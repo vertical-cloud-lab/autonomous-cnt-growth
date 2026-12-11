@@ -1,0 +1,118 @@
+{
+ "view": "i53",
+ "unit": "GSO-1K listing photo (P9), 1280 x 960, sha256 80c09020e5af0eb3",
+ "point_features_px": {
+  "x1ymz1": [
+   600,
+   566
+  ],
+  "x1ypz1": [
+   646,
+   619
+  ],
+  "x0ypz1": [
+   883,
+   567
+  ],
+  "x0ymz1": [
+   803,
+   527
+  ],
+  "pin_ym": [
+   615.5,
+   627
+  ],
+  "pin_yp": [
+   646,
+   658.5
+  ],
+  "cb_top": [
+   814.5,
+   553
+  ],
+  "set_top_ym": [
+   788,
+   540
+  ],
+  "set_top_yp": [
+   838,
+   568
+  ]
+ },
+ "init_camera": {
+  "method": "camfit.fit on the nine point features, principal point at the center",
+  "f_px": 866.1,
+  "rms_px": 2.09
+ },
+ "refined_camera": {
+  "method": "chamfer.refine_ms with the drawing dimensions, cable masked, eight point features as constraints (the far-right top corner, behind the cable, left out)",
+  "f_px": 920.9,
+  "cx": 505.7,
+  "cy": 345.7,
+  "edge_median_px": 1.66,
+  "edge_inliers_2px": 0.56
+ },
+ "silhouette": {
+  "iou": 0.928,
+  "outline_median_px": 2.0,
+  "outline_p90_px": 9.0,
+  "px_per_mm": 5.92
+ },
+ "dimension_fits_not_used": {
+  "joint_W_H_camera_free": {
+   "W": 1.265,
+   "H": 0.655,
+   "edge_median_px": 1.74
+  },
+  "H_only_camera_free": {
+   "H": 0.652,
+   "sd": 0.0065,
+   "edge_median_px": 1.83
+  },
+  "W_only_camera_free": {
+   "W": 1.189,
+   "sd": 0.0224,
+   "edge_median_px": 1.74
+  },
+  "H_only_camera_held": {
+   "H": 0.622,
+   "sd": 0.0012,
+   "edge_median_px": 3.08
+  },
+  "local_features_at_the_joint_camera": {
+   "X_BOLT+SET_Y": {
+    "X_BOLT": 0.1534,
+    "SET_Y": 0.2459,
+    "sd_X_BOLT": 0.0023,
+    "sd_SET_Y": 0.0054,
+    "med": 1.3702,
+    "inl": 0.74,
+    "n": 50.0
+   },
+   "PIN_Y+PIN_Z": {
+    "PIN_Y": 0.2233,
+    "PIN_Z": 0.3406,
+    "sd_PIN_Y": 0.0062,
+    "sd_PIN_Z": 0.0031,
+    "med": 0.7959,
+    "inl": 1.0,
+    "n": 9.0
+   },
+   "CB_D": {
+    "CB_D": 0.2462,
+    "sd_CB_D": 0.0096,
+    "med": 1.5678,
+    "inl": 0.7037,
+    "n": 27.0
+   },
+   "NOTCH_W": {
+    "NOTCH_W": 0.2876,
+    "sd_NOTCH_W": 0.0049,
+    "med": 0.7651,
+    "inl": 0.9737,
+    "n": 38.0
+   }
+  }
+ },
+ "conclusion": "The GSO-1K's top-face features and lock-up pin holes fit the GSO-100 model's layout at 2.1 px RMS (about 0.3 mm at 6 to 7 px/mm), and the drawing's box at the refined camera gives silhouette IoU 0.928. Its dimensions cannot be fitted from this photo: the bottom edges are white on white (the clear lines near the bottom are the plate seam and the label), and the cable hides the top face's far edge, so free fits wander (H 0.622 to 0.655 in., W unconstrained at 1.19 to 1.27 in.). A layout check, not a measurement."
+}

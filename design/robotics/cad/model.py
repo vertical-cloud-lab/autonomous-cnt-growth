@@ -21,6 +21,8 @@ Checks (each writes a table to <out>/checks.md and fails the run when it fails):
 
   pockets      the end effector at every one of the hotel's 24 pockets (and the pod's 6): IK, and the fingers,
                V-inserts, camera and bracket against the pocket plate and the neighboring carriers
+  pod_mount    the transport pod's bolts on the ER-FLEX deck's 100 mm M6 grid, its plate and open lid on the load
+               deck in front of the tower
 
 Robot geometry comes from the parts library (cad/library/<vendor>/<part>/, vendor CAD fetched into the ignored
 cad/vendor-cache/ when the vendor's terms do not allow committing it) and the drawn parts in parts/: UR12e-1300
@@ -91,14 +93,18 @@ PARAMS = {
     "dock_tol_yaw_deg": (0.5, "MiR250 spec page, docking to VL-marker +/-0.5 deg"),
     "support": ("6 contacts", "cad/library/mobile-industrial-robots/mir250 contacts(): drive wheels at y = +/-201.5 "
                 "and casters swung inward by their 38.2 mm trail (DFKI URDF), worst case"),
-    # MC250's top module: Enabled Robotics ER-FLEX 250 with UR (cad/library/enabled-robotics/102450)
-    "module_top_z": (836.0, "ER-FLEX 250 spec sheet drawing: 836 mm floor to tower top (arm mounting face)"),
-    "deck_top_z": (357.0, "ER-FLEX 250 spec sheet drawing: 357 mm floor to load deck"),
-    "module_mass": (81.5, "ER-FLEX 250 spec sheet 209-229 kg minus MiR250 94 kg and UR12e 33.5 kg (lower end)"),
-    "module_com_x": (98.0, "estimate: 60 % of the module's mass in the tower, 40 % in the deck (102450 part.yaml)"),
-    "module_com_z": (490.0, "estimate, as module_com_x"),
-    "arm_mount_x": (258.0, "ER-FLEX: tower 284 mm long at the robot's front end, arm on its center (which end: open item)"),
-    "arm_mount_y": (0.0, "ER-FLEX tower centered across the robot"),
+    # MC250's top module: Enabled Robotics ER-FLEX 250 with UR, read from its reconstruction
+    # (cad/library/enabled-robotics/102450, reconstruction 16: build.py E, MASS and part.yaml mass_properties)
+    "module_top_z": (ERF.E["tower_top"], "ER-FLEX 250 spec sheet drawing: 836 mm floor to tower top (arm mounting face)"),
+    "deck_top_z": (ERF.E["deck_top"], "ER-FLEX 250 spec sheet drawing: 357 mm floor to load deck"),
+    "module_mass": (ERF.E["mass_module_kg"], "ER-FLEX reconstruction: 95 +/- 3 kg (spec sheet 209-229 kg over the arm "
+                    "options minus MiR250 94 kg and the arm; includes the UR control box, pendant and electronics)"),
+    "module_com_x": (ERF.E["com"][0], "ER-FLEX reconstruction mass_budget(): -145 +/- 36 mm (tower share 60 +/- 15 %, "
+                     "an estimate), behind the robot's center"),
+    "module_com_z": (ERF.E["com"][2], "ER-FLEX reconstruction mass_budget(): 486 +/- 43 mm (estimate, as module_com_x)"),
+    "arm_mount_x": (ERF.E["arm_mount"][0], "ER-FLEX reconstruction: UR base center -247 +/- 6 mm, triangulated from two "
+                    "renders; tower 297.5 mm long at the robot's REAR (x -389.8 to -92.3), load deck in front of it"),
+    "arm_mount_y": (ERF.E["arm_mount"][1], "ER-FLEX tower centered across the robot (UR base 0 +/- 5)"),
     # UR12e-1300 (datasheet updated Nov 2026; kinematics from UR's ROS 2 description at d2d53bb)
     "arm_reach": (1300.0, "UR12e-1300 tech sheet, Nov 2026"),
     "arm_payload_max": (12.5, "UR12e-1300 tech sheet (kg)"),
@@ -132,7 +138,9 @@ PARAMS = {
     "lane_dx": (1200.0, "agent-proposed: straight docking lane length (charger)"),
     "lane_dy": (0.0, "straight lanes: the base drives along the bench front from beyond the bench end"),
     "hub_x": (3500.0, "agent-proposed: open-floor turning point between drives"),
-    "hub_y": (2300.0, "agent-proposed: open-floor turning point between drives"),
+    "hub_y": (2700.0, "agent-proposed: open-floor turning point between drives; 2300 until the ER-FLEX reconstruction "
+              "moved the arm to the robot's rear, which moved the mechanical dock and its VL-marker under the hub-to-hotel "
+              "leg (the base ran 126 mm into the marker)"),
     "pad_h": (6.0, "agent-proposed interface: every station holds the carrier on ceramic pads 6 mm tall (finger relief)"),
     "hotel_x": (450.0, "hotel plate center on the west bench (front edge 133 mm from the bench front)"),
     "hotel_y": (3200.0, "agent-proposed"),
@@ -440,7 +448,9 @@ CHARGER_Y = 1110.0
 # docked: the robot's front 13 mm from the wall unit's face, its charging contacts over the plate
 CHARGER_DOCK = (P["room_x"] - CHG.K["depth"] - 13.0 - P["mir_length"] / 2, CHARGER_Y, 0.0)
 CHARGER_ENTRY = (CHARGER_DOCK[0] - LANE_DX, CHARGER_DOCK[1], 0.0)
-STOW_Q = [0.0, -2.95, 2.55, -1.17, -math.pi / 2, 0.0]  # arm folded over the top module for driving
+# arm folded forward over the load deck for driving: the tower (and the arm base) is at the robot's rear, so with the
+# base joint at 0 the elbow would stand 450 mm behind the robot; at pi it is at x 354, inside the deck's 390 front edge
+STOW_Q = [math.pi, -2.95, 2.55, -1.17, -math.pi / 2, 0.0]
 PATH = ["charger", "hotel", "balance", "growth", "growth", "balance", "mechanical", "hotel", "charger"]
 ACTIONS = ["", "pick", "place+pick", "place", "pick", "place+pick", "place+pick", "place", ""]
 AISLE_Y = 2550.0
@@ -976,24 +986,107 @@ def stability_margin(arm: Arm, t_robot, q, payload_kg: float, lateral_g: float) 
     return float(worst)
 
 
-def check_tipping(arm: Arm, frames) -> tuple[bool, list[str]]:
+TIP_DIRS = (("forward (+x, over the load deck)", 0.0), ("back (-x, over the tower)", math.pi),
+            ("left (+y)", math.pi / 2), ("right (-y)", -math.pi / 2))
+TIP_PAYLOADS = (0.012, 2.0, 5.0, 12.5)   # kg: one carrier, REQ-707's 2 kg threshold, and up to the arm's 12.5 kg
+
+
+def reach_pose(arm: Arm, theta: float, r: float):
+    """Joints that put the TCP r mm (horizontally) from the arm's axis in direction theta (robot frame, robot at the
+    origin), at bench height with the tool down, on the IK's elbow-up branch; None if the IK does not reach."""
+    t_arm = arm_base_tf(robot_base_tf((0, 0, 0)))
+    b = t_arm[:3, 3]
+    tgt = grip_target((b[0] + r * math.cos(theta), b[1] + r * math.sin(theta), P["bench_h"]), math.degrees(theta))
+    seeds = [np.array([s0, q1, q2, q3, -math.pi / 2, 0.0]) for s0 in (theta, theta + math.pi, theta - math.pi)
+             for q1, q2, q3 in ((-1.0, 1.2, -1.77), (-0.5, 0.6, -1.6))]
+    q, pe, re = arm.ik(tgt, t_arm, seeds)
+    return q if (pe < 0.5 and re < 0.5) else None
+
+
+def straight_out(theta: float) -> np.ndarray:
+    """The arm straight out at shoulder height toward theta: the longest horizontal reach (about 1.3 m)."""
+    return np.array([theta, 0.0, 0.0, -math.pi / 2, -math.pi / 2, 0.0])
+
+
+def _largest(f, lo: float, hi: float, n: int = 36):
+    """Largest x in [lo, hi] with f(x) >= 0, for f decreasing in x; None if f(lo) < 0."""
+    if f(lo) < 0:
+        return None
+    if f(hi) >= 0:
+        return hi
+    for _ in range(n):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if f(mid) >= 0 else (lo, mid)
+    return lo
+
+
+def tip_limits(arm: Arm) -> dict:
+    """REQ-707 limits that keep the 0.3 g margin non-negative: per direction, the largest TCP reach for each payload,
+    and at full reach the largest payload and the largest equivalent lateral acceleration with the full payload."""
+    t0 = robot_base_tf((0, 0, 0))
+    lg, pmax = P["lateral_g"], P["arm_payload_max"]
+    out = {}
+    for name, th in TIP_DIRS:
+        q_full = straight_out(th)
+        b = arm_base_tf(t0)[:3, 3]
+        r_full = float(np.hypot(*(arm.tcp(q_full, arm_base_tf(t0))[:3, 3] - b)[:2]))
+        reach = {}
+        for m in TIP_PAYLOADS:
+            if stability_margin(arm, t0, q_full, m, lg) >= 0:
+                reach[m] = ("full", r_full)
+                continue
+
+            def f(r, m=m):
+                q = reach_pose(arm, th, r)
+                return -1e9 if q is None else stability_margin(arm, t0, q, m, lg)
+            r_ok = _largest(f, 300.0, 1100.0, n=24)
+            reach[m] = ("limit", r_ok)
+        out[name] = {"r_full": r_full, "reach": reach,
+                     "static_full": stability_margin(arm, t0, q_full, pmax, 0.0),
+                     "lateral_full": stability_margin(arm, t0, q_full, pmax, lg),
+                     "payload_full": _largest(lambda m: stability_margin(arm, t0, q_full, m, lg), 0.0, pmax),
+                     "g_full": _largest(lambda g: stability_margin(arm, t0, q_full, pmax, g), 0.0, lg)}
+    return out
+
+
+def check_tipping(arm: Arm, frames) -> tuple[bool, list[str], list[str]]:
+    """Gate: every frame of the sample path at 0.3 g (carrier), the stowed arm at 0.3 g with the full payload, and the
+    full payload at full reach in every direction without lateral load. Reported, not gated: the full payload at full
+    reach with 0.3 g, and the limits (reach per payload, payload and acceleration at full reach) that make it hold."""
     rows = ["| Case | Payload (kg) | Lateral (g) | Margin (mm) | Result |", "|---|---|---|---|---|"]
     ok = True
-    m_all = min(stability_margin(arm, f.t_robot, f.q, P["carrier_mass"], P["lateral_g"]) for f in frames)
+    lg, pmax = P["lateral_g"], P["arm_payload_max"]
+    m_all = min(stability_margin(arm, f.t_robot, f.q, P["carrier_mass"], lg) for f in frames)
     ok &= m_all > 0
-    rows.append(f"| every frame of the sample path | {P['carrier_mass']} | {P['lateral_g']} | {m_all:.0f} | "
+    rows.append(f"| every frame of the sample path | {P['carrier_mass']} | {lg} | {m_all:.0f} | "
                 f"{'pass' if m_all > 0 else 'FAIL'} |")
-    # full payload at full horizontal reach, sideways (worst static case)
     t0 = robot_base_tf((0, 0, 0))
-    q_side = np.array([math.pi / 2, 0.0, 0.0, -math.pi / 2, -math.pi / 2, 0.0])
-    for lg in (0.0, P["lateral_g"]):
-        m = stability_margin(arm, t0, q_side, P["arm_payload_max"], lg)
-        good = m > 0
-        if lg == 0.0:
-            ok &= good
-        rows.append(f"| arm straight out sideways, full payload {'(static)' if lg == 0 else '(with lateral)'} | "
-                    f"{P['arm_payload_max']} | {lg} | {m:.0f} | {'pass' if good else ('FAIL' if lg == 0 else 'not allowed: limit speed or payload')} |")
-    return ok, rows
+    m = stability_margin(arm, t0, np.array(STOW_Q), pmax, lg)
+    ok &= m > 0
+    rows.append(f"| arm stowed for driving, full payload | {pmax} | {lg} | {m:.0f} | {'pass' if m > 0 else 'FAIL'} |")
+    lim = tip_limits(arm)
+    for name, d in lim.items():
+        good = d["static_full"] > 0
+        ok &= good
+        rows.append(f"| arm straight out {name}, full reach ({d['r_full']:.0f} mm), full payload (static) | {pmax} | 0.0 | "
+                    f"{d['static_full']:.0f} | {'pass' if good else 'FAIL'} |")
+        lat = d["lateral_full"]
+        rows.append(f"| arm straight out {name}, full reach, full payload (with lateral) | {pmax} | {lg} | {lat:.0f} | "
+                    f"{'pass' if lat >= 0 else 'not allowed: REQ-707 limits below apply'} |")
+    lrows = ["| Direction | " + " | ".join(f"Largest TCP reach at {lg} g, {m} kg (mm)" for m in TIP_PAYLOADS) +
+             f" | Full reach, {lg} g: largest payload (kg) | Full reach, {pmax} kg: largest lateral (g) |",
+             "|---|" + "---|" * (len(TIP_PAYLOADS) + 2)]
+    for name, d in lim.items():
+        cells = []
+        for m in TIP_PAYLOADS:
+            kind, r = d["reach"][m]
+            cells.append(f"full ({r:.0f})" if kind == "full" else ("under 300" if r is None else
+                                                                   ("1100 or more" if r >= 1100 else f"{r:.0f}")))
+        pf, gf = d["payload_full"], d["g_full"]
+        pf_txt = "none (the arm alone tips at this reach)" if pf is None else f"{pf:.1f}"
+        gf_txt = "0" if gf is None else f"{gf:.2f}"
+        lrows.append(f"| {name} | " + " | ".join(cells) + f" | {pf_txt} | {gf_txt} |")
+    return ok, rows, lrows
 
 
 def check_pockets(arm: Arm, robot: Robot, sts, parts_tm) -> tuple[bool, list[str], list[dict]]:
@@ -1066,6 +1159,31 @@ def check_pockets(arm: Arm, robot: Robot, sts, parts_tm) -> tuple[bool, list[str
                      "clear_closed_mm": res["closed"][0], "arm_clear_mm": dl})
         q_prev = q
     return ok, rows, recs
+
+
+def check_pod_mount() -> tuple[bool, list[str]]:
+    """The pod's four bolts on the ER-FLEX deck's M6 grid, and the plate with its lid open on the load deck in front
+    of the tower (enabled-robotics/102450: grid absolute position +/- 15 mm, so the edges keep 15 mm)."""
+    holes = np.array(ERF.deck_fixing_holes(), float)
+    px, py = POD.POD_XY
+    rows = ["| Item | Value (mm) | Limit (mm) | Result |", "|---|---|---|---|"]
+    ok = True
+    for bx, by in POD.POD["bolts"]:
+        x, y = px + bx, py + by
+        d = float(np.min(np.hypot(holes[:, 0] - x, holes[:, 1] - y)))
+        good = d <= 0.5
+        ok &= good
+        rows.append(f"| bolt at ({x:.0f}, {y:.0f}): nearest deck M6 hole | {d:.1f} | <= 0.5 | {'pass' if good else 'FAIL'} |")
+    lx, ly, lt = POD.POD["lx"], POD.POD["ly"], POD.POD["lid_t"]
+    gaps = {"plate to the tower's front face": (px - lx / 2) - ERF.E["tower_x"][1],
+            "plate to the deck's front edge": ERF.E["deck_x"][1] - (px + lx / 2),
+            "plate (-y) to the deck's side edge": (py - ly / 2) + ERF.E["deck_w"] / 2,
+            "open lid (+y) to the deck's side edge": ERF.E["deck_w"] / 2 - (py + ly / 2 + lt)}
+    for k, g in gaps.items():
+        good = g >= 15.0
+        ok &= good
+        rows.append(f"| {k} | {g:.1f} | >= 15 | {'pass' if good else 'FAIL'} |")
+    return ok, rows
 
 
 def check_clearance() -> tuple[bool, list[str]]:
@@ -1391,7 +1509,7 @@ def main() -> int:
                "The target carrier is not in the scene; the other pockets are full.", ""] + rows + [""]
     else:
         pocket_recs = []
-    ok, rows = check_tipping(arm, frames)
+    ok, rows, lim_rows = check_tipping(arm, frames)
     results["tipping"] = ok
     poly = support_polygon_local()
     md += ["## Tip-over (center of mass inside the MiR250's wheel and caster polygon)", "",
@@ -1399,8 +1517,21 @@ def main() -> int:
            "center by its 38.2 mm trail (the worst case), from DFKI's MiR250 URDF in "
            "`cad/library/mobile-industrial-robots/mir250`: " +
            ", ".join(f"({x:.0f}, {y:.0f})" for x, y in poly) + " mm from the footprint center. "
-           f"Top module: {P['module_mass']} kg at ({P['module_com_x']:.0f}, 0, {P['module_com_z']:.0f}) mm (estimate).",
-           ""] + rows + [""]
+           f"Top module: {P['module_mass']} kg at ({P['module_com_x']:.0f}, 0, {P['module_com_z']:.0f}) mm (ER-FLEX "
+           f"reconstruction; the center of mass is an estimate, +/- 36 mm in x and +/- 43 mm in z). Arm base at "
+           f"x = {P['arm_mount_x']:.0f} mm (the tower is at the robot's rear). {P['lateral_g']} g acts on the whole "
+           "robot's center of mass toward the nearest edge (REQ-707).",
+           ""] + rows + ["",
+           "### REQ-707 limits (proposed): reach, payload or acceleration that keep the 0.3 g margin non-negative", "",
+           "Reach: horizontal distance from the arm's axis to the TCP, tool down at bench height "
+           f"({P['bench_h']:.0f} mm), elbow up; 'full' is the arm straight out at shoulder height. The robot does not "
+           "drive with the arm out (it stows first), so these apply to arm motion while docked; a lower lateral value "
+           "means a lower arm speed (a stop's deceleration scales with speed) or a gentler stop.", ""] + lim_rows + [""]
+    ok, rows = check_pod_mount()
+    results["pod_mount"] = ok
+    md += ["## Transport pod on the ER-FLEX deck (bolts on the M6 grid, plate on the load deck)", "",
+           f"Pod center at ({POD.POD_XY[0]:.0f}, {POD.POD_XY[1]:.0f}) in the robot frame; deck grid and load area from "
+           "`cad/library/enabled-robotics/102450` (reconstruction 16).", ""] + rows + [""]
     ok, rows = check_clearance()
     results["clearance"] = ok
     md += ["## Clearance and placement tolerance", ""] + rows + [""]

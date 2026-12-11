@@ -1,29 +1,146 @@
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
 part_number: SE024D3XX
-description: Humphrey 3-way solenoid valve, 24 VDC, 1/8 NPSF ports, pilot for the pneumatic angle valve
+description: Humphrey 310 (310 24VDC) 3-way inline solenoid valve, 24 VDC, 4.5 W, three 1/8 NPSF ports, 24 in. leads, manual override;
+  pilot for the pneumatic angle valve
 link: https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx
 price_usd: 68.00 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G41]
 units: mm
-frame: mounting face at z = 0 facing -z; body and coil along +z
+frame: 'valve lying on its right side face (the face the two #6-32 bracket screws clamp), that face at z = 0 facing -z; x along the valve
+  toward the coil and override, y from port 2 (OUT) toward ports 1 and 3; origin at the center of the body''s side face'
+reconstruction_run: 13 (2026-12-10)
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  drawing: https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg
   spec_table: https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  catalog: https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-310-410-Series-Inline-Solenoid-Valves.pdf
+  own_model: 'build.py reconstruction(part=''valve''|''body''|''coil''|''override''|''leads''), every outline read from the drawing''s own
+    coordinates at 0.32070 mm per drawing unit (all 18 stated dimensions agree within 0.01 mm at that scale, spread 0.05 %)'
+  check_mesh: 'https://www.lesker.com/inline3d/se024d3xx.iv3d, the product page''s 3D viewer mesh of the maker''s CAD; decoded in /tmp, used
+    to measure and check only, never committed, rendered or published (second pass: the port depths were read from it)'
 dimensions:
-- {name: body and coil, value_mm: '40 x 30 base, 62 tall', source: agent-proposed (no drawing on the page; 4.5 W coil), confidence: low}
+- {name: 'ports 1, 2, 3 (1/8-27 NPSF), depth profile', value_mm: '10.29 countersink rim, thread zone 5.1 deep, 8.71 tap drill to a flat
+    shoulder at 9.12, 3.58 orifice ending at 16.3 (port 1), 11.85 (port 2) and 21.5 (port 3) from the face', uncertainty_mm: 0.1, source: 'check
+    mesh sections every 0.05 to 1 mm (rim and drill from the drawing)', confidence: high}
+- {name: body (anodized aluminum), value_mm: 19.05 x 31.75 x 30.86 tall, uncertainty_mm: 0.03, source: 'drawing: 0.75 [19.05] (bottom view)
+    and 1.25 [31.75] stated; height read to scale', confidence: high}
+- {name: coil (black molded), value_mm: 18.92 wide x 33.60 deep with the lead lip; top 61.58 above the body bottom, uncertainty_mm: 0.05,
+  source: 'drawing: 0.75 [18.92] is the coil width (its extension lines sit on the coil), 1.32 [33.60] stated; top read to scale (Humphrey
+    catalog p8 gives 2.38 (60.4))', confidence: high}
+- {name: overall height to the override dome, value_mm: '64.31', uncertainty_mm: 0.15, source: 'drawing 2.53 [64.17]; the dome as drawn
+    reaches 0.14 above the dimension line', confidence: high}
+- {name: coil lead lip, value_mm: '1.92 proud of the port 2 face, from 32.51 to the coil top', uncertainty_mm: 0.05, source: 'drawing side and
+    bottom views', confidence: high}
+- {name: coil vertical edge rounds, value_mm: '0.38', uncertainty_mm: 0.1, source: drawing (tangent lines 1.19 units inside the outline),
+  confidence: medium}
+- {name: coil corner notches with molded posts, value_mm: 'notch 6.49 x 10.00 x 5.27 deep, post 4.65 x 4.65 x 2.84 with 0.25 chamfer; top
+    front right (port 2 side) and top back left', uncertainty_mm: 0.05, source: 'drawing front and side views (front notch); rear view shows
+    the back one (its depth into the coil is not drawn: taken as the front one turned 180 degrees)', confidence: 'high (front), low (back depth)'}
+- {name: manual override (non-locking), value_mm: 'boss 10.16 x 0.25, bezel 10.80 x 0.64, dome 4.61 dia x 1.85, centered on the coil top',
+  uncertainty_mm: 0.05, source: 'drawing; red button in Humphrey''s catalog photos and videos', confidence: high}
+- {name: lead wires, value_mm: '2 x 2.36 dia, 3.81 apart, 13.80 below the coil top, leaving the lip; 24 in. (610) long, drawn as the
+    drawing''s 5.44 + 3.17 stubs', uncertainty_mm: 0.05, source: 'drawing (0.54 [13.80] stated, note "Electrical Entry: Lead Wires - 24 in.");
+    Humphrey catalog p8', confidence: high}
+- {name: port 2 (OUT) position, value_mm: '9.53 from the side face (centered), 15.65 above the body bottom, on the front face', uncertainty_mm: 0.02,
+  source: 'drawing 0.38 [9.53], 0.62 [15.65]; catalog .38 (9.5), .62 (15.6)', confidence: high}
+- {name: ports 1 (IN) and 3 (EXH) positions, value_mm: 'port 1: 12.07 from the left side face, 22.15 above the bottom; port 3: 6.99, 7.24;
+    on the back face', uncertainty_mm: 0.02, source: 'drawing 0.48 [12.07], 0.87 [22.15], 0.28 [6.99], 0.29 [7.24]; catalog .48, .87, .28,
+    .28', confidence: high}
+- {name: port bores, value_mm: '1/8-27 NPSF: 90-degree countersink to 10.29 (0.405 in.), 11/32 (8.71) tap drill 9.5 deep, 3.58 orifice
+    (ports 1 and 3 orifices 2.03 off the port axis)', uncertainty_mm: 0.05, source: 'drawing circles 10.29, 9.60, 9.17, 8.71 and 3.58 (the middle
+    two are the thread drawn cosmetically); depth agent-proposed', confidence: 'high (diameters), low (depth)'}
+- {name: mounting holes (bracket), value_mm: '2 x 4.04 through the 19.05 width; 16.71 apart along the valve and 2.51 across; lower one 7.11
+    above the bottom and 7.11 from the port 2 face; upper one 22.12 from the ports 1 and 3 face', uncertainty_mm: 0.02, source: 'drawing 0.16
+    [4.04], 0.66 [16.71], 0.10 [2.51], 0.28 [7.11], 0.87 [22.12]; catalog .16 dia thru (4.0) and the 8-288A kit''s #6-32 x 1 in. screws',
+  confidence: high}
+- {name: manifold holes, value_mm: '2 x 2.87 through the 31.75 depth, 2.03 from the side faces, 24.15 and 5.23 above the bottom; counterbore
+    4.78 wide x 4.32 deep on the port 2 face, open to the side face', uncertainty_mm: 0.05, source: 'drawing (0.17 [4.32] stated; holes and
+    U-slots read to scale); Humphrey catalog p11: 0.11 in. counterbored holes for the 410M manifold. As drawn they cross the mounting holes',
+  confidence: high}
 datums:
-  base: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: mounting face}
+  base: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'right side face of the body, clamped by the two #6-32 bracket screws
+      (holes along z); coil toward +x'}
+  port_1: {origin: [6.721, 15.875, 6.985], normal: [0, 1, 0], xref: [1, 0, 0], note: 'IN, supply air (port nearest the coil); 1/8-27 NPSF,
+      origin at the port center on the face'}
+  port_2: {origin: [0.214, -15.875, 9.525], normal: [0, -1, 0], xref: [1, 0, 0], note: 'OUT, to the angle valve''s pilot port; 1/8-27 NPSF,
+      origin at the port center on the face'}
+  port_3: {origin: [-8.189, 15.875, 12.065], normal: [0, 1, 0], xref: [1, 0, 0], note: 'EXH, exhaust; 1/8-27 NPSF, origin at the port center
+      on the face'}
+  leads: {origin: [32.345, -17.793, 9.525], normal: [0, -1, 0], xref: [1, 0, 0], note: 'two 24 in. lead wires leave the coil lip here, 3.81
+      apart along z'}
+  screw_1: {origin: [8.395, -6.248, 0.0], normal: [0, 0, -1], xref: [1, 0, 0], note: '4.04 through hole for a #6-32 screw, axis along z'}
+  screw_2: {origin: [-8.32, -8.762, 0.0], normal: [0, 0, -1], xref: [1, 0, 0], note: '4.04 through hole for a #6-32 screw, axis along z'}
 joints:
-- stands on the deck next to the angle valve; 1/8 in. tube to the valve's pilot port (not drawn)
+- 'base on the deck: two #6-32 screws through screw_1 and screw_2 (the 8-288A kit uses #6-32 x 1 in.; 0.25 in. of thread passes the 0.75 in.
+  body) into tapped deck holes or captive nuts; the body face is the only contact (the coil sits 0.06 inside it)'
+- port_2 (OUT) by 1/8 in. tube to the angle valve's pilot port; port_1 (IN) from the compressed-air supply; port_3 (EXH) to a muffler or vent
+- leads (24 in.) to the 24 VDC driver
 fidelity:
-  compared_to: no dimensioned drawing published; the mating features come from the standard tables above
-  result: mating features (KF profile, ring and clamp seats) from the standard; body outline not checked against a drawing
-  visual_check: render compared with Lesker's product photo
-  not_faithful: 'envelope only: Lesker shows no drawing and Humphrey''s catalog page was not read in this run'
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  compared_to: 'the numbers printed on Lesker''s drawing and Humphrey''s catalog, measured on the reconstruction (bounding boxes, cylinder faces,
+    hole axes); and the drawing''s four views, rasterized from the SVG''s own coordinates and compared with the model''s orthographic silhouettes
+    at 0.1 mm per pixel (cad/library/kurt-j-lesker/_viewfit.py; the third-party drawing and the overlays stay in /tmp)'
+  checks:
+  - {name: 'coil width, 0.75 [18.92]', stated_mm: 18.92, model_mm: 18.92, diff_pct: 0.01, mating: false}
+  - {name: 'coil depth with the lead lip, 1.32 [33.60]', stated_mm: 33.6, model_mm: 33.61, diff_pct: 0.02, mating: false}
+  - {name: 'body width, 0.75 [19.05]', stated_mm: 19.05, model_mm: 19.05, diff_pct: 0.0, mating: true}
+  - {name: 'body depth, 1.25 [31.75]', stated_mm: 31.75, model_mm: 31.75, diff_pct: 0.0, mating: true}
+  - {name: 'overall height to the override dome, 2.53 [64.17]', stated_mm: 64.17, model_mm: 64.31, diff_pct: 0.22, mating: false}
+  - {name: 'port 2 above the body bottom, 0.62 [15.65]', stated_mm: 15.65, model_mm: 15.64, diff_pct: -0.04, mating: true}
+  - {name: 'port 2 from the side face, 0.38 [9.53]', stated_mm: 9.53, model_mm: 9.53, diff_pct: -0.05, mating: true}
+  - {name: 'port 1 above the body bottom, 0.87 [22.15]', stated_mm: 22.15, model_mm: 22.15, diff_pct: 0.0, mating: true}
+  - {name: 'port 1 from the side face, 0.48 [12.07]', stated_mm: 12.07, model_mm: 12.06, diff_pct: -0.04, mating: true}
+  - {name: 'port 3 above the body bottom, 0.29 [7.24]', stated_mm: 7.24, model_mm: 7.24, diff_pct: 0.01, mating: true}
+  - {name: 'port 3 from the side face, 0.28 [6.99]', stated_mm: 6.99, model_mm: 6.99, diff_pct: -0.07, mating: true}
+  - {name: 'mounting hole diameter, 0.16 [4.04]', stated_mm: 4.04, model_mm: 4.04, diff_pct: -0.02, mating: true}
+  - {name: 'mounting hole spacing along the valve, 0.66 [16.71]', stated_mm: 16.71, model_mm: 16.71, diff_pct: 0.03, mating: true}
+  - {name: 'mounting hole offset across, 0.10 [2.51]', stated_mm: 2.51, model_mm: 2.51, diff_pct: 0.16, mating: true}
+  - {name: 'lower mounting hole above the bottom, 0.28 [7.11]', stated_mm: 7.11, model_mm: 7.11, diff_pct: 0.0, mating: true}
+  - {name: 'upper mounting hole to the ports 1 and 3 face, 0.87 [22.12]', stated_mm: 22.12, model_mm: 22.12, diff_pct: 0.01, mating: true}
+  - {name: 'manifold-hole counterbore depth, 0.17 [4.32]', stated_mm: 4.32, model_mm: 4.32, diff_pct: 0.0, mating: false}
+  - {name: 'lead wires below the coil top, 0.54 [13.80]', stated_mm: 13.8, model_mm: 13.8, diff_pct: 0.01, mating: false}
+  - {name: 'manifold holes, 0.11 in. (Humphrey catalog p11; the drawing draws 2.87)', stated_mm: 2.79, model_mm: 2.87, diff_pct: 2.72, mating: false}
+  - {name: 'body bottom to coil top, 2.38 (60.4) (Humphrey catalog p8)', stated_mm: 60.4, model_mm: 61.58, diff_pct: 1.95, mating: false}
+  views:
+  - {name: front (port 2 face), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', iou: 0.9994,
+    outline_mean_mm: 0.005, outline_p95_mm: 0.0, notes: 'previous model (an envelope): IoU 0.631, mean 3.86, p95 10.5'}
+  - {name: 'right side (mounting holes, lead stubs)', source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg',
+    iou: 0.9994, outline_mean_mm: 0.007, outline_p95_mm: 0.0, notes: 'old model: IoU 0.830, mean 2.03, p95 3.4'}
+  - {name: rear (ports 1 and 3), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', iou: 0.9995,
+    outline_mean_mm: 0.005, outline_p95_mm: 0.0, notes: 'old model: IoU 0.630, mean 3.86, p95 10.5'}
+  - {name: bottom (lead stubs and coil lip beyond the body), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg',
+    iou: 0.9976, outline_mean_mm: 0.012, outline_p95_mm: 0.1, notes: 'old model: IoU 0.541, mean 4.42, p95 10.5. Residual: the lead-wire
+      conductor ends, drawn as stripes 1.04 to 1.17 wide, modeled as 1.10 rods'}
+  - {name: 'CAD mesh, 14 views (six axis, eight corner), default build()', source: check mesh, iou_mean: 0.9995, iou_min: 0.9988,
+    surface_p95_mm: 0.022, surface_p95_model_to_cad_mm: 0.021, surface_within_0p5: 0.9961, notes: 'axis views +x 0.9988, -x 0.9988, +y
+      0.9997, -y 0.9998, +z 0.9998, -z 0.9999; corner views 0.9992 to 0.9997. Distances are from every externally visible point of each
+      surface to the other. What is left: the override button''s dome (p95 1.05 on that part) and the coil''s inner parts seen through the
+      notches. The coil shell matches to p95 0.003 mm, which settles two first-pass guesses: the back notch is the front one turned 180
+      degrees, and the coil top edges are sharp. Before the port fix: p95 0.027 and 0.025, within 0.5 mm 0.986'}
+  result: '20 stated dimensions: the 18 on Lesker''s drawing within 0.22 % (largest: the override dome, +0.14 mm), the two catalog numbers
+    within 2.7 % (the drawing is followed where they differ); four drawing views IoU 0.998 to 0.9995, mean outline distance 0.005 to 0.012
+    mm; against the maker''s CAD mean IoU 0.9995 over 14 views, surface p95 0.022 mm'
+  visual_check: render compared by eye with Humphrey's catalog photos (p8, p11) and video frames (black coil, red override on top, lead
+    stub on the port 2 side, aluminum body); the drawing overlays in /tmp, not committed
+  not_faithful: 'internal poppet, armature and cavities are not drawn (only the ports'' bores and orifices, which now end where the CAD''s
+    do); NPSF threads drawn as a plain 9.49 bore (the pitch diameter) over the CAD''s 5.1 mm thread length; molded port numbers 1, 2, 3 and the coil label are not modeled; leads are drawn as the drawing''s short stubs, not 24 in.'
+sources:
+- {url: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', gives: 'four to-scale views, 18 dimensions in in. [mm],
+    lead-wire note; every outline', confidence: high}
+- {url: 'https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx', gives: 'spec: 125 psig, 0 to
+    50 C, 20 million cycles, 4.5 W, 1/8 NPSF, 24 VDC, Cv 0.167, 3-way; price', confidence: high}
+- {url: 'https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-310-410-Series-Inline-Solenoid-Valves.pdf', gives: 'Humphrey 310/410
+    catalog: p8 310 dimensions (match the drawing to 0.1 mm except the coil top), 8-288A bracket with #6-32 x 1 in. screws, 24 in. leads,
+    non-locking override; p11 0.11 in. counterbored manifold holes, port 1 nearest the coil; p13 options', confidence: high}
+- {url: 'https://www.youtube.com/watch?v=n_8NXNeyVeE', gives: 'Humphrey 310/410 renders: black coil, red override button on top, lead stub
+    on the coil face above port 2', confidence: medium}
+- {url: 'https://www.youtube.com/watch?v=RFrIQp6e3Ws', gives: 'Humphrey 310/410 stackable valve renders (look only)', confidence: low}
+still_guessed:
+- the valve's internal cavity and the passages the orifices lead to (not modeled; the orifices end blind where the CAD's do)
+- what the molded post in each notch is (drawn as a chamfered square post; the CAD's inner molding seen through the notches differs by up
+  to 1.25 mm, p95 on that part) and a short vertical line on its center (not modeled)
+- 'colors: black coil, red override, clear-anodized body (photos), not in the CAD'
+render: render.png, made by cad/library/render_library.py (run 13)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/SE024D3XX/ and list it under vendor_cad.files (file, sha256,

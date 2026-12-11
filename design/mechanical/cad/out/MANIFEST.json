@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T07:59:56Z",
-  "git_commit": "63a128ebdf4f970070dd820fd965e0c6fffba5ac",
+  "generated_utc": "2026-12-11T02:51:12Z",
+  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
   "git_dirty": false,
   "sources": [
     "design/mechanical/cad/model.py",
@@ -9,9 +9,9 @@
     "design/mechanical/cad/check_library.py",
     "cad/library"
   ],
-  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out design/mechanical/cad/out --render && /tmp/cadvenv/bin/python design/mechanical/cad/check_library.py --out design/mechanical/cad/out",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -24,68 +24,72 @@
   "files": [
     {
       "path": "animation.gif",
-      "bytes": 2320417,
-      "sha256": "e2655e5791b303de2bb5e92102c4e293a4c76ca47fe703770f8cd811da842a97"
+      "bytes": 2599931,
+      "sha256": "30bd4b4110819d32fed69b0b79b7826e245d450c23cc66f6e3fb08e4b9d0e4a4"
     },
     {
       "path": "animation.mp4",
-      "bytes": 307173,
-      "sha256": "7a6a7aef65649bb8bf298309c0b0215362e2de62cf39d8e2708ca00cd45e2d41"
+      "bytes": 318000,
+      "sha256": "0d78ef6972b15a5d5eb4fedb77bc0aba7a400ec46daafb6f3ee1473460ae1f43"
     },
     {
       "path": "atline_options.png",
-      "bytes": 80056,
-      "sha256": "3a5e6c0f389b7636a59c304b6c91621c7355638b3c98eb7b44620ad0bd1eccbf"
+      "bytes": 81918,
+      "sha256": "e9fda4e707e631877e272c939d04d671438c6361d3c8c040ca50e10352ca45b6"
     },
     {
       "path": "atline_station.png",
-      "bytes": 286282,
-      "sha256": "74fc5d1b64f6e0516d689be19477bea7deb39e90d1e2624f98f9421136d5b635"
+      "bytes": 286643,
+      "sha256": "5c6bb7a3ec7734c416c59a685b0707fb8edd543b8ee695b70e80c19ac2485fd2"
     },
     {
       "path": "insitu_cold_end.png",
-      "bytes": 182687,
-      "sha256": "d4dd913ac9d855cd2532b1de059cfb1d91ae01befe9677d81054a58104b22f1e"
+      "bytes": 203298,
+      "sha256": "a9fbc74503c73534b84e2f95239869a7191ad94afeb8d668fa38f1e851882c44"
     },
     {
       "path": "insitu_hot_end.png",
-      "bytes": 324000,
-      "sha256": "9ddba9145feb36e292134e89a5b0461c172add0123380908de895775302b251a"
+      "bytes": 317964,
+      "sha256": "91a72e3e6922e8fd67bbe05564facd03b7bc30573e5dd280e06588b1a65ea90f"
     },
     {
       "path": "insitu_tee_cell.png",
-      "bytes": 243654,
-      "sha256": "00393bb55a27521d73398c6ba0e83c45a83268171abf93fc168a04dcef53f9f5"
+      "bytes": 275091,
+      "sha256": "5d2cc069baedf485e12eaea7ce04b639d83168867b20705d0aad3f68d954eedf"
     },
     {
       "path": "library_fidelity.md",
-      "bytes": 4237,
-      "sha256": "7c4b8ede335680197a9104de07a87c03a262dd933b0d09fe30530314145150a4"
+      "bytes": 4236,
+      "sha256": "24fb145c57cb29e9b1e09d0c9acf77184a09f34e27bad12a1ac074aae6a57b46"
     },
     {
       "path": "mechanical_module_revB.step.gz",
-      "bytes": 1699519,
-      "sha256": "978cc7bdef1237be1b985c9288f43dd9ad8b089043853fc690eb1d5a18d5b55d"
+      "bytes": 3310593,
+      "sha256": "c7b43b3ef3718cff0d502ef17d7e24d066beca26cab0a49458b69834e704b807"
     },
     {
       "path": "overview.png",
-      "bytes": 195306,
-      "sha256": "3457f7dc2d1faaf819850a697ac8305c237956991687c2a5f008cca5fa2a3070"
+      "bytes": 200109,
+      "sha256": "bd13007ea622037e6339509d3252f3e62ab47e4a463b9ee6c333dab3d04ff5f2"
     },
     {
       "path": "parts.txt",
-      "bytes": 1767,
-      "sha256": "064fa7a15beafd1a3c9df2c9291a0107a15152a292b459941b7462cb77e3e70e"
+      "bytes": 1796,
+      "sha256": "9866408c6737981b3d1719bb54d3a64b169e4e276c71744d5bfdf11935434129"
     },
     {
       "path": "report.md",
-      "bytes": 17815,
-      "sha256": "94eaefeb4c7a07f51500b0aa6f44f95e73a6807eb3077388173b34d93009be50"
+      "bytes": 19493,
+      "sha256": "10fd5be3300b5615f2393ed7e4b3c75c366197bc86eed86b8b6d0096e4136537"
     },
     {
       "path": "turntable.mp4",
-      "bytes": 1674122,
-      "sha256": "7900691661ce406a15a90d4487a3ea43029d34774144665816314150f6c97ea1"
+      "bytes": 1766362,
+      "sha256": "a31ba22c4b9f85dd4db582873e40b52f88a59b938b9c4a61eccf9ef5abe9f6ed"
     }
-  ]
+  ],
+  "not_redone": {
+    "library_fidelity.md": "check_library.py was not re-run into the repo: it loads the cached vendor STEP files (some vendor() readers ignore CNT_VENDOR_CAD), and libcad refuses in-repo writes after that. Only the own-reconstruction columns of the rows for QF40-150-C, QF40-150-SRV, QF50-200-C, QF50-200-SRV, GSO-100 and KMQIN-062U-24 were updated, from each part's build('drawing') bounding box; the vendor columns are as check_library.py wrote them at 63a128e"
+  },
+  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

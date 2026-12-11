@@ -4,6 +4,32 @@ Newest at the top. One entry per session or agent run. This log records work and
 approvals are quoted in [`decisions.csv`](../../decisions/decisions.csv) once a person gives them. It is kept inside
 `design/robotics/` while other tasks run in parallel, to merge into the shared log later.
 
+## 2026-12-11: Claude, integration pass on PR 40 (robotics and safety worker), hand-offs R1 to R3
+
+- **Asked for:** the lead of the PR 40 integration pass: apply reconstruction 16's hand-offs (MiR250, MiR Charge
+  48V, ER-FLEX 250 top module) so the robotics model uses them and its checks pass
+  (`design/integrated/fidelity/handoffs-pr40.md`, rows R1 to R3).
+- **Changed:**
+  - `cad/model.py` PARAMS read the top module from `cad/library/enabled-robotics/102450`: arm mount
+    x = -247 (was +258; the tower is at the robot's rear), module 95 kg (was 81.5) at (-144.5, 0, 486)
+    (was (98, 0, 490)).
+  - Stow pose turned 180 deg (base joint pi) so the folded arm lies over the deck; with the base joint at 0 the
+    elbow stood 450 mm behind the robot.
+  - Transport pod (`cad/parts/transport_pod`): x = 235 on the deck's measured 100 mm M6 grid (was -250, inside the
+    tower), bolts at (+/-100, +/-100) (was +/-75 on an assumed 50 mm grid), plate 259 x 218 (was 200 wide), lid
+    hinged on the +y edge (the forearm crossed a lid open on -y by 9 mm). New check `pod_mount`.
+  - Route hub y 2300 -> 2700: the mechanical dock moved 505 mm west with the arm, and its VL-marker came under the
+    hub-to-hotel leg (base 126 mm into it).
+  - Tip-over check: the stowed arm with 12.5 kg, the arm straight out in four directions, and a table of the
+    REQ-707 limits (largest reach per payload, largest payload and lateral acceleration at full reach).
+- **Found:** all eight checks pass (`out/checks.md`). Sample-path tip margin at 0.3 g fell from 24 to 10 mm.
+  12.5 kg at full reach with 0.3 g fails except forward (-104 mm rearward, -77/-71 mm sideways); proposed limits
+  for REQ-707 are in `out/checks.md` and the integration report. They depend on the module's center of mass
+  (an estimate, +/- 36 mm): 36 mm further back shrinks the 2 kg rearward reach from 574 to 355 mm.
+- **Not done:** `out/fidelity.md` (MiR250 reconstruction changed in reconstruction 16) and `out/ur7e-reach.md`
+  were not re-run; `out/sample_path.mp4` and `.gif` were not re-made and still show rev B before this pass (the
+  stills were re-rendered in a second process after the combined `--render` run lost its X server).
+
 ## 2026-12-10: Claude, agent run, fidelity task 6 of 11 ([Actions run 48443841817](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443841817))
 
 - **Asked for:** Sterling, PR 38: make every robotics BOM line faithful (UR12e-1300 and MiR250 from the

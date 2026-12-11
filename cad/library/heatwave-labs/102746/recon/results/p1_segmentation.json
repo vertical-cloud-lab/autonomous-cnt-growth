@@ -1,0 +1,120 @@
+{
+ "image_px": [
+  258,
+  356
+ ],
+ "camera": "recon/results/p1_calibration.json (reference solution)",
+ "classical_vs_model": {
+  "iou": 0.9871,
+  "iou_4x": 0.986,
+  "boundary": {
+   "mean_px": 0.373,
+   "p95_px": 1.0,
+   "max_px": 2.236
+  }
+ },
+ "sam2": {
+  "model": "facebook/sam2.1-hiera-large",
+  "seconds": 12.2,
+  "predicted_iou": [
+   0.1192,
+   0.8978,
+   0.9608
+  ],
+  "chosen": 2,
+  "prompt_box_px": [
+   20.3,
+   10.6,
+   245.9,
+   335.8
+  ],
+  "prompt_points_px": [
+   [
+    132.1,
+    108.6
+   ],
+   [
+    140.5,
+    130.1
+   ],
+   [
+    121.9,
+    216.2
+   ],
+   [
+    198.1,
+    284.8
+   ],
+   [
+    46.8,
+    288.9
+   ],
+   [
+    133.5,
+    94.2
+   ]
+  ]
+ },
+ "sam2_vs_classical": {
+  "iou": 0.9666,
+  "boundary": {
+   "mean_px": 0.848,
+   "p95_px": 2.828,
+   "max_px": 5.0
+  }
+ },
+ "sam2_vs_model": {
+  "iou": 0.9606,
+  "boundary": {
+   "mean_px": 0.96,
+   "p95_px": 2.236,
+   "max_px": 4.0
+  }
+ },
+ "per_part": {
+  "button": {
+   "model_px": 33128,
+   "sam2_iou": 0.9491,
+   "classical_iou": 0.9727,
+   "sam2_covers": 0.9682
+  },
+  "stem": {
+   "model_px": 3803,
+   "sam2_iou": 0.9736,
+   "classical_iou": 0.9813,
+   "sam2_covers": 0.9881
+  },
+  "lead+x": {
+   "model_px": 1161,
+   "sam2_iou": 0.7321,
+   "classical_iou": 0.8682,
+   "sam2_covers": 0.7577
+  },
+  "lead-x": {
+   "model_px": 1224,
+   "sam2_iou": 0.9331,
+   "classical_iou": 0.9189,
+   "sam2_covers": 0.9796
+  }
+ },
+ "depth_anything_v2": {
+  "model": "depth-anything/Depth-Anything-V2-Large-hf",
+  "seconds": 5.3,
+  "rim_pixels": 6513,
+  "floor_pixels": 6905,
+  "rim_fit": {
+   "scale": 1.4738033464153685e-06,
+   "shift": 0.0040037523128893335,
+   "rms_inverse_mm": 7.05888354021714e-06,
+   "correlation": 0.998
+  },
+  "rel_rim_median": 315.3614,
+  "rel_floor_median": 296.2092,
+  "implied_recess_depth_mm": {
+   "median": 1.538,
+   "p16": 1.116,
+   "p84": 1.956
+  },
+  "photometric_floor_depth_mm": 1.312
+ }
+}

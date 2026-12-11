@@ -1,0 +1,321 @@
+{
+ "about": "Correct the FLOW label readings on the front face (y = 0) for each photo's back-projection bias, then average.",
+ "views": {
+  "S4": {
+   "x_bias": {
+    "at x 30.84": -0.24,
+    "at x 91.1": -0.04,
+    "checks": 4
+   },
+   "z_bias": {
+    "at (60, 0)": 0.17,
+    "at (60, 17.66)": 0.39,
+    "checks": 5,
+    "rms_after_fit": 0.042
+   },
+   "corrected": {
+    "recess left end": {
+     "x": 39.31,
+     "z": 12.13
+    },
+    "recess right end": {
+     "x": 81.25,
+     "z": 12.72
+    },
+    "recess top (left)": {
+     "x": 39.34,
+     "z": 16.49
+    },
+    "recess top (right)": {
+     "x": 81.24,
+     "z": 16.76
+    },
+    "recess bottom (left)": {
+     "x": 39.27,
+     "z": 7.77
+    },
+    "recess bottom (right)": {
+     "x": 81.25,
+     "z": 8.66
+    },
+    "arrow shaft start": {
+     "x": 40.99,
+     "z": 11.28
+    },
+    "arrow tip": {
+     "x": 79.26,
+     "z": 10.71
+    },
+    "text top-left": {
+     "x": 52.49,
+     "z": 15.23
+    },
+    "text bottom-right": {
+     "x": 67.58,
+     "z": 12.41
+    },
+    "housing bottom edge (u 206)": {
+     "x": 40.29,
+     "z": 27.03
+    },
+    "housing bottom edge (u 305)": {
+     "x": 60.25,
+     "z": 27.13
+    },
+    "housing bottom edge (u 404)": {
+     "x": 80.05,
+     "z": 27.23
+    }
+   },
+   "recess": {
+    "x0": 39.31,
+    "x1": 81.25,
+    "z0": 8.22,
+    "z1": 16.62
+   },
+   "arrow": {
+    "x0": 40.99,
+    "x_tip": 79.26,
+    "z": 11.0
+   },
+   "housing_bottom": {
+    "z": 27.13,
+    "raw": 27.64,
+    "n": 3
+   },
+   "text": {
+    "x_c": 60.03,
+    "z0": 12.41,
+    "cap": 2.82
+   }
+  },
+  "S5": {
+   "x_bias": {
+    "at x 30.84": -0.88,
+    "at x 91.1": -0.45,
+    "checks": 4
+   },
+   "z_bias": {
+    "at (60, 0)": 0.09,
+    "at (60, 17.66)": 0.2,
+    "checks": 4,
+    "rms_after_fit": 0.02
+   },
+   "corrected": {
+    "recess left end": {
+     "x": 39.84,
+     "z": 13.29
+    },
+    "recess right end": {
+     "x": 82.87,
+     "z": 12.15
+    },
+    "recess top (left)": {
+     "x": 41.3,
+     "z": 17.05
+    },
+    "recess top (right)": {
+     "x": 81.3,
+     "z": 16.31
+    },
+    "recess bottom (left)": {
+     "x": 41.28,
+     "z": 8.85
+    },
+    "arrow shaft start": {
+     "x": 42.47,
+     "z": 11.27
+    },
+    "arrow tip": {
+     "x": 80.46,
+     "z": 11.25
+    },
+    "housing bottom edge (u 304)": {
+     "x": 40.75,
+     "z": 27.22
+    },
+    "housing bottom edge (u 370)": {
+     "x": 60.49,
+     "z": 27.14
+    },
+    "housing bottom edge (u 433)": {
+     "x": 80.24,
+     "z": 27.1
+    }
+   },
+   "recess": {
+    "x0": 39.84,
+    "x1": 82.87,
+    "z0": 8.85,
+    "z1": 16.68
+   },
+   "arrow": {
+    "x0": 42.47,
+    "x_tip": 80.46,
+    "z": 11.26
+   },
+   "housing_bottom": {
+    "z": 27.15,
+    "raw": 27.42,
+    "n": 3
+   }
+  },
+  "S7": {
+   "x_bias": {
+    "at x 30.84": -0.36,
+    "at x 91.1": -0.39,
+    "checks": 4
+   },
+   "z_bias": {
+    "at (60, 0)": 0.2,
+    "at (60, 17.66)": 0.09,
+    "checks": 5,
+    "rms_after_fit": 0.016
+   },
+   "corrected": {
+    "recess left end": {
+     "x": 39.82,
+     "z": 8.83
+    },
+    "recess right end": {
+     "x": 82.29,
+     "z": 8.04
+    },
+    "recess top (left)": {
+     "x": 39.83,
+     "z": 13.1
+    },
+    "recess top (right)": {
+     "x": 82.29,
+     "z": 12.51
+    },
+    "recess bottom (left)": {
+     "x": 39.8,
+     "z": 4.55
+    },
+    "recess bottom (right)": {
+     "x": 82.29,
+     "z": 3.56
+    },
+    "arrow shaft start": {
+     "x": 41.46,
+     "z": 8.2
+    },
+    "arrow tip": {
+     "x": 79.76,
+     "z": 7.34
+    },
+    "housing bottom edge (u 460)": {
+     "x": 40.44,
+     "z": 27.11
+    },
+    "housing bottom edge (u 612)": {
+     "x": 60.36,
+     "z": 27.08
+    },
+    "housing bottom edge (u 760)": {
+     "x": 80.46,
+     "z": 27.08
+    }
+   },
+   "recess": {
+    "x0": 39.82,
+    "x1": 82.29,
+    "z0": 4.06,
+    "z1": 12.8
+   },
+   "arrow": {
+    "x0": 41.46,
+    "x_tip": 79.76,
+    "z": 7.77
+   },
+   "housing_bottom": {
+    "z": 27.09,
+    "raw": 27.12,
+    "n": 3
+   }
+  }
+ },
+ "mean": {
+  "recess": {
+   "x0": 39.66,
+   "x1": 82.14,
+   "z0": 8.54,
+   "z1": 16.65
+  },
+  "arrow": {
+   "x0": 41.64,
+   "x_tip": 79.83,
+   "z": 11.13
+  },
+  "text": {
+   "x_c": 60.03,
+   "z0": 12.41,
+   "cap": 2.82
+  },
+  "housing_bottom": 27.12
+ },
+ "spread": {
+  "recess": {
+   "x0": 0.53,
+   "x1": 1.62,
+   "z0": 0.63,
+   "z1": 0.06
+  },
+  "arrow": {
+   "x0": 1.48,
+   "x_tip": 1.2,
+   "z": 0.26
+  }
+ },
+ "end_screws": {
+  "S7 x = 0.0": {
+   "lower_z": 3.89,
+   "upper_z": 14.17,
+   "raw": [
+    3.83,
+    14.11
+   ],
+   "checks": 1,
+   "bias_at_screws": [
+    -0.06,
+    -0.06
+   ]
+  },
+  "S5 x = 0.0": {
+   "lower_z": 3.75,
+   "upper_z": 13.69,
+   "raw": [
+    3.12,
+    14.22
+   ],
+   "checks": 3,
+   "bias_at_screws": [
+    -0.63,
+    0.53
+   ]
+  },
+  "S4 x = 91.1": {
+   "lower_z": 3.79,
+   "upper_z": 13.94,
+   "raw": [
+    3.83,
+    14.14
+   ],
+   "checks": 3,
+   "bias_at_screws": [
+    0.04,
+    0.2
+   ]
+  },
+  "mean": {
+   "lower_z": 3.81,
+   "upper_z": 13.93,
+   "spread": [
+    0.14,
+    0.48
+   ],
+   "midpoint": 8.87
+  }
+ }
+}

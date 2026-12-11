@@ -6,7 +6,11 @@ link: https://www.mcmaster.com/92196A146/
 price_usd: {low: 5.00, high: 12.00, per: "pack of 100", basis: estimate, date: 2026-12-10}
 used_in: ["design/mechanical: in-situ: probe cell hub to the PHTL-K40-1 shaft's cross holes (2)"]
 frame: "+Z from the head toward the tip; origin at the bearing face under the head."
-vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+vendor_cad:
+  terms: "Not fetched; drawn from the standard."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "92196A146.step", sha256: f2b1c689495c71ac256f93fddd626bd9ab9d336b2d10689334eef324cf817e1b, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.002, 3.008]}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ASME B18.3 No. 6: head 0.226 x 0.138 in., 7/64 in. hex (agent-applied)", confidence: "medium"}

@@ -4,6 +4,100 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: integration pass of the 18 reconstruction runs, PR 40 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48671291126))
+
+- **Asked for:** Sterling's "Integration pass for the 18 reconstructions" comment on PR 40: register the private
+  vendor CAD cache and compare it with the reconstructions, apply every hand-off in the 18 reports, swap the
+  reconstructions into the subsystem models, re-run every check, re-render the stills and the animated
+  assembly (unlisted upload), and write the PR description.
+- **State:** done except where listed under "Open"; every result is agent-proposed and waits for Sterling or Rob.
+  Commits 2749392 (tracker, IGES, `CNT_VENDOR_CAD=off`), db29cdf and 46ee2ab (vendor-file guard), 9300cd5 (shared
+  records), fc78acc (cache registered, McMaster fixes), e846a7f (growth, in-situ and mechanical hand-offs),
+  f7546bb, 76b654f and 3d2f287 (joints and fixes from the makers' files), ddf279b (robotics and safety),
+  d436ca3 (vendor table, replay callout B106), a888e7f (motion check memory), 8f9a405 and e87c9c8 (growth
+  outputs), 5d25af5 (animation, interfaces, HeatWave stage), 850b8bf, 140ffe3, f6e5b7a and 3973782 (manifests,
+  `MANUAL_DOWNLOADS.md`), d9225b3 and 1c3a152 (overview questions 79 to 90, README), b1c7731 and a08da87 (robotics outputs in one run, with the sample-path animation).
+- **Vendor CAD cache (S1):**
+  - All 25 cached files registered in their `part.yaml` (`vendor_cad.files`: name, sha256, transform into our
+    part frame) with `cad/library/register_vendor_cache.py`; the two surface-only files (Agilent IDP-3 STEP,
+    Omron E5CC IGES) are flagged `surfaces_only` and `build("auto")` keeps the reconstruction for them.
+  - Guard: after a process loads a vendor file, `libcad` refuses every image, video, CAD or archive write into
+    the repo (audit hook plus the CadQuery exporter wrappers); render scripts never load vendor files.
+    `cad/library/check_vendor_guard.py` plants six writes (all refused) and fails with `--plant-gap`.
+  - `check_fidelity.py` on all 25: 23 pass outright, 2 explained by their `fidelity_note` (2283T1's chain drawn
+    as loose links in the file, 5537T536's spring clips), 0 fail. Six fixes from the makers' files: 2283T1 holes 76.2 mm apart,
+    91828A251 nut 5.0 mm, IDP-3 exhaust barb (root 9.65, lead-in 2.55; hose starts 18.39 mm out), Z20-10-U
+    busbars (2.5 x 10.0, top at 76.4), the gas panel's M5 nylon-insert nut and 8-32 head, Omron registration.
+    One conflict kept: 5537T67's boss (the STEP draws it 1.2 mm wider than the viewer model; measure a nut).
+  - Committed text gives differences from the makers' files, never their sizes
+    (`design/integrated/fidelity/vendor_vs_reconstruction.md`).
+- **Hand-offs (S2):** all 63 rows of `design/integrated/fidelity/handoffs-pr40.md` applied, answered or deferred
+  with a reason. Highlights:
+  - Growth: CF stacks from Lesker's parts, bolt grips through the mating flange and washers, rotatable ports on
+    -x, -y, -z, KF gap 3.937 and counterbore 2.667, ISO63 gap 3.914, QF40 joints on QF40-150-SRV, pump moved for
+    a once-through S-routed bellows (104.1 mm tightest radius, DEC-327 proposed), MH-QF-B24 drawn as an envelope
+    in checks, the E5CC's mounting adapter a separate part fitted from behind (replay step 3, callout B106).
+  - In-situ: CF joints made up with the gasket crushed 35 %, stud and bolt engagement checked, the G17 window's
+    Kodial glass 4.801 mm behind the knife face for the camera limits, MK2-M5 numbers in IF-07.
+  - Mechanical: load-seat nose limit, 6-32 engagement 6.10 mm, thermocouple bend route, SMPW-K-F jack and leads,
+    and a `--qf50x cad` option that fails as drawn (measure the reducers, M27b).
+  - Robotics and safety: ER-FLEX arm mount at the rear (95 kg, center of mass (-144.5, 486)), transport pod at
+    x 235 on the (+/-100, +/-100) grid, tip-over reach limits proposed in REQ-707's note, safety library sheet
+    honors fidelity notes, reset button at its `panel_hole` datum; the safety STEP is gzipped.
+  - Records: BOM rows (G39 is the Edwards PV40PKA) and re-roll; REQ-514 and REQ-515; RISK-311, 523, 524; IF-01,
+    05, 06, 07, 18, 19 and new IF-21 to IF-23; DEC-327, 522, 523, 710, 910, 984 and 985 proposed; outreach
+    drafts for HeatWave, NETZSCH, Macurco, KLA and Enabled Robotics, none sent.
+- **Checks (S3):**
+  - `check_all.py` at d436ca3 (01:45 to 02:37, with the vendor cache present, so `build("auto")` used the makers'
+    solids). Every model passed: growth 33/33 with 8911 interference pairs and 4 planted faults; in-situ;
+    mechanical; robotics reach, interference, keep-outs, pockets, tip-over, pod mount, clearance and route; safety
+    C1 to C11. Both assembly replays (0 failures), the interfaces (6 pass, 8 known open), trace, BOM roll-up,
+    vendors, safety calculations, bibliography and memo quotes passed too.
+  - It found two kinds of failure, both fixed:
+    - the growth BOM against the model's parts list, because the committed list predated the E5CC adapter split
+      (regenerated in 8f9a405);
+    - seven stale manifests. The growth, HeatWave and integrated outputs were regenerated. The in-situ,
+      mechanical and safety manifests were rewritten with the reason, since only `part.yaml` records, libcad's
+      vendor path and parts they don't use had changed.
+  - Final `check_all.py` at 3973782 (02:51 to 03:36): all 40 checks pass (exit 0). That covers every model, both
+    replays, the interfaces (6 pass, 8 known open), every BOM against its model's parts list, the trace, the memo
+    quotes and all 19 output manifests.
+  - No tracked file matches a cached vendor file, by sha256 in LF and CRLF forms (1993 files hashed).
+  - `check_vendor_guard.py`: 6 of 6 planted writes refused.
+  - Animation motion check: every insertion sweep, room item and the panel's working space is clear. The robot
+    path has 272 contacts under 1.5 mm from frame 970 at the at-line station (IF-17, known), so the render stops
+    the path there.
+  - The first two motion-check runs died at 5 and 7 GB because the sweeps rebuilt every growth part's collision
+    tree (about 5 million triangles, 0.5 GB per million). They now share the robot check's trees (a888e7f) and
+    the run fits in 7 GB.
+- **Renders (S4), all with `CNT_VENDOR_CAD=off` (no vendor file rendered):**
+  - growth stills, the load-grow animation, the bench still and the assembly document (8f9a405);
+  - the HeatWave stage (5d25af5);
+  - the integrated animation, its stills and GIF (5d25af5), uploaded unlisted as
+    [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI). The upload token can't edit playlists, so
+    Sterling adds it to the design-progression playlist (overview question 89);
+  - the robotics outputs in one run at 1c3a152 (b1c7731), including the sample-path animation with the ER-FLEX
+    arm at the rear. Its checks, IK and parts list came out identical to the committed ones, and its STEP parts
+    differ only in their timestamps.
+
+  The in-situ, mechanical, robotics and safety stills were redrawn with the reconstructions in S2 (e846a7f,
+  ddf279b). The integrated money box's "Steps" label still overlaps its text, as it did before this pass
+  (cosmetic).
+- **Open (overview questions 79 to 90; PR 40's description):**
+  - GD-6 hydrogen listing (REQ-906);
+  - MTI's flanges and flammable gas (RISK-311);
+  - the coupon against the heated field (IF-01);
+  - the single top port (IF-07);
+  - tip-over limits and the module's weight (REQ-707, POC-705);
+  - the KF50 to KF40 reducer length (M27b);
+  - the 5537T67 boss;
+  - the G200X lid height;
+  - the charger size (DEC-710);
+  - seven proposed decisions;
+  - two parts without BOM lines (E53-COV17, SMCL);
+  - the safety room's robot column (it still stands at the base center);
+  - the cell-stand cradles' 0.38 mm gap under the 4.5 in. flanges.
+
 ## 2026-12-10: integration pass of the eleven fidelity runs ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48481344973))
 
 - **Asked for:** Sterling's "Fidelity integration pass" comment on PR 38: fold the eleven fidelity reports

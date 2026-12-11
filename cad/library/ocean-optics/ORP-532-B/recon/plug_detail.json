@@ -1,0 +1,670 @@
+{
+ "view": "P1",
+ "box_px": [
+  154,
+  0,
+  487,
+  226
+ ],
+ "model_zones_used": [
+  [
+   "band",
+   -66.99,
+   -62.59,
+   4.65
+  ],
+  [
+   "nut",
+   -78.59,
+   -66.99,
+   4.245
+  ],
+  [
+   "sleeve",
+   -98.49,
+   -78.59,
+   3.38
+  ],
+  [
+   "taper",
+   -101.89,
+   -98.49,
+   2.94
+  ],
+  [
+   "armor",
+   -140.0,
+   -101.89,
+   2.5
+  ]
+ ],
+ "per_plug": {
+  "excitation": {
+   "pixels": 12292,
+   "knurl": {
+    "flutes_best": 31,
+    "flutes_top3": [
+     31,
+     32,
+     30
+    ],
+    "knurl_slices_z": [
+     -74.25,
+     -67.75
+    ],
+    "best_n_per_slice": {
+     "-74.25": 31,
+     "-67.75": 22
+    }
+   },
+   "armor": {
+    "window_z": [
+     -113.29,
+     -103.29
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      0.654
+     ],
+     [
+      70,
+      2.414
+     ],
+     [
+      80,
+      2.432
+     ],
+     [
+      90,
+      2.516
+     ],
+     [
+      100,
+      2.516
+     ],
+     [
+      110,
+      2.401
+     ],
+     [
+      120,
+      2.669
+     ],
+     [
+      130,
+      2.632
+     ],
+     [
+      140,
+      2.58
+     ],
+     [
+      150,
+      2.708
+     ],
+     [
+      160,
+      3.996
+     ]
+    ],
+    "median_full_period": 2.548,
+    "half_period_bands": [
+     60
+    ]
+   },
+   "sleeve_dark_blobs": [
+    {
+     "z": -93.35,
+     "theta_deg": 170.6,
+     "z_extent": 2.0,
+     "cells": 136,
+     "contrast": 41.0
+    }
+   ]
+  },
+  "collection": {
+   "pixels": 11101,
+   "knurl": {
+    "flutes_best": 30,
+    "flutes_top3": [
+     30,
+     31,
+     29
+    ],
+    "knurl_slices_z": [
+     -73.75,
+     -73.25,
+     -72.75,
+     -72.25,
+     -71.75,
+     -71.25,
+     -70.75,
+     -70.25,
+     -69.75,
+     -69.25,
+     -68.75,
+     -67.75
+    ],
+    "best_n_per_slice": {
+     "-73.75": 31,
+     "-73.25": 32,
+     "-72.75": 31,
+     "-72.25": 32,
+     "-71.75": 31,
+     "-71.25": 31,
+     "-70.75": 30,
+     "-70.25": 30,
+     "-69.75": 29,
+     "-69.25": 29,
+     "-68.75": 29,
+     "-67.75": 33
+    }
+   },
+   "armor": {
+    "window_z": [
+     -113.29,
+     -103.29
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      3.996
+     ],
+     [
+      70,
+      3.996
+     ],
+     [
+      80,
+      2.152
+     ],
+     [
+      90,
+      2.341
+     ],
+     [
+      100,
+      2.28
+     ],
+     [
+      110,
+      2.336
+     ],
+     [
+      120,
+      2.383
+     ],
+     [
+      130,
+      1.183
+     ],
+     [
+      140,
+      1.233
+     ],
+     [
+      150,
+      2.445
+     ],
+     [
+      160,
+      2.555
+     ]
+    ],
+    "median_full_period": 2.383,
+    "half_period_bands": [
+     130,
+     140
+    ]
+   },
+   "sleeve_dark_blobs": [
+    {
+     "z": -93.44,
+     "theta_deg": 73.0,
+     "z_extent": 1.2,
+     "cells": 68,
+     "contrast": 39.3
+    }
+   ]
+  }
+ },
+ "per_plug_steps_P1": {
+  "excitation": {
+   "z_step": -82.14,
+   "z_armor_start": -102.35,
+   "blur_mm": 1.6,
+   "diameters_with_pose_offset": [
+    7.25,
+    5.7,
+    3.75
+   ]
+  },
+  "collection": {
+   "z_step": -80.56,
+   "z_armor_start": -100.55,
+   "blur_mm": 2.88,
+   "diameters_with_pose_offset": [
+    9.54,
+    7.77,
+    4.27
+   ]
+  }
+ },
+ "per_plug_steps_local": {
+  "P1": {
+   "collection": {
+    "nut_step": {
+     "z": -78.55,
+     "sigma_fit": 0.03,
+     "window_spread": [
+      -78.62,
+      -78.53
+     ],
+     "blur_mm": 1.24,
+     "levels_with_pose_offset": [
+      4.818,
+      4.111
+     ],
+     "slopes_per_mm": [
+      0.0013,
+      0.017
+     ],
+     "rms_mm": 0.014,
+     "window": [
+      -90.0,
+      -68.0
+     ],
+     "samples": 87
+    },
+    "armor_start": {
+     "z": -100.19,
+     "sigma_fit": 0.06,
+     "window_spread": [
+      -100.32,
+      -100.13
+     ],
+     "blur_mm": 1.63,
+     "levels_with_pose_offset": [
+      3.661,
+      2.501
+     ],
+     "slopes_per_mm": [
+      0.0253,
+      0.0406
+     ],
+     "rms_mm": 0.025,
+     "window": [
+      -110.0,
+      -90.0
+     ],
+     "samples": 79
+    }
+   },
+   "excitation": {
+    "nut_step": {
+     "z": -82.18,
+     "sigma_fit": 0.1,
+     "window_spread": [
+      -82.8,
+      -82.04
+     ],
+     "blur_mm": 2.73,
+     "levels_with_pose_offset": [
+      3.853,
+      2.61
+     ],
+     "slopes_per_mm": [
+      -0.0282,
+      -0.0274
+     ],
+     "rms_mm": 0.014,
+     "window": [
+      -93.0,
+      -73.5
+     ],
+     "samples": 77
+    },
+    "armor_start": {
+     "z": -103.13,
+     "sigma_fit": 0.06,
+     "window_spread": [
+      -103.5,
+      -103.07
+     ],
+     "blur_mm": 2.02,
+     "levels_with_pose_offset": [
+      2.85,
+      1.535
+     ],
+     "slopes_per_mm": [
+      0.0041,
+      -0.0597
+     ],
+     "rms_mm": 0.019,
+     "window": [
+      -112.0,
+      -92.0
+     ],
+     "samples": 79
+    }
+   }
+  },
+  "P2": {
+   "collection": {
+    "nut_step": {
+     "z": -78.97,
+     "sigma_fit": 0.8,
+     "window_spread": [
+      -79.11,
+      -78.73
+     ],
+     "blur_mm": 0.35,
+     "levels_with_pose_offset": [
+      4.307,
+      3.907
+     ],
+     "slopes_per_mm": [
+      0.0117,
+      0.0241
+     ],
+     "rms_mm": 0.485,
+     "window": [
+      -90.0,
+      -68.0
+     ],
+     "samples": 87
+    },
+    "armor_start": {
+     "z": -99.68,
+     "sigma_fit": 0.18,
+     "window_spread": [
+      -99.45,
+      -98.77
+     ],
+     "blur_mm": 1.89,
+     "levels_with_pose_offset": [
+      3.368,
+      2.226
+     ],
+     "slopes_per_mm": [
+      0.0387,
+      0.0376
+     ],
+     "rms_mm": 0.062,
+     "window": [
+      -110.0,
+      -90.0
+     ],
+     "samples": 79
+    }
+   },
+   "excitation": {
+    "nut_step": {
+     "z": -81.02,
+     "sigma_fit": 0.41,
+     "window_spread": [
+      -81.46,
+      -80.69
+     ],
+     "blur_mm": 2.37,
+     "levels_with_pose_offset": [
+      4.1,
+      3.019
+     ],
+     "slopes_per_mm": [
+      -0.0254,
+      -0.0148
+     ],
+     "rms_mm": 0.058,
+     "window": [
+      -93.0,
+      -73.5
+     ],
+     "samples": 77
+    },
+    "armor_start": {
+     "z": -102.67,
+     "sigma_fit": 0.17,
+     "window_spread": [
+      -102.82,
+      -102.21
+     ],
+     "blur_mm": 1.57,
+     "levels_with_pose_offset": [
+      2.953,
+      1.885
+     ],
+     "slopes_per_mm": [
+      0.0299,
+      -0.0785
+     ],
+     "rms_mm": 0.073,
+     "window": [
+      -112.0,
+      -92.0
+     ],
+     "samples": 79
+    }
+   }
+  },
+  "note": "P2 is the P1 photograph at 0.400 scale (a resolution check). The flat-level fit above put the collection step at -80.56 with a 2.88 mm blur because that plug's sleeve profile slopes; the local fit is used."
+ },
+ "taper_P1_collection": {
+  "view": "P1",
+  "plug": "collection",
+  "blur_fixed_mm": 1.24,
+  "taper_len": 3.39,
+  "taper_sigma_fit": 0.29,
+  "armor_start_z": -101.89,
+  "taper_start_z": -98.51,
+  "rms_mm": 0.0257,
+  "rms_profile_T_rms_armorstart": [
+   [
+    0.0,
+    0.0364,
+    -100.6
+   ],
+   [
+    1.0,
+    0.0303,
+    -100.79
+   ],
+   [
+    2.0,
+    0.028,
+    -101.26
+   ],
+   [
+    3.0,
+    0.026,
+    -101.72
+   ],
+   [
+    4.0,
+    0.0264,
+    -102.16
+   ],
+   [
+    5.0,
+    0.031,
+    -102.57
+   ],
+   [
+    6.0,
+    0.0389,
+    -102.95
+   ]
+  ]
+ },
+ "same_photograph": {
+  "P1_to_P2": {
+   "matches": 138,
+   "inliers": 115,
+   "rms_px": 0.3,
+   "scale": 0.4,
+   "rotation_deg": -0.01,
+   "shift_px": [
+    204.8,
+    123.5
+   ]
+  },
+  "P3_to_P4": {
+   "matches": 72,
+   "inliers": 64,
+   "rms_px": 0.55,
+   "scale": 1.1221,
+   "rotation_deg": -0.01,
+   "shift_px": [
+    0.9,
+    18.3
+   ]
+  }
+ },
+ "video_unit_V2_6.5": {
+  "excitation": {
+   "armor": {
+    "window_z": [
+     -113.29,
+     -103.29
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      1.875
+     ],
+     [
+      70,
+      1.95
+     ],
+     [
+      80,
+      1.998
+     ],
+     [
+      90,
+      2.042
+     ],
+     [
+      100,
+      1.974
+     ],
+     [
+      110,
+      1.983
+     ],
+     [
+      120,
+      2.042
+     ],
+     [
+      130,
+      2.001
+     ],
+     [
+      140,
+      2.104
+     ],
+     [
+      150,
+      0.737
+     ],
+     [
+      160,
+      3.378
+     ]
+    ],
+    "median_full_period": 1.999,
+    "half_period_bands": [
+     150
+    ]
+   },
+   "knurl_flutes_best": 34,
+   "knurl_flutes_top3": [
+    34,
+    33,
+    35
+   ]
+  },
+  "collection": {
+   "armor": {
+    "window_z": [
+     -113.29,
+     -103.29
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      3.996
+     ],
+     [
+      70,
+      3.996
+     ],
+     [
+      80,
+      2.637
+     ],
+     [
+      90,
+      0.661
+     ],
+     [
+      100,
+      0.681
+     ],
+     [
+      110,
+      1.948
+     ],
+     [
+      120,
+      1.942
+     ],
+     [
+      130,
+      1.897
+     ],
+     [
+      140,
+      1.953
+     ],
+     [
+      150,
+      2.067
+     ],
+     [
+      160,
+      2.17
+     ]
+    ],
+    "median_full_period": 2.067,
+    "half_period_bands": [
+     90,
+     100
+    ]
+   },
+   "knurl_flutes_best": 20,
+   "knurl_flutes_top3": [
+    20,
+    21,
+    22
+   ]
+  },
+  "note": "hexagonal sleeves (flat facets and lengthwise edges at 0:06.5 and 0:09.0), no hole seen; the knurl count is unreliable here (6 px per flute)"
+ },
+ "closed_loop_on_render": {
+  "model": {
+   "flutes": 30,
+   "armor_pitch": 2.45
+  },
+  "excitation": {
+   "flutes_best": 31,
+   "armor_median_full_period": 2.455
+  },
+  "collection": {
+   "flutes_best": 31,
+   "armor_median_full_period": 2.45
+  }
+ }
+}

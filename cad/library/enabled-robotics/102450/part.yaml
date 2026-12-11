@@ -1,56 +1,100 @@
 part_number: "102450"
 vendor: MiR / Universal Robots authorized distributor (inside the MC250 package, BOM R1)
+vendor_slug: enabled-robotics
 manufacturer: Enabled Robotics (MiR Go partner)
 description: >-
-  ER-FLEX 250 top module for a UR arm on the MiR250 (product no. 102450; ESD version 102550): a load deck over
-  the whole MiR250 and a tower at one end that carries the arm, its controller and power, an emergency stop and a
-  status light. This is the top module of MiR's MC250 package.
+  ER-FLEX 250 top module for a UR arm on the MiR250 (product no. 102450 with the UR12e; ESD version 102550): a
+  load deck over the whole MiR250 and a tower at the robot's rear that carries the arm, its controller and power,
+  two emergency stops, a status light and the teach pendant. This is the top module of MiR's MC250 package.
 link: https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250
 used_in: [design/robotics R1 (top_module)]
+units: mm
 frame: >-
-  The MiR250's robot frame: origin on the floor under the center of the footprint, +x forward, +z up. The tower is
-  drawn at the +x end.
+  The MiR250's robot frame: origin on the floor under the center of the footprint, +x forward, +y left, +z up.
+  The tower is at the rear (-x).
 cad_source:
   vendor_cad: >-
     None public: Enabled Robotics' download center is a members area (not used). Reconstruction from the spec
-    sheet's drawing and dimensions, MiR's MC250 page and product photos.
-  sources:
-    - id: er-flex-spec
-      url: https://www.enabled-robotics.com/_files/ugd/cbc0bc_6034fc5be6dc431a9b1f52ee2f4aa48e.pdf
-      what: "'Foot print 80 x 58 cm', 'Load space 51,6 x 56 cm', drawing heights 836 and 357 mm, weight 209-229 kg"
-    - id: er-flex-brochure
-      url: https://a.storyblok.com/f/230581/x/d0ca6fe97f/er-flex-brochure-2024_digital.pdf
-      what: product photos (tower at one end, e-stop, light band)
-    - id: mir-mc250
-      url: https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250
-      what: "'Fixing plate with M6 threads' on the load deck"
-    - id: mir250-ug
-      url: https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf
-      what: "top-module mounting on the MiR250: 4 x M8 at (+/-235, +/-145) (fig. 15.1)"
-reconstruction:
-  - {feature: "footprint 800 x 580", source: er-flex-spec, confidence: high}
-  - {feature: "deck top 357 above the floor (57 above the MiR250)", source: "er-flex-spec drawing", confidence: high}
-  - {feature: "tower top (arm mounting face) 836 above the floor", source: "er-flex-spec drawing", confidence: high}
-  - {feature: "load space 516 x 560 behind the tower; tower 284 long (800 - 516), 560 wide", source: "er-flex-spec; tower width assumed equal to the load space (photos)", confidence: medium}
-  - {feature: "arm on the tower's center, 258 forward of the footprint center", source: "derived (tower center); which end of the MiR250 the tower sits on is not dimensioned", confidence: medium}
-  - {feature: "deck M6 fixing holes on a 50 mm grid (90 holes)", source: "mir-mc250 ('M6 threads'); pitch assumed from photos", confidence: low}
-  - {feature: "4 x M8 x 30 screws into the MiR250's top-module holes at (+/-235, +/-145)", source: mir250-ug, confidence: high}
-  - {feature: "arm mount on the tower top: UR base pattern, 4 x M8 tapped 16 deep on Ø170 at 45 deg, Ø8 pin hole and 8 x 13 slot 120 apart, 10 off the center line", source: "UR10e manual section 6.1 (universal-robots/ur12e-1300); the module is built for UR arms", confidence: medium}
-  - {feature: "e-stop (Ø40 mushroom) on the tower's top front corner, light band 25 mm below the tower top", source: "brochure photos; sizes assumed", confidence: low}
+    sheet, the brochure's and MiR's renders (calibrated) and the unboxing video.
+  own_model: "build.py parts(), build(detail), mass_budget(); fitting scripts in ../../mobile-industrial-robots/recon/"
+sources:   # third-party images and video are cited, never committed (../../mobile-industrial-robots/recon/SOURCES.md)
+  - {id: SPEC, source: "ER-FLEX spec sheet, https://www.enabled-robotics.com/_files/ugd/cbc0bc_6034fc5be6dc431a9b1f52ee2f4aa48e.pdf (Wayback copy 20251015155725; the live URL returns 403)", gives: "footprint 80 x 58 cm, load space 51.6 x 56 cm, drawing heights 836 and 357, weight 209 to 229 kg over arm options UR7e to UR15 and UR8 Long, product numbers (102450/102550 = UR12e), transport payload up to 165 kg, alpha-masked render", confidence: high}
+  - {id: BRO, source: "ER-FLEX brochure 2024, https://a.storyblok.com/f/230581/x/d0ca6fe97f/er-flex-brochure-2024_digital.pdf", gives: "three alpha-masked renders: br001 on p. 1, br004 on p. 2 and br019 on p. 4 (pdfimages image numbers 1, 4 and 19)", confidence: high}
+  - {id: MIR, source: "MiR MC250 page, https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250", gives: "'Fixing plate with M6 threads'; exploded render ef-250-ur16e-front-right-split.png", confidence: high}
+  - {id: UG, source: "MiR250 User Guide 2.1 Fig 15.1", gives: "4 x M8 at (+/-235, +/-145) into the MiR250", confidence: high}
+  - {id: VID, source: "Enabled Robotics 'Unboxing the ER-FLEX', https://www.youtube.com/watch?v=iJVw1z8hCdw (1080p, 63 s), fetched through the lab Pi", gives: "real robot: deck in front and tower behind while it drives off the pallet (0:29 to 0:35); teach pendant docked on the tower's rear face with the two power buttons (0:20 to 0:24); frame 0:33 used for a calibrated fit", confidence: high}
+  - {id: UR, source: "UR10e/UR12e manual section 6.1 (universal-robots/ur12e-1300 part)", gives: "UR base pattern on the tower top", confidence: medium}
+
+method: >-
+  Silhouette analysis-by-synthesis: a pinhole camera per view (look-at parameters and focal length, principal
+  point at the image center), every triangle rasterized, IoU inside a region of interest that excludes the arm,
+  plus symmetric contour distance; grid initialization by bounding-box matching, then Nelder-Mead at increasing
+  resolution. Five renders were fitted jointly: one camera each and shared module parameters (tower length,
+  width, rear face, front bevel; deck length, width, underside), with the MiR250 body from DFKI's mesh. The deck
+  holes were found as difference-of-Gaussian blobs and back-projected onto the deck plane (pitch from pairwise
+  differences); the UR base center was triangulated from two views. The final CAD was then projected into every
+  view with the camera refit (recon/validate.py) and into a real video frame segmented with SAM 2.
+
+fitted_dimensions:   # value +/- 1 sigma; spread = range over views and +/- 1 px edge perturbation
+  tower_length: {value: 297.5, sigma: 3.0, basis: "joint fit; independent fits of the two opposite views 297.6 and 297.5; br004 (p. 2) 283 and br019 (p. 4) 306 (weaker views)"}
+  tower_width: {value: 520.7, sigma: 5.0, basis: "joint fit; erspec 519.6 +/- 1.7"}
+  tower_rear_x: {value: -389.8, sigma: 2.0, basis: "joint fit (flush with the deck's rear edge)"}
+  tower_front_x: {value: -92.3, sigma: 4.0, basis: "rear x + length"}
+  tower_front_bevel: {value: 14.9, sigma: 5.0, basis: "joint fit, 45 deg bevels on the front vertical edges"}
+  deck_x: {value: [-389.8, 390.1], sigma: 2.0, basis: "joint fit"}
+  deck_width: {value: 551.8, sigma: 3.0, basis: "joint fit"}
+  deck_underside_z: {value: 303.0, sigma: 2.0, basis: "joint fit (on the MiR250's top cover)"}
+  deck_top_z: {value: 357, basis: "SPEC drawing (fixed)"}
+  tower_top_z: {value: 836, basis: "SPEC drawing (fixed)"}
+  load_length: {value: 482.4, sigma: 4.0, basis: "deck front minus tower front; the spec sheet says 516. Its drawn 516 arrow spans the same two features (back-projected 478 on the deck-edge plane; the 580, 800 and 357 arrows come out 5 to 12 % short of their labels, so the arrows are not to scale): ../../mobile-industrial-robots/recon/erspec_arrows.json"}
+  deck_grid: {value: "M6 on a 100 mm grid: columns x = -65, 35, 135, 235, 335; rows y = -200..200; front pair (365, +/-100)", basis: "blobs in the spec render (28) and MiR's exploded render (24); pitch from pairwise-difference histograms; absolute position +/- 15 mm (mean offsets 15.6 and -3.8 mm between views)", confidence: medium}
+  arm_mount: {value: [-247.0, 0.0, 836.0], sigma: [6.0, 5.0, 2.0], basis: "UR base center triangulated from the spec render and brochure p. 1: (-247.4, 8.5, 834.1), ray gap 16 mm; the tower center is -241"}
+  estops: {value: "two, on 45 deg faces at both top front corners of the tower", basis: "renders and video", confidence: high}
+  pendant: {value: "UR teach pendant (300 x 231) docked on the tower's rear face, z 520 to 751", basis: "video 0:20 to 0:24; height estimate", confidence: medium}
+  light_band: {value: "z 796 to 811 around the tower", basis: "renders; height estimate", confidence: low}
+
 mass_properties:
-  mass_kg: 81.5
-  basis: "spec sheet 209-229 kg for the whole package minus the MiR250 (94 kg) and the UR12e (33.5 kg), lower end"
-  com_mm: [98, 0, 490]
-  com_basis: "estimate: 60 % of the module's mass in the tower, 40 % in the deck"
+  mass_kg: 95.0
+  mass_sigma_kg: 3.0
+  basis: "SPEC weight 209 to 229 kg is the whole robot over its arm options: 209 - 94 (MiR250) - 20.6 (UR7e) = 94.4 and 229 - 94 - 40 (UR15) = 95.0; includes the UR control box, pendant and electronics, not the arm"
+  com_mm: [-144.5, 0.0, 486.0]
+  com_sigma_mm: [36, 9, 43]
+  com_basis: "estimate (mass_budget()): tower assembly 60 +/- 15 % of the mass at (-241, 0, 590), deck at (0, 0, 330); Monte Carlo over those"
+  tower_kg: 57
+  deck_kg: 38
+  checks: >-
+    MiR's payload envelope (UG Fig 19.1, 1.2 m/s): module plus a folded UR12e (128.5 kg) has its center of mass at
+    x = -171, z = 629, behind the 150 kg envelope's rear limit (x = -104). Either the module's mass sits further
+    forward than estimated (it would need x >= -54) or the MC250 runs under its own, slower limits.
+
+intrinsics_and_views:   # pinhole, principal point at the image center; renders have no lens distortion
+  - {view: "spec-sheet render (1680 x 2240)", f_px: 4052, joint_fit_iou: 0.986, joint_fit_contour_px: 2.8, final_cad_iou: 0.969, final_cad_contour_px: 5.8}
+  - {view: "brochure br001, p. 1 (1299 x 1613)", f_px: 3634, joint_fit_iou: 0.976, joint_fit_contour_px: 3.7, final_cad_iou: 0.959, final_cad_contour_px: 5.8}
+  - {view: "brochure br004, p. 2 (1500 x 2195)", f_px: 4520, joint_fit_iou: 0.966, joint_fit_contour_px: 7.3, final_cad_iou: 0.957, final_cad_contour_px: 9.4}
+  - {view: "brochure br019, p. 4 (1023 x 1292)", f_px: 2586, joint_fit_iou: 0.959, joint_fit_contour_px: 4.6, final_cad_iou: 0.944, final_cad_contour_px: 5.6}
+  - {view: "MiR exploded render (1680 x 2240)", f_px: 4566, joint_fit_iou: 0.944, joint_fit_contour_px: 8.5, final_cad_iou: 0.930, final_cad_contour_px: 9.3, note: "module lifted 147 mm in the render; drop shadow in the alpha"}
+  - {view: "real frame, unboxing video 0:33 (1920 x 1080)", f_px: 3057, final_cad_iou: 0.954, final_cad_contour_px: 11.0, note: "SAM 2.1 hiera-small mask (score 0.92); VGGT-1B gives f = 1503 px (1491 to 1526 over 8 frames), and with it IoU 0.947; the arm hides the tower's front face here, so this view does not fit the tower length"}
+reprojection:
+  deck_holes: {spec_render: "27 of 28 blobs matched, 11.3 mm RMS after a 15.6 mm common offset (12.0 px RMS, 17.6 px max)", exploded_render: "22 of 24 matched, 12.9 mm RMS after a 3.8 mm common offset (10.1 px RMS, 30.0 px max)"}
+  ur_base_center: {spec_render_px: 6.6, brochure_p1_px: 3.7}
+  note: "the final CAD's IoU is lower than the joint fit's because the joint fit used DFKI's MiR250 mesh; the MiR250 CAD differs most in the lower hull"
+
 datums:
-  arm_mount: {origin: [258.0, 0.0, 836.0], normal: [0, 0, 1], mates: "universal-robots/ur12e-1300 base (4 x M8 on Ø170)"}
-  load_deck: {origin: [-142.0, 0.0, 357.0], normal: [0, 0, 1], note: "M6 grid; design/robotics/cad/parts/transport_pod bolts here"}
+  arm_mount: {origin: [-247.0, 0.0, 836.0], normal: [0, 0, 1], mates: "universal-robots/ur12e-1300 base (4 x M8 on diameter 170)"}
+  load_deck: {origin: [148.9, 0.0, 357.0], normal: [0, 0, 1], note: "center of the load area in front of the tower; M6 on the 100 mm grid"}
   mir_interface: {origin: [0, 0, 300.0], normal: [0, 0, -1], mates: "mobile-industrial-robots/mir250 top_surface (4 x M8)"}
 key_dimensions:
-  - {name: footprint, model: "800 x 580", reference: "spec sheet 80 x 58 cm", difference: "0 %"}
+  - {name: footprint, model: "780 x 552 deck on the 800 x 580 MiR250", reference: "spec sheet 80 x 58 cm (the robot)", difference: "deck 2.5 % shorter, 4.9 % narrower than the robot"}
   - {name: deck height, model: 357, reference: "spec sheet drawing 357", difference: "0 %"}
   - {name: tower height, model: 836, reference: "spec sheet drawing 836", difference: "0 %"}
+  - {name: load length, model: 482, reference: "spec sheet 516", difference: "-6.6 % (measured)"}
+  - {name: load width, model: 552, reference: "spec sheet 560", difference: "-1.4 %"}
+changes_for_integration:   # design/robotics and the interfaces read this part; none of these files were edited here
+  - "Tower and arm at the REAR: arm mount x = -247 +/- 6 (design/robotics PARAMS arm_mount_x = +258)."
+  - "Module mass 95 +/- 3 kg (PARAMS module_mass 81.5), center of mass (-145, 0, 486) (PARAMS module_com_x 98, module_com_z 490)."
+  - "Deck grid 100 mm, not 50: the transport pod's bolt pattern and POD_XY (-250, 0) must move; x = -250 is inside the tower now (load area x -92 to +390)."
+  - "With this geometry the robotics model's pockets check fails (arm links 31 to 203 mm into the module) until the arm and pod move; reach, interference, keepout, tipping, clearance and route pass."
 open_items:
-  - Which end of the MiR250 carries the tower, and the arm's exact position on it (Enabled Robotics' drawing).
-  - The deck's M6 grid pitch and plate thickness.
-  - The module's mass split and center of mass (the tip-over check uses the estimate above).
+  - "Load length 482 measured vs 516 on the spec sheet. The spec drawing's 516 arrow runs from the tower's front face to the deck's front edge, the features measured 482 apart; 516 would need the tower's front recessed about 34 mm at the deck, which no view shows (the silhouettes could not see it). Measure on a unit."
+  - "The module's mass split (tower vs deck) and so its center of mass: ask Enabled Robotics, or weigh the robot on four scales."
+  - "MiR's payload envelope vs the module's rear-heavy center of mass (above)."

@@ -1,0 +1,50 @@
+{
+ "k": 0.9671887272262696,
+ "axis_xy": [
+  -0.3985524656941019,
+  0.40744248702925073
+ ],
+ "T": 18.93085320611604,
+ "circles": {
+  "cover_bottom_edge": {
+   "R": 59.14,
+   "R_sd": 0.67,
+   "z_above_plate_top": 10.05,
+   "z_sd": 0.29,
+   "rms_px": 0.32,
+   "n_points": 12
+  },
+  "spigot_bottom": {
+   "R": 56.28,
+   "R_sd": 0.65,
+   "z_above_plate_top": 5.11,
+   "z_sd": 0.28,
+   "rms_px": 0.44,
+   "n_points": 12
+  },
+  "ring_top_outer": {
+   "R": 60.26,
+   "R_sd": 0.9,
+   "z_above_plate_top": 5.33,
+   "z_sd": 0.39,
+   "rms_px": 0.67,
+   "n_points": 12
+  },
+  "ring_bottom": {
+   "R": 60.08,
+   "R_sd": 0.75,
+   "z_above_plate_top": 0.2,
+   "z_sd": 0.32,
+   "rms_px": 0.57,
+   "n_points": 12
+  },
+  "gasket_outer": {
+   "R": 62.77,
+   "R_sd": 3.1,
+   "z_above_plate_top": 0.36,
+   "z_sd": 1.36,
+   "rms_px": 2.65,
+   "n_points": 15
+  }
+ }
+}

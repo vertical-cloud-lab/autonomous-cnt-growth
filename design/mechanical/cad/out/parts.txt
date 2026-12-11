@@ -51,6 +51,8 @@ reed_active
 reed_reference
 reed_sensor
 probe_thermocouple
+probe_tc_jack
+probe_tc_leads
 atline_base
 iso_feet
 screw_specimen_riser_1

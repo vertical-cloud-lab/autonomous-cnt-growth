@@ -1,7 +1,8 @@
 """Library parts of the control and safety hardware (fidelity task 7): generate, check and render.
 
     /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --regenerate   # needs the vendor cache
-    /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check        # reconstruction vs vendor file
+    /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --out /tmp/lib-check  # vs vendor file
+    CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet  # committed sheet
     xvfb-run -a /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --render
 
 --regenerate reads vendor_parts.json and each part's cached vendor STEP (cad/library/fetch_vendor_cad.py
@@ -10,7 +11,12 @@ DIN-rail device; the radius profile of a round device) and writes the part's par
 in the shared library format (cad/library/README.md). The reconstruction in build.py is that measured
 silhouette or profile, so the committed fallback matches the vendor envelope without committing the
 vendor file. --check compares build("drawing") with build("vendor") and with the maker's drawing and
-writes design/safety/out/cad/library_fidelity.md. --render writes each part's render.png and --sheet (also run by
+writes design/safety/out/cad/library_fidelity.md (limit 2 %; a part past it whose part.yaml gives a
+`fidelity_note` counts as explained, as in cad/library/check_fidelity.py; part.yaml `fidelity` rows may give
+the reference as drawing_mm or published_mm, and `fidelity` may also be a mapping or a sentence). With
+CNT_VENDOR_CAD=off it loads no vendor file, so the committed sheet carries no number measured on a maker's
+file; run it without, with --out in /tmp, for the reconstruction-vs-vendor gate. --render
+writes each part's render.png and --sheet (also run by
 --render) their contact sheet, out/cad/library_renders.png. Units mm.
 """
 from __future__ import annotations
@@ -18,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -395,17 +402,59 @@ def pct(a, b):
     return 100.0 * (a - b) / b
 
 
-def check():
+def _num(v):
+    """A diff_pct as a float, or None (missing, or text such as 'n/a')."""
+    try:
+        return None if v is None else float(str(v).replace("%", "").strip())
+    except ValueError:
+        return None
+
+
+def fidelity_rows(y: dict) -> tuple[list[dict], str]:
+    """part.yaml `fidelity` as a list of rows, whatever its form, and any free text it carries.
+
+    The library has three forms: a list of rows (feature, drawing_mm or published_mm, model_mm, diff_pct), a mapping
+    (one row, or feature name -> row or text), and a sentence (waveshare/PI5-CASE-DIN-RAIL-B). The reference value is
+    drawing_mm, else published_mm, so both spellings read the same."""
+    f = y.get("fidelity")
+    rows, text = [], ""
+    if isinstance(f, list):
+        rows = [dict(q) for q in f if isinstance(q, dict)]
+        text = "; ".join(str(q) for q in f if not isinstance(q, dict))
+    elif isinstance(f, dict):
+        if "feature" in f or "diff_pct" in f:
+            rows = [dict(f)]
+        else:
+            for k, v in f.items():
+                if isinstance(v, dict):
+                    rows.append({"feature": str(v.get("feature", k)), **{kk: vv for kk, vv in v.items() if kk != "feature"}})
+                else:
+                    text += ("; " if text else "") + f"{k}: {v}"
+    elif f:
+        text = str(f)
+    for q in rows:
+        q["feature"] = str(q.get("feature", ""))
+        q["ref_mm"] = q.get("drawing_mm", q.get("published_mm"))
+    return rows, text
+
+
+def check(out=OUT):
     rows, worst_v, worst_d = [], 0.0, 0.0
+    vendor_off = os.environ.get("CNT_VENDOR_CAD", "").strip().lower() == "off"
     for ref in all_refs():
         m = load(ref)
         dwg, _ = m.build("drawing")
-        row = {"ref": ref, "recon": mesh_dims(dwg), "vendor": None, "dwg": None, "dwg_src": "", "rows": []}
-        try:
-            ven, _ = m.build("vendor")
-            row["vendor"] = mesh_dims(ven)
-        except FileNotFoundError:
-            pass
+        y = yaml.safe_load((LIB / ref / "part.yaml").read_text())
+        registered = bool(((y.get("vendor_cad") or {}).get("files")) if isinstance(y.get("vendor_cad"), dict) else False)
+        row = {"ref": ref, "recon": mesh_dims(dwg), "vendor": None, "dwg": None, "dwg_src": "", "rows": [],
+               "vstate": ("not loaded (CNT_VENDOR_CAD=off)" if vendor_off else "not cached in this run")
+               if registered else "not published"}
+        if registered and not vendor_off:
+            try:
+                ven, _ = m.build("vendor")
+                row["vendor"] = mesh_dims(ven)
+            except FileNotFoundError:
+                pass
         p = next((q for q in DATA["parts"] if f"{q['slug']}/{q['pn']}" == ref), None)
         if p:
             w, h, dp = (p["drawing"][k] for k in ("width", "height", "depth"))
@@ -416,8 +465,8 @@ def check():
         elif ref in KEYDIMS:
             row["dwg"], row["dwg_src"] = KEYDIMS[ref]
             row["dwg_ref"] = "recon"
-        y = yaml.safe_load((LIB / ref / "part.yaml").read_text())
-        row["rows"] = y.get("fidelity") or []
+        row["rows"], row["fid_text"] = fidelity_rows(y)
+        row["fid_note"] = str(y.get("fidelity_note") or "").strip()
         rows.append(row)
 
     def fmt(t):
@@ -429,49 +478,63 @@ def check():
              "- **Reconstruction** is the committed `build(\"drawing\")`.",
              "- **Vendor STEP** is the maker's file, cached in `cad/vendor-cache/` and never committed (the makers' terms "
              "do not allow redistribution); \"not published\" means the maker offers none, or none was reachable without "
-             "signing in.",
+             "signing in; \"not cached in this run\" means the part.yaml registers one that this run's cache lacks. The "
+             "committed sheet is made with `CNT_VENDOR_CAD=off`, which loads no vendor file, so no number measured on a "
+             "maker's file appears here; `--check --out /tmp/...` without it runs the reconstruction-vs-vendor gate.",
              "- **Drawing** is the maker's dimensioned drawing, datasheet or catalog table; a dash means that axis is not "
              "dimensioned, or the part's frame includes features the drawing's overall leaves out (see the note).",
              "- Differences are in percent. For a part rebuilt from its vendor file the drawing is compared with the vendor "
              "file; for a part drawn by hand it is compared with the reconstruction.", "",
              "| Part | Reconstruction | Vendor STEP | Recon vs vendor | Drawing | vs drawing | Note |",
              "|---|---|---|---|---|---|---|"]
+    explained = []   # (ref, worst %, note): past 2 % for the reason the part's part.yaml gives (fidelity_note)
     for r in rows:
+        part_v, part_d = 0.0, 0.0
         if r["vendor"]:
             dv = [pct(a, b) for a, b in zip(r["recon"], r["vendor"])]
-            worst_v = max(worst_v, max(abs(x) for x in dv))
+            part_v = max(abs(x) for x in dv)
             vtxt, dvt = fmt(r["vendor"]), ", ".join(f"{x:+.2f}" for x in dv)
         else:
-            vtxt, dvt = "not published", "n/a"
+            vtxt, dvt = r["vstate"], "n/a"
         if r["dwg"]:
             base = r["vendor"] if (r.get("dwg_ref") == "vendor" and r["vendor"]) else r["recon"]
             dd = [None if b is None else pct(a, b) for a, b in zip(base, r["dwg"])]
             dtxt = fmt(r["dwg"])
             ddt = ", ".join("-" if x is None else f"{x:+.2f}" for x in dd)
             if r.get("dwg_ref") == "recon":
-                worst_d = max([worst_d] + [abs(x) for x in dd if x is not None])
+                part_d = max([0.0] + [abs(x) for x in dd if x is not None])
         elif r["rows"]:
-            dtxt = "; ".join(f"{q['feature'][:48]}: {q['drawing_mm']}" for q in r["rows"][:2])
-            dims = [q for q in r["rows"] if q.get("diff_pct") is not None and "volume" not in q["feature"]]
-            ddt = ", ".join(f"{float(q['diff_pct']):+.2f}" for q in dims) or "n/a"
-            worst_d = max([worst_d] + [abs(float(q["diff_pct"])) for q in dims])
+            dtxt = "; ".join(f"{q['feature'][:48]}: {q['ref_mm']}" for q in r["rows"][:2])
+            dims = [q for q in r["rows"] if _num(q.get("diff_pct")) is not None and "volume" not in q["feature"]]
+            ddt = ", ".join(f"{_num(q['diff_pct']):+.2f}" for q in dims) or "n/a"
+            part_d = max([0.0] + [abs(_num(q["diff_pct"])) for q in dims])
             vols = [q for q in r["rows"] if "volume" in q["feature"]]
             if vols:  # a volume row is not a key dimension: report it in the note
-                r["dwg_src"] = "; ".join(f"volume {q['model_mm']} vs {q['drawing_mm']} ({q['diff_pct']} %): {q.get('note', '')[:120]}" for q in vols)
+                r["dwg_src"] = "; ".join(f"volume {q.get('model_mm')} vs {q['ref_mm']} ({q.get('diff_pct')} %): {str(q.get('note', ''))[:120]}" for q in vols)
         else:
             dtxt, ddt = "see part.yaml", "n/a"
-        note = r["dwg_src"] if (r["dwg"] or r["dwg_src"]) else ("rows from part.yaml `fidelity`" if r["rows"] else "")
+        note = r["dwg_src"] if (r["dwg"] or r["dwg_src"]) else ("rows from part.yaml `fidelity`" if r["rows"] else r["fid_text"][:160])
+        if max(part_v, part_d) > 2.0 and r["fid_note"]:
+            explained.append((r["ref"], max(part_v, part_d), r["fid_note"]))
+            note = (note + "; " if note else "") + "explained (part.yaml `fidelity_note`): " + r["fid_note"].replace("|", "/")[:200]
+        else:
+            worst_v, worst_d = max(worst_v, part_v), max(worst_d, part_d)
         lines.append(f"| `{r['ref']}` | {fmt(r['recon'])} | {vtxt} | {dvt} | {dtxt} | {ddt} | {note} |")
-    lines += ["", f"Largest reconstruction-vs-vendor difference: {worst_v:.2f} % (limit 2 %).",
-              f"Largest hand-reconstruction-vs-drawing difference on a dimensioned axis: {worst_d:.2f} % (limit 2 %).", "",
+    n_ven = sum(1 for r in rows if r["vendor"])
+    lines += ["", (f"Largest reconstruction-vs-vendor difference: {worst_v:.2f} % over {n_ven} parts (limit 2 %)." if n_ven else
+                   "Reconstruction vs vendor STEP: not compared in this run (no vendor file loaded)."),
+              f"Largest hand-reconstruction-vs-drawing difference on a dimensioned axis: {worst_d:.2f} % (limit 2 %).",
+              "Explained, outside the limit for the reason the part's part.yaml gives in `fidelity_note` (as "
+              "`cad/library/check_fidelity.py` treats it): " +
+              (", ".join(f"`{ref}` {w:.2f} %" for ref, w, _ in explained) or "none") + ".", "",
               "A drawing value differs from the vendor file where the two measure different things (DIN clips, latch tabs, "
               "terminal plugs and connectors that the drawing's overall dimension leaves out); the part.yaml `drawing.note` or "
               "the Note column says which. A hand reconstruction is built from its drawing, so agreement there checks the "
               "build against its own inputs; only the parts with a cached vendor STEP have an independent check. "
               "Low-confidence features (estimates) are listed in each part.yaml."]
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "library_fidelity.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines[-6:]))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "library_fidelity.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines[-7:]))
     return 0 if (worst_v <= 2.0 and worst_d <= 2.0) else 1
 
 
@@ -567,12 +630,13 @@ def main():
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--sheet", action="store_true", help="contact sheet of the committed render.png files")
     ap.add_argument("--only", nargs="*", help="part numbers to regenerate or render (default all)")
+    ap.add_argument("--out", type=Path, default=OUT, help="where --check writes library_fidelity.md")
     a = ap.parse_args()
     rc = 0
     if a.regenerate:
         regenerate(a.only)
     if a.check:
-        rc = check()
+        rc = check(a.out)
     if a.render:
         render(a.only)
     if a.render or a.sheet:

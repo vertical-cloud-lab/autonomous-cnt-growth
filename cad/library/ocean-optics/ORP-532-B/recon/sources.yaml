@@ -1,0 +1,93 @@
+# Every source used for the ORP-532-B + ORP-LWD-47 reconstruction (C22b option), what it gives, and a
+# confidence. Third-party files are never committed: each is cited by URL (and sha256 or timestamp) and
+# kept in /tmp during a run. Checked 2026-12-10.
+drawings:
+  - id: CD_ORP-XXX
+    what: "Ocean Optics customer drawing of the ORP probe (probe only): top, front and rear views at 1.5:1, two shaded isometrics"
+    url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-XXX.pdf
+    sha256: ba4c59dd72b099bcc7eba09f3e8be2641fb72e21baf9b92319bf05249d93cd5c
+    made: "SOLIDWORKS 2025 SP1.2, 2026-01-06"
+    gives: "overall 117.331, rear of FC threads to boss front 66.530, shaft 50.801, body 23.238 x 14.738, shaft 9.525 (printed); every other edge measured from the vectors (recon/measure_drawings.py)"
+    confidence: high
+  - id: CD_ORP-LWD-47
+    what: "Ocean Optics customer drawing of the ORP-LWD-47 non-contact long-working-distance lens barrel at 1:1"
+    url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf
+    sha256: 4a082d080e6598ac581f38c85cf887516308db3c3f8932b05b69c87259e21a85
+    made: "SOLIDWORKS 2025 SP1.2, 2026-01-06"
+    gives: "98.370 long plus a 6 mm M7 x 0.5 external thread, barrel 25.400, collar 28.575 x 11.113 at 10.168 from the front (printed); chamfers, the 9.52 stalk, the thread relief and the 20.1 front aperture measured from the vectors"
+    confidence: high
+  - id: CD_ORP-LB-6
+    what: "ORP-LB-6 and ORP-SWD-LB immersion barrels (3/8 in. x 6 in.), for context only"
+    url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LB-6.pdf
+    sha256: b896030c019d1172b4860c206b666760136813e8c59e18da6569d4b0dd813dc6
+    confidence: high
+  - id: drawings-index
+    what: "Ocean's Sampling Accessories resources page, section Mechanical Drawings > Raman Probes, which links the five CD_ORP drawings"
+    url: https://www.oceanoptics.com/sampling-accessories-resources/
+documents:
+  - id: product-sheet
+    what: "General Purpose Raman Probe product sheet (rev 05222025)"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf
+    gives: "body 2.25 x 0.96 x 0.58 in. (the drawing gives 54.0 + 4.5 boss x 23.24 x 14.74 mm: the sheet's width is 1.2 mm over), shaft 3/8 x 2 in. 316 SS, hard anodized aluminum, 9 mm focal length / 7 mm working distance / NA 0.22 standard lens, 0-85 C, 15 psi, FC standard (SMA optional), 1 m stainless steel armor cable; a 1419 x 935 cut-out photo with an alpha mask"
+    confidence: high
+  - id: brochure
+    what: "Raman Probes and Accessories brochure, Version A, Oct 2025 (12 pages)"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+    gives: "the ORP table again (same numbers as the product sheet, 1 m armor cable; the 3 m cable in its tables is the ORP-DW-532-785's and ORP-P785-6's); the ORP-532-B fiber set; ORP-LWD-47 spec on p. 9 (316 SS, WD 47 mm, 20 to 100 mm available, NA 0.20, 0-125 C, 15 psi); a near-side-on photo of the probe with its coiled fibers (p. 6); cut-out photos of the LWD-47 on a probe (p. 8)"
+    confidence: high
+  - id: applications-brochure
+    what: "Raman applications brochure, Feb 2026"
+    url: https://www.oceanoptics.com/wp-content/uploads/2026/02/BR_RamanApplication_Feb2026.pdf
+    gives: "p. 6 (section 05) Lens Barrels table: ORP-LWD-47 316 SS, Focusing Lens Working Distance 47 mm (20 to 100 mm available), 1 in. diameter x 3.9 in. length, NA 0.20, 0-125 C, 15 psi; no reference face for the working distance (checked 2026-12-10, as were the CD_ORP-LWD-47 text layer and the Oct 2025 brochure)"
+    confidence: high
+  - id: series-page
+    what: "ORP series page, Available Items table"
+    url: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/
+    gives: "ORP-532-B = 532 nm probe, hard anodized housing, 10 mm focal length lens, 1 m 105 um excitation fiber with FC/PC connectors and 1 m 600 um collection fiber with FC/SMA connectors; hero photo RamanProbe_ORP_1024x576.png with an alpha mask"
+    confidence: high
+  - id: lens-barrel-page
+    what: "Lens Barrels for Raman Probes page"
+    url: https://www.oceanoptics.com/accessories/sampling-accessories/lens-barrels-for-raman-probes/
+    gives: "ORP-LWD-47: 1 in. diameter, 3.9 in. long, 316 SS, WD 47 mm (20 to 100 mm available), NA 0.20, 0-125 C, 15 psi; photo 4_NonContactLongWorkingDistanceLensBarrel_ORP-LWD-47_1024x576.jpg"
+    confidence: high
+  - id: fiber-technical-page
+    what: "Optical Fiber Technical Information page, jacket table"
+    url: https://www.oceanoptics.com/accessories/fibers-and-probes/optical-fiber-technical-information/
+    fetched: "2026-12-10, plain fetch (HTML sha256 c51f8e372385286acca8ec05558c8898cabe8bd134fcb9ea343994c895ead584)"
+    gives: "jacket outer diameters: stainless-steel BX 5.0 mm (optional polyolefin heatshrink overcoat), stainless-steel fully interlocked BX 7.0, silicone monocoil 5.6, PVDF zip tube 3.8 or 5.0, PVC monocoil 3.4. The product sheet gives the ORP cable only as 1 m stainless steel armor; P1's bare armor reads 4.87 +- 0.15 (recon/armor_check.py), so the 5.0 mm BX"
+    confidence: "high (the table); medium (that the ORP uses the BX jacket, inferred from the measured diameter)"
+photos:
+  - id: P1
+    what: "product-sheet photo (probe from the front left and above, fibers attached), 1419 x 935 with an alpha (soft) mask"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf
+    where: "page 1, image object 299 and its smask"
+  - id: P2
+    what: "series-page hero photo (same probe and fibers, a second viewpoint), 1024 x 576 RGBA"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/05/RamanProbe_ORP_1024x576.png
+  - id: P3
+    what: "ORP-LWD-47 on a probe, lens-barrel page photo, 1024 x 576 on white"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/10/4_NonContactLongWorkingDistanceLensBarrel_ORP-LWD-47_1024x576.jpg
+  - id: P4
+    what: "ORP-LWD-47 on a probe, brochure cut-out, 1007 x 580 with an alpha mask"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+    where: "page 8, first image and its smask"
+  - id: P5
+    what: "probe and coiled fibers seen nearly side-on (FC plugs, crimp sleeves, armored cable)"
+    url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+    where: "page 6, rendered at 400 dpi"
+video:
+  - id: V1
+    what: "Ocean Optics, 'How to Use the RM-SERS-SHS-MP Sample Holder with the RAM-SERS-LP-1 SERS Substrate (Quick Guide)', 2026-04-01, 36 s, 1920 x 1080 at 30 fps"
+    url: https://www.youtube.com/watch?v=MVlMXMsSHco
+    gives: "a probe labeled 'ORP-532-B-KIT01 / ORP-532-B / SN:ORP-000145' lying label side up at 0:22.5 (and 0:06-0:07, 0:19); mounted shaft-down in the holder at 0:24-0:30"
+    fetched: "through the lab Pi (blocked-site-search), exit network BYU; kept in /tmp only"
+  - id: V2
+    what: "Ocean Optics, 'Tutorial - Using Standard Microscope Slide with the RM-SERS-SHS-MP Raman Sample Holder', 2026-04-01, 35 s, 1920 x 1080 at 30 fps"
+    url: https://www.youtube.com/watch?v=APPPMRiltoU
+    gives: "the same probe lying on the bench at 0:06-0:10 and 0:20.5-0:22, mounted at 0:23-0:29.5"
+    fetched: "through the lab Pi, kept in /tmp only"
+standards:
+  - id: IEC-61754-13
+    what: "FC connector interface: M8 x 0.75 coupling thread, 2.5 mm ferrule, keyway >= 2.15 mm"
+    url: https://webstore.iec.ch/en/publication/68353
+    confidence: high

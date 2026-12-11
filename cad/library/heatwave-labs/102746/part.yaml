@@ -1,9 +1,12 @@
 # HeatWave Labs 102746: 1.0 in. 1200 C O2/UHV button heater (growth BOM line G11).
-# Reconstruction: HeatWave publishes no CAD for it. Model: build.py (heater, 101689 thermocouple,
-# 101470 inline connector, 101471 beads); stage.py (how it mounts in the growth cell); render.py.
+# Reconstruction (ultra-high-fidelity pass, 2026-12-10). HeatWave publishes no CAD for it. Model: build.py (the
+# heater as -01, -02 and the photo-2000 variant; the 101689 thermocouple, 101470 inline connector, 101471 beads);
+# stage.py (how it mounts in the growth cell); render.py. The photo calibration and the scoring against every view
+# are in recon/; RECONSTRUCTION.md says how they were done and what is still guessed.
 # Units: mm in the model and the datums; inches where HeatWave's drawings give inches (marked "in").
-# Confidence: high = dimensioned on HeatWave's drawing; medium = measured off the drawing's views
-# (drawn 2:1, but the title block says "do not scale drawing"); low = read from a photo or agent-proposed.
+# Confidence: high = dimensioned on HeatWave's drawing; medium = measured off the drawing's views (drawn 2:1, but
+# the title block says "do not scale drawing") or on the calibrated photo with a 16-84 % spread under 1 %;
+# low = a larger spread, read from an uncalibrated photo, or agent-proposed.
 
 vendor: HeatWave Labs, Inc.
 manufacturer: HeatWave Labs, Inc.
@@ -13,13 +16,17 @@ frame: >-
   origin at the center of the heating surface (the top of the alumina rim); +Z out of the heating
   surface; the stem along -Z; the two leads on the -Y side; the element runs parallel to Y
 dash_numbers:
-  "-01": {stem_length_in: 1.00, body_thickness_in: 0.30, groove_to_stem_end_in: 0.46, note: "default here: long stem, clamp at its groove"}
-  "-02": {stem_length_in: 0.40, body_thickness_in: 0.32, groove_to_stem_end_in: 0.06, note: "short stem, made to sit in HeatWave's 101251 or 101491 shield housings"}
-order_as: "102746-01 (the BOM's G11 line says only 102746; the dash must be on the quote)"
+  "-01": {stem_length_in: 1.00, body_thickness_in: 0.30, groove_to_stem_end_in: 0.46, family_number: "101275-40", note: "default here: long stem, clamp at its groove"}
+  "-02": {stem_length_in: 0.40, body_thickness_in: 0.32, groove_to_stem_end_in: 0.06, family_number: "101275-41", note: "short stem, made to sit in HeatWave's 101251 or 101491 shield housings"}
+variants:
+  photo-2000: "the unit in HeatWave's product photo (camera date 2000-07-15, before the 2004 drawing and its 2007 dash numbers), built from what the photo measures; for the record and the checks, not for ordering"
+order_as: "102746-01 (the BOM's G11 line says only 102746; the dash must be on the quote; D1's parts list says 102760-01: see open_questions)"
 description: >-
-  1.0 in. diameter button heater, all-alumina body and mounting stem, exposed Ø0.020 in. Pt/Rh element
-  in 14 runs across a recessed face, two power leads, a Ø0.11 in. bore up the stem for HeatWave's
-  101689 Type K thermocouple. Rated 1200 C in oxidizing atmosphere (O2) and UHV.
+  1.0 in. diameter button heater, all-alumina body and mounting stem, one exposed Ø0.020 in. Pt/Rh
+  wire laid in 14 grooved runs across a recessed face (each inner run dives into the alumina at one end and
+  passes under the rim at the other, the outer two start at the lead holes; the turns between runs are buried), two coil-wrapped power leads
+  off the back, a Ø0.11 in. bore up the stem for HeatWave's 101689 Type K thermocouple. Rated 1200 C
+  in oxidizing atmosphere (O2) and UHV.
 link: https://www.cathode.com/h_uhv.htm   # the 102746 entry on HeatWave's substrate-heater page (no per-part page exists)
 price: {low_usd: 2000, high_usd: 5000, basis: quote-placeholder (no public price; growth BOM G11, 2026-12-09)}
 lead_time: {low_days: 42, high_days: 98, basis: estimate (no lead time published)}
@@ -29,44 +36,98 @@ electrical:
     - {temperature_c: 1000, volts: 7.2, amps: 8.9, watts: 64.1}
     - {temperature_c: 1200, volts: 9.3, amps: 9.5, watts: 88.4}
   hot_resistance_ohm_at_1200c: 0.98
+  from_the_model: "297 mm of Ø0.020 in. wire in the element and 64 mm of lead core in series: 0.78-0.93 ohm at 1200 C for Pt/Rh at 0.44-0.52 uohm m (handbook range, approximate), against D1's 0.98 ohm (build.py checks it within 1.5x)"
   supply_note: "DC or phase-angle supply of at least 10 V and 10 A with a current limit (cold Pt/Rh resistance is several times lower than hot); HeatWave's 101303 controller has 8/16/32 V taps"
 
 cad_source:
-  rank: "2 (reconstruction from the dimensioned drawing), 3 (photo) for what the drawing does not show"
+  rank: "2 (reconstruction from the dimensioned drawing), 3 (the calibrated product photo) for what the drawing does not show"
   vendor_cad: none published (HeatWave's site, checked 2026-12-10)
   terms: >-
     HeatWave's drawings carry "This document is the property of HeatWave Labs. Its contents may not be
     reproduced or distributed without express written permission of HeatWave Labs." So no drawing,
-    rendering of a drawing, overlay or photo is committed: they are cited by URL with their sha256. The
-    reconstruction (build.py and its outputs) is this repo's own work.
-  sources:   # all fetched with a plain request on 2026-12-10; files kept in /tmp only
-    - {id: D1, what: "drawing 102746 rev A1 (2004, rev A1 2007-01-29): views, Table A, note 1", url: "https://www.cathode.com/pdf/102746a1.pdf", sha256: 6ae970a15903c17d328af2ddece7f5d740b48ab84c11ace447547e3f63753cd7}
+    photo, rendering of either, overlay or side-by-side is committed: they are cited by URL with their
+    sha256, and the overlays stay in /tmp. The reconstruction (build.py, recon/ and their outputs) is this
+    repo's own work.
+  sources:   # all fetched with a plain request on 2026-12-10; files kept in /tmp only. Full list with the family photos and papers: recon/sources.yaml
+    - {id: D1, what: "drawing 102746 rev A1 (2004, rev A1 2007-01-29): face and side views at 2:1, Table A, note 1, title-block tolerances", url: "https://www.cathode.com/pdf/102746a1.pdf", sha256: 6ae970a15903c17d328af2ddece7f5d740b48ab84c11ace447547e3f63753cd7}
     - {id: D2, what: "drawing 101275 rev K (2013), substrate heater family: dash -40 = 102746-01, -41 = 102746-02", url: "https://www.cathode.com/pdf/101275K.pdf", sha256: cbb482f13f41eb11f8119a395b77a90847e9aab562667ba5a594e6ad2a40ff82}
     - {id: D3, what: "catalog page 3.1.2: 101251 and 101491 shield assemblies the 102746 fits", url: "https://www.cathode.com/pdf/3.1.2.pdf", sha256: 5ed27e2f6c61e7211f2e47b9161a180dab6129bf3c7c9cf3df24abb0cd530b29}
     - {id: D4, what: "catalog page 7.1.1: 101471 beads, 101470 inline connector, 101466, 101467, 101468", url: "https://www.cathode.com/pdf/7.1.1.pdf", sha256: 3de2bf6f9ed819a1194dac6141ce61b126af825b39dd872c845ac6263d5a621e}
     - {id: D5, what: "drawing 101689 rev A: Type K thermocouple, Table A", url: "https://www.cathode.com/pdf/101689a.pdf", sha256: 9fdba88fffd7e83db0cc79953174dabeaa3a795ced802ad2b72670f350859623}
     - {id: D6, what: "catalog page 3.1.1: UHV button heaters 101136-8, sample clips 101479, caps 101028", url: "https://www.cathode.com/pdf/3.1.1.pdf", sha256: a43d9b68418ae7a0116c126cc2b9eb2b9461f3babe84096f25453bd5211f0a60}
-    - {id: P1, what: "HeatWave's product photo shown with the 102746 entry (camera EXIF date 2000-07-15, so it predates the 2004 drawing)", url: "https://www.cathode.com/1graphics/Image011%20(1)trimwhite.jpg", sha256: 1f7d34b918afaac0ef8ea4435f04be3e5fca184ff6b8cba67e3412490d9b3341}
-  video: none found (no HeatWave setup or unboxing video for this heater on YouTube or HeatWave's site, searched 2026-12-10)
+    - {id: P1, what: "HeatWave's product photo shown with the 102746 entry: 258 x 356 px crop of a 1600 x 1200 Toshiba PDR-M4 frame (EXIF 2000-07-15, f/8, 1/120 s, no focal length), the only image of this part", url: "https://www.cathode.com/1graphics/Image011%20(1)trimwhite.jpg", sha256: 1f7d34b918afaac0ef8ea4435f04be3e5fca184ff6b8cba67e3412490d9b3341}
+    - {id: F1-F6, what: "six HeatWave photos of sibling O2 heaters (coil-wrapped leads with bare core ends; grooved fields; cement bridges): family evidence only", list: recon/sources.yaml}
+    - {id: L1-L3, what: "three papers that use HeatWave button heaters (graphene CVD on a 101275-28, a 2.54 cm ceramic heater in 200 bar H2, a 101491): precedents, no geometry", list: recon/sources.yaml}
+  searched_without_result: >-
+    No video of any HeatWave button heater exists (YouTube through the lab Pi, HeatWave's site), so there is no
+    multi-view set and structure from motion has nothing to run on. No patent (Google Patents through the Pi), no
+    thesis, lab page or surplus listing that photographs this part (web search; eBay blocks the runner and the
+    Pi's browser), and no other view in 566 archived cathode.com images. Details: recon/sources.yaml.
 
-features:   # every feature, its source and confidence
-  button: {what: "Ø1.00 in. disc, 0.30 in. (-01) or 0.32 in. (-02) thick, all alumina", source: "D1 Ø1.00, Table A 'A'; D2 'A', 'B'", confidence: high}
-  element_field: {what: "recess Ø0.84 in., 0.040 in. deep, inside a rim; the rim top is the heating surface", source: "diameter measured on D1's face view (0.839 of the OD); depth from P1", confidence: "medium (diameter), low (depth)"}
-  element: {what: "14 straight runs of Ø0.020 in. Pt/Rh wire at 0.060 in. pitch, parallel to Y, in grooves 0.026 in. wide and 0.015 in. deep; the turns between runs pass inside the alumina and are not drawn", source: "wire from D1 note; count and pitch (0.0598) measured on D1's face view; grooves from P1", confidence: "high (wire), medium (count, pitch), low (grooves)"}
-  wire_end_holes: {what: "two Ø0.030 in. holes where the element ends dive to the leads, at x = ±0.38, y = -0.152 in.", source: "measured on D1's face view (±0.379, 0.152)", confidence: medium}
-  stem: {what: "Ø0.25 in. alumina stem, 1.00 in. (-01) or 0.40 in. (-02) below the button", source: "D1 Ø.25, Table A 'L'; D2 'C' = 'B' + 'L'", confidence: high}
-  clip_groove: {what: "0.03 in. wide, 0.02 in. deep (bottom Ø0.21 in.), far edge 0.46 in. (-01) or 0.06 in. (-02) from the stem end", source: "D1 '.03', '.02', Table A 'B'", confidence: "high (as tabulated); the view draws it 0.025 in. (0.64 mm) farther from the stem end than B = .46: confirm on the part"}
-  tc_bore: {what: "Ø0.11 in., open at the stem end, blind 0.080 in. under the heating surface", source: "D1 'Ø.11 Thru'; depth agent-proposed (D3 brings its thermocouple to within 0.05 in. of the sample)", confidence: "high (diameter), low (depth)"}
-  leads: {what: "two leads parallel to the stem, 1.25 in. below the button at x = ±0.38, y = -0.152 in.; a Ø0.020 in. core wrapped with a fine coil to Ø0.042 in., bare for the last 0.075 in.", source: "D1 '1.25', side view; positions and diameters measured", confidence: "high (length), medium (rest); material Pt/Rh assumed (D1 says only 'Power Lead')"}
+features:   # every feature of the -01, its source and confidence; photo_2000 where the photographed unit was measured
+  button: {what: "Ø1.00 in. disc, 0.30 in. (-01) or 0.32 in. (-02) thick, all alumina", source: "D1 Ø1.00, Table A 'A'; D2 'A', 'B'", confidence: high, photo_2000: "7.24 mm thick (7.20-7.30), inside D1's +-.020 in. of the -01's 7.62"}
+  edge_breaks: {what: "the button's top and bottom outer edges, the stem's end and the field wall's top edge broken R0.005 in. (0.13 mm)", source: "D1 title block 'EDGES AND CORNERS .005 R MAX', modeled at the maximum", confidence: "high (as a limit)"}
+  element_field: {what: "recess Ø0.84 in. (21.34 mm), 0.053 in. (1.35 mm) deep inside a rim; the rim top is the heating surface", source: "diameter: D1's face view, 0.839 of the OD (Hough fit, not dimensioned); depth: P1, the floor 1.35 mm (1.29-1.41) under the rim from the far wall's corner, Depth Anything V2 1.54 mm (1.12-1.96)", confidence: "medium (diameter), low-medium (depth: one photo, not on D1)", photo_2000: "Ø18.30 mm (18.23-18.41): 3.0 mm smaller than D1's field, six times D1's tolerance, so the 2000 unit and the drawing really differ"}
+  element: {what: "one Ø0.020 in. Pt/Rh wire from lead to lead: 14 straight runs at 0.060 in. pitch, parallel to Y, in grooves 0.026 in. wide and 0.015 in. deep (wire tops 1.22 mm under the heating surface); each inner run dives into a Ø0.024 in. hole 0.020 in. inside the field wall at one end and passes 0.03 in. under the rim at the other, the ends alternating (the outer two start at the lead holes) and the pattern mirror-symmetric about x = 0; turns 0.040 in. under the groove floor join one run's tunnel to the next run's dive; bends R0.020 in.; 297 mm of wire, 228 mm of it exposed", source: "wire from D1's note; count, pitch (0.0598) and the two end types from D1's face view at 800 dpi (the wires are drawn as double lines: rounded caps inside the field, or ends cut by the field circle); grooves, holes, turn depth and bend radius agent-proposed; P1 shows the runs as dark lines 0.50 mm wide below the floor", confidence: "high (wire), medium (count, pitch, end types), low (grooves, holes, turns: HeatWave draws none)", photo_2000: "12 runs at 1.509 mm (1.507-1.511), the pattern 0.12 mm toward +x (0.10-0.16); the runs lie 1.4 deg (1.1-1.8) off perpendicular to the lead line, which is inside the camera's freedom to turn about the axis (only the leads fix it), so it is reported, not modeled"}
+  wire_end_holes: {what: "two Ø0.030 in. holes where the element's ends go down to the leads, at x = ±0.38, y = -0.152 in.", source: "measured on D1's face view (±0.379, 0.152)", confidence: medium, photo_2000: "the leads leave the button at x = ±9.95 mm (9.93-9.97), y = -4.87 mm (16-84 %: -5.07 to -4.62; modeled -4.96)"}
+  stem: {what: "Ø0.25 in. alumina stem, 1.00 in. (-01) or 0.40 in. (-02) below the button", source: "D1 Ø.25, Table A 'L'; D2 'C' = 'B' + 'L'", confidence: high, photo_2000: "Ø6.22 mm (6.19-6.25; the width profile's median 6.234; modeled 6.23), 25.68 mm long (25.38-25.97): inside D1's tolerance of the -01"}
+  clip_groove: {what: "0.03 in. wide, 0.02 in. deep (bottom Ø0.21 in.), its near edge 0.46 in. (-01) or 0.06 in. (-02) from the stem end (D1's side view dimensions B to the edge toward the stem end)", source: "D1 '.03', '.02', Table A 'B'", confidence: "high (as tabulated); the view draws it about 0.025 in. (0.64 mm) farther from the stem end than B = .46: confirm on the part", photo_2000: "none seen (low): the stem's front, which faces the camera, is smooth where a -01 groove would be, 13.3-14.0 mm below the button (within 2.1 gray levels of its 2 mm running median; the face's run grooves show 60-80 levels deep in the same photo); the outline cannot show a groove from this view, since its lips hide it (recon/p1_stem_profile.py)"}
+  tc_bore: {what: "Ø0.11 in., open at the stem end, blind 0.080 in. under the heating surface", source: "D1 'Ø.11 Thru'; D1's face view draws no center hole, so the bore stops under the field; the depth is agent-proposed (D3 brings its thermocouple to within 0.05 in. of the sample)", confidence: "high (diameter), low (where it stops)", photo_2000: "open to the field: a dark hole Ø2.35 mm (2.33-2.36; 2.62 at a 0.3 threshold) 0.14, 0.36 mm off axis, the Ø2.79 mm bore seen 47 deg off its axis"}
+  leads: {what: "two leads parallel to the stem, 1.25 in. below the button at x = ±0.38, y = -0.152 in.: a Ø0.020 in. core wound with a close helical coil to Ø0.042 in. (pitch 0.0112 in., about 104 turns; 109 and 115 on photo-2000), bare for the last 0.075 in.", source: "D1 '1.25' and side view; positions and diameters measured on D1's views; coil pitch agent-proposed (close-wound, as the family photos F1 and F5 show)", confidence: "high (length), medium (rest); material Pt/Rh assumed (D1 says only 'Power Lead')", photo_2000: "coil Ø1.02 mm (1.016-1.024); the -x and +x leads 30.72 and 32.12 mm long (30.44-30.94, 31.73-32.35), their ends bent toward +x by 0.67 and 2.56 mm (handling)"}
 
-fidelity:   # model against HeatWave's drawing; overlays of the model's edges on the drawing's views were made in /tmp and not committed
-  method: >-
-    build.py --check measures the solid (sections and bounding boxes) against every dimension HeatWave
-    puts on D1 and D2 (limit 2 %). The model's B-rep edges were projected onto D1's face and side
-    views at the drawing's measured scale (38.82 px/mm at 500 dpi, the view is drawn 1.4 % under 2:1)
-    and the residuals read off the overlay.
-  dimensioned: {result: "0.00 % on OD, thickness, stem diameter and length, groove, bore and lead length (built to the numbers)"}
-  measured_on_views:
+fidelity:
+  targets: "cad/library/RECONSTRUCTION.md: mating features and envelope within 1 %, visible features within 2 %, every published dimension exact"
+  published_dimensions: "exact (0.00 %, checked to 0.1 %): OD, thickness 'A', stem diameter and length 'L', 'A' + 'L' (101275 'C'), clip groove width, depth (its bottom diameter) and position 'B', bore, lead length, wire diameter; build.py measures each on the built solid on every run, for -01 and -02"
+  reference_views:   # every view of the part that exists: the photo and the drawing's two views
+    P1:
+      what: "HeatWave's 2000 product photo, single view; scored with the photo-2000 build"
+      method: >-
+        recon/p1_fit.py, p1_calib.py, p1_refine.py: a pinhole camera and the part's unknown dimensions fitted
+        together by robust point-to-edge least squares to sub-pixel Canny edges (ICP-style re-association),
+        with the published Ø1.00 in. rim as the only scale. Two local minima fit about equally well; the other
+        one puts the lead holes 13.39 mm from the axis, outside the 12.70 mm button, so it is rejected as
+        non-physical (p1_calibration.json, 'alternative'). recon/p1_mc.py refits 40 times with the principal
+        point moved +-150 px, the edge detector's thresholds and blur varied, half the outline points and
+        either lead prior; the spread is the uncertainty quoted everywhere here (16-84 %).
+      intrinsics: {model: "pinhole, OpenCV convention, no distortion, zero skew, square pixels", f_px: 1872.0, f_sd_px: 42.9, f_mc_median_px: 2020.9, f_mc_16_84_px: [1868.7, 2184.9], principal_point_px: [128.5, 177.5], principal_point_note: "the crop's center (unknown for a crop; moved +-150 px in the MC)", image_px: [258, 356], cross_check: "the PDR-M4's 40 mm-equivalent lens on its 1600 px frame is 1778 px at infinity and 1839 px focused at 224 mm (7.4 mm lens on a 1/2 in. CCD); the fit's 1872 px is 1.8 % above that"}
+      extrinsics: {distance_mm: 224.3, elevation_deg: 42.77, azimuth_deg: -11.78, mc_elevation_16_84_deg: [42.89, 43.29], mc_azimuth_16_84_deg: [-12.31, -11.51]}
+      scale_systematic: "every photo length scales with the OD taken as exactly 25.40 mm (the only scale in the photo); D1's .XX tolerance, +-0.020 in. (+-2 %), bounds that systematic, which the 16-84 % ranges below do not include; ratios to the OD (field 0.720, pitch 0.0594, thickness 0.285) carry none of it"
+      iou: {vs_outline_mask: 0.978, vs_sam2_mask: 0.961, per_part: {button: 0.990, stem: 0.973, lead_minus_x: 0.865, lead_plus_x: 0.797}}
+      reprojection_px: {outline_rms: 0.83, outline_p95: 1.82, rim_crease_rms: 0.27, field_circle_rms: 1.18, runs_rms: 0.80, calibration_outline_rms: 0.58}
+      unexplained_residual: "near-side run ends in the floor rectified at 1.31 mm reach 0.27-0.51 mm (median 0.36) farther than a sharp rim edge on the fitted field circle would cut them off (1.09-1.50 mm inside it, run by run; the middle eight of 12 runs), so the near rim's occluding edge is about 0.36 mm farther out (p1_face.json floor.runs); measured by sector at the rim top it is at r 9.36 mm (half-peak band 9.24-9.52), 0.26 mm (0.14-0.42) outside the fitted 9.10 (recon/p1_field_edge.py). Two explanations fit and the photo cannot tell them apart, since it has no far-side rim edge (the far wall darkens smoothly from the rim to the floor corner) and the outermost runs dominate the +-X sectors: a chamfer or round of about 0.3 mm on the field's top edge (beyond D1's .005 R max), or a field about 0.25 mm off center toward the camera (a free-center fit: 0.23 mm toward -Y, rms 1.35 to 1.22 px; the recess would then be about 0.2 mm shallower than the far wall gives). Not modeled"
+      segmentation_check: "SAM 2.1 (hiera-large) agrees with the classical outline at IoU 0.967; Depth Anything V2 (Large) puts the floor 1.54 mm (1.12-1.96) under the rim (recon/results/p1_segmentation.json)"
+      drawn_minus01_at_this_camera: {iou_vs_outline_mask: 0.925, outline_rms_px: 6.38, note: "the drawing's -01 scored at the photo's camera: the field, run count, bore and leads differ, so this is the size of the photo-vs-drawing difference, not a fit error"}
+      results: recon/results/p1_validation.json
+    D1_side:
+      what: "D1's side view (looking along -X), scored with the -01 (recon/d1_validate.py; the drawing rasterized at 400 dpi in /tmp)"
+      intrinsics: {model: "orthographic (a drawing)", scale_px_per_mm: 31.064, scale_note: "fitted: 1.37 % under 2:1 at 400 dpi (the title block says do not scale)"}
+      iou: {silhouette: 0.976, per_part: {button: 0.993, stem: 0.971, lead: 0.895}}
+      outline_distance_mm: {rms: 0.061, median: 0.032, p95: 0.097, max: 0.515, max_where: "the clip groove, which the view draws 0.64 mm from Table A's position"}
+      results: recon/results/d1_validation.json
+    D1_face:
+      what: "D1's face view, scored with the -01's top view rendered with the alumina hiding the tunnels and turns"
+      intrinsics: {model: orthographic, scale_px_per_mm: 31.184, scale_note: "from a least-squares circle through the Ø1.00 in. outline's outer edge: 0.99 % under 2:1"}
+      orientation: "+Y to the right (the lead side left, as in the side view) scores 0.892 against 0.884 the other way; the model's visible wire is 99.98 % mirror-symmetric in X, so -X up (third-angle projection, which D1 uses) and +X up score alike (0.8918, 0.8919)"
+      iou: {silhouette: 0.987, visible_wire: 0.892}
+      runs: {drawing: 14, model: 14, center_residual_mm: {rms: 0.030, mean: -0.003, max: 0.060}}
+      results: recon/results/d1_validation.json
+  fit_table:   # photo-2000 build against the photo (median and 16-84 % of the 40 refits), with D1's -01 beside it
+    - {dimension: button OD, model_mm: 25.40, measured: "the scale (D1 Ø1.00 in.)", d1_01_mm: 25.40, class: envelope, note: "published: exact"}
+    - {dimension: button thickness, model_mm: 7.24, measured_mm: 7.237, range_mm: [7.199, 7.298], spread_pct: 0.7, d1_01_mm: 7.62, class: envelope, met: true}
+    - {dimension: stem diameter, model_mm: 6.23, measured_mm: 6.222, range_mm: [6.189, 6.250], spread_pct: 0.5, d1_01_mm: 6.35, class: mating, met: true}
+    - {dimension: stem length below the button, model_mm: 25.68, measured_mm: 25.676, range_mm: [25.379, 25.973], spread_pct: 1.2, d1_01_mm: 25.40, class: envelope, met: "no: the spread is 1.2 %, over the 1 % target"}
+    - {dimension: element field diameter, model_mm: 18.30, measured_mm: 18.301, range_mm: [18.226, 18.411], spread_pct: 0.5, d1_01_mm: 21.34, class: visible, met: true}
+    - {dimension: recess depth, model_mm: 1.346, measured_mm: 1.350, range_mm: [1.294, 1.409], spread_pct: 4.3, d1_01_mm: "not on D1 (1.346 used)", class: "visible and mating (sets the runs' gap to the carrier)", met: "no: +-0.06 mm, 4.3 %; one view cannot do better on a 1.35 mm step"}
+    - {dimension: run count, model: 12, measured: "12 in all 40 refits", d1_01: 14, class: visible, met: true}
+    - {dimension: run pitch, model_mm: 1.509, measured_mm: 1.509, range_mm: [1.507, 1.511], spread_pct: 0.13, d1_01_mm: 1.524, class: visible, met: true}
+    - {dimension: run pattern offset in x, model_mm: 0.122, measured_mm: 0.122, range_mm: [0.100, 0.156], d1_01_mm: 0.0, class: visible, met: "+-0.03 mm"}
+    - {dimension: lead x (from the axis), model_mm: 9.95, measured_mm: 9.957, range_mm: [9.928, 9.972], spread_pct: 0.2, d1_01_mm: 9.65, class: mating, met: true}
+    - {dimension: lead y, model_mm: -4.96, measured_mm: -4.87, range_mm: [-5.069, -4.621], spread_pct: 4.6, d1_01_mm: -3.86, class: mating, met: "no: traded against the lead length in one view; D1's -3.86 is outside the range"}
+    - {dimension: lead coil diameter, model_mm: 1.02, measured_mm: 1.020, range_mm: [1.016, 1.024], spread_pct: 0.4, d1_01_mm: 1.07, class: visible, met: true}
+    - {dimension: lead length below the button (-x, +x), model_mm: [30.72, 32.12], measured_mm: [30.72, 32.12], range_mm: [[30.44, 30.94], [31.73, 32.35]], spread_pct: [0.8, 1.0], d1_01_mm: 31.75, class: mating, met: true}
+    - {dimension: center hole, model: "open Ø2.79 mm bore (D1's diameter)", measured: "dark hole Ø2.35 mm (2.33-2.36), center 0.14, 0.36 mm off axis", d1_01: "no hole in the face view (blind bore)", class: visible, met: "consistent: the dark part of a Ø2.79 bore seen 47 deg off its axis"}
+  model_vs_measurement: "every photo-2000 dimension is within 0.3 % of the measured median (build.py checks eight of them against p1_mc.json, within 2 % or half the 16-84 % range, whichever is wider), except lead y, which takes the reference camera's -4.96 against the median's -4.87 (1.8 %, inside the spread); the misses above are in the measurement's spread, not the model"
+  measured_on_d1_views:   # model against D1's views, read off overlays at 38.82 px/mm (500 dpi), first reconstruction
     - {feature: button thickness (side view), drawing_mm: 7.60, model_mm: 7.62, diff_pct: 0.3}
     - {feature: stem length (side view), drawing_mm: 25.40, model_mm: 25.40, diff_pct: 0.0}
     - {feature: stem diameter (side view), drawing_mm: 6.39, model_mm: 6.35, diff_pct: -0.6}
@@ -77,11 +138,19 @@ fidelity:   # model against HeatWave's drawing; overlays of the model's edges on
     - {feature: wire-end hole x (face view), drawing_mm: 9.63, model_mm: 9.65, diff_pct: 0.2}
     - {feature: lead offset y (face view 3.86, side view 3.94), drawing_mm: 3.90, model_mm: 3.86, diff_pct: -1.0}
     - {feature: lead coil end to lead end (side view), drawing_mm: 1.88, model_mm: 1.91, diff_pct: 1.4}
-    - {feature: clip groove far edge to stem end (side view, as drawn), drawing_mm: 12.34, model_mm: 11.68, diff_pct: -5.3, note: "model follows Table A (B = .46 in.); the view is not to scale here"}
-  photo_check: "P1 agrees on the raised rim, the recessed grooved field, the stem and the two leads near the rim on one side; P1 shows a shorter stem than the -01's (it predates the dash numbers)"
+    - {feature: lead core diameter (side view, between line centers), drawing_mm: 0.515, model_mm: 0.508, diff_pct: -1.4, note: "re-read at 400 dpi and the view's fitted 31.06 px/mm, 2026-12-10"}
+    - {feature: clip groove's near edge to the stem end (side view, as drawn; 12.31 at 800 dpi), drawing_mm: 12.34, model_mm: 11.68, diff_pct: -5.3, note: "model follows Table A (B = .46 in.); the view is not to scale here"}
+  photo_vs_drawing:   # where the 2000 unit differs from the 2004 drawing, beyond D1's +-.020 in. general tolerance
+    - "element field Ø18.30 mm (0.720 in.) against D1's 0.84 in.; 12 runs visible against 14"
+    - "thermocouple bore open to the field against D1's face view, which draws no center hole"
+    - "probably no clip groove (low): the stem's front is smooth where a -01 groove would be, 13.3-14.0 mm below the button, within 2.1 gray levels of its running median; the outline cannot show one from this view (recon/p1_stem_profile.py)"
+    - "leads bent and unequal (30.72 and 32.12 mm), against D1's straight 1.25 in. (31.75 mm): the -x lead is 1.03 mm (0.041 in.) short"
+    - "lead y: the leads leave the button 4.87 mm (4.62-5.07) off the axis against D1's 3.86 mm, 0.040 in. (low: one view trades it against the lead length)"
+    - "inside tolerance: thickness 7.24 against 7.62, stem Ø6.22 against 6.35, stem length 25.68 against 25.40, lead x ±9.95 against ±9.65 mm"
+    - "hypothesis (low): the leads at ±9.95 mm sit where a 14-run element's outer runs would be (±9.91 mm at 0.060 in. pitch), so the 2000 unit may carry the same 14-run element with its outer two runs under a narrower rim"
 
 mating:   # what the heater joins, with this repo's choice for the growth cell (stage.py)
-  carrier: "the 44 x 32 x 1.6 mm fused quartz carrier (G30) rests on the rim top (datum heating_surface); the runs sit 0.9 mm below it"
+  carrier: "the 44 x 32 x 1.6 mm fused quartz carrier (G30) rests on the rim top (datum heating_surface); the wire tops sit 1.22 mm below it (recess 1.35 mm, from the photo: +-0.06 mm)"
   stem_clamp: "split 304 stainless clamp (from Accu-Glass 111301 bar) whose 0.60 mm rib sits in the clip groove, closed by two vented 4-40 x 3/8 in. screws (Accu-Glass 210005) from alternate sides (stage.py; custom, BYU shop)"
   thermocouple: {part: "HeatWave 101689-01", insulator: "Ø0.094 in. alumina double bore (ADB-094025), 1.50 in. long", wires: "Type K 24 AWG bare, 60 in.", fit: "0.20 mm radial gap in the Ø0.11 in. bore", source: D5}
   power: {part: "HeatWave 101470-03 inline power connection (BeCu, 0.50 in. long, 0.072 in. bore, 20 A, 400 C in vacuum)", joins: "the lead's bare end to 16 AWG OFE copper", source: D4}
@@ -141,11 +210,17 @@ joints:   # modeled in stage.py and checked on every run (python stage.py; --sou
   wires_in_barrels: "16 AWG copper 6.0 mm into the 101000's 9.65 mm barrel, Type K 3.0 mm into the T-1's 4.16 mm barrel, stripped ends folded double (A100970 step 3)"
   wire_routes: "straight runs joined by arcs: copper bends at 6.0 mm (4.7 d), Type K at 3.0 mm (5.9 d), limit 3 d; beads only on straight runs; nearest approach between circuits 1.76 mm, between the Type K legs 0.59 mm (at the insulator exit)"
   wrench_access: "a 3/32 in. hex key reaches every socket head straight on for 40 mm with at least 1.13 mm to anything"
+  full_detail_heater: "the checks use the heater's light detail (same envelope); python stage.py --full-heater builds the full one (swept element, helical lead coils, channels) in place and finds no overlap with any stage part: 19 pairs with touching bounding boxes, 0.0000 mm3, with Accu-Glass's STEP files (2026-12-10)"
 
-open_questions:   # for the quote (drafted by the vendor task; nothing sent)
+open_questions:   # for the quote (drafted by the vendor task; nothing sent); the reconstruction adds the first five
+  - "Part number: D1's parts list names the two items 102760-01 and 102760-02, while the drawing is 102746 and HeatWave's page and the 101275 rev K table list 102746-01 and -02 (101275-40 and -41). Which number goes on the order?"
+  - "Element field: D1's face view draws Ø0.84 in. with 14 runs; HeatWave's product photo (2000) shows Ø0.72 in. with 12 runs. Which does a 102746-01 made now have?"
+  - "Recess depth (the photo gives 1.35 mm, 0.053 in., +-0.06 mm), whether the runs lie in grooves, and the field's top edge (the size of its edge break) and concentricity with the OD, so the gap to a carrier on the rim and the rim's bearing width are known"
+  - "Thermocouple bore: blind under the field (D1's face view draws no hole) or open to it (the photo shows a hole at the center)? If blind, how far under the heating surface does it stop?"
+  - "How the element's turns are made: D1 draws each run diving into the alumina at one end and passing under the rim at the other; are the turns buried in the body (as modeled) or on the back?"
   - "Dash number: -01 (1.00 in. stem) for the clamp at the groove"
-  - "Clip groove position on the -01: Table A gives 0.46 in. from the stem end; the view draws it at about 0.49 in."
-  - "Depth of the recess and of the thermocouple bore; lead material (Pt/Rh?)"
+  - "Clip groove position on the -01: Table A gives 0.46 in. from the stem end; the view draws it at about 0.49 in. (the 2000 unit shows none, low confidence)"
+  - "Lead material (Pt/Rh?) and whether the coil on each lead is a separate wire"
   - "Use in 1 atm H2 with C2H4 at 750 to 950 C: rating, expected life, power (POC-302)"
   - "Maximum lead and stem temperature at the clamp in 1 atm H2, so the stage and the 101470 connectors (400 C) can be checked"
 accu_glass_questions:   # for the Accu-Glass quote (drafted only; nothing sent)
@@ -156,11 +231,14 @@ accu_glass_questions:   # for the Accu-Glass quote (drafted only; nothing sent)
   - "100970 overall height and width: the outline says 0.99 x 0.50 in., the STEP 0.96 x 0.475 in."
 
 video:
-  url: https://www.youtube.com/watch?v=pF-udSdBcPk
-  id: pF-udSdBcPk
+  third_party: "none exists: no video of any HeatWave button heater on YouTube (searched through the lab Pi) or on HeatWave's site (recon/sources.yaml)"
+  url: https://www.youtube.com/watch?v=KuoY8nzxfBE
+  id: KuoY8nzxfBE
   privacy: unlisted (preliminary)
-  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the 100800 flange (connector and sockets, posts, plate, shields, clamp, wiring), the stage turns; rendered at commit c1a4a45 from the reconstructions, the same sequence as out/turntable.gif"
-  earlier: {id: _r_K6R3EEwI, url: "https://www.youtube.com/watch?v=_r_K6R3EEwI", what: "the same sequence at a76eb4c, before the vented catalog hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes"}
+  what: "36 s, rendered from the reconstructions (build.py at 4c9d390, render.py at 6b1cd47): the -01 with its 101689-01 thermocouple turns, a cutaway shows the element as one wire, the photo-2000 variant turns, the stage builds up from the 100800 flange (connector and sockets, posts, plate, shields, clamp, wiring) and turns; the same sequence as out/turntable.gif"
+  earlier:
+    - {id: pF-udSdBcPk, url: "https://www.youtube.com/watch?v=pF-udSdBcPk", what: "24 s at c1a4a45, the first reconstruction: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the 100800 flange and turns"}
+    - {id: _r_K6R3EEwI, url: "https://www.youtube.com/watch?v=_r_K6R3EEwI", what: "the same sequence at a76eb4c, before the vented catalog hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes"}
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 # Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).
@@ -172,7 +250,7 @@ datums:
       normal: [0, 0, 1]
       note: top of the alumina rim; a carrier or sample rests here
     element_field:
-      point: [0, 0, -1.016]
+      point: [0, 0, -1.346]
       normal: [0, 0, 1]
       diameter: 21.336
       note: floor of the recess holding the exposed runs
@@ -214,7 +292,7 @@ datums:
       normal: [0, 0, 1]
       note: top of the alumina rim; a carrier or sample rests here
     element_field:
-      point: [0, 0, -1.016]
+      point: [0, 0, -1.346]
       normal: [0, 0, 1]
       diameter: 21.336
       note: floor of the recess holding the exposed runs
@@ -250,4 +328,42 @@ datums:
       point: [9.652, -3.861, -39.878]
     lead_end_-x:
       point: [-9.652, -3.861, -39.878]
+  photo-2000:
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.346]
+      normal: [0, 0, 1]
+      diameter: 18.3
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-7.24, 0]
+    back_face:
+      point: [0, 0, -7.24]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.23
+    stem_end:
+      point: [0, 0, -32.92]
+      normal: [0, 0, -1]
+    tc_bore:
+      entry: [0, 0, -32.92]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -1.346
+    lead_exit_+x:
+      point: [9.95, -4.96, -7.24]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.95, -4.96, -7.24]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [12.507, -4.96, -39.36]
+    lead_end_-x:
+      point: [-9.283, -4.96, -37.96]
 

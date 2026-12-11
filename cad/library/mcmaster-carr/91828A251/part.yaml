@@ -7,8 +7,12 @@ link_note: "page title read through a headless browser 2026-12-10; price and pac
 price_usd: {low: 4.00, high: 10.00, per: "pack of 100 (assumed)", basis: estimate, date: 2026-12-10}
 used_in: ["design/in-situ C9: 2 nuts in the #73-830 backlight's M6 channel for the backlight bracket"]
 frame: "+Z along the thread axis; origin at the center of one bearing face."
-vendor_cad: {terms: "McMaster offers CAD per part after interaction in the browser; not fetched. Drawn from ISO 4032.", files: []}
+vendor_cad:
+  terms: "McMaster offers CAD per part after interaction in the browser; not fetched. Drawn from ISO 4032."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "91828A251.step", sha256: 9720e3d6cb1ff93b52de41fe9a6808d8b5aa460d8734099ae67bd6ae07c79e21, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.6]}}
 reconstruction:
-  - {feature: "M6 x 1, 10 AF x 5.2", source: "ISO 4032 nominal (agent-applied); McMaster's own dimensions not read", confidence: "medium"}
+  - {feature: "M6 x 1, 10 AF x 5.0", source: "McMaster's STEP (cached privately, never published; integration pass PR 40) and DIN 934; was ISO 4032's 5.2 (4 % thick)", confidence: "high"}
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}

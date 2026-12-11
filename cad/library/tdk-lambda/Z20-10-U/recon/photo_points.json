@@ -1,0 +1,35 @@
+{
+ "note": "Read by hand off frames of TDK-Lambda UK's product videos (not committed; cite by URL and time). Pixel coordinates (x right, y down) in the 1280 x 720 frame; corners are where the straight case or frame edges meet (the corners themselves are rounded). Face (u, v) in mm: u from the left edge as seen, v up from the body bottom.",
+ "views": {
+  "front_straight": {
+   "video": "ekBO2XQ5pXU", "url": "https://www.youtube.com/watch?v=ekBO2XQ5pXU&t=40s", "t_s": 40.0, "unit": "Z100-2 (same 70 mm 200 W body)",
+   "face": "front", "sam_box": [420, 90, 862, 612],
+   "corners_uv": [[0, 83], [70, 83], [0, 1], [70, 1]],
+   "corners_xy": [[428.0, 101.5], [854.5, 98.5], [428.0, 607.5], [855.0, 607.0]]
+  },
+  "rear_straight": {
+   "video": "ekBO2XQ5pXU", "url": "https://www.youtube.com/watch?v=ekBO2XQ5pXU&t=102s", "t_s": 102.0, "unit": "Z+ 200 W (70 mm body)",
+   "face": "rear", "sam_box": [398, 70, 868, 615],
+   "corners_uv": [[0, 83], [70, 83], [0, 0], [70, 0]],
+   "corners_xy": [[405.4, 77.3], [860.2, 77.3], [403.3, 613.3], [860.9, 613.9]]
+  },
+  "front_three_quarter": {
+   "video": "iKamWG-IFc4", "url": "https://www.youtube.com/watch?v=iKamWG-IFc4&t=23s", "t_s": 23.0, "unit": "Z100-4 (same 70 mm 200 W body)",
+   "face": null, "sam_box": [430, 85, 840, 525],
+   "zoom": {"x0": 560, "y0": 185, "scale": 3.0},
+   "points_zoomed": [
+    ["v_window_tl", [5.4, 75.4, -0.4], [88, 118]], ["v_window_tr", [42.5, 75.4, -0.4], [512, 112]],
+    ["v_window_bl", [5.4, 62.4, -0.4], [90, 280]], ["v_window_br", [42.5, 62.4, -0.4], [512, 270]],
+    ["i_window_tl", [5.4, 56.6, -0.4], [88, 338]], ["i_window_tr", [42.5, 56.6, -0.4], [510, 335]],
+    ["i_window_bl", [5.4, 43.5, -0.4], [92, 502]], ["i_window_br", [42.5, 43.5, -0.4], [510, 494]],
+    ["key_menu", [7.0, 35.1, -1.0], [107, 608]], ["key_prot", [17.5, 35.1, -1.0], [230, 606]],
+    ["key_fine", [28.0, 35.1, -1.0], [350, 598]], ["key_prev", [38.5, 35.1, -1.0], [472, 594]],
+    ["key_rem", [49.0, 35.1, -1.0], [595, 593]], ["key_output", [60.4, 35.1, -1.4], [722, 582]],
+    ["led_cv", [46.0, 69.4, -0.3], [550, 183]], ["led_cc", [46.0, 50.1, -0.3], [546, 405]],
+    ["switch_bezel_tl", [4.7, 20.1, 0.0], [65, 785]], ["switch_bezel_tr", [26.4, 20.1, 0.0], [310, 772]],
+    ["knob_v_face", [58.1, 71.4, -12.0], [760, 185]], ["knob_i_face", [58.1, 49.7, -12.0], [748, 420]]
+   ],
+   "point_frame": "front face (u, v, depth in front of the panel as -Y in mm)"
+  }
+ }
+}

@@ -186,7 +186,7 @@ def main() -> int:
             m.apply_translation((x, y, 11.2))
             out.append((m, "#f7dc6f", 1.0))
         return out
-    job("transport_pod", "Transport pod: 6 pockets on the ER-FLEX deck's M6 grid (holes at +/-100, +/-75), lid closed",
+    job("transport_pod", "Transport pod: 6 pockets on the ER-FLEX deck's 100 mm M6 grid (holes at +/-100, +/-100), lid closed",
         pod_items, view=(1.0, -0.9, 1.0))
 
     for rel, title, fn, view, zoom in jobs:

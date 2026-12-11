@@ -8,23 +8,31 @@ heating surface, +Z out of it, and the leads in the y < 0 half (see `../part.yam
 
 | File | What | Made by |
 |---|---|---|
-| `heatwave_102746-01.step` | 102746-01 (1.00 in. stem), three named solids: alumina body, Pt/Rh element, leads | `build.py --export` |
+| `heatwave_102746-01.step` | 102746-01 (1.00 in. stem, the dash on the quote), three named solids: alumina body with the element's grooves, dive holes and buried channel cut in, the Pt/Rh element as one swept wire from lead to lead, and the two leads (core plus close-wound helical coil) | `build.py --export` |
 | `heatwave_102746-02.step` | 102746-02 (0.40 in. stem), same structure | `build.py --export` |
+| `heatwave_102746_photo-2000.step` | the unit in HeatWave's 2000 product photo, as measured on it: Ø18.30 mm element field 1.35 mm deep, 12 runs at 1.509 mm pitch, open thermocouple bore, no clip groove (none seen on the photo; low confidence), bent leads of the measured lengths | `build.py --export` |
 | `stage.png` | the -01 on its stage in the growth cell's -Z port (cross arm cut away, carrier translucent); Accu-Glass parts as reconstructed (`build(source="drawing")`) | `render.py` |
 | `connector_joint.png` | half sections through the 100800 feedthrough and 100970 connector: pins in the sockets, conductors in the crimp barrels | `render.py` |
-| `views.png` | orthographic face and side views at 20 px/mm with the dimensions as built | `render.py` |
-| `turntable.gif` | 640 x 360 GIF of the 24 s turntable clip (heater, stage building up, stage turn); the 1280 x 720 MP4 is linked from `../README.md` | `render.py --turntable` |
+| `views.png` | -01: orthographic face and side views at 20 px/mm with the dimensions as built | `render.py` |
+| `views_photo-2000.png` | the photo-2000 variant: the same two views | `render.py` |
+| `cutaway.png` | -01 cut away to show the element as one wire: runs in grooves, dives, tunnels under the rim, buried turns | `render.py` |
+| `p1_view.png` | both builds rendered at the camera fitted to HeatWave's 2000 product photo (render only; the photo itself is cited by URL in `../part.yaml` and never committed) | `render.py` |
+| `turntable.gif` | 560 px GIF of the 36 s turntable clip (heater, cutaway, the photo build, the stage building up, the stage turning); the 1280 x 720 MP4 is the unlisted YouTube clip linked from `../README.md` | `render.py --turntable` |
 
-Commands, from the repository root, with Python 3.12 and CadQuery 2.8.0 (cad-and-visualization skill):
+Commands, from the repository root, with Python 3.12, CadQuery 2.8.0 and pyvista 0.49 (cad-and-visualization skill):
 
 ```bash
 D=cad/library/heatwave-labs/102746
 python $D/build.py --export $D/out                       # STEP files (STEP headers carry a timestamp, so bytes change)
-xvfb-run -a -s "-screen 0 1920x1080x24" python $D/render.py --turntable /tmp/turntable.mp4
-gifsicle -O3 --lossy=60 --colors 128 $D/out/turntable.gif -o $D/out/turntable.gif
+xvfb-run -a -s "-screen 0 1920x1080x24" python $D/render.py --turntable /tmp/turntable.mp4   # stills, MP4 and GIF
 ```
 
-Parameters: the defaults in `build.py` (`Params`, `DASHES`) and `stage.py` (`StageParams`); nothing
-was overridden. Every image is a render of a reconstruction, not a photo, and says so on the image.
-HeatWave's and Accu-Glass's drawings are cited by URL in `../part.yaml` and not reproduced here; the
-renders use the reconstructions, never Accu-Glass's STEP files.
+The STEP files are about 5 MB each because the two lead coils are swept helices (about 104 turns each on -01 and -02)
+and the body carries the element's swept channel; they compress to about 1.1 MB. For fit checks in the
+stage and the growth cell, `build.heater(dash, detail="light")` gives the same envelope with the coils
+as plain cylinders and no element channel.
+
+Parameters: the defaults in `build.py` (`Params`, `DASHES`, `PHOTO`, `PHOTO_BODY`) and `stage.py`
+(`StageParams`); nothing was overridden. Every image is a render of a reconstruction, not a photo, and
+says so on the image. HeatWave's and Accu-Glass's drawings and HeatWave's photo are cited by URL in
+`../part.yaml` and not reproduced here; the renders use the reconstructions, never Accu-Glass's STEP files.

@@ -16,7 +16,9 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "5537T67.step", sha256: 5a4ce84545ba6833e44e322b51a57140d568fbadbfba41fb88b2627f4e24ee04, to_part_frame: {translate: [-2.25, 0.0, -2.25]}}
   viewer:
     file: 5537T67_T-Slotted_Framing.WEBC
     page: https://www.mcmaster.com/5537T67/
@@ -38,3 +40,4 @@ datums:
   boss_top: {origin: [0, 0, 0], normal: [0, 0, 1], note: "faces the slot opening, 0.5 mm below the rail face when tight"}
   plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster-carr/5537T902 lip_underside"}
   thread: {origin: [0, 0, 0], axis: [0, 0, -1], size: "M6 x 1"}
+fidelity_note: "McMaster's STEP draws the locating boss 1.2 mm wider than McMaster's 3-D viewer model (which this reconstruction was measured on, 7.78 mm), too wide for the rail's 8 mm slot opening; so the reconstruction keeps 7.78 until a nut is measured on arrival. Plate, thread position and outline match the STEP (PR 40 integration pass)."

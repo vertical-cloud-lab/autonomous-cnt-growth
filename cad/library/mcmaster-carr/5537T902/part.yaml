@@ -16,7 +16,9 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "5537T902.step", sha256: c95b7ddce9cd3c09fb9e398c2137d36b32672c73d3a7c86e5f3c1c3efab681a9, to_part_frame: {translate: [0.0, 0.0, 152.4]}, build_kwargs: {length: 304.8}}   # the STEP is the rail cut to 12 in.
   viewer:
     file: 5537T902_T-Slotted_Framing.WEBC
     page: https://www.mcmaster.com/5537T902/

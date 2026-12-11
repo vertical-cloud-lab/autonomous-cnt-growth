@@ -1,0 +1,222 @@
+{
+ "what": "SMPW-style CAD (plug(style=\"smpw\"), drawing dimensions) fitted per frame into V1 (YouTube 3YsysXa7tQ4, 0:04.5 to 0:24.8) at the phone-prior focal length, no distortion; SAM 2.1 masks eroded 4 px",
+ "camera": {
+  "model": "pinhole",
+  "f_px": 1387,
+  "cx": 960,
+  "cy": 540,
+  "basis": "26 mm full-frame equivalent at 1920 px"
+ },
+ "views": [
+  {
+   "frame": "f_041.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 41",
+   "f_px": 1387.0,
+   "iou_init": 0.9547880509906312,
+   "iou": 0.9643201357029955,
+   "boundary_px_model_to_obs": 1.0612469911575317,
+   "boundary_px_obs_to_model": 0.9993395209312439,
+   "px_per_mm": 11.649317002986937,
+   "rvec": [
+    0.06865554441088859,
+    2.8497574421781695,
+    1.2979319952796597
+   ],
+   "tvec": [
+    26.33578277938519,
+    2.8572254720319443,
+    119.06277420765244
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_045.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 45",
+   "f_px": 1387.0,
+   "iou_init": 0.9532724447644674,
+   "iou": 0.9638951339404793,
+   "boundary_px_model_to_obs": 1.1346943378448486,
+   "boundary_px_obs_to_model": 1.0995707511901855,
+   "px_per_mm": 11.812398250875937,
+   "rvec": [
+    -0.0074719214456895056,
+    -2.771239340279747,
+    -1.2426241717005484
+   ],
+   "tvec": [
+    26.092394135619962,
+    5.663985506793671,
+    117.41900082797736
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_050.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 50",
+   "f_px": 1387.0,
+   "iou_init": 0.9535420281294991,
+   "iou": 0.9652430207985764,
+   "boundary_px_model_to_obs": 1.0858616828918457,
+   "boundary_px_obs_to_model": 1.0331220626831055,
+   "px_per_mm": 12.004596207492286,
+   "rvec": [
+    0.06574705019050668,
+    -2.6412742620515406,
+    -1.177337260786841
+   ],
+   "tvec": [
+    24.64337706954785,
+    9.295426729981465,
+    115.53907986795492
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_055.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 55",
+   "f_px": 1387.0,
+   "iou_init": 0.957153929100957,
+   "iou": 0.9641965310116758,
+   "boundary_px_model_to_obs": 1.1206586360931396,
+   "boundary_px_obs_to_model": 1.0323076248168945,
+   "px_per_mm": 12.475364024165065,
+   "rvec": [
+    0.15683905750116553,
+    -2.509638379790674,
+    -1.103981994072433
+   ],
+   "tvec": [
+    20.979534419595453,
+    12.352151156022218,
+    111.17912049005939
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_060.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 60",
+   "f_px": 1387.0,
+   "iou_init": 0.9448996214843562,
+   "iou": 0.9602449440012891,
+   "boundary_px_model_to_obs": 1.3111906051635742,
+   "boundary_px_obs_to_model": 1.2311899662017822,
+   "px_per_mm": 12.430745483497512,
+   "rvec": [
+    0.22878077768555183,
+    -2.372125040034605,
+    -1.0384413178790282
+   ],
+   "tvec": [
+    17.87657543457543,
+    15.913389908811038,
+    111.57818345177428
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_064.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 64",
+   "f_px": 1387.0,
+   "iou_init": 0.943135330968375,
+   "iou": 0.959246361825398,
+   "boundary_px_model_to_obs": 1.3579225540161133,
+   "boundary_px_obs_to_model": 1.2907819747924805,
+   "px_per_mm": 12.607100067436075,
+   "rvec": [
+    0.2882325737830323,
+    -2.256294585737571,
+    -0.9763337671121489
+   ],
+   "tvec": [
+    14.621618454585503,
+    18.16096375812867,
+    110.01737057537898
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_068.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 68",
+   "f_px": 1387.0,
+   "iou_init": 0.9366031145393684,
+   "iou": 0.9517921726601782,
+   "boundary_px_model_to_obs": 1.6446034908294678,
+   "boundary_px_obs_to_model": 1.5529253482818604,
+   "px_per_mm": 12.62606901019491,
+   "rvec": [
+    0.3615366475870672,
+    -2.150913214882904,
+    -0.9207272547120543
+   ],
+   "tvec": [
+    10.570233596850246,
+    20.031609234729764,
+    109.85208451498784
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_076.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 76",
+   "f_px": 1387.0,
+   "iou_init": 0.9243528929491684,
+   "iou": 0.9481915789162765,
+   "boundary_px_model_to_obs": 1.6840630769729614,
+   "boundary_px_obs_to_model": 1.6150493621826172,
+   "px_per_mm": 12.40506352997823,
+   "rvec": [
+    0.4698141462874071,
+    -1.9199969668809513,
+    -0.8051819549900555
+   ],
+   "tvec": [
+    3.6420904343350085,
+    20.67131356525558,
+    111.8091815207684
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_080.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 80",
+   "f_px": 1387.0,
+   "iou_init": 0.9156955365729479,
+   "iou": 0.9414115658439456,
+   "boundary_px_model_to_obs": 1.992765188217163,
+   "boundary_px_obs_to_model": 1.956681728363037,
+   "px_per_mm": 12.458508768837731,
+   "rvec": [
+    0.49479611853653077,
+    -1.7966995397192238,
+    -0.7430746574310775
+   ],
+   "tvec": [
+    -0.17697908095076884,
+    22.35202526293563,
+    111.32953596093948
+   ],
+   "note": ""
+  },
+  {
+   "frame": "f_086.png",
+   "url_time": "https://www.youtube.com/watch?v=3YsysXa7tQ4 frame 86",
+   "f_px": 1387.0,
+   "iou_init": 0.8581922532987327,
+   "iou": 0.9041913656190582,
+   "boundary_px_model_to_obs": 2.205116033554077,
+   "boundary_px_obs_to_model": 47.43670654296875,
+   "px_per_mm": 12.469013900533747,
+   "rvec": [
+    0.5286809022265274,
+    -1.5950556605572206,
+    -0.6804759780885175
+   ],
+   "tvec": [
+    -6.474265625010668,
+    22.203239361752683,
+    111.23574093863415
+   ],
+   "note": "subtitle overlay covers part of the plug; mask unusable"
+  }
+ ]
+}

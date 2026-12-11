@@ -2,12 +2,13 @@
 # The instrument at a glance
 
 Where the autonomous CNT growth instrument stands after the kickoff's ten tasks were merged (issue 9,
-2026-12-09) and the eleven fidelity runs were integrated (PR 38, 2026-12-10). Everything here is a concept: nothing is built, ordered or approved, most numbers are
+2026-12-09), the eleven fidelity runs were integrated (PR 38, 2026-12-10) and the 18 reconstruction runs
+were integrated (PR 40, 2026-12-11). Everything here is a concept: nothing is built, ordered or approved, most numbers are
 agent-proposed, and every image is a render, not a photo. The records behind it are
 [`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
 [`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
 
-**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=8zQ6chgDsF0), or
+**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=dRmWr3xqKoI), or
 [`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
 (GIF: [`assembly.gif`](../design/integrated/out/assembly.gif)), rendered from the subsystems' CAD by
 [`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py). The growth module
@@ -16,8 +17,10 @@ camera train on its post stack, the mechanical station, the DMA 850 option, the 
 cabinet, and the robot with its real finger pair running one sample's planned path, which stops before
 the at-line station, IF-17), then the whole instrument exploded by subsystem with each one's cost and
 the G200X option outside the room. Paths are checked before rendering
-([`motion_check.md`](../design/integrated/out/motion_check.md)). The kickoff integration's version,
-with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
+([`motion_check.md`](../design/integrated/out/motion_check.md)). Since PR 40 every bought part is drawn
+from our reconstructions of the makers' drawings, files, photos and video; no vendor file is rendered.
+The PR 38 version is [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0), and the kickoff
+integration's version, with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
 
 ![The integrated cell, with the robot at the growth module's load-lock tray](../design/integrated/out/still_cell.png)
 
@@ -362,6 +365,36 @@ question 19, the commercial indenter is question 26, and the seven conflicts are
 76. The upload token cannot edit playlists: will you add the fidelity runs' unlisted clips to "Autonomous CNT growth instrument: design progression" by hand? Their IDs are in the 2026-12-10 entries of the work log; add the earlier rev A room clip `akDC7QfWnTM` and the integration pass's `8zQ6chgDsF0` too, and leave out `wuyqzIKba0g` (made before the camera was corrected). **Sterling.** Sources: [`worklog.md:46`](../worklog.md), [`worklog.md:130`](../worklog.md)
 77. Will you send the new vendor drafts: HeatWave and Accu-Glass on the stage heater, TA on the DMA 850's automation, the two added Netzsch questions, and the KLA draft with the G200X questions merged in? Nothing has been sent. **Sterling.** Sources: [`outreach/growth/README.md:1`](../outreach/growth/README.md), [`outreach/mechanical/ta-dma850-automation.txt:1`](../outreach/mechanical/ta-dma850-automation.txt), [`outreach/vendors/13-kla-nano-indenter.txt:1`](../outreach/vendors/13-kla-nano-indenter.txt)
 78. Does REQ-306's pump and backfill (below 10 ppm O2 within 3 min) count as REQ-905's purge before any flammable valve opens? With the 4.31 L purge volume (DEC-983), a flow purge takes 19.7 min at 1 slpm, so two flow purges a run would take most of REQ-310's 45 min. **Sterling**, with BYU EHS. Sources: [`requirements/requirements.yaml:328`](../requirements/requirements.yaml), [`design/safety/out/safety_calcs.md:67`](../design/safety/out/safety_calcs.md)
+
+### Added at the integration pass of the reconstruction runs (2026-12-11)
+
+Raised by the 18 reconstruction runs of PR 40 and not already above. PR 40's description has the same list
+beside the comparison of the reconstructions with the makers' own CAD.
+
+79. Macurco's GD-6 is listed (UL 2075) for methane only. Will Macurco confirm a hydrogen listing, or does REQ-906 need another detector? **Rob, Sterling and EHS** (draft: [`outreach/safety/macurco-gd6-hydrogen-listing.txt`](../outreach/safety/macurco-gd6-hydrogen-listing.txt), unsent). Source: [`requirements/requirements.yaml:1101`](../requirements/requirements.yaml)
+80. Besides the furnace warning in section 7a, item 1, MTI's FL25 page says MTI does not recommend or endorse flammable gases with its flange assemblies, and the H2 and C2H4 recipe runs through both. Does EHS accept them with the growth module's own leak test, or does the preheater need a furnace and flanges rated for flammable gas? **Sterling, with BYU EHS.** Source: [`requirements/risks.csv:15`](../requirements/risks.csv)
+81. A 20 x 20 mm coupon's corners (28.3 mm across) fall outside the 1 in. button heater's 21.3 mm element field. Can the hot zone allow cooler corners, or should the coupon shrink to about 15 x 15 mm (agent-proposed)? It goes with question 20. **Rob.** Source: [`docs/interfaces.md:89`](interfaces.md)
+82. With the ER-FLEX module reconstructed (arm at the rear, 95 kg), the sample path keeps a 10 mm tip-over margin at 0.3 g. REQ-707's note proposes reach limits by direction and payload: do you accept them? They rest on the module's estimated center of mass, so weigh it (POC-705): 36 mm further back cuts the 2 kg rear limit from 574 to 355 mm. **Rob and Sterling.** Source: [`requirements/requirements.yaml:772`](../requirements/requirements.yaml)
+83. Lesker's drawing gives the QF50XQF40 reducer 43.18 mm face to face, and its 3D model 39.878 mm. At 39.878 the in-situ probe stack comes out 3.30 mm short and the hub's lug hits the shaft screws. Measure the three reducers on arrival, before the probe hub (XM1) is machined. **Sterling.** Source: [`design/mechanical/bom.csv:35`](../design/mechanical/bom.csv)
+84. McMaster's STEP draws the 5537T67 T-nut's locating boss 1.2 mm wider than its 3D viewer model, too wide for the rail's 8 mm slot. The model keeps the viewer's 7.78 mm. Measure a nut on arrival. **Sterling.** Source: [`design/integrated/fidelity/vendor_vs_reconstruction.md`](../design/integrated/fidelity/vendor_vs_reconstruction.md)
+85. At the assumed 110 deg stop, the G200X lid peaks at 2671 mm. That is above the G200 site guide's 102 in. (2591 mm) and close to the 2700 mm under the detector zone; section 7a's item 5 assumed 2534 mm or less. Question 7 of the KLA draft asks for the real stop. **Sterling** (draft: [`outreach/vendors/13-kla-nano-indenter.txt`](../outreach/vendors/13-kla-nano-indenter.txt), unsent). Source: [`requirements/requirements.yaml:1332`](../requirements/requirements.yaml)
+86. IDEC lists MiR's charging station at 237 x 622 x 287 mm, while MiR's own images show 179 x 622 x 345. DEC-710 proposes MiR's numbers for the model. **Sterling.** Source: [`decisions/decisions.csv:130`](../decisions/decisions.csv)
+87. Do you accept the decisions this pass proposed? **Sterling, and Rob for DEC-523.** Source: [`decisions/decisions.csv:127`](../decisions/decisions.csv) and the six lines after it.
+    - DEC-327: the pump's position, for the bellows route.
+    - DEC-522: the GSO load cells' model and datums.
+    - DEC-523: the at-line overload stop set by force.
+    - DEC-710: the charger's size.
+    - DEC-910: the GD-6 plate's size.
+    - DEC-984: Lesker's viewer meshes as references.
+    - DEC-985: where the private vendor CAD cache may be used.
+88. Two parts the models assume have no BOM line yet. One is Omron's E53-COV17 terminal cover, one per E5CC, without which the 100 to 240 VAC terminals are exposed. The other is Omega's SMCL clamp for the thermocouple jack. DigiKey blocks the runner, so who reads their pages and prices them? **Sterling.** Sources: [`design/growth/bom.csv:139`](../design/growth/bom.csv), [`design/mechanical/bom.csv:33`](../design/mechanical/bom.csv)
+89. The upload token can't edit playlists: will you add the new assembly video, [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI) (unlisted), to "Autonomous CNT growth instrument: design progression"? **Sterling.**
+90. Will you send this pass's vendor drafts? None is sent. **Sterling.** Sources: [`outreach/growth/heatwave-102746-stage-heater.txt`](../outreach/growth/heatwave-102746-stage-heater.txt), [`outreach/mechanical/netzsch-tma-integration-questions.txt`](../outreach/mechanical/netzsch-tma-integration-questions.txt), [`outreach/robotics/enabled-robotics-mc250-payload-envelope.txt`](../outreach/robotics/enabled-robotics-mc250-payload-envelope.txt)
+    - HeatWave's five stage-heater questions.
+    - NETZSCH's five TMA integration questions.
+    - Macurco's listing (question 79).
+    - KLA's isolator question (question 9 of its draft).
+    - Enabled Robotics' payload envelope.
 
 ### For BYU offices (in unsent drafts)
 

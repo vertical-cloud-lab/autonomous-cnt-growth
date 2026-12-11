@@ -1,0 +1,52 @@
+# Inputs for validate_views.py: one entry per reference view. Replace each <local copy> with the path of your own
+# download of the image (never commit it). Views without "pos" use a threshold (S1, on black) or SAM 2.1 with a box
+# prompt grown 4 % around the projected model. pos / neg: SAM point prompts (pixels) on and off the instrument;
+# occluder.box: SAM box prompt around the operator, whose mask (grown 7 px) is left out of the IoU.
+S1: {image: 'part.yaml S1, embedded image 15 (3000 x 2400)', path: <local copy>}
+S2c: {image: 'part.yaml S2/S15, g200x-closed.jpg (620 x 450)', path: <local copy>}
+N1: {image: 'part.yaml S14, page 1 image 0 (653 x 511)', path: <local copy>}
+V1_f04762:
+  image: part.yaml S10 (youtu.be/bgJf_GvulJA), frame 4762 at 1920 x 1080 (frame n at n / 25 s)
+  path: <local copy>
+  pos:
+  - [213, 213]
+  - [533, 640]
+  - [256, 960]
+  - [180, 500]
+  neg:
+  - [1003, 704]
+  - [1643, 704]
+  - [1600, 128]
+  - [1067, 107]
+  occluder:
+    box: [553, 0, 1417, 1079]
+V1_f04725:
+  image: part.yaml S10 (youtu.be/bgJf_GvulJA), frame 4725 at 1920 x 1080 (frame n at n / 25 s)
+  path: <local copy>
+  pos:
+  - [320, 256]
+  - [555, 427]
+  - [213, 960]
+  - [150, 600]
+  neg:
+  - [960, 747]
+  - [1621, 704]
+  - [1600, 107]
+  - [1088, 128]
+  occluder:
+    box: [510, 0, 1438, 1079]
+V1_f04688:
+  image: part.yaml S10 (youtu.be/bgJf_GvulJA), frame 4688 at 1920 x 1080 (frame n at n / 25 s)
+  path: <local copy>
+  pos:
+  - [213, 320]
+  - [491, 640]
+  - [213, 1003]
+  - [1152, 128]
+  neg:
+  - [917, 811]
+  - [1600, 811]
+  - [1600, 107]
+  - [1024, 171]
+  occluder:
+    box: [467, 0, 1374, 1079]

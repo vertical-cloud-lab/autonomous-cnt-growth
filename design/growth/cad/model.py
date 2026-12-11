@@ -43,7 +43,8 @@ class Params:
     # --- reaction cell: 4.5 in. CF 6-way cross (Lesker C6-0450 class; replace with the vendor drawing)
     cross_tube_od: float = 63.5      # 2.5 in. tube OD: Lesker C6-0450 part page, read 2026-12-09
     cross_wall: float = 1.65         # 0.065 in. wall (agent-proposed)
-    cross_c2f: float = 104.648       # center to flange face, Dim A 4.12 in.: Lesker C6-0450 part page (groups/cell.py)
+    cross_c2f: float = 104.775       # center to flange face, 4.125 in.: Lesker C6-0450 reconstruction 11 (the page's Dim A
+                                     #   4.12 in. rounds it); check() compares it with the library part
     cf45_od: float = 114.3           # 4.5 in. CF flange OD (CF standard)
     cf45_t: float = 17.272           # 0.68 in.: Lesker F0450X000N blank and RF450X275 reducer pages, 2026-12-09
     cf275_od: float = 69.85          # 2.75 in. CF flange OD (CF standard)
@@ -78,7 +79,7 @@ class Params:
     seal_bore_clear: float = 0.25    # radial, tube to seal bore (agent-proposed)
     furnace_to_seal: float = 100.0   # cool length of tube from the furnace's cell-side end cap to the O-ring (agent-proposed rule)
     # --- front: gate valve, 4.5 in. CF (vendor drawing needed)
-    gv_adapter_len: float = 109.5    # 4.5 in. CF to ISO63-K full nipple, 4.31 in. OAL: Lesker F0450XQF63, 2026-12-09
+    gv_adapter_len: float = 109.601  # 4.5 in. CF to ISO63-K full nipple, 4.315 in.: Lesker F0450XQF63 reconstruction 11
     iso63_od: float = 95.0           # ISO63-K flange OD (ISO 1609)
     iso63f_od: float = 130.05        # ISO63-F flange OD: Lesker AGV0250PVIF page, 2026-12-09
     gv_f2f: float = 70.0             # Lesker AGV0250PVIF, 2.5 in. bore: face to face agent-proposed until drawing
@@ -90,12 +91,12 @@ class Params:
     gv_act_len: float = 150.0
     # --- exhaust and top port
     kf40_od: float = 41.3            # KF-40 tube OD (ISO-KF)
-    exh_adapter_len: float = 49.5    # 4.5 in. CF to KF40, Dim A 1.95 in.: Lesker F0450XQF40, 2026-12-09
+    exh_adapter_len: float = 49.657  # 4.5 in. CF to KF40, 1.955 in.: Lesker F0450XQF40 reconstruction 11 (inlet adapter too)
     tee_len: float = 130.0           # KF40 tee, Dim A 2.56 in. center to face: Lesker QF40-150-T, 2026-12-09
-    pump_l: float = 358.0            # Agilent IDP-3, 181 H x 140 W x 358 L mm (data sheet via Ideal Vacuum page)
-    pump_w: float = 140.0
-    pump_h: float = 181.0
-    nipple_len: float = 125.222      # 2.75 in. CF full nipple, 4.93 in. OAL: Lesker FN-0275 (groups/cell.py)
+    pump_l: float = 357.91           # Agilent IDP-3, L x W x H to the NW16 face: drawing S5215 as measured in reconstruction 17
+    pump_w: float = 139.70           #   (cad/library/agilent/IDP3B01: L, W, H; the data sheet rounds them to 358 x 140 x 181)
+    pump_h: float = 181.12
+    nipple_len: float = 125.197      # 2.75 in. CF full nipple, 4.929 in. face to face: Lesker FN-0275 reconstruction 11
     probe_hole_d: float = 12.0       # placeholder hole in the top blank (mechanical task replaces it)
     # --- bench
     z_deck: float = -300.0           # deck top: the MTI furnace's tube axis is 282.8 mm above its feet, so the deck sits
@@ -234,9 +235,13 @@ def load_group(name: str):
     return sys.modules[key]
 
 
-def build(p: Params = Params(), envelopes: bool = False, config: str = "run", load_t: float = 1.0) -> dict:
+def build(p: Params = Params(), envelopes: bool = False, config: str = "run", load_t: float = 1.0,
+          hose: str = "envelope") -> dict:
     """config: 'run' (gate shut, carrier on the stage), 'load' (gate open, fork carrying the carrier at
-    fraction load_t of its path: 0 = outside, 1 = set down). Hardware only unless envelopes=True."""
+    fraction load_t of its path: 0 = outside, 1 = set down). Hardware only unless envelopes=True.
+    hose: the exhaust bellows (MH-QF-B24) as its check envelope ('envelope', the default, for checks and assembly
+    replays: a Boolean with its 103 convolutions takes about 55 s) or with every convolution ('full', for the STEP
+    export and the renders)."""
     P = {}
     ro, ri = p.cross_tube_od / 2, p.cross_tube_od / 2 - p.cross_wall
     c, ft = p.cross_c2f, p.cf45_t
@@ -297,7 +302,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
 
     # ---------------------------------------------------------------- exhaust and vacuum (fidelity task 1)
     # groups/exhaust.py: adapter, KF40 6-way, gauge, hygrometer, vent branch, angle valve, bellows, pump
-    exhaust, exhaust_info = load_group("exhaust").build(p, cell_info)
+    exhaust, exhaust_info = load_group("exhaust").build(p, cell_info, hose=hose)
     P.update(exhaust)
 
     # ---------------------------------------------------------------- bench and controls (fidelity task 3)
@@ -452,6 +457,75 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
     R.append(("top port reaches the forest top (probe or laser, 8 mm)", not blocked,
               "clear" if not blocked else "blocked by " + ", ".join(blocked)))
     R += load_group("frame").check(p, parts)              # groups/frame.py: screw reach, cut lengths
+    R += reconstruction_checks(p, parts)
+    return R
+
+
+def _hits(parts: dict, solid, skip=()) -> list[str]:
+    """Parts (not in skip) that a solid overlaps by more than 1e-3 mm3, with the volume."""
+    if hasattr(solid, "vals"):                            # a Workplane may hold several solids: check them all
+        objs = [o for o in solid.vals() if isinstance(o, cq.Shape)]
+        sol = objs[0] if len(objs) == 1 else cq.Compound.makeCompound(objs)
+    else:
+        sol = solid
+    bb = sol.BoundingBox()
+    out = []
+    for n, d in parts.items():
+        if n in skip:
+            continue
+        b = d["shape"].val().BoundingBox()
+        if (b.xmax < bb.xmin or bb.xmax < b.xmin or b.ymax < bb.ymin or bb.ymax < b.ymin
+                or b.zmax < bb.zmin or bb.zmax < b.zmin):
+            continue
+        v = vol(W(sol).intersect(d["shape"]))
+        if v > 1e-3:
+            out.append(f"{n} ({v:.1f} mm3)")
+    return out
+
+
+def reconstruction_checks(p: Params, parts: dict) -> list[tuple[str, bool, str]]:
+    """What the PR 40 reconstructions ask of this model: its Params agree with the library parts it places, the
+    bellows bends no tighter than its limit, and the room each part's cables, plugs and hose need is free."""
+    R = []
+    cell = load_group("cell")
+    get = cell.get
+    kjl = "kurt-j-lesker"
+    stage = load_lib("heatwave-labs/102746/stage.py", "growth_lib_hw_stage").S
+    pump = get("agilent", "IDP3B01")
+    pairs = [("cross_c2f", p.cross_c2f, get(kjl, "C6-0450").C), ("gv_adapter_len", p.gv_adapter_len, get(kjl, "F0450XQF63").A),
+             ("exh_adapter_len", p.exh_adapter_len, get(kjl, "F0450XQF40").A), ("nipple_len", p.nipple_len, get(kjl, "FN-0275").L),
+             ("pump_l", p.pump_l, pump.L), ("pump_w", p.pump_w, pump.W), ("pump_h", p.pump_h, pump.H),
+             ("stage.py z_flange", -stage.z_flange, p.cross_c2f), ("stage.py z_face", stage.z_face, p.z_platen)]
+    off = [f"{n} {a:g} vs {b:g}" for n, a, b in pairs if abs(a - b) > 1e-3]
+    R.append(("Params agree with the library parts (cross, adapters, nipple, pump, stage frame)", not off,
+              f"{len(pairs)} numbers agree" if not off else "; ".join(off)))
+
+    cell_info = cell.build(p, "run")[1]
+    ex_info = load_group("exhaust").build(p, cell_info)[1]
+    b = ex_info["bellows"]
+    ok = b["min_bend_r"] >= b["limit"] and abs(b["length"] - b["rated"]) <= 0.5
+    R.append(("exhaust bellows: route as long as the hose, no bend tighter than MH-QF-B24's single static bend", ok,
+              f"tightest centerline radius {b['min_bend_r']} mm, limit {b['limit']} (Leybold DN25 rule; "
+              f"{b['limit_repeated']} for repeated flexing); {b['length']} mm along the route for the {b['rated']} mm "
+              f"hose (neither stretched nor compressed), bow {b['bow_mm']} mm, drop {b['drop']}, offset {b['offset']}"))
+
+    def column(point, normal, length, d):
+        return cq.Solid.makeCylinder(d / 2, length, cq.Vector(*point), cq.Vector(*normal))
+
+    e = ex_info["pump_exhaust"]
+    h = _hits(parts, column(e["point"], e["normal"], 80.0, 16.0), skip={"pump"})
+    R.append(("pump exhaust: 80 mm in front of the hose barb free for its hose (16 mm)", not h,
+              f"barb tip at ({e['point'][0]:.1f}, {e['point'][1]:.1f}, {e['point'][2]:.1f}) pointing "
+              f"({e['normal'][0]:.0f}, {e['normal'][1]:.0f}, {e['normal'][2]:.0f}); " + ("clear" if not h else ", ".join(h))))
+    g = ex_info["gauge_connector"]
+    h = _hits(parts, column(g["point"], g["normal"], g["room"], 30.0), skip={"pressure_gauge"})
+    R.append(("convection gauge DE-9P: 45 mm in front of it free for the plug (30 mm)", not h, "clear" if not h else ", ".join(h)))
+    h = _hits(parts, cell_info["gate_valve_connectors"], skip={"gate_valve", "gate_valve_gate"})
+    R.append(("gate valve position-switch cables and plugs (AGV0250PVIF part='connectors') clear", not h,
+              "clear" if not h else ", ".join(h)))
+    R += load_group("gas").room_checks(p, parts)         # MFC DB-9 and -CM-2 switch room (groups/gas.py)
+    R += load_group("controls").check(p, parts)          # heater supply keep-out (groups/controls.py)
+    R += cell.planted_faults(p)                          # the joint checks can fail (groups/cell.py)
     return R
 
 
@@ -483,7 +557,8 @@ def report(parts, results, p: Params, out: Path) -> None:
     for n, d in parts.items():
         v = vol(d["shape"]) / 1000
         rho = DENSITY.get(d["material"])
-        L.append(f"| {n} | {d['material'] or 'envelope'} | {v:.1f} | {f'{v * rho:.0f}' if rho else 'not modeled'} | "
+        m = d.get("mass_g") or (v * rho if rho else None)      # a part's stated mass (e.g. Alicat's 544 g) wins
+        L.append(f"| {n} | {d['material'] or 'envelope'} | {v:.1f} | {f'{m:.0f}' if m else 'not modeled'} | "
                  f"{d['bom'] or 'interface envelope'} | {d['step']} |")
     L += ["", "| Check | Result | Detail |", "|---|---|---|"]
     L += [f"| {c} | {'pass' if ok else 'FAIL'} | {m} |" for c, ok, m in results]
@@ -504,7 +579,7 @@ def main() -> int:
     for kv in a.set:
         k, v = kv.split("=")
         setattr(p, k, type(getattr(p, k))(v))
-    hw = build(p)
+    hw = build(p, hose="full")      # the exported STEP, parts list and mass table carry the real bellows
     results = check(p)
     if not a.no_export:
         export(hw, a.out)

@@ -1,0 +1,518 @@
+{
+ "frame": {
+  "url": "https://www.youtube.com/watch?v=iKamWG-IFc4&t=55s",
+  "t_s": 55.0,
+  "size_px": [
+   1280,
+   720
+  ],
+  "unit_in_video": "Z+ 200 W (70 mm body), without the LAN option"
+ },
+ "segmentation": {
+  "method": "SAM 2.1 hiera small, box prompt",
+  "box_px": [
+   670,
+   95,
+   1045,
+   530
+  ],
+  "score": 0.984
+ },
+ "face_corners_px": [
+  [
+   691.7,
+   133.9
+  ],
+  [
+   1035.7,
+   113.7
+  ],
+  [
+   1007.9,
+   495.3
+  ],
+  [
+   677.7,
+   524.1
+  ]
+ ],
+ "A_corners": {
+  "intrinsics": {
+   "f_px": 3782.1,
+   "f_px_range": [
+    3187.9,
+    4564.3
+   ],
+   "f_from_homography_px": 3995.7,
+   "cx": 640.0,
+   "cy": 360.0,
+   "model": "pinhole, square pixels, no distortion"
+  },
+  "fit": {
+   "rms_px": 0.29,
+   "n": 4,
+   "note": "4 points, 6 pose + 1 focal unknowns: almost exact"
+  },
+  "camera_position_mm": [
+   220.1,
+   1009.1,
+   335.8
+  ],
+  "held_out_connectors": {
+   "rms_px": 8.3,
+   "max_px": 12.88,
+   "n": 14,
+   "per_point_px": {
+    "iec_frame_left_mid": 2.56,
+    "iec_frame_right_mid": 8.49,
+    "iec_frame_top_mid": 6.24,
+    "iec_frame_bottom_mid": 10.93,
+    "usb_housing_tl": 6.45,
+    "usb_housing_tr": 10.71,
+    "usb_housing_bl": 8.37,
+    "usb_housing_br": 12.32,
+    "lan_blank_tl": 3.72,
+    "lan_blank_tr": 7.98,
+    "lan_blank_bl": 8.68,
+    "lan_blank_br": 12.88,
+    "ground_screw_upper": 4.89,
+    "ground_screw_lower": 2.48
+   },
+   "per_point_dxdy_px": {
+    "iec_frame_left_mid": [
+     1.6,
+     -2.0
+    ],
+    "iec_frame_right_mid": [
+     5.1,
+     6.8
+    ],
+    "iec_frame_top_mid": [
+     -1.9,
+     -5.9
+    ],
+    "iec_frame_bottom_mid": [
+     7.1,
+     8.3
+    ],
+    "usb_housing_tl": [
+     -4.7,
+     4.4
+    ],
+    "usb_housing_tr": [
+     -7.1,
+     8.0
+    ],
+    "usb_housing_bl": [
+     -1.0,
+     8.3
+    ],
+    "usb_housing_br": [
+     -4.4,
+     11.5
+    ],
+    "lan_blank_tl": [
+     0.5,
+     3.7
+    ],
+    "lan_blank_tr": [
+     -0.5,
+     8.0
+    ],
+    "lan_blank_bl": [
+     3.6,
+     7.9
+    ],
+    "lan_blank_br": [
+     3.2,
+     12.5
+    ],
+    "ground_screw_upper": [
+     1.7,
+     4.6
+    ],
+    "ground_screw_lower": [
+     -2.5,
+     -0.0
+    ]
+   }
+  },
+  "held_out_busbar_holes": {
+   "rms_px": 7.07,
+   "max_px": 8.28,
+   "n": 2,
+   "per_point_px": {
+    "busbar_hole_left": 5.61,
+    "busbar_hole_right": 8.28
+   },
+   "per_point_dxdy_px": {
+    "busbar_hole_left": [
+     3.0,
+     -4.8
+    ],
+    "busbar_hole_right": [
+     4.2,
+     -7.1
+    ]
+   }
+  },
+  "held_out_rj45": {
+   "rms_px": 12.41,
+   "max_px": 15.51,
+   "n": 6,
+   "per_point_px": {
+    "rj45_left_inner_edge_mid": 14.17,
+    "rj45_left_top_mid": 15.51,
+    "rj45_left_bottom_mid": 15.08,
+    "rj45_right_inner_edge_mid": 7.13,
+    "rj45_right_top_mid": 7.21,
+    "rj45_right_bottom_mid": 12.32
+   },
+   "per_point_dxdy_px": {
+    "rj45_left_inner_edge_mid": [
+     -12.5,
+     6.7
+    ],
+    "rj45_left_top_mid": [
+     -15.3,
+     2.7
+    ],
+    "rj45_left_bottom_mid": [
+     -12.8,
+     8.0
+    ],
+    "rj45_right_inner_edge_mid": [
+     5.7,
+     4.3
+    ],
+    "rj45_right_top_mid": [
+     6.5,
+     3.1
+    ],
+    "rj45_right_bottom_mid": [
+     9.3,
+     8.0
+    ]
+   }
+  },
+  "busbar_alternatives_rms_px": {
+   "hole_4.2_higher": 14.74,
+   "axis_1.0_farther": 8.14,
+   "axis_1.0_nearer": 6.77
+  }
+ },
+ "B_connectors": {
+  "intrinsics": {
+   "f_px": 10367.4,
+   "f_px_range": [
+    512.0,
+    15360.0
+   ],
+   "note": "not constrained: the 14 points are nearly coplanar and span 57 x 32 mm"
+  },
+  "fit": {
+   "rms_px": 3.96,
+   "max_px": 6.99,
+   "n": 14,
+   "per_point_px": {
+    "iec_frame_left_mid": 5.75,
+    "iec_frame_right_mid": 3.22,
+    "iec_frame_top_mid": 4.68,
+    "iec_frame_bottom_mid": 1.53,
+    "usb_housing_tl": 0.63,
+    "usb_housing_tr": 5.61,
+    "usb_housing_bl": 1.74,
+    "usb_housing_br": 4.42,
+    "lan_blank_tl": 3.12,
+    "lan_blank_tr": 3.12,
+    "lan_blank_bl": 4.4,
+    "lan_blank_br": 1.82,
+    "ground_screw_upper": 6.99,
+    "ground_screw_lower": 2.44
+   },
+   "per_point_dxdy_px": {
+    "iec_frame_left_mid": [
+     0.9,
+     -5.7
+    ],
+    "iec_frame_right_mid": [
+     -0.4,
+     3.2
+    ],
+    "iec_frame_top_mid": [
+     -1.4,
+     -4.5
+    ],
+    "iec_frame_bottom_mid": [
+     0.9,
+     -1.3
+    ],
+    "usb_housing_tl": [
+     -0.5,
+     -0.3
+    ],
+    "usb_housing_tr": [
+     -4.6,
+     3.2
+    ],
+    "usb_housing_bl": [
+     1.4,
+     -1.0
+    ],
+    "usb_housing_br": [
+     -3.9,
+     2.0
+    ],
+    "lan_blank_tl": [
+     2.8,
+     -1.4
+    ],
+    "lan_blank_tr": [
+     -1.2,
+     2.9
+    ],
+    "lan_blank_bl": [
+     3.5,
+     -2.6
+    ],
+    "lan_blank_br": [
+     -0.2,
+     1.8
+    ],
+    "ground_screw_upper": [
+     4.3,
+     5.5
+    ],
+    "ground_screw_lower": [
+     -1.5,
+     -1.9
+    ]
+   }
+  },
+  "held_out_rj45": {
+   "rms_px": 10.63,
+   "max_px": 12.29,
+   "n": 6,
+   "per_point_px": {
+    "rj45_left_inner_edge_mid": 9.82,
+    "rj45_left_top_mid": 10.12,
+    "rj45_left_bottom_mid": 10.12,
+    "rj45_right_inner_edge_mid": 9.85,
+    "rj45_right_top_mid": 11.33,
+    "rj45_right_bottom_mid": 12.29
+   },
+   "per_point_dxdy_px": {
+    "rj45_left_inner_edge_mid": [
+     -8.4,
+     5.1
+    ],
+    "rj45_left_top_mid": [
+     -9.7,
+     2.9
+    ],
+    "rj45_left_bottom_mid": [
+     -9.1,
+     4.4
+    ],
+    "rj45_right_inner_edge_mid": [
+     9.5,
+     2.7
+    ],
+    "rj45_right_top_mid": [
+     10.8,
+     3.4
+    ],
+    "rj45_right_bottom_mid": [
+     11.5,
+     4.4
+    ]
+   }
+  }
+ },
+ "C_corners_and_connectors": {
+  "intrinsics": {
+   "f_px": 4564.3,
+   "f_px_range": [
+    2151.7,
+    15360.0
+   ],
+   "cx": 640.0,
+   "cy": 360.0,
+   "model": "pinhole, square pixels, no distortion"
+  },
+  "fit": {
+   "rms_px": 5.33,
+   "max_px": 8.4,
+   "n": 18,
+   "per_point_px": {
+    "TL": 2.71,
+    "TR": 2.32,
+    "BR": 6.98,
+    "BL": 7.85,
+    "iec_frame_left_mid": 5.95,
+    "iec_frame_right_mid": 4.64,
+    "iec_frame_top_mid": 8.4,
+    "iec_frame_bottom_mid": 6.12,
+    "usb_housing_tl": 3.25,
+    "usb_housing_tr": 7.11,
+    "usb_housing_bl": 1.88,
+    "usb_housing_br": 6.56,
+    "lan_blank_tl": 1.62,
+    "lan_blank_tr": 3.92,
+    "lan_blank_bl": 4.48,
+    "lan_blank_br": 7.15,
+    "ground_screw_upper": 2.55,
+    "ground_screw_lower": 4.43
+   },
+   "per_point_dxdy_px": {
+    "TL": [
+     2.6,
+     -0.8
+    ],
+    "TR": [
+     -0.5,
+     2.3
+    ],
+    "BR": [
+     -3.3,
+     -6.2
+    ],
+    "BL": [
+     1.8,
+     -7.6
+    ],
+    "iec_frame_left_mid": [
+     1.0,
+     -5.9
+    ],
+    "iec_frame_right_mid": [
+     2.8,
+     3.7
+    ],
+    "iec_frame_top_mid": [
+     -2.8,
+     -7.9
+    ],
+    "iec_frame_bottom_mid": [
+     5.3,
+     3.1
+    ],
+    "usb_housing_tl": [
+     -3.2,
+     -0.7
+    ],
+    "usb_housing_tr": [
+     -6.3,
+     3.3
+    ],
+    "usb_housing_bl": [
+     0.4,
+     1.8
+    ],
+    "usb_housing_br": [
+     -3.8,
+     5.4
+    ],
+    "lan_blank_tl": [
+     1.3,
+     -1.0
+    ],
+    "lan_blank_tr": [
+     -0.9,
+     3.8
+    ],
+    "lan_blank_bl": [
+     4.2,
+     1.6
+    ],
+    "lan_blank_br": [
+     2.5,
+     6.7
+    ],
+    "ground_screw_upper": [
+     1.6,
+     2.0
+    ],
+    "ground_screw_lower": [
+     -2.7,
+     -3.5
+    ]
+   }
+  },
+  "camera_position_mm": [
+   267.8,
+   1133.7,
+   382.2
+  ],
+  "face_outline": {
+   "iou": 0.9675,
+   "boundary_mean_px": 2.42,
+   "boundary_p95_px": 7.0,
+   "note": "the model's rear end (face, connectors, busbars) against the SAM mask; the corners are in the fit"
+  },
+  "held_out_busbar_holes": {
+   "rms_px": 6.68,
+   "max_px": 7.41,
+   "n": 2,
+   "per_point_px": {
+    "busbar_hole_left": 5.86,
+    "busbar_hole_right": 7.41
+   },
+   "per_point_dxdy_px": {
+    "busbar_hole_left": [
+     3.1,
+     -5.0
+    ],
+    "busbar_hole_right": [
+     3.5,
+     -6.5
+    ]
+   }
+  },
+  "held_out_rj45": {
+   "rms_px": 10.74,
+   "max_px": 14.01,
+   "n": 6,
+   "per_point_px": {
+    "rj45_left_inner_edge_mid": 11.88,
+    "rj45_left_top_mid": 14.01,
+    "rj45_left_bottom_mid": 12.17,
+    "rj45_right_inner_edge_mid": 6.56,
+    "rj45_right_top_mid": 7.21,
+    "rj45_right_bottom_mid": 10.56
+   },
+   "per_point_dxdy_px": {
+    "rj45_left_inner_edge_mid": [
+     -11.5,
+     3.0
+    ],
+    "rj45_left_top_mid": [
+     -14.0,
+     -0.6
+    ],
+    "rj45_left_bottom_mid": [
+     -11.6,
+     3.5
+    ],
+    "rj45_right_inner_edge_mid": [
+     6.5,
+     0.6
+    ],
+    "rj45_right_top_mid": [
+     7.2,
+     0.2
+    ],
+    "rj45_right_bottom_mid": [
+     9.8,
+     3.9
+    ]
+   }
+  },
+  "busbar_alternatives_rms_px": {
+   "hole_4.2_higher": 15.09,
+   "axis_1.0_farther": 7.8,
+   "axis_1.0_nearer": 6.38
+  }
+ },
+ "scale_px_per_mm_at_panel": 4.89
+}

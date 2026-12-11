@@ -1,0 +1,142 @@
+{
+ "what": "Silhouette check of the MiR Charge 48V model against MiR's product render (charger-48v.png, 2000 x 1287).",
+ "image": "charger-48v.png",
+ "image_size": [
+  2000,
+  1287
+ ],
+ "intrinsics": {
+  "f": 3604.1,
+  "pp": [
+   947.6,
+   582.7
+  ],
+  "source": "vanishing points (vp_calib.py, ortho)"
+ },
+ "target": {
+  "pixels": 924729,
+  "sam": "facebook/sam2.1-hiera-small, box [480, 95, 1700, 1200], 5 positive and 2 negative points, mask 1 of 3 (score 0.965), plus copper strips, holes filled"
+ },
+ "results": {
+  "idec_R_fixed": {
+   "iou": 0.8462,
+   "contour_px": 35.36,
+   "pred_px": 991310,
+   "target_px": 924729,
+   "extra_px": 113092,
+   "missed_px": 46511,
+   "camera_center_mm": [
+    1486.6,
+    1038.8,
+    522.3
+   ],
+   "rotation_change_deg": 0.0
+  },
+  "idec_R_free": {
+   "iou": 0.8911,
+   "contour_px": 24.66,
+   "pred_px": 952426,
+   "target_px": 924729,
+   "extra_px": 67923,
+   "missed_px": 40226,
+   "camera_center_mm": [
+    1537.2,
+    1023.3,
+    777.8
+   ],
+   "rotation_change_deg": 9.36
+  },
+  "free_box_R_fixed": {
+   "iou": 0.9684,
+   "contour_px": 11.59,
+   "pred_px": 940911,
+   "target_px": 924729,
+   "extra_px": 23068,
+   "missed_px": 6886,
+   "camera_center_mm": [
+    1551.7,
+    1119.1,
+    588.6
+   ],
+   "fitted": {
+    "H": 345.6,
+    "D": 177.9,
+    "bh": 38.6,
+    "tip": 485.1,
+    "pw": 213.1,
+    "py": 189.6
+   },
+   "held": {
+    "W": 622.0,
+    "plate_thickness": 22.0,
+    "front_ramp": 85.0,
+    "left_foot_y": [
+     -226.0,
+     -192.0
+    ]
+   }
+  },
+  "idec_box_R_fixed": {
+   "iou": 0.8453,
+   "contour_px": 37.23,
+   "pred_px": 1009501,
+   "target_px": 924729,
+   "extra_px": 123441,
+   "missed_px": 38669,
+   "camera_center_mm": [
+    1486.0,
+    1030.3,
+    520.3
+   ]
+  },
+  "model_R_fixed": {
+   "iou": 0.9625,
+   "contour_px": 12.01,
+   "pred_px": 931197,
+   "target_px": 924729,
+   "extra_px": 20951,
+   "missed_px": 14483,
+   "camera_center_mm": [
+    1556.2,
+    1122.7,
+    588.5
+   ],
+   "rotation_change_deg": 0.0,
+   "model": {
+    "width": 622.0,
+    "height": 345.0,
+    "body_depth": 179.0,
+    "base_h": 37.0,
+    "plate_total": 487.0,
+    "plate_w": 212.0,
+    "plate_y": 192.0,
+    "plate_ramp": 85.0
+   }
+  },
+  "model_R_free": {
+   "iou": 0.9627,
+   "contour_px": 12.03,
+   "pred_px": 931595,
+   "target_px": 924729,
+   "extra_px": 21051,
+   "missed_px": 14185,
+   "camera_center_mm": [
+    1555.9,
+    1122.5,
+    591.6
+   ],
+   "rotation_change_deg": 0.12,
+   "model": {
+    "width": 622.0,
+    "height": 345.0,
+    "body_depth": 179.0,
+    "base_h": 37.0,
+    "plate_total": 487.0,
+    "plate_w": 212.0,
+    "plate_y": 192.0,
+    "plate_ramp": 85.0
+   }
+  }
+ },
+ "runtime_s": 11.4
+}

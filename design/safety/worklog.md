@@ -4,6 +4,35 @@ Newest at the top. One entry per working session or agent run. Entries record wo
 decisions; they are not approvals. Approvals, when people give them, are quoted in
 [`decisions.csv`](../../decisions/decisions.csv).
 
+## 2026-12-11: Claude, integration pass on PR 40 (robotics and safety worker), hand-offs R4 and R5
+
+- **Asked for:** the lead of the PR 40 integration pass: rows R4 and R5 of
+  `design/integrated/fidelity/handoffs-pr40.md` (reconstructions 6 and 15).
+- **Changed:**
+  - `cad/library_parts.py --check`: a part past 2 % whose part.yaml gives a `fidelity_note` counts as
+    explained, as in `cad/library/check_fidelity.py` (listed on its own line, kept out of the gate);
+    `fidelity` rows may give the reference as `drawing_mm` or `published_mm`; `fidelity` may be a list, a
+    mapping (Waveshare) or a sentence.
+  - The same check loads no vendor file under `CNT_VENDOR_CAD=off`, so the committed sheet carries no
+    number measured on a maker's file; `--out` writes the sheet elsewhere (the vendor gate runs into
+    `/tmp`). A registered file missing from the cache now reads "not cached in this run", not "not
+    published".
+  - `cad/model.py` C10 measures the E-stops and the reset button at their `panel_hole` datum, not at the
+    bounding-box center (reconstruction 15's HW1B-M1F10-S read 1202 mm there; the hole is at 1200).
+  - Regenerated `out/cad/` (library sheet, panel, room) with `CNT_VENDOR_CAD=off`.
+- **Found:** room 11 of 11 pass (C10: all four operators at 1200 mm), panel 9 of 9, `--plant-fault` exits 1.
+  Library check exit 0: hand reconstructions within 0.30 % of their drawings; GD-6 and OX-6 explained (2.36 %:
+  the plate is drawn at its measured 104.0 mm against the size line's '4 in.' trade size). Against the makers'
+  files (in `/tmp`; only McMaster's 2283T1 and 7592T663 are in this run's cache): 7592T663 within 2 %, 2283T1
+  explained by its `fidelity_note` (the maker's file hangs the chain lock below the rack). The sheet committed
+  before this pass gave reconstruction-vs-vendor figures for 18 parts measured in fidelity task 7; this run's
+  cache lacks those files and the committed sheet now carries no vendor figures.
+  `out/cad/safety_layout_revB.step` grew from 6.5 to 30.1 MB: the new IDEC E-stop and box reconstructions and the
+  Macurco detectors (with their printed text) are 60,000 STEP lines each. The main session then made model.py gzip
+  it (`safety_layout_revB.step.gz`, 4.8 MB), as the growth and mechanical models do.
+- **Not done:** the robot envelope in the room (a column at the base center) still stands for the arm; the
+  robotics model now puts the arm at the robot's rear (x = -247 mm).
+
 ## 2026-12-10: fidelity task 7 of 11, control and safety hardware ([Actions run 48443854694](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443854694))
 
 - **Asked for:** Sterling's PR 38 comment: model the `control and safety` lines and every `safety-*`

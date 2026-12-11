@@ -1,0 +1,267 @@
+{
+ "P1": {
+  "straight side (X=+6.76)": {
+   "n": 230,
+   "mean_px": 0.15,
+   "median_px": 0.18,
+   "median_mm": 0.018,
+   "px_per_mm": 9.96
+  },
+  "chamfered side (X=-16.48)": {
+   "n": 178,
+   "mean_px": -0.62,
+   "median_px": -0.61,
+   "median_mm": -0.058,
+   "px_per_mm": 10.46
+  },
+  "top edges (Y=+6.63)": {
+   "n": 25,
+   "mean_px": -1.71,
+   "median_px": 2.57,
+   "median_mm": 0.277,
+   "px_per_mm": 9.29
+  },
+  "bottom edges (Y=-8.11)": {
+   "n": 147,
+   "mean_px": 0.69,
+   "median_px": 0.84,
+   "median_mm": 0.075,
+   "px_per_mm": 11.24
+  },
+  "rear face (Z=-58.49)": {
+   "n": 149,
+   "mean_px": -2.3,
+   "median_px": 0.1,
+   "median_mm": 0.01,
+   "px_per_mm": 9.68
+  },
+  "front face (Z=-4.49)": {
+   "n": 47,
+   "mean_px": 0.94,
+   "median_px": 0.91,
+   "median_mm": 0.082,
+   "px_per_mm": 11.07
+  },
+  "shaft": {
+   "n": 1006,
+   "mean_px": 0.27,
+   "median_px": 0.32,
+   "median_mm": 0.024,
+   "px_per_mm": 13.15
+  },
+  "width_mm": 23.278,
+  "length_mm": 53.908
+ },
+ "P2": {
+  "straight side (X=+6.76)": {
+   "n": 92,
+   "mean_px": 0.32,
+   "median_px": 0.37,
+   "median_mm": 0.093,
+   "px_per_mm": 3.95
+  },
+  "chamfered side (X=-16.48)": {
+   "n": 72,
+   "mean_px": -0.54,
+   "median_px": -0.6,
+   "median_mm": -0.141,
+   "px_per_mm": 4.24
+  },
+  "top edges (Y=+6.63)": {
+   "n": 17,
+   "mean_px": 0.0,
+   "median_px": 1.12,
+   "median_mm": 0.304,
+   "px_per_mm": 3.69
+  },
+  "bottom edges (Y=-8.11)": {
+   "n": 63,
+   "mean_px": -0.42,
+   "median_px": -0.46,
+   "median_mm": -0.102,
+   "px_per_mm": 4.51
+  },
+  "rear face (Z=-58.49)": {
+   "n": 62,
+   "mean_px": 0.35,
+   "median_px": 0.49,
+   "median_mm": 0.128,
+   "px_per_mm": 3.83
+  },
+  "front face (Z=-4.49)": {
+   "n": 21,
+   "mean_px": -0.24,
+   "median_px": -0.18,
+   "median_mm": -0.041,
+   "px_per_mm": 4.42
+  },
+  "shaft": {
+   "n": 421,
+   "mean_px": 0.01,
+   "median_px": -0.02,
+   "median_mm": -0.005,
+   "px_per_mm": 5.2
+  },
+  "width_mm": 23.286,
+  "length_mm": 53.913
+ },
+ "P3": {
+  "straight side (X=+6.76)": {
+   "n": 55,
+   "mean_px": 2.33,
+   "median_px": 2.45,
+   "median_mm": 0.773,
+   "px_per_mm": 3.17
+  },
+  "chamfered side (X=-16.48)": {
+   "n": 57,
+   "mean_px": -0.1,
+   "median_px": -0.03,
+   "median_mm": -0.008,
+   "px_per_mm": 3.37
+  },
+  "top edges (Y=+6.63)": {
+   "n": 13,
+   "mean_px": 0.98,
+   "median_px": 0.68,
+   "median_mm": 0.226,
+   "px_per_mm": 3.0
+  },
+  "bottom edges (Y=-8.11)": {
+   "n": 50,
+   "mean_px": -0.6,
+   "median_px": -0.61,
+   "median_mm": -0.173,
+   "px_per_mm": 3.52
+  },
+  "rear face (Z=-58.49)": {
+   "n": 23,
+   "mean_px": 1.65,
+   "median_px": 1.4,
+   "median_mm": 0.469,
+   "px_per_mm": 2.99
+  },
+  "front face (Z=-4.49)": {
+   "n": 19,
+   "mean_px": 0.09,
+   "median_px": 0.1,
+   "median_mm": 0.03,
+   "px_per_mm": 3.45
+  },
+  "lwd barrel": {
+   "n": 686,
+   "mean_px": 0.04,
+   "median_px": 0.1,
+   "median_mm": 0.022,
+   "px_per_mm": 4.61
+  },
+  "width_mm": 22.473,
+  "length_mm": 53.501
+ },
+ "V2_6.5": {
+  "straight side (X=+6.76)": {
+   "n": 147,
+   "mean_px": 0.37,
+   "median_px": 0.54,
+   "median_mm": 0.085,
+   "px_per_mm": 6.35
+  },
+  "chamfered side (X=-16.48)": {
+   "n": 234,
+   "mean_px": -0.29,
+   "median_px": -0.17,
+   "median_mm": -0.026,
+   "px_per_mm": 6.4
+  },
+  "top edges (Y=+6.63)": {
+   "n": 30,
+   "mean_px": -10.47,
+   "median_px": -6.36,
+   "median_mm": -1.03,
+   "px_per_mm": 6.17
+  },
+  "bottom edges (Y=-8.11)": {
+   "n": 67,
+   "mean_px": -0.12,
+   "median_px": -0.27,
+   "median_mm": -0.041,
+   "px_per_mm": 6.64
+  },
+  "rear face (Z=-58.49)": {
+   "n": 112,
+   "mean_px": -2.87,
+   "median_px": -0.78,
+   "median_mm": -0.125,
+   "px_per_mm": 6.2
+  },
+  "front face (Z=-4.49)": {
+   "n": 15,
+   "mean_px": 0.1,
+   "median_px": 0.57,
+   "median_mm": 0.087,
+   "px_per_mm": 6.6
+  },
+  "shaft": {
+   "n": 433,
+   "mean_px": 0.67,
+   "median_px": 0.69,
+   "median_mm": 0.096,
+   "px_per_mm": 7.22
+  },
+  "width_mm": 23.179,
+  "length_mm": 54.038
+ },
+ "V2_6.5_vggt_f": {
+  "straight side (X=+6.76)": {
+   "n": 149,
+   "mean_px": 0.45,
+   "median_px": 0.66,
+   "median_mm": 0.103,
+   "px_per_mm": 6.35
+  },
+  "chamfered side (X=-16.48)": {
+   "n": 238,
+   "mean_px": -0.3,
+   "median_px": -0.15,
+   "median_mm": -0.023,
+   "px_per_mm": 6.38
+  },
+  "top edges (Y=+6.63)": {
+   "n": 27,
+   "mean_px": -9.44,
+   "median_px": -3.44,
+   "median_mm": -0.557,
+   "px_per_mm": 6.17
+  },
+  "bottom edges (Y=-8.11)": {
+   "n": 67,
+   "mean_px": 0.71,
+   "median_px": 0.57,
+   "median_mm": 0.087,
+   "px_per_mm": 6.61
+  },
+  "rear face (Z=-58.49)": {
+   "n": 108,
+   "mean_px": -2.05,
+   "median_px": -0.16,
+   "median_mm": -0.026,
+   "px_per_mm": 6.2
+  },
+  "front face (Z=-4.49)": {
+   "n": 15,
+   "mean_px": 1.02,
+   "median_px": 1.63,
+   "median_mm": 0.248,
+   "px_per_mm": 6.58
+  },
+  "shaft": {
+   "n": 432,
+   "mean_px": 0.35,
+   "median_px": 0.44,
+   "median_mm": 0.061,
+   "px_per_mm": 7.15
+  },
+  "width_mm": 23.158,
+  "length_mm": 53.778
+ }
+}

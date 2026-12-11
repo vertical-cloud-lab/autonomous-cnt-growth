@@ -1,0 +1,275 @@
+{
+ "part": "omron/E5CC-QX2ASM-800",
+ "check": "oblique video frame (photo_oblique.py)",
+ "source": {
+  "video": "https://www.youtube.com/watch?v=4DD5BkDlc2Q",
+  "frame_index": 450,
+  "time_s": 7.5,
+  "frame_px": [
+   1920,
+   1080
+  ],
+  "what": "EPSTEC product clip: a loose E5CC-RX2ASM-800 on a carpet with its mounting adapter, no panel, seen from above the front-left corner"
+ },
+ "segmentation": {
+  "method": "SAM 2.1 hiera small, box prompt",
+  "box_px": [
+   530,
+   120,
+   1320,
+   900
+  ],
+  "score": 0.985
+ },
+ "model": {
+  "call": "drawing(panel_t=-1, cover=False) for the search; its bezel, packing and body (which do not depend on panel_t) for the comparison",
+  "panel_t_note": "no panel in the video, so the adapter sits up against the unit; panel_t 0 (adapter on the packing) and -1 (no packing, adapter on the bezel's back face) were both fitted",
+  "panel_t_iou_at_f0": {
+   "0": 0.9609,
+   "-1": 0.9628
+  },
+  "compared": "bezel, packing and body (with the terminal block); the adapter is clipped: its outline in the frame (hand-traced polygon, grown 8 px) is left out of both masks and the model omits it",
+  "adapter_polygon_px": [
+   [
+    590,
+    290
+   ],
+   [
+    735,
+    228
+   ],
+   [
+    800,
+    335
+   ],
+   [
+    890,
+    335
+   ],
+   [
+    955,
+    430
+   ],
+   [
+    1010,
+    480
+   ],
+   [
+    1045,
+    505
+   ],
+   [
+    1045,
+    560
+   ],
+   [
+    1015,
+    610
+   ],
+   [
+    945,
+    800
+   ],
+   [
+    865,
+    875
+   ],
+   [
+    825,
+    870
+   ],
+   [
+    605,
+    335
+   ]
+  ],
+  "iou_with_adapter_at_final_pose": {
+   "0": 0.9551,
+   "-1": 0.9558
+  }
+ },
+ "adapter_screw": {
+  "uv_px": [
+   1028,
+   527
+  ],
+  "back_projected_mm": [
+   20.7,
+   24.6,
+   -22.8
+  ],
+  "model_screws_xy_mm": [
+   [
+    -20.6,
+    26.0
+   ],
+   [
+    20.95,
+    -26.2
+   ]
+  ],
+  "reprojection_px": {
+   "(20.6, 26) mirrored in x": 9.2,
+   "(-20.95, -26.2) mirrored in x": 254.5,
+   "(-20.6, 26) as modeled": 375.4,
+   "(20.95, -26.2) as modeled": 235.0,
+   "(-26, -20.6) quarter turn": 281.9,
+   "(26.2, 20.95) quarter turn": 67.8,
+   "(26, 20.6) quarter turn the other way": 67.3,
+   "(-26.2, -20.95) quarter turn the other way": 282.6
+  },
+  "note": "the screw's head is at the rear (backed out on this loose unit), so the adapter is not on back to front; half a turn about the unit's axis keeps the drawing's diagonal and a quarter turn puts the screws beside the bezel (see the distances). The screw in view sits where the model's upper screw would be with the adapter mirrored in x: this unit's screws are on the other diagonal from the drawing. The drawing's front and rear views agree with each other, so build.py keeps them; the adapter is clipped from the comparison"
+ },
+ "view": {
+  "angle_to_bezel_normal_deg": 65.8,
+  "camera_distance_mm": 159.4
+ },
+ "intrinsics": {
+  "focal_px": 1500.0,
+  "focal_range_px": [
+   1500.0,
+   1800.0
+  ],
+  "method": "focal profile: 6-DoF pose fitted by silhouette IoU at each focal (warm starts outward from 1800 px); principal point at the image center, square pixels, no distortion",
+  "profile": [
+   [
+    1200.0,
+    0.9293
+   ],
+   [
+    1500.0,
+    0.9473
+   ],
+   [
+    1800.0,
+    0.9458
+   ],
+   [
+    2200.0,
+    0.9344
+   ],
+   [
+    2700.0,
+    0.9241
+   ],
+   [
+    3300.0,
+    0.917
+   ],
+   [
+    4000.0,
+    0.911
+   ]
+  ]
+ },
+ "pose": {
+  "rvec": [
+   -2.009,
+   -0.6971,
+   0.9348
+  ],
+  "tvec_mm": [
+   -27.28,
+   6.44,
+   161.44
+  ],
+  "scale_px_per_mm_at_bezel_front": 9.411
+ },
+ "iou": 0.9473,
+ "boundary_mean_px": 2.71,
+ "boundary_p95_px": 12.79,
+ "boundary_mean_mm": 0.288,
+ "boundary_p95_mm": 1.359,
+ "compared_px": 175062,
+ "clipped_px": 162178,
+ "named_points": [
+  {
+   "point": "key 1 center (x -17)",
+   "model_mm": [
+    -17.0,
+    -17.15,
+    4.62
+   ],
+   "uv_px": [
+    601,
+    583
+   ],
+   "model_px": [
+    599.8,
+    582.6
+   ],
+   "error_px": 1.26
+  },
+  {
+   "point": "key 2 center (x -8.5)",
+   "model_mm": [
+    -8.5,
+    -17.15,
+    4.62
+   ],
+   "uv_px": [
+    633,
+    637
+   ],
+   "model_px": [
+    634.9,
+    636.0
+   ],
+   "error_px": 2.18
+  },
+  {
+   "point": "key 3 center (x +0)",
+   "model_mm": [
+    0.0,
+    -17.15,
+    4.62
+   ],
+   "uv_px": [
+    667,
+    692
+   ],
+   "model_px": [
+    671.3,
+    691.3
+   ],
+   "error_px": 4.39
+  },
+  {
+   "point": "key 4 center (x +8.5)",
+   "model_mm": [
+    8.5,
+    -17.15,
+    4.62
+   ],
+   "uv_px": [
+    702,
+    752
+   ],
+   "model_px": [
+    709.1,
+    748.6
+   ],
+   "error_px": 7.83
+  },
+  {
+   "point": "key 5 center (x +17)",
+   "model_mm": [
+    17.0,
+    -17.15,
+    4.62
+   ],
+   "uv_px": [
+    738,
+    808
+   ],
+   "model_px": [
+    748.2,
+    808.1
+   ],
+   "error_px": 10.2
+  }
+ ],
+ "reprojection_rms_px": 6.18,
+ "reprojection_max_px": 10.2,
+ "reprojection_rms_mm": 0.657
+}

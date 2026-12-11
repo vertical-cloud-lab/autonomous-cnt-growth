@@ -14,12 +14,19 @@ reconstruction from the maker's dimensioned drawing that build.py itself draws (
 checks and renders run on a fresh checkout). build("drawing") and build("vendor") force one of them.
 
 Units: millimeters. PyYAML is optional: without it, build("auto") uses the reconstruction.
+
+Vendor files are for checks only. Set CNT_VENDOR_CAD=off in the environment to make build("auto") use the
+reconstruction everywhere (every run that writes committed exports, renders or animations does this, since
+most makers' terms forbid redistributing or rendering their files). The cached copy may differ from the
+maker's download in line endings only (the private cache repo stores text files with LF), so the sha256
+check accepts the hash of the file as stored or of its CRLF form.
 """
 from __future__ import annotations
 
 import hashlib
 import importlib.util
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -56,6 +63,136 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def sha256_matches(path: Path, want: str) -> bool:
+    """True if the file, or its CRLF form (text files stored with LF by git), has the recorded sha256."""
+    data = Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() == want:
+        return True
+    if b"\r\n" not in data[:65536]:
+        return hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest() == want
+    return False
+
+
+# Refs whose vendor file a build("auto") or build("vendor") used in this process. Kept on `sys` so every copy
+# of this module (one loaded by file path, one imported by name) shares it, and so do the write guards below.
+VENDOR_USED: set[str] = sys.__dict__.setdefault("_cnt_vendor_used", set())
+
+
+_RENDER_WORDS = ("render", "animate", "anim", "orbit", "sheet", "video", "still", "frames", "turntable")
+
+
+def vendor_allowed() -> bool:
+    """Whether build("auto") may use a cached vendor file in this process.
+
+    False when CNT_VENDOR_CAD=off, and in any process that renders: a script whose name or arguments say
+    render, animate, orbit, sheet, video, still or frames. Most makers' terms (McMaster-Carr, Omron,
+    Agilent, Vaisala) forbid publishing their models or renders of them, so published renders always show
+    the reconstruction. Checks (interference, fit, fidelity) may use the vendor file.
+    """
+    if os.environ.get("CNT_VENDOR_CAD", "on").strip().lower() in ("off", "0", "no", "false"):
+        return False
+    words = " ".join([Path(sys.argv[0]).name if sys.argv and sys.argv[0] else ""] + sys.argv[1:]).lower()
+    return not any(w in words for w in _RENDER_WORDS)
+
+
+def _in_repo(path) -> bool:
+    """True for a path inside the repo that git would publish (not the vendor cache or private/)."""
+    try:
+        p = Path(path).resolve()
+        rel = p.relative_to(ROOT)
+    except (TypeError, ValueError, OSError):
+        return False
+    return not (rel.parts[:2] == ("cad", "vendor-cache") or rel.parts[:1] == ("private",))
+
+
+def _guard(fn, path_arg: int):
+    """Wrap a CadQuery exporter so it refuses to write into the repo after vendor geometry was loaded."""
+    def wrapped(*a, **k):
+        target = a[path_arg] if len(a) > path_arg else (k.get("fname") or k.get("fileName") or k.get("path"))
+        if VENDOR_USED and target is not None and _in_repo(target):
+            raise RuntimeError(f"refusing to write {target}: this process loaded vendor CAD "
+                               f"({', '.join(sorted(VENDOR_USED))}), which may not be published. "
+                               "Re-run with CNT_VENDOR_CAD=off, or write outside the repo.")
+        return fn(*a, **k)
+    wrapped.__wrapped__ = fn
+    return wrapped
+
+
+if not getattr(cq.exporters.export, "__wrapped__", None):
+    cq.exporters.export = _guard(cq.exporters.export, 1)
+    for _cls, _name in ((cq.Shape, "exportStl"), (cq.Shape, "exportStep"), (cq.Shape, "exportBrep"),
+                        (cq.Assembly, "save"), (cq.Assembly, "export"), (cq.Workplane, "export")):
+        if hasattr(_cls, _name) and not getattr(getattr(_cls, _name), "__wrapped__", None):
+            setattr(_cls, _name, _guard(getattr(_cls, _name), 1))
+
+
+# Files that can carry geometry or a picture of it: a process that loaded vendor CAD may not write any of these
+# into the repo, whatever writes them (matplotlib, PIL, imageio, gzip, a copy, an ffmpeg subprocess). Text
+# reports (md, json, csv) stay allowed: they carry our numbers, not the maker's model.
+_MEDIA = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".svg", ".pdf", ".eps",
+          ".mp4", ".webm", ".mov", ".avi", ".mkv", ".step", ".stp", ".stl", ".brep", ".brp", ".iges", ".igs",
+          ".glb", ".gltf", ".obj", ".3mf", ".ply", ".off", ".vtk", ".vtp", ".x3d", ".wrl", ".dxf", ".gz", ".zip",
+          ".xz", ".bz2", ".7z", ".tar", ".npz", ".npy", ".pkl", ".pickle"}
+_WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
+
+
+def _media_in_repo(path) -> bool:
+    try:
+        s = os.fsdecode(os.fspath(path))
+    except TypeError:
+        return False
+    return Path(s).suffix.lower() in _MEDIA and _in_repo(s)
+
+
+def _refuse(target):
+    raise PermissionError(f"refusing to write {target}: this process loaded vendor CAD "
+                          f"({', '.join(sorted(VENDOR_USED))}), which may not be published. "
+                          "Re-run with CNT_VENDOR_CAD=off, or write outside the repo.")
+
+
+def _vendor_write_audit(event: str, args: tuple) -> None:
+    """Audit hook (sys.addaudithook): once vendor CAD is loaded, refuse to create or overwrite a geometry,
+    image, video or archive file inside the repo, by open(), os.open(), a rename or copy, or as an argument
+    of a subprocess (ffmpeg). CadQuery's own STEP, STL and BREP writers run in C++ and are wrapped above."""
+    if not VENDOR_USED:
+        return
+    if event == "open":
+        path, mode, flags = (tuple(args) + (None, None, None))[:3]
+        if isinstance(path, int):
+            return
+        writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or \
+                  (isinstance(flags, int) and bool(flags & _WRITE_FLAGS))
+        if writing and _media_in_repo(path):
+            _refuse(path)
+    elif event in ("os.rename", "os.replace", "os.link", "os.symlink", "shutil.copyfile", "shutil.copytree"):
+        if len(args) > 1 and _media_in_repo(args[1]):
+            _refuse(args[1])
+    elif event == "subprocess.Popen":
+        argv = args[1] if len(args) > 1 else None
+        items = argv.split() if isinstance(argv, (str, bytes)) else list(argv or [])
+        for a in items:
+            if isinstance(a, (str, bytes, os.PathLike)) and _media_in_repo(a):
+                _refuse(a)
+
+
+if not getattr(sys, "_cnt_vendor_audit", False):
+    sys.addaudithook(_vendor_write_audit)
+    sys._cnt_vendor_audit = True
+
+
+def _import_cad(f: Path) -> list:
+    """Shapes from a STEP or IGES file."""
+    if f.suffix.lower() in (".igs", ".iges"):
+        from OCP.IGESControl import IGESControl_Reader
+        from OCP.IFSelect import IFSelect_RetDone
+        r = IGESControl_Reader()
+        if r.ReadFile(str(f)) != IFSelect_RetDone:
+            raise ValueError(f"cannot read IGES {f}")
+        r.TransferRoots()
+        return [cq.Shape.cast(r.OneShape())]
+    return [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
+
+
 def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:
     """Vendor frame -> part frame: rotations (in order) about the origin, then a translation."""
     tf = tf or {}
@@ -78,23 +215,39 @@ def vendor_shape(part_dir: Path) -> cq.Workplane | None:
         f = cache_dir(part_dir) / rec["file"]
         if not f.exists():
             return None
-        if rec.get("sha256") and sha256(f) != rec["sha256"]:
+        if rec.get("sha256") and not sha256_matches(f, rec["sha256"]):
             print(f"warning: {f} does not match part.yaml sha256; using the reconstruction", file=sys.stderr)
             return None
-        vals = cq.importers.importStep(str(f)).vals()
-        comp = cq.Compound.makeCompound([v for v in vals if isinstance(v, cq.Shape)])
+        comp = cq.Compound.makeCompound(_import_cad(f))
         shapes.append(_place(comp, rec.get("to_part_frame")))
+    VENDOR_USED.add(ref_of(part_dir))
     return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
 
 
+def _surfaces_only(part_dir: Path) -> bool:
+    """True when every registered vendor file is marked surfaces_only in part.yaml (no solids: no use for checks)."""
+    files = (info(part_dir).get("vendor_cad") or {}).get("files") or []
+    return bool(files) and all(rec.get("surfaces_only") for rec in files)
+
+
 def choose(part_dir: Path, drawing, source: str = "auto"):
-    """Return (workplane, source used) for build(source)."""
+    """Return (workplane, source used) for build(source).
+
+    "auto" keeps the reconstruction when the cached vendor file has no solids (surfaces only, like Agilent's IDP-3
+    STEP or Omron's E5CC IGES): interference and fit checks need solids. check_fidelity.py still compares them."""
     if source not in ("auto", "vendor", "drawing"):
         raise ValueError(source)
-    if source in ("auto", "vendor"):
+    if source == "vendor" or (source == "auto" and vendor_allowed() and not _surfaces_only(part_dir)):
+        ref = ref_of(part_dir)
+        seen = ref in VENDOR_USED
         v = vendor_shape(part_dir)
         if v is not None:
-            return v, "vendor"
+            if source == "vendor" or any(x.Solids() for x in v.vals() if isinstance(x, cq.Shape)):
+                return v, "vendor"
+            if not seen:
+                VENDOR_USED.discard(ref)
+            print(f"note: {ref}: the cached vendor file has no solids; build('auto') keeps the reconstruction",
+                  file=sys.stderr)
         if source == "vendor":
             raise FileNotFoundError(f"vendor CAD for {ref_of(part_dir)} is not in {cache_dir(part_dir)}; "
                                     "run cad/library/fetch_vendor_cad.py")

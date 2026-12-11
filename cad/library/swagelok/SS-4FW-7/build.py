@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Swagelok SS-4FW-7: FW series all-welded inline filter, 316L SS, 1/4 in. Swagelok tube fittings, 7 um
+"""Swagelok SS-4FW-7: FW series all-welded in-line filter, 316L SS, 1/4 in. Swagelok tube fitting ends, 7 um
 nominal pleated element.
 
-Reconstruction from MS-01-92 (Filters, FW series, read 2026-12-10): A 2.15 in. end to end with nuts
-finger-tight, orifice 0.187 in., body 1 in. (25.4 mm) across the wrench flats. Body diameter and shoulder
-shapes are estimates from the catalog drawing. Frame: axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z).
-Units: mm.
+Reconstruction from MS-01-92 rev N (Filters, read 2026-12-10). Table (FW series): A 2.15 in. end to end with
+the nuts finger-tight, orifice 0.187 in., body 1 in. (25.4 mm) across the wrench flats. Body from the FW side
+view (p. 6 art rendered at 500 dpi, 16.00 px/mm along the axis fitted to A, about 15.2 px/mm across): two 1 in.
+hexes from +-2.75 to +-9.5 mm, a 24.0 mm waist between them (the weld line of the two halves), and a 45 deg
+cone from each hex face (r 6.45) to its thread stub (r 4.9). Hex faces 2.57 mm behind the stops. The pleated
+element is inside and not modeled. Frame: axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z). Units: mm.
 """
 from __future__ import annotations
 
@@ -21,22 +23,30 @@ import _swagelok as S  # noqa: E402
 A = 2.15 * S.IN
 FLAT = 1.0 * S.IN
 STOP = A / 2 - S.INSERT_D        # 12.07
-BODY_D = 28.0                    # round body with two 25.4 mm flats (agent estimate from the drawing)
-BODY_L = 17.0                    # (agent estimate)
+HEX = (2.75, 9.5)                # body hexes, |z| range (art, +-0.3)
+WAIST_D = 24.0                   # (art, +-0.5)
+FACE = HEX[1] - STOP             # -2.57
+CONE = (6.45, 4.9, 1.55)         # 45 deg cone from the hex face (art)
+AXES = {"inlet": (0, 0, -1), "outlet": (0, 0, 1)}
 
 
-def drawing() -> cq.Workplane:
-    z0, z1 = -STOP - S.HEX_TOP, STOP + S.HEX_TOP
-    body = S.zcyl(BODY_D, -BODY_L / 2, BODY_L)
-    body = body.cut(S.box(FLAT / 2, 40, -40, 40, -40, 40)).cut(S.box(-40, -FLAT / 2, -40, 40, -40, 40))
-    sh = S.hex_prism(5 / 8 * S.IN, z0, z1 - z0)
-    body = S.fuse([body, sh])
-    return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (0, 0, -1)), S.tube_port(STOP, (0, 0, 1))]))
+def _body():
+    parts = [S.body_hex(FLAT, -HEX[1], -HEX[0] + 0.05), S.body_hex(FLAT, HEX[0] - 0.05, HEX[1]),
+             S.zcyl(WAIST_D, -HEX[0] - 0.2, 2 * HEX[0] + 0.4)]
+    for ax in AXES.values():
+        parts.append(S._rot_to(S.hex_cone(STOP, FACE, *CONE), ax))
+    body = S.fuse(parts)
+    return body.cut(S.engraved_arrow(WAIST_D / 2, length=4.4, width=3.4))
+
+
+def drawing(advance: float = 0.0) -> cq.Workplane:
+    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance)
+                                                   for ax in AXES.values()]))
 
 
 def datums() -> dict:
-    return {"ports": {"inlet": S.port_datum(STOP, (0, 0, -1)), "outlet": S.port_datum(STOP, (0, 0, 1))},
-            "flow": (0.0, 0.0, 1.0), "wrench_flats": FLAT}
+    return {"ports": {k: S.port_datum(STOP, ax, face=FACE) for k, ax in AXES.items()},
+            "flow": (0.0, 0.0, 1.0), "wrench_flats": FLAT, "body_hexes": [[-HEX[1], -HEX[0]], [HEX[0], HEX[1]]]}
 
 
 def build(source: str = "auto"):
@@ -48,4 +58,4 @@ DATUMS = datums()
 
 
 if __name__ == "__main__":
-    S.cli(drawing, "Swagelok SS-4FW-7 inline filter, 7 um, 1/4 in. (reconstruction from MS-01-92)", datums)
+    S.cli(drawing, "Swagelok SS-4FW-7 in-line filter, 1/4 in., 7 um (reconstruction from MS-01-92)", datums)

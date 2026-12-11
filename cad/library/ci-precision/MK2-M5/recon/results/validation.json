@@ -1,0 +1,131 @@
+{
+ "k": 0.9671887272262696,
+ "views": {
+  "P1": {
+   "iou": 0.9736,
+   "model_px": 384982,
+   "photo_mask_px": 386127,
+   "contour_mean_px": 4.27,
+   "contour_p95_px": 17.0,
+   "px_per_mm_at_cover": 4.148,
+   "contour_mean_mm": 1.03,
+   "reprojection_rms_px": 0.722,
+   "reprojection_n": 117,
+   "state": "covered",
+   "reprojection_by_feature_px": {
+    "plate_top_front": 0.505,
+    "plate_bottom_front": 0.444,
+    "plate_front_left_vertical": 0.517,
+    "plate_top_left": 1.243,
+    "plate_bottom_left": 0.625,
+    "plate_back_left_vertical": 0.45,
+    "plate_top_back": 0.286,
+    "plate_top_right": 0.999,
+    "cover_limb_left": 1.317,
+    "cover_limb_right": 1.035,
+    "cover_top_back": 0.525,
+    "cover_top_front": 0.599,
+    "cover_bottom_front": 0.326
+   },
+   "iou_by_region": {
+    "cover": 0.9942,
+    "plate": 0.9755,
+    "connectors": 0.9706,
+    "fitting_left": 0.8946,
+    "fitting_right": 0.8684,
+    "nw10": 0.8206
+   },
+   "parts_left_out": []
+  },
+  "P2": {
+   "iou": 0.9712,
+   "model_px": 21598,
+   "photo_mask_px": 21420,
+   "contour_mean_px": 0.61,
+   "contour_p95_px": 2.0,
+   "px_per_mm_at_cover": 1.11,
+   "contour_mean_mm": 0.55,
+   "reprojection_rms_px": 1.088,
+   "reprojection_n": 68,
+   "state": "covered",
+   "reprojection_by_feature_px": {
+    "disbal": 1.04,
+    "plate_bottom_front": 1.607,
+    "plate_top_front": 0.89,
+    "plate_top_back": 1.541,
+    "plate_top_right": 0.449,
+    "plate_front_right_vertical": 0.627,
+    "plate_bottom_left": 1.431,
+    "plate_top_left": 0.259,
+    "cover_limb_right": 0.737,
+    "cover_limb_left": 2.041,
+    "cover_top_front": 1.032,
+    "plate_contact_front": 1.04
+   },
+   "iou_by_region": {
+    "head": 0.9712
+   },
+   "parts_left_out": [
+    "dogs",
+    "fittings",
+    "nw10",
+    "oring_green",
+    "orings_black",
+    "wires"
+   ]
+  },
+  "P8": {
+   "iou": 0.9488,
+   "model_px": 44766,
+   "photo_mask_px": 43970,
+   "contour_mean_px": 2.14,
+   "contour_p95_px": 7.0,
+   "px_per_mm_at_cover": 1.628,
+   "contour_mean_mm": 1.32,
+   "reprojection_rms_px": null,
+   "reprojection_n": null,
+   "state": "open",
+   "reprojection_by_feature_px": {},
+   "iou_by_region": {
+    "plate": 0.9532,
+    "connectors": 0.9734,
+    "block_back_left": 0.8205,
+    "movement": 0.9753,
+    "post_left": 0.9838,
+    "post_right": 0.8604,
+    "fitting_left": 0.9051,
+    "fitting_right": 0.8907,
+    "nw10": 0.8552,
+    "board": 0.9129
+   },
+   "parts_left_out": [
+    "cover",
+    "gasket",
+    "ring"
+   ],
+   "registration_to_p1": {
+    "scale": 2.54785,
+    "rotation_deg": 0.0515,
+    "inliers": 74,
+    "median_residual_p1_px": 0.893,
+    "p90_residual_p1_px": 2.283
+   }
+  }
+ },
+ "reprojection": {
+  "all": {
+   "rms_px": 0.883,
+   "n": 187
+  },
+  "P1": {
+   "rms_px": 0.722,
+   "n": 117,
+   "max_px": 2.15
+  },
+  "P2": {
+   "rms_px": 1.088,
+   "n": 68,
+   "max_px": 2.72
+  }
+ }
+}

@@ -1,0 +1,226 @@
+[
+ {
+  "view": "t000.000.jpg",
+  "housing": {
+   "iou": 0.9709,
+   "contour_mean_px": 5.12,
+   "contour_rms_px": 6.82,
+   "contour_p95_px": 13.4
+  },
+  "unit": {
+   "iou": 0.9614,
+   "contour_mean_px": 6.67,
+   "contour_rms_px": 9.54,
+   "contour_p95_px": 16.8
+  },
+  "window": {
+   "iou": 0.9585,
+   "contour_mean_px": 2.1,
+   "contour_rms_px": 2.76,
+   "contour_p95_px": 5.0
+  },
+  "housing_edges_mm": {
+   "left": -0.46,
+   "right": 0.14,
+   "top": -0.2,
+   "bottom": 1.72
+  },
+  "mm_per_px": 0.1433
+ },
+ {
+  "view": "t001.567.jpg",
+  "housing": {
+   "iou": 0.9703,
+   "contour_mean_px": 5.24,
+   "contour_rms_px": 6.92,
+   "contour_p95_px": 13.6
+  },
+  "unit": {
+   "iou": 0.9623,
+   "contour_mean_px": 6.55,
+   "contour_rms_px": 9.66,
+   "contour_p95_px": 16.8
+  },
+  "window": {
+   "iou": 0.955,
+   "contour_mean_px": 2.46,
+   "contour_rms_px": 3.04,
+   "contour_p95_px": 5.4
+  },
+  "housing_edges_mm": {
+   "left": -0.51,
+   "right": 0.28,
+   "top": -0.28,
+   "bottom": 1.74
+  },
+  "mm_per_px": 0.1425
+ },
+ {
+  "view": "t003.067.jpg",
+  "housing": {
+   "iou": 0.9574,
+   "contour_mean_px": 9.12,
+   "contour_rms_px": 13.06,
+   "contour_p95_px": 23.0
+  },
+  "unit": {
+   "iou": 0.9625,
+   "contour_mean_px": 7.22,
+   "contour_rms_px": 10.77,
+   "contour_p95_px": 19.8
+  },
+  "window": {
+   "iou": 0.9497,
+   "contour_mean_px": 3.31,
+   "contour_rms_px": 3.86,
+   "contour_p95_px": 7.0
+  },
+  "housing_edges_mm": {
+   "left": -0.28,
+   "right": 1.05,
+   "top": -0.13,
+   "bottom": 2.03
+  },
+  "mm_per_px": 0.1253
+ },
+ {
+  "view": "t004.467.jpg",
+  "housing": {
+   "iou": 0.9709,
+   "contour_mean_px": 5.85,
+   "contour_rms_px": 7.93,
+   "contour_p95_px": 18.0
+  },
+  "unit": {
+   "iou": 0.9698,
+   "contour_mean_px": 6.12,
+   "contour_rms_px": 9.38,
+   "contour_p95_px": 17.6
+  },
+  "window": {
+   "iou": 0.9545,
+   "contour_mean_px": 2.97,
+   "contour_rms_px": 3.61,
+   "contour_p95_px": 7.0
+  },
+  "housing_edges_mm": {
+   "left": -0.26,
+   "right": 0.24,
+   "top": -0.47,
+   "bottom": 1.49
+  },
+  "mm_per_px": 0.1187
+ },
+ {
+  "view": "t005.933.jpg",
+  "housing": {
+   "iou": 0.9695,
+   "contour_mean_px": 6.3,
+   "contour_rms_px": 8.59,
+   "contour_p95_px": 17.8
+  },
+  "unit": {
+   "iou": 0.9635,
+   "contour_mean_px": 6.96,
+   "contour_rms_px": 9.78,
+   "contour_p95_px": 19.2
+  },
+  "window": {
+   "iou": 0.949,
+   "contour_mean_px": 3.52,
+   "contour_rms_px": 4.09,
+   "contour_p95_px": 7.0
+  },
+  "housing_edges_mm": {
+   "left": -0.26,
+   "right": 0.35,
+   "top": -0.35,
+   "bottom": 1.84
+  },
+  "mm_per_px": 0.1164
+ },
+ {
+  "view": "t007.233.jpg",
+  "housing": {
+   "iou": 0.9708,
+   "contour_mean_px": 6.15,
+   "contour_rms_px": 8.24,
+   "contour_p95_px": 17.0
+  },
+  "unit": {
+   "iou": 0.969,
+   "contour_mean_px": 6.39,
+   "contour_rms_px": 9.41,
+   "contour_p95_px": 20.0
+  },
+  "window": {
+   "iou": 0.9479,
+   "contour_mean_px": 3.67,
+   "contour_rms_px": 4.24,
+   "contour_p95_px": 7.2
+  },
+  "housing_edges_mm": {
+   "left": -0.25,
+   "right": 0.45,
+   "top": -0.36,
+   "bottom": 1.7
+  },
+  "mm_per_px": 0.1132
+ },
+ {
+  "view": "t008.533.jpg",
+  "housing": {
+   "iou": 0.9695,
+   "contour_mean_px": 6.39,
+   "contour_rms_px": 8.68,
+   "contour_p95_px": 19.0
+  },
+  "unit": {
+   "iou": 0.9663,
+   "contour_mean_px": 6.91,
+   "contour_rms_px": 9.84,
+   "contour_p95_px": 20.0
+  },
+  "window": {
+   "iou": 0.9531,
+   "contour_mean_px": 3.25,
+   "contour_rms_px": 3.87,
+   "contour_p95_px": 6.6
+  },
+  "housing_edges_mm": {
+   "left": -0.32,
+   "right": 0.46,
+   "top": -0.41,
+   "bottom": 1.83
+  },
+  "mm_per_px": 0.1141
+ },
+ {
+  "view": "t009.600.jpg",
+  "housing": {
+   "iou": 0.9473,
+   "contour_mean_px": 10.87,
+   "contour_rms_px": 16.46,
+   "contour_p95_px": 36.0
+  },
+  "unit": {
+   "iou": 0.9383,
+   "contour_mean_px": 13.06,
+   "contour_rms_px": 20.57,
+   "contour_p95_px": 47.4
+  },
+  "window": {
+   "iou": 0.9356,
+   "contour_mean_px": 4.05,
+   "contour_rms_px": 5.44,
+   "contour_p95_px": 12.6
+  },
+  "housing_edges_mm": {
+   "left": -31.32,
+   "right": 2.87,
+   "top": -0.83,
+   "bottom": -0.85
+  },
+  "mm_per_px": 0.1034
+ }
+]

@@ -1,38 +1,62 @@
-"""Kurt J. Lesker QF16-075-C: CLAMP,ALUMINUM,QF16,CAST 1/2" & 3/4".
+"""Kurt J. Lesker QF16-075-C: CLAMP, ALUMINUM, QF16, CAST (1/2 and 3/4 in. KF16 hinged clamp, M5 swing bolt, wing nut).
 
-Reconstruction from Lesker's public part page (spec table); every dimension's source and
-confidence is in part.yaml. Lesker's own STEP is behind a login, so it is not used here: a person can save
-it in cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and
-sha256), and build() will return it instead.
-Frame: mm; see DATUMS (origin, outward normal, xref) for the mating faces.
+Reconstruction 12 (KF and ISO hardware). Measured on Lesker's own CAD (the product page's 3D viewer model, decoded and measured in /tmp; never committed or
+rendered) and checked against Lesker's spec table.
+Lesker's QF16-075-C detailed model: half rings, hinge link and pins, swing bolt, washer and wing nut.
+Every dimension's source, uncertainty and the measured-versus-rule split are in part.yaml and
+../kf_recon/measured.yaml; ../RECONSTRUCTION-KF-ISO.md has the method and the fit to Lesker's own models.
+Frame: joint axis z, joint plane z = 0; the swing bolt and wing nut at the +y end (bolt along +x, nut on +x),
+the hinge at the -y end, the half rings split by the plane x = 0.
 """
+from __future__ import annotations
+
+import importlib.util
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
-import vacuum_flanges as V  # noqa: E402
+_s = importlib.util.spec_from_file_location("lesker_kf", Path(__file__).resolve().parent.parent / "_kf.py")
+kf = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(kf)
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import libcad  # noqa: E402
 
 VENDOR, PN = "kurt-j-lesker", "QF16-075-C"
 
+SIZE = "KF16"
+# The groove flank (14.5 deg, measured on QF16 and QF50) bears with its inner edge on the flange's 15 deg taper for
+# faces kf.SEAT_GAP apart (the subsystem models' 4.0 mm; Lesker draws its clamps fully closed, 0.1 to 0.2 mm deeper).
+
+
+def own_parts(gap: float = kf.SEAT_GAP) -> dict:
+    """The clamp's nine pieces: two half rings, hinge link, two hinge pins, pivot pin, swing bolt, washer, wing nut."""
+    return kf.clamp_parts(SIZE, gap)
+
+
+def reconstruction(gap: float = kf.SEAT_GAP) -> cq.Workplane:
+    """The closed clamp as one compound, its groove seated on flanges `gap` apart."""
+    return kf.clamp(SIZE, gap=gap)
+
+
+own = reconstruction
+CONTACT = kf.clamp_contact(SIZE)
 DATUMS = dict(mid_plane=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
-                             note="closed on a KF16 joint whose faces sit at z = -2 and +2 (centering ring gap)"))
+                             note="joint plane; the faces sit at -/+ kf.JOINT_GAP / 2; wing nut at the +y end"),
+              **kf.clamp_datums(SIZE))
 
-
-def reconstruction() -> cq.Workplane:
-    return V.kf_clamp("KF16")
+def vendor():
+    return None
 
 
 def build(source: str = "auto", **kw):
-    """(Workplane, source used). Lesker's STEP from cad/vendor-cache/ when part.yaml lists it and the hash
-    matches, otherwise the reconstruction from Lesker's drawing. Options (kw) always use the reconstruction."""
+    """(workplane, source used), the cad/library/libcad.py convention: Lesker's STEP from cad/vendor-cache/ when
+    part.yaml lists it and the hash matches, otherwise the reconstruction ("drawing"). Options (kw) always use the
+    reconstruction."""
     if kw:
         return reconstruction(**kw), "drawing"
     return libcad.choose(Path(__file__).parent, reconstruction, source)
 
 
 if __name__ == "__main__":
-    print(PN, round(build()[0].val().Volume() / 1000, 2), "cm3")
+    print(PN, round(sum(s.Volume() for s in build()[0].solids().vals()) / 1000, 3), "cm3")

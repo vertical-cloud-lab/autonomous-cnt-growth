@@ -283,7 +283,9 @@ Change log:
 | probe_kf_tee | M27 | Kurt J. Lesker QF50-200-T (KF50 tee holding the load cell) |
 | probe_reducer_reactor, probe_reducer_bellows, probe_reducer_branch | M27b | Kurt J. Lesker QF50XQF40 (KF50 to KF40) |
 | probe_stage | M21 | Thorlabs DRV225 |
-| probe_load_cell | M02 | Transducer Techniques GSO-100 (1 N), with the M42 overload cartridge |
+| probe_load_cell | M02 | Transducer Techniques GSO-100 (1 N), with the M42 overload cartridge (its 5 mm nose bears on the cell's inner block inside the U-notch) |
+| probe_thermocouple | M26 | Omega KMQIN-062U-24 (bent at 5 x D, first bend 15 mm from the junction) |
+| probe_tc_jack, probe_tc_leads | M26b | Omega SMPW-K-F jack mated in the tee, and its two leads to the PEEK ribbon (M23b) |
 | probe_pushrod | M24 | McMaster-Carr 1357T137 fused quartz rod (12 in.; the probe needs 579 mm, RISK-522) |
 | probe_sheath | M30 | custom glasswork (14/10 mm tube and cup) |
 | atline_z_stage, atline_carriage | M01 | Thorlabs MTS25/M-Z8 |

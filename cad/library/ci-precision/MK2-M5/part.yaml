@@ -1,14 +1,780 @@
-part_number: "MK2-M5 Head"
+# Written by recon/make_part_yaml.py from build.py and recon/results/*.json; edit those and rerun, not this file.
 vendor: CI Precision
-manufacturer: CI Precision
-description: "Recording microbalance head, hang-down, 5 g capacity (SPACE-CLAIM ENVELOPE ONLY)"
-link: https://web.archive.org/web/20170605143216/http://www.ciprecision.com:80/br/view-recording-microbalance-product/mk2-m5-head/
-link_note: "archived maker page; the live site returned 502 on 2026-12-10"
-price_usd: {basis: "quote only", date: 2026-12-10}
-used_in: ["design/in-situ C20 (OPT-2 option)"]
-frame: "+Z up; origin at the center of the bottom face."
-vendor_cad: {terms: "No drawing, dimensions or CAD published. Envelope only.", files: []}
-reconstruction:
-  - {feature: "cylindrical enclosure 160 dia x 180, two 25 dia hang-down ports 30 long, 20 dia vacuum port", source: "agent-assumed space claim; the archived page gives only the port count and the enclosure type", confidence: "none"}
+vendor_slug: ci-precision
+part_number: MK2-M5 Head
+description: 'Recording microbalance head (MK2 movement, 5 g capacity): covered aluminum head on a base plate, two S35 O-ring hang-down fittings
+  80 mm apart, NW10 vacuum port, two cables to the DISBAL'
+link: https://www.ciprecision.com/products/recording-microbalances/
+price_usd: quote only (the brochure gives dimensions and prices on request), 2026-12-10
+bom:
+- design/in-situ/bom.csv
+- C20 (option)
+units: mm
+frame: origin at the center of the base plate's underside (the mounting face), +Z up, X along the plate's long side and the balance beam (sample
+  hang-down at +X, counterweight at -X), connectors on the -X face, +Y toward the plate's back
+states:
+  covered: 'build() / drawing(): as installed'
+  open: 'drawing_open(): the cover with its base ring lifted 70 mm'
+cad_source:
+  vendor_step: none published
+  drawing: 'none published (S12: ''dimensions on request'')'
+  own_model: build.py, every number traced below to a photo fit, a published value or a guess
+sources:
+- id: S1
+  what: Maker's MK2-M5 Head page (2017 capture 20170605143216)
+  url: http://www.ciprecision.com:80/br/view-recording-microbalance-product/mk2-m5-head/
+  gives: movement on a rigid aluminum block with two hang-down ports and a vacuum port; vacuum-tight cylindrical aluminum enclosure (stainless
+    optional); double-sided movement, two lattice arms, optical position detector, force coil; 'suitable fixing points for mounting'; 5 g capacity;
+    to 1e-6 torr
+- id: S2
+  what: 'Maker''s 2017 accessory pages: head cover O-ring, flange O-ring, S35 joint O-ring, S35 joint clips, connection cables, standard universal
+    attachment'
+  url: http://www.ciprecision.com/br/view-recording-microbalance-product/<page>/ (captures 20170606051741, 20170606052011, 20170606051811, 20170609102426,
+    20170608050632, 20170608051126)
+  gives: cover O-ring sealed to the base plate; each port fitting O-ring sealed to the plate (flange O-ring); hang-down joints are S35 spherical
+    O-ring joints held by S35 clips; two cables from the head to the DISBAL (balance, and the head's temperature control)
+- id: S3
+  what: DISBAL control unit technical specification (capture 20120920054329)
+  url: http://www.ciprecision.com:80/en/view-recording-microbalance-product/disbal-control-unit/technical-specification/
+  gives: 'DISBAL 260 W x 285 D x 100 H mm: the calibrated box in P2 and P10'
+- id: S11
+  what: Maker's datasheet 'CI Microbalance Kits MK2-M5, Technical details, DataRM V1.0 Aug12' (PowerPoint, 2 slides)
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RM-Datasheet-final-version-5Sept12.pptx
+  gives: 'symmetrical beam, 2-pan; aluminum vacuum enclosure, thermally stabilized option; ARM RADIUS 40 mm (so the two hang-downs are 80 mm apart);
+    capacity 5 g + 5 g counterweight; range +-100 or +-500 mg; ''Vacuum Flange / Joints: Edwards NW10 flange fitting / S35 greaseless O-ring joint'';
+    enclosure temperature 27 or 32 C; movement max 80 C; vacuum limit 1e-6 torr'
+- id: S12
+  what: Recording Microbalance brochure v1.3 (PDF, 4 pages, created 2017-08, modified 2021-03)
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RM-Brochure-v1.3.pdf
+  gives: no dimensions ('Contact us for more product information, specifications, dimensions and prices'); p. 3 system schematic (MK2 balance
+    head, universal attachment, furnace, DISBAL), not to scale; photos of P1, P9 and lab views
+- id: S13
+  what: Live product page, Recording Microbalances (read 2026-12-10)
+  url: https://www.ciprecision.com/products/recording-microbalances/
+  gives: load capacity up to 5 g; the head is a free-standing instrument connected to the DISBAL; brochure behind a contact form (not used)
+- id: S14
+  what: 'Maker''s press releases and case studies (PDFs, 2018/05 uploads): Aberdeen, AGH Krakow, Jagiellonian Krakow, Stellenbosch, Zaragoza,
+    Lisbon, UNSW, Birmingham, Seville, Delft'
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/<name>-Press-Release-for-Website.pdf
+  gives: 'lab photos of MK2-M5 heads on brackets (P9, P11, P12); Jagiellonian: ''the weigh head and flasks have been surrounded by copper mesh'''
+- id: S15
+  what: V. Martinez Hansen, PhD thesis 'Estudio del crecimiento de nanomateriales carbonosos sobre sustratos metalicos estructurados', Universidad
+    de Zaragoza, 2021 (TESIS-2021-177; supervisors A. Monzon and C. Royo), section II.1.1.1, pp. 41-44 (PDF pp. 71-74)
+  url: https://zaguan.unizar.es/record/106238/files/TESIS-2021-177.pdf
+  gives: 'names the head ''C.I. Electronics Ltd. (U.K.), modelo MK2-M5 vacuum head'': anodized aluminum, cylindrical, PTFE-lined inside; three
+    ports in the underside, two for the hang-downs (counterweight on the left arm, sample on the right) and one feeding the N2 purge of the movement
+    (so the NW10 is a purge inlet in that lab); 5 g sample, 500 mg maximum imbalance, 0.1 ug. Fig. II-3 is CI''s covered-head photo; Fig. II-4
+    is P7 at 1.33x with the same aspect as CI''s copy (an affine fit over 277 SIFT matches gives y/x 1.0024 +- 0.0004, check_p7_aspect.py), so
+    P7 is not stretched; Fig. II-5 is a schematic, not to scale (its plate is 2.5x the hang-down spacing; the head''s is 2.1x)'
+- id: P1
+  what: Covered head from the front left and slightly above, underside visible (right half of a two-photo composite with the DISBAL)
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RM-kit-pic-1.jpg
+  gives: 'base plate, cover and its base ring, four diagonal clamp blocks, two circular connectors on the -X face, two mounting holes, two S35
+    ball fittings with O-rings and hang-down hooks, the NW10 vacuum port: the main reference view'
+- id: P2
+  what: 'Covered head and DISBAL on one white sweep, front view from slightly above (same photo: datasheet image3, 583 x 198; 2023 cut-out PNG,
+    458 x 241)'
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/standard_kit_1.jpg
+  gives: camera from the DISBAL box (S3), so an independent scale for the plate and cover; the plate rests on the sweep
+- id: P3
+  what: 'Underside close-up of a head: two S35 fittings, flange O-rings, clamp dogs, an S35 clip on a glass flask, a circular connector, the mounting
+    bracket'
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-6140.jpg
+  gives: S35 fitting profile (flange, neck, ball), clamp dogs, flange O-ring section, clip
+- id: P4
+  what: Same scene as P3, 14 s earlier
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-6138-scaled.jpg
+- id: P5
+  what: Movement block held in a hand, face-on (also RT.CI-6073-copy.jpg and RT.CI-6181-RM-1.jpg, 1601 x 1067)
+  url: https://www.ciprecision.com/wp-content/uploads/2017/10/RT.CI-6073-1.jpg
+  gives: 'movement block face: frame, round coil housing, lattice arms (arm radius 40 mm from S11 gives the scale), cable'
+- id: P6
+  what: 'Movement parts laid out: block, a mushroom-shaped part, the movement with arms, etched arm sheet, connector'
+  url: https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-5894.jpg
+- id: P7
+  what: Movement face-on, cover off, on the base plate between two clamp blocks
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/MK2-M5-microbalance.jpg
+- id: P8
+  what: Head with the cover off from the front left (website collage)
+  url: https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png
+  gives: 'the head with its cover and base ring off, shot from P1''s tripod (one similarity maps its plate, connectors and fittings onto P1: 74
+    SIFT inliers, 0.9 P1 px): P1''s calibrated camera measures the movement block (a 10.5 mm thick upright plate), two posts beside it and the
+    sample hang-down hole in the plate (measure_p8.py); scored as a fourth view'
+- id: P9
+  what: University of Aberdeen head on a stainless bracket, from above (press release p. 3, embedded image; site copy 589 x 441)
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/Univ-of-Aberdeen-Press-Release-for-Website.pdf
+- id: P10
+  what: 'Stellenbosch: covered head and DISBAL on one table (case study p. 3; also Stellenbosch-U-3919 537 x 398)'
+  url: https://web.archive.org/web/20240526132256/https://www.ciprecision.com/wp-content/uploads/2018/05/Stellenbosch-Univ-S-Africa-Case-Study.pdf
+- id: P11
+  what: 'AGH Krakow head on a bracket from below: S35 clips, flasks, serial label (press release p. 2)'
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/AGH-University-Krakow-Poland-Press-Release-for-Website.pdf
+  gives: 'checked for a second view of the NW10 port: a metal gas line with fittings drops behind the sample flask, between the hang-downs on
+    the sample side; the port itself is hidden behind the sample-side fitting and its clip, and, read by eye against the fittings, the line''s
+    parts sit anywhere from X 16 to 27, which spans the whole +-17 mm band along P1''s ray, so it is not used'
+- id: P12
+  what: Jagiellonian Krakow head inside a copper mesh box (press release p. 2)
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf
+- id: P13
+  what: NCSU head on an aluminum bracket, side view
+  url: https://www.ciprecision.com/wp-content/uploads/2018/05/NCSU2526.jpg
+- id: V1
+  what: CI PRECISION TV, 'Professor Antonio Monzon interviewed by CI Precision' (University of Zaragoza; carbon-growth thermobalance)
+  url: https://www.youtube.com/watch?v=-bojdB_QKbo
+sources_note: Photos, PDFs and the video were read in /tmp only (fetch_sources.py re-downloads and checks them); no third-party image, frame or
+  crop is committed. Side-by-sides with the photos stayed in /tmp.
+method: 'Two maker''s photos were calibrated jointly: P2 from the DISBAL controller''s published case (260 x 285 x 100 mm) and P1 with it through
+  the shared head (plate and cover edges, limbs and ellipses; 187 residuals, 0.88 px rms). The DISBAL-based scale puts the two S35 fittings, fitted
+  at the published 80 mm spacing, 3.3 % too deep, so the absolute scale comes from the 80 mm spacing with the beam on the cover axis in X (k =
+  0.967 +- 0.0045 of the DISBAL scale). The cover axis is fixed in Y by the four clamp blocks'' symmetry. Holes, blocks, connectors and the NW10
+  port were back-projected onto the plate''s planes; the base of the cover was read from five fitted circles; the NW10 depth along its camera
+  ray and the clamp dogs'' azimuth were fitted to SAM 2.1 silhouettes; the fitting details came from the 2011 close-up P3 and the movement and
+  beam from the cover-off view P7 (scaled by the 80 mm wires). The model was then projected through each view''s camera and scored against SAM
+  2.1 masks. The cover-off photo P8 turned out to be shot from P1''s tripod (one similarity maps its plate, connectors and fittings onto P1''s),
+  so P1''s calibrated camera measures the interior too: the movement block (an upright plate 10.52 mm thick), two posts and the sample hang-down
+  hole; P7''s heights were then recalibrated on P8''s block.'
+scale:
+  k: 0.9672
+  k_sd: 0.0045
+  basis: 'scale_from_hangdowns.py: the published 80 mm hang-down spacing with the beam centered on the cover axis in X (+-2 mm); k multiplies
+    the DISBAL-calibrated scale of the joint fit'
+  implication: if the head in P2 stands on the DISBAL's table, the DISBAL in that photo measures k x 260 x 285 x 100 mm (251.5 x 275.6 x 96.7);
+    or the head stands 3.3 % nearer the camera than the table contact implies
+  check_p8: P8's sample-side plate hole back-projects to X 40.52 +- 0.61, Y -18.39 +- 0.86 (model 39.65, -18.29), and both wires land within about
+    1 P8 px of the model's; at k = 1.0 each would sit about 2.6 P8 px further in. Consistent with k = 0.967 to about 1 %.
+fitted_dimensions:
+- name: hang-down spacing (sample to counterweight axis)
+  value_mm: 80.0
+  uncertainty_mm: 0.0
+  source: 'published: datasheet S11, arm radius 40 mm'
+  confidence: high (published)
+- name: NW10 flange outer diameter
+  value_mm: 30.0
+  uncertainty_mm: 0.0
+  source: 'published: S11 ''Edwards NW10 flange''; ISO 2861 KF10'
+  confidence: high (published)
+- name: NW10 bore
+  value_mm: 10.0
+  uncertainty_mm: 0.0
+  source: ISO 2861 KF10 nominal bore
+  confidence: high (standard)
+- name: S35 socket sphere (seat) diameter
+  value_mm: 35.0
+  uncertainty_mm: 0.0
+  source: 'published: S11 ''S35 greaseless O-ring joint'''
+  confidence: high (published)
+- name: base plate width (X)
+  value_mm: 169.67
+  uncertainty_mm: 1.02
+  source: joint fit of P1 and P2 (joint_fit.py) times k
+  confidence: high
+- name: base plate depth (Y)
+  value_mm: 125.84
+  uncertainty_mm: 0.91
+  source: joint fit of P1 and P2 times k
+  confidence: high
+- name: base plate thickness
+  value_mm: 18.93
+  uncertainty_mm: 0.16
+  source: joint fit of P1 and P2 times k
+  confidence: high
+- name: cover outer diameter
+  value_mm: 118.9
+  uncertainty_mm: 0.76
+  source: joint fit (limbs and top ellipse in both views)
+  confidence: high
+- name: cover top above the mounting face
+  value_mm: 79.93
+  uncertainty_mm: 0.5
+  source: joint fit (top ellipse in both views)
+  confidence: high
+- name: cover axis X offset from the plate center
+  value_mm: -0.4
+  uncertainty_mm: 0.2
+  source: joint fit
+  confidence: high
+- name: cover axis Y offset from the plate center
+  value_mm: 0.41
+  uncertainty_mm: 1.5
+  source: fixed by the four clamp blocks' symmetry in P1 (joint_fit.py --yc)
+  confidence: medium
+- name: cover lower edge above the plate top
+  value_mm: 10.1
+  uncertainty_mm: 0.3
+  source: ring_circles.json cover_bottom_edge 10.05 and joint fit h_ring 10.18
+  confidence: high
+- name: base ring flange outer diameter
+  value_mm: 120.4
+  uncertainty_mm: 1.6
+  source: 'ring_circles.json: ring_top_outer R 60.26, ring_bottom R 60.08'
+  confidence: medium
+- name: base ring flange height above the plate
+  value_mm: 5.2
+  uncertainty_mm: 0.3
+  source: ring_circles.json ring_top_outer z
+  confidence: medium
+- name: band between flange and cover, diameter
+  value_mm: 112.6
+  uncertainty_mm: 1.3
+  source: ring_circles.json spigot_bottom
+  confidence: medium
+- name: head cover O-ring line at the ring's foot, outer radius
+  value_mm: 62.77
+  uncertainty_mm: 3.1
+  source: 'ring_circles.json gasket_outer (loose: 2.65 px rms); modeled as a 1.6 mm cord 0.5 mm proud'
+  confidence: low
+- name: hang-down axes, Y (both)
+  value_mm: -18.29
+  uncertainty_mm: 0.35
+  source: scale_from_hangdowns.py fit of the two fittings in P1
+  confidence: high
+- name: hang-down axes, X center
+  value_mm: -0.35
+  uncertainty_mm: 2.0
+  source: assumed on the cover axis (P7 shows the beam centered on the movement)
+  confidence: medium
+- name: S35 fitting body diameter
+  value_mm: 31.98
+  uncertainty_mm: 0.99
+  source: P1 limbs
+  confidence: high
+- name: S35 O-ring outer diameter
+  value_mm: 31.78
+  uncertainty_mm: 0.71
+  source: P1 limbs and arcs
+  confidence: high
+- name: S35 cone-to-body junction below the mounting face
+  value_mm: 38.15
+  uncertainty_mm: 0.3
+  source: P1 arcs
+  confidence: high
+- name: S35 O-ring band top / bottom below the mounting face
+  value_mm: 48.65
+  uncertainty_mm: 0.3
+  source: P1 arcs (bottom at 53.12)
+  confidence: high
+- name: S35 flange disc diameter x thickness
+  value_mm: 32.0
+  uncertainty_mm: 1.5
+  source: P3 close-up at the 80 mm scale (thickness 4.5)
+  confidence: medium
+- name: flange O-ring gap (plate to disc)
+  value_mm: 3.5
+  uncertainty_mm: 1.0
+  source: P3 close-up
+  confidence: medium
+- name: clamp dog claw length x width x height
+  value_mm: 17.0
+  uncertainty_mm: 1.5
+  source: P3 close-up scaled by the 32 mm disc (10.0 x 11.2); stud 5.0 at r 20.4, barrel nut 9.5 x 6.0
+  confidence: medium
+- name: clamp dog azimuth (deg, +X fitting's first dog from +X)
+  value_mm: 40.0
+  uncertainty_mm: 15.0
+  source: 'fit_dog_azimuth.py: P1 silhouette IoU in the fitting boxes 0.8816'
+  confidence: medium
+- name: mounting hole diameter (M6 clearance)
+  value_mm: 7.3
+  uncertainty_mm: 0.4
+  source: measure_p1.py back-projection onto the plate top (7.13 and 7.46)
+  confidence: medium
+- name: mounting holes X (-X pair; +X pair mirrored)
+  value_mm: -74.95
+  uncertainty_mm: 1.0
+  source: 'measure_p1.py; P8 shows the +X back hole at X 74.78 (directly) or 74.1 (relative to the -X back hole), Y 30.23 or 31.24: the mirror
+    holds to about 1 mm (measure_p8.py)'
+  confidence: medium
+- name: mounting holes Y (front / back)
+  value_mm: -51.22
+  uncertainty_mm: 1.0
+  source: measure_p1.py (back hole at Y 30.56)
+  confidence: medium
+- name: clamp block radial length
+  value_mm: 15.9
+  uncertainty_mm: 0.8
+  source: measure_p1.py front-left block corners
+  confidence: medium
+- name: clamp block width
+  value_mm: 12.1
+  uncertainty_mm: 0.6
+  source: measure_p1.py (11.7 and 12.6)
+  confidence: medium
+- name: clamp block height
+  value_mm: 9.0
+  uncertainty_mm: 0.3
+  source: measure_p1.py (9.04 and 8.82)
+  confidence: medium
+- name: clamp block inner end from the cover axis
+  value_mm: 62.6
+  uncertainty_mm: 1.0
+  source: measure_p1.py corners about the fitted axis
+  confidence: medium
+- name: connector A axis Y / Z
+  value_mm: 42.2
+  uncertainty_mm: +-1.5 across the P1 ray; along it, Y -3.2 and Z +1.27 per mm of standoff (+-3.2 and +-1.3 at +-1.0 mm)
+  source: 'measure_connectors.py: the face''s ellipse fitted in P1 with its shape from the camera, on the plane 12.0 mm off the -X face (the first
+    eye pick sat 5 px toward the barrel: Y was 43.07) (Z 9.48); fit_connector_standoff.py gives the slope'
+  confidence: medium
+- name: connector B axis Y / Z
+  value_mm: 7.19
+  uncertainty_mm: as connector A; the A-B spacing (35.0) holds to +-1.5 at any standoff
+  source: measure_connectors.py (Z 9.42; the first eye pick gave Y 9.61)
+  confidence: medium
+- name: connector face diameter
+  value_mm: 15.85
+  uncertainty_mm: 0.4
+  source: 'measure_connectors.py: the outer rim''s image height over the camera''s (15.7 and 16.0; the dark insert 14.1); the first reading, 17.1,
+    took two points on one image column of the obliquely seen face'
+  confidence: medium
+- name: connector standoff from the -X face
+  value_mm: 12.0
+  uncertainty_mm: 1.0
+  source: 'measure_connectors.py: both 13 mm bodies centered in the 18.93 mm plate (inside it from 9.8 to 14.3); the flanges, where each axis
+    meets the plate''s face, read 12.1 and 12.9; the silhouette cannot separate it (fit_connector_standoff.py)'
+  confidence: medium
+- name: NW10 flange top center X
+  value_mm: 21.74
+  uncertainty_mm: +-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across
+  source: fit_nw10_silhouette.py t 0.28 (IoU 0.895), constrained to clear the +X fitting; P11 and V1 (2:45.4) show a gas line dropping between
+    the hang-downs on the sample side, as here, but hide the port behind that fitting, so neither narrows the band
+  confidence: low
+- name: NW10 flange top center Y
+  value_mm: 8.67
+  uncertainty_mm: see X
+  source: fit_nw10_silhouette.py
+  confidence: low
+- name: NW10 flange top below the mounting face
+  value_mm: 51.75
+  uncertainty_mm: +-7 (along the ray)
+  source: fit_nw10_silhouette.py
+  confidence: low
+- name: NW10 tube outer diameter
+  value_mm: 13.3
+  uncertainty_mm: 1.0
+  source: tube-to-flange width ratio 0.444 in P1 times the published 30 mm
+  confidence: medium
+- name: movement block width
+  value_mm: 62.61
+  uncertainty_mm: 0.4
+  source: 'measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the block''s face standing 7.45 mm behind them (perspective);
+    P8 alone gives 61.8 +- 1'
+  confidence: high
+- name: movement block height
+  value_mm: 50.5
+  uncertainty_mm: 0.6
+  source: 'measure_p8.py: fitted to P8''s SAM 2.1 mask through P1''s camera (the first model had 48.5 from P7 at an assumed 3.8 deg tilt)'
+  confidence: high
+- name: movement block depth (an upright plate)
+  value_mm: 10.52
+  uncertainty_mm: 1.0
+  source: measure_p8.py (the first model guessed 34.4)
+  confidence: medium
+- name: movement block face Y
+  value_mm: -10.84
+  uncertainty_mm: 0.6
+  source: measure_p8.py
+  confidence: medium
+- name: movement block center X
+  value_mm: -0.3
+  uncertainty_mm: 0.4
+  source: 'measure_p8.py (P7: -0.26)'
+  confidence: high
+- name: lattice beam length
+  value_mm: 68.14
+  uncertainty_mm: 0.5
+  source: measure_p7.py
+  confidence: high
+- name: beam ends' center above the plate top
+  value_mm: 30.92
+  uncertainty_mm: 0.7
+  source: measure_p7.py on P8's vertical scale, with the beam 7.45 mm in front of the block's face and P7's camera 0.2 m above the plate; P8's
+    hooks give 30.4 and 31.5 directly
+  confidence: high
+- name: beam depth at the end / at the pivot
+  value_mm: 7.24
+  uncertainty_mm: 0.4
+  source: measure_p7.py (pivot 13.36)
+  confidence: medium
+- name: coil disc diameter
+  value_mm: 39.24
+  uncertainty_mm: 0.4
+  source: measure_p7.py
+  confidence: high
+- name: coil disc center above the plate top
+  value_mm: 25.96
+  uncertainty_mm: 0.7
+  source: measure_p7.py (disc face 4 mm proud of the block, guessed)
+  confidence: medium
+- name: post at the counterweight side, base X
+  value_mm: -32.75
+  uncertainty_mm: 0.89
+  source: 'measure_p8.py: base back-projected onto the plate top (Y 34.19 +- 2.38)'
+  confidence: medium
+- name: post at the sample side, base X
+  value_mm: 46.21
+  uncertainty_mm: 1.06
+  source: measure_p8.py (Y 10.31 +- 2.36)
+  confidence: medium
+- name: post diameter
+  value_mm: 5.0
+  uncertainty_mm: 0.5
+  source: measure_p8.py limbs (4.93 and 5.0)
+  confidence: medium
+- name: post height above the plate top
+  value_mm: 50.8
+  uncertainty_mm: 0.82
+  source: measure_p8.py (50.97 and 50.61)
+  confidence: medium
+- name: 'yellow board behind the block: left end X'
+  value_mm: -21.53
+  uncertainty_mm: 0.18
+  source: 'measure_board.py (right end 20.2 +- 0.19, width 41.73): only a sliver above the block''s back-top edge is seen; P8''s and P7''s rows
+    above that edge and the ends (which slide with depth in P8, P1''s camera being to the left, but not in P7) fit together, chi2 3.34 for 2 dof'
+  confidence: medium
+- name: yellow board front face behind the block's back face
+  value_mm: 15.85
+  uncertainty_mm: 1.2
+  source: 'measure_board.py (+-0.73 from the fit, widened for the block center''s +-0.4 that ties P7''s X to P8''s); a board on the block''s back
+    face, matching P8''s rows, would sit 10.2 px above the edge in P7 (seen: 3.5), and its ends would be at X -27.5 and 13.1 in P8 but -21.2 and
+    19.9 in P7; assumes P7''s unit carries the same board'
+  confidence: medium
+- name: yellow board top below the block's top
+  value_mm: 2.38
+  uncertainty_mm: 0.19
+  source: measure_board.py
+  confidence: medium
+- name: sample hang-down hole at the plate top, X (a check, not used)
+  value_mm: 40.52
+  uncertainty_mm: 0.61
+  source: 'measure_p8.py: where the wire enters the plate, back-projected (Y -18.39 +- 0.86); the model has 39.65 and -18.29'
+  confidence: check
+reference_views:
+  P1:
+    what: kit photo, covered head from the front left and above (fitted camera)
+    reprojection_rms_px: 0.722
+    reprojection_n: 117
+    reprojection_max_px: 2.15
+    other_feature_fits_px:
+      S35 fittings (scale_from_hangdowns.py): 1.41
+      base circles (fit_ring_circles.py):
+        cover_bottom_edge: 0.32
+        spigot_bottom: 0.44
+        ring_top_outer: 0.67
+        ring_bottom: 0.57
+        gasket_outer: 2.65
+      NW10 arcs (scale_from_hangdowns.py): 1.4
+    iou: 0.9736
+    iou_by_region:
+      cover: 0.9942
+      plate: 0.9755
+      connectors: 0.9706
+      fitting_left: 0.8946
+      fitting_right: 0.8684
+      nw10: 0.8206
+    contour_mean_px: 4.27
+    contour_p95_px: 17.0
+    contour_mean_mm: 1.03
+    mask: SAM 2.1 hiera-large, six part prompts joined (sam_masks.py)
+  P2:
+    what: head beside the DISBAL (fitted camera; DISBAL 260 x 285 x 100 mm calibrates it)
+    reprojection_rms_px: 1.088
+    reprojection_n: 68
+    reprojection_max_px: 2.72
+    iou: 0.9712
+    contour_mean_px: 0.61
+    contour_p95_px: 2.0
+    contour_mean_mm: 0.55
+    note: the head stands on the sweep without its fittings in P2, so the underside parts are left out
+  P7:
+    what: cover-off front view of the movement (scaled orthographic camera)
+    iou_by_region:
+      movement: 0.9516
+      beam: 0.9448
+    reprojection_rms_px: null
+    note: 'measured directly: 4.8138 px/mm across at the wires (80 mm apart), 4.6139 px/mm of height at the block''s face (calibrated on P8''s
+      block), camera 775 mm from the face and 205 mm above the plate; so the IoU checks the model, not an independent fit. Scored like for like
+      with SAM''s prompts (block, coil, beam, strip); P7''s unit has no posts'
+  P8:
+    what: cover-off photo from P1's tripod (CI's 2023 products collage; the same frame as cielec.com's 2007 microbalance_closup.jpg)
+    camera: P1's camera followed by a similarity (scale 2.54785, rotation 0.0515 deg; 74 SIFT inliers on the plate, connectors and fittings, 0.893
+      P1 px median residual)
+    iou: 0.9488
+    iou_by_region:
+      plate: 0.9532
+      connectors: 0.9734
+      block_back_left: 0.8205
+      movement: 0.9753
+      post_left: 0.9838
+      post_right: 0.8604
+      fitting_left: 0.9051
+      fitting_right: 0.8907
+      nw10: 0.8552
+      board: 0.9129
+    contour_mean_px: 2.14
+    contour_p95_px: 7.0
+    contour_mean_mm: 1.32
+    reprojection_rms_px: null
+    mask: SAM 2.1 hiera-large, nine part prompts joined (sam_masks.py)
+    note: the movement block's four free numbers were fitted to this mask (block IoU 0.9784 outside the beam's rows, 0.8027 for the first model),
+      so the movement region is partly a fit; the plate, posts, connectors and underside are not
+  P3:
+    what: 2011 underside close-up (EXIF 70 mm)
+    iou: null
+    note: used for the flange disc, flange O-ring and clamp dogs, scaled by the 32 mm disc; no camera fitted
+  V1:
+    what: Zaragoza interview video, 2:42.6 to 2:50.2
+    iou: null
+    note: 'a covered head on a wall bracket, hand-held and uncalibrated (the plate is about 400 px across at 2:45.4): watched, not fitted; the
+      NW10 port is hidden behind the sample-side fitting, its clip and the glassware'
+intrinsics:
+  P1:
+    f_px: 5351.1
+    f_sd_px: 72.9
+    cx: 1742.5
+    cy: 623.6
+    pp_sd_px:
+    - 84.0
+    - 7.3
+    k1: 0.0
+    image: 1881 x 1127 composite
+    note: no EXIF; the principal point has a 150 px prior at the head panel's center; square pixels
+  P2:
+    f_px: 1368.6
+    f_sd_px: 11.1
+    cx: 372.0
+    cy: 194.0
+    k1: 0.0
+    image: 744 x 388
+    hfov_deg: 30.4
+    note: principal point at the image center; calibrated on 12 DISBAL edges
+  P7:
+    model: scaled orthographic with perspective corrections (measure_p7.py)
+    px_per_mm_at_wires: 4.8138
+    px_per_mm_vertical_at_face: 4.6139
+    f_px: 3693.0
+    camera_to_block_face_mm: 775.0
+    camera_above_plate_mm: 205.0
+    elevation_deg:
+    - 11.25
+    - 14.79
+    note: the block's back top edge is 4 px narrower than its front top edge (294.5 of 298.5 px) over P8's block depth, which sets the distance;
+      a screw on the plate, 34 mm in front of the block in P8 and 45 px below it in P7, sets the height; CI's web copy and the same photo in a
+      2021 thesis have the same aspect (check_p7_aspect.py), so the copy is not stretched. The first reading assumed a 34.4 mm deep block and
+      3.8 deg
+  P8:
+    model: P1's camera (above) followed by a 2D similarity from P1's image to P8's
+    similarity_p8_to_p1:
+    - - 2.54785
+      - -0.00229
+      - 962.62576
+    - - 0.00229
+      - 2.54785
+      - 213.47535
+    note: 'P8 pixel -> P1 pixel: x1 = S[0] . (x8, y8, 1), y1 = S[1] . (x8, y8, 1)'
+  P3:
+    exif: 'Canon EOS 5D Mark II, 70 mm, 36 x 24 mm sensor (3500 px: f = 6806 px)'
+    used: 2D scaling only
 datums:
-  sample_port: {origin: [25, 0, -30], normal: [0, 0, -1]}
+  sample_port:
+    origin:
+    - 39.65
+    - -18.29
+    - -55.82
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: S35 O-ring ball (male) on the sample hang-down axis; the glass socket seats on the O-ring (band Z -48.65 to -53.12); axis 80 mm from
+      counter_port (published)
+  counter_port:
+    origin:
+    - -40.35
+    - -18.29
+    - -55.82
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: S35 O-ring ball (male) on the counterweight hang-down axis
+  sample_s35_seat:
+    origin:
+    - 39.65
+    - -18.29
+    - -43.55
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: center of the S35 socket's 35 mm sphere when seated (published size); the O-ring (outer radius 15.89) meets it 24.8 deg below its equator
+  counter_s35_seat:
+    origin:
+    - -40.35
+    - -18.29
+    - -43.55
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: as sample_s35_seat, on the counterweight side
+  vacuum_port:
+    origin:
+    - 21.74
+    - 8.67
+    - -55.03
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: 'NW10 (KF10) sealing face, 30 mm OD (published flange type); position +-1.5 mm across P1''s camera ray but +-17 mm along it (direction
+      0.35, 0.83, -0.43): the weakest mating datum'
+  mounting_face:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: base plate underside; the fittings and the NW10 port hang below it
+  mount_hole_1:
+    origin:
+    - -74.95
+    - -51.22
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: through hole 7.3 mm (M6); measured
+  mount_hole_2:
+    origin:
+    - -74.95
+    - 30.56
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: through hole 7.3 mm (M6); measured
+  mount_hole_3:
+    origin:
+    - 74.95
+    - -51.22
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: through hole 7.3 mm (M6); mirrored, not seen
+  mount_hole_4:
+    origin:
+    - 74.95
+    - 30.56
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: through hole 7.3 mm (M6); mirrored; P8 confirms it to about 1 mm
+  cover_top:
+    origin:
+    - -0.4
+    - 0.41
+    - 79.93
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    note: the cover with its base ring lifts straight up once the four block screws are loosened; allow 70 mm (the posts inside stand 50.8 mm
+      above the plate top, P8)
+  connector_a:
+    origin:
+    - -96.83
+    - 42.2
+    - 9.48
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: circular DIN-style socket, about 17 mm face; balance or temperature-control cable
+  connector_b:
+    origin:
+    - -96.83
+    - 7.19
+    - 9.42
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: circular DIN-style socket, about 17 mm face; the other of the two DISBAL cables
+joints:
+- 'mounting: four M6 clearance holes 7.3 mm through the 18.93 mm plate onto the user''s bracket (P9, P11, P13 show brackets); the -X pair is measured,
+  the +X pair mirrored (P8 confirms the back one to about 1 mm)'
+- 'hang-downs: an S35 glass socket seats on each fitting''s black O-ring and is held by an S35 clip (S2); the glass tubes are the user''s (not
+  modeled)'
+- 'vacuum: NW10 (KF10) flange, sealing face down: centering ring and clamp to the pumping line'
+- 'electrical: two circular connectors on the -X face, cables to the DISBAL (balance and head temperature control, S2); V1 at 2:44.4 to 2:45.4
+  shows both plugs fitted, reaching roughly 30 to 45 mm past the -X face before the cables bend down (read by eye against the 169.7 mm plate,
+  uncalibrated; the plugs are not modeled): allow about 80 mm on -X for the plugs and the cable bends'
+- 'cover: the cover and its base ring lift off once the four block screws are loosened; the head cover O-ring (S2) seals the ring''s foot to the
+  plate'
+fidelity:
+  published:
+  - name: hang-down spacing
+    stated_mm: 80.0
+    model_mm: 80.0
+  - name: NW10 flange OD
+    stated_mm: 30.0
+    model_mm: 30.0
+  - name: NW10 bore
+    stated_mm: 10.0
+    model_mm: 10.0
+  - name: S35 seat sphere
+    stated_mm: 35.0
+    model_mm: 35.0
+  envelope_1pct: 'plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.6 %): inside 1 %'
+  mating: 'hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-2.2 % (the socket seats on the published 35 mm sphere, which
+    is exact); mounting holes +-1 mm (the +X pair mirrored, the back one confirmed in P8); the NW10 port''s position is the weak point: +-17 mm
+    along one camera ray'
+  silhouettes: P1 IoU 0.9736 (cover 0.9942), P2 0.9712, P8 (cover off) 0.9488, P7 movement 0.9516 and beam 0.9448
+  self_check: 'recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact'
+guessed:
+- cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts pass through it)
+- the block toes over the ring's flange (stepped in P7, depth not seen)
+- the connector type (nickel circular panel sockets with a threaded coupling and a flange; the 15.9 mm face suits an M16 series, not confirmed);
+  nothing behind the -X face
+- the +X front mounting hole and the back-right clamp block (mirrored, not seen; the +X back hole is seen in P8 and agrees with the mirror to
+  about 1 mm)
+- the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape
+- everything inside the movement block; how far the coil disc stands proud of it (4 mm)
+- the yellow board's thickness (1.6 mm) and everything of it below the sliver seen above the block (modeled standing on the plate)
+- the NW10 tube length (follows the flange's fitted depth)
+not_faithful: 'The movement is a block with the coil, beam, pivot strip and wires on its front face: the pivot mechanism, the strip''s mounting,
+  the optical detector, force coil internals, temperature control and wiring are not modeled; the yellow board behind it is a plain 1.6 mm card.
+  Labels and serial plates are not modeled.'
+render: render.png, render_open.png, render_underside.png and turntable.gif, made by recon/render.py; render.png's caption names the commit of
+  the model it shows
+youtube:
+  video_id: ZTEqvWVmfxQ
+  url: https://www.youtube.com/watch?v=ZTEqvWVmfxQ
+  privacy: unlisted
+  title: CI Precision MK2-M5 microbalance head reconstructed from the maker's photos (render, bd865ba)
+  uploaded: '2026-12-10'
+  made_by: recon/render.py clip at 83e1975, the model as at bd865ba (covered turntable, cover and ring lifting, movement turntable, underside;
+    17 s, 1280 x 720)
+  differs_from_the_model: 'the two connectors only, refitted after the clip (measure_connectors.py): standoff 10.4 to 12.0 mm, face 17.1 to 15.85
+    mm, the front one 2.4 mm further toward -Y; render.png and the turntable show the refit'
+  supersedes:
+  - video_id: iDwOWcwFxcA
+    made_by: recon/render.py clip at d1a736c
+    why: 'rendered before the cover-off measurements (8c4234c, bd865ba): a movement block 34.4 mm deep, no posts or board, the beam 2.8 mm lower'
+  - video_id: nTkYbxwiYeU
+    made_by: recon/render.py clip at 153f4e3
+    why: 'rendered before the P7 movement measurements (745ac89) and the connector standoff (d1a736c): rectangular beam arms, a movement block
+      1.7 mm taller'
+  superseded_note: the upload token cannot delete or unlist the superseded clips
+  playlist: 'Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token cannot edit playlists)'
+vendor_cad:
+  terms: CI publishes no CAD or drawing; nothing in cad/vendor-cache/ for this part
+  files: []

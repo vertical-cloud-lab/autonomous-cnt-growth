@@ -1,35 +1,70 @@
+# HSS25028125P-7: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: HSS25028125P-7
 description: 'Stud, nut and washer set for blind tapped DN40CF: 7 silver-plated 1/4-28 x 1.25 in. socket set screws, nuts, washers'
 link: https://www.lesker.com/flanges/stud-nut-washer-sets/part/hss25028125p-7
 price_usd: 15.35 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G110]
+bom:
+- design/growth/bom.csv
+- G110
 units: mm
-frame: face of the tapped flange at z = 0; the stud goes into it along -z
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm: z = 0 on the tapped face (normal +z); the stud goes into the tapped flange along -z; nut and washer on the far flange's back
+  face.
+configurations:
+  reconstruction: 'reconstruction(engage=9.0, grip=12.7): stud, washer and nut made up'
+  protrusion: protrusion(engage, grip)
+  engagement: engagement(engage)
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: https://www.lesker.com/part/api/HSS25028125P-7.svg
-  spec_table: https://www.lesker.com/flanges/stud-nut-washer-sets/part/hss25028125p-7
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py; ASME B18.3 socket set screw; Lesker''s 1/4-28 nut and washer (HBS25028138''s model)'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/stud-nut-washer-sets/part/hss25028125p-7', read: 2026-12-10
+    (plain fetch), gives: '7 silver-plated 1/4-28 x 1.25 in. socket set screws, 7 nuts, 7 washers, for blind tapped DN40CF', confidence: high
+    for the printed numbers (rounded to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/part/api/HSS25028125P-7.svg', gives: generic bolt picture with the
+    length label only, confidence: high for labels and topology; none for proportions (not to scale)}
+- {id: S9, kind: standard, url: 'https://www.asme.org/codes-standards/find-codes-standards/b18-3-socket-cap-shoulder-set-screws-hex-keys-inch-series',
+  gives: 'ASME B18.3 socket set screws: 1/8 in. hex socket for 1/4 in., cup point', confidence: medium (secondary; key depth assumed)}
+method: >-
+  Lesker has no 3D model of this part. Length and thread are in the part number and page; the set screw's socket and cup point
+  follow ASME B18.3 (key depth assumed); the nut and washer are Lesker's 1/4-28 ones, measured on the HBS25028138 model.
 dimensions:
-- {name: stud length, value_mm: '31.75', source: 'Lesker spec table and drawing HSS25028125P-7.svg: 1.25 in.', confidence: high}
-- {name: thread in the tapped hole, value_mm: '9.0', source: the reducer's 9.5 mm blind holes (agent-proposed depth), confidence: low}
-datums:
-  tapped_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: face of the tapped flange; the stud goes into it along -z}
+- {name: length, value: 31.75, unit: mm, inch: 1.25, uncertainty: exact (part number and S1), source: S1, confidence: high}
+- {name: thread, value: '1/4-28 UNF, drawn at the 6.350 major diameter', unit: mm, uncertainty: S1, source: S1, confidence: high}
+- {name: hex socket, value: 3.175 across flats x 3.175 deep, unit: mm, uncertainty: ASME B18.3 socket size; depth assumed, source: S9,
+  confidence: medium}
+- {name: cup point, value: '118 deg cup, 0.4 x 45 deg end chamfers', unit: mm, uncertainty: assumed, source: S9, confidence: low}
+- {name: nut and washer, value: nut 11.113 AF x 5.556; washer 12.700 x 6.731 x 0.813, unit: mm, uncertainty: +-0.01 (HBS25028138's
+    S3), source: HBS25028138 S3, confidence: high}
+- {name: engagement in RF450X275, value: 9.0, unit: mm, inch: 0.3543, uncertainty: '9.0 of the 9.525 full thread (1.42 D), 0.53
+    mm short of the thread''s end', source: 'RF450X275 S3, cell.py', confidence: high}
+features:
+- {feature: socket set screw used as a stud, source: S1, confidence: high}
+- {feature: hex socket and cup point, source: S9, confidence: medium}
 joints:
-- '6 of 7 used: RF450X275 blind holes to FN-0275''s rotatable flange'
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: set screw (stud) length, stated_mm: 31.75, model_mm: 31.75, diff_pct: 0.0, mating: true}
-  result: 1 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: threads drawn as plain cylinders
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, hardware: 6 x HSS25028125P-7, grip_mm: '12.700', past_nut_mm: '3.68',
+  threads_past: '4.1', engagement: 9.00 of 9.53 thread (1.42 D), ok: 'yes'}
+datums:
+  tapped_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: face of the tapped flange; the stud goes into it along
+      -z}
+pinned_by_evidence:
+- length and thread
+still_guessed:
+- socket depth and cup-point shape (no Lesker model; ASME B18.3 form)
+integration:
+- 'design/growth/cad/groups/cell.py: STUD_ENGAGE 9.0 is fine (1.42 D, 0.53 mm short of the thread''s end); draw the engaged part
+  at the 5.367 tap drill, not 5.41'
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HSS25028125P-7/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HSS25028125P-7/ and list it under files
+    (file, sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []
+views: 'none: Lesker has no 3D model or render of this part'

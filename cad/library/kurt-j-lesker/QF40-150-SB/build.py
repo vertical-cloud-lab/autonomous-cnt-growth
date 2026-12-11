@@ -1,44 +1,51 @@
-"""Kurt J. Lesker QF40-150-SB: BLANK, KF40, STAINLESS.
+"""Kurt J. Lesker QF40-150-SB: KF40 blank, 304 stainless, 0.200 in. thick.
 
-Reconstruction from Lesker's public part page (spec table); every dimension's source and
-confidence is in part.yaml. Lesker's own STEP is behind a login, so it is not used here: a person can save
-it in cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and
-sha256), and build() will return it instead.
-Frame: mm; see DATUMS (origin, outward normal, xref) for the mating faces.
+Reconstruction 12 (KF and ISO hardware). Measured on Lesker's own CAD (the product page's 3D viewer model, decoded and measured in /tmp; never committed or
+rendered) and checked against Lesker's spec table and Lesker's KF note Figure 6C (blank groove ID 1.38 in.).
+Every dimension's source, uncertainty and the measured-versus-rule split are in part.yaml and
+../kf_recon/measured.yaml; ../RECONSTRUCTION-KF-ISO.md has the method and the fit to Lesker's own models.
+Frame: axis z, sealing face at z = 0, body toward -z.
 """
+from __future__ import annotations
+
+import importlib.util
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
-import vacuum_flanges as V  # noqa: E402
+_s = importlib.util.spec_from_file_location("lesker_kf", Path(__file__).resolve().parent.parent / "_kf.py")
+kf = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(kf)
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import libcad  # noqa: E402
 
 VENDOR, PN = "kurt-j-lesker", "QF40-150-SB"
 
-# KF40 blank: OD and rim from Lesker's KF technical note Figure 6C (0.20 in. at the center); confidence medium.
-DATUMS = dict(face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40 face"))
+SIZE = "KF40"
+T = kf.PLATE_T          # 5.080 (0.200 in.)
 
 
 def reconstruction() -> cq.Workplane:
-    import math
-    k = V.KF["KF40"]
-    R = k["od"] / 2
-    zt = 0.20 * 25.4
-    prof = cq.Workplane("XZ").polyline([(0, 0), (R, 0), (R, -k["rim_t"]), (R - (zt - k["rim_t"]) / math.tan(math.radians(15)), -zt),
-                                        (0, -zt)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
-    return prof.cut(cq.Workplane("XY").workplane(offset=-V.KF_CB_DEPTH).circle(k["cb"] / 2).extrude(V.KF_CB_DEPTH + 0.01))
+    return kf.blank_plate(SIZE)
+
+
+own = reconstruction
+DATUMS = dict(face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40 face"),
+              back=dict(origin=[0, 0, -T], normal=[0, 0, -1], xref=[1, 0, 0], note="back face"))
+
+def vendor():
+    return None
 
 
 def build(source: str = "auto", **kw):
-    """(Workplane, source used). Lesker's STEP from cad/vendor-cache/ when part.yaml lists it and the hash
-    matches, otherwise the reconstruction from Lesker's drawing. Options (kw) always use the reconstruction."""
+    """(workplane, source used), the cad/library/libcad.py convention: Lesker's STEP from cad/vendor-cache/ when
+    part.yaml lists it and the hash matches, otherwise the reconstruction ("drawing"). Options (kw) always use the
+    reconstruction."""
     if kw:
         return reconstruction(**kw), "drawing"
     return libcad.choose(Path(__file__).parent, reconstruction, source)
 
 
 if __name__ == "__main__":
-    print(PN, round(build()[0].val().Volume() / 1000, 2), "cm3")
+    print(PN, round(sum(s.Volume() for s in build()[0].solids().vals()) / 1000, 3), "cm3")

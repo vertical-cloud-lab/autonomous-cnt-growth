@@ -1,38 +1,60 @@
-"""Kurt J. Lesker GA-0275: GASKET, COPPER, DN35CF-DN40CF (2.75" OD) FLANGE, 1.895" OD, 1.450" ID, (10) PER PACKAGE.
+"""Kurt J. Lesker GA-0275: OFE copper gasket for 2-3/4" (DN40CF) CF flanges.
 
-Reconstruction from Lesker's public part page (spec table and dimensional drawing GA-0275.svg); every dimension's source and
-confidence is in part.yaml. Lesker's own STEP is behind a login, so it is not used here: a person can save
-it in cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and
-sha256), and build() will return it instead.
-Frame: mm; see DATUMS (origin, outward normal, xref) for the mating faces.
+Reconstruction 11 (2026-12-10): 1.8951 x 1.4501 x 0.080 in. (48.136 x 36.833 x 2.032 mm) as measured on Lesker's own model (Lesker's drawing and page say 1.895 x 1.450 x 0.08 in.); the installed shape is
+pressed by the knife edges of ../_cf.py. Frame: mm, axis z, origin on the gasket's mid-plane. As sold
+(installed=False) it is the flat ring, z from -t/2 to t/2. Installed, it is centered on the joint plane of a
+made-up joint (faces meet, Lesker's CF technical note): each knife sinks 0.36 mm into the copper, the
+displaced copper fills the clearance to the recess wall and the rest shrinks the bore, so the volume is the
+free gasket's. crush() gives the numbers for any pair of flange kinds.
 """
+from __future__ import annotations
+
+import importlib.util
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
-import vacuum_flanges as V  # noqa: E402
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 
+_s = importlib.util.spec_from_file_location("lesker_cf", HERE.parent / "_cf.py")
+CF = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(CF)
+
 VENDOR, PN = "kurt-j-lesker", "GA-0275"
-
+SIZE = "DN40CF"
+OD, ID, T = CF.SIZES[SIZE]["gasket"]
 DATUMS = dict(mid_plane=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
-                             note="installed: the joint's flange faces meet here"))
+                             note="installed: the joint plane, where the flange faces meet"))
 
 
-def reconstruction(installed: bool = False) -> cq.Workplane:
-    return V.cf_gasket("DN40CF") if installed else V.cf_gasket_free("DN40CF")
+def knives(kinds=("fixed", "fixed")):
+    return tuple(CF.knife(SIZE, k) for k in kinds)
+
+
+def reconstruction(installed: bool = False, kinds=("fixed", "fixed"), gap: float = CF.MADE_UP_GAP) -> cq.Workplane:
+    """kinds: the flange above and below the joint plane ('fixed' or 'rotatable')."""
+    if not installed:
+        return CF.gasket(OD, ID, T)
+    ka, kb = knives(kinds)
+    return CF.gasket(OD, ID, T, installed=True, knives=(ka, kb), gap=gap,
+                     recess_d=min(ka["recess_d"], kb["recess_d"]))
+
+
+def crush(kinds=("fixed", "fixed"), gap: float = CF.MADE_UP_GAP) -> dict:
+    """Knife penetration, copper left between the tips and radial clearance for this gasket in a joint."""
+    return CF.joint(SIZE, *kinds, gap=gap, gasket_t=T, gasket_od=OD, gasket_id=ID)
 
 
 def build(source: str = "auto", **kw):
     """(Workplane, source used). Lesker's STEP from cad/vendor-cache/ when part.yaml lists it and the hash
-    matches, otherwise the reconstruction from Lesker's drawing. Options (kw) always use the reconstruction."""
+    matches, otherwise the reconstruction. Options (kw) always use the reconstruction."""
     if kw:
         return reconstruction(**kw), "drawing"
-    return libcad.choose(Path(__file__).parent, reconstruction, source)
+    return libcad.choose(HERE, reconstruction, source)
 
 
 if __name__ == "__main__":
-    print(PN, round(build()[0].val().Volume() / 1000, 2), "cm3")
+    print(PN, round(sum(s.Volume() for s in build()[0].solids().vals()) / 1000, 2), "cm3")

@@ -1,0 +1,146 @@
+{
+ "source": {
+  "id": "V2",
+  "what": "S1 p.9 render, image xref 105, 755 x 535 px",
+  "camera": "fit_result.json V2"
+ },
+ "controller": {
+  "what": "H2Secure Box: black controller with a touch screen (HYD 005)",
+  "x0": {
+   "value": -692.0,
+   "sd": 2.9
+  },
+  "y0": {
+   "value": 111.6,
+   "sd": 21.5
+  },
+  "yaw_deg": {
+   "value": 2.0,
+   "sd": 0.4
+  },
+  "W": {
+   "value": 269.2,
+   "sd": 1.9
+  },
+  "D": {
+   "value": 296.1,
+   "sd": 10.6
+  },
+  "H_housing": {
+   "value": 209.4,
+   "sd": 1.6
+  },
+  "feet": {
+   "value": 12.0,
+   "sd": 4.0
+  },
+  "top_z": {
+   "value": 221.4,
+   "sd": 4.2
+  },
+  "rms_px": 0.74,
+  "n_obs": 24
+ },
+ "sensor": {
+  "what": "ZIROX H2/O2 sensor box on the controller; tube to the TMA's left-side port",
+  "x0": {
+   "value": -655.7,
+   "sd": 3.3
+  },
+  "y0": {
+   "value": 163.4,
+   "sd": 22.8
+  },
+  "yaw_deg": {
+   "value": -0.1,
+   "sd": 0.6
+  },
+  "W": {
+   "value": 158.3,
+   "sd": 1.8
+  },
+  "D": {
+   "value": 276.0,
+   "sd": 17.7
+  },
+  "H": {
+   "value": 121.0,
+   "sd": 1.6
+  },
+  "top_z": {
+   "value": 342.4,
+   "sd": 4.5
+  },
+  "rms_px": 0.3,
+  "n_obs": 16
+ },
+ "per_feet_height": {
+  "8.0": {
+   "controller": [
+    -689.3,
+    132.57,
+    0.03,
+    270.41,
+    297.48,
+    210.36
+   ],
+   "sensor": [
+    -652.79,
+    184.68,
+    -0.0,
+    159.01,
+    277.27,
+    121.52
+   ]
+  },
+  "12.0": {
+   "controller": [
+    -692.01,
+    111.57,
+    0.03,
+    269.17,
+    296.11,
+    209.4
+   ],
+   "sensor": [
+    -655.67,
+    163.44,
+    -0.0,
+    158.28,
+    276.0,
+    120.97
+   ]
+  },
+  "16.0": {
+   "controller": [
+    -694.73,
+    90.57,
+    0.03,
+    267.94,
+    294.75,
+    208.44
+   ],
+   "sensor": [
+    -658.55,
+    142.2,
+    -0.0,
+    157.55,
+    274.73,
+    120.41
+   ]
+  }
+ },
+ "note": "x0, y0: front-left-bottom corner in the instrument frame as placed in the render (an illustration, not a site plan); the sizes are what the integration needs",
+ "silhouette": {
+  "iou": 0.89,
+  "model_px": 23620,
+  "ref_px": 25741,
+  "reference_sha256": "16357de35a97721a02b3dbde3f77ac0f07825bf1e0ac82dbaada8acaf697b69d",
+  "roi_uv": [
+   70,
+   237,
+   240,
+   446
+  ]
+ }
+}

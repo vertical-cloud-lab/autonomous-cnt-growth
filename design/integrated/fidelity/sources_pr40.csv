@@ -1,0 +1,217 @@
+subsystem,part,class,basis,fit_uncertainty_pct,uncertainty_source
+Growth,kurt-j-lesker/C6-0450,C,"pr40-r11 Lesker drawing and spec table, ISO/TS 3669-2; checked against Lesker's 3D view (IoU 0.993)",0.013,"part.yaml: +- of fitted dimensions (n=9+0, max 0.43)"
+Growth,kurt-j-lesker/F0450XQF40,C,pr40-r11 Lesker spec table and ISO/TS 3669-2; checked against Lesker's 3D view,0.013,"part.yaml: +- of fitted dimensions (n=7+0, max 0.43)"
+Growth,kurt-j-lesker/F0450XQF63,C,pr40-r11 Lesker spec table and ISO/TS 3669-2; checked against Lesker's 3D view,0.0125,"part.yaml: +- of fitted dimensions (n=6+0, max 0.43)"
+Growth,kurt-j-lesker/AGV0250PVIF,C,"pr40-r13 drawing and manual, measured on and checked against Lesker's 3D view",0.128,"part.yaml: +- of fitted dimensions and fidelity rows (n=10+5, max 6.00)"
+Growth,kurt-j-lesker/QF63-SAVR,C,pr40-r12 Lesker spec table and ISO note; measured on and checked against Lesker's 3D view,0.015,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 0.58)"
+Growth,kurt-j-lesker/QF-SSC-ALM,C,pr40-r12 KF/ISO standard and Lesker spec page; checked against Lesker's 3D view,0.905,"part.yaml: fidelity rows (n=0+2, max 1.60)"
+Growth,kurt-j-lesker/VPZL-450,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0136,"part.yaml: +- of fitted dimensions (n=6+0, max 0.21)"
+Growth,kurt-j-lesker/RF450X275,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0223,"part.yaml: +- of fitted dimensions (n=10+0, max 0.43)"
+Growth,kurt-j-lesker/FN-0275,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.023,"part.yaml: +- of fitted dimensions (n=10+0, max 0.43)"
+Growth,kurt-j-lesker/F0275X000N,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0239,"part.yaml: +- of fitted dimensions (n=5+0, max 0.43)"
+Growth,kurt-j-lesker/GA-0450,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0157,"part.yaml: +- of fitted dimensions (n=3+0, max 0.25)"
+Growth,kurt-j-lesker/GA-0275,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0271,"part.yaml: +- of fitted dimensions (n=3+0, max 0.25)"
+Growth,kurt-j-lesker/HBS31224200,C,pr40-r11 ASME B18.2 and Lesker page; checked against Lesker's 3D view,0.07,"part.yaml: +- of fitted dimensions (n=3+0, max 0.09)"
+Growth,kurt-j-lesker/HSS25028125P-7,S,pr40-r11 ASME B18.3 set screw at the catalog length; nut and washer from HBS25028138 (no 3D view),0,"part.yaml: +- of fitted dimensions (n=1+0, max 0.00)"
+Growth,kurt-j-lesker/QF40XVC100,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.249,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+2, max 1.05)"
+Growth,kurt-j-lesker/QF40-150-6X,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.00769,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+1, max 0.02)"
+Growth,kurt-j-lesker/QF40-150-SB,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.108,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+2, max 0.23)"
+Growth,kurt-j-lesker/QF40XQF25,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.0232,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+1, max 0.04)"
+Growth,kurt-j-lesker/QF25XQF16,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.0232,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+1, max 0.06)"
+Growth,kurt-j-lesker/QF25-100-SRV,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.125,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
+Growth,kurt-j-lesker/QF25-100-C,C,pr40-r12 Lesker's 3D view and turntable video; lip bounded +-0.5 by the photo test,1.17,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 5.45)"
+Growth,kurt-j-lesker/QF16-075-SRV,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.11,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
+Growth,kurt-j-lesker/QF16-075-C,C,pr40-r12 Lesker's 3D view and turntable video,0.0926,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 5.78)"
+Growth,kurt-j-lesker/C41411000,C,"pr40-r13 Edwards manual Table 2, the rest measured on Lesker's 3D view",0,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+7, max 0.26)"
+Growth,kurt-j-lesker/SE024D3XX,C,"pr40-r13 drawing, checked against Lesker's 3D view",0.02,"part.yaml: fidelity rows (n=0+20, max 2.72)"
+Growth,kurt-j-lesker/ASVQF25-24DC,D,pr40-r13 drawing and MKS's rebuild video,0,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+8, max 0.20)"
+Growth,kurt-j-lesker/CV0150SVQF,C,"pr40-r13 drawing, ports measured on and checked against Lesker's 3D view",0.13,"part.yaml: fidelity rows (n=0+4, max 0.50)"
+Growth,kurt-j-lesker/KJL275808,D,pr40-r13 manual and calibrated photos,0.748,"part.yaml: +- of fitted dimensions and fidelity rows (n=11+5, max 50.00)"
+Growth,kurt-j-lesker/MH-QF-B24,C,pr40-r12 Lesker spec page and bend rule; checked against Lesker's 3D view,0.00082,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+3, max 0.10)"
+Growth,agilent/IDP3B01,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); drawing S5215 vector paths, Figure 17 renders, COLMAP (pr40-r17)",0.0276,"part.yaml: +- of fitted dimensions and fidelity rows (n=11+8, max 3.94)"
+Growth,vaisala/225220SP,D,r1 Vaisala guide figure,0.125,"part.yaml: fidelity rows (n=0+4, max 0.49)"
+Growth,vaisala/DMT153A2AA1A1A0A0N,C,r1 checked against Vaisala STEP,0,"part.yaml: fidelity rows (n=0+5, max 0.00)"
+Growth,mks-instruments/AA01A13TGAS3B00000,D,pr40-r13 drawing and fitted images (option),0.005,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+9, max 5.83)"
+Growth,mks-instruments/0248D-10000SV,D,pr40-r13 manual figure and fitted photos (option),0,"part.yaml: +- of fitted dimensions and fidelity rows (n=8+12, max 10.00)"
+Growth,kurt-j-lesker/QF40-150-C,C,pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view,0.183,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 2.71)"
+Growth,kurt-j-lesker/QF40-150-SRV,C,pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view,0.0261,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
+Growth,kurt-j-lesker/HBS25028138,C,pr40-r11 shared: ASME B18.2 and Lesker page; checked against Lesker's 3D view,0.0787,"part.yaml: +- of fitted dimensions (n=3+0, max 0.21)"
+Growth,swagelok/SS-400-3,D,pr40-r14 Swagelok catalog drawing MS-01-140; cutaways and photos,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Growth,swagelok/SS-400-4,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Growth,swagelok/SS-400-61,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Growth,swagelok/SS-400-1-2,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0.02,"part.yaml: fidelity rows (n=0+2, max 0.04)"
+Growth,swagelok/SS-4C-1_3,D,pr40-r14 Swagelok catalog MS-01-176; photos,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Growth,swagelok/SS-4FW-7,D,pr40-r14 Swagelok catalog MS-01-92; photos,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Growth,swagelok/SS-SS4,D,pr40-r14 Swagelok catalog MS-01-142; photos,0,"part.yaml: fidelity rows (n=0+3, max 0.25)"
+Growth,swagelok/6LVV-DPS4-C,D,pr40-r14 Swagelok catalog MS-01-165; photos,0,"part.yaml: fidelity rows (n=0+5, max 0.00)"
+Growth,swagelok/6LVV-DPS4-O,D,pr40-r14 Swagelok catalog MS-01-165; photos,0,"part.yaml: fidelity rows (n=0+5, max 0.00)"
+Growth,swagelok/6LVV-DPS4-CM-2,D,pr40-r14 Swagelok catalog MS-01-165 with its switch; photos,0,"part.yaml: fidelity rows (n=0+5, max 0.00)"
+Growth,swagelok/6LVV-DPLS4,D,pr40-r14 Swagelok catalog MS-01-165; photos,0,"part.yaml: fidelity rows (n=0+5, max 0.12)"
+Growth,alicat/MC-1SLPM-D-DB9M,D,"pr40-r18 vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996)",0.06,"part.yaml: +- of fitted dimensions and fidelity rows (n=14+9, max 6.52)"
+Growth,alicat/MC-2SLPM-D-DB9M,D,"pr40-r18 vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996)",0.06,"part.yaml: +- of fitted dimensions and fidelity rows (n=14+9, max 6.52)"
+Growth,alicat/MC-100SCCM-D-DB9M,D,"pr40-r18 vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996)",0.06,"part.yaml: +- of fitted dimensions and fidelity rows (n=14+9, max 6.52)"
+Growth,agilent/KASW025025,S,pr40-r17 KF25 and Swagelok standard profiles at Agilent's listed 1.47 in. length; neck and hex estimated,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Growth,mcmaster-carr/5537T902,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); drawing and viewer mesh (r3),0.04,"part.yaml: fidelity rows (n=0+1, max 0.04)"
+Growth,mcmaster-carr/5537T536,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); viewer mesh (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/5537T67,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); viewer mesh (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/5537T983,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); viewer mesh (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/92095A226,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/92095A240,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/92095A242,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/92095A286,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/92095A290,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r3),,nothing stated in part.yaml
+Growth,mcmaster-carr/91292A125,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4762 M5 x 12, drawn in groups/gas.py (BOM G99)",,nothing stated in part.yaml
+Growth,mcmaster-carr/91292A126,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4762 M5 x 16, drawn in groups/gas.py (BOM G58)",,nothing stated in part.yaml
+Growth,mcmaster-carr/91292A127,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4762 M5 x 18, drawn in groups/gas.py (BOM G97)",,nothing stated in part.yaml
+Growth,mcmaster-carr/91292A128,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4762 M5 x 20, drawn in groups/gas.py (BOM G96)",,nothing stated in part.yaml
+Growth,mcmaster-carr/92196A198,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ASME B18.3 8-32 x 7/8, drawn in groups/gas.py (BOM G98)",,nothing stated in part.yaml
+Growth,mcmaster-carr/93625A200,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 10511 M5 locknut, drawn in groups/gas.py (BOM G79)",,nothing stated in part.yaml
+Growth,automationdirect/SCE-16H1208LP,C,r3 Saginaw STEP,,nothing stated in part.yaml
+Growth,automationdirect/SCE-16P12,C,r3 STEP,,nothing stated in part.yaml
+Growth,automationdirect/DN-R35S1-2,S,r3 EN 60715 profile,,nothing stated in part.yaml
+Growth,automationdirect/CWBS12-33-30C03,C,r3 WEG STEP outline,,nothing stated in part.yaml
+Growth,automationdirect/FAZ-C20-2-NA-L,C,r3 Eaton STEP outline,,nothing stated in part.yaml
+Growth,automationdirect/FAZ-C6-2-NA-L,C,r3,,nothing stated in part.yaml
+Growth,automationdirect/DN-T12-A,C,r3 STEP outline,,nothing stated in part.yaml
+Growth,automationdirect/DN-EC1210MN,C,r3,,nothing stated in part.yaml
+Growth,automationdirect/DN-G10-10,C,r3,,nothing stated in part.yaml
+Growth,automationdirect/DN-EB35MN,C,r3,,nothing stated in part.yaml
+Growth,nofolder:91116A150,D,r3 page dimensions,,no part.yaml; nothing stated
+Growth,mean-well/HDR-150-24,C,r3 Mean Well STEP outline,,nothing stated in part.yaml
+Growth,omron/E5CC-QX2ASM-800,C,pr40-int checked against the maker's IGES (cached privately; fidelity table PR 40); Omron vector drawing and video frames (pr40-r15),0,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+8, max 9.38)"
+Growth,tdk-lambda/Z20-10-U,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); TDK-Lambda vector drawing and video frames (pr40-r15),0,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+6, max 2.33)"
+Growth,labjack/T7,C,r3 LabJack STEP,,nothing stated in part.yaml
+Growth,nofolder:92095A190,D,r3 McMaster page,,no part.yaml; nothing stated
+Growth,mti/OTF-1200X-S,D,"pr40-r1 MTI module drawings, photos and a walk-around video (IoU 0.922 to 0.972)",1.9,"part.yaml: +- of fitted dimensions (n=23+0, max 26.85)"
+Growth,mti/TQ25D1000,D,pr40-r1 MTI dimensioned page,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Growth,mti/FL25,D,pr40-r1 MTI's two FL25 drawings,0,"pr40-r1 report fit table: every FL25 size read off MTI's two drawings (+- column 'drawing') (n=1, max 0.00)"
+Growth,heatwave-labs/102746,D,"pr40-r2 HeatWave dimensioned drawing; photo and video fits, scored per view",0.45,"part.yaml: fidelity rows (n=0+12, max 5.30)"
+Growth,nofolder:HeatWave-101689-01,D,r9 drawing,,no part.yaml; nothing stated
+Growth,nofolder:HeatWave-101470-03,D,r9 catalog table,,no part.yaml; nothing stated
+Growth,nofolder:HeatWave-101471-01,D,r9 catalog table,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-100800,C,r9 vendor STEP,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-100970,C,r9 vendor STEP,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-100980,C,r9 vendor STEP,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-100990,C,r9 vendor STEP,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-101000,C,r9 vendor STEP,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-210003,S,r9 ASME B18.3,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-210005,S,r9 ASME B18.3,,no part.yaml; nothing stated
+Growth,nofolder:AccuGlass-210426,D,r9 catalog dimensions,,no part.yaml; nothing stated
+In-situ characterization,edmund-optics/62-932,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/14-871,C,r4 Allied Vision STEPs,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/73-830,D,r4 Edmund drawing,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/66-855,S,r4 envelope,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/19-346,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/65-205,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,thorlabs/TR6,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,edmund-optics/63-442,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,kurt-j-lesker/VPZL-275Q,C,pr40-r11 Lesker drawing; checked against Lesker's 3D view,0.0277,"part.yaml: +- of fitted dimensions (n=5+0, max 0.39)"
+In-situ characterization,kurt-j-lesker/VZCUA38,D,pr40-r11 Lesker page and drawing (annealed ID 39.19); Lesker's 3D view shows a generic gasket,,nothing stated in part.yaml
+In-situ characterization,thorlabs/SM2RR,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,thorlabs/PH6,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,thorlabs/BA2,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,thorlabs/SS25S050,C,r4 STEP,,nothing stated in part.yaml
+In-situ characterization,thorlabs/SH25S050,S,r4 ASME B18.3,,nothing stated in part.yaml
+In-situ characterization,thorlabs/SH25S075,S,r4 ASME B18.3,,nothing stated in part.yaml
+In-situ characterization,thorlabs/SH6MS10,S,r4 ISO 4762,,nothing stated in part.yaml
+In-situ characterization,mcmaster-carr/91828A251,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4032 (r4),,nothing stated in part.yaml
+In-situ characterization,kurt-j-lesker/HBS25028138,C,pr40-r11 ASME B18.2 and Lesker page; checked against Lesker's 3D view,0.0787,"part.yaml: +- of fitted dimensions (n=3+0, max 0.21)"
+In-situ characterization,kurt-j-lesker/HCUU2528-175S4,S,pr40-r11 ASME B18.3 set screw at the catalog length; nut and washer from HBS25028138,0,"part.yaml: +- of fitted dimensions (n=1+0, max 0.00)"
+In-situ characterization,ci-precision/MK2-M5,P,"pr40-r10 photo-fitted reconstruction (two maker's photos; published 80 mm spacing, NW10 and S35 sizes) (option)",2.28,"part.yaml: +- of fitted dimensions (n=52+0, max 37.50)"
+In-situ characterization,thorlabs/CPS635R,D,r4 drawing (option),,nothing stated in part.yaml
+In-situ characterization,thorlabs/KAD11F,C,r4 STEP (option),,nothing stated in part.yaml
+In-situ characterization,thorlabs/PDA100A2,C,r4 STEP (option),,nothing stated in part.yaml
+In-situ characterization,wasatch-photonics/WP-532X-F13-C-IC,C,r4 STEP (option),,nothing stated in part.yaml
+In-situ characterization,ocean-optics/ORP-532-B,D,"pr40-r9 Ocean drawings CD_ORP-XXX and CD_ORP-LWD-47, plus calibrated photo fits (option)",2.44,"part.yaml: +- of fitted dimensions (n=14+0, max 29.41)"
+Mechanical testing,transducer-techniques/GSO-100,D,pr40-r7 maker's drawing; twelve photos of six units calibrated against it,0.92,"part.yaml: +- of fitted dimensions and fidelity rows (n=17+4, max 5.34)"
+Mechanical testing,transducer-techniques/GSO-1K,D,pr40-r7 maker's drawing; twelve photos of six units calibrated against it,0.92,"part.yaml of transducer-techniques/GSO-100 (same geometry): +- of fitted dimensions and fidelity rows (n=17+4, max 5.34)"
+Mechanical testing,accu-glass/112056,C,r5 drawing; STEP check 0.08 %,0,"part.yaml: fidelity rows (n=0+3, max 0.08)"
+Mechanical testing,accu-glass/100201,C,r5 STEP check 1.9 %,0,"part.yaml: fidelity rows (n=0+3, max 1.90)"
+Mechanical testing,accu-glass/100791,C,r5 STEP check (option),0,"part.yaml: fidelity rows (n=0+3, max 1.90)"
+Mechanical testing,accu-glass/100330,D,r5 maker's drawing,,nothing stated in part.yaml
+Mechanical testing,accu-glass/101040,S,r5 envelope,,nothing stated in part.yaml
+Mechanical testing,kurt-j-lesker/QF50-200-T,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.00713,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+1, max 0.01)"
+Mechanical testing,kurt-j-lesker/QF50XQF40,C,"pr40-r12 Lesker drawing (43.18 long; Lesker's CAD has 39.878, selectable in build.py); checked against Lesker's 3D view",0.0263,"part.yaml: +- of fitted dimensions and fidelity rows (n=2+2, max 8.28)"
+Mechanical testing,kurt-j-lesker/QF40-150-C,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.183,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 2.71)"
+Mechanical testing,kurt-j-lesker/QF40-150-SRV,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.0261,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
+Mechanical testing,kurt-j-lesker/QF50-200-C,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.0326,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 0.15)"
+Mechanical testing,kurt-j-lesker/QF50-200-SRV,C,pr40-r12 KF standard and Lesker spec page; checked against Lesker's 3D view,0.0202,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
+Mechanical testing,omega/KMQIN-062U-24,D,pr40-r8 Omega SMPW and HGJMQIN connector drawings; photo silhouette fits for the molded plug,0,"part.yaml: +- of fitted dimensions (n=14+0, max 3.77)"
+Mechanical testing,thorlabs/DRV225,C,r5 STEP check,0,"part.yaml: fidelity rows (n=0+3, max 0.12)"
+Mechanical testing,thorlabs/MTS25_M-Z8,C,r5,0,"part.yaml: fidelity rows (n=0+3, max 0.02)"
+Mechanical testing,thorlabs/PAS005,C,r5,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Mechanical testing,thorlabs/KB25_M,C,r5,0.03,"part.yaml: fidelity rows (n=0+3, max 0.03)"
+Mechanical testing,thorlabs/MB3060_M,C,r5,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Mechanical testing,thorlabs/AV4_M,C,r5,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Mechanical testing,thorlabs/CS165MU_M,C,r5,,nothing stated in part.yaml
+Mechanical testing,nofolder:SM1A10Z,D,r5 lumped with CS165MU/M; part.yaml: SM1A10Z drawing,,no part.yaml; nothing stated
+Mechanical testing,thorlabs/M530L4,C,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SM2F32-A,C,r5,,nothing stated in part.yaml
+Mechanical testing,edmund-optics/63-729,C,r5,,nothing stated in part.yaml
+Mechanical testing,panasonic/HL-G103-S-J,C,r5,,nothing stated in part.yaml
+Mechanical testing,nofolder:1986K22,S,r5 envelope from a search listing,,no part.yaml; nothing stated
+Mechanical testing,mcmaster-carr/92196A146,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO/ASME screw (r5),,nothing stated in part.yaml
+Mechanical testing,mcmaster-carr/92196A148,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO/ASME screw (r5),,nothing stated in part.yaml
+Mechanical testing,mcmaster-carr/92196A151,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO/ASME screw (r5),,nothing stated in part.yaml
+Mechanical testing,mcmaster-carr/91292A113,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 4762 (r5),,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH4MS06,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH4MS10,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH4MS16,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH4MS30,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH4MS40,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH6MS10,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH6MS16,S,r5,,nothing stated in part.yaml
+Mechanical testing,thorlabs/SH6MS20,S,r5,,nothing stated in part.yaml
+Mechanical testing,kla/G200X,P,"pr40-r3 joint bundle adjustment over KLA's renders, video (SfM) and NSYSU's photo, silhouette IoU 0.92 to 0.98; width from the site guide (option)",1.09,"part.yaml: +- of fitted dimensions (n=36+0, max 13.25)"
+Mechanical testing,ta-instruments/DMA850,P,"pr40-r4 rev B: brochure images, videos and TA CAD images; site-guide envelope; validation IoU 0.945 / 0.959 (option)",7.69,"part.yaml: +- of fitted dimensions (n=9+0, max 30.77)"
+Mechanical testing,netzsch/TMA512-Hyperion-Supreme,P,"pr40-r5 NETZSCH renders and videos (camera and silhouette fits), IoU 0.92 to 0.97 closed; site-preparation sheet still wanted (option)",2.19,"part.yaml: +- of fitted dimensions (n=72+0, max 36.53)"
+Robotics,universal-robots/ur12e-1300,C,r6 UR's own ROS 2 meshes,,nothing stated in part.yaml
+Robotics,mobile-industrial-robots/mir250,D,pr40-r16 MiR user guide figures and spec; DFKI (third-party) mesh and video as checks,0.525,"part.yaml: fidelity rows (n=0+2, max 1.00)"
+Robotics,enabled-robotics/102450,D,pr40-r16 ER-FLEX spec-sheet drawing; joint fit to brochure renders and unboxing video (tower at the rear),0.984,"part.yaml: +- of fitted dimensions and fidelity rows (n=8+6, max 33.56)"
+Robotics,robotiq/hnd-grp,C,r6 Robotiq STEP check,,nothing stated in part.yaml
+Robotics,robotiq/grp-es-cpl-077,C,r6 Robotiq STEP check,,nothing stated in part.yaml
+Robotics,intel-realsense/82635dsd405,C,r6 Intel's own mesh,,nothing stated in part.yaml
+Robotics,mobile-industrial-robots/mir-charge-48v,D,pr40-r16 IDEC dimensioned image and operating-guide figure; MiR render calibrated by vanishing points,0.5,"part.yaml: +- of fitted dimensions and fidelity rows (n=1+7, max 20.00)"
+Control and safety,automationdirect/P1-540,C,r7 maker's STEP,,nothing stated in part.yaml
+Control and safety,automationdirect/P1-16ND3,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/P1-08TD2,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/P1-04THM,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/P1-08ADL-1,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/SE3-SW8U,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/CWBS9-33-30C03,C,r7,,nothing stated in part.yaml
+Control and safety,mean-well/SDR-240-24,C,r7,,nothing stated in part.yaml
+Control and safety,mean-well/SDR-120-24,C,r7,,nothing stated in part.yaml
+Control and safety,mean-well/DDR-30G-5,C,r7,,nothing stated in part.yaml
+Control and safety,mean-well/DRC-100B,C,r7,,nothing stated in part.yaml
+Control and safety,banner/XS26-2,C,r7,,nothing stated in part.yaml
+Control and safety,banner/XS16SI,C,r7,,nothing stated in part.yaml
+Control and safety,banner/XS2SO,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/PSD25-0P-0145H,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/DN-T12-A,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/DN-QG12,C,r7,,nothing stated in part.yaml
+Control and safety,automationdirect/DN-EB35,C,r7,,nothing stated in part.yaml
+Control and safety,banner/TL50GYRAQ,D,r7 datasheet drawing (STEP is a sibling),,nothing stated in part.yaml
+Control and safety,automationdirect/WMZS1C04,D,r7 drawing,,nothing stated in part.yaml
+Control and safety,automationdirect/WMZT2C10,D,r7 drawing,,nothing stated in part.yaml
+Control and safety,automationdirect/SCE-30P24,C,r7 STEP,,nothing stated in part.yaml
+Control and safety,automationdirect/SCE-30H2408LP,C,r7 STEP,,nothing stated in part.yaml
+Control and safety,automationdirect/DN-R35S1,D,r7 drawing,,nothing stated in part.yaml
+Control and safety,automationdirect/T1-1515W-1,C,r7 STEP channel; fingers from photos,,nothing stated in part.yaml
+Control and safety,waveshare/PI5-CASE-DIN-RAIL-B,D,r7 dimension image,,nothing stated in part.yaml
+Control and safety,idec/XW1E-BV402M-R,D,pr40-r15 IDEC vector drawing; video frames,0,"part.yaml: +- of fitted dimensions and fidelity rows (n=7+8, max 0.27)"
+Control and safety,idec/FB1W-111Y,D,pr40-r15 IDEC vector drawing; video frames,0.0329,"part.yaml: +- of fitted dimensions and fidelity rows (n=22+22, max 2.50)"
+Control and safety,idec/FB1W-111Z,D,pr40-r15 IDEC vector drawing; video frames,0.0329,"part.yaml: +- of fitted dimensions and fidelity rows (n=22+22, max 2.50)"
+Control and safety,idec/HW1B-M1F10-S,D,pr40-r15 IDEC catalog drawing; video frames,0.0506,"part.yaml: +- of fitted dimensions and fidelity rows (n=8+8, max 0.38)"
+Control and safety,macurco/GD-6,P,"pr40-r6 video SfM, keyboard-scaled, plus nine product photos with fitted cameras; validated per view (published height and depth)",0.577,"part.yaml: +- of fitted dimensions and fidelity rows (n=14+6, max 43.48)"
+Control and safety,macurco/OX-6,P,"pr40-r6 video SfM, keyboard-scaled, plus nine product photos with fitted cameras; validated per view (published height and depth)",0.577,"part.yaml of macurco/GD-6 (same geometry): +- of fitted dimensions and fidelity rows (n=14+6, max 43.48)"
+Control and safety,dwyer/ADPS-08-2-N,D,r7 Dwyer drawing,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Control and safety,matheson/1179F,C,r7 drawing and STEP,0,"part.yaml: fidelity rows (n=0+5, max 21.00)"
+Control and safety,sherwood/807435065,D,r7 drawing,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Control and safety,mcmaster-carr/2283T1,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r7),0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Control and safety,mcmaster-carr/14035T22,D,r7 McMaster table,0,"part.yaml: fidelity rows (n=0+1, max 0.00)"
+Control and safety,mcmaster-carr/7592T663,C,pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); McMaster table (r7),0,"part.yaml: fidelity rows (n=0+1, max 0.00)"
+Control and safety,accuform/MCHL273VA,D,r7 listing and family values,0,"part.yaml: fidelity rows (n=0+1, max 0.00)"
+Control and safety,labconco/3887320,D,r7 manual figures,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Control and safety,labconco/3924401,D,r7 manual figure,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
+Control and safety,power-sonic/PS-1270F2,D,r7 datasheet drawing,0,"part.yaml: fidelity rows (n=0+1, max 0.00)"
+Control and safety,thorlabs/SH6MS10,S,r7 ISO 4762,,nothing stated in part.yaml

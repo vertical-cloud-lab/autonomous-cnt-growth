@@ -1,0 +1,36 @@
+{
+ "ray_from": [
+  18.46,
+  0.92,
+  -47.73
+ ],
+ "ray_to": [
+  30.17,
+  28.59,
+  -62.07
+ ],
+ "unconstrained": {
+  "t": -0.28,
+  "iou": 0.9062,
+  "flange_top_center": [
+   15.18,
+   -6.83,
+   -43.71
+  ],
+  "note": "this position would put the flange inside the +X fitting's body"
+ },
+ "t_best": 0.28,
+ "r_tube": 6.66,
+ "rim": 2.5,
+ "iou": 0.895,
+ "flange_top_center": [
+  21.74,
+  8.67,
+  -51.75
+ ],
+ "t_range_within_0.01_iou": [
+  -0.56,
+  0.72
+ ],
+ "mm_per_t": 33.3
+}

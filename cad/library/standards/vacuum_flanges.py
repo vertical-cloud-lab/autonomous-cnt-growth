@@ -6,45 +6,59 @@ the part's body is behind it (z < 0), so the face's outward normal (toward the m
 Mating datums use the same convention (see each part's part.yaml).
 
 Where the numbers come from (each part's part.yaml repeats the ones it uses, with the page and date):
-- CF flange OD, thickness, bolt circle, hole size and count: Kurt J. Lesker part pages (spec tables),
-  read 2026-12-10, e.g. F0450X000N (4.5 in.), F0275X000N (2.75 in.).
-- CF gasket OD, ID and thickness: Lesker GA-0450 and GA-0275 pages, 2026-12-10.
-- CF knife edge and gasket recess: NOT on any Lesker drawing. Lesker's CF technical note says the knife
-  edge "is machined below the flange's flat surface" and bites "annular grooves on each side" of the
-  gasket. The recess diameter (gasket OD + 0.3 mm), recess depth (1.0 mm, half the 2.0 mm gasket, so the
-  faces meet when the joint is made up), knife-edge diameter (middle of the gasket land), height (0.5 mm)
-  and 90-degree included angle are agent-proposed, confidence low.
+- CF (ConFlat): everything comes from cad/library/kurt-j-lesker/_cf.py (reconstruction 11: Lesker's own models
+  measured, checked against ISO/TS 3669-2), so every caller shares one knife profile, gasket and hole pattern:
+  2.720 in. (DN40CF) and 4.470 in. (DN63CF) OD, 0.500 / 0.680 in. thick, #3 (5.367) and I (6.909) tap drills.
+  The CF dict below keeps its old keys for the callers; cf_flange(), cf_gasket() and rotatable_cf_flange() wrap
+  _cf.fixed(), _cf.gasket() and _cf.rotatable(). (Until the PR 40 integration pass this module drew its own
+  agent-proposed knife edge and the 2.75 / 4.50 in. catalog OD.)
 - KF flange OD, face counterbore, 0.12 in. rim and 15-degree back taper: Lesker KF technical note,
   Figure 6C (https://www.lesker.com/newweb/flanges/flanges_technicalnotes_kf_1.cfm), 2026-12-10.
-- KF centering-ring bore (Dim A) and lip OD (Dim B): Lesker QFxx-SRV pages. Ring web, O-ring cord and
-  the 4.0 mm clamped face gap: agent-proposed (ISO 2861 not consulted), confidence low.
+- KF centering-ring bore (Dim A) and lip OD (Dim B): Lesker QFxx-SRV pages. The clamped face gap (3.937 mm, the
+  rings' 0.155 in. web) and the 2.667 mm (0.105 in.) counterbore depth are the Lesker rings' and flanges' as
+  measured in reconstruction 12 (kurt-j-lesker/_kf.py GAP, CB_DEPTH; was 4.0 and 2.0, agent-proposed).
 - ISO63-K OD 95.00 mm and thickness 11.938 mm: Lesker QF63-BK page; ISO63-F OD 130.05 mm and M8 thread:
   Lesker AGV0250PVIF page; ISO63-F bolt circle 110 mm and 4 holes: ISO 1609 (from memory, not checked
-  against the standard), confidence medium.
+  against the standard), confidence medium. ISO63 face gap 3.914 mm: the QF63-SAVR ring's web (reconstruction
+  12; was 8.0, agent-proposed).
 """
 from __future__ import annotations
 
+import importlib.util
 import math
+from pathlib import Path
 
 import cadquery as cq
 
 IN = 25.4
+_LESKER = Path(__file__).resolve().parents[1] / "kurt-j-lesker"
+
+
+def _load(name: str, file: str):
+    spec = importlib.util.spec_from_file_location(name, _LESKER / file)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+_cf = _load("lesker_cf_std", "_cf.py")     # Lesker CF geometry (reconstruction 11)
+_kf = _load("lesker_kf_std", "_kf.py")     # Lesker KF geometry (reconstruction 12)
 
 # ------------------------------------------------------------------------------------------- CF (ConFlat)
-CF = {
-    # Lesker spec tables, 2026-12-10 (F0275X000N, GA-0275; F0450X000N, RF450X275, GA-0450)
-    "DN40CF": dict(od=69.85, t=12.700, bc=58.725, n=6, hole=6.731, thread="1/4-28", tap_drill=5.41,
-                   gasket_od=1.895 * IN, gasket_id=1.450 * IN, gasket_t=2.03, tube_od=38.1),
-    "DN63CF": dict(od=114.30, t=17.272, bc=92.151, n=8, hole=8.433, thread="5/16-24", tap_drill=6.91,
-                   gasket_od=3.241 * IN, gasket_id=2.506 * IN, gasket_t=2.03, tube_od=63.5),
-}
-KNIFE = dict(recess_extra_d=0.30, recess_depth=1.0, knife_h=0.5, land_frac=0.5)  # agent-proposed, low confidence
+def _cf_entry(size: str) -> dict:
+    c = _cf.SIZES[size]
+    god, gid, gt = c["gasket"]
+    return dict(od=c["od"], nominal_od=c["nominal_od"], t=c["t"], bc=c["bc"], n=c["n"], hole=c["hole"],
+                thread=c["thread"], tap_drill=c["tap_drill"], gasket_od=god, gasket_id=gid, gasket_t=gt,
+                tube_od=c["tube"][0])
+
+
+CF = {k: _cf_entry(k) for k in ("DN40CF", "DN63CF")}    # kurt-j-lesker/_cf.py SIZES, under this module's old keys
 
 
 def cf_hole_angles(size: str, clock_deg: float = 0.0) -> list[float]:
     """Bolt-hole angles (degrees from +x). CF holes straddle the centerlines (half a pitch off the axes)."""
-    n = CF[size]["n"]
-    return [clock_deg + (i + 0.5) * 360.0 / n for i in range(n)]
+    return [clock_deg + a for a in _cf.hole_angles(size)]
 
 
 def cf_hole_points(size: str, clock_deg: float = 0.0) -> list[tuple[float, float]]:
@@ -52,58 +66,36 @@ def cf_hole_points(size: str, clock_deg: float = 0.0) -> list[tuple[float, float
     return [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in cf_hole_angles(size, clock_deg)]
 
 
-def _knife_d(size: str) -> float:
-    f = CF[size]
-    return f["gasket_id"] + KNIFE["land_frac"] * (f["gasket_od"] - f["gasket_id"])
+def _clocked(wp: cq.Workplane, clock_deg: float) -> cq.Workplane:
+    return wp.rotate((0, 0, 0), (0, 0, 1), clock_deg) if clock_deg else wp
 
 
 def cf_flange(size: str, bore: float = 0.0, thickness: float | None = None, tapped: bool = False,
               blind_tap_depth: float | None = None, clock_deg: float = 0.0, od: float | None = None,
               knife: bool = True) -> cq.Workplane:
-    """One CF flange: face at z = 0, body from z = -t to 0. bore 0 = blank.
-    tapped: holes drawn at the tap-drill diameter (#3 for 1/4-28, I for 5/16-24; threads not modeled),
-    through, or blind from the face when blind_tap_depth is given."""
-    f = CF[size]
-    t = thickness or f["t"]
-    R = (od or f["od"]) / 2
-    body = cq.Workplane("XY").circle(R).extrude(-t)
-    rr = (f["gasket_od"] + KNIFE["recess_extra_d"]) / 2
-    body = body.cut(cq.Workplane("XY").workplane(offset=-KNIFE["recess_depth"]).circle(rr).extrude(KNIFE["recess_depth"] + 0.01))
-    if knife:
-        rk = _knife_d(size) / 2
-        h = KNIFE["knife_h"]
-        z0 = -KNIFE["recess_depth"]
-        # 90-degree ridge: base 2h wide on the recess floor, tip h above it (still below the face)
-        prof = (cq.Workplane("XZ").polyline([(rk - h, z0), (rk, z0 + h), (rk + h, z0)]).close()
-                .revolve(360, (0, 0, 0), (0, 1, 0)))
-        body = body.union(prof)
-    if bore > 0:
-        body = body.cut(cq.Workplane("XY").workplane(offset=-t - 1).circle(bore / 2).extrude(t + 2))
-    d = f["tap_drill"] if tapped else f["hole"]
-    depth = blind_tap_depth if (tapped and blind_tap_depth) else t + 2
-    pts = cf_hole_points(size, clock_deg)
-    holes = cq.Workplane("XY").workplane(offset=-depth if depth <= t else -t - 1).pushPoints(pts).circle(d / 2).extrude(depth + 1)
-    return body.cut(holes)
+    """One fixed CF flange (Lesker's, _cf.fixed()): face at z = 0, body from z = -t to 0. bore 0 = blank.
+    tapped: blind holes from the face at the tap drill to Lesker's drill depth (blind_tap_depth is ignored:
+    _cf.py sets the depth per size). knife=False draws the flat recess floor (_cf.fixed(simplified=True)), only
+    for comparisons."""
+    wp = _cf.fixed(size, bore=bore if bore > 0 else None, t=thickness, od=od, blank=bore <= 0,
+                   holes="tapped" if tapped else "clear", simplified=not knife)
+    return _clocked(wp, clock_deg)
 
 
-def cf_gasket(size: str, grooved: bool = True) -> cq.Workplane:
-    """Copper gasket as installed in a made-up joint whose faces meet at z = 0: occupies z = -t/2 .. t/2 with
-    the knife edges' grooves pressed into both sides (Lesker CF technical note)."""
+def cf_gasket(size: str, grooved: bool = True, kinds=("fixed", "fixed")) -> cq.Workplane:
+    """Copper gasket as installed in a made-up joint whose faces meet at z = 0 (_cf.gasket(installed=True)): the two
+    flanges' knife edges (kinds: the flange above and below, _cf.knife()) pressed in, the displaced copper out to the
+    recess wall. grooved=False: the flat gasket centered on the joint plane."""
     f = CF[size]
-    tt = 2 * KNIFE["recess_depth"]       # space between the two recess floors when the faces meet
-    g = cq.Workplane("XY").workplane(offset=-tt / 2).circle(f["gasket_od"] / 2).circle(f["gasket_id"] / 2).extrude(tt)
-    if grooved:
-        rk, h = _knife_d(size) / 2, KNIFE["knife_h"]
-        for sg in (1, -1):
-            z0 = sg * tt / 2
-            gr = (cq.Workplane("XZ").polyline([(rk - h, z0), (rk, z0 - sg * h), (rk + h, z0)]).close()
-                  .revolve(360, (0, 0, 0), (0, 1, 0)))
-            g = g.cut(gr)
-    return g
+    if not grooved:
+        return _cf.gasket(f["gasket_od"], f["gasket_id"], f["gasket_t"])
+    ka, kb = (_cf.knife(size, k) for k in kinds)
+    return _cf.gasket(f["gasket_od"], f["gasket_id"], f["gasket_t"], installed=True, knives=(ka, kb),
+                      recess_d=min(ka["recess_d"], kb["recess_d"]))
 
 
 def cf_gasket_free(size: str) -> cq.Workplane:
-    """Gasket as sold (flat ring), for the library render."""
+    """Gasket as sold (flat ring), z from 0 to t, for the library render."""
     f = CF[size]
     return cq.Workplane("XY").circle(f["gasket_od"] / 2).circle(f["gasket_id"] / 2).extrude(f["gasket_t"])
 
@@ -115,8 +107,8 @@ KF = {
     "KF25": dict(od=1.57 * IN, cb=1.04 * IN, ring_id=23.6, ring_lip=26.0, rim_t=0.12 * IN),
     "KF40": dict(od=2.16 * IN, cb=1.63 * IN, ring_id=38.4, ring_lip=40.9, rim_t=0.12 * IN),
 }
-KF_GAP = 4.0          # clamped face-to-face gap set by the centering ring (agent-proposed, low confidence)
-KF_CB_DEPTH = 2.0     # face counterbore depth that takes the ring's lip (agent-proposed; drawn on QF40XQF25)
+KF_GAP = _kf.JOINT_GAP      # 3.937: clamped face-to-face gap, the Lesker rings' 0.155 in. web (_kf.GAP; was 4.0)
+KF_CB_DEPTH = _kf.CB_DEPTH  # 2.667: face counterbore depth that takes the ring's lip (0.105 in., Lesker; was 2.0)
 KF_TAPER = 15.0       # degrees, back taper the clamp bears on (Lesker Figure 6C)
 
 
@@ -174,9 +166,11 @@ def kf_clamp(size: str) -> cq.Workplane:
 # ------------------------------------------------------------------------------------------- ISO-K / ISO-F
 ISO = {
     "ISO63": dict(k_od=95.00, k_t=11.938, f_od=130.05, f_bc=110.0, f_n=4, f_thread="M8", f_tap=6.8,
-                  ring_id=65.0, ring_lip=70.5, gap=8.0),
+                  ring_id=65.0, ring_lip=70.5, gap=3.914),
 }
-# ring_id, ring_lip, gap and the claw groove: agent-proposed (ISO 1609 not consulted), confidence low
+# gap: the QF63-SAVR's 3.914 web (kurt-j-lesker/QF63-SAVR WEB, reconstruction 12; was 8.0, which left each QF-SSC-ALM
+# claw's heel 4.64 mm off the valve face). ring_id, ring_lip and the claw groove: agent-proposed (ISO 1609 not
+# consulted), confidence low; the growth cell uses Lesker's QF63-SAVR and QF-SSC-ALM, not iso_centering_ring().
 
 
 def iso_k_flange(size: str, tube_od: float, bore: float) -> cq.Workplane:
@@ -231,11 +225,7 @@ def tube(od: float, idia: float, z0: float, z1: float) -> cq.Workplane:
 
 
 def rotatable_cf_flange(size: str, bore: float, clock_deg: float = 0.0) -> cq.Workplane:
-    """Rotatable CF flange (Lesker technical note Figure 3): an inner weld ring carrying the knife edge and a
-    separate outer bolt ring, drawn as two solids with a 0.2 mm radial gap. The split diameter is
-    agent-proposed (gasket recess + 6 mm), confidence low."""
-    f = CF[size]
-    full = cf_flange(size, bore=bore, clock_deg=clock_deg)
-    rs = (f["gasket_od"] + KNIFE["recess_extra_d"]) / 2 + 3.0
-    cutter = cq.Workplane("XY").workplane(offset=-f["t"] - 1).circle(rs + 0.2).circle(rs).extrude(f["t"] + 2)
-    return full.cut(cutter)
+    """Rotatable CF flange made up (Lesker's, _cf.rotatable()): the knife ring seated in the bolt ring, two solids."""
+    br, ring = _cf.rotatable(size, bore=bore)
+    wp = cq.Workplane("XY").newObject([cq.Compound.makeCompound(br.solids().vals() + ring.solids().vals())])
+    return _clocked(wp, clock_deg)

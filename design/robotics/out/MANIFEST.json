@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T04:09:37Z",
-  "git_commit": "44321723d31c498c89a32fef9c1c85d68771e375",
+  "generated_utc": "2026-12-11T03:15:44Z",
+  "git_commit": "b1c7731bee6d7bd0992bbd447ad0bc7f8ce06a50",
   "git_dirty": false,
   "sources": [
     "design/robotics/cad",
@@ -10,14 +10,14 @@
     "cad/library/enabled-robotics",
     "cad/library/intel-realsense"
   ],
-  "command": "/tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/rob-out3 at ccbbc0d (checks.md, ik.json, parts.txt); render() and export_parts() of the same model at c2a68bb under xvfb-run (stills, sample_path.mp4/gif, parts/; the GIF then optimized with gifsicle -O3 --lossy=80 --colors 128); /tmp/cadvenv/bin/python design/robotics/cad/fidelity.py at 6efb383 (fidelity.md); ur7e-reach.md is rev A; README.md written by hand",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/robo_out --render --animate at 1c3a152, then checks.md, ik.json, parts.txt, parts/*.step, the four stills and sample_path.mp4/gif copied here (parts/camera_bracket_revB.stl identical, kept); fidelity.md (design/robotics/cad/fidelity.py at 6efb383) and ur7e-reach.md (rev A) not re-run; README.md written by hand",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
     "pyvista": "0.49.3",
-    "trimesh": "5.2.3",
+    "trimesh": "5.2.4",
     "python-fcl": "0.7.0.11",
     "scipy": "1.18.1",
     "numpy": "2.5.5"
@@ -25,23 +25,23 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 4016,
-      "sha256": "2061dda9b553b06cc03d5ed8dba62e007ab339b04cabedbfe993adb39f15f401"
+      "bytes": 4921,
+      "sha256": "6e047326e57d0d9a675f85a8c61ff1949bfbd551661feb9e49d3fb47c4dbe83c"
     },
     {
       "path": "cell_overview.png",
-      "bytes": 190935,
-      "sha256": "bc1153cd27410c929db74db7db4cb78f03a0a6593fa53055029dcfb16a7f6dd3"
+      "bytes": 192352,
+      "sha256": "f54b4ca32d360ff5a940601d38118c0fc0d035fca7a49a82c5c5f8a22c66547e"
     },
     {
       "path": "cell_top.png",
-      "bytes": 87629,
-      "sha256": "ae3c599777b8e26cc13f0552ad4b82e2f72477b27c39f8e5228d602e8c0ea7a5"
+      "bytes": 89786,
+      "sha256": "31820b2744859ea787e4f961ec9dd88d0460f52d3ce858ba85c70020e3df7a5c"
     },
     {
       "path": "checks.md",
-      "bytes": 21577,
-      "sha256": "5ec0a8103e1895135d82627ac1500b35b4e848b92a09a5a4a62172f11714619c"
+      "bytes": 25115,
+      "sha256": "daee27eee4fc43cfa0831a98647bcc9624b079f51fc8c51399dff68595bbf04e"
     },
     {
       "path": "fidelity.md",
@@ -50,23 +50,23 @@
     },
     {
       "path": "growth_handoff.png",
-      "bytes": 137134,
-      "sha256": "4120f5eae1a4858dc0a2d62254659d3b0604c37ef1cf454aa2fc04bf88f67840"
+      "bytes": 151081,
+      "sha256": "01fcc15dbc81788cad151fa1be81dcbeda531235eeb43c5c8723b036ac72a9da"
     },
     {
       "path": "ik.json",
-      "bytes": 33536,
-      "sha256": "41ff1e9eca17c4a959b6d1918b01d888572659ca1c108065d078aca4da318665"
+      "bytes": 33778,
+      "sha256": "ad44bbf6eed2726811e119c2d98a052f3133acfaf1401dc986bcf05440a863f8"
     },
     {
       "path": "mechanical_handoff.png",
-      "bytes": 151458,
-      "sha256": "06c9e683887314064ea4d95336967d20cac37b9fa5dea94c8115defa2d145a6b"
+      "bytes": 144435,
+      "sha256": "87cbb3cffafe516c2f60efe83c005183c26f40a932c1e2b8d6795b03c46c0d5c"
     },
     {
       "path": "parts/camera_bracket_revB.step",
       "bytes": 57059,
-      "sha256": "39d1419be2fde03ee165ea6ab022e91478a028a51d6af7cbaae76815afe4e718"
+      "sha256": "98314d1cb50d2fd853358a6f966baab234c8ae0aa515e3f0b6b5ac96f603dc67"
     },
     {
       "path": "parts/camera_bracket_revB.stl",
@@ -76,32 +76,32 @@
     {
       "path": "parts/carrier_revB.step",
       "bytes": 95997,
-      "sha256": "d4ce57f38fffd12054604678e0cd8ef7b0b9b72a377f332923da086397f8646c"
+      "sha256": "b7aad9a1fb32a7cceb4b51e518ef6aa5cd8b6cae823aa77b031d50fb2a450bea"
     },
     {
       "path": "parts/fiducials_revB.step",
       "bytes": 75342,
-      "sha256": "1cb9465d1494b0260e7a87237e1ef92973f3e1cc741d6f72f40d4df72a6762c1"
+      "sha256": "b544f121202e944055f4226304d7935f6c1ff6d1e77becd3b159b6fa44ea45a0"
     },
     {
       "path": "parts/fingers_revB.step",
       "bytes": 115485,
-      "sha256": "a01ef28b703ed5a646f63c6a8f42a7aeba61dc2e12a6e20cec5365a7891c1cc8"
+      "sha256": "8f69c8e7800797f5820dca710a646c24bcd073f6c3bd0db70504c848730e7b20"
     },
     {
       "path": "parts/hotel_rack_revB.step",
       "bytes": 1516109,
-      "sha256": "48440f71de6ee6cc68160b77b048ba4d2392f77d0302b6b0e6d22b2c0b7a8238"
+      "sha256": "2e4daf930d2fb05c3bc1fea27f8d6966a361e0df92f83084280c768bec4bebc4"
     },
     {
       "path": "parts/transport_pod_revB.step",
-      "bytes": 417066,
-      "sha256": "56c50f6101c02caca83bd4110a180b534291edfb31c5f299ef9e7c488f0e070f"
+      "bytes": 418162,
+      "sha256": "3b4a1a3b72862348c8e0dcd8add0a663f49cff5cb538cb8b2d1230869cbfb5e7"
     },
     {
       "path": "parts/vl_markers_revB.step",
       "bytes": 79298,
-      "sha256": "c3715e040985a31c61dce40af197da20d8d18fb4cda991f23e9d5f7462751ea5"
+      "sha256": "1eda1b9ba52d0821c0c0247d4f42e26918b80b25170efb3a9da4d2eb6f59db04"
     },
     {
       "path": "parts.txt",
@@ -110,13 +110,13 @@
     },
     {
       "path": "sample_path.gif",
-      "bytes": 3016070,
-      "sha256": "db0a7e41f735423e6f1be3bb048647ed08a98992e3ec1bdaf1ff6409e7b5707a"
+      "bytes": 3110129,
+      "sha256": "69caa28f8efde01ca95e2947927b21c93da234dcca68176a047b2c64f08ca50a"
     },
     {
       "path": "sample_path.mp4",
-      "bytes": 3942661,
-      "sha256": "3b6f59d060faa54ed962f0b4b8ad6272837c717407e898dffa2484d5cf393d84"
+      "bytes": 4115865,
+      "sha256": "1337c1f78fff41eba351ea3171328184776342df9d41bcd7a47d0945323ff709"
     },
     {
       "path": "ur7e-reach.md",

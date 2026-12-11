@@ -1,0 +1,143 @@
+{
+ "camera": {
+  "f_px": 1872.0,
+  "principal_point_px": [
+   128.5,
+   177.5
+  ],
+  "camera_center_mm": [
+   -33.62,
+   -161.23,
+   152.33
+  ],
+  "distance_mm": 224.3,
+  "elevation_deg": 42.77,
+  "azimuth_deg": -11.78,
+  "rvec": [
+   2.367166,
+   -0.131856,
+   0.146786
+  ],
+  "tvec_mm": [
+   0.6899,
+   -10.9138,
+   224.0802
+  ]
+ },
+ "f_sd_px": 42.9,
+ "shape_mm": {
+  "t": 7.364,
+  "rs": 3.127,
+  "ls": 25.699,
+  "rc": 0.0,
+  "xl": 9.954,
+  "yl": -4.959,
+  "rl": 0.512,
+  "ll_nx": 30.714,
+  "ll_px": 32.097,
+  "rf": 9.101,
+  "tilt_nx": -0.643,
+  "tilt_px": 2.647
+ },
+ "shape_sd_mm": {
+  "t": 0.021,
+  "rs": 0.007,
+  "ls": 0.18,
+  "rc": 0.242,
+  "xl": 0.006,
+  "yl": 0.047,
+  "rl": 0.002,
+  "ll_nx": 0.123,
+  "ll_px": 0.15,
+  "rf": 0.017,
+  "tilt_nx": 0.023,
+  "tilt_px": 0.04
+ },
+ "outline_rms_px": 0.579,
+ "model_to_outline_rms_px": 0.554,
+ "interior_edges": {
+  "rim_top": {
+   "n": 239,
+   "rms_px": 0.358
+  },
+  "field_top": {
+   "n": 65,
+   "rms_px": 0.927
+  }
+ },
+ "cost": 634.406,
+ "priors": {
+  "rc": [
+   0.5,
+   1.0
+  ],
+  "ll_nx": [
+   31.75,
+   2.0
+  ],
+  "ll_px": [
+   31.75,
+   2.0
+  ]
+ },
+ "lead_hole_outer_radius_mm": 11.633,
+ "physical": true,
+ "principal_point_note": "fixed at the crop center; recon/p1_mc.py refits with it moved +-150 px and reports the spread",
+ "alternative": {
+  "cost": 622.426,
+  "physical": false,
+  "lead_hole_outer_radius_mm": 13.394,
+  "camera": {
+   "f_px": 1904.1,
+   "principal_point_px": [
+    128.5,
+    177.5
+   ],
+   "camera_center_mm": [
+    -22.96,
+    -165.94,
+    154.98
+   ],
+   "distance_mm": 228.2,
+   "elevation_deg": 42.77,
+   "azimuth_deg": -7.88,
+   "rvec": [
+    2.367631,
+    -0.051078,
+    0.114112
+   ],
+   "tvec_mm": [
+    0.6901,
+    -10.91,
+    227.9566
+   ]
+  },
+  "shape_mm": {
+   "t": 7.363,
+   "rs": 3.122,
+   "ls": 25.653,
+   "rc": 0.0,
+   "xl": 9.768,
+   "yl": -8.415,
+   "rl": 0.501,
+   "ll_nx": 27.231,
+   "ll_px": 26.807,
+   "rf": 9.147,
+   "tilt_nx": -0.586,
+   "tilt_px": 2.15
+  },
+  "outline_rms_px": 0.568,
+  "model_to_outline_rms_px": 0.558,
+  "interior_edges": {
+   "rim_top": {
+    "n": 238,
+    "rms_px": 0.332
+   },
+   "field_top": {
+    "n": 71,
+    "rms_px": 0.944
+   }
+  },
+  "note": "the other local minimum, refined with identical settings; rejected as non-physical: its lead holes would reach 13.39 mm from the axis, outside the 12.70 mm button radius less 0.25 mm of wall"
+ }
+}

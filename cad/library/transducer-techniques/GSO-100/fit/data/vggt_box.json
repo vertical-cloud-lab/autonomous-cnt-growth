@@ -1,0 +1,66 @@
+{
+ "units": {
+  "GSO-25 unit B": {
+   "views": [
+    "i06",
+    "i16",
+    "i11"
+   ],
+   "n_points": 204497,
+   "top_inliers": 131386,
+   "W_over_L": 0.663,
+   "H_over_L_p99": 0.4491,
+   "H_over_L_p95": 0.4235,
+   "max_rot_disagreement_deg": 6.6
+  },
+  "GSO-25 unit A": {
+   "views": [
+    "i40",
+    "i33"
+   ],
+   "n_points": 123369,
+   "top_inliers": 75958,
+   "W_over_L": 0.7507,
+   "H_over_L_p99": 0.5119,
+   "H_over_L_p95": 0.4817,
+   "max_rot_disagreement_deg": 18.84
+  },
+  "GSO-30 116890": {
+   "views": [
+    "i02",
+    "i04"
+   ],
+   "n_points": 93066,
+   "top_inliers": 50886,
+   "W_over_L": 0.6502,
+   "H_over_L_p99": 0.4417,
+   "H_over_L_p95": 0.4223,
+   "max_rot_disagreement_deg": 6.76
+  },
+  "GSO-10 243101-HTI": {
+   "views": [
+    "i03",
+    "i01"
+   ],
+   "n_points": 109098,
+   "top_inliers": 64970,
+   "W_over_L": 0.6377,
+   "H_over_L_p99": 0.4474,
+   "H_over_L_p95": 0.4161,
+   "max_rot_disagreement_deg": 8.27
+  }
+ },
+ "summary": {
+  "consistent_units": [
+   "GSO-25 unit B",
+   "GSO-30 116890",
+   "GSO-10 243101-HTI"
+  ],
+  "W_over_L_median": 0.6502,
+  "H_over_L_p99_median": 0.4474,
+  "W_over_L_median_all": 0.6566,
+  "H_over_L_p99_median_all": 0.4483,
+  "drawing_W_over_L": 0.6667,
+  "drawing_H_over_L": 0.4667
+ }
+}

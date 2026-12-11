@@ -1,0 +1,118 @@
+{
+ "part": "idec/XW1E-BV402M-R",
+ "model_dir": "XW1E-BV402M-R",
+ "source_pdf": "IDEC 22mm XW E-Stops datasheet (distributor copy), page 4",
+ "scale_pt_per_mm": 1.1827,
+ "views": {
+  "side": {
+   "iou": 0.9819,
+   "shift_mm": [
+    -0.05,
+    0.0
+   ],
+   "boundary_mean_mm": 0.146,
+   "boundary_p95_mm": 0.27,
+   "ref_area_mm2": 2658.6,
+   "cad_area_mm2": 2618.4
+  },
+  "rear": {
+   "iou": 0.9859,
+   "shift_mm": [
+    -0.05,
+    0.15
+   ],
+   "boundary_mean_mm": 0.107,
+   "boundary_p95_mm": 0.3,
+   "ref_area_mm2": 1310.1,
+   "cad_area_mm2": 1294.6
+  },
+  "top": {
+   "iou": 0.9774,
+   "shift_mm": [
+    -0.05,
+    0.0
+   ],
+   "boundary_mean_mm": 0.176,
+   "boundary_p95_mm": 0.65,
+   "ref_area_mm2": 2697.4,
+   "cad_area_mm2": 2643.1,
+   "iou_with_-X_up": 0.9469
+  }
+ },
+ "published": [
+  {
+   "feature": "button (head) diameter",
+   "drawing_mm": 40.0,
+   "model_mm": 40.0,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "panel front face to the button front (side view)",
+   "drawing_mm": 32.0,
+   "model_mm": 32.0,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "panel front face to the rear of the terminal cover (side view)",
+   "drawing_mm": 48.7,
+   "model_mm": 48.7,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "panel front face to the rear of the contact block (terminal screw heads, side view)",
+   "drawing_mm": 47.2,
+   "model_mm": 47.2,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "contact block height (side view)",
+   "drawing_mm": 37.0,
+   "model_mm": 37.0,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "rear view, axis to the -X side (the release latch of the operator base)",
+   "drawing_mm": 20.1,
+   "model_mm": 20.1,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "rear view, axis to the +X side (the cover tab)",
+   "drawing_mm": 18.5,
+   "model_mm": 18.5,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05
+  },
+  {
+   "feature": "gasket thickness (side view)",
+   "drawing_mm": 0.5,
+   "model_mm": 0.5,
+   "diff_mm": 0.0,
+   "diff_pct": 0.0,
+   "uncertainty_mm": 0.05,
+   "note": "measured as the bezel's rear face, z = 0.5"
+  },
+  {
+   "feature": "panel cutout (\u00f822.3 +0.4/0) and the barrel that passes through it",
+   "drawing_mm": "cutout \u00f822.3",
+   "model_mm": "barrel \u00f822.20",
+   "diff_pct": null,
+   "uncertainty_mm": 0.05,
+   "note": "clearance 0.05 mm a side; not a matched pair"
+  }
+ ],
+ "ring_panel_t_mm": 1.4
+}

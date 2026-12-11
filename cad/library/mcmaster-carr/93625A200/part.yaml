@@ -1,0 +1,19 @@
+part_number: "93625A200"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel nylon-insert locknut, M5 x 0.8 mm"
+link: https://www.mcmaster.com/93625A200/
+price_usd: {low: 0.10, high: 0.30, per: "each", basis: estimate, date: 2026-12-10, note: "growth BOM G79 estimate; McMaster's page not read"}
+used_in: ["design/growth/bom.csv G79: metering-valve bracket (2)"]
+frame: "+Z along the thread axis from the bearing face (z = 0) to the nylon-insert end."
+vendor_cad:
+  terms: "McMaster-Carr's CAD terms forbid reproducing, displaying or redistributing its models. The part number comes from the file Sterling cached for this BOM line (its STEP header names an 18-8 stainless steel nylon-insert locknut; the measured size matches M5)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "93625A200.step", sha256: c0a95c43cf2550b6dac031c7b88b9b5bcadf6f9f490a2346bb54207e00228872, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 270}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.5]}}
+reconstruction:
+  - {feature: "thread", source: "growth BOM G79 and the cached file's measured size (integration pass, PR 40)", confidence: "high"}
+  - {feature: "8 mm across flats, 5 mm high", source: "ISO 10511 M5 (agent-applied)", confidence: "medium"}
+datums:
+  bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  top: {origin: [0, 0, 5.0], normal: [0, 0, 1]}

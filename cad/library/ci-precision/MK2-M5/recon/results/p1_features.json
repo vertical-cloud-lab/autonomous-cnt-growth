@@ -1,0 +1,120 @@
+{
+ "k": 0.9671887272262696,
+ "frame": "head frame (origin at the plate's underside center, +Z up)",
+ "hole_back_left": {
+  "center": [
+   -74.82,
+   30.56
+  ],
+  "diameter": 7.13,
+  "from_corner": [
+   10.01,
+   32.36
+  ]
+ },
+ "hole_front_left": {
+  "center": [
+   -75.07,
+   -51.22
+  ],
+  "diameter": 7.46,
+  "from_corner": [
+   9.77,
+   11.7
+  ]
+ },
+ "block_front_left": {
+  "bottom_corners": [
+   [
+    -58.6,
+    -52.58
+   ],
+   [
+    -49.9,
+    -60.38
+   ],
+   [
+    -39.71,
+    -48.17
+   ]
+  ],
+  "edge_lengths": [
+   11.68,
+   15.91
+  ],
+  "edge_directions_deg": [
+   -41.9,
+   50.1
+  ],
+  "height": 9.04,
+  "radius_from_cover_axis": 73.01,
+  "azimuth_about_cover_axis_deg": -132.2
+ },
+ "block_right": {
+  "bottom_corners": [
+   [
+    43.7,
+    -50.74
+   ],
+   [
+    54.11,
+    -60.17
+   ],
+   [
+    58.08,
+    -61.08
+   ]
+  ],
+  "edge_lengths": [
+   14.05,
+   4.07
+  ],
+  "edge_directions_deg": [
+   -42.1,
+   -12.9
+  ],
+  "height": 11.73,
+  "radius_from_cover_axis": 77.95,
+  "azimuth_about_cover_axis_deg": -47.8
+ },
+ "block_back_left": {
+  "bottom_corners": [
+   [
+    -59.76,
+    49.96
+   ],
+   [
+    -48.53,
+    44.34
+   ]
+  ],
+  "edge_lengths": [
+   12.56
+  ],
+  "edge_directions_deg": [
+   -26.6
+  ],
+  "height": 8.82,
+  "radius_from_cover_axis": 71.23,
+  "azimuth_about_cover_axis_deg": 139.0
+ },
+ "connector_back": {
+  "axis_y": 42.2,
+  "axis_z": 9.48,
+  "face_diameter": 16.78,
+  "standoff_assumed": 12.0
+ },
+ "connector_front": {
+  "axis_y": 7.19,
+  "axis_z": 9.42,
+  "face_diameter": 17.3,
+  "standoff_assumed": 12.0
+ },
+ "nw10_flange_top_center": [
+  18.46,
+  0.92,
+  -47.73
+ ],
+ "nw10_tube_od": 13.32,
+ "nw10_rim_thickness": 3.28
+}

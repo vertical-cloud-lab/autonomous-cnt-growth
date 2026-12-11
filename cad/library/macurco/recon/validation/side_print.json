@@ -1,0 +1,253 @@
+{
+ "photo": "2018_07_GD-6-Side-View-UL-Listing-1.jpg (photo-7)",
+ "camera": {
+  "az": -88.12,
+  "el": 0.89,
+  "roll": 0.6,
+  "f": 4161.9,
+  "px_per_mm": 2.5937,
+  "offset": [
+   9.97,
+   -0.3
+  ]
+ },
+ "wall_taper": 0.06037,
+ "uncertainty_mm": "+/-0.4 (one photo pixel at 2.59 px/mm)",
+ "items": [
+  {
+   "text": "MACURCO",
+   "weight": "bold",
+   "band_px": [
+    269.5,
+    277.5
+   ],
+   "refined_px": [
+    269.02,
+    278.12
+   ],
+   "y": 44.02,
+   "z": 37.66,
+   "w": 11.31,
+   "h": 3.54
+  },
+  {
+   "text": "GD-6",
+   "weight": "bold",
+   "band_px": [
+    269.5,
+    277.5
+   ],
+   "refined_px": [
+    268.79,
+    276.11
+   ],
+   "y": 29.36,
+   "z": 37.4,
+   "w": 9.8,
+   "h": 2.85
+  },
+  {
+   "text": "DETECTOR, CONTROLLER AND TRANSDUCER.",
+   "weight": "bold",
+   "band_px": [
+    260,
+    265
+   ],
+   "refined_px": [
+    260.64,
+    264.18
+   ],
+   "y": 25.37,
+   "z": 33.67,
+   "w": 48.49,
+   "h": 1.84
+  },
+  {
+   "text": "FOR COMBUSTIBLE GAS DETECTION ONLY.",
+   "weight": "bold",
+   "band_px": [
+    253,
+    259
+   ],
+   "refined_px": [
+    253.5,
+    257.1
+   ],
+   "y": 27.03,
+   "z": 30.98,
+   "w": 45.1,
+   "h": 1.83
+  },
+  {
+   "text": "NOT SUITABLE FOR HAZARDOUS LOCATIONS.",
+   "weight": "bold",
+   "band_px": [
+    245,
+    251
+   ],
+   "refined_px": [
+    245.81,
+    249.32
+   ],
+   "y": 25.87,
+   "z": 28.09,
+   "w": 47.35,
+   "h": 1.81
+  },
+  {
+   "text": "RATED FOR 12 TO 48 VDC (3.0 W MAX.).",
+   "weight": "bold",
+   "band_px": [
+    236,
+    243
+   ],
+   "refined_px": [
+    237.82,
+    241.4
+   ],
+   "y": 29.6,
+   "z": 25.07,
+   "w": 39.83,
+   "h": 1.76
+  },
+  {
+   "text": "12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.",
+   "weight": "bold",
+   "band_px": [
+    229,
+    234
+   ],
+   "refined_px": [
+    229.36,
+    233.08
+   ],
+   "y": 9.27,
+   "z": 22.13,
+   "w": 80.43,
+   "h": 2.23
+  },
+  {
+   "text": "CE",
+   "weight": "regular",
+   "band_px": [
+    266,
+    278
+   ],
+   "refined_px": [
+    265.97,
+    278.13
+   ],
+   "y": -0.52,
+   "z": 37.56,
+   "w": 7.19,
+   "h": 4.65
+  },
+  {
+   "text": "ETL LISTED",
+   "weight": "bold",
+   "band_px": [
+    260,
+    265
+   ],
+   "refined_px": [
+    261.68,
+    267.12
+   ],
+   "y": -20.1,
+   "z": 34.89,
+   "w": 14.69,
+   "h": 2.2
+  },
+  {
+   "text": "Conforms to Std. UL",
+   "weight": "regular",
+   "band_px": [
+    253,
+    259
+   ],
+   "refined_px": [
+    252.68,
+    258.26
+   ],
+   "y": -20.51,
+   "z": 31.55,
+   "w": 22.96,
+   "h": 2.34
+  },
+  {
+   "text": "2075 and ULC S588",
+   "weight": "regular",
+   "band_px": [
+    245,
+    251
+   ],
+   "refined_px": [
+    243.85,
+    250.26
+   ],
+   "y": -20.54,
+   "z": 28.39,
+   "w": 22.96,
+   "h": 2.65
+  },
+  {
+   "text": "Methane (NG) Only",
+   "weight": "regular",
+   "band_px": [
+    236,
+    243
+   ],
+   "refined_px": [
+    235.59,
+    241.17
+   ],
+   "y": -20.2,
+   "z": 25.13,
+   "w": 22.21,
+   "h": 2.33
+  },
+  {
+   "text": "Intertek",
+   "weight": "bold",
+   "band_px": [
+    240,
+    245
+   ],
+   "refined_px": [
+    239.67,
+    244.42
+   ],
+   "y": -42.75,
+   "z": 26.74,
+   "w": 10.17,
+   "h": 1.9
+  },
+  {
+   "text": "4006280",
+   "weight": "bold",
+   "band_px": [
+    232,
+    237
+   ],
+   "refined_px": [
+    231.85,
+    236.34
+   ],
+   "y": -42.41,
+   "z": 23.75,
+   "w": 10.93,
+   "h": 1.8
+  }
+ ],
+ "etl_ring": {
+  "y": -42.68,
+  "z": 34.89,
+  "d_up_wall": 10.35,
+  "d_along_y": 9.78
+ },
+ "left_out": [
+  "one French line above 'ETL LISTED' (image y 208-258, x 269-278): too blurred to transcribe",
+  "the trademark sign after MACURCO",
+  "the small 'c' and 'us' beside the ETL ring"
+ ]
+}

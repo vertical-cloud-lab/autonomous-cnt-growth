@@ -1,0 +1,104 @@
+{
+ "f_fixed_at_vggt": [
+  {
+   "view": "P1",
+   "f": 1573.2,
+   "iou": 0.9851,
+   "boundary_mean_px": 1.1,
+   "boundary_p90_px": 2.2,
+   "contour_rms_px": 2.77
+  },
+  {
+   "view": "P3",
+   "f": 1133.4,
+   "iou": 0.9262,
+   "boundary_mean_px": 3.67,
+   "boundary_p90_px": 7.99,
+   "contour_rms_px": 5.66
+  }
+ ],
+ "p3_principal_point": [
+  {
+   "pp": [
+    512.0,
+    288.0
+   ],
+   "f": 545.6,
+   "iou": 0.9718,
+   "boundary_mean_px": 1.22,
+   "boundary_p90_px": 2.8,
+   "contour_rms_px": 1.44
+  },
+  {
+   "pp": [
+    256.0,
+    288.0
+   ],
+   "f": 740.4,
+   "iou": 0.9688,
+   "boundary_mean_px": 1.31,
+   "boundary_p90_px": 2.8,
+   "contour_rms_px": 1.77
+  },
+  {
+   "pp": [
+    768.0,
+    288.0
+   ],
+   "f": 769.5,
+   "iou": 0.7597,
+   "boundary_mean_px": 11.87,
+   "boundary_p90_px": 23.37,
+   "contour_rms_px": 7.45
+  },
+  {
+   "pp": [
+    512.0,
+    100.0
+   ],
+   "f": 630.8,
+   "iou": 0.9532,
+   "boundary_mean_px": 2.09,
+   "boundary_p90_px": 4.39,
+   "contour_rms_px": 2.79
+  },
+  {
+   "pp": [
+    512.0,
+    476.0
+   ],
+   "f": 785.1,
+   "iou": 0.7542,
+   "boundary_mean_px": 12.89,
+   "boundary_p90_px": 26.38,
+   "contour_rms_px": 7.32
+  }
+ ],
+ "p3_vertical_rescale": [
+  {
+   "y_scale": 0.85,
+   "f": 291.9,
+   "iou": 0.948,
+   "boundary_mean_px": 2.07,
+   "boundary_p90_px": 5.0,
+   "contour_rms_px": 3.67
+  },
+  {
+   "y_scale": 1.15,
+   "f": 664.7,
+   "iou": 0.9595,
+   "boundary_mean_px": 1.96,
+   "boundary_p90_px": 4.2,
+   "contour_rms_px": 2.56
+  },
+  {
+   "y_scale": 1.33,
+   "f": 818.3,
+   "iou": 0.9281,
+   "boundary_mean_px": 4.08,
+   "boundary_p90_px": 10.43,
+   "contour_rms_px": 5.52
+  }
+ ],
+ "reading": "P1: the silhouette fits as well at VGGT's f as at its own (IoU 0.9851 against 0.9857), so the two agree. P3: at VGGT's f the fit drops to IoU 0.926. Of the principal points where the fit converged, the image center is best (0.972; a quarter-width shift to the left gives 0.969 at f 740); two positions did not converge from the look-at start (IoU 0.76 and 0.75) and say nothing. The photo as delivered fits better than any vertical rescale (best 0.960 at x1.15). So VGGT's single-image f for P3 is not supported. VGGT gives about 48.6 deg for both cut-outs (48.55 and 48.62), which looks like its prior: a weak check only. P3's f changes no dimension of the model."
+}

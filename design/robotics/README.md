@@ -135,12 +135,12 @@ passed the interference check at 1.5 mm before any frame was drawn.
 |---|---|---|
 | Arm | UR12e-1300 (R1) | Reach with margin at every station; payload for assembly tier 1; ROS 2 driver and RTDE interface; Sterling's choice (debrief 09:09) |
 | Base | MiR250 (R1) | 800 x 580 mm, fits lab aisles (80 cm passages); 250 kg payload; docks to VL-markers at ±3 mm |
-| Top module | Enabled Robotics ER-FLEX 250 (product 102450), inside the MC250 (R1) | Arm on a tower 836 mm up, a 516 x 560 mm load deck at 357 mm with M6 fixing threads, arm power, shared e-stop; bolts to the MiR250's 4 x M8 top interface |
+| Top module | Enabled Robotics ER-FLEX 250 (product 102450), inside the MC250 (R1) | Arm on a 297.5 mm long tower at the robot's rear, 836 mm up (UR base at x = −247 mm from the robot's center, reconstruction 16); a 482 x 552 mm load deck in front of it at 357 mm with M6 fixing threads on a 100 mm grid (spec sheet: 51.6 x 56 cm); arm power, shared e-stop; bolts to the MiR250's 4 x M8 top interface |
 | Gripper | Robotiq Hand-E on the GRP-ES-CPL-077 coupling, in the HND-ES-UR-KIT (R2) | Parallel, 50 mm stroke, IP67, UR+; the -077 coupling plugs into the UR12e's female wrist connector; closes on the carrier's notches, never on the forest |
 | Fingers | Custom 6061 fingers on the Hand-E racks (3 x M3, 2 dowels), PEEK V-inserts (R3) | Center the carrier within ±2 mm capture; PEEK is rated to 249 °C for a warm carrier |
 | Wrist camera | RealSense D405 (R4) on a bent 5052 bracket on the Hand-E's M4 accessory holes (R5) | 7 to 50 cm stereo, looking along the fingers; reads the station fiducial and the carrier's 2D code |
 | Carrier | Fused quartz 60 x 30 x 3 mm with two edge notches and a 25 mm substrate pocket (R8) | One carrier for every station, including the hot zone; material to be agreed with the growth task |
-| Hotel, pod | 6061 pocket plates with finger reliefs; polycarbonate lids on McMaster 1586A22 hinges (R9, R10) | Forests travel covered (CNT exposure); the pod (6 pockets) bolts to the ER-FLEX deck's M6 threads, its lid hinged on the long side so the open lid clears the camera |
+| Hotel, pod | 6061 pocket plates with finger reliefs; polycarbonate lids on McMaster 1586A22 hinges (R9, R10) | Forests travel covered (CNT exposure); the pod (6 pockets) bolts to four of the ER-FLEX deck's M6 holes (100 mm grid, pod centered at x = 135 mm in front of the tower), its lid hinged on the long side so the open lid clears the camera |
 | Charger | MiR Charge 48V (R11) | Away from the gas cabinet |
 
 ### 4.3 Interfaces the other tasks need to meet
@@ -174,6 +174,7 @@ named task.
 | Interference (rev B) | The optical station's VL-marker, on the floor ahead of a robot docked along the west lane, stood in the lane to the hotel (−40 mm) | That station docks facing the bench, its marker against the bench front (20 mm from the passing robot) |
 | Keep-out (rev B) | A joint-space move from the approach via to the hand-off bowed the wrist 6 mm toward the growth face (17 mm against 20) | Straight-line moves between via points (UR MoveL) |
 | Pockets (rev B) | Pod pockets nearest the tower: the forearm met the tower (−25 mm) and two were out of reach; the closed lid sat over every pocket; a lid hinged at the back stood where the camera goes | Pod moved 108 mm back on the deck grid; the check opens the lid; lid hinged on the long side |
+| Pockets, interference (ER-FLEX reconstruction, PR 40) | The tower and the arm base are at the robot's rear (x = −247 mm), not the front: the pod at x = −250 sat inside the tower; the stow pose put the elbow 450 mm behind the robot; the mechanical dock moved 505 mm west and its VL-marker came under the hub-to-hotel leg (base 126 mm into it); with the pod at x = 135 the forearm met the top module (−38 mm) and the IK missed the near column by 23 mm, and a lid open on −y stood in the forearm's path (−9 mm) | Arm mount, module mass and center of mass read from the reconstruction; pod at x = 235 on the measured 100 mm grid (plate 218 mm wide, bolts at ±100), lid hinged on +y; stow pose turned 180° to fold over the deck; route hub moved from y = 2300 to 2700 |
 
 ### 4.5 Checks ([`out/checks.md`](out/checks.md))
 
@@ -182,11 +183,12 @@ fingers and camera bracket):
 
 | Check | Result | Planted fault that makes it fail |
 |---|---|---|
-| Reach (IK at every via point, base at ±9 mm and ±1.5° off the dock) | pass; wrist at most 696 mm from the shoulder (limit 1125) | docks 1.3 m from the benches (`--plant-fault reach`) |
-| Interference (every frame of the path, 1,346 frames, 1.5 mm) | pass; closest: V-insert to the growth pads 2.3 mm, base to the charger 12.8 mm when docked, base to the optical VL-marker 21 mm passing in the lane | the keep-out fault also fails it |
-| Keep-out (growth enclosure face, gas cabinet) | pass, 23 mm from the face (wrist 3), 1,038 mm from the gas cabinet | tray drawn inside the enclosure (`--plant-fault keepout`): fails at rev B (−117 mm; interference fails too) |
-| Pockets (all 24 hotel and 6 pod pockets: IK, fingers open and closed, arm links) | pass; fingers 2.4 mm open and 2.3 mm closed from the plates and the other carriers; arm links 14 mm or more from the pod and the tower | no planted fault; the first rev B run failed it (pod too near the tower, lid closed over the pockets: 4.4) |
-| Tip-over (0.3 g lateral at every frame; support polygon from the wheel and caster geometry, casters swung inward) | pass, 24 mm margin on the sample path | 12.5 kg straight out sideways passes static (57 mm) but **fails with 0.3 g (−74 mm)**: heavy assembly parts need low speed or a folded arm |
+| Reach (IK at every via point, base at ±9 mm and ±1.5° off the dock) | pass; wrist at most 708 mm from the shoulder (limit 1125) | docks 1.3 m from the benches (`--plant-fault reach`) |
+| Interference (every frame of the path, 1,367 frames, 1.5 mm) | pass; closest: V-insert to the growth pads 2.3 mm, base to the charger 12.8 mm when docked, base to the optical VL-marker 21 mm passing in the lane | the keep-out fault also fails it |
+| Keep-out (growth enclosure face, gas cabinet) | pass, 23 mm from the face (wrist 3), 774 mm from the gas cabinet | tray drawn inside the enclosure (`--plant-fault keepout`): fails at rev B (−117 mm; interference fails too) |
+| Pockets (all 24 hotel and 6 pod pockets: IK, fingers open and closed, arm links) | pass; fingers 2.4 mm open and 2.3 mm closed from the plates and the other carriers; arm links 4 mm or more from the pod and the top module | no planted fault; the first rev B run failed it (pod too near the tower, lid closed over the pockets: 4.4) |
+| Tip-over (0.3 g lateral at every frame; support polygon from the wheel and caster geometry, casters swung inward; ER-FLEX 95 kg with its center of mass 145 mm behind the robot's center) | pass, 10 mm margin on the sample path; 22 mm stowed with 12.5 kg | 12.5 kg straight out passes static in every direction (28 mm toward the rear, the least) but **fails with 0.3 g except forward (−104 mm rearward, −77 and −71 mm sideways)**: the proposed REQ-707 limits on reach, payload or acceleration are in `out/checks.md` |
+| Pod mount (bolts on the ER-FLEX deck's 100 mm M6 grid; plate and open lid on the load deck) | pass; bolts on the holes, plate 198 mm from the tower and 26 mm from the deck's front edge | none |
 | Placement clearance | pass after camera correction; **8.2 mm raw docking error exceeds the 1.5 mm pocket clearance** | pocket clearance 0.6 mm (`--plant-fault pocket`): fails at rev B (0.1 mm margin) |
 | Route (footprint along every drive) | pass, 100 mm on the docking lanes | docks moved 1.3 m out (reach fault) |
 | UR7e-920 instead of UR12e | **fails** at the hotel (rev A geometry): wrist 807 to 828 mm from the shoulder against a 776 mm limit ([`out/ur7e-reach.md`](out/ur7e-reach.md)) | a second fault that fails the reach check (`--arm ur7e`) |
@@ -203,7 +205,7 @@ web covers the middle hole), the bracket's M4 screws and the camera's M3 screws 
 | UR12e payload, reach, temperature, IP54 | UR12e-1300 tech sheet, updated Nov 2026 | maker's data |
 | MiR250 footprint, mass, docking tolerance | MiR250 specification page, read 2026-12-09 | maker's data |
 | MC250 height 840 mm, 147 to 174 kg, 4.5 h | distributor sheets | to confirm with the quote |
-| MC250 top module: tower 836 mm, deck 357 mm, footprint 800 x 580 | ER-FLEX 250 spec sheet | maker's data; module mass and center of mass estimated (81.5 kg, 98 mm forward) |
+| MC250 top module: tower 836 mm, deck 357 mm, footprint 800 x 580; tower at the rear, arm base at x = −247 ± 6, deck grid 100 mm | ER-FLEX 250 spec sheet; reconstruction 16 (`cad/library/enabled-robotics/102450`, calibrated renders and video) | heights maker's data; layout measured; mass 95 ± 3 kg from the spec sheet's weights, its center of mass estimated at x = −145 ± 36, z = 486 ± 43 mm (the tower and deck split is not published) |
 | MiR250 top interface 4 x M8 at (±235, ±145) | MiR250 User Guide 2.1, fig. 15.1 | maker's data |
 | Hand-E and coupling geometry, finger and accessory hole patterns | Robotiq's STEP (cached, not committed) and the Hand-E manual's drawings | maker's data; reconstruction within 0.05 % |
 | Wheel and caster contacts | DFKI's MiR250 URDF, casters swung inward by their 38 mm trail | open-source model of the maker's robot; MiR's own drawing would confirm it |

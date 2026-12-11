@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Alicat MC-2SLPM-D-DB9M mass flow controller (mid-range MC body). Geometry and sources: ../_mc.py."""
+"""Alicat MC-2SLPM-D-DB9M mass flow controller (mid-range MC body).
+Geometry: ../_mc.py; method, evidence and fit: ../RECONSTRUCTION.md and part.yaml.
+Color render: python ../_render.py still render.png --label "..."."""
 from __future__ import annotations
 
 import sys
@@ -24,4 +26,4 @@ DATUMS = datums()
 
 
 if __name__ == "__main__":
-    S.cli(drawing, "Alicat MC-2SLPM-D-DB9M (reconstruction from DOC-SPECS-MC-MID)", datums, view=(-0.6, -1.4, 0.7))
+    S.cli(drawing, "Alicat MC-2SLPM-D-DB9M (reconstruction: DOC-SPECS-MC-MID drawing and calibrated photos)", datums, view=(-0.6, -1.4, 0.7))

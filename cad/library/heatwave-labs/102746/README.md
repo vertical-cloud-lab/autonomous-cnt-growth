@@ -1,19 +1,22 @@
 # HeatWave Labs 102746: 1.0 in. 1200 C O2/UHV button heater (G11)
 
-A reconstruction of HeatWave's 1.0 in. button heater from HeatWave's own dimensioned drawings. HeatWave
-publishes no CAD for it. Also here: the thermocouple and lead hardware it plugs into, and the stage
-that holds it in the growth cell's bottom port with the matching feedthrough flange.
-Units are mm; part frame and datums are in [`part.yaml`](part.yaml).
+A reconstruction of HeatWave's 1.0 in. button heater from HeatWave's own dimensioned drawing and its one
+product photo, calibrated. HeatWave publishes no CAD for it. The model is scored against all three views of
+the part that exist; [`RECONSTRUCTION.md`](RECONSTRUCTION.md) says how, and what is still guessed. Also here:
+the thermocouple and lead hardware it plugs into, and the stage that holds it in the growth cell's bottom
+port with the matching feedthrough flange. Units are mm; part frame and datums are in [`part.yaml`](part.yaml).
 
 ![102746-01 render](render.png)
 
 | File | What |
 |---|---|
-| [`part.yaml`](part.yaml) | vendor, part number and dash numbers, link, price basis, electrical data, CAD source and terms with sha256, every feature with its source and confidence, the fidelity table, mating parts, open questions for the quote, named datums |
+| [`part.yaml`](part.yaml) | vendor, part number and dash numbers, link, price basis, electrical data, CAD source and terms with sha256, every feature with its source and confidence, the per-view scores and the per-dimension fit table with uncertainty, intrinsics, mating parts, open questions for the quote, named datums |
+| [`RECONSTRUCTION.md`](RECONSTRUCTION.md) | method, results per reference view and per dimension, what the evidence pins down and what is still guessed, how to reproduce |
+| [`recon/`](recon/) | the photo calibration (`p1_calib.py`, `p1_refine.py`), its Monte Carlo (`p1_mc.py`), the rectified face (`p1_rectify.py`) and its rim edge by sector (`p1_field_edge.py`), the stem's width profile (`p1_stem_profile.py`), the SAM 2.1 and Depth Anything V2 checks (`p1_segment.py`), the scoring against the photo and the drawing (`p1_validate.py`, `d1_validate.py`), the sources (`sources.yaml`); numbers in `recon/results/`, images of the photo and drawing only in `/tmp` |
 | [`build.py`](build.py) | the library entry point `build(source="auto", dash="-01")` and `DATUMS` (so `libcad.part("heatwave-labs/102746")` loads it), plus `heater(dash)` (named parts with material and color), `heater_solid(dash)`, `datums(dash)`, `placed(...)`, the HeatWave 101689 thermocouple, 101470 inline connector and 101471 beads; `python build.py` runs the self-check (dimensions against the drawings, datums against `part.yaml`), `--export DIR` writes a STEP of each dash number (`--stl` adds STL) |
 | [`stage.py`](stage.py) | the heater on its stage in the growth cell's frame: groove clamp, Mo shields, plate, posts, Accu-Glass 15D-4TC2P-450 flange, 100970 in-vacuum connector with its contacts, wiring; `python stage.py --fetch` caches Accu-Glass's STEP files, `python stage.py` runs the stage checks (`--source drawing` on the reconstructions) |
-| [`render.py`](render.py) | `render.png` (this page's thumbnail), `out/stage.png`, `out/connector_joint.png`, `out/views.png` and the turntable clip (`out/turntable.gif`; the MP4 is on YouTube) |
-| [`out/`](out/README.md) | generated files with their provenance manifest: [`heatwave_102746-01.step`](out/heatwave_102746-01.step) and [`-02.step`](out/heatwave_102746-02.step) (body, element, leads as separate solids), the stage and view renders, the turntable GIF |
+| [`render.py`](render.py) | `render.png` (this page's thumbnail), `out/stage.png`, `out/connector_joint.png`, `out/views.png` and `out/views_photo-2000.png`, `out/cutaway.png`, `out/p1_view.png` (both builds at the photo's fitted camera) and the turntable clip (`out/turntable.gif`; the MP4 is on YouTube) |
+| [`out/`](out/README.md) | generated files with their provenance manifest: [`heatwave_102746-01.step`](out/heatwave_102746-01.step), [`-02.step`](out/heatwave_102746-02.step) and [`_photo-2000.step`](out/heatwave_102746_photo-2000.step) (body, element, leads as separate solids), the stage and view renders, the turntable GIF |
 
 ## Sources
 
@@ -22,20 +25,35 @@ HeatWave's drawing [102746 rev A1](https://www.cathode.com/pdf/102746a1.pdf) (vi
 (dash -40 = 102746-01, -41 = 102746-02), the [101689 thermocouple](https://www.cathode.com/pdf/101689a.pdf),
 catalog pages [3.1.2](https://www.cathode.com/pdf/3.1.2.pdf) (shield housings) and
 [7.1.1](https://www.cathode.com/pdf/7.1.1.pdf) (beads, connectors, clamps), and the product photo on
-[HeatWave's substrate-heater page](https://www.cathode.com/h_uhv.htm). HeatWave marks its drawings as
-not to be reproduced, so none is committed, and neither are the overlays made against them; the
-hashes are in `part.yaml`.
+[HeatWave's substrate-heater page](https://www.cathode.com/h_uhv.htm), which is the only image of this
+part: no video, patent, thesis, lab page or surplus listing shows one ([`recon/sources.yaml`](recon/sources.yaml)).
+HeatWave marks its drawings as not to be reproduced, so none is committed, and neither is the photo or any
+overlay made against them; the hashes are in `part.yaml`.
 
 ## Fidelity
 
-Built to every dimension on the drawing (0.00 % in `build.py`'s check). Features the drawing shows but
-does not dimension were measured off its 2:1 views and agree within 1.4 % after overlaying the
-model's edges on both views (`part.yaml`, `fidelity`). One mismatch: the side view draws the clip groove
-0.64 mm farther from the stem end than its tabulated B = 0.46 in.; the model follows the table and the
-quote should confirm it. Low-confidence features: the recess depth (1.0 mm), the run grooves and the
-depth of the thermocouple bore (from the photo or proposed).
+Every dimension on the drawing is built exactly (0.00 % in `build.py`'s check). The rest is measured on
+the drawing's views or on the calibrated photo, and each view is scored with the model projected into it:
+
+| View | Silhouette IoU | Error |
+|---|---|---|
+| HeatWave's photo (photo-2000 build; f 1872 px) | 0.978 (0.961 against SAM 2.1) | outline 0.83 px RMS, rim 0.27 px, runs 0.80 px |
+| D1 side view (-01) | 0.976 | outline 0.061 mm RMS |
+| D1 face view (-01) | 0.987; visible wire 0.892 | run centers 0.030 mm RMS |
+
+The element is modeled as the one wire D1's face view draws. Each inner run dives into the alumina at one
+end and passes under the rim at the other, the outer two start at the lead holes, and buried turns join
+them. The recess depth (1.35 mm ±0.06) comes from the photo. The photographed unit (2000) differs from the drawing (2004) beyond tolerance: Ø18.3 mm
+field, 12 runs, an open bore, probably no clip groove, and leads placed and bent differently. It is kept
+as the `photo-2000` variant, and the differences are questions for the quote. The side view also draws the
+clip groove about 0.64 mm farther from the stem end than its tabulated B = 0.46 in.; the model follows the table. The per-dimension table with
+uncertainties is in [`RECONSTRUCTION.md`](RECONSTRUCTION.md) and `part.yaml` (`fidelity`).
 
 ![Orthographic views](out/views.png)
+
+![Cutaway: the element as one wire](out/cutaway.png)
+
+![Both builds at the camera fitted to HeatWave's photo (renders only)](out/p1_view.png)
 
 ## On the stage
 
@@ -76,7 +94,7 @@ and a question for Accu-Glass (`part.yaml`, `accu_glass_questions`).
 
 ![Half sections through the feedthrough and connector](out/connector_joint.png)
 
-The checks (36 with the reconstructions, all pass; the same set passes on Accu-Glass's STEP files):
+The checks (36 with the reconstructions, all pass; the same set passes on Accu-Glass's STEP files; `--full-heater` adds the full-detail heater against every part, 19 pairs, no overlap):
 - no interference among the 21 parts. The pins may overlap only the T-1 sockets' fingers, which
   Accu-Glass's STEP draws closed in (the contact preload), on the pin's axis and inside the spring
   section;
@@ -93,12 +111,13 @@ The checks (36 with the reconstructions, all pass; the same set passes on Accu-G
 - a 3/32 in. hex key straight onto each of the 7 socket heads with at least 1.1 mm clearance. The clamp
   is 21 mm wide so the key for its -Y screw clears the -X heater lead.
 
-![Turntable: the heater, then the stage building up](out/turntable.gif)
+![Turntable: the heater, the cutaway, the photo build, then the stage building up](out/turntable.gif)
 
-The 24 s clip in full resolution is on YouTube, unlisted while preliminary:
-[`pF-udSdBcPk`](https://www.youtube.com/watch?v=pF-udSdBcPk), rendered at c1a4a45 like the GIF above.
-The earlier cut, [`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (a76eb4c), predates the
-vented hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes. Both
+The 36 s clip in full resolution is on YouTube, unlisted while preliminary:
+[`KuoY8nzxfBE`](https://www.youtube.com/watch?v=KuoY8nzxfBE), rendered from `build.py` at 4c9d390 like the
+GIF above. The earlier cuts are [`pF-udSdBcPk`](https://www.youtube.com/watch?v=pF-udSdBcPk) (c1a4a45, the
+first reconstruction) and [`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (a76eb4c, before the
+vented hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes). All three
 are for the playlist "Autonomous CNT growth instrument: design progression".
 
 To use it in `design/growth/cad/model.py` (integration pass): replace the stand-in `heater` and

@@ -1,4 +1,4 @@
-# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+# Written by cad/library/alicat/_write_yaml.py from _mc.py, validation/*.json and design/growth/bom.csv; edit those, not this file.
 part_number: MC-100SCCM-D-DB9M
 vendor: Alicat Scientific
 vendor_slug: alicat
@@ -13,43 +13,644 @@ price_usd:
   date: '2026-12-09'
 used_in:
 - design/growth/bom.csv G28
+mass_g: 544
+mass_note: 'Alicat''s table (S1 p. 2): about 1.2 lb (about 0.5 kg) for 100 SCCM to 20 SLPM. The model is solid inside,
+  so its volume overstates the mass. The table''s 10 to 50 SCCM row is a smaller body (84.8 x 26.7 x 99.0 mm, A
+  8.5, about 1.1 lb) that this model does not cover.'
 units: mm
 frame: 'The datasheet''s front view: x along the flow, 0 at the inlet end face (valve side), 91.1 at the outlet
   end; y from the front (display) face 0 to the back 26.7; z from the bottom (mounting face) 0 to the top 103.3.'
 vendor_cad:
-  terms: 'No vendor STEP found: Alicat''s MC product page links none and alicat.com/support/cad-files/ returned
-    404 (2026-12-10); a web search found no published MC model. Reconstruction from the datasheet''s dimensioned
-    drawing.'
+  terms: 'No vendor STEP: Alicat''s CAD page returned 404 (2026-12-10) and no MC model is published. Reconstruction
+    from the vector drawing, calibrated photos and standards.'
   files: []
 drawing:
   url: https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf
-  note: Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2
+  note: Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2 (vector)
+sources:
+- id: S1
+  what: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025), table and p. 2 drawing (vector artwork: 1808 paths, five orthographic
+    views read at 1 pt = 1 mm)'
+  url: https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf
+- id: S2
+  what: Alicat DOC-SPECS-MC-LOW, M-MID, MW-MID, MC-HIGH (same artwork family; meter body width 60.3)
+  url: https://documents.alicat.com/specifications/DOC-SPECS-M-MID.pdf
+- id: S3
+  what: Alicat operating manual DOC-MANUAL-MPL rev 2, pp. 9, 10, 60 (power jack or top connector; DB9M pinout)
+  url: https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf
+- id: S4
+  what: 'Alicat store image MC-1SLPM-D (552 x 665 px), the one image for all 10 standard-configuration variants
+    (our three DB9M part numbers among them), so generic: mini-DIN, taller valve can'
+  url: https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png
+- id: S5
+  what: 'Alicat MC product image (600 x 600 px, alpha): DB-9 male on top (pasted in: the alpha channel has a separate
+    block there), short valve can'
+  url: https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp
+- id: S6
+  what: 'Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s; two used for the DB-9''s position'
+  url: https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp
+- id: S7
+  what: 'Instrumart MC image (928 x 990 px): locking-connector variant, short valve can'
+  url: https://www.instrumart.com/assets/mc-series-2020.jpg
+- id: S8
+  what: 'Alicat gas controller group image (1200 x 602 px): three MCs seen nearly from the front; two DB-9 units
+    used for the DB-9''s position (the third has a 15-pin connector)'
+  url: https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp
+- id: V1
+  what: Alicat, 'How To - Connect Fitting and Check for Leaks' (2012, older housing), 1:16 to 3:30
+  url: https://www.youtube.com/watch?v=LzN7iJQWUos
+- id: V2
+  what: 'ART by ALFA unboxing (2024): current housing on a larger body; back label 2:39, top with mini-DIN and DC
+    jack 2:40 to 2:51 (square-on at 2:40 and 2:41), turned in hand 1:37 to 3:07 (structure from motion)'
+  url: https://www.youtube.com/watch?v=J_Qvs3gdSlY
+- id: V3
+  what: 'Alicat, ''Tutorial - Rolamite Valve Swap'' (2017): T-8 Torx housing screws, 9/64 in. hex valve screws'
+  url: https://www.youtube.com/watch?v=7kTbmwezEU8
+method: 'Every feature read from the drawing''s vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing''s
+  height (100.39) disagrees with the table (103.3): camera fits to three product photos (focal length, pose and
+  principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised
+  by DZ = 2.913; structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14);
+  VGGT on CPU agrees at the 5 to 10 % level. Features the drawing does not settle (end-screw heights, FLOW label,
+  housing bottom) are back-projected from the fitted photos and corrected for each photo''s bias, measured on edges
+  of known position; the DB-9''s position comes from four units in S6 and S8 (S5''s connector is pasted in). Validation:
+  each reference photo refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
 reconstruction:
 - feature: overall W x D x H
   value_mm: 91.1 x 26.7 x 103.3
-  source: DOC-SPECS-MC-MID table
-  confidence: high
-- feature: process ports 1/8 NPT female, A 8.9 above the bottom, B 13.3 from the front (centered)
-  value_mm: 8.9; 13.35
-  source: DOC-SPECS-MC-MID table
-  confidence: high
-- feature: 'mounting: 2 x 8-32 UNC, 0.350 in. deep, bottom face; F 3.8 and G 56.5 from the outlet end, C 3.2 and
-    E 23.5 from the front'
-  value_mm: 3.8, 3.2; 56.5, 23.5
-  source: DOC-SPECS-MC-MID drawing (which edge is 'front' read from the third-angle view)
-  confidence: high (values), medium (orientation)
-- feature: flow body height, valve cap, electronics housing, display window, buttons
-  value_mm: 14.8 flow body; valve 24.5 dia to 54.4
-  source: scaled from the drawing, +-0.5 mm
+  source: S1 table (3.59 x 1.05 x 4.07 in.)
+  confidence: high (published, exact)
+- feature: process ports, 1/8-27 NPT female, A above the bottom, B from the front
+  value_mm: A 8.9; B 13.35
+  source: 'S1 table A 8.9 (0.35 in.); B 13.3 mm but 0.53 in. (13.46): the drawn center 13.33 to 13.38 and D/2 =
+    13.35 are used'
+  confidence: high (A exact; B within the table's own rounding)
+- feature: 'port thread envelope: 1:16 taper on diameter, 10.23 at the face, 10 deep; 90 deg countersink to 11.0;
+    7.47 bore beyond'
+  value_mm: 10.229; 10.0
+  source: ASME B1.20.1; S1 drawing (bold 7.47 circle); S4/S5 (bright countersink ring)
   confidence: medium
-- feature: NPT port as a 1:16 taper, 10 deep
-  value_mm: 10.0
-  source: ASME B1.20.1 taper; depth agent estimate (> L1 + makeup 7.4)
+- feature: 'mounting holes: 2 x 8-32 UNC x 8.89 deep in the bottom face at (W-F, C) and (W-G, E)'
+  value_mm:
+  - - 87.3
+    - 3.2
+  - - 34.6
+    - 23.5
+  source: S1 table C 3.2, E 23.5, F 3.8, G 56.5 (drawn 3.38, 23.49, 3.84, 56.68)
+  confidence: high (published)
+- feature: 'flow body: three stainless steel blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1),
+    0.25 edge breaks'
+  value_mm: 14.31; 30.837
+  source: S1 front view segment lines; S5 photo (seams); S1 p. 1 wetted materials (302, 303, 304, 316L, 430FR stainless,
+    no aluminum; the body's grade is not given)
+  confidence: high (x), medium (edge break)
+- feature: lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)
+  value_mm: 17.598; 17.66
+  source: 'S4, S5 and S7 camera fits 17.55 +- 0.11, 17.58 +- 0.08 and 17.59 +- 0.08 (drawn 14.69): see fitted'
+  confidence: high (photo fits agree)
+- feature: main block up to the housing (band), housing bottom
+  value_mm: 27.157
+  source: 'drawn 24.244 + DZ; the edge in S4, S5 and S7, bias-corrected: 27.13, 27.15, 27.09 (validation/label_bias.json)'
+  confidence: high
+- feature: 'FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering
+    engraved 0.1'
+  value_mm:
+    recess:
+    - 39.7
+    - 82.1
+    - 8.55
+    - 16.65
+    - 2.5
+    arrow:
+      z: 11.1
+      x0: 41.6
+      x_head: 74.0
+      x_tip: 79.8
+      shaft_w: 0.9
+      head_h: 3.2
+    text:
+      x_c: 60.0
+      z0: 12.4
+      cap: 2.8
+  source: 'S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json), less
+    each photo''s bias fitted to edges of known position (validation/label_bias.json): means of the three (x) and
+    of the two current units (z; S7''s older label sits 4 mm lower)'
+  confidence: medium (+-0.5)
+- feature: end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)
+  value_mm:
+    inlet:
+    - - 22.846
+      - 13.9
+    - - 3.766
+      - 3.8
+    outlet:
+    - - 3.996
+      - 13.9
+    - - 23.066
+      - 3.8
+  source: 'y from S1 side views; z back-projected from S4 (outlet), S5 and S7 (inlet), less each end face''s bias
+    from its bottom edge and port center (validation/label_bias.json): lower 3.79, 3.75, 3.89, upper 13.94, 13.69,
+    14.17, symmetric about the port axis; the drawn 3.4 and 11.2 belong to the short tier'
+  confidence: medium-high (z +-0.25)
+- feature: bottom square plate outline (seam), 12.95 square
+  value_mm:
+  - 14.306
+  - 27.234
+  - 6.867
+  - 19.836
+  source: S1 bottom view; V2 shows a plate there
   confidence: medium
-- feature: DB-9 male shell on the top face
-  value_mm: D-sub size
-  source: the drawing shows the mini-DIN option; DB-9 drawn to the D-sub standard at the DC-in position
-  confidence: low (unconfirmed)
+- feature: 'valve can: diameter, axis x, flat toward the housing, top, cap seam 6.99 below the top, two socket screws
+    on top'
+  value_mm:
+    d: 26.56
+    x: 20.016
+    flat_x: 30.369
+    top: 56.142
+    screws:
+    - - 20.244
+      - 3.151
+    - - 20.244
+      - 23.548
+  source: 'S1 top and front views; top raised by DZ (S5 fit 56.32 +- 0.12). S4 shows a taller can (68.9): a variant'
+  confidence: high (d, x), medium-high (top)
+- feature: 'housing: 60.26 x 26.7 x 76.14, vertical edges r 2.47, full-height channels front (1.02 deep) and back
+    (1.09)'
+  value_mm:
+    x:
+    - 30.837
+    - 91.1
+    z:
+    - 27.157
+    - 103.3
+    r: 2.47
+    channel_x:
+    - 34.615
+    - 87.323
+  source: S1 front, top and side views (vector)
+  confidence: high
+- feature: 'face plate and back plate: rounded rectangles r 3.14 in the channels, flush with the faces'
+  value_mm:
+  - 34.84
+  - 87.069
+  - 27.411
+  - 103.057
+  - 3.138
+  source: S1 front and top views
+  confidence: high
+- feature: 'display window: rounded rectangle r 0.88, recess 0.4'
+  value_mm:
+  - 39.017
+  - 82.979
+  - 55.009
+  - 87.924
+  - 0.876
+  source: S1 front view; validated by keypoints in S4, S5, S7 (rms 1.7 to 3.3 px). Recess depth guessed
+  confidence: high (outline), low (depth)
+- feature: 'six keys: rounded frustums 11.68 x 7.63 r 1.39 at the base to 11.00 x 6.84 r 1.14, 0.25 proud'
+  value_mm:
+    x_left:
+    - 41.161
+    - 55.184
+    - 69.123
+    z_bottom:
+    - 45.5
+    - 89.733
+  source: S1 front, top and side views
+  confidence: high (outline), medium (0.25 proud)
+- feature: logo key (backlight), 31.4 x 7.56, 0.1 proud
+  value_mm:
+  - 45.184
+  - 76.612
+  - 33.873
+  - 41.428
+  - 1.393
+  source: S1 front view; proud height guessed
+  confidence: high (outline), low (height)
+- feature: top cap seam (rounded rectangle r 0.45)
+  value_mm:
+  - 32.46
+  - 89.554
+  - 2.363
+  - 24.335
+  - 0.451
+  source: S1 top view
+  confidence: high
+- feature: 'DC power jack: bezel d 9.58, 6.4 bore, 2.0 center pin'
+  value_mm:
+  - 41.1
+  - 13.471
+  - 9.581
+  source: S1 top view; back-projected on three DB-9 units at 41.03 to 41.49 (validation/db9_check.json); S3 (2.1
+    mm center-positive plug)
+  confidence: high (x), medium-high (bezel, pin)
+- feature: housing end seams (y), Torx T8 screws (y, z) on both ends, lower inlet pair hidden by the valve
+  value_mm:
+    seam_y:
+      inlet: 12.785
+      outlet: 13.86
+    torx:
+      inlet:
+      - - 9.017
+        - 99.536
+      - - 17.684
+        - 99.536
+      - - 9.017
+        - 31.054
+      - - 17.684
+        - 31.054
+      outlet:
+      - - 9.017
+        - 99.424
+      - - 17.684
+        - 99.424
+      - - 9.017
+        - 31.054
+      - - 17.684
+        - 31.054
+  source: S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by
+    symmetry; S4 puts the outlet four within 0.2 mm (validation/label_check.json)
+  confidence: high (outlet), medium (inlet lower pair)
+- feature: 'outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)'
+  value_mm:
+  - 13.351
+  - 50.7
+  source: S1 front, top and side views; S4
+  confidence: high
+- feature: 'DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins,
+    4-40 jack posts 24.99 apart'
+  value_mm:
+    x: 71.8
+    shell_top_above_H: 4.6
+    posts_top_above_H: 5.1
+  source: 'x: four DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected
+    onto the connector''s mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15,
+    71.13, 72.21); S5''s connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10); the four real units''
+    post tops 4.53 to 5.37 (mean 4.88 +- 0.10). D-sub standard sizes. The drawing shows the mini-DIN option with
+    a connector window centered at 62.7'
+  confidence: medium (x +-0.7, heights +-0.3), low (which side the D's wide face is on)
+fitted:
+- dimension: overall width W
+  published: 91.1
+  drawn_S1: 91.253
+  photo_fits: null
+  model: 91.1
+  uncertainty: exact
+  model_vs_published_pct: 0.0
+  basis: table; the drawing's horizontal scale reference
+- dimension: overall depth D
+  published: 26.7
+  drawn_S1: 26.658
+  photo_fits: null
+  model: 26.7
+  uncertainty: exact
+  model_vs_published_pct: 0.0
+  basis: table; the side views' scale reference
+- dimension: overall height H (top face)
+  published: 103.3
+  drawn_S1: 100.387
+  photo_fits:
+    S5: 104.80 +- 0.15
+    S4: 103.59 +- 0.44
+    S7: 103.01 +- 0.10
+  model: 103.3
+  uncertainty: exact (103.3 mm and 4.07 in. bound it to 103.25 to 103.35)
+  model_vs_published_pct: 0.0
+  basis: table; reproduced by raising everything above the lower tier by DZ = 2.913 (free photo fits 103.0 to 104.8)
+- dimension: port height A
+  published: 8.9
+  drawn_S1: 8.883
+  photo_fits: null
+  model: 8.9
+  uncertainty: exact
+  model_vs_published_pct: 0.0
+  basis: table (0.35 in.)
+- dimension: port from the front B
+  published: 13.3
+  drawn_S1: 13.33
+  photo_fits: null
+  model: 13.35
+  uncertainty: +-0.05
+  model_vs_published_pct: 0.38
+  basis: table 13.3 mm vs 0.53 in. (13.46); centered
+- dimension: mounting C, E, F, G
+  published: 3.2, 23.5, 3.8, 56.5
+  drawn_S1: 3.38, 23.49, 3.84, 56.68
+  photo_fits: null
+  model: 3.2, 23.5, 3.8, 56.5
+  uncertainty: exact
+  basis: table (mm)
+- dimension: lower tier top (z_fb)
+  published: null
+  drawn_S1: 14.685
+  photo_fits:
+    S5: 17.58 +- 0.08
+    S4: 17.55 +- 0.11
+    S7 (used in no earlier fit): 17.59 +- 0.08
+    S5 shift model: 16.891
+  model: 17.598
+  uncertainty: +-0.15
+  basis: photo fits; the drawing's tier is 2.9 short (the one correction to the drawing)
+- dimension: housing bottom (z_ub)
+  published: null
+  drawn_S1: 24.244
+  photo_fits:
+    S5 shape fit: 26.72 +- 0.15
+    S4 shape fit: 27.15 +- 0.20
+    S7 shape fit: 26.76 +- 0.09
+    S4 edge, less its bias: 27.13
+    S5 edge, less its bias: 27.15
+    S7 edge, less its bias: 27.09
+  model: 27.157
+  uncertainty: +-0.2
+  basis: drawn + DZ; the edge between the black housing and the main block, back-projected on y = 0 and corrected
+    for each photo's bias (validation/label_bias.json), agrees across the three photos to 0.06; the shape fits constrain
+    this height only weakly
+- dimension: housing height (z_top - z_ub)
+  published: null
+  drawn_S1: 76.143
+  photo_fits:
+    S5: 78.08
+    S4: 76.44
+    S7: 76.25
+    SfM (V2): 76.60 +- 0.50
+  model: 76.143
+  uncertainty: +-0.5
+  basis: drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 taller, but its
+    free H, 104.8, contradicts the table
+- dimension: valve can top (z_vt)
+  published: null
+  drawn_S1: 53.229
+  photo_fits:
+    S5: 56.32 +- 0.12
+    S7: 55.82 +- 0.09
+    S4 (taller can variant): 68.94 +- 0.33
+  model: 56.142
+  uncertainty: +-0.3
+  basis: drawn + DZ (S5 56.32 within 0.18)
+- dimension: valve can diameter
+  published: null
+  drawn_S1: 26.56
+  photo_fits: null
+  model: 26.56
+  uncertainty: +-0.1
+  basis: drawn (top view circle)
+- dimension: housing length along x
+  published: 60.3
+  drawn_S1: 60.364
+  photo_fits: null
+  model: 60.263
+  uncertainty: +-0.1
+  model_vs_published_pct: -0.06
+  basis: S2 meter width 60.3; drawn 60.364 x SX
+- dimension: display window (w x h)
+  published: null
+  drawn_S1: 44.035 x 32.915
+  photo_fits: null
+  model: 43.961 x 32.915
+  uncertainty: +-0.1
+  basis: drawn; keypoint rms 1.7 px on S5 (0.4 mm)
+- dimension: DB-9 center x
+  published: null
+  drawn_S1: 62.72 (connector window, mini-DIN drawing)
+  photo_fits:
+    S8 top-center unit (pose; jack ratio):
+    - 72.15
+    - 72.11
+    S8 lower-left unit (pose): 71.13
+    S6 right unit (silhouette fit; keypoints only):
+    - 72.21
+    - 70.58
+    S6 middle unit (keypoints only): 71.43
+    S5 (connector pasted in; free fit, keypoints only):
+    - 66.429
+    - 66.38
+  model: 71.8
+  uncertainty: +-0.7
+  basis: mean of the three units whose DC jack back-projects onto its drawn x (validation/db9_check.json); S5's
+    connector is a pasted-in block, 5.4 mm left of the real units'
+- dimension: DB-9 shell top above H
+  published: null
+  drawn_S1: null
+  photo_fits:
+    S5 free: 4.52 +- 0.03
+    S5 shift: 4.58 +- 0.04
+  model: 4.6
+  uncertainty: +-0.3
+  basis: S5 fits
+- dimension: DB-9 jack post top above H
+  published: null
+  drawn_S1: null
+  photo_fits:
+    S5 free: 5.01 +- 0.03
+    S5 shift: 5.10 +- 0.04
+    real units, keypoint cameras (S6, S8; 8 posts): 4.88
+  model: 5.1
+  uncertainty: +-0.3
+  basis: S5 fits (its connector is pasted in); the four real units' posts read 4.53 to 5.37, mean 4.88 +- 0.10
+- dimension: flow-body end screws z (lower, upper)
+  published: null
+  drawn_S1: 3.38, 11.18 (inlet); 3.18, 10.98 (outlet)
+  photo_fits:
+    S7 inlet, less its bias:
+    - 3.89
+    - 14.17
+    S5 inlet, less its bias:
+    - 3.75
+    - 13.69
+    S4 outlet, less its bias:
+    - 3.79
+    - 13.94
+  model: 3.8, 13.9
+  uncertainty: +-0.25
+  basis: back-projected on the end faces, less each face's bias fitted to its bottom edge and port center (validation/label_bias.json);
+    means 3.81 and 13.93, centered on the port axis (8.9)
+- dimension: 'housing outlet end: Torx z (upper, lower), plug z'
+  published: null
+  drawn_S1: 99.42, 31.06; 50.70 (side view, heights mapped between the tier top and H)
+  photo_fits:
+    'S4 (less the face''s bias: its top edge and bottom seam read 0.52 to 0.82 high)':
+    - 99.49
+    - 30.88
+    - 50.67
+  model: 99.42, 31.06; 50.70
+  uncertainty: +-0.2
+  basis: back-projected on x = 91.1 (validation/label_check.json); across the face the screws read y 8.77 to 9.00
+    and 17.46 (model 9.02, 17.68), the plug 13.34 (13.35)
+- dimension: housing end seam y (inlet, outlet)
+  published: null
+  drawn_S1: 12.785, 13.86
+  photo_fits:
+    S4 outlet:
+    - 13.36
+    - 13.46
+    S7 inlet (end too dark to settle): 12.8 to 15.3
+  model: 12.785, 13.86
+  uncertainty: +-0.5
+  basis: left as drawn, within 2 % of D; S4 runs the outlet seam through the plug (y 13.35), and the drawn inlet
+    seam mirrors the outlet one about mid-depth, so one side view may show it mirrored
+- dimension: FLOW recess (x0, x1, z0, z1)
+  published: null
+  drawn_S1: null
+  photo_fits:
+    S4:
+    - 39.31
+    - 81.25
+    - 8.22
+    - 16.62
+    S5:
+    - 39.84
+    - 82.87
+    - 8.85
+    - 16.68
+    S7 (older label, 4 mm lower):
+    - 39.82
+    - 82.29
+    - 4.06
+    - 12.8
+  model:
+  - 39.7
+  - 82.1
+  - 8.55
+  - 16.65
+  uncertainty: +-0.5
+  basis: 'back-projected on y = 0 with the validated cameras (validation/label_check.json), less each photo''s bias
+    fitted to the block seam, outlet edge, tier seam and bottom edge (x: -0.04 to -0.88, z: +0.09 to +0.39; validation/label_bias.json);
+    the means'' spread is 0.06 to 1.6'
+validation:
+  tool: '_validate.py validation/views.json (photos not committed: their URLs are in sources and views.json)'
+  views:
+  - id: S5
+    image_px: &id002
+    - 600
+    - 600
+    f_px: 2069.4
+    f_sd_px: 23.1
+    principal_point_px: &id001
+    - 488.6
+    - 149.6
+    camera_distance_mm: 521.9
+    iou: 0.9944
+    kp_rms_px: 1.7
+    kp_max_px: 3.17
+    kp_px:
+      disp_tl: 1.25
+      disp_tr: 3.17
+      disp_br: 1.87
+      disp_bl: 2.09
+      btn_t1: 1.87
+      btn_t2: 1.24
+      btn_t3: 0.19
+      btn_b1: 1.97
+      btn_b2: 1.34
+      btn_b3: 0.72
+      port_in: 0.97
+    sil_rms_px: 1.26
+    sil_median_px: 0.49
+    excluded:
+    - DB-9 male
+    overrides: {}
+  - id: S4
+    image_px: &id004
+    - 552
+    - 665
+    f_px: 8770.0
+    f_sd_px: 143.4
+    principal_point_px: &id003
+    - 1501.4
+    - 1427.5
+    camera_distance_mm: 1599.6
+    iou: 0.996
+    kp_rms_px: 3.33
+    kp_max_px: 5.68
+    kp_px:
+      disp_tl: 1.03
+      disp_tr: 3.55
+      disp_br: 4.41
+      disp_bl: 3.76
+      btn_t1: 1.72
+      btn_t2: 2.51
+      btn_t3: 2.64
+      btn_b1: 2.4
+      btn_b2: 2.37
+      btn_b3: 5.68
+      port_out: 3.85
+    sil_rms_px: 0.94
+    sil_median_px: 0.52
+    excluded:
+    - DB-9 male
+    overrides:
+      VALVE_TOP: 68.9
+  - id: S7
+    image_px: &id006
+    - 928
+    - 990
+    f_px: 4388.2
+    f_sd_px: 31.6
+    principal_point_px: &id005
+    - 1131.3
+    - 399.7
+    camera_distance_mm: 555.4
+    iou: 0.9956
+    kp_rms_px: 2.35
+    kp_max_px: 2.76
+    kp_px:
+      disp_tl: 2.02
+      disp_bl: 2.71
+      btn_t1: 2.56
+      btn_t2: 1.79
+      btn_t3: 1.89
+      btn_b1: 2.76
+      btn_b2: 2.25
+      btn_b3: 2.41
+      port_in: 2.58
+    sil_rms_px: 1.91
+    sil_median_px: 0.71
+    excluded:
+    - DB-9 male
+    overrides: {}
+  previous_model_S5:
+    iou: 0.8928
+    kp_rms_px: 4.86
+    sil_rms_px: 10.44
+intrinsics:
+  S5:
+    f_px: 2069.4
+    f_sd_px: 23.1
+    principal_point_px: *id001
+    image_px: *id002
+    distortion: none fitted (product photos)
+  S4:
+    f_px: 8770.0
+    f_sd_px: 143.4
+    principal_point_px: *id003
+    image_px: *id004
+    distortion: none fitted (product photos)
+  S7:
+    f_px: 4388.2
+    f_sd_px: 31.6
+    principal_point_px: *id005
+    image_px: *id006
+    distortion: none fitted (product photos)
+  V2 (video, pycolmap self-calibrated):
+    f_px:
+      back face and top model (28 images, 0.429 px): 885.4
+      front face model (34 images, 0.757 px): 894.0
+    k1:
+      back face and top model: -0.006
+      front face model: -0.0083
+    camera_model: SIMPLE_RADIAL
+    principal_point_px: fixed at the image center
+    image_px:
+    - 1920
+    - 1080
+    record: validation/sfm/README.md
+  V2 (VGGT-1B on CPU, not used):
+    f_px_median_full_frames: 978
+    f_px_range_full_frames:
+    - 969
+    - 997
+    note: 7 to 10 % longer than pycolmap's; 1695 to 2015 px with the background blanked
+    record: validation/sfm/vggt/README.md
 datums:
   ports:
     inlet:
@@ -84,7 +685,7 @@ datums:
     holes_8-32_8.89deep:
     - - 87.3
       - 3.2
-    - - 34.6
+    - - 34.599999999999994
       - 23.5
   display_normal:
   - 0.0
@@ -93,9 +694,24 @@ datums:
   connector:
     type: DB-9 male
     point:
-    - 52.6
+    - 71.8
     - 13.35
-    - 110.2
+    - 107.89999999999999
+    axis:
+    - 0.0
+    - 0.0
+    - 1.0
+    jack_posts: 4-40 UNC, 24.99 apart along x
+  power_jack:
+    type: 2.1 mm DC barrel, center positive
+    point:
+    - 41.1
+    - 13.47
+    - 103.3
+    axis:
+    - 0.0
+    - 0.0
+    - 1.0
   envelope:
   - 91.1
   - 26.7
@@ -104,26 +720,38 @@ joints:
 - 'Process ports: Swagelok SS-400-1-2 (1/8 NPT male) made up 7.39 mm into the tapered port, PTFE tape.'
 - 'Mounting: 2 x 8-32 socket head screws from behind the panel through a 6061 spacer (G77) into the base holes (8.89
   mm thread).'
+- 'DB-9: female cable connector with 4-40 jack screws onto the two posts.'
 fidelity:
-  compared_to: Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2
+  compared_to: S1 table and drawing; photos S4, S5, S7
   source_used: drawing
   result:
   - feature: overall W
     catalog_mm: 91.1
     model_mm: 91.1
     diff_pct: 0.0
-    measured: bbox X
+    measured: bbox X up to the outlet end face (the plug stands 1.6 proud)
   - feature: overall D
     catalog_mm: 26.7
     model_mm: 26.7
     diff_pct: 0.0
-    measured: bbox Y
-  - feature: overall H (body, below the DB-9 shell)
+    measured: bbox Y from the front face (keys stand 0.25 proud)
+  - feature: overall H
     catalog_mm: 103.3
     model_mm: 103.3
     diff_pct: 0.0
-    measured: envelope datum; see note
-  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
-not_faithful: DB-9 shell position and size are from the D-sub standard (the drawing shows the mini-DIN option);
-  internal flow path not drawn
-render: render.png (cad/library/swagelok/_write_yaml.py --render)
+    measured: top face (the DB-9 rises 5.1 above it)
+  bbox_mm:
+    x:
+    - -0.0
+    - 92.702
+    y:
+    - -0.25
+    - 26.7
+    z:
+    - -0.0
+    - 108.4
+  visual: silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)
+not_faithful: Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed
+  logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; valve
+  can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can.
+render: 'render.png: python ../_render.py still render.png --label "Alicat MC-100SCCM-D-DB9M (reconstruction)"'

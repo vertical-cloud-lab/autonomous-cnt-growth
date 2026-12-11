@@ -131,7 +131,8 @@ def main() -> int:
     fy = (bb["forest"].ymin + bb["forest"].ymax) / 2
     flange_face = bb["viewport_flange"].ymax - fy
     glass_t = bb["viewport_glass"].ylen
-    shift = glass_t * (1 - 1 / ip.n_fs) + ip.kg3_t * (1 - 1 / ip.n_kg3) + ip.bp_t * (1 - 1 / ip.n_bp)
+    n_glass = getattr(ip, "n_kodial", ip.n_fs)   # the G17 viewport (VPZL-450) is Kodial glass, not fused silica
+    shift = glass_t * (1 - 1 / n_glass) + ip.kg3_t * (1 - 1 / ip.n_kg3) + ip.bp_t * (1 - 1 / ip.n_bp)
     lens_front = ip.lens_wd + shift
     need = flange_face + ip.filt_len + ip.min_standoff
     add("IF-05", "telecentric lens working distance reaches the forest through the growth viewport",

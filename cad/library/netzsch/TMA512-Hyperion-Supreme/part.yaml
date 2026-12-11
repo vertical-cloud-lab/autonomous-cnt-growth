@@ -1,53 +1,1404 @@
-# NETZSCH TMA 512 Hyperion Supreme (BOM M92): sources and facts only, not modeled.
+# NETZSCH TMA 512 Hyperion Supreme (BOM M92): reconstruction rev A. Generated from fit/*.json and build.py by the
+# reconstruction run; prose fields are hand-written. Third-party images are never committed: cite by URL and time.
 vendor: NETZSCH-Geraetebau GmbH
 model: TMA 512 Hyperion Supreme
-part_number: "TMA 512 Hyperion Supreme with the SiC furnace and the H2Secure box (NETZSCH's order code is not public)"
-bom_line: M92
+part_number: TMA 512 Hyperion Supreme with the SiC furnace and the H2Secure box (NETZSCH's order code is not public)
+bom_line: M92 (option)
 link: https://analyzing-testing.netzsch.com/en/products/thermomechanical-analysis-tma/tma-512-hyperion-supreme
-status: >-
-  Not reconstructed. NETZSCH publishes no external dimensions for the TMA 512 (brochure and
-  technical specifications checked 2026-12-10), no CAD and no dimensioned drawing, so a model scaled
-  from photos would have no absolute size. The list under `needed` would unblock it.
-why_this_model: >-
-  M92 asks for pushrod penetration and 3-point bending from 1 mN to 4 N over 5 mm in up to 100 %
-  hydrogen. The Supreme reaches 4 N without added weights (the Select 3 N) and has the 5000 um
-  range, and with the SiC furnace and the H2Secure box it runs in hydrogen up to 100 % (S1 p.5, p.9).
-cad_source:
-  level: none
-  note: "No vendor CAD, no drawing, no published dimensions. Nothing of NETZSCH's is committed; the PDFs are cited by URL and sha256."
+status: 'Reconstructed, rev A (2026-12-10): parametric CadQuery model fitted jointly to four reference views (two brochure
+  renders, two video frames) plus one raised-state frame for the hoist; see RECONSTRUCTION.md.'
+why_this_model: M92 asks for pushrod penetration and 3-point bending from 1 mN to 4 N over 5 mm in up to 100 % hydrogen.
+  The Supreme reaches 4 N without added weights (the Select 3 N) and has the 5000 um range, and with the SiC furnace and
+  the H2Secure box it runs in hydrogen up to 100 % (S1 p.5, p.9).
+cad_source: {level: reconstruction, note: 'No vendor CAD, drawing or site-preparation sheet is public. Nothing of NETZSCH''s
+    is committed: PDFs are cited by URL and sha256, video frames by URL and timestamp.'}
+frame: x to the instrument's right seen from the front, y from the body's front face toward the back, z up from the bench;
+  origin on the bench at the body's left-right center, in the plane of the front face. mm.
+published: {W: 600.0, D: 600.0, H: 650.0, mass_kg: 86.0, source: S3 p.25, matched: W and D exactly (model inputs); H only
+    as a consistency bound (height_conflict)}
 sources:
-  - id: S1
-    what: "NETZSCH brochure, TMA 512 Hyperion Series, English (0426), 25 pages"
-    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/c/c/7/a/cc7aeb35bec3058eecf40f9c45b0a077ad7a534a/TMA_512_Hyperion_en_web.pdf
-    sha256: 09893a4b50b284e1f0a78fbf0f0afb11336a1c282e65f91ff23fa1932f7bde82
-  - id: S1-de
-    what: "the same brochure in German (the link on BOM line M92)"
-    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf
-    sha256: d4cd190216d8c96c618d8b9b31c0ca7444915a495be4079d4188c18def67616f
-  - id: S2
-    what: "NETZSCH Technical Specifications, TMA 512 Hyperion Series (one page)"
-    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/2/7/b/0/27b0844f8d0f882719b0891d0e441676585e8f03/Technical_Specifications_en_TMA_512_Hyperion_Series.pdf
-    sha256: 584de137562693df07956c0a842574abe585b9079e118746c9281aac57b6a9e7
+- {id: S1, what: 'NETZSCH brochure, TMA 512 Hyperion Series, English (0426), 25 pages', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/c/c/7/a/cc7aeb35bec3058eecf40f9c45b0a077ad7a534a/TMA_512_Hyperion_en_web.pdf',
+  sha256: 09893a4b50b284e1f0a78fbf0f0afb11336a1c282e65f91ff23fa1932f7bde82, gives: 'p.1 cover render (view V1: Supreme,
+    SiC furnace active, steel furnace parked; the image''s alpha channel is the silhouette), p.9 render (view V2: Select
+    with the H2Secure set-up: gas column, H2Secure box with the ZIROX H2/O2 sensor, H2 supply), features and options. p.9
+    text: H2 "is connected to the special H2 gas inlet on the rear of the TMA with integrated safety valves"; "TMA exhaust
+    gas flow is monitored for H2 and O2 concentrations"; the H2Secure Box is a "central communication box to control signals
+    and allow or restrict gas flows". p.5: vacuum-tight connections; the Supreme has one MFC, upgradable to four gases',
+  confidence: high for features and proportions (vendor renders); renders can differ from shipped units}
+- {id: S1-de, what: the same brochure in German (the link on BOM line M92), url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf',
+  sha256: d4cd190216d8c96c618d8b9b31c0ca7444915a495be4079d4188c18def67616f, gives: same renders}
+- {id: S2, what: 'NETZSCH Technical Specifications, TMA 512 Hyperion Series (one page)', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/2/7/b/0/27b0844f8d0f882719b0891d0e441676585e8f03/Technical_Specifications_en_TMA_512_Hyperion_Series.pdf',
+  sha256: 584de137562693df07956c0a842574abe585b9079e118746c9281aac57b6a9e7, gives: 'top-loading design, double motorized
+    hoist (Supreme), force and displacement ranges; no dimensions'}
+- {id: S3, what: 'NETZSCH Japan, TMA Series brochure (2026-07), 32 pages, Japanese', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/9/a/f/e/9afe13dc3cdbc1600876275288f018080b41374d/TMA%20Series_jp_P32_202607_web.pdf',
+  sha256: a6dce0a489686f9b3e373d0237c66ea6a5ff1d00d17789e227031ddccaed42c1, gives: 'p.25 TMA 512 Select/Supreme table: W
+    x D x H 600 x 600 x 650 mm, 86 kg (the only published size)', confidence: 'high for W and D; H is not defined (furnace
+    closed? which furnace? cap?)'}
+- {id: S4, what: 'NETZSCH Japan, TMA 402 F1/F3 Hyperion catalog (2021-04-01), distributor copy', url: 'https://www.endokagaku.co.jp/catalog/wp-content/uploads/2024/08/netzsch_TMA402F1_F3_Hyperion_catalog.pdf',
+  sha256: 05a232c96a90064c56ba1113d81e99d08f02fb4a929d128698e697040c15fa0c, gives: 'predecessor: 600 x 700 x 650 (900) mm,
+    83 kg, i.e. 250 mm more with the furnace open (the hoist travel prior, now replaced by S5 0:09)', confidence: context
+    only}
+- id: S5
+  what: 'YouTube, NETZSCH Analyzing & Testing: "Maximum Versatility, Minimal Effort - Discover the New TMA 512 Hyperion
+    Series by NETZSCH" (2025-07-03, 14:14, 1920 x 1080, 50 fps)'
+  url: https://www.youtube.com/watch?v=vyrlophdTXE
+  fetched: through the lab Pi (blocked-site-search); frames and audio kept in /tmp only
+  timestamps: {'0:09': 'raised and swapped: steel furnace (black hose) over the sample, SiC furnace parked left, lift column
+      under the carrier (view V9: hoist travel, column, swivel axis)', '7:36-7:40': 'closed with the steel furnace active:
+      its lower ring sits just above the deck inside the wire guard', '7:45': 'transcript: "I just have to move up the furnace
+      and then swivel it to the right and then we have the silicon carbide furnace which becomes active" (lift, then swivel)',
+    '7:46-7:54': 'the swivel by hand at full lift: white carrier tower, dark lift column under it, both furnaces with finned
+      caps, thin sample holder under the active position', '7:50': 'SiC furnace raised over the sample: the holder tube
+      (Ø15 +/- 1.5) with its rim 40 +/- 3 mm under the furnace''s underside, the pushrod''s dark tip about 6 mm above the
+      rim, and a stainless neck (Ø28.2 x 25.4 +/- 1 mm) under each furnace''s bore; scale from the furnace ring', '13:43.6': 'b-roll,
+      front-left close-up of the body (view V7)', '13:47.9-13:56.3': 'b-roll, the hoist rising at a steady rate until the
+      shot ends (fit/lift_track.json)', '13:45': 'b-roll, base and plinth detail'}
+  confidence: high (real unit); frame-to-frame lens changes, so each frame gets its own camera
+- id: S6
+  what: 'YouTube, NETZSCH Analyzing & Testing: "The NETZSCH TMA 512 Hyperion(R): Measuring both the Thermal and the Mechanical
+    Properties" (2025-07-30, 2:08, 1920 x 1080, 25 fps)'
+  url: https://www.youtube.com/watch?v=voRa1muFE5o
+  fetched: through the lab Pi; frames in /tmp only
+  timestamps: {'0:06': 'Select, front three-quarter', '0:21': Select with the H2Secure column, '0:24': 'Select, furnace
+      detail', '1:50.5': 'Select, front-left three-quarter (view V8)'}
+  confidence: high (real unit)
+- {id: S7, what: 'NETZSCH, Accessories for DIL and TMA (English catalog)', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/f/8/b/e/f8bef0ac0bf88ff5e226383e720a46e098577bba/Accessories_DIL_TMA_E.pdf',
+  sha256: df213d1856076c38c6350904ae7db89eb2d8827af940bfc61767353381180789, gives: 'sample holder families (fused silica,
+    alumina) for context; no TMA 512 dimensions'}
+- id: S8
+  what: 'YouTube, NETZSCH Analyzing & Testing: "The Latest in Simultaneous Thermal Analysis (STA) - H2Secure - Measurements
+    in a Hydrogen Atmosphere" (6:20)'
+  url: https://www.youtube.com/watch?v=M6xtjjmioGc
+  fetched: through the lab Pi; frames in /tmp only
+  timestamps: {'3:18-3:36': '"Set up H2Secure" on the STA 509 Jupiter (same housing family): 1 hydrogen gas supply (a cabinet
+      beside the instrument), 2 optimized gas path (a column with an arm over the furnace), 3 continuous monitoring, 4 the
+      H2Secure Box beside the instrument'}
+  confidence: 'context: the same H2Secure set-up on another NETZSCH instrument'
+- id: S9
+  what: 'YouTube, NETZSCH Analyzing & Testing: "H2 Secure by NETZSCH - Your Hydrogen partner in thermal analysis" (0:32)'
+  url: https://www.youtube.com/watch?v=ZHfM9qoDs3w
+  fetched: through the lab Pi; frames in /tmp only
+  timestamps: {'0:07-0:20': 'an STA from the rear: "Gas inlet with magnetic safety valves" on the rear panel, "Defined gas
+      path", "Real-time monitoring of H2/O2 concentrations"'}
+  confidence: context only (an STA, not the TMA 512)
+- id: S10
+  what: 'YouTube, NETZSCH Analyzing & Testing: "NETZSCH TECH TALK Summer 2025" (34:32, TMA 512 from 19:20)'
+  url: https://www.youtube.com/watch?v=vs441l8hyrs
+  fetched: through the lab Pi, 480p; frames in /tmp only
+  timestamps: {'21:00-21:40': 'operating principle: furnace, sample, pushrod, force sensor and actuator, displacement transducer
+      (schematic)', '23:00-23:40': holder with the green sample container, '27:01-27:07': 'the raised furnaces turned by
+      hand; both housings SiC-sized with finned caps, the second with the black hose; the tower stays', '30:20': the H2Secure
+      set-up (as S1 p.9), '33:40': '"LabV-ready" badge'}
+  confidence: high (real unit), low resolution
+- {id: X1, what: 'NETZSCH Japan TMA 512 brochure ver1.0 (Japanese): NOT a size source', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/d/1/e/c/d1ece5e21f5bc51238aed4eaab62fd794dcb6a2b/TMA_512_Hyperion_ver1.0_jp_P32_%E9%80%81%E4%BB%98%E7%94%A8.pdf',
+  note: 'its p.27 "240 x 430 x 815.5 mm, 40 kg" belongs to the TMA 4000 SE/SA; search engines attribute it to the TMA 512'}
 facts:
-  design: {value: "top-loading", source: S2}
-  furnace_hoist: {value: "double, motorized (Supreme); single, motorized on the Select (double optional)", source: S2}
-  furnaces: {value: "steel -150 to 1000 C; IC with Intracooler -70 to 450 C; SiC RT to 1500/1600 C; copper -150 to 500 C and water vapor RT to 1250 C (Supreme only)", source: "S1 p.4"}
-  furnace_change: {value: "with two furnaces, changing to the second one takes a few minutes", source: "S1 p.5"}
-  force: {value: "0.001 N to 4 N without added weights (Select: 3 N); resolution < 0.01 mN", source: S2}
-  measuring_ranges: {value: "500 um (+/-250 um) at 0.125 nm; 5000 um (+/-2500 um) at 1.25 nm", source: S2}
-  modes: {value: "expansion, penetration, 3-point bending, tension", source: S2}
-  sample_3pb: {value: "length 24 mm, width 5 mm, free bending length 5, 10 or 20 mm", source: "S1 p.7"}
-  sample_tension: {value: "length 30 mm, width 6 or 8 mm, thickness 1 mm", source: "S1 p.7"}
-  sample_holders: {value: "fused silica to 1100 C, alumina to 1600 C", source: S2}
-  hydrogen: {value: "up to 100 % H2 with the SiC furnace and the H2Secure box. H2 from a generator or cylinder is connected to the special H2 gas inlet, with rated safety valves; the TMA exhaust gas flow is monitored for H2 and O2; the H2Secure box is the central communication box", source: "S1 p.5, p.9"}
-  atmospheres: {value: "inert, oxidizing, reducing, vacuum; vacuum-tight connections; MFC for up to four gases on the Supreme", source: "S1 p.5, S2"}
-  interface: {value: "touch display that starts a measurement prepared in Proteus; LED light bar that shows the status from a distance", source: "S1 p.4, p.6"}
-needed:
-  - "External dimensions and mass, the furnace hoist travel and the sample height with the furnace raised: NETZSCH's installation or site-preparation sheet."
-  - "A dimensioned view or CAD of the measuring head and the 3-point bending holder."
-  - "Whether the hydrogen rating extends to hydrocarbons (C2H2, C2H4) at growth temperature (BOM M92 note)."
-  - "Whether Proteus can start a stored method from a command line or API once a robot has loaded the sample."
-automation_notes:
-  - "The furnace hoist is motorized, so software can raise the furnace for a robot. The DMA 850's hood is swung by hand (cad/library/ta-instruments/DMA850)."
-  - "The 3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size; the DMA 850 takes the span plus an overhang."
-  - "Hydrogen to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He)."
+  design: {value: top-loading, source: S2}
+  furnace_hoist: {value: 'double, motorized (Supreme); single, motorized on the Select (double optional)', source: S2}
+  furnaces: {value: steel -150 to 1000 C; IC with Intracooler -70 to 450 C; SiC RT to 1500/1600 C; copper -150 to 500 C
+      and water vapor RT to 1250 C (Supreme only), source: S1 p.4}
+  furnace_change: {value: 'with two furnaces, changing to the second one takes a few minutes', source: S1 p.5}
+  force: {value: '0.001 N to 4 N without added weights (Select: 3 N); resolution < 0.01 mN', source: S2}
+  measuring_ranges: {value: 500 um (+/-250 um) at 0.125 nm; 5000 um (+/-2500 um) at 1.25 nm, source: S2}
+  modes: {value: 'expansion, penetration, 3-point bending, tension', source: S2}
+  sample_3pb: {value: 'length 24 mm, width 5 mm, free bending length 5, 10 or 20 mm', source: S1 p.7}
+  sample_tension: {value: 'length 30 mm, width 6 or 8 mm, thickness 1 mm', source: S1 p.7}
+  sample_holders: {value: 'fused silica to 1100 C, alumina to 1600 C', source: S2}
+  hydrogen: {value: up to 100 % H2 with the SiC furnace and the H2Secure box; H2 from a generator or cylinder to the special
+      H2 gas inlet with rated safety valves; exhaust monitored for H2 and O2, source: 'S1 p.5, p.9'}
+  atmospheres: {value: 'inert, oxidizing, reducing, vacuum; vacuum-tight; MFC for up to four gases on the Supreme', source: 'S1
+      p.5, S2'}
+  gas_connections: {value: 'vacuum-tight; the H2 inlet with integrated safety valves is on the rear; the TMA''s exhaust
+      is monitored for H2 and O2 (in the p.9 render a tube runs from the H2/O2 sensor to the left-side port); the Supreme
+      has one MFC, upgradable to four gases', source: 'S1 p.5, p.9'}
+  data_platform: {value: badged "LabV-ready" (a laboratory data platform); whether that gives command access (REQ-511) is
+      not stated, source: 'S10 33:40'}
+  interface: {value: touch display that starts a measurement prepared in Proteus; LED light bar shows the status, source: 'S1
+      p.4, p.6'}
+method:
+  summary: 'Joint least-squares fit of about 60 dimensions and four pinhole cameras (focal length, pose, k1 on video frames)
+    to 183 hand-measured points, edge lines, cylinder limbs and one-sided bounds (fit/fit.py, fit/landmarks.yaml), with
+    weak priors from a first reading of the sources and the published 600 x 600 mm footprint. Then a silhouette check: the
+    CadQuery model tessellated and projected through each fitted camera, compared with the render''s alpha mask or a SAM
+    2.1 mask (fit/silhouette.py). The raised state comes from a separate pose fit to S5 0:09 (fit/v9_hoist.py), checked
+    by its own silhouette (fit/v9_silhouette.py); the holder and necks from S5 7:50.'
+  joint_fit:
+    dof: 163
+    normalized_residual_sd: 0.666
+    views: [V1, V7, V2, V8]
+  uncertainty: sd = sqrt(sd_fit^2 + sys_camera^2). sd_fit is from the Jacobian, scaled by max(1, chi2/dof); sys_camera is
+    the largest shift when V7's intrinsics are tied to the SfM self-calibration (fit/sfm_check.py, three variants).
+  sfm:
+    what: COLMAP on 44 frames of the V7 shot (S5 13:43.6 to 13:47.9), shared SIMPLE_RADIAL camera
+    result:
+      frames: S5 13:43.6 to 13:47.9, 44 frames at 10 fps
+      camera_model: SIMPLE_RADIAL, principal point at the center
+      full_ba: {f: 2710.5, k1: -0.1295, points: 2948, observations: 44833, mean_reproj_px: 0.33, median_reproj_px: 0.24}
+      rotation_only_ba: {f: 2728.2, k1: -0.3036, mean_reproj_px: 2.08, median_reproj_px: 1.08}
+    landmark_fit_V7: {f_px: 3134.2, k1: -0.2702, rms_px: 1.39, max_px: 4.51}
+    variants:
+      f_only:
+        residual_sd_norm: 0.777
+        V7: {f_px: 2762.2, k1: 0.0995, rms_px: 1.8, max_px: 5.7}
+      f_k1_full_ba:
+        residual_sd_norm: 0.818
+        V7: {f_px: 2796.8, k1: -0.1088, rms_px: 2.08, max_px: 8.39}
+      f_k1_rotation_ba:
+        residual_sd_norm: 0.878
+        V7: {f_px: 2833.4, k1: -0.2294, rms_px: 2.3, max_px: 9.73}
+    verdict: the SfM focal length (2710 to 2728 px) is 13 % below the landmark fit's 3134 px; tying V7 to it raises the
+      joint residual SD from 0.67 to 0.78 to 0.88, so the landmark cameras are kept and the spread is carried as sys_camera
+views:
+  V1:
+    source: S1 p.1 cover render (TMA 512 Hyperion Supreme, SiC furnace active, steel furnace parked), 1058 x 1015 px, image
+      xref 2143
+    config: supreme
+    h2_option: false
+    intrinsics: {f_px: 2859.0, fov_h_deg: 20.97, cx: 529.0, cy: 507.5, k1: 0.0, model: 'pinhole, principal point at the
+        image center, one radial term'}
+    pose:
+      azimuth_deg: 0.3
+      elevation_deg: 6.34
+      camera_center_mm: [27.7, -2468.1, 550.6]
+    reprojection:
+      n_obs: 62
+      rms_px: 0.56
+      max_px: 1.78
+      worst: [bz_left, scr_left, bz_right]
+    silhouette: {reference: alpha channel of the brochure render, iou: 0.9623, outline_mean_px: 6.94, outline_p95_px: 41.8,
+      outline_mean_mm: 6.64, px_per_mm_at_sample_axis: 1.045, reference_sha256: a7e89a130a48dff98447877c2177060ff743f4a7c74f3ffcc740fa02b7535ee3}
+  V7:
+    source: S5 youtu.be/vyrlophdTXE at 13:43.6 (b-roll, front-left close-up of the body), 1920 x 1080 px
+    config: video
+    h2_option: false
+    intrinsics: {f_px: 3134.2, fov_h_deg: 34.06, cx: 960.0, cy: 540.0, k1: -0.2702, model: 'pinhole, principal point at
+        the image center, one radial term'}
+    pose:
+      azimuth_deg: -29.47
+      elevation_deg: 9.35
+      camera_center_mm: [-680.5, -967.1, 398.7]
+    reprojection:
+      n_obs: 41
+      rms_px: 1.39
+      max_px: 4.51
+      worst: [ff_top, base_BL_vert, ff_bar_bottom]
+    silhouette: {reference: SAM 2.1 hiera-small mask (score 0.845), iou: 0.9733, outline_mean_px: 18.98, outline_p95_px: 119.97,
+      outline_mean_mm: 8.18, px_per_mm_at_sample_axis: 2.32, reference_sha256: 3294f26075da2e8e6b7e5dad204c8ba9c896056f2e765ae2b74273cdcb2bc617}
+    config_note: the unit in S5, so its silhouette uses the 'video' layout (IoU 0.9733; 0.9731 with the render's steel furnace
+      parked, same frame and mask). The joint fit's landmarks do not depend on the layout except one limb of the parked
+      furnace's lower ring (Ø158.2 vs Ø160.0 mm)
+  V2:
+    source: S1 p.9 render (TMA 512 Hyperion Select with the H2Secure box), 755 x 535 px, image xref 105
+    config: select
+    h2_option: true
+    intrinsics: {f_px: 2304.5, fov_h_deg: 18.61, cx: 377.5, cy: 267.5, k1: 0.0, model: 'pinhole, principal point at the
+        image center, one radial term'}
+    pose:
+      azimuth_deg: -14.28
+      elevation_deg: 6.6
+      camera_center_mm: [-1281.7, -4453.2, 881.5]
+    reprojection:
+      n_obs: 36
+      rms_px: 0.51
+      max_px: 1.88
+      worst: [bz_top, tw_left_top, tw_left_top]
+    silhouette: {reference: alpha channel of the brochure render, iou: 0.9565, outline_mean_px: 3.05, outline_p95_px: 14.0,
+      outline_mean_mm: 6.47, px_per_mm_at_sample_axis: 0.471, reference_sha256: 16357de35a97721a02b3dbde3f77ac0f07825bf1e0ac82dbaada8acaf697b69d}
+  V8:
+    source: 'S6 youtu.be/voRa1muFE5o at 1:50.5 (NETZSCH animation: Select with SiC furnace and the H2Secure box, 3/4 view
+      from the front left and above), 1920 x 1080 px'
+    config: select
+    h2_option: true
+    intrinsics: {f_px: 3707.2, fov_h_deg: 29.04, cx: 960.0, cy: 540.0, k1: 0.0, model: 'pinhole, principal point at the
+        image center, one radial term'}
+    pose:
+      azimuth_deg: -14.8
+      elevation_deg: 4.26
+      camera_center_mm: [-1599.0, -5038.7, 948.5]
+    reprojection:
+      n_obs: 44
+      rms_px: 1.52
+      max_px: 8.0
+      worst: [f1_ring_bot, foot_front_R, foot_front_L]
+    silhouette: {reference: SAM 2.1 hiera-small mask (score 0.899), iou: 0.9219, outline_mean_px: 8.79, outline_p95_px: 36.0,
+      outline_mean_mm: 13.13, px_per_mm_at_sample_axis: 0.67, reference_sha256: 9c26cb8c273bb80c2048d2834fe1a9b407dd7ad4b9dce6200c3f346693455454}
+  V9:
+    source: S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 1920 x 1080 px
+    use: 'hoist travel, lift column, parked SiC furnace, swivel axis, the raised furnace''s size (not in the joint fit:
+      the carrier is lifted and the furnaces turned)'
+    intrinsics: {f_px: '1500..3000 (solved per value; near-planar target, so f is not pinned)', cx: 960, cy: 540, k1: 0}
+    reprojection:
+      n_obs: 10
+      rms_px: [0.57, 0.74, 0.9, 1.0]
+      per_f:
+      - f_px: 1500.0
+        pose_rms_px: 0.57
+        travel: 203.5
+        park: [-282.6, 392.0]
+        column_x: -111.6
+        column_d: 110.2
+      - f_px: 2000.0
+        pose_rms_px: 0.74
+        travel: 200.9
+        park: [-280.6, 402.6]
+        column_x: -115.4
+        column_d: 107.1
+      - f_px: 2500.0
+        pose_rms_px: 0.9
+        travel: 199.9
+        park: [-273.3, 410.4]
+        column_x: -111.0
+        column_d: 105.0
+      - f_px: 3000.0
+        pose_rms_px: 1.0
+        travel: 199.4
+        park: [-266.1, 415.4]
+        column_x: -105.7
+        column_d: 103.6
+    silhouette:
+      reference: SAM 2.1 hiera-small mask (score 0.776) in the ROI u 1075..1405, v 205..612; the floor under the body excluded
+      model_state: 'raised 200.9 mm and swapped, config ''video'' (the unit in the frame: the second furnace a SiC-type
+        housing mounted like the first, both with the caps measured on the real unit; fit/v9_silhouette.py)'
+      iou: {'1500': 0.9187, '2000': 0.904, '2500': 0.8905, '3000': 0.8726}
+      iou_above_deck: {'1500': 0.8649, '2000': 0.8556, '2500': 0.841, '3000': 0.8193}
+      outline_mean_px: {'1500': 5.77, '2000': 6.96, '2500': 7.39, '3000': 7.77}
+      outline_p95_px: {'1500': 28.27, '2000': 36.79, '2500': 35.35, '3000': 34.39}
+      px_per_mm_at_sample_axis: 0.41
+      frame_sha256: 650ce5af352bfba1d351c3d83579ad2ba3413ab5436f2ccc406d6669e4633b29
+      render_layout:
+        what: 'config ''supreme'': the S1 p.1 render''s concentric steel furnace swapped onto the sample axis'
+        iou: {'1500': 0.8959, '2000': 0.8799, '2500': 0.8703, '3000': 0.8575}
+        iou_above_deck: {'1500': 0.8131, '2000': 0.8003, '2500': 0.7942, '3000': 0.7843}
+      finding: 'the carrier tower lifts but does not turn: with the tower turned with the furnaces the IoU at f = 2000 px
+        was 0.79 (it fills sky left of the column where the frame shows none); with it only lifted, 0.88. The unit''s second
+        furnace is a SiC-type housing mounted like the first, and both caps are the real unit''s (fit/caps_video.py): IoU
+        0.904 against 0.880 for the render''s layout at f = 2000 px (above the deck 0.856 against 0.800), higher at every
+        focal length tried. The layout alone, with the render''s caps, gave 0.890 (0.825 above the deck; fit/v9_silhouette.json
+        at 1715cbb)'
+      remaining_misfit: the hose between the furnaces and its fittings are not modeled; f is not pinned (IoU 0.919 at 1500
+        px to 0.873 at 3000 px)
+fitted_dimensions:
+  W:
+    feature: body
+    what: body width (published 600; fitted free as a check)
+    value: 600.0
+    sd_fit: 4.81
+    sys_camera: 6.01
+    sd: 0.0
+    prior: [600.0, 5.0]
+    sd_over_prior: 0.96
+    class: envelope
+    rel_sd_pct: 0.0
+    confidence: published (S3), matched exactly
+    meets_target: true
+    fitted_free: 598.39
+    note: the model uses the published 600 mm exactly; the free fit agrees within its sd
+    fit_check: {value: 598.39, sd: 7.7}
+  D:
+    feature: body
+    what: body depth (published 600; fitted free as a check)
+    value: 600.0
+    sd_fit: 4.88
+    sys_camera: 5.88
+    sd: 0.0
+    prior: [600.0, 5.0]
+    sd_over_prior: 0.98
+    class: envelope
+    rel_sd_pct: 0.0
+    confidence: published (S3), matched exactly
+    meets_target: true
+    fitted_free: 599.47
+    note: the model uses the published 600 mm exactly; the free fit agrees within its sd
+    fit_check: {value: 599.47, sd: 7.64}
+  h_foot:
+    feature: feet
+    what: bench to the plinth's underside
+    value: 27.1
+    sd_fit: 3.78
+    sys_camera: 0.27
+    sd: 3.79
+    prior: [21.0, 30.0]
+    sd_over_prior: 0.13
+    class: envelope
+    rel_sd_pct: 13.99
+    confidence: high
+    meets_target: false
+  z_plinth_top:
+    feature: plinth
+    what: top of the dark plinth band
+    value: 75.8
+    sd_fit: 3.12
+    sys_camera: 0.17
+    sd: 3.12
+    prior: [67.5, 30.0]
+    sd_over_prior: 0.1
+    class: visible
+    rel_sd_pct: 0.52
+    confidence: high
+    meets_target: true
+  Hb:
+    feature: body
+    what: deck front edge (top of the front face)
+    value: 284.8
+    sd_fit: 3.76
+    sys_camera: 3.36
+    sd: 5.04
+    prior: [272.0, 40.0]
+    sd_over_prior: 0.09
+    class: envelope
+    rel_sd_pct: 1.77
+    confidence: high
+    meets_target: false
+  deck_drop_back:
+    feature: body
+    what: top cover's back edge below its front edge
+    value: -3.7
+    sd_fit: 2.86
+    sys_camera: 3.4
+    sd: 4.44
+    prior: [0.0, 30.0]
+    sd_over_prior: 0.1
+    class: visible
+    rel_sd_pct: 0.74
+    confidence: high
+    meets_target: true
+  plinth_inset:
+    feature: plinth
+    what: plinth set back from the body faces
+    value: 4.0
+    sd_fit: 9.95
+    sys_camera: 0.09
+    sd: 9.95
+    prior: [4.0, 10.0]
+    sd_over_prior: 0.99
+    class: visible
+    rel_sd_pct: 243.87
+    confidence: low (prior-dominated)
+    meets_target: false
+  bar_h:
+    feature: light bar
+    what: LED light bar height
+    value: 8.5
+    sd_fit: 0.66
+    sys_camera: 0.04
+    sd: 0.66
+    prior: [7.0, 10.0]
+    sd_over_prior: 0.07
+    class: visible
+    rel_sd_pct: 7.8
+    confidence: high
+    meets_target: false
+  foot_dx:
+    feature: feet
+    what: foot inset from the side faces
+    value: 37.1
+    sd_fit: 1.98
+    sys_camera: 0.39
+    sd: 2.02
+    prior: [52.0, 40.0]
+    sd_over_prior: 0.05
+    class: mating
+    rel_sd_pct: 0.34
+    confidence: high
+    meets_target: true
+  foot_dy:
+    feature: feet
+    what: foot inset from the front and back faces
+    value: 50.3
+    sd_fit: 12.62
+    sys_camera: 4.3
+    sd: 13.33
+    prior: [48.0, 40.0]
+    sd_over_prior: 0.32
+    class: mating
+    rel_sd_pct: 2.22
+    confidence: medium
+    meets_target: false
+  bz_w_top:
+    feature: bezel
+    what: bezel width at its top
+    value: 292.0
+    sd_fit: 2.74
+    sys_camera: 2.25
+    sd: 3.55
+    prior: [290.0, 60.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 1.22
+    confidence: high
+    meets_target: true
+  bz_w_bot:
+    feature: bezel
+    what: bezel width at its bottom
+    value: 292.4
+    sd_fit: 2.71
+    sys_camera: 1.67
+    sd: 3.18
+    prior: [279.0, 60.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 1.09
+    confidence: high
+    meets_target: true
+  bz_z_top:
+    feature: bezel
+    what: bezel top
+    value: 295.0
+    sd_fit: 3.97
+    sys_camera: 3.14
+    sd: 5.06
+    prior: [282.0, 40.0]
+    sd_over_prior: 0.1
+    class: visible
+    rel_sd_pct: 0.84
+    confidence: high
+    meets_target: true
+  bz_z_bot:
+    feature: bezel
+    what: bezel bottom
+    value: 135.4
+    sd_fit: 3.45
+    sys_camera: 1.7
+    sd: 3.85
+    prior: [124.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 0.64
+    confidence: high
+    meets_target: true
+  bz_prot:
+    feature: bezel
+    what: bezel face in front of the panels
+    value: 4.3
+    sd_fit: 1.58
+    sys_camera: 3.52
+    sd: 3.86
+    prior: [24.0, 30.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 89.98
+    confidence: high
+    meets_target: false
+  scr_w:
+    feature: screen
+    what: screen window width
+    value: 159.9
+    sd_fit: 1.62
+    sys_camera: 1.07
+    sd: 1.94
+    prior: [160.0, 40.0]
+    sd_over_prior: 0.04
+    class: visible
+    rel_sd_pct: 1.21
+    confidence: high
+    meets_target: true
+  scr_h:
+    feature: screen
+    what: screen window height
+    value: 88.6
+    sd_fit: 1.0
+    sys_camera: 0.79
+    sd: 1.27
+    prior: [88.0, 40.0]
+    sd_over_prior: 0.03
+    class: visible
+    rel_sd_pct: 1.43
+    confidence: high
+    meets_target: true
+  scr_z_top:
+    feature: screen
+    what: screen window top
+    value: 268.6
+    sd_fit: 3.71
+    sys_camera: 3.05
+    sd: 4.8
+    prior: [260.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 0.8
+    confidence: high
+    meets_target: true
+  scr_tilt:
+    feature: screen
+    what: screen lean-back angle (deg)
+    value: 15.7
+    sd_fit: 2.35
+    sys_camera: 1.03
+    sd: 2.57
+    prior: [15.0, 20.0]
+    sd_over_prior: 0.12
+    class: visible
+    rel_sd_pct: null
+    confidence: high
+  scr_recess:
+    feature: screen
+    what: screen bottom edge behind the bezel face
+    value: 6.5
+    sd_fit: 1.8
+    sys_camera: 1.53
+    sd: 2.36
+    prior: [4.0, 15.0]
+    sd_over_prior: 0.12
+    class: visible
+    rel_sd_pct: 36.53
+    confidence: high
+    meets_target: false
+  xs:
+    feature: measuring position
+    what: active furnace housing axis x
+    value: -96.5
+    sd_fit: 1.26
+    sys_camera: 0.82
+    sd: 1.5
+    prior: [-95.0, 80.0]
+    sd_over_prior: 0.02
+    class: mating
+    rel_sd_pct: 0.25
+    confidence: high
+    meets_target: true
+  ys:
+    feature: measuring position
+    what: active furnace housing axis y (behind the front face)
+    value: 253.9
+    sd_fit: 4.36
+    sys_camera: 4.97
+    sd: 6.61
+    prior: [250.0, 80.0]
+    sd_over_prior: 0.05
+    class: mating
+    rel_sd_pct: 1.1
+    confidence: high
+    meets_target: false
+  mh_d:
+    feature: measuring head
+    what: measuring head diameter
+    value: 118.3
+    sd_fit: 2.27
+    sys_camera: 1.14
+    sd: 2.54
+    prior: [128.0, 50.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 2.15
+    confidence: high
+    meets_target: false
+  f_d_ring:
+    feature: SiC furnace
+    what: white ring diameter
+    value: 158.2
+    sd_fit: 2.17
+    sys_camera: 1.29
+    sd: 2.52
+    prior: [158.0, 50.0]
+    sd_over_prior: 0.04
+    class: visible
+    rel_sd_pct: 1.59
+    confidence: high
+    meets_target: true
+  f_d_band:
+    feature: SiC furnace
+    what: dark band diameter
+    value: 148.1
+    sd_fit: 2.4
+    sys_camera: 1.48
+    sd: 2.82
+    prior: [151.0, 50.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 1.9
+    confidence: high
+    meets_target: true
+  f_z_bot:
+    feature: SiC furnace
+    what: underside, closed
+    value: 336.6
+    sd_fit: 4.13
+    sys_camera: 3.8
+    sd: 5.61
+    prior: [340.0, 60.0]
+    sd_over_prior: 0.07
+    class: mating
+    rel_sd_pct: 0.94
+    confidence: high
+    meets_target: true
+  f_h_ring_bot:
+    feature: SiC furnace
+    what: lower ring height
+    value: 75.2
+    sd_fit: 1.86
+    sys_camera: 1.07
+    sd: 2.15
+    prior: [70.0, 40.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 2.86
+    confidence: high
+    meets_target: false
+  f_h_band:
+    feature: SiC furnace
+    what: band height
+    value: 118.9
+    sd_fit: 1.91
+    sys_camera: 1.0
+    sd: 2.16
+    prior: [118.0, 60.0]
+    sd_over_prior: 0.03
+    class: visible
+    rel_sd_pct: 1.82
+    confidence: high
+    meets_target: true
+  f_h_ring_top:
+    feature: SiC furnace
+    what: upper ring height
+    value: 71.6
+    sd_fit: 2.1
+    sys_camera: 0.51
+    sd: 2.16
+    prior: [70.0, 40.0]
+    sd_over_prior: 0.05
+    class: visible
+    rel_sd_pct: 3.02
+    confidence: high
+    meets_target: false
+  sic_cap_d:
+    feature: SiC furnace
+    what: finned cap diameter
+    value: 111.6
+    sd_fit: 2.21
+    sys_camera: 0.95
+    sd: 2.41
+    prior: [108.0, 40.0]
+    sd_over_prior: 0.06
+    class: visible
+    rel_sd_pct: 2.16
+    confidence: high
+    meets_target: false
+  sic_cap_h:
+    feature: SiC furnace
+    what: finned cap height incl. lid
+    value: 79.3
+    sd_fit: 3.08
+    sys_camera: 0.45
+    sd: 3.11
+    prior: [72.0, 40.0]
+    sd_over_prior: 0.08
+    class: envelope
+    rel_sd_pct: 3.92
+    confidence: high
+    meets_target: false
+  sic_cap_dx:
+    feature: SiC furnace
+    what: cap axis right of the housing axis
+    value: 9.5
+    sd_fit: 1.27
+    sys_camera: 0.04
+    sd: 1.27
+    prior: [8.0, 20.0]
+    sd_over_prior: 0.06
+    class: visible
+    rel_sd_pct: 0.21
+    confidence: high
+    meets_target: true
+  f2_dx:
+    feature: steel furnace
+    what: parked axis, x from the active axis
+    value: 178.5
+    sd_fit: 16.9
+    sys_camera: 2.48
+    sd: 17.08
+    prior: [172.0, 60.0]
+    sd_over_prior: 0.28
+    class: mating
+    rel_sd_pct: 2.85
+    confidence: medium
+    meets_target: false
+  f2_dy:
+    feature: steel furnace
+    what: parked axis, y from the active axis
+    value: 136.0
+    sd_fit: 7.68
+    sys_camera: 9.52
+    sd: 12.23
+    prior: [30.0, 80.0]
+    sd_over_prior: 0.1
+    class: mating
+    rel_sd_pct: 2.04
+    confidence: high
+    meets_target: false
+  f2_d_ring:
+    feature: steel furnace
+    what: white ring diameter
+    value: 160.0
+    sd_fit: 33.92
+    sys_camera: 0.28
+    sd: 33.92
+    prior: [160.0, 50.0]
+    sd_over_prior: 0.68
+    class: visible
+    rel_sd_pct: 21.95
+    confidence: low (prior-dominated)
+    meets_target: false
+  f2_d_band:
+    feature: steel furnace
+    what: dark band diameter
+    value: 154.0
+    sd_fit: 33.93
+    sys_camera: 0.31
+    sd: 33.93
+    prior: [154.0, 50.0]
+    sd_over_prior: 0.68
+    class: visible
+    rel_sd_pct: 21.8
+    confidence: low (prior-dominated)
+    meets_target: false
+  f2_z_bot:
+    feature: steel furnace
+    what: underside, parked
+    value: 338.6
+    sd_fit: 4.86
+    sys_camera: 1.59
+    sd: 5.11
+    prior: [352.0, 60.0]
+    sd_over_prior: 0.08
+    class: visible
+    rel_sd_pct: 0.85
+    confidence: high
+    meets_target: true
+  f2_h_ring_bot:
+    feature: steel furnace
+    what: lower ring height
+    value: 61.4
+    sd_fit: 3.49
+    sys_camera: 0.76
+    sd: 3.57
+    prior: [56.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 5.82
+    confidence: high
+    meets_target: false
+  f2_h_band:
+    feature: steel furnace
+    what: band height
+    value: 105.5
+    sd_fit: 3.57
+    sys_camera: 1.24
+    sd: 3.78
+    prior: [100.0, 60.0]
+    sd_over_prior: 0.06
+    class: visible
+    rel_sd_pct: 3.58
+    confidence: high
+    meets_target: false
+  f2_h_ring_top:
+    feature: steel furnace
+    what: upper ring height
+    value: 64.5
+    sd_fit: 3.65
+    sys_camera: 0.47
+    sd: 3.68
+    prior: [60.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 5.71
+    confidence: high
+    meets_target: false
+  col_dx:
+    feature: H2Secure column
+    what: column x from the active axis
+    value: -135.2
+    sd_fit: 21.04
+    sys_camera: 1.46
+    sd: 21.09
+    prior: [-10.0, 80.0]
+    sd_over_prior: 0.26
+    class: visible
+    rel_sd_pct: 3.52
+    confidence: medium
+    meets_target: false
+  col_dy:
+    feature: H2Secure column
+    what: column y from the active axis
+    value: 150.0
+    sd_fit: 96.54
+    sys_camera: 1.11
+    sd: 96.55
+    prior: [150.0, 100.0]
+    sd_over_prior: 0.97
+    class: visible
+    rel_sd_pct: 16.09
+    confidence: low (prior-dominated)
+    meets_target: false
+  col_d:
+    feature: H2Secure column
+    what: column diameter
+    value: 61.2
+    sd_fit: 6.23
+    sys_camera: 0.77
+    sd: 6.28
+    prior: [70.0, 40.0]
+    sd_over_prior: 0.16
+    class: visible
+    rel_sd_pct: 10.27
+    confidence: high
+    meets_target: false
+  tw_dx:
+    feature: hoist tower
+    what: tower center x from the active axis
+    value: -13.9
+    sd_fit: 28.12
+    sys_camera: 2.3
+    sd: 28.21
+    prior: [-95.0, 80.0]
+    sd_over_prior: 0.35
+    class: mating
+    rel_sd_pct: 4.7
+    confidence: medium
+    meets_target: false
+  tw_dy:
+    feature: hoist tower
+    what: tower center y from the active axis
+    value: 259.0
+    sd_fit: 7.2
+    sys_camera: 20.41
+    sd: 21.64
+    prior: [150.0, 100.0]
+    sd_over_prior: 0.07
+    class: mating
+    rel_sd_pct: 3.61
+    confidence: high
+    meets_target: false
+  tw_w:
+    feature: hoist tower
+    what: tower width (x)
+    value: 88.0
+    sd_fit: 56.18
+    sys_camera: 1.05
+    sd: 56.19
+    prior: [110.0, 60.0]
+    sd_over_prior: 0.94
+    class: mating
+    rel_sd_pct: 63.88
+    confidence: low (prior-dominated)
+    meets_target: false
+  tw_d:
+    feature: hoist tower
+    what: tower depth (y)
+    value: 162.1
+    sd_fit: 4.36
+    sys_camera: 12.74
+    sd: 13.47
+    prior: [120.0, 60.0]
+    sd_over_prior: 0.07
+    class: mating
+    rel_sd_pct: 8.31
+    confidence: high
+    meets_target: false
+  tw_h_above_deck:
+    feature: hoist tower
+    what: cap top above the deck
+    value: 398.9
+    sd_fit: 5.32
+    sys_camera: 3.84
+    sd: 6.56
+    prior: [420.0, 120.0]
+    sd_over_prior: 0.04
+    class: envelope
+    rel_sd_pct: 1.64
+    confidence: high
+    meets_target: false
+  tw_cap_t:
+    feature: hoist tower
+    what: dark cap thickness
+    value: 30.1
+    sd_fit: 2.91
+    sys_camera: 0.96
+    sd: 3.06
+    prior: [33.0, 15.0]
+    sd_over_prior: 0.19
+    class: visible
+    rel_sd_pct: 10.18
+    confidence: high
+    meets_target: false
+  tb_h:
+    feature: hoist tower
+    what: dark base block height
+    value: 44.4
+    sd_fit: 1.36
+    sys_camera: 0.7
+    sd: 1.53
+    prior: [40.0, 20.0]
+    sd_over_prior: 0.07
+    class: visible
+    rel_sd_pct: 3.44
+    confidence: high
+    meets_target: false
+  tb_ext:
+    feature: hoist tower
+    what: base block's extension to the right
+    value: 25.0
+    sd_fit: 60.0
+    sys_camera: 1.08
+    sd: 60.01
+    prior: [60.0, 60.0]
+    sd_over_prior: 1.0
+    class: visible
+    rel_sd_pct: 98.77
+    confidence: low (prior-dominated)
+    meets_target: false
+  arm_dy0:
+    feature: hoist tower (Select)
+    what: arm front end from the sample axis
+    value: -55.0
+    sd_fit: 40.0
+    sys_camera: 0.0
+    sd: 40.0
+    prior: [-55.0, 40.0]
+    sd_over_prior: 1.0
+    class: visible
+    rel_sd_pct: 6.67
+    confidence: low (prior-dominated)
+    meets_target: false
+  sel_dh:
+    feature: SiC furnace (Select)
+    what: Select's lower ring reaches lower by
+    value: 16.8
+    sd_fit: 5.97
+    sys_camera: 1.22
+    sd: 6.09
+    prior: [0.0, 30.0]
+    sd_over_prior: 0.2
+    class: visible
+    rel_sd_pct: 1.01
+    confidence: high
+    meets_target: true
+  mh_dx:
+    feature: measuring position
+    what: sample (bore) axis right of the housing axis
+    value: 9.3
+    sd_fit: 1.29
+    sys_camera: 0.04
+    sd: 1.29
+    prior: [0.0, 20.0]
+    sd_over_prior: 0.06
+    class: mating
+    rel_sd_pct: 0.21
+    confidence: high
+    meets_target: true
+  gd_d:
+    feature: guard
+    what: wire guard diameter
+    value: 174.6
+    sd_fit: 4.49
+    sys_camera: 1.94
+    sd: 4.89
+    prior: [196.0, 60.0]
+    sd_over_prior: 0.07
+    class: visible
+    rel_sd_pct: 2.8
+    confidence: high
+    meets_target: false
+  gd_z:
+    feature: guard
+    what: wire guard top
+    value: 382.0
+    sd_fit: 60.0
+    sys_camera: 0.0
+    sd: 60.0
+    prior: [382.0, 60.0]
+    sd_over_prior: 1.0
+    class: visible
+    rel_sd_pct: 10.0
+    confidence: low (prior-dominated)
+    meets_target: false
+  kf_y:
+    feature: KF port
+    what: KF port y on the left side
+    value: 350.0
+    sd_fit: 9.81
+    sys_camera: 14.31
+    sd: 17.35
+    prior: [75.0, 60.0]
+    sd_over_prior: 0.16
+    class: mating
+    rel_sd_pct: 2.89
+    confidence: high
+    meets_target: false
+  kf_z:
+    feature: KF port
+    what: KF port height
+    value: 261.1
+    sd_fit: 4.47
+    sys_camera: 5.32
+    sd: 6.95
+    prior: [238.0, 60.0]
+    sd_over_prior: 0.07
+    class: mating
+    rel_sd_pct: 1.16
+    confidence: high
+    meets_target: false
+  kf_d: {feature: kf_port, what: 'left-side port: clamp ring outer diameter', value: 54.8, sd: 1.3, class: mating, rel_sd_pct: 2.4,
+    meets_target: false, confidence: 'medium: KF25 (a KF40 clamp is 70 mm or more)', source: 'V7 (S5 13:43.6), fit/v7_port.py:
+      vertical extent 126.7 px at 2.309 px/mm; the joint fit left it at its prior (55 +/- 30)'}
+  seam_z0:
+    feature: body
+    what: upper panel joint
+    value: 232.4
+    sd_fit: 3.65
+    sys_camera: 2.3
+    sd: 4.31
+    prior: [210.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 0.72
+    confidence: high
+    meets_target: true
+  seam_z1:
+    feature: body
+    what: lower panel joint
+    value: 180.6
+    sd_fit: 3.46
+    sys_camera: 1.7
+    sd: 3.86
+    prior: [159.0, 40.0]
+    sd_over_prior: 0.09
+    class: visible
+    rel_sd_pct: 0.64
+    confidence: high
+    meets_target: true
+  hoist_travel:
+    feature: hoist
+    what: furnace lift, raised minus closed underside
+    value: 200.9
+    sd: 3.2
+    class: envelope
+    rel_sd_pct: 1.59
+    confidence: 'medium: the lift at which the carrier is turned (one frame)'
+    source: S5 0:09, fit/v9_hoist.py
+    full_travel_at_least: {value: 214.0, sd: 10.0, source: 'S5 13:47.9-13:56.3: the head rises at 25.7 mm/s until the shot
+        ends (fit/lift_track.json)'}
+    planning_value: {value: 250.0, source: 'S4: the TMA 402 opens 650 -> 900 mm'}
+    meets_target: false
+  lc_d: {feature: hoist, what: lift column diameter, value: 106.5, sd: 5.8, class: visible, rel_sd_pct: 5.4, meets_target: false,
+    confidence: medium, source: 'S5 0:09'}
+  sh_d: {feature: sample_holder, what: 'sample holder tube, outer diameter', value: 15.0, sd: 1.5, class: visible, rel_sd_pct: 10.0,
+    meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)', source: 'S5 7:50'}
+  sh_below_raised: {feature: sample_holder, what: holder rim below the raised furnace's underside, value: 40.0, sd: 3.0,
+    class: mating, rel_sd_pct: 7.5, meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)',
+    source: 'S5 7:50'}
+  stub_d: {feature: furnace_necks, what: 'stainless neck under each furnace''s bore, diameter', value: 28.2, sd: 1.0, class: visible,
+    rel_sd_pct: 3.5, meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)', source: 'S5 7:50'}
+  stub_h: {feature: furnace_necks, what: that neck's length below the lower ring, value: 25.4, sd: 1.0, class: visible,
+    rel_sd_pct: 3.9, meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)', source: 'S5 7:50'}
+  h2b_w: {feature: h2secure_box, what: H2Secure controller width, value: 269.2, sd: 1.9, class: envelope, rel_sd_pct: 0.7,
+    meets_target: true, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  h2b_d: {feature: h2secure_box, what: H2Secure controller depth, value: 296.1, sd: 10.6, class: envelope, rel_sd_pct: 3.6,
+    meets_target: false, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  h2b_h: {feature: h2secure_box, what: H2Secure controller housing height, value: 209.4, sd: 1.6, class: envelope, rel_sd_pct: 0.8,
+    meets_target: true, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  zx_w: {feature: h2secure_box, what: ZIROX sensor box width, value: 158.3, sd: 1.8, class: visible, rel_sd_pct: 1.1, meets_target: true,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  zx_d: {feature: h2secure_box, what: ZIROX sensor box depth, value: 276.0, sd: 17.7, class: visible, rel_sd_pct: 6.4, meets_target: false,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  zx_h: {feature: h2secure_box, what: ZIROX sensor box height, value: 121.0, sd: 1.6, class: visible, rel_sd_pct: 1.3, meets_target: true,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  vid_cap1_d: {feature: furnace_caps_video_unit, what: SiC furnace's cap diameter (unit in the videos), value: 95.3, sd: 1.4,
+    class: visible, rel_sd_pct: 1.5, meets_target: true, confidence: medium, source: 'S5 7:50, S10 27:07, V9 (parked), fit/caps_video.py'}
+  vid_cap1_h: {feature: furnace_caps_video_unit, what: 'SiC furnace''s cap height, without the knob (unit in the videos)',
+    value: 57.0, sd: 2.0, class: visible, rel_sd_pct: 3.5, meets_target: false, confidence: medium, source: 'S5 7:50, V9
+      (parked); without the knob, fit/caps_video.py'}
+  vid_cap2_d: {feature: furnace_caps_video_unit, what: second housing's cap diameter (unit in the videos), value: 75.3,
+    sd: 5.0, class: visible, rel_sd_pct: 6.6, meets_target: false, confidence: low (one far frame), source: 'V9, fit/caps_video.py'}
+  vid_cap2_h: {feature: furnace_caps_video_unit, what: second housing's cap height (unit in the videos), value: 63.7, sd: 4.0,
+    class: visible, rel_sd_pct: 6.3, meets_target: false, confidence: low (one far frame), source: 'V9, fit/caps_video.py'}
+  swivel_axis:
+    feature: hoist
+    what: swivel axis (x, y)
+    value: [-99.6, 442.6]
+    sd: [9.0, 11.0]
+    class: mating
+    confidence: medium
+    note: fit sd [4.8, 6.0] inflated by sqrt(chi2/dof) = 1.8 for the tension between the column x and the parked SiC position
+      (normalized residuals [1.66, -0.02, -1.99])
+    source: S5 0:09, fit/v9_hoist.py
+derived:
+  sample_axis_xy: [-87.2, 253.9]
+  highest_point_closed: 686.6
+  highest_point_raised: 887.5
+  highest_point_raised_planning: 936.6
+  swapped_parking_axis: &id001 [-275.9, 375.3]
+  left_overhang_swapped: 55.0
+features:
+  body: {provenance: 'W, D published (S3); heights and panel joints fitted (V1, V2, V7, V8)', confidence: high}
+  bezel_and_screen: {provenance: 'fitted in all four views; the 7 in. 16:9 screen (155 x 87 active) cross-checks scale',
+    confidence: high}
+  light_bar: {provenance: 'fitted height (V1, V7)', confidence: high}
+  plinth_and_feet: {provenance: 'plinth fitted (V7, V8); foot positions fitted but feet are small in every view', confidence: medium}
+  kf_port: {provenance: 'left side, position fitted in V7 and V8. On the video unit it is closed by a KF blank in a wing-nut
+      clamp (S5 13:43.6), ring 54.8 +/- 1.3 mm: KF25 (fit/v7_port.py). In V2 (S1 p.9) the H2/O2 sensor''s tube ends on it
+      (the model''s port projects onto the tube''s fitting), so it is most likely the gas outlet', confidence: 'medium (position,
+      size) / low (function)'}
+  h2secure_box: {provenance: 'S1 p.9 render through V2''s fitted camera (fit/v2_h2box.py): controller 269.2 x 296.1 x 209.4
+      mm on 12 mm feet, ZIROX sensor box 158.3 x 276.0 x 121.0 on top, edge RMS 0.74 and 0.30 px, silhouette IoU 0.89 in
+      its region; tube to the left-side port. Its place beside the TMA is the render''s', confidence: 'medium (size) / guessed
+      (place, tube length)'}
+  side_buttons: {provenance: V7 only, confidence: low}
+  sic_furnace: {provenance: 'rings, band and finned cap fitted in V1, V2, V7, V8; eccentric to its bore by mh_dx (cap and
+      measuring head agree: 9.5 and 9.3 +/- 1.3 mm)', confidence: high}
+  steel_furnace: {provenance: 'parked position fitted (V1, V7), heights from the S1 render (V1); its diameter is prior-dominated;
+      top valve from the S1 render. The unit in the videos has a second SiC-type housing instead, with a finned cap and
+      a black hose (second_furnace_on_the_real_unit; config ''video'')', confidence: 'medium (position) / low (diameter,
+      top fittings, which furnace a unit ships with)'}
+  furnace_necks: {provenance: 'stainless neck under each furnace''s bore, Ø28.2 x 25.4 mm (S5 7:50); hollow, so the holder
+      passes when the furnace closes', confidence: medium}
+  measuring_head: {provenance: 'dark cylinder under the closed furnace, limbs in V1 (the S1 render); with the furnace raised
+      at S5 7:50 the real unit shows the stainless flange and the holder, not this dark housing', confidence: medium (render)
+      / low (real unit)}
+  wire_guard: {provenance: 'V1, V8 and S5 7:40', confidence: medium}
+  hoist_tower: {provenance: 'white tower, dark cap and base block fitted in V2, V7, V8; width bounded by V1 (hidden)', confidence: medium}
+  select_arm: {provenance: 'V2, V8 (front end prior-dominated)', confidence: low}
+  h2secure_column: {provenance: 'V2 (Select with H2Secure), S6 0:21: the "optimized gas path" (S1 p.9). Modeled on the Select
+      only: at its Select position it would stand in the Supreme''s swing (the parked SiC furnace overlaps it by 610 cm3
+      when swapped), and no source shows the Supreme''s H2Secure gas path', confidence: medium (Select)}
+  furnace_caps_video_unit: {provenance: 'config ''video'': slotted stainless caps without the render''s dark lid, measured
+      in S5 7:50 and S10 27:07 (SiC furnace) and V9 (both), fit/caps_video.py; centered on their housings', confidence: 'medium
+      (SiC furnace''s) / low (second housing''s, one far frame)'}
+  hoist_kinematics: {provenance: 'travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; the tower
+      lifts with the furnaces but does not turn (V9 silhouette); the furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07).
+      Swap 70.1 deg about (-99.6, 442.6) for the render layout; 72.9 deg about (-99.4, 442.8) for the unit in the videos,
+      whose second housing lands where the first sits closed', confidence: medium}
+  sample_holder: {provenance: 'Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z 497.5), pushrod Ø4
+      with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below the flange and the 3-point bending fixture are not
+      seen', confidence: 'medium (diameter, rim height) / guessed (length, fixtures)'}
+  rear_panel_and_gas_inlets: {provenance: 'the rear is not seen in any source: modeled as nothing. S1 p.9 puts the H2 inlet
+      with its safety valves on the rear; the purge and protective gas inlets (one MFC, up to four gases on the Supreme),
+      coolant and power are not shown (datum h2_inlet)', confidence: guessed (positions)}
+datums:
+  feet_plane: {z: 0.0}
+  footprint:
+    x: [-300.0, 300.0]
+    y: [0.0, 600.0]
+    note: white body; KF port, bezel and rear connectors stick out
+  front_face:
+    y: 0.0
+    normal: [0, -1, 0]
+  deck: {z: 284.8, note: top cover and stainless deck plate (plate 2 mm lower)}
+  sample_axis:
+    point: [-87.2, 253.9, 284.8]
+    dir: [0, 0, 1]
+    note: bore axis; the furnace housing's axis is 9.3 mm to the left (x = -96.5)
+  furnace_closed_underside: {z: 336.6}
+  furnace_closed_top_sic: {z: 681.6}
+  furnace_raised_underside: {z: 537.5, note: 'lift 200.9 +/- 3.2 mm with the carrier turned (S5 0:09); the full travel is
+      at least 214 +/- 10 mm (S5 13:47.9-13:56.3, still rising at the cut)'}
+  overhead_clearance: {z: 936.6, note: 'highest point with a 250 mm travel (the TMA 402''s figure, S4): plan for this until
+      NETZSCH''s site sheet gives the TMA 512''s'}
+  sample_holder:
+    point: [-87.2, 253.9, 497.5]
+    d: 15.0
+    pushrod_tip_z: 503.5
+    note: rim of the holder tube, 40 mm under the raised furnace's underside (S5 7:50); the raised furnace's neck hangs
+      8.6 mm above the pushrod tip
+  loading_corridor:
+    axis: [-87.2, 253.9]
+    z: [497.5, 747.5]
+    best_turn_deg: 33.2
+    clear_radius: 37.9
+    turns_with_10mm_clear_deg: [28.0, 42.0]
+    scan:
+    - [0.0, 0.0]
+    - [7.0, 0.0]
+    - [14.0, 0.0]
+    - [21.0, 0.0]
+    - [28.0, 21.4]
+    - [35.0, 33.8]
+    - [42.0, 11.6]
+    - [49.0, 0.0]
+    - [56.0, 0.0]
+    - [63.1, 0.0]
+    - [70.1, 0.0]
+    note: with the carrier lifted 200.9 mm and turned part way, a vertical corridor over the holder clears both furnaces;
+      robot loading needs the hoist to stop there (not confirmed by NETZSCH)
+  loading_corridor_video:
+    axis: [-87.2, 253.9]
+    z: [497.5, 747.5]
+    best_turn_deg: 32.8
+    clear_radius: 36.4
+    turns_with_10mm_clear_deg: [29.2, 40.0]
+    scan:
+    - [0.0, 0.0]
+    - [7.3, 0.0]
+    - [14.6, 0.0]
+    - [21.9, 1.7]
+    - [29.2, 25.0]
+    - [36.4, 30.3]
+    - [43.7, 7.0]
+    - [51.0, 0.0]
+    - [58.3, 0.0]
+    - [65.6, 0.0]
+    - [72.9, 0.0]
+    note: 'the same for the unit in NETZSCH''s videos (config ''video'': two SiC-type housings, swap 72.9 deg)'
+  parked_furnace_axis:
+    point: [82.0, 389.9]
+  swivel_axis:
+    point: [-99.6, 442.6]
+    dir: [0, 0, 1]
+    radius: 189.1
+    swap_deg: 70.1
+    lift_column_d: 106.5
+    note: 'fitted (S5 0:09): lift column x and the parked SiC furnace, on the bisector that lands the steel furnace on the
+      sample axis; +/- 9 mm in x, 11 mm in y'
+  swapped_parking_axis:
+    point: *id001
+    note: where the SiC furnace hangs when the other furnace is active
+  swing_envelope:
+    center: [-99.6, 442.6]
+    r_outer: 269.1
+    angles_deg: [-159.1, -16.2]
+    z: [336.6, 882.5]
+    note: 'keep clear: furnaces swing through this sector at full lift'
+  tower_footprint:
+    x: [-154.4, -66.4]
+    y: [431.8, 593.9]
+    z_top: 683.7
+  tower_top: {z: 683.7}
+  kf_port:
+    point: [-316.0, 350.0, 261.1]
+    dir: [-1, 0, 0]
+    size: KF25 (clamp ring 54.8 mm, V7; blanked on the video unit)
+    note: 'left-side port; in the H2Secure set-up (S1 p.9) a tube runs from it to the H2/O2 sensor, so it is most likely
+      the gas outlet (S1 p.9: the TMA''s exhaust is monitored for H2 and O2)'
+  h2_inlet: {where: 'rear panel, position not shown in any source', note: 'S1 p.9: hydrogen from an H2 generator or cylinder
+      "is connected to the special H2 gas inlet on the rear of the TMA with integrated safety valves"; the Supreme has one
+      MFC, upgradable to four gases (S1 p.5)'}
+  h2secure_box:
+    size: [269.2, 296.1, 221.4]
+    height_with_sensor: 342.4
+    as_placed_in_S1_p9:
+      front_left_corner: [-692.0, 111.6]
+      yaw_deg: 2.0
+    tube_to: kf_port
+    note: W x D x H (incl. 12 mm feet) of the controller with its touch screen; the ZIROX H2/O2 sensor box (158 x 276 x
+      121) sits on it. The render puts it 123 mm left of the body; the tube's length is not known (fit/v2_h2box.py)
+  screen_center:
+    point: [0.0, 14.2, 226.0]
+    tilt_deg: 15.7
+checks:
+  all_pass: true
+  rows:
+  - {check: body width = published 600 mm, pass: true, detail: 600.0 mm}
+  - {check: body depth = published 600 mm, pass: true, detail: 600.0 mm}
+  - {check: published 650 mm height lies between the furnace top ring and the highest point, pass: true, detail: 'top ring
+      602.3, hoist cap 683.7, SiC cap 681.6 mm; highest 686.6 mm = +5.6 % vs 650'}
+  - {check: overall height with the SiC furnace closed under 700 mm, pass: true, detail: 686.6 mm}
+  - {check: active and parked furnaces clear, pass: true, detail: 'overlap 0.0 mm3, gap 65.3 mm'}
+  - {check: active furnace clears the tower, pass: true, detail: overlap 0.0 mm3}
+  - {check: parked furnace clears the tower, pass: true, detail: overlap 0.0 mm3}
+  - {check: swivel axis lies inside the carrier tower's footprint, pass: true, detail: 'axis (-99.6, 442.6), radius 189.1
+      mm, swap 70.1 deg; tower x -154.4..-66.4, y 431.8..593.9'}
+  - {check: 'swapped: the steel furnace lands on the sample axis', pass: true, detail: 0.00 mm off}
+  - {check: 'swapped: the SiC furnace parked over the left side clears the body', pass: true, detail: overlap 0.0 mm3; it
+      overhangs the left side to x = -355.0 mm}
+  - {check: 'swing at full lift clears the guard, base block, measuring head, holder, lifted tower and column', pass: true,
+    detail: worst overlap 0.0 mm3 over 11 steps of 70.1 deg}
+  - {check: guard clears the furnace ring, pass: true, detail: radial clearance 5.2 mm}
+  - {check: sample axis inside the deck plate, pass: true, detail: '(-87.2, 253.9)'}
+  - {check: sample holder (Ø15) fits the eccentric furnace bore (Ø62), pass: true, detail: bore offset 9.3 mm}
+  - {check: 'closed: the holder, the measuring head and the flange clear the SiC furnace and its neck', pass: true, detail: overlap
+      0.0 mm3}
+  - {check: 'swapped: the steel furnace closes over the holder', pass: true, detail: overlap 0.0 mm3}
+  - {check: 'raised: the furnace necks clear the pushrod tip', pass: true, detail: 'neck bottom 512.1 mm, pushrod tip 503.5
+      mm (S5 7:50 shows the same small gap)'}
+  - {check: 'loading: lifted and turned part way, a Ø50 vertical corridor over the holder clears both furnaces', pass: true,
+    detail: clear radius 37.9 mm at a 33.2 deg turn; at least 10 mm from 28 to 42 deg}
+  - {check: 'H2Secure: the box and its sensor, placed as in S1 p.9, clear the instrument closed and swapped; the tube ends
+      at the left-side port', pass: true, detail: overlap 0.0 mm3; tube end x -330.0 (port stub end -330.0)}
+  - {check: 'video unit (two SiC-type housings): the swap puts the second housing where the first sits closed, and the furnaces
+      clear each other, the tower, the body and the holder closed, raised and swapped, and the swing at full lift; a Ø50
+      loading corridor opens part way', pass: true, detail: 'landing 0.00 mm off; worst overlap 0.0 mm3; axis (-99.4, 442.8),
+      swap 72.9 deg (render layout 70.1); corridor radius 36.4 mm at 32.8 deg'}
+height_conflict: 'At the published 600 mm width, the fitted heights put the highest point (hoist cap and SiC cap knob) at
+  686.6 mm, 5.6 % above S3''s 650 mm. Either 650 is measured to the furnace''s top ring (602 mm) or body + something shorter,
+  or the published size is rounded (the screen cross-check reads W as about 580 to 585 mm). The model keeps W = 600 and
+  reports the conflict; build.py checks only that 650 lies between the top ring and the highest point. Measured from the
+  plinth''s underside (without the 27 mm leveling feet) the top is at 659.5 mm, 1.5 % from 650: the likeliest reading. On
+  the unit in the videos (config ''video'', with its smaller caps) the highest point is the hoist tower''s cap, 683.7 mm,
+  or 656.6 mm from the plinth''s underside, 1.0 % from 650.'
+second_furnace_on_the_real_unit:
+  source: 'S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample; S10 27:04 shows
+    the same pair of SiC-sized housings on NETZSCH''s demonstration unit'
+  measured:
+    band_d: {value: 143.3, sd: 5.4, sd_focal_length: 2.4, sd_pixel: 4.8}
+    ring_d: {value: 153.1, sd: 5.4, sd_focal_length: 2.5, sd_pixel: 4.9}
+    h_ring_bot: {value: 77.3, sd: 3.6, sd_focal_length: 1.1, sd_pixel: 3.4}
+    h_band: {value: 123.3, sd: 3.8, sd_focal_length: 1.7, sd_pixel: 3.4}
+    h_ring_top: {value: 72.6, sd: 3.5, sd_focal_length: 1.0, sd_pixel: 3.4}
+    axis_x: {value: -105.3, sd: 4.2, sd_focal_length: 2.5, sd_pixel: 3.4}
+  compare:
+    sic_housing_model: {ring_d: 158.2, band_d: 148.1, h_ring_bot: 75.2, h_band: 118.9, h_ring_top: 71.6}
+    render_steel_furnace_model: {ring_d: 160.0, band_d: 154.0, h_ring_bot: 61.4, h_band: 105.5, h_ring_top: 64.5}
+    model_axis_x_swapped: -87.2
+    video_model_axis_x_swapped: -96.5
+    note: after the swap the render layout's concentric steel furnace has its axis on the sample axis (xs + mh_dx); the
+      'video' layout's SiC-type housing has the first housing's eccentric bore, so its axis lands where the first one's
+      sits closed (xs)
+  reading: 'its heights match the SiC housing (75.2/118.9/71.6 mm, within 1.2 sd) and not the S1 render''s steel furnace
+    (61.4/105.5/64.5 mm, 2.3 to 4.7 sd off); the diameters are within 1 sd of the SiC housing. Its axis is at x = -105.3
+    +/- 4.2, left of the sample axis (-87.2), as an eccentric housing like the SiC furnace''s would sit. build.py models
+    this unit as config ''video'': the second housing is the first''s parts turned by the swap about the swivel axis, so
+    the swap puts its axis at x = -96.5 (2.1 sd from the measurement; the render layout''s concentric steel furnace lands
+    at -87.2, 4.3 sd). V9''s silhouette IoU at f = 2000 px rises from 0.880 to 0.904 (above the deck 0.800 to 0.856), higher
+    at every focal length; V7, which shows only the parked furnace''s lower ring, is indifferent (0.9731 to 0.9733). The
+    default config ''supreme'' keeps the render''s steel furnace, because which furnaces a unit ships with is NETZSCH''s
+    option; a second furnace of the SiC type adds about 42 mm to the steel furnace''s height and its finned cap stands higher
+    still. Which furnace is inside the video unit''s second housing is not stated.'
+  caps: 'the real unit''s caps are slotted stainless cylinders without the render''s dark lid (fit/caps_video.py): the SiC
+    furnace''s Ø95.3 +/- 1.4 x 57.0 +/- 2.0 mm with a dark knob (S5 7:50, S10 27:07, V9), the second housing''s Ø75.3 +/-
+    5.0 x 63.7 +/- 4.0 mm without one (V9), against the render''s Ø111.6 x 79.3 mm with its lid. The second housing''s cap
+    is centered on it in x (1.5 +/- 2.4 mm, V9); the SiC cap shows 8.5 and 9.6 mm left of its ring''s center from the front
+    left (S5 7:50, S10 27:07), an offset whose direction on the housing those views do not resolve, so the model centers
+    both'
+  model: config 'video' (build.build_parts(p, state, config='video')); STEP out/TMA512_video_raised_swapped_recon_revA.step;
+    out/states.png, lower row
+  confidence: medium
+needed: ['NETZSCH''s installation or site-preparation sheet: external dimensions, mass, height with the furnace raised,
+    rear panel connections (H2 inlet, purge and protective gas, vacuum, coolant, power) and service clearances.', 'Whether
+    S5 0:09 shows the end of the hoist travel (the TMA 402 predecessor opens 250 mm, S4).', 'The H2Secure box''s tube length
+    to the TMA, and the Supreme''s H2Secure gas path (only the Select''s is shown).', 'Whether the furnace swivel can be
+    driven (S5 7:46-7:54 turns it by hand) and held part way, for robot loading (datum loading_corridor).', A dimensioned
+    view or CAD of the measuring head and the 3-point bending holder., 'Whether the hydrogen rating extends to hydrocarbons
+    (C2H2, C2H4) at growth temperature (BOM M92 note).', Whether Proteus can start a stored method from a command line or
+    API once a robot has loaded the sample.]
+automation_notes: ['The hoist is motorized: software can lift the furnace about 200 mm (S5 0:09) for a robot to load the
+    sample; the furnaces then swivel about a column at the left rear, so the robot''s approach must avoid the swing envelope
+    (datums).', 'Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is 8.6 mm above the
+    pushrod tip (58 mm with a 250 mm travel). Turned 33 deg (part way), a vertical corridor of radius 38 mm over the holder
+    clears both furnaces (datum loading_corridor; at least 10 mm from 28 to 42 deg; with the video unit''s two SiC-type
+    housings, radius 36 mm at 33 deg, datum loading_corridor_video). In S5 7:46-7:54 and S10 27:01-27:07 the swivel is turned
+    by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or the hoist
+    must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace active the SiC
+    furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.', 'The
+    3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
+    to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He).', 'With H2Secure,
+    plan bench space beside the TMA for the H2Secure box (269 x 296 mm, 342 mm tall with its sensor) and a place for the
+    H2 generator or cylinder; the box''s tube runs to the left-side port and the H2 line to the rear.']
+outputs:
+  build: build.py (CadQuery; python build.py --step --json)
+  step: [out/TMA512_supreme_closed_recon_revA.step, out/TMA512_supreme_raised_recon_revA.step, out/TMA512_supreme_swapped_recon_revA.step,
+    out/TMA512_supreme_closed_h2_recon_revA.step, out/TMA512_select_closed_h2_recon_revA.step, out/TMA512_video_raised_swapped_recon_revA.step]
+  renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
+  fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
+    fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/caps_video.py, fit/caps_video.json,
+    fit/v2_h2box.py, fit/v2_h2box.json, fit/v7_port.py, fit/v7_port.json, fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json,
+    fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
+  video:
+    youtube_id: YFbTELANdCY
+    url: https://www.youtube.com/watch?v=YFbTELANdCY
+    privacy: unlisted
+    rendered_at: 3de760e
+    supersedes: ['5I7HTiqa9GA (b5c4339: the tower turned with the furnaces; holder a placeholder)', 'x5mMgsvByOk (preliminary
+        cut, before the hoist refit)']
+    playlist: 'Autonomous CNT growth instrument: design progression'

@@ -1,0 +1,76 @@
+{
+ "view": "P3",
+ "bore_radius_mm": 10.05,
+ "front_face_z": 98.37,
+ "picks": [
+  {
+   "pick_px": [
+    653.75,
+    333.75
+   ],
+   "hit": true,
+   "z_near": 95.02,
+   "z_far": 86.1,
+   "recess_mm": 12.27
+  },
+  {
+   "pick_px": [
+    645.0,
+    355.0
+   ],
+   "hit": true,
+   "z_near": 95.7,
+   "z_far": 86.45,
+   "recess_mm": 11.92
+  },
+  {
+   "pick_px": [
+    640.75,
+    375.0
+   ],
+   "hit": true,
+   "z_near": 96.44,
+   "z_far": 88.07,
+   "recess_mm": 10.3
+  },
+  {
+   "pick_px": [
+    640.0,
+    395.0
+   ],
+   "hit": true,
+   "z_near": 97.3,
+   "z_far": 90.66,
+   "recess_mm": 7.71
+  },
+  {
+   "pick_px": [
+    647.5,
+    412.5
+   ],
+   "hit": true,
+   "z_near": 98.98,
+   "z_far": 94.15,
+   "recess_mm": 4.22
+  },
+  {
+   "pick_px": [
+    662.5,
+    422.5
+   ],
+   "hit": true,
+   "z_near": 101.55,
+   "z_far": 97.12,
+   "recess_mm": 1.25
+  }
+ ],
+ "recess_range_mm": [
+  1.25,
+  12.27
+ ],
+ "model": {
+  "lwd_lens_recess": 3.0,
+  "provenance": "EST, +-2"
+ },
+ "reading": "the picks give 1.25 to 12.27 mm, not one depth: the edge is not the lens's rim, so the recess stays an estimate"
+}

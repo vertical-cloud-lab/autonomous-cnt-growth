@@ -1,0 +1,162 @@
+{
+ "what": "ER-FLEX 250 module on the MiR250: joint silhouette fit of five product renders (shared module parameters, one pinhole camera per render). Units mm, robot frame (+x forward, +y left, +z up, origin on the floor under the footprint center). Cameras: look-at parametrization (az, el in deg from +x toward +y, dist, target x y z, roll, f in px; principal point at the image center; renders have no lens distortion). Third-party images are not committed; see SOURCES.md.",
+ "module": {
+  "tower_length": 297.5,
+  "tower_width": 520.7,
+  "tower_rear_x": -389.8,
+  "deck_front_x": 390.1,
+  "deck_width": 551.8,
+  "deck_bottom_z": 303.0,
+  "front_bevel": 14.9
+ },
+ "module_note": "deck top 357 and tower top 836 fixed from the spec sheet; MiR250 body from DFKI mesh; arm and shadows excluded by region of interest",
+ "views": {
+  "erspec": {
+   "camera": [
+    43.97,
+    3.42,
+    4007.05,
+    -136.62,
+    118.35,
+    784.25,
+    0.0,
+    4051.72
+   ],
+   "iou_roi": 0.986,
+   "contour_px": 2.83
+  },
+  "br001": {
+   "camera": [
+    242.15,
+    5.1,
+    3986.21,
+    168.93,
+    -4.32,
+    739.54,
+    -0.0,
+    3634.11
+   ],
+   "iou_roi": 0.9756,
+   "contour_px": 3.71
+  },
+  "br004": {
+   "camera": [
+    82.29,
+    6.48,
+    4028.97,
+    9.44,
+    -179.39,
+    725.59,
+    0.0,
+    4519.67
+   ],
+   "iou_roi": 0.9658,
+   "contour_px": 7.32
+  },
+  "br019": {
+   "camera": [
+    324.13,
+    1.88,
+    4023.17,
+    -3.4,
+    26.99,
+    812.09,
+    -0.0,
+    2586.37
+   ],
+   "iou_roi": 0.9585,
+   "contour_px": 4.63
+  },
+  "ef250": {
+   "camera": [
+    328.08,
+    2.04,
+    5071.81,
+    -435.82,
+    268.34,
+    748.32,
+    0.0,
+    4565.56
+   ],
+   "iou_roi": 0.9437,
+   "contour_px": 8.54
+  }
+ },
+ "ef250_explode_dz": 147.0,
+ "independent_fits": {
+  "erspec": {
+   "Lt": 297.6,
+   "Wt": 519.6,
+   "iou": 0.9872,
+   "edge_pm1px_spread": {
+    "Lt": 0.8,
+    "Wt": 1.7,
+    "deck_width": 3.0
+   }
+  },
+  "br001": {
+   "Lt": 297.5,
+   "iou": 0.9796
+  },
+  "br019": {
+   "Lt": 306.4,
+   "Wt": 538.0,
+   "iou": 0.9713
+  },
+  "br004": {
+   "Lt": 283.5,
+   "iou": 0.9797,
+   "note": "side view; front-face exposure ambiguity in azimuth"
+  }
+ },
+ "ur_base_center": {
+  "xyz": [
+   -247.4,
+   8.5,
+   834.1
+  ],
+  "method": "ray triangulation of the base-flange ellipse center in erspec and br001",
+  "ray_gap_mm": 15.9,
+  "pm2px": {
+   "x": 3,
+   "y": 5
+  }
+ },
+ "deck_holes": {
+  "pitch_mm": 100,
+  "measured_pitch": {
+   "erspec_x": 101.5,
+   "erspec_y": 105,
+   "ef250_x": 95,
+   "ef250_y": 97
+  },
+  "columns_x": [
+   -65,
+   35,
+   135,
+   235,
+   335
+  ],
+  "rows_y": [
+   -200,
+   -100,
+   0,
+   100,
+   200
+  ],
+  "front_pair": [
+   [
+    365,
+    -100
+   ],
+   [
+    365,
+    100
+   ]
+  ],
+  "n_detected": {
+   "erspec": 28,
+   "ef250": 25
+  }
+ }
+}

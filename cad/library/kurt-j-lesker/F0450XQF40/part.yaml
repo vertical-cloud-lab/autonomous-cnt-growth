@@ -1,52 +1,158 @@
+# F0450XQF40: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: F0450XQF40
 description: Adapter, 304 stainless, DN63CF (4.50 in. OD) fixed flange to KF40, 1.5 in. tube, 1.95 in. face to face
 link: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40
 price_usd: 165.75 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G13, G21]
+bom:
+- design/growth/bom.csv
+- G13
+- G21
 units: mm
-frame: DN63CF face at z = 0 facing +z; KF40 face at z = -49.53 facing -z
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm, axis z, the CF face at z = 0 facing +z (holes straddle +x), the KF40 face at z = -49.657 facing -z.
+configurations:
+  reconstruction: 'reconstruction(lesker_simplified=False): lesker_simplified=True draws the CF flange the way Lesker''s model
+    of this part does (for the comparison only)'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
-  spec_table: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py from Lesker''s model (S3), its KF technical note, ISO/TS 3669-2 (S6)'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40', read: 2026-12-10
+    (plain fetch), gives: 'DN63CF to KF40 adapter, 1-1/2 in. tube, Dim A 1.95 in. (49.5)', confidence: high for the printed numbers
+    (rounded to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-HD-CF-QF-ADAPTER.svg', gives: generic
+    CF-to-KF adapter drawing, confidence: high for labels and topology; none for proportions (not to scale)}
+- {id: S3, kind: maker's tessellated model (web 3D viewer), url: 'https://www.lesker.com/inline3d/f0450xqf40.iv3d', gives: 'Lesker''s
+    own CAD as a mesh: exact planar levels and cylinder radii (vertex clusters), hole axes; used as a check reference like a photo,
+    kept in /tmp, never committed, rendered or published', confidence: 'high (planar levels exact, radii to 0.01 mm); see each
+    dimension for where the model is simplified'}
+- {id: S4, kind: maker's render, url: 'https://www.lesker.com/inline3D/F0450XQF40.png', gives: '1000 x 1000 reference view for
+    the camera fit and the silhouette check (kept in /tmp, never committed)', confidence: high}
+- {id: S5, kind: maker's technical note, url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_conflat_1.cfm', gives: 'CF
+    assembly: tighten in a star pattern until the flange faces meet (no torque spec); new gasket every time; fixed vs rotatable
+    construction', confidence: high}
+- {id: S6, kind: standard (public preview), url: 'https://cdn.standards.iteh.ai/samples/40193/23f8dd30d29c4641b876d6ca6d00f7b0/ISO-TS-3669-2-2007.pdf',
+  gives: 'ISO/TS 3669-2:2007 Table 1, Figures 1 to 4: seal recess 48.30 (+0.2/0) and 82.50, knife edge 41.90 (+-0.1) and 77.20,
+    knife tip 0.65 +-0.05 below the face, inner floor 1.2 +-0.1, outer flank 20 deg, inner flank 2 to 40 deg from the axis, gasket
+    2 +-0.1 thick, leak-check grooves between the bolt holes', confidence: high}
+- {id: S8, kind: maker's technical note, url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_kf_1.cfm', gives: 'KF
+    (QF) flange: Figure 6C centering-ring counterbore 1.63 in. for KF40', confidence: high}
+method: >-
+  Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3, a check-only reference like a photo): planar
+  levels read exactly from the vertices, radii from vertex clusters, hole axes from circle fits at mid-depth, and profiles from
+  half-sections. Where Lesker's model is simplified, the detail comes from its detailed models of the same flange size (shared
+  in ../_cf.py) and ISO/TS 3669-2 (S6). Catalog numbers (S1) are rounded and are checked, not used. The 2.75 in. OD was cross-checked
+  on video flanges (V1, V2) by a bolt-hole homography and on Lesker's product photo (P1). Validation: the 3D deviation of build()
+  from Lesker's mesh, and an orthographic camera fitted to Lesker's render (S4) on Lesker's mesh alone, through which build() is
+  drawn and scored (silhouette IoU and contour error). The joint numbers come from ../check_cf_joints.py (CF-JOINTS.md).
 dimensions:
-- {name: CF face to KF face (Dim A), value_mm: '49.53', source: 'Lesker spec table: 1.95 in.', confidence: high}
-- {name: tube OD x wall, value_mm: 38.1 x 1.651, source: spec table (1.5 in. tube); 0.065 in. wall as on Lesker's KF40 fittings (QF40-150-T page),
-  confidence: 'high (OD), medium (wall)'}
-- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
-- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
-- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
-- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
-    CF technical note shows the geometry without numbers', confidence: low}
-- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
-- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
-- {name: KF rim and back taper, value_mm: rim 3.05; 15 deg taper, source: 'Lesker KF technical note Figure 6C (0.12 in., 15 deg); the mechanical
-    run measured 3.0 mm and 14 to 15.5 deg on Accu-Glass''s KF40 STEP', confidence: high}
-- {name: clamped KF face-to-face gap, value_mm: '4.0', source: agent-proposed (set by the centering ring), confidence: low}
-datums:
-  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN63CF, holes straddle xref'}
-  kf_face: {origin: [0, 0, -49.53], normal: [0, 0, -1], xref: [1, 0, 0], note: KF40 face}
+- {name: CF face to KF face, value: 49.657, unit: mm, inch: 1.955, uncertainty: +-0.005 (S3); S1 Dim A 1.95 in. is this rounded,
+  source: 'S3, S1', confidence: high}
+- {name: flange OD, value: 113.538, unit: mm, inch: 4.47, uncertainty: '+0.76 / -0.01: Lesker''s model 4.470 in.; catalog nominal
+    4.50 in. (no video of a 4.5 in. flange was measurable)', source: S3 (S1 says 4.50 nominal), confidence: high that Lesker models
+    4.470; medium for a physical part}
+- {name: CF flange thickness, value: 17.272, unit: mm, inch: 0.68, uncertainty: +-0.005 (S3), source: S3, confidence: high}
+- {name: CF flange bore and socket, value: bore 36.576 (1.440 in.); socket 38.357 x 7.747 deep (1.5101 x 0.305 in.), unit: mm,
+  uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: tube OD x wall, value: '38.100 x 2.096 (1.500 x 0.0825 in.); bore 33.909 (1.335 in., the KF flange''s bore)', unit: mm,
+  uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: KF40 flange OD, value: 54.991, unit: mm, inch: 2.165, uncertainty: +-0.01 (S3); ISO 2861 KF40 55 nominal, source: S3,
+  confidence: high}
+- {name: KF40 rim thickness and taper, value: rim 3.048 (0.120 in.); 15 deg clamp taper, unit: mm, uncertainty: +-0.01 (S3), source: S3,
+  confidence: high}
+- {name: KF40 centering-ring counterbore, value: 41.402 x 2.667 deep (1.630 x 0.105 in.), unit: mm, uncertainty: +-0.01 (S3); S8
+    says 1.63 in., source: 'S3, S8', confidence: high}
+- {name: CF face knife-edge (tip) diameter, value: 77.216, unit: mm, inch: 3.04, uncertainty: +-0.01 (S3 vertex cluster); ISO/TS
+    3669-2 77.20 +-0.1, source: 'S3, S6', confidence: high}
+- {name: CF face knife tip below the face, value: 0.66, unit: mm, inch: 0.026, uncertainty: +-0.005 (S3 planar level); ISO 0.65
+    +-0.05, source: 'S3, S6', confidence: high}
+- {name: CF face inner floor below the face, value: 1.168, unit: mm, inch: 0.046, uncertainty: +-0.005 (S3); ISO 1.2 +-0.1, source: 'S3,
+    S6', confidence: high}
+- {name: CF face knife flanks, value: outer 20 deg from the face plane; inner 20 deg from the axis, unit: deg, uncertainty: '+-0.5
+    deg (S3 vertex profile); ISO outer 20 deg, inner 2 to 40 deg', source: 'S3, S6', confidence: high}
+- {name: CF face seal recess diameter, value: 82.55, unit: mm, inch: 3.25, uncertainty: +-0.01 (S3); ISO 82.50, source: 'S3, S6,
+    S7', confidence: high}
+- {name: CF face recess depth at the wall, value: 1.631, unit: mm, inch: 0.0642, uncertainty: 'derived from the tip depth, the
+    20 deg outer flank and the recess diameter', source: 'S3, S6', confidence: high}
+- {name: CF face bolt circle, value: 92.151, unit: mm, inch: 3.628, uncertainty: +-0.01 (S3 hole axes), source: 'S3, S1', confidence: high}
+- {name: CF face bolt holes, value: '8 x 8.433 through, 0.254 x 45 deg chamfer both ends', unit: mm, uncertainty: '+-0.01 (S3,
+    measured at mid-depth; the chamfer is this part''s own, Lesker''s other flanges have 0.508); catalog 0.332 in.', source: 'S3,
+    S1', confidence: high}
+- {name: CF face hole clocking, value: 'holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8)', unit: mm, uncertainty: 'exact
+    (S3; the DN40 blank''s own model has one hole on +x, a turn no mating part depends on)', source: S3, confidence: high}
+- {name: CF face leak-check grooves, value: '2, at 90 and 270 deg (between holes), round floor r 2.070, 0.787 deep, recess to OD',
+  unit: mm, uncertainty: +-0.02 (S3), source: 'S3, S6', confidence: high}
+- {name: CF face OD edge chamfers and OD groove, value: '0.508 x 45 deg both edges; groove at mid-thickness: an arc r 1.016 cut
+    0.254 deep (1.344 wide)', unit: mm, uncertainty: '+-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to
+    0.003)', source: S3, confidence: high (Lesker's detailed models); absent on its simplified ones}
+- {name: 'CF flange tube socket: relief groove at the floor', value: 'an arc r 0.378 centered on the socket wall 0.378 below the
+    floor, then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40 and
+    DN63', unit: mm, uncertainty: '+-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg', source: 'S3 (FN-0275''s sockets,
+    F0450XQF63''s CF socket)', confidence: high}
+features:
+- {feature: 'CF face with knife edge, chamfered holes, leak-check grooves', source: S6 and Lesker's detailed DN63 models; this
+    part's own model leaves the knife edge out, confidence: high}
+- {feature: KF40 flange with the centering-ring counterbore and 15 deg taper, source: 'S3, S8', confidence: high}
+views:
+- id: S4
+  image: https://www.lesker.com/inline3D/F0450XQF40.png
+  image_px: 1000 x 1000
+  intrinsics: {model: orthographic, scale_px_per_mm: 5.9461, mm_per_px: 0.1682, offset_px: [-0.57, -0.55], skew: 0, distortion: none,
+    basis: 'Lesker''s viewer renders are orthographic: with the pose refit at each fixed f, the IoU rises monotonically from f
+      = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
+      only (soft IoU, Powell)'}
+  pose: {view_dir_in_lesker_frame: [-0.8659, 0.0029, 0.5002], rotvec: [0.81632, 0.81359, -1.40951]}
+  iou: {lesker_mesh: 0.999, ours: 0.9913, ours_drawn_as_lesker_simplifies: 0.9989}
+  contour_error_px: {ours: {mean: 1.12, rms: 1.35, p95: 2.2, max: 2.8}, lesker_mesh: {mean: 0.14, rms: 0.37, p95: 1.0, max: 1.0},
+    ours_drawn_as_lesker_simplifies: {mean: 0.15, rms: 0.38, p95: 1.0, max: 1.0}}
+  note: 'ours_drawn_as_lesker_simplifies: the CF face drawn as Lesker''s model of this part draws it'
+intrinsics:
+  lesker_render: orthographic (see views)
+deviation_3d:
+  method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
+    flips and turns, then the turn by whole hole pitches (45 deg steps) with the smallest mean distance, so the leak-check grooves
+    line up as well as the holes; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on
+    Lesker's triangles (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.0481, rms: 0.1136, p95: 0.3632, max: 0.7983, within_0p05: 0.8139, within_0p1: 0.8424}
+  lesker_surface_to_ours_mm: {mean: 0.0656, p95: 0.3189, max: 0.7451}
+  bbox_ours_mm: 49.657 x 113.538 x 113.538
+  bbox_lesker_mm: 49.657 x 113.538 x 113.538
+  remaining: 'Lesker''s model of this part leaves out the knife edge and recess profile and the OD chamfers and groove (708 vertices
+    at the OD edges, r 57, 0.37 from our chamfers); its holes have 0.254 x 45 deg chamfers, which ours now has. Drawn as Lesker
+    draws it, 91.7 % of Lesker''s vertices are within 0.1 mm of ours (p95 0.130) and only 24 are more than 0.3 mm away: 16 at the
+    tube-to-flange joint on the back (r 19, z -17.5, 0.36) and 8 at the recess and OD edges (up to 0.80)'
+  ours_drawn_as_lesker_simplifies_mm: {mean: 0.0213, p95: 0.1317, max: 0.7895, within_0p1: 0.9172}
 joints:
-- DN63CF knife-edge joint to the cross (GA-0450, 8 x HBS31224200)
-- 'KF40 joint: QF40-150-SRV ring and QF40-150-C clamp'
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: CF face to KF face (Dim A), stated_mm: 49.53, model_mm: 49.53, diff_pct: 0.0, mating: true}
-  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
-  - {name: KF40 flange OD, stated_mm: 54.86, model_mm: 54.864, diff_pct: 0.01, mating: true}
-  - {name: DN63CF bolt circle, stated_mm: 92.151, model_mm: 92.151, diff_pct: 0.0, mating: true}
-  result: 4 stated dimensions, largest difference 0.01 % (target under 2 %)
-  visual_check: render compared with Lesker's product photo
-  not_faithful: the page has no drawing; the tube-to-flange welds and the KF neck length are drawn to the standard, not measured
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: cross -x (rotatable) to F0450XQF40 inlet adapter, gasket: GA-0450, knives: rotatable / fixed, penetration_mm: 0.356 /
+    0.356, copper_between_tips_mm: '1.321', crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711',
+  ok: 'yes'}
+- {joint: cross -x (rotatable) to F0450XQF40 inlet adapter, hardware: 8 x HBS31224200, grip_mm: '36.322', length_mm: '50.800',
+  past_nut_mm: '7.30', threads_past: '6.9', engagement: 'through, nut', ok: 'yes'}
+- made-up joint = flange faces meet (S5); hand-tight gap before tightening 0.711 mm (gasket thickness minus both recess depths
+  at the knife tips)
+- 'KF40 joint: QF40-150-SRV ring and QF40-150-C clamp (the KF/ISO reconstruction)'
+datums:
+  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN63CF fixed flange, 8 clearance holes straddle xref;
+      back face at z = -17.272'}
+  kf_face: {origin: [0, 0, -49.657], normal: [0, 0, -1], xref: [1, 0, 0], note: KF40 face; centering-ring counterbore 41.402 x
+      2.667}
+pinned_by_evidence:
+- face-to-face 49.657, tube, KF40 end
+still_guessed:
+- the CF knife-edge profile on this particular part (Lesker's model omits it; the shared DN63 profile is used)
+integration:
+- 'design/growth/cad/model.py: exh_adapter_len (or the inlet adapter length) 49.657'
+- 'on the cross''s -x (rotatable) port: gasket kinds (''rotatable'', ''fixed'')'
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/F0450XQF40/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/F0450XQF40/ and list it under files (file,
+    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []

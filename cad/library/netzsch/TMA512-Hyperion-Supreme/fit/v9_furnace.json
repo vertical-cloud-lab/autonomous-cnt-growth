@@ -1,0 +1,130 @@
+{
+ "source": {
+  "id": "V9",
+  "url": "https://youtu.be/vyrlophdTXE?t=9",
+  "time_s": 9.0,
+  "size": [
+   1920,
+   1080
+  ],
+  "state": "raised, swapped (steel furnace over the sample, SiC furnace parked left)"
+ },
+ "what": "the furnace raised over the sample in V9 (black hose, finned cap)",
+ "per_focal_length": {
+  "1500": {
+   "pose_rms_px": 0.57,
+   "band_d": 145.7,
+   "band_axis_x": -102.6,
+   "band_narrow_d": 140.8,
+   "band_wide_d": 150.6,
+   "ring_top_d": 155.5,
+   "ring_top_axis_x": -102.1,
+   "ring_top_narrow_d": 150.6,
+   "ring_top_wide_d": 160.5,
+   "h_ring_bot": 78.5,
+   "h_band": 125.0,
+   "h_ring_top": 73.5,
+   "px_per_mm": 0.413
+  },
+  "2000": {
+   "pose_rms_px": 0.74,
+   "band_d": 143.3,
+   "band_axis_x": -105.3,
+   "band_narrow_d": 138.4,
+   "band_wide_d": 148.1,
+   "ring_top_d": 153.1,
+   "ring_top_axis_x": -105.0,
+   "ring_top_narrow_d": 148.2,
+   "ring_top_wide_d": 157.9,
+   "h_ring_bot": 77.3,
+   "h_band": 123.3,
+   "h_ring_top": 72.6,
+   "px_per_mm": 0.417
+  },
+  "2500": {
+   "pose_rms_px": 0.9,
+   "band_d": 141.8,
+   "band_axis_x": -103.1,
+   "band_narrow_d": 137.0,
+   "band_wide_d": 146.6,
+   "ring_top_d": 151.6,
+   "ring_top_axis_x": -102.9,
+   "ring_top_narrow_d": 146.8,
+   "ring_top_wide_d": 156.4,
+   "h_ring_bot": 76.6,
+   "h_band": 122.2,
+   "h_ring_top": 72.0,
+   "px_per_mm": 0.42
+  },
+  "3000": {
+   "pose_rms_px": 1.0,
+   "band_d": 140.9,
+   "band_axis_x": -100.2,
+   "band_narrow_d": 136.1,
+   "band_wide_d": 145.7,
+   "ring_top_d": 150.6,
+   "ring_top_axis_x": -100.0,
+   "ring_top_narrow_d": 145.8,
+   "ring_top_wide_d": 155.4,
+   "h_ring_bot": 76.2,
+   "h_band": 121.6,
+   "h_ring_top": 71.6,
+   "px_per_mm": 0.422
+  }
+ },
+ "band_d": {
+  "value": 143.3,
+  "sd": 5.4,
+  "sd_focal_length": 2.4,
+  "sd_pixel": 4.8
+ },
+ "ring_d": {
+  "value": 153.1,
+  "sd": 5.4,
+  "sd_focal_length": 2.5,
+  "sd_pixel": 4.9
+ },
+ "axis_x": {
+  "value": -105.3,
+  "sd": 4.2,
+  "sd_focal_length": 2.5,
+  "sd_pixel": 3.4
+ },
+ "h_ring_bot": {
+  "value": 77.3,
+  "sd": 3.6,
+  "sd_focal_length": 1.1,
+  "sd_pixel": 3.4
+ },
+ "h_band": {
+  "value": 123.3,
+  "sd": 3.8,
+  "sd_focal_length": 1.7,
+  "sd_pixel": 3.4
+ },
+ "h_ring_top": {
+  "value": 72.6,
+  "sd": 3.5,
+  "sd_focal_length": 1.0,
+  "sd_pixel": 3.4
+ },
+ "compare": {
+  "sic_housing_model": {
+   "ring_d": 158.2,
+   "band_d": 148.1,
+   "h_ring_bot": 75.2,
+   "h_band": 118.9,
+   "h_ring_top": 71.6
+  },
+  "render_steel_furnace_model": {
+   "ring_d": 160.0,
+   "band_d": 154.0,
+   "h_ring_bot": 61.4,
+   "h_band": 105.5,
+   "h_ring_top": 64.5
+  },
+  "model_axis_x_swapped": -87.2,
+  "video_model_axis_x_swapped": -96.5,
+  "note": "after the swap the render layout's concentric steel furnace has its axis on the sample axis (xs + mh_dx); the 'video' layout's SiC-type housing has the first housing's eccentric bore, so its axis lands where the first one's sits closed (xs)"
+ }
+}

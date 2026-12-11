@@ -1,13 +1,15 @@
 {
-  "generated_utc": "2026-12-10T02:40:23Z",
-  "git_commit": "c1a4a452c8f3e97902a940cc0d3dc9b2bd8e947c",
+  "generated_utc": "2026-12-11T02:49:41Z",
+  "git_commit": "5d25af54e3fc8609ffdc600de085d08e79aef50a",
   "git_dirty": false,
   "sources": [
     "cad/library/heatwave-labs/102746/build.py",
     "cad/library/heatwave-labs/102746/stage.py",
-    "cad/library/heatwave-labs/102746/render.py"
+    "cad/library/heatwave-labs/102746/render.py",
+    "cad/library/heatwave-labs/102746/recon/results/p1_calibration.json",
+    "cad/library/heatwave-labs/102746/recon/results/p1_segmentation.json"
   ],
-  "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4 && gifsicle -O3 --lossy=60 --colors 128 cad/library/heatwave-labs/102746/out/turntable.gif -o cad/library/heatwave-labs/102746/out/turntable.gif",
+  "command": "CNT_VENDOR_CAD=off python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
@@ -17,43 +19,66 @@
     "vtk": "9.6.2",
     "pillow": "13.0.0",
     "imageio": "2.38.2",
-    "imageio-ffmpeg": "0.8.2"
+    "imageio-ffmpeg": "0.8.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "opencv-python-headless": "not installed"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 2285,
-      "sha256": "8425c00724f8128cb146072aad49531e1d9744c1a8c03b997b2bce7f77052746"
+      "bytes": 3622,
+      "sha256": "f2b222fbc8865959ba291f75baad85ad0460d21d34971ea1ee54308ee1fdb0a0"
     },
     {
       "path": "connector_joint.png",
-      "bytes": 394224,
-      "sha256": "fce4c9b473eb53b55780081719d98de30f50c96f73db071e55615d581cf862e2"
+      "bytes": 393724,
+      "sha256": "2e1202967dcbab0aba332616f8552cc6d9383ecdaa8abfd60dec27b4e283c039"
+    },
+    {
+      "path": "cutaway.png",
+      "bytes": 307586,
+      "sha256": "358a189850dcc7b1fff9295cbde627232450f78c5bfe98744390c609e12f6158"
     },
     {
       "path": "heatwave_102746-01.step",
-      "bytes": 584791,
-      "sha256": "67a5fa3b442c8b3675de5a8886159e093b15599eebfeded977eba2c19d88f6c7"
+      "bytes": 5022916,
+      "sha256": "2c30901156b8b0696d6e7d4b816463d730ed9aac08b795fcbaf9e1cfb16cfcdd"
     },
     {
       "path": "heatwave_102746-02.step",
-      "bytes": 584851,
-      "sha256": "4f1dd229a56416ba52bbfb15ef8620aee7b20e39a4c07265481b81ddab277536"
+      "bytes": 5023022,
+      "sha256": "62acc5a9ee7037afcd3dca0c94e754e76b5a851a12241b4c129e0b1f54cb52cb"
+    },
+    {
+      "path": "heatwave_102746_photo-2000.step",
+      "bytes": 4787504,
+      "sha256": "c49b19a805677fef5c0aba405bd48124a4339ecb444027adb90aa865309700e6"
+    },
+    {
+      "path": "p1_view.png",
+      "bytes": 677541,
+      "sha256": "fecf2197e26aefa415b08a9ed9761bf399ae3eb8d2827670b7c6731abbac805b"
     },
     {
       "path": "stage.png",
-      "bytes": 170765,
-      "sha256": "a8d7f7471757754286f57dc80eab92ea0c500d0fb30e9eb059ca2855ce42a2a2"
+      "bytes": 171324,
+      "sha256": "b721f71f34d4b366360d9b47614da1ff1b31fa3a9eec9112820482a3a371ca90"
     },
     {
       "path": "turntable.gif",
-      "bytes": 1709943,
-      "sha256": "a54dc5b55e8b59344fc6d1e5388ae59d1e6542e59fb53dc1d6251f243fd871fe"
+      "bytes": 1965660,
+      "sha256": "b08ac616c3c7dcb4948dd79cd188261586cf5fbec3f81dff725d8f1e4d236aef"
     },
     {
       "path": "views.png",
-      "bytes": 114669,
-      "sha256": "7fdf9773eb6d94f1df3584371663125b9a5e12d11296e29311bbe8f1fde19bc3"
+      "bytes": 173711,
+      "sha256": "e57d833c5bf4e8e56e60665f501d87324772a11bd7d4f88637ab15473958d7da"
+    },
+    {
+      "path": "views_photo-2000.png",
+      "bytes": 164167,
+      "sha256": "09b1f0407ce37962f76707326fdd7e6f1b1c7bf0b2dc3f1fdf492f8bbac9c379"
     }
   ]
 }

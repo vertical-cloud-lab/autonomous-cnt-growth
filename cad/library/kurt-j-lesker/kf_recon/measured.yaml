@@ -1,0 +1,86 @@
+# Reconstruction 12 (Lesker KF and ISO hardware), stage S2: what Lesker's own CAD measures.
+# Source: Lesker's product-page viewer meshes (https://www.lesker.com/inline3d/<pn>.iv3d), decoded in /tmp and
+# never committed. measure_meshes.py re-derives the revolved-part numbers; the clamp, claw and quick-connect numbers
+# were read from the plane sections it prints with --sections. Units mm; inch values where the number is a clean
+# inch dimension. Uncertainty (u, mm): vertex levels 0.01 (16-bit quantization over the part's box is 0.002 or
+# less); values read from a section 0.03; values set by a rule from other sizes or catalogs are marked `rule`
+# with their own u.
+units: mm
+flange_profile_iso_kf:            # Lesker KF note Figure 6C and every flange mesh below
+  rim: {value: 3.048, in: 0.120, u: 0.01}
+  back_taper_deg: {value: 15.0, u: 0.1, note: "measured 15.0 on every flange (dr, dz from vertex levels)"}
+  counterbore_depth: {value: 2.667, in: 0.105, u: 0.01, note: "Figure 6C prints 0.10"}
+  thickness_plate_style: {value: 5.080, in: 0.200, u: 0.01, note: "blank, tee and cross rings, QF50XQF40 KF50 end, QF40XVC100"}
+  od: {KF16: 29.972, KF25: 39.878, KF40: 54.991, KF50: 74.930, u: 0.01}
+  counterbore_d: {KF16: 17.399, KF25: 26.416, KF40: 41.402, KF50: 52.451, u: 0.01, in: {KF16: 0.685, KF25: 1.040, KF40: 1.630, KF50: 2.065}}
+  blank_style_groove_id: {KF25: 20.066, KF40: 35.052, KF50: 46.075, u: 0.01, note: "Figure 6C blank groove IDs 0.79, 1.38, 1.82 in."}
+  welded_tube: {KF16: [19.050, 15.875], KF25: [25.400, 22.225], KF40: [38.100, 34.798], KF50: [50.800, 47.498], note: "OD, ID; 0.065 in. wall except 3/4 and 1 in. (1/16 in.)"}
+  ring_style_kf40: {bore: 36.449, socket_d: 38.354, socket_depth: 1.270, bore_depth: 1.143, back_face_od: 39.824, note: "Lesker P0001506, used on QF50XQF40 and the 6X cross"}
+  ring_style_kf50: {bore: 49.276, socket_d: 51.054, socket_depth: 1.270, back_face_od: 59.763, note: "Lesker P0001514 on the tee"}
+centering_rings_kf:               # QFxx-SRV: metal ring (lip and web) plus O-ring
+  lip_id: {QF16: 16.128, QF25: 23.494, QF40: 38.352, QF50: 49.401, u: 0.01, published_dim_A: {QF16: 16.1, QF25: 23.6, QF40: 38.4, QF50: 49.4}}
+  lip_od: {QF16: 17.019, QF25: 26.036, QF40: 40.895, QF50: 51.945, u: 0.01, published_dim_B: {QF16: 17.0, QF25: 26.0, QF40: 40.9, QF50: 51.9}}
+  lip_length: {value: 8.001, in: 0.315, u: 0.01, note: "Leybold h = 8 mm"}
+  lip_edge_round: {value: 0.254, u: 0.03}
+  lip_web_fillet: {value: 0.38, u: 0.05}
+  web_thickness: {value: 3.937, in: 0.155, u: 0.01, note: "the closed KF joint's face-to-face gap; Leybold h1 3.9"}
+  web_od: {QF16: 19.836, QF25: 30.028, QF40: 42.386, QF50: 56.013, u: 0.01}
+  web_od_groove: {depth: 0.572, radius: 2.41, half_width: 1.557, u: 0.05, note: "on QF25 and QF50 (Lesker P0001198, P0001208); QF16 and QF40 meshes show a plain web OD, the same groove is applied (rule)"}
+  oring_cord: {value: 5.334, in: 0.210, u: 0.01, note: "AS568 -3xx; Lesker O-V314, -V320, -V326, -V330"}
+  oring_center_d_in_mesh: {QF16: 23.749, QF25: 34.188, QF40: 45.974, QF50: 58.674, u: 0.01, note: "free AS568 IDs 0.725, 1.136, 1.600, 2.100 in. plus the cord; QF16, QF40 and QF50 overlap the metal web in Lesker's model"}
+iso63_centering_ring:             # QF63-SAVR
+  lip_id: {value: 66.802, u: 0.01, note: "Lesker ISO note Table 1: 66.8; at the lip ends: the lip's ID is 66.388 between lead-in tapers (S3 section)"}
+  lip_od: {value: 69.596, in: 2.740, u: 0.01, note: "Table 1 prints 70 nominal; fits F0450XQF63's 70.004 counterbore with 0.20 radial clearance"}
+  lip_length: {value: 7.925, in: 0.312, u: 0.01}
+  web_thickness: {value: 3.914, in: 0.154, u: 0.01, note: "Table 1 0.154 in. (3.9); the closed ISO joint's gap"}
+  inner_web_od: {value: null, note: "S2 read 78.064, but that is where the free O-ring crosses the web faces: the model is one merged shell, so the web OD and the outer ring ID lie inside the O-ring and are not measurable; the build sets them by rule (75.80, 87.60: the O-ring squeezed to the web fills 98 % of the gland)"}
+  oring_center_d: {value: 81.686, u: 0.02, note: "from the O-ring section's axial extremes (S2's 81.27 was a vertex-level artifact)"}
+  oring_cord: {value: 5.32, u: 0.03, note: "Lesker O-V336 (AS568-336, 2.850 x 0.210 in.) stretched about 5 %"}
+  outer_ring: {id: null, od: 94.996, thickness: 3.914, od_groove: {radius: 0.978, center_r: 47.503, bottom_r: 46.525, u: 0.02}, od_relief: {r: 47.204, z: [1.07, 1.76], u: 0.03}, note: "S2's id 85.308 was the O-ring crossing the face plane (see inner_web_od)"}
+iso63_k_flange_back_groove:       # from reconstruction 11 (F0450XQF63), used by the claw
+  {k_t: 11.938, groove_inner_r: 40.005, groove_outer_r: 44.983, groove_depth: 2.032}
+claw_qf_ssc_alm:                  # profile in the clamp's own frame: x radial (outward = -x), y axial
+  body_width: {value: 16.891, u: 0.01}
+  outline: {heel: [0, -3.048, 4.445], nose_bottom_y: 10.541, nose_x: [19.812, 23.876], step_y: 12.573, inner_wall_x: 16.256, top_y: 20.701, corner_r: {heel_top: 3.048, nose_top: 6.350}, u: 0.01}
+  bolt: {thread: "M8 x 1.25 (spec table)", shank_d: 7.96, axis_x: 9.073, tip_y: -13.208, tip_chamfer: 0.68, head_af: 12.548, head_h: 5.715, washer: {od: 16.22, t: 1.016}, u: 0.03}
+  heel_to_nose_drop: {value: 13.589, note: "F face to K groove floor; with the 3.914 web the K groove floor is 13.82 above the F face, so the heel stands 0.23 off the F face when the nose seats"}
+nipples:
+  QF25XQF16: {oal: 43.180, oal_published: 43.180, bore: 15.875}
+  QF40XQF25: {oal: 43.180, oal_published: 43.180, bore: 22.225}
+  QF50XQF40: {oal_mesh: 39.878, oal_published: 43.180, bore_mesh: 34.798, bore_published: 33.909, note: "mesh and drawing disagree; the model follows the drawing (1.70 in., 1.5 x 0.083 in. tube)"}
+cross_qf40_150_6x: {A: 65.024, in: 2.56, tube: [38.100, 34.798], flange: ring_style_kf40}
+tee_qf50_200_t: {A: 70.104, in: 2.76, tube: [50.800, 47.498], flange: ring_style_kf50}
+blank_qf40_150_sb: {thickness: 5.080, od: 54.991, groove: [35.052, 41.402, 2.667]}
+quick_connect_qf40xvc100:
+  flange_plate: {thickness: 5.080, bore: 35.103, note: "KF40 plate style"}
+  body: {od: 34.927, in: 1.375, bore: 25.781, z: [0.889, 41.377], thread_od: 34.925, thread_z: [28.677, 37.313], gland_od: 33.020, gland_z: [38.075, 41.377]}
+  backup_ring: {id: 25.781, od: 33.020, step_d: 30.175, z: [41.377, 44.679]}
+  oring: {center_d: 27.548, cord: 2.616, in: 0.103, note: "Lesker O-V120 listed as the replacement (AS568-120: 0.987 x 0.103 in.); the mesh ring is 0.982 in. ID in the gland"}
+  nut: {od: 41.275, in: 1.625, thread_d: 33.693, bore: 25.742, z: [28.677, 47.727], end_wall: 3.048, knurl_band: [32.32, 43.32, 20.547]}
+  oal: {value: 50.267, published_B: 50.8, bore_published_A: 25.9}
+bellows_mh_qf_b24:
+  face_to_face: {value: 609.592, published: 609.6}
+  convolutions: {crests: 103, pitch: 5.500, first_crest_from_cuff: 4.279, crest_od: 36.001, root_id: 26.099, wall: 0.203, crest_mean_r: 1.276, root_mean_r: 1.477, u: 0.02, published: {wall: 0.203, id_nominal: 25.4}}
+  end_flange: {kf25_od: 39.878, bore: 24.000, cb: 26.416, cb_depth: 2.667, neck_od: 27.200, cuff_od: 37.500, length: 19.996,
+               from_face: {rim_end: 3.048, taper_end: 4.746, neck_end: 15.520, cone_end: 18.493, cuff_end: 19.996},
+               note: "a stub KF25 flange: 15 deg taper onto a 27.2 neck, a 30 deg cone out to the 37.5 cuff the end convolution is welded to"}
+  bend_radius: {centerline_min_single: 81.0, centerline_min_repeated: 121.0, rule: "Leybold p. 27 DN25 hose inside radius (63 single, 103 repeated) plus half the 36.0 OD; Lesker publishes none (S2 wrote 80.7 and 120.7, an arithmetic slip corrected in S3)"}
+clamps:                           # common design (QF16, QF50 detailed; QF40 different maker; QF25 Lesker envelope only)
+  groove_flank_deg: {value: 14.5, u: 0.2, note: "QF16 and QF50 both 0.2586 slope; contact at the flange's outer corner"}
+  QF16-075-C: {ring_od: 42.400, width: 16.000, lip_r: 11.200, lip_flank_z: 5.893, bottom_r: 16.200, bottom_z: 4.600, gap: 2.0,
+               ear_top_y: 13.0, hinge: {pin: [24.300, 7.000], pin_d: 3.24, hole_d: 3.40, ear_end_r: 6.0, slot_half: 1.725, link: {w: 8.900, t: 3.000, pitch: 14.0}},
+               bolt_end: {ear_x: -32.700, corner_r: 1.5, pivot: [-26.700, -7.000], slot_half: 3.400},
+               swing_bolt: {eye_w: 6.16, eye_t: 6.13, eye_ball_r: 3.10, eye_ball_y: -9.20, eye_top_y: -2.637, neck_d: 4.25, neck_top_y: 3.70, thread_d: 4.95, end_y: 32.70, thread: "M5 (measured 4.93 to 4.98)"},
+               washer: {od: 10.0, id: 5.5, t: 1.0}, wing_nut: {base_y: 14.0, hub_d: [10.95, 8.95], hub_top_y: 24.0, top_y: 37.5, span: 29.0, inner_x: 4.5, top_x: 13.5, web_t: 1.5, rim_t: 3.5}}
+  QF25-100-C: {ring_od: 52.0, width: 16.0, lip_r: 15.9, bottom_r: 25.0, gap: 1.5, ear_top_y: 12.3, hinge_pin: [30.0, 7.0], bolt_x: -34.0, bolt_d: 5.0,
+               note: "Lesker's QF25 model is a simplified envelope (no link, no flank, block nut), in inches; the mechanism follows QF16 (rule)"}
+  QF40-150-C: {ring_od: 69.80, width: 16.434, lip_r: 22.779, bottom_r: 29.188, gap: 1.930, ear_top_y: {hinge: 14.935, bolt: 13.081}, ear_corner_r: {hinge: 3.175, bolt: 1.524},
+               hinge: {pins_y: 6.54, x: -35.765, link: {w: 9.145, t: 3.048, end_r: 4.572}}, bolt_end: {ear_x: 46.969, pivot: [40.619, -7.020], slot_half: 3.289},
+               swing_bolt: {eye_w: 6.32, eye_t: 6.35, eye_bottom_y: -10.326, shank_d: 4.762, end_y: 37.427, thread: "3/16 in. (measured 4.762)"},
+               washer: {od: 12.88, id: 5.18, t: 1.015}, wing_nut: {base_y: 14.096, hub_d: 10.61, hub_top_y: 24.129, top_y: 37.08, span: 29.21, inner_x: 6.33, web_t: 1.524},
+               note: "two overlapping shells in the groove (an 8 deg flank and a bottom inside the flange OD); the groove follows the QF16/QF50 rule"}
+  QF50-200-C: {ring_od: 91.97, width: 20.000, lip_r: 31.000, lip_flank_z: 6.627, bottom_r: 40.000, bottom_z: 4.300, gap: 2.0,
+               ear_top_y: 17.0, hinge: {pin: [48.300, 8.500], pin_d: 3.24, pin_len: 19.8, hole_d: 3.48, ear_arc: {center: [47.3, 9.0], r: 8.0}, slot_half: 1.6, slot_end_x: 41.594,
+               link: {w: 9.500, t: 3.000, pitch: 17.0}}, bolt_end: {ear_x: -57.700, corner_r: 3.0, pivot: [-50.700, -8.500], slot_half: 3.200, slot_end_x: -43.701},
+               swing_bolt: {eye_w: 6.20, eye_t: 6.20, eye_ball_r: 3.10, eye_ball_y: -11.50, eye_top_y: -3.167, neck_d: 5.17, neck_top_y: 6.20, thread_d: 5.97, end_y: 41.20, thread: "M6"},
+               washer: {od: 12.95, id: 6.36, t: 1.0}, wing_nut: {base_y: 18.0, hub_d: [10.93, 8.71], hub_top_y: 28.0, top_y: 41.5, span: 29.18, inner_x: 4.58, wing_t: 4.5, twist_deg: 8}}

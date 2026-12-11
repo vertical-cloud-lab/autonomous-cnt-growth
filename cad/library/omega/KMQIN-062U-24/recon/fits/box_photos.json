@@ -1,0 +1,148 @@
+{
+ "P5a": {
+  "url": "https://i.ebayimg.com/images/g/q3QAAOSwJsFnXI6e/s-l1600.jpg",
+  "listing": "https://www.ebay.com/itm/156580459170",
+  "what": "KMQXL-062U-6 in its box (label QC# PL 061114)",
+  "px_per_mm": 15.11,
+  "jack_hole_px": [
+   358.5,
+   384.5
+  ],
+  "plug_hole_px": [
+   539.5,
+   379.5
+  ],
+  "plug_hole_d_mm": 2.71,
+  "bands": {
+   "ribs (lower edge)": {
+    "edges_mm": [
+     -0.37,
+     -0.11,
+     0.29,
+     7.84,
+     8.96,
+     9.43,
+     9.96,
+     10.15,
+     10.42,
+     10.62,
+     11.15,
+     11.35,
+     11.61,
+     11.81,
+     12.34,
+     12.8,
+     13.0,
+     13.46,
+     13.99,
+     14.19,
+     14.59,
+     14.85,
+     15.65,
+     15.91
+    ],
+    "rib_crests_mm": [
+     10.55,
+     11.74,
+     12.87,
+     14.06,
+     15.78
+    ]
+   },
+   "upper panel": {
+    "edges_mm": [
+     0.16,
+     0.82,
+     9.29,
+     15.72
+    ]
+   },
+   "mid panel": {
+    "edges_mm": [
+     -0.11,
+     0.16,
+     0.75,
+     7.04,
+     7.24,
+     9.29,
+     14.59,
+     14.79,
+     15.78,
+     16.05
+    ]
+   }
+  },
+  "mating_line_mm": -0.04
+ },
+ "P5b": {
+  "url": "https://i.ebayimg.com/images/g/90YAAOSwy5ZXCu98/s-l1600.jpg",
+  "listing": "https://www.ebay.com/itm/232326727125",
+  "what": "KMQXL-062U-24 in its box (label QC# PL 112715)",
+  "px_per_mm": 13.77,
+  "jack_hole_px": [
+   434.5,
+   304.5
+  ],
+  "plug_hole_px": [
+   599.5,
+   300.5
+  ],
+  "plug_hole_d_mm": 2.37,
+  "bands": {
+   "ribs (upper edge)": {
+    "edges_mm": [
+     -0.73,
+     -0.22,
+     8.06,
+     9.29,
+     12.12,
+     13.36,
+     14.59
+    ],
+    "rib_crests_mm": [
+     10.24,
+     11.47,
+     12.71,
+     14.01,
+     15.25
+    ]
+   },
+   "upper panel": {
+    "edges_mm": [
+     -0.66,
+     -0.22,
+     0.29,
+     1.16,
+     7.11,
+     9.58,
+     15.25
+    ]
+   },
+   "lower panel": {
+    "edges_mm": [
+     -0.37,
+     -0.08,
+     0.29,
+     5.01,
+     6.82,
+     7.11,
+     15.03
+    ]
+   }
+  },
+  "mating_line_mm": -0.22
+ },
+ "note": "positions in mm back from the plug's mating face; rib crests are the bright side of each rib, so they shift with the light by about 0.2 mm; 15.6 to 16 mm is the box window's edge",
+ "crests_all": [
+  10.24,
+  10.55,
+  11.47,
+  11.74,
+  12.71,
+  12.87,
+  14.01,
+  14.06,
+  15.25,
+  15.78
+ ]
+}

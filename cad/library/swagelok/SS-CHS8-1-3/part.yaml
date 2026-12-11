@@ -1,33 +1,308 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py, _evidence.py and design/safety/bom.csv; edit those, not this file.
 part_number: SS-CHS8-1/3
-vendor: Swagelok (local authorized sales and service center)
-vendor_pn: SS-CHS8-1/3
+vendor: Swagelok (authorized sales and service center)
+vendor_slug: swagelok
 manufacturer: Swagelok
-description: 316 SS CH series poppet check valve, 1/2 in. Swagelok tube fitting both ends, 1/3 psig (0.03 bar) nominal cracking, FKM O-ring, 6000 psig
-link: https://products.swagelok.com/en/c/fixed-pressure/p/SS-CHS8-1%252F3
-price_usd: {low: 120, high: 250, basis: estimate, date: 2026-12-10, note: "No public price (Swagelok shows price after login; no reseller listing found). Range anchored on SS-8C-1/3 at $89.14 (reseller, fetched 2026-12-10) and CH being the heavier body; ask the Swagelok center"}
-used_in: [design/safety/bom.csv SF25]
-frame: >-
-  Origin on the flow axis at the middle of the valve; +X along the flow arrow (inlet -X, outlet +X);
-  +Z up through the body flat that carries the arrow; +Y = Z x X.
+description: Swagelok CH series poppet check valve, 316 SS, 1/2 in. Swagelok tube fitting both ends, 1/3 psig (0.03
+  bar) nominal cracking, FKM O-ring, 6000 psig (process exhaust check valve, safety BOM SF25)
+link: https://products.swagelok.com/en/p/SS-CHS8-1%252F3
+price_usd:
+  low: 120.0
+  high: 250.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/safety/bom.csv SF25
+units: mm
+frame: Origin on the flow axis at the middle of the valve; +X along the flow arrow (inlet -X, outlet +X); body hex
+  flats normal to Y; +Z up through the flow arrow on the barrel; +Y = Z x X.
 vendor_cad:
-  terms: "Swagelok offers 2D/3D CAD behind a 'View CAD' button with no direct URL (login); CAD disclaimer: 'Template dimensions are for reference only and subject to change.' Not fetched."
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings and
+    product photos are Swagelok''s copyright: read and rendered in /tmp only, never committed.'
   files: []
 drawing:
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf
-  note: Swagelok Check Valves catalog MS-01-176, p. 12, CH series, fractional tube fitting row SS-CHS8- (nuts finger-tight)
+  note: Swagelok MS-01-176 rev N (December 2025), Check Valves
+sources:
+- what: Swagelok MS-01-176 rev N (December 2025), Check Valves, p. 12 table
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf
+  gives: A 2.96 in. (1/2 in. tube fitting ends), B 1 in. body hexes; cracking 1/3 psig
+  confidence: high
+- what: Swagelok MS-01-176 rev N (December 2025), Check Valves, p. 12 drawing
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf
+  gives: 'the CH side view: inlet and outlet hexes, barrel and step'
+  confidence: high (+-0.4 mm)
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, tables (-810-6,
+    -812-1)
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: '1/2 in. fitting: D 0.90 in., E 0.41 in., nut 7/8 in. hex x 0.69 in.'
+  confidence: high
+- what: Swagelok Thread Size Guide (distributor PDF) and MS-CRD-0025 (CH series service)
+  url: ''
+  gives: 1/2 in. fittings use 3/4-20 UNEF; CH body hex 1 in., nut 7/8 in. at 1/2 in.
+  confidence: high
+- what: Swagelok product image 'SS-CHS4-1' (1024 x 1024, one three-quarter view on white; never committed)
+  url: https://www.swagelok.com/assets/images/product_images/large/SS-CHS4-1.jpg?impolicy=product
+  gives: 'the CH family''s look (1/4 in. body: proportions not used)'
+  confidence: low
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
+    pp. 14-57
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: D 0.60 in. (nut back face to tube stop, finger-tight), E 0.19 in. minimum bore, nut 9/16 in. hex x 0.50
+    in.; every table value used exactly
+  confidence: high
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, p. 17 art
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: the joint cutaway (nut, front and back ferrules, camming mouth, tube stop, socket, 7/16-20 threads) as
+    vector polygons, read exactly and mapped to mm
+  confidence: high (calibrated, +-0.25 mm)
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, p. 70
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: 'make-up: 1-1/4 turns from finger-tight for 1/4 in. and larger'
+  confidence: high
+- what: ASME B1.1 unified inch screw threads, 7/16-20 UNF class 2A/2B (the standard; no copy committed)
+  url: ''
+  gives: thread major and minor diameters (the body and nut threads are drawn as 60 deg rings on these)
+  confidence: high
+- what: Swagelok MS-05-62 (2004), tube fitting make-up note (via a distributor; read by a research subagent)
+  url: ''
+  gives: 'nut travel 0.050 in. per turn (= the 1.27 mm pitch) and 0.0625 in. at 1-1/4 turns: agrees with the model''s
+    1.5875 mm advance'
+  confidence: medium
+- what: US3103373A (Lennon and Zahuranec, 1963) and US7066496B2 (Williams and Bennett), two-ferrule fitting patents
+  url: https://patents.google.com/patent/US3103373A
+  gives: camming-mouth and ferrule angles; the patents prefer a 20 deg camming surface (40 deg included) where the
+    p. 17 art measures 16.7 deg; the art is used (it is the product drawing), the conflict is recorded
+  confidence: medium (angles only)
+- what: Swagelok, 'Using Finite Element Analysis to Demonstrate the Different Parts of Swagelok Tube Fittings' (2015,
+    61 s, 540 x 360)
+  url: https://www.youtube.com/watch?v=0bjBZNxof6w
+  gives: 'axisymmetric section labeled nut, body, front and back ferrule, tube: finger-tight at 0:12.5, after the
+    1-1/4 turn pull-up at 0:20.0 (spoken at 0:20.7); confirms the order and shape of the parts (front ferrule a
+    long cone into the mouth, back ferrule hinged behind it). Schematic, size not stated: not used for dimensions'
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: Swagelok, 'How to Assemble Tube Fittings (1 in. and Under)' (2012, 304 s, 1280 x 720)
+  url: https://www.youtube.com/watch?v=jB_Nyje_HNE
+  gives: male connector cutaway render at 2:07.1 (nut with its turned collar, ferrules, bore and tube stop; a 1/4
+    NPT connector, the same one the MS-01-140 p. 17 art shows); '1-1/4 turns to the nine o'clock position' at 2:31.7;
+    the vise demonstration is a 1/2 in. fitting (gauge 810, 7/8 in. wrench, 2:39 to 2:57)
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: 'Swagelok Sales Service, ''Tech Clip: Components of a Swagelok Tube Fitting'' (2015, 92 s, 1280 x 720)'
+  url: https://www.youtube.com/watch?v=_7IOLogypSM
+  gives: nut, back and front ferrules and a body laid out at 0:31.2 and 0:36.2 (brass, probably 1/4 in., not stated);
+    a made-up 1/2 in. fitting side view at 0:13.3
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: Swagelok, 'How to Know if a Fluid System Fitting Is Properly Installed' (2020, 63 s, 1920 x 1080)
+  url: https://www.youtube.com/watch?v=c5z9CBRar-Y
+  gives: the gap inspection gauge on a made-up nut-to-body gap at 0:38.8 and 0:44.8 (the 3/8 in. slot); 'three sizes,
+    1/4, 3/8, and 1/2 inch' at 0:28.0; the gap the model reports as gap_made_up
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+method: 'Catalog tables give every published dimension exactly. Features the tables do not give were read from the
+  catalogs'' own art: the MS-01-140 cutaways are vector art, so their polygons were read from the PDF and mapped
+  to mm by an orthographic camera with separate axial and radial scales fitted to the table dimensions; the other
+  catalogs'' drawings were rendered at 500 or 600 dpi and read the same way. The model was then checked against
+  every reference view it was not drawn from where possible: its section against the cutaway polygons, its silhouette
+  against the drawings, and its silhouette against Swagelok''s product photos through a fitted camera (SAM 2.1 masks).
+  See _evidence.py and RECONSTRUCTION.md.'
 reconstruction:
-  - {feature: "end-to-end A, nuts finger-tight", value_mm: "75.2 (2.96 in.)", source: "MS-01-176 p. 12", confidence: "high"}
-  - {feature: "body flat B", value_mm: "25.4 (1 in.)", source: "MS-01-176 p. 12", confidence: "high"}
-  - {feature: "nut hex, 1/2 in. tube fitting", value_mm: "22.2 (7/8 in.)", source: "Swagelok 1/2 in. nut (research, MS-01-176 C column for 8C)", confidence: "high"}
-  - {feature: "nut length", value_mm: "16.5", source: "estimate", confidence: "low"}
-  - {feature: "body hex length", value_mm: "40 (x -20..20)", source: "estimate", confidence: "low"}
-  - {feature: "tube insertion depth from nut face", value_mm: "17.5", source: "estimate", confidence: "low"}
-  - {feature: "flow bore", value_mm: "10 dia", source: "estimate (cosmetic)", confidence: "low"}
-  - {feature: "flow arrow", value_mm: "20 long, 0.3 deep, on the +Z flat", source: "cosmetic", confidence: "low"}
+- feature: end to end A, nuts finger-tight
+  value_mm: 75.18
+  sd_mm: 0.13
+  source: MS-01-176 p. 12, 2.96 in.
+  confidence: high
+- feature: body hexes B; nut hex x length
+  value_mm: 25.4; 22.23 x 17.53
+  sd_mm: 0.0
+  source: MS-01-176 p. 12; MS-01-140 -812-1
+  confidence: high
+- feature: insertion D; minimum bore E
+  value_mm: 22.86; 10.41
+  sd_mm: 0.0
+  source: MS-01-140, 0.90 and 0.41 in.
+  confidence: high
+- feature: inlet hex z -17.37 to -9.87, outlet hex 10.17 to 17.37; barrel 25.1 dia; step 23.5 dia
+  value_mm: 7.5; 7.2; 25.1; 23.5
+  sd_mm: 0.4
+  source: p. 12 drawing (fit below)
+  confidence: high
+- feature: hex faces 2.64 mm in front of the tube stops
+  value_mm: 2.64
+  sd_mm: 0.4
+  source: p. 12 drawing with D
+  confidence: medium
+- feature: '1/2 in. joint: the 1/4 in. joint scaled by z'' = 1.5 z, r'' = 6.35 + 1.5 (r - 3.175); 3/4-20 UNEF rings'
+  value_mm: '-'
+  sd_mm: 0.4
+  source: no 1/2 in. cutaway read
+  confidence: medium
+validation:
+  views:
+  - id: MS-01-176 p. 12 drawing
+    kind: side view, 500 dpi render of the page
+    camera:
+      model: orthographic, two scales
+      sx_px_per_mm: 13.2211
+      sy_px_per_mm: 13.4243
+      aspect: 0.9849
+    iou: 0.966
+    outline_rms_px: 5.35
+    outline_rms_mm: 0.401
+    outline_p95_px: 13.89
+  joint:
+    reference: MS-01-140 p. 17 joint cutaway (vector art)
+    camera:
+      model: orthographic, two scales
+      axial_pt_per_mm: 2.3974
+      radial_pt_per_mm: 2.2804
+      aspect: 1.051
+      calibrated_on: D 0.60 in. and nut L 0.50 in. (axial); nut 9/16 in. hex across corners, the 1/4 in. tube and
+        the 7/16 in. thread (radial)
+      residuals_mm: D and L 0.02 to 0.03; across corners, tube OD and thread 0.02 to 0.10
+    components:
+    - part: nut
+      iou: 0.943
+      outline_rms_mm: 0.165
+      outline_max_mm: 0.565
+      outline_rms_px_at_art: 4.95
+    - part: front ferrule
+      iou: 0.904
+      outline_rms_mm: 0.049
+      outline_max_mm: 0.08
+      outline_rms_px_at_art: 1.47
+    - part: back ferrule
+      iou: 0.913
+      outline_rms_mm: 0.045
+      outline_max_mm: 0.075
+      outline_rms_px_at_art: 1.34
+    - part: body socket and stop (z > -2.4 from the stop)
+      iou: 0.876
+      outline_rms_mm: 0.105
+      outline_max_mm: 0.24
+      outline_rms_px_at_art: 3.16
+    note: This is the 1/4 in. joint's fit; the 1/2 in. joint is that joint mapped by z' = 1.5 z, r' = 6.35 + 1.5
+      (r - 3.175), with the 1/2 in. nut hex and 3/4-20 threads drawn directly. No 1/2 in. cutaway was read, so its
+      sections are not checked.
+intrinsics:
+- view: MS-01-176 p. 12 drawing
+  model: orthographic, two scales
+  sx_px_per_mm: 13.2211
+  sy_px_per_mm: 13.4243
 datums:
-  inlet_port: {origin: [-37.59, 0, 0], normal: [-1, 0, 0], tube_od: 12.7, insertion_depth_est: 17.5}
-  outlet_port: {origin: [37.59, 0, 0], normal: [1, 0, 0], tube_od: 12.7, insertion_depth_est: 17.5}
-  flow_direction: {origin: [0, 0, 0], axis: [1, 0, 0]}
+  inlet_port:
+    origin:
+    - -37.592
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    tube_od: 12.7
+    insertion_depth_est: 22.86
+    note: nut back face, finger-tight; tube stop at insertion depth
+  outlet_port:
+    origin:
+    - 37.592
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+    tube_od: 12.7
+    insertion_depth_est: 22.86
+  flow_direction:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 1.0
+    - 0.0
+    - 0.0
+    note: flow arrow on the barrel at +Z
+  ports:
+    inlet:
+      stop:
+      - -14.732
+      - 0.0
+      - 0.0
+      axis:
+      - -1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/2
+      nut_back:
+      - -37.592
+      - 0.0
+      - 0.0
+      nut_front:
+      - -20.066
+      - 0.0
+      - 0.0
+      body_face:
+      - -17.372
+      - 0.0
+      - 0.0
+      gap_finger_tight: 2.694
+      gap_made_up: 1.1065
+      makeup_advance: 1.5875
+      thread_engagement:
+        finger_tight: 6.666
+        made_up: 8.2535
+    outlet:
+      stop:
+      - 14.732
+      - 0.0
+      - 0.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/2
+      nut_back:
+      - 37.592
+      - 0.0
+      - 0.0
+      nut_front:
+      - 20.066
+      - 0.0
+      - 0.0
+      body_face:
+      - 17.372
+      - 0.0
+      - 0.0
+      gap_finger_tight: 2.694
+      gap_made_up: 1.1065
+      makeup_advance: 1.5875
+      thread_engagement:
+        finger_tight: 6.666
+        made_up: 8.2535
+joints:
+- '1/2 in. Swagelok tube fitting: D 0.90 in. (22.86 mm) from the stop to the nut''s back face, nut 7/8 in. hex;
+  1-1/4 turns from finger-tight (3/4-20 thread, 1.5875 mm).'
 fidelity:
-  - {feature: "end-to-end A", drawing_mm: 75.2, model_mm: 75.18, diff_pct: 0.0}
-  - {feature: "body flat B", drawing_mm: 25.4, model_mm: 25.4, diff_pct: 0.0}
+- feature: end to end A
+  drawing_mm: 75.184
+  model_mm: 75.184
+  diff_pct: 0.0
+  measured: bbox along the flow
+- feature: body hex B (across flats)
+  drawing_mm: 25.4
+  model_mm: 25.4
+  diff_pct: 0.0
+  measured: slice through the outlet hex
+fidelity_summary:
+  compared_to: Swagelok MS-01-176 rev N (December 2025), Check Valves
+  source_used: drawing
+  rule: every published dimension matched (diff 0 within rounding); mating and envelope within 1 %
+not_faithful: internal flow passages and poppet or element not drawn (bores only); threads drawn as 60 deg rings,
+  not helices; ferrules shown undeformed when made up (trimmed by the nut's advance)
+render: render.png (cad/library/swagelok/_write_yaml.py --render)
+note: 'Alternative only (safety BOM SF25, qty 0): the growth model uses the Kurt J. Lesker KF40 check valve (G112)
+  on the process exhaust.'

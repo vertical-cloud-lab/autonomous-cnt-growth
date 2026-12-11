@@ -299,7 +299,7 @@ them.
 | [`edison/`](edison/) | literature queries; the Edison API returned 403, not run | — |
 | [`cad/model.py`](cad/model.py), [`out/cad/`](out/cad/) | room layout rev B: the library's gas cabinet, cylinder valves, detectors, flow switches, E-stops, signs, HEPA enclosure and canopy, placed by their datums, plus the panel; 11 checks (interference, robot path, cylinder-change zone, detector height, exhaust total, area, cabinet at the wall, service gap, NEC 110.26 working space, reach to E-stops, O2 monitor height); still, turntable, STEP | `model.py` exits 1 on a failed check; `--plant-fault` must exit 1; `MANIFEST.json` |
 | [`cad/panel.py`](cad/panel.py) | safety and control panel rev A: SCE-30H2408LP enclosure and SCE-30P24 subpanel, three DN-R35S1 rails with every DIN device from the control and safety BOMs, T1 duct, Thorlabs SH6MS10 screws threaded into the subpanel, the battery tray; 9 checks (door depth, outline, exact interference with 79 listed joints, rail seat, rail fill and screws, duct room, batteries, heat rise, screw heads) | `panel.py` exits 1 on a failed check; `out/cad/panel_checks.md` |
-| [`cad/library_parts.py`](cad/library_parts.py), [`cad/vendor_parts.json`](cad/vendor_parts.json) | the 43 library folders of this hardware (`cad/library/<vendor>/<part>/`): generates the 18 reconstructions measured from the makers' STEP files, renders every `render.png`, and compares each reconstruction with the maker's STEP and drawing | `library_parts.py --check` exits 1 above 2 %; `out/cad/library_fidelity.md` |
+| [`cad/library_parts.py`](cad/library_parts.py), [`cad/vendor_parts.json`](cad/vendor_parts.json) | the 43 library folders of this hardware (`cad/library/<vendor>/<part>/`): generates the 18 reconstructions measured from the makers' STEP files, renders every `render.png`, and compares each reconstruction with the maker's STEP and drawing | `library_parts.py --check` exits 1 above 2 % unless the part's `part.yaml` explains it (`fidelity_note`, as `cad/library/check_fidelity.py` reads it); `out/cad/library_fidelity.md` |
 
 ## How to regenerate
 
@@ -317,7 +317,8 @@ xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/ca
 /tmp/cadvenv/bin/python design/safety/cad/panel.py                  # panel checks
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
 python cad/library/fetch_vendor_cad.py                              # optional: the makers' STEP files into cad/vendor-cache/
-/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check  # library fidelity (vendor columns need the cache)
+CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet  # committed sheet, no vendor numbers
+/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --out /tmp/lib-check  # vs the cached makers' files
 ```
 
 Checks that must pass: all six margins in `safety_calcs.py`, the planted fault failing, 0 errors from

@@ -7,41 +7,137 @@ link: https://www.lesker.com/gauges/mks-aa01a-abaratron-capacitance-manometer/pa
 price_usd: 1,506.00 (Lesker page, 2026-12-10); 1,405 at MKS (2026-12-10)
 bom: [design/growth/bom.csv, G45]
 units: mm
-frame: KF16 sealing face at z = 0 facing -z; port, body and connector along +z
+frame: KF16 sealing face at z = 0 facing -z; port, body and connector along +z; +y toward the D-sub side of the rear face (12 o'clock in MKS's
+  end view); +x to the right in that end view seen from behind (RUN LED at -x, ZERO button at +x)
+reconstruction_run: 13 (2026-12-10)
 cad_source:
   vendor_step: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
   drawing: MKS dimensional drawing a-baratron-AA01-DIM.pdf (https://api.p1.mks.com/medias/sys_master/resources/h42/he6/9954651734046/a-baratron-AA01-DIM/a-baratron-AA01-DIM.pdf),
-    the same as Lesker's DWG-IG-a-baratron-AA01.svg
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+    the same vector drawing as Lesker's DWG-IG-a-baratron-AA01.svg and the data sheet's page 2
+  own_model: build.py reconstruction(), by feature (shell, ribs, joint, rear panel, DA-15 connector, port, KF16 flange); every number below,
+    method in RECONSTRUCTION.md
+sources:
+- {url: 'https://www.lesker.com/newweb/images/product_drawings/DWG-IG-a-baratron-AA01.svg', gives: 'vector end view and side views for each fitting
+    (NW-KF-16 used); printed 2.56 in., 2.94 in., 1.59 in., .20 in.; all undimensioned features measured on the paths at each view''s scale',
+  confidence: high}
+- {url: 'https://api.p1.mks.com/medias/sys_master/resources/h42/he6/9954651734046/a-baratron-AA01-DIM/a-baratron-AA01-DIM.pdf', gives: the same
+    drawing from MKS, confidence: high}
+- {url: 'https://www.lesker.com/newweb/Gauges/pdf/MKS-a-Baratron-AA01-Datasheet.pdf', gives: 'the same drawing (page 2); 1/2 in. (12.7 mm) OD
+    tube standard; 15-pin D-subminiature; ordering code GA = NW16-KF, B = 15 POS D-sub male with screw locks', confidence: high}
+- {url: 'https://www.lesker.com/newweb/Gauges/pdf/MKS-a-Baratron-Manual.pdf', gives: 'AA02A manual (larger sibling): Figure 2 dimensions its
+    NW-16-KF fitting to the flange face and calls the tube 0.50 in. [12.7]; mounting orientation (inlet port down; port up not recommended);
+    used for conventions only', confidence: medium}
+- {url: 'https://www.lesker.com/newweb/images/product_photos/Photo-IG-AA01_full.jpg', gives: 'Lesker "Representative Image": the rib with the
+    rounded end and inset label, blue rear label, D-sub with screw locks, RUN and ZERO legends; silhouette used for a perspective check',
+  confidence: medium}
+- {url: 'https://api.p1.mks.com/medias/sys_master/resources/h7a/h32/10192971399198/a-Baratron-AA01-DS/a-Baratron-AA01-DS.pdf', gives: 'current
+    MKS data sheet: the same drawing (page 3) and a cover product image from about 64 degrees around the axis (whole connector in view, hubbed
+    KF16 flange); silhouette used for a second perspective check', confidence: medium}
+- {url: 'https://www.lesker.com/gauges/mks-aa01a-abaratron-capacitance-manometer/part/aa01a13tgas3b00000', gives: 'spec table: KF16, 15-30 VDC,
+    0-10 VDC, 15 pin sub D male, mount any way except upside down, Incoloy and Inconel wetted', confidence: high}
+- {url: 'MIL-DTL-24308 (D-subminiature, shell size A)', gives: 'jack-screw pitch 1.312 in. (33.32), flange width 1.541 in. (39.14), contact pitch
+    0.109 in. (2.77), row spacing 0.112 in. (2.84), 10-degree shell sides; 4-40 jack screws with a 3/16 in. hex (common practice); standard
+    not re-read this run, numbers from memory and confirmed on the drawing (33.31, 39.3, 2.76, 4.7)', confidence: medium}
 dimensions:
-- {name: body diameter x length, value_mm: 65.0 x 74.7, source: 'MKS drawing: 2.56 in., 2.94 in.', confidence: high}
-- {name: body face to the KF16 sealing face, value_mm: '40.4', source: 'MKS drawing: 1.59 in.', confidence: high}
-- {name: connector protrusion, value_mm: 5.0 (15-pin D-sub), source: 'MKS drawing: 0.20 in.; shell size from the DE-15 standard', confidence: 'high
-    (protrusion), medium (shell)'}
-- {name: port tube OD, value_mm: '12.7', source: agent-proposed (not dimensioned), confidence: low}
-- {name: KF16 flange OD, value_mm: '29.97', source: 'Lesker spec table: KF16 (1.18 in.)', confidence: high}
-- {name: KF16 face counterbore for the ring lip, value_mm: 17.53 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (0.69 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: body diameter, value_mm: 65.0, uncertainty_mm: 0.2, source: 'printed 2.56 in. [65]; end view circle 80.8 units at 0.8047 mm/unit',
+  confidence: high}
+- {name: body length (rear face to body front face), value_mm: 74.7, uncertainty_mm: 0.6, source: 'printed 2.94 in. [74.7]; the drawn front face
+    sits 0.6 mm short of the extension line', confidence: high}
+- {name: body face to the tube end (KF16 weld lip), value_mm: 40.4, uncertainty_mm: 0.5, source: 'printed 1.59 in. [40.4]; its extension line
+    lands on the tube end inside the flange, as in the straight-tube and NW-KF-25 views', confidence: high}
+- {name: body face to the KF16 sealing face, value_mm: 42.9, uncertainty_mm: 2.5, source: 'drawn flange face 3.1 units (2.5 mm) beyond the
+    dimensioned tube end. Both MKS product images favor a longer port with a 15 mm hub on the flange (silhouette IoU at 40.4 / 42.9 / 45.9:
+    Lesker photo 0.957 / 0.974 / 0.989, data sheet cover 0.935 / 0.951 / 0.966, still rising at 47.4); kept at the drawing until a unit is
+    measured; range 40.4 to 48', confidence: medium}
+- {name: connector shell proud of the rear face; jack screws proud, value_mm: 5.0; 5.2, uncertainty_mm: 0.2, source: 'printed .20 in. [5]; jack
+    screws 6.4 units on the side view', confidence: 'high; medium'}
+- {name: port tube OD x wall, value_mm: 12.7 x 0.89, uncertainty_mm: 0.1, source: 'STRAIGHT TUBE .50 O.D. view and data sheet; hatched wall 1.1
+    units (0.035 in. assumed)', confidence: 'high (OD), medium (wall)'}
+- {name: 'KF16 flange: OD, rim, back taper, hub where the taper ends', value_mm: 29.97; 3.05; 15 deg; 14.9, uncertainty_mm: 0.2, source: 'Lesker
+    KF note Figure 6C (1.18 in., 0.12 in., 15 degrees) via standards/vacuum_flanges.py; drawn 30.0, 3.0, 15.0 deg, 14.9', confidence: high}
+- {name: KF16 face recess diameter x depth; tube end (weld lip) below the face, value_mm: 17.2 x 3.2; 2.5, uncertainty_mm: 0.3, source: 'section
+    in the NW-KF-16 view (21.1 x 3.9 units; lip 3.1 units)', confidence: medium}
+- {name: boss on the body face around the tube, value_mm: 14.2 dia x 0.8, uncertainty_mm: 0.3, source: side view 17.4 x 1.0 units, confidence: medium}
+- {name: rear edge round; front edge chamfer, value_mm: 2.1; 0.6, uncertainty_mm: 0.3, source: 'tangent line 2.6 units in from the rear face in
+    both views; front corner 0.8 units', confidence: medium}
+- {name: 'ribs at +y and -y: flat-top half-width, base half-width, side draft', value_mm: 11.59; 14.81; 42 deg, uncertainty_mm: 0.2, source: 'end
+    view: flats 28.8 units wide, sides meet the circle 36.8 units apart, flat tangent to the 65 mm circle', confidence: high}
+- {name: 'rib rounded end, center from the rear face', value_mm: 15.3, uncertainty_mm: 0.5, source: 'side view: the rib-to-shell line rises from
+    63.6 to 59.7 units over 16.4 units; a half circle of radius b centered 18.8 units from the rear face reproduces it; the photo shows the
+    rounded end', confidence: medium}
+- {name: half-shell joint at +x and -x, value_mm: 0.9 wide x 1.9 deep, uncertainty_mm: 0.4, source: 'side view two lines 1.1 units apart along
+    the axis; end view marks 1.0 to 1.2 units apart and 2.4 units long', confidence: 'medium (width), low (depth)'}
+- {name: rear label disc, value_mm: 59.9 dia x 0.15 proud, uncertainty_mm: 0.2, source: 'end view circle r = 37.2 units; side view 0.2 units',
+  confidence: medium}
+- {name: 'DA-15 male shell (8 + 7 pins, wide row toward the axis): center y, base trapezoid w x h, corner rounds top/bottom', value_mm: '+9.9;
+    27.42 x 9.25; 3.45 / 2.96 (widest 26.4)', uncertainty_mm: 0.1, source: 'end view, fitted at 92 heights (rms width error 0.05 mm); center
+    12.3 units (end) and 12.2 units (side) above the axis', confidence: high}
+- {name: 'shell wall, insulator face, pin length', value_mm: 0.45; 0.8 above the rear face; tips 4.3, uncertainty_mm: 0.5, source: 'wall from the
+    double outline (0.55 units); insulator and pin depth guessed (not visible in the side view)', confidence: low}
+- {name: 'jack screws (4-40, hex across flats)', value_mm: 33.32 apart; 4.76 AF, uncertainty_mm: 0.1, source: 'MIL-DTL-24308 shell A; drawn 41.4
+    units and 5.8 to 5.9 units', confidence: high}
+- {name: 'connector flange outline (flush, engraved)', value_mm: 27.8 x 10.9 + ears 5.87 tall to R2.96 (39.3 overall), uncertainty_mm: 0.2,
+  source: end view, confidence: medium}
+- {name: 'RUN LED: center; bezel hole; dome', value_mm: '(-12.1, -1.25); 3.9; 2.8 x 0.5', uncertainty_mm: 0.2, source: 'end view circles r 2.41
+    and 1.98 units at (77.6, 304.9) (the 3.2 mm lens rim is not modeled separately); side view dome 3.4 x 0.6 units', confidence: medium}
+- {name: 'ZERO button: center; hole', value_mm: '(7.56, -15.4); 1.6 dia, button 1.2 below the face', uncertainty_mm: 0.2, source: 'end view
+    circle r = 0.99 units at (102.0, 322.4); depth guessed', confidence: 'medium (position), low (depth)'}
 datums:
-  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: KF16 sealing face; body along +z}
-  rear: {origin: [0, 0, 115.1], normal: [0, 0, 1], xref: [1, 0, 0], note: 'rear face: D-sub, RUN LED and ZERO button; leave about 60 mm for the
-      plug and cable bend'}
+  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: KF16 sealing face; body along +z; +y toward the D-sub (12 o'clock)}
+  rear: {origin: [0, 0, 117.6], normal: [0, 0, 1], xref: [1, 0, 0], note: 'rear face: D-sub (center y = +9.9), RUN LED, ZERO button; the D-sub
+      shell and jack screws stand 5.0 to 5.2 mm proud; leave about 60 mm for the plug and cable bend. Run 13 moved it from 115.1 to 117.6 (the
+      KF16 face is drawn 2.5 mm beyond the dimensioned tube end); uncertainty -2.5/+5 (product images)'}
 joints:
 - KF16 joint (QF16-075-SRV ring, QF16-075-C clamp); if G45 is taken it would sit on the exhaust 6-way's -z port through KF40-to-KF16 reducing
   (G45 note), replacing the QF40-150-SB blank
-- rear face needs about 60 mm for the D-sub plug and its cable bend; mount any way except upside down (Lesker spec table)
+- rear face needs about 60 mm for the D-sub plug and its cable bend (back shell about 40 mm plus a 15 to 20 mm bend), at y = +9.9; mount any
+  way except upside down (Lesker spec table)
+- 'orientation: MKS asks for the inlet port pointing down and advises against port-up mounting (AA02A manual, Mounting Orientation and FAQ). On
+  the exhaust 6-way''s -Z port (G45 note) the gauge would hang below the cross with its port facing up; a side (horizontal) or +Z port avoids
+  that'
 fidelity:
-  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
-    cylinder faces, hole axes)
+  compared_to: the numbers printed on the maker's drawing (and the standards named), measured on the reconstruction (sections, probes); and the
+    silhouettes of the drawing's end view and NW-KF-16 side view and of Lesker's photo, by /tmp-only scripts using cad/library/kurt-j-lesker/_viewfit.py
   checks:
-  - {name: 'overall length, KF16 face to connector', stated_mm: 120.1, model_mm: 120.09, diff_pct: -0.01, mating: false}
-  - {name: body diameter, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
-  - {name: KF16 face to the rear face (40.4 + 74.7), stated_mm: 115.1, model_mm: 115.1, diff_pct: 0.0, mating: true}
-  - {name: KF16 flange OD, stated_mm: 29.97, model_mm: 29.972, diff_pct: 0.01, mating: true}
-  result: 4 stated dimensions, largest difference 0.01 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: the two flats or ridges at the body's split line are drawn as a thin band; port tube OD assumed
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: body diameter (2.56 in.), stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
+  - {name: 'body length, front face to rear face (2.94 in.)', stated_mm: 74.7, model_mm: 74.7, diff_pct: 0.0, mating: false}
+  - {name: body face to the tube end (1.59 in.), stated_mm: 40.4, model_mm: 40.4, diff_pct: 0.0, mating: false}
+  - {name: D-sub shell proud of the rear face (.20 in.), stated_mm: 5.0, model_mm: 5.0, diff_pct: 0.0, mating: false}
+  - {name: port tube OD (.50 in.), stated_mm: 12.7, model_mm: 12.7, diff_pct: 0.0, mating: true}
+  - {name: 'KF16 flange OD (1.18 in., Lesker KF note)', stated_mm: 29.97, model_mm: 29.972, diff_pct: 0.01, mating: true}
+  - {name: 'jack-screw pitch (1.312 in., MIL-DTL-24308 shell A)', stated_mm: 33.32, model_mm: 33.325, diff_pct: 0.01, mating: true}
+  - {name: jack-screw hex across flats (3/16 in.), stated_mm: 4.76, model_mm: 4.763, diff_pct: 0.0, mating: true}
+  - {name: KF16 face to rear face (42.9 scaled + 74.7; not printed), stated_mm: 117.6, model_mm: 117.6, diff_pct: 0.0, mating: true}
+  result: 8 printed or standard dimensions, largest difference 0.01 % (target under 2 %); the KF16 face position is scaled, not printed
+  views:
+  - {name: end view (rear face), source: 'https://www.lesker.com/newweb/images/product_drawings/DWG-IG-a-baratron-AA01.svg', iou: 0.994,
+    outline_mean_mm: 0.09, outline_p95_mm: 0.22, old_model: {iou: 0.970, outline_mean_mm: 0.47, outline_p95_mm: 0.90}, notes: 'scale 0.8047
+      mm/unit fixed by 2.56 in. and the 1.312 in. jack-screw pitch; px 0.1 mm. Registration fitted instead (scale 0.8029): IoU 0.997, 0.05,
+      0.14. Residuals: the 1 mm joint gaps at 3 and 9 o''clock are sealed by the mask''s 0.6 mm closing (the model keeps the open joint); the
+      drawn circle tops sit 0.25 mm above the rib flats'}
+  - {name: NW-KF-16 side view, source: 'https://www.lesker.com/newweb/images/product_drawings/DWG-IG-a-baratron-AA01.svg', iou: 0.990,
+    outline_mean_mm: 0.13, outline_p95_mm: 0.50, old_model: {iou: 0.952, outline_mean_mm: 0.63, outline_p95_mm: 2.50}, notes: 'scale 0.8134
+      mm/unit from 2.94 + 1.59 in. (the 30.0 mm KF16 flange agrees), origin on the drawn KF16 face; fitted registration gives the same. Residuals:
+      the drawn body front face lies 0.6 mm short of the printed 2.94 in. and the drawn body is 65.4 tall (the model keeps the printed numbers);
+      the old model put the KF16 face on the tube end (2.5 mm short) and had no ribs'}
+  - {name: product photo (perspective), source: 'https://www.lesker.com/newweb/images/product_photos/Photo-IG-AA01_full.jpg', iou: 0.971,
+    outline_mean_mm: 0.6, outline_p95_mm: 2.8, old_model: {iou: 0.949, outline_mean_mm: 0.9, outline_p95_mm: 4.6}, notes: 'pinhole camera fitted
+      to the silhouette (azimuth -84.1 deg from +x, elevation 8.7 deg, near-orthographic, 6.17 px/mm; mean 3.7 px, p95 17 px); background
+      threshold segmentation; the photo is cropped through the D-sub. Residuals at the flange: the photo''s KF16 face sits about 3 mm further
+      out and has a 15 mm hub about 6 mm long that the drawing does not show (Lesker labels the photo representative)'}
+  - {name: MKS data sheet cover image (perspective), source: 'https://api.p1.mks.com/medias/sys_master/resources/h7a/h32/10192971399198/a-Baratron-AA01-DS/a-Baratron-AA01-DS.pdf',
+    iou: 0.951, outline_mean_mm: 0.8, outline_p95_mm: 3.2, old_model: {iou: 0.929, outline_mean_mm: 1.2, outline_p95_mm: 4.8}, notes: 'camera
+      fitted (azimuth -63 deg, elevation 14.5 deg, 3.6 px/mm; mean 2.8 px, p95 11.4 px); the residual is the flange: it sits 4 to 5 mm further
+      out than drawn and has a hub'}
+  visual_check: render and overlays compared by eye with the drawing and photo (overlays in /tmp, not committed)
+  not_faithful: internal diaphragm and electronics not modeled; tube wall and KF recess are section estimates; text and the label artwork are not
+    modeled
+still_guessed:
+- KF16 face position (42.9 from the body face as drawn; the product images suggest 46 to 48) until a unit is measured; whether the real flange
+  has the 15 mm hub both product images show
+- joint depth (1.9), connector insulator and pin depth, ZERO button depth, label disc thickness
+- the rib's inset label (photo) is not modeled; which of the two ribs carries the label is not known from the drawing
+render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
   files: []

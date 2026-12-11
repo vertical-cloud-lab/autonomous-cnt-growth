@@ -1,0 +1,81 @@
+{
+ "engraving": {
+  "view": "P1",
+  "tophat_px": 15,
+  "threshold": 22.0,
+  "face_shrink_mm": 0.8,
+  "resolution_mm": 0.1,
+  "pixels_mapped": 9379,
+  "map_px": [
+   233,
+   541
+  ],
+  "face_x_mm": [
+   -16.48,
+   6.76
+  ],
+  "face_z_mm": [
+   -58.49,
+   -4.49
+  ],
+  "image": "/tmp/fit-orp/P1_engraving_map.png (derived from Ocean's photograph; not committed)",
+  "reading": "MARK_POS in build.py (port labels, warning title and lines, wordmark, logo) was read off this map by eye"
+ },
+ "kit_label": {
+  "view": "V2_6.5",
+  "picks_px": [
+   [
+    380.0,
+    221.7
+   ],
+   [
+    495.0,
+    189.3
+   ],
+   [
+    574.3,
+    355.0
+   ],
+   [
+    455.7,
+    391.0
+   ]
+  ],
+  "corners_mm": [
+   [
+    -14.03,
+    -56.97
+   ],
+   [
+    5.28,
+    -57.49
+   ],
+   [
+    4.52,
+    -14.01
+   ],
+   [
+    -13.79,
+    -13.94
+   ]
+  ],
+  "x_mm": [
+   -13.91,
+   4.9
+  ],
+  "z_mm": [
+   -57.23,
+   -13.97
+  ],
+  "model": {
+   "kit_label_x": [
+    -13.9,
+    4.9
+   ],
+   "kit_label_z": [
+    -57.2,
+    -14.0
+   ]
+  }
+ }
+}

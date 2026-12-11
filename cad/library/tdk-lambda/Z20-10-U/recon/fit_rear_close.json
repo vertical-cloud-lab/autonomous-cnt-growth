@@ -1,0 +1,158 @@
+{
+ "frame": {
+  "url": "https://www.youtube.com/watch?v=iKamWG-IFc4&t=50s",
+  "t_s": 50.0,
+  "size_px": [
+   1280,
+   720
+  ],
+  "unit_in_video": "Z+ (Z100-4 body, as at 0:23)"
+ },
+ "reference": {
+  "what": "inner rear panel outline (the dark gap inside the case rim), drawn u 1.5 to 68.5, v 2.1 to 81.6",
+  "line_fits": {
+   "top": {
+    "n": 39,
+    "residual_median_px": 0.15,
+    "residual_max_px": 2.85
+   },
+   "right": {
+    "n": 40,
+    "residual_median_px": 0.29,
+    "residual_max_px": 1.47
+   },
+   "bottom": {
+    "n": 35,
+    "residual_median_px": 0.19,
+    "residual_max_px": 0.42
+   },
+   "left": {
+    "n": 39,
+    "residual_median_px": 0.28,
+    "residual_max_px": 1.91
+   }
+  },
+  "corners_px": [
+   [
+    402.5400085449219,
+    56.08000183105469
+   ],
+   [
+    882.6199951171875,
+    57.34000015258789
+   ],
+   [
+    855.3599853515625,
+    566.8599853515625
+   ],
+   [
+    416.1300048828125,
+    567.510009765625
+   ]
+  ],
+  "corner_reprojection_px": [
+   0.5,
+   0.51,
+   0.32,
+   0.3
+  ]
+ },
+ "intrinsics": {
+  "f_px": 2257.1,
+  "method": "homography of the panel outline (Zhang's two constraints)",
+  "cx": 640.0,
+  "cy": 360.0,
+  "model": "pinhole, square pixels, no distortion"
+ },
+ "camera_position_mm": [
+  10.8,
+  658.0,
+  164.9
+ ],
+ "elevation_above_panel_normal_deg": 20.8,
+ "features_mm": {
+  "rj45_out": {
+   "model_box": [
+    7.15,
+    18.3,
+    26.2,
+    38.7
+   ],
+   "photo_box_raw": [
+    6.3,
+    16.7,
+    24.9,
+    37.9
+   ],
+   "face_proud_mm": 1.4,
+   "parallax_removed_mm": [
+    -0.02,
+    -0.58
+   ],
+   "edge_offsets_mm": [
+    -0.83,
+    -1.58,
+    -0.72,
+    -0.22
+   ]
+  },
+  "rj45_in": {
+   "model_box": [
+    20.6,
+    31.9,
+    26.2,
+    38.7
+   ],
+   "photo_box_raw": [
+    21.8,
+    32.5,
+    24.8,
+    37.8
+   ],
+   "face_proud_mm": 1.4,
+   "parallax_removed_mm": [
+    0.06,
+    -0.58
+   ],
+   "edge_offsets_mm": [
+    1.14,
+    0.54,
+    -0.82,
+    -0.32
+   ]
+  },
+  "busbar_insulator_plus": {
+   "model_box": [
+    20.8,
+    37.2,
+    65.7,
+    71.6
+   ],
+   "photo_box_raw": [
+    20.9,
+    38.1,
+    65.4,
+    71.9
+   ],
+   "face_proud_mm": 2.0,
+   "parallax_removed_mm": [
+    0.07,
+    -0.58
+   ],
+   "edge_offsets_mm": [
+    0.03,
+    0.83,
+    0.28,
+    0.88
+   ],
+   "note": "the red area takes in the insulator's top face seen from above (2.0 proud x tan 20.8 deg = 0.76 mm), so its top edge reads that much high"
+  }
+ },
+ "not_measured": {
+  "iec_socket": "dark area merges with the black inlet frame",
+  "usb_shell": "only the orange tongue reads orange",
+  "j1": "beige header outside the color threshold in this lighting",
+  "j3": "as j1"
+ },
+ "edge_offsets_order": "photo minus model: u0 (left facing the rear), u1, v0 (bottom), v1 (top)"
+}

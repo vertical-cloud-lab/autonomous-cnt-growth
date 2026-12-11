@@ -3,7 +3,7 @@
 
 TA publishes no CAD for the DMA 850, so this is a reconstruction (source level 2 and 3 in the
 fidelity rules): the envelope, open-furnace height, mass and utilities come from TA's own
-Site Preparation Guide (Rev K, January 2024); the shape, the hinged furnace, the shield stack, the
+Site Preparation Guide (Rev K, January 2024); the shape, the lift-and-tilt furnace, the shield stack, the
 clamp posts and the 3-point and film clamps come from TA's product images and TA's own YouTube
 videos, scaled from the published numbers (the 50 mm span of the 3-point clamp, the 380 mm width,
 the 535 and 685 mm heights). Every parameter below names its source and a confidence; part.yaml
@@ -42,24 +42,35 @@ class P:
                                     #   0:33.8 with a camera fitted to 7 landmarks (fidelity.py, rms 3 mm). TA's photo
                                     #   (S1 p.5) and ghost render (S3) agree (300 to 316). 380 cannot be the body: at
                                     #   TA's 535 mm height the images would then be 658 mm tall. MEDIUM, +/-8
-    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". No TA side view checks it (LOW for the body itself)
+    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". Checked by the pinhole fit of TA's 3/4 render (validate_views.py,
+                                    #   free principal point, body stretched behind y 345): silhouette best for D 430-520
+                                    #   (IoU 0.957-0.959), worse at 400 (0.951), 360 (0.946) and 580 (0.954, test
+                                    #   landmarks 8.7 mm). So 470 +/-45 from the images, TA's figure kept (MEDIUM-LOW)
     height_closed: float = 535.0    # "Height with furnace CLOSED: 53.5 cm (21 in)"
     height_open: float = 685.0      # "Height with furnace OPEN: 68.5 cm (27 in)"
     mass_kg: float = 34.0           # "Weight: 34 kg (75 lbs)"
     # --- Body proportions: TA front image (site guide p. 5) and ghosted product render. MEDIUM.
     foot_h: float = 12.0            # chrome round feet, photo estimate (LOW)
     foot_d: float = 32.0            # photo estimate (LOW)
-    base_top: float = 135.0         # seam between the base band and the side covers (MEDIUM, +/-15)
+    base_top: float = 120.0         # seam between the base band and the side covers. The green power button sits just
+                                    #   above the seam in TA's render (S3 ghost) and video (S4 4:05), and a pinhole fit to
+                                    #   the seam at 4:05 gives 117 +/- 6; 135 put the seam through the button (MEDIUM, +/-10)
     deck_z: float = 372.0           # body top under the furnace = top of the bronze panel (MEDIUM, +/-10)
-    body_taper_deg: float = 2.3     # side covers lean in: wireframe 309 at the base, 291 at the shoulders (MEDIUM)
-    corner_r: float = 45.0          # plan-view corner radius, photo estimate (LOW)
+    body_taper_deg: float = 1.7     # side covers lean in: TA wireframe 315 at the base, 296 at the shoulders; 1.7 deg
+                                    #   from the 120 mm seam gives 295 (MEDIUM);
+                                    #   the front and back stay vertical (the rear panel is a flat plate: S8 Fig 30)
+    corner_r: float = 45.0          # plan-view radius of the FRONT corners, photo estimate (LOW)
+    rear_corner_r: float = 12.0     # rear corners are nearly sharp: the aluminum rear panel runs almost the full width
+                                    #   (S8 Fig 30) and the side cover meets it at a crisp edge (S8 Figs 10, 12) (MEDIUM)
+    rear_top_r: float = 40.0        # side covers' top rear corner, rounded in side view (S3 ghost, S4 4:05) (LOW)
     panel_top_w: float = 215.0      # bronze front panel at its top edge: TA wireframe 211 to 217, ghost 237 (MEDIUM, +/-12)
     panel_top_z: float = 367.0      # its top edge, a dark strip of shell above it: wireframe 361, ghost 369 (MEDIUM)
     panel_half_w: tuple = ((320.0, 104.0), (259.0, 102.0), (200.0, 97.0), (136.0, 91.0), (90.0, 83.0),
                            (46.0, 74.0), (28.0, 60.0), (21.0, 34.0))   # (z, half-width) down the sides, wireframe
     panel_t: float = 16.0           # how far the panel stands proud of the body (LOW)
-    screen_w: float = 115.2         # 5.7 in 4:3 touch screen, active area; site-guide front image gives
-    screen_h: float = 86.4          #   119 x 84 mm (MEDIUM: the diagonal is inferred, not stated by TA)
+    screen_w: float = 119.0         # touch-screen window: TA's front wireframe 119.6 x 87.8 (S4 0:33.8), site-guide
+    screen_h: float = 88.0          #   image 119 x 84; a 5.7 in 4:3 panel (115 x 86 active) plus its border. 4:3 in TA's
+                                    #   render (S4 4:20, 217 x 165 px). MEDIUM (TA states no size)
     screen_zc: float = 275.0        # screen center height (MEDIUM, +/-8)
     hood_w: float = 164.0           # bezel opening, top edge width (wireframe 163.8; MEDIUM)
     hood_w_bottom: float = 149.0    # bottom edge width (wireframe; MEDIUM)
@@ -69,14 +80,19 @@ class P:
                                     #   the pocket is cut through the shell too, so the screen sits in it (checked)
     logo_zc: float = 168.0          # oval TA badge under the screen (MEDIUM)
     badge_zc: float = 46.0          # "DISCOVERY DMA850" plate (MEDIUM)
-    power_zc: float = 136.0         # green-ringed power button, right side near the front: ghost fit (MEDIUM)
-    power_y: float = 40.0
-    gasport_zc: float = 362.0       # 1/8 in tube fitting on the left shoulder (MEDIUM); TA supplies 1/8 in
-    gasport_y: float = 95.0         #   polyethylene tubing (site guide p. 6); function not stated by TA. Depth from
-                                    #   two views: the front wireframe fixes x and z, the 3/4 render gives 90 to 105
+    power_zc: float = 136.0         # green-ringed power button, right side near the front: 3/4 render 138 (MEDIUM)
+    power_y: float = 30.0           # 3/4 render pinhole fits 13-36 (two camera solutions); TA's 4:05 shot about 40
+                                    #   (on the front corner's curve, which ends at y 45) (LOW, +/-12)
+    gasport_zc: float = 362.0       # furnace cooling-gas inlet on the left shoulder: S8 Fig 20 (Swagelok fitting; the
+    gasport_y: float = 95.0         #   factory tube comes from the rear COOLING GAS OUTLET, Fig 21) and S9 Figs 28-29 (the
+                                    #   GCA/ACS hose lands here). Depth from two views: the front wireframe fixes x and z,
+                                    #   the 3/4 render gives 90 to 105 (MEDIUM)
     gasport_reach: float = 56.0     # tube end beyond the body side (wireframe 51 to 57: two hexes and a tube end)
-    # --- Furnace (hinged hood: collar + box). Hinge at the back, opened by hand: TA video egR8QpDcZOg
-    #     at 3:52-3:57 and the clamp videos (bore faces the camera behind the clamp). MEDIUM-LOW.
+    # --- Furnace (hood: collar + box) on a lift-and-tilt mechanism, opened by hand. Opening: unlock the
+    #     front latch, lift the hood straight up on the furnace guide, then tilt it back about a pivot on the
+    #     guide carriage until its bore faces forward. Closing reverses it: tilt forward while raised, slide
+    #     down, lock (S4 3:55-3:57, S11 13:59-14:03; S8 pp. 42-46 and Figs 25-34: furnace mechanism housing,
+    #     a spring mechanism that "may try to close" when the furnace is lifted out). MEDIUM-LOW.
     furn_front_y: float = 45.0      # collar front face behind the panel top (MEDIUM, +/-10)
     collar_w0: float = 212.0        # collar width at its base, front view: TA wireframe 210 (MEDIUM, +/-6)
     collar_w1: float = 184.0        # at its top: wireframe 179, ghost 189
@@ -94,19 +110,35 @@ class P:
     bore_d: float = 104.0           # heated bore, clears the shield stack (MEDIUM, +/-8)
     bore_top: float = 500.0         # top of the heated cavity (LOW, +/-10)
     mouth_d: float = 150.0          # counterbore at the furnace mouth around the shield stack: needed so the
-    mouth_top: float = 406.0        #   hinged hood clears the stack (build.py sweep check); matches the large
+    mouth_top: float = 406.0        #   hood clears the stack (build.py sweep check); matches the large
                                     #   ring on the furnace face (S5 2:45, S4 0:26) (LOW)
     ring_od: float = 150.0          # bore ring on the furnace's bottom face (MEDIUM)
-    hinge_y: float = 283.0          # hinge pin axis: set so that the open height is 685 mm with the
-    hinge_z: float = 452.0          #   bore standing just behind the clamp, as TA's videos show (LOW, +/-25)
+    furnace_lift: float = 65.0      # straight lift before the tilt: hood bottom about 90 px above the deck at 1.5 px/mm
+                                    #   in S4 3:56 (hood raised, level), and about a third of the hood height in S11 14:00.5
+                                    #   (MEDIUM-LOW, +/-20). S8 Fig 34 shows it higher, but that is the installation step
+    pivot_y: float = 272.0          # tilt pivot (pin on the guide carriage, lugs on the hood's back), furnace closed.
+    pivot_z: float = 392.0          #   Set so that the tilted hood's front edge tops out at TA's 685 mm with the lift above
+                                    #   and the carriage just behind the collar (guide 85-95 mm behind the clamp axis in
+                                    #   S4 3:56). S8 Fig 34 (side photo, carriage at the top of its travel): carriage center
+                                    #   104-120 mm behind the seat-ring center (the 156 mm ring as scale), y 264-290.
+                                    #   LOW: y +/-15, z +/-25 (no TA drawing; one tape measure on any DMA 850 would fix it)
+    carriage_y: tuple = (266.0, 288.0)   # guide carriage (black rail block, S4 3:56, S8 Fig 34), y range (LOW)
+    carriage_hw: float = 24.0
+    guide_y: tuple = (288.0, 330.0)      # furnace mechanism housing (silver bracket in a deck opening behind the stack,
+    guide_hw: float = 34.0               #   4 screws and a filler plate: S8 Figs 25-31) (LOW)
+    guide_top: float = 455.0             # below the tilted hood's back face (sweep check)
     knob_d: float = 26.0            # knurled knob on the collar's right side (MEDIUM); function unconfirmed
     knob_zc: float = 425.0          # fidelity.py: front wireframe 427.5, ghost 421 (MEDIUM)
     knob_reach: float = 12.5        # stem plus knurled disc beyond the collar side (wireframe: faces 219 mm apart)
-    knob_y: float = 95.0
+    knob_y: float = 175.0           # 3/4 render pinhole fits put the knob face at y 173-193 for every depth tried; TA's
+                                    #   4:05 studio shot shows it about 60 % back along the collar side (LOW, +/-20)
     notch_w: float = 44.0           # front notch with the black latch (MEDIUM)
     notch_h: float = 34.0
     # --- Clamp axis, deck seat, shield stack, posts: TA clamp images and 3-point video. MEDIUM-LOW.
-    axis_y: float = 160.0           # clamp axis behind the front face (LOW, +/-30; the key unknown)
+    axis_y: float = 160.0           # clamp axis behind the front face. TA's 3/4 render shows the drive column through its
+                                    #   ghosted front: its base cylinder (axis at u 692.5 px) back-projected with the validated
+                                    #   camera onto x = 0 gives 160.1 (+/-3 per 3 px); other camera solutions 155-168, and 191
+                                    #   for the f 7570 px one (worse silhouette). S4 3:56: 174 +/- 25. MEDIUM-LOW, +/-15
     seat_od: float = 156.0          # deck seat ring (TA wireframe at 0:26) (LOW)
     seat_id: float = 108.0
     shield_d: float = 98.0          # 6 dark shield plates + a cross-scored stainless top plate (MEDIUM)
@@ -114,9 +146,10 @@ class P:
     shield_t: float = 1.5
     shield_pitch: float = 4.0
     top_plate_t: float = 3.0
-    post_d: float = 6.5             # 4 stationary posts, 17.7 mm apart in x (video gXYOjiwCJ5E 3:31,
-    post_dx: float = 8.9            #   scaled from the 50 mm span) (MEDIUM, +/-1)
-    post_dy: float = 8.9            # (LOW: rear pair hidden in every view)
+    post_d: float = 6.5             # 4 stationary posts (S5 3:31, from the 50 mm span) (MEDIUM, +/-1)
+    post_dx: float = 21.5           # posts 43 x 24 mm apart: TA's clamp-area wireframe (S4 0:26.5: rear pair 140 px
+    post_dy: float = 12.0           #   apart against the 510 px seat ring), TA's 3-point and film-clamp photos (S3: 41 to
+                                    #   54 mm). The earlier 17.8 mm (S5 3:31) was the wrong pair. MEDIUM-LOW, +/-4
     post_len: float = 52.0          # stack top to clamp plate (MEDIUM, +/-5)
     drive_d: float = 7.0            # drive shaft (MEDIUM)
     travel: float = 25.0            # "25 mm continuous range of travel" (brochure p. 4). HIGH.
@@ -125,7 +158,9 @@ class P:
     #     and 7 mm thick: UCSB MRL clamp table). Shapes from video gXYOjiwCJ5E 0:33-0:75, 3:31-4:22.
     span: float = 20.0              # REQ-507 asks for 10 to 20 mm spans
     cplate_t: float = 8.0           # stationary clamp plate (8.3 measured) (MEDIUM)
-    cplate_dy: float = 30.0         # (LOW)
+    cplate_d: float = 62.0          # round plate (two layers in TA's photo, S3 DMA850_3PtBend2-1.png): about 1.45 x the
+                                    #   43 mm post spacing, the post screws inside its rim (MEDIUM-LOW, +/-5)
+    cplate_flat: float = 29.0       # flats under the end supports (same photo): 58 mm across, as S5 3:31 measured head-on (MEDIUM)
     support_h: float = 12.5         # plate top to sample plane (MEDIUM, +/-1.5)
     roller_d: float = 4.0           # roller-bearing supports on the 20 and 50 mm clamps (brochure) (LOW size)
     loop_t: float = 7.0             # movable loop (window plate) on the drive shaft, 7 mm thick (MEDIUM)
@@ -147,6 +182,19 @@ class P:
     table_w: float = 890.0
     table_d: float = 610.0
     wall_gap: float = 310.0
+    # --- Rear panel: S8 pp. 28-31 (Table 8, Figs 10-12) and Fig 30, S9 Fig 27. Directions in TA's text are
+    #     "facing the back", so TA's LEFT rear is the instrument's +x. Positions scaled from Fig 30 (the panel
+    #     spans 930 px for about 292 mm) and Figs 10 and 12 (fitting hexes about 22 mm). MEDIUM-LOW.
+    rear_panel_z: tuple = (18.0, 345.0)  # brushed aluminum plate under the black top shell (MEDIUM)
+    perf_d: float = 4.1             # staggered round perforations (Fig 30: 13 px holes at 22 px pitch) (MEDIUM)
+    perf_pitch: float = 7.0
+    heatsink_x: tuple = (-91.0, 7.0)     # black finned heat sink right of center facing the back (= -x) (MEDIUM)
+    heatsink_z: tuple = (215.0, 322.0)
+    heatsink_fin: float = 22.0           # fin depth behind the panel (LOW)
+    rear_port_x: float = 128.0           # port column inboard of each side edge (Figs 10, 12) (MEDIUM)
+    cool_in_z: float = 130.0        # COOLING GAS INLET (+x, green push-in, 830 kPa max), level with the seam (Fig 10)
+    cool_out_z: float = 228.0       # COOLING GAS OUTLET (-x), 78 mm above the AIR BEARING GAS INLET (Fig 12)
+    air_in_z: float = 150.0
 
 
 CONE_XY = (-52.0, -44.0)   # ceramic cone, relative to the clamp axis (photo estimate, LOW)
@@ -163,6 +211,7 @@ COPPER = (0.78, 0.50, 0.30)
 CERAMIC = (0.95, 0.95, 0.92)
 GREEN = (0.15, 0.75, 0.35)
 RED = (0.85, 0.15, 0.12)
+BRASS = (0.80, 0.64, 0.32)
 
 
 @dataclass
@@ -170,7 +219,7 @@ class Part:
     shape: cq.Shape
     color: tuple
     group: str            # body, furnace, stack, drive, clamp, sample
-    moves: str = "fixed"  # fixed, furnace (hinge), drive (z), none
+    moves: str = "fixed"  # fixed, furnace (lift + tilt), carriage (lift), drive (z), none
     material: str = ""
     note: str = ""
 
@@ -216,6 +265,12 @@ def _furnace_outline(p: P, inset: float, rear_inset: float = 0.0):
 
 
 # ---------------------------------------------------------------- body (fixed)
+def _rrect_wire(w: float, y0: float, y1: float, rf: float, rr: float, z: float) -> cq.Wire:
+    """Plan outline at height z: width w, from y0 to y1, front corners radius rf, rear corners rr."""
+    sk = cq.Sketch().rect(w, y1 - y0).vertices("<Y").fillet(rf).reset().vertices(">Y").fillet(rr)
+    return sk._faces.Faces()[0].outerWire().translate(cq.Vector(0, (y0 + y1) / 2, z))
+
+
 def body_parts(p: P) -> dict:
     parts = {}
     hw, D = p.width / 2, p.depth
@@ -226,19 +281,24 @@ def body_parts(p: P) -> dict:
             f = _cyl_z(p.foot_d, 0, p.foot_h, fx, fy)
             feet = f if feet is None else feet.union(f)
     parts["feet"] = Part(feet.val(), STEEL, "body", note="photo estimate")
-    # Base band: full width and depth, rounded in plan.
-    base = (cq.Workplane("XY").workplane(offset=p.foot_h)
-            .sketch().rect(p.width, D - 6).vertices().fillet(p.corner_r).finalize()
-            .extrude(p.base_top - p.foot_h).translate((0, (D - 6) / 2 + 6, 0)))
-    # Side covers and back: tapered extrusion up to the deck.
-    upper = (cq.Workplane("XY").workplane(offset=p.base_top)
-             .sketch().rect(p.width, D - 14).vertices().fillet(p.corner_r).finalize()
-             .extrude(p.deck_z - p.base_top, taper=p.body_taper_deg).translate((0, (D - 14) / 2 + 14, 0)))
-    shell = base.union(upper)
+    # Base band: full width and depth; large front corners, nearly sharp rear corners (S8 Figs 10, 12, 30).
+    base = cq.Solid.makeLoft([_rrect_wire(p.width, 6.0, D, p.corner_r, p.rear_corner_r, p.foot_h),
+                              _rrect_wire(p.width, 6.0, D, p.corner_r, p.rear_corner_r, p.base_top)], True)
+    # Side covers: the sides lean in by the taper, the front and back stay vertical.
+    w1 = p.width - 2 * (p.deck_z - p.base_top) * math.tan(math.radians(p.body_taper_deg))
+    upper = cq.Solid.makeLoft([_rrect_wire(p.width, 14.0, D, p.corner_r, p.rear_corner_r, p.base_top),
+                               _rrect_wire(w1, 14.0, D, p.corner_r, p.rear_corner_r, p.deck_z)], True)
+    shell = cq.Workplane("XY").add(base).union(cq.Workplane("XY").add(upper))
     try:
         shell = shell.faces(">Z").edges().fillet(10.0)
     except Exception:
         pass
+    # Side covers' top rear corner, rounded in side view (S3 ghost render, S4 4:05).
+    r = p.rear_top_r
+    prof = (_box(-200, 200, -10, D + 10, -1, p.deck_z + 1)
+            .cut(_box(-201, 201, D - r, D + 11, p.deck_z - r, p.deck_z + 2))
+            .union(_cyl_x(2 * r, -200, 200, D - r, p.deck_z - r)))
+    shell = shell.intersect(prof)
     # Front panel (bronze), waisted outline in front view.
     zt = p.deck_z
     right = [(p.panel_top_w / 2, p.panel_top_z)] + [(hw_, z) for (z, hw_) in p.panel_half_w]
@@ -290,17 +350,124 @@ def body_parts(p: P) -> dict:
         seat = seat.cut(_cyl_z(5.5, p.deck_z + p.seat_gap - 0.6, p.deck_z + p.seat_gap + 1,
                                ax + rs * math.cos(a), ay + rs * math.sin(a)))
     parts["deck_seat_ring"] = Part(seat.val(), ALU, "body", note="TA wireframe at 0:26 of egR8QpDcZOg")
-    # Hinge brackets (two plates either side of the pin), rising from the deck.
-    br = None
+    # Furnace mechanism housing (the fixed half of the furnace guide), screwed into a deck opening behind the
+    # stack, and the filler plate round it (S8 Figs 25-28; silver bracket behind the stack in S4 3:56).
+    gy0, gy1 = p.guide_y
+    guide = _box(-p.guide_hw, p.guide_hw, gy0, gy1, p.deck_z - 8.0, p.guide_top)
+    guide = guide.cut(_box(-10.0, 10.0, gy0 - 1.0, gy0 + 7.0, p.deck_z - 9.0, p.guide_top + 1.0))   # rail slot
     for sx in (-1, 1):
-        x0, x1 = sorted((sx * 40.0, sx * 52.0))
-        b = _box(x0, x1, p.hinge_y - 13, p.hinge_y + 13, p.deck_z, p.hinge_z + 10)
-        br = b if br is None else br.union(b)
-    parts["hinge_brackets"] = Part(br.val(), STEEL, "body", note="silver post at the right rear, video 3:55 (LOW)")
+        fx0, fx1 = sorted((sx * p.guide_hw, sx * (p.guide_hw + 8.0)))
+        guide = guide.union(_box(fx0, fx1, gy0 + 4, gy1 - 4, p.deck_z + 2.0, p.deck_z + 8.0))   # screw flanges
+    parts["furnace_guide"] = Part(guide.val(), ALU, "body",
+                                  note="furnace mechanism housing: fixed half of the vertical furnace guide (LOW)")
+    filler = _box(-58.0, 58.0, gy0 - 8.0, gy1 + 15.0, p.deck_z, p.deck_z + 2.0)
+    filler = filler.cut(_box(-p.guide_hw - 8.5, p.guide_hw + 8.5, gy0 - 0.5, gy1 + 0.5, p.deck_z - 1, p.deck_z + 3))
+    for sx in (-1, 1):
+        for sy in (gy0 - 3.0, gy1 + 9.0):
+            filler = filler.cut(_cyl_z(4.0, p.deck_z + 1.2, p.deck_z + 3, sx * 50.0, sy))   # 4 screws
+    parts["deck_filler_plate"] = Part(filler.val(), CHARCOAL, "body", note="filler plate over the deck opening (S8 Fig 28)")
     return parts
 
 
-# ---------------------------------------------------------------- furnace (moves about the hinge)
+def carriage_parts(p: P) -> dict:
+    """Guide carriage (black rail block) and the tilt pivot pin: they move up with the lift only."""
+    cy0, cy1 = p.carriage_y
+    car = _box(-p.carriage_hw, p.carriage_hw, cy0, cy1, p.deck_z + 6.0, p.pivot_z + 10.0)
+    car = car.union(_box(-8.0, 8.0, cy1 - 1.0, p.guide_y[0] + 5.0, p.deck_z + 6.0, p.pivot_z + 6.0))   # rail tongue
+    car = car.cut(_cyl_x(10.2, -p.carriage_hw - 1, p.carriage_hw + 1, p.pivot_y, p.pivot_z))
+    return {
+        "furnace_carriage": Part(car.val(), DARK, "furnace", "carriage",
+                                 note="guide carriage: lifts the hood straight up (S4 3:56, S8 Fig 34) (LOW)"),
+        "pivot_pin": Part(_cyl_x(10.0, -40.0, 40.0, p.pivot_y, p.pivot_z).val(), STEEL, "furnace", "carriage",
+                          note="tilt pivot on the carriage (LOW)"),
+    }
+
+
+# ---------------------------------------------------------------- rear panel (fixed)
+def _perf_points(p: P) -> list:
+    """Staggered perforation centers (x, z) on the rear panel, clear of the heat sink, label plate and ports."""
+    pts = []
+    keep_out = [(p.heatsink_x[0] - 4, p.heatsink_x[1] + 4, p.heatsink_z[0] - 4, p.heatsink_z[1] + 4),
+                (37.0, 76.0, 264.0, 321.0)]
+    dz = p.perf_pitch * math.sin(math.radians(60))
+    k, z = 0, 108.0
+    while z <= 333.0:
+        x = -112.0 + (p.perf_pitch / 2 if k % 2 else 0.0)
+        while x <= 112.0:
+            if not any(a <= x <= b and c <= z <= d for a, b, c, d in keep_out):
+                pts.append((x, z))
+            x += p.perf_pitch
+        z += dz
+        k += 1
+    return pts
+
+
+def rear_parts(p: P) -> dict:
+    """Rear panel as TA's Getting Started Guide shows it (S8 pp. 28-31, Figs 10-12, 19-21, 30-33; S9 Fig 27).
+    TA's directions are facing the back, so TA's left is +x here."""
+    parts = {}
+    D = p.depth
+    y0 = D + 1.5                                   # outer face of the rear panel
+    z0, z1 = p.rear_panel_z
+    hw = p.width / 2 - (z1 - p.base_top) * math.tan(math.radians(p.body_taper_deg)) - 4.0
+    panel = _box(-hw, hw, D - 0.5, y0, z0, z1)
+    holes = (cq.Workplane("XZ").pushPoints(_perf_points(p)).circle(p.perf_d / 2).extrude(10.0)
+             .translate((0, y0 + 4.0, 0)))
+    panel = panel.cut(holes)
+    for x in (-hw + 9, -hw + 21, hw - 21, hw - 9):
+        panel = panel.union(_cyl_y(6.0, y0, y0 + 1.5, x, z1 - 8.0))           # top-row screws (Fig 30)
+    parts["rear_panel"] = Part(panel.val(), ALU, "rear",
+                               note=f"brushed aluminum rear panel, {len(_perf_points(p))} perforations (S8 Fig 30)")
+    # Black finned heat sink right of center facing the back (-x).
+    hx0, hx1 = p.heatsink_x
+    hz0, hz1 = p.heatsink_z
+    hs = _box(hx0, hx1, y0, y0 + 4.0, hz0, hz1)
+    n = int((hx1 - hx0 - 1.6) // 4.6) + 1
+    for i in range(n):
+        x = hx0 + 0.8 + i * 4.6
+        hs = hs.union(_box(x - 0.8, x + 0.8, y0 + 4.0, y0 + 4.0 + p.heatsink_fin, hz0 + 2, hz1 - 2))
+    parts["rear_heat_sink"] = Part(hs.val(), DARK, "rear", note="finned heat sink (S8 Figs 12, 30; fin depth LOW)")
+    parts["rear_label_plate"] = Part(_box(41.0, 72.0, y0, y0 + 1.0, 268.0, 317.0).val(), STEEL, "rear",
+                                     note="small plate left of center facing the back (S8 Fig 30)")
+    # Moisture guard over the panel's top edge, held by the left, right and center screws (S8 Figs 30, 32).
+    mg = _box(-hw, hw, y0, y0 + 3.0, z1 - 10.0, z1 + 3.0).union(_box(-hw, hw, y0, y0 + 13.0, z1, z1 + 3.0))
+    for x in (-hw + 12.0, 0.0, hw - 12.0):
+        mg = mg.union(_cyl_y(7.0, y0 + 3.0, y0 + 5.0, x, z1 - 5.0))
+    parts["moisture_guard"] = Part(mg.val(), DARK, "rear", note="moisture guard bar (S8 Fig 32)")
+    # Furnace cable clamp and ground screw, top of the panel at TA's right facing the back (-x) (S8 Figs 29, 31, 33).
+    cc = _box(-118.0, -102.0, y0, y0 + 12.0, 312.0, 330.0).cut(_cyl_x(9.0, -119, -101, y0 + 7.0, 321.0))
+    cc = cc.union(_cyl_y(7.0, y0, y0 + 4.0, -128.0, 300.0))
+    parts["furnace_cable_clamp"] = Part(cc.val(), STEEL, "rear", note="furnace cable clamp and ground screw")
+    # Gas bulkheads: brass hex and green push-in collet. COOLING GAS INLET at +x (Fig 10, 1/4 in Legris, 830 kPa max),
+    # COOLING GAS OUTLET above AIR BEARING GAS INLET at -x (Fig 12).
+    hexes, collets = None, None
+    for x, z in ((p.rear_port_x, p.cool_in_z), (-p.rear_port_x, p.cool_out_z), (-p.rear_port_x, p.air_in_z)):
+        h = (cq.Workplane("XZ").polygon(6, 19.0 / math.cos(math.pi / 6)).extrude(8.0)
+             .translate((x, y0 + 8.0, z)))
+        c = _cyl_y(13.0, y0 + 8.0, y0 + 14.0, x, z).cut(_cyl_y(6.35, y0 + 7.0, y0 + 15.0, x, z))
+        hexes = h if hexes is None else hexes.union(h)
+        collets = c if collets is None else collets.union(c)
+    parts["rear_gas_fittings"] = Part(hexes.val(), BRASS, "rear", note="bulkheads: cooling gas in/out, air bearing in")
+    parts["rear_gas_collets"] = Part(collets.val(), GREEN, "rear", note="1/4 in push-in collets (Legris)")
+    # Connector strip, low on the panel (Fig 10, Fig 11, S9 Fig 27): EXT INPUT (BNC), EVENT (mini-DIN), ETHERNET
+    # (RJ45), COM1 (DB9), CAN BUS (dual RJ), MAIN POWER (circular, from the power control box); USB at -x (Fig 12).
+    zc = 70.0
+    con = _box(-62.0, 114.0, y0, y0 + 1.5, zc - 18.0, zc + 18.0)
+    con = con.union(_cyl_y(9.5, y0, y0 + 13.0, 100.0, zc))                              # EXT INPUT, BNC
+    con = con.union(_cyl_y(11.0, y0, y0 + 5.0, 79.0, zc))                               # EVENT, mini-DIN
+    con = con.union(_box(49.0, 65.0, y0, y0 + 4.0, zc - 7.0, zc + 7.0))                 # ETHERNET, RJ45
+    con = con.union(_box(12.0, 43.0, y0, y0 + 6.0, zc - 6.3, zc + 6.3))                 # COM1, DB9
+    for x in (8.0, 47.0):
+        con = con.union(_cyl_y(5.0, y0, y0 + 7.0, x, zc))                                 # DB9 jack screws
+    con = con.union(_box(-21.0, -5.0, y0, y0 + 4.0, zc - 14.0, zc + 14.0))              # CAN BUS, dual RJ
+    con = con.union(_cyl_y(24.0, y0, y0 + 18.0, -42.0, zc))                             # MAIN POWER, circular
+    con = con.union(_box(-p.rear_port_x - 8.0, -p.rear_port_x + 8.0, y0, y0 + 1.5, 76.0, 94.0))   # 2 x USB
+    parts["rear_connectors"] = Part(con.val(), DARK, "rear",
+                                    note="EXT INPUT, EVENT, ETHERNET, COM1, CAN BUS, MAIN POWER, USB (order MEDIUM, spacing LOW)")
+    return parts
+
+
+# ---------------------------------------------------------------- furnace (lifts, then tilts)
 def furnace_parts(p: P) -> dict:
     parts = {}
     z0 = p.deck_z + p.seat_gap
@@ -332,8 +499,11 @@ def furnace_parts(p: P) -> dict:
                          zp, zp + p.notch_h))
     # Cooling-gas port on top (GCA/ACS hose connects at the top: TA accessory images).
     hood = hood.cut(_cyl_z(14.0, p.height_closed - 12, p.height_closed + 1, 0, 150.0))
+    # Slot in the back of the collar for the guide carriage, which the hood tilts round (LOW).
+    hood = hood.cut(_box(-p.carriage_hw - 2.0, p.carriage_hw + 2.0, p.carriage_y[0] - 18.0, p.collar_rear_y + 1.0,
+                         z0 - 1.0, p.pivot_z + 22.0))
     parts["furnace_hood"] = Part(hood.val(), CHARCOAL, "furnace", "furnace",
-                                 note="collar + top box, one hinged hood")
+                                 note="collar + top box: lifts, then tilts back about the carriage pivot")
     heater = (cq.Workplane("XY").workplane(offset=p.mouth_top).center(0, p.axis_y)
               .circle(p.bore_d / 2 + 4).circle(p.bore_d / 2).extrude(p.bore_top - p.mouth_top - 4))
     parts["furnace_heater"] = Part(heater.val(), COPPER, "furnace", "furnace",
@@ -349,18 +519,15 @@ def furnace_parts(p: P) -> dict:
                                  note="knurled knob, right; function not stated by TA")
     parts["furnace_knob_left"] = Part(knob.mirror("YZ").val(), STEEL, "furnace", "furnace",
                                       note="knurled knob, left: TA wireframe S4 0:33.8 (hidden in the 3/4 images)")
-    arms = None
+    lugs = None
     for sx in (-1, 1):
-        x0, x1 = sorted((sx * 54.0, sx * 66.0))
-        a = _box(x0, x1, p.collar_rear_y - 20, p.hinge_y + 9, p.hinge_z - 9, p.hinge_z + 9)
-        arms = a if arms is None else arms.union(a)
-    arms = arms.cut(_cyl_x(10.2, -80, 80, p.hinge_y, p.hinge_z))
-    parts["hinge_arms"] = Part(arms.val(), STEEL, "furnace", "furnace", note="LOW confidence")
+        x0, x1 = sorted((sx * (p.carriage_hw + 4.0), sx * (p.carriage_hw + 14.0)))
+        lg = _box(x0, x1, p.carriage_y[0] - 11.0, p.pivot_y + 10.0, p.pivot_z - 10.0, p.pivot_z + 10.0)
+        lugs = lg if lugs is None else lugs.union(lg)
+    lugs = lugs.cut(_cyl_x(10.2, -80, 80, p.pivot_y, p.pivot_z))
+    parts["hinge_lugs"] = Part(lugs.val(), STEEL, "furnace", "furnace",
+                               note="lugs on the back of the hood round the carriage's pivot pin (LOW)")
     return parts
-
-
-def hinge_pin(p: P) -> Part:
-    return Part(_cyl_x(10.0, -70, 70, p.hinge_y, p.hinge_z).val(), STEEL, "body", note="hinge pin")
 
 
 # ---------------------------------------------------------------- shield stack, posts, drive (fixed)
@@ -426,9 +593,9 @@ def clamp_3pb_parts(p: P, drive_dz: float = 0.0) -> dict:
     ax, ay = 0.0, p.axis_y
     zb = stack_top_z(p) + p.post_len
     zt = zb + p.cplate_t
-    L = max(p.span + 8.0, 40.0)
-    plate = (cq.Workplane("XY").workplane(offset=zb).center(ax, ay)
-             .sketch().rect(L, p.cplate_dy).vertices().fillet(4.0).finalize().extrude(p.cplate_t))
+    # Round plate with flats under the end supports, post screws on top (S3 3-point photo).
+    plate = (_cyl_z(p.cplate_d, zb, zt, ax, ay)
+             .intersect(_box(ax - p.cplate_flat, ax + p.cplate_flat, ay - p.cplate_d, ay + p.cplate_d, zb - 1, zt + 1)))
     plate = plate.cut(_box(ax - 5.0, ax + 5.0, ay - (p.loop_w / 2 + 1.5), ay + (p.loop_w / 2 + 1.5), zb - 1, zt + 1))
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -468,7 +635,7 @@ def clamp_film_parts(p: P, drive_dz: float = 0.0) -> dict:
     ax, ay = 0.0, p.axis_y
     zb = stack_top_z(p) + p.post_len
     base = (cq.Workplane("XY").workplane(offset=zb).center(ax, ay)
-            .sketch().rect(52.0, 30.0).vertices().fillet(4.0).finalize().extrude(6.0))
+            .sketch().rect(2 * p.post_dx + 9.0, 2 * p.post_dy + 10.0).vertices().fillet(4.0).finalize().extrude(6.0))
     base = base.cut(_box(ax - 8.0, ax + 8.0, ay - 8.0, ay + 8.0, zb - 1, zb + 7))
     base = base.cut(_cyl_z(p.tc_d + 1.5, zb - 1, zb + 7, ax + TC_XY[0], ay + TC_XY[1]))
     top_z = p.bore_top - 6.0
@@ -500,12 +667,37 @@ def foil_specimen(p: P, insert: float = 0.0) -> Part:
     return Part(f.val(), RED, "sample", note="25 um stainless foil, 4 mm wide (REQ-507); drawn 0.05 mm thick")
 
 
-# ---------------------------------------------------------------- hinge kinematics
+# ---------------------------------------------------------------- furnace kinematics (lift, then tilt)
+def pose_furnace(shape: cq.Shape, p: P, lift: float, theta_deg: float) -> cq.Shape:
+    """Hood pose: lifted straight up by `lift` on the guide, then tilted back by theta (front edge up) about
+    the pivot axis (parallel to x), which rides up with the carriage."""
+    s = shape.translate(cq.Vector(0, 0, lift)) if lift else shape
+    if theta_deg:
+        zc = p.pivot_z + lift
+        s = s.rotate(cq.Vector(0, p.pivot_y, zc), cq.Vector(1, p.pivot_y, zc), -theta_deg)
+    return s
+
+
+def pose_part(part: "Part", p: P, lift: float, theta_deg: float) -> "Part":
+    if part.moves == "furnace":
+        return replace(part, shape=pose_furnace(part.shape, p, lift, theta_deg))
+    if part.moves == "carriage" and lift:
+        return replace(part, shape=part.shape.translate(cq.Vector(0, 0, lift)))
+    return part
+
+
 def rotate_furnace(shape: cq.Shape, p: P, theta_deg: float) -> cq.Shape:
-    """Open by theta (front edge up): rotation about the hinge axis (parallel to x)."""
-    if theta_deg == 0:
-        return shape
-    return shape.rotate(cq.Vector(0, p.hinge_y, p.hinge_z), cq.Vector(1, p.hinge_y, p.hinge_z), -theta_deg)
+    """Back-compatible: the hood at tilt theta with the full lift (no lift when theta is 0)."""
+    return pose_furnace(shape, p, p.furnace_lift if theta_deg else 0.0, theta_deg)
+
+
+def furnace_path(p: P, f: float, theta_open: float | None = None) -> tuple[float, float]:
+    """(lift, theta) at fraction f (0 closed, 1 open) of the opening motion: the first 40 % lifts, the rest tilts."""
+    th = OPEN_DEG if theta_open is None else theta_open
+    f = min(max(f, 0.0), 1.0)
+    if f <= 0.4:
+        return p.furnace_lift * f / 0.4, 0.0
+    return p.furnace_lift, th * (f - 0.4) / 0.6
 
 
 def tight_bbox(shape: cq.Shape):
@@ -517,19 +709,24 @@ def tight_bbox(shape: cq.Shape):
     return b.Get()
 
 
-def _max_z(shapes, p, theta):
-    comp = cq.Compound.makeCompound([rotate_furnace(s, p, theta) for s in shapes])
+def _hood_shapes(furn: dict) -> list:
+    return [furn[k].shape for k in ("furnace_hood", "furnace_plate", "hinge_lugs", "furnace_latch")]
+
+
+def _max_z(shapes, p, theta, lift=None):
+    lift = p.furnace_lift if lift is None else lift
+    comp = cq.Compound.makeCompound([pose_furnace(s, p, lift, theta) for s in shapes])
     return tight_bbox(comp)[5]
 
 
 def open_angle(p: P, furn: dict | None = None, rest_guess: float = 88.0) -> float:
-    """Hinge angle at which the open furnace's highest point is TA's open height (685 mm).
+    """Tilt angle (after the full lift) at which the hood's highest point is TA's open height (685 mm).
 
-    The hood's highest point rises, dips and rises again as it swings, so 685 mm is crossed more
-    than once; TA's videos show the hood resting about upright, so take the crossing in 75 to 100
-    degrees nearest `rest_guess`."""
+    The highest point rises, peaks and falls as the hood tilts, so 685 mm can be crossed twice; TA's videos show
+    the bore facing forward with the hood about upright, so take the crossing in 75 to 100 degrees nearest
+    `rest_guess` (or the peak, if the peak is within 0.5 mm of 685)."""
     furn = furn or furnace_parts(p)
-    shapes = [furn["furnace_hood"].shape, furn["furnace_plate"].shape, furn["hinge_arms"].shape]
+    shapes = _hood_shapes(furn)
     f = lambda t: _max_z(shapes, p, t) - p.height_open  # noqa: E731
     grid = [75.0 + i for i in range(26)]
     vals = [f(t) for t in grid]
@@ -551,11 +748,11 @@ def open_angle(p: P, furn: dict | None = None, rest_guess: float = 88.0) -> floa
 
 
 def swing_max_z(p: P, theta_open: float, furn: dict | None = None) -> tuple[float, float]:
-    """Highest point reached while the hood swings from closed to open: (z, angle)."""
+    """Highest point reached while the hood lifts and then tilts to open: (z, tilt angle)."""
     furn = furn or furnace_parts(p)
-    shapes = [furn["furnace_hood"].shape, furn["furnace_plate"].shape, furn["hinge_arms"].shape]
-    best = (0.0, 0.0)
-    t = 0.0
+    shapes = _hood_shapes(furn)
+    best = (_max_z(shapes, p, 0.0), 0.0)
+    t = 1.0
     while t <= theta_open + 1e-9:
         z = _max_z(shapes, p, t)
         if z > best[0]:
@@ -566,12 +763,14 @@ def swing_max_z(p: P, theta_open: float, furn: dict | None = None) -> tuple[floa
 
 # ---------------------------------------------------------------- assembly
 def build_parts(p: P = P(), state: str = "closed", clamp: str = "3pb", theta: float | None = None,
-                drive_dz: float = 0.0, specimen: bool = True) -> dict:
-    """Named parts in the instrument frame. state: closed | open (theta from open_angle) | angle
-    (use theta). clamp: 3pb | film | none."""
+                drive_dz: float = 0.0, specimen: bool = True, lift: float | None = None, rear: bool = True) -> dict:
+    """Named parts in the instrument frame. state: closed | raised (lifted, not tilted) | open (lifted, tilted to
+    open_angle, or to theta if given) | angle (tilt theta, lift p.furnace_lift unless given). clamp: 3pb | film |
+    none. rear=False leaves out the rear-panel details (faster when only the front matters)."""
     parts = {}
     parts.update(body_parts(p))
-    parts["hinge_pin"] = hinge_pin(p)
+    if rear:
+        parts.update(rear_parts(p))
     parts.update(stack_parts(p))
     if clamp == "3pb":
         parts.update(clamp_3pb_parts(p, drive_dz))
@@ -580,14 +779,19 @@ def build_parts(p: P = P(), state: str = "closed", clamp: str = "3pb", theta: fl
     elif clamp == "film":
         parts.update(clamp_film_parts(p, drive_dz))
     furn = furnace_parts(p)
+    furn.update(carriage_parts(p))
     if state == "closed":
-        th = 0.0
+        lf, th = 0.0, 0.0
+    elif state == "raised":
+        lf, th = p.furnace_lift, 0.0
     elif state == "open":
+        lf = p.furnace_lift
         th = open_angle(p, furn) if theta is None else theta
     else:
         th = float(theta or 0.0)
+        lf = p.furnace_lift if lift is None else float(lift)
     for k, v in furn.items():
-        parts[k] = replace(v, shape=rotate_furnace(v.shape, p, th))
+        parts[k] = pose_part(v, p, lf, th)
     parts["_theta"] = th
     return parts
 
@@ -605,7 +809,7 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
                           "note": "TA's site-guide figures; reserve this on the bench (the body is narrower)"},
         "front_face": {"y": 0.0, "normal": [0, -1, 0]},
         "clamp_axis": {"point": [0.0, p.axis_y, stack_top_z(p)], "dir": [0, 0, 1],
-                       "uncertainty_mm": {"y": 30.0, "x": 5.0}},
+                       "uncertainty_mm": {"y": 15.0, "x": 5.0}},
         "stack_top": {"z": round(stack_top_z(p), 3)},
         "clamp_plate_top": {"z": round(plate_top_z(p), 3)},
         "sample_plane_3pb": {"z": round(zs, 3), "note": "top of the supports = specimen bottom face",
@@ -616,8 +820,12 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
         "loop_window": {"y": [p.axis_y - p.window_w / 2, p.axis_y + p.window_w / 2],
                         "z": [round(zs - 1.0, 3), round(zs - 1.0 + p.window_h, 3)],
                         "x": [-loop_thickness(p) / 2, loop_thickness(p) / 2]},
-        "furnace_hinge_axis": {"point": [0.0, p.hinge_y, p.hinge_z], "dir": [1, 0, 0],
-                               "open_deg": round(th, 2), "uncertainty_mm": 25.0},
+        "furnace_guide": {"x": [-p.guide_hw, p.guide_hw], "y": list(p.guide_y), "dir": [0, 0, 1],
+                          "travel_mm": p.furnace_lift, "top_z": p.guide_top,
+                          "note": "vertical furnace guide in a deck opening behind the stack; the hood lifts first"},
+        "furnace_pivot": {"point": [0.0, p.pivot_y, p.pivot_z], "point_raised": [0.0, p.pivot_y, p.pivot_z + p.furnace_lift],
+                          "dir": [1, 0, 0], "open_deg": round(th, 2), "uncertainty_mm": {"y": 15.0, "z": 25.0},
+                          "note": "tilt axis on the guide carriage; the hood tilts back about it after the lift"},
         "furnace_bore": {"d": p.bore_d, "z": [p.deck_z + p.seat_gap, p.bore_top]},
         "loading_path_3pb": {
             "note": ("furnace open; approach from the front-left above the deck, lower to the sample "
@@ -649,17 +857,18 @@ def _vol_common(a: cq.Shape, b: cq.Shape) -> float:
 
 
 ALLOWED = {
-    frozenset({"hinge_pin", "hinge_brackets"}), frozenset({"hinge_pin", "hinge_arms"}),
+    frozenset({"pivot_pin", "furnace_carriage"}), frozenset({"pivot_pin", "hinge_lugs"}),
+    frozenset({"furnace_hood", "hinge_lugs"}), frozenset({"furnace_plate", "hinge_lugs"}),
     frozenset({"body_shell", "front_panel"}),
     frozenset({"front_panel", "touch_screen"}), frozenset({"front_panel", "ta_badge"}),
     frozenset({"front_panel", "model_badge"}), frozenset({"body_shell", "power_button"}),
     frozenset({"body_shell", "gas_port"}), frozenset({"body_shell", "feet"}),
-    frozenset({"body_shell", "hinge_brackets"}), frozenset({"body_shell", "deck_seat_ring"}),
+    frozenset({"body_shell", "furnace_guide"}), frozenset({"body_shell", "deck_seat_ring"}),
+    frozenset({"furnace_guide", "deck_filler_plate"}), frozenset({"body_shell", "deck_filler_plate"}),
     frozenset({"furnace_hood", "furnace_plate"}), frozenset({"furnace_hood", "furnace_heater"}),
     frozenset({"furnace_hood", "furnace_latch"}), frozenset({"furnace_hood", "furnace_knob"}),
     frozenset({"furnace_hood", "furnace_knob_left"}),
-    frozenset({"furnace_hood", "hinge_arms"}), frozenset({"furnace_plate", "furnace_heater"}),
-    frozenset({"furnace_plate", "furnace_latch"}),
+    frozenset({"furnace_plate", "furnace_heater"}), frozenset({"furnace_plate", "furnace_latch"}),
     frozenset({"shield_stack", "stack_top_plate"}), frozenset({"stack_top_plate", "clamp_posts"}),
     frozenset({"stack_top_plate", "thermocouple"}), frozenset({"clamp_posts", "clamp_plate"}),
     frozenset({"clamp_plate", "clamp_supports"}), frozenset({"clamp_posts", "film_frame"}),
@@ -669,6 +878,11 @@ ALLOWED = {
     frozenset({"shield_stack", "gas_cone"}), frozenset({"body_shell", "gas_cone"}),
     frozenset({"foil_specimen", "clamp_supports"}), frozenset({"deck_seat_ring", "gas_cone"}),
     frozenset({"body_shell", "shield_stack"}),
+    # rear panel: plate set into the shell, fittings through it
+    frozenset({"rear_panel", "body_shell"}), frozenset({"rear_heat_sink", "rear_panel"}),
+    frozenset({"rear_label_plate", "rear_panel"}), frozenset({"moisture_guard", "rear_panel"}),
+    frozenset({"furnace_cable_clamp", "rear_panel"}), frozenset({"rear_gas_fittings", "rear_panel"}),
+    frozenset({"rear_gas_fittings", "rear_gas_collets"}), frozenset({"rear_connectors", "rear_panel"}),
 }
 
 
@@ -696,11 +910,17 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
                      "pass": passed, "note": note})
 
     closed = build_parts(p, "closed", "3pb")
-    allshapes = [v.shape for k, v in closed.items() if not k.startswith("_") and k != "gas_port"]
+    allshapes = [v.shape for k, v in closed.items()
+                 if not k.startswith("_") and k != "gas_port" and v.group != "rear"]
     x0, y0, z0, x1, y1, z1 = tight_bbox(cq.Compound.makeCompound(allshapes))
     gp = tight_bbox(closed["gas_port"].shape)
     row("side gas fitting protrudes past the body (excluded from its width)", round(-(gp[0] - x0), 1), "report",
-        "", "mm", True, "left shoulder")
+        "", "mm", True, "left shoulder: furnace cooling-gas inlet")
+    rb = tight_bbox(cq.Compound.makeCompound([v.shape for k, v in closed.items()
+                                              if not k.startswith("_") and v.group == "rear"]))
+    row("rear panel details protrude past the body's back (excluded from its depth)", round(rb[4] - p.depth, 1),
+        f"<= {p.wall_gap:g}", "", "mm", rb[4] - p.depth <= p.wall_gap,
+        "heat sink fins, MAIN POWER plug, BNC; inside TA's 31 cm wall gap with the cables")
     for nm, val, tgt, src in (("body width", x1 - x0, p.width, "TA's CAD (S4 0:33.8)"),
                               ("depth", y1 - y0, p.depth, "TA site guide"),
                               ("height closed", z1, p.height_closed, "TA site guide")):
@@ -716,8 +936,12 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
     dev = abs(zmax_open - p.height_open) / p.height_open * 100
     row("envelope height open vs TA site guide", round(zmax_open, 1), p.height_open, "2 %", "mm", dev <= 2.0,
         f"{dev:.2f} % at {th:.1f} deg")
-    row("open angle plausible (video: hood stands about upright)", round(th, 1), "75 to 100", "", "deg",
-        75.0 <= th <= 100.0)
+    row("open tilt plausible (videos: bore faces forward, hood about upright)", round(th, 1), "75 to 100", "",
+        "deg", 75.0 <= th <= 100.0, f"after a {p.furnace_lift:g} mm lift")
+    raised = build_parts(p, "raised", "3pb")
+    zr = tight_bbox(cq.Compound.makeCompound([v.shape for k, v in raised.items() if not k.startswith("_")]))[5]
+    row("raised (lifted, not tilted) stays under the open height", round(zr, 1), f"< {p.height_open:g}", "", "mm",
+        zr < p.height_open, "hood top during the lift")
     row("OPEN_DEG constant matches the solver", round(OPEN_DEG, 2), round(th, 2), "0.05", "deg",
         abs(OPEN_DEG - th) <= 0.05)
     zsw, tsw = swing_max_z(p, th)
@@ -736,30 +960,46 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
         lab = f"3-point {span:g} mm" if clamp_kind == "3pb" else f"film {fl:g} mm long"
         row(f"interference, closed, {lab}, drive at +{up:g} mm", len(bad), 0, "0.5 mm3",
             "pairs", not bad, "; ".join(f"{a}/{b}: {v:.1f}" for a, b, v in bad[:6]))
-    # Hinge sweep: the hood must clear the clamp, stack and body at every angle. 1 degree steps: a
-    # 5 degree grid missed the plate's mouth edge crossing the stack top plate between 17 and 19
-    # degrees (found by render.py's motion replay). Boxes first, exact booleans only where they overlap.
+    # Furnace sweep, both stages: the lift in 5 mm steps (no tilt), then the tilt in 1 degree steps at the full
+    # lift (a 5 degree grid once missed a plate edge crossing the stack between two steps). The hood is checked
+    # against every fixed part and against the carriage it tilts round; the carriage against the fixed parts.
+    # Boxes first, exact booleans only where they overlap.
     furn = furnace_parts(p)
-    fixed = {k: v for k, v in closed.items() if not k.startswith("_") and v.moves != "furnace"}
+    carr = carriage_parts(p)
+    fixed = {k: v for k, v in closed.items() if not k.startswith("_") and v.moves not in ("furnace", "carriage")}
     fbox = {k: tight_bbox(v.shape) for k, v in fixed.items()}
 
     def _boxes_meet(a, b, pad=0.5):
         return all(a[i] - pad <= b[i + 3] and b[i] - pad <= a[i + 3] for i in range(3))
 
-    sweep_bad = []
-    for t in [float(i) for i in range(1, int(th) + 1)] + [th]:
-        for fk, fv in furn.items():
-            s = rotate_furnace(fv.shape, p, t)
-            sb = s.BoundingBox()
+    def _hits(moving: dict, others: dict, obox: dict, tag):
+        out = []
+        for fk, s_ in moving.items():
+            sb = s_.BoundingBox()
             sbox = (sb.xmin, sb.ymin, sb.zmin, sb.xmax, sb.ymax, sb.zmax)
-            for k, v in fixed.items():
-                if frozenset({fk, k}) in ALLOWED or not _boxes_meet(sbox, fbox[k]):
+            for k, v in others.items():
+                if frozenset({fk, k}) in ALLOWED or not _boxes_meet(sbox, obox[k]):
                     continue
-                vol = _vol_common(s, v.shape)
+                vol = _vol_common(s_, v)
                 if vol != vol or vol > 0.5:
-                    sweep_bad.append((round(t, 1), fk, k, round(vol, 1)))
-    row("hinge sweep 0 to open in 1 deg steps: no collision", len(sweep_bad), 0, "0.5 mm3", "hits", not sweep_bad,
-        "; ".join(str(s) for s in sweep_bad[:5]))
+                    out.append((tag, fk, k, round(vol, 1)))
+        return out
+
+    fixed_s = {k: v.shape for k, v in fixed.items()}
+    sweep_bad = []
+    lifts = [min(p.furnace_lift, 5.0 * i) for i in range(1, int(math.ceil(p.furnace_lift / 5.0)) + 1)]
+    for lf in lifts:
+        mv = {k: pose_furnace(v.shape, p, lf, 0.0) for k, v in furn.items()}
+        mv.update({k: v.shape.translate(cq.Vector(0, 0, lf)) for k, v in carr.items()})
+        sweep_bad += _hits(mv, fixed_s, fbox, f"lift {lf:g}")
+    carr_up = {k: v.shape.translate(cq.Vector(0, 0, p.furnace_lift)) for k, v in carr.items()}
+    others = dict(fixed_s, **carr_up)
+    obox = dict(fbox, **{k: tight_bbox(v) for k, v in carr_up.items()})
+    for t in [float(i) for i in range(1, int(th) + 1)] + [th]:
+        mv = {k: pose_furnace(v.shape, p, p.furnace_lift, t) for k, v in furn.items()}
+        sweep_bad += _hits(mv, others, obox, f"tilt {t:.0f}")
+    row("furnace sweep: lift in 5 mm steps, then tilt in 1 deg steps: no collision", len(sweep_bad), 0, "0.5 mm3",
+        "hits", not sweep_bad, "; ".join(str(s_) for s_ in sweep_bad[:5]))
     # Loading path: the foil (span + 2 x overhang) held by its left overhang in a parallel gripper
     # (fingers 3 mm thick above and below the foil, 12 mm wide, 10 mm bite; gripper body 40 x 40 x 50
     # mm behind the fingers) moves along the datum waypoints with the furnace open and the loop in its
@@ -823,8 +1063,8 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
                 yield path, float(v)
 
         for key in ("feet_plane", "footprint", "site_envelope", "front_face", "clamp_axis", "stack_top",
-                    "clamp_plate_top", "sample_plane_3pb", "supports_3pb_x", "loop_window", "furnace_hinge_axis",
-                    "loading_path_3pb", "loading_window_open"):
+                    "clamp_plate_top", "sample_plane_3pb", "supports_3pb_x", "loop_window", "furnace_guide",
+                    "furnace_pivot", "loading_path_3pb", "loading_window_open"):
             code = dict(leaves(d[key]))
             yml = dict(leaves(dy.get(key, {})))
             for path, v in code.items():
@@ -853,14 +1093,14 @@ def export_step(p: P, out: Path) -> list:
             if k.startswith("_"):
                 continue
             asm.add(cq.Workplane().add(v.shape), name=k, color=cq.Color(*v.color))
-        fn = out / f"DMA850_{tag}_recon_revA.step"
+        fn = out / f"DMA850_{tag}_recon_revB.step"
         asm.save(str(fn))
         written.append(fn)
     return written
 
 
 # ---------------------------------------------------------------- library interface (cad/library/libcad.py)
-OPEN_DEG = 86.14   # open_angle(P()) to 0.01 deg; run_checks fails if the solver and this drift apart
+OPEN_DEG = 82.93   # open_angle(P()) to 0.01 deg (tilt after the lift); run_checks fails if the solver and this drift apart
 
 
 def build(source: str = "auto", p: P = P(), state: str = "closed", clamp: str = "3pb"):

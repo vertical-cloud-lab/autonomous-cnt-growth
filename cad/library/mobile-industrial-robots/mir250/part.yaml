@@ -1,45 +1,94 @@
 vendor: MiR / Universal Robots authorized distributor (inside the MC250 package, BOM R1; alone as R1b)
+vendor_slug: mobile-industrial-robots
 part_number: MiR250
 manufacturer: Mobile Industrial Robots (Teradyne Robotics)
 bom_lines: [R1, R1b]
 link: https://mobile-industrial-robots.com/products/robots/mir250
 model_part: mir250_base
 summary: >
-  Autonomous mobile robot, 800 x 580 x 300 mm. The body geometry is DFKI's MiR250 mesh; the wheel and caster
-  positions come from DFKI's URDF and set the support polygon for the tip-over check.
+  Autonomous mobile robot, 800 x 580 x 300 mm, 94 kg, 250 kg payload. Feature-level reconstruction (reconstruction
+  16, 2026-12-10): banded body fitted to DFKI's mesh sections and MiR's to-scale user-guide drawings, corner
+  bumpers, top cover with the 4 x M8 top-module interface, nanoScan3 scanners front-left and rear-right, 3D
+  cameras in the nose, signal and status lights, control panel, foot guards, drive wheels and casters.
+units: mm
+frame: "robot frame: origin on the floor under the footprint center, +x forward, +y left, +z up (DFKI's base_link sits on the drive axle, 4.485 mm forward of the footprint center)"
 
 cad_source:
-  - id: dfki-mir-robot
-    what: MiR250 body meshes (visual and collision STL), caster fork mesh, wheel and caster positions, base mass
+  vendor_cad: "MiR's CAD downloads need a support-portal sign-in (not used)."
+  third_party_mesh:
+    id: dfki-mir-robot
+    what: MiR250 body meshes (visual and collision STL), caster fork mesh, wheel, caster and laser-scanner positions, base mass
     url: https://github.com/DFKI-NI/mir_robot/tree/0f32785392019e19dc8919e573f63ab3c85b5c0c/mir_description
     files:
       meshes/visual/mir_250_base.stl: 4c9979fdf96bf03157b417a5858394bfe6bc2aff6ecb465619c52711033c96a4
       meshes/collision/mir_250_base.stl: 7ebf7cf1b927fe4a5c476d469e8bb24511ccfe07c1333ded603dd41ab1844400
       meshes/visual/caster_wheel_base.stl: 59d8836ee92161648630d93b9827fd8d2a8b9337026b9b93a650af185612cf03
-      urdf/include/mir_v1.urdf.xacro: wheel and caster properties for mir_type == 'mir_250'
-    terms: BSD-3-Clause (DFKI's repository; the meshes' own origin is not stated). Fetched at run time into
-      cad/vendor-cache/, not committed.
-  - id: mir250-spec
-    what: footprint, height, mass, docking tolerance
-    url: https://mobile-industrial-robots.com/products/robots/mir250/specifications
-    note: read 2026-12-09 (robotics README section 4.6)
+      urdf/include/mir_v1.urdf.xacro: wheel, caster and laser properties for mir_type == 'mir_250'
+    terms: "BSD-3-Clause (DFKI's repository; the meshes' own origin is not stated). Fetched at run time into cad/vendor-cache/, not committed. Used for section measurements and as a check, not rendered in the turntable."
+  own_model: "build.py parts() and build(): CadQuery, every feature with its source below; recon/ holds the fitting and validation scripts"
 
-dimensions:
-  footprint: {value: "800 x 580", unit: mm, source: "mir250-spec; DFKI mesh 800.3 x 580.3", confidence: high}
-  height: {value: 300, unit: mm, source: "mir250-spec; DFKI mesh top at 303 (top-plate features)", confidence: high}
-  drive_wheels: {value: "Ø200 x 38, at y = ±201.5, 4.485 forward of the footprint center", source: "dfki-mir-robot mir_act_wheel_radius 0.100, _width 0.038, _dy 0.2015, _dx -0.004485", confidence: medium}
-  casters: {value: "Ø125 x 32, swivel axes at x = +303.7 and -296.0, y = ±188.0, trail 38.2", source: "dfki-mir-robot mir_caster_wheel_*, mir_front/back_caster_wheel_base_dx, _dy", confidence: medium}
-  body_bands: {value: "skirt 746 x 524 to z 120; bands 780 x 560; light-strip groove 686 x 456 at z 190 to 215; lip 800 x 580 at z 285 to 295", source: "sections of the DFKI mesh", confidence: medium}
-  mass: {value: 97, unit: kg, source: "dfki-mir-robot mir_base_mass (MiR's sheet: 94 kg per robotics PARAMS)", confidence: medium}
+sources:   # id, what it gives, confidence. Third-party images and video are cited, never committed (recon/SOURCES.md).
+  - {id: UG, source: "MiR250 User Guide 2.1 (09/2023), https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf", gives: "Fig 2.6 external parts (p. 19); Fig 15.1 top-module holes 4 x M8, 470 x 290, 18 Nm (p. 142); Figs 19.1, 19.3, 19.5 to-scale side, front and top views on a 100 mm grid with the payload center-of-mass envelopes (pp. 170 to 174), 2.76 to 2.78 mm per pixel as published", confidence: high}
+  - {id: SPEC, source: "https://mobile-industrial-robots.com/products/robots/mir250/specifications (read 2026-12-10)", gives: "800 x 580 x 300 mm, 94 kg, 250 kg payload, ground clearance 25 to 28 mm", confidence: high}
+  - {id: DFKI, source: "dfki-mir-robot (above)", gives: "body sections every 3 mm; wheel, caster and laser positions (the laser positions 'from visually matching up the meshes')", confidence: medium}
+  - {id: SICK, source: "SICK nanoScan3 data sheet NANS3-AAAZ30AN1, https://www.sick.com/media/pdf/9/79/979/dataSheet_NANS3-AAAZ30AN1_1100333_en.pdf", gives: "106.6 x 80 x 117.5 mm with the system plug, optics hood diameter 86", confidence: high}
+  - {id: VID, source: "MiR 'MiR250' video, https://www.youtube.com/watch?v=grGWLKxZH9o (CAD renders), fetched through the lab Pi", gives: "'3D cameras and proximity sensors located in the corners of the robot' (about 1:45), exploded views, lights", confidence: medium}
+  - {id: REN, source: "ER-FLEX and MiR renders with the MiR250 (recon/SOURCES.md)", gives: "five calibrated views of the MiR250 under the ER-FLEX module, one docked side view", confidence: high}
+
+features:   # value, source, confidence
+  footprint: {value: "800 x 580 (bumpers 800 x 580 at z 275 to 293; bands 780 x 560, corner radius 52)", source: "SPEC; DFKI sections (max |x|+|y| 639.4 at z 150 and 240 -> r 52)", confidence: high}
+  height: {value: "300 (top cover 293 to 300; compartment covers to 303)", source: "SPEC; DFKI", confidence: high}
+  lower_hull: {value: "z 34.3 to 125: side skirts x +/-168 (z 31) to +/-200 (z 126) at y 242 to 263; chassis +/-310 x +/-88; front nose (y +/-76 at z 48, +/-105 at z 125; face leaning back from x 374 to 349); rear block x -373 to -384", source: "UG side and front views; DFKI sections (DFKI's skirts are 21 mm longer at the bottom: 189 vs 168)", confidence: medium}
+  lower_band: {value: "z 125 to 173, 780 x 560, r 52", source: "DFKI z 128 to 173; UG front view 125 to 173", confidence: high}
+  scanner_slot: {value: "z 173 to 209, core x -342 to +346, y +/-228, r 92, pockets at the front-left and rear-right corners", source: "DFKI sections; UG front view (173 to 208)", confidence: high}
+  upper_band: {value: "z 209 to 275, 780 x 560, r 52; rear-left corner cut at 45 deg (-x + y = 618.1) for the control panel", source: "DFKI z 230 to 260 (chamfer legs 52); UG side view (panel at x -337 to -383)", confidence: high}
+  corner_bumpers: {value: "4, z 209 to 293, to 800 x 580 with r 62, from the corners to |x| = 212 and |y| = 110", source: "UG front and side views; DFKI lip z 275 to 293", confidence: medium}
+  top_cover: {value: "780 x 560 x 7, r 52, 4 mm top edge round; 4 x M8 at (+/-235, +/-145), tapped 33 deep", source: "UG Fig 15.1 and Fig 19.5 (165 and 635 mm from the rear end); DFKI circles at (235.0, +/-145.0)", confidence: high}
+  compartment_covers: {value: "2, x 92 to 215, |y| 101 to 168, raised to 303; antennas 150 tall at (150, +/-135) in parts(antennas=True)", source: "DFKI z 301 to 303; UG Fig 2.6 items 12, 14, 15; antenna height read off the perspective figure", confidence: "medium (antenna height: low)"}
+  scanners: {value: "nanoScan3 x 2: front-left at (315, 205) yaw +45 deg, rear-right at (-315, -205) yaw -135 deg, scan plane z 191.4", source: "DFKI xacro laser_dx/dy/dz for mir_250; UG Fig 2.6 'two pcs., in opposite corners'; SICK sizes", confidence: medium}
+  depth_cameras: {value: "2 windows 20 x 95 on the nose at y +/-65, z 115, leaning 20 deg outward", source: "UG front view (Fig 19.3); VID", confidence: medium}
+  signal_lights: {value: "8 (two per corner): front and rear faces at y +/-150, z 234; sides at x +/-262, z 229; 38 x 12", source: "UG front and side views", confidence: medium}
+  status_light: {value: "band in the slot, z 186 to 196, all four sides", source: "UG Fig 2.6 item 7; height estimate", confidence: low}
+  ports: {value: "round ports in the slot: front and rear at y +/-104, z 196; sides at x +/-190, z 192; diameter 12", source: "UG front and side views (purpose not stated)", confidence: medium}
+  control_panel: {value: "70 x 50 plate with 3 buttons on the rear-left 45 deg face, z 217 to 267", source: "UG side view and Fig 2.6 items 9, 10", confidence: medium}
+  foot_guards: {value: "4, trapezoids at |y| 248 to 268, from |x| 318..392 at z 125 to 322..372 at z 40", source: "UG front and side views (+/- 5 mm)", confidence: low}
+  charging_pads: {value: "4 strips 60 x 14 under the front half at x 195 to 255, y -58, -20, 20, 58", source: "guess placed over all four of the charger's contacts when docked (robot x 190 to 261 over the short strips; ../mir-charge-48v)", confidence: low}
+  drive_wheels: {value: "diameter 200 x 38 at y +/-201.5, 4.485 forward of the footprint center", source: "DFKI mir_act_wheel_*", confidence: medium}
+  casters: {value: "diameter 125 x 32; swivel axes x +303.7 / -296.0, y +/-188, trail 38.2", source: "DFKI; UG side view wheel centers +260 / -337 (DFKI +265.5 / -334.2)", confidence: medium}
+  mass: {value: 94, unit: kg, source: "SPEC (DFKI mir_base_mass 97)", confidence: high}
+
+payload_com_envelopes:   # UG Fig 19.1 (1.2 m/s, no incline), robot frame (x, z) polygons, digitized at 3x zoom (+/- 8 mm)
+  note: "The payload's center of mass must lie inside the polygon for its mass. Rear limits are vertical up to z ~ 770; the front edge leans back with height. Front view (Fig 19.3) and top view (Fig 19.5) not digitized here."
+  max_com_height_mm: {25: 1800, 50: 1380, 100: 1030, 150: 920, 200: 860, 250: 830}
+  side_view_polygons:
+    100: [[179.8, 300], [-68.6, 1030], [-151.9, 779], [-151.9, 300]]
+    150: [[158.4, 300], [-54.7, 920], [-103.6, 779], [-103.6, 300]]
+    200: [[144.5, 300], [-48.0, 860], [-86.9, 770], [-86.9, 300]]
+    250: [[135.3, 300], [-45.3, 830], [-68.6, 761], [-68.6, 300]]
+
+intrinsics_and_views:   # pinhole, principal point at the image center, renders without distortion; look-at camera (az, el in deg from +x toward +y)
+  - {view: "ER-FLEX spec-sheet render (1680 x 2240)", f_px: 4049, az_deg: 44.0, el_deg: 3.4, iou: 0.969, contour_px: 5.8, note: "MiR250 + ER-FLEX CAD, camera refit; joint-fit camera 0.966"}
+  - {view: "ER-FLEX brochure br001, p. 1 (1299 x 1613)", f_px: 3622, az_deg: 242.2, el_deg: 5.1, iou: 0.959, contour_px: 5.8}
+  - {view: "ER-FLEX brochure br004, p. 2 (1500 x 2195)", f_px: 4503, az_deg: 82.3, el_deg: 6.5, iou: 0.957, contour_px: 9.4}
+  - {view: "ER-FLEX brochure br019, p. 4 (1023 x 1292)", f_px: 2591, az_deg: 324.1, el_deg: 1.9, iou: 0.944, contour_px: 5.6}
+  - {view: "MiR's exploded MC250 render (1680 x 2240)", f_px: 4563, az_deg: 328.1, el_deg: 2.0, iou: 0.930, contour_px: 9.3, note: "drop shadow in the alpha"}
+  - {view: "MiR docked side render charging.png (1675 x 808)", f_px: 3478, iou: 0.954, contour_px: 25.4, note: "robot's rear end hidden by a second robot; focal length not determined (IoU flat over 0.8x to 1.25x)"}
+  - {view: "UG Fig 19.1 side view (orthographic, 0.36 px/mm)", iou: 0.934, note: "DFKI mesh 0.937; registered by the drawing's 0 mm marks, best 0.5 px shift"}
+  - {view: "UG Fig 19.3 front view (orthographic, 0.362 px/mm)", iou: 0.869, note: "DFKI mesh 0.891; loss mostly in the wheel and foot-guard area at 2.8 mm/px"}
+  - {view: "real frame, ER-FLEX unboxing video https://www.youtube.com/watch?v=iJVw1z8hCdw at 0:33 (1920 x 1080)", f_px: 3057, iou: 0.954, contour_px: 11.0, note: "SAM 2.1 hiera-small mask; with VGGT's focal length (1508 px, 8 frames 0:30 to 0:35) IoU 0.947"}
 
 datums:
   floor_center: {point: [0, 0, 0], axis: [0, 0, 1], note: robot frame origin, +x forward}
-  top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface: 4 x M8 at (+/-235, +/-145), 470 x 290 mm, 18 Nm (MiR250 User Guide 2.1 fig. 15.1, https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf); mates enabled-robotics/102450 mir_interface"}
+  top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface: 4 x M8 at (+/-235, +/-145), 470 x 290 mm, 18 Nm, 23 to 33 mm engagement (UG Fig 15.1); mates enabled-robotics/102450 mir_interface"}
+  scan_plane: {point: [0, 0, 191.4], axis: [0, 0, 1], note: "nanoScan3 scan plane (DFKI); the charger's V recess spans z 132 to 259"}
 
-fidelity:
-  - feature: footprint
-    model: "800 x 580"
-    reference: "DFKI mesh 800.3 x 580.3 (0.05 %)"
-  - feature: height
-    model: 303
-    reference: "DFKI mesh 303.0; MiR 300 (1 %)"
+fidelity:   # against independent references (see intrinsics_and_views for silhouettes)
+  - {feature: footprint, model: "800 x 580 (bumpers)", reference: "SPEC 800 x 580; DFKI 800.3 x 580.3", difference: "0.05 %"}
+  - {feature: height, model: 303, reference: "SPEC 300 (cover), DFKI 303 (compartments)", difference: "0 to 1 %"}
+  - {feature: caster wheel centers, model: "+265.5 / -334.2", reference: "UG side view +260 / -337 (+/- 3)", difference: "5.5 / 2.8 mm"}
+  - {feature: top-module holes, model: "(+/-235, +/-145)", reference: "UG Fig 15.1 470 x 290; DFKI (235.0, 145.0)", difference: "0"}
+
+open_items:
+  - "Charging-pad position and size under the robot (guessed; MiR's service drawings are behind the sign-in)."
+  - "Antenna height and whether the antennas stay on when a top module covers the compartments."
+  - "Lower-hull detail between the casters (skirt length differs from DFKI's mesh by 21 mm at the bottom)."

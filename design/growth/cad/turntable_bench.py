@@ -23,7 +23,7 @@ import model  # noqa: E402
 MINE = {"frame", "frame_top", "shelf", "shelf_screws", "deck", "deck_screws", "gas_panel_posts", "gas_panel", "gas_panel_screws",
         "cell_stand", "cell_stand_screws", "furnace_riser", "furnace_riser_screws", "furnace_riser_screws_low",
         "controls_hangers", "controls_hanger_screws", "controls_box", "controls_subpanel", "controls_din", "contactors",
-        "breakers", "psu_24v", "terminal_blocks", "limit_controllers", "heater_supply", "daq", "daq_screws"}
+        "breakers", "psu_24v", "terminal_blocks", "limit_controllers", "limit_controller_adapters", "heater_supply", "daq", "daq_screws"}
 
 
 def mesh(shape, tol=0.4, ang=0.3) -> pv.PolyData:
@@ -40,7 +40,7 @@ def main() -> int:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/bench.mp4")
     frames = int(sys.argv[2]) if len(sys.argv) > 2 else 120
     sha = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip()
-    parts = model.build(model.Params())
+    parts = model.build(model.Params(), hose="full")
     pl = pv.Plotter(off_screen=True, window_size=(1280, 720))
     pl.set_background("white")
     for name, p in parts.items():

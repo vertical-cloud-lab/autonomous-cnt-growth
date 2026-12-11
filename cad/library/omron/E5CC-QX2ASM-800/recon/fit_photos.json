@@ -1,0 +1,165 @@
+{
+ "front_straight": {
+  "frame": {
+   "url": "https://www.youtube.com/watch?v=uhs0oq_tD6c&t=36s",
+   "t_s": 36.0,
+   "size_px": [
+    854,
+    480
+   ],
+   "unit_in_video": "E5CC (48 x 48 bezel) mounted in a white demo housing"
+  },
+  "intrinsics": {
+   "f_px": 4744.6,
+   "f_px_range": [
+    341.6,
+    10248.0
+   ],
+   "cx": 427.0,
+   "cy": 240.0,
+   "model": "pinhole, square pixels, no distortion",
+   "note": "straight-on view of a panel-mounted unit: focal length not constrained (point RMS within 0.5 px of the best over the range)"
+  },
+  "reprojection_px": {
+   "rms": 1.13,
+   "max": 1.94,
+   "n_points": 9,
+   "per_point": {
+    "corner_-24_24": 0.2,
+    "corner_24_24": 0.36,
+    "corner_-24_-24": 1.31,
+    "corner_24_-24": 1.73,
+    "key_1": 0.72,
+    "key_2": 0.95,
+    "key_3": 0.35,
+    "key_4": 1.11,
+    "key_5": 1.94
+   }
+  },
+  "silhouette": {
+   "iou": 0.9411,
+   "boundary_mean_px": 2.35,
+   "boundary_p95_px": 4.0,
+   "iou_at_short_f": 0.9606,
+   "sam_score": 0.975,
+   "compared_inside_px": [
+    344,
+    102,
+    553,
+    312
+   ]
+  },
+  "face_features_mm": {
+   "key_1": {
+    "model_box": [
+     -19.25,
+     -14.75,
+     -18.85,
+     -15.45
+    ],
+    "photo_box": [
+     -18.75,
+     -14.83,
+     -17.5,
+     -15.92
+    ],
+    "center_offset_mm": [
+     0.21,
+     0.44
+    ]
+   },
+   "key_2": {
+    "model_box": [
+     -10.75,
+     -6.25,
+     -18.85,
+     -15.45
+    ],
+    "photo_box": [
+     -10.17,
+     -6.25,
+     -17.75,
+     -15.67
+    ],
+    "center_offset_mm": [
+     0.29,
+     0.44
+    ]
+   },
+   "key_3": {
+    "model_box": [
+     -2.25,
+     2.25,
+     -18.85,
+     -15.45
+    ],
+    "photo_box": [
+     -1.92,
+     1.92,
+     -17.58,
+     -15.92
+    ],
+    "center_offset_mm": [
+     0.0,
+     0.4
+    ]
+   },
+   "key_4": {
+    "model_box": [
+     6.25,
+     10.75,
+     -18.85,
+     -15.45
+    ],
+    "photo_box": [
+     6.33,
+     10.33,
+     -17.5,
+     -15.83
+    ],
+    "center_offset_mm": [
+     -0.17,
+     0.48
+    ]
+   },
+   "key_5": {
+    "model_box": [
+     14.75,
+     19.25,
+     -18.85,
+     -15.45
+    ],
+    "photo_box": [
+     14.08,
+     20.42,
+     -18.5,
+     -14.08
+    ],
+    "center_offset_mm": [
+     0.25,
+     0.86
+    ]
+   },
+   "face_inset_line": {
+    "model": [
+     -22.55,
+     22.55,
+     -20.0,
+     22.7
+    ],
+    "photo": [
+     -22.29,
+     22.46,
+     -19.88,
+     22.38
+    ],
+    "edge_offsets_mm": [
+     0.26,
+     -0.09,
+     0.12,
+     -0.32
+    ]
+   }
+  }
+ }
+}

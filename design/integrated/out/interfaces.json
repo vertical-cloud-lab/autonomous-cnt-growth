@@ -39,8 +39,8 @@
   "id": "IF-05",
   "check": "telecentric lens working distance reaches the forest through the growth viewport",
   "ok": true,
-  "value": "lens front 176.0 mm from the forest; needs 145.8 (flange face 117.9 + filters 12.84 + standoff 15)",
-  "limit": ">= 145.8 mm",
+  "value": "lens front 176.1 mm from the forest; needs 145.9 (flange face 118.0 + filters 12.84 + standoff 15)",
+  "limit": ">= 145.9 mm",
   "source": "in-situ Params (lens_wd, filters, indices, min_standoff); growth build()",
   "status": "pass"
  },
@@ -48,8 +48,8 @@
   "id": "IF-06",
   "check": "camera field (forest 0 to 6 mm) inside the growth viewport's clear aperture",
   "ok": true,
-  "value": "camera axis at z = -6.1 mm; field reaches 18.6 mm of a 35.5 mm aperture radius; 9.2 mm of forest in view",
-  "limit": "<= 35.5 mm and >= 6 mm",
+  "value": "camera axis at z = -6.1 mm; field reaches 18.6 mm of a 31.7 mm aperture radius; 9.2 mm of forest in view",
+  "limit": "<= 31.7 mm and >= 6 mm",
   "source": "in-situ Params (fov_z, bottom_margin, lens_na, h_req); growth build() (substrate, viewport)",
   "status": "pass"
  },

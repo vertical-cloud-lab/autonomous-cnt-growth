@@ -91,15 +91,16 @@ def label(img: Image.Image, title: str, sub: str = "", corner: str = "") -> Imag
     return img
 
 
-def hinge_matrix(p: B.P, theta: float) -> np.ndarray:
-    """4x4 for the furnace rotation about the hinge axis (x direction), opening by theta degrees."""
+def furnace_matrix(p: B.P, lift: float, theta: float) -> np.ndarray:
+    """4x4 for the hood: lifted by `lift` on the guide, then tilted back by theta degrees about the pivot axis
+    (x direction), which rides up with the carriage. Same motion as build.pose_furnace."""
     a = math.radians(-theta)
     c, s = math.cos(a), math.sin(a)
     R = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
-    o = np.array([0.0, p.hinge_y, p.hinge_z])
+    o = np.array([0.0, p.pivot_y, p.pivot_z + lift])
     M = np.eye(4)
     M[:3, :3] = R
-    M[:3, 3] = o - R @ o
+    M[:3, 3] = o - R @ o + np.array([0.0, 0.0, lift])
     return M
 
 
@@ -125,13 +126,19 @@ class Scene:
                                               specular=0.5 if metallic else 0.15,
                                               specular_power=30 if metallic else 10)
 
-    def pose(self, theta=0.0, drive_dz=0.0, foil_xyz=None):
-        Mh = hinge_matrix(self.p, theta)
+    def pose(self, theta=0.0, drive_dz=0.0, foil_xyz=None, lift=None):
+        if lift is None:
+            lift = self.p.furnace_lift if theta else 0.0
+        Mh = furnace_matrix(self.p, lift, theta)
+        Mc = np.eye(4)
+        Mc[2, 3] = lift
         for k, v in self.parts.items():
             if k.startswith("_") or k not in self.actors:
                 continue
             if v.moves == "furnace":
                 self.actors[k].user_matrix = Mh
+            elif v.moves == "carriage":
+                self.actors[k].user_matrix = Mc
             elif v.moves == "drive":
                 M = np.eye(4)
                 M[2, 3] = drive_dz
@@ -183,8 +190,8 @@ def stills(out: Path, p: B.P) -> list:
     img.paste(left, (0, 0))
     img.paste(right, (900, 0))
     label(img, "TA Instruments Discovery DMA 850 (BOM M91): reconstruction",
-          f"Left: furnace closed (535 mm tall). Right: hood swung up by hand to {th:.1f} deg (685 mm, TA's figure), "
-          "3-point bending clamp at 20 mm span with a foil specimen.")
+          f"Left: furnace closed (535 mm tall). Right: hood lifted {p.furnace_lift:g} mm on its guide, then tilted back "
+          f"{th:.1f} deg (685 mm, TA's figure); 3-point bending clamp at 20 mm span with a foil specimen.")
     img.save(HERE / "render.png")
     made.append(HERE / "render.png")
     # orthographic views
@@ -235,7 +242,8 @@ def video(out: Path, p: B.P, fps=24) -> list:
         seg.append(("turn", dict(az=28 + 360 * i / n_turn, theta=0.0, drive=0.0, foil=None)))
     for i in range(n_open):
         f = 0.5 - 0.5 * math.cos(math.pi * i / (n_open - 1))
-        seg.append(("open", dict(az=28, theta=th * f, drive=0.0, foil=(wp[0][0], wp[0][1], wp[0][2]))))
+        lf, t = B.furnace_path(p, f, th)
+        seg.append(("open", dict(az=28, theta=t, lift=lf, drive=0.0, foil=(wp[0][0], wp[0][1], wp[0][2]))))
     pts = np.array(wp, dtype=float)
     lens = np.linalg.norm(np.diff(pts, axis=0), axis=1)
     cum = np.concatenate([[0], np.cumsum(lens)])
@@ -251,25 +259,38 @@ def video(out: Path, p: B.P, fps=24) -> list:
         seg.append(("press", dict(az=40, theta=th, drive=press * f, foil=tuple(pts[-1]))))
     for i in range(n_close):
         f = 0.5 + 0.5 * math.cos(math.pi * i / (n_close - 1))
-        seg.append(("close", dict(az=28, theta=th * f, drive=press, foil=tuple(pts[-1]))))
-    # Motion check: the hood at every frame angle against the fixed parts, and the foil's path
-    # (build.py already sweeps the hood in 5 degree steps; here every rendered angle).
+        lf, t = B.furnace_path(p, f, th)
+        seg.append(("close", dict(az=28, theta=t, lift=lf, drive=press, foil=tuple(pts[-1]))))
+    # Motion check: the hood (lift, tilt) and the carriage (lift) at the rendered poses against the fixed parts,
+    # and the hood against the carriage it tilts round (build.py sweeps every 5 mm and 1 degree; here the frames).
     furn = B.furnace_parts(p)
+    carr = B.carriage_parts(p)
     fixed = B.build_parts(p, "closed", "3pb", specimen=False)
-    fixed = {k: v for k, v in fixed.items() if not k.startswith("_") and v.moves != "furnace"}
+    fixed = {k: v for k, v in fixed.items() if not k.startswith("_") and v.moves not in ("furnace", "carriage")}
     hits = []
-    angles = sorted({round(s[1]["theta"], 1) for s in seg})
-    for t in angles[:: max(1, len(angles) // 40)]:
+    poses = sorted({(round(s[1].get("lift", p.furnace_lift if s[1]["theta"] else 0.0), 1), round(s[1]["theta"], 1))
+                    for s in seg})
+    angles = poses[:: max(1, len(poses) // 40)]
+    for lf, t in angles:
+        car = {k: v.shape.translate(B.cq.Vector(0, 0, lf)) for k, v in carr.items()}
+        others = dict({k: v.shape for k, v in fixed.items()}, **car)
         for fk, fv in furn.items():
-            sh = B.rotate_furnace(fv.shape, p, t)
-            for k, v in fixed.items():
+            sh = B.pose_furnace(fv.shape, p, lf, t)
+            for k, v in others.items():
                 if frozenset({fk, k}) in B.ALLOWED:
                     continue
-                vol = B._vol_common(sh, v.shape)
+                vol = B._vol_common(sh, v)
                 if vol != vol or vol > 0.5:
-                    hits.append((t, fk, k, vol))
+                    hits.append((lf, t, fk, k, vol))
+        for ck, cv in car.items():
+            for k, v in fixed.items():
+                if frozenset({ck, k}) in B.ALLOWED:
+                    continue
+                vol = B._vol_common(cv, v.shape)
+                if vol != vol or vol > 0.5:
+                    hits.append((lf, t, ck, k, vol))
     report = out / "motion_check.txt"
-    report.write_text(f"hood angles checked: {len(angles[:: max(1, len(angles) // 40)])} of {len(angles)}; "
+    report.write_text(f"hood poses (lift, tilt) checked: {len(angles)} of {len(poses)}; "
                       f"hits: {len(hits)}\n" + "\n".join(str(h) for h in hits[:20]) + "\n")
     if hits:
         print("motion check failed; no frames rendered:", hits[:3])
@@ -279,19 +300,19 @@ def video(out: Path, p: B.P, fps=24) -> list:
     sc = Scene(p, "3pb", size=(1280, 720))
     imgs = []
     for i, (kind, s) in enumerate(seg):
-        sc.pose(s["theta"], s["drive"], s["foil"])
+        sc.pose(s["theta"], s["drive"], s["foil"], s.get("lift"))
         if kind in ("turn", "open", "close"):
-            f = (0, 235, 330)
-            sc.camera(cam_orbit(s["az"], 16, 1500, f), f)
+            f = (0, 235, 375)                       # high enough to keep the open hood (709 mm peak) in frame
+            sc.camera(cam_orbit(s["az"], 16, 1750, f), f)
         else:
             f = (-25, p.axis_y, zs)
             sc.camera(cam_orbit(s["az"], 24, 330, f), f)
         im = sc.shot()
         cap = {"turn": "DMA 850 (BOM M91), reconstructed from TA's site guide, images and videos",
-               "open": "The hood is hinged at the back and swung up by hand (TA video); 685 mm open",
+               "open": "Unlock, lift the hood on its guide, tilt it back (TA videos); 685 mm open",
                "load": "3-point bend: the foil is threaded through the moving loop along its length",
                "press": "The drive pulls the loop's nose down onto the foil (25 mm travel)",
-               "close": "Hood closed over the clamp; 535 mm"}[kind]
+               "close": "Tilt forward, slide down, lock: 535 mm closed"}[kind]
         label(im, cap, corner=f"Render of a reconstruction, not a photo and not TA's CAD. Commit {commit()}.")
         fn = frames_dir / f"f{i:04d}.png"
         im.save(fn)

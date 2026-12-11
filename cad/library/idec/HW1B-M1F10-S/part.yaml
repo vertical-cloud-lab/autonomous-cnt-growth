@@ -7,29 +7,73 @@ link: https://www.digikey.com/en/products/detail/idec/HW1B-M1F10-S/8344926
 price_usd: {value: 16.20, basis: fetched, date: 2026-12-10, note: "DigiKey US page: 164 in stock, 6-week factory lead"}
 used_in: [control E815]
 frame: >-
-  Origin on the button axis at the front face of the mounting panel; +Z toward the operator; +Y up.
-  Drawn for a 3.0 mm panel.
+  Origin on the button axis at the front face of the mounting panel; +Z toward the operator; +Y up; +X to the
+  right facing the button. Drawn for a 3.0 mm panel (the FB1W-111Z cover); only the locking ring moves with
+  PANEL_T in build.py. One 1NO contact block, on the -X side facing the button.
 vendor_cad:
   terms: >-
-    IDEC's HW drawing and CAD are on idec.com, which returned a captcha to the runner (2026-12-10); the
-    Mouser and Arrow copies of the HW datasheet timed out. Nothing fetched.
+    IDEC's HW CAD and datasheet pages on idec.com returned a captcha to the runner (2026-12-10) and the Mouser
+    and Arrow datasheet copies did not load; no vendor file was fetched. Reconstruction 15 reads IDEC's own
+    vector drawing in the HW catalog (DigiKey's copy).
   files: []
 drawing:
-  url: https://www.idec.com/en-us/medias/download/EP1740a_0_US_HW_Screw_0
-  note: IDEC HW series datasheet (not readable from the runner); the cutout is from DigiKey's listing
+  url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7980/twda1fbcat.pdf
+  note: >-
+    IDEC HW series catalog (2019; DigiKey copy), PDF page 52 (catalog p. 685): Flush (HW1B-M1, -A1) side and
+    front views; PDF page 53 (p. 686): contact block bottom view and the one-block rear view. Vector drawing;
+    each view scaled by its own arrow tips (side 0.8891 pt/mm, front 0.8973, rear 1.265).
+sources:
+  - {url: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7980/twda1fbcat.pdf", what: "IDEC HW series catalog 2019, DigiKey copy", pages: "PDF 52-53 (catalog 685-686); part numbering PDF 3", gives: "every published dimension and the vector outlines of the side, front, one-block rear and block bottom views", confidence: "high"}
+  - {url: "https://www.youtube.com/watch?v=wQmpb3wh4AI", what: "Galco TV, IDEC HW series pushbuttons and pilot lights", time_s: "0:45-0:51, 1:16-1:33", gives: "nothing measurable: an illuminated HW variant about 80 px across, behind an acrylic panel and hands; used only to confirm the bezel, ring and block arrangement", confidence: "low"}
+  - {url: "https://www.youtube.com/watch?v=FVfrPDwLAFQ&t=200s", what: "FA Laboratory, [IDEC Products] AP22M-2Q4, HW1B-M1P10G, HW1Z-P1F2PQ4R", time_s: "3:20.37 (frame 6005 at 29.97 fps); close-ups 3:16-3:22", gives: "perspective check of the bezel and button (recon/photo.py): an HW1B-M1P10G (HW flush momentary pushbutton, green, push-in contact blocks; same bezel and button as the HW1B-M1F10-S) lying on a table, 1920 x 1080, about 15 px/mm", confidence: "medium"}
 reconstruction:
-  - {feature: "panel cutout", value_mm: "22.3 dia", source: "DigiKey listing (IDEC data)", confidence: "high"}
-  - {feature: "bezel diameter", value_mm: "29.8", source: "estimate from IDEC's 22 mm family; HW drawing not reachable", confidence: "low"}
-  - {feature: "projection in front of the panel", value_mm: "9.0", source: "estimate", confidence: "low"}
-  - {feature: "flush button diameter", value_mm: "24.0", source: "estimate", confidence: "low"}
-  - {feature: "depth behind the panel with one contact block", value_mm: "49.0", source: "estimate", confidence: "low"}
-  - {feature: "contact block", value_mm: "30 x 30", source: "estimate", confidence: "low"}
-  - {feature: "locking nut", value_mm: "32 across corners x 3", source: "estimate", confidence: "low"}
+  - {feature: "bezel and button outlines (r, z)", value_mm: "bezel ø29 (published) over z 0.55-6.35, front lip to z 13 (published); button ø23.6 (published), face 0.2 behind the bezel front, ring groove r 10.0-10.45", source: "vector side and front views, line half-width 0.12 removed", confidence: "high"}
+  - {feature: "barrel through the panel", value_mm: "ø22.0 to z -11.62, ø20.34 to -11.88, ø26.3 to -12.75", source: "vector side view", confidence: "high"}
+  - {feature: "locking ring", value_mm: "ø28.14 x 4.55 toothed + ø24.9 x 0.65 lip, against the panel back", source: "vector side view", confidence: "high"}
+  - {feature: "locking ring teeth", value_mm: "12 grooves 1.8 wide", source: "count estimated from the side view", confidence: "low"}
+  - {feature: "operator housing behind the ring", value_mm: "29.2 x 25.7, R1.5 corners, z -12.75 to -28.5", source: "vector one-block rear view (page 53)", confidence: "high"}
+  - {feature: "safety lever lock", value_mm: "4.6 wide (X -4.73 to -0.12), top at Y 25 (published; 26.5 swing envelope), slot 1.54 wide", source: "vector front view", confidence: "medium"}
+  - {feature: "contact block side silhouette with latch arms", value_mm: "Y -20.7 to 20.7 (41.4 published), z -15.2 to -49.4 (49.4 published)", source: "vector side view, 69 points", confidence: "high"}
+  - {feature: "contact block width and side", value_mm: "19.85 (X -14.7 to 5.15), one block on -X", source: "vector bottom view (page 53); two blocks give the published 29.4", confidence: "high"}
+  - {feature: "mounting frame", value_mm: "□29.6 for two blocks (published); one block X -14.8 to 5.15, z -17 to -12.75", source: "vector front view", confidence: "medium"}
+  - {feature: "terminal screws", value_mm: "2 x M3.5 at (-10.4, ±16.8), heads ø6.2 at z -47.6 to -45.3, wire entries top and bottom", source: "vector bottom view; head height estimated", confidence: "medium"}
+fidelity:
+  - {feature: "bezel diameter (side view)", drawing_mm: 29, model_mm: 29, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "button diameter (front view)", drawing_mm: 23.6, model_mm: 23.6, diff_mm: -0, diff_pct: -0, uncertainty_mm: 0.05}
+  - {feature: "panel front face to bezel front (side view)", drawing_mm: 13, model_mm: 13, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "panel front face to the rear of one tier of contact blocks (side view)", drawing_mm: 49.4, model_mm: 49.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "contact block height (side and front views)", drawing_mm: 41.4, model_mm: 41.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "width of two contact blocks side by side (front view)", drawing_mm: 29.4, model_mm: 29.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "square 29.6 (front view; the blocks' mounting frame, two blocks)", drawing_mm: 29.6, model_mm: 29.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "button axis to the top of the safety lever lock (front view)", drawing_mm: 25, model_mm: 25, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "panel cutout (IDEC) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.00", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.15 mm a side; not a matched pair"}
+validation:
+  method: >-
+    Orthographic silhouette IoU of build("drawing") against each drawing view (rasterized at 20 px/mm, outlines
+    filled, registered by a pure shift of at most 1 mm), with the boundary distance (mean and 95th percentile).
+    recon/fit.py reproduces every number. "before" is the earlier estimate (bezel 29.8, 9 in front, 49 behind).
+  drawing_views:
+    - {view: "side (PDF p. 52)", source: "0.8891 pt/mm", iou: 0.9812, boundary_mean_mm: 0.148, boundary_p95_mm: 0.619, registration_shift_mm: [0.05, 0], model: "one block (the side view is the same for one or two)", before: {iou: 0.754, boundary_mean_mm: 2.671, boundary_p95_mm: 5.85}}
+    - {view: "front (PDF p. 52)", source: "0.8973 pt/mm", iou: 0.9818, boundary_mean_mm: 0.142, boundary_p95_mm: 0.18, registration_shift_mm: [0, 0], model: "two-block variant as drawn; the rotated lever erased", before: {iou: 0.7059, boundary_mean_mm: 2.886, boundary_p95_mm: 6.064}}
+    - {view: "rear, one block (PDF p. 53)", source: "1.265 pt/mm", iou: 0.9845, boundary_mean_mm: 0.118, boundary_p95_mm: 0.5, registration_shift_mm: [0, -0.05], model: "one block, as built", before: {iou: 0.7474, boundary_mean_mm: 2.158, boundary_p95_mm: 6.65}}
+  video_frames:
+    - {source: "https://www.youtube.com/watch?v=FVfrPDwLAFQ", time_s: 200.367, frame_index: 6005, frame_px: [1920, 1080], what: "FA Laboratory, IDEC products review: HW1B-M1P10G (HW flush momentary pushbutton, green, push-in contact blocks) lying on a table; same bezel and button as the HW1B-M1F10-S", region: "face side of the line (860.0, 380.0) to (930.0, 960.0) (bezel and button; the ring, lever lock, housing and push-in blocks are not compared)", segmentation: "SAM 2.1 hiera small, box prompt, score 0.932", intrinsics: {focal_px: 1400, focal_range_px: [1400, 1400], principal_point: "image center", pixels: "square", distortion: "none", profile: [[1100, 0.9188], [1250, 0.9792], [1400, 0.983], [1550, 0.9791], [1700, 0.9777], [1900, 0.9738]], method: "6-DoF pose fitted by silhouette IoU at each focal of a profile; best IoU, range within 0.002"}, pose: {rvec: [-2.3454, -0.7515, 0.6044], tvec_mm: [-5.84, 4.72, 96.24]}, iou: 0.983, boundary_mean_px: 1.27, boundary_p95_px: 7, boundary_mean_mm: 0.087, boundary_p95_mm: 0.481, held_out_points: 7, reprojection_rms_px: 3.51, reprojection_max_px: 4.49, reprojection_rms_mm: 0.242, held_out: "seven points on the near arc of the green face's edge (the button rim, r 11.8 at z 12.75); the far arc is the bezel's inner lip and is not used", note: "the ring, lever lock, housing and push-in blocks are outside the compared region; the earlier estimate fits the silhouette as well (pose and scale absorb an axisymmetric head's proportions) but misses the held-out rim by 24 px RMS", sensitivity: "the pose at each focal starts from the previous one, so the result depends on the focal list (recon/photo.py's default is the list above). The coarser list 1000 to 4700 gives f 1400, IoU 0.979, held-out 2.9 px RMS (4.4 max); its pose differs by a 15 degree spin about the button's own axis, which a round button cannot fix, and 1.9 degrees in the axis direction", before: {iou: 0.9854, boundary_mean_px: 1.11, boundary_p95_px: 6.39, reprojection_rms_px: 23.93, focal_px: 1900}}
+  sfm:
+    script: "recon/sfm_check.py (writes recon/sfm_check.json, the last run; frames and models stay in /tmp)"
+    shot: "FVfrPDwLAFQ 3:16.6 to 3:23.3 (cuts at 3:16.5 and 3:23.4): a handheld camera moving around the HW on a wood table, the shot of frame 6005; 36 frames, pycolmap SIFT, exhaustive matching, incremental mapping, one self-calibrated camera"
+    result: "35 of 36 frames registered in every run, 1.0 to 1.06 px mean reprojection, 1.4k to 1.8k points. Self-calibrated f: 1952 and 1962 px with no distortion term (SIMPLE_PINHOLE, two runs); 2236, 2300 and 2364 px with one (SIMPLE_RADIAL, k1 0.28, 0.16 and 0.18, three runs)"
+    against_silhouette: "photo.py's profile peaks at 1400 px (1250 to 1550 within 0.004 IoU). Extended along its own warm-start chain, the silhouette IoU is 0.973 at 1962 px and 0.968 at 2364, against 0.983 at 1400"
+    verdict: "not reconciled. The shot is short, with few points, and the camera may refocus or zoom as it moves. The fit at 1400 px is kept; the model's dimensions do not depend on f"
+  uncertainty: >-
+    Published dimensions: measured on the solid to 0.05 mm (recon/fit.py `published`). Traced outlines: ±0.15 mm
+    (drawn line 0.24 mm wide; scales agree with the printed dimensions to 0.03 %).
 datums:
   panel_front: {origin: [0, 0, 0], normal: [0, 0, 1], mates: "idec/FB1W-111Z operator_hole (3.0 cover)"}
   panel_hole: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 22.3}
-  panel_back: {origin: [0, 0, -3.0], normal: [0, 0, -1]}
-  button_front: {origin: [0, 0, 9.0], normal: [0, 0, 1]}
-fidelity:
-  - {feature: "panel cutout", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}
-  - {feature: "envelope 32 x 30 x 61", drawing_mm: "not verified (IDEC HW datasheet unreachable)", model_mm: "32.0 x 30.0 x 61.0", diff_pct: null}
+  panel_back: {origin: [0, 0, -3], normal: [0, 0, -1], panel_thickness_range: [0.8, 6]}
+  button_front: {origin: [0, 0, 13], normal: [0, 0, 1], note: "bezel front face (drawing 13); the flush button face is 0.2 mm behind it"}
+  terminal_rear: {origin: [0, 0, -49.4], normal: [0, 0, -1], note: "rear of the contact block (49.4 from the panel FRONT face); M3.5 screws face the rear, wires enter from the top and bottom"}
+  terminal_screws: {points: [[-10.4, 16.8, -46.8], [-10.4, -16.8, -46.8]], axis: [0, 0, -1], thread: "M3.5"}
+render: render.png, made by cad/library/render_library.py
+turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
+reconstruction_note: RECONSTRUCTION.md

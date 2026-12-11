@@ -39,7 +39,10 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
 | IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
 | IF-18 | Loading the at-line nanoindenter (KLA G200X) | **open** (not scripted): tray slides out horizontally, manual lid and lock, no API | mechanical with robotics |
-| IF-19 | The furnace lid's sweep | **open** (not scripted): 571 mm high, 442 mm deep when open | robotics with growth |
+| IF-19 | The furnace lid's sweep | **open** (not scripted): 573.9 mm high during the swing; 442.7 to 500.5 mm deep at rest, up to 110.5 mm behind the base | robotics with growth |
+| IF-21 | Robot loading and gas at the NETZSCH TMA (option M92) | **open** (not scripted): hoist motorized, swivel by hand, 33 deg loading corridor | mechanical with robotics and safety |
+| IF-22 | Thermocouple plug and jack inside the KF50 tee | **open** (not scripted): mated length 47.65 mm, 180 C limit | mechanical (in-situ probe) |
+| IF-23 | Mass flow controller cable (Alicat DB9M) | **open** (not scripted): pinout recorded, about 60 mm for the hood and bend | growth with control |
 | IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line | in-situ with growth |
 
 ## 2. Fixed at integration
@@ -63,8 +66,10 @@ person; the "owner" column names the task folder that should carry the change.
   say two dedicated 120 V 20 A circuits (agent-proposed until both datasheets are read).
 - **IF-05, lens working distance (fidelity integration pass, 2026-12-10).** The in-situ task chose
   Edmund's 62-932 0.5X PlatinumTL bi-telecentric lens (173 mm working distance; DEC-407), so the lens
-  front sits 176.0 mm from the forest against the 145.8 mm that the viewport flange, the filters and the
-  15 mm standoff need. The camera in the animation is now in focus.
+  front sits 176.0 mm from the forest against the 145.9 mm that the viewport flange (face 118.0 mm from the
+  forest), the filters and the 15 mm standoff need. The camera in the animation is now in focus. With Lesker's
+  CF hardware rebuilt (reconstruction run 11, PR 40), the VPZL-450's glass sits 4.801 mm behind the knife face
+  and is 63.48 mm across, so IF-06's aperture radius is 31.7 mm (was 35.5); the field still fits.
 - **IF-10, interlock inputs (same pass).** [`control/io-list.csv`](../control/io-list.csv) now has the six
   safety-matrix inputs (`cooling_ok`, `doors_closed`, `laser_cover_ok`, `purge_supply_ok`, `robot_clear`,
   `supply_ok`, on the XS26-2 and XS16SI's spare safety inputs), the gas task's V1 to V9 outputs and the V1
@@ -98,6 +103,11 @@ model's gripper and pockets are re-run at 44 x 32 x 1.6 mm. Mechanical replaces 
 kinematic adapter that takes the same carrier, and in-situ sets its substrate row on the 20 mm coupon
 (three 4 x 3 mm pieces fit across 20 mm with 1.5 mm gaps, so REQ-402 still holds). Rob's answer to
 "coupon size?" (growth question 8, robotics question 3) decides it.
+
+**Heated field (reconstruction run 2, PR 40):** a 20 x 20 mm coupon's corners (28.3 mm across) fall outside
+even the drawn 21.3 mm element field of the 1 in. button heater, and a unit like the 2000-style one would leave
+18.3 mm. The hot-zone and uniformity assumptions behind the coupon size have to allow for cooler corners, or
+the coupon shrinks to about 15 x 15 mm (21.2 mm across; agent-proposed).
 
 ### IF-02 and IF-03 Transfer into the cell, and its height
 
@@ -143,6 +153,13 @@ forest) can run in the same cell. Since the fidelity runs (2026-12-10), the prob
 KF chain on a KF40 port (a KF50 tee houses the load cell; 13.5 mm of reach), so on this cell it needs
 a 2.75 in. CF to KF40 adapter on the top nipple, and the in-situ task notes that the balance (C20)
 cannot share a run with C21 or C22.
+
+**Since the reconstructions (PR 40):** the MK2-M5 balance head (C20, run 10) needs two S35 sockets 80 mm apart
+under its mounting face: the sample side at X 39.65, Y -18.29, seat center Z -43.55, and the counterweight side
+at X -40.35, same Y and Z, in the head's frame. Only the sample side enters the cell; the counterweight side needs
+its own closed tube. Its NW10 purge inlet's sealing face is at X 21.74, Y 8.67, Z -55.03; its two connectors reach X -96.83 and their plugs and cable bends need the space out to X -176.83; it bolts down through four 7.3 mm (M6) holes at X +-74.95, Y -51.22 and 30.56 (two measured on the maker's photos, two mirrored). The in-situ model computes these from the library part's datums (`mk2m5_interface()` in `design/in-situ/cad/model.py`) and checks them.
+The GSO-100 load cell in the probe's KF50 tee (run 7) is 34.29 x 22.86 x 16.00 mm (23.01 mm over its labels)
+with a low cable exit toward -y and a 25 mm cable stub, which the tee has to take.
 
 ### IF-08 The room
 
@@ -220,10 +237,18 @@ and KLA publishes no API (REQ-510, REQ-511, RISK-516). Options and costs are in
 [`docs/overview.md`](overview.md) section 7a (custom tray with a gripper tab, a lid actuator, a KLA
 automation option if one exists, or a person loads it). **Owner:** mechanical, with robotics.
 
+Datums from the reconstruction (run 3, PR 40; `cad/library/kla/G200X/part.yaml`, instrument frame): the loading
+opening spans x +-338.7 from the enclosure floor (z 887.0) to z 1943.8, at y 17.5; the tray's load position is
+(-8.5, 375.6, 1169.3), reached along +y from y -400 with the lid up; the tip axis is at (-53.5, 510.6, 1206.8);
+the isolator's top is z 992.4 at x -21.1. There is 22 mm of headroom over the tray, so samples cannot be placed
+top-down. The footprint is 813 x 885 mm (+-16).
+
 ### IF-19 The furnace lid's sweep (not scripted)
 
-The MTI furnace's lid opens upward and back on its rear hinges, reaching 557.8 and 570.8 mm above the
-feet and 442 mm deep (fidelity task 8). Robot paths stay out of that volume, or the lid opens only in a
+The MTI furnace's lid opens upward and back on its rear hinges. Its front edge passes 573.9 mm above the
+floor on the way up; at rest it spans 442.7 to 500.5 mm from the base's front edge and reaches up to 110.5 mm
+behind the base, so the space behind the furnace stays clear (reconstruction run 1, PR 40; was 571 mm high,
+442 mm deep, fidelity task 8). Robot paths stay out of that volume, or the lid opens only in a
 service state with the robot locked out (REQ-930). **Owner:** robotics, with growth.
 
 ### IF-20 Camera mount at the growth deck's edge (not scripted)
@@ -248,6 +273,37 @@ its +y edge at y = 300 mm):
 **Options:** add the shelf to the growth BOM and frame (120 x 185.5 x 12.7 mm, about 0.8 kg, from what is left
 of the G71 offcut after the furnace platform); the deck itself cannot widen, since G71's 600 mm already uses the
 24 in. stock's width. Either way the growth model's camera envelope should grow to the real train.
+
+
+### IF-21 Robot loading and gas at the NETZSCH TMA (option M92, not scripted)
+
+The TMA 512 Hyperion Supreme (reconstruction run 5, PR 40; `cad/library/netzsch/TMA512-Hyperion-Supreme`) would
+serve as an at-line station only if the robot can load it. Its datums: the sample axis, the deck and the
+holder's rim at z 497.5; a loading corridor 33 deg wide at a radius of 37.9 mm; the furnace swing envelope, a
+keep-out while the furnaces move; and `overhead_clearance` at 936.6 mm, which sets the shelf or enclosure height.
+The hoist is motorized (25.7 mm/s) but the swivel is turned by hand in NETZSCH's video, and at the lift seen the
+furnace still covers the holder with an 8.6 mm gap: the robot turns the furnaces about 33 deg itself, or the
+hoist lifts further (with 250 mm the neck clears the tip by 58 mm). REQ-510 and REQ-511 apply; the hoist command
+and a command-line start are questions for NETZSCH (outreach draft). Gas: a rear H2 inlet with its safety
+valves, a left-side KF25 outlet to the H2/O2 sensor, and the exhaust handling, for the hydrogen safety review.
+**Owner:** mechanical, with robotics and safety.
+
+### IF-22 Thermocouple plug and jack inside the KF50 tee (not scripted)
+
+The KMQIN-062U-24's molded plug (17.02 x 8.28 x 34.95 mm over its ribs) mates the SMPW-K-F jack (M26b) inside the
+probe's KF50 tee (reconstruction run 8, PR 40; `cad/library/omega/KMQIN-062U-24`, datums `mating_face` at
+z 631.85 and `clip_hole` at z 627.024 on the default route). The mated length is 47.65 mm; on the default route
+the jack is 2.39 mm from the tee wall and 4.05 mm from the cell hub, and its leads leave along +x, away from the
+9D branch, so they U-turn inside the tee. Both stay at or below 180 C (REQ-515); the glass-filled nylon outgasses
+(RISK-524). **Owner:** mechanical (in-situ probe).
+
+### IF-23 Mass flow controller cable (not scripted)
+
+Each Alicat MC (G24 to G28) takes a DB9M cable: pin 1 analog current, 2 analog out 2, 3 RX or B, 4 analog in,
+5 TX or A, 6 analog out, 7 power in, 8 and 9 ground; power through the 2.1 mm DC jack (center positive) or
+pin 7 (manual DOC-MANUAL-MPL p. 60; reconstruction run 18, PR 40). The hood and the cable's bend need about
+60 mm behind each controller, which the gas panel has. Control's IO-25 carries the same pinout. **Owner:**
+growth, with control.
 
 ### Placement used by the animation (agent-proposed)
 

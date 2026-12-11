@@ -1,0 +1,188 @@
+{
+ "part": "idec/XW1E-BV402M-R",
+ "model_dir": "XW1E-BV402M-R",
+ "source": {
+  "video": "https://www.youtube.com/watch?v=-z-Z4rhkGzE",
+  "time_s": 25.0,
+  "frame_px": [
+   1280,
+   720
+  ],
+  "what": "Galco TV, IDEC XW Series E-Stops: middle unit (XW1E, \u00f840 head), contact block without terminal cover"
+ },
+ "segmentation": {
+  "method": "SAM 2.1 hiera small, box prompt",
+  "box_px": [
+   503,
+   260,
+   678,
+   604
+  ],
+  "score": 0.986
+ },
+ "region": "rows above y 478 (head to the top of the operator base)",
+ "intrinsics": {
+  "focal_px": 2700.0,
+  "focal_range_px": [
+   1500.0,
+   3600.0
+  ],
+  "method": "focal profile: 6-DoF pose fitted by silhouette IoU at each focal; principal point at the image center, square pixels, no distortion",
+  "profile": [
+   [
+    900.0,
+    0.9689
+   ],
+   [
+    1200.0,
+    0.9729
+   ],
+   [
+    1500.0,
+    0.9747
+   ],
+   [
+    2000.0,
+    0.9759
+   ],
+   [
+    2700.0,
+    0.9766
+   ],
+   [
+    3600.0,
+    0.9756
+   ]
+  ]
+ },
+ "pose": {
+  "rvec": [
+   1.4051,
+   -1.5063,
+   1.0912
+  ],
+  "tvec_mm": [
+   -12.83,
+   10.27,
+   692.78
+  ],
+  "scale_px_per_mm_at_origin": 3.897
+ },
+ "iou": 0.9766,
+ "boundary_mean_px": 0.61,
+ "boundary_p95_px": 2.8,
+ "boundary_mean_mm": 0.157,
+ "boundary_p95_mm": 0.718,
+ "named_points": [
+  {
+   "point": "head, left extreme",
+   "uv_px": [
+    511.0,
+    310.0
+   ],
+   "model": "r 20 at z 21.6 to 28.7",
+   "error_px": 0.38
+  },
+  {
+   "point": "head, right extreme",
+   "uv_px": [
+    669.0,
+    310.0
+   ],
+   "model": "r 20 at z 21.6 to 28.7",
+   "error_px": 0.0
+  },
+  {
+   "point": "red skirt, left extreme",
+   "uv_px": [
+    522.0,
+    360.0
+   ],
+   "model": "r 17.05 at z 7.4 to 18.9",
+   "error_px": 1.25
+  },
+  {
+   "point": "red skirt, right extreme",
+   "uv_px": [
+    657.0,
+    360.0
+   ],
+   "model": "r 17.05 at z 7.4 to 18.9",
+   "error_px": 0.12
+  },
+  {
+   "point": "bezel, left extreme",
+   "uv_px": [
+    530.0,
+    395.0
+   ],
+   "model": "r 14.85 at z 0.5 to 6.7",
+   "error_px": 2.12
+  },
+  {
+   "point": "bezel, right extreme",
+   "uv_px": [
+    650.0,
+    395.0
+   ],
+   "model": "r 14.85 at z 0.5 to 6.7",
+   "error_px": 2.12
+  },
+  {
+   "point": "locking ring, left extreme",
+   "uv_px": [
+    534.0,
+    420.0
+   ],
+   "model": "r 14.3 at z -5.37 to 0",
+   "error_px": 0.38
+  },
+  {
+   "point": "locking ring, right extreme",
+   "uv_px": [
+    647.0,
+    420.0
+   ],
+   "model": "r 14.3 at z -5.37 to 0",
+   "error_px": 1.5
+  },
+  {
+   "point": "head, top",
+   "uv_px": [
+    590.0,
+    267.0
+   ],
+   "model": "r 18.25 at z 30.3",
+   "error_px": 0.5
+  },
+  {
+   "point": "red skirt to yellow bezel (near rim)",
+   "uv_px": [
+    590.0,
+    393.5
+   ],
+   "model": "r 16.9 at z 7.4",
+   "error_px": 1.14
+  },
+  {
+   "point": "yellow bezel to black gasket (near rim)",
+   "uv_px": [
+    590.0,
+    417.5
+   ],
+   "model": "r 14.85 at z 0.5",
+   "error_px": 0.35
+  },
+  {
+   "point": "black ring to yellow barrel (near rim)",
+   "uv_px": [
+    590.0,
+    435.5
+   ],
+   "model": "r 14.3 at z -5.37",
+   "error_px": 3.5
+  }
+ ],
+ "reprojection_rms_px": 1.5,
+ "reprojection_max_px": 3.5
+}

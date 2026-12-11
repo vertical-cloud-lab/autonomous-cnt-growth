@@ -1,0 +1,119 @@
+{
+ "registration_p8_to_p1": {
+  "S": [
+   [
+    2.547848763064105,
+    -0.0022907955455501974,
+    962.625756085729
+   ],
+   [
+    0.0022907955455501974,
+    2.547848763064105,
+    213.47535277737646
+   ]
+  ],
+  "scale": 2.54785,
+  "rotation_deg": 0.0515,
+  "matches": 129,
+  "inliers": 74,
+  "median_residual_p1_px": 0.893,
+  "p90_residual_p1_px": 2.283,
+  "inlier_extent_p8_px": [
+   27.4,
+   123.2,
+   302.7,
+   265.6
+  ]
+ },
+ "hole_sample": {
+  "xyz": [
+   40.52,
+   -18.39,
+   18.93
+  ],
+  "sd_xy": [
+   0.61,
+   0.86
+  ],
+  "width_mm": 7.77
+ },
+ "post_left": {
+  "base_xy": [
+   -32.75,
+   34.19
+  ],
+  "base_sd_xy": [
+   0.89,
+   2.38
+  ],
+  "height_above_plate": 50.97,
+  "height_sd": 0.82,
+  "diameter": 4.93
+ },
+ "post_right": {
+  "base_xy": [
+   46.21,
+   10.31
+  ],
+  "base_sd_xy": [
+   1.06,
+   2.36
+  ],
+  "height_above_plate": 50.61,
+  "height_sd": 0.82,
+  "diameter": 5.0
+ },
+ "screw_on_plate": {
+  "xyz": [
+   -13.71,
+   -45.01,
+   18.93
+  ],
+  "note": "seen in P7 too; measure_p7.py takes P7's camera height from its drop below the block"
+ },
+ "mount_holes": {
+  "minus_x_back": {
+   "p8_px": [
+    70.54,
+    126.25
+   ],
+   "xy": [
+    -74.27,
+    29.55
+   ]
+  },
+  "plus_x_back": {
+   "p8_px": [
+    306.1,
+    94.01
+   ],
+   "xy": [
+    74.78,
+    30.23
+   ]
+  },
+  "plus_x_back_relative_to_minus_x": [
+   74.1,
+   31.24
+  ],
+  "note": "the +X front hole falls in the collage's next photo; 0.5 P8 px moves a center by up to 0.4 mm in X and 0.8 mm in Y"
+ },
+ "block": {
+  "x_center": -0.3,
+  "front_y": -10.84,
+  "depth": 10.52,
+  "height": 50.5,
+  "iou_outside_beam_rows": 0.9784,
+  "width_fixed": 62.6,
+  "left_out": "the beam's rows and the yellow board showing above the block's back-top edge",
+  "yellow_strip_px": 724,
+  "sd": {
+   "x_center": 0.4,
+   "front_y": 0.6,
+   "depth": 1.0,
+   "height": 0.6
+  },
+  "iou_previous_model": 0.8027,
+  "iou_at_p7_height": 0.9335
+ }
+}

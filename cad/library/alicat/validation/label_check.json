@@ -1,0 +1,389 @@
+{
+ "about": "output of label_check.py validation/label_points.json",
+ "results": [
+  {
+   "id": "S4",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.1,
+     "z": 12.51
+    },
+    "recess right end": {
+     "x": 81.18,
+     "z": 13.0
+    },
+    "recess top (left)": {
+     "x": 39.13,
+     "z": 16.92
+    },
+    "recess top (right)": {
+     "x": 81.17,
+     "z": 17.09
+    },
+    "recess bottom (left)": {
+     "x": 39.06,
+     "z": 8.1
+    },
+    "recess bottom (right)": {
+     "x": 81.18,
+     "z": 8.89
+    },
+    "arrow shaft start": {
+     "x": 40.78,
+     "z": 11.64
+    },
+    "arrow tip": {
+     "x": 79.18,
+     "z": 10.97
+    },
+    "text top-left": {
+     "x": 52.32,
+     "z": 15.61
+    },
+    "text bottom-right": {
+     "x": 67.46,
+     "z": 12.72
+    },
+    "housing bottom edge (u 206)": {
+     "x": 40.08,
+     "z": 27.59
+    },
+    "housing bottom edge (u 305)": {
+     "x": 60.11,
+     "z": 27.64
+    },
+    "housing bottom edge (u 404)": {
+     "x": 79.97,
+     "z": 27.69
+    }
+   },
+   "check": {
+    "outlet edge x 91.1 (z 21)": {
+     "x": 91.04,
+     "z": 21.27
+    },
+    "outlet edge x 91.1 (z 7)": {
+     "x": 91.08,
+     "z": 6.86
+    },
+    "block seam x 30.84 (z 12, bright chamfer)": {
+     "x": 30.63,
+     "z": 12.05
+    },
+    "block seam x 30.84 (z 5, bright chamfer)": {
+     "x": 30.57,
+     "z": 4.74
+    },
+    "seam z 17.66 (left)": {
+     "x": 33.69,
+     "z": 18.16
+    },
+    "seam z 17.66 (right)": {
+     "x": 90.16,
+     "z": 17.94
+    },
+    "bottom edge z 0 (u 206)": {
+     "x": 39.89,
+     "z": 0.16
+    },
+    "bottom edge z 0 (u 305)": {
+     "x": 60.02,
+     "z": 0.2
+    },
+    "bottom edge z 0 (u 404)": {
+     "x": 79.98,
+     "z": 0.16
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.01,
+     "z": 13.46
+    },
+    "recess right end": {
+     "x": 82.36,
+     "z": 12.32
+    },
+    "recess top (left)": {
+     "x": 40.49,
+     "z": 17.25
+    },
+    "recess top (right)": {
+     "x": 80.77,
+     "z": 16.51
+    },
+    "recess bottom (left)": {
+     "x": 40.47,
+     "z": 8.99
+    },
+    "arrow shaft start": {
+     "x": 41.66,
+     "z": 11.43
+    },
+    "arrow tip": {
+     "x": 79.93,
+     "z": 11.41
+    },
+    "housing bottom edge (u 304)": {
+     "x": 39.93,
+     "z": 27.49
+    },
+    "housing bottom edge (u 370)": {
+     "x": 59.81,
+     "z": 27.41
+    },
+    "housing bottom edge (u 433)": {
+     "x": 79.71,
+     "z": 27.37
+    }
+   },
+   "check": {
+    "outlet edge x 91.1 (z 11)": {
+     "x": 90.62,
+     "z": 11.37
+    },
+    "outlet edge x 91.1 (z 6)": {
+     "x": 90.67,
+     "z": 5.96
+    },
+    "seam z 17.66 (right)": {
+     "x": 88.62,
+     "z": 17.88
+    },
+    "seam z 17.66 (x 50)": {
+     "x": 49.75,
+     "z": 17.85
+    },
+    "bottom edge z 0 (u 304, alpha)": {
+     "x": 39.85,
+     "z": 0.11
+    },
+    "bottom edge z 0 (u 370, alpha)": {
+     "x": 59.88,
+     "z": 0.06
+    },
+    "block seam x 30.84 (z 12)": {
+     "x": 29.97,
+     "z": 11.68
+    },
+    "block seam x 30.84 (z 4)": {
+     "x": 29.93,
+     "z": 4.14
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.46,
+     "z": 8.99
+    },
+    "recess right end": {
+     "x": 81.91,
+     "z": 8.18
+    },
+    "recess top (left)": {
+     "x": 39.47,
+     "z": 13.23
+    },
+    "recess top (right)": {
+     "x": 81.91,
+     "z": 12.62
+    },
+    "recess bottom (left)": {
+     "x": 39.44,
+     "z": 4.74
+    },
+    "recess bottom (right)": {
+     "x": 81.91,
+     "z": 3.73
+    },
+    "arrow shaft start": {
+     "x": 41.1,
+     "z": 8.36
+    },
+    "arrow tip": {
+     "x": 79.38,
+     "z": 7.48
+    },
+    "housing bottom edge (u 460)": {
+     "x": 40.08,
+     "z": 27.15
+    },
+    "housing bottom edge (u 612)": {
+     "x": 59.99,
+     "z": 27.11
+    },
+    "housing bottom edge (u 760)": {
+     "x": 80.08,
+     "z": 27.1
+    }
+   },
+   "check": {
+    "block seam x 30.84 (z 12)": {
+     "x": 30.49,
+     "z": 11.74
+    },
+    "block seam x 30.84 (z 4)": {
+     "x": 30.48,
+     "z": 4.46
+    },
+    "outlet edge x 91.1 (z 12)": {
+     "x": 90.73,
+     "z": 11.26
+    },
+    "outlet edge x 91.1 (z 4)": {
+     "x": 90.69,
+     "z": 4.86
+    },
+    "seam z 17.66 (x 50)": {
+     "x": 49.93,
+     "z": 17.75
+    },
+    "seam z 17.66 (x 84)": {
+     "x": 84.94,
+     "z": 17.74
+    },
+    "bottom edge z 0 (u 460)": {
+     "x": 40.01,
+     "z": 0.21
+    },
+    "bottom edge z 0 (u 612)": {
+     "x": 59.95,
+     "z": 0.23
+    },
+    "bottom edge z 0 (u 760)": {
+     "x": 80.06,
+     "z": 0.17
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "plane": "x = 0.0",
+   "points": {
+    "inlet end screw, upper": {
+     "y": 22.74,
+     "z": 14.11
+    },
+    "inlet end screw, lower": {
+     "y": 4.19,
+     "z": 3.83
+    }
+   },
+   "check": {
+    "inlet port center (y 13.35, z 8.9)": {
+     "y": 12.05,
+     "z": 8.84
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "plane": "x = 0.0",
+   "points": {
+    "inlet end screw, upper (model y 22.85, z 13.9)": {
+     "y": 22.76,
+     "z": 14.22
+    },
+    "inlet end screw, lower (model y 3.77, z 4.2)": {
+     "y": 5.5,
+     "z": 3.12
+    }
+   },
+   "check": {
+    "port center y 13.35 z 8.9 (thread outline, vertical extent)": {
+     "y": 14.07,
+     "z": 8.85
+    },
+    "flow-body bottom edge z 0 (u 115, alpha)": {
+     "y": 22.94,
+     "z": 0.46
+    },
+    "flow-body bottom edge z 0 (u 145, alpha)": {
+     "y": 8.3,
+     "z": -0.47
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "plane": "x = 91.1",
+   "points": {
+    "outlet end screw, upper front": {
+     "y": 8.77,
+     "z": 100.19
+    },
+    "outlet end screw, upper back": {
+     "y": 17.46,
+     "z": 100.06
+    },
+    "outlet end screw, lower front": {
+     "y": 9.0,
+     "z": 31.82
+    },
+    "outlet end screw, lower back": {
+     "y": 17.46,
+     "z": 31.5
+    },
+    "outlet end plug (outline center)": {
+     "y": 13.34,
+     "z": 51.41
+    },
+    "flow-body end screw, upper (model y 4.0, z 13.9)": {
+     "y": 3.96,
+     "z": 14.14
+    },
+    "flow-body end screw, lower (model y 23.07, z 4.2)": {
+     "y": 23.17,
+     "z": 3.83
+    }
+   },
+   "check": {
+    "end seam y 13.86 (upper)": {
+     "y": 13.36,
+     "z": 98.41
+    },
+    "end seam y 13.86 (lower)": {
+     "y": 13.46,
+     "z": 35.23
+    },
+    "end face top edge z 103.3 (u 478)": {
+     "y": 6.35,
+     "z": 104.05
+    },
+    "end face top edge z 103.3 (u 507)": {
+     "y": 17.24,
+     "z": 103.82
+    },
+    "housing bottom seam z 27.16 (u 478)": {
+     "y": 6.83,
+     "z": 27.98
+    },
+    "housing bottom seam z 27.16 (u 507)": {
+     "y": 17.87,
+     "z": 27.93
+    },
+    "port center y 13.35 z 8.9 (thread outline, vertical extent)": {
+     "y": 13.43,
+     "z": 9.02
+    },
+    "flow-body bottom edge z 0 (u 475)": {
+     "y": 5.87,
+     "z": 0.04
+    },
+    "flow-body bottom edge z 0 (u 505)": {
+     "y": 17.34,
+     "z": 0.01
+    }
+   }
+  }
+ ]
+}

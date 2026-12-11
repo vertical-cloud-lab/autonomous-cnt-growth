@@ -1,0 +1,209 @@
+{
+ "source": "TB-RamanProbesAccessories-VersionA-Oct2025.pdf, page 6, the only image (391 x 88 px JPEG, 56 ppi)",
+ "image_px": [
+  391,
+  88
+ ],
+ "edges_px": {
+  "shaft_tip": 24.01,
+  "boss_front": 63.36,
+  "body_front": 67.21,
+  "body_rear": 110.48,
+  "far_plug_nut_step": 126.5,
+  "far_plug_armor": 141.5,
+  "coil": 143.5
+ },
+ "far_plug_top_edge_levels_px": [
+  64.17,
+  65.32,
+  67.03
+ ],
+ "mm_per_px": 1.2479,
+ "scale_from": "body length 54.0 (drawn)",
+ "model_mm": {
+  "shaft_tip_to_boss_front": 50.801,
+  "boss_len": 4.49,
+  "rear_face_to_knurl": [
+   [
+    8.5,
+    18.0
+   ],
+   [
+    10.1,
+    19.6
+   ]
+  ],
+  "rear_face_to_nut_step": [
+   20.1,
+   21.7
+  ],
+  "rear_face_to_armor": [
+   43.4,
+   45.0
+  ],
+  "sleeve_len": 23.3,
+  "step_radii_drop": [
+   0.87,
+   0.88
+  ]
+ },
+ "model_note": "pairs are [collection, excitation]; the excitation connector sits 1.6 mm further back (P1)",
+ "read_mm": {
+  "shaft_tip_to_boss_front": 49.1,
+  "boss_len": 4.81,
+  "rear_face_to_knurl": [
+   10.0,
+   18.74
+  ],
+  "rear_face_to_nut_step": 19.99,
+  "rear_face_to_armor": 38.71,
+  "sleeve_len": 18.72,
+  "step_radii_drop": [
+   1.44,
+   2.13
+  ]
+ },
+ "far_plug_top_edge_row_by_column": [
+  [
+   112,
+   64.2
+  ],
+  [
+   113,
+   64.36
+  ],
+  [
+   114,
+   64.86
+  ],
+  [
+   115,
+   64.5
+  ],
+  [
+   116,
+   64.31
+  ],
+  [
+   117,
+   64.32
+  ],
+  [
+   118,
+   64.33
+  ],
+  [
+   119,
+   63.88
+  ],
+  [
+   120,
+   63.84
+  ],
+  [
+   121,
+   63.91
+  ],
+  [
+   122,
+   63.98
+  ],
+  [
+   123,
+   63.9
+  ],
+  [
+   124,
+   63.92
+  ],
+  [
+   125,
+   63.94
+  ],
+  [
+   126,
+   64.27
+  ],
+  [
+   127,
+   64.84
+  ],
+  [
+   128,
+   65.14
+  ],
+  [
+   129,
+   65.14
+  ],
+  [
+   130,
+   65.17
+  ],
+  [
+   131,
+   65.22
+  ],
+  [
+   132,
+   65.29
+  ],
+  [
+   133,
+   65.3
+  ],
+  [
+   134,
+   65.32
+  ],
+  [
+   135,
+   65.37
+  ],
+  [
+   136,
+   65.39
+  ],
+  [
+   137,
+   65.46
+  ],
+  [
+   138,
+   65.46
+  ],
+  [
+   139,
+   65.53
+  ],
+  [
+   140,
+   65.5
+  ],
+  [
+   141,
+   65.73
+  ],
+  [
+   142,
+   66.78
+  ],
+  [
+   143,
+   67.06
+  ],
+  [
+   144,
+   67.04
+  ],
+  [
+   145,
+   67.1
+  ],
+  [
+   146,
+   67.14
+  ]
+ ],
+ "reading": "Side-on at 1.25 mm/px with no pose fit, the body's drawn length setting the scale: the shaft reads 49.1 (drawn 50.8) and the boss 4.8 (drawn 4.49), within what perspective and a 1 px edge blur allow. The far plug's knurl spans 10.0 to 18.7 mm behind the rear face (model 8.5 to 18.0 collection, 10.1 to 19.6 excitation). Its outline steps onto the sleeve at 20.0 (model 20.1, 21.7), 1.2 mm after the knurl (P1: 2.0 and 2.2), and onto the armor at 38.7. Between the two step centers the sleeve is 18.7 long, against 21.6 for P1's collection plug, so this unit's connector body may be shorter. One pixel is 1.25 mm, the body's rear edge is itself uncertain by a pixel (its rear face may show as a sliver), and the unit and its connector set are not known: a consistency check, which agrees on the knurl, the nut's step and the short plain ring. The outline's radius drops at the two steps (1.44 and 2.13; model 0.87 and 0.88) are one or two pixels each, too coarse to check the diameters. Not used to change the model."
+}

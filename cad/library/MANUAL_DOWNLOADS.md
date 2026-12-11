@@ -1,6 +1,216 @@
 # Vendor CAD the agent runs could not fetch
 
-Nothing listed here was downloaded. Every file below is behind a sign-in, a captcha, a browser-only menu or
+## Status after the PR 40 integration pass (2026-12-11)
+
+**(a) What is cached now.** The private repo `vertical-cloud-lab/cnt-vendor-cad` holds the maker's file for 25 parts. Their rows below are marked **Cached**.
+
+- **19 parts the models use.** Each was compared with its reconstruction in this pass, so each is class C in [`sources_pr40.csv`](../../design/integrated/fidelity/sources_pr40.csv):
+  - McMaster-Carr STEP (16): 2283T1, 5537T536, 5537T67, 5537T902, 5537T983, 7592T663, 91292A113, 91828A251, 92095A226, 92095A240, 92095A242, 92095A286, 92095A290, 92196A146, 92196A148 and 92196A151;
+  - Agilent IDP3B01 (the `IDP-3 3D Drawing.zip`), TDK-Lambda Z20-10-U (STEP) and Omron E5CC-QX2ASM-800 (IGES).
+- **Six McMaster files the models still draw generically.** They give growth BOM lines G99, G58, G97, G96, G98 and G79 their part numbers, and each has a library folder. The gas panel now takes two sizes from them, the M5 nylon-insert nut's 5.0 mm height and the 8-32 head's 6.858 mm:
+  - 91292A125, 91292A126, 91292A127 and 91292A128: M5 socket head screws, 12, 16, 18 and 20 mm long;
+  - 92196A198: an 8-32 x 7/8 in. socket head screw;
+  - 93625A200: an M5 nylon-insert locknut.
+  - G59 (M5 x 8 mm) still has no part number.
+- **Two files have surfaces only.** Agilent's STEP and Omron's IGES have no solids, so their `part.yaml` entries say `surfaces_only: true`. `build("auto")` keeps the reconstruction for them, since interference checks need solids, and `check_fidelity.py` still compares boxes and sections.
+- **The cache is for checks only.** Its files are never committed, rendered or published. Renders and exports keep the reconstructions:
+  - render scripts never load vendor CAD;
+  - `CNT_VENDOR_CAD=off` keeps vendor files out of exports;
+  - once a process has loaded a vendor file, `libcad` refuses any image, video, CAD or archive write into the repo (`check_vendor_guard.py` plants six such writes).
+- **sha256 values.** The manifest's sha256 values are of the original downloads, which have CRLF line endings. The cache stores the files with LF line endings, and libcad accepts either form.
+
+**(b) What is reconstructed, and how well.** The class and basis of each modeled part come from the registry [`geometry_sources.py`](../../design/integrated/fidelity/geometry_sources.py):
+- C: the maker's CAD was used, or was used to check the reconstruction;
+- D: a dimensioned drawing, spec table or datasheet;
+- P: photos, renders or video;
+- S: a standard, estimate or envelope.
+
+The run in brackets is pr40-r1 to pr40-r18 for the PR 40 reconstruction runs, pr40-int for this pass's comparison with the cached file, and r1 to r9 for the PR 38 fidelity rounds.
+
+The fit uncertainty is the median relative uncertainty or deviation that the part's `part.yaml` states for its dimensions. The rules are in the script's header. A dimension that is exact to the drawing it was drawn from counts as 0, and "not stated" means `part.yaml` gives no number. Parts with the same class and basis share a row; [`sources_pr40.csv`](../../design/integrated/fidelity/sources_pr40.csv) has one row per part.
+
+The "What it improves" column in the tables further down was written before PR 40. For most parts a maker's file would now check the reconstruction (`check_fidelity.py`) rather than replace it.
+
+**Kurt J. Lesker** (39 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| AGV0250PVIF | C | drawing and manual, measured on and checked against Lesker's 3D view (pr40-r13) | 0.13 % |
+| ASVQF25-24DC | D | drawing and MKS's rebuild video (pr40-r13) | 0.00 % |
+| C41411000 | C | Edwards manual Table 2, the rest measured on Lesker's 3D view (pr40-r13) | 0.00 % |
+| C6-0450 | C | Lesker drawing and spec table, ISO/TS 3669-2; checked against Lesker's 3D view (IoU 0.993) (pr40-r11) | 0.01 % |
+| CV0150SVQF | C | drawing, ports measured on and checked against Lesker's 3D view (pr40-r13) | 0.13 % |
+| F0275X000N, FN-0275, GA-0275, GA-0450, RF450X275, VPZL-275Q, VPZL-450 | C | Lesker drawing; checked against Lesker's 3D view (pr40-r11) | 0.01 to 0.03 % |
+| F0450XQF40, F0450XQF63 | C | Lesker spec table and ISO/TS 3669-2; checked against Lesker's 3D view (pr40-r11) | 0.01 % |
+| HBS25028138, HBS31224200 | C | ASME B18.2 and Lesker page; checked against Lesker's 3D view (pr40-r11) | 0.07 to 0.08 % |
+| HCUU2528-175S4 | S | ASME B18.3 set screw at the catalog length; nut and washer from HBS25028138 (pr40-r11) | 0.00 % |
+| HSS25028125P-7 | S | ASME B18.3 set screw at the catalog length; nut and washer from HBS25028138 (no 3D view) (pr40-r11) | 0.00 % |
+| KJL275808 | D | manual and calibrated photos (pr40-r13) | 0.75 % |
+| MH-QF-B24 | C | Lesker spec page and bend rule; checked against Lesker's 3D view (pr40-r12) | 0.00 % |
+| QF-SSC-ALM | C | KF/ISO standard and Lesker spec page; checked against Lesker's 3D view (pr40-r12) | 0.91 % |
+| QF16-075-C | C | Lesker's 3D view and turntable video (pr40-r12) | 0.09 % |
+| QF16-075-SRV, QF25-100-SRV, QF25XQF16, QF40-150-6X, QF40-150-C, QF40-150-SB, QF40-150-SRV, QF40XQF25, QF40XVC100, QF50-200-C, QF50-200-SRV, QF50-200-T | C | KF standard and Lesker spec page; checked against Lesker's 3D view (pr40-r12) | 0.01 to 0.25 % |
+| QF25-100-C | C | Lesker's 3D view and turntable video; lip bounded +-0.5 by the photo test (pr40-r12) | 1.17 % |
+| QF50XQF40 | C | Lesker drawing (43.18 long; Lesker's CAD has 39.878, selectable in build.py); checked against Lesker's 3D view (pr40-r12) | 0.03 % |
+| QF63-SAVR | C | Lesker spec table and ISO note; measured on and checked against Lesker's 3D view (pr40-r12) | 0.01 % |
+| SE024D3XX | C | drawing, checked against Lesker's 3D view (pr40-r13) | 0.02 % |
+| VZCUA38 | D | Lesker page and drawing (annealed ID 39.19); Lesker's 3D view shows a generic gasket (pr40-r11) | not stated |
+
+**IDEC** (4 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| FB1W-111Y, FB1W-111Z, XW1E-BV402M-R | D | IDEC vector drawing; video frames (pr40-r15) | 0.00 to 0.03 % |
+| HW1B-M1F10-S | D | IDEC catalog drawing; video frames (pr40-r15) | 0.05 % |
+
+**Omron** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| E5CC-QX2ASM-800 | C | maker's IGES cached and compared (pr40-int); Omron vector drawing and video frames (pr40-r15) | 0.00 % |
+
+**TDK-Lambda** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| Z20-10-U | C | maker's STEP cached and compared (pr40-int); TDK-Lambda vector drawing and video frames (pr40-r15) | 0.00 % |
+
+**Enabled Robotics** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| 102450 | D | ER-FLEX spec-sheet drawing; joint fit to brochure renders and unboxing video (tower at the rear) (pr40-r16) | 0.98 % |
+
+**Mobile Industrial Robots** (2 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| mir-charge-48v | D | IDEC dimensioned image and operating-guide figure; MiR render calibrated by vanishing points (pr40-r16) | 0.50 % |
+| mir250 | D | MiR user guide figures and spec; DFKI (third-party) mesh and video as checks (pr40-r16) | 0.53 % |
+
+**Agilent** (2 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| IDP3B01 | C | maker's STEP cached and compared (pr40-int); drawing S5215 vector paths, Figure 17 renders, COLMAP (pr40-r17) | 0.03 % |
+| KASW025025 | S | KF25 and Swagelok standard profiles at Agilent's listed 1.47 in. length; neck and hex estimated (pr40-r17) | 0.00 % |
+
+**McMaster-Carr** (17 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| 14035T22 | D | McMaster table (r7) | 0.00 % |
+| 2283T1, 7592T663 | C | maker's STEP cached and compared (pr40-int); McMaster table (r7) | 0.00 % |
+| 5537T536, 5537T67, 5537T983 | C | maker's STEP cached and compared (pr40-int); viewer mesh (r3) | not stated |
+| 5537T902 | C | maker's STEP cached and compared (pr40-int); drawing and viewer mesh (r3) | 0.04 % |
+| 91292A113 | C | maker's STEP cached and compared (pr40-int); ISO 4762 (r5) | not stated |
+| 91828A251 | C | maker's STEP cached and compared (pr40-int); ISO 4032 (r4) | not stated |
+| 92095A226, 92095A240, 92095A242, 92095A286, 92095A290 | C | maker's STEP cached and compared (pr40-int); McMaster table (r3) | not stated |
+| 92196A146, 92196A148, 92196A151 | C | maker's STEP cached and compared (pr40-int); ISO/ASME screw (r5) | not stated |
+
+**Macurco** (2 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| GD-6, OX-6 | P | video SfM, keyboard-scaled, plus nine product photos with fitted cameras; validated per view (published height and depth) (pr40-r6) | 0.58 % |
+
+**Swagelok** (11 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| 6LVV-DPLS4, 6LVV-DPS4-C, 6LVV-DPS4-O | D | Swagelok catalog MS-01-165; photos (pr40-r14) | 0.00 % |
+| 6LVV-DPS4-CM-2 | D | Swagelok catalog MS-01-165 with its switch; photos (pr40-r14) | 0.00 % |
+| SS-400-1-2, SS-400-4, SS-400-61 | D | Swagelok catalog drawing; cutaways and photos (pr40-r14) | 0.00 to 0.02 % |
+| SS-400-3 | D | Swagelok catalog drawing MS-01-140; cutaways and photos (pr40-r14) | 0.00 % |
+| SS-4C-1_3 | D | Swagelok catalog MS-01-176; photos (pr40-r14) | 0.00 % |
+| SS-4FW-7 | D | Swagelok catalog MS-01-92; photos (pr40-r14) | 0.00 % |
+| SS-SS4 | D | Swagelok catalog MS-01-142; photos (pr40-r14) | 0.00 % |
+
+SS-400-9 and SS-CHS8-1/3 were rebuilt the same way (pr40-r14) but are not counted: the first is unused, and the second (SF25) is merged into G112.
+
+**MKS Instruments** (2 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| 0248D-10000SV (option) | D | manual figure and fitted photos (pr40-r13) | 0.00 % |
+| AA01A13TGAS3B00000 (option) | D | drawing and fitted images (pr40-r13) | 0.01 % |
+
+**Alicat Scientific** (3 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| MC-100SCCM-D-DB9M, MC-1SLPM-D-DB9M, MC-2SLPM-D-DB9M | D | vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996) (pr40-r18) | 0.06 % |
+
+**Transducer Techniques** (2 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| GSO-100, GSO-1K | D | maker's drawing; twelve photos of six units calibrated against it (pr40-r7) | 0.92 % |
+
+**Omega (DwyerOmega)** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| KMQIN-062U-24 | D | Omega SMPW and HGJMQIN connector drawings; photo silhouette fits for the molded plug (pr40-r8) | 0.00 % |
+
+**CI Precision** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| MK2-M5 (option) | P | photo-fitted reconstruction (two maker's photos; published 80 mm spacing, NW10 and S35 sizes) (pr40-r10) | 2.28 % |
+
+**Ocean Optics** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| ORP-532-B (option) | D | Ocean drawings CD_ORP-XXX and CD_ORP-LWD-47, plus calibrated photo fits (pr40-r9) | 2.44 % |
+
+**MTI Corporation** (3 parts)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| FL25 | D | MTI's two FL25 drawings (pr40-r1) | 0.00 % |
+| OTF-1200X-S | D | MTI module drawings, photos and a walk-around video (IoU 0.922 to 0.972) (pr40-r1) | 1.90 % |
+| TQ25D1000 | D | MTI dimensioned page (pr40-r1) | 0.00 % |
+
+**HeatWave Labs** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| 102746 | D | HeatWave dimensioned drawing; photo and video fits, scored per view (pr40-r2) | 0.45 % |
+
+**KLA** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| G200X (option) | P | joint bundle adjustment over KLA's renders, video (SfM) and NSYSU's photo, silhouette IoU 0.92 to 0.98; width from the site guide (pr40-r3) | 1.09 % |
+
+**TA Instruments** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| DMA850 (option) | P | rev B: brochure images, videos and TA CAD images; site-guide envelope; validation IoU 0.945 / 0.959 (pr40-r4) | 7.69 % |
+
+**NETZSCH** (1 part)
+
+| Part | Class | Basis (run) | Fit uncertainty |
+|---|---|---|---|
+| TMA512-Hyperion-Supreme (option) | P | NETZSCH renders and videos (camera and silhouette fits), IoU 0.92 to 0.97 closed; site-preparation sheet still wanted (pr40-r5) | 2.19 % |
+
+**(c) Lesker's public 3D viewer.** Lesker serves each part's 3D model to any visitor, with no sign-in, at `https://www.lesker.com/inline3d/<pn>.iv3d` (part number in lowercase, for example `c6-0450.iv3d`).
+- Runs 11 to 13 found it and used it as a check reference for 35 parts: 13 CF parts, 18 KF and ISO parts, and 4 valves and gauges.
+- The decoded meshes were kept in `/tmp` and never committed, rendered or published.
+- Run 11 did not review Lesker's site terms for this use, so Sterling should confirm it is acceptable before it is relied on beyond checks.
+- Lesker's STEP and DXF downloads still need a sign-in, so the Lesker rows below stay open.
+
+**(d) Rows closed or changed.**
+- **Ocean Optics ORP-532-B: closed.** The ORP-LWD-47 drawing is public (https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf), and run 9 drew the barrel from it.
+- **Agilent IDP3B01: cached.** The `IDP-3 3D Drawing.zip` is in the cache.
+- **NETZSCH TMA 512:** the folder now holds a reconstruction fitted to NETZSCH's photos, renders and video (run 5). The site-preparation sheet is still wanted for the height definition, the full hoist travel and the rear connections.
+
+## Files still wanted (list generated 2026-12-10 for PR 38; rows updated 2026-12-11)
+
+When this list was generated (PR 38), nothing in it had been downloaded. Every file below is behind a sign-in, a captcha, a browser-only menu or
 a vendor that publishes none, so the runs reconstructed the part instead. **Sterling decides how each one is
 obtained** (a person in a normal browser, an account, or a question to the vendor); no run signs in, accepts
 terms or contacts anyone.
@@ -71,13 +281,13 @@ terms or contacts anyone.
 
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
-| E5CC-QX2ASM-800 (growth controls (groups/controls.py)) | https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140 | STEP for the E5CC (Omron product page or DigiKey's CAD models) | `cad/vendor-cache/omron/E5CC-QX2ASM-800/` | replaces the reconstruction from Omron's dimension page in the door cutout | DigiKey and Omron block the runner; no STEP read |
+| **Cached.** E5CC-QX2ASM-800 (growth controls (groups/controls.py)) | https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140 | STEP for the E5CC (Omron product page or DigiKey's CAD models) | `cad/vendor-cache/omron/E5CC-QX2ASM-800/` | replaces the reconstruction from Omron's dimension page in the door cutout | DigiKey and Omron block the runner; no STEP read |
 
 ## TDK-Lambda (1)
 
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
-| Z20-10-U (growth controls (groups/controls.py)) | https://www.digikey.com/en/products/detail/tdk-lambda-americas-inc/Z20-10-U/3542997 | STEP or outline drawing of the Z+ 200 W (Z20-10-U) | `cad/vendor-cache/tdk-lambda/Z20-10-U/` | replaces the 70 x 83 x 350 mm envelope on the shelf | DigiKey and TDK-Lambda block the runner; no STEP read |
+| **Cached.** Z20-10-U (growth controls (groups/controls.py)) | https://www.digikey.com/en/products/detail/tdk-lambda-americas-inc/Z20-10-U/3542997 | STEP or outline drawing of the Z+ 200 W (Z20-10-U) | `cad/vendor-cache/tdk-lambda/Z20-10-U/` | replaces the 70 x 83 x 350 mm envelope on the shelf | DigiKey and TDK-Lambda block the runner; no STEP read |
 
 ## Enabled Robotics (1)
 
@@ -96,7 +306,7 @@ terms or contacts anyone.
 
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
-| IDP3B01 (growth G40) | https://www.agilent.com/store/en_US/Prod-IDP3B01/IDP3B01 | `IDP-3 3D Drawing.zip` from Agilent's IDP-3 3D model page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) | `cad/vendor-cache/agilent/IDP3B01/` | replaces the pump reconstruction (inlet, exhaust and feet positions under the deck hole) | the zip returns 403 to the runner and to a real browser on BYU's network through the lab tunnel (the page loads); Agilent's terms forbid redistribution |
+| **Cached.** IDP3B01 (growth G40) | https://www.agilent.com/store/en_US/Prod-IDP3B01/IDP3B01 | `IDP-3 3D Drawing.zip` from Agilent's IDP-3 3D model page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) | `cad/vendor-cache/agilent/IDP3B01/` | replaces the pump reconstruction (inlet, exhaust and feet positions under the deck hole) | the zip returns 403 to the runner and to a real browser on BYU's network through the lab tunnel (the page loads); Agilent's terms forbid redistribution |
 | KASW025025 (growth/bom.csv G90) | https://www.agilent.com/store/en_US/Prod-KASW025025/KASW025025 | drawing or STEP of the KF25 to Swagelok adapter | `cad/vendor-cache/agilent/KASW025025/` | replaces an envelope reconstruction | agilent.com returned 403 to the runner (store and family pages) |
 
 ## McMaster-Carr (24)
@@ -104,29 +314,29 @@ terms or contacts anyone.
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
 | 14035T22 (safety/bom.csv SF30 (lab door placard)) | https://www.mcmaster.com/14035T22/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/14035T22/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 2283T1 (safety/bom.csv SF26 (qty 4, two racks per inert cylinder, upper and...) | https://www.mcmaster.com/2283T1/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/2283T1/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 5537T536 (growth G70e: 32 on the frame rings) | https://www.mcmaster.com/5537T536/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T536/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 5537T67 (growth G70f: 55 nuts for the shelf) | https://www.mcmaster.com/5537T67/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T67/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 5537T902 (growth G70 to G70d legs) | https://www.mcmaster.com/5537T902/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T902/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 5537T983 (growth G70g: six legs) | https://www.mcmaster.com/5537T983/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T983/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 7592T663 (safety/bom.csv SF37 (gas cabinet and lab door)) | https://www.mcmaster.com/7592T663/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/7592T663/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 91292A113 (mechanical: at-line: MTS25/M-Z8 base to the column (8), arm to the...) | https://www.mcmaster.com/91292A113/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/91292A113/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 91828A251 (in-situ C9: 2 nuts in the #73-830 backlight's M6 channel for the ba...) | https://www.mcmaster.com/91828A251/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/91828A251/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92095A226 (growth G70h: shelf (18) and gas panel (9) to the rails through 1/4...) | https://www.mcmaster.com/92095A226/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A226/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92095A240 (growth G70i: deck to the top rails through 1/2 in. plate (28)) | https://www.mcmaster.com/92095A240/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A240/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92095A242 (growth G60a: deck to the cell stands) | https://www.mcmaster.com/92095A242/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A242/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92095A286 (growth G61b: riser platform to the riser posts (4)) | https://www.mcmaster.com/92095A286/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A286/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92095A290 (growth G61c: deck to the riser posts) | https://www.mcmaster.com/92095A290/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A290/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92196A146 (mechanical: in-situ: probe cell hub to the PHTL-K40-1 shaft's cross...) | https://www.mcmaster.com/92196A146/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A146/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92196A148 (mechanical: in-situ: cell plate lug to the hub (2); at-line: PAS005...) | https://www.mcmaster.com/92196A148/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A148/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| 92196A151 (mechanical: GSO-100 bolt-down, in-situ and at-line (2); torque 7.5...) | https://www.mcmaster.com/92196A151/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A151/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
-| no part number yet: design/growth/bom.csv G58, M5 x 0.8 x 16 mm socket head, 18-8 (metering-valve channel to G73) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached.** 2283T1 (safety/bom.csv SF26 (qty 4, two racks per inert cylinder, upper and...) | https://www.mcmaster.com/2283T1/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/2283T1/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 5537T536 (growth G70e: 32 on the frame rings) | https://www.mcmaster.com/5537T536/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T536/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 5537T67 (growth G70f: 55 nuts for the shelf) | https://www.mcmaster.com/5537T67/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T67/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 5537T902 (growth G70 to G70d legs) | https://www.mcmaster.com/5537T902/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T902/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 5537T983 (growth G70g: six legs) | https://www.mcmaster.com/5537T983/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/5537T983/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 7592T663 (safety/bom.csv SF37 (gas cabinet and lab door)) | https://www.mcmaster.com/7592T663/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/7592T663/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 91292A113 (mechanical: at-line: MTS25/M-Z8 base to the column (8), arm to the...) | https://www.mcmaster.com/91292A113/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/91292A113/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 91828A251 (in-situ C9: 2 nuts in the #73-830 backlight's M6 channel for the ba...) | https://www.mcmaster.com/91828A251/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/91828A251/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92095A226 (growth G70h: shelf (18) and gas panel (9) to the rails through 1/4...) | https://www.mcmaster.com/92095A226/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A226/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92095A240 (growth G70i: deck to the top rails through 1/2 in. plate (28)) | https://www.mcmaster.com/92095A240/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A240/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92095A242 (growth G60a: deck to the cell stands) | https://www.mcmaster.com/92095A242/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A242/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92095A286 (growth G61b: riser platform to the riser posts (4)) | https://www.mcmaster.com/92095A286/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A286/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92095A290 (growth G61c: deck to the riser posts) | https://www.mcmaster.com/92095A290/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92095A290/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92196A146 (mechanical: in-situ: probe cell hub to the PHTL-K40-1 shaft's cross...) | https://www.mcmaster.com/92196A146/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A146/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92196A148 (mechanical: in-situ: cell plate lug to the hub (2); at-line: PAS005...) | https://www.mcmaster.com/92196A148/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A148/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached.** 92196A151 (mechanical: GSO-100 bolt-down, in-situ and at-line (2); torque 7.5...) | https://www.mcmaster.com/92196A151/ | STEP from the product page's CAD menu (a browser download with no direct URL) | `cad/vendor-cache/mcmaster-carr/92196A151/` | replaces the reconstruction from McMaster's table (and, where noted, the 3-D viewer mesh read through the lab Pi) | McMaster blocks the runner; CAD needs browser interaction, and McMaster's CAD terms forbid redistribution (cache only) |
+| **Cached as 91292A126** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G58, M5 x 0.8 x 16 mm socket head, 18-8 (metering-valve channel to G73) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
 | no part number yet: design/growth/bom.csv G59, M5 x 0.8 x 8 mm socket head, 18-8 (V8 to its base plate G93b) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
-| no part number yet: design/growth/bom.csv G79, M5 x 0.8 nylon-insert locknut, 18-8 (metering-valve bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
-| no part number yet: design/growth/bom.csv G96, M5 x 0.8 x 20 mm socket head, 18-8 (panel-mounted DP valves) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
-| no part number yet: design/growth/bom.csv G97, M5 x 0.8 x 18 mm socket head, 18-8 (V9 to its bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
-| no part number yet: design/growth/bom.csv G98, 8-32 x 7/8 in. socket head, 18-8 (MFC mounting) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
-| no part number yet: design/growth/bom.csv G99, M5 x 0.8 x 12 mm socket head, 18-8 (vent angle and V9 bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached as 93625A200** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G79, M5 x 0.8 nylon-insert locknut, 18-8 (metering-valve bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached as 91292A128** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G96, M5 x 0.8 x 20 mm socket head, 18-8 (panel-mounted DP valves) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached as 91292A127** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G97, M5 x 0.8 x 18 mm socket head, 18-8 (V9 to its bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached as 92196A198** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G98, 8-32 x 7/8 in. socket head, 18-8 (MFC mounting) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
+| **Cached as 91292A125** (part number chosen in PR 40; no model places it yet). Was: no part number yet: design/growth/bom.csv G99, M5 x 0.8 x 12 mm socket head, 18-8 (vent angle and V9 bracket) | none: the part number is not chosen, so no page is linked | the part number, from McMaster's table, then its STEP | `cad/vendor-cache/mcmaster-carr/<part number>/` | gives the BOM line a part number, link and price, and the gas group's screw length a checked model | McMaster blocks the runner, so the table could not be read |
 
 ## Macurco (2)
 
@@ -191,7 +401,7 @@ terms or contacts anyone.
 
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
-| ORP-532-B (in-situ C22b (option)) | https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/ (series page) | dimensioned drawing of the ORP-LWD-47 lens barrel (the ORP probe body drawing is public) | `cad/vendor-cache/ocean-optics/ORP-532-B/` | replaces the assumed 12.7 x 25 mm barrel (option C22b) and sets the re-entrant viewport's depth | not dimensioned anywhere found; Ocean has no per-part page (series page linked) |
+| **Closed.** ORP-532-B (in-situ C22b (option)) | https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/ (series page) | dimensioned drawing of the ORP-LWD-47 lens barrel (the ORP probe body drawing is public) | `cad/vendor-cache/ocean-optics/ORP-532-B/` | replaces the assumed 12.7 x 25 mm barrel (option C22b) and sets the re-entrant viewport's depth | **closed 2026-12-11:** the drawing is public, https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf, and run 9 drew the barrel from it (Ocean has no per-part page; series page linked) |
 
 ## MTI Corporation (2)
 
@@ -222,6 +432,6 @@ terms or contacts anyone.
 
 | Part (where used) | Product page | File needed | Cache path | What it improves | Blocker |
 |---|---|---|---|---|---|
-| TMA512-Hyperion-Supreme (M92) | https://analyzing-testing.netzsch.com/en/products/thermomechanical-analysis-tma/tma-512-hyperion-supreme | external dimensions or site-preparation sheet, with the hoist travel (asked in outreach/mechanical/netzsch-tma-growth-gas.txt) | `cad/vendor-cache/netzsch/TMA512-Hyperion-Supreme/` | allows a model at all: the folder holds sources only | NETZSCH publishes no dimensions, CAD or drawing |
+| TMA512-Hyperion-Supreme (M92) | https://analyzing-testing.netzsch.com/en/products/thermomechanical-analysis-tma/tma-512-hyperion-supreme | site-preparation sheet (external dimensions, the height definition, the full hoist travel and the rear connections) (asked in outreach/mechanical/netzsch-tma-growth-gas.txt) | `cad/vendor-cache/netzsch/TMA512-Hyperion-Supreme/` | checks the reconstruction fitted to NETZSCH's photos, renders and video (run 5), and settles the height definition, the full hoist travel and the rear connections | NETZSCH publishes no dimensions, CAD or drawing |
 
 105 rows.

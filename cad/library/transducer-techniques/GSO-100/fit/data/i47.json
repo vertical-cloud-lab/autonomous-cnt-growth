@@ -1,0 +1,3 @@
+{"img": "/tmp/recon/src/img/i47.jpg",
+ "corners": {"x1ymz1": [467, 400], "x0ymz1": [1222, 400], "x0ypz1": [1215, 880], "x1ypz1": [478, 893]},
+ "edges": [["x0ymz1", "x0ypz1"], ["x0ypz1", "x1ypz1"], ["x1ypz1", "x1ymz1", [[0.28, 0.72]]], ["x1ymz1", "x0ymz1"]]}

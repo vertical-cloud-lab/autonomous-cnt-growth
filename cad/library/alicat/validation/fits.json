@@ -1,0 +1,280 @@
+{
+ "about": "Stage 2 shape fits (tool: a parametric primitive model, convex-hull silhouettes and keypoints, scipy least_squares with soft-L1 loss). Values are mm; sd from the Gauss-Newton covariance (statistical only). Heights are the drawing's features at model z: z_fb top of the lower flow-body tier, z_ub housing bottom, z_top housing top, z_vt valve top; x_db DB-9 center, h_db and h_post shell and post tops above the housing top.",
+ "fits": {
+  "S5_free": {
+   "note": "S5 (DB-9 unit, short can): heights, DB-9 position and heights free; focal length, pose and principal point free",
+   "free_shape": {
+    "z_top": [
+     104.799,
+     0.146
+    ],
+    "z_ub": [
+     26.72,
+     0.146
+    ],
+    "z_fb": [
+     17.581,
+     0.079
+    ],
+    "z_vt": [
+     56.321,
+     0.116
+    ],
+    "x_db": [
+     66.429,
+     0.045
+    ],
+    "h_db": [
+     4.516,
+     0.031
+    ],
+    "h_post": [
+     5.009,
+     0.031
+    ]
+   },
+   "f_px": 1834.6,
+   "f_sd_px": 16.6,
+   "principal_point_px": [
+    423.8,
+    -61.0
+   ],
+   "image_px": [
+    600,
+    600
+   ],
+   "kp_rms_px": 2.93,
+   "sil_rms_px": 0.88,
+   "iou": 0.994,
+   "params": {
+    "z_top": 104.799,
+    "z_ub": 26.72,
+    "z_fb": 17.581,
+    "z_vt": 56.321,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 66.429,
+    "h_db": 4.516,
+    "h_post": 5.009,
+    "h_fl": 1.0
+   }
+  },
+  "S4_free": {
+   "note": "S4 (store image, mini-DIN, tall can): heights free; focal length, pose and principal point free",
+   "free_shape": {
+    "z_top": [
+     103.589,
+     0.442
+    ],
+    "z_ub": [
+     27.146,
+     0.196
+    ],
+    "z_fb": [
+     17.55,
+     0.112
+    ],
+    "z_vt": [
+     68.94,
+     0.325
+    ]
+   },
+   "f_px": 10494.6,
+   "f_sd_px": 450.2,
+   "principal_point_px": [
+    -781.6,
+    -1941.7
+   ],
+   "image_px": [
+    552,
+    665
+   ],
+   "kp_rms_px": 2.9,
+   "sil_rms_px": 1.36,
+   "iou": 0.9925,
+   "params": {
+    "dz": 0.0,
+    "z_top": 103.589,
+    "z_ub": 27.146,
+    "z_fb": 17.55,
+    "z_vt": 68.94,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 62.8,
+    "h_db": 6.0,
+    "h_post": 6.0,
+    "h_fl": 1.0
+   }
+  },
+  "S5_shift": {
+   "note": "S5: one shift dz of everything above the lower tier (housing and band at drawn size); camera free",
+   "free_shape": {
+    "dz": [
+     2.175,
+     0.076
+    ],
+    "x_db": [
+     66.393,
+     0.051
+    ],
+    "h_db": [
+     4.583,
+     0.038
+    ],
+    "h_post": [
+     5.1,
+     0.04
+    ]
+   },
+   "f_px": 1983.2,
+   "f_sd_px": 18.7,
+   "principal_point_px": [
+    378.3,
+    -208.7
+   ],
+   "image_px": [
+    600,
+    600
+   ],
+   "kp_rms_px": 2.57,
+   "sil_rms_px": 1.06,
+   "iou": 0.9918,
+   "params": {
+    "dz": 2.175,
+    "z_top": 102.562,
+    "z_ub": 26.419,
+    "z_fb": 16.891,
+    "z_vt": 55.404,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 66.393,
+    "h_db": 4.583,
+    "h_post": 5.1,
+    "h_fl": 1.0
+   }
+  },
+  "S5_drawn": {
+   "note": "S5: the drawing as drawn (no free shape); camera free",
+   "free_shape": {
+    "z_vt": [
+     52.703,
+     0.051
+    ],
+    "x_db": [
+     66.678,
+     0.066
+    ],
+    "h_db": [
+     4.536,
+     0.046
+    ],
+    "h_post": [
+     5.124,
+     0.048
+    ]
+   },
+   "f_px": 1691.0,
+   "f_sd_px": 17.7,
+   "principal_point_px": [
+    246.0,
+    -259.1
+   ],
+   "image_px": [
+    600,
+    600
+   ],
+   "kp_rms_px": 3.77,
+   "sil_rms_px": 1.21,
+   "iou": 0.9903,
+   "params": {
+    "z_top": 100.387,
+    "z_ub": 24.244,
+    "z_fb": 14.716,
+    "z_vt": 52.703,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 66.678,
+    "h_db": 4.536,
+    "h_post": 5.124,
+    "h_fl": 1.0
+   }
+  },
+  "S7_free": {
+   "note": "S7 (Instrumart, locking connector; used in no earlier fit): heights free; focal length, pose and principal point free",
+   "free_shape": {
+    "z_top": [
+     103.009,
+     0.098
+    ],
+    "z_ub": [
+     26.763,
+     0.088
+    ],
+    "z_fb": [
+     17.587,
+     0.078
+    ],
+    "z_vt": [
+     55.816,
+     0.086
+    ]
+   },
+   "f_px": 3636.6,
+   "f_sd_px": 45.7,
+   "principal_point_px": [
+    811.7,
+    113.2
+   ],
+   "image_px": [
+    928,
+    990
+   ],
+   "kp_rms_px": 5.6,
+   "sil_rms_px": 1.28,
+   "iou": 0.9954,
+   "params": {
+    "dz": 0.0,
+    "z_top": 103.009,
+    "z_ub": 26.763,
+    "z_fb": 17.587,
+    "z_vt": 55.816,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 62.8,
+    "h_db": 6.0,
+    "h_post": 6.0,
+    "h_fl": 1.0
+   }
+  },
+  "S7_drawn": {
+   "note": "S7 with the drawing as drawn (no height correction): camera free, shape fixed",
+   "free_shape": {},
+   "f_px": 2852.2,
+   "f_sd_px": 38.4,
+   "principal_point_px": [
+    428.3,
+    -71.1
+   ],
+   "image_px": [
+    928,
+    990
+   ],
+   "kp_rms_px": 8.52,
+   "sil_rms_px": 1.96,
+   "iou": 0.9927,
+   "params": {
+    "dz": 0.0,
+    "z_top": 100.387,
+    "z_ub": 24.244,
+    "z_fb": 14.716,
+    "z_vt": 53.229,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 62.8,
+    "h_db": 6.0,
+    "h_post": 6.0,
+    "h_fl": 1.0
+   }
+  }
+ }
+}

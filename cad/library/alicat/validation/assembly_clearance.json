@@ -1,0 +1,212 @@
+{
+ "mfc_ar": {
+  "bbox_extent_xyz": [
+   26.95,
+   108.4,
+   92.7
+  ],
+  "t": [
+   -730.35,
+   288.9,
+   46.76
+  ],
+  "DB-9 hood": {
+   "free_mm": 173.4,
+   "first_part": "preheat_tube",
+   "column_local": {
+    "x": [
+     51.8,
+     91.8
+    ],
+    "y": [
+     4.3,
+     22.4
+    ],
+    "z_from": 104.1
+   }
+  },
+  "DC jack plug": {
+   "free_mm": 173.1,
+   "first_part": "preheat_tube",
+   "column_local": {
+    "x": [
+     34.1,
+     48.1
+    ],
+    "y": [
+     6.5,
+     20.5
+    ],
+    "z_from": 103.3
+   }
+  }
+ },
+ "mfc_c2h4": {
+  "bbox_extent_xyz": [
+   26.95,
+   108.4,
+   92.7
+  ],
+  "t": [
+   -970.35,
+   288.9,
+   112.13
+  ],
+  "DB-9 hood": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     51.8,
+     91.8
+    ],
+    "y": [
+     4.3,
+     22.4
+    ],
+    "z_from": 104.1
+   }
+  },
+  "DC jack plug": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     34.1,
+     48.1
+    ],
+    "y": [
+     6.5,
+     20.5
+    ],
+    "z_from": 103.3
+   }
+  }
+ },
+ "mfc_h2": {
+  "bbox_extent_xyz": [
+   26.95,
+   108.4,
+   92.7
+  ],
+  "t": [
+   -910.35,
+   288.9,
+   112.13
+  ],
+  "DB-9 hood": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     51.8,
+     91.8
+    ],
+    "y": [
+     4.3,
+     22.4
+    ],
+    "z_from": 104.1
+   }
+  },
+  "DC jack plug": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     34.1,
+     48.1
+    ],
+    "y": [
+     6.5,
+     20.5
+    ],
+    "z_from": 103.3
+   }
+  }
+ },
+ "mfc_he": {
+  "bbox_extent_xyz": [
+   26.95,
+   108.4,
+   92.7
+  ],
+  "t": [
+   -790.35,
+   288.9,
+   112.13
+  ],
+  "DB-9 hood": {
+   "free_mm": 176.4,
+   "first_part": "inlet_cap",
+   "column_local": {
+    "x": [
+     51.8,
+     91.8
+    ],
+    "y": [
+     4.3,
+     22.4
+    ],
+    "z_from": 104.1
+   }
+  },
+  "DC jack plug": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     34.1,
+     48.1
+    ],
+    "y": [
+     6.5,
+     20.5
+    ],
+    "z_from": 103.3
+   }
+  }
+ },
+ "mfc_o2mix": {
+  "bbox_extent_xyz": [
+   26.95,
+   108.4,
+   92.7
+  ],
+  "t": [
+   -850.35,
+   288.9,
+   112.13
+  ],
+  "DB-9 hood": {
+   "free_mm": 176.4,
+   "first_part": "inlet_cap",
+   "column_local": {
+    "x": [
+     51.8,
+     91.8
+    ],
+    "y": [
+     4.3,
+     22.4
+    ],
+    "z_from": 104.1
+   }
+  },
+  "DC jack plug": {
+   "free_mm": null,
+   "first_part": "none within 400 mm",
+   "column_local": {
+    "x": [
+     34.1,
+     48.1
+    ],
+    "y": [
+     6.5,
+     20.5
+    ],
+    "z_from": 103.3
+   }
+  }
+ }
+}

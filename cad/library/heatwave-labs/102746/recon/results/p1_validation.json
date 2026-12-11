@@ -1,0 +1,360 @@
+{
+ "camera": {
+  "source": "recon/results/p1_calibration.json (reference solution)",
+  "f_px": 1872.0,
+  "principal_point_px": [
+   128.5,
+   177.5
+  ],
+  "elevation_deg": 42.77,
+  "azimuth_deg": -11.78,
+  "distance_mm": 224.3,
+  "image_px": [
+   258,
+   356
+  ]
+ },
+ "note": "The photo is the only view of the part (no second view exists), so each number here is for this one reference view. Pixels are the photo's own (258 x 356).",
+ "photo-2000": {
+  "iou_vs_outline_mask": 0.9783,
+  "iou_vs_sam2_mask": 0.9614,
+  "outline_signed_distance": {
+   "n": 5337,
+   "rms_px": 0.826,
+   "mean_px": 0.291,
+   "p95_abs_px": 1.82,
+   "max_abs_px": 3.26
+  },
+  "iou_per_part": {
+   "button": 0.9899,
+   "stem_below_button": 0.9731,
+   "lead_+x": 0.7973,
+   "lead_-x": 0.8647
+  },
+  "rim_top_crease_edges": {
+   "n": 122,
+   "rms_px": 0.272,
+   "mean_px": 0.016,
+   "p95_abs_px": 0.486,
+   "max_abs_px": 1.474
+  },
+  "field_circle_edges": {
+   "n": 312,
+   "rms_px": 1.182,
+   "mean_px": 0.132,
+   "p95_abs_px": 2.405,
+   "max_abs_px": 2.965
+  },
+  "runs": {
+   "all": {
+    "n": 458,
+    "rms_px": 0.797,
+    "mean_px": -0.384,
+    "p95_abs_px": 1.676,
+    "max_abs_px": 2.318
+   },
+   "per_run": [
+    {
+     "x_mm": -8.177,
+     "n": 40,
+     "rms_px": 0.856,
+     "mean_px": -0.666,
+     "p95_abs_px": 1.117,
+     "max_abs_px": 1.269
+    },
+    {
+     "x_mm": -6.668,
+     "n": 40,
+     "rms_px": 0.867,
+     "mean_px": -0.528,
+     "p95_abs_px": 1.458,
+     "max_abs_px": 1.503
+    },
+    {
+     "x_mm": -5.159,
+     "n": 40,
+     "rms_px": 0.836,
+     "mean_px": -0.382,
+     "p95_abs_px": 1.747,
+     "max_abs_px": 2.277
+    },
+    {
+     "x_mm": -3.65,
+     "n": 40,
+     "rms_px": 0.473,
+     "mean_px": -0.237,
+     "p95_abs_px": 0.881,
+     "max_abs_px": 0.924
+    },
+    {
+     "x_mm": -2.141,
+     "n": 38,
+     "rms_px": 1.163,
+     "mean_px": -0.783,
+     "p95_abs_px": 1.887,
+     "max_abs_px": 1.947
+    },
+    {
+     "x_mm": -0.632,
+     "n": 30,
+     "rms_px": 0.879,
+     "mean_px": -0.551,
+     "p95_abs_px": 1.44,
+     "max_abs_px": 1.514
+    },
+    {
+     "x_mm": 0.876,
+     "n": 30,
+     "rms_px": 1.18,
+     "mean_px": -0.515,
+     "p95_abs_px": 2.082,
+     "max_abs_px": 2.318
+    },
+    {
+     "x_mm": 2.385,
+     "n": 40,
+     "rms_px": 0.439,
+     "mean_px": -0.282,
+     "p95_abs_px": 0.711,
+     "max_abs_px": 0.818
+    },
+    {
+     "x_mm": 3.894,
+     "n": 40,
+     "rms_px": 1.032,
+     "mean_px": -0.418,
+     "p95_abs_px": 1.769,
+     "max_abs_px": 1.98
+    },
+    {
+     "x_mm": 5.403,
+     "n": 40,
+     "rms_px": 0.447,
+     "mean_px": -0.345,
+     "p95_abs_px": 0.662,
+     "max_abs_px": 0.808
+    },
+    {
+     "x_mm": 6.912,
+     "n": 40,
+     "rms_px": 0.578,
+     "mean_px": 0.165,
+     "p95_abs_px": 0.972,
+     "max_abs_px": 1.538
+    },
+    {
+     "x_mm": 8.421,
+     "n": 40,
+     "rms_px": 0.416,
+     "mean_px": -0.157,
+     "p95_abs_px": 0.689,
+     "max_abs_px": 0.74
+    }
+   ],
+   "note": "projected wire top vs the darkest point across it, within +-4 px"
+  },
+  "model": {
+   "field_diameter_mm": 18.3,
+   "n_runs": 12,
+   "run_pitch_mm": 1.509,
+   "thickness_mm": 7.24,
+   "stem_diameter_mm": 6.23,
+   "stem_length_mm": 25.68,
+   "recess_depth_mm": 1.346,
+   "bore_open": true
+  },
+  "run_positions_rectified_mm": {
+   "measured": [
+    -8.192,
+    -6.715,
+    -5.21,
+    -3.671,
+    -2.216,
+    -0.69,
+    0.816,
+    2.377,
+    3.859,
+    5.376,
+    6.897,
+    8.374
+   ],
+   "model": [
+    -8.177,
+    -6.668,
+    -5.159,
+    -3.65,
+    -2.141,
+    -0.632,
+    0.876,
+    2.385,
+    3.894,
+    5.403,
+    6.912,
+    8.422
+   ],
+   "residual_rms_mm": 0.0432,
+   "residual_mean_mm": -0.0383
+  }
+ },
+ "-01": {
+  "iou_vs_outline_mask": 0.9252,
+  "iou_vs_sam2_mask": 0.9084,
+  "outline_signed_distance": {
+   "n": 5337,
+   "rms_px": 6.383,
+   "mean_px": 2.664,
+   "p95_abs_px": 17.071,
+   "max_abs_px": 25.056
+  },
+  "iou_per_part": {
+   "button": 0.9862,
+   "stem_below_button": 0.947,
+   "lead_-x": 0.66,
+   "lead_+x": 0.0018
+  },
+  "rim_top_crease_edges": {
+   "n": 122,
+   "rms_px": 0.272,
+   "mean_px": 0.016,
+   "p95_abs_px": 0.486,
+   "max_abs_px": 1.474
+  },
+  "field_circle_edges": {
+   "n": 0
+  },
+  "runs": {
+   "all": {
+    "n": 491,
+    "rms_px": 1.463,
+    "mean_px": 0.525,
+    "p95_abs_px": 3.215,
+    "max_abs_px": 3.926
+   },
+   "per_run": [
+    {
+     "x_mm": -9.906,
+     "n": 20,
+     "rms_px": 2.37,
+     "mean_px": 1.616,
+     "p95_abs_px": 3.665,
+     "max_abs_px": 3.81
+    },
+    {
+     "x_mm": -8.382,
+     "n": 35,
+     "rms_px": 1.789,
+     "mean_px": 1.537,
+     "p95_abs_px": 3.108,
+     "max_abs_px": 3.442
+    },
+    {
+     "x_mm": -6.858,
+     "n": 37,
+     "rms_px": 1.508,
+     "mean_px": 1.223,
+     "p95_abs_px": 2.683,
+     "max_abs_px": 3.47
+    },
+    {
+     "x_mm": -5.334,
+     "n": 40,
+     "rms_px": 1.539,
+     "mean_px": 1.18,
+     "p95_abs_px": 3.297,
+     "max_abs_px": 3.905
+    },
+    {
+     "x_mm": -3.81,
+     "n": 40,
+     "rms_px": 1.507,
+     "mean_px": 1.286,
+     "p95_abs_px": 3.418,
+     "max_abs_px": 3.785
+    },
+    {
+     "x_mm": -2.286,
+     "n": 40,
+     "rms_px": 1.229,
+     "mean_px": 0.574,
+     "p95_abs_px": 2.738,
+     "max_abs_px": 3.688
+    },
+    {
+     "x_mm": -0.762,
+     "n": 31,
+     "rms_px": 1.227,
+     "mean_px": 0.759,
+     "p95_abs_px": 2.412,
+     "max_abs_px": 3.857
+    },
+    {
+     "x_mm": 0.762,
+     "n": 31,
+     "rms_px": 1.207,
+     "mean_px": 0.444,
+     "p95_abs_px": 1.926,
+     "max_abs_px": 3.231
+    },
+    {
+     "x_mm": 2.286,
+     "n": 40,
+     "rms_px": 0.865,
+     "mean_px": 0.55,
+     "p95_abs_px": 1.588,
+     "max_abs_px": 2.546
+    },
+    {
+     "x_mm": 3.81,
+     "n": 39,
+     "rms_px": 1.093,
+     "mean_px": 0.279,
+     "p95_abs_px": 2.257,
+     "max_abs_px": 2.662
+    },
+    {
+     "x_mm": 5.334,
+     "n": 40,
+     "rms_px": 0.665,
+     "mean_px": 0.119,
+     "p95_abs_px": 1.004,
+     "max_abs_px": 3.358
+    },
+    {
+     "x_mm": 6.858,
+     "n": 40,
+     "rms_px": 1.279,
+     "mean_px": 0.131,
+     "p95_abs_px": 2.437,
+     "max_abs_px": 3.856
+    },
+    {
+     "x_mm": 8.382,
+     "n": 39,
+     "rms_px": 1.012,
+     "mean_px": -0.353,
+     "p95_abs_px": 2.578,
+     "max_abs_px": 2.787
+    },
+    {
+     "x_mm": 9.906,
+     "n": 19,
+     "rms_px": 3.28,
+     "mean_px": -3.246,
+     "p95_abs_px": 3.917,
+     "max_abs_px": 3.926
+    }
+   ],
+   "note": "projected wire top vs the darkest point across it, within +-4 px"
+  },
+  "model": {
+   "field_diameter_mm": 21.336,
+   "n_runs": 14,
+   "run_pitch_mm": 1.524,
+   "thickness_mm": 7.62,
+   "stem_diameter_mm": 6.35,
+   "stem_length_mm": 25.4,
+   "recess_depth_mm": 1.346,
+   "bore_open": false
+  }
+ }
+}

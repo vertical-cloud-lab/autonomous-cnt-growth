@@ -1,0 +1,77 @@
+{
+ "P1": {
+  "part": "shaft",
+  "drawn_d": 9.525,
+  "z_range": [
+   8.0,
+   45.0
+  ],
+  "n": 38,
+  "d_mean": 9.463,
+  "d_sd": 0.036,
+  "r_plus_mean": 4.741,
+  "r_minus_mean": 4.722,
+  "px_per_mm": 14.87,
+  "error_pct": -0.65
+ },
+ "P2": {
+  "part": "shaft",
+  "drawn_d": 9.525,
+  "z_range": [
+   8.0,
+   45.0
+  ],
+  "n": 38,
+  "d_mean": 9.511,
+  "d_sd": 0.053,
+  "r_plus_mean": 4.767,
+  "r_minus_mean": 4.745,
+  "px_per_mm": 5.97,
+  "error_pct": -0.14
+ },
+ "P3": {
+  "part": "LWD-47 barrel",
+  "drawn_d": 25.4,
+  "z_range": [
+   36.0,
+   59.0
+  ],
+  "n": 24,
+  "d_mean": 25.621,
+  "d_sd": 0.056,
+  "r_plus_mean": 12.993,
+  "r_minus_mean": 12.628,
+  "px_per_mm": 4.75,
+  "error_pct": 0.87
+ },
+ "V2_6.5": {
+  "part": "shaft",
+  "drawn_d": 9.525,
+  "z_range": [
+   8.0,
+   45.0
+  ],
+  "n": 38,
+  "d_mean": 9.212,
+  "d_sd": 0.328,
+  "r_plus_mean": 4.559,
+  "r_minus_mean": 4.653,
+  "px_per_mm": 7.28,
+  "error_pct": -3.29
+ },
+ "V2_6.5_vggt_f": {
+  "part": "shaft",
+  "drawn_d": 9.525,
+  "z_range": [
+   8.0,
+   45.0
+  ],
+  "n": 38,
+  "d_mean": 9.294,
+  "d_sd": 0.356,
+  "r_plus_mean": 4.618,
+  "r_minus_mean": 4.676,
+  "px_per_mm": 7.21,
+  "error_pct": -2.43
+ }
+}

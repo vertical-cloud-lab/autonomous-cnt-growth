@@ -1,0 +1,128 @@
+{
+ "GSO-25 unit B": {
+  "views": [
+   "i06",
+   "i16",
+   "i11"
+  ],
+  "seconds": 122.8,
+  "pairs": {
+   "i06-i16": {
+    "rel_rot_ours_deg": 79.33,
+    "rel_rot_vggt_deg": 79.71,
+    "rot_disagreement_deg": 2.9,
+    "baseline_dir_disagreement_deg": 48.51
+   },
+   "i06-i11": {
+    "rel_rot_ours_deg": 94.21,
+    "rel_rot_vggt_deg": 95.25,
+    "rot_disagreement_deg": 4.13,
+    "baseline_dir_disagreement_deg": 47.54
+   },
+   "i16-i11": {
+    "rel_rot_ours_deg": 149.53,
+    "rel_rot_vggt_deg": 149.64,
+    "rot_disagreement_deg": 6.6,
+    "baseline_dir_disagreement_deg": 3.39
+   }
+  },
+  "focal": {
+   "i06": {
+    "vggt_f_px": 1573.4,
+    "ours_f_px": 7488.2,
+    "ratio": 0.21
+   },
+   "i16": {
+    "vggt_f_px": 1635.2,
+    "ours_f_px": 2329.6,
+    "ratio": 0.702
+   },
+   "i11": {
+    "vggt_f_px": 2052.0,
+    "ours_f_px": 1853.2,
+    "ratio": 1.107
+   }
+  }
+ },
+ "GSO-25 unit A": {
+  "views": [
+   "i40",
+   "i33"
+  ],
+  "seconds": 85.1,
+  "pairs": {
+   "i40-i33": {
+    "rel_rot_ours_deg": 175.97,
+    "rel_rot_vggt_deg": 178.73,
+    "rot_disagreement_deg": 18.84,
+    "baseline_dir_disagreement_deg": 11.01
+   }
+  },
+  "focal": {
+   "i40": {
+    "vggt_f_px": 1263.0,
+    "ours_f_px": 1920.3,
+    "ratio": 0.658
+   },
+   "i33": {
+    "vggt_f_px": 1327.2,
+    "ours_f_px": 2208.5,
+    "ratio": 0.601
+   }
+  }
+ },
+ "GSO-30 116890": {
+  "views": [
+   "i02",
+   "i04"
+  ],
+  "seconds": 86.3,
+  "pairs": {
+   "i02-i04": {
+    "rel_rot_ours_deg": 105.91,
+    "rel_rot_vggt_deg": 99.74,
+    "rot_disagreement_deg": 6.76,
+    "baseline_dir_disagreement_deg": 9.5
+   }
+  },
+  "focal": {
+   "i02": {
+    "vggt_f_px": 3051.1,
+    "ours_f_px": 4291.4,
+    "ratio": 0.711
+   },
+   "i04": {
+    "vggt_f_px": 3245.0,
+    "ours_f_px": 3477.4,
+    "ratio": 0.933
+   }
+  }
+ },
+ "GSO-10 243101-HTI": {
+  "views": [
+   "i03",
+   "i01"
+  ],
+  "seconds": 85.2,
+  "pairs": {
+   "i03-i01": {
+    "rel_rot_ours_deg": 130.43,
+    "rel_rot_vggt_deg": 124.02,
+    "rot_disagreement_deg": 8.27,
+    "baseline_dir_disagreement_deg": 17.28
+   }
+  },
+  "focal": {
+   "i03": {
+    "vggt_f_px": 2596.3,
+    "ours_f_px": 2503.0,
+    "ratio": 1.037
+   },
+   "i01": {
+    "vggt_f_px": 2600.1,
+    "ours_f_px": 5200.1,
+    "ratio": 0.5
+   }
+  }
+ }
+}

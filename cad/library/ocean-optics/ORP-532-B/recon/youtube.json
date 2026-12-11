@@ -1,0 +1,10 @@
+{
+ "video_id": "TCz0WtCuGBs",
+ "url": "https://www.youtube.com/watch?v=TCz0WtCuGBs",
+ "privacy": "unlisted",
+ "title": "Ocean Optics ORP-532-B Raman probe with ORP-LWD-47: reconstruction render",
+ "uploaded": "2026-12-10",
+ "made_by": "recon/render.py clip at c015ea4 (turntable with the LWD-47, barrel swap, kit-label variant; 15 s, 1280 x 720)",
+ "playlist": "Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token cannot edit playlists)",
+ "note": "The clip was rendered at c015ea4, before the plug-detail fits (it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm nut; the model now has 30 flutes, a 2.45 mm pitch with an interlock lip, a 16.0 mm nut with a 2.1 mm plain ring, a 23.3 mm sleeve ending in a 3.4 mm taper, the sleeve holes and Ø5.0 cables instead of Ø4.0). render.png and turntable.gif in this folder show the final geometry (the commit is in their captions). The task asks for one clip, so it was not re-uploaded."
+}

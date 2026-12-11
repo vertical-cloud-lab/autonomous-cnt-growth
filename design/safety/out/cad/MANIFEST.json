@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T08:12:28Z",
-  "git_commit": "ddf272183b590810d994b1b4e038b92d3e914131",
+  "generated_utc": "2026-12-11T02:49:53Z",
+  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -51,9 +51,9 @@
     "cad/library/labconco/3924401",
     "cad/library/power-sonic/PS-1270F2"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render && /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render && CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet (SOURCES.md written by hand)",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -68,28 +68,28 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 5115,
-      "sha256": "067d7f2f3e3995685e50afaede5c1ec193846eeed8062b3e976d746210269383"
+      "bytes": 5274,
+      "sha256": "32c5fb5b1e864373a5b0cb3557886881aa02440007f77e06c1a6991d4b55ddb7"
     },
     {
       "path": "checks.md",
-      "bytes": 3949,
-      "sha256": "f446df178386063f32516cc08923bff7c405a81902c508505bf6643c1ae1281a"
+      "bytes": 3983,
+      "sha256": "4c5ebce2dceac86ef6408a2eab95058b25a64354937edc2fa381e321a4c67d04"
     },
     {
       "path": "library_fidelity.md",
-      "bytes": 10811,
-      "sha256": "c46e6ba6de432afe11b44551d1934acbc26cedf43c1165049338ea1d7c722e90"
+      "bytes": 12030,
+      "sha256": "831ed0621062ede72dd82ad75e858ab67c3dcc3e747f19cb2bae44c8d911b4c6"
     },
     {
       "path": "library_renders.png",
-      "bytes": 722843,
-      "sha256": "1fe4ae6423270ff0a2eaad8373a6a6b98856814439d101cf602846c85c44a079"
+      "bytes": 737413,
+      "sha256": "380842d05816760e32341b49389dcd6e879a7537c1469f6d080d734bb4e6c54a"
     },
     {
       "path": "panel_checks.md",
       "bytes": 13767,
-      "sha256": "144c5a1d07c6a71d81c9815c3e60210720303b731f4a45a957504bad60328089"
+      "sha256": "902cc7cec3ca63e1938cd228c0b3ef916188664cb8c13e6337312444c5ec6b69"
     },
     {
       "path": "panel_parts.txt",
@@ -98,18 +98,18 @@
     },
     {
       "path": "panel_still.png",
-      "bytes": 199002,
-      "sha256": "3cee22f20c3a6fd4d7d008ad84e83eec61a9ba5459101bf7cdebb24396902492"
+      "bytes": 198777,
+      "sha256": "dfa48734e125c143e3ddd12410b6fe91b99f4430497fdde93f24a73a7a71f89b"
     },
     {
       "path": "panel_turntable.gif",
-      "bytes": 909282,
-      "sha256": "660df09492bb80ae1ebcfad84d9dec44861dbbb78cefad1864701118919db7f6"
+      "bytes": 908832,
+      "sha256": "60946136c086394ff00d7879df0e4dedc096cf824131a421022de87a3d157852"
     },
     {
       "path": "panel_turntable.mp4",
-      "bytes": 268558,
-      "sha256": "5f50dd01a2fa954bae3540aebd479b03196576f98ec3475dce1ad1ce670afb7a"
+      "bytes": 268656,
+      "sha256": "82f768564e7a224cb2700eee07f5e70e964125c663becf518f22b03fa9127f62"
     },
     {
       "path": "parts.txt",
@@ -117,24 +117,25 @@
       "sha256": "94bcb7c0f6ff4ec44110bfc68a7cf522020e8eba22a68cfbf36ffaec46b72102"
     },
     {
-      "path": "safety_layout_revB.step",
-      "bytes": 6495940,
-      "sha256": "d97feafd2b57a8afb3e1100f4eb9c9cc7058d9f81594ff3581c90e5ef8db6479"
+      "path": "safety_layout_revB.step.gz",
+      "bytes": 4794554,
+      "sha256": "40e116c13bf9616ee2815695b8649c03c7285fee9d13d28a6686b413ae6fd92d"
     },
     {
       "path": "safety_layout_still.png",
-      "bytes": 228018,
-      "sha256": "63fdd9629a371233a81c0ee263d6a912ce63d91ec7205cc1a3d7c8efdb5ebac1"
+      "bytes": 227993,
+      "sha256": "f8e665488626918b4b26f94a5b87afa700fb44f9a87af693d9ce03282a20b6e8"
     },
     {
       "path": "safety_layout_turntable.gif",
-      "bytes": 1221028,
-      "sha256": "7a7a0f6c33b34286d5becaa3fa4e647f9a81de1504ebfff664b16caeb1986215"
+      "bytes": 1219532,
+      "sha256": "cae1e9ce86a1c98319695a5ecae6fb99bf9dc113109e9fb468e3115b80bcd1ea"
     },
     {
       "path": "safety_layout_turntable.mp4",
-      "bytes": 232743,
-      "sha256": "e23351954676b9b68bd2caa32078008b642a1e72efb51d75b7daccb72d230e77"
+      "bytes": 232852,
+      "sha256": "e286f3d568b4f87e6e1888cdd9de0fa68d7cd3a25bd76835526ca84cb927cd41"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at 46ee2ab with the robotics and safety changes not yet committed; those sources were committed unchanged in ddf279b, together with these outputs. Since then libcad changed only in its vendor-file path (unused under CNT_VENDOR_CAD=off) and 2283T1 only in its fidelity note's wording, which the sheet does not print. model.py writes the layout STEP gzipped (safety_layout_revB.step.gz)."
 }

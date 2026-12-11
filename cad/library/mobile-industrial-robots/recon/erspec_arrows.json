@@ -1,0 +1,239 @@
+{
+ "what": "The ER-FLEX spec sheet's dimension arrows (516, 560, 580, 800 and 357 mm), back-projected through the spec render's",
+ "registration": {
+  "scale": 0.85784,
+  "offset_px": [
+   24.81,
+   -974.06
+  ],
+  "inliers": 159,
+  "rms_px": 0.452
+ },
+ "camera": {
+  "source": "jointfit.py, view erspec",
+  "f_px": 4051.7
+ },
+ "arrows": {
+  "516": {
+   "tips_img_px": [
+    [
+     545.8,
+     1478.2
+    ],
+    [
+     178.6,
+     1543.5
+    ]
+   ],
+   "deck_left_edge y=-275.9": {
+    "tips_mm": [
+     [
+      -98.1,
+      -275.9,
+      390.8
+     ],
+     [
+      379.6,
+      -275.9,
+      378.2
+     ]
+    ],
+    "length_mm": 477.8,
+    "ratio_to_label": 0.926
+   },
+   "deck_top z=357": {
+    "tips_mm": [
+     [
+      -249.9,
+      -445.4,
+      357.0
+     ],
+     [
+      301.9,
+      -380.1,
+      357.0
+     ]
+    ],
+    "length_mm": 555.6,
+    "ratio_to_label": 1.077
+   }
+  },
+  "560": {
+   "tips_img_px": [
+    [
+     580.7,
+     1479.4
+    ],
+    [
+     937.5,
+     1537.7
+    ]
+   ],
+   "tower_front x=-92.3": {
+    "tips_mm": [
+     [
+      -92.3,
+      -214.9,
+      396.5
+     ],
+     [
+      -92.3,
+      290.8,
+      392.7
+     ]
+    ],
+    "length_mm": 505.7,
+    "ratio_to_label": 0.903
+   },
+   "deck_top z=357": {
+    "tips_mm": [
+     [
+      -270.9,
+      -410.9,
+      357.0
+     ],
+     [
+      -252.9,
+      143.2,
+      357.0
+     ]
+    ],
+    "length_mm": 554.4,
+    "ratio_to_label": 0.99
+   }
+  },
+  "580": {
+   "tips_img_px": [
+    [
+     187.9,
+     1922.4
+    ],
+    [
+     555.1,
+     2019.1
+    ]
+   ],
+   "front x=400": {
+    "tips_mm": [
+     [
+      400.0,
+      -239.6,
+      15.7
+     ],
+     [
+      400.0,
+      289.3,
+      25.6
+     ]
+    ],
+    "length_mm": 529.0,
+    "ratio_to_label": 0.912
+   },
+   "floor z=0": {
+    "tips_mm": [
+     [
+      363.4,
+      -288.5,
+      0.0
+     ],
+     [
+      339.8,
+      222.4,
+      0.0
+     ]
+    ],
+    "length_mm": 511.4,
+    "ratio_to_label": 0.882
+   }
+  },
+  "800": {
+   "tips_img_px": [
+    [
+     1112.3,
+     1883.9
+    ],
+    [
+     598.2,
+     2026.1
+    ]
+   ],
+   "side y=290": {
+    "tips_mm": [
+     [
+      -354.7,
+      290.0,
+      9.3
+     ],
+     [
+      349.4,
+      290.0,
+      9.1
+     ]
+    ],
+    "length_mm": 704.2,
+    "ratio_to_label": 0.88
+   },
+   "floor z=0": {
+    "tips_mm": [
+     [
+      -383.2,
+      266.1,
+      -0.0
+     ],
+     [
+      328.0,
+      266.6,
+      0.0
+     ]
+    ],
+    "length_mm": 711.1,
+    "ratio_to_label": 0.889
+   }
+  },
+  "357": {
+   "tips_img_px": [
+    [
+     156.4,
+     1564.5
+    ],
+    [
+     156.4,
+     1907.2
+    ]
+   ],
+   "front x=400": {
+    "tips_mm": [
+     [
+      400.0,
+      -284.3,
+      359.2
+     ],
+     [
+      400.0,
+      -289.9,
+      21.6
+     ]
+    ],
+    "length_mm": 337.6,
+    "ratio_to_label": 0.946
+   },
+   "side y=-290": {
+    "tips_mm": [
+     [
+      395.8,
+      -290.0,
+      358.0
+     ],
+     [
+      400.0,
+      -290.0,
+      21.6
+     ]
+    ],
+    "length_mm": 336.5,
+    "ratio_to_label": 0.942
+   }
+  }
+ },
+ "reading": "The control arrows come out 5 to 12 % shorter than their labels (580: 511 to 529, 800: 704 to 711, 357: 337, from 22 mm above the floor to the deck top), so the drawn arrows are illustrative, not to scale. The 516 arrow runs from 6 mm in front of the tower's front face to 10 mm short of the deck's front edge on the deck-edge plane (478 mm): it spans the same two features the joint fit puts 482 +/- 4 apart. The render shows 482 between them; the label's 516 would need the tower's front to be recessed by about 34 mm at the deck, which no view shows."
+}

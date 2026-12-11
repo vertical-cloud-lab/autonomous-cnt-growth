@@ -1,4 +1,4 @@
-# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+# Written by cad/library/swagelok/_write_yaml.py from build.py, _evidence.py and design/growth/bom.csv; edit those, not this file.
 part_number: 6LVV-DPLS4
 vendor: Swagelok
 vendor_slug: swagelok
@@ -18,57 +18,303 @@ frame: Flow axis X (inlet -X, outlet +X; the body arrow points +X), actuator or 
   bottom) at z = -11.18 facing -Z.
 vendor_cad:
   terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
-    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
-    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings and
+    product photos are Swagelok''s copyright: read and rendered in /tmp only, never committed.'
   files: []
 drawing:
-  url: https://www.swagelok.com/downloads/webcatalogs/zh/ms-01-165.pdf
-  note: Swagelok MS-01-165 rev P, Diaphragm Valves, DP series (zh-CN edition; the en link redirects)
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf
+  note: Swagelok MS-01-165 rev P (January 2023), DP Series Diaphragm Valves
+sources:
+- what: Swagelok MS-01-165 rev P (January 2023), DP Series Diaphragm Valves, p. 5 table and drawings
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf
+  gives: H 2.46 in. (6LVV-DPS4-), actuator 1.49 in. dia, 3.38 in. body bottom to actuator top, 0.44 in. flow centerline,
+    lockout handle 3.73 / 4.07 in. open / locked, padlock hole 0.33 in., body 1.06 in. square with four M5 x 0.8
+    holes 0.25 in. deep on a 1.00 in. circle
+  confidence: high
+- what: Swagelok MS-01-165 rev P (January 2023), DP Series Diaphragm Valves, p. 5 drawings
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf
+  gives: 'side-view outlines (pneumatic and lockout) read with a fitted camera: neck, plate, bonnet hex, ring, handle
+    blocks'
+  confidence: high (+-0.5 mm)
+- what: Swagelok MS-01-165 rev P (January 2023), DP Series Diaphragm Valves, p. 8
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf
+  gives: 'options: -C normally closed, -O normally open, -CM-2 factory-assembled indicator switch, L integral lockout
+    handle'
+  confidence: high
+- what: Swagelok product image '6LVV-DPS4-C' (1024 x 1024, one three-quarter view on white; never committed)
+  url: https://www.swagelok.com/assets/images/product_images/large/6LVV-DPS4-C.jpg?impolicy=product
+  gives: 'the exact pneumatic valve: actuator cap seam, top fillet, air inlet and its two holes; silhouette check'
+  confidence: high
+- what: Swagelok product image '6LVV-DPLFR4-P' (1024 x 1024, one three-quarter view on white; never committed)
+  url: https://www.swagelok.com/assets/images/product_images/large/6LVV-DPLFR4-P.jpg?impolicy=product
+  gives: 'the lockout handle (same handle, VCR ends): raised insert, side slot, lock plate'
+  confidence: medium
+- what: Swagelok product image '6LVV-DPLVR4-P' (1024 x 1024, one three-quarter view on white; never committed)
+  url: https://www.swagelok.com/assets/images/product_images/large/6LVV-DPLVR4-P.jpg?impolicy=product
+  gives: the lockout handle from another angle (VCR ends)
+  confidence: medium
+- what: Swagelok MS-02-494 (February 2025), DP indicator-switch kits (read by a research subagent)
+  url: ''
+  gives: '-CM-2: single-pole single-throw switch, 1/4 A at 115 V (ac), 24 in. (61 cm) leads, jam nut; no dimensions'
+  confidence: medium
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
+    pp. 14-57
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: D 0.60 in. (nut back face to tube stop, finger-tight), E 0.19 in. minimum bore, nut 9/16 in. hex x 0.50
+    in.; every table value used exactly
+  confidence: high
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, p. 17 art
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: the joint cutaway (nut, front and back ferrules, camming mouth, tube stop, socket, 7/16-20 threads) as
+    vector polygons, read exactly and mapped to mm
+  confidence: high (calibrated, +-0.25 mm)
+- what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, p. 70
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  gives: 'make-up: 1-1/4 turns from finger-tight for 1/4 in. and larger'
+  confidence: high
+- what: ASME B1.1 unified inch screw threads, 7/16-20 UNF class 2A/2B (the standard; no copy committed)
+  url: ''
+  gives: thread major and minor diameters (the body and nut threads are drawn as 60 deg rings on these)
+  confidence: high
+- what: Swagelok MS-05-62 (2004), tube fitting make-up note (via a distributor; read by a research subagent)
+  url: ''
+  gives: 'nut travel 0.050 in. per turn (= the 1.27 mm pitch) and 0.0625 in. at 1-1/4 turns: agrees with the model''s
+    1.5875 mm advance'
+  confidence: medium
+- what: US3103373A (Lennon and Zahuranec, 1963) and US7066496B2 (Williams and Bennett), two-ferrule fitting patents
+  url: https://patents.google.com/patent/US3103373A
+  gives: camming-mouth and ferrule angles; the patents prefer a 20 deg camming surface (40 deg included) where the
+    p. 17 art measures 16.7 deg; the art is used (it is the product drawing), the conflict is recorded
+  confidence: medium (angles only)
+- what: Swagelok, 'Using Finite Element Analysis to Demonstrate the Different Parts of Swagelok Tube Fittings' (2015,
+    61 s, 540 x 360)
+  url: https://www.youtube.com/watch?v=0bjBZNxof6w
+  gives: 'axisymmetric section labeled nut, body, front and back ferrule, tube: finger-tight at 0:12.5, after the
+    1-1/4 turn pull-up at 0:20.0 (spoken at 0:20.7); confirms the order and shape of the parts (front ferrule a
+    long cone into the mouth, back ferrule hinged behind it). Schematic, size not stated: not used for dimensions'
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: Swagelok, 'How to Assemble Tube Fittings (1 in. and Under)' (2012, 304 s, 1280 x 720)
+  url: https://www.youtube.com/watch?v=jB_Nyje_HNE
+  gives: male connector cutaway render at 2:07.1 (nut with its turned collar, ferrules, bore and tube stop; a 1/4
+    NPT connector, the same one the MS-01-140 p. 17 art shows); '1-1/4 turns to the nine o'clock position' at 2:31.7;
+    the vise demonstration is a 1/2 in. fitting (gauge 810, 7/8 in. wrench, 2:39 to 2:57)
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: 'Swagelok Sales Service, ''Tech Clip: Components of a Swagelok Tube Fitting'' (2015, 92 s, 1280 x 720)'
+  url: https://www.youtube.com/watch?v=_7IOLogypSM
+  gives: nut, back and front ferrules and a body laid out at 0:31.2 and 0:36.2 (brass, probably 1/4 in., not stated);
+    a made-up 1/2 in. fitting side view at 0:13.3
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+- what: Swagelok, 'How to Know if a Fluid System Fitting Is Properly Installed' (2020, 63 s, 1920 x 1080)
+  url: https://www.youtube.com/watch?v=c5z9CBRar-Y
+  gives: the gap inspection gauge on a made-up nut-to-body gap at 0:38.8 and 0:44.8 (the 3/8 in. slot); 'three sizes,
+    1/4, 3/8, and 1/2 inch' at 0:28.0; the gap the model reports as gap_made_up
+  confidence: qualitative
+  fetched: through the lab Pi (exit network BYU), 2026-12-10; video and frames in /tmp only
+method: 'Catalog tables give every published dimension exactly. Features the tables do not give were read from the
+  catalogs'' own art: the MS-01-140 cutaways are vector art, so their polygons were read from the PDF and mapped
+  to mm by an orthographic camera with separate axial and radial scales fitted to the table dimensions; the other
+  catalogs'' drawings were rendered at 500 or 600 dpi and read the same way. The model was then checked against
+  every reference view it was not drawn from where possible: its section against the cutaway polygons, its silhouette
+  against the drawings, and its silhouette against Swagelok''s product photos through a fitted camera (SAM 2.1 masks).
+  See _evidence.py and RECONSTRUCTION.md.'
 reconstruction:
 - feature: end to end H, nuts finger-tight
   value_mm: 62.48
+  sd_mm: 0.13
   source: MS-01-165 p. 5 table, 6LVV-DPS4- (2.46 in.)
-  confidence: high
-- feature: body bottom to the actuator top (pneumatic)
-  value_mm: 85.85
-  source: MS-01-165 p. 5 drawing, 3.38 in.
-  confidence: high
-- feature: body bottom to the handle top, open / closed and locked (lockable)
-  value_mm: 94.74 / 103.4
-  source: MS-01-165 p. 5 drawing, 3.73 / 4.07 in.
-  confidence: high
-- feature: actuator and handle diameter
-  value_mm: 37.85
-  source: MS-01-165 p. 5 drawing, 1.49 in.
   confidence: high
 - feature: flow centerline above the mounting face
   value_mm: 11.18
+  sd_mm: 0.13
   source: MS-01-165 p. 5 drawing, 0.44 in.
   confidence: high
-- feature: body 1.06 in. square, four M5 x 0.8-6H holes 0.25 in. deep at 45 deg on a 1.00 in. circle
+- feature: body 1.06 in. square; four M5 x 0.8 holes 0.25 in. deep at 45 deg on a 1.00 in. circle
   value_mm: 26.92 sq; 6.4 deep; 25.4 BC
+  sd_mm: 0.13
   source: MS-01-165 p. 5 bottom view ('compatible with 10-32 screws')
   confidence: high
 - feature: tube stop from the center (H/2 - D)
   value_mm: 16.0
+  sd_mm: 0.1
   source: H from MS-01-165, D 0.60 in. from MS-01-140
   confidence: high
-- feature: body top, bonnet neck and hex, actuator neck
-  value_mm: 11.5; 21 dia to 15; 27 AF to 26.5
-  source: scaled from the MS-01-165 drawing at 300 dpi
-  confidence: medium
-- feature: padlock hole (lockable)
-  value_mm: 8.4
-  source: MS-01-165 p. 5 drawing, 0.33 in.
+- feature: body top; neck 24.0 dia to 12.0; plate 28.3 dia to 14.9 (heights above the flow axis)
+  value_mm: 10.0; 24.0; 28.3
+  sd_mm: 0.5
+  source: p. 5 pneumatic drawing read with the fitted camera (1.227 pt/mm)
   confidence: high
-- feature: indicator-switch housing (-CM-2)
-  value_mm: box, not dimensioned
-  source: 'no drawing in the catalog: drawn as a small box'
-  confidence: low (unconfirmed)
-- feature: normally-open green ring (-O)
-  value_mm: groove on the actuator
-  source: catalog photo convention
-  confidence: low (cosmetic)
+- feature: bonnet hex across flats, z 14.9 to 26.7; 1.2 mm vent hole on the front flat
+  value_mm: 27.9
+  sd_mm: 0.5
+  source: p. 5 drawing
+  confidence: high
+- feature: body bottom to the handle top, open / closed and locked
+  value_mm: 94.74 / 103.38
+  sd_mm: 0.13
+  source: MS-01-165 p. 5 drawing, 3.73 / 4.07 in.
+  confidence: high
+- feature: handle width; padlock hole; shackle minimum
+  value_mm: 37.85; 8.4; 4.6
+  sd_mm: 0.13
+  source: MS-01-165 p. 5, 1.49 / 0.33 / 0.18 in.
+  confidence: high
+- feature: 'handle profile: neck 19.0 dia to 30.4, skirt 30.0 to 39.6, double-D block 37.8 x 26 to 58.4, upper block
+    31.0 to 72.7, tab 17.6 tapered to 6.2'
+  value_mm: 19.0; 30.0; 37.8; 31.0; 17.6
+  sd_mm: 0.3
+  source: p. 5 lockout drawing, fitted camera (10.28 x 10.35 px/mm at 600 dpi)
+  confidence: high
+- feature: raised lockout insert, side slot, lock plate filling the hole's middle
+  value_mm: '-'
+  sd_mm: 1.5
+  source: photos 6LVV-DPLFR4-P and -DPLVR4-P
+  confidence: medium
+- feature: 'joint: insertion D, tube stop to nut back face (finger-tight)'
+  value_mm: 15.24
+  sd_mm: 0.0
+  source: MS-01-140 tables, 0.60 in.
+  confidence: high
+- feature: 'joint: nut hex across flats x length'
+  value_mm: 14.29 x 12.70
+  sd_mm: 0.0
+  source: MS-01-140, 9/16 in. x 0.50 in.
+  confidence: high
+- feature: 'joint: nut front face from the stop (finger-tight)'
+  value_mm: 2.54
+  sd_mm: 0.05
+  source: D - L; p. 17 art 2.57
+  confidence: high
+- feature: 'joint: nut hex corners between the 30 deg chamfers (z from the stop)'
+  value_mm: 3.11 to 11.85
+  sd_mm: 0.1
+  source: p. 17 art
+  confidence: high
+- feature: 'joint: nut collar radius behind the hex, drive-cone shoulder, last thread ridge'
+  value_mm: 7.16; 12.62; 10.00
+  sd_mm: 0.1
+  source: p. 17 art (7.16, 12.64, 10.00)
+  confidence: high
+- feature: 'joint: body socket end face from the stop'
+  value_mm: 8.0
+  sd_mm: 0.1
+  source: p. 17 art 8.03
+  confidence: high
+- feature: 'joint: camming mouth half-angle, through (z 4.74, r 3.15)'
+  value_mm: 16.7 deg
+  sd_mm: 1 deg
+  source: 'p. 17 art (patents prefer 20 deg: conflict recorded)'
+  confidence: medium
+- feature: 'joint: front ferrule: length, largest OD'
+  value_mm: 5.25; 9.24
+  sd_mm: 0.08
+  source: p. 17 art polygon
+  confidence: high
+- feature: 'joint: back ferrule: length, largest OD'
+  value_mm: 2.40; 9.32
+  sd_mm: 0.08
+  source: p. 17 art polygon
+  confidence: high
+- feature: 'joint: threads: 7/16-20 UNF, external 11.05 / 9.52, internal 11.20 / 9.75 (major / minor)'
+  value_mm: 1.27 pitch
+  sd_mm: 0.05
+  source: ASME B1.1 2A/2B; drawn as rings, the nut's ridges in the body's grooves
+  confidence: high (diameters), cosmetic (rings, not a helix)
+- feature: 'joint: thread runout behind the stop, relief radius'
+  value_mm: -0.68; 4.65
+  sd_mm: 0.15
+  source: p. 17 art
+  confidence: medium
+- feature: 'joint: made up: nut advance 1-1/4 turns'
+  value_mm: 1.5875
+  sd_mm: 0.0
+  source: MS-01-140 p. 70 x 1.27 mm pitch (MS-05-62 agrees)
+  confidence: high
+validation:
+  views:
+  - id: MS-01-165 p. 5 lockout drawing
+    kind: side view, 600 dpi render, handle closed and locked (top 92.2); VCR ends excluded (|x| > 13.6 mm below
+      z 12)
+    camera:
+      model: orthographic, two scales
+      sx_px_per_mm: 10.2754
+      sy_px_per_mm: 10.3472
+      aspect: 0.9931
+    iou: 0.969
+    outline_rms_px: 5.15
+    outline_rms_mm: 0.499
+    outline_p95_px: 15.0
+    note: 'residual: the bonnet hex sits about 1 mm lower in this drawing than in the pneumatic one (the model follows
+      the pneumatic drawing)'
+  - id: photo 6LVV-DPLFR4-P
+    kind: 'product photo of the same lockout handle on a valve with VCR ends (ends excluded on both sides: model
+      |x| > 13.6 mm below z 12, and the photo''s pixels where that region projects)'
+    image_px:
+    - 1024
+    - 1024
+    camera:
+      model: perspective (weak)
+      az_deg: 22.46
+      el_deg: 6.04
+      roll_deg: -0.11
+      scale_px_per_mm: 9.211
+      f_px: not identified (IoU 0.928 to 0.931 from f 1,800 px to orthographic)
+    iou: 0.931
+    outline_rms_px: 14.08
+    outline_rms_mm: 1.528
+    outline_p95_px: 37.0
+    mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.91 (the threshold mask takes in the shadow)
+    note: 'handle open. Conflict: the photo''s open handle ends in a full-width rounded top with the padlock slot
+      near it, where the model (drawn from the closed-and-locked drawing) has a narrower tapered tab above a block
+      that stops at z 72.7. The upper 11 mm of the open handle is uncertain (+-3 mm in width); its height (83.56)
+      is the catalog''s.'
+  joint:
+    reference: MS-01-140 p. 17 joint cutaway (vector art)
+    camera:
+      model: orthographic, two scales
+      axial_pt_per_mm: 2.3974
+      radial_pt_per_mm: 2.2804
+      aspect: 1.051
+      calibrated_on: D 0.60 in. and nut L 0.50 in. (axial); nut 9/16 in. hex across corners, the 1/4 in. tube and
+        the 7/16 in. thread (radial)
+      residuals_mm: D and L 0.02 to 0.03; across corners, tube OD and thread 0.02 to 0.10
+    components:
+    - part: nut
+      iou: 0.943
+      outline_rms_mm: 0.165
+      outline_max_mm: 0.565
+      outline_rms_px_at_art: 4.95
+    - part: front ferrule
+      iou: 0.904
+      outline_rms_mm: 0.049
+      outline_max_mm: 0.08
+      outline_rms_px_at_art: 1.47
+    - part: back ferrule
+      iou: 0.913
+      outline_rms_mm: 0.045
+      outline_max_mm: 0.075
+      outline_rms_px_at_art: 1.34
+    - part: body socket and stop (z > -2.4 from the stop)
+      iou: 0.876
+      outline_rms_mm: 0.105
+      outline_max_mm: 0.24
+      outline_rms_px_at_art: 3.16
+    note: 'Section in the plane through two hex corners. The ferrules'' IoU is low only because they are thin: their
+      outlines sit 0.05 mm off the art, which is the deliberate 0.05 mm radial clearance (CLR) that keeps the tube,
+      ferrules and body from touching in the model. The ''px_at_art'' column is at 300 dpi.'
+intrinsics:
+- view: MS-01-165 p. 5 lockout drawing
+  model: orthographic, two scales
+  sx_px_per_mm: 10.2754
+  sy_px_per_mm: 10.3472
+- view: photo 6LVV-DPLFR4-P
+  model: perspective (weak)
+  scale_px_per_mm: 9.211
+  f_px: not identified (IoU 0.928 to 0.931 from f 1,800 px to orthographic)
+  distortion: taken as zero (not identifiable from one silhouette)
+  principal_point: not separable from the part's image offset (weak perspective); not reported
 datums:
   ports:
     inlet:
@@ -85,6 +331,27 @@ datums:
       - -31.242
       - 0.0
       - 0.0
+      nut_front:
+      - -18.542
+      - 0.0
+      - 0.0
+      nut_flats:
+      - - -19.112
+        - 0.0
+        - 0.0
+      - - -27.852
+        - 0.0
+        - 0.0
+      body_face:
+      - -13.462
+      - 0.0
+      - 0.0
+      gap_finger_tight: 5.08
+      gap_made_up: 3.4925
+      makeup_advance: 1.5875
+      thread_engagement:
+        finger_tight: 5.46
+        made_up: 7.0475
     outlet:
       stop:
       - 16.002
@@ -99,6 +366,27 @@ datums:
       - 31.242
       - 0.0
       - 0.0
+      nut_front:
+      - 18.542
+      - 0.0
+      - 0.0
+      nut_flats:
+      - - 19.112
+        - 0.0
+        - 0.0
+      - - 27.852
+        - 0.0
+        - 0.0
+      body_face:
+      - 13.462
+      - 0.0
+      - 0.0
+      gap_finger_tight: 5.08
+      gap_made_up: 3.4925
+      makeup_advance: 1.5875
+      thread_engagement:
+        finger_tight: 5.46
+        made_up: 7.0475
   mount_face:
     point:
     - 0.0
@@ -109,51 +397,62 @@ datums:
     - 0.0
     - -1.0
     holes_M5x0.8_6.4deep:
-    - - 8.98
-      - 8.98
-    - - -8.98
-      - 8.98
-    - - -8.98
-      - -8.98
-    - - 8.98
-      - -8.98
+    - - 8.9803
+      - 8.9803
+    - - -8.9803
+      - 8.9803
+    - - -8.9803
+      - -8.9803
+    - - 8.9803
+      - -8.9803
+  bonnet_hex:
+    af: 27.9
+    z:
+    - 14.9
+    - 26.7
   top: 83.566
   air_inlet_1/8NPT: null
+  top_locked: 92.202
+  handle_swept_diameter: 37.846
 joints:
 - '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
-  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns (1.5875 mm of nut travel); gap-gauge with
+  MS-IG-468. drawing(advance=1.5875) gives the made-up state.'
 - 'Mounting: four M5 x 0.8 screws, 6.4 mm thread depth, from behind the panel through a spacer (groups/gas.py) or
   from under the deck.'
-- 'Manual: quarter turn; lock out with a padlock through the 8.4 mm hole.'
+- 'Manual: quarter turn; lock out with a padlock through the 8.4 mm hole (drawing(locked=True) raises the tab to
+  92.2).'
 fidelity:
-  compared_to: Swagelok MS-01-165 rev P, Diaphragm Valves, DP series (zh-CN edition; the en link redirects)
+- feature: end to end H, nuts finger-tight
+  drawing_mm: 62.484
+  model_mm: 62.484
+  diff_pct: 0.0
+  measured: probe along the flow axis through the nuts
+- feature: body bottom to the top of the handle (open)
+  drawing_mm: 94.742
+  model_mm: 94.742
+  diff_pct: 0.0
+  measured: bbox height
+- feature: body square (bottom view)
+  drawing_mm: 26.924
+  model_mm: 26.924
+  diff_pct: 0.0
+  measured: slice 1 mm above the mounting face
+- feature: flow centerline above the mounting face
+  drawing_mm: 11.176
+  model_mm: 11.176
+  diff_pct: 0.0
+  measured: bbox bottom
+- feature: handle diameter (swept)
+  drawing_mm: 37.846
+  model_mm: 37.8
+  diff_pct: -0.12
+  measured: slice through the handle's lower block (its width; the block is a double-D)
+fidelity_summary:
+  compared_to: Swagelok MS-01-165 rev P (January 2023), DP Series Diaphragm Valves
   source_used: drawing
-  result:
-  - feature: end to end H, nuts finger-tight
-    catalog_mm: 62.484
-    model_mm: 62.484
-    diff_pct: 0.0
-    measured: probe along the flow axis through the nuts
-  - feature: body bottom to the top of the handle (open)
-    catalog_mm: 94.742
-    model_mm: 94.742
-    diff_pct: 0.0
-    measured: bbox height
-  - feature: body square (bottom view)
-    catalog_mm: 26.924
-    model_mm: 26.924
-    diff_pct: 0.0
-    measured: slice 1 mm above the mounting face
-  - feature: flow centerline above the mounting face
-    catalog_mm: 11.176
-    model_mm: 11.176
-    diff_pct: 0.0
-    measured: bbox bottom
-  - feature: handle diameter
-    catalog_mm: 37.846
-    model_mm: 37.846
-    diff_pct: 0.0
-    measured: slice through the handle
-  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
-not_faithful: internal diaphragm and seat not drawn (bores only)
+  rule: every published dimension matched (diff 0 within rounding); mating and envelope within 1 %
+not_faithful: 'open handle''s top: the product photo shows a full-width rounded top where the model has the locked-state
+  drawing''s narrower tab (upper 11 mm uncertain, +-3 mm in width; heights are the catalog''s); internal diaphragm,
+  seat and passages not drawn (bores only); threads drawn as rings'
 render: render.png (cad/library/swagelok/_write_yaml.py --render)

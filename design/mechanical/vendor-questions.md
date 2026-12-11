@@ -62,3 +62,9 @@ questions 6 to 8 (not sent). (RISK-520; RISK-516)
 [`outreach/mechanical/netzsch-tma-growth-gas.txt`](../../outreach/mechanical/netzsch-tma-growth-gas.txt)
 now also asks for the external dimensions or site-preparation sheet (hoist travel, sample height with
 the furnace raised) and whether Proteus or an outside program can raise the hoist and start a method.
+
+The reconstruction (run 5, PR 40) adds five layout and loading questions, drafted in
+[`outreach/mechanical/netzsch-tma-integration-questions.txt`](../../outreach/mechanical/netzsch-tma-integration-questions.txt)
+(not sent): what the 650 mm height is measured to, the hoist's full travel, whether the swivel can be
+driven or held part way, where the gas and power connections are (and the H2Secure tube's length), and the
+H2Secure gas path on the Supreme.

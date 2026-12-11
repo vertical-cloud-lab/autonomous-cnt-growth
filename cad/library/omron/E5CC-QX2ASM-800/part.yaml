@@ -2,22 +2,107 @@ part_number: "E5CC-QX2ASM-800"
 vendor: DigiKey
 manufacturer: Omron Automation and Safety
 description: >-
-  Omron E5CC-QX2ASM-800: 48 x 48 mm (1/16 DIN) temperature controller, used as an independent over-temperature limit (DigiKey E5CC-QX2ASM-800-ND). Door mounted.
+  Omron E5CC-QX2ASM-800: 48 x 48 mm (1/16 DIN) temperature controller, screw terminals, used as an independent
+  over-temperature limit (DigiKey E5CC-QX2ASM-800-ND). Door mounted.
 link: https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140
 price_usd: {value: 355.32, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G83"}
 used_in: [design/growth controls (groups/controls.py)]
+units: mm
 frame: >-
-  Panel frame: the door's outer face at z = 0, +Z out of the door (toward the operator), the body behind the panel at z < 0; X, Y across the face.
+  Panel frame: the panel's (door's) outer face at z = 0, +Z out of the panel toward the operator, X to the right
+  and Y up when facing the front; the body is behind the panel at z < 0.
+fidelity_note: "The maker's IGES (cached privately; PR 40 integration pass) draws the bezel and its packing as one 5.0 mm block and the key strip 1.0 mm proud of the bezel front, where this reconstruction keeps the keys inside the rim (side view), so its box is 1.1 mm deeper. Registered on the bezel's back face (the panel face): the 48 x 48 bezel, the 44.8 body, the depth to the terminals (0.13 mm apart) and the adapter's 58 mm match."
 vendor_cad:
   terms: >-
-    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
-  files: []
+    No vendor STEP read for this part: Omron's CAD downloads need a sign-in and its dimension page returns 403 to
+    the runner; runs never sign in. The reconstruction is from the datasheet's vector drawing and a video frame below.
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "E5CC.igs", sha256: a8c2346e2aa458d8ba19a5ac45f891b28880e6c7e65eee3938335048352b37e8, surfaces_only: true, to_part_frame: {translate: [0.0, 0.0, 1.009]}}
   reference: []
   drawing:
-    url: https://www.ia.omron.com/products/family/3101/dimension.html
-reconstruction:
-  - {feature: "front", value_mm: "48 x 48", source: "Omron (48 x 48 mm DIN size)", confidence: high}
-  - {feature: "body depth", value_mm: "60 (Omron feature page) / 72.1 panel depth (RS listing); 72.1 drawn", source: "search snippets of Omron and RS pages (Omron's dimension page returns 403 to the runner)", confidence: medium}
-  - {feature: "cutout", value_mm: "45 x 45", source: "Omron E5 family manuals", confidence: medium}
-  - {feature: "bezel thickness, body section", value_mm: "4.0, 44.8", source: "agent estimates", confidence: low}
-datums: "see build.py DATUMS (same numbers)"
+    url: https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf
+    page: 14
+    note: Omron datasheet CSM_E5_C-800_H179-E1_5_5 (E5CC-800), Dimensions, vector PDF
+sources:
+- {id: S1, what: "Omron E5CC-800/E5CC-B-800/E5CC-U-800 datasheet (CSM_E5_C-800_H179-E1_5_5, 20 pp.), Dimensions p. 14", url: "https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf",
+  sha256: 64e0dfb17ccd167f10ff1122aa3cdff1268f7eb302b9c7c1f6e711b6358b1114,
+  gives: "front, side (with the E53-COV17 terminal cover) and rear views as vector paths; 48 x 48, 4, 1 (packing), 60, 73.1 (with cover), 44.8, 48.8 (cover), 58 (adapter), panel cutout 45 +0.6/0, 60 min. vertical pitch, panel 1 to 5 thick; terminal numbering", confidence: high}
+- {id: S2, what: "Omron E5_C series brochure", url: "https://www.farnell.com/datasheets/2962629.pdf", gives: "same 48 x 48 front and key set across the family; not used for numbers", confidence: medium}
+- {id: S3, what: DigiKey E5CC-QX2ASM-800-ND, url: "https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140", gives: "price, stock; 48 x 48 attributes", confidence: high}
+- {id: V1, what: "Omron, E5CC getting-started video", url: "https://www.youtube.com/watch?v=uhs0oq_tD6c",
+  gives: "straight-on front of a panel-mounted E5CC throughout (854 x 480, about 4 px/mm); frame at 0:36 used", confidence: medium,
+  frames: ["0:36 front_straight"]}
+- {id: V2, what: "EPSTEC, E5CC RX2ASM 800 Omron digital temperature controller (product clip)", url: "https://www.youtube.com/watch?v=4DD5BkDlc2Q",
+  gives: "a loose E5CC-RX2ASM-800 with its adapter fitted and no panel, seen from above the front-left corner (1920 x 1080, about 9 px/mm at the bezel): the bezel depth, body top, terminal block and adapter in one oblique view; frame at 0:07.50 used", confidence: medium,
+  frames: ["0:07.50 (frame 450 at 60 fps) oblique_front_left_above"]}
+dimensions:
+- {name: bezel, value_mm: "48.0 x 48.0", source: S1, confidence: high}
+- {name: bezel thickness, value_mm: 4.0, source: S1, confidence: high}
+- {name: packing (Y92S-P8, in the box), value_mm: 1.0, source: S1, confidence: high}
+- {name: bezel back face to the rear of the terminal block, value_mm: 60.0, source: S1, confidence: high, note: "59.0 behind the panel's outer face"}
+- {name: bezel back face to the rear of the E53-COV17 cover, value_mm: 73.1, source: S1, confidence: high, note: "72.1 behind the panel's outer face; the cover is sold separately (not in BOM G83)"}
+- {name: body section, value_mm: "44.8 x 44.8", source: S1, confidence: high}
+- {name: terminal cover section, value_mm: "48.8 x 48.8", source: S1, confidence: high}
+- {name: adapter height over its bars, value_mm: 58.0, source: S1, confidence: high}
+- {name: panel cutout, value_mm: "45.0 +0.6/0 square", source: S1, confidence: high}
+- {name: bezel corner radius, value_mm: 3.2, uncertainty_mm: 0.3, source: "S1 front view (best IoU of 2.6, 3.2)", confidence: medium}
+- {name: "face inset (left, right, top, bottom from the center)", value_mm: "22.55, 22.55, 22.7, 20.0", uncertainty_mm: 0.3, source: "S1 front view, vector paths", confidence: high, photo_check: "V1: 22.29, 22.46, 22.38, 19.88"}
+- {name: display window, value_mm: "x -18.9 to 17.55, y -10.9 to 16.9", uncertainty_mm: 0.3, source: "S1 front view", confidence: high, photo_check: "V1 rectified: lands on the photo's window"}
+- {name: "keys: five, x pitch, center height, size, proud", value_mm: "8.5 at x = -17 to 17, y = -17.15, 4.5 x 3.4, 0.35", uncertainty_mm: 0.3, source: "S1 front and side views", confidence: high, photo_check: "V1: x centers within 0.3 mm"}
+- {name: adapter, value_mm: "48.0 wide, 19.1 deep from the panel's back face, screws at (-20.6, 26.0) and (20.95, -26.2), heads 5.0 x 2.5 standing 4.9 behind the adapter", uncertainty_mm: 0.5, source: "S1 front, side and rear views (adapter width not dimensioned); the unit in V2 has its mirror image in x, which ADAPTER_HAND = mirrored builds (validation.adapter_hand)", confidence: medium}
+- {name: "adapter frame: outer height, setback behind the panel's back face", value_mm: "49.8, 3.75", uncertainty_mm: "0.3, 0.2", source: "S1 front view band to +/-24.95 and rear view to +/-24.7 (line centers after registration); side view frame front at u 7.64 against the panel's back face at 3.9", confidence: medium}
+- {name: "adapter bars: inner edge, span, lug-end round", value_mm: "25.8 (bars 3.2 to the 58 envelope); upper part x -24.0 to 17.1, lower strip x -12.9 to 17.1 (bottom bar point-mirrored); R 3.0", uncertainty_mm: "0.2, 0.3, 0.5", source: "S1: bar inner edge 25.95 (front), 25.69 (rear), 25.65 and 25.97 (side); the front view shows no edge between x -24 and -13, the strip between bar and frame open from -13 to 17", confidence: medium}
+- {name: "adapter web joining the bar's lug end to the frame", value_mm: "x -24.0 to -12.9, behind the setback", source: "S1 side view (no edge between bar and frame behind the setback) with the front and rear views (strip open from x -12.9 to 17.1)", confidence: low, note: "the one 3D reading that fits all three views; the web's depth is not drawn"}
+- {name: "housing steps behind the bezel: full section, mid housing, terminal block start", value_mm: "26.5, 44.1 tall, 53.1", uncertainty_mm: 0.4, source: "S1 side view", confidence: medium}
+- {name: "terminals: columns x, top row y, pitch, M3 head", value_mm: "13.2, -0.3, -13.3; 17.4; 7.04 +/- 0.15; 5.5", source: "S1 rear view (its scale is 2 % off the front view's; values from the rear view's own scale)", confidence: medium}
+fidelity:
+  compared_to: "S1's published dimensions, measured on the built solids (bounding boxes per solid)"
+  checks:
+  - {name: bezel, stated_mm: "48.0 x 48.0", model_mm: "48.0 x 48.0", diff_pct: 0.0, mating: true}
+  - {name: bezel thickness, stated_mm: 4.0, model_mm: 4.0, diff_pct: 0.0, mating: false}
+  - {name: packing, stated_mm: 1.0, model_mm: 1.0, diff_pct: 0.0, mating: true}
+  - {name: depth from the bezel back face, stated_mm: 60.0, model_mm: 60.0, diff_pct: 0.0, mating: true}
+  - {name: depth with the cover, stated_mm: 73.1, model_mm: 73.1, diff_pct: 0.0, mating: true}
+  - {name: body section, stated_mm: 44.8, model_mm: 44.8, diff_pct: 0.0, mating: true, note: "fits the 45.0 cutout with 0.2 clearance"}
+  - {name: cover section, stated_mm: 48.8, model_mm: 48.8, diff_pct: 0.0, mating: false}
+  - {name: adapter height, stated_mm: 58.0, model_mm: 58.0, diff_pct: 0.0, mating: true}
+  result: every published dimension matched exactly
+validation:
+  drawing_silhouettes:
+    method: "S1 p. 14 rasterized per view at that view's own scale (front 0.99396, side 0.9965, rear 0.97589 pt/mm), outlines filled and opened (0.35 mm), compared with the CAD's orthographic silhouette; registration by whole-pixel shifts within 1 mm (recon/check_drawing.py). The side view is checked with the cover on and the panel drawn 2.9 thick, as Omron draws it; only the panel's hatching is erased (its front line closes the packing's outline and its back line is the adapter bars' front face)."
+    views:
+    - {view: "side (cover on)", iou: 0.9744, boundary_mean_mm: 0.346, boundary_p95_mm: 2.017, shift_mm: [-0.17, -0.17], note: "left: behind the adapter at the bottom (0.35 mm of mid housing, 44.1 vs 44.8) and the leader arrowheads that touch the outline"}
+    - {view: "side (cover on), earlier panel erase u 1.1 to 3.85", iou: 0.9642, boundary_mean_mm: 0.828, boundary_p95_mm: 4.841, shift_mm: [-0.17, -0.17], note: "same model; the wider erase opened the packing's and the bars' outlines, so the drawing mask left them empty"}
+    - {view: front, iou: 0.9937, boundary_mean_mm: 0.030, boundary_p95_mm: 0.167, shift_mm: [-0.08, -0.5], note: "includes the adapter bars, lugs and frame band above and below the bezel"}
+    - {view: rear, iou: 0.9731, boundary_mean_mm: 0.187, boundary_p95_mm: 0.417, shift_mm: [-0.08, -0.33], note: "the model's outline sits about 0.3 mm outside the drawing all round: the rear view's own scale (from its 44.8 arrows) is about 0.7 % smaller than the front view's"}
+    before_adapter_rework: "side 0.9517 (earlier erase), front 0.943, rear 0.9436: the frame was 48.0 tall from the panel, the bars 3.4 and only x -12.9 to 17.1 long"
+  video_frames:
+    method: "recon/check_photos.py with the corners in recon/photo_points.json: face rectified by the corner homography; keys measured by threshold (their lit upper part, so centers sit high) and the face-inset line by its brightest pixels; pinhole camera (principal point at the frame center, square pixels, no distortion) by a focal-length scan with PnP on the corners and keys; IoU of the CAD in front of the panel (z >= 0) against a SAM 2.1 mask of the bezel"
+    views:
+    - {view: "V1 0:36 front_straight", f_px: "not constrained (a straight-on, panel-mounted unit: within 0.5 px RMS from 340 to 10250)", reprojection_rms_px: 1.13, reprojection_max_px: 1.94, n_points: 9, iou: 0.9411, iou_at_short_f: 0.9606, boundary_mean_px: 2.35, scale_px_per_mm: 4.03,
+       face_features_mm: "face-inset line edges within 0.32 mm; key x centers within 0.3 mm; key y centers 0.4 to 0.5 mm high (lit upper part; key 5 merges with its arrow legend, 0.86)"}
+    - {view: "V2 0:07.50 oblique (front-left, above)", script: "recon/photo_oblique.py (reproduces recon/photo_oblique.json from its defaults)", method: "SAM 2.1 hiera small mask (box prompt); pinhole camera, principal point at the image center, square pixels, no distortion; deterministic orientation search, then a 6-DoF pose by silhouette IoU at each focal of a profile (warm starts outward from 1800 px); the adapter clipped (hand-traced outline, grown 8 px, left out of both masks; the model is bezel, packing and body); five key centers read by hand (+/-4 px) held out", angle_to_bezel_normal_deg: 65.8, camera_distance_mm: 159.4, f_px: 1500.0, f_range_px: [1500.0, 1800.0], f_profile: [[1200.0, 0.9293], [1500.0, 0.9473], [1800.0, 0.9458], [2200.0, 0.9344], [2700.0, 0.9241], [3300.0, 0.917], [4000.0, 0.911]], pose: {rvec: [-2.009, -0.6971, 0.9348], tvec_mm: [-27.28, 6.44, 161.44]}, iou: 0.9473, boundary_mean_px: 2.71, boundary_p95_px: 12.79, boundary_mean_mm: 0.288, boundary_p95_mm: 1.359, held_out: "five key centers", reprojection_rms_px: 6.18, reprojection_max_px: 10.2, reprojection_rms_mm: 0.657, key_errors_px: [1.26, 2.18, 4.39, 7.83, 10.2], iou_with_adapter: {0: 0.9551, -1: 0.9558}, adapter_screw: "the adapter screw in view back-projects to x 20.7, y 24.6 mm (upper right, facing the front); the model has (-20.6, 26.0) and (20.95, -26.2). The upper screw mirrored in x, (20.6, 26.0), reprojects 9.2 px from it, the modeled screws 235 and 375 px. The drawing's front and rear views agree with each other (screws upper left and lower right facing the front, mirrored in the rear view), so the reading stands. The screw in the frame has its head at the rear, backed out on this loose unit, so its adapter is not on back to front; half a turn about the unit's axis keeps the drawing's diagonal, and a quarter turn puts a screw 67 px from the one seen. So this unit's adapter has its screws on the other diagonal from the drawing. The model keeps the drawing; open (a second unit or Omron's own adapter drawing would settle it). The video's adapter is white", note: "the key errors grow along the row (1.3 to 10.2 px): the model's row reads about 2.6 % longer at a 66 deg view, within about 1.5 deg of pose; the terminal-block end sits up to about 1.4 mm outside the silhouette at the far corner"}
+  sfm:
+    script: "recon/sfm_multiview.py (writes recon/sfm_multiview.json; frames and models stay in /tmp)"
+    method: "pycolmap 4.2.1 on each of the four handheld shots of V2 (36 frames per shot, SIFT, exhaustive matching, incremental mapping, one self-calibrated SIMPLE_RADIAL camera per shot, the watermark masked); the carpet's texture carries it"
+    shots: "all 36 frames registered in every shot, 6.8k to 23.6k points, 0.37 to 0.63 px mean reprojection. Self-calibrated f: 1524 px on the approach from above the front-left corner (the shot of frame 450; an earlier run gave 1542, as RANSAC varies), 1559 and 1630 on the two side zooms, 1922 on the front pan (k1 0.18; the flattest shot, trusted least)"
+    focal_check: "the approach shot's 1524 to 1542 px agrees with the silhouette profile's 1500 (1500 to 1800) in photo_oblique.py, two independent estimates. Refitted at 1524 px the oblique frame gives IoU 0.948 (adapter clipped) and the keys 7.0 px RMS; at 1542, 0.947 and 5.4"
+    multiview: {reference: "SfM frame f023 = video frame 449, IoU 0.954 with the adapter in", frames_iou: {"321": 0.928, "354": 0.942, "388": 0.951, "421": 0.952, "483": 0.945, "516": 0.938}, scale_mm_per_sfm_unit: 8.243, scale_from_depth: 8.677, note: "the CAD placed once (the silhouette pose at the SfM focal) and carried to six other frames over 3.25 s by the SfM camera motion, one scale for all; the full model with the adapter, since only frame 450 has a traced adapter outline. The scale that maximizes the mean IoU is 5 % from the first value taken from the SfM points' depth (IoU 0.901 to 0.953 there). The outline stays on the unit across the shot; the worst frame (321, the farthest from the reference) is 0.928"}
+    not_done: "a point-to-surface comparison: only about 320 SfM points land on the unit, mostly on the body's top and the terminal end, which leaves scale and depth ambiguous; scaled and rigid ICP both drifted, so no number is claimed"
+  adapter_hand:
+    script: "recon/adapter_hand.py (writes recon/adapter_hand.json); build.py's ADAPTER_HAND builds Omron's adapter (drawing, the default) or its mirror image in x (mirrored)"
+    seen: "four shots of V2 show this unit's adapter mirrored from the drawing. Approach (0:07.50): a screw at the upper right, facing the front, head at the rear. Front pan (0:13): the lower-left screw's tip, the top bar from about x -15 to the right edge and the bottom bar from the left edge to about +17 (the drawing has -24 to 17.1 on top and -17.1 to 24 below). Side zooms (0:13.4 and 0:22.0): one screw on the near side of each, at the bottom with the front on the right and at the top with the front on the left; the drawn diagonal gives the opposite in both, whichever side is up"
+    silhouette: {frames: 8, mean_iou_drawing: 0.9457, mean_iou_mirrored: 0.9496, mirrored_better: 5, vote_mirrored_pixel_weighted: 0.689, per_frame_iou_drawing_mirrored_vote: {"450": [0.9561, 0.9664, 0.785], "449": [0.9543, 0.9647, 0.792], "321": [0.9277, 0.9193, 0.17], "354": [0.942, 0.9352, 0.268], "388": [0.9509, 0.9473, 0.398], "421": [0.9516, 0.9551, 0.613], "483": [0.9447, 0.9575, 0.832], "516": [0.9385, 0.9516, 0.839]}, note: "nothing refitted: frame 450 at photo_oblique.py's pose (fitted with the adapter clipped), the seven SfM frames at sfm_multiview.py's poses and scale (picked with the drawn adapter in, which if anything favors it). Mixed: frame 450 and the shot's last four frames favor the mirrored adapter (+0.004 to +0.013), its first three the drawn one (-0.004 to -0.008); the clip's adapter also differs in shape (its top bar is T-shaped), so the silhouettes alone do not settle it"}
+    decision: "the model keeps Omron's drawing (ADAPTER_HAND = drawing); set mirrored if the delivered unit matches the clip. The envelope, datums and screw access from behind the panel are the same either way"
+  targets: "envelope and mating features within 1 %: met (exact); visible features within 2 %: met (drawing IoU 0.973 to 0.994, frame features within 0.3 mm)"
+  not_faithful: "legends, LCD segments and the label are not drawn; the terminal screws are simplified; the adapter's latch springs are drawn as plain bars and the web's depth is a guess; the straight-on frame comes from a 480p video, so it cannot resolve features under 0.5 mm; the unit in V2 has the drawing's adapter mirrored in x (screws upper right and lower left, seen in four shots); the drawing is kept, and ADAPTER_HAND = mirrored builds the clip's version"
+datums:
+  panel_face: {origin: [0, 0, 0], normal: [0, 0, -1], cutout_mm: "45.0 +0.6/0", panel_t: "1 to 5 recommended; drawn for 1.9 (enclosure door)", note: "packing (1 mm) between the bezel and this face; 60 mm min. vertical center pitch when mounted separately"}
+  bezel_front: {origin: [0, 0, 5.0], normal: [0, 0, 1]}
+  rear_terminals: {origin: [0, 0, -59.0], normal: [0, 0, -1], note: "rear of the screw terminals; wiring needs room behind this"}
+  rear_with_cover: {origin: [0, 0, -72.1], normal: [0, 0, -1], note: "with the E53-COV17 terminal cover (not in BOM G83)"}
+  terminals: {columns_x: [13.2, -0.3, -13.3], rows_y: [17.4, 10.36, 3.32, -3.72, -10.76, -17.8], numbering: "x = +13.2: 1 to 6; x = -0.3: 13 to 18; x = -13.3: 7 to 12 (top to bottom)", screw: M3}
+render: render.png, made by cad/library/render_library.py
+turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
+reconstruction_note: RECONSTRUCTION.md

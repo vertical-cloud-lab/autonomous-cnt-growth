@@ -1,0 +1,22 @@
+{
+ "affine_p7_to_thesis": [
+  [
+   1.32691,
+   -0.00261,
+   -56.08146
+  ],
+  [
+   0.00225,
+   1.3301,
+   -78.68749
+  ]
+ ],
+ "scale_x": 1.3269,
+ "scale_y": 1.3301,
+ "y_over_x": 1.0024,
+ "y_over_x_sd": 0.0004,
+ "matches": 309,
+ "inliers": 277,
+ "median_residual_px": 0.308,
+ "reading": "y_over_x - 1 is how much taller for its width the thesis copy is than CI's web copy; 0.24 % means the two share an aspect, so P7 was not resized out of shape and its vertical scale comes from perspective (measure_p7.py)"
+}

@@ -5,8 +5,11 @@ Two references (neither file is committed; part.yaml cites both):
   front  TA's CAD wireframe, front view, in TA's video S4 (youtu.be/egR8QpDcZOg) at 0:33.8,
          frame 1280 x 720. Near-orthographic, so it fixes widths and heights.
   ghost  TA's ghosted CAD render on the DMA 850 page (S3, DMA850_Left-Ghost_CAD.jpg, 1414 x 1800,
-         sha256 12347f7c...), a 3/4 view from the front right.
-The camera is fitted only to landmarks on the centerline and the hood ("fit"), so the "test"
+         sha256 12347f7c...), a 3/4 view from the front right. It is a perspective render (the side
+         face's top and bottom edges converge) and cropped, so its camera is a pinhole with a free
+         principal point, fitted by validate_views.py to the render's silhouette and the six "fit"
+         landmarks and fixed here (GHOST_CAMERA). The front view stays orthographic, fitted here.
+Cameras use only landmarks on the centerline and the hood ("fit"), so the "test"
 landmarks (body sides, panel, bezel, screen, fittings, knobs) are a check, not an input. Pixels were
 picked by eye on a 2x or 3x zoom with a 10 px grid (about +/-2 px).
 
@@ -31,6 +34,13 @@ import build as B  # noqa: E402
 LIMIT_PCT = 2.0
 MIN_LEN_MM = 100.0
 PICK_PX = 2.0          # pixel picks are good to about +/-2 px; a length's 2-sigma band is 2*sqrt(2)*PICK_PX
+# TA's 3/4 render camera from validate_views.py: pinhole aimed at (0, 235, 270) with a free principal point,
+# fitted to the render's silhouette and the six "fit" landmarks with the model at depth 470, knob_y 175
+# (IoU 0.959, chamfer 12 px). (az deg, el deg, distance mm, roll deg, f px, cx, cy). The focal length trades
+# against distance (an f 7570 px / 2.8 m camera fits almost as well), so this is one consistent camera, not a
+# measurement of TA's lens. Refit with validate_views.py after any change to the body or furnace shape.
+GHOST_CAMERA = (19.06, 1.0, 1505.6, 1.18, 3817.2, 751.3, 904.9)
+GHOST_TARGET = (0.0, 235.0, 270.0)
 
 
 def _knob_tip(p: B.P, side: int = 1):
@@ -104,7 +114,7 @@ def views(p: B.P) -> dict:
         "front": {"size": (1280, 720), "src": "S4 youtu.be/egR8QpDcZOg at 0:33.8 (TA CAD wireframe, front)",
                   "guess": (0.0, 8.0, 1800.0), "landmarks": front},
         "ghost": {"size": (1414, 1800), "src": "S3 DMA850_Left-Ghost_CAD.jpg (TA ghosted CAD render, 3/4 view)",
-                  "guess": (22.0, 9.0, 2500.0), "landmarks": ghost},
+                  "camera": GHOST_CAMERA, "target": GHOST_TARGET, "landmarks": ghost},
     }
 
 
@@ -149,6 +159,57 @@ def _look(C, T, up=(0, 0, 1)):
     return np.vstack([r, np.cross(f, r), f])     # rows: right, down, forward
 
 
+def _keys(name, idx, X, U, uv, s):
+    keys = []
+    for label, a_, b_ in KEY_LENGTHS[name]:
+        i, j = idx[a_], idx[b_]
+        li, lm = float(np.linalg.norm(U[i] - U[j])), float(np.linalg.norm(uv[i] - uv[j]))
+        L3 = float(np.linalg.norm(X[i] - X[j]))
+        band = 2 * math.sqrt(2) * PICK_PX / s                    # mm, 2-sigma from the two picks
+        tol = max(LIMIT_PCT / 100 * L3, band)
+        dmm = L3 * (lm - li) / li
+        keys.append({"length": label, "model_mm": round(L3, 1), "ta_mm": round(L3 * li / lm, 1),
+                     "diff_pct": round(100 * (lm - li) / li, 2), "diff_mm": round(dmm, 1), "tol_mm": round(tol, 1),
+                     "checked": bool(L3 >= MIN_LEN_MM and "(fit)" not in label), "ok": bool(abs(dmm) <= tol)})
+    return keys
+
+
+def ghost_pose(v: dict):
+    """Camera center and rotation (rows right, down, forward) of a fixed look-at pinhole view."""
+    az, el, d, roll = v["camera"][:4]
+    T = np.array(v["target"], float)
+    a, e = math.radians(az), math.radians(el)
+    C = T + d * np.array([math.cos(e) * math.sin(a), -math.cos(e) * math.cos(a), math.sin(e)])
+    R = _look(C, T)
+    cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+    return C, np.vstack([cr * R[0] + sr * R[1], -sr * R[0] + cr * R[1], R[2]])
+
+
+def _fixed_pinhole(name, v, names, X, U, use):
+    """Pinhole fixed by validate_views.py (pose and intrinsics); nothing is fitted here."""
+    f, cx, cy = v["camera"][4:]
+    C, R = ghost_pose(v)
+    Xc = (X - C) @ R.T
+    uv = np.column_stack([f * Xc[:, 0] / Xc[:, 2] + cx, f * Xc[:, 1] / Xc[:, 2] + cy])
+    spx = f / Xc[:, 2]                              # px per mm at each landmark's depth
+    rows = []
+    for i, n in enumerate(names):
+        d = uv[i] - U[i]
+        rows.append({"landmark": n, "role": v["landmarks"][n][2], "ta_px": U[i].tolist(),
+                     "model_px": np.round(uv[i], 1).tolist(),
+                     "dx_mm": round(float(d[0] / spx[i]), 1), "dz_mm": round(float(-d[1] / spx[i]), 1)})
+    s = float(np.mean(spx))
+    keys = _keys(name, {n: i for i, n in enumerate(names)}, X, U, uv, s)
+    rms = float(np.sqrt(np.mean(np.sum((uv[use] - U[use]) ** 2, axis=1))))
+    fwd = R[2]
+    cam = {"model": "pinhole", "f_px": f, "principal_point_px": [cx, cy], "scale_px_per_mm": round(s, 4),
+           "fit_rms_px": round(rms, 2), "fit_rms_mm": round(rms / s, 2),
+           "azimuth_deg": round(math.degrees(math.atan2(-fwd[0], fwd[1])), 1),
+           "elevation_deg": round(math.degrees(math.asin(-fwd[2])), 1),
+           "camera_center_mm": [round(float(c), 1) for c in C]}
+    return cam, rows, keys, (C, R, f)
+
+
 def fit_view(name: str, v: dict):
     W, H = v["size"]
     L = v["landmarks"]
@@ -156,14 +217,16 @@ def fit_view(name: str, v: dict):
     X = np.array([L[n][0] for n in names], float)
     U = np.array([L[n][1] for n in names], float)
     use = np.array([L[n][2] == "fit" for n in names])
+    if v.get("camera") is not None:
+        return _fixed_pinhole(name, v, names, X, U, use)
     az, el, dist = v["guess"]
     T = np.array([0.0, 200.0, 270.0])
     a, e = math.radians(az), math.radians(el)
     C0 = T + dist * np.array([math.cos(e) * math.sin(a), -math.cos(e) * math.cos(a), math.sin(e)])
     R0 = _look(C0, T)
 
-    # Orthographic camera (both of TA's images are near-orthographic; a pinhole fit runs off to
-    # kilometers and trades focal length against elevation): rotation, scale, image offset.
+    # Orthographic camera for the front wireframe (near-orthographic: a landmark-only pinhole fit runs off
+    # to kilometers and trades focal length against elevation): rotation, scale, image offset.
     def proj(x, Xs):
         R, s = _rot(x[:3]) @ R0, x[3]
         Xc = (Xs - T) @ R.T
@@ -181,18 +244,7 @@ def fit_view(name: str, v: dict):
         d = uv[i] - U[i]
         rows.append({"landmark": n, "role": L[n][2], "ta_px": U[i].tolist(), "model_px": np.round(uv[i], 1).tolist(),
                      "dx_mm": round(float(d[0] * mmpp[i]), 1), "dz_mm": round(float(-d[1] * mmpp[i]), 1)})
-    idx = {n: i for i, n in enumerate(names)}
-    keys = []
-    for label, a_, b_ in KEY_LENGTHS[name]:
-        i, j = idx[a_], idx[b_]
-        li, lm = float(np.linalg.norm(U[i] - U[j])), float(np.linalg.norm(uv[i] - uv[j]))
-        L3 = float(np.linalg.norm(X[i] - X[j]))
-        band = 2 * math.sqrt(2) * PICK_PX / s                    # mm, 2-sigma from the two picks
-        tol = max(LIMIT_PCT / 100 * L3, band)
-        dmm = L3 * (lm - li) / li
-        keys.append({"length": label, "model_mm": round(L3, 1), "ta_mm": round(L3 * li / lm, 1),
-                     "diff_pct": round(100 * (lm - li) / li, 2), "diff_mm": round(dmm, 1), "tol_mm": round(tol, 1),
-                     "checked": bool(L3 >= MIN_LEN_MM and "(fit)" not in label), "ok": bool(abs(dmm) <= tol)})
+    keys = _keys(name, {n: i for i, n in enumerate(names)}, X, U, uv, s)
     rms = float(np.sqrt(np.mean(np.sum((uv[use] - U[use]) ** 2, axis=1))))
     R = _rot(sol.x[:3]) @ R0
     fwd = R[2]
@@ -221,6 +273,8 @@ def overlay(image: Path, out: Path, name: str, v: dict, p: B.P, C, R, f) -> Path
     cam.focal_point = tuple(C + 1000 * R[2])
     cam.up = tuple(-R[1])
     cam.view_angle = math.degrees(2 * math.atan(H / 2 / f))
+    pp = v["camera"][5:7] if v.get("camera") else (W / 2, H / 2)
+    cam.SetWindowCenter(-(pp[0] - W / 2) / (W / 2), (pp[1] - H / 2) / (H / 2))   # off-center principal point
     sc.pl.reset_camera_clipping_range()
     im = sc.shot()
     sc.pl.close()
@@ -228,7 +282,7 @@ def overlay(image: Path, out: Path, name: str, v: dict, p: B.P, C, R, f) -> Path
     blend = Image.composite(Image.blend(ta, im, 0.45), ta, mask)
     d = ImageDraw.Draw(blend)
     for n, (Xm, U, role) in v["landmarks"].items():
-        uv = _project(np.array([Xm], float), C, R, f, W, H)[0]
+        uv = _project(np.array([Xm], float), C, R, f, W, H, v["camera"][5:7] if v.get("camera") else None)[0]
         col = (0, 200, 0) if role == "fit" else (255, 200, 0)
         d.ellipse([U[0] - 5, U[1] - 5, U[0] + 5, U[1] + 5], outline=col, width=2)
         d.rectangle([uv[0] - 3, uv[1] - 3, uv[0] + 3, uv[1] + 3], outline=(230, 0, 0), width=2)
@@ -242,9 +296,10 @@ def overlay(image: Path, out: Path, name: str, v: dict, p: B.P, C, R, f) -> Path
     return fn
 
 
-def _project(X, C, R, f, W, H):
+def _project(X, C, R, f, W, H, pp=None):
+    cx, cy = pp if pp is not None else (W / 2, H / 2)
     Xc = (X - C) @ R.T
-    return np.column_stack([f * Xc[:, 0] / Xc[:, 2] + W / 2, f * Xc[:, 1] / Xc[:, 2] + H / 2])
+    return np.column_stack([f * Xc[:, 0] / Xc[:, 2] + cx, f * Xc[:, 1] / Xc[:, 2] + cy])
 
 
 def run(p: B.P = B.P(), verbose: bool = True):
@@ -257,7 +312,8 @@ def run(p: B.P = B.P(), verbose: bool = True):
             if k["checked"]:
                 worst = max(worst, abs(k["diff_mm"]) / k["tol_mm"])
         if verbose:
-            print(f"\n== {name}: {v['src']}\n   orthographic camera fit to {sum(r['role'] == 'fit' for r in rows)} "
+            how = "fixed by validate_views.py to its silhouette and" if cam["model"] == "pinhole" else "fit to"
+            print(f"\n== {name}: {v['src']}\n   {cam['model']} camera {how} {sum(r['role'] == 'fit' for r in rows)} "
                   f"landmarks, rms {cam['fit_rms_px']} px ({cam['fit_rms_mm']} mm), azimuth {cam['azimuth_deg']} deg, "
                   f"elevation {cam['elevation_deg']} deg")
             print(f"   {'landmark':30s} {'role':4s} {'dx mm':>6s} {'dz mm':>6s}")

@@ -11,12 +11,12 @@ Our reconstruction (`own()`, what `model.py --cad own` uses) against the maker's
 | accu-glass/101040 | 31.00 x 16.00 x 130.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 | kurt-j-lesker/QF50-200-T | 74.93 x 107.57 x 140.21 |  |  |  |  | no vendor CAD (see part.yaml) |
 | kurt-j-lesker/QF50XQF40 | 74.93 x 74.93 x 43.18 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF40-150-C | 68.86 x 104.86 x 18.60 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF40-150-SRV | 51.86 x 51.86 x 8.40 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50-200-C | 88.93 x 124.93 x 20.01 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50-200-SRV | 62.80 x 62.80 x 8.40 |  |  |  |  | no vendor CAD (see part.yaml) |
-| transducer-techniques/GSO-100 | 59.29 x 22.86 x 16.00 |  |  |  |  | no vendor CAD (see part.yaml) |
-| omega/KMQIN-062U-24 | 19.00 x 8.00 x 654.60 |  |  |  |  | no vendor CAD (see part.yaml) |
+| kurt-j-lesker/QF40-150-C | 72.33 x 97.11 x 16.43 |  |  |  |  | no vendor CAD (see part.yaml) |
+| kurt-j-lesker/QF40-150-SRV | 54.38 x 54.38 x 8.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| kurt-j-lesker/QF50-200-C | 91.97 x 120.77 x 20.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| kurt-j-lesker/QF50-200-SRV | 68.01 x 68.01 x 8.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| transducer-techniques/GSO-100 | 59.29 x 23.01 x 16.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| omega/KMQIN-062U-24 | 17.02 x 8.28 x 644.55 |  |  |  |  | no vendor CAD (see part.yaml) |
 | thorlabs/DRV225 | 161.90 x 35.00 x 77.46 | 162.10 x 35.00 x 77.46 | 0.12 | 0.10 | 114 | pass |
 | thorlabs/MTS25/M-Z8 | 137.45 x 43.00 x 22.04 | 137.45 x 43.00 x 22.04 | 0.02 | 0.00 | 318 | pass |
 | thorlabs/PAS005 | 12.70 x 23.58 x 60.00 | 12.70 x 23.58 x 60.00 | 0.00 | 0.00 | 190 | pass |

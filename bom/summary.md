@@ -1,6 +1,6 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-10. 356 lines, 32 vendors.
+Checked 2026-12-11. 356 lines, 32 vendors.
 
 **Total (qty > 0, priced lines): $246,472 to $367,625.** Unpriced lines: M92, R12.
 
@@ -69,7 +69,7 @@ Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallbac
 
 Price basis: fetched 232, estimate 101, search-snippet 15, quote-placeholder 5, (none) 2
 
-Status: candidate 291, to-source 56, quote-draft 8
+Status: candidate 297, to-source 50, quote-draft 8
 
 ## Errors
 
@@ -115,8 +115,6 @@ none
 - line 172 (C22): link does not contain the part number WP-532X-F13-C-IC; check it is the exact part
 - line 173 (C22a): link does not contain the part number WP-532-SOL-50; check it is the exact part
 - line 174 (C22b): link does not contain the part number ORP-532-B; ORP-LWD-47; check it is the exact part
-- line 187 (M02): link does not contain the part number GSO-100; check it is the exact part
-- line 188 (M03): link does not contain the part number GSO-1K; check it is the exact part
 - line 194 (M09): link does not contain the part number 63-729; check it is the exact part
 - line 210 (M23b): link does not contain the part number 100330; check it is the exact part
 - line 211 (M23c): link does not contain the part number 101040; check it is the exact part

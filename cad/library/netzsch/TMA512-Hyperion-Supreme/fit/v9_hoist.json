@@ -1,0 +1,100 @@
+{
+ "source": {
+  "id": "V9",
+  "url": "https://youtu.be/vyrlophdTXE?t=9",
+  "time_s": 9.0,
+  "size": [
+   1920,
+   1080
+  ],
+  "state": "raised, swapped (steel furnace over the sample, SiC furnace parked left)"
+ },
+ "per_focal_length": [
+  {
+   "f_px": 1500.0,
+   "pose_rms_px": 0.57,
+   "travel": 203.5,
+   "park": [
+    -282.6,
+    392.0
+   ],
+   "column_x": -111.6,
+   "column_d": 110.2
+  },
+  {
+   "f_px": 2000.0,
+   "pose_rms_px": 0.74,
+   "travel": 200.9,
+   "park": [
+    -280.6,
+    402.6
+   ],
+   "column_x": -115.4,
+   "column_d": 107.1
+  },
+  {
+   "f_px": 2500.0,
+   "pose_rms_px": 0.9,
+   "travel": 199.9,
+   "park": [
+    -273.3,
+    410.4
+   ],
+   "column_x": -111.0,
+   "column_d": 105.0
+  },
+  {
+   "f_px": 3000.0,
+   "pose_rms_px": 1.0,
+   "travel": 199.4,
+   "park": [
+    -266.1,
+    415.4
+   ],
+   "column_x": -105.7,
+   "column_d": 103.6
+  }
+ ],
+ "hoist_travel": {
+  "value": 200.9,
+  "sd": 3.2,
+  "note": "active (steel) furnace's underside z 539.5 vs 338.6 closed"
+ },
+ "lift_column": {
+  "x": -110.9,
+  "x_sd": 6.8,
+  "d": 106.5,
+  "d_sd": 5.8,
+  "note": "limbs at v 420, depth taken at the swivel axis (y 460); d changes 1 %% per 20 mm of depth"
+ },
+ "parked_sic_axis": {
+  "value": [
+   -275.6,
+   405.1
+  ],
+  "sd": [
+   8.7,
+   11.8
+  ]
+ },
+ "swivel_axis": {
+  "value": [
+   -99.6,
+   442.6
+  ],
+  "sd": [
+   4.8,
+   6.0
+  ],
+  "turn_deg": -70.0,
+  "parked_sic_predicted": [
+   -276.0,
+   375.3
+  ],
+  "normalized_residuals": [
+   1.66,
+   -0.02,
+   -1.99
+  ]
+ }
+}

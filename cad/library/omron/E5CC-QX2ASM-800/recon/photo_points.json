@@ -1,0 +1,11 @@
+{
+ "note": "Read by hand off a frame of Omron's E5CC getting-started video (not committed; cite by URL and time). Pixel coordinates (x right, y down) in the 854 x 480 frame; corners are where the straight bezel edges meet (the corners themselves are rounded). Face (u, v) in mm from the bezel center, u right, v up, as in build.py.",
+ "views": {
+  "front_straight": {
+   "video": "uhs0oq_tD6c", "url": "https://www.youtube.com/watch?v=uhs0oq_tD6c&t=36s", "t_s": 36.0,
+   "unit": "E5CC (48 x 48 bezel) mounted in a white demo housing", "sam_box": [344, 102, 553, 312],
+   "corners_uv": [[-24, 24], [24, 24], [-24, -24], [24, -24]],
+   "corners_xy": [[352.0, 110.5], [545.3, 110.5], [352.0, 304.0], [545.5, 304.0]]
+  }
+ }
+}
