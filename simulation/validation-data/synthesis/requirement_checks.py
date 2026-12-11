@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check three requirements against the published data in this folder (no new data, only arithmetic).
+"""Check requirements against the published data in this folder (no new data, only arithmetic).
 
     python simulation/validation-data/synthesis/requirement_checks.py [out.md]
 
 Writes synthesis/out/requirement_checks.md (or the path given) with three tables, which HANDOFF.md
-items H8 to H10 cite:
+items H8 to H10 and H13 cite:
 
 A. REQ-401 (height camera, 2 um at 1 Hz): for every published in-situ height curve here, the
    terminal height, growth time, fastest rate and how long the stop takes, and so how many 1 Hz
@@ -15,6 +15,8 @@ B. REQ-302 (preheat, off to 1000 C, at least 1 s residence): for each preheat st
 C. REQ-501 and REQ-505 (in-situ force to 1 N, at-line to 10 N) with the REQ-504 punches: the
    largest stress each punch reaches, set against the published first-buckle and plateau stresses,
    and the force at 1 % strain on the softest published forest.
+D. REQ-403 (heights 0 to 6 mm) and REQ-405 (0.5 um over the first 5 um): the tallest forest in each
+   dataset, and the early growth rate of each curve, so how many frames the first 5 um give at 1 Hz.
 
 Every input is a CSV in this folder. Definitions (agent-chosen, stated in the output):
 - terminal height H_f: the largest value of a 3-point running median of the curve;
@@ -196,6 +198,50 @@ def table_c() -> tuple[pd.DataFrame, pd.DataFrame]:
     return reach, pubs
 
 
+# ------------------------------------------------------------------------------------------ D
+def table_d() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """REQ-403 (heights 0 to 6 mm without moving the camera) and REQ-405 (0.5 um over the first 5 um).
+
+    Tallest forest per dataset, curves and tables alike. Early rate per curve: the mean rate between 2 %
+    and 10 % of the terminal height (the digitized curves cannot resolve the first 5 um themselves; their
+    reading uncertainty is 10 to 40 um), so the time for the first 5 um assumes growth starts at that rate.
+    """
+    tall = []
+    for src, lab, t, h in curves():
+        tall.append((src, float(pd.Series(np.asarray(h, float)).rolling(3, center=True, min_periods=1).median().max())))
+    m9 = read("gas-chemistry/Meshot2009_growth_vs_preheat.csv")
+    tall.append(("Meshot 2009 (table)", float(m9.terminal_height_mm.max() * 1000)))
+    pl = read("growth/plata2009_preheat_summary.csv")
+    tall.append(("Plata 2009 thesis (summary table)", float(pl.terminal_thickness_mm.max() * 1000)))
+    ns = read("gas-chemistry/Nessim2009thesis_height_vs_time.csv")
+    tall.append(("Nessim 2009 thesis", float(ns.height_nm.max() / 1000)))
+    by = read("growth/byu_baseline_growth.csv")
+    tall.append(("BYU baseline", float(by.height_um.max())))
+    gk = read("growth/growth_kinetics_vs_T_compiled.csv")
+    for key, g in gk.groupby("source_key"):
+        v = pd.concat([g.height_um, g.terminal_height_um]).max()
+        if pd.notna(v):
+            tall.append((f"{key} (kinetics compilation)", float(v)))
+    tl = pd.DataFrame(tall, columns=["source", "tallest_um"]).groupby("source", as_index=False).max()
+    tl = tl.sort_values("tallest_um", ascending=False).reset_index(drop=True)
+    tl["share_of_6mm_pct"] = tl.tallest_um / 6000 * 100
+
+    rows = []
+    for src, lab, t, h in curves():
+        t, h = np.asarray(t, float), np.asarray(h, float)
+        o = np.argsort(t)
+        t, h = t[o], h[o]
+        hm = pd.Series(h).rolling(3, center=True, min_periods=1).median().values
+        hf = float(hm.max())
+        i02, i10 = np.nonzero(hm >= 0.02 * hf)[0], np.nonzero(hm >= 0.10 * hf)[0]
+        if not len(i02) or not len(i10) or t[i10[0]] <= t[i02[0]]:
+            continue
+        r0 = 0.08 * hf / (t[i10[0]] - t[i02[0]])
+        rows.append(dict(source=src, curve=lab, early_rate_um_s=r0, s_first_5um=5.0 / r0,
+                         frames_first_5um_1Hz=5.0 / r0, Hz_for_10_frames=10.0 * r0 / 5.0))
+    return tl, pd.DataFrame(rows)
+
+
 # ------------------------------------------------------------------------------------------ out
 def md(df: pd.DataFrame, fmt: dict[str, str] | None = None) -> str:
     fmt = fmt or {}
@@ -217,6 +263,7 @@ def main() -> int:
     a, notes = table_a()
     b = table_b()
     reach, pubs = table_c()
+    tl, early = table_d()
     soft = read("forest-mechanics/cebeci2014_modulus_vs_volume_fraction.csv").modulus_MPa.min()
     f1 = {d: soft * 0.01 * np.pi * (d / 2) ** 2 * 1e3 for d in PUNCH_MM}  # mN at 1 % strain
     showa = a[["source", "curve", "H_f_um", "growth_s", "rate_max_um_s", "plateau", "stop_s",
@@ -225,7 +272,7 @@ def main() -> int:
         "# Requirement checks against the published data (Run 10)",
         "",
         "Written by `requirement_checks.py` from the CSVs in this folder. Arithmetic on published values only;",
-        "the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 in",
+        "the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 and H13 in",
         "`../../HANDOFF.md`.",
         "",
         "## A. REQ-401: frames per growth and per stop at 1 Hz, and 2 um against the terminal height",
@@ -264,6 +311,29 @@ def main() -> int:
         f"Softest published forest modulus here: {soft} MPa (Cebeci 2014, 1 vol. %, Berkovich tip). Force at 1 % strain: "
         + ", ".join(f"{f1[d]:.3g} mN ({d:g} mm punch)" for d in PUNCH_MM)
         + "; the in-situ resolution in REQ-501 is 0.05 mN.",
+        "",
+        "## D. REQ-403 and REQ-405: the height range, and the first 5 um",
+        "",
+        "Tallest forest in each dataset here, against the 6 mm of REQ-403:",
+        "",
+        md(tl, {"tallest_um": ".0f", "share_of_6mm_pct": ".0f"}),
+        "",
+        f"The tallest published forest here is {tl.tallest_um.iloc[0] / 1000:.2f} mm ({tl.source.iloc[0]}), "
+        f"{tl.share_of_6mm_pct.iloc[0]:.0f} % of the 6 mm range.",
+        "",
+        "Early growth rate (mean between 2 % and 10 % of the terminal height) and what it means for the first",
+        "5 um of REQ-405. The digitized curves cannot resolve 5 um themselves, so this assumes growth starts",
+        "at the early rate; a slower onset gives more frames.",
+        "",
+        md(early, {"early_rate_um_s": ".2f", "s_first_5um": ".1f", "frames_first_5um_1Hz": ".1f", "Hz_for_10_frames": ".2g"}),
+        "",
+        f"- Curves: {len(early)}. Early rate {early.early_rate_um_s.min():.2f} to {early.early_rate_um_s.max():.1f} um/s "
+        f"(median {early.early_rate_um_s.median():.2f}).",
+        f"- At 1 Hz the first 5 um fall in {early.frames_first_5um_1Hz.min():.1f} to {early.frames_first_5um_1Hz.max():.0f} frames "
+        f"(median {early.frames_first_5um_1Hz.median():.1f}); {int((early.frames_first_5um_1Hz < 3).sum())} of {len(early)} "
+        "curves give fewer than 3.",
+        f"- Ten frames over the first 5 um need up to {early.Hz_for_10_frames.max():.0f} Hz "
+        f"(median {early.Hz_for_10_frames.median():.1f} Hz).",
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)

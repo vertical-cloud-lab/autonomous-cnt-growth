@@ -285,3 +285,24 @@ should cite or reuse these files rather than re-digitize the same figures:
   (16 % more). The alumina grade and emissivity set how much heat the heater loses through its stem
   and by radiation, so they move the heater power needed for 750 C.
 
+## H13. REQ-405: the first 5 um need 10 to 20 frames/s on the fast recipes; REQ-403's 6 mm has margin
+
+- **Targets:** `requirements/requirements.yaml`, REQ-405 (statement or a note) and REQ-403 (no change).
+- **Change:** REQ-405 states a height resolution but no frame rate, and REQ-401's 1 Hz is too slow for
+  the onset on the recipes this instrument is built to study. Either:
+  - add a frame rate for the onset, for example "at 20 frames/s or faster from the carbon-source
+    switch until the forest is 10 um tall" (only the region of interest at the substrate needs it); or
+  - say that REQ-405 resolves height only, and that the onset is timed at 1 Hz.
+- **Reason:** [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md), section D.
+  - The early growth rate of the 33 published curves here (mean rate between 2 % and 10 % of the
+    terminal height) is 0.05 to 11.1 um/s, median 1.69.
+  - At 1 Hz the first 5 um fall in 0.5 to 98 frames, median 3.0; 17 of 33 curves give fewer than 3.
+  - The preheated recipes reach 6.6 to 11.1 um/s early: Plata 2009 at 970-1200 C preheat, Meshot 2008
+    and Bedewy 2009. Ten frames over their first 5 um need 13 to 22 frames/s.
+  - Caveat: the digitized curves cannot resolve 5 um themselves (reading uncertainty 10 to 40 um).
+    The early rate is averaged over roughly the first 30 to 370 um, and the estimate assumes growth
+    starts at that rate. A slower start gives more frames, so 13 to 22 frames/s is an upper bound.
+  - REQ-403: the tallest forest in these datasets is 3.67 mm (Meshot 2009's table; Plata 2009's
+    summary gives 3.60 mm), 61 % of the 6 mm range. So 6 mm covers every published forest here with
+    a margin of 1.6.
+

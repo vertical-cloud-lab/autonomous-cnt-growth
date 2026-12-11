@@ -1,7 +1,7 @@
 # Requirement checks against the published data (Run 10)
 
 Written by `requirement_checks.py` from the CSVs in this folder. Arithmetic on published values only;
-the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 in
+the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 and H13 in
 `../../HANDOFF.md`.
 
 ## A. REQ-401: frames per growth and per stop at 1 Hz, and 2 um against the terminal height
@@ -103,3 +103,72 @@ Force each punch needs to reach the published stress (N):
 | Bhowmick2018 | stress at 12.5% strain in cyclic compression (sigma_f) | 4.1 | 0.225 | 750 | 0.0322 | 0.201 | 0.805 | 3.22 | 12.9 |
 
 Softest published forest modulus here: 1.7 MPa (Cebeci 2014, 1 vol. %, Berkovich tip). Force at 1 % strain: 0.134 mN (0.1 mm punch), 0.834 mN (0.25 mm punch), 3.34 mN (0.5 mm punch), 13.4 mN (1 mm punch), 53.4 mN (2 mm punch); the in-situ resolution in REQ-501 is 0.05 mN.
+
+## D. REQ-403 and REQ-405: the height range, and the first 5 um
+
+Tallest forest in each dataset here, against the 6 mm of REQ-403:
+
+| source | tallest_um | share_of_6mm_pct |
+|---|---|---|
+| Meshot 2009 (table) | 3670 | 61 |
+| Plata 2009 thesis (summary table) | 3604 | 60 |
+| Hart 2006 thesis | 2028 | 34 |
+| Hart2006thesis (kinetics compilation) | 2000 | 33 |
+| Plata 2009 thesis | 1975 | 33 |
+| Li2016 (kinetics compilation) | 1933 | 32 |
+| Li 2016 | 1853 | 31 |
+| Meshot2020 (kinetics compilation) | 1700 | 28 |
+| Meshot 2020 | 1674 | 28 |
+| Meshot 2008 | 1528 | 25 |
+| Bedewy 2009 | 1476 | 25 |
+| BYU baseline | 1300 | 22 |
+| Hasegawa2008 (kinetics compilation) | 1200 | 20 |
+| Stadermann2009 (kinetics compilation) | 1000 | 17 |
+| Geohegan2003 (kinetics compilation) | 750 | 12 |
+| Nessim 2009 thesis | 2 | 0 |
+
+The tallest published forest here is 3.67 mm (Meshot 2009 (table)), 61 % of the 6 mm range.
+
+Early growth rate (mean between 2 % and 10 % of the terminal height) and what it means for the first
+5 um of REQ-405. The digitized curves cannot resolve 5 um themselves, so this assumes growth starts
+at the early rate; a slower onset gives more frames.
+
+| source | curve | early_rate_um_s | s_first_5um | frames_first_5um_1Hz | Hz_for_10_frames |
+|---|---|---|---|---|---|
+| Hart 2006 thesis | Fig. 7-10 bx111 (signal lost) | 1.43 | 3.5 | 3.5 | 2.9 |
+| Hart 2006 thesis | Fig. 7-10 bx125 (stopped) | 0.09 | 57.8 | 57.8 | 0.17 |
+| Hart 2006 thesis | Fig. 7-10 bx101 (stopped) | 0.40 | 12.4 | 12.4 | 0.8 |
+| Hart 2006 thesis | Fig. 7-10 bx124 (stopped) | 0.29 | 17.1 | 17.1 | 0.58 |
+| Hart 2006 thesis | Fig. 7-10 bx122 (signal lost) | 2.70 | 1.8 | 1.8 | 5.4 |
+| Hart 2006 thesis | Fig. 7-10 bx126 (stopped) | 1.64 | 3.0 | 3.0 | 3.3 |
+| Hart 2006 thesis | Fig. 7-11 bx106 (stopped) | 2.54 | 2.0 | 2.0 | 5.1 |
+| Hart 2006 thesis | Fig. 7-11 bx107 (signal lost) | 1.69 | 3.0 | 3.0 | 3.4 |
+| Hart 2006 thesis | Fig. 7-11 bx108 (signal lost) | 0.15 | 33.7 | 33.7 | 0.3 |
+| Hart 2006 thesis | Fig. 7-11 bx109 (stopped) | 0.53 | 9.5 | 9.5 | 1.1 |
+| Hart 2006 thesis | Fig. 7-11 bx114 (signal lost) | 1.39 | 3.6 | 3.6 | 2.8 |
+| Hart 2006 thesis | Fig. 7-11 bx116 (signal lost) | 1.66 | 3.0 | 3.0 | 3.3 |
+| Hart 2006 thesis | Fig. 7-12 bx111 (signal lost) | 1.42 | 3.5 | 3.5 | 2.8 |
+| Hart 2006 thesis | Fig. 7-12 bx097 (signal lost) | 2.23 | 2.2 | 2.2 | 4.5 |
+| Hart 2006 thesis | Fig. 7-13 bx102 (signal lost) | 2.03 | 2.5 | 2.5 | 4.1 |
+| Hart 2006 thesis | Fig. 7-13 bx110 (signal lost) | 3.68 | 1.4 | 1.4 | 7.4 |
+| Hart 2006 thesis | Fig. 7-13 bx111 (signal lost) | 2.84 | 1.8 | 1.8 | 5.7 |
+| Hart 2006 thesis | Fig. 7-13 bx112 (signal lost) | 1.18 | 4.2 | 4.2 | 2.4 |
+| Hart 2006 thesis | Fig. 7-13 bx115 (signal lost) | 1.19 | 4.2 | 4.2 | 2.4 |
+| Plata 2009 thesis | preheat 860 C | 0.96 | 5.2 | 5.2 | 1.9 |
+| Plata 2009 thesis | preheat 920 C | 2.93 | 1.7 | 1.7 | 5.9 |
+| Plata 2009 thesis | preheat 970 C | 6.72 | 0.7 | 0.7 | 13 |
+| Plata 2009 thesis | preheat 1040 C | 7.21 | 0.7 | 0.7 | 14 |
+| Plata 2009 thesis | preheat 1200 C | 6.96 | 0.7 | 0.7 | 14 |
+| Meshot 2008 | Tp 1010 C, Ts 825 C | 7.64 | 0.7 | 0.7 | 15 |
+| Meshot 2008 | Tp 1040 C, Ts 825 C | 6.79 | 0.7 | 0.7 | 14 |
+| Meshot 2008 | Tp 1120 C, Ts 825 C | 11.07 | 0.5 | 0.5 | 22 |
+| Bedewy 2009 | self-termination | 6.56 | 0.8 | 0.8 | 13 |
+| Bedewy 2009 | gas-induced termination | 4.30 | 1.2 | 1.2 | 8.6 |
+| Bedewy 2009 | temperature-induced termination | 6.57 | 0.8 | 0.8 | 13 |
+| Li 2016 | Fig. 3a inset | 0.11 | 44.8 | 44.8 | 0.22 |
+| Meshot 2020 | Fig. 6b Fe | 0.15 | 33.6 | 33.6 | 0.3 |
+| Meshot 2020 | Fig. 6b Fe/Mo | 0.05 | 97.7 | 97.7 | 0.1 |
+
+- Curves: 33. Early rate 0.05 to 11.1 um/s (median 1.69).
+- At 1 Hz the first 5 um fall in 0.5 to 98 frames (median 3.0); 17 of 33 curves give fewer than 3.
+- Ten frames over the first 5 um need up to 22 Hz (median 3.4 Hz).

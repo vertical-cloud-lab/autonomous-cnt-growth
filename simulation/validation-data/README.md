@@ -183,15 +183,18 @@ shared axes. It adds no numbers: every point comes from a CSV above. The figures
     carbon-infiltrated beam reaches 17.5 GPa).
   - That range is what the in-situ load cell and indenter (Run 6) must cover.
 
-[`synthesis/requirement_checks.py`](synthesis/requirement_checks.py) sets REQ-302, REQ-401, REQ-501,
-REQ-504 and REQ-505 against these data and writes
+[`synthesis/requirement_checks.py`](synthesis/requirement_checks.py) sets REQ-302, REQ-401, REQ-403,
+REQ-405, REQ-501, REQ-504 and REQ-505 against these data and writes
 [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md). It covers:
 
 - frames per growth and per stop at 1 Hz for 36 published curves;
 - where the preheat optimum falls and the residence time behind it;
-- the stress each punch reaches against published buckling stresses.
+- the stress each punch reaches against published buckling stresses;
+- the tallest published forest against the 6 mm range (3.67 mm), and how many frames the first 5 um
+  give at 1 Hz (fewer than 3 for 17 of 33 curves; the preheated recipes need 13 to 22 frames/s for
+  ten).
 
-[`HANDOFF.md`](HANDOFF.md) items H8 to H10 carry the results.
+[`HANDOFF.md`](HANDOFF.md) items H8 to H10 and H13 carry the results.
 
 [`synthesis/animate_growth.py`](synthesis/animate_growth.py) animates the six in-situ height curves of
 the first figure on per-panel clocks (20 s plus a 3 s hold, 30 frames/s).
