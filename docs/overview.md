@@ -8,7 +8,7 @@ agent-proposed, and every image is a render, not a photo. The records behind it 
 [`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
 [`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
 
-**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=dRmWr3xqKoI), or
+**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=UNrAEQ3AlH4), or
 [`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
 (GIF: [`assembly.gif`](../design/integrated/out/assembly.gif)), rendered from the subsystems' CAD by
 [`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py). The growth module
@@ -19,10 +19,16 @@ the at-line station, IF-17), then the whole instrument exploded by subsystem wit
 the G200X option outside the room. Paths are checked before rendering
 ([`motion_check.md`](../design/integrated/out/motion_check.md)). Since PR 40 every bought part is drawn
 from our reconstructions of the makers' drawings, files, photos and video; no vendor file is rendered.
-The PR 38 version is [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0), and the kickoff
+Since issue 41 each step is filmed from the view that shows the part and its joint best, planned from a
+depth-buffer visibility score, with parts in front see-through and enclosing parts cut open; every frame is
+measured, and 126 of 127 moves keep at least 70 % of the part and 90 % of its mating features in view while
+the joint is made (the one below is explained in
+[`visibility.md`](../design/integrated/out/visibility.md)). The PR 40 version is
+[dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI), the PR 38 version is
+[8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0), and the kickoff
 integration's version, with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
 
-![The integrated cell, with the robot at the growth module's load-lock tray](../design/integrated/out/still_cell.png)
+![The integrated cell, with the robot arriving at the growth module's load-lock tray, carrier in hand](../design/integrated/out/still_cell.png)
 
 ## 1. What it is
 
@@ -388,7 +394,7 @@ beside the comparison of the reconstructions with the makers' own CAD.
     - DEC-984: Lesker's viewer meshes as references.
     - DEC-985: where the private vendor CAD cache may be used.
 88. Two parts the models assume have no BOM line yet. One is Omron's E53-COV17 terminal cover, one per E5CC, without which the 100 to 240 VAC terminals are exposed. The other is Omega's SMCL clamp for the thermocouple jack. DigiKey blocks the runner, so who reads their pages and prices them? **Sterling.** Sources: [`design/growth/bom.csv:139`](../design/growth/bom.csv), [`design/mechanical/bom.csv:33`](../design/mechanical/bom.csv)
-89. The upload token can't edit playlists: will you add the new assembly video, [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI) (unlisted), to "Autonomous CNT growth instrument: design progression"? **Sterling.**
+89. The upload token can't edit playlists: will you add the new assembly video, [UNrAEQ3AlH4](https://www.youtube.com/watch?v=UNrAEQ3AlH4) (unlisted; issue 41, every step filmed for visibility), to "Autonomous CNT growth instrument: design progression"? It follows [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI) (PR 40), which this question asked about before; keep both as design progression or swap, your call. **Sterling.**
 90. Will you send this pass's vendor drafts? None is sent. **Sterling.** Sources: [`outreach/growth/heatwave-102746-stage-heater.txt`](../outreach/growth/heatwave-102746-stage-heater.txt), [`outreach/mechanical/netzsch-tma-integration-questions.txt`](../outreach/mechanical/netzsch-tma-integration-questions.txt), [`outreach/robotics/enabled-robotics-mc250-payload-envelope.txt`](../outreach/robotics/enabled-robotics-mc250-payload-envelope.txt)
     - HeatWave's five stage-heater questions.
     - NETZSCH's five TMA integration questions.

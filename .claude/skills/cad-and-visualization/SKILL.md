@@ -87,6 +87,66 @@ For a large suite, run the checks one after another with a memory cap each
 6. Run long renders in the foreground and push each finished piece; a backgrounded render dies with
    the runner. In every reply, say which visuals were not redone after a change.
 
+### 5.1 Assembly animations: every step visible (issue 41)
+
+A step the viewer cannot see teaches nothing. These rules apply to every assembly animation here; the
+reference implementation is [`design/integrated/visibility.py`](../../../design/integrated/visibility.py),
+used by [`animate_assembly.py`](../../../design/integrated/animate_assembly.py).
+
+1. **Plan the camera from visibility, not by hand.** For each step, score candidate shots (12
+   azimuths x 4 elevations, -10 to 60 degrees, plus the current direction). Frame each so the
+   subject (the moving part and its joint) fills the free part of the frame: left of the BOM panel,
+   below the title, above the legend. Score with a depth pass in the renderer: the visible fraction
+   of the part and of its mating features with every fitted part opaque (so the view that needs the
+   least ghosting wins), the part's on-screen size, how much of the joint faces the camera, how square
+   the view is to the insertion path, elevation (about 30 degrees preferred) and the turn from the
+   current shot. Score the part seated and 30 % of the way back along its path, and frame both, so the
+   part is in view before its joint is made. Then apply that shot's ghosts and cuts, predict the fractions
+   again, and if they fall short of the targets, try the next best (up to four) instead.
+2. **Move the camera on eased paths.** Slerp the view direction, interpolate the distance
+   logarithmically, and time it with smootherstep (no velocity or acceleration jump at either end),
+   0.5 to 2.0 s by turn and zoom. Cut instead (a 0.45 s cross-fade) only when the turn is over 120
+   degrees. Never jump-cut.
+3. **Zoom in, then pull back.** Fasteners and small parts (bolts, screws, nuts, ferrules, clamps,
+   centering rings, connectors; anything under about half the step's size) get their own close shot;
+   the next fastener reuses it only if it is still on target there. After each step, pull back to the
+   whole subassembly so the viewer sees where the step's parts sit. Open with an establishing shot of
+   the whole cell, and show it again, with an orange box where it goes, before each subassembly goes in.
+   A long motion (the robot's path) is filmed in segments, one per drive and one per stay at a station,
+   each planned over several poses of the segment: close at a station, wide while driving, with whatever
+   hides the gripper and carrier (the closed pod, the arm's own links) see-through. Moving parts are
+   ghosted, never cut, since a section plane does not follow them.
+4. **One transparency language for the whole video, with a legend in every frame that uses it:**
+   - *Fitting now:* full color, orange feature-edge outline.
+   - *What it fits to* (mates: fitted parts within 2 mm of the seated part): full color.
+   - *Already fitted:* muted (color 60 % of the way to light gray).
+   - *See-through:* anything that hides the active part or its joint in the planned shot, at 15 %
+     opacity with back faces culled and gray feature edges. Walls, enclosures and qty-0 options use the
+     same look, so see-through always means "look past this".
+   - *Section cut* where the action is inside something: a plane through the part, facing away from the
+     camera, clips a mate that hides at least 8 % of the part or joint, a part that encloses it (fills at
+     least 55 % of six views from the part's center: the chamber), or a see-through box around it (the
+     enclosure). The cut edge is drawn in red. Nothing fades or cuts abruptly: looks ease over 6 to 12
+     frames.
+5. **Text stays readable over translucent geometry.** Title, caption, BOM panel, tags and legend sit on
+   backgrounds at least 96 % opaque (dark text on them keeps a contrast ratio above 7:1); a part's tag
+   sits just above its projected box, not on it.
+6. **Measure every frame, against targets.** In a second off-screen plotter that draws depth only, with
+   twice the movie's field of view (so a part cut off by the frame edge counts as hidden), count the
+   share of the active part's surface samples that face the camera, lie inside the frame and outside
+   every text box, and have nothing drawn above 30 % opacity in front of them, out of those its own
+   shape does not hide. Do the same for the mating features: surface samples of the part and of each
+   mate within 4 mm of the other side (flange faces and rims, holes, tube ends, the seat under a part),
+   with both sides of the joint in the own pass so faces the joint itself closes do not count. While the
+   joint is made (the last 25 % of the approach and the seated hold), targets are **at least 70 % of the
+   part and 90 % of its mating features in every frame**. Commit the per-step table
+   (`out/visibility.md`), the per-frame log (`out/visibility_frames.csv`) and the planned shots with
+   their scores, ghosts and cuts (`out/camera_plan.json`); fix or justify, in the table, every move
+   below target.
+7. **Iterate without drawing.** `animate_assembly.py --measure-only` plans and measures every frame
+   without the beauty pass; `--steps 7,8 --parts A --preview --reuse-check` renders a few steps at
+   640 x 360 in a few minutes for a contact sheet. Run the full render only when the table is clean.
+
 ## 6. Starter script
 
 [`scripts/cad_starter.py`](scripts/cad_starter.py) builds a placeholder hot-wall tube concept with

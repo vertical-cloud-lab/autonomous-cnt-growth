@@ -1,9 +1,10 @@
 {
-  "generated_utc": "2026-12-11T02:51:12Z",
-  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
+  "generated_utc": "2026-12-11T08:25:47Z",
+  "git_commit": "0beb9606d3b30d1794182e5470e8b30b1981ea7e",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
+    "design/integrated/visibility.py",
     "design/integrated/check_interfaces.py",
     "design/growth/cad/model.py",
     "design/growth/cad/groups",
@@ -29,9 +30,9 @@
     "bom/cost.md",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py (assembly.mp4, still_*.png, motion_check.md; at a888e7f; reconstructions only: render scripts never load vendor CAD, and the UR and MiR meshes are the ones design/robotics/cad/model.py fetches); design/integrated/check_interfaces.py (interfaces.json, run by check_all.py at d436ca3); ffmpeg -i design/integrated/out/assembly.mp4 -vf \"fps=5,scale=440:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=120 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py (assembly.mp4, still_*.png, motion_check.md, visibility_frames.csv, camera_plan.json; rendered at 7cad4e3 in 4757 s, 7123 frames; reconstructions only: render scripts never load vendor CAD, and the UR and MiR meshes are the ones design/robotics/cad/model.py fetches); then at 0beb960: /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --report-only (visibility.md); the render (90 MB) re-encoded: ffmpeg -i /tmp/assembly_render.mp4 -c:v libx264 -preset slow -crf 25 -tune animation -pix_fmt yuv420p -movflags +faststart design/integrated/out/assembly.mp4; still_ghost.png and still_cell.png are frames 3384 and 6593 of the render (STILL_AT), taken with ffmpeg -vf \"select=eq(n\\,FRAME-1)\"; GIF: ffmpeg -i /tmp/assembly_render.mp4 -vf \"fps=2,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=200 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif; design/integrated/check_interfaces.py (interfaces.json, run by check_all.py at d436ca3)",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -41,18 +42,24 @@
     "pillow": "13.0.0",
     "imageio": "2.38.2",
     "trimesh": "5.2.4",
-    "python-fcl": "0.7.0.11"
+    "python-fcl": "0.7.0.11",
+    "scipy": "1.18.1"
   },
   "files": [
     {
       "path": "assembly.gif",
-      "bytes": 6092344,
-      "sha256": "e5cd89c078638f6f27a101b391755548e6880b6970aa7cb3b45515cecbe3f8b5"
+      "bytes": 4915868,
+      "sha256": "970bfa8018694afa7a45259400b763346f024ed21e5caf58a47270cd5eb151fc"
     },
     {
       "path": "assembly.mp4",
-      "bytes": 29821418,
-      "sha256": "5265a59483e26ec124f14ae361d37584d76b67a864b2f545e58a219fad502ba6"
+      "bytes": 21701609,
+      "sha256": "086dcf19821bdfb952803e69af9b4196b15956267cc21c31812276c8b773d391"
+    },
+    {
+      "path": "camera_plan.json",
+      "bytes": 72226,
+      "sha256": "d03e305d8d237854477c7d196a130f0e8f628f7d01ef69a5f02e1fc14a9e8ce5"
     },
     {
       "path": "interfaces.json",
@@ -62,27 +69,50 @@
     {
       "path": "motion_check.md",
       "bytes": 7841,
-      "sha256": "16c18eb6490d420f88066b35504c9e443c49b1aab0163e328ed2c652eabc8024"
+      "sha256": "7c13abb2e35cd914feeb632a20297ff8a80dad08f382604606e0a857bf6658ea"
     },
     {
       "path": "still_cell.png",
-      "bytes": 233826,
-      "sha256": "1c048fadbf99c2a8b52b79750e7eab6cbaca30c17ad8f0e9faeb5990b8a2aac1"
+      "bytes": 309236,
+      "sha256": "d26d8121f4164ca68241bbd25722b168ec119aecb34e6e7a78c53e03c6924fc0"
     },
     {
       "path": "still_exploded.png",
-      "bytes": 261373,
-      "sha256": "2c308f1c8c601cacadd22ff501d81446960b9a9b340787ab351b046d30bad992"
+      "bytes": 294776,
+      "sha256": "b976349186c38db73d9ae7d07b018b03613683ee9e9e9b9fe08d2bd0cb2a98e7"
+    },
+    {
+      "path": "still_ghost.png",
+      "bytes": 410973,
+      "sha256": "74b132a3e28382e775deda52d58833a78d3100193a0ed35f7707944146ef831b"
     },
     {
       "path": "still_growth.png",
-      "bytes": 253189,
-      "sha256": "b135a732d68b54129ba631ca890e8b20a9bd9e251c16b9d8526d5e568c551971"
+      "bytes": 174801,
+      "sha256": "cf1147d3d66a996f5b9467b169e89368ada75276092d03fe47c0bfe9642e3f22"
+    },
+    {
+      "path": "still_section.png",
+      "bytes": 245681,
+      "sha256": "8fc71c84d36930124902c4c321d52962df36e3d9ea2a57ef8017a32214239eb9"
+    },
+    {
+      "path": "visibility.md",
+      "bytes": 12688,
+      "sha256": "4887497bec0aaa01f87e22ef0c6b6869f867a80380644be6cce1fac76abdc560"
+    },
+    {
+      "path": "visibility_frames.csv",
+      "bytes": 546577,
+      "sha256": "cc1ff5afe192407658a9393bd7da8437313f9acff523811beaaa9e697c5f2aec"
     }
   ],
   "video": {
-    "assembly.mp4": "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
-    "superseded": "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
+    "assembly.mp4": "https://www.youtube.com/watch?v=UNrAEQ3AlH4 (unlisted; rendered at 7cad4e3, issue 41: shots planned from visibility, see-through occluders and section cuts, every frame measured; the committed CRF 25 re-encode is the uploaded file)",
+    "superseded": [
+      "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
+      "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
+    ]
   },
-  "rewritten": "manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  "rewritten": "manifest written at 0beb960; the frames were rendered and measured at 7cad4e3. Between the two only the still pins (STILL_AT: which frames are saved as still_ghost.png and still_cell.png) and the text of visibility.md changed (rewritten with --report-only); no frame, measurement or motion check depends on them"
 }
