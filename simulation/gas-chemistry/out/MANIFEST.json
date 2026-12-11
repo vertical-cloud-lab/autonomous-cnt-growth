@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:24:20Z",
-  "git_commit": "b4cb74e2fd05aa50f699b76c057a88a1e4d06c8a",
+  "generated_utc": "2026-12-11T08:25:29Z",
+  "git_commit": "ca59b89b3a96f6901985bdf3a1892b57513bb7e7",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
@@ -75,6 +75,11 @@
       "path": "figures/axial_profiles.png",
       "bytes": 300566,
       "sha256": "6545282ba5836977585e8adc44b74598ab5652568617f19e949ce0484a2a6b66"
+    },
+    {
+      "path": "figures/cell_exposure.png",
+      "bytes": 148015,
+      "sha256": "b039eb1a6a2c52859f6f2900bd60fa275811d5de6a47b4f1ec5df83d6a32eb9e"
     },
     {
       "path": "figures/cfd_readings.png",
