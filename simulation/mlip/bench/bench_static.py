@@ -258,8 +258,7 @@ def t_adsorption():
     hollow100 = (a / 2, a / 2)
     e, s, _ = ads_energy("_slab100", Atoms("C"), hollow100, 0.4, eg)
     R["E_ads_C_fe100_hollow_vs_graphene"] = e
-    e2, s2, _ = ads_energy("_slab100", Atoms("C"), hollow100, -a / 2, eg)  # octahedral site below
-    R["E_C_fe100_subsurface_vs_graphene"] = e2
+    t_c_sub100()
     res = {}
     for nm, off in (("LB", LB), ("3F", TF)):
         res[nm] = ads_energy("_slab110", Atoms("C"), off, 0.9, eg)[0]
@@ -276,6 +275,17 @@ def t_adsorption():
                 best = (e, st)
         R[f"E_ads_{key}_fe110"] = best[0]
         R[f"_ads_{key}_struct"] = best[1]
+
+
+def t_c_sub100():
+    """C at the first subsurface octahedral site of Fe(100). In bcc(100) the second-layer Fe sits right
+    under the surface hollow, so the subsurface octahedral site is under a bridge site (a/2, 0), one
+    interlayer spacing (a/2) below the top layer (Jiang and Carter, Surf. Sci. 583, 60 (2005))."""
+    a = R["fe_bcc_a"]
+    e2, s2, _ = ads_energy("_slab100", Atoms("C"), (a / 2, 0.0), -a / 2, R["e_graphene"])
+    R["E_C_fe100_subsurface_vs_graphene"] = e2
+    zs = s2.positions[:-1, 2].max()
+    R["C_fe100_subsurface_depth_A"] = float(zs - s2.positions[-1, 2])
 
 
 def t_h_in_bcc():
@@ -323,6 +333,7 @@ TESTS = {
     "surfaces": t_surfaces,
     "adsorption": t_adsorption,
     "nanotubes": t_nanotubes,
+    "c_sub100": t_c_sub100,
 }
 NEEDS_H = {"h2", "h_in_bcc"}
 

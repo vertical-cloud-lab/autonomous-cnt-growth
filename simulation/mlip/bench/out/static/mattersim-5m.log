@@ -2,15 +2,7 @@
   warnings.warn(
 /home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
-[32m2026-12-11 05:12:47.305 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
-[mattersim-5m] fe_bulk done in 0.4 s
-[mattersim-5m] carbon_refs done in 2.9 s
-[mattersim-5m] h2 done in 0.2 s
-[mattersim-5m] fe3c done in 8.9 s
-[mattersim-5m] c_in_bcc done in 17.6 s
-[mattersim-5m] c_in_fcc done in 3.8 s
-[mattersim-5m] h_in_bcc done in 4.2 s
-[mattersim-5m] surfaces done in 3.2 s
-[mattersim-5m] adsorption done in 297.0 s
-[mattersim-5m] nanotubes done in 95.3 s
-[mattersim-5m] all done in 438 s
+[32m2026-12-11 06:04:06.387 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+[mattersim-5m] surfaces done in 11.1 s
+[mattersim-5m] c_sub100 done in 14.4 s
+[mattersim-5m] all done in 37 s

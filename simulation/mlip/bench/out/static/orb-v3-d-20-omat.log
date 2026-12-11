@@ -11,16 +11,8 @@ Warp 1.20.0 initialized:
      "cpu"      : "CPU"
    Kernel cache:
      /home/runner/.cache/warp/1.20.0
-Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 2.52 ms  (cached)
-Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 0.40 ms  (cached)
-[orb-v3-d-20-omat] fe_bulk done in 2.0 s
-[orb-v3-d-20-omat] carbon_refs done in 4.7 s
-[orb-v3-d-20-omat] h2 done in 1.0 s
-[orb-v3-d-20-omat] fe3c done in 9.4 s
-[orb-v3-d-20-omat] c_in_bcc done in 9.9 s
-[orb-v3-d-20-omat] c_in_fcc done in 1.5 s
-[orb-v3-d-20-omat] h_in_bcc done in 1.5 s
-[orb-v3-d-20-omat] surfaces done in 3.2 s
-[orb-v3-d-20-omat] adsorption done in 250.6 s
-[orb-v3-d-20-omat] nanotubes done in 211.7 s
-[orb-v3-d-20-omat] all done in 503 s
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 5.55 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 0.62 ms  (cached)
+[orb-v3-d-20-omat] surfaces done in 8.9 s
+[orb-v3-d-20-omat] c_sub100 done in 10.4 s
+[orb-v3-d-20-omat] all done in 37 s

@@ -97,7 +97,7 @@ def final_from(ini, n_slab, move_idx, ref_idx):
     return fin
 
 
-def run_neb(ini, fin, nimg=5):
+def run_neb(ini, fin, nimg=5, steps=250):
     images = [ini] + [ini.copy() for _ in range(nimg)] + [fin]
     for im in images:
         im.calc = bs.CALC
@@ -106,7 +106,7 @@ def run_neb(ini, fin, nimg=5):
         neb.interpolate(method="idpp", mic=True)
     except Exception:
         neb.interpolate(mic=True)
-    conv = FIRE(neb, logfile=None).run(fmax=0.1, steps=250)
+    conv = FIRE(neb, logfile=None).run(fmax=0.1, steps=steps)
     es = np.array([float(im.get_potential_energy()) for im in images])
     return es - es[0], bool(conv)
 
@@ -115,6 +115,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--reactions", default="c2h2_cc,c2h2_ch,c2h4_ch")
+    ap.add_argument("--nimg", type=int, default=5, help="intermediate images (3 on a busy runner)")
+    ap.add_argument("--steps", type=int, default=250)
     a = ap.parse_args()
     out = HERE / "out" / "neb"; out.mkdir(parents=True, exist_ok=True)
     setup(a.model)
@@ -148,7 +150,8 @@ def main():
                 d_end = fin.get_distance(h, ic[0])
             else:
                 d_end = fin.get_distance(ic[0], ic[1])
-            prof, conv = run_neb(ini, fin)
+            prof, conv = run_neb(ini, fin, a.nimg, a.steps)
+            res["nimg"] = a.nimg
             res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof.max()), "dE": float(prof[-1]), "profile": prof.tolist(),
                                     "converged": conv, "final_separation_A": float(d_end),
                                     "seconds": round(time.time() - t0, 1)}
