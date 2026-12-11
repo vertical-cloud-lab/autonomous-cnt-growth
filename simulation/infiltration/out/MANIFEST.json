@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:01:27Z",
-  "git_commit": "1abab821738db4298e4985d72491f7af289a14bb",
+  "generated_utc": "2026-12-11T09:04:09Z",
+  "git_commit": "93a20061473b74edab0302443f163e0c04b9ba2b",
   "git_dirty": false,
   "sources": [
     "simulation/infiltration/cvi_model.py",
@@ -21,6 +21,7 @@
     "simulation/infiltration/map_tortuosity.py",
     "simulation/infiltration/thiele_history.py",
     "simulation/infiltration/stano_check.py",
+    "simulation/infiltration/preheat_residence.py",
     "simulation/infiltration/fig_validation.py",
     "simulation/infiltration/animate.py",
     "simulation/infiltration/run_all.sh",
@@ -187,6 +188,16 @@
       "path": "precursor_chem.md",
       "bytes": 26865,
       "sha256": "57cf227546c8c3198879663ed9e4799cf210ae349e012ce13721e1aeaef94556"
+    },
+    {
+      "path": "preheat_residence.json",
+      "bytes": 3553,
+      "sha256": "5c60e9f150eccd82fcc972a37d3b2d980e07f0b767075205be9fbf414eb7ee04"
+    },
+    {
+      "path": "preheat_residence.md",
+      "bytes": 871,
+      "sha256": "636d76ecb11fe81ce856e486a65dd21ba49c621a7d6eed41472e15b8c1add8d5"
     },
     {
       "path": "run_all_times.txt",
