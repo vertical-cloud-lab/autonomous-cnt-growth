@@ -86,8 +86,10 @@ return and the flow switch into the safety controller (REQ-912).
 
 Sized by the simulation wave (PR 42, run 5; simulation): heat to the water 51 W mean and 105 W peak on the
 REQ-310 cycle (Monte Carlo P95 126 W), 127 W infiltrating at 900 C; run 1's thermal model gives 46 W at a 750 C
-set point and up to 129 W in its worst case. So a recirculating chiller of at least 200 W at 20 C, or process
-water at 0.5 to 1.0 L/min (about 1.8 K rise at 1 L/min). The G50 coil drops 26 to 41 kPa at 1 L/min. A
+set point and up to 129 W in its worst case. The integration cross-check adds the stage's convective loss that
+run 2's CFD resolves: 159 to 197 W while infiltrating at a 900 C substrate and 175 to 217 W at 950 C (hand
+calculation; `simulation/integration/xcheck-thermal-flow-power/`). So a recirculating chiller of about 250 W at
+20 C (200 W is at the limit), or process water at 0.5 to 1.0 L/min (about 3.1 K rise at 1 L/min at 217 W). The G50 coil drops 26 to 41 kPa at 1 L/min. A
 thermoelectric unit adds 0.3 to 0.6 kW to the room and a compressor unit 0.5 to 0.95 kW (mean, estimated).
 
 ### Fire protection

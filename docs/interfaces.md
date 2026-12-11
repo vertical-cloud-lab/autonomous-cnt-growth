@@ -32,8 +32,8 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-10 | Interlock inputs: safety matrix vs control I/O list | fixed in the integration pass | control |
 | IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing, plus 4 from the simulation wave | control |
 | IF-11b | In-situ height stream in the run record | pass | |
-| IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation | safety |
-| IF-13 | Cooling water for the cell | **open**: sized by the simulation wave (at most about 130 W at 20 C, 0.5 to 1 L/min), no chiller in any BOM (not scripted) | growth and facility |
+| IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation; the simulation wave's cross-check found six volumes in the records, two of which should move (PR 42) | safety, control |
+| IF-13 | Cooling water for the cell | **open**: sized by the simulation wave (up to about 220 W with the stage's convection; about 250 W at 20 C, or 0.5 to 1 L/min of process water), no chiller in any BOM (not scripted) | growth and facility |
 | IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open**: the O2 mix makes CO with ethylene present (PR 42) | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
@@ -212,6 +212,20 @@ the exhaust adapter and tee 0.20 L, the top nipple 0.10 L (hand estimate from th
 parameters). The purge takes about 23 % longer than the safety calculation says; the safety task re-runs
 it with the growth volume (and the interim rule of at least 5 volumes, DEC-607, stays).
 
+**Since the simulation wave (PR 42, integration cross-check):** the records give the cell six volumes. Each is
+right for its own use if labeled, except two, which should move to the cell's 2.92 L:
+
+| Volume | Where | Use | Verdict |
+|---|---|---|---|
+| 1.2 L | REQ-306 | leak-rate conversion (4 mTorr/min at 1 Torr) | should move: in 2.92 L the same rate means 2.4 times the leak |
+| 1.66 L | `control/envelope.yaml` | purge check, a placeholder for the old 1 m hot-wall tube | should move |
+| 1.93 L | run 2 (CFD) | the meshed gas space of the cross | consistent once the gate valve, tube, tee and lines are added |
+| 2.92 L | this section, run 5 | component sum | the cell's volume |
+| 2.95 L | safety README | the same sum, rounded differently | consistent |
+| 4.31 L | IF-12 table, DEC-983, `safety_calcs.py` | the purge's conservative bound | consistent as a bound |
+
+Source: [`simulation/integration/xcheck-thermal-flow-power/`](../simulation/integration/xcheck-thermal-flow-power/README.md), item 7 and table F.
+
 ### IF-13 Cooling water (not scripted)
 
 The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips on `cooling_ok`, but
@@ -227,7 +241,12 @@ no BOM has a chiller and the facility file assumed one came with "the growth tas
   20 K and the glass by 17 K.
 - Power and utilities (run 5): 51 W mean and 105 W peak on the REQ-310 cycle (Monte Carlo P95 126 W), 127 W while
   infiltrating at 900 C; the G50 coil drops 26 to 41 kPa at 1 L/min.
-- So: a recirculating chiller rated 200 W or more at 20 C, or process water at 0.5 to 1 L/min. A thermoelectric
+- Integration cross-check ([`simulation/integration/xcheck-thermal-flow-power/`](../simulation/integration/xcheck-thermal-flow-power/README.md), item 4): run 2's CFD has the stage losing far more heat to the gas than runs 1
+  and 5 assume, and run 5's water share (0.85) is high against run 1's 0.55 to 0.68. Together (a hand calculation):
+  159 to 197 W to the water while infiltrating at a 900 C substrate and 175 to 217 W at 950 C, a 3.1 K rise at
+  1 L/min.
+- So: a recirculating chiller of about 250 W at 20 C (200 W is at the limit), or process water at 0.5 to 1 L/min;
+  or POC-302 measures the stage's convective loss before one is bought. A thermoelectric
   unit adds 0.3 to 0.6 kW to the room and a compressor unit 0.5 to 0.95 kW (run 5, `data/options.csv`). How the two
   models compare is in [`simulation/integration/`](../simulation/integration/README.md).
 
@@ -315,9 +334,12 @@ the camera's view of the substrate by 9.6 um RMS on a VC-A upper floor (4.9 to 2
 makes it worse (15 um, and 50 um along X), because the cell's sway rises onto the TR6 post's own 22.6 Hz. Proposed
 (DEC-957): a 1 in. stainless pedestal on a stiff bracket carried by the cell stands, so camera and substrate move
 together, whose first mode with the camera train on it is 55 Hz or more (about 1e7 N/m and 3e4 N m/rad), plus an
-in-frame reference edge on the cell: 0.27 um on VC-A and 0.034 um on VC-D. A soft bracket (about 28 Hz) does worse
-than today's post (5 to 12 um; `simulation/structural/out/cam_bracket.md`). The bracket's thermal drift is checked in
-[`simulation/integration/`](../simulation/integration/README.md).
+in-frame reference edge: 0.27 um on VC-A and 0.034 um on VC-D. A soft bracket (about 28 Hz) does worse
+than today's post (5 to 12 um; `simulation/structural/out/cam_bracket.md`). The integration cross-check ([`simulation/integration/xcheck-thermal-flow-power/`](../simulation/integration/xcheck-thermal-flow-power/README.md),
+item 3) adds the stage's own thermal growth, which run 4 did not load: the substrate rises 210 um on each heat-up
+and 7.7 to 8.8 um during a 10 min growth step, so the reference edge must be the coupon's top edge or the carrier,
+in every frame (a reference on the cell fails REQ-401 and REQ-405), or growth starts after the stack settles. The
+stand-carried camera removes the stands' 56 um, not the stage's growth.
 
 
 ### IF-21 Robot loading and gas at the NETZSCH TMA (option M92, not scripted)

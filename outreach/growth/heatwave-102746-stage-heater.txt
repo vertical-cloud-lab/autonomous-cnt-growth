@@ -21,9 +21,10 @@ connections in 101471-01 beads. Could you tell us:
 3. Can the heater run in that gas at those temperatures? What rating,
    life and power would you expect there, compared with the vacuum figures on the drawing (about
    64 W at 1000 °C)? Have you or a customer run one in hydrogen or a hydrocarbon?
-   Our model of the button on a quartz carrier needs about 13 A for a 750 °C substrate and up to
-   16 A for 900 °C in helium and hydrogen, above the 9.5 A your drawing lists at 1200 °C in vacuum.
-   What is the button's maximum continuous current, and does a cooler element allow more?
+   Our models of the button on a quartz carrier in flowing gas at one atmosphere need about 13 to
+   16.5 A for a 750 °C substrate and up to about 18 A for 950 °C, mostly in hydrogen, above the
+   9.5 A your drawing lists at 1200 °C in vacuum. What is the button's maximum continuous current
+   in 1 atm of hydrogen, and does a cooler element allow more?
 4. The highest temperature the leads and the stem reach at the clamp in 1 atm of hydrogen, so we can
    check the 101470 connections (400 °C) and our feedthrough's connector (250 °C).
 5. An itemized budgetary quote for one 102746-01, one 101689-01, two 101470-03 and one 101471-01,

@@ -23,6 +23,46 @@ never `fail`, and every decision row this pass added is proposed, not accepted.
 | Drafts (nothing sent) | HeatWave question 3, MTI questions 7 and 8, Matheson question 8, Transducer Techniques question 2 in [`design/mechanical/vendor-questions.md`](../../design/mechanical/vendor-questions.md) |
 | [`edison/`](edison/README.md) | One login test: the repository's key gets the same 403 as a made-up key |
 
+## Cross-checks between the analyses
+
+Two checks compared the runs with each other and with run 10's published data, from the committed outputs
+and hand calculations (no solver was rerun). Each report gives both values with file and line, the
+difference, and which result should move:
+[`xcheck-thermal-flow-power/`](xcheck-thermal-flow-power/README.md) (runs 1 to 5, with run 10) and
+[`xcheck-forest-growth-md/`](xcheck-forest-growth-md/README.md) (runs 6 to 10 and the growth-kinetics
+model). In short, most consequential first; "fixed" means this pass changed the record, and the runs' own
+results stay as they are until their owners rerun them.
+
+| No. | Finding | Size | Should move | This pass |
+|---|---|---|---|---|
+| T1 | REQ-310: run 5's stage cools about three times faster than run 1's | 41.9 min against 51.8 (pick at 100 C) to 71.4 min (50 C); 45 min needs a pick at about 129 C | run 5 (its 27 J/K lump leaves out 52 J/K of plate and posts) | REQ-310 `not verified`; RISK-315; DEC-329; overview item 16, question 91 |
+| T2 | Stage heat lost to the flowing gas, left out by runs 1 and 5 | 112 W (run 2) against 14 to 18 W (run 1's stagnant gas); 208 W and 16.5 A for a 750 C substrate, 317 W and 18.1 A for 950 C | runs 1 and 5 | DEC-328 (the 20 V 20 A unit still holds, 10 % margin); HeatWave question 3 asks about 18 A; overview item 13 |
+| T3 | The stage's thermal growth, not loaded in run 4 | 210 um per heat-up; 7.7 to 8.8 um during a 10 min growth against REQ-401's 2 um and REQ-405's 0.5 um | run 4 (add the thermal load) | REQ-401, REQ-405, RISK-402, DEC-957, IF-20: read the height against the coupon or carrier |
+| T4 | Chiller | 159 to 217 W to the water against 150 W (run 1) and 200 W (run 5) | run 5's water share (0.85 against 0.55 to 0.68) | IF-13, REQ-312, facility file: about 250 W |
+| T5 | Button offset and REQ-301's top end | offset 105 K (run 5) against 139 to 174 K (runs 1, 2); 950 C needs a 1192 C set point before convection | run 5 | REQ-301, overview item 8 |
+| T6 | Cell pressure | 1 atm (runs 1 to 3) against 88 kPa (run 5, cell vented, G46 at quantity 0) | REQ-306 or the BOM | REQ-302, REQ-306 notes; overview items 1 and 16 |
+| T7 | Cell volume | six values, 1.2 to 4.31 L | REQ-306's 1.2 L and the envelope's 1.66 L | IF-12 table; REQ-306 note; the envelope is left for the control owner |
+| T8 | Furnace mass | 18 kg (CAD library, run 5) against 35 kg (run 4, MTI's page) | the CAD library and run 5 | listed here |
+| T9 | Run 2's cell CFD holds the button at 800 C, not 889 to 924 C | run 3's cell exposure bands undercount the hot gas | runs 2 and 3 (recompute the bands) | listed here |
+| T10 | Run 3's recorded input hashes | two files rewritten after reading; no number changes | run 3 (rerun to refresh) | listed here |
+| F1 | REQ-404's margin assumed 0.03 g/cm3; BYU forests are 4 to 18 kg/m3 | margin 1.6 to 3.5 (300 um) and 6.9 to 30 (1.3 mm), not about 40; signal-to-noise 0.4 to 2.3 per 10 s, not 13 | run 9's and run 10's hand-offs | REQ-404, RISK-403, overview item 15 |
+| F2 | In-situ punch rule for soft BYU-like forests at 750 C | run 6's softest class is 6 to 28 times denser; 0.87 to 1.3 mN on the 0.5 mm punch | run 6 (add a low-density class) | REQ-504: 1 mm in situ; DEC-524 |
+| F3 | Softest published modulus | 0.225 MPa (Tong 2005, run 9) against 1.7 MPa (Cebeci 2014, run 10): 7.6 times | run 10 | REQ-504 |
+| F4 | Two "BYU recipes" | 1200 sccm (Hutchison) against 649 sccm (2018 to 2024 theses); 1.63 s residence at 649 sccm | integration (name the recipe REQ-311 reproduces) | REQ-302, DEC-330, overview item 1: a question for Rob |
+| F5 | Buckling ranges and the constraint factor | forces 15 to 41 % low in runs 9 and 10; coverage 18 to 20 of 22 | runs 9 and 10; run 6's central factor to 1.15 | REQ-505, DEC-524 |
+| F6 | Dense floating-catalyst forests | 9 to 11 N at onset on the 1 mm punch (Yaglioglu 2012) | run 6 (upper bound) | REQ-505, DEC-524, overview item 14 |
+| F7 | REQ-504's small punches have no BOM line | 0.1, 0.25 and 0.5 mm flat, square, wedge, needle | the mechanical BOM | REQ-504 note; left for the design round |
+| F8 | Growth-kinetics slope and lifetime against Einarsson's | 2.28 +/- 0.39 eV against 1.5 eV; 109 s against 270 s | growth-kinetics | listed here (no hardware) |
+| F9 | Run 7's starting rate ignores the gas-switch transient | 0.1 to 0.8 mg dips, the size of the first-minute gain | run 7 | REQ-407 note |
+| F10 | Run 7's tube count | 0.43 times Kane 2018's | run 7 (wording; density 4 to 18 kg/m3) | listed here |
+| F11 | Run 6's 750 C knock-down of 0.30 has no source | 0.23 (onset), 0.18 to 0.44 (flow), Bhowmick 2018 | run 6 | REQ-501 note |
+| F12 | Run 8's carbon hop barrier | at most 0.47 eV against 0.86 eV (bulk carbon 67 to 183 times too fast) | none (run 8 says so) | listed here |
+| F13 | Run 6's table shows NaN for the dense pillar at 80 % | the README's 37 to 70 N is right | run 6 | listed here |
+
+Where they agree is in each report: the preheat residence (0.904 s CFD against 0.881 s by hand), the tube
+transit, the button for a 750 C coupon (909 against 889 C), the stage power without convection (115.6 against
+123.6 W), the O-ring temperatures, the shared published inputs.
+
 ## Hand-offs by run
 
 Each run's `HANDOFF.md` lists the changes it would make outside its folder. "Applied" means this
