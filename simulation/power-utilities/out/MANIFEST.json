@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T06:57:58Z",
-  "git_commit": "0cffa46dc10f1ac189146dfed3e38ec611778aec",
+  "generated_utc": "2026-12-11T06:59:49Z",
+  "git_commit": "a950d07dbc1063103624493d37fa353e048c6a66",
   "git_dirty": false,
   "sources": [
     "simulation/power-utilities/model",
@@ -8,7 +8,7 @@
     "simulation/validation-data/thermal/materials_water.csv",
     "bom/bom.csv"
   ],
-  "command": "python simulation/power-utilities/model/inventory_scan.py && python simulation/power-utilities/model/stage_heater.py --check --table && python simulation/power-utilities/model/stage_heater_mc.py --n 300 && python simulation/power-utilities/model/furnace.py --check --table && python simulation/power-utilities/model/run_model.py && python simulation/power-utilities/model/report.py",
+  "command": "python simulation/power-utilities/model/inventory_scan.py && python simulation/power-utilities/model/stage_heater.py --check --table && python simulation/power-utilities/model/stage_heater_mc.py --n 300 && python simulation/power-utilities/model/furnace.py --check --table && python simulation/power-utilities/model/run_model.py && python simulation/power-utilities/model/report.py && python simulation/power-utilities/model/sensitivity.py",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -46,6 +46,16 @@
       "path": "run_model_mc_samples.json",
       "bytes": 214170,
       "sha256": "3eb236a9eb1094c5dad73acf8ede276f46177ef84318b3e81d0e350aa02bf7b4"
+    },
+    {
+      "path": "sensitivity.json",
+      "bytes": 10008,
+      "sha256": "4ce4311c56d8d615bdae40fcc9262c51004c2b258af6a3d5310dbaa308622d4a"
+    },
+    {
+      "path": "sensitivity.md",
+      "bytes": 1460,
+      "sha256": "2bda2cf91d0121b770d82202b4b0f772971f222055bb7b71d6643d14adc9f0bd"
     },
     {
       "path": "stage_heater_checks.json",

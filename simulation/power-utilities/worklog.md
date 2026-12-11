@@ -48,7 +48,7 @@ Newest at the top. Kept in this folder while ten runs work in parallel; merge in
   `literature/search-log.csv`. Estimates that a measurement should replace: the preheat furnace's
   holding power, the stage's loss in gas (POC-302), the chiller's draw, the robot's duty, the 400 W
   Z+'s input current (5.0 A derived from its datasheet; 5.5 A budgeted).
-- **Next:** the hand-offs H1 to H13; Sterling: a new Edison key, the playlist entry for nUaNSfll3oI,
+- **Next:** the hand-offs H1 to H15; Sterling: a new Edison key, the playlist entry for nUaNSfll3oI,
   and sending the HeatWave and Matheson questions if he agrees with them.
 - **Time:** agent about 2 h of wall clock (05:21 to about 07:20 UTC), mostly literature and
   nameplates (with helper agents), modeling and checks; person hands-on 0 h.
