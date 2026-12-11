@@ -132,6 +132,9 @@ where it saturates), which is where a 10 µg microbalance is marginal (section 2
 opaque. Absorbance plus telecentric height on a quartz substrate would give the height and mass pair
 for thin forests without a microbalance (HANDOFF.md).
 
+Animation: [same areal mass, different height (unlisted, MVv_7O3JWuM)](https://www.youtube.com/watch?v=MVv_7O3JWuM),
+M2 and M4 with identical mass curves, made by [`termination/animate_termination.py`](termination/animate_termination.py).
+
 ## 3. LAMMPS `mesocnt` validation ([`mesocnt/validate_mesocnt.py`](mesocnt/validate_mesocnt.py))
 
 FOREST_VALIDATION_PLACEHOLDER
@@ -154,6 +157,7 @@ python models.py                                                # model identiti
 python fit_published.py --boot 60 --out ../out/termination      # 40 s
 python discriminate.py --mc 8 --out ../out/termination          # 20 min on one core
 python plot_termination.py --out ../out/termination
+python animate_termination.py --out /tmp/termination_m2_m4.mp4  # 2 min; the video goes to YouTube
 cd ../mesocnt
 python validate_mesocnt.py --out ../out/validation              # V1 5 min; V2 to V5 about 1 h shared; --sections 5 reruns one
 python damping_test.py --lmp $LMP                               # 7 cases; the 64 ns one about 50 min alone

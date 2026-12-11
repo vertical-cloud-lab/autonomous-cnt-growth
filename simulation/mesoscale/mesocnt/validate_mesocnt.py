@@ -294,11 +294,31 @@ write_dump      all custom final.lammpstrj id x y z modify sort id
     return float(e0[0]), float(e1[0]), float(e1[2]), float(off.max())
 
 
+def v3_summary(v3: dict, Lc: float, s_: float) -> dict:
+    """V3 ratios to the elastica from the stored curves. The compressive tip force is positive; runs before
+    2026-12-11 07:30 UTC stored it negated, which this corrects and records (sign_corrected_from_stored)."""
+    pcr = math.pi ** 2 * ml.EI / (4 * Lc ** 2)
+    pcr_half = math.pi ** 2 * ml.EI / (4 * (Lc + s_ / 2) ** 2)
+    fixed = False
+    for cv in v3.values():
+        f = np.array(cv["force_eV_per_A"], dtype=float)
+        if np.nanmedian(f) < 0:
+            cv["force_eV_per_A"] = (-f).round(7).tolist()
+            fixed = True
+    sh = np.array(v3["lmp_patched"]["shortening_A"])[-5:]
+    elastica = pcr_half * (1 + sh / (2 * (Lc + s_ / 2)))  # P/Pcr = 1 + shortening/(2L), small post-buckling
+    return {"Lc_A": Lc, "Pcr_theory_eV_per_A": pcr, "Pcr_theory_clamp_half_segment_low": pcr_half,
+            "patched_last5_over_elastica": (np.array(v3["lmp_patched"]["force_eV_per_A"])[-5:] / elastica).round(4).tolist(),
+            "stock_last5_over_elastica": (np.array(v3["lmp_stock"]["force_eV_per_A"])[-5:] / elastica).round(4).tolist(),
+            "sign_corrected_from_stored": fixed, "curves": v3}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "out" / "validation"))
     ap.add_argument("--work", default="/tmp/run9/validate")
-    ap.add_argument("--sections", default="12345", help="which of V1 to V5 to run; others are kept from the JSON")
+    ap.add_argument("--sections", default="12345",
+                    help="which of V1 to V5 to run; others are kept from the JSON ('' refreshes derived numbers and the figure)")
     a = ap.parse_args()
     out, work = Path(a.out), Path(a.work)
     out.mkdir(parents=True, exist_ok=True)
@@ -310,8 +330,12 @@ def main():
     secs = a.sections
 
     def save():
-        res["wall_s"] = round(time.time() - t0, 1)
+        if secs:
+            res["wall_s"] = round(time.time() - t0, 1)
         jf.write_text(json.dumps(res, indent=1, default=float))
+
+    if "3" not in secs and "V3_euler" in res:  # derived numbers from the stored curves (--sections "" refreshes)
+        res["V3_euler"] = v3_summary(res["V3_euler"]["curves"], res["V3_euler"]["Lc_A"], 20.0)
 
     if "1" in secs:
         # V1
@@ -369,15 +393,9 @@ def main():
             rows = tip_reaction(work / "v3", straight(L, s_, lateral=0.01), s_, steps, constrain=(False, False, True),
                                 lmp=binary, tag=f"col_{Path(binary).name}")
             v3[Path(binary).name] = {"shortening_A": (-rows[:, 2]).round(4).tolist(),
-                                     "force_eV_per_A": (-rows[:, 5]).round(7).tolist(),
+                                     "force_eV_per_A": rows[:, 5].round(7).tolist(),  # tip reaction, + in compression
                                      "fnorm": rows[:, 6].tolist()}
-        plateau = np.array(v3["lmp_patched"]["force_eV_per_A"])[-5:]
-        sh = np.array(v3["lmp_patched"]["shortening_A"])[-5:]
-        elastica = pcr_half * (1 + sh / (2 * (Lc + s_ / 2)))  # P/Pcr = 1 + shortening/(2L), small post-buckling
-        res["V3_euler"] = {"Lc_A": Lc, "Pcr_theory_eV_per_A": pcr, "Pcr_theory_clamp_half_segment_low": pcr_half,
-                           "patched_last5_over_elastica": (plateau / elastica).round(4).tolist(),
-                           "stock_last5_over_elastica": (np.array(v3["lmp_stock"]["force_eV_per_A"])[-5:] / elastica).round(4).tolist(),
-                           "curves": v3}
+        res["V3_euler"] = v3_summary(v3, Lc, s_)
         print("V3 patched/elastica", res["V3_euler"]["patched_last5_over_elastica"],
               "stock", res["V3_euler"]["stock_last5_over_elastica"], flush=True)
 
@@ -446,6 +464,9 @@ def figure(res, out):
     ax[2].axhline(1.0, color="k", lw=0.8)
     ax[2].set(xscale="symlog", xlabel="tip shortening (Å)", ylabel="force / Euler load",
               title="V3: clamped-free column, 0.01 Å imperfection", ylim=(0, 1.6))
+    st = res["V3_euler"]["stock_last5_over_elastica"]
+    ax[2].text(0.97, 0.06, f"stock LAMMPS past buckling: {min(st):.1f} to {max(st):.1f} times the elastica (off scale)",
+               transform=ax[2].transAxes, ha="right", fontsize=7)
     ax[2].legend(fontsize=7)
     v5 = res.get("V5_wavy", [])
     if v5 and "E_angle_lammps_eV" in v5[0]:

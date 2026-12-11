@@ -95,6 +95,22 @@
    "recovery_fraction": 0.7950213949102944,
    "loss_coefficient": 0.5595760717093092,
    "euler_stress_MPa": 0.1722303729348317
+  },
+  {
+   "name": "h1000_damp150_t64",
+   "height_A": 1000.0,
+   "damp_ps": 150.0,
+   "load_ns": 64.0,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.0003127458742610719,
+   "speed_m_per_s": 0.03127458742610719,
+   "strain_rate_per_s": 312500.0,
+   "peak_stress_MPa": 0.11544,
+   "peak_strain": 0.0194,
+   "mean_stress_1_2pct_MPa": 0.10367200000000001,
+   "recovery_fraction": null,
+   "loss_coefficient": 0.9232040282823848,
+   "euler_stress_MPa": 0.1722303729348317
   }
  ],
  "fit_100nm": {
@@ -112,7 +128,27 @@
   "loading_time_to_2pct_ns_at_that_speed": 57.489520344563246,
   "slowest_case_excess_fraction": 0.38154543463905544,
   "euler_free_tube_MPa": 0.1722303729348317,
-  "note": "three points, three parameters: an exact fit, no uncertainty from it"
+  "note": "three points, three parameters: an exact fit, no uncertainty from it",
+  "test_case": "h1000_damp150_t64",
+  "test_predicted_MPa": 0.09302850527846959,
+  "test_measured_MPa": 0.11544,
+  "test_rel_error": 0.24090997328662112,
+  "fit_all": {
+   "points": [
+    "h1000_damp150_t64",
+    "h1000_damp150_t16",
+    "h1000_damp150_t4",
+    "h1000_damp150_t1"
+   ],
+   "sigma_qs_MPa": 0.10361793325565992,
+   "sigma_qs_se_MPa": 0.011868791451945864,
+   "alpha": 50.51090400993418,
+   "beta": 1.1443971253090206,
+   "beta_se": 0.1077937507040691,
+   "dof": 1,
+   "slowest_case_excess_fraction": 0.11409286378228667,
+   "note": "least squares, standard errors from the covariance with 1 degree(s) of freedom: indicative only"
+  }
  },
  "fit_100nm_mean_1_2pct": {
   "measure": "mean_stress_1_2pct_MPa",
@@ -129,6 +165,26 @@
   "loading_time_to_2pct_ns_at_that_speed": 7.231000659196843,
   "slowest_case_excess_fraction": 0.037366370309810604,
   "euler_free_tube_MPa": 0.1722303729348317,
-  "note": "three points, three parameters: an exact fit, no uncertainty from it"
+  "note": "three points, three parameters: an exact fit, no uncertainty from it",
+  "test_case": "h1000_damp150_t64",
+  "test_predicted_MPa": 0.1037146862373054,
+  "test_measured_MPa": 0.10367200000000001,
+  "test_rel_error": -0.0004115737014110943,
+  "fit_all": {
+   "points": [
+    "h1000_damp150_t64",
+    "h1000_damp150_t16",
+    "h1000_damp150_t4",
+    "h1000_damp150_t1"
+   ],
+   "sigma_qs_MPa": 0.10299363483356076,
+   "sigma_qs_se_MPa": 2.2553980865374128e-05,
+   "alpha": 15.316663712707093,
+   "beta": 1.239635061153598,
+   "beta_se": 0.0011525305332141698,
+   "dof": 1,
+   "slowest_case_excess_fraction": 0.006586476606398994,
+   "note": "least squares, standard errors from the covariance with 1 degree(s) of freedom: indicative only"
+  }
  }
 }

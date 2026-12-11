@@ -35,15 +35,16 @@ the old input had the tube-end bug and would have been rate-dominated.
 
 ## Decisions and risks (`decisions/decisions.csv`, `requirements/risks.csv`)
 
-Proposed records (next free ids in the simulation block):
-- Decision: mesoscale forest compression runs at near-critical Langevin damping, after a rate-convergence
-  round, and reports the mean stress over 1 to 2 % strain alongside the peak. Basis: `out/forest/rate_series.json`.
-- Decision: drop waviness as a parameter of the `mesocnt` production grid until a builder holds it
-  (V5: `angle_style mesocnt` has no natural curvature, so sparse forests straighten).
-- Decision: run LAMMPS `mesocnt` only with run 9's patch (stock bending forces wrong near straight).
-- Risk (project, simulation): mesoscale mechanics surrogates built on (10,10) tubes and rate-dominated
-  or straightened forests mislead the design of the mechanical module. Mitigation: phase 1, the
-  dimensionless comparison with measured forests, MWCNT potential tables. Likelihood medium, impact medium.
+Proposed records, all `agent-proposed`, with the next free ids in the simulation (6xx) block when this
+was written (other runs of the wave may propose the same ids; the integration pass renumbers):
+
+| Id | Record | Supersedes | Evidence |
+|---|---|---|---|
+| DEC-608 | Termination models: fit height and areal mass jointly with the six hypotheses of `termination/models.py`; the stretched exponential stays the default for mass-type data (absorbance), and an abrupt stop (M1s) must be allowed for height data. Options: stretched exponential only (DEC-602); single lifetime; the six-model set. Why: Einarsson's curves are absorbance, which tracks areal mass, where M2 and M4 give the same stretched form (identity checked); the direct height curves of Vinten 2010 and Meshot 2020 stop abruptly (M1s ahead of the stretched form by ΔAICc 27 and 35 for Vinten and Meshot Fe). Traces to SQ-01, Q-S1. | DEC-602 | README 2.1 to 2.3, `out/termination/` |
+| DEC-609 | Mesoscale forest compression: near-critical Langevin damping, a rate-convergence round (phase 1) before production, and the mean stress over 1 to 2 % strain reported beside the peak. Options: the plan's 10 ps damping and 6 to 8 ns loading; quasi-static minimization (stalls). Traces to SQ-04, Q-S2. | | `out/forest/rate_series.json` |
+| DEC-610 | Drop waviness as a production-grid parameter until a builder holds it (binned harmonic rest angles or grown-in shapes). Why: `angle_style mesocnt` has no natural curvature (V5), so wavy tubes straighten in about a nanosecond at near-critical damping. | | `out/validation/validation.json` (V5) |
+| DEC-611 | Run LAMMPS `mesocnt` only with run 9's three-hunk patch to `angle_mesocnt.cpp`. Why: stock bending forces are not the gradient of the energy near straight (cantilever 43 times too stiff, columns 5 to 7 times). | | `lammps-patch/`, V2 and V3 |
+| RISK-601 | Project risk (simulation): mesoscale mechanics built on (10,10) single-wall tubes, small forests and rate-limited loading mislead the mechanical module's design. Likelihood medium, impact medium. Controls: phase 1 rate convergence; size and seed checks in phase 2; dimensionless comparison with measured forests; multiwall potential tables if they appear. | | README 4 and 6 |
 
 ## In-situ subsystem (`design/in-situ/`, for its owner)
 
@@ -73,3 +74,29 @@ force prefactor, `read_restart` angle units, `single()`). If Sterling wants to s
   M4's height curve; run 9's refit of Einarsson's curves gives a Weibull shape median of 0.60 (0.35 to
   0.85) against run 5's 0.67, because run 9 frees the onset time and profiles the noise.
 - `simulation/orc/reaxff-fe-ethylene/` (run 8) untouched.
+
+## Work log entry (for `worklog.md`, newest at the top)
+
+```markdown
+## 2026-12-11: agent run 9 of the simulation wave ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48719933493))
+
+- **Asked for:** mesoscale forest compression with LAMMPS `mesocnt`, the supercomputer production
+  round, population and collective growth-termination models fitted to published curves, which in-situ
+  measurements discriminate them, validation with uncertainty (PR 42, simulation wave hand-off).
+- **Changed:** `simulation/mesoscale/` (new: termination models and fits, `mesocnt` validation, forest
+  driver, rate test, analysis, animation, LAMMPS patch, digitized data, literature) and
+  `simulation/orc/mesocnt-forest/` (rebuilt on the validated driver, two-phase plan, smoke case run).
+- **Found:** three bugs in LAMMPS `angle_style mesocnt` (patched; stock 43 times too stiff in a
+  cantilever); the old ORC input marked every node as a tube end; runner forest loading is
+  rate-dominated; height alone cannot separate a collective from a synchronous stop, height plus areal
+  mass separates all six hypotheses (48 of 48); absorbance growth curves track mass, not height; with the
+  right punch, REQ-501's 1 N covers 20 of 22 measured as-grown forests.
+- **Decided (working):** forests loaded by damped dynamics (minimizers stall on `mesocnt`); the sweep's
+  slow, seed, size and temperature runs skipped for a rate test; waviness dropped from the production
+  grid (`agent-proposed`, HANDOFF.md).
+- **Unsure / blocked:** Edison refused the key (403); ACS, AIP, RSC, Wiley and ScienceDirect full text
+  blocked or behind a captcha (not solved); no quasi-static number for 200 nm tubes on a runner.
+- **Next:** Sterling hands `simulation/orc/mesocnt-forest/` phase 1 to a byu-vcl ORC run; Sterling and
+  Rob decide the REQ-404 basis and the REQ-501/504 punch rule.
+- **Time:** agent about 5.5 h on literature, validation, simulation and writing; person hands-on 0 h.
+```
