@@ -7,18 +7,20 @@
 # peak stress 1.67 MPa with 10 ps damping at 5 m/s, 0.80 MPa with 600 ps damping, 0.24 MPa at a quarter
 # of the speed. With near-critical damping (100 nm tubes, 150 ps), the mean stress over 1 to 2 % strain
 # is within 4 % of its extrapolated quasi-static value at 0.125 m/s, and a held-out 64 ns case matched
-# the extrapolation to 0.04 %. The 200 nm tubes kinked at every slow rate (the 100 nm ones never did), so
-# the 100 nm series cannot stand in for them: each height gets its own series
+# the extrapolation to 0.04 %. The 200 nm tubes kinked at every slow rate and came in at 0.77 times the
+# 100 nm series scaled by height squared, but on 16 tubes a second seed moved the 100 nm mean by 32 %, so
+# each height gets its own series on 256 tubes and two tasks repeat with a second seed
 # (simulation/mesoscale/out/forest/rate_series.json).
 #
-#   PHASE=1 (tasks 0-8): rate convergence on 16 x 16 forests, pitch 200 A, waviness 40 A, loading only, to
+#   PHASE=1 (tasks 0-10): rate convergence on 16 x 16 forests, pitch 200 A, waviness 40 A, loading only, to
 #     2.5 % strain (the measure is the mean stress over 1 to 2 %): 200 nm at 600 ps damping in 12.5, 50
 #     and 200 ns (tasks 0-2: 0.4, 0.1 and 0.025 m/s); 100 nm at 150 ps damping in 3.125, 12.5 and 50 ns
 #     (3-5: 0.8, 0.2 and 0.05 m/s); task 6 repeats task 1 with a 20 fs timestep and an NVE check (would
 #     halve the cost of phase 2). Tasks 7-8: 8 x 8 forests at 200 nm, 200 and 800 ns (0.025 and 0.00625
-#     m/s), because the runner's 200 nm series was not converged at 0.078 m/s. About 200 core-hours at the
-#     runner's speed (task 2 about 2.2 h, task 8 about 3 h); kinks slowed the runner's slowest 200 nm case
-#     fourfold, so allow about 800.
+#     m/s), because the runner's 200 nm series was not converged at 0.078 m/s. Tasks 9-10 repeat tasks 2
+#     and 5 with seed 102 (the runner's 16-tube forests differed by up to 32 % between seeds). About 270
+#     core-hours at the runner's speed (tasks 2 and 9 about 2.2 h each, task 8 about 3 h); kinks slowed the
+#     runner's slowest 200 nm case fourfold, so allow about 1,100.
 #   PHASE=2 (tasks 0-13): production at 200 nm, 600 ps damping, 10 % strain in LOAD_NS (default 200 ns,
 #     0.1 m/s; 4 times the chosen phase 1 loading time), pitch 100, 150, 200, 300 A x 3 seeds (0-11), then
 #     32 x 32 tubes (12) and 300 K (13). About 2,300 core-hours at the runner's speed (4.3 h per task, 17 h
@@ -34,7 +36,7 @@
 #   2. sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm   (or bash run_smoke.sh)
 #      compare with smoke/smoke.json (README.md lists the checks); a factor of 2 lower speed per core stops it.
 #   3. `sinfo` for the partitions, then `sbatch --test-only job.slurm`.
-# Phase 1: sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm
+# Phase 1: sbatch --array=0-6,9-10 --time=12:00:00 --export=ALL,PHASE=1 job.slurm
 #          sbatch --array=7-8 --time=24:00:00 --export=ALL,PHASE=1 job.slurm
 # Phase 2: sbatch --array=0-13 --time=<from phase 1's speed> --export=ALL,PHASE=2,LOAD_NS=<from phase 1> job.slurm
 #SBATCH --job-name=mesocnt-forest
@@ -78,7 +80,10 @@ elif [ "$PHASE" = 1 ]; then
     # (size check), task 8 is four times slower (0.00625 m/s), where the runner's fit puts convergence
     7) ARGS="$BASE $H200 --nx 8 --ny 8 --load-ns 200"; TAG=rate_h200_t200_8x8 ;;
     8) ARGS="$BASE $H200 --nx 8 --ny 8 --load-ns 800"; TAG=rate_h200_t800_8x8 ;;  # about 3 h; 12 h if kinks slow it
-    *) echo "phase 1 has tasks 0-8"; exit 0 ;;
+    # tasks 2 and 5 with a second seed (the later --seed wins): realization spread at 256 tubes
+    9) ARGS="$BASE $H200 --load-ns 200 --seed 102"; TAG=rate_h200_t200_s102 ;;
+    10) ARGS="$BASE $H100 --load-ns 50 --seed 102"; TAG=rate_h100_t50_s102 ;;
+    *) echo "phase 1 has tasks 0-10"; exit 0 ;;
   esac
 else
   LOAD_NS=${LOAD_NS:-200}

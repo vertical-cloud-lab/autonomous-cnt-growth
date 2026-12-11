@@ -227,7 +227,7 @@ def rate_series(out: Path):
         i = r["inputs"]
         q = measures(r)
         v = r["H0_A"] * i["max_strain"] / (i["load_ns"] / i.get("rate_factor", 1.0) * 1e3)  # A/ps
-        rows.append({"name": nm, "height_A": i["height"], "damp_ps": i["damp_ps"], "load_ns": i["load_ns"],
+        rows.append({"name": nm, "seed": i["seed"], "height_A": i["height"], "damp_ps": i["damp_ps"], "load_ns": i["load_ns"],
                      "max_strain": i["max_strain"], "speed_A_per_ps": v, "speed_m_per_s": v * 100.0,
                      "strain_rate_per_s": r["strain_rate_per_s"], "peak_stress_MPa": q["peak_stress_MPa"],
                      "peak_strain": q["peak_strain"],
@@ -236,6 +236,16 @@ def rate_series(out: Path):
                      "recovery_fraction": r["recovery_fraction"],
                      "loss_coefficient": r["loss_coefficient"], "euler_stress_MPa": euler(r)})
     res = {"cases": rows}
+    # second seeds (same case, other roots, phases and wavelengths): spread of each measure, kept out of the fits
+    sp = {}
+    for x in rows:
+        if x["seed"] != 1:
+            b = next((y for y in rows if y["seed"] == 1 and y["height_A"] == x["height_A"] and y["damp_ps"] == x["damp_ps"]
+                      and abs(y["load_ns"] / x["load_ns"] - 1) < 1e-6 and y["max_strain"] == x["max_strain"]), None)
+            if b:
+                sp[f"{x['name']} vs {b['name']}"] = {q: x[q] / b[q] - 1 for q in ("peak_stress_MPa", "mean_stress_1_2pct_MPa")}
+    res["seed_spread_second_over_first_minus_1"] = sp
+    rows_all, rows = rows, [x for x in rows if x["seed"] == 1]
     # sigma = s_qs + alpha * v^beta, per height at near-critical damping (100 nm: 150 ps; 200 nm: 600 ps). Exact
     # through the three fastest cases (speed ratio 4); a fourth, slower case tests that extrapolation, then all
     # four are fitted by least squares.
@@ -326,12 +336,13 @@ def rate_series(out: Path):
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
             "damp600_v0.31_2pct": "#00b894", "damp600_v0.078_2pct": "#6a4ce2",
             "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0",
-            "h1000_damp150_t64": "#6a4ce2"}
+            "h1000_damp150_t64": "#6a4ce2", "h1000_damp150_t16_s2": "#9ec5f5", "damp600_v0.31_2pct_s2": "#8fdcc9"}
     labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
             "damp600_rate0.25": "600 ps, quarter rate (run stopped at 3.2 %)",
             "damp600_v0.31_2pct": "600 ps, 0.31 m/s (12.8 ns to 2 %)", "damp600_v0.078_2pct": "600 ps, 0.078 m/s (51 ns to 2 %)",
             "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %",
-            "h1000_damp150_t64": "64 ns to 2 %"}
+            "h1000_damp150_t64": "64 ns to 2 %", "h1000_damp150_t16_s2": "16 ns to 2 %, seed 2",
+            "damp600_v0.31_2pct_s2": "600 ps, 0.31 m/s, seed 2"}
     for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
         for nm, r in sorted(runs.items(), key=lambda kv: (kv[1]["inputs"]["damp_ps"], kv[1]["inputs"]["load_ns"]
                                                           / kv[1]["inputs"]["max_strain"])):
@@ -380,6 +391,14 @@ def rate_series(out: Path):
         ax.annotate(f"L² prediction {e2 / c2['measured_over_predicted']:.2f},\nmeasured {e2:.2f}",
                     (c2["scaled_time_to_2pct_ns"], e2), xytext=(-12, -3), textcoords="offset points", fontsize=7.5,
                     color="#f47230", ha="right", va="top")
+    for x in rows_all:
+        if x["seed"] != 1:
+            sc = (x["height_A"] / 1000.0) ** 2
+            c = "#257de0" if x["height_A"] == 1000.0 else "#f47230"
+            ax.plot([0.02 * x["height_A"] / x["speed_A_per_ps"] / 1e3 / sc], [x["mean_stress_1_2pct_MPa"] / x["euler_stress_MPa"]],
+                    "o" if x["height_A"] == 1000.0 else "s", ms=9, mfc="none", mec=c, mew=1.5)
+    if any(x["seed"] != 1 for x in rows_all):
+        ax.plot([], [], "s", ms=9, mfc="none", mec="#6b6b6b", mew=1.5, label="second seed (open)")
     S10 = [x for x in rows if x["damp_ps"] < 100]
     for x in S10:
         sc = (x["height_A"] / 1000.0) ** 2

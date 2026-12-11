@@ -35,10 +35,11 @@ bend out of the way. At near-critical damping (100 nm tubes, 150 ps), the mean s
 strain comes within 4 % of its extrapolated quasi-static value (0.103 MPa) at 0.125 m/s (16 ns to 2 %),
 and a 64 ns case held out of the fit matched the extrapolation to 0.04 % (0.7 % above quasi-static).
 The peak is a poor measure at slow rates: the overshoot disappears and it becomes the stress at 2 %.
-The 200 nm tubes kinked at every slow rate while the 100 nm ones never did, and they did not follow the
-100 nm curve scaled by height squared: 1.9 and 1.3 times above it at 1.25 and 0.31 m/s, then 0.77 times
-at 0.078 m/s, against a prediction written before that run (0.027 MPa ± 10 %, measured 0.021). So each
-height needs its own series, and the 200 nm one was not converged at 0.078 m/s (51 ns to 2 %): an exact
+The 200 nm tubes kinked at every slow rate and did not follow the 100 nm curve scaled by height squared:
+1.9 and 1.3 times above it at 1.25 and 0.31 m/s, then 0.77 times at 0.078 m/s, against a prediction
+written before that run (0.027 MPa ± 10 %, measured 0.021). Second seeds then moved a 16-tube forest's
+mean by up to 32 % (100 nm at 16 ns; that seed kinked and the first did not), more than the miss, so the
+test was inconclusive at that size. So each height needs its own series on 256 tubes, with a second seed, and the 200 nm one was not converged at 0.078 m/s (51 ns to 2 %): an exact
 fit through its three slowest cases puts the quasi-static mean near 0.013 MPa and a 10 % excess near
 0.012 m/s, with no case held out to test it. The old plan (1 µm forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on
 the production forest size before phase 2 spends the bulk of the hours.
@@ -47,8 +48,9 @@ Phase 1 loads to 2.5 % strain and does not unload, at the same punch speeds as t
 plan (which loaded to 5 % and back): its measure is the mean stress over 1 to 2 %, and the change cuts
 the cost of those seven tasks to about a quarter. That margin matters because kinks slowed the
 runner's slowest 200 nm case from about 3 million to 0.8 million node-steps/s (4 × 4 forest, one core);
-at that slowdown tasks 0 to 6 still fit their 12 h limit. Two 8 × 8 tasks (7 and 8) extend the 200 nm
-series to 0.00625 m/s, four times slower than task 2, and repeat task 2's speed as a size check.
+at that slowdown tasks 0 to 6, 9 and 10 still fit their 12 h limit. Two 8 × 8 tasks (7 and 8) extend the
+200 nm series to 0.00625 m/s, four times slower than task 2, and repeat task 2's speed as a size check.
+Tasks 9 and 10 repeat tasks 2 and 5 with a second seed, to measure the realization spread at 256 tubes.
 
 ## Steps (for whoever runs it; this repo has no ORC access)
 
@@ -62,7 +64,7 @@ series to 0.00625 m/s, four times slower than task 2, and repeat task 2's speed 
    (2026-12-11, 1,616 nodes, 1 MPI rank, 114 s of LAMMPS wall time) gave a peak of 10.5 MPa, NVE drift
    0.19 % of the kinetic energy per ns, and 1.5 million node-steps/s with other LAMMPS jobs sharing the
    4 vCPUs; on a free core the same driver ran 2.4 to 3.6 million.
-3. `sbatch --test-only job.slurm`, then phase 1: `sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm`
+3. `sbatch --test-only job.slurm`, then phase 1: `sbatch --array=0-6,9-10 --time=12:00:00 --export=ALL,PHASE=1 job.slurm`
    and `sbatch --array=7-8 --time=24:00:00 --export=ALL,PHASE=1 job.slurm`.
 4. From phase 1, pick the slowest punch speed needed: the one at which the mean stress over 1 to 2 %
    strain changes by less than 5 % on a further fourfold slowdown (and say whether the peak converged).
@@ -72,6 +74,8 @@ series to 0.00625 m/s, four times slower than task 2, and repeat task 2's speed 
    200 nm series has not converged by task 8, say so: a converged speed near 0.01 m/s would make
    phase 2's 10 % loads about 2,000 ns each and phase 2 about ten times the table's cost, so the
    options are 100 nm forests (converged at 0.125 m/s on the runner), 2.5 % strain, or a 20 fs step.
+   Tasks 9 and 10 against 2 and 5 give the seed spread at 256 tubes; a convergence step smaller than it
+   is not resolved, and phase 2's three seeds per pitch should be read against it.
 5. Phase 2: `sbatch --array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from step 4> job.slurm`. Set `--time` from
    phase 1's measured speed (the `Performance` line at the end of each task's `.out`), not from the
    table below: at the runner's kinked speed a 16 × 16 task at 200 ns to 10 % and back needs about 17 h
@@ -84,10 +88,10 @@ series to 0.00625 m/s, four times slower than task 2, and repeat task 2's speed 
 
 | Item | Phase 1 | Phase 2 |
 |---|---|---|
-| Tasks | 9, loading only to 2.5 %: 200 nm in 12.5, 50, 200 ns (0.4, 0.1, 0.025 m/s); 100 nm in 3.125, 12.5, 50 ns (0.8, 0.2, 0.05 m/s); a 20 fs timestep check; 8 × 8 at 200 nm in 200 and 800 ns (0.025, 0.00625 m/s) | 14: pitch 100, 150, 200, 300 Å × 3 seeds at 200 nm, 10 % strain; 32 × 32 tubes; 300 K |
+| Tasks | 11, loading only to 2.5 %: 200 nm in 12.5, 50, 200 ns (0.4, 0.1, 0.025 m/s); 100 nm in 3.125, 12.5, 50 ns (0.8, 0.2, 0.05 m/s); a 20 fs timestep check; 8 × 8 at 200 nm in 200 and 800 ns (0.025, 0.00625 m/s); tasks 2 and 5 again with a second seed | 14: pitch 100, 150, 200, 300 Å × 3 seeds at 200 nm, 10 % strain; 32 × 32 tubes; 300 K |
 | Forest | 16 × 16 tubes (25,856 nodes at 200 nm), pitch 200 Å, near-critical damping (600 ps at 200 nm, 150 ps at 100 nm) | same, loading time from phase 1 (default 200 ns to 10 %, 0.1 m/s) |
-| Estimate | about 200 core-hours (task 2 about 2.2 h, task 8 about 3 h); about 800 if kinks slow it fourfold | about 2,300 core-hours at the runner's speed; set the time from phase 1 (step 5) |
-| Partition | m12 (`--constraint zen3`), 32 tasks, 32 GB; 12 h (tasks 0 to 6), 24 h (7 and 8) | same; time from phase 1's speed (step 5) |
+| Estimate | about 270 core-hours (tasks 2 and 9 about 2.2 h each, task 8 about 3 h); about 1,100 if kinks slow it fourfold | about 2,300 core-hours at the runner's speed; set the time from phase 1 (step 5) |
+| Partition | m12 (`--constraint zen3`), 32 tasks, 32 GB; 12 h (tasks 0 to 6, 9 and 10), 24 h (7 and 8) | same; time from phase 1's speed (step 5) |
 | Storage | JSON about 1 MB and relaxed frame about 8 MB per task (bring back); trajectories about 160 MB per task on scratch (keep 30 days, don't bring back) | same |
 | Software | Python 3 with numpy (no other packages); LAMMPS from `build_lammps.sh` | same |
 

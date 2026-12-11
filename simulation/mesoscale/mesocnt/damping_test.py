@@ -35,6 +35,11 @@ CASES["h1000_damp150_t64"] = H100 + ["--load-ns", "64.0"]
 # the L^2 scaling (200 nm should need about 4 times the 100 nm loading time) and gives a 200 nm extrapolation
 CASES["damp600_v0.31_2pct"] = ["--damp-ps", "600", "--max-strain", "0.02", "--load-ns", "12.8", "--no-unload"]
 CASES["damp600_v0.078_2pct"] = ["--damp-ps", "600", "--max-strain", "0.02", "--load-ns", "51.2", "--no-unload"]
+# second seeds of two slow cases: the seed-to-seed spread of the 1 to 2 % mean in a 16-tube forest, against
+# which the L^2 test's miss is judged (seed overrides BASE's; analyze_forest.py keeps seed 2 out of the fits)
+CASES["h1000_damp150_t16_s2"] = H100 + ["--load-ns", "16.0", "--seed", "2"]
+CASES["damp600_v0.31_2pct_s2"] = CASES["damp600_v0.31_2pct"] + ["--seed", "2"]
+CASES["damp600_v0.078_2pct_s2"] = CASES["damp600_v0.078_2pct"] + ["--seed", "2", "--np", "2"]  # 2 MPI ranks
 
 
 def run(name, lmp, out):
