@@ -793,6 +793,8 @@ def load_field(a):
     meta["level"] = level
     if case_json.exists():
         meta["expected_mesh_hash"] = json.loads(case_json.read_text()).get("mesh_hash")
+    if level != "coarse":            # keep the coarse results: the same case on a finer cell mesh gets its own name
+        name = f"{name}_{level}"
     return T, name, meta
 
 

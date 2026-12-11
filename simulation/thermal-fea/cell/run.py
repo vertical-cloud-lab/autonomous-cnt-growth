@@ -39,6 +39,7 @@ T_ROOM = 295.15          # K, lab air and surroundings (agent-proposed)
 T_WATER = 293.15         # K, coil water inlet (agent-proposed: chiller at 20 C)
 H_AIR = 6.0              # W/m2 K natural convection outside (Churchill-Chu for a 64 mm horizontal cylinder 30 K above the room)
 COIL_LPM = 1.0           # water flow (sizing S5)
+STAGE_COIL_POS = (40.0, 48.0, 72.0, 80.0)      # mm from the center on the stage (-z) arm; the flange's back face is at 87.5
 
 # --------------------------------------------------------------------------- solids: k, cp at 300/800/1200 K; rho
 # literature/properties.yaml (solids.summary_interpolated); id in brackets
@@ -152,9 +153,26 @@ class Model:
                 for pos in G.COIL_POS:
                     if abs(abs(cm[ax]) - pos) < 3.5:
                         self.coil.append((eid, f, f"{arm}@{pos:g}"))
+        # optional turns on the stage (-z) arm, which the design leaves bare (design/growth/cad/groups/cell.py);
+        # a case picks them with stage_coil=(positions in mm from the center)
+        self.coil_stage = []
+        for eid, f, solid in self.out:
+            if solid != "CROSS":
+                continue
+            area, corner, _ = self.face_geom(eid, f)
+            cm = np.mean([self.xyz[n] for n in corner], axis=0)
+            if abs(math.hypot(cm[0], cm[1]) - G.RO) > 1.0 or cm[2] >= 0:
+                continue
+            for pos in STAGE_COIL_POS:
+                if abs(abs(cm[2]) - pos) < 3.5:
+                    self.coil_stage.append((eid, f, f"-z@{pos:g}"))
         self.coil_area = {}
-        for eid, f, turn in self.coil:
+        for eid, f, turn in self.coil + self.coil_stage:
             self.coil_area[turn] = self.coil_area.get(turn, 0.0) + self.face_geom(eid, f)[0]
+
+    def coil_for(self, case: dict):
+        extra = set(case.get("stage_coil", ()))
+        return self.coil + [c for c in self.coil_stage if float(c[2].split("@")[1]) in extra]
 
     def export_faces(self, path: Path):
         """Cavity faces in CalculiX's load order (element, then label) for fea/viewfactors.py: shared corner vertices
@@ -182,7 +200,8 @@ class Model:
         eps = dict(EPS_SOOT if case.get("soot") else EPS_CLEAN, **case.get("eps_override", {}))
         pm = dict(PART_MAT, **case.get("part_mat", {}))          # per-part material override (design variants)
         T_set = case["T_set_C"] + 273.15 if case.get("T_set_C") is not None else None
-        coil_ids = {(e, f) for e, f, _ in self.coil}
+        coil = self.coil_for(case)
+        coil_ids = {(e, f) for e, f, _ in coil}
         with open(job, "w") as fh:
             fh.write(f"*INCLUDE, INPUT={mesh_file.name}\n")
             ccx.write_nset(fh, "NELEM", [n for _, c in self.elems["ELEMENT"] for n in c])
@@ -249,11 +268,11 @@ class Model:
                 fh.write(f"{eid}, F{f}, {T_ROOM}, {H_AIR}\n")
             if gp > 0:
                 g_tot = 1 / (1 / gp + 1 / gw)
-                for eid, f, turn in self.coil:
+                for eid, f, turn in coil:
                     h = g_tot * 2 * math.pi * G.RO * 1e-3 / self.coil_area[turn] + H_AIR * 0
                     fh.write(f"{eid}, F{f}, {T_WATER}, {h:.6g}\n")
             else:
-                for eid, f, turn in self.coil:
+                for eid, f, turn in coil:
                     fh.write(f"{eid}, F{f}, {T_ROOM}, {H_AIR}\n")
             fh.write("*RADIATE\n")
             for eid, f, solid in self.out:
@@ -345,7 +364,7 @@ class Model:
         # energy balance
         gw = coil_water_side()
         gp = COIL_GP[case.get("coil", "bare")]
-        coil_ids = {(e, f): t for e, f, t in self.coil}
+        coil_ids = {(e, f): t for e, f, t in self.coil_for(case)}
         q_conv = q_rad = q_coil = 0.0
         for eid, f, solid in self.out:
             area = self.face_geom(eid, f)[0]
@@ -385,7 +404,7 @@ def run_case(model: Model, name: str, case: dict, gas_tab: dict, vf: str, thread
     res = ccx.read_frd(job.with_suffix(".frd"))["NDTEMP"]
     tots = [x for x in ccx.read_dat_totals(job.with_suffix(".dat")) if x["set"] == "NELEM"]
     out = dict(case=name, level=model.level, mesh=model.info, mesh_hash=model.mesh_hash, nodes=len(model.nodes), view_factors=vf,
-               radiating_faces=len(model.cav), coil_faces=len(model.coil), inputs=case, ccx=info)
+               radiating_faces=len(model.cav), coil_faces=len(model.coil_for(case)), inputs=case, ccx=info)
     if case.get("transient"):
         hist = []
         tmap = {round(x["time"], 6): x["values"][0] for x in tots}
@@ -457,6 +476,11 @@ CASES = {
     "rays": [("h2ar60_950_bare_r500", base(rays=500)), ("h2ar60_950_bare_r8000", base(rays=8000))],
     # the Kodial glass's clear band (0.35-2.1 um best estimate; to 2.8 um as an upper bound) passes instead of heating
     # the glass: flux files from cell/glass_sw.py on the h2ar60_950_bare field
+    # design variant: coil turns on the stage arm (the design has none there), to cool the PEEK connector (T2)
+    "stagecoil": [("h2ar60_950_bare_stagecoil2", base(stage_coil=(40.0, 48.0))),
+                  ("h2ar60_950_bare_stagecoil4", base(stage_coil=(40.0, 48.0, 72.0, 80.0))),
+                  ("h2ar60_1200_bare_stagecoil2", base(T_set_C=1200.0, stage_coil=(40.0, 48.0))),
+                  ("h2ar60_1200_bare_stagecoil4", base(T_set_C=1200.0, stage_coil=(40.0, 48.0, 72.0, 80.0)))],
     "glass_sw": [("h2ar60_950_bare_gsw21", base(glass_sw="glass_sw_h2ar60_950_bare_l21.json")),
                  ("h2ar60_950_bare_gsw28", base(glass_sw="glass_sw_h2ar60_950_bare_l28.json"))],
 }

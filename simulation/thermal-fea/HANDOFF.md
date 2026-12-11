@@ -44,7 +44,10 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    110 C at a 950 C set point, 129 C with no coil or in Ar, and 144 C with the heater at 1200 C (a 950 C
 >    substrate). PEEK's glass transition starts at 143 C. The stage arm is the only arm without a coil turn.
 >    Options:
->    - a coil turn on the stage arm or on the 100800 flange;
+>    - **coil turns on the stage arm (modeled):** two turns at 40 and 48 mm, as on the other arms, give 85 C at 950 C
+>      and 111 C with the heater at 1200 C. Two more at 72 and 80 mm give 71 and 93 C. They add 12 to 24 W to
+>      the coil, and change little else: the substrate and heater power move under 1 %, and the glass is 1 K cooler. That is the cheapest
+>      fix: about 0.5 m more of the same tube (G50), if nothing else needs the outside of that arm;
 >    - a radiation shield between the stage plate and the connector;
 >    - a ceramic-bodied connector.
 >
@@ -56,7 +59,8 @@ Add to IF-13's numbers:
 
 > Heat to the coil (run 1, simulation): 28 W at 550 C, 46 W at 750 C and 68 W at 950 C with the copper tube
 > wound bare. That is 82 W if bonded with epoxy or solder, 94 W with sooted walls and 105 W with the heater at
-> 1200 C. At 1 L/min of 20 C water the rise is 1.5 K or less. A supply rated 150 W at 1 L/min covers every case.
+> 1200 C. Turns on the stage arm (for the PEEK connector) add 12 to 24 W, to 129 W at most. At 1 L/min of 20 C water
+> the rise is 1.9 K or less. A supply rated 150 W at 1 L/min covers every case.
 > Without the coil the cell still keeps every seal inside its rating; the coil lowers the PEEK connector by 20 K
 > and the glass by 17 K.
 
@@ -94,7 +98,7 @@ Add three rows, each with the next free id in the growth block:
 - **G11 (HeatWave 102746):** note "about 10 K of margin at a 950 C substrate (run 1)". Ask HeatWave's maximum
   continuous power for the 101/102746 driver; the outreach draft is Sterling's call, nothing sent.
 - **G50 (coil):** a bare wound tube is enough: bonding raises its capture by 14 W and lowers the glass by 4 K.
-  Consider one turn on the stage arm (item 1, number 10).
+  Two turns on the stage arm (about 0.5 m more tube) keep the PEEK connector at 111 C or less (item 1, number 10).
 
 ## 6. Other runs in the wave
 
@@ -103,7 +107,7 @@ Add three rows, each with the next free id in the growth block:
   The substrate is 779 C at a 950 C set point. The glass's vacuum face is 90 C (for window-purge studies).
 - **Run 5 (power and utilities):**
   - heater 50 to 194 W steady (124 W at 950 C), with a 144 W peak during the ramp;
-  - coil water 28 to 105 W;
+  - coil water 28 to 105 W (129 W with four turns on the stage arm);
   - heat to the room from the cell's outside 21 to 88 W (convection plus radiation), 122 W with no coil.
 - **Run 7 (infiltration):** at a 900 C set point in Ar/C2H4 the substrate is 742 C (742 to 755 C over the
   footprint). The heater must run about 150 K hotter than the CVI temperature asked for.
