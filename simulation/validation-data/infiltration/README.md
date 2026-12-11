@@ -25,6 +25,10 @@ against time and temperature), gas diffusion in forests, and one classical CVI b
 | `wood2011_ar_c2h4_infiltration_mechanics.csv` | BYU REQ-312 recipe (900 C, Ar + C2H4), moduli and yield stress | Run 7, Run 6 | 4 | table-transcribed | oa |
 | `song2011_si_infiltration_depth_profile.csv` | Si LPCVD into a BYU forest: diameter against depth (reaction-diffusion test) | Run 7 | 11 | digitized-raster | oa |
 | `kane2018_knudsen_diffusion_in_forest.csv` | Knudsen diffusivity in a BYU forest (ALD) and the Szmyt geometric model | Run 7 | 6 | text-transcribed; computed | oa |
+| `faraji2015phd_cnt_diameter_density_vs_cvi_time.csv` | NC State dissertation, acetylene CVI (800 C, 30 Torr, 600 sccm): mean CNT diameter with SD (TEM, 100 tubes) of single 20 um sheets after 0-80 min (Table 4.1), bulk density of 3 mm sheets after 0, 30, 80 min before and after 2150 C (Fig. 4.3), and the chapter 6 and 7 foams (0-120 min) | Run 7 | 17 | table-transcribed; vector-extracted; text-transcribed (per row) | oa (NC State ETD) |
+| `faraji2015phd_cyclic_cvi_density_diameter.csv` | same recipe in 20 min cycles: bulk density and mean CNT diameter after 0-4 cycles, graphitized at 2150 C after every cycle or once at the end (Figs. 5.3, 5.5) | Run 7 | 15 | vector-extracted | oa (NC State ETD) |
+| `faraji2015phd_foam_properties.csv` | 60 and 120 min foams (3.8, 9.2 mg/cm3): axial and transverse thermal diffusivity before and after 2150 C (Fig. 6.5), conductivity, absorbed energy over 100 compression cycles (Fig. 6.4A), stress, residual strain, resistance; electrical conductivity of 0-80 min sheets (Table 4.3) | Run 7, Run 6 (loose) | 42 | vector-extracted; text- and table-transcribed (per row) | oa (NC State ETD) |
+| `faraji2015phd_compression_cycles.csv` | the same foams, compression cycles 1, 10, 50, 100 along and across the CNTs: stress at 80 % strain, peak stress at 90 %, loop energies and loss coefficient from the Fig. 6.3 curves, beside the printed Fig. 6.4A energies (100x too high) | Run 7, Run 6 (loose) | 16 | vector-extracted; energies computed | oa (NC State ETD) |
 
 The first seven rows (`pyc_deposition_rate_ethylene_compiled`, `faraji2015_...`, the two
 `li2008_...` sets, `li2007_...`, `zheng2013_...` and `lik2013_...`) were added by the second
@@ -35,6 +39,12 @@ points), `digitize_li2008_fig7.py <pdf>` (Fig. 7 points), `digitize_li2007_fig7.
 `digitize_zheng2013.py <pdf>` (raster figures), `digitize_fagergren2018.py <pdf>`. Re-plots of the
 digitized points (not the published figures): `out/li2008_fig4_digitized.png`,
 `out/li2008_fig7_digitized.png`, `out/li2007_fig7_digitized.png`, `out/zheng2013_figs3_7_digitized.png`.
+The four `faraji2015phd_...` sets were added by the third infiltration helper:
+`faraji2015phd_figures_and_tables.py <etd.pdf> [--plot out/faraji2015phd_digitized.png]` re-extracts
+the vector figures (Figs. 4.3, 5.3, 5.5, 6.3, 6.4A, 6.5), checks 32 table and text numbers against the
+text layer, compares every vector-extracted value in the CSVs with a fresh extraction (largest
+difference 0.05, the CSV rounding) and draws `out/faraji2015phd_digitized.png` (diameter and
+density against time, and density gain against the TEM diameter ratio).
 
 ## Cross-checks (agent-derived, Run 10)
 
@@ -72,10 +82,35 @@ digitized points (not the published figures): `out/li2008_fig4_digitized.png`,
 
 - Faraji2015 is internally inconsistent: the TEM diameters (31 to 78 to 148 nm) imply at least 6.3x
   and 22.8x the carbon per tube length after 60 and 120 min, but the bulk density rises only 2.4x and
-  5.8x. Use the two measures as bounds.
+  5.8x. Use the two measures as bounds. The dissertation (Faraji2015PhD) does not resolve this
+  with data: it shows the same mismatch in every series (chapter 4 sheets, chapter 5 cycles,
+  chapter 6 foams) and the author attributes it, twice, to less ordered and less dense outer PyC
+  (p. 76 and p. 109). Agent arithmetic: for the density gain and the TEM diameters to agree, the
+  coating would have to average 0.22-0.26 of the tube's mean density from 60 min on (0.12-0.23 in
+  the chapter 5 cycles), i.e. 0.44-0.55 g/cm3, against 1.5-2.1 g/cm3 for PyC, so a less dense
+  outer layer alone is unlikely to explain it. At 30 min the factor is 0.68, so the two measures
+  agree better early. In chapter 4 the diameters (single 20 um sheets) and densities (3 mm sheets)
+  come from different samples. The density gain is linear in time (chapters 4 and 5) while the TEM
+  diameter accelerates (0.26 nm/min radial over the first 40 min, 0.59 nm/min from 40 to 80 min).
+  For Run 7: treat density (mass gain) as the measure of deposited carbon and the TEM diameter as
+  the coating envelope.
 - Li2008's acetylene rate constant extrapolated to 800 C and 4 kPa predicts about 3.2-3.6 nm/min of
   radial growth; Faraji2015's TEM diameters give 0.39-0.58 nm/min (6-9x lower; the extrapolation
-  over about 300 K and the cold-wall start in vacuum may explain part of it).
+  over about 300 K and the cold-wall start in vacuum may explain part of it). The dissertation's
+  single 20 um sheets (no diffusion limit) give 0.26 nm/min over the first 40 min, and the mass
+  gain of every series is equivalent to 0.14-0.18 nm/min of solid coating, i.e. 17-26x below the
+  Li2008 extrapolation (agent arithmetic; faraji2015phd_cnt_diameter_density_vs_cvi_time.csv).
+- Faraji2015PhD text p. 131 gives the transverse thermal diffusivities of the 60 and 120 min foams
+  as approximately 4 and 9 mm2/s, but Fig. 6.5 shows 9.53 and 4.13 mm2/s, and the author's own
+  conductivities (0.026, 0.027 W/(m K)) follow from the figure: the text has them swapped.
+  Smaller slips: chapter 4's conclusion gives 39 to 45 walls where Table 4.2 and p. 83 give 35 to 41;
+  chapter 7 gives the primary growth as 15 min (p. 143) and 20 min (p. 146).
+- Faraji2015PhD Fig. 6.4A and the text (about 1150 kJ/m3 absorbed and 626 kJ/m3 dissipated in the
+  first longitudinal cycle of the 120 min foam, p. 127) are 97-101 times the area under the
+  stress-strain curves of Fig. 6.3 (11.5 and 6.3 kJ/m3): strain was evidently integrated in
+  percent. The curves' own peak (72.9 kPa at 90 % strain) caps the area at 66 kJ/m3, and the text's
+  2.4 kPa at 80 % strain matches Fig. 6.3, so the energies, not the stresses, are off
+  (`faraji2015phd_compression_cycles.csv` recomputes them; agent-derived).
 - The apparent deposition rate from ethylene computed from Norinaga2006 falls with residence time
   (by 2.0-2.6x from 0.25 to 1 s at fixed pressure), whereas the Li2008 rate constants (at 900 C,
   C6H6 about 11x and C2H2 about 3.6x the C2H4 value) imply that the rate should hold or rise as
@@ -130,5 +165,10 @@ digitized points (not the published figures): `out/li2008_fig4_digitized.png`,
   approximate ranges; the source's "~2 nm/min radial" rate is the diameter rate (the radius grows
   about 0.9 nm/min).
 - No open dataset was found for ethylene CVI of a CNT forest at 800-950 C and 1 atm outside BYU's
-  own theses; the NC State dissertation (needs-full-text item 4) is the most likely source of a
-  systematic coating-against-time series.
+  own theses. The NC State dissertation (Faraji2015PhD, read 2026-12-11) has the systematic
+  coating-against-time series, but for acetylene at 4 kPa and one temperature (800 C) only, on
+  drawn sheets and sheet stacks rather than forests, with no ethylene runs, no temperature series
+  and no depth profiles (it reports uniform coating through the stack thickness from SEM only).
+- `faraji2015phd_...` sets: one sample per point and no density error bars; the chapter 4
+  diameters and densities come from different samples; the chapter 5 cyclic diameters are after
+  graphitization; Fig. 6.4B (DMA) and Fig. 6.7 (oil absorption) were not extracted.

@@ -42,14 +42,27 @@ an open copy behind a bot check). Each item says exactly what to take. Run 10 he
    page). Needed: CVI conditions (precursor, T, p, flow) and every table or figure of coating
    thickness, CNT diameter, mass gain or density against infiltration time and temperature, for
    sheets and for vertically aligned arrays; any ethylene runs.
+   **Resolved (Run 10, infiltration helper 3, 2026-12-11):** read from the etd.pdf the lab browser
+   downloaded (key Faraji2015PhD in `references.md`); extracted into
+   `faraji2015phd_cnt_diameter_density_vs_cvi_time.csv`, `faraji2015phd_cyclic_cvi_density_diameter.csv`,
+   `faraji2015phd_foam_properties.csv` and `faraji2015phd_compression_cycles.csv`. Every CVI run in it
+   is acetylene 600 sccm at 30 Torr and 800 C on drawn sheets or sheet stacks: there are no ethylene
+   runs, no other temperature, no vertically aligned arrays infiltrated as grown, and no depth
+   profiles.
 5. **Faraji S, Stano KL, Rost CM, Maria J-P, Zhu YT, Bradford PD**, "Structural annealing of carbon
    coated aligned multi-walled carbon nanotube sheets", Carbon 79, 113-122 (2014),
    https://doi.org/10.1016/j.carbon.2014.07.049 (likely the "Stano et al. 2014" Run 7 asked for).
    Needed: CVI recipe and the PyC coating thickness (or CNT diameter) against CVI time, with spread.
+   Covered by chapter 4 of Faraji2015PhD (same title and authors; the dissertation cites it as
+   ref. 223): recipe, Table 4.1 diameters with SD and Fig. 4.3 densities are in
+   `faraji2015phd_cnt_diameter_density_vs_cvi_time.csv`. Only a check that the journal version
+   prints the same numbers remains (low).
 6. **Bradford PD, Wang X, Zhao H, Zhu YT**, "Tuning the compressive mechanical properties of carbon
    nanotube foam", Carbon 49, 2834-2841 (2011), https://doi.org/10.1016/j.carbon.2011.03.012.
    Needed: carbon deposition recipe on the CNT arrays and density or mass gain against deposition
-   time (vertically aligned arrays, i.e. closest to a forest).
+   time (vertically aligned arrays, i.e. closest to a forest). Faraji2015PhD's review (pp. 21-22,
+   secondary) says only that the treated arrays were up to 35x stronger in compression and that
+   the gain came from radial growth and rougher tubes; still needed.
 
 ## Low
 
@@ -57,6 +70,9 @@ an open copy behind a bot check). Each item says exactly what to take. Run 10 he
    sheets through cyclic carbon deposition and graphitization", Carbon 111, 411-418 (2017),
    https://doi.org/10.1016/j.carbon.2016.10.012 (CityU Scholars record behind a bot check).
    Needed: CNT diameter against the number of CVI cycles and the CVI time per cycle.
+   Covered by chapter 5 of Faraji2015PhD (same title): 20 min per cycle, density and diameter
+   against cycles in `faraji2015phd_cyclic_cvi_density_diameter.csv`; the journal version may
+   differ and was not read.
 8. **Neuschuetz D, Zimdahl S, Zimmermann E**, "Kinetics of carbon deposition by CVD from
    ethylene-hydrogen-argon mixtures at 1000-1100 C and 1 bar total pressure", Proc. 12th Int. Conf.
    on CVD, Electrochemical Society (1993) (no DOI found; cited as ref. 87 in Norinaga et al. 2006).
