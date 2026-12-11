@@ -207,14 +207,16 @@ def envelope(vb, db, gates, exc) -> dict:
                 misses=misses, excused=excused)
 
 
-def measure(drawn, vend, meta, datums, gates, exc, surface=True) -> dict:
-    """Every gate for one pair of shapes (workplanes in the part frame)."""
+def measure(drawn, vend, meta, datums, gates, exc, surface=True, surfaces_only=False) -> dict:
+    """Every gate for one pair of shapes (workplanes in the part frame). surfaces_only: the maker's file is surfaces
+    (open shells), so its volume is not computable and the volume gate does not apply."""
     t0 = time.time()
     ds, vs = F.compound(drawn), F.compound(vend)
     vb, db = F.exact_box(vs), F.exact_box(ds)
     env = envelope(vb, db, gates, exc)
     v_vol, d_vol = F.volume(vend), F.volume(drawn)
-    dvol = 100.0 * (d_vol - v_vol) / v_vol if v_vol == v_vol and v_vol > 1e-9 else float("nan")
+    dvol = (100.0 * (d_vol - v_vol) / v_vol if not surfaces_only and v_vol == v_vol and v_vol > 1e-9
+            else float("nan"))
     vol = dict(vendor=v_vol, drawn=d_vol, pct=dvol, ok=True, by=None)
     if dvol == dvol and abs(dvol) > gates["vol_pct"] + 1e-9:
         e = F.gate_excepted(exc, "volume")
@@ -293,7 +295,8 @@ def compare(ref: str, gates: dict = F.GATES, with_default: bool = False, section
     drawn = _build(mod, kw)
     datums = getattr(mod, "DATUMS", None)
     exc = F.exceptions(meta)
-    m = measure(drawn, vend, meta, datums, gates, exc, surface=surface)
+    so = bool(files) and all(f.get("surfaces_only") for f in files)
+    m = measure(drawn, vend, meta, datums, gates, exc, surface=surface, surfaces_only=so)
     st, misses, excused = status_of(m)
     row.update(m, status=st, misses=misses, excused=excused, build_kwargs=kw, note=meta.get("fidelity_note"),
                exceptions=[dict(gates=e["gates"], what=e.get("what"), kind=e.get("kind"), reason=e.get("reason"))
@@ -302,7 +305,7 @@ def compare(ref: str, gates: dict = F.GATES, with_default: bool = False, section
                fidelity_only=[f.get("fidelity_only") for f in files if f.get("fidelity_only")])
     if with_default and kw:
         try:
-            dm = measure(_build(mod, {}), vend, meta, datums, gates, [], surface=surface)
+            dm = measure(_build(mod, {}), vend, meta, datums, gates, [], surface=surface, surfaces_only=so)
             row["default_variant"] = dict(status=status_of(dm)[0], envelope_worst=dm["envelope"]["worst"],
                                           volume_pct=dm["volume"]["pct"], mating_worst=dm["mating"]["worst"],
                                           mating_matched=dm["mating"]["matched"], mating_n=dm["mating"]["n"],
