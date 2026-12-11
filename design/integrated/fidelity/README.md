@@ -20,15 +20,15 @@ Review that table, not the totals, when a part's CAD changes. The per-part table
 
 | Subsystem | Lines | Exact part number | Drawn or custom part, no catalog no. | Service line | Missing a catalog no. it should have | Exact, of lines that need one |
 |---|---|---|---|---|---|---|
-| Growth | 141 | 118 (84 %) | 7 | 3 | 13 | 90 % |
+| Growth | 141 | 124 (88 %) | 7 | 3 | 7 | 95 % |
 | In-situ characterization | 27 | 24 (89 %) | 3 | 0 | 0 | 100 % |
 | Mechanical testing (all `mechanical/*`) | 61 | 51 (84 %) | 1 | 1 | 8 | 86 % |
 | Robotics | 28 | 20 (71 %) | 7 | 1 | 0 | 100 % |
 | Control and safety (with all `safety*`) | 62 | 57 (92 %) | 1 | 2 | 2 | 97 % |
-| **All** | **319** | **270 (85 %)** | **19** | **7** | **23** | **92 %** |
+| **All** | **319** | **276 (87 %)** | **19** | **7** | **17** | **94 %** |
 
-- Missing a catalog number (23):
-  - growth: G3, G31, G50, G51, G62, G76, and the gas-panel screws and nuts G58, G59, G79 and G96 to G99;
+- Missing a catalog number (17):
+  - growth: G3, G31, G50, G51, G59, G62 and G76 (the gas-panel screws G58 and G96 to G99 and the locknut G79 got McMaster numbers from the cached maker's files in the integration pass);
   - mechanical: M12, M29, M31 (raw stock), M33, M34, M36, M37, M42;
   - safety: SF23 (807435065-XXX; the gas filler sets the XXX burst code) and SF35.
 - Drawn or custom (19): G30, G61, G61a, G77, G93, G93b, G94, C7, C11, C24, M30, R3, R5 to R10, E828.
@@ -38,18 +38,18 @@ Review that table, not the totals, when a part's CAD changes. The per-part table
 
 | Subsystem | Modeled parts | Maker's own CAD | Dimensioned drawing or datasheet | Photos or video | Standard, estimate or envelope | Median fit uncertainty |
 |---|---|---|---|---|---|---|
-| Growth | 92 | 58 (63 %) | 29 (32 %) | 0 (0 %) | 5 (5 %) | 0.02 % (59) |
+| Growth | 98 | 64 (65 %) | 29 (30 %) | 0 (0 %) | 5 (5 %) | 0.02 % (59) |
 | In-situ characterization | 26 | 16 (62 %) | 4 (15 %) | 1 (4 %) | 5 (19 %) | 0.08 % (5) |
 | Mechanical testing | 42 | 24 (57 %) | 5 (12 %) | 3 (7 %) | 10 (24 %) | 0.02 % (21) |
 | Robotics | 7 | 4 (57 %) | 3 (43 %) | 0 (0 %) | 0 (0 %) | 0.53 % (3) |
 | Control and safety | 43 | 24 (56 %) | 16 (37 %) | 2 (5 %) | 1 (2 %) | 0.00 % (16) |
-| **All, distinct parts** | **204** | **122 (60 %)** | **57 (28 %)** | **6 (3 %)** | **19 (9 %)** | **0.02 % (101)** |
+| **All, distinct parts** | **210** | **128 (61 %)** | **57 (27 %)** | **6 (3 %)** | **19 (9 %)** | **0.02 % (101)** |
 
 Before PR 40 the distinct parts were 202: 73 (36 %) maker's CAD, 94 (47 %) drawings, 7 (3 %) photos and 28 (14 %) standards or estimates.
 
-- **Maker's own CAD (122):**
+- **Maker's own CAD (128):**
   - 34 Lesker parts were measured on or checked against Lesker's own 3D-viewer models (runs 11 to 13): the CF flanges, cross, nipple, reducer, gaskets, bolt sets and viewports, all 18 KF and ISO parts, and the gate valve, pilot solenoid, isolation valve and check valve.
-  - 19 parts were checked in the integration pass against the maker's STEP (the IGES for the Omron E5CC), now cached privately: 16 McMaster parts, Agilent's IDP-3, TDK-Lambda's Z20-10-U and the E5CC.
+  - 25 parts were checked in the integration pass against the maker's STEP (the IGES for the Omron E5CC), now cached privately: 22 McMaster parts (six of them, the gas panel's M5 and 8-32 screws and the M5 locknut, are new library parts drawn to the cached files), Agilent's IDP-3, TDK-Lambda's Z20-10-U and the E5CC.
 - **Photos or video (6):**
   - The KLA G200X, TA DMA 850 and NETZSCH TMA 512 come from camera and silhouette fits to the makers' renders, images and video, with only a few documented overall sizes.
   - CI Precision's MK2-M5 comes from two calibrated maker's photos and its three published sizes.

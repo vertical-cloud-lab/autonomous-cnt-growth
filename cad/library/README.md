@@ -26,6 +26,16 @@ A `fidelity_note` in `part.yaml` records why a part may differ, for example when
 STEP disagree. `render_library.py` writes each part's `render.png`; with `--vendor <dir outside the repo>`
 it also renders the maker's file beside it for checking by eye (never commit those).
 
+Vendor files that may not be published (McMaster-Carr, Omron, Agilent, Vaisala and, by default, any other
+maker) are cached privately in `cad/vendor-cache/` and registered in `part.yaml` (`vendor_cad.files`: file,
+sha256 and the transform into our part frame) with `register_vendor_cache.py --write <vendor/pn>`. libcad keeps
+them out of everything published: `build("auto")` never uses them in a process that renders (script name or
+arguments say render, anim, orbit, sheet, video, still, frames or turntable) or under `CNT_VENDOR_CAD=off`, and
+once a process has loaded one, any write of an image, video, CAD file or archive into the repo is refused
+(CadQuery's exporters, `open()`, copies and subprocess outputs such as ffmpeg). `check_vendor_guard.py` plants
+those writes and must report PASS (`--plant-gap` turns the guard off and must FAIL). Run anything that writes
+renders or exports into the repo with `CNT_VENDOR_CAD=off`.
+
 ```python
 import sys; sys.path.insert(0, "cad/library"); import libcad
 lens, datums, used = libcad.part("edmund-optics/62-932")      # used: "vendor" or "drawing"

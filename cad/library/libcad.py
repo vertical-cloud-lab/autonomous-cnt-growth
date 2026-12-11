@@ -73,10 +73,12 @@ def sha256_matches(path: Path, want: str) -> bool:
     return False
 
 
-VENDOR_USED: set[str] = set()      # refs whose vendor file a build("auto") or build("vendor") used in this process
+# Refs whose vendor file a build("auto") or build("vendor") used in this process. Kept on `sys` so every copy
+# of this module (one loaded by file path, one imported by name) shares it, and so do the write guards below.
+VENDOR_USED: set[str] = sys.__dict__.setdefault("_cnt_vendor_used", set())
 
 
-_RENDER_WORDS = ("render", "animate", "orbit", "sheet", "video", "still", "frames")
+_RENDER_WORDS = ("render", "animate", "anim", "orbit", "sheet", "video", "still", "frames", "turntable")
 
 
 def vendor_allowed() -> bool:
@@ -122,6 +124,60 @@ if not getattr(cq.exporters.export, "__wrapped__", None):
                         (cq.Assembly, "save"), (cq.Assembly, "export"), (cq.Workplane, "export")):
         if hasattr(_cls, _name) and not getattr(getattr(_cls, _name), "__wrapped__", None):
             setattr(_cls, _name, _guard(getattr(_cls, _name), 1))
+
+
+# Files that can carry geometry or a picture of it: a process that loaded vendor CAD may not write any of these
+# into the repo, whatever writes them (matplotlib, PIL, imageio, gzip, a copy, an ffmpeg subprocess). Text
+# reports (md, json, csv) stay allowed: they carry our numbers, not the maker's model.
+_MEDIA = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".svg", ".pdf", ".eps",
+          ".mp4", ".webm", ".mov", ".avi", ".mkv", ".step", ".stp", ".stl", ".brep", ".brp", ".iges", ".igs",
+          ".glb", ".gltf", ".obj", ".3mf", ".ply", ".off", ".vtk", ".vtp", ".x3d", ".wrl", ".dxf", ".gz", ".zip",
+          ".xz", ".bz2", ".7z", ".tar", ".npz", ".npy", ".pkl", ".pickle"}
+_WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
+
+
+def _media_in_repo(path) -> bool:
+    try:
+        s = os.fsdecode(os.fspath(path))
+    except TypeError:
+        return False
+    return Path(s).suffix.lower() in _MEDIA and _in_repo(s)
+
+
+def _refuse(target):
+    raise PermissionError(f"refusing to write {target}: this process loaded vendor CAD "
+                          f"({', '.join(sorted(VENDOR_USED))}), which may not be published. "
+                          "Re-run with CNT_VENDOR_CAD=off, or write outside the repo.")
+
+
+def _vendor_write_audit(event: str, args: tuple) -> None:
+    """Audit hook (sys.addaudithook): once vendor CAD is loaded, refuse to create or overwrite a geometry,
+    image, video or archive file inside the repo, by open(), os.open(), a rename or copy, or as an argument
+    of a subprocess (ffmpeg). CadQuery's own STEP, STL and BREP writers run in C++ and are wrapped above."""
+    if not VENDOR_USED:
+        return
+    if event == "open":
+        path, mode, flags = (tuple(args) + (None, None, None))[:3]
+        if isinstance(path, int):
+            return
+        writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or \
+                  (isinstance(flags, int) and bool(flags & _WRITE_FLAGS))
+        if writing and _media_in_repo(path):
+            _refuse(path)
+    elif event in ("os.rename", "os.replace", "os.link", "os.symlink", "shutil.copyfile", "shutil.copytree"):
+        if len(args) > 1 and _media_in_repo(args[1]):
+            _refuse(args[1])
+    elif event == "subprocess.Popen":
+        argv = args[1] if len(args) > 1 else None
+        items = argv.split() if isinstance(argv, (str, bytes)) else list(argv or [])
+        for a in items:
+            if isinstance(a, (str, bytes, os.PathLike)) and _media_in_repo(a):
+                _refuse(a)
+
+
+if not getattr(sys, "_cnt_vendor_audit", False):
+    sys.addaudithook(_vendor_write_audit)
+    sys._cnt_vendor_audit = True
 
 
 def _import_cad(f: Path) -> list:
