@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:05:29Z",
-  "git_commit": "46a4c9174f528db6cc0a9544f337b4c7920c3e51",
+  "generated_utc": "2026-12-11T09:06:10Z",
+  "git_commit": "7f8d86d6192aa40483045177dd4530e04898e564",
   "git_dirty": false,
   "sources": [
     "simulation/cfd/marching/tube_march.py",
@@ -11,7 +11,7 @@
     "simulation/cfd/geometry.py",
     "simulation/cfd/scripts/foamcase.py"
   ],
-  "command": "python simulation/cfd/marching/tube_march.py; python simulation/cfd/tube/run_matrix.py --workers 2; python simulation/cfd/tube/make_profiles.py --version 1",
+  "command": "python simulation/cfd/marching/tube_march.py (writes marching_summary.json; its profiles_marching.csv, version 0, is git-ignored: delete it); python simulation/cfd/tube/run_matrix.py --workers 2; python simulation/cfd/tube/make_profiles.py --version 1",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -33,11 +33,6 @@
       "path": "profiles.csv",
       "bytes": 670615,
       "sha256": "f74e70c2cb8bd0f3b92dd581516644c71e4661e4ffdf8c85677454cd26c41b50"
-    },
-    {
-      "path": "profiles_marching.csv",
-      "bytes": 1009980,
-      "sha256": "ef322ef47c1a2d22d13e61a19a1588847f82d3a218697c64ffaeaad0149e1015"
     }
   ]
 }
