@@ -67,9 +67,9 @@ fidelity:
   - {name: case height, stated_mm: 83.0, model_mm: 83.0, diff_pct: 0.0, mating: false}
   - {name: height over the legs, stated_mm: 89.5, model_mm: 89.5, diff_pct: 0.0, mating: true}
   - {name: front panel to rear panel, stated_mm: 350.0, model_mm: 350.0, diff_pct: 0.0, mating: false}
-  - {name: overall depth (knobs to busbars), stated_mm: 388.0, model_mm: 388.0, diff_pct: 0.0, mating: true, note: "12.0 + 350.0 + 26.0"}
+  - {name: overall depth (knobs to busbars), stated_mm: 388.0, model_mm: 387.3, diff_pct: -0.18, mating: true, note: "11.3 + 350.0 + 26.0: the knobs stand 11.3 proud on TDK-Lambda's STEP (issue 48), within S1's 12.0 +/-1.0"}
   - {name: M4 hole pattern, stated_mm: "48.0 x 254.0, rear hole on the center line", model_mm: "48.0 x 254.0, x = 0", diff_pct: 0.0, mating: true}
-  result: every toleranced dimension in S1 is used at its nominal value; envelope and mating features match exactly
+  result: every toleranced dimension in S1 is used at its nominal value except the knobs (11.3 from the STEP, issue 48, within S1's 12.0 +/-1.0); envelope and mating features match exactly
 validation:
   drawing_silhouettes:
     method: "S1 page rasterized in the canvas of each view, outlines filled and opened (0.35 mm), compared with the CAD's orthographic silhouette; registration by whole-pixel shifts within 1 mm (recon/check_drawing.py)"
@@ -103,7 +103,7 @@ validation:
   targets: "envelope and mating features within 1 %: met (exact); visible features within 2 %: met on every drawn feature (drawing IoU 0.99, frames 0.96 to 0.99)"
   not_faithful: "label print, legends and the LED digits are not drawn; internal fan and boards are not modeled; the busbar insulators are plain blocks (the recess in their faces is not drawn); J2 sense plug drawn as a header; vent fins behind the openings omitted"
 datums:
-  front_panel: {origin: [0, 0, 48.0], normal: [0, -1, 0], note: "displays, encoders 12.0 proud, keys, power switch; keep 15 mm in front for hands"}
+  front_panel: {origin: [0, 0, 48.0], normal: [0, -1, 0], note: "displays, encoders 11.3 proud, keys, power switch; keep 15 mm in front for hands"}
   feet: {origin: [0, 175, 0], normal: [0, 0, -1], points: [[-23.5, 35, 0], [23.5, 35, 0], [-23.5, 280, 0], [23.5, 280, 0]], note: "rubber legs, 12.9 dia, removable"}
   mount_holes_m4: {points: [[-24, 48, 6.5], [24, 48, 6.5], [0, 302, 6.5]], axis: [0, 0, 1], max_engagement_mm: 6.0, note: "case bottom; remove the legs to screw the supply down"}
   rear_panel: {origin: [0, 350, 48.0], normal: [0, 1, 0], keepout_mm: 55.0, note: "busbars to 26.0 behind; cables need more"}
@@ -115,3 +115,4 @@ datums:
 render: render.png, made by cad/library/render_library.py
 turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
 reconstruction_note: RECONSTRUCTION.md
+fidelity_note: "Envelope and mating model (issue 48): the bounding box (knobs 11.3 proud as on TDK-Lambda's STEP, within the datasheet's 12.0 +/-1.0), the case, the M4 hole pattern, the legs and the front and rear panel layout are faithful; vents, lettering, the knob knurls and connector internals are simplified, so the surface and volume gates fail by design."
