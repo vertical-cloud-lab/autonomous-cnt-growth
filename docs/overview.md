@@ -236,7 +236,8 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
    flow, and the gas analysis (REQ-314) shows whether it is met. Infiltration does not need the 1 s either
    (run 7). The integration cross-check ([`xcheck-forest-growth-md`](../simulation/integration/xcheck-forest-growth-md/README.md), item 4) adds a simpler way out: REQ-302's 1200 sccm is
    Hutchison's 700/500 sccm recipe, while BYU's 2018 to 2024 theses use 338/311 sccm (649 sccm at Provo's 86 kPa),
-   at which the present tube gives 1.63 s mean residence at 750 C and meets the 1 s as written. So the first
+   at which the present tube gives 1.63 s mean residence at 750 C and meets the 1 s as written (every BYU recipe
+   since 2013 used 480 to 728 sccm, 1.45 to 2.2 s). So the first
    question for Rob is which recipe REQ-311 reproduces; the restatement matters only at 1200 sccm. Runs 2 and 3
    also assume 1 atm; at 88 kPa their times shrink 13 % (0.66 s within 25 K becomes 0.58 s; [`xcheck-thermal-flow-power`](../simulation/integration/xcheck-thermal-flow-power/README.md), item 6).
    The number is still **Rob's**. Records: [`decisions/decisions.csv:136`](../decisions/decisions.csv),
@@ -257,7 +258,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
    - the G200X loaded by a person: no added hardware, but at-line tests then need someone present.
 
    **Rob and Sterling**, with question 26. Records: [`requirements/risks.csv:43`](../requirements/risks.csv),
-   [`requirements/risks.csv:42`](../requirements/risks.csv), [`requirements/requirements.yaml:927`](../requirements/requirements.yaml)
+   [`requirements/risks.csv:42`](../requirements/risks.csv), [`requirements/requirements.yaml:934`](../requirements/requirements.yaml)
 3. **The in-situ probe's cold end: connector clearance and pushrod length.** The PEEK 9D connector
    (Accu-Glass 100330, M23b, body 1.26 x 0.48 in.) must pass the 33.91 mm bore of the KF50-to-KF40
    reducer (QF50XQF40, M27b). With square corners it hits by 0.17 mm. With 1 mm corner chamfers, which
@@ -292,8 +293,8 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
    - a 35 m2 room with REQ-930 lowered: the claims above are not yet checked against it.
 
    The building work is BYU's to fund (DEC-980), so neither option is in the MRI budget, and neither has a price.
-   **Rob**, with BYU (questions 44 and 45). Records: [`requirements/requirements.yaml:1655`](../requirements/requirements.yaml),
-   [`requirements/requirements.yaml:1668`](../requirements/requirements.yaml)
+   **Rob**, with BYU (questions 44 and 45). Records: [`requirements/requirements.yaml:1662`](../requirements/requirements.yaml),
+   [`requirements/requirements.yaml:1675`](../requirements/requirements.yaml)
 6. **The exhaust flow switches' gas rating, for BYU EHS.** Three Dwyer ADPS-08-2-N switches (SF19,
    $31.97 to $46.04 each) watch the cabinet, enclosure and process exhaust branches. Dwyer rates the ADPS
    for air and noncombustible gases only, and the cabinet branch could carry hydrogen after a leak.
@@ -348,7 +349,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
    purged sleeve of 10 mm bore, 15 to 30 mm long, at 100 to 200 sccm keeps the tube gas below 1e-6 (CFD,
    run 2). Its cost is a field of about +/-62 mm at the coupon (15 mm sleeve) at a numerical aperture of about
    0.05, which the camera and pyrometer optics must be checked against (DEC-333, proposed). **Sterling.**
-   Records: [`requirements/requirements.yaml:376`](../requirements/requirements.yaml), [`requirements/risks.csv:17`](../requirements/risks.csv), [`decisions/decisions.csv:138`](../decisions/decisions.csv), [`decisions/decisions.csv:139`](../decisions/decisions.csv)
+   Records: [`requirements/requirements.yaml:377`](../requirements/requirements.yaml), [`requirements/risks.csv:17`](../requirements/risks.csv), [`decisions/decisions.csv:138`](../decisions/decisions.csv), [`decisions/decisions.csv:139`](../decisions/decisions.csv)
 10. **The PEEK stage connector (RISK-314, REQ-913).** The stage's PEEK connector (rated 250 C, with a glass
     transition from 143 C) reaches 110 C at a 950 C set point and 144 C with the heater at 1200 C (run 1).
     Proposed (DEC-334): two turns of the cooling coil on the stage arm at 40 and 48 mm (about 0.5 m more of the
@@ -367,7 +368,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
       the pressure regime is POC-301's to test;
     - relax REQ-304 to the step the science questions need (SQ-32, SQ-03, SQ-02), if slower steps answer them.
 
-    **Rob** (the step the science needs) and **Sterling** (the hardware). Records: [`requirements/requirements.yaml:287`](../requirements/requirements.yaml)
+    **Rob** (the step the science needs) and **Sterling** (the hardware). Records: [`requirements/requirements.yaml:288`](../requirements/requirements.yaml)
 12. **The growth bench's stiffness and the camera's mount (REQ-951, REQ-401, IF-20).** As designed, the bench's
     first mode is 4.0 Hz, a 150 N push moves the substrate 2.08 mm, a 500 N robot collision pinches the quartz
     tube, the bench tips at 0.28 g or a 432 N push (RISK-926), and floor vibration moves the camera's view of
@@ -379,7 +380,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
     7.7 to 8.8 um during a 10 min growth, four times REQ-401's noise, so the height must be read against the
     coupon's top edge or the carrier in every frame (not a reference on the cell), or growth starts after the
     stack settles. A slab-on-grade room (VC-D) lowers every vibration number about eight times (IF-08). Cost:
-    shop parts, not yet in the growth BOM. **Sterling**, with the room (item 5). Records: [`requirements/requirements.yaml:1745`](../requirements/requirements.yaml),
+    shop parts, not yet in the growth BOM. **Sterling**, with the room (item 5). Records: [`requirements/requirements.yaml:1752`](../requirements/requirements.yaml),
     [`requirements/risks.csv:95`](../requirements/risks.csv), [`decisions/decisions.csv:150`](../decisions/decisions.csv)
 13. **The stage heater's supply (G84).** The stage model needs 12.9 A at 9.6 V (124 W DC) to hold a 750 C
     substrate in the growth gas and 15.9 A for 900 C in He/H2; the 20 V 10 A supply in the BOM stalls at
@@ -411,7 +412,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
     punch, so for such forests 10 N runs out at 1 mm; and BYU-like soft forests need the 1 mm punch in situ at
     750 C. The 0.1 to 0.5 mm punches REQ-504 lists have no BOM line.
 
-    **Rob** (which forests need 80 %) and **Sterling**. Records: [`requirements/requirements.yaml:821`](../requirements/requirements.yaml), [`requirements/risks.csv:48`](../requirements/risks.csv), [`decisions/decisions.csv:143`](../decisions/decisions.csv)
+    **Rob** (which forests need 80 %) and **Sterling**. Records: [`requirements/requirements.yaml:828`](../requirements/requirements.yaml), [`requirements/risks.csv:48`](../requirements/risks.csv), [`decisions/decisions.csv:143`](../decisions/decisions.csv)
 15. **What REQ-404's 10 ug is for (in-situ mass).** The termination models (run 9) separate all six
     termination hypotheses with mass noise up to about 13 % of the final areal mass per 10 s sample: about
     390 ug on 1 cm2 for a 1 mm, 0.03 g/cm3 forest grown in 40 min, but about 13 ug for a 100 um, 0.01 g/cm3
@@ -427,7 +428,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
     - state the noise relative to the forest's areal mass (13 % per 10 s), which relaxes it for tall forests
       and tightens it for thin ones.
 
-    Infiltration needs range more than noise (REQ-407, +/-500 mg). **Rob.** Records: [`requirements/requirements.yaml:627`](../requirements/requirements.yaml), [`requirements/requirements.yaml:711`](../requirements/requirements.yaml)
+    Infiltration needs range more than noise (REQ-407, +/-500 mg). **Rob.** Records: [`requirements/requirements.yaml:633`](../requirements/requirements.yaml), [`requirements/requirements.yaml:718`](../requirements/requirements.yaml)
 16. **The REQ-310 cycle and the cell's volume.** With the purge-out of six volumes of IF-12's 2.92 L at
     1000 sccm Ar and cooling to 50 C for the robot, a run takes 41.9 min (P95 45.9 min; 10.5 % of samples
     over 45 min; run 5), 40.7 min with the cool and purge-out at 2000 sccm, and 48.7 min with a 4.31 L cell.
@@ -435,14 +436,17 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
     capacity (20 to 35 J/K, agent-proposed) decides most of the cycle (rank correlation +0.80). The cross-check
     ([`xcheck-thermal-flow-power`](../simulation/integration/xcheck-thermal-flow-power/README.md), items 1, 6 and 7) finds that capacity too small: run 5's lump leaves out the plate and posts (52 J/K
     more), and with run 1's cool-down a run takes 71.4 min with the robot picking at 50 C and 51.8 min at 100 C;
-    45 min needs a pick at about 129 C. Of the cell volumes, REQ-306's 1.2 L and the envelope's 1.66 L should move
+    45 min needs a pick at about 129 C. Run 1 leaves out natural convection in Ar, which would have to make the
+    cool-down 2.5 times faster to save a 50 C pick; a heater-off cool-down in POC-302 settles it. The recipe file
+    itself still has a 20 C/min ramp and a 15 min growth (89.4 min in the cell); REQ-310 rests on sizing S8's
+    faster steps, so the recipe should move to them. Of the cell volumes, REQ-306's 1.2 L and the envelope's 1.66 L should move
     to 2.92 L (IF-12), and runs 1 to 3 assume 1 atm while the BOM vents the cell at the room's 88 kPa (the
     pressure valve G46 is at quantity 0). So REQ-310 is not met as designed (RISK-315). Options: pick hot (about
     130 C, with fingers and a carrier rated for it), cool the stage actively (a gas jet, a lighter carrier, cooled
     posts), or relax REQ-310; the flow for the cool and purge-out (DEC-329): 1000 sccm Ar as in the recipe; 2000 sccm (G26's full scale); pump and
     backfill (REQ-306), which matter less once cooling sets the step. The gripper's pick temperature is
     question 91. **Rob and Sterling.** Records:
-    [`requirements/requirements.yaml:421`](../requirements/requirements.yaml), [`decisions/decisions.csv:135`](../decisions/decisions.csv), [`docs/interfaces.md`](interfaces.md) (IF-12)
+    [`requirements/requirements.yaml:422`](../requirements/requirements.yaml), [`decisions/decisions.csv:135`](../decisions/decisions.csv), [`docs/interfaces.md`](interfaces.md) (IF-12)
 17. **CO from the O2 mix (IF-14, RISK-925).** With ethylene in the same stream, most of the dosed O2 becomes CO,
     not water, above about 750 C: 39 to 77 % leaves as CO and 28 to 35 % as water, tens to about 1,500 ppm of
     CO at 25 to 1000 ppm O2 (Cantera, run 3). So the recipe's water dose is not what reaches the forest, and CO
@@ -452,7 +456,7 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
     - with either, measure water and CO after the preheater (REQ-314), and a CO monitor at the instrument if
       EHS asks for one.
 
-    **Sterling**, and BYU EHS for the monitor. Records: [`requirements/risks.csv:94`](../requirements/risks.csv), [`requirements/requirements.yaml:313`](../requirements/requirements.yaml), [`requirements/requirements.yaml:528`](../requirements/requirements.yaml)
+    **Sterling**, and BYU EHS for the monitor. Records: [`requirements/risks.csv:94`](../requirements/risks.csv), [`requirements/requirements.yaml:314`](../requirements/requirements.yaml), [`requirements/requirements.yaml:534`](../requirements/requirements.yaml)
 
 ## 8. Open questions for Rob and Brian
 
@@ -500,7 +504,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 18. Would you accept a used or demonstration commercial CVD core, or should the hot zone be custom from the start? **Rob.** Source: [`vendors/landscape.md:437`](../vendors/landscape.md)
 19. Does low-pressure growth matter for any question, or can the two option lines (G45 at $1,200 to $2,500) stay at qty 0 and the probe stay near-atmospheric only? **Rob.** Sources: [`design/growth/README.md:248`](../design/growth/README.md), [`bom/cost.md:52`](../bom/cost.md), [`design/mechanical/README.md:300`](../design/mechanical/README.md)
 20. What substrate size and how many per run (growth assumes 20 x 20 mm coupons, robotics 25 mm squares on a 60 x 30 mm carrier), and can a quartz carrier go into the hot zone (this decides interface IF-01)? **Rob.** Sources: [`design/growth/README.md:247`](../design/growth/README.md), [`design/robotics/README.md:243`](../design/robotics/README.md), [`docs/interfaces.md:82`](../docs/interfaces.md)
-21. What tolerance on forest height and G/D counts as reproducing your forests (REQ-311 uses ±25 % and ±20 %), and is at least 50 % of the silicon height right for foil in POC-303? **Rob.** Sources: [`design/growth/README.md:238`](../design/growth/README.md), [`requirements/requirements.yaml:464`](../requirements/requirements.yaml), [`design/growth/poc/POC-303-foil-substrates/README.md:34`](../design/growth/poc/POC-303-foil-substrates/README.md)
+21. What tolerance on forest height and G/D counts as reproducing your forests (REQ-311 uses ±25 % and ±20 %), and is at least 50 % of the silicon height right for foil in POC-303? **Rob.** Sources: [`design/growth/README.md:238`](../design/growth/README.md), [`requirements/requirements.yaml:470`](../requirements/requirements.yaml), [`design/growth/poc/POC-303-foil-substrates/README.md:34`](../design/growth/poc/POC-303-foil-substrates/README.md)
 22. Which BYU tools deposit your Al2O3 and Fe, is there ALD access (and whose ALD work did you see at AVS), and can catalyst be patterned on 25 and 50 um 304 foil with the same tools? **Rob.** Sources: [`design/growth/README.md:240`](../design/growth/README.md), [`design/growth/poc/POC-303-foil-substrates/README.md:42`](../design/growth/poc/POC-303-foil-substrates/README.md), [`design/mechanical/specimen-prep.md:72`](../design/mechanical/specimen-prep.md)
 23. Which stainless foil (304 or 316L, 25 or 50 um), and should a reference foil run beside each sample? **Rob.** Sources: [`design/mechanical/README.md:300`](../design/mechanical/README.md), [`design/mechanical/literature/review.md:293`](../design/mechanical/literature/review.md), [`design/growth/README.md:245`](../design/growth/README.md)
 24. Do you accept four-point bending (with three-point kept as a setting) instead of your three-point version, so the rollers touch only bare foil (DEC-505)? **Rob.** Sources: [`decisions/decisions.csv:35`](../decisions/decisions.csv), [`design/mechanical/specimen-prep.md:16`](../design/mechanical/specimen-prep.md)
@@ -561,7 +565,7 @@ question 19, the commercial indenter is question 26, and the seven conflicts are
 61. Vaisala publishes no DMT153 price (G44's range starts from the discontinued DMT152's $2,767): should the quote request ask for one? **Sterling.** Source: [`design/growth/bom.csv:84`](../design/growth/bom.csv)
 62. If low-pressure growth stays in (question 19), would MKS confirm that the 248D valve (G46) works downstream of the cell? MKS's own page classes the 0248D-10000SV as an upstream flow control valve. **Sterling** (to ask MKS; no draft yet). Sources: [`cad/library/mks-instruments/0248D-10000SV/part.yaml:6`](../cad/library/mks-instruments/0248D-10000SV/part.yaml), [`design/growth/bom.csv:83`](../design/growth/bom.csv)
 63. The convection gauge (G43, KJL275808) comes without a power supply and takes 24 V from the controls supply (G82, 6.25 A): does the control layer's power budget allow it? **Sterling** (control layer). Sources: [`design/growth/bom.csv:81`](../design/growth/bom.csv), [`design/growth/bom.csv:138`](../design/growth/bom.csv)
-64. Does the MTI furnace's nameplate (MTI lists 120 VAC, 20 A, 1.2 kW) match the 20 A furnace breaker (G80c) and REQ-932's circuit? Check it when the furnace arrives. **Sterling** (with BYU's electrical review). Sources: [`design/growth/bom.csv:129`](../design/growth/bom.csv), [`requirements/requirements.yaml:1641`](../requirements/requirements.yaml)
+64. Does the MTI furnace's nameplate (MTI lists 120 VAC, 20 A, 1.2 kW) match the 20 A furnace breaker (G80c) and REQ-932's circuit? Check it when the furnace arrives. **Sterling** (with BYU's electrical review). Sources: [`design/growth/bom.csv:129`](../design/growth/bom.csv), [`requirements/requirements.yaml:1648`](../requirements/requirements.yaml)
 65. Do the stage-heater supply's rear-panel enable (Z20-10-U, G84) and the two AC-side contactors per heater (G85) together meet the interlock design? **Sterling** (safety and control). Sources: [`design/growth/bom.csv:140`](../design/growth/bom.csv), [`design/growth/bom.csv:141`](../design/growth/bom.csv)
 66. Do you accept DEC-326? With the real MTI furnace in place (it stands 67 mm further toward +X than its stand-in), a standard 9/16 in. combination wrench swings at least 60 deg at all 80 gas-tube nuts, so the stubby wrench of DEC-318 is no longer needed (both agent-proposed). **Sterling.** Sources: [`decisions/decisions.csv:126`](../decisions/decisions.csv), [`design/growth/cad/out/gas_wrench_access.csv`](../design/growth/cad/out/gas_wrench_access.csv)
 67. Where do the clean dry air (60 to 100 psig) for the gas valves' actuators and their six pilot solenoids (G76, no part number yet) come from? **Sterling** (with the control layer). Source: [`design/growth/bom.csv:119`](../design/growth/bom.csv)
@@ -575,20 +579,20 @@ question 19, the commercial indenter is question 26, and the seven conflicts are
 75. KLA's public G200X brochure carries a "KLA Confidential | Need-to-Know Only" footer on every page. Is citing it for specifications acceptable, or should the proposal cite only KLA's product page? **Sterling.** Source: [`cad/library/kla/G200X/part.yaml:45`](../cad/library/kla/G200X/part.yaml)
 76. The upload token cannot edit playlists: will you add the fidelity runs' unlisted clips to "Autonomous CNT growth instrument: design progression" by hand? Their IDs are in the 2026-12-10 entries of the work log; add the earlier rev A room clip `akDC7QfWnTM` and the integration pass's `8zQ6chgDsF0` too, and leave out `wuyqzIKba0g` (made before the camera was corrected). **Sterling.** Sources: [`worklog.md:46`](../worklog.md), [`worklog.md:130`](../worklog.md)
 77. Will you send the new vendor drafts: HeatWave and Accu-Glass on the stage heater, TA on the DMA 850's automation, the two added Netzsch questions, and the KLA draft with the G200X questions merged in? Nothing has been sent. **Sterling.** Sources: [`outreach/growth/README.md:1`](../outreach/growth/README.md), [`outreach/mechanical/ta-dma850-automation.txt:1`](../outreach/mechanical/ta-dma850-automation.txt), [`outreach/vendors/13-kla-nano-indenter.txt:1`](../outreach/vendors/13-kla-nano-indenter.txt)
-78. Does REQ-306's pump and backfill (below 10 ppm O2 within 3 min) count as REQ-905's purge before any flammable valve opens? With the 4.31 L purge volume (DEC-983), a flow purge takes 19.7 min at 1 slpm, so two flow purges a run would take most of REQ-310's 45 min. **Sterling**, with BYU EHS. Sources: [`requirements/requirements.yaml:421`](../requirements/requirements.yaml), [`design/safety/out/safety_calcs.md:67`](../design/safety/out/safety_calcs.md)
+78. Does REQ-306's pump and backfill (below 10 ppm O2 within 3 min) count as REQ-905's purge before any flammable valve opens? With the 4.31 L purge volume (DEC-983), a flow purge takes 19.7 min at 1 slpm, so two flow purges a run would take most of REQ-310's 45 min. **Sterling**, with BYU EHS. Sources: [`requirements/requirements.yaml:422`](../requirements/requirements.yaml), [`design/safety/out/safety_calcs.md:67`](../design/safety/out/safety_calcs.md)
 
 ### Added at the integration pass of the reconstruction runs (2026-12-11)
 
 Raised by the 18 reconstruction runs of PR 40 and not already above. PR 40's description has the same list
 beside the comparison of the reconstructions with the makers' own CAD.
 
-79. Macurco's GD-6 is listed (UL 2075) for methane only. Will Macurco confirm a hydrogen listing, or does REQ-906 need another detector? **Rob, Sterling and EHS** (draft: [`outreach/safety/macurco-gd6-hydrogen-listing.txt`](../outreach/safety/macurco-gd6-hydrogen-listing.txt), unsent). Source: [`requirements/requirements.yaml:1416`](../requirements/requirements.yaml)
+79. Macurco's GD-6 is listed (UL 2075) for methane only. Will Macurco confirm a hydrogen listing, or does REQ-906 need another detector? **Rob, Sterling and EHS** (draft: [`outreach/safety/macurco-gd6-hydrogen-listing.txt`](../outreach/safety/macurco-gd6-hydrogen-listing.txt), unsent). Source: [`requirements/requirements.yaml:1423`](../requirements/requirements.yaml)
 80. Besides the furnace warning in section 7a, item 1, MTI's FL25 page says MTI does not recommend or endorse flammable gases with its flange assemblies, and the H2 and C2H4 recipe runs through both. Does EHS accept them with the growth module's own leak test, or does the preheater need a furnace and flanges rated for flammable gas? **Sterling, with BYU EHS.** Source: [`requirements/risks.csv:15`](../requirements/risks.csv)
 81. A 20 x 20 mm coupon's corners (28.3 mm across) fall outside the 1 in. button heater's 21.3 mm element field. Can the hot zone allow cooler corners, or should the coupon shrink to about 15 x 15 mm (agent-proposed)? It goes with question 20. **Rob.** Source: [`docs/interfaces.md:89`](interfaces.md)
-82. With the ER-FLEX module reconstructed (arm at the rear, 95 kg), the sample path keeps a 10 mm tip-over margin at 0.3 g. REQ-707's note proposes reach limits by direction and payload: do you accept them? They rest on the module's estimated center of mass, so weigh it (POC-705): 36 mm further back cuts the 2 kg rear limit from 574 to 355 mm. **Rob and Sterling.** Source: [`requirements/requirements.yaml:1087`](../requirements/requirements.yaml)
+82. With the ER-FLEX module reconstructed (arm at the rear, 95 kg), the sample path keeps a 10 mm tip-over margin at 0.3 g. REQ-707's note proposes reach limits by direction and payload: do you accept them? They rest on the module's estimated center of mass, so weigh it (POC-705): 36 mm further back cuts the 2 kg rear limit from 574 to 355 mm. **Rob and Sterling.** Source: [`requirements/requirements.yaml:1094`](../requirements/requirements.yaml)
 83. Lesker's drawing gives the QF50XQF40 reducer 43.18 mm face to face, and its 3D model 39.878 mm. At 39.878 the in-situ probe stack comes out 3.30 mm short and the hub's lug hits the shaft screws. Measure the three reducers on arrival, before the probe hub (XM1) is machined. **Sterling.** Source: [`design/mechanical/bom.csv:35`](../design/mechanical/bom.csv)
 84. McMaster's STEP draws the 5537T67 T-nut's locating boss 1.2 mm wider than its 3D viewer model, too wide for the rail's 8 mm slot. The model keeps the viewer's 7.78 mm. Measure a nut on arrival. **Sterling.** Source: [`design/integrated/fidelity/vendor_vs_reconstruction.md`](../design/integrated/fidelity/vendor_vs_reconstruction.md)
-85. At the assumed 110 deg stop, the G200X lid peaks at 2671 mm. That is above the G200 site guide's 102 in. (2591 mm) and close to the 2700 mm under the detector zone; section 7a's item 5 assumed 2534 mm or less. Question 7 of the KLA draft asks for the real stop. **Sterling** (draft: [`outreach/vendors/13-kla-nano-indenter.txt`](../outreach/vendors/13-kla-nano-indenter.txt), unsent). Source: [`requirements/requirements.yaml:1655`](../requirements/requirements.yaml)
+85. At the assumed 110 deg stop, the G200X lid peaks at 2671 mm. That is above the G200 site guide's 102 in. (2591 mm) and close to the 2700 mm under the detector zone; section 7a's item 5 assumed 2534 mm or less. Question 7 of the KLA draft asks for the real stop. **Sterling** (draft: [`outreach/vendors/13-kla-nano-indenter.txt`](../outreach/vendors/13-kla-nano-indenter.txt), unsent). Source: [`requirements/requirements.yaml:1662`](../requirements/requirements.yaml)
 86. IDEC lists MiR's charging station at 237 x 622 x 287 mm, while MiR's own images show 179 x 622 x 345. DEC-710 proposes MiR's numbers for the model. **Sterling.** Source: [`decisions/decisions.csv:130`](../decisions/decisions.csv)
 87. Do you accept the decisions this pass proposed? **Sterling, and Rob for DEC-523.** Source: [`decisions/decisions.csv:127`](../decisions/decisions.csv) and the six lines after it.
     - DEC-327: the pump's position, for the bellows route.

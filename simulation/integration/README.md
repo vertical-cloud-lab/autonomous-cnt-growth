@@ -45,10 +45,11 @@ results stay as they are until their owners rerun them.
 | T8 | Furnace mass | 18 kg (CAD library, run 5) against 35 kg (run 4, MTI's page) | the CAD library and run 5 | listed here |
 | T9 | Run 2's cell CFD holds the button at 800 C, not 889 to 924 C | run 3's cell exposure bands undercount the hot gas | runs 2 and 3 (recompute the bands) | listed here |
 | T10 | Run 3's recorded input hashes | two files rewritten after reading; no number changes | run 3 (rerun to refresh) | listed here |
-| F1 | REQ-404's margin assumed 0.03 g/cm3; BYU forests are 4 to 18 kg/m3 | margin 1.6 to 3.5 (300 um) and 6.9 to 30 (1.3 mm), not about 40; signal-to-noise 0.4 to 2.3 per 10 s, not 13 | run 9's and run 10's hand-offs | REQ-404, RISK-403, overview item 15 |
+| T11 | The baseline recipe file against REQ-310's sizing | 20 C/min ramp and 15 min growth: 89.4 min in the cell (run 5), while REQ-310 rests on S8's pump-and-backfill purge, 150 C/min and 10 min growth | the recipe file (control) | REQ-310 note; left for the control owner |
+| F1 | REQ-404's margin assumed 0.03 g/cm3; BYU forests are 4 to 18 kg/m3 | margin 1.6 to 3.5 (300 um) and 5.3 to 30 (BYU's 1 to 1.3 mm long growths), not about 40; signal-to-noise 0.4 to 2.3 per 10 s, not 13 | run 9's and run 10's hand-offs | REQ-404, RISK-403, overview item 15 |
 | F2 | In-situ punch rule for soft BYU-like forests at 750 C | run 6's softest class is 6 to 28 times denser; 0.87 to 1.3 mN on the 0.5 mm punch | run 6 (add a low-density class) | REQ-504: 1 mm in situ; DEC-524 |
 | F3 | Softest published modulus | 0.225 MPa (Tong 2005, run 9) against 1.7 MPa (Cebeci 2014, run 10): 7.6 times | run 10 | REQ-504 |
-| F4 | Two "BYU recipes" | 1200 sccm (Hutchison) against 649 sccm (2018 to 2024 theses); 1.63 s residence at 649 sccm | integration (name the recipe REQ-311 reproduces) | REQ-302, DEC-330, overview item 1: a question for Rob |
+| F4 | Two "BYU recipes" | 1200 sccm (Hutchison) against 649 sccm (2018 to 2024 theses); every BYU recipe since 2013 is 480 to 728 sccm, 1.45 to 2.2 s residence | integration (name the recipe REQ-311 reproduces) | REQ-302, DEC-330, overview item 1: a question for Rob |
 | F5 | Buckling ranges and the constraint factor | forces 15 to 41 % low in runs 9 and 10; coverage 18 to 20 of 22 | runs 9 and 10; run 6's central factor to 1.15 | REQ-505, DEC-524 |
 | F6 | Dense floating-catalyst forests | 9 to 11 N at onset on the 1 mm punch (Yaglioglu 2012) | run 6 (upper bound) | REQ-505, DEC-524, overview item 14 |
 | F7 | REQ-504's small punches have no BOM line | 0.1, 0.25 and 0.5 mm flat, square, wedge, needle | the mechanical BOM | REQ-504 note; left for the design round |
