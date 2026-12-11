@@ -1,6 +1,6 @@
 # Trace summary
 
-21 science questions, 91 requirements; 0 errors, 2 warnings.
+21 science questions, 94 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
@@ -10,12 +10,12 @@
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 21 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
-| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
+| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508 | 0 of 9 |
 | SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710 | 0 of 6 |
-| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311 | 0 of 8 |
+| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-314 | 0 of 9 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310 | 0 of 8 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
-| SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312 | 0 of 6 |
+| SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-314, REQ-407 | 0 of 8 |
 | SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
 | SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
 | SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
@@ -45,12 +45,14 @@
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
 - REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
 - REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+- REQ-314: Sample the gas between the preheater and the substrate, or at the cell exhaust, at least once per recipe step, and report methane, ethane, acetylene, propene, propyne, 1-butene, n-butane, 1,3-butadiene, vinylacetylene and benzene from 10 ppm, plus H2O, and CO and CO2 whenever O2 or water is dosed. During infiltration, also report naphthalene and heavier PAH where the method reaches them, with the preheater on and off (SQ-34).
 - REQ-401: Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster, at substrate temperatures up to 900 C.
 - REQ-402: Follow at least 3 substrates at once in the same run (a catalyst or substrate library across the field of view).
 - REQ-403: Cover forest heights from 0 to 6 mm on each substrate without moving the camera.
 - REQ-404: Measure the mass deposited on a growing forest in situ with noise of 10 ug or less (1 sigma, 10 s average) at 750 C in the growth flow.
 - REQ-405: Resolve 0.5 um of height or better over the first 5 um of growth (incubation and onset).
 - REQ-406: Record every height frame's edge trace on the recipe log's time base, in open formats, with full frames at least every 10 s and at events, keeping failed runs.
+- REQ-407: Measure the mass deposited on a forest in situ during carbon infiltration (substrate 800 to 900 C, REQ-312 gas, 30 to 120 min) over 0 to 60 mg on a 1 cm2 chip, and 0 to 200 mg for forests up to 1 mm tall, with noise of 100 ug or less (1 sigma, 10 s average) and drift of 100 ug or less over 30 min, with the hanging carrier and chip inside the balance's capacity.
 - REQ-501: In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster.
 - REQ-502: Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um.
 - REQ-503: Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature.
@@ -103,10 +105,12 @@
 - REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
+- REQ-951: The loaded growth bench has its first frame mode at 12 Hz or higher, deflects 0.25 mm or less at the gate face under a 150 N hand-off push in any horizontal direction, keeps the cell within 0.5 mm of the furnace bore's axis (the quartz tube's radial clearance) under a 500 N robot collision at the gate, and is anchored to the floor for ASCE 7-22 chapter 13 forces at SDS = 1.05 g.
 
 ## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
 
 - RISK-311 (level II): Hydrogen and ethylene flow through the MTI tube furnace and its FL25 flanges, which the maker does not rate for flammable gas
+- RISK-313 (level II): The side viewport's glass cracks from radiant heating and thermal shock, letting air into the hot cell while it holds hydrogen or ethylene (a cause of RISK-903)
 - RISK-501 (level II): Hydrogen or ethylene leaks out through the in-situ probe's bellows, flange seal or electrical feedthrough
 - RISK-502 (level II): Air enters the hot tube through a failed probe bellows while hydrogen flows
 - RISK-503 (level II): A spark or hot surface in the probe's load cell or wiring inside the gas envelope ignites a flammable mixture during a purge transition
@@ -126,6 +130,7 @@
 - RISK-920 (level II): A fault during an unattended run goes unnoticed
 - RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
+- RISK-926 (level II): The growth bench tips or walks in an earthquake or under a push at the gate
 
 ## BOM cost by science question
 
