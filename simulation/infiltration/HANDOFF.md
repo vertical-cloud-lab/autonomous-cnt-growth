@@ -1,0 +1,151 @@
+# Run 7 hand-offs: changes outside `simulation/infiltration/` for the integration pass
+
+Run 7 edited only this folder. Each item below names the target file, the exact change and the reason. The numbers are
+simulation and come from the files cited in [`README.md`](README.md). Ids are the next free ones on 2026-12-11; renumber
+them if another run takes them first.
+
+## H1. A requirement for weighing during infiltration
+
+**Target:** `requirements/requirements.yaml`, after REQ-406.
+
+```yaml
+- id: REQ-407
+  statement: >-
+    Measure the mass deposited on a forest in situ during carbon infiltration (substrate 800 to 900 C,
+    REQ-312 gas, 30 to 120 min) over 0 to 60 mg on a 1 cm2 chip, and 0 to 200 mg for forests up to
+    1 mm tall, with noise of 100 ug or less (1 sigma, 10 s average) and drift of 100 ug or less over
+    30 min, with the hanging carrier and chip inside the balance's capacity.
+  traces_to: [SQ-07, SQ-34]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (simulation wave Run 7): simulation/infiltration/out/signals.json (about 50 mg
+    when a 300 um forest seals on 1 cm2, 155 mg for 1 mm) and out/balance_inference.md (a 100 ug
+    balance still pins the forest's tortuosity to 11 % from one run). Not measured.
+  standard: null
+  verification: test
+  verified_by: POC-IS-02
+  result: null
+  result_note: null
+  evidence: null
+```
+
+**Why:** REQ-404 sets the balance at 750 C for growth only. Nothing covers infiltration at 800 to 900 C, where the mass
+is a thousand times larger and the noise ten times less critical, but the range, the heat and the drift over a long run
+are what matter.
+
+## H2. The balance's capacity and range against the infiltrated mass
+
+**Targets:**
+- `design/in-situ/bom.csv`, line C20 (CI Precision MK2-M5), `notes` column;
+- `docs/interfaces.md`, IF-07.
+
+**Change, C20 notes:** append "Infiltration (REQ-407) adds up to 50 mg (300 um forest) to 155 mg (1 mm) on 1 cm2: choose
+the +/-500 mg range, and keep the hanging carrier, hook and chip under the 5 g capacity less the infiltrated mass (the
+44 x 32 x 1.6 mm quartz growth carrier alone is about 5 g); the head's movement is rated to 80 C, so the hang-down needs
+a standoff from the 900 C chip (simulation/infiltration/README.md, item 6)."
+
+**Change, IF-07:** add a line under the balance with the same mass range and the 4 to 5 g budget for the hanging parts.
+
+**Why:** `cad/library/ci-precision/MK2-M5/part.yaml` gives 5 g capacity and a +/-100 or +/-500 mg range. A 1 mm forest's
+infiltration exceeds +/-100 mg, and the carrier already uses the capacity.
+
+## H3. What SQ-07 can measure that a furnace can't
+
+**Target:** `requirements/questions.yaml`, SQ-07, `only_this_instrument`.
+
+**Change:** append "One infiltration's mass record, with the preheater off, identifies the forest's gas tortuosity, on
+which BYU's own measurements disagree by a factor of 5 to 50 (Kane 2018 against Song 2011). The same chip pair run with
+the preheater off and on tests whether a precursor made in the hot gas caps the forest, which is what limits fill above
+about 850 C in a hot-wall furnace (simulation/infiltration/README.md, items 1, 3, 4 and 6)."
+
+**Change, `measurements`:** replace "deposited mass during infiltration: resolution as SQ-01, range up to tens of
+milligrams on 1 cm2" with "deposited mass during infiltration: 100 ug or better per 10 s, 0 to 200 mg on 1 cm2 (REQ-407)".
+
+**Why:** the Cramer-Rao analysis shows that infiltration needs range, not SQ-01's 10 ug resolution. A hot-wall furnace
+can't run the paired experiment on one chip history, and it can't weigh the forest as it seals.
+
+## H4. Q-S3's status in the simulation plan
+
+**Target:** `simulation/plan.md`, the Q-S3 row (line 75) and model I (line 95).
+
+**Change:** add to model I's "decides" cell: "first pass done (Run 7, simulation/infiltration/): uniform fill (0.9 or
+more of full) with the preheater off up to about 880 C for forests up to 2 mm; capping by a hot-zone precursor limits
+fill above about 850 C with the preheater on and in hot-wall furnaces; the forest's tortuosity is the largest open
+input".
+
+**Why:** keeps the plan current with the model's state.
+
+## H5. Question 5 for Rob
+
+**Target:** `docs/overview.md`, section 8, question 5.
+
+**Change:** append "The infiltration model (simulation/infiltration/) gives the case for 'in': two things only the cell
+can do. First, the cell weighs the forest as it fills and seals. Second, it can switch the gas preheater on and off on
+sister chips, which tests the capping that stops BYU's furnace infiltrations at 730 to 1250 kg/m3. At 900 C the
+predicted off-minus-on difference in fill exceeds 0.05 in 85 % of the Monte Carlo samples."
+
+**Why:** Rob decides scope. This gives him the simulation's evidence in one sentence.
+
+## H6. Run 2 (CFD): the gas over the chip
+
+**Target:** `simulation/cfd/` (Run 2), the cell case.
+
+**Change:** report, over a 10 to 20 mm chip at 850 and 900 C with REQ-312's flows, the concentration boundary-layer
+thickness (or the Sherwood number) and the gas temperature 1 mm above the forest top.
+
+**Why:** the boundary layer is the second-largest input to the fill with the preheater on (`DELTA_BL`, 1 to 10 mm,
+rank correlation +0.42 to +0.48). The gas temperature sets the top's cooling in the cold-wall model.
+
+## H7. Run 3 (gas chemistry): the capping precursor and what to watch
+
+**Target:** `simulation/gas-chemistry/` (Run 3); `requirements/requirements.yaml`, REQ-302 notes.
+
+**Change:** see [`out/precursor_chem.md`](out/precursor_chem.md) for which species match the fitted precursor's level and
+temperature dependence in BYU's furnace. Add them to the species the in-situ gas analysis watches during infiltration,
+and note under REQ-302 that the residence REQ-302 asks for also makes the capping precursor. Infiltration recipes should
+state whether the preheater is on.
+
+**Why:** the model's preheater-on prediction rests on that lumped species.
+
+## H8. Run 10 (validation data): the forest diffusivity conflict
+
+**Target:** `simulation/validation-data/infiltration/needs-full-text.md` (Run 10).
+
+**Change:** add these items to the list:
+- Kane 2018's assumed surface site density and sticking coefficient: the fitted diffusivity scales with them.
+- The tube count of Song 2011's forest, against Noyce 2019's FIB counts.
+- The temperature range of Li 2008's C2H4 fit, from Becker and Huttinger 1998.
+
+**Why:** together these decide whether the forest's tortuosity is near 0.5 or near 4.4, the largest open input here
+(`out/diffusivity_check.md`).
+
+## H9. Proposed decisions
+
+**Target:** `decisions/decisions.csv`.
+
+```csv
+DEC-410,2026-12-11,growth,Gas preheater during carbon infiltration,"preheater on (REQ-302 residence); preheater off; both, on sister chips","off by default; on only in the paired capping experiment (agent-proposed, awaiting Rob)","simulation: fill when the top seals at 900 C is 0.92 (0.78-0.99) off against 0.75 (0.35-0.93) on; uniform fill up to about 880 C needs it off (simulation/infiltration/README.md)",REQ-312; SQ-07; SQ-34,agent-proposed,,simulation/infiltration/out/uncertainty.md,
+DEC-411,2026-12-11,in-situ,Balance range for infiltration,"+/-100 mg; +/-500 mg (MK2-M5 options)","+/-500 mg if REQ-407 is accepted (agent-proposed)","a 1 mm forest adds 155 mg on 1 cm2 (simulation/infiltration/out/signals.json)",REQ-407; REQ-404,agent-proposed,,simulation/infiltration/README.md,
+```
+
+**Why:** both are choices that would otherwise be made by default.
+
+## H10. Run 5 (power and utilities): infiltration durations
+
+**Target:** `simulation/power-utilities/` (Run 5), the run profile.
+
+**Change:** use the seal times from `out/uncertainty.md` for the infiltration step: 14 min (7 to 26) at 900 C and
+36 min (16 to 68) at 850 C with the preheater off (300 um forest). The 30 to 120 min in REQ-312 is longer than the time
+to seal, so the tail deposits only on the sealed top.
+
+**Why:** heater and gas use during infiltration depend on when the forest seals.
+
+## H11. The run record
+
+**Target:** `docs/interfaces.md`, IF-11.
+
+**Change:** besides the missing `mass_ug`, add `infiltration_preheater_on` (bool) and the derived `t_seal_s` and
+`fill_fraction_at_seal`.
+
+**Why:** the paired experiment and the balance analysis need these keys.

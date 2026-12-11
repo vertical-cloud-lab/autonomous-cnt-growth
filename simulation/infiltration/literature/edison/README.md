@@ -44,3 +44,5 @@ text through the lab Pi's headed browser ([`../pi/sources-pi.md`](../pi/sources-
    trajectory's artifacts into `<label>-<task id>/`.
 3. Read the full text of the papers it cites before relying on them (literature-search skill), and
    compare with `../survey.md`.
+
+**Retry, 2026-12-11 07:10 UTC:** `edison_tasks.py submit` failed again at the first task with `403 Forbidden` from `/auth/login` (edison-client 0.19.0, Python 3.12). Still no task ids.
