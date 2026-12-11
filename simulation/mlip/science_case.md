@@ -52,10 +52,22 @@ and a commercial system cannot:
 
 ## What run 11's runner MD shows so far (a trend, not a rate)
 
-Carbon fed to Fe55 at 1100 K with DeepCNT-22 (`md/csupply.py`, one seed per rate). The rates are 10^5 to 10^7
-times the experimental carbon flux per particle, so only the comparison between rates means anything:
-see [`results/`](results/) and the report in [`README.md`](README.md), section 4. On ORC, J1 brings the
-rate to within a factor of 1 to 20 of Hedman et al.'s 0.5 per ns and maps k*(T) across 1000 to 1300 K.
+Carbon fed to Fe55 with DeepCNT-22 (`md/csupply.py`, Nose-Hoover chain), one atom every 0.25, 0.5 or 1 ps
+(4, 2 or 1 C per ps) up to 60 atoms, at 1100 and 1300 K. Seed 11 is complete and seed 12 repeats it. The
+table and figure are in [`README.md`](README.md), section 4, and [`results/csupply_grid.md`](results/csupply_grid.md).
+
+- The particle takes up a limited amount of carbon at every feed: 18 to 26 atoms dissolved at the peak,
+  13 to 19 at the end (19 to 26 at%). After that, new carbon stays on the surface in C-C bonds.
+- At 1100 K the feed sets when surface networks of five or more C form: at 37 C at 4 C per ps, at 52 C at
+  2 C per ps, and not by 60 C at 1 C per ps. At 1300 K they form at 53 to 56 C at every feed and stay
+  small, as if the particle keeps up with even the fastest feed until it is saturated.
+- That is what M1 predicts: a threshold feed k*(T) that rises with temperature. On this time scale it lies
+  between 1 and 4 C per ps at 1100 K, and above 4 at 1300 K.
+
+The feeds are 10^5 to 10^7 times the experimental carbon flux per particle, so only the comparison between
+feeds and temperatures means anything. On ORC, J1 brings the feed to within a factor of 1 to 20 of Hedman
+et al.'s 0.5 per ns and maps k*(T) across 1000 to 1300 K. J1x repeats two of the runner's conditions with
+two foundation potentials.
 
 ## What would change this reading
 
@@ -67,6 +79,10 @@ rate to within a factor of 1 to 20 of Hedman et al.'s 0.5 per ns and maps k*(T) 
   Fe is 0.40 eV against 0.86 eV in DFT, and its C solution energy is 1.80 eV against 0.74 eV. Carbon on
   Fe clusters is in its training distribution: its energy error on its own DFT test set is the lowest
   of all candidates (13.9 meV/atom, same-composition configurations). Its force error there (0.32 eV/Å)
-  is beaten by two ORB v3 models (0.26 and 0.27 eV/Å), which also get bulk Fe-C closer. A k* from
-  DeepCNT-22 is therefore a cluster-scale number. It needs a cross-check with a second potential on one
-  J1 condition, and with an H-capable potential (J2), and eventually a fine-tuned one.
+  is beaten by three ORB v3 models (0.26 to 0.27 eV/Å), which also get bulk Fe-C closer. A k* from
+  DeepCNT-22 is therefore a cluster-scale number. It needs a cross-check with other potentials on two
+  J1 conditions (J1x), an H-capable potential (J2), and eventually a fine-tuned one.
+- The H-capable potentials disagree on the step that turns adsorbed hydrocarbon into carbon. The C2H2
+  C-C scission barrier on Fe(100) runs from 0.68 eV (ORB-v3-c-inf-MPA) to 1.62 eV (GRACE-2L-OAM) against
+  1.25 eV in DFT, a factor of about 25,000 in rate at 1073 K. J2's carbon delivery per ns is only as good
+  as this barrier, which is why GRACE-2L-OMAT (1.32 eV) is the proposed J2 potential.

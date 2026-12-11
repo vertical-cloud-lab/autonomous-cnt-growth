@@ -50,7 +50,8 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
    ORC CPU nodes, plus about 220 GPU-hours." If not, J1 and J3 alone (DeepCNT-22, about 180 GPU-hours)
    still give the encapsulation threshold.
 9. **Run 8 (ReaxFF)**: `bench/bench_static.py` computes the same quantities as run 8's force-field
-   screen (C in bcc Fe, C migration, Fe3C, surfaces).
+   screen (C in bcc Fe, C migration, Fe3C, surfaces). Run 8 chose Islam et al. 2016 (C/H/Fe;
+   `simulation/md/README.md`, section 1), whose C migration barrier (0.39 eV) is as low as DeepCNT-22's.
    - Running run 8's chosen `ffield` through `bench/calculators.py` (an ASE `LAMMPSlib` entry; the
      `lammps` env exists) would put ReaxFF in the same error table.
    - Run 11 did not do it, to stay out of run 8's choice.

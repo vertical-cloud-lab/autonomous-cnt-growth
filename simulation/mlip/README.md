@@ -12,7 +12,7 @@ So the first job was to find out which potential, if any, gets Fe-C-H chemistry 
 ## 1. Error table
 
 Each potential was run through the same tests against DFT (PBE unless noted) and experiment. The table
-below shows the best of each family plus DeepCNT-22. All 13 potentials are in
+below shows the best of each family plus DeepCNT-22. All 18 potentials that load on the runner are in
 [`results/benchmark_table.md`](results/benchmark_table.md) (CSV: [`results/benchmark_table.csv`](results/benchmark_table.csv)),
 and the heatmap is [`results/benchmark_heatmap.png`](results/benchmark_heatmap.png).
 ✗ marks a value outside max(tolerance, reference uncertainty).
@@ -73,8 +73,12 @@ How to read it:
   which jobs a potential is fit for, and the number of quantities is in parentheses. A potential missing
   a group (DeepCNT-22 has no hydrogen) is scored on the rest only.
 - **ReaxFF (Zou 2012, published)** gives the published Fe/C/H ReaxFF numbers that map onto these
-  quantities (run 10's transcription in `../validation-data/md-mesoscale/`). It is not computed here:
-  run 8 owns the ReaxFF choice and had not committed a force-field result when this run ended.
+  quantities (run 10's transcription in `../validation-data/md-mesoscale/`). It is not computed here.
+  Run 8 has since chosen Islam et al. 2016 (C/H/Fe) and screened it against similar references
+  ([`../md/README.md`](../md/README.md), section 1). There it gives a C migration barrier in bcc Fe of
+  0.39 eV (DFT 0.86), C solution 0.62 eV (0.58 to 0.74) and H in bcc Fe 0.45 eV (0.22 to 0.24), and Fe3C is
+  stable against bcc Fe and graphite (−0.12 eV/atom; DFT +0.01). Running it through this benchmark is
+  [`HANDOFF.md`](HANDOFF.md) item 9.
 
 ## 2. The pick, per job
 
@@ -98,6 +102,9 @@ A proposal, per job; nothing here is decided. The groups in the table are what e
   - This is the pattern Deng et al. found in universal potentials and corrected by fine-tuning on a
     handful of high-energy structures (npj Comput. Mater. 11, 9 (2025), doi:10.1038/s41524-024-01500-6;
     `verified-full-text` in the survey).
+  - The hydrocarbon step that makes carbon is where they disagree most. The C2H2 C-C scission barrier
+    on Fe(100) spreads from 0.68 to 1.62 eV (DFT 1.25), and the one potential that gets it right binds
+    C2H2 0.85 eV too weakly.
   - DeepCNT-22 has no hydrogen at all.
 - **Stage 0 (no DFT, now):** J1 and J3 with DeepCNT-22, J1x as the cross-check, and J2 with the
   foundation potential above, all read as trends.
