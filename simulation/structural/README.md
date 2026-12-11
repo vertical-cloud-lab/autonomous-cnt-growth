@@ -32,6 +32,7 @@ bearing and mass bounds; [`out/study.md`](out/study.md)) or the damping bounds (
 | Stiffness at the gate face along Y (the robot's hand-off push) | 72 N/mm (38 to 155) | 983 N/mm |
 | Substrate under a 150 N hand-off push | 2.08 mm (0.96 to 3.98) | 0.15 mm |
 | Cell against the furnace bore under a 500 N robot collision (tube clearance 0.5 mm radial) | 0.71 mm: the tube is pinched; 41 MPa if the seal holds its angle, 6 times quartz's 6.8 MPa design stress | 0.31 mm: no contact |
+| Ringing after a 150 N hand-off push, down to 1 um at the substrate (one mode decaying at 2 % damping; 0.5 to 5 %; estimate) | 15 s at 4.0 Hz (6 to 61 s) | 2 s at 20.7 Hz (0.8 to 8 s) |
 | Free-standing tipping (ASCE 7-22 demand on a slab on grade: 0.32 to 0.62 g) | 0.28 g front to back: the bench tips | anchored: at most 437 N of uplift and 261 N of shear per foot on grade, 1085 N and 572 N on an upper floor |
 | SEFA 8-M (600 lb on the deck, 200 lb on the shelf) | 0.43 mm and 0.51 mm against 2.04 mm and 4.08 mm: pass | 0.35 mm and 0.49 mm: pass |
 | Largest rail stress, dead load and service loads (leaning 890 N, hand-off 150 N) | 27 MPa, against a 6560-T6 yield of at least 110 MPa (low-confidence source) | 26 MPa (the same front rail under a person leaning on it) |
@@ -210,7 +211,8 @@ The measurements that would validate it, cheapest first (for the proof-of-concep
 - The quartz tube, bellows, gas lines and cables as structure (their stiffness would couple cell and furnace a
   little; the tube check treats the tube as rigid between seal and bore).
 - Thermal expansion and thermal drift of the camera post (heat from the furnace); see Run 1's thermal work.
-- The robot's dynamics during a stop (the static 150 N and 500 N loads stand in for it); the robot's own stand
+- The robot's dynamics during a stop (the static 150 N and 500 N loads stand in for it; a load applied suddenly
+  can give up to twice the static deflection, so the 500 N case also covers a sudden 250 N push); the robot's own stand
   (its maker asks for at least 45 Hz, which applies to the robot's base, not this bench).
 - Footfall near the bench, doors, HVAC and acoustic excitation; the floor spectra are generic criteria.
 - The in-situ probe's internal modes and the at-line station.
