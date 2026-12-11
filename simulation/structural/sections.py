@@ -6,8 +6,8 @@
 The section face comes from cad/library/mcmaster-carr/5537T902/build.py (_section_face: the drawing's
 dimensions plus the maker's viewer model, sliced at mid-length), discretized to polygons and analyzed with
 sectionproperties (FE warping analysis: area, second moments, St. Venant torsion constant J, shear areas).
-A second process slices McMaster's cached STEP (cad/vendor-cache, never committed) the same way and prints
-only its numbers, for the fidelity row; that process writes nothing into the repo.
+A second process slices McMaster's cached STEP (cad/vendor-cache, never committed) the same way and returns
+only its numbers; the output keeps just the percentage differences (the fidelity row), never the vendor's values.
 Mesh convergence: J and the shear areas are recomputed on three mesh sizes.
 """
 from __future__ import annotations
@@ -142,8 +142,9 @@ def main():
         A=best["A"], Ixx=best["Ixx"], Iyy=best["Iyy"], Ixy=best["Ixy"], J=best["J"], As_x=best["As_x"], As_y=best["As_y"],
         mass_per_m_kg=best["A"] * 1000 * rho / 1000,
         convergence_pct_between_last_two_meshes=conv, meshes=res,
+        # only the relative differences are written: the vendor model's own numbers stay out of the repo
         reconstruction_vs_vendor=None if not ven else dict(
-            vendor=ven, A_diff_pct=None if "A" not in ven else (best["A"] - ven["A"]) / ven["A"] * 100,
+            A_diff_pct=None if "A" not in ven else (best["A"] - ven["A"]) / ven["A"] * 100,
             I_diff_pct=None if "I_1" not in ven else (best["Ixx"] - ven["I_1"]) / ven["I_1"] * 100),
         n_holes=len(holes),
     )
