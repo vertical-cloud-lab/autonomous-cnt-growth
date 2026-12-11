@@ -30,6 +30,8 @@ CRECK = ("https://raw.githubusercontent.com/CRECKMODELING/Kinetic-Mechanisms/e70
 ABF = "http://combustion.berkeley.edu/soot/mechanisms/abf_files/"
 ARAMCO = ("https://www.universityofgalway.ie/media/researchcentres/combustionchemistrycentre/files/"
           "mechanismdownloads/aramcomech30/")
+NORINAGA = ("https://detchem.com/mechanisms/pyrolysis-of-ethylene-acetylene-and-propylene-in-cvd-of-carbon-"
+            "10-march-2005/download/")
 
 REGISTRY: dict[str, dict] = {
     "creck": {
@@ -77,6 +79,22 @@ REGISTRY: dict[str, dict] = {
         "terms": "free download from the University of Galway Combustion Chemistry Centre; no license file; "
                  "not redistributed here",
     },
+    "norinaga": {
+        "label": "Norinaga-Deutschmann gas-phase mechanism for carbon CVD, DETCHEM version 1.0 (March 2005), "
+                 "229 species, 756 reactions, C and H only, no transport; converted by detchem2ck.py with Ar and N2 "
+                 "added as inerts, one thermo typo fixed and 5 thermodynamically impossible reactions dropped "
+                 "(231 species, 753 reactions; list in mechanisms/cache/norinaga2005_patches.txt)",
+        "files": {
+            "detchem": (NORINAGA + "gm_C2H4_C2H2_C3H6_2005_detchem.txt",
+                        "5fd9ffc543037ff1cc765d9ead7a354d2a9985e14b06a2e70df78663a6c03f3e"),
+            "thermo": (NORINAGA + "td__C2H4_C2H2_C3H6_2005.txt",
+                       "8a043785ba1554b8dfe01a65830a96a220acbfb83d46efd14b439498272ffbb3"),
+        },
+        "convert": "detchem",
+        "cite": "Norinaga and Deutschmann, Ind. Eng. Chem. Res. 46, 3547 (2007), doi:10.1021/ie061207p; "
+                "Norinaga, Janardhanan, Deutschmann, Int. J. Chem. Kinet. 40, 199 (2008), doi:10.1002/kin.20302",
+        "terms": "detchem.com mechanism page, no license or terms stated (checked 2026-12-11); not redistributed",
+    },
     "gri30": {
         "label": "GRI-Mech 3.0 (ships with Cantera), 53 species, 325 reactions; reference only",
         "files": {},
@@ -114,6 +132,10 @@ def fetch(name: str, accept_new_hash: bool = False) -> Path:
             raise SystemExit(f"{name}/{p.name}: SHA-256 {got} differs from the recorded {want}; "
                              "read the change, then rerun with --accept-new-hash")
         paths[role] = p
+    if not out.exists() and entry.get("convert") == "detchem":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import detchem2ck
+        detchem2ck.convert(paths["detchem"], paths["thermo"], out)
     if not out.exists():
         cmd = [sys.executable, "-I", "-m", "cantera.ck2yaml", f"--input={paths['kinetics']}",
                f"--thermo={paths['thermo']}", f"--transport={paths['transport']}", f"--output={out}",

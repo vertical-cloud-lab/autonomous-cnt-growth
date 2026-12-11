@@ -14,14 +14,14 @@ MAP = {
     "C2H6": {"*": ["C2H6"]},
     "C3H6": {"*": ["C3H6"]},          # propene (ABF has none)
     "C3H8": {"*": ["C3H8"]},
-    "propyne": {"abf": ["PC3H4"], "*": ["C3H4-P"]},
-    "allene": {"abf": ["AC3H4"], "*": ["C3H4-A"]},
+    "propyne": {"abf": ["PC3H4"], "norinaga": ["PC3H4"], "*": ["C3H4-P"]},
+    "allene": {"abf": ["AC3H4"], "norinaga": ["AC3H4"], "*": ["C3H4-A"]},
     "C4H2": {"*": ["C4H2"]},          # diacetylene (1,3-butadiyne)
     "C4H4": {"*": ["C4H4"]},          # vinylacetylene (1-buten-3-yne)
     "C4H6": {"*": ["C4H6"]},          # 1,3-butadiene
     "C5H6": {"*": ["C5H6"]},          # 1,3-cyclopentadiene
     "C6H6": {"abf": ["A1"], "*": ["C6H6"]},   # benzene
-    "C10H8": {"abf": ["A2"], "*": ["C10H8"]},  # naphthalene (CRECK lumps heavier PAH into it)
+    "C10H8": {"abf": ["A2"], "norinaga": ["A2"], "*": ["C10H8"]},  # naphthalene (CRECK lumps heavier PAH into it)
     "H2O": {"*": ["H2O"]},
     "O2": {"*": ["O2"]},
     "CO": {"*": ["CO"]},

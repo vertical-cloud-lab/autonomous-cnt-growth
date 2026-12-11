@@ -377,11 +377,20 @@ def main():
                 for kk in ("tracks", "cpu_s", "job_wall_s"):
                     if kk in r:
                         res.setdefault(kk, {}).update(r[kk])
+            old = OUT / f"{c}.json"
+            if old.exists():   # keep other mechanisms' results already in the file
+                prev = json.loads(old.read_text())
+                res["points"] = [p for p in prev.get("points", []) if p["mech"] not in a.mechs] + res["points"]
+                for kk in ("tracks", "cpu_s", "job_wall_s"):
+                    keep = {k: v for k, v in prev.get(kk, {}).items() if k.split("|")[0] not in a.mechs}
+                    res[kk] = {**keep, **res.get(kk, {})}
             res["summary"] = {f"{m}": {v: d for v, d in vv.items()} for m, vv in summarize(res).items()}
             res["wall_s"] = time.time() - t_all
             (OUT / f"{c}.json").write_text(json.dumps(res, indent=1, default=float))
             print(c, f"{res['wall_s']:.0f}s")
             for mech, vv in res["summary"].items():
+                if mech not in a.mechs:
+                    continue
                 for var, d in vv.items():
                     print(f"  {mech:8s} {var:34s} all-species median |log10| = {d['_all']['median_abs_log10']:.2f}  ",
                           " ".join(f"{sp}:{x['median_log10']:+.2f}" for sp, x in d.items() if sp != "_all"))

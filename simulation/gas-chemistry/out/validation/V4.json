@@ -9216,6 +9216,1542 @@
    "log10_ratio": 0.1942231191488713,
    "reading_unc": 0.0005,
    "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.128,
+   "species": "C2H4",
+   "measured": 0.1379,
+   "model": 0.13257463125215746,
+   "log10_ratio": -0.017103838345844915,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.128,
+   "species": "C2H6",
+   "measured": 0.0111,
+   "model": 0.015182301355306634,
+   "log10_ratio": 0.13601462875149278,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.128,
+   "species": "CH4",
+   "measured": 0.0028000000000000004,
+   "model": 0.0014596367720976435,
+   "log10_ratio": -0.2829132354890641,
+   "reading_unc": 0.0015,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.128,
+   "species": "C2H2",
+   "measured": 0.0024,
+   "model": 0.0009422206542339687,
+   "log10_ratio": -0.40605862162097595,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.25,
+   "species": "C2H4",
+   "measured": 0.1232,
+   "model": 0.12157529905489606,
+   "log10_ratio": -0.005765361295110004,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.25,
+   "species": "C2H6",
+   "measured": 0.0203,
+   "model": 0.024273069168852704,
+   "log10_ratio": 0.07762865555195454,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.25,
+   "species": "CH4",
+   "measured": 0.0068000000000000005,
+   "model": 0.005746903046535008,
+   "log10_ratio": -0.07307504230127101,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.25,
+   "species": "C2H2",
+   "measured": 0.0028000000000000004,
+   "model": 0.002251576214125152,
+   "log10_ratio": -0.09467137925988053,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.379,
+   "species": "C2H4",
+   "measured": 0.11630000000000001,
+   "model": 0.11564394126208782,
+   "log10_ratio": -0.0024568302838886428,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.379,
+   "species": "C2H6",
+   "measured": 0.0226,
+   "model": 0.027195624659608314,
+   "log10_ratio": 0.0803905994810948,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.379,
+   "species": "CH4",
+   "measured": 0.0123,
+   "model": 0.01091323941161448,
+   "log10_ratio": -0.05195142870009717,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.379,
+   "species": "C2H2",
+   "measured": 0.0033,
+   "model": 0.003302993450960634,
+   "log10_ratio": 0.00039377271317002783,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.49,
+   "species": "C2H4",
+   "measured": 0.11199999999999999,
+   "model": 0.11202886302503638,
+   "log10_ratio": 0.00011190569290434913,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.49,
+   "species": "C2H6",
+   "measured": 0.0282,
+   "model": 0.02832180552909687,
+   "log10_ratio": 0.0018718280687366848,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.49,
+   "species": "CH4",
+   "measured": 0.0173,
+   "model": 0.015192046217864954,
+   "log10_ratio": -0.05642983016937199,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.49,
+   "species": "C2H2",
+   "measured": 0.0043,
+   "model": 0.00396151925321599,
+   "log10_ratio": -0.0356066846151904,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.619,
+   "species": "C2H4",
+   "measured": 0.109,
+   "model": 0.1085346661093375,
+   "log10_ratio": -0.0018580233929656731,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.619,
+   "species": "C2H6",
+   "measured": 0.0296,
+   "model": 0.0291771785159392,
+   "log10_ratio": -0.0062484185050512096,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.619,
+   "species": "CH4",
+   "measured": 0.0215,
+   "model": 0.019891915246047193,
+   "log10_ratio": -0.03376185976022583,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.619,
+   "species": "C2H2",
+   "measured": 0.0045000000000000005,
+   "model": 0.004519160296228782,
+   "log10_ratio": 0.0018452324093582667,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.654,
+   "species": "C2H4",
+   "measured": 0.1059,
+   "model": 0.10767582139864645,
+   "log10_ratio": 0.007222233329604098,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.654,
+   "species": "C2H6",
+   "measured": 0.030600000000000002,
+   "model": 0.029364012085357424,
+   "log10_ratio": -0.01790603233938707,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.654,
+   "species": "CH4",
+   "measured": 0.0209,
+   "model": 0.021119073403785774,
+   "log10_ratio": 0.004528573562717583,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.654,
+   "species": "C2H2",
+   "measured": 0.0034000000000000002,
+   "model": 0.004640195761920927,
+   "log10_ratio": 0.1350573860403437,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.882,
+   "species": "C2H4",
+   "measured": 0.1018,
+   "model": 0.10277206019475353,
+   "log10_ratio": 0.004127284591449018,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.882,
+   "species": "C2H6",
+   "measured": 0.027000000000000003,
+   "model": 0.03026938003900497,
+   "log10_ratio": 0.049639761905071966,
+   "reading_unc": 0.0015,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.882,
+   "species": "CH4",
+   "measured": 0.028300000000000002,
+   "model": 0.028661862724495047,
+   "log10_ratio": 0.005517976101639846,
+   "reading_unc": 0.0015,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31, L 60 cm",
+   "Tmax_C": 900,
+   "tau_e_s": 0.882,
+   "species": "C2H2",
+   "measured": 0.004699999999999999,
+   "model": 0.005198714875533235,
+   "log10_ratio": 0.043798141190842625,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.011,
+   "species": "C2H4",
+   "measured": 0.09720000000000001,
+   "model": 0.09673674299800974,
+   "log10_ratio": -0.0020748037655460095,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.063,
+   "species": "C2H4",
+   "measured": 0.0799,
+   "model": 0.08173096171131779,
+   "log10_ratio": 0.009839829888195652,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.086,
+   "species": "C2H4",
+   "measured": 0.077,
+   "model": 0.07803022913757873,
+   "log10_ratio": 0.0057721570607507005,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H4",
+   "measured": 0.0764,
+   "model": 0.07304902705059012,
+   "log10_ratio": -0.019478922691053245,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "CH4",
+   "measured": 0.011000000000000001,
+   "model": 0.01612392261782362,
+   "log10_ratio": 0.16607802005506073,
+   "reading_unc": 0.0015,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H2",
+   "measured": 0.0109,
+   "model": 0.009636089556834536,
+   "log10_ratio": -0.05352567030689608,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H6",
+   "measured": 0.008199999999999999,
+   "model": 0.008166122718498054,
+   "log10_ratio": -0.001797950276278975,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H4",
+   "measured": 0.0733,
+   "model": 0.06786226409840729,
+   "log10_ratio": -0.03347562966150379,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "CH4",
+   "measured": 0.016399999999999998,
+   "model": 0.02232427294875474,
+   "log10_ratio": 0.1339334757509366,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H2",
+   "measured": 0.0113,
+   "model": 0.011448290729539925,
+   "log10_ratio": 0.005662206324177818,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H6",
+   "measured": 0.0085,
+   "model": 0.008353800988085372,
+   "log10_ratio": -0.0075348008237172085,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H4",
+   "measured": 0.0705,
+   "model": 0.0638709448344395,
+   "log10_ratio": -0.04288577632506317,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "CH4",
+   "measured": 0.021,
+   "model": 0.027951476900455394,
+   "log10_ratio": 0.12418546535157803,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H2",
+   "measured": 0.011200000000000002,
+   "model": 0.012479477068326443,
+   "log10_ratio": 0.046978364671541796,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H6",
+   "measured": 0.0089,
+   "model": 0.008421236153921383,
+   "log10_ratio": -0.024014160344499574,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H4",
+   "measured": 0.0681,
+   "model": 0.06098134727571389,
+   "log10_ratio": -0.04795009680397819,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "CH4",
+   "measured": 0.025699999999999997,
+   "model": 0.03262840116891646,
+   "log10_ratio": 0.10366267002357014,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H2",
+   "measured": 0.011000000000000001,
+   "model": 0.012970990953270662,
+   "log10_ratio": 0.07158047127260865,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H6",
+   "measured": 0.0086,
+   "model": 0.008411111342603625,
+   "log10_ratio": -0.009645069230068462,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H4",
+   "measured": 0.0616,
+   "model": 0.05845416515625894,
+   "log10_ratio": -0.02276524987561397,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "CH4",
+   "measured": 0.0311,
+   "model": 0.037200175033957374,
+   "log10_ratio": 0.07778459429868896,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H2",
+   "measured": 0.0108,
+   "model": 0.01319313437019533,
+   "log10_ratio": 0.0869242302010703,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H6",
+   "measured": 0.0083,
+   "model": 0.008357877881415161,
+   "log10_ratio": 0.003017928916459351,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H4",
+   "measured": 0.0617,
+   "model": 0.05513214211174528,
+   "log10_ratio": -0.04888029708930334,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "CH4",
+   "measured": 0.0398,
+   "model": 0.04392410836979086,
+   "log10_ratio": 0.042819882293759506,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H2",
+   "measured": 0.0108,
+   "model": 0.013165805281327011,
+   "log10_ratio": 0.08602367221954715,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H6",
+   "measured": 0.008199999999999999,
+   "model": 0.008233995369627385,
+   "log10_ratio": 0.001796766053091714,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H4",
+   "measured": 0.054000000000000006,
+   "model": 0.052500244189064287,
+   "log10_ratio": -0.012232436422411097,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "CH4",
+   "measured": 0.04769999999999999,
+   "model": 0.049787382943204825,
+   "log10_ratio": 0.018600919294067462,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H2",
+   "measured": 0.009300000000000001,
+   "model": 0.012895742333958467,
+   "log10_ratio": 0.14196339848323147,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 31 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H6",
+   "measured": 0.0072,
+   "model": 0.00810777928794327,
+   "log10_ratio": 0.051569421274335524,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.011,
+   "species": "C2H4",
+   "measured": 0.09720000000000001,
+   "model": 0.09793044841239582,
+   "log10_ratio": 0.003251478169448005,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.063,
+   "species": "C2H4",
+   "measured": 0.0799,
+   "model": 0.08463436951442761,
+   "log10_ratio": 0.02499998395283039,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.086,
+   "species": "C2H4",
+   "measured": 0.077,
+   "model": 0.08129379344106236,
+   "log10_ratio": 0.02356666449056962,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H4",
+   "measured": 0.0764,
+   "model": 0.0767280905868305,
+   "log10_ratio": 0.0018610321452929835,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "CH4",
+   "measured": 0.011000000000000001,
+   "model": 0.013233724338376367,
+   "log10_ratio": 0.08028939878628011,
+   "reading_unc": 0.0015,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H2",
+   "measured": 0.0109,
+   "model": 0.008280897580202264,
+   "log10_ratio": -0.11934908470624522,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.126,
+   "species": "C2H6",
+   "measured": 0.008199999999999999,
+   "model": 0.007301958821023341,
+   "log10_ratio": -0.050374472941845945,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H4",
+   "measured": 0.0733,
+   "model": 0.07175569313529041,
+   "log10_ratio": -0.009247610710301786,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "CH4",
+   "measured": 0.016399999999999998,
+   "model": 0.01888599173169991,
+   "log10_ratio": 0.06129594716806498,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H2",
+   "measured": 0.0113,
+   "model": 0.01026169001318491,
+   "log10_ratio": -0.04185955220484806,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.184,
+   "species": "C2H6",
+   "measured": 0.0085,
+   "model": 0.0074200431398089945,
+   "log10_ratio": -0.059012495458643954,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H4",
+   "measured": 0.0705,
+   "model": 0.06772615192580023,
+   "log10_ratio": -0.017432716490119127,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "CH4",
+   "measured": 0.021,
+   "model": 0.024139448145691068,
+   "log10_ratio": 0.06050804269183975,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H2",
+   "measured": 0.011200000000000002,
+   "model": 0.011591197767007379,
+   "log10_ratio": 0.014910293079834498,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.247,
+   "species": "C2H6",
+   "measured": 0.0089,
+   "model": 0.007459033508548776,
+   "log10_ratio": -0.07670744848813763,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H4",
+   "measured": 0.0681,
+   "model": 0.06469889749978221,
+   "log10_ratio": -0.022250231767120814,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "CH4",
+   "measured": 0.025699999999999997,
+   "model": 0.028593533845444642,
+   "log10_ratio": 0.04633470935214993,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H2",
+   "measured": 0.011000000000000001,
+   "model": 0.012382097181336092,
+   "log10_ratio": 0.05140152310793442,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.308,
+   "species": "C2H6",
+   "measured": 0.0086,
+   "model": 0.007442336751180851,
+   "log10_ratio": -0.06278913413762469,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H4",
+   "measured": 0.0616,
+   "model": 0.061998460897730506,
+   "log10_ratio": 0.002800196173837855,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "CH4",
+   "measured": 0.0311,
+   "model": 0.033008633251463027,
+   "log10_ratio": 0.025867153369628786,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H2",
+   "measured": 0.0108,
+   "model": 0.01290527014114106,
+   "log10_ratio": 0.07734334441029349,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.376,
+   "species": "C2H6",
+   "measured": 0.0083,
+   "model": 0.007386835978352214,
+   "log10_ratio": -0.05061963657796495,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H4",
+   "measured": 0.0617,
+   "model": 0.058434052595005864,
+   "log10_ratio": -0.023619156918328773,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "CH4",
+   "measured": 0.0398,
+   "model": 0.03956359272825583,
+   "log10_ratio": -0.00258734953252869,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H2",
+   "measured": 0.0108,
+   "model": 0.013289807060357428,
+   "log10_ratio": 0.09009492047230963,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.492,
+   "species": "C2H6",
+   "measured": 0.008199999999999999,
+   "model": 0.007251030032761221,
+   "log10_ratio": -0.05341414846513871,
+   "reading_unc": 0.0008,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H4",
+   "measured": 0.054000000000000006,
+   "model": 0.055649963181180186,
+   "log10_ratio": 0.013071121512348537,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "CH4",
+   "measured": 0.04769999999999999,
+   "model": 0.045290963910312725,
+   "log10_ratio": -0.022506815334962797,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H2",
+   "measured": 0.009300000000000001,
+   "model": 0.013327289236945294,
+   "log10_ratio": 0.1562588745916378,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63 scaled to 1000 C, L 60 cm",
+   "Tmax_C": 1000,
+   "tau_e_s": 0.609,
+   "species": "C2H6",
+   "measured": 0.0072,
+   "model": 0.007100389290897426,
+   "log10_ratio": -0.006050336127146261,
+   "reading_unc": 0.001,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.008,
+   "species": "C2H4",
+   "measured": 0.0863,
+   "model": 0.08965922774545453,
+   "log10_ratio": 0.01658419815727933,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.008,
+   "species": "C2H2",
+   "measured": 0.011699999999999999,
+   "model": 0.00513513889678414,
+   "log10_ratio": -0.35763366672599145,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0106,
+   "species": "C2H4",
+   "measured": 0.085,
+   "model": 0.08621269827317961,
+   "log10_ratio": 0.006152312080429288,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0106,
+   "species": "C2H2",
+   "measured": 0.0131,
+   "model": 0.007461376591980288,
+   "log10_ratio": -0.24445233532150829,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.012,
+   "species": "C2H4",
+   "measured": 0.08259999999999999,
+   "model": 0.08452634143500955,
+   "log10_ratio": 0.010012024435669785,
+   "reading_unc": 0.001,
+   "flag": "overlap"
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.012,
+   "species": "C2H2",
+   "measured": 0.0137,
+   "model": 0.0086249491712355,
+   "log10_ratio": -0.20096402279857212,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0158,
+   "species": "C2H4",
+   "measured": 0.0794,
+   "model": 0.0804380981154668,
+   "log10_ratio": 0.005641291127112709,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0158,
+   "species": "C2H2",
+   "measured": 0.0175,
+   "model": 0.01146765529945393,
+   "log10_ratio": -0.18356341845744806,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0158,
+   "species": "CH4",
+   "measured": 0.0051,
+   "model": 0.005928113166133376,
+   "log10_ratio": 0.06534630952079731,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0158,
+   "species": "C2H6",
+   "measured": 0.0023,
+   "model": 0.0026267974573267808,
+   "log10_ratio": 0.05769875121213951,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0189,
+   "species": "C2H4",
+   "measured": 0.0771,
+   "model": 0.07753416896313244,
+   "log10_ratio": 0.0024387582854604488,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0189,
+   "species": "C2H2",
+   "measured": 0.0192,
+   "model": 0.013482940686298758,
+   "log10_ratio": -0.1535166047127514,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0189,
+   "species": "CH4",
+   "measured": 0.005600000000000001,
+   "model": 0.007283768815790266,
+   "log10_ratio": 0.11416812598434588,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0189,
+   "species": "C2H6",
+   "measured": 0.0021,
+   "model": 0.0026275037729303926,
+   "log10_ratio": 0.09732405358640767,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0283,
+   "species": "C2H4",
+   "measured": 0.0662,
+   "model": 0.07042578065911691,
+   "log10_ratio": 0.02687368033337739,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0283,
+   "species": "C2H2",
+   "measured": 0.0233,
+   "model": 0.018331647427951105,
+   "log10_ratio": -0.10415442514625366,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0283,
+   "species": "CH4",
+   "measured": 0.0086,
+   "model": 0.010869033113522017,
+   "log10_ratio": 0.10169246063124811,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0283,
+   "species": "C2H6",
+   "measured": 0.0022,
+   "model": 0.0025769828092010822,
+   "log10_ratio": 0.0686888406025784,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0371,
+   "species": "C2H4",
+   "measured": 0.0594,
+   "model": 0.0653886713537991,
+   "log10_ratio": 0.04171606795007117,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0371,
+   "species": "C2H2",
+   "measured": 0.026099999999999998,
+   "model": 0.02164923676383158,
+   "log10_ratio": -0.08119791727703438,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0371,
+   "species": "CH4",
+   "measured": 0.010700000000000001,
+   "model": 0.013687626300500454,
+   "log10_ratio": 0.10694436190408636,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0371,
+   "species": "C2H6",
+   "measured": 0.002,
+   "model": 0.0025133528813295193,
+   "log10_ratio": 0.0992234732927065,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0481,
+   "species": "C2H4",
+   "measured": 0.061900000000000004,
+   "model": 0.060542485306453335,
+   "log10_ratio": -0.009630403976634767,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0481,
+   "species": "C2H2",
+   "measured": 0.027000000000000003,
+   "model": 0.024699167752074036,
+   "log10_ratio": -0.03868144437183962,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0481,
+   "species": "CH4",
+   "measured": 0.013999999999999999,
+   "model": 0.0167005227975281,
+   "log10_ratio": 0.07660203095005093,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0481,
+   "species": "C2H6",
+   "measured": 0.004,
+   "model": 0.002431977475222027,
+   "log10_ratio": -0.21610044310887744,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0626,
+   "species": "C2H4",
+   "measured": 0.0557,
+   "model": 0.055794341851113406,
+   "log10_ratio": 0.0007349638456859677,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0626,
+   "species": "C2H2",
+   "measured": 0.031,
+   "model": 0.02748663650421877,
+   "log10_ratio": -0.05224009466118347,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0626,
+   "species": "CH4",
+   "measured": 0.017,
+   "model": 0.02006126383029605,
+   "log10_ratio": 0.07190936808549363,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0626,
+   "species": "C2H6",
+   "measured": 0.002,
+   "model": 0.0023299704394876687,
+   "log10_ratio": 0.066320415469838,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0721,
+   "species": "C2H4",
+   "measured": 0.0556,
+   "model": 0.053379541309250725,
+   "log10_ratio": -0.017699954009871698,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0721,
+   "species": "C2H2",
+   "measured": 0.0287,
+   "model": 0.028795054756466536,
+   "log10_ratio": 0.0014360119839437776,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0721,
+   "species": "CH4",
+   "measured": 0.0166,
+   "model": 0.021987713821632025,
+   "log10_ratio": 0.12207198778434274,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0721,
+   "species": "C2H6",
+   "measured": 0.0022,
+   "model": 0.0022679289624147566,
+   "log10_ratio": 0.01320676634996548,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0871,
+   "species": "C2H4",
+   "measured": 0.051699999999999996,
+   "model": 0.050339686748744866,
+   "log10_ratio": -0.011580034378913527,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0871,
+   "species": "C2H2",
+   "measured": 0.036000000000000004,
+   "model": 0.03029397962858646,
+   "log10_ratio": -0.07494617173263694,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0871,
+   "species": "CH4",
+   "measured": 0.0218,
+   "model": 0.024701958467933386,
+   "log10_ratio": 0.05427489358615498,
+   "reading_unc": 0.0005,
+   "flag": ""
+  },
+  {
+   "mech": "norinaga",
+   "variant": "Run 63, L 60 cm",
+   "Tmax_C": 1100,
+   "tau_e_s": 0.0871,
+   "species": "C2H6",
+   "measured": 0.002,
+   "model": 0.0021784973501983453,
+   "log10_ratio": 0.037127040356730354,
+   "reading_unc": 0.0005,
+   "flag": ""
   }
  ],
  "tracks": {
@@ -10586,14 +12122,244 @@
    "t_hot_s": 0.027523040820663237,
    "t_total_s": 0.11377194117478003,
    "cpu_s": 0.6853451728820801
+  },
+  "norinaga|900|0.128|Run 31, L 60 cm": {
+   "sccm": 1440.0849236207976,
+   "t_hot_s": 0.058119303990201605,
+   "t_total_s": 0.15866183276571125,
+   "cpu_s": 2.2018558979034424
+  },
+  "norinaga|900|0.25|Run 31, L 60 cm": {
+   "sccm": 737.3234808938485,
+   "t_hot_s": 0.11415815480588054,
+   "t_total_s": 0.31134336631315895,
+   "cpu_s": 2.482924699783325
+  },
+  "norinaga|900|0.379|Run 31, L 60 cm": {
+   "sccm": 486.3611351542536,
+   "t_hot_s": 0.17364886449959585,
+   "t_total_s": 0.4731099532694679,
+   "cpu_s": 2.780294895172119
+  },
+  "norinaga|900|0.49|Run 31, L 60 cm": {
+   "sccm": 376.185449435637,
+   "t_hot_s": 0.22491629220207096,
+   "t_total_s": 0.6124679008563737,
+   "cpu_s": 2.7677011489868164
+  },
+  "norinaga|900|0.619|Run 31, L 60 cm": {
+   "sccm": 297.7881586808758,
+   "t_hot_s": 0.28457182035595285,
+   "t_total_s": 0.7746432577383214,
+   "cpu_s": 2.854559898376465
+  },
+  "norinaga|900|0.654|Run 31, L 60 cm": {
+   "sccm": 281.85148352211337,
+   "t_hot_s": 0.300771450566513,
+   "t_total_s": 0.8186861600846211,
+   "cpu_s": 2.865051746368408
+  },
+  "norinaga|900|0.882|Run 31, L 60 cm": {
+   "sccm": 208.99191635313164,
+   "t_hot_s": 0.4064510078819526,
+   "t_total_s": 1.1060184983988424,
+   "cpu_s": 2.996382474899292
+  },
+  "norinaga|1000|0.011|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 15441.139935853776,
+   "t_hot_s": 0.004817266000731876,
+   "t_total_s": 0.013781468437313982,
+   "cpu_s": 1.7693560123443604
+  },
+  "norinaga|1000|0.063|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 2696.072052291929,
+   "t_hot_s": 0.02764462650206087,
+   "t_total_s": 0.07906647948860315,
+   "cpu_s": 2.466609239578247
+  },
+  "norinaga|1000|0.086|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 1975.0295266789717,
+   "t_hot_s": 0.037738729034010626,
+   "t_total_s": 0.10793493917508411,
+   "cpu_s": 2.523559808731079
+  },
+  "norinaga|1000|0.126|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 1348.0360261459646,
+   "t_hot_s": 0.055290273984133644,
+   "t_total_s": 0.15815500460000423,
+   "cpu_s": 2.6492087841033936
+  },
+  "norinaga|1000|0.184|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 923.1116265999541,
+   "t_hot_s": 0.08074963963685206,
+   "t_total_s": 0.23104153748623146,
+   "cpu_s": 2.464205503463745
+  },
+  "norinaga|1000|0.247|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 687.6621024064435,
+   "t_hot_s": 0.10843316747687183,
+   "t_total_s": 0.31032538270417176,
+   "cpu_s": 1.9629876613616943
+  },
+  "norinaga|1000|0.308|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 551.4692834233492,
+   "t_hot_s": 0.13527535593978623,
+   "t_total_s": 0.3872109320022863,
+   "cpu_s": 2.831657648086548
+  },
+  "norinaga|1000|0.376|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 451.735476846786,
+   "t_hot_s": 0.16524489714824883,
+   "t_total_s": 0.47305412209208725,
+   "cpu_s": 2.965158462524414
+  },
+  "norinaga|1000|0.492|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 345.22873840323484,
+   "t_hot_s": 0.21648501422550462,
+   "t_total_s": 0.6198029105380075,
+   "cpu_s": 3.0205917358398438
+  },
+  "norinaga|1000|0.609|Run 31 scaled to 1000 C, L 60 cm": {
+   "sccm": 278.9040054095099,
+   "t_hot_s": 0.2683096332714891,
+   "t_total_s": 0.7681856560994642,
+   "cpu_s": 3.06428599357605
+  },
+  "norinaga|1000|0.011|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 15441.139935853776,
+   "t_hot_s": 0.0037157997876761098,
+   "t_total_s": 0.014344690579074244,
+   "cpu_s": 1.4035019874572754
+  },
+  "norinaga|1000|0.063|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 2696.072052291929,
+   "t_hot_s": 0.021331702147508194,
+   "t_total_s": 0.08229075318806744,
+   "cpu_s": 2.040842056274414
+  },
+  "norinaga|1000|0.086|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 1975.0295266789717,
+   "t_hot_s": 0.029131553648372638,
+   "t_total_s": 0.11234860393456536,
+   "cpu_s": 2.146627187728882
+  },
+  "norinaga|1000|0.126|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 1348.0360261459646,
+   "t_hot_s": 0.04270030608253235,
+   "t_total_s": 0.16463914333522967,
+   "cpu_s": 2.2836618423461914
+  },
+  "norinaga|1000|0.184|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 923.1116265999541,
+   "t_hot_s": 0.062386179156992336,
+   "t_total_s": 0.2405212216374176,
+   "cpu_s": 2.3874456882476807
+  },
+  "norinaga|1000|0.247|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 687.6621024064435,
+   "t_hot_s": 0.08378745759043493,
+   "t_total_s": 0.32304190062058347,
+   "cpu_s": 2.5076699256896973
+  },
+  "norinaga|1000|0.308|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 551.4692834233492,
+   "t_hot_s": 0.10453052834585236,
+   "t_total_s": 0.40304393194980137,
+   "cpu_s": 2.597594738006592
+  },
+  "norinaga|1000|0.376|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 451.735476846786,
+   "t_hot_s": 0.12768158741648575,
+   "t_total_s": 0.4923428062570775,
+   "cpu_s": 2.6581788063049316
+  },
+  "norinaga|1000|0.492|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 345.22873840323484,
+   "t_hot_s": 0.16724839079664516,
+   "t_total_s": 0.6449476906355085,
+   "cpu_s": 1.871591329574585
+  },
+  "norinaga|1000|0.609|Run 63 scaled to 1000 C, L 60 cm": {
+   "sccm": 278.9040054095099,
+   "t_hot_s": 0.2072556567906182,
+   "t_total_s": 0.7991938524084482,
+   "cpu_s": 2.7163608074188232
+  },
+  "norinaga|1100|0.008|Run 63, L 60 cm": {
+   "sccm": 19685.373084027106,
+   "t_hot_s": 0.0025579668920175215,
+   "t_total_s": 0.010510235547160452,
+   "cpu_s": 1.3926177024841309
+  },
+  "norinaga|1100|0.0106|Run 63, L 60 cm": {
+   "sccm": 14856.885346435554,
+   "t_hot_s": 0.0033870571559269135,
+   "t_total_s": 0.013918274437785181,
+   "cpu_s": 1.295281171798706
+  },
+  "norinaga|1100|0.012|Run 63, L 60 cm": {
+   "sccm": 13123.582056018073,
+   "t_hot_s": 0.00383294768382496,
+   "t_total_s": 0.015751797852854996,
+   "cpu_s": 1.3209059238433838
+  },
+  "norinaga|1100|0.0158|Run 63, L 60 cm": {
+   "sccm": 9967.277510899801,
+   "t_hot_s": 0.005041487487938432,
+   "t_total_s": 0.020723934326613704,
+   "cpu_s": 1.405122995376587
+  },
+  "norinaga|1100|0.0189|Run 63, L 60 cm": {
+   "sccm": 8332.433051440046,
+   "t_hot_s": 0.006025741303233759,
+   "t_total_s": 0.024776106037720166,
+   "cpu_s": 1.4408841133117676
+  },
+  "norinaga|1100|0.0283|Run 63, L 60 cm": {
+   "sccm": 5564.769776403423,
+   "t_hot_s": 0.009003054475447057,
+   "t_total_s": 0.03704778392466589,
+   "cpu_s": 1.5227413177490234
+  },
+  "norinaga|1100|0.0371|Run 63, L 60 cm": {
+   "sccm": 4244.824384695873,
+   "t_hot_s": 0.011783027613087117,
+   "t_total_s": 0.04852258145577762,
+   "cpu_s": 1.5707430839538574
+  },
+  "norinaga|1100|0.0481|Run 63, L 60 cm": {
+   "sccm": 3274.0745254099147,
+   "t_hot_s": 0.015251406807100958,
+   "t_total_s": 0.06285662753723491,
+   "cpu_s": 1.645815372467041
+  },
+  "norinaga|1100|0.0626|Run 63, L 60 cm": {
+   "sccm": 2515.702630546595,
+   "t_hot_s": 0.01981665636492605,
+   "t_total_s": 0.08174604638638996,
+   "cpu_s": 1.7435219287872314
+  },
+  "norinaga|1100|0.0721|Run 63, L 60 cm": {
+   "sccm": 2184.2300231930217,
+   "t_hot_s": 0.02280549659604733,
+   "t_total_s": 0.09412259717970387,
+   "cpu_s": 1.7457513809204102
+  },
+  "norinaga|1100|0.0871|Run 63, L 60 cm": {
+   "sccm": 1808.0710065696542,
+   "t_hot_s": 0.02752353360950683,
+   "t_total_s": 0.11367003409754868,
+   "cpu_s": 1.7666635513305664
   }
  },
  "job_wall_s": {
   "creck": 292.12474942207336,
   "abf": 51.76595449447632,
   "aramco3": 333.5133979320526,
-  "gri30": 23.97603154182434
+  "gri30": 23.97603154182434,
+  "norinaga": 84.59322810173035
  },
+ "cpu_s": {},
  "summary": {
   "creck": {
    "Run 31, L 50 cm": {
@@ -11250,7 +13016,117 @@
      "mean_abs_log10": 0.11232040383817005
     }
    }
+  },
+  "norinaga": {
+   "Run 31, L 60 cm": {
+    "C2H4": {
+     "n": 7,
+     "median_log10": -0.0018580233929656731,
+     "median_abs_log10": 0.004127284591449018
+    },
+    "C2H6": {
+     "n": 7,
+     "median_log10": 0.049639761905071966,
+     "median_abs_log10": 0.049639761905071966
+    },
+    "CH4": {
+     "n": 7,
+     "median_log10": -0.05195142870009717,
+     "median_abs_log10": 0.05195142870009717
+    },
+    "C2H2": {
+     "n": 7,
+     "median_log10": 0.00039377271317002783,
+     "median_abs_log10": 0.043798141190842625
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.0467189515479573,
+     "mean_abs_log10": 0.037379154096865194
+    }
+   },
+   "Run 31 scaled to 1000 C, L 60 cm": {
+    "C2H4": {
+     "n": 10,
+     "median_log10": -0.02112208628333361,
+     "median_abs_log10": 0.02112208628333361
+    },
+    "CH4": {
+     "n": 7,
+     "median_log10": 0.10366267002357014,
+     "median_abs_log10": 0.10366267002357014
+    },
+    "C2H2": {
+     "n": 7,
+     "median_log10": 0.07158047127260865,
+     "median_abs_log10": 0.07158047127260865
+    },
+    "C2H6": {
+     "n": 7,
+     "median_log10": -0.001797950276278975,
+     "median_abs_log10": 0.0075348008237172085
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.04635127877797113,
+     "mean_abs_log10": 0.05097500710080741
+    }
+   },
+   "Run 63 scaled to 1000 C, L 60 cm": {
+    "C2H4": {
+     "n": 10,
+     "median_log10": 0.0023306141595654194,
+     "median_abs_log10": 0.015251919001233832
+    },
+    "CH4": {
+     "n": 7,
+     "median_log10": 0.04633470935214993,
+     "median_abs_log10": 0.04633470935214993
+    },
+    "C2H2": {
+     "n": 7,
+     "median_log10": 0.05140152310793442,
+     "median_abs_log10": 0.07734334441029349
+    },
+    "C2H6": {
+     "n": 7,
+     "median_log10": -0.05341414846513871,
+     "median_abs_log10": 0.05341414846513871
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.04987442890864432,
+     "mean_abs_log10": 0.048086030307203986
+    }
+   },
+   "Run 63, L 60 cm": {
+    "C2H4": {
+     "n": 11,
+     "median_log10": 0.005641291127112709,
+     "median_abs_log10": 0.010012024435669785
+    },
+    "C2H2": {
+     "n": 11,
+     "median_log10": -0.10415442514625366,
+     "median_abs_log10": 0.10415442514625366
+    },
+    "CH4": {
+     "n": 8,
+     "median_log10": 0.08914724579064952,
+     "median_abs_log10": 0.08914724579064952
+    },
+    "C2H6": {
+     "n": 8,
+     "median_log10": 0.06200958334098875,
+     "median_abs_log10": 0.0675046280362082
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.07832593691342886,
+     "mean_abs_log10": 0.06770458085219529
+    }
+   }
   }
  },
- "wall_s": 415.8669173717499
+ "wall_s": 86.29667782783508
 }

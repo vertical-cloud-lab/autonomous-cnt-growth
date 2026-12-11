@@ -3360,6 +3360,846 @@
    "model": NaN,
    "log10_ratio": null,
    "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1073,
+   "species": "C2H4",
+   "measured": 0.953,
+   "model": 0.9714598478410892,
+   "log10_ratio": 0.008331954507031895,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1073,
+   "species": "H2",
+   "measured": 0.0369,
+   "model": 0.011687512448198873,
+   "log10_ratio": -0.49930427971752783,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1073,
+   "species": "CH4",
+   "measured": 0.0046,
+   "model": 0.00010506853439310002,
+   "log10_ratio": -1.6412851573799676,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1073,
+   "species": "C4H6",
+   "measured": 0.0083,
+   "model": 0.013392554922619879,
+   "log10_ratio": 0.20778534370610777,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1073,
+   "species": "C2H4",
+   "measured": 0.953,
+   "model": 0.9705750872392693,
+   "log10_ratio": 0.007936238995617385,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1073,
+   "species": "H2",
+   "measured": 0.0369,
+   "model": 0.012056300958021982,
+   "log10_ratio": -0.4858122855471724,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1073,
+   "species": "CH4",
+   "measured": 0.0046,
+   "model": 0.00011086700917831534,
+   "log10_ratio": -1.6179554998097754,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1073,
+   "species": "C4H6",
+   "measured": 0.0083,
+   "model": 0.013792041726872007,
+   "log10_ratio": 0.22055047003458447,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "C2H4",
+   "measured": 0.859,
+   "model": 0.8471251051560789,
+   "log10_ratio": -0.006045611272932375,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "H2",
+   "measured": 0.091,
+   "model": 0.07185890792549166,
+   "log10_ratio": -0.10256077958517555,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "C2H2",
+   "measured": 0.0095,
+   "model": 0.007257430143805547,
+   "log10_ratio": -0.11694074105462132,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "C6H6",
+   "measured": 0.008,
+   "model": 0.0011537054587534743,
+   "log10_ratio": -0.8409950394940418,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "C4H6",
+   "measured": 0.0179,
+   "model": 0.057500234714723875,
+   "log10_ratio": 0.5068165864941087,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1123,
+   "species": "C4H4",
+   "measured": 0.004,
+   "model": 0.003962472920249328,
+   "log10_ratio": -0.004093684083599119,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "C2H4",
+   "measured": 0.859,
+   "model": 0.8503119639051531,
+   "log10_ratio": -0.004414874180263421,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "H2",
+   "measured": 0.091,
+   "model": 0.07028793828210173,
+   "log10_ratio": -0.11216058774167662,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "C2H2",
+   "measured": 0.0095,
+   "model": 0.006976645979406926,
+   "log10_ratio": -0.1340769194447025,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "C6H6",
+   "measured": 0.008,
+   "model": 0.0010977184783602576,
+   "log10_ratio": -0.8625990120611136,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "C4H6",
+   "measured": 0.0179,
+   "model": 0.05666669804331196,
+   "log10_ratio": 0.5004748761498973,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1123,
+   "species": "C4H4",
+   "measured": 0.004,
+   "model": 0.0038275385703004754,
+   "log10_ratio": -0.019140415528072153,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "C2H4",
+   "measured": 0.707,
+   "model": 0.648519249004423,
+   "log10_ratio": -0.03749654268699756,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "H2",
+   "measured": 0.2,
+   "model": 0.1816271076187829,
+   "log10_ratio": -0.04184932873287051,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "C2H2",
+   "measured": 0.0308,
+   "model": 0.04793657674851855,
+   "log10_ratio": 0.19211630042473654,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "CH4",
+   "measured": 0.0219,
+   "model": 0.02253358798068681,
+   "log10_ratio": 0.012386234280474494,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "C6H6",
+   "measured": 0.0099,
+   "model": 0.010821813300002805,
+   "log10_ratio": 0.038664842532003474,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "C4H6",
+   "measured": 0.02,
+   "model": 0.05577067926976563,
+   "log10_ratio": 0.44537593843336076,
+   "meas_rel_unc": 0.15
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1173,
+   "species": "C4H4",
+   "measured": 0.005,
+   "model": 0.014254159678073476,
+   "log10_ratio": 0.454971615209648,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "C2H4",
+   "measured": 0.707,
+   "model": 0.6568589886346902,
+   "log10_ratio": -0.03194726650618188,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "H2",
+   "measured": 0.2,
+   "model": 0.17683289725517404,
+   "log10_ratio": -0.053466933135379986,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "C2H2",
+   "measured": 0.0308,
+   "model": 0.045592572087342936,
+   "log10_ratio": 0.17034337694807722,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "CH4",
+   "measured": 0.0219,
+   "model": 0.021071790249242824,
+   "log10_ratio": -0.016742680212623876,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "C6H6",
+   "measured": 0.0099,
+   "model": 0.010098538960597855,
+   "log10_ratio": 0.008623350744625844,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "C4H6",
+   "measured": 0.02,
+   "model": 0.057615247366667476,
+   "log10_ratio": 0.4595074351710925,
+   "meas_rel_unc": 0.15
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1173,
+   "species": "C4H4",
+   "measured": 0.005,
+   "model": 0.014091168639497947,
+   "log10_ratio": 0.44997700812314356,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "C2H4",
+   "measured": 0.455,
+   "model": 0.4638399439764342,
+   "log10_ratio": 0.008356748898810289,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "H2",
+   "measured": 0.345,
+   "model": 0.28204090302314255,
+   "log10_ratio": -0.08750699856571635,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "C2H2",
+   "measured": 0.0744,
+   "model": 0.12362511934334129,
+   "log10_ratio": 0.22053378831217457,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "CH4",
+   "measured": 0.0529,
+   "model": 0.05031659708870391,
+   "log10_ratio": -0.021744409939213206,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "C6H6",
+   "measured": 0.0223,
+   "model": 0.02624224539133866,
+   "log10_ratio": 0.07069612921596367,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "C4H6",
+   "measured": 0.0118,
+   "model": 0.016831808613749336,
+   "log10_ratio": 0.1542487770457801,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1223,
+   "species": "C4H4",
+   "measured": 0.0052,
+   "model": 0.010756242590870024,
+   "log10_ratio": 0.3156572448856105,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "C2H4",
+   "measured": 0.455,
+   "model": 0.4770973803957882,
+   "log10_ratio": 0.02059563532252778,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "H2",
+   "measured": 0.345,
+   "model": 0.2747243245981561,
+   "log10_ratio": -0.098921980716199,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "C2H2",
+   "measured": 0.0744,
+   "model": 0.11981947514804403,
+   "log10_ratio": 0.20695447734819775,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "CH4",
+   "measured": 0.0529,
+   "model": 0.04767709945414842,
+   "log10_ratio": -0.04514584580164611,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "C6H6",
+   "measured": 0.0223,
+   "model": 0.02497425763627197,
+   "log10_ratio": 0.0491877245700849,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "C4H6",
+   "measured": 0.0118,
+   "model": 0.018686905565403457,
+   "log10_ratio": 0.1996553835786393,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1223,
+   "species": "C4H4",
+   "measured": 0.0052,
+   "model": 0.01134350534246257,
+   "log10_ratio": 0.3387439362878608,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "C2H4",
+   "measured": 0.258,
+   "model": 0.29352484153629266,
+   "log10_ratio": 0.05602515630045133,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "H2",
+   "measured": 0.54,
+   "model": 0.3737465915288688,
+   "log10_ratio": -0.15981651912447276,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "C2H2",
+   "measured": 0.109,
+   "model": 0.18801464999481507,
+   "log10_ratio": 0.23676519262105564,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "CH4",
+   "measured": 0.0767,
+   "model": 0.06687676021705084,
+   "log10_ratio": -0.05952013800393195,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "C6H6",
+   "measured": 0.0435,
+   "model": 0.03525190667914906,
+   "log10_ratio": -0.09130664519206977,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "C4H6",
+   "measured": 0.005,
+   "model": 0.005086704842928539,
+   "log10_ratio": 0.0074665340017756225,
+   "meas_rel_unc": 0.2
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1273,
+   "species": "C4H4",
+   "measured": 0.0054,
+   "model": 0.00857524388004408,
+   "log10_ratio": 0.20085272040802077,
+   "meas_rel_unc": 0.1
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "C2H4",
+   "measured": 0.258,
+   "model": 0.31406850098918854,
+   "log10_ratio": 0.08540467573117608,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "H2",
+   "measured": 0.54,
+   "model": 0.36152895516083694,
+   "log10_ratio": -0.17425067378581646,
+   "meas_rel_unc": 0.07
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "C2H2",
+   "measured": 0.109,
+   "model": 0.18419246029855796,
+   "log10_ratio": 0.227845350950888,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "CH4",
+   "measured": 0.0767,
+   "model": 0.06385065869519997,
+   "log10_ratio": -0.07962998206426831,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "C6H6",
+   "measured": 0.0435,
+   "model": 0.03395756137607947,
+   "log10_ratio": -0.1075527626306481,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "C4H6",
+   "measured": 0.005,
+   "model": 0.005816909059632757,
+   "log10_ratio": 0.06572226984426383,
+   "meas_rel_unc": 0.2
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1273,
+   "species": "C4H4",
+   "measured": 0.0054,
+   "model": 0.008498395908680538,
+   "log10_ratio": 0.19694319956764028,
+   "meas_rel_unc": 0.1
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "C2H4",
+   "measured": 0.111,
+   "model": 0.12098616871623906,
+   "log10_ratio": 0.037412745302048134,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "H2",
+   "measured": 0.7,
+   "model": 0.47519067893179895,
+   "log10_ratio": -0.16823012682939278,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "C2H2",
+   "measured": 0.137,
+   "model": 0.2543046152528851,
+   "log10_ratio": 0.2686336748937505,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "CH4",
+   "measured": 0.0858,
+   "model": 0.07090405590743555,
+   "log10_ratio": -0.08281620911363222,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "C6H6",
+   "measured": 0.0422,
+   "model": 0.03742806161636631,
+   "log10_ratio": -0.052115115194153926,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1323,
+   "species": "C4H4",
+   "measured": 0.0044,
+   "model": 0.00895225377126676,
+   "log10_ratio": 0.30847970823816245,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "C2H4",
+   "measured": 0.111,
+   "model": 0.14265844422504478,
+   "log10_ratio": 0.10897450468489624,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "H2",
+   "measured": 0.7,
+   "model": 0.4596960063938586,
+   "log10_ratio": -0.182627309178117,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "C2H2",
+   "measured": 0.137,
+   "model": 0.25180867933997064,
+   "log10_ratio": 0.26435012813288505,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "CH4",
+   "measured": 0.0858,
+   "model": 0.06897894781084356,
+   "log10_ratio": -0.09477072239590305,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "C6H6",
+   "measured": 0.0422,
+   "model": 0.03696848760865289,
+   "log10_ratio": -0.05748076713597727,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1323,
+   "species": "C4H4",
+   "measured": 0.0044,
+   "model": 0.008575695236439787,
+   "log10_ratio": 0.2898166621539818,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1373,
+   "species": "C2H4",
+   "measured": 0.0545,
+   "model": 0.03568567920268528,
+   "log10_ratio": -0.1839025352128056,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1373,
+   "species": "H2",
+   "measured": 0.7,
+   "model": 0.5442205829679513,
+   "log10_ratio": -0.10932307680727277,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1373,
+   "species": "C2H2",
+   "measured": 0.1375,
+   "model": 0.27985334488179214,
+   "log10_ratio": 0.3086278039109271,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1373,
+   "species": "CH4",
+   "measured": 0.0807,
+   "model": 0.06378518502495856,
+   "log10_ratio": -0.10215371507694723,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, tau 0.5 s in zone",
+   "T_K": 1373,
+   "species": "C6H6",
+   "measured": 0.0376,
+   "model": 0.03275558058021465,
+   "log10_ratio": -0.05990254338687564,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1373,
+   "species": "C2H4",
+   "measured": 0.0545,
+   "model": 0.047491494503489,
+   "log10_ratio": -0.05978066572461261,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1373,
+   "species": "H2",
+   "measured": 0.7,
+   "model": 0.5289727773398802,
+   "log10_ratio": -0.12166471761098707,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1373,
+   "species": "C2H2",
+   "measured": 0.1375,
+   "model": 0.2856585740964087,
+   "log10_ratio": 0.31754456585735974,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1373,
+   "species": "CH4",
+   "measured": 0.0807,
+   "model": 0.06296596068693663,
+   "log10_ratio": -0.10776770083943198,
+   "meas_rel_unc": 0.05
+  },
+  {
+   "mech": "norinaga",
+   "variant": "profile, u_in 0.05 m/s",
+   "T_K": 1373,
+   "species": "C6H6",
+   "measured": 0.0376,
+   "model": 0.03333018321622707,
+   "log10_ratio": -0.05235014394106701,
+   "meas_rel_unc": 0.05
   }
  ],
  "tracks": {
@@ -3698,14 +4538,100 @@
    "t_zone_s": 0.34692873705811356,
    "t_total_s": 2.5548796256364152,
    "cpu_s": 1.2174861431121826
+  },
+  "norinaga|1073|tau 0.5 s in zone": {
+   "sccm": 16.397486452494434,
+   "t_zone_s": 0.5041311139215947,
+   "t_total_s": 3.6116445895632174,
+   "cpu_s": 3.6995532512664795
+  },
+  "norinaga|1073|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.5155079062363914,
+   "t_total_s": 3.6931628617480707,
+   "cpu_s": 3.6607666015625
+  },
+  "norinaga|1123|tau 0.5 s in zone": {
+   "sccm": 15.667411365562359,
+   "t_zone_s": 0.5047637286074935,
+   "t_total_s": 3.6638202107096527,
+   "cpu_s": 4.720512390136719
+  },
+  "norinaga|1123|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.49319223612881835,
+   "t_total_s": 3.5802828257760333,
+   "cpu_s": 4.761150598526001
+  },
+  "norinaga|1173|tau 0.5 s in zone": {
+   "sccm": 14.99957626899107,
+   "t_zone_s": 0.4909081177233854,
+   "t_total_s": 3.582620317608439,
+   "cpu_s": 5.939028739929199
+  },
+  "norinaga|1173|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.46025419477592444,
+   "t_total_s": 3.35766857901866,
+   "cpu_s": 5.942525863647461
+  },
+  "norinaga|1223|tau 0.5 s in zone": {
+   "sccm": 14.386347476309506,
+   "t_zone_s": 0.44865949704721864,
+   "t_total_s": 3.4221653160954286,
+   "cpu_s": 6.3697874546051025
+  },
+  "norinaga|1223|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.4053689827677125,
+   "t_total_s": 3.0808972234470673,
+   "cpu_s": 4.347736120223999
+  },
+  "norinaga|1273|tau 0.5 s in zone": {
+   "sccm": 13.821290623351555,
+   "t_zone_s": 0.40679800036752556,
+   "t_total_s": 3.2645085190208794,
+   "cpu_s": 4.684528350830078
+  },
+  "norinaga|1273|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.3540629072983128,
+   "t_total_s": 2.8284117378002827,
+   "cpu_s": 4.617829084396362
+  },
+  "norinaga|1323|tau 0.5 s in zone": {
+   "sccm": 13.298944038946733,
+   "t_zone_s": 0.36000334411881174,
+   "t_total_s": 3.065917143679532,
+   "cpu_s": 4.75593900680542
+  },
+  "norinaga|1323|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.30241715698403615,
+   "t_total_s": 2.5598983808146487,
+   "cpu_s": 4.705485820770264
+  },
+  "norinaga|1373|tau 0.5 s in zone": {
+   "sccm": 12.81464163403243,
+   "t_zone_s": 0.3260481822406138,
+   "t_total_s": 2.9237607773659064,
+   "cpu_s": 5.21085786819458
+  },
+  "norinaga|1373|u_in 0.05 m/s": {
+   "sccm": 16.03593807057154,
+   "t_zone_s": 0.26412448545765854,
+   "t_total_s": 2.347226476122224,
+   "cpu_s": 5.795777797698975
   }
  },
  "job_wall_s": {
   "creck": 90.95355248451233,
   "abf": 30.573171138763428,
   "aramco3": 340.27719926834106,
-  "gri30": 10.710042953491211
+  "gri30": 10.710042953491211,
+  "norinaga": 69.94372367858887
  },
+ "cpu_s": {},
  "summary": {
   "creck": {
    "profile, tau 0.5 s in zone": {
@@ -4020,7 +4946,93 @@
      "mean_abs_log10": 1.8476287303765178
     }
    }
+  },
+  "norinaga": {
+   "profile, tau 0.5 s in zone": {
+    "C2H4": {
+     "n": 7,
+     "median_log10": 0.008331954507031895,
+     "median_abs_log10": 0.037412745302048134
+    },
+    "H2": {
+     "n": 7,
+     "median_log10": -0.10932307680727277,
+     "median_abs_log10": 0.10932307680727277
+    },
+    "CH4": {
+     "n": 6,
+     "median_log10": -0.07116817355878208,
+     "median_abs_log10": 0.07116817355878208
+    },
+    "C4H6": {
+     "n": 5,
+     "median_log10": 0.20778534370610777,
+     "median_abs_log10": 0.20778534370610777
+    },
+    "C2H2": {
+     "n": 6,
+     "median_log10": 0.2286494904666151,
+     "median_abs_log10": 0.2286494904666151
+    },
+    "C6H6": {
+     "n": 6,
+     "median_log10": -0.05600882929051478,
+     "median_abs_log10": 0.06529933630141965
+    },
+    "C4H4": {
+     "n": 5,
+     "median_log10": 0.30847970823816245,
+     "median_abs_log10": 0.30847970823816245
+    },
+    "_all": {
+     "species": 7,
+     "median_abs_log10": 0.10932307680727277,
+     "mean_abs_log10": 0.14687398205434402
+    }
+   },
+   "profile, u_in 0.05 m/s": {
+    "C2H4": {
+     "n": 7,
+     "median_log10": 0.007936238995617385,
+     "median_abs_log10": 0.03194726650618188
+    },
+    "H2": {
+     "n": 7,
+     "median_log10": -0.12166471761098707,
+     "median_abs_log10": 0.12166471761098707
+    },
+    "CH4": {
+     "n": 6,
+     "median_log10": -0.08720035223008568,
+     "median_abs_log10": 0.08720035223008568
+    },
+    "C4H6": {
+     "n": 5,
+     "median_log10": 0.22055047003458447,
+     "median_abs_log10": 0.22055047003458447
+    },
+    "C2H2": {
+     "n": 6,
+     "median_log10": 0.21739991414954288,
+     "median_abs_log10": 0.21739991414954288
+    },
+    "C6H6": {
+     "n": 6,
+     "median_log10": -0.054915455538522145,
+     "median_abs_log10": 0.054915455538522145
+    },
+    "C4H4": {
+     "n": 5,
+     "median_log10": 0.2898166621539818,
+     "median_abs_log10": 0.2898166621539818
+    },
+    "_all": {
+     "species": 7,
+     "median_abs_log10": 0.12166471761098707,
+     "mean_abs_log10": 0.146213548317698
+    }
+   }
   }
  },
- "wall_s": 340.3032417297363
+ "wall_s": 69.95617151260376
 }

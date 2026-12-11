@@ -63,6 +63,23 @@ class Model:
         self.env_gas = ct.Solution(mech_yaml)
         self.rtol, self.atol = rtol, atol
         self.precondition = precondition
+        self._kgas = None
+        if self.gas.transport_model in ("none", None, ""):
+            # A mechanism without transport data (the Norinaga 2005 DETCHEM file): the film conductivity
+            # for the wall heat-transfer coefficient comes from CRECK's transport data for the species
+            # the two mechanisms share (C1-C6 and H2, Ar, N2: more than 99 % of the gas by mole).
+            import mechanisms as _M
+            self._kgas = ct.Solution(str(_M.yaml_path("creck")))
+            self._kmap = [(i, self._kgas.species_index(n)) for i, n in enumerate(self.gas.species_names)
+                          if n in self._kgas.species_names]
+
+    def surrogate_conductivity(self, T: float, P: float, X) -> float:
+        """Mixture-averaged thermal conductivity, W/m/K, from CRECK's transport data (shared species)."""
+        x = np.zeros(self._kgas.n_species)
+        for i, j in self._kmap:
+            x[j] += X[i]
+        self._kgas.TPX = T, P, x / x.sum()
+        return self._kgas.thermal_conductivity
 
     def _net(self, reactors):
         """ReactorNet with the sparse adaptive preconditioner (GMRES): 6x faster on AramcoMech 3.0 with
@@ -108,11 +125,18 @@ class Model:
             if not energy:
                 gas.TPX = tw, P, gas.X
                 r.syncState()
-            # heat transfer coefficient at the film temperature (mixture-averaged conductivity)
-            Tg, Yg = gas.T, gas.Y
-            gas.TP = 0.5 * (Tg + tw), P
-            k = gas.thermal_conductivity
-            gas.TPY = Tg, P, Yg
+            # heat transfer coefficient at the film temperature (mixture-averaged conductivity);
+            # not needed when the gas temperature is imposed
+            if energy:
+                Tg, Yg = gas.T, gas.Y
+                if self._kgas is None:
+                    gas.TP = 0.5 * (Tg + tw), P
+                    k = gas.thermal_conductivity
+                    gas.TPY = Tg, P, Yg
+                else:
+                    k = self.surrogate_conductivity(0.5 * (Tg + tw), P, gas.X)
+            else:
+                k = 0.0
             env.TP = tw, P
             res.syncState()
             w.area = r.volume * 4.0 / d_m
