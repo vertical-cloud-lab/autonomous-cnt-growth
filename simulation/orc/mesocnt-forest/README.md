@@ -35,9 +35,16 @@ bend out of the way. At near-critical damping (100 nm tubes, 150 ps), the mean s
 strain comes within 4 % of its extrapolated quasi-static value (0.103 MPa) at 0.125 m/s (16 ns to 2 %),
 and a 64 ns case held out of the fit matched the extrapolation to 0.04 % (0.7 % above quasi-static).
 The peak is a poor measure at slow rates: the overshoot disappears and it becomes the stress at 2 %.
-Relaxation times should grow as the height squared. The old plan (1 µm
-forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on the
-production forest size before phase 2 spends the bulk of the hours.
+The 200 nm tubes kinked at every slow rate while the 100 nm ones never did, and they did not follow the
+100 nm curve scaled by height squared (1.9 and 1.3 times above it at 1.25 and 0.31 m/s), so each height needs its own series. The old plan
+(1 µm forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on
+the production forest size before phase 2 spends the bulk of the hours.
+
+Phase 1 loads to 2.5 % strain and does not unload, at the same punch speeds as the first version of this
+plan (which loaded to 5 % and back): its measure is the mean stress over 1 to 2 %, and the change cuts
+its cost to about a quarter. That margin matters because kinks slowed the runner's slowest 200 nm case
+from about 3 million to 0.8 million node-steps/s (4 × 4 forest, one core), so at that slowdown phase 1 still fits
+its 12 h limit and about 460 core-hours.
 
 ## Steps (for whoever runs it; this repo has no ORC access)
 
@@ -52,16 +59,26 @@ production forest size before phase 2 spends the bulk of the hours.
    0.19 % of the kinetic energy per ns, and 1.5 million node-steps/s with other LAMMPS jobs sharing the
    4 vCPUs; on a free core the same driver ran 2.4 to 3.6 million.
 3. `sbatch --test-only job.slurm`, then phase 1: `sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm`.
-4. From phase 1, pick the loading time at which the mean stress over 1 to 2 % strain changes by less
-   than 5 % on a further fourfold slowdown (and say whether the peak converged). If the 20 fs timestep
-   (task 6) matches task 1 within 5 % with NVE drift below 1 % of the kinetic energy per ns, add `--dt 0.020`.
-5. Phase 2: `sbatch --array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from step 4> job.slurm` (task 12 needs `--time=24:00:00`).
+4. From phase 1, pick the slowest punch speed needed: the one at which the mean stress over 1 to 2 %
+   strain changes by less than 5 % on a further fourfold slowdown (and say whether the peak converged).
+   Phase 2 loads to 10 %, so its `LOAD_NS` is 4 times that task's phase 1 loading time (for example,
+   task 1's 50 ns to 2.5 % gives 200 ns to 10 %, the default). If the 20 fs timestep (task 6) matches
+   task 1 within 5 % with NVE drift below 1 % of the kinetic energy per ns, add `--dt 0.020`.
+5. Phase 2: `sbatch --array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from step 4> job.slurm`. Set `--time` from
+   phase 1's measured speed (the `Performance` line at the end of each task's `.out`), not from the
+   table below: at the runner's kinked speed a 16 × 16 task at 200 ns to 10 % and back needs about 17 h
+   instead of 4.3 h, and task 12 four times that.
+6. A task cut by its time limit keeps its curve: Slurm signals the job 10 minutes early and
+   [`job.slurm`](job.slurm) copies `h0.txt`, `load.txt`, `unload.txt`, `nve.txt` and `log.lammps` to
+   `results/<date>/<tag>_work/` and prints the command that finishes it (`forest.py` with the task's
+   arguments, `--work` that folder and `--analyze-only`; tested on the runner, where it reproduced a
+   complete run's curve exactly). The mean over 1 to 2 % needs loading past 2 %.
 
 | Item | Phase 1 | Phase 2 |
 |---|---|---|
-| Tasks | 7: 200 nm at 25, 100, 400 ns to 5 %; 100 nm at 6.25, 25, 100 ns; a 20 fs timestep check | 14: pitch 100, 150, 200, 300 Å × 3 seeds at 200 nm, 10 % strain; 32 × 32 tubes; 300 K |
+| Tasks | 7, loading only to 2.5 %: 200 nm in 12.5, 50, 200 ns (0.4, 0.1, 0.025 m/s); 100 nm in 3.125, 12.5, 50 ns (0.8, 0.2, 0.05 m/s); a 20 fs timestep check | 14: pitch 100, 150, 200, 300 Å × 3 seeds at 200 nm, 10 % strain; 32 × 32 tubes; 300 K |
 | Forest | 16 × 16 tubes (25,856 nodes at 200 nm), pitch 200 Å, near-critical damping (600 ps at 200 nm, 150 ps at 100 nm) | same, loading time from phase 1 (default 200 ns to 10 %, 0.1 m/s) |
-| Estimate | about 435 core-hours (task 2 about 9 h) | about 2,300 core-hours |
+| Estimate | about 115 core-hours (task 2 about 2.2 h); about 460 (task 2 about 9 h) if kinks slow it fourfold | about 2,300 core-hours at the runner's speed; set the time from phase 1 (step 5) |
 | Partition | m12 (`--constraint zen3`), 32 tasks, 32 GB | same; 6 h per task, 24 h for task 12 |
 | Storage | JSON about 1 MB and relaxed frame about 8 MB per task (bring back); trajectories about 160 MB per task on scratch (keep 30 days, don't bring back) | same |
 | Software | Python 3 with numpy (no other packages); LAMMPS from `build_lammps.sh` | same |
@@ -83,7 +100,7 @@ the uncertainty of the stress against areal density.
 ## Known limits (see `../../mesoscale/README.md`)
 
 (10,10) single-wall tubes only (the one tabulated potential); real forests are 5 to 30 nm multiwall
-tubes. Waviness amplitude over wavelength is 0.01 to 0.05 here, against about 0.1 to 0.2 in grown
+tubes. Waviness amplitude over wavelength is at most 0.04 here, against about 0.1 to 0.2 in grown
 forests, because curvature is capped below the kink radius and overlapping shapes are redrawn. Both
 need new potential tables and a builder that holds waviness before the modulus can be compared with
 measurements in absolute terms: `angle_style mesocnt` has no natural curvature, so a sparse forest's

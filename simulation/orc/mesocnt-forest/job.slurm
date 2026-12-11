@@ -4,21 +4,28 @@
 # simulation/mesoscale/ (V1 to V5) with run 9's patch to angle_mesocnt (build_lammps.sh).
 #
 # Why two phases: on the runner the punch loading was rate-dominated. Same 4 x 4 forest, 200 nm tall:
-# peak stress 1.67 MPa with 10 ps damping at 5 m/s, 0.80 MPa with 600 ps damping, 0.22 MPa at a quarter
+# peak stress 1.67 MPa with 10 ps damping at 5 m/s, 0.80 MPa with 600 ps damping, 0.24 MPa at a quarter
 # of the speed. With near-critical damping (100 nm tubes, 150 ps), the mean stress over 1 to 2 % strain
-# is within 4 % of its extrapolated quasi-static value at 0.125 m/s, but the peak needs about 0.035 m/s
-# (simulation/mesoscale/out/forest/rate_series.json). Relaxation times grow as height squared.
+# is within 4 % of its extrapolated quasi-static value at 0.125 m/s, and a held-out 64 ns case matched
+# the extrapolation to 0.04 %. The 200 nm tubes kinked at every slow rate (the 100 nm ones never did), so
+# the 100 nm series cannot stand in for them: each height gets its own series
+# (simulation/mesoscale/out/forest/rate_series.json).
 #
-#   PHASE=1 (tasks 0-6): rate convergence on 16 x 16 forests, pitch 200 A, waviness 40 A, to 5 % strain:
-#     200 nm at 600 ps damping, 5 % in 25, 100 and 400 ns (tasks 0-2); 100 nm at 150 ps damping, 5 % in
-#     6.25, 25 and 100 ns (3-5); task 6 repeats task 1 with a 20 fs timestep and an NVE check (would halve
-#     the cost of phase 2). About 435 core-hours; task 2 needs about 9 h.
+#   PHASE=1 (tasks 0-6): rate convergence on 16 x 16 forests, pitch 200 A, waviness 40 A, loading only, to
+#     2.5 % strain (the measure is the mean stress over 1 to 2 %): 200 nm at 600 ps damping in 12.5, 50
+#     and 200 ns (tasks 0-2: 0.4, 0.1 and 0.025 m/s); 100 nm at 150 ps damping in 3.125, 12.5 and 50 ns
+#     (3-5: 0.8, 0.2 and 0.05 m/s); task 6 repeats task 1 with a 20 fs timestep and an NVE check (would
+#     halve the cost of phase 2). About 115 core-hours at the runner's speed (task 2 about 2.2 h). Kinks
+#     slowed the runner's slowest 200 nm case fourfold, so allow about 460 (task 2 about 9 h).
 #   PHASE=2 (tasks 0-13): production at 200 nm, 600 ps damping, 10 % strain in LOAD_NS (default 200 ns,
-#     0.1 m/s; set it from phase 1), pitch 100, 150, 200, 300 A x 3 seeds (0-11), then 32 x 32 tubes
-#     (12; give it 24 h) and 300 K (13). About 2,300 core-hours.
+#     0.1 m/s; 4 times the chosen phase 1 loading time), pitch 100, 150, 200, 300 A x 3 seeds (0-11), then
+#     32 x 32 tubes (12) and 300 K (13). About 2,300 core-hours at the runner's speed (4.3 h per task, 17 h
+#     for task 12); set --time from phase 1's measured speed, since kinks can make it four times that.
 #
 # Sizing: runner speed 2.4 to 3.6 million node-steps/s per core; at 32 ranks and 70 % parallel
-# efficiency about 67 million/s. A 16 x 16 forest at 200 nm is 25,856 nodes.
+# efficiency about 67 million/s. A 16 x 16 forest at 200 nm is 25,856 nodes. After kinks formed, the
+# runner's slowest 200 nm case ran at 0.8 instead of about 3 million node-steps/s. A task cut by its time limit
+# keeps its curve (USR1 trap below; README step 6).
 #
 # Before either phase:
 #   1. bash build_lammps.sh               (patched LAMMPS stable 30 Sep 2026 and the potential file)
@@ -26,7 +33,7 @@
 #      compare with smoke/smoke.json (README.md lists the checks); a factor of 2 lower speed per core stops it.
 #   3. `sinfo` for the partitions, then `sbatch --test-only job.slurm`.
 # Phase 1: sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm
-# Phase 2: sbatch --array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from phase 1> job.slurm
+# Phase 2: sbatch --array=0-13 --time=<from phase 1's speed> --export=ALL,PHASE=2,LOAD_NS=<from phase 1> job.slurm
 #SBATCH --job-name=mesocnt-forest
 #SBATCH --partition=m12
 #SBATCH --constraint=zen3
@@ -37,6 +44,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --array=0-13
 #SBATCH --output=mesocnt_%A_%a.out
+#SBATCH --signal=B:USR1@600
 
 set -euo pipefail
 REPO=${REPO:-$SLURM_SUBMIT_DIR/../../..}            # repository root (job submitted from this folder)
@@ -54,15 +62,15 @@ if [ "${SMOKE:-0}" = 1 ]; then
 elif [ "$PHASE" = 1 ]; then
   H200="--height 2000 --damp-ps 600 --relax-damp-ps 600 --relax-ps 3000"
   H100="--height 1000 --damp-ps 150 --relax-damp-ps 150 --relax-ps 1000"
-  BASE="$COMMON --pitch 200 --seed 101 --max-strain 0.05 --bin-strain 0.0005"
+  BASE="$COMMON --pitch 200 --seed 101 --max-strain 0.025 --bin-strain 0.0005 --no-unload"
   case $i in
-    0) ARGS="$BASE $H200 --load-ns 25";  TAG=rate_h200_t25 ;;
-    1) ARGS="$BASE $H200 --load-ns 100"; TAG=rate_h200_t100 ;;
-    2) ARGS="$BASE $H200 --load-ns 400"; TAG=rate_h200_t400 ;;          # about 9 h
-    3) ARGS="$BASE $H100 --load-ns 6.25"; TAG=rate_h100_t6 ;;
-    4) ARGS="$BASE $H100 --load-ns 25";  TAG=rate_h100_t25 ;;
-    5) ARGS="$BASE $H100 --load-ns 100"; TAG=rate_h100_t100 ;;
-    6) ARGS="$BASE $H200 --load-ns 100 --dt 0.020 --nve-ps 50"; TAG=rate_h200_t100_dt20 ;;
+    0) ARGS="$BASE $H200 --load-ns 12.5"; TAG=rate_h200_t12.5 ;;
+    1) ARGS="$BASE $H200 --load-ns 50";   TAG=rate_h200_t50 ;;
+    2) ARGS="$BASE $H200 --load-ns 200";  TAG=rate_h200_t200 ;;        # about 2.2 h; 9 h if kinks slow it
+    3) ARGS="$BASE $H100 --load-ns 3.125"; TAG=rate_h100_t3.1 ;;
+    4) ARGS="$BASE $H100 --load-ns 12.5"; TAG=rate_h100_t12.5 ;;
+    5) ARGS="$BASE $H100 --load-ns 50";   TAG=rate_h100_t50 ;;
+    6) ARGS="$BASE $H200 --load-ns 50 --dt 0.020 --nve-ps 50"; TAG=rate_h200_t50_dt20 ;;
     *) echo "phase 1 has tasks 0-6"; exit 0 ;;
   esac
 else
@@ -82,7 +90,20 @@ else
 fi
 OUT=$SLURM_SUBMIT_DIR/results/$(date +%Y-%m-%d)
 mkdir -p "$OUT"
-$PY "$FOREST" $ARGS --np "$SLURM_NTASKS" --work "${TMPDIR:-/tmp}/mesocnt_$TAG" --out "$OUT/$TAG.json"
+WORK="${TMPDIR:-/tmp}/mesocnt_$TAG"
+# Ten minutes before the time limit Slurm sends USR1 (--signal above): keep the curve so far, which is what
+# forest.py --analyze-only needs to finish a cut-off task (README, step 6). The work directory may be wiped.
+save_work() {
+  mkdir -p "$OUT/${TAG}_work"
+  for f in h0.txt load.txt unload.txt nve.txt log.lammps; do
+    [ -f "$WORK/$f" ] && cp "$WORK/$f" "$OUT/${TAG}_work/"
+  done
+  echo "time limit near: curve saved to $OUT/${TAG}_work; finish with:"
+  echo "  $PY $FOREST $ARGS --work $OUT/${TAG}_work --out $OUT/$TAG.json --analyze-only"
+}
+trap 'save_work; exit 143' USR1
+$PY "$FOREST" $ARGS --np "$SLURM_NTASKS" --work "$WORK" --out "$OUT/$TAG.json" &
+wait $!
 # keep the relaxed frame for the record (small); the full trajectory stays on scratch
-cp "${TMPDIR:-/tmp}/mesocnt_$TAG/relaxed.lammpstrj" "$OUT/${TAG}_relaxed.lammpstrj" 2>/dev/null || true
-grep -E "^Loop time|Performance" "${TMPDIR:-/tmp}/mesocnt_$TAG/log.lammps" | tail -4
+cp "$WORK/relaxed.lammpstrj" "$OUT/${TAG}_relaxed.lammpstrj" 2>/dev/null || true
+grep -E "^Loop time|Performance" "$WORK/log.lammps" | tail -4

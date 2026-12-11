@@ -188,8 +188,8 @@ python plot_termination.py --out ../out/termination
 python animate_termination.py --out /tmp/termination_m2_m4.mp4  # 2 min; the video goes to YouTube
 cd ../mesocnt
 python validate_mesocnt.py --out ../out/validation              # V1 5 min; V2 to V5 about 1 h shared; --sections 5 reruns one
-python damping_test.py --lmp $LMP                               # 7 cases; the 64 ns one about 50 min alone
-python sweep.py --workers 4 --lmp $LMP                          # 7 forests run, 6 skipped (reasons in their JSONs); 2 h
+python damping_test.py --lmp $LMP                               # 9 cases; the 64 ns (100 nm) and 0.078 m/s (200 nm) ones about 50 min each alone
+python sweep.py --workers 4 --lmp $LMP                          # 9 forests run, 5 skipped (reasons in their JSONs); about 4 h, mostly the 100 Å pair
 python forest.py <the job's arguments> --work <its dir> --out <its json> --analyze-only   # finish a run that was cut
 python analyze_forest.py --out ../out/forest                    # summary, rate series, punch tables, figures
 python animate_forest.py --work /tmp/run9/forest/p300_a40_s1 --json ../out/forest/p300_a40_s1.json \
@@ -205,7 +205,8 @@ committed); each refuses a file whose SHA-256 differs from the one it was writte
 - The runner's forest loading is rate-dominated (section 4.1): its stresses are upper bounds, and only
   100 nm tubes reached a quasi-static estimate. Quasi-static numbers for 200 nm tubes need the
   supercomputer's phase 1.
-- Runner forests are small (16 or 36 tubes, 200 nm tall, 10 K): no size, seed or temperature check
+- Runner forests are small (16 or 36 tubes, 200 nm tall, 10 K): second seeds at one pitch (300 Å) put
+  the seed spread at 1 to 8 % in the stresses and 7 to 12 % in recovery; no size or temperature check
   was run (they move to phase 2).
 - (10,10) single-wall tubes only (the one tabulated `mesocnt` potential); measured forests are 5 to
   30 nm multiwall tubes, with 10² to 10⁴ times the bending stiffness per tube.

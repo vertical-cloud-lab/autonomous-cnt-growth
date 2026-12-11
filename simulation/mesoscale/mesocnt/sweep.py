@@ -2,7 +2,7 @@
 """Run-9 forest sweep on the runner: areal density (pitch) x waviness amplitude x seed, plus the
 checks (loading rate, temperature, lateral size). Each job is one forest.py process on one core.
 
-    python sweep.py --workers 4                 # about 2 h on the 4-vCPU runner
+    python sweep.py --workers 4                 # about 4 h on the 4-vCPU runner (the 100 A pair takes most of it)
     python sweep.py --only p200_a30_s1 --workers 1
 """
 from __future__ import annotations
