@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:49:53Z",
-  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
+  "generated_utc": "2026-12-11T02:51:11Z",
+  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
@@ -106,5 +106,5 @@
     "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
   },
   "step_images": "../build/img/ has its own MANIFEST.json (render_steps.py with build/steps.json); the files here do not depend on steps.json",
-  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3)."
+  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

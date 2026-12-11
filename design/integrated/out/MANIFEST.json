@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:49:53Z",
-  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
+  "generated_utc": "2026-12-11T02:51:12Z",
+  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
@@ -83,5 +83,6 @@
   "video": {
     "assembly.mp4": "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
     "superseded": "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
-  }
+  },
+  "rewritten": "manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

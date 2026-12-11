@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:31:35Z",
-  "git_commit": "8f9a405487ef17deb039987ec08fab9cd0dac649",
+  "generated_utc": "2026-12-11T02:51:21Z",
+  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -48,5 +48,6 @@
       "bytes": 592258,
       "sha256": "7f89737fae40afc4b5131b67ad755753cc2fabba153ef10a51ac1e127e817eff"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
 }
