@@ -63,8 +63,9 @@ def main():
     a = ap.parse_args()
     case = Path(a.work) / a.name
     meta = json.loads((case / "meta.json").read_text())
-    fr = sorted((d for d in (case / "postProcessing" / "frames").iterdir() if (d / "y0.xy").exists()),
-                key=lambda d: float(d.name))
+    # cell_case.py renames the transient run's postProcessing folder once the tracer stage starts
+    pp = next(p for p in (case / "postProcessing_transient", case / "postProcessing") if (p / "frames").exists())
+    fr = sorted((d for d in (pp / "frames").iterdir() if (d / "y0.xy").exists()), key=lambda d: float(d.name))
     out = Path(a.out) if a.out else HERE.parent / "figures" / f"cell_{a.name}.mp4"
     cache = {}
     with tempfile.TemporaryDirectory() as tmp:

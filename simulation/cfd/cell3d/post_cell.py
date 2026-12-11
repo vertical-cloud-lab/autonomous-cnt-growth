@@ -105,6 +105,14 @@ def summarize(case: Path) -> dict:
         "mean": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).mean()),
         "max": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).max())}
     out["tracer_time"] = tt
+    lt = case / "log.tracers"
+    if lt.exists():
+        conv = {}
+        for ln in lt.read_text().splitlines():
+            for k in ("s", "hz"):
+                if f"Solving for {k}," in ln:
+                    conv.setdefault(k, []).append(float(ln.split("Initial residual = ")[1].split(",")[0]))
+        out["tracer_outer_initial_residuals"] = {k: [float(f"{x:.3g}") for x in v] for k, v in conv.items()}
     # window arm: mean-flow exchange through planes at y = 60 and 100 mm (faces of a cut plane ~ equal area)
     W = json.loads((case / "meta.json").read_text())["W"]
     for nm in ("yarm", "ywin"):
@@ -166,6 +174,80 @@ def summarize(case: Path) -> dict:
                                       "vy_std": [round(float(x), 4) for x in u[:, :, 1].std(axis=0)]}
         out["probe_locations_m"] = PROBES
     out["mean_residence_V_over_Q_s"] = None
+    return out
+
+
+def hot_exposure(case: Path) -> dict:
+    """Mass of gas above each temperature threshold in the (time-mean) cell, divided by the mass flow: the mean time a
+    parcel spends above that temperature between entering and leaving the cell (hold-up over throughput, exact for a
+    steady flow), with the gas volume and the mass-weighted mean age."""
+    meta = json.loads((case / "meta.json").read_text())
+    tt = tracer_time(case)
+    mt = "1000" if (case / "1000" / "T").exists() else tt
+    T = F.read_internal_scalar(case / mt / "T")
+    V = F.read_internal_scalar(case / "0" / "Vc")
+    p = F.read_internal_scalar(case / mt / "p")
+    rho = p * meta["W"] * 1e-3 / (8.314462618 * T)
+    mdot = meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]
+    M = float(np.sum(rho * V))
+    out = {"fields_time": mt, "gas_volume_cm3": float(V.sum() * 1e6), "gas_mass_mg": M * 1e6,
+           "hold_up_over_throughput_s": M / mdot, "T_massavg_K": float(np.sum(rho * V * T) / M)}
+    af = case / tt / "age"
+    if af.exists():
+        age = F.read_internal_scalar(af)
+        out["age_massavg_s"] = float(np.sum(rho * V * age) / M)
+    for tc in (100, 200, 300, 400, 500, 600, 700):
+        m = T > tc + 273.15
+        out[f"above_{tc}C"] = {"volume_cm3": float(V[m].sum() * 1e6), "mass_mg": float(np.sum(rho[m] * V[m]) * 1e6),
+                               "mean_time_s": float(np.sum(rho[m] * V[m]) / mdot)}
+    return out
+
+
+def lines_for_run3(case: Path) -> Path | None:
+    """T, velocity, feed tracer, hot-contact tracer and mean age along three lines in the time-mean cell: the tube axis
+    from the tube tip to the exhaust (y = z = 0), the vertical line from the coupon center (x = 0, y = 4 mm) up through
+    the plume, and a line 1 mm above the coupon along x. T, U, s and hz are interpolated (cellPoint); the age is the
+    nearest cell value on the y = 0 or y = 4 mm cut plane (the age field exists only at write time)."""
+    from scipy.spatial import cKDTree
+    tt = tracer_time(case)
+    ld = case / "postProcessing" / "lines" / tt
+    if not ld.exists():
+        return None
+    cut = case / "postProcessing" / "cuts" / tt
+    planes = {"y0": read_xy(cut / "y0.xy"), "ysub": read_xy(cut / "ysub.xy")}
+    trees = {k: cKDTree(np.c_[v["face_x"], v["face_z"]]) for k, v in planes.items()}
+    zs0, zl = (Z_SUB + 0.05) * 1e-3, (Z_SUB + 1.0) * 1e-3
+    spec = {"axis": ("y0", lambda c: (c, 0.0, 0.0)), "above": ("ysub", lambda c: (0.0, SY0 * 1e-3, c)),
+            "surf": ("ysub", lambda c: (c, SY0 * 1e-3, zl))}
+    rows = []
+    for nm, (pl, xyz) in spec.items():
+        f = ld / f"{nm}.xy"
+        if not f.exists():
+            continue
+        d = read_xy(f)
+        coord = d[list(d)[0]]
+        x, y, z = (np.broadcast_to(np.asarray(v, dtype=float), coord.shape) for v in xyz(coord))
+        _, idx = trees[pl].query(np.c_[x, z])
+        age = planes[pl]["age"][idx] if "age" in planes[pl] else np.full(coord.shape, np.nan)
+        dist = np.sqrt((x - x[0]) ** 2 + (y - y[0]) ** 2 + (z - z[0]) ** 2)
+        for i in range(len(coord)):
+            rows.append([nm, x[i] * 1e3, y[i] * 1e3, z[i] * 1e3, dist[i] * 1e3, d["T"][i], d["U_x"][i], d["U_y"][i],
+                         d["U_z"][i], d["s"][i], d["hz"][i], age[i]])
+    meta = json.loads((case / "meta.json").read_text())
+    out = OUT / f"cell_lines_{case.name}.csv"
+    with open(out, "w") as fh:
+        fh.write(f"# Run 2 (reactor CFD), 3D cell {case.name}: time-mean flow of the transient run "
+                 f"({meta['q']:g} sccm {meta['comp']}, gas in at {meta['tin']:.1f} K, coupon {meta['tsub']:.2f} K, "
+                 f"window purge {meta['purge']:g} sccm), tracers solved steady on the mean flow. Lines: axis = tube "
+                 f"axis from the tube tip (x = {X_TIP:g} mm) to the exhaust adapter, y = z = 0; above = vertical from "
+                 f"the coupon top (z = {Z_SUB:.2f} mm) at the coupon center (x = 0, y = {SY0:g} mm); surf = 1 mm above "
+                 "the coupon along x through its center. Cell frame: origin at the cross center, +x downstream, +z up. "
+                 "s_feed: fraction of gas that came in through the tube (1 - purge fraction); hz: fraction of gas that "
+                 "has touched the substrate, carrier or heater (diffusive contact tracer, Sc = 1); age_s: mean time "
+                 "since the gas entered the cell.\n")
+        fh.write("line,x_mm,y_mm,z_mm,d_mm,T_K,Ux_m_s,Uy_m_s,Uz_m_s,s_feed,hz,age_s\n")
+        for r in rows:
+            fh.write(",".join([r[0]] + [f"{v:.6g}" for v in r[1:]]) + "\n")
     return out
 
 
@@ -278,6 +360,46 @@ def plot_planes(case: Path, tag: str) -> list:
     return files
 
 
+def plot_lines(names: list) -> Path | None:
+    """Gas temperature up through the plume from the coupon's center and along the tube axis through the cell, one line
+    per case (cell3d/out/cell_lines_<case>.csv), for Run 3."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    pal = ["#257de0", "#f47230", "#00b894", "#f2a600"]   # validated categorical order (dataviz validator)
+    data = {}
+    for nm in names:
+        f = OUT / f"cell_lines_{nm}.csv"
+        if f.exists():
+            a = np.genfromtxt(f, delimiter=",", comments="#", names=True, dtype=None, encoding=None)
+            data[nm] = a
+    if not data:
+        return None
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), constrained_layout=True)
+    for i, (nm, a) in enumerate(data.items()):
+        m = json.loads((Path("/tmp/cfd-runs/cell3d") / nm / "meta.json").read_text()) \
+            if (Path("/tmp/cfd-runs/cell3d") / nm / "meta.json").exists() else {"purge": 0}
+        lab = f"{nm}: " + (f"purge {m['purge']:g} sccm" if m.get("purge", 0) > 0 else "no purge")
+        ab = a[a["line"] == "above"]
+        axs[0].plot(ab["z_mm"] - Z_SUB, ab["T_K"] - 273.15, color=pal[i % 4], lw=2, label=lab)
+        ax_ = a[a["line"] == "axis"]
+        axs[1].plot(ax_["x_mm"], ax_["T_K"] - 273.15, color=pal[i % 4], lw=2, label=lab)
+    axs[0].set_xlabel("Height above the coupon's center (mm)")
+    axs[0].set_ylabel("Gas temperature, time mean (°C)")
+    axs[0].set_title("Up through the plume (x = 0, y = 4 mm)", fontsize=11)
+    axs[1].set_xlabel("x along the tube axis (mm): tube tip at -32, cross center at 0, exhaust adapter from 105")
+    axs[1].set_ylabel("Gas temperature, time mean (°C)")
+    axs[1].set_title("Tube axis through the cell (y = z = 0)", fontsize=11)
+    for ax in axs:
+        ax.grid(color="0.88", lw=0.6)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(fontsize=9, frameon=False)
+    f = FIG / "cell_lines.png"
+    fig.savefig(f, dpi=120)
+    plt.close(fig)
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
@@ -293,6 +415,13 @@ def main():
         meta = json.loads((case / "meta.json").read_text())
         q_m3s = (meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]) / (101325 * meta["W"] * 1e-3 / (8.314462618 * 303.15))
         s["mean_residence_V_over_Q_s"] = vol_l * 1e-3 / q_m3s
+        try:
+            s["hot_exposure"] = hot_exposure(case)
+        except (FileNotFoundError, TypeError) as e:
+            print("hot exposure skipped:", e)
+        lf = lines_for_run3(case)
+        if lf:
+            print("lines", lf)
         (OUT / f"summary_{nm}.json").write_text(json.dumps(s, indent=1))
         h = htc(case, meta["tin"])
         np.savetxt(OUT / f"htc_{nm}.csv", h, delimiter=",", fmt="%.6g",
@@ -303,6 +432,8 @@ def main():
         if a.plots:
             for f in plot_planes(case, nm):
                 print("figure", f)
+    if a.plots:
+        print("figure", plot_lines(a.names))
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE.parent / "tube"))
 import foamcase as F  # noqa: E402
 import geometry as G  # noqa: E402
-from make_geometry import C, X_OUT, Y_GATE, Z_TOP, Z_PL, BTN_H, build as build_stl  # noqa: E402
+from make_geometry import C, X_OUT, X_TIP, Y_GATE, Z_TOP, Z_PL, BTN_H, SW, SY0, build as build_stl  # noqa: E402
 from tube_cht import COMPOSITIONS, fit_properties  # noqa: E402
 
 PATCHES = ["inlet", "walls", "outlet", "window", "stage_flange", "gate", "flange_in", "heater", "tube_wall",
@@ -282,7 +282,7 @@ snGradSchemes { default limited corrected 0.5; }
     rho { solver diagonal; }
     p_rgh { solver GAMG; smoother DIC; tolerance 1e-8; relTol 0.05; maxIter 50; }
     "(U|h)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.05; }
-    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 5000; }
+    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 3000; }
 }
 PIMPLE
 {
@@ -306,7 +306,7 @@ PROBES = ("(0 0.004 -0.0085) (0 0.004 -0.007) (0 0.004 -0.004) (0 0.004 0.0) (0 
           "(-0.009 0.004 -0.0085) (0.009 0.004 -0.0085) (0 0.03 0) (0 0.06 0) (0 0.1 0) (0.06 0 0) (0 0 0.08)")
 
 
-def tracers(case: Path, t_flow: str, n: int = 6) -> None:
+def tracers(case: Path, t_flow: str, n: int = 12) -> None:
     """Feed tracer s, hot-surface contact tracer hz and the mean age, solved as steady linear problems on the
     converged flow (foamRun -solver functions), then cut planes and the viewport and exhaust averages."""
     zs = (Z_PL + 1.6 + 0.5 + 1.0) * 1e-3
@@ -315,6 +315,16 @@ def tracers(case: Path, t_flow: str, n: int = 6) -> None:
     rd = ('readMean { type readFields; libs ("libfieldFunctionObjects.so"); fields (wallHeatFluxMean); }'
           if has_mean else "")
     cut_fields = "T U s hz age wallHeatFlux" + (" wallHeatFluxMean" if has_mean else "")
+    # the tracer problems are steady (the cell holds about 90 s of flow at 1200 sccm, far longer than any transient
+    # run), so restore steady time schemes after a transient run, and write to a time that no flow result uses
+    sch = case / "system" / "fvSchemes"
+    txt = re.sub(r"ddtSchemes\s*\{[^}]*\}", "ddtSchemes { default steadyState; }", sch.read_text(), count=1)
+    for k in ("div(phi,s)", "div(phi,age)"):
+        txt = txt.replace(f"{k} Gauss", f"{k} bounded Gauss")
+    sch.write_text(txt)
+    while (case / str(n)).exists():
+        n += 1
+    zs0, zl = (Z_PL + 1.6 + 0.5 + 0.05) * 1e-3, (Z_PL + 1.6 + 0.5 + 1.0) * 1e-3
     F.write(case, "system/controlDict", f"""solver functions;
 subSolver fluid;
 subSolverTime {t_flow};
@@ -333,10 +343,10 @@ functions
 {{
     {rd}
     s {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field s; diffusivity viscosity; alphal {1/SC:.6g};
-        alphat 0; schemesField s; nCorr 2; writeControl writeTime; }}
+        alphat 0; schemesField s; writeControl writeTime; }}
     hz {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field hz; diffusivity viscosity; alphal {1/SC:.6g};
-        alphat 0; schemesField s; nCorr 2; writeControl writeTime; }}
-    age {{ type age; libs ("libsolverFunctionObjects.so"); diffusion true; nCorrectors 5; tolerance 1e-8;
+        alphat 0; schemesField s; writeControl writeTime; }}
+    age {{ type age; libs ("libsolverFunctionObjects.so"); diffusion true; nCorrectors 12; tolerance 1e-8;
           executeControl writeTime; writeControl writeTime; }}
     wallHeatFlux {{ type wallHeatFlux; libs ("libfieldFunctionObjects.so"); executeControl writeTime;
                    writeControl writeTime; log false; }}
@@ -349,6 +359,19 @@ functions
            writeControl writeTime; }}
     probesZ {{ type probes; libs ("libsampling.so"); writeControl writeTime; fields (T U s hz age);
               probeLocations ({PROBES}); }}
+    lines
+    {{
+        type sets; libs ("libsampling.so"); writeControl writeTime; interpolationScheme cellPoint; setFormat raw;
+        fields (T U s hz age);
+        sets
+        {{
+            axis {{ type lineUniform; axis x; start ({X_TIP * 1e-3 + 1e-4} 0 0); end ({(X_OUT - 0.5) * 1e-3} 0 0);
+                    nPoints 373; }}
+            above {{ type lineUniform; axis z; start (0 {SY0 * 1e-3} {zs0}); end (0 {SY0 * 1e-3} 0.12); nPoints 260; }}
+            surf {{ type lineUniform; axis x; start ({-(SW / 2 + 15) * 1e-3} {SY0 * 1e-3} {zl});
+                    end ({(SW / 2 + 15) * 1e-3} {SY0 * 1e-3} {zl}); nPoints 101; }}
+        }}
+    }}
     cuts
     {{
         type surfaces; libs ("libsampling.so"); writeControl writeTime; surfaceFormat raw; interpolationScheme cell;
@@ -369,7 +392,15 @@ functions
     }}
 }}
 """)
-    F.run(case, "foamRun", log="tracers", timeout=3600)
+    # no equation relaxation for the tracers: OpenFOAM's fvMatrix::relax enforces diagonal dominance, which turns each
+    # steady solve into one pseudo-time step (six of them moved the contact tracer only a few cells off the hot walls)
+    sol = case / "system" / "fvSolution"
+    sol_orig = sol.read_text()
+    sol.write_text(re.sub(r"relaxationFactors\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", sol_orig))
+    try:
+        F.run(case, "foamRun", log="tracers", timeout=3600)
+    finally:
+        sol.write_text(sol_orig)
 
 
 def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: float | None = None,
@@ -452,7 +483,7 @@ functions
     p_rghFinal { $p_rgh; relTol 0; }
     "(U|h)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-9; relTol 0.05; }
     "(U|h)Final" { $U; relTol 0; }
-    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 5000; }
+    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 3000; }
 }
 PIMPLE
 {
