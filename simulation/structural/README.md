@@ -28,7 +28,7 @@ bearing and mass bounds; [`out/study.md`](out/study.md)) or the damping bounds (
 
 | | As designed | Recommended |
 |---|---|---|
-| First mode | 4.0 Hz, front-to-back sway (2.8 to 6.1 Hz over the joint sweep) | 14.2 Hz, the gas panel; the bench sways above 20 Hz |
+| First mode | 4.0 Hz, front-to-back sway (2.8 to 6.1 Hz over the joint sweep) | 14.2 Hz, the gas panel (12.3 to 15.0); the bench sways above 20 Hz. The pump on soft mounts has its own modes at 4 to 10 Hz |
 | Stiffness at the gate face along Y (the robot's hand-off push) | 72 N/mm (38 to 155) | 983 N/mm |
 | Substrate under a 150 N hand-off push | 2.08 mm (0.96 to 3.98) | 0.15 mm |
 | Cell against the furnace bore under a 500 N robot collision (tube clearance 0.5 mm radial) | 0.71 mm: the tube is pinched; 41 MPa if the seal holds its angle, 6 times quartz's 6.8 MPa design stress | 0.31 mm: no contact |
@@ -41,10 +41,9 @@ bearing and mass bounds; [`out/study.md`](out/study.md)) or the damping bounds (
 
 Strength is not the problem: dead load and people leave the rails and plates at a quarter of yield or less. The
 bracket screws are the weak link of the bench as designed: they reach the slot's pull-out rating in a collision
-and pass it in an earthquake or a bump; once braced, the diagonals carry those loads and the joints see a quarter
-of it. The
-problems are stiffness at the robot's hand-off, the quartz tube's clearance in a collision, tipping in an
-earthquake and, below, vibration at the camera. Statics tables: [`out/statics.md`](out/statics.md) and
+and pass it in an earthquake or a bump. Once braced, the diagonals carry those loads and the worst joint screw
+sees at most 0.41 kN outside the bump. The problems are stiffness at the robot's hand-off, the quartz tube's
+clearance in a collision, tipping in an earthquake and, below, vibration at the camera. Statics tables: [`out/statics.md`](out/statics.md) and
 [`out/statics_recommended.md`](out/statics_recommended.md); seismic, SEFA and tube: [`out/checks.md`](out/checks.md).
 
 ![First mode and gate stiffness per option (simulation)](out/fig_options.png)
@@ -146,8 +145,8 @@ and is not on this bench, so it was not modeled here.
 The dry scroll pump runs at 3200 rpm (53.3 Hz; maker's page, helper B), with a vibration rating of at most
 1.5 mm/s at the inlet (ISO 10816-1), used as a 6.8 N amplitude force at its center of mass. As designed it shakes
 the top port at 15 mm/s² and the image by 0.2 to 0.4 um at 53 Hz; on the recommended bench, 1.1 mm/s² and 0.04 to
-0.12 um. Either way the pump moves the image far less than the floor does. Fan speeds of the furnace's cooling fans and of the heater supply's temperature-controlled fan are not
-published. A small fan rotor (about 50 g, balanced to grade G6.3) at 25 to 67 Hz pushes with about 0.1 N, some
+0.12 um. Either way the pump moves the image far less than the floor does. Fan speeds of the furnace's cooling
+fans and of the heater supply's temperature-controlled fan are not published. A small fan rotor (about 50 g, balanced to grade G6.3) at 25 to 67 Hz pushes with about 0.1 N, some
 60 times less than the pump (agent-proposed estimate), and nothing on the bench is close to the fans except the
 furnace's own shell. The bench has modes everywhere from 18 to 100 Hz, so no frequency plan can dodge every
 motor speed; the margin comes from small forces and the isolation above.
@@ -178,8 +177,8 @@ motor speed; the margin comes from small forces and the isolation above.
   [`study.py`](study.py): uncertainty sweep and design options; [`study_recommended.py`](study_recommended.py):
   the same sweep on the braced bench. [`vib.py`](vib.py): floor and pump vibration.
   [`vib_convergence.py`](vib_convergence.py): modes and frequency grid.
-  [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`bolt_loads.py`](bolt_loads.py): bracket and brace screws. [`probe_vibration.py`](probe_vibration.py): force on the
-  in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
+  [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`bolt_loads.py`](bolt_loads.py): bracket and brace
+  screws. [`probe_vibration.py`](probe_vibration.py): force on the in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
   [`crosscheck_opensees.py`](crosscheck_opensees.py): the same model in OpenSees.
 - [`plots.py`](plots.py), [`fig_spectrum.py`](fig_spectrum.py), [`render_meshes.py`](render_meshes.py),
   [`animate_modes.py`](animate_modes.py): figures,
@@ -198,7 +197,7 @@ Nothing is validated against hardware. What the code and model were checked agai
 | Check | Result |
 |---|---|
 | Elements against closed-form answers ([`out/validation.md`](out/validation.md)) | 49 of 49 rows pass: cantilever deflection and modes, torsion, simply supported beam modes, plates under uniform and central loads (simply supported and clamped), a plate mode, a column on a rotational spring, a rigid link under an offset load |
-| Independent solver: the same bench in OpenSees ([`out/crosscheck_opensees.md`](out/crosscheck_opensees.md)) | first 12 modes within 0.9 % for both benches; gate push within 0.05 % |
+| Independent solver: the same bench in OpenSees ([`out/crosscheck_opensees.md`](out/crosscheck_opensees.md)) | first 12 modes within 0.9 % for both benches, gate push within 0.05 % (same 120 mm mesh in both codes; OpenSees' band eigen solver was too slow at 30 mm) |
 | Hand calculations on the bench ([`out/handcalc.md`](out/handcalc.md)) | sway 3.6 to 4.0 Hz by hand, 3.96 FE; pump bounce 27.1 and 27.6 Hz; camera post 21.8 and 22.6 Hz; deck under 600 lb at most 0.71 mm by hand, 0.43 mm FE |
 | Mesh convergence ([`out/modes.md`](out/modes.md)) | h = 60, 45, 30, 20, 15 mm: modes 1 to 12 at 30 mm within 1.2 % of 15 mm; the study runs at 30 mm |
 | Modal truncation and frequency grid ([`out/vib_convergence.md`](out/vib_convergence.md)) | 40 to 120 modes (each with the static correction) change image and top-port results by 0.01 % or less; 3000 against 12000 frequency points by 0.5 % or less (0.5 % damping, the sharpest case) |
@@ -221,8 +220,8 @@ The measurements that would validate it, cheapest first (for the proof-of-concep
   little; the tube check treats the tube as rigid between seal and bore).
 - Thermal expansion and thermal drift of the camera post (heat from the furnace); see Run 1's thermal work.
 - The robot's dynamics during a stop (the static 150 N and 500 N loads stand in for it; a load applied suddenly
-  can give up to twice the static deflection, so the 500 N case also covers a sudden 250 N push); the robot's own stand
-  (its maker asks for at least 45 Hz, which applies to the robot's base, not this bench).
+  can give up to twice the static deflection, so the 500 N case also covers a sudden 250 N push); the robot's own
+  stand (its maker asks for at least 45 Hz, which applies to the robot's base, not this bench).
 - Footfall near the bench, doors, HVAC and acoustic excitation; the floor spectra are generic criteria.
 - The in-situ probe's internal modes and the at-line station.
 - Nonlinear tipping and sliding during an earthquake (the check is the ASCE 7-22 chapter 13 static method).
