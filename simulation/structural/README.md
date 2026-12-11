@@ -72,6 +72,10 @@ and a fixed base do the work. The recommended set, in order of effect:
    and must stay (it is not modeled as structure here).
 6. **Camera post:** see section 3. This is the change that matters most for imaging.
 
+The braced and anchored bench holds up over its own uncertain inputs (joint stiffness 0.5 to 20 kN m/rad and
+rigid, the braces' bolted ends 5e6 to 1e8 N/m, the anchors' rotational stiffness, plate bearing, furnace mass;
+[`out/study_recommended.md`](out/study_recommended.md)): first mode 12.3 to 15.0 Hz, 732 to 1359 N/mm at the
+gate, 0.20 to 0.34 mm at the tube. The softest case is the braces' bolted ends, so tighten those screws well.
 Knee braces under the top ring add a little more (1077 N/mm, tube 0.27 mm) and are optional. Without anchoring
 (if the floor cannot be drilled), D1, the gas knees and the stand rails still give 9.2 Hz, 365 N/mm and 0.36 mm at
 the tube: better than today, not as good as anchored.
@@ -162,7 +166,8 @@ motor speed; the margin comes from small forces and the isolation above.
   pedestal post, camera carried by the cell, pump mount stiffness.
 - [`statics.py`](statics.py): dead load, hand-off (H1, H2), collisions (C1, C2), mobile base bump (B1), leaning
   (L1 to L3), 1 g lateral (S0, S1). [`modes.py`](modes.py): modes and mesh convergence.
-  [`study.py`](study.py): uncertainty sweep and design options. [`vib.py`](vib.py): floor and pump vibration.
+  [`study.py`](study.py): uncertainty sweep and design options; [`study_recommended.py`](study_recommended.py):
+  the same sweep on the braced bench. [`vib.py`](vib.py): floor and pump vibration.
   [`vib_convergence.py`](vib_convergence.py): modes and frequency grid.
   [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`probe_vibration.py`](probe_vibration.py): force on the
   in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
@@ -234,6 +239,7 @@ $P modes.py                    # out/modes.{json,md}, mesh convergence          
 $P statics.py                  # out/statics.{json,md}                                 (16 s)
 $P statics.py --recommended    # out/statics_recommended.{json,md}                     (16 s)
 $P study.py                    # out/study.{json,md}                                   (6 min)
+$P study_recommended.py        # out/study_recommended.{json,md}                       (2 min)
 $P vib.py                      # out/vib.{json,md}                                     (1 min)
 $P checks.py                   # out/checks.{json,md}                                  (9 s)
 $P probe_vibration.py          # out/probe_vibration.{json,md}                         (1 min)
