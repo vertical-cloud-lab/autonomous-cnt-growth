@@ -77,11 +77,14 @@ Files: [`validation/run_validation.py`](validation/run_validation.py) (V1 to V6,
 - No viscoelasticity beyond a small overstress viscosity: small-amplitude loops dissipate almost
   nothing in the model, against tan delta 0.02 to 0.12 (Pathak 2012). Use the cyclic numbers for
   force ranges, not for damping.
-- No temperature dependence (Run 10's `forest_mechanics_temperature.csv` has 25 to 750 C data for
-  interconnected pillars; not used).
+- No temperature-dependent model. The in-situ sizing only scales modulus and buckling stress by 0.23
+  to 0.30 at 750 C, read from Run 10's `forest_mechanics_temperature.csv` (Bhowmick 2018: dense,
+  covalently interconnected pillars in vacuum, not a conventional forest), so it is a trend, not a
+  property of these forests.
 - Needle and wedge tips and square punches are not run (equal-area circle in the sizing).
 - Load-cell stiffness is assumed (50 to 150 um full-scale deflection); the maker's web page does not
-  give it. Edison was not available (403 at login); its queries are in [`literature/edison/`](literature/edison/).
+  give it. Edison refused the key at login (403) at 05:36 and again at 09:10 UTC; its queries are in
+  [`literature/edison/`](literature/edison/).
 - No adhesion between punch and forest: Pathak's pillars stick to the punch and are pulled back in
   tension on unloading. Recovery after densification is underpredicted.
 

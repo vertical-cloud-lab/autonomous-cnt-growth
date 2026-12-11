@@ -5,7 +5,7 @@ row per number), [`review.md`](review.md) (synthesis), [`references.bib`](refere
 
 ## Scope and constraints
 
-- **Edison Scientific:** unavailable (403); the `edison/` folder holds the prepared queries, not results.
+- **Edison Scientific:** unavailable (403 at login, 05:36 and 09:10 UTC); the `edison/` folder holds the prepared queries, not results.
 - **Google Scholar:** not used (blocks runners; needs the lab Pi).
 - **Semantic Scholar:** batch lookup by DOI returned HTTP 429 twice (shared limit, no key); not used.
 - **Already in the repo (not redone):** `design/mechanical/literature/` (review, 61 DOIs). Its keys were reused

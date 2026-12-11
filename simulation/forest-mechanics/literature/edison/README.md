@@ -2,8 +2,9 @@
 
 **Status (2026-12-11, 05:36 UTC): not run.** Edison refused the repository's API key at login
 (`403 Forbidden` from `/auth/login`, edison-client 0.19.0, Python 3.12.16), as it did on 2026-12-09
-and for run 11 earlier today. No task was created and there are no task ids. Nothing in this folder
-is Edison output.
+and for run 11 earlier today. Retried at 09:10 UTC: the same 403 on the first call (building the
+client succeeds; the login happens at the first request). No task was created and there are no task
+ids. Nothing in this folder is Edison output.
 
 The four `JobNames.LITERATURE` queries are verbatim in [`queries.md`](queries.md) and in `QUERIES`
 in [`edison_tasks.py`](edison_tasks.py) (run 11's script with this run's queries):

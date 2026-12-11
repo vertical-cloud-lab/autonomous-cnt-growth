@@ -28,6 +28,9 @@
 | 08:48 | Poelma 2014 area check | Peak stress 0.88 MPa +/- 4 % over 60 to 150 um, force ~ area^1.02 |
 | 08:50 | README, HANDOFF, this log, manifest | |
 | 08:55 to 09:05 | Pathak 2013 cycles: fit to one test of pillar S9d, predict five cycles of S9c | Zero-force strain right for the cycles to 0.34-0.71, wrong for the first and the post-densification cycle; the punch adheres in the data. Cyclic recovery and damping not validated |
+| 09:07 | Rebased, pushed 61dce4c; `check_all.py` on the merged branch | Exit 0: 45 pass, 7 skipped (CAD and interface checks without a CadQuery environment; control tests without pytest, jsonschema and event-model), 0 fail; both of this folder's manifests pass |
+| 09:10 | Edison retried | 403 at `/auth/login` again; no task created |
+| 09:15 | Stale lines fixed (the temperature data was used for the 750 C knock-down); final report on PR 42 | |
 
 Decisions taken in this folder (agent-proposed, for the decision log at integration): one element per
 fold in the chain (a physical length, not a mesh); G_zt = 0.1 E_z with a 0.3 to 3x range; constraint

@@ -88,12 +88,13 @@ columns and BYU risk matrix):
    the mesoscale compression runs.
 10. **Run 10 (validation data)**: the Pathak 2013 cycles were used (out/cyclic/): they show the punch
     adhering to the forest (unloading reaches -0.07 MPa), worth a note in that dataset's README.
-    `forest_mechanics_temperature.csv` (25 to 750 C) was not used; it is the next check for in-situ hot
-    indentation.
+    `forest_mechanics_temperature.csv` (25 to 750 C) was used only for the 750 C knock-down (0.23 to
+    0.30 of room temperature) in the in-situ sizing; a hot-indentation model of these forests is the
+    next step.
 
 ## Outside the repo (Sterling)
 
 11. **YouTube**: add video LBn3Eg3URN0 (unlisted) to the playlist "Autonomous CNT growth instrument:
     design progression". The repo's upload token cannot edit playlists.
-12. **Edison**: the key was refused at login (403); rerun `literature/edison/edison_tasks.py` in a
+12. **Edison**: the key was refused at login (403) at 05:36 and again at 09:10 UTC; rerun `literature/edison/edison_tasks.py` in a
     later run and commit the trajectories.
