@@ -1,10 +1,19 @@
 # Edison literature tasks: Run 10 (validation data)
 
-**Status (2026-12-11, 05:26 UTC): not run.** A plain `POST /auth/login` to
-`https://api.platform.edisonscientific.com` with the repository's `EDISON_PLATFORM_API_KEY` returned
-`403 {"detail":"Forbidden"}`, as it did for Run 11 at 04:53 UTC and on 2026-12-09. No task was created;
-nothing in this folder is Edison output. The `edison-client` package also failed to import in a fresh
-Python 3.14 venv (`No module named 'lmi.config'`); Run 11's script ran it under Python 3.12.
+**Status (2026-12-11, 06:43 UTC): not run; the key is refused.** Two attempts, both 403:
+
+- 05:26 UTC: a plain `POST /auth/login` to `https://api.platform.edisonscientific.com` with the
+  repository's `EDISON_PLATFORM_API_KEY` returned `403 {"detail":"Forbidden"}`. Run 11 saw the same at
+  04:53 UTC, and so did a run on 2026-12-09. `edison-client` would not import under Python 3.14
+  (`No module named 'lmi.config'`).
+- 06:43 UTC: `edison-client` 0.19.0 under Python 3.12.16 builds the client without error, because it
+  authenticates lazily. The first `create_task` then failed with `403 Forbidden` at `/auth/login`.
+
+No task was created, and nothing in this folder is Edison output. [`edison_tasks.py`](edison_tasks.py),
+adapted from Run 11's script, holds the six queries below. It wrote [`queries.md`](queries.md) before
+the failure. Once Sterling renews the key, a follow-up run can submit them with
+`python -I simulation/validation-data/edison/edison_tasks.py submit --out simulation/validation-data/edison`,
+then `wait`, which also fetches and scrubs every artifact.
 
 The literature step therefore rests on manual searches (OpenAlex, Semantic Scholar, Crossref, arXiv,
 Europe PMC, OSTI, institutional repositories, general web search, and publisher pages through the
@@ -12,9 +21,8 @@ lab Pi's browser). Each topic folder's `sources.md` logs them.
 
 ## Queries for a follow-up run (verbatim)
 
-Run as `JobNames.LITERATURE` tasks once Sterling renews the key, with Run 11's script
-([`../../mlip/literature/edison/edison_tasks.py`](../../mlip/literature/edison/edison_tasks.py)) and these
-texts, then read the full text of every paper the answers cite before adding a number here.
+Run as `JobNames.LITERATURE` tasks once Sterling renews the key, with [`edison_tasks.py`](edison_tasks.py)
+(the same texts), then read the full text of every paper the answers cite before adding a number here.
 
 1. `forest-mechanics-data`: "Which published experiments report full compression or indentation
    curves (stress-strain or load-depth, with unloading) of as-grown multiwall carbon nanotube
@@ -35,3 +43,9 @@ texts, then read the full text of every paper the answers cite before adding a n
 5. `cell-materials-ratings`: "What are the maximum continuous and bakeout temperatures, and the
    maximum heating and cooling rates, that makers give for CF zero-length viewports with Kodial
    (7056-type) glass, for FKM O-rings in KF flanges, and for OFHC copper CF gaskets?"
+6. `insitu-mass-data` (added 06:43 for REQ-404): "Which experiments measured the mass of a growing
+   carbon nanotube forest or carbon deposit in situ during chemical vapor deposition
+   (thermogravimetric analysis, microbalances, quartz crystal or cantilever resonators, or magnetic
+   suspension balances), at 600 to 900 C in hydrocarbon and hydrogen flows? For each, give the
+   instrument, the mass resolution or noise and its averaging time, the sample mass, the temperature
+   and gas, and how buoyancy and drag were corrected. Give DOIs."
