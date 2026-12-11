@@ -6,7 +6,7 @@ link: https://www.edmundoptics.com/p/05x-110mm-wd-compacttl-telecentric-lens/184
 bom: [design/mechanical/bom.csv M09 (at-line telecentric lens)]
 price_usd: "770.00 (product page, read 2026-12-10; 'Stock #63-729 20+ In Stock'): confirms the BOM's search-snippet price and that page 18460 is #63-729"
 units: mm
-frame: "z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the flange that seats on the camera's C-mount face); C-mount thread back to z = -4.0; front of the housing at z = +166.55; object plane at z = +276.55; set screw in the knurled ring on +y"
+frame: "z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the flange that seats on the camera's C-mount face); C-mount thread back to z = -4.0; front of the housing at z = +166.55; object plane at z = +276.55; set screws in the knurled ring on +y and -y"
 
 optics:     # product page (Technical Information), read 2026-12-10
   magnification: 0.5X (PMAG)
@@ -57,7 +57,11 @@ dimensions:
 features:
   - {feature: revolved housing (barrel, spherical blend and 30 degree cone, tube with V groove, knurled ring, C-mount thread), source: "drawing, STEP", confidence: high}
   - {feature: "front recess to the first element (filter thread), rear M20 x 0.5 bore and the 15.6 mm step behind it", source: "drawing, STEP", confidence: high}
-  - {feature: "twelve 3 mm scallops on the ring at 30 degrees (first at 15 degrees), set-screw hole at +y, z = 4", source: STEP, confidence: high}
+  - {feature: "twelve 3 mm scallops on the ring at 30 degrees (first at 15 degrees); two set screws at +-y, z = 4, drawn in place (flush)", source: "STEP (issue 48: the empty +y hole removed)", confidence: high}
+  - {feature: "M20 bore: 0.3 x 45 deg entry chamfer, 20.2 mm thread relief from z 5.2 to 6.0", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "ring meets body: 45 deg edges forming a 25.0 mm knife at z 7.7, the body's face at z 7.8 out to r 12.4, the ring's inner edge r 12.8 at z 8.0", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "tube: two 0.3 mm sawtooth grooves (a wall, then a 45 deg flank) at z 54.1 to 54.4 and 80.8 to 81.1 (was one 0.3 x 0.3 square groove at 54.4)", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "front: 0.5 x 45 deg chamfer into the filter thread; the front element's retaining ring (0.41 thick, 65 deg inner cone from r 15.52 to 16.39) with a 0.8 mm spanner slot", source: "Edmund's STEP, measured (issue 48)", confidence: high}
   - {feature: "glass inside modeled as solid (as the vendor STEP)", source: STEP, confidence: high}
 
 datums:
