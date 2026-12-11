@@ -21,6 +21,23 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
 | T4 | Heat-up and cool-down | **Heat-up** at 100 C/min: the substrate heats at up to 92 C/min and is within 5 K of its steady value at the first output after the ramp ends (600 s; the ramp ends at 557 s). The walls lag: at 30 min the glass has made 90 % of its steady rise, the PEEK connector 65 % and the feedthrough flange 36 %. **Cool-down**, heater off in Ar: the substrate is below 400 C at 4 min, 200 C at 10 min, 150 C at 15 min and 100 C at 24 min. The glass ramps at **8.0 C/min** heating and **7.6 C/min** cooling. That is above Lesker's 2 to 3 C/min for 8 and 7 min, and below Accu-Glass's 10 C/min for the same glass. A sapphire window in the same mount heats at 1.9 C/min at most (section 6). | REQ-301, REQ-310 (45 min run), recipe limits |
 | T5 | Thermal stress in the viewport | Glass rim tension **8.3 MPa** at steady 950 C and **9.3 MPa** 20 min into the heat-up, with the glass treated as opaque. The generic long-term allowable is **4 to 6 MPa** (SCHOTT). The analytic free-disc rim hoop is 6.7 and 7.6 MPa. The glass's clear band (0.35 to 2.1 um) passing instead of heating the glass lowers the steady peak to **7.6 MPa** (6.6 MPa if the band reached 2.8 um), so the verdict holds. The cool-down is benign. **The window needs a shield or a shutter**, or a sapphire window. **A sapphire window in the same mount (modeled) passes**: 54 C max with a 4.1 K max-min treated as gray, and a rim hoop of 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most 1.9 C/min during the ramp (section 6). | REQ-308, window choice |
 
+**Conclusions (simulation, not yet validated).**
+
+- **Needs another rating or shielding: the Kodial viewport.**
+  - Its glass's rim tension is 7.6 to 8.3 MPa at steady 950 C, and 9.3 MPa during the heat-up. The generic long-term
+    allowable is 4 to 6 MPa.
+  - It ramps at 8 C/min, against Lesker's 2 to 3 C/min, and it sees the heater.
+  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min. A shutter or shield
+    is the other route; it was not modeled.
+- **Needs cooling: the PEEK stage connector.** It has 33 K to its glass transition at 950 C and none with the heater
+  at 1200 C. Two coil turns on the stage arm (about 0.5 m of tube) give 85 C at 950 C and 111 C with the heater at 1200 C.
+- **The coil must remove 68 W at 950 C** (28 to 105 W over the modeled cases, 129 W with four stage-arm turns). A
+  150 W supply at 1 L/min covers all of them.
+- **No change needed:** the CF copper gaskets, the FKM O-rings and the feedthrough flange run at least 150 K below
+  their ratings, with or without the coil. The gate valve (28 C) stays 30 K below its actuator's 60 C.
+- **Tight: the HeatWave stage for a 950 C substrate.** It needs about 1190 C against its 1200 C rating. A Mo carrier
+  (812 C at a 950 C set point) or a filled recess (870 to 889 C) recovers margin.
+
 ## 2. Model
 
 - **Geometry.** Built with gmsh's OpenCASCADE kernel from the dimensions in the growth model and the reconstructed
