@@ -106,6 +106,13 @@ Every run starts with the private `vertical-cloud-lab/cnt-vendor-cad` cloned int
 fidelity checks; never commit, upload, quote or publish them, and render with one only if its maker's
 terms allow. To add files, list them in `cad/library/MANUAL_DOWNLOADS.md` for Sterling's local session.
 
+**Lesker sign-in** (`LESKER_USERNAME` / `LESKER_PASSWORD`): Sterling's Kurt J. Lesker account, for downloading
+VacuCAD STEP/DXF files from Lesker part pages ("Log in to download files"). Sign in through the headed browser
+on the Pi tunnel (blocked-site-search skill), read the values from the environment inside the script, and never
+print them, pass them as arguments or screenshot a filled form. Download one part at a time into
+`cad/vendor-cache/kurt-j-lesker/<part>/`, use the files only for checks, and never commit or publish them. Stop
+at a captcha or a code prompt and report it; don't retry sign-ins in a loop.
+
 ## YouTube uploads (renders, animations, build videos)
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` uploads to the **BYU Vertical Cloud Lab** channel; it can't edit,
