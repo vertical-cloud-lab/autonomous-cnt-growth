@@ -19,7 +19,8 @@ cad_source:
     and Swagelok's catalog; every number below
 dimensions:
 - {name: footprint, value_mm: 38.1 x 38.1, uncertainty_mm: 0.0, source: 'manual Figure 3: 1.50 x 1.50 in. (bottom and front views)', confidence: high}
-- {name: 'height B, base to the top of the center-shaft end', value_mm: 85.9, uncertainty_mm: 0.0, source: 'manual Table 1: 3.38 in. (all fittings)', confidence: high}
+- {name: 'height B, base to the top of the center-shaft end', value_mm: 85.852, uncertainty_mm: 0.0, source: 'manual Table 1: 3.38 in. (all fittings); MKS''s
+    248A file agrees exactly (issue 59; was rounded to 85.9)', confidence: high}
 - {name: 'A, end to end over the fitting bodies (nuts excluded)', value_mm: 70.1, uncertainty_mm: 1.5, source: 'manual Table 1, 1/4 in. Swagelok row: 2.76
     +/-0.06 in.; read as over the bodies because a stock SS-400-1-2ST (A 1.27 in.; stud about 8.7, scaled from the MS-01-140 figure) seated on the block
     gives about 70.7 there (about 85 over finger-tight nuts) and the Artisan photo of a Swagelok 248A without nuts measures 70.7', confidence: 'high (value),
@@ -28,23 +29,30 @@ dimensions:
     body end 8.0 (cad/library/swagelok/_swagelok.py estimate) from the tube stop', confidence: medium}
 - {name: 'Swagelok end: body hex, thread, nut', value_mm: hex 12.70 AF x 5.9; 7/16-20 to x = +/-35.05; nut 14.29 AF x 12.70, uncertainty_mm: 0.5, source: 'SS-400-1-2ST
     (the parts list''s size 3-902 O-ring fits a 5/16-24 SAE/MS straight thread, MS-01-140 O-ring table) with an SS-402-1 nut (MS-01-140); hex length from
-    the Artisan photo (24 px at 4.0 px/mm)', confidence: 'high (sizes), medium (hex length)'}
+    the Artisan photo (24 px at 4.0 px/mm). MKS''s 248A file (issue 59) draws its fitting (MKS 117-6762) simplified: a 5/8 in. hex 0.173 in. long, the nut
+    as a plain 9/16 in. cylinder and a short tube socket, the tube stop 1.35 mm farther out and the ends 6.02 mm closer in than ours; kept until MKS says
+    which fitting ships (outreach draft), and drawn in outline=''cad''', confidence: 'medium (sizes: MKS''s file disagrees), medium (hex length)'}
 - {name: 'port axis height C (shown, not dimensioned)', value_mm: 12.7, uncertainty_mm: 1.0, source: 'Figure 3: fitting center 45 px above the base (its
     dashed C line sits 7 px lower); Artisan photo with a fitted camera: 12.65', confidence: medium-high}
-- {name: 'body block height, base to the collar', value_mm: 33.9, uncertainty_mm: 0.6, source: 'Figure 3: 120 px at the B scale (33.4 at the footprint scale);
-    Artisan photo: 33.8', confidence: medium-high}
-- {name: collar (top plate) thickness, value_mm: 4.0, uncertainty_mm: 0.4, source: 'Figure 3: 14 px; Artisan photo 3.7 plus the 0.5 top chamfer', confidence: medium}
+- {name: 'body block height, base to the block/collar parting groove', value_mm: 33.02, uncertainty_mm: 0.0, source: 'MKS''s 248A file (issue 59): 1.30 in.,
+    the groove 0.02 in. (0.508) tall and deep; was 33.9 from Figure 3 (120 px at the B scale; 33.4 at the footprint scale) and the Artisan photo (33.8)', confidence: high}
+- {name: 'collar top (block and collar a 1.50 in. cube)', value_mm: 38.1, uncertainty_mm: 0.0, source: 'MKS''s 248A file (issue 59); was 37.9 (block 33.9 plus
+    a 4.0 collar from Figure 3''s 14 px; Artisan photo 3.7 plus the 0.5 top chamfer)', confidence: high}
 - {name: coil diameter, value_mm: 26.4, uncertainty_mm: 0.5, source: 'MKS 248D photo with a fitted camera (4.60 px/mm from the block): 4 px (0.87) wider
-    than a 25.6 coil, less about 0.13 for the dark edge''s segmentation; Figure 3 draws 25.6 and the 248A photo gives 25.9 (older coil)', confidence: medium}
-- {name: coil top (base of the coil nut), value_mm: 74.0, uncertainty_mm: 0.8, source: 'Figure 3: 262 px above the base at the B scale', confidence: medium}
+    than a 25.6 coil, less about 0.13 for the dark edge''s segmentation; Figure 3 draws 25.6 and the 248A photo gives 25.9 (older coil). MKS''s 248A file (issue
+    59) draws it 4.08 larger, a round 1.20 in., which none of the three images shows: kept, and drawn in outline=''cad''', confidence: medium}
+- {name: coil top (base of the coil nut), value_mm: 74.0, uncertainty_mm: 0.8, source: 'Figure 3: 262 px above the base at the B scale. MKS''s 248A file puts
+    it 2.2 higher (3.00 in.); kept with the coil and nut, which the file also draws differently', confidence: medium}
 - {name: coil nut and center-shaft end, value_mm: nut 17.46 AF x 9.53; shaft end 11.11 dia. x 2.4 to B, uncertainty_mm: 0.3, source: 'parts list: 7/16-14
-    hex nut (ASME B18.2.2 regular: 11/16 in. AF, 3/8 in. thick); Figure 3 draws the nut 20.4 across corners x 9.6-9.8 and the shaft end 11.1 wide', confidence: high}
-- {name: collar screws, value_mm: '4 x 8-32 x 0.50 SHCS, heads 6.86 dia. x 4.17 at x, y = +/-14.2', uncertainty_mm: 0.5, source: 'parts list: socket-head
-    screw 8-32 x 0.50 (ASME B18.3 head); positions from Figure 3 (+/-14.2); Figure 3 draws heads 8.2 x 5.1 (about No. 10), the 248D photo about 6.7', confidence: 'high
-    (size), medium (positions)'}
+    hex nut (ASME B18.2.2 regular: 11/16 in. AF, 3/8 in. thick); Figure 3 draws the nut 20.4 across corners x 9.6-9.8 and the shaft end 11.1 wide. MKS''s
+    248A file draws a larger, thinner nut (an irregular hex about 3/4 in. across the flats, 2.4 thinner) and a 0.7 smaller shaft end: kept (parts list and
+    Figure 3), drawn in outline=''cad''', confidence: high}
+- {name: collar screws, value_mm: '4 x 8-32 x 0.50 SHCS, heads 6.86 dia. x 4.17 at x, y = +/-14.37 (a 1.60 in. circle at 45 degrees)', uncertainty_mm: 0.1,
+  source: 'parts list: socket-head screw 8-32 x 0.50 (ASME B18.3 head); positions from MKS''s 248A file (issue 59; Figure 3 gave +/-14.2); Figure 3 draws heads
+    8.2 x 5.1 (about No. 10), the 248D photo about 6.7, MKS''s file 0.13 smaller and 0.41 taller than ours', confidence: 'high (size, positions)'}
 - {name: mounting holes, value_mm: 2 x 10-24 UNC-2B x 7.9 deep at y = +/-12.7 (across the flow), uncertainty_mm: 0.0, source: 'Figure 3 bottom view: 10-24
-    UNC-2B x 0.31 DP, 1.00 in. apart; drawn at the No. 25 tap drill (3.80); orientation from the bottom view''s projection (not stated)', confidence: 'high
-    (size, spacing), medium (orientation)'}
+    UNC-2B x 0.31 DP, 1.00 in. apart; drawn at the 10-24 major diameter (4.83) as MKS''s 248A file draws them, so a screw model at its nominal size fits (was
+    the No. 25 tap drill, 3.80); across the flow, as MKS''s file confirms (issue 59; was read from the bottom view''s projection)', confidence: high}
 - {name: orifice at the base, value_mm: 'head 9.5 dia., flush, slotted; 45-degree lead-in to 12.6', uncertainty_mm: 0.4, source: 'Figure 3 bottom view circles
     (34 and 45 px); manual p. 19: the orifice assembly is screwed in flush with the base; p. 11: a 0.62 in. (15.7) minimum clearance hole under it', confidence: medium}
 - {name: FLOW arrow (and lettering), value_mm: 'arrow x -12.6 to 12.9 at z = 15.8, head 7.0 tall', uncertainty_mm: 1.0, source: 'Figure 3 (arrow outline);
@@ -81,10 +89,10 @@ fidelity:
   - {name: 'end to end over the fitting bodies (A, 2.76 in.)', stated_mm: 70.1, model_mm: 70.1, diff_pct: 0.0, mating: true}
   - {name: footprint x (1.50 in.), stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: true}
   - {name: footprint y (1.50 in.), stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: true}
-  - {name: 'height to the center-shaft top (B, 3.38 in.)', stated_mm: 85.9, model_mm: 85.9, diff_pct: 0.0, mating: false}
+  - {name: 'height to the center-shaft top (B, 3.38 in.)', stated_mm: 85.852, model_mm: 85.852, diff_pct: 0.0, mating: false}
   - {name: mounting holes apart (1.00 in.), stated_mm: 25.4, model_mm: 25.4, diff_pct: 0.0, mating: true}
   - {name: mounting hole depth (0.31 in.), stated_mm: 7.874, model_mm: 7.874, diff_pct: 0.0, mating: true}
-  - {name: 'mounting hole drill, No. 25 for 10-24 (0.1495 in.)', stated_mm: 3.797, model_mm: 3.797, diff_pct: 0.0, mating: true}
+  - {name: 'mounting hole, 10-24 major diameter (0.190 in.)', stated_mm: 4.826, model_mm: 4.826, diff_pct: 0.0, mating: true}
   - {name: 'fitting body hex across flats (MS-01-140 F, 1/2 in.)', stated_mm: 12.7, model_mm: 12.7, diff_pct: 0.0, mating: false}
   - {name: 'fitting nut across flats (SS-402-1, 9/16 in.)', stated_mm: 14.288, model_mm: 14.288, diff_pct: 0.0, mating: false}
   - {name: 'fitting nut length (SS-402-1, 0.50 in.)', stated_mm: 12.7, model_mm: 12.7, diff_pct: 0.0, mating: false}
@@ -134,9 +142,36 @@ still_guessed:
 - 'what A spans for the Swagelok version: taken as over the fitting bodies (nut back faces at +/-42.29); the literal over-the-nuts reading would put them
   at +/-35.05 (build(a_over=''nuts'')); measure a delivered valve'
 - tube stop and body end positions inside the fitting (cad/library/swagelok/_swagelok.py estimates, +/-0.5)
-- coil diameter 26.4 from one photo (25.6 to 25.9 on the older 248A); coil top and block height scaled from Figure 3
-- mounting holes across the flow (from the bottom view's projection, not stated)
+- 'coil diameter 26.4 from one photo (25.6 to 25.9 on the older 248A) and coil top from Figure 3; MKS''s 248A file draws a larger coil, a higher coil top
+  and a thinner coil nut (issue 59); which the 248D has is open (outreach draft)'
+- 'which fitting the 248D-10000SV ships with: the manual''s parts list reads as SS-400-1-2ST (1/2 in. hex); MKS''s 248A file draws a 5/8 in. hex (issue 59)'
 - coil-lead exit (248A photos), lettering size and place, orifice slot direction and the collar chamfer
+tight_gates:
+  by: 'scripts/traceparts/tight_gates.py: issue 48''s targets applied by hand (issue 59, 2026-12-11), before issue 48''s scripts merged'
+  targets: mating features 0.025 mm in radius and 0.05 mm in position; every box length within 0.1 mm or 0.1 %; surface max 0.1 mm on mating
+    faces; volume 0.5 %
+  compared: build('drawing', outline='cad') against 0248A_1-4TUBE.stp (vendor_cad.files, build_kwargs); the default keeps Figure 3's coil and
+    nut and the Swagelok-catalog fittings, which MKS's 248A file draws differently or simplified (dimensions, still_guessed)
+  results:
+    box_mm: {lengths: [0.0, 0.0, 0.0], faces_max: 0.0, pass: true}
+    volume_pct: {diff: -0.024, pass: true}
+    mating_mm:
+      matched: '12 of 13 cylinders (check_mating.py census), every one at 0.000 in radius and 0.000 in axis position'
+      worst: '0.000; the 13th is an internal flow passage the file draws as two loose surfaces inside the block (not part of its solid,
+        not a mating surface), 0.29 from our nearest bore'
+    surface_mm:
+      near_edge_excluded_mm: 0.6
+      points: '279214 (0.25 mm spacing, solid only); 238460 on the mating faces at 0.1 mm spacing'
+      mounting_face_max: '0.088 (at the block''s 0.3 mm corner fillets; 0.000 away from edges)'
+      mounting_holes_max: 0.0
+      tube_sockets_max: 0.0008
+      tube_stops_max: 0.0
+      mating_max_away: 0.0008
+      all_faces_of_the_solid: 'max 0.41 (edge breaks the file leaves sharp, our collar chamfer and corner fillets), RMS 0.020'
+    pass: 'true (the internal loose surface excepted)'
+  default_vs_file: 'build() (outline catalog) against the same file: box x +12.04 mm (the Swagelok nuts reach 6.02 mm past the file''s
+    simplified fitting ends on each side), y and z 0.000; volume -7.9 % (the smaller coil and the fittings); the block and collar alone
+    -0.14 % (orifice recess, marks, chamfers and fillets the file does not draw)'
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'MKS Terms of Use (https://www.mks.com/terms-of-use, read 2026-12-11): ''all text, photographs, drawings, and descriptions
@@ -154,4 +189,6 @@ vendor_cad:
       117-6762, 2015): the 248D''s predecessor, same 1/4 in. tube ends; not the exact 0248D-10000SV, which MKS offers no CAD for'
     fidelity_only: 'the 248A, not the 248D-10000SV, and simplified: one solid with no threads, the fitting nuts drawn as plain
       9/16 in. cylinders, a tube socket 7.9 mm deep and no coil leads, so the models keep the reconstruction'
+    build_kwargs:
+      outline: cad
 reconstruction_run: 13 (2026-12-10)

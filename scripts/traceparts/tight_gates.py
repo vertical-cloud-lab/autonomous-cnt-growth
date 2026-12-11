@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Issue 48's fidelity targets, applied by hand to one part (issue 50) until issue 48's PR and its scripts merge.
+"""Issue 48's fidelity targets, applied by hand to one part at a time (issue 50: SS-400-3; issue 59: MKS 0248D-10000SV)
+until issue 48's PR and its scripts merge.
 
     /tmp/cadvenv/bin/python scripts/traceparts/tight_gates.py swagelok/SS-400-3 [--json out.json] [--kw '{}']
 
@@ -69,7 +70,22 @@ def _swagelok_tee_mating(kind, prm, c):
     return None
 
 
-MATING = {"swagelok/SS-400-3": _swagelok_tee_mating}
+def _mks_248_mating(kind, prm, c):
+    """MKS 248 valve (issue 59): the mounting face and its two 10-24 holes, and each port's tube socket and stop."""
+    if kind == "cylinder" and abs(prm["r"] - 3.175) < 0.2:
+        return "tube socket"
+    if kind == "cylinder" and abs(prm["r"] - 2.413) < 0.3 and abs(abs(c[1]) - 12.7) < 2.0 and c[2] < 8.0:
+        return "mounting hole"
+    if kind == "plane":
+        n = prm["n"]
+        if abs(abs(n[2]) - 1) < 1e-6 and abs(c[2]) < 0.01:
+            return "mounting face"
+        if abs(abs(n[0]) - 1) < 1e-6 and abs(abs(c[0]) - 28.397) < 0.3 and prm["rmax"] < 3.4:
+            return "tube stop"
+    return None
+
+
+MATING = {"swagelok/SS-400-3": _swagelok_tee_mating, "mks-instruments/0248D-10000SV": _mks_248_mating}
 
 
 def _swagelok_tee_fill():

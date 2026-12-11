@@ -22,6 +22,15 @@ and its finger-tight nuts about 85 mm apart, and the 248A photo measures 70.7 ov
 over the fitting bodies (nuts excluded): A_OVER = "bodies". reconstruction(a_over="nuts") puts the nut back
 faces at +/-A/2 instead (the literal reading, which needs a non-stock 3 mm hex). Measure the delivered valve.
 
+MKS's own 3D file (issue 59, 2026-12-11): the 248D page's "3D Model Files" resource links a 248A with 1/4 in. tube
+compression fittings (0248A_1-4TUBE.stp, cached only; MKS offers no CAD for the 0248D-10000SV itself). It is the
+better evidence for the body, so the body follows it: the block and collar make a 1.50 in. cube with the parting
+groove 1.30 in. up, B is 3.38 in. exactly, the collar screws sit on a 1.60 in. circle at 45 degrees and the 10-24
+holes are drawn at the major diameter. Where the file disagrees with Figure 3 and the 248D photo (a larger coil, a
+thinner 3/4 in. coil nut) or is simplified (round fitting nuts, a short tube socket, no marks), the default keeps
+the reconstruction, and reconstruction(outline="cad") draws the file's outline for the fidelity checks only
+(part.yaml vendor_cad build_kwargs).
+
 Frame (mm): base (mounting face) at z = 0 facing -z, centered; flow along +x (IN at -x, OUT at +x); coil on
 top; the FLOW arrow on the -y face. Growth BOM row G46 is an option (qty 0): in the library, not placed.
 """
@@ -40,19 +49,21 @@ IN = 25.4
 
 # ---- stated (manual Figure 3, Table 1, p. 10-11)
 BASE = 38.1          # footprint 1.50 x 1.50 in.
-H = 85.9             # B: base to the top of the center shaft above the coil nut, 3.38 in.
+H = 3.38 * IN        # B: base to the top of the center shaft above the coil nut, 85.852 (MKS's file agrees exactly)
 A = 70.1             # A: 2.76 in. (+/-0.06 in.) for 1/4 in. Swagelok; taken over the fitting bodies (see above)
-HOLES = dict(dy=0.50 * IN, d=0.1495 * IN, depth=0.31 * IN)   # 2 x 10-24 UNC-2B x 0.31 DP, 1.00 in. apart; #25 tap drill
+HOLES = dict(dy=0.50 * IN, d=0.190 * IN, depth=0.31 * IN)    # 2 x 10-24 UNC-2B x 0.31 DP, 1.00 in. apart; drawn at the
+#   major diameter as MKS's file draws them, so a screw at its nominal size fits (was the No. 25 tap drill, 3.80)
 ACCESS_D = 0.62 * IN  # minimum clearance hole under the orifice in a mounting plate (15.7)
 
 # ---- scaled from Figure 3 (x at 3.596 px/mm, z at 3.539 px/mm; line centers +/-0.5 px)
-BLOCK_H = 33.9       # base to the collar (120 px)
-PLATE_T = 4.0        # collar (14 px); block plus collar 37.9, a 1.50 in. cube within the scatter
+BLOCK_H = 1.30 * IN  # base to the block/collar parting groove, 33.02 (MKS's file; Figure 3's 120 px gave 33.9)
+SEAM = dict(h=0.02 * IN, d=0.02 * IN)   # the parting groove, 0.508 tall and deep (MKS's file)
+TOP = 1.50 * IN      # collar top: block and collar make a 1.50 in. cube (MKS's file; Figure 3 gave 37.9)
 COIL_D = 26.4        # 248D photo: 4 px (0.87) wider than 25.6 at 4.60 px/mm, less 0.13 dark edge; Figure 3 draws 25.6
 LEADS = dict(z=55.0, d=5.0, proud=2.0)   # coil-lead grommet on the IN (-x) side: 248A photos, low confidence
 COIL_TOP = 74.0      # 262 px above the base; coil from the collar up to the nut
 COIL_R = 2.0         # rounded top edge (about 7 px)
-SCREW_XY = 14.2      # head centers at x = +/-14.2 (front view; 4 at the corners in the photo)
+SCREW_XY = 0.8 * IN / 2 ** 0.5   # 14.368: on a 1.60 in. circle at 45 degrees (MKS's file; Figure 3 gave 14.2)
 PORT_Z = 12.7        # C, shown but not dimensioned: the fitting axis 45 px above the base (0.50 in.)
 ORIFICE = dict(d_bore=12.6, d_head=9.5, slot_w=1.2, slot_d=1.0, slot_deg=-45.0)  # bottom view circles (45, 34 px)
 ARROW = dict(x0=-12.6, x1=7.2, tip=12.9, zc=15.8, shaft_h=2.3, head_h=7.0, line=0.35, depth=0.15)
@@ -63,6 +74,17 @@ STUB_D = 7 / 16 * IN                                             # center-shaft 
 SHCS = dict(d=0.270 * IN, h=0.164 * IN, socket=9 / 64 * IN)       # 8-32 socket-head cap screw, ASME B18.3
 FIT = dict(body_hex=0.50 * IN, hex_l=5.9)   # SS-400-1-2ST: F 1/2 in. (MS-01-140); hex 5.9 long (248A photo, 24 px)
 A_OVER = "bodies"
+
+# ---- outline="cad": MKS's 248A file as drawn (issue 59), for the fidelity checks only (inches, as in the file)
+CAD = dict(coil_d=1.20 * IN, coil_top=3.00 * IN, coil_r=0.10 * IN,                       # coil and its top round
+           nut_z=(3.00 * IN, 3.28 * IN), nut_xy=[(0.412256, 0.0), (0.198, 0.376299)],     # coil nut (irregular hex)
+           shaft_d=0.408 * IN,                                                            # center-shaft end, flat
+           shcs=dict(d=0.265 * IN, h=0.18 * IN, socket_ac=0.18 * IN, socket_depth=0.10 * IN),
+           # each fitting: 5/8 in. hex 0.173 in. long (30-degree chamfers from the flats), a 0.48 in. neck to
+           # 1.023 in., the nut drawn as a 0.561 in. cylinder to 1.428 in. (0.012 in. x 45-degree chamfers), the tube
+           # socket from the stop at 1.118 in., and a 0.18 in. bore from the block face to the stop
+           end=dict(hex_af=5 / 8 * IN, hex_to=0.923 * IN, neck_d=0.48 * IN, neck_to=1.023 * IN, nut_d=0.561 * IN,
+                    nut_to=1.428 * IN, nut_ch=0.012 * IN, stop=1.118 * IN, socket_d=0.25 * IN, bore_d=0.18 * IN))
 
 
 def _ends(a_over: str = A_OVER) -> dict:
@@ -119,18 +141,44 @@ def _arrow() -> cq.Workplane:
     return outer.cut(inner)
 
 
-def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True) -> cq.Workplane:
-    # body block and collar (separate parts on the real valve; fused here, the joint kept as a fine groove)
-    block = cq.Workplane("XY").box(BASE, BASE, BLOCK_H, centered=(True, True, False)).edges("|Z").fillet(0.3)
-    plate = (cq.Workplane("XY").box(BASE, BASE, PLATE_T, centered=(True, True, False)).faces(">Z").edges()
-             .chamfer(0.5).translate((0, 0, BLOCK_H)))
+def _cad_end(sign: int) -> cq.Shape:
+    """One fitting as MKS's 248A file draws it (outline="cad"), on the +x (sign 1) or -x face, in the part frame."""
+    e = CAD["end"]
+    face, t60 = BASE / 2, 3 ** 0.5
+    L = e["hex_to"] - face
+    hexb = S.hex_prism(e["hex_af"], 0.0, L)              # corners on +-x here, so on +-z once turned: flats face +-y
+    r0, rc = e["hex_af"] / 2, e["hex_af"] / 3 ** 0.5
+    dz = (rc - r0) / t60 + 0.2                                     # 30-degree chamfers from the flats, both ends
+    hexb = hexb.intersect(S.revolve([(0, 0), (0, r0), (dz, r0 + dz * t60), (L - dz, r0 + dz * t60), (L, r0), (L, 0)]))
+    neck = S.zcyl(e["neck_d"], L - 0.01, e["neck_to"] - e["hex_to"] + 0.02)
+    c, rn = e["nut_ch"], e["nut_d"] / 2
+    n0, n1 = e["neck_to"] - face, e["nut_to"] - face
+    nut = S.revolve([(n0, 0), (n0, rn - c), (n0 + c, rn), (n1 - c, rn), (n1, rn - c), (n1, 0)])
+    out = S.fuse([hexb, neck, nut])
+    s = e["stop"] - face
+    out = out.cut(S.zcyl(e["bore_d"], -0.01, s + 0.02)).cut(S.zcyl(e["socket_d"], s, n1 - s + 0.01))
+    return S._rot_to(out, (sign, 0, 0)).translate(cq.Vector(sign * face, 0, PORT_Z))
+
+
+def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True, outline: str = "catalog") -> cq.Workplane:
+    """The valve; outline="cad" draws MKS's 248A file's coil, coil nut, shaft, screw heads and simplified fittings
+    and leaves out what the file does not draw (orifice, marks, lead grommet), for the fidelity checks only."""
+    if outline not in ("catalog", "cad"):
+        raise ValueError(outline)
+    cad = outline == "cad"
+    # body block and collar (separate parts on the real valve; fused here, the joint kept as its groove)
+    zj = BLOCK_H + SEAM["h"] / 2
+    block = cq.Workplane("XY").box(BASE, BASE, zj, centered=(True, True, False)).edges("|Z").fillet(0.3)
+    plate = (cq.Workplane("XY").box(BASE, BASE, TOP - zj, centered=(True, True, False)).faces(">Z").edges()
+             .chamfer(0.5).translate((0, 0, zj)))
     body = block.union(plate)
-    seam = (cq.Workplane("XY").rect(BASE + 2, BASE + 2).rect(BASE - 0.5, BASE - 0.5).extrude(0.3)
-            .translate((0, 0, BLOCK_H - 0.15)))
+    seam = (cq.Workplane("XY").rect(BASE + 2, BASE + 2).rect(BASE - 2 * SEAM["d"], BASE - 2 * SEAM["d"])
+            .extrude(SEAM["h"]).translate((0, 0, BLOCK_H)))
     body = body.cut(seam)
     # coil (black housing), 7/16-14 hex nut and the center-shaft end above it
-    top = BLOCK_H + PLATE_T
-    coil = (cq.Workplane("XY").circle(COIL_D / 2).extrude(COIL_TOP - top + 0.02).faces(">Z").edges().fillet(COIL_R)
+    top = TOP
+    coil_d, coil_top, coil_r = (CAD["coil_d"], CAD["coil_top"], CAD["coil_r"]) if cad else (COIL_D, COIL_TOP, COIL_R)
+    coil = (cq.Workplane("XY").circle(coil_d / 2).extrude(coil_top - top + 0.02).faces(">Z").edges().fillet(coil_r)
             .translate((0, 0, top - 0.02)))
     ac = NUT["af"] / 0.8660254
     nut = cq.Workplane("XY").polygon(6, ac).extrude(NUT["h"])
@@ -143,16 +191,38 @@ def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True) -
             .translate((0, 0, COIL_TOP + NUT["h"] - 0.01)))
     grommet = (cq.Workplane("YZ").circle(LEADS["d"] / 2).extrude(LEADS["proud"] + 1.0)
                .translate((-COIL_D / 2 - LEADS["proud"], 0, LEADS["z"])))
-    body = body.union(coil).union(grommet).union(nut).union(stub)
+    if cad:
+        (x0, _), (x1, y1) = CAD["nut_xy"]
+        poly = [(x0 * IN, 0), (x1 * IN, y1 * IN), (-x1 * IN, y1 * IN), (-x0 * IN, 0), (-x1 * IN, -y1 * IN),
+                (x1 * IN, -y1 * IN)]
+        z0, z1 = CAD["nut_z"]
+        nut = cq.Workplane("XY").polyline(poly).close().extrude(z1 - z0 + 0.01).translate((0, 0, z0 - 0.01))
+        stub = cq.Workplane("XY").circle(CAD["shaft_d"] / 2).extrude(H - z1 + 0.01).translate((0, 0, z1 - 0.01))
+        body = body.union(coil).union(nut).union(stub)
+    else:
+        body = body.union(coil).union(grommet).union(nut).union(stub)
     # 4 x 8-32 socket-head cap screws through the collar
     for sx in (-1, 1):
         for sy in (-1, 1):
-            head = (cq.Workplane("XY").circle(SHCS["d"] / 2).extrude(SHCS["h"]).faces(">Z").edges().fillet(0.3)
-                    .faces(">Z").workplane().polygon(6, SHCS["socket"] / 0.8660254).cutBlind(-2.0)
-                    .translate((sx * SCREW_XY, sy * SCREW_XY, top - 0.01)))
+            if cad:
+                k = CAD["shcs"]
+                head = (cq.Workplane("XY").circle(k["d"] / 2).extrude(k["h"] + 0.01).faces(">Z").workplane()
+                        .polygon(6, k["socket_ac"]).cutBlind(-k["socket_depth"])
+                        .translate((sx * SCREW_XY, sy * SCREW_XY, top - 0.01)))
+            else:
+                head = (cq.Workplane("XY").circle(SHCS["d"] / 2).extrude(SHCS["h"]).faces(">Z").edges().fillet(0.3)
+                        .faces(">Z").workplane().polygon(6, SHCS["socket"] / 0.8660254).cutBlind(-2.0)
+                        .translate((sx * SCREW_XY, sy * SCREW_XY, top - 0.01)))
             body = body.union(head)
     # base: orifice assembly flush in a chamfered bore, its slot, and the two 10-24 mounting holes
     o = ORIFICE
+    if cad:
+        for sy in (-HOLES["dy"], HOLES["dy"]):
+            body = body.cut(cq.Workplane("XY").circle(HOLES["d"] / 2).extrude(HOLES["depth"]).translate((0, sy, 0)))
+        solid = body.val()
+        for sign in (-1, 1):
+            solid = solid.fuse(_cad_end(sign)).clean()
+        return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solid.Solids())])
     cb = (o["d_bore"] - o["d_head"]) / 2
     chamfer = cq.Workplane("XY").circle(o["d_bore"] / 2).workplane(offset=cb).circle(o["d_head"] / 2).loft()
     chamfer = chamfer.cut(cq.Workplane("XY").circle(o["d_head"] / 2).extrude(cb + 0.1).translate((0, 0, -0.05)))

@@ -1,0 +1,32 @@
+To: Applications support, MKS Instruments (mks.com "Contact Us" / "sending us an email" on the 248D page, or the BYU account's MKS sales contact)
+Subject: 248D control valve (0248D-10000SV): CAD and fitting questions (BYU CNT growth instrument)
+
+Hello,
+
+We are designing a carbon nanotube growth instrument at BYU and are considering a 248D control valve,
+0248D-10000SV (10,000 sccm, 1/4 in. Swagelok, Viton), as a downstream pressure control valve. We model
+each part to check fit, and we have a few questions:
+
+1. CAD for this part number. Your 248D table shows no 2D or 3D CAD for the 0248D-10000SV, while the
+   -02000SV, -05000SV, -20000SV and -50000SV have it. Is the outline the same for every 1/4 in.
+   Swagelok version, whatever the flow range? Could you send the STEP for the 0248D-10000SV? On
+   2026-12-11 the per-part download for the 0248D-20000SV answered "There was an error downloading your
+   model", and the 3D viewer said "Unable to load CAD model".
+
+2. The 248A file on the 248D page ("248A with 1/4 Inch Tube Compression Fitting"). Does it show the
+   current 248D? Its coil is about 1.20 in. across, but the 248D photo and Figure 3 of the 248A/B/C
+   manual both show about 1.01 to 1.04 in. Its coil nut is also larger and thinner than the 7/16-14 hex
+   nut in the manual's parts list.
+
+3. Fittings. Which 1/4 in. tube fitting does the 0248D-10000SV ship with (part number, body hex size)?
+   The manual's parts list (size 3-902 O-rings on the fittings) suggests a 1/2 in. hex male connector,
+   while the 248A file draws a 5/8 in. hex. Do the nuts and ferrules come on the valve?
+
+4. Downstream use. Can the 248D control pressure as a downstream valve (between a process cell at 10 to
+   800 Torr and a dry pump), or should we use a different valve? Your part page lists it as an upstream
+   flow control valve.
+
+Thank you,
+
+Sterling Baird
+Brigham Young University
