@@ -112,7 +112,7 @@ mcmaster-carr/92196A198 C pr40-int {CK}; ASME B18.3 8-32 x 7/8, drawn in groups/
 mcmaster-carr/93625A200 C pr40-int {CK}; ISO 10511 M5 locknut, drawn in groups/gas.py (BOM G79)
 automationdirect/SCE-16H1208LP C r3 Saginaw STEP
 automationdirect/SCE-16P12 C r3 STEP
-automationdirect/DN-R35S1-2 D audit-51 AutomationDirect drawing DN-R35S1 (same rail, pack of 2); was an EN 60715 profile drawn crown-out
+automationdirect/DN-R35S1-2 S r3 EN 60715 profile
 automationdirect/CWBS12-33-30C03 C r3 WEG STEP outline
 automationdirect/FAZ-C20-2-NA-L C r3 Eaton STEP outline
 automationdirect/FAZ-C6-2-NA-L C r3

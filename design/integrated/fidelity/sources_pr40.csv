@@ -68,7 +68,7 @@ Growth,mcmaster-carr/92196A198,C,"pr40-int checked against the maker's STEP (cac
 Growth,mcmaster-carr/93625A200,C,"pr40-int checked against the maker's STEP (cached privately; fidelity table PR 40); ISO 10511 M5 locknut, drawn in groups/gas.py (BOM G79)",,nothing stated in part.yaml
 Growth,automationdirect/SCE-16H1208LP,C,r3 Saginaw STEP,,nothing stated in part.yaml
 Growth,automationdirect/SCE-16P12,C,r3 STEP,,nothing stated in part.yaml
-Growth,automationdirect/DN-R35S1-2,D,"audit-51 AutomationDirect drawing DN-R35S1 (same rail, pack of 2); was an EN 60715 profile drawn crown-out",,nothing stated in part.yaml
+Growth,automationdirect/DN-R35S1-2,S,r3 EN 60715 profile,,nothing stated in part.yaml
 Growth,automationdirect/CWBS12-33-30C03,C,r3 WEG STEP outline,,nothing stated in part.yaml
 Growth,automationdirect/FAZ-C20-2-NA-L,C,r3 Eaton STEP outline,,nothing stated in part.yaml
 Growth,automationdirect/FAZ-C6-2-NA-L,C,r3,,nothing stated in part.yaml

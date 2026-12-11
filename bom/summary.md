@@ -1,75 +1,80 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-11. 356 lines, 32 vendors.
+Checked 2026-12-11. 358 lines, 37 vendors.
 
-**Total (qty > 0, priced lines): $246,472 to $367,625.** Unpriced lines: M92, R12.
+**Total (qty > 0, priced lines): $250,309 to $364,210.** Unpriced lines: M92.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
-| control and safety | 2,442 | 2,522 |
+| control and safety | 2,537 | 2,618 |
 | growth: controls | 4,354 | 4,354 |
-| growth: exhaust and vacuum | 10,902 | 11,819 |
+| growth: exhaust and vacuum | 10,910 | 12,131 |
 | growth: frame | 2,767 | 2,767 |
-| growth: gas handling | 17,340 | 24,309 |
-| growth: preheater | 4,020 | 4,170 |
-| growth: reaction cell | 11,139 | 15,057 |
-| growth: samples | 690 | 2,240 |
+| growth: gas handling | 17,231 | 23,024 |
+| growth: preheater | 4,123 | 4,123 |
+| growth: reaction cell | 11,194 | 14,704 |
+| growth: samples | 757 | 1,207 |
 | growth: services | 1,750 | 3,690 |
-| in-situ characterization | 8,108 | 9,129 |
-| mechanical/at-line | 11,597 | 11,784 |
-| mechanical/in-situ | 5,780 | 11,685 |
-| mechanical/shared | 2,381 | 4,962 |
-| mechanical/specimens | 30 | 120 |
-| robotics | 133,431 | 214,465 |
-| safety | 2,161 | 3,501 |
-| safety-detection | 4,223 | 5,117 |
+| in-situ characterization | 8,141 | 9,131 |
+| mechanical/at-line | 11,662 | 11,662 |
+| mechanical/in-situ | 6,224 | 10,644 |
+| mechanical/shared | 5,026 | 7,679 |
+| mechanical/specimens | 51 | 51 |
+| robotics | 133,425 | 213,375 |
+| safety | 2,235 | 2,795 |
+| safety-detection | 4,307 | 4,548 |
 | safety-exposure | 8,228 | 11,021 |
-| safety-gas | 7,134 | 7,554 |
-| safety-interlock | 2,721 | 2,729 |
-| safety-laser | 250 | 570 |
+| safety-gas | 7,196 | 7,496 |
+| safety-interlock | 2,763 | 2,763 |
+| safety-laser | 381 | 381 |
 | safety-services | 5,000 | 14,000 |
-| safety-signage | 25 | 60 |
+| safety-signage | 48 | 48 |
 
 | Vendor | Lines |
 |---|---|
 | McMaster-Carr | 68 |
 | Kurt J. Lesker | 47 |
-| Thorlabs | 32 |
-| AutomationDirect | 30 |
-| DigiKey | 24 |
+| Thorlabs | 33 |
+| AutomationDirect | 31 |
+| DigiKey | 28 |
 | Accu-Glass Products | 19 |
+| BYU machine shop (quote) | 18 |
 | Swagelok | 14 |
 | Edmund Optics | 9 |
-| BYU shop | 7 |
 | Alicat Scientific | 6 |
+| quartz fabricator (quote) | 5 |
 | HeatWave Labs | 4 |
-| BYU machine shop | 3 |
-| Vaisala | 3 |
+| Airgas | 3 |
+| Dwyer Omega | 3 |
 | MiR / Universal Robots authorized distributor (to quote) | 3 |
 | TRC Electronics | 3 |
 | MTI Corporation | 2 |
 | Agilent | 2 |
+| Instrumentation2000 (Vaisala distributor) | 2 |
 | Transducer Techniques | 2 |
-| Omega Engineering | 2 |
-| Dwyer Omega | 2 |
-| Airgas | 2 |
 | Zoro | 2 |
 | Labconco or distributor (quote) | 2 |
 | Thermo Fisher Scientific | 1 |
+| Vaisala | 1 |
+| UniversityWafer | 1 |
+| carriers, billed with each order | 1 |
+| TEquipment | 1 |
+| Assurance Technologies (atiquality.com) | 1 |
+| PiezoDrive | 1 |
 | Automation Distribution (Robotiq distributor) | 1 |
-| quartz fabricator (to quote) | 1 |
 | Waveshare | 1 |
-| Wolf Automation | 1 |
 | Kele | 1 |
 | Matheson (online store) | 1 |
 | Airgas (gas supplier fits the valve and RFO) | 1 |
+| NRTL field evaluation (quote) | 1 |
+| NFPA 86 qualified reviewer (quote) | 1 |
 | laboratory-equipment.com (Labconco reseller) | 1 |
 
-Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF11 24 VDC power supply for the safety circuit (TRC Electronics, up to 119 d); SF27 Hydrogen generator (option C) (, up to 112 d); G84 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (DigiKey, up to 98 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); SF21 Handheld combustible gas leak detector (DigiKey, up to 84 d); E803 Emergency stop (Wolf Automation, up to 81 d); XS2 Qualified-person review of furnace and gas train (, up to 60 d); XS1 Field evaluation of the finished instrument (, up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d); R14 OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) (Automation Distribution (Robotiq distributor), up to 60 d); C23 Dew point sensor for the growth-gas feed (, up to 60 d)
+Long lead (over 56 days): R1d OPTION: FANUC IMR250 mobile manipulator (MiR250 base + CRX-10iA) (FANUC authorized integrator (In-Position Technologies on FANUC's page), up to 180 d); M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M92 Hydrogen-rated TMA for a growth-under-load check (option) (Netzsch, up to 150 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); SF7 Independent over-temperature limit relay (DigiKey, up to 133 d); E804 Independent over-temperature relay (DigiKey, up to 133 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF27 Hydrogen generator (option C) (VWR (Avantor), up to 112 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); XS2 Qualified-person review of furnace and gas train (NFPA 86 qualified reviewer (quote), up to 60 d); XS1 Field evaluation of the finished instrument (NRTL field evaluation (quote), up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d)
 
-Price basis: fetched 232, estimate 101, search-snippet 15, quote-placeholder 5, (none) 2
+Price basis: fetched 284, estimate 57, search-snippet 11, quote-placeholder 5
 
-Status: candidate 297, to-source 50, quote-draft 8
+Status: candidate 317, quote-draft 40
 
 ## Errors
 
@@ -101,6 +106,8 @@ none
 - line 27 (G12m): link does not contain the part number 111301; check it is the exact part
 - line 28 (G12n): link does not contain the part number 111321; check it is the exact part
 - line 84 (G44): link does not contain the part number DMT153A2AA1A1A0A0N; check it is the exact part
+- line 85 (G119): link does not contain the part number 225220SP; check it is the exact part
+- line 86 (G120): link does not contain the part number 221524SP; check it is the exact part
 - line 87 (G24): link does not contain the part number MC-1SLPM-D-DB9M kit; check it is the exact part
 - line 88 (G25): link does not contain the part number MC-1SLPM-D-DB9M kit; check it is the exact part
 - line 89 (G26): link does not contain the part number MC-2SLPM-D-DB9M kit; check it is the exact part
@@ -112,18 +119,23 @@ none
 - line 150 (C6): link does not contain the part number 65-205; check it is the exact part
 - line 153 (C9): link does not contain the part number 63-442; check it is the exact part
 - line 156 (C12): link does not contain the part number MC-500SCCM-D-DB9M kit; check it is the exact part
+- line 164 (C20): link does not contain the part number MK2-M5 Head; check it is the exact part
 - line 172 (C22): link does not contain the part number WP-532X-F13-C-IC; check it is the exact part
 - line 173 (C22a): link does not contain the part number WP-532-SOL-50; check it is the exact part
 - line 174 (C22b): link does not contain the part number ORP-532-B; ORP-LWD-47; check it is the exact part
+- line 175 (C23): link does not contain the part number DMT143; DMT242SC2; check it is the exact part
 - line 194 (M09): link does not contain the part number 63-729; check it is the exact part
 - line 210 (M23b): link does not contain the part number 100330; check it is the exact part
 - line 211 (M23c): link does not contain the part number 101040; check it is the exact part
-- line 251 (R1): price is a placeholder, not a received quote
-- line 283 (R13): link does not contain the part number WM1-P-01-01-UR2; check it is the exact part
-- line 284 (R14): link does not contain the part number SOL-SDS-ES-D1F3-P; check it is the exact part
-- line 288 (E803): link does not contain the part number XW1E-BV402M-R; check it is the exact part
-- line 320 (SF4): link does not contain the part number XW1E-BV402M-R; check it is the exact part
-- line 338 (SF22): link does not contain the part number 1179F; check it is the exact part
-- line 344 (SF28): link does not contain the part number 3887320; check it is the exact part
-- line 352 (SF34): link does not contain the part number 3924401; check it is the exact part
-- 32 vendors; with 1-2 lines (consolidation candidates): Agilent, Airgas, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Dwyer Omega, Kele, Labconco or distributor (quote), MTI Corporation, Matheson (online store), Omega Engineering, Thermo Fisher Scientific, Transducer Techniques, Waveshare, Wolf Automation, Zoro, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote)
+- line 212 (M24): link does not contain the part number 1357T137; check it is the exact part
+- line 229 (M34): link does not contain the part number 611611-531; 611612-531; 611615-531; check it is the exact part
+- line 231 (M37): link does not contain the part number PDu150; SA050510; check it is the exact part
+- line 253 (R1): price is a placeholder, not a received quote
+- line 285 (R13): link does not contain the part number WM1-P-01-01-UR2; check it is the exact part
+- line 286 (R14): link does not contain the part number SOL-SDS-ES-D1F3-P; check it is the exact part
+- line 340 (SF22): link does not contain the part number 1179F; check it is the exact part
+- line 345 (SF27): link does not contain the part number 103549-778; check it is the exact part
+- line 346 (SF28): link does not contain the part number 3887320; check it is the exact part
+- line 354 (SF34): link does not contain the part number 3924401; check it is the exact part
+- line 355 (SF35): link does not contain the part number 3746701; check it is the exact part
+- 37 vendors; with 1-2 lines (consolidation candidates): Agilent, Airgas (gas supplier fits the valve and RFO), Assurance Technologies (atiquality.com), Automation Distribution (Robotiq distributor), Instrumentation2000 (Vaisala distributor), Kele, Labconco or distributor (quote), MTI Corporation, Matheson (online store), NFPA 86 qualified reviewer (quote), NRTL field evaluation (quote), PiezoDrive, TEquipment, Thermo Fisher Scientific, Transducer Techniques, UniversityWafer, Vaisala, Waveshare, Zoro, carriers, billed with each order, laboratory-equipment.com (Labconco reseller)

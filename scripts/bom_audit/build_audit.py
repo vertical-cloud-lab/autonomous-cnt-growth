@@ -159,7 +159,21 @@ def main():
         cur = {r["id"]: r for r in cur_rows}
         out_cols = [c for c in cols if c not in NEW_COLS] + NEW_COLS
         out_rows = []
+        # a review row with new_after adds a line after that id (a line that named two parts is split in two);
+        # its "before" side is blank, and every field comes from the review
+        added = {}
+        for i, x in review.items():
+            if x.get("new_after"):
+                added.setdefault(x["new_after"], []).append(i)
+        seq = []
         for b in rows:
+            seq.append(b)
+            for nid in added.get(b["id"], []):
+                nb = {k: "" for k in b}
+                nb.update({k: b[k] for k in ("subsystem", "traces_to", "origin") if k in b})
+                nb.update({"id": nid, "status": "(new line)"})
+                seq.append(nb)
+        for b in seq:
             if not b["id"].strip():
                 continue
             r = dict(cur.get(b["id"], b))

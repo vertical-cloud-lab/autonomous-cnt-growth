@@ -131,7 +131,10 @@ def thorlabs(lines, pn, qty, unit):
         if x.startswith("$") and "unit_price" not in out:
             out["unit_price"] = m2f(re.search(MONEY, x).group(1))
         if x in ("Available", "Lead Time", "Availability") and k + 1 < len(blk) and "stock" not in out:
-            out["stock"] = f"{x} {blk[k + 1]}"
+            nxt = blk[k + 1]
+            # The page shows "Available: Today" for stock, or "Available: Lead Time", a link to an inquiry form
+            # whose text the select-all copy drops, so the next line is the "Release Date" label.
+            out["stock"] = f"{x} {nxt}" if nxt != "Release Date" else "Available: Lead Time (inquiry form, no date shown)"
     if out.get("stock"):
         lt = lead_from_text(out["stock"].replace("Available Today", "available today"))
         if lt:
