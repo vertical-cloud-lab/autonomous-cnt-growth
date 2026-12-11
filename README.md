@@ -1,5 +1,7 @@
 # autonomous-cnt-growth
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25076913.svg)](https://doi.org/10.5281/zenodo.25076913)
+
 An autonomous instrument for growing vertically aligned carbon nanotube (CNT) forests, with in-situ
 characterization and mechanical testing built in, plus the proposal to fund it (likely NSF MRI; PI Rob
 Davis, with Sterling Baird).
@@ -59,3 +61,19 @@ fit, and every open question for Rob and Brian.
 | `docs/skills-inventory.md` | What byu-vcl, digital-alloy-lab and Kelvin Chow's minimalQMS repos already have for agent-built hardware, the gaps, and upstream fixes |
 | `.github/workflows/claude.yml` | `@claude` runs, load-balanced across the lab's Claude seats |
 | `.github/workflows/claude-super.yml` | `@claude-super`: plans `@claude` hand-offs that post only after Sterling approves the run |
+
+## Citation
+
+Cite the software archive on Zenodo, [doi:10.5281/zenodo.25076913](https://doi.org/10.5281/zenodo.25076913). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@software{davis2026autonomouscntgrowth,
+  title     = {Autonomous carbon nanotube forest growth, in-situ characterization and testing},
+  author    = {Davis, Rob and
+               Baird, Sterling G.},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25076913},
+  url       = {https://doi.org/10.5281/zenodo.25076913}
+}
+```
