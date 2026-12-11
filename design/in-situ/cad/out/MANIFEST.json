@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T01:27:44Z",
-  "git_commit": "f7546bb9e3ed39277fd84e0cbd5daadcf599d786",
+  "generated_utc": "2026-12-11T02:49:53Z",
+  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
@@ -105,5 +105,6 @@
     "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091, before the integration pass raised the post stacks 40 mm for the lower growth deck; the committed MP4 is the newer one)",
     "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
   },
-  "step_images": "../build/img/ has its own MANIFEST.json (render_steps.py with build/steps.json); the files here do not depend on steps.json"
+  "step_images": "../build/img/ has its own MANIFEST.json (render_steps.py with build/steps.json); the files here do not depend on steps.json",
+  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3)."
 }

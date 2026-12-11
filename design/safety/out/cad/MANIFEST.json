@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-11T01:12:49Z",
-  "git_commit": "46ee2ab3045969e95e9eee5837302ac18401bbc4",
-  "git_dirty": true,
+  "generated_utc": "2026-12-11T02:49:53Z",
+  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
+  "git_dirty": false,
   "sources": [
     "design/safety/cad",
     "cad/library/libcad.py",
@@ -68,8 +68,8 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 5271,
-      "sha256": "bcca42daaf5915ecd2f48b7febc2ca7be04c95a00da3cd124accef40498eaaa1"
+      "bytes": 5274,
+      "sha256": "32c5fb5b1e864373a5b0cb3557886881aa02440007f77e06c1a6991d4b55ddb7"
     },
     {
       "path": "checks.md",
@@ -117,9 +117,9 @@
       "sha256": "94bcb7c0f6ff4ec44110bfc68a7cf522020e8eba22a68cfbf36ffaec46b72102"
     },
     {
-      "path": "safety_layout_revB.step",
-      "bytes": 30079841,
-      "sha256": "ef89eade0e59078366c556f24a6de86b70d5ce517defe411b07e11c04effe277"
+      "path": "safety_layout_revB.step.gz",
+      "bytes": 4794554,
+      "sha256": "40e116c13bf9616ee2815695b8649c03c7285fee9d13d28a6686b413ae6fd92d"
     },
     {
       "path": "safety_layout_still.png",
@@ -136,5 +136,6 @@
       "bytes": 232852,
       "sha256": "e286f3d568b4f87e6e1888cdd9de0fa68d7cd3a25bd76835526ca84cb927cd41"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at 46ee2ab with the robotics and safety changes not yet committed; those sources were committed unchanged in ddf279b, together with these outputs. Since then libcad changed only in its vendor-file path (unused under CNT_VENDOR_CAD=off) and 2283T1 only in its fidelity note's wording, which the sheet does not print. model.py writes the layout STEP gzipped (safety_layout_revB.step.gz)."
 }

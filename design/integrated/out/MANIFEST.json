@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T09:15:12Z",
-  "git_commit": "ccf5479a6808ec1c172e4fce5db9a632c3869c56",
+  "generated_utc": "2026-12-11T02:49:53Z",
+  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
@@ -29,9 +29,9 @@
     "bom/cost.md",
     "cad/library"
   ],
-  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py (assembly.mp4, still_*.png, motion_check.md; restricted vendor files kept out of cad/vendor-cache/, only the robot meshes fetched by design/robotics/cad/model.py present); /tmp/cadvenv/bin/python design/integrated/check_interfaces.py (interfaces.json); ffmpeg -i design/integrated/out/assembly.mp4 -vf \"fps=5,scale=440:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=120 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py (assembly.mp4, still_*.png, motion_check.md; at a888e7f; reconstructions only: render scripts never load vendor CAD, and the UR and MiR meshes are the ones design/robotics/cad/model.py fetches); design/integrated/check_interfaces.py (interfaces.json, run by check_all.py at d436ca3); ffmpeg -i design/integrated/out/assembly.mp4 -vf \"fps=5,scale=440:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=120 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -46,38 +46,42 @@
   "files": [
     {
       "path": "assembly.gif",
-      "bytes": 5989422,
-      "sha256": "497fd887954136946c2c1918604dc1963357558d841437f36cd4b0f9abed3261"
+      "bytes": 6092344,
+      "sha256": "e5cd89c078638f6f27a101b391755548e6880b6970aa7cb3b45515cecbe3f8b5"
     },
     {
       "path": "assembly.mp4",
-      "bytes": 28732732,
-      "sha256": "9c338a996a258a6445bcfe82ad658273f0791e96dce6600f040d78653d123d6a"
+      "bytes": 29821418,
+      "sha256": "5265a59483e26ec124f14ae361d37584d76b67a864b2f545e58a219fad502ba6"
     },
     {
       "path": "interfaces.json",
       "bytes": 5495,
-      "sha256": "d097b2982d35a360295e6a17d99d44b178424c25ad8c108779dbd560fb8815ad"
+      "sha256": "3f7ac4666eb7183911c857d0694c0ea55a681d8485e748a651a892e8b3a2b579"
     },
     {
       "path": "motion_check.md",
-      "bytes": 7776,
-      "sha256": "a5a9e9f428fdbc23495a3ab96bc52901c3db4a6a88bdd55496c9ccec3b256dc0"
+      "bytes": 7841,
+      "sha256": "16c18eb6490d420f88066b35504c9e443c49b1aab0163e328ed2c652eabc8024"
     },
     {
       "path": "still_cell.png",
-      "bytes": 238632,
-      "sha256": "0358fa6ef2ef3e77718841dd7c1b06dd3fe147d8ff37c67e7f41f121578c1670"
+      "bytes": 233826,
+      "sha256": "1c048fadbf99c2a8b52b79750e7eab6cbaca30c17ad8f0e9faeb5990b8a2aac1"
     },
     {
       "path": "still_exploded.png",
-      "bytes": 253514,
-      "sha256": "a7ac9761ed1efdb8a5d972c0a9612c3a1cca3a1cd100843adf84804d9f81110d"
+      "bytes": 261373,
+      "sha256": "2c308f1c8c601cacadd22ff501d81446960b9a9b340787ab351b046d30bad992"
     },
     {
       "path": "still_growth.png",
-      "bytes": 235369,
-      "sha256": "3bdaafc3c9ed68d8b2219b85e655d77711420401b42a2959d945d4a03be4ce44"
+      "bytes": 253189,
+      "sha256": "b135a732d68b54129ba631ca890e8b20a9bd9e251c16b9d8526d5e568c551971"
     }
-  ]
+  ],
+  "video": {
+    "assembly.mp4": "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
+    "superseded": "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
+  }
 }
