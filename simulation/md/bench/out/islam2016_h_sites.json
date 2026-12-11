@@ -1,0 +1,117 @@
+{
+ "label": "islam2016",
+ "ffield": "/home/runner/work/run8/simulation/md/ffields/files/ffield.reax.2016X5.CHFe",
+ "rows": [
+  {
+   "face": "100",
+   "site": "Top",
+   "coverage": "11%",
+   "E_bind_eV": 0.5065054935505406,
+   "zou2012_qm_eV": 0.198,
+   "zou2012_reaxff_eV": 0.601,
+   "H_height_A": 1.6846433226860391
+  },
+  {
+   "face": "100",
+   "site": "Bridge",
+   "coverage": "11%",
+   "E_bind_eV": -0.3305261267144113,
+   "zou2012_qm_eV": -0.338,
+   "zou2012_reaxff_eV": -0.09,
+   "H_height_A": 1.0202447288012273
+  },
+  {
+   "face": "100",
+   "site": "Hollow",
+   "coverage": "11%",
+   "E_bind_eV": -0.36012522085190657,
+   "zou2012_qm_eV": -0.379,
+   "zou2012_reaxff_eV": -0.352,
+   "H_height_A": 0.21284590847619
+  },
+  {
+   "face": "100",
+   "site": "Top",
+   "coverage": "25%",
+   "E_bind_eV": 0.5162293374956368,
+   "zou2012_qm_eV": 0.232,
+   "zou2012_reaxff_eV": 0.607,
+   "H_height_A": 1.6801114664495067
+  },
+  {
+   "face": "100",
+   "site": "Bridge",
+   "coverage": "25%",
+   "E_bind_eV": -0.32710631711931004,
+   "zou2012_qm_eV": -0.318,
+   "zou2012_reaxff_eV": -0.285,
+   "H_height_A": 1.0200284400558992
+  },
+  {
+   "face": "100",
+   "site": "Hollow",
+   "coverage": "25%",
+   "E_bind_eV": -0.3494976148295388,
+   "zou2012_qm_eV": -0.379,
+   "zou2012_reaxff_eV": -0.352,
+   "H_height_A": 0.23497019785782314
+  },
+  {
+   "face": "100",
+   "site": "Bridge",
+   "coverage": "100%",
+   "E_bind_eV": -0.2896739174159899,
+   "zou2012_qm_eV": -0.238,
+   "zou2012_reaxff_eV": -0.218,
+   "H_height_A": 1.0326646813916582
+  },
+  {
+   "face": "100",
+   "site": "Hollow",
+   "coverage": "100%",
+   "E_bind_eV": -0.07624462005960186,
+   "zou2012_qm_eV": -0.399,
+   "zou2012_reaxff_eV": -0.452,
+   "H_height_A": 0.714137748753938
+  },
+  {
+   "face": "110",
+   "site": "Top",
+   "coverage": "25%",
+   "E_bind_eV": 0.623450457171649,
+   "zou2012_qm_eV": 0.01,
+   "zou2012_reaxff_eV": 0.769,
+   "H_height_A": 1.6189181191823252
+  },
+  {
+   "face": "110",
+   "site": "Short bridge",
+   "coverage": "25%",
+   "E_bind_eV": -0.22095360401169106,
+   "zou2012_qm_eV": -0.514,
+   "zou2012_reaxff_eV": -0.116,
+   "H_height_A": 1.1824307104139287
+  },
+  {
+   "face": "110",
+   "site": "Long bridge",
+   "coverage": "25%",
+   "E_bind_eV": -0.0934724796117985,
+   "zou2012_qm_eV": -0.66,
+   "zou2012_reaxff_eV": -0.466,
+   "H_height_A": 1.033515059439857
+  },
+  {
+   "face": "110",
+   "site": "3-fold",
+   "coverage": "25%",
+   "E_bind_eV": -0.4903146271481029,
+   "zou2012_qm_eV": -0.709,
+   "zou2012_reaxff_eV": -0.466,
+   "H_height_A": 0.87961332211448
+  }
+ ],
+ "mae_vs_qm_eV": 0.22698593579383963,
+ "mae_vs_zou_reaxff_eV": 0.13110831754522048,
+ "mae_vs_qm_without_top_eV": 0.16862732681202766
+}

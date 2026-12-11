@@ -107,11 +107,21 @@ def main():
                   f"{zou.get('Fe3C_dHf_relaxed_kcal_per_mol_fu', float('nan')):+.2f} (relaxed cell), "
                   f"{zou.get('Fe3C_dHf_measured_cell_kcal_per_mol_fu', float('nan')):+.2f} (measured cell) |"]
         if "H2_Fe100_reaction_energy_kcal" in zou:
+            sc = zou["H2_Fe100_scan"]
+            ev = [x["E_vs_slab_plus_gas_H2_kcal"] for x in sc]
+            # a point more than 3 kcal/mol above both neighbors is a trapped relaxation or a bond-order
+            # cutoff jump, not the path; report the barrier with and without such points
+            bad = [i for i in range(1, len(ev) - 1) if ev[i] - max(ev[i - 1], ev[i + 1]) > 3.0]
+            good = [i for i in range(len(ev)) if i not in bad]
+            i2 = max(good, key=lambda i: ev[i])
             lines.append(f"| H2 dissociation on Fe(100), reaction energy (kcal/mol) | -16.99 | about -15 | "
                          f"{zou['H2_Fe100_reaction_energy_kcal']:.2f} |")
-            lines.append(f"| H2 dissociation on Fe(100), barrier (kcal/mol) | 4.06 | 3.87 | "
-                         f"{zou['H2_Fe100_barrier_vs_gas_kcal']:.2f} above gas H2 "
-                         f"({zou['H2_Fe100_barrier_vs_first_point_kcal']:.2f} above the first scan point) |")
+            note = (f"; with the point at {sc[bad[0]]['d_HH_A']:.2f} Å, which sits "
+                    f"{ev[bad[0]] - max(ev[bad[0] - 1], ev[bad[0] + 1]):.1f} kcal/mol above both neighbors: "
+                    f"{zou['H2_Fe100_barrier_vs_first_point_kcal']:.2f}") if bad else ""
+            lines.append(f"| H2 dissociation on Fe(100), barrier along the restrained path, from the first point "
+                         f"(kcal/mol) | 4.06 | 3.87 | {ev[i2] - ev[0]:.2f} at H-H {sc[i2]['d_HH_A']:.2f} Å{note}; "
+                         f"the highest point is {ev[i2]:.2f} kcal/mol relative to gas H2 |")
     if hs.get("rows"):
         lines += ["", "H binding by site and coverage (Zou 2012, Fig. 4; vs ½ H2, eV):", "",
                   "| Surface | Site | Coverage | QM | Zou 2012 ReaxFF | Islam 2016 |", "|---|---|---|---|---|---|"]

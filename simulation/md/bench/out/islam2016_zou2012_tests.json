@@ -20,5 +20,76 @@
   5.08,
   6.73,
   4.52
- ]
+ ],
+ "H2_Fe100_scan": [
+  {
+   "d_HH_A": 0.75,
+   "E_vs_slab_plus_gas_H2_kcal": -6.396050796082933,
+   "H_height_A": 2.339760083655648
+  },
+  {
+   "d_HH_A": 0.9,
+   "E_vs_slab_plus_gas_H2_kcal": -5.784555674320398,
+   "H_height_A": 2.25813344386966
+  },
+  {
+   "d_HH_A": 1.05,
+   "E_vs_slab_plus_gas_H2_kcal": -0.9076052279249113,
+   "H_height_A": 1.662202052139122
+  },
+  {
+   "d_HH_A": 1.2,
+   "E_vs_slab_plus_gas_H2_kcal": -5.769800645845789,
+   "H_height_A": 1.4703682917264231
+  },
+  {
+   "d_HH_A": 1.35,
+   "E_vs_slab_plus_gas_H2_kcal": -6.109354617179748,
+   "H_height_A": 0.9697807968806913
+  },
+  {
+   "d_HH_A": 1.5,
+   "E_vs_slab_plus_gas_H2_kcal": -5.942790166449377,
+   "H_height_A": 0.8852787078212714
+  },
+  {
+   "d_HH_A": 1.7,
+   "E_vs_slab_plus_gas_H2_kcal": -5.5224367146252105,
+   "H_height_A": 0.8390775001875994
+  },
+  {
+   "d_HH_A": 1.9,
+   "E_vs_slab_plus_gas_H2_kcal": -4.3035582280353735,
+   "H_height_A": 0.830405954311594
+  },
+  {
+   "d_HH_A": 2.1,
+   "E_vs_slab_plus_gas_H2_kcal": -2.743078704448073,
+   "H_height_A": 0.839766725527781
+  },
+  {
+   "d_HH_A": 2.3,
+   "E_vs_slab_plus_gas_H2_kcal": -12.535669701617554,
+   "H_height_A": 0.1995027300385388
+  },
+  {
+   "d_HH_A": 2.5,
+   "E_vs_slab_plus_gas_H2_kcal": -16.213591428322868,
+   "H_height_A": 0.20434257780063803
+  },
+  {
+   "d_HH_A": 2.7,
+   "E_vs_slab_plus_gas_H2_kcal": -17.462441594777186,
+   "H_height_A": 0.21814748820537488
+  },
+  {
+   "d_HH_A": 2.8498479315785246,
+   "E_vs_slab_plus_gas_H2_kcal": -16.70453950647334,
+   "H_height_A": 0.23118612495294144
+  }
+ ],
+ "H2_Fe100_reaction_energy_kcal": -17.668265303488784,
+ "H2_Fe100_barrier_vs_first_point_kcal": 5.4884455681580215,
+ "H2_Fe100_barrier_vs_gas_kcal": -0.9076052279249113,
+ "H2_Fe100_saddle_dHH_A": 1.05
 }

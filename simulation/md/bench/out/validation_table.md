@@ -41,5 +41,26 @@ Zou et al. 2012 test cases with Islam 2016 (published values: Zou 2012 ReaxFF; D
 | fcc minus bcc (kcal/mol) | 3.17 | 3.64 | 2.57 |
 | Surface energy ratio (100)/(110), per surface atom | 1.456 | 1.470 | 1.486 |
 | Fe3C heat of formation (kcal/mol per Fe3C) | +5.94 | +4.14 (QM), +4.37 (expt) | -10.66 (relaxed cell), -8.24 (measured cell) |
+| H2 dissociation on Fe(100), reaction energy (kcal/mol) | -16.99 | about -15 | -17.67 |
+| H2 dissociation on Fe(100), barrier along the restrained path, from the first point (kcal/mol) | 4.06 | 3.87 | 3.65 at H-H 2.10 Å; with the point at 1.05 Å, which sits 4.9 kcal/mol above both neighbors: 5.49; the highest point is -2.74 kcal/mol relative to gas H2 |
+
+H binding by site and coverage (Zou 2012, Fig. 4; vs ½ H2, eV):
+
+| Surface | Site | Coverage | QM | Zou 2012 ReaxFF | Islam 2016 |
+|---|---|---|---|---|---|
+| (100) | Top | 11% | 0.198 | 0.601 | 0.507 |
+| (100) | Bridge | 11% | -0.338 | -0.09 | -0.331 |
+| (100) | Hollow | 11% | -0.379 | -0.352 | -0.360 |
+| (100) | Top | 25% | 0.232 | 0.607 | 0.516 |
+| (100) | Bridge | 25% | -0.318 | -0.285 | -0.327 |
+| (100) | Hollow | 25% | -0.379 | -0.352 | -0.349 |
+| (100) | Bridge | 100% | -0.238 | -0.218 | -0.290 |
+| (100) | Hollow | 100% | -0.399 | -0.452 | -0.076 |
+| (110) | Top | 25% | 0.01 | 0.769 | 0.623 |
+| (110) | Short bridge | 25% | -0.514 | -0.116 | -0.221 |
+| (110) | Long bridge | 25% | -0.66 | -0.466 | -0.093 |
+| (110) | 3-fold | 25% | -0.709 | -0.466 | -0.490 |
+
+Mean absolute difference from QM: 0.23 eV (0.17 eV without top sites); from Zou 2012 ReaxFF: 0.13 eV.
 
 Constrained O-T path (C pinned on the line, far Fe pinned): highest point 0.227 eV (4x4x4) and 0.234 eV (5x5x5) above the symmetric octahedral site.
