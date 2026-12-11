@@ -34,7 +34,8 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    - Every mechanism matches the major species at 900 C and above.
    - Below 800 C they diverge, by 10 to 100 times on methane, acetylene and the aromatics. Nessim's
      data falls between CRECK (high) and AramcoMech 3.0 (low).
-   - Every mechanism underpredicts benzene there: CRECK by 2.5 to 17 times, AramcoMech by over 100.
+   - Every mechanism underpredicts benzene there: CRECK by 2.5 to 17 times, AramcoMech by over 100,
+     Norinaga-Deutschmann by 200 to 1,900.
 2. **Where the window lies.** The useful range is a window of only 50 to 80 C of preheat setting.
    - At the BYU flow (700/500 sccm C2H4/H2, 1200 sccm), the gas reaching the cell matches what Plata's
      preheater produced at 860 C (forest growth rate 1.7 um/s) to 1040 C (9.1 um/s), measured.
@@ -74,10 +75,10 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    - **Water at the substrate is therefore not set by the O2 flow** (REQ-305, IF-14).
 6. **Uncertainty at the nominal case** (1200 sccm, preheat 750 C), largest first:
    - mechanism: 20 to 40 times on methane, 130 to 3,300 times on benzene;
-   - the cell: run 2's 3-D field puts the gas at the catalyst at 0.6 to 0.7 times this model's nominal
-     methane and 0.5 to 0.6 times its benzene (the nominal assumes 0.2 s at 750 C); see item 7;
    - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 to 6 on benzene;
    - wall profile: 1.5 to 2.5 times;
+   - the cell: run 2's 3-D field puts the gas at the catalyst at 0.6 to 0.7 times this model's nominal
+     methane and 0.5 to 0.6 times its benzene (the nominal assumes 0.2 s at 750 C); see item 7;
    - MFC reference temperature: 1.1 to 1.4 times;
    - heat-transfer coefficient: 10 % or less.
 
@@ -362,6 +363,7 @@ band's midpoint (nominal) or its lower or upper edge (the bracket):
   stirred cell (small at these conversions, where products grow in proportion to the time hot).
 - So the substrate-zone term in the uncertainty budget (0.05 to 2 s: −0.18 to +0.90 decades on
   methane) gives way to a known offset: −0.24 to −0.18 decades on methane at 750 C.
+- Figure: [`out/figures/cell_exposure.png`](out/figures/cell_exposure.png).
 
 ### Uncertainty budget at 750 C ([`out/uncertainty_750C_1200sccm.csv`](out/uncertainty_750C_1200sccm.csv))
 
@@ -425,6 +427,10 @@ thermochemistry, which sets the reverse rates.
 | H2O | as dosed | REQ-305 | hygrometers foul with hydrocarbons (literature/survey.md); MS m/z 18 or a laser hygrometer, after the preheater |
 | CO, CO2, O2 | tens to thousands of ppm when O2 is dosed | O2 goes to CO, not water | FTIR or GC with a methanizer; MS cannot separate CO from C2H4 at m/z 28 |
 
+The expected values use the flat 0.2 s substrate zone. With run 2's cell field (above), the "off"
+column is essentially the feed (under 4 ppm methane) and the 750 C column is 0.5 to 0.7 times these
+for methane and benzene; at 850 C they hold within 10 %.
+
 ## Requirement and design implications (proposals; the owners decide)
 
 - **REQ-302 (Rob and Sterling, overview 7a item 1):** the chemistry favors the "revised REQ-302" option.
@@ -460,6 +466,7 @@ All are labeled "simulation". Each figure's numbers are in the CSV/JSON beside i
 | [`out/figures/dose_vs_preheat.png`](out/figures/dose_vs_preheat.png) | species leaving the tube against preheat setting, with Plata's measured range |
 | [`out/figures/axial_profiles.png`](out/figures/axial_profiles.png) | temperature and species along the gas path at 750 and 900 C |
 | [`out/figures/cfd_readings.png`](out/figures/cfd_readings.png) | four readings of run 2's field against flow |
+| [`out/figures/cell_exposure.png`](out/figures/cell_exposure.png) | methane and benzene at the catalyst: tube exit, the cell with run 2's graded exposure, the flat 0.2 s zone |
 | [`out/figures/uncertainty_750C.png`](out/figures/uncertainty_750C.png) | uncertainty budget at 750 C |
 | [`out/figures/oxygen_fate.png`](out/figures/oxygen_fate.png) | where dosed oxygen ends up |
 | [`out/animation/preheat_sweep_creck_1200_poster.png`](out/animation/preheat_sweep_creck_1200_poster.png) | poster frame of the video |

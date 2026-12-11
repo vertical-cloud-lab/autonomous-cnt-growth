@@ -296,9 +296,40 @@ def fig_oxygen():
     _save(fig, "oxygen_fate.png")
 
 
+# ------------------------------------------------------------------------------------------- 7 the cell
+def fig_cell():
+    """Methane and benzene at the catalyst: tube exit, the cell with run 2's graded exposure, and the flat zone."""
+    res = [r for r in json.loads((OUTD / "cell" / "cell_exposure.json").read_text())["results"]
+           if r["mech"] == "creck" and r["t_pre"] is not None]
+    res.sort(key=lambda r: r["t_pre"])
+    x = [r["t_pre"] for r in res]
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.6), sharex=True)
+    fig.subplots_adjust(left=0.07, right=0.76, top=0.80, bottom=0.13, wspace=0.22)
+    for ax, k in zip(axs, ("CH4", "C6H6")):
+        lo = [r["cell_base_low"][k] for r in res]
+        hi = [r["cell_base_high"][k] for r in res]
+        ax.fill_between(x, lo, hi, color=style.C[0], alpha=0.25, lw=0, label="cell, run 2's 3-D field (band edges)")
+        ax.plot(x, [r["cell_base_nominal"][k] for r in res], color=style.C[0], lw=2, marker="o", ms=5,
+                label="cell, run 2's 3-D field (band midpoints)")
+        ax.plot(x, [r["X_exit"][k] for r in res], color=style.INK2, lw=1.5, ls="--", label="tube exit (no cell chemistry)")
+        ax.plot(x, [r["flat_0.2s_750C"][k] for r in res], color=style.C[1], lw=2, marker="s", ms=5,
+                label="flat 0.2 s at 750 C (sweeps' nominal)")
+        ax.set_yscale("log")
+        ax.set_title(f"{style.LABEL[k]} at the catalyst", loc="left")
+        ax.set_xlabel("preheat setting (C)")
+    axs[0].set_ylabel("mole fraction")
+    hand, lab = axs[0].get_legend_handles_labels()
+    fig.legend(hand, lab, loc="center left", bbox_to_anchor=(0.765, 0.5), fontsize=9)
+    fig.suptitle("The cell barely treats the gas: the preheater sets what reaches the catalyst",
+                 x=0.07, ha="left", y=0.985, fontsize=12)
+    fig.text(0.07, 0.905, "CRECK, BYU feed 1200 sccm, coupon 750 C. Cell: mean time per parcel in each temperature band "
+             "(run 2, cell3d summary_base-m4).", fontsize=9, color=style.INK2)
+    _save(fig, "cell_exposure.png")
+
+
 if __name__ == "__main__":
     style.apply()
-    for f in (fig_validation, fig_dose, fig_axial, fig_cfd, fig_uncertainty, fig_oxygen):
+    for f in (fig_validation, fig_dose, fig_axial, fig_cfd, fig_uncertainty, fig_oxygen, fig_cell):
         try:
             f()
         except Exception as e:  # report and continue with the others
