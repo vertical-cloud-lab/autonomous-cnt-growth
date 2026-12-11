@@ -331,7 +331,9 @@ Sets added after batch 4 carry their maker's checks (each file's `verified` line
   emittance (directional, not hemispherical), Wang 2011's tilted-sphere geometry and Lenert 2014's
   page. `thermal/graphite_cp_janaf.csv` regenerates byte-identical from a fresh NIST download.
   Mizuno 2009's printed pages were pinned, and its SI (Fig. S1, Table S1) read, from Internet Archive
-  copies of the pnas.org PDFs, because PMC's PDF links return a download challenge page.
+  copies of the pnas.org PDFs, because PMC's PDF links return a download challenge page; the two
+  height-series rows gained their 5-12 um band from SI Fig. S1, and the reflectance rows Table S1's
+  incidence angles and band averages.
 - **Their maker's checks only, so far:** none.
 
 ## What is still missing
