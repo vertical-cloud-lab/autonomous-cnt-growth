@@ -12,7 +12,7 @@ reconstruction_run: 13 (2026-12-10)
 identity: 'Lesker''s title "VALVE,RIGHT-ANGLE,PVPK,PV40PKA AL,EP,BELLOWS SEALED" is the Edwards PVPK range; the earlier model''s "Pfeiffer PV 40
   PKA" was wrong. Lesker sells it without the optional solenoid control valve ("Solenoid Kit Included: No"), with a single microswitch'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   manual: 'https://www.idealvac.com/files/manuals/EdwardsValvesC411-11-885_InstructionManual.pdf (Edwards C411-11-885 Issue H, PVPK valves:
     Table 2 and Figure 3 dimensions, section 2 technical data, 3.3 and 3.4 connections, Figure 2 section)'
   spec_table: https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000
@@ -120,7 +120,8 @@ still_guessed:
 - which Table 2 or CAD height the delivered valve has (the default follows Table 2)
 render: render.png, made by cad/library/render_library.py (run 13)
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/C41411000/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
-  files: []
+  terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "c41411000.stp", sha256: e9ab43636fedd436ebe756a6ee8b2a1637576d5f99bb1435a45e8a6ba8641484, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, 0.0, 36.457]}, build_kwargs: {heights: "cad", neck_od: 45.0}}
+fidelity_note: "Compared with build(heights='cad', neck_od=45.0), the CAD-true variant: there the box matches within 0.01 % and the KF40 ports, port faces and pilot port match. The default build follows Edwards' Table 2 instead (connector top 1.69 and indicator top 3.27 lower than the file, pilot port 0.33 and 0.20 off) with necks 2.0 thinner by choice, as this file says. The connector's section differs by 3.7 mm (cable-gland detail), and the file models an internal recess at the body-actuator parting line that ours fills. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

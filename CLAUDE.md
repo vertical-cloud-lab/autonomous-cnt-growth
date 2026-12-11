@@ -106,6 +106,13 @@ Every run starts with the private `vertical-cloud-lab/cnt-vendor-cad` cloned int
 fidelity checks; never commit, upload, quote or publish them, and render with one only if its maker's
 terms allow. To add files, list them in `cad/library/MANUAL_DOWNLOADS.md` for Sterling's local session.
 
+**Lesker sign-in** (`LESKER_USERNAME` / `LESKER_PASSWORD`): Sterling's Kurt J. Lesker account, for downloading
+VacuCAD STEP/DXF files from Lesker part pages ("Log in to download files"). Sign in through the headed browser
+on the Pi tunnel (blocked-site-search skill), read the values from the environment inside the script, and never
+print them, pass them as arguments or screenshot a filled form. Download one part at a time into
+`cad/vendor-cache/kurt-j-lesker/<part>/`, use the files only for checks, and never commit or publish them. Stop
+at a captcha or a code prompt and report it; don't retry sign-ins in a loop.
+
 ## YouTube uploads (renders, animations, build videos)
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` uploads to the **BYU Vertical Cloud Lab** channel; it can't edit,
@@ -130,6 +137,37 @@ from Sterling's earlier Whisper work (`sgbaird/byu-finances`, `scripts/recorder/
 - An **intent and context correction** pass fixes mishearings using what the speaker clearly meant and
   what the project is about (names, instruments, acronyms), and flags every guess in a table instead of
   silently changing meaning.
+
+## BYU supercomputer (ORC)
+
+A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
+`.github/workflows/claude.yml`: a session with an open SSH connection to BYU's Office of Research Computing. The run
+waits in the `byu-rc` environment until he approves it, then asks him in the thread for a verification code and logs in
+with the environment's password. The session gets the open connection, never the password, and needs none. The job is
+copied from digital-alloy-lab and byu-vcl; byu-vcl has the worked helper: `hpc/byu_rc/orc.sh` and its README there show the setup, a CPU job
+array, a GPU job, status polling and fetching results, and are the pattern to follow here. Name the handle in words
+only: never write it with its at-sign in a comment, commit or file (the job's own `contains()` checks are the one
+exception).
+
+- Run commands as `ssh orc 'bash -lc "<command>"'`. The login shell (`-lc`) is what puts `sbatch`, `squeue` and
+  `module` on the PATH. It also prints a banner of tips on stdout first, whose color codes run into your command's
+  first line, so match what you need in the output rather than taking whole lines.
+- Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
+  session. Do not try to log in yourself, and do not ask for the password or a code.
+- Keep this repo's work on ORC in `~/cnt_hpc`, with a partial clone of this repo in `~/autonomous-cnt-growth`, apart from
+  byu-vcl's `~/byu-vcl` and `~/vcl_hpc`.
+- What byu-vcl's first run found (2026-12-06): CPU jobs with no constraint land on partition `m8` (older Intel Xeons);
+  `CONSTRAINT=zen3` asks for the AMD nodes on `m12`. GPU jobs ran on `m13l` (NVIDIA L40S, 46 GB), whose nodes have
+  NVIDIA's Vulkan and EGL drivers. Set no QOS and let ORC choose: the `test` QOS takes at most 3 submitted jobs per
+  user, and the L40S partition accepts only the `gpu`, `gstandby` and `standby` QOSes. Docker is not available on the
+  nodes, so a job that runs in Docker on a runner (OpenFOAM, for example) needs another way in; check `module avail`
+  first.
+- Bring results back with `scp orc:cnt_hpc/<path> <dest>` and commit them on the thread's branch.
+- The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
+  tables) and leave out the ORC username, home directory paths and the numeric user ID (`/run/user/<uid>`): write
+  `~/...`, and never print `~/.ssh/config`, which holds the username.
+- Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
+- The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
 
 ## `@claude-super`
 

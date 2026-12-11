@@ -28,10 +28,24 @@ sys.path.insert(0, str(HERE))
 import libcad as L  # noqa: E402
 
 
+def _parts(shapes: list) -> list:
+    """The solids, or the shapes themselves for a surface file. A solid far smaller than the file (Lesker's
+    CV0150SVQF: the body is open shells, plus one 4 mm solid) does not make the file solid."""
+    import cadquery as cq
+    solids = [s for sh in shapes for s in sh.Solids()]
+    def size(xs):
+        b = cq.Compound.makeCompound(xs).BoundingBox()
+        return max(b.xlen, b.ylen, b.zlen)
+    finite = [sh for sh in shapes if size([sh]) < 1e5]                # not unbounded construction planes
+    if solids and finite and size(solids) < 0.2 * size(finite):
+        return finite
+    return solids or shapes
+
+
 def _bb(wp):
     import cadquery as cq
     shapes = [v for v in wp.vals() if isinstance(v, cq.Shape)]
-    solids = [s for sh in shapes for s in sh.Solids()] or shapes      # free points or curves in a vendor file
+    solids = _parts(shapes)                                            # free points or curves in a vendor file
     big = lambda s: max(s.BoundingBox().xlen, s.BoundingBox().ylen, s.BoundingBox().zlen) > 1e5  # noqa: E731
     shapes = [s for s in solids if not big(s)] or solids               # unbounded construction planes saved as
     bb = cq.Compound.makeCompound(shapes).BoundingBox()
@@ -45,7 +59,7 @@ def _bb(wp):
 def _solids(wp):
     import cadquery as cq
     shapes = [v for v in wp.vals() if isinstance(v, cq.Shape)]
-    solids = [s for sh in shapes for s in sh.Solids()] or shapes
+    solids = _parts(shapes)
     keep = [s for s in solids if max(s.BoundingBox().xlen, s.BoundingBox().ylen, s.BoundingBox().zlen) < 1e5]
     return cq.Compound.makeCompound(keep or solids)
 
@@ -104,9 +118,7 @@ def datum_check(datums, drawn, vend, d_bb) -> list[dict]:
     """
     import cadquery as cq
     def solids(wp):
-        sh = [v for v in wp.vals() if isinstance(v, cq.Shape)]
-        so = [x for y in sh for x in y.Solids()] or sh
-        return so
+        return _parts([v for v in wp.vals() if isinstance(v, cq.Shape)])
     sv, sd = solids(vend), solids(drawn)
     big = max(d_bb[1] - d_bb[0], d_bb[3] - d_bb[2], d_bb[5] - d_bb[4])
     def section(so, k, c):

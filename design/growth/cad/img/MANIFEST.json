@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:51:21Z",
-  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
+  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -49,5 +49,5 @@
       "sha256": "7f89737fae40afc4b5131b67ad755753cc2fabba153ef10a51ac1e127e817eff"
     }
   ],
-  "rewritten": "manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
 }

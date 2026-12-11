@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:51:12Z",
-  "git_commit": "f6e5b7a92ef57174b90964e824ede7a8a10b7e74",
+  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
@@ -84,5 +84,5 @@
     "assembly.mp4": "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
     "superseded": "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
   },
-  "rewritten": "manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

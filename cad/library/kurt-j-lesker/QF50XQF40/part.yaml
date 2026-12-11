@@ -22,8 +22,7 @@ reconstruction:
   volume_mm3: 27341.4
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf50xqf40.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -149,6 +148,9 @@ hand_offs:
   shortens by 3.30 mm: build(**CAD_TRUE) gives that version; measure the part on arrival'
 render: render.png (cad/library/render_library.py at 915c5d0)
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign
-    in'
-  files: []
+  terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "qf50xqf40.stp", sha256: ed943d15a7510064163893c4a130f37652c943f6d6c24c8803272137c3404869, fidelity_only: "3.30 mm shorter than Lesker's drawing and spec table, which the models' stacks follow (the mechanical model's qf50x_cad_true option draws the file's length); asked in the Lesker questions draft", to_part_frame: {translate: [0.0, 0.0, 2.54]}, build_kwargs: {length: 39.878, bore: 34.798}}
+    - {file: "qf50xqf40.dxf", sha256: 0a74b2f989a69902b988aaecfdca7315f8ab36787df107854d2443565417d487, kind: 2D drawing}
+fidelity_note: "Compared with build(length=39.878, bore=34.798), the CAD-true variant: Lesker's STEP, like its 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) its drawing and spec table give. The default keeps 43.18 until Lesker says which one ships (asked in outreach/growth/kurt-j-lesker-vacucad-questions.txt). (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

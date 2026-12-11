@@ -22,8 +22,7 @@ reconstruction:
   volume_mm3: 32080.8
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf40xvc100.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -137,7 +136,8 @@ hand_offs:
 - 'growth model: x_seal0 uses B = 50.267 (Lesker''s CAD) instead of the page''s 50.8'
 render: render.png (cad/library/render_library.py at 915c5d0)
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign
-    in; a person with a lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/QF40XVC100/ and list
-    it under vendor_cad.files (file, sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction'
-  files: []
+  terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
+  cache_note: "Downloaded 2026-12-11 (issue 45) in a headed browser signed in with Sterling's lesker.com account, and handed to Sterling encrypted (release vendor-cad-lesker-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build('auto') keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "qf40xvc100.stp", sha256: b3a449f85888fada48397defb672e7ca1151098e981713d5d3c221f024f58a08, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, 0.0, -2.54]}}
+    - {file: "qf40xvc100.dxf", sha256: 6b9a9acc6ac7e32955152c110b8d51efe7d3411d87b50820d942373a29b1f8c9, kind: 2D drawing}

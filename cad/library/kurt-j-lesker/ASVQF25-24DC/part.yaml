@@ -9,7 +9,7 @@ units: mm
 frame: axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70 facing +x, axis at z = 70; hex flats face +-x, corners
   on +-y; bonnet boss top at z = 144; solenoid on top toward -x
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  vendor_step: "none offered: the part page has no VacuCAD file (checked signed in, 2026-12-11, issue 45; asked in the Lesker questions draft)"
   drawing: https://www.lesker.com/part/api/ASVQF25-24DC.svg
   spec_table: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
   own_model: build.py reconstruction(); every number below
@@ -155,7 +155,5 @@ still_guessed:
 - the solenoid (the video unit has its coil off) and the pilot passages
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/ASVQF25-24DC/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in the Lesker questions draft (outreach/growth/kurt-j-lesker-vacucad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/ASVQF25-24DC/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []

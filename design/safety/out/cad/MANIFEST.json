@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:49:53Z",
-  "git_commit": "850b8bf21d8df5bee17b8f39d31384232e2ef466",
+  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -137,5 +137,5 @@
       "sha256": "e286f3d568b4f87e6e1888cdd9de0fa68d7cd3a25bd76835526ca84cb927cd41"
     }
   ],
-  "rewritten": "manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at 46ee2ab with the robotics and safety changes not yet committed; those sources were committed unchanged in ddf279b, together with these outputs. Since then libcad changed only in its vendor-file path (unused under CNT_VENDOR_CAD=off) and 2283T1 only in its fidelity note's wording, which the sheet does not print. model.py writes the layout STEP gzipped (safety_layout_revB.step.gz)."
+  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since 850b8bf only cad/library/libcad.py changed among the sources, in its vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only); these outputs are made with CNT_VENDOR_CAD=off and no build.py changed; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at 46ee2ab with the robotics and safety changes not yet committed; those sources were committed unchanged in ddf279b, together with these outputs. Since then libcad changed only in its vendor-file path (unused under CNT_VENDOR_CAD=off) and 2283T1 only in its fidelity note's wording, which the sheet does not print. model.py writes the layout STEP gzipped (safety_layout_revB.step.gz)."
 }
