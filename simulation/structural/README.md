@@ -34,11 +34,15 @@ bearing and mass bounds; [`out/study.md`](out/study.md)) or the damping bounds (
 | Cell against the furnace bore under a 500 N robot collision (tube clearance 0.5 mm radial) | 0.71 mm: the tube is pinched; 41 MPa if the seal holds its angle, 6 times quartz's 6.8 MPa design stress | 0.31 mm: no contact |
 | Ringing after a 150 N hand-off push, down to 1 um at the substrate (one mode decaying at 2 % damping; 0.5 to 5 %; estimate) | 15 s at 4.0 Hz (6 to 61 s) | 2 s at 20.7 Hz (0.8 to 8 s) |
 | Free-standing tipping (ASCE 7-22 demand on a slab on grade: 0.32 to 0.62 g) | 0.28 g front to back: the bench tips | anchored: at most 437 N of uplift and 261 N of shear per foot on grade, 1085 N and 572 N on an upper floor |
+| Bracket screw tension at the worst joint (one M6 and T-nut per gusset leg; joint moment over a 17.5 mm arm, 15 to 30 mm; [`out/bolt_loads.md`](out/bolt_loads.md)) against item's 1,750 N permissible groove pull-out | 1.69 kN in a 500 N collision (0.98 to 1.97); 1.51 kN leaning sideways; over 1.75 kN at 6 joints at 0.62 g and at 8 in a base bump | at most 0.41 kN (seismic 1.36 g), 1.5 kN in a base bump; brace screws (two per end) at most 0.26 kN in a collision and 0.71 kN at 1.36 g |
 | SEFA 8-M (600 lb on the deck, 200 lb on the shelf) | 0.43 mm and 0.51 mm against 2.04 mm and 4.08 mm: pass | 0.35 mm and 0.49 mm: pass |
 | Largest rail stress, dead load and service loads (leaning 890 N, hand-off 150 N) | 27 MPa, against a 6560-T6 yield of at least 110 MPa (low-confidence source) | 26 MPa (the same front rail under a person leaning on it) |
 | Mobile base bump at 0.3 m/s (accident bound, B1) | 1268 N, 19 mm, 81 MPa in a rail | 6.6 kN, 3.1 mm, 83 MPa: the stiffer bench stops the base harder, so dock slowly and put a bumper or stop on the bench |
 
 Strength is not the problem: dead load and people leave the rails and plates at a quarter of yield or less. The
+bracket screws are the weak link of the bench as designed: they reach the slot's pull-out rating in a collision
+and pass it in an earthquake or a bump; once braced, the diagonals carry those loads and the joints see a quarter
+of it. The
 problems are stiffness at the robot's hand-off, the quartz tube's clearance in a collision, tipping in an
 earthquake and, below, vibration at the camera. Statics tables: [`out/statics.md`](out/statics.md) and
 [`out/statics_recommended.md`](out/statics_recommended.md); seismic, SEFA and tube: [`out/checks.md`](out/checks.md).
@@ -174,7 +178,7 @@ motor speed; the margin comes from small forces and the isolation above.
   [`study.py`](study.py): uncertainty sweep and design options; [`study_recommended.py`](study_recommended.py):
   the same sweep on the braced bench. [`vib.py`](vib.py): floor and pump vibration.
   [`vib_convergence.py`](vib_convergence.py): modes and frequency grid.
-  [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`probe_vibration.py`](probe_vibration.py): force on the
+  [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`bolt_loads.py`](bolt_loads.py): bracket and brace screws. [`probe_vibration.py`](probe_vibration.py): force on the
   in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
   [`crosscheck_opensees.py`](crosscheck_opensees.py): the same model in OpenSees.
 - [`plots.py`](plots.py), [`fig_spectrum.py`](fig_spectrum.py), [`render_meshes.py`](render_meshes.py),
@@ -249,6 +253,7 @@ $P study.py                    # out/study.{json,md}                            
 $P study_recommended.py        # out/study_recommended.{json,md}                       (2 min)
 $P vib.py                      # out/vib.{json,md}                                     (1 min)
 $P checks.py                   # out/checks.{json,md}                                  (9 s)
+$P bolt_loads.py               # out/bolt_loads.{json,md}                              (30 s)
 $P probe_vibration.py          # out/probe_vibration.{json,md}                         (1 min)
 $P handcalc.py                 # out/handcalc.{json,md}                                (seconds)
 $P crosscheck_opensees.py      # out/crosscheck_opensees.{json,md}                     (4 min)

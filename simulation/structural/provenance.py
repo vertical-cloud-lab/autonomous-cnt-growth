@@ -27,7 +27,7 @@ MAKERS = {
     "study.json": "study.py", "study.md": "study.py", "study_recommended.json": "study_recommended.py",
     "study_recommended.md": "study_recommended.py", "provenance.json": "provenance.py", "vib.json": "vib.py", "vib.md": "vib.py",
     "vib_convergence.json": "vib_convergence.py", "vib_convergence.md": "vib_convergence.py",
-    "checks.json": "checks.py", "checks.md": "checks.py", "probe_vibration.json": "probe_vibration.py",
+    "checks.json": "checks.py", "checks.md": "checks.py", "bolt_loads.json": "bolt_loads.py", "bolt_loads.md": "bolt_loads.py", "probe_vibration.json": "probe_vibration.py",
     "probe_vibration.md": "probe_vibration.py", "handcalc.json": "handcalc.py", "handcalc.md": "handcalc.py",
     "crosscheck_opensees.json": "crosscheck_opensees.py", "crosscheck_opensees.md": "crosscheck_opensees.py",
     "fig_image_spectrum.png": "fig_spectrum.py", "fig_image_spectrum.json": "fig_spectrum.py",
