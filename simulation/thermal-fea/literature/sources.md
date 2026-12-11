@@ -585,3 +585,16 @@ The SCHOTT "Technical Glasses" brochure copies on hand are truncated (32 KB and 
 | WebSearch | `sapphire single crystal thermal conductivity versus temperature 300 K 400 K W/mK flexural strength MPa data sheet Kyocera` | 2026-12-11 | 10 | Kyocera catalog PDF |
 | WebFetch, then pypdfium2 text | Kyocera single-crystal sapphire catalog PDF (kept in /tmp, not committed) | 2026-12-11 | 8 pages | `kyocera_sapphire` (p. 4 table) |
 | WebFetch | accuglassproducts.com sapphire CF viewports | 2026-12-11 | 200 | `accuglass_sapphire_vp` |
+
+### Sapphire viewport parts on 4.50 in. CF (2026-12-11, about 10:00 UTC)
+
+| Engine | Query or URL | Date | Results | Used for |
+|---|---|---|---|---|
+| WebSearch | `4.5" CF sapphire viewport zero length part number 2.5" diameter view` | 2026-12-11 | 18 | No 2.5 in. view sapphire viewport on 4.50 in. CF found; MPF A8007-4-CF (1.94 in. view) in a GlobalSpec listing |
+| WebSearch | `Accu-Glass sapphire viewport CF 4.50 part number brazed` | 2026-12-11 | 16 | Accu-Glass CF sapphire page (1.44 and 1.94 in. view on 4.50 in. CF); MDC 9712003 (1.50 in. lens) and 9712004 (2.00 in. lens) |
+| WebFetch | mdcprecision.com 9712004 and 9712003 product pages | 2026-12-11 | 404, 404 | nothing; candidates stay unverified (HANDOFF item 9) |
+
+### Fused-quartz heat-shield disc (2026-12-11, about 09:30 UTC)
+
+No new searches: the disc's clear band (to about 3.5 to 4 um, low OH), alpha E and design tensile strength come
+from `properties.yaml` (`fused_quartz`: Momentive and Heraeus entries).

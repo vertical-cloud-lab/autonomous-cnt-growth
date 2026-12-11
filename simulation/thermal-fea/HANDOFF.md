@@ -44,7 +44,11 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >      (under 5 % at a 1200 C set point). It heats at most
 >      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
 >      viewports are catalog items (Accu-Glass, 350 C bake); the 4.5 in. size and price are not checked. This
->      fixes the stress and the ramp without moving parts;
+>      fixes the stress and the ramp without moving parts. Search results list sapphire viewports on 4.50 in. CF
+>      with 1.44 to 2.00 in. view or lens diameters: Accu-Glass (1.44 and 1.94 in.), MDC 9712003 and 9712004, and MPF
+>      A8007-4-CF. Those pages were not opened (the MDC pages returned 404), so none of these is verified or priced.
+>      Their windows are smaller than the modeled 2.5 in. disc and may be thinner, which move the stress in opposite
+>      directions; the margin (under 5 % of strength) leaves room, but check the chosen part's size;
 >    - accept it with a rim thermocouple and slower ramps near the end of the heat-up: not advised, the margin is
 >      negative.
 >
