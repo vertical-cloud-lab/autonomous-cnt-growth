@@ -270,6 +270,10 @@ def status_of(m: dict) -> tuple[str, list, list]:
         if s["exceptions_used"]:
             excused.append(f"surface: {', '.join(s['exceptions_used'])} ({100 * s['excepted_share']:.1f} % of the area)")
     st = "FAIL" if misses else ("explained" if excused else "pass")
+    art = (s or {}).get("mesh_artifacts") or {}
+    if art.get("vendor_triangles"):                 # a note, not an exception: the status stands
+        excused.append(f"{art['vendor_triangles']} vendor mesh triangle(s) cutting across their face dropped "
+                       f"({art['vendor_area_mm2']:.1f} mm2)")
     return st, misses, excused
 
 

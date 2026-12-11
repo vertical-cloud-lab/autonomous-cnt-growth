@@ -443,9 +443,40 @@ def all_planes(shape) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ surface deviation
+OFF_SURFACE = 0.01   # mm: a mesh node farther than this from its own analytic face is a triangulation artifact
+
+
+def _residual(s, t: int, P):
+    """Distance of points P (n x 3) from the analytic surface of the adaptor s (type id t), or None (not analytic)."""
+    if t == 0:
+        pl = s.Plane()
+        o, n = pl.Location(), pl.Axis().Direction()
+        return np.abs((P - (o.X(), o.Y(), o.Z())) @ np.array((n.X(), n.Y(), n.Z())))
+    if t not in (1, 2, 3, 4):
+        return None
+    g = (s.Cylinder, s.Cone, s.Sphere, s.Torus)[t - 1]()
+    ax = g.Position()
+    o, dd = ax.Location(), ax.Direction()
+    o, dd = np.array((o.X(), o.Y(), o.Z())), np.array((dd.X(), dd.Y(), dd.Z()))
+    v = P - o
+    a = v @ dd
+    rho = np.linalg.norm(v - np.outer(a, dd), axis=1)
+    if t == 1:
+        return np.abs(rho - g.Radius())
+    if t == 3:
+        return np.abs(np.linalg.norm(v, axis=1) - g.Radius())
+    if t == 4:
+        return np.abs(np.hypot(rho - g.MajorRadius(), a) - g.MinorRadius())
+    al = g.SemiAngle()                                  # cone: radius RefRadius + a tan(SemiAngle) along the axis
+    return np.abs((rho - g.RefRadius()) * math.cos(al) - a * math.sin(al))
+
+
 def mesh_faces(shape, lin: float = LIN_DEFL, ang: float = 0.25):
     """Triangulate a shape; per face (TopExp map order): nodes (n x 3), triangles (m x 3, 0-based), surface type id,
-    torus minor radius (or 0)."""
+    torus minor radius (or 0). Triangles with a corner more than OFF_SURFACE, or a centroid more than 3 deflections,
+    from the face's own plane, cylinder, cone, sphere or torus are triangulation artifacts (OCC sometimes spans a trimmed
+    cylinder with triangles that cut across its bore) and are dropped; mesh_faces.dropped holds the last call's count
+    and area."""
     from OCP.BRep import BRep_Tool
     from OCP.BRepAdaptor import BRepAdaptor_Surface
     from OCP.BRepMesh import BRepMesh_IncrementalMesh
@@ -457,7 +488,7 @@ def mesh_faces(shape, lin: float = LIN_DEFL, ang: float = 0.25):
     BRepMesh_IncrementalMesh(shape.wrapped, lin, False, ang, True)
     fmap = TopTools_IndexedMapOfShape()
     TopExp.MapShapes_s(shape.wrapped, TopAbs_FACE, fmap)
-    out = []
+    out, dropped = [], [0, 0.0]
     for i in range(1, fmap.Extent() + 1):
         f = TopoDS.Face_s(fmap.FindKey(i))
         s = BRepAdaptor_Surface(f)
@@ -476,8 +507,22 @@ def mesh_faces(shape, lin: float = LIN_DEFL, ang: float = 0.25):
         tris = np.empty((tri.NbTriangles(), 3), dtype=np.int64)
         for k in range(1, tri.NbTriangles() + 1):
             tris[k - 1] = tri.Triangle(k).Get()
-        out.append((nodes, tris - 1, t, minor))
+        tris -= 1
+        res = _residual(s, t, nodes)
+        if res is not None and len(tris):
+            cen = _residual(s, t, nodes[tris].mean(axis=1))      # a triangle cutting across its face (corners on it)
+            badt = (res[tris] > OFF_SURFACE).any(axis=1) | (cen > max(OFF_SURFACE, 3 * lin))
+        if res is not None and len(tris) and badt.any():
+            p0, p1, p2 = nodes[tris[badt, 0]], nodes[tris[badt, 1]], nodes[tris[badt, 2]]
+            dropped[0] += int(badt.sum())
+            dropped[1] += float(0.5 * np.linalg.norm(np.cross(p1 - p0, p2 - p0), axis=1).sum())
+            tris = tris[~badt]
+        out.append((nodes, tris, t, minor))
+    mesh_faces.dropped = tuple(dropped)
     return out
+
+
+mesh_faces.dropped = (0, 0.0)
 
 
 def _stack(faces):
@@ -613,7 +658,9 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
     """Max and RMS distance from the vendor's faces to ours (and ours to the vendor's, reported), split into mating faces
     and the rest, with exceptions removed from the gated maxima."""
     fv = mesh_faces(vend_shape)
+    dropped_v = mesh_faces.dropped
     fd = mesh_faces(drawn_shape)
+    dropped_d = mesh_faces.dropped
     Vv, Fv = _stack(fv)
     Vd, Fd = _stack(fd)
     area = 0.0
@@ -650,7 +697,9 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
                excepted=stat(exm & ~contact), excepted_share=float(exm[uni].mean()) if uni.any() else 0.0,
                contact=stat(contact), contact_share=float(contact[uni].mean()) if uni.any() else 0.0,
                mating_share=float(mating[uni].mean()) if uni.any() else 0.0,
-               exceptions_used=[e.get("what") or e.get("reason") for e in used])
+               exceptions_used=[e.get("what") or e.get("reason") for e in used],
+               mesh_artifacts=dict(vendor_triangles=dropped_v[0], vendor_area_mm2=round(dropped_v[1], 3),
+                                   ours_triangles=dropped_d[0], ours_area_mm2=round(dropped_d[1], 3)))
     # the reverse direction (ours to the vendor's), reported only
     pts2, fid2, uni2 = sample(fd, spacing, seed=1)
     d2 = distances(Vv, Fv, pts2)
