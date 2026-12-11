@@ -1,15 +1,23 @@
 {
-  "generated_utc": "2026-12-11T08:30:21Z",
-  "git_commit": "697ba41b8e24d5e181f5faa4f3c61ab3edbb5e85",
+  "generated_utc": "2026-12-11T08:37:02Z",
+  "git_commit": "0c431242ab1a393b2a84cc08b276a4fb1b322cdd",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
     "simulation/gas-chemistry/literature/validation_data",
     "simulation/cfd/out/profiles.csv",
     "simulation/cfd/cell3d/out/summary_base-m4.json",
-    "simulation/cfd/cell3d/out/summary_purge200-m4.json"
+    "simulation/cfd/cell3d/out/summary_purge200-m4.json",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g0.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g1.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-coarse.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-fine.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gauss085.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap03.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap07.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium.csv"
   ],
-  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
+  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cfd_variants.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -50,6 +58,16 @@
       "path": "cfd_rerun/cfd_rerun.json",
       "bytes": 240669,
       "sha256": "57da59e59e020068cddc71460e7aea7ed00c823362c70210b476e3fa8264d4c8"
+    },
+    {
+      "path": "cfd_rerun/tube_variants.csv",
+      "bytes": 4060,
+      "sha256": "ddf84799135bfa21bb3e01a477763bbf1122e74a2137d7e49ae290c83604785b"
+    },
+    {
+      "path": "cfd_rerun/tube_variants.json",
+      "bytes": 45732,
+      "sha256": "c4a9142f88f7a4afdbf037a9a5b5b5a156b8d43e49e9b84170dd763ad7b07e1a"
     },
     {
       "path": "convergence.json",
@@ -98,8 +116,8 @@
     },
     {
       "path": "figures/uncertainty_750C.png",
-      "bytes": 139791,
-      "sha256": "b061d0d800409bd05f9f1119e88da755b6079d2056fb6a96e77af4bee19368a1"
+      "bytes": 158869,
+      "sha256": "8c99e840860a6fc1725f70d4c9767bc55e40eb77fbcd13be442172aac93b46bd"
     },
     {
       "path": "figures/validation_parity.png",
@@ -233,8 +251,8 @@
     },
     {
       "path": "uncertainty_750C_1200sccm.csv",
-      "bytes": 1139,
-      "sha256": "88a29b82ccd98d13ff3311d0fe7f3d3a8bd912526e25bfdcce26c9207b765f0d"
+      "bytes": 1384,
+      "sha256": "e06e32007230cb7fe7ae1dc32b2fca2c40094ad6f31851a8c215d6c8e8d39465"
     },
     {
       "path": "validation/V1.json",
