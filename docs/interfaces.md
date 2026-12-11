@@ -26,15 +26,15 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-04 | Window opposite the side viewport (shadow imaging) | **open** | growth and in-situ |
 | IF-05 | Lens working distance through the viewport | fixed in the integration pass (Edmund 62-932, 173 mm) | in-situ |
 | IF-06 | Camera field inside the viewport aperture | pass | in-situ |
-| IF-07 | The cell's single top port | **open**: up to three claimants; the probe now hangs from a KF40 port | growth, in-situ, mechanical |
-| IF-08 | One room for the layouts | **open**: 7 x 6 m vs 7 x 5 m | facility (safety task) |
+| IF-07 | The cell's single top port | **open**: up to three claimants; the probe now hangs from a KF40 port; infiltration adds up to 155 mg to the balance's load (PR 42) | growth, in-situ, mechanical |
+| IF-08 | One room for the layouts | **open**: 7 x 6 m vs 7 x 5 m; the bench needs a slab on grade (PR 42) | facility (safety task) |
 | IF-09 | Growth bench inside both growth enclosures | pass | |
 | IF-10 | Interlock inputs: safety matrix vs control I/O list | fixed in the integration pass | control |
-| IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing | control |
+| IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing, plus 4 from the simulation wave | control |
 | IF-11b | In-situ height stream in the run record | pass | |
 | IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation | safety |
-| IF-13 | Cooling water for the cell | **open**: no chiller in any BOM (not scripted) | growth and facility |
-| IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open** | safety, mechanical |
+| IF-13 | Cooling water for the cell | **open**: sized by the simulation wave (at most about 130 W at 20 C, 0.5 to 1 L/min), no chiller in any BOM (not scripted) | growth and facility |
+| IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open**: the O2 mix makes CO with ethylene present (PR 42) | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
 | IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
@@ -43,7 +43,7 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-21 | Robot loading and gas at the NETZSCH TMA (option M92) | **open** (not scripted): hoist motorized, swivel by hand, 33 deg loading corridor | mechanical with robotics and safety |
 | IF-22 | Thermocouple plug and jack inside the KF50 tee | **open** (not scripted): mated length 47.65 mm, 180 C limit | mechanical (in-situ probe) |
 | IF-23 | Mass flow controller cable (Alicat DB9M) | **open** (not scripted): pinout recorded, about 60 mm for the hood and bend | growth with control |
-| IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line | in-situ with growth |
+| IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line; the structural FEA proposes carrying it from the cell stands (PR 42) | in-situ with growth |
 
 ## 2. Fixed at integration
 
@@ -161,12 +161,25 @@ its own closed tube. Its NW10 purge inlet's sealing face is at X 21.74, Y 8.67, 
 The GSO-100 load cell in the probe's KF50 tee (run 7) is 34.29 x 22.86 x 16.00 mm (23.01 mm over its labels)
 with a low cable exit toward -y and a 25 mm cable stub, which the tee has to take.
 
+**Since the simulation wave (PR 42, run 7, simulation):** carbon infiltration adds about 50 mg (300 um forest)
+to 155 mg (1 mm forest) on 1 cm2, so the balance needs its +/-500 mg range (DEC-412, REQ-407), and the hanging
+carrier, hook and chip must stay under the head's 5 g capacity less the infiltrated mass: the 44 x 32 x 1.6 mm
+quartz growth carrier alone is about 5 g, so the balance needs a lighter hanging carrier. The head's movement is
+rated to 80 C, so the hang-down needs a standoff from a 900 C chip.
+
 ### IF-08 The room
 
 The safety layout ([`design/safety/cad/model.py`](../design/safety/cad/model.py)) draws a 7 x 6 m
 room (42 m2, at least the 40 m2 of REQ-930); the robotics cell ([`design/robotics/cad/model.py`](../design/robotics/cad/model.py))
 draws 7 x 5 m. The growth bench (1470 x 642 mm) fits both tasks' growth enclosures (IF-09). The room
 is BYU's to assign (Rob's facility question); both models then take its dimensions.
+
+**Since the simulation wave (PR 42):** the growth bench should stand on a slab on grade (VC-D or better). On an
+upper floor at the VC-A limit every vibration number rises about eight times: the height camera's image moves
+9.6 um RMS as designed (REQ-401 asks 2 um) and the in-situ probe sees 0.88 mN RMS per 10 g of moving mass
+(run 4, `simulation/structural/out/vib.md`, `probe_vibration.md`). The at-line compression station needs VC-C
+or its own isolation (run 10 H6, from Amick et al. 2005; the mapping from resolution to curve is agent-derived).
+Measure the floor at the chosen spot for a day with an accelerometer before the build.
 
 ### IF-10 Interlock inputs
 
@@ -186,6 +199,10 @@ in-situ mass during growth (`mass_ug`, science-case configuration) and the mecha
 during growth (`probe_force`). Side-view images go in by reference (the format's own open question 3).
 Each is a new key or stream, which the format allows in a minor version.
 
+**Since the simulation wave (PR 42):** four more. Infiltration needs `infiltration_preheater_on` (bool) and the
+derived `t_seal_s` and `fill_fraction_at_seal` for the paired preheater experiment (run 7, DEC-411); and the gas
+analysis needs a stream per recipe step (`gas_ppm` by species, REQ-314; run 3).
+
 ### IF-12 Purge volume
 
 [`design/safety/safety_calcs.py`](../design/safety/safety_calcs.py) times the purge before flammable
@@ -201,12 +218,29 @@ The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips
 no BOM has a chiller and the facility file assumed one came with "the growth task's furnace package".
 **Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
 
+**Sized by the simulation wave (PR 42; simulation, two independent models):**
+
+- Thermal FEA (run 1): heat to the coil 28 W at a 550 C set point, 46 W at 750 C and 68 W at 950 C with the copper
+  tube wound bare; 82 W if bonded, 94 W with sooted walls, 105 W with the heater at 1200 C; two to four turns on the
+  stage arm (for the PEEK connector, DEC-334) add 12 to 24 W, to 129 W at most. At 1 L/min of 20 C water the rise is
+  1.9 K or less. Without the coil every seal still stays inside its rating; the coil lowers the PEEK connector by
+  20 K and the glass by 17 K.
+- Power and utilities (run 5): 51 W mean and 105 W peak on the REQ-310 cycle (Monte Carlo P95 126 W), 127 W while
+  infiltrating at 900 C; the G50 coil drops 26 to 41 kPa at 1 L/min.
+- So: a recirculating chiller rated 200 W or more at 20 C, or process water at 0.5 to 1 L/min. A thermoelectric
+  unit adds 0.3 to 0.6 kW to the room and a compressor unit 0.5 to 0.95 kW (run 5, `data/options.csv`). How the two
+  models compare is in [`simulation/integration/`](../simulation/integration/README.md).
+
 ### IF-14 Gas set and probe mount (not scripted)
 
 The growth module runs five gases: C2H4, H2, Ar, He and 1 % O2 in Ar, the last burned with H2 in the
 preheater to make water (the Robofurnace method). The safety register covers the flammables and the
 inerts; the deliberate oxidizer-and-fuel mixing in the preheater needs its own line in the hazard
-review. The mechanical in-situ probe's bellows load (rated 22 N axial) and the pressure load on it were
+review. **Since the simulation wave (PR 42, run 3, simulation):** with ethylene in the same stream, most of the
+O2 becomes CO, not water, above about 750 C (39 to 77 % of the dosed oxygen leaves as CO and 28 to 35 % as water):
+burn the O2 in H2 before the ethylene joins, or dose water directly, and measure the water after the preheater
+(REQ-305). The hazard review should list CO as a product, tens to about 1,500 ppm at 25 to 1000 ppm O2 (RISK-925).
+The mechanical in-situ probe's bellows load (rated 22 N axial) and the pressure load on it were
 checked for a horizontal tube end cap; mounted vertically on the top port, its weight adds to the
 load, so the mechanical model re-runs its bellows check in that pose.
 
@@ -273,6 +307,17 @@ its +y edge at y = 300 mm):
 **Options:** add the shelf to the growth BOM and frame (120 x 185.5 x 12.7 mm, about 0.8 kg, from what is left
 of the G71 offcut after the furnace platform); the deck itself cannot widen, since G71's 600 mm already uses the
 24 in. stock's width. Either way the growth model's camera envelope should grow to the real train.
+
+**Since the simulation wave (PR 42, run 4, simulation):** the deck-edge post is the main source of image motion.
+Floor vibration excites the deck's vertical modes (24 to 31 Hz), which rock the post on the deck's edge and move
+the camera's view of the substrate by 9.6 um RMS on a VC-A upper floor (4.9 to 20.5 over the damping bounds) and
+1.2 um on a VC-D slab, against REQ-401's 2 um and REQ-405's 0.5 um. Bracing the bench without moving the camera
+makes it worse (15 um, and 50 um along X), because the cell's sway rises onto the TR6 post's own 22.6 Hz. Proposed
+(DEC-957): a 1 in. stainless pedestal on a stiff bracket carried by the cell stands, so camera and substrate move
+together, whose first mode with the camera train on it is 55 Hz or more (about 1e7 N/m and 3e4 N m/rad), plus an
+in-frame reference edge on the cell: 0.27 um on VC-A and 0.034 um on VC-D. A soft bracket (about 28 Hz) does worse
+than today's post (5 to 12 um; `simulation/structural/out/cam_bracket.md`). The bracket's thermal drift is checked in
+[`simulation/integration/`](../simulation/integration/README.md).
 
 
 ### IF-21 Robot loading and gas at the NETZSCH TMA (option M92, not scripted)
