@@ -170,6 +170,14 @@
       "post_holder_bl"
     ],
     [
+      "post_cam",
+      "post_holder_cam"
+    ],
+    [
+      "post_bl",
+      "post_holder_bl"
+    ],
+    [
       "cf_nut_cam_port_1",
       "cf_stud_cam_port_1"
     ],
@@ -1391,6 +1399,7 @@
   ],
   "allowed_contact_notes": {
     "clamp_setscrew, base_screw_*, cf_nut_*/cf_stud_*": "threaded joints, drawn at the major diameter",
+    "post_cam/post_holder_cam, post_bl/post_holder_bl": "the PH6 holder's spring plunger: its ball nose stands 0.62 mm into the bore (Thorlabs' STEP, issue 48), retracts as the post slides in and then presses on it",
     "bandpass_filter, kg3_filter, retaining_ring, filter_cell, telecentric_lens": "one bench sub-assembly lowered into the clamp together (step 9)"
   },
   "bom_note": "Pack lines (C13 gaskets, C18, C19, C25, C26 screws, C27 nuts, C28 bolt and nut set) are bought by the pack, so check_assembly.py --bom, which counts pieces against BOM quantities, cannot reconcile them; pieces used per build: C13 5 of 10, C18 1 of 25, C19 2 of 25, C25 4 of 25, C26 2 of 25, C27 2 of the pack, C28 18 bolts and 18 nuts of 25 sets."
