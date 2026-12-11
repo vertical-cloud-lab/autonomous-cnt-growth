@@ -257,6 +257,11 @@ The disc meshes only at the medium level, like the filled recess. Results at a s
 | **disc clear to 3.5 um** (best estimate) | **60.9** | **21.0** | **3.87** | 2.94 | 91 to 116 |
 | disc clear to 4.0 um (high side) | 63.9 | 23.9 | 4.41 | 3.34 | 86 to 108 |
 
+![Kodial glass with and without the heat-shield disc](out/figures/window_shield_disc.png)
+
+*Simulation, steady, medium cell mesh ([`viz/shield_figure.py`](viz/shield_figure.py)). Left: the glass's radial
+temperature profile. Right: its sleeve FE peak tension over SCHOTT's generic 4 to 6 MPa; each bar spans that range.*
+
 **The disc's clear band** ([`cell/shield_band.py`](cell/shield_band.py)). Clear fused quartz transmits from the UV to
 about 3.5 to 4 um (Momentive, in [`literature/properties.yaml`](literature/properties.yaml)), and Kodial absorbs above
 about 2.1 um. So a real disc passes 2.1 to 3.5 um light to the glass: 35 % of a 950 C surface's emission and 32 % of a
@@ -430,6 +435,7 @@ python3 simulation/thermal-fea/cell/run.py --level medium --cases heatshield_sw 
 for c in sw35 sw40; do python3 simulation/thermal-fea/stress/viewport_stress.py \
     --field simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield_${c}_T.npz \
     --heat-shield --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity; done
+python3 simulation/thermal-fea/viz/shield_figure.py     # out/figures/window_shield_disc.png
 for c in h2ar60_950_bare_sapphire h2ar60_950_bare_sapphire_sw; do python3 simulation/thermal-fea/stress/viewport_stress.py \
     --field simulation/thermal-fea/out/cell/coarse/${c}_T.npz --analytic-only sapphire; done
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup,cooldown --threads 1     # 15 to 25 min each
@@ -486,6 +492,6 @@ Run times are on the 4-core runner.
 - `out/cell/<level>/*.json`: one per case.
 - `stress/viewport_stress.py`, `out/stress/`: the viewport submodel; `out/stress/analytic/`: the sapphire window's
   free-disc checks.
-- `viz/`: renders, the animation and the window figure (`window_figure.py`).
+- `viz/`: renders, the animation and the window figures (`window_figure.py`, `shield_figure.py`).
 - `out/figures/`: the figures.
 - [`HANDOFF.md`](HANDOFF.md): changes this run proposes outside its folder.
