@@ -684,7 +684,8 @@
   result_note: >-
     Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
     instrument): Vibration (run 4): REQ-405 needs the camera post carried by the cell stands and a
-    slab on grade (VC-D or better): 0.27 um on VC-A and 0.034 um on VC-D with the cell-carried post,
+    slab on grade (VC-D or better): 0.27 um on VC-A and 0.034 um on VC-D with the cell-carried post
+    on the bench as designed (0.58 and 0.073 um on the braced bench of DEC-957),
     against 9.6 and 1.2 um with the deck-mounted post. Literature (run 10 H13): the requirement
     states no frame rate; at 1 Hz the first 5 um fall in fewer than 3 frames for 17 of 33 published
     curves, and ten frames over the first 5 um on the preheated recipes (6.6 to 11.1 um/s) need 13

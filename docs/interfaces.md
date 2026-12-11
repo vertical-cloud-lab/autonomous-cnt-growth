@@ -334,7 +334,7 @@ the camera's view of the substrate by 9.6 um RMS on a VC-A upper floor (4.9 to 2
 makes it worse (15 um, and 50 um along X), because the cell's sway rises onto the TR6 post's own 22.6 Hz. Proposed
 (DEC-957): a 1 in. stainless pedestal on a stiff bracket carried by the cell stands, so camera and substrate move
 together, whose first mode with the camera train on it is 55 Hz or more (about 1e7 N/m and 3e4 N m/rad), plus an
-in-frame reference edge: 0.27 um on VC-A and 0.034 um on VC-D. A soft bracket (about 28 Hz) does worse
+in-frame reference edge: 0.27 um on VC-A and 0.034 um on VC-D on the bench as designed, 0.58 and 0.073 um on the braced bench (DEC-957's full set; 0.58 misses REQ-405's 0.5 um on an upper floor). A soft bracket (about 28 Hz) does worse
 than today's post (5 to 12 um; `simulation/structural/out/cam_bracket.md`). The integration cross-check ([`simulation/integration/xcheck-thermal-flow-power/`](../simulation/integration/xcheck-thermal-flow-power/README.md),
 item 3) adds the stage's own thermal growth, which run 4 did not load: the substrate rises 210 um on each heat-up
 and 7.7 to 8.8 um during a 10 min growth step, so the reference edge must be the coupon's top edge or the carrier,
