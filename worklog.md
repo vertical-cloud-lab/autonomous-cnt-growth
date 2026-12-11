@@ -56,6 +56,19 @@ release notes).
   matches 10 of 10; a made-up joint shows no solid overlaps.
 - **Records:** SS-400-3 is class C (i50) in `geometry_sources.py` and the fidelity README; `vendor_table.py` adds its
   row and a section built from `part.yaml` `tight_gates`; `MANUAL_DOWNLOADS.md` section (a) and every wanted row.
+  The fidelity table was re-run over all 65 cached files: every earlier row reproduces, and SS-400-3 passes
+  (55 pass, 5 explained, 0 fail, 5 not compared).
+- **Outputs regenerated:** SS-400-3's reconstruction changed, so the growth model's STEP, report, renders and build-step
+  images and the integrated animation were regenerated as their manifests say (CNT_VENDOR_CAD=off). Only the two tee
+  groups changed in the growth report (25.3 to 25.7 and 16.8 to 17.1 cm3); the gas cut list, wrench access (80 nuts,
+  0 fail), parts list, ASSEMBLY.md and the motion check's results are unchanged. All twelve other Swagelok parts build
+  with identical volume and box on main and on this branch, and the in-situ and mechanical models load no Swagelok
+  part, so their manifests were rewritten with that reason. Running the three renders at once crashed VTK's shader
+  build once (`vtkSSAAPass`); the build-step images were re-run on their own.
+- **Checks:** `check_all.py` with the CadQuery venv passes on the final tree: trace, BOMs, the five models' CAD checks, the
+  growth and in-situ assembly replays, interfaces, vendors, safety, bibliography, memo quotes and all 19 manifests
+  (cntctl tests skipped: pytest, jsonschema and event-model aren't installed). The run before regenerating failed only
+  on robotics, because the venv lacked python-fcl (installed; every robotics check passes), and on seven stale manifests.
 - **Unsure / for Sterling:**
   - TraceParts' terms say each account is for the person who registered it; this run used Sterling's account from CI,
     as the issue asked. They also bar distributing the data "on any storage medium" without consent: the drop is
@@ -66,7 +79,8 @@ release notes).
 - **Next:** Sterling downloads and decrypts the release, adds SS-400-3 to `cnt-vendor-cad`, deletes the release; the
   ten carried parts and SS-400-1-2 can be fetched by hand (a few per session) or by a later run; accept or change
   DEC-987; once issue 48's scripts merge, re-run them on SS-400-3.
-- **Time:** agent about 2 h on the downloads, searches, fixes, checks and records; person hands-on 0 h.
+- **Time:** agent about 4 h (30 min on TraceParts, the rest on fixes, checks, regenerated outputs and records); person
+  hands-on 0 h.
 
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 
