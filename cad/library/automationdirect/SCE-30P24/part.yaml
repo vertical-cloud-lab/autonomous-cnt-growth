@@ -14,6 +14,8 @@ vendor_cad:
       sha256: 3ba9cf100df33e11411625d5b044d1a4d98fc5553657a990b9e83f5009a976b8
       bytes: 282497
       to_part_frame: {translate: [0, 0, 0]}
+      build_kwargs: {cad_true: true}
+      fidelity_only: "the STEP draws the plate 3.175 (1/8 in.); AutomationDirect's page gives 11 gauge (3.04), which the default keeps"
 drawing:
   url: https://ftp.automationdirect.com/support/drawings/2d/SCE-30P24.zip (SCE-30P24.pdf)
 reconstruction:
@@ -21,8 +23,8 @@ reconstruction:
   - {feature: "thickness", value_mm: "3.04 (11 gauge)", source: "AutomationDirect page (11 gauge)", confidence: "high"}
   - {feature: "rear flanges", value_mm: "22.23 deep, long sides", source: "measured on Saginaw's STEP (depth); which sides carry flanges is an estimate", confidence: "medium"}
   - {feature: "stud holes", value_mm: "4 x 8.0 on 488.95 x 641.35 (19.25 x 25.25 in.)", source: "enclosure drawing SCE-30H2408LP (stud pattern); hole size estimated", confidence: "medium"}
-  - {feature: "plate thickness, holes and flanges", value_mm: "3.175 plate; 4 x 12.7 stud holes on 19.25 x 25.25 in.; 4 x 7.137 at (+-228.76, +-304.96); 22.225 flanges on all four edges (long ones over y +-291.306, short ones over x +-215.106); bends drawn square", source: "maker's STEP, measured (issue 48)", confidence: "high for the holes and faces; the bends (outer r 6.02) and corner reliefs are not drawn"}
+  - {feature: "plate thickness, holes and flanges", value_mm: "3.175 plate in the STEP (cad_true variant; the default keeps 3.04, 11 gauge); 4 x 12.7 stud holes on 19.25 x 25.25 in.; 4 x 7.137 at (+-228.76, +-304.96); 22.225 flanges on all four edges (long ones over y +-291.306, short ones over x +-215.106); bends drawn square", source: "maker's STEP, measured (issue 48)", confidence: "high for the holes and faces; the bends (outer r 6.02) and corner reliefs are not drawn"}
 datums:
   front_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
   stud_holes: {points: [[-244.5, -320.7, 0], [-244.5, 320.7, 0], [244.5, -320.7, 0], [244.5, 320.7, 0]], normal: [0, 0, -1]}
-fidelity_note: "Plate model (issue 48): the front (mounting) face, the plate thickness, the stud and auxiliary holes and the four flanges are faithful to Saginaw's STEP; the bends are drawn square and the corner reliefs are left out, so the surface gate fails at the bends (2.9 mm); volume +0.7 %."
+fidelity_note: "Plate model (issue 48): the front (mounting) face, the stud and auxiliary holes and the four flanges are faithful to Saginaw's STEP; the bends are drawn square and the corner reliefs are left out, so the surface gate fails at the bends (2.9 mm); volume +0.7 %. The plate is 3.04 (11 gauge, AutomationDirect's page) by default; the check uses the STEP's 3.175 (cad_true)."

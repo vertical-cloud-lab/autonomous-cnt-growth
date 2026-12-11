@@ -3,7 +3,8 @@
 
 Part frame: origin at the center of the subpanel's front (mounting) face; X right, Y up, Z toward the
 door. Reconstruction: plate and rear flanges measured on Saginaw's STEP (531.8 x 684.2 mm, flanges to
-22.2 mm behind the face, on all four edges) with 3.175 mm plate; four 12.7 mm holes on the enclosure's
+22.2 mm behind the face, on all four edges) with the 3.04 mm (11 gauge) plate of AutomationDirect's page (the STEP
+draws 1/8 in., 3.175: the fidelity check's variant, cad_true=True); four 12.7 mm holes on the enclosure's
 19.25 x 25.25 in. stud pattern (enclosure drawing SCE-30H2408LP) and four 7.137 mm holes (STEP, issue 48).
 """
 from __future__ import annotations
@@ -17,7 +18,8 @@ import cadquery as cq  # noqa: E402
 import libcad as L  # noqa: E402
 
 W, H = 531.8, 684.2          # measured on Saginaw's STEP (nominal 21 x 27 in.)
-T = 3.175                    # 1/8 in. plate (STEP, issue 48; was 3.04)
+T = 3.04                     # 11 gauge (AutomationDirect page)
+T_STEP = 3.175               # Saginaw's STEP draws 1/8 in. plate (issue 48): fidelity check only
 FLANGE = 22.225              # depth behind the face, Saginaw STEP
 STUD_X, STUD_Y = 19.25 * 25.4, 25.25 * 25.4   # enclosure drawing: stud pattern; the STEP's holes sit on it
 HOLE_D = 12.7                # stud holes (STEP, issue 48; was an 8.0 estimate)
@@ -33,7 +35,8 @@ DATUMS = {
 }
 
 
-def drawing() -> cq.Workplane:
+def drawing(cad_true: bool = False) -> cq.Workplane:
+    T = T_STEP if cad_true else globals()["T"]  # noqa: N806
     plate = L.box(-W / 2 + BEND_R, W / 2 - BEND_R, -H / 2 + BEND_R, H / 2 - BEND_R, -T, 0.0)
     for sx in (-1, 1):  # flanges bent back on the long sides (bends drawn square)
         x0, x1 = sorted((sx * W / 2, sx * (W / 2 - T)))
@@ -52,7 +55,10 @@ def drawing() -> cq.Workplane:
     return plate
 
 
-def build(source: str = "auto"):
+def build(source: str = "auto", cad_true: bool = False):
+    """cad_true=True draws the STEP's 3.175 mm plate (issue 48; the fidelity check's variant)."""
+    if cad_true:
+        return drawing(cad_true=True), "drawing"
     return L.choose(HERE, drawing, source)
 
 

@@ -71,7 +71,7 @@ def drawing() -> cq.Workplane:
     studs = None
     for sx in (-1, 1):
         for sy in (-1, 1):
-            s = L.cyl(4.5, T, SUBPANEL_Z - 3.175, sx * STUD_X / 2, sy * STUD_Y / 2)
+            s = L.cyl(4.5, T, SUBPANEL_Z - 3.04, sx * STUD_X / 2, sy * STUD_Y / 2)  # to the 11 gauge subpanel back
             studs = s if studs is None else studs.union(s)
     return body.union(door).union(feet).union(studs)
 
