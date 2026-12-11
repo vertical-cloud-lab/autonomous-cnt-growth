@@ -105,7 +105,8 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
    - Kane's fit, though, assumed 600 active sites per µm2 of tube, 17 times fewer than the nucleation density Kane counted
      on STEM images (Run 10 found this; the thesis does not explain it). The fitted diffusivity scales with that
      assumption. With the counted density the same data give 5.0 cm2/s and a tortuosity of **0.26 (0.15 to 1.1)**, in
-     line with Song. So BYU's data lean toward a tortuosity at or below 1. The Monte Carlo keeps 4.4 as its upper end
+     line with Song. That is below the straight parallel-tube limit (0.54), so the active-site density probably lies
+     between the two. Either way, BYU's data lean toward a tortuosity at or below 1. The Monte Carlo keeps 0.54 to 4.4
      until the instrument measures the forest's diffusivity (item 6).
    - The Monte Carlo now samples 0.54 (Ofori and Sotirchos's straight parallel fibers) to 4.4, log-uniform. Tortuosity is
      the input that matters most to the fill (rank correlation -0.69 with the preheater off).
@@ -246,7 +247,7 @@ experiment that tests the scaling (Results, item 3).
 | Fazio 2012, same recipe family, 900 C: "not completely filled", voids fairly uniform | model fill when the top seals 0.77 to 0.79 (100 to 220 µm): consistent with incomplete filling | `out/maps.json` |
 | C2H4 kinetics against Li 2008, Norinaga 2006, BYU radial rates | fit 1.3 to 5.6 times lower (item 5) | `out/kinetics_check.md` |
 | Forest diffusivity against Kane 2018 and Song 2011 | implied tortuosity 4.4 (2.5 to 18), or 0.26 (0.15 to 1.1) with the site density Kane counted, and 0.08 to 0.9 | `out/diffusivity_check.md` |
-| C2H2 coating of aligned CNT sheets (Faraji 2015, 800 C, 4.0 kPa) against Li 2008's C2H2 rate | measured 0.11 and 0.16 of Li 2008, so slower than the classical kinetics, as the beam fit is | `out/kinetics_check.md` |
+| C2H2 coating of aligned CNT sheets (Faraji 2015 and Faraji's dissertation, 800 C, 4.0 kPa) against Li 2008's C2H2 rate | measured 0.11 and 0.16 of Li 2008 (paper), 0.12 over 0 to 80 min on single 20 µm sheets (dissertation): slower than the classical kinetics, as the beam fit is | `out/kinetics_check.md` |
 | Gas-phase chemistry setup (precursor check) against Run 3's V1 and Norinaga and Deutschmann 2007 | V1 reproduced to 4e-10 (CRECK) and 7e-11 (Norinaga-Deutschmann); per-species median error against the 2 to 15 kPa data at most 0.53 in log10 (CRECK, benzene) and 0.40 (Norinaga-Deutschmann, C4H6) | `out/precursor_chem.md` |
 | Capping species: beam refits at reaction probability 1e-3, 2.5e-5 and 5e-6 | RMS 92, 97 and 158 kg/m3 | `out/alt_precursor.md`, `out/calibrate_byu_gamma*.md` |
 

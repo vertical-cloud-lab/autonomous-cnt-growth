@@ -122,6 +122,15 @@ def main() -> int:
     faraji = {"T_C": 800.0, "p_C2H2_kPa": 4.0, "li2008_c2h2_k_m_s": k_li_c2h2, "li2008_radial_nm_min": v_li_c2h2,
               "measured_radial_nm_min": v_far, "ratio_measured_to_li": {k: v / v_li_c2h2 for k, v in v_far.items()},
               "note": "TEM diameters of dispersed tubes; Faraji's bulk density rises less than these diameters imply (Run 10's note)"}
+    # Faraji's dissertation (Run 10: faraji2015phd_cnt_diameter_density_vs_cvi_time.csv): single 20 um sheets, same CVI,
+    # TEM diameters at 0 to 80 min (Table 4.1, p. 75); no diffusion limit by the author's account
+    phd = sorted((float(r["time"]), float(r["mean_cnt_diameter"])) for r in
+                 read_csv(VD / "infiltration" / "faraji2015phd_cnt_diameter_density_vs_cvi_time.csv")
+                 if r["series"] == "ch4_single_sheet" and r["mean_cnt_diameter"])
+    v_phd = {f"{int(t0)}_{int(t1)}min": (d1 - d0) / 2.0 / (t1 - t0) for (t0, d0), (t1, d1) in zip(phd[:-1], phd[1:])}
+    v_phd["0_80min"] = (phd[-1][1] - phd[0][1]) / 2.0 / (phd[-1][0] - phd[0][0])
+    faraji["phd_single_sheet_radial_nm_min"] = v_phd
+    faraji["phd_ratio_to_li"] = {k: v / v_li_c2h2 for k, v in v_phd.items()}
 
     # the fit's 900 C beam value read as if the samples sat OFFSET_C above the controller
     k_fit_offset = k_fit(T900 - OFFSET_C)          # intrinsic k at the true temperature equals the fit at the set point
@@ -208,6 +217,9 @@ def main() -> int:
            f"no H2): measured radial coating {v_far['0_60min']:.2f} nm/min (0-60 min) and {v_far['60_120min']:.2f} nm/min (60-120 min) "
            f"against {v_li_c2h2:.1f} nm/min from Li 2008's C2H2 rate constant ({k_li_c2h2:.2e} m/s): "
            f"{faraji['ratio_measured_to_li']['0_60min']:.2f} and {faraji['ratio_measured_to_li']['60_120min']:.2f} of it. "
+           f"Faraji's dissertation (single 20 um sheets, same CVI, TEM diameters at 0 to 80 min) gives "
+           + ", ".join(f"{v:.2f}" for k, v in v_phd.items() if k != "0_80min")
+           + f" nm/min over successive intervals ({faraji['phd_ratio_to_li']['0_80min']:.2f} of Li 2008 over 0-80 min). "
            "So the BYU beam fit and Faraji's sheets both coat more slowly than the classical pyrocarbon kinetics, while BYU's "
            "short-forest radial rates (Roberts, Bowden) come within a factor of about 1.6 of Li 2008.", "",
            "Figure: out/fig_kinetics_check.png. Command: `python kinetics_check.py`."]
