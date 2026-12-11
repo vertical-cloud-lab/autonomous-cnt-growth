@@ -122,6 +122,11 @@ MTCaptcha; if one appears, stop and report it (never solve it). Files go to
 Sterling's local session encrypted, as the Lesker run (issue 45) did: `tar` + `age` to the transcript recipient
 key, attached to a pre-release, never uploaded unencrypted.
 
+**MKS sign-in** (`MKS_USERNAME` / `MKS_PASSWORD`): Sterling's mks.com account, for CAD on MKS Instruments product pages
+(Baratron manometers, valves, gauges). Same rules as the Lesker and TraceParts sign-ins: headed browser on the Pi
+tunnel, `xdotool type --file -` from the environment, never printed or screenshotted in a filled form, stop at any
+captcha or code prompt, cache only, encrypted hand-over.
+
 ## YouTube uploads (renders, animations, build videos)
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` uploads to the **BYU Vertical Cloud Lab** channel; it can't edit,
