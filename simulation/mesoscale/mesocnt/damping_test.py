@@ -6,7 +6,8 @@ omega0 = 1.875^2 (EI / (m L^4))^(1/2) = 8.2e8 rad/s (period 7.7 ns), so 10 ps da
 overdamped and that mode relaxes in 1 / (omega0^2 tau_d), about 150 ns, against 6 ns of loading. Near
 critical damping, tau_d = 1 / (2 omega0) = 0.6 ns, it relaxes in about 1 / omega0 = 1.2 ns. Same forest,
 same strain rate as the sweep with 10 ps and 600 ps damping, then 600 ps at a quarter of the rate. Then
-a 100 nm forest (relaxes 4 times faster) at critical damping (150 ps), loaded to 2 % in 1, 4 and 16 ns.
+a 100 nm forest (relaxes 4 times faster) at critical damping (150 ps), loaded to 2 % in 1, 4 and 16 ns,
+and 64 ns as a check on the extrapolation from the first three.
 
     python damping_test.py --lmp /home/runner/lmp9/bin/lmp_patched     # about 30 min on 3 cores
 """
@@ -27,6 +28,9 @@ CASES = {"damp10_rate1": ["--damp-ps", "10", "--load-ns", "2.0"],      # the swe
 H100 = ["--height", "1000", "--max-strain", "0.02", "--damp-ps", "150"]
 CASES.update({"h1000_damp150_t1": H100 + ["--load-ns", "1.0"], "h1000_damp150_t4": H100 + ["--load-ns", "4.0"],
               "h1000_damp150_t16": H100 + ["--load-ns", "16.0"]})
+# a fourth point tests the three-point extrapolation (run with --only h1000_damp150_t64; about 40 min of
+# loading on one free core; the unloading can be stopped and the run finished with forest.py --analyze-only)
+CASES["h1000_damp150_t64"] = H100 + ["--load-ns", "64.0"]
 
 
 def run(name, lmp, out):

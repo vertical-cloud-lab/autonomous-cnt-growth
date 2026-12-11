@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import math
 import sys
 import time
@@ -239,7 +240,8 @@ def main():
         return
     if a.analyze_only:
         text = (work / "log.lammps").read_text() if (work / "log.lammps").exists() else ""
-        wall = float("nan")
+        m = re.search(r"Total wall time: (\d+):(\d+):(\d+)", text)  # only a run that finished writes it
+        wall = float(int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3])) if m else float("nan")
     else:
         old = ml.LMP
         if a.lmp:
@@ -252,7 +254,8 @@ def main():
     ul = read_avetime(work / "unload.txt") if (work / "unload.txt").exists() else np.zeros((0, 4))
     if ul.size == 0:
         ul = np.zeros((0, 4))
-    partial = bool(len(ld) < nload // nbin or len(ul) < nload // nbin)
+    # ave/time writes on multiples of its period, so a complete run can have one bin fewer than expected
+    partial = bool(len(ld) < nload // nbin - 1 or len(ul) < nload // nbin - 1)
     z0 = H0 + 2.0
 
     def curve(arr):

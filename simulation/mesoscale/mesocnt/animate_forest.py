@@ -5,7 +5,8 @@
         --out ../out/forest/p100_a40_s1.mp4
 
 Left: the tubes in 3-D (periodic images unwrapped along each tube), segments bent past the kink angle
-of angle_style mesocnt (atan(seg / 275 A)) in orange, the punch plane in gray. Right: the punch stress
+of angle_style mesocnt (atan(seg / 275 A)) in orange, the punch plane in light gray and the substrate in
+dark gray. Right: the punch stress
 against strain, with the current point. Positions between the saved frames (every 1/20 of the loading)
 are linearly interpolated for smooth motion; the caption says so. Labeled "simulation".
 """
@@ -95,7 +96,9 @@ def main():
     z0 = H0 + 2.0
     v = H0 * r["inputs"]["max_strain"] / nload
     rel = read_dump(work / "relaxed.lammpstrj")[0]
-    frames = [(start, rel[1], rel[2], rel[3])] + read_dump(work / "load.lammpstrj")
+    frames = read_dump(work / "load.lammpstrj")
+    if frames[0][0] > start:  # dumps fall on multiples of N, so the relaxed state starts the loading
+        frames = [(start, rel[1], rel[2], rel[3])] + frames
     box = frames[0][1]
     mol = frames[0][2]
     X = [unwrap(mol, f[3], box) for f in frames]
@@ -110,8 +113,12 @@ def main():
     fig.text(0.02, 0.95, "Flat-punch compression of a mesoscale CNT forest (LAMMPS mesocnt; simulation)",
              fontsize=14, color=INK)
     fig.text(0.02, 0.915, title, fontsize=10.5, color=MUTED)
-    fig.text(0.02, 0.02, "Run 9, autonomous CNT growth instrument. Positions between saved frames are "
-             "interpolated; orange: segments bent past the kink angle.", fontsize=8.5, color=MUTED)
+    speed = H0 * i_["max_strain"] / (i_["load_ns"] * 1e3) * 100.0  # A/ps to m/s
+    fig.text(0.02, 0.045, f"Punch speed {speed:.2g} m/s ({i_['load_ns']:g} ns to {i_['max_strain']:.0%} strain), "
+             f"Langevin damping {i_['damp_ps']:g} ps: faster than the tubes relax, so a dynamic test, not a "
+             "quasi-static one (simulation/mesoscale/README.md).", fontsize=8.5, color=MUTED)
+    fig.text(0.02, 0.02, "Run 9, autonomous CNT growth instrument. Waviness as built; positions between saved "
+             "frames are interpolated; orange: segments bent past the kink angle.", fontsize=8.5, color=MUTED)
     Lx, Ly = box[0][1] - box[0][0], box[1][1] - box[1][0]
     ax2.plot(e_l, s_l, color=TUBE, lw=1.8)
     ax2.set_xlabel("engineering strain", fontsize=10)
@@ -142,13 +149,14 @@ def main():
                 ax.add_collection3d(Line3DCollection(S[K], colors=KINK, linewidths=2.0, alpha=0.95))
             pl = [[(-0.1 * Lx, -0.1 * Ly, zp), (1.1 * Lx, -0.1 * Ly, zp), (1.1 * Lx, 1.1 * Ly, zp), (-0.1 * Lx, 1.1 * Ly, zp)]]
             ax.add_collection3d(Poly3DCollection(pl, facecolors=PLANE, alpha=0.25, edgecolors=MUTED, linewidths=0.8))
+            base = [[(x, y, 0.0) for x, y in ((-0.1 * Lx, -0.1 * Ly), (1.1 * Lx, -0.1 * Ly), (1.1 * Lx, 1.1 * Ly), (-0.1 * Lx, 1.1 * Ly))]]
+            ax.add_collection3d(Poly3DCollection(base, facecolors="#5a5a5a", alpha=0.35, edgecolors=MUTED, linewidths=0.8))
             ax.set_xlim(-0.1 * Lx, 1.1 * Lx)
             ax.set_ylim(-0.1 * Ly, 1.1 * Ly)
             ax.set_zlim(0, z0 * 1.05)
             ax.set_box_aspect((1.2 * Lx, 1.2 * Ly, z0 * 1.05))
-            ax.view_init(elev=14, azim=-60 + 25 * (kk / max(nfr - 1, 1)))
+            ax.view_init(elev=9, azim=-60 + 25 * (kk / max(nfr - 1, 1)))
             ax.set_axis_off()
-            ax.text2D(0.05, 0.9, f"strain {strain:.3f}", transform=ax.transAxes, fontsize=12, color=INK)
             s_now = float(np.interp(strain, e_l, s_l))
             dot.set_data([strain], [s_now])
             txt.set_text(f"strain {strain:.3f}\nstress {s_now:.3g} MPa\nkinked segments {int(K.sum())}")

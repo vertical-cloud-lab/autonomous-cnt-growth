@@ -45,7 +45,10 @@ production forest size before phase 2 spends the bulk of the hours.
 2. Smoke: `sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm`. Compare its JSON with
    [`smoke/smoke.json`](smoke/smoke.json) (runner): `peak_stress_MPa` within 10 % (different MPI
    decomposition, same seed), `nve_check.drift_rel_ke_per_ns` of the same order, and
-   `node_steps_per_s` per core at least half the runner's. Stop if any fails.
+   `node_steps_per_s` per core at least half the runner's. Stop if any fails. The runner's smoke run
+   (2026-12-11, 1,616 nodes, 1 MPI rank, 114 s of LAMMPS wall time) gave a peak of 10.5 MPa, NVE drift
+   0.19 % of the kinetic energy per ns, and 1.5 million node-steps/s with other LAMMPS jobs sharing the
+   4 vCPUs; on a free core the same driver ran 2.4 to 3.6 million.
 3. `sbatch --test-only job.slurm`, then phase 1: `sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm`.
 4. From phase 1, pick the loading time at which the mean stress over 1 to 2 % strain changes by less
    than 5 % on a further fourfold slowdown (and say whether the peak converged). If the 20 fs timestep

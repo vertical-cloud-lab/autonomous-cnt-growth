@@ -5,7 +5,7 @@
 # Physically too fast to mean much; it checks the build, the input and the speed per node-step.
 #   On the runner: LMP=/path/to/lmp bash run_smoke.sh            (writes smoke/smoke.json, smoke/log.lammps)
 #   On ORC:        sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm
-# Compare "node_steps_per_s", "nve_check" and "E_max_tangent_MPa" with the committed smoke/smoke.json.
+# Compare "peak_stress_MPa", "nve_check" and "node_steps_per_s" with the committed smoke/smoke.json (README.md).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 export LMP=${LMP:-lmp}

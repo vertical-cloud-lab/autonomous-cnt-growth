@@ -1,0 +1,338 @@
+LAMMPS (30 Sep 2026 - Update 1)
+  using 1 OpenMP thread(s) per MPI task
+# run-9 mesoscale forest: relax, then one flat-punch load-unload cycle (damped dynamics)
+units           metal
+atom_style      angle
+boundary        p p f
+read_data       data.forest
+Reading data file ...
+  orthogonal box = (0 0 -50) to (800 800 2500.4442)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  1616 atoms
+  scanning bonds ...
+  1 = max bonds/atom
+  scanning angles ...
+  1 = max angles/atom
+  orthogonal box = (0 0 -50) to (800 800 2500.4442)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  1600 bonds
+  reading angles ...
+  1584 angles
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     2 = max # of 1-2 neighbors
+     2 = max # of 1-3 neighbors
+     4 = max # of 1-4 neighbors
+     6 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.024 seconds
+bond_style      mesocnt
+bond_coeff      1 C 10 10 20.0
+angle_style     mesocnt
+angle_coeff     1 buckling C 10 10 20.0
+pair_style      mesocnt 60.0
+pair_coeff      * * /home/runner/pot9/C_10_10.mesocnt 2 3
+Reading mesocnt potential file /home/runner/pot9/C_10_10.mesocnt with DATE: 2022-07-12
+special_bonds   lj/coul 1.0 1.0 1.0
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    1        1        1       
+  special bond factors coul:  1        1        1       
+     2 = max # of 1-2 neighbors
+     6 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+neighbor        10.0 bin
+neigh_modify    every 1 delay 0 check yes one 20000 page 400000
+comm_modify     cutoff 80.0
+group           root type 2 4
+32 atoms in group root
+group           mobile subtract all root
+1584 atoms in group mobile
+fix             anchor root setforce 0.0 0.0 0.0
+run             0 post no
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 20000, page size: 400000
+  master list distance cutoff = 70
+  ghost atom cutoff = 80
+  binsize = 35, bins = 23 23 73
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair mesocnt, perpetual
+      attributes: full, newton on
+      pair build: full/bin
+      stencil: full/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 6.728 | 6.728 | 6.728 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0              0              56.705805      56.705805      0.027917246  
+Loop time of 1.112e-06 on 1 procs for 0 steps with 1616 atoms
+
+compute         bk all property/atom i_buckled
+compute         nbk all reduce sum c_bk
+compute         ke1 mobile ke
+thermo_style    custom step temp pe ebond eangle evdwl etotal c_nbk
+thermo          2500
+timestep        0.01
+
+# 1. relaxation: van der Waals bundling at T
+velocity        mobile create 300.0 1 dist gaussian
+fix             nve mobile nve/limit 0.5
+fix             bath mobile langevin 300.0 300.0 1.0 1
+run             2000
+Per MPI rank memory allocation (min/avg/max) = 6.728 | 6.728 | 6.728 Mbytes
+   Step          Temp          PotEng         E_bond        E_angle         E_vdwl         TotEng         c_nbk     
+         0   294.05573      56.705805      0.00035874362  56.705446      0              118.09145      0            
+      2000   289.87514      111.2937       19.98781       91.305892      0              171.80663      0            
+Loop time of 0.934497 on 1 procs for 2000 steps with 1616 atoms
+
+Performance: 1849.123 ns/day, 0.013 hours/ns, 2140.189 timesteps/s, 3.459 Matom-step/s
+53.2% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.20026    | 0.20026    | 0.20026    |   0.0 | 21.43
+Bond    | 0.36009    | 0.36009    | 0.36009    |   0.0 | 38.53
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0028699  | 0.0028699  | 0.0028699  |   0.0 |  0.31
+Output  | 3.5172e-05 | 3.5172e-05 | 3.5172e-05 |   0.0 |  0.00
+Modify  | 0.36328    | 0.36328    | 0.36328    |   0.0 | 38.87
+Other   |            | 0.007956   |            |       |  0.85
+
+Nlocal:           1616 ave        1616 max        1616 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            255 ave         255 max         255 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         9504 ave        9504 max        9504 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 9504
+Ave neighs/atom = 5.8811881
+Ave special neighs/atom = 1.980198
+Neighbor list builds = 0
+Dangerous builds = 0
+unfix           nve
+fix             nve mobile nve
+run             5000
+Per MPI rank memory allocation (min/avg/max) = 6.853 | 6.853 | 6.853 Mbytes
+   Step          Temp          PotEng         E_bond        E_angle         E_vdwl         TotEng         c_nbk     
+      2000   289.87514      111.2937       19.98781       91.305892      0              171.80663      0            
+      2500   303.56122      109.3682       20.457171      88.911032      0              172.73817      0            
+      5000   302.06111      107.22194      21.567778      85.654158      0              170.27874      0            
+      7000   303.6806       103.39608      19.819218      83.576864      0              166.79097      0            
+Loop time of 2.16297 on 1 procs for 5000 steps with 1616 atoms
+
+Performance: 1997.254 ns/day, 0.012 hours/ns, 2311.637 timesteps/s, 3.736 Matom-step/s
+58.4% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.50776    | 0.50776    | 0.50776    |   0.0 | 23.48
+Bond    | 0.88797    | 0.88797    | 0.88797    |   0.0 | 41.05
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.013145   | 0.013145   | 0.013145   |   0.0 |  0.61
+Output  | 0.00010499 | 0.00010499 | 0.00010499 |   0.0 |  0.00
+Modify  | 0.71865    | 0.71865    | 0.71865    |   0.0 | 33.23
+Other   |            | 0.03533    |            |       |  1.63
+
+Nlocal:           1616 ave        1616 max        1616 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            254 ave         254 max         254 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         9504 ave        9504 max        9504 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 9504
+Ave neighs/atom = 5.8811881
+Ave special neighs/atom = 1.980198
+Neighbor list builds = 0
+Dangerous builds = 0
+write_dump      all custom relaxed.lammpstrj id mol type x y z modify sort id
+variable        H0 equal bound(mobile,zmax)
+variable        Hc equal ${H0}
+variable        Hc equal 2000.16681735012
+print           "H0 ${Hc}" file h0.txt screen no
+unfix           bath
+fix             nvechk all ave/time 100 1 100 c_thermo_pe c_ke1 file nve.txt
+run             2000
+Per MPI rank memory allocation (min/avg/max) = 6.853 | 6.853 | 6.853 Mbytes
+   Step          Temp          PotEng         E_bond        E_angle         E_vdwl         TotEng         c_nbk     
+      7000   303.6806       103.39608      19.819218      83.576864      0              166.79097      0            
+      7500   296.9065       104.81256      21.525985      83.286572      0              166.79331      0            
+      9000   357.84754      92.090999      20.720058      71.37094       0              166.79351      0            
+Loop time of 0.779521 on 1 procs for 2000 steps with 1616 atoms
+
+Performance: 2216.746 ns/day, 0.011 hours/ns, 2565.678 timesteps/s, 4.146 Matom-step/s
+46.3% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.23394    | 0.23394    | 0.23394    |   0.0 | 30.01
+Bond    | 0.44208    | 0.44208    | 0.44208    |   0.0 | 56.71
+Neigh   | 0.0043157  | 0.0043157  | 0.0043157  |   0.0 |  0.55
+Comm    | 0.0029007  | 0.0029007  | 0.0029007  |   0.0 |  0.37
+Output  | 5.3058e-05 | 5.3058e-05 | 5.3058e-05 |   0.0 |  0.01
+Modify  | 0.06104    | 0.06104    | 0.06104    |   0.0 |  7.83
+Other   |            | 0.03519    |            |       |  4.51
+
+Nlocal:           1616 ave        1616 max        1616 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            255 ave         255 max         255 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         9504 ave        9504 max        9504 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 9504
+Ave neighs/atom = 5.8811881
+Ave special neighs/atom = 1.980198
+Neighbor list builds = 2
+Dangerous builds = 0
+unfix           nvechk
+fix             bath mobile langevin 300.0 300.0 1.0 1
+
+# 2. loading: plane from H0 + 2 A down at constant speed to max strain
+unfix           bath
+fix             bath mobile langevin 300.0 300.0 10.0 1001
+variable        z0 equal ${Hc}+2.0
+variable        z0 equal 2000.16681735012+2.0
+variable        v equal ${Hc}*0.2/50000
+variable        v equal 2000.16681735012*0.2/50000
+variable        zp equal v_z0-v_v*elapsed
+fix             punch mobile indent 10.0 plane z v_zp hi
+variable        fz equal f_punch[3]
+fix             avg all ave/time 1 625 625 v_zp v_fz c_nbk file load.txt
+dump            d all custom 2500 load.lammpstrj id mol type x y z
+dump_modify     d sort id
+run             50000
+Per MPI rank memory allocation (min/avg/max) = 6.853 | 6.853 | 6.853 Mbytes
+   Step          Temp          PotEng         E_bond        E_angle         E_vdwl         TotEng         c_nbk     
+      9000   357.84754      92.090999      20.720058      71.37094       0              166.79351      0            
+     10000   488.55196      123.6218       56.428432      67.193369      0              225.60953      0            
+     12500   736.13053      325.35818      57.306645      268.05154      0              479.02921      4            
+     15000   459.01405      385.4343       29.211231      356.22307      0              481.25584      10           
+     17500   422.14454      459.47315      23.410778      436.06237      0              547.59799      13           
+     20000   381.13815      526.98117      22.0515        504.98177     -0.05209321     606.54572      14           
+     22500   374.93369      597.67676      23.371592      575.59899     -1.2938212      675.94609      16           
+     25000   358.82611      660.74531      21.380915      640.67711     -1.3127181      735.6521       16           
+     27500   360.36661      720.81481      21.81796       700.60561     -1.6087646      796.04319      16           
+     30000   362.38252      782.88701      20.235572      765.56634     -2.9148986      858.53622      16           
+     32500   391.54526      833.69466      20.340827      819.10043     -5.7465991      915.43175      16           
+     35000   440.20125      868.23129      20.354487      854.16863     -6.2918277      960.12557      22           
+     37500   455.60498      891.46927      21.552114      878.68608     -8.7689308      986.57914      24           
+     40000   426.70705      907.96594      21.956051      896.95576     -10.945866      997.04323      19           
+     42500   465.10945      933.43559      24.98586       922.1796      -13.729867      1030.5296      20           
+     45000   522.3667       970.33491      25.354453      961.2987      -16.318244      1079.3816      25           
+     47500   535.03022      972.38847      23.170768      967.97323     -18.755524      1084.0788      25           
+     50000   502.25037      990.57707      24.226601      988.43356     -22.083095      1095.4244      20           
+     52500   553.7073       1024.4015      28.887543      1031.9395     -36.425579      1139.9907      20           
+     55000   588.09479      1067.6327      29.700704      1081.3314     -43.399391      1190.4005      22           
+     57500   600.92101      1092.8774      27.611904      1114.1859     -48.920414      1218.3227      25           
+     59000   615.53198      1083.0925      23.021013      1114.2656     -54.194152      1211.5879      26           
+Loop time of 41.0368 on 1 procs for 50000 steps with 1616 atoms
+
+Performance: 1052.714 ns/day, 0.023 hours/ns, 1218.419 timesteps/s, 1.969 Matom-step/s
+55.1% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 18.221     | 18.221     | 18.221     |   0.0 | 44.40
+Bond    | 12.229     | 12.229     | 12.229     |   0.0 | 29.80
+Neigh   | 0.25608    | 0.25608    | 0.25608    |   0.0 |  0.62
+Comm    | 0.18932    | 0.18932    | 0.18932    |   0.0 |  0.46
+Output  | 0.07204    | 0.07204    | 0.07204    |   0.0 |  0.18
+Modify  | 9.7438     | 9.7438     | 9.7438     |   0.0 | 23.74
+Other   |            | 0.3258     |            |       |  0.79
+
+Nlocal:           1616 ave        1616 max        1616 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            463 ave         463 max         463 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:        11562 ave       11562 max       11562 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11562
+Ave neighs/atom = 7.154703
+Ave special neighs/atom = 1.980198
+Neighbor list builds = 162
+Dangerous builds = 0
+undump          d
+unfix           avg
+unfix           punch
+
+# 3. unloading: back up at the same speed
+variable        z1 equal v_z0-v_v*50000
+variable        zu equal v_z1+v_v*elapsed
+fix             punch mobile indent 10.0 plane z v_zu hi
+variable        fu equal f_punch[3]
+fix             avg all ave/time 1 625 625 v_zu v_fu c_nbk file unload.txt
+run             50000
+Per MPI rank memory allocation (min/avg/max) = 6.862 | 6.862 | 6.862 Mbytes
+   Step          Temp          PotEng         E_bond        E_angle         E_vdwl         TotEng         c_nbk     
+     59000   615.53198      1083.0925      23.021013      1114.2656     -54.194152      1211.5879      26           
+     60000   387.80293      1063.9308      21.831661      1099.4402     -57.341108      1144.8866      21           
+     62500   336.17002      1022.121       20.748509      1062.7735     -61.40103       1092.2982      20           
+     65000   312.68266      982.75002      21.179761      1029.8993     -68.329027      1048.0241      19           
+     67500   315.74369      955.1774       22.037755      1003.914      -70.774336      1021.0905      17           
+     70000   319.43997      929.08419      21.277769      981.07667     -73.270251      995.76892      17           
+     72500   315.66351      900.99329      19.999667      956.57233     -75.578709      966.88967      16           
+     75000   323.38893      875.66097      21.82556       932.56727     -78.731863      943.17007      16           
+     77500   316.88959      848.41832      20.255114      908.67272     -80.509507      914.57065      16           
+     80000   307.95226      827.53721      20.943676      888.90479     -82.311255      891.82382      17           
+     82500   324.0969       805.1227       21.440584      868.83244     -85.15032       872.77959      17           
+     85000   325.87367      768.20025      20.365387      851.00479     -103.16993      836.22805      17           
+     87500   309.69485      741.75287      19.831915      828.47286     -106.5519       806.40326      19           
+     90000   322.57822      720.20113      20.038677      810.34837     -110.18592      787.54099      19           
+     92500   330.34506      695.39336      21.725967      786.71092     -113.04352      764.35459      18           
+     95000   320.27186      665.88976      20.156781      761.86015     -116.12717      732.74816      17           
+     97500   323.6223       640.41961      19.371184      740.68979     -119.64137      707.97743      17           
+    100000   319.99707      616.01505      20.100815      717.71094     -121.7967       682.81608      15           
+    102500   318.06415      591.12401      22.06854       693.57584     -124.52037      657.52153      14           
+    105000   306.00758      568.12615      20.792651      675.2477      -127.9142       632.00681      15           
+    107500   312.7562       544.56647      19.693854      656.50405     -131.63143      609.85594      13           
+    109000   323.43519      533.65589      20.607729      646.32253     -133.27437      601.17464      14           
+Loop time of 65.9928 on 1 procs for 50000 steps with 1616 atoms
+
+Performance: 654.617 ns/day, 0.037 hours/ns, 757.659 timesteps/s, 1.224 Matom-step/s
+54.3% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 41.909     | 41.909     | 41.909     |   0.0 | 63.51
+Bond    | 12.498     | 12.498     | 12.498     |   0.0 | 18.94
+Neigh   | 0.13611    | 0.13611    | 0.13611    |   0.0 |  0.21
+Comm    | 0.2499     | 0.2499     | 0.2499     |   0.0 |  0.38
+Output  | 0.00051856 | 0.00051856 | 0.00051856 |   0.0 |  0.00
+Modify  | 10.74      | 10.74      | 10.74      |   0.0 | 16.27
+Other   |            | 0.4601     |            |       |  0.70
+
+Nlocal:           1616 ave        1616 max        1616 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            455 ave         455 max         455 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:        12114 ave       12114 max       12114 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 12114
+Ave neighs/atom = 7.4962871
+Ave special neighs/atom = 1.980198
+Neighbor list builds = 79
+Dangerous builds = 0
+Total wall time: 0:01:54

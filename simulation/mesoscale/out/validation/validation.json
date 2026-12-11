@@ -267,5 +267,48 @@
   "well_depth_rel_diff_lammps_vs_continuum": 3.010108162660194e-07,
   "well_depth_rel_diff_lammps_vs_atomistic": -0.0008427896308769463
  },
- "wall_s": 32.7
+ "wall_s": 296.2,
+ "V2_cantilever": {
+  "L_A": 2000.0,
+  "tip_dx_A": 15.0,
+  "note": "clamp = nodes 1 and 2 held; Lc = L - seg",
+  "cases": [
+   {
+    "seg_A": 40.0,
+    "binary": "lmp_patched",
+    "reaction_eV_per_A": 0.0001010431093,
+    "fnorm": 9.133e-11,
+    "theory_eV_per_A": 0.00010415110663110795,
+    "rel_err": -0.029841231952687286,
+    "rel_err_vs_clamp_half_segment_low": 0.00016158496623397411
+   },
+   {
+    "seg_A": 20.0,
+    "binary": "lmp_patched",
+    "reaction_eV_per_A": 9.952388355e-05,
+    "fnorm": 1.517e-08,
+    "theory_eV_per_A": 0.00010102678489037477,
+    "rel_err": -0.014876266150660844,
+    "rel_err_vs_clamp_half_segment_low": 0.00012536236888927021
+   },
+   {
+    "seg_A": 10.0,
+    "binary": "lmp_patched",
+    "reaction_eV_per_A": 9.900264197e-05,
+    "fnorm": 2.045e-06,
+    "theory_eV_per_A": 9.951140856409089e-05,
+    "rel_err": -0.005112645890880119,
+    "rel_err_vs_clamp_half_segment_low": 0.0024053628878475397
+   },
+   {
+    "seg_A": 20.0,
+    "binary": "lmp_stock",
+    "reaction_eV_per_A": 0.004402499744,
+    "fnorm": 0.01117,
+    "theory_eV_per_A": 0.00010102678489037477,
+    "rel_err": 42.57754974363679,
+    "rel_err_vs_clamp_half_segment_low": 43.24115593906547
+   }
+  ]
+ }
 }
