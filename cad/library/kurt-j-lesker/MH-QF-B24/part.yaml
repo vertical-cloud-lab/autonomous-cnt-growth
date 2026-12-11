@@ -118,6 +118,52 @@ fidelity:
   result: mean IoU 0.9823 (min 0.9475) against Lesker's CAD over 14 views
   not_faithful: convolutions are toroidal arcs at the measured crest and root radii; the mesh's are faceted
   scores_file: kf_recon/scores_vs_cad.json (score_vs_cad.py)
+  # issue 48 item 3: the part page's numbers and the KF25 end's (the hose runs from end_a at z = 0 to end_b at z = -609.6)
+  dimension_checks:
+  - name: face to face, KF25 face to KF25 face (24 in.)
+    stated_mm: 609.6
+    tol_mm: 0.05
+    source: 'Lesker part page MH-QF-B24: overall length 24 in., as transcribed in part.yaml dimensions (lesker.com closes plain fetches)'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[16.0, 0, 0], [16.0, 0, -609.6]]}}
+  - name: bellows wall (0.008 in.)
+    stated_mm: 0.2032
+    tol_mm: 0.05
+    source: 'Lesker part page MH-QF-B24: 0.008 in. wall, as transcribed in part.yaml description and dimensions'
+    note: 'the WALL constant the convolutions are drawn with; the convolutions are toroidal arcs, which no primitive gauges across'
+    measure: {value: 0.203}
+  - name: inside diameter (1 in.)
+    stated_mm: 25.4
+    tol_mm: 0.05
+    source: 'Lesker part page MH-QF-B24: 1 in. ID, as transcribed in part.yaml description'
+    represented: false
+    why: 'a nominal size: the model follows Lesker''s own mesh, whose flange bore is 24.0 and convolution root ID 26.1; nothing on the part is 25.4'
+  - name: KF25 flange OD (1.57 in.)
+    stated_mm: 39.878
+    tol_mm: 0.05
+    source: 'Lesker KF technical note, Figure 6C, KF25 (NW25) flange OD 1.57 in. (the shared ISO-KF profile, cad/library/standards/vacuum_flanges.py), as transcribed there; Lesker''s mesh 39.878'
+    measure: {cyl_d: {near: [19.939, 0, -1.5], axis: [0, 0, 1]}}
+  - name: KF25 face counterbore diameter (1.04 in.)
+    stated_mm: 26.416
+    tol_mm: 0.05
+    source: 'Lesker KF technical note, Figure 6C, KF25 counterbore 1.04 in., as transcribed in standards/vacuum_flanges.py'
+    measure: {cyl_d: {near: [13.208, 0, -1.3], axis: [0, 0, 1]}}
+  - name: KF25 face counterbore depth (0.105 in.)
+    stated_mm: 2.667
+    tol_mm: 0.05
+    source: 'Lesker KF flanges as measured on Lesker''s own KF meshes, 0.105 in. (kurt-j-lesker/_kf.py CB_DEPTH, reconstruction 12)'
+    note: 'Figure 6C prints 0.10 in. (2.54), which its two decimals round 0.105 to; the meshes are the finer statement and every library KF flange uses them'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[16.0, 0, 0], [12.6, 0, -2.667]]}}
+  - name: KF25 rim thickness at the OD (0.12 in.)
+    stated_mm: 3.048
+    tol_mm: 0.05
+    source: 'Lesker KF technical note, Figure 6C: 0.12 in. rim, as transcribed in standards/vacuum_flanges.py'
+    note: 'measured as the box height of a 0.01 mm sliver at the OD (the taper starts at the rim''s back edge; 0.003 mm of taper is inside the sliver)'
+    measure: {bbox: {axis: z, region: [19.929, 19.95, -0.1, 0.1, -10, 1]}}
+  - name: KF25 clamp taper, 15 deg from the face plane (cone included angle 150 deg; value in degrees)
+    stated_mm: 150.0
+    tol_mm: 0.05
+    source: 'Lesker KF technical note, Figure 6C: 15 deg back taper, as transcribed in standards/vacuum_flanges.py'
+    measure: {cone_angle: {near: [16.77, 0, -3.897]}}
 sources:
 - url: https://www.lesker.com/part/api/MH-QF-B24.svg
   gives: printed dimensions (schematic, not to scale)

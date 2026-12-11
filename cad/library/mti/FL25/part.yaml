@@ -64,6 +64,92 @@ fidelity:
   compared_against: "MTI's two drawings (dimension callouts)"
   method: "every called-out dimension reproduced exactly; unlabeled ones (flange thickness, O-ring section, bolt circle) scaled from the drawings at 0.5 to 1 mm"
   checks: "build.py builds both variants with and without accessories; every solid valid; OTF-1200X-S --check runs with the pair in place through the lid swing (no interference)"
+  dimension_checks:   # issue 48: every dimension MTI's two drawings call out (no tolerances given: 0.05 mm); build("drawing") is the KF variant
+    - name: overall length, KF variant (sleeve open end to the KF face)
+      stated_mm: 158.0
+      tol_mm: 0.05
+      source: "MTI FL25 product page, drawing 25fl-dimensions.jpg (KF25 side): overall 158; as transcribed in part.yaml cad_source.drawings and dimensions.kf_overall"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[0, 0, 17], [158, 0, 15]]}}
+    - name: KF face to the flange joint (outer flange's inboard face)
+      stated_mm: 127.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: KF end to joint 127; as transcribed in part.yaml dimensions.kf_to_joint"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[31, 0, -20], [158, 0, 15]]}}
+    - name: inner flange, sleeve open end to the ring's outer face
+      stated_mm: 28.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: inner flange 28.5; as transcribed in part.yaml dimensions.kf_inner"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[0, 0, 17], [28.5, 0, -22]]}}
+    - name: side barb axis from the sleeve open end (158 overall less 40 from the KF end)
+      stated_mm: 118.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: side barb 40 from the KF end, overall 158; as transcribed in part.yaml dimensions.kf_side_port_from_kf_end"
+      measure: {axis_radius: {near: [118, 7, -21], axis: [0, 0, 1], about: [0, 0, 1]}}
+      note: "no axis-to-plane primitive: the barb axis (parallel to Z) is measured from the Z axis through the origin, which lies in the sleeve's open-end plane x = 0"
+    - name: outer flange diameter
+      stated_mm: 59.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawings 25fl-dimensions.jpg and 25fl-dimension2.jpg: OD 59.5"
+      measure: {cyl_d: {near: [35, 0, -29.75], axis: [1, 0, 0]}}
+    - name: inner flange ring diameter
+      stated_mm: 59.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: OD 59.5 (outer flange and inner ring drawn the same)"
+      measure: {cyl_d: {near: [24.5, 0, -29.75], axis: [1, 0, 0]}}
+    - name: sleeve outside diameter
+      stated_mm: 40.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: sleeve 40"
+      measure: {cyl_d: {near: [10, 0, -20], axis: [1, 0, 0]}}
+    - name: sleeve bore
+      stated_mm: 27.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: bore 27.5"
+      measure: {cyl_d: {near: [2, 0, -13.75], axis: [1, 0, 0]}}
+    - name: tube outside diameter the seal is drawn for
+      stated_mm: 25.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg: tube 25.5; product page: accepting tube OD from 25 mm - 26 mm"
+      measure: {value: 25.5}
+      note: "the O-rings' bore (TUBE_OD_MAX) is a torus, which no primitive measures; the page's 25 to 26 mm range is centered on the drawing's 25.5"
+    - name: screw thread (3 x M6 x 20), major diameter
+      stated_mm: 6.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg callout: 3 x M6 x 20"
+      measure: {cyl_d: {near: [30, 3, 25], axis: [1, 0, 0]}}
+    - name: screw length under the head (3 x M6 x 20)
+      stated_mm: 20.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimensions.jpg callout: 3 x M6 x 20"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[19, 0, 25], [39, 0, 29]]}}
+      note: "issue 48: the screws were drawn 16.5 long (to 2 mm into the inner ring); build.py SCREW_L = 20 now, the tips 1.5 mm past the ring's inboard face"
+    - name: ISO-KF25 flange diameter
+      stated_mm: 40.0
+      tol_mm: 0.05
+      source: "ISO-KF DN 25 flange outside diameter 40 mm (ISO 2861 / DIN 28403; build.py KF_FLANGE_D 'standard'); MTI's drawing labels the end ISO-KF25"
+      measure: {cyl_d: {near: [155, 0, -20], axis: [1, 0, 0]}}
+    - name: barb hub diameter (side barb, the same 1/4 in. barb)
+      stated_mm: 14.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimension2.jpg: hub 14 (drawn on the axial barb of the barb variant; the KF variant's side barb is the same part)"
+      measure: {cyl_d: {near: [118, 7, -21], axis: [0, 0, 1]}}
+    - name: barb bore (side barb)
+      stated_mm: 6.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimension2.jpg: bore 6"
+      measure: {cyl_d: {near: [118, 3, -30], axis: [0, 0, 1]}}
+    - name: barb variant, sleeve open end to the flange joint
+      stated_mm: 23.5
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimension2.jpg: sleeve 23.5; as transcribed in part.yaml dimensions.barb_inner"
+      measure: {value: 23.5}
+      note: "build('drawing') is the KF variant; build(variant='barb') draws BARB_INNER = 23.5"
+    - name: barb variant, barb tip from the outer flange's outer face
+      stated_mm: 47.0
+      tol_mm: 0.05
+      source: "MTI FL25 drawing 25fl-dimension2.jpg: barb 47 from the outer face; as transcribed in part.yaml dimensions.barb_length"
+      measure: {value: 47.0}
+      note: "build('drawing') is the KF variant; build(variant='barb') draws BARB_LEN = 47"
 
 findings_for_integration:
   - "MTI does not endorse flammable gas with these flanges: the growth recipe (C2H4 and H2) needs the growth module's own seals, leak-checked, not the shipped FL25 pair."

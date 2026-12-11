@@ -90,8 +90,8 @@ butt hinges between the halves. **The OTF-1200X-S has no gas spring**: the lid r
 
 [`build.py`](build.py) was rebuilt around these measurements:
 
-- **Liner:** fibrous-alumina half-cylinders, R 95 x 280. Each half has an 85 x 200 x 35 cavity, a 26 mm tube channel
-  and four coil grooves with coils.
+- **Liner:** fibrous-alumina half-cylinders, R 95 x 280. Each half has an 85 x 200 x 35 cavity, a 25 mm tube channel
+  (MTI's module drawing; drawn 26 until the issue 48 dimension checks) and four coil grooves with coils.
 - **Casing and end caps:** a 1.5 mm skin with an air gap; 8 button-head screws per end cap; slotted split plates.
 - **Exterior detail:** the front labels, the measured vents and panel, the thermocouple connector, the terminal
   box, the conduit and the E-stop.
