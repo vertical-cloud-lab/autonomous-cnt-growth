@@ -204,10 +204,15 @@ def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:
     return shape
 
 
+def _is_2d(rec: dict) -> bool:
+    """A registered 2D drawing (Lesker's DXF, a PDF): kept with its hash, never loaded as geometry."""
+    return rec.get("kind") == "2D drawing" or Path(str(rec.get("file", ""))).suffix.lower() in (".dxf", ".dwg", ".pdf")
+
+
 def vendor_shape(part_dir: Path) -> cq.Workplane | None:
     """The vendor's own CAD in the part frame, or None if not cached, hash mismatch or no PyYAML."""
     meta = info(part_dir).get("vendor_cad") or {}
-    files = meta.get("files") or []
+    files = [r for r in meta.get("files") or [] if not _is_2d(r)]
     if not files:
         return None
     shapes = []
@@ -226,7 +231,7 @@ def vendor_shape(part_dir: Path) -> cq.Workplane | None:
 
 def _surfaces_only(part_dir: Path) -> bool:
     """True when every registered vendor file is marked surfaces_only in part.yaml (no solids: no use for checks)."""
-    files = (info(part_dir).get("vendor_cad") or {}).get("files") or []
+    files = [r for r in (info(part_dir).get("vendor_cad") or {}).get("files") or [] if not _is_2d(r)]
     return bool(files) and all(rec.get("surfaces_only") for rec in files)
 
 
