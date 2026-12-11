@@ -74,11 +74,18 @@ Long lead (over 56 days): R1d OPTION: FANUC IMR250 mobile manipulator (MiR250 ba
 
 Price basis: fetched 284, estimate 57, search-snippet 11, quote-placeholder 5
 
-Status: candidate 317, quote-draft 40
+Status: candidate 285, quote-draft 72
 
 ## Errors
 
-none
+- line 121 (G62): status quote-draft but no link
+- line 142 (X1): status quote-draft but no link
+- line 143 (X2): status quote-draft but no link
+- line 252 (XM1): status quote-draft but no link
+- line 287 (XR1): status quote-draft but no link
+- line 303 (E816): status quote-draft but no link
+- line 349 (XS1): status quote-draft but no link
+- line 350 (XS2): status quote-draft but no link
 
 ## Warnings
 

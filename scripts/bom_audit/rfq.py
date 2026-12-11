@@ -221,8 +221,12 @@ def mark_review(rows, drafts):
             rv["lead_time_basis"] = f"{basis.rstrip('; ')}; RFQ draft {draft} (unsent)".lstrip("; ")
             changed += 1
         status = rv["status"] or r["status"]
-        if status == "candidate" and r["price_basis"] in ("estimate", "search-snippet", "quote-placeholder"):
-            rv["status"] = "quote-draft"
+        link = rv.get("link") or r["link"]
+        if status == "candidate" and link and r["price_basis"] in ("estimate", "search-snippet", "quote-placeholder"):
+            rv["status"] = "quote-draft"     # a quote-draft names an exact part (bom_check); services stay candidates
+            changed += 1
+        elif status == "quote-draft" and not link:
+            rv["status"] = "candidate"
             changed += 1
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
