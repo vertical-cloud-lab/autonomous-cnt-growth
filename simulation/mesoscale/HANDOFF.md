@@ -18,17 +18,17 @@ none has been made.
 | Target | Change | Reason |
 |---|---|---|
 | Table of models, row B (population or collective growth kinetics) | Status "**year 1**" → "**run 9 (done)**: `mesoscale/termination/`"; validated against "40 published curves; Li 2016 height and density of the same growths". | Model B now exists, fitted and tested. |
-| Row G (mesoscale forest structure and compression) | Speed "~200 knode-steps/s per core measured" → "2.4 to 3.6 million node-steps/s per core with the tube ends declared (run 9; the first input flagged every node as an end)". Cost "12 forests ≈ 2,000 core-hours" → "phase 1 about 115 core-hours (up to about 460 if kinks slow it fourfold, as on the runner), phase 2 about 2,300 at the runner's speed (orc/mesocnt-forest/README.md)". Add to the validation column: "beam-theory checks V1 to V5 pass with run 9's LAMMPS patch; runner loading was rate-dominated; the 100 nm rate extrapolation held on a held-out case to 0.04 %". | Corrected speed, plan and status. |
+| Row G (mesoscale forest structure and compression) | Speed "~200 knode-steps/s per core measured" → "2.4 to 3.6 million node-steps/s per core with the tube ends declared (run 9; the first input flagged every node as an end)". Cost "12 forests ≈ 2,000 core-hours" → "phase 1 about 200 core-hours (up to about 800 if kinks slow it fourfold, as on the runner), phase 2 about 2,300 at the runner's speed and possibly ten times that (orc/mesocnt-forest/README.md, step 4)". Add to the validation column: "beam-theory checks V1 to V5 pass with run 9's LAMMPS patch; runner loading was rate-dominated; the 100 nm rate extrapolation held on a held-out case to 0.04 %; 200 nm tubes kink at slow rates and failed a prediction scaled from 100 nm (0.77 times), so each height is measured on its own". | Corrected speed, plan and status. |
 | Q-S1 row, "needs" column | Append: "Run 9: height alone cannot separate a collective from a synchronous stop; areal mass at 13 % of the final areal mass per 10 s separates all six hypotheses." | Quantifies "in-situ mass for density". |
-| ORC table near line 149 (mesoscale forest compression) | Smoke "9 tubes (459 nodes) ..., about 200 knode-steps/s per core" → "16 tubes (1,616 nodes), see orc/mesocnt-forest/smoke/smoke.json"; production → "phase 1: 7 rate-convergence tasks (about 115 core-hours); phase 2: 14 tasks at 200 nm (about 2,300 at the runner's speed; time set from phase 1)". | Matches the rebuilt folder. |
+| ORC table near line 149 (mesoscale forest compression) | Smoke "9 tubes (459 nodes) ..., about 200 knode-steps/s per core" → "16 tubes (1,616 nodes), see orc/mesocnt-forest/smoke/smoke.json"; production → "phase 1: 9 rate-convergence tasks (about 200 core-hours); phase 2: 14 tasks at 200 nm (about 2,300 at the runner's speed; time set from phase 1)". | Matches the rebuilt folder. |
 
 ## Supercomputer hand-off (`simulation/orc/HANDOFF-orc.md`, shared)
 
 Row "Mesoscale forest compression" (line 13): replace the production cell "12 array tasks" with
-"phase 1: `--array=0-6 --time=12:00:00 --export=ALL,PHASE=1`; then phase 2: `--array=0-13
+"phase 1: `--array=0-6 --time=12:00:00 --export=ALL,PHASE=1` and `--array=7-8 --time=24:00:00 --export=ALL,PHASE=1`; then phase 2: `--array=0-13
 --export=ALL,PHASE=2,LOAD_NS=<from phase 1>`", the resources cell "32 cores, 24 GB, 12 h each" with
 "32 cores, 32 GB; 12 h (phase 1); phase 2 set from phase 1's measured speed (6 h per task at the runner's
-speed, up to four times that if kinks slow it)", the core-hours "about 2,000" with "about 115 + 2,300 at
+speed, up to four times that if kinks slow it)", the core-hours "about 2,000" with "about 200 + 2,300 at
 the runner's speed", and what to bring back "each run's `press.txt`, `log.lammps`, the last frame of
 `forest.lammpstrj`" with "each task's JSON and `*_relaxed.lammpstrj`, the Slurm `.out` files and
 `sacct` lines (orc/mesocnt-forest/README.md)". Reason: the folder was rebuilt on the validated driver;
@@ -42,7 +42,7 @@ was written (other runs of the wave may propose the same ids; the integration pa
 | Id | Record | Supersedes | Evidence |
 |---|---|---|---|
 | DEC-608 | Termination models: fit height and areal mass jointly with the six hypotheses of `termination/models.py`; the stretched exponential stays the default for mass-type data (absorbance), and an abrupt stop (M1s) must be allowed for height data. Options: stretched exponential only (DEC-602); single lifetime; the six-model set. Why: Einarsson's curves are absorbance, which tracks areal mass, where M2 and M4 give the same stretched form (identity checked); the direct height curves of Vinten 2010 and Meshot 2020 stop abruptly (M1s ahead of the stretched form by ΔAICc 27 and 35 for Vinten and Meshot Fe). Traces to SQ-01, Q-S1. | DEC-602 | README 2.1 to 2.3, `out/termination/` |
-| DEC-609 | Mesoscale forest compression: near-critical Langevin damping, a rate-convergence round (phase 1) before production, and the mean stress over 1 to 2 % strain reported beside the peak. Options: the plan's 10 ps damping and 6 to 8 ns loading; quasi-static minimization (stalls). Traces to SQ-04, Q-S2. | | `out/forest/rate_series.json` |
+| DEC-609 | Mesoscale forest compression: near-critical Langevin damping, a rate-convergence round (phase 1) before production with each height's series measured on its own (200 nm tubes kink and failed the L² prediction from 100 nm), and the mean stress over 1 to 2 % strain reported beside the peak. Options: the plan's 10 ps damping and 6 to 8 ns loading; quasi-static minimization (stalls). Traces to SQ-04, Q-S2. | | `out/forest/rate_series.json` |
 | DEC-610 | Drop waviness as a production-grid parameter until a builder holds it (binned harmonic rest angles or grown-in shapes). Why: `angle_style mesocnt` has no natural curvature (V5), so wavy tubes straighten in about a nanosecond at near-critical damping. | | `out/validation/validation.json` (V5) |
 | DEC-611 | Run LAMMPS `mesocnt` only with run 9's three-hunk patch to `angle_mesocnt.cpp`. Why: stock bending forces are not the gradient of the energy near straight (cantilever 44 times too stiff, columns 5 to 7 times). | | `lammps-patch/`, V2 and V3 |
 | RISK-403 (existing; add to its consequence) | "The fallback (weigh before and after growth) gives one mass per run, which M1s matches for any value through its free initial density, so it cannot separate a collective from a synchronous stop (run 9, README 2.3). A series of interrupted growths can, at 4 to 7 runs per curve (Li 2016)." | | README 2.2, 2.3 |
@@ -93,12 +93,15 @@ force prefactor, `read_restart` angle units, `single()`). If Sterling wants to s
   rate-dominated; height alone cannot separate a collective from a synchronous stop, height plus areal
   mass separates all six hypotheses (48 of 48); absorbance growth curves track mass, not height; with the
   right punch, REQ-501's 1 N covers 20 of 22 measured as-grown forests; at the sweep's rate, forest stress
-  scales linearly with tube density to 2 % strain and as n_A^1.2 at 10 % (seed spread 1 to 8 %).
+  scales linearly with tube density to 2 % strain and as n_A^1.2 at 10 % (seed spread 1 to 8 %); 200 nm
+  tubes kink at slow rates and came in at 0.77 times a prediction scaled from 100 nm (written before
+  the run), so phase 1 now measures each height and extends the 200 nm series.
 - **Decided (working):** forests loaded by damped dynamics (minimizers stall on `mesocnt`); most of the
   sweep's slow, seed, size and temperature runs skipped for a rate test (two second seeds run at the end);
   waviness dropped from the production grid (`agent-proposed`, HANDOFF.md).
 - **Unsure / blocked:** Edison refused the key (403); ACS, AIP, RSC, Wiley and ScienceDirect full text
-  blocked or behind a captcha (not solved); no quasi-static number for 200 nm tubes on a runner.
+  blocked or behind a captcha (not solved); no quasi-static number for 200 nm tubes on a runner (an
+  exact three-point fit gives about 0.013 MPa, untested).
 - **Next:** Sterling hands `simulation/orc/mesocnt-forest/` phase 1 to a byu-vcl ORC run; Sterling and
   Rob decide the REQ-404 basis and the REQ-501/504 punch rule.
 - **Time:** agent about 5.5 h on literature, validation, simulation and writing; person hands-on 0 h.

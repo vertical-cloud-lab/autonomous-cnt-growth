@@ -364,7 +364,8 @@ def rate_series(out: Path):
         if g and "sigma_qs_MPa" in g:
             # the 100 nm fit spans the 200 nm cases' scaled times too: it is the L^2 prediction for them
             lo = S[-1]["speed_A_per_ps"] / 8
-            hi = S[0]["speed_A_per_ps"] * (5 if tag == "100nm" else 1)
+            hi = (S[0]["speed_A_per_ps"] * 5 if tag == "100nm"  # 100 nm: carried over the 200 nm cases' range
+                  else max(x["speed_A_per_ps"] for x in S if x["name"] in g["points"]))  # 200 nm: its fit window
             vv = np.logspace(np.log10(lo), np.log10(hi), 80)
             ax.plot(0.02 * H / vv / 1e3 / sc, (g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * vv ** g["beta"]) / eu,
                     color=c, lw=1, ls="--")
@@ -372,6 +373,13 @@ def rate_series(out: Path):
             if "test_rel_error" in g:
                 ax.annotate(f"held out: {100 * g['test_rel_error']:+.2f} %", (T[-1], S[-1]["mean_stress_1_2pct_MPa"] / eu),
                             xytext=(-30, 9), textcoords="offset points", fontsize=7.5, color=c)
+    L2 = res.get("l2_test_200nm_from_100nm_fit")
+    if L2 and L2["cases"]:
+        c2 = L2["cases"][-1]  # the slowest 200 nm case
+        e2 = c2["measured_mean_1_2pct_MPa"] / next(x["euler_stress_MPa"] for x in rows if x["name"] == c2["case"])
+        ax.annotate(f"L² prediction {e2 / c2['measured_over_predicted']:.2f},\nmeasured {e2:.2f}",
+                    (c2["scaled_time_to_2pct_ns"], e2), xytext=(-12, -3), textcoords="offset points", fontsize=7.5,
+                    color="#f47230", ha="right", va="top")
     S10 = [x for x in rows if x["damp_ps"] < 100]
     for x in S10:
         sc = (x["height_A"] / 1000.0) ** 2
@@ -382,7 +390,7 @@ def rate_series(out: Path):
     ax.set_xlabel("loading time to 2 % strain ÷ (height / 100 nm)² (ns)", fontsize=8.5)
     ax.set_ylabel("mean stress over 1 to 2 % ÷ Euler load of free tubes", fontsize=8.5)
     ax.set_title("Rate convergence, time scaled by L² (collapse if L² holds)\n"
-                 "dashed: 100 nm fit, the L² prediction; dotted: its limit", fontsize=9.2, loc="left")
+                 "dashed: exact fits (100 nm: the L² prediction); dotted: limits", fontsize=9.2, loc="left")
     style(ax)
     ax.legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("Is the punch loading quasi-static? Damping and rate test on one forest (simulation)", fontsize=10.5,

@@ -167,9 +167,177 @@ from the (10,10) preset, R = 6.785 Å.
 - The old ORC input flagged every interior node as a tube end; with correct ends `mesocnt` runs 15 to
   20 times faster (2.4 to 3.6 million node-steps/s per core on a free runner core).
 
-## 4. Forest compression at runner scale
+## 4. Forest compression at runner scale ([`mesocnt/forest.py`](mesocnt/forest.py), [`out/forest/`](out/forest/))
 
-FOREST_RESULTS_PLACEHOLDER
+**Question:** how do areal density and waviness set a forest's compressive response, and what must the
+in-situ punch cover (SQ-04, SQ-52, Q-S2; REQ-501, REQ-502, REQ-504)? **Answer from this run:** the
+loading a runner can afford is rate-dominated, so the forest numbers below are upper bounds. The rate
+test converged for 100 nm tubes (a held-out case within 0.04 %) but not for 200 nm ones, which kink and
+failed a prediction scaled from 100 nm (4.1); that sets the supercomputer plan. The punch range comes
+from published forests (4.3). Everything here is simulation and not validated.
+
+**Setup.** 6 × 6 (10,10) tubes, 200 nm tall, on a square grid with roots jittered by 15 % of the pitch;
+each tube is a sum of sine waves (amplitude a, wavelengths 100 to 300 nm) with 20 Å segments and
+declared end nodes. Relaxed 300 ps at 10 K (Langevin, 1 ps), then a frictionless flat plane
+(`fix indent ... plane`) moves down at constant speed to 15 % strain and back up at the same speed;
+stress is the plane force over the cell area. The sweep used 10 ps Langevin damping and 6 ns to 15 %
+(5 m/s, 2.5 × 10⁷ /s), the plan's protocol. `mesocnt` has no natural curvature (V5), so the built
+waviness is stored bending energy; with 1 ps relaxation damping a 200 nm tube needs about 1.5 µs to
+straighten, so the sweep's tubes keep their shape, while at the near-critical damping of 4.1 they
+straighten within about a nanosecond unless contacts hold them.
+
+### 4.1 The loading is rate-dominated ([`mesocnt/damping_test.py`](mesocnt/damping_test.py), [`out/forest/rate_series.json`](out/forest/rate_series.json))
+
+Hand calculation first. The slowest bending mode of a clamped-free 200 nm (10,10) tube is
+ω0 = 1.875² (EI / (m L⁴))^½ = 8.2 × 10⁸ rad/s (period 7.7 ns). With 10 ps damping it is overdamped and
+relaxes in 1/(ω0² τ_d), about 150 ns, against 6 ns of loading. Near-critical damping, τ_d = 1/(2 ω0)
+≈ 0.6 ns, relaxes it in about 1/ω0 = 1.2 ns, and a 100 nm tube relaxes 4 times faster (L²; critical
+damping 150 ps). Test on one 4 × 4 forest (pitch 200 Å, waviness 40 Å):
+
+![rate series](out/forest/rate_series.png)
+
+| Case | Height (nm) | Damping (ps) | Loading | Speed (m/s) | Peak (MPa) | Mean over 1 to 2 % (MPa) | Recovery |
+|---|---|---|---|---|---|---|---|
+| sweep protocol | 200 | 10 | 2 ns to 5 % | 5.0 | 1.67 | 0.93 | 0.39 |
+| near-critical damping | 200 | 600 | 2 ns to 5 % | 5.0 | 0.80 | 0.21 | 0.25 |
+| near-critical, quarter rate | 200 | 600 | 8 ns to 5 % (stopped at 3.2 %) | 1.25 | 0.24 | 0.13 | n/a |
+| near-critical, 0.31 m/s | 200 | 600 | 12.8 ns to 2 % | 0.31 | 0.167 (on contact, at 0.2 %) | 0.043 | n/a (load only) |
+| near-critical, 0.078 m/s | 200 | 600 | 51.2 ns to 2 % | 0.078 | 0.039 (kink event at 1.5 %) | 0.021 | n/a (load only) |
+| 100 nm, 1 ns | 100 | 150 | 1 ns to 2 % | 2.0 | 0.68 | 0.22 | 0.20 |
+| 100 nm, 4 ns | 100 | 150 | 4 ns to 2 % | 0.50 | 0.22 | 0.125 | 0.80 |
+| 100 nm, 16 ns | 100 | 150 | 16 ns to 2 % | 0.125 | 0.118 (no overshoot) | 0.107 | 0.91 |
+| 100 nm, 64 ns | 100 | 150 | 64 ns to 2 % | 0.031 | 0.115 (no overshoot) | 0.1037 | n/a (unloading stopped) |
+
+- At the sweep's speed, damping alone halves the peak (1.67 to 0.80 MPa) and cuts the mean over 1 to 2 %
+  4.4 times; each fourfold slower punch then cuts the mean again (0.210, 0.127, 0.043 MPa at 5, 1.25 and
+  0.31 m/s). Those steps are equal, so the three cases are not yet in the power-law regime and give no
+  extrapolation (the fit code now refuses one; an unguarded exact fit returns −39 MPa).
+- For 100 nm tubes the overshoot disappears by 16 ns: the curve rises monotonically to 2 %. The
+  three-point fit σ = σ_qs + α v^β through 1, 4 and 16 ns (an exact fit, no uncertainty of its own)
+  gives σ_qs = 0.103 MPa for the mean over 1 to 2 % (β = 1.24), which puts the 16 ns case 4 % above it.
+  **Held-out test:** the 64 ns case, run afterwards, came in at 0.1037 MPa against the extrapolation's
+  0.1037 (−0.04 %). With all four cases, σ_qs = 0.103 MPa and the 64 ns case is 0.7 % above it, so
+  16 ns to 2 % is within 4 % of quasi-static and 64 ns within 1 %. The peak is a poor measure at slow
+  rates: it becomes the stress at 2 % strain, 24 % above the peak extrapolation.
+- The quasi-static estimate for these 100 nm tubes, about 0.10 MPa over 1 to 2 % strain, is 0.6 times
+  the Euler load of free straight tubes (0.17 MPa). A guess at the difference: tubes still bent, and
+  tubes not yet touching the punch. Recovery rises to 0.91 at 16 ns: loaded slowly to 2 %, the forest
+  is nearly elastic.
+- L² test: if relaxation time grows as the height squared and stress as the free-tube Euler load
+  (1/L²), a 200 nm case should match the 100 nm forest at the same loading time ÷ (height / 100 nm)²
+  (third panel). The 200 nm cases sit 1.94 and 1.30 times above the 100 nm fit at scaled times of 0.8
+  and 3.2 ns: they close on it. **Prediction written before the result**
+  ([`out/forest/l2_prediction_v0.078.json`](out/forest/l2_prediction_v0.078.json), committed in 619b167
+  while the case was still running): 0.027 MPa for the 0.078 m/s case (0.63 times the Euler load),
+  pass band ±10 %, or about 0.030 MPa if the 1.94-to-1.30 trend continues. **Result: 0.0208 MPa
+  (0.48 times the Euler load), 0.77 times the prediction and outside the band, so the test fails.** In
+  scaled time the 200 nm cases went from 1.94 and 1.30 times the 100 nm curve to 0.77 times, crossing
+  below it.
+- Why, as far as the runs show: at a fixed 200 Å pitch the two heights are not geometrically similar.
+  A clamped-free tube buckled in its first mode to end shortening ε swings its tip by about
+  (4/π) L √ε, which is 255 Å for 200 nm and 127 Å for 100 nm at 1 % strain. Every near-critical 200 nm
+  case kinked (first kinks at 0.5 to 1.75 % strain, up to 1.9 kinked sites per tube) and no 100 nm case
+  did. At 0.078 m/s the main kink event came at 1.5 % strain, with a stress spike to 0.039 MPa and a
+  drop to 0.016 MPa. Kinking softens the forest in a way the 100 nm forest never used, which fits a
+  200 nm curve that drops below the scaled 100 nm one.
+- The 200 nm series has not converged. An exact fit through its three slowest cases (1.25, 0.31 and
+  0.078 m/s; β = 0.96) puts the quasi-static mean near 0.013 MPa (0.30 times the Euler load) and a
+  10 % excess near 0.012 m/s (340 ns to 2 %), with no case left to test it; the 0.078 m/s case sits
+  61 % above it. The peak's extrapolation through the three fastest cases missed the 0.078 m/s case by
+  −75 %.
+- Consequence: runner-scale numbers for 200 nm forests are upper bounds. The supercomputer plan's
+  phase 1 measures each height's series on 16 × 16 forests and extends the 200 nm series to
+  0.00625 m/s on 8 × 8 forests ([`../orc/mesocnt-forest/README.md`](../orc/mesocnt-forest/README.md)).
+  Kinks also slowed `mesocnt` fourfold (0.8 instead of about 3 million node-steps/s on one core), which
+  the phase 1 sizing allows for. The direct test of the similarity explanation, a 100 nm forest at
+  100 Å pitch with waviness halved, is not clean either: the kink radius is fixed, so halving every
+  length doubles the curvature relative to it.
+
+### 4.2 Sweep at the plan's protocol (rate-dominated: upper bounds)
+
+![forest curves](out/forest/forest_curves.png)
+
+| Forest | Pitch (Å) | Waviness (Å) | Tubes per cm² | Density (g/cm³) | Peak (MPa) at strain | Mean 1 to 2 % (MPa) | At 10 % (MPa) | Peak / Euler | Recovery | Loss coefficient | Strain reached |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| p100_a40_s1 | 100 | 40 | 1e+12 | 0.0324 | 7.03 at 0.0065 | 4.14 | 2.45 | 41 | n/a | n/a | 0.149; unloading cut off at 0.146 |
+| p100_a10_s1 | 100 | 10 | 1e+12 | 0.0324 | 18.9 at 0.0035 | 4.03 | 2.92 | 110 | n/a | n/a | 0.149; unloading cut off at 0.139 |
+| p200_a40_s1 | 200 | 40 | 2.5e+11 | 0.0081 | 1.99 at 0.0053 | 0.936 | 0.435 | 46 | 0.65 | 0.84 | 0.149 |
+| p200_a10_s1 | 200 | 10 | 2.5e+11 | 0.0081 | 4.73 at 0.0035 | 1.02 | 0.455 | 110 | 0.24 | 0.92 | 0.149 |
+| p300_a40_s1 | 300 | 40 | 1.1e+11 | 0.0036 | 0.836 at 0.0055 | 0.436 | 0.191 | 44 | 0.40 | 0.91 | 0.149 |
+| p300_a40_s2 | 300 | 40 | 1.1e+11 | 0.0036 | 0.794 at 0.0045 | 0.401 | 0.185 | 41 | 0.38 | 0.92 | 0.149 |
+| p300_a10_s1 | 300 | 10 | 1.1e+11 | 0.0036 | 2.08 at 0.0035 | 0.45 | 0.196 | 109 | 0.23 | 0.93 | 0.149 |
+| p300_a10_s2 | 300 | 10 | 1.1e+11 | 0.0036 | 1.93 at 0.0035 | 0.444 | 0.19 | 101 | 0.26 | 0.93 | 0.149 |
+| p200_a40_s1_rate2 | 200 | 40 | 2.5e+11 | 0.0081 | 2.79 at 0.0065 | 1.44 | 0.635 | 65 | 0.28 | 0.94 | 0.149 |
+
+Table from [`out/forest/summary.md`](out/forest/summary.md); every number is at 5 m/s with 10 ps damping (rate-dominated).
+
+- Over three pitches (a ninefold span of areal density, 1.1 × 10¹¹ to 1.0 × 10¹² per cm²), the
+  peak and the mean over 1 to 2 % scale as n_A^1.0 (exponents 0.98 to 1.04, about ±0.03 from the seed
+  scatter below), so at 10 to 30 nm spacing each tube carries the same load, as independent columns
+  would or as per-tube drag would at this rate. The stress at 10 % rises faster, as n_A^1.17 (waviness
+  40 Å) and n_A^1.23 (10 Å) (about ±0.02), because tubes crowd and kink at the closest spacing. Open-cell foam models give 1.5 to 2 for the collapse stress (Gibson and Ashby,
+  *Cellular Solids*, 2nd ed., 1997); the exponents here hold at the sweep's rate and say nothing yet about
+  quasi-static scaling.
+- Waviness sets the peak: 10 Å tubes peak 2.4 to 2.7 times higher than 40 Å tubes at every pitch.
+  Peak over the Euler load is 101 to 110 for 10 Å and 41 to 46 for 40 Å at every density, a dynamic
+  buckling load far above the static one. The mean over 1 to 2 % agrees within 9 %, and the stress at
+  10 % within 5 % at 200 and 300 Å; at 100 Å the straighter forest is 19 % stiffer at 10 %.
+- A second seed at 300 Å (new roots, phases and wavelengths) moved the stresses by 1 to 8 %
+  (peak −5 and −7 %, mean over 1 to 2 % −8 and −1 %, stress at 10 % −3 % for both waviness values),
+  recovery by 7 to 12 % and the loss coefficient by under 1 %
+  ([`out/forest/summary.json`](out/forest/summary.json), `seed_spread_second_over_first_minus_1`). The
+  waviness effect on the peak (2.4 to 2.5 times in both seed pairs) is far outside that spread. Its
+  effect on the mean over 1 to 2 % and on the stress at 10 % at 200 and 300 Å is not, while the 19 %
+  at 100 Å is about six times the seed spread of the stress at 10 %.
+- Double rate (10 m/s, `p200_a40_s1_rate2`): peak 40 % higher, mean over 1 to 2 % 54 % higher, stress at
+  10 % 46 % higher. Recovery (0.23 to 0.65) and the loss coefficient (0.84 to 0.94) are rate effects
+  too: the punch retracts faster than the tubes follow.
+- Kinks (angle sites past `mesocnt`'s kink criterion) appear early only at the closest spacing: at
+  100 Å pitch from 0.75 % strain (waviness 40 Å) and 2.9 % (10 Å), 0.8 to 1.0 per tube at 10 % and 1.25
+  to 1.31 at 15 %. At 200 Å kinks appear only after 10 % (0.17 per tube at 15 % with 40 Å waviness, a
+  few transient ones with 10 Å); at 300 Å there are none.
+- Checks: energy drift −7 × 10⁻⁵ of the kinetic energy per ns over a 50 ps NVE run at the 10 fs step;
+  1.0 to 2.9 million node-steps/s per process with up to five LAMMPS jobs sharing the 4 vCPUs.
+- The 100 Å pair was stopped at 07:48 UTC once loading had reached 15 % (its unloading is marked cut
+  off, so it gives no recovery or loss coefficient). The planned 300 K, 10 × 10, half-rate and 100 and
+  200 Å second-seed runs were skipped once the rate test showed the protocol is rate-dominated
+  (placeholder JSONs give the reason); they move to the phase 2 grid. Second seeds at 300 Å (about 30
+  minutes each) were run at the end to put a number on the seed-to-seed spread.
+
+### 4.3 What the in-situ punch must cover (published forests, [`out/forest/punch_forces.csv`](out/forest/punch_forces.csv), [`out/forest/punch_coverage.csv`](out/forest/punch_coverage.csv))
+
+![forest scaling and punch forces](out/forest/forest_scaling.png)
+
+As-grown CVD forests 20 µm or taller from [`data/forest_modulus_literature.csv`](data/forest_modulus_literature.csv)
+(Cebeci 2014's mechanically densified forests excluded):
+
+- Buckling or plateau stresses of 0.85 to 2.5 MPa (6 forests, median 1.8) need 0.17 to 0.49 N on the
+  0.5 mm punch, 0.67 to 1.96 N on 1 mm and 2.7 to 7.9 N on 2 mm. Misra 2011's stresses at 50 % strain
+  (10 to 30 MPa, floating-catalyst forests) need 2.0 to 5.8 N on 0.5 mm.
+- Moduli of 0.23 to 355 MPa (21 forests, median 4.6) give 0.018 mN at 1 % strain on the 0.1 mm punch for
+  the softest forest, under REQ-501's 0.1 mN floor, and 11 N on 2 mm for the stiffest.
+- No single punch covers the range within 1 N, but the REQ-504 set does for 20 of 22 forests: each has
+  at least one punch whose smallest signal (force at 1 % strain, or at buckling if earlier) is 1 mN or
+  more (20 resolution steps) and whose largest force is 1 N or less. The two exceptions are Misra 2011's
+  densest forest taken to 50 % strain (1.45 N on the 0.25 mm punch). Forests with only a modulus are
+  checked to 1 % strain, which understates their largest force. Proposed REQ-504 rule and the
+  alternative (a second, 10 N load cell) are in [`HANDOFF.md`](HANDOFF.md).
+
+### 4.4 Against measured forests (not a validation)
+
+The simulated curves have the measured shape (a stiff rise, a peak, a softening plateau, little
+recovery at speed), but their numbers cannot be compared: (10,10) single-wall tubes against 5 to 30 nm
+multiwall tubes (10² to 10⁴ times the bending stiffness), 200 nm against 20 µm to 2 mm of height, and
+nanoseconds against seconds of loading. [`out/forest/literature_mapping.csv`](out/forest/literature_mapping.csv)
+reduces each measured forest to its bending span over tube spacing, ℓ/s = (n_A EI/E)^½ n_A^½, which
+ranges from 0.12 to 28 (median about 2); the runner forests' rate-dominated moduli put them far below
+that range, so the comparison waits for the phase 1 quasi-static values.
+
+### 4.5 Animation
+
+[Forest compression, p300_a40_s1 (unlisted, oWmeqKw5QAw)](https://www.youtube.com/watch?v=oWmeqKw5QAw):
+36 tubes buckling under the punch to 15 % strain, with the stress curve; made by
+[`mesocnt/animate_forest.py`](mesocnt/animate_forest.py). The caption states that the test is dynamic.
 
 ## 5. Rerun
 
@@ -203,8 +371,8 @@ committed); each refuses a file whose SHA-256 differs from the one it was writte
 ## 6. Not modeled, and limits
 
 - The runner's forest loading is rate-dominated (section 4.1): its stresses are upper bounds, and only
-  100 nm tubes reached a quasi-static estimate. Quasi-static numbers for 200 nm tubes need the
-  supercomputer's phase 1.
+  100 nm tubes reached a quasi-static estimate. The 200 nm tubes kink at slow rates and failed the
+  prediction scaled from 100 nm, so their quasi-static numbers need the supercomputer's phase 1.
 - Runner forests are small (16 or 36 tubes, 200 nm tall, 10 K): second seeds at one pitch (300 Å) put
   the seed spread at 1 to 8 % in the stresses and 7 to 12 % in recovery; no size or temperature check
   was run (they move to phase 2).
