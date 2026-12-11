@@ -1,0 +1,15 @@
+{
+ "written_utc": "2026-12-11T07:46:50Z",
+ "case": "damp600_v0.078_2pct (200 nm, 4 x 4, pitch 200 A, 600 ps damping, 51.2 ns to 2 %), still running when this was written",
+ "measure": "mean punch stress over 1 to 2 % strain (MPa)",
+ "hypothesis": "relaxation time ~ height^2 (L^2): a 200 nm case matches the 100 nm forest at the same loading time / (height / 100 nm)^2, with stress scaled by the free-tube Euler load (1/4 at 200 nm)",
+ "prediction_from_100nm_fit_MPa": 0.027020344247966833,
+ "prediction_over_euler": 0.6275395863699547,
+ "pass_band_MPa": [
+  0.02431830982317015,
+  0.02972237867276352
+ ],
+ "trend_estimate_MPa": 0.029698680952014778,
+ "trend_note": "measured/predicted fell from 1.94 (1.25 m/s) to 1.30 (0.31 m/s); if the excess keeps shrinking by the same factor the ratio is 1.10",
+ "fit_used": "100 nm four-point least squares: sigma_qs 0.10299 MPa, alpha 15.3167, beta 1.2396"
+}

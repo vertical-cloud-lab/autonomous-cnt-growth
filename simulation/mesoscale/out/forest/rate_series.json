@@ -49,6 +49,22 @@
    "euler_stress_MPa": 0.043057593233707926
   },
   {
+   "name": "damp600_v0.31_2pct",
+   "height_A": 2000.0,
+   "damp_ps": 600.0,
+   "load_ns": 12.8,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.0031255924307355626,
+   "speed_m_per_s": 0.31255924307355626,
+   "strain_rate_per_s": 1562500.0,
+   "peak_stress_MPa": 0.16653,
+   "peak_strain": 0.002,
+   "mean_stress_1_2pct_MPa": 0.042851999999999994,
+   "recovery_fraction": null,
+   "loss_coefficient": NaN,
+   "euler_stress_MPa": 0.043057593233707926
+  },
+  {
    "name": "h1000_damp150_t1",
    "height_A": 1000.0,
    "damp_ps": 150.0,
@@ -115,6 +131,8 @@
  ],
  "fit_100nm": {
   "measure": "peak_stress_MPa",
+  "window": "three fastest",
+  "window_note": "",
   "points": [
    "h1000_damp150_t16",
    "h1000_damp150_t4",
@@ -152,6 +170,8 @@
  },
  "fit_100nm_mean_1_2pct": {
   "measure": "mean_stress_1_2pct_MPa",
+  "window": "three fastest",
+  "window_note": "",
   "points": [
    "h1000_damp150_t16",
    "h1000_damp150_t4",
@@ -186,5 +206,66 @@
    "slowest_case_excess_fraction": 0.006586476606398994,
    "note": "least squares, standard errors from the covariance with 1 degree(s) of freedom: indicative only"
   }
+ },
+ "fit_200nm": {
+  "measure": "peak_stress_MPa",
+  "window": "three fastest",
+  "window_note": "",
+  "points": [
+   "damp600_v0.31_2pct",
+   "damp600_rate0.25",
+   "damp600_rate1"
+  ],
+  "sigma_qs_MPa": 0.1557819995887735,
+  "beta": 1.4749385752221182,
+  "alpha_MPa_per_(A/ps)^beta": 53.22903466384876,
+  "speed_for_10pct_excess_A_per_ps": 0.0040199252924860845,
+  "speed_for_10pct_excess_m_per_s": 0.40199252924860845,
+  "loading_time_to_2pct_ns_at_that_speed": 9.950433674667218,
+  "slowest_case_excess_fraction": 0.06899385320254336,
+  "euler_free_tube_MPa": 0.043057593233707926,
+  "note": "three points, three parameters: an exact fit, no uncertainty from it"
+ },
+ "fit_200nm_mean_1_2pct": {
+  "measure": "mean_stress_1_2pct_MPa",
+  "points": [
+   "damp600_v0.31_2pct",
+   "damp600_rate0.25",
+   "damp600_rate1"
+  ],
+  "note": "steps not shrinking (beta 0.00154, limit -39 MPa): not yet in the power-law regime: no extrapolation"
+ },
+ "l2_test_200nm_from_100nm_fit": {
+  "fit_used": "100 nm four-point least squares",
+  "predicted_quasi_static_200nm_MPa": 0.025748408708390194,
+  "cases": [
+   {
+    "case": "damp600_rate1",
+    "speed_m_per_s": 5.0009478891769,
+    "scaled_time_to_2pct_ns": 0.1999620916195127,
+    "predicted_mean_1_2pct_MPa": 0.24633097114640534,
+    "measured_mean_1_2pct_MPa": 0.21033300000000002,
+    "measured_over_predicted": 0.8538633977738425,
+    "inside_100nm_speed_range": false
+   },
+   {
+    "case": "damp600_rate0.25",
+    "speed_m_per_s": 1.250236972294225,
+    "scaled_time_to_2pct_ns": 0.7998483664780508,
+    "predicted_mean_1_2pct_MPa": 0.06530660701895345,
+    "measured_mean_1_2pct_MPa": 0.12650299999999998,
+    "measured_over_predicted": 1.9370628145370643,
+    "inside_100nm_speed_range": false
+   },
+   {
+    "case": "damp600_v0.31_2pct",
+    "speed_m_per_s": 0.31255924307355626,
+    "scaled_time_to_2pct_ns": 3.199393465912203,
+    "predicted_mean_1_2pct_MPa": 0.03284258259177493,
+    "measured_mean_1_2pct_MPa": 0.042851999999999994,
+    "measured_over_predicted": 1.3047694979606084,
+    "inside_100nm_speed_range": true
+   }
+  ]
  }
 }

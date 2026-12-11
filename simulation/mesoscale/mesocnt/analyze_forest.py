@@ -244,17 +244,33 @@ def rate_series(out: Path):
         if len(S) < 3:
             continue
         for key, qn in ((f"fit_{tag}", "peak_stress_MPa"), (f"fit_{tag}_mean_1_2pct", "mean_stress_1_2pct_MPa")):
-            (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in S[-3:]]
-            # equal speed ratios (4x): (s3 - q)(s1 - q) = (s2 - q)^2
-            qs = (s1 * s3 - s2 ** 2) / (s1 + s3 - 2 * s2)
-            if not (s3 > s2 > s1 > qs):
-                res[key] = {"measure": qn, "points": [x["name"] for x in S[-3:]],
-                            "note": "not monotonic in speed: no extrapolation"}
+            def exact3(P):
+                (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in P]
+                # equal speed ratios (4x): (s3 - q)(s1 - q) = (s2 - q)^2
+                q = (s1 * s3 - s2 ** 2) / (s1 + s3 - 2 * s2) if s1 + s3 != 2 * s2 else float("-inf")
+                if not (s3 > s2 > s1 > q):
+                    return None, "not monotonic in speed"
+                b = math.log((s3 - q) / (s2 - q)) / math.log(v3 / v2)
+                # equal steps (b near 0) mean the cases are not yet in the power-law regime: q runs off to -inf
+                if q <= 0 or b < 0.25:
+                    return None, f"steps not shrinking (beta {b:.3g}, limit {q:.3g} MPa): not yet in the power-law regime"
+                return (q, b, (s3 - q) / v3 ** b, s1), ""
+            window, P = "three fastest", S[-3:]
+            g3, why = exact3(P)
+            if g3 is None and len(S) >= 4:
+                window, P = "three slowest", S[:3]
+                g3, why2 = exact3(P)
+                why = f"three fastest: {why}; three slowest: {why2 or 'ok'}"
+            if g3 is None:
+                res[key] = {"measure": qn, "points": [x["name"] for x in P], "note": f"{why}: no extrapolation"}
                 continue
-            beta = math.log((s3 - qs) / (s2 - qs)) / math.log(v3 / v2)
-            alpha = (s3 - qs) / v3 ** beta
+            qs, beta, alpha, s1 = g3
+            v3 = P[-1]["speed_A_per_ps"]
+            if window == "three slowest":
+                S = S[:3]  # no held-out case and no four-point fit: the fastest case is outside the regime
             v10 = (0.1 * qs / alpha) ** (1 / beta) if qs > 0 else float("nan")
-            f = {"measure": qn, "points": [x["name"] for x in S[-3:]], "sigma_qs_MPa": qs, "beta": beta,
+            f = {"measure": qn, "window": window, "window_note": why, "points": [x["name"] for x in P],
+                 "sigma_qs_MPa": qs, "beta": beta,
                  "alpha_MPa_per_(A/ps)^beta": alpha,
                  "speed_for_10pct_excess_A_per_ps": v10, "speed_for_10pct_excess_m_per_s": v10 * 100,
                  "loading_time_to_2pct_ns_at_that_speed": 0.02 * H / v10 / 1e3,
@@ -283,6 +299,28 @@ def rate_series(out: Path):
                 except Exception as exc:  # noqa: BLE001
                     f["fit_all"] = {"error": str(exc)}
             res[key] = f
+    # L^2 test: with relaxation time ~ H^2 and stress ~ the free-tube Euler load ~ 1/H^2, a 200 nm case at speed v
+    # should match the 100 nm forest at the same scaled loading time, i.e. at speed v * H / 100 nm
+    g = (res.get("fit_100nm_mean_1_2pct") or {})
+    g = g.get("fit_all") if "sigma_qs_MPa" in (g.get("fit_all") or {}) else (g if "sigma_qs_MPa" in g else None)
+    if g:
+        q, a_, b_ = g["sigma_qs_MPa"], g.get("alpha", g.get("alpha_MPa_per_(A/ps)^beta")), g["beta"]
+        S1 = [x for x in rows if x["height_A"] == 1000.0 and x["damp_ps"] == 150.0]
+        vmin, vmax = min(x["speed_A_per_ps"] for x in S1), max(x["speed_A_per_ps"] for x in S1)
+        E1 = S1[0]["euler_stress_MPa"]
+        L2 = []
+        for x in sorted([x for x in rows if x["height_A"] == 2000.0 and x["damp_ps"] == 600.0], key=lambda x: -x["speed_A_per_ps"]):
+            veq = x["speed_A_per_ps"] * x["height_A"] / 1000.0
+            pred = x["euler_stress_MPa"] * (q + a_ * veq ** b_) / E1
+            L2.append({"case": x["name"], "speed_m_per_s": x["speed_m_per_s"],
+                       "scaled_time_to_2pct_ns": 0.02 * x["height_A"] / x["speed_A_per_ps"] / 1e3 / (x["height_A"] / 1000.0) ** 2,
+                       "predicted_mean_1_2pct_MPa": pred, "measured_mean_1_2pct_MPa": x["mean_stress_1_2pct_MPa"],
+                       "measured_over_predicted": x["mean_stress_1_2pct_MPa"] / pred,
+                       "inside_100nm_speed_range": bool(vmin <= veq <= vmax)})
+        E2 = next((x["euler_stress_MPa"] for x in rows if x["height_A"] == 2000.0), None)
+        res["l2_test_200nm_from_100nm_fit"] = {
+            "fit_used": "100 nm four-point least squares" if "dof" in g else "100 nm three-point exact fit",
+            "predicted_quasi_static_200nm_MPa": q * E2 / E1 if E2 else None, "cases": L2}
     (out / "rate_series.json").write_text(json.dumps(res, indent=1, default=float))
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
@@ -324,13 +362,16 @@ def rate_series(out: Path):
                 label=f"{H / 10:.0f} nm, {dmp:g} ps damping")
         g = res.get(f"fit_{tag}_mean_1_2pct")
         if g and "sigma_qs_MPa" in g:
-            vv = np.logspace(np.log10(S[-1]["speed_A_per_ps"] / 8), np.log10(S[0]["speed_A_per_ps"]), 80)
+            # the 100 nm fit spans the 200 nm cases' scaled times too: it is the L^2 prediction for them
+            lo = S[-1]["speed_A_per_ps"] / 8
+            hi = S[0]["speed_A_per_ps"] * (5 if tag == "100nm" else 1)
+            vv = np.logspace(np.log10(lo), np.log10(hi), 80)
             ax.plot(0.02 * H / vv / 1e3 / sc, (g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * vv ** g["beta"]) / eu,
                     color=c, lw=1, ls="--")
             ax.axhline(g["sigma_qs_MPa"] / eu, color=c, lw=0.9, ls=":")
             if "test_rel_error" in g:
-                ax.annotate(f"held out: {g['test_rel_error']:+.0%}", (T[-1], S[-1]["mean_stress_1_2pct_MPa"] / eu),
-                            xytext=(6, 6), textcoords="offset points", fontsize=7.5, color=c)
+                ax.annotate(f"held out: {100 * g['test_rel_error']:+.2f} %", (T[-1], S[-1]["mean_stress_1_2pct_MPa"] / eu),
+                            xytext=(-30, 9), textcoords="offset points", fontsize=7.5, color=c)
     S10 = [x for x in rows if x["damp_ps"] < 100]
     for x in S10:
         sc = (x["height_A"] / 1000.0) ** 2
@@ -341,7 +382,7 @@ def rate_series(out: Path):
     ax.set_xlabel("loading time to 2 % strain ÷ (height / 100 nm)² (ns)", fontsize=8.5)
     ax.set_ylabel("mean stress over 1 to 2 % ÷ Euler load of free tubes", fontsize=8.5)
     ax.set_title("Rate convergence, time scaled by L² (collapse if L² holds)\n"
-                 "dashed: exact fit, three fastest; dotted: its quasi-static limit", fontsize=9.2, loc="left")
+                 "dashed: 100 nm fit, the L² prediction; dotted: its limit", fontsize=9.2, loc="left")
     style(ax)
     ax.legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("Is the punch loading quasi-static? Damping and rate test on one forest (simulation)", fontsize=10.5,
@@ -404,7 +445,7 @@ def main():
         S = [x for x in rows if x["amp_A"] == amp and x["nx"] == 6 and x["T_K"] < 50 and x["rate_factor"] == 1.0]
         if len({x["pitch_A"] for x in S}) >= 2:
             X = np.log([x["areal_density_per_cm2"] for x in S])
-            for qn in ("E_initial_MPa", "peak_stress_MPa", "plateau_stress_MPa"):
+            for qn in ("E_initial_MPa", "peak_stress_MPa", "mean_1_2pct_MPa", "stress_10pct_MPa", "plateau_stress_MPa"):
                 Y = np.log([x[qn] for x in S])
                 b = float(np.polyfit(X, Y, 1)[0])
                 bs = []
@@ -427,6 +468,19 @@ def main():
         if ref["nve_drift_rel_ke_per_ns"] is not None:
             chk["NVE drift, fraction of kinetic energy per ns"] = ref["nve_drift_rel_ke_per_ns"]
     summ["checks_relative_to_p200_a40_s1"] = chk
+    # seed-to-seed spread: forests built identically except for the random roots, phases and wavelengths
+    spread = {}
+    for x in rows:
+        if x["seed"] == 1 or x["nx"] != 6 or x["T_K"] >= 50 or x["rate_factor"] != 1.0:
+            continue
+        base = next((y for y in rows if y["seed"] == 1 and y["pitch_A"] == x["pitch_A"] and y["amp_A"] == x["amp_A"]
+                     and y["nx"] == 6 and y["T_K"] < 50 and y["rate_factor"] == 1.0), None)
+        if base:
+            spread[f"{x['name']} vs {base['name']}"] = {
+                q: (x[q] / base[q] - 1 if base[q] and x[q] is not None and base[q] is not None else None)
+                for q in ("E_initial_MPa", "peak_stress_MPa", "mean_1_2pct_MPa", "stress_10pct_MPa",
+                          "plateau_stress_MPa", "recovery_fraction", "loss_coefficient")}
+    summ["seed_spread_second_over_first_minus_1"] = spread
     lit = literature()
     with open(out / "literature_mapping.csv", "w", newline="") as f:
         if lit:
