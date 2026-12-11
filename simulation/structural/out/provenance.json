@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-11T09:15:31Z",
- "commit": "3081e97",
+ "written_utc": "2026-12-11T09:19:15Z",
+ "commit": "70f54e4",
  "folder_differs_from_commit": [],
  "inputs_differ_from_commit": [],
  "inputs_sha256": {
@@ -14,8 +14,9 @@
  },
  "scripts_sha256": {
   "animate_modes.py": "2c0a743e9b1d7654a3bdab374d558616772a8ff8cf727db3663ec6ac6a7fee11",
-  "bench_model.py": "22800113b7f862e9e27012b66c578e4d746ef1c7af696602807c0f2797aae520",
+  "bench_model.py": "8269a9dafdedd278e2c93f2be945414aff03a574946f688fb169a6b531e67f1b",
   "bolt_loads.py": "2b6ab8fb3a314c7a548ae221a6075ba1bc164934d9410c76b2986efcffb72c2e",
+  "cam_bracket.py": "7eb77d5aa2993c47d5995c5a4a961761a60a213d9863b14f19db0f22dd4917ea",
   "checks.py": "be30eb7963d041d541c348cbd53d8cf8e6589a2149f868b6b1adee77ce3c9e06",
   "crosscheck_opensees.py": "e378a45118519f1e7d2263b9ddd4cc44789c209d66caeca32de3747bbfa8ed2e",
   "fe/core.py": "3d0eec71c0a22a8c8b9b2f9c52183801907a56a63bcaab51590e0a73b73f66b9",
@@ -27,7 +28,7 @@
   "modes.py": "6665b7b79581ad372337826d86a17c474d47b89aec963782c69a8e183e81609e",
   "plots.py": "c12d42a7c8b28668c546b9e1ea0c90ca310108212988fe2e199d739c9279b894",
   "probe_vibration.py": "48084be5d8e6cb15c8755bc0ea0c3d0ec3d2764b336faa46460c916e21d59087",
-  "provenance.py": "7ddbb1da498ce8ae221da6c0699e12c699aaa817b3e66f9cb8fe083262956c17",
+  "provenance.py": "5bafadf36ea1f7e972a39d5f02533e54f6c507a9df05baba7bff04d635c3318a",
   "render_meshes.py": "1931c41e8600f7583287f5f50d5bbf80a44a01097e8474cea5589b359ae6b684",
   "sections.py": "cd600e56ebb37dd36868fe8494200cb5686ad4dc0cdedc822f829e5c9c7ec0cb",
   "statics.py": "7d2e677823f91d4ed748e3c3968a63d5237c273e737c3b4213cbd8d701129836",
@@ -64,6 +65,16 @@
    "sha256": "8985de09f533cfd866b9ca3a243200c08717bdf1c388d4a0ac750bad8c5ac098",
    "bytes": 3112,
    "made_by": "bolt_loads.py"
+  },
+  "cam_bracket.json": {
+   "sha256": "1d96da2ae7d0649a3423560570c79b85c47cef0d23b12bd6abdc6aed798f1d60",
+   "bytes": 5307,
+   "made_by": "cam_bracket.py"
+  },
+  "cam_bracket.md": {
+   "sha256": "a570d0f875ac3bb7ef55f2902bd2737a13753d5d5a99bc8aacd6dd8dc048bbd8",
+   "bytes": 1351,
+   "made_by": "cam_bracket.py"
   },
   "checks.json": {
    "sha256": "7f9bdd6d8cccfd016a2c3a7c652225bb9af3c729985c92b7f17106a4b7cdd311",
