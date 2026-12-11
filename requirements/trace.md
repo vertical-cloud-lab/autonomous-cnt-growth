@@ -1,14 +1,14 @@
 # Trace summary
 
-21 science questions, 89 requirements; 0 errors, 2 warnings.
+21 science questions, 91 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
 | SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 17 |
 | SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710 | 0 of 16 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-401 | 0 of 9 |
-| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 20 |
-| SQ-05 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
+| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 21 |
+| SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
 | SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
 | SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710 | 0 of 6 |
@@ -19,7 +19,7 @@
 | SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
 | SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
 | SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
-| SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512 | 0 of 7 |
+| SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514 | 0 of 8 |
 | SQ-54 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-55 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-71 | proposed | REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 6 |
@@ -64,6 +64,8 @@
 - REQ-511: Every motion, force, displacement, camera and resonance channel of the module is commanded and read by the instrument's own control code through a documented interface, raw data included; nothing is reachable only through a vendor's program.
 - REQ-512: Move a forest from the end of growth to the at-line test in dry inert gas (dew point -40 C or drier) within 10 min, and log the specimen's environment from growth to test.
 - REQ-513: The in-situ probe keeps the reactor leak-tight to the growth system's helium leak specification (proposed 1e-8 mbar L/s) over 10^4 strokes, and a force above 1.5 times the load cell's range stops the actuator within 50 ms without the control computer.
+- REQ-514: The at-line station's overload stop acts on force, measured or taken from the stiffness calibrated in place, at no more than 150 % of the installed load cell's rated output (1.47 N for the GSO-100, 14.7 N for the GSO-1K), and never on the datasheet's travel.
+- REQ-515: The thermocouple plug and its mated SMPW-K-F jack inside the KF50 tee stay at or below 180 C in every growth recipe, in the thermal model and then in a measured run.
 - REQ-701: Move a sample carrier between every station in the cell (hotel, balance, growth load-lock tray, optical, mechanical stage) with no person touching it; at least 200 consecutive transfers without a failed pick or place.
 - REQ-702: Place the carrier at any station within 0.5 mm and 0.5 deg of its nominal pose, after docking (MiR: +/-3 mm, +/-0.5 deg to a VL-marker) and a camera correction from the station fiducial.
 - REQ-703: Reach every hand-off (heights 850 to 1210 mm, up to 300 mm inside an enclosure door) with the gripper vertical, with the base anywhere within three times MiR's docking tolerance, without collision at a 1.5 mm threshold.
@@ -104,6 +106,7 @@
 
 ## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
 
+- RISK-311 (level II): Hydrogen and ethylene flow through the MTI tube furnace and its FL25 flanges, which the maker does not rate for flammable gas
 - RISK-501 (level II): Hydrogen or ethylene leaks out through the in-situ probe's bellows, flange seal or electrical feedthrough
 - RISK-502 (level II): Air enters the hot tube through a failed probe bellows while hydrogen flows
 - RISK-503 (level II): A spark or hot surface in the probe's load cell or wiring inside the gas envelope ignites a flammable mixture during a purge transition

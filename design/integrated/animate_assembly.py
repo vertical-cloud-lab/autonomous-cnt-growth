@@ -500,6 +500,22 @@ class Replay:
         return dd.result.min_distance, name
 
 
+def share(dst, src, name, as_name=None):
+    """Register src's collision object `name` in dst as well (as as_name), on the same BVH: the sweeps' manager of the
+    growth parts reuses the cell check's trees instead of building a second copy (about 0.5 GB per million
+    triangles; the reconstructed growth module is about 5 million). Both were built from the same meshes, so the
+    results are the same."""
+    import fcl
+    e = src._objs[name]
+    o = fcl.CollisionObject(e["geom"], fcl.Transform())   # env meshes are already in room coordinates
+    as_name = as_name or name
+    dst._objs[as_name] = {"obj": o, "geom": e["geom"]}
+    dst._names[id(e["geom"])] = as_name
+    dst._manager.registerObject(o)
+    dst._manager.update()
+    return o
+
+
 def mover(mesh):
     """(bvh, collision object) for a mesh that the sweeps move by translation only."""
     import fcl
@@ -676,7 +692,7 @@ def check(L: Layout) -> tuple[int | None, list[str], bool]:
     md += ["## Insertion sweeps (Part B)", "", "| Parts | Path | Against | Result |", "|---|---|---|---|"]
     grow = trimesh.collision.CollisionManager()
     for n, d in L.gparts.items():
-        grow.add_object(n, env["growth:" + n])
+        share(grow, cm, "growth:" + n, n)
 
     def sweep(label, meshes, axis, dist, against, against_label, path=None):
         nonlocal static_ok
