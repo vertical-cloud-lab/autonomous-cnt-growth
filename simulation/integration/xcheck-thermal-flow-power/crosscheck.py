@@ -380,6 +380,7 @@ def main():
             vend[(T, q)] = float(rr["limit_value"])
     vend_src = ref(pr10, r"estimated operation at 800 C: current")
     becu_I, src_becu = prose(pr10, r"101470-03 inline power connection \(BeCu\),connector,maximum current,(\d+)")
+    pins_I, src_pins = prose(pr10, r"power pins \(Ni-Fe alloy, Au plated\)\",current rating,(\d+)")
     rating_T, src_rating = prose(pr10, r"102746-01 1.0 in. button heater,heater,rated temperature,(\d+)")
     # vendor resistance R(T) = V/I, quadratic fit (as run 5 does), to turn power into current
     Tv = np.array([800.0, 1000.0, 1200.0])
@@ -764,6 +765,26 @@ def main():
               f"robot may pick at about {T_pick_45:.0f} C or hotter, or the stage is cooled (gas jet, lighter carrier, "
               "cooled posts). Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit "
               "(envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle.")
+    rm5py_ = f"{R5}/model/run_model.py"
+    # the recipe file against the S8 cycle that REQ-310 rests on, and run 1's settling after the ramp
+    rcp = "control/recipes/baseline-grow-and-indent.yaml"
+    ramp_rcp, src_ramp_rcp = prose(rcp, r"ramp_C_per_min: (\d+)")
+    grow_rcp, src_grow_rcp = prose(rcp, r"duration_min: (\d+)", after=r"kind: grow")
+    cyc_base5 = RM5["run_baseline"]["cell_min"]
+    heat_fast5 = next(p["minutes"] for p in RM5["run_fast"]["phases"] if p["step"] == "heat")
+    H1s = [(x["t_s"], x["substrate"]["center"]) for x in jload(f"{R1}/out/cell/coarse/heatup_950_dt20.json")["history"]]
+    T_ss = r1["c950"]["result"]["substrate"]["center"]
+    t_within5 = next(t for t, T in H1s if abs(T - T_ss) <= 5.0)
+    row("C", "Heat step: the recipe file against run 5's S8 cycle (REQ-301 ramp, REQ-310 growth)",
+        V(f"{ramp_rcp:.0f} C/min ramp, {grow_rcp:.0f} min growth", "", src_ramp_rcp, "design",
+          f"run 5's baseline cycle with these steps: {cyc_base5:.1f} min in the cell"),
+        V(f"{prose(rm5py_, r'S8: .*?(\d+) C/min ramp')[0]:.0f} C/min ramp, "
+          f"{prose(rm5py_, r'S8: .*?(\d+) min growth')[0]:.0f} min growth", "", ref(rm5py_, r'if name == "fast"'), "sim",
+          f"S8 heat step {heat_fast5:.2f} min (ramp plus 60 s settle); cycle {cyc5:.1f} min"),
+        "no", f"The recipe file should move to S8's steps: its {ramp_rcp:.0f} C/min is under REQ-301's 100 C/min and its "
+              f"{grow_rcp:.0f} min growth (`{src_grow_rcp}`) over REQ-310's 10 min, and it still names the furnace boat. "
+              f"Run 1 supports S8's settle: its substrate is within 5 K of steady at {t_within5:.0f} s, the first output "
+              "after its 100 C/min ramp ends.", diff="-")
     row("C", "Cell pressure",
         V(101325.0, "Pa", ref(f"{R1}/literature/properties.yaml", r"pressure_Pa: 101325"), "sim", "gas tables"),
         V(p5, "Pa", src_p5, "sim", "Provo ambient plus the check valve"),
@@ -965,13 +986,42 @@ def main():
         "yes", f"Under the connector's rating ({100 * (1 - byu750['current_a'] / becu_I):.0f} % margin at the "
                f"BYU-type flow; with run 2's convection {I_of(p_corr_750sub, sp_for_750):.1f} A for a 750 C substrate "
                f"and {I950c:.1f} A for 950 C, {100 * (1 - I_of(p_corr_750sub, sp_for_750) / becu_I):.0f} and "
-               f"{100 * (1 - I950c / becu_I):.0f} % margin); the button element's own current "
+               f"{100 * (1 - I950c / becu_I):.0f} % margin; the feedthrough's power pins (G12) are also rated "
+               f"{pins_I:.0f} A, `{src_pins}`); the button element's own current "
                "limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum).",
         diff=f"{becu_I - grow750['current_a']:.1f} A margin")
     row("E", "Furnace holding power at 750 C",
         V(F5["table"]["steady"][1]["p_hold_w"], "W", ref(fur5, r'"p_hold_w"', after=r'"t_set_c": 750.0'), "sim"),
-        V(None, "", "-", "pub", "no MTI figure; run 5's Carbolite-scaled check gives 162 to 324 W"),
-        "-", "No second model in the wave; nothing to reconcile.", diff="-")
+        VP(prose(f"{R5}/README.md", r"Carbolite-based (\d+ to \d+) W", cast=str), "W", "hand",
+           "no MTI figure; run 5's check against Carbolite's holding ratios scaled to the MTI"),
+        "-", "No second model of the furnace in the wave; only its gas load can be checked (next row).", diff="-")
+    # the furnace's gas load: run 5's formula (constant molar cp, 300-1000 K means) applied to the BYU A feed,
+    # against run 1's cp(T) table for BYU A integrated from room to 750 C at run 2's mass flow
+    rm5py = f"{R5}/model/run_model.py"
+    cpm_line = text(rm5py)[line_of(rm5py, r"^CP_MOLAR = ") - 1]
+    cpm = {k: float(v) for k, v in re.findall(r'"(\w+)": ([\d.]+)', cpm_line)}
+    std_molar = prose(rm5py, r"^STD_MOLAR = ([\d.e-]+)")[0]
+    byuA = {"H2": 0.42, "C2H4": 0.58}
+    sccm_A = 1200.0
+    q5_gas = sum(sccm_A * x * 1e-6 / 60.0 / std_molar * cpm[sp] for sp, x in byuA.items()) * (750.0 - T_ROOM)
+    gtab = jload(f"{R1}/out/handcalc/handcalc.json")["gas"]["BYU growth A (42 % H2, 58 % C2H4)"]
+    Tg = np.array([g["T"] for g in gtab], float)
+    cpg = np.array([g["cp"] for g in gtab], float)
+    TT = np.linspace(T_ROOM + 273.15, 750.0 + 273.15, 400)
+    dh = float(np.trapezoid(np.interp(TT, Tg, cpg), TT)) if hasattr(np, "trapezoid") else float(np.trapz(np.interp(TT, Tg, cpg), TT))
+    mdot2 = S2["inlet_mass_flow_kg_s"]
+    q12_gas = mdot2 * dh
+    hand("furnace_gas_load_byuA_1200sccm_750C", run5_formula_W=q5_gas, run1_cp_table_run2_mdot_W=q12_gas,
+         mdot_kg_s=mdot2, dh_J_kg=dh)
+    row("E", "Furnace gas load: 1200 sccm BYU A heated to 750 C",
+        V(q5_gas, "W", ref(rm5py, r"^CP_MOLAR = "), "hand",
+          "run 5's formula (constant molar cp) applied here to BYU A"),
+        V(q12_gas, "W", ref(s2, r'"inlet_mass_flow_kg_s"'), "hand",
+          "run 2's mass flow x run 1's cp(T) for BYU A, integrated from room to 750 C"),
+        "yes", f"Agree within {abs(q12_gas / q5_gas - 1):.0%} (ethylene's cp rises with temperature). Either adds "
+               f"{q5_gas / F5['table']['steady'][1]['p_hold_w']:.0%} to {q12_gas / F5['table']['steady'][1]['p_hold_w']:.0%} "
+               "to the furnace's 750 C hold; the gas gives the heat up again before the cell (run 2: 42 C at the "
+               "tube outlet), so it is furnace and tube load, not cell or chiller load.")
 
     # ================================================================================================= TABLE G
     table("F", "Cell gas volume in the records", "Value", "Where",

@@ -44,8 +44,11 @@ if not, which result should move and the corrected value. The tables are generat
    slow by an unknown amount, so the two bracket the step, but run 1's simulated 100 C point alone (no
    extrapolation) already fails 45 min. Consequence: overview question 91 (the pick temperature, in `ae90604`) now
    has a number to answer against, about 130 C or hotter, or the stage needs active cooling (a gas jet, a lighter
-   carrier, cooled posts). The envelope's `robot_pick_below_C` (60 C, a placeholder) and run 5's 50 C unload cannot
-   both stand with REQ-310.
+   carrier, cooled posts). The envelope's `robot_pick_below_C` (60 C, a placeholder), the recipe's "below 50 C"
+   and run 5's 50 C unload cannot stand with REQ-310. The recipe file itself still has a 20 C/min ramp and a 15 min
+   growth (run 5: 89.4 min in the cell); REQ-310 rests on run 5's S8 steps (pump-and-backfill purge, 150 C/min,
+   10 min growth), so the recipe should move to them (table C). Run 1 supports S8's 60 s settle: its substrate is
+   within 5 K of steady at the first output after the ramp.
 
 2. **The stage loses far more heat to the gas than runs 1 and 5 assume (G84 supply, G11b connector, the HeatWave
    current, REQ-301).** Run 2 [sim]: 112 W from the stage to the gas with the button at 800 C. Run 1's FEA treats
@@ -55,8 +58,8 @@ if not, which result should move and the corrected value. The tables are generat
    per-part heat scaled to run 1's part temperatures by (T - 42 C)^1.25, replacing run 1's gas share]: **208 W and
    16.5 A for a 750 C substrate** (run 1 116 W, 12.3 A; run 5 124 W, 12.9 A) and **317 W and 18.1 A at 17.6 V for
    950 C** (run 1 191 W). Consequences: the BOM's 10 A supply (G84) fails in every model, as runs 1 and 5 already
-   said; run 5's 20 V 20 A replacement still holds, with 10 % current margin at 950 C; the BeCu connector (20 A)
-   keeps 17 and 10 %. The HeatWave draft (question 3, as updated in `ae90604`) quotes 13 to 16 A; it should ask
+   said; run 5's 20 V 20 A replacement still holds, with 10 % current margin at 950 C; the BeCu connector (G11b) and
+   the feedthrough's power pins (G12), both rated 20 A [pub], keep 17 and 10 %. The HeatWave draft (question 3, as updated in `ae90604`) quotes 13 to 16 A; it should ask
    about 18 A continuous in 1 atm H2. At a fixed set point the correction is an upper estimate (the carrier would
    run cooler); holding the substrate temperature needs more. Run 1's radiation runs high in its own vacuum check
    (96.2 W [sim] against HeatWave's 64.1 W at 1000 C [pub]; an alumina emissivity near 0.24 matches); its
@@ -142,6 +145,9 @@ furnace hot.
   10 [pub]; the scroll pump is the same IDP-3 on 60 Hz in runs 4 and 5 (53.3 Hz forcing) [pub].
 - IF-12's 2.92 L, the safety README's 2.95 L and run 2's 1.93 L meshed cell are consistent once the gate valve,
   tube, tee and lines are added [design, sim].
+- The furnace's gas load for the 1200 sccm BYU A feed at 750 C: 31.4 W by run 5's constant-cp formula against
+  35.3 W from run 1's cp(T) table at run 2's mass flow [hand], 13 % apart and 17 to 19 % of run 5's 189 W hold
+  [sim]; the gas gives the heat up before the cell, so it is furnace load, not chiller load.
 
 ## Hand calculations (all in `crosscheck.py`, results in `out/crosscheck.json` under `hand_calculations`)
 
@@ -163,6 +169,8 @@ furnace hot.
   `furnace_axis_rise`).
 - **Stage heat capacity:** run 4's CAD masses times specific heats near 700 C (alumina and quartz 1.1, steel
   0.55 J/g K).
+- **Furnace gas load:** run 5's molar cp constants applied to BYU A, and run 1's cp(T) for BYU A integrated from
+  22 to 750 C times run 2's inlet mass flow (`furnace_gas_load_byuA_1200sccm_750C`).
 
 The inputs this script adds itself are in the block marked `HAND-CALCULATION INPUTS`; numbers that exist only in
 prose are read from the stating line by `prose()` and fail loudly if that line changes.
@@ -173,11 +181,14 @@ prose are read from the stating line by `prose()` and fail loudly if that line c
   share is a lower bound. A coupled run (run 2's plume with run 1's stage) would settle items 2, 4 and 5.
 - The drift uses part means (heat-up maxima scaled by each part's steady mean-to-maximum ratio) and approximate
   stack lengths from run 1's geometry; expansion coefficients carry about 11 %. Run 1's heat-up ramps at 100 C/min;
-  the growth window is taken as 5 to 15 min after the ramp ends.
+  the growth window is taken as 5 to 15 min after the ramp ends. The stands are not in run 1: their top is taken
+  at the KF adapter flanges' temperature (an upper bound).
 - Run 1's cool-down starts from a 779 C substrate, run 5's from 750 C (under a minute's difference).
 - Not checked: the viewport glass's stress under run 2's convection (REQ-308; only the two runs' glass boundary
-  temperatures were compared); the fish-spine beads and the BeCu connector's temperature (no run models them); the
-  camera bracket's own geometry; a second model of the furnace's holding power; run 4's frame under thermal load.
+  temperatures were compared); the PEEK stage connector under run 2's convection (run 1 gives it 144 C, at its
+  glass transition, with the heater at 1200 C); the fish-spine beads and the BeCu inline connector's temperature (no
+  run models them); the camera bracket's own geometry; a second model of the furnace's holding power; run 4's frame
+  under thermal load; run 3's chemistry at 88 kPa or with a hotter stage (only the scaling is stated).
 
 ## Files
 
@@ -250,6 +261,7 @@ Run 5's 750 C is a substrate temperature (its table's `t_sub_c`, button 855 C); 
 | Cool-down: time to 100 C | 24 min [sim] `simulation/thermal-fea/out/cell/transients.json:64` | 8.83 min [sim] `simulation/power-utilities/out/timeseries_run_fast.csv:209` | -15.2 min (-63 %) | no | Run 5 should move (it lumps 27 J/K; run 1 resolves the posts, plate and shield that feed heat back). |
 | Cool-down: time to 50 C (the recipe's unload condition, REQ-310) | 43.5 min (run 1's tail extrapolated (tau 19.9 min; 77.8 C at 30 min)) [hand] `simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json` | 13.7 min (recipe until below 50 C (simulation/power-utilities/model/run_model.py:145)) [sim] `simulation/power-utilities/out/timeseries_run_fast.csv:238` | -29.8 min (-69 %) | no | Run 5 should move: the cool step is set by the stage, not by the 14.1 min purge-out. Run 1's stagnant gas makes its tail slow by an unknown amount (natural convection in Ar is left out); the two runs bracket the step. |
 | REQ-310 cell time per run (limit 45 min) | 71.4 min (run 5's cycle with run 1's cool-down to 50 C; 52 min if the robot may pick at 100 C; 45 min needs a pick at 129 C (17.2 min of cooling)) [hand] `simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json` | 41.9 min (cool step 14.1 min; 10.5% of samples over 45 min) [sim] `simulation/power-utilities/out/run_model.json:302` | -29.4 min (-41 %) | no | REQ-310 fails by 7 to 26 min (pick at 100 or 50 C) unless the robot may pick at about 129 C or hotter, or the stage is cooled (gas jet, lighter carrier, cooled posts). Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle. |
+| Heat step: the recipe file against run 5's S8 cycle (REQ-301 ramp, REQ-310 growth) | 20 C/min ramp, 15 min growth (run 5's baseline cycle with these steps: 89.4 min in the cell) [design] `control/recipes/baseline-grow-and-indent.yaml:27` | 150 C/min ramp, 10 min growth (S8 heat step 5.83 min (ramp plus 60 s settle); cycle 41.9 min) [sim] `simulation/power-utilities/model/run_model.py:202` | - | no | The recipe file should move to S8's steps: its 20 C/min is under REQ-301's 100 C/min and its 15 min growth (`control/recipes/baseline-grow-and-indent.yaml:34`) over REQ-310's 10 min, and it still names the furnace boat. Run 1 supports S8's settle: its substrate is within 5 K of steady at 600 s, the first output after its 100 C/min ramp ends. |
 | Cell pressure | 101,325 Pa (gas tables) [sim] `simulation/thermal-fea/literature/properties.yaml:2718` | 88,000 Pa (Provo ambient plus the check valve) [sim] `simulation/power-utilities/model/stage_heater.py:66` | -1.33e+04 Pa (-13 %) | no | The records decide, and they disagree with the BOM: REQ-306 says 760 Torr by default (`requirements/requirements.yaml:268`) and REQ-301 1 atm, but the downstream pressure valve G46 is an option at quantity 0 (`bom/bom.csv:83`), so the cell vents through the check valve at about 88 kPa, as run 5 assumes. If G46 is built, run 5 should move: its purge-out at 1000 sccm lengthens from 14.1 to 16.2 min and its cycle from 41.9 to 44.0 min. If the cell runs at ambient, REQ-306 should say so and runs 2 and 3 move: residence and hold-up times shrink 13% (REQ-302's 0.66 s becomes 0.58 s; the hold-up 77 s becomes 67 s) and run 3's partial pressures by the same factor. Run 1's temperatures barely change (gas conduction does not depend on pressure). |
 | Stage cools below 60 C after a mains loss (REQ-932 UPS) | 37.4 min (run 1's tail extrapolated) [hand] `simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json` | 12 min [sim] `simulation/power-utilities/README.md:53` | -25.4 min (-68 %) | no | Run 5 should move; the UPS hold times (1.3 to 3.6 h) still exceed it, so no change to SF12. |
 
@@ -272,8 +284,9 @@ Run 4 applied no thermal load; it lists thermal drift as not modeled and asks ru
 |---|---|---|---|---|---|
 | Scroll pump model and line frequency | Agilent IDP-3 (IDP3B01) (115 V 60 Hz, 2.0 A running) [pub] `simulation/power-utilities/data/devices.csv:4` | 3200 rpm (53.3 Hz) (IDP-3 manual, 60 Hz) [pub] `simulation/structural/README.md:150` | none | yes | Same pump on 60 Hz mains; 53.3 Hz forcing is consistent with run 5's 115 V 60 Hz nameplate. |
 | HeatWave 102746 vacuum operating points (800, 1000, 1200 C) | 49.8, 64.1, 88.4 W [pub] `simulation/power-utilities/model/stage_heater.py:54` | 49.8, 64.1, 88.4 W [pub] `simulation/validation-data/thermal/part_ratings_compiled.csv:56` | 0 | yes | Identical (run 10 checked 10 of 10). Run 5's fit is within 3.0 % (`simulation/power-utilities/out/stage_heater_checks.json:15`); run 1's vacuum check runs hot (96.2 W at 1000 C, `simulation/thermal-fea/out/cell/coarse/vacuum_1000_button.json`) unless the alumina emissivity is about 0.24, so run 1's powers are upper bounds on radiation; its emissivity-0.30 cell case is 8.8 W lower at the 950 C set point. |
-| Stage current against the inline connector (G11b) and heater rating | 12.9 A (BYU-type 1200 sccm 14.1 A; infiltration 900 C 12.3 A) [sim] `simulation/power-utilities/out/stage_heater_nominal.json:272` | 20 A (BeCu connector; heater rated 1200 C (simulation/validation-data/thermal/part_ratings_compiled.csv:54)) [pub] `simulation/validation-data/thermal/part_ratings_compiled.csv:67` | 7.1 A margin | yes | Under the connector's rating (30 % margin at the BYU-type flow; with run 2's convection 16.5 A for a 750 C substrate and 18.1 A for 950 C, 17 and 10 % margin); the button element's own current limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum). |
-| Furnace holding power at 750 C | 188.8 W [sim] `simulation/power-utilities/out/furnace_nominal.json:73` | - (no MTI figure; run 5's Carbolite-scaled check gives 162 to 324 W) [pub] | - | - | No second model in the wave; nothing to reconcile. |
+| Stage current against the inline connector (G11b) and heater rating | 12.9 A (BYU-type 1200 sccm 14.1 A; infiltration 900 C 12.3 A) [sim] `simulation/power-utilities/out/stage_heater_nominal.json:272` | 20 A (BeCu connector; heater rated 1200 C (simulation/validation-data/thermal/part_ratings_compiled.csv:54)) [pub] `simulation/validation-data/thermal/part_ratings_compiled.csv:67` | 7.1 A margin | yes | Under the connector's rating (30 % margin at the BYU-type flow; with run 2's convection 16.5 A for a 750 C substrate and 18.1 A for 950 C, 17 and 10 % margin; the feedthrough's power pins (G12) are also rated 20 A, `simulation/validation-data/thermal/part_ratings_compiled.csv:71`); the button element's own current limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum). |
+| Furnace holding power at 750 C | 188.8 W [sim] `simulation/power-utilities/out/furnace_nominal.json:73` | 162 to 324 W (no MTI figure; run 5's check against Carbolite's holding ratios scaled to the MTI) [hand] `simulation/power-utilities/README.md:125` | - | - | No second model of the furnace in the wave; only its gas load can be checked (next row). |
+| Furnace gas load: 1200 sccm BYU A heated to 750 C | 31.4 W (run 5's formula (constant molar cp) applied here to BYU A) [hand] `simulation/power-utilities/model/run_model.py:303` | 35.3 W (run 2's mass flow x run 1's cp(T) for BYU A, integrated from room to 750 C) [hand] `simulation/cfd/cell3d/out/summary_base-m4.json:13` | +3.97 W (+13 %) | yes | Agree within 13% (ethylene's cp rises with temperature). Either adds 17% to 19% to the furnace's 750 C hold; the gas gives the heat up again before the cell (run 2: 42 C at the tube outlet), so it is furnace and tube load, not cell or chiller load. |
 
 ### F. Cell gas volume in the records
 

@@ -784,6 +784,26 @@
      "verdict": "REQ-310 fails by 7 to 26 min (pick at 100 or 50 C) unless the robot may pick at about 129 C or hotter, or the stage is cooled (gas jet, lighter carrier, cooled posts). Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle."
     },
     {
+     "quantity": "Heat step: the recipe file against run 5's S8 cycle (REQ-301 ramp, REQ-310 growth)",
+     "x": {
+      "value": "20 C/min ramp, 15 min growth",
+      "unit": "",
+      "src": "control/recipes/baseline-grow-and-indent.yaml:27",
+      "kind": "design",
+      "note": "run 5's baseline cycle with these steps: 89.4 min in the cell"
+     },
+     "y": {
+      "value": "150 C/min ramp, 10 min growth",
+      "unit": "",
+      "src": "simulation/power-utilities/model/run_model.py:202",
+      "kind": "sim",
+      "note": "S8 heat step 5.83 min (ramp plus 60 s settle); cycle 41.9 min"
+     },
+     "diff": "-",
+     "within": "no",
+     "verdict": "The recipe file should move to S8's steps: its 20 C/min is under REQ-301's 100 C/min and its 15 min growth (`control/recipes/baseline-grow-and-indent.yaml:34`) over REQ-310's 10 min, and it still names the furnace boat. Run 1 supports S8's settle: its substrate is within 5 K of steady at 600 s, the first output after its 100 C/min ramp ends."
+    },
+    {
      "quantity": "Cell pressure",
      "x": {
       "value": 101325.0,
@@ -1017,7 +1037,7 @@
      },
      "diff": "7.1 A margin",
      "within": "yes",
-     "verdict": "Under the connector's rating (30 % margin at the BYU-type flow; with run 2's convection 16.5 A for a 750 C substrate and 18.1 A for 950 C, 17 and 10 % margin); the button element's own current limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum)."
+     "verdict": "Under the connector's rating (30 % margin at the BYU-type flow; with run 2's convection 16.5 A for a 750 C substrate and 18.1 A for 950 C, 17 and 10 % margin; the feedthrough's power pins (G12) are also rated 20 A, `simulation/validation-data/thermal/part_ratings_compiled.csv:71`); the button element's own current limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum)."
     },
     {
      "quantity": "Furnace holding power at 750 C",
@@ -1029,15 +1049,35 @@
       "note": ""
      },
      "y": {
-      "value": null,
-      "unit": "",
-      "src": "-",
-      "kind": "pub",
-      "note": "no MTI figure; run 5's Carbolite-scaled check gives 162 to 324 W"
+      "value": "162 to 324",
+      "unit": "W",
+      "src": "simulation/power-utilities/README.md:125",
+      "kind": "hand",
+      "note": "no MTI figure; run 5's check against Carbolite's holding ratios scaled to the MTI"
      },
      "diff": "-",
      "within": "-",
-     "verdict": "No second model in the wave; nothing to reconcile."
+     "verdict": "No second model of the furnace in the wave; only its gas load can be checked (next row)."
+    },
+    {
+     "quantity": "Furnace gas load: 1200 sccm BYU A heated to 750 C",
+     "x": {
+      "value": 31.353304184884447,
+      "unit": "W",
+      "src": "simulation/power-utilities/model/run_model.py:303",
+      "kind": "hand",
+      "note": "run 5's formula (constant molar cp) applied here to BYU A"
+     },
+     "y": {
+      "value": 35.32616608229548,
+      "unit": "W",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:13",
+      "kind": "hand",
+      "note": "run 2's mass flow x run 1's cp(T) for BYU A, integrated from room to 750 C"
+     },
+     "diff": "+3.97 W (+13 %)",
+     "within": "yes",
+     "verdict": "Agree within 13% (ethylene's cp rises with temperature). Either adds 17% to 19% to the furnace's 750 C hold; the gas gives the heat up again before the cell (run 2: 42 C at the tube outlet), so it is furnace and tube load, not cell or chiller load."
     }
    ]
   },
@@ -1505,6 +1545,12 @@
    "maker_1000C_W": 64.1,
    "alumina_emissivity_matching_maker": 0.24093325457767276,
    "cell_950_setpoint_drop_with_eps030_W": 8.790000000000006
+  },
+  "furnace_gas_load_byuA_1200sccm_750C": {
+   "run5_formula_W": 31.353304184884447,
+   "run1_cp_table_run2_mdot_W": 35.32616608229548,
+   "mdot_kg_s": 1.535188427804432e-05,
+   "dh_J_kg": 2301096.4284571647
   }
  },
  "hash_audit_run3": [
