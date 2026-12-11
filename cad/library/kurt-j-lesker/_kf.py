@@ -229,13 +229,15 @@ SEAT_GAP = JOINT_GAP  # the flank's inner edge bears on the flange taper at this
 
 CLAMP = {
     "KF16": dict(  # Lesker QF16-075-C model (detailed); M5 swing bolt
+        # issue 48: link width, bolt neck and thread take the round values of Lesker's STEP (9.0, 4.3, 5.0; the
+        # 3D-viewer mesh read 8.90, 4.25, 4.95), and KF25 follows QF16 as before
         od=42.40, w=16.0, lip_r=11.20, bot_r=16.20, split=2.0, ro_round=1.0, ri_round=0.5,
         ear_top=(13.0, 13.0), hinge=dict(x=24.30, y=7.00, end="round", end_r=6.0, end_c=(24.30, 7.0)),
         bolt_ear=dict(x_end=-32.70, r_top=1.5, r_bot=1.5), slot_h=(1.725, 19.35), slot_b=(3.40, -18.70),
-        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=8.90, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=9.00, t=3.00),
         pivot=(-26.70, -7.00),
-        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.25, neck_y=(-0.301, 3.70),
-                  thread_d=4.95, end_y=32.70, chamfer=0.5),
+        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.30, neck_y=(-0.301, 3.70),
+                  thread_d=5.00, end_y=32.70, chamfer=0.5),
         washer=dict(od=10.0, id=5.5, t=1.0),
         nut=dict(hub=(10.95, 8.95), hub_h=10.0, top=23.5, inner=4.50, top_r=1.0, t=3.5, web_t=1.5, twist=0.0,
                  outer=[(5.27, 1.99), (8.44, 4.97), (11.19, 8.73), (13.23, 13.13), (14.36, 17.96), (14.50, 22.5)])),
@@ -245,10 +247,10 @@ CLAMP = {
         od=52.00, w=16.0, lip_r=15.90, bot_r=21.35, split=1.5, ro_round=1.0, ri_round=0.5,
         ear_top=(12.3, 12.3), hinge=dict(x=30.00, y=7.00, end="round", end_r=5.3, end_c=(30.00, 7.0)),
         bolt_ear=dict(x_end=-38.00, r_top=1.5, r_bot=1.5), slot_h=(1.725, 25.05), slot_b=(3.40, -24.00),
-        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=8.90, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=9.00, t=3.00),
         pivot=(-34.00, -7.00),
-        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.25, neck_y=(-0.301, 3.70),
-                  thread_d=4.95, end_y=32.00, chamfer=0.5),
+        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.30, neck_y=(-0.301, 3.70),
+                  thread_d=5.00, end_y=32.00, chamfer=0.5),
         washer=dict(od=10.0, id=5.5, t=1.0),
         nut=dict(hub=(10.95, 8.95), hub_h=10.0, top=23.5, inner=4.50, top_r=1.0, t=3.5, web_t=1.5, twist=0.0,
                  outer=[(5.27, 1.99), (8.44, 4.97), (11.19, 8.73), (13.23, 13.13), (14.36, 17.96), (14.50, 22.5)])),

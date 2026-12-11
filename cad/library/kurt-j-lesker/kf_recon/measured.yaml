@@ -67,7 +67,9 @@ bellows_mh_qf_b24:
   bend_radius: {centerline_min_single: 81.0, centerline_min_repeated: 121.0, rule: "Leybold p. 27 DN25 hose inside radius (63 single, 103 repeated) plus half the 36.0 OD; Lesker publishes none (S2 wrote 80.7 and 120.7, an arithmetic slip corrected in S3)"}
 clamps:                           # common design (QF16, QF50 detailed; QF40 different maker; QF25 Lesker envelope only)
   groove_flank_deg: {value: 14.5, u: 0.2, note: "QF16 and QF50 both 0.2586 slope; contact at the flange's outer corner"}
-  QF16-075-C: {ring_od: 42.400, width: 16.000, lip_r: 11.200, lip_flank_z: 5.893, bottom_r: 16.200, bottom_z: 4.600, gap: 2.0,
+  QF16-075-C: {ring_od: 42.400,   # mesh readings; link width, bolt neck and thread take the STEP's round values
+              # (9.0, 4.3, 5.0) since issue 48 (_kf.py)
+               width: 16.000, lip_r: 11.200, lip_flank_z: 5.893, bottom_r: 16.200, bottom_z: 4.600, gap: 2.0,
                ear_top_y: 13.0, hinge: {pin: [24.300, 7.000], pin_d: 3.24, hole_d: 3.40, ear_end_r: 6.0, slot_half: 1.725, link: {w: 8.900, t: 3.000, pitch: 14.0}},
                bolt_end: {ear_x: -32.700, corner_r: 1.5, pivot: [-26.700, -7.000], slot_half: 3.400},
                swing_bolt: {eye_w: 6.16, eye_t: 6.13, eye_ball_r: 3.10, eye_ball_y: -9.20, eye_top_y: -2.637, neck_d: 4.25, neck_top_y: 3.70, thread_d: 4.95, end_y: 32.70, thread: "M5 (measured 4.93 to 4.98)"},
