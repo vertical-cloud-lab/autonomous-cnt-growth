@@ -178,6 +178,8 @@ ENGAGED = [
     ("camera", "telecentric_lens", 40.0),          # C-Mount 1-32 drawn at the major diameter in both parts
     ("lens_clamp", "telecentric_lens", 40.0),      # 33.5 clamp bore on the 33.5 barrel (clamped)
     ("cf_stud_", "cf_nut_", 5.0),                  # 1/4-28 nut on its stud (both drawn at the major diameter)
+    ("post_holder_", "post_", 1.5),                # PH6 spring plunger: its R1.143 ball nose, drawn free 0.62 into the
+                                                   # bore (Thorlabs' STEP, issue 48), presses on the post: cap 0.97
 ]
 
 
@@ -271,8 +273,10 @@ def post_stack(parts: dict, tag: str, x: float, z_deck: float, z_top: float, inv
         post = put(lib("thorlabs/TR6"), (x, 0, z_top - TR6.LEN), X, Z)
         z_post_bottom = z_top - TR6.LEN
     parts[f"post_{tag}"] = part(post, "C8", "#c9ccd1", "stainless 303 (Thorlabs)")
-    # BA2 to PH6: SH25S050 up through the center counterbore (head on its floor, 6.4 above the bottom)
-    parts[f"base_screw_{tag}"] = part(put(lib("thorlabs/SH25S050"), (x, 0, z_deck + 6.4), X, Z), "C19", "#8f949a", "stainless")
+    # BA2 to PH6: SH25S050 up through the center counterbore (head on its floor, BA2.CB_DEPTH = 6.858 above the
+    # bottom from Thorlabs' STEP; was 6.4, issue 48)
+    parts[f"base_screw_{tag}"] = part(put(lib("thorlabs/SH25S050"), (x, 0, z_deck + BA2.CB_DEPTH), X, Z), "C19", "#8f949a",
+                                      "stainless")
     for i, dx in enumerate((-25.4, 25.4)):   # BA2 to the deck: SH25S075 down through the slots
         parts[f"deck_screw_{tag}_{i+1}"] = part(put(lib("thorlabs/SH25S075"), (x + dx, 0, z_deck + BA2.T), X, NZ), "C25", "#8f949a", "stainless")
     return dict(ph_top=ph_z0 + PH6.H, bore_bottom=ph_z0 + PH6.H - PH6.BORE_DEPTH, post_bottom=z_post_bottom,
