@@ -85,10 +85,13 @@ class Forest:
 
 @dataclass
 class Kinetics:
-    """First-order surface deposition constant k_s(T) = k_ref exp(-Ea/R (1/T - 1/T_ref)), m/s."""
+    """Surface deposition rate (mol of species per m^2 s) = k_s(T) c_ref (c / c_ref)^order with
+    k_s(T) = k_ref exp(-Ea/R (1/T - 1/T_ref)) in m/s and c_ref the concentration outside the forest,
+    so k_s is the first-order-equivalent constant at the outside gas. order = 1 is linear."""
     k_ref: float
     Ea: float          # J/mol
     T_ref: float       # K
+    order: float = 1.0
 
     def k(self, T):
         return self.k_ref * np.exp(-self.Ea / gp.R * (1.0 / np.asarray(T, dtype=float) - 1.0 / self.T_ref))
@@ -165,6 +168,18 @@ def structure(f: Forest, r: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         eps = np.exp(-n * math.pi * r**2)
         sv = 2.0 * math.pi * r * n * eps
         return eps, sv
+    if f.arrangement == "currier":
+        # Currier (1990) overlap model as used by Devlin et al. (1990): starts from the true pore
+        # volume of non-overlapping fibers (eps0 = 1 - n pi r0^2) and decays as
+        # eps = eps0 exp(-(S_v0/eps0) d - n pi d^2), d = r - r0. It equals the Poisson model's
+        # functional form with the initial overlap removed; for forests (solid fraction of a few
+        # percent) the two agree to a fraction of a percent.
+        eps0 = 1.0 - n * math.pi * f.r0**2
+        sv0 = 2.0 * math.pi * f.r0 * n
+        d = np.maximum(r - f.r0, 0.0)
+        eps = eps0 * np.exp(-(sv0 / eps0) * d - n * math.pi * d**2)
+        sv = eps * (sv0 / eps0 + 2.0 * n * math.pi * d)
+        return eps, sv
     if f.arrangement == "hex":
         a = f.spacing
         eps = np.empty_like(r)
@@ -191,6 +206,11 @@ def r_closed(f: Forest) -> float:
     eps_c = max(f.eps_p, 1e-6)
     if f.arrangement == "random":
         return math.sqrt(-math.log(eps_c) / (f.n * math.pi))
+    if f.arrangement == "currier":
+        eps0 = 1.0 - f.n * math.pi * f.r0**2
+        a, b = f.n * math.pi, 2.0 * math.pi * f.r0 * f.n / eps0
+        L = -math.log(eps_c / eps0)               # a d^2 + b d = L
+        return f.r0 + (-b + math.sqrt(b * b + 4 * a * L)) / (2 * a)
     # hex: bisection on eps(r) = eps_c between a/2 and a/sqrt(3)
     a = f.spacing
     lo, hi = 0.5 * a, a / math.sqrt(3.0)
@@ -219,7 +239,7 @@ def temperature_profile(f: Forest, p: Process, eps: np.ndarray, w: np.ndarray) -
     if p.thermal is None:
         return np.full(len(eps), p.T), p.T, 0.0
     th = p.thermal
-    eps0 = math.exp(-f.n * math.pi * f.r0**2) if f.arrangement == "random" else 1.0 - f.n * math.pi * f.r0**2
+    eps0 = float(structure(f, np.array([f.r0]))[0][0])
     phi_pyc = np.clip(eps0 - eps, 0.0, 1.0)
     k = th.k_forest + th.k_pyc * phi_pyc
     res_cells = w / k
@@ -317,6 +337,25 @@ def solve_gas(f: Forest, p: Process, nm: Numerics, r: np.ndarray, cache: dict | 
         rhs[-1] = g_top * cinf
         ci = solve_banded((1, 1), ab, rhs, check_finite=False)
         ci = np.maximum(ci, 0.0)
+        n_ord = p.kinetics[sp].order
+        if n_ord != 1.0:
+            # Newton on A c + react * cinf^(1-n) c^n = rhs, starting from the first-order solution
+            floor = 1e-12 * cinf
+            for _ in range(50):
+                cc = np.maximum(ci, floor)
+                rr = react * cinf ** (1 - n_ord) * cc**n_ord
+                Ac = main * cc - react * cc          # diffusion part of the diagonal times c
+                Ac[:-1] -= g_int * cc[1:]
+                Ac[1:] -= g_int * cc[:-1]
+                F = Ac + rr - rhs
+                J = ab.copy()
+                J[1, :] = main - react + react * n_ord * cinf ** (1 - n_ord) * cc ** (n_ord - 1)
+                dc = solve_banded((1, 1), J, -F, check_finite=False)
+                ci = np.maximum(cc + dc, floor)
+                if np.max(np.abs(dc)) < 1e-10 * cinf:
+                    break
+            # equivalent first-order constant in each cell, so the rest of the code is unchanged
+            ks = ks * (np.maximum(ci, floor) / cinf) ** (n_ord - 1)
         c[sp], c_inf[sp] = ci, cinf
         flux[sp] = g_top * (cinf - ci[-1])
         sink[sp] = sv * ks * ci
