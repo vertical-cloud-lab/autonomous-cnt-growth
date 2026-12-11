@@ -18,7 +18,7 @@ vendor_cad:
     blocked-site-search browser: open the product page, the viewer loads the file).
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "5537T67.step", sha256: 5a4ce84545ba6833e44e322b51a57140d568fbadbfba41fb88b2627f4e24ee04, to_part_frame: {translate: [-2.25, 0.0, -2.25]}}
+    - {file: "5537T67.step", sha256: 5a4ce84545ba6833e44e322b51a57140d568fbadbfba41fb88b2627f4e24ee04, fidelity_only: "McMaster's STEP draws the locating boss 9.0 mm across, too wide for the rail's 8 mm slot opening and 1.2 mm wider than McMaster's 3-D viewer model (7.78); the model keeps the viewer's boss until a nut is measured, and the check compares the file with the cad_true variant", to_part_frame: {translate: [-2.25, 0.0, -2.25]}, build_kwargs: {cad_true: true}}
   viewer:
     file: 5537T67_T-Slotted_Framing.WEBC
     page: https://www.mcmaster.com/5537T67/
@@ -32,12 +32,27 @@ reconstruction:
   - {feature: "overall thickness", value_mm: "4.50 (0.177 in.)", source: "page and drawing", confidence: high}
   - {feature: "hole position", value_mm: "12.5 from one end (offset hole)", source: "McMaster drawing", confidence: high}
   - {feature: "plate / boss", value_mm: "plate 3.0; boss 7.78 dia x 1.5", source: "viewer model", confidence: high}
-  - {feature: "end arcs", value_mm: "R30 (shallow)", source: "agent estimate from the drawing", confidence: low}
+  - {feature: "end arcs", value_mm: "R16, both ends (was an R30 estimate, and the box was drawn square)", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "boss (cad_true variant only)", value_mm: "9.0 dia, 0.254 round on the top edge", source: "McMaster's STEP, measured (issue 48); not the default, see fidelity_only", confidence: high}
 key_dimensions:
   envelope_mm: {reconstruction: "20.50 x 15.00 x 4.50", viewer_model: "20.5 x 15.0 x 4.5"}
-  volume_mm3: {reconstruction: 867, viewer_model: 857, difference_pct: 1.2}
+  volume_mm3: {reconstruction: 812, viewer_model: 857, step_cad_true: "836 (the file 858: the thread crests)"}
 datums:
   boss_top: {origin: [0, 0, 0], normal: [0, 0, 1], note: "faces the slot opening, 0.5 mm below the rail face when tight"}
   plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster-carr/5537T902 lip_underside"}
   thread: {origin: [0, 0, 0], axis: [0, 0, -1], size: "M6 x 1"}
-fidelity_note: "McMaster's STEP draws the locating boss 1.2 mm wider than McMaster's 3-D viewer model (which this reconstruction was measured on, 7.78 mm), too wide for the rail's 8 mm slot opening; so the reconstruction keeps 7.78 until a nut is measured on arrival. Plate, thread position and outline match the STEP (PR 40 integration pass)."
+fidelity_note: "McMaster's STEP draws the locating boss 9.0 mm across, 1.2 mm wider than McMaster's 3-D viewer model (which this reconstruction was measured on, 7.78 mm) and too wide for the rail's 8 mm slot opening; so the default keeps 7.78 until a nut is measured on arrival, and the check compares the file with build(cad_true=True). Plate, ends, thread position and outline match the STEP (issue 48)."
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-3.1, 3.1, -3.1, 3.1, -4.51, 0.01]
+      what: the thread in the hole
+      kind: cosmetic
+      reason: McMaster's STEP draws the internal thread's flanks as helical B-spline faces reaching in toward the minor diameter; the model draws the hole at the major diameter, so the file's flanks sit up to a thread depth inside our hole and its volume is larger by the thread's crests (outside the thread the cad_true variant matches the file's volume exactly)
+    - gates: [surface]
+      face_types: [cone]
+      region: [-3.05, 3.05, -3.05, 3.05, -4.51, 0.01]
+      what: the thread's entry countersinks
+      kind: cosmetic
+      reason: McMaster's STEP bevels the thread's crests at both faces with 90 degree countersinks that start at the major diameter, so they lie wholly inside the major-diameter hole the model draws
