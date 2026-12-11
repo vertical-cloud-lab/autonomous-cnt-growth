@@ -412,6 +412,32 @@ thermochemistry, which sets the reverse rates.
   - propene: 2,380 against 148 ppm.
 - Methane differs 16 times (2,510 against 161 ppm).
 
+### Predictions for POC-301 ([`out/poc301/predictions.csv`](out/poc301/predictions.csv), `scripts/poc301_predictions.py`)
+
+Written before any measurement, for the exit-gas samples proposed in [`HANDOFF.md`](HANDOFF.md)
+(section 4): what a gas bag after the tube outlet should hold, by mechanism, with CRECK's cold and hot
+wall brackets as the model-input spread. Two of the eight tube samples and the hot-wall sample (ppm):
+
+| Sample | Species | CRECK (wall bracket) | AramcoMech 3.0 | Norinaga-Deutschmann |
+|---|---|---|---|---|
+| preheat 750 C, 1200 sccm | methane | 1,677 (1,017 to 2,281) | 55 | 44 |
+| | propene | 1,809 (1,199 to 2,330) | 53 | 8.7 |
+| | acetylene | 414 (337 to 463) | 6.5 | 44 |
+| | 1-butene / n-butane | 950 / 348 | 242 / 41 | 3.6 (its one C4H8) / none |
+| | 1,3-butadiene | 3,081 (2,264 to 3,677) | 230 | 6,098 |
+| preheat 800 C, 1200 sccm | methane | 23,890 (18,130 to 28,260) | 3,701 | 2,463 |
+| | benzene | 1,003 (652 to 1,318) | 39 | 50 |
+| hot-wall furnace, 750 C, 3.4 s | methane | 31,010 | 6,153 | 2,295 |
+| | benzene | 1,281 | 34 | 25 |
+
+- At 750 C and 1200 sccm the mechanisms differ 18 times or more on methane and propene even at
+  CRECK's cold bracket. **Methane above about 250 ppm there (the geometric middle of 1,017 and 55)
+  favors CRECK's low-temperature chemistry; below it, AramcoMech's or Norinaga-Deutschmann's.**
+- 1,3-butadiene separates Norinaga-Deutschmann (about twice CRECK, as on its own data) from AramcoMech
+  (under a tenth of CRECK).
+- All values are 1 ppm or more where they decide, within reach of a GC-FID. The full table covers 700
+  to 850 C at 1200 and 600 sccm.
+
 ## What the in-situ gas analysis should watch
 
 | Species | Expected at the substrate (1200 sccm, preheat off → 750 → 850 C, CRECK; AramcoMech lower at 750) | Why | Measurement notes |
@@ -489,6 +515,7 @@ not committed; `scripts/animate.py` regenerates it.
 | `scripts/sweeps.py` | S1 to S7 → `out/sweeps/` |
 | `scripts/cfd_rerun.py` | run 2's fields → `out/cfd_rerun/` |
 | `scripts/cell_exposure.py` | the cell's graded hot exposure from run 2's 3-D field → `out/cell/` |
+| `scripts/poc301_predictions.py` | predicted exit-gas samples for POC-301, three mechanisms → `out/poc301/` |
 | `scripts/dose.py` | published treatment range and hot-wall equivalence → `out/dose/` |
 | `scripts/sensitivity.py` | sensitivity, shared rate constants and swap test at 750 C → `out/sensitivity/` |
 | `scripts/bonaparte.py` | water and CO in Bonaparte's O2 series → `out/bonaparte_o2.csv` |
@@ -514,6 +541,7 @@ python convergence.py
 python sweeps.py --workers 3             # S1 to S7
 python cfd_rerun.py --workers 4          # needs simulation/cfd/out/profiles.csv
 python cell_exposure.py --workers 4      # needs simulation/cfd/cell3d/out/summary_*.json
+python poc301_predictions.py --workers 4
 python dose.py --rerun
 python sensitivity.py
 python bonaparte.py

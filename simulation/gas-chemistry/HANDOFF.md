@@ -74,8 +74,10 @@ Add to the measurements:
 > Exit-gas sampling (gas bag or syringe after the tube outlet, analyzed off-site by GC-FID/TCD) at
 > preheat 700, 750, 800 and 850 C and 1200 and 600 sccm of the BYU feed, and from the hot-wall
 > furnace at 750 C, with 1-butene, n-butane and propene in the GC method. It picks the kinetic
-> mechanism (CRECK differs from AramcoMech 3.0 and Norinaga-Deutschmann 20 to 35 times on methane at
-> 750 C) and sets the dose scale for SQ-31.
+> mechanism and sets the dose scale for SQ-31. Predictions, written before the measurement
+> (simulation/gas-chemistry/out/poc301/predictions.csv): at preheat 750 C and 1200 sccm, methane
+> 1,000 to 2,300 ppm with CRECK (wall bracket) against 44 to 55 ppm with AramcoMech 3.0 and
+> Norinaga-Deutschmann; a reading above about 250 ppm favors CRECK.
 
 Reason: one afternoon of sampling removes the largest uncertainty in the preheater model.
 
