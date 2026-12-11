@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:21Z",
-  "git_commit": "1c74cf78df46ae72a28a2c6f92b54ae8c57c6bcf",
+  "generated_utc": "2026-12-11T21:51:22Z",
+  "git_commit": "33d34729aa3f091785356d645a2acd0ac582cf39",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -8,9 +8,9 @@
     "cad/library",
     "design/growth/cad/render.py"
   ],
-  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; model at d436ca3",
+  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; model at 33d3472 (main merged into issue 48's branch at c979de3: issue 48's library, and SS-400-3's arms and thread relief from Swagelok's STEP (issue 50)); python is the CadQuery venv's",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -25,29 +25,28 @@
     },
     {
       "path": "cutaway.png",
-      "bytes": 846532,
-      "sha256": "573c1f978320e8a875c008357d974e32ea612a38a76e17b1a5cb108b3098dde9"
+      "bytes": 843309,
+      "sha256": "ce170819c7fe00722f6d8586492e46122260e530ef0f0d1c2e169bd6ff26d0dd"
     },
     {
       "path": "exploded.png",
-      "bytes": 725941,
-      "sha256": "ee35d5a6ff5223ca41a0f32f6793fb1f19aeab23e065cce168668df3c957da7e"
+      "bytes": 726895,
+      "sha256": "13d1ba387fb94dde4e84565b74b9af7cf15cb8c841b5c93779556161706681a8"
     },
     {
       "path": "load-grow.gif",
-      "bytes": 1579543,
-      "sha256": "ac17311612a0f0f8c8fe38ae5a4fc4b2313477dc751a8bf2fb4e283020faeb87"
+      "bytes": 1619310,
+      "sha256": "cb8dee3d95a5751c51d81f81133229d16c8786f7116836ed8d89f5bb07cc43a5"
     },
     {
       "path": "load-grow.mp4",
-      "bytes": 247963,
-      "sha256": "1c4880f2453a5c9dcbf59f0ec84522ba9adc1319f57033f1a10d0d4f1573762f"
+      "bytes": 247948,
+      "sha256": "70c03b68ac86b1821d5dbbfc4876b8c487ef015c551ecfe8f760c8153074dbcf"
     },
     {
       "path": "overview.png",
-      "bytes": 592258,
-      "sha256": "7f89737fae40afc4b5131b67ad755753cc2fabba153ef10a51ac1e127e817eff"
+      "bytes": 593044,
+      "sha256": "7a29ce5fd9955ca13d7bb10d9a05684e500d60b54479d3c0de04689ef9ebc1c1"
     }
-  ],
-  "rewritten": "manifest rewritten at 1c74cf7 (issue 48): the renders stand: in view, the library parts moved at most 0.70 mm (the Z20-10-U supply's knobs; ASVQF25-24DC 0.53 mm), the leveling mounts' hex tops sit 0.5 mm lower with the legs unchanged (677.5 mm), and the DIN devices' backs now take the rail profile, out of view; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  ]
 }

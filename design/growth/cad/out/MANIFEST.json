@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:21Z",
-  "git_commit": "bd86ead6e189d406f764c75fac5070b0c2dfeac6",
+  "generated_utc": "2026-12-11T21:51:22Z",
+  "git_commit": "33d34729aa3f091785356d645a2acd0ac582cf39",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -8,9 +8,9 @@
     "design/growth/cad/turntable_bench.py",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; fidelity_frame_controls.md from fidelity task 3 (not regenerated). Model at d436ca3 (PR 40 integration pass)",
+  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; fidelity_frame_controls.md from fidelity task 3 (not regenerated). Model at 33d3472 (main merged into issue 48's branch at c979de3: issue 48's library, and SS-400-3's arms and thread relief from Swagelok's STEP (issue 50)); python is the CadQuery venv's",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -24,8 +24,8 @@
     },
     {
       "path": "bench_turntable_still.png",
-      "bytes": 203255,
-      "sha256": "4344619fafba07b314b3b2fa9ae9cdee48f3341cb3fd29160510b60339bbbc79"
+      "bytes": 203520,
+      "sha256": "8d904ead43e5a39c381671254f2cfab150eaee26e6318bb654da27f8137780f2"
     },
     {
       "path": "fidelity_frame_controls.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "growth_module.step.gz",
-      "bytes": 27447658,
-      "sha256": "de6986d45d98de35b7fccb78c7f1b34bfef3dda3a7ffab2e477d7380a079ad76"
+      "bytes": 27420717,
+      "sha256": "a257e195ed76084a14a0fd1176bdd59152efa42cbb2b245c992fa7ad6aa9f2a9"
     },
     {
       "path": "parts.txt",
@@ -55,8 +55,7 @@
     {
       "path": "report.md",
       "bytes": 13333,
-      "sha256": "a005bf455ee1ec0ca38cba15057cad0a2af0380a9666e8b5ad6c238335604641"
+      "sha256": "e4f1455e7be8560e99315d52913b79f475320f5e63f768c7b63ae179bfb43394"
     }
-  ],
-  "rewritten": "manifest rewritten at bd86ead (issue 48): report.md, parts.txt, growth_module.step.gz and the gas cut list and wrench table regenerated with the recorded commands (CNT_VENDOR_CAD=off): 33 checks pass, 8911 pairs with no overlap, 80 nuts with wrench access; bench_turntable_still.png is kept (the library parts in view moved at most 0.70 mm, the legs are unchanged at 677.5 mm) and fidelity_frame_controls.md is kept as fidelity task 3's record (the issue 48 vendor table supersedes it); earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  ]
 }

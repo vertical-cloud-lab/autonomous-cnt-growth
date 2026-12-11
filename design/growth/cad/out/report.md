@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `bd86ead` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -108,12 +108,12 @@ Built by `design/growth/cad/model.py` at commit `bd86ead` (the commit before the
 | mfc_o2mix | stainless flow body | 198.0 | 544 | G28 | 16 |
 | gas_valves | 316L SS, aluminum actuator | 161.1 | not modeled | G32 | 16 |
 | mfc_he | stainless flow body | 198.0 | 544 | G27 | 16 |
-| gas_tees | 316 SS | 25.3 | not modeled | G52 | 17 |
+| gas_tees | 316 SS | 25.7 | not modeled | G52 | 17 |
 | mfc_ar | stainless flow body | 198.0 | 544 | G26 | 16 |
 | gas_cross | 316 SS | 10.6 | not modeled | G88 | 17 |
 | gas_metering_valve | 316 SS | 11.2 | not modeled | G89 | 16 |
 | gas_valves_no | 316L SS, NO actuator (green ring) | 80.6 | not modeled | G34 | 16 |
-| gas_tees_deck | 316 SS | 16.8 | not modeled | G52 | 17 |
+| gas_tees_deck | 316 SS | 17.1 | not modeled | G52 | 17 |
 | gas_valves_deck | 316L SS, aluminum actuator | 80.6 | not modeled | G32 | 17 |
 | gas_valves_no_deck | 316L SS, NO actuator (green ring) | 80.6 | not modeled | G34 | 17 |
 | gas_bulkhead | 316 SS | 6.7 | not modeled | G54 | 17 |
