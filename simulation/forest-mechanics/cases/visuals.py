@@ -3,7 +3,7 @@
 1. figures/indent_lu2012.png: blind check, mean punch pressure against d / 2a with Lu 2012's plateau band.
 2. figures/indent_fields.png: plastic compaction and axial stress under the punch at three depths
    (class L, Lu's 100 um punch on a 215 um forest; deformed mesh, mirrored about the axis).
-3. figures/pillar_folds.png and out/animation/forest_mechanics.mp4: fold-by-fold collapse of a soft
+3. figures/pillar_folds.png and build/animation/forest_mechanics.mp4: fold-by-fold collapse of a soft
    pillar (class S, 30 folds) with its stress-strain trace, then the indentation field.
 Run from simulation/forest-mechanics: python cases/visuals.py
 """
@@ -30,7 +30,7 @@ from forestfe import explicit as X  # noqa: E402
 from forestfe import mesh as M  # noqa: E402
 
 FIG = ROOT / "figures"
-ANI = ROOT / "out" / "animation"
+ANI = ROOT / "build" / "animation"      # not committed (gitignored); the video is on YouTube
 ANI.mkdir(parents=True, exist_ok=True)
 H, A = 215e-6, 50e-6
 

@@ -3,8 +3,9 @@
 C1  linear elastic, quasi-static: nominal stress = E_z ln(1 - strain) (uniaxial strain, zero Poisson)
 C2  plastic, softening, fold propagation: chain against the 2-D axisymmetric pillar of explicit.py
     (same material routine, prescribed top displacement), loading to 30 % strain
-C3  loading-time convergence (transits of the elastic wave during the test)
-C4  element-count (fold length) sensitivity
+C3  loading-time convergence (transits of the elastic wave during the test), calibrated classes S and M
+C4  fold-count sensitivity (one element per fold: a physical length, so this is a sensitivity, not a
+    mesh convergence), classes S and M
 
 Writes out/validation/chain_checks.json. Run from simulation/forest-mechanics: python validation/chain_checks.py
 """
@@ -15,6 +16,8 @@ import json
 import time
 from pathlib import Path
 
+import sys
+
 import numpy as np
 
 from forestfe import chain1d as C1
@@ -24,10 +27,14 @@ from forestfe import explicit as X
 OUT = Path(__file__).resolve().parents[1] / "out" / "validation"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# a soft forest with a stress peak, softening and densification (calibration first guess, class S)
-P = X.ForestParams(EA_z=10e6, EA_t=1e6, GA=1e6, EB_z=0.3e6, EB_t=0.03e6, GB=0.03e6,
-                   g_e=(0.0, 0.003, 0.05, 0.95, 1.25, 1.6), g_s=(0.18e6, 0.2e6, 0.1e6, 0.11e6, 0.6e6, 3.0e6),
-                   e_peak=0.003, g_min_post=0.1e6, e_soft_end=0.95, Kd=0.0, rho=110, rho_ref=110, nE=2, nS=2)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cases"))
+import calibrate as CAL  # noqa: E402
+from common import class_params  # noqa: E402
+
+# calibrated classes (out/calibration): S has a stress peak, softening and a fold front; M has none but
+# recovers 90 % through the tension/compression asymmetry
+P, RATIO_S = class_params("S")
+PM, RATIO_M = class_params("M")
 
 
 def ramp(a):
@@ -71,28 +78,22 @@ def main():
         "runtime_2d_s": t2}
     np.savetxt(OUT / "c2_chain_vs_2d.csv", np.column_stack([grid, sc, s2]), delimiter=",",
                header="nominal_strain,stress_chain_Pa,stress_2d_pillar_Pa", comments="")
-    # C3 loading time
-    rows = []
-    for tr in (250, 500, 1000, 2000, 4000):
-        r = C1.run(P, 1e-3, 100, tri(0.6), transits=tr, ratio=1.9)
+    # C3 loading time and C4 fold count, on the calibrated cycles of S (to 0.84) and M (to 0.8)
+    def metrics(p, ratio, eps_max, n, tr):
+        try:
+            r = C1.run(p, 1e-3, n, CAL.cycle_path(eps_max), ratio=ratio, transits=tr)
+        except FloatingPointError as e:
+            return {"failed": str(e)}
         m = COL.loop_metrics(r["strain"], r["stress"])
-        up = r["strain"][: np.argmax(r["strain"]) + 1]
-        su = r["stress"][: np.argmax(r["strain"]) + 1]
-        rows.append({"transits": tr, "stress_at_0.3_Pa": float(interp_on(up, su, [0.3])[0]),
-                     "peak_stress_Pa": float(su[up < 0.1].max()), "dissipated_fraction": m["dissipated_fraction"],
-                     "recovery_fraction": m["recovery_fraction"], "max_KE_over_W": float(r["KE"].max() / max(m["W_in_J_per_m3"], 1e-30))})
-    res["C3_transits"] = rows
-    # C4 element count
-    rows = []
-    for n in (50, 100, 200, 400):
-        r = C1.run(P, 1e-3, n, tri(0.6), transits=1000, ratio=1.9)
-        m = COL.loop_metrics(r["strain"], r["stress"])
-        up = r["strain"][: np.argmax(r["strain"]) + 1]
-        su = r["stress"][: np.argmax(r["strain"]) + 1]
-        rows.append({"n_el": n, "stress_at_0.3_Pa": float(interp_on(up, su, [0.3])[0]),
-                     "peak_stress_Pa": float(su[up < 0.1].max()), "dissipated_fraction": m["dissipated_fraction"],
-                     "recovery_fraction": m["recovery_fraction"]})
-    res["C4_elements"] = rows
+        k = int(np.argmax(r["strain"]))
+        up, su = r["strain"][:k + 1], r["stress"][:k + 1]
+        return {"stress_at_0.3_Pa": float(interp_on(up, su, [0.3])[0]), "max_stress_below_0.1_Pa": float(su[up < 0.1].max()),
+                "dissipated_fraction": m["dissipated_fraction"], "final_strain": r["final_strain"],
+                "max_KE_over_W": float(r["KE"].max() / max(m["W_in_J_per_m3"], 1e-30))}
+    res["C3_transits"] = {"S (30 folds)": [{"transits": tr, **metrics(P, RATIO_S, 0.84, 30, tr)} for tr in (1000, 2000, 4000, 8000)],
+                          "M (100 folds)": [{"transits": tr, **metrics(PM, RATIO_M, 0.8, 100, tr)} for tr in (500, 1000, 2000, 4000)]}
+    res["C4_fold_count"] = {"S (4000 transits)": [{"n_folds": n, **metrics(P, RATIO_S, 0.84, n, 4000)} for n in (15, 30, 60, 120)],
+                            "M (2000 transits)": [{"n_folds": n, **metrics(PM, RATIO_M, 0.8, n, 2000)} for n in (50, 100, 200)]}
     res["runtime_s"] = time.time() - t0
     (OUT / "chain_checks.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
