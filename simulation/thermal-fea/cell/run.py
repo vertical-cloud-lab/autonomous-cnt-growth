@@ -272,7 +272,8 @@ class Model:
             elif vf:
                 fh.write(f"*VIEWFACTOR, READ, INPUT={vf}\n")
             fh.write("*NODE PRINT, NSET=NELEM, TOTALS=ONLY\nRFL\n")
-            freq = case.get("transient", {}).get("out_every", 1)
+            tr = case.get("transient", {})
+            freq = max(1, round(tr["out_every_s"] / tr["dt"])) if tr.get("out_every_s") else tr.get("out_every", 1)
             fh.write(f"*NODE FILE, FREQUENCY={freq}\nNT\n*END STEP\n")
 
     # ------------------------------------------------------------------ post-processing
@@ -357,6 +358,13 @@ def run_case(model: Model, name: str, case: dict, gas_tab: dict, vf: str, thread
     d = OUT / model.level
     d.mkdir(parents=True, exist_ok=True)
     job = d / f"{name}.inp"
+    if case.get("init_from"):
+        z = np.load(d / f"{case['init_from']}_T.npz")
+        init = d / f"init_{case['init_from']}.inp"
+        with open(init, "w") as fh:
+            for n, t in zip(z["ids"], z["T"]):
+                fh.write(f"{int(n)}, {t:.4f}\n")
+        case = dict(case, init_file=init.name)
     model.write(job, case, gas_tab, vf)
     info = ccx.run_ccx(job, threads=threads, timeout=6 * 3600)
     res = ccx.read_frd(job.with_suffix(".frd"))["NDTEMP"]
@@ -401,6 +409,19 @@ CASES = {
              ("infil_900_bare_RH", base(gas="infil", T_set_C=900.0, f_conv="RH"))],
     "soot": [("h2ar60_950_bare_soot", base(soot=True)), ("infil_900_bare_soot_RH", base(gas="infil", T_set_C=900.0, soot=True, f_conv="RH"))],
     "alumina96": [("h2ar60_950_bare_al96", base(k_scale={"alumina": 0.75}))],
+    # heat-up: room temperature to 950 C at REQ-301's 100 C/min (556.8 s), then held; H2/Ar as in the anneal.
+    # Time-step check: dt 10 s over the ramp and the first minutes of the hold, where the rates and powers peak.
+    "heatup": [("heatup_950_dt20", base(amplitude=[(0.0, 295.15), (556.8, 1223.15), (1800.0, 1223.15)],
+                                        transient=dict(dt=20, t_end=1800.0, out_every_s=60.0))),
+               ("heatup_950_dt10", base(amplitude=[(0.0, 295.15), (556.8, 1223.15), (1800.0, 1223.15)],
+                                        transient=dict(dt=10, t_end=720.0, out_every_s=60.0)))],
+    # cool-down: heater off at the end of a 950 C run, Ar purge; initial field from the steady 950 C case
+    "cooldown": [("cooldown_950_ar_dt30", base(gas="ar", T_set_C=None, init_from="h2ar60_950_bare",
+                                               transient=dict(dt=30, t_end=1800.0, out_every_s=60.0))),
+                 ("cooldown_950_ar_dt15", base(gas="ar", T_set_C=None, init_from="h2ar60_950_bare",
+                                               transient=dict(dt=15, t_end=600.0, out_every_s=60.0)))],
+    "ttest": [("ttest_heatup_dt20", base(amplitude=[(0.0, 295.15), (556.8, 1223.15)],
+                                         transient=dict(dt=20, t_end=200.0, out_every_s=100.0)))],
     "ccxvf": [("h2ar60_950_bare_ccx_open", base(vf_method="ccx_open")),
               ("h2ar60_950_bare_ccx_scaled", base(vf_method="ccx_scaled"))],
     "rays": [("h2ar60_950_bare_r500", base(rays=500)), ("h2ar60_950_bare_r8000", base(rays=8000))],
@@ -413,6 +434,7 @@ PY312 = os.environ.get("RUN1_PY312", "/tmp/venv312/bin/python")      # Python 3.
 def view_factor_file(model: "Model", case: dict, rays_default: int) -> str:
     """Name of the .vwf the case reads (in the job directory), creating it if needed; 'write' for CalculiX's own."""
     d = OUT / model.level
+    d.mkdir(parents=True, exist_ok=True)
     method = case.get("vf_method", "mc")
     if method != "mc":
         f = d / f"vf_{model.mesh_hash}_{method}.vwf"
@@ -445,6 +467,9 @@ def main():
         for name, case in CASES[group]:
             if a.only and name not in a.only.split(","):
                 continue
+            if case.get("f_conv") == "RH":      # Raithby-Hollands ratio for the gas and set point (gas_tables.py)
+                rh = gas_tab["gases"][case["gas"]]["raithby_hollands"][str(int(case["T_set_C"]))]
+                case = dict(case, f_conv=rh["ratio"], f_conv_source=f"Raithby-Hollands, Ra* {rh['Ra_s']:.3g}")
             vf = view_factor_file(model, case, a.rays)
             t0 = time.time()
             out = run_case(model, name, case, gas_tab, vf, a.threads)
@@ -452,6 +477,12 @@ def main():
                 src = OUT / a.level / f"{name}.vwf"
                 if src.exists():
                     src.rename(OUT / a.level / f"vf_{model.mesh_hash}_{case['vf_method']}.vwf")
+            if "result" not in out:
+                h = out["history"][-1]
+                print(f"[{time.strftime('%H:%M:%S')}] {name}: {time.time() - t0:.0f} s | {len(out['history'])} frames | "
+                      f"t {h['t_s']:.0f} s: P {h['energy_W']['heater']} W, substrate {h.get('substrate', {}).get('center')} C, "
+                      f"glass {h['glass']['max']} C (dT {h['glass']['dT_max_min']}), seals {h['seals']}", flush=True)
+                continue
             r = out["result"]
             print(f"[{time.strftime('%H:%M:%S')}] {name}: {time.time() - t0:.0f} s | P {r['energy_W']['heater']:.1f} W | "
                   f"substrate {r.get('substrate', {}).get('center')} C | glass {r['glass']['max']} C (dT {r['glass']['dT_max_min']}) | "
