@@ -1,0 +1,158 @@
+{
+  "generated_utc": "2026-12-11T09:06:14Z",
+  "git_commit": "00ed127b7c53fa732c131607c620874eb8501cbd",
+  "git_dirty": false,
+  "sources": [],
+  "command": "cd simulation/forest-mechanics && PYTHONPATH=. python validation/run_validation.py && python cases/calibrate.py && python validation/chain_checks.py && python cases/indent_lu2012.py && python cases/sizing.py && python cases/bending.py && python cases/poelma2014_check.py && python cases/cyclic_pathak2013.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2"
+  },
+  "files": [
+    {
+      "path": "MANIFEST.md",
+      "bytes": 1747,
+      "sha256": "f1e152142ff0f6702980443e0042dd30f7b268d96b358c50499ec03f2099e5a1"
+    },
+    {
+      "path": "bending/bending.csv",
+      "bytes": 3512,
+      "sha256": "2e66800b29f284768f1829b864c942d8b90e3fad8628d63909e31bcc9a8c65da"
+    },
+    {
+      "path": "bending/bending.json",
+      "bytes": 12402,
+      "sha256": "6e29080b999ed7aa0dfed7f483db753531f774650ecdff043886970b0ed478ff"
+    },
+    {
+      "path": "calibration/D.json",
+      "bytes": 2386,
+      "sha256": "73112c5172a35fdf9b81ed707c2b7009c32c4a7a4c1e3408d1b54b2926e421e7"
+    },
+    {
+      "path": "calibration/D_curve.csv",
+      "bytes": 75183,
+      "sha256": "5e547457d2586a4c7cfe87faac1d38664d598462516c3c62de448cc8d51ee9b7"
+    },
+    {
+      "path": "calibration/D_snaps.npz",
+      "bytes": 65792,
+      "sha256": "4c7c438362db3b8dee3fe6b09b179ece6b809e7ea2821dabf9128a5d3fb9d561"
+    },
+    {
+      "path": "calibration/L.json",
+      "bytes": 2385,
+      "sha256": "9275c613d04fc40031b3ff3332b2b212844de3594ce7b7889a5032508f162c03"
+    },
+    {
+      "path": "calibration/L_curve.csv",
+      "bytes": 75183,
+      "sha256": "53102438f79a083e1707dd60e2816b76aa1382ecbdcff17b06298079cbda684d"
+    },
+    {
+      "path": "calibration/L_snaps.npz",
+      "bytes": 49970,
+      "sha256": "e0e4be9d7722c76880ed51beb9804f399bdb69992f17160be6e0619b42393c65"
+    },
+    {
+      "path": "calibration/M.json",
+      "bytes": 2438,
+      "sha256": "ed8227283b4aa7a4866ded3abf694bbfe68fa90efb39ddc3cd843e506ee962f4"
+    },
+    {
+      "path": "calibration/M_curve.csv",
+      "bytes": 75183,
+      "sha256": "c56e2e9645baf96a83ea0a3e405f057582d20ac19e67974d26f74f564a432a9b"
+    },
+    {
+      "path": "calibration/M_snaps.npz",
+      "bytes": 61661,
+      "sha256": "25682640ce82c2c5876e78f084085854b35e90d02c1109d2edb7462ee3b72252"
+    },
+    {
+      "path": "calibration/S.json",
+      "bytes": 2533,
+      "sha256": "b762f3d812688f09ad64e4a2eae0afcb8fa63c160a60ebbc674daccf1daac508"
+    },
+    {
+      "path": "calibration/S_curve.csv",
+      "bytes": 75133,
+      "sha256": "394572bbc151d46dc469f05b1d95b717a3f387e422cf8953e2bc723be868b6e4"
+    },
+    {
+      "path": "calibration/S_snaps.npz",
+      "bytes": 17175,
+      "sha256": "dbc75a4d12e28e121b896e324740907267167bd2a70423237fed8125b4177014"
+    },
+    {
+      "path": "calibration/summary.json",
+      "bytes": 2653,
+      "sha256": "9bd780cff60de41f0850d5b83bfc03c68947ea04cdb8c6e9da811301da2221d4"
+    },
+    {
+      "path": "cyclic/pathak2013.json",
+      "bytes": 4216,
+      "sha256": "f51824f0f150821fb2d1e3cba81705c1e4e853f805203e2292174d62bafe3132"
+    },
+    {
+      "path": "cyclic/pathak2013_S9c_model.csv",
+      "bytes": 300135,
+      "sha256": "066c061c953472beaf0568cc34362a4c009b8ffd1f79f0da796710d5bd4ce9ad"
+    },
+    {
+      "path": "indentation/lu2012.json",
+      "bytes": 4275,
+      "sha256": "1bf58e6566e481cae75ca79cd94cb14e0e80b7c70b52fc8100e38718d1e69a56"
+    },
+    {
+      "path": "indentation/lu2012_curves.csv",
+      "bytes": 86141,
+      "sha256": "a558fa7c11ae35d397722115927d5156dfe5759bcd1ec1abbfdc85f22a19843f"
+    },
+    {
+      "path": "poelma2014/check.json",
+      "bytes": 1770,
+      "sha256": "fdd2daf49949badf2a4f2fe6ae50864701e013292a59fc56de96db20b8cc1f37"
+    },
+    {
+      "path": "sizing/sizing.json",
+      "bytes": 25703,
+      "sha256": "791078c816d93b0c4642bfd8cca73e4100ad56b2e5c81fd1194976040c4f0330"
+    },
+    {
+      "path": "sizing/tables.md",
+      "bytes": 4352,
+      "sha256": "03dfa8de3afa85ceecaaed67cfa0a6a273cc82ddec12c5402e8a31e0a709eb02"
+    },
+    {
+      "path": "validation/c2_chain_vs_2d.csv",
+      "bytes": 4326,
+      "sha256": "910e06a5a730b4acc315c4e3aade7af0ae1c1dd3907161edd775dac01666275c"
+    },
+    {
+      "path": "validation/chain_checks.json",
+      "bytes": 4243,
+      "sha256": "671eb09c5469984927d633f7bcb4d9a4c6470b2f0c95b6eef2056070dad7a8ff"
+    },
+    {
+      "path": "validation/v1_v2_punch_convergence.csv",
+      "bytes": 5742,
+      "sha256": "56b6d8a1bb6aaf2d5397b968cd2821e055fd13dbfa61edcd2bec15d268044281"
+    },
+    {
+      "path": "validation/v5_layer_punch_vs_pasternak.csv",
+      "bytes": 2901,
+      "sha256": "adafd1bf8ba74ea1bcc2dae59f46f9c976fddd4d83d8a3d9c60056c7add3cf66"
+    },
+    {
+      "path": "validation/validation.json",
+      "bytes": 10635,
+      "sha256": "0cdd6b07fe22e357a7819a6001873a802777f7840980cad6051f9c2cae8b9401"
+    }
+  ]
+}
