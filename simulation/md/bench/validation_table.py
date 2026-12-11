@@ -24,7 +24,8 @@ def main():
     base = {k: j(f"{v}.json").get("results", {}) for k, v in sets.items()}
     extra = {k: j(f"{v}_extra.json").get("results", {}) for k, v in sets.items()}
     zou = j("islam2016_zou2012_tests.json")
-    neb = j("islam2016_neb.json")
+    neb = j("islam2016_neb_not_converged.json")
+    drag = j("islam2016_drag.json")
     mig = j("islam2016_migration.json")
     hs = j("islam2016_h_sites.json")
 
@@ -131,15 +132,29 @@ def main():
         lines.append(f"\nMean absolute difference from QM: {hs['mae_vs_qm_eV']:.2f} eV "
                      f"({hs['mae_vs_qm_without_top_eV']:.2f} eV without top sites); from Zou 2012 ReaxFF: "
                      f"{hs['mae_vs_zou_reaxff_eV']:.2f} eV.")
-    if mig.get("cells"):
-        c4 = mig["cells"].get("4x4x4", {})
-        c5 = mig["cells"].get("5x5x5", {})
-        lines += ["", f"Constrained O-T path (C pinned on the line, far Fe pinned): highest point "
-                  f"{c4.get('barrier_eV', float('nan')):.3f} eV (4x4x4) and {c5.get('barrier_eV', float('nan')):.3f} eV "
-                  f"(5x5x5) above the symmetric octahedral site."]
-    if neb:
-        lines.append(f"NEB between the two off-center minima across the tetrahedral site ({neb.get('cell')}, "
-                     f"{neb.get('images')} images, converged {neb.get('converged')}): barrier {neb.get('barrier_eV', float('nan')):.3f} eV.")
+    if mig.get("cells") or drag:
+        c4 = mig.get("cells", {}).get("4x4x4", {})
+        c5 = mig.get("cells", {}).get("5x5x5", {})
+        isl = base["Islam 2016 (C/H/Fe)"]
+        emin = isl.get("C_oct_Esol_vs_graphite_eV")  # the relaxed (off-center) site
+        lines += ["", "C hop in bcc Fe (Islam 2016). The symmetric octahedral site is not a minimum: C relaxes "
+                  "0.29 Å off center."]
+        if c4 and emin is not None:
+            p0 = c4["path"][0]["E_vs_graphite_eV"]
+            pT = c4["path"][-1]["E_vs_graphite_eV"]
+            pmax = max(x["E_vs_graphite_eV"] for x in c4["path"])
+            lines.append(f"- Relative to the off-center minimum (4x4x4 cell): symmetric octahedral site "
+                         f"{p0 - emin:+.2f} eV, relaxed tetrahedral site (the saddle in DFT) {pT - emin:+.2f} eV, "
+                         f"highest point of the pinned octahedral-tetrahedral line {pmax - emin:+.2f} eV. "
+                         f"The 5x5x5 cell moves the line's points by at most "
+                         f"{max(abs(x['dE_eV'] - y['dE_eV']) for x, y in zip(c4['path'], c5.get('path', c4['path']))):.2f} eV.")
+        if drag:
+            lines.append(f"- Straight-line drag between two neighboring off-center minima ({drag['cell']} cell, "
+                         f"{len(drag['profile'])} points, hop {drag['hop_length_A']:.2f} Å): highest point "
+                         f"{drag['barrier_upper_bound_eV']:.2f} eV (upper bound on the hop barrier).")
+        if neb:
+            lines.append("- An ASE climbing-image NEB through LAMMPSlib (neb_c_bcc.py) did not converge: its images left "
+                         "the path, so it gives no barrier (out/islam2016_neb_not_converged.json).")
     (OUT / "validation_table.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

@@ -49,7 +49,7 @@ def cases():
                         **{**BASE, "radius": 7.5, "box": 40.0, "n_c2h4": 46, "n_h2": 33}))
     # D: carbon dissolution from the surface: 20 bare C adatoms on Fe65 (no gas, 30 A box), the state
     # after full dehydrogenation, which set A does not reach in 100 ps
-    for seed in (1, 2):
+    for seed in (1, 2, 3):
         for T in (973, 1073, 1173):
             out.append(dict(set="D", tag=f"D_Cads20_T{T}_s{seed}", T=T, seed=seed,
                             **{**BASE, "box": 30.0, "n_c2h4": 0, "n_h2": 0, "c_adatoms": 20, "ps": 40.0}))

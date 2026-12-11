@@ -63,4 +63,7 @@ H binding by site and coverage (Zou 2012, Fig. 4; vs ½ H2, eV):
 
 Mean absolute difference from QM: 0.23 eV (0.17 eV without top sites); from Zou 2012 ReaxFF: 0.13 eV.
 
-Constrained O-T path (C pinned on the line, far Fe pinned): highest point 0.227 eV (4x4x4) and 0.234 eV (5x5x5) above the symmetric octahedral site.
+C hop in bcc Fe (Islam 2016). The symmetric octahedral site is not a minimum: C relaxes 0.29 Å off center.
+- Relative to the off-center minimum (4x4x4 cell): symmetric octahedral site +0.36 eV, relaxed tetrahedral site (the saddle in DFT) +0.39 eV, highest point of the pinned octahedral-tetrahedral line +0.59 eV. The 5x5x5 cell moves the line's points by at most 0.01 eV.
+- Straight-line drag between two neighboring off-center minima (4x4x4 cell, 13 points, hop 0.93 Å): highest point 0.47 eV (upper bound on the hop barrier).
+- An ASE climbing-image NEB through LAMMPSlib (neb_c_bcc.py) did not converge: its images left the path, so it gives no barrier (out/islam2016_neb_not_converged.json).

@@ -184,8 +184,8 @@ def plot(runs, base, arr):
                          "ytick.color": "#666666", "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6})
     tmax = TWIN
     tg = np.linspace(0, tmax, 241)
-    panels = [("C_bound", "C atoms bound to the particle"), ("C_dissolved", "C atoms dissolved in the particle"),
-              ("n_CH_bonds", "C-H bonds remaining"), ("H2_molecules", "H2 molecules in the gas")]
+    panels = [("C_bound", "C atoms bound to the particle (of 56)"), ("n_CH_bonds", "C-H bonds remaining (of 112)"),
+              ("C_bound_bare", "bound C atoms with no H left"), ("H_on_Fe", "H atoms on the Fe (not bonded to C or H)")]
     fig, axs = plt.subplots(2, 2, figsize=(10, 7), sharex=True)
     for ax, (k, lab) in zip(axs.flat, panels):
         Ts = sorted({r["c"]["T"] for r in base})

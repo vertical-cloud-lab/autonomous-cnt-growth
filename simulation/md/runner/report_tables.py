@@ -34,7 +34,7 @@ def main():
     L += [f"**Temperature series** (Fe65 in 28 C2H4 + 20 H2; counts are means over {wl.replace('_', ' to ').replace('ps', ' ps')}; "
           "mean ± SD over seeds):", "",
           "| T (K) | Seeds | C bound per ps, first 10 ps | Fraction of C bound | Fraction of C-H bonds broken | "
-          "Bound C with no H | H2 formed | H atoms on Fe | C dissolved | Lindemann index, 50 to 60 ps | Fe T (K) |",
+          "Bound C with no H | Net change in H2 molecules | H atoms on Fe | C dissolved | Lindemann index, 50 to 60 ps | Fe T (K) |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in base:
         h2 = (f"{float(r['h2_release_mean']) * tm:+.1f} ± {float(r['h2_release_sd']) * tm:.1f}"
@@ -43,7 +43,7 @@ def main():
                  f"{pm(r, 'f_bound_C_bare')} | {h2} | {pm(r, f'H_on_Fe_{wl}', 1)} | {pm(r, f'C_dissolved_{wl}', 2)} | "
                  f"{pm(r, 'lindemann_50_60ps', 3)} | {pm(r, 'T_Fe_mean_K', 0)} |")
     names = {"ch_scission": "C-H bonds broken per ps", "uptake_10ps": "C bound per ps, first 10 ps",
-             "h2_release": "H2 formed per ps", "dissolution": "C dissolved per ps"}
+             "h2_release": "net H2 release per ps", "dissolution": "C dissolved per ps"}
     L += ["", "**Apparent activation energies** (slope of ln rate against 1/kT; bootstrap over seeds within each "
           "temperature, 4000 resamples):", "", "| Rate | Ea (eV) | 68 % interval | 95 % interval | Runs used per T |",
           "|---|---|---|---|---|"]
@@ -71,17 +71,21 @@ def main():
     dfile = OUT / "dissolution_summary.json"
     if dfile.exists():
         d = json.loads(dfile.read_text())
-        L += ["", f"**Carbon dissolution from the surface** (20 bare C adatoms on Fe65, no gas; window "
-              f"{d['window_ps']:g} ps; mean ± SD over seeds):", "",
-              "| T (K) | Seeds | Fraction dissolved, last 5 ps | First-order rate k (1/ps) | Fitted plateau | "
-              "Fraction in surface C chains of 3 or more |", "|---|---|---|---|---|---|"]
+        w0, w1 = d["window_ps"]
+        L += ["", f"**Carbon from the surface into the particle** (20 bare C adatoms on Fe65, no gas; means over "
+              f"{w0:g} to {w1:g} ps; mean ± SD over seeds):", "",
+              "| T (K) | Seeds | Inside the hull by > 0.5 Å | Deeper than 1.0 Å (subsurface) | 6 or more Fe neighbors | "
+              "Mean depth (Å) | In C chains of 3 or more |", "|---|---|---|---|---|---|---|"]
         for T, r in d["by_T"].items():
             f = lambda k, nd=2: (f"{r[k + '_mean']:.{nd}f}" + (f" ± {r[k + '_sd']:.{nd}f}" if r.get(k + "_sd") is not None else ""))  # noqa: E731
-            L.append(f"| {T} | {r['n_seeds']} | {f('f_end')} | {f('k', 3)} | {f('finf')} | {f('chain_end')} |")
-        a = d.get("arrhenius_k_diss")
-        if a:
-            L += ["", f"Apparent activation energy of k: {a['Ea_eV']:.2f} eV (68 %: {a['Ea_p16_eV']:.2f} to "
-                  f"{a['Ea_p84_eV']:.2f}; 95 %: {a['Ea_p2.5_eV']:.2f} to {a['Ea_p97.5_eV']:.2f})."]
+            L.append(f"| {T} | {r['n_seeds']} | {f('f_in05')} | {f('f_sub')} | {f('f_cn6')} | {f('depth')} | {f('f_chain')} |")
+        tr = d.get("trend_vs_T") or {}
+        if tr:
+            nm = {"f_in05": "inside by > 0.5 Å", "f_sub": "subsurface", "f_cn6": "6 or more Fe neighbors",
+                  "depth": "mean depth (Å)", "f_chain": "C chains"}
+            L += ["", "Change per 100 K (least-squares slope; 95 % bootstrap interval over seeds): "
+                  + "; ".join(f"{nm[k]} {v['slope_per_100K']:+.3f} ({v['p2.5']:+.3f} to {v['p97.5']:+.3f})"
+                              for k, v in tr.items()) + "."]
     (OUT / "report_tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

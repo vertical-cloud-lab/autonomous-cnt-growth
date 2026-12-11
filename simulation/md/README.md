@@ -71,7 +71,7 @@ These limits bound every MD result below.
 | Property | Islam 2016 | Reference | Effect on the MD |
 |---|---|---|---|
 | C in bcc Fe, octahedral site | unstable: C relaxes 0.29 Å off center | stable minimum (DFT) | The hop path is not DFT's octahedral-tetrahedral-octahedral path |
-| C hop barrier in bcc Fe | NEB_SUMMARY | 0.86 eV (DFT), 0.87 eV (expt) | Bulk C diffusion is far too fast: at 0.4 eV, about 150 times too fast at 1073 K; at 0.23 eV, about 900 times |
+| C hop barrier in bcc Fe | at most 0.47 eV (straight-line drag between neighboring minima); the tetrahedral site, DFT's saddle, is 0.39 eV above the minimum | 0.86 eV (DFT), 0.87 eV (expt) | Bulk C diffusion is too fast: by a factor of 70 (0.47 eV) to 160 (0.39 eV) at 1073 K |
 | Fe3C formation vs bcc Fe + graphite | -0.116 eV/atom | +0.01 (DFT), +0.05 (expt) | A carbide is favored over graphite by about 0.13 to 0.17 eV/atom. This pushes carbon into the particle (Wang 2018 saw FeC3.39 with a sibling set) |
 | C2H4 on Fe55, best flat site | -2.12 eV, C-C stretched to 1.62 Å | -1.72 eV (C09-vdW-DF, Orbán & Höltzl 2024) | Adsorption is too strong by about 0.4 eV, so uptake is too fast at low coverage |
 | H in bcc Fe (tetrahedral) vs ½ H2 | +0.45 eV | +0.22 to 0.24 eV (DFT, no zero-point energy) | Too little H dissolves in the particle |
@@ -120,7 +120,10 @@ H binding by site and coverage (Zou 2012, Fig. 4; vs ½ H2, eV):
 
 Mean absolute difference from QM: 0.23 eV (0.17 eV without top sites); from Zou 2012 ReaxFF: 0.13 eV.
 
-Constrained O-T path (C pinned on the line, far Fe pinned): highest point 0.227 eV (4x4x4) and 0.234 eV (5x5x5) above the symmetric octahedral site.
+C hop in bcc Fe (Islam 2016). The symmetric octahedral site is not a minimum: C relaxes 0.29 Å off center.
+- Relative to the off-center minimum (4x4x4 cell): symmetric octahedral site +0.36 eV, relaxed tetrahedral site (the saddle in DFT) +0.39 eV, highest point of the pinned octahedral-tetrahedral line +0.59 eV. The 5x5x5 cell moves the line's points by at most 0.01 eV.
+- Straight-line drag between two neighboring off-center minima (4x4x4 cell, 13 points, hop 0.93 Å): highest point 0.47 eV (upper bound on the hop barrier).
+- An ASE climbing-image NEB through LAMMPSlib (neb_c_bcc.py) did not converge: its images left the path, so it gives no barrier (out/islam2016_neb_not_converged.json).
 <!-- zou:end -->
 
 <!-- repro:start -->
@@ -205,7 +208,7 @@ of a straight-line fit of total energy against time
 <!-- tables:start -->
 **Temperature series** (Fe65 in 28 C2H4 + 20 H2; counts are means over 55 to 60 ps; mean ± SD over seeds):
 
-| T (K) | Seeds | C bound per ps, first 10 ps | Fraction of C bound | Fraction of C-H bonds broken | Bound C with no H | H2 formed | H atoms on Fe | C dissolved | Lindemann index, 50 to 60 ps | Fe T (K) |
+| T (K) | Seeds | C bound per ps, first 10 ps | Fraction of C bound | Fraction of C-H bonds broken | Bound C with no H | Net change in H2 molecules | H atoms on Fe | C dissolved | Lindemann index, 50 to 60 ps | Fe T (K) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 973 | 2 | 2.68 ± 0.32 | 0.93 ± 0.08 | 0.41 ± 0.06 | 0.15 ± 0.02 | -0.2 ± 0.3 | 44.3 ± 5.7 | 0.00 ± 0.00 | 0.073 ± 0.019 | 975 ± 1 |
 | 1073 | 1 | 2.09 | 0.89 | 0.44 | 0.17 | -1.0 | 50.6 | 0.00 | 0.071 | 1072 |
@@ -218,7 +221,13 @@ of a straight-line fit of total energy against time
 | C bound per ps, first 10 ps | -0.06 | -0.10 to -0.01 | -0.10 to -0.01 | 973 K: 2, 1073 K: 1, 1173 K: 1 |
 | C-H bonds broken per ps | 0.10 | 0.05 to 0.15 | 0.05 to 0.15 | 973 K: 2, 1073 K: 1, 1173 K: 1 |
 | C dissolved per ps | not defined (no positive rates at two or more temperatures) | | | |
-| H2 formed per ps | not defined (no positive rates at two or more temperatures) | | | |
+| net H2 release per ps | not defined (no positive rates at two or more temperatures) | | | |
+
+**Carbon from the surface into the particle** (20 bare C adatoms on Fe65, no gas; means over 30 to 40 ps; mean ± SD over seeds):
+
+| T (K) | Seeds | Inside the hull by > 0.5 Å | Deeper than 1.0 Å (subsurface) | 6 or more Fe neighbors | Mean depth (Å) | In C chains of 3 or more |
+|---|---|---|---|---|---|---|
+| 1173 | 1 | 0.12 | 0.01 | 0.27 | -0.23 | 0.00 |
 <!-- tables:end -->
 
 ![Time series by temperature](runner/out/fig_timeseries_T.png)

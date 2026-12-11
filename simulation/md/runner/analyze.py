@@ -3,7 +3,9 @@
 
 Per frame of traj.lammpstrj (every 0.25 ps) and per line of species.out (every 0.1 ps):
   - carbon: gas (no Fe within 2.3 A and not bonded to particle-bound C), on the surface, or
-    dissolved (inside the convex hull of the Fe atoms by more than 0.5 A, no C or H neighbor);
+    dissolved (inside the convex hull of the Fe atoms by more than 0.5 A, no C or H neighbor), and
+    subsurface (the same, deeper than 1.0 A: one Fe interlayer is about 1.4 A), Fe coordination of 6
+    or more, and the mean depth of bound C;
     particle-bound C that has a C neighbor (C-C <= 1.75 A), and C in C-C clusters of 3 or more;
   - C-H bonds (<= 1.35 A), H2 molecules (H-H <= 0.95 A, no other neighbor), H on or in the Fe;
   - Fe: radius of gyration, and the Lindemann index over the last 10 ps and over 50 to 60 ps
@@ -98,14 +100,21 @@ def analyze_frame(L, cols, data):
     dC -= box * np.round(dC / box)
     pc = com + dC
     depth = np.max(hull.equations[:, :3] @ pc.T + hull.equations[:, 3:4], axis=0) if nC else np.zeros(0)
-    dissolved = bound & (depth < -0.5) & np.array([len(cc[i]) == 0 and len(ch[i]) == 0 for i in range(nC)])
+    isolated = np.array([len(cc[i]) == 0 and len(ch[i]) == 0 for i in range(nC)]) if nC else np.zeros(0, bool)
+    dissolved = bound & (depth < -0.5) & isolated
+    # stricter: one Fe interlayer (about 1.4 A) below the surface, and Fe coordination of 6 or more
+    # within R_CFE (the octahedral site has 6); hollow-site C on a rough surface can dip 0.5 A under the hull
+    subsurface = bound & (depth < -1.0) & isolated
+    nfe = np.array([len(s) for s in cf]) if nC else np.zeros(0, int)
     sizes = np.bincount(lab) if nC else np.zeros(0, int)
     in_cc = bound & np.array([len(cc[i]) > 0 for i in range(nC)])
     big = bound & (sizes[lab] >= 3) if nC else np.zeros(0, bool)
     out.update({"C_gas": int((~bound).sum()), "C_bound": int(bound.sum()), "C_dissolved": int(dissolved.sum()),
                 "C_surface": int(bound.sum() - dissolved.sum()), "C_bound_with_C_neighbor": int(in_cc.sum()),
                 "C_in_clusters_ge3": int(big.sum()),
-                "C_bound_bare": int((bound & np.array([len(ch[i]) == 0 for i in range(nC)])).sum()) if nC else 0})
+                "C_bound_bare": int((bound & np.array([len(ch[i]) == 0 for i in range(nC)])).sum()) if nC else 0,
+                "C_subsurface": int(subsurface.sum()), "C_FeCN_ge6": int((bound & isolated & (nfe >= 6)).sum()),
+                "C_bound_mean_depth_A": float(depth[bound].mean()) if bound.any() else 0.0})
     # hydrogen
     nH = len(iH)
     if nH:
@@ -203,7 +212,7 @@ def run(tag, work, dt_fs, outdir=None):
     n_c = first["C_gas"] + first["C_bound"]
     m = {"tag": tag, "t_end_ps": last["t_ps"], "n_C_total": n_c,
          "CH_bonds_t0": first["n_CH_bonds"], "CH_bonds_end": last["n_CH_bonds"],
-         "C_bound_end": last["C_bound"], "C_dissolved_end": last["C_dissolved"],
+         "C_bound_end": last["C_bound"], "C_dissolved_end": last["C_dissolved"], "C_subsurface_end": last["C_subsurface"],
          "C_bound_with_C_neighbor_end": last["C_bound_with_C_neighbor"], "C_in_clusters_ge3_end": last["C_in_clusters_ge3"],
          "H2_t0": first["H2_molecules"], "H2_end": last["H2_molecules"], "H_on_Fe_end": last["H_on_Fe"],
          "spec_C_on_particle_end": last.get("sp_spec_C_on_particle"), "spec_H_on_particle_end": last.get("sp_spec_H_on_particle"),
