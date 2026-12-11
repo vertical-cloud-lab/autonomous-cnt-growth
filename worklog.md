@@ -4,6 +4,47 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: MKS Instruments CAD through the lab Pi, issue 59 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48870899370))
+
+- **Asked for:** [issue 59](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/59): MKS CAD for G45
+  (AA01A13TGAS3B00000) and G46 (0248D-10000SV), and any other MKS or Granville-Phillips part with CAD on mks.com.
+  The method is issues 45 and 50's: sign in once with Sterling's mks.com account, cache the files, register their
+  sha256, check the reconstructions at issue 48's tight gates, note prices and lead times, and hand the files over
+  encrypted.
+- **State:** done. DEC-988 is agent-proposed. Nothing was ordered, carted or asked of MKS.
+- **How:** the server-rendered family pages were plain-fetched first, and they flag 2D and 3D CAD per part. Then
+  plain headed Chrome on Xvfb went through the CubXL Pi (AS6510), driven only by `xdotool` (`scripts/mks/`).
+  - It signed in once at 20:43 UTC with no captcha or code prompt.
+  - The site showed "You are not authorized to perform this action" over its registration form, but the session
+    worked until about 20:51. The form was not filled in and the sign-in was not repeated.
+- **Found:**
+  - **G46:** no CAD for the 0248D-10000SV itself. The 248D page's gated "3D Model Files" resource links MKS's 248A
+    file with 1/4 in. tube compression fittings (`0248A_1-4TUBE.stp`, cached and registered).
+  - **Failed downloads:** the per-part STEP of the same-body 0248D-20000SV failed twice with MKS's own error.
+  - **G45:** no 3D model or DXF for any AA01A.
+  - **145-0025K-24VDC (the Vacuum Sentry that G42 follows):** no CAD.
+  - **Granville-Phillips:** none in the BOM.
+- **G46 checks:**
+  - **Body fixed from the file:** B exactly 3.38 in.; the block and collar a 1.50 in. cube with the parting groove
+    at 1.30 in.; the collar screws on a 1.60 in. circle; the 10-24 holes at the major diameter.
+  - **New `outline="cad"` variant:** draws the file's coil, coil nut and simplified fittings for the checks. These
+    disagree with Figure 3 and the photos, or are simplified.
+  - **Tight gates on the variant:** box 0.000 mm, volume -0.02 %, 12 of 13 cylinders at 0.000 mm, mating-face
+    surface 0.0008 mm away from edges. The 13th cylinder is a loose internal surface.
+  - **Default against the file:** box x +12.04 mm (the finger-tight Swagelok nuts), volume -7.9 %.
+- **Outputs:**
+  - `cad/library/mks-instruments/*/part.yaml`, G46's `build.py` and `RECONSTRUCTION.md`;
+  - `scripts/mks/` and `scripts/traceparts/tight_gates.py` (the MKS 248's mating faces);
+  - `sourcing/2026-12-11-mks-pages.md` (prices and availability for issue 51);
+  - `outreach/growth/mks-248d-cad-questions.txt` (a draft for Sterling);
+  - the fidelity registry and table;
+  - the encrypted pre-release `vendor-cad-mks-20261211`.
+- **Next (Sterling):**
+  - decrypt the drop into `cnt-vendor-cad` and delete the pre-release;
+  - accept or change DEC-988;
+  - send the MKS questions if he agrees;
+  - decide whether to complete MKS's registration form, which may be what the site's "not authorized" banner wants.
+
 ## 2026-12-11: Used-market sourcing through the lab Pi, issue 52 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48816352862))
 
 - **Asked for:** [issue 52](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/52): used, surplus

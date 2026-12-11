@@ -150,28 +150,67 @@ tight_gates:
   by: 'scripts/traceparts/tight_gates.py: issue 48''s targets applied by hand (issue 59, 2026-12-11), before issue 48''s scripts merged'
   targets: mating features 0.025 mm in radius and 0.05 mm in position; every box length within 0.1 mm or 0.1 %; surface max 0.1 mm on mating
     faces; volume 0.5 %
-  compared: build('drawing', outline='cad') against 0248A_1-4TUBE.stp (vendor_cad.files, build_kwargs); the default keeps Figure 3's coil and
-    nut and the Swagelok-catalog fittings, which MKS's 248A file draws differently or simplified (dimensions, still_guessed)
+  compared: build('drawing', outline='cad') against 0248A_1-4TUBE.stp (vendor_cad.files, build_kwargs), MKS's 248A file, in the part frame
+    as drawn (no to_part_frame)
   results:
-    box_mm: {lengths: [0.0, 0.0, 0.0], faces_max: 0.0, pass: true}
-    volume_pct: {diff: -0.024, pass: true}
+    box_mm:
+      lengths: [0.0, 0.0, 0.0]
+      faces_max: 0.0
+      pass: true
     mating_mm:
-      matched: '12 of 13 cylinders (check_mating.py census), every one at 0.000 in radius and 0.000 in axis position'
-      worst: '0.000; the 13th is an internal flow passage the file draws as two loose surfaces inside the block (not part of its solid,
-        not a mating surface), 0.29 from our nearest bore'
+      cylinders_matched: 12 of 13 (check_mating.py census)
+      tube_socket_radius: 0.0
+      tube_stops_position: 0.0
+      port_axes: 0.0
+      flow_bore_radius: 0.0
+      mounting_hole_radius: 0.0
+      mounting_hole_axes: 0.0
+      collar_screw_axes: 0.0
+      worst: 0.000 outside the exception (the internal loose surface, 0.29)
     surface_mm:
       near_edge_excluded_mm: 0.6
-      points: '279214 (0.25 mm spacing, solid only); 238460 on the mating faces at 0.1 mm spacing'
-      mounting_face_max: '0.088 (at the block''s 0.3 mm corner fillets; 0.000 away from edges)'
+      points: 279214
+      mounting_face_max_away: 0.0
       mounting_holes_max: 0.0
       tube_sockets_max: 0.0008
       tube_stops_max: 0.0
       mating_max_away: 0.0008
-      all_faces_of_the_solid: 'max 0.41 (edge breaks the file leaves sharp, our collar chamfer and corner fillets), RMS 0.020'
-    pass: 'true (the internal loose surface excepted)'
-  default_vs_file: 'build() (outline catalog) against the same file: box x +12.04 mm (the Swagelok nuts reach 6.02 mm past the file''s
-    simplified fitting ends on each side), y and z 0.000; volume -7.9 % (the smaller coil and the fittings); the block and collar alone
-    -0.14 % (orifice recess, marks, chamfers and fillets the file does not draw)'
+      mating_max: 0.088
+      all_faces_max: 0.408
+      all_faces_rms: 0.020
+    volume_pct:
+      raw: -0.024
+      envelope: -0.024
+      envelope_how: no fill needed; outline='cad' draws the file's envelope, so raw and envelope agree
+    pass: true
+  default_variant:
+    what: build('drawing'), the default the library uses (Figure 3's coil and nut, the 248D photo, Swagelok-catalog fittings)
+    box_lengths_mm: [12.038, 0.0, 0.0]
+    box_note: the finger-tight Swagelok nuts reach 6.02 mm past the file's simplified fitting ends on each side
+    volume_pct: -7.9
+    block_and_collar_volume_pct: -0.14
+    block_and_collar_note: the orifice recess, FLOW marks, chamfers and fillets the file does not draw
+  fixed:
+  - B 3.38 in. exactly (was rounded to 85.9, 0.048 mm high)
+  - 'block and collar a 1.50 in. cube: the collar top 0.2 mm higher; the parting groove at 1.30 in. (the block 0.88 mm shorter), 0.02 in. tall and deep
+    (was 0.3 x 0.25)'
+  - collar screws on a 1.60 in. circle at 45 degrees (each 0.17 mm farther out in x and y)
+  - the 10-24 holes drawn at the major diameter, as the file draws them (radius 0.51 mm larger than the tap drill drawn before)
+  - CAD-true variant (outline='cad', CAD in build.py) for the file's coil, coil nut, shaft end, screw heads and simplified fittings
+  exceptions:
+  - gates: [mating, surface]
+    kinds: [cylinder]
+    d_range: [6.9, 7.0]
+    what: internal flow passage
+    kind: file detail
+    reason: the file draws a short passage inside the block as two loose surfaces (a surface model, not part of its solid, and not a
+      mating surface); ours does not draw the internal passages (not_faithful)
+  - gates: [surface]
+    near_edges: 0.6
+    what: edge breaks
+    kind: cosmetic
+    reason: ours has a 0.5 mm chamfer on the collar top and 0.3 mm fillets on the block's corners; the file's edges are sharp (0.41 max,
+      within 0.6 mm of an edge; the mounting face's 0.088 is at the corner fillets)
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'MKS Terms of Use (https://www.mks.com/terms-of-use, read 2026-12-11): ''all text, photographs, drawings, and descriptions

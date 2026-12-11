@@ -258,5 +258,9 @@
  "swagelok/SS-400-3": {
   "result": "pass; fixed",
   "note": "Swagelok's STEP from TraceParts (issue 50), a simplified envelope: one solid with the nut fused to the body, no ferrules, thread form or nut cavity, and the tube sockets line-to-line at the tube OD, so it is kept out of the models (fidelity_only). Fixed in issue 50 from the file: the arm end faces (each arm was 0.844 mm short), the thread relief (its radius was 0.173 mm large) and its 45 deg lead-in at the stop's plane. Compared with the CAD-true nut (build_kwargs nut='cad'), whose hex is 0.064 mm smaller across flats than the catalog's 9/16 in. one the models keep. Volume: the file leaves out the internal detail; with each joint zone filled in both shapes it agrees within 0.12 %. Tight gates in the section below."
+ },
+ "mks-instruments/0248D-10000SV": {
+  "result": "pass (CAD-true variant); fixed",
+  "note": "MKS's own STEP of the 248A with 1/4 in. tube compression fittings (issue 59), linked from the 248D page's 3D Model Files; MKS offers no CAD for the 0248D-10000SV itself. Compared with build_kwargs outline='cad', which draws the file's coil (4.1 mm larger than Figure 3 and both photos show), its thinner coil nut and its simplified fittings (a 5/8 in. hex, the nut as a plain cylinder, a short tube socket); the default keeps Figure 3, the 248D photo and the Swagelok catalog (box x +12.04 mm over the finger-tight nuts, volume -7.9 %). Fixed in issue 59 from the file: B 3.38 in. exactly, the block and collar a 1.50 in. cube with the parting groove at 1.30 in., the collar screws on a 1.60 in. circle and the 10-24 holes at the major diameter. Unmatched: an internal passage the file draws as loose surfaces. Kept out of the models (fidelity_only); G46 is an option, not placed. Tight gates in the section below."
  }
 }

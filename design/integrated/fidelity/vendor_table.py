@@ -42,9 +42,10 @@ USED.update({f"kurt-j-lesker/{k}": v for k, v in {   # issue 45: Lesker's VacuCA
  "QF50XQF40": "mechanical in-situ probe", "QF63-SAVR": "growth G37", "RF450X275": "growth G18", "SE024D3XX": "growth G41",
  "VPZL-275Q": "in-situ C10", "VPZL-450": "growth G17", "VZCUA38": "in-situ C13"}.items()})
 USED["swagelok/SS-400-3"] = "growth G52"   # issue 50: Swagelok's STEP from TraceParts
+USED["mks-instruments/0248D-10000SV"] = "growth G46 (option, not placed)"   # issue 59: MKS's 248A STEP from mks.com
 
 
-MATED = ("kurt-j-lesker/", "swagelok/")   # issues 45 and 50; the PR 40 parts were read section by section
+MATED = ("kurt-j-lesker/", "swagelok/", "mks-instruments/")   # issues 45, 50 and 59; the PR 40 parts were read section by section
 
 
 def mating_cell(ref):
@@ -54,7 +55,7 @@ def mating_cell(ref):
     return f"{m['matched']} of {m['vendor_features']}"
 NOTE = json.load(open(Path(__file__).with_name("vendor_notes.json")))
 ncmp = sum(1 for r in rows.values() if "dl" in r)
-out = ["# Vendor CAD against our reconstructions (PR 40 integration pass, the Lesker VacuCAD files and TraceParts, 2026-12-11)", "",
+out = ["# Vendor CAD against our reconstructions (PR 40 integration pass, the Lesker VacuCAD files, TraceParts and MKS, 2026-12-11)", "",
  f"The {ncmp} vendor files cached privately in `cad/vendor-cache/` compared with the reconstructions the models use, by",
  "`cad/library/check_fidelity.py` (bounding box, 12 sections, volume, and sections 0.5 mm either side of every mating datum",
  "in the part's `DATUMS`) and `cad/library/check_mating.py` (every cylinder of 1 mm radius or more and every knife-edge tip",
@@ -62,11 +63,12 @@ out = ["# Vendor CAD against our reconstructions (PR 40 integration pass, the Le
  "edges). 25 files come from `vertical-cloud-lab/cnt-vendor-cad` (PR 40); the Kurt J. Lesker STP files were downloaded",
  "signed in on 2026-12-11 (issue 45) and reach the private repo through Sterling's local session (release",
  "`vendor-cad-lesker-20261211`, encrypted). Swagelok's SS-400-3 STEP came from TraceParts signed in (issue 50) and reaches",
- "it the same way (release `vendor-cad-traceparts-20261211`). The vendor files are never committed, published or rendered; this table gives",
+ "it the same way (release `vendor-cad-traceparts-20261211`), as does MKS's 248A STEP from mks.com (issue 59, release",
+ "`vendor-cad-mks-20261211`). The vendor files are never committed, published or rendered; this table gives",
  "only the differences. Pass: every box length within 2 % and no box face moved more than 2 % of the part's size. Datum",
  "sections and unmatched mating surfaces are reviewed by hand: chamfers, fillets, thread tips and drive sockets show up there,",
  "and makers' files leave out or add details (wing nuts, fittings, leak-check grooves). \"Mating surfaces matched\" is filled",
- "for the Lesker and Swagelok rows only: of the maker's cylinders and knife-edge tips, how many the reconstruction has at the same radius",
+ "for the Lesker, Swagelok and MKS rows only: of the maker's cylinders and knife-edge tips, how many the reconstruction has at the same radius",
  "and axis. The rest are named in the Reading column when they matter for a fit; most are thread, fitting or chamfer detail",
  "that the reconstructions leave out on purpose. A file marked `fidelity_only` in its `part.yaml` (Lesker's rings drawn as",
  "sold, a simplified or generic file, or one at odds with Lesker's own drawing) is compared here but kept out of the models:",
@@ -120,7 +122,7 @@ def tight_rows():   # parts checked by hand at issue 48's tight gates before its
 
 tr = list(tight_rows())
 if tr:
-    out += ["", "## Tight gates by hand (issue 50)", "",
+    out += ["", "## Tight gates by hand (issues 50 and 59)", "",
             "Issue 48 tightens these checks: mating features within 0.025 mm in radius and 0.05 mm in position, every box length",
             "within 0.1 mm or 0.1 %, surface deviation at most 0.1 mm on mating faces, and volume within 0.5 %. Until its scripts merge,",
             "a part checked at those targets by hand carries a `tight_gates` block in its `part.yaml` (who ran it, what was compared,",
