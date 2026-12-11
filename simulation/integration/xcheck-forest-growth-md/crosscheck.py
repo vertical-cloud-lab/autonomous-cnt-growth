@@ -879,7 +879,7 @@ RESULTS["byu_recipes_run10"] = {"per_source": bg.round(3).reset_index().to_dict(
                                 "req302_residence_750C_s_since_2013": [tau_lo, tau_hi]}
 row(T, "H2/C2H4 ratio and total flow of the 'BYU recipe'",
     f"[sim input] Run 8 20/28 = {20 / 28:.2f} (= Run 3's 500/700, {short(at('r3_readme', 40, '700/500'))}; Hutchison 2008, {short(at('growth_sizing', 25, 'Hutchison 2008'))}); "
-    f"REQ-302 'the BYU flow of 1200 sccm' ({short(at('reqs', 205, 'BYU flow of 1200 sccm'))})",
+    f"REQ-302 'the BYU flow of 1200 sccm' ({short(loc('reqs', '- id: REQ-302'))})",
     f"[pub] BYU 2018-2024 (Kane, Sypherd, Fagergren, Olsen, Syme): 311/338 = {311 / 338:.2f} at 649 sccm ({short(loc('r10_byu_growth', 'Sypherd2019'))}); Run 7 uses these. "
     f"All {len(bg)} BYU sources in that file: {bg.total.min():.0f} to {bg.total.max():.0f} sccm, H2/C2H4 {bg.ratio.min():.2f} to {bg.ratio.max():.2f}; "
     f"the {len(since13)} from 2013 on: {since13.total.min():.0f} to {since13.total.max():.0f} sccm",
@@ -887,7 +887,7 @@ row(T, "H2/C2H4 ratio and total flow of the 'BYU recipe'",
     f"BYU's recipe has changed: 1200 sccm in Hutchison 2008, {pre13.total.min():.0f} to {pre13.total.max():.0f} sccm in {pre13.year.min()} to {pre13.year.max()}, "
     f"{since13.total.min():.0f} to {since13.total.max():.0f} sccm since 2013; runs mix them, and REQ-311 does not name one",
     "integration: name the recipe REQ-311 reproduces (the 2018-2024 theses use 649 sccm, 338/311) and use it in REQ-302 and Run 3; at 649 sccm the MTI tube's 0.88 s at 750 C becomes "
-    f"{0.88 * 1200 / 649:.2f} s ({tau_lo:.2f} to {tau_hi:.1f} s for every BYU recipe since 2013), which meets REQ-302's 1 s ({short(at('reqs', 214, '0.88 s at 750 C'))})")
+    f"{0.88 * 1200 / 649:.2f} s ({tau_lo:.2f} to {tau_hi:.1f} s for every BYU recipe since 2013), which meets REQ-302's 1 s ({short(loc('reqs', '- id: REQ-302'))})")
 row(T, "Run 7 deposition Ea against Run 8 surface steps",
     f"[sim fit] Run 7 {g(Ea7, 3)} kJ/mol = {g(Ea7 * EV_PER_KJMOL, 3)} eV (pyrocarbon on carbon, no Fe)",
     f"[sim] Run 8 0.13 to 0.32 eV = {g(0.13 / EV_PER_KJMOL, 2)} to {g(0.32 / EV_PER_KJMOL, 2)} kJ/mol (C2H4 on Fe65)",

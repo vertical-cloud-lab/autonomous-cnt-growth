@@ -79,7 +79,7 @@
      "y": {
       "value": 0.8809998533939304,
       "unit": "s",
-      "src": "requirements/requirements.yaml:214",
+      "src": "requirements/requirements.yaml:235",
       "kind": "hand",
       "note": "66.0 cm3 over the flow at 750 C, 1 atm; REQ-302 note and simulation/reactor method"
      },
@@ -119,7 +119,7 @@
      "y": {
       "value": 0.88,
       "unit": "s",
-      "src": "requirements/requirements.yaml:214",
+      "src": "requirements/requirements.yaml:235",
       "kind": "hand",
       "note": "REQ-302 note counts the heated zone, not 25 K"
      },
@@ -821,7 +821,7 @@
      },
      "diff": "-1.33e+04 Pa (-13 %)",
      "within": "no",
-     "verdict": "The records decide, and they disagree with the BOM: REQ-306 says 760 Torr by default (`requirements/requirements.yaml:268`) and REQ-301 1 atm, but the downstream pressure valve G46 is an option at quantity 0 (`bom/bom.csv:83`), so the cell vents through the check valve at about 88 kPa, as run 5 assumes. If G46 is built, run 5 should move: its purge-out at 1000 sccm lengthens from 14.1 to 16.2 min and its cycle from 41.9 to 44.0 min. If the cell runs at ambient, REQ-306 should say so and runs 2 and 3 move: residence and hold-up times shrink 13% (REQ-302's 0.66 s becomes 0.58 s; the hold-up 77 s becomes 67 s) and run 3's partial pressures by the same factor. Run 1's temperatures barely change (gas conduction does not depend on pressure)."
+     "verdict": "The records decide, and they disagree with the BOM: REQ-306 says 760 Torr by default (`requirements/requirements.yaml:341`) and REQ-301 1 atm, but the downstream pressure valve G46 is an option at quantity 0 (`bom/bom.csv:83`), so the cell vents through the check valve at about 88 kPa, as run 5 assumes. If G46 is built, run 5 should move: its purge-out at 1000 sccm lengthens from 14.1 to 16.2 min and its cycle from 41.9 to 44.0 min. If the cell runs at ambient, REQ-306 should say so and runs 2 and 3 move: residence and hold-up times shrink 13% (REQ-302's 0.66 s becomes 0.58 s; the hold-up 77 s becomes 67 s) and run 3's partial pressures by the same factor. Run 1's temperatures barely change (gas conduction does not depend on pressure)."
     },
     {
      "quantity": "Stage cools below 60 C after a mains loss (REQ-932 UPS)",
@@ -903,7 +903,7 @@
      "y": {
       "value": 2.0,
       "unit": "um",
-      "src": "requirements/requirements.yaml:398",
+      "src": "requirements/requirements.yaml:561",
       "kind": "design",
       "note": "REQ-401, 1 sigma"
      },
@@ -1152,14 +1152,14 @@
      "x": {
       "value": 2.92,
       "unit": "L",
-      "src": "docs/interfaces.md:192",
+      "src": "docs/interfaces.md:209",
       "kind": "design",
       "note": ""
      },
      "y": {
       "value": "",
       "unit": "",
-      "src": "docs/interfaces.md:192",
+      "src": "docs/interfaces.md:209",
       "kind": "design",
       "note": ""
      },
@@ -1232,14 +1232,14 @@
      "x": {
       "value": 1.2,
       "unit": "L",
-      "src": "requirements/requirements.yaml:270",
+      "src": "requirements/requirements.yaml:343",
       "kind": "design",
       "note": ""
      },
      "y": {
       "value": "",
       "unit": "",
-      "src": "requirements/requirements.yaml:270",
+      "src": "requirements/requirements.yaml:343",
       "kind": "design",
       "note": ""
      },
