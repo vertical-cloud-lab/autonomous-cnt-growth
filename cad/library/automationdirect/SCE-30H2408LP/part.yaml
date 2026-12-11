@@ -23,14 +23,16 @@ reconstruction:
   - {feature: "sheet thickness", value_mm: "1.9 (14 gauge)", source: "measured on Saginaw's STEP (back and door faces 1.9 apart)", confidence: "high"}
   - {feature: "door", value_mm: "579.1 x 712.7 (22.80 x 28.06 in.), inside face at z 228.5", source: "drawing (size), STEP (position)", confidence: "high"}
   - {feature: "door return flange", value_mm: "25.3 (meets the body's front edge)", source: "agent estimate", confidence: "low"}
-  - {feature: "latch protrusion", value_mm: "7.0", source: "measured on Saginaw's STEP", confidence: "medium"}
+  - {feature: "latches", value_mm: "faces 1.578 proud of the door (z 231.978), 17.4 x 25.4 at x -289.4, y +-260.4", source: "maker's STEP, measured (issue 48; was 7.0 proud)", confidence: "high"}
   - {feature: "usable depth", value_mm: "198.1 (7.80 in.) from the subpanel face", source: "drawing; matches the STEP (228.5 - 30.5)", confidence: "high"}
   - {feature: "hinges right, latches left", value_mm: "2 each", source: "drawing front view (hinge knuckles on the right)", confidence: "medium"}
-  - {feature: "wall-mount slots", value_mm: "0.44 in. slots on 457.2 x 792.2 (18.00 x 31.19 in.)", source: "drawing (bottom and rear views)", confidence: "high"}
+  - {feature: "wall-mount slots", value_mm: "0.438 in. (11.125) slots on 457.2 x 793.75; the drawing says 18.00 x 31.19 in. (792.2)", source: "maker's STEP, measured (issue 48); drawing (bottom and rear views)", confidence: "high"}
+  - {feature: "wall-mount feet", value_mm: "2.00 x 2.50 in. pads (x 203.2 to 254.0, y 349.25 to 412.75), wall face 5.461 behind the back face", source: "maker's STEP, measured (issue 48)", confidence: "high"}
   - {feature: "feet overall", value_mm: "825.5 (32.50 in.)", source: "measured on Saginaw's STEP", confidence: "high"}
   - {feature: "collar studs", value_mm: "19.25 x 25.25 in. pattern", source: "drawing (external rear view)", confidence: "high"}
 datums:
-  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
-  mount_slots: {points: [[-228.6, -396.1, 0], [-228.6, 396.1, 0], [228.6, -396.1, 0], [228.6, 396.1, 0]], normal: [0, 0, -1]}
+  wall_face: {origin: [0, 0, -5.461], normal: [0, 0, -1], note: "the feet's wall face, 5.461 behind the back face (STEP, issue 48; was z = 0)"}
+  mount_slots: {points: [[-228.6, -396.875, -5.461], [-228.6, 396.875, -5.461], [228.6, -396.875, -5.461], [228.6, 396.875, -5.461]], normal: [0, 0, -1]}
   subpanel_face: {origin: [0, 0, 30.5], normal: [0, 0, 1]}
   door_inside: {origin: [0, 0, 228.5], normal: [0, 0, -1]}
+fidelity_note: "Envelope model (issue 48): the bounding box, the body, door and subpanel faces, the wall-mount feet (wall face 5.461 behind the back, slots) and the latch faces are faithful to Saginaw's STEP (a surfaces-only file); hinges, the gasket, door return details, collar studs and lettering are simplified or not drawn, so the surface gate fails by design."
