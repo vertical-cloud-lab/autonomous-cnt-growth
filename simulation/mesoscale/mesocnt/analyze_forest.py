@@ -87,7 +87,9 @@ def measures(r):
     if len(eu):
         mu = eu >= eu.max() - 0.02
         Eu = float(np.polyfit(eu[mu], su[mu], 1)[0]) if mu.sum() >= 3 else float("nan")
+    m12 = (e >= 0.01) & (e <= 0.02)
     return {"E_initial_MPa": Ei, "n_points_initial": int(m.sum()), "peak_stress_MPa": spk, "peak_strain": epk,
+            "mean_1_2pct_MPa": float(s[m12].mean()) if m12.any() else float("nan"),
             "plateau_stress_MPa": float(s[pl].mean()) if pl.any() else float("nan"), "E_unload_start_MPa": Eu}
 
 
@@ -156,12 +158,20 @@ def literature():
 
 
 def punch_table():
-    """Force on each REQ-504 flat punch, for the measured modulus and plateau-stress range (literature CSV)."""
-    # CVD forests at least 20 um tall (the instrument grows 0.1 to 3 mm): drops the 0.2 to 1.3 um SiC-decomposition
-    # brushes and single-bundle tests, which are not forests this instrument will test
-    lit = [x for x in csv.DictReader(open(LIT)) if (num(x["height_um"]) or 0) >= 20]
+    """Force on each REQ-504 flat punch for the measured range of as-grown forests (literature CSV).
+
+    Rows: CVD forests at least 20 um tall (the instrument grows 0.1 to 3 mm), which drops the 0.2 to 1.3 um
+    SiC-decomposition brushes and single-bundle tests; as grown, which drops Cebeci 2014's forests densified
+    mechanically to 10 and 20 % volume fraction. Stresses are split into buckling or plateau stresses and
+    stresses at 50 % strain (Misra 2011 reports the latter, flagged "not a buckling stress" in the notes).
+    """
+    lit = [x for x in csv.DictReader(open(LIT)) if (num(x["height_um"]) or 0) >= 20
+           and not re.search(r"_Vf(10|20)_", x["source_key"])]
     Es = [num(x["modulus_MPa"]) for x in lit if num(x["modulus_MPa"])]
-    Ss = [num(x["buckling_or_plateau_stress_MPa"]) for x in lit if num(x["buckling_or_plateau_stress_MPa"])]
+    st = [(num(x["buckling_or_plateau_stress_MPa"]), "not a buckling stress" in x["notes"]) for x in lit
+          if num(x["buckling_or_plateau_stress_MPa"])]
+    Sb = [v for v, at50 in st if not at50]
+    S50 = [v for v, at50 in st if at50]
     out = []
     for d_mm in (0.1, 0.25, 0.5, 1.0, 2.0):
         A = math.pi / 4 * (d_mm * 1e-3) ** 2
@@ -169,11 +179,41 @@ def punch_table():
             F = E * 1e6 * 0.01 * A  # force at 1 % strain
             out.append({"punch_mm": d_mm, "case": f"{lab} = {E:.3g} MPa, force at 1 % strain", "force_N": F,
                         "within_REQ501": 1e-4 <= F <= 1.0, "resolution_steps": F / 5e-5})
-        for lab, S in (("plateau min", min(Ss)), ("plateau max", max(Ss))):
+        for lab, S in (("buckling min", min(Sb)), ("buckling median", float(np.median(Sb))), ("buckling max", max(Sb)),
+                       ("50 % strain min", min(S50)), ("50 % strain max", max(S50))):
             F = S * 1e6 * A
-            out.append({"punch_mm": d_mm, "case": f"{lab} = {S:.3g} MPa, plateau force", "force_N": F,
+            what = "buckling or plateau force" if lab.startswith("buckling") else "force at 50 % strain"
+            out.append({"punch_mm": d_mm, "case": f"{lab} = {S:.3g} MPa, {what}", "force_N": F,
                         "within_REQ501": 1e-4 <= F <= 1.0, "resolution_steps": F / 5e-5})
-    return out, (min(Es), float(np.median(Es)), max(Es)), (min(Ss), max(Ss))
+    return (out, (min(Es), float(np.median(Es)), max(Es), len(Es)),
+            (min(Sb), float(np.median(Sb)), max(Sb), len(Sb)), (min(S50), max(S50), len(S50)))
+
+
+def punch_coverage(f_min=1e-3, f_max=1.0, punches=(0.1, 0.25, 0.5, 1.0, 2.0)):
+    """Per measured as-grown forest: which REQ-504 punches keep the test inside REQ-501.
+
+    A punch works when the smallest signal of interest (the force at 1 % strain, or at buckling if the forest
+    buckles first) is at least f_min (1 mN, 20 steps of the 0.05 mN resolution) and the largest force (at the
+    reported buckling or plateau stress, or at 50 % strain where that is what is reported) is at most f_max.
+    Forests with only a modulus are checked to 1 % strain, which understates their largest force.
+    """
+    lit = [x for x in csv.DictReader(open(LIT)) if (num(x["height_um"]) or 0) >= 20
+           and not re.search(r"_Vf(10|20)_", x["source_key"])]
+    rows = []
+    for x in lit:
+        E = num(x["modulus_MPa"])
+        S = num(x["buckling_or_plateau_stress_MPa"])
+        if not E and not S:
+            continue
+        lo = min(v for v in (E * 0.01 if E else None, S) if v)
+        hi = S if S else E * 0.01  # a forest that buckles before 1 % strain never carries E * 1 %
+        ok = [d for d in punches if lo * 1e6 * math.pi / 4 * (d * 1e-3) ** 2 >= f_min
+              and hi * 1e6 * math.pi / 4 * (d * 1e-3) ** 2 <= f_max]
+        rows.append({"source_key": x["source_key"], "modulus_MPa": E, "stress_MPa": S,
+                     "stress_is_at_50pct_strain": "not a buckling stress" in x["notes"],
+                     "smallest_signal_MPa": lo, "largest_stress_MPa": hi,
+                     "punches_within_REQ501_mm": " ".join(f"{d:g}" for d in ok) or "none"})
+    return rows
 
 
 def rate_series(out: Path):
@@ -196,29 +236,55 @@ def rate_series(out: Path):
                      "recovery_fraction": r["recovery_fraction"],
                      "loss_coefficient": r["loss_coefficient"], "euler_stress_MPa": euler(r)})
     res = {"cases": rows}
-    # sigma_peak = s_qs + alpha * v^beta through the three critical-damping 100 nm cases (exact for 3 points)
-    S = sorted([x for x in rows if x["height_A"] == 1000.0], key=lambda x: x["speed_A_per_ps"])
-    if len(S) == 3:
+    # sigma = s_qs + alpha * v^beta. Exact through the three fastest critical-damping 100 nm cases (speed ratio 4);
+    # a fourth, slower case (64 ns) tests that extrapolation, then all four are fitted by least squares.
+    S = sorted([x for x in rows if x["height_A"] == 1000.0 and x["damp_ps"] == 150.0], key=lambda x: x["speed_A_per_ps"])
+    if len(S) >= 3:
         for key, qn in (("fit_100nm", "peak_stress_MPa"), ("fit_100nm_mean_1_2pct", "mean_stress_1_2pct_MPa")):
-            (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in S]
+            (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in S[-3:]]
             # equal speed ratios (4x): (s3 - q)(s1 - q) = (s2 - q)^2
             qs = (s1 * s3 - s2 ** 2) / (s1 + s3 - 2 * s2)
             beta = math.log((s3 - qs) / (s2 - qs)) / math.log(v3 / v2)
             alpha = (s3 - qs) / v3 ** beta
             v10 = (0.1 * qs / alpha) ** (1 / beta)
-            res[key] = {"measure": qn, "sigma_qs_MPa": qs, "beta": beta, "alpha_MPa_per_(A/ps)^beta": alpha,
-                        "speed_for_10pct_excess_A_per_ps": v10, "speed_for_10pct_excess_m_per_s": v10 * 100,
-                        "loading_time_to_2pct_ns_at_that_speed": 0.02 * 1000.0 / v10 / 1e3,
-                        "slowest_case_excess_fraction": s1 / qs - 1,
-                        "euler_free_tube_MPa": S[0]["euler_stress_MPa"],
-                        "note": "three points, three parameters: an exact fit, no uncertainty from it"}
+            f = {"measure": qn, "points": [x["name"] for x in S[-3:]], "sigma_qs_MPa": qs, "beta": beta,
+                 "alpha_MPa_per_(A/ps)^beta": alpha,
+                 "speed_for_10pct_excess_A_per_ps": v10, "speed_for_10pct_excess_m_per_s": v10 * 100,
+                 "loading_time_to_2pct_ns_at_that_speed": 0.02 * 1000.0 / v10 / 1e3,
+                 "slowest_case_excess_fraction": s1 / qs - 1,
+                 "euler_free_tube_MPa": S[0]["euler_stress_MPa"],
+                 "note": "three points, three parameters: an exact fit, no uncertainty from it"}
+            if len(S) >= 4:
+                v0, s0 = S[0]["speed_A_per_ps"], S[0][qn]
+                pred = qs + alpha * v0 ** beta
+                f["test_case"] = S[0]["name"]
+                f["test_predicted_MPa"] = pred
+                f["test_measured_MPa"] = s0
+                f["test_rel_error"] = s0 / pred - 1
+                V = np.array([x["speed_A_per_ps"] for x in S])
+                Y = np.array([x[qn] for x in S])
+                try:
+                    from scipy.optimize import curve_fit
+                    popt, pcov = curve_fit(lambda v, q, a_, b_: q + a_ * v ** b_, V, Y, p0=(qs, alpha, beta), maxfev=20000)
+                    perr = np.sqrt(np.diag(pcov))
+                    f["fit_all"] = {"points": [x["name"] for x in S], "sigma_qs_MPa": float(popt[0]),
+                                    "sigma_qs_se_MPa": float(perr[0]), "alpha": float(popt[1]), "beta": float(popt[2]),
+                                    "beta_se": float(perr[2]), "dof": len(S) - 3,
+                                    "slowest_case_excess_fraction": float(s0 / popt[0] - 1),
+                                    "note": "least squares, standard errors from the covariance with "
+                                            f"{len(S) - 3} degree(s) of freedom: indicative only"}
+                except Exception as exc:  # noqa: BLE001
+                    f["fit_all"] = {"error": str(exc)}
+            res[key] = f
     (out / "rate_series.json").write_text(json.dumps(res, indent=1, default=float))
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
-            "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0"}
+            "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0",
+            "h1000_damp150_t64": "#6a4ce2"}
     labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
             "damp600_rate0.25": "600 ps, quarter rate (run stopped at 3.2 %)",
-            "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %"}
+            "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %",
+            "h1000_damp150_t64": "64 ns to 2 %"}
     for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
         for nm, r in sorted(runs.items()):
             if r["inputs"]["height"] != H:
@@ -249,19 +315,22 @@ def rate_series(out: Path):
     f = res.get("fit_100nm")
     if f:
         ax.plot(vv, f["sigma_qs_MPa"] + f["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** f["beta"], color="#257de0", lw=1, ls="--",
-                label=f"fit to peaks: {f['sigma_qs_MPa']:.3f} MPa + a v^{f['beta']:.2f}")
+                label=f"fit to peaks: {f['sigma_qs_MPa']:.3f} MPa + a v^{f['beta']:.2f}"
+                + (f" (64 ns point {f['test_rel_error']:+.0%} off)" if "test_rel_error" in f else ""))
     S = sorted([x for x in rows if x["height_A"] == 1000.0], key=lambda x: x["speed_m_per_s"])
     ax.plot([x["speed_m_per_s"] for x in S], [x["mean_stress_1_2pct_MPa"] for x in S], "o", mfc="white", mec="#00b894",
             ms=7, mew=1.5, label="100 nm, mean stress over 1 to 2 % strain")
     g = res.get("fit_100nm_mean_1_2pct")
     if g:
         ax.plot(vv, g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** g["beta"], color="#00b894", lw=1, ls="--",
-                label=f"fit to means: {g['sigma_qs_MPa']:.3f} MPa + a v^{g['beta']:.2f}")
+                label=f"fit to means: {g['sigma_qs_MPa']:.3f} MPa + a v^{g['beta']:.2f}"
+                + (f" (64 ns point {g['test_rel_error']:+.0%} off)" if "test_rel_error" in g else ""))
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("punch speed (m/s)", fontsize=8.5)
     ax.set_ylabel("stress (MPa)", fontsize=8.5)
-    ax.set_title("Peak (filled) and mean 1 to 2 % (open) stress against speed\ndotted: Euler load of free tubes, colored by height",
+    ax.set_title("Peak (filled) and mean 1 to 2 % (open) stress against speed\ndotted: Euler load of free tubes; "
+                 "dashed: exact fit through the three fastest",
                  fontsize=9.2, loc="left")
     style(ax)
     ax.legend(fontsize=7, frameon=False, loc="upper left")
@@ -294,7 +363,8 @@ def main():
             "areal_density_per_cm2": r["areal_density_per_cm2"], "mass_density_g_cm3": r["mass_density_g_cm3"],
             "strain_rate_per_s": r["strain_rate_per_s"], "contact_strain": r["contact_strain"],
             "E_initial_MPa": E, "n_points_initial": q["n_points_initial"], "peak_stress_MPa": q["peak_stress_MPa"],
-            "peak_strain": q["peak_strain"], "plateau_stress_MPa": q["plateau_stress_MPa"],
+            "peak_strain": q["peak_strain"], "mean_1_2pct_MPa": q["mean_1_2pct_MPa"],
+            "plateau_stress_MPa": q["plateau_stress_MPa"], "max_strain_reached": float(max(r["load"]["strain"])),
             "E_unload_start_MPa": q["E_unload_start_MPa"],
             "stress_5pct_MPa": r["stress_at_5pct_MPa"], "stress_10pct_MPa": r["stress_at_10pct_MPa"],
             "recovery_fraction": r["recovery_fraction"], "loss_coefficient": r["loss_coefficient"],
@@ -340,8 +410,8 @@ def main():
                         ("p200_a40_s1_T300", "300 K"), ("p200_a40_s1_10x10", "10 x 10 tubes"),
                         ("p200_a40_s2", "second seed")):
             if nm in by:
-                chk[lab] = {q: by[nm][q] / ref[q] - 1 for q in ("E_initial_MPa", "peak_stress_MPa", "plateau_stress_MPa",
-                                                              "E_unload_start_MPa") if ref[q]}
+                chk[lab] = {q: by[nm][q] / ref[q] - 1 for q in ("E_initial_MPa", "peak_stress_MPa", "mean_1_2pct_MPa",
+                                                              "plateau_stress_MPa", "E_unload_start_MPa") if ref[q]}
         if ref["nve_drift_rel_ke_per_ns"] is not None:
             chk["NVE drift, fraction of kinetic energy per ns"] = ref["nve_drift_rel_ke_per_ns"]
     summ["checks_relative_to_p200_a40_s1"] = chk
@@ -355,14 +425,29 @@ def main():
     summ["literature_l_eff_over_spacing"] = {"n": len(lit), "median": float(np.median([x["l_eff_over_spacing"] for x in lit])) if lit else None,
                                              "min": min((x["l_eff_over_spacing"] for x in lit), default=None),
                                              "max": max((x["l_eff_over_spacing"] for x in lit), default=None)}
-    pt, Er, Sr = punch_table()
+    pt, Er, Sr, S50 = punch_table()
     with open(out / "punch_forces.csv", "w", newline="") as f:
         w = csv.DictWriter(f, list(pt[0].keys()))
         w.writeheader()
         for x in pt:
             w.writerow({k: (f"{v:.4g}" if isinstance(v, float) else v) for k, v in x.items()})
-    summ["punch"] = {"basis": "literature rows with height >= 20 um", "E_range_MPa": Er, "plateau_range_MPa": Sr,
+    summ["punch"] = {"basis": "as-grown forests 20 um or taller in the literature CSV (Cebeci 2014 Vf10 and Vf20 "
+                              "densified forests excluded)", "E_min_median_max_n": Er,
+                     "buckling_or_plateau_min_median_max_n": Sr, "stress_at_50pct_strain_min_max_n": S50,
                      "outside_REQ501": [f"{x['punch_mm']} mm, {x['case']}: {x['force_N']:.3g} N" for x in pt if not x["within_REQ501"]]}
+    cov = punch_coverage()
+    with open(out / "punch_coverage.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, list(cov[0].keys()))
+        w.writeheader()
+        for x in cov:
+            w.writerow({k: (f"{v:.4g}" if isinstance(v, float) else v) for k, v in x.items()})
+    summ["punch_coverage"] = {
+        "rule": "a punch works if the force at 1 % strain (or at buckling, if earlier) is >= 1 mN and the force at "
+                "the largest reported stress is <= 1 N (REQ-501)",
+        "n_forests": len(cov), "n_with_a_working_punch": sum(x["punches_within_REQ501_mm"] != "none" for x in cov),
+        "none": [x["source_key"] for x in cov if x["punches_within_REQ501_mm"] == "none"],
+        "per_punch_count": {f"{d:g} mm": sum(f"{d:g}" in x["punches_within_REQ501_mm"].split() for x in cov)
+                            for d in (0.1, 0.25, 0.5, 1.0, 2.0)}}
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
     if rows:
         figures(runs, rows, lit, out)
@@ -425,57 +510,71 @@ def figures(runs, rows, lit, out):
     fig.savefig(out / "forest_curves.png", dpi=150)
     plt.close(fig)
 
-    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.8))
+    fig, axs = plt.subplots(1, 2, figsize=(13.5, 6.4))
     ax = axs[0]
     base = [x for x in rows if x["nx"] == 6 and x["T_K"] < 50 and x["rate_factor"] == 1.0]
-    for amp, mk in ((40.0, "o"), (10.0, "s")):
-        S = sorted([x for x in base if x["amp_A"] == amp], key=lambda x: x["areal_density_per_cm2"])
-        if not S:
-            continue
-        n = [x["areal_density_per_cm2"] for x in S]
-        ax.plot(n, [x["E_initial_MPa"] for x in S], mk, ms=7, mfc="#257de0" if amp == 40 else "white",
-                mec="#257de0", label=f"initial modulus, waviness {amp:g} Å")
-        ax.plot(n, [x["E_castigliano_MPa"] for x in S], mk + "--", ms=5, color="#f47230", mfc="none",
-                label=f"non-interacting tubes (Castigliano), {amp:g} Å")
-        ax.plot(n, [x["peak_stress_MPa"] for x in S], mk, ms=6, mfc="#00b894" if amp == 40 else "white", mec="#00b894",
-                label=f"peak stress, waviness {amp:g} Å")
-    nn = np.logspace(np.log10(min(x["areal_density_per_cm2"] for x in rows) * 0.8),
-                     np.log10(max(x["areal_density_per_cm2"] for x in rows) * 1.25), 50)
-    r0 = next(iter(runs.values()))
-    t_per_n = tong(r0) / r0["areal_density_per_cm2"]
+    for qn, c, lab in (("peak_stress_MPa", "#257de0", "peak"), ("mean_1_2pct_MPa", "#f47230", "mean over 1 to 2 %"),
+                       ("stress_10pct_MPa", "#00b894", "at 10 %")):
+        for amp, mk, fill in ((40.0, "o", True), (10.0, "s", False)):
+            S = sorted([x for x in base if x["amp_A"] == amp and x[qn] == x[qn] and x[qn]],
+                       key=lambda x: x["areal_density_per_cm2"])
+            if S:
+                ax.plot([x["areal_density_per_cm2"] for x in S], [x[qn] for x in S], mk + "-", color=c, lw=1.0, ms=7,
+                        mfc=c if fill else "white", mec=c, mew=1.5, label=f"{lab}, waviness {amp:g} Å")
+    nn = np.logspace(np.log10(min(x["areal_density_per_cm2"] for x in base) * 0.8),
+                     np.log10(max(x["areal_density_per_cm2"] for x in base) * 1.25), 50)
+    r0 = next(r for nm, r in runs.items() if nm in by and by[nm] in base)
     e_per_n = euler(r0) / r0["areal_density_per_cm2"]
-    ax.plot(nn, t_per_n * nn, color="#6a4ce2", lw=1.4, label="Tong: 2π² n EI ⟨1/λ²⟩")
-    ax.plot(nn, e_per_n * nn, color="#00b894", lw=1.2, ls=":", label="Euler load of free tubes (as stress)")
+    ax.plot(nn, e_per_n * nn, color=MUTED, lw=1.2, ls=":")
+    ax.text(nn[-1], e_per_n * nn[-1] * 1.15, "Euler load of free\n200 nm tubes", ha="right", va="bottom", fontsize=7.5,
+            color=MUTED)
+    dmp = out / "damping" / "damp600_rate0.25.json"
+    if dmp.exists():
+        rq = json.loads(dmp.read_text())
+        qd = measures(rq)
+        nd = rq["areal_density_per_cm2"]
+        ax.plot([nd], [qd["peak_stress_MPa"]], "*", ms=13, color="#257de0", mec="white", mew=0.8)
+        ax.plot([nd], [qd["mean_1_2pct_MPa"]], "*", ms=13, color="#f47230", mec="white", mew=0.8,
+                label="4 × 4, 600 ps damping, 4 times slower\n(peak and 1 to 2 % mean)")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("areal density of tubes (cm⁻²)", fontsize=8.5)
-    ax.set_ylabel("modulus or stress (MPa)", fontsize=8.5)
-    ax.set_title("Initial modulus and peak stress against areal density", fontsize=9.5, loc="left")
+    ax.set_ylabel("punch stress (MPa)", fontsize=8.5)
+    ax.set_title("Stress against areal density, 6 × 6 forests at 5 m/s and 10 ps damping\n"
+                 "(rate-dominated: upper bounds, not quasi-static values)", fontsize=9.2, loc="left")
     style(ax)
-    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
     ax = axs[1]
-    if lit:
-        xs = [x["spacing_nm"] for x in lit]
-        ys = [x["l_eff_over_spacing"] for x in lit]
-        ax.plot(xs, ys, "D", ms=6, mfc="white", mec=INK, label="measured forests (literature CSV)")
-        for x in lit:
-            if x["source_key"].startswith(("cebeci", "tong2005", "li2015", "poelma", "gheitaghy2020_pristine_D80")):
-                ax.annotate(x["source_key"].split("_")[0], (x["spacing_nm"], x["l_eff_over_spacing"]), fontsize=6.5,
-                            color=MUTED, xytext=(4, 2), textcoords="offset points")
-    S = [x for x in rows if x["l_eff_over_spacing"]]
-    ax.plot([x["spacing_nm"] for x in S], [x["l_eff_over_spacing"] for x in S], "o", ms=7, mfc="#257de0", mec="#257de0",
-            label="simulation (this run)")
-    ax.axhline(1, color=MUTED, lw=1, ls=":")
+    pt, Er, Sr, S50 = punch_table()
+    d = sorted({x["punch_mm"] for x in pt})
+    def series(prefix):
+        return [next(x["force_N"] for x in pt if x["punch_mm"] == dd and x["case"].startswith(prefix)) for dd in d]
+    ax.axhspan(1e-4, 1.0, color="#e9e9e9", zorder=0)
+    ax.text(d[0], 1.0 * 0.75, "REQ-501 range, 0.1 mN to 1 N", fontsize=7.5, color=INK, va="top")
+    ax.axhline(5e-5, color=MUTED, lw=1, ls=":")
+    ax.text(d[-1], 5e-5 * 0.75, "0.05 mN resolution", fontsize=7.5, color=MUTED, ha="right", va="top")
+    ax.fill_between(d, series("E min"), series("E max"), color="#f47230", alpha=0.16, lw=0)
+    ax.plot(d, series("E median"), "s-", color="#f47230", ms=5, lw=1.6,
+            label=f"at 1 % strain: modulus {Er[0]:.2g} to {Er[2]:.3g} MPa, median {Er[1]:.2g} ({Er[3]} forests)")
+    ax.fill_between(d, series("buckling min"), series("buckling max"), color="#257de0", alpha=0.20, lw=0)
+    ax.plot(d, series("buckling median"), "o-", color="#257de0", ms=5, lw=1.6,
+            label=f"at buckling or plateau: {Sr[0]:.2g} to {Sr[2]:.2g} MPa, median {Sr[1]:.2g} ({Sr[3]} forests)")
+    ax.fill_between(d, series("50 % strain min"), series("50 % strain max"), color="#00b894", alpha=0.20, lw=0)
+    ax.plot(d, series("50 % strain max"), "^-", color="#00b894", ms=5, lw=1.2,
+            label=f"at 50 % strain: {S50[0]:.3g} to {S50[1]:.3g} MPa (Misra 2011, {S50[2]} tests; line: max)")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("tube spacing s = n⁻¹ᐟ² (nm)", fontsize=8.5)
-    ax.set_ylabel("bending span ℓ = (n EI / E)¹ᐟ² over s", fontsize=8.5)
-    ax.set_title("Dimensionless comparison: bending span per tube spacing", fontsize=9.5, loc="left")
+    ax.set_xticks(d)
+    ax.set_xticklabels([f"{x:g}" for x in d])
+    ax.set_xlabel("flat punch diameter (mm), REQ-504 set", fontsize=8.5)
+    ax.set_ylabel("force (N)", fontsize=8.5)
+    ax.set_title("Forces on the REQ-504 punches, measured as-grown forests 20 µm or taller\n"
+                 "line: median; band: measured range (data/forest_modulus_literature.csv)", fontsize=9.2, loc="left")
     style(ax)
-    ax.legend(fontsize=7.5, frameon=False, loc="upper right")
-    fig.suptitle("Forest modulus: simulation against non-interacting references and measured forests "
-                 "(EI from diameter and wall count, 1 TPa walls)", fontsize=10.5, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=1)
+    fig.suptitle("Forest compression: runner-scale simulation and what the in-situ punch must cover "
+                 "(left: simulation; right: published measurements)", fontsize=10.5, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(out / "forest_scaling.png", dpi=150)
     plt.close(fig)
 

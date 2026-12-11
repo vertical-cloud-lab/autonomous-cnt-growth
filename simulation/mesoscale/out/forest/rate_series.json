@@ -99,6 +99,11 @@
  ],
  "fit_100nm": {
   "measure": "peak_stress_MPa",
+  "points": [
+   "h1000_damp150_t16",
+   "h1000_damp150_t4",
+   "h1000_damp150_t1"
+  ],
   "sigma_qs_MPa": 0.08538988081186126,
   "beta": 1.0463035548862307,
   "alpha_MPa_per_(A/ps)^beta": 35.49021734379378,
@@ -111,6 +116,11 @@
  },
  "fit_100nm_mean_1_2pct": {
   "measure": "mean_stress_1_2pct_MPa",
+  "points": [
+   "h1000_damp150_t16",
+   "h1000_damp150_t4",
+   "h1000_damp150_t1"
+  ],
   "sigma_qs_MPa": 0.10302531782294203,
   "beta": 1.240696120384713,
   "alpha_MPa_per_(A/ps)^beta": 15.376361434287048,

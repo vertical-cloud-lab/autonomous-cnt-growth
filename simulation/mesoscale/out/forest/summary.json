@@ -1,5 +1,5 @@
 {
- "n_forests": 2,
+ "n_forests": 4,
  "forests": [
   {
    "name": "p200_a10_s1",
@@ -19,7 +19,9 @@
    "n_points_initial": 0,
    "peak_stress_MPa": 4.73204,
    "peak_strain": 0.0035,
+   "mean_1_2pct_MPa": 1.0163069999999998,
    "plateau_stress_MPa": 0.4699650999999999,
+   "max_strain_reached": 0.1495,
    "E_unload_start_MPa": 6.697025974025981,
    "stress_5pct_MPa": 0.6008671315385964,
    "stress_10pct_MPa": 0.454690162459405,
@@ -40,6 +42,86 @@
    "peak_over_euler": 109.90024394339557
   },
   {
+   "name": "p200_a40_s1",
+   "nx": 6,
+   "pitch_A": 200.0,
+   "amp_A": 40.0,
+   "seed": 1,
+   "T_K": 10.0,
+   "rate_factor": 1.0,
+   "height_A": 2000.0,
+   "H0_relaxed_A": 2000.45623898024,
+   "areal_density_per_cm2": 250000000000.0,
+   "mass_density_g_cm3": 0.008101669067896071,
+   "strain_rate_per_s": 25000000.0,
+   "contact_strain": 0.0012478348346737218,
+   "E_initial_MPa": 496.7810966986693,
+   "n_points_initial": 2,
+   "peak_stress_MPa": 1.9882,
+   "peak_strain": 0.00525,
+   "mean_1_2pct_MPa": 0.935988,
+   "plateau_stress_MPa": 0.4627299,
+   "max_strain_reached": 0.14925,
+   "E_unload_start_MPa": 5.893207792207815,
+   "stress_5pct_MPa": 0.5565534701577362,
+   "stress_10pct_MPa": 0.4351429445826437,
+   "recovery_fraction": 0.648326093738052,
+   "loss_coefficient": 0.8406560362080694,
+   "partial": false,
+   "E_castigliano_MPa": 65.77642553663917,
+   "E_tong_MPa": 0.4592809944928846,
+   "euler_stress_MPa": 0.043057593233707926,
+   "l_eff_nm": 1.1853659962896659,
+   "spacing_nm": 20.0,
+   "tortuosity": 1.0049624725957949,
+   "nve_drift_rel_ke_per_ns": -7.432533364142291e-05,
+   "wall_s": 4452.5,
+   "node_steps_per_s": 1008535.8759640936,
+   "l_eff_over_spacing": 0.0592682998144833,
+   "E_over_castigliano": 7.552570585063935,
+   "peak_over_euler": 46.17536305869331
+  },
+  {
+   "name": "p300_a10_s1",
+   "nx": 6,
+   "pitch_A": 300.0,
+   "amp_A": 10.0,
+   "seed": 1,
+   "T_K": 10.0,
+   "rate_factor": 1.0,
+   "height_A": 2000.0,
+   "H0_relaxed_A": 2000.943128405,
+   "areal_density_per_cm2": 111111111111.1111,
+   "mass_density_g_cm3": 0.0035998656395696623,
+   "strain_rate_per_s": 25000000.0,
+   "contact_strain": 0.0015008564523239282,
+   "E_initial_MPa": 1039.7952675366455,
+   "n_points_initial": 0,
+   "peak_stress_MPa": 2.0787,
+   "peak_strain": 0.0035,
+   "mean_1_2pct_MPa": 0.44994199999999995,
+   "plateau_stress_MPa": 0.20020980000000002,
+   "max_strain_reached": 0.1495,
+   "E_unload_start_MPa": 2.7105714285714306,
+   "stress_5pct_MPa": 0.2558797864801778,
+   "stress_10pct_MPa": 0.1961831047999345,
+   "recovery_fraction": 0.22998601634678184,
+   "loss_coefficient": 0.9280607232573941,
+   "partial": false,
+   "E_castigliano_MPa": 311.72408529628797,
+   "E_tong_MPa": 0.20412488644128204,
+   "euler_stress_MPa": 0.01913670810387019,
+   "l_eff_nm": 0.5462227928225221,
+   "spacing_nm": 29.999999999999996,
+   "tortuosity": 1.0003114809100497,
+   "nve_drift_rel_ke_per_ns": null,
+   "wall_s": 1683.5,
+   "node_steps_per_s": 2656863.1601648536,
+   "l_eff_over_spacing": 0.018207426427417406,
+   "E_over_castigliano": 3.3356269745673948,
+   "peak_over_euler": 108.62369790651746
+  },
+  {
    "name": "p300_a40_s1",
    "nx": 6,
    "pitch_A": 300.0,
@@ -57,7 +139,9 @@
    "n_points_initial": 2,
    "peak_stress_MPa": 0.83556,
    "peak_strain": 0.0055,
+   "mean_1_2pct_MPa": 0.43606,
    "plateau_stress_MPa": 0.1971572,
+   "max_strain_reached": 0.1495,
    "E_unload_start_MPa": 2.6401168831168857,
    "stress_5pct_MPa": 0.2486858736956557,
    "stress_10pct_MPa": 0.19132527193764381,
@@ -78,7 +162,45 @@
    "peak_over_euler": 43.6626819756433
   }
  ],
- "checks_relative_to_p200_a40_s1": {},
+ "exponent_E_initial_MPa_vs_nA_amp10": {
+  "b": 1.0144075230356462,
+  "p16": 1.0144075230356442,
+  "p84": 1.0144075230356462,
+  "n": 2
+ },
+ "exponent_peak_stress_MPa_vs_nA_amp10": {
+  "b": 1.014407509297984,
+  "p16": 1.014407509297984,
+  "p84": 1.014407509297985,
+  "n": 2
+ },
+ "exponent_plateau_stress_MPa_vs_nA_amp10": {
+  "b": 1.0522392714347395,
+  "p16": 1.0522392714347395,
+  "p84": 1.0522392714347406,
+  "n": 2
+ },
+ "exponent_E_initial_MPa_vs_nA_amp40": {
+  "b": 1.067879098687486,
+  "p16": 1.0678790986874849,
+  "p84": 1.067879098687486,
+  "n": 2
+ },
+ "exponent_peak_stress_MPa_vs_nA_amp40": {
+  "b": 1.0689980588962726,
+  "p16": 1.0689980588962726,
+  "p84": 1.068998058896273,
+  "n": 2
+ },
+ "exponent_plateau_stress_MPa_vs_nA_amp40": {
+  "b": 1.0520537000552321,
+  "p16": 1.0520537000552321,
+  "p84": 1.0520537000552335,
+  "n": 2
+ },
+ "checks_relative_to_p200_a40_s1": {
+  "NVE drift, fraction of kinetic energy per ns": -7.432533364142291e-05
+ },
  "literature_l_eff_over_spacing": {
   "n": 17,
   "median": 2.178155542405984,
@@ -86,26 +208,56 @@
   "max": 28.18468798752871
  },
  "punch": {
-  "basis": "literature rows with height >= 20 um",
-  "E_range_MPa": [
+  "basis": "as-grown forests 20 um or taller in the literature CSV (Cebeci 2014 Vf10 and Vf20 densified forests excluded)",
+  "E_min_median_max_n": [
    0.225,
-   6.06,
-   982.0
+   4.6,
+   355.0,
+   21
   ],
-  "plateau_range_MPa": [
+  "buckling_or_plateau_min_median_max_n": [
    0.85,
-   29.6
+   1.7999999999999998,
+   2.5,
+   6
+  ],
+  "stress_at_50pct_strain_min_max_n": [
+   10.2,
+   29.6,
+   6
   ],
   "outside_REQ501": [
    "0.1 mm, E min = 0.225 MPa, force at 1 % strain: 1.77e-05 N",
-   "0.25 mm, plateau max = 29.6 MPa, plateau force: 1.45 N",
-   "0.5 mm, E max = 982 MPa, force at 1 % strain: 1.93 N",
-   "0.5 mm, plateau max = 29.6 MPa, plateau force: 5.81 N",
-   "1.0 mm, E max = 982 MPa, force at 1 % strain: 7.71 N",
-   "1.0 mm, plateau max = 29.6 MPa, plateau force: 23.2 N",
-   "2.0 mm, E max = 982 MPa, force at 1 % strain: 30.9 N",
-   "2.0 mm, plateau min = 0.85 MPa, plateau force: 2.67 N",
-   "2.0 mm, plateau max = 29.6 MPa, plateau force: 93 N"
+   "0.25 mm, 50 % strain max = 29.6 MPa, force at 50 % strain: 1.45 N",
+   "0.5 mm, 50 % strain min = 10.2 MPa, force at 50 % strain: 2 N",
+   "0.5 mm, 50 % strain max = 29.6 MPa, force at 50 % strain: 5.81 N",
+   "1.0 mm, E max = 355 MPa, force at 1 % strain: 2.79 N",
+   "1.0 mm, buckling median = 1.8 MPa, buckling or plateau force: 1.41 N",
+   "1.0 mm, buckling max = 2.5 MPa, buckling or plateau force: 1.96 N",
+   "1.0 mm, 50 % strain min = 10.2 MPa, force at 50 % strain: 8.01 N",
+   "1.0 mm, 50 % strain max = 29.6 MPa, force at 50 % strain: 23.2 N",
+   "2.0 mm, E max = 355 MPa, force at 1 % strain: 11.2 N",
+   "2.0 mm, buckling min = 0.85 MPa, buckling or plateau force: 2.67 N",
+   "2.0 mm, buckling median = 1.8 MPa, buckling or plateau force: 5.65 N",
+   "2.0 mm, buckling max = 2.5 MPa, buckling or plateau force: 7.85 N",
+   "2.0 mm, 50 % strain min = 10.2 MPa, force at 50 % strain: 32 N",
+   "2.0 mm, 50 % strain max = 29.6 MPa, force at 50 % strain: 93 N"
   ]
+ },
+ "punch_coverage": {
+  "rule": "a punch works if the force at 1 % strain (or at buckling, if earlier) is >= 1 mN and the force at the largest reported stress is <= 1 N (REQ-501)",
+  "n_forests": 22,
+  "n_with_a_working_punch": 20,
+  "none": [
+   "misra2011_blue_0.5",
+   "misra2011_blue_3e-3"
+  ],
+  "per_punch_count": {
+   "0.1 mm": 7,
+   "0.25 mm": 14,
+   "0.5 mm": 13,
+   "1 mm": 12,
+   "2 mm": 10
+  }
  }
 }
