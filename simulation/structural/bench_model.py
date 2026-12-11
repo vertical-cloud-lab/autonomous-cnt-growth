@@ -54,6 +54,11 @@ SS303 = core.Material(193e9, 0.29, 8000.0, "303 stainless")
 RAIL = core.BeamSection(SEC["A"] * 1e-6, SEC["Ixx"] * 1e-12, SEC["Iyy"] * 1e-12, SEC["J"] * 1e-12,
                         SEC["As_x"] * 1e-6, SEC["As_y"] * 1e-6, 0.015, 0.015, "5537T902")
 MM = 1e-3
+# 30 x 60 class rail (agent estimate: two 5537T902 sections stacked vertically, centroids 15 mm off the axis):
+# Iz (about the horizontal local z; local y is vertical for vref (0, 0, 1)) 2 (I0 + A0 15^2), Iy 2 I0, J four times
+_A0, _I0 = SEC["A"] * 1e-6, SEC["Ixx"] * 1e-12
+RAIL60 = core.BeamSection(2 * _A0, 2 * _I0, 2 * (_I0 + _A0 * 0.015 ** 2), 4 * SEC["J"] * 1e-12,
+                          2 * SEC["As_x"] * 1e-6, 2 * SEC["As_y"] * 1e-6, 0.030, 0.015, "30x60 (estimate)")
 # controls enclosure feet: Saginaw SCE-16H1208LP mounting feet on 9.50 in. (across, x) x 17.19 in. (up, z) centers
 # (groups/controls.py); the box hangs centered at x = -830 mm (controls.ENCL), so its feet sit at x = -830 +- 120.65
 X_CTRL_FEET = (-830.0 - 120.65, -830.0 + 120.65)
@@ -76,8 +81,24 @@ class BenchParams:
     k_pump_foot: float = 2.0e5      # N/m per pump foot, vertical (rubber foot, agent-proposed); horizontal 1/3 of it
     k_post_joint: float = 2.0e3     # N m/rad, BA2-to-shelf and PH6-to-BA2 single-screw joints (agent-proposed)
     pump_on: str = "shelf"          # 'shelf' (as designed) or 'floor' (isolated: its mass leaves the bench)
-    brace: tuple = ()               # bracing options for the design study: 'x_back', 'x_front', 'y_ends', 'y_all',
-                                    #   'shelf_rail_pump' (a cross rail under the pump), 'gussets2'
+    brace: tuple = ()               # bracing options for the design study (see _bracing): bay diagonals 'diag_back_right',
+                                    #   'diag_back_left', 'diag_front_left', 'diag_front_right', 'diag_end_left',
+                                    #   'diag_end_right', 'diag_mid' (groups: 'x_back', 'x_front', 'x_both', 'y_ends',
+                                    #   'y_all'); knee braces 'knee_top', 'knee_shelf'; gas panel post knee 'gas_knee'
+    knee_a: float = 150.0           # mm, knee brace legs: distance from the joint along the leg and along the rail
+    k_brace_end: float = 2.0e7      # N/m, axial stiffness of each bolted brace end (two M6 T-nuts; agent-proposed,
+                                    #   the same as k_joint_t)
+    base: str = "leveling"          # 'leveling' (5537T983 swivel mounts on rubber pads, as designed) or 'anchored'
+                                    #   (floor-mount base plates bolted to the slab: the seismic restraint option)
+    k_anchor_rot: float = 2.0e4     # N m/rad per anchored base plate about each horizontal axis (agent-proposed)
+    camera_post: str = "TR6"        # 'TR6' (Ø1/2 in. post in a PH6 holder on a BA2, IF-20 as designed) or 'pedestal'
+                                    #   (Ø1 in. 303 stainless pedestal post, 152 mm, clamped to the camera shelf)
+    camera_mount: str = "deck"      # 'deck' (camera shelf bolted to the deck, as designed) or 'cell' (the post's base
+                                    #   carried by a stiff bracket from the cell stands, so camera and cell move together;
+                                    #   the bracket taken as rigid: an upper bound on the benefit)
+    furnace_scale: float = 1.0      # multiplies the furnace mass (geometry.json has 35 kg; 18/35 is the manual's value)
+    stand_rail: str = ""            # '' (as designed), '30x30' or '30x60': extra top-ring cross rails right under the two
+                                    #   cell stands (x = +-104.8), to carry the stands' base moments straight into the frame
     camera: bool = True
     hole_stage: bool = True
 
@@ -177,12 +198,19 @@ def build(p: BenchParams = BenchParams()):
     hmax = p.h
 
     # ------------------------------------------------------------------ plate grids (deck, shelf) and key points
-    furn = rigid_body([part(n) for n in ("furnace", "furnace_chamber", "furnace_lid", "furnace_riser", "furnace_shims")])
+    def scaled(q, f):
+        q = dict(q)
+        q["mass_kg"] = (q["mass_kg"] or 0) * f
+        return q
+    furn = rigid_body([scaled(part(n), p.furnace_scale) for n in ("furnace", "furnace_chamber", "furnace_lid")] +
+                      [part(n) for n in ("furnace_riser", "furnace_shims")])
     rp = np.asarray(F["riser_posts"])
     rx0, rx1 = rp[:, 0].min() - 20.0, rp[:, 0].max() + 20.0
     ry0, ry1 = rp[:, 1].min() - 20.0, rp[:, 1].max() + 20.0
     feet_f = [(x, y) for x in (rx0 + 26.0, rx1 - 26.0) for y in (ry0 + 26.0, ry1 - 26.0)]
     c45 = G["cross_c2f"]
+    if p.stand_rail:
+        xc_top = sorted(xc_top + [-c45, c45])
     stand_scr = [(sg * c45 + dx, dy) for sg in (1, -1) for dx in (-12.7, 12.7) for dy in (-35.0, 35.0)]
     post_x = (F["panel_x"][0] + h, F["panel_x"][1] - h)
     # screw points on the top-ring slots (groups/frame.py _plate_screw_points, same rules)
@@ -219,13 +247,17 @@ def build(p: BenchParams = BenchParams()):
         pts = [lo, hi] + [v for v in extra if lo < v < hi]
         return core.refine_lines(pts, hmax)
 
-    deck_x_pts = xs + xc_top + [x_seam, G["deck_x0"], G["deck_x1"]] + [q[0] for q in deck_scr] + \
+    knee = [b for b in p.brace if b.startswith("knee")]
+    kx = [x + sg * p.knee_a for x in xs for sg in (-1, 1)] if knee else []
+    ky = [y + sg * p.knee_a for y in ys for sg in (-1, 1)] if knee else []
+    deck_x_pts = kx + xs + xc_top + [x_seam, G["deck_x0"], G["deck_x1"]] + [q[0] for q in deck_scr] + \
         [q[0] for q in stand_scr] + [q[0] for q in feet_f] + list(post_x) + [-60.0, 60.0] + [q[0] for q in cam_scr] + [0.0]
-    deck_y_pts = ys + [-G["deck_y"], G["deck_y"], -135.0, 135.0, 0.0] + [q[1] for q in stand_scr] + \
+    gk = [225.0] if "gas_knee" in p.brace else []
+    deck_y_pts = gk + ky + ys + [-G["deck_y"], G["deck_y"], -135.0, 135.0, 0.0] + [q[1] for q in stand_scr] + \
         [q[1] for q in feet_f] + [180.0] + [q[1] for q in cam_scr]
-    shelf_x_pts = xs + xc_sh + [x_seam, G["deck_x0"], G["deck_x1"]] + [q[0] for q in shelf_scr] + \
+    shelf_x_pts = kx + xs + xc_sh + [x_seam, G["deck_x0"], G["deck_x1"]] + [q[0] for q in shelf_scr] + \
         [q[0] for q in feet_p] + [q[0] for q in feet_hs]
-    shelf_y_pts = ys + [-G["deck_y"], G["deck_y"], -135.0, 135.0, 0.0] + [q[1] for q in feet_p] + [q[1] for q in feet_hs]
+    shelf_y_pts = ky + ys + [-G["deck_y"], G["deck_y"], -135.0, 135.0, 0.0] + [q[1] for q in feet_p] + [q[1] for q in feet_hs]
 
     z_dm = z_deck - deck_t / 2                      # deck mid-plane
     t_sh = F["plate_t_shelf"]
@@ -276,10 +308,15 @@ def build(p: BenchParams = BenchParams()):
             legs[(x, y)] = dict(z=zl, n=ns)
             # stem and foot
             nf = B.node((x, y, z_sw), tag=f"foot_{x:.0f}_{y:.0f}")
-            stem = core.circ_section(6.8 * MM)
-            m.beam(nf, ns[0], STEEL, stem, vz, "stem")
-            m.spring(nf, None, [p.k_pad_h, p.k_pad_h, p.k_pad_v,
-                                *( (0, 0, 0) if p.swivel == "pinned" else (1e6, 1e6, 0) )], tag="pad")
+            if p.base == "anchored":
+                # floor-mount base plate under the rail end (no stem, no swivel), anchored to the slab
+                m.beam(nf, ns[0], AL, RAIL, vz, "stem")
+                m.spring(nf, None, [1e8, 1e8, 1e9, p.k_anchor_rot, p.k_anchor_rot, 0], tag="pad")
+            else:
+                stem = core.circ_section(6.8 * MM)
+                m.beam(nf, ns[0], STEEL, stem, vz, "stem")
+                m.spring(nf, None, [p.k_pad_h, p.k_pad_h, p.k_pad_v,
+                                    *((0, 0, 0) if p.swivel == "pinned" else (1e6, 1e6, 0))], tag="pad")
             m.fix(nf, (5,))                       # the stem cannot spin about its axis (pad friction)
             B.info["nodes"][f"leg_top_{x:.0f}_{y:.0f}"] = ns[-1]
 
@@ -303,7 +340,10 @@ def build(p: BenchParams = BenchParams()):
         for x in xs + list(xcross):
             y0, y1 = ys[0] + h, ys[1] - h
             pts = [y0] + [v for v in gy if y0 < v < y1] + [y1]
-            ns = B.beam_line([(x, v, zc) for v in pts], AL, RAIL, (0, 0, 1), f"{tag}_y")
+            sec_y = RAIL
+            if tag == "top" and p.stand_rail and abs(abs(x) - c45) < 1e-6:
+                sec_y = RAIL if p.stand_rail == "30x30" else RAIL60
+            ns = B.beam_line([(x, v, zc) for v in pts], AL, sec_y, (0, 0, 1), f"{tag}_y")
             for v, n in zip(pts, ns):
                 rail_nodes[(x, round(v, 3))] = n
             for end, yy, d in ((ns[0], ys[0], (0, 1, 0)), (ns[-1], ys[1], (0, -1, 0))):
@@ -468,6 +508,15 @@ def build(p: BenchParams = BenchParams()):
         j = m.node(xx * MM, y_gp * MM, zt * MM)
         B.link(j, rn)
         m.spring(gpg[(round(xx, 3), round(zt, 3))], j, [5e6, 5e6, 5e6, 0, 0, 0], tag="panel_screw")
+    if "gas_knee" in p.brace:
+        # knee braces at the two gas panel posts, in the YZ plane, forward over the deck: the left post's runs 150 mm
+        # down and 150 mm forward (to y = 135); the right post's is steep (150 down, 60 forward to y = 225) to stay
+        # behind the furnace (its back face at y = 208)
+        for px, dy in ((post_x[0], 150.0), (post_x[1], 60.0)):
+            P_ = posts[px]
+            ln = P_["n"][int(np.argmin([abs(v - (z_deck + 150.0)) for v in P_["z"]]))]
+            dn = at([deckL], px, post_y - dy, tol=1.0)
+            _axial_member(B, p, ln, dn, "knee")
     gas = [q for q in GEO["parts"] if q["support"] == "gas_panel" and q["mass_kg"]]
     used = set()
     for q in gas:
@@ -497,8 +546,12 @@ def build(p: BenchParams = BenchParams()):
                 n = [cg[(round(cx[a], 3), round(cy[b], 3))] for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
                 m.shell(*n, AL, 12.7 * MM, "camera_shelf")
         B.info["groups"]["camera_shelf"] = list(cg.values())
-        # bearing on the deck over y 180..300 and the four screws
+        # bearing on the deck over y 180..300 and the four screws (or, for camera_mount 'cell', every shelf node
+        # carried rigidly by the cell)
         for (x, y), n in cg.items():
+            if p.camera_mount == "cell":
+                B.link(n, B.info["nodes"]["cell_com"])
+                continue
             if y <= 300.0 + 1e-6:
                 try:
                     dn = at([deckL, deckR], x, y, tol=0.5)
@@ -507,28 +560,38 @@ def build(p: BenchParams = BenchParams()):
                 scr = any(abs(x - a) < 1 and abs(y - b) < 1 for a, b in cam_scr)
                 ks = p.k_screw_shear if scr else 0.0
                 m.spring(n, dn, [ks, ks, p.k_bear if (scr or True) else 0, 0, 0, 0], tag="camera_shelf_conn")
-        # BA2 base (9.5 mm 6061, 50.8 x 76.2) as a rigid plate tied at its two screws by rotational springs
         z_ba = z_deck + 12.7
-        n_ba = B.node((0.0, 317.4, z_ba + 4.75), tag="ba2")
-        m.mass(n_ba, 0.10, np.eye(3) * 1e-5, "ba2")
-        for y in (292.0, 342.8):
-            j = m.node(0.0, y * MM, z_cm * MM)
-            B.link(j, n_ba)
-            m.spring(cg[(0.0, round(y, 3))], j, [1e7, 1e7, 1e7, p.k_post_joint, p.k_post_joint, 1e3], tag="ba2_screw")
-        # PH6 (6061 tube 25 / 12.8 mm) from the BA2 top up 152.4 mm; TR6 (303 stainless, 12.7 mm) 77.5 mm inside it
         z_ph0, z_ph1 = z_ba + 9.5, z_ba + 9.5 + 152.4
         z_tr0 = z_ph1 - 77.5
         z_tr1 = z_tr0 + 152.4
-        ph = core.tube_section(25.0 * MM, 12.8 * MM)
-        tr = core.circ_section(12.7 * MM)
-        zl = core.refine_lines([z_ph0, z_ph1, z_tr0], 15.0)
-        nph = B.beam_line([(0.0, 317.4, z) for z in zl], AL, ph, (1, 0, 0), "ph6")
-        m.spring(nph[0], n_ba, [1e8, 1e8, 1e8, p.k_post_joint, p.k_post_joint, 1e3], tag="ph6_screw")
-        zl2 = core.refine_lines([z_ph1, z_tr1], 15.0)
-        ntr = B.beam_line([(0.0, 317.4, z) for z in zl2], SS303, tr, (1, 0, 0), "tr6")
-        # the TR6 inside the PH6: locked by the thumbscrew at the top and bearing in the bore; tie it to the PH6
-        # top node (all DOFs) - the inner 77.5 mm adds no flexibility (agent-proposed: tight bore, 12.7 in 12.8)
-        m.spring(ntr[0], nph[-1], [1e9, 1e9, 1e9, 1e5, 1e5, 1e3], tag="tr6_in_ph6")
+        if p.camera_post == "pedestal":
+            # one Ø25.4 mm 303 stainless pedestal post from the camera shelf to the same top height, its base clamped
+            # (fork or base plate with two screws; base joint 2e4 N m/rad, agent-proposed)
+            zl = core.refine_lines([z_ba, z_tr1], 15.0)
+            ntr = B.beam_line([(0.0, 317.4, z) for z in zl], SS303, core.circ_section(25.4 * MM), (1, 0, 0), "tr6")
+            for y in (292.0, 342.8):              # base plate screws, as for the BA2 (two-point couple about z)
+                j = m.node(0.0, y * MM, z_cm * MM)
+                B.link(j, ntr[0])
+                m.spring(cg[(0.0, round(y, 3))], j, [1e7, 1e7, 1e7, 1e4, 1e4, 1e3], tag="ped_base")
+        else:
+            # BA2 base (9.5 mm 6061, 50.8 x 76.2) as a rigid plate tied at its two screws by rotational springs
+            n_ba = B.node((0.0, 317.4, z_ba + 4.75), tag="ba2")
+            m.mass(n_ba, 0.10, np.eye(3) * 1e-5, "ba2")
+            for y in (292.0, 342.8):
+                j = m.node(0.0, y * MM, z_cm * MM)
+                B.link(j, n_ba)
+                m.spring(cg[(0.0, round(y, 3))], j, [1e7, 1e7, 1e7, p.k_post_joint, p.k_post_joint, 1e3], tag="ba2_screw")
+            # PH6 (6061 tube 25 / 12.8 mm) from the BA2 top up 152.4 mm; TR6 (303 stainless, 12.7 mm) 77.5 mm inside it
+            ph = core.tube_section(25.0 * MM, 12.8 * MM)
+            tr = core.circ_section(12.7 * MM)
+            zl = core.refine_lines([z_ph0, z_ph1, z_tr0], 15.0)
+            nph = B.beam_line([(0.0, 317.4, z) for z in zl], AL, ph, (1, 0, 0), "ph6")
+            m.spring(nph[0], n_ba, [1e8, 1e8, 1e8, p.k_post_joint, p.k_post_joint, 1e3], tag="ph6_screw")
+            zl2 = core.refine_lines([z_ph1, z_tr1], 15.0)
+            ntr = B.beam_line([(0.0, 317.4, z) for z in zl2], SS303, tr, (1, 0, 0), "tr6")
+            # the TR6 inside the PH6: locked by the thumbscrew at the top and bearing in the bore; tie it to the PH6
+            # top node (all DOFs) - the inner 77.5 mm adds no flexibility (agent-proposed: tight bore, 12.7 in 12.8)
+            m.spring(ntr[0], nph[-1], [1e9, 1e9, 1e9, 1e5, 1e5, 1e3], tag="tr6_in_ph6")
         # lens, camera and clamp at the post top: Edmund 62-932 (432 g, 174.9 mm, front 180 mm from the forest),
         # Alvium 1800 U-319m (60 g), 63-442 clamp (150 g, agent-proposed)
         Ml, Il = 0.642, np.diag([2.2e-3, 0.25e-3, 2.2e-3])
@@ -537,6 +600,11 @@ def build(p: BenchParams = BenchParams()):
         B.link(ntr[-1], nl)
         nfront = B.node((0.0, 180.0, 0.0), tag="lens_front")
         B.link(nfront, nl)
+        # the camera's aim point: the point of the object plane on the optical axis, carried rigidly by the camera,
+        # placed where the substrate is. Its motion minus the substrate's is the image motion in object space
+        # (translation and rotation of the camera train together)
+        naim = B.node((0.0, 4.0, -10.0), tag="cam_aim")
+        B.link(naim, nl)
         B.info["bodies"]["camera_train"] = dict(mass=Ml + 0.10, post_top_z=z_tr1)
 
     # ------------------------------------------------------------------ bracing options (design study)
@@ -597,31 +665,63 @@ def _leg_at(B, legs, x, y, z, hmax):
     raise ValueError(f"no leg segment at z={z}")
 
 
-def _bracing(B, p, legs, xs, ys, zs, zt, top, shelf, hmax):
-    """Diagonal braces (McMaster 30 mm rail, pinned ends through 45 deg brackets: axial members) and extra rails."""
+DIAGONALS = {
+    # name: (leg at the shelf ring, leg at the top ring), as (x index, y index) into (xs, ys)
+    "diag_back_left": ((0, 1), (1, 1)), "diag_back_right": ((1, 1), (2, 1)),
+    "diag_front_left": ((0, 0), (1, 0)), "diag_front_right": ((1, 0), (2, 0)),
+    "diag_end_left": ((0, 0), (0, 1)), "diag_end_right": ((2, 1), (2, 0)), "diag_mid": ((1, 0), (1, 1)),
+}
+DIAG_GROUPS = {"x_back": ("diag_back_left", "diag_back_right"), "x_front": ("diag_front_left", "diag_front_right"),
+               "x_both": ("diag_back_left", "diag_back_right", "diag_front_left", "diag_front_right"),
+               "y_ends": ("diag_end_left", "diag_end_right"), "y_all": ("diag_end_left", "diag_end_right", "diag_mid")}
+
+
+def _axial_member(B, p, na, nb, tag):
+    """A brace as an axial member: the 30 mm rail body in series with two bolted ends (k_brace_end each), with
+    negligible bending (pinned ends through the brace's single-bolt-pair end plates)."""
     m = B.m
-    braces = []
-    if "x_back" in p.brace or "x_both" in p.brace:
-        braces += [((xs[0], ys[1]), (xs[1], ys[1])), ((xs[1], ys[1]), (xs[2], ys[1]))]
-    if "x_front" in p.brace or "x_both" in p.brace:
-        braces += [((xs[0], ys[0]), (xs[1], ys[0])), ((xs[1], ys[0]), (xs[2], ys[0]))]
-    if "y_ends" in p.brace or "y_all" in p.brace:
-        braces += [((xs[0], ys[0]), (xs[0], ys[1])), ((xs[2], ys[0]), (xs[2], ys[1]))]
-    if "y_all" in p.brace:
-        braces += [((xs[1], ys[0]), (xs[1], ys[1]))]
-    for (a, b) in braces:
-        na = _leg_at(B, legs, a[0], a[1], zs, hmax)
-        nb = _leg_at(B, legs, b[0], b[1], zt, hmax)
-        # a diagonal from the bottom of one leg to the top of the next: axial member (pinned ends)
-        sec = core.BeamSection(RAIL.A, RAIL.Iy * 1e-6, RAIL.Iz * 1e-6, RAIL.J * 1e-6, None, None)
-        L = np.linalg.norm(np.asarray(m.X[na]) - np.asarray(m.X[nb]))
-        # end brackets in series: axial stiffness of the 5537T bracket joint (k_joint_t) at each end
-        EA = AL.E * RAIL.A
-        k_ax = 1 / (L / EA + 2 / p.k_joint_t)
-        A_eff = k_ax * L / AL.E
-        sec = core.BeamSection(A_eff, RAIL.Iy * 1e-6, RAIL.Iz * 1e-6, RAIL.J * 1e-6, None, None)
-        m.beam(na, nb, AL, sec, (0, 0, 1) if abs(m.X[na][2] - m.X[nb][2]) < 1e-9 else (1, 0, 0), "brace")
-        B.info.setdefault("braces", []).append([list(a), list(b), float(L), float(k_ax)])
+    L = float(np.linalg.norm(np.asarray(m.X[na]) - np.asarray(m.X[nb])))
+    k_ax = 1.0 / (L / (AL.E * RAIL.A) + 2.0 / p.k_brace_end)
+    A_eff = k_ax * L / AL.E
+    sec = core.BeamSection(A_eff, RAIL.Iy * 1e-6, RAIL.Iz * 1e-6, RAIL.J * 1e-6, None, None)
+    d = np.asarray(m.X[nb]) - np.asarray(m.X[na])
+    vref = (0, 0, 1) if abs(d[2]) < 1e-9 * max(L, 1) else ((1, 0, 0) if abs(d[0]) < 0.5 * L else (0, 1, 0))
+    m.beam(na, nb, AL, sec, vref, tag)
+    B.info.setdefault("braces", []).append(dict(tag=tag, L_mm=L / MM, k_axial_N_per_m=k_ax))
+    return k_ax
+
+
+def _bracing(B, p, legs, xs, ys, zs, zt, top, shelf, hmax):
+    """Bay diagonals (shelf ring to top ring, leg to leg) and knee braces (45 deg, legs knee_a) at the rings.
+    Knee braces are left out of the back-left bay, where the controls enclosure's hanger rails sit (they would
+    cross the hangers at z = -402 and -868)."""
+    names = set()
+    for b in p.brace:
+        names.update(DIAG_GROUPS.get(b, (b,)))
+    for name in sorted(n for n in names if n in DIAGONALS):
+        (i0, j0), (i1, j1) = DIAGONALS[name]
+        na = _leg_at(B, legs, xs[i0], ys[j0], zs, hmax)
+        nb = _leg_at(B, legs, xs[i1], ys[j1], zt, hmax)
+        _axial_member(B, p, na, nb, "brace")
+    a = p.knee_a
+    for ring, zc, rails, sgz in (("knee_top", zt, top, -1.0), ("knee_shelf", zs, shelf, +1.0)):
+        if ring not in names:
+            continue
+        for (x, y) in legs:
+            dirs = []
+            for sx in (-1, 1):
+                if min(xs) <= x + sx * a <= max(xs):
+                    dirs.append(((round(x + sx * a, 3), y), sx, 0))
+            sy = 1 if y < 0 else -1
+            dirs.append(((x, round(y + sy * a, 3)), 0, sy))
+            for key, sx, sy_ in dirs:
+                if sx != 0 and y > 0 and x + sx * a / 2 < xs[1]:
+                    continue                      # back-left bay: controls hangers
+                rn = rails.get(key)
+                if rn is None:
+                    raise ValueError(f"{ring}: no rail node at {key}")
+                ln = _leg_at(B, legs, x, y, zc + sgz * a, hmax)
+                _axial_member(B, p, ln, rn, "knee")
 
 
 if __name__ == "__main__":

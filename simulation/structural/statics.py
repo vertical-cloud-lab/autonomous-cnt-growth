@@ -63,7 +63,7 @@ def force(m, n, f):
 
 def lateral(m, a):
     """Inertial load of an acceleration a (m/s2, 3-vector) on every mass (beams, shells, points)."""
-    _, M = m.assemble()
+    M = m.system()["M"]
     r = np.zeros(6 * m.nn)
     for n in range(m.nn):
         r[6 * n:6 * n + 3] = a
@@ -191,15 +191,22 @@ def table(res):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sweep", action="store_true")
+    ap.add_argument("--recommended", action="store_true", help="the braced, anchored bench (study.REC); writes statics_recommended.*")
     a = ap.parse_args()
     t0 = time.time()
-    p = BenchParams(h=20.0)
+    if a.recommended:
+        import study
+        p = BenchParams(h=20.0, **study.REC)
+        stem, label = "statics_recommended", "the recommended bench (study.REC: diagonals D1, anchored feet, gas panel knee braces, 30 x 60 stand rails, pump isolation, pedestal post)"
+    else:
+        p = BenchParams(h=20.0)
+        stem, label = "statics", "nominal parameters (`BenchParams(h=20)`), bench as designed"
     res, info = run(p)
     out = HERE / "out"
     allres = dict(nominal=dict(params=asdict(p), results=res))
-    lines = ["# Static load cases on the growth bench (statics.py)", "",
+    lines = [f"# Static load cases on the growth bench (statics.py): {label}", "",
              "Simulation, not measured. Displacements in mm (growth coordinates: +X along the gas flow, +Y away from the "
-             "robot, +Z up). Every case includes the dead load except S0x and S0y. Nominal parameters (`BenchParams(h=20)`).", ""]
+             "robot, +Z up). Every case includes the dead load except S0x and S0y.", ""]
     lines += table(res)
     lines += ["", f"- Bench stiffness at the deck's front edge (x = 0), along +Y: {res['k_front_N_per_mm']:.1f} N/mm; "
                   f"the base bump at 0.3 m/s then gives {res['F_bump_N']:.0f} N.",
@@ -219,8 +226,8 @@ def main():
             allres[name] = dict(params=kw, results=r2)
             lines += ["", f"### {name}", ""] + table(r2)
     allres["run_s"] = round(time.time() - t0, 1)
-    (out / "statics.json").write_text(json.dumps(allres, indent=1, default=float))
-    (out / "statics.md").write_text("\n".join(lines) + "\n")
+    (out / f"{stem}.json").write_text(json.dumps(allres, indent=1, default=float))
+    (out / f"{stem}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

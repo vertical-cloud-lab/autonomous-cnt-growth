@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import time
@@ -32,14 +33,20 @@ EXTRA_DENSITY = {"stainless 18-8": 8.0, "stainless 316": 8.0, "316 SS": 8.0, "31
                  "Kodial glass": 2.23, "stainless flow body": 8.0}
 
 # maker masses for parts drawn as envelopes or not modeled (kg). Agent-proposed values say so; the rest are sourced.
+# The furnace: MTI's product page (read 2026-12-11, literature/findings_B.md section 3) gives "Net Weight 35kg" for the
+# OTF-1200X-S, whose closed envelope (350 x 390 x 400 mm) matches the CAD; the repo's part.yaml has 18 kg from the
+# manual of a sister model (OTF-1200X-S50-LVT). 35 kg is the design value here; 18 kg is run as the low case
+# (CNT_FURNACE_KG=18 python geometry.py).
+FURNACE_KG = float(os.environ.get("CNT_FURNACE_KG", "35.0"))
 MASS_OVERRIDES = {
     # name: (kg, source, confidence)
-    "furnace": (18.0 * 0.70, "MTI OTF-1200X-S family manual, net weight 18 kg (cad/library/mti/OTF-1200X-S/part.yaml); split"
-                " 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split)", "medium"),
-    "furnace_chamber": (18.0 * 0.20, "as furnace", "medium"),
-    "furnace_lid": (18.0 * 0.10, "as furnace", "medium"),
-    "pump": (10.5, "Agilent IDP-3 placeholder 10.5 kg until the helper's datasheet value lands (agent-proposed)", "low"),
-    "gate_valve": (4.5, "Lesker AGV0250PVIF 2.5 in. pneumatic gate valve: agent-proposed 4.5 kg until the maker's weight lands", "low"),
+    "furnace": (FURNACE_KG * 0.70, f"MTI OTF-1200X-S product page, net weight 35 kg (repo part.yaml: 18 kg from the S50-LVT "
+                f"manual); {FURNACE_KG:g} kg used, split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split)",
+                "medium"),
+    "furnace_chamber": (FURNACE_KG * 0.20, "as furnace", "medium"),
+    "furnace_lid": (FURNACE_KG * 0.10, "as furnace", "medium"),
+    "pump": (9.5, "Agilent IDP-3 user manual 699904350 H.00 (2023) Table 1: pump only 9.5 kg (21 lb)", "high"),
+    "gate_valve": (5.0, "Lesker AGV0250PVIF product page: 11.0 lb (5.00 kg)", "high"),
     "gate_valve_gate": (0.2, "agent-proposed", "low"),
     "viewport_glass": (0.026, "11.5 cm3 x 2.23 g/cm3 (Kodial)", "high"),
     "pressure_gauge": (0.25, "KJL275808 convection gauge, agent-proposed 0.25 kg", "low"),
@@ -47,7 +54,8 @@ MASS_OVERRIDES = {
     "hygrometer_flange": (0.12, "14.8 cm3 x 8.0", "high"),
     "pump_valve": (1.45, "Edwards PV40PKA / Lesker C41411000 manual, 1.45 kg (cad/library/kurt-j-lesker/C41411000/part.yaml)", "high"),
     "pump_valve_solenoid": (0.15, "agent-proposed", "low"),
-    "controls_box": (8.5, "Saginaw SCE-16H1208LP 16 x 12 x 8 in. steel enclosure: agent-proposed 8.5 kg until the maker's weight lands", "low"),
+    "controls_box": (9.0, "Saginaw SCE-16H1208LP: AutomationDirect shipping weight 22 lb (10.0 kg) less about 1 kg of packing; "
+                     "the 14-gauge shell's area gives 8.6 kg (agent estimate)", "medium"),
     "controls_subpanel": (1.6, "198.9 cm3 steel x 7.85", "high"),
     "controls_din": (0.21, "26.9 cm3 x 7.85", "high"),
     "contactors": (4 * 0.30, "four WEG CWBS12 safety contactors, about 0.3 kg each (agent-proposed)", "low"),
@@ -56,7 +64,7 @@ MASS_OVERRIDES = {
     "terminal_blocks": (0.3, "agent-proposed", "low"),
     "limit_controllers": (0.3, "two Omron E5CC, about 0.15 kg each (agent-proposed)", "low"),
     "limit_controller_adapters": (0.02, "agent-proposed", "low"),
-    "heater_supply": (3.5, "TDK-Lambda Z20-10-U: agent-proposed 3.5 kg until the maker's weight lands", "low"),
+    "heater_supply": (1.9, "TDK-Lambda Z+ shortform datasheet: 200 W and 400 W standard body 1.9 kg", "high"),
     "daq": (0.35, "LabJack T7 class, agent-proposed", "low"),
     "gas_manual_valves": (5 * 0.25, "agent-proposed", "low"),
     "gas_valves_sw": (0.9, "agent-proposed", "low"),

@@ -197,17 +197,31 @@ class Model:
         T = sp.coo_matrix((vals, (rows, cols)), shape=(nd, len(indep))).tocsr()
         return T, indep
 
+    def _signature(self):
+        return (self.nn, len(self.beams), len(self.shells), len(self.springs), len(self.masses), len(self.links),
+                sum(len(v) for v in self.fixed.values()))
+
+    def system(self):
+        """K, M, T and the reduced stiffness, assembled once per model state (cached until an item is added)."""
+        sig = self._signature()
+        c = getattr(self, "_cache", None)
+        if c is None or c["sig"] != sig:
+            K, M = self.assemble()
+            T, _ = self.transformation()
+            Kr = (T.T @ K @ T).tocsc()
+            c = self._cache = dict(sig=sig, K=K, M=M, T=T, Kr=Kr, lu=None)
+        return c
+
     def solve_static(self, F):
-        K, _ = self.assemble(with_mass=False)
-        T, _ = self.transformation()
-        Kr = (T.T @ K @ T).tocsc()
-        q = spla.spsolve(Kr, T.T @ F)
-        return T @ q
+        c = self.system()
+        if c["lu"] is None:
+            c["lu"] = spla.splu(c["Kr"])
+        q = c["lu"].solve(c["T"].T @ F)
+        return c["T"] @ q
 
     def modes(self, n=20, sigma=-1.0):
-        K, M = self.assemble()
-        T, _ = self.transformation()
-        Kr = (T.T @ K @ T).tocsc()
+        c = self.system()
+        K, M, T, Kr = c["K"], c["M"], c["T"], c["Kr"]
         Mr = (T.T @ M @ T).tocsc()
         nfree = Kr.shape[0]
         if nfree <= 1500:
@@ -224,7 +238,7 @@ class Model:
 
     def gravity(self, g=(0, 0, -9.81)):
         """Load vector of self weight (beams and shells through their mass matrices) plus point masses."""
-        _, M = self.assemble()
+        M = self.system()["M"]
         nd = 6 * self.nn
         a = np.zeros(nd)
         for n in range(self.nn):

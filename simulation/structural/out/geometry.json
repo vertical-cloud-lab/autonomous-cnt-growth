@@ -407,9 +407,9 @@
    "bom": "G16",
    "material": "aluminum",
    "volume_cm3": 1772.36,
-   "mass_kg": 4.5,
-   "mass_source": "Lesker AGV0250PVIF 2.5 in. pneumatic gate valve: agent-proposed 4.5 kg until the maker's weight lands",
-   "confidence": "low",
+   "mass_kg": 5.0,
+   "mass_source": "Lesker AGV0250PVIF product page: 11.0 lb (5.00 kg)",
+   "confidence": "high",
    "com_mm": [
     1.6,
     -248.0,
@@ -1258,8 +1258,8 @@
    "bom": "G1",
    "material": null,
    "volume_cm3": 18362.21,
-   "mass_kg": 12.6,
-   "mass_source": "MTI OTF-1200X-S family manual, net weight 18 kg (cad/library/mti/OTF-1200X-S/part.yaml); split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split)",
+   "mass_kg": 24.5,
+   "mass_source": "MTI OTF-1200X-S product page, net weight 35 kg (repo part.yaml: 18 kg from the S50-LVT manual); 35 kg used, split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split)",
    "confidence": "medium",
    "com_mm": [
     -473.5,
@@ -1281,7 +1281,7 @@
    "bom": "G1",
    "material": null,
    "volume_cm3": 5248.84,
-   "mass_kg": 3.6,
+   "mass_kg": 7.0,
    "mass_source": "as furnace",
    "confidence": "medium",
    "com_mm": [
@@ -1304,7 +1304,7 @@
    "bom": "G1",
    "material": null,
    "volume_cm3": 5310.08,
-   "mass_kg": 1.8,
+   "mass_kg": 3.5,
    "mass_source": "as furnace",
    "confidence": "medium",
    "com_mm": [
@@ -1649,9 +1649,9 @@
    "bom": "G40",
    "material": null,
    "volume_cm3": 6328.87,
-   "mass_kg": 10.5,
-   "mass_source": "Agilent IDP-3 placeholder 10.5 kg until the helper's datasheet value lands (agent-proposed)",
-   "confidence": "low",
+   "mass_kg": 9.5,
+   "mass_source": "Agilent IDP-3 user manual 699904350 H.00 (2023) Table 1: pump only 9.5 kg (21 lb)",
+   "confidence": "high",
    "com_mm": [
     175.0,
     11.7,
@@ -2155,9 +2155,9 @@
    "bom": "G80",
    "material": "steel, ANSI 61 gray",
    "volume_cm3": 1094.63,
-   "mass_kg": 8.5,
-   "mass_source": "Saginaw SCE-16H1208LP 16 x 12 x 8 in. steel enclosure: agent-proposed 8.5 kg until the maker's weight lands",
-   "confidence": "low",
+   "mass_kg": 9.0,
+   "mass_source": "Saginaw SCE-16H1208LP: AutomationDirect shipping weight 22 lb (10.0 kg) less about 1 kg of packing; the 14-gauge shell's area gives 8.6 kg (agent estimate)",
+   "confidence": "medium",
    "com_mm": [
     -830.6,
     161.4,
@@ -2362,9 +2362,9 @@
    "bom": "G84",
    "material": null,
    "volume_cm3": 2046.0,
-   "mass_kg": 3.5,
-   "mass_source": "TDK-Lambda Z20-10-U: agent-proposed 3.5 kg until the maker's weight lands",
-   "confidence": "low",
+   "mass_kg": 1.9,
+   "mass_source": "TDK-Lambda Z+ shortform datasheet: 200 W and 400 W standard body 1.9 kg",
+   "confidence": "high",
    "com_mm": [
     -95.0,
     -94.0,
@@ -3280,9 +3280,9 @@
  ],
  "provenance": {
   "model": "design/growth/cad/model.py",
-  "commit": "e55567d",
+  "commit": "14690a3",
   "model_sha256": "34f60a4a4d06ea4f",
   "frame_sha256": "8c0663f0ea030468",
-  "run_s": 82.6
+  "run_s": 80.1
  }
 }

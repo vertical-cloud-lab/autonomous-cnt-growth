@@ -89,7 +89,7 @@ def main():
     np.save(out / "modes_phi_nominal.npy", Phi[:, :12].astype(np.float32)) if False else None
     if not a.quick:
         conv = []
-        for h in (60.0, 45.0, 30.0, 20.0):
+        for h in (60.0, 45.0, 30.0, 20.0, 15.0):
             mm, ii = build(replace(p, h=h))
             ff, _, _ = mm.modes(n=12)
             conv.append(dict(h_mm=h, nodes=mm.nn, f=[float(v) for v in ff[:12]]))

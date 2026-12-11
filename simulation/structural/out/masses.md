@@ -1,23 +1,23 @@
 # Masses by support (geometry.py)
 
-From `design/growth/cad/model.py` build() at e55567d; simulation input, not measured.
+From `design/growth/cad/model.py` build() at 14690a3; simulation input, not measured.
 
 | Support | Mass (kg) |
 |---|---|
 | structure | 79.29 |
-| cell_stands | 29.51 |
-| furnace_platform | 18.00 |
-| shelf | 14.35 |
-| controls_hangers | 13.13 |
+| furnace_platform | 35.00 |
+| cell_stands | 30.01 |
+| controls_hangers | 13.63 |
+| shelf | 11.75 |
 | gas_panel | 8.76 |
 | exhaust_drop | 3.41 |
 | deck | 1.45 |
-| **total** | **167.91** |
+| **total** | **183.31** |
 
 | Part | Support | Mass (kg) | CoM x, y, z (mm) | Source |
 |---|---|---|---|---|
 | cell_cross | cell_stands | 6.4782 | [-0.6, -0.6, -0.6] | CAD volume x 8.0 g/cm3 (stainless 304) (high) |
-| gate_valve | cell_stands | 4.5 | [1.6, -248.0, 153.1] | Lesker AGV0250PVIF 2.5 in. pneumatic gate valve: agent-proposed 4.5 kg until the maker's weight lands (low) |
+| gate_valve | cell_stands | 5.0 | [1.6, -248.0, 153.1] | Lesker AGV0250PVIF product page: 11.0 lb (5.00 kg) (high) |
 | vent_valve | cell_stands | 1.5 | [223.4, 184.9, 3.0] | Lesker ASVQF25-24DC solenoid vent valve: agent-proposed 1.5 kg (the CAD envelope is solid, 5.9 kg) (low) |
 | gate_adapter | cell_stands | 1.4665 | [0.0, -143.4, -0.0] | CAD volume x 8.0 g/cm3 (stainless 304) (high) |
 | inlet_adapter | cell_stands | 1.2504 | [-115.9, -0.0, -0.0] | CAD volume x 8.0 g/cm3 (stainless 304) (high) |
@@ -72,7 +72,7 @@ From `design/growth/cad/model.py` build() at e55567d; simulation input, not meas
 | heater_inline_connectors | cell_stands | None | [0.0, -3.9, -51.7] | no density for 'BeCu' (none) |
 | heater_power_wires | cell_stands | None | [0.0, -1.4, -76.2] | no density for 'OFE copper' (none) |
 | heater_tc_extension | cell_stands | None | [1.8, 0.1, -77.3] | no density for 'chromel/alumel' (none) |
-| controls_box | controls_hangers | 8.5 | [-830.6, 161.4, -619.2] | Saginaw SCE-16H1208LP 16 x 12 x 8 in. steel enclosure: agent-proposed 8.5 kg until the maker's weight lands (low) |
+| controls_box | controls_hangers | 9.0 | [-830.6, 161.4, -619.2] | Saginaw SCE-16H1208LP: AutomationDirect shipping weight 22 lb (10.0 kg) less about 1 kg of packing; the 14-gauge shell's area gives 8.6 kg (agent estimate) (medium) |
 | controls_subpanel | controls_hangers | 1.6 | [-830.0, 248.6, -620.0] | 198.9 cm3 steel x 7.85 (high) |
 | contactors | controls_hangers | 1.2 | [-830.0, 182.4, -523.1] | four WEG CWBS12 safety contactors, about 0.3 kg each (agent-proposed) (low) |
 | psu_24v | controls_hangers | 0.6 | [-794.6, 218.4, -622.3] | Mean Well HDR-150-24, 0.6 kg class (agent-proposed) (low) |
@@ -100,9 +100,9 @@ From `design/growth/cad/model.py` build() at e55567d; simulation input, not meas
 | pump_valve_solenoid | exhaust_drop | 0.15 | [326.9, 119.4, -290.5] | agent-proposed (low) |
 | drop_reducer | exhaust_drop | 0.1175 | [357.4, -0.0, -84.6] | CAD volume x 8.0 g/cm3 (stainless 304) (high) |
 | pump_reducer | exhaust_drop | 0.0676 | [206.8, 60.0, -683.1] | CAD volume x 8.0 g/cm3 (stainless 304) (high) |
-| furnace | furnace_platform | 12.6 | [-473.5, 16.3, -190.8] | MTI OTF-1200X-S family manual, net weight 18 kg (cad/library/mti/OTF-1200X-S/part.yaml); split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split) (medium) |
-| furnace_chamber | furnace_platform | 3.6 | [-469.4, -2.8, -48.8] | as furnace (medium) |
-| furnace_lid | furnace_platform | 1.8 | [-473.8, 0.3, 50.8] | as furnace (medium) |
+| furnace | furnace_platform | 24.5 | [-473.5, 16.3, -190.8] | MTI OTF-1200X-S product page, net weight 35 kg (repo part.yaml: 18 kg from the S50-LVT manual); 35 kg used, split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split) (medium) |
+| furnace_chamber | furnace_platform | 7.0 | [-469.4, -2.8, -48.8] | as furnace (medium) |
+| furnace_lid | furnace_platform | 3.5 | [-473.8, 0.3, 50.8] | as furnace (medium) |
 | gas_manual_valves | gas_panel | 1.25 | [-837.0, 248.0, 246.4] | agent-proposed (low) |
 | gas_valves_sw | gas_panel | 0.9 | [-927.0, 241.5, -47.7] | agent-proposed (low) |
 | gas_valves | gas_panel | 0.9 | [-747.5, 244.9, -29.5] | agent-proposed (low) |
@@ -127,8 +127,8 @@ From `design/growth/cad/model.py` build() at e55567d; simulation input, not meas
 | gas_bulkhead | gas_panel | 0.0532 | [-917.8, 210.0, -280.0] | CAD volume x 8.0 g/cm3 (316 SS) (high) |
 | gas_brackets | gas_panel | 0.0278 | [-666.7, 277.1, 56.9] | CAD volume x 2.68 g/cm3 (aluminum 5052 / 6061) (high) |
 | gas_kf_ring | gas_panel | 0.02 | [-777.0, -0.0, -52.0] | agent-proposed (low) |
-| pump | shelf | 10.5 | [175.0, 11.7, -806.7] | Agilent IDP-3 placeholder 10.5 kg until the helper's datasheet value lands (agent-proposed) (low) |
-| heater_supply | shelf | 3.5 | [-95.0, -94.0, -845.6] | TDK-Lambda Z20-10-U: agent-proposed 3.5 kg until the maker's weight lands (low) |
+| pump | shelf | 9.5 | [175.0, 11.7, -806.7] | Agilent IDP-3 user manual 699904350 H.00 (2023) Table 1: pump only 9.5 kg (21 lb) (high) |
+| heater_supply | shelf | 1.9 | [-95.0, -94.0, -845.6] | TDK-Lambda Z+ shortform datasheet: 200 W and 400 W standard body 1.9 kg (high) |
 | daq | shelf | 0.35 | [94.0, -229.7, -877.9] | LabJack T7 class, agent-proposed (low) |
 | daq_screws | shelf | 0.0036 | [94.0, -231.0, -892.9] | CAD volume x 8.0 g/cm3 (stainless 18-8) (high) |
 | deck | structure | 29.4886 | [-323.9, -0.0, -306.4] | CAD volume x 2.7 g/cm3 (aluminum 6061) (high) |
