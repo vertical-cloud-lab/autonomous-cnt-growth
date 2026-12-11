@@ -16,4 +16,6 @@ Li 2008 over the fit at 800 C: 9.7; at 950 C: 2.8 (the activation energies diffe
 
 If the beams sat 35 C above the controller, as in Hart 2006's 22 mm tube, Li 2008 at the true temperature would be 6.6 times the fit: the offset widens the gap rather than closing it.
 
+Cross-check on another CNT assembly and precursor (Faraji 2015, stacked aligned CNT sheets, C2H2 at 800 C and 4.0 kPa, no H2): measured radial coating 0.39 nm/min (0-60 min) and 0.58 nm/min (60-120 min) against 3.6 nm/min from Li 2008's C2H2 rate constant (9.94e-06 m/s): 0.11 and 0.16 of it. So the BYU beam fit and Faraji's sheets both coat more slowly than the classical pyrocarbon kinetics, while BYU's short-forest radial rates (Roberts, Bowden) come within a factor of about 1.6 of Li 2008.
+
 Figure: out/fig_kinetics_check.png. Command: `python kinetics_check.py`.

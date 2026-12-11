@@ -14,6 +14,9 @@ x_C2H4 = 0.521, about 86 kPa in Provo):
   hydrogen inhibition;
 * BYU's radial coating rates at 900 C in the same recipe (Roberts 2026, Table 1) and in a similar
   one (Bowden 2023), converted with the deposit density 1800 kg/m3 (Snow 2020).
+* A non-BYU CNT assembly with another precursor, as a cross-check of "CNT surfaces against classical
+  pyrocarbon kinetics": Faraji 2015's acetylene CVI of stacked aligned CNT sheets (800 C, 4.0 kPa
+  C2H2, no H2; TEM diameters) against Li 2008's C2H2 rate constant.
 
 Also: the set-point offset Hart 2006 measured in a 22 mm tube (sample 35 C hotter than the
 controller) applied to the beam data, as a bracket on what "900 C" means in a tube furnace.
@@ -108,6 +111,18 @@ def main() -> int:
               "roberts2026_15_30s": {"v_nm_min": v_rob_15_30, "k_m_s": k_from_radial(v_rob_15_30, T900)},
               "bowden2023_2_15min": {"v_nm_min": v_bow, "k_m_s": k_from_radial(v_bow, T900)}}
 
+    # Faraji 2015 (Run 10: faraji2015_acetylene_cvi_cnt_sheets.csv): C2H2 at 800 C, 4.0 kPa, kinetically limited
+    far = {float(r["time"]): float(r["mean_cnt_diameter"]) for r in read_csv(VD / "infiltration" / "faraji2015_acetylene_cvi_cnt_sheets.csv")}
+    li2 = [r for r in pyc if r["source_key"] == "Li2008" and r["precursor"] == "C2H2"][0]
+    T800 = 1073.15
+    k_li_c2h2 = float(li2["A_m_s"]) * math.exp(-float(li2["Ea_kJ_mol"]) * 1e3 / (R * T800))
+    c_c2h2 = 4.0e3 / (R * T800)
+    v_li_c2h2 = 2.0 * k_li_c2h2 * c_c2h2 * M_C / RHO_PYC * 1e9 * 60.0          # nm/min radial, no H2 (no inhibition)
+    v_far = {"0_60min": (far[60.0] - far[0.0]) / 2.0 / 60.0, "60_120min": (far[120.0] - far[60.0]) / 2.0 / 60.0}
+    faraji = {"T_C": 800.0, "p_C2H2_kPa": 4.0, "li2008_c2h2_k_m_s": k_li_c2h2, "li2008_radial_nm_min": v_li_c2h2,
+              "measured_radial_nm_min": v_far, "ratio_measured_to_li": {k: v / v_li_c2h2 for k, v in v_far.items()},
+              "note": "TEM diameters of dispersed tubes; Faraji's bulk density rises less than these diameters imply (Run 10's note)"}
+
     # the fit's 900 C beam value read as if the samples sat OFFSET_C above the controller
     k_fit_offset = k_fit(T900 - OFFSET_C)          # intrinsic k at the true temperature equals the fit at the set point
     out = {
@@ -121,6 +136,7 @@ def main() -> int:
                          "k_byu_recipe_range_15kPa": [min(r["k_byu_recipe_low"] for r in nor_15), max(r["k_byu_recipe_high"] for r in nor_15)],
                          "k_byu_recipe_range_all": [min(r["k_byu_recipe_low"] for r in nor_rows), max(r["k_byu_recipe_high"] for r in nor_rows)]},
         "byu_radial_900C": radial,
+        "faraji2015_c2h2_cnt_sheets": faraji,
         "offset": {"offset_C": OFFSET_C, "source": "Hart 2006 MIT thesis p. 234 (22 x 26 mm tube; inside reads higher)",
                    "li_at_true_T_over_fit": k_li(T900 + OFFSET_C) / k900,
                    "fit_Ea_unchanged": "a constant offset shifts 1/T almost uniformly over 800-950 C, so Ea changes by under 6 %"},
@@ -188,6 +204,12 @@ def main() -> int:
            f"(the activation energies differ: {Ea/1e3:.0f} against {E_li/1e3:.0f} kJ/mol).", "",
            f"If the beams sat {OFFSET_C:.0f} C above the controller, as in Hart 2006's 22 mm tube, Li 2008 at the true temperature "
            f"would be {out['offset']['li_at_true_T_over_fit']:.1f} times the fit: the offset widens the gap rather than closing it.", "",
+           f"Cross-check on another CNT assembly and precursor (Faraji 2015, stacked aligned CNT sheets, C2H2 at 800 C and 4.0 kPa, "
+           f"no H2): measured radial coating {v_far['0_60min']:.2f} nm/min (0-60 min) and {v_far['60_120min']:.2f} nm/min (60-120 min) "
+           f"against {v_li_c2h2:.1f} nm/min from Li 2008's C2H2 rate constant ({k_li_c2h2:.2e} m/s): "
+           f"{faraji['ratio_measured_to_li']['0_60min']:.2f} and {faraji['ratio_measured_to_li']['60_120min']:.2f} of it. "
+           "So the BYU beam fit and Faraji's sheets both coat more slowly than the classical pyrocarbon kinetics, while BYU's "
+           "short-forest radial rates (Roberts, Bowden) come within a factor of about 1.6 of Li 2008.", "",
            "Figure: out/fig_kinetics_check.png. Command: `python kinetics_check.py`."]
     (a.out / "kinetics_check.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

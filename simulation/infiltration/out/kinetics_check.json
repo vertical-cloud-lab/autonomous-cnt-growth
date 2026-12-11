@@ -160,6 +160,21 @@
    "k_m_s": 3.0039182501806417e-06
   }
  },
+ "faraji2015_c2h2_cnt_sheets": {
+  "T_C": 800.0,
+  "p_C2H2_kPa": 4.0,
+  "li2008_c2h2_k_m_s": 9.942908439929075e-06,
+  "li2008_radial_nm_min": 3.5691658130308754,
+  "measured_radial_nm_min": {
+   "0_60min": 0.39166666666666666,
+   "60_120min": 0.5833333333333334
+  },
+  "ratio_measured_to_li": {
+   "0_60min": 0.10973619248416759,
+   "60_120min": 0.16343688242322835
+  },
+  "note": "TEM diameters of dispersed tubes; Faraji's bulk density rises less than these diameters imply (Run 10's note)"
+ },
  "offset": {
   "offset_C": 35.0,
   "source": "Hart 2006 MIT thesis p. 234 (22 x 26 mm tube; inside reads higher)",
