@@ -258,8 +258,10 @@ def main():
     ul = read_avetime(work / "unload.txt") if (work / "unload.txt").exists() else np.zeros((0, 4))
     if ul.size == 0:
         ul = np.zeros((0, 4))
-    # ave/time writes on multiples of its period, so a complete run can have one bin fewer than expected
-    partial = bool(len(ld) < nload // nbin - 1 or (not a.no_unload and len(ul) < nload // nbin - 1))
+    # ave/time writes on multiples of its period, so a complete run can have one bin fewer than expected.
+    # partial: loading stopped early; unload_partial: unloading stopped early (a run cut off for time)
+    partial = bool(len(ld) < nload // nbin - 1)
+    unload_partial = None if a.no_unload else bool(len(ul) < nload // nbin - 1)
     z0 = H0 + 2.0
 
     def curve(arr):
@@ -277,10 +279,11 @@ def main():
     tans = [(lo, slope(e_l, s_l, lo, lo + 0.02)) for lo in np.arange(e_c, min(e_c + 0.06, a.max_strain - 0.02), 0.0025)]
     E_max_tan = max((t for _, t in tans if np.isfinite(t)), default=float("nan"))
     smax = float(s_l.max())
-    unl = slope(e_u, s_u, e_u.max() - 0.02, e_u.max()) if len(e_u) else float("nan")  # first 2 % of unloading
+    # first 2 % of unloading (needs the whole window); recovery holds for a cut-off unload once the stress is gone
+    unl = slope(e_u, s_u, e_u.max() - 0.02, e_u.max()) if len(e_u) and np.ptp(e_u) >= 0.019 else float("nan")
     rec = e_u[np.argmax(s_u < 0.02 * smax)] if (s_u < 0.02 * smax).any() else float("nan")
     w_load = float(np.trapezoid(s_l, e_l))
-    w_unload = float(np.trapezoid(s_u[::-1], e_u[::-1])) if len(e_u) else float("nan")
+    w_unload = float(np.trapezoid(s_u[::-1], e_u[::-1])) if len(e_u) and not unload_partial else float("nan")
     cs = castigliano_forest(chains, a.seg)
     n_tubes = a.nx * a.ny
     E_ref = (n_tubes / area) * np.mean(1.0 / cs) * a.height * ml.EV_A3_TO_MPA
@@ -297,7 +300,7 @@ def main():
                      "ke_mean_eV": float(nv[:, 2].mean()), "span_ns": span_ns}
     res = {
         "inputs": vars(a), "build": info, "H0_A": H0, "area_A2": area, "n_tubes": n_tubes,
-        "partial": partial, "load_bins": len(ld), "unload_bins": len(ul), "bins_expected": nload // nbin,
+        "partial": partial, "unload_partial": unload_partial, "load_bins": len(ld), "unload_bins": len(ul), "bins_expected": nload // nbin,
         "areal_density_per_cm2": n_tubes / (area * 1e-16), "mass_density_g_cm3": rho,
         "strain_rate_per_s": a.max_strain / (nload * a.dt * 1e-12),
         "load": {"strain": e_l.round(5).tolist(), "stress_MPa": s_l.round(5).tolist(), "kinked": k_l.round(1).tolist()},
@@ -307,7 +310,7 @@ def main():
         "stress_at_5pct_MPa": float(np.interp(0.05, e_l, s_l)), "stress_at_10pct_MPa": float(np.interp(0.10, e_l, s_l)),
         "strain_at_zero_stress_on_unloading": float(rec), "recovery_fraction": float(1 - rec / a.max_strain) if np.isfinite(rec) else None,
         "work_load_MJ_m3": w_load, "work_unload_MJ_m3": w_unload,
-        "loss_coefficient": (w_load - w_unload) / w_load if w_load > 0 else None,
+        "loss_coefficient": (w_load - w_unload) / w_load if w_load > 0 and np.isfinite(w_unload) else None,
         "E_noninteracting_castigliano_MPa": float(E_ref), "nve_check": nve_drift,
         "relax_last_thermo": thermo[0] if thermo else None,
         "wall_s": round(time.time() - t0, 1), "lammps_wall_s": round(wall, 1), "lammps": ml.lmp_version(),
@@ -317,7 +320,8 @@ def main():
     out.write_text(json.dumps(res, indent=1, default=float))
     print(f"{out.name}: H0 {H0:.0f} A, rho {rho:.4f} g/cm3, n {res['areal_density_per_cm2']:.2e}/cm2, "
           f"E_tan {E_max_tan:.3g} MPa, E_unl {unl:.3g}, E_ref {E_ref:.3g} MPa, peak {smax:.3g} MPa, "
-          f"recov {res['recovery_fraction']}, wall {res['wall_s']:.0f} s, {res['node_steps_per_s']} node-steps/s, partial {partial}")
+          f"recov {res['recovery_fraction']}, wall {res['wall_s']:.0f} s, {res['node_steps_per_s']} node-steps/s, partial {partial}, "
+          f"unload partial {unload_partial}")
 
 
 if __name__ == "__main__":

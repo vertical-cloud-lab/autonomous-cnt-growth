@@ -1,1 +1,0 @@
-{"skipped": "p300_a40_s2", "reason": "Skipped by run 9 at 07:00 UTC: it would not finish before the sweep stopped at about 07:50 UTC, and at this rate-dominated protocol a second seed or a slower rate adds little. Seeds and rates move to the ORC grid (simulation/orc/mesocnt-forest/); the runner CPU went to a 64 ns point of the critical-damping rate series."}

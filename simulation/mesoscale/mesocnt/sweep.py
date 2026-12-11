@@ -37,6 +37,7 @@ JOBS = [
     job("p200_a40_s2", pitch=200, amp=40, seed=2),
     job("p100_a40_s2", pitch=100, amp=40, seed=2),
     job("p300_a40_s2", pitch=300, amp=40, seed=2),
+    job("p300_a10_s2", pitch=300, amp=10, seed=2),  # added at 07:35: second seeds at the cheapest pitch
     job("p200_a40_s1_T300", pitch=200, amp=40, seed=1, T=300.0),
     job("p200_a40_s1_rate0.5", pitch=200, amp=40, seed=1, rate_factor=0.5),
     job("p200_a40_s1_10x10", pitch=200, amp=40, seed=1, nx=10, ny=10),

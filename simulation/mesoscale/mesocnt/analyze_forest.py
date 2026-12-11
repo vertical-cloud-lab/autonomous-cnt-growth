@@ -84,7 +84,7 @@ def measures(r):
     emax = float(e.max())
     pl = (e >= 0.05) & (e <= emax)
     Eu = float("nan")
-    if len(eu):
+    if len(eu) and np.ptp(eu) >= 0.019:  # the whole first 2 % of unloading (a cut-off unload may be shorter)
         mu = eu >= eu.max() - 0.02
         Eu = float(np.polyfit(eu[mu], su[mu], 1)[0]) if mu.sum() >= 3 else float("nan")
     m12 = (e >= 0.01) & (e <= 0.02)
@@ -378,7 +378,9 @@ def main():
             "E_unload_start_MPa": q["E_unload_start_MPa"],
             "stress_5pct_MPa": r["stress_at_5pct_MPa"], "stress_10pct_MPa": r["stress_at_10pct_MPa"],
             "recovery_fraction": r["recovery_fraction"], "loss_coefficient": r["loss_coefficient"],
-            "partial": r.get("partial", False), "E_castigliano_MPa": r["E_noninteracting_castigliano_MPa"], "E_tong_MPa": tong(r),
+            "partial": r.get("partial", False), "unload_partial": r.get("unload_partial"),
+            "unload_stopped_at_strain": float(min(r["unload"]["strain"])) if r.get("unload_partial") and r["unload"]["strain"] else None,
+            "E_castigliano_MPa": r["E_noninteracting_castigliano_MPa"], "E_tong_MPa": tong(r),
             "euler_stress_MPa": euler(r), "l_eff_nm": lspan(E, nA_m2, EI_SIM) * 1e9 if E and E > 0 else None,
             "spacing_nm": nA_m2 ** -0.5 * 1e9, "tortuosity": r["build"]["tortuosity_mean"],
             "nve_drift_rel_ke_per_ns": (r.get("nve_check") or {}).get("drift_rel_ke_per_ns"),
@@ -468,7 +470,8 @@ def main():
                   f"{x['mass_density_g_cm3']:.4f} | {x['peak_stress_MPa']:.3g} at {x['peak_strain']:.4f} | "
                   f"{f(x['mean_1_2pct_MPa'], '{:.3g}')} | {f(x['stress_10pct_MPa'], '{:.3g}')} | "
                   f"{x['peak_over_euler']:.0f} | {f(x['recovery_fraction'], '{:.2f}')} | {f(x['loss_coefficient'], '{:.2f}')} | "
-                  f"{x['max_strain_reached']:.3f}{' (partial)' if x['partial'] else ''} |")
+                  f"{x['max_strain_reached']:.3f}{' (loading cut off)' if x['partial'] else ''}"
+                  f"{'; unloading cut off at {:.3f}'.format(x['unload_stopped_at_strain']) if x['unload_stopped_at_strain'] is not None else ''} |")
     (out / "summary.md").write_text("\n".join(md) + "\n")
     if rows:
         figures(runs, rows, lit, out)
