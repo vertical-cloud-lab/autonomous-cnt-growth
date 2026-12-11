@@ -1,4 +1,4 @@
-"""Write part.yaml from build.py (P, DATUMS), recon/sources.yaml and the fit outputs (recon/*.json).
+"""Write part.yaml from build.py (P, DATUMS), recon/sources.yaml, recon/dimension_checks.yaml and the fit outputs (recon/*.json).
 
     python recon/write_part_yaml.py
 
@@ -255,10 +255,13 @@ def main():
     }
     if yt:
         out["youtube"] = yt
-    hdr = "# Written by recon/write_part_yaml.py from build.py, recon/sources.yaml and recon/*.json; edit those, not this file.\n"
+    # the drawing and spec-table dimensions that cad/library/check_dimensions.py checks (issue 48), hand-written
+    fid = {"fidelity": {"dimension_checks": yaml.safe_load(open(HERE / "dimension_checks.yaml"))["dimension_checks"]}}
+    hdr = "# Written by recon/write_part_yaml.py from build.py, recon/sources.yaml, recon/dimension_checks.yaml and recon/*.json; edit those, not this file.\n"
     with open(PART / "part.yaml", "w") as fh:
         fh.write(hdr)
         yaml.safe_dump(out, fh, sort_keys=False, allow_unicode=True, width=120)
+        yaml.safe_dump(fid, fh, sort_keys=False, allow_unicode=True, width=120, default_flow_style=None)
     print("wrote", PART / "part.yaml")
 
 

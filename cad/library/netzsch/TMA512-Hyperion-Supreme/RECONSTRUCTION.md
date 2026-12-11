@@ -4,7 +4,9 @@ NETZSCH publishes no CAD, drawing or site-preparation sheet for the TMA 512. The
 600 x 600 x 650 mm (W x D x H), 86 kg, in NETZSCH Japan's July 2026 TMA brochure (S3 p.25). This model
 is fitted to two brochure renders and four frames from two NETZSCH videos, with the published width
 and depth as its scale. Sources, every fitted number, the cameras and the datums are in
-[`part.yaml`](part.yaml), which `fit/make_part_yaml.py` regenerates from the fit outputs. No NETZSCH
+[`part.yaml`](part.yaml), which `fit/make_part_yaml.py` regenerates from the fit outputs (and copies the
+published-dimension checks from `fit/dimension_checks.yaml`; the published height fails them, see the
+height conflict). No NETZSCH
 image or video frame is in this repository: renders are cited by brochure page and image xref, frames by
 URL and timestamp.
 
