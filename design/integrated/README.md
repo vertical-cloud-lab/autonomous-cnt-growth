@@ -19,10 +19,19 @@ script imports the subsystem's `build()` and parameters at run time. Units are m
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --measure-only --out /tmp/m   # plan and measure every frame, no drawing
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --preview --steps 7,8 --parts A --reuse-check   # a few steps, every 6th frame, 640 x 360, into /tmp
 CNT_VENDOR_CAD=off xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py             # the full render (see out/MANIFEST.json for its time)
-# GIF for GitHub (under 5 MB) from the MP4
-ffmpeg -i design/integrated/out/assembly.mp4 -vf "fps=5,scale=440:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 /tmp/assembly_raw.gif
-gifsicle -O3 --lossy=120 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif
+/tmp/cadvenv/bin/python design/integrated/animate_assembly.py --report-only   # rewrite out/visibility.md after adding a reason to JUSTIFY
+# the render writes about 90 MB; re-encode for the repo (text in the BOM panel stays sharp)
+cp design/integrated/out/assembly.mp4 /tmp/assembly_render.mp4
+ffmpeg -y -i /tmp/assembly_render.mp4 -c:v libx264 -preset slow -crf 25 -tune animation -pix_fmt yuv420p -movflags +faststart design/integrated/out/assembly.mp4
+# GIF for GitHub (under 5 MB) from the render
+ffmpeg -i /tmp/assembly_render.mp4 -vf "fps=2,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 /tmp/assembly_raw.gif
+gifsicle -O3 --lossy=200 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif
 ```
+
+`still_ghost.png` and `still_cell.png` are frames picked by eye from the full render (`STILL_AT` in the
+script: frame number, step and callout); the script saves them when it draws those frames, and other
+stills are chosen by rule (`Movie.pick_still`). The committed ones were taken from the render's MP4 with
+ffmpeg (`select=eq(n\,FRAME-1)`), since the pick was made after the render.
 
 The robot's arm meshes come from Universal Robots' ROS 2 description (BSD-3-Clause) and the wrist
 camera's from Intel's RealSense repository (Apache-2.0), and the MiR250's body is DFKI's mesh
