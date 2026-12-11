@@ -1,0 +1,11 @@
+{
+ "model": "mace-mpa-0-m",
+ "desc": "MACE-MPA-0 medium (MPtrj + sAlex), MIT",
+ "load_s": 0.5,
+ "fe54_s": 1.006,
+ "fe54_step_s": 1.111,
+ "e_fe_bcc_per_atom": -8.4519701169124,
+ "fmax_fe_bcc": 2.1397814076173916e-15,
+ "e_c2h4": -30.957466632465245,
+ "ok": true
+}

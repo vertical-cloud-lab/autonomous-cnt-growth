@@ -1,0 +1,10 @@
+# Large or regenerable outputs stay out of git (trajectories, checkpoints, model weights)
+*.traj
+*.lammpstrj
+*.pb
+*.pth
+*.ckpt
+*.model
+__pycache__/
+bench/out/**/*.log.full
+md/out/**/raw/
