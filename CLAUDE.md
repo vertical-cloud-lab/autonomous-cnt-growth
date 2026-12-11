@@ -203,7 +203,7 @@ Every ORC result must be reproducible and its data kept, not just its summary.
 6. **Scrub before anything leaves ORC:** no ORC username, home paths, numeric user id or full hostnames. Run the repo's scrub or scan on every bundle.
 7. **Report:** end each ORC report with a data table: what, size, sha256, and where each copy lives (repo path, Zenodo draft, Hugging Face, OneDrive).
 
-**Not wired yet (2026-12-11):** the gated job has no upload credentials, so until Sterling adds them to the `byu-rc` environment (a OneDrive request link, a Hugging Face write token for one lab dataset, and Zenodo draft access), bring bundles back to the runner and leave them as Actions artifacts encrypted with `age` to the transcript recipient key (as in issue 45), listed in the manifest, for Sterling's local session to archive.
+**Not wired yet (2026-12-11):** the gated job has no upload credentials, and it won't hold a Zenodo token at all. The planned path is a separate lab workflow (`zenodo-dataset.yml` in vertical-cloud-lab/.github, not built yet) that takes the manifest and bundles in its own job and creates or updates a draft dataset record, never publishing. Until it exists, bring bundles back to the runner and upload them as Actions artifacts, each under 5 GB and encrypted with `age` to the transcript recipient key (as in issue 45), and list them in the manifest. Sterling's weekly local archive task copies every artifact to OneDrive and decrypts it, well inside the 90-day artifact expiry.
 
 ## `@claude-super`
 
