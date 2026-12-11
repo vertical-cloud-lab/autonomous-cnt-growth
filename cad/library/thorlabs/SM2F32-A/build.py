@@ -36,7 +36,7 @@ D_BODY, BODY_Z1 = 64.0, 81.818    # STEP: SM2 housing 64 mm, ends at x = 81.0, h
 D_KNURL, KNURL_Z0, KNURL_Z1 = 74.5, 4.318, 60.318   # drawing 74.5 mm; STEP span, high
 N_RIB, RIB_DEPTH = 24, 0.8        # STEP: 24 ribs on the two end bands of the ring (depth assumed), high / low
 BANDS = ((4.818, 15.318), (49.318, 59.818))   # STEP: ribbed bands, high
-N_FLAT, FLAT_R, GRIP = 12, 36.0, (16.118, 48.518)   # STEP: 12-lobe grip band; flat depth assumed, high / low
+N_FLAT, FLAT_R, GRIP = 12, 36.1, (16.118, 48.518)   # STEP: 12-lobe grip band, the +y flat 36.1 from the axis (issue 48), high
 D_OUT, OUT_Z0, OUT_Z1 = 69.0, 81.818, 84.818        # STEP: output thread adapter flange, high
 D_OUT_BORE = 53.2                 # STEP: SM2 internal thread at the output face (modeled at the major diameter), high
 D_CA = 47.0                       # drawing: clear aperture, high
