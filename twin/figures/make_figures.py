@@ -72,7 +72,7 @@ def fig_cases():
     title = (f"One unattended cell tests about {r100(prop):,} forests a year, "
              f"{ratio:.0f} times the conventional lab" if conv else
              f"One unattended cell tests about {r100(prop):,} forests a year")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.33, 0.22, 0.57, 0.60))
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.33, 0.22, 0.57, 0.57))
     y = np.arange(len(rows))
     for i, k in enumerate(rows):
         c = S.EMPH if k == "proposed/random/5y" else S.GRAY
@@ -82,11 +82,10 @@ def fig_cases():
         S.end_label(ax, max(m[k]["p95"], m[k]["mean"]), i, f"{r100(m[k]['mean']):,}", color=c if c == S.EMPH else S.DARK,
                     dx_px=22)
     ax.axvspan(OPS_REF["p5"], OPS_REF["p95"], color=S.FAINT, zorder=0)
-    ax.text((OPS_REF["p5"] + OPS_REF["p95"]) / 2, len(rows) - 0.35, "operations model", ha="center", va="bottom",
-            fontsize=S.TEXT, color=S.GRAY)
+    ax.text(OPS_REF["p95"] + 200, 0, "operations model", ha="left", va="center", fontsize=S.TEXT, color=S.GRAY)
     ax.set_yticks(y)
     ax.set_yticklabels([LABELS[k] for k in rows])
-    ax.set_ylim(-0.6, len(rows) - 0.1)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.set_xlim(0, 13500)
     ax.set_xticks([0, 4000, 8000, 12000])
     ax.set_xticklabels(["0", "4,000", "8,000", "12,000"])

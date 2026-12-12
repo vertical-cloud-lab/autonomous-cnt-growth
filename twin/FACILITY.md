@@ -48,7 +48,73 @@ never re-seeded. Each fault mode and maintenance task has its own sub-stream, an
 SEM on, for example, doesn't reshuffle the heater's draws: its failures still come after the same hot hours. The seed
 record is in every result.
 
-<!-- RESULTS -->
+## Results: 16 seeds a case, stub truth and random policy
+
+From [`out/throughput/summary.md`](out/throughput/summary.md) (all rows in `out/throughput/rows_*.jsonl`).
+"Tested a year" is per operating year, from the ready day to the horizon; "by year N" counts from day 0. The ready
+day fell between days 63 and 97 (mean 84).
+
+| Case | Tested a year (P5 to P95) | By year 1 | 2 | 5 | 10 | Busiest station | Cell lost most to | Person-h a week |
+|---|---|---|---|---|---|---|---|---|
+| **Proposed**: 1 cell, 72 pockets, cleanroom coupons, metrology, indenter | **5,443** (5,001 to 5,713) | 4,262 | 9,657 | 25,972 | 53,336 | growth, 74 % | a fault waiting for a person | 21.9 |
+| In-cell evaporator coupons | 5,546 (5,195 to 5,825) | 4,310 | 9,858 | 26,462 | | growth, 75 % | a fault waiting for a person | 19.4 |
+| Evaporator, benchtop SEM on every forest | 5,495 (5,234 to 5,707) | 4,326 | 9,896 | 26,220 | | growth, 74 % | a fault waiting for a person | 19.3 |
+| Two cells, evaporator, 72 pockets | 10,086 (9,832 to 10,281) | 7,820 | 17,775 | 48,124 | | growth, 66 % | hotel empty (weekends) | 26.2 |
+| Two cells, evaporator, 144 pockets | 11,039 (10,678 to 11,334) | 8,615 | 19,579 | 52,672 | | growth, 72 % | a shared fault holding both cells | 27.6 |
+| 24-pocket hotel as drawn | 4,412 (4,167 to 4,630) | 3,457 | 7,839 | 21,053 | | growth, 61 % | hotel empty | 19.7 |
+| Unattended on weeknights only | 3,513 (3,356 to 3,639) | 2,762 | 6,263 | 16,761 | | growth, 49 % | not allowed to run | 17.6 |
+| Runs only in staffed hours | 1,389 (1,345 to 1,441) | 1,066 | 2,456 | 6,630 | | growth, 21 % | not allowed to run | 12.6 |
+| Proposed, 70 % of requests outside the approved envelope | 1,044 (992 to 1,082) | 812 | 1,852 | 4,980 | | growth, 17 % | waiting for the sign-off | 11.8 |
+| **Conventional lab** (half the forests tested; 740 grown a year) | **368** (358 to 376) | 282 | 655 | 1,755 | 3,624 | furnace, 19 % | closed (people's hours) | 27.1 |
+| Operations model's own case (its recipe, ready on day 0; 1 year) | 5,773 (5,442 to 6,074) | 5,773 | | | | growth, 76 % | a fault waiting for a person | 23.7 |
+
+![Tested forests a year by case](figures/out/throughput_cases.png)
+![Cumulative tested forests over ten years](figures/out/cumulative.png)
+![Where the proposed cell's hours go](figures/out/cell_hours.png)
+![Station utilization, proposed case](figures/out/utilization.png)
+
+What the runs show:
+
+- **About 15 times the conventional lab.** One unattended cell tests about 5,400 forests a year against about 370.
+  By year 5 that is about 26,000 against about 1,800, and by year 10 about 53,000 against about 3,600. Year 1 loses
+  the 60 to 100 days before the facility is ready.
+- **The engine agrees with the operations model.** Twin against `operations/out/summary.json`, in tested forests a
+  year:
+  - its own case: 5,773 against 5,661;
+  - 24-pocket hotel: 4,412 against 4,576;
+  - weeknights only: 3,513 against 3,685;
+  - staffed hours only: 1,389 against 1,434.
+
+  The proposed cell's hours split the same way as the operations model's 72-pocket case (twin against ops):
+  - growing: 6,246 against 6,461;
+  - a fault waiting for a person: 1,106 against 1,150;
+  - waiting for a part: 462 against 375;
+  - hotel empty: 34 against 47.
+- **The growth cell is the bottleneck.** It is busy 74 % of the operating year; the indenter is busy 16 %, the robot
+  8 % and the ellipsometer 2 %. Faults left until someone arrives cost the cell about 1,100 h a year, more than any
+  other loss. The operations model's sensitivities (remote reset, fewer faults) apply here unchanged.
+- **A second cell doubles throughput only with a bigger hotel.** With 72 pockets, two cells empty the hotel over
+  weekends and lose about 1,350 cell-hours a year to it. In the operations model's sizing (`operations/out/hotel.md`),
+  one cell's 64 h weekend needs 61 pockets, so two cells need about 120. With 144 pockets they test 11,039 a year,
+  2.0 times one cell. The shared stations still have room: the indenter is busy 32 %, the robot 28 % and the
+  evaporator 22 %.
+- **In-line film measurement costs about 2 %.** On the cleanroom route the robot takes each coupon past the
+  ellipsometer on its way to the cell (65 s plus a 30 s detour), so the cell waits about 1.6 min a run. Evaporator
+  coupons are measured after coating, off the cell's path, which is why that case tests about 100 more a year. The
+  robot is idle 92 % of the time, and all coupons of a lot share a film in this model. Measuring coupons between runs,
+  or one coupon a lot, would recover it.
+- **A policy must stay inside the approved envelope.** When about 70 % of requests fall outside it (T_s above
+  800 °C, ethylene fraction above 0.4 or flow above 1,500 sccm, an illustrative envelope), each waits for the 8:30
+  review. The cell then spends most of the year waiting for a sign-off and tests about 1,000 forests a year. Child
+  4's policies read `budget["approved_box"]`.
+- **People.** The proposed case takes about 23 person-hours an operating week (22 averaged over the 5 years, the
+  months before the ready day included), against 24.5 in the operations model. The conventional lab takes about 27,
+  nearly all of it the researcher's hands-on time.
+- **Gas follows the recipes.** With random recipes the cell uses about 37 argon, 14 hydrogen, 3 ethylene and 2
+  helium cylinders a year. The operations model's 72-pocket case gives 39.6 argon, 34.5 hydrogen and 2.5 ethylene,
+  because it takes hydrogen and ethylene per run as the midpoint of a base and a high estimate (hydrogen 3 to 11.3 sL
+  a run, `operations/model/params.py`). The twin uses each recipe's own flows: for the operations recipe that is 3 sL
+  of hydrogen a run, or 11.6 hydrogen cylinders a year (`ops_check`).
 
 ## Placeholders and estimates
 
@@ -62,9 +128,12 @@ record is in every result.
   from 750 °C.
 - **The default cleanroom lots** (Fe 0.5, 1, 2, 3 and 4.5 nm on 10 or 30 nm Al₂O₃) are a placeholder ladder; a
   policy can choose its own through the `catalyst_lots` hook.
-- **The evaporator coats only what the policy has queued** (up to 8 requests), so its batches are small: it is busy
-  about 54 % of the year and its loading takes the robot to about 29 %. A rule that fills batches would cut both, at
-  the cost of requests made further ahead.
+- **The evaporator's batching rule** is the engine's: a batch of up to 7 coupons and a witness starts when the coated
+  coupons in the hotel fall to 2 a cell, so batches are full whenever the policy has 7 requests queued (the design's
+  22 batches a week assume full batches). The facility keeps 7 plus 4 requests a cell ahead of the cells.
+- **The approved envelope** of the `envelope` case is illustrative, not a proposed operating envelope.
+- **The conventional lab** records its gas in standard liters but no cylinder changes; child 3 counts those from the
+  volume.
 - **Faults and maintenance** are the operations model's, which in turn are estimates (`operations/sources.md`).
 
 ## What's left
@@ -72,5 +141,6 @@ record is in every result.
 - Run the grid with child 2's truth and child 4's policies once they land (`run_one(case, policy, truth=...)`).
 - Deliveries: the facility draws gas and coupons from its own stock and doesn't yet wait on child 3's supply
   model (`twin/supply.py`), so lead times for consumables don't stop runs.
-- A case with a narrower approved envelope, to show what sign-off waits cost.
+- Measuring coupon films between runs or once a lot (about 2 % more forests), as a supervisor scheduling rule.
+- An option for the facility to keep asking for work inside the envelope while other requests wait for a sign-off.
 - Shared faults with two cells hold both cells but don't abort the other cell's run (PORTING.md).
