@@ -44,8 +44,8 @@ def open_legs(pl):
     legs = []
     for a, b, hub, poses in pl.trips:
         ea, eb = pl.entries[a], pl.entries[b]
-        pts = [ea[:2]] + ([hub] if hub is not None and math.dist(hub, ea[:2]) > 1 and math.dist(hub, eb[:2]) > 1
-                          else []) + [eb[:2]]
+        pts = [ea[:2]] + [q for q in LY.hub_points(hub) if math.dist(q, ea[:2]) > 1 and math.dist(q, eb[:2]) > 1] \
+            + [eb[:2]]
         for p0, p1 in zip(pts[:-1], pts[1:]):
             if math.dist(p0, p1) > 1:
                 legs.append((a, b, p0, p1))
@@ -118,10 +118,21 @@ def check(pl, quick=False):
         lim = R["vl_wall_left"]
         add("VL-marker wall spacing 500 mm (left)", gap >= lim - 0.5, f"{n}: docking axis {gap:.0f} mm from the "
             f"station face", value=round(gap), limit=lim)
-    # 5. charger sides
-    hits = [f.name for f in pl.obstacles(kinds=("bench", "floor", "marker", "wall_low"))
-            if f.name != "charger" and f.poly.intersects(pl.zones["charger_sides"])]
-    add("MiR Charge 48V sides 550 mm", not hits, "free" if not hits else ", ".join(hits))
+    # 5. MiR Charge 48V, as design/robotics/cell/dock.py checks it (ping G): MiR's free space in front of the unit's
+    # face (2,800 mm, the unit's width plus 550 mm each side) and beside it (550 mm), free of anything that reaches
+    # below 1,300 mm (dock_check's z_top: the docked robot's top plus 100 mm), and the marker's side-wall distances
+    low = [f for f in F.values() if f.name != "charger" and f.kind in ("bench", "floor", "marker", "wall_low", "wall")
+           and f.z[0] < 1300.0]
+    for zn, rule in (("charger_front", "MiR Charge 48V front 2,800 mm"), ("charger_sides", "MiR Charge 48V sides 550 mm")):
+        z = pl.zones[zn]
+        hits = sorted(f.name for f in low if f.poly.intersection(z).area > 1.0)
+        near = min(((f.poly.distance(z), f.name) for f in low if f.name not in hits), default=(9e9, ""))
+        add(rule, not hits, (f"{', '.join(hits)} inside" if hits else f"free; closest {near[1]} {near[0]:.0f} mm"),
+            value=round(near[0]))
+    my = pl.charger["marker_y"]
+    add("MiR Charge 48V marker to the walls (700 mm right, 350 mm left)",
+        my >= R["charger_wall_right"] and pl.W - my >= R["charger_wall_left"],
+        f"{my:.0f} mm to the south wall (its right), {pl.W - my:.0f} mm to the north wall (its left)")
     if quick and not all(r["ok"] for r in res):
         return res
     sw = swept(pl)
@@ -165,7 +176,7 @@ def summary(pl, res):
                 n_checks=len(res), n_fail=len(fails), fails=fails, checks=res,
                 docks={k: [round(v, 1) for v in d] for k, d in pl.docks.items()},
                 entries={k: [round(v, 1) for v in d] for k, d in pl.entries.items()},
-                hubs={f"{a}->{b}": (None if h is None else [round(v, 1) for v in h]) for a, b, h, _ in pl.trips})
+                hubs={f"{a}->{b}": [[round(v, 1) for v in q] for q in LY.hub_points(h)] for a, b, h, _ in pl.trips})
 
 
 def main():
@@ -186,8 +197,35 @@ def main():
     return 0 if s["n_fail"] == 0 else 1
 
 
+def shrink(base, dim, step=25.0, span=1500.0):
+    """Shrink one side of the room from the plan's size in `step` mm until a rule fails: the last size that passes
+    and the rules that fail one step below it (what sets the minimum)."""
+    v, last_ok, fails = base[dim], None, []
+    while v > base[dim] - span:
+        pl = LY.build(dict(base, **{dim: v}))
+        fails = [r for r in check(pl, quick=True) if not r["ok"]]
+        if fails:
+            break
+        last_ok = v
+        v -= step
+    return dict(dim=dim, start=base[dim], min_pass=last_ok, fails_at=v,
+                rules=sorted({f"{r['rule']}: {r['detail']}" for r in fails}))
+
+
 def search():
-    raise SystemExit("see search_layout() in a later commit")
+    """What sets the room's size: shrink W, then L, for the lab plan (benches and hood) and for the tidy-room option
+    (no hood on the robot's side of the room). Writes out/layout_search.json."""
+    out = {}
+    for variant, extra in (("lab", {}), ("tidy_room_no_hood", {"hood": False})):
+        base = dict(LY.DEFAULTS, **extra)
+        out[variant] = [shrink(base, "W"), shrink(base, "L")]
+        for r in out[variant]:
+            print(f"{variant}: {r['dim']} {r['start']:.0f} -> passes down to {r['min_pass']}; at {r['fails_at']:.0f}:")
+            for x in r["rules"]:
+                print("   ", x)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "layout_search.json").write_text(json.dumps(out, indent=1))
+    return 0
 
 
 if __name__ == "__main__":

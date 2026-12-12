@@ -1,0 +1,26 @@
+# Work log: coupled heat, flow, chemistry and stress model (ping J, PR 70)
+
+Times are UTC, 2026-12-12, to the nearest few minutes. Branch `claude/video-v3-j-coupled`, rebased onto and pushed to `claude/video-v3`.
+
+| Time | What | Result |
+|---|---|---|
+| 20:45 | Read PR 42's thermal FEA (run 1), CFD (run 2) and chemistry (run 3), ping C's figures, the doumont-figures skill, the v3 script | plan posted |
+| 20:50 | Literature search agent (cold-wall uniformity); Edison refused the key for literature jobs ("Permission denied"), as on 2026-12-09 | 33 sources, `literature/` |
+| 20:55 | Solver image: OpenFOAM v2412, preCICE 3.5.0, OpenFOAM adapter 1.4.0, CalculiX adapter 2.20.2, then rebuilt with OpenBLAS | `docker/Dockerfile`, `cnt-cht:2412-ob` |
+| 21:15 | 3D CHT case from run 1's geometry module: 13 or 14 regions, fvDOM, Cantera property fits | `cht/case.py` |
+| 21:45 | First converged case, BYU A at 950 °C: coupon 778.6 °C, range 59.7 K, ±5 K square 8 mm; table pushed early for ping I | 9ce3d21 |
+| 21:50 | Validation case, run 1's recipe: 773.0 °C against run 1's 778.6, 120.6 W against 124.0 W | `out/cht/h2ar60_950_coarse.json` |
+| 21:30–22:15 | preCICE: fluid participant (gas only, `buoyantSimpleFoam`), solid participant (CalculiX, C3D10, cavity radiation with traced view factors), serial-implicit with IQN-ILS; smoke test, then the heat-up | d6f2d93 |
+| 22:00 | SLURM jobs, Apptainer definition and brief for ORC; about 110 core-hours | `orc/`, d6f2d93 |
+| 22:02–22:35 | Two-way heat-up to 900 s: 45 windows, 2.2 iterations each on average, 32 min of wall time | `out/coupled/heatup_h2ar60.json` |
+| 22:17 | Steady two-way variant (steady CalculiX per exchange, explicit): diverged in the second exchange (1,800 K Newton corrections under the unsettled first gas fluxes); stopped at 22:30 | dropped; the 30 min transient goes to ORC |
+| 22:20 | SiC carrier: 41.0 K; 2 in. alumina button with the 1 in. heated field and SiC: 32.0 K | 749a2a7 |
+| 22:25 | One-way map of the OpenFOAM model's temperatures into run 1's viewport stress model: 4.6 MPa | `out/stress/h2ar60_950_coarse_oneway.json` |
+| 22:35 | Stress on the two-way frames at 5, 10, 15 min: 0.9, 5.4, 7.9 MPa | cb45e74 |
+| 22:38 | Heat-up clip, first version: whole-cell view, tag ran off the frame (style check), and a missing-node crash (CalculiX writes only nodes in elements) | fixed: close-up, nodes filtered |
+| 22:42 | Found the 2 in. button kept the 1 in. heated field (element radius tied to the recess); added `elem_r` and started the corrected case | `byua_950_btn2e_sic` |
+| 22:45 | Medium mesh baseline from scratch: 9 iterations a minute under the load, stopped | replaced by a mapped start (22:55) |
+| 22:47 | Found helium broke the inlet mass flow (gri30 has no He); four DOE cases would have failed at setup; fixed, recipe A's flow unchanged | `props.py` |
+| 22:50 | Clip uploaded unlisted | OHe7TkZMkos |
+| 22:53 | DOE split into four serial queues (2 cases each) to keep the runner full; chemistry step added to each case | `doe/` |
+| 22:55 | `splice_map`: coarse-to-medium mapped start (15 fields); medium baseline restarted, 1,500 iterations, serial | `cht/case.py` |
