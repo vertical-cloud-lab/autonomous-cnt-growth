@@ -237,6 +237,10 @@ def main() -> int:
       "optical station, room and door are other tasks' placeholders (IF-08).")
     A("- MuJoCo's robot has no contacts of its own in the dynamics: its clearances are measured, and only the "
       "carrier touches the fingers, pads, pockets and seats.")
+    A("- MuJoCo's contacts are soft: a carrier resting in the pod creeps across the pocket floor while the robot drives "
+      "(to the pocket wall, 1.8 mm), which a real carrier would not do at the MiR250's 0.4 m/s^2 with friction 0.6. "
+      "The pocket walls bound it and the V-notch re-centers it at the next pick. The growth tray's and the seat's "
+      "locating features are not drawn yet, so there the carrier rests on flat pads.")
     A("")
     (OUT / "checks.md").write_text("\n".join(L) + "\n")
     print(f"wrote {OUT / 'checks.md'} ({len(L)} lines)")

@@ -1,0 +1,4000 @@
+{
+ "commit": "083a02a",
+ "date": "2026-12-12",
+ "plant_fault": null,
+ "params": {
+  "shuttle_travel": [
+   152.4,
+   "Zaber X-LSM150A: 152.4 mm travel (zaber.com X-LSM specs page, read 2026-12-12)"
+  ],
+  "shuttle_offset": [
+   130.0,
+   "agent-proposed: load position this far from the punch axis toward the robot; the Hand-E and its D405 clear the punch stack by the margin reported in checks.md"
+  ],
+  "shuttle_speed": [
+   20.0,
+   "agent-proposed, under the X-LSM150A's 26 mm/s maximum (zaber.com specs), so a grown forest on the carrier is not jolted"
+  ],
+  "shuttle_accel": [
+   50.0,
+   "agent-proposed, mm/s^2"
+  ],
+  "shuttle_body": [
+   [
+    300.0,
+    50.0,
+    21.4
+   ],
+   "X-LSM150A envelope: 21.4 mm high as Edmund Optics lists for an X-LSM100A variant (the LSM family's 21 mm profile); 50 mm wide and 300 mm long are estimates (Zaber's drawing was not read from the runner)"
+  ],
+  "shuttle_end_margin": [
+   60.0,
+   "estimate: body end to the carriage center at the end of travel"
+  ],
+  "base_ext": [
+   150.0,
+   "agent-proposed: the station's base plate grows from 600 x 300 to 600 x 450 mm toward the robot so the shuttle's body is supported along its length"
+  ],
+  "charger_front_clear": [
+   1200.0,
+   "agent-proposed keep-clear depth in front of the charger: the straight docking lane"
+  ],
+  "charger_side_clear": [
+   550.0,
+   "MiR's minimum free space to each side of a charging station, as byu-vcl's warehouse used (notes/warehouse.md)"
+  ],
+  "mir_v_open": [
+   1000.0,
+   "agent-proposed cruise in open floor with people around (MiR250 maximum 2000 mm/s, spec page)"
+  ],
+  "mir_v_lane": [
+   300.0,
+   "agent-proposed in docking lanes beside benches"
+  ],
+  "mir_v_dock": [
+   100.0,
+   "agent-proposed for the last 300 mm onto a VL-marker or the charger"
+  ],
+  "mir_a": [
+   400.0,
+   "agent-proposed acceleration, mm/s^2 (byu-vcl's warehouse used 300)"
+  ],
+  "mir_w": [
+   45.0,
+   "agent-proposed turn rate in place, deg/s (byu-vcl's warehouse used 60)"
+  ],
+  "mir_alpha": [
+   60.0,
+   "agent-proposed angular acceleration, deg/s^2"
+  ],
+  "dock_settle": [
+   3.0,
+   "agent-proposed: MiR's VL-marker docking routine settling at the end of a lane, s"
+  ],
+  "movej_frac": [
+   0.5,
+   "agent-proposed: joint moves at half of UR's maximum joint speeds"
+  ],
+  "movej_acc": [
+   90.0,
+   "agent-proposed joint acceleration, deg/s^2"
+  ],
+  "movel_v": [
+   150.0,
+   "agent-proposed tool speed between via points, mm/s (collaborative application)"
+  ],
+  "movel_v_seat": [
+   30.0,
+   "agent-proposed tool speed for the last 20 mm onto a seat or out of a pocket, mm/s"
+  ],
+  "movel_a": [
+   500.0,
+   "agent-proposed tool acceleration, mm/s^2"
+  ],
+  "grip_time": [
+   0.6,
+   "Hand-E 5 mm of stroke at 50 mm/s plus grip detection (Robotiq: 20 to 150 mm/s), s"
+  ],
+  "fiducial_time": [
+   1.5,
+   "agent-proposed: the D405 reads the station's AprilTag and the arm corrects, s"
+  ],
+  "lid_time": [
+   2.0,
+   "agent-proposed: open or close a pod or hotel lid, s (not yet planned as an arm motion)"
+  ],
+  "tray_time": [
+   8.0,
+   "agent-proposed: growth load-lock tray out or in, s (growth task to set)"
+  ],
+  "z_hub": [
+   1250.0,
+   "agent-proposed (DEC-712): the hand turns between a station and the pod only at or above this height: above the growth tray's approach (1210 mm) and 350 mm above the benches (900 mm)"
+  ],
+  "atline_standoff": [
+   250.0,
+   "agent-proposed (DEC-713): the robot docks this much farther from the at-line enclosure's front than the robotics model's 100 mm gap, so the upper arm (612 mm, elbow housing about 75 mm) cannot reach the front's posts at any pan angle: their nearest corners are then 707 mm from the arm's base axis (second full check: the upper arm hit them by up to 225 mm)"
+  ],
+  "drive_hub": [
+   [
+    2300.0,
+    2700.0
+   ],
+   "agent-proposed (DEC-713): the open-floor turning point between drives moves from the robotics model's (3500, 2700) mm, whose leg to the hotel crosses the at-line VL-marker once that dock moves back (third check: 0 mm). The 2-D sweep of the open-floor legs keeps 228 mm from everything (the consumables cabinet)"
+  ],
+  "r_hub": [
+   350.0,
+   "agent-proposed (DEC-712): before turning, the hand pulls in to at most this far from the arm's base axis, so the turn stays in front of the growth enclosure face and off the at-line front"
+  ],
+  "dt": [
+   0.01,
+   "plan sample time, s"
+  ]
+ },
+ "room": {
+  "door": [
+   [
+    4100.0,
+    5000.0
+   ],
+   "agent-proposed: 900 mm exit door in the south wall, swinging out into the corridor (the direction of egress; NFPA 101 7.2.1.4.2 asks for it where a door serves a high-hazard contents area, and BYU EHS decides whether this room is one). Swinging in, its leaf stood in the MiR250's turn at the at-line lane's entry (first full check, 2026-12-12). The facility task sets the real room (IF-08)"
+  ],
+  "ext330_at": [
+   [
+    5150.0,
+    0.0
+   ],
+   "agent-proposed: Amerex 330 on the south wall beside the door's latch side"
+  ],
+  "ext330": [
+   [
+    178.0,
+    610.0,
+    300.0
+   ],
+   "Amerex 330 10 lb CO2: about 7 in. (178 mm) diameter, 24 in. (610 mm) tall, 12 in. (300 mm) with its horn (distributor listings; Amerex sheet to confirm)"
+  ],
+  "ext330_bottom": [
+   450.0,
+   "NFPA 10 6.1.3.8: top at most 5 ft (1530 mm) for units up to 40 lb, bottom at least 4 in. (102 mm); 450 mm puts the handle near 1060 mm (byu-vcl used 42 in. tops)"
+  ],
+  "waste_bin": [
+   [
+    [
+     20.0,
+     1100.0
+    ],
+    [
+     420.0,
+     1420.0
+    ],
+    460.0
+   ],
+   "agent-proposed: sealed CNT waste container on the floor against the west wall, south of the bench"
+  ],
+  "cabinet": [
+   [
+    [
+     0.0,
+     100.0
+    ],
+    [
+     520.0,
+     1000.0
+    ],
+    900.0
+   ],
+   "agent-proposed: consumables cabinet against the west wall (spare carriers, quartz tubes and parts, tips, wipes)"
+  ]
+ },
+ "notes": [
+  "at-line dock 250 mm farther from the enclosure front: arm base axis at y = 1540 mm (DEC-713)",
+  "at-line seat: the KB25/M top was at 956.0 mm and the robot's hand-off (carrier bottom) is 956.0 mm; X-LSM150A 21.4 mm + seat block 19.9 mm + pads 6.4 mm replace the 41.3 mm riser and the KB25/M",
+  "IF-17 fix: the at-line station moved 130 mm along -y; its seat rides a Zaber X-LSM150A between y = 470 (under the punch) and y = 600 (the robot's hand-off); the stage body starts 25 mm in front of the column"
+ ],
+ "reach": {
+  "ik_solves": 96,
+  "failed": [],
+  "max_wrist_dist_mm": 877.0959674948538,
+  "limit_mm": 1125.0375,
+  "log": [
+   {
+    "seq": "S1",
+    "tag": "hotel pick via 1",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     73.57,
+     -71.49,
+     118.08,
+     -136.6,
+     -90.0,
+     -196.43
+    ],
+    "wrist_dist_mm": 634.5754119798864
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel pick via 0",
+    "pos_err_mm": 5.684341886080802e-14,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     73.57,
+     -81.63,
+     111.01,
+     -119.38,
+     -90.0,
+     -196.43
+    ],
+    "wrist_dist_mm": 693.7765875867486
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel pick hub",
+    "pos_err_mm": 4.687428401686771e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     57.56,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -212.44
+    ],
+    "wrist_dist_mm": 564.5017907759027
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (412, 3233, 1071)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     73.57,
+     -81.63,
+     111.01,
+     -119.38,
+     -90.0,
+     163.57
+    ],
+    "wrist_dist_mm": 693.7765875867485
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (412, 3233, 931)",
+    "pos_err_mm": 9.392074185745005e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     73.57,
+     -73.0,
+     117.43,
+     -134.44,
+     -90.0,
+     163.57
+    ],
+    "wrist_dist_mm": 693.7648496490109
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (412, 3233, 911)",
+    "pos_err_mm": 9.443537991180705e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     73.57,
+     -71.49,
+     118.08,
+     -136.6,
+     -90.0,
+     163.57
+    ],
+    "wrist_dist_mm": 640.0833278673194
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (412, 3233, 931)",
+    "pos_err_mm": 8.373558479579648e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     73.57,
+     -73.0,
+     117.43,
+     -134.44,
+     -90.0,
+     163.57
+    ],
+    "wrist_dist_mm": 640.0905822527787
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (412, 3233, 1071)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     73.57,
+     -81.63,
+     111.01,
+     -119.38,
+     -90.0,
+     163.57
+    ],
+    "wrist_dist_mm": 693.7765875867486
+   },
+   {
+    "seq": "S1",
+    "tag": "hotel line (790, 3216, 1250)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     57.56,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     147.56
+    ],
+    "wrist_dist_mm": 693.7619005560856
+   },
+   {
+    "seq": "S1",
+    "tag": "growth place via 1",
+    "pos_err_mm": 5.084229945850415e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     248.01,
+     -108.42,
+     136.36,
+     -117.93,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 474.9254421977507
+   },
+   {
+    "seq": "S1",
+    "tag": "growth place via 0",
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405059
+   },
+   {
+    "seq": "S1",
+    "tag": "growth place hub",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     240.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -29.84
+    ],
+    "wrist_dist_mm": 564.5017907759028
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4175, 1210)",
+    "pos_err_mm": 1.639614891002561e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405062
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4175, 1079)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -109.62,
+     134.85,
+     -115.22,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.6825494816318
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4175, 1059)",
+    "pos_err_mm": 2.0463630789890885e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -108.42,
+     136.36,
+     -117.93,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 488.3436277572823
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4175, 1079)",
+    "pos_err_mm": 1.7015087845602199e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -109.62,
+     134.85,
+     -115.22,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 488.36070239746215
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4175, 1210)",
+    "pos_err_mm": 1.306162322757252e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405052
+   },
+   {
+    "seq": "S1",
+    "tag": "growth line (2400, 4060, 1250)",
+    "pos_err_mm": 1.888707598236141e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     240.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -29.84
+    ],
+    "wrist_dist_mm": 585.6953573402322
+   },
+   {
+    "seq": "S2",
+    "tag": "growth pick via 1",
+    "pos_err_mm": 5.084229945850415e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     248.01,
+     -108.42,
+     136.36,
+     -117.93,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 474.9254421977507
+   },
+   {
+    "seq": "S2",
+    "tag": "growth pick via 0",
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405059
+   },
+   {
+    "seq": "S2",
+    "tag": "growth pick hub",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     240.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -29.84
+    ],
+    "wrist_dist_mm": 564.5017907759028
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4175, 1210)",
+    "pos_err_mm": 1.639614891002561e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405062
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4175, 1079)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -109.62,
+     134.85,
+     -115.22,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.6825494816318
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4175, 1059)",
+    "pos_err_mm": 2.0463630789890885e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -108.42,
+     136.36,
+     -117.93,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 488.3436277572823
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4175, 1079)",
+    "pos_err_mm": 1.7015087845602199e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -109.62,
+     134.85,
+     -115.22,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 488.36070239746215
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4175, 1210)",
+    "pos_err_mm": 1.306162322757252e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     248.01,
+     -114.34,
+     123.77,
+     -99.44,
+     -90.0,
+     -21.99
+    ],
+    "wrist_dist_mm": 585.7023780405052
+   },
+   {
+    "seq": "S2",
+    "tag": "growth line (2400, 4060, 1250)",
+    "pos_err_mm": 1.888707598236141e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     240.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -29.84
+    ],
+    "wrist_dist_mm": 585.6953573402322
+   },
+   {
+    "seq": "S2",
+    "tag": "pod place via 1",
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.65402066761163
+   },
+   {
+    "seq": "S2",
+    "tag": "pod place via 0",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 373.8576196162447
+   },
+   {
+    "seq": "S2",
+    "tag": "pod place hub",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045648
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 528)",
+    "pos_err_mm": 1.0725194820289065e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1667275494872
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 388)",
+    "pos_err_mm": 8.373558479579648e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.25421654872974
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 368)",
+    "pos_err_mm": 1.0310462327661897e-12,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     339.39,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.65402066761163
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 388)",
+    "pos_err_mm": 1.0310462327661897e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.63456116364756
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 528)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.2351839682973
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (1993, 3677, 1250)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     339.39,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045646
+   },
+   {
+    "seq": "S2",
+    "tag": "pod pick via 1",
+    "pos_err_mm": 2.5421149729252077e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.65402066761175
+   },
+   {
+    "seq": "S2",
+    "tag": "pod pick via 0",
+    "pos_err_mm": 5.084229945850415e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 373.8576196162445
+   },
+   {
+    "seq": "S2",
+    "tag": "pod pick hub",
+    "pos_err_mm": 3.2155493553843715e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045645
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 528)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1667275494874
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 388)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.2542165487299
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 368)",
+    "pos_err_mm": 7.031142602530156e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.654020667612
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 388)",
+    "pos_err_mm": 1.0310462327661897e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.63456116364756
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 528)",
+    "pos_err_mm": 9.094947017729282e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     339.39,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.23518396829695
+   },
+   {
+    "seq": "S2",
+    "tag": "pod line (2693, 1507, 1250)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     339.39,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045647
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical place via 2",
+    "pos_err_mm": 3.2155493553843715e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -58.13,
+     90.94,
+     -122.82,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 849.0453086846918
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical place via 1",
+    "pos_err_mm": 1.1368683772161603e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0959674948537
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical place via 0",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     159.18
+    ],
+    "wrist_dist_mm": 487.2679855764265
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical place hub",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     60.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     150.16
+    ],
+    "wrist_dist_mm": 564.5017907759028
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 1050, 1050)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     159.18
+    ],
+    "wrist_dist_mm": 564.4888653948468
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 600, 1050)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0959674948538
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 600, 976)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -59.12,
+     90.22,
+     -121.11,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0872871731377
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 600, 956)",
+    "pos_err_mm": 1.12544227438453e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -58.13,
+     90.94,
+     -122.82,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 854.2180104187024
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 600, 976)",
+    "pos_err_mm": 9.779711566628324e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -59.12,
+     90.22,
+     -121.11,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 854.2247574255182
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 600, 1050)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0959674948535
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 1050, 1050)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     159.18
+    ],
+    "wrist_dist_mm": 877.0726508624089
+   },
+   {
+    "seq": "S2",
+    "tag": "mechanical line (3100, 1190, 1250)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     60.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     150.16
+    ],
+    "wrist_dist_mm": 564.5017907759027
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical pick via 2",
+    "pos_err_mm": 3.2155493553843715e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -58.13,
+     90.94,
+     -122.82,
+     -90.0,
+     -190.68
+    ],
+    "wrist_dist_mm": 849.0453086846918
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical pick via 1",
+    "pos_err_mm": 2.5421149729252077e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     -190.68
+    ],
+    "wrist_dist_mm": 877.0959674948538
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical pick via 0",
+    "pos_err_mm": 3.2155493553843715e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     -200.82
+    ],
+    "wrist_dist_mm": 487.26798557642616
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical pick hub",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     60.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     -209.84
+    ],
+    "wrist_dist_mm": 564.5017907759028
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 1050, 1050)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     159.18
+    ],
+    "wrist_dist_mm": 564.4888653948469
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 600, 1050)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0959674948538
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 600, 976)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -59.12,
+     90.22,
+     -121.11,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0872871731377
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 600, 956)",
+    "pos_err_mm": 1.12544227438453e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -58.13,
+     90.94,
+     -122.82,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 854.2180104187024
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 600, 976)",
+    "pos_err_mm": 9.779711566628324e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     79.32,
+     -59.12,
+     90.22,
+     -121.11,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 854.2247574255182
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 600, 1050)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     79.32,
+     -62.35,
+     86.98,
+     -114.63,
+     -90.0,
+     169.32
+    ],
+    "wrist_dist_mm": 877.0959674948535
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 1050, 1050)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     69.18,
+     -104.7,
+     134.97,
+     -120.27,
+     -90.0,
+     159.18
+    ],
+    "wrist_dist_mm": 877.0726508624089
+   },
+   {
+    "seq": "S3",
+    "tag": "mechanical line (3100, 1190, 1250)",
+    "pos_err_mm": 1.0419570787589327e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     60.16,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     150.16
+    ],
+    "wrist_dist_mm": 564.5017907759027
+   },
+   {
+    "seq": "S3",
+    "tag": "pod place via 1",
+    "pos_err_mm": 5.209785393794664e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.6540206676114
+   },
+   {
+    "seq": "S3",
+    "tag": "pod place via 0",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 373.85761961624445
+   },
+   {
+    "seq": "S3",
+    "tag": "pod place hub",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045644
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 528)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1667275494872
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 388)",
+    "pos_err_mm": 1.0231815394945443e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.25421654872974
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 368)",
+    "pos_err_mm": 9.443537991180705e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.6540206676116
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 388)",
+    "pos_err_mm": 1.365425777005875e-12,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.6345611636476
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 528)",
+    "pos_err_mm": 5.684341886080801e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.23518396829695
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (2693, 1507, 1250)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045646
+   },
+   {
+    "seq": "S3",
+    "tag": "pod pick via 1",
+    "pos_err_mm": 3.2155493553843715e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.65402066761186
+   },
+   {
+    "seq": "S3",
+    "tag": "pod pick via 0",
+    "pos_err_mm": 2.2737367544323206e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 373.8576196162448
+   },
+   {
+    "seq": "S3",
+    "tag": "pod pick hub",
+    "pos_err_mm": 0.0,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045646
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 528)",
+    "pos_err_mm": 9.713407672867936e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1667275494872
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 388)",
+    "pos_err_mm": 9.443537991180705e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.25421654872986
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 368)",
+    "pos_err_mm": 5.569494857771083e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -6.28,
+     135.26,
+     -218.98,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.65402066761146
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 388)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -8.39,
+     137.0,
+     -218.61,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 484.6345611636471
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 528)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -25.99,
+     147.8,
+     -211.81,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 469.2351839682968
+   },
+   {
+    "seq": "S3",
+    "tag": "pod line (1107, 3607, 1250)",
+    "pos_err_mm": 9.97597952322408e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     -20.61,
+     -121.68,
+     123.37,
+     -91.69,
+     -90.0,
+     -20.61
+    ],
+    "wrist_dist_mm": 589.1881361045646
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel place via 1",
+    "pos_err_mm": 4.687428401686771e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     71.65,
+     -77.23,
+     126.3,
+     -139.07,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 563.6880418387375
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel place via 0",
+    "pos_err_mm": 1.1368683772161603e-13,
+    "rot_err_deg": 0.0,
+    "q_deg": [
+     71.65,
+     -88.56,
+     118.67,
+     -120.11,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 629.5905085897497
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel place hub",
+    "pos_err_mm": 4.547473508864641e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     57.27,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     147.27
+    ],
+    "wrist_dist_mm": 564.5017907759027
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (488, 3233, 1071)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     71.65,
+     -88.56,
+     118.67,
+     -120.11,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 629.5905085897496
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (488, 3233, 931)",
+    "pos_err_mm": 9.25343817704044e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     71.65,
+     -78.95,
+     125.59,
+     -136.65,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 629.5775739583648
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (488, 3233, 911)",
+    "pos_err_mm": 9.596273580504052e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     71.65,
+     -77.23,
+     126.3,
+     -139.07,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 569.8814978890609
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (488, 3233, 931)",
+    "pos_err_mm": 9.646648066153113e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     71.65,
+     -78.95,
+     125.59,
+     -136.65,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 569.8896459063621
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (488, 3233, 1071)",
+    "pos_err_mm": 9.97597952322408e-13,
+    "rot_err_deg": 1.2074182697257333e-06,
+    "q_deg": [
+     71.65,
+     -88.56,
+     118.67,
+     -120.11,
+     -90.0,
+     161.65
+    ],
+    "wrist_dist_mm": 629.5905085897494
+   },
+   {
+    "seq": "S3",
+    "tag": "hotel line (790, 3218, 1250)",
+    "pos_err_mm": 9.374856803373542e-13,
+    "rot_err_deg": 1.7075472925031877e-06,
+    "q_deg": [
+     57.27,
+     -129.17,
+     126.21,
+     -87.03,
+     -90.0,
+     147.27
+    ],
+    "wrist_dist_mm": 629.5789819143353
+   }
+  ]
+ },
+ "times": {
+  "S1": {
+   "t0": 0.0,
+   "t1": 118.89103206120868,
+   "total_s": 118.89103206120868,
+   "robot_s": 105.89103206120868,
+   "wait_s": 10.0,
+   "drive_s": 70.8159649965288,
+   "station_s": 12.0,
+   "arm_s": 24.875067064679868,
+   "grip_s": 1.1999999999999957
+  },
+  "S2": {
+   "t0": 118.89103206120868,
+   "t1": 254.83883686536106,
+   "total_s": 135.94780480415238,
+   "robot_s": 107.04780480415238,
+   "wait_s": 8.0,
+   "station_s": 26.900000000000006,
+   "arm_s": 66.43167016560847,
+   "grip_s": 2.3999999999999773,
+   "drive_s": 32.216134638543934
+  },
+  "S3": {
+   "t0": 254.83883686536106,
+   "t1": 381.30404943534734,
+   "total_s": 126.46521256998628,
+   "robot_s": 111.56521256998633,
+   "wait_s": 7.999999999999972,
+   "station_s": 12.899999999999977,
+   "arm_s": 68.78763882739815,
+   "grip_s": 2.400000000000091,
+   "drive_s": 34.37757374258808
+  },
+  "S4": {
+   "t0": 381.30404943534734,
+   "t1": 419.255270447695,
+   "total_s": 37.95122101234767,
+   "robot_s": 34.95122101234767,
+   "drive_s": 31.951221012347673,
+   "wait_s": 6.0
+  }
+ },
+ "joints": [
+  {
+   "joint": "shoulder_pan",
+   "min_deg": -180.0,
+   "max_deg": 339.3906173377891,
+   "hw_lo": -360.0,
+   "hw_hi": 360.0,
+   "hw_margin_deg": 20.609382662210912,
+   "policy_margin_deg": 20.609382662210912,
+   "max_speed_deg_s": 71.82679859106692,
+   "speed_limit_deg_s": 120
+  },
+  {
+   "joint": "shoulder_lift",
+   "min_deg": -169.02254956359286,
+   "max_deg": -6.282989981135056,
+   "hw_lo": -360.0,
+   "hw_hi": 360.0,
+   "hw_margin_deg": 190.97745043640714,
+   "policy_margin_deg": 6.282989981135056,
+   "max_speed_deg_s": 39.74130154517516,
+   "speed_limit_deg_s": 120
+  },
+  {
+   "joint": "elbow",
+   "min_deg": 86.98005232525463,
+   "max_deg": 156.00006642561004,
+   "hw_lo": -180.0,
+   "hw_hi": 180.0,
+   "hw_margin_deg": 23.999933574389956,
+   "policy_margin_deg": 23.999933574389956,
+   "max_speed_deg_s": 19.84204190737825,
+   "speed_limit_deg_s": 180
+  },
+  {
+   "joint": "wrist_1",
+   "min_deg": -218.9799829580204,
+   "max_deg": -67.03606203030631,
+   "hw_lo": -360.0,
+   "hw_hi": 360.0,
+   "hw_margin_deg": 141.0200170419796,
+   "policy_margin_deg": 141.0200170419796,
+   "max_speed_deg_s": 35.71500473745502,
+   "speed_limit_deg_s": 180
+  },
+  {
+   "joint": "wrist_2",
+   "min_deg": -90.0,
+   "max_deg": -89.99999998824842,
+   "hw_lo": -360.0,
+   "hw_hi": 360.0,
+   "hw_margin_deg": 270.0,
+   "policy_margin_deg": 270.0,
+   "max_speed_deg_s": 1.1720725667754835e-08,
+   "speed_limit_deg_s": 180
+  },
+  {
+   "joint": "wrist_3",
+   "min_deg": -29.8394566875289,
+   "max_deg": 169.32336129878027,
+   "hw_lo": -360.0,
+   "hw_hi": 360.0,
+   "hw_margin_deg": 190.67663870121973,
+   "policy_margin_deg": 190.67663870121973,
+   "max_speed_deg_s": 90.00000000008397,
+   "speed_limit_deg_s": 180
+  }
+ ],
+ "events": [
+  [
+   "S1",
+   0.0,
+   1.0,
+   "wait",
+   "S1: undock from the MiR Charge 48V"
+  ],
+  [
+   "S1",
+   1.0,
+   5.75,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   5.75,
+   9.862924296898868,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   9.862924296898868,
+   15.677221205746957,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   15.677221205746957,
+   18.33541843612322,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   18.33541843612322,
+   22.962946296970593,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   22.962946296970593,
+   26.98406782424572,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   26.98406782424572,
+   35.22406782424572,
+   "drive",
+   "S1: drive to the sample hotel"
+  ],
+  [
+   "S1",
+   35.22406782424572,
+   38.22406782424572,
+   "drive",
+   "S1: drive to the sample hotel (docking at 0.1 m/s)"
+  ],
+  [
+   "S1",
+   38.22406782424572,
+   41.22406782424572,
+   "wait",
+   "Docked to the VL-marker: S1"
+  ],
+  [
+   "S1",
+   41.22406782424572,
+   43.22406782424572,
+   "station",
+   "Sample hotel: lid opens"
+  ],
+  [
+   "S1",
+   43.22406782424572,
+   45.931345493012394,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   45.931345493012394,
+   49.020539257056214,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   49.020539257056214,
+   50.520539257056214,
+   "wait",
+   "Sample hotel (fresh coupon on its carrier): wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S1",
+   50.520539257056214,
+   51.75387259038955,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   51.75387259038955,
+   52.480539257056215,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   52.480539257056215,
+   53.080539257056216,
+   "grip",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   53.080539257056216,
+   53.80720592372288,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   53.80720592372288,
+   55.04053925705622,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   55.04053925705622,
+   58.12973302110004,
+   "arm",
+   "Sample hotel (fresh coupon on its carrier): pick"
+  ],
+  [
+   "S1",
+   58.12973302110004,
+   60.83701068986671,
+   "arm",
+   "Arm folded over the deck, carrier in the fingers"
+  ],
+  [
+   "S1",
+   60.83701068986671,
+   62.83701068986671,
+   "station",
+   "Sample hotel: lid closes"
+  ],
+  [
+   "S1",
+   62.83701068986671,
+   72.07701068986671,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   72.07701068986671,
+   73.5557383247524,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   73.5557383247524,
+   78.18326618559978,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   78.18326618559978,
+   79.47266654833317,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   79.47266654833317,
+   83.82251162428592,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   83.82251162428592,
+   87.85557452881646,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   87.85557452881646,
+   93.4289078621498,
+   "drive",
+   "S1: drive to the growth module"
+  ],
+  [
+   "S1",
+   93.4289078621498,
+   96.4289078621498,
+   "drive",
+   "S1: drive to the growth module (docking at 0.1 m/s)"
+  ],
+  [
+   "S1",
+   96.4289078621498,
+   99.4289078621498,
+   "wait",
+   "Docked to the VL-marker: S1"
+  ],
+  [
+   "S1",
+   99.4289078621498,
+   101.09825025088685,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   101.09825025088685,
+   102.20996996167925,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   102.20996996167925,
+   103.70996996167925,
+   "wait",
+   "Growth load-lock tray: wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S1",
+   103.70996996167925,
+   104.88330329501258,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   104.88330329501258,
+   105.60996996167924,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   105.60996996167924,
+   106.20996996167923,
+   "grip",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   106.20996996167923,
+   106.9366366283459,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   106.9366366283459,
+   108.10996996167923,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   108.10996996167923,
+   109.22168967247163,
+   "arm",
+   "Growth load-lock tray: place"
+  ],
+  [
+   "S1",
+   109.22168967247163,
+   110.89103206120868,
+   "arm",
+   "Arm stowed; growth system pulls the tray in"
+  ],
+  [
+   "S1",
+   110.89103206120868,
+   118.89103206120868,
+   "station",
+   "Load-lock tray in: the growth run starts"
+  ],
+  [
+   "S2",
+   118.89103206120868,
+   120.89103206120868,
+   "wait",
+   "S2: growth done, carrier cooled to 60 C or less (time not to scale)"
+  ],
+  [
+   "S2",
+   120.89103206120868,
+   128.89103206120868,
+   "station",
+   "Load-lock tray out"
+  ],
+  [
+   "S2",
+   128.89103206120868,
+   130.56037444994573,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   130.56037444994573,
+   131.6720941607381,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   131.6720941607381,
+   133.1720941607381,
+   "wait",
+   "Growth load-lock tray (grown forest): wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S2",
+   133.1720941607381,
+   134.34542749407146,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   134.34542749407146,
+   135.07209416073812,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   135.07209416073812,
+   135.6720941607381,
+   "grip",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   135.6720941607381,
+   136.39876082740477,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   136.39876082740477,
+   137.57209416073812,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   137.57209416073812,
+   138.6838138715305,
+   "arm",
+   "Growth load-lock tray (grown forest): pick"
+  ],
+  [
+   "S2",
+   138.6838138715305,
+   146.6838138715305,
+   "station",
+   "Load-lock tray back in, empty; transport pod lid opens"
+  ],
+  [
+   "S2",
+   146.6838138715305,
+   149.00431510462232,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   149.00431510462232,
+   154.11631510462232,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   154.11631510462232,
+   155.34964843795564,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   155.34964843795564,
+   156.0763151046223,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   156.0763151046223,
+   156.6763151046223,
+   "grip",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   156.6763151046223,
+   157.40298177128895,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   157.40298177128895,
+   158.63631510462227,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   158.63631510462227,
+   163.74831510462226,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S2",
+   163.74831510462226,
+   167.07149205978448,
+   "arm",
+   "Arm stowed"
+  ],
+  [
+   "S2",
+   167.07149205978448,
+   169.07149205978448,
+   "station",
+   "Transport pod: lid closes (forests travel covered, REQ-706)"
+  ],
+  [
+   "S2",
+   169.07149205978448,
+   175.6448253931178,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   175.6448253931178,
+   177.11138984325575,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   177.11138984325575,
+   181.4612349192085,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   181.4612349192085,
+   184.8251037537172,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   184.8251037537172,
+   189.63348743501692,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   189.63348743501692,
+   193.7142933649951,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   193.7142933649951,
+   198.2876266983284,
+   "drive",
+   "S2: drive to the custom at-line indenter"
+  ],
+  [
+   "S2",
+   198.2876266983284,
+   201.2876266983284,
+   "drive",
+   "S2: drive to the custom at-line indenter (docking at 0.1 m/s)"
+  ],
+  [
+   "S2",
+   201.2876266983284,
+   204.2876266983284,
+   "wait",
+   "Docked to the VL-marker: S2"
+  ],
+  [
+   "S2",
+   204.2876266983284,
+   206.2876266983284,
+   "station",
+   "Transport pod: lid opens"
+  ],
+  [
+   "S2",
+   206.2876266983284,
+   209.61080365349062,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   209.61080365349062,
+   214.72280365349062,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   214.72280365349062,
+   215.95613698682394,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   215.95613698682394,
+   216.6828036534906,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   216.6828036534906,
+   217.2828036534906,
+   "grip",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   217.2828036534906,
+   218.00947032015725,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   218.00947032015725,
+   219.24280365349057,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   219.24280365349057,
+   224.35480365349056,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S2",
+   224.35480365349056,
+   229.67530488658238,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   229.67530488658238,
+   231.60284563534688,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   231.60284563534688,
+   233.10284563534688,
+   "wait",
+   "Custom at-line indenter, shuttle at the load position: wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S2",
+   233.10284563534688,
+   236.4028456353469,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   236.4028456353469,
+   237.19617896868021,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   237.19617896868021,
+   237.92284563534687,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   237.92284563534687,
+   238.52284563534687,
+   "grip",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   238.52284563534687,
+   239.24951230201353,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   239.24951230201353,
+   240.04284563534685,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   240.04284563534685,
+   243.34284563534686,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   243.34284563534686,
+   245.27038638411136,
+   "arm",
+   "Custom at-line indenter, shuttle at the load position: place"
+  ],
+  [
+   "S2",
+   245.27038638411136,
+   247.93883686536105,
+   "arm",
+   "Arm stowed; shuttle carries the forest under the punch"
+  ],
+  [
+   "S2",
+   247.93883686536105,
+   254.83883686536106,
+   "station",
+   "Shuttle to the test position (Zaber X-LSM150A, 20 mm/s)"
+  ],
+  [
+   "S3",
+   254.83883686536106,
+   256.83883686536103,
+   "wait",
+   "S3: indentation done (time not to scale)"
+  ],
+  [
+   "S3",
+   256.83883686536103,
+   263.738836865361,
+   "station",
+   "Shuttle back to the load position"
+  ],
+  [
+   "S3",
+   263.738836865361,
+   266.4072873466107,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   266.4072873466107,
+   268.3348280953752,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   268.3348280953752,
+   269.8348280953752,
+   "wait",
+   "Custom at-line indenter (tested forest): wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S3",
+   269.8348280953752,
+   273.1348280953752,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   273.1348280953752,
+   273.92816142870856,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   273.92816142870856,
+   274.65482809537525,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   274.65482809537525,
+   275.2548280953753,
+   "grip",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   275.2548280953753,
+   275.98149476204196,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   275.98149476204196,
+   276.7748280953753,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   276.7748280953753,
+   280.0748280953753,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   280.0748280953753,
+   282.0023688441398,
+   "arm",
+   "Custom at-line indenter (tested forest): pick"
+  ],
+  [
+   "S3",
+   282.0023688441398,
+   284.89981246652303,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   284.89981246652303,
+   290.01181246652305,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   290.01181246652305,
+   291.2451457998564,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   291.2451457998564,
+   291.9718124665231,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   291.9718124665231,
+   292.5718124665231,
+   "grip",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   292.5718124665231,
+   293.2984791331898,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   293.2984791331898,
+   294.53181246652315,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   294.53181246652315,
+   299.6438124665232,
+   "arm",
+   "Transport pod on the deck: place"
+  ],
+  [
+   "S3",
+   299.6438124665232,
+   302.96698942168535,
+   "arm",
+   "Arm stowed"
+  ],
+  [
+   "S3",
+   302.96698942168535,
+   304.96698942168535,
+   "station",
+   "Transport pod: lid closes"
+  ],
+  [
+   "S3",
+   304.96698942168535,
+   310.5403227550187,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   310.5403227550187,
+   311.9572144975543,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   311.9572144975543,
+   316.765598178854,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   316.765598178854,
+   319.45591377615096,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   319.45591377615096,
+   324.0834416369983,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   324.0834416369983,
+   328.10456316427343,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   328.10456316427343,
+   336.34456316427344,
+   "drive",
+   "S3: drive to the sample hotel (archive)"
+  ],
+  [
+   "S3",
+   336.34456316427344,
+   339.34456316427344,
+   "drive",
+   "S3: drive to the sample hotel (archive) (docking at 0.1 m/s)"
+  ],
+  [
+   "S3",
+   339.34456316427344,
+   342.34456316427344,
+   "wait",
+   "Docked to the VL-marker: S3"
+  ],
+  [
+   "S3",
+   342.34456316427344,
+   344.34456316427344,
+   "station",
+   "Pod and hotel lids open"
+  ],
+  [
+   "S3",
+   344.34456316427344,
+   347.6677401194356,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   347.6677401194356,
+   352.77974011943564,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   352.77974011943564,
+   354.013073452769,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   354.013073452769,
+   354.7397401194357,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   354.7397401194357,
+   355.3397401194357,
+   "grip",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   355.3397401194357,
+   356.0664067861024,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   356.0664067861024,
+   357.29974011943574,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   357.29974011943574,
+   362.41174011943576,
+   "arm",
+   "Transport pod on the deck: pick"
+  ],
+  [
+   "S3",
+   362.41174011943576,
+   365.2770142887777,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   365.2770142887777,
+   367.9244092999834,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   367.9244092999834,
+   369.4244092999834,
+   "wait",
+   "Sample hotel, archive pocket: wrist D405 reads the station's AprilTag"
+  ],
+  [
+   "S3",
+   369.4244092999834,
+   370.65774263331673,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   370.65774263331673,
+   371.3844092999834,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   371.3844092999834,
+   371.98440929998344,
+   "grip",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   371.98440929998344,
+   372.7110759666501,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   372.7110759666501,
+   373.9444092999835,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   373.9444092999835,
+   376.59180431118915,
+   "arm",
+   "Sample hotel, archive pocket: place"
+  ],
+  [
+   "S3",
+   376.59180431118915,
+   379.30404943534734,
+   "arm",
+   "Arm stowed"
+  ],
+  [
+   "S3",
+   379.30404943534734,
+   381.30404943534734,
+   "station",
+   "Lids close"
+  ],
+  [
+   "S4",
+   381.30404943534734,
+   390.54404943534735,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   390.54404943534735,
+   392.022777070233,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   392.022777070233,
+   396.65030493108037,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   396.65030493108037,
+   399.30850216145666,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   399.30850216145666,
+   405.1227990703047,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   405.1227990703047,
+   406.505270447695,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   406.505270447695,
+   410.255270447695,
+   "drive",
+   "S4: drive to the MiR Charge 48V"
+  ],
+  [
+   "S4",
+   410.255270447695,
+   413.255270447695,
+   "drive",
+   "S4: drive to the MiR Charge 48V (docking at 0.1 m/s)"
+  ],
+  [
+   "S4",
+   413.255270447695,
+   416.255270447695,
+   "wait",
+   "Docked to the charger: S4"
+  ],
+  [
+   "S4",
+   416.255270447695,
+   419.255270447695,
+   "wait",
+   "Charging contacts engaged (MiR Charge 48V)"
+  ]
+ ],
+ "exact": {
+  "checked": 4403,
+  "samples": 41977,
+  "queries": 352341,
+  "n_fail": 0,
+  "fails": [],
+  "unresolved": 0,
+  "unresolved_list": [],
+  "by_seq": {
+   "S1": {
+    "min_mm": 2.289999999999509,
+    "part": "finger_1",
+    "nearest": "hotel_rack",
+    "t": 53.120539257056215,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   "S2": {
+    "min_mm": 2.2899999999994893,
+    "part": "finger_1",
+    "nearest": "self:transport_pod_open",
+    "t": 156.01964843795562,
+    "caption": "Transport pod on the deck: place"
+   },
+   "S3": {
+    "min_mm": 2.289999999999509,
+    "part": "finger_1",
+    "nearest": "hotel_rack",
+    "t": 371.3844092999834,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   "S4": {
+    "min_mm": 12.835008382797241,
+    "part": "mir250_base",
+    "nearest": "charger",
+    "t": 413.29527044769503,
+    "caption": "Docked to the charger: S4"
+   }
+  },
+  "seconds": 697.38432097435,
+  "threshold_mm": 1.5,
+  "keepout": {
+   "growth enclosure": {
+    "min_mm": 22.93723252415566,
+    "limit_mm": 20.0,
+    "t": 102.22996996167925,
+    "seq": "S1",
+    "part": "arm_wrist3",
+    "item": "growth_enclosure"
+   },
+   "gas cabinet": {
+    "min_mm": 1723.0597674541627,
+    "limit_mm": 500.0,
+    "t": 87.25251162428593,
+    "seq": "S1",
+    "part": "mir250_base",
+    "item": "cabinet:01"
+   }
+  },
+  "inside_enclosure": {
+   "items": 147,
+   "triangles": 7022357
+  },
+  "seqs": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ],
+  "worst": [
+   {
+    "mm": 2.3,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "self:transport_pod_open",
+    "t": 156.02,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S1",
+    "part": "finger_1",
+    "nearest": "hotel_rack",
+    "t": 53.12,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S3",
+    "part": "finger_1",
+    "nearest": "hotel_rack",
+    "t": 371.38,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "self:transport_pod_open",
+    "t": 217.3,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S3",
+    "part": "finger_0",
+    "nearest": "self:transport_pod_open",
+    "t": 355.37,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S3",
+    "part": "finger_1",
+    "nearest": "self:transport_pod_open",
+    "t": 291.93,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S1",
+    "part": "finger_0",
+    "nearest": "hotel_rack",
+    "t": 52.87,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S1",
+    "part": "finger_0",
+    "nearest": "pads_growth",
+    "t": 105.57,
+    "caption": "Growth load-lock tray: place"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S1",
+    "part": "finger_1",
+    "nearest": "pads_growth",
+    "t": 105.57,
+    "caption": "Growth load-lock tray: place"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "pads_growth",
+    "t": 135.38,
+    "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "pads_growth",
+    "t": 135.38,
+    "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 2.3,
+    "seq": "S3",
+    "part": "finger_0",
+    "nearest": "hotel_rack",
+    "t": 371.34,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   {
+    "mm": 4.0,
+    "seq": "S1",
+    "part": "finger_0",
+    "nearest": "loadlock_tray",
+    "t": 105.72,
+    "caption": "Growth load-lock tray: place"
+   },
+   {
+    "mm": 4.0,
+    "seq": "S1",
+    "part": "finger_1",
+    "nearest": "loadlock_tray",
+    "t": 105.72,
+    "caption": "Growth load-lock tray: place"
+   },
+   {
+    "mm": 4.0,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "loadlock_tray",
+    "t": 135.08,
+    "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 4.0,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "loadlock_tray",
+    "t": 135.08,
+    "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 4.4,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "shuttle:seat_block",
+    "t": 238.01,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 4.4,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "shuttle:seat_block",
+    "t": 238.01,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 4.4,
+    "seq": "S3",
+    "part": "finger_0",
+    "nearest": "shuttle:seat_block",
+    "t": 274.68,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 4.4,
+    "seq": "S3",
+    "part": "finger_1",
+    "nearest": "shuttle:seat_block",
+    "t": 274.88,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 8.4,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "shuttle:seat_pads",
+    "t": 237.72,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 8.4,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "shuttle:seat_pads",
+    "t": 237.72,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 8.7,
+    "seq": "S3",
+    "part": "finger_1",
+    "nearest": "shuttle:seat_pads",
+    "t": 275.48,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 8.7,
+    "seq": "S3",
+    "part": "finger_0",
+    "nearest": "shuttle:seat_pads",
+    "t": 275.48,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 9.2,
+    "seq": "S2",
+    "part": "finger_0",
+    "nearest": "self:top_module",
+    "t": 156.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 9.2,
+    "seq": "S3",
+    "part": "finger_0",
+    "nearest": "self:top_module",
+    "t": 292.15,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 9.2,
+    "seq": "S2",
+    "part": "finger_1",
+    "nearest": "self:top_module",
+    "t": 156.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 9.2,
+    "seq": "S3",
+    "part": "finger_1",
+    "nearest": "self:top_module",
+    "t": 292.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 11.3,
+    "seq": "S3",
+    "part": "carrier",
+    "nearest": "self:top_module",
+    "t": 291.96,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 11.3,
+    "seq": "S2",
+    "part": "carrier",
+    "nearest": "self:top_module",
+    "t": 217.3,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 12.8,
+    "seq": "S1",
+    "part": "mir250_base",
+    "nearest": "charger",
+    "t": 0.01,
+    "caption": "S1: undock from the MiR Charge 48V"
+   },
+   {
+    "mm": 12.8,
+    "seq": "S4",
+    "part": "mir250_base",
+    "nearest": "charger",
+    "t": 413.3,
+    "caption": "Docked to the charger: S4"
+   },
+   {
+    "mm": 17.7,
+    "seq": "S2",
+    "part": "arm_wrist1",
+    "nearest": "self:transport_pod_open",
+    "t": 216.75,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 17.7,
+    "seq": "S3",
+    "part": "arm_wrist1",
+    "nearest": "self:transport_pod_open",
+    "t": 292.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 18.5,
+    "seq": "S1",
+    "part": "camera",
+    "nearest": "hotel_other_carriers",
+    "t": 52.57,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   {
+    "mm": 20.0,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "self:transport_pod_open",
+    "t": 156.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 20.0,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "self:transport_pod_open",
+    "t": 292.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 20.0,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "hotel_rack",
+    "t": 371.43,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   {
+    "mm": 21.2,
+    "seq": "S1",
+    "part": "mir250_base",
+    "nearest": "vl_optical",
+    "t": 29.58,
+    "caption": "S1: drive to the sample hotel"
+   },
+   {
+    "mm": 21.2,
+    "seq": "S3",
+    "part": "mir250_base",
+    "nearest": "vl_optical",
+    "t": 330.69,
+    "caption": "S3: drive to the sample hotel (archive)"
+   },
+   {
+    "mm": 21.2,
+    "seq": "S4",
+    "part": "mir250_base",
+    "nearest": "vl_optical",
+    "t": 385.21,
+    "caption": "S4: drive to the MiR Charge 48V"
+   },
+   {
+    "mm": 22.2,
+    "seq": "S2",
+    "part": "arm_wrist2",
+    "nearest": "self:transport_pod_open",
+    "t": 216.75,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 22.2,
+    "seq": "S3",
+    "part": "arm_wrist2",
+    "nearest": "self:transport_pod_open",
+    "t": 292.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 22.2,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "shuttle:seat_pads",
+    "t": 238.01,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 22.2,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "shuttle:seat_pads",
+    "t": 274.68,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 22.9,
+    "seq": "S1",
+    "part": "top_module",
+    "nearest": "charger",
+    "t": 0.01,
+    "caption": "S1: undock from the MiR Charge 48V"
+   },
+   {
+    "mm": 22.9,
+    "seq": "S4",
+    "part": "top_module",
+    "nearest": "charger",
+    "t": 413.3,
+    "caption": "Docked to the charger: S4"
+   },
+   {
+    "mm": 22.9,
+    "seq": "S1",
+    "part": "arm_wrist3",
+    "nearest": "growth_enclosure",
+    "t": 102.23,
+    "caption": "Growth load-lock tray: wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 22.9,
+    "seq": "S2",
+    "part": "arm_wrist3",
+    "nearest": "growth_enclosure",
+    "t": 131.69,
+    "caption": "Growth load-lock tray (grown forest): wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 23.8,
+    "seq": "S1",
+    "part": "camera",
+    "nearest": "pads_growth",
+    "t": 105.62,
+    "caption": "Growth load-lock tray: place"
+   },
+   {
+    "mm": 23.8,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "pads_growth",
+    "t": 135.08,
+    "caption": "Growth load-lock tray (grown forest): pick"
+   },
+   {
+    "mm": 26.4,
+    "seq": "S1",
+    "part": "gripper",
+    "nearest": "growth_enclosure",
+    "t": 102.23,
+    "caption": "Growth load-lock tray: wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 26.4,
+    "seq": "S2",
+    "part": "gripper",
+    "nearest": "growth_enclosure",
+    "t": 131.69,
+    "caption": "Growth load-lock tray (grown forest): wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 28.5,
+    "seq": "S1",
+    "part": "arm_wrist2",
+    "nearest": "growth_enclosure",
+    "t": 102.23,
+    "caption": "Growth load-lock tray: wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 28.5,
+    "seq": "S2",
+    "part": "arm_wrist2",
+    "nearest": "growth_enclosure",
+    "t": 131.69,
+    "caption": "Growth load-lock tray (grown forest): wrist D405 reads the station's AprilTag"
+   },
+   {
+    "mm": 31.5,
+    "seq": "S2",
+    "part": "arm_wrist3",
+    "nearest": "self:transport_pod_open",
+    "t": 157.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 31.5,
+    "seq": "S3",
+    "part": "arm_wrist3",
+    "nearest": "self:transport_pod_open",
+    "t": 293.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 32.7,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "self:top_module",
+    "t": 156.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 32.7,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "self:top_module",
+    "t": 292.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 35.6,
+    "seq": "S1",
+    "part": "top_module",
+    "nearest": "vl_optical",
+    "t": 29.58,
+    "caption": "S1: drive to the sample hotel"
+   },
+   {
+    "mm": 35.6,
+    "seq": "S3",
+    "part": "top_module",
+    "nearest": "vl_optical",
+    "t": 330.69,
+    "caption": "S3: drive to the sample hotel (archive)"
+   },
+   {
+    "mm": 35.6,
+    "seq": "S4",
+    "part": "top_module",
+    "nearest": "vl_optical",
+    "t": 385.11,
+    "caption": "S4: drive to the MiR Charge 48V"
+   },
+   {
+    "mm": 35.8,
+    "seq": "S3",
+    "part": "bracket",
+    "nearest": "mech:screw_laser_1",
+    "t": 273.49,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 35.8,
+    "seq": "S2",
+    "part": "bracket",
+    "nearest": "mech:screw_laser_1",
+    "t": 239.71,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 36.7,
+    "seq": "S2",
+    "part": "arm_forearm",
+    "nearest": "self:top_module",
+    "t": 153.75,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 36.7,
+    "seq": "S3",
+    "part": "arm_forearm",
+    "nearest": "self:top_module",
+    "t": 357.66,
+    "caption": "Transport pod on the deck: pick"
+   },
+   {
+    "mm": 38.0,
+    "seq": "S3",
+    "part": "bracket",
+    "nearest": "mech:atline_arm",
+    "t": 273.29,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 38.0,
+    "seq": "S2",
+    "part": "bracket",
+    "nearest": "mech:atline_arm",
+    "t": 236.52,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 38.5,
+    "seq": "S2",
+    "part": "gripper",
+    "nearest": "self:transport_pod_open",
+    "t": 157.14,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 38.5,
+    "seq": "S3",
+    "part": "gripper",
+    "nearest": "self:transport_pod_open",
+    "t": 293.05,
+    "caption": "Transport pod on the deck: place"
+   },
+   {
+    "mm": 38.6,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "mech:screw_laser_1",
+    "t": 236.72,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 38.6,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "mech:screw_laser_1",
+    "t": 276.58,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 39.8,
+    "seq": "S3",
+    "part": "bracket",
+    "nearest": "mech:atline_laser_sensor",
+    "t": 273.89,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 39.8,
+    "seq": "S2",
+    "part": "bracket",
+    "nearest": "mech:atline_laser_sensor",
+    "t": 236.92,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 41.5,
+    "seq": "S1",
+    "part": "bracket",
+    "nearest": "hotel_other_carriers",
+    "t": 52.57,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   {
+    "mm": 42.6,
+    "seq": "S2",
+    "part": "camera",
+    "nearest": "mech:atline_laser_sensor",
+    "t": 236.92,
+    "caption": "Custom at-line indenter, shuttle at the load position: place"
+   },
+   {
+    "mm": 42.6,
+    "seq": "S3",
+    "part": "camera",
+    "nearest": "mech:atline_laser_sensor",
+    "t": 273.69,
+    "caption": "Custom at-line indenter (tested forest): pick"
+   },
+   {
+    "mm": 43.0,
+    "seq": "S1",
+    "part": "gripper",
+    "nearest": "hotel_rack",
+    "t": 52.57,
+    "caption": "Sample hotel (fresh coupon on its carrier): pick"
+   },
+   {
+    "mm": 43.0,
+    "seq": "S3",
+    "part": "gripper",
+    "nearest": "hotel_rack",
+    "t": 371.43,
+    "caption": "Sample hotel, archive pocket: place"
+   },
+   {
+    "mm": 43.0,
+    "seq": "S2",
+    "part": "bracket",
+    "nearest": "self:transport_pod_open",
+    "t": 156.14,
+    "caption": "Transport pod on the deck: place"
+   }
+  ]
+ },
+ "mujoco": {
+  "model": "build/mjcf/cell.xml",
+  "geoms": 1048,
+  "meshes": 1005,
+  "sim_s": 419.75999999698587,
+  "wall_s": 240.28527069091797,
+  "clearance": {
+   "S1": {
+    "min_mm": 9.063935320642537,
+    "robot_geom": "finger_0",
+    "env": "bench_west",
+    "t": 52.59999999996811
+   },
+   "S2": {
+    "min_mm": 23.34640444708036,
+    "robot_geom": "wrist3",
+    "env": "growth_enclosure",
+    "t": 137.60000000029297
+   },
+   "S3": {
+    "min_mm": 9.058241075620032,
+    "robot_geom": "finger_0",
+    "env": "bench_west",
+    "t": 371.8999999981176
+   },
+   "S4": {
+    "min_mm": 12.234527175635888,
+    "robot_geom": "mir250_body",
+    "env": "charger",
+    "t": 413.7999999971268
+   }
+  },
+  "carrier_slip_mm": {
+   "S1": 0.4063326880894449,
+   "S2": 0.20179186002278493,
+   "S3": 0.20505486401198486
+  },
+  "set_down_dev": {
+   "S1": {
+    "mm": 0.36793237218841995,
+    "t": 105.62996996167924,
+    "where": "tray"
+   },
+   "S2": {
+    "mm": 0.3378749579813956,
+    "t": 248.70883686536106,
+    "where": "seat"
+   },
+   "S3": {
+    "mm": 0.2385460339250419,
+    "t": 292.56181246652307,
+    "where": "pod"
+   }
+  },
+  "in_pocket": {
+   "S1": {
+    "mm": 0.12758156395586973,
+    "lift_mm": 0.06011269516448259,
+    "t": 52.78053925705621,
+    "where": "hotel",
+    "dx": 0.12758156395586973,
+    "dy": -0.03407696222534895
+   },
+   "S2": {
+    "mm": 1.764020017745338,
+    "lift_mm": 0.03972506707833334,
+    "t": 198.2876266983284,
+    "where": "pod",
+    "dx": 1.764020017745338,
+    "dy": 0.6347523835337212
+   },
+   "S3": {
+    "mm": 1.7494155782959986,
+    "lift_mm": 0.13150899671171556,
+    "t": 336.20456316427345,
+    "where": "pod",
+    "dx": 1.7494155782959986,
+    "dy": 0.5187431744118066
+   },
+   "S4": {
+    "mm": 0.13823289120590276,
+    "lift_mm": -0.00582486998990106,
+    "t": 381.3240494353473,
+    "where": "hotel",
+    "dx": 0.13823289120590276,
+    "dy": -0.046455031951442294
+   }
+  },
+  "grip_force_n": 60.0,
+  "tracking_err": {
+   "base_mm": 0.7897945329444767,
+   "base_heading_deg": 0.028814964616425364,
+   "joints_deg": [
+    0.05672357780441287,
+    0.034279337339625945,
+    0.04520820621546651,
+    0.06227752663986219,
+    0.017496494237417934,
+    0.0922049788908095
+   ],
+   "fingers_mm": 1.0081885869286282
+  },
+  "max_torque_nm": [
+   15.999711620210292,
+   14.215613063515775,
+   4.482393351469,
+   2.323303282512825,
+   0.4784803244756404,
+   5.079282210224392
+  ],
+  "torque_limit_nm": [
+   330,
+   330,
+   150,
+   56,
+   56,
+   56
+  ],
+  "limits": {
+   "slip_mm": [
+    0.5,
+    "agent-proposed: the carrier may shift at most 0.5 mm in the fingers during a transfer (the hotel pocket's clearance is 1.5 mm per side)"
+   ],
+   "set_down_mm": [
+    1.0,
+    "agent-proposed: where the simulation sets the carrier down, within 1 mm of the plan's pose during the first second after release, and throughout on the growth tray's and the seat's flat pads"
+   ],
+   "pocket_mm": [
+    2.0,
+    "resting in a walled pocket (transport pod R10, hotel R9) while the robot drives: within the pocket's 1.5 mm clearance per side plus 0.5 mm for MuJoCo's soft contact (solimp width), along each axis, and never lifted more than 0.5 mm"
+   ],
+   "torque_frac": [
+    1.0,
+    "UR12e-1300 joint torque limits (UR ROS 2 description, robot_mjcf.LIMITS)"
+   ]
+  },
+  "mujoco_version": "4.1.0"
+ },
+ "dock": {
+  "ok": true,
+  "gap_mm": 13.0,
+  "lane": [
+   4808,
+   720,
+   6821,
+   1500
+  ],
+  "lane_blocked_by": [],
+  "z_top_mm": 1512.8695044481294,
+  "contacts_x": [
+   6598.0,
+   6757.7
+  ],
+  "robot_x": [
+   6008.0,
+   6808.0
+  ],
+  "side_clear_mm": 550.0,
+  "side_blocked_by": [],
+  "over_contacts": true,
+  "camera_sees_dock": true,
+  "camera_angles_deg": [
+   0.2,
+   0.2
+  ],
+  "extinguisher_to_lane_mm": 720.0
+ },
+ "routes": {
+  "rows": [
+   {
+    "what": "Catalyst coupons, boxed (25 mm Si with catalyst film)",
+    "mover": "walk",
+    "frm": "door",
+    "to": "cabinet",
+    "freq": "a box of coupons a week",
+    "note": "stored dry in the cabinet until loaded",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 4.460975464705587,
+    "width_mm": 1448.8616221019868,
+    "pinch": [
+     1530.0,
+     1650.0
+    ],
+    "pinch_between": [
+     "vl_optical",
+     "vl_mechanical"
+    ]
+   },
+   {
+    "what": "Coupons onto clean carriers in the hotel's fresh pockets",
+    "mover": "walk",
+    "frm": "cabinet",
+    "to": "hotel",
+    "freq": "up to 24 at a time",
+    "note": "the person loads; S1 takes them one by one",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 2.1725483399593895,
+    "width_mm": 1200.6664815842908,
+    "pinch": [
+     1350.0,
+     2730.0
+    ],
+    "pinch_between": [
+     "vl_growth",
+     "bench_west"
+    ]
+   },
+   {
+    "what": "Tested forests out of the hotel's archive pockets",
+    "mover": "walk",
+    "frm": "hotel",
+    "to": "door",
+    "freq": "when the archive fills",
+    "note": "lidded archive box to storage or analysis",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 4.060975464705585,
+    "width_mm": 1200.6664815842908,
+    "pinch": [
+     4210.0,
+     1190.0
+    ],
+    "pinch_between": [
+     "isolation_table",
+     "encl_e"
+    ]
+   },
+   {
+    "what": "Spent forests, wipes and failed coupons to CNT waste",
+    "mover": "walk",
+    "frm": "hotel",
+    "to": "waste",
+    "freq": "as made",
+    "note": "sealed bin, CNT waste rules (safety task)",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 1.3931370849898475,
+    "width_mm": 1200.6664815842908,
+    "pinch": [
+     1410.0,
+     1710.0
+    ],
+    "pinch_between": [
+     "vl_optical",
+     "bench_west"
+    ]
+   },
+   {
+    "what": "CNT waste bin out to EHS pickup",
+    "mover": "walk",
+    "frm": "waste",
+    "to": "door",
+    "freq": "when full",
+    "note": "bin closed before it moves",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 4.1435743110038095,
+    "width_mm": 1448.8616221019868,
+    "pinch": [
+     3770.0,
+     1610.0
+    ],
+    "pinch_between": [
+     "isolation_table",
+     "encl_e"
+    ]
+   },
+   {
+    "what": "Quartz parts (preheater tube, viewport windows) to the growth module",
+    "mover": "walk",
+    "frm": "cabinet",
+    "to": "growth",
+    "freq": "at maintenance",
+    "note": "growth module vented and cool; robot on its charger",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 2.9653405460951725,
+    "width_mm": 1448.8616221019868,
+    "pinch": [
+     1530.0,
+     1650.0
+    ],
+    "pinch_between": [
+     "vl_optical",
+     "vl_mechanical"
+    ]
+   },
+   {
+    "what": "Indenter tips (punches M13, M13b, M14, M25) at the tip rack",
+    "mover": "walk",
+    "frm": "cabinet",
+    "to": "atline",
+    "freq": "when a tip wears",
+    "note": "the person swaps the punch; robot on its charger",
+    "ok": true,
+    "limit_mm": 711.0,
+    "length_m": 1.2456854249492375,
+    "width_mm": 1448.8616221019868,
+    "pinch": [
+     2450.0,
+     2370.0
+    ],
+    "pinch_between": [
+     "vl_mechanical",
+     "vl_growth"
+    ]
+   },
+   {
+    "what": "Gas cylinders (H2, C2H4, Ar) on a hand truck",
+    "mover": "cart",
+    "frm": "door",
+    "to": "gas_cabinet",
+    "freq": "when a cylinder empties",
+    "note": "cylinder caps on; robot on its charger",
+    "ok": true,
+    "limit_mm": 860.0,
+    "length_m": 4.381665222413707,
+    "width_mm": 1062.8264204469137,
+    "pinch": [
+     5450.0,
+     4330.0
+    ],
+    "pinch_between": [
+     "cabinet:01",
+     "vl_balance"
+    ]
+   }
+  ],
+  "ext": {
+   "worst_mm": 6968.082245892141,
+   "at": [
+    770.0,
+    270.0
+   ],
+   "limit_mm": 9144.0,
+   "ok": true,
+   "free_cells": 46222,
+   "unreached": 848
+  },
+  "points": {
+   "door": [
+    4550.0,
+    300.0
+   ],
+   "hotel": [
+    832.5,
+    3233.0
+   ],
+   "cabinet": [
+    900.0,
+    550.0
+   ],
+   "waste": [
+    800.0,
+    1260.0
+   ],
+   "growth": [
+    2400.0,
+    3655.0
+   ],
+   "atline": [
+    2650.0,
+    1160.0
+   ],
+   "gas_cabinet": [
+    6100.0,
+    4050.0
+   ]
+  },
+  "dest": {
+   "hotel": [
+    [
+     832.5,
+     3233.0
+    ],
+    "in front of the sample hotel on the west bench"
+   ],
+   "cabinet": [
+    [
+     900.0,
+     550.0
+    ],
+    "in front of the consumables cabinet"
+   ],
+   "waste": [
+    [
+     800.0,
+     1260.0
+    ],
+    "beside the sealed CNT waste bin"
+   ],
+   "growth": [
+    [
+     2400.0,
+     3655.0
+    ],
+    "at the growth module's front (load-lock tray, quartz parts)"
+   ],
+   "atline": [
+    [
+     2650.0,
+     1160.0
+    ],
+    "at the at-line indenter's open front (tips)"
+   ],
+   "gas_cabinet": [
+    [
+     6100.0,
+     4050.0
+    ],
+    "in front of the 1179F gas cabinet doors"
+   ]
+  },
+  "limits": {
+   "walk": [
+    711.0,
+    "OSHA 29 CFR 1910.37(a)(3): exit route at least 28 in. (711 mm) wide"
+   ],
+   "cart": [
+    860.0,
+    "two-cylinder hand truck about 560 mm wide plus 150 mm each side (agent-proposed)"
+   ]
+  },
+  "ext_limit": [
+   9144.0,
+   "NFPA 10 Table 6.3.1.1: 10-B unit, ordinary Class B hazard, 30 ft (9.1 m) travel"
+  ]
+ },
+ "fails": [],
+ "result": "PASS",
+ "seconds": 1103.4153881072998,
+ "commit_note": "ran at local commit 091629a, which was rebased unchanged onto d10ed46 (that commit touched only design/build-animations) and pushed as 083a02a"
+}
