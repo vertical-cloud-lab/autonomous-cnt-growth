@@ -56,18 +56,21 @@ workstation.
   and [AMDO](https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations)
   list program teams, not people.
 - **CBET.** [Unit page](https://www.nsf.gov/eng/chemical-bioengineering-energy-transport-systems). MRI
-  program manager on most of its awards: Fangyu Cao. [Chemical Process Systems](https://www.nsf.gov/funding/opportunities/chemical-process-systems)
+  program manager on most of its awards: Fangyu Cao (15 of 18 since July 2024). [Chemical Process Systems](https://www.nsf.gov/funding/opportunities/chemical-process-systems)
   lists a "CPS Program Team".
 
 The program manager on an award is the "Program Manager" line of its public award page (each award id
 below links to it; NSF's award API returns the same name). Staff move between programs, so check the
-names on the unit pages before writing.
+names on the unit pages before writing. In 2026's MRI awards (the latest in the data is dated
+2026-08-31), Krystle Wilson managed all 6 of Materials Research's and Lesley Sneed all 8 of CMMI's;
+Beth Masimore's latest was in August 2025. CBET's 5 were split: Fangyu Cao 2, Catherine Walker 2 and
+Steve Zehnder 1.
 
 A draft introductory e-mail to Krystle Wilson is in
 [`outreach/nsf/mri-program-officer-intro.txt`](../../outreach/nsf/mri-program-officer-intro.txt), for
-Sterling to send or not. It asks the three things this ranking can't settle from public pages: whether the
-integrated instrument reads as development, which managing unit or units to select, and whether to add
-CMMI.
+Sterling to send or not. It asks the two things this ranking can't settle from public pages: which managing unit or units to
+select (Materials Research alone, or with CMMI added), and whether the integrated instrument reads as
+development. NSF 27-500 has no tracks, so the draft names none.
 
 ## MRI awards by unit since 2022
 
