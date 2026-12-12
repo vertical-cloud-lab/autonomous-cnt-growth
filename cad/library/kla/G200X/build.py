@@ -489,8 +489,96 @@ def _stage(config: str) -> dict:
     return parts
 
 
-def build_parts(config: str = "open", lid_deg: float | None = None) -> dict:
-    """lid_deg overrides the lid angle (for example 90 to match KLA's open render)."""
+# Makers' markings (build_parts(..., markings=True)): KLA's logo on the lid's slant and the model name under the
+# window, measured on KLA's closed render (part.yaml S2c, kla.com g200x-closed.jpg, 620 x 450) rectified onto the
+# slant and the lip through the S2c camera of fit/fit_result.yaml (2 px/mm; the render's own pixel is about 5 mm,
+# so +- 2 mm). Slant frame: u = x, v = distance up the slant from the lip-slant crease. Lip frame: u = x, v = z - floor_z.
+KLA_INK = "#45237c"         # the wordmark and lettering (sampled on the render)
+KLA_BOX = "#9911c5"         # the logo's square
+MARK_T = 0.02               # printed layer
+KLA_STROKE = 7.0
+KLA_LOGO = dict(
+    strokes=[((-166.0, 176.0), (-161.5, 244.0)),     # K: stem, arm (from the stem up to the right), leg
+             ((-157.0, 190.0), (-121.0, 235.0)),
+             ((-132.0, 207.5), (-112.5, 176.0)),
+             ((-85.5, 176.0), (-85.5, 244.0)),        # L: stem and foot
+             ((-89.0, 179.5), (-42.0, 179.5)),
+             ((-20.5, 176.0), (10.0, 246.0)),         # A (no crossbar): two legs meeting at the apex
+             ((10.0, 246.0), (36.0, 176.0))],
+    box=(55.5, 129.5, 176.0, 250.0, 6.0),             # square u0, u1, v0, v1 and the white cross between its quarters
+    instruments=dict(u0=-157.5, u1=86.5, base=118.0, cap=27.0))
+KLA_MODEL = dict(base=143.0, cap=20.5,                # "Nano Indenter(R) G200X" under the window (lip frame)
+                 parts=[("Nano Indenter", -253.0, 47.0), ("G200X", 90.0, 212.5)], reg=(57.5, 70.0, 155.0, 165.5))
+
+
+def _markings(lid_deg: float) -> dict:
+    """KLA's logo (wordmark, square and INSTRUMENTS) on the slant and "Nano Indenter(R) G200X" on the lip, as
+    printed layers MARK_T thick standing on the lid's outer faces; they turn with the lid."""
+    import sys
+    std = str(HERE.parents[1] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import markings as M
+    fy, lz, sy, tz = P["upper_front_y"], P["lip_top_z"], P["slant_top_y"], P["top_z"]
+    L = math.hypot(sy - fy, tz - lz)
+    d = (0.0, (sy - fy) / L, (tz - lz) / L)
+    n_slant = (0.0, -d[2], d[1])
+
+    def stroke(a, b, w=KLA_STROKE):
+        (x0, y0), (x1, y1) = a, b
+        ln = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = -(y1 - y0) / ln * w / 2, (x1 - x0) / ln * w / 2
+        pts = [(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)]
+        return M.outline_face([[pts[0]] + [("line", q) for q in pts[1:] + pts[:1]]])
+
+    def rect(u0, u1, v0, v1):
+        return M.outline_face([[(u0, v0), ("line", (u1, v0)), ("line", (u1, v1)), ("line", (u0, v1)), ("line", (u0, v0))]])
+
+    def fit(txt, u0, u1, base, cap, kind):
+        f = M.text_faces(txt, cap, "Liberation Sans", kind)
+        b = cq.Compound.makeCompound(f).BoundingBox()
+        f = M.text_faces(txt, cap, "Liberation Sans", kind, width_scale=(u1 - u0) / (b.xmax - b.xmin))
+        b = cq.Compound.makeCompound(f).BoundingBox()
+        return [fc.translate(cq.Vector(u0 - b.xmin, base, 0)) for fc in f]
+
+    lg = KLA_LOGO
+    word = [stroke(a, b) for a, b in lg["strokes"]]
+    ins = lg["instruments"]
+    word += fit("INSTRUMENTS", ins["u0"], ins["u1"], ins["base"], ins["cap"], "bolditalic")
+    u0, u1, v0, v1, gap = lg["box"]
+    um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+    box = [rect(u0, um - gap / 2, v0, vm - gap / 2), rect(um + gap / 2, u1, v0, vm - gap / 2),
+           rect(u0, um - gap / 2, vm + gap / 2, v1), rect(um + gap / 2, u1, vm + gap / 2, v1)]
+    slant_at = (0.0, fy, lz)
+    md = KLA_MODEL
+    lip = []
+    for txt, a, b in md["parts"]:
+        lip += fit(txt, a, b, md["base"], md["cap"], "bold")
+    r0, r1, rv0, rv1 = md["reg"]
+    reg = M.text_faces("\u00ae", rv1 - rv0, "Liberation Sans", "bold", halign="center", valign="center")
+    rb = cq.Compound.makeCompound(reg).BoundingBox()
+    sc = (rv1 - rv0) / (rb.ymax - rb.ymin)
+    reg = M.text_faces("\u00ae", (rv1 - rv0) * sc, "Liberation Sans", "bold", halign="center", valign="center")
+    lip += [fc.translate(cq.Vector((r0 + r1) / 2, (rv0 + rv1) / 2, 0)) for fc in reg]
+    lip_at = (0.0, fy, P["floor_z"])
+
+    def put(faces, at, normal):
+        return cq.Workplane("XY").add(M.printed(faces, at, normal, (1, 0, 0), MARK_T))
+
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return {
+        "enc_lid_logo_kla": Part(_rotate_lid(put(word, slant_at, n_slant), lid_deg), rgb(KLA_INK), "printed logo",
+                                 "enclosure", moves_with="lid", notes="KLA wordmark and INSTRUMENTS (markings=True)"),
+        "enc_lid_logo_square": Part(_rotate_lid(put(box, slant_at, n_slant), lid_deg), rgb(KLA_BOX), "printed logo",
+                                    "enclosure", moves_with="lid", notes="KLA's square, a white cross between its quarters"),
+        "enc_lid_model_name": Part(_rotate_lid(put(lip, lip_at, (0, -1, 0)), lid_deg), rgb(KLA_INK), "printed lettering",
+                                   "enclosure", moves_with="lid", notes="Nano Indenter(R) G200X (markings=True)"),
+    }
+
+
+def build_parts(config: str = "open", lid_deg: float | None = None, markings: bool = False) -> dict:
+    """lid_deg overrides the lid angle (for example 90 to match KLA's open render). markings=True adds KLA's logo
+    and the model name on the lid (printed layers)."""
     if config not in ("closed", "open", "load"):
         raise ValueError(config)
     lid = 0.0 if config == "closed" else P["lid_open_deg"]
@@ -498,6 +586,8 @@ def build_parts(config: str = "open", lid_deg: float | None = None) -> dict:
         lid = lid_deg
     parts = {}
     parts.update(_cabinet(lid, 0.0))
+    if markings:
+        parts.update(_markings(lid))
     parts.update(_struts(lid))
     parts.update(_isolator())
     parts.update(_frame())
@@ -506,11 +596,11 @@ def build_parts(config: str = "open", lid_deg: float | None = None) -> dict:
     return parts
 
 
-def compound(config: str = "closed") -> cq.Compound:
-    return cq.Compound.makeCompound([p.solid.val() for p in build_parts(config).values()])
+def compound(config: str = "closed", markings: bool = False) -> cq.Compound:
+    return cq.Compound.makeCompound([p.solid.val() for p in build_parts(config, markings=markings).values()])
 
 
-def build(source: str = "auto", config: str = "closed"):
+def build(source: str = "auto", config: str = "closed", markings: bool = False):
     """(cadquery.Workplane of the whole instrument, source used), as libcad.part() expects.
 
     KLA publishes no CAD for the G200X, so there is no vendor file: "vendor" raises, and "auto" and
@@ -519,7 +609,7 @@ def build(source: str = "auto", config: str = "closed"):
         raise FileNotFoundError("KLA publishes no CAD for the Nano Indenter G200X; only the reconstruction exists")
     if source not in ("auto", "drawing"):
         raise ValueError(source)
-    return cq.Workplane("XY").add(compound(config)), "drawing"
+    return cq.Workplane("XY").add(compound(config, markings)), "drawing"
 
 
 def _lid_parts(deg: float) -> list:
