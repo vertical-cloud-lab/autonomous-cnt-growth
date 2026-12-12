@@ -35,7 +35,7 @@ def main():
                     button_mm=round(2 * var.get("btn_r", 12.7), 1),
                     coupon_mm="x".join(str(v) for v in var.get("sub", (20.0, 20.0, 0.5))[:2]),
                     coupon_offset_mm=var.get("sub_dy", 0.0), forest=not minfo.get("bare", "bare" in str(spec.get("mesh"))),
-                    mesh=minfo.get("level", ""), iterations=res.get("convergence", {}).get("iteration", ""))
+                    mesh=minfo.get("level", ""), iterations=res.get("time", res.get("convergence", {}).get("iteration", "")))
         for r in csv.DictReader(zc.open()):
             for shape in ("square", "circle"):
                 rows.append(dict(meta, surface=r["surface"], shape=shape, size_mm=r["size_mm"],
