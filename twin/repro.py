@@ -284,33 +284,42 @@ def problems(fp: dict | None = None) -> list:
 # --------------------------------------------------------------------------------------------- provenance helpers
 def _git(*args, cwd=ROOT) -> str:
     try:
-        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30).stdout.strip()
+        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30).stdout.rstrip()
     except Exception:
         return ""
 
 
 # Code a row depends on: the twin, and the campaign run's virtual lab and engine that twin.recipe and the campaign70
-# engine import. A plan is made for one set of these trees; a slice refuses to run on another (twin/ci/twin_slices.py).
+# engine import. Outputs, documentation, tests and the CI and ORC tooling are not part of it, so committing rows, a
+# plan or a brief leaves the code tree unchanged. A plan is made for one code tree; a slice refuses to run on another
+# (twin/ci/twin_slices.py check-tree).
 CODE_PATHS = ("twin", "simulation/campaign")
+NOT_CODE = ("twin/out/", "twin/ci/", "twin/orc/", "twin/tests/", "twin/report/", "simulation/campaign/out/")
+
+
+def is_code(path: str) -> bool:
+    return not (path.startswith(NOT_CODE) or path.endswith((".md", ".png", ".svg", ".gif", ".mp4"))
+                or "__pycache__" in path)
+
+
+def code_tree(rev: str = "HEAD", cwd=ROOT) -> str | None:
+    """One hash for the code a row depends on at ``rev``: sha256 of ``git ls-tree -r`` over the code paths (mode,
+    blob hash and path of every code file), first 16 hex digits. Equal for two commits whose code is identical."""
+    ls = _git("ls-tree", "-r", rev, "--", *CODE_PATHS, cwd=cwd)
+    keep = [l for l in ls.splitlines() if "\t" in l and is_code(l.split("\t", 1)[1])]
+    if not keep:
+        return None
+    return hashlib.sha256("\n".join(keep).encode()).hexdigest()[:16]
 
 
 def code() -> dict:
-    """The commit, the tree hash of each code path at that commit (equal for two commits whose code is identical)
-    and whether any of it differed from the commit when the row was made (documentation and outputs aside)."""
+    """The commit, the code tree at that commit, and whether any code file differed from the commit when the row
+    was made (``dirty``: then the code tree does not describe the row's code)."""
     c = _git("rev-parse", "HEAD")
-    trees = {p: _git("rev-parse", f"HEAD:{p}") or None for p in CODE_PATHS}
     st = _git("status", "--porcelain", "--", *CODE_PATHS)
     dirty = [l[3:].strip() for l in st.splitlines() if l.strip()]
-    dirty = [p for p in dirty if not p.endswith(".md") and "/out/" not in p and "/__pycache__" not in p]
-    return dict(commit=c or None, trees=trees, code_tree=code_tree(trees), dirty=bool(dirty), dirty_files=dirty[:20])
-
-
-def code_tree(trees: dict | None = None) -> str | None:
-    """One hash for the code a row depends on: sha256 of the code paths' git tree hashes, first 16 hex digits."""
-    trees = trees if trees is not None else {p: _git("rev-parse", f"HEAD:{p}") or None for p in CODE_PATHS}
-    if not all(trees.values()):
-        return None
-    return hashlib.sha256(json.dumps(trees, sort_keys=True).encode()).hexdigest()[:16]
+    dirty = [p for p in dirty if is_code(p)]
+    return dict(commit=c or None, code_tree=code_tree(), dirty=bool(dirty), dirty_files=dirty[:20])
 
 
 def env_lock() -> dict:

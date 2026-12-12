@@ -439,17 +439,23 @@ def _lpt(est: list, n: int) -> list:
     return bins
 
 
-def plan(names: list, name: str, jobs: int | None = None, workers: int = 4, hours: float = 5.2) -> dict:
+def plan(names: list, name: str, jobs: int | None = None, workers: int = 4, hours: float = 5.2,
+         max_row_h: float | None = None) -> dict:
     """A slice plan: the experiments' runs without rows, packed into jobs of ``workers`` processes by LPT so each
-    job's work fits ``hours`` (by estimate), with the code tree the estimates belong to."""
+    job's work fits ``hours`` of wall time (by estimate), with the code tree the estimates belong to. A run whose
+    estimate exceeds ``max_row_h`` (default 90 % of ``hours``) can't finish in a job and is listed in ``too_long``
+    instead (ORC runs those with a longer limit)."""
     have = rows()
     tm = timings()
-    est = []
+    est, too_long = [], []
+    max_row_h = 0.9 * hours if max_row_h is None else max_row_h
     for n in names:
         for c in cfgs_of(n):
             rid = run_id(c)
-            if rid not in have:
-                est.append((rid, est_seconds(c, tm) or 3600.0))
+            if rid in have:
+                continue
+            s = est_seconds(c, tm) or 3600.0
+            (too_long if s > max_row_h * 3600.0 else est).append((rid, s))
     total = sum(s for _, s in est)
     if jobs is None:
         jobs = max(1, math.ceil(total / (workers * hours * 3600.0 * 0.85)))
@@ -457,6 +463,7 @@ def plan(names: list, name: str, jobs: int | None = None, workers: int = 4, hour
     p = dict(name=name, experiments=names, n_runs=len(est), est_core_h=round(total / 3600.0, 2),
              workers=workers, hours=hours, code_tree=R.code_tree(), commit=R.code()["commit"],
              made_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             too_long=[dict(run=r, est_h=round(s / 3600.0, 2)) for r, s in too_long],
              jobs=[dict(job=i, est_core_h=round(b[0] / 3600.0, 2),
                         est_wall_h=round(b[0] / 3600.0 / workers, 2), runs=b[1]) for i, b in enumerate(bins)])
     PLANS.mkdir(parents=True, exist_ok=True)
@@ -502,6 +509,7 @@ def main(argv) -> int:
     p.add_argument("--jobs", type=int, default=None)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--hours", type=float, default=5.2)
+    p.add_argument("--max-row-h", type=float, default=None)
     sub.add_parser("timings")
     sub.add_parser("size")
     p = sub.add_parser("one")
@@ -529,7 +537,7 @@ def main(argv) -> int:
         print(json.dumps(r))
         return 1 if r["failed"] else 0
     if a.cmd == "plan":
-        p = plan(a.experiments, a.name, a.jobs, a.workers, a.hours)
+        p = plan(a.experiments, a.name, a.jobs, a.workers, a.hours, a.max_row_h)
         print(json.dumps({k: v for k, v in p.items() if k != "jobs"} | dict(n_jobs=len(p["jobs"]))))
         return 0
     if a.cmd == "timings":
