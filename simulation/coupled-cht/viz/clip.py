@@ -57,9 +57,10 @@ def build(run: str):
     rd = RUNS / run
     xyz, parts = read_mesh(rd / "solid" / "all.msh")
     gap = set(parts.get("GAP", []))
-    sid = np.array([n for n in sorted(xyz) if abs(xyz[n][1]) < 4.0 and n not in gap])
-    SP = np.array([xyz[n] for n in sid])
     frames = ccx.read_frd(rd / "solid" / "solid.frd")["NDTEMP"]
+    have = frames[0][1]  # CalculiX writes only nodes that belong to elements
+    sid = np.array([n for n in sorted(xyz) if abs(xyz[n][1]) < 4.0 and n not in gap and n in have])
+    SP = np.array([xyz[n] for n in sid])
     st = np.array([0.0] + [t for t, _ in frames])
     T0 = 295.15
     sT = np.array([np.full(len(sid), T0)] + [np.array([v[n][0] for n in sid]) for _, v in frames]) - 273.15

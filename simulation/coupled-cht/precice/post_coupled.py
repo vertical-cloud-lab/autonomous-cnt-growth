@@ -49,8 +49,21 @@ LIMITS = {
 }
 # run 1's one-way heat-up at the same recipe (H2/Ar 60/40, 1200 sccm, 950 C, 100 C/min, forest, dt 20 s):
 # simulation/thermal-fea/out/cell/coarse/heatup_950_dt20.json, history (commit f041611)
-RUN1_HEATUP = {60: (102.9, 22.1, 30.3, None), 300: (449.9, 28.2, 75.3, None), 600: (776.5, 59.9, 130.1, 43.1),
-               900: (778.2, 76.9, 125.7, 60.4), 1200: (778.4, 80.6, 124.8, 70.2), 1800: (778.5, 83.0, 124.4, 79.1)}
+RUN1_HEATUP = {  # t_s: (substrate center C, glass max C, heater W, PEEK C, glass max-min K)
+    60: (102.9, 22.1, 30.31, 22.1, 0.1), 120: (195.0, 22.6, 41.32, 22.4, 0.6), 180: (284.7, 23.7, 52.3, 23.1, 1.6),
+    240: (370.3, 25.5, 63.75, 24.2, 3.2), 300: (449.9, 28.2, 75.31, 25.9, 5.7), 360: (526.1, 32.1, 90.12, 28.2, 9.3),
+    420: (602.1, 37.2, 106.14, 31.0, 14.0), 480: (675.2, 43.8, 124.09, 34.5, 20.0),
+    540: (745.7, 51.8, 143.89, 38.7, 27.3), 600: (776.5, 59.9, 130.13, 43.1, 34.7),
+    660: (777.8, 65.9, 127.8, 47.1, 40.0), 720: (778.0, 70.2, 127.01, 50.9, 43.8),
+    780: (778.1, 73.2, 126.44, 54.4, 46.2), 840: (778.2, 75.4, 126.0, 57.6, 47.9),
+    900: (778.2, 76.9, 125.67, 60.4, 49.0), 960: (778.3, 78.1, 125.41, 62.9, 49.7),
+    1020: (778.3, 78.9, 125.2, 65.0, 50.1), 1080: (778.4, 79.6, 125.04, 67.0, 50.4),
+    1140: (778.4, 80.1, 124.91, 68.7, 50.5), 1200: (778.4, 80.6, 124.81, 70.2, 50.6),
+    1260: (778.4, 80.9, 124.73, 71.5, 50.5), 1320: (778.4, 81.2, 124.67, 72.7, 50.4),
+    1380: (778.4, 81.5, 124.62, 73.7, 50.3), 1440: (778.5, 81.8, 124.58, 74.7, 50.3),
+    1500: (778.5, 82.0, 124.54, 75.6, 50.1), 1560: (778.5, 82.2, 124.51, 76.4, 50.0),
+    1620: (778.5, 82.4, 124.49, 77.1, 49.9), 1680: (778.5, 82.6, 124.47, 77.8, 49.7),
+    1740: (778.5, 82.8, 124.45, 78.5, 49.6), 1800: (778.5, 83.0, 124.44, 79.1, 49.5)}
 
 
 def read_mesh(path: Path):
@@ -139,6 +152,8 @@ def post(name: str, run_dir: Path | None = None) -> dict:
     for a, b in zip(hist, hist[1:]):
         dt = (b["t_s"] - a["t_s"]) / 60.0
         b["glass_ramp_C_per_min"] = round((b["glass"]["mean"] - a["glass"]["mean"]) / dt, 2) if dt > 0 else None
+        b["glass_center_ramp_C_per_min"] = (round((b["glass"]["center_vac"] - a["glass"]["center_vac"]) / dt, 2)
+                                            if dt > 0 else None)
     info = json.loads((run / "run.json").read_text()) if (run / "run.json").exists() else {}
     last = hist[-1] if hist else {}
     worst = {}
@@ -155,17 +170,22 @@ def post(name: str, run_dir: Path | None = None) -> dict:
                               source=LIMITS["glass_max"][1])
     ramp = max((h.get("glass_ramp_C_per_min") or 0) for h in hist) if hist else None
     worst["glass_ramp_C_per_min"] = dict(max=ramp, limit=3.0, source=LIMITS["glass_ramp_C_per_min"][1])
+    cr = max((h.get("glass_center_ramp_C_per_min") or 0) for h in hist) if hist else None
+    worst["glass_center_ramp_C_per_min"] = dict(max=cr, limit=3.0, run1_max=8.0, source=LIMITS["glass_ramp_C_per_min"][1]
+                                                + "; run 1's 8.0 is the same measure (vacuum-face center)")
     cmp = []
     for h in hist:
         t = int(round(h["t_s"]))
         if t in RUN1_HEATUP:
-            s, g, q, pk = RUN1_HEATUP[t]
+            s, g, q, pk, gdt = RUN1_HEATUP[t]
             cmp.append(dict(t_s=t, substrate_C=(h["substrate"]["center"], s), glass_max_C=(h["glass"]["max"], g),
+                            glass_dT_K=(round(h["glass"]["max"] - h["glass"]["min"], 1), gdt),
                             heater_W=(h["heater_W"], q), peek_C=(h["seals"]["connector_peek"], pk)))
     res = dict(name=name, spec=info.get("spec"), solid=info.get("solid"), launch=info.get("launch"),
                frames=len(hist), t_end_s=last.get("t_s"), last=last, worst=worst, vs_run1=cmp,
                history=[{k: h[k] for k in ("t_s", "heater_W", "substrate", "glass", "seals", "gasket_joint_max")}
-                        | {"glass_ramp_C_per_min": h.get("glass_ramp_C_per_min")} for h in hist],
+                        | {"glass_ramp_C_per_min": h.get("glass_ramp_C_per_min"),
+                           "glass_center_ramp_C_per_min": h.get("glass_center_ramp_C_per_min")} for h in hist],
                notes="two-way: OpenFOAM gas (buoyantSimpleFoam per window) <-> CalculiX solids with cavity radiation "
                      "(exact view factors), preCICE serial-implicit; run 1 (one-way) used assumed convection on the "
                      "gas-wetted faces and the same CalculiX solid model")
