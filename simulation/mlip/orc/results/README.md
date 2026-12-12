@@ -241,7 +241,8 @@ the runner's rows are [`../../results/csupply_grid.md`](../../results/csupply_gr
   4 C/ps, the only feed where both seeds reached 60 C: 8 (1100 K) and 11 (1300 K) atoms in networks, and 2
   dissolved atoms at both temperatures.
 - **GRACE-2L-OMAT** at 1 C/ps: networks +5 and +3 against DeepCNT-22, within the spread; dissolved −3 at
-  1100 K and +4 at 1300 K, just beyond the 2-atom spread and in opposite directions.
+  1100 K and +4 at 1300 K, just beyond the 2-atom spread and in opposite directions. By the same rule this
+  goes in the report too, for dissolved carbon only.
 - **ORB-v3-c-inf-MPA** at 1 C/ps: 28 and 16 more atoms in networks and 8 and 4 fewer dissolved than
   DeepCNT-22, outside the spread at both temperatures. By the README's rule this goes in the report: with
   ORB-v3-c-inf-MPA, more of the carbon forms networks and less dissolves, so the J1 numbers depend on the
