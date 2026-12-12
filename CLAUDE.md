@@ -101,10 +101,13 @@ data, and **never print the Pi's hostname, the tailnet name, an IP or a MAC addr
 
 ## Vendor CAD
 
-Every run starts with the private `vertical-cloud-lab/cnt-vendor-cad` cloned into the gitignored
-`cad/vendor-cache/<vendor-slug>/<part-number>/` (read-only deploy key). Use those files for fit and
-fidelity checks; never commit, upload, quote or publish them, and render with one only if its maker's
-terms allow. To add files, list them in `cad/library/MANUAL_DOWNLOADS.md` for Sterling's local session.
+Every run starts with the lab's private `vertical-cloud-lab/vendor-cad` cloned into the gitignored
+`cad/vendor-cache/<vendor-slug>/<part-number>/`. Check it before signing in anywhere. Use those files for fit and
+fidelity checks; never commit them to this repo, upload, quote or publish them, and render with one only if its maker's
+terms allow. To add CAD you downloaded: put it in `cad/vendor-cache/<vendor-slug>/<part-number>/`, add a line to
+its `MANIFEST.md` (part, source URL, date, sha256), then `git -C cad/vendor-cache pull --rebase`, commit and
+`git -C cad/vendor-cache push`. It's the lab-wide private `vertical-cloud-lab/vendor-cad`, shared with other lab repos;
+never force-push.
 
 **Lesker sign-in** (`LESKER_USERNAME` / `LESKER_PASSWORD`): Sterling's Kurt J. Lesker account, for downloading
 VacuCAD STEP/DXF files from Lesker part pages ("Log in to download files"). Sign in through the headed browser
@@ -118,9 +121,7 @@ vendor CAD hosted on traceparts.com (Swagelok and other catalogs). Same rules as
 browser on the Pi tunnel, values read from the environment inside the script and typed with
 `xdotool type --file -`, never printed, passed as arguments or screenshotted in a filled form. TraceParts uses
 MTCaptcha; if one appears, stop and report it (never solve it). Files go to
-`cad/vendor-cache/<vendor-slug>/<part>/` for checks only. To get new files into the private cache, hand them to
-Sterling's local session encrypted, as the Lesker run (issue 45) did: `tar` + `age` to the transcript recipient
-key, attached to a pre-release, never uploaded unencrypted.
+`cad/vendor-cache/<vendor-slug>/<part>/` for checks only. Add new files to the cache as above.
 
 **MKS sign-in** (`MKS_USERNAME` / `MKS_PASSWORD`): Sterling's mks.com account, for CAD on MKS Instruments product pages
 (Baratron manometers, valves, gauges). Same rules as the Lesker and TraceParts sign-ins: headed browser on the Pi
