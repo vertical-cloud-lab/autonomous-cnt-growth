@@ -232,19 +232,22 @@ def _num(t: str) -> float:
 
 
 def stock_dims(item: str) -> tuple | None:
-    """Raw stock's size in mm from the BOM's wording (inches): 'A x B x C in.', 'A x B in. x L ft', 'A x B in., L ft',
-    'T in. (stock A x B in.)', 'T in., A x B in.'. None when the line is not stock or gives no size."""
+    """Raw stock's size in mm from the BOM's wording: in inches 'A x B x C in.', 'A x B in. x L ft', 'A x B in., L ft',
+    'T in. (stock A x B in.)', 'T in., A x B in.'; in mm 'A x B x C mm', 'T mm, A x B mm' (foil). None when the line
+    is not stock or gives no size."""
     t = item.replace("\u00d7", "x")
-    if not re.search(r"\b(stock|bar|sheet|plate|rod|block|polycarbonate|acrylic)\b", t, re.I):
+    if not re.search(r"\b(stock|bar|sheet|plate|rod|block|foil|polycarbonate|acrylic)\b", t, re.I):
         return None
-    pats = [(rf"{NUM}\s*x\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2])),
-            (rf"{NUM}\s*x\s*{NUM}\s*in\.?,?\s*x?\s*{NUM}\s*ft", lambda g: (g[0], g[1], 12 * g[2])),
-            (rf"{NUM}\s*in\.?,?\s*\(?stock\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2])),
-            (rf"{NUM}\s*in\.?,\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2]))]
-    for pat, f in pats:
+    pats = [(rf"{NUM}\s*x\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2]), 25.4),
+            (rf"{NUM}\s*x\s*{NUM}\s*in\.?,?\s*x?\s*{NUM}\s*ft", lambda g: (g[0], g[1], 12 * g[2]), 25.4),
+            (rf"{NUM}\s*in\.?,?\s*\(?stock\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2]), 25.4),
+            (rf"{NUM}\s*in\.?,\s*{NUM}\s*x\s*{NUM}\s*in", lambda g: (g[0], g[1], g[2]), 25.4),
+            (rf"{NUM}\s*x\s*{NUM}\s*x\s*{NUM}\s*mm", lambda g: (g[0], g[1], g[2]), 1.0),
+            (rf"{NUM}\s*mm,\s*{NUM}\s*x\s*{NUM}\s*mm", lambda g: (g[0], g[1], g[2]), 1.0)]
+    for pat, f, unit in pats:
         m = re.search(pat, t)
         if m:
-            d = sorted((25.4 * v for v in f([_num(x) for x in m.groups()])), reverse=True)
+            d = sorted((unit * v for v in f([_num(x) for x in m.groups()])), reverse=True)
             if d[0] > 0 and d[2] > 0:
                 return tuple(d)
     return None
