@@ -147,3 +147,90 @@ use `threads=True` for fit checks and close-ups.
 count as at d21dda8. On the same 22 parts, `check_mating.py` passes 21 (SS-400-3 explained, 4 of 10 features excepted,
 as before), and `check_dimensions.py` passes SS-400-3 (19 dimensions, worst 0.073 mm); the other 21 have no dimension
 checks.
+
+## Fittings and flanges (second pass)
+
+`build(threads=True)` on 12 Swagelok fittings and valves, 3 Lesker parts and the MKS 0248D valve's Swagelok ends,
+2026-12-12 (commits bcd1861, 79c0d34 and 0db2200). The default build of each is unchanged, and the fidelity checks give
+the same result before and after: none of these parts' `build_kwargs` asks for threads, and only three of them have a
+maker's file cached. The MKS valve passes before and after. C41411000 and AGV0250PVIF already failed the issue 48 gates
+at 556e567, for misses that have nothing to do with threads (features the reconstructions leave out or draw
+differently, which their `fidelity_note`s describe), and they fail with identical numbers after; their threads stay
+out of the check, since Lesker's files draw the holes plain.
+
+**The shared pieces.**
+
+- `swagelok/_swagelok.py`: `tube_port(..., threads=False)`. With `threads=True` it draws the stub with
+  `port_body_helix` and the nut with `nut_helix` instead of the 60 deg rings; these generalize SS-400-3's own
+  `_stub_helix` and `_nut_helix` (SS-400-3 itself is untouched). Also `ext_thread_helix` and `locknut_helix` (the
+  bulkhead and panel threads), `npt_male_helix`, `thread_forms` and `threads_module` (threads.py is imported only when a
+  part asks for threads). `swagelok/_dp.py` passes `threads` to both tube ends and the bottom's mounting holes.
+- `threads.py`: taper threads. `tooth_tapered` carries the tooth's section along conical helices, one set per turn (on a
+  cone a turn is not a translate of the last); `npt(tpi, e0)` is the ASME B1.20.1 basic form; `tapered_external_cutter`
+  is `external_cutter` on a taper, with the root trimmed by the minor cone and the flanks square to the axis.
+
+**The forms.**
+
+- 7/16-20 UNF (all the 1/4 in. tube ends) and 3/4-20 UNEF (SS-CHS8-1-3's 1/2 in. ends): the rings' own profile, as
+  SS-400-3 draws it: crest flat P/8, 60 deg flanks, crest and root on the rings' diameters (inside the B1.1 class 2A
+  ranges on the body, 2B on the nut).
+  The nut's root flats sit on the body's helix, so its ridges stay half a pitch from the body's crests wherever it is
+  turned to. Every threaded build was checked for overlap between the body and each nut and ferrule: 0.000 mm3
+  (finger-tight; SS-400-9 and SS-CHS8-1-3 also with the nuts made up, 1-1/4 turns: 0.000 mm3).
+- 1/8-27 NPT (SS-400-1-2): ASME B1.20.1 basic form, 60 deg with the flanks square to the axis, thread height 0.8 P,
+  crest and root truncated 0.033 P (flats 0.036 mm wide), pitch diameter E0 = 0.36351 in. at the thread's end, so the
+  major diameter is 9.986 mm there and 10.608 mm at L4 (0.392 in.), on the 1:16 taper. Complete threads over the whole
+  L4 (the standard's imperfect and vanish threads past L2 are not drawn), and a 45 deg chamfer at the end from 0.35 mm
+  under the minor diameter. The default's rings put their crest cone at 0.405 in. at the large end, 0.32 mm under the
+  standard major diameter at the thread's end; the threaded variant follows the standard, which is most of its +1.2 %
+  volume.
+- Tapped holes (M5 x 0.8 in the DP valves and C41411000, M8 x 1.25 in AGV0250PVIF): ISO 68-1 basic internal profile
+  (crest flat P/4 at the minor diameter, root flat P/8 at the major), cut as a helical groove from the bore as drawn
+  (a tap drill inside the 6H minor-diameter range, or the maker's minor diameter), over the hole's drawn depth to its
+  flat floor. The crests are the bore's own cylinder.
+- HSS25028125P-7: 1/4-28 UNF, ASME B1.1 basic profile on the set screw and on the nut, as the HBS bolt sets above. The
+  set screw is threaded end to end and the groove runs out through its 45 deg end chamfers. Both basic profiles share
+  one helix, so the flanks touch line to line (overlap 0.000 mm3).
+- Hand: right everywhere (no maker says otherwise). Phase: not fitted anywhere, since no cached file draws a helix
+  (Swagelok's parts other than SS-400-3 have no file; Lesker's files draw these holes plain); each docstring says where
+  the crest or root flat crosses +X.
+
+| Part | Threads drawn (form, size, pitch, length) | Default unchanged | Fidelity before → after | Build s, default → threads=True |
+|---|---|---|---|---|
+| swagelok/SS-400-1-2 | 1/8-27 NPT external (ASME B1.20.1 basic, 1:16 taper), 9.96 mm; 7/16-20 UNF body stub 8.68 mm and nut 7.46 mm | yes | not compared → not compared | 0.7 → 16.5 |
+| swagelok/SS-400-4 | 7/16-20 UNF on four ports: body 8.68 mm, nut 7.46 mm each | yes | not compared → not compared | 2.0 → 24.5 |
+| swagelok/SS-400-9 | 7/16-20 UNF on two ports: body 8.68 mm, nut 7.46 mm each | yes | not compared → not compared | 0.9 → 10.3 |
+| swagelok/SS-400-61 | 7/16-20 UNF on two ports (8.68 / 7.46 mm), panel thread 12.23 mm, locknut 5.62 mm | yes | not compared → not compared | 1.5 → 21.8 |
+| swagelok/SS-4C-1_3 | 7/16-20 UNF on two ports: body 8.68 mm, nut 7.46 mm each | yes | not compared → not compared | 1.4 → 14.3 |
+| swagelok/SS-4FW-7 | 7/16-20 UNF on two ports: body 8.68 mm, nut 7.46 mm each | yes | not compared → not compared | 1.4 → 14.0 |
+| swagelok/SS-SS4 | 7/16-20 UNF on two ports (8.68 / 7.46 mm), panel thread 9.31 mm, panel nut 4.60 mm (as the rings) | yes | not compared → not compared | 2.9 → 23.4 |
+| swagelok/SS-CHS8-1-3 | 3/4-20 UNEF on two 1/2 in. ports: body 9.36 mm, nut 10.29 mm each | yes | not compared → not compared | 1.4 → 20.1 |
+| swagelok/6LVV-DPLS4 | 7/16-20 UNF on two tube ends (8.68 / 7.46 mm); 4 x M5 x 0.8 mounting holes, 6.35 mm deep | yes | not compared → not compared | 1.6 → 22.0 |
+| swagelok/6LVV-DPS4-C | as 6LVV-DPLS4 | yes | not compared → not compared | 1.4 → 16.8 |
+| swagelok/6LVV-DPS4-CM-2 | as 6LVV-DPLS4 | yes | not compared → not compared | 1.9 → 17.5 |
+| swagelok/6LVV-DPS4-O | as 6LVV-DPLS4 | yes | not compared → not compared | 1.5 → 17.0 |
+| kurt-j-lesker/HSS25028125P-7 | 1/4-28 UNF (ASME B1.1 basic): set screw 31.75 mm (full length), nut 5.56 mm | yes | not compared → not compared | 0.2 → 14.3 |
+| kurt-j-lesker/C41411000 | 4 x M5 x 0.8 internal (ISO basic) from the 4.124 bore, 17.0 mm deep | yes | FAIL → FAIL (identical results; pre-existing misses unrelated to threads) | 7.0 → 24.2 |
+| kurt-j-lesker/AGV0250PVIF | 8 x M8 x 1.25 internal (ISO basic) from the 6.8 tap drill, 12.0 mm deep | yes | FAIL → FAIL (identical results; pre-existing misses unrelated to threads) | 2.5 → 17.7 |
+| mks-instruments/0248D-10000SV | 7/16-20 UNF on its two Swagelok ends (SS-400-1-2ST stub 10.1 mm, hex to end; SS-402-1 nut 7.46 mm) | yes | pass → pass (same numbers) | 2.3 → 15.4 |
+| swagelok/SS-400-3 (shared helper only) | none new (its own threads=True is unchanged) | yes | explained → explained (same numbers) | 1.6 (default) |
+
+"Default unchanged": volume, bounding box, face and solid counts of the default `build()` equal those at 556e567 (for
+C41411000 also its fidelity variant, `heights="cad", neck_od=45.0`). "Not compared": no maker's file is cached, so
+`check_fidelity.py` has nothing to compare. Build seconds are CPU seconds on the shared runner at a load average near 16,
+one process per family, so read them as upper bounds. All threaded builds are valid solids.
+
+**Not done, and why.**
+
+- FN-0275 and GA-0275 have no thread: the nipple's flanges carry clearance holes (the tapped face in their joint notes
+  is RF450X275's), and the gasket is a plain ring. RF450X275 and `_cf.tapped_holes` were outside this pass's folders.
+- ASVQF25-24DC: the model draws only the bonnet screws' heads; the six M5 holes and the screws' shanks are not
+  modeled, so there is no thread to draw without adding new features.
+- QF-SSC-ALM: Lesker's file draws the M8 bolt plain and gives no thread length, and below the ISO-F face the bolt is
+  drawn at the 6.8 tap drill so it never overlaps the tapped part; a threaded bolt needs the mating hole's phase too.
+- C41411000's Rp 1/8 inlet and the DP valves' 1/8 NPT air inlet stay plain bores: Whitworth's rounded crests and roots,
+  and internal taper threads, are not in threads.py yet.
+- VCR: none of the listed parts has a VCR end. The four 6LVV-DP*S4 valves have 1/4 in. Swagelok tube-fitting ends, and
+  so does mks-instruments/0248D-10000SV (SS-400-1-2ST bodies, by its own part.yaml); both got those threads instead.
+- The MKS valve's default draws each stub plain at the nominal 7/16 in., which overlaps the shared ring nut's ridges by
+  52 mm3 per end; the default stays as it is (this pass changes no default), and the threaded variant has no overlap.
