@@ -13,13 +13,13 @@ release notes).
   a reorder point for every stocked item, byu-vcl's used-equipment rule, cost per forest and per dataset, a figure by
   year (autonomous against conventional), an API for children 4 and 6, and a `twin/PORTING.md` section. Branch
   `claude/twin-econ` off `claude/video-v3`, [PR 74](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/74).
-- **Changed** (commits bec1b54, 839fc36, 7a967d0 and 04ccab3, with merges of the base):
+- **Changed** (commits bec1b54, 839fc36, 7a967d0, 04ccab3, c6260c5 and 8c23c72, with merges of the base):
   - `twin/supply.py`: byu-vcl's market (drift, volatility and shocks; helium shocks matched to USGS), office delay,
     reorder rule and used-equipment rule, for gases, wafers, evaporator charges, liners and crystals, carriers and
     indenter tips.
   - `twin/econ.py`: the four categories per year and per tested forest; labor by role and task; parts per maintenance
     task and failure mode from `operations/`; capital from `bom/bom.csv`; F&A reported apart. It reads child 1's
-    INTERFACES v0.2 ledger windows and per-event records, and has `run_cost` and `cell_minute_cost` for child 4.
+    INTERFACES v0.2 ledger windows and per-event records, and has `run_cost` (the facility's fidelity names) and `cell_minute_cost` for child 4.
   - `twin/econ_campaign.py`: runs child 1's engine over seeds and years and costs each year.
   - `twin/econ_figures.py`: the two figures, and the helpers child 6 can use.
   - `twin/prices.csv` (54 prices, 26 estimates), `twin/ECON.md`, a `twin/PORTING.md` section, `twin/tests/test_econ.py`
@@ -30,12 +30,14 @@ release notes).
 - **Found:**
   - A steady year (the operations model's): $29 a tested forest ($21 to $40) in the autonomous lab with either substrate
     route, and $229 ($188 to $339) by hand. Labor is $161 of the $229 by hand; capital is $10 of the $29.
-  - Child 1's engine at 2efb9c4, 16 seeds over 10 years: $34, $30, $29 and $29 a tested forest in years 1, 2, 5 and 10
+  - Child 1's engine at 2efb9c4, and again at 6b2c45d with the same results, 16 seeds over 10 years: $34, $30, $29 and $29 a tested forest in years 1, 2, 5 and 10
     in the autonomous lab, and $192, $180, $185 and $183 by hand. Over ten years that is $29.61 against $184.02: 11
     times as many forests for 1.8 times the cost.
   - The per-event records and the ledger windows give the same year within 0.01 %.
   - Making substrates beats buying them: $6.74 a coupon from the cleanroom and $5.84 from the in-cell evaporator, with
     labor and capital, against $10.50 bought coated.
+  - With DEC-201's one 15 mm format (21 coupons a wafer), cleanroom coupons cost $3.85 each with labor, less than
+    the evaporator's $5.84, so the format decides which made route is cheaper (bears on DEC-202).
   - Used equipment: 20 of 34 lines pass byu-vcl's rule, with an expected saving of $41,303.
   - Reorder points: over 16 seeds and 5 years, no day short in either lab.
   - BYU's federal rate agreement gives a staff fringe of 48.5 %; byu-vcl had assumed 35 %.
@@ -56,7 +58,7 @@ release notes).
     and proposal manifests. The new `twin/econ_out` manifest passes.
 - **Next:** child 4 calls `run_cost`, and child 6 uses `cost_by_year` and the figure helpers. When child 1's engine
   changes, rerun the campaign (`python -m twin.econ_campaign --engine <checkout> --seeds 16 --years 10`).
-- **Time:** agent about 1 h (22:38 to 23:40 UTC), on porting, sourcing prices, the campaign (9 minutes of CPU),
+- **Time:** agent about 1.2 h (22:38 to 23:50 UTC), on porting, sourcing prices, the campaign (9 minutes of CPU),
   figures and the records; person hands-on 0 h.
 
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
