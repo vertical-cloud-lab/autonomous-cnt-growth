@@ -208,13 +208,11 @@ Every ORC result must be reproducible and its data kept, not just its summary.
      print either link or send it to ORC.
    - **ORC scratch and home** are working space, not the archive. A file counts as kept only when a copy with a matching sha256 is in one of the places above.
 4. **The path:** bundles come back over the session's existing `ssh orc` connection to the runner, in chunks that fit the runner's free disk (check `df` first), and are uploaded from the runner. Never put a token on ORC: its login nodes are shared, and command lines are visible there.
-5. **Publishing:**
-   - Zenodo deposits stay drafts (use the sandbox for a new pipeline). Publishing mints a permanent DOI, so that is Sterling's click.
-   - Hugging Face datasets are public the moment they are pushed, so scrub before pushing.
-6. **Scrub before anything leaves ORC:** no ORC username, home paths, numeric user id or full hostnames. Run the repo's scrub or scan on every bundle.
+5. **Publishing, no click needed:** review the data against byu-vcl `transcripts-archive/REVIEW.md` (lab members' and Sterling's names are fine), put `REVIEW.json` in the artifact, and dispatch `orc-data.yml` with `mode: publish`. It publishes only if the redaction gate passes, and otherwise leaves a draft. Past 50 GB, use `zenodo: false` with `hf_repo`.
+6. **Scrub before anything leaves ORC:** no ORC username, home paths, numeric user id, full hostnames or e-mail addresses (git author lines too; any e-mail fails the gate). Run the repo's scrub or scan on every bundle.
 7. **Report:** end each ORC report with a data table: what, size, sha256, and where each copy lives (repo path, Zenodo draft, Hugging Face, OneDrive).
 
-**Public archive workflow (2026-12-11):** `.github/workflows/orc-data.yml` (manual dispatch) calls the lab's `zenodo-dataset.yml` in the `orc-data` environment (never `byu-rc`). It decrypts the run's `*.age` artifacts with `ORC_DATA_AGE_IDENTITY`, checks them against `MANIFEST.csv`, and makes or updates an unpublished Zenodo dataset draft. `ZENODO_DATASET_TARGET` is `production`, but it only ever makes drafts: Sterling publishes on zenodo.org. After he publishes, rerunning with `mode: community` adds the record to the vcl community and, with `hf_repo`, pushes the same files to a public Hugging Face dataset under `vertical-cloud-lab`, but only if every file matches the published record.
+**Public archive workflow (2026-12-11):** `.github/workflows/orc-data.yml` (manual dispatch) calls the lab's `zenodo-dataset.yml` in the `orc-data` environment (never `byu-rc`). It decrypts the run's `*.age` artifacts with `ORC_DATA_AGE_IDENTITY`, checks them against `MANIFEST.csv`, and makes or updates a Zenodo dataset record (`ZENODO_DATASET_TARGET` is `production`), publishing it with `mode: publish` as in point 5.
 
 **Encryption rules for ORC bundles:**
 - **Actions artifacts** (the repo is public): encrypt each bundle to both keys, `age -r "$ORC_DATA_AGE_RECIPIENT" -r <transcript recipient>`. `ORC_DATA_AGE_RECIPIENT` is a repo variable.
