@@ -10,24 +10,12 @@ vendor_cad:
   terms: "Not fetched; drawn from the standard."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "92196A148.step", sha256: 5e4de5e218d0bd4c39df7c519498966c700c46ec9e8a546bb9e701010b3bab4b, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, -0.002, 4.595]}}
+    - {file: "92196A148.step", sha256: 5e4de5e218d0bd4c39df7c519498966c700c46ec9e8a546bb9e701010b3bab4b, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, -0.002, 4.595]}, build_kwargs: {threads: true, knurl: true}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ASME B18.3 No. 6 (agent-applied)", confidence: "medium"}
+  - {feature: "thread (build threads=True)", value_mm: "6-32 UNC right hand in McMaster's form: crest and root flats P/8, depth 3H/4, 60 deg flanks; phase 0.1462 (middle of the crest flat at +X); a 0.295 plain neck under the head, then the groove's floor runs out along a 25 deg cone", source: "ASME B1.1 profile (cad/library/standards/threads.py), form, phase and run-out fitted to McMaster's STEP (standards/fit_thread.py: flank angle 60.0 deg, flats P/8 within 0.005 mm)", confidence: high}
+  - {feature: "knurl on the head (build knurl=True)", value_mm: "45 straight V-grooves, 92.694 deg included, root radius 2.7267, the first centered 6.0 deg from +X, bounded by the head's chamfers", source: "McMaster's STEP, measured (the flank planes' intersections; cad/library/standards/knurls.py)", confidence: high}
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, 12.7], normal: [0, 0, 1]}
-fidelity:
-  exceptions:
-    - gates: [surface, volume]
-      face_types: [bspline]
-      region: [-1.853, 1.853, -1.853, 1.853, -0.01, 12.71]
-      what: the thread on the shank
-      kind: cosmetic
-      reason: McMaster's STEP draws the thread form as helical B-spline faces; the model draws the shank at the major diameter, so the file's thread flanks sit up to a thread depth inside ours and its volume is smaller by the thread's grooves
-    - gates: [surface]
-      face_types: [cone]
-      region: [-1.853, 1.853, -1.853, 1.853, -0.01, 1.5]
-      what: the thread's run-out cone under the head
-      kind: cosmetic
-      reason: McMaster's STEP starts the thread with a conical run-out just under the head, inside the major-diameter shank the model draws

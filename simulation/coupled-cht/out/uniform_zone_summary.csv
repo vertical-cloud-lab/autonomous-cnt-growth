@@ -1,5 +1,6 @@
 case,recipe,T_set_C,sccm,carrier,button_mm,coupon_mm,coupon_offset_mm,forest,mesh,iterations,heater_W,coupon_center_C,coupon_range_K,coupon_square_pm5K_mm,coupon_circle_pm5K_mm,coupon_square_pm10K_mm,coupon_circle_pm10K_mm,coupon_square_pm20K_mm,coupon_circle_pm20K_mm,carrier_square_pm5K_mm,carrier_circle_pm5K_mm,carrier_square_pm10K_mm,carrier_circle_pm10K_mm,carrier_square_pm20K_mm,carrier_circle_pm20K_mm
-byua_950_btn2_sic,500 H2 + 700 C2H4,950.0,1200.0,sic,50.8,20.0x20.0,0.0,False,coarse,3000.0,195.63,729.9,32.0,11.0,15.0,14.0,19.0,17.0,19.0,11.0,15.0,14.0,20.0,17.0,24.0
-byua_950_coarse_bare,500 H2 + 700 C2H4,950.0,1200.0,quartz,25.4,20.0x20.0,0.0,False,coarse,3000.0,130.18,778.6,59.7,8.0,12.0,12.0,18.0,15.0,19.0,8.0,12.0,13.0,18.0,15.0,21.0
-byua_950_sic,500 H2 + 700 C2H4,950.0,1200.0,sic,25.4,20.0x20.0,0.0,False,coarse,2000.0,173.61,729.4,41.0,10.0,12.0,13.0,18.0,16.0,19.0,10.0,12.0,14.0,19.0,16.0,22.0
-h2ar60_950_coarse,60 H2 + 40 AR,950.0,1200,quartz,25.4,20.0x20.0,0.0,True,coarse,3000.0,120.6,773.0,55.3,11.0,14.0,14.0,19.0,15.0,19.0,11.0,14.0,13.0,19.0,15.0,22.0
+byua_950_btn2_sic,500 H2 + 700 C2H4,950.0,1200.0,sic,50.8,20.0x20.0,0.0,False,coarse,3000,195.63,729.9,32.0,11.0,15.0,14.0,19.0,17.0,19.0,11.0,15.0,14.0,20.0,17.0,24.0
+byua_950_coarse_bare,500 H2 + 700 C2H4,950.0,1200.0,quartz,25.4,20.0x20.0,0.0,False,coarse,3000,130.18,778.6,59.7,8.0,12.0,12.0,18.0,15.0,19.0,8.0,12.0,13.0,18.0,15.0,21.0
+byua_950_sic,500 H2 + 700 C2H4,950.0,1200.0,sic,25.4,20.0x20.0,0.0,False,coarse,2000,173.61,729.4,41.0,10.0,12.0,13.0,18.0,16.0,19.0,10.0,12.0,14.0,19.0,16.0,22.0
+byua_950_sub10,500 H2 + 700 C2H4,950.0,1200.0,quartz,25.4,10x10,0.0,False,coarse,2000,130.54,778.1,7.5,9.0,9.0,9.0,9.0,9.0,9.0,9.0,10.0,14.0,20.0,15.0,21.0
+h2ar60_950_coarse,60 H2 + 40 AR,950.0,1200,quartz,25.4,20.0x20.0,0.0,True,coarse,3000,120.6,773.0,55.3,11.0,14.0,14.0,19.0,15.0,19.0,11.0,14.0,13.0,19.0,15.0,22.0

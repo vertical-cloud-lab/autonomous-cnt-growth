@@ -3,9 +3,22 @@
 ## Uniform zone against coupon size (for the substrate run, ping I)
 
 > [!NOTE]
-> **First converged case; this table will be updated.** These are steady 3D conjugate heat transfer results: gas flow
-> and heat, all the solids and radiation solved together in OpenFOAM `chtMultiRegionSimpleFoam`. Validation, the
-> mesh study and the stage variants (SiC carrier, 2 in. button, other coupon sizes) are still to come.
+> **Updated with five cases (23:10 UTC).** These are steady 3D conjugate heat transfer results: gas flow and heat,
+> all the solids and radiation solved together in OpenFOAM `chtMultiRegionSimpleFoam`. Still to come: the 2 in.
+> heater with a matching heated field, the 8-case sweep of the gas mixture, flow and set points, and the medium mesh.
+
+**For sizing coupons:** on the current 1 in. heater a 10 mm coupon is uniform to ±5 K over nearly all of its top
+(range 7.5 K); a 20 mm coupon is uniform to ±5 K only over its middle 8 mm square (range 59.7 K).
+
+| Case (heater at 950 °C, coupon centered; BYU recipe A unless noted) | Coupon center | Range | ±5 K square | ±5 K circle | ±10 K square | ±20 K square |
+|---|---|---|---|---|---|---|
+| 20 mm coupon, quartz carrier, 1 in. button (as drawn) | 778.6 °C | 59.7 K | 8 mm | 12 mm | 12 mm | 15 mm |
+| 20 mm coupon, SiC carrier | 729.4 °C | 41.0 K | 10 mm | 12 mm | 13 mm | 16 mm |
+| 20 mm coupon, SiC carrier, 2 in. button with the 1 in. heated field | 729.9 °C | 32.0 K | 11 mm | 15 mm | 14 mm | 17 mm |
+| 10 mm coupon, quartz carrier | 778.1 °C | 7.5 K | 9 mm | 9 mm | 9 mm | 9 mm |
+| 20 mm coupon with a 1 mm forest, run 1's H₂/Ar 60/40 recipe | 773.0 °C | 55.3 K | 11 mm | 14 mm | 14 mm | 15 mm |
+
+Sizes are tested in whole millimeters inside the coupon, so a 10 mm coupon can show at most 9 mm.
 
 [`uniform_zone.csv`](uniform_zone.csv) has one row per case, surface, shape and size:
 
@@ -21,7 +34,7 @@
 [`uniform_zone_summary.csv`](uniform_zone_summary.csv) gives the largest size that meets ±5, ±10 and ±20 K for each
 case.
 
-**First case:**
+**The first case (first row):**
 - Recipe: BYU recipe A (500 sccm H₂ + 700 sccm C₂H₄, 1200 sccm in total).
 - Heater layer at 950 °C, on the HeatWave 102746 1 in. button.
 - 44 × 32 × 1.6 mm quartz carrier with a bare 20 × 20 × 0.5 mm Si coupon, both centered on the button.
@@ -37,8 +50,8 @@ case.
   12.7 mm radius, so the carrier under them overhangs the heater.
 - **Heater:** 130.2 W.
 
-Run 1 (CalculiX, gas treated as still) gave the same 778.6 °C at the coupon center for its H₂/Ar case with a forest.
-The validation case that matches run 1's inputs is running now.
+Run 1 (CalculiX, gas treated as still) gave 778.6 °C at the coupon center for its H₂/Ar case with a forest; this
+model gives 773.0 °C for the same inputs (last row of the table above).
 
 **Convergence:** 3,000 iterations.
 - Over the last 200 iterations the coupon center moved 0.2 K and a corner probe 1.2 K.

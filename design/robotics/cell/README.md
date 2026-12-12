@@ -52,7 +52,7 @@ sample's inverse kinematics is checked.
 | Charging spot | pass | docked as MiR specifies: the four pads under the robot sit 5.4 mm inside the charger's contact strips (2.4 mm at MiR's worst docking error), the bumper 12.6 mm from the charger (9.6 mm worst); the charging plate's top (about 23 mm) under the robot's 25 mm ground clearance; 2,800 mm free in front; lane 2013 x 780 mm clear; 550 mm free each side; charger camera sees the docked robot: yes | MiR250 Specifications 2023: ground clearance 25 to 28 mm (p. 1), docking +/-3 mm (p. 4), 2,800 mm free in front (p. 5), 550 mm free each side (p. 8); MiRCharge 48V operating guide v1.3: pads on contacts 3 and 6 (pp. 17 to 19); gap over 1.5 mm; worked out in [`dock.py`](dock.py) (DEC-716) |
 | Consumables routes (people) | pass | 8 of 8 routes have a path at the clear width they need (table below) | 711 mm on foot (OSHA 1910.37(a)(3)); 860 mm with a cylinder hand truck (agent-proposed) |
 | Extinguisher distance | pass | farthest walk to an extinguisher 7.0 m | 9.1 m: NFPA 10 Table 6.3.1.1, a 10-B unit in an ordinary Class B hazard |
-| Planted faults | pass | 7 of 7 planted faults caught (table below) | each must make its check fail |
+| Planted faults | pass | 9 of 9 planted faults caught (listed in `out/checks.md`; `pads` and `centered` are new for the docking fix) | each must make its check fail |
 
 The full tables (cycle times, joints, the 20 closest approaches, MuJoCo, the consumables routing table and the
 planted faults) are in [`out/checks.md`](out/checks.md); the raw numbers in [`out/results.json`](out/results.json).
@@ -128,7 +128,7 @@ with a cylinder hand truck). The table is in [`out/checks.md`](out/checks.md#con
 | S4, CAD render | [-dZWbfJg10s](https://youtu.be/-dZWbfJg10s) | [sheet](out/clips/S4_cad_sheet.jpg) |
 | Cell overview, CAD render | [91M_zJVZ8vA](https://youtu.be/91M_zJVZ8vA) | [sheet](out/clips/overview_cad_sheet.jpg) |
 | Charging spot up close, CAD render | [Swgyo0bvYxo](https://youtu.be/Swgyo0bvYxo) | [sheet](out/clips/dock_cad_sheet.jpg) |
-| Charging spot up close, MuJoCo | [U1FC4qTf4gE](https://youtu.be/U1FC4qTf4gE) | [sheet](out/clips/dock_mujoco_sheet.jpg) |
+| Charging spot up close, MuJoCo | [3u3YUGUWGYU](https://youtu.be/3u3YUGUWGYU) | [sheet](out/clips/dock_mujoco_sheet.jpg) |
 
 Each sequence is shown twice with the same timeline and camera: as simulated in MuJoCo (the carrier where the
 physics put it) and as a CAD render of the meshes the collision check posed. Drives, waits and station moves play
