@@ -45,6 +45,7 @@ dimensions:
 features:
 - {feature: socket set screw used as a stud, source: S1, confidence: high}
 - {feature: hex socket and cup point, source: S9, confidence: medium}
+- {feature: 'thread helix (build threads=True)', source: 'ASME B1.1 basic profile (cad/library/standards/threads.py): 1/4-28 UNF right hand on the set screw end to end, running out through its 45 deg end chamfers; the nut gets the mating internal thread on the same helix (no overlap); the phase is not fitted, as Lesker has no model of this part', confidence: 'medium (form from the standard; position unchecked)'}
 joints:
 - {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, hardware: 6 x HSS25028125P-7, grip_mm: '12.700', past_nut_mm: '3.68',
   threads_past: '4.1', engagement: 9.00 of 9.53 thread (1.42 D), ok: 'yes'}

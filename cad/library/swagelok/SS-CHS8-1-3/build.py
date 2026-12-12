@@ -52,11 +52,22 @@ def m(z, r):
     return (1.5 * z, D_TUBE / 2 + 1.5 * (r - S.TUBE_OD / 2))
 
 
-def port_parts(s: float, advance: float = 0.0):
-    """Body stub, bore and [nut, front ferrule, back ferrule] of a 1/2 in. port along +Z, stop at z = s."""
-    th = S.thread_profile(s + FACE, s + SOCKET8, EXT_MAJ, EXT_MIN, S.PITCH, s + PHASE, external=True)
-    stub = S.revolve([(s + FACE - 0.6, 0.0), (s + FACE - 0.6, EXT_MIN)] + sorted(th, key=lambda p: p[0]) +
-                     [(s + SOCKET8, 0.0)])
+def port_parts(s: float, advance: float = 0.0, threads: bool = False):
+    """Body stub, bore and [nut, front ferrule, back ferrule] of a 1/2 in. port along +Z, stop at z = s. threads=True:
+    the stub's and the nut's 3/4-20 threads as right-hand helices (cad/library/standards/threads.py) with the rings'
+    own profile (crest flat P/8, 60 deg, the same diameters) and phase (crests at s + PHASE where the helix crosses the
+    port's local +X; the nut's root flats on the same helix)."""
+    if threads:
+        TH = S.threads_module()
+        ext, inn = S.thread_forms(S.PITCH, (EXT_MAJ, EXT_MIN), (INT_MIN, INT_MAJ))
+        phase = round((s + PHASE) % S.PITCH, 6)
+        stub = S.revolve([(s + FACE - 0.6, 0.0), (s + FACE - 0.6, EXT_MIN), (s + FACE, EXT_MIN), (s + FACE, EXT_MAJ),
+                          (s + SOCKET8, EXT_MAJ), (s + SOCKET8, 0.0)])
+        stub = stub.cut(TH.external_cutter(ext, round(s + FACE, 6), round(s + SOCKET8, 6), phase, "right", limit=False))
+    else:
+        th = S.thread_profile(s + FACE, s + SOCKET8, EXT_MAJ, EXT_MIN, S.PITCH, s + PHASE, external=True)
+        stub = S.revolve([(s + FACE - 0.6, 0.0), (s + FACE - 0.6, EXT_MIN)] + sorted(th, key=lambda p: p[0]) +
+                         [(s + SOCKET8, 0.0)])
     big, r_end = 20.0, EXT_MIN - 0.1
     stub = stub.intersect(S.revolve([(s, 0.0), (s, big), (s + SOCKET8 - (big - r_end), big), (s + SOCKET8, r_end),
                                      (s + SOCKET8, 0.0)]))
@@ -87,23 +98,29 @@ def port_parts(s: float, advance: float = 0.0):
     bk = S.revolve([(s + z, r) for z, r in (m(*p) for p in S.BACK_FERRULE)])
     if advance > 0:
         fr, bk = fr.cut(nut), bk.cut(nut)
+    if threads:                     # rings filled back to the minor diameter, countersink again, helical groove
+        nut = nut.fuse(TH.annulus(INT_MIN, INT_MAJ + 0.05, f, z_thr))
+        nut = nut.cut(S.zcone(2 * INT_MAJ + 0.2, 2 * INT_MIN, f - 0.01, 0.55))
+        nut = nut.cut(TH.internal_cutter(inn, round(f - 1.0, 6), round(z_thr, 6), phase, "right")).clean()
     return stub, bore, [nut, fr, bk]
 
 
-def drawing_z(advance: float = 0.0):
+def drawing_z(advance: float = 0.0, threads: bool = False):
     """The valve along Z (inlet -Z, outlet +Z), before the turn into the part frame."""
     parts = [S.body_hex(B_AF, *HEXES[0]), S.body_hex(B_AF, *HEXES[1]),
              S.zcyl(BARREL[0], BARREL[1] - 0.1, BARREL[2] - BARREL[1] + 0.2), S.zcyl(STEP[0], STEP[1] - 0.1, STEP[2] - STEP[1] + 0.2)]
     body = S.fuse(parts).cut(S.engraved_arrow(BARREL[0] / 2, length=9.0, width=4.0).rotate((0, 0, 0), (0, 0, 1), 180).translate(cq.Vector(0, 0, -3.2)))
     ports = []
     for ax in ((0, 0, -1), (0, 0, 1)):
-        stub, bore, nfs = port_parts(STOP, advance)
+        stub, bore, nfs = port_parts(STOP, advance, threads)
         ports.append((S._rot_to(stub, ax), S._rot_to(bore, ax), cq.Compound.makeCompound([S._rot_to(x, ax) for x in nfs])))
     return S.assemble(body, ports)
 
 
-def drawing(advance: float = 0.0) -> cq.Workplane:
-    return cq.Workplane().add(drawing_z(advance).rotate((0, 0, 0), (0, 1, 0), 90))
+def drawing(advance: float = 0.0, threads: bool = False) -> cq.Workplane:
+    """threads=True: both ports' 3/4-20 UNEF threads on the body and nuts as right-hand helices (port_parts); much
+    heavier, for close-ups and fit checks."""
+    return cq.Workplane().add(drawing_z(advance, threads).rotate((0, 0, 0), (0, 1, 0), 90))
 
 
 def _port(sign: int) -> dict:
@@ -127,9 +144,10 @@ DATUMS = {
 }
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", threads: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. threads=True: helical threads
+    (see drawing); the default keeps the rings."""
+    return S.lib_build(HERE, lambda: drawing(threads=threads), source)
 
 
 if __name__ == "__main__":
