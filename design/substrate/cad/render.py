@@ -37,9 +37,9 @@ VW, VH = W, H - TOP - BOT
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 INK, GRAY, EMPH = (26, 26, 26), (120, 120, 120), (0, 114, 178)
 V = M.V
-CUT = {"cross", "ext_nipple", "source_nipple", "source_adapter", "gate_valve", "gv_reducer", "turbo_reducer",
-       "ext_blank"}
-HIDE = {"view_flange", "top_flange"}   # the +y and top flanges would hide the inside
+CUT = {"cross", "source_cross", "ext_nipple", "gate_valve", "gv_reducer", "gv_spool", "turbo_reducer", "ext_blank",
+       "src_blank_px", "src_blank_nx", "source_flange"}
+HIDE = {"view_flange", "top_flange", "src_port_py", "src_viewport"}   # +y and top closures would hide the inside
 
 
 def commit() -> str:
@@ -158,13 +158,12 @@ def main():
     z_in1 = z_in0 + V["ll_ih"]
     hinge = (0.0, w_ / 2 + t_, z_in1)
     L = V["cross_ff"] / 2
-    xa = L + V["reducer_t"] + V["gv_ff"] + V["ll_in"] + 2 * t_
+    xa = M.x_loadlock() + V["ll_in"] + 2 * t_
     tray_len = V["n_pockets"] * V["pitch"] + 16
     z_rod = V["tray_z"] - V["tray_t"] / 2
     zc = V["tray_z"] - 0.8
     za = V["tray_z"] - V["tray_t"] - V["aperture_gap"]
-    zf = -L - V["adapter_t"] - V["src_ext_len"]
-    z_cru = zf + V["gun_h"] - 2.0
+    z_cru = M.source_frame()[2] - 2.0
 
     fe = [0.5, 0.7, 1.0, 1.4, 2.0, 1.0, 1.2, 0]   # example choices; the last pocket is the witness (0 = Si)
 
@@ -182,7 +181,7 @@ def main():
 
     segs = [
         (4, "Catalyst library evaporator (concept): e-beam, 8 coupons a batch, loaded by the cell's robot",
-         "10 in. CF cross, e-beam gun, HiPace 300 turbo, 4 in. gate valve, load lock",
+         "two 10 in. CF crosses (process over source), 4-pocket e-beam gun, HiPace 300, gate valve, load lock",
          lambda u: state(cam=("wide", "wide", u))),
         (7, "1. The robot sets 8 deposition carriers, coupons face down, into the open load lock",
          "6061 deposition carriers (44 x 32 mm, V-notches), 15 mm Si coupons",
@@ -243,9 +242,9 @@ def main():
         return dict(focal=tuple(focal), pos=tuple(np.array(focal) + d * dist))
 
     cams = {
-        "wide": cam((700.0, 0.0, 40.0), (0.18, 0.88, 0.45), 1800.0),
+        "wide": cam((700.0, 0.0, -160.0), (0.18, 0.88, 0.45), 2050.0),
         "lock": cam((560.0, 0.0, 0.0), (0.10, 0.62, 0.78), 640.0),
-        "chamber": cam((-20.0, 0.0, -150.0), (-0.62, 0.72, 0.30), 900.0),
+        "chamber": cam((-20.0, 0.0, -215.0), (-0.62, 0.72, 0.30), 1150.0),
     }
 
     pl = pv.Plotter(off_screen=True, window_size=(VW, VH))

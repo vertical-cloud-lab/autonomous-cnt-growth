@@ -270,15 +270,15 @@ def build(tray_x: float = 0.0, lid_open: bool = True, gate_open: bool = True) ->
         "10 in. CF six-way cross (source chamber)", opacity=0.35)
     zbf = zc - L                                                       # bottom flange's sealing face
     sf = _cyl(V["cf10_od"] / 2, V["cf10_t"], "z", (0, 0, zbf - V["cf10_t"]))
-    for cx, cy in ((0, 0), (-72, 42), (-72, -42), (0, 72)):
+    for cx, cy in ((0, 0), (-55, 45), (-55, -45), (30, 65)):   # indexer, HV, water, shutter
         sf = sf.union(_cyl(V["cf275_od"] / 2, 30.0, "z", (cx, cy, zbf - V["cf10_t"] - 30.0)))
     add("source_flange", sf, "stainless", COLORS["stainless"], "SB03", "10 in. CF multiport (indexer, HV, water, shutter)")
-    ft = _cyl(19.0, 110.0, "z", (-72, 42, zbf - V["cf10_t"] - 140.0)).union(
-        _cyl(19.0, 110.0, "z", (-72, -42, zbf - V["cf10_t"] - 140.0)))
+    ft = _cyl(19.0, 110.0, "z", (-55, 45, zbf - V["cf10_t"] - 140.0)).union(
+        _cyl(19.0, 110.0, "z", (-55, -45, zbf - V["cf10_t"] - 140.0)))
     add("src_feedthroughs", ft, "stainless", "#6c7a86", "SB19", "HV and water feedthroughs (source kit)")
     add("indexer_drive", _cyl(28.0, 150.0, "z", (0, 0, zbf - V["cf10_t"] - 180.0)), "stainless", "#2f3640", "SB22",
         "Pocket indexer: rotary feedthrough and stepper")
-    ped = _box(-60, 60, -55, 55, zb - 6.0, zb)
+    ped = _box(-60, 60, -50, 50, zb - 6.0, zb)
     for cx in (-45, 45):
         for cy in (-40, 40):
             ped = ped.union(_cyl(8.0, zb - 6.0 - zbf, "z", (cx, cy, zbf)))
@@ -296,14 +296,18 @@ def build(tray_x: float = 0.0, lid_open: bool = True, gate_open: bool = True) ->
     # viewport on +y (the melt, through a leaded-glass cover); -y spare
     add("src_viewport", _cyl(V["cf275_od"] / 2, 20.0, "y", (0, L + V["reducer_t"], zc)), "glass", COLORS["glass"],
         "SB14", "2.75 in. CF viewport with leaded-glass cover")
-    # source shutter: a paddle on a vertical shaft from the bottom flange at (0, 72), shown open at (-72, 72);
-    # turning the shaft 90 deg puts the paddle over the working pocket
-    zsh, ys = zp + 25.0, 72.0
-    paddle = _cyl(25.0, 1.5, "z", (-72.0, ys, zsh)).union(_box(-72.0, 0.0, ys - 4, ys + 4, zsh, zsh + 1.5)).union(
-        _cyl(3.2, zsh + 1.5 - zbf, "z", (0, ys, zbf)))
+    # source shutter: a paddle on a vertical shaft from the bottom flange at (30, 65), beside the gun. Closed, it
+    # covers the working pocket; open (shown) it has turned 90 deg clockwise, into the cross's -x/+y arms. A
+    # pivot at (0, 72) was tried first: there the open paddle cut into the walls where the arms meet (29 mm3)
+    zsh, (px, py) = zp + 25.0, (30.0, 65.0)
+    rr = math.hypot(px, py)
+    closed = math.degrees(math.atan2(-py, -px))
+    paddle = _cyl(25.0, 1.5, "z", (rr, 0, zsh)).union(_box(0, rr, -4, 4, zsh, zsh + 1.5))
+    paddle = paddle.rotate((0, 0, 0), (0, 0, 1), closed - 90.0).translate((px, py, 0)).union(
+        _cyl(3.2, zsh + 1.5 - zbf, "z", (px, py, zbf)))
     add("source_shutter", paddle, "stainless", COLORS["stainless"], "SB52", "Source shutter (open)")
-    add("shutter_drive", _cyl(25.0, 140.0, "z", (0, ys, zbf - V["cf10_t"] - 170.0)), "stainless", "#2f3640", "SB23",
-        "Shutter drive: rotary feedthrough, pneumatic")
+    add("shutter_drive", _cyl(25.0, 140.0, "z", (px, py, zbf - V["cf10_t"] - 170.0)), "stainless", "#2f3640", "SB23",
+        "Shutter drive: rotary feedthrough, 90 deg pneumatic")
     # aperture plate across the cross, 304 sheet with the 24 x 24 mm opening on the axis
     za = V["tray_z"] - V["tray_t"] - V["aperture_gap"]
     ap = _cyl(ri - 2.0, 1.5, "z", (0, 0, za - 1.5))
