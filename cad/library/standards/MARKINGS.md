@@ -8,8 +8,10 @@ accurate". This covers the labels half (lettering, logos, printed labels); threa
 - `text_faces(txt, cap_height, font, kind, tracking, positions, ...)`: flat glyphs laid out from the font file's own
   metrics (fontTools) and drawn by OpenCascade's font builder. Fonts are free metric matches of the usual CAD fonts
   (Liberation Sans for Arial and Helvetica, DejaVu Sans); `font_file()` fails loudly if one is missing.
-- `boxed_text(txt, boxes, font, kind)`: each letter stretched onto a measured box (from a maker's STEP or a scaled
-  photo), so size, spacing and weight follow the source even where the font is only a near match.
+- `boxed_text(txt, boxes, font, kind, slant, flat)`: each letter stretched onto a measured box (from a maker's STEP or
+  a scaled photo), so size, spacing and weight follow the source even where the font is only a near match. `slant`
+  shears each letter to an oblique's measured lean before boxing it; `flat` rebuilds the letters on true planes (the
+  stretch leaves B-spline surfaces, and the fidelity check's mating census looks for planes). Both are off by default.
 - `outline_face(contours)`, `rounded_rect()`: logo outlines from lines, arcs and splines.
 - `engrave_tool()` and `raised()` on a planar face; `rim_tool()` and `rim_text_tool()` on a cylindrical rim (each
   glyph turned to its own angle, the floors cut back to one true cylinder coaxial with the rim).
@@ -76,10 +78,21 @@ cited by URL in the part's `part.yaml`. All are drawn only with `markings=True` 
 | MTI OTF-1200X-S (`mti/OTF-1200X-S`) | the DANGER and WARNING/CAUTION label art on the front, the MTI badge on the lid plate and the OTF-1200X chrome letters | MTI's front product photo (Shopify CDN, 5712 x 3808) at its fitted scale, 5.64 px/mm | medium for layout and size; low for the pictograms, the small wording and the typefaces |
 | KLA Nano Indenter G200X (`kla/G200X`) | KLA INSTRUMENTS logo on the lid's slant; "Nano Indenter G200X" under the window | KLA's closed render `g200x-closed.jpg`, rectified through the fitted camera | medium for place and size (2 to 3 mm); low for stroke shapes and typeface |
 | NETZSCH TMA 512 Hyperion (`netzsch/TMA512-Hyperion-Supreme`) | "TMA 512 Hyperion" and the NETZSCH wordmark under the screen | NETZSCH's product render, scaled from the bezel's edges | medium (1.5 mm); low for the typefaces |
+| Thorlabs DRV225 (`thorlabs/DRV225`) | the motor maker's name "LinEng" raised 0.2 mm on the damper's back face, an oblique | Thorlabs' STEP (private cache): each letter's box, the baseline, the lean and the height measured; Liberation Sans regular sheared and fitted to the boxes (`boxed_text(slant=..., flat=True)`) | high for size, place, lean and height; medium for the letterforms (worst 0.099 mm, at the tip of the g's tail) |
+
+DRV225 is the one Part B part with the maker's STEP to check against, so its `part.yaml` now compares the marked variant
+(`build_kwargs: {markings: true}`) and its lettering exception is gone: mating 25 of 25 (was 20 of 25, 5 excepted),
+envelope worst 0.002 mm (was 0.100: the lettering was missing), surface max on mating faces 0.099 mm (the lettering's
+tops are now inside the 0.1 mm gate), volume unchanged. Its status stays FAIL, for the reason it had before: the model
+is solid where the actuator has its motor, lead screw and label pockets (volume +13.58 %, internal faces).
+`check_mating.py thorlabs/DRV225` passes 25 of 25 with none excepted.
 
 Not done, with why:
 
 - Robotiq Hand-E: its STEP engraves lettering on the body (seen in the cached file), but there was no time left to
   model it in this run.
-- Universal Robots UR arms, Swagelok hex stamps, Lesker flange and valve markings, HeatWave Labs and other Thorlabs
-  engraving: not reached in this run, so no source was checked; nothing is drawn.
+- Thorlabs KAD11F: its STEP's lettering is 0.003 mm deep, below what any gate can see; left out.
+- Swagelok SS-400-3: the cached STEP has no stamps on its hex (119 faces, all form). Universal Robots: the cache
+  holds collision meshes only. Robotiq's coupling: no lettering found in its STEP.
+- Lesker flange and valve markings, HeatWave Labs and the other Thorlabs engraving: not reached in this run, so no
+  source was checked; nothing is drawn.

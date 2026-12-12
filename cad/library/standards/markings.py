@@ -139,10 +139,14 @@ def text_faces(txt: str, cap_height: float, font: str = "Liberation Sans", kind:
     return [f.translate(cq.Vector(dx, dy, 0)) for f in faces]
 
 
-def boxed_text(txt: str, boxes, font: str = "Liberation Sans", kind: str = "bold") -> list:
+def boxed_text(txt: str, boxes, font: str = "Liberation Sans", kind: str = "bold", slant: float = 0.0,
+               flat: bool = False) -> list:
     """Glyph faces fitted letter by letter to measured ink boxes [(x0, x1, y0, y1), ...] (one per non-space
     character, e.g. read off a maker's file or a scaled photo): each glyph's own ink box is stretched onto its box,
-    so the lettering's size, spacing and weight follow the source even where the font is only a near match."""
+    so the lettering's size, spacing and weight follow the source even where the font is only a near match.
+    slant: an oblique's lean as measured (x shift per unit height, about the baseline y = 0 of the boxes); each
+    glyph is sheared so that its finished lean is `slant`, then boxed. flat: rebuild each face on a true plane
+    (the stretch leaves B-spline surfaces; the fidelity check's mating census looks for planes)."""
     path = font_file(font, kind)
     size = 10.0
     faces, k = [], 0
@@ -152,11 +156,26 @@ def boxed_text(txt: str, boxes, font: str = "Liberation Sans", kind: str = "bold
             continue
         x0, x1, y0, y1 = boxes[k]
         k += 1
-        b = cq.Compound.makeCompound(fs).BoundingBox()
-        sx, sy = (x1 - x0) / b.xlen, (y1 - y0) / b.ylen
-        for f in fs:
-            g = _affine2(f.translate(cq.Vector(-b.xmin, -b.ymin, 0)), sx, sy)
-            faces.append(g.translate(cq.Vector(x0, y0, 0)))
+        if not slant:
+            b = cq.Compound.makeCompound(fs).BoundingBox()
+            sx, sy = (x1 - x0) / b.xlen, (y1 - y0) / b.ylen
+            out = [_affine2(f.translate(cq.Vector(-b.xmin, -b.ymin, 0)), sx, sy).translate(cq.Vector(x0, y0, 0))
+                   for f in fs]
+        else:
+            b0 = cq.Compound.makeCompound(fs).BoundingBox()
+            sy = (y1 - y0) / b0.ylen
+            yb = b0.ymin - y0 / sy           # the glyph's baseline for this box (the boxes' y = 0)
+            sx = (x1 - x0) / b0.xlen
+            for _ in range(4):               # finished lean sx * k / sy = slant; the sheared width sets sx
+                kk = slant * sy / sx
+                sh = [_affine(f.translate(cq.Vector(0, -yb, 0)), 1.0, kk) for f in fs]
+                b = cq.Compound.makeCompound(sh).BoundingBox()
+                sx = (x1 - x0) / b.xlen
+            out = [_affine2(f.translate(cq.Vector(-b.xmin, 0, 0)), sx, sy).translate(cq.Vector(x0, 0, 0))
+                   for f in sh]
+        if flat:
+            out = [cq.Face.makeFromWires(f.outerWire(), f.innerWires()) for f in out]
+        faces += out
     return faces
 
 
