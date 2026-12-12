@@ -424,3 +424,17 @@ beside the comparison of the reconstructions with the makers' own CAD.
   $114,800 to $600,678 (median $295,000). A nanoindenter plus a DMA cost $235,520 to $733,978. The
   custom at-line station's parts and shop time come to $16,810 to $19,808
   ([`proposal/strategy/commercial-indenters.md`](../proposal/strategy/commercial-indenters.md)).
+
+### Added by the operations run (ping H, 2026-12-12)
+
+- **Forests a year:** a one-year simulation of the cell on BYU's staffed calendar gives 5,854 tested
+  forests a year (5,174 to 6,332 in 9 years of 10), in place of v3's 4,000 to 5,600. It needs a 72-pocket
+  sample hotel (DEC-960, agent-proposed: three copies of today's 24-pocket plate; the layout run places
+  it) and BYU's approval for unattended nights and weekends (RISK-953). Weeknights only: 3,856. Attended
+  hours only: 1,560 ([`operations/README.md`](../operations/README.md)).
+- **What limits it:** faults that wait overnight or over a weekend for a person, 1,140 h a year
+  (RISK-960). People work 21 h a week, all between 8 am and 5 pm on weekdays; making coupons is the
+  biggest job. A tested forest costs $12 to $24 to run, by category in `operations/out/costs.md`.
+- **For Sterling and Rob:** the spare heater (DEC-962), the MiR250's 20,000 h design life (RISK-962),
+  Type K probes above 920 °C (RISK-964), and whether the catalyst films stay in BYU's cleanroom
+  (DEC-304) or move to the substrate run's in-cell evaporator (about 190 person-hours a year less).

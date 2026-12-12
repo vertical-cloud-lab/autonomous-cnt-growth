@@ -13,6 +13,7 @@ a model: a one-year discrete-event simulation (SimPy) of the cell on BYU's staff
 |---|---|---|---|---|---|
 | **72-pocket hotel, nights and weekends unattended (proposed)** | **5,854** | **5,174 to 6,332** | **21.1** | **$71k to $138k** | **$12 to $24** |
 | 24-pocket hotel as drawn, nights and weekends unattended | 4,757 | 4,282 to 5,068 | 18.7 | $60k to $118k | $13 to $25 |
+| 72-pocket hotel with the substrate run's in-cell evaporator (15 mm coupons) | 5,854 | 5,174 to 6,332 | 17.4 | $50k to $101k | $8 to $17 |
 | 72-pocket hotel, weeknights only (no weekend runs) | 3,856 | 3,475 to 4,083 | 16.7 | $53k to $103k | $14 to $27 |
 | Attended hours only (8 am to 5 pm on staffed days) | 1,560 | 1,426 to 1,638 | 11.6 | $32k to $60k | $20 to $38 |
 
@@ -47,9 +48,13 @@ days.
 - **Hotel:** a person restocks it at 8:30 am and 4:30 pm on staffed days, and whenever it runs empty during staffed
   hours. Each restock swaps the tested carriers for a loaded set (5 min plus 15 s a carrier), and each carrier then
   takes 2 min at the bench: the forest goes to a labeled archive box and the carrier gets a fresh coupon.
-- **Coupons** are made in-house: Al2O3 and Fe films on four 100 mm wafers per evaporator pump-down, scribed into
-  12 coupons of 20 x 20 mm each, so 48 a batch. Two batches on Tuesdays and Thursdays keep a stock of up to 240.
-  This is a placeholder until the substrate run's `design/substrate/` lands (it had not at the time of writing).
+- **Coupons** are made by people in BYU's cleanroom, as DEC-304 has it: Al2O3 and Fe films on four 100 mm wafers
+  per evaporator pump-down, scribed into 12 coupons of 20 x 20 mm each, so 48 a batch. Two batches on Tuesdays and
+  Thursdays keep a stock of up to 240. The substrate run (`design/substrate/`, agent-proposed) instead puts a
+  robot-loaded evaporator in the cell. The model runs that as a second case: people cut bare wafers into 21 coupons
+  of 15 x 15 mm each and set them in deposition carriers (101 min for four wafers, an assumption), and the
+  evaporator coats them by itself, with 6.4 times the capacity the cell needs (`design/substrate/out/throughput.md`).
+  The robot time the evaporator takes (9.7 h a week by that file) is not checked against the cell's transfers here.
 - **Gas:** use a run comes from the recipe's flows and the cool step (Ar 63 L, H2 7.2 L, C2H4 1.4 L). Cylinders
   follow safety option B (a small 60 ft³ H2 cylinder, a quarter-size C2H4 cylinder, two Ar size 300 in
   parallel). Each morning a person checks whether every cylinder will last to the next staffed morning and changes
@@ -112,7 +117,8 @@ anyway. A 72-pocket hotel was empty 45 h of the year on average, against 1,632 h
 
 That is about half of one full-time person, spread over students and staff, and all of it falls between 8 am and
 5 pm on weekdays. Making coupons is the biggest single job. With one batch a make day instead of two, the cell
-runs out of coupons and the year drops to 4,882 forests.
+runs out of coupons and the year drops to 4,882 forests. With the substrate run's in-cell evaporator, the coupon
+work becomes cutting bare wafers and filling deposition carriers: 121 h a year, and 17.4 h a week in all.
 
 Two staffing gaps to plan for: students have no classes from Dec 17, 2027 to Jan 4, 2028 (19 days), so staff must
 cover the morning rounds then. And faults that need a gas-trained person (interlock trips, cylinder changes) need
@@ -161,8 +167,11 @@ Mean of the simulated years. The low and high columns use each line's low and hi
 - **Bought:** wafers with 100 nm thermal oxide ($26.62 to $47.48 each, 12 coupons a wafer) are the largest line.
   Gas is small: 36 small H2 cylinders, 41 Ar cylinders and 3 ethylene cylinders a year, about $7,000 to $11,000
   with rental and Chemistry Stores' order fee.
-- **Made in-house:** the catalyst films. The evaporator's hourly rate is a placeholder ($30 to $80 an hour,
-  3 h a batch) until the substrate run's numbers land. The labor to make them is in the labor line.
+- **Made in-house:** the catalyst films. BYU's cleanroom rate is not published; $30 to $80 an hour for 3 h a batch
+  is an assumption. The labor to make them is in the labor line. With the substrate run's in-cell evaporator the
+  made-in-house line uses that run's numbers instead (cutting $0 to $2.49 and sources $0.10 to $0.40 a coupon, bare
+  wafers at $23 bought): $604 to $17,452 a year, and $49,598 to $100,951 in all ($8 to $17 a tested forest). That excludes the
+  evaporator's capital and upkeep, which its BOM will carry.
 - **Labor:** students at $13.60 to $17.75 an hour do most of it. Gas work and repairs are costed at staff technician
   rates with 48.5 % benefits. These are costs if the project pays for the hours; a student already on the project
   would carry them in their time.
@@ -224,6 +233,9 @@ matters most, and the fault rates are mostly assumptions.
    generator (option C) removes them but changes the year by only about 30 forests.
 8. **The fault rates.** Most are assumptions. The first months of operation should log every fault so this model
    can be refit (REQ-941 already logs downtime).
+9. **Where the catalyst films are made.** DEC-304 says BYU's cleanroom; the substrate run proposes an evaporator in
+   the cell. The year's forests are the same either way. The difference is about 192 person-hours a year of
+   cleanroom work and the evaporator's capital, which the substrate run's BOM will price.
 
 ## Files
 

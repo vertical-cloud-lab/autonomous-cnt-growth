@@ -201,7 +201,7 @@ class CellSim:
             if self.coupons + made >= c["target_stock"]:
                 break
             made += c["coupons_per_batch"]
-            self._ptask(t, c["person_min_per_batch"], "coupon making (catalyst film, dicing, cleaning)", "operator (cleanroom trained)")
+            self._ptask(t, c["person_min_per_batch"], c["task"], c["skill"])
             self.n["coupon_batches"] += 1
         self.coupons += made
         self.n["coupons_made"] += made

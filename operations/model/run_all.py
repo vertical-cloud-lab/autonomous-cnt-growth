@@ -47,6 +47,7 @@ SCENARIOS = {
     "base: hotel 24, unattended": ("hotel24", {}),
     f"hotel {DP}, unattended": ("design", {"hotel.pockets": DP}),
     f"hotel {DP}, weeknights only": ("design_weeknights", {"hotel.pockets": DP, "policy": "weeknights"}),
+    f"hotel {DP}, unattended, in-cell evaporator": ("design_evap", {"hotel.pockets": DP, "coupon_route": "evaporator"}),
     "attended hours only": ("attended", {"policy": "attended"}),
 }
 HOTEL_SWEEP = [12, 24, 36, 48, 60, 72, 96, 120, 144, 192, 240, 288]

@@ -114,7 +114,8 @@ def load(**overrides) -> dict:
     y = yaml.safe_load(open(DATA / "params.yaml"))
     P = copy.deepcopy(y)
     for k, v in overrides.items():
-        if k in ("faults_scale", "maint_scale", "cycle_scenario", "gas_high", "h2_generator", "argon_dewar", "fault_set"):
+        if k in ("faults_scale", "maint_scale", "cycle_scenario", "gas_high", "h2_generator", "argon_dewar", "fault_set",
+                 "coupon_route"):
             continue
         _set(P, k.replace("__", "."), v)
     sc = overrides.get("cycle_scenario", P["cycle"]["base"])
@@ -137,6 +138,12 @@ def load(**overrides) -> dict:
     P["gas"] = gas
     P["gas_detail"] = g
     c = P["coupons"]
+    route = overrides.get("coupon_route", c.get("route", "cleanroom"))
+    if route != "cleanroom":
+        alt = dict(P["coupon_routes"][route])
+        P["coupons_cost"]["evaporator_hours_per_batch"] = alt.pop("evaporator_hours_per_batch")
+        c.update(alt)
+        c["route"] = route
     c["coupons_per_batch"] = int(c["wafers_per_batch"] * c["coupons_per_wafer"])
     c["evaporator_hours_per_batch"] = P["coupons_cost"]["evaporator_hours_per_batch"]
     faults = load_faults()

@@ -39,6 +39,22 @@ coupons:
   coupons_per_wafer: 12          # 20 x 20 mm squares inside a 100 mm wafer with 3 mm edge exclusion (computed in hotel.py)
   person_min_per_batch: 150      # assumption: load, pump, deposit Al2O3 then Fe, vent (attended), scribe and break 4 wafers, clean, box
   # coupons_per_batch is computed = wafers_per_batch * coupons_per_wafer
+  route: cleanroom
+  task: "coupon making (catalyst film, dicing, cleaning)"
+  skill: "operator (cleanroom trained)"
+
+coupon_routes:
+  # The substrate run's in-cell catalyst evaporator (design/substrate/, agent-proposed, not decided; DEC-304 still
+  # puts deposition in BYU's cleanroom). Selected with load(coupon_route="evaporator"). The evaporator coats
+  # coupons by itself (989 a week at most, 6.4 times the demand: design/substrate/out/throughput.md), so people
+  # only cut bare wafers into coupons and set them face down in deposition carriers.
+  evaporator:
+    coupons_per_wafer: 21        # 15 x 15 mm coupons, design/substrate/throughput.py (IF-01 still open)
+    wafers_per_batch: 4
+    person_min_per_batch: 101    # assumption: scribe and break 4 wafers by hand, 20 min each; set 84 coupons in deposition carriers, 15 s each
+    task: "coupon prep (cut bare wafers, fill deposition carriers)"
+    skill: operator
+    evaporator_hours_per_batch: 0.0   # in the cell, robot-loaded; no cleanroom fee
 
 people:
   rounds: [[510, morning], [990, evening]]   # 8:30 am and 4:30 pm on staffed days (minutes after midnight)

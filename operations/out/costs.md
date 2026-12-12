@@ -125,6 +125,45 @@ Means over the simulated years; low and high use each line's low and high price.
 | Make-up air: conditioning and moving 750 cfm | utilities | 1.0 (year) | $1,650 to $3,000 | simulation/power-utilities README (run 5, claude/simulation-wave) |
 | Electricity | utilities | 7,929.5 (kwh) | $396 to $841 | Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026) |
 
+## hotel 72, unattended, in-cell evaporator: 5,854 tested forests a year
+
+| Category | Per year | Per tested forest |
+|---|---|---|
+| consumables bought | $17,305 to $29,018 | $2.96 to $4.96 |
+| consumables made in-house | $604 to $17,452 | $0.10 to $2.98 |
+| labor | $20,098 to $27,785 | $3.43 to $4.75 |
+| maintenance parts and service | $9,476 to $22,708 | $1.62 to $3.88 |
+| utilities | $2,115 to $3,987 | $0.36 to $0.68 |
+| **total** | **$49,598 to $100,951** | **$8.47 to $17.24** |
+
+| Line | Category | Quantity a year | Cost a year | Source |
+|---|---|---|---|---|
+| Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests | consumables bought | 5,854.5 (forests) | $2,927 to $8,782 | assumption |
+| Silicon wafers, 100 mm, prime, bare (21 coupons of 15 x 15 mm each) | consumables bought | 287.6 (wafers) | $6,614 to $6,614 | design/substrate/throughput.py: RVM W100S-1, $23 a wafer in a lot of 25 |
+| Hydrogen, UHP, small cylinder (60 ft3, safety option B) | consumables bought | 36.1 (cyl_hydrogen) | $2,165 to $3,609 | no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed |
+| Argon, UHP, size 300 (336 ft3) | consumables bought | 40.9 (cyl_argon) | $2,217 to $3,268 | UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300 |
+| Ethylene, small cylinder (a quarter of a size 300, 108 ft3) | consumables bought | 2.7 (cyl_ethylene) | $806 to $1,718 | UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00 |
+| BYU Chemistry Stores order fee per cylinder | consumables bought | 79.7 (cylinders) | $956 to $1,594 | chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)' |
+| Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar) | consumables bought | 2,555.0 (year) | $562 to $1,278 | $0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year) |
+| Quartz carriers worn out (chipped notches), 5 % of the set a year | consumables bought | 7.3 (hotel_carriers) | $292 to $876 | assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16) |
+| Bump-test gas: hydrogen (SF14) and ethylene (SF15), 34 L each, about a year of monthly tests | consumables bought | 1.0 (year) | $271 to $505 | BOM SF14 $225 to $255 and SF15 $45.79 to $250 |
+| Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator) | consumables bought | 1.0 (year) | $365 to $365 | RKI 81-F004RK-LV at Transcat, $365 |
+| CNT waste bags and sealed containers | consumables bought | 1.0 (year) | $100 to $300 | assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu) |
+| Indenter punches: tungsten carbide rod cut and lapped, two a year | consumables bought | 2.0 (year) | $30 to $110 | BOM M13 and M13b ($15 to $55) |
+| Cutting coupons: hand scribe (one-time kit) or a shared dicing saw | consumables made in-house | 6,038.8 (coupons) | $0 to $15,037 | design/substrate/throughput.py: Utah Nanofab saw at $104.72 an hour, 20 to 30 min a wafer of 21 coupons |
+| In-cell evaporator: Al2O3 and Fe charge, liners, QCM crystals, filaments | consumables made in-house | 6,038.8 (coupons) | $604 to $2,416 | design/substrate/throughput.py (an assumption there); the evaporator's own upkeep is not counted |
+| operator: 526 h | labor | 526.5 (person-hours) | $7,160 to $10,064 | BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu) |
+| technician: 84 h | labor | 83.8 (person-hours) | $3,614 to $5,686 | low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026) |
+| trained operator (gas): 69 h | labor | 69.3 (person-hours) | $2,989 to $4,702 | same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines) |
+| researcher: 143 h | labor | 142.7 (person-hours) | $4,024 to $4,402 | BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate |
+| H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h | labor | 48.0 (person-hours) | $1,354 to $1,481 | BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate |
+| H21 (4 trained people x 8 h a year), operator rate: 32 h | labor | 32.0 (person-hours) | $435 to $612 | BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu) |
+| H23 (4 walk-throughs a year x 2 h), technician rate: 8 h | labor | 8.0 (person-hours) | $345 to $543 | low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026) |
+| technician (vendor service): 1 h | labor | 1.2 (person-hours) | $178 to $296 | assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published) |
+| parts used in repairs and planned maintenance (simulated) | maintenance parts and service | 1.0 (simulation) | $9,476 to $22,708 | data/failure_modes.csv and data/maintenance.csv parts ranges; event counts simulated |
+| Make-up air: conditioning and moving 750 cfm | utilities | 1.0 (year) | $1,650 to $3,000 | simulation/power-utilities README (run 5, claude/simulation-wave) |
+| Electricity | utilities | 9,308.5 (kwh) | $465 to $987 | Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026) |
+
 ## attended hours only: 1,560 tested forests a year
 
 | Category | Per year | Per tested forest |

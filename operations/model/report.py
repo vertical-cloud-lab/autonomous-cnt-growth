@@ -41,7 +41,7 @@ def step_of(task: str, maint: dict, faults: dict) -> str:
         return "H03"
     if task.startswith("carrier prep"):
         return "H04"
-    if task.startswith("coupon making"):
+    if task.startswith("coupon "):
         return "H05"
     if task.startswith("gas cylinder change"):
         return "H06"

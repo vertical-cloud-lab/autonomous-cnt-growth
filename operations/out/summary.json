@@ -168,6 +168,60 @@
     "ethylene": 1.7
    }
   },
+  "hotel 72, unattended, in-cell evaporator": {
+   "forests_mean": 5854,
+   "p5": 5174,
+   "p50": 5922,
+   "p95": 6332,
+   "runs_started": 5948,
+   "runs_aborted": 86.4,
+   "untested_backlog": 6.9,
+   "growth_h": 6681,
+   "waiting_person_h": 1140,
+   "waiting_part_h": 378,
+   "hotel_empty_h": 45,
+   "policy_h": 0,
+   "faults_total": 135.2,
+   "faults_needing_person": 76.5,
+   "person_fault_rate_pct": 1.29,
+   "person_h_year": 911,
+   "person_h_week": 17.4,
+   "cost_year": [
+    49598,
+    100951
+   ],
+   "cost_per_forest": [
+    8.47,
+    17.24
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     17305,
+     29018
+    ],
+    "consumables made in-house": [
+     604,
+     17452
+    ],
+    "labor": [
+     20098,
+     27785
+    ],
+    "maintenance parts and service": [
+     9476,
+     22708
+    ],
+    "utilities": [
+     2115,
+     3987
+    ]
+   },
+   "cylinders": {
+    "argon": 40.9,
+    "hydrogen": 36.1,
+    "ethylene": 2.7
+   }
+  },
   "attended hours only": {
    "forests_mean": 1560,
    "p5": 1426,

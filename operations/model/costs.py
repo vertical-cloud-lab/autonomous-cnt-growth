@@ -56,6 +56,8 @@ def cost_case(case: dict, P: dict, faults_parts: dict | None = None) -> dict:
     lines = []
     with open(DATA / "consumables.csv", newline="") as f:
         for r in csv.DictReader(f):
+            if r["route"] not in ("all", P["coupons"]["route"]):
+                continue
             q = D[r["driver"]] * float(r["qty_per_driver"])
             lines.append(dict(id=r["id"], item=r["item"], category=r["category"], driver=r["driver"],
                               qty=q, low=q * float(r["usd_low"]), high=q * float(r["usd_high"]),
