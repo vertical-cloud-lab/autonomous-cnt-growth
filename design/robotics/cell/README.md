@@ -128,7 +128,7 @@ with a cylinder hand truck). The table is in [`out/checks.md`](out/checks.md#con
 | S4, CAD render | [-dZWbfJg10s](https://youtu.be/-dZWbfJg10s) | [sheet](out/clips/S4_cad_sheet.jpg) |
 | Cell overview, CAD render | [91M_zJVZ8vA](https://youtu.be/91M_zJVZ8vA) | [sheet](out/clips/overview_cad_sheet.jpg) |
 | Charging spot up close, CAD render | [Swgyo0bvYxo](https://youtu.be/Swgyo0bvYxo) | [sheet](out/clips/dock_cad_sheet.jpg) |
-| Charging spot up close, MuJoCo | [U1FC4qTf4gE](https://youtu.be/U1FC4qTf4gE) | [sheet](out/clips/dock_mujoco_sheet.jpg) |
+| Charging spot up close, MuJoCo | [3u3YUGUWGYU](https://youtu.be/3u3YUGUWGYU) | [sheet](out/clips/dock_mujoco_sheet.jpg) |
 
 Each sequence is shown twice with the same timeline and camera: as simulated in MuJoCo (the carrier where the
 physics put it) and as a CAD render of the meshes the collision check posed. Drives, waits and station moves play
