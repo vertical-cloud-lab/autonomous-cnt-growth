@@ -1,0 +1,63 @@
+{
+ "title": "After 30 runs, the closed loop's recipe grows 76 % of the best height; the grid's, 42 %",
+ "tag": "SIMULATED, growth model fitted to published data; 16 campaigns each",
+ "size": "full",
+ "name": "closed_loop_vs_grid",
+ "replaces": "604c598:simulation/growth-kinetics/out/closed_loop.png",
+ "scene": "16",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "simulation/growth-kinetics/out/closed_loop.json",
+   "what": "case noise_x1: bo_insitu and grid, median and 25th/75th percentiles by run; grid_best_fraction; settings"
+  },
+  {
+   "commit": "604c598",
+   "path": "simulation/growth-kinetics/closed_loop.py",
+   "what": "strategies, the recommendation rule and the score"
+  }
+ ],
+ "numbers": {
+  "campaigns": 16,
+  "runs": 30,
+  "initial_random_runs": 4,
+  "target_pct": 90.0,
+  "grid_best_recipe_pct": 69.5,
+  "optimum": {
+   "T_C": 796.0,
+   "P_Pa": 2388.8796009219823,
+   "H_um": 22.98629702792031
+  },
+  "closed_loop_insitu_median_pct_run10": 51.3,
+  "closed_loop_insitu_median_pct_run20": 71.8,
+  "closed_loop_insitu_median_pct_run30": 76.0,
+  "closed_loop_insitu_q25_pct_run10": 27.9,
+  "closed_loop_insitu_q25_pct_run20": 54.2,
+  "closed_loop_insitu_q25_pct_run30": 55.5,
+  "closed_loop_insitu_q75_pct_run10": 79.9,
+  "closed_loop_insitu_q75_pct_run20": 87.1,
+  "closed_loop_insitu_q75_pct_run30": 88.4,
+  "grid_median_pct_run10": 52.1,
+  "grid_median_pct_run20": 64.4,
+  "grid_median_pct_run30": 41.9,
+  "grid_q25_pct_run10": 40.4,
+  "grid_q25_pct_run20": 44.2,
+  "grid_q25_pct_run30": 41.9,
+  "grid_q75_pct_run10": 69.5,
+  "grid_q75_pct_run20": 69.5,
+  "grid_q75_pct_run30": 61.8,
+  "closed_loop_final_height_only_median_pct_run30": 72.0,
+  "random_median_pct_run30": 63.5,
+  "campaigns_staying_above_target": {
+   "closed_loop_insitu": 4,
+   "grid": 0
+  }
+ },
+ "notes": "Score: the true (noise-free) final height of the recipe each strategy would recommend (the tested recipe with the highest Gaussian-process mean), as a share of the best on the model (23.0 µm at 796 °C, 2389 Pa ethanol). The grid is 4 temperatures by 7 pressures (28 recipes, random order; runs 29 and 30 repeat its last score); its best recipe reaches 69 % of the optimum, and its median falls late because the recommendation rule picks a worse grid recipe on this sharp-cliffed landscape. Not drawn: the closed loop on the final height only (72 % at run 30) and random recipes (64 %). The README warns that differences of a few campaigns are not significant at 16, and that with a softer lifetime cliff the grid reached 90 % in all 16. Simulation, not validated.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64bc9a6",
+ "checks": "pass"
+}
