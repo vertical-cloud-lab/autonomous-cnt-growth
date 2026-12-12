@@ -1,0 +1,54 @@
+{
+ "probe": {
+  "numpy_math": "c12cfd92b28a33fd88c7535b0e817bc96d991ce2c2da7c2bcfcab27ed572a029",
+  "numpy_blas": "50a4dadbb41950650d700f01d8a4d79ff544e663d226d376c4ad6357fb27d2dd",
+  "scipy": "8d80a375ef8c8f73d292d5bd15def4a8031a7ec391a6489b4eb9a7384bf2c619",
+  "torch_math": "ac5c15f6f34de94957ef15dec1b51415b76c33ee4a66464aee1509a5b51175f7",
+  "torch_blas": "c0f21e68aa83acc96d29466a6b76f8b7ab6e5f3f4aa70316db1807d339832533",
+  "gp_fit": "87facc056e02878160ca0c99454d25d08aa9682ad5711977a1f411b657f4a6f3",
+  "virtual_lab": "f7c5fd469dd9d6b97f47fff5bcc6abadbc4f4955126d173a1b41862921d0769d"
+ },
+ "env": {
+  "python": "3.14.4",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu_vendor": "AuthenticAMD",
+  "glibc": "glibc-2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "torch_cpu": "AVX2"
+ },
+ "runs": {
+  "c70_ei_s0_400r": {
+   "row_sha256": "629fbade88e248c154c01e961c8e163886baf61395a24bab3042bb66e9f7ba69",
+   "gp_fits_sha256": "7499cc64cf998051a8000fea2d64a5ecc3d0e7417ac795352a8a507145b80620",
+   "cpu": "AMD EPYC 9V45 96-Core Processor"
+  },
+  "c70_qnipv_s0_400r": {
+   "row_sha256": "ff39bbc9a8f3768462cdc9a734573a4ef71fab22ed00a380e3b2e1906c5d47e2",
+   "gp_fits_sha256": "c7927bfa0f13abcc7f8e858a1257dec8b5af4eb28abc5c04ded00fe204341576",
+   "cpu": "AMD EPYC 9V45 96-Core Processor"
+  },
+  "c70_ucb_s0_400r": {
+   "row_sha256": "b7b55033280af4d84e5bf101b5bf4d722b309d39b41cc4726329f257500d9dd2",
+   "gp_fits_sha256": "558f8b6367e93e7d0683983134439b21d9a75b12a0b1c4db51053ca78ce9fcfc",
+   "cpu": "AMD EPYC 9V45 96-Core Processor"
+  }
+ },
+ "pin": "portable",
+ "made_utc": "2026-12-12T22:58:46Z",
+ "code": {
+  "commit": "901fc19fed2e1cc9f8296fe9e311e611fee65408",
+  "trees": {
+   "twin": "2468e25ab7bca0c176a286b621306c3b079392ae",
+   "simulation/campaign": "9b00672bc6aa63d32eef9daa96cb250888cbdfe6"
+  },
+  "code_tree": "de75583e2b94499a",
+  "dirty": true,
+  "dirty_files": [
+   "twin/gpcheck.py"
+  ]
+ }
+}
