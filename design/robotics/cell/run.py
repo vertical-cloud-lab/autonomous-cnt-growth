@@ -39,7 +39,7 @@ import cell as CM  # noqa: E402
 from cell import C, CELL, P, ROOM, CAMS, build_cell, load_cache, rob, box_tm, Item  # noqa: E402
 from plan import LIM, plan_all  # noqa: E402
 
-OUT = HERE / "out"
+OUT = CM.OUT_DIR
 FAULTS = {"shuttle": ("exact", ["S2"]), "standoff": ("exact", ["S2"]), "hub": ("exact", ["S2"]),
           "pod_lid": ("exact", ["S2"]), "dock": ("exact", ["S4"]), "grip": ("mujoco", ["S1"]),
           "keepout": ("dock", [])}
@@ -283,7 +283,7 @@ def main() -> int:
         if bad_slip or bad_dev or bad_tq:
             fails.append("MuJoCo")
         if official:
-            dump_atomic(HERE / "build" / "sim_rec.pkl", dict(rec=sim["rec"], clr=clr, qpos_names=[
+            dump_atomic(CM.BUILD_DIR / "sim_rec.pkl", dict(rec=sim["rec"], clr=clr, qpos_names=[
                 sim["model"].joint(j).name for j in range(sim["model"].njnt)]))
     if official or fault == "keepout":
         import routes as RT
@@ -302,7 +302,7 @@ def main() -> int:
                                  ext=rt["ext"], points={k: list(v) for k, v in rt["points"].items()},
                                  dest={k: [list(v[0]), v[1]] for k, v in rt["dest"].items()},
                                  limits={k: list(v) for k, v in RT.LIMITS.items()}, ext_limit=list(RT.EXT_TRAVEL))
-            dump_atomic(HERE / "build" / "routes.pkl", dict(rows=rt["rows"], occ=rt["grid"].occ,
+            dump_atomic(CM.BUILD_DIR / "routes.pkl", dict(rows=rt["rows"], occ=rt["grid"].occ,
                                                             polys=rt["grid"].polys))
             if rt["fails"]:
                 fails.append("routes")
@@ -311,7 +311,7 @@ def main() -> int:
     res["seconds"] = time.time() - t0
     dump_atomic(out / "results.json", json.dumps(res, indent=1, default=float))
     if official:
-        dump_atomic(HERE / "build" / "plan.pkl", pl.samples)
+        dump_atomic(CM.BUILD_DIR / "plan.pkl", pl.samples)
     summ = dict(times={k: round(v["total_s"], 1) for k, v in times.items()},
                 exact_min_mm={k: round(v["min_mm"], 1) for k, v in res.get("exact", {}).get("by_seq", {}).items()},
                 exact_fails=res.get("exact", {}).get("n_fail"), unresolved=res.get("exact", {}).get("unresolved"),

@@ -237,6 +237,9 @@ DOOR_IN = ((R_["door"][0] + R_["door"][1]) / 2, 300.0)
 
 
 def destinations(cell):
+    if getattr(cell, "lab", None):
+        import cell as CM
+        return CM.LAB.destinations(cell)
     sts = cell.sts
     hot = sts["hotel"].handoff
     gro = sts["growth"].handoff
@@ -271,6 +274,9 @@ ROUTES = [
     ("Gas cylinders (H2, C2H4, Ar) on a hand truck", "cart", "door", "gas_cabinet",
      "when a cylinder empties", "cylinder caps on; robot on its charger"),
 ]
+if __import__("cell").LAYOUT == "lab":
+    ROUTES.append(("Loose CNT handling at the fume hood (forest offcuts, wipes)", "walk", "hotel", "hood",
+                   "as needed", "NIOSH: handle loose nanomaterial in a hood; then to the waste bin"))
 
 
 def run(cell, log=print) -> dict:

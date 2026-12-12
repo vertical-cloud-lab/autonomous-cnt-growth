@@ -13,7 +13,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
+# same folders as cell.py (OUT_DIR) without importing the 3-D cell: CNT_CELL_LAYOUT=lab writes to design/lab-layout
+OUT = (HERE / "out" if __import__("os").environ.get("CNT_CELL_LAYOUT", "pingA") == "pingA"
+       else HERE.parents[1] / "lab-layout" / "out" / "cell")
 FAULTS = ["shuttle", "standoff", "hub", "pod_lid", "dock", "grip", "keepout"]
 WORKERS = __import__("os").environ.get("CELL_WORKERS", "2")
 

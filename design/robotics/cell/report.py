@@ -11,7 +11,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
+# same folders as cell.py (OUT_DIR) without importing the 3-D cell: CNT_CELL_LAYOUT=lab writes to design/lab-layout
+OUT = (HERE / "out" if __import__("os").environ.get("CNT_CELL_LAYOUT", "pingA") == "pingA"
+       else HERE.parents[1] / "lab-layout" / "out" / "cell")
 
 NAMES = {"S1": "S1 fresh coupon: hotel to growth tray", "S2": "S2 grown forest: growth tray to the at-line indenter",
          "S3": "S3 unloading: tested forest to the hotel archive", "S4": "S4 docking to charge"}

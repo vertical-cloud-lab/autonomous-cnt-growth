@@ -31,7 +31,8 @@ import robot_mjcf as RM  # noqa: E402
 from cell import C, P, rob  # noqa: E402
 
 SC = RM.SCALE
-BUILD = HERE / "build" / "mjcf"
+from cell import BUILD_DIR  # noqa: E402
+BUILD = BUILD_DIR / "mjcf"
 MOVING = ("loadlock_tray", "pads_growth")      # on the growth tray's slide joint, not static
 NAMED = ("hotel_lid_open", "exit_door_leaf_open")
 # left out of MuJoCo's clearances: MuJoCo measures convex hulls, and the MiR250's hull fills the space under its body

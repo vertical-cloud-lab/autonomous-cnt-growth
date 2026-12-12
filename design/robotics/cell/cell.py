@@ -21,6 +21,7 @@ Units: millimeters and seconds, room frame of design/robotics (x east, y north, 
 from __future__ import annotations
 
 import math
+import os
 import pickle
 import sys
 from dataclasses import dataclass, field, replace
@@ -93,6 +94,15 @@ CELL = {
 C = {k: v[0] for k, v in CELL.items()}
 
 CACHE = HERE / "build" / "layout.pkl"
+# CNT_CELL_LAYOUT=lab runs every script on the lab layout (design/lab-layout): its results go to that folder and its
+# intermediate files to build/lab, so ping A's own results here stay as they are
+LAYOUT = os.environ.get("CNT_CELL_LAYOUT", "pingA")
+if LAYOUT not in ("pingA", "lab"):
+    raise SystemExit(f"CNT_CELL_LAYOUT={LAYOUT}: use pingA or lab")
+LAB_DIR = HERE.parents[1] / "lab-layout"
+OUT_DIR = HERE / "out" if LAYOUT == "pingA" else LAB_DIR / "out" / "cell"
+BUILD_DIR = HERE / "build" if LAYOUT == "pingA" else HERE / "build" / "lab"
+LAB = None   # the lab layout module when LAYOUT == "lab" (set by lab_cell.install)
 
 
 def load_cache() -> dict:
@@ -237,6 +247,8 @@ def build_cell(cache: dict | None = None) -> Cell:
                       f"X-LSM150A between y = {y_test:.0f} (under the punch) and y = {y_load:.0f} (the robot's "
                       f"hand-off); the stage body starts {y_body0 - col[1][1]:.0f} mm in front of the column")
     cell.parts_tm = cache["parts_tm"]
+    if LAYOUT == "lab":
+        LAB.apply(cell)
     add_room_items(cell)
     return cell
 
@@ -395,3 +407,9 @@ def add_room_items(cell):
                                                                        (b[0][0] + 95, b[0][1] + 55, b[1][2] + 30)),
                                              "mechanical", hexrgb("#d4ac0d"), 1.0, "atline",
                                              label="Indenter tip rack (punches M13, M13b, M14, M25)")
+
+
+if LAYOUT == "lab":
+    sys.path.insert(0, str(LAB_DIR))
+    import lab_cell  # noqa: E402
+    lab_cell.install(sys.modules[__name__])

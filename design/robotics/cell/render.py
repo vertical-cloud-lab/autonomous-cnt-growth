@@ -39,8 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from cell import C, P, rob, build_cell, load_cache, CAMS  # noqa: E402
 
-OUT = HERE / "out"
-BUILD = HERE / "build"
+from cell import OUT_DIR as OUT, BUILD_DIR as BUILD, LAYOUT as CM_LAYOUT  # noqa: E402
 W, H = 1920, 1080
 TOP, BOT = 100, 150                   # title band; step + tag bands
 SH = H - TOP - BOT                    # scene height, 830 px
@@ -649,6 +648,9 @@ OVERVIEW_LABELS = [((2400.0, 4500.0, 1900.0), "Growth module"),
                    ((220.0, 1260.0, 460.0), "Sealed CNT waste"),
                    ((5150.0, 120.0, 900.0), "Amerex 330 CO₂, 10 lb"),
                    ((4550.0, 0.0, 1900.0), "Exit door, swinging out")]
+if CM_LAYOUT == "lab":      # the lab layout's shots, tool names and labels (design/lab-layout/lab_cell.py)
+    import cell as _cm
+    _cm.LAB.patch_render(sys.modules[__name__])
 
 
 def _setup(kind):
