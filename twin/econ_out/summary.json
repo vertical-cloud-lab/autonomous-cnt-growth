@@ -86,8 +86,8 @@
    "totals": {
     "consumables": [
      33778.57,
-     50185.43,
-     77015.73
+     58431.42,
+     91399.62
     ],
     "running": [
      13772.2,
@@ -107,19 +107,19 @@
    },
    "total": [
     120964.89,
-    166165.42,
-    227647.61
+    174411.42,
+    242031.49
    ],
    "total_without_capital": [
     77005.54,
-    109673.44,
-    158622.99
+    117919.43,
+    173006.87
    ],
    "per_tested": {
     "consumables": [
      5.984,
-     8.89,
-     13.643
+     10.351,
+     16.191
     ],
     "running": [
      2.44,
@@ -139,8 +139,8 @@
    },
    "per_tested_total": [
     21.428,
-    29.435,
-    40.327
+    30.896,
+    42.875
    ],
    "labor": {
     "undergrad": {
@@ -327,8 +327,8 @@
      "qty": 358.5215,
      "unit": "evaporator h",
      "low": 10755.64,
-     "mid": 19718.68,
-     "high": 28681.72,
+     "mid": 27964.68,
+     "high": 43065.6,
      "keys": [
       "iml_evaporator_hour"
      ],
@@ -2586,8 +2586,8 @@
    ],
    "fa_if_grant": [
     37315,
-    53643,
-    77266
+    57889,
+    84673
    ],
    "horizon": [
     {
@@ -2597,8 +2597,8 @@
      "totals": {
       "consumables": [
        23717,
-       35232,
-       54029
+       40993,
+       64078
       ],
       "running": [
        10889,
@@ -2624,8 +2624,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2651,8 +2651,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2678,8 +2678,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2705,8 +2705,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2732,8 +2732,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2759,8 +2759,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2786,8 +2786,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2813,8 +2813,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2840,8 +2840,8 @@
      "totals": {
       "consumables": [
        33779,
-       50185,
-       77016
+       58431,
+       91400
       ],
       "running": [
        13772,
@@ -2867,8 +2867,8 @@
      "totals": {
       "consumables": [
        23717,
-       35232,
-       54029
+       40993,
+       64078
       ],
       "running": [
        10889,
@@ -2892,8 +2892,8 @@
      "totals": {
       "consumables": [
        57496,
-       85418,
-       131045
+       99424,
+       155478
       ],
       "running": [
        24661,
@@ -2917,8 +2917,8 @@
      "totals": {
       "consumables": [
        158831,
-       235974,
-       362092
+       274719,
+       429677
       ],
       "running": [
        65978,
@@ -2942,8 +2942,8 @@
      "totals": {
       "consumables": [
        327724,
-       486901,
-       747171
+       566876,
+       886675
       ],
       "running": [
        134839,
@@ -2970,8 +2970,8 @@
     "cost": {
      "consumables": [
       6014,
-      8933,
-      13700
+      10394,
+      16248
      ],
      "running": [
       2761,
@@ -2991,13 +2991,13 @@
     },
     "total": [
      25640,
-     35229,
-     47791
+     36689,
+     50339
     ],
     "per_tested": [
      25.64,
-     35.23,
-     47.79
+     36.69,
+     50.34
     ]
    }
   },
@@ -6113,13 +6113,13 @@
    "totals": {
     "consumables": [
      3663.8,
-     5577.35,
-     8707.94
+     6509.75,
+     10334.36
     ],
     "running": [
      6709.74,
-     13477.04,
-     31437.96
+     19375.46,
+     35448.88
     ],
     "labor": [
      47075.01,
@@ -6134,24 +6134,24 @@
    },
    "total": [
     59219.41,
-    71895.38,
-    106789.86
+    78726.19,
+    112427.2
    ],
    "total_without_capital": [
     57448.56,
-    69624.52,
-    103519.0
+    76455.33,
+    109156.35
    ],
    "per_tested": {
     "consumables": [
      11.647,
-     17.729,
-     27.681
+     20.693,
+     32.851
     ],
     "running": [
      21.329,
-     42.841,
-     99.936
+     61.591,
+     112.686
     ],
     "labor": [
      149.643,
@@ -6166,8 +6166,8 @@
    },
    "per_tested_total": [
     188.248,
-    228.542,
-    339.466
+    250.256,
+    357.386
    ],
    "labor": {
     "undergrad": {
@@ -6337,8 +6337,8 @@
      "qty": 40.5389,
      "unit": "evaporator h",
      "low": 1216.17,
-     "mid": 2229.64,
-     "high": 3243.11,
+     "mid": 3162.04,
+     "high": 4869.54,
      "keys": [
       "iml_evaporator_hour"
      ],
@@ -6575,8 +6575,8 @@
      "qty": 235.9366,
      "unit": "h",
      "low": 0.0,
-     "mid": 5898.41,
-     "high": 14156.2,
+     "mid": 11796.83,
+     "high": 18167.12,
      "keys": [
       "indenter_recharge_hour"
      ],
@@ -6879,8 +6879,8 @@
    ],
    "fa_if_grant": [
     23777,
-    29593,
-    42015
+    33111,
+    44918
    ],
    "horizon": [
     {
@@ -6890,13 +6890,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -6917,13 +6917,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -6944,13 +6944,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -6971,13 +6971,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -6998,13 +6998,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7025,13 +7025,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7052,13 +7052,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7079,13 +7079,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7106,13 +7106,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7133,13 +7133,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7160,13 +7160,13 @@
      "totals": {
       "consumables": [
        3664,
-       5577,
-       8708
+       6510,
+       10334
       ],
       "running": [
        6710,
-       13477,
-       31438
+       19375,
+       35449
       ],
       "labor": [
        47075,
@@ -7185,13 +7185,13 @@
      "totals": {
       "consumables": [
        7328,
-       11155,
-       17416
+       13020,
+       20669
       ],
       "running": [
        13419,
-       26954,
-       62876
+       38751,
+       70898
       ],
       "labor": [
        94150,
@@ -7210,13 +7210,13 @@
      "totals": {
       "consumables": [
        18319,
-       27887,
-       43540
+       32549,
+       51672
       ],
       "running": [
        33549,
-       67385,
-       157190
+       96877,
+       177244
       ],
       "labor": [
        235375,
@@ -7235,13 +7235,13 @@
      "totals": {
       "consumables": [
        36638,
-       55774,
-       87079
+       65098,
+       103344
       ],
       "running": [
        67097,
-       134770,
-       314380
+       193755,
+       354489
       ],
       "labor": [
        470750,
@@ -7263,13 +7263,13 @@
     "cost": {
      "consumables": [
       11647,
-      17729,
-      27681
+      20693,
+      32851
      ],
      "running": [
       21329,
-      42841,
-      99936
+      61591,
+      112686
      ],
      "labor": [
       149643,
@@ -7284,13 +7284,13 @@
     },
     "total": [
      188248,
-     228542,
-     339466
+     250256,
+     357386
     ],
     "per_tested": [
      188.25,
-     228.54,
-     339.47
+     250.26,
+     357.39
     ]
    }
   }
@@ -7301,13 +7301,13 @@
   "totals": {
    "consumables": [
     63204,
-    95001,
-    147790
+    111733,
+    176976
    ],
    "running": [
     104831,
-    217575,
-    518032
+    323421,
+    590007
    ],
    "labor": [
     551041,
@@ -7322,8 +7322,8 @@
   },
   "per_tested_total": [
    132.4,
-   168.22,
-   259.47
+   189.93,
+   277.39
   ],
   "gra_fte": 8.21,
   "undergrad_hours": 16843
@@ -7334,38 +7334,38 @@
    "coupons": 5736,
    "consumables": [
     22730,
-    33938,
-    53769
+    42184,
+    68153
    ],
    "per_coupon": [
     3.96,
-    5.92,
-    9.37
+    7.35,
+    11.88
    ],
    "labor_h": 302,
    "labor_usd": 4743,
    "evaporator_capital_per_year": 0,
-   "total_mid": 38681,
-   "per_coupon_all_in": 6.74
+   "total_mid": 46927,
+   "per_coupon_all_in": 8.18
   },
   {
    "route": "cleanroom, 15 mm",
    "coupons": 5736,
    "consumables": [
     12989,
-    19393,
-    30725
+    24105,
+    38944
    ],
    "per_coupon": [
     2.26,
-    3.38,
-    5.36
+    4.2,
+    6.79
    ],
    "labor_h": 173,
    "labor_usd": 2710,
    "evaporator_capital_per_year": 0,
-   "total_mid": 22103,
-   "per_coupon_all_in": 3.85
+   "total_mid": 26815,
+   "per_coupon_all_in": 4.67
   },
   {
    "route": "evaporator",
@@ -7408,33 +7408,33 @@
  ],
  "sensitivity": {
   "autonomous": {
-   "base": 29.44,
+   "base": 30.9,
    "rows": [
-    {
-     "key": "capital/instrument",
-     "what": "the instrument modules' BOM total",
-     "kind": "BOM price range",
-     "estimate": true,
-     "at_low": 27.27,
-     "at_high": 31.6,
-     "swing": 4.32
-    },
     {
      "key": "iml_evaporator_hour",
      "what": "BYU cleanroom evaporator time",
      "kind": "price",
      "estimate": true,
      "at_low": 27.85,
-     "at_high": 31.02,
-     "swing": 3.18
+     "at_high": 33.57,
+     "swing": 5.72
+    },
+    {
+     "key": "capital/instrument",
+     "what": "the instrument modules' BOM total",
+     "kind": "BOM price range",
+     "estimate": true,
+     "at_low": 28.74,
+     "at_high": 33.06,
+     "swing": 4.32
     },
     {
      "key": "wafer_100_oxide",
      "what": "Si wafer 100 mm prime with 100 nm thermal oxide",
      "kind": "price",
      "estimate": false,
-     "at_low": 29.2,
-     "at_high": 31.2,
+     "at_low": 30.66,
+     "at_high": 32.66,
      "swing": 2.01
     },
     {
@@ -7442,8 +7442,8 @@
      "what": "Robot care plan, a year (MiR Care for the MiR250; UR quote-only)",
      "kind": "price",
      "estimate": true,
-     "at_low": 28.64,
-     "at_high": 30.23,
+     "at_low": 30.1,
+     "at_high": 31.69,
      "swing": 1.59
     },
     {
@@ -7451,8 +7451,8 @@
      "what": "Staff technician hourly wage",
      "kind": "price",
      "estimate": false,
-     "at_low": 29.09,
-     "at_high": 30.17,
+     "at_low": 30.56,
+     "at_high": 31.63,
      "swing": 1.08
     },
     {
@@ -7460,8 +7460,8 @@
      "what": "spares, the lines' own range",
      "kind": "operations model's parts range",
      "estimate": true,
-     "at_low": 28.92,
-     "at_high": 29.95,
+     "at_low": 30.38,
+     "at_high": 31.41,
      "swing": 1.03
     },
     {
@@ -7469,8 +7469,8 @@
      "what": "Gloves, wipes, IPA, archive boxes, per forest",
      "kind": "price",
      "estimate": true,
-     "at_low": 28.93,
-     "at_high": 29.94,
+     "at_low": 30.4,
+     "at_high": 31.4,
      "swing": 1.0
     },
     {
@@ -7478,8 +7478,8 @@
      "what": "BYU Physics undergraduate RA wage",
      "kind": "price",
      "estimate": false,
-     "at_low": 29.1,
-     "at_high": 29.76,
+     "at_low": 30.57,
+     "at_high": 31.22,
      "swing": 0.65
     },
     {
@@ -7487,8 +7487,8 @@
      "what": "maintenance parts, the lines' own range",
      "kind": "operations model's parts range",
      "estimate": true,
-     "at_low": 29.19,
-     "at_high": 29.68,
+     "at_low": 30.65,
+     "at_high": 31.14,
      "swing": 0.49
     },
     {
@@ -7496,8 +7496,8 @@
      "what": "Fe and Al2O3 sources and crucible wear, a cleanroom batch",
      "kind": "price",
      "estimate": true,
-     "at_low": 29.28,
-     "at_high": 29.59,
+     "at_low": 30.74,
+     "at_high": 31.05,
      "swing": 0.32
     },
     {
@@ -7505,8 +7505,8 @@
      "what": "BYU graduate tuition, a semester",
      "kind": "price",
      "estimate": false,
-     "at_low": 29.44,
-     "at_high": 29.74,
+     "at_low": 30.9,
+     "at_high": 31.2,
      "swing": 0.3
     },
     {
@@ -7514,8 +7514,8 @@
      "what": "Argon UHP, size 300",
      "kind": "price",
      "estimate": false,
-     "at_low": 29.4,
-     "at_high": 29.68,
+     "at_low": 30.86,
+     "at_high": 31.14,
      "swing": 0.28
     },
     {
@@ -7523,8 +7523,8 @@
      "what": "Faculty hourly proxy for PI oversight",
      "kind": "price",
      "estimate": true,
-     "at_low": 29.3,
-     "at_high": 29.57,
+     "at_low": 30.76,
+     "at_high": 31.03,
      "swing": 0.28
     },
     {
@@ -7532,8 +7532,8 @@
      "what": "Make-up air: condition and move 1 cfm for a year",
      "kind": "price",
      "estimate": true,
-     "at_low": 29.32,
-     "at_high": 29.55,
+     "at_low": 30.78,
+     "at_high": 31.02,
      "swing": 0.24
     },
     {
@@ -7541,31 +7541,31 @@
      "what": "Hydrogen UHP, small cylinder (60 ft3)",
      "kind": "price",
      "estimate": true,
-     "at_low": 29.37,
-     "at_high": 29.6,
+     "at_low": 30.83,
+     "at_high": 31.06,
      "swing": 0.23
     }
    ]
   },
   "conventional": {
-   "base": 228.54,
+   "base": 250.26,
    "rows": [
     {
      "key": "CONV/tested_frac",
      "what": "share of forests tested",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 341.32,
-     "at_high": 165.11,
-     "swing": 176.21
+     "at_low": 365.01,
+     "at_high": 185.71,
+     "swing": 179.3
     },
     {
      "key": "CONV/grow_hands_on_min",
      "what": "a person's minutes a growth run",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 207.6,
-     "at_high": 270.42,
+     "at_low": 229.32,
+     "at_high": 292.13,
      "swing": 62.82
     },
     {
@@ -7573,17 +7573,17 @@
      "what": "Shared indenter time, an hour",
      "kind": "price",
      "estimate": true,
-     "at_low": 209.79,
-     "at_high": 254.79,
-     "swing": 45.0
+     "at_low": 212.76,
+     "at_high": 270.51,
+     "swing": 57.75
     },
     {
      "key": "CONV/indent_min",
      "what": "a person's minutes a mechanical test",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 218.39,
-     "at_high": 248.85,
+     "at_low": 240.1,
+     "at_high": 270.57,
      "swing": 30.47
     },
     {
@@ -7591,8 +7591,8 @@
      "what": "BYU graduate tuition, a semester",
      "kind": "price",
      "estimate": false,
-     "at_low": 228.54,
-     "at_high": 256.07,
+     "at_low": 250.26,
+     "at_high": 277.79,
      "swing": 27.53
     },
     {
@@ -7600,8 +7600,8 @@
      "what": "a person's minutes to measure a height",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 215.0,
-     "at_high": 242.08,
+     "at_low": 236.72,
+     "at_high": 263.8,
      "swing": 27.08
     },
     {
@@ -7609,8 +7609,8 @@
      "what": "a person's minutes to review a run",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 221.77,
-     "at_high": 248.85,
+     "at_low": 243.49,
+     "at_high": 270.57,
      "swing": 27.08
     },
     {
@@ -7618,8 +7618,17 @@
      "what": "BYU Electron Microscopy Facility SEM, an hour",
      "kind": "price",
      "estimate": false,
-     "at_low": 228.54,
-     "at_high": 253.54,
+     "at_low": 250.26,
+     "at_high": 275.26,
+     "swing": 25.0
+    },
+    {
+     "key": "CONV/indent_instrument_h",
+     "what": "shared-indenter hours a test",
+     "kind": "CONV value",
+     "estimate": true,
+     "at_low": 237.76,
+     "at_high": 262.76,
      "swing": 25.0
     },
     {
@@ -7627,26 +7636,26 @@
      "what": "core SEM hours a forest",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 222.54,
-     "at_high": 243.54,
+     "at_low": 244.26,
+     "at_high": 265.26,
      "swing": 21.0
     },
     {
-     "key": "CONV/indent_instrument_h",
-     "what": "shared-indenter hours a test",
-     "kind": "CONV value",
+     "key": "iml_evaporator_hour",
+     "what": "BYU cleanroom evaporator time",
+     "kind": "price",
      "estimate": true,
-     "at_low": 222.29,
-     "at_high": 234.79,
-     "swing": 12.5
+     "at_low": 244.07,
+     "at_high": 255.68,
+     "swing": 11.61
     },
     {
      "key": "CONV/decide_h_week",
      "what": "GRA planning hours a week",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 225.4,
-     "at_high": 235.19,
+     "at_low": 247.11,
+     "at_high": 256.9,
      "swing": 9.79
     },
     {
@@ -7654,8 +7663,8 @@
      "what": "maintenance hours a week",
      "kind": "CONV value",
      "estimate": true,
-     "at_low": 225.4,
-     "at_high": 235.19,
+     "at_low": 247.11,
+     "at_high": 256.9,
      "swing": 9.79
     },
     {
@@ -7663,8 +7672,8 @@
      "what": "BYU Physics PhD RA stipend, a year",
      "kind": "price",
      "estimate": false,
-     "at_low": 224.1,
-     "at_high": 232.59,
+     "at_low": 245.81,
+     "at_high": 254.3,
      "swing": 8.49
     },
     {
@@ -7672,18 +7681,9 @@
      "what": "BYU Physics undergraduate RA wage",
      "kind": "price",
      "estimate": false,
-     "at_low": 225.12,
-     "at_high": 231.88,
+     "at_low": 246.84,
+     "at_high": 253.59,
      "swing": 6.75
-    },
-    {
-     "key": "iml_evaporator_hour",
-     "what": "BYU cleanroom evaporator time",
-     "kind": "price",
-     "estimate": true,
-     "at_low": 225.32,
-     "at_high": 231.76,
-     "swing": 6.44
     }
    ]
   }
@@ -8030,13 +8030,13 @@
      "totals": {
       "consumables": [
        3802,
-       5787,
-       9061
+       6891,
+       10986
       ],
       "running": [
        6157,
-       14119,
-       32809
+       21188,
+       37616
       ],
       "labor": [
        47511,
@@ -8049,7 +8049,7 @@
        3273
       ]
      },
-     "per_tested_total": 192.05,
+     "per_tested_total": 213.73,
      "gra_fte": 1.15,
      "undergrad_hours": 56,
      "labor": {
@@ -8111,13 +8111,13 @@
      "totals": {
       "consumables": [
        3840,
-       5854,
-       9117
+       6889,
+       10922
       ],
       "running": [
        7602,
-       18088,
-       42613
+       27650,
+       49115
       ],
       "labor": [
        62243,
@@ -8130,7 +8130,7 @@
        3273
       ]
      },
-     "per_tested_total": 179.85,
+     "per_tested_total": 200.63,
      "gra_fte": 1.54,
      "undergrad_hours": 54,
      "labor": {
@@ -8480,8 +8480,8 @@
      "totals": {
       "consumables": [
        26173,
-       39035,
-       59568
+       45452,
+       70761
       ],
       "running": [
        13054,
@@ -8499,7 +8499,7 @@
        69072
       ]
      },
-     "per_tested_total": 33.76,
+     "per_tested_total": 35.25,
      "gra_fte": 0.14,
      "undergrad_hours": 701,
      "labor": {
@@ -8617,8 +8617,8 @@
      "totals": {
       "consumables": [
        33715,
-       50516,
-       77188
+       58727,
+       91511
       ],
       "running": [
        13380,
@@ -8636,7 +8636,7 @@
        69072
       ]
      },
-     "per_tested_total": 28.67,
+     "per_tested_total": 30.14,
      "gra_fte": 0.17,
      "undergrad_hours": 887,
      "labor": {

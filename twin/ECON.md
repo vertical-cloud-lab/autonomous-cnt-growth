@@ -32,7 +32,7 @@ for prices only by key, and a test fails on any key that is not in the file.
 | `econ.cost_by_year([summary, ...])` | {year: {category, `total`, `tested`, `per_tested`: (mean, p10, p90)}} over seeds |
 | `econ.annual(arm)`, `econ.horizon(arm, years)`, `econ.dataset_cost(arm, n_tested)` | the operations model's steady year, years 1 to n with the ready day and a 60-day ramp, and the day and cost of a dataset |
 | `econ.conventional_activity(gra_h_week, ugrad_h_week)`, `econ.conventional_for(n_tested)` | the conventional lab sized by its people, or by an output |
-| `econ.run_cost(gas_sl, cell_min, fidelity, route, arm)` | one run's variable cost, its time cost (the cell's fixed cost a minute x its minutes) and their total. `fidelity` takes the facility's names (`insitu`, `indent`, `indent_cyclic`, `sem`; `final` and `indent` in the conventional lab) and maps the others as the facility does. In the conventional lab, `final` charges the core SEM (0.25 h) and `indent` adds the shared indenter (0.75 h). `person_min` gives the minutes a fidelity adds; their cost is already inside the time cost. A 68-minute cleanroom-coupon run costs $28.95 at `insitu` (variable $8.41) and $28.96 at `indent`; by hand, $73.83 at `final` and $92.58 at `indent`. The variable part leaves out the consumables that do not scale with a run (filters, gaskets, O-rings, preheat tubes, carrier breakage, waste: about $0.65 a run); they are in the time cost, and runs x the run cost is the steady year within 0.1 % |
+| `econ.run_cost(gas_sl, cell_min, fidelity, route, arm)` | one run's variable cost, its time cost (the cell's fixed cost a minute x its minutes) and their total. `fidelity` takes the facility's names (`insitu`, `indent`, `indent_cyclic`, `sem`; `final` and `indent` in the conventional lab) and maps the others as the facility does. In the conventional lab, `final` charges the core SEM (0.25 h) and `indent` adds the shared indenter (0.75 h). `person_min` gives the minutes a fidelity adds; their cost is already inside the time cost. A 68-minute cleanroom-coupon run costs $30.39 at `insitu` (variable $9.85) and $30.40 at `indent`; by hand, $80.41 at `final` and $117.91 at `indent`. The variable part leaves out the consumables that do not scale with a run (filters, gaskets, O-rings, preheat tubes, carrier breakage, waste: about $0.65 a run); they are in the time cost, and runs x the run cost is the steady year within 0.1 % |
 | `econ.measurement(arm, fidelity)`, `econ.fidelity_for(arm, fidelity)` | what a fidelity adds outside the cell, and the fidelity a lab actually runs |
 | `econ.sensitivity(arm, route)` | each price, BOM or parts range and (by hand) CONV value alone at its low and high end: the steady year's cost per tested forest, largest swing first |
 | `econ.unit_costs(route)`, `econ.cell_minute_cost(arm)` | USD a standard liter of each gas, a coupon, a carrier use, an indentation, a kWh; the fixed cost of a cell minute |
@@ -99,10 +99,15 @@ the split exact in every window.
   stock replay ran 16 seeds x 5 years in both labs with no day short.
 - **Used equipment:** byu-vcl round 6's rule: s/0.20 + d/15 >= 2, and at most 30 days later. s and d are the expected
   saving and days sooner after the risk of a dud (P_DUD and RECOVERY by the listing's condition).
+- **Rates BYU does not publish:** BYU's cleanroom evaporator hour and a shared nanoindenter's hour are priced at the
+  University of Utah's published rates (Nanofab e-beam, $78 an hour on campus; EMSAL Hysitron TI Premier, $50), with
+  Utah's off-campus academic rates ($120.12 and $77) as the high ends, and marked estimates. They are the largest price
+  in the autonomous lab's cost per tested forest and the third-largest number in the conventional lab's
+  (`econ.sensitivity`).
 - **Coupon format:** the cleanroom route follows the operations model (20 mm coupons, 12 a wafer, 48 a four-wafer
   batch). The substrate table adds the same route with DEC-201's one 15 mm format (agent-proposed): 21 a wafer and
   84 a batch, with the coupon-making hours scaled by batches. Per coupon with labor and capital, the 20 mm cleanroom
-  route costs $6.74, the 15 mm route $3.85, the in-cell evaporator $5.84 and bought coated coupons $10.50. So the
+  route costs $8.18, the 15 mm route $4.67, the in-cell evaporator $5.84 and bought coated coupons $10.50. So the
   format, not the evaporator, decides which made route is cheaper: if DEC-201 is adopted, the evaporator's case
   (DEC-202) rests on its science (films made in the cell, to the recipe) rather than its cost.
 

@@ -4,7 +4,7 @@ autonomous,consumables,gas_H2,"hydrogen: 41,130 standard L, 25.5 cylinders (Hydr
 autonomous,consumables,gas_Ar,"argon (growth step): 22,945 standard L, 2.5 cylinders (Argon, UHP, size 300)",2.5386,cylinder,193.31,204.84,291.93,gas_ar_cyl,,,0.0
 autonomous,consumables,gas_purge,"argon used as purge (backfills, window purge, cool): 340,303 standard L, 37.6 cylinders (Argon, UHP, size 300)",37.6494,cylinder,2867.01,3037.93,4329.69,gas_ar_cyl,,,0.0
 autonomous,consumables,substrates_bought,"Si wafers with 100 nm oxide: 478 (12 coupons of 20 mm a wafer, operations/data/params.yaml)",478.0287,wafer,11377.08,12725.12,22696.8,wafer_100_oxide,,,0.0
-autonomous,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 120 batches of four wafers, 3 h of evaporator time each",358.5215,evaporator h,10755.64,19718.68,28681.72,iml_evaporator_hour,,,0.0
+autonomous,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 120 batches of four wafers, 3 h of evaporator time each",358.5215,evaporator h,10755.64,27964.68,43065.6,iml_evaporator_hour,,,0.0
 autonomous,consumables,catalyst_sources,Fe and Al2O3 sources for the cleanroom batches,119.5072,batch,597.54,1493.84,2390.14,cleanroom_sources_per_batch,,,0.0
 autonomous,consumables,quartz_wear,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
 autonomous,consumables,indenter_tips,"indenter punches: 2.3 for 5,645 tests",2.258,each,33.87,67.74,101.61,indenter_tip,,,0.0
@@ -314,7 +314,7 @@ conventional,consumables,gas_H2,"hydrogen: 9,405 standard L, 5.8 cylinders (Hydr
 conventional,consumables,gas_C2H4,"ethylene: 1,622 standard L, 0.6 cylinders (Ethylene, quarter-size cylinder (108 ft3))",0.5891,cylinder,187.91,273.97,374.7,gas_c2h4_cyl,,,0.0
 conventional,consumables,gas_purge,"argon used as purge (backfills, window purge, cool): 16,864 standard L, 1.9 cylinders (Argon, UHP, size 300)",1.8658,cylinder,142.08,150.55,214.56,gas_ar_cyl,,,0.0
 conventional,consumables,substrates_bought,"Si wafers with 100 nm oxide: 54 (12 coupons of 20 mm a wafer, operations/data/params.yaml)",54.0519,wafer,1286.44,1438.86,2566.38,wafer_100_oxide,,,0.0
-conventional,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 14 batches of four wafers, 3 h of evaporator time each",40.5389,evaporator h,1216.17,2229.64,3243.11,iml_evaporator_hour,,,0.0
+conventional,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 14 batches of four wafers, 3 h of evaporator time each",40.5389,evaporator h,1216.17,3162.04,4869.54,iml_evaporator_hour,,,0.0
 conventional,consumables,catalyst_sources,Fe and Al2O3 sources for the cleanroom batches,13.513,batch,67.56,168.91,270.26,cleanroom_sources_per_batch,,,0.0
 conventional,consumables,indenter_tips,indenter punches: 0.1 for 315 tests,0.1258,each,1.89,3.77,5.66,indenter_tip,,,0.0
 conventional,consumables,orings_gaskets,tube-end O-rings and fittings for the furnace,1.0,year,50.0,100.0,200.0,conv_orings_year,,,0.0
@@ -328,7 +328,7 @@ conventional,running,maintenance_parts,"furnace upkeep: element, thermocouple an
 conventional,running,calibration,MFC recalibration: 3 units,3.0,unit,750.0,975.0,1200.0,cal_mfc,,,0.0
 conventional,running,software,software (control stack is open source; BYU Box and ORC carry no charge),1.0,year,0.0,0.0,500.0,software_year,,,0.0
 conventional,running,core_facility_fees,SEM at BYU's Electron Microscopy Facility: 157 h,157.2911,h,4718.73,4718.73,12583.29,emf_sem_hour,,,0.0
-conventional,running,core_facility_fees,shared indenter time: 236 h,235.9366,h,0.0,5898.41,14156.2,indenter_recharge_hour,,,0.0
+conventional,running,core_facility_fees,shared indenter time: 236 h,235.9366,h,0.0,11796.83,18167.12,indenter_recharge_hour,,,0.0
 conventional,labor,undergrad,"grow a forest by hand (load, purge, ramp, gas switch, cool, unload): 306.5 h",306.5253,h,4168.74,4812.45,5859.77,,undergrad,hands_on,306.53
 conventional,labor,undergrad,measure height (SEM cross section or optical): 99.1 h,99.1098,h,1347.89,1556.02,1894.66,,undergrad,hands_on,99.11
 conventional,labor,undergrad,make catalyst coupons in BYU's cleanroom (H05): 16.0 h,15.9649,h,217.12,250.65,305.2,,undergrad,substrate_prep,15.96

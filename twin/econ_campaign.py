@@ -70,12 +70,17 @@ def run_engine(engine: Path, cases=CASES, seeds: int = 16, years: float = 10.0, 
     return dict(engine_commit=head.stdout.strip(), seeds=seeds, years=years, policy="random", runs=out)
 
 
+def _ordered(d: dict) -> list:
+    """The cases in CASES order (a runs file read back from JSON comes sorted), then any others."""
+    return [c for c in CASES if c in d] + [c for c in d if c not in CASES]
+
+
 def cost(runs: dict) -> dict:
     sys.path.insert(0, str(ROOT))
     from twin import econ as E
     res = {}
-    for case, sums in runs["runs"].items():
-        res[case] = E.cost_by_year(sums)
+    for case in _ordered(runs["runs"]):
+        res[case] = E.cost_by_year(runs["runs"][case])
     return res
 
 
@@ -116,7 +121,8 @@ def write(runs: dict, res: dict) -> None:
                 L.append(f"| {case} | {y} | {f(d['tested'], False)} | " + " | ".join(f(d[c]) for c in E.CATEGORIES)
                          + f" | {f(d['total'])} | {f(d['per_tested'])} |")
     L += ["", "| Case | Over 10 years | Tested | Total | Per tested forest |", "|---|---|---|---|---|"]
-    for case, sums in runs["runs"].items():
+    for case in _ordered(runs["runs"]):
+        sums = runs["runs"][case]
         tot, n = [], []
         for s in sums:
             Y = E.facility_years(s)

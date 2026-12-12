@@ -49,8 +49,12 @@ def _d(text: str) -> str:
     return text.replace("$", "\\$")
 
 
+ARM_SHORT = {"autonomous": "autonomous", "conventional": "by hand", "conventional_equal": "by hand, equal output"}
+
+
 def stacked_by_year(ax, years_by_arm: dict, which: int = 1, label_right: bool = True):
-    """Stacked bars of cost by category for each year, one group per year, one bar per arm.
+    """Stacked bars of cost by category for each year, one group per year, one bar per arm (named once, above the
+    first group); the categories are labeled once, beside the last bar, which is the last arm's.
     ``years_by_arm``: {arm: [Ledger for year 1, 2, ...]}. ``which``: 0 low, 1 middle, 2 high."""
     arms = list(years_by_arm)
     n_y = max(len(v) for v in years_by_arm.values())
@@ -63,29 +67,31 @@ def stacked_by_year(ax, years_by_arm: dict, which: int = 1, label_right: bool = 
             b = 0.0
             for c in E.CATEGORIES:
                 v = t[c][which]
-                ax.bar(x, v, w * 0.92, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
+                ax.bar(x, v, w * 0.86, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
                        linewidth=0.6)
                 b += v
             tops[(arm, y)] = (x, b)
             if y == 0:
-                ax.text(x, b * 1.03, ARM_LABEL.get(arm, arm), rotation=90, ha="center", va="bottom",
-                        fontsize=9, color="#333333")
+                ax.annotate(ARM_SHORT.get(arm, arm), xy=(x, b), xytext=(0, 4), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=8.5, color="#333333")
     ax.set_xticks(range(n_y))
     ax.set_xticklabels([f"year {y + 1}" for y in range(n_y)])
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _k(v)))
     _style(ax)
-    if label_right:      # direct labels at the last bar of the first arm
-        arm = arms[0]
+    if label_right:      # direct labels beside the last bar, at its segments
+        arm = arms[-1]
         L = years_by_arm[arm][-1]
-        x, _ = tops[(arm, n_y - 1)]
-        b = 0.0
+        x, top = tops[(arm, len(years_by_arm[arm]) - 1)]
+        mids, b = [], 0.0
         for c in E.CATEGORIES:
             v = L.totals()[c][which]
-            if v > 0:
-                ax.text(n_y - 0.5 + 0.05, b + v / 2, LABEL[c], va="center", ha="left", fontsize=9,
-                        color=COLOR[c] if c != "capital" else "#777777")
+            mids.append(b + v / 2)
             b += v
-        ax.set_xlim(-0.6, n_y + 0.6)
+        for c, yv in zip(E.CATEGORIES, _spread(mids, 0.06 * top)):
+            if L.totals()[c][which] > 0:
+                ax.text(x + w * 0.5 + 0.06, yv, LABEL[c], va="center", ha="left", fontsize=9,
+                        color=COLOR[c] if c != "capital" else "#777777")
+        ax.set_xlim(-0.6, n_y - 1 + 0.5 + 1.0)
     return tops
 
 
@@ -108,12 +114,13 @@ def per_tested_bars(ax, ledgers: dict, which: int = 1):
                         color="white" if c in ("labor", "running") else "#222222")
             b += v
         lo, hi = L.total()[0] / max(L.tested, 1e-9), L.total()[2] / max(L.tested, 1e-9)
-        ax.errorbar(b, y, xerr=[[b - lo], [hi - b]], color="#333333", capsize=3, linewidth=0.8)
-        ax.text(hi + 6, y, _d(f"${b:,.0f}"), va="center", ha="left", fontsize=10, fontweight="bold")
-        xmax = max(xmax, hi)
+        # the total at the bar's end, with its low-to-high range under it (no whisker across the segment labels)
+        ax.text(b + 5, y + 0.03, _d(f"${b:,.0f}"), va="bottom", ha="left", fontsize=10, fontweight="bold")
+        ax.text(b + 5, y - 0.03, _d(f"${lo:,.0f} to ${hi:,.0f}"), va="top", ha="left", fontsize=8, color="#555555")
+        xmax = max(xmax, b)
     ax.set_yticks(ys)
     ax.set_yticklabels([f"{ARM_LABEL.get(a, a)}\n{ledgers[a].tested:,.0f} tested a year" for a in names], fontsize=9)
-    ax.set_xlim(0, xmax * 1.22)
+    ax.set_xlim(0, xmax * 1.3)
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _d(f"${v:,.0f}")))
     _style(ax)
     ax.grid(axis="y", visible=False)
@@ -147,7 +154,7 @@ def figure_cost_by_category(path: Path = OUT / "cost_by_category.png", years: in
     gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1.0], wspace=0.42)
     ax1 = fig.add_subplot(gs[0])
     ax2 = fig.add_subplot(gs[1])
-    stacked_by_year(ax1, {"autonomous": Ya, "conventional": Yc})
+    stacked_by_year(ax1, {"conventional": Yc, "autonomous": Ya})
     ax1.set_title("Cost a year (USD), years 1 to 5; the autonomous lab is ready on day 80", fontsize=10.5,
                   loc="left", color="#333333")
     per_tested_bars(ax2, {"autonomous": La, "conventional": Lc, "conventional_equal": Leq})
@@ -157,8 +164,8 @@ def figure_cost_by_category(path: Path = OUT / "cost_by_category.png", years: in
     lab_a, lab_c, lab_e = La.labor_table(), Lc.labor_table(), Leq.labor_table()
     foot = (f"Labor a year: autonomous {La.gra_fte():.2f} GRA FTE and {La.undergrad_hours():,.0f} undergraduate h; "
             f"by hand {Lc.gra_fte():.2f} GRA FTE and {Lc.undergrad_hours():,.0f} h; by hand at equal output "
-            f"{Leq.gra_fte():.1f} GRA FTE and {Leq.undergrad_hours():,.0f} h.\nBars: middle prices; whiskers: "
-            "low to high prices. Every price: twin/prices.csv.")
+            f"{Leq.gra_fte():.1f} GRA FTE and {Leq.undergrad_hours():,.0f} h.\nBars and totals: middle prices; under each total, the same at low and at high "
+            "prices. Every price: twin/prices.csv.")
     fig.text(0.01, 0.015, "SIMULATED", fontsize=9, color="#999999", ha="left")
     fig.text(0.09, 0.015, foot, fontsize=8.5, color="#555555", ha="left")
     fig.subplots_adjust(left=0.06, right=0.98, top=0.88, bottom=0.15)
