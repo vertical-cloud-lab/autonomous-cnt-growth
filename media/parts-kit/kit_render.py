@@ -689,6 +689,8 @@ def summary_for(k: dict) -> dict:
 def is_small(it) -> bool:
     if not it["mesh"]:
         return False
+    if (it.get("lo") or 0.0) >= 500.0:          # an expensive part gets its own close-up and label, however small
+        return False
     s = it.get("size_mm") or 0.0
     words = it["item"].lower()
     return s < KD.SMALL_MM or (s < 90.0 and any(w in words for w in SMALL_WORDS))
