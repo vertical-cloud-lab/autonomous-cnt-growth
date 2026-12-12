@@ -4,18 +4,23 @@
 The CNT counterpart of byu-vcl's ``vertical-lab/twin/policies.py`` (branch claude/twin-round6) and of its round-2
 and round-3 policies (``twin/opt/policies2.py``, ``policies3.py``). Every policy is a named arm: ``make(name, seed)``.
 
-The call, as ``twin/INTERFACES.md`` v0.1 section 3 fixes it (child 1; ``surrogates.entry`` is the one adapter):
+The call, as ``twin/INTERFACES.md`` v0.2 section 3 fixes it (child 1; ``surrogates.entry`` is the one adapter):
 
     pol = make("qlognei", seed=3, seed_record=sr)     # sr: twin.seeding.SeedRecord (child 5), optional
     batch = pol.propose(history, budget, rng)         # history: list[Result]; budget: dict(n=..., ...) or an int
     pol.observe(result)                               # optional; a no-op here (propose reads the history)
+    pol.catalyst_lots(history, budget, rng)           # optional (GP arms): the films worth a new cleanroom lot
     u_best = pol.recommend(history)                   # the recipe the policy would report as its best (unit cube)
 
 ``batch`` is a list of ``Request`` dicts: ``recipe`` (ten physical values in NAMES order), ``fidelity`` ("insitu"
 or "indent"; the multi-fidelity arm picks, the others indent every run unless the facility cannot), ``tag`` (why,
 in a few words) and ``priority`` (the acquisition value), plus fields the facility may ignore: ``u`` (unit design),
 ``x`` (named recipe), ``indent`` (per stripe), ``why``, ``policy``, ``decision``. ``budget["fidelities"]`` limits
-the fidelities, and ``budget["approved_box"]`` (physical lo, hi) the recipes: candidates are drawn inside it.
+the fidelities, and ``budget["approved_box"]`` (physical lo, hi) the recipes: candidates are drawn inside it. On the
+cleanroom coupon route (``budget["coupon_route"]``), Fe and Al2O3 come from the lots in the hotel
+(``budget["catalyst_lots"]``): candidates take a lot's film and every request is snapped to the nearest lot (log
+distance), as the facility would, so a policy scores what will actually grow. The model learns from
+``recipe_nominal`` with the measured film (``film_measured``), never from ``recipe_actual``.
 
 Seeds. With a SeedRecord, a policy draws its choices from the record's ``policy`` stream, its candidate sets and
 Sobol scrambles from the ``design`` stream, and every torch seed from ``fit_seed`` (in order); without one, from
@@ -86,7 +91,7 @@ except ImportError:   # run from inside twin/
 warnings.filterwarnings("ignore", message=".*balance properties of Sobol.*")
 D, NAMES, I_TG, I_FE = S.D, S.NAMES, S.I_TG, S.I_FE
 PURPOSE = dict(fit=1, acq=2, sampler=3, cand=4, kin=5, nn=6, ref=7, init=8, fit_E=9)
-INTERFACES = "0.1"           # twin/INTERFACES.md version this module implements
+INTERFACES = "0.2"           # twin/INTERFACES.md version this module implements
 
 
 def _check_interfaces():
@@ -109,15 +114,48 @@ def common_designs(name):
     except Exception:
         return None
 
-# ------------------------------------------------------------------ placeholders until child 3's econ API lands
+# ------------------------------------------------------------------ cost per fidelity
 INDENT_MIN_PER_STRIPE = 15.0   # min of indenter time per indentation with its recovery hold (operations model: 10-15)
-COST_SOURCE = ("placeholder: instrument minutes (cell 55.3 min + growth time a run, operations model; 15 min of "
-               "indenter time per indented stripe); replace with child 3's twin/econ.py cost per event")
+# Child 3's marginal consumables (claude/twin-econ at 839fc36, twin/econ_out/lines.csv, read 2026-12-12 23:30 UTC):
+# the autonomous lab's consumables, cleanroom-coupon route, $50,185 a year (mid; $33,779 to $77,016) over 5,736 runs;
+# indenter punches $67.74 a year for 5,645 tests. Running costs (electricity, cooling, service) are per hour of cell
+# time and are carried by the minutes cost.
+ECON_SNAPSHOT = dict(grow_usd=(50185.4 - 67.74) / 5736.34, indent_usd=67.74 / 5645.11,
+                     source="child 3 twin/econ_out/lines.csv at 839fc36 (autonomous, cleanroom route, mid prices)")
+COST_SOURCE = ("minutes (default): cell minutes of a run (55.3 min + growth time, operations model) plus 15 indenter "
+               "minutes per indented stripe; dollars: child 3's marginal consumables, $8.74 a run and $0.012 a test "
+               "(twin/econ_out/lines.csv when present, else ECON_SNAPSHOT)")
 
 
-def run_cost(U_runs, n_indent=0):
-    """Instrument minutes of a run (placeholder cost per fidelity; see COST_SOURCE)."""
-    return S.cycle_min(U_runs) + INDENT_MIN_PER_STRIPE * np.asarray(n_indent, float)
+def econ_costs():
+    """Marginal consumable cost of a grown run and of an indentation test, from child 3's twin/econ_out/lines.csv and
+    summary.json when they are present, else the dated snapshot above."""
+    import csv
+    import json
+    from pathlib import Path
+    d = Path(__file__).resolve().parent / "econ_out"
+    try:
+        rows = list(csv.DictReader(open(d / "lines.csv")))
+        act = json.loads((d / "summary.json").read_text())["arms"]["autonomous"]["activity"]
+        seen, tot, tips = set(), 0.0, 0.0
+        for r in rows:
+            if r["arm"] != "autonomous" or r["category"] != "consumables" or (r["sub"], r["item"]) in seen:
+                continue
+            seen.add((r["sub"], r["item"]))
+            tot += float(r["mid"])
+            tips += float(r["mid"]) if r["sub"] == "indenter_tips" else 0.0
+        return dict(grow_usd=(tot - tips) / act["runs"], indent_usd=tips / act["tested"], source=str(d / "lines.csv"))
+    except Exception:
+        return dict(ECON_SNAPSHOT)
+
+
+def run_cost(U_runs, n_indent=0, unit="minutes"):
+    """Cost of each run at a fidelity: instrument minutes (cell plus indenter) or marginal consumable dollars."""
+    n_indent = np.asarray(n_indent, float)
+    if unit == "dollars":
+        c = econ_costs()
+        return np.full(len(U_runs), c["grow_usd"]) + c["indent_usd"] * (n_indent > 0)
+    return S.cycle_min(U_runs) + INDENT_MIN_PER_STRIPE * n_indent
 
 
 # ------------------------------------------------------------------ reference recipes (what growers start from)
@@ -179,6 +217,7 @@ class Policy:
                 raise ValueError(f"seed design set {seeding!r} needs twin/seeding.py (child 5)")
             self.seed_queue = [(u, f"common seed design {seeding} #{i + 1}") for i, u in enumerate(U)]
         self.box = None
+        self.lots = None            # (Fe, AlOx) of the cleanroom lots in the hotel, when the route has lots
         self.fidelities = ("insitu", "indent")
         self.interfaces_pkg = _check_interfaces()
         self.proposed = []          # unit designs of every run this policy asked for, in order
@@ -210,6 +249,12 @@ class Policy:
             box = budget.get("approved_box")
             self.box = None if box is None else (S.to_unit(np.asarray(box[0], float)[None])[0],
                                                  S.to_unit(np.asarray(box[1], float)[None])[0])
+            lots = budget.get("catalyst_lots")
+            if budget.get("coupon_route", "cleanroom") == "cleanroom" and lots:
+                lots = [(float(l["Fe"]), float(l["AlOx"])) for l in lots if l.get("n_hotel", 1) > 0]
+                self.lots = lots or None
+            else:
+                self.lots = None
         else:
             n = int(budget)
         if rng is not None and not self._rng_adopted:
@@ -229,7 +274,7 @@ class Policy:
                 info += list(info2)
         if not len(U):
             return []
-        U = self.in_box(np.clip(np.atleast_2d(np.array(U)), 0.0, 1.0))[:n]
+        U = self.snap(self.in_box(np.clip(np.atleast_2d(np.array(U)), 0.0, 1.0)))[:n]
         self.proposed += [u.copy() for u in U]
         out = []
         can_indent = "indent" in self.fidelities
@@ -268,11 +313,38 @@ class Policy:
             return U
         return np.clip(U, self.box[0], self.box[1])
 
-    def sobol(self, n):
-        """n scrambled Sobol points from the design stream, inside the approved box if there is one."""
+    def _lot_units(self):
+        x = S.from_unit(np.full((1, D), 0.5))[0]
+        out = []
+        for fe, al in self.lots:
+            x2 = x.copy()
+            x2[I_FE], x2[S.I_AL] = fe, al
+            u = S.to_unit(np.clip(x2, *S.VL.lows_highs())[None])[0]
+            out.append((u[I_FE], u[S.I_AL]))
+        return np.array(out)
+
+    def snap(self, U):
+        """Fe and Al2O3 of each row to the nearest cleanroom lot in the hotel (log distance = unit-cube distance,
+        both inputs being log-scaled), as the facility does when the run starts. No lots: unchanged."""
+        if not self.lots:
+            return U
+        L_ = self._lot_units()
+        U = np.array(U, float).copy()
+        d = (U[:, None, I_FE] - L_[None, :, 0]) ** 2 + (U[:, None, S.I_AL] - L_[None, :, 1]) ** 2
+        j = np.argmin(d, axis=1)
+        U[:, I_FE], U[:, S.I_AL] = L_[j, 0], L_[j, 1]
+        return U
+
+    def sobol(self, n, lots=True):
+        """n scrambled Sobol points from the design stream, inside the approved box if there is one, each given the
+        film of a lot in the hotel when the route has lots (``lots=False``: any film)."""
         U = qmc.Sobol(D, scramble=True, seed=int(self.drng.integers(1 << 30))).random(n)
         if self.box is not None:
             U = self.box[0] + U * (self.box[1] - self.box[0])
+        if lots and self.lots:
+            L_ = self._lot_units()
+            j = self.drng.integers(len(L_), size=n)
+            U[:, I_FE], U[:, S.I_AL] = L_[j, 0], L_[j, 1]
         return U
 
     def recommend(self, history):
@@ -473,8 +545,39 @@ class GPArm(Policy):
             Ue = self.data.get("Uend")
             mu, _ = self.predict(Ue)
             top = Ue[np.argsort(-mu)[:10]]
-            Uc = np.vstack([Uc, self.in_box(S.ENG.local_candidates(top, self.n_local, self.drng))])
+            Uc = np.vstack([Uc, self.snap(self.in_box(S.ENG.local_candidates(top, self.n_local, self.drng)))])
         return Uc
+
+    def catalyst_lots(self, history, budget, rng=None, k=2):
+        """INTERFACES v0.2's optional hook: the k films (Fe, Al2O3) most worth a new cleanroom lot, from the current
+        model over candidates with any film: the highest UCB (mean + 2 sd) for the optimizing arms, the highest
+        posterior sd for the dataset-building arms. Films within 0.05 of the range of a lot in the hotel are
+        skipped. None before the model exists (the facility then picks)."""
+        if isinstance(budget, dict) and budget.get("catalyst_lots") is not None:
+            lots = [(float(l["Fe"]), float(l["AlOx"])) for l in budget["catalyst_lots"] if l.get("n_hotel", 1) > 0]
+            self.lots = lots or None
+        Uc = self.sobol(256, lots=False)
+        Xs = S.stripes_unit(Uc).reshape(-1, D)
+        try:
+            mu, sd = self.predict(Xs)
+        except Exception:          # no model yet: the facility picks
+            return None
+        mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
+        score = sd.max(1) if self.acq.startswith("qnipv") else (mu + 2.0 * sd).max(1)
+        have = self._lot_units() if self.lots else np.empty((0, 2))
+        out, taken = [], []
+        for i in np.argsort(-score):
+            f = np.array([Uc[i, I_FE], Uc[i, S.I_AL]])
+            if len(have) and np.min(np.abs(have - f).max(1)) < 0.05:
+                continue
+            if any(np.abs(f - t).max() < 0.05 for t in taken):
+                continue
+            taken.append(f)
+            x = S.from_unit(Uc[i][None])[0]
+            out.append((float(x[I_FE]), float(x[S.I_AL])))
+            if len(out) == k:
+                break
+        return out
 
     def _first(self, n):
         """Before the model has two runs of data: the common initial design (the campaign run's seven Sobol
@@ -668,10 +771,11 @@ class MFQNIPV(GPArm):
     name = "mf_qnipv"
     insitu = False
 
-    def __init__(self, seed=0, name=None, fast=False, w_mod=1.0, **kw):
+    def __init__(self, seed=0, name=None, fast=False, w_mod=1.0, cost_unit="minutes", **kw):
         super().__init__(seed, name, acq="qnipv", surrogate="gp", fast=fast, **kw)
         self.two = S.TwoOutput(n_fit_max=400 if fast else 700)
         self.w_mod = w_mod
+        self.cost_unit = cost_unit
         self.n_cand = 64 if fast else 192
 
     def fit(self):
@@ -714,7 +818,8 @@ class MFQNIPV(GPArm):
         noise = nv[n_ref:]
         w = np.concatenate([np.full(nr, 1.0), np.full(nr, self.w_mod)])
         groups, cost, run_of, indent = [], [], [], []
-        base_cost = S.cycle_min(Uc)
+        base_cost = run_cost(Uc, 0, self.cost_unit)
+        ind_cost = run_cost(Uc, k, self.cost_unit) - base_cost
         can_indent = "indent" in self.fidelities
         for c in range(C):
             h = np.arange(k) + k * c                     # height readings of run c
@@ -725,7 +830,7 @@ class MFQNIPV(GPArm):
             indent.append([False] * k)
             if can_indent:
                 groups.append(np.concatenate([h, e]))
-                cost.append(base_cost[c] + k * INDENT_MIN_PER_STRIPE)
+                cost.append(base_cost[c] + ind_cost[c])
                 run_of.append(c)
                 indent.append([True] * k)
         idx, gains = S.greedy_ipv(Sig, noise, n_ref, groups, np.array(cost), n, weights=w, run_of=np.array(run_of))
@@ -909,6 +1014,7 @@ POLICIES = {
     "pigp_ucb": (GPArm, dict(acq="ucb", surrogate="pigp")),
     "hybrid_ucb": (HybridArm, {}),
     "mf_qnipv": (MFQNIPV, {}),
+    "mf_qnipv_usd": (MFQNIPV, dict(cost_unit="dollars")),
     "nipv_then_lognei": (NIPVThenOpt, {}),
     "pigp_nipv_then_lognei": (NIPVThenOpt, dict(surrogate="pigp")),
     "conventional": (Conventional, {}),

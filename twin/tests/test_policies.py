@@ -235,3 +235,54 @@ def test_seed_record_streams_and_fit_seeds():
     assert len(sr.fits) > 0
     assert [s for _, s in sr.fits] == [s for _, _, s in pol.seed_log]
     assert pol.rng is sr.rng("policy") and pol.drng is sr.rng("design")
+
+
+def test_v02_learns_from_nominal_and_measured_film_never_actual():
+    """INTERFACES v0.2: recipe_nominal with film_measured; recipe_actual (the truth's input) is never read."""
+    lab = L.StubLab(0)
+    x = S.from_unit(np.full((1, S.D), 0.5))[0]
+    rec = lab.run(x[None])[0]
+    obs = dict(ok=True, t_read_min=rec["t_read"], H_um=rec["H_obs"], rho_g_cm3=rec["rho_obs"], E_MPa=rec["E_obs"],
+               R_recovery=rec["R_obs"])
+    res = dict(run_id=0, request=dict(recipe=list(x), fidelity="indent"), recipe_nominal=list(x),
+               recipe_actual=[float("nan")] * S.D, snapped=True, film_measured=dict(Fe_nm=2.0, AlOx_nm=20.0, sigma=0.01),
+               obs=obs, t_start_h=0.0, t_result_h=1.2, cell=0, fidelity="indent", gas_sL={})
+    d = S.Data().sync([res])
+    u = d.get("runs")[0]
+    assert np.all(np.isfinite(u))
+    xr = S.from_unit(u[None])[0]
+    assert math.isclose(xr[S.I_FE], 2.0, rel_tol=1e-9) and math.isclose(xr[S.I_AL], 20.0, rel_tol=1e-9)
+    for mod in ("policies.py", "surrogates.py"):
+        src = (ROOT / "twin" / mod).read_text()
+        assert '["recipe_actual"]' not in src and "get(\"recipe_actual\")" not in src
+
+
+def test_cleanroom_lots_snap_and_catalyst_lots_hook():
+    lots = [dict(lot=1, Fe=1.0, AlOx=10.0, n_hotel=20, n_cabinet=0), dict(lot=2, Fe=3.0, AlOx=30.0, n_hotel=5,
+                                                                          n_cabinet=10)]
+    films = {(1.0, 10.0), (3.0, 30.0)}
+    budget = dict(n=4, coupon_route="cleanroom", catalyst_lots=lots, fidelities=["insitu", "indent"])
+    for arm in ("random", "heuristic", "qlognei", "conventional"):
+        pol = P.make(arm, 0, fast=True)
+        lab = L.StubLab(0)
+        hist = []
+        for _ in range(4):
+            reqs = pol.propose(hist, budget)
+            for q in reqs:
+                f = (round(q["recipe"][S.I_FE], 6), round(q["recipe"][S.I_AL], 6))
+                assert f in films, (arm, f)
+            recs = lab.run(np.array([q["recipe"] for q in reqs])) if reqs else []
+            hist += [dict(u=q["u"], rec=r) for q, r in zip(reqs, recs)]
+    new = pol_lots = P.make("qlognei", 0, fast=True)
+    hist = []
+    lab = L.StubLab(1)
+    for _ in range(4):
+        reqs = new.propose(hist, budget)
+        recs = lab.run(np.array([q["recipe"] for q in reqs]))
+        hist += [dict(u=q["u"], rec=r) for q, r in zip(reqs, recs)]
+    want = pol_lots.catalyst_lots(hist, budget)
+    assert want and len(want) <= 2
+    lo, hi = S.VL.lows_highs()
+    for fe, al in want:
+        assert lo[S.I_FE] <= fe <= hi[S.I_FE] and lo[S.I_AL] <= al <= hi[S.I_AL]
+        assert (round(fe, 6), round(al, 6)) not in films
