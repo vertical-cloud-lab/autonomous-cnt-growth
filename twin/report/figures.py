@@ -92,35 +92,41 @@ def _footer(fig, prelim: str, extra: str = "") -> float:
 
 
 def _texts(fig):
-    """Every drawn text: figure texts, axes texts and annotations, titles, axis labels and visible tick labels."""
-    out = [t for t in fig.texts]
+    """Every drawn text with a tag: figure texts, axes texts and annotations, titles, axis labels and the visible
+    tick labels of axes that are on (an image inset with its axis off draws none)."""
+    out = [(t, None) for t in fig.texts]
     for ax in fig.axes:
-        out += list(ax.texts) + [ax.title, ax.xaxis.label, ax.yaxis.label]
-        for axis in (ax.xaxis, ax.yaxis):
+        out += [(t, None) for t in list(ax.texts) + [ax.title, ax.xaxis.label, ax.yaxis.label]]
+        if not ax.axison:
+            continue
+        for name, axis in (("x", ax.xaxis), ("y", ax.yaxis)):
             for tk in axis._update_ticks():
-                out += [tk.label1, tk.label2]
-    return [t for t in out if t.get_visible() and t.get_text().strip()]
+                out += [(tk.label1, (id(ax), name)), (tk.label2, (id(ax), name))]
+    return [(t, g) for t, g in out if t.get_visible() and t.get_text().strip()]
 
 
 def check_layout(fig) -> list[str]:
-    """Texts that leave the figure or overlap another text (the eye still checks texts against lines)."""
+    """Texts that leave the figure or overlap another text (the eye still checks texts against lines). An x and a
+    y tick label of the same axes may touch at the corner."""
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     fb = fig.bbox
-    items = [(t, t.get_window_extent(renderer=r)) for t in _texts(fig)]
+    items = [(t, g, t.get_window_extent(renderer=r)) for t, g in _texts(fig)]
     bad = []
-    for t, b in items:
+    for t, _, b in items:
         if b.x0 < fb.x0 - 1 or b.x1 > fb.x1 + 1 or b.y0 < fb.y0 - 1 or b.y1 > fb.y1 + 1:
             bad.append(f"outside the figure: {t.get_text()[:50]!r}")
         if "$" in t.get_text().replace("\\$", "") and t.get_text().count("$") - t.get_text().count("\\$") >= 2:
             bad.append(f"unescaped dollar signs (mathtext): {t.get_text()[:50]!r}")
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            a, b = items[i][1], items[j][1]
+            (ti, gi, a), (tj, gj, b) = items[i], items[j]
+            if gi and gj and gi[0] == gj[0] and gi[1] != gj[1]:
+                continue
             ox = min(a.x1, b.x1) - max(a.x0, b.x0)
             oy = min(a.y1, b.y1) - max(a.y0, b.y0)
-            if ox > 3 and oy > 3:      # a shared corner pixel (the two axes' zero labels) is not a collision
-                bad.append(f"overlap: {items[i][0].get_text()[:40]!r} / {items[j][0].get_text()[:40]!r}")
+            if ox > 3 and oy > 3:
+                bad.append(f"overlap: {ti.get_text()[:40]!r} / {tj.get_text()[:40]!r}")
     return bad
 
 
@@ -232,7 +238,7 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
         ax2.plot(grid[okc] / YEAR, 100 * bc[1][okc], color=COLOR[arm], lw=2.4, marker="o", ms=4)
     hi_arm = max(ends, key=lambda a: ends[a][1])
     for arm, (x, y) in ends.items():
-        _end_label(ax, x, y, SHORT[arm], COLOR[arm], dy=14 if arm == hi_arm else -14, ha="right", fs=SMALL_PT + 1)
+        _end_label(ax, x, y, SHORT[arm], COLOR[arm], dy=16 if arm == hi_arm else -26, ha="right", fs=SMALL_PT + 1)
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5)))
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} %"))
@@ -258,7 +264,7 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
                        f"lab's by {c1:.0f} %",
                   f"Held-out {where}; error as a typical factor; median and interquartile range over seeds")
     bot = _footer(fig, _prelim(s))
-    fig.subplots_adjust(left=0.11, right=0.98, top=top, bottom=bot + 0.12, wspace=0.38)
+    fig.subplots_adjust(left=0.135, right=0.98, top=top, bottom=bot + 0.12, wspace=0.4)
     return _save(fig, name)
 
 
@@ -283,11 +289,12 @@ def fig_optimum(s, A):
         ends[arm] = (grid[ok][-1] / YEAR, b[1][ok][-1])
     ax.axhspan(0.95 * Hmax, Hmax, color=BLUE, alpha=0.07, lw=0)
     ax.axhline(Hmax, color=INK2, lw=1)
-    ax.text(0.03, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
-            fontsize=SMALL_PT, va="bottom")
+    xa = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
+    ax.text(0.015, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
+            fontsize=SMALL_PT, va="bottom", transform=xa)
     ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax.text(0.03, Hf * 1.03 + 0.01 * Hmax, f"tallest forest a hot-wall furnace can grow, {Hf:,.0f} µm", color=INK2,
-            fontsize=SMALL_PT, va="bottom")
+    ax.text(0.015, Hf + 0.012 * Hmax, f"tallest forest a hot-wall furnace can grow, {Hf:,.0f} µm", color=INK2,
+            fontsize=SMALL_PT, va="bottom", transform=xa)
     for arm, (x, y) in ends.items():
         _end_label(ax, x, y, SHORT[arm].replace(" lab", "\nlab"), COLOR[arm])
     ax.set_xlim(0, hz / YEAR)
@@ -345,36 +352,30 @@ def fig_costs(s, year=2):
     ax.set_xlabel(f"Year {year}, US dollars")
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    # per tested forest
+    # per tested forest: a header for each lab, then its two ranges, each labeled just above its bar
+    ax2.set_xscale("log")
+    lo_all = min(c[a][f"y{year}"]["per_tested"][0] for a in arms)
+    hi_all = max(c[a][f"y{year}"]["per_tested_with_capital"][2] for a in arms)
+    ax2.set_xlim(lo_all / 2.0, hi_all * 2.0)
+    xa = matplotlib.transforms.blended_transform_factory(ax2.transAxes, ax2.transData)
     for j, arm in enumerate(arms):
         cy = c[arm][f"y{year}"]
-        y0 = -0.9 * j
-        for dy, key, light, lab in ((0.18, "per_tested", False, "without capital"),
-                                    (-0.18, "per_tested_with_capital", True, "with capital")):
+        y0 = -1.15 * j
+        ax2.text(0.0, y0 + 0.47, SHORT[arm], transform=xa, color=COLOR[arm], fontsize=SMALL_PT + 0.5,
+                 fontweight="bold" if arm == "auto" else "normal", va="bottom")
+        for dy, key, light, lab in ((0.12, "per_tested", False, "without capital"),
+                                    (-0.26, "per_tested_with_capital", True, "with capital")):
             lo, hi = cy[key][0], cy[key][2]
             ax2.plot([lo, hi], [y0 + dy] * 2, color=COLOR[arm], lw=7, alpha=0.4 if light else 1.0,
                      solid_capstyle="butt")
-            ax2.text(lo, y0 + dy + 0.1, f"{_usd(lo)} to {_usd(hi)} {lab}", fontsize=SMALL_PT - 0.5,
-                     color=COLOR[arm] if not light else INK2, va="bottom", gid=f"anchor:{hi}")
-    ax2.set_xscale("log")
-    ax2.set_yticks([-0.9 * j for j in range(len(arms))])
-    ax2.set_yticklabels([SHORT[a].replace(" lab", "\nlab") for a in arms])
-    for t, a in zip(ax2.get_yticklabels(), arms):
-        t.set_color(COLOR[a])
-        t.set_fontweight("bold" if a == "auto" else "normal")
-    ax2.tick_params(axis="y", length=0)
+            ax2.text(0.0, y0 + dy + 0.07, f"{_usd(lo)} to {_usd(hi)} {lab}", transform=xa, fontsize=SMALL_PT - 0.5,
+                     color=INK2, va="bottom")
+    ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
     ax2.set_xlabel("Per tested forest, US dollars")
     ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"\\${v:,.0f}"))
-    lo_all = min(c[a][f"y{year}"]["per_tested"][0] for a in arms)
-    hi_all = max(c[a][f"y{year}"]["per_tested_with_capital"][2] for a in arms)
-    ax2.set_xlim(lo_all / 2.5, hi_all * 4.0)
-    l0, l1 = (math.log10(v) for v in ax2.get_xlim())
-    for t in ax2.texts:      # labels that start past the middle would run off the right: end them at the bar's end
-        if (t.get_gid() or "").startswith("anchor:") and (math.log10(t.get_position()[0]) - l0) / (l1 - l0) > 0.4:
-            t.set_x(float(t.get_gid().split(":")[1]))
-            t.set_ha("right")
-    ax2.set_ylim(-0.9 * (len(arms) - 1) - 0.6, 0.65)
+    ax2.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax2.set_ylim(-1.15 * (len(arms) - 1) - 0.5, 0.75)
     a = c["auto"][f"y{year}"]
     cc = c["conv"][f"y{year}"]
     am = a["per_tested_with_capital"][1]

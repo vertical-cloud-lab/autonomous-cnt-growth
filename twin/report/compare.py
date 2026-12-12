@@ -355,7 +355,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
         factors_policy=factors(A, Hmax, Hfurn, POLICY, n_boot, min_seeds),
         costs=costs(A),
         costs_standin=costs(A, use_econ=False),
-        standin=any_row.get("standin"),
+        standin={a: next(iter(s.values())).get("standin") for a, s in A.items()},       # per arm: grids differ
         capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=str(rows_dir),
     )
     out = Path(out)

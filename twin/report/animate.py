@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -29,6 +30,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "simulation" / "campaign"))
 import compare as CMP  # noqa: E402
+import figures as F  # noqa: E402
 import virtual_lab as V  # noqa: E402
 
 OUT = HERE / "out" / "anim"
@@ -116,24 +118,33 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
                 return d
         return None
     fa, fc = first_under(za, ia), first_under(zc, ic)
-    if fa is not None and fc is None:
-        msg = (f"The autonomous lab maps this growth window to within 50 % by day {fa:.0f}; "
-               f"the furnace lab never does")
-    elif fa is not None and fc is not None:
-        msg = f"The autonomous lab maps this growth window to within 50 % by day {fa:.0f}, the furnace lab by day {fc:.0f}"
+
+    # the message: each lab's median error over year one (the slice error is not monotone, so a first-crossing day
+    # would mislead; the hand-run lab comes close on this slice, around its own best recipe, in years 3 to 7)
+    def median_err(z, idx, lo, hi):
+        v = [H_of(z, idx[d])[1] for d in common if lo < d <= hi]
+        v = [x for x in v if x is not None]
+        return float(np.median(v)) if v else None
+    a1, c1 = median_err(za, ia, 0, YEAR), median_err(zc, ic, 0, YEAR)
+    if a1 is not None and c1 is not None:
+        msg = (f"In year one the autonomous lab's map of the furnace's window misses by {a1:.0f} %; "
+               f"by hand, {c1:.0f} %")
     else:
         msg = "Each lab's model of forest height on one slice of the recipe space, as the runs land"
     assert len(msg.split()) <= 19, msg
-    fig.text(0.02, 0.955, msg, fontsize=30, fontweight="bold", color=INK, ha="left", va="center")
+    tt = fig.text(0.02, 0.985, F._wrap(fig, msg, 28, "bold", frac=0.96), fontsize=28, fontweight="bold", color=INK,
+                  ha="left", va="top", linespacing=1.12)
+    fig.canvas.draw()
+    y_sub = fig.transFigure.inverted().transform(tt.get_window_extent())[0][1] - 0.018
     fm = json.loads((HERE / "out" / "standin" / "furnace_max.json").read_text())["x_star"] \
         if (HERE / "out" / "standin" / "furnace_max.json").exists() else None
     sub = ("Substrate temperature against Fe thickness; the other eight inputs at the tallest recipe a hot-wall furnace "
            "can run")
-    fig.text(0.02, 0.905, sub, fontsize=19, color=INK2, ha="left", va="center")
+    fig.text(0.02, y_sub, sub, fontsize=18, color=INK2, ha="left", va="top")
     axes, ims, scats, recents, texts = {}, {}, {}, {}, {}
     for k, (arm, col, name) in enumerate((("auto", BLUE, "Autonomous lab"), ("conv", GRAY, "Conventional lab"))):
-        x0 = 0.06 + k * 0.48
-        ax = fig.add_axes([x0 + 0.12, 0.13, 0.30, 0.56])
+        x0 = 0.04 + k * 0.44
+        ax = fig.add_axes([x0 + 0.12, 0.155, 0.29, 0.505])
         im = ax.imshow(np.zeros((n, n)), origin="lower", extent=[T_ax[0], T_ax[-1], 0, n - 1], aspect="auto",
                        cmap="Greys", vmin=0, vmax=vmax, interpolation="bilinear")
         ax.contour(T_ax, np.arange(n), H_true, levels=[0.5 * np.nanmax(H_true)], colors=[WINDOW],
@@ -156,22 +167,25 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
         if p.exists():
             from PIL import Image
             img = Image.open(p).convert("RGB").crop(box)
-            axi = fig.add_axes([x0 - 0.035, 0.705, 0.15, 0.15])
+            axi = fig.add_axes([x0 - 0.025, 0.705, 0.13, 0.13])
             axi.imshow(np.asarray(img))
             axi.set_axis_off()
-            fig.text(x0 - 0.035, 0.695, "RENDER: " + cap, fontsize=12, color="#8a8a8a", ha="left", va="top")
-        fig.text(x0 + 0.13, 0.835, name, fontsize=27, color=col, fontweight="bold", ha="left")
-        texts[arm] = fig.text(x0 + 0.13, 0.775, "", fontsize=19, color=INK, ha="left", va="center")
+            fig.text(x0 - 0.025, 0.70, F._wrap(fig, "RENDER: " + cap, 12, frac=0.135), fontsize=12, color="#8a8a8a",
+                     ha="left", va="top")
+        fig.text(x0 + 0.13, 0.815, name, fontsize=27, color=col, fontweight="bold", ha="left", va="center")
+        texts[arm] = fig.text(x0 + 0.13, 0.74, "", fontsize=19, color=INK, ha="left", va="center")
         axes[arm], ims[arm], scats[arm], recents[arm] = ax, im, sc, rc_
     # the true window's key
-    fig.text(0.54, 0.075, "- - -", color=WINDOW, fontsize=20, fontweight="bold", ha="right", va="center")
-    fig.text(0.545, 0.075, "true growth window (half the tallest forest on this slice)", color=INK2, fontsize=16,
-             va="center")
-    clock = fig.text(0.02, 0.075, "", fontsize=24, color=INK, ha="left", va="center", fontweight="bold")
+    key = fig.text(0.985, 0.028, "true growth window: half the tallest forest on this slice", color=INK2,
+                   fontsize=16, va="center", ha="right")
+    fig.canvas.draw()
+    kx = fig.transFigure.inverted().transform(key.get_window_extent())[0][0]
+    fig.text(kx - 0.004, 0.028, "- - -", color=WINDOW, fontsize=20, fontweight="bold", ha="right", va="center")
+    clock = fig.text(0.02, 0.058, "", fontsize=24, color=INK, ha="left", va="center", fontweight="bold")
     tag = "SIMULATED" + (" · PRELIMINARY: stand-in campaigns, not the ORC grid" if prelim else "")
-    fig.text(0.02, 0.022, tag + f" · seed {seed}", fontsize=13, color="#8a8a8a", ha="left")
+    fig.text(0.02, 0.022, tag + f" · seed {seed}", fontsize=13, color="#8a8a8a", ha="left", va="center")
     # colorbar
-    cax = fig.add_axes([0.955, 0.13, 0.012, 0.56])
+    cax = fig.add_axes([0.915, 0.155, 0.012, 0.505])
     cb = fig.colorbar(ims["auto"], cax=cax)
     cb.set_label("Model's height (µm)", fontsize=16)
     cb.ax.tick_params(labelsize=14)
@@ -212,6 +226,9 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
             row[arm] = dict(err=err, grown=g, tested=t)
         clock.set_text(f"Day {d:,.0f}  ·  year {d / YEAR:.1f}")
         stats.append(dict(day=d, **{f"{a}_{k}": v for a in row for k, v in row[a].items()}))
+        if fi == 0 or fi == len(common) - 1:
+            for b in F.check_layout(fig):
+                print("LAYOUT frame", fi, b)
         fig.canvas.draw()
         frame = np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy()
         n_rep = reps * (hold * 8 if fi == len(common) - 1 else 1) + (reps * 16 if fi == 0 else 0)
@@ -221,9 +238,10 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
             plt.imsave(out / f"frame_{fi:03d}.png", frame)
     w.close()
     plt.close(fig)
-    meta = dict(file=str(mp4.relative_to(ROOT)), seed=seed, frames=len(common), fps=fps,
+    meta = dict(file=os.path.relpath(mp4, ROOT), seed=seed, frames=len(common), fps=fps,
                 seconds=round(sum(1 for _ in common) * reps / fps + reps * (hold * 8 + 16) / fps, 1),
                 days=[common[0], common[-1]], message=msg, first_under_50pct=dict(auto=fa, conv=fc),
+                median_err_year1=dict(auto=a1, conv=c1),
                 rows=dict(auto=ra["anim_file"], conv=rc["anim_file"]), stats=stats)
     (out / "animation.json").write_text(json.dumps(meta, indent=1))
     return meta

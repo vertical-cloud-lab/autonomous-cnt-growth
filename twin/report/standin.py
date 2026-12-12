@@ -74,6 +74,9 @@ CONV_INDENT_SHARE = 0.5               # share of forests tested by hand: 0.3 to 
 CONV_FIXED = {"f_He": 0.0, "water": 10.0}   # no He line; water not set (what the gas lines carry)
 CONV_TIED = {"T_p": "T_s"}                  # hot wall: the gas is heated to the furnace temperature on its way in
 CONV_WATER_SCATTER = 0.60             # ln-sd of the water a furnace actually has, when it is not controlled
+CONV_FIXED_BUBBLER = {"f_He": 0.0}     # arm conv_w: the same furnace with a water bubbler (child 4's policy sweeps water)
+CONV_WATER_SCATTER_BUBBLER = 0.30     # ln-sd of the water a bubbler delivers: assumed, between the uncontrolled 0.60
+                                      # and the cell's 0.15
 SWITCH_DAYS = 129.0                   # qNIPV -> log EI after this many days of operation, both labs
 OFAT_LEVELS = 5
 OFAT_REPS = 2
@@ -96,14 +99,16 @@ ARMS = {
     "conv": dict(lab="conventional", policy="ofat"),
     "auto_ofat": dict(lab="autonomous", policy="ofat"),        # like with like: the lab's effect alone
     "conv_bo": dict(lab="conventional", policy="qnipv_ei"),    # like with like: the policy's effect alone
+    "conv_w": dict(lab="conventional", policy="ofat", water="bubbler"),   # the furnace with water set
 }
-ARM_SEED_OFFSET = {"auto": 0, "conv": 0, "auto_ofat": 0, "conv_bo": 0}   # same seed -> same lab noise stream
+ARM_SEED_OFFSET = {"auto": 0, "conv": 0, "auto_ofat": 0, "conv_bo": 0, "conv_w": 0}   # same seed -> same noise stream
 
 
 def standin_params() -> dict:
     return dict(day0=DAY0.isoformat(), ready_days=READY_DAYS, auto_forests_per_year=AUTO_FORESTS_PER_YEAR,
                 auto_rate_sd=AUTO_RATE_SD, cycle_ref_min=CYCLE_REF_MIN, runs_per_staffed_day=RUNS_PER_STAFFED_DAY,
                 conv_indent_share=CONV_INDENT_SHARE, conv_fixed=CONV_FIXED, conv_tied=CONV_TIED, conv_water_scatter=CONV_WATER_SCATTER,
+                conv_fixed_bubbler=CONV_FIXED_BUBBLER, conv_water_scatter_bubbler=CONV_WATER_SCATTER_BUBBLER,
                 switch_days=SWITCH_DAYS, ofat=dict(levels=OFAT_LEVELS, reps=OFAT_REPS, span0=OFAT_SPAN0,
                                                    shrink=OFAT_SHRINK, order=OFAT_ORDER),
                 forest_um=FOREST_UM, indent_min_um=INDENT_MIN_UM)
@@ -211,18 +216,18 @@ class OneStripe:
 
 
 # ------------------------------------------------------------------ the furnace's settable space
-def furnace_x(X):
+def furnace_x(X, fixed=None):
     """Physical recipes (n, 10) -> what a hot-wall tube furnace actually runs (fixed and tied inputs applied)."""
     X = np.array(X, float, copy=True)
-    for name, val in CONV_FIXED.items():
+    for name, val in (CONV_FIXED if fixed is None else fixed).items():
         X[:, V.NAMES.index(name)] = val
     for name, src in CONV_TIED.items():
         X[:, V.NAMES.index(name)] = X[:, V.NAMES.index(src)]
     return X
 
 
-def furnace_u(U):
-    return V.to_unit(furnace_x(V.from_unit(U)))
+def furnace_u(U, fixed=None):
+    return V.to_unit(furnace_x(V.from_unit(U), fixed))
 
 
 def furnace_test_set(n=2048, seed=778):
@@ -306,10 +311,12 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     free = list(range(V.D))
     Uf, tf = furnace_test_set()
     forest_f = tf["H"] > FOREST_UM
-    fix = furnace_u if conv else (lambda U: U)
+    bubbler = spec.get("water") == "bubbler"
+    fixed = CONV_FIXED_BUBBLER if bubbler else CONV_FIXED
+    fix = (lambda U: furnace_u(U, fixed)) if conv else (lambda U: U)
     if conv:
-        free = [i for i in range(V.D) if V.NAMES[i] not in CONV_FIXED and V.NAMES[i] not in CONV_TIED]
-    noise = dict(dW=CONV_WATER_SCATTER) if conv else None
+        free = [i for i in range(V.D) if V.NAMES[i] not in fixed and V.NAMES[i] not in CONV_TIED]
+    noise = dict(dW=CONV_WATER_SCATTER_BUBBLER if bubbler else CONV_WATER_SCATTER) if conv else None
     vlab = V.Lab(seed=10_000 + s, noise=noise, wedge=1.0 if conv else V.WEDGE)
     ds = ConvDataset() if conv else E.Dataset()
     model = E.Model(s)
@@ -381,7 +388,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
             # ---- run the batch on the calendar
             X = V.from_unit(Ub)
             if conv:
-                X = furnace_x(X)
+                X = furnace_x(X, fixed)
             recs = vlab.run(X)
             if conv:
                 q_day = [(slot + q) // R for q in range(len(Ub))]
@@ -468,6 +475,7 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     import botorch
     row = dict(
         arm=arm, lab=lab, policy=pol, seed=seed, years=years, horizon_days=horizon, ready_day=round(ready, 3),
+        water=("set by a bubbler" if bubbler else "not set") if conv else "set", conv_fixed=fixed if conv else None,
         auto_rate_forests_per_year=round(rate, 1) if not conv else None,
         n_runs=ds.n_runs, n_fault=ds.n_fault, n_indent=ds.n_indent, n_decisions=n_dec, H_max_um=Hmax,
         hits=hits, decision_windows_days=windows[:200], best_curve=best_curve, quality=quality, by_year=by_year,
