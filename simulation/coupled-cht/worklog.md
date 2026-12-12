@@ -10,9 +10,9 @@ Times are UTC, 2026-12-12, to the nearest few minutes. Branch `claude/video-v3-j
 | 21:15 | 3D CHT case from run 1's geometry module: 13 or 14 regions, fvDOM, Cantera property fits | `cht/case.py` |
 | 21:45 | First converged case, BYU A at 950 °C: coupon 778.6 °C, range 59.7 K, ±5 K square 8 mm; table pushed early for ping I | 9ce3d21 |
 | 21:50 | Validation case, run 1's recipe: 773.0 °C against run 1's 778.6, 120.6 W against 124.0 W | `out/cht/h2ar60_950_coarse.json` |
-| 21:30–22:15 | preCICE: fluid participant (gas only, `buoyantSimpleFoam`), solid participant (CalculiX, C3D10, cavity radiation with traced view factors), serial-implicit with IQN-ILS; smoke test, then the heat-up | d6f2d93 |
+| 21:30 to 22:15 | preCICE: fluid participant (gas only, `buoyantSimpleFoam`), solid participant (CalculiX, C3D10, cavity radiation with traced view factors), serial-implicit with IQN-ILS; smoke test, then the heat-up | d6f2d93 |
 | 22:00 | SLURM jobs, Apptainer definition and brief for ORC; about 110 core-hours | `orc/`, d6f2d93 |
-| 22:02–22:35 | Two-way heat-up to 900 s: 45 windows, 2.2 iterations each on average, 32 min of wall time | `out/coupled/heatup_h2ar60.json` |
+| 22:02 to 22:35 | Two-way heat-up to 900 s: 45 windows, 2.2 iterations each on average, 32 min of wall time | `out/coupled/heatup_h2ar60.json` |
 | 22:17 | Steady two-way variant (steady CalculiX per exchange, explicit): diverged in the second exchange (1,800 K Newton corrections under the unsettled first gas fluxes); stopped at 22:30 | dropped; the 30 min transient goes to ORC |
 | 22:20 | SiC carrier: 41.0 K; 2 in. alumina button with the 1 in. heated field and SiC: 32.0 K | 749a2a7 |
 | 22:25 | One-way map of the OpenFOAM model's temperatures into run 1's viewport stress model: 4.6 MPa | `out/stress/h2ar60_950_coarse_oneway.json` |
@@ -24,3 +24,11 @@ Times are UTC, 2026-12-12, to the nearest few minutes. Branch `claude/video-v3-j
 | 22:50 | Clip uploaded unlisted | OHe7TkZMkos |
 | 22:53 | DOE split into four serial queues (2 cases each) to keep the runner full; chemistry step added to each case | `doe/` |
 | 22:55 | `splice_map`: coarse-to-medium mapped start (15 fields); medium baseline restarted, 1,500 iterations, serial | `cht/case.py` |
+| 23:00 | 10 mm coupon stopped at 2,000 iterations (range steady within 0.5 K since 1,500): 7.5 K across it, against 59.7 K for 20 mm | 07b1222 |
+| 23:08 | 15 mm coupon case started, to check the substrate run's proposed format (DEC-201) with the gas flowing | `byua_950_sub15` |
+| 23:10 | Docker gives each container an equal CPU share, so `renice` did nothing; `docker update --cpu-shares` gave the mesh study a full core | 2 s an iteration |
+| 23:12 | Medium mesh diverged at iteration 120 (gas temperature clamped at 285 K from iteration 60, then negative). Mesh quality matches the coarse mesh (non-orthogonality 72.7° against 71.8°), so the mapped velocity and pressure start was the likely trigger | restarted from mapped temperatures only, lower under-relaxation |
+| 23:15 | Extra-coarse mesh added as a second mesh check; the 2 in. heater case stopped (16 iterations a minute, past the time box), and a 20-case coupon list added to the ORC campaign | `mesh/make_mesh.py`, `orc/specs.py` |
+| 23:20 | Chemistry loop with the preheater on stopped at the tube step (`dict()` of a mass-fraction array); the four preheated DOE cases would have hit it too. Fixed before their chemistry step ran | `chem/loop.py` |
+| 23:27 | Heat source rejected: v2412 names the coded source `scalarCodedSource` (not `coded`), and wants `codeCorrect` and `codeConstrain` blocks. Fixed; the source compiles and the loop runs | `chem/loop.py` |
+| 23:30 | Chemistry response changed from "carbon in every hydrocarbon but ethylene" (ethane dominates it with the preheater on) to acetylene and the alkynes, with ethane and methane reported apart | `doe/fit.py` |
