@@ -32,6 +32,7 @@ import argparse
 import itertools
 import json
 import math
+import re
 import subprocess
 import sys
 import time
@@ -510,7 +511,8 @@ def export(parts, out: Path):
         cq.exporters.export(deposition_carrier(), str(out / f"{n}_revA.step"))
     tray, _ = tray_shape()
     cq.exporters.export(tray, str(out / "tray_revA.step"))
-    (out / "parts.txt").write_text("\n".join(sorted({d["bom"] for d in parts.values()})) + "\n")
+    # CAD part names for bom_check.py --model-parts (numbered copies, dc1..dc8 and coupon1..coupon8, as one name)
+    (out / "parts.txt").write_text("\n".join(sorted({re.sub(r"\d+$", "", n) for n in parts})) + "\n")
 
 
 def mesh_out(parts, out: Path):
