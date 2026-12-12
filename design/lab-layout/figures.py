@@ -51,10 +51,22 @@ def draw_plan(ax, plan, x0_px, y0_px, s, lab=None):
     if lab is not None:
         pl = lab
         yc = pl.yc
-        x_a, x_b = pl.entries["growth"][0] - 400.0, pl.docks["charger"][0] - 400.0
+        # MiR's 1,450 mm corridor along every open-floor leg (entry -> turn spots -> entry), as check_layout.py tests
+        # it: the travel line, and the diagonal to the charger's docking line 400 mm south of it
+        from shapely.geometry import LineString
+        from shapely.ops import unary_union
         hw = LY.R["mir_corridor"] / 2
-        ax.add_patch(Rectangle(P(x_a, yc - hw), (x_b - x_a) * s, 2 * hw * s, fill=False, ec=EMPH, lw=2.5, ls="--",
-                               zorder=6))
+        legs = []
+        for a, b, hub, poses in pl.trips:
+            ea, eb = pl.entries[a][:2], pl.entries[b][:2]
+            pts = [ea] + [q for q in LY.hub_points(hub) if abs(q[0] - ea[0]) + abs(q[1] - ea[1]) > 1
+                          and abs(q[0] - eb[0]) + abs(q[1] - eb[1]) > 1] + [eb]
+            legs += [LineString([p0, p1]).buffer(hw, cap_style=2) for p0, p1 in zip(pts[:-1], pts[1:])
+                     if abs(p0[0] - p1[0]) + abs(p0[1] - p1[1]) > 1]
+        corr = unary_union(legs)
+        for g in getattr(corr, "geoms", [corr]):
+            ax.add_patch(MPoly([P(x, y) for x, y in g.exterior.coords], closed=True, fill=False, ec=EMPH, lw=2.5,
+                               ls="--", zorder=6))
         seen = []
         for a, b, hub, poses in pl.trips:
             for c in LY.pivots(poses):
@@ -111,8 +123,7 @@ def main():
     piv = sorted(pivots, key=lambda c: -c[0])[0]
     rows = [(ya + 330, "MiR turn\ncircle 1.8 m", (xb + (piv[0] + LY.R["mir_pivot"] / 2 * 0.71) * s,
                                                 ya + (piv[1] + LY.R["mir_pivot"] / 2 * 0.71) * s)),
-            (ya + 110, "MiR corridor\n1.45 m", (xb + (pl.docks["charger"][0] - 450.0) * s,
-                                              ya + (yc - LY.R["mir_corridor"] / 2) * s))]
+            (ya + 110, "MiR corridor\n1.45 m", (xb + 4600.0 * s, ya + (yc - LY.R["mir_corridor"] / 2) * s))]
     # the hood's clear zone, labeled above the plan (its leader stays outside the plan)
     ytop = ya + pb["W"] * s + 22
     ax.text(xb, ytop, "Hood face 1.0 m clear", fontsize=T_TEXT, va="bottom", ha="left", color=EMPH)
