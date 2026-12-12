@@ -363,7 +363,79 @@ def fig_week(slug="design"):
                       growth_hours=round(W["run_h"] / 60, 1), all_in_staffed_hours=W["in_staffed"]))
 
 
+# ---------------------------------------------------------------------------------------------------------
+# Plan view of the west bench (design/robotics/cad/model.py: Box "bench_west" (0, 1500)-(750, 4000) mm; the
+# microscope's base (130, 2000)-(530, 2400); the hotel plate centered at hotel_x = 450, hotel_y = 3200) with the
+# plate's own dimensions from design/robotics/cad/parts/hotel_rack/build.py.
+BENCH = dict(x0=0.0, x1=750.0, y0=1500.0, y1=4000.0)
+MICROSCOPE = dict(x0=130.0, x1=530.0, y0=2000.0, y1=2400.0)
+HOTEL_XY = (450.0, 3200.0)
+
+
+def _hotel_rack():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("hotel_rack", REPO / "design/robotics/cad/parts/hotel_rack/build.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def fig_hotel_footprint():
+    hr = _hotel_rack()
+    Hh = hr.H
+    depth, along = Hh["lx"], Hh["ly"]               # 334 toward the robot (x), 430 along the bench (y)
+    gap = 20.0                                       # operations/model/hotel.py GAP_BETWEEN_PLATES
+    n = DP // 24
+    total = n * along + (n - 1) * gap
+    title = (f"Three copies of today's plate fit the west bench: {DP} pockets in {total:,.0f} x {depth:.0f} mm")
+    fig, ax = S.frame(title, "RENDER: plan view from the robotics model (west bench)", rect=(0.04, 0.12, 0.92, 0.68))
+    ax.set_aspect("equal")
+    # horizontal: along the bench (y); vertical: toward the robot (x), bench back at the top
+    def rect(x0, x1, y0, y1, **kw):
+        ax.add_patch(Rectangle((y0, x0), y1 - y0, x1 - x0, **kw))
+    rect(BENCH["x0"], BENCH["x1"], BENCH["y0"], BENCH["y1"], color=S.FAINT, lw=0)
+    rect(MICROSCOPE["x0"], MICROSCOPE["x1"], MICROSCOPE["y0"], MICROSCOPE["y1"], color=S.LIGHT, lw=0)
+    ax.text((MICROSCOPE["y0"] + MICROSCOPE["y1"]) / 2, MICROSCOPE["x0"] - 30, "microscope", fontsize=S.TEXT,
+            color=S.DARK, ha="center", va="bottom")
+    hx, hy = HOTEL_XY
+    y_start = hy - total / 2
+    for k in range(n):
+        y0 = y_start + k * (along + gap)
+        rect(hx - depth / 2, hx + depth / 2, y0, y0 + along, facecolor="white", edgecolor=S.EMPH, lw=3)
+        for (px, py) in hr.pockets():
+            pl, pw = Hh["carrier_l"] + 2 * Hh["clear"], Hh["carrier_w"] + 2 * Hh["clear"]
+            rect(hx + px - pl / 2, hx + px + pl / 2, y0 + along / 2 + py - pw / 2, y0 + along / 2 + py + pw / 2,
+                 color=S.EMPH, lw=0)
+    # today's plate, dashed, in the middle position
+    ax.add_patch(Rectangle((hy - along / 2, hx - depth / 2), along, depth, fill=False, edgecolor=S.DARK, lw=3,
+                           ls=(0, (6, 4))))
+    ax.text(hy, hx + depth / 2 + 25, f"today: 24 pockets, {along:.0f} mm", fontsize=S.TEXT, color=S.DARK,
+            ha="center", va="top")
+    # dimension along the bench, above the plates (toward the bench's back)
+    yd = hx - depth / 2 - 55
+    ax.annotate("", xy=(y_start, yd), xytext=(y_start + total, yd),
+                arrowprops=dict(arrowstyle="<->", color=S.EMPH, lw=3))
+    ax.text(hy, yd - 25, f"proposed: {DP} pockets, {total:,.0f} mm", fontsize=S.TEXT, color=S.EMPH, ha="center",
+            va="bottom")
+    ax.text(BENCH["y0"] + 20, BENCH["x1"] + 25, "bench front, robot side", fontsize=S.TEXT, color=S.GRAY,
+            ha="left", va="top")
+    ax.set_xlim(BENCH["y0"] - 60, BENCH["y1"] + 60)
+    ax.set_ylim(BENCH["x1"] + 330, BENCH["x0"] - 230)
+    ax.axis("off")
+    save(fig, "hotel_footprint",
+         sources=[dict(path="design/robotics/cad/parts/hotel_rack/build.py", what="plate H, pockets()"),
+                  dict(path="design/robotics/cad/model.py", what="bench_west, microscope_base, hotel_x, hotel_y"),
+                  dict(path="operations/model/hotel.py", what="GAP_BETWEEN_PLATES, footprint_options")],
+         numbers=dict(plates=n, pockets=DP, along_bench_mm=round(total), toward_robot_mm=round(depth),
+                      span_y_mm=[round(y_start), round(y_start + total)],
+                      clearance_to_microscope_mm=round(y_start - MICROSCOPE["y1"]),
+                      clearance_to_bench_end_mm=round(BENCH["y1"] - (y_start + total))),
+         notes="Proposed (DEC-960, DEC-964); the layout run places it. Plates centered where today's plate sits.")
+
+
+
 def main():
+    fig_hotel_footprint()
     fig_hotel_sweep()
     fig_losses()
     fig_costs()

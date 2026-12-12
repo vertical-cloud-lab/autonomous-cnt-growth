@@ -9,13 +9,13 @@ Runs between the 4:30 pm restock before an unstaffed stretch and the 8:30 am res
 | weekend | 44 | 64.0 | 2028-01-07 to 2028-01-10 | 77 / 61 / 56 |
 | overnight | 196 | 16.0 | 2028-01-03 to 2028-01-04 | 21 / 17 / 16 |
 
-| Hotel sized for | Pockets | Carriers (with a swap set) | Carrier cost | Footprint options (width x depth along the bench) |
+| Hotel sized for | Pockets | Carriers (with a swap set) | Carrier cost | Footprint options (along the bench x toward the robot) |
 |---|---|---|---|---|
-| weekend | 61 | 124 | $4,960 to $14,880 | 3 copies of the 24-pocket plate in a row along the bench: 1042 x 430 mm; 2 x 2 copies of the 24-pocket plate (two rows deep): 688 x 880 mm; one 11 x 6 plate: 859 x 430 mm |
-| three-day weekend | 83 | 168 | $6,720 to $20,160 | 4 copies of the 24-pocket plate in a row along the bench: 1396 x 430 mm; 2 x 2 copies of the 24-pocket plate (two rows deep): 688 x 880 mm; one 14 x 6 plate: 1084 x 430 mm |
-| four-day break | 105 | 212 | $8,480 to $25,440 | 5 copies of the 24-pocket plate in a row along the bench: 1750 x 430 mm; 3 x 2 copies of the 24-pocket plate (two rows deep): 1042 x 880 mm; one 18 x 6 plate: 1384 x 430 mm |
+| weekend | 61 | 124 | $4,960 to $14,880 | 3 copies of the 24-pocket plate side by side along the bench: 1330 x 334 mm; 2 x 2 copies of the 24-pocket plate (two rows, one behind the other): 880 x 688 mm; one plate of 4 x 16 pockets: 1090 x 334 mm |
+| three-day weekend | 83 | 168 | $6,720 to $20,160 | 4 copies of the 24-pocket plate side by side along the bench: 1780 x 334 mm; 2 x 2 copies of the 24-pocket plate (two rows, one behind the other): 880 x 688 mm; one plate of 4 x 21 pockets: 1420 x 334 mm |
+| four-day break | 105 | 212 | $8,480 to $25,440 | 5 copies of the 24-pocket plate side by side along the bench: 2230 x 334 mm; 3 x 2 copies of the 24-pocket plate (two rows, one behind the other): 1330 x 688 mm; one plate of 4 x 27 pockets: 1816 x 334 mm |
 
-Today's hotel: 24 pockets on one plate, 334 x 430 mm.
+Today's hotel: 24 pockets on one plate, 430 mm along the bench x 334 mm toward the robot.
 
 Longest unstaffed stretches:
 

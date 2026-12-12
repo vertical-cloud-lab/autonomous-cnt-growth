@@ -189,32 +189,32 @@
    ],
    "options": [
     {
-     "kind": "3 copies of the 24-pocket plate in a row along the bench",
+     "kind": "3 copies of the 24-pocket plate side by side along the bench",
      "plates": 3,
      "pockets": 72,
-     "width_mm": 1042,
-     "depth_mm": 430,
+     "along_bench_mm": 1330,
+     "toward_robot_mm": 334,
      "lids": 3,
      "fiducials": 3
     },
     {
-     "kind": "2 x 2 copies of the 24-pocket plate (two rows deep)",
+     "kind": "2 x 2 copies of the 24-pocket plate (two rows, one behind the other)",
      "plates": 4,
      "pockets": 96,
-     "width_mm": 688,
-     "depth_mm": 880,
+     "along_bench_mm": 880,
+     "toward_robot_mm": 688,
      "lids": 4,
      "fiducials": 4
     },
     {
-     "kind": "one 11 x 6 plate",
+     "kind": "one plate of 4 x 16 pockets",
      "plates": 1,
-     "pockets": 66,
-     "width_mm": 859,
-     "depth_mm": 430,
+     "pockets": 64,
+     "along_bench_mm": 1090,
+     "toward_robot_mm": 334,
      "lids": 1,
      "fiducials": 1,
-     "plate_mass_kg": 12.7
+     "plate_mass_kg": 12.5
     }
    ]
   },
@@ -227,32 +227,32 @@
    ],
    "options": [
     {
-     "kind": "4 copies of the 24-pocket plate in a row along the bench",
+     "kind": "4 copies of the 24-pocket plate side by side along the bench",
      "plates": 4,
      "pockets": 96,
-     "width_mm": 1396,
-     "depth_mm": 430,
+     "along_bench_mm": 1780,
+     "toward_robot_mm": 334,
      "lids": 4,
      "fiducials": 4
     },
     {
-     "kind": "2 x 2 copies of the 24-pocket plate (two rows deep)",
+     "kind": "2 x 2 copies of the 24-pocket plate (two rows, one behind the other)",
      "plates": 4,
      "pockets": 96,
-     "width_mm": 688,
-     "depth_mm": 880,
+     "along_bench_mm": 880,
+     "toward_robot_mm": 688,
      "lids": 4,
      "fiducials": 4
     },
     {
-     "kind": "one 14 x 6 plate",
+     "kind": "one plate of 4 x 21 pockets",
      "plates": 1,
      "pockets": 84,
-     "width_mm": 1084,
-     "depth_mm": 430,
+     "along_bench_mm": 1420,
+     "toward_robot_mm": 334,
      "lids": 1,
      "fiducials": 1,
-     "plate_mass_kg": 16.0
+     "plate_mass_kg": 16.3
     }
    ]
   },
@@ -265,39 +265,39 @@
    ],
    "options": [
     {
-     "kind": "5 copies of the 24-pocket plate in a row along the bench",
+     "kind": "5 copies of the 24-pocket plate side by side along the bench",
      "plates": 5,
      "pockets": 120,
-     "width_mm": 1750,
-     "depth_mm": 430,
+     "along_bench_mm": 2230,
+     "toward_robot_mm": 334,
      "lids": 5,
      "fiducials": 5
     },
     {
-     "kind": "3 x 2 copies of the 24-pocket plate (two rows deep)",
+     "kind": "3 x 2 copies of the 24-pocket plate (two rows, one behind the other)",
      "plates": 6,
      "pockets": 144,
-     "width_mm": 1042,
-     "depth_mm": 880,
+     "along_bench_mm": 1330,
+     "toward_robot_mm": 688,
      "lids": 6,
      "fiducials": 6
     },
     {
-     "kind": "one 18 x 6 plate",
+     "kind": "one plate of 4 x 27 pockets",
      "plates": 1,
      "pockets": 108,
-     "width_mm": 1384,
-     "depth_mm": 430,
+     "along_bench_mm": 1816,
+     "toward_robot_mm": 334,
      "lids": 1,
      "fiducials": 1,
-     "plate_mass_kg": 20.4
+     "plate_mass_kg": 20.8
     }
    ]
   }
  },
  "plate_24": {
-  "width_mm": 334,
-  "depth_mm": 430
+  "toward_robot_mm": 334,
+  "along_bench_mm": 430
  },
  "note": "Carriers: the hotel's pockets plus a swap set of the same size (a person swaps a whole set of loaded carriers in and takes the tested ones away to unload, so the robot is locked out for minutes, not hours) plus the two out at the growth tray and indenter. Carrier price: BOM R8, $40 to $120 each."
 }

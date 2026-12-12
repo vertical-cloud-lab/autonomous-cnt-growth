@@ -84,9 +84,14 @@ Pockets needed = runs in the stretch plus the two carriers that are out at the g
 ([`out/hotel.md`](out/hotel.md)). BYU has no campus closure between Christmas and New Year's, so the longest stretch
 is four days.
 
-**Proposed (DEC-960, agent-proposed): 72 pockets, as three copies of today's 24-pocket plate (R9).** In a row along
-the bench that is 1,042 x 430 mm, against today's 334 x 430 mm. Two rows deep (four plates, 96 pockets) would be
-688 x 880 mm. The layout run places it; this folder doesn't change the CAD. A 72-pocket hotel needs 146 carriers
+**Proposed (DEC-960 and DEC-964, agent-proposed): 72 pockets, as three copies of today's 24-pocket plate (R9) side
+by side along the west bench.** That is 1,330 mm along the bench and 334 mm toward the robot, against today's
+430 x 334 mm, so the robot reaches no deeper into the bench. Centered where today's plate sits, it spans 2,535 to
+3,865 mm along the bench: 135 mm clear of the microscope and of the bench's end
+([`figures/out/hotel_footprint.png`](figures/out/hotel_footprint.png)). The robot has to reach 665 mm either side of
+the middle, or dock once per plate. One plate of 4 x 18 pockets would be 1,222 x 334 mm; two rows of two plates
+(96 pockets) would be 880 x 688 mm, twice as deep. The layout run places it; this folder doesn't change the CAD.
+A 72-pocket hotel needs 146 carriers
 (two full sets plus two in process: one set in the hotel while the other is unloaded and reloaded at the bench).
 At R8's $40 to $120 each, that is $5,840 to $17,520, against 24 carriers in the BOM today.
 

@@ -31,25 +31,34 @@ def plate_dims(nx, ny):
 
 
 def footprint_options(pockets: int):
-    """Ways to lay out `pockets` with ping A's plate: copies of the 24-pocket plate in a row, or one large plate."""
+    """Ways to lay out `pockets` with ping A's plate, as (along the bench) x (toward the robot) in mm.
+
+    In ping A's cell the plate's x axis (334 mm, 4 pockets) points from the bench's back to its front, toward the
+    docked robot, and its y axis (430 mm, 6 pockets) runs along the west bench (design/robotics/cad/model.py:
+    bench_west spans x 0 to 750 mm, y 1,500 to 4,000 mm; the plate sits at x = 450 mm, y = 3,200 mm). Adding
+    plates along the bench keeps the robot's reach into the bench the same.
+    """
     opts = []
     n24 = math.ceil(pockets / 24)
-    lx, ly = plate_dims(4, 6)
-    opts.append(dict(kind=f"{n24} copies of the 24-pocket plate in a row along the bench", plates=n24,
-                     pockets=24 * n24, width_mm=round(n24 * lx + (n24 - 1) * GAP_BETWEEN_PLATES),
-                     depth_mm=round(ly), lids=n24, fiducials=n24))
+    depth, along = plate_dims(4, 6)          # 334 toward the robot, 430 along the bench
+    opts.append(dict(kind=f"{n24} copies of the 24-pocket plate side by side along the bench", plates=n24,
+                     pockets=24 * n24, along_bench_mm=round(n24 * along + (n24 - 1) * GAP_BETWEEN_PLATES),
+                     toward_robot_mm=round(depth), lids=n24, fiducials=n24))
     if n24 >= 2:
         rows = 2
         cols = math.ceil(n24 / rows)
-        opts.append(dict(kind=f"{cols} x {rows} copies of the 24-pocket plate (two rows deep)", plates=cols * rows,
-                         pockets=24 * cols * rows, width_mm=round(cols * lx + (cols - 1) * GAP_BETWEEN_PLATES),
-                         depth_mm=round(rows * ly + GAP_BETWEEN_PLATES), lids=cols * rows, fiducials=cols * rows))
-    # one plate, 4 pockets deep (the 24-pocket plate's depth along the bench edge is 6 rows)
-    ny = 6
-    nx = math.ceil(pockets / ny)
-    w, d = plate_dims(nx, ny)
-    opts.append(dict(kind=f"one {nx} x {ny} plate", plates=1, pockets=nx * ny, width_mm=round(w), depth_mm=round(d),
-                     lids=1, fiducials=1, plate_mass_kg=round(w * d * PLATE["t"] * AL_DENSITY, 1)))
+        opts.append(dict(kind=f"{cols} x {rows} copies of the 24-pocket plate (two rows, one behind the other)",
+                         plates=cols * rows, pockets=24 * cols * rows,
+                         along_bench_mm=round(cols * along + (cols - 1) * GAP_BETWEEN_PLATES),
+                         toward_robot_mm=round(rows * depth + GAP_BETWEEN_PLATES), lids=cols * rows,
+                         fiducials=cols * rows))
+    # one long plate: 4 pockets toward the robot, as many as needed along the bench
+    nx = 4
+    ny = math.ceil(pockets / nx)
+    d, a = plate_dims(nx, ny)
+    opts.append(dict(kind=f"one plate of {nx} x {ny} pockets", plates=1, pockets=nx * ny, along_bench_mm=round(a),
+                     toward_robot_mm=round(d), lids=1, fiducials=1,
+                     plate_mass_kg=round(a * d * PLATE["t"] * AL_DENSITY, 1)))
     return opts
 
 
@@ -91,7 +100,7 @@ def main():
                            options=footprint_options(n))
     out = dict(year=P["year"], cycle_minutes=cycles, base=base, in_process=in_proc,
                restock_times=["8:30 am", "4:30 pm"], gaps_longest=gaps[:12], by_kind=need, recommend=recs,
-               plate_24=dict(zip(("width_mm", "depth_mm"), [round(x) for x in plate_dims(4, 6)])),
+               plate_24=dict(zip(("toward_robot_mm", "along_bench_mm"), [round(x) for x in plate_dims(4, 6)])),
                note=("Carriers: the hotel's pockets plus a swap set of the same size (a person swaps a whole set of "
                      "loaded carriers in and takes the tested ones away to unload, so the robot is locked out for "
                      "minutes, not hours) plus the two out at the growth tray and indenter. Carrier price: BOM R8, "
@@ -107,13 +116,14 @@ def main():
     for k, v in need.items():
         L.append(f"| {k} | {v['count']} | {v['longest_hours']} | {v['longest_from']} to {v['longest_to']} | "
                  + " / ".join(str(v["pockets"][c]) for c in cycles) + " |")
-    L += ["", "| Hotel sized for | Pockets | Carriers (with a swap set) | Carrier cost | Footprint options (width x depth along the bench) |",
+    L += ["", "| Hotel sized for | Pockets | Carriers (with a swap set) | Carrier cost | Footprint options (along the bench x toward the robot) |",
           "|---|---|---|---|---|"]
     for k, r in recs.items():
-        fo = "; ".join(f"{o['kind']}: {o['width_mm']} x {o['depth_mm']} mm" for o in r["options"])
+        fo = "; ".join(f"{o['kind']}: {o['along_bench_mm']} x {o['toward_robot_mm']} mm" for o in r["options"])
         L.append(f"| {k} | {r['pockets']} | {r['carriers_with_swap_set']} | ${r['carriers_cost_usd'][0]:,} to "
                  f"${r['carriers_cost_usd'][1]:,} | {fo} |")
-    L += ["", f"Today's hotel: 24 pockets on one plate, {out['plate_24']['width_mm']} x {out['plate_24']['depth_mm']} mm.",
+    L += ["", f"Today's hotel: 24 pockets on one plate, {out['plate_24']['along_bench_mm']} mm along the bench x "
+          f"{out['plate_24']['toward_robot_mm']} mm toward the robot.",
           "", "Longest unstaffed stretches:", ""]
     for g in gaps[:8]:
         L.append(f"- {g['start']} to {g['end']}: {g['hours']} h, " + ", ".join(f"{k} {v} runs" for k, v in g["runs"].items()))

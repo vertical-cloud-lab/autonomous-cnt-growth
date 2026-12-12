@@ -1,0 +1,39 @@
+{
+ "title": "Three copies of today's plate fit the west bench: 72 pockets in 1,330 x 334 mm",
+ "tag": "RENDER: plan view from the robotics model (west bench)",
+ "size": "full",
+ "name": "hotel_footprint",
+ "sources": [
+  {
+   "path": "design/robotics/cad/parts/hotel_rack/build.py",
+   "what": "plate H, pockets()"
+  },
+  {
+   "path": "design/robotics/cad/model.py",
+   "what": "bench_west, microscope_base, hotel_x, hotel_y"
+  },
+  {
+   "path": "operations/model/hotel.py",
+   "what": "GAP_BETWEEN_PLATES, footprint_options"
+  }
+ ],
+ "numbers": {
+  "plates": 3,
+  "pockets": 72,
+  "along_bench_mm": 1330,
+  "toward_robot_mm": 334,
+  "span_y_mm": [
+   2535,
+   3865
+  ],
+  "clearance_to_microscope_mm": 135,
+  "clearance_to_bench_end_mm": 135
+ },
+ "notes": "Proposed (DEC-960, DEC-964); the layout run places it. Plates centered where today's plate sits.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "38d5902",
+ "checks": "pass"
+}

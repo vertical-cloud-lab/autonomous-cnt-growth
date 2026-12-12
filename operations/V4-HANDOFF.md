@@ -22,6 +22,7 @@ to time each row to the narration instead (2.6 s each in the clip, 3 s for the f
 | Still | Title on screen | Pair it with |
 |---|---|---|
 | [`figures/out/forests_per_year.png`](figures/out/forests_per_year.png) | With a 72-pocket hotel the cell tests about 5,900 forests a year; faults left waiting cost most | ping A's cell render |
+| [`figures/out/hotel_footprint.png`](figures/out/hotel_footprint.png) | Three copies of today's plate fit the west bench: 72 pockets in 1,330 x 334 mm | ping A's cell render, zoomed on the west bench |
 | [`figures/out/hotel_sweep.png`](figures/out/hotel_sweep.png) | A 72-pocket hotel lasts a weekend and lifts the year from 4,800 to 5,900 tested forests | the hotel plate's render (design/robotics/cad/parts/hotel_rack), shown three times |
 | [`figures/out/losses_by_cause.png`](figures/out/losses_by_cause.png) | Faults left waiting for a person cost the most: 1,140 h a year, about 1,000 runs | the robot's pick at the growth tray |
 | [`figures/out/typical_week.png`](figures/out/typical_week.png) | A typical week: the cell grows 120 forests; people work 25 h, all between 8 am and 5 pm | the clip's last frame |
@@ -39,6 +40,7 @@ to time each row to the narration instead (2.6 s each in the clip, 3 s for the f
 | Faults that need a person | 77 a year, 1.3 % of runs | `out/summary.json` |
 | Pockets for a weekend / three-day weekend / four-day break | 61 / 83 / 105 | `out/hotel.md` |
 | Carriers for 72 pockets | 146, $5,840 to $17,520 | `out/summary.json` (hotel.design) |
+| Hotel footprint, 72 pockets | 1,330 mm along the bench x 334 mm toward the robot (today 430 x 334) | `figures/out/hotel_footprint.json` |
 | Person-hours | 1,104 a year, 21.1 a week, all 8 am to 5 pm on weekdays | `out/people.md` |
 | Largest manual job | making coupons, 313 h a year | `out/people.md` (H05) |
 | Cost a year, proposed case | $70,540 to $138,135 | `out/costs.md` |
@@ -58,6 +60,7 @@ to time each row to the narration instead (2.6 s each in the clip, 3 s for the f
 - **Stage 7:** "Runs cut short by a fault: a few dozen."
 - **Stage 8:** "That leaves about 5,900 tested forests a year, and between 5,200 and 6,300 in nine years out of ten."
 - **Stage 9:** "With the hotel as drawn it's 4,800. Weeknights only, 3,900. With someone present for every run, 1,600."
+- **Footprint still:** "Three copies of today's plate, side by side on the west bench, still leave room beside the microscope."
 - **Hotel still:** "A weekend is 64 hours with no one to restock. Three copies of today's plate, 72 pockets, cover it. A bigger hotel adds almost nothing."
 - **Losses still:** "Most of the lost time is a fault waiting for a person. An on-call person who can reset some faults remotely wins back about 300 forests."
 - **Week clip:** "A typical week: people work about 25 hours, all on weekdays between 8 and 5, mostly making coupons, preparing carriers and restocking. An interlock trip on Wednesday evening waits 12 hours for the morning round."
