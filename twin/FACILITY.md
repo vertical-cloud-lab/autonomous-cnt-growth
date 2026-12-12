@@ -1,5 +1,8 @@
 # The twin's facility: a discrete-event model of the CNT lab (twin child 1)
 
+**Status (2026-12-12):** modeled and run: 16 seeds a case with the stub truth and the random policy, checked
+against the operations model. Waiting for child 2's truth and child 4's policies. **Revision:** not released.
+
 `twin/facility.py` runs the autonomous CNT instrument, or a conventional lab, for 1 to 10 years. It models the
 stations, the robot, the people and their calendar, faults and maintenance, coupons and gas. The truth and the
 policy plug in through [`INTERFACES.md`](INTERFACES.md) (v0.2). Every step is an event with its consumption, so
@@ -10,11 +13,50 @@ out. Its inputs are the operations model on PR 70 (`operations/`), read as they 
 ```bash
 python -m pytest twin/tests -q                                    # smoke test: 1 year, 2 seeds, under a minute
 python -m twin.campaign --case proposed --policy random --seed 0 --years 1
-python -m twin.throughput run && python -m twin.throughput decade # the grid below (about 25 min on 4 cores)
-python -m twin.throughput report && python twin/figures/make_figures.py
-python -m twin.records                                           # child 3's per-event records and a daily ledger
 python -m twin.calendar                                           # BYU holidays against the operations table
 ```
+
+### How to regenerate
+
+From a clean checkout (the results here were made with Python 3.12.16, numpy 2.5.5, scipy 1.18.1, simpy 4.1.2
+and matplotlib 3.11.2; child 5's `twin/requirements.txt` pins the same packages for Python 3.14):
+
+```bash
+python -m twin.throughput run --procs 4 && python -m twin.throughput decade --procs 4   # about 30 min on 4 cores
+python -m twin.throughput report                     # out/throughput/summary.json and summary.md
+python twin/figures/make_figures.py                  # figures/out/*.png and *.json (refuses a figure failing its checks)
+python -m twin.records                               # out/records/: child 3's per-event records, daily ledgers
+```
+
+A rerun skips rows already in `out/throughput/rows_*.jsonl`; delete them to start over. Every row carries its seed
+record (master seed, stream ids, package versions and the commit, marked `+uncommitted` if the engine's code or
+inputs had uncommitted edits). Each output folder has a `MANIFEST.json` from
+`.claude/skills/provenance/scripts/manifest.py`.
+
+### Checks that must pass
+
+```bash
+python -m pytest twin/tests -q
+python .claude/skills/provenance/scripts/manifest.py check twin/out/throughput
+python .claude/skills/provenance/scripts/manifest.py check twin/figures/out
+python .claude/skills/provenance/scripts/manifest.py check twin/out/records
+```
+
+## Files
+
+| Path | What it is | Made by |
+|---|---|---|
+| `INTERFACES.md` | The contract the six twin modules pin to (v0.2) | hand + agent |
+| `facility.py` | The engine: stations, robot, people, calendar, faults, maintenance, coupons, gas, the ledger | hand + agent |
+| `campaign.py` | One campaign (`run_one`), the facility cases (`CASES`), stub policies, the seed record | hand + agent |
+| `calendar.py` | BYU's staffed calendar and holidays for any year | hand + agent |
+| `stubs.py` | Stub truth (wraps `simulation/campaign/virtual_lab.py`) and stub policies | hand + agent |
+| `records.py` | Child 3's per-event records and a per-day ledger table | hand + agent |
+| `throughput.py` | The 16-seed grid, the decade runs, `summary.json` and `summary.md` | hand + agent |
+| `battery.py` | Replays the robot's battery through a year of its events | hand + agent |
+| `figures/make_figures.py` | The four figures, their JSON and `SOURCES.md` | hand + agent |
+| `tests/test_smoke.py` | Smoke and regression tests (one year, two seeds in under a minute) | hand + agent |
+| `out/throughput/`, `out/records/`, `out/battery/`, `figures/out/` | Generated; each has a `MANIFEST.json` | the scripts above |
 
 ## What it models
 

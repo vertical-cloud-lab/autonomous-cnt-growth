@@ -225,8 +225,24 @@ def fig_cumulative():
                "(3 runs a workday, half the forests indented).")
 
 
+def write_sources():
+    """figures/out/SOURCES.md (the provenance skill's media record): each file, its tag, what it shows, the commit
+    and script that made it, and the data it was drawn from."""
+    lines = ["# Sources of the twin facility's figures", "",
+             "Written by `python twin/figures/make_figures.py`; do not edit by hand. Every figure is **Simulation**: "
+             "the twin's discrete-event engine with the stub truth and the random policy, not a measurement.", "",
+             "| File | Tag | What it shows | Made at | Data |", "|---|---|---|---|---|"]
+    for j in sorted(OUT.glob("*.json")):
+        m = json.loads(j.read_text())
+        data = "; ".join(f"`{x['path']}`" for x in m.get("sources", []))
+        lines.append(f"| `{j.stem}.png` | Simulation | {m['title']} | `{m.get('built_at_commit', '?')}`, "
+                     f"`twin/figures/make_figures.py` | {data} |")
+    (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n")
+
+
 if __name__ == "__main__":
     fig_cases()
     fig_cell_hours()
     fig_utilization()
     fig_cumulative()
+    write_sources()
