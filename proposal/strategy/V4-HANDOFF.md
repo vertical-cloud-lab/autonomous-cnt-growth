@@ -18,7 +18,7 @@ figure's JSON next to it lists its sources and every number on it.
 | Recommended managing units | Materials Research first, CMMI second, CBET third (agent-proposed, DEC-184) | [`divisions.md`](divisions.md) |
 | Science questions by unit | 9 of 21 growth-to-structure, 10 of 21 mechanics, 2 of 21 reactor | [`divisions.md`](divisions.md), from `requirements/questions.yaml` |
 | MRI program managers on recent awards | Krystle Wilson and Beth Masimore; Lesley Sneed; Fangyu Cao | [`out/unit_stats.json`](out/unit_stats.json) |
-| Development MRIs since 2022 | Materials Research 8 of 68, CMMI 7 of 61, CBET 1 of 36 | [`out/unit_stats.json`](out/unit_stats.json) |
+| Development MRIs since 2022 | Materials Research 8 of 68, CMMI 7 of 61, CBET 2 of 36 | [`out/unit_stats.json`](out/unit_stats.json) |
 | Setup time for all three tests | 15 weeks from the go-ahead (12 if the controller ships in 14 days) | [`out/schedule.json`](out/schedule.json) |
 | Validated by | flat punch and bending week 12, cyclic loading week 13 | [`out/schedule.json`](out/schedule.json) |
 | Effort | 22.9 person-weeks, 18.5 of them students' | [`out/schedule.json`](out/schedule.json) |

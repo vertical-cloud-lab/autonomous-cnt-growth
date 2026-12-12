@@ -42,7 +42,7 @@ def divisions_card() -> None:
         ("2", "ENG CMMI (mechanics and manufacturing)", "Program manager: Lesley Sneed",
          "10 of the 21: forest mechanics; it funded the closest development MRIs", "CMMI"),
         ("3", "ENG CBET (reactors and processes)", "Program manager: Fangyu Cao",
-         "2 of the 21: the reactor; 1 development MRI in 36 since 2022", "CBET"),
+         "2 of the 21: the reactor; 2 development MRIs in 36 since 2022", "CBET"),
     ]
     c = Card("Select Materials Research first and CMMI second; CBET is the third choice",
              "REAL: NSF award records and program pages, read 2026-12-12")

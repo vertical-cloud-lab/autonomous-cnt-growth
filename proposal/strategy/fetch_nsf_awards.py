@@ -88,8 +88,8 @@ def is_mri(a: dict) -> bool:
             or re.match(r"\s*(Equipment:\s*)?MRI\b", str(a.get("title", ""))) is not None)
 
 
-DEV = re.compile(r"^\s*(Equipment:\s*)?MRI[\s:]*(Consortium[\s:]*)?(Track[^A-Za-z]*\d[\s:]*)?Development",
-                 re.I)
+DEV = re.compile(r"^\s*(Equipment:\s*)?MRI[\s:]*(Consortium[\s:]*)?(Track[^A-Za-z]*(\d|I{1,3}\b)[\s:#\-\u2013]*)?"
+                 r"Development", re.I)
 
 
 def iso(d: str) -> str:
@@ -165,6 +165,8 @@ def main() -> None:
         rows = list(csv.DictReader(csv_path.open()))
         for r in rows:
             r["amount_usd"] = int(r["amount_usd"])
+            r["kind"] = "development" if DEV.match(r["title"]) else "acquisition"
+        write_csv(csv_path, rows)
     else:
         seen: dict[str, dict] = {}
         for kw in ("MRI", '"Major Research Instrumentation"'):
