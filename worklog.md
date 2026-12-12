@@ -66,7 +66,7 @@ release notes).
   - Child 3 regenerates its fixtures from this branch.
   - Measure coupon films between runs or once a lot.
   - Optionally, keep asking for in-envelope work while requests wait for a sign-off.
-- **Time:** agent about 1.6 h, 22:38 to 00:15 UTC (reading 0.3, interfaces 0.2, engine and tests 0.5, runs,
+- **Time:** agent about 1.4 h, 22:38 to 00:00 UTC (reading 0.3, interfaces 0.2, engine and tests 0.5, runs,
   figures and checks 0.4, docs and provenance 0.2); person hands-on 0.
 
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
