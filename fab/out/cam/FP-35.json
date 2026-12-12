@@ -80,23 +80,10 @@
      "feed_mm_min": 1143.0,
      "kind": "outline",
      "safe_z": 78.80000000000001,
-     "freecad_cycle_time": "00:12:50",
-     "commands": 5168,
-     "cut_min": 8.33,
+     "freecad_cycle_time": "00:11:39",
+     "commands": 4874,
+     "cut_min": 7.18,
      "rapid_min": 0.18
-    },
-    {
-     "label": "Step floor at z 10.00 from 66.80, 57 x 60 mm",
-     "tool": 9,
-     "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 3 in. flutes (extra long; light cuts)",
-     "rpm": 4000,
-     "feed_mm_min": 914.4,
-     "kind": "step",
-     "corner_r": null,
-     "freecad_cycle_time": "00:28:19",
-     "commands": 1488,
-     "cut_min": 21.13,
-     "rapid_min": 0.16
     },
     {
      "label": "Drill \u00d84.50 at 48.5 6.0, z 74.80 to 65.45",
@@ -160,11 +147,11 @@
     }
    ],
    "errors": [],
-   "tool_changes": 5,
+   "tool_changes": 4,
    "taps": 2,
-   "cut_min": 29.52,
-   "rapid_min": 0.37,
-   "total_min": 29.89
+   "cut_min": 7.25,
+   "rapid_min": 0.21,
+   "total_min": 7.46
   },
   {
    "setup": "FP-35_B",
@@ -448,7 +435,9 @@
    "thread": null
   }
  ],
- "notes": [],
+ "notes": [
+  "FP-35_A: the floor at z 10.00 (57 x 60 mm) has 4750 mm3 of the piece over it (an overhang): not programmed from this side; a side setup or a design change has to make it"
+ ],
  "stock_part": [
   -6.6,
   69.6,
@@ -460,6 +449,18 @@
  "plate": false,
  "stock": "6061 bar 2-1/2 x 3 in. (M12)",
  "lathe_holes": [],
+ "unprogrammed": [
+  {
+   "setup": "FP-35_A",
+   "z": 10.0,
+   "size": [
+    57.0,
+    60.0
+   ],
+   "overhang_mm3": 4749.5,
+   "tool": null
+  }
+ ],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {
   "T1": {
@@ -491,16 +492,6 @@
    "ipt": 0.0025,
    "length": 70.0,
    "edge": 50.8
-  },
-  "T9": {
-   "name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 3 in. flutes (extra long; light cuts)",
-   "shape": "endmill",
-   "d": 19.05,
-   "flutes": 3,
-   "rpm": 4000,
-   "ipt": 0.003,
-   "length": 100.0,
-   "edge": 76.2
   },
   "T20": {
    "name": "4.50 mm drill, jobber (48 mm flutes)",

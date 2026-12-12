@@ -52,11 +52,11 @@
    ],
    "stock_box_setup": [
     -1.5,
-    -3.938,
-    -6.0,
+    -2.35,
+    -5.7,
     15.0,
-    15.875,
-    13.0
+    12.7,
+    12.7
    ],
    "gcode": "gcode/FP-47_A.ngc",
    "ops": [
@@ -67,9 +67,9 @@
      "rpm": 2025,
      "feed_mm_min": 69.4,
      "kind": "face",
-     "freecad_cycle_time": "00:01:27",
-     "commands": 15,
-     "cut_min": 0.76,
+     "freecad_cycle_time": "00:01:21",
+     "commands": 13,
+     "cut_min": 0.61,
      "rapid_min": 0.0
     },
     {
@@ -80,18 +80,18 @@
      "feed_mm_min": 69.4,
      "kind": "outline",
      "safe_z": 10.0,
-     "freecad_cycle_time": "00:13:30",
-     "commands": 852,
-     "cut_min": 8.59,
-     "rapid_min": 0.01
+     "freecad_cycle_time": "00:06:48",
+     "commands": 334,
+     "cut_min": 4.48,
+     "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 1,
    "taps": 0,
-   "cut_min": 9.35,
+   "cut_min": 5.09,
    "rapid_min": 0.01,
-   "total_min": 9.37
+   "total_min": 5.1
   },
   {
    "setup": "FP-47_B",
@@ -115,47 +115,49 @@
    ],
    "stock_box_setup": [
     -1.5,
-    -11.938,
+    -10.35,
     -7.0,
     15.0,
-    15.875,
-    13.0
+    12.7,
+    12.7
    ],
    "gcode": "gcode/FP-47_B.ngc",
    "ops": [
     {
-     "label": "Face top 6.00 to z 0.00",
+     "label": "Face top 5.70 to z 0.00",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
      "rpm": 2025,
      "feed_mm_min": 69.4,
      "kind": "face",
-     "freecad_cycle_time": "00:02:15",
-     "commands": 24,
-     "cut_min": 1.55,
+     "freecad_cycle_time": "00:02:03",
+     "commands": 20,
+     "cut_min": 1.24,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 1,
    "taps": 0,
-   "cut_min": 1.55,
+   "cut_min": 1.24,
    "rapid_min": 0.0,
-   "total_min": 1.55
+   "total_min": 1.24
   }
  ],
  "holes": [],
- "notes": [],
+ "notes": [
+  "held on a 5.7 mm skin: the bar leaves no room for 6 mm"
+ ],
  "stock_part": [
   -1.5,
   13.5,
-  -3.938,
-  11.938,
-  -6.0,
+  -2.35,
+  10.35,
+  -5.7,
   7.0
  ],
  "plate": false,
- "stock": "machinable ceramic bar (M31)",
+ "stock": "machinable ceramic bar 1/2 x 1/2 in. (M31)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {

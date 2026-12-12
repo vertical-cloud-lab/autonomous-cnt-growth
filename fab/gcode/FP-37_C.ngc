@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:55.416328)
+(Output Time:2026-12-12 23:16:24.596924)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,13 +12,13 @@ M6 T1
 G43 H1 
 M3 S3000 
 (finish operation: TC1_Job_FP_37_C)
-(begin operation: Face top 93.50 to z 92.00)
+(begin operation: Face top 1.50 to z 0.00)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 93.50 to z 92.00) 
-G0 Z98.500 
-(finish operation: Face top 93.50 to z 92.00)
+(Face top 1.50 to z 0.00) 
+G0 Z6.500 
+(finish operation: Face top 1.50 to z 0.00)
 (Coolant Off:Flood)
 M9
 (begin operation: TC20_Job_FP_37_C)
@@ -27,78 +27,38 @@ M9
 M5
 M6 T20 
 G43 H20 
-M3 S5360 
-(finish operation: TC20_Job_FP_37_C)
-(begin operation: Drill Ø11.20 at 60.0 21.5, z 10.00 to 0.64)
-(machine units: mm/min)
-(Coolant On:Flood)
-M8
-(Drill Ø11.20 at 60.0 21.5, z 10.00 to 0.64) 
-(Begin Drilling) 
-G0 Z98.500 
-G90 
-G98 
-G0 X60.000 Y21.485 
-G83 X60.000 Y21.485 Z0.640 F804.000 Q11.200 R12.000 
-G80 
-G0 Z98.500 
-(finish operation: Drill Ø11.20 at 60.0 21.5, z 10.00 to 0.64)
-(Coolant Off:Flood)
-M9
-(begin operation: Drill Ø11.20 at 10.0 21.5, z 10.00 to 0.64)
-(machine units: mm/min)
-(Coolant On:Flood)
-M8
-(Drill Ø11.20 at 10.0 21.5, z 10.00 to 0.64) 
-(Begin Drilling) 
-G0 Z98.500 
-G90 
-G98 
-G0 X10.000 Y21.485 
-G83 X10.000 Y21.485 Z0.640 F804.000 Q11.200 R12.000 
-G80 
-G0 Z98.500 
-(finish operation: Drill Ø11.20 at 10.0 21.5, z 10.00 to 0.64)
-(Coolant Off:Flood)
-M9
-(begin operation: TC21_Job_FP_37_C)
-(machine units: mm/min)
-(TC21_Job_FP_37_C) 
-M5
-M6 T21 
-G43 H21 
 M3 S8100 
-(finish operation: TC21_Job_FP_37_C)
-(begin operation: Drill Ø6.60 at 60.0 21.5, z 4.00 to -2.48)
+(finish operation: TC20_Job_FP_37_C)
+(begin operation: Drill Ø6.60 at -60.0 21.5, z 0.00 to -5.98)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill Ø6.60 at 60.0 21.5, z 4.00 to -2.48) 
+(Drill Ø6.60 at -60.0 21.5, z 0.00 to -5.98) 
 (Begin Drilling) 
-G0 Z98.500 
+G0 Z6.500 
 G90 
 G98 
-G0 X60.000 Y21.485 
-G83 X60.000 Y21.485 Z-2.480 F1215.000 Q6.600 R6.000 
+G0 X-60.000 Y21.485 
+G83 X-60.000 Y21.485 Z-5.980 F1215.000 Q6.600 R2.000 
 G80 
-G0 Z98.500 
-(finish operation: Drill Ø6.60 at 60.0 21.5, z 4.00 to -2.48)
+G0 Z6.500 
+(finish operation: Drill Ø6.60 at -60.0 21.5, z 0.00 to -5.98)
 (Coolant Off:Flood)
 M9
-(begin operation: Drill Ø6.60 at 10.0 21.5, z 4.00 to -2.48)
+(begin operation: Drill Ø6.60 at -10.0 21.5, z 0.00 to -5.98)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill Ø6.60 at 10.0 21.5, z 4.00 to -2.48) 
+(Drill Ø6.60 at -10.0 21.5, z 0.00 to -5.98) 
 (Begin Drilling) 
-G0 Z98.500 
+G0 Z6.500 
 G90 
 G98 
-G0 X10.000 Y21.485 
-G83 X10.000 Y21.485 Z-2.480 F1215.000 Q6.600 R6.000 
+G0 X-10.000 Y21.485 
+G83 X-10.000 Y21.485 Z-5.980 F1215.000 Q6.600 R2.000 
 G80 
-G0 Z98.500 
-(finish operation: Drill Ø6.60 at 10.0 21.5, z 4.00 to -2.48)
+G0 Z6.500 
+(finish operation: Drill Ø6.60 at -10.0 21.5, z 0.00 to -5.98)
 (Coolant Off:Flood)
 M9
 (begin postamble)

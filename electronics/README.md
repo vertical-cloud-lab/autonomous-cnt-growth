@@ -77,6 +77,10 @@ H4 uses Alicat's DB9M pins 3 (B), 5 (A), 7 (power) and 8/9 (ground) on one 2-wir
 USB-RS485-WE-1800-BT cable, Belden 3105A cable and a 120 ohm resistor at the far end. H7 is mostly wireless: the
 MiR250 talks only over Wi-Fi, so robot stop and robot-clear signals are not wired (items 5 and 6).
 
+Clip (unlisted, 42 s): [DQHplrCvWH8](https://www.youtube.com/watch?v=DQHplrCvWH8), each harness whole, then one cable
+close up with every wire's id, gauge, color, length, pins and terminations
+([`harness_clip.py`](harness_clip.py); still: [`out/harness-clip-frame.png`](out/harness-clip-frame.png)).
+
 io-list: **43 of 43 ids mapped** (38 to conductors, including USB and Ethernet cables; 5 by stated reason: IO-23
 analog channel reserved, IO-30 robot stop not wireable, IO-34 laser cover inputs reserved, IO-36 robot_clear replaced
 by IO-06, IO-42 merged into IO-41).
