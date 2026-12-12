@@ -43,7 +43,15 @@ approvals are quoted in [`decisions.csv`](../../decisions/decisions.csv) once a 
   (DEC-714); IF-01 (carrier format) is open; in the S1 and S2 CAD clips one leader line at the growth station
   crosses the Hand-E's label. Sterling: add the clips to the playlist (the upload token cannot), and accept or
   change DEC-712 to DEC-715.
-- **Time:** agent about 3 h of wall-clock (10:11 to about 13:15 UTC); person 0 h.
+- **Self-check:** `check_all.py` was stopped at the 60 min background limit (its CAD model checks run one after
+  another; growth's alone took 18 to 25 min), so its steps were run with the same commands in parallel lanes. All
+  pass (trace, BOM roll-up, 7 BOMs, 5 CAD model checks, in-situ assembly, interfaces, vendors, safety calculations,
+  bibliography, 82 control tests, 18 of 19 manifests, memo quotes) except two that predate this work: the growth
+  assembly replay (a 2.5 mm hex key hits the DAQ in step 3; `design/growth/` is unchanged since #62) and
+  `design/integrated/out`'s manifest (stale since `cad/library` changed in #57 and #62 and the BOM in d73d377;
+  regenerating it is the integrated animation's 30 min run). The interface check failed on a false IF-02 pass from
+  this ping's own camera line R16, fixed in 4c4c522.
+- **Time:** agent about 3 h of wall-clock (10:11 to about 14:00 UTC); person 0 h.
 
 ## 2026-12-11: Claude, integration pass on PR 40 (robotics and safety worker), hand-offs R1 to R3
 
