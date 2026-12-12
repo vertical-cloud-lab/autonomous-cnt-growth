@@ -509,6 +509,57 @@ def splice_init(case: Path, src: Path):
     return dict(init_from=src.name, time=t.name, fields=n)
 
 
+def splice_map(case: Path, src: Path):
+    """Start from a converged case on another mesh of the same geometry (the mesh study): every cell of this case
+    takes the latest internal value of the source cell whose center is nearest, region by region (T in every region;
+    U, p_rgh and p in the gas), keeping this case's boundary conditions. Cell centers come from writeCellCentres at
+    time 0 (static meshes)."""
+    from scipy.spatial import cKDTree
+    from post import _parse_list
+    times = [d for d in src.iterdir() if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name) and d.name != "0"]
+    if not times:
+        raise SystemExit(f"{src} has no reconstructed time")
+    t = max(times, key=lambda d: float(d.name))
+    regs = sorted(d.name for d in (case / "0").iterdir() if d.is_dir() and (src / "0" / d.name).is_dir())
+    for c in (case, src):
+        need = [r for r in regs if not (c / "0" / r / "C").exists()]
+        if need:
+            loop = "; ".join(f"postProcess -func writeCellCentres -region {r} -time 0 > log.cc_{r} 2>&1" for r in need)
+            docker(c, loop, "log.cc_loop", check=False)
+
+    def centres(c: Path, r: str):
+        txt = (c / "0" / r / "C").read_text()
+        return _parse_list(txt, txt.index("internalField"), vec=True)
+
+    n, cells = 0, {}
+    for r in regs:
+        Cn, Cs = centres(case, r), centres(src, r)
+        k = cKDTree(Cs).query(Cn)[1]
+        cells[r] = [len(Cn), len(Cs)]
+        for fld in ("T", "U", "p_rgh", "p"):
+            f_new, f_src = case / "0" / r / fld, t / r / fld
+            if not (f_new.exists() and f_src.exists()):
+                continue
+            ts = f_src.read_text()
+            i = ts.index("internalField")
+            if "nonuniform" not in ts[i: ts.index("\n", i)]:
+                continue
+            vec = fld == "U"
+            v = _parse_list(ts, i, vec=vec)[k]
+            if vec:
+                body = "\n".join(f"({a:.6g} {b:.6g} {c_:.6g})" for a, b, c_ in v)
+                block = f"internalField   nonuniform List<vector> \n{len(v)}\n(\n{body}\n)\n;"
+            else:
+                body = "\n".join(f"{a:.7g}" for a in v)
+                block = f"internalField   nonuniform List<scalar> \n{len(v)}\n(\n{body}\n)\n;"
+            tn = f_new.read_text()
+            a = tn.index("internalField")
+            b = tn.index(";", a) + 1
+            f_new.write_text(tn[:a] + block + tn[b:])
+            n += 1
+    return dict(map_from=src.name, time=t.name, fields=n, cells=cells)
+
+
 def run(spec: dict, fresh=False, mesh_from: str | None = None):
     case = RUNS / spec["name"]
     if fresh and case.exists():
@@ -529,6 +580,8 @@ def run(spec: dict, fresh=False, mesh_from: str | None = None):
     w = write_case(case, spec, regions, minfo)
     if spec.get("init_from"):
         spec["_init"] = splice_init(case, RUNS / spec["init_from"])
+    elif spec.get("map_from"):
+        spec["_init"] = splice_map(case, RUNS / spec["map_from"])
     (case / "spec.json").write_text(json.dumps(spec, indent=1))
     t_set = time.time()
     if NP > 1:
