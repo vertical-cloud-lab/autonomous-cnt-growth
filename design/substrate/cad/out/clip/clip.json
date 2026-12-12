@@ -1,7 +1,7 @@
 {
- "model_commit": "0c122f5",
+ "model_commit": "f7636cc",
  "fps": 24,
- "frames": 7,
+ "frames": 1032,
  "seconds": 43,
  "segments": [
   {
@@ -47,7 +47,7 @@
    "parts": "flipper station (not modeled); growth carrier 44 x 32 x 1.6 mm quartz"
   }
  ],
- "tag": "RENDER: concept, agent-proposed; model.py at 0c122f5",
+ "tag": "RENDER: concept, agent-proposed; model.py at f7636cc",
  "fe_example_nm": [
   0.5,
   0.7,
@@ -62,5 +62,6 @@
   1920,
   1080
  ],
- "built_utc": "2026-12-12 22:17"
+ "built_utc": "2026-12-12 22:34",
+ "note": "model_commit is the commit stamped on the frames (HEAD when the render started); model.py and render.py are unchanged between it and the commit that added this clip"
 }

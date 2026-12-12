@@ -10,7 +10,7 @@ token cannot edit playlists).
 
 | Clip | Video ID | Length | What it shows |
 |---|---|---|---|
-| [`cad/out/clip/evaporator_concept.mp4`](cad/out/clip/evaporator_concept.mp4) | CLIP_ID | CLIP_LEN | RENDER of the agent-proposed evaporator from `cad/model.py`: the robot's 8 deposition carriers go into the load lock, the gate opens, the arm pushes the tray in, each carrier steps over the aperture (Fe chosen per coupon), a wedge across carrier 4, and the return to the load lock |
+| [`cad/out/clip/evaporator_concept.mp4`](cad/out/clip/evaporator_concept.mp4) | [W8GmTF9kDoo](https://www.youtube.com/watch?v=W8GmTF9kDoo) | 0:43 | RENDER of the agent-proposed evaporator from `cad/model.py`: the robot's 8 deposition carriers go into the load lock, the gate opens, the arm pushes the tray in, each carrier steps over the aperture (Fe chosen per coupon), a wedge across carrier 4, and the return to the load lock |
 | [`figs/out/coupon_trade.mp4`](figs/out/coupon_trade.mp4) | [4UJl51RczyE](https://www.youtube.com/watch?v=4UJl51RczyE) | 0:16 | SIMULATED: the two coupon-size figures, 8 s each |
 
 ## Stills

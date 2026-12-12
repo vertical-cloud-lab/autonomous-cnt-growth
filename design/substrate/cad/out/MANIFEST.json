@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-12-12T22:36:05Z",
+  "git_commit": "4ff64da0747bd4b3829a657356a57bc967f4b99d",
+  "git_dirty": false,
+  "sources": [
+    "design/substrate/cad/model.py",
+    "design/substrate/cad/render.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python design/substrate/cad/model.py --out design/substrate/cad/out && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/substrate/cad/render.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 118,
+      "sha256": "44ca7768a784e9ebbd6b08b6d77c3572fb82327d117c318a14e238731a6c555e"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 2054,
+      "sha256": "4eacddd0898f5b3934c3c7bf4d59ad30b5cf84c3c7cbb71a7e4e986bd27479a2"
+    },
+    {
+      "path": "clip/.gitignore",
+      "bytes": 8,
+      "sha256": "9a64457e3d7a33fee0b8c78afe75836719f23c7291d67c33d3a507394909e504"
+    },
+    {
+      "path": "clip/clip.json",
+      "bytes": 2007,
+      "sha256": "9b9bea2f75b19c02fc88061082554899ba17b667b40d0916f556256141cfb1c1"
+    },
+    {
+      "path": "clip/evaporator_concept.mp4",
+      "bytes": 3745960,
+      "sha256": "3fd35a766af81e43027064c2d6a8d351c0fbc4c2be8ec2b952b1ec88a9f3cef7"
+    },
+    {
+      "path": "clip/still_1.png",
+      "bytes": 260599,
+      "sha256": "8c46084dc8906a357bbda16679e6025f7b811118b61115c3d2ecf359f50c1ce8"
+    },
+    {
+      "path": "clip/still_2.png",
+      "bytes": 407304,
+      "sha256": "99ef24975b20830ebe4759da9a0f24378bc3c26e9182586747e59be66a0e092d"
+    },
+    {
+      "path": "clip/still_3.png",
+      "bytes": 413541,
+      "sha256": "e684553418bd0ee8d1039414e891cf21155205f50c8e04d1cae0f44a21e1f832"
+    },
+    {
+      "path": "clip/still_4.png",
+      "bytes": 471356,
+      "sha256": "6eb05d5d76f2f941a1ebc78ff58cb66ac9f31367c4ffc1afe1d35818472fda52"
+    },
+    {
+      "path": "clip/still_5.png",
+      "bytes": 387921,
+      "sha256": "7363c5ec815e9bcdbb28c96ca92c335f1d6672ea5974a91735bcdf1630394726"
+    },
+    {
+      "path": "clip/still_6.png",
+      "bytes": 377791,
+      "sha256": "72eeaaeaddaddba6ada41ac4af0ca356dd34c63a616c944628e282309754546c"
+    },
+    {
+      "path": "clip/still_7.png",
+      "bytes": 317959,
+      "sha256": "9ee0a9c2984d60dd8a8459272122cd2044aefd69bc37a17e4286fbc67112de8d"
+    },
+    {
+      "path": "deposition_carrier_revA.step.gz",
+      "bytes": 15881,
+      "sha256": "ad7165dffc43c063da0798625f8b52490548bb933dff1a1d30d2c8146fbe3162"
+    },
+    {
+      "path": "evaporator_revA.step.gz",
+      "bytes": 400234,
+      "sha256": "98aa0e1eaf0d2d7d4916d87dc81c52999dc743aa6dce2eea3c5c5290ad4f78fd"
+    },
+    {
+      "path": "parts.txt",
+      "bytes": 396,
+      "sha256": "6faa9fdbbfb92e95d8ed59ea6af312ee9136fbc7653fb827c5341122cc385721"
+    },
+    {
+      "path": "report.md",
+      "bytes": 7239,
+      "sha256": "ab468acb74501f527e3931a7a809198761530e0d475a62c26ea8fa657c3ce232"
+    },
+    {
+      "path": "tray_revA.step.gz",
+      "bytes": 94189,
+      "sha256": "8ab1d5f8935c274ac271d887772cb044fd17b1f5ea22f328142dbd795d9025d6"
+    }
+  ]
+}
