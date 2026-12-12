@@ -241,6 +241,7 @@ def econ_api():
         sys.path.insert(0, str(root))
         try:
             mod = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = mod                 # dataclasses look their module up while it loads
             spec.loader.exec_module(mod)
         except Exception as e:                                   # noqa: BLE001
             print("child 3's econ did not load:", e)

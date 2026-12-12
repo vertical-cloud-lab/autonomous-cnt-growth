@@ -30,7 +30,7 @@ GRAY = "#6b6b6b"          # the conventional lab
 LIGHT = "#b8b8b8"
 INK = "#191919"
 INK2 = "#555555"
-W, H, DPI = 9.0, 5.0, 200          # 1800 x 1000 px, read at about 900 px wide in a README
+W, H, DPI = 9.0, 5.6, 200          # 1800 x 1120 px, read at about 900 px wide in a README
 TITLE_PT, TEXT_PT, SMALL_PT = 19, 15, 12.5
 COLOR = {"auto": BLUE, "auto_ofat": BLUE, "conv": GRAY, "conv_bo": GRAY}
 DASH = {"auto": "-", "conv": "-", "auto_ofat": (0, (5, 3)), "conv_bo": (0, (5, 3))}
@@ -47,22 +47,89 @@ plt.rcParams.update({
 })
 
 
-def _tag(fig, prelim: str):
-    fig.text(0.01, 0.012, "SIMULATED" + (" · PRELIMINARY: " + prelim if prelim else ""), color="#8a8a8a",
-             fontsize=SMALL_PT - 1.5, ha="left", va="bottom")
+def _wrap(fig, text, fontsize, weight="normal", frac=0.97):
+    """Greedy word wrap measured with the renderer, so a line never runs past `frac` of the figure width."""
+    r = fig.canvas.get_renderer()
+    lines, cur = [], ""
+    for w in text.split():
+        trial = (cur + " " + w).strip()
+        t = fig.text(0, 0, trial, fontsize=fontsize, fontweight=weight)
+        wide = t.get_window_extent(renderer=r).width > frac * fig.bbox.width
+        t.remove()
+        if wide and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    lines.append(cur)
+    return "\n".join(lines)
 
 
-def _title(ax_or_fig, text: str, fig=None):
-    words = len(text.split())
-    assert words <= 19, f"title over 19 words ({words}): {text}"
-    if fig is not None:
-        fig.suptitle(text, x=0.01, ha="left", fontsize=TITLE_PT, fontweight="bold", y=0.985)
-    else:
-        ax_or_fig.set_title(text, fontweight="bold")
+def _header(fig, title: str, sub: str | None = None, gap=0.035):
+    """Full-sentence title (19 words at most, wrapped to the width) and an optional gray subtitle; returns the
+    figure fraction under them where the axes may start."""
+    words = len(title.split())
+    assert words <= 19, f"title over 19 words ({words}): {title}"
+    r = fig.canvas.get_renderer()
+    t = fig.text(0.012, 0.985, _wrap(fig, title, TITLE_PT, "bold"), fontsize=TITLE_PT, fontweight="bold",
+                 ha="left", va="top", linespacing=1.15)
+    y = fig.transFigure.inverted().transform(t.get_window_extent(renderer=r))[0][1]
+    if sub:
+        t2 = fig.text(0.012, y - 0.012, _wrap(fig, sub, SMALL_PT), fontsize=SMALL_PT, color=INK2, ha="left",
+                      va="top")
+        y = fig.transFigure.inverted().transform(t2.get_window_extent(renderer=r))[0][1]
+    return y - gap
+
+
+def _footer(fig, prelim: str, extra: str = "") -> float:
+    """The gray SIMULATED tag, bottom left, PRELIMINARY while the ORC grid hasn't run; returns its top."""
+    r = fig.canvas.get_renderer()
+    body = prelim + ("; " + extra if extra else "")
+    head = "SIMULATED" + (" · PRELIMINARY" if prelim else "")
+    t = fig.text(0.012, 0.01, head + ("\n" + _wrap(fig, body, SMALL_PT - 2) if body else ""), color="#8a8a8a",
+                 fontsize=SMALL_PT - 2, ha="left", va="bottom", linespacing=1.2)
+    return fig.transFigure.inverted().transform(t.get_window_extent(renderer=r))[1][1]
+
+
+def _texts(fig):
+    """Every drawn text: figure texts, axes texts and annotations, titles, axis labels and visible tick labels."""
+    out = [t for t in fig.texts]
+    for ax in fig.axes:
+        out += list(ax.texts) + [ax.title, ax.xaxis.label, ax.yaxis.label]
+        for axis in (ax.xaxis, ax.yaxis):
+            for tk in axis._update_ticks():
+                out += [tk.label1, tk.label2]
+    return [t for t in out if t.get_visible() and t.get_text().strip()]
+
+
+def check_layout(fig) -> list[str]:
+    """Texts that leave the figure or overlap another text (the eye still checks texts against lines)."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    fb = fig.bbox
+    items = [(t, t.get_window_extent(renderer=r)) for t in _texts(fig)]
+    bad = []
+    for t, b in items:
+        if b.x0 < fb.x0 - 1 or b.x1 > fb.x1 + 1 or b.y0 < fb.y0 - 1 or b.y1 > fb.y1 + 1:
+            bad.append(f"outside the figure: {t.get_text()[:50]!r}")
+        if "$" in t.get_text().replace("\\$", "") and t.get_text().count("$") - t.get_text().count("\\$") >= 2:
+            bad.append(f"unescaped dollar signs (mathtext): {t.get_text()[:50]!r}")
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            a, b = items[i][1], items[j][1]
+            ox = min(a.x1, b.x1) - max(a.x0, b.x0)
+            oy = min(a.y1, b.y1) - max(a.y0, b.y0)
+            if ox > 3 and oy > 3:      # a shared corner pixel (the two axes' zero labels) is not a collision
+                bad.append(f"overlap: {items[i][0].get_text()[:40]!r} / {items[j][0].get_text()[:40]!r}")
+    return bad
+
+
+LAYOUT: dict[str, list[str]] = {}
 
 
 def _save(fig, name):
     FIG.mkdir(parents=True, exist_ok=True)
+    LAYOUT[name] = check_layout(fig)
     p = FIG / name
     fig.savefig(p, dpi=DPI, facecolor="white")
     plt.close(fig)
@@ -70,25 +137,36 @@ def _save(fig, name):
 
 
 def _prelim(s) -> str:
+    if not s.get("preliminary", True):
+        return ""
     n = min(len(v) for v in s["seeds"].values())
-    return f"stand-in campaigns on the campaign run's virtual lab, {n} seeds per arm; the ORC grid has not run"
+    return f"stand-in labs on the campaign run's virtual lab, {n} seeds per arm; the ORC grid has not run"
+
+
+def _usd(v, k=False):
+    """Dollar amounts with the sign escaped, so matplotlib never reads a pair of them as math."""
+    return f"\\${v / 1000:,.0f}k" if k else f"\\${v:,.0f}"
 
 
 def _fmt_int(x):
     return f"{x:,.0f}"
 
 
-def _end_label(ax, x, y, text, color, dy=0.0, fs=TEXT_PT, ha="left"):
-    ax.annotate(text, (x, y), xytext=(6, dy), textcoords="offset points", color=color, fontsize=fs,
-                va="center", ha=ha, fontweight="bold" if color == BLUE else "normal")
+def _end_label(ax, x, y, text, color, dy=0.0, fs=TEXT_PT, ha="left", dx=6):
+    ax.annotate(text, (x, y), xytext=(dx if ha == "left" else -dx, dy), textcoords="offset points", color=color,
+                fontsize=fs, va="center", ha=ha, fontweight="bold" if color == BLUE else "normal")
+
+
+def _horizon(A, cap=None):
+    hz = min(min(r["horizon_days"] for r in A[a].values()) for a in ("auto", "conv") if a in A)
+    return min(hz, cap) if cap else hz
 
 
 # ------------------------------------------------------------------ 1. throughput
 def fig_throughput(s, A):
     """Cumulative tested forests against the day, median and 10-90 % band over seeds, both labs."""
     fig, ax = plt.subplots(figsize=(W, H), dpi=DPI)
-    hz = min(min(r["horizon_days"] for r in A[a].values()) for a in ("auto", "conv") if a in A)
-    hz = min(hz, 5 * YEAR)
+    hz = _horizon(A, 5 * YEAR)
     grid = np.arange(0, hz + 1, 7.0)
     ends = {}
     for arm in ("conv", "auto"):
@@ -103,22 +181,26 @@ def fig_throughput(s, A):
     t = s["throughput"]
     a2 = t["auto"]["y2_tested"]["median"]
     c2 = t["conv"]["y2_tested"]["median"]
+    ax.set_xlim(0, hz / YEAR)
+    ax.set_ylim(bottom=0)
+    ytop = max(ends.values()) * 1.05
     for arm, v in ends.items():
         yr = t[arm]["y2_tested"]["median"]
-        _end_label(ax, grid[-1] / YEAR, v, f"{SHORT[arm]}\n{_fmt_int(yr)} tested in year 2", COLOR[arm])
-    ax.set_xlim(0, hz / YEAR * 1.0)
+        _end_label(ax, grid[-1] / YEAR, max(v, 0.12 * ytop), f"{SHORT[arm]}:\n{_fmt_int(yr)} tested\nin year 2",
+                   COLOR[arm])
     ax.set_xlabel("Years from the day the money arrives")
-    ax.set_ylabel("Forests grown and tested, cumulative")
+    ax.set_ylabel("Forests grown and tested")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     rd = t["auto"]["ready_day"]
     if rd:
         ax.axvline(rd["median"] / YEAR, color=LIGHT, lw=1, zorder=0)
-        ax.text(rd["median"] / YEAR + 0.03, ax.get_ylim()[1] * 0.92, f"cell ready, day {rd['median']:.0f}",
-                color=INK2, fontsize=SMALL_PT)
-    _title(None, f"The autonomous lab tests about {a2 / c2:.0f} times as many forests a year as the conventional lab",
-           fig)
-    fig.subplots_adjust(left=0.1, right=0.72, top=0.86, bottom=0.14)
-    _tag(fig, _prelim(s))
+        ax.text(rd["median"] / YEAR + 0.04, ax.get_ylim()[1] * 0.93, f"cell ready,\nday {rd['median']:.0f}",
+                color=INK2, fontsize=SMALL_PT, va="top")
+    n = min(len(A[a]) for a in ("auto", "conv"))
+    top = _header(fig, f"The autonomous lab tests about {a2 / c2:.0f} times as many forests a year as the "
+                       f"conventional lab", f"Cumulative count; median and 10 to 90 % range over {n} seeds a lab")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.12, right=0.74, top=top, bottom=bot + 0.12)
     return _save(fig, "throughput.png")
 
 
@@ -128,14 +210,14 @@ def _rel(x):
 
 
 def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
-    """Model error on held-out furnace recipes (the like-with-like test set) against the day, and coverage."""
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI, gridspec_kw=dict(width_ratios=[1.35, 1]))
-    hz = min(min(r["horizon_days"] for r in A[a].values()) for a in ("auto", "conv") if a in A)
-    hz = min(hz, 5 * YEAR)
+    """Model error on held-out recipes against the day, and the coverage of its 90 % intervals."""
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI, gridspec_kw=dict(width_ratios=[1.3, 1]))
+    hz = _horizon(A, 5 * YEAR)
     days = sorted({q["day"] for a in ("auto", "conv") for r in A[a].values() for q in r["quality"]
                    if q["day"] <= hz})
     grid = np.array(days, float)
     ends = {}
+    ckey = "cover90_furnace" if key.endswith("furnace") else "cover90"
     for arm in ("conv", "auto"):
         curves = [CMP.quality_curve(r, key) for r in A[arm].values()]
         b = S.band(curves, grid, qs=(0.25, 0.5, 0.75))
@@ -143,37 +225,40 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
         ax.fill_between(grid[ok] / YEAR, _rel(b[0][ok]), _rel(b[2][ok]), color=COLOR[arm], alpha=0.18, lw=0)
         ax.plot(grid[ok] / YEAR, _rel(b[1][ok]), color=COLOR[arm], lw=2.4, marker="o", ms=4)
         ends[arm] = (grid[ok][-1] / YEAR, _rel(b[1][ok][-1]))
-        ckey = "cover90_furnace" if key.endswith("furnace") else "cover90"
         cc = [CMP.quality_curve(r, ckey) for r in A[arm].values()]
         bc = S.band(cc, grid, qs=(0.25, 0.5, 0.75))
         okc = np.isfinite(bc[1])
         ax2.fill_between(grid[okc] / YEAR, 100 * bc[0][okc], 100 * bc[2][okc], color=COLOR[arm], alpha=0.18, lw=0)
         ax2.plot(grid[okc] / YEAR, 100 * bc[1][okc], color=COLOR[arm], lw=2.4, marker="o", ms=4)
+    hi_arm = max(ends, key=lambda a: ends[a][1])
     for arm, (x, y) in ends.items():
-        _end_label(ax, x, y, SHORT[arm].replace(" lab", "\nlab"), COLOR[arm])
+        _end_label(ax, x, y, SHORT[arm], COLOR[arm], dy=14 if arm == hi_arm else -14, ha="right", fs=SMALL_PT + 1)
     ax.set_yscale("log")
+    ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5)))
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} %"))
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.set_xlabel("Years from the day the money arrives")
-    ax.set_ylabel("Typical height error on held-out recipes")
-    ax.set_xlim(0, hz / YEAR * 1.0)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo / 1.3, hi * 1.3)
+    ax.set_xlabel("Years from the money")
+    ax.set_ylabel("Typical height error")
+    ax.set_xlim(0, hz / YEAR)
     ax2.axhline(90, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax2.text(hz / YEAR, 90.8, "90 %: calibrated", color=INK2, fontsize=SMALL_PT, ha="right", va="bottom")
-    ax2.set_ylim(50, 101)
+    ax2.text(hz / YEAR, 91, "90 %: calibrated", color=INK2, fontsize=SMALL_PT, ha="right", va="bottom")
+    ax2.set_ylim(min(40, ax2.get_ylim()[0]), 101)
     ax2.set_xlim(0, hz / YEAR)
-    ax2.set_xlabel("Years")
-    ax2.set_ylabel("Truths inside the 90 % interval")
+    ax2.set_xlabel("Years from the money")
+    ax2.set_ylabel("Truths inside its 90 % interval")
     ax2.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f} %"))
     q = s["quality"]
     k1 = "d365_" + key
     a1 = _rel(q["auto"][k1]["median"])
     c1 = _rel(q["conv"][k1]["median"])
-    _title(None, f"After one year the autonomous lab's model misses heights by {a1:.0f} %, the conventional lab's by "
-                 f"{c1:.0f} %", fig)
-    fig.subplots_adjust(left=0.1, right=0.97, top=0.84, bottom=0.14, wspace=0.42)
-    sub = "Held-out recipes a tube furnace can run" if key.endswith("furnace") else "Held-out recipes, all ten inputs"
-    fig.text(0.1, 0.885, sub + "; median and interquartile range over seeds", color=INK2, fontsize=SMALL_PT)
-    _tag(fig, _prelim(s))
+    where = "recipes a tube furnace can run" if key.endswith("furnace") else "recipes over all ten inputs"
+    top = _header(fig, f"After one year the autonomous lab's model misses heights by {a1:.0f} %, the conventional "
+                       f"lab's by {c1:.0f} %",
+                  f"Held-out {where}; error as a typical factor; median and interquartile range over seeds")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.11, right=0.98, top=top, bottom=bot + 0.12, wspace=0.38)
     return _save(fig, name)
 
 
@@ -183,7 +268,7 @@ def fig_optimum(s, A):
     ceiling and the 5 % band under the true maximum."""
     fig, ax = plt.subplots(figsize=(W, H), dpi=DPI)
     Hmax, Hf = s["H_max_um"], s["furnace_max_um"]
-    hz = min(min(r["horizon_days"] for r in A[a].values()) for a in ("auto", "conv") if a in A)
+    hz = _horizon(A)
     grid = np.arange(0, hz + 1, 7.0)
     ends = {}
     for arm in ("conv", "auto"):
@@ -198,17 +283,17 @@ def fig_optimum(s, A):
         ends[arm] = (grid[ok][-1] / YEAR, b[1][ok][-1])
     ax.axhspan(0.95 * Hmax, Hmax, color=BLUE, alpha=0.07, lw=0)
     ax.axhline(Hmax, color=INK2, lw=1)
-    ax.text(0.02, Hmax * 1.005, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
+    ax.text(0.03, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
             fontsize=SMALL_PT, va="bottom")
     ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax.text(0.02, Hf * 1.02, f"tallest a hot-wall furnace can grow here, {Hf:,.0f} µm", color=INK2,
+    ax.text(0.03, Hf * 1.03 + 0.01 * Hmax, f"tallest forest a hot-wall furnace can grow, {Hf:,.0f} µm", color=INK2,
             fontsize=SMALL_PT, va="bottom")
     for arm, (x, y) in ends.items():
         _end_label(ax, x, y, SHORT[arm].replace(" lab", "\nlab"), COLOR[arm])
     ax.set_xlim(0, hz / YEAR)
-    ax.set_ylim(0, Hmax * 1.08)
+    ax.set_ylim(0, Hmax * 1.1)
     ax.set_xlabel("Years from the day the money arrives")
-    ax.set_ylabel("True height of the recommended recipe (µm)")
+    ax.set_ylabel("True height (µm)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     tg = s["targets"]
     m5 = tg["auto"]["global_5"]
@@ -216,78 +301,93 @@ def fig_optimum(s, A):
         msg = (f"The autonomous lab gets within 5 % of the tallest forest by day {m5['km_median']:,.0f}; "
                f"the furnace never can")
     else:
-        b5 = tg["auto"][f"best_y5"]["median"] if tg["auto"].get("best_y5") else float("nan")
-        msg = (f"After five years the autonomous lab's best is {100 * b5 / Hmax:.0f} % of the tallest forest; "
-               f"the furnace's ceiling is {100 * Hf / Hmax:.0f} %")
-    _title(None, msg, fig)
-    fig.subplots_adjust(left=0.1, right=0.8, top=0.86, bottom=0.14)
-    _tag(fig, _prelim(s))
+        yb = max(y for y in (1, 2, 5, 10) if tg["auto"].get(f"best_y{y}") and tg["conv"].get(f"best_y{y}"))
+        ba = tg["auto"][f"best_y{yb}"]["median"] / Hmax
+        bc = tg["conv"][f"best_y{yb}"]["median"] / Hmax
+        msg = (f"After {yb} years the autonomous lab's best forest is {100 * ba:.0f} % of the tallest possible; "
+               f"by hand, {100 * bc:.0f} %")
+    top = _header(fig, msg, "The recipe each lab would recommend, grown on the true response; median and "
+                            "interquartile range over seeds")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.12, right=0.8, top=top, bottom=bot + 0.12)
     return _save(fig, "time_to_optimum.png")
 
 
 # ------------------------------------------------------------------ 4. cost by category
-CATS = [("consumables", "Consumables", "#4f4f4f"), ("running", "Running", "#8c8c8c"),
-        ("labor", "Labor", "#c4c4c4")]
+CATS = [("consumables", "Consumables"), ("running", "Running"), ("labor", "Labor"), ("capital", "Capital,\namortized")]
 
 
 def fig_costs(s, year=2):
-    """Cost a year by category (midpoint of each range, ranges in the README), and per tested forest."""
+    """Cost in one year by category (bar at the midpoint, line over the range), and per tested forest."""
     c = s["costs"]
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI, gridspec_kw=dict(width_ratios=[1.2, 1]))
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI, gridspec_kw=dict(width_ratios=[1.25, 1]))
     arms = [a for a in ("auto", "conv") if f"y{year}" in c.get(a, {})]
-    ypos = {a: i for i, a in enumerate(reversed(arms))}
-    for arm in arms:
-        cy = c[arm][f"y{year}"]
-        left = 0.0
-        for key, lab, col in CATS:
-            v = cy["totals"][key][1] / 1000
-            ax.barh(ypos[arm], v, left=left, color=col, height=0.55, edgecolor="white", lw=2)
-            if v > 6:
-                ax.text(left + v / 2, ypos[arm], f"{lab}\n${v:,.0f}k", ha="center", va="center", fontsize=SMALL_PT,
-                        color="white" if col != "#c4c4c4" else INK)
-            left += v
-        cap = cy["totals"]["capital"][1] / 1000
-        if cap > 0:
-            ax.barh(ypos[arm], cap, left=left + 3, color="white", edgecolor=BLUE, hatch="///", height=0.55, lw=1.5)
-            ax.text(left + 3 + cap / 2, ypos[arm] + 0.42, f"capital, amortized: ${cap:,.0f}k", ha="center",
-                    fontsize=SMALL_PT, color=BLUE)
-    ax.set_yticks([ypos[a] for a in arms])
-    ax.set_yticklabels([SHORT[a].replace(" lab", "\nlab") for a in arms])
-    for t, a in zip(ax.get_yticklabels(), arms):
-        t.set_color(COLOR[a])
-    ax.set_xlabel(f"Cost in year {year}, thousands of US dollars (midpoints)")
+    bh = 0.36
+    yc = {k: -i - (0.5 if k == "capital" else 0.0) for i, (k, _) in enumerate(CATS)}
+    xmax = max(c[a][f"y{year}"]["totals"][k][2] for a in arms for k, _ in CATS) / 1000
+    for j, arm in enumerate(arms):
+        tot = c[arm][f"y{year}"]["totals"]
+        for k, lab in CATS:
+            lo, mid, hi = (v / 1000 for v in tot[k])
+            y = yc[k] + (0.2 if j == 0 else -0.2)
+            capital = k == "capital"
+            ax.barh(y, mid, height=bh, color="white" if capital else COLOR[arm], edgecolor=COLOR[arm],
+                    hatch="///" if capital else None, lw=1.2 if capital else 0)
+            ax.plot([lo, hi], [y, y], color=INK, lw=1.2)
+            name = ("autonomous " if j == 0 else "conventional ") if k == "consumables" else ""
+            ax.text(hi + 0.012 * xmax, y, f"{name}{_usd(mid * 1000, k=True)}", va="center", fontsize=SMALL_PT,
+                    color=COLOR[arm], fontweight="bold" if arm == "auto" else "normal")
+    ax.set_yticks([yc[k] for k, _ in CATS])
+    ax.set_yticklabels([lab for _, lab in CATS])
+    ax.set_xlim(0, xmax * 1.45)
+    ax.set_ylim(min(yc.values()) - 0.55, 0.55)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"\\${v:,.0f}k" if v else "0"))
+    ax.set_xlabel(f"Year {year}, US dollars")
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     # per tested forest
-    for arm in arms:
+    for j, arm in enumerate(arms):
         cy = c[arm][f"y{year}"]
-        lo, hi = cy["per_tested"][0], cy["per_tested"][2]
-        lo2, hi2 = cy["per_tested_with_capital"][0], cy["per_tested_with_capital"][2]
-        ax2.plot([lo, hi], [ypos[arm] + 0.12] * 2, color=COLOR[arm], lw=6, solid_capstyle="butt")
-        ax2.plot([lo2, hi2], [ypos[arm] - 0.12] * 2, color=COLOR[arm], lw=6, alpha=0.4, solid_capstyle="butt")
-        ax2.text(hi * 1.15, ypos[arm] + 0.12, f"${lo:,.0f} to ${hi:,.0f}", va="center", fontsize=SMALL_PT,
-                 color=COLOR[arm])
-        ax2.text(hi2 * 1.15, ypos[arm] - 0.12, f"${lo2:,.0f} to ${hi2:,.0f} with capital", va="center",
-                 fontsize=SMALL_PT, color=INK2)
+        y0 = -0.9 * j
+        for dy, key, light, lab in ((0.18, "per_tested", False, "without capital"),
+                                    (-0.18, "per_tested_with_capital", True, "with capital")):
+            lo, hi = cy[key][0], cy[key][2]
+            ax2.plot([lo, hi], [y0 + dy] * 2, color=COLOR[arm], lw=7, alpha=0.4 if light else 1.0,
+                     solid_capstyle="butt")
+            ax2.text(lo, y0 + dy + 0.1, f"{_usd(lo)} to {_usd(hi)} {lab}", fontsize=SMALL_PT - 0.5,
+                     color=COLOR[arm] if not light else INK2, va="bottom", gid=f"anchor:{hi}")
     ax2.set_xscale("log")
-    ax2.set_yticks([])
+    ax2.set_yticks([-0.9 * j for j in range(len(arms))])
+    ax2.set_yticklabels([SHORT[a].replace(" lab", "\nlab") for a in arms])
+    for t, a in zip(ax2.get_yticklabels(), arms):
+        t.set_color(COLOR[a])
+        t.set_fontweight("bold" if a == "auto" else "normal")
+    ax2.tick_params(axis="y", length=0)
     ax2.spines["left"].set_visible(False)
     ax2.set_xlabel("Per tested forest, US dollars")
-    ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:,.0f}"))
-    ax2.set_ylim(ax.get_ylim())
-    ax2.set_xlim(left=5, right=ax2.get_xlim()[1] * 6)
+    ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"\\${v:,.0f}"))
+    lo_all = min(c[a][f"y{year}"]["per_tested"][0] for a in arms)
+    hi_all = max(c[a][f"y{year}"]["per_tested_with_capital"][2] for a in arms)
+    ax2.set_xlim(lo_all / 2.5, hi_all * 4.0)
+    l0, l1 = (math.log10(v) for v in ax2.get_xlim())
+    for t in ax2.texts:      # labels that start past the middle would run off the right: end them at the bar's end
+        if (t.get_gid() or "").startswith("anchor:") and (math.log10(t.get_position()[0]) - l0) / (l1 - l0) > 0.4:
+            t.set_x(float(t.get_gid().split(":")[1]))
+            t.set_ha("right")
+    ax2.set_ylim(-0.9 * (len(arms) - 1) - 0.6, 0.65)
     a = c["auto"][f"y{year}"]
     cc = c["conv"][f"y{year}"]
     am = a["per_tested_with_capital"][1]
     cm = cc["per_tested_with_capital"][1]
-    _title(None, f"A tested forest costs about ${am:,.0f} in the autonomous lab and ${cm:,.0f} by hand, "
-                 f"capital included", fig)
-    fig.subplots_adjust(left=0.16, right=0.97, top=0.84, bottom=0.15, wspace=0.12)
     src = c.get("_econ", {})
-    by = (f"child 3's econ ({src.get('commit')})" if src.get("commit") else "the stand-in prices")
-    fig.text(0.16, 0.885, f"Year {year}, midpoints, priced by {by}; capital amortized and shown apart",
-             color=INK2, fontsize=SMALL_PT)
-    _tag(fig, _prelim(s))
+    by = f"child 3's econ.annual ({src.get('commit')})" if src.get("commit") else "the stand-in prices"
+    life = s.get("capital_life_years", 7)
+    top = _header(fig, f"A tested forest costs about {_usd(am)} in the autonomous lab and {_usd(cm)} by hand, "
+                       f"capital included",
+                  f"Year {year}, priced by {by}; bars at the midpoint, black lines over the range; capital "
+                  f"amortized and never added into the other categories")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.165, right=0.98, top=top, bottom=bot + 0.12, wspace=0.42)
     return _save(fig, "cost_by_category.png")
 
 
@@ -297,6 +397,9 @@ TASK_ORDER = ["hands_on", "substrate_prep", "stocking", "loading", "maintenance"
 TASK_LABEL = {"hands_on": "hands-on", "substrate_prep": "substrate\nprep", "stocking": "stocking",
               "loading": "loading", "maintenance": "mainte-\nnance", "data_review": "data\nreview",
               "decisions": "decisions", "training": "training"}
+TASK_PHRASE = {"hands_on": "hands-on work", "substrate_prep": "substrate preparation",
+               "stocking": "stocking", "loading": "loading", "maintenance": "maintenance",
+               "data_review": "data review", "decisions": "decisions", "training": "training"}
 
 
 def fig_labor(s, year=2):
@@ -305,35 +408,38 @@ def fig_labor(s, year=2):
     arms = [a for a in ("auto", "conv") if f"y{year}" in c.get(a, {})]
     x = np.arange(len(TASK_ORDER))
     wbar = 0.38
+    vmax = max(c[a][f"y{year}"]["hours_by_task"].get(t, 0.0) for a in arms for t in TASK_ORDER)
     for k, arm in enumerate(arms):
         h = c[arm][f"y{year}"]["hours_by_task"]
         vals = [h.get(t, 0.0) for t in TASK_ORDER]
         ax.bar(x + (k - 0.5) * wbar, vals, width=wbar - 0.04, color=COLOR[arm])
         for xi, v in zip(x, vals):
             if v >= 5:
-                ax.text(xi + (k - 0.5) * wbar, v + 8, f"{v:,.0f}", ha="center", fontsize=SMALL_PT - 1,
-                        color=COLOR[arm])
+                ax.text(xi + (k - 0.5) * wbar, v + 0.012 * vmax, f"{v:,.0f}", ha="center", va="bottom",
+                        fontsize=SMALL_PT - 1.5, color=COLOR[arm])
     ax.set_xticks(x)
-    ax.set_xticklabels([TASK_LABEL[t] for t in TASK_ORDER])
+    ax.set_xticklabels([TASK_LABEL[t] for t in TASK_ORDER], fontsize=SMALL_PT)
     ax.set_ylabel(f"Person-hours in year {year}")
     ax.tick_params(axis="x", length=0)
-    ymax = ax.get_ylim()[1]
+    ax.set_ylim(0, vmax * 1.12)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     for k, arm in enumerate(arms):
         cy = c[arm][f"y{year}"]
         hr = cy["hours_by_role"]
-        ax.text(len(TASK_ORDER) - 0.6, ymax * (0.92 - 0.2 * k),
+        ax.text(len(TASK_ORDER) - 0.5, vmax * (1.08 - 0.26 * k),
                 f"{SHORT[arm]}: {cy['gra_equiv']:.2f} GRA-equivalents,\n{hr.get('undergrad', 0):,.0f} undergraduate h, "
-                f"{hr.get('staff', 0):,.0f} staff h, {hr.get('pi', 0):,.0f} PI h", color=COLOR[arm], fontsize=SMALL_PT,
-                ha="right", va="top", fontweight="bold" if arm == "auto" else "normal")
+                f"{hr.get('staff', 0):,.0f} staff h, {hr.get('pi', 0):,.0f} PI h", color=COLOR[arm],
+                fontsize=SMALL_PT, ha="right", va="top", fontweight="bold" if arm == "auto" else "normal")
     a, cc = c["auto"][f"y{year}"], c["conv"][f"y{year}"]
     at = sum(a["hours_by_role"].values())
     ct = sum(cc["hours_by_role"].values())
-    top_a = max(a["hours_by_task"], key=a["hours_by_task"].get).replace("_", " ")
-    top_c = max(cc["hours_by_task"], key=cc["hours_by_task"].get).replace("_", " ")
-    _title(None, f"The autonomous lab takes {at:,.0f} person-hours a year, most in {top_a}; the conventional lab "
-                 f"{ct:,.0f}, most {top_c}", fig)
-    fig.subplots_adjust(left=0.1, right=0.97, top=0.86, bottom=0.17)
-    _tag(fig, _prelim(s) + "; one GRA-equivalent is 20 h a week for 52 weeks")
+    top_a = TASK_PHRASE.get(max(a["hours_by_task"], key=a["hours_by_task"].get), "")
+    top_c = TASK_PHRASE.get(max(cc["hours_by_task"], key=cc["hours_by_task"].get), "")
+    top = _header(fig, f"The autonomous lab takes {at:,.0f} person-hours a year, mostly {top_a}; the conventional "
+                       f"lab {ct:,.0f}, mostly {top_c}",
+                  "Hours by task from child 3's labor ledger; one GRA-equivalent is 20 h a week for 52 weeks")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.11, right=0.98, top=top, bottom=bot + 0.16)
     return _save(fig, "labor.png")
 
 
@@ -362,35 +468,55 @@ def fig_like(s, A):
                         "Conventional lab,\nsweeps"][:len(arms)])
     for t, arm in zip(ax.get_yticklabels(), arms):
         t.set_color(COLOR[arm])
+        t.set_fontweight("bold" if arm == "auto" else "normal")
+    ax.tick_params(axis="y", length=0)
     ax.set_xscale("log")
+    ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5)))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} %"))
-    ax.set_xlabel("Height error on furnace recipes, day 365")
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.tick_params(axis="y", labelsize=SMALL_PT + 0.5)
+    ax.set_xlabel("Height error, furnace recipes")
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
     ax2.axvline(s["furnace_max_um"], color=INK2, lw=1, ls=(0, (2, 2)))
-    ax2.text(s["furnace_max_um"] * 1.05, y[-1] - 0.45, "furnace's\nceiling", color=INK2, fontsize=SMALL_PT - 1)
-    ax2.set_xlabel("True height of the best recipe, day 365 (µm)")
+    ax2.text(s["furnace_max_um"] * 1.05 + 0.01 * Hmax, y[0] + 0.25, "furnace's ceiling", color=INK2,
+             fontsize=SMALL_PT - 1)
+    ax2.set_xlabel("Best recipe's true height (µm)")
     ax2.set_xlim(0, Hmax * 1.02)
+    ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     for axx in (ax, ax2):
-        axx.set_ylim(-0.6, len(arms) - 0.4)
+        axx.set_ylim(-0.6, len(arms) - 0.25)
     qa = _rel(s["quality"]["conv_bo"]["d365_rmse_logH_furnace"]["median"])
     qc = _rel(s["quality"]["conv"]["d365_rmse_logH_furnace"]["median"])
-    _title(None, f"In the furnace, an optimizer instead of sweeps cuts the model's error from {qc:.0f} % to {qa:.0f} %",
-           fig)
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.86, bottom=0.15, wspace=0.1)
-    _tag(fig, _prelim(s) + "; medians and interquartile ranges over seeds")
+    top = _header(fig, f"In the furnace, an optimizer instead of sweeps cuts the model's error from {qc:.0f} % to "
+                       f"{qa:.0f} %",
+                  "Each lab with each policy at day 365; dots are medians, bars interquartile ranges over seeds")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.24, right=0.97, top=top, bottom=bot + 0.12, wspace=0.2)
     return _save(fig, "like_with_like.png")
 
 
-def main():
-    s = json.loads((OUT / "summary.json").read_text())
+def main(summary=OUT / "summary.json", fig_dir=None):
+    global FIG
+    if fig_dir is not None:
+        FIG = Path(fig_dir)
+    s = json.loads(Path(summary).read_text())
     A = CMP.load_rows(Path(s.get("rows_dir", CMP.ROWS)))
     made = [fig_throughput(s, A), fig_quality(s, A), fig_quality(s, A, "rmse_logH", "quality_all_inputs.png"),
             fig_optimum(s, A), fig_costs(s), fig_labor(s), fig_like(s, A)]
     for p in made:
         if p:
             print(p)
+    bad = {k: v for k, v in LAYOUT.items() if v}
+    for k, v in bad.items():
+        print(f"LAYOUT {k}:", *v, sep="\n  ")
+    return bad
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summary", default=str(OUT / "summary.json"))
+    ap.add_argument("--fig", default=str(FIG))
+    a = ap.parse_args()
+    main(Path(a.summary), Path(a.fig))
