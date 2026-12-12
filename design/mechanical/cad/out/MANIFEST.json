@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T21:34:06Z",
-  "git_commit": "c979de319199780157654f622b6c926ca0d8a0dd",
+  "generated_utc": "2026-12-12T03:58:07Z",
+  "git_commit": "635bb5517dd59a881781007191ecf75d7cc1adc3",
   "git_dirty": false,
   "sources": [
     "design/mechanical/cad/model.py",
@@ -9,7 +9,7 @@
     "design/mechanical/cad/check_library.py",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/mechanical/cad/model.py --out design/mechanical/cad/out --render  # at 635bb55 (main, with issue 48's gates (PR 57), merged into PR 62, whose only library change is MKS's G45 and G46, which no model places): the renders and animations are new (the committed ones were PR 40's, from before issue 48's library changes, such as the MB3030/M breadboard's holes); the STEP differs from issue 48's export in 49 geometry entities (axis directions); parts.txt, library_fidelity.md and insitu_hot_end.png came out byte-identical",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -24,28 +24,28 @@
   "files": [
     {
       "path": "animation.gif",
-      "bytes": 2599931,
-      "sha256": "30bd4b4110819d32fed69b0b79b7826e245d450c23cc66f6e3fb08e4b9d0e4a4"
+      "bytes": 2497693,
+      "sha256": "a4e85e56501bc8407dc44a4d37a2f1b4019d9d5ebf4b06ab9a0de0304f5ff8ec"
     },
     {
       "path": "animation.mp4",
-      "bytes": 318000,
-      "sha256": "0d78ef6972b15a5d5eb4fedb77bc0aba7a400ec46daafb6f3ee1473460ae1f43"
+      "bytes": 322792,
+      "sha256": "095f30fa51f3f7d051d1c78ee41825d97c50b0a6f0a6c728c7fc1553a4177fc8"
     },
     {
       "path": "atline_options.png",
-      "bytes": 81918,
-      "sha256": "e9fda4e707e631877e272c939d04d671438c6361d3c8c040ca50e10352ca45b6"
+      "bytes": 83053,
+      "sha256": "d4e54981491cd51dafcaa2404dbf1390f8c428e57cf11c8b43f827c5184b9fbe"
     },
     {
       "path": "atline_station.png",
-      "bytes": 286643,
-      "sha256": "5c6bb7a3ec7734c416c59a685b0707fb8edd543b8ee695b70e80c19ac2485fd2"
+      "bytes": 303019,
+      "sha256": "772aa871f7c97e59e8d4821489a3a092a9065c9b57e071d0d018272ff33cf3b9"
     },
     {
       "path": "insitu_cold_end.png",
-      "bytes": 203298,
-      "sha256": "a9fbc74503c73534b84e2f95239869a7191ad94afeb8d668fa38f1e851882c44"
+      "bytes": 204095,
+      "sha256": "1ee0fd7a2b70dd87819bafacae14f56cd59855349e38ba82e7792825257c48f0"
     },
     {
       "path": "insitu_hot_end.png",
@@ -54,8 +54,8 @@
     },
     {
       "path": "insitu_tee_cell.png",
-      "bytes": 275091,
-      "sha256": "5d2cc069baedf485e12eaea7ce04b639d83168867b20705d0aad3f68d954eedf"
+      "bytes": 276917,
+      "sha256": "72e1ca194a4f10e377324ddaa800bfbe20571dfae448ec789af61384acd712df"
     },
     {
       "path": "library_fidelity.md",
@@ -64,13 +64,13 @@
     },
     {
       "path": "mechanical_module_revB.step.gz",
-      "bytes": 3655332,
-      "sha256": "5a9fd642b086b4af17299cf4b25e1c8e9efd3f772c1c5a3f6df4320c411f7a75"
+      "bytes": 3655319,
+      "sha256": "992085a160618d8487b200cda82166e6f7e53789d86962a98c5bdd080d652957"
     },
     {
       "path": "overview.png",
-      "bytes": 200109,
-      "sha256": "bd13007ea622037e6339509d3252f3e62ab47e4a463b9ee6c333dab3d04ff5f2"
+      "bytes": 203075,
+      "sha256": "069cbe1e000bc9610e8becbe1966b2edd08d9ba304bde40d51ace0c48064dbcc"
     },
     {
       "path": "parts.txt",
@@ -80,13 +80,12 @@
     {
       "path": "report.md",
       "bytes": 19493,
-      "sha256": "a49e0b8439c0318549f66f0abf3eff2c7db3d3fc06f49d1f4d2d5e3d17142af7"
+      "sha256": "9ddb55e44d0d97411caa7cda717f66b614dfe3ddc5c3538f3a033c91723cf7c6"
     },
     {
       "path": "turntable.mp4",
-      "bytes": 1766362,
-      "sha256": "a31ba22c4b9f85dd4db582873e40b52f88a59b938b9c4a61eccf9ef5abe9f6ed"
+      "bytes": 1767839,
+      "sha256": "f0c16dc79facb7df69abef49ee44026d7f2404a21ee180f2eb47b8f844ed34a0"
     }
-  ],
-  "rewritten": "manifest rewritten at c979de3 (main merged into issue 48's branch: PRs 49, 53, 54, 55, 56, 58, 60): the merge changed cad/library only in MANUAL_DOWNLOADS.md and the Swagelok folder (SS-400-3's arms and thread relief from Swagelok's STEP, _swagelok.py's per-part options, the part.yaml writer and SS-400-3's fidelity records); this model loads no Swagelok part, and the five other library parts that use _swagelok.py (Alicat's three MFCs, MKS 0248D-10000SV, Agilent KASW025025) and the twelve other Swagelok parts build with the same volume and box before and after the merge. model.py --out was re-run at c979de3 into a temporary folder: every check passes, parts.txt identical, report.md identical but for its commit line and its file list (renders not re-made there), and the STEP holds the same 207 solids (each volume, box); so the committed outputs, renders and animations stand, and library_fidelity.md stays check_library.py's; earlier: manifest rewritten at 4c09fc1 (issue 48): report.md, parts.txt and the STEP regenerated with model.py --out, library_fidelity.md with check_library.py (CNT_VENDOR_CAD=off for the model; every check passes, no overlap); the renders and animations are kept: the parts in view moved at most 0.10 mm (Lesker KF50 and KF40 parts, Thorlabs, the Accu-Glass 9D-K40 now with its vacuum-side jackscrew holes); earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  ]
 }

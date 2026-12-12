@@ -10,7 +10,8 @@ Each entry: <library folder or 'nofolder:<PN>'> <class> <run tag> <basis>. Run t
 fidelity rounds (PR 38); pr40-r1..pr40-r18 are the 18 reconstruction runs of PR 40; pr40-int marks the 19
 parts whose maker's STEP (IGES for the Omron) is now cached privately in cnt-vendor-cad and was compared with
 the reconstruction in the PR 40 integration pass (the run that drew the part is named after the semicolon); i50 marks
-a part whose maker's STEP came from TraceParts in issue 50 and was compared at issue 48's tight gates by hand.
+a part whose maker's STEP came from TraceParts in issue 50 and was compared at issue 48's tight gates by hand; i59 the
+same for MKS's 248A STEP from mks.com (issue 59).
 '(option)' marks qty-0 options.
 
 Fit uncertainty per part (fit_uncertainty_pct in sources_pr40.csv): the median of every relative
@@ -75,8 +76,8 @@ kurt-j-lesker/MH-QF-B24 C pr40-r12 Lesker spec page and bend rule; checked again
 agilent/IDP3B01 C pr40-int {CK}; drawing S5215 vector paths, Figure 17 renders, COLMAP (pr40-r17)
 vaisala/225220SP D r1 Vaisala guide figure
 vaisala/DMT153A2AA1A1A0A0N C r1 checked against Vaisala STEP
-mks-instruments/AA01A13TGAS3B00000 D pr40-r13 drawing and fitted images (option)
-mks-instruments/0248D-10000SV D pr40-r13 manual figure and fitted photos (option)
+mks-instruments/AA01A13TGAS3B00000 D pr40-r13 drawing and fitted images; MKS offers no 3D or DXF for any AA01A (checked signed in, issue 59) (option)
+mks-instruments/0248D-10000SV C i59 checked against MKS's own 248A STEP (the 248D page's 3D Model Files, cached privately; body fixed from it, tight gates in part.yaml for outline='cad'); manual figure and fitted photos (pr40-r13) (option)
 kurt-j-lesker/QF40-150-C C pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view
 kurt-j-lesker/QF40-150-SRV C pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view
 kurt-j-lesker/HBS25028138 C pr40-r11 shared: ASME B18.2 and Lesker page; checked against Lesker's 3D view

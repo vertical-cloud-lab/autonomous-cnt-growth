@@ -38,9 +38,11 @@ scripts/traceparts/rig.sh stop             # in a Bash call of its own; deletes 
   otherwise completes a typed URL to an earlier one.
 - **Afterwards.** Copy the files into `cad/vendor-cache/<vendor-slug>/<part>/` (gitignored) and list each file's name
   and sha256 in the part's `part.yaml` (`vendor_cad.files`); register its frame with
-  `cad/library/register_vendor_cache.py`. Compare with `cad/library/check_fidelity.py`, `cad/library/check_mating.py`
-  and, until issue 48's scripts merge, [`tight_gates.py`](tight_gates.py) (issue 48's targets, by hand; it prints
-  differences only). Hand the files to Sterling only as an age-encrypted archive on a pre-release. Never commit,
+  `cad/library/register_vendor_cache.py`. Compare with `cad/library/check_fidelity.py` and `cad/library/check_mating.py`
+  (issue 48's gates, merged with PR 57). [`tight_gates.py`](tight_gates.py), the by-hand check used before they merged
+  (issue 48's targets; it prints differences only), is kept to reproduce the `tight_gates` records of SS-400-3 and
+  the MKS 248; it also needs `rtree` (trimesh's closest-point query), which the CAD venv's install line leaves out.
+  Hand the files to Sterling only as an age-encrypted archive on a pre-release. Never commit,
   upload, render or publish them: TraceParts' General Terms of Use (section 5) allow the data only "for the purposes
   of computer-aided design or viewing data", with no posting on a website or distribution on any storage medium
   without TraceParts' written consent. The same terms say each account is for the one person who registered it.

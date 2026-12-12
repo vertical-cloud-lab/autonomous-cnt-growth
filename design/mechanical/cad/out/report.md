@@ -1,6 +1,6 @@
 # CAD report: mechanical testing module, revision B (vendor part library)
 
-Built by `design/mechanical/cad/model.py --cad own` at commit `2ed1729` (the commit before these outputs).
+Built by `design/mechanical/cad/model.py --cad own` at commit `635bb55` (the commit before these outputs).
 Bought parts come from `cad/library/` (see `../LIBRARY.md`); the reactor is a placeholder for the growth child's.
 Units: millimeters.
 

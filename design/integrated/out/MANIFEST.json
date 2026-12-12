@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T18:06:52Z",
-  "git_commit": "59d6c10d7a790a97fd7143341bc89b05548fc7cc",
+  "git_commit": "0444fed6327ecb1095a7f616ba905d346a818ccf",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
@@ -79,5 +79,6 @@
       "bytes": 253484,
       "sha256": "a292574f66f3413e4ca7b73fd120cfa245009199c95a606406ffaedfdfdd85ef"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at 0444fed (issue 59): since 59d6c10 the sources changed only in cad/library/mks-instruments: 0248D-10000SV's build.py, part.yaml, RECONSTRUCTION.md and render.png (the body fixed from MKS's 248A STEP, an outline='cad' variant for the fidelity checks, its vendor_cad entry and tight gates) and AA01A13TGAS3B00000's part.yaml (no CAD offered). No model places G45 or G46 (options, qty 0), so these outputs cannot change; the output files match their recorded hashes"
 }

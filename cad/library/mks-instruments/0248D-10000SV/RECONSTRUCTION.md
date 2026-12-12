@@ -46,3 +46,37 @@ finger-tight nuts then stand at x = +/-42.29 (84.6 over the nuts) with the tube 
 "As drawn" is the same model built with the figure's coil (25.6), screw heads (8.2 x 5.1) and no lead grommet:
 the committed model departs from Figure 3 only where the 248D photo and the parts list say to. All 12 stated
 and catalog dimensions match within 0.01 %.
+
+## MKS's 248A file (issue 59, 2026-12-11)
+
+MKS offers no CAD for the 0248D-10000SV itself. The 248D page's "3D Model Files" resource (sign-in) links MKS's own
+STEP of a 248A with 1/4 in. tube compression fittings, `0248A_1-4TUBE.stp`, cached only (MKS's terms forbid
+redistribution). It is in this part's frame as drawn: base at z = 0, flow along x, centered.
+
+- **Confirmed:** the footprint, the port axis height C, the 10-24 holes across the flow (1.00 in. apart, 0.31 in.
+  deep) and B.
+- **Fixed from the file** (the body, where the file is better evidence than Figure 3's raster): B is 3.38 in.
+  exactly (was rounded to 85.9); the block and collar make a 1.50 in. cube (collar top 0.2 mm higher) with the
+  parting groove 1.30 in. up (0.9 mm lower) and 0.02 in. deep; the collar screws sit on a 1.60 in. circle at 45
+  degrees (0.17 mm farther out); the tapped holes are drawn at the 10-24 major diameter, as the file draws them, so a
+  screw model at its nominal size fits.
+- **Kept, and drawn the file's way in `reconstruction(outline="cad")` for the checks:** the file's coil is 4.1 mm
+  larger than Figure 3 and both photos show it, with its top 2.2 mm higher; its coil nut is an irregular hex about
+  3/4 in. across the flats and 2.4 mm thinner than the parts list's 7/16-14 nut; and its fittings are simplified (a
+  5/8 in. hex where the parts list reads as a 1/2 in. SS-400-1-2ST, the nut as a plain cylinder, a short tube socket
+  with the stop 1.35 mm farther out, ends 6.02 mm closer in than our finger-tight Swagelok nuts). The variant also
+  leaves out what the file does not draw: the orifice at the base, the FLOW marks, the coil-lead grommet and the
+  edge breaks (the file's block and collar edges are sharp; the default keeps the photos' 0.3 mm corner fillets and
+  0.5 mm collar chamfer).
+- **Tight gates** (issue 48's targets, `scripts/traceparts/tight_gates.py`) for `outline="cad"` against the file:
+  box 0.000 mm on every length, volume -0.02 %, 12 of 13 cylinders matched at 0.000 mm in radius and axis (the 13th is
+  an internal passage the file draws as loose surfaces, not part of its solid), surface on the mating faces 0.0008 mm
+  away from edges (0.088 at the block's corner fillets). Details in `part.yaml` (`tight_gates`).
+- **Scripted gates** (issue 48's `check_fidelity.py` and `check_mating.py`, merged with PR 57, run 2026-12-12): as
+  merged, `outline="cad"` failed only on the surface at those edge breaks (0.125 mm on the mounting face and 0.408 mm
+  at the collar's top corners, which the hand check had excluded near edges). The variant now draws those edges sharp,
+  as the file does, and passes with no exceptions: mating 0.000 mm (13 of 13), box 0.000 mm, surface 0.002 mm on
+  mating faces and elsewhere, volume 0.00 %. `check_dimensions.py` passes its 19 drawing dimensions (worst 0.010 mm);
+  issue 48's check of the tapped holes' minor diameter now checks the major diameter the model draws.
+- **Open:** which coil, coil nut and fitting the 248D-10000SV ships with. A question draft for MKS is in
+  `outreach/growth/mks-248d-cad-questions.txt`, for Sterling to send.
