@@ -16,7 +16,7 @@ vendor_cad:
     blocked-site-search browser: open the product page, the viewer loads the file).
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "5537T983.step", sha256: 7294ea56efeea314919cecb686babc41b77dbbc2a2316e84683e3fd71734400c, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}]}, build_kwargs: {gap: 4.16667}}
+    - {file: "5537T983.step", sha256: 7294ea56efeea314919cecb686babc41b77dbbc2a2316e84683e3fd71734400c, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}]}, build_kwargs: {gap: 4.16667, threads: true}}
   viewer:
     file: 5537T983_T-Slotted_Framing.WEBC
     page: https://www.mcmaster.com/5537T983/
@@ -33,6 +33,7 @@ reconstruction:
   - {feature: "steel base", value_mm: "0.76 x 45 deg chamfer at the pad, 25.0 dia to z 7.62, then cones to 16.13 dia at z 11.56, 15.24 at 13.59 and 12.70 at 15.11 (its top face); a spherical socket r 5.49 centered at z 13.59", source: "McMaster's STEP, measured (issue 48); was a cone and a 13 mm collar read off the drawing", confidence: high}
   - {feature: "ball", value_mm: "r 5.49 at z 13.59, part of the stud, up to the hex", source: "McMaster's STEP, measured (issue 48)", confidence: high}
   - {feature: "jam nut", value_mm: "13 across flats x 6.5, 30 deg chamfers, 0.16 x 45 deg countersinks; the STEP draws it 4.17 above the hex (build_kwargs)", source: "viewer model; McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "stem thread (build threads=True)", value_mm: "M8 x 1.25 right hand in McMaster's form: crest and root flats P/8, depth 3H/4, 60 deg flanks; phase 0.3594 (middle of the crest flat at +X); a 1.25 plain neck above the hex, then the groove's floor runs out along a 45 deg cone; the jam nut's bore stays plain, as the STEP draws it", source: "ISO 68-1 profile (cad/library/standards/threads.py), form, phase and run-out fitted to McMaster's STEP (standards/fit_thread.py: flats P/8 within 0.001 mm)", confidence: high}
 key_dimensions:
   envelope_mm: {reconstruction: "25.0 dia x 52.0", viewer_model: "25.0 dia x 52.0"}
   volume_mm3: {reconstruction: 8458, step: 8172, difference_pct: 3.5, note: "the thread form, not drawn (pad, base and nut match the STEP exactly)"}
@@ -40,17 +41,3 @@ datums:
   floor: {origin: [0, 0, 0], normal: [0, 0, -1]}
   stem: {origin: [0, 0, 20.0], axis: [0, 0, 1], thread: "M8 x 1.25", length: 32.0, mates: "mcmaster-carr/5537T902 end_low (tapped)"}
   rail_end: {origin: [0, 0, 32.0], normal: [0, 0, 1], note: "jam nut top at the default 5.5 mm gap (rail_end_z(gap) for others); 20.0 mm of stem in the leg"}
-fidelity:
-  exceptions:
-    - gates: [surface, volume]
-      face_types: [bspline]
-      region: [-4.1, 4.1, -4.1, 4.1, 21.2, 51.9]
-      what: the thread on the stem
-      kind: cosmetic
-      reason: McMaster's STEP draws the M8 thread's flanks as helical B-spline faces cut into the stem; the model draws the stem at the major diameter (the library's thread convention), so the file's flanks lie up to a thread depth inside it and its volume is smaller by the thread's grooves (the pad, base and nut match the file's volumes exactly, and the stud does outside the thread)
-    - gates: [surface]
-      face_types: [cone]
-      region: [-4.05, 4.05, -4.05, 4.05, 21.2, 22.1]
-      what: the thread's run-out at its lower end
-      kind: cosmetic
-      reason: McMaster's STEP starts the thread with a 45 degree cone cut from the major diameter down to the root, which lies wholly inside the major-diameter stem the model draws

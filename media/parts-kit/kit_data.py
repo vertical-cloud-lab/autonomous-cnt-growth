@@ -192,19 +192,32 @@ def _kw(fn) -> dict:
     return {k: True for k in ("markings", "threads", "knurl") if k in names}
 
 
+def _parts_fn(m):
+    """The part's colored-solids function: its own parts() or build_parts(), else the parts() of the module its
+    drawing comes from (the three Alicat MCs set drawing = _mc.build and keep parts() in alicat/_mc.py)."""
+    for name in ("parts", "build_parts"):
+        if callable(getattr(m, name, None)):
+            return getattr(m, name)
+    d = getattr(m, "drawing", None)
+    src = sys.modules.get(getattr(d, "__module__", "") or "")
+    return getattr(src, "parts", None) if src is not None and src is not m else None
+
+
 def library_mesh(ref: str, color: str) -> list:
     """[(points, triangles, color hex)] for a library part: its parts() where it has one (named solids with their
     own colors), else build("drawing"). Vendor CAD is never loaded (CNT_VENDOR_CAD=off and source "drawing")."""
     import libcad as L
     m = L.load_module(ref)
     out = []
-    fn = getattr(m, "parts", None)
+    fn = _parts_fn(m)
     if fn is not None:
         try:
             ps = fn(**_kw(fn))
-            for _n, v in ps.items():
+            # {name: (shape, color)}, {name: {"shape", "color", ...}} or [(name, shape, color)] (Alicat's _mc.parts)
+            items = ps.items() if isinstance(ps, dict) else ((t[0], tuple(t[1:])) for t in ps)
+            for _n, v in items:
                 if isinstance(v, tuple):
-                    shape, c = v[0], (v[1] if len(v) > 1 and isinstance(v[1], str) else color)
+                    shape, c = v[0], next((x for x in v[1:] if isinstance(x, str)), color)
                 elif isinstance(v, dict):
                     shape, c = v.get("shape"), v.get("color") or color
                 else:
