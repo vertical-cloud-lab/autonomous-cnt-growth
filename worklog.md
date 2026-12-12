@@ -4,6 +4,61 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-12: twin child 3, supply and economics with costs by category, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035374162))
+
+- **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), twin child 3 of 6, handed off by an approved super-Claude run. Port byu-vcl's
+  `vertical-lab/twin/supply.py` and `econ.py` (round 6) for the CNT lab as `twin/supply.py` and `twin/econ.py`, with
+  every price in `twin/prices.csv` (source URL, UTC read time, estimate flag). Keep four categories apart
+  (consumables, running costs, labor, capital), per year and per tested forest. Also: substrates bought against made,
+  a reorder point for every stocked item, byu-vcl's used-equipment rule, cost per forest and per dataset, a figure by
+  year (autonomous against conventional), an API for children 4 and 6, and a `twin/PORTING.md` section. Branch
+  `claude/twin-econ` off `claude/video-v3`, [PR 74](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/74).
+- **Changed** (commits bec1b54, 839fc36, 7a967d0 and 04ccab3, with merges of the base):
+  - `twin/supply.py`: byu-vcl's market (drift, volatility and shocks; helium shocks matched to USGS), office delay,
+    reorder rule and used-equipment rule, for gases, wafers, evaporator charges, liners and crystals, carriers and
+    indenter tips.
+  - `twin/econ.py`: the four categories per year and per tested forest; labor by role and task; parts per maintenance
+    task and failure mode from `operations/`; capital from `bom/bom.csv`; F&A reported apart. It reads child 1's
+    INTERFACES v0.2 ledger windows and per-event records, and has `run_cost` and `cell_minute_cost` for child 4.
+  - `twin/econ_campaign.py`: runs child 1's engine over seeds and years and costs each year.
+  - `twin/econ_figures.py`: the two figures, and the helpers child 6 can use.
+  - `twin/prices.csv` (54 prices, 26 estimates), `twin/ECON.md`, a `twin/PORTING.md` section, `twin/tests/test_econ.py`
+    (28 pass, 1 skipped until child 1's engine is on this branch) and three fixtures from child 1's engine at 9b86364.
+  - `twin/econ_out/`: `costs.md`, `facility_cost_by_year.md` and `.csv`, both figures, `reorder_points.csv`,
+    `used_trade.csv`, the campaign's runs and `MANIFEST.json`.
+  - Decisions DEC-631 to DEC-637 (agent-proposed).
+- **Found:**
+  - A steady year (the operations model's): $29 a tested forest ($21 to $40) in the autonomous lab with either substrate
+    route, and $229 ($188 to $339) by hand. Labor is $161 of the $229 by hand; capital is $10 of the $29.
+  - Child 1's engine at 2efb9c4, 16 seeds over 10 years: $34, $30, $29 and $29 a tested forest in years 1, 2, 5 and 10
+    in the autonomous lab, and $192, $180, $185 and $183 by hand. Over ten years that is $29.61 against $184.02: 11
+    times as many forests for 1.8 times the cost.
+  - The per-event records and the ledger windows give the same year within 0.01 %.
+  - Making substrates beats buying them: $6.74 a coupon from the cleanroom and $5.84 from the in-cell evaporator, with
+    labor and capital, against $10.50 bought coated.
+  - Used equipment: 20 of 34 lines pass byu-vcl's rule, with an expected saving of $41,303.
+  - Reorder points: over 16 seeds and 5 years, no day short in either lab.
+  - BYU's federal rate agreement gives a staff fringe of 48.5 %; byu-vcl had assumed 35 %.
+  - A first pass counted filters, gaskets, rings and calibrations twice (about $4,500 a year); fixed (DEC-632).
+- **Decided (working):**
+  - When the engine gives no hours by role and task, they are fit from the ledger's marginals; the fit is within 1 %
+    of the event record.
+  - Years 3 to 5 and 6 to 10 are even shares of the engine's 2-to-5- and 5-to-10-year windows.
+  - The figure shows the cleanroom-coupon arm against the conventional lab; the in-cell evaporator variant (within
+    0.4 % over ten years) is in its footnote and the table.
+- **Unsure / blocked:**
+  - 26 of the 54 prices are estimates, and five of those have no source at all: the conventional lab's hood share,
+    O-rings and maintenance, software, and indenter recharge.
+  - Gas cylinder sizes are stand-ins, from other universities' published contract prices.
+  - Child 1's per-event records count `tested` once per core-facility session; a `tested_n` field is asked for.
+  - Is it intended that the conventional case waits for the ready day? Asked of child 1.
+  - `check_all.py`: the same 11 failures as on the base branch, none from this work: the trace check and 10 stale CAD
+    and proposal manifests. The new `twin/econ_out` manifest passes.
+- **Next:** child 4 calls `run_cost`, and child 6 uses `cost_by_year` and the figure helpers. When child 1's engine
+  changes, rerun the campaign (`python -m twin.econ_campaign --engine <checkout> --seeds 16 --years 10`).
+- **Time:** agent about 1 h (22:38 to 23:40 UTC), on porting, sourcing prices, the campaign (9 minutes of CPU),
+  figures and the records; person hands-on 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved
