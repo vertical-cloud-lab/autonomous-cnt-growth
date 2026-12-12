@@ -1,0 +1,219 @@
+{
+ "pid": "FP-54",
+ "name": "V-insert, PEEK",
+ "process": "mill",
+ "mat": "PEEK",
+ "frame": [
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  14.0,
+  0.0,
+  12.0,
+  0.0,
+  6.2
+ ],
+ "volume": 674.24,
+ "setups": [
+  {
+   "setup": "FP-54_A",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -18.7,
+    -7.2,
+    17.0,
+    25.4,
+    13.2
+   ],
+   "gcode": "gcode/FP-54_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 6.00 to z -0.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 6080,
+     "feed_mm_min": 1389.9,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:04",
+     "commands": 13,
+     "cut_min": 0.03,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Outside, adaptive, z -0.00 to -6.20",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 6480,
+     "feed_mm_min": 740.7,
+     "kind": "outline",
+     "safe_z": 9.0,
+     "freecad_cycle_time": "00:02:04",
+     "commands": 1532,
+     "cut_min": 1.26,
+     "rapid_min": 0.02
+    },
+    {
+     "label": "Step floor at z -3.20 from -0.00, 2 x 14 mm",
+     "tool": 5,
+     "tool_name": "2.0 mm 2-flute carbide end mill",
+     "rpm": 6480,
+     "feed_mm_min": 164.6,
+     "kind": "step",
+     "corner_r": null,
+     "freecad_cycle_time": "00:01:23",
+     "commands": 188,
+     "cut_min": 0.99,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Step floor at z -3.20 from -0.00, 2 x 14 mm001",
+     "tool": 5,
+     "tool_name": "2.0 mm 2-flute carbide end mill",
+     "rpm": 6480,
+     "feed_mm_min": 164.6,
+     "kind": "step",
+     "corner_r": null,
+     "freecad_cycle_time": "00:01:25",
+     "commands": 188,
+     "cut_min": 0.99,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 3,
+   "taps": 0,
+   "cut_min": 3.27,
+   "rapid_min": 0.02,
+   "total_min": 3.29
+  },
+  {
+   "setup": "FP-54_B",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -6.7,
+    -6.0,
+    17.0,
+    25.4,
+    13.2
+   ],
+   "gcode": "gcode/FP-54_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 7.20 to z 6.20",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 6080,
+     "feed_mm_min": 1389.9,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:03",
+     "commands": 13,
+     "cut_min": 0.03,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 0.03,
+   "rapid_min": 0.0,
+   "total_min": 0.03
+  }
+ ],
+ "holes": [],
+ "notes": [],
+ "stock_part": [
+  -1.5,
+  15.5,
+  -6.7,
+  18.7,
+  -6.0,
+  7.2
+ ],
+ "plate": false,
+ "stock": "R3b McMaster 9089K124 PEEK 1/2 x 1 in.",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T2": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 7600,
+   "ipt": 0.003,
+   "length": 45.0,
+   "edge": 32.0
+  },
+  "T3": {
+   "name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+   "shape": "endmill",
+   "d": 6.35,
+   "flutes": 3,
+   "rpm": 8100,
+   "ipt": 0.0015,
+   "length": 38.0,
+   "edge": 25.4
+  },
+  "T5": {
+   "name": "2.0 mm 2-flute carbide end mill",
+   "shape": "endmill",
+   "d": 2.0,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0005,
+   "length": 15.0,
+   "edge": 6.0
+  }
+ }
+}

@@ -1,0 +1,36 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, C12 MC series DB9M (RS-485 option), C12: Alicat MFC, Ar purge, 1 pins	1		C12
+2	Connector, C12-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		C12-P
+3	Connector, G1 OTF-1200X-S, G1: tube furnace, 120 V 1.2 kW, 2 pins	1		G1
+4	Connector, G24 MC series DB9M (RS-485 option), G24: Alicat MFC, C2H4, 1 pins	1		G24
+5	Connector, G24-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		G24-P
+6	Connector, G25 MC series DB9M (RS-485 option), G25: Alicat MFC, H2, 1 pins	1		G25
+7	Connector, G25-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		G25-P
+8	Connector, G26 MC series DB9M (RS-485 option), G26: Alicat MFC, Ar, 1 pins	1		G26
+9	Connector, G26-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		G26-P
+10	Connector, G27 MC series DB9M (RS-485 option), G27: Alicat MFC, He, 1 pins	1		G27
+11	Connector, G27-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		G27-P
+12	Connector, G28 MC series DB9M (RS-485 option), G28: Alicat MFC, 1 % O2 in Ar, 1 pins	1		G28
+13	Connector, G28-P DE09-SD, EL (db9_f_solder, db9_hood): DB9 female solder-cup plug for, 5 pins	1		G28-P
+14	Connector, G84 Z20-10-U, G84: stage-heater DC supply 20 V 10 A, 1 pins	1		G84
+15	Connector, PC SC1432, E814: supervisor, Raspberry Pi 5 in DIN case E831, 1 pins	1		PC
+16	Connector, PCG SC1432, proposed (station computer, growth bench): growth-bench stat, 2 pins	1		PCG
+17	Connector, U1 USB-RS485-WE-1800-BT, EL (usb485): USB to RS-485 adapter, Alicat bus, 4 pins	1		U1
+18	Connector, U2 USB-RS485-WE-1800-BT, EL (usb485): USB to RS-485 adapter, furnace controller, 3 pins	1		U2
+19	Connector, X1 DN-T12-A, E822: field terminal strip, 3 pins	1		X1
+20	Connector, X2 DN-T12-A, G80e: growth enclosure terminal strip, 3 pins	1		X2
+21	Connector, X3 DN-T12-A, proposed (gas-panel junction, DN-T12-A from E822): gas-panel, 20 pins	1		X3
+22	Wire, 18 AWG, BU	1.5	m	W_H4-PWR_4
+23	Wire, 18 AWG, WHBU	1.5	m	W_H4-PWR_4
+24	Wire, 20; 22, BU	9.6	m	W_H4-C12_15, W_H4-G24_5, W_H4-G25_7, W_H4-G26_9, W_H4-G27_11, W_H4-G28_13
+25	Wire, 20; 22, GY	4.8	m	W_H4-C12_15, W_H4-G24_5, W_H4-G25_7, W_H4-G26_9, W_H4-G27_11, W_H4-G28_13
+26	Wire, 20; 22, WH	4.8	m	W_H4-C12_15, W_H4-G24_5, W_H4-G25_7, W_H4-G26_9, W_H4-G27_11, W_H4-G28_13
+27	Wire, 20; 22, WHBU	4.8	m	W_H4-C12_15, W_H4-G24_5, W_H4-G25_7, W_H4-G26_9, W_H4-G27_11, W_H4-G28_13
+28	Wire, 22 AWG, BU	5	m	W_H4-TRUNK_3
+29	Wire, 22 AWG, GY	5	m	W_H4-TRUNK_3
+30	Wire, 22 AWG, WH	5	m	W_H4-TRUNK_3
+31	Wire, 24 AWG, BK	1.8	m	W_H4-U1_1
+32	Wire, 24 AWG, OG	3.6	m	W_H4-U1_1, W_H4-U2_17
+33	Wire, 24 AWG, YE	3.6	m	W_H4-U1_1, W_H4-U2_17
+34	Wire, factory, GY	1.5	m	W_B_C12-P-C12_factory_16, W_B_G24-P-G24_factory_6, W_B_G25-P-G25_factory_8, W_B_G26-P-G26_factory_10, W_B_G27-P-G27_factory_12, W_B_G28-P-G28_factory_14, W_H4-G84USB_19, W_H4-U1USB_2, W_H4-U2USB_18
+35	Wire, jumper (DN-24J2Y), GY	0	m	W_jumpers_20

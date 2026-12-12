@@ -697,6 +697,13 @@ def render_overview(part=(0, 1), only=None, seconds=16.0, az=(100.0, 160.0)):
     return len(azs)
 
 
+def _dock_detail(dk: dict):
+    """dock.detail_scene at the clip's scene size, for render_dock's child process."""
+    import dock as DK
+    ov = Overlay()
+    return DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
+
+
 def render_dock(kind="cad", part=(0, 1), only=None):
     """S4's last approach and docking onto the MiR Charge 48V, close up."""
     from PIL import Image
@@ -721,13 +728,16 @@ def render_dock(kind="cad", part=(0, 1), only=None):
     n_main, n_det = len(frames), int(5 * FPS)
     todo = [f for f in range(n_main + n_det) if f % nn == k0 and (only is None or f in only)]
     det = None
+    if any(f >= n_main for f in todo):
+        # drawn first, in a fresh process: its pyvista (GLX) windows fail with X_GLXMakeCurrent BadAccess in a
+        # process that already holds MuJoCo's EGL context (and, under load, now and then after the cell's own window)
+        import multiprocessing as mp
+        with mp.get_context("spawn").Pool(1) as pool:
+            img = pool.apply(_dock_detail, (dk,))
+        det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
+                         "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
     for c, f in enumerate(todo):
         if f >= n_main:
-            if det is None:
-                import dock as DK
-                img = DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
-                det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
-                                 "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
             Image.fromarray(det).save(outd / f"{f:05d}.jpg", quality=92)
             continue
         s = samples[frames[f]]

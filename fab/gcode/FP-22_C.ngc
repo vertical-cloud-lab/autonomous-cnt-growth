@@ -1,0 +1,67 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:12:46.023829)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC1_Job_FP_22_C)
+(machine units: mm/min)
+(TC1_Job_FP_22_C) 
+M5
+M6 T1 
+G43 H1 
+M3 S3000 
+(finish operation: TC1_Job_FP_22_C)
+(begin operation: Face top 57.60 to z 39.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 57.60 to z 39.00) 
+G0 Z62.600 
+(finish operation: Face top 57.60 to z 39.00)
+(Coolant Off:Flood)
+M9
+(begin operation: TC21_Job_FP_22_C)
+(machine units: mm/min)
+(TC21_Job_FP_22_C) 
+M5
+M6 T21 
+G43 H21 
+M3 S8100 
+(finish operation: TC21_Job_FP_22_C)
+(begin operation: Drill Ø5.50 at 58.0 -12.0, z 39.00 to 31.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.50 at 58.0 -12.0, z 39.00 to 31.00) 
+(Begin Drilling) 
+G0 Z62.600 
+G90 
+G98 
+G0 X58.000 Y-12.000 
+G83 X58.000 Y-12.000 Z31.000 F1117.800 Q5.500 R41.000 
+G80 
+G0 Z62.600 
+(finish operation: Drill Ø5.50 at 58.0 -12.0, z 39.00 to 31.00)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.50 at 10.0 -12.0, z 39.00 to 31.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.50 at 10.0 -12.0, z 39.00 to 31.00) 
+(Begin Drilling) 
+G0 Z62.600 
+G90 
+G98 
+G0 X10.000 Y-12.000 
+G83 X10.000 Y-12.000 Z31.000 F1117.800 Q5.500 R41.000 
+G80 
+G0 Z62.600 
+(finish operation: Drill Ø5.50 at 10.0 -12.0, z 39.00 to 31.00)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

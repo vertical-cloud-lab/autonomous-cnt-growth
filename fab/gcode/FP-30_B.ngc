@@ -1,0 +1,92 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:12:50.349110)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC1_Job_FP_30_B)
+(machine units: mm/min)
+(TC1_Job_FP_30_B) 
+M5
+M6 T1 
+G43 H1 
+M3 S3000 
+(finish operation: TC1_Job_FP_30_B)
+(begin operation: Face top 6.00 to z 0.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 6.00 to z 0.00) 
+G0 Z11.000 
+G0 X263.966 Y-44.800 
+G0 Z9.000 
+G1 X263.966 Y-44.800 Z4.000 F609.600 
+G1 X263.966 Y-25.750 Z4.000 F1219.200 
+G1 X30.250 Y-25.750 Z4.000 F1219.200 
+G1 X30.250 Y-44.800 Z4.000 F1219.200 
+G1 X263.966 Y-44.800 Z4.000 F1219.200 
+G1 X263.966 Y-89.250 Z4.000 F1219.200 
+G1 X30.250 Y-89.250 Z4.000 F1219.200 
+G1 X30.250 Y-89.250 Z2.000 F609.600 
+G1 X263.966 Y-89.250 Z2.000 F1219.200 
+G1 X263.966 Y-44.800 Z2.000 F1219.200 
+G1 X30.250 Y-44.800 Z2.000 F1219.200 
+G1 X30.250 Y-25.750 Z2.000 F1219.200 
+G1 X263.966 Y-25.750 Z2.000 F1219.200 
+G1 X263.966 Y-44.800 Z2.000 F1219.200 
+G1 X263.966 Y-44.800 Z0.000 F609.600 
+G1 X263.966 Y-25.750 Z0.000 F1219.200 
+G1 X30.250 Y-25.750 Z0.000 F1219.200 
+G1 X30.250 Y-44.800 Z0.000 F1219.200 
+G1 X263.966 Y-44.800 Z0.000 F1219.200 
+G1 X263.966 Y-89.250 Z0.000 F1219.200 
+G1 X30.250 Y-89.250 Z0.000 F1219.200 
+G0 Z11.000 
+G0 Z11.000 
+(finish operation: Face top 6.00 to z 0.00)
+(Coolant Off:Flood)
+M9
+(begin operation: TC22_Job_FP_30_B)
+(machine units: mm/min)
+(TC22_Job_FP_30_B) 
+M5
+M6 T22 
+G43 H22 
+M3 S8100 
+(finish operation: TC22_Job_FP_30_B)
+(begin operation: Drill Ø3.30 for M4 tap at 151.0 -12.0, z 0.00 to -12.99)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.30 for M4 tap at 151.0 -12.0, z 0.00 to -12.99) 
+(Begin Drilling) 
+G0 Z11.000 
+G90 
+G98 
+G0 X151.000 Y-12.000 
+G83 X151.000 Y-12.000 Z-12.990 F672.300 Q3.300 R2.000 
+G80 
+G0 Z11.000 
+(finish operation: Drill Ø3.30 for M4 tap at 151.0 -12.0, z 0.00 to -12.99)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø3.30 for M4 tap at 151.0 -42.0, z 0.00 to -12.99)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.30 for M4 tap at 151.0 -42.0, z 0.00 to -12.99) 
+(Begin Drilling) 
+G0 Z11.000 
+G90 
+G98 
+G0 X151.000 Y-42.000 
+G83 X151.000 Y-42.000 Z-12.990 F672.300 Q3.300 R2.000 
+G80 
+G0 Z11.000 
+(finish operation: Drill Ø3.30 for M4 tap at 151.0 -42.0, z 0.00 to -12.99)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

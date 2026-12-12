@@ -1,0 +1,42 @@
+{
+ "title": "A SiC carrier and a 2 in. button cut the spread across the coupon from 60 to 32 K",
+ "tag": "SIMULATED, 3D heat and gas flow model, BYU recipe A at a 950 °C set point",
+ "size": "full",
+ "name": "uniform_zone_variants",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/uniform_zone_summary.csv",
+   "what": "cht/zone_table.py"
+  }
+ ],
+ "numbers": {
+  "now: 1 in. button, quartz carrier": {
+   "range_K": 59.7,
+   "zone5_mm": 8.0,
+   "heater_W": 130.18,
+   "center_C": 778.6
+  },
+  "SiC carrier": {
+   "range_K": 41.0,
+   "zone5_mm": 10.0,
+   "heater_W": 173.61,
+   "center_C": 729.4
+  },
+  "2 in. button, SiC carrier": {
+   "range_K": 32.0,
+   "zone5_mm": 11.0,
+   "heater_W": 195.63,
+   "center_C": 729.9
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "749a2a7",
+ "checks": "pass"
+}

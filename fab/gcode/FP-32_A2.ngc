@@ -1,0 +1,60 @@
+%
+(FP-32 Punch holder, op A2: lathe, second end (soft jaws on the finished diameter))
+(posted by fab/lathe.py: nose-center paths, LinuxCNC tool orientation 9)
+G18 G7 G21 G90 G40 G80 G95
+G54
+(begin operation: Face to Z0 (0.5 mm off))
+M5
+M9
+G0 X32.000 Z50.000
+T1 M6
+G43
+G96 D3000 S90 M3
+M8
+G0 X12.000 Z1.800
+G0 X12.000 Z0.800
+G1 X-1.600 Z0.800 F0.080
+G0 X-1.600 Z1.800
+(begin operation: Center drill)
+M5
+M9
+G0 X32.000 Z50.000
+T6 M6
+G43
+G97 S1580 M3
+M8
+G0 X0.000 Z3.000
+G1 X0.000 Z-2.500 F0.050
+G0 X0.000 Z3.000
+(begin operation: Drill 1.60 mm, 5.9 mm deep)
+M5
+M9
+G0 X32.000 Z50.000
+T20 M6
+G43
+G97 S2980 M3
+M8
+G0 X0.000 Z2.000
+G1 X0.000 Z-1.600 F0.020
+G0 X0.000 Z2.000
+G0 X0.000 Z-1.100
+G1 X0.000 Z-3.200 F0.020
+G0 X0.000 Z2.000
+G0 X0.000 Z-2.700
+G1 X0.000 Z-4.800 F0.020
+G0 X0.000 Z2.000
+G0 X0.000 Z-4.300
+G1 X0.000 Z-6.356 F0.020
+G0 X0.000 Z2.000
+(begin operation: Tap M2, 4.7 mm deep, by hand with the tailstock tap holder)
+G97 S50 M3
+M8
+M5
+M9
+(tap M2 to 4.7 mm full thread with the tailstock tap holder, spindle off)
+M0
+M5
+M9
+G0 X32.000 Z50.000
+M2
+%

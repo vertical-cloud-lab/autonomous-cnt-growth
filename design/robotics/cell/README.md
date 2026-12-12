@@ -124,10 +124,10 @@ with a cylinder hand truck). The table is in [`out/checks.md`](out/checks.md#con
 | S2, CAD render | [7_H01WRINeQ](https://youtu.be/7_H01WRINeQ) | [sheet](out/clips/S2_cad_sheet.jpg) |
 | S3, MuJoCo | [lO0Qz2ncM4U](https://youtu.be/lO0Qz2ncM4U) | [sheet](out/clips/S3_mujoco_sheet.jpg) |
 | S3, CAD render | [23vcrfzbx-M](https://youtu.be/23vcrfzbx-M) | [sheet](out/clips/S3_cad_sheet.jpg) |
-| S4, MuJoCo | [YX3vpsXdJuQ](https://youtu.be/YX3vpsXdJuQ) | [sheet](out/clips/S4_mujoco_sheet.jpg) |
-| S4, CAD render | [L0cCT5QiIFY](https://youtu.be/L0cCT5QiIFY) | [sheet](out/clips/S4_cad_sheet.jpg) |
+| S4, MuJoCo | [FRqHgCk-jbk](https://youtu.be/FRqHgCk-jbk) | [sheet](out/clips/S4_mujoco_sheet.jpg) |
+| S4, CAD render | [-dZWbfJg10s](https://youtu.be/-dZWbfJg10s) | [sheet](out/clips/S4_cad_sheet.jpg) |
 | Cell overview, CAD render | [91M_zJVZ8vA](https://youtu.be/91M_zJVZ8vA) | [sheet](out/clips/overview_cad_sheet.jpg) |
-| Charging spot up close, CAD render | [jo1m4t74Cc4](https://youtu.be/jo1m4t74Cc4) | [sheet](out/clips/dock_cad_sheet.jpg) |
+| Charging spot up close, CAD render | [Swgyo0bvYxo](https://youtu.be/Swgyo0bvYxo) | [sheet](out/clips/dock_cad_sheet.jpg) |
 | Charging spot up close, MuJoCo | [U1FC4qTf4gE](https://youtu.be/U1FC4qTf4gE) | [sheet](out/clips/dock_mujoco_sheet.jpg) |
 
 Each sequence is shown twice with the same timeline and camera: as simulated in MuJoCo (the carrier where the

@@ -1,0 +1,207 @@
+{
+ "pid": "FP-27",
+ "name": "Filter cell",
+ "process": "lathe",
+ "mat": "6061",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   0.0,
+   -0.0
+  ]
+ ],
+ "bbox": [
+  -29.0,
+  29.0,
+  -28.991,
+  28.991,
+  0.0,
+  17.84
+ ],
+ "volume": 9858.31,
+ "setups": [
+  {
+   "setup": "FP-27_B",
+   "up": "+X",
+   "rotation": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -28.991,
+    0.0,
+    -29.0,
+    57.982,
+    17.84,
+    58.0
+   ],
+   "gcode": "gcode/FP-27_B.ngc",
+   "ops": [
+    {
+     "label": "Drill \u00d82.50 for M3 tap at 0.0 6.4, z 29.00 to -30.25",
+     "tool": 20,
+     "tool_name": "2.50 mm drill, jobber (30 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 502.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M3",
+     "tap_depth": 58.0,
+     "freecad_cycle_time": "00:00:12",
+     "commands": 9,
+     "cut_min": 0.13,
+     "rapid_min": 0.06
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 1,
+   "cut_min": 0.13,
+   "rapid_min": 0.06,
+   "total_min": 0.2
+  }
+ ],
+ "holes": [
+  {
+   "d": 42.0,
+   "axis": "Z",
+   "line": [
+    0.0,
+    -0.0
+   ],
+   "depth": 5.0,
+   "thread": null
+  },
+  {
+   "d": 3.0,
+   "axis": "X",
+   "line": [
+    0.0,
+    6.42
+   ],
+   "depth": 58.0,
+   "thread": "M3"
+  },
+  {
+   "d": 45.0,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 1.5,
+   "thread": null
+  },
+  {
+   "d": 51.75,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 4.64,
+   "thread": null
+  },
+  {
+   "d": 50.2,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 6.7,
+   "thread": null
+  }
+ ],
+ "notes": [
+  "a lathe-only piece has mill work on +X: 1 holes, 0 floors (added as a mill setup)"
+ ],
+ "silhouette_vs_disc": [
+  2642.1,
+  2642.1
+ ],
+ "stock_part": [
+  -29.0,
+  29.0,
+  -28.991,
+  28.991,
+  0.0,
+  17.84
+ ],
+ "plate": false,
+ "stock": "6061 round bar 2-1/2 in.",
+ "lathe_holes": [
+  {
+   "d": 42.0,
+   "depth": 5.0,
+   "z": [
+    12.840000000000003,
+    17.840000000000003
+   ],
+   "thread": null
+  },
+  {
+   "d": 45.0,
+   "depth": 1.5,
+   "z": [
+    11.340000000000003,
+    12.840000000000003
+   ],
+   "thread": null
+  },
+  {
+   "d": 51.75,
+   "depth": 4.64,
+   "z": [
+    0.0,
+    4.640000000000015
+   ],
+   "thread": null
+  },
+  {
+   "d": 50.2,
+   "depth": 6.7,
+   "z": [
+    4.640000000000004,
+    11.340000000000003
+   ],
+   "thread": null
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T20": {
+   "name": "2.50 mm drill, jobber (30 mm flutes)",
+   "shape": "drill",
+   "d": 2.5,
+   "rpm": 8100,
+   "mm_rev": 0.062,
+   "length": 36.5,
+   "edge": 30.5,
+   "angle": 118.0
+  }
+ }
+}

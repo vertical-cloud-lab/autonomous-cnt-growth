@@ -40,7 +40,14 @@ SOURCES = [  # (module, path): one subsystem BOM each, in build order
     ("metrology", "metrology/bom.csv"),
     ("lab-layout", "design/lab-layout/bom.csv"),
     ("substrate", "design/substrate/bom.csv"),
+    ("electronics", "electronics/bom-electronics.csv"),
+    ("fab", "fab/bom-fab.csv"),
+    ("tools", "tools/bom-tools.csv"),
+    ("consumables", "tools/bom-consumables.csv"),
 ]
+# modules priced for running the instrument, not for building it: listed in their own section, kept out of the
+# baseline parts total and the MRI scenarios (NSF 27-500 does not fund operation and maintenance)
+OPERATING = {"consumables"}
 DRIVING = [f"SQ-0{i}" for i in range(1, 9)]
 ELSEWHERE = "Integration (issue 9"  # notes prefix of a qty-0 line counted in another BOM
 
@@ -114,6 +121,8 @@ def driving_map(errors: list[str]):
 
 def build_cost(lines, budget, errors: list[str]) -> str:
     titles, req_driving, req_enabling = driving_map(errors)
+    operating = [r for r in lines if r["module"] in OPERATING and num(r["qty"]) > 0 and r["status"] != "dropped"]
+    lines = [r for r in lines if r["module"] not in OPERATING]
     base = [r for r in lines if num(r["qty"]) > 0 and r["status"] != "dropped"]
     options = [r for r in lines if num(r["qty"]) == 0 and r["status"] != "dropped"
                and not r["notes"].startswith(ELSEWHERE) and (num(r["unit_low_usd"]) or num(r["unit_high_usd"]))]
@@ -134,6 +143,8 @@ def build_cost(lines, budget, errors: list[str]) -> str:
            "| Module | Source BOM | Lines (qty > 0) | Parts, low to high | Share of high |",
            "|---|---|---|---|---|"]
     for module, rel in SOURCES:
+        if module in OPERATING:
+            continue
         rows = [r for r in base if r["module"] == module]
         lo = sum(cost(r)[0] for r in rows)
         hi = sum(cost(r)[1] for r in rows)
@@ -193,6 +204,18 @@ def build_cost(lines, budget, errors: list[str]) -> str:
     a_lo = sum(v[0] for v in alloc.values())
     a_hi = sum(v[1] for v in alloc.values())
     out.append(f"| **total** | | | **{rng(a_lo, a_hi)}** |")
+
+    # ---- operating consumables
+    if operating:
+        o_lo = sum(cost(r)[0] for r in operating)
+        o_hi = sum(cost(r)[1] for r in operating)
+        mods = sorted({r["module"] for r in operating})
+        out += ["", "## 2a. Operating consumables (not in the baseline)", "",
+                f"Priced for running the instrument, not building it: {len(operating)} lines in "
+                + ", ".join(f"[`{rel}`](../{rel})" for m, rel in SOURCES if m in mods)
+                + f", **{rng(o_lo, o_hi)}** for the first year. Kept out of the parts total and the MRI scenarios "
+                "(NSF 27-500 does not fund operation and maintenance); the maintenance schedule that sets them is "
+                "[`tools/maintenance.csv`](../tools/maintenance.csv)."]
 
     # ---- options
     out += ["", "## 3. Options (qty 0, not in the baseline)", "",

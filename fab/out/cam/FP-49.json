@@ -1,0 +1,294 @@
+{
+ "pid": "FP-49",
+ "name": "Cell hub",
+ "process": "lathe+mill",
+ "mat": "304",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   -0.0,
+   -0.0
+  ]
+ ],
+ "bbox": [
+  -8.0,
+  8.0,
+  -8.0,
+  8.0,
+  0.0,
+  29.118
+ ],
+ "volume": 4704.81,
+ "setups": [
+  {
+   "setup": "FP-49_B",
+   "up": "+X",
+   "rotation": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -7.998,
+    0.124,
+    -8.0,
+    15.995,
+    28.869,
+    16.0
+   ],
+   "gcode": "gcode/FP-49_B.ngc",
+   "ops": [
+    {
+     "label": "Drill \u00d83.70 at 0.0 15.4, z 8.00 to -8.11",
+     "tool": 20,
+     "tool_name": "3.70 mm drill, jobber (41 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 158.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:18",
+     "commands": 9,
+     "cut_min": 0.13,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Drill \u00d83.70 at 0.0 5.8, z 8.00 to -8.11",
+     "tool": 20,
+     "tool_name": "3.70 mm drill, jobber (41 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 158.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:15",
+     "commands": 9,
+     "cut_min": 0.13,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 0.26,
+   "rapid_min": 0.02,
+   "total_min": 0.27
+  },
+  {
+   "setup": "FP-49_C",
+   "up": "-X",
+   "rotation": [
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -7.998,
+    0.124,
+    -8.0,
+    15.995,
+    28.869,
+    16.0
+   ],
+   "gcode": "gcode/FP-49_C.ngc",
+   "ops": [
+    {
+     "label": "Step floor at z 7.00 from 8.00, 8 x 18 mm",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+     "rpm": 2430,
+     "feed_mm_min": 59.3,
+     "kind": "step",
+     "corner_r": null,
+     "freecad_cycle_time": "00:03:36",
+     "commands": 54,
+     "cut_min": 2.63,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d82.85 for 6-32 tap at -3.5 25.1, z 6.00 to 0.14",
+     "tool": 21,
+     "tool_name": "2.85 mm drill, jobber (34 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 120.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "6-32",
+     "tap_depth": 5.0,
+     "freecad_cycle_time": "00:00:25",
+     "commands": 9,
+     "cut_min": 0.07,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d82.85 for 6-32 tap at 3.5 25.1, z 6.00 to 0.14",
+     "tool": 21,
+     "tool_name": "2.85 mm drill, jobber (34 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 120.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "6-32",
+     "tap_depth": 5.0,
+     "freecad_cycle_time": "00:00:25",
+     "commands": 9,
+     "cut_min": 0.07,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 2,
+   "cut_min": 2.77,
+   "rapid_min": 0.0,
+   "total_min": 2.77
+  }
+ ],
+ "holes": [
+  {
+   "d": 3.7,
+   "axis": "X",
+   "line": [
+    0.0,
+    15.43
+   ],
+   "depth": 15.0,
+   "thread": null
+  },
+  {
+   "d": 3.7,
+   "axis": "X",
+   "line": [
+    0.0,
+    5.78
+   ],
+   "depth": 15.0,
+   "thread": null
+  },
+  {
+   "d": 3.52,
+   "axis": "X",
+   "line": [
+    3.5,
+    25.12
+   ],
+   "depth": 5.0,
+   "thread": "6-32"
+  },
+  {
+   "d": 3.52,
+   "axis": "X",
+   "line": [
+    -3.5,
+    25.12
+   ],
+   "depth": 5.0,
+   "thread": "6-32"
+  },
+  {
+   "d": 6.45,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 20.0,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "silhouette_vs_disc": [
+  201.1,
+  201.1
+ ],
+ "stock_part": [
+  -8.0,
+  8.0,
+  -7.998,
+  7.998,
+  0.124,
+  28.994
+ ],
+ "plate": false,
+ "stock": "304 round bar 3/4 in. (M29)",
+ "lathe_holes": [
+  {
+   "d": 6.45,
+   "depth": 20.0,
+   "z": [
+    0.0,
+    20.0
+   ],
+   "thread": null
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T4": {
+   "name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+   "shape": "endmill",
+   "d": 3.175,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0008,
+   "length": 16.0,
+   "edge": 9.5
+  },
+  "T20": {
+   "name": "3.70 mm drill, jobber (41 mm flutes)",
+   "shape": "drill",
+   "d": 3.7,
+   "rpm": 8100,
+   "mm_rev": 0.093,
+   "length": 47.300000000000004,
+   "edge": 41.300000000000004,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "2.85 mm drill, jobber (34 mm flutes)",
+   "shape": "drill",
+   "d": 2.85,
+   "rpm": 8100,
+   "mm_rev": 0.071,
+   "length": 39.650000000000006,
+   "edge": 33.650000000000006,
+   "angle": 118.0
+  }
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "pid": "FP-02",
+ "name": "Stage plate",
+ "process": "mill",
+ "mat": "304",
+ "frame": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  54.0,
+  0.008,
+  53.992,
+  0.0,
+  3.048
+ ],
+ "volume": 6695.89,
+ "setups": [
+  {
+   "setup": "FP-02_A",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -5.0,
+    -4.992,
+    0.0,
+    64.0,
+    63.983,
+    3.048
+   ],
+   "gcode": "gcode/FP-02_A.ngc",
+   "ops": [
+    {
+     "label": "Outside, adaptive, z 3.05 to -0.30",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 2280,
+     "feed_mm_min": 312.7,
+     "kind": "outline",
+     "safe_z": 6.048000000000009,
+     "freecad_cycle_time": "00:06:25",
+     "commands": 1244,
+     "cut_min": 4.76,
+     "rapid_min": 0.02
+    },
+    {
+     "label": "Drill \u00d87.00 at 27.0 27.0, z 3.05 to -2.60",
+     "tool": 20,
+     "tool_name": "7.00 mm drill, jobber (71 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 255.1,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:13",
+     "commands": 9,
+     "cut_min": 0.03,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.20 at 17.4 23.1, z 3.05 to -1.46",
+     "tool": 21,
+     "tool_name": "3.20 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 136.1,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:20",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.20 at 36.6 23.1, z 3.05 to -1.46",
+     "tool": 21,
+     "tool_name": "3.20 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 136.1,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:26",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.17 at 10.7 10.7, z 3.05 to -1.45",
+     "tool": 22,
+     "tool_name": "3.17 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 134.4,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:14",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.17 at 23.0 20.5, z 3.05 to -1.45",
+     "tool": 22,
+     "tool_name": "3.17 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 134.4,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:21",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.17 at 43.3 10.7, z 3.05 to -1.45",
+     "tool": 22,
+     "tool_name": "3.17 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 134.4,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:27",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.17 at 31.0 20.5, z 3.05 to -1.45",
+     "tool": 22,
+     "tool_name": "3.17 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 134.4,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:24",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.17 at 27.0 50.0, z 3.05 to -1.45",
+     "tool": 22,
+     "tool_name": "3.17 mm drill, jobber (37 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 134.4,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:33",
+     "commands": 9,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 4,
+   "taps": 0,
+   "cut_min": 5.15,
+   "rapid_min": 0.04,
+   "total_min": 5.19
+  }
+ ],
+ "holes": [
+  {
+   "d": 3.144,
+   "axis": "Z",
+   "line": [
+    10.74,
+    10.74
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.2,
+   "axis": "Z",
+   "line": [
+    17.35,
+    23.14
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.144,
+   "axis": "Z",
+   "line": [
+    23.0,
+    20.5
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.144,
+   "axis": "Z",
+   "line": [
+    43.26,
+    10.74
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.144,
+   "axis": "Z",
+   "line": [
+    31.0,
+    20.5
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 7.0,
+   "axis": "Z",
+   "line": [
+    27.0,
+    27.0
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.2,
+   "axis": "Z",
+   "line": [
+    36.65,
+    23.14
+   ],
+   "depth": 3.048,
+   "thread": null
+  },
+  {
+   "d": 3.144,
+   "axis": "Z",
+   "line": [
+    27.0,
+    50.0
+   ],
+   "depth": 3.048,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "stock_part": [
+  -5.0,
+  59.0,
+  -4.992,
+  58.992,
+  0.0,
+  3.048
+ ],
+ "plate": true,
+ "stock": "G12l Accu-Glass 111307 sheet, 0.120 x 6 x 6 in.",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T2": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 7600,
+   "ipt": 0.003,
+   "length": 45.0,
+   "edge": 32.0
+  },
+  "T20": {
+   "name": "7.00 mm drill, jobber (71 mm flutes)",
+   "shape": "drill",
+   "d": 7.0,
+   "rpm": 8100,
+   "mm_rev": 0.15,
+   "length": 77.0,
+   "edge": 71.0,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "3.20 mm drill, jobber (37 mm flutes)",
+   "shape": "drill",
+   "d": 3.2,
+   "rpm": 8100,
+   "mm_rev": 0.08,
+   "length": 42.8,
+   "edge": 36.8,
+   "angle": 118.0
+  },
+  "T22": {
+   "name": "3.17 mm drill, jobber (37 mm flutes)",
+   "shape": "drill",
+   "d": 3.17,
+   "rpm": 8100,
+   "mm_rev": 0.079,
+   "length": 42.53,
+   "edge": 36.53,
+   "angle": 118.0
+  }
+ }
+}
