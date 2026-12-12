@@ -12,6 +12,10 @@ channel; no MP4 or audio is committed here.
 
 Chapters for each cut: [`chapters.md`](chapters.md).
 
+![One frame from the middle of each scene of the revised cut](contact_sheet.jpg)
+
+One frame from the middle of each of the 20 scenes of the revised cut ([`contact_sheet.jpg`](contact_sheet.jpg)).
+
 ## Files
 
 | File | What |
