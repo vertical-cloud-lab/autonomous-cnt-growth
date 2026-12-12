@@ -34,10 +34,10 @@ sits in the first of these (general knowledge, not checked in this session).
 | IML | PECVD 1 to 3, Bruce tube furnace, RTA; Karl Suss MA150 aligner; Heidelberg DWL 66FS laser mask writer | Lithography for catalyst patterning (the group uses the MA150 [S25]) | Mask writing: "$55.00 per mask", plus "$1.5 per hour" with the 2mm/2mmHQ head | [S2], [S14] (snippet) | c. 2009 list; mask price 2026 snippet |
 | IML | No ALD, AFM or SEM appears on either equipment list seen | | | [S1] (snippet), [S2] | 2026 snippet; c. 2009 |
 | IML access (all rows) | "Integrated Microfabrication Lab", a class 10 cleanroom in Electrical and Computer Engineering; serves "on-site BYU users" and outside researchers | | Online safety tutorials (general, solvent, acid with HF; on Workday, about 3 hours), then a 3-hour in-lab training (2nd and 4th Thursdays, 1 to 4 p.m.), then ID card activation and the scheduler. **No hourly rates found** on any readable page | [S13], [S13b] (snippet), [S15], [S15b] (snippet) | Legacy access page (c. 2009); 2026 snippets |
-| EMF | SEM, FEI Verios G4 UC | High-resolution SEM. The group's current CNT forest SEM: cleaved forest cross sections at 500 V [S26]; collimators [S30], [S31] | CMPS rate $30/h; standard unassisted $80/h; off-campus users pay the standard rate plus $300/h staff assistance (snippet; verify) | [S16] (snippet), [S18] (snippet), [S26], [S30], [S31] | Rates: 2026 snippet. Use: 2018 to 2025 theses |
-| EMF | SEM, Apreo (FEI/Thermo Fisher; variant not stated) | General SEM; no CNT use found | CMPS $30/h; standard $80/h (snippet; verify) | [S16] (snippet), [S18] (snippet) | 2026 snippet |
-| EMF | FIB-SEM, FEI Helios NanoLab 600 | Cross sections of forests, catalyst and interface; TEM lamellae | CMPS $30/h; standard $100/h (snippet; verify) | [S16] (snippet), [S18] (snippet) | 2026 snippet |
-| EMF | TEM, FEI Tecnai TF20 (STEM mode used) | CNT walls and diameters, Fe particle sizes, Al2O3 nuclei on CNTs [S26] | CMPS $30/h; standard $150/h (snippet; verify) | [S16] (snippet), [S26] | Rate 2026 snippet; use 2018 |
+| EMF | SEM, FEI Verios G4 UC | High-resolution SEM. The group's current CNT forest SEM: cleaved forest cross sections at 500 V [S26]; collimators [S30], [S31] | CMPS rate $30/h; standard unassisted $80/h; off-campus users pay $105/h plus $300/h staff assistance (verified through the lab Pi) | [S16], [S18] (snippet), [S26], [S30], [S31] | Rates: 2026 snippet. Use: 2018 to 2025 theses |
+| EMF | SEM, Apreo (FEI/Thermo Fisher; variant not stated) | General SEM; no CNT use found | CMPS $30/h; standard $80/h (verified) | [S16], [S18] (snippet) | 2026 snippet |
+| EMF | FIB-SEM, FEI Helios NanoLab 600 | Cross sections of forests, catalyst and interface; TEM lamellae | CMPS $30/h; standard $100/h (verified) | [S16], [S18] (snippet) | 2026 snippet |
+| EMF | TEM, FEI Tecnai TF20 (STEM mode used) | CNT walls and diameters, Fe particle sizes, Al2O3 nuclei on CNTs [S26] | CMPS $30/h; standard $150/h (verified) | [S16], [S26] | Rate 2026 snippet; use 2018 |
 | EMF | EDS: on the SEM used in 2018 [S26]; EDAX EDS on the XL30 [S27]. EBSD: not found | Elemental maps (Al, Fe, C) | as above | [S26], [S27] | 2018 |
 | EMF | Sample preparation: a JEOL cross-section polisher (spec sheet for IB-19520CCP / IB-19530CP / IB-10500HMS) and a Quorum Q150T S/E/ES coater manual are hosted on the EMF site | Ion-polished cross sections; conductive coating | Not stated | [S19] (search titles only) | 2026 search result titles; ownership implied, not confirmed |
 | EMF access (all rows) | Operating cost "approximately $300/hour", partly subsidized by BYU; on-campus users are not charged extra for staff help | | Basic SEM operator training is charged at about 6 microscope hours if urgent and individual; group training is free for BYU students, faculty and staff; outside users about 7 hours at the staff-assisted rate. **Sample size limits not found** | [S16], [S17] (snippets) | 2026 snippets |
@@ -121,8 +121,8 @@ A 2025 senior thesis automated a CNT growth furnace (a plate of four MFCs, a Eur
 - The group's current forest SEM is the EMF's FEI Verios G4 UC. It was used for cleaved forest cross
   sections at 500 V [S26, sec. 2.4, p. 10] and for CNT collimators in 2022 and 2025 [S30, p. 12; S31, p. 5].
   The EMF's Apreo SEM and Helios NanoLab 600 FIB-SEM are the other options [S18].
-- Internal cost (snippet; verify): $30/h on the Verios, Apreo, Helios and TF20 for CMPS, Engineering and
-  Life Sciences users; the standard unassisted rates are $80/h (Verios, Apreo), $100/h (Helios) and $150/h (TF20) [S16].
+- Internal cost (read through the lab Pi, 2026-12-12): $30/h on the Verios, Apreo, Helios and TF20 for CMPS, Engineering and
+  Life Sciences users; the standard unassisted rates are $80/h (Verios, Apreo), $100/h (Helios) and $150/h (TF20); the Krios is $40/h and $175/h [S16].
 - Coupon size: no stage or sample-size limit was readable on any EMF page. A 20 mm coupon is small for a
   full-size SEM chamber, but the limit (and stub size, forest height in the working distance, and whether
   uncoated forests can be imaged) should be confirmed with the EMF. A draft question for Sterling to send could go
@@ -161,8 +161,9 @@ A 2025 senior thesis automated a CNT growth furnace (a plate of four MFCs, a Eur
 6. **Moulton 2010 thesis** (Fe 7 to 8 nm for straight growth, per a search snippet) not read; journal version [S34].
 7. Current status and location of the Dimension 3100 AFM, the Lesker ALD-150LX, the XL30 ESEM and the
    Woollam M-2000 (all from 2018 evidence).
-8. Whether the IML's current ellipsometer is still the 1988 Gaertner (2026 snippet says so) and whether the
-   current e-beam pages still omit Al2O3 from the allowed list.
+8. Whether the current e-beam pages still omit Al2O3 from the allowed list. (The IML ellipsometer page, read
+   through the lab Pi on 2026-12-12, still names the Gaertner 1169-AK, "used to measure the thickness and
+   index of refraction for thin dielectric films" [S3, S4].)
 
 ## Sources (all read 2026-12-12)
 
@@ -184,7 +185,7 @@ A 2025 senior thesis automated a CNT growth furnace (a plate of four MFCs, a Eur
 - [S14] BYU Cleanroom, Laser Mask Writer, https://cleanroom.byu.edu/mask-fab. Official BYU page; search snippet.
 - [S15] BYU Cleanroom legacy home page, http://cleanroom.groups.et.byu.net/. Official BYU page (legacy); read directly.
 - [S15b] BYU Cleanroom, "Students using the cleanroom," https://www.cleanroom.byu.edu/node/127. Official BYU page; search snippet (class 10).
-- [S16] BYU Electron Microscopy Facility, Pricing, https://microscopy.byu.edu/services. Official BYU page; HTTP 403 to direct fetch; search snippets.
+- [S16] BYU Electron Microscopy Facility, Pricing, https://microscopy.byu.edu/services. Official BYU page; HTTP 403 to direct fetch; first seen as search snippets, then read in full through the lab Pi by the lead run on 2026-12-12 (both rate tables).
 - [S17] BYU Electron Microscopy Facility, Workshops (training), https://microscopy.byu.edu/training. Official BYU page; search snippet.
 - [S18] BYU Electron Microscopy Facility instrument pages: https://microscopy.byu.edu/electron-microscope-overview, https://microscopy.byu.edu/apreo-sem, https://microscopy.byu.edu/helios-nanolab-600-fei. Official BYU pages; HTTP 403; titles and snippets from search.
 - [S19] Documents hosted on the EMF site: JEOL cross section polisher specifications PDF, https://microscopy.byu.edu/0000018b-b040-dfe4-afcb-ba5c91970001/jeol-cross-section-polisher-specifications-pdf, and Quorum Q150T S/E/ES manual, https://microscopy.byu.edu/0000018b-b030-dead-a38b-fe7571c40001/q150t-es-user-manual. Search result titles only.

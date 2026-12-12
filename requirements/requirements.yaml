@@ -1396,3 +1396,26 @@
   result_note: null
   evidence: null
   pass_fail: true
+
+# ---------------------------------------------------------------- catalyst metrology (metrology/README.md, PR 70 ping F-metrology)
+- id: REQ-251
+  statement: >-
+    Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma)
+    or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in
+    3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the
+    calibration they rest on) written to the run record.
+  traces_to: [SQ-08, SQ-01, SQ-02, SQ-04]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    agent-proposed (PR 70 ping F-metrology, 2026-12-12). The 0.05 nm comes from Noda et al., JJAP 46, L399
+    (2007), doi:10.1143/JJAP.46.L399, where forests from 0.45, 0.50 and 0.55 nm of Fe differed; Rob to confirm.
+  standard: null
+  verification: test
+  verified_by: "TP-251: calibration coupons (0.5, 1, 2 and 4 nm Fe) measured by RBS and AFM steps, then 30 robot loads on the station"
+  result: null
+  result_note: >-
+    SIMULATED basis (metrology/analysis/out/thin_film_optics.md): spectroscopic ellipsometry gives sigma 0.001 to
+    0.011 nm on 0.5 to 2 nm of oxidized Fe on 10 nm Al2O3, but assuming the wrong iron oxide biases it by 0.14
+    to 0.85 nm, so the accuracy half of this requirement rests on the RBS calibration (DEC-251).
+  evidence: "metrology/README.md"
