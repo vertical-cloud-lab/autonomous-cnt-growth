@@ -40,7 +40,7 @@ its thread gives the form, hand, phase and run-out, where each came from, and a 
   the head of the metric socket and button head screws and at the hex end of the leveling mount's stud, and a 25 deg
   cone on the inch socket head screws.
 - **Inch socket head screws (92196A146, A148, A151, A198).** These files also draw the straight knurl on the head;
-  without it the volume was off by 1 to 2 %, over the 0.5 % gate. `knurl=True` draws 45 straight V grooves whose
+  without it the volume was off by 1.1 to 2.2 %, over the 0.5 % gate. `knurl=True` draws 45 straight V grooves whose
   angle, root diameter and angular phase were fitted to the files.
 - **Locknut 93625A200.** McMaster's file draws this nut's thread left-handed (a mirrored model); the real nut is
   right-hand. The default stays right-hand and the check builds `thread_hand: "left"`, the CAD-true variant pattern of
