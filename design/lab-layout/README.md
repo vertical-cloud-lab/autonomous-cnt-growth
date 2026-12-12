@@ -59,11 +59,12 @@ a checkbox in [`ROOM-NEEDS.md`](ROOM-NEEDS.md), with a short note on the tidy-ro
 | Charging spot, MiR's rules (ping G's `dock.py`) | `run.py` dock check | passes: pads 5.4 mm inside the contacts (2.4 mm at MiR's ±3 mm docking error), bumper 12.6 mm from the face, 2,800 mm in front and 550 mm each side free | same pads and bumper |
 | People's routes and extinguisher travel | `routes.py` | 9 of 9 routes (a hood route added); farthest walk to an extinguisher 6.0 m (limit 9.1 m) | 8 of 8; 7.0 m |
 | Planted faults | `run_faults.py` | 7 of 7 caught before the dock fix; re-running all 9 on it (this row follows) | 7 of 7 caught (ping A's record, from before the dock fix added two) |
+| Clip cameras: none behind the lab's drawn north and west walls | `check_cameras.py` | 0 of 2,912 frames (S1 to S4) | (not run) |
 | Cycle time S1 / S2 / S3 / S4 | `plan.py` | 105.9 / 130.7 / 115.2 / 71.6 s (423 s) | 122.1 / 135.9 / 126.5 / 72.2 s (457 s) |
 
-S4 includes MiR's 44 s to dock and S1 its 8 s to undock (ping G's fix). `results.json` and `planted_faults.json`
-record commit fbce87a, the commit the runs started from; the lab code they ran (the charger's new docking line and the
-two turn spots) was not yet committed then and is in the commit that adds this line (`run.py` records HEAD only).
+S4 includes MiR's 44 s to dock and S1 its 8 s to undock (ping G's fix). `run.py` records HEAD only, so the official
+run and the planted faults were re-run after the lab code was pushed
+([91e9165](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/91e9165)); their results name that commit.
 
 Results: [`out/layout_checks.json`](out/layout_checks.json), [`out/cell/results.json`](out/cell/results.json),
 [`out/cell/checks.md`](out/cell/checks.md), [`out/room_calcs.json`](out/room_calcs.json).
@@ -85,7 +86,7 @@ Repeated drive poses (zero-angle turns) also gave equal time stamps; the lab's d
 Two more came later:
 
 3. **The at-line standoff planted fault was missed.** The lab cell set the at-line dock from its own plan, which
-   overrode the fault's change to the robotics model. The lab dock now follows the fault (`lab_cell.ATLINE_STANDOFF`),
+   overrode the fault's change to the robotics model. The lab dock follows the fault (`lab_cell.ATLINE_STANDOFF`),
    and the fault fails as it should: the forearm enters the at-line enclosure by 43 mm.
 4. **The parts-kit run's dock fix (18834c1, DEC-716)** docks the robot with its pads on the charger's contacts and
    hangs the wall unit 192 mm north of its plate, as MiR draws it. Its check adds MiR's 2,800 mm in front of a
@@ -93,6 +94,14 @@ Two more came later:
    line moved 400 mm south (DEC-938). The trip back to the charger then needs two turn spots on the lane (it turns
    around west of the at-line marker, then leaves the lane at x = 3,200), and the plan's trip search now also tests
    MiR's corridor on every leg. The lab cell takes the charger, its plate and contacts from `dock.py` as they are.
+5. **Half a second of S2 and S3 showed a wall from outside.** Ping A's renderer blends two shots by orbiting the look
+   point. On the lab plan the room shot and the at-line shot face each other, so the orbit swung the camera behind
+   the drawn north or west wall (17 frames in S2, 16 in S3). The lab's renders move the camera in a straight line
+   instead (`lab_cell.blend_straight`), and `check_cameras.py` checks every frame's camera.
+6. **Labels jumped between frames.** The first lab clips were drawn by two processes (even and odd frames), each
+   with its own memory of where each label sat, so in S1 to S3 a label could alternate between two spots from one
+   frame to the next (58, 56 and 209 frames). Each clip is now drawn by one process, and the lab's labeler
+   (`lab_cell.sticky_labeler`) keeps a label on its side out to 250 px before it tries another side.
 
 ## Safety numbers that change with the smaller room
 
@@ -142,6 +151,7 @@ export CNT_CELL_LAYOUT=lab                          # ping A's scripts on the la
 $PY -u design/robotics/cell/run.py --workers 4     # plan, exact check, MuJoCo, charging spot, routes
 $PY design/robotics/cell/run_faults.py             # each planted fault must fail
 $PY design/robotics/cell/report.py                 # out/cell/checks.md
+$PY design/lab-layout/check_cameras.py             # clip cameras -> out/camera_check.json
 xvfb-run -a $PY design/robotics/cell/render.py clip --kind cad --seq S1   # clips, as in ping A's README
 ```
 
@@ -156,6 +166,7 @@ ping A's scripts behave as before and write to their own `out/`.
 |---|---|
 | `layout.py` | The plan view: products, MiR and code rules (each with its source), fixtures, docks, turn spots |
 | `check_layout.py` | The 31 plan-view rules; `--search` for what sets the size |
+| `check_cameras.py` | Every clip frame's camera stays out from behind the drawn walls |
 | `lab_cell.py` | Puts ping A's 3-D cell on the plan (install, apply, furniture, utilities, render shots) |
 | `room_calcs.py` | Safety numbers for this room, gas line lengths, exhaust totals |
 | `dump_plan.py`, `figures.py` | Plan footprints of both layouts and the before/after figure |
