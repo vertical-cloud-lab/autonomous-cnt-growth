@@ -27,6 +27,7 @@ counterclockwise seen from +Z; a left-hand one -P.
     internal_cutter(form, z0, z1, phase=, hand=)            subtract from a body whose bore is drawn at the minor
     external(form, z0, z1, ...)                             a threaded rod between two planes
     cut(workplane_or_shape, cutter)                         the subtraction, cleaned
+    mark_ring(r, z_mid, width)                              a maker's cosmetic V-groove ring where a thread starts
 
 Each builder is cached by its arguments, so a thread is built once per process.
 """
@@ -208,6 +209,21 @@ def internal_cutter(form: Form, z0: float, z1: float, phase: float = 0.0, hand: 
 def external(form: Form, z0: float, z1: float, phase: float = 0.0, hand: str = "right") -> cq.Solid:
     """A threaded rod from z0 to z1 with flat ends."""
     return _cyl(form.major / 2, z0, z1).cut(external_cutter(form, z0, z1, phase, hand)).clean()
+
+
+@lru_cache(maxsize=16)
+def mark_ring(r: float, z_mid: float, width: float, included: float = 60.0, out: float = 0.01) -> cq.Solid:
+    """A cosmetic thread mark: the V-groove ring some makers' CAD cuts round a cylinder of radius r where its thread
+    starts, instead of drawing the helix (Lesker's VacuCAD bolts: 60 degrees, 0.025 mm wide). Subtract it."""
+    t = math.tan(math.radians(included / 2))
+    depth = width / 2 / t
+    hw = width / 2 + out * t
+    prof = [(r + out, z_mid - hw), (r - depth, z_mid), (r + out, z_mid + hw)]
+    return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
+
+
+def annulus(r_in: float, r_out: float, z0: float, z1: float) -> cq.Solid:
+    return _cyl(r_out, z0, z1).cut(_cyl(r_in, z0 - 1.0, z1 + 1.0))
 
 
 def cut(obj, cutter: cq.Solid):
