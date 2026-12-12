@@ -1,8 +1,12 @@
 {
-  "generated_utc": "2026-12-12T05:55:16Z",
-  "git_commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
-  "git_dirty": true,
-  "sources": [],
+  "generated_utc": "2026-12-12T06:02:31Z",
+  "git_commit": "67ae4251444a3774aac5f0117975b7f3c1cce6ae",
+  "git_dirty": false,
+  "sources": [
+    "simulation/mlip/orc/pack.py",
+    "simulation/mlip/orc/orc_mlip.sh",
+    "simulation/mlip/orc/request_upload.py"
+  ],
   "command": "bash simulation/mlip/orc/orc_mlip.sh fetch prod1",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
