@@ -25,7 +25,7 @@ This is where the autonomous carbon nanotube forest instrument stands on Decembe
 - **Tag:** Simulation on simulated devices
 - **Source:** `control/viz/out/SOURCES.md`
 
-Each run goes the same way. The robot loads a coupon, and a forest grows while a camera reads its height every second. Minutes later a test station indents it, and the software picks the next recipe, inside limits a person approves. The whole loop already runs on simulated devices.
+In each run, the robot loads a coupon and a forest grows while a camera reads its height every second. Minutes later a station indents it, and the software picks the next recipe, inside limits a person approves. This loop already runs on simulated devices.
 
 ## The integrated cell
 
@@ -36,7 +36,7 @@ Each run goes the same way. The robot loads a coupon, and a forest grows while a
 - **Tag:** Render, not a photo
 - **Source:** PR 46 (`design/integrated/out/visibility.md`), PR 40
 
-Here's the whole cell, assembled in order from the subsystem models. The camera is planned so each part stays in view as it goes in: parts in front turn see-through, and the cell is cut open when a joint would be hidden. The parts we buy, like the MTI furnace and the robot, are drawn from the makers' own drawings.
+Here's the whole cell, assembled in order from the subsystem models. The camera keeps each part in view as it goes in: parts in front turn see-through, and the cell is cut open when a joint would be hidden. The parts we buy, like the MTI furnace and the robot, are drawn from the makers' own drawings.
 
 ## The modules
 
@@ -47,7 +47,7 @@ Here's the whole cell, assembled in order from the subsystem models. The camera 
 - **Tag:** Render, not a photo
 - **Source:** `design/growth/README.md`
 
-The growth module is a hybrid reactor. A tube furnace preheats the gas, and the substrate sits on its own heater in a water-cooled cross, so the two temperatures are set independently. Five mass flow controllers feed the gases, and a gate valve lets the robot in.
+The growth module is a hybrid reactor: a tube furnace preheats the gas, and the substrate sits on its own heater in a water-cooled cross, so the two temperatures are set independently. Five mass flow controllers feed the gases.
 
 ### 5. In-situ height imaging
 
@@ -56,7 +56,7 @@ The growth module is a hybrid reactor. A tube furnace preheats the gas, and the 
 - **Tag:** Render, not a photo
 - **Source:** `design/in-situ/options.md`
 
-A telecentric camera looks through the side window and reads forest height in a 14 by 11 millimeter field, up to 53 frames a second. Weighing the forest while it grows is the distinctive option, and a proof-of-concept test decides it.
+A telecentric camera reads forest height through the side window, up to 53 frames a second. Weighing the forest while it grows is the distinctive option, and a proof-of-concept test decides it.
 
 ### 6. Mechanical testing
 
@@ -65,7 +65,7 @@ A telecentric camera looks through the side window and reads forest height in a 
 - **Tag:** Render, not a photo
 - **Source:** `design/mechanical/README.md`
 
-Mechanical tests happen in two places: a probe that loads the forest in the growth gas, and an at-line station beside the reactor that indents it minutes later, with a four-point bend fixture for forests grown on foil.
+Mechanical tests happen in two places: a probe that loads the forest in the growth gas, and a station beside the reactor that indents it minutes later, with a four-point bend fixture for forests grown on foil.
 
 ### 7. The robot cell
 
@@ -74,7 +74,7 @@ Mechanical tests happen in two places: a probe that loads the forest in the grow
 - **Tag:** Render, not a photo
 - **Source:** `design/robotics/README.md`, `design/integrated/out/motion_check.md`
 
-A Universal Robots arm on a mobile base carries each sample between stations. Its path is checked for reach, collisions and tipping before it runs, and that check found one open clash, at the test station's parked punch.
+A Universal Robots arm on a mobile base carries each sample between stations. Its path is checked for reach, collisions and tipping before it runs, and that check found one open clash, at the test station.
 
 ### 8. Safety and controls
 
@@ -94,7 +94,7 @@ The flammable gases sit in an exhausted cabinet, under 200 cubic feet in all. Ga
 - **Tag:** Simulation, not validated
 - **Source:** PR 42, `docs/overview.md` section 3a on its branch
 
-Ten analyses tested the concept first. The thermal model puts the substrate 63 to 171 degrees below the heater's thermocouple. The flow model gives the gas only 0.5 to 0.7 seconds near the preheat set point at the top design flow, short of one second, but about 1.6 seconds at the flow Rob's group uses now. The chemistry model puts BYU's hot-wall treatment at a preheater setting of 770 to 810 degrees.
+Ten analyses tested the concept first. The thermal model puts the substrate 63 to 171 degrees below the heater's thermocouple. The flow model gives the gas 0.9 seconds in the preheater at the top design flow, and only 0.5 to 0.7 near the set point, short of the one-second target. At the flow Rob's group uses now, the same tube gives about 1.6 seconds. The chemistry model matches BYU's treatment at a preheater setting of 770 to 810 degrees.
 
 ### 10. Cross-checks: cycle time
 
@@ -103,7 +103,7 @@ Ten analyses tested the concept first. The thermal model puts the substrate 63 t
 - **Tag:** Simulation, not validated
 - **Source:** `simulation/integration/README.md` on PR 42's branch; REQ-310, RISK-315
 
-Checking the analyses against each other changed a requirement. The cycle model had the stage cooling three times too fast. With the thermal model's cool-down, a run takes 52 to 71 minutes: 20 to 28 runs a day, not 41. Picking the carrier hot, near 130 degrees, would get back to 45 minutes. The stage heater also needs a 20 amp supply, not 10.
+Checking the analyses against each other changed a requirement. The cycle model had the stage cooling three times too fast. With the thermal model's cool-down, a run takes 52 to 71 minutes: 20 to 28 runs a day, not 41, unless the robot picks the carrier hot, near 130 degrees. The stage heater's 10 amp supply also has to grow to 20.
 
 ### 11. Forest mechanics and infiltration
 
@@ -143,7 +143,7 @@ Every bought part is checked against the maker's own CAD at hundredths of a mill
 - **Tag:** Render, not a photo / From bom/cost.md
 - **Source:** `bom/cost.md` (2026-12-11), `sourcing/2026-12-11-used-market.md`
 
-Parts come to about 250 to 370 thousand dollars, from 33 vendors, and the robot is more than half of it. With placeholder personnel rates, the science-case request is about 0.74 to 1.07 million dollars, under NSF's 1.4 million line. Used parts could save 16 to 22 thousand dollars, and 23 to 39 thousand more if a used arm fits.
+Parts come to about 250 to 370 thousand dollars, and the robot is more than half of it. With placeholder personnel rates, the science-case request is about 0.74 to 1.07 million dollars, under NSF's 1.4 million line. Used parts could save 16 to 22 thousand dollars, and 23 to 39 thousand more if a used arm fits.
 
 ## Running now
 
@@ -154,7 +154,7 @@ Parts come to about 250 to 370 thousand dollars, from 33 vendors, and the robot 
 - **Tag:** Job plan, not results
 - **Source:** PR 42's ORC session (prod1, submitted 03:14 UTC)
 
-Running now: nine production jobs for the machine-learned potentials, about 210 GPU hours, queued this morning on BYU's supercomputer. A check job holds the three largest until the first one passes.
+Running now: nine production jobs for the machine-learned potentials, about 210 GPU hours, queued this morning on BYU's supercomputer. They ask how fast carbon can arrive before a catalyst particle stops dissolving it and gets covered.
 
 ## Decisions for Rob and Brian
 
@@ -183,7 +183,7 @@ Second, go or no-go for January, by Friday the 18th: the team named, the request
 - **Tag:** Render, not a photo
 - **Source:** overview section 8, question 29
 
-Third, a mobile base or a fixed arm. The base adds 30 to 60 thousand dollars, and NSF wants the robot tied to a measurement, not general-purpose.
+Third, a mobile base or a fixed arm. The base adds 30 to 60 thousand dollars, and since NSF excludes general-purpose equipment, the robot has to be tied to a measurement.
 
 ### 19. The first mechanical test
 
@@ -192,7 +192,7 @@ Third, a mobile base or a fixed arm. The base adds 30 to 60 thousand dollars, an
 - **Tag:** Render, not a photo
 - **Source:** overview section 8, questions 7, 26 and 56
 
-Fourth, Rob and Brian: which mechanical test comes first, punch, cyclic or bending on foil, and whether the station beside the reactor stays custom, at about 12 thousand dollars, or becomes a commercial indenter at 185 to 455 thousand. Brian, if a BYU nanoindenter is free, the first test could start in December.
+Fourth, Rob and Brian: which mechanical test comes first, punch, cyclic or bending on foil? And should the station beside the reactor stay custom, at about 12 thousand dollars, or be a commercial indenter at 185 to 455 thousand? Brian, if a BYU nanoindenter is free, the first test could start in December.
 
 ### 20. How many forests
 

@@ -40,6 +40,20 @@ DATA = {
     # sourcing/2026-12-11-used-market.md, summary; thousands of dollars.
     "used": [("Worth asking about", 16.468, 21.561),
              ("If open questions allow", 22.857, 39.183)],
+    # simulation/cfd/README.md (PR 42, run 2): BYU recipe A at 750 C. Heated zone mean and the
+    # time within 25 K of the set point over the furnace-profile brackets, at 1200 sccm; 649 sccm
+    # is BYU's current recipe, scaled from the heated-zone residence (cross-check, 1.45 to 2.2 s
+    # over every BYU recipe since 2013).
+    "residence": dict(top_zone=0.90, top_near=(0.49, 0.69), now_zone=1.63, now_range=(1.45, 2.2),
+                      target=1.0),
+    # simulation/thermal-fea (PR 42, run 1): substrate below the heater thermocouple, 60/40 H2/Ar.
+    "offset": [(550, 63), (750, 112), (950, 171)],
+    # run 1's cool-down (Ar, heater off, from the 950 C set point), substrate center, and the
+    # cross-check's extrapolation (tau 19.9 min) and pick point for a 45 min run (17.2 min, 129 C).
+    "cooldown": dict(commit="7820f96",
+                     path="simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+                     tau_min=19.867637705628407, t_inf_c=22.0, pick45=(17.2, 129.0),
+                     pick50_min=43.51344711739277, start_c=950 - 171),
     # PR 42's ORC session, prod1 sizing from J0 (simulation/mlip/orc/README.md), GPU-hours.
     "gpu_hours": [("Slow carbon feed", 117), ("Medium carbon feed", 58), ("Gas on iron", 14),
                   ("Fast carbon feed (gate)", 12), ("Particle melting", 6),
@@ -155,6 +169,89 @@ def gpu_hours(out):
     return save(fig, out, "gpu_hours")
 
 
+def residence(out):
+    d = DATA["residence"]
+    fig, ax = fig_ax(left=0.37, bottom=0.20, top=0.86)
+    rows = [("1200 sccm, near set point", sum(d["top_near"]) / 2, d["top_near"], "0.5 to 0.7"),
+            ("1200 sccm, heated zone", d["top_zone"], None, "0.9"),
+            ("649 sccm, heated zone", d["now_zone"], d["now_range"], "1.6")]
+    for i, (lab, v, rng, txt) in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.barh(y, v, color=OK["blue"] if i < 2 else OK["sky"], height=0.6)
+        x_txt = v
+        if rng:
+            ax.errorbar(v, y, xerr=[[v - rng[0]], [rng[1] - v]], color=INK, capsize=12, lw=3,
+                        capthick=3)
+            x_txt = rng[1]
+        ax.text(max(x_txt, d["target"]) + 0.05, y, txt, va="center", fontsize=PX56, color=INK,
+                weight="bold")
+    ax.axvline(d["target"], color=OK["vermillion"], ls="--", lw=4)
+    ax.text(d["target"], len(rows) - 0.45, "1 s target", ha="center", va="bottom",
+            fontsize=PX48, color=OK["vermillion"])
+    ax.set_yticks(range(len(rows) - 1, -1, -1), [r[0] for r in rows])
+    ax.set_xlim(0, 2.6)
+    ax.set_ylim(-0.55, len(rows) - 0.45)
+    ax.set_xticks([0, 0.5, 1.0, 1.5, 2.0, 2.5])
+    ax.set_xlabel("seconds in the preheater", fontsize=PX48, color=MUTED, labelpad=10)
+    return save(fig, out, "residence")
+
+
+def offset(out):
+    rows = DATA["offset"]
+    fig, ax = fig_ax(left=0.30, bottom=0.22, top=0.88)
+    for i, (sp, dk) in enumerate(rows):
+        y = i
+        ax.plot([sp - dk, sp], [y, y], color=LIGHT, lw=10, solid_capstyle="round", zorder=1)
+        ax.scatter([sp], [y], s=900, color=MUTED, zorder=2)
+        ax.scatter([sp - dk], [y], s=900, color=OK["vermillion"], zorder=3)
+        ax.text(sp - dk - 18, y, f"{dk} below", ha="right", va="center", fontsize=PX48,
+                color=OK["vermillion"])
+    ax.set_yticks(range(len(rows)), [f"{sp} °C set" for sp, _ in rows])
+    ax.set_xlim(250, 1000)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_xticks([400, 600, 800, 1000])
+    ax.set_xlabel("°C: substrate (orange), thermocouple (gray)", fontsize=PX48,
+                  color=MUTED, labelpad=10)
+    return save(fig, out, "offset")
+
+
+def cooldown(out):
+    import json
+    import math
+    import subprocess
+    d = DATA["cooldown"]
+    raw = subprocess.run(["git", "show", f"{d['commit']}:{d['path']}"], capture_output=True,
+                         check=True, cwd=Path(__file__).resolve().parent).stdout
+    hist = json.loads(raw)["history"]
+    t = [0.0] + [h["t_s"] / 60 for h in hist]
+    T = [d["start_c"]] + [h["substrate"]["center"] for h in hist]
+    t_end, T_end = t[-1], T[-1]
+    tx = [t_end + 0.5 * i for i in range(0, 31)]
+    Tx = [d["t_inf_c"] + (T_end - d["t_inf_c"]) * math.exp(-(x - t_end) / d["tau_min"])
+          for x in tx]
+    fig, ax = fig_ax(left=0.14, bottom=0.22, top=0.93, right=0.97)
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color(MUTED)
+    ax.plot(t, T, color=OK["blue"], lw=6)
+    ax.plot(tx, Tx, color=OK["blue"], lw=6, ls=(0, (2, 1.5)))
+    pt, pT = d["pick45"]
+    ax.scatter([pt], [pT], s=700, color=OK["vermillion"], zorder=3)
+    ax.text(pt + 1.2, pT + 60, "pick at 130 °C:\n45 min a run", va="bottom", fontsize=PX48,
+            color=OK["vermillion"])
+    ax.axhline(50, color=MUTED, ls="--", lw=3)
+    ax.scatter([d["pick50_min"]], [50], s=700, color=MUTED, zorder=3)
+    ax.text(d["pick50_min"] - 1, 95, "pick at 50 °C", ha="right", va="bottom",
+            fontsize=PX48, color=MUTED)
+    ax.set_xlim(0, 46)
+    ax.set_ylim(0, 820)
+    ax.set_xticks([0, 10, 20, 30, 40])
+    ax.set_yticks([0, 200, 400, 600, 800])
+    ax.tick_params(axis="y", colors=MUTED, length=8)
+    ax.set_xlabel("minutes after the heater turns off", fontsize=PX48, color=MUTED, labelpad=10)
+    ax.set_ylabel("substrate, °C", fontsize=PX48, color=MUTED, labelpad=10)
+    return save(fig, out, "cooldown")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="work/charts")
@@ -172,6 +269,9 @@ def main():
         ranges(a.out, "used", DATA["used"], k, 48, [0, 10, 20, 30, 40],
                "possible savings, thousands of dollars", left=0.36, color=OK["green"]),
         gpu_hours(a.out),
+        residence(a.out),
+        offset(a.out),
+        cooldown(a.out),
     ]
     for p in made:
         print(p)

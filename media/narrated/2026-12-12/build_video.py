@@ -66,6 +66,7 @@ ASSETS = {
 }
 
 R, S = "Render, not a photo", "Simulation, not validated"
+ASM_CROP = (0.0, 0.065, 0.62, 0.925)  # the assembly render without its BOM table, title and key
 # Per scene: shots in order. w = share of the scene's length. crop = fraction of the source
 # (x0, y0, x1, y1). zoom = (start, end) scale of the push in. tag overrides the scene's tag.
 SHOTS = {
@@ -73,12 +74,12 @@ SHOTS = {
         dict(kind="still", src="cell_main", w=0.45, zoom=(1.0, 1.08), focus=(0.4, 0.5))],
     2: [dict(kind="still", src="control_contact", w=0.6, zoom=(1.0, 1.04)),
         dict(kind="still", src="control_still", w=0.4, zoom=(1.0, 1.08), focus=(0.5, 0.45))],
-    3: [dict(kind="clip", src="assembly", ss=228.0, len=6.0, w=0.17),
-        dict(kind="clip", src="assembly", ss=67.0, len=9.0, w=0.30),
-        dict(kind="clip", src="assembly", ss=133.0, len=8.0, w=0.27),
-        dict(kind="clip", src="assembly", ss=265.0, len=8.0, w=0.26)],
+    3: [dict(kind="clip", src="assembly", ss=228.0, len=6.0, w=0.17, crop=ASM_CROP),
+        dict(kind="clip", src="assembly", ss=67.0, len=9.0, w=0.30, crop=ASM_CROP),
+        dict(kind="clip", src="assembly", ss=133.0, len=8.0, w=0.27, crop=ASM_CROP),
+        dict(kind="clip", src="assembly", ss=265.0, len=8.0, w=0.26, crop=ASM_CROP)],
     4: [dict(kind="still", src="growth", w=0.55, zoom=(1.0, 1.07), focus=(0.55, 0.45)),
-        dict(kind="clip", src="assembly", ss=170.0, len=9.0, w=0.45)],
+        dict(kind="clip", src="assembly", ss=170.0, len=9.0, w=0.45, crop=ASM_CROP)],
     5: [dict(kind="still", src="insitu", w=0.6, zoom=(1.0, 1.08), focus=(0.45, 0.5)),
         dict(kind="clip", src="growth_sim", ss=0.0, len=5.0, w=0.4)],
     6: [dict(kind="still", src="atline", w=0.5, zoom=(1.0, 1.07)),
@@ -86,11 +87,12 @@ SHOTS = {
     7: [dict(kind="clip", src="sample_path", ss=8.0, len=16.0)],
     8: [dict(kind="still", src="safety", w=0.55, zoom=(1.0, 1.07)),
         dict(kind="still", src="gas_alarm", w=0.45, zoom=(1.0, 1.06), tag="Simulation")],
-    9: [dict(kind="still", src="thermal", w=0.3, zoom=(1.0, 1.05)),
-        dict(kind="still", src="cfd", w=0.42, zoom=(1.0, 1.04)),
-        dict(kind="still", src="chem", w=0.28, zoom=(1.0, 1.04))],
-    10: [dict(kind="still", src="xcheck", w=0.5, crop=(0.0, 0.07, 0.335, 1.0), zoom=(1.0, 1.04)),
-         dict(kind="chart", src="runs_per_day", w=0.5)],
+    9: [dict(kind="still", src="thermal", w=0.16, zoom=(1.0, 1.05)),
+        dict(kind="chart", src="offset", w=0.22),
+        dict(kind="chart", src="residence", w=0.40),
+        dict(kind="still", src="chem", w=0.22, zoom=(1.0, 1.04))],
+    10: [dict(kind="chart", src="cooldown", w=0.62),
+         dict(kind="chart", src="runs_per_day", w=0.38)],
     11: [dict(kind="still", src="lu2012", w=0.55, zoom=(1.0, 1.04)),
          dict(kind="still", src="fillmap", w=0.45, zoom=(1.0, 1.04))],
     12: [dict(kind="still", src="arrhenius", w=0.18, zoom=(1.0, 1.03)),
@@ -165,16 +167,22 @@ def still_frames(img, n, zoom=(1.0, 1.06), focus=(0.5, 0.5), crop=None):
         yield img.resize((fw, fh), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
 
 
-def clip_frames(src, n, ss, length):
+def clip_frames(src, n, ss, length, crop=None):
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                             "stream=width,height", "-of", "csv=p=0", str(src)],
                            capture_output=True, text=True, check=True).stdout.strip().split(",")
     sw, sh = int(probe[0]), int(probe[1])
+    pre = ""
+    if crop:
+        x0, y0, x1, y1 = crop
+        cw, ch = int(sw * (x1 - x0)) // 2 * 2, int(sh * (y1 - y0)) // 2 * 2
+        pre = f"crop={cw}:{ch}:{int(sw * x0)}:{int(sh * y0)},"
+        sw, sh = cw, ch
     bw, bh = BOX[2] - BOX[0], BOX[3] - BOX[1]
     fw, fh = fit(sw, sh, bw, bh)
     dur = n / FPS
     slow = min(2.0, max(1.0, dur / length))
-    vf = f"setpts={slow:.4f}*PTS,fps={FPS},scale={fw}:{fh}:flags=lanczos"
+    vf = f"{pre}setpts={slow:.4f}*PTS,fps={FPS},scale={fw}:{fh}:flags=lanczos"
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{ss}", "-t", f"{length}", "-i", str(src), "-vf", vf,
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
@@ -211,7 +219,7 @@ def shot_frames(shot, n, work, charts):
         return still_frames(Image.open(src), n, zoom=shot.get("zoom", (1.0, 1.06)),
                             focus=shot.get("focus", (0.5, 0.5)), crop=shot.get("crop"))
     if kind == "clip":
-        return clip_frames(src, n, shot["ss"], shot["len"])
+        return clip_frames(src, n, shot["ss"], shot["len"], crop=shot.get("crop"))
     if kind == "frame":
         png = Path(work) / "assets" / f"{shot['src']}_{shot['t']:.2f}.png"
         if not png.exists():
