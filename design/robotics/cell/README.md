@@ -15,7 +15,7 @@ the four sequences, and MuJoCo runs of the same sequences.
 |---|---|---|---|
 | Mobile manipulator | UR12e-1300 on a MiR250 with the ER-FLEX 250 top module (bought as the MC250); Robotiq Hand-E on the GRP-ES-CPL-077 coupling; RealSense D405 on the wrist | parks on its charger between runs | R1 to R3 |
 | Transport pod | 6 pockets on the deck, lid hinged on the +y edge; forests travel covered (REQ-706) | on the ER-FLEX deck | robotics |
-| Auto-charging spot | MiR Charge 48V on the east wall; 1.2 m straight docking lane and 550 mm free on each side (MiR's guide), yellow keep-clear tape; the robot stops 13 mm short of the charger with its contacts over the plate's strips | (6821, 1110) mm, wall face | R1, R21 |
+| Auto-charging spot | MiR Charge 48V on the east wall, its center at y = 1302 mm so that its charging plate (192 mm right of the center, as MiR builds it) lies under the docking line at y = 1110 mm; MiR's 2,800 mm of free space in front and 550 mm at each side, a 1.2 m straight docking lane, yellow keep-clear tape. The robot docks with the four pads under its front centered on the plate's four contacts (5.4 mm inside each strip, 2.4 mm at MiR's +/-3 mm docking error), which leaves its bumper 12.6 mm from the face (`dock.py`, DEC-716) | (6821, 1302) mm, wall face | R1, R11, R21 |
 | Cameras (as byu-vcl's vertical lab) | 2 overview units (Pi 5 + Camera Module 3 Wide, NW and SE corners) and 5 station units (Pi 5 + HQ Camera, 16 mm lens) at the hotel, load-lock tray, indenter, balance and charger; the charger camera sits at 1.9 m, above the docked robot | see `cell.py` `CAMS` | R15 to R18 |
 | Fire extinguishers | Amerex 330 (10 lb CO2, 10-B:C) on the south wall beside the door; Amerex 322 (5 lb CO2, 5-B:C) strapped on the robot's deck | farthest walk 7.0 m (NFPA 10: 9.1 m) | R19, R20 |
 | At-line indenter's load shuttle (IF-17) | the seat rides a Zaber X-LSM150A between the punch (y = 470 mm) and the robot's hand-off (y = 600 mm) | south wall, isolation table | M93, M94 |
@@ -27,10 +27,10 @@ The exit door swings out into the corridor (DEC-715; BYU Facilities and EHS deci
 
 | Sequence | What the robot does | Plan time |
 |---|---|---|
-| S1 fresh coupon: hotel to growth tray | Undocks and drives to the sample hotel; the hotel's lid opens; reads the station's AprilTag with the wrist D405 and picks a fresh coupon's carrier; carries it in the fingers with the arm folded over the deck to the growth module and places it on the extended load-lock tray, which pulls in | 118.9 s |
+| S1 fresh coupon: hotel to growth tray | Undocks and drives to the sample hotel; the hotel's lid opens; reads the station's AprilTag with the wrist D405 and picks a fresh coupon's carrier; carries it in the fingers with the arm folded over the deck to the growth module and places it on the extended load-lock tray, which pulls in | 122.1 s |
 | S2 grown forest: growth tray to the at-line indenter | The tray comes out; picks the grown forest, places it in the transport pod and closes the pod's lid (forests travel covered, REQ-706); drives to the at-line indenter, picks it from the pod and places it on the shuttle's seat at the load position; the shuttle carries it under the punch | 135.9 s |
 | S3 unloading: tested forest to the hotel archive | The shuttle brings the forest back; picks it, places it in the pod, drives to the hotel; the pod's and the hotel's lids open; places it in an archive pocket | 126.5 s |
-| S4 docking to charge | Drives to the MiR Charge 48V, docks the last 300 mm at 0.1 m/s; the charging contacts engage | 38.0 s |
+| S4 docking to charge | Drives to the MiR Charge 48V and docks onto its contacts in MiR's 44 s (MiR250 Specifications p. 5); the pads rest on the contacts, then the CAN handshake starts charging | 72.2 s |
 
 The plan samples every 10 ms: base pose, six joint angles, finger opening, where the carrier is, the stations'
 moving parts (load-lock tray, shuttle, lids) and a caption. Every arm move between a station and the pod goes

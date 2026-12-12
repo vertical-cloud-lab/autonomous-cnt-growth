@@ -26,6 +26,9 @@ FAULT_TEXT = {
     "dock": ("the robot docks 30 mm deeper into the MiR Charge 48V", "exact check, S4"),
     "grip": ("the Hand-E's force limit is 2 N per finger instead of 60 N", "MuJoCo, S1"),
     "keepout": ("a 0.6 x 0.4 m cart parked in the charging lane", "charging-spot check"),
+    "pads": ("the robot stops 10 mm short of MiR's docked pose", "charging-spot check (pads on contacts)"),
+    "centered": ("the MiR Charge 48V drawn centered on the docking line, as before ping G",
+                 "charging-spot check (pads on contacts)"),
 }
 PART = {"arm_upperarm": "upper arm", "arm_forearm": "forearm", "arm_wrist1": "wrist 1", "arm_wrist2": "wrist 2",
         "arm_wrist3": "wrist 3", "gripper": "Hand-E", "finger_0": "finger", "finger_1": "finger",
@@ -96,14 +99,23 @@ def main() -> int:
           f"pocket {mj['limits']['pocket_mm'][0]} mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e "
           f"torque limits {', '.join(str(x) for x in tl)} N m |")
     if dk:
-        A(f"| Charging spot | {'pass' if dk['ok'] else 'FAIL'} | docked {dk['gap_mm']:.0f} mm from the MiR Charge 48V; "
-          f"lane {dk['lane'][2] - dk['lane'][0]} x {dk['lane'][3] - dk['lane'][1]} mm clear"
-          f"{' (blocked: ' + ', '.join(dk['lane_blocked_by']) + ')' if dk['lane_blocked_by'] else ''}; "
-          f"{dk['side_clear_mm']:.0f} mm free each side"
-          f"{' (blocked: ' + ', '.join(dk['side_blocked_by']) + ')' if dk['side_blocked_by'] else ''}; robot over the "
-          f"plate's contacts: {'yes' if dk['over_contacts'] else 'no'}; charger camera sees the docked robot: "
-          f"{'yes' if dk['camera_sees_dock'] else 'no'} | MiR: free space in front of and beside the station "
-          f"(550 mm each side, as byu-vcl's warehouse used); gap over {ex.get('threshold_mm', 1.5)} mm |")
+        lim = dk.get("mir_limits", {})
+        blocked = sorted(set(dk.get("front_blocked_by", []) + dk.get("side_blocked_by", []) + dk["lane_blocked_by"]))
+        A(f"| Charging spot (MiR's rules) | {'pass' if dk['ok'] else 'FAIL'} | the four pads under the MiR250's front "
+          f"rest on the station's four contacts, at least {dk['pad_margin_mm']:.1f} mm inside each strip's edge, and "
+          f"{dk['pad_margin_worst_mm']:.1f} mm at MiR's worst docking error; front bumper {dk['gap_mm']:.1f} mm from the "
+          f"station's face ({dk['gap_worst_mm']:.1f} mm at worst); the plate with its contacts "
+          f"{dk.get('plate_top_mm', 0):.0f} mm high under the robot's {lim.get('ground_clearance', 25):.0f} mm ground "
+          f"clearance ({dk.get('underside_over_plate_mm', 0):.0f} mm to spare; the plate's thickness is an estimate); "
+          f"free space {lim.get('front_space', 2800):.0f} mm "
+          f"in front and {dk['side_clear_mm']:.0f} mm each side: "
+          f"{'clear' if not blocked else 'blocked by ' + ', '.join(blocked)}; marker {dk['marker_to_wall_mm'][0]} and "
+          f"{dk['marker_to_wall_mm'][1]} mm from the walls to its right and left; charger camera sees the docked "
+          f"robot: {'yes' if dk['camera_sees_dock'] else 'no'} | MiR250 Specifications (2023): docking to a "
+          f"VL-marker +/-{lim.get('dock_acc_x', 3):.0f} mm in x and y (p. 4); {lim.get('front_space', 2800):.0f} mm in "
+          f"front of chargers (p. 5); {lim.get('side_space', 550):.0f} mm to the sides (p. 8); "
+          f"{lim.get('wall_right', 700):.0f} and {lim.get('wall_left', 350):.0f} mm to walls right and left of the "
+          f"marker (p. 7); ground clearance 25 to 28 mm (p. 1); bumper gap over {ex.get('threshold_mm', 1.5)} mm |")
     if rt:
         ok = sum(x["ok"] for x in rt["rows"])
         e = rt["ext"]

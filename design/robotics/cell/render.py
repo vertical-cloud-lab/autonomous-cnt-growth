@@ -75,7 +75,7 @@ TITLE_FMT = {
     "S1": "S1: fresh coupon, hotel to growth tray in {t:.0f} s",
     "S2": "S2: grown forest to the at-line indenter in {t:.0f} s",
     "S3": "S3: tested forest back to the hotel archive in {t:.0f} s",
-    "S4": "S4: back onto the MiR Charge 48V in {t:.0f} s",
+    "S4": "S4: back onto the MiR Charge 48V in {t:.0f} s, 44 s of it docking",
 }
 
 
@@ -332,10 +332,9 @@ class Overlay:
 
 
 STEPS = [  # (caption starts with, phase or None, words on screen); first match wins
-    ("S1: undock", None, "The MiR250 backs off the MiR Charge 48V"),
+    ("S1: charging stops", None, "Charging stops; the MiR250 backs off its charger"),
     ("S4: drive to the MiR Charge 48V", "drive", "The MiR250 drives back to its charger"),
-    ("Docked to the charger", None, "Docked: the charging contacts close"),
-    ("Charging contacts engaged", None, "Charging on the MiR Charge 48V"),
+    ("Pads on the contacts", None, "Pads on the contacts: handshake, then charging"),
     ("Docked to the VL-marker", None, "Docked at the station's VL-marker"),
     ("S1: drive to the sample hotel", "drive", "The MiR250 drives to the sample hotel"),
     ("S1: drive to the growth module", "drive", "The MiR250 drives to the growth module"),
@@ -376,6 +375,8 @@ def step_text(s) -> str:
     c = s.caption
     if "AprilTag" in c:
         return "The wrist D405 camera reads the station's AprilTag"
+    if "(docking onto the contacts" in c:
+        return "Docking: the pads slide onto the charger's four contacts"
     if "(docking at 0.1 m/s)" in c:
         return "Docking onto the VL-marker at 0.1 m/s" if "Charge" not in c else "Docking onto the charger at 0.1 m/s"
     for head, kind, words in ACTS:
@@ -707,8 +708,8 @@ def render_dock(kind="cad", part=(0, 1), only=None):
     frames = [frames[d0]] * int(HOLD * FPS) + frames[d0:] + [frames[-1]] * int(1.5 * FPS)
     ov = Overlay()
     dk = res.get("dock", {})
-    gap = dk.get("gap_mm", 13.0)
-    title = f"The MiR250 docks {gap:.0f} mm short of its MiR Charge 48V"
+    pad = dk.get("pad_margin_mm", 0.0)
+    title = f"Docked as MiR specifies: pads {pad:.1f} mm inside the contacts"
     tag = ("SIMULATED in MuJoCo (physics)" if kind == "mujoco" else
            "RENDER: cell CAD posed as checked")
     outd = BUILD / "frames" / f"dock_{kind}"
@@ -716,8 +717,19 @@ def render_dock(kind="cad", part=(0, 1), only=None):
     k0, nn = part
     t0 = time.time()
     shot = SHOTS["dock_close"]
-    todo = [f for f in range(len(frames)) if f % nn == k0 and (only is None or f in only)]
+    # then 5 s from above, the body hidden: the pads on the contacts, the margin and the bumper gap (dock.py)
+    n_main, n_det = len(frames), int(5 * FPS)
+    todo = [f for f in range(n_main + n_det) if f % nn == k0 and (only is None or f in only)]
+    det = None
     for c, f in enumerate(todo):
+        if f >= n_main:
+            if det is None:
+                import dock as DK
+                img = DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
+                det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
+                                 "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
+            Image.fromarray(det).save(outd / f"{f:05d}.jpg", quality=92)
+            continue
         s = samples[frames[f]]
         img = sc.frame(s, shot)
         sp = SPEED.get(s.phase, 1.0)
@@ -726,7 +738,7 @@ def render_dock(kind="cad", part=(0, 1), only=None):
         Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
         if c % 40 == 0:
             print(f"dock {kind} part {k0}/{nn}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
-    return len(frames)
+    return n_main + n_det
 
 
 def stills(kind="cad"):

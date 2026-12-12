@@ -181,6 +181,20 @@ def build_cell(cache: dict | None = None) -> Cell:
             m = m.copy().apply_translation((0.0, dy, 0.0))
         cell.items[n] = Item(n, m, e["owner"], e["rgb"], e["opacity"], e["group"], e.get("collide", True))
     rob.P["hub_x"], rob.P["hub_y"] = C["drive_hub"]       # read by rob.drive_poses at call time
+    # the MiR Charge 48V as MiR draws it (the library model: V recess on the left, the plate and its four contacts on
+    # the right), with its plate under the docking line; it replaces the layout's centered box (dock.py, PR 70 ping G)
+    import dock as DK
+    chg = DK.charger_meshes(rob)
+    body = trimesh.util.concatenate([chg[n][0] for n in chg if n not in ("charging_plate", "contacts")])
+    cell.items["charger"] = Item("charger", body, "robotics", chg["body"][1], 1.0, "room",
+                                 label="MiR Charge 48V")
+    # the robot drives over the plate by design (23 mm with its contacts, under the MiR250's 25 to 28 mm ground
+    # clearance): the robot's collision shape is its convex hull, which reaches the floor between the wheels, so the
+    # plate is left out of the collision check and dock.check() tests the clearance instead
+    cell.items["charging_plate"] = Item("charging_plate", chg["charging_plate"][0], "robotics",
+                                        chg["charging_plate"][1], 1.0, "room", collide=False)
+    cell.items["charger_contacts"] = Item("charger_contacts", chg["contacts"][0], "robotics", chg["contacts"][1],
+                                          1.0, "room", collide=False, label="Charging contacts (+, CAN H, CAN L, -)")
     cell.notes.append(f"at-line dock {dy:.0f} mm farther from the enclosure front: arm base axis at y = "
                       f"{cell.sts['mechanical'].dock[1]:.0f} mm (DEC-713)")
 

@@ -15,6 +15,8 @@ Planted faults (each run only on the sequences it touches):
   dock      the robot docks 30 mm deeper into the MiR Charge 48V                                 exact check, S4
   grip      the Hand-E's force limit set to 2 N per finger                                       MuJoCo, S1
   keepout   a 0.6 x 0.4 m cart parked in the charging lane                                      dock check
+  pads      the robot stops 10 mm short of MiR's docked pose (pads off the CAN contacts)         dock check
+  centered  the MiR Charge 48V drawn centered on the docking line (the plate is 192 mm right)    dock check
 """
 from __future__ import annotations
 
@@ -42,7 +44,7 @@ from plan import LIM, plan_all  # noqa: E402
 OUT = CM.OUT_DIR
 FAULTS = {"shuttle": ("exact", ["S2"]), "standoff": ("exact", ["S2"]), "hub": ("exact", ["S2"]),
           "pod_lid": ("exact", ["S2"]), "dock": ("exact", ["S4"]), "grip": ("mujoco", ["S1"]),
-          "keepout": ("dock", [])}
+          "keepout": ("dock", []), "pads": ("dock", []), "centered": ("dock", [])}
 SIM_LIMITS = {"slip_mm": (0.5, "agent-proposed: the carrier may shift at most 0.5 mm in the fingers during a transfer "
                                 "(the hotel pocket's clearance is 1.5 mm per side)"),
               "set_down_mm": (1.0, "agent-proposed: where the simulation sets the carrier down, within 1 mm of the "
@@ -109,34 +111,27 @@ def robot_top_z(robot, arm, s) -> float:
 
 
 def dock_check(cell, extra_obstacle=None, z_top=1300.0) -> dict:
-    """The charging spot: the docked robot's gap to the MiR Charge 48V, the docking lane and side clearances free of
-    anything lower than z_top (the docked robot's highest point plus 100 mm; a wall camera above it doesn't block the
-    floor), the robot's footprint over the plate's contact strips, and the charger camera seeing the docked robot."""
+    """The charging spot, by MiR's rules (dock.py): the robot's four pads on the station's four contacts at the docked
+    pose and at MiR's +/-3 mm docking error, the bumper clear of the station's face, MiR's free space in front of and
+    beside the station kept free of anything lower than z_top (the docked robot's highest point plus 100 mm; a wall
+    camera above it doesn't block the floor), the marker's distance to the walls, the straight docking lane, and the
+    charger camera seeing the docked robot."""
     from shapely.geometry import box as sbox, Point
     import routes as RT
+    import dock as DK
     K = rob.CHG.K
     dock = rob.CHARGER_DOCK
     rx = P["room_x"]
-    front_x = dock[0] + P["mir_length"] / 2
-    gap = (rx - K["depth"]) - front_x
     hw = P["mir_width"] / 2
     lane = sbox(dock[0] - P["mir_length"] / 2 - C["charger_front_clear"], dock[1] - hw - 100.0, rx - K["depth"],
                 dock[1] + hw + 100.0)
-    side = C["charger_side_clear"]
-    sides = [sbox(rx - K["depth"] - 300.0, rob.CHARGER_Y + K["width"] / 2, rx, rob.CHARGER_Y + K["width"] / 2 + side),
-             sbox(rx - K["depth"] - 300.0, rob.CHARGER_Y - K["width"] / 2 - side, rx, rob.CHARGER_Y - K["width"] / 2)]
     polys = RT.footprints(cell, z_max=z_top)
     polys.pop("charger", None)
+    polys.pop("charging_plate", None)
     if extra_obstacle is not None:
         polys["planted_cart"] = extra_obstacle
     in_lane = sorted(n for n, p in polys.items() if p.intersects(lane))
-    in_side = sorted(n for n, p in polys.items() if any(p.intersects(z) for z in sides))
-    # the plate's contact strips (library model: front ends K["contacts_front_x"] from the wall, the long strips
-    # 159.7 mm long) must lie wholly under the docked robot's footprint
-    ln = max(c[1] for c in K["contacts"])
-    contacts_x = (rx - K["contacts_front_x"], rx - K["contacts_front_x"] + ln)
-    rear_x = dock[0] - P["mir_length"] / 2
-    over = (rear_x <= contacts_x[0]) and (front_x >= contacts_x[1]) and abs(dock[1] - rob.CHARGER_Y) <= 1.0
+    mir = DK.check(rob, dock, footprints=polys, thr=CK.THR)
     # charger camera: the docked robot's center inside its field of view
     cam = next(c for c in CAMS if c["name"] == "cam_charger")
     R = CM.look_rot(cam["pos"], cam["look"])
@@ -146,12 +141,20 @@ def dock_check(cell, extra_obstacle=None, z_top=1300.0) -> dict:
     seen = v[2] > 0 and ang_h <= cam["fov"][0] / 2 and ang_v <= cam["fov"][1] / 2
     ext = cell.extinguishers[0]
     ext_clear = Point(ext["xyz"][0], ext["xyz"][1]).distance(lane)
-    ok = gap > CK.THR and not in_lane and not in_side and over and seen and ext_clear > 0
-    return dict(ok=bool(ok), gap_mm=float(gap), lane=[round(float(x)) for x in lane.bounds], lane_blocked_by=in_lane,
-                z_top_mm=float(z_top), contacts_x=[round(float(x), 1) for x in contacts_x],
-                robot_x=[round(float(rear_x), 1), round(float(front_x), 1)],
-                side_clear_mm=side, side_blocked_by=in_side, over_contacts=bool(over), camera_sees_dock=bool(seen),
-                camera_angles_deg=(round(ang_h, 1), round(ang_v, 1)), extinguisher_to_lane_mm=float(ext_clear))
+    ok = mir["ok"] and not in_lane and seen and ext_clear > 0
+    side_blocked = sorted(set(mir["blocked"].get("side_right", []) + mir["blocked"].get("side_left", [])))
+    return dict(ok=bool(ok), gap_mm=mir["bumper_gap_mm"], gap_worst_mm=mir["bumper_gap_worst_mm"],
+                pad_margin_mm=mir["pad_margin_nominal_mm"], pad_margin_worst_mm=mir["pad_margin_worst_mm"],
+                pads=mir["pads"], over_contacts=bool(mir["pad_margin_worst_mm"] > 0),
+                plate_top_mm=mir["plate_top_mm"], underside_over_plate_mm=mir["underside_over_plate_mm"],
+                unit_y=mir["unit_y"], front_space=mir["front_space"],
+                front_blocked_by=mir["blocked"].get("front", []), side_clear_mm=DK.V["side_space"],
+                side_blocked_by=side_blocked, marker_to_wall_mm=[mir["marker_to_wall_right_mm"],
+                                                                  mir["marker_to_wall_left_mm"]],
+                lane=[round(float(x)) for x in lane.bounds], lane_blocked_by=in_lane, z_top_mm=float(z_top),
+                robot_x=[round(float(dock[0] - P["mir_length"] / 2), 1), round(float(dock[0] + P["mir_length"] / 2), 1)],
+                camera_sees_dock=bool(seen), camera_angles_deg=(round(ang_h, 1), round(ang_v, 1)),
+                extinguisher_to_lane_mm=float(ext_clear), mir_limits=mir["limits"], mir_sources=mir["sources"])
 
 
 def dump_atomic(path: Path, obj) -> None:
@@ -194,6 +197,10 @@ def main() -> int:
         PL.HUBS = False
     if fault == "dock":
         rob.CHARGER_DOCK = (rob.CHARGER_DOCK[0] + 30.0, rob.CHARGER_DOCK[1], rob.CHARGER_DOCK[2])
+    if fault == "pads":
+        rob.CHARGER_DOCK = (rob.CHARGER_DOCK[0] - 10.0, rob.CHARGER_DOCK[1], rob.CHARGER_DOCK[2])
+    if fault == "centered":
+        rob.CHARGER_UNIT_Y = rob.CHARGER_Y
     cell = build_cell(cache)
     print(f"cell: {len(cell.items)} items ({time.time() - t0:.0f} s); " + "; ".join(cell.notes), flush=True)
     arm = rob.Arm("ur12e")
@@ -285,7 +292,7 @@ def main() -> int:
         if official:
             dump_atomic(CM.BUILD_DIR / "sim_rec.pkl", dict(rec=sim["rec"], clr=clr, qpos_names=[
                 sim["model"].joint(j).name for j in range(sim["model"].njnt)]))
-    if official or fault == "keepout":
+    if official or kind == "dock":
         import routes as RT
         cart = None
         if fault == "keepout":

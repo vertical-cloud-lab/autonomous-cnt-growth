@@ -26,6 +26,7 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 from cell import C, P, rob
+import dock as DK  # noqa: E402
 
 LIM = {"v": np.radians([120, 120, 180, 180, 180, 180]), "q_lo": np.radians([-360, -360, -180, -360, -360, -360]),
        "q_hi": np.radians([360, 360, 180, 360, 360, 360])}
@@ -58,6 +59,12 @@ def trap(dist: float, v: float, a: float) -> float:
     if dist <= v * v / a:
         return 2 * math.sqrt(dist / a)
     return dist / v + v / a
+
+
+def v_for(T: float, dist: float, a: float) -> float:
+    """The cruise speed that makes a rest-to-rest trapezoid over dist last T (inverse of trap; T >= 2 sqrt(dist/a))."""
+    disc = a * a * T * T - 4.0 * a * dist
+    return dist / T if disc < 0 else (a * T - math.sqrt(disc)) / 2.0
 
 
 def trap_u(t: float, T: float, dist: float, v: float, a: float) -> float:
@@ -175,6 +182,16 @@ class Planner:
             if docking and L > 300:
                 T = trap(L - 300, v, C["mir_a"])
                 Td = 300.0 / C["mir_v_dock"]
+            # MiR's own times for the charging station (dock.py): docking up to 44 s from the entry position, undocking
+            # up to 8 s; the lane is stretched to take them (PR 70, ping G)
+            if docking and name == "charger" and T + Td < DK.V["dock_time"]:
+                k = DK.V["dock_time"] / (T + Td)
+                T, Td = T * k, Td * k
+                v = v_for(T, L - 300 if L > 300 else L, C["mir_a"])
+            if (kind == "lane" and self.at == "charger" and not docking
+                    and math.dist(pts[0][:2], self.docks["charger"][:2]) < 1.0 and T < DK.V["undock_time"]):
+                T = DK.V["undock_time"]
+                v = v_for(T, L, C["mir_a"])
 
             def at_s(s, pts=pts, cum=cum):
                 i = int(np.clip(np.searchsorted(cum, s) - 1, 0, len(pts) - 2))
@@ -188,12 +205,12 @@ class Planner:
                          "drive", caption)
             if Td:
                 self.advance(Td, lambda u, tau, Lm=Lm, L=L: dict(base=at_s(Lm + (L - Lm) * u)), "drive",
-                             caption + " (docking at 0.1 m/s)")
+                             caption + (" (docking onto the contacts; MiR: up to 44 s)" if name == "charger"
+                                        else " (docking at 0.1 m/s)"))
         self.state = replace(self.state, base=self.docks[name])
         self.at = name
-        if name != "charger" or True:
-            self.wait(C["dock_settle"], f"Docked to the {'charger' if name == 'charger' else 'VL-marker'}: "
-                                        f"{caption.split(':')[0]}", "wait", name)
+        if name != "charger":     # MiR's 44 s to dock at the charger includes its settling
+            self.wait(C["dock_settle"], f"Docked to the VL-marker: {caption.split(':')[0]}", "wait", name)
 
     # --- the arm ------------------------------------------------------------------------------------------------
     @staticmethod
@@ -377,7 +394,7 @@ def plan_all(cell, arm=None) -> Planner:
     pod_vias = [(pod_p[0], pod_p[1], pod_p[2] + 160.0), pod_p]
     # ---------------- S1: fresh coupon from the sample hotel to the growth cell ----------------
     pl.seq = "S1"
-    pl.wait(1.0, "S1: undock from the MiR Charge 48V", "wait", "charger")
+    pl.wait(1.0, "S1: charging stops; undock from the MiR Charge 48V", "wait", "charger")
     pl.drive_to("hotel", "S1: drive to the sample hotel")
     pl.wait(C["lid_time"], "Sample hotel: lid opens", "station", "hotel", hotel_lid=1.0)
     fx, fy, fz = pl.hotel_pos(cell.hotel_fresh)
@@ -437,7 +454,7 @@ def plan_all(cell, arm=None) -> Planner:
     # ---------------- S4: docking to charge ----------------
     pl.seq = "S4"
     pl.drive_to("charger", "S4: drive to the MiR Charge 48V")
-    pl.wait(3.0, "Charging contacts engaged (MiR Charge 48V)", "wait", "charger")
+    pl.wait(3.0, "Pads on the contacts; CAN handshake, then charging starts", "wait", "charger")
     return pl
 
 

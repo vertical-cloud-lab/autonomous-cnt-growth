@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 # same folders as cell.py (OUT_DIR) without importing the 3-D cell: CNT_CELL_LAYOUT=lab writes to design/lab-layout
 OUT = (HERE / "out" if __import__("os").environ.get("CNT_CELL_LAYOUT", "pingA") == "pingA"
        else HERE.parents[1] / "lab-layout" / "out" / "cell")
-FAULTS = ["shuttle", "standoff", "hub", "pod_lid", "dock", "grip", "keepout"]
+FAULTS = ["shuttle", "standoff", "hub", "pod_lid", "dock", "grip", "keepout", "pads", "centered"]
 WORKERS = __import__("os").environ.get("CELL_WORKERS", "2")
 
 
@@ -39,6 +39,10 @@ def found(fault: str, r: dict) -> str:
     if fault == "keepout":
         d = r.get("dock", {})
         return f"charging lane blocked by {', '.join(d.get('lane_blocked_by', [])) or 'nothing'}"
+    if fault in ("pads", "centered"):
+        d = r.get("dock", {})
+        return (f"a pad hangs {-d.get('pad_margin_mm', 0):.1f} mm off its contact strip at the docked pose "
+                f"({-d.get('pad_margin_worst_mm', 0):.1f} mm at MiR's worst docking error)")
     return ""
 
 

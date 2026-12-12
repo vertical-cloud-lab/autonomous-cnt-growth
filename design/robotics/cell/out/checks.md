@@ -1,6 +1,6 @@
 # Robot cell checks: the mobile manipulator's four sequences
 
-Written by `report.py` from `results.json` (commit `083a02a`, 2026-12-12). Units are millimeters, seconds and degrees. The plan, the exact check, the MuJoCo run and the renders all use the same samples (10 ms apart).
+Written by `report.py` from `results.json` (commit `d21dda8`, 2026-12-12). Units are millimeters, seconds and degrees. The plan, the exact check, the MuJoCo run and the renders all use the same samples (10 ms apart).
 
 **Result: PASS**.
 
@@ -8,10 +8,10 @@ Written by `report.py` from `results.json` (commit `083a02a`, 2026-12-12). Units
 |---|---|---|---|
 | Reach | pass | 96 IK solves (hubs, approaches, picks and places); worst position error 0.000 mm; shoulder to wrist at most 877 mm | under 1125 mm (95 % of the upper arm plus forearm, UR12e-1300 kinematics); errors under 0.1 mm and 0.1 deg |
 | Joint limits | pass | smallest margin to a hardware limit 21 deg; fastest joint at 60 % of its limit | UR12e-1300: +/-360 deg (elbow +/-180), 120 deg/s base and shoulder, 180 deg/s elbow and wrists (tech sheet) |
-| Exact collision check | pass | 4,403 of 41,977 samples checked (352,341 distance queries), the rest covered by a continuous bound; 0 failing pairs, 0 unresolved intervals; closest approach S1 2.3, S2 2.3, S3 2.3, S4 12.8 | 1.5 mm between any robot part and anything in the cell (DAL's motion-replay threshold); the carrier may touch only the surface it is set on |
+| Exact collision check | pass | 4,779 of 45,728 samples checked (381,668 distance queries), the rest covered by a continuous bound; 0 failing pairs, 0 unresolved intervals; closest approach S1 2.3, S2 2.3, S3 2.3, S4 12.4 | 1.5 mm between any robot part and anything in the cell (DAL's motion-replay threshold); the carrier may touch only the surface it is set on |
 | Keep-outs (REQ-704) | pass | closest robot part to the growth enclosure: 23 mm (wrist 3, S1); the gas cabinet: 1723 mm (MiR250 base, S1) | growth enclosure 20 mm, gas cabinet 500 mm (REQ-704) |
-| MuJoCo simulation | pass | carrier slip in the fingers at most 0.41 mm; set down within 0.37 mm of the plan; resting in the pod and hotel pockets within 1.76 mm per axis; joint torque at most 9 % of its limit | slip 0.5 mm, set-down 1.0 mm (agent-proposed); in a pocket 2.0 mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e torque limits 330, 330, 150, 56, 56, 56 N m |
-| Charging spot | pass | docked 13 mm from the MiR Charge 48V; lane 2013 x 780 mm clear; 550 mm free each side; robot over the plate's contacts: yes; charger camera sees the docked robot: yes | MiR: free space in front of and beside the station (550 mm each side, as byu-vcl's warehouse used); gap over 1.5 mm |
+| MuJoCo simulation | pass | carrier slip in the fingers at most 0.41 mm; set down within 0.34 mm of the plan; resting in the pod and hotel pockets within 1.76 mm per axis; joint torque at most 9 % of its limit | slip 0.5 mm, set-down 1.0 mm (agent-proposed); in a pocket 2.0 mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e torque limits 330, 330, 150, 56, 56, 56 N m |
+| Charging spot (MiR's rules) | pass | the four pads under the MiR250's front rest on the station's four contacts, at least 5.4 mm inside each strip's edge, and 2.4 mm at MiR's worst docking error; front bumper 12.6 mm from the station's face (9.6 mm at worst); the plate with its contacts 23 mm high under the robot's 25 mm ground clearance (2 mm to spare; the plate's thickness is an estimate); free space 2800 mm in front and 550 mm each side: clear; marker 1427 and 3573 mm from the walls to its right and left; charger camera sees the docked robot: yes | MiR250 Specifications (2023): docking to a VL-marker +/-3 mm in x and y (p. 4); 2800 mm in front of chargers (p. 5); 550 mm to the sides (p. 8); 700 and 350 mm to walls right and left of the marker (p. 7); ground clearance 25 to 28 mm (p. 1); bumper gap over 1.5 mm |
 | Consumables routes (people) | pass | 8 of 8 routes have a path at the clear width they need (table below) | 711 mm on foot (OSHA 1910.37(a)(3)); 860 mm with a cylinder hand truck (agent-proposed) |
 | Extinguisher distance | pass | farthest walk to an extinguisher 7.0 m | 9.1 m: NFPA 10 Table 6.3.1.1, a 10-B unit in an ordinary Class B hazard |
 | Planted faults | pass | 7 of 7 planted faults caught (table below) | each must make its check fail |
@@ -22,13 +22,13 @@ Plan time from the first motion of a sequence to its last. "Robot" counts drivin
 
 | Sequence | Total | Robot | Driving | Arm | Gripping | Stations | Waits |
 |---|---|---|---|---|---|---|---|
-| S1 fresh coupon: hotel to growth tray | 118.9 | 105.9 | 70.8 | 24.9 | 1.2 | 12.0 | 10.0 |
+| S1 fresh coupon: hotel to growth tray | 122.1 | 109.1 | 74.1 | 24.9 | 1.2 | 12.0 | 10.0 |
 | S2 grown forest: growth tray to the at-line indenter | 135.9 | 107.0 | 32.2 | 66.4 | 2.4 | 26.9 | 8.0 |
 | S3 unloading: tested forest to the hotel archive | 126.5 | 111.6 | 34.4 | 68.8 | 2.4 | 12.9 | 8.0 |
-| S4 docking to charge | 38.0 | 35.0 | 32.0 | 0.0 | 0.0 | 0.0 | 6.0 |
-| All four | 419.3 | 359.5 | | | | | |
+| S4 docking to charge | 72.2 | 69.2 | 69.2 | 0.0 | 0.0 | 0.0 | 3.0 |
+| All four | 456.8 | 397.0 | | | | | |
 
-REQ-310 asks for a run every 45 min; the robot's share of one run (S1 to S4) is 6.0 min of robot time, so transfers are not what limits the run rate. Speeds are agent-proposed and inside the makers' limits (results.json, params).
+REQ-310 asks for a run every 45 min; the robot's share of one run (S1 to S4) is 6.6 min of robot time, so transfers are not what limits the run rate. Speeds are agent-proposed and inside the makers' limits (results.json, params).
 
 ## Joint limits
 
@@ -49,37 +49,37 @@ The 20 closest approaches over all four sequences, one row per robot part and ce
 
 | mm | Sequence | Robot part | Nearest item | t (s) | Step |
 |---|---|---|---|---|---|
-| 2.3 | S2 | finger | `self:transport_pod_open` | 156.0 | Transport pod on the deck: place |
-| 2.3 | S1 | finger | `hotel_rack` | 53.1 | Sample hotel (fresh coupon on its carrier): pick |
-| 2.3 | S3 | finger | `hotel_rack` | 371.4 | Sample hotel, archive pocket: place |
-| 2.3 | S2 | finger | `self:transport_pod_open` | 217.3 | Transport pod on the deck: pick |
-| 2.3 | S3 | finger | `self:transport_pod_open` | 355.4 | Transport pod on the deck: pick |
-| 2.3 | S3 | finger | `self:transport_pod_open` | 291.9 | Transport pod on the deck: place |
-| 2.3 | S1 | finger | `hotel_rack` | 52.9 | Sample hotel (fresh coupon on its carrier): pick |
-| 2.3 | S1 | finger | `pads_growth` | 105.6 | Growth load-lock tray: place |
-| 2.3 | S1 | finger | `pads_growth` | 105.6 | Growth load-lock tray: place |
-| 2.3 | S2 | finger | `pads_growth` | 135.4 | Growth load-lock tray (grown forest): pick |
-| 2.3 | S2 | finger | `pads_growth` | 135.4 | Growth load-lock tray (grown forest): pick |
-| 2.3 | S3 | finger | `hotel_rack` | 371.3 | Sample hotel, archive pocket: place |
-| 4.0 | S1 | finger | `loadlock_tray` | 105.7 | Growth load-lock tray: place |
-| 4.0 | S1 | finger | `loadlock_tray` | 105.7 | Growth load-lock tray: place |
-| 4.0 | S2 | finger | `loadlock_tray` | 135.1 | Growth load-lock tray (grown forest): pick |
-| 4.0 | S2 | finger | `loadlock_tray` | 135.1 | Growth load-lock tray (grown forest): pick |
-| 4.4 | S2 | finger | `shuttle:seat_block` | 238.0 | Custom at-line indenter, shuttle at the load position: place |
-| 4.4 | S2 | finger | `shuttle:seat_block` | 238.0 | Custom at-line indenter, shuttle at the load position: place |
-| 4.4 | S3 | finger | `shuttle:seat_block` | 274.7 | Custom at-line indenter (tested forest): pick |
-| 4.4 | S3 | finger | `shuttle:seat_block` | 274.9 | Custom at-line indenter (tested forest): pick |
+| 2.3 | S2 | finger | `self:transport_pod_open` | 159.3 | Transport pod on the deck: place |
+| 2.3 | S1 | finger | `hotel_rack` | 56.4 | Sample hotel (fresh coupon on its carrier): pick |
+| 2.3 | S3 | finger | `hotel_rack` | 374.6 | Sample hotel, archive pocket: place |
+| 2.3 | S2 | finger | `self:transport_pod_open` | 220.6 | Transport pod on the deck: pick |
+| 2.3 | S3 | finger | `self:transport_pod_open` | 358.4 | Transport pod on the deck: pick |
+| 2.3 | S3 | finger | `self:transport_pod_open` | 358.6 | Transport pod on the deck: pick |
+| 2.3 | S1 | finger | `hotel_rack` | 56.1 | Sample hotel (fresh coupon on its carrier): pick |
+| 2.3 | S1 | finger | `pads_growth` | 108.8 | Growth load-lock tray: place |
+| 2.3 | S1 | finger | `pads_growth` | 108.8 | Growth load-lock tray: place |
+| 2.3 | S2 | finger | `pads_growth` | 138.7 | Growth load-lock tray (grown forest): pick |
+| 2.3 | S2 | finger | `pads_growth` | 138.7 | Growth load-lock tray (grown forest): pick |
+| 2.3 | S3 | finger | `hotel_rack` | 374.6 | Sample hotel, archive pocket: place |
+| 4.0 | S1 | finger | `loadlock_tray` | 109.0 | Growth load-lock tray: place |
+| 4.0 | S1 | finger | `loadlock_tray` | 109.0 | Growth load-lock tray: place |
+| 4.0 | S2 | finger | `loadlock_tray` | 138.4 | Growth load-lock tray (grown forest): pick |
+| 4.0 | S2 | finger | `loadlock_tray` | 138.4 | Growth load-lock tray (grown forest): pick |
+| 4.4 | S2 | finger | `shuttle:seat_block` | 241.2 | Custom at-line indenter, shuttle at the load position: place |
+| 4.4 | S2 | finger | `shuttle:seat_block` | 241.2 | Custom at-line indenter, shuttle at the load position: place |
+| 4.4 | S3 | finger | `shuttle:seat_block` | 278.0 | Custom at-line indenter (tested forest): pick |
+| 4.4 | S3 | finger | `shuttle:seat_block` | 278.1 | Custom at-line indenter (tested forest): pick |
 
 ## MuJoCo
 
-MuJoCo 4.1.0, 1048 geoms (1005 meshes), 420 s simulated at 1 ms in 4 min. The MiR250's x, y and heading, the six UR joints, the two fingers, the growth tray and the at-line shuttle are position servos tracking the plan; the carrier is a free body held by the fingers' PEEK V-inserts in its two 90 deg side notches (as drawn; the servo limits the grip to 60 N per finger, friction 0.6) and set on pads, pockets (walls as drawn, 1.5 mm clearance per side) and seats by contact.
+MuJoCo 4.1.0, 1051 geoms (1008 meshes), 457 s simulated at 1 ms in 8 min. The MiR250's x, y and heading, the six UR joints, the two fingers, the growth tray and the at-line shuttle are position servos tracking the plan; the carrier is a free body held by the fingers' PEEK V-inserts in its two 90 deg side notches (as drawn; the servo limits the grip to 60 N per finger, friction 0.6) and set on pads, pockets (walls as drawn, 1.5 mm clearance per side) and seats by contact.
 
 | Sequence | Carrier slip in the fingers (mm) | Set-down vs. plan (mm) | Resting in a pocket, per axis (mm) | Closest approach, convex hulls (mm) |
 |---|---|---|---|---|
-| S1 fresh coupon: hotel to growth tray | 0.41 | 0.37 (tray) | 0.13 (hotel) | 9.1 |
-| S2 grown forest: growth tray to the at-line indenter | 0.20 | 0.34 (seat) | 1.76 (pod) | 23.3 |
-| S3 unloading: tested forest to the hotel archive | 0.21 | 0.24 (pod) | 1.75 (pod) | 9.1 |
-| S4 docking to charge | n/a | n/a | 0.14 (hotel) | 12.2 |
+| S1 fresh coupon: hotel to growth tray | 0.41 | 0.33 (tray) | 0.09 (hotel) | 9.0 |
+| S2 grown forest: growth tray to the at-line indenter | 0.20 | 0.34 (seat) | 1.75 (pod) | 22.9 |
+| S3 unloading: tested forest to the hotel archive | 0.21 | 0.27 (pod) | 1.76 (pod) | 9.1 |
+| S4 docking to charge | n/a | n/a | 0.14 (hotel) | 12.3 |
 
 Tracking: base within 0.79 mm and 0.03 deg of the plan, joints within 0.09 deg. Torques at most 16, 14, 4, 2, 0, 5 N m (limits 330, 330, 150, 56, 56, 56). MuJoCo measures distance between convex hulls, so its clearances are lower bounds of the exact ones; near a pocket or a tray the hull of a part with a notch or a relief reads as touching.
 
