@@ -70,7 +70,8 @@ def _box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0).translate(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
 
 
-def parts() -> dict:
+def parts(markings: bool = False) -> dict:
+    """Named solids {name: (Workplane, color)}; markings=True adds MiR's gray wordmark printed on the front face."""
     import math
     import cadquery as cq
     D, Wd, H, bh = K["body_depth"], K["width"], K["height"], K["base_h"]
@@ -128,14 +129,37 @@ def parts() -> dict:
         c = _box(x1 - ln, x1, K["plate_y"] + yr - wd / 2, K["plate_y"] + yr + wd / 2, pt - 0.5, pt + 1.0)
         con = c if con is None else con.union(c)
     out["contacts"] = (con, "#c87533")
+    if markings:
+        out["logo"] = (_logo(), LOGO["color"])
     return out
 
 
-def build(source: str = "drawing"):
+# MiR's wordmark printed in gray on the front face, right of the VL-marker window: traced from MiR's product render
+# (charger-48v.png), rectified onto the front face by a homography from five corners of the face and the window
+# (residuals 0.6 mm or less); 178 x 80 mm, its bottom-left corner at y 24.9, z 184.2 (+/-2 mm); print as a 0.02 mm ink
+# layer so a renderer can color it (part.yaml reconstruction)
+LOGO = dict(y0=24.9, z0=184.2, height=80.0, color="#9d9fa1")
+
+
+def _logo():
+    import sys
+    from pathlib import Path
+    std = str(Path(__file__).resolve().parents[2] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import cadquery as cq
+    import logos
+    import markings as M
+    faces = logos.mir(LOGO["height"])
+    ink = M.printed(faces, (K["body_depth"], LOGO["y0"], LOGO["z0"]), (1, 0, 0), (0, 1, 0))
+    return cq.Workplane("XY").newObject([ink])
+
+
+def build(source: str = "drawing", markings: bool = False):
     """The charger as one solid. `source` takes the library's build("drawing") call (check_dimensions.py and the other
-    library tools); there is no vendor CAD, so it is always this reconstruction."""
+    library tools); there is no vendor CAD, so it is always this reconstruction. markings=True adds MiR's wordmark."""
     body = None
-    for _n, (s, _c) in parts().items():
+    for _n, (s, _c) in parts(markings=markings).items():
         body = s if body is None else body.union(s)
     return body
 

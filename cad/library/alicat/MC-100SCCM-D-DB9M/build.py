@@ -17,9 +17,10 @@ drawing = _mc.build
 datums = _mc.datums
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", markings: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. markings=True adds Alicat's
+    printed mark on the face plate (../_mc.py, part.yaml reconstruction)."""
+    return S.lib_build(HERE, (lambda: _mc.build(markings=True)) if markings else drawing, source)
 
 
 DATUMS = datums()

@@ -258,7 +258,7 @@ features:
   xp_head_housing_tip_and_objective: {source: 'S8, S10 1:24-1:56', confidence: low}
   xy_stage_slide_plate_riser: {source: 'S10 1:01-1:03', confidence: low}
   sample_tray_pucks_reference_screws_knob: {source: 'S10 1:05, S12', confidence: low}
-  not_modeled: controller electronics in the lower bay, cables, the lid's inner liner, tile grid pattern, labels and logos, rear panel connectors (no source shows the rear)
+  not_modeled: controller electronics in the lower bay, cables, the lid's inner liner, tile grid pattern, labels, rear panel connectors (no source shows the rear); KLA's logo and the model name only with build_parts(markings=True) (see reconstruction)
 conflicts: {depth: 'KLA''s renders disagree on the depth: the fit without S1 gives 854 mm, with it 885 (total 1-sigma 16 mm, 1.83 %).
     The real instrument''s rear-right edge in KLA''s video (beside the operator''s head) favors 899 to 907 mm, but only by moving the
     clip''s focal length 6 to 8 % off its SfM self-calibration (crosschecks.yaml). Not resolvable from public images; vendor question
@@ -466,3 +466,18 @@ files: {build.py: 'parametric model, datums and self-checks (python build.py --c
     fitted to KLA''s open render (S1): compare with S1 by eye', fit/: 'joint fit, SfM, validation and cross-checks (fit/README.md)',
   RECONSTRUCTION.md: 'how this part was reconstructed, what is pinned down and what is guessed', vendor-questions.md: draft questions
     to add to outreach/vendors/13-kla-nano-indenter.txt (not sent)}
+reconstruction:
+- feature: 'KLA logo on the lid''s slant (markings=True): wordmark K L A in 7 mm strokes (the A without a crossbar), a square of four purple quarters with
+    a 6 mm white cross, INSTRUMENTS in bold italic'
+  value_mm: 'slant frame u = x, v up the slant from the lip-slant crease (z 1310): letters x -170 to 39.5, v 176 to 246; square x 55.5 to 129.5, v 176 to
+    250; INSTRUMENTS x -157.5 to 86.5, baseline v 118, cap 27; printed 0.02 thick; colors sampled on the render (#45237c letters, #9911c5 square)'
+  source: S2c, KLA's closed render https://www.kla.com/wp-content/uploads/g200x-closed.jpg (620 x 450), rectified onto the slant and the lip through the
+    S2c camera in fit/fit_result.yaml at 2 px/mm
+  confidence: 'medium (position and size +- 2 to 3 mm: the render''s pixel is about 5 mm); low (stroke shapes; INSTRUMENTS set in Liberation Sans Bold Italic
+    fitted to the width)'
+- feature: 'Model name under the window (markings=True): Nano Indenter(R) G200X'
+  value_mm: 'lip frame u = x, v = z - 887: Nano Indenter x -253 to 47, G200X x 90 to 212.5, baseline v 143 (z 1030), cap 20.5; registered mark 10.5 tall
+    at x 57.5 to 70, v 155 to 165.5; printed 0.02 thick'
+  source: S2c, KLA's closed render https://www.kla.com/wp-content/uploads/g200x-closed.jpg (620 x 450), rectified onto the slant and the lip through the
+    S2c camera in fit/fit_result.yaml at 2 px/mm
+  confidence: 'medium (+- 2 to 3 mm); low (typeface: Liberation Sans Bold fitted to the measured widths)'
