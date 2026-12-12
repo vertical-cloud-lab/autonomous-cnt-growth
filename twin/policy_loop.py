@@ -17,7 +17,8 @@ in the same record format, for tests. Child 2's truth (``twin/truth_growth.py``)
 Scoring (the evaluator sees the truth; the policies never do): after each decision a common recommender (an exact
 GP on the final heights, the same for every arm, seeded per seed and decision) names the tested stripe with the
 highest posterior mean; its true height over the true maximum is the simple-regret curve. The best single observed
-stripe is scored too.
+stripe is scored too. The same GP's error on 512 held-out recipes (RMSE of ln(H + 1), all and forests over 50 um,
+and 90 % coverage) scores the dataset each arm has built.
 """
 from __future__ import annotations
 
@@ -127,13 +128,34 @@ LABS = {"stub": StubLab, "virtual": VirtualLab}
 
 # ------------------------------------------------------------------ the common recommender
 def recommend_common(data, seed, k):
-    """The tested stripe with the highest posterior mean of an exact GP on the final heights (seeded per decision)."""
+    """The tested stripe with the highest posterior mean of an exact GP on the final heights (seeded per decision),
+    and that GP (None before two runs of data)."""
     Ue, ye = data.get("Uend"), data.get("yend")
     if len(ye) < 2 * S.N_STRIPES:
-        return data.best_observed()[0]
+        return data.best_observed()[0], None
     gp = S.ExactGP(n_fit_max=600, n_cond_max=3000).fit(Ue, ye, S.derive_seed(seed, 777, k))
     mu, _ = gp.predict(Ue)
-    return Ue[int(np.argmax(mu))]
+    return Ue[int(np.argmax(mu))], gp
+
+
+def test_set(L, n=512, seed=777):
+    """Held-out recipes (scrambled Sobol, as the campaign run's test_set) and their true ln(H + 1)."""
+    from scipy.stats import qmc
+    U = qmc.Sobol(S.D, scramble=True, seed=seed).random(n)
+    H = L.truth_height(U)
+    return U, np.log(H + 1.0), H > 50.0
+
+
+def model_error(gp, Ut, yt, forest):
+    """RMSE of ln(H + 1) of the common GP on the held-out recipes (all, and forests over 50 um), and its 90 %
+    interval coverage: how good a dataset the arm has built, scored the same way for every arm."""
+    if gp is None:
+        return dict(rmse=None, rmse_forest=None, cover90=None)
+    mu, sd = gp.predict(Ut, noise=False)
+    err = mu - yt
+    z = err / np.maximum(sd, 1e-9)
+    return dict(rmse=float(np.sqrt(np.mean(err ** 2))), rmse_forest=float(np.sqrt(np.mean(err[forest] ** 2))),
+                cover90=float(np.mean(np.abs(z) < 1.645)))
 
 
 # ------------------------------------------------------------------ one campaign
@@ -151,6 +173,7 @@ def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_ever
         budget_fn = lambda n_done: b  # noqa: E731
     hist = []
     ev = S.Data(insitu=False)
+    Ut, yt, forest = test_set(L)
     curve, decisions = [], []
     t_pol = 0.0
     k = 0
@@ -169,12 +192,12 @@ def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_ever
         decisions.append(dict(k=k, n=len(props), fidelity=[p["fidelity"] for p in props],
                               why=props[0]["why"][:120]))
         if k % recommend_every == 0 or len(hist) >= n_runs:
-            u_rec = recommend_common(ev, seed, k)
+            u_rec, gp = recommend_common(ev, seed, k)
             u_obs, _ = ev.best_observed()
             h_rec = float(L.truth_height(u_rec[None])[0]) if u_rec is not None else 0.0
             h_obs = float(L.truth_height(u_obs[None])[0]) if u_obs is not None else 0.0
             curve.append(dict(n_runs=len(hist), n_indent=ev.n_indent, cell_min=round(ev.cell_min, 1),
-                              rec_frac=h_rec / Hmax, obs_frac=h_obs / Hmax))
+                              rec_frac=h_rec / Hmax, obs_frac=h_obs / Hmax, **model_error(gp, Ut, yt, forest)))
             if log:
                 print(f"{policy} s{seed} k{k} runs {len(hist)} rec {h_rec / Hmax:.3f} obs {h_obs / Hmax:.3f} "
                       f"{time.time() - t0:.0f}s", file=log, flush=True)

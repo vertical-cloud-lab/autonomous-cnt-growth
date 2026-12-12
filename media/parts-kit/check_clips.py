@@ -30,10 +30,20 @@ def probe(mp4: Path) -> dict:
                 frames=int(st["nb_read_packets"]), seconds=round(float(j["format"]["duration"]), 1))
 
 
-def cost_md() -> dict:
-    """module -> (lines, low, high) from bom/cost.md's 'By module' table."""
+def bom_commit() -> str | None:
+    """The commit of bom/bom.csv the clips were rendered from (out/full/steps.json), if the full cut has run."""
+    f = HERE / "out" / "full" / "steps.json"
+    return json.loads(f.read_text()).get("bom_commit") if f.exists() else None
+
+
+def cost_md(commit: str | None = None) -> dict:
+    """module -> (lines, low, high) from bom/cost.md's 'By module' table, at `commit` when given (the BOM the clips
+    show; sibling runs keep adding lines to the BOM after a render), else in the working tree."""
+    import subprocess
+    text = (subprocess.run(["git", "show", f"{commit}:bom/cost.md"], cwd=ROOT, capture_output=True, text=True,
+                           check=True).stdout if commit else (ROOT / "bom" / "cost.md").read_text())
     out = {}
-    for ln in (ROOT / "bom" / "cost.md").read_text().splitlines():
+    for ln in text.splitlines():
         m = re.match(r"\|\s*([a-z-]+)\s*\|.*\|\s*(\d+)\s*\|\s*\$([\d,]+) to \$([\d,]+)\s*\|", ln)
         if m:
             out[m.group(1)] = (int(m.group(2)), float(m.group(3).replace(",", "")), float(m.group(4).replace(",", "")))
@@ -43,7 +53,9 @@ def cost_md() -> dict:
 def main() -> int:
     import kit_data as KD
     kit = json.loads((HERE / "out" / "kit.json").read_text())
-    cm = cost_md()
+    bc = bom_commit()
+    cm = cost_md(bc)
+    print(f"bom/cost.md at {bc or 'the working tree'}")
     rows, ok = [], True
     for slug in list(KD.KITS) + ["full"]:
         mp4 = HERE / "out" / slug / f"{slug}.mp4"
