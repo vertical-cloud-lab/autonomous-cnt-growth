@@ -56,8 +56,8 @@ def main():
     others = [win[m][860.0] for m in ("aramco3", "norinaga")] + [win[m][1040.0] for m in ("aramco3", "norinaga")]
     o_lo, o_hi = min(others), max(others)
 
-    fig, ax = S.frame(f"The preheater makes the methane of Plata's growth runs at settings of "
-                      f"{t_lo:.0f} to {t_hi:.0f} °C",
+    fig, ax = S.frame(f"Set to {t_lo:.0f} to {t_hi:.0f} °C, the preheater makes the methane levels Plata "
+                      f"measured in growth runs",
                       tag="SIMULATED, gas chemistry of the preheater (run 3), not validated",
                       rect=(0.17, 0.20, 0.56, 0.55))
     ax.set_yscale("log")

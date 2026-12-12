@@ -1,5 +1,5 @@
 {
- "title": "The hardest step the MD sees needs 0.32 eV; forest growth needs 1.0 to 2.8 eV",
+ "title": "The hardest step in the atom-scale simulation needs 0.32 eV; forest growth needs 1.0 to 2.8 eV",
  "tag": "SIMULATED, reactive MD on an Fe65 particle (run 8), trends only",
  "size": "full",
  "name": "md_activation",
@@ -69,6 +69,6 @@
   1920,
   1080
  ],
- "built_at_commit": "64bc9a6",
+ "built_at_commit": "2eedc2b",
  "checks": "pass"
 }

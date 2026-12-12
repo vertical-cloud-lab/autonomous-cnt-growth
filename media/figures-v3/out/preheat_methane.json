@@ -1,5 +1,5 @@
 {
- "title": "The preheater makes the methane of Plata's growth runs at settings of 744 to 792 °C",
+ "title": "Set to 744 to 792 °C, the preheater makes the methane levels Plata measured in growth runs",
  "tag": "SIMULATED, gas chemistry of the preheater (run 3), not validated",
  "size": "full",
  "name": "preheat_methane",
@@ -74,6 +74,6 @@
   1920,
   1080
  ],
- "built_at_commit": "777b1c5",
+ "built_at_commit": "2eedc2b",
  "checks": "pass"
 }

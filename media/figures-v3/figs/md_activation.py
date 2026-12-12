@@ -108,7 +108,7 @@ def main():
             ("ch_scission", "C–H bonds break", S.GRAY),
             ("full_dehydrogenation", "C loses its last H", S.EMPH)]
     top = fit["full_dehydrogenation"]
-    fig, ax = S.frame(f"The hardest step the MD sees needs {top['Ea_eV']:.2f} eV; forest growth needs "
+    fig, ax = S.frame(f"The hardest step in the atom-scale simulation needs {top['Ea_eV']:.2f} eV; forest growth needs "
                       f"{GROWTH_EV[0]:.1f} to {GROWTH_EV[1]:.1f} eV",
                       tag="SIMULATED, reactive MD on an Fe65 particle (run 8), trends only",
                       rect=(0.36, 0.22, 0.60, 0.46))
