@@ -176,6 +176,9 @@ exception).
   works in its own folder, `~/cnt_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree:
   `git -C ~/autonomous-cnt-growth worktree add -q --detach <folder>/repo <commit>`. Never check out a branch in the shared clone or change another session's folder; shared installs
   (environments, downloads) stay where they are.
+- While another run is still pushing to a PR, post the `@claude-orc` ping on its issue instead: the Claude action won't
+  start a PR run once commits land after the ping, so a slow approval ends it. Start the ORC session's branch from the
+  PR's head and merge it into the PR afterwards.
 - What byu-vcl's first run found (2026-12-06): CPU jobs with no constraint land on partition `m8` (older Intel Xeons);
   `CONSTRAINT=zen3` asks for the AMD nodes on `m12`. GPU jobs ran on `m13l` (NVIDIA L40S, 46 GB), whose nodes have
   NVIDIA's Vulkan and EGL drivers. Set no QOS and let ORC choose: the `test` QOS takes at most 3 submitted jobs per
