@@ -80,18 +80,18 @@
      "feed_mm_min": 1143.0,
      "kind": "outline",
      "safe_z": 79.2,
-     "freecad_cycle_time": "00:16:09",
-     "commands": 3087,
-     "cut_min": 8.84,
-     "rapid_min": 0.29
+     "freecad_cycle_time": "00:15:00",
+     "commands": 3077,
+     "cut_min": 8.27,
+     "rapid_min": 0.28
     }
    ],
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 13.95,
-   "rapid_min": 0.31,
-   "total_min": 14.26
+   "cut_min": 13.38,
+   "rapid_min": 0.29,
+   "total_min": 13.68
   },
   {
    "setup": "FP-07_B",

@@ -56,12 +56,12 @@
     -6.0,
     69.0,
     31.75,
-    15.82
+    15.875
    ],
    "gcode": "gcode/FP-24_A.ngc",
    "ops": [
     {
-     "label": "Face top 9.82 to z 8.82",
+     "label": "Face top 9.88 to z 8.82",
      "tool": 1,
      "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
      "rpm": 3000,
@@ -79,9 +79,9 @@
      "rpm": 8100,
      "feed_mm_min": 925.8,
      "kind": "outline",
-     "safe_z": 12.819999999999993,
+     "safe_z": 12.875,
      "freecad_cycle_time": "00:01:42",
-     "commands": 380,
+     "commands": 378,
      "cut_min": 1.22,
      "rapid_min": 0.02
     },
@@ -206,10 +206,10 @@
    "stock_box_setup": [
     -1.5,
     -29.335,
-    -9.82,
+    -9.875,
     69.0,
     31.75,
-    15.82
+    15.875
    ],
    "gcode": "gcode/FP-24_B.ngc",
    "ops": [
@@ -281,7 +281,7 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 0.2,
+   "cut_min": 0.19,
    "rapid_min": 0.01,
    "total_min": 0.2
   }
@@ -355,10 +355,10 @@
   -2.415,
   29.335,
   -6.0,
-  9.82
+  9.875
  ],
  "plate": false,
- "stock": "6061 bar 3/8 x 1-1/4 in. (G93b)",
+ "stock": "6061 bar 5/8 x 1-1/4 in. (G93b)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {

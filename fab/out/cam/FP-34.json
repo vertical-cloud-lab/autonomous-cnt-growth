@@ -53,10 +53,10 @@
    "stock_box_setup": [
     -1.5,
     -2.525,
-    -6.0,
+    -5.875,
     45.0,
     19.05,
-    16.0
+    15.875
    ],
    "gcode": "gcode/FP-34_A.ngc",
    "ops": [
@@ -86,23 +86,8 @@
      "rapid_min": 0.01
     },
     {
-     "label": "Drill \u00d85.00 for M6 tap at 8.0 7.0, z 4.60 to -0.50",
-     "tool": 20,
-     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
-     "rpm": 8100,
-     "feed_mm_min": 1012.5,
-     "kind": "drill",
-     "holes": 1,
-     "thread": "M6",
-     "tap_depth": 3.6,
-     "freecad_cycle_time": "00:00:02",
-     "commands": 9,
-     "cut_min": 0.01,
-     "rapid_min": 0.0
-    },
-    {
      "label": "Drill \u00d83.70 at 8.0 7.0, z 9.00 to 3.49",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "3.70 mm drill, jobber (41 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 753.3,
@@ -117,7 +102,7 @@
     },
     {
      "label": "Drill \u00d82.85 for 6-32 tap at 34.7 7.0, z 9.00 to -1.35",
-     "tool": 22,
+     "tool": 21,
      "tool_name": "2.85 mm drill, jobber (34 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 575.1,
@@ -132,11 +117,11 @@
     }
    ],
    "errors": [],
-   "tool_changes": 5,
-   "taps": 2,
-   "cut_min": 0.84,
+   "tool_changes": 4,
+   "taps": 1,
+   "cut_min": 0.83,
    "rapid_min": 0.02,
-   "total_min": 0.86
+   "total_min": 0.85
   },
   {
    "setup": "FP-34_B",
@@ -164,12 +149,12 @@
     -10.0,
     45.0,
     19.05,
-    16.0
+    15.875
    ],
    "gcode": "gcode/FP-34_B.ngc",
    "ops": [
     {
-     "label": "Face top 6.00 to z 0.00",
+     "label": "Face top 5.87 to z 0.00",
      "tool": 1,
      "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
      "rpm": 3000,
@@ -189,17 +174,32 @@
      "kind": "step",
      "corner_r": null,
      "freecad_cycle_time": "00:00:16",
-     "commands": 35,
-     "cut_min": 0.18,
+     "commands": 20,
+     "cut_min": 0.15,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at 8.0 -7.0, z -1.00 to -6.10",
+     "tool": 22,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1012.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.6,
+     "freecad_cycle_time": "00:00:02",
+     "commands": 9,
+     "cut_min": 0.01,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
-   "tool_changes": 2,
-   "taps": 0,
-   "cut_min": 0.18,
+   "tool_changes": 3,
+   "taps": 1,
+   "cut_min": 0.16,
    "rapid_min": 0.0,
-   "total_min": 0.19
+   "total_min": 0.16
   }
  ],
  "holes": [
@@ -234,17 +234,19 @@
    "thread": "M6"
   }
  ],
- "notes": [],
+ "notes": [
+  "held on a 5.9 mm skin: the bar leaves no room for 6 mm"
+ ],
  "stock_part": [
   -1.5,
   43.5,
   -2.525,
   16.525,
-  -6.0,
+  -5.875,
   10.0
  ],
  "plate": false,
- "stock": "6061 bar 1/2 x 3/4 in. (M12)",
+ "stock": "6061 bar 5/8 x 3/4 in. (M12)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {
@@ -269,16 +271,6 @@
    "edge": 25.4
   },
   "T20": {
-   "name": "5.00 mm drill, jobber (53 mm flutes)",
-   "shape": "drill",
-   "d": 5.0,
-   "rpm": 8100,
-   "mm_rev": 0.125,
-   "length": 59.0,
-   "edge": 53.0,
-   "angle": 118.0
-  },
-  "T21": {
    "name": "3.70 mm drill, jobber (41 mm flutes)",
    "shape": "drill",
    "d": 3.7,
@@ -288,7 +280,7 @@
    "edge": 41.300000000000004,
    "angle": 118.0
   },
-  "T22": {
+  "T21": {
    "name": "2.85 mm drill, jobber (34 mm flutes)",
    "shape": "drill",
    "d": 2.85,
@@ -296,6 +288,16 @@
    "mm_rev": 0.071,
    "length": 39.650000000000006,
    "edge": 33.650000000000006,
+   "angle": 118.0
+  },
+  "T22": {
+   "name": "5.00 mm drill, jobber (53 mm flutes)",
+   "shape": "drill",
+   "d": 5.0,
+   "rpm": 8100,
+   "mm_rev": 0.125,
+   "length": 59.0,
+   "edge": 53.0,
    "angle": 118.0
   }
  }

@@ -48,6 +48,8 @@ REGION_OF = {
 
 # element sizes in mm (linear tets): stage hot parts, gas at the stage, the jet, the plume, glass, mid parts, posts, far
 LEVELS = {
+    "xcoarse": dict(h_hot=1.7, h_stage_gas=2.25, h_jet=3.4, h_plume=5.0, h_glass=5.6, h_mid=4.2, h_post=7.0, h_far=11.0,
+                    h_bore=3.1, grad=0.30),
     "coarse": dict(h_hot=1.2, h_stage_gas=1.6, h_jet=2.4, h_plume=3.6, h_glass=4.0, h_mid=3.0, h_post=5.0, h_far=8.0,
                    h_bore=2.2, grad=0.25),
     "medium": dict(h_hot=0.85, h_stage_gas=1.15, h_jet=1.7, h_plume=2.6, h_glass=3.0, h_mid=2.2, h_post=3.6, h_far=6.0,
