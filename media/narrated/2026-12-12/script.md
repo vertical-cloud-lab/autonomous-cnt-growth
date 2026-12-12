@@ -36,7 +36,7 @@ Each run goes the same way. The robot loads a coupon, and a forest grows while a
 - **Tag:** Render, not a photo
 - **Source:** PR 46 (`design/integrated/out/visibility.md`), PR 40
 
-Here's the whole cell, assembled in order from the subsystem models. The camera is planned so each part stays in view as it goes in: parts in front turn see-through, and the cell is cut open when a joint would be hidden. Bought parts, like the MTI furnace and the robot, are drawn from the makers' drawings.
+Here's the whole cell, assembled in order from the subsystem models. The camera is planned so each part stays in view as it goes in: parts in front turn see-through, and the cell is cut open when a joint would be hidden. The parts we buy, like the MTI furnace and the robot, are drawn from the makers' own drawings.
 
 ## The modules
 
@@ -56,7 +56,7 @@ The growth module is a hybrid reactor. A tube furnace preheats the gas, and the 
 - **Tag:** Render, not a photo
 - **Source:** `design/in-situ/options.md`
 
-A telecentric camera looks through the side window and reads forest height in a 14 by 11 millimeter field, up to 53 frames a second. Mass during growth is the distinctive option, and a proof-of-concept test decides it.
+A telecentric camera looks through the side window and reads forest height in a 14 by 11 millimeter field, up to 53 frames a second. Weighing the forest while it grows is the distinctive option, and a proof-of-concept test decides it.
 
 ### 6. Mechanical testing
 
@@ -94,7 +94,7 @@ The flammable gases sit in an exhausted cabinet, under 200 cubic feet in all. Ga
 - **Tag:** Simulation, not validated
 - **Source:** PR 42, `docs/overview.md` section 3a on its branch
 
-Ten analyses tested the concept first. The thermal model puts the substrate 63 to 171 degrees below the heater's thermocouple. The flow model gives the gas only 0.5 to 0.7 seconds near the preheat set point at the top design flow, short of one second, but about 1.6 seconds at the flow Rob's group uses now. Chemistry puts BYU's hot-wall treatment at a preheater setting of 770 to 810 degrees.
+Ten analyses tested the concept first. The thermal model puts the substrate 63 to 171 degrees below the heater's thermocouple. The flow model gives the gas only 0.5 to 0.7 seconds near the preheat set point at the top design flow, short of one second, but about 1.6 seconds at the flow Rob's group uses now. The chemistry model puts BYU's hot-wall treatment at a preheater setting of 770 to 810 degrees.
 
 ### 10. Cross-checks: cycle time
 
@@ -192,7 +192,7 @@ Third, a mobile base or a fixed arm. The base adds 30 to 60 thousand dollars, an
 - **Tag:** Render, not a photo
 - **Source:** overview section 8, questions 7, 26 and 56
 
-Fourth, Rob and Brian: which mechanical test comes first, punch, cyclic or bending on foil, and whether the at-line station stays custom, at about 12 thousand dollars, or becomes a commercial indenter at 185 to 455 thousand. Brian, if a BYU nanoindenter is free, the first test could start in December.
+Fourth, Rob and Brian: which mechanical test comes first, punch, cyclic or bending on foil, and whether the station beside the reactor stays custom, at about 12 thousand dollars, or becomes a commercial indenter at 185 to 455 thousand. Brian, if a BYU nanoindenter is free, the first test could start in December.
 
 ### 20. How many forests
 

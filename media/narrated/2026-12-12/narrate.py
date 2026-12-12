@@ -20,7 +20,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 24000
-LEAD, TAIL = 0.30, 0.55
+LEAD, TAIL = 0.25, 0.45
 
 # Spoken forms for the TTS only; the script keeps the written form. Each entry was added after a
 # round-trip check (transcribing the audio back) found the written form misread.
