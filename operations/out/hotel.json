@@ -1,0 +1,303 @@
+{
+ "year": 2028,
+ "cycle_minutes": {
+  "pick_100C": 51.84,
+  "pick_60C": 65.29,
+  "pick_50C": 71.35
+ },
+ "base": "pick_60C",
+ "in_process": 2,
+ "restock_times": [
+  "8:30 am",
+  "4:30 pm"
+ ],
+ "gaps_longest": [
+  {
+   "start": "2028-11-22",
+   "end": "2028-11-27",
+   "hours": 112.0,
+   "runs": {
+    "pick_100C": 130,
+    "pick_60C": 103,
+    "pick_50C": 95
+   }
+  },
+  {
+   "start": "2028-12-22",
+   "end": "2028-12-27",
+   "hours": 112.0,
+   "runs": {
+    "pick_100C": 130,
+    "pick_60C": 103,
+    "pick_50C": 95
+   }
+  },
+  {
+   "start": "2028-12-29",
+   "end": "2029-01-03",
+   "hours": 112.0,
+   "runs": {
+    "pick_100C": 130,
+    "pick_60C": 103,
+    "pick_50C": 95
+   }
+  },
+  {
+   "start": "2028-01-14",
+   "end": "2028-01-18",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-02-18",
+   "end": "2028-02-22",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-05-26",
+   "end": "2028-05-30",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-06-16",
+   "end": "2028-06-20",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-07-21",
+   "end": "2028-07-25",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-09-01",
+   "end": "2028-09-05",
+   "hours": 88.0,
+   "runs": {
+    "pick_100C": 102,
+    "pick_60C": 81,
+    "pick_50C": 75
+   }
+  },
+  {
+   "start": "2028-01-07",
+   "end": "2028-01-10",
+   "hours": 64.0,
+   "runs": {
+    "pick_100C": 75,
+    "pick_60C": 59,
+    "pick_50C": 54
+   }
+  },
+  {
+   "start": "2028-01-21",
+   "end": "2028-01-24",
+   "hours": 64.0,
+   "runs": {
+    "pick_100C": 75,
+    "pick_60C": 59,
+    "pick_50C": 54
+   }
+  },
+  {
+   "start": "2028-01-28",
+   "end": "2028-01-31",
+   "hours": 64.0,
+   "runs": {
+    "pick_100C": 75,
+    "pick_60C": 59,
+    "pick_50C": 54
+   }
+  }
+ ],
+ "by_kind": {
+  "four-day break": {
+   "count": 3,
+   "longest_hours": 112.0,
+   "longest_from": "2028-11-22",
+   "longest_to": "2028-11-27",
+   "pockets": {
+    "pick_100C": 132,
+    "pick_60C": 105,
+    "pick_50C": 97
+   }
+  },
+  "three-day weekend": {
+   "count": 6,
+   "longest_hours": 88.0,
+   "longest_from": "2028-01-14",
+   "longest_to": "2028-01-18",
+   "pockets": {
+    "pick_100C": 104,
+    "pick_60C": 83,
+    "pick_50C": 77
+   }
+  },
+  "weekend": {
+   "count": 44,
+   "longest_hours": 64.0,
+   "longest_from": "2028-01-07",
+   "longest_to": "2028-01-10",
+   "pockets": {
+    "pick_100C": 77,
+    "pick_60C": 61,
+    "pick_50C": 56
+   }
+  },
+  "overnight": {
+   "count": 196,
+   "longest_hours": 16.0,
+   "longest_from": "2028-01-03",
+   "longest_to": "2028-01-04",
+   "pockets": {
+    "pick_100C": 21,
+    "pick_60C": 17,
+    "pick_50C": 16
+   }
+  }
+ },
+ "recommend": {
+  "weekend": {
+   "pockets": 61,
+   "carriers_with_swap_set": 124,
+   "carriers_cost_usd": [
+    4960,
+    14880
+   ],
+   "options": [
+    {
+     "kind": "3 copies of the 24-pocket plate in a row along the bench",
+     "plates": 3,
+     "pockets": 72,
+     "width_mm": 1042,
+     "depth_mm": 430,
+     "lids": 3,
+     "fiducials": 3
+    },
+    {
+     "kind": "2 x 2 copies of the 24-pocket plate (two rows deep)",
+     "plates": 4,
+     "pockets": 96,
+     "width_mm": 688,
+     "depth_mm": 880,
+     "lids": 4,
+     "fiducials": 4
+    },
+    {
+     "kind": "one 11 x 6 plate",
+     "plates": 1,
+     "pockets": 66,
+     "width_mm": 859,
+     "depth_mm": 430,
+     "lids": 1,
+     "fiducials": 1,
+     "plate_mass_kg": 12.7
+    }
+   ]
+  },
+  "three-day weekend": {
+   "pockets": 83,
+   "carriers_with_swap_set": 168,
+   "carriers_cost_usd": [
+    6720,
+    20160
+   ],
+   "options": [
+    {
+     "kind": "4 copies of the 24-pocket plate in a row along the bench",
+     "plates": 4,
+     "pockets": 96,
+     "width_mm": 1396,
+     "depth_mm": 430,
+     "lids": 4,
+     "fiducials": 4
+    },
+    {
+     "kind": "2 x 2 copies of the 24-pocket plate (two rows deep)",
+     "plates": 4,
+     "pockets": 96,
+     "width_mm": 688,
+     "depth_mm": 880,
+     "lids": 4,
+     "fiducials": 4
+    },
+    {
+     "kind": "one 14 x 6 plate",
+     "plates": 1,
+     "pockets": 84,
+     "width_mm": 1084,
+     "depth_mm": 430,
+     "lids": 1,
+     "fiducials": 1,
+     "plate_mass_kg": 16.0
+    }
+   ]
+  },
+  "four-day break": {
+   "pockets": 105,
+   "carriers_with_swap_set": 212,
+   "carriers_cost_usd": [
+    8480,
+    25440
+   ],
+   "options": [
+    {
+     "kind": "5 copies of the 24-pocket plate in a row along the bench",
+     "plates": 5,
+     "pockets": 120,
+     "width_mm": 1750,
+     "depth_mm": 430,
+     "lids": 5,
+     "fiducials": 5
+    },
+    {
+     "kind": "3 x 2 copies of the 24-pocket plate (two rows deep)",
+     "plates": 6,
+     "pockets": 144,
+     "width_mm": 1042,
+     "depth_mm": 880,
+     "lids": 6,
+     "fiducials": 6
+    },
+    {
+     "kind": "one 18 x 6 plate",
+     "plates": 1,
+     "pockets": 108,
+     "width_mm": 1384,
+     "depth_mm": 430,
+     "lids": 1,
+     "fiducials": 1,
+     "plate_mass_kg": 20.4
+    }
+   ]
+  }
+ },
+ "plate_24": {
+  "width_mm": 334,
+  "depth_mm": 430
+ },
+ "note": "Carriers: the hotel's pockets plus a swap set of the same size (a person swaps a whole set of loaded carriers in and takes the tested ones away to unload, so the robot is locked out for minutes, not hours) plus the two out at the growth tray and indenter. Carrier price: BOM R8, $40 to $120 each."
+}

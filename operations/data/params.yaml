@@ -1,0 +1,81 @@
+# Scalar inputs to the operations model (operations/model/des.py). Every value has a source or is marked
+# "assumption". Tables with many rows (failure modes, maintenance, manual steps, consumables, labor rates,
+# holidays) are the CSV files beside this one. Units are in the key names.
+
+year: 2028                       # first full operating year (assumption: award mid-2027, build about a year)
+
+cycle:
+  # Minutes the growth cell is occupied per run, from the simulation wave's cross-check T1
+  # (simulation/integration/xcheck-thermal-flow-power/out/crosscheck.json on claude/simulation-wave,
+  # hand_calculations.req310_cycle_corrected): run 5's S8 cycle (41.92 min) with its 14.08 min cool step
+  # replaced by run 1's cool-down. Non-cool steps: 41.92 - 14.08 = 27.84 min.
+  scenarios:
+    pick_100C: 51.84             # carrier picked at 100 C (breaks REQ-705's 60 C limit unless it cools outside the cell)
+    pick_60C: 65.29              # 27.84 + 37.45 (run 1: 37.45 min to 60 C); REQ-705's limit, the base case
+    pick_50C: 71.35              # 27.84 + 43.51 (run 1: 43.51 min to 50 C)
+  base: pick_60C
+  spread_frac: 0.095             # run 5's Monte Carlo: 41.9 (P5 41.9 to P95 45.9) min, so 0 to +9.5 % per run
+  extra_min: 0.0                 # per-run additions not in the cross-checked cycle (sensitivity: REQ-306's leak check)
+  hot_frac: 0.55                 # share of a run with the heater hot: ramp, reduce, grow and the first part of the cool (assumption from S8's steps)
+
+policy: unattended               # unattended | weeknights | attended (RISK-953, RISK-801: BYU must approve unattended runs)
+weeknight_max_gap_h: 16          # "weeknights": unattended only across gaps of 16 h or less (not weekends or holidays)
+
+hotel:
+  pockets: 24                    # ping A's hotel (design/robotics/cad/parts/hotel_rack/build.py: nx = 4, ny = 6)
+  in_process: 2                  # carriers out of the hotel at once: growth tray and indenter seat (the pod carries them between)
+  swap_fixed_min: 5              # assumption: open the hotel, lockout the robot (parked on its charger), close
+  swap_min_per_carrier: 0.25     # assumption: lift a carrier out of or into a pocket
+  prep_min_per_carrier: 2.0      # assumption: move the tested forest into a labeled archive box, wipe and inspect the carrier, place a coupon with tweezers, log the carrier code
+
+coupons:
+  # Base case: made by people in BYU's cleanroom (DEC-304: catalyst deposition is off the instrument; G31's note:
+  # Al2O3/Fe deposited in BYU's cleanroom, scribed to 20 x 20 mm). The substrate run (design/substrate/) replaces this.
+  start_stock: 120
+  target_stock: 240              # assumption: keep about two weeks of coupons
+  make_days: [1, 3]              # Tuesday and Thursday (Monday = 0)
+  batches_per_make_day: 2
+  wafers_per_batch: 4            # assumption: four 100 mm wafers per evaporator pump-down
+  coupons_per_wafer: 12          # 20 x 20 mm squares inside a 100 mm wafer with 3 mm edge exclusion (computed in hotel.py)
+  person_min_per_batch: 150      # assumption: load, pump, deposit Al2O3 then Fe, vent (attended), scribe and break 4 wafers, clean, box
+  # coupons_per_batch is computed = wafers_per_batch * coupons_per_wafer
+
+people:
+  rounds: [[510, morning], [990, evening]]   # 8:30 am and 4:30 pm on staffed days (minutes after midnight)
+  morning_round_min: 10          # assumption: read the night's log and alarms, gauges, exhaust display, a look in the enclosure
+  data_review_min: 30            # assumption: a researcher reviews the runs and approves or edits the queued campaign (REQ-104, REQ-920)
+  response_min: [10, 45]         # assumption: an alert reaches a person in staffed hours who comes when free (class, meetings)
+  morning_find_min: 30           # assumption: a fault from the night is found on the morning round
+  gas_margin: 1.3                # change a cylinder if it holds less than 1.3 x the forecast use until the next staffed morning
+  remote_reset: false            # option (a sensitivity): an on-call person resets faults marked remote_ok over the network at any hour
+  remote_response_min: [10, 30]  # assumption: alarm to phone (REQ-920: within 5 min), then the person gets to a laptop
+  remote_work_min: [10, 30]      # assumption: read the log, clear the fault, restart the queue (Burger et al. 2020 reset most errors remotely)
+
+auto:
+  selftest_every_h: 24           # REQ-920: automated interlock self-test passed within the previous 24 h
+  selftest_min: 10               # assumption
+  leaktest_min: 15               # REQ-907: pressure-decay test, 1 % in 15 min, before every unattended campaign and after any gas-line change
+
+transfers_per_run: 3             # S1, S2, S3 (ping A, design/robotics/cell/out/checks.md)
+indenter_catchup_per_run: 3      # untested forests the indenter can clear per run once repaired (test about 10 to 15 min each; assumption)
+
+gas:
+  # Liters at standard conditions per run, and per cylinder. Per-run use from the baseline recipe
+  # (control/recipes/baseline-grow-and-indent.yaml) and BYU 2009's highest flows (design/safety/safety_calcs.py,
+  # byu2009); computed in params.py. Cylinder contents from design/safety (options B and C) and the supplier
+  # figures in data/sources.md.
+  hydrogen: {cylinder: "small (size 80 class), 60 ft3", content_ft3: 60, usable_frac: 0.95, connected: 1, change_min: 45}
+  ethylene: {cylinder: "quarter of a size 300, 108 ft3", content_ft3: 108, usable_frac: 0.90, connected: 1, change_min: 45}
+  argon: {cylinder: "size 300, 336 ft3", content_ft3: 336, usable_frac: 0.95, connected: 2, change_min: 30}
+
+coupons_cost:
+  evaporator_hours_per_batch: 3.0   # assumption: pump-down, deposition of Al2O3 then Fe, vent (cleanroom fee basis)
+
+energy:
+  # simulation/power-utilities (run 5, claude/simulation-wave): mean 1.20 kW over a running campaign day
+  # (28.8 kWh in 24 h). Idle draw is an assumption (pump, computers, chiller base, enclosure fans).
+  power_kw_running: 1.20
+  power_kw_idle: 0.60
+
+forests:
+  no_forest_frac: 0.0            # share of completed runs with nothing to indent (sensitivity only; a "no growth" run is still a result)
