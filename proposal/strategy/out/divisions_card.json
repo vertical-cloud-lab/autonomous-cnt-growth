@@ -1,0 +1,29 @@
+{
+ "title": "Select Materials Research first and CMMI second; CBET is the third choice",
+ "tag": "REAL: NSF award records and program pages, read 2026-12-12",
+ "sources": [
+  "proposal/strategy/divisions.md",
+  "proposal/strategy/out/unit_stats.json",
+  "requirements/questions.yaml"
+ ],
+ "rows": [
+  {
+   "rank": "1",
+   "unit": "MPS Materials Research",
+   "program_managers": "Program managers: Krystle Wilson, Beth Masimore",
+   "fit": "9 of the 21 science questions: how growth sets a forest's structure"
+  },
+  {
+   "rank": "2",
+   "unit": "ENG CMMI (mechanics and manufacturing)",
+   "program_managers": "Program manager: Lesley Sneed",
+   "fit": "10 of the 21: forest mechanics; it funded the closest development MRIs"
+  },
+  {
+   "rank": "3",
+   "unit": "ENG CBET (reactors and processes)",
+   "program_managers": "Program manager: Fangyu Cao",
+   "fit": "2 of the 21: the reactor; 1 development MRI in 36 since 2022"
+  }
+ ]
+}

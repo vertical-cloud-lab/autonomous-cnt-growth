@@ -1,0 +1,178 @@
+{
+ "bom": "design/mechanical/bom.csv",
+ "bom_groups": {
+  "at-line": {
+   "low": 14399,
+   "high": 14726,
+   "lines": [
+    "M01",
+    "M01b",
+    "M01c",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M10b",
+    "M10c",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M62",
+    "M93",
+    "M94"
+   ]
+  },
+  "in-situ": {
+   "low": 5780,
+   "high": 11685,
+   "lines": [
+    "M20",
+    "M21",
+    "M21b",
+    "M23",
+    "M23b",
+    "M23c",
+    "M24",
+    "M25",
+    "M26",
+    "M26b",
+    "M27",
+    "M27b",
+    "M28",
+    "M28b",
+    "M28c",
+    "M28d",
+    "M30",
+    "M31",
+    "M36",
+    "M37",
+    "M42",
+    "M43"
+   ]
+  },
+  "shared": {
+   "low": 2381,
+   "high": 4962,
+   "lines": [
+    "M29",
+    "M33",
+    "M34",
+    "M50",
+    "M51",
+    "M52",
+    "M53",
+    "M54",
+    "M55",
+    "M56",
+    "M57",
+    "M58",
+    "M60",
+    "M61",
+    "XM1"
+   ]
+  },
+  "specimens": {
+   "low": 30,
+   "high": 120,
+   "lines": [
+    "M40",
+    "M41"
+   ]
+  },
+  "commercial-option": {
+   "low": 0,
+   "high": 0,
+   "lines": []
+  }
+ },
+ "custom_at_line": {
+  "low": 16810,
+  "high": 19808,
+  "what": "at-line station + shared parts and 40 h of BYU shop time + foil specimens"
+ },
+ "in_situ_probe": {
+  "low": 5780,
+  "high": 11685,
+  "lines": [
+   "M20",
+   "M21",
+   "M21b",
+   "M23",
+   "M23b",
+   "M23c",
+   "M24",
+   "M25",
+   "M26",
+   "M26b",
+   "M27",
+   "M27b",
+   "M28",
+   "M28b",
+   "M28c",
+   "M28d",
+   "M30",
+   "M31",
+   "M36",
+   "M37",
+   "M42",
+   "M43"
+  ]
+ },
+ "commercial_in_bom": {
+  "M90": {
+   "item": "Commercial nanoindenter for at-line tests (fallback)",
+   "vendor": "KLA",
+   "part": "G200X",
+   "low": 185000.0,
+   "high": 455000.0
+  },
+  "M91": {
+   "item": "Commercial DMA for foil bending and cyclic tests (option)",
+   "vendor": "TA Instruments",
+   "part": "DMA850",
+   "low": 100000.0,
+   "high": 160000.0
+  },
+  "M92": {
+   "item": "Hydrogen-rated TMA for a growth-under-load check (option)",
+   "vendor": "Netzsch",
+   "part": "",
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ "nanoindenter_paid_2016_on": {
+  "n": 7,
+  "low": 114800,
+  "high": 600678,
+  "median": 418935,
+  "basis": "US federal contracts and NSF awards without cost sharing"
+ },
+ "dma_paid_2016_on": {
+  "n": 2,
+  "low": 120720,
+  "high": 133300
+ },
+ "pair_nanoindenter_plus_dma": {
+  "low": 235520,
+  "high": 733978
+ },
+ "ratio_nanoindenter_to_custom": {
+  "low": 5.8,
+  "high": 35.7
+ },
+ "ratio_pair_to_custom": {
+  "low": 11.9,
+  "high": 43.7
+ },
+ "n_records": 26
+}

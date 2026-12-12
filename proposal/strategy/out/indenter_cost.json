@@ -1,0 +1,59 @@
+{
+ "title": "A commercial nanoindenter cost $115k to $601k; the custom station's parts and shop time, $17k to $20k",
+ "tag": "REAL: US contracts, NSF awards, list prices; custom from the BOM",
+ "size": "full",
+ "name": "indenter_cost",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "proposal/strategy/data/commercial_prices.csv",
+   "what": "published prices with sources"
+  },
+  {
+   "commit": "file",
+   "path": "proposal/strategy/out/indenter_costs.json",
+   "what": "custom cost from design/mechanical/bom.csv"
+  }
+ ],
+ "numbers": {
+  "custom": {
+   "low": 16810,
+   "high": 19808,
+   "what": "at-line station + shared parts and 40 h of BYU shop time + foil specimens"
+  },
+  "nanoindenter": [
+   114800.0,
+   138360.0,
+   202980.0,
+   418935.0,
+   440685.0,
+   520045.0,
+   600678.0
+  ],
+  "dma": [
+   120720.0,
+   133300.0
+  ],
+  "tester": [
+   12040.0,
+   77435.0
+  ],
+  "pair": {
+   "low": 235520,
+   "high": 733978
+  },
+  "ratio_nanoindenter_to_custom": {
+   "low": 5.8,
+   "high": 35.7
+  }
+ },
+ "notes": "USD purchases from 2016 on, excluding NSF awards made with cost sharing and the unconfirmed Hit 300 review. UK tenders are in the table only (pounds).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "b222026",
+ "checks": "pass"
+}
