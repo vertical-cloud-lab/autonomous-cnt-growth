@@ -169,12 +169,21 @@ def _tess(shape) -> list:
 
 
 def _kw(fn) -> dict:
-    """markings=True and threads=True where the part's function takes them (the sibling runs add them)."""
+    """markings=True, threads=True and knurl=True where the part's function takes them (ping G's threads and
+    markings). A build(**kw) that hands its options to reconstruction() is read through reconstruction's own
+    signature (the Lesker bolt sets)."""
     try:
         sig = inspect.signature(fn).parameters
     except (TypeError, ValueError):
         return {}
-    return {k: True for k in ("markings", "threads") if k in sig}
+    names = set(sig)
+    if any(q.kind == inspect.Parameter.VAR_KEYWORD for q in sig.values()):
+        rec = getattr(inspect.getmodule(fn), "reconstruction", None)
+        try:
+            names |= set(inspect.signature(rec).parameters) if rec else set()
+        except (TypeError, ValueError):
+            pass
+    return {k: True for k in ("markings", "threads", "knurl") if k in names}
 
 
 def library_mesh(ref: str, color: str) -> list:
