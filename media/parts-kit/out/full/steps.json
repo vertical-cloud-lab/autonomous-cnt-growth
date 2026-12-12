@@ -1,0 +1,53 @@
+{
+ "slug": "full",
+ "lines": 309,
+ "vendors": 34,
+ "total_low_usd": 264416.42,
+ "total_high_usd": 383480.62,
+ "bom_commit": "f7636cc",
+ "kits": [
+  {
+   "title": "Growth module",
+   "lines": 125,
+   "vendors": 12,
+   "low": 49804.04,
+   "high": 60375.53
+  },
+  {
+   "title": "In-situ imaging",
+   "lines": 24,
+   "vendors": 6,
+   "low": 7508.02,
+   "high": 7579.02
+  },
+  {
+   "title": "Custom at-line indenter",
+   "lines": 58,
+   "vendors": 9,
+   "low": 19229.23,
+   "high": 20392.23
+  },
+  {
+   "title": "Robot cell",
+   "lines": 30,
+   "vendors": 6,
+   "low": 126299.55,
+   "high": 192671.93
+  },
+  {
+   "title": "Control and safety",
+   "lines": 59,
+   "vendors": 15,
+   "low": 27143.82,
+   "high": 32955.15
+  },
+  {
+   "title": "Thickness station and benches",
+   "lines": 13,
+   "vendors": 6,
+   "low": 34431.76,
+   "high": 69506.76
+  }
+ ],
+ "seconds": 519.5
+}

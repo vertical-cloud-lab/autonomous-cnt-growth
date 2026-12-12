@@ -27,6 +27,7 @@ import cadquery as cq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
 import vacuum_flanges as V  # noqa: E402
+import threads as TH  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import libcad  # noqa: E402
 
@@ -245,9 +246,30 @@ def _cavity():
             _cy(7.0, 0, 5.0, TRAVEL + GATE_D / 2 + 10, CYL["y1"] - 5)]   # rod at z 3.5..6.5
 
 
-def _valve_body(cb_d=CB_D):
+# Threads (cad/library/standards/THREADS.md). threads=True: the eight M8 x 1.25 tapped holes get the real right-hand
+# thread, ISO 68-1 basic internal profile (crest flat P/4 at the minor diameter, root flat P/8 at the 8.000 major), cut
+# as a helical groove from the 6.8 tap-drill bore (inside the 6H minor-diameter range, 6.647 to 6.912, so the crests
+# are the bore's own cylinder) over the full 12 mm hole depth to the flat floor. Lesker's file draws the holes plain,
+# so nothing fixes the phase: the root flat's middle crosses +X at z = 0 in every hole.
+M8_INT = TH.iso_basic(8.0, 1.25, external=False)
+
+
+def _tap_threads(body):
+    """The eight M8 holes' helical grooves cut from the body (threads=True)."""
+    taps = []
+    for s in (1, -1):
+        z0, z1 = (F2F / 2 - TAP_DEPTH, F2F / 2 + 1.0) if s > 0 else (-F2F / 2 - 1.0, -F2F / 2 + TAP_DEPTH)
+        g = TH.internal_cutter(M8_INT, z0, z1, 0.0, "right")
+        for k in range(4):
+            a = math.radians(45 + 90 * k)
+            taps.append(g.translate(cq.Vector(BC / 2 * math.cos(a), BC / 2 * math.sin(a), 0)))
+    return _cut(body, taps)
+
+
+def _valve_body(cb_d=CB_D, threads=False):
     """Bottom housing (ISO63-F flanges, 60 thick) + top housing (38 thick neck with slanted wings), with bore,
-    centering counterbores, tapped holes, gate pocket, rod bore, wing counterbores, M6 screws and washers."""
+    centering counterbores, tapped holes, gate pocket, rod bore, wing counterbores, M6 screws and washers.
+    threads: the M8 holes' threads (M8_INT above)."""
     disc = _cz(R_F, 0, 0, -F2F / 2, F2F / 2)
     # flat under the body between the flange rims (side view: rims 4.5 thick, center 2.7 mm higher, r 5 blend)
     prof = (cq.Workplane("YZ").polyline([(-90, -RIM_Z), (FY(406.1), -RIM_Z), (FY(405.2), -SZ(283.1)),
@@ -281,6 +303,8 @@ def _valve_body(cb_d=CB_D):
                              sz * (cb["z"] + cb["r"])))   # open to the side too (side-view wall u 300.2)
             cuts.append(_cy(3.3, sx * cb["x"], sz * cb["z"], Y_SPLIT - 14, cb["y0"] + 0.1))
     body = _cut(body, cuts + [groove])
+    if threads:
+        body = _tap_threads(body)
     adds = []
     for sx in (1, -1):
         for sz in (1, -1):
@@ -335,8 +359,8 @@ def _actuator():
     return _fuse([act, plug])
 
 
-def _housing(cb_d=CB_D):
-    return _cut(_fuse([_valve_body(cb_d), _actuator()]), _cavity()[2:])   # rod bore runs on into the actuator
+def _housing(cb_d=CB_D, threads=False):
+    return _cut(_fuse([_valve_body(cb_d, threads), _actuator()]), _cavity()[2:])   # rod bore runs on into the actuator
 
 
 def _switches():
@@ -474,14 +498,15 @@ def _gate(open=False, sealed=None, lift=None):
 
 # --------------------------------------------------------------------------------------------- API
 def reconstruction(part: str = "body", open: bool = False, sealed: bool | None = None,
-                   lift: float | None = None, cb_d: float = CB_D) -> cq.Workplane:
+                   lift: float | None = None, cb_d: float = CB_D, threads: bool = False) -> cq.Workplane:
     """part: body (default), gate, housing, switches, solenoid, connectors, assembly (body and gate) or full
     (assembly and the switch cables with their plugs); open/sealed/lift set the
-    gate pose (gate_pose); cb_d is the counterbore diameter (CB_D_DRAWN for the drawing-true 70.04)."""
+    gate pose (gate_pose); cb_d is the counterbore diameter (CB_D_DRAWN for the drawing-true 70.04); threads=True
+    draws the eight M8 tapped holes' threads (M8_INT)."""
     if part == "gate":
         return _wp(_gate(open, sealed, lift))
     if part == "housing":
-        return _wp(_housing(cb_d))
+        return _wp(_housing(cb_d, threads))
     if part == "switches":
         return _wp(*_switches())
     if part == "solenoid":
@@ -489,7 +514,7 @@ def reconstruction(part: str = "body", open: bool = False, sealed: bool | None =
     if part == "connectors":
         return _wp(*_connectors())
     if part in ("body", "assembly", "full"):
-        body = _fuse([_housing(cb_d), *_switches(), _solenoid()])
+        body = _fuse([_housing(cb_d, threads), *_switches(), _solenoid()])
         if part == "assembly":
             return _wp(body, _gate(open, sealed, lift))
         if part == "full":
