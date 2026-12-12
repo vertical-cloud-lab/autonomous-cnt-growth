@@ -13,17 +13,20 @@ import _swagelok as S  # noqa: E402
 VARIANT = "O"
 
 
-def drawing(advance: float = 0.0, locked: bool = False):
-    return _dp.build(VARIANT, advance, locked)
+def drawing(advance: float = 0.0, locked: bool = False, threads: bool = False):
+    """threads=True: both tube ends' 7/16-20 threads and the four M5 mounting holes as right-hand helices (_dp.build);
+    for close-ups and fit checks."""
+    return _dp.build(VARIANT, advance, locked, threads)
 
 
 def datums():
     return _dp.datums(VARIANT)
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", threads: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. threads=True: helical threads
+    (see drawing); the default keeps the rings."""
+    return S.lib_build(HERE, lambda: drawing(threads=threads), source)
 
 
 DATUMS = datums()

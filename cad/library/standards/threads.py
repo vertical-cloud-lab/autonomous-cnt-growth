@@ -222,6 +222,84 @@ def mark_ring(r: float, z_mid: float, width: float, included: float = 60.0, out:
     return cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
 
 
+# ------------------------------------------------------------------------------------------------ tapered threads
+@lru_cache(maxsize=32)
+def tooth_tapered(corners: tuple, pitch: float, z_mid: float, n_turns: int, half_deg: float,
+                  left: bool = False) -> cq.Solid:
+    """tooth() on a taper: each corner (r, dz) of the section at angle 0 (r at z = z_mid + dz) runs along a conical
+    helix of half angle half_deg (positive: the radius grows toward +z), so the section moves pitch along the axis
+    and pitch * tan(half_deg) outward per turn, keeping its shape (an NPT thread's flanks stay square to the axis).
+    Each turn is drawn from its own helices (a turn is not a translate of the last one on a cone)."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
+    from OCP.BRepFill import BRepFill
+    from OCP.TopoDS import TopoDS
+
+    if len(corners) != 4 or n_turns < 1:
+        raise ValueError(f"tooth_tapered: bad corners {corners} or turns {n_turns}")
+    a = math.radians(half_deg)
+    tz, pv = math.tan(a), pitch / math.cos(a)        # makeHelix's pitch runs along the cone's slant
+    sew = BRepBuilderAPI_Sewing(1e-6)
+    first = last = None
+    for k in range(n_turns):
+        hel = [cq.Wire.makeHelix(pv, pv, r + k * pitch * tz, center=cq.Vector(0, 0, z_mid + dz + k * pitch),
+                                 angle=half_deg, lefthand=left).Edges()[0] for r, dz in corners]
+        for i in range(4):
+            sew.Add(BRepFill.Face_s(hel[i].wrapped, hel[(i + 1) % 4].wrapped))
+        if k == 0:
+            first = [cq.Vector(*h.positionAt(0.0).toTuple()) for h in hel]
+        if k == n_turns - 1:
+            last = [cq.Vector(*h.positionAt(1.0).toTuple()) for h in hel]
+    for pts in (first, last):
+        sew.Add(cq.Face.makeFromWires(cq.Wire.makePolygon(pts + [pts[0]])).wrapped)
+    sew.Perform()
+    solid = cq.Solid(BRepBuilderAPI_MakeSolid(TopoDS.Shell_s(sew.SewedShape())).Solid())
+    if solid.Volume() < 0:
+        solid = cq.Solid(solid.wrapped.Reversed())
+    return solid
+
+
+def npt(tpi: float, e0: float) -> Form:
+    """ASME B1.20.1 NPT basic form at the small end of an external thread: 60 deg, flanks square to the axis, thread
+    height h = 0.8 P, crest and root truncated 0.033 P (the basic, minimum truncation: flats 0.038 P wide). e0 is the
+    pitch diameter at the small end (in.; 1/8-27: 0.36351), so the major there is e0 + h."""
+    p = IN / tpi
+    flat = 2 * 0.033 * p * math.tan(math.radians(30))
+    return Form(p, e0 * IN + 0.8 * p, flat, flat, 60.0, True)
+
+
+NPT_HALF_DEG = math.degrees(math.atan(1 / 32))     # 1:16 taper on the diameter
+
+
+@lru_cache(maxsize=16)
+def tapered_external_cutter(form: Form, z_ref: float, z0: float, z1: float, phase: float = 0.0,
+                            hand: str = "right", half_deg: float = NPT_HALF_DEG) -> cq.Solid:
+    """The groove of a tapered external thread from z0 to z1 (planar ends): form.major is the major diameter at
+    z = z_ref and grows by 2 tan(half_deg) per mm toward +z (NPT: 1/16). Subtract it from a blank turned on the major
+    cone; the groove's root is trimmed by the minor cone (a true cone), its crest is the blank's. The section at angle
+    0 has its flanks at +-angle/2 from the radial direction through the groove's middle (phase + P/2), and its top and
+    bottom run parallel to the taper a little past the crest and root, as in external_cutter."""
+    left = _left(hand)
+    t, tz = form.tan_half, math.tan(math.radians(half_deg))
+    R, d, p = form.major / 2, form.depth, form.pitch
+    z_mid, n = _span(form, z0, z1, phase + p / 2, 2 * p)
+    r_pitch = R - d / 2 + (z_mid - z_ref) * tz           # mid-depth radius at the groove's middle
+    e_out, e_in = form.crest / (4 * t), form.root / (4 * t)
+    h_out, h_in = d / 2 + e_out, -(d / 2 + e_in)          # the section's top and bottom from the pitch line
+    q = (p - form.crest + form.root) / 2                  # the groove's axial width at mid-depth
+    corners = []
+    for h, sides in ((h_in, (-1, 1)), (h_out, (1, -1))):
+        for sgn in sides:                                 # left (-) and right (+) corner on that line
+            u = (q / 2 + h * t) / (1 - sgn * tz * t)      # half width where the flank meets the tapered line
+            corners.append((round(r_pitch + h + sgn * u * tz, 7), round(sgn * u, 7)))
+    corners = (corners[0], corners[3], corners[2], corners[1])   # in, out on the left; out, in on the right
+    g = tooth_tapered(tuple(corners), p, round(z_mid, 7), n, half_deg, left)
+    zl, zh = z0 - 3 * p, z1 + 3 * p
+    r_root = lambda z: R - d + (z - z_ref) * tz           # noqa: E731
+    g = g.cut(cq.Solid.makeCone(r_root(zl), r_root(zh), zh - zl, cq.Vector(0, 0, zl)))
+    r_big = R + (zh - z_ref) * tz + p + 1.0
+    return g.intersect(_cyl(r_big, z0, z1)).clean()
+
+
 def annulus(r_in: float, r_out: float, z0: float, z1: float) -> cq.Solid:
     return _cyl(r_out, z0, z1).cut(_cyl(r_in, z0 - 1.0, z1 + 1.0))
 
