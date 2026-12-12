@@ -182,13 +182,41 @@ def _sim_campaign70(c: dict) -> dict:
         marks.append(round(time.time() - t0, 3))
         return orig_eval(*a, **k)
 
-    E.fit_hypers, C.evaluate = fit, evaluate
+    # The campaign's SparseGP adds 1e-6 x outputscale to K(Z, Z). On the grid policy's lattice of recipes with long
+    # lengthscales that is not enough (c70_grid_s0_10y failed at a checkpoint's property model: "the leading minor of
+    # order 92 is not positive-definite"). Only when the factorization fails, retry with 10, 100 and 1000 times the
+    # jitter, and record it: a run that never fails is the campaign run's run, bit for bit.
+    orig_init = E.SparseGP.__init__
+    jitter_log = []
+
+    def init(gp, ls, os_, noise, mean, Z):
+        try:
+            return orig_init(gp, ls, os_, noise, mean, Z)
+        except RuntimeError as e:
+            if "positive-definite" not in str(e):
+                raise
+            last = e
+        for jit in (1e-5, 1e-4, 1e-3):
+            try:
+                gp.ls, gp.os, gp.noise, gp.mean = torch.as_tensor(ls), float(os_), float(noise), float(mean)
+                gp.Z = torch.as_tensor(Z)
+                Kzz = E.matern52(gp.Z, gp.Z, gp.ls, gp.os) + jit * gp.os * torch.eye(len(gp.Z))
+                gp.L = torch.linalg.cholesky(Kzz)
+                M = len(gp.Z)
+                gp.A, gp.b, gp.n, gp._P = torch.eye(M), torch.zeros(M), 0, None
+                jitter_log.append(jit)
+                return None
+            except RuntimeError as e:
+                last = e
+        raise last
+
+    E.fit_hypers, C.evaluate, E.SparseGP.__init__ = fit, evaluate, init
     expected = torch.Generator().manual_seed(c["seed"]).get_state()    # torch's state right after C.run seeds it
     tmp = OUT / "tmp" / f"{run_id(c)}.{os.getpid()}.json"
     try:
         res = C.run(c["arm"], c["seed"], n_total, tmp)
     finally:
-        E.fit_hypers, C.evaluate = orig_fit, orig_eval
+        E.fit_hypers, C.evaluate, E.SparseGP.__init__ = orig_fit, orig_eval, orig_init
         tmp.unlink(missing_ok=True)
     total = time.time() - t0
     moved = not torch.equal(expected, torch.get_rng_state())
@@ -213,7 +241,8 @@ def _sim_campaign70(c: dict) -> dict:
         reports=reports,
         within_years=_within(years, fr),
         seeds=dict(seeds.to_dict(extra=dict(campaign=res["seeds"]))),
-        gp_state=dict(fits_sha256=gp_hash.hexdigest(), n_fits=len(fit_log), last_fit=last),
+        gp_state=dict(fits_sha256=gp_hash.hexdigest(), n_fits=len(fit_log), last_fit=last,
+                      **(dict(jitter_retries=jitter_log) if jitter_log else {})),
         torch_rng_used=moved,
         timing=dict(total_s=round(total, 2), acquisition_s=round(res["timing"]["acquisition_s"], 2),
                     hyperfit_s=round(res["timing"]["hyperfit_s"], 2), n_fits=len(fit_log),
@@ -340,7 +369,11 @@ def _safe(c):
         return dict(cfg=c, run_id=run_id(c), error=traceback.format_exc()[-4000:])
 
 
-def _run(todo: list, workers: int, dest, stop_at=None, log=print) -> dict:
+def _log(*a):
+    print(*a, flush=True)
+
+
+def _run(todo: list, workers: int, dest, stop_at=None, log=_log) -> dict:
     """Run configs in a process pool, longest first; append each row as it lands. ``dest(cfg) -> Path``."""
     tm = timings()
     todo = sorted(todo, key=lambda c: -(est_seconds(c, tm) or 0.0))
