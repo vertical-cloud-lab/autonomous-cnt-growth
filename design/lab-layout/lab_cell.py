@@ -4,12 +4,14 @@ Ping A's cell.py imports this module when CNT_CELL_LAYOUT=lab:
 - install(cellmod) at import: room size, hotel position, bench height, charger dock, door, extinguisher, cameras and the
   robot's per-trip turn spots, so every one of ping A's scripts plans, checks, simulates and renders on the lab plan;
 - apply(cell) inside build_cell(): moves each group of the integrated cell's meshes (growth module, at-line indenter,
-  sample hotel, balance, gas cabinet, safety panel, charger) by a rigid transform, replaces the idealized tables with
+  sample hotel, balance, gas cabinet, safety panel) by a rigid transform (the charger, its plate and contacts come
+  from ping G's dock.py, already in the lab frame because install() set the room and the docking line), replaces the
+  idealized tables with
   the Uline benches, adds the fume hood, walls and utility drops, and drops what the lab does not hold (the DMA 850
   option, the optical placeholder);
 - patch_render(rmod), patch_routes(rmod): the lab's camera shots, labels and people's destinations.
 
-Groups that move parts during a run (growth tray, at-line shuttle, hotel pockets, charger) only translate, because
+Groups that move parts during a run (growth tray, at-line shuttle, hotel pockets) only translate, because
 ping A's code moves them along the room's axes; static groups (balance, panel) may also turn.
 """
 from __future__ import annotations
@@ -34,6 +36,7 @@ BENCH_H = B30["h"]            # 889 mm: hotel, balance
 ATLINE_H = B36["h"]           # 737 mm: at-line indenter (ping A: 750 mm isolation table)
 WALL_H = 3000.0               # REQ-930: 3 m ceiling
 HOTEL_EDGE = 60.0             # hotel plate's robot-side edge this far behind the bench front (agent-proposed)
+ATLINE_STANDOFF = 250.0       # DEC-713, part of layout.STATION_FACE_GAP["mechanical"] (100 + 250 mm)
 
 
 def T(xyz=(0.0, 0.0, 0.0), rz_deg=0.0):
@@ -61,6 +64,7 @@ BAL_PAN = (1450.0, 592.0)                                 # balance pan on bench
 GX = PL.fixtures["gas_cabinet"].poly.bounds[0]
 L, W = PL.L, PL.W
 Y_CH = PL.docks["charger"][1]
+UY_CH = Y_CH + LY.CHG["plate_y"]                          # the charger's wall unit: 192 mm north of its docking line
 PANEL_C = (PL.panel["y0"] + PL.panel["y1"]) / 2
 G = {
     "growth": T((XG - 2400.0, PL.faces["growth"][0] - P0["face_y"], 0.0)),
@@ -69,7 +73,6 @@ G = {
     "balance": about((6550.0, 3000.0), -90.0, (BAL_PAN[0], BAL_PAN[1], BENCH_H - 750.0)),
     "cabinet": T((GX - 5934.0, (W - 516.0) - 4484.0, 0.0)),
     "panel": about((4835.0, 5000.0), -90.0, (L, PANEL_C, 0.0)),
-    "charger": T((L - P0["room_x"], Y_CH - P0["charger_y"], 0.0)),
 }
 GROUP_OF = {"growth": "growth", "insitu": "growth", "station:growth": "growth", "atline": "mechanical",
             "station:mechanical": "mechanical", "station:hotel": "hotel", "station:balance": "balance",
@@ -120,25 +123,51 @@ def install(cm):
     rob.HOTEL_REF = (rob.HOTEL_REF[0] + hx_new - P0["hotel_x"], rob.HOTEL_REF[1] + hy_new - P0["hotel_y"])
     rob.FACE_Y = GF
     rob.CHARGER_Y = Y_CH
-    # keep ping A's (or the parts-kit fix's) docked gap to the wall unit: same distance from the east wall
+    # MiR's station: the plate (on the docking line) is 192 mm right of the unit's center, so on the east wall the unit
+    # hangs 192 mm north of the line (ping G's fix; dock.py builds the charger, its plate and contacts from these)
+    rob.CHARGER_UNIT_Y = Y_CH + rob.CHG.K["plate_y"]
+    # the docked pose from ping G's rule (the pads centered on the CAN strips), kept at the same distance from the
+    # east wall: model.charger_dock_x() is measured from room_x, which this function has just changed
     rob.CHARGER_DOCK = (L - (P0["room_x"] - old_dock_x), Y_CH, 0.0)
     rob.CHARGER_ENTRY = (rob.CHARGER_DOCK[0] - rob.LANE_DX, Y_CH, 0.0)
-    # door, extinguisher, waste bin, consumables cabinet (cell.ROOM keys; same meaning, lab positions)
+    # door, extinguisher, waste bin, consumables cabinet (cell.ROOM keys; same meaning, lab positions). ROOM keeps
+    # (value, source) for the results file; R_ holds the values the checks read
     d0, d1 = PL.door
-    cm.R_["door"] = (d0, d1)
     ex = PL.fixtures["extinguisher"].poly.bounds
-    cm.R_["ext330_at"] = ((ex[0] + ex[2]) / 2 - 20.0, 0.0)
     wb = PL.fixtures["waste_bin"].poly.bounds
-    cm.R_["waste_bin"] = ((wb[0], wb[1]), (wb[2], wb[3]), 460.0)
     cb = PL.fixtures["consumables"].poly.bounds
-    cm.R_["cabinet"] = ((cb[0], cb[1]), (cb[2], cb[3]), 900.0)
+    src = "lab layout (design/lab-layout/layout.py)"
+    cm.ROOM.update({
+        "door": ((d0, d1), f"{src}: 36 in. (915 mm) door in the south wall, swinging out (ROOM-NEEDS.md)"),
+        "ext330_at": (((ex[0] + ex[2]) / 2 - 20.0, 0.0), f"{src}: Amerex 330 on the south wall east of the door"),
+        "waste_bin": (((wb[0], wb[1]), (wb[2], wb[3]), 460.0), f"{src}: sealed CNT waste container between the "
+                                                                "benches"),
+        "cabinet": (((cb[0], cb[1]), (cb[2], cb[3]), 900.0), f"{src}: consumables cabinet in the north-east corner"),
+    })
+    cm.R_.update({k: v[0] for k, v in cm.ROOM.items()})
     cm.CAMS[:] = CAMS
-    cm.C["drive_hub"] = (PL.trips[0][2] or PL.entries["hotel"][:2])
+    cm.C["drive_hub"] = (LY.hub_points(PL.trips[0][2]) or [PL.entries["hotel"][:2]])[0]
     # per-trip turn spots from the plan-view search (layout.plan_trips): the base turns in place only where MiR's
-    # 1,800 mm pivot circle is free
+    # 1,800 mm pivot circle is free and drives only where MiR's 1,450 mm corridor is free; S4 needs two (it turns
+    # around west of the at-line marker, then leaves the travel line for the charger's docking line)
     for a, b, hub, _ in PL.trips:
-        _HUBS[(_key(PL.entries[a]), _key(PL.entries[b]))] = None if hub is None else (float(hub[0]), float(hub[1]))
+        _HUBS[(_key(PL.entries[a]), _key(PL.entries[b]))] = LY.hub_points(hub) or None
     orig = rob.drive_poses
+
+    def several(dock_a, entry_a, dock_b, entry_b, hubs):
+        """model.drive_poses with more than one turn spot: the same lane, turn and straight pieces."""
+        out = rob.lane(entry_a, dock_a, reverse=True)[1:]
+        x, y, h = entry_a
+        for (lx, ly) in list(hubs) + [(entry_b[0], entry_b[1])]:
+            if math.dist((x, y), (lx, ly)) < 1:
+                continue
+            hd = math.degrees(math.atan2(ly - y, lx - x))
+            out += rob.turn(x, y, h, hd)
+            out += rob.straight((x, y), (lx, ly), hd)
+            x, y, h = lx, ly, hd
+        out += rob.turn(x, y, h, entry_b[2])
+        out += rob.lane(entry_b, dock_b)[1:]
+        return out
 
     def drive_poses_lab(dock_a, entry_a, dock_b, entry_b):
         hub = _HUBS.get((_key(entry_a), _key(entry_b)))
@@ -146,17 +175,22 @@ def install(cm):
             pl = LY.build()
             pl.docks.update({"a": tuple(dock_a), "b": tuple(dock_b)})
             pl.entries.update({"a": tuple(entry_a), "b": tuple(entry_b)})
-            hub = (entry_b[0], entry_b[1])
+            hub = [(entry_b[0], entry_b[1])]
             for cand in [(entry_b[0], entry_b[1]), (entry_a[0], entry_a[1])] + \
                     [(x, PL.yc) for x in np.arange(900.0, L - 899.0, 50.0)]:
                 pv = LY.pivots(LY.drive_poses(dock_a, entry_a, dock_b, entry_b, cand))
                 if all(LY.free_circle(PL, c, LY.R["mir_pivot"] / 2)[0] for c in pv):
-                    hub = cand
+                    hub = [cand]
                     break
-        P["hub_x"], P["hub_y"] = float(hub[0]), float(hub[1])
+        if len(hub) == 1:
+            P["hub_x"], P["hub_y"] = float(hub[0][0]), float(hub[0][1])
+            poses = orig(dock_a, entry_a, dock_b, entry_b)
+        else:
+            P["hub_x"], P["hub_y"] = float(hub[-1][0]), float(hub[-1][1])
+            poses = several(dock_a, entry_a, dock_b, entry_b, hub)
         # straight-through trips give zero-angle "turns" (a pose repeated): drop repeats so no two samples share a time
         out, prev = [], tuple(dock_a)
-        for q in orig(dock_a, entry_a, dock_b, entry_b):
+        for q in poses:
             if math.dist(q[:2], prev[:2]) < 0.5 and abs(LY._wrap(q[2] - prev[2])) < 0.01:
                 continue
             out.append(q)
@@ -188,10 +222,9 @@ def apply(cell):
         if it.group in DROP_GROUPS or n in DROP_ITEMS or n.startswith("vl_"):
             del cell.items[n]
             continue
-        if n in ("charger", "charging_plate"):
-            g = "charger"
-        else:
-            g = GROUP_OF.get(it.group)
+        if n in ("charger", "charging_plate", "charger_contacts"):
+            continue     # cell.build_cell made these with dock.py in the lab frame (install set room_x, CHARGER_UNIT_Y)
+        g = GROUP_OF.get(it.group)
         if g is None:
             raise RuntimeError(f"lab layout: no group for item {n} (group {it.group})")
         it.mesh = it.mesh.copy().apply_transform(G[g])
@@ -205,6 +238,10 @@ def apply(cell):
         yaw = st.carrier_yaw + (-90.0 if g == "balance" else 0.0)
         dock = PL.docks["hotel" if name == "balance" else name]
         entry = PL.entries["hotel" if name == "balance" else name]
+        if name == "mechanical":
+            # the plan's at-line dock includes DEC-713's standoff; the planted fault "standoff" (run.py) sets
+            # C["atline_standoff"] to 0 and must still move the dock back to the robotics model's 100 mm gap
+            dock = (dock[0], dock[1] - (ATLINE_STANDOFF - cm.C["atline_standoff"]), dock[2])
         fid = pt(M, st.fiducial)
         if name == "hotel":   # AprilTag plate beside the hotel's robot-side east corner (ping A: front corner)
             fid = (hx_new + rob.HOTEL.H["lx"] / 2 + 40.0, hy_new + rob.HOTEL.H["ly"] / 2 - 35.0, BENCH_H)
@@ -356,7 +393,7 @@ UTILITIES = [
     dict(name="exhaust_growth", label="Exhaust drop: growth module (pump and enclosure)", color="#bdc3c7",
          mesh=lambda cm: _duct(cm, XG + 300.0, W - 300.0, 2100.0, 76.0)),
     dict(name="exhaust_gas_cabinet", label="Exhaust drop: gas cabinet", color="#bdc3c7",
-         mesh=lambda cm: _duct(cm, GX + 610.0, W - 290.0, 2400.0, 101.6)),
+         mesh=lambda cm: _duct(cm, GX + 508.0, W - 279.4, 1963.4, 101.6)),   # 1179F: 8 in. stack, centered, 279.4 from the back
     dict(name="gas_lines", label="Process gas lines, 1/4 in. 316L (H2, C2H4, Ar, He, O2 mix)", color="#95a5a6",
          mesh=_gas_lines),
     dict(name="outlets", label="120/208 V outlets", color="#f5b041", mesh=_outlets),
@@ -371,11 +408,11 @@ def patch_render(rm):
     gx, gy = XG, GF - 75.0
     rm.SHOTS.update({
         "room": ((L / 2, W / 2, 350.0), 9600.0, 118.0, -50.0),
-        "hotel": ((900.0, 800.0, 950.0), 2900.0, -62.0, -30.0),
+        "hotel": ((950.0, 750.0, 950.0), 2700.0, -127.0, -30.0),     # az: the way the camera looks (from the NE)
         "growth": ((XG + 100.0, GF - 500.0, 900.0), 3500.0, 62.0, -22.0),
         "mechanical": ((XA - 100.0, 900.0, 800.0), 3500.0, -62.0, -26.0),
         "charger": ((L - 700.0, Y_CH, 380.0), 3300.0, -28.0, -22.0),
-        "dock_close": ((L - 550.0, Y_CH + 80.0, 800.0), 3700.0, -50.0, -19.0),
+        "dock_close": ((L - 550.0, Y_CH + 80.0, 800.0), 3000.0, -35.0, -19.0),
         "overview": ((L / 2, W / 2, 300.0), 9800.0, 125.0, -44.0),
     })
     zt = 1059.0
@@ -393,7 +430,7 @@ def patch_render(rm):
                        ((XA, 600.0, 925.0), "Zaber X-LSM150A load shuttle"),
                        ((XA + 320.0, 160.0, 1510.0), "Indenter camera: Pi 5 + HQ"),
                        ((XA + 700.0, 450.0, 400.0), "Uline H-11221 bench, 29 in.")],
-        "charger": [((L - 90.0, Y_CH, 330.0), "MiR Charge 48V"),
+        "charger": [((L - 90.0, UY_CH, 330.0), "MiR Charge 48V"),
                     ((L - 40.0, Y_CH + 900.0, 1920.0), "Charger camera: Pi 5 + HQ"),
                     ((PL.door[1] + 250.0, 120.0, 1000.0), "Amerex 330 CO₂, 10 lb"),
                     ((L - 1400.0, Y_CH, 5.0), "Keep-clear floor tape")],
@@ -402,17 +439,61 @@ def patch_render(rm):
                  ((hx_new, hy_new, 1000.0), "Sample hotel"),
                  ((GX + 500.0, W - 260.0, 2050.0), "Gas cabinet"),
                  ((600.0, W - 500.0, 2300.0), "Fume hood"),
-                 ((L - 90.0, Y_CH, 360.0), "MiR Charge 48V")],
+                 ((L - 90.0, UY_CH, 360.0), "MiR Charge 48V")],
     })
-    rm.OVERVIEW_LABELS[:] = [((XG - 300.0, W - 400.0, 1900.0), "Growth module (enclosure)"),
-                             ((XA, 470.0, 1500.0), "At-line indenter, Uline 72 x 36 in. bench"),
-                             ((hx_new, hy_new, 1000.0), "Sample hotel, Uline 72 x 30 in. bench"),
-                             ((GX + 500.0, W - 260.0, 2050.0), "1179F gas cabinet"),
-                             ((600.0, W - 450.0, 2450.0), "Fume hood, Labconco XStream 4 ft"),
-                             ((L - 90.0, Y_CH, 360.0), "MiR Charge 48V"),
-                             ((L - 209.0, PANEL_C, 1800.0), "Safety panel"),
-                             ((PL.door[1] + 250.0, 120.0, 900.0), "Amerex 330 CO₂, 10 lb"),
-                             (((PL.door[0] + PL.door[1]) / 2, 0.0, 1900.0), "Exit door, swinging out")]
+    # most important first: the labeler drops a label it cannot place without overlap
+    rm.OVERVIEW_LABELS[:] = [((610.0, PL.hood["face_y"] + 150.0, 1500.0), "Fume hood, Labconco 4 ft"),
+                             ((hx_new, hy_new, 1000.0), "Sample hotel, Uline H-11220 bench"),
+                             ((XA, 470.0, 1500.0), "At-line indenter, Uline H-11221 bench"),
+                             ((XG - 300.0, W - 400.0, 1900.0), "Growth module"),
+                             ((GX + 500.0, W - 260.0, 1700.0), "Gas cabinet, 1179F"),
+                             ((L - 60.0, UY_CH - 250.0, 250.0), "MiR Charge 48V")]   # door, extinguishers: station shots
+    # clip titles: ping A's messages, marked as the lab plan (Overlay.fit cuts anything wider than the band)
+    rm.TITLE_FMT.update({"S1": "S1: hotel to growth tray in {t:.0f} s (lab plan)",
+                         "S2": "S2: forest to the at-line indenter in {t:.0f} s (lab plan)",
+                         "S3": "S3: forest back to the hotel in {t:.0f} s (lab plan)",
+                         "S4": "S4: back onto its charger in {t:.0f} s, 44 s of it docking (lab plan)"})
+    meta = rm.clip_meta
+
+    def clip_meta_lab(seq, kind, res):
+        title, tag = meta(seq, kind, res)
+        return title, tag + ", lab layout"
+
+    rm.clip_meta = clip_meta_lab
+    rm.render_overview = lambda part=(0, 1), only=None: render_overview_lab(rm, part, only)
+
+
+AREA_BEFORE = 7.0 * 5.0     # m2, ping A's room (P0)
+
+
+def render_overview_lab(rm, part=(0, 1), only=None, seconds=16.0, az=(95.0, 104.0)):
+    """Ping A's overview clip (render.render_overview), with the lab's title and a camera framed on the lab room."""
+    from PIL import Image
+    samples, res, cell, arm, sc = rm._setup("cad")
+    s = samples[-1]
+    n, hold = int(seconds * rm.FPS), int(rm.HOLD * rm.FPS)
+    azs = [az[0]] * hold + [az[0] + (az[1] - az[0]) * (0.5 - 0.5 * math.cos(math.pi * k / (n - 1))) for k in range(n)] \
+        + [az[1]] * hold
+    ov = rm.Overlay()
+    area = L * W / 1e6
+    title = f"Two benches and a hood: the cell fits in {area:.1f} m², was {AREA_BEFORE:.1f} m²"
+    step = "Docked on its charger between runs; benches, hood and stations named"
+    tag = "RENDER: lab layout CAD (vendor CAD off)"
+    outd = rm.BUILD / "frames" / "overview_cad"
+    outd.mkdir(parents=True, exist_ok=True)
+    k0, nn = part
+    t0 = rm.time.time()
+    rp = rm.robot_points(s, arm)
+    labels = [(rp["base"], "UR12e on MiR250")] + rm.OVERVIEW_LABELS
+    todo = [f for f in range(len(azs)) if f % nn == k0 and (only is None or f in only)]
+    for c, f in enumerate(todo):
+        shot = ((L / 2 + 100.0, W / 2 - 300.0, 600.0), 8700.0, azs[f], -38.0)
+        img = sc.frame(s, shot)
+        fr = ov.compose(img, title, step, tag, "", labels, shot)
+        Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
+        if c % 40 == 0:
+            print(f"overview part {k0}/{nn}: {c + 1}/{len(todo)} frames ({rm.time.time() - t0:.0f} s)", flush=True)
+    return len(azs)
 
 
 def destinations(cell):
