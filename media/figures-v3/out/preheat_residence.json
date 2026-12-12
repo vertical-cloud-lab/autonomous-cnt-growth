@@ -3,6 +3,8 @@
  "tag": "SIMULATED, CFD of the preheat tube (run 2)",
  "size": "full",
  "name": "preheat_residence",
+ "replaces": "PR 65 charts.py `residence`",
+ "scene": "9",
  "sources": [
   {
    "commit": "299882d",
@@ -31,6 +33,6 @@
   1920,
   1080
  ],
- "built_at_commit": "488ef1f",
+ "built_at_commit": "7f201e5",
  "checks": "pass"
 }

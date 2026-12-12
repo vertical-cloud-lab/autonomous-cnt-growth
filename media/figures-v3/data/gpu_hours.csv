@@ -1,0 +1,7 @@
+job,what,planned_gpu_h,used_gpu_h,tasks_finished,state
+j1c,slow carbon feed,117,,0,running or waiting
+j1b,medium carbon feed,58,,0,running or waiting
+j2,gas on iron,14,,0,running or waiting
+j1a,fast carbon feed,12,8.33,8,finished
+j3,particle melting,6,1.26,6,finished
+j1x,cross-checks,2,4.19,8,finished
