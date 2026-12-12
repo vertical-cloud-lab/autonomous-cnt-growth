@@ -88,9 +88,12 @@ def axial_modulus(P, rho, S, d_o):
     return P["E0"] * (np.asarray(rho, float) / 0.048) ** P["n_E"] * kw * (np.asarray(d_o, float) / 9.0) ** P["m_d"]
 
 
-def punch_modulus(P, E_z, H_um, a_mm):
+def punch_modulus(P, E_z, H_um, a_mm, shear_fraction=False):
     """Column-equivalent modulus (MPa) a flat punch of radius a reads on a forest of height H: k H / (pi a^2), with
-    k from run 6's Pasternak layer, k = pi a^2 E_z / H + 2 pi a sqrt(G E_z) K1(a/l) / K0(a/l), l = H sqrt(G / E_z)."""
+    k from run 6's Pasternak layer, k = pi a^2 E_z / H + 2 pi a sqrt(G E_z) K1(a/l) / K0(a/l), l = H sqrt(G / E_z).
+    It grows with H once the punch is narrower than the forest is tall (the shear term spreads the load), so the
+    at-line analysis inverts k for E_z with the measured H instead of reporting it; shear_fraction=True also returns
+    the shear term's share of k, which sets how much an error in the assumed G / E_z moves that inversion."""
     E_z = np.asarray(E_z, float)
     H = np.maximum(np.asarray(H_um, float), 1e-3) * 1e-3          # mm
     a = np.asarray(a_mm, float)
@@ -99,7 +102,8 @@ def punch_modulus(P, E_z, H_um, a_mm):
     x = a / ell
     shear = 2.0 * math.pi * a * np.sqrt(G * E_z) * k1e(x) / k0e(x)   # scaled Bessel ratio (exp factors cancel)
     k = math.pi * a ** 2 * E_z / H + shear
-    return k * H / (math.pi * a ** 2)
+    E_col = k * H / (math.pi * a ** 2)
+    return (E_col, shear / k) if shear_fraction else E_col
 
 
 def indentation_modulus_half_space(P, E_z):
@@ -151,13 +155,13 @@ class MechTruth:
         u = self._u(rho, S, d_o)
         ac = 1.0 + P["c_ac"] * np.asarray(conversion, float) * np.asarray(t_g, float) / 10.0
         E_z = axial_modulus(P, rho, S, d_o) * ac * np.exp(self.h["field_E"] * self.f_E(u))
-        E_punch = punch_modulus(P, E_z, H, a_mm)
+        E_col, phi_s = punch_modulus(P, E_z, H, a_mm, shear_fraction=True)
         M3 = indentation_modulus_half_space(P, E_z)
         sb = buckling_stress(P, rho_b, S) * ac * np.exp(self.h["field_sb"] * self.f_sb(u))
         zR = np.log(recovery(P, d_o, S, rho, strain)) - np.log1p(-recovery(P, d_o, S, rho, strain))
         R = ph.sig(zR + self.h["field_R"] * self.f_R(u) - 0.8 * (ac - 1.0))
         eta = loss_coefficient(P, d_o)
-        return dict(E_z_MPa=E_z, E_ind_MPa=E_punch, M3_MPa=M3, sigma_b_MPa=sb, recovery=R, loss_coeff=eta,
+        return dict(E_z_MPa=E_z, E_col_MPa=E_col, shear_frac=phi_s, M3_MPa=M3, sigma_b_MPa=sb, recovery=R, loss_coeff=eta,
                     strain=np.full_like(E_z, strain), a_mm=np.full_like(E_z, a_mm))
 
     def cyclic(self, props: dict, n_cycles: int = 10) -> dict:

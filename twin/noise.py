@@ -21,7 +21,7 @@ and their sources:
    | all | stop time | 0.2 min plus camera noise over the rate before the stop | assumed |
    | final | optical height after growth | sqrt(2 um^2 + (2 % H)^2) | assumed (focus depth) |
    | indent and up | density from weighing | balance 0.02 mg (0.01 mg readability plus buoyancy and handling) over the forest mass on the 13 x 13 mm square, plus the height error of the volume | Run 10 ``gravimetric_balance_noise_compiled.csv``; Bedewy 2009 (0.01 mg) |
-   | indent and up | flat-punch modulus | 5 % instrument, 10 % forest-local, load-cell noise 0.05 mN over the force at 2 % strain, depth noise 0.1 um over the punch depth | REQ-504/505, run 6's sizing (1 N cell) |
+   | indent and up | axial modulus from the flat punch | 5 % instrument, 10 % forest-local, load-cell noise 0.05 mN over the force at 2 % strain, depth noise 0.1 um over the punch depth, and 0.5 x (shear share of the stiffness) x 0.5 for the assumed G / E_z in the inversion | REQ-504/505, run 6's sizing (1 N cell) and Pasternak layer; the 0.5 log SD of G is assumed |
    | indent and up | recovery | sqrt(0.03^2 + (1 um / imposed depth)^2) | virtual_lab R_meas; 1 um depth readout (REQ-505) |
    | indent_cyclic, sem | modulus retention after the cyclic block | 0.03 | assumed |
    | sem | Hermans alignment, diameter | 0.05; 8 % | virtual_lab sem_S, sem_d |
@@ -42,6 +42,7 @@ NOISE = dict(
     opt_um=2.0, opt_rel=0.02,                                          # ex-situ optical (final)
     bal_mg=0.02, area_cm2=1.3 * 1.3,                                   # weighing
     E_inst=0.05, E_local=0.10, F_noise_N=5e-5, z_noise_um=0.1, E_strain=0.02,   # indenter
+    E_shear=0.5,                                   # log SD of the true G / E_z about the assumed ratio (assumed)
     R_meas=0.03, R_depth_um=1.0,
     cyc_meas=0.03, sem_S=0.05, sem_d=0.08,
     t_term_min=0.2,
@@ -73,13 +74,16 @@ def camera_sigma(H, n=NOISE):
     return np.sqrt(n["cam_um"] ** 2 + (n["cam_rel"] * np.asarray(H, float)) ** 2)
 
 
-def modulus_rel_sigma(E_MPa, H_um, a_mm, n=NOISE):
-    """Relative 1 sigma of a flat-punch modulus: instrument, forest-local, load-cell and depth terms."""
-    E = np.asarray(E_MPa, float)
+def modulus_rel_sigma(E_col_MPa, H_um, a_mm, shear_frac=0.0, n=NOISE):
+    """Relative 1 sigma of the axial modulus the at-line punch reports: instrument, forest-local, load-cell and depth
+    terms on the stiffness (E_col: the column-equivalent modulus, which sets the force at the test strain), plus the
+    inversion's error from the assumed shear ratio, 0.5 x (shear share of the stiffness) x E_shear, since the shear
+    term goes as sqrt(G)."""
+    E = np.asarray(E_col_MPa, float)
     F = E * 1e6 * n["E_strain"] * np.pi * (np.asarray(a_mm, float) * 1e-3) ** 2      # N at the test strain
     depth = n["E_strain"] * np.maximum(np.asarray(H_um, float), 1e-6)                  # um
     return np.sqrt(n["E_inst"] ** 2 + n["E_local"] ** 2 + (n["F_noise_N"] / np.maximum(F, 1e-12)) ** 2
-                   + (n["z_noise_um"] / depth) ** 2)
+                   + (n["z_noise_um"] / depth) ** 2 + (0.5 * np.asarray(shear_frac, float) * n["E_shear"]) ** 2)
 
 
 def recovery_sigma(H_um, strain, n=NOISE):

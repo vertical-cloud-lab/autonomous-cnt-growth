@@ -60,6 +60,17 @@ def as_array(recipe):
     return np.asarray(recipe, float).reshape(-1)[:G.D]
 
 
+def perf_score(e: dict) -> np.ndarray:
+    """The stated performance target until Rob picks one: a tall forest that is stiff and springs back, the geometric
+    mean of three desirabilities, height from 20 um (the shortest forest the punch tests) to 1000 um (log), axial
+    modulus from 1 to 100 MPa (log) and recovery after the recovery test's strain from 0.3 to 0.9; 0 = useless (or
+    no forest), 1 = all three at goal."""
+    dH = np.clip(np.log(np.maximum(e["H"], 1e-9) / MIN_INDENT_UM) / np.log(1000.0 / MIN_INDENT_UM), 0.0, 1.0)
+    dE = np.clip(np.log(np.maximum(e["E"], 1e-9) / 1.0) / np.log(100.0), 0.0, 1.0)
+    dR = np.clip((e["R"] - 0.3) / 0.6, 0.0, 1.0)
+    return np.where(np.asarray(e["forest"], bool), (dH * dE * dR) ** (1.0 / 3.0), 0.0)
+
+
 class Truth:
     """INTERFACES v0.2 truth: the hidden growth and property truths of one campaign behind a measurement layer.
 
@@ -151,13 +162,14 @@ class Truth:
             rho_true = mass_mg / 1e3 / (float(Hm.mean()) * 1e-4 * n["area_cm2"])
             obs["rho_g_cm3"] = float(rho_obs)
             sig["rho_g_cm3"] = float(NZ.density_sigma(rho_true, float(Hm.mean()), n))
-            sE = NZ.modulus_rel_sigma(pr["E_ind_MPa"], H_true[:, -1], self.a_mm, n)
-            E_obs = pr["E_ind_MPa"] * np.exp(rng.normal(0.0, 1.0, 3) * sE)
+            # modulus: the punch's stiffness inverted for the axial modulus with the measured height (run 6's layer)
+            sE = np.minimum(NZ.modulus_rel_sigma(pr["E_col_MPa"], H_true[:, -1], self.a_mm, pr["shear_frac"], n), 2.0)
+            E_obs = pr["E_z_MPa"] * np.exp(rng.normal(0.0, 1.0, 3) * sE)
             sR = NZ.recovery_sigma(H_true[:, -1], self.strain, n)
             R_obs = np.clip(pr["recovery"] + rng.normal(0.0, 1.0, 3) * sR, 0.0, 1.0)
             obs["E_MPa"] = np.where(ok, E_obs, np.nan)
             obs["R_recovery"] = np.where(ok, R_obs, np.nan)
-            sig["E_MPa"] = np.where(ok, sE * pr["E_ind_MPa"], np.nan)
+            sig["E_MPa"] = np.where(ok, sE * pr["E_z_MPa"], np.nan)
             sig["R_recovery"] = np.where(ok, sR, np.nan)
             if f in ("indent_cyclic", "sem"):
                 c = np.clip(pr["cyc_retention"] + rng.normal(0.0, n["cyc_meas"], 3), 0.0, 1.0)
@@ -185,12 +197,15 @@ class Truth:
         tg = X[:, G.I_TG]
         H = G.height(st, tg)
         forest, pr = self._props(st, X, H, tg)
-        E = pr["E_ind_MPa"]
+        E = pr["E_z_MPa"]
         R = np.clip(pr["recovery"], 1e-6, 1 - 1e-6)
-        return dict(H=H, logH=np.log(H + 1.0), H_term=G.height(st, st["t_c"]), t_c=st["t_c"], v0=st["v0"] * st["g_crowd"],
+        out = dict(H=H, logH=np.log(H + 1.0), H_term=G.height(st, st["t_c"]), t_c=st["t_c"], v0=st["v0"] * st["g_crowd"],
                     rho=forest["rho"], logrho=np.log(forest["rho"]), E=E, logE=np.log(E), E_z=pr["E_z_MPa"],
                     R=R, logitR=np.log(R / (1 - R)), S=forest["S"], d_o=forest["d_o"], sigma_b=pr["sigma_b_MPa"],
+                    E_col=pr["E_col_MPa"],
                     cyc_retention=pr["cyc_retention"], loss_coeff=pr["loss_coeff"], forest=H >= MIN_INDENT_UM)
+        out["perf"] = perf_score(out)
+        return out
 
     def fault_prob(self, recipe) -> float:
         """A recipe that turns most of the C2H4 into tar in the preheater soots the coupon and the viewport and spoils
