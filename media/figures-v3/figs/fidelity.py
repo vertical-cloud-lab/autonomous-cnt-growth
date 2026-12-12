@@ -42,7 +42,7 @@ def counts():
 
 def main():
     n, before, now = counts()
-    title = (f"{now['pass']} of {n} bought parts now match the maker's CAD at every gate, "
+    title = (f"{now['pass']} of {n} bought parts now match the maker's CAD within every tolerance, "
              f"up from {before['pass']}")
     fig, ax = S.frame(title, tag="REAL, check results: check_fidelity.py, PR 57 and PR 62",
                       rect=(0.15, 0.17, 0.80, 0.60))

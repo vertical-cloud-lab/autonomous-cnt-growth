@@ -74,7 +74,7 @@ def main():
     c2h4_1 = below("c2h4_sccm", 1.0)
     h2_2 = below("h2_sccm", 2.0)
 
-    fig, ax = S.frame(f"The safety relay cuts gas and heat at the alarm; the supervisor follows "
+    fig, ax = S.frame(f"The safety relay cuts gas and heat at the alarm; the control software follows "
                       f"within {tick:.0f} s",
                       tag="SIMULATED, gas alarm injected into a run on simulated devices",
                       rect=(0.215, 0.20, 0.755, 0.56))
@@ -83,7 +83,7 @@ def main():
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0, pad=24)
     lane = {"gas detector": 5.55, "safety relay": 4.75, "gas flow (sccm)": 3.45, "furnace": 2.0,
-            "supervisor": 0.6}
+            "software": 0.6}
     ax.set_yticks(list(lane.values()))
     ax.set_yticklabels(list(lane.keys()))
     for lab in ax.get_yticklabels():
@@ -136,7 +136,7 @@ def main():
     lane_text(2.0, 1.32, f"heater off: cools {-dT_rate:.1f} °C/s", S.EMPH)
 
     # supervisor (software): safe stop on its next scan, then waits for a person
-    y = lane["supervisor"]
+    y = lane["software"]
     ax.plot([X0, safe], [y, y], **thin)
     ax.plot([safe, stopped], [y, y], color=S.DARK, **bar)
     ax.plot([stopped, X1], [y, y], color=S.GRAY, **bar)

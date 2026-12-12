@@ -1,5 +1,5 @@
 {
- "title": "The safety relay cuts gas and heat at the alarm; the supervisor follows within 1 s",
+ "title": "The safety relay cuts gas and heat at the alarm; the control software follows within 1 s",
  "tag": "SIMULATED, gas alarm injected into a run on simulated devices",
  "size": "full",
  "name": "gas_alarm",
@@ -76,6 +76,6 @@
   1920,
   1080
  ],
- "built_at_commit": "7f201e5",
+ "built_at_commit": "1bbf053",
  "checks": "pass"
 }

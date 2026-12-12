@@ -1,5 +1,5 @@
 {
- "title": "32 of 113 bought parts now match the maker's CAD at every gate, up from 9",
+ "title": "32 of 113 bought parts now match the maker's CAD within every tolerance, up from 9",
  "tag": "REAL, check results: check_fidelity.py, PR 57 and PR 62",
  "size": "full",
  "name": "fidelity",
@@ -29,6 +29,6 @@
   1920,
   1080
  ],
- "built_at_commit": "7f201e5",
+ "built_at_commit": "1bbf053",
  "checks": "pass"
 }
