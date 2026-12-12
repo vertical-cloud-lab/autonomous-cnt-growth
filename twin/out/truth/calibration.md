@@ -93,7 +93,7 @@ Written by `python -m twin.calibration_report` from `twin/out/truth/*.csv` and t
 
 - Terminal heights in Meshot 2009 and Plata 2009 scatter about 2x around the truth (log RMSE 0.77 and 0.75); the tallest SabreTube forests (3.3 to 3.7 mm) are under-predicted up to 2x.
 - Mean density falls 1.7x from 3 to 20 min in the truth, against 2.9x to 5.1x in Li 2016; the early forest (60 to 70 mg/cm³ at 3 min) is under-predicted.
-- Oliver 2013's density is over-predicted 1.9x and the tube number density about 2.3x (Bedewy 2009, Kane 2018).
+- Oliver 2013's density is over-predicted 1.9x and the tube number density 2.2x (Bedewy 2009, Kane 2018); Jensen 2012's cited typical density (0.009 g/cm³, weighted low) is 9.7x below the truth at its recipe.
 - Plata 2009 needs a rate offset of +2.7 in log units (its platform temperature is not given; 775 °C assumed).
 - Long BYU growths are under-predicted (Kane 2018: 1300 µm at 50 min against 540 µm).
 - Two constants sit at their bounds: the Langmuir saturation pressure p_sat (300) and the carbon-cliff pressure p_c (600), so the over-supply cliff is effectively off in the box.
