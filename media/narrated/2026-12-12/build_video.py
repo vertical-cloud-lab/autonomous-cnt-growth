@@ -67,6 +67,10 @@ ASSETS = {
 
 R, S = "Render, not a photo", "Simulation, not validated"
 ASM_CROP = (0.0, 0.065, 0.62, 0.925)  # the assembly render without its BOM table, title and key
+# The 1080p re-film has no overlays, but its cameras still keep the subject in the area left of where
+# the parts table would be (animate_assembly.py safe(): x 0 to 0.62 W, y 0.11 to 0.91 H).
+ASM1080 = (0.0, 0.10, 0.63, 0.915)
+NO_FOOT = (0.0, 0.0, 1.0, 0.925)  # a still without its small-print footer
 # Per scene: shots in order. w = share of the scene's length. crop = fraction of the source
 # (x0, y0, x1, y1). zoom = (start, end) scale of the push in. tag overrides the scene's tag.
 SHOTS = {
@@ -74,12 +78,16 @@ SHOTS = {
         dict(kind="still", src="cell_main", w=0.45, zoom=(1.0, 1.08), focus=(0.4, 0.5))],
     2: [dict(kind="still", src="control_contact", w=0.6, zoom=(1.0, 1.04)),
         dict(kind="still", src="control_still", w=0.4, zoom=(1.0, 1.08), focus=(0.5, 0.45))],
-    3: [dict(kind="clip", src="assembly", ss=228.0, len=6.0, w=0.17, crop=ASM_CROP),
-        dict(kind="clip", src="assembly", ss=67.0, len=9.0, w=0.30, crop=ASM_CROP),
-        dict(kind="clip", src="assembly", ss=133.0, len=8.0, w=0.27, crop=ASM_CROP),
-        dict(kind="clip", src="assembly", ss=265.0, len=8.0, w=0.26, crop=ASM_CROP)],
-    4: [dict(kind="still", src="growth", w=0.55, zoom=(1.0, 1.07), focus=(0.55, 0.45)),
-        dict(kind="clip", src="assembly", ss=170.0, len=9.0, w=0.45, crop=ASM_CROP)],
+    # 3 and 4: the 1080p re-film of PR 46's steps A8 and A15 (assembly_1080.py; README)
+    3: [dict(kind="frame", file="asm1080/a8.mp4", t=4.0, w=0.19, zoom=(1.0, 1.12)),          # the room
+        dict(kind="clip", file="asm1080/a15.mp4", ss=11.0, len=3.9, w=0.28, crop=ASM1080),  # see-through
+        dict(kind="clip", file="asm1080/a8.mp4", ss=22.0, len=3.5, w=0.20, crop=ASM1080),   # cut open
+        dict(kind="frame", file="asm1080/a15.mp4", t=35.3, w=0.33, zoom=(1.0, 1.06),        # the bench
+             focus=(0.4, 0.5))],
+    4: [dict(kind="still", src="growth", w=0.31, zoom=(1.0, 1.05), focus=(0.55, 0.45), crop=NO_FOOT),
+        dict(kind="clip", file="asm1080/a8.mp4", ss=9.6, len=5.2, w=0.36, crop=ASM1080),   # substrate heater
+        dict(kind="still", src="growth", w=0.33, zoom=(1.5, 1.7), focus=(0.25, 0.36),      # the five MFCs
+             crop=NO_FOOT)],
     5: [dict(kind="still", src="insitu", w=0.6, zoom=(1.0, 1.08), focus=(0.45, 0.5)),
         dict(kind="clip", src="growth_sim", ss=0.0, len=5.0, w=0.4)],
     6: [dict(kind="still", src="atline", w=0.5, zoom=(1.0, 1.07)),
@@ -214,14 +222,15 @@ def shot_frames(shot, n, work, charts):
     if kind == "chart":
         img = Image.open(Path(charts) / f"{shot['src']}.png")
         return still_frames(img, n, zoom=(1.0, 1.0))
-    src = fetch(shot["src"], work)
+    # "file": made in this run (the 1080p assembly re-film), not fetched from git
+    src = Path(work) / shot["file"] if "file" in shot else fetch(shot["src"], work)
     if kind == "still":
         return still_frames(Image.open(src), n, zoom=shot.get("zoom", (1.0, 1.06)),
                             focus=shot.get("focus", (0.5, 0.5)), crop=shot.get("crop"))
     if kind == "clip":
         return clip_frames(src, n, shot["ss"], shot["len"], crop=shot.get("crop"))
     if kind == "frame":
-        png = Path(work) / "assets" / f"{shot['src']}_{shot['t']:.2f}.png"
+        png = Path(work) / "assets" / f"{shot.get('src', Path(shot.get('file', 'x')).stem)}_{shot['t']:.2f}.png"
         if not png.exists():
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{shot['t']}", "-i", str(src),
                             "-frames:v", "1", str(png)], check=True)
