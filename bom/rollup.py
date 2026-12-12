@@ -39,6 +39,7 @@ SOURCES = [  # (module, path): one subsystem BOM each, in build order
     ("safety", "design/safety/bom.csv"),
     ("metrology", "metrology/bom.csv"),
     ("lab-layout", "design/lab-layout/bom.csv"),
+    ("substrate", "design/substrate/bom.csv"),
 ]
 DRIVING = [f"SQ-0{i}" for i in range(1, 9)]
 ELSEWHERE = "Integration (issue 9"  # notes prefix of a qty-0 line counted in another BOM

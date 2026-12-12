@@ -181,7 +181,7 @@ def main():
 
     segs = [
         (4, "Catalyst library evaporator (concept): e-beam, 8 coupons a batch, loaded by the cell's robot",
-         "two 10 in. CF crosses (process over source), 4-pocket e-beam gun, HiPace 300, gate valve, load lock",
+         "two 10 in. CF crosses, e-beam gun, HiPace 300 turbo, gate valve, load lock",
          lambda u: state(cam=("wide", "wide", u))),
         (7, "1. The robot sets 8 deposition carriers, coupons face down, into the open load lock",
          "6061 deposition carriers (44 x 32 mm, V-notches), 15 mm Si coupons",
@@ -219,8 +219,8 @@ def main():
     # ---- motion replay before any frame: every tray position inside the range model.check() swept exactly
     # (24 mm steps from pocket 8 over the source to the load position, closest 3.8 mm), the gate fully open
     # whenever the tray overlaps the gate valve, the lid fully open while carriers come in
-    xg0 = L + V["reducer_t"]
-    xg1 = xg0 + V["gv_ff"]
+    xg1 = M.x_loadlock()
+    xg0 = xg1 - V["gv_ff"]
     bad = []
     for si_, (dur, *_rest, fn) in enumerate(segs):
         for i in range(int(dur * 24)):
@@ -242,9 +242,9 @@ def main():
         return dict(focal=tuple(focal), pos=tuple(np.array(focal) + d * dist))
 
     cams = {
-        "wide": cam((700.0, 0.0, -160.0), (0.18, 0.88, 0.45), 2050.0),
+        "wide": cam((560.0, 0.0, -190.0), (0.18, 0.88, 0.45), 2000.0),
         "lock": cam((560.0, 0.0, 0.0), (0.10, 0.62, 0.78), 640.0),
-        "chamber": cam((-20.0, 0.0, -215.0), (-0.62, 0.72, 0.30), 1150.0),
+        "chamber": cam((90.0, 90.0, -205.0), (-0.62, 0.72, 0.30), 1300.0),
     }
 
     pl = pv.Plotter(off_screen=True, window_size=(VW, VH))
@@ -320,10 +320,11 @@ def main():
             # camera
             c0, c1, cu = s["cam"]
             A, B = cams[c0], cams[c1]
-            pl.camera.focal_point = tuple(lerp(np.array(A["focal"]), np.array(B["focal"]), cu))
-            pl.camera.position = tuple(lerp(np.array(A["pos"]), np.array(B["pos"]), cu))
-            pl.camera.up = (0, 0, 1)
+            pl.camera_position = [tuple(lerp(np.array(A["pos"]), np.array(B["pos"]), cu)),
+                                  tuple(lerp(np.array(A["focal"]), np.array(B["focal"]), cu)), (0.0, 0.0, 1.0)]
             pl.camera.view_angle = 30.0
+            pl.renderer.ResetCameraClippingRange()
+            pl.render_window.Render()          # without this, screenshot() returned the previous frame's view
             img3 = pl.screenshot(return_img=True)
             frame = Image.new("RGB", (W, H), (255, 255, 255))
             frame.paste(Image.fromarray(img3[:, :, :3]), (0, TOP))

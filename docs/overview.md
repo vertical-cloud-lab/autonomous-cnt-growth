@@ -445,3 +445,23 @@ beside the comparison of the reconstructions with the makers' own CAD.
   forest; the numbers above are from the run before the schedule was read in. The 72-pocket hotel runs along the west bench,
   1,330 x 334 mm (DEC-964). New for Sterling: loaner MFCs for the yearly recalibration (RISK-965; two weeks
   without them costs about 210 forests a year).
+
+### Added by the substrate run (ping I on PR 70, 2026-12-12)
+
+- **Catalyst supply (DEC-202, agent-proposed):** no vendor sells Si with Al2O3 and a chosen Fe thickness off
+  the shelf (17 checked; all quote custom work). The cheapest bought route, self-run e-beam at a shared
+  nanofab, is about $2.80 to $4.00 a 15 mm coupon and fixes each wafer's Fe weeks ahead. The proposal: keep
+  DEC-304 (cleanroom coupons) for phase 1, and add a robot-loaded e-beam catalyst library evaporator as a
+  budget option so the loop can choose each coupon's Al2O3 and Fe thickness or lay down a wedge
+  ([`design/substrate/README.md`](../design/substrate/README.md)). Its parts are $136,724 to $181,374 (55
+  option lines, SB01 to SB56); the scenario "Science case + catalyst evaporator" in
+  [`bom/cost.md`](../bom/cost.md) puts the request at $915,109 to $1,340,418, under the $1.4M line at the
+  high end. **Sterling:** accept, change, or move it into the baseline.
+- **Coupon format (DEC-201, IF-01):** one 15 x 15 mm coupon a run (13 mm catalyst square) on the 44 x 32 x
+  1.6 mm growth carrier with the robot's V-notches, at every station. The thermal FE model gives 7.1 K across
+  the catalyst square against 39.6 K for a 20 mm coupon. **Rob:** is 15 mm acceptable (growth question 8,
+  robotics question 3)? Growth, robotics and mechanical would each re-run their models.
+- **Catalyst process questions for Rob** (eight, drafted in
+  [`outreach/substrate/rob-questions-2026-12-12.md`](../outreach/substrate/rob-questions-2026-12-12.md)):
+  which tool makes today's sputtered Al2O3, whether JIM still makes the Fe, how large the Fe spread is,
+  whether blanket coupons would do, and whether a thickness wedge is useful.
