@@ -68,8 +68,8 @@ Rev B's end effector, rebuilt from drawings beside the makers' CAD, turns on a t
    checked 2026-12-09). Most of it is the MC250 placeholder, $110,000 to $170,000, which is a
    build-up of listed prices and not a quote. A fixed arm on a pedestal instead saves about $30,000 to
    $60,000 (base, top module, charger), but then every station has to sit within one arm's reach.
-   That conflicts with isolating the indenter from vibration and keeping heat and gas apart. This is
-   decision DEC-701 for Rob and Sterling.
+   That conflicts with isolating the indenter from vibration and keeping heat and gas apart. Sterling
+   chose the mobile base on 2026-12-12 (DEC-711, which accepts DEC-701).
 6. **Lead time.** The MC250 is estimated at 60 to 120 days and is the long-lead item for
    robotics. It should be ordered in the award's first quarter.
 7. **Safety.** "Collaborative" now means a collaborative *application*, judged by risk assessment
@@ -264,9 +264,8 @@ These are for Rob and Sterling; vendor questions are in the
 
 1. **Rob:** do SQ-71 to SQ-73 match what you want to learn? Which of them, if any, is worth
    carrying the robot's cost in the proposal?
-2. **Rob and Sterling:** mobile base or fixed arm (DEC-701)? The base costs about $30,000 to $60,000
-   more and adds docking error. It also lets stations sit apart (vibration, heat, gas) and lets the
-   robot serve other instruments.
+2. **Decided (Sterling, 2026-12-12, DEC-711): a mobile base, not a fixed arm,** with an auto-charging
+   parking spot. The cell built on it (consumables, collision checks, MuJoCo runs) is [`cell/`](cell/README.md).
 3. **Rob:** how big are the substrates (the model assumes 25 mm squares on a 60 x 30 mm carrier),
    and can a quartz carrier go into the hot zone, or must the substrate go in alone?
 4. **Rob:** how many forests a week does the science need? That sets the transfer rate and whether
