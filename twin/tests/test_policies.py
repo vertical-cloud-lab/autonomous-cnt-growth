@@ -11,7 +11,10 @@ What they check:
   - INTERFACES.md v0.1: Result/Observation history, budget dict, Request fields, fidelities, approved box;
   - the conventional lab: one factor at a time, waits for a sweep's results, adopts the best level;
   - runs in flight are pending points (no repeated proposals while results are out);
-  - a SeedRecord supplies the policy's streams and its torch seeds in order.
+  - a SeedRecord supplies the policy's streams and its torch seeds in order;
+  - INTERFACES.md v0.2: policies learn from the nominal recipe with the measured film and never read recipe_actual;
+    on the cleanroom route requests snap to the lots in the hotel, and the catalyst_lots hook names new films;
+  - the loop on child 2's truth (skipped until twin/truth.py is importable).
 """
 from __future__ import annotations
 
@@ -286,3 +289,26 @@ def test_cleanroom_lots_snap_and_catalyst_lots_hook():
     for fe, al in want:
         assert lo[S.I_FE] <= fe <= hi[S.I_FE] and lo[S.I_AL] <= al <= hi[S.I_AL]
         assert (round(fe, 6), round(al, 6)) not in films
+
+
+def test_truth2_lab_runs_child2_truth_hidden():
+    """Child 2's truth behind the loop (skipped until twin/truth.py is importable): a GP arm runs a few decisions
+    while every public method of child 2's Truth raises during propose, and the loop finds the oracle maximum."""
+    T = pytest.importorskip("twin.truth")
+    lab = L.TwinTruthLab(3)
+    assert lab.truth_seed == 3 and 5000 < lab.true_max() < 20000
+    pol = P.make("ucb", 3, fast=True)
+    hist = []
+    for k in range(3):
+        saved = {}
+        for name in ("sample", "expected_batch"):
+            saved[name] = getattr(T.Truth, name)
+            setattr(T.Truth, name, lambda *a, **kw: (_ for _ in ()).throw(AssertionError("policy touched the truth")))
+        try:
+            props = pol.propose(hist, dict(n=3, fidelities=["insitu", "indent"]))
+        finally:
+            for name, f in saved.items():
+                setattr(T.Truth, name, f)
+        recs = lab.run(np.array([p["recipe"] for p in props]), indent=np.array([p["indent"] for p in props]))
+        hist += [dict(u=p["u"], rec=r) for p, r in zip(props, recs)]
+    assert len(hist) == 9 and sum(r["rec"] is not None for r in hist) >= 7

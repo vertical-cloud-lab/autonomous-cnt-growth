@@ -123,7 +123,70 @@ class VirtualLab:
         return self.lab.run(np.atleast_2d(X), indent=None if indent is None else np.asarray(indent, bool))
 
 
-LABS = {"stub": StubLab, "virtual": VirtualLab}
+class TwinTruthLab:
+    """Child 2's truth (``twin/truth.py``, INTERFACES v0.2) behind this loop. The loop plays the facility's part: it
+    draws the deposited film (Fe 4 %, Al2O3 5 % log scatter, one draw per coupon, the evaporator route) and the 1.3 %
+    of runs lost to faults from its own facility stream, and passes the truth its own truth stream. Campaign seed s
+    plays on hidden landscape s mod 16 (child 2's truth seed: the random field, the coupon map and the seasoning), so
+    12 seeds are 12 landscapes as well as 12 noise draws; the true maximum of each is child 2's oracle
+    (twin/out/oracle.json, one entry per truth seed)."""
+
+    def __init__(self, seed, truth_seed=None):
+        try:
+            from twin import truth as T
+        except ImportError as e:  # child 2's files live on claude/twin-truth until the twin branches merge
+            raise ImportError("twin/truth.py (child 2) is not importable: put a checkout of claude/twin-truth on "
+                              "PYTHONPATH") from e
+        self.truth_seed = int(seed) % 16 if truth_seed is None else int(truth_seed)
+        self.T = T.Truth(seed=self.truth_seed)
+        self._oracle_dirs = [ROOT / "twin" / "out", Path(T.__file__).resolve().parent / "out"]
+        self.rng = np.random.default_rng([seed, 4])
+        self.frng = np.random.default_rng([seed, 1])
+        self._max = None
+
+    def truth_height(self, U):
+        return np.asarray(self.T.expected_batch(S.from_unit(np.atleast_2d(U)))["H"], float)
+
+    def true_max(self):
+        """Child 2's oracle maximum of H for this landscape (twin/out/oracle.json, one entry per truth seed); a
+        single ``oracle.search`` result in ``TRUTH2_ORACLE`` is accepted for truth seed 0."""
+        if self._max is None:
+            for p in [q / "oracle.json" for q in self._oracle_dirs]:
+                if p.exists():
+                    d = json.loads(p.read_text()).get("seeds", {})
+                    if str(self.truth_seed) in d:
+                        self._max = float(d[str(self.truth_seed)]["H"]["max"])
+                        break
+            else:
+                alt = os.environ.get("TRUTH2_ORACLE")
+                if alt and self.truth_seed == 0:
+                    self._max = float(json.loads(Path(alt).read_text())["max"])
+                else:
+                    raise FileNotFoundError(f"no oracle maximum for truth seed {self.truth_seed}")
+        return self._max
+
+    def run(self, X, indent=None):
+        out = []
+        for i, x in enumerate(np.atleast_2d(X)):
+            if self.frng.random() < 0.013:
+                out.append(None)
+                continue
+            xa = np.array(x, float).copy()
+            xa[S.I_FE] *= math.exp(self.frng.normal(0.0, 0.04))
+            xa[S.I_AL] *= math.exp(self.frng.normal(0.0, 0.05))
+            lo, hi = S.VL.lows_highs()
+            xa = np.clip(xa, lo, hi)
+            fid = "indent" if indent is None or np.any(indent[i]) else "insitu"
+            obs = self.T.sample(xa, self.rng, fidelity=fid)
+            E = np.asarray(obs["E_MPa"], float)
+            out.append(dict(x_run=np.array(x, float), x_stripes=S.VL.stripes(np.array(x, float)[None])[0],
+                            t_read=np.asarray(obs["t_read_min"], float), H_obs=np.asarray(obs["H_um"], float),
+                            rho_obs=float(obs["rho_g_cm3"]), E_obs=E, R_obs=np.asarray(obs["R_recovery"], float),
+                            indented=np.isfinite(E) & (E > 0)))
+        return out
+
+
+LABS = {"stub": StubLab, "virtual": VirtualLab, "truth2": TwinTruthLab}
 
 
 # ------------------------------------------------------------------ the common recommender
