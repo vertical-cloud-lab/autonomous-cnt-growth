@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""A minimal closed loop for the policies, with no facility in the way (twin child 4, issue 72).
+
+    python twin/policy_loop.py --policy qlognei --seed 0 --runs 140 --batch 7 --lab virtual
+    python twin/policy_loop.py --arms random,qlognei --seeds 0-11 --runs 140 --workers 4 --out twin/out/policies
+
+It asks a policy for a batch, grows it on a lab, appends the records to the history and scores the policy's
+recommendation against the truth. Child 1's discrete-event facility (``twin/facility.py``, ``twin/campaign.py``)
+is the real loop: there a decision waits for free slots, staffing and decision windows. This loop is for the
+policies' own tests, the preliminary regret figure and child 5's quick benchmarks until that lands.
+
+Labs: ``virtual`` is the campaign run's virtual lab (simulation/campaign/virtual_lab.py: the growth truth with
+heteroscedastic input, run-to-run, stripe and measurement noise, 1.3 % faults); ``stub`` is a cheap analytic truth
+in the same record format, for tests. Child 2's truth (``twin/truth_growth.py``) plugs in through the same
+``run(X, indent) -> records`` call.
+
+Scoring (the evaluator sees the truth; the policies never do): after each decision a common recommender (an exact
+GP on the final heights, the same for every arm, seeded per seed and decision) names the tested stripe with the
+highest posterior mean; its true height over the true maximum is the simple-regret curve. The best single observed
+stripe is scored too.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import platform
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from twin import policies as P  # noqa: E402
+from twin import surrogates as S  # noqa: E402
+
+torch.set_num_threads(1)
+
+
+# ------------------------------------------------------------------ labs
+class StubLab:
+    """A cheap analytic stand-in with the virtual lab's record format: a smooth single-peaked height surface in the
+    unit cube, growth that saturates in time, modulus rising with a second smooth field, heteroscedastic noise
+    (larger away from the peak) and 1.3 % faults."""
+
+    U_STAR = np.array([0.6, 0.55, 0.8, 0.5, 0.6, 0.5, 0.65, 0.6, 0.3, 0.9])
+    H_MAX = 1500.0
+
+    def __init__(self, seed):
+        self.rng = np.random.default_rng(seed)
+
+    def truth_height(self, U):
+        U = np.atleast_2d(U)
+        d2 = (((U - self.U_STAR) / 0.35) ** 2).sum(1)
+        t = S.from_unit(U)[:, S.I_TG]
+        return self.H_MAX * np.exp(-0.5 * d2) * (1 - np.exp(-t / 12.0)) / (1 - np.exp(-45.0 / 12.0))
+
+    def truth_logE(self, U):
+        U = np.atleast_2d(U)
+        return 1.0 + 1.5 * np.sin(2.0 * U[:, 0]) * np.cos(1.5 * U[:, 1]) + 0.8 * U[:, 2]
+
+    def true_max(self):
+        return float(self.truth_height(self.U_STAR[None])[0])
+
+    def run(self, X, indent=None):
+        X = np.atleast_2d(X)
+        out = []
+        for i, x in enumerate(X):
+            if self.rng.random() < 0.013:
+                out.append(None)
+                continue
+            u = S.to_unit(x[None])[0]
+            Us = S.stripes_unit(u[None])[0]
+            tg = x[S.I_TG]
+            t_read = np.array([0.25, 0.5, 0.75, 1.0]) * tg
+            H = np.zeros((S.N_STRIPES, 4))
+            cv = 0.08 + 0.25 * (1 - np.exp(-(((Us - self.U_STAR) / 0.5) ** 2).sum(1)))
+            run_f = math.exp(self.rng.normal(0, 0.07))
+            for j, t in enumerate(t_read):
+                Ut = Us.copy()
+                Ut[:, S.I_TG] = S.ENG.u_time(np.full(S.N_STRIPES, max(t, 1e-3)))
+                H[:, j] = self.truth_height(Ut) * (t / max(t, 1e-9))
+            H = np.clip(H * run_f * np.exp(self.rng.normal(0, cv)[:, None]) + self.rng.normal(0, 0.9, H.shape), 0, None)
+            ind = np.ones(S.N_STRIPES, bool) if indent is None else np.asarray(indent[i], bool)
+            ind = ind & (H[:, -1] > 20.0)
+            E = np.exp(self.truth_logE(Us) + self.rng.normal(0, 0.14, S.N_STRIPES))
+            R = np.clip(0.5 + 0.1 * self.rng.normal(size=S.N_STRIPES), 0.01, 0.99)
+            out.append(dict(x_run=x.copy(), x_stripes=S.from_unit(Us), t_read=t_read, H_obs=H,
+                            rho_obs=0.03 * math.exp(self.rng.normal(0, 0.05)),
+                            E_obs=np.where(ind, E, np.nan), R_obs=np.where(ind, R, np.nan), indented=ind))
+        return out
+
+
+class VirtualLab:
+    """The campaign run's virtual lab (truth plus noise), as the loop's lab."""
+
+    def __init__(self, seed):
+        self.lab = S.VL.Lab(seed=10_000 + seed)
+        self.truth = S.VL.Truth()
+        self._max = None
+
+    def truth_height(self, U):
+        return self.truth.targets(S.from_unit(np.atleast_2d(U)))["H"]
+
+    def truth_logE(self, U):
+        return self.truth.targets(S.from_unit(np.atleast_2d(U)))["logE"]
+
+    def true_max(self):
+        if self._max is None:
+            p = S.CAMPAIGN / "out" / "truth_max.json"
+            self._max = float(json.loads(p.read_text())["H_max_um"])
+        return self._max
+
+    def run(self, X, indent=None):
+        return self.lab.run(np.atleast_2d(X), indent=None if indent is None else np.asarray(indent, bool))
+
+
+LABS = {"stub": StubLab, "virtual": VirtualLab}
+
+
+# ------------------------------------------------------------------ the common recommender
+def recommend_common(data, seed, k):
+    """The tested stripe with the highest posterior mean of an exact GP on the final heights (seeded per decision)."""
+    Ue, ye = data.get("Uend"), data.get("yend")
+    if len(ye) < 2 * S.N_STRIPES:
+        return data.best_observed()[0]
+    gp = S.ExactGP(n_fit_max=600, n_cond_max=3000).fit(Ue, ye, S.derive_seed(seed, 777, k))
+    mu, _ = gp.predict(Ue)
+    return Ue[int(np.argmax(mu))]
+
+
+# ------------------------------------------------------------------ one campaign
+def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_every=1, budget_fn=None,
+        policy_kw=None, log=None):
+    """One closed-loop campaign. Returns a dict with the regret curve, the decisions and every seed used."""
+    t0 = time.time()
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    L = LABS[lab](seed)
+    Hmax = L.true_max()
+    pol = P.make(policy, seed, fast=fast, **(policy_kw or {}))
+    if budget_fn is None:
+        b = pol.weekly_budget() if pol.cadence == "weekly" else batch
+        budget_fn = lambda n_done: b  # noqa: E731
+    hist = []
+    ev = S.Data(insitu=False)
+    curve, decisions = [], []
+    t_pol = 0.0
+    k = 0
+    while len(hist) < n_runs:
+        B = min(budget_fn(len(hist)), n_runs - len(hist))
+        ta = time.time()
+        props = pol.propose(hist, B)
+        t_pol += time.time() - ta
+        if not props:
+            break
+        X = np.array([S.from_unit(p["u"][None])[0] for p in props])
+        recs = L.run(X, indent=np.array([p["indent"] for p in props]))
+        for p, r in zip(props, recs):
+            hist.append(dict(u=p["u"], rec=r, decision=p["decision"], policy=p["policy"]))
+        ev.sync(hist)
+        decisions.append(dict(k=k, n=len(props), fidelity=[p["fidelity"] for p in props],
+                              why=props[0]["why"][:120]))
+        if k % recommend_every == 0 or len(hist) >= n_runs:
+            u_rec = recommend_common(ev, seed, k)
+            u_obs, _ = ev.best_observed()
+            h_rec = float(L.truth_height(u_rec[None])[0]) if u_rec is not None else 0.0
+            h_obs = float(L.truth_height(u_obs[None])[0]) if u_obs is not None else 0.0
+            curve.append(dict(n_runs=len(hist), n_indent=ev.n_indent, cell_min=round(ev.cell_min, 1),
+                              rec_frac=h_rec / Hmax, obs_frac=h_obs / Hmax))
+            if log:
+                print(f"{policy} s{seed} k{k} runs {len(hist)} rec {h_rec / Hmax:.3f} obs {h_obs / Hmax:.3f} "
+                      f"{time.time() - t0:.0f}s", file=log, flush=True)
+        k += 1
+    import botorch
+    return dict(
+        policy=policy, seed=seed, lab=lab, n_runs=len(hist), batch=batch, fast=fast, H_max_um=Hmax,
+        curve=curve, decisions=decisions, describe=pol.describe(),
+        seeds=dict(policy=f"np default_rng([seed, crc32(name)]); torch per fit/acq: derive_seed(seed, crc32(name), "
+                          f"decision, purpose) under fork_rng", lab_noise=(10_000 + seed) if lab == "virtual" else seed,
+                   recommender="derive_seed(seed, 777, decision)", global_numpy=seed, global_torch=seed,
+                   seed_log_head=pol.seed_log[:12], seed_log_len=len(pol.seed_log)),
+        timing=dict(total_s=time.time() - t0, policy_s=t_pol),
+        versions=dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
+                      botorch=botorch.__version__, threads=torch.get_num_threads()),
+        cost_source=P.COST_SOURCE,
+    )
+
+
+def parse_range(s):
+    out = []
+    for part in str(s).split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out += list(range(int(a), int(b) + 1))
+        elif part:
+            out.append(int(part))
+    return out
+
+
+def _one(args):
+    pol, seed, n, batch, lab, outdir = args
+    out = Path(outdir) / f"{pol}_s{seed}_{lab}_{n}.json"
+    if out.exists():
+        return str(out), 0.0, "skipped"
+    t0 = time.time()
+    import warnings
+    warnings.filterwarnings("ignore")
+    r = run(pol, seed, n, batch=batch, lab=lab)
+    out.write_text(json.dumps(r, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+    return str(out), time.time() - t0, "done"
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--policy", default=None)
+    ap.add_argument("--arms", default=None, help="comma list of arms (grid mode)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seeds", default=None)
+    ap.add_argument("--runs", type=int, default=140)
+    ap.add_argument("--batch", type=int, default=7)
+    ap.add_argument("--lab", default="virtual", choices=list(LABS))
+    ap.add_argument("--fast", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    if a.arms:
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        outdir = Path(a.out or "/tmp/policy_runs")
+        outdir.mkdir(parents=True, exist_ok=True)
+        seeds = parse_range(a.seeds or "0-11")
+        # seeds outermost, arms inside (the twin-slices order: cheap and costly arms mixed in every slice)
+        tasks = [(p, s, a.runs, a.batch, a.lab, str(outdir)) for s in seeds for p in a.arms.split(",")]
+        with ProcessPoolExecutor(a.workers) as ex:
+            futs = {ex.submit(_one, t): t for t in tasks}
+            for f in as_completed(futs):
+                try:
+                    path, dt, st = f.result()
+                    print(f"{time.strftime('%H:%M:%S')} {st} {path} {dt:.0f}s", flush=True)
+                except Exception as e:
+                    print(f"{time.strftime('%H:%M:%S')} FAILED {futs[f]} {e!r}", flush=True)
+    else:
+        r = run(a.policy, a.seed, a.runs, batch=a.batch, lab=a.lab, fast=a.fast, log=sys.stdout)
+        print(json.dumps(dict(final=r["curve"][-1], timing=r["timing"]), indent=1))
+        if a.out:
+            Path(a.out).write_text(json.dumps(r, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
