@@ -827,6 +827,39 @@ def cell_minute_cost(arm: str = "autonomous", route: str = "cleanroom", which: i
 _CELL_MIN: dict = {}
 
 
+# What each fidelity adds a run, by lab: the facility's names (twin/INTERFACES.md section 3). A fidelity a lab does not
+# offer maps as the facility maps it: 'insitu' (grow only) is 'final' in the conventional lab and 'final' is 'insitu'
+# in the autonomous one; anything else becomes 'indent'. 'height' is accepted for 'insitu'.
+FIDELITY_OFFERED = {"autonomous": ("insitu", "indent", "indent_cyclic", "sem"), "conventional": ("final", "indent")}
+
+
+def fidelity_for(arm: str, fidelity: str) -> str:
+    f = {"height": "insitu"}.get(fidelity, fidelity)
+    lab = "conventional" if arm == "conventional" else "autonomous"
+    if f not in FIDELITY_OFFERED[lab]:
+        f = {"insitu": "final", "final": "insitu"}.get(f, "indent")
+        if f not in FIDELITY_OFFERED[lab]:
+            f = "indent"
+    return f
+
+
+def measurement(arm: str, fidelity: str, which: str = "value") -> dict:
+    """What a run's measurement adds at ``fidelity``: punch wear, core-facility hours (USD) and a person's minutes.
+    In the autonomous lab the at-line indenter and benchtop SEM are in house (time only); 'indent_cyclic' and 'sem'
+    wear the punch as two indentations. In the conventional lab every forest gets an ex-situ height (core SEM) and
+    'indent' adds the shared indenter (CONV values, which child 1's facility uses)."""
+    f = fidelity_for(arm, fidelity)
+    u = unit_costs("cleanroom", which)
+    if arm == "conventional":      # the CONV middle values, as child 1's facility uses them
+        sem_h = _c("sem_h_per_forest", 0)
+        ind_h = _c("indent_instrument_h", 0) if f == "indent" else 0.0
+        mins = _c("height_min", 0) + (_c("indent_min", 0) if f == "indent" else 0.0)
+        return dict(fidelity=f, usd=sem_h * u["sem_core_h"] + ind_h * u["indenter_core_h"], person_min=mins,
+                    core_sem_h=sem_h, core_indenter_h=ind_h)
+    wear = {"insitu": 0.0, "indent": 1.0, "indent_cyclic": 2.0, "sem": 2.0}[f]
+    return dict(fidelity=f, usd=wear * u["indentation"], person_min=0.0, core_sem_h=0.0, core_indenter_h=0.0)
+
+
 def run_cost(gas_sl: dict | None = None, cell_min: float | None = None, fidelity: str = "indent",
              route: str = "cleanroom", arm: str = "autonomous", kw_running: float | None = None,
              which: str = "value") -> dict:
@@ -835,9 +868,13 @@ def run_cost(gas_sl: dict | None = None, cell_min: float | None = None, fidelity
     ``gas_sl``: standard liters by gas for the run ('Ar', 'H2', 'C2H4', 'He', 'O2Ar'; 'argon', 'hydrogen', 'ethylene'
     and 'helium' as the facility's gas_use returns them are read too); None takes the operations model's average run.
     ``cell_min``: minutes the cell is busy with the run; None takes the operations model's average.
-    ``fidelity``: 'height' (in situ only), 'indent', 'indent_cyclic' (two indentations), 'sem' (the conventional lab's
-    core-facility hour share, 0.25 h; in house it costs time only).
-    Returns variable (what the run uses), time (the cell's fixed cost a minute times its minutes) and their total."""
+    ``fidelity``: the facility's names (INTERFACES section 3): 'insitu', 'indent', 'indent_cyclic', 'sem' in the
+    autonomous lab, 'final' and 'indent' in the conventional one ('height' means 'insitu'); others map as the facility
+    maps them (``fidelity_for``). The measurement part is what the fidelity adds outside the cell: punch wear and, in
+    the conventional lab, core-facility hours (``measurement``).
+    Returns variable (what the run uses), time (the cell's fixed cost a minute times its minutes) and their total.
+    People's time is inside ``time`` on average; ``person_min`` gives the minutes the fidelity adds, for comparing
+    fidelities in the conventional lab (its cost is not added again)."""
     A = autonomous_activity(route if route != "bought" else "cleanroom")
     alias = {"argon": "Ar", "hydrogen": "H2", "ethylene": "C2H4", "helium": "He", "purge": "Ar", "Ar_all": "Ar"}
     if gas_sl is None:
@@ -850,16 +887,17 @@ def run_cost(gas_sl: dict | None = None, cell_min: float | None = None, fidelity
         cell_min = A.op_h * 60.0 / A.runs
     u = unit_costs(route, which)
     kwr = _ops_energy()[0] if kw_running is None else kw_running
+    m = measurement(arm, fidelity, which)
     parts = dict(gas=sum(u["gas_per_sl"].get(k, 0.0) * v for k, v in g.items()), coupon=u["coupon"],
                  carrier=u["carrier_use"], supplies=u["supplies"], electricity=kwr * cell_min / 60.0 * u["kwh"],
-                 measurement={"height": 0.0, "indent": u["indentation"], "indent_cyclic": 2 * u["indentation"],
-                              "sem": (0.25 * u["sem_core_h"] if arm == "conventional" else 0.0)}[fidelity])
+                 measurement=m["usd"])
     key = (arm, route if route != "bought" else "cleanroom", which)
     if key not in _CELL_MIN:
         _CELL_MIN[key] = cell_minute_cost(arm, key[1], WHICH.index(which))
     var = sum(parts.values())
     t = _CELL_MIN[key] * cell_min
-    return dict(variable=var, time=t, total=var + t, per_cell_minute=_CELL_MIN[key], parts=parts)
+    return dict(variable=var, time=t, total=var + t, per_cell_minute=_CELL_MIN[key], fidelity=m["fidelity"],
+                person_min=m["person_min"], parts=parts)
 
 
 # ------------------------------------------------------------------------------------------------------- capital

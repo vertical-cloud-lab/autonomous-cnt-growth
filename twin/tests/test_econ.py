@@ -327,3 +327,22 @@ def test_records_and_ledger_agree_on_the_engine():
     A = E.from_facility(s, "1y")
     B = E.ledger(econ_records(f), "autonomous", days=365.25)
     assert abs(B.total()[1] / A.total()[1] - 1) < 0.01
+
+
+def test_run_cost_takes_the_facility_fidelities():
+    """run_cost reads the facility's fidelity names and maps the ones a lab lacks as the facility does."""
+    a = {f: E.run_cost(fidelity=f) for f in ("insitu", "indent", "indent_cyclic", "sem")}
+    assert a["insitu"]["parts"]["measurement"] == 0.0
+    assert a["indent"]["parts"]["measurement"] > 0.0
+    assert a["indent_cyclic"]["parts"]["measurement"] == pytest.approx(2 * a["indent"]["parts"]["measurement"])
+    assert E.run_cost(fidelity="height")["total"] == pytest.approx(a["insitu"]["total"])
+    assert E.run_cost(fidelity="final")["fidelity"] == "insitu"
+    c_final = E.run_cost(fidelity="final", arm="conventional")
+    c_ind = E.run_cost(fidelity="indent", arm="conventional")
+    assert E.run_cost(fidelity="insitu", arm="conventional")["fidelity"] == "final"
+    assert E.run_cost(fidelity="sem", arm="conventional")["fidelity"] == "indent"
+    # the shared indenter's hours and the person's minutes come on top of the ex-situ height
+    assert c_ind["parts"]["measurement"] > c_final["parts"]["measurement"] > 0.0
+    assert c_final["person_min"] == pytest.approx(E.CONV["height_min"][0])
+    assert c_ind["person_min"] == pytest.approx(c_final["person_min"] + E.CONV["indent_min"][0])
+    assert all(v >= 0 for v in c_ind["parts"].values())
