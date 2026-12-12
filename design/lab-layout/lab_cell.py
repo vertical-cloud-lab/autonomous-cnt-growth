@@ -403,7 +403,83 @@ UTILITIES = [
 # ---------------------------------------------------------------------------------------------------------------
 # render and routes: the lab's shots, tool names and people's destinations
 # ---------------------------------------------------------------------------------------------------------------
+def blend_straight(a, b, u):
+    """Camera blend for the lab's renders: the camera's position and its look point each move along a straight line
+    (eased as render.blend_shot eases), instead of orbiting the look point. Ping A's orbit between the room shot
+    (camera outside the room, south-east, high) and a station shot facing it (the at-line shot, 180 degrees round)
+    swings the camera behind the lab's drawn north or west wall for half a second, so the frame shows the wall from
+    outside; the straight path comes in over the open south and east sides."""
+    u = 0.5 - 0.5 * math.cos(math.pi * min(max(u, 0.0), 1.0))
+
+    def cam(sh):
+        look, d, az, el = sh
+        a_, e_ = math.radians(az), math.radians(el)
+        f = np.array([math.cos(e_) * math.cos(a_), math.cos(e_) * math.sin(a_), math.sin(e_)])
+        return np.asarray(look, float) - d * f
+
+    c = cam(a) + (cam(b) - cam(a)) * u
+    look = np.asarray(a[0], float) + (np.asarray(b[0], float) - np.asarray(a[0], float)) * u
+    v = look - c
+    d = float(np.linalg.norm(v))
+    return (tuple(look), d, math.degrees(math.atan2(v[1], v[0])),
+            math.degrees(math.asin(max(-1.0, min(1.0, v[2] / d)))))
+
+
+def sticky_labeler(rm):
+    """render.Labeler that keeps each label on its previous side at any distance (70 to 250 px) before it tries another
+    side; ping A's tries every side at the nearest distance first, so a label flips sides as soon as its old spot is
+    blocked. With each clip rendered in one process (V4 hand-off: no --part split, whose two processes keep separate
+    label memories and made labels alternate frame by frame), labels move only when they must."""
+    base = rm.Labeler
+
+    class StickyLabeler(base):
+        def place(self, draw, items, shot):
+            uv = rm.project([p for p, _ in items], shot)
+            boxes, out = [], []
+            anchors = [u for u in uv if u is not None]
+            for (p, txt), a in zip(items, uv):
+                if a is None:
+                    continue
+                u, v = a
+                if not (8 < u < rm.W - 8 and 8 < v < rm.SH - 8):
+                    continue
+                bw, bh = draw.textlength(txt, font=self.f) + 28, rm.PX_TEXT + 18
+                prev = self.prev.get(txt)
+                groups = ([[prev], [o for o in self.OFFS if o != prev]] if prev else [list(self.OFFS)])
+                best = None
+                for group in groups:
+                    for dist in (70, 120, 180, 250):
+                        for sx, sy in group:
+                            x0 = u + (dist * 0.6 if sx > 0 else -dist * 0.6 - bw)
+                            y0 = v + (dist * 0.5 if sy > 0 else -dist * 0.5 - bh)
+                            box = (x0, y0, x0 + bw, y0 + bh)
+                            if box[0] < 10 or box[2] > rm.W - 10 or box[1] < 10 or box[3] > rm.SH - 10:
+                                continue
+                            if any(box[0] < b[2] + 8 and box[2] > b[0] - 8 and box[1] < b[3] + 8 and box[3] > b[1] - 8
+                                   for b in boxes):
+                                continue
+                            if any(box[0] - 6 < au < box[2] + 6 and box[1] - 6 < av < box[3] + 6 for au, av in anchors):
+                                continue
+                            best = (box, (sx, sy))
+                            break
+                        if best:
+                            break
+                    if best:
+                        break
+                if best is None:
+                    continue
+                box, side = best
+                self.prev[txt] = side
+                boxes.append(box)
+                out.append((a, box, txt))
+            return out
+
+    rm.Labeler = StickyLabeler
+
+
 def patch_render(rm):
+    rm.blend_shot = blend_straight
+    sticky_labeler(rm)
     sts_h = (PL.params["x_h"], 520.0)
     gx, gy = XG, GF - 75.0
     rm.SHOTS.update({

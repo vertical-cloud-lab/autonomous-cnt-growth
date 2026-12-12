@@ -80,10 +80,10 @@
      "feed_mm_min": 166.6,
      "kind": "outline",
      "safe_z": 30.549999999999997,
-     "freecad_cycle_time": "00:24:27",
-     "commands": 3338,
-     "cut_min": 16.67,
-     "rapid_min": 0.04
+     "freecad_cycle_time": "00:14:46",
+     "commands": 1370,
+     "cut_min": 8.78,
+     "rapid_min": 0.03
     },
     {
      "label": "Step floor at z 9.00 from 17.00, 10 x 17 mm",
@@ -95,7 +95,7 @@
      "corner_r": null,
      "freecad_cycle_time": "00:02:13",
      "commands": 66,
-     "cut_min": 1.33,
+     "cut_min": 1.32,
      "rapid_min": 0.0
     },
     {
@@ -108,7 +108,7 @@
      "corner_r": null,
      "freecad_cycle_time": "00:01:27",
      "commands": 54,
-     "cut_min": 0.71,
+     "cut_min": 0.7,
      "rapid_min": 0.0
     },
     {
@@ -130,9 +130,9 @@
    "errors": [],
    "tool_changes": 3,
    "taps": 1,
-   "cut_min": 18.83,
-   "rapid_min": 0.05,
-   "total_min": 18.88
+   "cut_min": 10.92,
+   "rapid_min": 0.04,
+   "total_min": 10.96
   },
   {
    "setup": "FP-50_B",
@@ -186,16 +186,16 @@
      "corner_r": null,
      "freecad_cycle_time": "00:01:03",
      "commands": 22,
-     "cut_min": 0.5,
+     "cut_min": 0.49,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 0.5,
+   "cut_min": 0.49,
    "rapid_min": 0.0,
-   "total_min": 0.5
+   "total_min": 0.49
   },
   {
    "setup": "FP-50_C",

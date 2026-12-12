@@ -119,7 +119,7 @@
    "taps": 0,
    "cut_min": 9.71,
    "rapid_min": 0.35,
-   "total_min": 10.06
+   "total_min": 10.05
   },
   {
    "setup": "FP-36_B",
@@ -214,33 +214,29 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Drill \u00d811.20 at 10.0 28.2, z 10.00 to 0.64",
-     "tool": 21,
-     "tool_name": "11.20 mm drill, jobber (100 mm flutes)",
-     "rpm": 5360,
-     "feed_mm_min": 804.0,
-     "kind": "drill",
+     "label": "Bore \u00d811.20, flat bottom, helix z 10.00 to 4.00",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 8100,
+     "feed_mm_min": 925.8,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:13",
-     "commands": 9,
-     "cut_min": 0.01,
+     "freecad_cycle_time": "00:00:39",
+     "commands": 27,
+     "cut_min": 0.13,
      "rapid_min": 0.01
     },
     {
-     "label": "Drill \u00d811.20 at 35.0 28.2, z 10.00 to 0.64",
-     "tool": 21,
-     "tool_name": "11.20 mm drill, jobber (100 mm flutes)",
-     "rpm": 5360,
-     "feed_mm_min": 804.0,
-     "kind": "drill",
+     "label": "Bore \u00d811.20, flat bottom, helix z 10.00 to 4.001",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 8100,
+     "feed_mm_min": 925.8,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:15",
-     "commands": 9,
-     "cut_min": 0.01,
+     "freecad_cycle_time": "00:00:37",
+     "commands": 27,
+     "cut_min": 0.13,
      "rapid_min": 0.01
     },
     {
@@ -277,9 +273,9 @@
    "errors": [],
    "tool_changes": 3,
    "taps": 0,
-   "cut_min": 0.04,
+   "cut_min": 0.28,
    "rapid_min": 0.03,
-   "total_min": 0.08
+   "total_min": 0.31
   }
  ],
  "holes": [
@@ -358,6 +354,16 @@
    "length": 60.0,
    "edge": 8.0
   },
+  "T3": {
+   "name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+   "shape": "endmill",
+   "d": 6.35,
+   "flutes": 3,
+   "rpm": 8100,
+   "ipt": 0.0015,
+   "length": 38.0,
+   "edge": 25.4
+  },
   "T6": {
    "name": "3/4 in. (19.05 mm) 3-flute carbide end mill",
    "shape": "endmill",
@@ -386,16 +392,6 @@
    "mm_rev": 0.15,
    "length": 73.4,
    "edge": 67.4,
-   "angle": 118.0
-  },
-  "T21": {
-   "name": "11.20 mm drill, jobber (100 mm flutes)",
-   "shape": "drill",
-   "d": 11.2,
-   "rpm": 5360,
-   "mm_rev": 0.15,
-   "length": 106.0,
-   "edge": 100.0,
    "angle": 118.0
   }
  }

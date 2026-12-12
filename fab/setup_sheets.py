@@ -27,15 +27,24 @@ def holding(pc, su, plate, large):
     if plate:
         return ("on a sacrificial plate (MDF or 6061) under the table clamps, held by screws through the waste or by "
                 "double-sided tape; the through cuts go 0.3 mm into the sacrificial plate")
-    if su["setup"].endswith("_A") or su["setup"].endswith("_B") and su["up"] in ("+Z", "-Z"):
-        base = "in a 6 in. vise on parallels"
-    else:
-        base = "in a 6 in. vise on its side, against a parallel; check the finished faces are clear of the jaws"
-    if large:
-        base = "clamped to the table with strap clamps on parallels (the blank is over 200 mm)"
+    side = su["up"] not in ("+Z", "-Z")
+    tall = su["stock_box_setup"][5]
+    st = pc.get("stock") or ("", None, "")
     if pc["process"] in ("lathe+mill", "lathe"):
-        base = "in a 5C collet block or V-block in the vise, indexed off a turned face"
-    return base
+        d = st[1] if st[0] in ("round", "rod") and isinstance(st[1], (int, float)) else None
+        if d is not None and d > 100:
+            return "in a 3-jaw chuck bolted to the table (or on a rotary table), indexed off a turned face"
+        if d is not None and d > 27:
+            return "in a V-block or soft jaws in the vise, indexed off a turned face (too big for a 5C collet)"
+        return "in a 5C collet block in the vise, indexed off a turned face"
+    if side and tall > 150:
+        return ("on its end against an angle plate bolted to the table (it stands %.0f mm tall in this setup); "
+                "square the finished face to the table first" % tall)
+    if large:
+        return "clamped to the table with strap clamps on parallels (the blank is over 200 mm)"
+    if not side:
+        return "in a 6 in. vise on parallels"
+    return "in a 6 in. vise on its side, against a parallel; check the finished faces are clear of the jaws"
 
 
 def ops_table(ops, tools):

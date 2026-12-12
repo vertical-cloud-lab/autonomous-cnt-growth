@@ -47,6 +47,7 @@ STEP = {1: 2.0, 2: 6.0, 3: 3.0, 4: 1.0, 5: 0.5, 6: 10.0, 8: 6.0}
 ADAPT_STEP = {2: 12.0, 3: 6.0, 4: 2.0, 6: 19.0, 8: 12.0}
 DRILL_MAX_D = 13.2
 SKIN = 6.0           # mm of stock left under a block for the vise; the flipped setup faces it off (agent-proposed)
+MIN_SKIN = 4.0       # mm: the least skin a vise holds a bar piece by; a thinner bar has to be bought bigger
 
 
 def rot(up, p):
@@ -186,12 +187,33 @@ def axis_point(g, t):
 
 
 def open_end(S, g, sign):
-    """True if the hole opens toward +axis (sign 1) or -axis (sign -1): a point just past that end, on the axis,
-    is outside the piece"""
+    """True if the hole opens toward +axis (sign 1) or -axis (sign -1): points just past that end, on a circle of
+    0.85 r around the axis, are outside the piece (at least 3 of 4). A point on the axis alone is not enough: under
+    a counterbore it falls in the smaller hole, and the counterbore was then cut from the wrong side."""
     import FreeCAD
     t = g["hi"] + 0.3 if sign > 0 else g["lo"] - 0.3
-    p = FreeCAD.Vector(*axis_point(g, t))
-    return not S.isInside(p, 1e-4, True)
+    c = axis_point(g, t)
+    o = [j for j in range(3) if j != g["k"]]
+    import Part
+    out = 0
+    ray = [0.0, 0.0, 0.0]
+    ray[g["k"]] = 2000.0 * sign
+    for a in (0.0, 0.5 * math.pi, math.pi, 1.5 * math.pi):
+        p = list(c)
+        p[o[0]] += 0.85 * g["r"] * math.cos(a)
+        p[o[1]] += 0.85 * g["r"] * math.sin(a)
+        if S.isInside(FreeCAD.Vector(*p), 1e-4, True):
+            continue
+        # and the tool's way in is clear: no metal on the line from there out of the piece (FP-40's holes open
+        # into a closed cavity, which the point test alone took for an opening)
+        q = FreeCAD.Vector(*p)
+        try:
+            if S.common(Part.makeLine(q, q + FreeCAD.Vector(*ray))).Length > 1e-3:
+                continue
+        except Exception:
+            pass
+        out += 1
+    return out >= 3
 
 
 def seen_from_z(S, q):
@@ -517,19 +539,36 @@ def run():
         else:
             ext = [bb.XLength, bb.YLength, bb.ZLength]
             want = [e + 3.0 for e in ext]                      # 1.5 mm a side to clean up
+            z_fixed = False                                    # the bar's or plate's own size sets the stock's height
             if kind == "bar":
                 order_ = sorted(range(3), key=lambda i: ext[i])  # the two smaller sides take the bar's section
                 sec = sorted(dims)
                 if sec[0] >= ext[order_[0]] - 0.05 and sec[1] >= ext[order_[1]] - 0.05:
                     want[order_[0]], want[order_[1]] = sec[0], sec[1]
                     want[order_[2]] = ext[order_[2]] + 3.0       # saw-cut length
+                    z_fixed = order_[2] != 2
                 else:
                     info["notes"].append("bar %.1f x %.1f is smaller than the piece's %.1f x %.1f: stock taken as "
                                          "the piece + 3 mm" % (sec[0], sec[1], ext[order_[0]], ext[order_[1]]))
             elif kind == "plate":
                 want[2] = max(dims, ext[2] + 1.0)
+                z_fixed = dims >= ext[2] + 1.0
             extra_z = want[2] - ext[2]
-            below = max(SKIN, 0.5 * extra_z)
+            if z_fixed and extra_z - 1.0 < SKIN:
+                # The stock's height is the bar's: the skin under the piece is what the bar leaves after 1 mm on top.
+                # Before this, the skin was always 6 mm, so 13 pieces were programmed on stock thicker than the bar
+                # named for them (FP-34: a 16 mm box from a 1/2 in. bar)
+                below = extra_z - 1.0
+                if below < MIN_SKIN:
+                    info["notes"].append("the %s leaves %.1f mm under the piece, less than the %.0f mm needed to hold "
+                                         "it: programmed on a %.1f mm skin, so the stock must be %.1f mm, thicker "
+                                         "than named" % (kind, below, MIN_SKIN, SKIN, ext[2] + SKIN + 1.0))
+                    below = SKIN
+                elif below < SKIN - 0.05:
+                    info["notes"].append("held on a %.1f mm skin: the %s leaves no room for %.0f mm" % (
+                        below, kind, SKIN))
+            else:
+                below = max(SKIN, 0.5 * extra_z)
             above = max(1.0, want[2] - ext[2] - below)
             stock_part = (bb.XMin - 0.5 * (want[0] - ext[0]), bb.XMax + 0.5 * (want[0] - ext[0]),
                           bb.YMin - 0.5 * (want[1] - ext[1]), bb.YMax + 0.5 * (want[1] - ext[1]),
@@ -663,7 +702,10 @@ def run():
             # 2. the outside (first setup of a milled piece)
             if first:
                 def _outline():
-                    best = None
+                    # every horizontal face: Adaptive fuses their outer wires into one region, the piece's
+                    # silhouette. The largest face's outline alone was smaller than the silhouette wherever another
+                    # level reached further out, and the voxel check found the outside pass cutting there.
+                    flat = []
                     for i, f in enumerate(SS.Faces):
                         if type(f.Surface).__name__ != "Plane" or abs(abs(f.normalAt(0, 0).z) - 1) > 1e-3:
                             continue
@@ -671,15 +713,17 @@ def run():
                             a_ = Part.Face(f.OuterWire).Area
                         except Exception:
                             continue
-                        if best is None or a_ > best[1] + 1e-6:
-                            best = (i, a_)
+                        if a_ > 0.5:
+                            flat.append((i, a_))
+                    if not flat:
+                        raise ValueError("no horizontal face to take the outline from")
                     t = 2 if small_side >= 30 else (3 if small_side >= 8 else 4)
                     depth = top_z - sbb.ZMin
                     if depth > T.TOOLS[t]["edge"] and t == 2:
                         t = 8
                     tc_for(t)
                     op = Path.Op.Adaptive.Create("Adaptive", parentJob=job)
-                    op.Base = [(base, ["Face%d" % (best[0] + 1)])]
+                    op.Base = [(base, ["Face%d" % (i + 1) for i, _ in sorted(flat, key=lambda c: -c[1])])]
                     op.Side = "Outside"
                     op.OperationType = "Clearing"
                     op.UseOutline = True
@@ -709,6 +753,21 @@ def run():
                                 z_wall = max(z_wall, moved(g).BoundBox.ZMax)
                     z_start = min(top_z, z_wall) if z_wall > z_floor + 0.05 else top_z
                     depth = z_start - z_floor
+                    # metal over the floor inside its own outline (a lintel, a collar): a 2.5-D floor program from
+                    # this side would cut it, as the voxel check found on FP-21, FP-35 and FP-52. Not programmed here;
+                    # a side setup or a design change has to make it.
+                    try:
+                        over = SS.common(fm.extrude(FreeCAD.Vector(0, 0, top_z - z_floor + 1.0))).Volume
+                    except Exception:
+                        over = 0.0
+                    if over > 1.0:
+                        info["notes"].append("%s: the floor at z %.2f (%.0f x %.0f mm) has %.0f mm3 of the piece over it "
+                                             "(an overhang): not programmed from this side; a side setup or a design "
+                                             "change has to make it" % (name, z_floor, wmin, wlen, over))
+                        info.setdefault("unprogrammed", []).append(dict(setup=name, z=round(z_floor, 2),
+                                                                        size=[round(wmin, 1), round(wlen, 1)],
+                                                                        overhang_mm3=round(over, 1), tool=None))
+                        return
                     t = pick_endmill(wmin, cr, depth)
                     t_rough = pick_endmill(wmin, None, depth)
                     if t_rough != t and T.TOOLS[t_rough]["d"] >= 2.5 * T.TOOLS[t]["d"]:
@@ -728,12 +787,27 @@ def run():
                                                                         depth=round(depth, 1), tool=t))
                         return
                     tc_for(t)
-                    if closed:
+                    # an island standing on the floor (FP-52's posts): MillFace's face region ignores it and mills
+                    # it away, and its ExcludeRaisedAreas gives no path at all in FreeCAD 1.0.2; Pocket keeps it
+                    # The test is the metal standing inside the inner wire just above the floor, not its center:
+                    # FP-34's pad has its M6 hole at the center, so a center test called it a hole and the step pass
+                    # milled the pad away (voxel check, 0.06 cm3)
+                    islands = False
+                    for w in fm.Wires[1:]:
+                        try:
+                            f_ = Part.Face(w)
+                            f_.translate(FreeCAD.Vector(0, 0, z_floor + 0.05 - f_.BoundBox.ZMin))
+                            v_ = SS.common(f_.extrude(FreeCAD.Vector(0, 0, 0.5))).Volume
+                        except Exception:
+                            continue
+                        if v_ > max(0.5, 0.02 * f_.Area * 0.5):
+                            islands = True
+                    if closed or islands:
                         op = Path.Op.Pocket.Create("Pocket", parentJob=job)
                         op.Base = [(base, [n])]
                         op.OffsetPattern = "Offset"
                         op.StepOver = 45
-                        kind_ = "pocket"
+                        kind_ = "pocket" if closed else "step"
                     else:
                         op = Path.Op.MillFace.Create("Face", parentJob=job)
                         op.Base = [(base, [n])]
@@ -746,6 +820,12 @@ def run():
                         op.ClearEdges = False
                         kind_ = "step"
                     set_depths(op, z_start, z_floor, STEP.get(t, 1.0) * (0.5 if mat in ("304", "ceramic") else 1))
+                    # rapids between regions at the stock's top, not just over the floor's own walls (the voxel
+                    # check found Pocket's default safe height taking the tool through FP-52's posts)
+                    for prop, val in (("SafeHeight", stock_top + 2.0), ("ClearanceHeight", stock_top + 5.0)):
+                        if hasattr(op, prop):
+                            op.setExpression(prop, None)
+                            setattr(op, prop, val)
                     finish(op, "%s floor at z %.2f from %.2f, %.0f x %.0f mm" % (
                         "Pocket" if closed else "Step", z_floor, z_start, wmin, wlen), t,
                         dict(kind=kind_, corner_r=round(cr, 2) if cr else None))
@@ -770,8 +850,28 @@ def run():
                     if not names:
                         raise ValueError("hole Ø%.2f faces not found in the turned model" % (2 * g["r"]))
                     d_draw = 2 * g["r"]
-                    if d_draw > DRILL_MAX_D:
-                        t = 2 if d_draw >= 20 else (3 if d_draw >= 9 else 4)
+                    # a blind hole whose bottom is flat (a counterbore's floor, a flat-bottomed hole): a drill's
+                    # point would cut below it, so it is milled with an end mill on a helix when one fits
+                    flat_bottom = False
+                    if not through:
+                        for nm in names:
+                            cf = SS.getElement(nm)
+                            for e in cf.Edges:
+                                if abs(e.BoundBox.ZMax - z_lo) > 0.02 or abs(e.BoundBox.ZMin - z_lo) > 0.02:
+                                    continue
+                                for fa in SS.ancestorsOfType(e, Part.Face):
+                                    if (not fa.isSame(cf) and type(fa.Surface).__name__ == "Plane"
+                                            and fa.normalAt(0, 0).z > 0.999):
+                                        flat_bottom = True
+                    fits = [t_ for t_ in (2, 3, 4, 5) if T.TOOLS[t_]["d"] <= 0.75 * d_draw
+                            and T.TOOLS[t_]["edge"] >= z_hi - z_lo + 0.5]
+                    helix_small = flat_bottom and not g["thread"] and d_draw <= DRILL_MAX_D and bool(fits)
+                    if flat_bottom and not g["thread"] and d_draw <= DRILL_MAX_D and not fits:
+                        info["notes"].append("%s: the flat-bottomed hole Ø%.2f at %.1f %.1f is drilled; no end mill "
+                                             "fits it, so its floor needs a flat-bottom drill or a counterbore tool"
+                                             % (name, d_draw, x, y))
+                    if d_draw > DRILL_MAX_D or helix_small:
+                        t = (2 if d_draw >= 20 else (3 if d_draw >= 9 else 4)) if not helix_small else fits[0]
                         tc_for(t)
                         op = doc.addObject("Path::FeaturePython", "Helix")
                         op.Proxy = Path.Op.Helix.ObjectHelix(op, "Helix", job)
@@ -782,7 +882,8 @@ def run():
                         op.StartSide = "Inside"
                         z_end = z_lo - (0.5 if through else 0.0)
                         set_depths(op, z_hi + 1.0, z_end, 1.0 if mat != "304" else 0.5)
-                        finish(op, "Bore Ø%.2f, helix z %.2f to %.2f" % (d_draw, z_hi, z_end), t,
+                        finish(op, "Bore Ø%.2f%s, helix z %.2f to %.2f" % (
+                            d_draw, " (flat bottom)" if helix_small else "", z_hi, z_end), t,
                                dict(kind="bore", holes=1))
                         return
                     thr = g["thread"]

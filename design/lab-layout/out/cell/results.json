@@ -1,5 +1,5 @@
 {
- "commit": "fbce87a",
+ "commit": "91e9165",
  "date": "2026-12-12",
  "plant_fault": null,
  "params": {
@@ -2814,7 +2814,7 @@
     "caption": "Pads on the contacts; CAN handshake, then charging starts"
    }
   },
-  "seconds": 213.60878324508667,
+  "seconds": 379.2449960708618,
   "threshold_mm": 1.5,
   "keepout": {
    "growth enclosure": {
@@ -3492,7 +3492,7 @@
   "geoms": 1027,
   "meshes": 984,
   "sim_s": 423.939999996887,
-  "wall_s": 152.53953909873962,
+  "wall_s": 233.9611735343933,
   "clearance": {
    "S1": {
     "min_mm": 9.039435722878796,
@@ -4073,5 +4073,5 @@
  },
  "fails": [],
  "result": "PASS",
- "seconds": 473.467796087265
+ "seconds": 792.0816035270691
 }

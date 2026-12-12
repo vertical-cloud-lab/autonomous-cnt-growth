@@ -56,20 +56,20 @@
     -6.0,
     77.96,
     76.2,
-    47.0
+    50.8
    ],
    "gcode": "gcode/FP-31_A.ngc",
    "ops": [
     {
-     "label": "Face top 41.00 to z 40.00",
+     "label": "Face top 44.80 to z 40.00",
      "tool": 1,
      "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
      "rpm": 3000,
      "feed_mm_min": 1219.2,
      "kind": "face",
-     "freecad_cycle_time": "00:00:10",
-     "commands": 11,
-     "cut_min": 0.05,
+     "freecad_cycle_time": "00:00:17",
+     "commands": 21,
+     "cut_min": 0.15,
      "rapid_min": 0.0
     },
     {
@@ -79,11 +79,11 @@
      "rpm": 6000,
      "feed_mm_min": 1143.0,
      "kind": "outline",
-     "safe_z": 43.99999999999999,
-     "freecad_cycle_time": "00:16:57",
-     "commands": 9698,
-     "cut_min": 11.2,
-     "rapid_min": 0.25
+     "safe_z": 47.8,
+     "freecad_cycle_time": "00:19:32",
+     "commands": 10786,
+     "cut_min": 10.72,
+     "rapid_min": 0.39
     },
     {
      "label": "Step floor at z 25.00 from 40.00, 24 x 67 mm",
@@ -93,9 +93,9 @@
      "feed_mm_min": 1943.1,
      "kind": "step",
      "corner_r": null,
-     "freecad_cycle_time": "00:00:12",
+     "freecad_cycle_time": "00:00:13",
      "commands": 32,
-     "cut_min": 0.11,
+     "cut_min": 0.12,
      "rapid_min": 0.0
     },
     {
@@ -108,7 +108,7 @@
      "holes": 1,
      "thread": "M6",
      "tap_depth": 4.5,
-     "freecad_cycle_time": "00:00:05",
+     "freecad_cycle_time": "00:00:06",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.0
@@ -132,9 +132,9 @@
    "errors": [],
    "tool_changes": 5,
    "taps": 1,
-   "cut_min": 11.38,
-   "rapid_min": 0.26,
-   "total_min": 11.64
+   "cut_min": 11.0,
+   "rapid_min": 0.4,
+   "total_min": 11.4
   },
   {
    "setup": "FP-31_B",
@@ -159,10 +159,10 @@
    "stock_box_setup": [
     -1.5,
     -58.1,
-    -41.0,
+    -44.8,
     77.96,
     76.2,
-    47.0
+    50.8
    ],
    "gcode": "gcode/FP-31_B.ngc",
    "ops": [
@@ -224,7 +224,7 @@
     -6.0,
     -1.5,
     76.2,
-    47.0,
+    50.8,
     77.96
    ],
    "gcode": "gcode/FP-31_C.ngc",
@@ -236,9 +236,9 @@
      "rpm": 7600,
      "feed_mm_min": 1737.4,
      "kind": "face",
-     "freecad_cycle_time": "00:00:20",
-     "commands": 17,
-     "cut_min": 0.21,
+     "freecad_cycle_time": "00:00:22",
+     "commands": 19,
+     "cut_min": 0.25,
      "rapid_min": 0.01
     },
     {
@@ -305,9 +305,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 0.28,
+   "cut_min": 0.32,
    "rapid_min": 0.02,
-   "total_min": 0.3
+   "total_min": 0.34
   }
  ],
  "holes": [
@@ -379,10 +379,10 @@
   -18.1,
   58.1,
   -6.0,
-  41.0
+  44.8
  ],
  "plate": false,
- "stock": "6061 bar 1-3/4 x 3 in. (M12)",
+ "stock": "6061 bar 2 x 3 in. (M12)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {

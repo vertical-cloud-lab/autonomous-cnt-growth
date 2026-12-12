@@ -53,23 +53,23 @@
    "stock_box_setup": [
     -1.5,
     -6.0,
-    -6.0,
+    -6.95,
     297.216,
     127.0,
-    82.0
+    88.9
    ],
    "gcode": "gcode/FP-30_A.ngc",
    "ops": [
     {
-     "label": "Face top 76.00 to z 75.00",
+     "label": "Face top 81.95 to z 75.00",
      "tool": 1,
      "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
      "rpm": 3000,
      "feed_mm_min": 1219.2,
      "kind": "face",
-     "freecad_cycle_time": "00:01:01",
-     "commands": 13,
-     "cut_min": 0.65,
+     "freecad_cycle_time": "00:02:58",
+     "commands": 34,
+     "cut_min": 2.59,
      "rapid_min": 0.01
     },
     {
@@ -79,11 +79,11 @@
      "rpm": 6000,
      "feed_mm_min": 1143.0,
      "kind": "outline",
-     "safe_z": 79.0,
-     "freecad_cycle_time": "00:26:31",
-     "commands": 2942,
-     "cut_min": 16.73,
-     "rapid_min": 0.42
+     "safe_z": 84.94999999999999,
+     "freecad_cycle_time": "00:26:40",
+     "commands": 2963,
+     "cut_min": 16.81,
+     "rapid_min": 0.41
     },
     {
      "label": "Step floor at z 25.00 from 75.00, 115 x 282 mm",
@@ -93,9 +93,9 @@
      "feed_mm_min": 1143.0,
      "kind": "step",
      "corner_r": null,
-     "freecad_cycle_time": "00:46:17",
+     "freecad_cycle_time": "00:46:19",
      "commands": 969,
-     "cut_min": 45.79,
+     "cut_min": 45.8,
      "rapid_min": 0.01
     },
     {
@@ -108,7 +108,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:16",
+     "freecad_cycle_time": "00:00:17",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -138,7 +138,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:17",
+     "freecad_cycle_time": "00:00:18",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -153,7 +153,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:18",
+     "freecad_cycle_time": "00:00:19",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -168,7 +168,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:16",
+     "freecad_cycle_time": "00:00:17",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -183,7 +183,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:16",
+     "freecad_cycle_time": "00:00:17",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -213,7 +213,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:18",
+     "freecad_cycle_time": "00:00:19",
      "commands": 9,
      "cut_min": 0.02,
      "rapid_min": 0.01
@@ -228,7 +228,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:28",
+     "freecad_cycle_time": "00:00:29",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -243,7 +243,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:29",
+     "freecad_cycle_time": "00:00:30",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -258,7 +258,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:29",
+     "freecad_cycle_time": "00:00:30",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -273,7 +273,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:30",
+     "freecad_cycle_time": "00:00:31",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -288,7 +288,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:31",
+     "freecad_cycle_time": "00:00:32",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -303,7 +303,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:32",
+     "freecad_cycle_time": "00:00:33",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -318,7 +318,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:32",
+     "freecad_cycle_time": "00:00:33",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -333,7 +333,7 @@
      "holes": 1,
      "thread": null,
      "tap_depth": null,
-     "freecad_cycle_time": "00:00:33",
+     "freecad_cycle_time": "00:00:34",
      "commands": 9,
      "cut_min": 0.01,
      "rapid_min": 0.01
@@ -342,9 +342,9 @@
    "errors": [],
    "tool_changes": 4,
    "taps": 0,
-   "cut_min": 63.43,
+   "cut_min": 65.46,
    "rapid_min": 0.58,
-   "total_min": 64.01
+   "total_min": 66.05
   },
   {
    "setup": "FP-30_B",
@@ -369,23 +369,23 @@
    "stock_box_setup": [
     -1.5,
     -121.0,
-    -76.0,
+    -81.95,
     297.216,
     127.0,
-    82.0
+    88.9
    ],
    "gcode": "gcode/FP-30_B.ngc",
    "ops": [
     {
-     "label": "Face top 6.00 to z 0.00",
+     "label": "Face top 6.95 to z 0.00",
      "tool": 1,
      "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
      "rpm": 3000,
      "feed_mm_min": 1219.2,
      "kind": "face",
-     "freecad_cycle_time": "00:02:12",
-     "commands": 27,
-     "cut_min": 1.94,
+     "freecad_cycle_time": "00:02:50",
+     "commands": 34,
+     "cut_min": 2.59,
      "rapid_min": 0.01
     },
     {
@@ -422,9 +422,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 2,
-   "cut_min": 1.99,
+   "cut_min": 2.64,
    "rapid_min": 0.03,
-   "total_min": 2.02
+   "total_min": 2.66
   },
   {
    "setup": "FP-30_C",
@@ -448,10 +448,10 @@
    ],
    "stock_box_setup": [
     -6.0,
-    -6.0,
+    -6.95,
     -1.5,
     127.0,
-    82.0,
+    88.9,
     297.216
    ],
    "gcode": "gcode/FP-30_C.ngc",
@@ -463,44 +463,40 @@
      "rpm": 3000,
      "feed_mm_min": 1219.2,
      "kind": "face",
-     "freecad_cycle_time": "00:00:43",
+     "freecad_cycle_time": "00:00:44",
      "commands": 11,
-     "cut_min": 0.14,
+     "cut_min": 0.15,
      "rapid_min": 0.02
     },
     {
-     "label": "Drill \u00d811.20 at 105.0 40.0, z 12.00 to 2.64",
-     "tool": 23,
-     "tool_name": "11.20 mm drill, jobber (100 mm flutes)",
-     "rpm": 5360,
-     "feed_mm_min": 804.0,
-     "kind": "drill",
+     "label": "Bore \u00d811.20, flat bottom, helix z 12.00 to 6.00",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 8100,
+     "feed_mm_min": 925.8,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:53",
-     "commands": 9,
-     "cut_min": 0.01,
+     "freecad_cycle_time": "00:02:05",
+     "commands": 27,
+     "cut_min": 0.13,
      "rapid_min": 0.02
     },
     {
-     "label": "Drill \u00d811.20 at 105.0 65.0, z 12.00 to 2.64",
-     "tool": 23,
-     "tool_name": "11.20 mm drill, jobber (100 mm flutes)",
-     "rpm": 5360,
-     "feed_mm_min": 804.0,
-     "kind": "drill",
+     "label": "Bore \u00d811.20, flat bottom, helix z 12.00 to 6.001",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 8100,
+     "feed_mm_min": 925.8,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:53",
-     "commands": 9,
-     "cut_min": 0.01,
+     "freecad_cycle_time": "00:02:07",
+     "commands": 27,
+     "cut_min": 0.13,
      "rapid_min": 0.02
     },
     {
      "label": "Drill \u00d86.60 at 5.0 40.0, z 6.00 to -2.48",
-     "tool": 24,
+     "tool": 23,
      "tool_name": "6.60 mm drill, jobber (67 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1215.0,
@@ -515,7 +511,7 @@
     },
     {
      "label": "Drill \u00d86.60 at 5.0 65.0, z 6.00 to -2.48",
-     "tool": 24,
+     "tool": 23,
      "tool_name": "6.60 mm drill, jobber (67 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1215.0,
@@ -530,7 +526,7 @@
     },
     {
      "label": "Drill \u00d86.60 at 105.0 40.0, z 6.00 to -2.48",
-     "tool": 24,
+     "tool": 23,
      "tool_name": "6.60 mm drill, jobber (67 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1215.0,
@@ -545,7 +541,7 @@
     },
     {
      "label": "Drill \u00d86.60 at 105.0 65.0, z 6.00 to -2.48",
-     "tool": 24,
+     "tool": 23,
      "tool_name": "6.60 mm drill, jobber (67 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1215.0,
@@ -562,9 +558,9 @@
    "errors": [],
    "tool_changes": 3,
    "taps": 0,
-   "cut_min": 0.21,
+   "cut_min": 0.45,
    "rapid_min": 0.17,
-   "total_min": 0.38
+   "total_min": 0.62
   }
  ],
  "holes": [
@@ -810,6 +806,14 @@
   }
  ],
  "notes": [
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 159.5 71.9 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 151.3 72.6 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 184.9 71.9 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 203.3 67.1 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 151.3 87.4 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 159.5 88.1 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 184.9 88.1 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
+  "FP-30_A: the flat-bottomed hole \u00d86.50 at 203.3 92.9 is drilled; no end mill fits it, so its floor needs a flat-bottom drill or a counterbore tool",
   "FP-30_C: the floor at z 6.00 (11 x 11 mm) sits 288.2 mm under its walls' top, past the \u00d82.00 end mill's 6 mm flutes: not programmed; check the piece: a recognition artifact, or a feature that needs a design change",
   "FP-30_C: the floor at z 6.00 (11 x 11 mm) sits 288.2 mm under its walls' top, past the \u00d82.00 end mill's 6 mm flutes: not programmed; check the piece: a recognition artifact, or a feature that needs a design change"
  ],
@@ -818,11 +822,11 @@
   295.716,
   -6.0,
   121.0,
-  -6.0,
-  76.0
+  -6.95,
+  81.95
  ],
  "plate": false,
- "stock": "6061 bar 3 x 5 in. (M12)",
+ "stock": "6061 bar 3-1/2 x 5 in. (M12)",
  "lathe_holes": [],
  "unprogrammed": [
   {
@@ -857,6 +861,16 @@
    "ipt": 0.004,
    "length": 60.0,
    "edge": 8.0
+  },
+  "T3": {
+   "name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+   "shape": "endmill",
+   "d": 6.35,
+   "flutes": 3,
+   "rpm": 8100,
+   "ipt": 0.0015,
+   "length": 38.0,
+   "edge": 25.4
   },
   "T8": {
    "name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
@@ -899,16 +913,6 @@
    "angle": 118.0
   },
   "T23": {
-   "name": "11.20 mm drill, jobber (100 mm flutes)",
-   "shape": "drill",
-   "d": 11.2,
-   "rpm": 5360,
-   "mm_rev": 0.15,
-   "length": 106.0,
-   "edge": 100.0,
-   "angle": 118.0
-  },
-  "T24": {
    "name": "6.60 mm drill, jobber (67 mm flutes)",
    "shape": "drill",
    "d": 6.6,
