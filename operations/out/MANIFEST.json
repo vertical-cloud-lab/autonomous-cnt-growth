@@ -1,8 +1,13 @@
 {
-  "generated_utc": "2026-12-12T21:43:21Z",
-  "git_commit": "33a3d010b700729ed539f0912cc8b4f7ef037d0b",
+  "generated_utc": "2026-12-12T22:16:35Z",
+  "git_commit": "ea8da1e877973872cd7d7ed91ce7fd003511e012",
   "git_dirty": false,
-  "sources": [],
+  "sources": [
+    "operations/model",
+    "operations/data",
+    "tools/maintenance.csv",
+    "tools/bom-consumables.csv"
+  ],
   "command": "python operations/model/hotel.py && python operations/model/run_all.py --n 200 && python operations/model/costs.py && python operations/model/report.py && python operations/model/summary.py",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
@@ -14,118 +19,118 @@
   "files": [
     {
       "path": "costs.json",
-      "bytes": 55513,
-      "sha256": "1db1afce85fbe16bcf89e0afa78b9df533d7293c8757d7a317263b247109fa8c"
+      "bytes": 58029,
+      "sha256": "354ee7b94d16927213392d19243e23e050ae678d750352570bed13f99675c8e6"
     },
     {
       "path": "costs.md",
-      "bytes": 32828,
-      "sha256": "51dc8769043f620caf115a9867034967cda9ed5c7bd116e749ca927feacca4ff"
+      "bytes": 34618,
+      "sha256": "13633be00f49013e25fb0c9fccc15289b70502ac6f4299eebcf1a0fbf676203e"
     },
     {
       "path": "hotel.json",
-      "bytes": 5584,
-      "sha256": "42bdac99bcd34b2bb51a52782ea57b2eb6f8beba9d651bdd7089ce4c5af49fcb"
+      "bytes": 5811,
+      "sha256": "21300852b69796eb3180bc388be1a8bbc20b05f0847d545a07c64aedd4d72363"
     },
     {
       "path": "hotel.md",
-      "bytes": 2356,
-      "sha256": "d1b4d655f8f095045a92c5931c24fc6a11453720a2c8ed7fdce3981d4b35d4c3"
+      "bytes": 2494,
+      "sha256": "9194196c4af1c8d0a944a9efa7fb521c886db2983de42432988610afe010695e"
     },
     {
       "path": "people.json",
-      "bytes": 6094,
-      "sha256": "0854d71d5d536e5dbdb134bc470d3cba5af06dfdc3f985545aa129a92d5fa2f1"
+      "bytes": 6398,
+      "sha256": "1d248e73061c2da7c40a1a74d83da02f8b8d5e3a798b913e4c4a69940ee6567b"
     },
     {
       "path": "people.md",
-      "bytes": 5156,
-      "sha256": "9277fc82b104ea6f55d25297ab3dc07749966b619f9524126ac8e3102f56d8a9"
+      "bytes": 6192,
+      "sha256": "4bc6737be19a0268818a5581a5368eb33bc795ef5beef925696b4cb1843c0a11"
     },
     {
       "path": "results.json",
-      "bytes": 398593,
-      "sha256": "85e373f702728bee84ba9e31305387bc78c0e9e65827f086cf7b8328a2e90bc3"
+      "bytes": 595575,
+      "sha256": "eee776369550594538269876bbc0d60a32a0b8f7177f553a3680a2b133947e8f"
     },
     {
       "path": "summary.json",
-      "bytes": 7506,
-      "sha256": "d7f566164da2596defcdd30b8ceffb40cbded24d9833f9ce400bffa8bd55dc5d"
+      "bytes": 7745,
+      "sha256": "ef9b3b9d03388169780d918dff22acb26b1d98aa492eb16e4b1853f4413990af"
     },
     {
       "path": "year_hotel_attended.csv",
-      "bytes": 24411,
-      "sha256": "e680f6991c80b58193eca1305fecfbc1cbc830c9f98073dfd2397edfb96eb964"
+      "bytes": 22307,
+      "sha256": "77678a0a9fc94f43b564984dce252b874a125a83550a90e0f1a5ca67c4fa1b0f"
     },
     {
       "path": "year_hotel_design.csv",
-      "bytes": 76659,
-      "sha256": "a6005bfa6bacf110466810b9d603cc9037ad643fd0cac4c4e881fd4a757d876c"
+      "bytes": 75671,
+      "sha256": "ec5f0c9302a98e891db33d6bb0310b1f11830a6538af043a0e0c568137985842"
     },
     {
       "path": "year_hotel_design_evap.csv",
-      "bytes": 76659,
-      "sha256": "a6005bfa6bacf110466810b9d603cc9037ad643fd0cac4c4e881fd4a757d876c"
+      "bytes": 75671,
+      "sha256": "ec5f0c9302a98e891db33d6bb0310b1f11830a6538af043a0e0c568137985842"
     },
     {
       "path": "year_hotel_design_weeknights.csv",
-      "bytes": 54094,
-      "sha256": "2aceff233ab35af70be9356c89bb67b163c59891bd10f0d7aac093381523e7d1"
+      "bytes": 51016,
+      "sha256": "d851b5b489abf299a5c7db00ec2c5cbf49c66f16071f13950be203dc6199da47"
     },
     {
       "path": "year_hotel_hotel24.csv",
-      "bytes": 64230,
-      "sha256": "6c68937ff57994f4c2b27969700c1b2e5283ebba388ef03920c8db307f25496a"
+      "bytes": 61556,
+      "sha256": "70e46390d7c2bcb9cfd11ba44d8f60d814fd375206d9dc48bcac5483bf6be8ef"
     },
     {
       "path": "year_people_attended.csv",
-      "bytes": 126938,
-      "sha256": "488ba26a8e0c01914f715382389e2380e8fe46a23a1a64679215ba8ec84e3254"
+      "bytes": 132924,
+      "sha256": "9fe80d1d6ca5877d2fc2546772f109af7869974b8cad7e093e37175fed990c36"
     },
     {
       "path": "year_people_design.csv",
-      "bytes": 145673,
-      "sha256": "2dbdee78ef9118a7b01d8f055172977fba73211edfe7ae14efcf023cf0490d7c"
+      "bytes": 160040,
+      "sha256": "85f9f146b54ecb3ea12a26f820f7081214cc4ccc4a8a385e0a295403a7e310cc"
     },
     {
       "path": "year_people_design_evap.csv",
-      "bytes": 140335,
-      "sha256": "a2a85ce90f8767166340ca26c5771667950ff35c0e28ec932b6d06d5b8c45c7b"
+      "bytes": 154800,
+      "sha256": "9bc02df853ef854b58a408a3fd41d0188a60f3598d7e9249447fc74deb1c1a72"
     },
     {
       "path": "year_people_design_weeknights.csv",
-      "bytes": 138888,
-      "sha256": "09115e19a2ab4fd8423c43282eaeaaab5eece74785dd7b304fab184afc19bcb0"
+      "bytes": 150839,
+      "sha256": "9fcba57e32416c391c45c210378eac4b5c0d43659cc41186d12db04f28052a05"
     },
     {
       "path": "year_people_hotel24.csv",
-      "bytes": 142248,
-      "sha256": "a3522d5ca64c30fdb630559bd38308fcc17d5f65b01a9318aec9707b16d2dfe3"
+      "bytes": 155193,
+      "sha256": "21e7a90d33b43212bf943d92b5b68e5e3307f11372edf809c6430a4e9a8e2e0b"
     },
     {
       "path": "year_states_attended.csv",
-      "bytes": 77835,
-      "sha256": "438e4734a339dee113ba10c2ae23e204ecdb4bba96d126c311327ed0a3d09b66"
+      "bytes": 81915,
+      "sha256": "fe5428b37a600d519aa982186c23c6a162083f471e2669a7475f57e2db1047d7"
     },
     {
       "path": "year_states_design.csv",
-      "bytes": 209968,
-      "sha256": "f2a28b3709ef97b63a30f9800ace2d46b6175d450ff1df0f0bae2196f010fbbe"
+      "bytes": 221102,
+      "sha256": "576e1c09d4d7b0d8ff9556b7759a140c09587116c6f98498c7c90b2ca3368873"
     },
     {
       "path": "year_states_design_evap.csv",
-      "bytes": 209968,
-      "sha256": "f2a28b3709ef97b63a30f9800ace2d46b6175d450ff1df0f0bae2196f010fbbe"
+      "bytes": 221102,
+      "sha256": "576e1c09d4d7b0d8ff9556b7759a140c09587116c6f98498c7c90b2ca3368873"
     },
     {
       "path": "year_states_design_weeknights.csv",
-      "bytes": 151146,
-      "sha256": "64a81b6d6ba09d2351f326a24c8828560b5fffb6336c2e42d708fdb414be5ff6"
+      "bytes": 154645,
+      "sha256": "3c280a4c5b41ead270729bf0db987fca95144e839936c7c9c27d14b98ee799c0"
     },
     {
       "path": "year_states_hotel24.csv",
-      "bytes": 181632,
-      "sha256": "8123990e6e816e7463b30c4abe050b540c4208f947530268905f53a05c0a9f89"
+      "bytes": 186558,
+      "sha256": "66843327031734c21f89445da0a761469a23aa8203f1f0b2286d31dfb907b353"
     }
   ]
 }
