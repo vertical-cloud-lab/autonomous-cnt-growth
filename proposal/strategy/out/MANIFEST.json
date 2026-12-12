@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-12-12T21:18:49Z",
+  "git_commit": "4037059393af0a2c94f023f0c4a3be44fc074ca7",
+  "git_dirty": false,
+  "sources": [],
+  "command": "python proposal/strategy/fetch_nsf_awards.py --offline && python proposal/strategy/costs.py && python proposal/strategy/schedule.py && python proposal/strategy/figures.py",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "divisions_card.json",
+      "bytes": 937,
+      "sha256": "1ab7fa55be00b46ed817841505ffb04ab12783f6dd35a746fa6c0419a6d44e4e"
+    },
+    {
+      "path": "divisions_card.png",
+      "bytes": 150581,
+      "sha256": "719831bff715d056b6a24d7aee7ea222bcc73c8cea9607e6ce0c56d0a1682c96"
+    },
+    {
+      "path": "indenter_cost.json",
+      "bytes": 1287,
+      "sha256": "9e7df2f6508719c5a5174fc25a6c742187f9337880120efb4d67568e0a7024e1"
+    },
+    {
+      "path": "indenter_cost.png",
+      "bytes": 180238,
+      "sha256": "9b2ce0cd46d48933355a5c656b632f6b0817a31cf993ad503a89dc28da2bfec7"
+    },
+    {
+      "path": "indenter_costs.json",
+      "bytes": 2553,
+      "sha256": "8dfaa0279fdc98348d0528338e8f23fcb38d122df2b3b5250a1e1b1f947729a9"
+    },
+    {
+      "path": "schedule.json",
+      "bytes": 9606,
+      "sha256": "4ddab77db648d5ba2ce02702c8e0b29f06f163ffb3052026c4107e0f24198258"
+    },
+    {
+      "path": "setup_gantt.json",
+      "bytes": 914,
+      "sha256": "3d62af5fa0ed8a6d8efca919c486a4e15502b863fcf846e731d692a033f4c24e"
+    },
+    {
+      "path": "setup_gantt.png",
+      "bytes": 146751,
+      "sha256": "b7d2302f066c1dd0d03cd4f1b5820bb68ceb44cc030a3f2f1e580bc012ae3b84"
+    },
+    {
+      "path": "unit_stats.json",
+      "bytes": 7086,
+      "sha256": "623dfd66aa6d9e67a9a4194ecd7a5a7784a0b2e7afee1aed3440739882ddad78"
+    }
+  ]
+}
