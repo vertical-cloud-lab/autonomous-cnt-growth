@@ -1,8 +1,9 @@
-# Archive one ORC campaign's data as an UNPUBLISHED Zenodo dataset draft through the lab's reusable
-# workflow (vertical-cloud-lab/.github zenodo-dataset.yml). It never publishes: Sterling publishes on
-# zenodo.org, then reruns this with mode: community (plus hf_repo) to add the record to the vcl community
-# and push the same, unchanged files to a public Hugging Face dataset. Box and OneDrive copies come from
-# the ORC session, not from here.
+# Archive one ORC campaign's data on Zenodo through the lab's reusable workflow (vertical-cloud-lab/.github
+# zenodo-dataset.yml). mode: draft leaves an unpublished draft. mode: publish (Sterling's rule, 2026-12-12)
+# publishes with no click, but only if the redaction gate passes (REVIEW.json per byu-vcl
+# transcripts-archive/REVIEW.md, the transcript patterns and gitleaks); otherwise the draft stays. Past 50 GB,
+# set zenodo: false with hf_repo for a Hugging Face dataset instead. Box and OneDrive copies come from the ORC
+# session, not from here.
 #
 # The artifact holds scrubbed bundles plus MANIFEST.csv (sha256 of the plain files). The claude-orc job's
 # artifacts are age-encrypted to ORC_DATA_AGE_RECIPIENT (and the transcript key); the workflow decrypts them
@@ -16,8 +17,9 @@ on:
       title: {description: "Campaign record title (keep it stable)", required: true}
       run_id: {description: "Run that uploaded the data artifact", required: true}
       artifact: {description: "Artifact name", required: true}
-      mode: {description: "draft, or community after publishing", default: draft}
-      hf_repo: {description: "community mode only: public HF dataset, e.g. vertical-cloud-lab/cnt-orc-<campaign>", default: ""}
+      mode: {description: "draft, publish (after the redaction gate), or community", default: draft}
+      zenodo: {description: "false: Hugging Face only (sets over 50 GB)", type: boolean, default: true}
+      hf_repo: {description: "publish/community mode: public HF dataset, e.g. vertical-cloud-lab/cnt-orc-<campaign>", default: ""}
 
 jobs:
   dataset:
@@ -28,7 +30,8 @@ jobs:
       run_id: ${{ inputs.run_id }}
       artifact: ${{ inputs.artifact }}
       mode: ${{ inputs.mode }}
+      zenodo: ${{ inputs.zenodo }}
       hf_repo: ${{ inputs.hf_repo }}
       environment: orc-data
-      target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}  # production in CNT; drafts only
+      target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}  # production in CNT
     secrets: inherit
