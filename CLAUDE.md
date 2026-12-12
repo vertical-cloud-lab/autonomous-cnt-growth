@@ -157,7 +157,9 @@ from Sterling's earlier Whisper work (`sgbaird/byu-finances`, `scripts/recorder/
 
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
 `.github/workflows/claude.yml`: a session with an open SSH connection to BYU's Office of Research Computing. The run
-waits in the `byu-rc` environment until he approves it, then asks him in the thread for a verification code and logs in
+waits in the `byu-rc` environment until he approves it. A 6-digit verification code he types in the approval's comment box is tried first; if there
+is none or it has expired, the job asks in the thread, where a new comment holding just a fresh code (or an edit to
+his earlier one) works for 15 minutes. Then it logs in
 with the environment's password. The session gets the open connection, never the password, and needs none. The job is
 copied from digital-alloy-lab and byu-vcl; byu-vcl has the worked helper: `hpc/byu_rc/orc.sh` and its README there show the setup, a CPU job
 array, a GPU job, status polling and fetching results, and are the pattern to follow here. Name the handle in words
