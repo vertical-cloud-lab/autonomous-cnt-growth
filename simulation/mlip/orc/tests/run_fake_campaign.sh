@@ -10,8 +10,10 @@
 # 3. a crashed j1a task (campaign crash-test): the check still runs (afterany) and says why; the gated jobs are
 #    cancelled.
 # 4. pack and fetch over a fake `ssh orc` and `scp`: scrubbed bundles, MANIFEST.csv, sha256 checks, small files,
-#    age-encrypted artifact slots (to a test key, so the test can decrypt), DATA.md; private strings planted in a
-#    Slurm log (a username and a full hostname) must not reach any bundle.
+#    age-encrypted artifact slots (to two test keys standing in for the ORC-data and transcript keys, so the test
+#    can decrypt with each), MANIFEST.csv.age in each slot, plain Box and OneDrive copies through stand-in pages,
+#    DATA.md; private strings planted in a Slurm log (a username and a full hostname) must not reach any bundle.
+#    tests/test_fetch_copies.sh covers the copies in more detail without the ML environments (2026-12-12).
 #
 # Needs the runner's environments from run 11 (MLENV, default /tmp/mlenv: deepmd/ with deepmd-kit and LAMMPS, orb/
 # with orb-models), DeepCNT-22 (DEEPCNT_PB_SRC, default /tmp/r11models/deepcnt-22.pb), age, age-keygen and zstd.
@@ -200,7 +202,9 @@ fi   # ONLY_FETCH
 echo "== 4. pack and fetch prod-test"
 export CAMPAIGN=prod-test
 age-keygen -o "$FAKE/test.key" 2> /dev/null
-export AGE_RECIPIENT="$(age-keygen -y "$FAKE/test.key")" ORC_ARTIFACTS=1 PACK_MAX_BYTES=200000
+age-keygen -o "$FAKE/test2.key" 2> /dev/null
+export ORC_DATA_AGE_RECIPIENT="$(age-keygen -y "$FAKE/test.key")" CLAUDE_TRANSCRIPT_AGE_RECIPIENT="$(age-keygen -y "$FAKE/test2.key")"
+export ORC_ARTIFACTS=1 PACK_MAX_BYTES=200000
 export ORC_REPO_PATH="~/autonomous-cnt-growth" MLIP_RESULTS="$FAKE/results/prod-test" ORC_OUTBOX="$FAKE/outbox" \
     ORC_FETCH_TMP="$FAKE/runner-tmp"
 (cd "$REPO_DIR" && HOME=/home/runner $OM fetch prod-test) 2>&1 | tee "$FAKE/fetch1.txt" | tail -n 30
@@ -213,14 +217,16 @@ check "a Slurm log was scrubbed" grep -q ",yes," "$C1/MANIFEST.csv"
 check "fetch: DATA.md" test -s "$MLIP_RESULTS/DATA.md"
 check "fetch: small files in the results" test "$(find "$MLIP_RESULTS/files" -type f | wc -l)" -ge 20
 check "fetch: no trajectory or restart in the results" test "$(find "$MLIP_RESULTS/files" -name '*.lammpstrj' -o -name 'restart.*' -o -name '*.extxyz' | wc -l)" -eq 0
-check "fetch: every bundle encrypted into a slot" test "$(find "$FAKE/outbox" -name '*.age' | wc -l)" -eq "$(ls "$B"/*.tar.zst | wc -l)"
+check "fetch: every bundle encrypted into a slot" test "$(find "$FAKE/outbox" -name '*.tar.zst.age' | wc -l)" -eq "$(ls "$B"/*.tar.zst | wc -l)"
 ok=1
-for e in "$FAKE"/outbox/slot-*/*.age; do
-    n=$(basename "$e" .age)
-    age -d -i "$FAKE/test.key" "$e" | sha256sum | cut -c1-64 > "$FAKE/dec.sha"
-    grep -q "$(cat "$FAKE/dec.sha")" "$B/bundles.csv" || ok=0
+for e in "$FAKE"/outbox/slot-*/*.tar.zst.age; do
+    for k in test.key test2.key; do
+        age -d -i "$FAKE/$k" "$e" | sha256sum | cut -c1-64 > "$FAKE/dec.sha"
+        grep -q "$(cat "$FAKE/dec.sha")" "$B/bundles.csv" || ok=0
+    done
 done
-check "fetch: each encrypted bundle decrypts to the sha256 ORC recorded" test "$ok" -eq 1
+check "fetch: each encrypted bundle decrypts with either key to the sha256 ORC recorded" test "$ok" -eq 1
+check "fetch: each slot's MANIFEST.csv.age is the results' MANIFEST.csv" sh -c "for m in '$FAKE'/outbox/slot-*/MANIFEST.csv.age; do age -d -i '$FAKE/test.key' \"\$m\" | cmp -s - '$MLIP_RESULTS/MANIFEST.csv' || exit 1; done"
 check "fetch: MANIFEST.csv rows carry the artifact slot" grep -q "orc-data-01" "$MLIP_RESULTS/MANIFEST.csv"
 check "fetch: the plain bundles were deleted from the runner" test "$(find "$FAKE/runner-tmp" -name '*.tar.zst' | wc -l)" -eq 0
 echo "== 4b. a second fetch brings nothing new"
@@ -241,10 +247,11 @@ if [ -x "${UPLOAD_PYTHON:-/tmp/mlenv/pw/bin/python}" ]; then
     nb=$(ls "$B"/*.tar.zst | wc -l)
     check "Box: every bundle uploaded once" test "$(grep -c '^box ' "$FAKE/uploads.log")" -eq "$nb"
     check "OneDrive: every bundle uploaded once" test "$(grep -c '^onedrive ' "$FAKE/uploads.log")" -eq "$nb"
-    check "bundles.csv records both copies with the encrypted sha256" python3 -c "import csv,sys; r=list(csv.DictReader(open('$MLIP_RESULTS/bundles.csv'))); sys.exit(0 if all('sha256' in b['box'] and 'sha256' in b['onedrive'] for b in r) else 1)"
+    check "bundles.csv records both copies, plain" python3 -c "import csv,sys; r=list(csv.DictReader(open('$MLIP_RESULTS/bundles.csv'))); sys.exit(0 if all(b['box'].endswith(', plain') and b['onedrive'].endswith(', plain') for b in r) else 1)"
+    check "Box and OneDrive got the plain bundles (their own sha256)" python3 -c "import csv,sys; s={b['sha256'] for b in csv.DictReader(open('$MLIP_RESULTS/bundles.csv'))}; u={l.split()[3] for l in open('$FAKE/uploads.log')}; sys.exit(0 if s <= u else 1)"
     check "MANIFEST.csv rows marked box and onedrive" python3 -c "import csv,sys; r=list(csv.DictReader(open('$MLIP_RESULTS/MANIFEST.csv'))); sys.exit(0 if all(x['box']=='yes' and x['onedrive']=='yes' for x in r if x['bundle']) else 1)"
     check "neither link printed by fetch" sh -c "! grep -q -e FAKE-BOX-TOKEN -e FAKE-OD-TOKEN -e '127.0.0.1:$port' '$FAKE/fetch3.txt'"
-    check "artifact slots untouched (no second artifact copy)" test "$(find "$FAKE/outbox" -name '*.age' | wc -l)" -eq "$nb"
+    check "artifact slots untouched (no second artifact copy)" test "$(find "$FAKE/outbox" -name '*.tar.zst.age' | wc -l)" -eq "$nb"
 else
     echo "no Playwright Python (UPLOAD_PYTHON); 4c skipped" | tee -a "$REPORT"
 fi

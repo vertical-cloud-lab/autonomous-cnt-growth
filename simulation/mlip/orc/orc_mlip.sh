@@ -27,8 +27,14 @@
 #                                        and the campaign's MANIFEST.csv (pack.py); prints work-relative paths only
 #   orc_mlip.sh fetch [CAMPAIGN]         ON THE RUNNER, in this repo's checkout: pack over the open connection, then
 #                                        pack.py fetch (bundles that fit the runner's disk, sha256-checked; small
-#                                        files into results/CAMPAIGN/files; age-encrypted artifact slots; DATA.md)
+#                                        files into results/CAMPAIGN/files; artifact slots encrypted to the ORC-data
+#                                        and transcript keys, with MANIFEST.csv.age; plain Box and OneDrive copies
+#                                        when their links are set; DATA.md). Installs the pinned age and, when a
+#                                        link is set, Playwright (UPLOAD_PYTHON) if the runner lacks them.
 #   orc_mlip.sh pack smoke | fetch smoke J0's results, the same way (its directories under smoke/ are the runs)
+#   orc_mlip.sh upload-test              ON THE RUNNER: one small file, ORC_upload-test_<UTC>.txt, to Box and to
+#                                        OneDrive through each link that is set (request_upload.py; Box's Terms of
+#                                        Service box ticked); exit 1 unless every page confirmed
 #
 # Campaign: CAMPAIGN (default prod1) is one round of production jobs, in $MLIP_WORK/campaigns/CAMPAIGN with
 # logs/ (Slurm output), jobs.csv (every submission: job id, dependency, commit, command line) and a directory
@@ -252,8 +258,65 @@ pack() {
     echo "packed: fetch/$CAMPAIGN/bundles.csv"
 }
 
+# On the runner: the tools fetch and upload-test need, installed into $RUNNER_TEMP when the image lacks them.
+AGE_VERSION=1.3.2   # the version and checksum claude.yml pins for its execution logs
+AGE_SHA256=cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10
+PLAYWRIGHT_VERSION="${PLAYWRIGHT_VERSION:-1.66.0}"   # tested on the runner with its Chromium 158 (2026-12-12)
+TOOLS="${RUNNER_TEMP:-/tmp}/orc-tools"
+ensure_age() {
+    command -v age > /dev/null && return 0
+    if [ ! -x "$TOOLS/age/age" ]; then
+        mkdir -p "$TOOLS"
+        if curl -sSfL --retry 3 -o "$TOOLS/age.tgz" \
+            "https://github.com/FiloSottile/age/releases/download/v$AGE_VERSION/age-v$AGE_VERSION-linux-amd64.tar.gz" &&
+            echo "$AGE_SHA256  $TOOLS/age.tgz" | sha256sum -c - > /dev/null && tar -xzf "$TOOLS/age.tgz" -C "$TOOLS"; then
+            echo "installed age $AGE_VERSION (checksum-verified) for the artifact copies"
+        else
+            echo "could not install age $AGE_VERSION; the artifact copies need it"
+            return 0
+        fi
+    fi
+    export PATH="$TOOLS/age:$PATH"
+}
+ensure_uploader() {  # UPLOAD_PYTHON: a Python with Playwright, for request_upload.py (the runner's own Chromium)
+    if [ -n "${UPLOAD_PYTHON:-}" ] && "$UPLOAD_PYTHON" -c "import playwright" 2> /dev/null; then return 0; fi
+    if ! "$TOOLS/pw/bin/python" -c "import playwright" 2> /dev/null; then
+        echo "installing Playwright $PLAYWRIGHT_VERSION for the Box and OneDrive copies"
+        mkdir -p "$TOOLS"
+        python3 -m venv "$TOOLS/pw" && PIP_TIMEOUT=600 PIP_RETRIES=2 "$TOOLS/pw/bin/pip" install -q \
+            "playwright==$PLAYWRIGHT_VERSION" || { echo "could not install Playwright; the uploads will say so"; return 0; }
+    fi
+    export UPLOAD_PYTHON="$TOOLS/pw/bin/python"
+}
+
+upload_test() {  # on the runner
+    local stamp f s v rc=0 tried=0
+    stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+    f="$TOOLS/ORC_upload-test_$stamp.txt"
+    mkdir -p "$TOOLS"
+    printf 'Upload test for the ORC data copies of vertical-cloud-lab/autonomous-cnt-growth (run 11, MLIPs),\n%s\n%s\n' \
+        "sent $stamp by simulation/mlip/orc/request_upload.py from GitHub Actions run ${GITHUB_RUN_ID:-local}." \
+        "It holds no data and can be deleted." > "$f"
+    ensure_uploader
+    for s in box onedrive; do
+        v=BOX_ORC_UPLOAD_LINK
+        [ "$s" = onedrive ] && v=ONEDRIVE_ORC_UPLOAD_LINK
+        if [ -z "${!v:-}" ]; then
+            echo "$s: $v is not set in this run; not tested"
+            continue
+        fi
+        tried=1
+        "${UPLOAD_PYTHON:-python3}" -I "$HERE/request_upload.py" "$f" --service "$s" || rc=1
+    done
+    rm -f "$f"
+    [ "$tried" = 1 ] || { echo "neither upload link is set in this run: nothing was tested"; return 1; }
+    return "$rc"
+}
+
 fetch() {  # on the runner
     ssh -O check orc 2> /dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
+    ensure_age
+    [ -z "${BOX_ORC_UPLOAD_LINK:-}${ONEDRIVE_ORC_UPLOAD_LINK:-}" ] || ensure_uploader
     ssh orc "bash -lc \"CAMPAIGN=$CAMPAIGN bash $ORC_REPO_PATH/simulation/mlip/orc/orc_mlip.sh pack $CAMPAIGN\"" \
         2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | sed -n '/^=== pack/,$p'
     python3 -I "$HERE/pack.py" fetch "$CAMPAIGN" --remote "${ORC_WORK_REL:-cnt_hpc/mlip}"
@@ -268,5 +331,6 @@ tree) tree ;;
 status) status ;;
 pack) pack "$@" ;;
 fetch) fetch ;;
-*) sed -n '2,46p' "$0"; exit 1 ;;
+upload-test) upload_test ;;
+*) sed -n '2,/^# No QOS/p' "$0"; exit 1 ;;
 esac

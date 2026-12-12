@@ -1,32 +1,74 @@
 <!doctype html>
-<!-- A stand-in for the upload-only request pages (OneDrive "Request files", Box File Request), for
-     tests/test_request_upload.py: Select files, then a first and last name (OneDrive) or an email (Box), then
-     Upload or Submit, then a confirmation. ?box=1 shows Box's variant. -->
-<html><head><meta charset="utf-8"><title>Request files</title></head><body>
-<h1>Request files</h1>
+<!-- Stand-ins for the upload-only request pages, for tests/test_request_upload.py and tests/test_fetch_copies.sh.
+     OneDrive "Request files" (default): Select files, a first and last name, Upload, then "Your files have been
+     uploaded" in place of the form. Box File Request (?box=1): the folder's name as the title, Select files, an
+     email field, and "I agree to Box's Terms of Service" drawn as a styled box over a hidden input (as component
+     libraries do, so a plain click on the input is intercepted), which keeps Submit disabled until it is ticked;
+     then "Success! Your files have been submitted." Variants: noterms=1 (Box without the terms box), news=1 (an
+     unrelated checkbox, which must stay unticked), odterms=1 (a terms box on the OneDrive page, not required there,
+     which must stay unticked), weak=1 (after sending, only the file's "Uploaded" status, and the button stays,
+     disabled: not a confirmation), fail=1 (the server answers 500). The POST carries the terms and news boxes'
+     states, so the test can see what was ticked. -->
+<html><head><meta charset="utf-8"><title>Request files</title>
+<style>
+.cb { position: relative; display: inline-block; }
+.cb input { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: 0; opacity: 0; z-index: 0; }
+.cb .box { position: relative; z-index: 1; display: inline-block; width: 14px; height: 14px; border: 1px solid #555;
+           vertical-align: middle; background: #fff; }
+.cb input:checked + .box { background: #06c; }
+</style></head><body>
+<h1 id="title">Request files</h1>
+<div id="form">
 <button id="sel">Select files</button>
 <input type="file" id="f" style="display:none">
+<ul id="list"></ul>
 <div id="names" style="display:none">
   <label for="fn">First name</label> <input id="fn">
   <label for="ln">Last name</label> <input id="ln">
   <label for="em">Email address</label> <input id="em">
+  <div id="newsrow" style="display:none"><label class="cb"><input type="checkbox" id="news"><span class="box"></span>
+    Send me product news</label></div>
+  <div id="termsrow" style="display:none"><label class="cb"><input type="checkbox" id="terms"><span class="box"></span>
+    I agree to Box's <a href="https://example.invalid/terms" target="_blank">Terms of Service</a></label></div>
   <button id="up">Upload</button>
+</div>
 </div>
 <div id="msg"></div>
 <script>
-if (location.search.includes('box=1')) {
-  document.getElementById('up').textContent = 'Submit';
-  for (const id of ['fn', 'ln']) { document.getElementById(id).remove(); }
+const q = location.search;
+const box = q.includes('box=1');
+const $ = id => document.getElementById(id);
+if (box) {
+  $('title').textContent = 'VCL ORC data';
+  $('up').textContent = 'Submit';
+  for (const id of ['fn', 'ln']) { $(id).remove(); }
   for (const l of document.querySelectorAll('label[for=fn], label[for=ln]')) { l.remove(); }
 }
-document.getElementById('sel').onclick = () => document.getElementById('f').click();
-document.getElementById('f').onchange = () => { document.getElementById('names').style.display = 'block'; };
-document.getElementById('up').onclick = async () => {
+const required = box && !q.includes('noterms=1');
+if (required || q.includes('odterms=1')) { $('termsrow').style.display = 'block'; }
+if (q.includes('news=1')) { $('newsrow').style.display = 'block'; }
+const ready = () => { $('up').disabled = required && !$('terms').checked; };
+$('terms').onchange = ready;
+$('sel').onclick = () => $('f').click();
+$('f').onchange = () => {
+  $('names').style.display = 'block';
+  const li = document.createElement('li');
+  li.textContent = $('f').files[0].name;
+  $('list').appendChild(li);
+  ready();
+};
+$('up').onclick = async () => {
+  $('up').disabled = true;
   const fd = new FormData();
-  fd.append('file', document.getElementById('f').files[0]);
-  for (const id of ['fn', 'ln', 'em']) { const e = document.getElementById(id); if (e) fd.append(id, e.value); }
-  const r = await fetch('/upload' + location.search, {method: 'POST', body: fd});
-  document.getElementById('msg').textContent = r.ok ? 'Your files have been uploaded' : 'Something went wrong';
+  fd.append('file', $('f').files[0]);
+  for (const id of ['fn', 'ln', 'em']) { const e = $(id); if (e) fd.append(id, e.value); }
+  fd.append('terms', $('terms').checked ? 'on' : 'off');
+  fd.append('news', $('news').checked ? 'on' : 'off');
+  const r = await fetch('/upload' + q, {method: 'POST', body: fd});
+  if (q.includes('weak=1')) { $('list').lastChild.textContent += ' Uploaded'; return; }
+  if (!r.ok) { $('msg').textContent = 'Something went wrong'; $('up').disabled = false; return; }
+  $('form').style.display = 'none';
+  $('msg').textContent = box ? 'Success! Your files have been submitted.' : 'Your files have been uploaded';
 };
 </script>
 </body></html>
