@@ -1,22 +1,26 @@
-# Steps for Sterling to add to the claude-orc job in .github/workflows/claude.yml, right after "Run Claude Code"
-# (the GitHub App cannot change workflows, and a session cannot upload artifacts itself: it has no
-# ACTIONS_RUNTIME_TOKEN). They upload what `orc_mlip.sh fetch` left in $RUNNER_TEMP/orc-artifacts/: ORC bundles
-# encrypted with age to the transcript key, one or more per slot, each slot under 5 GB. Nothing unencrypted is ever
-# written there. An empty slot is skipped. pack.py fetch looks for the string "orc-artifacts/slot-" in the workflow
-# that started the run and, if it is missing, leaves the bundles on ORC and fetches only the small files.
-# Artifacts of a public repository can be downloaded by any signed-in GitHub user, which is why only .age files go
-# up; decrypt with `age -d -i <key file> <bundle>.tar.zst.age > <bundle>.tar.zst`.
+# The artifact-upload steps of the claude-orc job in .github/workflows/claude.yml, right after "Run Claude Code"
+# (added with the two upload links and the "Connect to Tailscale" step on 2026-12-11, in PR 60; this file is the
+# reference copy). A session cannot upload artifacts itself: it has no ACTIONS_RUNTIME_TOKEN. The steps
+# upload what `orc_mlip.sh fetch` left in $RUNNER_TEMP/orc-artifacts/: ORC bundles encrypted with age to two keys,
+# the lab's ORC-data key (repo variable ORC_DATA_AGE_RECIPIENT; .github/workflows/orc-data.yml decrypts with it)
+# and the transcript key, one or more per slot, each slot under 5 GB, plus MANIFEST.csv.age (the campaign's
+# MANIFEST.csv, whose sha256 values are of the plain files; orc-data.yml checks every bundle against it). Since
+# 2026-12-12 (CLAUDE.md, "Encryption rules for ORC bundles"). Nothing unencrypted is ever written there. An empty
+# slot is skipped. pack.py fetch looks for the string "orc-artifacts/slot-" in the workflow that started the run
+# and, if it is missing, leaves the bundles on ORC and fetches only the small files. Artifacts of a public
+# repository can be downloaded by any signed-in GitHub user, which is why only .age files go up; decrypt with
+# `age -d -i <key file> <bundle>.tar.zst.age > <bundle>.tar.zst`.
 #
-# Two more changes to the same job, for the optional Box and OneDrive copies (request_upload.py):
-#   1. In "Run Claude Code", add to `env:` (both are in the byu-rc environment; the session reads them only on the
+# The same job's other two pieces, for the plain Box and OneDrive copies (request_upload.py):
+#   1. In "Run Claude Code", `env:` has (both are in the byu-rc environment; the session reads them only on the
 #      runner and never prints them or sends them to ORC):
 #          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
 #          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
-#   2. Copy the `claude` job's "Connect to Tailscale" step (same tags) to before "Run Claude Code", so the Pi
-#      fallback works when Box or OneDrive refuses the runner (blocked-site-search skill). The job already has the
-#      `id-token: write` permission that step uses. A job in the byu-rc environment gets an OIDC token whose subject
-#      is repo:vertical-cloud-lab/autonomous-cnt-growth:environment:byu-rc, not a branch or pull request, so the
-#      tailnet's federated identity has to accept that subject too if it is limited by subject.
+#   2. The "Connect to Tailscale" step (copied from the `claude` job, same tags) before "Run Claude Code", so the
+#      Pi fallback works when Box or OneDrive refuses the runner (blocked-site-search skill). A job in the byu-rc
+#      environment gets an OIDC token whose subject is repo:vertical-cloud-lab/autonomous-cnt-growth:environment:byu-rc,
+#      not a branch or pull request, so the tailnet's federated identity has to accept that subject too if it is
+#      limited by subject.
 
       - name: Upload ORC data slot 01
         if: always()

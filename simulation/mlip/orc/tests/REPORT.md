@@ -15,6 +15,42 @@ ORC then tested the check itself: with an artifact step or an upload link and no
 stops with exit 2 before copying anything; with neither, it goes on; the note names Box when only that
 link is set.
 
+## 2026-12-12: the upload rules (two keys, plain Box and OneDrive copies, Box's terms box)
+
+Run 2026-12-12, 08:14 to 08:44 UTC, on the GitHub runner, with the scripts as committed alongside this
+note. `run_fake_campaign.sh` was **not** run again: it needs run 11's ML environments, which this runner
+doesn't have. Its section 4 was updated for the new rules (two test keys, plain copies, `MANIFEST.csv.age`)
+and two tests that need no ML environments were run instead:
+
+- `tests/test_request_upload.py` (the uploader against stand-in pages): **25 of 25.** Box's terms box is
+  drawn over a hidden input, as component libraries do, and Submit stays disabled until it is ticked. The
+  uploader ticks it, says so, and the stand-in server receives `terms=on`. An unrelated checkbox, a hidden
+  terms box and a terms box on OneDrive's page stay unticked. A file's "Uploaded" status with the button
+  still there is not taken as a confirmation (exit 1, with the form's controls listed). Encrypted bundles
+  and other files are refused. The 403, captcha and Pi-route checks pass as before. Neither link is
+  printed.
+- `tests/test_fetch_copies.sh` (a synthetic campaign, a fake `ssh` and `scp`, two test keys, the stand-in
+  pages): **52 of 52.**
+  - `orc_mlip.sh upload-test` sends the test file to both pages, installing Playwright 1.66.0 and age
+    1.3.2 (checksum-verified) itself.
+  - A first fetch encrypts every bundle to both keys, and each key alone decrypts every copy to ORC's
+    sha256. Each slot's `MANIFEST.csv.age` is a byte copy of the results' `MANIFEST.csv`, and a slot
+    decrypted with the ORC-data key alone passes the lab's own `zenodo_dataset.py` manifest check.
+  - prod1's state after its first fetch (artifact to the transcript key alone, encrypted OneDrive copies,
+    no Box) is then fetched again in a new run. Each earlier bundle is copied again. Box gets the plain
+    bundle, with its own sha256 and the terms box ticked. The artifact copy is remade to both keys, with
+    the earlier one's record kept. OneDrive isn't sent again, and `fetched_utc` and `files/` don't change.
+  - New runs in the same run are brought back alone, and the slots' manifest follows.
+  - When Box fails (its page answers 500), Box is stopped after one try and OneDrive goes on. A later
+    fetch copies those bundles again for Box only, also in batches (`--max-bundles 1` passed through
+    `orc_mlip.sh`).
+  - `artifacts.csv` names the manifest inside each run's artifact. Neither link is printed, no planted
+    private string reaches a bundle, and no plain bundle is left on the runner.
+
+No real Box or OneDrive upload was possible here: the `claude` job doesn't receive the two links
+(only `claude-orc` does), so the next ORC session runs `orc_mlip.sh upload-test` first
+([`../BRIEF.md`](../BRIEF.md)).
+
 ## 1. Gate passes (campaign prod-test)
 
 ```

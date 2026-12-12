@@ -276,8 +276,17 @@ upload confirmed by the page). **None is on Box yet.** After a file is chosen, B
 Submit disabled until a checkbox reading "By checking this box you agree to Box's Terms of Service" is
 ticked. [`../request_upload.py`](../request_upload.py) does not tick it, so the first upload timed out at
 "send", and the session skipped Box for the other four bundles. Nothing was submitted to Box. Ticking
-that box agrees to Box's terms, which is Sterling's decision. Until the uploader handles it, a fetch with
-`BOX_ORC_UPLOAD_LINK` set tries Box again for these five bundles and spends about 2.5 min failing on each.
+that box agrees to Box's terms, which is Sterling's decision.
+
+**Since then (2026-12-12):** Sterling authorized runs to tick that box for uploads to his "VCL ORC data"
+folder, and the copy rules changed (CLAUDE.md, "Encryption rules for ORC bundles"): artifact copies are
+encrypted to two keys, the lab's ORC-data key and the transcript key, with `MANIFEST.csv.age` in each slot,
+and the Box and OneDrive copies are plain. The artifact above, made for the transcript key alone and with
+no manifest, can't go through `orc-data.yml`. `pack.py` and `request_upload.py` now follow the new rules
+([`../tests/REPORT.md`](../tests/REPORT.md)), and the next fetch session ([`../BRIEF.md`](../BRIEF.md))
+copies these five bundles to Box plain and re-encrypts them to both keys in its own artifact; OneDrive
+keeps its five encrypted copies. `prod1/DATA.md` was regenerated with the new table (the same
+`bundles.csv` and `MANIFEST.csv`, plus the line with `MANIFEST.csv`'s sha256).
 
 **The folder's `MANIFEST.json` was written twice.** fetch writes it with `manifest.py` and no `--sources`,
 so the dirty check covers the whole repo. This job's workflow leaves its own uncommitted edits to
@@ -285,7 +294,8 @@ so the dirty check covers the whole repo. This job's workflow leaves its own unc
 failed on it. It was rewritten with the sources that made the folder (`pack.py`, `orc_mlip.sh` and
 `request_upload.py`, unchanged since `7820f96`), with the same 193 files and hashes:
 `python .claude/skills/provenance/scripts/manifest.py write simulation/mlip/orc/results/prod1 --cmd "bash simulation/mlip/orc/orc_mlip.sh fetch prod1" --sources simulation/mlip/orc/pack.py simulation/mlip/orc/orc_mlip.sh simulation/mlip/orc/request_upload.py`.
-A later fetch in the same workflow needs the same step, or `pack.py` should pass those sources itself.
+`pack.py` now passes `--sources simulation/mlip/orc/pack.py` itself, and the manifest was re-recorded that
+way on 2026-12-12 at the commit with the new rules, with the same 193 files and only `DATA.md` regenerated.
 
 **Still running or waiting at the end of the session:** j1b, j1c (both segments) and j2. Slurm's start
 estimates, from time limits and usually pessimistic: j1b's waiting tasks 06:47 UTC on 2026-12-12, j1c's

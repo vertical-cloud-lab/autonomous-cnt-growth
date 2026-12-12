@@ -4,111 +4,137 @@ Sterling: to start the session, post the text between the two rules below as a c
 the comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on
 purpose). Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
 
-This is the production round you approved: about 210 L40S GPU-hours (j1a 12, j1b 58, j1c 117, j2 14,
-j3 6, j1x 1 + 1), plus about 0.6 for the optional full J0. j1b, j1c and j2 start only if j1a passes the
-J1 checks; if it doesn't, Slurm cancels them and the report says why. Most of the GPU time runs after
-the session ends: it brings back what has finished, and a later fetch session brings back the rest. Two
-things only you can do, and neither blocks this session:
-- **Artifact upload:** add the steps in [`workflow-artifacts.yml`](workflow-artifacts.yml) to the
-  `claude-orc` job in `.github/workflows/claude.yml`. Until they're there, `fetch` leaves the bundles on
-  ORC unless a Box or OneDrive link is set.
-- **Box and OneDrive copies:** pass `BOX_ORC_UPLOAD_LINK` and `ONEDRIVE_ORC_UPLOAD_LINK` from the `byu-rc`
-  environment to the "Run Claude Code" step's `env:` in the same job, and add the "Connect to Tailscale"
-  step from the `claude` job, which the Pi fallback needs (both in the same file's notes).
+**When:** once j1b, j1c and j2 have ended. At the end of the first session (2026-12-12) Slurm's start
+estimates, which come from time limits and run late more often than early, were 06:47 UTC on 2026-12-12
+for j1b's waiting tasks, 14:00 UTC on 2026-12-13 for j1c, and 15:00 UTC on 2026-12-14 for j2's last four.
+A j1b run takes about 5.2 h and a j1c run about 21 h, inside its first 24 h segment if the speed holds; the
+second segment continues any run that didn't finish.
+Posting earlier does no harm: the session fetches whatever has finished and says what is left.
+
+**What's new since the first session (rules of 2026-12-12, CLAUDE.md "Encryption rules for ORC
+bundles"):** artifact copies are encrypted to two keys (the lab's ORC-data key, which `orc-data.yml`
+decrypts with, and the transcript key) and carry `MANIFEST.csv.age`; the Box and OneDrive copies are
+plain; the uploader ticks "I agree to Box's Terms of Service" on the Box page only, as you authorized
+for your "VCL ORC data" folder. Nothing in the workflow needs changing: the `claude-orc` job already has
+both upload links, the Tailscale step and the 12 artifact slots (PR 60).
+
+**The first session's five bundles** (125 MB): Box got none of them, and their artifact copy (`orc-data-01`
+of run 48873495249) is encrypted to the transcript key alone and has no manifest, so `orc-data.yml`
+can't use it. This session copies each from ORC again, sends Box the plain bundle, and re-encrypts it to
+both keys in its own artifact. OneDrive keeps the five encrypted copies it already has (to the transcript
+key) and doesn't get them again. If you'd rather OneDrive had plain copies too, say so in the comment and
+the session blanks those five OneDrive cells in `bundles.csv` before fetching.
 
 The plan, sizing, gate and what each job keeps are in [`README.md`](README.md).
 
 ---
 
-**ORC session: run 11 (MLIPs), production round `prod1`. Update the setup, submit all six jobs with the
-J1 gate, and bring back whatever has finished, with full provenance.** Read
-`simulation/mlip/orc/README.md` first ("How to run it", "The gate", "Data kept", "Bring back"). Do every
-step with `simulation/mlip/orc/orc_mlip.sh`, and don't write sbatch lines by hand. Use the commit that
-last changed `simulation/mlip/orc/` on `claude/simulation-wave`:
-`REF=$(git log -1 --format=%H origin/claude/simulation-wave -- simulation/mlip/orc)`. Stop at the first
+**ORC session: run 11 (MLIPs), production round `prod1`, second fetch. Bring back j1b, j1c and j2 with
+full provenance, under the upload rules of 2026-12-12, and give the round's first five bundles their Box
+copy.** Read `simulation/mlip/orc/README.md` first ("Bring back", "Checks on what comes back"). Do the
+copies with `simulation/mlip/orc/orc_mlip.sh` on the runner, in this run's checkout. Stop at the first
 failed step and report it.
 
 1. **Connection.** Run `ssh -O check orc`. If it is gone, say so in the thread and stop.
-2. **Setup at `REF`** (about 10 to 20 min: the environments exist, so this updates the clone, re-checks
-   every model and writes `models/models.json`, the sha256 of every model file):
+2. **Leave ORC's clone alone.** Don't run `setup`, and don't check out, pull or change anything in
+   `~/autonomous-cnt-growth`: tasks of j1c (its second segment) or j2 that are still waiting run the scripts
+   in it, at `7820f96`. Report what it is at (expect `7820f96`; the login banner prints first, so match the
+   hash in the output):
    ```
-   ssh orc "bash -lc \"cd ~/autonomous-cnt-growth && git fetch -q origin claude/simulation-wave && git checkout -q --detach $REF\""
-   ssh orc "bash -lc \"REF=$REF bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh setup\"" 2>&1 | tail -n 40
+   ssh orc 'bash -lc "git -C ~/autonomous-cnt-growth rev-parse --short HEAD"'
    ```
-   Check for "`<name>` exists" for the five environments, `deepcnt-22.pb: OK`, "loaded" for every model,
-   "model files hashed" and "setup done". If the command would run past the session's 60 minute limit on
-   one command, run it detached as the first session did (`setsid nohup ... > ~/cnt_hpc/mlip/logs/setup_<UTC>.log 2>&1 &`)
-   and poll the log.
-3. **Size from J0** (the TF32-off J0, job 16289912, is `smoke/latest`; run this before step 5, which
-   moves `latest`):
+   On ORC, `fetch` runs that clone's `orc_mlip.sh pack`, whose packing hasn't changed since `7820f96`. The
+   new parts (two keys, plain copies, Box's terms box) run on the runner, from this checkout. This session
+   writes nothing on ORC outside the campaign's own folders under `~/cnt_hpc/mlip/`, so it needs no
+   worktree in its session folder.
+3. **Where the round stands.**
    ```
-   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh size grace-2l-omat"'
+   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh status prod1"'
    ```
-   The total should be about 210 GPU-hours. If it is above 250, post the table and ask before step 4.
-4. **Submit the round.** First check that the campaign is empty (`orc_mlip.sh tree prod1` says "no
-   jobs yet"), then:
+   Post the tree (j1b **16307106**, j1c **16307107** then **16307108**, j2 **16307112**). Whatever is
+   still pending or running stays on ORC for a later fetch; give its expected end from the J1 progress
+   lines.
+4. **The J1 checks on j1b and j1c,** for each set whose runs have all ended, so their reports go into the
+   bundles (standard library only; if the login node's `python3` is older than 3.8, `module load
+   miniforge3` first):
    ```
-   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh submit production grace-2l-omat grace"'
+   ssh orc 'bash -lc "cd ~/cnt_hpc/mlip/campaigns/prod1 && python3 ~/autonomous-cnt-growth/simulation/mlip/orc/check_j1.py --campaign-dir . --set j1b --out-dir check/j1b"'
    ```
-   It submits j1a, j3, j1x (ORB-v3-c-inf-MPA and GRACE-2L-OMAT, one job each), the J1 check (`afterany`
-   on j1a), j1b, j1c segment 1 and j2 (`afterok` on the check), and j1c segment 2 (`aftercorr` on
-   segment 1), and prints the dependency tree. **Post the nine job ids and the tree.**
-5. **Optional: the full J0 with TF32 off** (all nine potentials; job 16289912 ran three). It doesn't gate
-   anything, so submit it after the round, and skip it if the queue for `m13l` is long:
+   and the same with `j1c`. They write `check/<set>/check_<set>.md`. A failed check doesn't stop the
+   fetch; report it.
+5. **Try both upload pages first** (on the runner). Check that the links are set without printing them:
+   `for v in BOX_ORC_UPLOAD_LINK ONEDRIVE_ORC_UPLOAD_LINK; do [ -n "${!v:-}" ] && echo "$v set"; done`.
+   Then:
    ```
-   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh smoke"'
+   bash simulation/mlip/orc/orc_mlip.sh upload-test
    ```
-6. **Wait in one foreground loop** (a long timeout, never in the background), running
-   `orc_mlip.sh tree prod1` every 15 minutes, until j1a and the check have ended, or until 4.5 hours
-   into the session, whichever is first. j1a takes about 1.5 h once it starts; the check a few minutes.
-   Post the tree when the check ends:
-   - **Check PASS:** j1b, j1c and j2 are queued or running; nothing to do.
-   - **Check FAIL:** j1b, j1c and j2 show as cancelled (`DependencyNeverSatisfied`). Post the check's
-     "Why it failed" list (`orc_mlip.sh status prod1` prints it). Don't resubmit with looser settings;
-     that is Sterling's call (README, "The gate").
-7. **Bring back what has finished.** On the runner, in the repo checkout:
+   It installs Playwright if the runner lacks it, sends one small file, `ORC_upload-test_<UTC>.txt`, to Box
+   (ticking "I agree to Box's Terms of Service") and to OneDrive, and prints what each page said. Exit 0
+   means both pages confirmed.
+   - If a page refuses the runner (HTTP 403 or 429, a captcha, "unusual traffic"), start the Pi rig as
+     the blocked-site-search skill says (`tailscale status` shows the tailnet, then `rig.sh start`) and run
+     `upload-test` again: it goes through the Pi at 16 Mbit/s and stops at any captcha, which is never
+     solved. Stop the rig in a Bash call of its own when the uploads are done.
+   - If Box fails at any other step, post the lines it printed (the step, and the "the form:" lines,
+     which list the page's buttons and checkboxes and no link), leave Box out of this session's fetch
+     with `env -u BOX_ORC_UPLOAD_LINK` in front of the fetch command, and go on. Don't look for other ways
+     through the form, and tick nothing anywhere else. The same goes for OneDrive.
+6. **Fetch** (on the runner, in one foreground command with a long timeout, never in the background):
    ```
    bash simulation/mlip/orc/orc_mlip.sh fetch prod1
    ```
-   It packs every finished run on ORC into scrubbed bundles, copies them one at a time while the
-   runner's disk has room, checks every sha256, puts the small files in
-   `simulation/mlip/orc/results/prod1/files/`, encrypts each bundle into an artifact slot (only if the
-   workflow has the upload steps; it says which), and writes `results/prod1/DATA.md`. Unfinished runs
-   stay on ORC for a later fetch. If `BOX_ORC_UPLOAD_LINK` or `ONEDRIVE_ORC_UPLOAD_LINK` is set in this
-   run (check with `[ -n "${BOX_ORC_UPLOAD_LINK:-}" ] && echo set`, never by printing it), first install
-   Playwright in a venv (`python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright`, with
-   `PIP_TIMEOUT=600`) and run fetch with `UPLOAD_PYTHON=/tmp/pw/bin/python`. If a service refuses the
-   runner, fetch says so; then start the Pi rig as the blocked-site-search skill says (`rig.sh start`, after
-   `tailscale status` shows the tailnet) and run fetch again: it sends those uploads through the Pi at
-   16 Mbit/s and stops at any captcha. Stop the rig in a Bash call of its own afterwards. If J0 ran and
-   has finished, `fetch smoke` brings it back the same
-   way. Check that `results/prod1/files/` holds no `/home/` path, username or full hostname
-   (`grep -rlE "/home/|/run/user/[0-9]|[A-Za-z0-9-]\.byu\.edu" simulation/mlip/orc/results/prod1` prints
-   nothing).
-8. **Commit and report.** Commit `simulation/mlip/orc/results/prod1/` (and `results/smoke/`, if J0
-   came back) on the thread's branch. Add a row to `simulation/mlip/orc/results/README.md`: the date,
-   `REF`, the job ids, the check's verdict, and what came back. The final comment has:
-   - the job ids and the dependency tree as of the end of the session;
-   - the check's verdict, with its table (`check_j1a.md`), and the J1 checks for j1a's runs;
-   - if J0 ran: the energy check per model with TF32 off (energy difference in meV/atom, largest
-     force difference), and DeepCNT-22's steps/s at 1, 2, 4 and 8 runs per card;
-   - what is still running, and that a later session fetches it with `orc_mlip.sh fetch prod1`;
+   - It packs j1b's, j1c's and j2's finished runs and the campaign's new files on ORC, then takes the
+     bundles one at a time while the runner's disk has room: sha256 checked, members checked and scanned,
+     small files into `simulation/mlip/orc/results/prod1/files/`.
+   - Each bundle goes into an artifact slot encrypted to both keys. Its first lines must say
+     `artifact copies: encrypted to the ORC-data key and transcript key`; if they name any other key, stop
+     and report. Each slot also gets `MANIFEST.csv.age`.
+   - The plain bundle goes to Box, then OneDrive. A service that fails once is skipped for the rest of
+     the fetch, and its bundles wait for the next.
+   - The five bundles from the first session (`prod1_campaign_01`, `prod1_check-j1a_01`, `prod1_j1a_01`,
+     `prod1_j1x_01`, `prod1_j3_01`) are copied again for their Box copy and their artifact copy to both
+     keys; nothing new from them goes into the repo, and OneDrive doesn't get them again. The summary line
+     should say "5 copied again for missing copies" (or say why not).
+   - It records everything only at the end. The round's new bundles are about 1.5 GB: minutes directly
+     from the runner, but through the Pi each GB takes about 9 minutes per service. If the uploads go
+     through the Pi, fetch in batches that fit the 60 minute limit on one command, for example
+     `orc_mlip.sh fetch prod1 --max-bundles 3`, repeated until it says "0 left on ORC".
+7. **Check what came back.** `grep -rlE "/home/|/run/user/[0-9]|[A-Za-z0-9-]\.byu\.edu" simulation/mlip/orc/results/prod1`
+   prints nothing. In `results/prod1/bundles.csv`, every bundle has an `artifact` cell naming this run,
+   and `box` and `onedrive` cells (the five earlier OneDrive cells name their `.age` files; every new cell
+   ends in "plain"). `python .claude/skills/provenance/scripts/manifest.py check simulation/mlip/orc/results/prod1`
+   says ok (fetch re-records `MANIFEST.json` itself). Then the README's "Checks on what comes back" for
+   J1 (the two `check_<set>.md` tables) and J2 (C and H conserved; the census at 1 ps against the runner's
+   10 ps run).
+8. **Commit and report.** Commit `simulation/mlip/orc/results/prod1/` on the thread's branch, and add a
+   row to `simulation/mlip/orc/results/README.md`: the date, this checkout's commit, the job ids, the
+   checks' verdicts, what came back, and where the copies are. The final comment has:
+   - what `upload-test` printed for each page (whether it confirmed, and what the page said);
+   - the tree at the end of the session, and what is still on ORC;
+   - the J1 check tables for j1b and j1c, and J2's checks;
    - **at the end, the data table** from `results/prod1/DATA.md`: per bundle, what it holds, its size, its
-     sha256, and where each copy lives (ORC, the artifact slot and run, Box, OneDrive, the repo).
+     sha256 and where each copy lives (ORC, the artifact and run, Box, OneDrive, the repo), and the
+     artifacts table under it (each artifact's name and the sha256 of the `MANIFEST.csv` inside, which
+     publishing needs).
 9. **Rules:**
    - The thread and the run log are public. Post counts, job ids, trees and tables only.
    - Never post the ORC username, a home path or the numeric user id. Write `~/...`, and never print
      `~/.ssh/config`. `pack` scrubs bundles, and `tree` and `status` print no paths.
    - Never put a token on ORC, and never send `BOX_ORC_UPLOAD_LINK` or `ONEDRIVE_ORC_UPLOAD_LINK` there
      or print them.
+   - The Terms of Service box is ticked only by `request_upload.py`, only on the Box page opened from
+     `BOX_ORC_UPLOAD_LINK`. That authorization covers nothing else.
    - Through the Pi: nothing but the tunnel runs there, no sign-ins, and stop at any captcha.
    - Ask before deleting files on ORC or cancelling a job this session did not submit.
+   - Publishing to Zenodo (CLAUDE.md, point 5) is not part of this session unless Sterling's comment asks
+     for it.
    - Re-mint the GitHub token before minute 55 and each hour after
      (`python scripts/refresh_github_app_token.py`).
 
 ---
 
-What comes after (not part of this session): a later ORC session runs `orc_mlip.sh tree prod1`, then
-`orc_mlip.sh fetch prod1` for whatever finished since (j1b about 7.3 h, j1c about 29 h and j2 about 2.4 h
-after they start), commits `results/prod1/` and posts the updated data table. Nothing on ORC is deleted;
-the bundles stay in `~/cnt_hpc/mlip/fetch/prod1/` as the ORC copy.
+What comes after (not part of this session): if j1c or j2 were still running, a later session repeats
+steps 1 to 8. Once the whole round is back, publishing follows CLAUDE.md's point 5: a review against byu-vcl
+`transcripts-archive/REVIEW.md`, `REVIEW.json` (with the `manifest_sha256` from `results/prod1/artifacts.csv`)
+in the artifact, and `orc-data.yml` with `mode: publish` for each artifact listed there. Nothing on ORC is
+deleted; the bundles stay in `~/cnt_hpc/mlip/fetch/prod1/` as the ORC copy.

@@ -9,8 +9,8 @@
   - write `PROVENANCE.json` per run (below, "Provenance");
   - keep restart files, logs and trajectories at stated cadences ("Data kept");
   - submit the whole round in one command, with the big jobs behind an automatic J1 check ("The gate");
-  - pack scrubbed bundles with a manifest, and fetch them to the runner, the repo and encrypted
-    artifacts ("Bring back").
+  - pack scrubbed bundles with a manifest, and fetch them to the runner, the repo, encrypted artifacts
+    and plain Box and OneDrive copies ("Bring back").
 - All of this ran on the GitHub runner with a fake Slurm and tiny CPU jobs ([`tests/`](tests/), "Tests on
   the runner"). [`BRIEF.md`](BRIEF.md) is the next ORC session's brief.
 
@@ -235,40 +235,59 @@ Three steps, each safe to repeat. The rules are CLAUDE.md's "ORC provenance and 
    - Puts the small files into the repo, under `results/<campaign>/files/`: the records, locks, scripts,
      summaries, the check, Slurm logs, census JSON, then the LAMMPS logs, within 45 MB per campaign and 5 MB
      per file. Trajectories, restarts, frames and data files never go in the repo.
-   - Encrypts each bundle with `age` to the transcript key into an artifact slot,
-     `$RUNNER_TEMP/orc-artifacts/slot-NN/` (each slot under 4.9 GB), and deletes the plain copy. The
-     workflow uploads the slots after the session ([`workflow-artifacts.yml`](workflow-artifacts.yml): a
-     session cannot upload artifacts itself, and the GitHub App cannot add those steps, so Sterling
-     adds them). Until the workflow has them, the only copies off ORC are the Box and OneDrive uploads
-     below, if those links are set; with neither, fetch brings back the small files only and leaves the
-     bundles on ORC. Every encrypted copy needs `age` on the runner (the runner image has it); fetch
-     checks for it before copying anything.
+   - Encrypts each bundle with `age` to two keys into an artifact slot,
+     `$RUNNER_TEMP/orc-artifacts/slot-NN/` (each slot under 4.9 GB): the lab's ORC-data key (the repo
+     variable `ORC_DATA_AGE_RECIPIENT`, which `orc-data.yml` decrypts with) and the transcript key (CLAUDE.md,
+     "Encryption rules for ORC bundles", 2026-12-12). Each slot also gets `MANIFEST.csv.age`, a copy of the
+     campaign's `MANIFEST.csv`, whose rows give every bundle's sha256 as a plain file; `orc-data.yml`
+     checks each decrypted bundle against it. The workflow uploads the slots after the session (the
+     `claude-orc` job has the steps from [`workflow-artifacts.yml`](workflow-artifacts.yml); a session
+     cannot upload artifacts itself). Without those steps, the only copies off ORC are the Box and
+     OneDrive uploads below; with neither link, fetch brings back the small files only and leaves the
+     bundles on ORC. The runner image has no `age`: `orc_mlip.sh fetch` installs the pinned age 1.3.2
+     (checksum-verified, the build `claude.yml` uses) into `$RUNNER_TEMP`, and fetch checks for it
+     before copying anything.
    - Before any of that, scans every member again on the runner for a home path, a `/run/user` id or a BYU
      hostname. A bundle that fails a check is uploaded nowhere, nothing from it goes into the repo, and it
      stays on ORC.
    - If `BOX_ORC_UPLOAD_LINK` or `ONEDRIVE_ORC_UPLOAD_LINK` is set (Sterling's upload-only request pages:
      Box's File Request for the folder "VCL ORC data", no quota and 150 GB per file, then OneDrive's
-     "Request files" as the second copy), uploads the same encrypted bundle through each, with headless
-     Chromium ([`request_upload.py`](request_upload.py); Playwright from the Python in `UPLOAD_PYTHON`). If a
-     service refuses the runner (HTTP 403 or 429, a captcha, "unusual traffic"), the same upload goes
-     through the CubXL Pi (the blocked-site-search skill's rig: its browser, whose traffic leaves through
-     the Pi's SOCKS tunnel), capped at 16 Mbit/s (`PI_UPLOAD_MBPS`) so the Pi's link stays usable. A
-     captcha on the Pi route stops that service for the rest of the fetch; it is never solved. The links
-     never leave the runner's environment: they are not printed, logged or sent to ORC.
-   - Writes `results/<campaign>/MANIFEST.csv`, `bundles.csv` and `DATA.md`, the data table for the report
-     (bundle, what, files, size, sha256, and where each copy lives), and the folder's `MANIFEST.json` (the
-     provenance skill's `manifest.py`), which `check_all.py` re-hashes.
+     "Request files" as the second copy), uploads the **plain** bundle through each (both folders are
+     private and upload-only), with headless Chromium ([`request_upload.py`](request_upload.py); Playwright
+     from `UPLOAD_PYTHON`, which `orc_mlip.sh` installs when it is missing). Box's page keeps Submit disabled
+     until "I agree to Box's Terms of Service" is ticked; Sterling authorized runs to tick it for uploads to
+     his "VCL ORC data" folder (2026-12-12), so the uploader ticks that one box on the Box page and nothing
+     on OneDrive's. An upload counts only when the page confirms it; a service that fails once is not tried
+     again in the same fetch, and its bundles wait for the next. If a service refuses the runner (HTTP 403
+     or 429, a captcha, "unusual traffic"), the same upload goes through the CubXL Pi (the
+     blocked-site-search skill's rig: its browser, whose traffic leaves through the Pi's SOCKS tunnel),
+     capped at 16 Mbit/s (`PI_UPLOAD_MBPS`) so the Pi's link stays usable. A captcha on the Pi route stops
+     that service for the rest of the fetch; it is never solved. The links never leave the runner's
+     environment: they are not printed, logged or sent to ORC. `orc_mlip.sh upload-test` sends one small
+     file, `ORC_upload-test_<UTC>.txt`, through each link that is set, to try both pages before a fetch.
+   - A bundle fetched earlier that lacks a copy (no Box copy, say, or an artifact copy made for the
+     transcript key alone, before 2026-12-12) is copied from ORC again for that copy only: its sha256 and
+     the scan are checked again, and nothing new goes into the repo.
+   - Writes `results/<campaign>/MANIFEST.csv` (a row per file and per bundle), `bundles.csv`,
+     `artifacts.csv` (per artifact: the run, its name and the sha256 of the `MANIFEST.csv` inside it) and
+     `DATA.md`, the data table for the report (bundle, what, files, size, sha256, and where each copy
+     lives), and the folder's `MANIFEST.json` (the provenance skill's `manifest.py`, with `pack.py` as its
+     source), which `check_all.py` re-hashes.
 3. **Commit** `results/<campaign>/` on the thread's branch (about 30 MB for the approved round).
 
 **Where copies live,** per bundle: on ORC (the run directories and `fetch/<campaign>/`), in an Actions
-artifact (`orc-data-NN` of the fetch run, kept 90 days, encrypted; Sterling's weekly local task copies
-them to OneDrive), in Box's "VCL ORC data" and on OneDrive directly when those links are set, and the
+artifact (`orc-data-NN` of the fetch run, kept 90 days, encrypted to both keys; Sterling's weekly local
+task copies them to OneDrive), plain in Box's "VCL ORC data" and on OneDrive when those links are set
+(prod1's first OneDrive copies, from before 2026-12-12, are encrypted to the transcript key), and the
 small files in this repo. A file counts as kept only where a copy with a matching sha256 is: the manifest
 has the sha256 of every file, and `bundles.csv` that of every bundle and of every encrypted copy (age uses
 a fresh key each time, so each encrypted copy has its own).
 
-**The public copy** comes later, through a separate lab workflow: a Zenodo draft or a public Hugging Face
-dataset under `vertical-cloud-lab`, CC-BY-4.0. It is the scrubbed bundles (about 1.7 GB, 4.5 GB unpacked,
+**The public copy** comes later, through `.github/workflows/orc-data.yml` (the lab's `zenodo-dataset.yml`,
+CLAUDE.md point 5): it decrypts one artifact with the ORC-data key, checks every bundle against the
+`MANIFEST.csv` inside, and fills a Zenodo record, or a public Hugging Face dataset under
+`vertical-cloud-lab` past 50 GB, CC-BY-4.0; `artifacts.csv` gives the run, the artifact and the manifest
+sha256 that REVIEW.json names. It is the scrubbed bundles (about 1.7 GB, 4.5 GB unpacked,
 for the approved round), `MANIFEST.csv`, `DATA.md`, and this folder's code at the recorded commit.
 Model weights are not redistributed: DeepCNT-22 is already on Zenodo, and the foundation models come from
 their own sources, identified by the sha256 in `models.json`. The ORC originals of scrubbed files (Slurm
@@ -324,16 +343,26 @@ Run on the GitHub runner, on the CPU, before any of this went to ORC:
   2. the gate fails, and j1b, j1c (both segments) and j2 are cancelled without running;
   3. a j1a task crashes, and the check still runs (`afterany`) and names it;
   4. pack and fetch: planted private strings (a username and a full hostname in a Slurm log) must not
-     reach a bundle; bundles split at the size cap; every sha256 checked; age encryption to a test key
-     that the test decrypts; a second fetch brings nothing new; the Box and OneDrive copies through
-     stand-in request pages; and the runner's own scan stopping a bundle with a home path
+     reach a bundle; bundles split at the size cap; every sha256 checked; age encryption to two test keys,
+     each of which decrypts every copy; a second fetch brings nothing new; the Box and OneDrive copies
+     through stand-in request pages; and the runner's own scan stopping a bundle with a home path
      ([`tests/check_runner_scan.py`](tests/check_runner_scan.py)).
 
-  [`tests/REPORT.md`](tests/REPORT.md) is its last report.
+  [`tests/REPORT.md`](tests/REPORT.md) is its last report. Section 4 was updated for the rules of
+  2026-12-12 but not run again (it needs run 11's ML environments); the next test covers those rules.
+- [`tests/test_fetch_copies.sh`](tests/test_fetch_copies.sh) tests the copies without Slurm or the ML
+  environments: a synthetic campaign, fake `ssh` and `scp`, two test keys and the stand-in pages.
+  `upload-test`; a first fetch (both keys, `MANIFEST.csv.age`, the archive workflow's manifest check on a
+  decrypted slot, the pinned age installed); prod1's state after its first fetch (each earlier bundle
+  copied again for Box, plain, its artifact copy remade to both keys, OneDrive left alone); new runs; Box
+  failing and then back.
 - [`tests/test_request_upload.py`](tests/test_request_upload.py) runs the Box and OneDrive uploader against
   local stand-in pages ([`tests/mock_request_page.html`](tests/mock_request_page.html)): both flows byte for
-  byte, a 403 and a captcha counted as refusals, the Pi route through a stand-in for the rig's browser with
-  the rate cap, and a captcha there stopping the upload; neither link is ever printed.
+  byte with plain bundles; Box's terms box drawn over a hidden input, with Submit disabled until it is
+  ticked, ticked and named in the message, while an unrelated checkbox, a hidden terms box and any box on
+  OneDrive's page stay unticked; a file's "Uploaded" status alone is not a confirmation; encrypted bundles
+  and other files refused; a 403 and a captcha counted as refusals; the Pi route through a stand-in for the
+  rig's browser with the rate cap, and a captcha there stopping the upload; neither link is ever printed.
 
 ## Files
 
@@ -341,7 +370,7 @@ Run on the GitHub runner, on the CPU, before any of this went to ORC:
 |---|---|
 | [`orc_mlip.sh`](orc_mlip.sh) | the entry point (above) |
 | [`lib.sh`](lib.sh), [`provenance.py`](provenance.py) | campaign paths, the environment lock, `PROVENANCE.json`, scrub and scan |
-| [`pack.py`](pack.py), [`request_upload.py`](request_upload.py), [`workflow-artifacts.yml`](workflow-artifacts.yml) | bundles, `MANIFEST.csv`, fetch, `DATA.md`; the optional Box and OneDrive copies; the workflow steps Sterling adds |
+| [`pack.py`](pack.py), [`request_upload.py`](request_upload.py), [`workflow-artifacts.yml`](workflow-artifacts.yml) | bundles, `MANIFEST.csv`, fetch, `artifacts.csv`, `DATA.md`; the plain Box and OneDrive copies; the artifact steps (in the `claude-orc` job) |
 | [`tree.py`](tree.py) | the dependency tree with Slurm states |
 | [`setup_env.sh`](setup_env.sh), [`fetch_models.sh`](fetch_models.sh), [`prefetch_models.py`](prefetch_models.py) | environments, DeepCNT-22, weights |
 | [`smoke_gpu.sbatch`](smoke_gpu.sbatch), [`energy_check.py`](energy_check.py), [`ref_structures.extxyz`](ref_structures.extxyz), [`ref_energies.json`](ref_energies.json) | J0 |

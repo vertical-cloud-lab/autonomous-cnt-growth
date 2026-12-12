@@ -13,15 +13,16 @@
 #    MANIFEST.csv, and a slot decrypted with the ORC-data key alone passes the archive workflow's manifest check
 #    (base name and sha256, as zenodo_dataset.py reads it; with ZENODO_DATASET_PY, that script's own check too).
 #    orc_mlip.sh installs the pinned age when the runner has none.
-# B. the state prod1 was left in on 2026-12-11 (artifact copies to the transcript key alone, recorded without a
-#    key list; OneDrive copies encrypted; no Box copy): a fetch in a new run with both links copies each earlier
-#    bundle from ORC again, sends Box the plain bundle (its own sha256, the terms box ticked) and remakes the
-#    artifact copy to both keys, keeping the earlier copy's record; OneDrive is not sent again; fetched_utc and
-#    files/ stay as they were.
+# B. the state prod1's first session left (2026-12-12, before the new rules: artifact copies to the transcript key
+#    alone, recorded without a key list; OneDrive copies encrypted; no Box copy): a fetch in a new run with both
+#    links copies each earlier bundle from ORC again, sends Box the plain bundle (its own sha256, the terms box
+#    ticked) and remakes the artifact copy to both keys, keeping the earlier copy's record; OneDrive is not sent
+#    again; fetched_utc and files/ stay as they were.
 # C. new finished runs on ORC, in the same run: only they are brought back, with plain Box and OneDrive copies,
 #    and the slots' MANIFEST.csv.age is the updated MANIFEST.csv.
 # D. Box failing (its page answers 500): Box is stopped after its first failure; OneDrive still gets every copy.
-# E. Box back, in a later run: D's bundles are copied again for Box only, with no new artifact copy.
+# E. Box back, in a later run, in two batches (orc_mlip.sh fetch passes --max-bundles 1 to pack.py): D's bundles
+#    are copied again for Box only, with no new artifact copy.
 # Every fetch: neither link printed, no planted private string in any bundle, no plain bundle left on the runner.
 # Needs zstd, age-keygen (on PATH, or AGE_DIR: the directory of an age release) for the test keys, curl (the pinned
 # age, when the runner has none), /usr/bin/chromium, and python3 -m venv (Playwright, when UPLOAD_PYTHON is not set).
@@ -125,10 +126,12 @@ OD="http://127.0.0.1:$port/request?token=FAKE-OD-TOKEN-88"
 phase_log() {  # LABEL: this phase's uploads, from the server's log (which it opens per upload)
     if [ -f "$FAKE/uploads.log" ]; then mv "$FAKE/uploads.log" "$FAKE/uploads-$1.log"; else : > "$FAKE/uploads-$1.log"; fi
 }
-fetch() {  # LABEL RUN_ID [VAR=VALUE ...]: orc_mlip.sh fetch as Actions run RUN_ID (its own outbox)
-    local label="$1" run="$2"
+fetch() {  # LABEL RUN_ID [VAR=VALUE ...] [-- OPTS]: orc_mlip.sh fetch as Actions run RUN_ID (its own outbox)
+    local label="$1" run="$2" vars=() opts=()
     shift 2
-    (cd "$REPO_DIR" && env GITHUB_RUN_ID="$run" ORC_OUTBOX="$FAKE/outbox-$run" "$@" $OM fetch "$CAMP") \
+    while [ $# -gt 0 ] && [ "$1" != -- ]; do vars+=("$1"); shift; done
+    [ "${1:-}" = -- ] && shift && opts=("$@")
+    (cd "$REPO_DIR" && env GITHUB_RUN_ID="$run" ORC_OUTBOX="$FAKE/outbox-$run" "${vars[@]}" $OM fetch "$CAMP" "${opts[@]}") \
         > "$FAKE/fetch-$label.txt" 2>&1
     phase_log "$label"
     echo "   $(grep -E "^fetch $CAMP:" "$FAKE/fetch-$label.txt" | cut -c1-140)"
@@ -344,9 +347,13 @@ check "D: the failure is reported, with the form's controls" grep -q "box upload
 check "D: OneDrive got each new bundle once, plain" plain_uploads D onedrive $newD
 check "D: the new bundles have no Box copy recorded, and their OneDrive copy is plain" rows_ok "$MLIP_RESULTS/bundles.csv" "r['bundle'] not in '$newD'.split() or (not r['box'] and r['onedrive'].endswith(', plain'))"
 
-echo "== E. Box back, in a later run"
+echo "== E. Box back, in a later run, one bundle per fetch"
+fetch E1 1004 BOX_ORC_UPLOAD_LINK="$BOX" ONEDRIVE_ORC_UPLOAD_LINK="$OD" -- --max-bundles 1
+check "E: --max-bundles 1 reaches pack.py: one copied again, the other left for later" \
+    grep -q "^fetch $CAMP: 0 bundle(s) brought back and checked, 1 copied again for missing copies, $((nD - 1)) left on ORC" "$FAKE/fetch-E1.txt"
 fetch E 1004 BOX_ORC_UPLOAD_LINK="$BOX" ONEDRIVE_ORC_UPLOAD_LINK="$OD"
-check "E: D's bundles copied again for Box only" sh -c "grep -q '^fetch $CAMP: 0 bundle(s) brought back and checked, $nD copied again' '$FAKE/fetch-E.txt' && [ $(uploads E onedrive ok) -eq 0 ]"
+cat "$FAKE/uploads-E1.log" >> "$FAKE/uploads-E.log"
+check "E: D's bundles copied again for Box only" sh -c "grep -q '^fetch $CAMP: 0 bundle(s) brought back and checked, $((nD - 1)) copied again' '$FAKE/fetch-E.txt' && [ $(uploads E onedrive ok) -eq 0 ]"
 check "E: Box got each of D's bundles once, plain" plain_uploads E box $newD
 check "E: no new artifact copy (D's copies already have both keys)" test "$(find "$FAKE/outbox-1004" -name '*.age' 2> /dev/null | wc -l)" -eq 0
 check "E: every bundle now has all three copies" rows_ok "$MLIP_RESULTS/bundles.csv" "r['artifact'] and r['box'] and r['onedrive']"

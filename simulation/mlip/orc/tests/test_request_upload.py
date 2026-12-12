@@ -167,8 +167,9 @@ def main() -> int:
     check("onedrive: a terms box on OneDrive's page stays unticked", rc == 0 and field("terms")[1] == b"off", out)
     got.clear()
     rc, out = run(py, "box", base + "&box=1&noterms=1", f)
-    check("box: a page without the terms box still uploads, and says there was none",
-          rc == 0 and sent(f, data) and "no Terms of Service box on the page" in out, out)
+    check("box: a page without a shown terms box still uploads, says there was none, and ticks no hidden one",
+          rc == 0 and sent(f, data) and "no Terms of Service box on the page" in out and field("terms")[1] == b"off",
+          out)
     got.clear()
     rc, out = run(py, "box", base + "&box=1&weak=1", f)
     check("box: only the file's 'Uploaded' status with the button still there is not a confirmation (exit 1)",

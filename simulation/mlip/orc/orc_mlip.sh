@@ -25,12 +25,13 @@
 #   orc_mlip.sh status [CAMPAIGN]        the tree, each J1 run's progress and the quota
 #   orc_mlip.sh pack [CAMPAIGN] [--all]  finished runs into scrubbed tar.zst bundles of at most 4.5 GB, bundles.csv
 #                                        and the campaign's MANIFEST.csv (pack.py); prints work-relative paths only
-#   orc_mlip.sh fetch [CAMPAIGN]         ON THE RUNNER, in this repo's checkout: pack over the open connection, then
+#   orc_mlip.sh fetch [CAMPAIGN [OPTS]]  ON THE RUNNER, in this repo's checkout: pack over the open connection, then
 #                                        pack.py fetch (bundles that fit the runner's disk, sha256-checked; small
 #                                        files into results/CAMPAIGN/files; artifact slots encrypted to the ORC-data
 #                                        and transcript keys, with MANIFEST.csv.age; plain Box and OneDrive copies
 #                                        when their links are set; DATA.md). Installs the pinned age and, when a
-#                                        link is set, Playwright (UPLOAD_PYTHON) if the runner lacks them.
+#                                        link is set, Playwright (UPLOAD_PYTHON) if the runner lacks them. OPTS go
+#                                        to pack.py fetch (--max-bundles N: at most N bundles this time).
 #   orc_mlip.sh pack smoke | fetch smoke J0's results, the same way (its directories under smoke/ are the runs)
 #   orc_mlip.sh upload-test              ON THE RUNNER: one small file, ORC_upload-test_<UTC>.txt, to Box and to
 #                                        OneDrive through each link that is set (request_upload.py; Box's Terms of
@@ -306,7 +307,8 @@ upload_test() {  # on the runner
             continue
         fi
         tried=1
-        "${UPLOAD_PYTHON:-python3}" -I "$HERE/request_upload.py" "$f" --service "$s" || rc=1
+        "${UPLOAD_PYTHON:-python3}" -I "$HERE/request_upload.py" "$f" --service "$s" \
+            --timeout-min "${UPLOAD_TEST_TIMEOUT_MIN:-3}" || rc=1   # a small file: 3 min, not a bundle's 15
     done
     rm -f "$f"
     [ "$tried" = 1 ] || { echo "neither upload link is set in this run: nothing was tested"; return 1; }
@@ -319,7 +321,7 @@ fetch() {  # on the runner
     [ -z "${BOX_ORC_UPLOAD_LINK:-}${ONEDRIVE_ORC_UPLOAD_LINK:-}" ] || ensure_uploader
     ssh orc "bash -lc \"CAMPAIGN=$CAMPAIGN bash $ORC_REPO_PATH/simulation/mlip/orc/orc_mlip.sh pack $CAMPAIGN\"" \
         2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | sed -n '/^=== pack/,$p'
-    python3 -I "$HERE/pack.py" fetch "$CAMPAIGN" --remote "${ORC_WORK_REL:-cnt_hpc/mlip}"
+    python3 -I "$HERE/pack.py" fetch "$CAMPAIGN" --remote "${ORC_WORK_REL:-cnt_hpc/mlip}" "$@"
 }
 
 case "$ACTION" in
@@ -330,7 +332,7 @@ submit) submit "$@" ;;
 tree) tree ;;
 status) status ;;
 pack) pack "$@" ;;
-fetch) fetch ;;
+fetch) fetch "${@:3}" ;;
 upload-test) upload_test ;;
 *) sed -n '2,/^# No QOS/p' "$0"; exit 1 ;;
 esac

@@ -1,11 +1,9 @@
 {
-  "generated_utc": "2026-12-12T06:02:31Z",
-  "git_commit": "67ae4251444a3774aac5f0117975b7f3c1cce6ae",
+  "generated_utc": "2026-12-12T08:32:04Z",
+  "git_commit": "ce799c14a8a1f209a23ce371352484b1cbac9957",
   "git_dirty": false,
   "sources": [
-    "simulation/mlip/orc/pack.py",
-    "simulation/mlip/orc/orc_mlip.sh",
-    "simulation/mlip/orc/request_upload.py"
+    "simulation/mlip/orc/pack.py"
   ],
   "command": "bash simulation/mlip/orc/orc_mlip.sh fetch prod1",
   "python": "3.14.4",
@@ -14,8 +12,8 @@
   "files": [
     {
       "path": "DATA.md",
-      "bytes": 2696,
-      "sha256": "de574d24679dc4ed9eda6638ec537b10e4a93302eb41290fad60e30a56b7ff33"
+      "bytes": 2845,
+      "sha256": "83d1cef956c8a9d60afdef8ce1dc9d96f183d052c86cd07810cb08cb07b482a6"
     },
     {
       "path": "MANIFEST.csv",
