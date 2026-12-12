@@ -69,11 +69,20 @@ def _arrow_front(z: float) -> cq.Shape:
     return a.rotate((0, 0, 0), (0, 1, 0), 90).rotate((0, 0, 0), (1, 0, 0), -90).translate(cq.Vector(0, 0, z))
 
 
-def _body() -> cq.Shape:
+def _body(threads: bool = False) -> cq.Shape:
+    """threads=True: the four M5 x 0.8 mounting holes get a right-hand helical thread, ISO 68-1 basic internal profile
+    (crest flat P/4 at the minor, root flat P/8 at the 5.000 major), cut from the 4.2 tap-drill bore (inside the 6H
+    minor range, 4.134 to 4.334) over the catalog's 0.25 in. depth; the phase is free (root flat's middle on +X at
+    z = 0). The 1/8 NPT air inlet stays a plain bore (an internal taper thread is not drawn)."""
     blk = cq.Workplane("XY").box(BODY, BODY, Z_BODY_TOP - Z_BOT).translate((0, 0, (Z_BODY_TOP + Z_BOT) / 2)) \
         .edges().chamfer(0.5).val()
     for x, y in mount_holes():
         blk = blk.cut(S.zcyl(4.2, Z_BOT - 0.1, M5_DEPTH + 0.1).translate(cq.Vector(x, y, 0)))
+    if threads:
+        TH = S.threads_module()
+        g = TH.internal_cutter(TH.iso_basic(5.0, 0.8, external=False), round(Z_BOT - 1.0, 6), round(Z_BOT + M5_DEPTH, 6),
+                               0.0, "right")
+        blk = blk.cut(cq.Compound.makeCompound([g.translate(cq.Vector(x, y, 0)) for x, y in mount_holes()])).clean()
     blk = blk.cut(_arrow_front(-4.0))
     neck = S.zcyl(NECK[0], Z_BODY_TOP - 0.1, NECK[1] - Z_BODY_TOP + 0.2)
     plate = S.zcyl(PLATE[0], NECK[1], PLATE[1] - NECK[1] + 0.05)
@@ -129,13 +138,15 @@ def _lockout(locked: bool = False) -> cq.Shape:
     return body.cut(slot)
 
 
-def build(variant: str = "C", advance: float = 0.0, locked: bool = False) -> cq.Workplane:
-    """variant: 'C', 'O', 'CM-2' (pneumatic) or 'L' (lockout handle; locked=True raises the lock tab)."""
-    body = _body()
+def build(variant: str = "C", advance: float = 0.0, locked: bool = False, threads: bool = False) -> cq.Workplane:
+    """variant: 'C', 'O', 'CM-2' (pneumatic) or 'L' (lockout handle; locked=True raises the lock tab). threads=True:
+    both tube ends' 7/16-20 threads on the body and nuts as right-hand helices (S.tube_port) and the four M5 mounting
+    holes' threads (_body); much heavier."""
+    body = _body(threads)
     top = _lockout(locked) if variant == "L" else _pneumatic(variant.startswith("CM"))
     body = S.fuse([body, top])
-    return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (-1, 0, 0), face=FACE, advance=advance),
-                                                S.tube_port(STOP, (1, 0, 0), face=FACE, advance=advance)]))
+    return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (-1, 0, 0), face=FACE, advance=advance, threads=threads),
+                                                S.tube_port(STOP, (1, 0, 0), face=FACE, advance=advance, threads=threads)]))
 
 
 def datums(variant: str = "C") -> dict:

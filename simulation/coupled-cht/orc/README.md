@@ -13,6 +13,7 @@ named in words in CLAUDE.md), and [`BRIEF.md`](BRIEF.md) is the brief to give it
 | `mesh` | the same two recipes on the medium (731k cells) and fine (about 2.1M) meshes | does the coupon's temperature range and uniform zone change by more than 2 K and 1 mm from coarse to fine? If yes, the sweep moves to medium | uniform 295 K |
 | `rays` | BYU A at coarse with 48 and 96 fvDOM directions instead of 24 | does the viewport glass reach run 1's 80 to 90 °C with more directions? (It reads 58 °C with 24; run 1's exact view factors give 90.) | `base_byua` |
 | `sweep` | the 64-run scrambled Sobol design in [`../doe/orc_design.csv`](../doe/orc_design.csv): heater set point 850 to 950 °C, total flow 600 to 1200 sccm, C2H4 20 to 58 %, He 0 to 30 %, Ar share of the diluent 0 to 50 %, water 0 to 500 ppm, inlet gas 315 to 1000 K (preheater off to on) | the response surfaces: coupon uniformity and uniform zone, residence time, carbon species at the catalyst, heater power, glass and seal temperatures | `base_byua` (fields and split mesh) |
+| `coupons` | 20 cases: coupon side 10, 12, 15, 18 and 20 mm × quartz or SiC carrier × the 1 in. button as drawn or a 2 in. button with a 36.6 mm heated field; BYU A at 950 °C, from a uniform start, each geometry meshing itself once | the uniform zone against coupon size, carrier and heater, for the substrate run's coupon format (DEC-201) | none |
 | `coupled` | the two-way preCICE heat-up from cold to 1800 s with 10 s windows, medium solid mesh, 4000 rays per face for the view factors | the full transient: coupon, glass and seal temperatures over the heat-up, and the stress at the hottest moment, both ways | `base_h2ar60`'s gas mesh |
 
 ## Sizing
@@ -28,8 +29,9 @@ core-hours; the Slurm limits are about four times the estimate.
 | mesh, fine | 2 | 6000 | 12 | 24 | 8 | 24 h | 48 GB |
 | rays | 2 | 1500 | 1 to 2 | 3 | 8 | 4 h | 16 GB |
 | sweep | 64 | 1500 | 0.5 | 32 | 8 | 3 h | 16 GB |
+| coupons | 20 | 3000 | 1 | 20 | 8 | 6 h | 16 GB |
 | coupled | 1 | 180 windows, up to 8 iterations each | about 40 | 40 | 8 | 24 h | 24 GB |
-| **total** | **73** | | | **about 110 (about 220 allocated)** | | | |
+| **total** | **93** | | | **about 130 (about 260 allocated)** | | | |
 
 With the array tasks running side by side, the campaign takes about 4 to 6 hours of wall time once it starts,
 set by the fine mesh and the coupled run.

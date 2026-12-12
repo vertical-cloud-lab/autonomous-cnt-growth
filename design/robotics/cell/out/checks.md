@@ -14,7 +14,7 @@ Written by `report.py` from `results.json` (commit `d21dda8`, 2026-12-12). Units
 | Charging spot (MiR's rules) | pass | the four pads under the MiR250's front rest on the station's four contacts, at least 5.4 mm inside each strip's edge, and 2.4 mm at MiR's worst docking error; front bumper 12.6 mm from the station's face (9.6 mm at worst); the plate with its contacts 23 mm high under the robot's 25 mm ground clearance (2 mm to spare; the plate's thickness is an estimate); free space 2800 mm in front and 550 mm each side: clear; marker 1427 and 3573 mm from the walls to its right and left; charger camera sees the docked robot: yes | MiR250 Specifications (2023): docking to a VL-marker +/-3 mm in x and y (p. 4); 2800 mm in front of chargers (p. 5); 550 mm to the sides (p. 8); 700 and 350 mm to walls right and left of the marker (p. 7); ground clearance 25 to 28 mm (p. 1); bumper gap over 1.5 mm |
 | Consumables routes (people) | pass | 8 of 8 routes have a path at the clear width they need (table below) | 711 mm on foot (OSHA 1910.37(a)(3)); 860 mm with a cylinder hand truck (agent-proposed) |
 | Extinguisher distance | pass | farthest walk to an extinguisher 7.0 m | 9.1 m: NFPA 10 Table 6.3.1.1, a 10-B unit in an ordinary Class B hazard |
-| Planted faults | pass | 7 of 7 planted faults caught (table below) | each must make its check fail |
+| Planted faults | pass | 9 of 9 planted faults caught (table below) | each must make its check fail |
 
 ## Cycle times
 
@@ -110,13 +110,15 @@ Each fault is planted in a copy of the cell or the plan, and the check that shou
 
 | Fault | Check | Result | What the check found |
 |---|---|---|---|
-| IF-17 unfixed: no load shuttle, the seat stays under the parked punch | exact check, S2 | caught | 218 failing pairs; worst camera against mech:atline arm, 0 mm at t = 240.2 s (Custom at-line indenter, shuttle at the load position: place) |
-| the at-line dock back at the robotics model's 100 mm gap from the enclosure front | exact check, S2 | caught | 28 failing pairs; worst UR12e forearm against encl front w, -48 mm at t = 207.6 s (Transport pod on the deck: pick) |
-| no hub transfers: one joint move from a station's approach to the pod's | exact check, S2 | caught | 112 failing pairs; worst UR12e wrist3 against growth enclosure, -54 mm at t = 137.4 s (Transport pod on the deck: place) |
-| the transport pod's lid stays shut while the arm places into it | exact check, S2 | caught | 114 failing pairs; worst camera against self:transport pod, 0 mm at t = 156.0 s (Transport pod on the deck: place) |
-| the robot docks 30 mm deeper into the MiR Charge 48V | exact check, S4 | caught | 129 failing pairs; worst mir250 base against charger, -7 mm at t = 413.5 s (Docked to the charger: S4) |
+| IF-17 unfixed: no load shuttle, the seat stays under the parked punch | exact check, S2 | caught | 218 failing pairs; worst gripper against mech:atline arm, 0 mm at t = 239.8 s (Custom at-line indenter, shuttle at the load position: place) |
+| the at-line dock back at the robotics model's 100 mm gap from the enclosure front | exact check, S2 | caught | 28 failing pairs; worst UR12e forearm against encl front w, -48 mm at t = 210.8 s (Transport pod on the deck: pick) |
+| no hub transfers: one joint move from a station's approach to the pod's | exact check, S2 | caught | 112 failing pairs; worst UR12e wrist3 against growth enclosure, -54 mm at t = 140.7 s (Transport pod on the deck: place) |
+| the transport pod's lid stays shut while the arm places into it | exact check, S2 | caught | 114 failing pairs; worst camera against self:transport pod, 0 mm at t = 159.3 s (Transport pod on the deck: place) |
+| the robot docks 30 mm deeper into the MiR Charge 48V | exact check, S4 | caught | 83 failing pairs; worst mir250 base against charger, 0 mm at t = 452.6 s (S4: drive to the MiR Charge 48V (docking onto the contacts; MiR: up to 44 s)) |
 | the Hand-E's force limit is 2 N per finger instead of 60 N | MuJoCo, S1 | caught | with 2 N per finger the carrier slipped 1.2 mm in the fingers and came to rest 0 mm from its planned pose (limits 0.5 mm and 1 mm) |
 | a 0.6 x 0.4 m cart parked in the charging lane | charging-spot check | caught | charging lane blocked by planted_cart |
+| the robot stops 10 mm short of MiR's docked pose | charging-spot check (pads on contacts) | caught | a pad hangs 4.6 mm off its contact strip at the docked pose (7.6 mm at MiR's worst docking error) |
+| the MiR Charge 48V drawn centered on the docking line, as before ping G | charging-spot check (pads on contacts) | caught | a pad hangs 182.5 mm off its contact strip at the docked pose (185.5 mm at MiR's worst docking error) |
 
 ## What these checks don't cover
 

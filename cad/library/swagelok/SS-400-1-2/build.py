@@ -29,12 +29,19 @@ HEX_LO = STOP - 7.30               # hex NPT-side face (art: 7.30 behind the sto
 NECK_R = 4.75                      # neck between the thread and the hex (below the NPT root at the large end)
 
 
-def drawing(advance: float = 0.0) -> cq.Workplane:
-    thread = S.npt_male().translate(cq.Vector(0, 0, L4))   # z 0..L4, large end up
+def drawing(advance: float = 0.0, threads: bool = False) -> cq.Workplane:
+    """threads=True: the 1/8-27 NPT end as a right-hand tapered helix (S.npt_male_helix: ASME B1.20.1 basic form,
+    pitch diameter 0.36351 in. at the thread's end, 1:16 taper, z 0..L4) and the tube port's 7/16-20 threads on the
+    body and nut as helices (S.tube_port threads=True); much heavier, for close-ups and fit checks."""
+    if threads:
+        thread = S.npt_male_helix(L4).translate(cq.Vector(0, 0, L4))   # z 0..L4, large end up
+    else:
+        thread = S.npt_male().translate(cq.Vector(0, 0, L4))   # z 0..L4, large end up
     neck = S.zcyl(2 * NECK_R, L4 - 0.1, HEX_LO - L4 + 0.2)
     hexb = S.body_hex(HEX, HEX_LO, STOP + FACE)
     body = S.fuse([thread, neck, hexb]).cut(S.zcyl(S.BORE, -1, STOP + 1))
-    return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (0, 0, 1), face=FACE, advance=advance)]))
+    return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (0, 0, 1), face=FACE, advance=advance,
+                                                            threads=threads)]))
 
 
 def datums() -> dict:
@@ -45,9 +52,10 @@ def datums() -> dict:
             "seat_face_offset": L4 - ENGAGE}   # female port face sits this far from the thread end
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", threads: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. threads=True: helical threads
+    (see drawing); the default keeps the rings."""
+    return S.lib_build(HERE, lambda: drawing(threads=threads), source)
 
 
 DATUMS = datums()

@@ -23,7 +23,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "standards"))
 import libcad  # noqa: E402
+import threads as TH  # noqa: E402
 
 OVERALL = 52.0      # drawing
 BASE_D = 25.0       # drawing
@@ -38,6 +40,12 @@ HEX_AF, HEX_BOT, HEX_TOP = 12.0, 16.0, 20.0   # 12 mm hex (drawing), 30 deg cham
 STEM_D, TIP_CH = 8.0, 0.947           # M8 (drawing); 45 deg tip chamfer
 NUT_AF, NUT_H, NUT_CSK = 13.0, 6.5, 0.156     # M8 jam nut, 30 deg chamfers, 45 deg countersinks
 STEP_GAP = 25.0 / 6                   # the STEP draws the jam nut 4.17 mm above the hex
+# The stem's thread (threads=True; cad/library/standards/THREADS.md): M8 x 1.25 right hand in McMaster's form (crest and
+# root flats P/8, depth 3H/4, 60 degrees), its phase and run-out fitted to McMaster's STEP: a plain neck 1.25 mm above
+# the hex, then the groove's floor along a 45 degree cone (r = 25.25 - z). The jam nut's bore stays plain, as drawn.
+THREAD = TH.mcmaster_external(STEM_D, 1.25)
+PHASE = 0.3594                       # mm along +Z: the middle of the crest flat where the thread crosses +X
+RUNOUT = (HEX_TOP + 1.25 + STEM_D / 2, 45.0, -1)   # (z_apex, half angle, widens toward -Z)
 
 
 def _hex(af, z0, h):
@@ -73,11 +81,13 @@ def solid(gap: float = 5.5) -> cq.Shape:
     return _CACHE[key]
 
 
-def build(source: str = "auto", gap: float = 5.5):
-    return libcad.choose(HERE, lambda: drawing(gap), source)
+def build(source: str = "auto", gap: float = 5.5, threads: bool = False):
+    """threads=False (default): the stem at the major diameter, light enough for assemblies; True: its helical
+    thread."""
+    return libcad.choose(HERE, lambda: drawing(gap, threads), source)
 
 
-def drawing(gap: float = 5.5) -> cq.Workplane:
+def drawing(gap: float = 5.5, threads: bool = False) -> cq.Workplane:
     """Pad, base, stud and jam nut as four solids, as McMaster's STEP draws them (issue 48)."""
     pad = cq.Solid.makeCylinder(BASE_D / 2, PAD_H)
     base = _revolve([(0, PAD_H), (BASE_D / 2 - BASE_CH, PAD_H), (BASE_D / 2, PAD_H + BASE_CH), (BASE_D / 2, BASE_H)]
@@ -88,6 +98,8 @@ def drawing(gap: float = 5.5) -> cq.Workplane:
     stem = _revolve([(0, HEX_TOP - 0.5), (STEM_D / 2, HEX_TOP - 0.5), (STEM_D / 2, OVERALL - TIP_CH),
                      (STEM_D / 2 - TIP_CH, OVERALL), (0, OVERALL)])
     stud = ball.fuse(_hex(HEX_AF, HEX_BOT, HEX_TOP - HEX_BOT)).fuse(stem).clean()
+    if threads:
+        stud = TH.cut(stud, TH.external_cutter(THREAD, HEX_TOP, OVERALL, PHASE, "right", runout=RUNOUT, limit=False))
     z0 = HEX_TOP + gap
     nut = _hex(NUT_AF, z0, NUT_H).cut(_revolve([(0, z0 - 0.01), (STEM_D / 2 + NUT_CSK + 0.01, z0 - 0.01),
                                                  (STEM_D / 2, z0 + NUT_CSK), (STEM_D / 2, z0 + NUT_H - NUT_CSK),

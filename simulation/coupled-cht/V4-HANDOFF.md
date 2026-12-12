@@ -24,7 +24,7 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 |---|---|---|
 | [`out/figures/coupon_byua_950_coarse_bare.png`](out/figures/coupon_byua_950_coarse_bare.png) | The coupon's middle 8 mm stays within 5 K; its corners run 60 K below the center | "The heater is smaller than the coupon's diagonal, so the corners hang over its edge and run 60 degrees cold." |
 | [`out/figures/section_byua_950_coarse_bare.png`](out/figures/section_byua_950_coarse_bare.png) | Gas reaches the stage under 100 °C and heats near the coupon: 600 °C at 5 mm above it | "With the preheater off, the gas reaches the stage cold and only heats in the last few millimeters." |
-| [`out/figures/uniform_zone_variants.png`](out/figures/uniform_zone_variants.png) | A SiC carrier and a 2 in. button cut the spread across the coupon from 60 to 32 K | "A silicon carbide carrier spreads the heat: the spread drops from 60 to 41 degrees." |
+| [`out/figures/uniform_zone_variants.png`](out/figures/uniform_zone_variants.png) | A 10 mm coupon stays within 7.5 K; a 20 mm coupon spans 60 K on the same heater | "Make the coupon 10 millimeters and it sits inside the heater's hot zone: 7.5 degrees from its center to its corners, against 60 for a 20 millimeter coupon." |
 | [`out/figures/heatup_heatup_h2ar60.png`](out/figures/heatup_heatup_h2ar60.png) | Coupled both ways, the glass's hot-to-cold difference is 41 K at 15 min; run 1 had 49 K | "Solving the gas properly cools the viewport glass's center a little." |
 | [`out/figures/viewport_stress.png`](out/figures/viewport_stress.png) | Coupled both ways, the glass reaches 7.9 MPa at 15 min, above the 4 to 6 MPa allowable | "Even so, the window's glass is pulled at 7.9 megapascals at its rim, above the 4 to 6 that glass takes for years, so run 1's fix, a sapphire window in the same mount, still applies." |
 
@@ -36,6 +36,7 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 | Spread across the 20 mm coupon | 60 K | a few kelvin in published cold-wall stages; ±2 to ±8 K in heater specs | same; [`literature/cold-wall-uniformity.md`](literature/cold-wall-uniformity.md) |
 | Largest square within ±5 K | 8 mm | the 20 mm coupon | [`out/uniform_zone_summary.csv`](out/uniform_zone_summary.csv) |
 | Spread with a SiC carrier | 41 K | 60 K on quartz | [`out/cht/byua_950_sic.json`](out/cht/byua_950_sic.json) |
+| Spread across a 10 mm coupon | 7.5 K | 60 K across a 20 mm coupon on the same heater | [`out/cht/byua_950_sub10.json`](out/cht/byua_950_sub10.json) |
 | Coupon at 15 min, coupled both ways | 765 °C | 778 °C in run 1 (CalculiX alone) | [`out/coupled/heatup_h2ar60.json`](out/coupled/heatup_h2ar60.json) |
 | Heater power at 15 min | 138 W | 126 W in run 1 | same |
 | Coupling iterations per 20 s window | 2.2 on average, at most 4 | the 6 allowed | same (`spec`), solver log |
@@ -43,4 +44,4 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 | Glass peak from the OpenFOAM model alone | 4.6 MPa | 7.9 MPa coupled | [`out/stress/h2ar60_950_coarse_oneway.json`](out/stress/h2ar60_950_coarse_oneway.json) |
 | Gas above 700 °C in the cell, preheater off | 1.9 mL of 2.24 L | | [`out/chem/byua_950_coarse_bare.json`](out/chem/byua_950_coarse_bare.json) |
 | Seals at 15 min | PEEK 48 °C, O-rings 24 °C | limits 143 and 204 °C | [`out/coupled/heatup_h2ar60.json`](out/coupled/heatup_h2ar60.json) |
-| ORC sweep | 72 cases plus the 30 min coupled run, about 110 core-hours | | [`orc/README.md`](orc/README.md) |
+| ORC sweep | 92 cases plus the 30 min coupled run, about 130 core-hours | | [`orc/README.md`](orc/README.md) |
