@@ -86,6 +86,8 @@ and the at-line station (the mechanical model's `build_atline()`) with PyVista, 
 the same style module. The whole run is [`closeup_all.mp4`](growth_closeup/out/closeup_all.mp4) (75 s, 1920 ×
 1080, 25 fps); each phase is also its own clip, so a video can cut to it beside the figure about it.
 
+![One frame from each of the nine phases](growth_closeup/out/contact_sheet.jpg)
+
 | Phase | Clip | On screen, tools named | The plot beside it, drawing itself | Goes with |
 |---|---|---|---|---|
 | 1 | [`closeup_1_coupon`](growth_closeup/out/closeup_1_coupon.mp4), 6 s | Cutaway of the cell: Si coupon with catalyst, quartz carrier, HeatWave 1 in. heater, its thermocouple | (full-width render) | `thermal_cut_950` |
