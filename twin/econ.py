@@ -82,7 +82,7 @@ def hourly(role: str, which: str = "value") -> float:
     Physics' RA stipend is for that appointment). BYU charges no fringe on student wages.
     undergrad: the student wage times (1 + the student fringe: 0 for hourly students, FICA for those subject to it).
     staff: a technician's hourly wage times (1 + BYU's staff benefit rate).
-    pi: a faculty hourly proxy times (1 + the faculty benefit rate), as an opportunity cost (oversight is not a
+    pi: a public faculty hourly aggregate times (1 + the faculty benefit rate), as an opportunity cost (oversight is not a
     budget line). shop: the shop's hourly rate (machine and machinist together)."""
     if role == "gra":
         return (p("gra_stipend", which) + 2 * p("tuition_grad_semester", which)) / p("gra_appointment_hours", "value")
@@ -91,7 +91,7 @@ def hourly(role: str, which: str = "value") -> float:
     if role == "staff":
         return p("staff_tech_wage", which) * (1 + p("fringe_staff", which))
     if role == "pi":
-        return p("faculty_hourly", which) * (1 + p("fringe_staff", which))
+        return p("faculty_hourly", which) * (1 + p("fringe_faculty", which))
     if role == "shop":
         return p("shop_rate", which)
     raise KeyError(role)
@@ -317,6 +317,8 @@ class Activity:
     substrate: dict = field(default_factory=dict)    # the facility's coupon ledger; empty: derived from runs
     cylinders_on_site: float = 0.0    # average cylinders on site (rental)
     pi_included: bool = False         # the PI's hours are already in labor (the facility model)
+    cells: int = 1                    # growth cells (each has its own growth and in-situ modules)
+    indenters: int = 1                # indenter stations (mechanical module)
     notes: list = field(default_factory=list)
 
     def as_dict(self) -> dict:
@@ -713,7 +715,8 @@ def facility_activity(summary: dict, window: str = "1y", since: str | None = Non
                  parts=parts, carriers_worn=CARRIER_WEAR[0] * use.get("carrier", 0.0),
                  mfc_recals=3.0 * f if arm != "autonomous" else 0.0, indent_h=use.get("core_indenter_h", 0.0),
                  indentations=use.get("indenter_tip", 0.0), substrate=sub, cylinders_on_site=cyl_site,
-                 pi_included=any(sk == "PI" for (sk, _) in cross))
+                 pi_included=any(sk == "PI" for (sk, _) in cross), cells=int(cfg.get("n_cells", 1)),
+                 indenters=int(cfg.get("indenter_units", 1)))
     a.notes += notes + [f"person-hours by skill and task: {how}", "carriers worn: " + CARRIER_WEAR[1]]
     a.cylinder_changes = {k[len("cylinders."):]: v for k, v in use.items() if k.startswith("cylinders.")}
     return a
@@ -839,18 +842,29 @@ def _spares_kit() -> tuple:
         sys.path.pop(0)
 
 
+# modules bought once per growth cell or per indenter station (the rest are shared: robot, metrology, control,
+# safety, layout, the evaporator); an assumption for the facility's multi-cell cases
+PER_UNIT_MODULES = {"growth": "cells", "in-situ": "cells", "mechanical": "indenters"}
+
+
 def add_capital(L: Ledger, arm: str, route: str = "cleanroom", discount: float = 0.0, bom_scenario: str | None = None,
                 frac_year: float = 1.0):
     """Capital lines, amortized: ``frac_year`` of a year's charge (a period shorter than a year)."""
     if arm == "autonomous":
         scen = bom_scenario or ("Science case + catalyst evaporator" if route == "evaporator" else "Baseline")
-        cap = bom_capital(scen)
+        cap = dict(bom_capital(scen))
+        n_of = {m: int(L.meta.get(k, 1)) for m, k in PER_UNIT_MODULES.items()}
+        for mod in list(cap):
+            if n_of.get(mod, 1) > 1:
+                cap[mod] = tuple(x * n_of[mod] for x in cap[mod])
         for mod, (lo, hi) in sorted(cap.items()):
             life = LIFE.get(mod, 7)
             f = crf(life, discount) * frac_year
             sub = "evaporator" if mod == "substrate" else "instrument"
-            L.add("capital", sub, f"{mod} module parts (bom/bom.csv, '{scen}'), {life} years", 1, "module",
-                  (lo * f, (lo + hi) / 2 * f, hi * f), (), f"{LIFE_SRC}; {'discount ' + str(discount) if discount else 'straight line'}")
+            q = n_of.get(mod, 1)
+            L.add("capital", sub, f"{mod} module parts (bom/bom.csv, '{scen}')" + (f" x {q}" if q > 1 else "") +
+                  f", {life} years", 1, "module", (lo * f, (lo + hi) / 2 * f, hi * f), (),
+                  f"{LIFE_SRC}; {'discount ' + str(discount) if discount else 'straight line'}")
         lo, hi = _spares_kit()
         f = crf(LIFE["spares"], discount) * frac_year
         L.add("capital", "spares_kit", "spares kit on the shelf (operations/model/costs.py spares_kit), 5 years", 1,
@@ -888,7 +902,7 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
           frac_capital: float | None = None) -> Ledger:
     """Cost the activity ``a`` line by line."""
     L = Ledger(a.arm, a.days, dict(runs=a.runs, forests=a.forests, tested=a.tested, route=a.route),
-               meta=dict(furnaces=getattr(a, "furnaces", 1)))
+               meta=dict(furnaces=getattr(a, "furnaces", 1), cells=a.cells, indenters=a.indenters))
     yr = a.days / YEAR_D
     # ---- consumables: gas
     cyl_count = 0.0
@@ -968,10 +982,9 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
         lo, hi = _mc_yearly()
         L.add("running", "maintenance_parts", "maintenance supplies, yearly (ping E's list, tools/bom-consumables.csv)",
               yr, "year", (lo, (lo + hi) / 2, hi), ())
-        rob = bom_capital("Baseline").get("robotics", (0.0, 0.0))
-        r_mid = (rob[0] + rob[1]) / 2
-        L.add("running", "service_contracts", "robot service plan (UR12e, MiR250, Hand-E) as a share of the robots' "
-              f"price (${r_mid:,.0f})", r_mid * yr, "USD of robot", _uc("svc_robot_frac"), ("svc_robot_frac",))
+        L.add("running", "service_contracts", "robot care plan: MiR Care for the MiR250 (published); none (low) or the "
+              "same again for the UR12e (high; UR's is quote-only)", yr, "year", _uc("svc_robot_care_year"),
+              ("svc_robot_care_year",))
         L.add("running", "calibration", "indenter load cells: an outside certificate a year", 2 * yr, "each",
               _uc("cal_loadcell"), ("cal_loadcell",))
     else:
@@ -990,8 +1003,8 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
               _uc("indenter_recharge_hour"), ("indenter_recharge_hour",))
     # ---- labor (a vendor's field service is bought, so it is a running cost)
     for item, role, task, h in a.labor:
-        if h <= 0:
-            continue
+        if h <= 0 or (a.route == "bought" and task == "substrate_prep"):
+            continue                    # bought coupons come coated and cut
         if role == "vendor":
             L.add("running", "service_contracts", f"vendor field service: {item}: {h:,.1f} h", h, "h",
                   _uc("vendor_service_hour"), ("vendor_service_hour",))
@@ -1213,7 +1226,11 @@ def stock_report(arm: str = "autonomous", seeds: int = 16, years: int = 5, scena
                           seeds_with_a_shortage=int(sum(1 for x in v["short_days"] if x > 0)),
                           spend_per_year=round(float(np.mean(v["spend"])), 0)))
     return dict(arm=arm, seeds=seeds, years=years, scenario=scenario, cover=COVER_DAYS, cover_src=COVER_SRC,
-                rule="ROP = ceil(1.5 x mean daily use x the 99th-percentile lead) + cylinders on the manifold",
+                rule=("ROP = max(ceil(1.5 x mean daily use x the 99th-percentile lead), the Poisson 99th percentile "
+                      "of that lead's demand for counted items) + cylinders on the manifold + a yearly set; order whole "
+                      "packs covering the cover days"),
+                seed_streams=dict(demand="60000 + s", market_index="30000 + s", market_leads="40000 + s",
+                           lead_quantiles=50_000, s=f"0 to {seeds - 1}"),
                 items=table)
 
 
@@ -1269,20 +1286,99 @@ def ledger(records: list, arm: str, days: float | None = None, capital: bool = T
 
 
 # ------------------------------------------------------------------------------------------------------- report
-def summary(discount: float = 0.0) -> dict:
-    out = {"generated_by": "python -m twin.econ all", "prices": str(S.PRICES.relative_to(ROOT)), "arms": {}}
-    for arm, act in (("autonomous", autonomous_activity("cleanroom")), ("autonomous_evaporator",
-                                                                      autonomous_activity("evaporator")),
-                     ("conventional", conventional_activity())):
+def fa_on(L: Ledger) -> tuple:
+    """BYU's F&A (prices.csv fa_rate) that a grant would add on this ledger's modified total direct costs: the
+    consumables, the running costs except cylinder rental, and the wages (GRA stipend share, undergraduate, staff,
+    shop), but not GRA tuition, the PI's unbudgeted time or equipment of $5,000 or more (capital). (low, mid, high)"""
+    rate = p("fa_rate")
+    base = [0.0, 0.0, 0.0]
+    for ln in L.lines:
+        if ln.category in ("consumables",) or (ln.category == "running" and ln.sub != "cylinder_rental"):
+            add = (ln.low, ln.mid, ln.high)
+        elif ln.category == "labor" and ln.role in ("undergrad", "staff", "shop"):
+            add = (ln.low, ln.mid, ln.high)
+        elif ln.category == "labor" and ln.role == "gra":
+            share = [p("gra_stipend", w) / (p("gra_stipend", w) + 2 * p("tuition_grad_semester", w)) for w in WHICH]
+            add = tuple(x * f for x, f in zip((ln.low, ln.mid, ln.high), share))
+        else:
+            continue
+        for i in range(3):
+            base[i] += add[i]
+    return tuple(rate * x for x in base)
+
+
+FIXTURES = HERE / "tests" / "fixtures"
+
+
+def summary(discount: float = 0.0, stock_seeds: int = 16, facility: dict | None = None) -> dict:
+    """Everything the report needs. ``facility`` maps a name to a facility summary (child 1's engine); by default the
+    test fixtures (child 1's engine, seed 0, two years) are costed."""
+    out = {"generated_by": "python -m twin.econ all", "prices": str(S.PRICES.relative_to(ROOT)),
+           "interfaces": INTERFACES, "arms": {}}
+    acts = {"autonomous": autonomous_activity("cleanroom"), "autonomous_evaporator": autonomous_activity("evaporator"),
+            "conventional": conventional_activity()}
+    for arm, act in acts.items():
+        base = "autonomous" if arm.startswith("autonomous") else "conventional"
         L = build(act, discount=discount)
         d = L.to_dict()
-        d["horizon"] = [dict(year=Y.meta["year"], tested=round(Y.tested), totals={c: [round(x) for x in v] for c, v in
-                                                                                   Y.totals().items()})
-                        for Y in horizon("autonomous" if arm.startswith("autonomous") else "conventional", 5,
-                                         act=act)]
-        d["dataset_1000"] = dataset_cost("autonomous" if arm.startswith("autonomous") else "conventional", 1000,
-                                         act=act)
+        d["fa_if_grant"] = [round(x) for x in fa_on(L)]
+        H = horizon(base, 10, act=act, discount=discount)
+        d["horizon"] = [dict(year=Y.meta["year"], tested=round(Y.tested), productive_fraction=Y.meta.get(
+            "productive_fraction", 1.0), totals={c: [round(x) for x in v] for c, v in Y.totals().items()}) for Y in H]
+        d["cumulative"] = {f"{n}y": dict(tested=round(sum(Y.tested for Y in H[:n])),
+                                          totals={c: [round(sum(Y.totals()[c][i] for Y in H[:n])) for i in range(3)]
+                                                  for c in CATEGORIES}) for n in (1, 2, 5, 10)}
+        d["dataset_1000"] = dataset_cost(base, 1000, act=act)
         out["arms"][arm] = d
+    # the conventional lab sized to the autonomous lab's output
+    n = acts["autonomous"].tested
+    Lc = build(conventional_for(n))
+    out["conventional_equal_output"] = dict(tested=round(Lc.tested), furnaces=Lc.meta.get("furnaces"),
+                                            totals={c: [round(x) for x in v] for c, v in Lc.totals().items()},
+                                            per_tested_total=[round(x / max(Lc.tested, 1), 2) for x in Lc.total()],
+                                            gra_fte=round(Lc.gra_fte(), 2), undergrad_hours=round(Lc.undergrad_hours()))
+    # substrates bought versus made, the autonomous lab's year
+    rows = []
+    for route in ("cleanroom", "evaporator", "bought"):
+        a = autonomous_activity("evaporator" if route == "evaporator" else "cleanroom")
+        a.route = route
+        L = build(a)
+        subs = [ln for ln in L.lines if ln.sub in ("substrates_bought", "substrates_made", "catalyst_sources")]
+        lo, mid, hi = (sum(getattr(ln, k) for ln in subs) for k in ("low", "mid", "high"))
+        labor_h = sum(h for (_, _, t, h) in a.labor if t == "substrate_prep")
+        labor_usd = sum(ln.mid for ln in L.lines if ln.category == "labor" and ln.task == "substrate_prep")
+        cap = sum(ln.mid for ln in L.lines if ln.category == "capital" and ln.sub == "evaporator")
+        rows.append(dict(route=route, coupons=round(a.runs), consumables=[round(lo), round(mid), round(hi)],
+                         per_coupon=[round(x / max(a.runs, 1), 2) for x in (lo, mid, hi)],
+                         labor_h=round(labor_h), labor_usd=round(labor_usd), evaporator_capital_per_year=round(cap),
+                         total_mid=round(mid + labor_usd + cap),
+                         per_coupon_all_in=round((mid + labor_usd + cap) / max(a.runs, 1), 2)))
+    out["substrates"] = rows
+    out["stock"] = {arm: stock_report(arm, seeds=stock_seeds, years=5) for arm in ARMS}
+    used = S.used_verdicts()
+    out["used"] = dict(rule=dict(S.TRADE), judged=len(used),
+                       buy_used=[r["bom_id"] for r in used if str(r["verdict"]).startswith("buy used")],
+                       buy_used_in_baseline=[r["bom_id"] for r in used if str(r["verdict"]).startswith("buy used")
+                                             and r["in_baseline"] == "yes"],
+                       expected_saving_baseline_usd=round(sum(r["expected_saving_usd"] for r in used
+                                                              if str(r["verdict"]).startswith("buy used")
+                                                              and r["in_baseline"] == "yes")))
+    fac = facility
+    if fac is None:
+        fac = {}
+        for f in sorted(FIXTURES.glob("facility_*_seed0_2y.json")):
+            fac[f.stem[len("facility_"):]] = json.load(open(f))
+    out["facility"] = {}
+    for name, sm in fac.items():
+        Y = facility_years(sm)
+        out["facility"][name] = dict(
+            case=sm.get("case"), seed=sm.get("seed"), ready_day=sm.get("ready_day"),
+            years=[dict(year=L.meta["year"], tested=round(L.tested), totals={c: [round(x) for x in v]
+                                                                              for c, v in L.totals().items()},
+                        per_tested_total=round(L.total()[1] / max(L.tested, 1), 2), gra_fte=round(L.gra_fte(), 2),
+                        undergrad_hours=round(L.undergrad_hours()),
+                        labor={r: {t: [round(x, 1) for x in v] for t, v in d.items()} for r, d in
+                               L.labor_table().items()}) for L in Y])
     return out
 
 
@@ -1290,35 +1386,124 @@ def _fmt(x: float) -> str:
     return f"${x:,.0f}"
 
 
+def _rng(v) -> str:
+    return f"{_fmt(v[1])} ({_fmt(v[0])} to {_fmt(v[2])})"
+
+
+ARM_LABEL = {"autonomous": "autonomous, cleanroom coupons", "autonomous_evaporator": "autonomous, in-cell evaporator",
+             "conventional": "conventional (by hand)"}
+
+
 def costs_md(S_: dict) -> str:
-    lines = ["# Cost by category: autonomous against conventional", "",
-             "Generated by `python -m twin.econ all` from [`prices.csv`](../prices.csv); do not edit by hand. "
-             "Low, middle and high use each price's range; capital is amortized (straight line) and reported apart.",
-             ""]
-    hdr = "| Category | " + " | ".join(S_["arms"]) + " |"
-    lines += ["## A steady year", "", hdr, "|---|" + "---|" * len(S_["arms"])]
-    for c in CATEGORIES + ("total",):
-        row = [c]
-        for arm, d in S_["arms"].items():
-            v = d["total"] if c == "total" else d["totals"][c]
-            row.append(f"{_fmt(v[1])} ({_fmt(v[0])} to {_fmt(v[2])})")
-        lines.append("| " + " | ".join(row) + " |")
-    row = ["tested forests a year"] + [f"{d['activity']['tested']:,.0f}" for d in S_["arms"].values()]
-    lines.append("| " + " | ".join(row) + " |")
-    row = ["per tested forest, total"] + [f"{_fmt(d['per_tested_total'][1])} ({_fmt(d['per_tested_total'][0])} to "
-                                          f"{_fmt(d['per_tested_total'][2])})" for d in S_["arms"].values()]
-    lines.append("| " + " | ".join(row) + " |")
-    row = ["GRA FTE-equivalents"] + [f"{d['gra_fte']:.2f}" for d in S_["arms"].values()]
-    lines.append("| " + " | ".join(row) + " |")
-    row = ["undergraduate hours a year"] + [f"{d['undergrad_hours']:,.0f}" for d in S_["arms"].values()]
-    lines.append("| " + " | ".join(row) + " |")
-    for arm, d in S_["arms"].items():
-        lines += ["", f"## {arm}: every line", "", "| Category | Line | Low | Middle | High | Prices |",
-                  "|---|---|---|---|---|---|"]
+    A = S_["arms"]
+    L_ = ["# Cost by category: the autonomous lab against the conventional one", "",
+          "Generated by `python -m twin.econ all` from [`prices.csv`](../prices.csv) (every price with its source and "
+          "read time, or marked an estimate); do not edit by hand. Each figure is the middle price with the low and high "
+          "ends in brackets. Capital is amortized straight line over each module's life and kept apart from the other "
+          "three categories. The steady year is the operations model's simulated year (`operations/`); the facility "
+          "section costs child 1's engine through `econ.from_facility` (twin/INTERFACES.md section 5).", ""]
+    L_ += ["## A steady year", "", "| | " + " | ".join(ARM_LABEL[k] for k in A) + " |", "|---|" + "---|" * len(A)]
+    for c in CATEGORIES:
+        L_.append(f"| {c} | " + " | ".join(_rng(d["totals"][c]) for d in A.values()) + " |")
+    L_.append("| **total** | " + " | ".join(_rng(d["total"]) for d in A.values()) + " |")
+    L_.append("| tested forests a year | " + " | ".join(f"{d['activity']['tested']:,.0f}" for d in A.values()) + " |")
+    L_.append("| **per tested forest** | " + " | ".join(_rng(d["per_tested_total"]) for d in A.values()) + " |")
+    for c in CATEGORIES:
+        L_.append(f"| per tested forest, {c} | " + " | ".join(_fmt(d["per_tested"][c][1]) for d in A.values()) + " |")
+    L_.append("| GRA FTE-equivalents | " + " | ".join(f"{d['gra_fte']:.2f}" for d in A.values()) + " |")
+    L_.append("| undergraduate hours a year | " + " | ".join(f"{d['undergrad_hours']:,.0f}" for d in A.values()) + " |")
+    L_.append("| F&A a grant would add (not in the totals) | " + " | ".join(_rng(d["fa_if_grant"]) for d in A.values())
+              + " |")
+    L_ += ["", "F&A: BYU's 51.5 % of modified total direct costs (consumables, running costs except rental, wages; not "
+           "tuition, the PI's unbudgeted time or equipment of $5,000 or more), `prices.csv` fa_rate.", ""]
+    # labor by role and task
+    L_ += ["## Labor by role and task (hours a year, middle cost)", ""]
+    for arm, d in A.items():
+        L_ += [f"**{ARM_LABEL[arm]}**", "", "| Role | Task | Hours | Cost |", "|---|---|---|---|"]
+        for role, tasks in d["labor"].items():
+            for task, v in sorted(tasks.items(), key=lambda kv: -kv[1][2]):
+                L_.append(f"| {ROLE_LABEL.get(role, role)} | {task.replace('_', ' ')} | {v[0]:,.0f} | {_fmt(v[2])} |")
+        L_.append("")
+    # horizon
+    L_ += ["## Years 1, 2, 5 and 10", "", "The autonomous lab is ready on day 80 (the middle of 60 to 100) and runs at half "
+           "rate for 60 days; the conventional lab runs from day 0. Capital is charged every year.", "",
+           "| Arm | Year | Tested | Consumables | Running | Labor | Capital | Total | Per tested |", "|---|---|---|---|---|---|---|---|---|"]
+    for arm, d in A.items():
+        for Y in d["horizon"]:
+            if Y["year"] in (1, 2, 5, 10):
+                t = Y["totals"]
+                tot = sum(t[c][1] for c in CATEGORIES)
+                L_.append(f"| {ARM_LABEL[arm]} | {Y['year']} | {Y['tested']:,} | " + " | ".join(_fmt(t[c][1]) for c in
+                          CATEGORIES) + f" | {_fmt(tot)} | {_fmt(tot / max(Y['tested'], 1))} |")
+    L_ += ["", "| Arm | Over | Tested | Total (middle) | Per tested |", "|---|---|---|---|---|"]
+    for arm, d in A.items():
+        for k, v in d["cumulative"].items():
+            tot = sum(v["totals"][c][1] for c in CATEGORIES)
+            L_.append(f"| {ARM_LABEL[arm]} | {k} | {v['tested']:,} | {_fmt(tot)} | {_fmt(tot / max(v['tested'], 1))} |")
+    # dataset
+    L_ += ["", "## A dataset of 1,000 tested forests", "", "| Arm | Day reached | Cost (middle, all four categories) | "
+           "Per tested |", "|---|---|---|---|"]
+    for arm, d in A.items():
+        x = d["dataset_1000"]
+        if x.get("day") is None:
+            L_.append(f"| {ARM_LABEL[arm]} | not reached | | {x.get('note', '')} |")
+        else:
+            L_.append(f"| {ARM_LABEL[arm]} | {x['day']:,.0f} | {_rng(x['total'])} | {_rng(x['per_tested'])} |")
+    e = S_["conventional_equal_output"]
+    L_ += ["", f"**The conventional lab at the autonomous lab's output** ({e['tested']:,} tested forests a year, by hand): "
+           f"{e['furnaces']} furnaces, {e['gra_fte']} GRA FTE-equivalents and {e['undergrad_hours']:,} undergraduate "
+           f"hours; " + ", ".join(f"{c} {_fmt(e['totals'][c][1])}" for c in CATEGORIES) + f"; "
+           f"{_fmt(e['per_tested_total'][1])} a tested forest ({_fmt(e['per_tested_total'][0])} to "
+           f"{_fmt(e['per_tested_total'][2])}). Its running costs are mostly core-facility SEM and indenter hours.", ""]
+    # substrates
+    L_ += ["## Substrates: bought or made", "", "The autonomous lab's year of coupons by each route (consumables: wafers, "
+           "evaporator time, sources and cutting; labor: coupon making; capital: the in-cell evaporator, amortized).", "",
+           "| Route | Coupons | Consumables | A coupon | Labor h | Labor | Evaporator capital a year | All-in a coupon |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in S_["substrates"]:
+        L_.append(f"| {r['route']} | {r['coupons']:,} | {_rng(r['consumables'])} | ${r['per_coupon'][1]:.2f} "
+                  f"(${r['per_coupon'][0]:.2f} to ${r['per_coupon'][2]:.2f}) | {r['labor_h']:,} | {_fmt(r['labor_usd'])} | "
+                  f"{_fmt(r['evaporator_capital_per_year'])} | ${r['per_coupon_all_in']:.2f} |")
+    # stock
+    L_ += ["", "## Reorder points", ""]
+    for arm, st in S_["stock"].items():
+        L_ += [f"**{arm}**: {st['seeds']} seeds x {st['years']} years of the '{st['scenario']}' market; {st['rule']}. "
+               f"Seeds: {st['seed_streams']}.", "",
+               "| Item | Use a day | Lead, 99th pct (days) | Reorder at | Order | Orders a year | Days short (all seeds) | "
+               "Spend a year |", "|---|---|---|---|---|---|---|---|"]
+        for i in st["items"]:
+            L_.append(f"| {i['name']} | {i['daily_use']:g} | {i['lead_q99_days']} | {i['reorder_point']:g} | "
+                      f"{i['order_qty']:g} | {i['orders_per_year']} | {i['short_days_all_seeds']} | "
+                      f"{_fmt(i['spend_per_year'])} |")
+        L_.append("")
+    u = S_["used"]
+    L_ += ["## Used equipment", "", f"Rule (byu-vcl round 6): buy used when s/{u['rule']['s_ref']:g} + d/{u['rule']['d_ref']:g} "
+           f">= {u['rule']['score']:g} and it is at most {u['rule']['max_late_d']:g} days later, with s the expected saving "
+           "and d the expected days sooner after a dud's risk. "
+           f"{u['judged']} BOM lines have a used candidate; {len(u['buy_used'])} pass, {len(u['buy_used_in_baseline'])} "
+           f"of them in the baseline ({', '.join(u['buy_used_in_baseline'])}), an expected saving of "
+           f"{_fmt(u['expected_saving_baseline_usd'])}. Every line: [`used_trade.csv`](used_trade.csv).", ""]
+    # facility
+    if S_.get("facility"):
+        L_ += ["## Costed from the facility engine (child 1)", "", "Child 1's discrete-event facility "
+               "(twin/facility.py) with the stub truth and a random policy, seed 0, two years; the ready day is drawn "
+               "(60 to 100). Fixtures in `twin/tests/fixtures/`.", "",
+               "| Case | Year | Tested | Consumables | Running | Labor | Capital | Per tested | GRA FTE | Undergraduate h |",
+               "|---|---|---|---|---|---|---|---|---|---|"]
+        for name, f in S_["facility"].items():
+            for Y in f["years"]:
+                L_.append(f"| {f['case']} (ready day {f['ready_day']:.0f}) | {Y['year']} | {Y['tested']:,} | " +
+                          " | ".join(_fmt(Y["totals"][c][1]) for c in CATEGORIES) +
+                          f" | {_fmt(Y['per_tested_total'])} | {Y['gra_fte']} | {Y['undergrad_hours']:,} |")
+        L_.append("")
+    for arm, d in A.items():
+        L_ += [f"## {ARM_LABEL[arm]}: every line", "", "| Category | Line | Low | Middle | High | Prices |",
+               "|---|---|---|---|---|---|"]
         for ln in d["lines"]:
-            lines.append(f"| {ln['category']} / {ln['sub']} | {ln['item']} | {_fmt(ln['low'])} | {_fmt(ln['mid'])} | "
-                         f"{_fmt(ln['high'])} | {', '.join(ln['keys'])} |")
-    return "\n".join(lines) + "\n"
+            L_.append(f"| {ln['category']} / {ln['sub']} | {ln['item']} | {_fmt(ln['low'])} | {_fmt(ln['mid'])} | "
+                      f"{_fmt(ln['high'])} | {', '.join(ln['keys'])} |")
+        L_.append("")
+    return "\n".join(L_) + "\n"
 
 
 def write_all():
@@ -1335,6 +1520,15 @@ def write_all():
                 w.writerow([arm, ln["category"], ln["sub"], ln["item"], ln["qty"], ln["unit"], ln["low"], ln["mid"],
                             ln["high"], ";".join(ln["keys"]), ln["role"], ln["task"], ln["hours"]])
     S.write_used()
+    with open(OUT / "reorder_points.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["arm", "item", "name", "daily_use", "lead_q99_days", "reorder_point", "order_qty", "opening_stock",
+                    "orders_per_year", "short_days_all_seeds", "seeds_with_a_shortage", "spend_per_year"])
+        for arm, st in Sm["stock"].items():
+            for i in st["items"]:
+                w.writerow([arm] + [i[k] for k in ("item", "name", "daily_use", "lead_q99_days", "reorder_point",
+                                                   "order_qty", "opening_stock", "orders_per_year",
+                                                   "short_days_all_seeds", "seeds_with_a_shortage", "spend_per_year")])
     return Sm
 
 

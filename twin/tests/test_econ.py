@@ -209,3 +209,92 @@ def test_event_log_ledger_matches_yearly_counts():
     assert math.isclose(gas_cost, gas_year * n / A.runs, rel_tol=1e-6)
     lab = L.labor_table()
     assert math.isclose(lab["undergrad"]["loading"][0], n * 3.0 / 60, rel_tol=1e-9)
+
+
+# ---------------------------------------------------------------------------- the facility's ledger (child 1)
+FIX = ROOT / "twin" / "tests" / "fixtures"
+
+
+def _fixture(case):
+    import json
+    return json.load(open(FIX / f"facility_{case}_seed0_2y.json"))
+
+
+def test_facility_ledger_keys_are_all_read():
+    """Every key in the facility's v0.2 ledger is one econ reads (a new key fails here until it is costed)."""
+    known = ("gas_sL.", "cylinders.", "coupons.", "coupons_produced.", "parts.", "person_min.", "target_nm.")
+    single = {"wafers", "cleanroom_evaporator_h", "qcm_crystal", "indenter_tip", "carrier", "energy_kWh",
+              "robot_min", "core_indenter_h"}
+    for case in ("proposed", "conventional", "evaporator"):
+        s = _fixture(case)
+        assert s["interfaces"] == E.INTERFACES
+        for k in s["windows"]["2y"]["use"]:
+            assert k in single or k.startswith(known), (case, k)
+        for pid in (k[6:] for k in s["windows"]["2y"]["use"] if k.startswith("parts.")):
+            assert pid in E.part_table(), pid
+
+
+def test_facility_categories_and_years():
+    for case in ("proposed", "conventional", "evaporator"):
+        s = _fixture(case)
+        Y = E.facility_years(s)
+        assert [L.meta["year"] for L in Y] == [1, 2]
+        for L in Y:
+            assert {ln.category for ln in L.lines} <= CATS
+            assert {"consumables", "running", "labor", "capital"} <= {ln.category for ln in L.lines}
+            t = L.totals()
+            for c in CATS:
+                assert t[c][0] <= t[c][1] + 1e-9 <= t[c][2] + 2e-9, (case, c)
+        # year 2 = the 2y window minus the 1y window, for counts
+        w = s["windows"]
+        assert Y[1].tested == w["2y"]["forests_tested"] - w["1y"]["forests_tested"]
+        # capital is charged a full year each year
+        assert math.isclose(Y[0].totals()["capital"][1], Y[1].totals()["capital"][1], rel_tol=1e-9)
+
+
+def test_facility_fit_close_to_event_record():
+    """The person-hours fitted from the summary's marginals cost within 3 % of the event record's exact split."""
+    for case in ("proposed", "conventional", "evaporator"):
+        s = _fixture(case)
+        fit = E.from_facility(s, "1y")
+        ex = dict(s)
+        ex["windows"] = {w: dict(d, use=dict(d["use"], **{"person_min_by." + k: h * 60 for k, h in
+                                                          s["events_person_h"][w].items()}))
+                         for w, d in s["windows"].items()}
+        exact = E.from_facility(ex, "1y")
+        a, b = fit.totals()["labor"][1], exact.totals()["labor"][1]
+        assert abs(a - b) <= 0.03 * b, (case, a, b)
+        # the hours themselves are exact either way (the categories are the ledger's)
+        h = lambda L: sum(ln.hours for ln in L.lines if ln.category == "labor" and ln.role not in ("shop",))
+        assert math.isclose(h(fit), h(exact), rel_tol=1e-4)    # the fixture's split is rounded to 0.001 h
+
+
+def test_facility_steady_year_matches_operations_year():
+    """With the facility ready from day 0 ('ops_check' in child 1's engine), the facility's cost per tested forest is
+    within 15 % of the operations model's year costed the same way (proposed case, year 2, is a steady year)."""
+    s = _fixture("proposed")
+    y2 = E.facility_years(s)[1]
+    ops = E.annual("autonomous")
+    a = sum(v[1] for v in y2.totals().values()) / y2.tested
+    b = sum(v[1] for v in ops.totals().values()) / ops.tested
+    assert abs(a - b) <= 0.15 * b, (a, b)
+
+
+def test_buy_versus_make_on_the_facility_run():
+    s = _fixture("proposed")
+    made = E.from_facility(s, "1y")
+    bought = E.from_facility(s, "1y", route="bought")
+    sub = lambda L, k: sum(ln.mid for ln in L.lines if ln.sub == k)
+    assert sub(bought, "substrates_made") == 0 and sub(made, "substrates_made") > 0
+    n = s["windows"]["1y"]["use"]["carrier"]
+    assert math.isclose(sub(bought, "substrates_bought"), n * S.price("coupon_bought_coated"), rel_tol=1e-9)
+
+
+def test_two_cells_double_the_cell_modules():
+    s = _fixture("evaporator")
+    one = E.from_facility(s, "1y").totals()["capital"][1]
+    s2 = dict(s, config=dict(s["config"], n_cells=2))
+    two = E.from_facility(s2, "1y").totals()["capital"][1]
+    cap = E.bom_capital("Science case + catalyst evaporator")
+    extra = sum((cap[m][0] + cap[m][1]) / 2 / E.LIFE[m] for m in ("growth", "in-situ") if m in cap)
+    assert math.isclose(two - one, extra * 365.25 / E.YEAR_D, rel_tol=1e-6)     # a window is 365.25 days

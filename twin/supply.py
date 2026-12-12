@@ -500,6 +500,7 @@ def used_verdicts(path: Path = ROOT / "sourcing" / "used-candidates.csv", w: flo
     stock and nothing else), less the dud's expected delay (P_DUD x the new lead). ``w`` weights the days (1: the
     station binds, as the cell does; byu-vcl gave idle stations a tenth)."""
     rows = list(csv.DictReader(open(path, newline="")))
+    bq = {b["id"]: b for b in csv.DictReader(open(ROOT / "bom" / "bom.csv", newline=""))}
     best = {}
     for r in rows:
         if r["rank"].strip() != "1" or r["recommend"].strip() not in ("consider", "check-first"):
@@ -527,17 +528,23 @@ def used_verdicts(path: Path = ROOT / "sourcing" / "used-candidates.csv", w: flo
         d = (1 - pd) * (dn - du) - pd * (du + 14.0)   # a dud is found at checkout (2 weeks) and the new lead restarts
         sc = trade_score(s, d, w)
         ok = trade_ok(s, d, w)
+        q = _num(bq.get(bid, {}).get("qty", "")) or 0.0
         out.append(dict(bom_id=bid, item=r["bom_item"], cond=cond, used_usd=round(used, 2), new_mid_usd=round(new, 2),
                         lead_new_d=dn, lead_used_d=du, s=round(s, 3), d=round(d, 1), score=round(sc, 2),
-                        verdict="buy used (check first)" if ok else "buy new", url=r["url"], read_utc=r["read_utc"]))
+                        verdict="buy used (check first)" if ok else "buy new", bom_qty=q,
+                        in_baseline="yes" if q > 0 else "no (an option; qty 0 in bom/bom.csv)",
+                        expected_saving_usd=round(s * new * max(q, 1.0), 0), url=r["url"], read_utc=r["read_utc"]))
+    for o in out:
+        o.setdefault("bom_qty", _num(bq.get(o["bom_id"], {}).get("qty", "")) or 0.0)
+        o.setdefault("in_baseline", "yes" if o["bom_qty"] > 0 else "no (an option; qty 0 in bom/bom.csv)")
     return out
 
 
 def write_used(path_csv: Path = OUT / "used_trade.csv") -> list:
     rows = used_verdicts()
     path_csv.parent.mkdir(parents=True, exist_ok=True)
-    keys = ["bom_id", "item", "cond", "used_usd", "new_mid_usd", "lead_new_d", "lead_used_d", "s", "d", "score",
-            "verdict", "url", "read_utc"]
+    keys = ["bom_id", "item", "bom_qty", "in_baseline", "cond", "used_usd", "new_mid_usd", "lead_new_d", "lead_used_d",
+            "s", "d", "score", "verdict", "expected_saving_usd", "url", "read_utc"]
     with open(path_csv, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore")
         w.writeheader()
