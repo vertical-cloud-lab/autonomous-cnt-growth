@@ -1,0 +1,996 @@
+{
+ "slug": "insitu-probe",
+ "name": "In-situ probe: sheath, pushrod, load cell and drive",
+ "fps": 25,
+ "frames": 3531,
+ "seconds": 141.2,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 1254,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Turn and mill the metal parts",
+   "active": [
+    "probe_spider",
+    "probe_cell_hub",
+    "probe_cell_plate",
+    "probe_push_pad",
+    "probe_frame"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "stock",
+   "title": "Cut the ceramic parts and shear the reeds",
+   "active": [
+    "probe_heat_shield",
+    "reed_clamp",
+    "probe_substrate_post",
+    "reed_active",
+    "reed_reference"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "look",
+   "title": "The quartz sheath with its sample cup",
+   "active": [
+    "probe_sheath"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Set the substrate post in the cup",
+   "active": [
+    "probe_substrate_post",
+    "substrate_insitu"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.762,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_sheath"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "probe_sheath"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 210,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fit",
+   "title": "Fix the reed clamp under the cup",
+   "active": [
+    "reed_clamp"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath"
+   ],
+   "mates": [
+    "probe_sheath"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 234,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Slide the two reeds into the reed clamp",
+   "active": [
+    "reed_active",
+    "reed_reference"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath"
+   ],
+   "mates": [
+    "reed_clamp"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 332,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Slide the heat shield along the sheath",
+   "active": [
+    "probe_heat_shield"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath"
+   ],
+   "mates": [
+    "probe_sheath"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 131,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Fit the spider on the sheath's cold end",
+   "active": [
+    "probe_spider"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath"
+   ],
+   "mates": [
+    "probe_sheath"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 109,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fit",
+   "title": "Slide the sheath into the tube, with the end cap",
+   "active": [
+    "probe_sheath",
+    "probe_substrate_post",
+    "substrate_insitu",
+    "reed_clamp",
+    "reed_active",
+    "reed_reference",
+    "probe_heat_shield",
+    "probe_spider",
+    "reactor_end_cap"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Slide the pushrod into the sheath from the cold end",
+   "active": [
+    "probe_pushrod",
+    "probe_tip"
+   ],
+   "part": 0.993,
+   "mate": 0.998,
+   "part_before_ghosts": 0.679,
+   "mate_before_ghosts": 0.998,
+   "ghosts": [
+    "probe_sheath",
+    "probe_spider",
+    "reactor_end_cap"
+   ],
+   "edge_ghosts": [
+    "reed_active",
+    "reed_reference"
+   ],
+   "mates": [
+    "probe_sheath",
+    "probe_substrate_post",
+    "substrate_insitu"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 771,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fit",
+   "title": "Run the thermocouple beside the sheath",
+   "active": [
+    "probe_thermocouple"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.832,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_heat_shield",
+    "probe_sheath",
+    "probe_spider",
+    "reactor_end_cap"
+   ],
+   "edge_ghosts": [
+    "reed_active",
+    "reed_reference"
+   ],
+   "mates": [
+    "probe_sheath",
+    "probe_substrate_post",
+    "substrate_insitu",
+    "probe_heat_shield",
+    "probe_spider",
+    "probe_tip"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 877,
+   "meets_targets": true
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Put the KF50-to-KF40 reducer on the cap",
+   "active": [
+    "kf_ring1",
+    "probe_reducer_reactor"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.981,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple"
+   ],
+   "mates": [
+    "reactor_end_cap"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 442,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Close the KF40 clamp",
+   "active": [
+    "kf_clamp1"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.906,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_reducer_reactor"
+   ],
+   "edge_ghosts": [
+    "probe_sheath",
+    "probe_pushrod"
+   ],
+   "mates": [
+    "reactor_end_cap",
+    "probe_reducer_reactor",
+    "kf_ring1"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 911,
+   "meets_targets": true
+  },
+  {
+   "step": 14,
+   "kind": "fit",
+   "title": "Put the KF50 tee on the reducer",
+   "active": [
+    "kf_ring2",
+    "probe_kf_tee"
+   ],
+   "part": 0.945,
+   "mate": 1.0,
+   "part_before_ghosts": 0.945,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath"
+   ],
+   "mates": [
+    "probe_thermocouple",
+    "probe_reducer_reactor"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 411,
+   "meets_targets": true
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Close the KF50 clamp",
+   "active": [
+    "kf_clamp2"
+   ],
+   "part": 0.991,
+   "mate": 1.0,
+   "part_before_ghosts": 0.851,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_kf_tee"
+   ],
+   "edge_ghosts": [
+    "probe_sheath",
+    "probe_heat_shield"
+   ],
+   "mates": [
+    "probe_reducer_reactor",
+    "probe_kf_tee"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 411,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Put the second reducer on the tee",
+   "active": [
+    "kf_ring3",
+    "probe_reducer_bellows"
+   ],
+   "part": 0.965,
+   "mate": 1.0,
+   "part_before_ghosts": 0.965,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "probe_kf_tee"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 261,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fit",
+   "title": "Close its KF50 clamp",
+   "active": [
+    "kf_clamp3"
+   ],
+   "part": 0.972,
+   "mate": 1.0,
+   "part_before_ghosts": 0.972,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_sheath",
+    "probe_spider",
+    "probe_pushrod"
+   ],
+   "mates": [
+    "probe_kf_tee",
+    "probe_reducer_bellows"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 412,
+   "meets_targets": true
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Fit the bellows push-pull feedthrough",
+   "active": [
+    "kf_ring4",
+    "probe_bellows"
+   ],
+   "part": 0.902,
+   "mate": 1.0,
+   "part_before_ghosts": 0.879,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_kf_tee",
+    "kf_clamp2"
+   ],
+   "mates": [
+    "probe_reducer_bellows"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 375,
+   "meets_targets": true
+  },
+  {
+   "step": 19,
+   "kind": "fit",
+   "title": "Close the KF40 clamp",
+   "active": [
+    "kf_clamp4"
+   ],
+   "part": 0.995,
+   "mate": 1.0,
+   "part_before_ghosts": 0.864,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_bellows"
+   ],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "kf_ring2",
+    "kf_clamp2"
+   ],
+   "mates": [
+    "probe_reducer_bellows",
+    "probe_bellows",
+    "kf_ring4"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 832,
+   "meets_targets": true
+  },
+  {
+   "step": 20,
+   "kind": "fit",
+   "title": "Put the overload cartridge on the pushrod's end",
+   "active": [
+    "probe_overload_cartridge"
+   ],
+   "part": 0.997,
+   "mate": 1.0,
+   "part_before_ghosts": 0.553,
+   "mate_before_ghosts": 0.124,
+   "ghosts": [
+    "probe_kf_tee"
+   ],
+   "edge_ghosts": [
+    "probe_spider",
+    "probe_bellows"
+   ],
+   "mates": [
+    "probe_pushrod"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 344,
+   "meets_targets": true
+  },
+  {
+   "step": 21,
+   "kind": "fit",
+   "title": "Set the hub on the bellows shaft",
+   "active": [
+    "probe_cell_hub"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.522,
+   "mate_before_ghosts": 0.017,
+   "ghosts": [
+    "probe_kf_tee"
+   ],
+   "edge_ghosts": [
+    "probe_sheath",
+    "probe_spider",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_bellows"
+   ],
+   "mates": [
+    "probe_bellows"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 208,
+   "meets_targets": true
+  },
+  {
+   "step": 22,
+   "kind": "fasten",
+   "title": "Clamp the hub with two screws",
+   "active": [
+    "screw_hub_1",
+    "screw_hub_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.332,
+   "mate_before_ghosts": 0.502,
+   "ghosts": [
+    "probe_cell_hub",
+    "probe_kf_tee"
+   ],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_bellows",
+    "kf_clamp3",
+    "kf_clamp4"
+   ],
+   "mates": [
+    "probe_bellows",
+    "probe_cell_hub"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 961,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 23,
+   "kind": "fit",
+   "title": "Bolt the load cell to its plate and set it on the hub",
+   "active": [
+    "probe_cell_plate",
+    "probe_load_cell",
+    "screw_cell_insitu"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 0.987,
+   "ghosts": [],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "probe_reducer_bellows",
+    "probe_bellows",
+    "kf_ring1",
+    "kf_clamp1",
+    "kf_clamp2",
+    "kf_clamp3",
+    "kf_clamp4"
+   ],
+   "mates": [
+    "probe_overload_cartridge",
+    "probe_cell_hub",
+    "screw_hub_1"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 686,
+   "meets_targets": true
+  },
+  {
+   "step": 24,
+   "kind": "fasten",
+   "title": "Screw the plate's lug to the hub",
+   "active": [
+    "screw_lug_1",
+    "screw_lug_2"
+   ],
+   "part": 0.911,
+   "mate": 1.0,
+   "part_before_ghosts": 0.667,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_cell_plate"
+   ],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "probe_reducer_bellows",
+    "probe_bellows",
+    "kf_ring2",
+    "kf_clamp2",
+    "kf_clamp3",
+    "kf_ring4",
+    "kf_clamp4"
+   ],
+   "mates": [
+    "probe_cell_hub",
+    "probe_cell_plate"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1025,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 25,
+   "kind": "fit",
+   "title": "Close the branch with a reducer",
+   "active": [
+    "kf_ring5",
+    "probe_reducer_branch"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_sheath",
+    "probe_heat_shield",
+    "probe_pushrod",
+    "probe_thermocouple"
+   ],
+   "mates": [
+    "probe_kf_tee"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 256,
+   "meets_targets": true
+  },
+  {
+   "step": 26,
+   "kind": "fit",
+   "title": "Close its KF50 clamp",
+   "active": [
+    "kf_clamp5"
+   ],
+   "part": 0.971,
+   "mate": 1.0,
+   "part_before_ghosts": 0.971,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_spider",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "kf_ring1",
+    "kf_clamp1"
+   ],
+   "mates": [
+    "probe_kf_tee",
+    "probe_reducer_branch"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 451,
+   "meets_targets": true
+  },
+  {
+   "step": 27,
+   "kind": "fit",
+   "title": "Fit the electrical feedthrough on the branch",
+   "active": [
+    "kf_ring6",
+    "probe_feedthrough",
+    "probe_vac_cable",
+    "probe_air_cable"
+   ],
+   "part": 0.969,
+   "mate": 1.0,
+   "part_before_ghosts": 0.969,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple"
+   ],
+   "mates": [
+    "probe_reducer_branch"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 307,
+   "meets_targets": true
+  },
+  {
+   "step": 28,
+   "kind": "fit",
+   "title": "Close the KF40 clamp",
+   "active": [
+    "kf_clamp6"
+   ],
+   "part": 0.981,
+   "mate": 1.0,
+   "part_before_ghosts": 0.981,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "kf_ring1",
+    "kf_clamp1",
+    "kf_ring2",
+    "kf_clamp2"
+   ],
+   "mates": [
+    "probe_reducer_branch",
+    "probe_feedthrough",
+    "kf_ring6"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 881,
+   "meets_targets": true
+  },
+  {
+   "step": 29,
+   "kind": "fit",
+   "title": "Thread the push pad onto the bellows stem",
+   "active": [
+    "probe_push_pad"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_air_cable"
+   ],
+   "mates": [
+    "probe_bellows"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 300,
+   "meets_targets": true
+  },
+  {
+   "step": 30,
+   "kind": "fit",
+   "title": "Fit the return spring",
+   "active": [
+    "probe_return_spring"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_bellows"
+   ],
+   "mates": [
+    "probe_bellows",
+    "probe_push_pad"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 972,
+   "meets_targets": true
+  },
+  {
+   "step": 31,
+   "kind": "fit",
+   "title": "Set the probe frame under the bellows",
+   "active": [
+    "probe_frame"
+   ],
+   "part": 0.977,
+   "mate": 1.0,
+   "part_before_ghosts": 0.977,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "probe_reducer_branch",
+    "probe_feedthrough",
+    "probe_vac_cable",
+    "kf_ring2",
+    "kf_clamp2",
+    "kf_ring5",
+    "kf_clamp5",
+    "kf_ring6",
+    "kf_clamp6"
+   ],
+   "mates": [
+    "probe_bellows"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 141,
+   "meets_targets": true
+  },
+  {
+   "step": 32,
+   "kind": "fasten",
+   "title": "Close the collar on the bellows body",
+   "active": [
+    "screw_collar"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.127,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_frame"
+   ],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_kf_tee",
+    "probe_reducer_branch",
+    "probe_feedthrough",
+    "probe_vac_cable",
+    "probe_load_cell",
+    "kf_clamp2",
+    "kf_clamp3",
+    "kf_ring5",
+    "kf_clamp5",
+    "kf_ring6",
+    "kf_clamp6"
+   ],
+   "mates": [
+    "probe_frame"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 510,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 33,
+   "kind": "fit",
+   "title": "Set the DRV225 drive in the cheeks",
+   "active": [
+    "probe_stage"
+   ],
+   "part": 0.982,
+   "mate": 1.0,
+   "part_before_ghosts": 0.895,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_frame"
+   ],
+   "edge_ghosts": [
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "probe_reducer_branch",
+    "probe_feedthrough",
+    "probe_vac_cable",
+    "kf_ring2",
+    "kf_clamp2",
+    "kf_ring5",
+    "kf_clamp5",
+    "kf_ring6",
+    "kf_clamp6"
+   ],
+   "mates": [
+    "probe_push_pad",
+    "probe_frame"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 134,
+   "meets_targets": true
+  },
+  {
+   "step": 34,
+   "kind": "fasten",
+   "title": "Screw the drive to the frame",
+   "active": [
+    "screw_drv_1",
+    "screw_drv_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.169,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_frame",
+    "probe_stage"
+   ],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_spider",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_kf_tee",
+    "probe_reducer_branch",
+    "probe_vac_cable",
+    "probe_load_cell",
+    "kf_ring1",
+    "kf_clamp1",
+    "kf_ring2",
+    "kf_clamp2",
+    "kf_ring5",
+    "kf_clamp5",
+    "kf_clamp6"
+   ],
+   "mates": [
+    "probe_frame",
+    "probe_stage"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 902,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 35,
+   "kind": "fit",
+   "title": "Plug the thermocouple into its jack",
+   "active": [
+    "probe_tc_jack",
+    "probe_tc_leads"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "probe_kf_tee"
+   ],
+   "edge_ghosts": [
+    "reactor_end_cap",
+    "probe_pushrod",
+    "probe_thermocouple",
+    "probe_reducer_reactor",
+    "probe_bellows",
+    "kf_ring1",
+    "kf_clamp1"
+   ],
+   "mates": [
+    "probe_thermocouple",
+    "probe_kf_tee",
+    "probe_vac_cable",
+    "probe_load_cell"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 400,
+   "meets_targets": true
+  },
+  {
+   "step": 36,
+   "kind": "look",
+   "title": "Dry run before any heat",
+   "active": [
+    "probe_kf_tee",
+    "probe_bellows",
+    "probe_stage",
+    "reactor_end_cap"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The in-situ probe, ready for its first dry run"
+  }
+ ],
+ "source": "design/mechanical/cad/model.py",
+ "instructions": "design/mechanical/dfx-review.md section 5 (insertion paths)",
+ "steps_meeting_targets": "36 of 36"
+}

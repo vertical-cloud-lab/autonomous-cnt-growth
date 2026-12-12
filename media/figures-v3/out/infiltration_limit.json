@@ -1,0 +1,91 @@
+{
+ "title": "With the preheater off, 2 mm forests fill evenly to 882 °C; hot-wall furnaces, to 755 °C",
+ "tag": "SIMULATED, infiltration model calibrated on BYU data (run 7)",
+ "size": "full",
+ "name": "infiltration_limit",
+ "replaces": "299882d:simulation/infiltration/out/fig_fill_map.png",
+ "scene": "11",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/infiltration/out/map_tortuosity.json",
+   "what": "T_max_for_fill_0p9_C and fill_at_seal, 3 reactor options x tortuosity 0.54, 1, 4.4; 11 heights x 11 temperatures"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/infiltration/out/maps.json",
+   "what": "central fill maps (tortuosity 1), checked to give the same boundary"
+  }
+ ],
+ "numbers": {
+  "height_mm": [
+   0.05,
+   0.0723,
+   0.1046,
+   0.1512,
+   0.2187,
+   0.3162,
+   0.4573,
+   0.6613,
+   0.9564,
+   1.383,
+   2.0
+  ],
+  "T_max_C_tau1": {
+   "preheater off": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    984.2,
+    960.9,
+    939.3,
+    920.6,
+    904.7,
+    891.8,
+    882.3
+   ],
+   "preheater on": [
+    840.6,
+    841.8,
+    844.2,
+    847.7,
+    851.6,
+    855.1,
+    857.9,
+    859.4,
+    859.4,
+    858.1,
+    856.3
+   ],
+   "hot-wall furnace": [
+    834.2,
+    832.8,
+    831.5,
+    830.1,
+    828.0,
+    824.6,
+    817.5,
+    807.6,
+    794.0,
+    776.7,
+    755.4
+   ]
+  },
+  "preheater_off_2mm_C": {
+   "tau_1": 882.3,
+   "tau_4p4": 810.8,
+   "tau_0p54": 914.7
+  },
+  "hot_wall_2mm_C": 755.4,
+  "preheater_on_2mm_C": 856.3,
+  "saturated_note": "1000 C means a fill of 0.9 or more still at the map's top, 1000 C"
+ },
+ "notes": "Fill = fill fraction when the top of the forest seals (1 = uniform), 300 um-class BYU forest parameters, 86 kPa, central inputs; 'evenly' means 0.9 or more. Shaded: the forest's gas tortuosity from 0.54 to 4.4 (BYU's two measurements disagree; README item 4). The narration's 'about 880 degrees, give or take 50' matches 882 C (811 to 915 C over that range). Preheater on is the MTI tube at 1.5 s hot; hot-wall furnace is BYU-like. data/infiltration_limit.csv holds the plotted values.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "777b1c5",
+ "checks": "pass"
+}

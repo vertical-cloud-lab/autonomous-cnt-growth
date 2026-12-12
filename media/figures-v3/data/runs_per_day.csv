@@ -1,0 +1,6 @@
+case,minutes_per_run_min,runs_per_day_24h,source
+design estimate (S8),35.00,41.1,sizing S8 at main: step times summed
+utilities model (run 5),41.92,34.4,run 5's cycle with its lumped stage
+"thermal model, pick at 100 °C",51.84,27.8,run 5's cycle with run 1's cool-down to 100 C
+"thermal model, pick at 50 °C",71.35,20.2,run 5's cycle with run 1's cool-down to 50 C
+REQ-310 limit,45.00,32.0,requirements.yaml REQ-310

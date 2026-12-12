@@ -1,0 +1,793 @@
+{
+ "slug": "imaging-mounts",
+ "name": "Imaging mounts: camera, backlight and purged viewports",
+ "fps": 25,
+ "frames": 2842,
+ "seconds": 113.7,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 1639,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Turn the purge spacers and filter cell; mill the bracket",
+   "active": [
+    "purge_spacer_cam",
+    "purge_spacer_bl",
+    "filter_cell",
+    "backlight_bracket"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Put the camera-side purge spacer on the port",
+   "active": [
+    "gasket_cam_port",
+    "purge_spacer_cam",
+    "cf_stud_cam_port_1",
+    "cf_stud_cam_port_2",
+    "cf_stud_cam_port_3",
+    "cf_stud_cam_port_4",
+    "cf_stud_cam_port_5",
+    "cf_stud_cam_port_6"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.823,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "port_flange_cam"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "port_flange_top"
+   ],
+   "mates": [
+    "port_flange_cam"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 391,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fasten",
+   "title": "Nut the studs behind the port flange",
+   "active": [
+    "cf_nut_cam_port_1",
+    "cf_nut_cam_port_2",
+    "cf_nut_cam_port_3",
+    "cf_nut_cam_port_4",
+    "cf_nut_cam_port_5",
+    "cf_nut_cam_port_6"
+   ],
+   "part": 0.886,
+   "mate": 1.0,
+   "part_before_ghosts": 0.785,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "port_flange_cam"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "port_flange_bl"
+   ],
+   "mates": [
+    "port_flange_cam",
+    "cf_stud_cam_port_1",
+    "cf_stud_cam_port_2",
+    "cf_stud_cam_port_3",
+    "cf_stud_cam_port_4",
+    "cf_stud_cam_port_5",
+    "cf_stud_cam_port_6"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1932,
+   "meets_targets": true,
+   "count": 0
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Fit the camera viewport",
+   "active": [
+    "gasket_cam_vp",
+    "viewport_cam",
+    "window_cam"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "port_flange_top"
+   ],
+   "mates": [
+    "purge_spacer_cam",
+    "cf_stud_cam_port_1",
+    "cf_stud_cam_port_2",
+    "cf_stud_cam_port_3",
+    "cf_stud_cam_port_4",
+    "cf_stud_cam_port_6"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 453,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fasten",
+   "title": "Bolt the viewport to the spacer",
+   "active": [
+    "cf_bolt_cam_vp_1",
+    "cf_bolt_cam_vp_2",
+    "cf_bolt_cam_vp_3",
+    "cf_bolt_cam_vp_4",
+    "cf_bolt_cam_vp_5",
+    "cf_bolt_cam_vp_6"
+   ],
+   "part": 0.952,
+   "mate": 1.0,
+   "part_before_ghosts": 0.426,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "purge_spacer_cam",
+    "viewport_cam"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid"
+   ],
+   "mates": [
+    "purge_spacer_cam",
+    "gasket_cam_vp",
+    "viewport_cam"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1064,
+   "meets_targets": true,
+   "count": 6
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Put the backlight-side purge spacer on the port",
+   "active": [
+    "gasket_bl_port",
+    "purge_spacer_bl",
+    "cf_stud_bl_port_1",
+    "cf_stud_bl_port_2",
+    "cf_stud_bl_port_3",
+    "cf_stud_bl_port_4",
+    "cf_stud_bl_port_5",
+    "cf_stud_bl_port_6"
+   ],
+   "part": 0.919,
+   "mate": 1.0,
+   "part_before_ghosts": 0.919,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "lid"
+   ],
+   "mates": [
+    "port_flange_bl"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 391,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fasten",
+   "title": "Nut the studs behind the port flange",
+   "active": [
+    "cf_nut_bl_port_1",
+    "cf_nut_bl_port_2",
+    "cf_nut_bl_port_3",
+    "cf_nut_bl_port_4",
+    "cf_nut_bl_port_5",
+    "cf_nut_bl_port_6"
+   ],
+   "part": 0.915,
+   "mate": 1.0,
+   "part_before_ghosts": 0.778,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "port_flange_bl"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "port_flange_cam",
+    "purge_spacer_cam"
+   ],
+   "mates": [
+    "port_flange_bl",
+    "cf_stud_bl_port_1",
+    "cf_stud_bl_port_2",
+    "cf_stud_bl_port_3",
+    "cf_stud_bl_port_4",
+    "cf_stud_bl_port_5",
+    "cf_stud_bl_port_6"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1932,
+   "meets_targets": true,
+   "count": 0
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Fit the backlight viewport",
+   "active": [
+    "gasket_bl_vp",
+    "viewport_bl",
+    "window_bl"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "port_flange_top"
+   ],
+   "mates": [
+    "purge_spacer_bl",
+    "cf_stud_bl_port_1",
+    "cf_stud_bl_port_2",
+    "cf_stud_bl_port_3",
+    "cf_stud_bl_port_4",
+    "cf_stud_bl_port_6"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 453,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fasten",
+   "title": "Bolt the viewport to the spacer",
+   "active": [
+    "cf_bolt_bl_vp_1",
+    "cf_bolt_bl_vp_2",
+    "cf_bolt_bl_vp_3",
+    "cf_bolt_bl_vp_4",
+    "cf_bolt_bl_vp_5",
+    "cf_bolt_bl_vp_6"
+   ],
+   "part": 0.949,
+   "mate": 1.0,
+   "part_before_ghosts": 0.434,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "purge_spacer_bl",
+    "viewport_bl"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid"
+   ],
+   "mates": [
+    "purge_spacer_bl",
+    "gasket_bl_vp",
+    "viewport_bl"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1064,
+   "meets_targets": true,
+   "count": 6
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Fit the top viewport",
+   "active": [
+    "gasket_top",
+    "viewport_top",
+    "window_top"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "purge_spacer_bl"
+   ],
+   "mates": [
+    "port_flange_top"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 404,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fasten",
+   "title": "Bolt the top viewport",
+   "active": [
+    "cf_bolt_top_1",
+    "cf_bolt_top_2",
+    "cf_bolt_top_3",
+    "cf_bolt_top_4",
+    "cf_bolt_top_5",
+    "cf_bolt_top_6",
+    "cf_nut_top_1",
+    "cf_nut_top_2",
+    "cf_nut_top_3",
+    "cf_nut_top_4",
+    "cf_nut_top_5",
+    "cf_nut_top_6"
+   ],
+   "part": 0.905,
+   "mate": 1.0,
+   "part_before_ghosts": 0.401,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "port_flange_top",
+    "viewport_top"
+   ],
+   "edge_ghosts": [
+    "base_flange",
+    "lid",
+    "purge_spacer_cam",
+    "purge_spacer_bl"
+   ],
+   "mates": [
+    "port_flange_top",
+    "gasket_top",
+    "viewport_top"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 980,
+   "meets_targets": true,
+   "count": 6
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Load the filter cell",
+   "active": [
+    "bandpass_filter",
+    "kg3_filter"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.494,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "filter_cell"
+   ],
+   "edge_ghosts": [
+    "lid",
+    "purge_spacer_cam"
+   ],
+   "mates": [
+    "filter_cell"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 396,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Lock the filters in",
+   "active": [
+    "retaining_ring"
+   ],
+   "part": 0.617,
+   "mate": 1.0,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "bandpass_filter",
+    "filter_cell"
+   ],
+   "edge_ghosts": [
+    "lid",
+    "purge_spacer_cam"
+   ],
+   "mates": [
+    "filter_cell",
+    "bandpass_filter",
+    "kg3_filter"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1759,
+   "meets_targets": false
+  },
+  {
+   "step": 14,
+   "kind": "fit",
+   "title": "Set the camera's base on the deck",
+   "active": [
+    "base_cam"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 15,
+   "kind": "fasten",
+   "title": "Bolt the base down",
+   "active": [
+    "deck_screw_cam_1",
+    "deck_screw_cam_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.791,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "base_cam"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "base_cam"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 459,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Fix the post holder to the base",
+   "active": [
+    "post_holder_cam",
+    "base_screw_cam"
+   ],
+   "part": 0.98,
+   "mate": 1.0,
+   "part_before_ghosts": 0.98,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "base_cam"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 440,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fit",
+   "title": "Drop the post and lens clamp in",
+   "active": [
+    "post_cam",
+    "clamp_setscrew",
+    "lens_clamp"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.802,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "post_holder_cam"
+   ],
+   "edge_ghosts": [
+    "port_flange_cam",
+    "gasket_cam_port",
+    "purge_spacer_cam",
+    "gasket_cam_vp",
+    "viewport_cam",
+    "filter_cell",
+    "bandpass_filter",
+    "kg3_filter",
+    "retaining_ring",
+    "cf_bolt_cam_vp_2",
+    "cf_bolt_cam_vp_6"
+   ],
+   "mates": [
+    "post_holder_cam"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 364,
+   "meets_targets": true
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Thread the lens onto the filter cell",
+   "active": [
+    "telecentric_lens"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.984,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "lid",
+    "lens_clamp",
+    "post_cam"
+   ],
+   "mates": [
+    "filter_cell",
+    "bandpass_filter",
+    "lens_clamp"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 636,
+   "meets_targets": true
+  },
+  {
+   "step": 19,
+   "kind": "fit",
+   "title": "Screw the camera onto the lens",
+   "active": [
+    "camera"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "telecentric_lens",
+    "lens_clamp"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 317,
+   "meets_targets": true
+  },
+  {
+   "step": 20,
+   "kind": "fit",
+   "title": "Close the clamp's split rings on the lens",
+   "active": [
+    "lens_clamp_caps"
+   ],
+   "part": 0.98,
+   "mate": 1.0,
+   "part_before_ghosts": 0.866,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "telecentric_lens"
+   ],
+   "edge_ghosts": [
+    "lid",
+    "post_cam"
+   ],
+   "mates": [
+    "telecentric_lens",
+    "camera",
+    "lens_clamp"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 676,
+   "meets_targets": true
+  },
+  {
+   "step": 21,
+   "kind": "fit",
+   "title": "Set the backlight's base on the deck",
+   "active": [
+    "base_bl"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 22,
+   "kind": "fasten",
+   "title": "Bolt the base down",
+   "active": [
+    "deck_screw_bl_1",
+    "deck_screw_bl_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.791,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "base_bl"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "base_bl"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 461,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 23,
+   "kind": "fit",
+   "title": "Fix the post holder and post",
+   "active": [
+    "post_holder_bl",
+    "base_screw_bl",
+    "post_bl"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "base_flange",
+    "port_flange_bl",
+    "stage_posts",
+    "gasket_bl_port",
+    "purge_spacer_bl",
+    "gasket_bl_vp",
+    "viewport_bl",
+    "cf_stud_bl_port_3",
+    "cf_nut_bl_port_2",
+    "cf_nut_bl_port_3",
+    "cf_bolt_bl_vp_3",
+    "cf_bolt_bl_vp_4"
+   ],
+   "mates": [
+    "base_bl"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 337,
+   "meets_targets": true
+  },
+  {
+   "step": 24,
+   "kind": "fit",
+   "title": "Screw the bracket onto the post's stud",
+   "active": [
+    "backlight_bracket"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "base_flange",
+    "port_flange_bl",
+    "stage_posts",
+    "gasket_bl_port",
+    "purge_spacer_bl",
+    "gasket_bl_vp",
+    "viewport_bl",
+    "cf_stud_bl_port_3",
+    "cf_stud_bl_port_4",
+    "cf_nut_bl_port_3",
+    "cf_nut_bl_port_4",
+    "cf_bolt_bl_vp_3",
+    "cf_bolt_bl_vp_4"
+   ],
+   "mates": [
+    "post_bl"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 146,
+   "meets_targets": true
+  },
+  {
+   "step": 25,
+   "kind": "fit",
+   "title": "Set the backlight on the bracket",
+   "active": [
+    "backlight",
+    "bracket_nut_1",
+    "bracket_nut_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "lid",
+    "port_flange_top",
+    "viewport_top",
+    "cf_bolt_top_5",
+    "cf_bolt_top_6"
+   ],
+   "mates": [
+    "backlight_bracket"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 370,
+   "meets_targets": true
+  },
+  {
+   "step": 26,
+   "kind": "fasten",
+   "title": "Screw the light to the bracket",
+   "active": [
+    "bracket_screw_1",
+    "bracket_screw_2"
+   ],
+   "part": 0.958,
+   "mate": 1.0,
+   "part_before_ghosts": 0.228,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "backlight",
+    "backlight_bracket"
+   ],
+   "edge_ghosts": [
+    "post_bl"
+   ],
+   "mates": [
+    "backlight",
+    "backlight_bracket",
+    "bracket_nut_1",
+    "bracket_nut_2"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1356,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 27,
+   "kind": "look",
+   "title": "Line of sight: backlight, cell, lens, camera",
+   "active": [
+    "camera",
+    "telecentric_lens",
+    "viewport_cam",
+    "viewport_bl",
+    "backlight"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The imaging mounts, ready to align"
+  }
+ ],
+ "source": "design/in-situ/cad/model.py",
+ "instructions": "design/in-situ/bom.csv notes (C7, C11, C15, C17, C24 to C28, C31)",
+ "steps_meeting_targets": "26 of 27"
+}

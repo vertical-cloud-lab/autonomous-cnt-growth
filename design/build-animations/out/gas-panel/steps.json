@@ -1,0 +1,612 @@
+{
+ "slug": "gas-panel",
+ "name": "Gas panel: plate, valves, MFCs and tubing",
+ "fps": 25,
+ "frames": 2222,
+ "seconds": 88.9,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 1698,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Machine the gas panel plate",
+   "active": [
+    "gas_panel"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Bolt the two T-slot posts to the deck",
+   "active": [
+    "gas_panel_posts"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fit",
+   "title": "Hang the plate on the posts",
+   "active": [
+    "gas_panel"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "gas_panel_posts"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 26,
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fasten",
+   "title": "Screw the plate to the posts and back rail",
+   "active": [
+    "m6_0",
+    "m6_1",
+    "m6_2",
+    "m6_3",
+    "m6_4",
+    "m6_5",
+    "m6_6",
+    "m6_7",
+    "m6_8"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.169,
+   "mate_before_ghosts": 0.75,
+   "ghosts": [
+    "deck",
+    "gas_panel",
+    "gas_panel_posts"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "gas_panel_posts",
+    "gas_panel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 163,
+   "meets_targets": true,
+   "count": 9
+  },
+  {
+   "step": 5,
+   "kind": "fit",
+   "title": "Set the machined spacers on the plate",
+   "active": [
+    "gas_spacers",
+    "gas_spacers_mfc",
+    "gas_spacers_hv"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "gas_panel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 63,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Fit the diaphragm valves, flow arrows down",
+   "active": [
+    "gas_valves",
+    "gas_valves_sw",
+    "gas_valves_no"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel"
+   ],
+   "mates": [
+    "gas_spacers"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 238,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Fit the five mass flow controllers",
+   "active": [
+    "mfc_c2h4",
+    "mfc_h2",
+    "mfc_o2mix",
+    "mfc_he",
+    "mfc_ar"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "gas_spacers",
+    "gas_valves",
+    "gas_valves_sw"
+   ],
+   "mates": [
+    "gas_spacers_mfc"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 196,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Fit the lockable valves and filters on top",
+   "active": [
+    "gas_manual_valves",
+    "gas_filters"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "mfc_c2h4",
+    "mfc_h2",
+    "mfc_o2mix"
+   ],
+   "mates": [
+    "gas_spacers_hv"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 158,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fasten",
+   "title": "Screw the valves on from behind",
+   "active": [
+    "m5_0",
+    "m5_1",
+    "m5_2",
+    "m5_3",
+    "m5_4",
+    "m5_5",
+    "m5_6",
+    "m5_7",
+    "m5_8",
+    "m5_9",
+    "m5_10",
+    "m5_11",
+    "m5_12",
+    "m5_13",
+    "m5_14",
+    "m5_15",
+    "m5_16",
+    "m5_17",
+    "m5_18",
+    "m5_19",
+    "m5_20",
+    "m5_21",
+    "m5_22",
+    "m5_23",
+    "m5_24",
+    "m5_25",
+    "m5_26",
+    "m5_27",
+    "m5_28",
+    "m5_29",
+    "m5_30",
+    "m5_31",
+    "m5_32",
+    "m5_33",
+    "m5_34",
+    "m5_35",
+    "m5_36",
+    "m5_37",
+    "m5_38",
+    "m5_39"
+   ],
+   "part": 0.955,
+   "mate": 1.0,
+   "part_before_ghosts": 0.748,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "gas_panel"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "gas_panel",
+    "gas_spacers",
+    "gas_spacers_hv",
+    "gas_valves",
+    "gas_valves_sw",
+    "gas_valves_no",
+    "gas_manual_valves"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 2469,
+   "meets_targets": true,
+   "count": 40
+  },
+  {
+   "step": 10,
+   "kind": "fasten",
+   "title": "Screw the MFCs on from behind",
+   "active": [
+    "s832_0",
+    "s832_1",
+    "s832_2",
+    "s832_3",
+    "s832_4",
+    "s832_5",
+    "s832_6",
+    "s832_7",
+    "s832_8",
+    "s832_9"
+   ],
+   "part": 0.758,
+   "mate": 1.0,
+   "part_before_ghosts": 0.472,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "gas_panel"
+   ],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_spacers",
+    "gas_valves",
+    "gas_valves_no",
+    "gas_filters",
+    "m5_32"
+   ],
+   "mates": [
+    "gas_panel",
+    "gas_spacers_mfc",
+    "mfc_c2h4",
+    "mfc_h2",
+    "mfc_o2mix",
+    "mfc_he",
+    "mfc_ar"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 845,
+   "meets_targets": true,
+   "count": 10
+  },
+  {
+   "step": 11,
+   "kind": "fit",
+   "title": "Fit check valves, tees, the cross and MFC connectors",
+   "active": [
+    "gas_check_valves",
+    "gas_tees",
+    "gas_cross",
+    "gas_mfc_connectors"
+   ],
+   "part": 0.946,
+   "mate": 1.0,
+   "part_before_ghosts": 0.946,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "gas_filters",
+    "m6_5"
+   ],
+   "mates": [
+    "mfc_c2h4",
+    "mfc_h2",
+    "mfc_he",
+    "mfc_ar"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 120,
+   "meets_targets": true
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Mount the purge metering valve in its channel",
+   "active": [
+    "gas_brackets",
+    "gas_metering_valve",
+    "screws_m5x16",
+    "nuts_m5"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_spacers",
+    "gas_spacers_mfc",
+    "gas_valves",
+    "mfc_he",
+    "mfc_ar",
+    "s832_6",
+    "s832_7"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Set the run valve V8 on its base plate",
+   "active": [
+    "gas_spacers_deck",
+    "screws_m5x8",
+    "screws_m5x16_deck",
+    "gas_valves_deck"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 14,
+   "kind": "fit",
+   "title": "Fit the vent angle, bulkhead and vent valve V9",
+   "active": [
+    "gas_brackets_deck",
+    "screws_m5x12_deck",
+    "gas_bulkhead",
+    "gas_valves_no_deck",
+    "screws_m5x18"
+   ],
+   "part": 0.995,
+   "mate": null,
+   "part_before_ghosts": 0.995,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Fit the run/vent tee and the feed into the inlet",
+   "active": [
+    "gas_tees_deck",
+    "gas_kf_adapter",
+    "gas_kf_ring",
+    "gas_kf_clamp"
+   ],
+   "part": 0.994,
+   "mate": null,
+   "part_before_ghosts": 0.994,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "gas_spacers",
+    "gas_valves",
+    "gas_valves_sw",
+    "gas_tees",
+    "gas_mfc_connectors",
+    "m5_7"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Cut, bend and fit the column tubes",
+   "active": [
+    "lines_columns"
+   ],
+   "part": 0.924,
+   "mate": 0.998,
+   "part_before_ghosts": 0.912,
+   "mate_before_ghosts": 0.952,
+   "ghosts": [
+    "gas_brackets",
+    "mfc_c2h4"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "gas_valves",
+    "gas_valves_sw",
+    "gas_valves_no",
+    "gas_manual_valves",
+    "gas_filters",
+    "gas_check_valves",
+    "gas_tees",
+    "gas_cross",
+    "gas_metering_valve",
+    "gas_mfc_connectors"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 2410,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fit",
+   "title": "Run the header along the bottom",
+   "active": [
+    "lines_header"
+   ],
+   "part": 0.974,
+   "mate": 0.988,
+   "part_before_ghosts": 0.835,
+   "mate_before_ghosts": 0.957,
+   "ghosts": [
+    "gas_bulkhead",
+    "gas_cross",
+    "gas_tees",
+    "gas_tees_deck",
+    "gas_valves_deck",
+    "gas_valves_sw"
+   ],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "gas_spacers",
+    "gas_spacers_mfc",
+    "gas_valves",
+    "mfc_c2h4",
+    "mfc_h2",
+    "mfc_o2mix",
+    "mfc_he",
+    "mfc_ar",
+    "gas_mfc_connectors",
+    "s832_4",
+    "lines_columns"
+   ],
+   "mates": [
+    "gas_check_valves",
+    "gas_tees",
+    "gas_cross",
+    "gas_valves_deck",
+    "gas_valves_no_deck",
+    "gas_bulkhead",
+    "gas_tees_deck"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1465,
+   "meets_targets": true
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Run the feed and vent lines on the deck",
+   "active": [
+    "lines_feed"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.832,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "gas_kf_adapter",
+    "gas_tees_deck",
+    "gas_valves_deck"
+   ],
+   "edge_ghosts": [
+    "gas_panel_posts",
+    "gas_panel",
+    "gas_spacers",
+    "gas_valves",
+    "gas_valves_sw",
+    "gas_check_valves",
+    "gas_tees",
+    "gas_mfc_connectors",
+    "gas_brackets_deck",
+    "screws_m5x12_deck",
+    "gas_bulkhead",
+    "gas_kf_clamp",
+    "m5_5",
+    "m5_6",
+    "m5_7",
+    "m5_14",
+    "m5_20",
+    "m5_23",
+    "m6_3",
+    "lines_columns",
+    "lines_header"
+   ],
+   "mates": [
+    "gas_valves_deck",
+    "gas_tees_deck",
+    "gas_kf_adapter",
+    "lines_header"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 748,
+   "meets_targets": true
+  },
+  {
+   "step": 19,
+   "kind": "look",
+   "title": "Leak check: argon pressure decay",
+   "active": [
+    "gas_panel",
+    "gas_valves_deck",
+    "mfc_c2h4",
+    "mfc_ar"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The gas panel, ready for its cylinders"
+  }
+ ],
+ "source": "design/growth/cad/groups/gas.py",
+ "instructions": "design/growth/build/ASSEMBLY.md steps 5, 16, 17, 18",
+ "steps_meeting_targets": "19 of 19"
+}

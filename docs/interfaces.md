@@ -37,7 +37,7 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open** | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
-| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
+| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat; fix proposed and checked in the robot cell (DEC-714: load shuttle), not yet in the mechanical model | mechanical with robotics |
 | IF-18 | Loading the at-line nanoindenter (KLA G200X) | **open** (not scripted): tray slides out horizontally, manual lid and lock, no API | mechanical with robotics |
 | IF-19 | The furnace lid's sweep | **open** (not scripted): 573.9 mm high during the swing; 442.7 to 500.5 mm deep at rest, up to 110.5 mm behind the base | robotics with growth |
 | IF-21 | Robot loading and gas at the NETZSCH TMA (option M92) | **open** (not scripted): hoist motorized, swivel by hand, 33 deg loading corridor | mechanical with robotics and safety |
@@ -227,6 +227,16 @@ z-stage's travel sets how far); (b) a side-entry place: the robot slides the car
 under the parked punch, which needs finger clearance at the seat; (c) a hand-off pad beside the
 station and a short move by the station's own stage. The carrier format (IF-01) decides the seat.
 **Owner:** mechanical, with robotics re-planning the place.
+
+**Proposed fix, checked in the robot cell (PR 70, DEC-714, DEC-713; agent-proposed, not accepted):** option (c)
+with the seat itself moving: the specimen seat rides a Zaber X-LSM150A (152.4 mm travel) between the test
+position under the punch (y = 470 mm) and a load position 130 mm toward the robot (y = 600 mm). The station
+moves 130 mm along -y, its base plate grows to 600 x 450 mm, and the seat's top stays at 956.0 mm. The robot
+docks 250 mm farther from the enclosure's front than before, so its upper arm cannot reach the front's posts.
+[`design/robotics/cell/`](../design/robotics/cell/README.md) checks the place exactly (python-fcl, 1.5 mm, every
+sample) and in MuJoCo; planting the fault (no shuttle) makes that check fail. IF-17 stays open until the
+mechanical model adopts the shuttle: `check_interfaces.py` still checks the mechanical model's `transfer`
+configuration, which has the seat under the punch.
 
 ### IF-18 Loading the at-line nanoindenter (not scripted)
 

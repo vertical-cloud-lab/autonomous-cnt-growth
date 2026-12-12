@@ -1,0 +1,56 @@
+{
+ "title": "Of the 171 °C between thermocouple and coupon, 139 °C falls across a 1.35 mm gas gap",
+ "tag": "SIMULATED, CalculiX thermal model of the cell (run 1), not validated",
+ "size": "full",
+ "name": "thermal_cut_950",
+ "replaces": "299882d:simulation/thermal-fea/out/figures/cut_h2ar60_950_bare.png",
+ "scene": "9",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json",
+   "what": "mesh hash, set point, substrate.center 778.6 C, every part's max/min (the cut is checked inside them), VP_GLASS max 90.0, STAGE_FLANGE max 74.4"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/README.md",
+   "what": "row T1a: 171 K at 950 C, 779 C at the coupon center, most of the drop across the 1.35 mm gas gap; recess floor 945 C, carrier underside 809 C"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/cell/run.py",
+   "what": "re-run of h2ar60_950_bare, coarse (field files are gitignored); reproduced exactly"
+  },
+  {
+   "commit": "file",
+   "path": "data/thermal_cut_950_points.csv and data/thermal_cut_950_triangles.csv",
+   "what": "the x = 0 cut of the re-run's field (y, z in mm; T in C; part per triangle)"
+  }
+ ],
+ "numbers": {
+  "set_point_C": 950.0,
+  "coupon_center_C": 778.6,
+  "offset_C": 171.4,
+  "recess_floor_center_C": 945.0,
+  "carrier_underside_center_C": 805.6,
+  "drop_across_gap_C": 139.4,
+  "share_across_gap": 0.813,
+  "gap_mm": 1.35,
+  "title_offset_C": 171,
+  "title_gap_drop_C": 139,
+  "glass_max_C": 90.0,
+  "stage_flange_max_C": 74.4,
+  "heater_W": 124.03,
+  "mesh_hash": "72bb4f7991a2",
+  "nodes": 60271,
+  "cut_points": 2253,
+  "cut_triangles": 4230
+ },
+ "notes": "Field re-run from 299882d: mesh 72bb4f7991a2 (60,271 nodes), .dat byte-identical (heater 124.0258 W), every part's max/min/mean equal to the committed JSON. Values at the cut's center line (y = 0): recess floor 945.0 C, carrier underside 805.6 C, coupon 778.6 C; the title's 171 and 139 are differences of the labeled, rounded values. The README states 809 C for the carrier underside; this coarse-mesh field gives 805.5 C there (the nearest 3-D node, 0.97 mm off the axis, is 805.4 C), so the gap's drop is 139 to 140 K against the README's 136 K. The offset rests on two unmeasured assumptions (README section 8): the heating layer spans only the recess radius (9.15 mm) and contacts are perfect. Filling the recess brings the coupon to 869.5 C (medium mesh), 888.7 C with a Mo carrier; a Mo carrier alone, 811.5 C (not on the figure). Left: the cut's solid parts in gray, to locate the stage (no temperatures). Right: inferno over 600 to 960 C (the lowest value in view is 613 C, the carrier's ends), solids plus the gas inside the recess only; temperatures are labeled, so there is no color bar. The old figure's 20 to 150 C panel (walls, glass, seals) is dropped: glass 90.0 C max, stage flange 74.4 C max, PEEK connector 109.9 C (README T2).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "777b1c5",
+ "checks": "pass"
+}

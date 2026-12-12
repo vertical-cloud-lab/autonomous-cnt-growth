@@ -1,0 +1,347 @@
+{
+ "phases": [
+  {
+   "key": "1_coupon",
+   "secs": 6.0,
+   "title": "A 20 mm silicon coupon, coated with catalyst, sits on a quartz carrier over the heater",
+   "tag_left": "RENDER of the growth cell CAD, cut away",
+   "tag_right": null
+  },
+  {
+   "key": "2_heatup",
+   "secs": 9.0,
+   "title": "Heat-up: the heater reaches 950 °C in 9.3 min; the coupon settles 171 °C cooler",
+   "tag_left": "RENDER, CAD cut away",
+   "tag_right": "SIMULATED, thermal FEA"
+  },
+  {
+   "key": "3_gas",
+   "secs": 7.0,
+   "title": "Gas on: at 1200 sccm the gas spends 0.66 s near 750 °C in the preheater, short of 1 s",
+   "tag_left": "RENDER; gas parcels illustrative",
+   "tag_right": "SIMULATED, CFD run 2"
+  },
+  {
+   "key": "4_growth",
+   "secs": 10.0,
+   "title": "Growth: nanotubes start on the catalyst and the forest rises about 1 mm in 4 min",
+   "tag_left": "RENDER; height drawn ×5",
+   "tag_right": "SIMULATED, illustrative model"
+  },
+  {
+   "key": "5_imaging",
+   "secs": 8.0,
+   "title": "The side camera reads the forest's height from its silhouette; REQ-401 asks for 2 µm",
+   "tag_left": "RENDER; height drawn ×5",
+   "tag_right": "SIMULATED, illustrative model"
+  },
+  {
+   "key": "6_termination",
+   "secs": 7.0,
+   "title": "Growth slows as catalyst particles die; the gas goes off at 10 min, at 1.51 mm",
+   "tag_left": "RENDER; height drawn ×5",
+   "tag_right": "SIMULATED, illustrative model"
+  },
+  {
+   "key": "7_cooldown",
+   "secs": 9.0,
+   "title": "Cool-down in argon: the coupon falls to 129 °C in 17.2 min, when the robot may pick it",
+   "tag_left": "RENDER, CAD cut away",
+   "tag_right": "SIMULATED, thermal FEA"
+  },
+  {
+   "key": "8_pickup",
+   "secs": 9.0,
+   "title": "The robot's fork lifts the carrier out; picking at 129 °C keeps a run to 45 min",
+   "tag_left": "RENDER; front of cell cut away",
+   "tag_right": "SIMULATED, FEA plus sizing S8"
+  },
+  {
+   "key": "9_indent",
+   "secs": 10.0,
+   "title": "At-line test: the punch squashes the forest; the model predicts 0.58 MPa, Lu 2012 measured 0.50 to 0.60",
+   "tag_left": "RENDER of the at-line station CAD",
+   "tag_right": "SIMULATED vs. Lu 2012 data"
+  }
+ ],
+ "fps": 25,
+ "forest_drawn_x": 5.0,
+ "numbers": {
+  "run_min": {
+   "100.0": 51.8,
+   "50.0": 71.4,
+   "129.0": 45.0
+  },
+  "t_ramp_s": 556.8,
+  "t_set_c": 950.0,
+  "coupon_steady_c": 778.6,
+  "offset_c": 171.39999999999998,
+  "pick_T_c": 129.0,
+  "pick_t_min": 17.2,
+  "growth": {
+   "beta_um_s": 8.0,
+   "tau_s": 200.0,
+   "t0_s": 30.0
+  },
+  "t_gas_off_s": 600.0,
+  "h_end_um": 1507.4490866002584,
+  "s8": [
+   [
+    "robot load, gate valve shut",
+    2.0
+   ],
+   [
+    "pump-and-backfill purge (S4) and water baseline check",
+    3.0
+   ],
+   [
+    "stage ramp to 750 C at 150 C/min in H2/Ar",
+    5.0
+   ],
+   [
+    "anneal in H2 (BYU ramps take 8-10 min in H2)",
+    5.0
+   ],
+   [
+    "growth (BYU: 10 s to 6 min; Robofurnace 10 min)",
+    10.0
+   ],
+   [
+    "cool stage to 150 C in Ar",
+    8.0
+   ],
+   [
+    "vent to Ar, robot unload",
+    2.0
+   ],
+   [
+    "Total",
+    35.0
+   ]
+  ]
+ },
+ "heat_series": [
+  [
+   0.0,
+   22.0
+  ],
+  [
+   60.0,
+   102.7
+  ],
+  [
+   120.0,
+   195.0
+  ],
+  [
+   180.0,
+   284.7
+  ],
+  [
+   240.0,
+   370.3
+  ],
+  [
+   300.0,
+   450.0
+  ],
+  [
+   360.0,
+   526.1
+  ],
+  [
+   420.0,
+   602.1
+  ],
+  [
+   480.0,
+   675.2
+  ],
+  [
+   540.0,
+   745.8
+  ],
+  [
+   600.0,
+   777.1
+  ],
+  [
+   660.0,
+   777.8
+  ],
+  [
+   720.0,
+   778.0
+  ]
+ ],
+ "cool_series": [
+  [
+   0.0,
+   778.6
+  ],
+  [
+   60.0,
+   611.9
+  ],
+  [
+   120.0,
+   499.1
+  ],
+  [
+   180.0,
+   419.0
+  ],
+  [
+   240.0,
+   358.7
+  ],
+  [
+   300.0,
+   313.0
+  ],
+  [
+   360.0,
+   277.8
+  ],
+  [
+   420.0,
+   250.1
+  ],
+  [
+   480.0,
+   227.9
+  ],
+  [
+   540.0,
+   209.8
+  ],
+  [
+   600.0,
+   194.6
+  ],
+  [
+   660.0,
+   181.6
+  ],
+  [
+   720.0,
+   170.4
+  ],
+  [
+   780.0,
+   160.6
+  ],
+  [
+   840.0,
+   151.8
+  ],
+  [
+   900.0,
+   143.9
+  ],
+  [
+   960.0,
+   136.7
+  ],
+  [
+   1020.0,
+   130.2
+  ],
+  [
+   1080.0,
+   124.2
+  ],
+  [
+   1140.0,
+   118.6
+  ],
+  [
+   1200.0,
+   113.5
+  ],
+  [
+   1260.0,
+   108.7
+  ],
+  [
+   1320.0,
+   104.3
+  ],
+  [
+   1380.0,
+   100.2
+  ],
+  [
+   1440.0,
+   96.3
+  ],
+  [
+   1500.0,
+   92.7
+  ],
+  [
+   1560.0,
+   89.3
+  ],
+  [
+   1620.0,
+   86.2
+  ],
+  [
+   1680.0,
+   83.2
+  ],
+  [
+   1740.0,
+   80.4
+  ],
+  [
+   1800.0,
+   77.8
+  ]
+ ],
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/heatup_950_dt10.json",
+   "what": "heater ramp and coupon center, 950 C set point, 60/40 H2/Ar"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json",
+   "what": "coupon center at steady state, 950 C set point, 60/40 H2/Ar"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+   "what": "coupon center after the heater turns off, Ar"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/integration/README.md",
+   "what": "T1: 45 min needs a pick at about 129 C"
+  },
+  {
+   "commit": "604c598",
+   "path": "design/in-situ/cad/animate.py",
+   "what": "illustrative growth model, substrate 1: beta 8 um/s, tau 200 s, t0 30 s"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/cfd/tube/out/summary.md",
+   "what": "time within 25 K of the set point"
+  },
+  {
+   "commit": "604c598",
+   "path": "design/growth/analysis/out/sizing.md",
+   "what": "S8, minutes per run"
+  },
+  {
+   "commit": "299882d",
+   "path": "requirements/requirements.yaml",
+   "what": "REQ-302, REQ-310, REQ-401"
+  }
+ ],
+ "indent_series": "media/figures-v3/data/indent_lu2012.csv",
+ "built_at_commit": "b914258"
+}

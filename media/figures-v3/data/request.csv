@@ -1,0 +1,5 @@
+scenario,parts_low_usd,parts_high_usd,request_low_usd,request_high_usd
+Baseline,246472,367625,723097,1029612
+Science case,258472,412625,735097,1074612
+Science case + in-situ Raman,273472,447625,750097,1109612
+Commercial indenter route,458472,902625,935097,1564612

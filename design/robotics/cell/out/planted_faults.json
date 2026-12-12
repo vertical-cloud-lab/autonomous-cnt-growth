@@ -1,0 +1,65 @@
+{
+ "shuttle": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "218 failing pairs; worst camera against mech:atline arm, 0 mm at t = 240.2 s (Custom at-line indenter, shuttle at the load position: place)",
+  "seconds": 249,
+  "commit": "091629a"
+ },
+ "standoff": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "28 failing pairs; worst UR12e forearm against encl front w, -48 mm at t = 207.6 s (Transport pod on the deck: pick)",
+  "seconds": 256,
+  "commit": "083a02a"
+ },
+ "hub": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "112 failing pairs; worst UR12e wrist3 against growth enclosure, -54 mm at t = 137.4 s (Transport pod on the deck: place)",
+  "seconds": 232,
+  "commit": "083a02a"
+ },
+ "pod_lid": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "114 failing pairs; worst camera against self:transport pod, 0 mm at t = 156.0 s (Transport pod on the deck: place)",
+  "seconds": 345,
+  "commit": "083a02a"
+ },
+ "dock": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "129 failing pairs; worst mir250 base against charger, -7 mm at t = 413.5 s (Docked to the charger: S4)",
+  "seconds": 196,
+  "commit": "083a02a"
+ },
+ "grip": {
+  "result": "FAIL",
+  "fails": [
+   "MuJoCo"
+  ],
+  "found": "with 2 N per finger the carrier slipped 1.2 mm in the fingers and came to rest 0 mm from its planned pose (limits 0.5 mm and 1 mm)",
+  "seconds": 327,
+  "commit": "083a02a"
+ },
+ "keepout": {
+  "result": "FAIL",
+  "fails": [
+   "charging spot"
+  ],
+  "found": "charging lane blocked by planted_cart",
+  "seconds": 102,
+  "commit": "083a02a"
+ }
+}
