@@ -1,6 +1,6 @@
 # Vendor CAD against our reconstructions, at hundredths of a millimeter (issue 48, 2026-12-11)
 
-The 112 vendor files cached privately in `cad/vendor-cache/` compared with the reconstructions by
+The 113 vendor files cached privately in `cad/vendor-cache/` compared with the reconstructions by
 `cad/library/check_fidelity.py` at the issue 48 gates, the defaults of both checkers (`fidelity_gates.py`):
 
 - **mating features** (every cylinder of 1 mm radius or more, every knife-edge tip and its cone angles, every planar
@@ -22,6 +22,10 @@ only the differences. The hand readings of the earlier 1 % pass (PR 40, issue 45
 Swagelok's SS-400-3 STEP came from TraceParts signed in (issue 50) and reaches the private cache the way the Lesker
 files did (release `vendor-cad-traceparts-20261211`, encrypted). It was first checked at these gates by hand
 (`scripts/traceparts/tight_gates.py`, the `tight_gates` block of its `part.yaml`); its row here is the scripted check.
+MKS's 248A STEP (the 248D's predecessor, linked from the 248D page) came from mks.com signed in (issue 59) and reaches
+the cache the same way (release `vendor-cad-mks-20261211`). It is `fidelity_only` for G46 (0248D-10000SV), was checked
+by hand the same way, and is compared here with the CAD-true variant, as the scripted check (its Before is the variant
+as PR 62 left it, whose edge breaks missed the surface gate).
 
 Re-run (needs the private cache; the Before column is `before_issue48.json`, from issue 48's run of the same gates):
 
@@ -120,6 +124,7 @@ Re-run (needs the private cache; the Before column is `before_issue48.json`, fro
 | [DigiKey DRC-100B](../../../cad/library/mean-well/DRC-100B/) |  | FAIL | FAIL, none, 25.554, 667.38 | none | 2 of 60 | 0.008 | 25.450 / 25.580 | 7.148 | 668.35 |  | volume +668.35 %; cylinder d 2.0 at [26.317, 43.767, 80.088]: no counterpart; cylinder d 2.0 at [-26.32, 43.767, 80.088]: no counterpart; cylinder d 2.0002 at [-26.034, 42.975, 88.381]: no counterpart; cylinder d 5.0 at [0.0, 41.977, 90.958]: no counterpart; cylinder d 2.0 at [26.317, -43.659, 80.23 |
 | [TRC Electronics SDR-120-24](../../../cad/library/mean-well/SDR-120-24/) |  | FAIL | FAIL, none, 20.000, 403.99 | none | 8 of 148 | 0.038 | 19.999 / 20.000 | 4.871 | 404.96 |  | volume +404.96 %; cylinder d 2.2 at [7.754, -40.261, -0.003]: no counterpart; cylinder d 2.2 at [-7.746, -42.74, -0.003]: no counterpart; cylinder d 3.5 at [0.054, -63.832, -0.053]: no counterpart; cylinder d 4.0 at [-3.296, -38.465, -0.053]: no counterpart; cylinder d 2.0 at [-0.996, -36.2, 3.447]: |
 | [TRC Electronics SDR-240-24](../../../cad/library/mean-well/SDR-240-24/) |  | FAIL | FAIL, none, 31.499, 493.24 | none | 10 of 184 | 0.038 | 31.499 / 26.862 | 6.780 | 512.93 |  | volume +512.93 %; cylinder d 298.0 at [25.664, -44.909, 113.607]: no counterpart; cylinder d 302.0 at [25.664, 0.6, 116.639]: no counterpart; cylinder d 3.5 at [25.664, 4.975, 110.547]: no counterpart; cylinder d 2.6 at [25.664, -57.05, 13.897]: no counterpart; cylinder d 2.6 at [25.664, 56.95, 13.8 |
+| [MKS Instruments 0248D-10000SV](../../../cad/library/mks-instruments/0248D-10000SV/) | growth G46 (option, not placed) | pass | FAIL, 0.000, 0.408, -0.02 | 0.000 | 13 of 13 | 0.000 | 0.002 / 0.002 | 0.000 | 0.00 | outline=cad |  |
 | [DigiKey E5CC-QX2ASM-800](../../../cad/library/omron/E5CC-QX2ASM-800/) | growth controls (temperature controller) | FAIL | FAIL, 0.000, 7.000, n/a | 0.000 | 0 of 0 | 0.000 | 0.000 / 7.000 | 1.240 | n/a | cad_true=True | surface (other) max 7.000 mm at [15.28, 15.4, -22.2] (bspline) |
 | [Robotiq (in kit HND-ES-UR-KIT) GRP-ES-CPL-077](../../../cad/library/robotiq/grp-es-cpl-077/) |  | FAIL | FAIL, none, 5.507, 28.28 | none | 22 of 149 | 0.005 | 5.507 / 5.500 | 2.045 | 28.28 |  | volume +28.28 %; cylinder d 2.0 at [1.986, -31.903, -1.25]: dd +4.0000, pos 7.8206, ang 0.000; cylinder d 3.3 at [-9.675, -29.8, 3.0]: dd +4.7000, pos 30.3626, ang 0.000; cylinder d 3.3 at [11.325, -29.8, 3.0]: dd +4.7000, pos 30.0148, ang 0.000; cylinder d 2.0 at [-2.46, -32.554, 3.465]: dd +4.0000 |
 | [Robotiq (in kit HND-ES-UR-KIT) HND-GRP](../../../cad/library/robotiq/hnd-grp/) |  | FAIL | FAIL, none, 11.054, 2.96 | none | 23 of 133 | 0.000 | 11.054 / 11.054 | 2.148 | 3.90 |  | volume +3.90 %; cylinder d 3.3 at [9.0, 27.05, 75.375]: dd +0.1000, pos 0.2000, ang 0.000; cylinder d 3.3 at [-9.0, 27.05, 75.375]: dd +0.1000, pos 0.2000, ang 0.000; cylinder d 5.3 at [-27.0, 14.675, 9.85]: dd -3.3000, pos 1.8173, ang 0.000; cylinder d 5.3 at [-27.0, -17.325, 9.85]: dd -2.8000, pos |
@@ -145,4 +150,4 @@ Re-run (needs the private cache; the Before column is `before_issue48.json`, fro
 | [Vaisala DMT153A2AA1A1A0A0N](../../../cad/library/vaisala/DMT153A2AA1A1A0A0N/) |  | FAIL | FAIL, none, 7.499, 1.21 | none | 6 of 17 | 0.019 | 3.814 / 7.499 | 1.157 | 1.21 |  | volume +1.21 %; cylinder d 2.1424 at [15.841, 2.333, 2.736]: no counterpart; cylinder d 2.1624 at [-9.946, 12.555, 2.741]: no counterpart; cylinder d 2.1348 at [-5.9, -14.884, 2.734]: no counterpart; cylinder d 11.97 at [2.993, 0.0, 89.815]: dd +0.0300, pos 0.0000, ang 0.000; cylinder d 8.375 at [-2 |
 | [Wasatch Photonics WP-532X-F13-C-IC](../../../cad/library/wasatch-photonics/WP-532X-F13-C-IC/) |  | FAIL | FAIL, none, 29.369, 476.87 | none | 31 of 666 | 0.055 | 26.195 / 29.369 | 4.187 | 476.87 |  | volume +476.87 %; cylinder d 2.0 at [118.675, -39.25, 45.0]: dd +4.3000, pos 29.0293, ang 0.000; cylinder d 4.0 at [121.525, -39.25, 45.0]: dd +2.3000, pos 29.0293, ang 0.000; cylinder d 2.0 at [118.675, -39.25, 5.0]: dd +4.3000, pos 27.9052, ang 0.000; cylinder d 4.0 at [121.525, -39.25, 5.0]: dd + |
 
-112 parts: 31 pass, 32 explained, 49 fail. Before: 9 pass, 0 explained, 103 fail of 112.
+113 parts: 32 pass, 32 explained, 49 fail. Before: 9 pass, 0 explained, 104 fail of 113.
