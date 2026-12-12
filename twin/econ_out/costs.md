@@ -134,6 +134,41 @@ The autonomous lab's year of coupons by each route (consumables: wafers, evapora
 | evaporator | 5,736 | $15,734 ($6,366 to $25,836) | $2.74 ($1.11 to $4.50) | 117 | $1,835 | $15,905 | $5.84 |
 | bought | 5,736 | $60,232 ($51,627 to $68,836) | $10.50 ($9.00 to $12.00) | 0 | $0 | $0 | $10.50 |
 
+## Which numbers matter most
+
+Each number alone at its low and its high end, everything else at the middle: the steady year's cost per tested forest (`econ.sensitivity`). Prices are rows of `prices.csv`; ranges are cost lines with no price key (BOM capital, the operations model's parts); CONV values are the conventional lab's assumptions, which also change how many forests it tests. Estimates near the top are the ones worth a quote or a measurement first.
+
+**autonomous, cleanroom coupons** (middle: $29.44 a tested forest)
+
+| Number | Kind | Estimate | At its low end | At its high end |
+|---|---|---|---|---|
+| `capital/instrument` (the instrument modules' BOM total) | BOM price range | yes | $27.27 | $31.60 |
+| `iml_evaporator_hour` (BYU cleanroom evaporator time) | price | yes | $27.85 | $31.02 |
+| `wafer_100_oxide` (Si wafer 100 mm prime with 100 nm thermal oxide) | price | no | $29.20 | $31.20 |
+| `svc_robot_care_year` (Robot care plan, a year (MiR Care for the MiR250; UR quote-only)) | price | yes | $28.64 | $30.23 |
+| `staff_tech_wage` (Staff technician hourly wage) | price | no | $29.09 | $30.17 |
+| `running/spares` (spares, the lines' own range) | operations model's parts range | yes | $28.92 | $29.95 |
+| `lab_supplies_per_forest` (Gloves, wipes, IPA, archive boxes, per forest) | price | yes | $28.93 | $29.94 |
+| `ugrad_wage` (BYU Physics undergraduate RA wage) | price | no | $29.10 | $29.76 |
+| `running/maintenance_parts` (maintenance parts, the lines' own range) | operations model's parts range | yes | $29.19 | $29.68 |
+| `cleanroom_sources_per_batch` (Fe and Al2O3 sources and crucible wear, a cleanroom batch) | price | yes | $29.28 | $29.59 |
+
+**conventional (by hand)** (middle: $228.54 a tested forest)
+
+| Number | Kind | Estimate | At its low end | At its high end |
+|---|---|---|---|---|
+| `CONV/tested_frac` (share of forests tested) | CONV value | yes | $341.32 | $165.11 |
+| `CONV/grow_hands_on_min` (a person's minutes a growth run) | CONV value | yes | $207.60 | $270.42 |
+| `indenter_recharge_hour` (Shared indenter time, an hour) | price | yes | $209.79 | $254.79 |
+| `CONV/indent_min` (a person's minutes a mechanical test) | CONV value | yes | $218.39 | $248.85 |
+| `tuition_grad_semester` (BYU graduate tuition, a semester) | price | no | $228.54 | $256.07 |
+| `CONV/height_min` (a person's minutes to measure a height) | CONV value | yes | $215.00 | $242.08 |
+| `CONV/review_min` (a person's minutes to review a run) | CONV value | yes | $221.77 | $248.85 |
+| `emf_sem_hour` (BYU Electron Microscopy Facility SEM, an hour) | price | no | $228.54 | $253.54 |
+| `CONV/sem_h_per_forest` (core SEM hours a forest) | CONV value | yes | $222.54 | $243.54 |
+| `CONV/indent_instrument_h` (shared-indenter hours a test) | CONV value | yes | $222.29 | $234.79 |
+
+
 ## Reorder points
 
 **autonomous**: 16 seeds x 5 years of the 'historical' market; ROP = max(ceil(1.5 x mean daily use x the 99th-percentile lead), the Poisson 99th percentile of that lead's demand for counted items) + cylinders on the manifold + a yearly set; order whole packs covering the cover days. Seeds: {'demand': '60000 + s', 'market_index': '30000 + s', 'market_leads': '40000 + s', 'lead_quantiles': 50000, 's': '0 to 15'}.

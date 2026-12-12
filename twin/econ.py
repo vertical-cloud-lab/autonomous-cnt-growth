@@ -1478,6 +1478,77 @@ def fa_on(L: Ledger) -> tuple:
 FIXTURES = HERE / "tests" / "fixtures"
 
 
+CONV_LABEL = {"runs_per_day_max": "runs a workday, at most", "staffed_days": "staffed days a year",
+              "grow_hands_on_min": "a person's minutes a growth run", "height_min": "a person's minutes to measure a height",
+              "sem_h_per_forest": "core SEM hours a forest", "indent_min": "a person's minutes a mechanical test",
+              "indent_instrument_h": "shared-indenter hours a test", "review_min": "a person's minutes to review a run",
+              "decide_h_week": "GRA planning hours a week", "tested_frac": "share of forests tested",
+              "furnace_kwh_run": "furnace kWh a run", "hood_cfm_share": "the furnace's share of a hood's exhaust",
+              "maint_h_week": "maintenance hours a week", "stock_h_week": "stocking hours a week"}
+GROUP_KIND = {"capital": "BOM price range", "maintenance_parts": "operations model's parts range",
+              "spares": "operations model's parts range"}
+
+
+def sensitivity(arm: str = "autonomous", route: str = "cleanroom") -> dict:
+    """Which numbers move a steady year's cost per tested forest most: each one alone at its low and its high end,
+    everything else at the middle. Covers every price in prices.csv with a range; the cost lines that carry no price key
+    (BOM capital ranges, the operations model's parts ranges), by subcategory; and, for the conventional lab, each
+    CONV value (which also changes how many forests it tests). Returns {base, rows} with rows sorted by swing."""
+    import dataclasses
+
+    def act():
+        return autonomous_activity(route) if arm == "autonomous" else conventional_activity()
+
+    def per(L):
+        return L.total()[1] / max(L.tested, 1e-9)
+
+    L0 = build(act())
+    base = per(L0)
+    rows = []
+    P = S.prices()
+    for key in list(P):
+        pr = P[key]
+        if pr.low == pr.high:
+            continue
+        out = []
+        for w in ("low", "high"):
+            P[key] = dataclasses.replace(pr, value=getattr(pr, w))
+            try:
+                out.append(per(build(act())))
+            finally:
+                P[key] = pr
+        rows.append(dict(key=key, what=pr.item, kind="price", estimate=bool(pr.estimate), at_low=out[0], at_high=out[1]))
+    groups = {}
+    for ln in L0.lines:
+        if not ln.keys and ln.high != ln.low and ln.category != "labor":   # labor varies through its rates' prices
+            g = groups.setdefault((ln.category, ln.sub), [0.0, 0.0])
+            g[0] += ln.low - ln.mid
+            g[1] += ln.high - ln.mid
+    for (cat, sub), (dlo, dhi) in groups.items():
+        rows.append(dict(key=f"{cat}/{sub}", what=(f"the {sub.replace('_', ' ')} modules' BOM total" if cat == "capital"
+                                                  else f"{sub.replace('_', ' ')}, the lines' own range"),
+                         kind=GROUP_KIND.get(cat if cat == "capital" else sub, "range in the code"), estimate=True,
+                         at_low=base + dlo / max(L0.tested, 1e-9), at_high=base + dhi / max(L0.tested, 1e-9)))
+    if arm == "conventional":
+        for key, v in list(CONV.items()):
+            mid, lo, hi, src = v
+            if lo == hi:
+                continue
+            out = []
+            for x in (lo, hi):
+                CONV[key] = (x, lo, hi, src)
+                try:
+                    out.append(per(build(act())))
+                finally:
+                    CONV[key] = v
+            rows.append(dict(key=f"CONV/{key}", what=CONV_LABEL.get(key, key.replace("_", " ")), kind="CONV value",
+                             estimate=src.startswith("assumed"), at_low=out[0], at_high=out[1]))
+    for r in rows:
+        r["swing"] = abs(r["at_high"] - r["at_low"])
+    rows.sort(key=lambda r: -r["swing"])
+    return dict(arm=arm, route=route, base=base, rows=rows)
+
+
 def summary(discount: float = 0.0, stock_seeds: int = 16, facility: dict | None = None) -> dict:
     """Everything the report needs. ``facility`` maps a name to a facility summary (child 1's engine); by default the
     test fixtures (child 1's engine, seed 0, two years) are costed."""
@@ -1527,6 +1598,12 @@ def summary(discount: float = 0.0, stock_seeds: int = 16, facility: dict | None 
                          total_mid=round(mid + labor_usd + cap),
                          per_coupon_all_in=round((mid + labor_usd + cap) / max(a.runs, 1), 2)))
     out["substrates"] = rows
+    out["sensitivity"] = {}
+    for arm in ARMS:
+        r = sensitivity(arm)
+        out["sensitivity"][arm] = dict(base=round(r["base"], 2), rows=[
+            dict(key=x["key"], what=x["what"], kind=x["kind"], estimate=x["estimate"], at_low=round(x["at_low"], 2),
+                 at_high=round(x["at_high"], 2), swing=round(x["swing"], 2)) for x in r["rows"][:15]])
     out["stock"] = {arm: stock_report(arm, seeds=stock_seeds, years=5) for arm in ARMS}
     used = S.used_verdicts()
     out["used"] = dict(rule=dict(S.TRADE), judged=len(used),
@@ -1642,6 +1719,21 @@ def costs_md(S_: dict) -> str:
         L_.append(f"| {r['route']} | {r['coupons']:,} | {_rng(r['consumables'])} | ${r['per_coupon'][1]:.2f} "
                   f"(${r['per_coupon'][0]:.2f} to ${r['per_coupon'][2]:.2f}) | {r['labor_h']:,} | {_fmt(r['labor_usd'])} | "
                   f"{_fmt(r['evaporator_capital_per_year'])} | ${r['per_coupon_all_in']:.2f} |")
+    # which numbers matter
+    if S_.get("sensitivity"):
+        L_ += ["", "## Which numbers matter most", "",
+               "Each number alone at its low and its high end, everything else at the middle: the steady year's cost per "
+               "tested forest (`econ.sensitivity`). Prices are rows of `prices.csv`; ranges are cost lines with no price "
+               "key (BOM capital, the operations model's parts); CONV values are the conventional lab's assumptions, "
+               "which also change how many forests it tests. Estimates near the top are the ones worth a quote or a "
+               "measurement first.", ""]
+        for arm, sv in S_["sensitivity"].items():
+            L_ += [f"**{ARM_LABEL.get(arm, arm)}** (middle: ${sv['base']:.2f} a tested forest)", "",
+                   "| Number | Kind | Estimate | At its low end | At its high end |", "|---|---|---|---|---|"]
+            for x in sv["rows"][:10]:
+                L_.append(f"| `{x['key']}` ({x['what']}) | {x['kind']} | {'yes' if x['estimate'] else 'no'} | "
+                          f"${x['at_low']:,.2f} | ${x['at_high']:,.2f} |")
+            L_.append("")
     # stock
     L_ += ["", "## Reorder points", ""]
     for arm, st in S_["stock"].items():

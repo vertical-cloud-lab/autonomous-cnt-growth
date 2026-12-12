@@ -349,3 +349,19 @@ def test_run_cost_takes_the_facility_fidelities():
     assert c_final["person_min"] == pytest.approx(E.CONV["height_min"][0])
     assert c_ind["person_min"] == pytest.approx(c_final["person_min"] + E.CONV["indent_min"][0])
     assert all(v >= 0 for v in c_ind["parts"].values())
+
+
+def test_sensitivity_moves_one_number_at_a_time():
+    """The sensitivity's middle is the steady year's cost per tested forest; a dearer price never makes the
+    autonomous lab cheaper; every price is restored afterwards."""
+    before = {k: v.value for k, v in E.S.prices().items()}
+    conv_before = dict(E.CONV)
+    for arm in ("autonomous", "conventional"):
+        r = E.sensitivity(arm)
+        L = E.annual(arm)
+        assert r["base"] == pytest.approx(L.total()[1] / L.tested)
+        assert [x["swing"] for x in r["rows"]] == sorted((x["swing"] for x in r["rows"]), reverse=True)
+        if arm == "autonomous":
+            assert all(x["at_high"] >= x["at_low"] - 1e-9 for x in r["rows"] if x["kind"] == "price")
+    assert {k: v.value for k, v in E.S.prices().items()} == before
+    assert E.CONV == conv_before
