@@ -825,6 +825,7 @@ def cell_minute_cost(arm: str = "autonomous", route: str = "cleanroom", which: i
 
 
 _CELL_MIN: dict = {}
+CLEANROOM_15MM_PER_WAFER = 21      # design/substrate coupon trade (DEC-201): 15 mm coupons, 21 a 100 mm wafer
 
 
 # What each fidelity adds a run, by lab: the facility's names (twin/INTERFACES.md section 3). A fidelity a lab does not
@@ -1500,11 +1501,16 @@ def summary(discount: float = 0.0, stock_seeds: int = 16, facility: dict | None 
                                             totals={c: [round(x) for x in v] for c, v in Lc.totals().items()},
                                             per_tested_total=[round(x / max(Lc.tested, 1), 2) for x in Lc.total()],
                                             gra_fte=round(Lc.gra_fte(), 2), undergrad_hours=round(Lc.undergrad_hours()))
-    # substrates bought versus made, the autonomous lab's year
+    # substrates bought versus made, the autonomous lab's year; 'cleanroom, 15 mm' is the cleanroom route with the one
+    # 15 mm coupon format of DEC-201 (agent-proposed): 21 coupons a wafer and 84 a four-wafer batch instead of 12 and 48
     rows = []
-    for route in ("cleanroom", "evaporator", "bought"):
+    for route in ("cleanroom", "cleanroom, 15 mm", "evaporator", "bought"):
         a = autonomous_activity("evaporator" if route == "evaporator" else "cleanroom")
-        a.route = route
+        a.route = "cleanroom" if route.startswith("cleanroom") else route
+        if route == "cleanroom, 15 mm":
+            k = 48.0 / (4 * CLEANROOM_15MM_PER_WAFER)
+            a.substrate = dict(wafers=a.runs / CLEANROOM_15MM_PER_WAFER, evap_h=a.runs / 48.0 * 3.0 * k)
+            a.labor = [(i, r, t, h * k if t == "substrate_prep" else h) for i, r, t, h in a.labor]
         L = build(a)
         subs = [ln for ln in L.lines if ln.sub in ("substrates_bought", "substrates_made", "catalyst_sources")]
         lo, mid, hi = (sum(getattr(ln, k) for ln in subs) for k in ("low", "mid", "high"))
@@ -1620,7 +1626,12 @@ def costs_md(S_: dict) -> str:
            f"{_fmt(e['per_tested_total'][2])}). Its running costs are mostly core-facility SEM and indenter hours.", ""]
     # substrates
     L_ += ["## Substrates: bought or made", "", "The autonomous lab's year of coupons by each route (consumables: wafers, "
-           "evaporator time, sources and cutting; labor: coupon making; capital: the in-cell evaporator, amortized).", "",
+           "evaporator time, sources and cutting; labor: coupon making; capital: the in-cell evaporator, amortized). "
+           "The cleanroom route follows the operations model: 20 mm coupons, 12 a wafer, four wafers a batch. "
+           "'cleanroom, 15 mm' is the same route with DEC-201's one 15 mm format (agent-proposed): 21 coupons a wafer, "
+           "84 a batch, and the coupon-making hours scaled by batches (an estimate). With that format the cleanroom "
+           "route costs less than the in-cell evaporator, whose case then rests on the science (recipe-specific films "
+           "made in the cell) rather than on cost.", "",
            "| Route | Coupons | Consumables | A coupon | Labor h | Labor | Evaporator capital a year | All-in a coupon |",
            "|---|---|---|---|---|---|---|---|"]
     for r in S_["substrates"]:

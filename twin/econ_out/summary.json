@@ -7349,6 +7349,25 @@
    "per_coupon_all_in": 6.74
   },
   {
+   "route": "cleanroom, 15 mm",
+   "coupons": 5736,
+   "consumables": [
+    12989,
+    19393,
+    30725
+   ],
+   "per_coupon": [
+    2.26,
+    3.38,
+    5.36
+   ],
+   "labor_h": 173,
+   "labor_usd": 2710,
+   "evaporator_capital_per_year": 0,
+   "total_mid": 22103,
+   "per_coupon_all_in": 3.85
+  },
+  {
    "route": "evaporator",
    "coupons": 5736,
    "consumables": [

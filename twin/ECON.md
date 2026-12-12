@@ -1,5 +1,7 @@
 # Twin supply and economics (child 3 of 6, issue 72)
 
+**Status, 2026-12-12 23:45 UTC:** built and tested (29 tests pass; 1 is skipped until child 1's engine is on this branch). The results come from two sources: the operations model's steady year, and child 1's engine at `6b2c45d`, 16 seeds over ten years (the same numbers as at `2efb9c4`). Open: five prices with no source, the coupon format (under "Choices"), and a per-forest `tested` count in child 1's records.
+
 `twin/prices.csv`, `twin/supply.py`, `twin/econ.py`, `twin/econ_campaign.py` and `twin/econ_figures.py` price what
 the twin's lab does. Each cost is reported per year and per tested forest in four categories that are never mixed:
 **consumables**, **running costs**, **labor**, and **capital** (amortized, kept apart). Results are in
@@ -30,7 +32,8 @@ for prices only by key, and a test fails on any key that is not in the file.
 | `econ.cost_by_year([summary, ...])` | {year: {category, `total`, `tested`, `per_tested`: (mean, p10, p90)}} over seeds |
 | `econ.annual(arm)`, `econ.horizon(arm, years)`, `econ.dataset_cost(arm, n_tested)` | the operations model's steady year, years 1 to n with the ready day and a 60-day ramp, and the day and cost of a dataset |
 | `econ.conventional_activity(gra_h_week, ugrad_h_week)`, `econ.conventional_for(n_tested)` | the conventional lab sized by its people, or by an output |
-| `econ.run_cost(gas_sl, cell_min, fidelity, route)` | one run's variable cost, its time cost (the cell's fixed cost a minute x its minutes) and their total |
+| `econ.run_cost(gas_sl, cell_min, fidelity, route, arm)` | one run's variable cost, its time cost (the cell's fixed cost a minute x its minutes) and their total. `fidelity` takes the facility's names (`insitu`, `indent`, `indent_cyclic`, `sem`; `final` and `indent` in the conventional lab) and maps the others as the facility does. In the conventional lab, `final` charges the core SEM (0.25 h) and `indent` adds the shared indenter (0.75 h). `person_min` gives the minutes a fidelity adds; their cost is already inside the time cost. A 68-minute cleanroom-coupon run costs $29.05 at `insitu` (variable $8.41) and $29.06 at `indent`; by hand, $73.83 at `final` and $92.58 at `indent` |
+| `econ.measurement(arm, fidelity)`, `econ.fidelity_for(arm, fidelity)` | what a fidelity adds outside the cell, and the fidelity a lab actually runs |
 | `econ.unit_costs(route)`, `econ.cell_minute_cost(arm)` | USD a standard liter of each gas, a coupon, a carrier use, an indentation, a kWh; the fixed cost of a cell minute |
 | `supply.Market(scenario, seed)`, `supply.reorder_rule(item, daily_use)`, `econ.stock_report(arm, seeds, years)` | daily prices and lead times, a reorder point, and a seeded stock replay |
 | `supply.used_verdicts()`, `supply.trade_ok(s, d)` | the used-equipment trade-off for every BOM line with a used candidate |
@@ -95,6 +98,12 @@ the split exact in every window.
   stock replay ran 16 seeds x 5 years in both labs with no day short.
 - **Used equipment:** byu-vcl round 6's rule: s/0.20 + d/15 >= 2, and at most 30 days later. s and d are the expected
   saving and days sooner after the risk of a dud (P_DUD and RECOVERY by the listing's condition).
+- **Coupon format:** the cleanroom route follows the operations model (20 mm coupons, 12 a wafer, 48 a four-wafer
+  batch). The substrate table adds the same route with DEC-201's one 15 mm format (agent-proposed): 21 a wafer and
+  84 a batch, with the coupon-making hours scaled by batches. Per coupon with labor and capital, the 20 mm cleanroom
+  route costs $6.74, the 15 mm route $3.85, the in-cell evaporator $5.84 and bought coated coupons $10.50. So the
+  format, not the evaporator, decides which made route is cheaper: if DEC-201 is adopted, the evaporator's case
+  (DEC-202) rests on its science (films made in the cell, to the recipe) rather than its cost.
 
 ## Seeds
 

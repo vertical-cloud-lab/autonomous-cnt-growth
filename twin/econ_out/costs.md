@@ -125,11 +125,12 @@ The autonomous lab is ready on day 80 (the middle of 60 to 100) and runs at half
 
 ## Substrates: bought or made
 
-The autonomous lab's year of coupons by each route (consumables: wafers, evaporator time, sources and cutting; labor: coupon making; capital: the in-cell evaporator, amortized).
+The autonomous lab's year of coupons by each route (consumables: wafers, evaporator time, sources and cutting; labor: coupon making; capital: the in-cell evaporator, amortized). The cleanroom route follows the operations model: 20 mm coupons, 12 a wafer, four wafers a batch. 'cleanroom, 15 mm' is the same route with DEC-201's one 15 mm format (agent-proposed): 21 coupons a wafer, 84 a batch, and the coupon-making hours scaled by batches (an estimate). With that format the cleanroom route costs less than the in-cell evaporator, whose case then rests on the science (recipe-specific films made in the cell) rather than on cost.
 
 | Route | Coupons | Consumables | A coupon | Labor h | Labor | Evaporator capital a year | All-in a coupon |
 |---|---|---|---|---|---|---|---|
 | cleanroom | 5,736 | $33,938 ($22,730 to $53,769) | $5.92 ($3.96 to $9.37) | 302 | $4,743 | $0 | $6.74 |
+| cleanroom, 15 mm | 5,736 | $19,393 ($12,989 to $30,725) | $3.38 ($2.26 to $5.36) | 173 | $2,710 | $0 | $3.85 |
 | evaporator | 5,736 | $15,734 ($6,366 to $25,836) | $2.74 ($1.11 to $4.50) | 117 | $1,835 | $15,905 | $5.84 |
 | bought | 5,736 | $60,232 ($51,627 to $68,836) | $10.50 ($9.00 to $12.00) | 0 | $0 | $0 | $10.50 |
 
