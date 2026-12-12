@@ -505,7 +505,11 @@ def simulate(c: dict) -> dict:
     from twin.seeding import seed_globals
     code = R.code()                                    # the code as the run starts (and as it was imported)
     seed_globals(c["seed"])
+    c0 = time.process_time()
     body = ENGINES[c["engine"]](c)
+    body.setdefault("timing", {}).setdefault("cpu_s", round(time.process_time() - c0, 2))   # one thread: the work
+    import resource                                    # the worker's peak memory so far (an upper bound for the row)
+    body["timing"]["maxrss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
     row = dict(run_id=run_id(c), cfg=dict(c), **body)
     row["env"] = _env_short()
     row["code"] = code
