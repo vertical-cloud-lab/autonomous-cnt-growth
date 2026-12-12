@@ -44,41 +44,47 @@ HERE = Path(__file__).resolve().parent
 
 # --------------------------------------------------------------------------- parameters, each with its source
 P = {
-    # CF geometry (ConFlat standard dimensions as Lesker's tables give them; to be checked against the chosen
-    # vendor's drawing when the BOM line is fixed)
+    # CF geometry: Lesker part pages read 2026-12-12 (research/evaporator_parts_raw.csv and _notes.md)
     "cf10_od": (254.0, "10 in. CF flange OD"),
-    "cf10_t": (24.6, "10 in. CF flange thickness (0.97 in.)"),
-    "cf10_tube_od": (203.2, "8 in. OD tube for a 10 in. CF cross"),
-    "cf10_wall": (2.1, "tube wall, 0.083 in."),
-    "cross_ff": (406.4, "flange face to flange face, 16.0 in. (agent's estimate until the BOM line's drawing)"),
+    "cf10_t": (24.64, "10 in. CF flange thickness, 0.97 in. (Lesker F1000X000N page)"),
+    "cf10_tube_od": (203.2, "8 in. OD tube (Lesker C6-1000 page)"),
+    "cf10_wall": (3.05, "tube wall 0.120 in., bore about 197 mm (inferred: Lesker gives the OD only)"),
+    "cross_ff": (381.0, "Lesker C6-1000: 381.0 mm face to face, 190.5 center to face, all three axes (page Dim A)"),
     "cf6_od": (152.4, "6 in. CF flange OD"),
     "cf6_t": (19.8, "6 in. CF flange thickness (0.78 in.)"),
+    "cf6_tube_od": (101.6, "4 in. OD tube of a 6 in. CF nipple"),
+    "cf6_wall": (2.1, "nipple tube wall, 0.083 in. (typical; inferred)"),
     "cf275_od": (69.85, "2.75 in. CF flange OD"),
     "cf275_t": (12.7, "2.75 in. CF flange thickness"),
-    "ext_len": (203.2, "10 in. CF full nipple on -x, 8 in. (tray over-travel; agent-proposed)"),
-    "src_ext_len": (152.4, "source well under the cross, 6 in. (longer throw; agent-proposed)"),
-    "cf13_od": (336.55, "13.25 in. CF flange OD (DN250CF)"),
-    "cf13_t": (28.4, "13.25 in. CF flange thickness (1.12 in.)"),
-    "cf13_tube_od": (254.0, "10 in. OD tube for 13.25 in. CF"),
-    "cf13_wall": (3.0, "tube wall (agent's estimate)"),
-    "adapter_t": (31.8, "13.25 in. to 10 in. CF zero-length reducer (1.25 in.; envelope)"),
-    # e-beam source envelope (4-pocket, 270 deg; footprint and height to be replaced by the chosen gun's drawing)
-    "gun_l": (165.0, "source body length along x (agent's envelope of a 4 x 7 cc 270 deg gun)"),
-    "gun_w": (125.0, "source body width along y"),
-    "gun_h": (95.0, "mounting face to crucible top"),
-    "pocket_d": (25.4, "7 cc pocket, 1 in. diameter (typical 4 x 7 cc hearth)"),
-    "pocket_r": (38.0, "pocket circle radius on the indexed hearth (agent's envelope)"),
+    "ext_len": (203.2, "Lesker FN-CA13D080, 10 in. CF full nipple, 8.00 in. overall (tray over-travel on -x)"),
+    # source chamber: a second C6-1000 under the process cross; the gun on a pedestal with its long axis along x,
+    # so its connector and water-fitting end lies in a side arm (the parts agent's fit fix, moved one cross down
+    # so the tray keeps the process cross's center)
+    "gun_body_l": (163.45, "Telemark 244 body length (drawing R244-0001, research/ebeam_source_raw.md)"),
+    "gun_body_w": (100.48, "Telemark 244 body width (same drawing)"),
+    "gun_body_h": (92.96, "Telemark 244 body height (same drawing)"),
+    "gun_pocket_z": (81.53, "pocket top above the gun's base (same drawing)"),
+    "gun_ends_l": (70.25, "coil connector and water fittings beyond the body: 233.7 overall less 163.45, all at one "
+                          "end (worst case for the fit; inferred from the drawing's two lengths)"),
+    "gun_ends_w": (50.0, "width of the connector and fittings (UNCONFIRMED; agent's envelope)"),
+    "pocket_in_body": (0.0, "UNCONFIRMED: the working pocket's offset from the body's center along its length (not "
+                            "read from the drawing); the fit check sweeps -60, 0 and +60 mm"),
+    "pocket_d": (25.4, "7 cc pocket, 1 in. (Lesker EVCFABEB-23 liner for Telemark 7 cc pockets)"),
+    "pocket_r": (30.0, "pocket circle radius on the 4-pocket hearth (agent's envelope inside the 100.48 mm body)"),
+    "src_base_z": (-60.0, "gun base below the source cross's center, on a pedestal (agent-proposed: the body "
+                          "section stays about 20 mm inside the 197 mm arm bore)"),
+    "src_clear": (5.0, "agent-proposed: gun envelope to the source cross, above the envelope's uncertainty"),
     # tray, carriers and the coupon
     "dc_l": (44.0, "deposition carrier = growth carrier outline (design/growth/cad/model.py carrier_wx)"),
     "dc_w": (32.0, "growth carrier carrier_wy"),
     "dc_t": (3.0, "6061 plate (agent-proposed: stiff enough to machine the ledge)"),
     "notch": (3.0, "90 deg V-notch depth, as the robotics carrier (design/robotics/cad/parts/carrier)"),
-    "coupon": (15.0, "coupon side, design/substrate/coupon/trade.py (agent-proposed format, DEC-XXX)"),
+    "coupon": (15.0, "coupon side, design/substrate/coupon/trade.py (agent-proposed format, DEC-201)"),
     "coupon_t": (0.5, "100 mm Si wafer, 500 um (growth BOM G31)"),
     "recess": (15.6, "coupon + 0.3 mm a side"),
     "recess_depth": (1.0, "deeper than a 0.7 mm coupon (REQ-307's thickest)"),
     "window": (13.0, "catalyst square: coupon minus a 1.0 mm ledge a side"),
-    "n_pockets": (8, "carriers per batch (agent-proposed; trade.py throughput)"),
+    "n_pockets": (8, "carriers per batch (agent-proposed; throughput.py)"),
     "pitch": (48.0, "pocket pitch along x: 44 mm carrier + 4 mm web"),
     "tray_w": (64.0, "32 mm carrier + 16 mm finger relief a side (Hand-E V-insert blades, robotics fingers part)"),
     "tray_t": (8.0, "6061 tray plate"),
@@ -86,24 +92,29 @@ P = {
     "aperture_gap": (6.0, "aperture plate top below the tray bottom (edge blur about gap x pool / throw)"),
     "aperture_x": (24.0, "aperture opening along x (exposes one 13 mm window with 5.5 mm margin a side)"),
     "aperture_y": (24.0, "aperture opening along y"),
-    # load lock (custom 6061 box, O-ring lid) and transfer
-    "gv_ff": (80.0, "4 in. gate valve face to face (envelope; to be replaced by the BOM line's drawing)"),
-    "gv_body": (230.0, "gate valve body height incl. actuator (envelope)"),
-    "gv_bore": (100.0, "4 in. gate valve bore"),
-    "reducer_t": (30.0, "10 in. to 6 in. CF zero-length reducer thickness (envelope)"),
+    # gate-valve stack, load lock (custom 6061 box, O-ring lid) and transfer
+    "reducer_t": (24.64, "Lesker RF1000X600 zero-length reducer, 10 in. to 6 in. CF (page; small side tapped)"),
+    "reducer_bore": (101.6, "RF1000X600 small-side bore (page)"),
+    "spool_len": (50.8, "short 6 in. CF spool, clearance-hole flanges, 2.0 in. overall (agent-proposed: the "
+                        "reducer's small side and the gate valve are both tapped, research/evaporator_parts_notes.md)"),
+    "gv_ff": (75.4, "Lesker SG0400PVCF 4 in. gate valve, face to face (valve catalog Fig. 2)"),
+    "gv_w": (143.5, "SG0400PVCF body width (same figure)"),
+    "gv_h": (459.0, "SG0400PVCF height with the actuator (same figure)"),
+    "gv_below": (76.2, "valve body below the bore axis (UNCONFIRMED; taken as the 6 in. CF flange radius)"),
+    "gv_bore": (100.0, "4 in. gate valve bore (101.6 nominal, taken smaller)"),
     "ll_in": (430.0, "load-lock inner length (8 pockets + 46 mm)"),
     "ll_iw": (110.0, "load-lock inner width"),
     "ll_ih": (40.0, "load-lock inner height: floor 22 mm under the tray, lid face 8 mm over the carriers"),
     "ll_wall": (16.0, "6061 wall"),
     "ll_lid_t": (19.05, "3/4 in. 6061 lid with a Viton cord O-ring"),
-    "arm_stroke": (914.4, "transfer arm stroke, 36 in. (agent-proposed)"),
-    "arm_body_od": (44.0, "transfer arm outer carriage OD (envelope)"),
-    "arm_body_len": (1150.0, "transfer arm body beyond its mounting flange (envelope)"),
+    "arm_stroke": (914.4, "transfer arm stroke, 36 in. (Nor-Cal MLR-275-050-36 page)"),
+    "arm_body_od": (88.1, "transfer arm magnet carriage OD (Nor-Cal MLR page)"),
+    "arm_body_len": (1118.6, "transfer arm length on the air side (Nor-Cal MLR page)"),
     # QCM, pumps
     "qcm_y": (72.0, "QCM head center off the tray axis (beside the tray, facing down)"),
-    "qcm_head": (40.0, "QCM sensor head envelope, 40 x 40 x 25 mm"),
-    "turbo_d": (150.0, "HiPace 300 envelope diameter"),
-    "turbo_l": (220.0, "HiPace 300 envelope length"),
+    "qcm_head": (40.0, "QCM sensor head envelope, 40 x 40 x 25 mm (INFICON SL-A0E48 head 27 x 61.47 x 17.53 fits)"),
+    "turbo_d": (144.0, "HiPace 300 housing diameter (Pfeiffer manual)"),
+    "turbo_l": (207.0, "HiPace 300 DN100CF-F, base to inlet (Pfeiffer manual)"),
     "z_center": (1000.0, "cross axis above the floor: the tray at about the robot's other hand-offs (1010 to 1059 mm)"),
     # checks
     "min_clear": (2.0, "agent-proposed: moving tray and carriers against anything fixed"),
@@ -198,6 +209,40 @@ def tray_shape():
     return s, length
 
 
+def source_frame():
+    """z of the source cross's center, the gun's base and the working pocket's top (the pocket at x = y = 0)."""
+    zc = -V["cross_ff"]
+    zb = zc + V["src_base_z"]
+    return zc, zb, zb + V["gun_pocket_z"]
+
+
+def gun_shape(p_in_body=None, envelope=False):
+    """The e-beam gun with its working pocket at x = y = 0. The connector and water-fitting end goes on the side
+    where the body is shorter. envelope=True gives the drawing's full box with the ends (for the fit check)."""
+    p = V["pocket_in_body"] if p_in_body is None else p_in_body
+    _, zb, zp = source_frame()
+    bl, bw, bh = V["gun_body_l"], V["gun_body_w"], V["gun_body_h"]
+    xc, sg = -p, (1 if p >= 0 else -1)
+    x_end = xc + sg * bl / 2
+    ends = _box(*sorted((x_end, x_end + sg * V["gun_ends_l"])), -V["gun_ends_w"] / 2, V["gun_ends_w"] / 2,
+                zb + 10, zb + 50)
+    if envelope:
+        return _box(xc - bl / 2, xc + bl / 2, -bw / 2, bw / 2, zb, zb + bh).union(ends)
+    zd = zp - 6.0                                       # hearth deck
+    body = _box(xc - bl / 2, xc + bl / 2, -bw / 2, bw / 2, zb, zd).union(ends)
+    x_raise = sg * (V["pocket_d"] / 2 + 14.0)           # emitter and pole end at full height, clear of the pocket
+    if abs(x_end - x_raise) > 5.0:
+        body = body.union(_box(*sorted((x_raise, x_end)), -bw / 2, bw / 2, zd, zb + bh))
+    hc = -sg * V["pocket_r"]                            # hearth center, toward the body's long side
+    hr = V["pocket_r"] + V["pocket_d"] / 2 + 4.0
+    body = body.union(_cyl(hr, 6.0, "z", (hc, 0, zd)))
+    for k in range(4):
+        a = math.radians(90 * k)
+        cx, cy = hc + V["pocket_r"] * math.cos(a) * sg, V["pocket_r"] * math.sin(a)
+        body = body.cut(_cyl(V["pocket_d"] / 2, 4.0, "z", (cx, cy, zp - 4.0)))
+    return body
+
+
 def build(tray_x: float = 0.0, lid_open: bool = True, gate_open: bool = True) -> dict[str, dict]:
     """Named parts. tray_x: the tray's center along x (0 = pocket 4.5 over the source; see tray_positions())."""
     L = V["cross_ff"] / 2
@@ -207,91 +252,108 @@ def build(tray_x: float = 0.0, lid_open: bool = True, gate_open: bool = True) ->
         parts[name] = dict(shape=shape, material=material, color=color, bom=bom, label=label, opacity=opacity,
                            moving=moving, made=made)
 
-    add("cross", cross_shell(), "stainless", COLORS["stainless"], "S1", "10 in. CF six-way cross", opacity=0.35)
+    add("cross", cross_shell(), "stainless", COLORS["stainless"], "SB01", "10 in. CF six-way cross", opacity=0.35)
     # -x extension (tray over-travel) and its blank
     x0 = -L
     ri = V["cf10_tube_od"] / 2 - V["cf10_wall"]
     ext = _tube(V["cf10_tube_od"] / 2, ri, V["ext_len"], "x", (x0 - V["ext_len"], 0, 0))
     ext = ext.union(flange("x", x0, 1, V["cf10_od"], V["cf10_t"], 2 * ri))
     ext = ext.union(flange("x", x0 - V["ext_len"], -1, V["cf10_od"], V["cf10_t"], 2 * ri))
-    add("ext_nipple", ext, "stainless", COLORS["stainless"], "S2", "10 in. CF nipple (tray over-travel)", opacity=0.35)
+    add("ext_nipple", ext, "stainless", COLORS["stainless"], "SB02", "10 in. CF nipple (tray over-travel)", opacity=0.35)
     xb = x0 - V["ext_len"]
-    add("ext_blank", _cyl(V["cf10_od"] / 2, 12.7, "x", (xb - 12.7, 0, 0)), "stainless", COLORS["stainless"], "S3",
+    add("ext_blank", _cyl(V["cf10_od"] / 2, V["cf10_t"], "x", (xb - V["cf10_t"], 0, 0)), "stainless", COLORS["stainless"], "SB04",
         "10 in. CF blank", opacity=0.6)
-    # source nipple under the cross, and the source flange
-    # source well: a 4-pocket gun (about 165 x 125 mm) does not fit the 10 in. tube's 199 mm bore, so the gun sits
-    # in a 13.25 in. CF nipple (10 in. tube) under a 13.25 to 10 in. zero-length reducer
-    zs = -L
-    add("source_adapter", _cyl(V["cf13_od"] / 2, V["adapter_t"], "z", (0, 0, zs - V["adapter_t"])).cut(
-        _cyl(ri, V["adapter_t"], "z", (0, 0, zs - V["adapter_t"]))), "stainless", COLORS["stainless"], "S6",
-        "13.25 in. to 10 in. CF reducer")
-    zs -= V["adapter_t"]
-    r13 = V["cf13_tube_od"] / 2 - V["cf13_wall"]
-    src = _tube(V["cf13_tube_od"] / 2, r13, V["src_ext_len"], "z", (0, 0, zs - V["src_ext_len"]))
-    src = src.union(flange("z", zs, 1, V["cf13_od"], V["cf13_t"], 2 * r13))
-    src = src.union(flange("z", zs - V["src_ext_len"], -1, V["cf13_od"], V["cf13_t"], 2 * r13))
-    add("source_nipple", src, "stainless", COLORS["stainless"], "S7", "13.25 in. CF nipple (source well)", opacity=0.35)
-    zf = zs - V["src_ext_len"]
-    add("source_flange", _cyl(V["cf13_od"] / 2, 28.4, "z", (0, 0, zf - 28.4)), "stainless", COLORS["stainless"], "E1",
-        "Source flange (HV, water, shutter feedthroughs)")
-    # e-beam gun envelope with its four pockets; the Fe pocket indexed to the axis (0, 0)
-    gun = _box(-V["gun_l"] / 2 + 20, V["gun_l"] / 2 + 20, -V["gun_w"] / 2, V["gun_w"] / 2, zf, zf + V["gun_h"] - 6)
-    hearth = _cyl(V["pocket_r"] + V["pocket_d"] / 2 + 6, 6, "z", (V["pocket_r"], 0, zf + V["gun_h"] - 6))
-    gun = gun.union(hearth)
-    for k in range(4):
-        a = math.radians(180 + 90 * k)
-        cx, cy = V["pocket_r"] + V["pocket_r"] * math.cos(a), V["pocket_r"] * math.sin(a)
-        gun = gun.cut(_cyl(V["pocket_d"] / 2, 4, "z", (cx, cy, zf + V["gun_h"] - 4)))
-    add("ebeam_gun", gun, "stainless", "#7a8590", "E2", "E-beam source, 4 pockets (Fe, Al2O3, 2 spare)")
-    z_crucible = zf + V["gun_h"] - 2.0
-    melt = _cyl(V["pocket_d"] / 2 - 2, 2.0, "z", (0, 0, z_crucible - 2.0))
-    add("fe_charge", melt, None, "#9aa3ad", "E8", "Fe charge in its liner")
-    # source shutter paddle, swung clear (open)
-    add("source_shutter", _cyl(32, 1.5, "z", (-55, 60, z_crucible + 25)), "stainless", COLORS["stainless"], "E5",
-        "Source shutter (open)")
+    # source chamber: a second 10 in. CF six-way cross bolted under the process cross. The gun (about 234 mm long
+    # with its fittings, too long for a 197 mm bore) sits on a pedestal with its long axis along the arms' x axis
+    zc, zb, zp = source_frame()
+    add("source_cross", cross_shell().translate((0, 0, zc)), "stainless", COLORS["stainless"], "SB01",
+        "10 in. CF six-way cross (source chamber)", opacity=0.35)
+    zbf = zc - L                                                       # bottom flange's sealing face
+    sf = _cyl(V["cf10_od"] / 2, V["cf10_t"], "z", (0, 0, zbf - V["cf10_t"]))
+    for cx, cy in ((0, 0), (-72, 42), (-72, -42), (0, 72)):
+        sf = sf.union(_cyl(V["cf275_od"] / 2, 30.0, "z", (cx, cy, zbf - V["cf10_t"] - 30.0)))
+    add("source_flange", sf, "stainless", COLORS["stainless"], "SB03", "10 in. CF multiport (indexer, HV, water, shutter)")
+    ft = _cyl(19.0, 110.0, "z", (-72, 42, zbf - V["cf10_t"] - 140.0)).union(
+        _cyl(19.0, 110.0, "z", (-72, -42, zbf - V["cf10_t"] - 140.0)))
+    add("src_feedthroughs", ft, "stainless", "#6c7a86", "SB19", "HV and water feedthroughs (source kit)")
+    add("indexer_drive", _cyl(28.0, 150.0, "z", (0, 0, zbf - V["cf10_t"] - 180.0)), "stainless", "#2f3640", "SB22",
+        "Pocket indexer: rotary feedthrough and stepper")
+    ped = _box(-60, 60, -55, 55, zb - 6.0, zb)
+    for cx in (-45, 45):
+        for cy in (-40, 40):
+            ped = ped.union(_cyl(8.0, zb - 6.0 - zbf, "z", (cx, cy, zbf)))
+    add("gun_pedestal", ped, "stainless", "#9aa7b2", "SB52", "Gun pedestal (304 plate on four posts)", made=True)
+    add("ebeam_gun", gun_shape(), "stainless", "#7a8590", "SB16", "E-beam source, 4 x 7 cc (Fe, Al2O3, 2 spare)")
+    melt = _cyl(V["pocket_d"] / 2 - 2, 2.0, "z", (0, 0, zp - 4.0))
+    add("fe_charge", melt, None, "#9aa3ad", "SB27", "Fe charge in its liner")
+    for sy, nm in ((1, "src_port_py"), (-1, "src_port_ny")):
+        rf = _cyl(V["cf10_od"] / 2, V["reducer_t"], "y", (0, sy * L + (0 if sy > 0 else -V["reducer_t"]), zc)).cut(
+            _cyl(19.0, V["reducer_t"], "y", (0, sy * L + (0 if sy > 0 else -V["reducer_t"]), zc)))
+        add(nm, rf, "stainless", COLORS["stainless"], "SB06", "10 in. to 2.75 in. CF reducer", opacity=0.6)
+    for sx, nm in ((1, "src_blank_px"), (-1, "src_blank_nx")):
+        add(nm, _cyl(V["cf10_od"] / 2, V["cf10_t"], "x", (sx * L + (0 if sx > 0 else -V["cf10_t"]), 0, zc)),
+            "stainless", COLORS["stainless"], "SB04", "10 in. CF blank", opacity=0.6)
+    # viewport on +y (the melt, through a leaded-glass cover); -y spare
+    add("src_viewport", _cyl(V["cf275_od"] / 2, 20.0, "y", (0, L + V["reducer_t"], zc)), "glass", COLORS["glass"],
+        "SB14", "2.75 in. CF viewport with leaded-glass cover")
+    # source shutter: a paddle on a vertical shaft from the bottom flange at (0, 72), shown open at (-72, 72);
+    # turning the shaft 90 deg puts the paddle over the working pocket
+    zsh, ys = zp + 25.0, 72.0
+    paddle = _cyl(25.0, 1.5, "z", (-72.0, ys, zsh)).union(_box(-72.0, 0.0, ys - 4, ys + 4, zsh, zsh + 1.5)).union(
+        _cyl(3.2, zsh + 1.5 - zbf, "z", (0, ys, zbf)))
+    add("source_shutter", paddle, "stainless", COLORS["stainless"], "SB52", "Source shutter (open)")
+    add("shutter_drive", _cyl(25.0, 140.0, "z", (0, ys, zbf - V["cf10_t"] - 170.0)), "stainless", "#2f3640", "SB23",
+        "Shutter drive: rotary feedthrough, pneumatic")
     # aperture plate across the cross, 304 sheet with the 24 x 24 mm opening on the axis
     za = V["tray_z"] - V["tray_t"] - V["aperture_gap"]
     ap = _cyl(ri - 2.0, 1.5, "z", (0, 0, za - 1.5))
     ap = ap.cut(_box(-V["aperture_x"] / 2, V["aperture_x"] / 2, -V["aperture_y"] / 2, V["aperture_y"] / 2, za - 3, za + 1))
     ap = ap.cut(_cyl(7.0, 4, "z", (0, V["qcm_y"], za - 3)))          # the QCM's support tube passes here
-    add("aperture_plate", ap, "stainless", "#9aa7b2", "X3", "Aperture plate (one carrier at a time)", made=True)
+    add("aperture_plate", ap, "stainless", "#9aa7b2", "SB50", "Aperture plate (one carrier at a time)", made=True)
     # tray rails: two L-rails from the -x nipple's end to the load lock, beside the tray
     z_rail = V["tray_z"] - V["tray_t"]
     for sy in (1, -1):
         yr = sy * (V["tray_w"] / 2 + 1.5)
         y0, y1 = sorted((yr, yr + sy * 10.0))
         rail = _box(-L - V["ext_len"] + 20, L - 5, y0, y1, z_rail - 6, z_rail - 1)
-        add(f"rail_{'n' if sy > 0 else 's'}", rail, "stainless", "#9aa7b2", "X4", "Tray rail (PEEK pads on the tray)",
+        add(f"rail_{'n' if sy > 0 else 's'}", rail, "stainless", "#9aa7b2", "SB50", "Tray rail (PEEK pads on the tray)",
             made=True)
     # QCM head beside the tray, facing down, on a tube from the top flange
     q = V["qcm_head"]
     zq1 = za - 1.5 - 6.0                                               # head top 6 mm under the aperture plate
     qcm = _box(-q / 2, q / 2, V["qcm_y"] - q / 2, V["qcm_y"] + q / 2, zq1 - 25, zq1)
     qcm = qcm.union(_cyl(4.8, L - zq1, "z", (0, V["qcm_y"], zq1)))
-    add("qcm_head", qcm, "stainless", "#e5b80b", "E10", "QCM sensor head (water cooled)")
+    add("qcm_head", qcm, "stainless", "#e5b80b", "SB31", "QCM sensor head (water cooled)")
     # top flange: 10 in. multiport blank (QCM, viewport)
-    add("top_flange", _cyl(V["cf10_od"] / 2, 24.6, "z", (0, 0, L)), "stainless", COLORS["stainless"], "S4",
+    add("top_flange", _cyl(V["cf10_od"] / 2, V["cf10_t"], "z", (0, 0, L)), "stainless", COLORS["stainless"], "SB03",
         "10 in. CF multiport flange (QCM, viewport)", opacity=0.6)
     # +y: viewport flange; -y: reducer and turbo
-    add("view_flange", _cyl(V["cf10_od"] / 2, 24.6, "y", (0, L, 0)), "stainless", COLORS["stainless"], "S4",
+    add("view_flange", _cyl(V["cf10_od"] / 2, V["cf10_t"], "y", (0, L, 0)), "stainless", COLORS["stainless"], "SB03",
         "10 in. CF multiport (viewport, gauges)", opacity=0.6)
     red = _cyl(V["cf10_od"] / 2, V["reducer_t"], "y", (0, -L - V["reducer_t"], 0)).cut(
-        _cyl(V["cf6_od"] / 2 - 25, V["reducer_t"], "y", (0, -L - V["reducer_t"], 0)))
-    add("turbo_reducer", red, "stainless", COLORS["stainless"], "S5", "10 in. to 6 in. CF reducer")
+        _cyl(V["reducer_bore"] / 2, V["reducer_t"], "y", (0, -L - V["reducer_t"], 0)))
+    add("turbo_reducer", red, "stainless", COLORS["stainless"], "SB05", "10 in. to 6 in. CF reducer")
     yt = -L - V["reducer_t"]
     turbo = _cyl(V["turbo_d"] / 2, V["turbo_l"], "y", (0, yt - V["turbo_l"], 0))
-    add("turbo", turbo, "pump", COLORS["pump"], "V1", "Turbo pump, Pfeiffer HiPace 300")
-    # +x: reducer to 6 in. CF, gate valve, load lock
+    add("turbo", turbo, "pump", COLORS["pump"], "SB34", "Turbo pump, Pfeiffer HiPace 300")
+    # +x: reducer to 6 in. CF, a short spool (both neighbors are tapped), the gate valve, the load lock
     xr = L
-    red2 = _cyl(V["cf10_od"] / 2, V["reducer_t"], "x", (xr, 0, 0)).cut(_cyl(V["gv_bore"] / 2, V["reducer_t"], "x", (xr, 0, 0)))
-    add("gv_reducer", red2, "stainless", COLORS["stainless"], "S5", "10 in. to 6 in. CF reducer")
-    xg = xr + V["reducer_t"]
-    gv = _box(xg, xg + V["gv_ff"], -V["cf6_od"] / 2 - 10, V["cf6_od"] / 2 + 10, -V["cf6_od"] / 2 - 10, V["gv_body"])
+    red2 = _cyl(V["cf10_od"] / 2, V["reducer_t"], "x", (xr, 0, 0)).cut(
+        _cyl(V["reducer_bore"] / 2, V["reducer_t"], "x", (xr, 0, 0)))
+    add("gv_reducer", red2, "stainless", COLORS["stainless"], "SB05", "10 in. to 6 in. CF reducer")
+    xs = xr + V["reducer_t"]
+    rs = V["cf6_tube_od"] / 2 - V["cf6_wall"]
+    sp = _tube(V["cf6_tube_od"] / 2, rs, V["spool_len"], "x", (xs, 0, 0))
+    sp = sp.union(flange("x", xs, -1, V["cf6_od"], V["cf6_t"], 2 * rs)).union(
+        flange("x", xs + V["spool_len"], 1, V["cf6_od"], V["cf6_t"], 2 * rs))
+    add("gv_spool", sp, "stainless", COLORS["stainless"], "SB07", "6 in. CF spool, clearance flanges")
+    xg = xs + V["spool_len"]
+    gv = _box(xg, xg + V["gv_ff"], -V["gv_w"] / 2, V["gv_w"] / 2, -V["gv_below"], -V["gv_below"] + V["gv_h"])
     gv = gv.cut(_cyl(V["gv_bore"] / 2, V["gv_ff"], "x", (xg, 0, 0)))
     if not gate_open:
         gv = gv.union(_box(xg + V["gv_ff"] / 2 - 6, xg + V["gv_ff"] / 2 + 6, -V["gv_bore"] / 2, V["gv_bore"] / 2,
                            -V["gv_bore"] / 2, V["gv_bore"] / 2))
-    add("gate_valve", gv, "stainless", "#8e9aa5", "V5", "4 in. gate valve, pneumatic")
+    add("gate_valve", gv, "stainless", "#8e9aa5", "SB45", "4 in. gate valve, pneumatic (Lesker SG0400PVCF)")
     # load lock box: walls around the inner cavity, adapter plate to the gate valve
     xl0 = xg + V["gv_ff"]
     w, h, t = V["ll_iw"], V["ll_ih"], V["ll_wall"]
@@ -305,40 +367,44 @@ def build(tray_x: float = 0.0, lid_open: bool = True, gate_open: bool = True) ->
     for sy in (1, -1):        # rails in the load lock, on the box floor
         y0, y1 = sorted((sy * (V["tray_w"] / 2 + 1.5), sy * (V["tray_w"] / 2 + 11.5)))
         add(f"rail_ll_{'n' if sy > 0 else 's'}", _box(xl0 + t, xl0 + t + V["ll_in"], y0, y1, z_in0,
-                                                       V["tray_z"] - V["tray_t"] - 1), "aluminum", "#9aa7b2", "X4",
+                                                       V["tray_z"] - V["tray_t"] - 1), "aluminum", "#9aa7b2", "SB48",
             "Load-lock rail", made=True)
-    add("load_lock", ll, "aluminum", COLORS["aluminum"], "X1", "Load lock (6061 box, O-ring lid)", opacity=0.45, made=True)
+    add("load_lock", ll, "aluminum", COLORS["aluminum"], "SB48", "Load lock (6061 box, O-ring lid)", opacity=0.45, made=True)
     lid = _box(xl0, xl0 + V["ll_in"] + 2 * t, -w / 2 - t, w / 2 + t, z_in1, z_in1 + V["ll_lid_t"])
     if lid_open:   # hinged on the +y edge, swung up 100 deg
         lid = lid.rotate((0, w / 2 + t, z_in1), (1, w / 2 + t, z_in1), -100)
-    add("ll_lid", lid, "aluminum", COLORS["aluminum"], "X2", "Load-lock lid (pneumatic hinge)", opacity=0.55, made=True)
+    add("ll_lid", lid, "aluminum", COLORS["aluminum"], "SB49", "Load-lock lid (pneumatic hinge)", opacity=0.55, made=True)
     xa = xl0 + V["ll_in"] + 2 * t
     armb = _cyl(V["cf275_od"] / 2, V["cf275_t"], "x", (xa, 0, z_rod)).union(
         _cyl(V["arm_body_od"] / 2, V["arm_body_len"], "x", (xa + V["cf275_t"], 0, z_rod)))
-    add("transfer_arm", armb, "stainless", "#6c7a86", "M1", "Magnetically coupled transfer arm, 36 in., stepper")
+    add("transfer_arm", armb, "stainless", "#6c7a86", "SB33", "Magnetically coupled transfer arm, 36 in., stepper")
     # the tray, its push rod and the carriers with coupons
     tray, tlen = tray_shape()
     tray = tray.translate((tray_x, 0, V["tray_z"]))
-    add("tray", tray, "aluminum", "#c9d3dc", "X5", "Tray, 8 deposition carriers", moving=True, made=True)
+    add("tray", tray, "aluminum", "#c9d3dc", "SB50", "Tray, 8 deposition carriers", moving=True, made=True)
     x_rod0 = tray_x + tlen / 2
     rod = _cyl(6.0, max(xa - x_rod0, 1.0), "x", (x_rod0, 0, z_rod))
-    add("push_rod", rod, "stainless", "#6c7a86", "M1", "Transfer arm rod", moving=True)
+    add("push_rod", rod, "stainless", "#6c7a86", "SB33", "Transfer arm rod", moving=True)
     dc = deposition_carrier()
     cp = _box(-V["coupon"] / 2, V["coupon"] / 2, -V["coupon"] / 2, V["coupon"] / 2, 0, V["coupon_t"])
     for k in range(V["n_pockets"]):
         x = tray_x + (k - (V["n_pockets"] - 1) / 2) * V["pitch"]
         zc = V["tray_z"] - 0.8
-        add(f"dc{k + 1}", dc.translate((x, 0, zc)), "aluminum", "#e8edf1", "X6", f"Deposition carrier {k + 1}",
+        add(f"dc{k + 1}", dc.translate((x, 0, zc)), "aluminum", "#e8edf1", "SB51", f"Deposition carrier {k + 1}",
             moving=True, made=True)
         add(f"coupon{k + 1}", cp.translate((x, 0, zc + V["dc_t"] - V["recess_depth"])), "silicon", COLORS["silicon"],
-            "C1", f"Si coupon {k + 1} (face down)", moving=True)
+            "SB57", f"Si coupon {k + 1} (face down)", moving=True)
     return parts
+
+
+def x_loadlock():
+    """x of the load lock's face on the gate valve."""
+    return V["cross_ff"] / 2 + V["reducer_t"] + V["spool_len"] + V["gv_ff"]
 
 
 def tray_positions():
     """Tray center x for: loading (all pockets in the load lock) and each pocket k over the source."""
-    L = V["cross_ff"] / 2
-    xl0 = L + V["reducer_t"] + V["gv_ff"]
+    xl0 = x_loadlock()
     load = xl0 + V["ll_wall"] + V["ll_in"] / 2
     over = [-(k - (V["n_pockets"] - 1) / 2) * V["pitch"] for k in range(V["n_pockets"])]
     return load, over
@@ -357,12 +423,16 @@ def bb_gap(a, b) -> float:
     return math.sqrt(dx * dx + dy * dy + dz * dz)
 
 
-TOUCH = {frozenset(p) for p in [("cross", "ext_nipple"), ("ext_nipple", "ext_blank"), ("cross", "source_adapter"), ("source_adapter", "source_nipple"),
-                                 ("source_nipple", "source_flange"), ("source_flange", "ebeam_gun"),
-                                 ("ebeam_gun", "fe_charge"), ("cross", "top_flange"), ("cross", "view_flange"),
-                                 ("cross", "turbo_reducer"), ("turbo_reducer", "turbo"), ("cross", "gv_reducer"),
-                                 ("gv_reducer", "gate_valve"), ("gate_valve", "load_lock"), ("load_lock", "ll_lid"),
-                                 ("load_lock", "transfer_arm"), ("load_lock", "rail_ll_n"), ("load_lock", "rail_ll_s"), ("qcm_head", "top_flange"), ("tray", "push_rod")]}
+TOUCH = {frozenset(p) for p in [
+    ("cross", "ext_nipple"), ("ext_nipple", "ext_blank"), ("cross", "source_cross"), ("source_cross", "source_flange"),
+    ("source_flange", "src_feedthroughs"), ("source_flange", "indexer_drive"), ("source_flange", "shutter_drive"),
+    ("source_flange", "gun_pedestal"), ("source_flange", "source_shutter"), ("gun_pedestal", "ebeam_gun"),
+    ("ebeam_gun", "fe_charge"), ("source_cross", "src_port_py"), ("source_cross", "src_port_ny"),
+    ("source_cross", "src_blank_px"), ("source_cross", "src_blank_nx"), ("src_port_py", "src_viewport"),
+    ("cross", "top_flange"), ("cross", "view_flange"), ("cross", "turbo_reducer"), ("turbo_reducer", "turbo"),
+    ("cross", "gv_reducer"), ("gv_reducer", "gv_spool"), ("gv_spool", "gate_valve"), ("gate_valve", "load_lock"),
+    ("load_lock", "ll_lid"), ("load_lock", "transfer_arm"), ("load_lock", "rail_ll_n"), ("load_lock", "rail_ll_s"),
+    ("qcm_head", "top_flange"), ("tray", "push_rod")]}
 
 
 def interference(parts, skip_moving=False):
@@ -427,14 +497,11 @@ def check(out: Path) -> list[tuple[str, bool, str]]:
     # 3. line of sight and masking at pocket 1 over the source
     parts = build(over[0], lid_open=False, gate_open=True)
     L = V["cross_ff"] / 2
-    zf = -L - V["adapter_t"] - V["src_ext_len"]
-    z_src = zf + V["gun_h"] - 2.0
+    z_src = source_frame()[2] - 2.0                  # top of the Fe charge in its pocket
     z_face = V["tray_z"] - 0.8 + V["dc_t"] - V["recess_depth"]
     throw = z_face - z_src
-    blockers = [k for k in parts if k not in ("fe_charge", "ebeam_gun", "coupon1", "cross", "source_nipple", "ext_nipple",
-                                              "source_adapter")]
-    def ray_hits(p0, p1, names):
-        import numpy as np
+    blockers = [k for k in parts if k not in ("fe_charge", "coupon1")]   # the gun and both crosses included
+    def _ray_hits(prts, p0, p1, names):
         d = [p1[i] - p0[i] for i in range(3)]
         ln = math.sqrt(sum(c * c for c in d))
         ray = (cq.Workplane("XY").circle(0.3).extrude(ln - 0.2)
@@ -448,7 +515,10 @@ def check(out: Path) -> list[tuple[str, bool, str]]:
         if math.sqrt(sum(c * c for c in ax)) > 1e-9:
             w = w.rotate((0, 0, 0), ax, ang)
         w = w.translate(p0)
-        return [n for n in names if vol(w.intersect(parts[n]["shape"])) > 1e-4]
+        return [n for n in names if bb_gap(w, prts[n]["shape"]) <= 0.01 and vol(w.intersect(prts[n]["shape"])) > 1e-4]
+
+    def ray_hits(p0, p1, names):
+        return _ray_hits(parts, p0, p1, names)
     half = V["window"] / 2 - 0.6           # ray radius 0.3 mm
     corners = [(sx * half, sy * half) for sx in (1, -1) for sy in (1, -1)] + [(0, 0)]
     hits = {}
@@ -459,14 +529,15 @@ def check(out: Path) -> list[tuple[str, bool, str]]:
     R.append(("source sees the whole window of the carrier over it", not hits,
               f"5 rays to the 13 mm window's corners and center, throw {throw:.0f} mm" +
               ("" if not hits else f"; blocked: {hits}")))
-    # neighbors must be masked by the aperture plate
+    # neighbors must be masked: pocket 4 over the source, rays to the near edges of pockets 3 and 5's windows
+    mid = build(over[3], lid_open=False, gate_open=True)
     nb = []
-    for k in (2,):
-        x = over[0] + (k - 1) * V["pitch"]
-        h = ray_hits((0, 0, z_src + 0.3), (x, 0, z_face - 0.05), [n for n in blockers if n != f"coupon{k}"])
-        nb.append("aperture_plate" in h or "tray" in h)
-    R.append(("the aperture plate shadows the next carrier", all(nb), "ray to the next window's center blocked"
-              if all(nb) else "next window exposed"))
+    for sx in (1, -1):
+        x = sx * (V["pitch"] - half)
+        nb.append(bool(_ray_hits(mid, (0, 0, z_src + 0.3), (x, 0.0, z_face - 0.05), ["aperture_plate", "tray"])))
+    R.append(("the aperture plate shadows the neighboring carriers", all(nb),
+              f"rays to the near edges of both neighbors' windows (x = +/-{V['pitch'] - half:.1f} mm) blocked"
+              if all(nb) else "a neighbor's window is exposed"))
     # QCM sees the source
     za = V["tray_z"] - V["tray_t"] - V["aperture_gap"]
     q = ray_hits((0, 0, z_src + 0.3), (0, V["qcm_y"], za - 1.5 - 6.0 - 25.5),
@@ -477,13 +548,34 @@ def check(out: Path) -> list[tuple[str, bool, str]]:
     fall = 1 - (1 + (r / throw) ** 2) ** -2.0
     R.append(("thickness fall-off across a 13 mm window (cos^2 source)", fall <= V["max_nonuniformity"],
               f"{100 * fall:.2f} % at the window corner, throw {throw:.0f} mm; limit {100 * V['max_nonuniformity']:.0f} %"))
-    # 5. gate valve bore against the tray's cross-section
+    # 5. the smallest bore on the tray's path (gate valve or spool) against the tray's cross-section
     diag = math.hypot(V["tray_w"] / 2, V["tray_z"] - 0.8 + V["dc_t"] + 1.0)
-    R.append(("tray and carriers pass the 4 in. gate valve bore", diag <= V["gv_bore"] / 2 - 3,
-              f"tray corner at {diag:.1f} mm from the axis, bore radius {V['gv_bore'] / 2:.1f} mm (3 mm margin)"))
+    bore = min(V["gv_bore"] / 2, V["cf6_tube_od"] / 2 - V["cf6_wall"])
+    R.append(("tray and carriers pass the spool and the 4 in. gate valve", diag <= bore - 3,
+              f"tray corner at {diag:.1f} mm from the axis; smallest bore radius {bore:.1f} mm (spool), limit "
+              f"{bore - 3:.1f} mm"))
+    # 5b. the transfer arm's stroke covers the travel from the load position to pocket 8 over the source
+    travel = load - over[-1]
+    R.append(("transfer arm stroke covers the tray's travel", travel <= V["arm_stroke"] - 20.0,
+              f"travel {travel:.0f} mm, stroke {V['arm_stroke']:.0f} mm (20 mm kept in reserve)"))
+    # 5c. the gun fits the source cross wherever its working pocket turns out to be on the body
+    zc = source_frame()[0]
+    shell = cross_shell().translate((0, 0, zc))
+    fits = []
+    for pib in (-60.0, 0.0, 60.0):
+        env = gun_shape(pib, envelope=True)
+        d = env.val().distance(shell.val())
+        if vol(env.intersect(shell)) > 1e-3:
+            d = -1.0
+        fits.append((pib, d))
+    worst_fit = min(d for _, d in fits)
+    R.append(("gun envelope fits the source cross (pocket anywhere from -60 to +60 mm on the body)",
+              worst_fit >= V["src_clear"],
+              "; ".join(f"pocket at {pib:+.0f} mm: {d:.1f} mm" for pib, d in fits) +
+              f" to the cross's wall (limit {V['src_clear']} mm; Telemark 244 drawing envelope, ends at one end)"))
     # 6. robot access at the load lock: every pocket inside the lid opening, fingers' envelope inside the box
     load_parts = build(load, lid_open=True, gate_open=False)
-    xl0 = L + V["reducer_t"] + V["gv_ff"] + V["ll_wall"]
+    xl0 = x_loadlock() + V["ll_wall"]
     ok, worst_m = True, 1e9
     for k in range(V["n_pockets"]):
         x = load - (k - (V["n_pockets"] - 1) / 2) * V["pitch"]
