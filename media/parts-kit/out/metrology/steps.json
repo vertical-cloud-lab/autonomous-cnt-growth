@@ -1,0 +1,132 @@
+{
+ "slug": "metrology",
+ "title": "Thickness station and benches",
+ "frames": 850,
+ "seconds": 34.0,
+ "render_seconds": 346,
+ "lines": 13,
+ "vendors": 6,
+ "subtotal_low_usd": 34431.76,
+ "subtotal_high_usd": 69506.76,
+ "summary_low_usd": 34431.76,
+ "summary_high_usd": 69506.76,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "Film Sense",
+   "id": "MTR1",
+   "pn": "FS-8",
+   "seconds": 1.9,
+   "source": "model: metrology (head_source)"
+  },
+  {
+   "kind": "part",
+   "box": "Zaber Technologies",
+   "id": "MTR2",
+   "pn": "X-LSM100A",
+   "seconds": 1.9,
+   "source": "model: metrology (x_stage)"
+  },
+  {
+   "kind": "part",
+   "box": "Zaber Technologies",
+   "id": "MTR3",
+   "pn": "X-VSR20A",
+   "seconds": 1.7,
+   "source": "model: metrology (z_stage)"
+  },
+  {
+   "kind": "part",
+   "box": "Zaber Technologies",
+   "id": "MTR4",
+   "pn": "X-USBDC",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Zaber Technologies",
+   "id": "MTR5",
+   "pn": "X-DC02",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "MTR6",
+   "pn": "MB3060/M",
+   "seconds": 1.9,
+   "source": "library: cad/library/thorlabs/MB3060_M"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "MTR10",
+   "pn": "SC0261",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "MTR11",
+   "pn": "SC0123",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "MTR12",
+   "pn": "2648-SC1431-ND",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "MTR13",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Gaertner Scientific",
+   "id": "MTR14",
+   "pn": "",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Uline",
+   "id": "LL1",
+   "pn": "H-11220",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Uline",
+   "id": "LL2",
+   "pn": "H-11221",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "table",
+   "items": 13,
+   "seconds": 7.2,
+   "table_mm": [
+    1417,
+    525
+   ]
+  }
+ ],
+ "quick": false
+}
