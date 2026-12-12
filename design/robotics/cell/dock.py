@@ -295,23 +295,26 @@ def detail_scene(rob, dk: dict, size=(1920, 830), font_b=None, font=None):
     # right: close up on the pads and contacts, from the contacts' front to past the station's face
     xf = rx - K["contacts_front_x"]
     xr0, xr1 = xf - 70.0, face + 45.0
-    right, pxr = panel(xr0, xr1, rob.CHARGER_Y, Wd - half, Hd, 7)
+    # the close-up is an inset: a 20 px white margin around it (40 px at the frame's right edge), so the station
+    # body it cuts off ends at the inset's border, never at the frame's edge
+    wr, hr = Wd - half - 60, Hd - 40
+    right, pxr = panel(xr0, xr1, rob.CHARGER_Y, wr, hr, 7)
     dl, dr = ImageDraw.Draw(left), ImageDraw.Draw(right)
     # zoom box on the left panel
-    (a0, b0), (a1, b1) = pxl(xr0, rob.CHARGER_Y + 0.5 * (xr1 - xr0) * Hd / (Wd - half)), \
-        pxl(xr1, rob.CHARGER_Y - 0.5 * (xr1 - xr0) * Hd / (Wd - half))
+    (a0, b0), (a1, b1) = pxl(xr0, rob.CHARGER_Y + 0.5 * (xr1 - xr0) * hr / wr), \
+        pxl(xr1, rob.CHARGER_Y - 0.5 * (xr1 - xr0) * hr / wr)
     dl.rectangle((a0, b0, a1, b1), outline=(214, 84, 0), width=4)
     label(dl, pxl, (base[0] - 150, base[1] + Wr / 2), "MiR250 outline, body hidden", (40, 40), half)
     label(dl, pxl, (rx - 40, uy + 250), "MiR Charge 48V", (half - 470, Hd - 110), half)
     # right panel labels
     p_top = max(pads, key=lambda p: p.centroid.y)
-    label(dr, pxr, (p_top.centroid.x, p_top.bounds[3]), "Pads under the robot (4)", (30, 30), Wd - half,
+    label(dr, pxr, (p_top.centroid.x, p_top.bounds[3]), "Pads under the robot (4)", (30, 30), wr,
           color=(0, 114, 178))
     s_low = min(strips, key=lambda s_: s_[3])
-    label(dr, pxr, ((s_low[1] + s_low[2]) / 2 + 40, s_low[3]), "Contacts: +, CAN H, CAN L, -", (30, Hd - 100),
-          Wd - half)
+    label(dr, pxr, ((s_low[1] + s_low[2]) / 2 + 40, s_low[3]), "Contacts: +, CAN H, CAN L, -", (30, hr - 100),
+          wr)
     # bumper gap and pad margin
-    y_dim = rob.CHARGER_Y + 0.335 * (xr1 - xr0) * Hd / (Wd - half)
+    y_dim = rob.CHARGER_Y + 0.335 * (xr1 - xr0) * hr / wr
     u0, v0 = pxr(front, y_dim)
     u1, _ = pxr(face, y_dim)
     dr.line((u0, v0, u1, v0), fill=(214, 84, 0), width=6)
@@ -336,6 +339,8 @@ def detail_scene(rob, dk: dict, size=(1920, 830), font_b=None, font=None):
     dr.text((bx, va - 26), t2, font=fx, fill=(15, 15, 15))
     im = Image.new("RGB", (Wd, Hd), "white")
     im.paste(left, (0, 0))
-    im.paste(right, (half, 0))
-    ImageDraw.Draw(im).line((half, 0, half, Hd), fill=(200, 200, 200), width=3)
+    im.paste(right, (half + 20, 20))
+    di = ImageDraw.Draw(im)
+    di.rectangle((half + 20, 20, half + 20 + wr - 1, 20 + hr - 1), outline=(120, 120, 120), width=3)
+    di.line((half, 0, half, Hd), fill=(200, 200, 200), width=3)
     return np.asarray(im)
