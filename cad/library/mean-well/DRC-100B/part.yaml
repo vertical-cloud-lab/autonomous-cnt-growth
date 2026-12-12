@@ -51,6 +51,10 @@ reconstruction:
   value_mm: drawing W 55.0 H 90.0 D 100.0
   source: https://www.meanwell.com/Upload/PDF/DRC-100/DRC-100-SPEC.PDF
   confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+- feature: "front cover flange and side boxes to the STEP's widest"
+  value_mm: "x +-27.48; flange y -44.92 to 45.02 at z 73.85 to 74.35"
+  source: "maker's STEP, measured (issue 48)"
+  confidence: "high for the box; the cover's drafts are not drawn"
 datums:
   rail_seat:
     origin:
@@ -109,3 +113,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the side silhouette with the DIN-rail clip and its seat are faithful to MEAN WELL's STEP; terminals, vents, the cover drafts, the inside and lettering are not drawn, so the surface and volume gates fail by design."

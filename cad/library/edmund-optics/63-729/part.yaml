@@ -6,7 +6,7 @@ link: https://www.edmundoptics.com/p/05x-110mm-wd-compacttl-telecentric-lens/184
 bom: [design/mechanical/bom.csv M09 (at-line telecentric lens)]
 price_usd: "770.00 (product page, read 2026-12-10; 'Stock #63-729 20+ In Stock'): confirms the BOM's search-snippet price and that page 18460 is #63-729"
 units: mm
-frame: "z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the flange that seats on the camera's C-mount face); C-mount thread back to z = -4.0; front of the housing at z = +166.55; object plane at z = +276.55; set screw in the knurled ring on +y"
+frame: "z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the flange that seats on the camera's C-mount face); C-mount thread back to z = -4.0; front of the housing at z = +166.55; object plane at z = +276.55; set screws in the knurled ring on +y and -y"
 
 optics:     # product page (Technical Information), read 2026-12-10
   magnification: 0.5X (PMAG)
@@ -57,7 +57,11 @@ dimensions:
 features:
   - {feature: revolved housing (barrel, spherical blend and 30 degree cone, tube with V groove, knurled ring, C-mount thread), source: "drawing, STEP", confidence: high}
   - {feature: "front recess to the first element (filter thread), rear M20 x 0.5 bore and the 15.6 mm step behind it", source: "drawing, STEP", confidence: high}
-  - {feature: "twelve 3 mm scallops on the ring at 30 degrees (first at 15 degrees), set-screw hole at +y, z = 4", source: STEP, confidence: high}
+  - {feature: "twelve 3 mm scallops on the ring at 30 degrees (first at 15 degrees); two set screws at +-y, z = 4, drawn in place (flush)", source: "STEP (issue 48: the empty +y hole removed)", confidence: high}
+  - {feature: "M20 bore: 0.3 x 45 deg entry chamfer, 20.2 mm thread relief from z 5.2 to 6.0", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "ring meets body: 45 deg edges forming a 25.0 mm knife at z 7.7, the body's face at z 7.8 out to r 12.4, the ring's inner edge r 12.8 at z 8.0", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "tube: two 0.3 mm sawtooth grooves (a wall, then a 45 deg flank) at z 54.1 to 54.4 and 80.8 to 81.1 (was one 0.3 x 0.3 square groove at 54.4)", source: "Edmund's STEP, measured (issue 48)", confidence: high}
+  - {feature: "front: 0.5 x 45 deg chamfer into the filter thread; the front element's retaining ring (0.41 thick, 65 deg inner cone from r 15.52 to 16.39) with a 0.8 mm spanner slot", source: "Edmund's STEP, measured (issue 48)", confidence: high}
   - {feature: "glass inside modeled as solid (as the vendor STEP)", source: STEP, confidence: high}
 
 datums:
@@ -74,10 +78,25 @@ joints:
 fidelity:
   compared_to: vendor STEP (in our frame) and the drawing
   envelope: "own 40.000 x 40.000 x 170.550 mm = vendor 40.000 x 40.000 x 170.550 mm (0.000 %); max corner shift 0.000 mm; drawing 40.00 diameter, 166.55 + 4.00 long"
-  volume: "own 117 053 mm3 vs vendor 117 070 mm3 (-0.01 %)"
+  volume: "own = vendor 117 070 mm3 within 0.01 % (issue 48: bore relief, ring edges, tube grooves and the front retaining ring measured on the STEP)"
   mating_features: "C-mount shoulder 0.000, front face 166.550, C-mount thread end -4.000 all = vendor; object plane at the vendor STEP's x = 0, 276.55 mm from the shoulder"
-  not_faithful: "threads without helices; the front element is a flat face 2 mm in (the STEP has a shallow lens surface); the scallop edges are not chamfered"
+  not_faithful: "threads without helices; the front element is a flat face 2 mm in; the scallop edges are not chamfered; the two set screws are drawn as part of the ring (issue 48)"
   timing: "own() 0.3 s; vendor() 0.15 s"
+  exceptions:
+    - gates: [mating, surface]
+      face_types: [plane, cylinder, cone]
+      kinds: [cylinder]
+      d_range: [1.5, 2.1]
+      regions: [[-1.1, 1.1, 12.3, 15.01, 2.9, 5.1], [-1.1, 1.1, -15.01, -12.3, 2.9, 5.1]]
+      what: the knurled ring's two slotted set screws
+      kind: cosmetic
+      reason: Edmund's STEP draws two slotted set screws in the ring at +-y, flush with its 30 mm OD, with 0.3 mm slots 0.5 deep and dog points in drilled pockets in the body under them; the model draws the ring whole there
+    - gates: [surface]
+      face_types: [cylinder]
+      region: [-0.01, 0.01, -0.01, 0.01, 7.9, 161.1]
+      what: zero-size faces on the axis
+      kind: file detail
+      reason: Edmund's STEP carries degenerate cylinders 0.0003 mm across along the optical axis inside the solid (left over from the lens elements' surfaces); they have no area and nothing to match
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

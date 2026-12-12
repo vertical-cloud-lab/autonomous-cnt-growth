@@ -577,9 +577,12 @@ doc = {
                                  "x5mMgsvByOk (preliminary cut, before the hoist refit)"],
                   "playlist": "Autonomous CNT growth instrument: design progression"},
     },
+    # the published dimensions that cad/library/check_dimensions.py checks (issue 48), hand-written
+    "fidelity": {"dimension_checks": yaml.safe_load((HERE / "fit/dimension_checks.yaml").read_text())["dimension_checks"]},
 }
 
 hdr = ("# NETZSCH TMA 512 Hyperion Supreme (BOM M92): reconstruction rev A. Generated from fit/*.json and build.py by the\n"
-       "# reconstruction run; prose fields are hand-written. Third-party images are never committed: cite by URL and time.\n")
+       "# reconstruction run; prose fields are hand-written, the dimension checks are copied from fit/dimension_checks.yaml.\n"
+       "# Third-party images are never committed: cite by URL and time.\n")
 (HERE / "part.yaml").write_text(hdr + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=118, default_flow_style=None))
 print("part.yaml written,", len((HERE / "part.yaml").read_text().splitlines()), "lines; checks pass:", ok)

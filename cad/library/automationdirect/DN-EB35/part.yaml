@@ -121,3 +121,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the side silhouette and the rail clamp with its seat are faithful to AutomationDirect's STEP; the ribbed inside, the clamp screw and its well are not drawn (the outline is extruded across the 9.0 width), so the mating, surface and volume gates fail. A slab model like DN-T12-A's would need about 2700 measured section segments (13 slabs of ribs), close to copying the file, so it was not done."

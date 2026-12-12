@@ -52,3 +52,4 @@ open_items:
   - >-
     The UR12e-1300 library part uses UR's UR10e wrist meshes, which show the older male tool connector; the
     UR12e's female connector (where this plug enters) is not in any public UR mesh found.
+fidelity_note: "Mating model (issue 48): the bounding box, both mating faces (the Ø63 x 3.0 recess on the robot side, the Ø71 seat on the gripper side), the M6 counterbores on P.C.D. 50, the dowel holes, the M5 pattern and the wrist plug's position are faithful to Robotiq's STEP and manual; the coupling's electronics cavity, its circuit board, contacts and wiring (most of the STEP's 104 solids) are not drawn, so the mating, surface and volume gates fail by design."

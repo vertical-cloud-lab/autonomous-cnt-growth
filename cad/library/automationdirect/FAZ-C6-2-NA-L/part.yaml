@@ -24,3 +24,69 @@ reconstruction:
   - {feature: "side outline (45 points)", value_mm: "measured on Eaton's STEP from AutomationDirect, simplified to 0.25 mm, extruded across 35.4", source: "vendor STEP (FAZ-C6-2-NA-L.STEP, sha256 above); the same outline as FAZ-C20-2-NA-L", confidence: high}
   - {feature: "rail seat", value_mm: "the 35 mm channel bottom, 5.5 mm in from the housing back; handle tip 67.54 from the rail face (73.04 overall)", source: "vendor STEP sliced", confidence: high}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    # AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), Eaton miniature circuit breaker 2-pole 6 A; "Units: inches [mm]", mm values used (Eaton's metric
+    # numbers). Note 2 on the drawing: "Dimensions do not imply tolerance": 0.05 mm.
+    - name: width (2 poles)
+      stated_mm: 35.4
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), front view: 1.39 [35.4]"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-17.7, 0, 20], [17.7, 0, 20]]}}
+    - name: height
+      stated_mm: 105.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 4.13 [105.0]"
+      measure: {bbox: y}
+    - name: overall depth with the handle
+      stated_mm: 73.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), top view: 2.88 [73.0]"
+      measure: {bbox: z}
+    - name: rail face to the front of the front step
+      stated_mm: 60.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 2.36 [60.0]"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [0, 12, 60.0]}}
+    - name: rail face to the shoulder
+      stated_mm: 44.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 1.73 [44.0]"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [0, -31, 44.0]}}
+    - name: front step depth
+      stated_mm: 16.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 0.63 [16.0]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -31, 44.0], [0, 12, 60.0]]}}
+    - name: handle proud of the front step
+      stated_mm: 7.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 0.30 [7.5]"
+      measure: {bbox: {axis: z, region: [-20, 20, -30, 30, 60.0, 80]}}
+    - name: front step height
+      stated_mm: 45.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 1.77 [45.0]"
+      measure: {bbox: {axis: y, region: [-20, 20, -30, 30, 57.0, 58.0]}}
+      note: "measured at the front of the step, where the drawing's extension lines start; the outline measured on the STEP tapers to 45.29 at the shoulder"
+    - name: DIN rail channel (35 mm rail)
+      stated_mm: 35.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), side view: 1.40 [35.5], 35mm DIN RAIL"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -17.5, -0.5], [0, 18.0, -0.1]]}}
+      note: >-
+        The seat between the two hooks. Issue 48: the simplified outline gave 35.37 (hook points at -17.2/-17.46 and
+        17.76/17.91); sections of the vendor STEP (sha256 above) at five places across the width all put the lower
+        hook's face at -17.5 (z 0 to -1.0) and the upper at 18.0 (z 0 to -0.2), and the outline now follows them.
+    - name: pole pitch
+      stated_mm: 17.7
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), front view: 0.70 [17.7]"
+      represented: false
+      why: "terminals and handles per pole are not drawn (the model is the side outline extruded across the width)"
+    - name: terminal screw pitch
+      stated_mm: 66.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing FAZ-C6-2-NA-L.pdf (in FAZ-C6-2-NA-L.zip), front view: 2.60 [66.0]"
+      represented: false
+      why: "terminal screws not drawn (see above)"

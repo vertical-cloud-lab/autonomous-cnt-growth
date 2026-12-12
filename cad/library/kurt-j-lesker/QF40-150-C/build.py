@@ -30,14 +30,20 @@ SIZE = "KF40"
 # faces kf.SEAT_GAP apart (the subsystem models' 4.0 mm; Lesker draws its clamps fully closed, 0.1 to 0.2 mm deeper).
 
 
-def own_parts(gap: float = kf.SEAT_GAP) -> dict:
+# Lesker's STEP draws the groove bottom at r 27.026 (measured, issue 48), 2.16 mm inside the rule's r 29.188 and
+# inside the KF40 flange rims, so the clamp could not close on a joint: the drawing-true default keeps the rule, and
+# cad_true=True draws the file's groove bottom for the fidelity check only.
+CAD_TRUE = dict(bot_r=27.026)
+
+
+def own_parts(gap: float = kf.SEAT_GAP, cad_true: bool = False) -> dict:
     """The clamp's nine pieces: two half rings, hinge link, two hinge pins, pivot pin, swing bolt, washer, wing nut."""
-    return kf.clamp_parts(SIZE, gap)
+    return kf.clamp_parts(SIZE, gap, **(CAD_TRUE if cad_true else {}))
 
 
-def reconstruction(gap: float = kf.SEAT_GAP) -> cq.Workplane:
-    """The closed clamp as one compound, its groove seated on flanges `gap` apart."""
-    return kf.clamp(SIZE, gap=gap)
+def reconstruction(gap: float = kf.SEAT_GAP, cad_true: bool = False) -> cq.Workplane:
+    """The closed clamp as one compound, its groove seated on flanges `gap` apart (cad_true: the file's groove)."""
+    return kf.clamp(SIZE, gap=gap, **(CAD_TRUE if cad_true else {}))
 
 
 own = reconstruction

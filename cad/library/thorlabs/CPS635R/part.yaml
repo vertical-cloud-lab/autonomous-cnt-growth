@@ -14,7 +14,32 @@ vendor_cad:
   drawing: {url: "https://media.thorlabs.com/globalassets/items/c/cp/cps/cps635r/QTN010326-E0W.pdf"}
 reconstruction:
   - {feature: "housing 11.0 dia x 58.0", source: "Thorlabs drawing QTN010326", confidence: "high"}
-  - {feature: "exit aperture recess 3.5 dia x 1.0; strain relief 4.0 dia x 6", source: "agent-drawn", confidence: "low"}
+  - {feature: "exit bore 5.0 dia", source: "Thorlabs drawing QTN010326 rev B, Section C-C (drawn 3.5, agent-assumed, until issue 48)", confidence: "high"}
+  - {feature: "exit bore depth 1.0; strain relief 4.0 dia x 6", source: "agent-drawn", confidence: "low"}
 datums:
   exit: {origin: [0, 0, 0], normal: [0, 0, 1], beam_d: 2.9}
   barrel: {origin: [0, 0, -58.0], normal: [0, 0, 1], diameter: 11.0, mates: "thorlabs/KAD11F bore"}
+fidelity:
+  dimension_checks:
+    - name: housing diameter
+      stated_mm: 11.0
+      tol_mm: 0.05
+      source: "Thorlabs drawing QTN010326 rev B (25 Jun 2015), side view: Ø11.0 mm [0.43 in]; no tolerance printed (read 2026-12-11, PDF sha256 94e91e2f0c15f89994155ac0f547e2d7e77b54993957ac53e49650da38028a07)"
+      measure: {cyl_d: {near: [5.5, 0, -30], axis: [0, 0, 1]}}
+    - name: housing length
+      stated_mm: 58.0
+      tol_mm: 0.05
+      source: "Thorlabs drawing QTN010326 rev B, side view: 58.0 mm [2.28 in]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[4.5, 0, 0.0], [4.5, 0, -58.0]]}}
+    - name: exit bore diameter (Section C-C)
+      stated_mm: 5.0
+      tol_mm: 0.05
+      source: "Thorlabs drawing QTN010326 rev B, Section C-C (scale 2:1) at the exit face: Ø5.0 mm [0.20 in]"
+      note: "The model cut a 3.5 mm recess (agent-drawn); build.py now cuts 5.0. The bore depth is not on the drawing (1.0, agent-drawn)."
+      measure: {cyl_d: {near: [2.5, 0, -0.5], axis: [0, 0, 1]}}
+    - name: cable length to the 2.5 mm phono jack
+      stated_mm: 457.0
+      tol_mm: 0.05
+      source: "Thorlabs drawing QTN010326 rev B: cable length 457 mm (18 in)"
+      represented: false
+      why: "The cable and the phono jack are left out on purpose; the model ends at a 6 mm strain-relief stub."

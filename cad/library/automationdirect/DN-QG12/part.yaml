@@ -116,3 +116,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the side silhouette and the rail foot with its seat are faithful to AutomationDirect's STEP; the spring-clamp cages, wire entries, the test and release openings and the inside are not drawn (the outline is extruded across the 5.0 width), so the mating, surface and volume gates fail. A slab model like DN-T12-A's would need about 1100 measured section segments (9 slabs, many holes), close to copying the file, so it was not done."

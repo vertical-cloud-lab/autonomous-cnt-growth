@@ -93,3 +93,4 @@ vendor_cad:
     url: https://media.thorlabs.com/globalassets/items/m/mt/mts/mts25_m-z8/19759-e0w.step
     sha256: ebad1877f5a88f0764e1739e97b754d45b843a93f4085fcf11c4031268f9b286
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
+fidelity_note: "Envelope model (issue 48): the bounding box (within 0.004 mm), the carriage top with its M3 and M4 taps and pin holes, the base's M3 taps from the bottom, the front knob and the motor end match Thorlabs' STEP; the rail and carriage screws in their counterbores, the lead screw, motor and bearings are not drawn, and the carriage's two counterbored slots are cut through where the file has two screws and a pin hole in each, so the check stays FAIL on those."

@@ -16,12 +16,21 @@ vendor_cad:
       to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0, 0, 76.2]}   # fixed 2026-12-10: was 10.4 off-axis with the thumbscrew mirrored
   drawing: {url: "https://media.thorlabs.com/globalassets/items/p/ph/ph6/ph6/0499-e0w.pdf"}
 reconstruction:
-  - {feature: "body", value_mm: "25.0 dia x 152.4", source: "Thorlabs drawing PH6 rev E", confidence: "high"}
-  - {feature: "bore for TR posts", value_mm: "12.8 dia x 145.5 deep", source: "Thorlabs drawing PH6", confidence: "high"}
-  - {feature: "1/4-20 tapped through hole in the bottom", value_mm: "", source: "Thorlabs drawing PH6", confidence: "high"}
-  - {feature: "thumbscrew", value_mm: "14.5 dia x 7.9 at 139.7 from the bottom", source: "Thorlabs drawing PH6", confidence: "high"}
-  - {feature: "thumbscrew stand-off from the body", value_mm: "10.41 overall", source: "measured on the Thorlabs STEP", confidence: "medium"}
+  - {feature: "body", value_mm: "25.0 dia x 152.4; 0.635 x 45 deg bottom chamfer, 30 deg top chamfer over 3.81", source: "Thorlabs drawing PH6 rev E; chamfers Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "bore for TR posts with a key slot along its -x side and a 60 deg entry chamfer", value_mm: "12.776 dia, floor 6.858 above the bottom (145.542 deep); slot 6.452 wide to 6.731 from the axis", source: "Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "1/4-20 tapped through hole in the bottom: a 5/8 in. insert in a counterbore", value_mm: "insert 15.875 dia from 0.889 to 6.858, 5.105 tap drill", source: "Thorlabs drawing PH6; insert Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "thumbscrew", value_mm: "knob 14.478 dia, x 15.04 to 22.914 (7.874) at 139.7 from the bottom; 3/16 in. hex 3.429 deep; 1/4 in. shank", source: "Thorlabs drawing PH6; sizes Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "thumbscrew stand-off from the body", value_mm: "10.414 overall", source: "measured on the Thorlabs STEP", confidence: "high"}
+  - {feature: "spring plunger in the thumbscrew (ball-nose pin, spring as a tube, #6 x 1/8 in. cup-point setscrew)", value_mm: "pin nose 0.62 inside the bore wall", source: "Thorlabs' STEP, measured (issue 48)", confidence: "high"}
 datums:
   bottom: {origin: [0, 0, 0], normal: [0, 0, -1], thread: '1/4-20 tapped thru', mates: 'thorlabs/BA2 top (1/4-20 cap screw up through the base)'}
-  bore: {origin: [0, 0, 152.4], normal: [0, 0, 1], diameter: 12.8, depth: 145.5, mates: 'thorlabs/TR6 axis'}
+  bore: {origin: [0, 0, 152.4], normal: [0, 0, 1], diameter: 12.776, depth: 145.542, mates: 'thorlabs/TR6 axis'}
   thumbscrew: {origin: [12.5, 0, 139.7], normal: [1, 0, 0], note: '3/16 in. hex; keep a hex-key path clear'}
+fidelity:
+  exceptions:
+    - gates: [surface]
+      face_types: [bspline]
+      regions: [[11.4, 12.55, 1.6, 3.3, 136.4, 143.0], [11.4, 12.55, -3.3, -1.6, 136.4, 143.0], [11.4, 12.55, -3.3, 3.3, 141.3, 143.0], [11.4, 12.55, -3.3, 3.3, 136.4, 138.1]]
+      what: the edge break where the thumbscrew's tap drill leaves the body
+      kind: file detail
+      reason: Thorlabs' STEP breaks this edge with a variable-width chamfer (B-spline faces, 45 deg at the sides, 35 deg at the top and bottom); the model draws a cone through its top and bottom edges, which sits up to 0.3 mm inside it at the sides. The thumbscrew's shank fills the hole there.

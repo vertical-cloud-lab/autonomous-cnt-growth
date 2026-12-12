@@ -63,3 +63,4 @@ fidelity:
   - {feature: "overall depth incl. access-panel knobs (STEP vs drawing build)", drawing_mm: "516.23 (STEP)", model_mm: 516.2, diff_pct: 0.0, note: "the catalog's 19.4 in. is to the door face; knobs add 23.4 (4.7 %)"}
   - {feature: "top of exhaust stack", drawing_mm: 1963.4, model_mm: 1963.42, diff_pct: 0.0, note: "STEP top 1962.15 (-0.06 %)"}
   - {feature: "solid volume (drawing build vs STEP)", drawing_mm: "23.83 L (STEP)", model_mm: "18.9 L", diff_pct: -21, note: "internal channels, restraint brackets and the 22.1 base channel are not in the drawing build; envelope and every external feature match"}
+fidelity_note: "Envelope model (issue 48): the bounding box is within the gate (0.1 % of its 1962 mm height); the outline, exhaust stack, doors, windows, access panels and louvers follow Matheson's drawing 1179F-OL and STEP; the inside (cylinder bays, regulators, louver blades) is simplified, so the surface and volume gates fail by design."

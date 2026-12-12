@@ -34,6 +34,7 @@ SLEEVE_BORE = 27.5        # sleeve bore (tube 25.5 max + O-rings)
 TUBE_OD_MAX = 25.5        # drawing: the 1 in. tube drawn at 25.5
 ORING_CS = 3.5            # silicone O-ring cross-section: scaled from the drawing (medium)
 SCREW = "M6x20"           # 3 hex screws (drawing callout)
+SCREW_L = 20.0            # length under the head (the callout's "x 20"; was drawn 16.5 to 2 mm into the ring, issue 48)
 SCREW_BC = 50.0           # bolt circle: scaled from the drawing, between the 40 sleeve and the 59.5 rim (medium)
 # KF25 side (drawing 1): overall 158, KF end to the flange joint 127, inner flange 28.5, side port 40 from the KF end
 KF_OVERALL = 158.0
@@ -124,7 +125,7 @@ def parts(variant: str = "kf", accessories: bool = False) -> dict:
     for k in range(3):
         a = math.radians(90 + 120 * k)
         y, z = SCREW_BC / 2 * math.cos(a), SCREW_BC / 2 * math.sin(a)
-        scr = _cyl(5.0, x_of1, x_of1 + 6.0, y, z).union(_cyl(3.0, x_ring0 + 2.0, x_of1, y, z))
+        scr = _cyl(5.0, x_of1, x_of1 + 6.0, y, z).union(_cyl(3.0, x_of1 - SCREW_L, x_of1, y, z))
         scr = scr.cut(cq.Workplane("YZ", origin=(x_of1 + 2.5, y, z)).polygon(6, 5.8).extrude(4.0))
         out[f"screw_{k + 1}"] = (scr, "#3b3f44", "M6 x 20 socket head, steel")
     if accessories:

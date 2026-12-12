@@ -62,3 +62,24 @@ vendor_cad:
   terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in the Lesker questions draft (outreach/growth/kurt-j-lesker-vacucad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/HCUU2528-175S4/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []
 views: 'none: Lesker has no 3D model or render of this part'
+fidelity:
+  dimension_checks:
+  - name: length (1-3/4 in.)
+    stated_mm: 44.45
+    tol_mm: 0.05
+    source: 'S1: Lesker part page HCUU2528-175S4 and the part number (1/4-28 UNF x 1-3/4 in.), as transcribed in part.yaml sources (lesker.com closes the connection to a plain fetch, 2026-12-11)'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[2.3, 0, 0], [2.3, 0, 44.45]]}}
+  - name: thread major diameter (1/4-28 UNF, drawn at the basic major diameter)
+    stated_mm: 6.35
+    tol_mm: 0.05
+    source: 'S1: thread 1/4-28 UNF; ASME B1.1 basic major diameter 0.2500 in.'
+    measure: {cyl_d: {near: [3.175, 0, 20], axis: [0, 0, 1]}}
+  - name: hex socket across flats (1/8 in.)
+    stated_mm: 3.175
+    tol_mm: 0.05
+    source: 'S9: ASME B18.3 socket set screws, 1/4 in. size: 1/8 in. hex socket (as transcribed in part.yaml sources; the standard was not opened in this run)'
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 1.5875, 1.5], [0, -1.5875, 1.5]]}}
+  - name: hex socket depth and cup point
+    stated_mm: 3.175
+    represented: false
+    why: 'not stated by any source: the 0.125 in. key depth, the 118 deg cup and the 0.4 mm end chamfers are assumed (part.yaml still_guessed), so there is nothing to check them against'

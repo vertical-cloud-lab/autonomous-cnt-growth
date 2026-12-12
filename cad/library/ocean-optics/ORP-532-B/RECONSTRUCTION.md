@@ -292,6 +292,7 @@ from `build.DATUMS`:
 | `render.png` | Still render |
 | `turntable.gif` | Turntable |
 | `recon/sources.yaml` | Every source |
+| `recon/dimension_checks.yaml` | The drawing and spec-table dimensions that `cad/library/check_dimensions.py` checks (copied into `part.yaml`) |
 | `recon/drawing_measurements.json` | Edges read from the drawings |
 | `recon/views.yaml` | View configuration. Images live in `/tmp`; only the URL is committed |
 | `recon/fit_report.json` | Per-view cameras and scores |

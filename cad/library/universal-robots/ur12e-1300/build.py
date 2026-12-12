@@ -3,6 +3,8 @@
 
     build("flange")   wrist 3 with the ISO 9409-1-50-4-M6 tool flange, reconstructed from UR's drawing
     build("base")     the base with its mounting face and hole pattern, reconstructed from UR's drawing
+    build("drawing")  both in one shape for the library's checks: the flange in tool0, the base coaxial below it
+                      with its mounting face at z = -200 (DRAWING_BASE_Z); part.yaml dimension_checks measure this
     link_mesh(name)   UR's ROS 2 description mesh for one link (BSD-3-Clause), fetched once into
                       cad/vendor-cache/ with its SHA-256; None when offline (CAD_OFFLINE=1 or no network)
 
@@ -57,9 +59,10 @@ BASE = dict(
     seat_z=16.0,            # UR visual mesh: bolt seats at z = 16.0 (not on the drawing)
     pin_spacing=120.0,      # Ø8 FG8 hole and 8 FG8 x 13 slot, 120 apart
     pin_offset=10.0,        # 10 below the horizontal center line
-    pin_d=8.0,
-    slot_len=13.0,
-    pin_depth=8.5,          # ↧ 8.5 min (in the mounting plate)
+    pin_d=8.019,            # Ø8 FG8 +0.030/+0.008: the midpoint (was 8.0, under the minimum; issue 48 dimension check)
+    slot_w=8.015,           # 8 FG8 +0.024/+0.006 x 13: the midpoint (was pin_d, 8.0)
+    slot_len=13.0,          # end to end
+    pin_depth=8.5,          # ↧ 8.5 min (hole and slot in the base's underside, the drawing's bottom view)
     pin_protrusion=5.0,     # 2x 5 ±1 (ISO 2338 Ø8 h6 pins standing out of the plate)
     height=99.3,            # UR mesh base.stl z extent
     bolt_torque_nm=20.0,    # section 6.1: four 8.8 M8 bolts, 20 Nm
@@ -165,9 +168,16 @@ def build(which: str = "flange"):
         s = s.cut(cq.Workplane("XY").pushPoints(_pcd(4, b["pcd"], 45.0)).circle(b["hole_d"] / 2).extrude(b["seat_z"]))
         s = s.cut(cq.Workplane("XY").center(b["pin_spacing"] / 2, -b["pin_offset"]).circle(b["pin_d"] / 2).extrude(b["pin_depth"]))
         s = s.cut(cq.Workplane("XY").center(-b["pin_spacing"] / 2, -b["pin_offset"])
-                  .slot2D(b["slot_len"], b["pin_d"], 0).extrude(b["pin_depth"]))
+                  .slot2D(b["slot_len"], b["slot_w"], 0).extrude(b["pin_depth"]))
         return s
+    if which == "drawing":
+        # both reconstructed interfaces in one shape for the library's checks (build("drawing") in check_dimensions.py):
+        # the flange in tool0 and the base coaxial below it, its mounting face at z = DRAWING_BASE_Z
+        return build("flange").union(build("base").translate((0, 0, DRAWING_BASE_Z)))
     raise ValueError(which)
+
+
+DRAWING_BASE_Z = -200.0  # build("drawing") only: where the base's mounting face sits below tool0
 
 
 def info() -> dict:

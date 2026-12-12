@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T17:43:25Z",
-  "git_commit": "8f6aa9d34531e2d94f856a4f6509c45eefc78eae",
+  "generated_utc": "2026-12-11T21:51:22Z",
+  "git_commit": "33d34729aa3f091785356d645a2acd0ac582cf39",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -8,7 +8,7 @@
     "cad/library",
     "design/growth/cad/render.py"
   ],
-  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; model at 8f6aa9d (issue 50: SS-400-3's arms and thread relief from Swagelok's STEP)",
+  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; model at 33d3472 (main merged into issue 48's branch at c979de3: issue 48's library, and SS-400-3's arms and thread relief from Swagelok's STEP (issue 50)); python is the CadQuery venv's",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -25,28 +25,28 @@
     },
     {
       "path": "cutaway.png",
-      "bytes": 847263,
-      "sha256": "0d6a8f42cf77147f4c3e71177184b806ee5eabbc35deed29a262acf68903b5f1"
+      "bytes": 843309,
+      "sha256": "ce170819c7fe00722f6d8586492e46122260e530ef0f0d1c2e169bd6ff26d0dd"
     },
     {
       "path": "exploded.png",
-      "bytes": 726723,
-      "sha256": "ff14d0a8b23f5332dc4033caf2afc61d5bc94c31f5c84d071113f9925aae458b"
+      "bytes": 726895,
+      "sha256": "13d1ba387fb94dde4e84565b74b9af7cf15cb8c841b5c93779556161706681a8"
     },
     {
       "path": "load-grow.gif",
-      "bytes": 1580171,
-      "sha256": "411d54d86c56d86a3b2d69fd5584d74d5503986152004d4c7a17a520bb874f60"
+      "bytes": 1619310,
+      "sha256": "cb8dee3d95a5751c51d81f81133229d16c8786f7116836ed8d89f5bb07cc43a5"
     },
     {
       "path": "load-grow.mp4",
-      "bytes": 247413,
-      "sha256": "3a5ed03e1a1b1bb9986119c2d5b7ba7b32f88e2e194c74514d95ee84ac77063d"
+      "bytes": 247948,
+      "sha256": "70c03b68ac86b1821d5dbbfc4876b8c487ef015c551ecfe8f760c8153074dbcf"
     },
     {
       "path": "overview.png",
-      "bytes": 592989,
-      "sha256": "d83fcfac5cd273e49cfb37b26e424533002bca27046c61146a268be596e40f2b"
+      "bytes": 593044,
+      "sha256": "7a29ce5fd9955ca13d7bb10d9a05684e500d60b54479d3c0de04689ef9ebc1c1"
     }
   ]
 }

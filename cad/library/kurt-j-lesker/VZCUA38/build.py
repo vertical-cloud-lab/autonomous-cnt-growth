@@ -34,7 +34,15 @@ def knives(kinds=("VPZL-275Q", "fixed")):
     return tuple(CF.knife(SIZE, k) for k in kinds)
 
 
-def reconstruction(installed: bool = False, kinds=("VPZL-275Q", "fixed"), gap: float = CF.MADE_UP_GAP) -> cq.Workplane:
+CAD_TRUE = (48.0, 37.0, 2.0)            # Lesker's STEP (and 3D view): a generic metric gasket, OD, ID, thickness
+
+
+def reconstruction(installed: bool = False, kinds=("VPZL-275Q", "fixed"), gap: float = CF.MADE_UP_GAP,
+                   cad_true: bool = False) -> cq.Workplane:
+    """The gasket to Lesker's drawing (default) or, cad_true, to its STEP's generic 48.0 x 37.0 x 2.0 (comparison
+    only; the assemblies use the drawing's 1.895 x 1.543 x 0.080 in.)."""
+    if cad_true:
+        return CF.gasket(*CAD_TRUE)
     if not installed:
         return CF.gasket(OD, ID, T)
     ka, kb = knives(kinds)

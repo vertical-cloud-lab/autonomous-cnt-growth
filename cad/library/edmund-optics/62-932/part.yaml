@@ -49,6 +49,7 @@ optics:   # Edmund page, 2026-12-10
   aperture: f/6 to f/22
   filter_thread: M46 x 0.75 (female)
   mount: C-Mount
+fidelity_note: "Left failing (issue 48, time-boxed): what the in-situ camera uses matches Edmund's STEP within the gates: the 33.5 clamp barrel (z = 2.0 to 63.8, where the #63-442 clamp sits), the 50.0 front body, the 33.0 iris ring, the C-mount's 25.4 stub, the flange and front planes and the box (within 0.003 mm), 6 of the file's 30 features; volume +0.83 %. The misses: the small steps inside the C-mount stub (22.0, 24.0, 24.4), the 49.8 front grip band and the front flare's 39.0 to 46.2 steps, the iris ring's twelve 6 mm finger scallops, its 4 mm knurled lock screw (radius 19.9, z = 73.6 to 77.6) and the 1.5 and 2 mm pins; surface max 2.57 mm, RMS 0.48."
 datums:   # same numbers as build.py DATUMS
   cmount_flange: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "edmund-optics/14-871 front_face"}
   front_face: {origin: [0, 0, 174.86], normal: [0, 0, 1]}

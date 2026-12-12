@@ -11,11 +11,13 @@ front face: 5.5 mm fully retracted to 30.5 mm at the homed position (drawing).
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "DRV225" / "etn043210-e0w.step"
 
@@ -31,8 +33,16 @@ W_BARS, Z_BARS, X_BARS = 32.8, (5.1, 12.5), (-30.54, -1.0)  # drawing 32.8; STEP
 D_HOLE, Z_HOLE = 4.1, 8.8            # drawing: 2 x dia 4.1 mm, 8.8 mm above the axis, high
 X_HOLES = (-8.5, -8.5 - 12.5)        # drawing: 8.5 mm from the front face, 12.5 mm apart, high
 D_DAMPER, X_DAMPER = 33.3, (-L_ALL, -136.48)  # drawing dia 33.3; STEP thickness, high
+D_HUB_FACE, X_HUB_FACE = 8.2, -144.0  # STEP: the hub and shaft end stand 0.1 mm proud of the damper's back, high
+SHAFT_FLAT = 2.0                     # STEP: the dia 5 rear shaft's D flat, 2.0 mm below the axis, high
 H_TOTAL = 44.0                       # drawing: motor bottom to connector housing top, high
 CABLE_X, CABLE_Y, CABLE_D, CABLE_TOP = -89.0, -3.75, 5.9, 59.96  # STEP: cable stub as the maker models it, high
+Z_COVER = 22.2                       # STEP: top of the cover over the motor, high
+W_HOUSING_TOP = 21.74                # STEP: the connector housing's top width (sides drafted 4 deg from 23.0), high
+# STEP, high: the cover's front screw (M2 socket head, 1.5 mm hex) in a dia 4.4 counterbore down to z 19.8,
+# its dia 3.8 head (0.1 mm top chamfer) ending 0.4 mm below the cover top
+SCREW_XY, SCREW_CB_D, SCREW_CB_Z = (-79.0, -4.4), 4.4, 19.8
+SCREW_HEAD_D, SCREW_TOP, SCREW_HEX, SCREW_HEX_Z = 3.8, 21.8, 1.5, 20.8
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -49,23 +59,36 @@ def own(extension: float = 18.0):
     body = _box(X_FLANGE[1] - 0.01, 0.0, -W_BODY / 2, W_BODY / 2, *Z_BODY)
     body = body.edges("|X and <Z").fillet(5.5).faces(">X").edges().chamfer(1.0)  # STEP: bottom radius 5.5, 1 mm front chamfer
     bars = _box(*X_BARS, -W_BARS / 2, W_BARS / 2, *Z_BARS)
-    cover = _box(-111.7, -104.1, -10.5, 10.5, h - 0.01, 26.1).union(_box(-104.1, -76.5, -6.94, 6.94, h - 0.01, 22.2))
-    housing = _box(-L_BODY, -111.7, -11.5, 11.5, h - 0.01, H_TOTAL - h).edges(">Z").fillet(0.6)  # connector housing
+    cover = _box(-111.7, -104.1, -10.5, 10.5, h - 0.01, 26.1).union(_box(-104.1, -76.5, -6.94, 6.94, h - 0.01, Z_COVER))
+    # connector housing (STEP): sides drafted 4 degrees, 23.0 wide on the motor to 21.74 at the top, sharp edges
+    housing = cq.Workplane("YZ").polyline([(-11.5, h - 0.01), (11.5, h - 0.01), (11.5, h), (W_HOUSING_TOP / 2, H_TOTAL - h),
+                                           (-W_HOUSING_TOP / 2, H_TOTAL - h), (-11.5, h)]).close()
+    housing = housing.extrude(L_BODY - 111.7).translate((-L_BODY, 0, 0))
     damper = cq.Workplane("YZ").circle(D_DAMPER / 2).extrude(X_DAMPER[1] - X_DAMPER[0]).translate((X_DAMPER[0], 0, 0))
     damper = damper.faces("<X").edges().chamfer(0.5)
+    hub_face = cq.Workplane("YZ").circle(D_HUB_FACE / 2).extrude(-L_ALL - X_HUB_FACE + 0.01).translate((X_HUB_FACE, 0, 0))
     hub = cq.Workplane("YZ").circle(5.0).extrude(-131.53 - X_DAMPER[1] + 0.02).translate((X_DAMPER[1] - 0.01, 0, 0))  # size low
     shaft = cq.Workplane("YZ").circle(2.5).extrude(-129.0 + 131.53 + 0.02).translate((-131.53 - 0.01, 0, 0))
+    shaft = shaft.cut(_box(-131.6, -128.9, -3.0, 3.0, -3.0, -SHAFT_FLAT))       # STEP: the rear shaft's D flat
     cable = cq.Workplane("XY").center(CABLE_X, CABLE_Y).circle(CABLE_D / 2).extrude(CABLE_TOP - h).translate((0, 0, h))
     # moving tip: plunger (dia 12), 8 mm hex jam nut, R2 ball (STEP)
     plunger = cq.Workplane("YZ").circle(6.0).extrude(0.5 + e + 0.01).translate((-0.01, 0, 0))
     nut = cq.Workplane("YZ").polygon(6, 8.0 / 0.8660254).extrude(3.5).translate((0.5 + e, 0, 0))
     ball = cq.Workplane("XY").sphere(R_BALL, direct=(1, 0, 0)).translate((extension - R_BALL, 0, 0))  # poles on the axis
     part = motor
-    for p in (flange, body, bars, cover, housing, damper, hub, shaft, cable, plunger, nut, ball):
+    for p in (flange, body, bars, cover, housing, damper, hub_face, hub, shaft, cable, plunger, nut, ball):
         part = part.union(p)
     for x in X_HOLES:
         part = part.cut(cq.Workplane("XZ").center(x, Z_HOLE).circle(D_HOLE / 2).extrude(W_BARS, both=True))
-    return part
+    # the cover's front screw: counterbore, then the head (with its hex socket) back in it
+    sx, sy = SCREW_XY
+    part = part.cut(cq.Workplane("XY").center(sx, sy).circle(SCREW_CB_D / 2).extrude(Z_COVER + 1 - SCREW_CB_Z)
+                    .translate((0, 0, SCREW_CB_Z)))
+    r = SCREW_HEAD_D / 2
+    head = cq.Workplane("XZ").polyline([(0, SCREW_CB_Z - 0.01), (r, SCREW_CB_Z - 0.01), (r, SCREW_TOP - 0.1),
+                                        (r - 0.1, SCREW_TOP), (0, SCREW_TOP)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    head = head.cut(cq.Workplane("XY").polygon(6, SCREW_HEX / 0.8660254).extrude(1.0).translate((0, 0, SCREW_HEX_Z)))
+    return part.union(head.translate((sx, sy, 0)))
 
 
 def vendor(extension: float = 18.0):
@@ -88,9 +111,11 @@ def vendor(extension: float = 18.0):
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention: the maker's CAD from the cache
     for "auto" or "vendor" when it is there, otherwise own(), the reconstruction ("drawing")."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor(**kw)
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")

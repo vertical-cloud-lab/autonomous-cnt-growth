@@ -219,16 +219,25 @@ def parts(antennas: bool = False, wheels: bool = True) -> dict:
     h = f["holes"]
     for sx in (1, -1):
         for sy in (1, -1):
-            cover = cover.cut(cq.Workplane("XY").circle(h["tap"] / 2).extrude(h["depth"] + 1)
-                              .translate((sx * h["x"], sy * h["y"], cz1 - h["depth"])))
+            tap = (cq.Workplane("XY").circle(h["tap"] / 2).extrude(h["depth"] + 1)
+                   .translate((sx * h["x"], sy * h["y"], cz1 - h["depth"])))
+            cover = cover.cut(tap)
+            # the threads are in the chassis under the cover (UG p. 142): cut the body and the corner bumpers (solid
+            # blocks over the corners) too, so the hole is 33 deep
+            for k in ["body"] + [k for k in out if k.startswith("bumper_")]:
+                out[k] = (out[k][0].cut(tap), out[k][1])
     out["top_cover"] = (cover, light)
     lf, ls = f["lights_front"], f["lights_side"]
     lights = None
     for sx in (1, -1):
         for sy in (1, -1):
-            a = _box(sx * 400 - 1.5, sx * 400 + 1.5, sy * lf["y"] - lf["w"] / 2, sy * lf["y"] + lf["w"] / 2, lf["z"] - lf["h"] / 2, lf["z"] + lf["h"] / 2)
-            bb = _box(sx * ls["x"] - ls["w"] / 2, sx * ls["x"] + ls["w"] / 2, sy * 290 - 1.5, sy * 290 + 1.5, ls["z"] - ls["h"] / 2, ls["z"] + ls["h"] / 2)
+            # flush with the bumper faces (x +/-400, y +/-290), 3 mm deep in a pocket of the bumper (issue 48: they stood
+            # 1.5 mm proud, so the box was 803 x 583 against the 800 x 580 spec)
+            a = _box(*sorted((sx * 397.0, sx * 400.0)), sy * lf["y"] - lf["w"] / 2, sy * lf["y"] + lf["w"] / 2, lf["z"] - lf["h"] / 2, lf["z"] + lf["h"] / 2)
+            bb = _box(sx * ls["x"] - ls["w"] / 2, sx * ls["x"] + ls["w"] / 2, *sorted((sy * 287.0, sy * 290.0)), ls["z"] - ls["h"] / 2, ls["z"] + ls["h"] / 2)
             lights = a.union(bb) if lights is None else lights.union(a).union(bb)
+    for k in [k for k in out if k.startswith("bumper_")]:
+        out[k] = (out[k][0].cut(lights), out[k][1])
     out["signal_lights"] = (lights, "#f2f2f2")
     st0, st1 = f["status_strip"]
     ring = _rbox(sxr - 1.5, sxf + 1.5, -shy - 1.5, shy + 1.5, st0, st1, sr + 1.5).cut(_rbox(sxr + 0.5, sxf - 0.5, -shy + 0.5, shy - 0.5, st0 - 1, st1 + 1, sr))
@@ -303,8 +312,11 @@ def parts(antennas: bool = False, wheels: bool = True) -> dict:
     return out
 
 
-def build(antennas: bool = False):
-    """The MiR250 as one solid (body, bumpers, top cover with its 4 x M8, sensors, lights, wheels)."""
+def build(source: str = "drawing", antennas: bool = False):
+    """The MiR250 as one solid (body, bumpers, top cover with its 4 x M8, sensors, lights, wheels).
+
+    `source` takes the library's build("drawing") call (check_dimensions.py and the other library tools); there is no
+    vendor CAD, so it is always this reconstruction. Antennas only by keyword."""
     body = None
     for name, (s, _c) in parts(antennas=antennas).items():
         body = s if body is None else body.union(s)

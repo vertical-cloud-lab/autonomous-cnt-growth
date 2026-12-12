@@ -9,7 +9,35 @@ frame: "+Z from the head toward the tip; origin at the bearing face under the he
 vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
-  - {feature: "head and socket", source: "ISO 4762 M6: head 10 x 6, 5 mm hex (agent-applied)", confidence: "medium"}
+  - {feature: "head and socket", source: "ISO 4762 M6: head 10 x 6, 5 mm hex (agent-applied; socket drawn at 5.08 mm, the middle of ISO 4762:2004 Table 1 s 5.02 to 5.14, not the 5 mm key size)", confidence: "medium"}
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, 20.0], normal: [0, 0, 1]}
+fidelity:
+  dimension_checks:
+    - name: thread major diameter (M6 x 1.0)
+      stated_mm: 6.0
+      tol_mm: 0.05
+      source: "Thorlabs item title (M6 x 1.0); ISO 261 basic major diameter 6 mm"
+      measure: {cyl_d: {near: [3.0, 0, 10.0], axis: [0, 0, 1]}}
+    - name: length under the head
+      stated_mm: 20.0
+      tol_mm: 0.42
+      source: "Thorlabs item title (20 mm long); tolerance ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), l = 20: 19.58 min, 20.42 max"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[4.0, 0, 0.0], [0, 0, 20.0]]}}
+    - name: head diameter (dk, plain head)
+      stated_mm: 9.89
+      tol_mm: 0.11
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M6: dk 10.00 max (plain head), 9.78 min"
+      measure: {cyl_d: {near: [5.0, 0, -3.0], axis: [0, 0, 1]}}
+    - name: head height (k)
+      stated_mm: 5.85
+      tol_mm: 0.15
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M6: k 6.00 max, 5.70 min"
+      measure: {bbox: {axis: z, region: [-10, 10, -10, 10, -10, 0]}}
+    - name: hex socket across flats (s, 5 mm key)
+      stated_mm: 5.08
+      tol_mm: 0.06
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M6: s 5 nominal, 5.02 min, 5.14 max"
+      note: "The model drew the socket at the key size (5.0 mm), below s min; build.py now draws 5.08 (issue 48)."
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 2.54, -4.5], [0, -2.54, -4.5]]}}

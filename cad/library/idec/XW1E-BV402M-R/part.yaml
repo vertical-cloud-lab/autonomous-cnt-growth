@@ -41,15 +41,79 @@ reconstruction:
   - {feature: "terminal screws", value_mm: "8 cross-recess M3 at (±12, ±4), (±4, ±12), 2 slotted at (±12, -12), heads ø6.5 at z -47.2 (published)", source: "vector rear view", confidence: "high"}
   - {feature: "screw head height and center recess depth", value_mm: "1.6 and 0.5", source: "estimate", confidence: "low"}
 fidelity:
-  - {feature: "button (head) diameter", drawing_mm: 40, model_mm: 40, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "panel front face to the button front (side view)", drawing_mm: 32, model_mm: 32, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "panel front face to the rear of the terminal cover (side view)", drawing_mm: 48.7, model_mm: 48.7, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "panel front face to the rear of the contact block (terminal screw heads, side view)", drawing_mm: 47.2, model_mm: 47.2, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "contact block height (side view)", drawing_mm: 37, model_mm: 37, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "rear view, axis to the -X side (the release latch of the operator base)", drawing_mm: 20.1, model_mm: 20.1, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "rear view, axis to the +X side (the cover tab)", drawing_mm: 18.5, model_mm: 18.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "gasket thickness (side view)", drawing_mm: 0.5, model_mm: 0.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "measured as the bezel's rear face, z = 0.5"}
-  - {feature: "panel cutout (ø22.3 +0.4/0) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.20", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.05 mm a side; not a matched pair"}
+  button_head_diameter: {feature: "button (head) diameter", drawing_mm: 40, model_mm: 40, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  panel_front_face_to_the_button: {feature: "panel front face to the button front (side view)", drawing_mm: 32, model_mm: 32, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  panel_front_face_to_the_rear: {feature: "panel front face to the rear of the terminal cover (side view)", drawing_mm: 48.7, model_mm: 48.7, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  panel_front_face_to_the_rear_2: {feature: "panel front face to the rear of the contact block (terminal screw heads, side view)", drawing_mm: 47.2, model_mm: 47.2, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  contact_block_height_side_view: {feature: "contact block height (side view)", drawing_mm: 37, model_mm: 37, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  rear_view_axis_to_the_x: {feature: "rear view, axis to the -X side (the release latch of the operator base)", drawing_mm: 20.1, model_mm: 20.1, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  rear_view_axis_to_the_x_2: {feature: "rear view, axis to the +X side (the cover tab)", drawing_mm: 18.5, model_mm: 18.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  gasket_thickness_side_view: {feature: "gasket thickness (side view)", drawing_mm: 0.5, model_mm: 0.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "measured as the bezel's rear face, z = 0.5"}
+  panel_cutout_d22_3_0_4: {feature: "panel cutout (ø22.3 +0.4/0) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.20", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.05 mm a side; not a matched pair"}
+  dimension_checks:   # issue 48 item 3: every dimension IDEC's drawing states, measured on build("drawing") by cad/library/check_dimensions.py
+    - name: button (head) diameter
+      stated_mm: 40.0
+      tol_mm: 0.05
+      source: "IDEC 22mm XW E-Stops datasheet (distributor copy), p. 4, Dimensions (mm), XW Non-Illuminated (with terminal cover): ø40mm Button"
+      measure: {radius_max: {about: [0, 0, 1], region: [-25, 25, -25, 25, 21.0, 29.0]}, x2: true}
+    - name: panel front face to the button front
+      stated_mm: 32.0
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: 32"
+      measure: {bbox_face: {axis: z, side: max}}
+    - name: gasket thickness
+      stated_mm: 0.5
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: Gasket 0.5"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[13.0, 0.0, 0.0], [14.7, 0.0, 0.5]]}}
+    - name: panel front face to the rear of the contact block (terminal screw heads)
+      stated_mm: 47.2
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: 47.2"
+      measure: {plane_pos: {normal: [0, 0, -1], near: [-10.2, -2.2, -47.2]}}
+    - name: panel front face to the rear of the terminal cover (XW9Z-VL2M)
+      stated_mm: 48.7
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: 48.7"
+      measure: {plane_pos: {normal: [0, 0, -1], near: [8.0, 8.0, -48.7]}}
+    - name: contact block height
+      stated_mm: 37.0
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: 37"
+      measure: {bbox: {axis: y, region: [-25, 25, -25, 25, -48.8, -25.0]}}
+    - name: button axis to the +X side behind the panel (cover tab)
+      stated_mm: 18.5
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), rear view: 18.5"
+      measure: {bbox: {axis: x, region: [0, 30, -30, 30, -50, -10]}}
+    - name: button axis to the -X side behind the panel (release latch of the operator base)
+      stated_mm: 20.1
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), rear view: 20.1"
+      measure: {bbox: {axis: x, region: [-30, 0, -30, 30, -50, -10]}}
+    - name: panel thickness the operator is drawn for (IDEC accepts 0.8 to 6)
+      stated_mm: 3.4
+      tol_mm: 2.6
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover), side view: Panel Thickness 0.8 to 6 (midpoint and half range)"
+      note: "measured as the locking ring's front face, which sits on the panel's back (PANEL_T = 3.0, the FB1W-111Y cover)"
+      measure: {plane_pos: {normal: [0, 0, -1], near: [12.5, 0.0, -3.0]}}
+    - name: panel cutout diameter (ø22.3 +0.4/0)
+      stated_mm: 22.5
+      tol_mm: 0.2
+      source: "IDEC XW datasheet p. 4, Panel Cut-out: ø22.3 +0.4/0 (text present on the page but drawn hidden in this copy)"
+      represented: false
+      why: "a feature of the panel, not the switch: idec/FB1W-111Y's operator hole is checked against IDEC's FB drawing; the barrel through it is drawn ø22.2 (vector read)"
+    - name: M3 terminal screws
+      stated_mm: 3.0
+      source: "IDEC XW datasheet p. 4, XW Non-Illuminated (with terminal cover): M3 Terminal Screw"
+      represented: false
+      why: "threads not modeled; the heads (ø6.5, vector read) stand at the 47.2 face"
+    - name: maximum operator stroke
+      stated_mm: 4.5
+      tol_mm: 0.05
+      source: "IDEC XW datasheet p. 1, Specifications: Maximum Operator Stroke 4.5mm"
+      note: "a travel, not a shape: build.py STROKE (the button_front datum's stroke_mm)"
+      measure: {value: 4.5}
 validation:
   method: >-
     Orthographic silhouette IoU of build("drawing") against each drawing view (rasterized at 20 px/mm, outlines

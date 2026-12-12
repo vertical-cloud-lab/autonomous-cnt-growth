@@ -15,13 +15,16 @@ vendor_cad:
 drawing:
   url: https://www.airgas.com/product/Safety-Products/Area-Protection/Safety-Signs/p/A81MCHL273VA
   note: >-
-    Airgas listing title gives 10 x 14 in. aluminum. Thickness 0.040 in. and 3/16 in. holes are from other Accuform
-    10 x 14 in. 'VA' aluminum listings (e.g. Ferguson AMEXT906VA: 0.040 in.; Zoro MCAW350VA: 3/16 in. holes), not this part's page.
+    Airgas listing title and Size Description give 10 x 14 in. aluminum, and its Features list gives "Rounded
+    corners and 3/16" mounting holes" (read 2026-12-11; this note said the holes came from other listings until
+    then). The thickness, 0.040 in., is from other Accuform 10 x 14 in. 'VA' aluminum listings (e.g. Ferguson
+    AMEXT906VA), not this part's page; Zoro MCAW350VA also gives 3/16 in. holes. No listing gives the hole count,
+    the hole positions or the corner radius.
 reconstruction:
   - {feature: "width x height", value_mm: "355.6 x 254 (14 x 10 in.)", source: "Airgas listing (size); landscape from Accuform's height x width convention", confidence: "medium"}
   - {feature: "thickness", value_mm: "1.016 (0.040 in.)", source: "other Accuform VA aluminum listings", confidence: "medium"}
-  - {feature: "mounting holes", value_mm: "4 x 4.76 dia (3/16 in.)", source: "other Accuform VA aluminum listings", confidence: "medium"}
-  - {feature: "hole positions", value_mm: "9.5 in from each edge at the corners", source: "estimate", confidence: "low"}
+  - {feature: "mounting holes", value_mm: "4 x 4.7625 dia (3/16 in.)", source: "Airgas listing features (3/16 in. holes); the count of 4 is an estimate", confidence: "medium"}
+  - {feature: "hole positions", value_mm: "centers 9.525 (3/8 in.) from each edge at the corners (recorded as '9.5 in' until 2026-12-11; build.py has always used 3/8 in.)", source: "estimate", confidence: "low"}
   - {feature: "corner radius", value_mm: "6.35", source: "estimate", confidence: "low"}
   - {feature: "Danger header band", value_mm: "top 25 % of the height, score line", source: "OSHA/ANSI layout; cosmetic", confidence: "low"}
 datums:
@@ -29,4 +32,25 @@ datums:
   front_face: {origin: [0, 0, 1.016], normal: [0, 0, 1]}
   mounting_holes: {points: [[-168.3, -117.5, 0], [-168.3, 117.5, 0], [168.3, -117.5, 0], [168.3, 117.5, 0]], diameter: 4.76, screw: "#8 or M4, not included; positions estimated"}
 fidelity:
-  - {feature: "width x height x thickness", drawing_mm: "355.6 x 254 x 1.016", model_mm: "355.6 x 254.0 x 1.02", diff_pct: 0.0}
+  envelope: {feature: "width x height x thickness", drawing_mm: "355.6 x 254 x 1.016", model_mm: "355.6 x 254.0 x 1.02", diff_pct: 0.0}
+  dimension_checks:   # issue 48 item 3: every stated dimension, measured on build("drawing") by check_dimensions.py
+    - name: width (14 in.)
+      stated_mm: 355.6
+      tol_mm: 0.05
+      source: "Airgas A81MCHL273VA listing: title and Size Description 10 x 14 in. (read 2026-12-11); landscape because Accuform sizes read height x width"
+      measure: {bbox: x}
+    - name: height (10 in.)
+      stated_mm: 254.0
+      tol_mm: 0.05
+      source: "Airgas A81MCHL273VA listing: title and Size Description 10 x 14 in. (read 2026-12-11)"
+      measure: {bbox: y}
+    - name: thickness (0.040 in.)
+      stated_mm: 1.016
+      tol_mm: 0.05
+      source: "as transcribed in part.yaml drawing.note: other Accuform 10 x 14 in. 'VA' aluminum listings (Ferguson AMEXT906VA, 0.040 in.); this part's Airgas page gives none"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -60, 0], [0, -60, 1.016]]}}
+    - name: mounting hole diameter (3/16 in.)
+      stated_mm: 4.7625
+      tol_mm: 0.05
+      source: "Airgas A81MCHL273VA listing, Features: 'Rounded corners and 3/16 in. mounting holes' (read 2026-12-11)"
+      measure: {cyl_d: {near: [-165.894, -117.475, 0.5], axis: [0, 0, 1]}}

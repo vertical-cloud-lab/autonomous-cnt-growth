@@ -44,6 +44,31 @@ def pct(model, ref):
     return round(100.0 * (model - ref) / ref, 2)
 
 
+def dimension_checks(manual: str, metric: str) -> list:
+    """fidelity.dimension_checks (cad/library/check_dimensions.py): the manual's size line and the wiring-device screw
+    spacing, each measured on build("drawing"). The stated values are the documents' numbers, typed here; the model's
+    constants only place the near points."""
+    size = f"{manual} p. 6: 'Size: 4 1/2 x 4 x 2 1/8 in. ({metric})'"
+    _, w_cm, d_cm = metric.replace(" ", "").removesuffix("cm").split("X")   # "11.4 X 11.4 X 5.3 cm" -> 11.4, 5.3
+    zs = ((M.Z_BACK - M.T_FLANGE) + (M.Z_BACK + M.T_BASE - 0.8)) / 2   # mid-shank of the device screws (device_screws())
+    return [
+        {"name": "overall height, the housing's back (size line 4 1/2 in.)", "stated_mm": r(4.5 * IN, 4), "tol_mm": 0.05,
+         "source": size, "measure": {"bbox": "y"},
+         "note": "the housing tapers to 109.7 at its front face (bench SfM); the 104 plate is lower"},
+        {"name": "overall width, the 4 in. square raised cover (size line 4 in.)", "stated_mm": r(4 * IN, 4), "tol_mm": 0.05,
+         "source": size, "measure": {"bbox": "x"},
+         "note": f"open conflict, kept as the manual states it: the '4 in.' reads as the 4S raised cover's trade size, and the "
+                 f"plate is drawn at its measured 104.0 +/- 0.5 (side photos 104.1 and 104.2, bench 103.4 if centered; 4 in. covers "
+                 f"are listed at 4.00 to 4.06 in.), 2.4 over (fidelity_note). The metric figure is {w_cm} cm. Measure a delivered unit"},
+        {"name": "overall depth, flange back to front face (size line 2 1/8 in.)", "stated_mm": r(2.125 * IN, 4), "tol_mm": 0.05,
+         "source": size, "measure": {"bbox": "z"}, "note": f"the metric figure is {d_cm} cm"},
+        {"name": "device screws apart (6-32, 3 9/32 in.)", "stated_mm": r((3 + 9 / 32) * IN, 4), "tol_mm": 0.05,
+         "source": "wiring-device mounting-screw spacing 3 9/32 in. (as transcribed in recon/measurements.yaml rear.device_screws; "
+                   "the standard was not opened in this run)",
+         "measure": {"axis_gap": {"near": [[1.7, r(M.DEV_SCREW_Y, 4), r(zs, 4)], [1.7, r(-M.DEV_SCREW_Y, 4), r(zs, 4)]]}}},
+    ]
+
+
 # ---------------------------------------------------------------- sources
 def sources():
     out = []
@@ -325,13 +350,13 @@ def gd6():
         "datums": datums(),
         "joints": [{"name": "cover", "type": "removable, slides along +Z", "travel_mm": 40,
                     "note": "remove the one Phillips screw (cover_screw datum); the cover pulls straight off the chassis; buttons are under it"}],
-        "fidelity": [
+        "fidelity": {"checks": [
             {"feature": "height at the back", "drawing_mm": r(4.5 * IN), "model_mm": r(M.H), "diff_pct": pct(M.H, 4.5 * IN)},
             {"feature": "plate square ('4 in.', trade size)", "drawing_mm": r(4 * IN), "model_mm": r(M.FLANGE), "diff_pct": pct(M.FLANGE, 4 * IN),
              "note": "measured 104.0 +/- 0.5 (bench 103.4 if centered, side photos 104.1 and 104.2); 4 in. covers are listed at 4.00 (Hubbell 8772) to 4.06 in. (Raco)"},
             {"feature": "total depth", "drawing_mm": r(2.125 * IN), "model_mm": r(M.D_TOTAL), "diff_pct": pct(M.D_TOTAL, 2.125 * IN)},
             {"feature": "envelope X x Y x Z", "drawing_mm": "101.6 x 114.3 x 53.975 (size line, W x H x D)", "model_mm": "104.0 x 114.3 x 53.975 (plate width; housing 82.0 x 114.3 at the back, 77.4 x 109.7 at the front)"},
-        ],
+        ], "dimension_checks": dimension_checks("Macurco GD-6 User Instructions (gd-6-usermannual.pdf)", "11.4 X 11.4 X 5.3 cm")},
         "fidelity_note": "The size line's '4 in.' is the raised 4S cover's trade size; the plate measures 103.4 (bench) to 104.2 (side photos) and is drawn at 104.0, +2.4 % over the size line, the one row past 2 %. Height and depth match the size line exactly.",
         "not_faithful": NOT_FAITHFUL,
         "render": "render.png: xvfb-run -a python cad/library/render_library.py macurco/GD-6; colored stills, cover-off view and turntable: recon/render_views.py (recon/renders/)",
@@ -372,11 +397,11 @@ def ox6():
                        "ox6_photo_check": "photo-2 LED (-24.2, 44.9) dia 3.5 and window 57 x 56 agree with the bench orthophoto within 0.5 (measurement frame)"},
         "datums": datums({"sensor_vent": L.load_module("macurco/OX-6").DATUMS["sensor_vent"]["note"]}),
         "joints": [{"name": "cover", "type": "removable, slides along +Z", "travel_mm": 40, "note": "same as GD-6"}],
-        "fidelity": [
+        "fidelity": {"checks": [
             {"feature": "height at the back", "drawing_mm": r(4.5 * IN), "model_mm": r(M.H), "diff_pct": pct(M.H, 4.5 * IN)},
             {"feature": "plate square ('4 in.', trade size)", "drawing_mm": r(4 * IN), "model_mm": r(M.FLANGE), "diff_pct": pct(M.FLANGE, 4 * IN), "note": "OX-6 metric figure 10.2 cm; measured 104.0 +/- 0.5"},
             {"feature": "total depth", "drawing_mm": r(2.125 * IN), "model_mm": r(M.D_TOTAL), "diff_pct": pct(M.D_TOTAL, 2.125 * IN), "note": "OX-6 metric figure 5.4 cm"},
-        ],
+        ], "dimension_checks": dimension_checks("Macurco OX-6 User Instructions (ox-6-usermannual.pdf)", "11.4 X 10.2 X 5.4 cm")},
         "fidelity_note": "As GD-6: the size line's '4 in.' is the raised 4S cover's trade size; the plate is drawn at its measured 104.0 (+2.4 %, the one row past 2 %).",
         "not_faithful": ["The O2 sensor and its holder are drawn as GD-6's; the OX-6 board was not seen with the cover off."] + NOT_FAITHFUL[:4],
         "render": "render.png: xvfb-run -a python cad/library/render_library.py macurco/OX-6; colored stills in ../recon/renders/ox6_*.png",

@@ -29,6 +29,7 @@ reconstruction:
   - {feature: "base holes", value: "5 x 1/4-20 UNC-2B thru on a plus pattern, 4 x 7.14 thru at +/-12.7", source: "Edmund drawing 63442", confidence: "high"}
   - {feature: "ring split and 4 x #8-32 SHCS (9/64 in. hex key)", source: "Edmund drawing 63442", confidence: "high"}
   - {feature: "saddle blocks under the rings", source: "agent-drawn from the drawing's views (no dimensions)", confidence: "low"}
+fidelity_note: "Left failing (issue 48, time-boxed): the 33.50 bore, the 51.28 ring OD, the ring faces, the box (within 0.005 mm) and the center 1/4-20 post tap match Edmund's STEP; the in-situ stack uses only the bore and the post tap. Two misses, for Sterling: Edmund's STEP puts the other four 1/4-20 taps at the corners (+/-12.7, +/-12.7) and the four 7.14 clearance holes on the plus arms, the reverse of this model's reading of drawing 63442 (check the drawing before using the base holes); and the model has no ring screw holes (the STEP's four #8-32 counterbored screws at x = +/-21.1, z = +/-30.2 through each ring's split, and four #8-32 taps under the rings in the base) but draws the screw heads as 5.5 mm bosses at x = +/-20.2. 2 of the file's 66 features match; volume +1.07 %, surface max 7.99 mm, RMS 1.80."
 datums:
   bore_axis: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 33.50, mates: "edmund-optics/62-932 clamp_seat"}
   base_bottom: {origin: [0, -44.45, 0], normal: [0, -1, 0], holes: "1/4-20 tapped thru at (0,0), (+/-12.7,0), (0,+/-12.7); 7.14 thru at (+/-12.7,+/-12.7) in (x, z)"}

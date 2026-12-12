@@ -20,9 +20,10 @@ transition, 8 mm pins), all assumed. What is there now:
   Cross-section, over-rib size, pin set and clip hole are Omega's published numbers (HGJMQIN and SMPW
   sheets); length, boss and edge radius are fitted to product photos; the panel, groove, rib and mark
   positions are measured on two near-frontal photos of a mated plug (P5a, P5b).
-- **Pins:** 2.286 (+) and 3.175 (-) wide, 0.793 thick, 12.7 long, 7.924 apart (published, inside ASTM
-  E1684's limits), full-radius tips with a chisel, offset 0.32 mm toward the marking face (read from both
-  drawings, low confidence); the negative pin carries the detent notches that the SMPW drawing, V1 and P2b show.
+- **Pins:** 2.286 (+) and 3.048 (-) wide, 0.793 thick, 12.7 long, 7.924 apart (published on S4; ASTM E1684's
+  limits but for the negative pin, 0.02 under its 3.07; until issue 48 the model had 3.175, S4's side-view pin
+  offset read as the width), full-radius tips with a chisel, offset 0.39 mm toward the marking face (S4's side
+  view, 3.175 from a broad face; which face is inferred, low confidence); the negative pin carries the detent notches that the SMPW drawing, V1 and P2b show.
 - **Plug option `style="smpw"`:** the SMPW-K-M field-installable plug from Omega's drawing (20.6 x 16.8 x 7.9,
   screw cap, rib grooves, label window, clip hole, 4.93 mm wire hole that the sheath enters), for a probe
   ordered with a removable connector. Checked against V1's frames (below).
@@ -177,8 +178,8 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
 | Label recess, front edge | 9.45 | +-0.2 | P5a, P5b | medium |
 | Ribs: 5 x 0.6 wide, 1.21 pitch | centers 10.40 to 15.24 | +-0.2 | P5a, P5b; count P2a; height S4 | medium |
 | "+" and "-" marks | 5.0 behind the face, 3.7 off center | +-0.3 | P5a, P5b | medium |
-| Pins (+ / -) | 2.286 / 3.175 x 0.793 x 12.7 at 7.924 | published | S4 (S3, S6) | high |
-| Pin offset toward the marking face | 0.32 | +-0.1 | S3, S4 | low |
+| Pins (+ / -) | 2.286 / 3.048 x 0.793 x 12.7 at 7.924 | published | S4 (S3, S6) | high |
+| Pin offset toward the marking face | 0.39 | +-0.1 | S4 (S3: 0.25) | low |
 | Clip hole | 2.54 at 4.826 from the face | published | S4 | high |
 | Negative-pin detent notches | 0.4 radius, 4.2 from the tip | position +-0.3 | S3, V1 | low |
 | SMPW-K-M option (style="smpw") | 20.6 x 16.8 x 7.9 | published outline | S3 | high |

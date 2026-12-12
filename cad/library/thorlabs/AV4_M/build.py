@@ -9,11 +9,13 @@ where a breadboard's M6 tap is fastened to it with an M6 setscrew or cap screw.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "AV4_M" / "etn017397-e0w.step"
 
@@ -23,8 +25,12 @@ D_INSERT = 7.5                 # STEP: threaded insert outside diameter, high
 
 
 def own():
+    """The bumper and its threaded insert, two solids as in the maker's STEP (issue 48): the insert (7.5 OD, the M6
+    drawn at its 6.0 major diameter) sits in a 7.5 pocket 10.0 deep in the Sorbothane."""
     foot = cq.Workplane("XY").circle(D / 2).extrude(H)
-    return foot.cut(cq.Workplane("XY").workplane(offset=H).circle(D_M6 / 2).extrude(-DEPTH))
+    foot = foot.cut(cq.Workplane("XY").workplane(offset=H).circle(D_INSERT / 2).extrude(-DEPTH))
+    insert = cq.Workplane("XY").workplane(offset=H - DEPTH).circle(D_INSERT / 2).circle(D_M6 / 2).extrude(DEPTH)
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound([foot.val(), insert.val()])])
 
 
 def vendor():
@@ -39,9 +45,11 @@ def vendor():
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention: the maker's CAD from the cache
     for "auto" or "vendor" when it is there, otherwise own(), the reconstruction ("drawing")."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor()
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")

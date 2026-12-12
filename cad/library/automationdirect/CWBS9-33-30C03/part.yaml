@@ -41,7 +41,7 @@ reconstruction:
   source: measured on the vendor STEP, simplified to 0.25 mm
   confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
 - feature: housing width (stacking pitch) and side features
-  value_mm: 44.75 wide (x -22.40 to 22.35); 0 side feature box(es) outside it
+  value_mm: 44.80 wide (x -22.395 to 22.405; issue 48, the STEP's housing faces); 0 side feature box(es) outside it
   source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
   confidence: medium (the bus plug of one module enters its neighbor)
 - feature: rail centerline and seat
@@ -52,6 +52,10 @@ reconstruction:
   value_mm: drawing W 45.0 H 78.4 D 137.5
   source: https://cdn.automationdirect.com/static/drawings/2d/CWBS9-33-30C03.zip (CWBS9-33-30C03.pdf)
   confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+- feature: "housing x range and side silhouette re-measured (box faces to the STEP's)"
+  value_mm: "x -22.395 to 22.405 (44.80; was -22.40 to 22.35); Y-Z outline at 0.02 mm tessellation, simplified to 0.05 mm"
+  source: "maker's STEP, measured (issue 48)"
+  confidence: "high for the box and outline; the housing is still the outline extruded across the width"
 datums:
   rail_seat:
     origin:
@@ -75,7 +79,7 @@ datums:
     - 1.0
   left_side:
     origin:
-    - -22.4
+    - -22.395
     - 0.0
     - 0.0
     normal:
@@ -85,7 +89,7 @@ datums:
     note: housing face; stacking pitch is the housing width
   right_side:
     origin:
-    - 22.35
+    - 22.405
     - 0.0
     - 0.0
     normal:
@@ -110,3 +114,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the housing faces and the side silhouette with the DIN-rail clip are faithful to the STEP; terminals, the arc chutes, vents, the inside and lettering are not drawn (the housing is the outline extruded across the width), so the surface and volume gates fail by design."

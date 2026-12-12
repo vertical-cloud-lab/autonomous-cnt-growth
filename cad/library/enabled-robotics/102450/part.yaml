@@ -98,3 +98,73 @@ open_items:
   - "Load length 482 measured vs 516 on the spec sheet. The spec drawing's 516 arrow runs from the tower's front face to the deck's front edge, the features measured 482 apart; 516 would need the tower's front recessed about 34 mm at the deck, which no view shows (the silhouettes could not see it). Measure on a unit."
   - "The module's mass split (tower vs deck) and so its center of mass: ask Enabled Robotics, or weigh the robot on four scales."
   - "MiR's payload envelope vs the module's rear-heavy center of mass (above)."
+fidelity:
+  dimension_checks:   # on build("drawing") (detail on)
+    - name: floor to the load deck
+      stated_mm: 357.0
+      tol_mm: 0.05
+      source: "ER-FLEX spec sheet (Wayback copy 20251015155725 of enabled-robotics.com cbc0bc_6034fc5b...pdf), p. 1 drawing and 'Physical' table: 357 mm"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [200.0, 0, 357.0]}}
+    - name: floor to the tower top (arm mounting face)
+      stated_mm: 836.0
+      tol_mm: 0.05
+      source: "ER-FLEX spec sheet (Wayback copy 20251015155725 of enabled-robotics.com cbc0bc_6034fc5b...pdf), p. 1 drawing and 'Physical' table: 836 mm"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [-247.0, 0, 836.0]}}
+    - name: load space length, tower front face to deck front edge
+      stated_mm: 516.0
+      tol_mm: 0.05
+      source: "ER-FLEX spec sheet (Wayback copy 20251015155725 of enabled-robotics.com cbc0bc_6034fc5b...pdf), p. 1 drawing and 'Physical' table: 516 mm arrow; table 'Load space 51,6 x 56 cm'"
+      note: "conflict: five calibrated renders and the unboxing video fit 482.4 +/- 4 (fitted_dimensions load_length; open_items); the model follows the fit"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-92.3, 0, 500.0], [390.1, 0, 330.0]]}}
+    - name: load space width (deck width)
+      stated_mm: 560.0
+      tol_mm: 0.05
+      source: "ER-FLEX spec sheet (Wayback copy 20251015155725 of enabled-robotics.com cbc0bc_6034fc5b...pdf), p. 1 drawing and 'Physical' table: 560 mm arrow; table 'Load space 51,6 x 56 cm'"
+      note: "conflict: the joint fit gives the deck 551.8 +/- 3 wide (fitted_dimensions deck_width); the model follows the fit"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[100.0, 275.9, 330.0], [100.0, -275.9, 330.0]]}}
+    - name: footprint 800 x 580
+      stated_mm: 800.0
+      represented: false
+      why: "the spec sheet's 'Foot print 80 x 58 cm' (and its 800 and 580 arrows) is the whole robot, the MiR250 under the module; this part is the module (deck 780 x 552), and mobile-industrial-robots/mir250 checks 800 x 580"
+      source: "ER-FLEX spec sheet (Wayback copy 20251015155725 of enabled-robotics.com cbc0bc_6034fc5b...pdf), p. 1 drawing and 'Physical' table"
+    - name: MiR250 interface screws, 470 along x
+      stated_mm: 470.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: 4 x M8, 470 x 290 mm"
+      measure: {axis_gap: {near: [[242.0, 145.0, 350.0], [-228.0, 145.0, 350.0]]}}
+    - name: MiR250 interface screws, 290 along y
+      stated_mm: 290.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: 4 x M8, 470 x 290 mm"
+      measure: {axis_gap: {near: [[242.0, 145.0, 350.0], [242.0, -145.0, 350.0]]}}
+    - name: UR base bolt circle on the tower top (diagonal holes)
+      stated_mm: 170.0
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26) section 6.1, printed p. 42: 4 x M8 on 170, 45 deg"
+      measure: {axis_gap: {near: [[-183.496, 60.104, 830.0], [-310.504, -60.104, 830.0]]}}
+    - name: adjacent UR bolt holes, 90 deg apart on 170
+      stated_mm: 120.2082
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26) section 6.1, printed p. 42: 170, 45 deg (chord 170 sin 45 deg)"
+      measure: {axis_gap: {near: [[-183.496, 60.104, 830.0], [-310.504, 60.104, 830.0]]}}
+    - name: UR bolt holes tapped M8, drawn at the tap drill (6.8)
+      stated_mm: 6.8
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26) section 6.1, printed p. 42: four M8 bolts into the mounting surface; ISO 2306 tap drill for M8 x 1.25: 6.8"
+      measure: {cyl_d: {near: [-183.496, 60.104, 830.0], axis: [0, 0, 1]}}
+    - name: UR locating pin to slot, 120 (to the slot's near end arc, 120 - (13 - 8)/2)
+      stated_mm: 117.5
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26) section 6.1, printed p. 42: 120; slot 8 x 13"
+      note: "UR dimensions the robot's own hole (8 FG8) and slot (8 FG8 x 13) and the ISO 2338 8 h6 pins in the mounting surface; this model copies the hole and slot into the tower top, and their size there is not published, so only their positions are checked"
+      measure: {axis_gap: {near: [[-183.0, -10.0, 832.0], [-300.5, -10.0, 832.0]]}}
+    - name: UR locating pin 10 below the pattern's center line (to the nearest bolt hole, 85 sin 45 deg - 10)
+      stated_mm: 50.1041
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26) section 6.1, printed p. 42: 10, 170, 45 deg"
+      measure: {axis_gap: {near: [[-183.0, -10.0, 832.0], [-183.496, -60.104, 830.0]]}}
+    - name: deck fixing holes tapped M6, drawn at the tap drill (5.0)
+      stated_mm: 5.0
+      tol_mm: 0.05
+      source: "MiR MC250 page (part.yaml sources MIR): 'Fixing plate with M6 threads'; ISO 2306 tap drill for M6 x 1: 5.0"
+      measure: {cyl_d: {near: [37.5, 0, 352.0], axis: [0, 0, 1]}}

@@ -9,7 +9,35 @@ frame: "+Z from the head toward the tip; origin at the bearing face under the he
 vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
-  - {feature: "head and socket", source: "ISO 4762 M4 (agent-applied)", confidence: "medium"}
+  - {feature: "head and socket", source: "ISO 4762 M4 (agent-applied; socket drawn at 3.05 mm, the middle of ISO 4762:2004 Table 1 s 3.02 to 3.08, not the 3 mm key size)", confidence: "medium"}
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, 16.0], normal: [0, 0, 1]}
+fidelity:
+  dimension_checks:
+    - name: thread major diameter (M4 x 0.7)
+      stated_mm: 4.0
+      tol_mm: 0.05
+      source: "Thorlabs item title (M4 x 0.7); ISO 261 basic major diameter 4 mm"
+      measure: {cyl_d: {near: [2.0, 0, 8.0], axis: [0, 0, 1]}}
+    - name: length under the head
+      stated_mm: 16.0
+      tol_mm: 0.35
+      source: "Thorlabs item title (16 mm long); tolerance ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), l = 16: 15.65 min, 16.35 max"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[2.75, 0, 0.0], [0, 0, 16.0]]}}
+    - name: head diameter (dk, plain head)
+      stated_mm: 6.89
+      tol_mm: 0.11
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M4: dk 7.00 max (plain head), 6.78 min"
+      measure: {cyl_d: {near: [3.5, 0, -2.0], axis: [0, 0, 1]}}
+    - name: head height (k)
+      stated_mm: 3.91
+      tol_mm: 0.09
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M4: k 4.00 max, 3.82 min"
+      measure: {bbox: {axis: z, region: [-10, 10, -10, 10, -10, 0]}}
+    - name: hex socket across flats (s, 3 mm key)
+      stated_mm: 3.05
+      tol_mm: 0.03
+      source: "ISO 4762:2004 Table 1 (iTeh preview, printed p. 4), M4: s 3 nominal, 3.02 min, 3.08 max"
+      note: "The model drew the socket at the key size (3.0 mm), below s min; build.py now draws 3.05 (issue 48)."
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 1.525, -3.0], [0, -1.525, -3.0]]}}

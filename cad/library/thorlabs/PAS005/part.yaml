@@ -37,6 +37,7 @@ dimensions:
 
 features:
   - {feature: stepped cylindrical housing (base section, barrel, groove, output collar), source: "drawing and STEP", confidence: high}
+  - {feature: "six solids, one per shell of the surface STEP, overlapping as the shells do; the base's dia 9.55 pocket (z 10..15) with two dia 2.5 radial holes at z = 12.5 (-x, -y); the collar's dia 11.4 x 1.0 and dia 5.3 x 1.0 recesses", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
   - {feature: neck and removable tip disk, source: "drawing and STEP", confidence: high}
   - {feature: side tube for the lead with its bore, source: "drawing and STEP", confidence: high}
   - {feature: "#6-32 tapped hole in the base face (modeled at the tap drill)", source: "drawing and STEP", confidence: high}
@@ -56,6 +57,13 @@ joints:
   - "tip: removable PAA-series tip (PAA001 fitted; drawing); flat 11 mm disk face as modeled"
 
 fidelity:
+  exceptions:
+    - gates: [surface]
+      face_types: [cylinder]
+      region: [-4.8, 4.8, -4.8, 4.8, 15.0, 20.01]
+      what: the base pocket's wall continued 5 mm up inside the barrel
+      kind: file detail
+      reason: Thorlabs' STEP is open surfaces; the base shell's pocket wall (dia 9.55) runs on from z = 15 to 20 inside the barrel's shell, a face with no solid on either side; the model ends the pocket at the barrel (z = 15)
   compared_to: "maker's STEP in this frame"
   envelope_own_mm: [12.70, 23.58, 60.00]
   envelope_vendor_mm: [12.70, 23.579, 60.00]
@@ -64,7 +72,7 @@ fidelity:
   volume_vendor_mm3: 5092
   volume_ratio_own_over_vendor: 1.343
   mating_features: "base face z = 0, tip face z = 60.0 and the #6-32 hole axis on the maker's faces and axis (0.000 mm); side tube axis on the maker's within 0.000 mm"
-  over_2_pct: "volume only: the maker's STEP is open shells of a hollow housing (bores of dia 9.55 and more inside, no stack), so its closed-shell volume is low; own() is solid. Outside shape matches"
+  over_2_pct: "the maker's STEP is open shells of a hollow housing, so volume is not compared; since issue 48 own() draws one solid per shell (overlapping), with the pocket, radial holes and recesses"
   own_build_s: 0.10
   valid: true
 

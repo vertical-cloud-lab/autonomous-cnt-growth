@@ -43,11 +43,11 @@ features:   # value, source, confidence
   scanner_slot: {value: "z 173 to 209, core x -342 to +346, y +/-228, r 92, pockets at the front-left and rear-right corners", source: "DFKI sections; UG front view (173 to 208)", confidence: high}
   upper_band: {value: "z 209 to 275, 780 x 560, r 52; rear-left corner cut at 45 deg (-x + y = 618.1) for the control panel", source: "DFKI z 230 to 260 (chamfer legs 52); UG side view (panel at x -337 to -383)", confidence: high}
   corner_bumpers: {value: "4, z 209 to 293, to 800 x 580 with r 62, from the corners to |x| = 212 and |y| = 110", source: "UG front and side views; DFKI lip z 275 to 293", confidence: medium}
-  top_cover: {value: "780 x 560 x 7, r 52, 4 mm top edge round; 4 x M8 at (+/-235, +/-145), tapped 33 deep", source: "UG Fig 15.1 and Fig 19.5 (165 and 635 mm from the rear end); DFKI circles at (235.0, +/-145.0)", confidence: high}
+  top_cover: {value: "780 x 560 x 7, r 52, 4 mm top edge round; 4 x M8 at (+/-235, +/-145), tapped 33 deep into the chassis (before issue 48 only the 7 mm cover was cut)", source: "UG Fig 15.1 and Fig 19.5 (165 and 635 mm from the rear end); DFKI circles at (235.0, +/-145.0)", confidence: high}
   compartment_covers: {value: "2, x 92 to 215, |y| 101 to 168, raised to 303; antennas 150 tall at (150, +/-135) in parts(antennas=True)", source: "DFKI z 301 to 303; UG Fig 2.6 items 12, 14, 15; antenna height read off the perspective figure", confidence: "medium (antenna height: low)"}
   scanners: {value: "nanoScan3 x 2: front-left at (315, 205) yaw +45 deg, rear-right at (-315, -205) yaw -135 deg, scan plane z 191.4", source: "DFKI xacro laser_dx/dy/dz for mir_250; UG Fig 2.6 'two pcs., in opposite corners'; SICK sizes", confidence: medium}
   depth_cameras: {value: "2 windows 20 x 95 on the nose at y +/-65, z 115, leaning 20 deg outward", source: "UG front view (Fig 19.3); VID", confidence: medium}
-  signal_lights: {value: "8 (two per corner): front and rear faces at y +/-150, z 234; sides at x +/-262, z 229; 38 x 12", source: "UG front and side views", confidence: medium}
+  signal_lights: {value: "8 (two per corner): front and rear faces at y +/-150, z 234; sides at x +/-262, z 229; 38 x 12, flush with the bumper faces (1.5 mm proud before issue 48, which made the box 803 x 583)", source: "UG front and side views", confidence: medium}
   status_light: {value: "band in the slot, z 186 to 196, all four sides", source: "UG Fig 2.6 item 7; height estimate", confidence: low}
   ports: {value: "round ports in the slot: front and rear at y +/-104, z 196; sides at x +/-190, z 192; diameter 12", source: "UG front and side views (purpose not stated)", confidence: medium}
   control_panel: {value: "70 x 50 plate with 3 buttons on the rear-left 45 deg face, z 217 to 267", source: "UG side view and Fig 2.6 items 9, 10", confidence: medium}
@@ -83,10 +83,88 @@ datums:
   scan_plane: {point: [0, 0, 191.4], axis: [0, 0, 1], note: "nanoScan3 scan plane (DFKI); the charger's V recess spans z 132 to 259"}
 
 fidelity:   # against independent references (see intrinsics_and_views for silhouettes)
+  checks:   # was the whole fidelity list (issue 48 adds dimension_checks beside it)
   - {feature: footprint, model: "800 x 580 (bumpers)", reference: "SPEC 800 x 580; DFKI 800.3 x 580.3", difference: "0.05 %"}
   - {feature: height, model: 303, reference: "SPEC 300 (cover), DFKI 303 (compartments)", difference: "0 to 1 %"}
   - {feature: caster wheel centers, model: "+265.5 / -334.2", reference: "UG side view +260 / -337 (+/- 3)", difference: "5.5 / 2.8 mm"}
   - {feature: top-module holes, model: "(+/-235, +/-145)", reference: "UG Fig 15.1 470 x 290; DFKI (235.0, 145.0)", difference: "0"}
+
+  dimension_checks:   # on build("drawing") (no antennas)
+    - name: length between the bumper end faces
+      stated_mm: 800.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 800 x 580 x 300 mm; MiR250 User Guide 2.1 (09/2023) p. 174, Fig 19.5 (top view): 800 mm"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[400.0, 170.0, 250.0], [-400.0, -170.0, 250.0]]}}
+    - name: width between the bumper side faces
+      stated_mm: 580.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 580; MiR250 User Guide 2.1 (09/2023) p. 174, Fig 19.5 (top view): +/-290 mm"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[300.0, 290.0, 250.0], [-300.0, -290.0, 250.0]]}}
+    - name: overall length
+      stated_mm: 800.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 800"
+      measure: {bbox: x}
+    - name: overall width
+      stated_mm: 580.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 580"
+      measure: {bbox: y}
+    - name: height to the top cover (top-module interface)
+      stated_mm: 300.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 300; MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: screw lengths counted from the top of the top cover"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [0, 0, 300.0]}}
+    - name: overall height
+      stated_mm: 300.0
+      tol_mm: 0.05
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): 300"
+      note: "conflict: DFKI's mesh (cad_source) has the two compartment covers standing to z 303; the model follows it"
+      measure: {bbox: z}
+    - name: top cover width (+/-275)
+      stated_mm: 550.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 174, Fig 19.5 (top view): 275 mm to the top surface's edge, 290 to the bumpers"
+      note: "conflict: DFKI's mesh puts the cover edge at +/-280 (z 297); the model follows it"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 280.0, 294.5], [0, -280.0, 294.5]]}}
+    - name: ground clearance (25 to 28)
+      stated_mm: 26.5
+      tol_mm: 1.5
+      source: "MiR250 specifications page (read 2026-12-10), as transcribed in part.yaml sources (SPEC): ground clearance 25 to 28 mm"
+      note: "conflict: the to-scale side view (UG Fig 19.1, +/- 3 mm) puts the lowest hull edge, the side skirts, at z 31 and DFKI's mesh at 34.3; the model follows the side view"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [0, 252.0, 31.0]}}
+    - name: top-module holes, 470 along x
+      stated_mm: 470.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: 4 x M8, 470 mm"
+      measure: {axis_gap: {near: [[238.4, 145.0, 297.0], [-231.6, 145.0, 297.0]]}}
+    - name: top-module holes, 290 along y
+      stated_mm: 290.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: 290 mm"
+      measure: {axis_gap: {near: [[238.4, 145.0, 297.0], [238.4, -145.0, 297.0]]}}
+    - name: top-module hole centered on the robot (165 and 635 from the end, 145 off the center line)
+      stated_mm: 276.1340
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 174, Fig 19.5 (top view): holes at 165 and 635 mm of the 800 length, +/-145 mm"
+      note: "derived: sqrt(235^2 + 145^2), the hole's distance from the robot's vertical axis"
+      measure: {axis_radius: {near: [238.4, 145.0, 297.0], about: [0, 0, 1]}}
+    - name: M8 tapped hole, drawn at the tap drill (6.8)
+      stated_mm: 6.8
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: M8; ISO 2306 tap drill for M8 x 1.25: 6.8"
+      measure: {cyl_d: {near: [238.4, 145.0, 297.0], axis: [0, 0, 1]}}
+    - name: M8 thread depth below the top of the top cover
+      stated_mm: 33.0
+      tol_mm: 0.05
+      source: "MiR250 User Guide 2.1 (09/2023) p. 142, Fig 15.1: 'The mounting screws must have a length between 23-33 mm from the top of the top cover'"
+      note: "the hole takes the longest screw (33); drawn at it"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, 300.0], [235.0, 145.0, 267.0]]}}
+    - name: nanoScan3 optics hood diameter
+      stated_mm: 86.0
+      tol_mm: 0.05
+      source: "SICK nanoScan3 data sheet NANS3-AAAZ30AN1, as transcribed in part.yaml sources (SICK): optics hood 86"
+      measure: {cyl_d: {near: [346.65, 236.65, 191.4], axis: [0, 0, 1]}}
 
 open_items:
   - "Charging-pad position and size under the robot (guessed; MiR's service drawings are behind the sign-in)."

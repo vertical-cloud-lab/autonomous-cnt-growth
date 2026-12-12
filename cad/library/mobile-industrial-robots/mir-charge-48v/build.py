@@ -95,8 +95,11 @@ def parts() -> dict:
     for sy in (1, -1):
         for k in range(s["slots"]):
             zc = s["z0"] + (k + 0.5) * (s["z1"] - s["z0"]) / s["slots"]
-            sl = _box(s["x0"], s["x1"], sy * Wd / 2 - 0.5 if sy > 0 else -Wd / 2 - 1.0, sy * Wd / 2 + 1.0 if sy > 0 else -Wd / 2 + 0.5, zc - 4.0, zc + 4.0)
+            # flush with the end faces, 1.5 mm deep in a pocket of the body (issue 48: they stood 1 mm proud, so the
+            # box was 624 wide against IDEC's 622)
+            sl = _box(s["x0"], s["x1"], *sorted((sy * (Wd / 2 - 1.5), sy * Wd / 2)), zc - 4.0, zc + 4.0)
             vents = sl if vents is None else vents.union(sl)
+    out["body"] = (out["body"][0].cut(vents), out["body"][1])
     out["vents"] = (vents, "#b9bcbf")
     br = None
     for sy in (1, -1):   # channel on the back face: a 4 mm plate against the wall with two M8 holes (axis along x)
@@ -128,7 +131,9 @@ def parts() -> dict:
     return out
 
 
-def build():
+def build(source: str = "drawing"):
+    """The charger as one solid. `source` takes the library's build("drawing") call (check_dimensions.py and the other
+    library tools); there is no vendor CAD, so it is always this reconstruction."""
     body = None
     for _n, (s, _c) in parts().items():
         body = s if body is None else body.union(s)

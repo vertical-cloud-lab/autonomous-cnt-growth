@@ -232,20 +232,62 @@ joints:
   travel_mm: 40
   note: same as GD-6
 fidelity:
-- feature: height at the back
-  drawing_mm: 114.3
-  model_mm: 114.3
-  diff_pct: 0.0
-- feature: plate square ('4 in.', trade size)
-  drawing_mm: 101.6
-  model_mm: 104.0
-  diff_pct: 2.36
-  note: OX-6 metric figure 10.2 cm; measured 104.0 +/- 0.5
-- feature: total depth
-  drawing_mm: 53.975
-  model_mm: 53.975
-  diff_pct: 0.0
-  note: OX-6 metric figure 5.4 cm
+  checks:
+  - feature: height at the back
+    drawing_mm: 114.3
+    model_mm: 114.3
+    diff_pct: 0.0
+  - feature: plate square ('4 in.', trade size)
+    drawing_mm: 101.6
+    model_mm: 104.0
+    diff_pct: 2.36
+    note: OX-6 metric figure 10.2 cm; measured 104.0 +/- 0.5
+  - feature: total depth
+    drawing_mm: 53.975
+    model_mm: 53.975
+    diff_pct: 0.0
+    note: OX-6 metric figure 5.4 cm
+  dimension_checks:
+  - name: overall height, the housing's back (size line 4 1/2 in.)
+    stated_mm: 114.3
+    tol_mm: 0.05
+    source: 'Macurco OX-6 User Instructions (ox-6-usermannual.pdf) p. 6: ''Size: 4 1/2 x 4 x 2 1/8 in. (11.4 X 10.2 X 5.4
+      cm)'''
+    measure:
+      bbox: y
+    note: the housing tapers to 109.7 at its front face (bench SfM); the 104 plate is lower
+  - name: overall width, the 4 in. square raised cover (size line 4 in.)
+    stated_mm: 101.6
+    tol_mm: 0.05
+    source: 'Macurco OX-6 User Instructions (ox-6-usermannual.pdf) p. 6: ''Size: 4 1/2 x 4 x 2 1/8 in. (11.4 X 10.2 X 5.4
+      cm)'''
+    measure:
+      bbox: x
+    note: 'open conflict, kept as the manual states it: the ''4 in.'' reads as the 4S raised cover''s trade size, and the
+      plate is drawn at its measured 104.0 +/- 0.5 (side photos 104.1 and 104.2, bench 103.4 if centered; 4 in. covers are
+      listed at 4.00 to 4.06 in.), 2.4 over (fidelity_note). The metric figure is 10.2 cm. Measure a delivered unit'
+  - name: overall depth, flange back to front face (size line 2 1/8 in.)
+    stated_mm: 53.975
+    tol_mm: 0.05
+    source: 'Macurco OX-6 User Instructions (ox-6-usermannual.pdf) p. 6: ''Size: 4 1/2 x 4 x 2 1/8 in. (11.4 X 10.2 X 5.4
+      cm)'''
+    measure:
+      bbox: z
+    note: the metric figure is 5.4 cm
+  - name: device screws apart (6-32, 3 9/32 in.)
+    stated_mm: 83.3438
+    tol_mm: 0.05
+    source: wiring-device mounting-screw spacing 3 9/32 in. (as transcribed in recon/measurements.yaml rear.device_screws;
+      the standard was not opened in this run)
+    measure:
+      axis_gap:
+        near:
+        - - 1.7
+          - 41.67
+          - 16.975
+        - - 1.7
+          - -41.67
+          - 16.975
 fidelity_note: 'As GD-6: the size line''s ''4 in.'' is the raised 4S cover''s trade size; the plate is drawn at its measured
   104.0 (+2.4 %, the one row past 2 %).'
 not_faithful:

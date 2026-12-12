@@ -91,8 +91,9 @@ def fit(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5, f_bc: float =
                 nose_clear_in=r_tip - K_GROOVE["r_in"], nose_clear_out=K_GROOVE["r_out"] - r_out)
 
 
-def _lesker_parts() -> dict:
-    """Claw, washer and bolt in Lesker's frame (x inward, y up, z across the width)."""
+def _lesker_parts(lesker_step: bool = False) -> dict:
+    """Claw, washer and bolt in Lesker's frame (x inward, y up, z across the width). lesker_step: as Lesker's STEP
+    draws them (bolt 8.001, washer 16.312, the claw's hole closed onto the bolt)."""
     import math
     (cx, cy), r = NOSE_ARC
     (hx, hy), hr = HEEL_ARC
@@ -103,8 +104,8 @@ def _lesker_parts() -> dict:
     claw = wp.extrude(WIDTH)
     ycyl = lambda rad, y0, y1: cq.Workplane("XY").newObject(   # noqa: E731
         [cq.Solid.makeCylinder(rad, y1 - y0, cq.Vector(BOLT_X, y0, 0), cq.Vector(0, 1, 0))])
-    claw = claw.cut(ycyl(HOLE_D / 2, -5, TOP_Y + 5))
-    b = BOLT
+    b = dict(BOLT, **(dict(d=8.001, washer_od=16.312) if lesker_step else {}))
+    claw = claw.cut(ycyl((b["d"] if lesker_step else HOLE_D) / 2, -5, TOP_Y + 5))
     washer = ycyl(b["washer_od"] / 2, TOP_Y, TOP_Y + b["washer_t"]).cut(ycyl(b["washer_id"] / 2, TOP_Y - 1, TOP_Y + 3))
     head = (cq.Workplane("XZ", origin=(BOLT_X, b["head_y"], 0)).polygon(6, b["head_af"] / math.cos(math.radians(30)))
             .extrude(-b["head_h"]))
@@ -120,15 +121,17 @@ def _lesker_parts() -> dict:
     return dict(claw=claw, washer=washer, bolt=head.union(shank))
 
 
-def own_parts(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5) -> dict:
-    """Claw, washer and bolt in the joint frame, the nose seated on the K groove floor for faces `gap` apart."""
+def own_parts(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5, lesker_step: bool = False) -> dict:
+    """Claw, washer and bolt in the joint frame, the nose seated on the K groove floor for faces `gap` apart.
+    lesker_step: as Lesker's STEP draws them, for the fidelity check only: the claw centered on the bolt, the bolt
+    8.001 and full size below the F face, the washer 16.312, all one solid."""
     dz = 3.048 + lift(gap, k_t)
-    sh = seat()[0]
+    sh = 0.0 if lesker_step else seat()[0]
     out = {}
-    for k, w in _lesker_parts().items():
+    for k, w in _lesker_parts(lesker_step).items():
         dx = BOLT_X + (sh if k == "claw" else 0.0)            # the claw sits off the bolt axis within its hole
         w = w.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180).translate((dx, 0, dz))
-        if k == "bolt":       # below the F face the thread is drawn at the tap drill so it fits the drilled face
+        if k == "bolt" and not lesker_step:   # below the F face the thread is drawn at the tap drill (drilled face)
             below = cq.Workplane("XY").box(40, 40, 40).translate((0, 0, -20))
             w = w.cut(below).union(w.intersect(below).intersect(
                 cq.Workplane("XY").circle(TAP_D / 2 - 0.01).extrude(-40)))
@@ -136,11 +139,14 @@ def own_parts(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5) -> dict
     return out
 
 
-def reconstruction(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5) -> cq.Workplane:
+def reconstruction(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5, lesker_step: bool = False) -> cq.Workplane:
     """Claw for a joint whose ISO-K face sits `gap` above the ISO-F face (k_t thick K flange); `reach` (the ISO-F
     bolt circle radius minus the K flange radius) is only checked, in fit()."""
     sol = []
-    for w in own_parts(gap, k_t, reach).values():
+    parts = own_parts(gap, k_t, reach, lesker_step)
+    if lesker_step:
+        return parts["claw"].union(parts["washer"]).union(parts["bolt"])
+    for w in parts.values():
         sol += list(w.solids().vals())
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(sol)])
 

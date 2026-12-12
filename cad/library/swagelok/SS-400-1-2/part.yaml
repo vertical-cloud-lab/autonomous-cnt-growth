@@ -338,16 +338,73 @@ joints:
 - '1/8 NPT male into the Alicat MC''s female port: 7.39 mm engagement (L1 + 3 turns), the MC port drawn as a 1:16
   taper so the made-up thread does not overlap it; PTFE tape.'
 fidelity:
-- feature: thread end to nut back A
-  drawing_mm: 32.766
-  model_mm: 32.779
-  diff_pct: 0.04
-  measured: bbox along the axis
-- feature: body hex (across flats)
-  drawing_mm: 12.7
-  model_mm: 12.7
-  diff_pct: 0.0
-  measured: slice through the hex
+  checks:
+  - feature: thread end to nut back A
+    drawing_mm: 32.766
+    model_mm: 32.779
+    diff_pct: 0.04
+    measured: bbox along the axis
+  - feature: body hex (across flats)
+    drawing_mm: 12.7
+    model_mm: 12.7
+    diff_pct: 0.0
+    measured: slice through the hex
+  dimension_checks:
+  - name: thread end to nut back face A
+    stated_mm: 32.766
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 17 table, Male Connector SS-400-1-2: A 1.29 in.'
+    measure: {plane_gap: {normal: [0.0, 0.0, 1.0], near: [[0.0, 3.1, -0.0132], [0.0, 5.25, 32.766]]}}
+    note: the NPT is drawn 9.97 mm long on L4 9.957 mm, so its end sits 0.013 mm past z = 0
+  - name: body hex across flats F
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 17 table, Male Connector SS-400-1-2: F 1/2 in.'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[0.0, 6.35, 12.636], [0.0, -6.35, 12.636]]}}
+  - name: '1/8 NPT: outside diameter at the large end'
+    stated_mm: 10.287
+    tol_mm: 0.05
+    source: 'ASME B1.20.1 Table 1, 1/8-27 NPT: pipe OD D 0.405 in. (thread size from MS-01-140 p. 17, SS-400-1-2)'
+    measure: {radius_max: {about: [0, 0, 1], region: [-8, 8, -8, 8, -1, 9.6568]}, x2: true}
+    note: largest thread crest, half a pitch inside the large end of the 1:16 taper
+  - name: 'port tube: tube stop to nut back face D (finger-tight)'
+    stated_mm: 15.24
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), dimension tables pp. 14-57: D 0.60 in. for 1/4 in. Swagelok
+      tube fitting ends'
+    measure: {plane_gap: {normal: [0.0, 0.0, 1.0], near: [[0.0, 2.819, 17.526], [0.0, 5.25, 32.766]]}}
+  - name: 'port tube: nut hex across flats (9/16 in.)'
+    stated_mm: 14.2875
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: 9/16 in. hex (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[0.0, 7.1437, 25.006], [0.0, -7.1437, 25.006]]}}
+  - name: 'port tube: nut length L'
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: L 0.50 in. (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 0.0, 1.0], near: [[0.0, 6.4, 20.066], [0.0, 5.25, 32.766]]}}
+  - name: 'port tube: body thread major diameter (7/16-20 UNF-2A)'
+    stated_mm: 10.97661
+    tol_mm: 0.10287
+    source: 7/16-20 UNF body thread of the 1/4 in. ends (_swagelok.py); ASME B1.1 class 2A major diameter 0.4362
+      to 0.4281 in. (basic 0.4375 less the 0.0013 in. allowance; tolerance 0.060 p^(2/3) = 0.0081 in.), computed
+      from the standard's formulas (no copy read in this run)
+    measure: {cyl_d: {near: [0.0, 5.525, 22.036], axis: [0.0, 0.0, 1.0]}}
+  - name: 'port tube: minimum opening E'
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 17 table, Male Connector SS-400-1-2: E 0.19 in. (minimum
+      opening)'
+    measure: {cyl_d: {near: [0.0, 2.413, 15.526], axis: [0.0, 0.0, 1.0]}}
+  - name: tube OD the ports take (1/4 in.)
+    stated_mm: 6.35
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026): 1/4 in. Swagelok tube fitting ends'
+    measure: {value: 6.35}
+    note: the fitting holds no tube; its socket is drawn 0.05 mm per side over the tube OD (_swagelok.py CLR), so
+      this is the model's stated tube size, not a measurement
 fidelity_summary:
   compared_to: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings
   source_used: drawing

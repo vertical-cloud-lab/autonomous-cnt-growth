@@ -17,9 +17,10 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; the file is fidelity_only (its nuts hang free), so build('auto') keeps the reconstruction, as renders and exports do (libcad)."
   files:
-    - {file: "5537T536.step", sha256: 20a46fa59900491cdc283ac53c30ba477ec2575adbc5398eacf7c9c791ccf69e}
+    - {file: "5537T536.step", sha256: 20a46fa59900491cdc283ac53c30ba477ec2575adbc5398eacf7c9c791ccf69e, build_kwargs: {nut_drop: 0.9},
+       fidelity_only: "the STEP draws each drop-in nut hanging free, its shoulders 0.9 mm below the slot lip and its spring tab uncompressed; the default seats the shoulders on the lip, as tightened, and the assemblies use that"}
   viewer:
     file: 5537T536_T-Slotted_Framing.WEBC
     page: https://www.mcmaster.com/5537T536/
@@ -29,21 +30,77 @@ vendor_cad:
   drawing:
     url: https://www.mcmaster.com/5537T536/   # 2-D PDF link on the page
 reconstruction:
-  - {feature: "width", value_mm: "27.0", source: "McMaster drawing", confidence: high}
-  - {feature: "leg length", value_mm: "30.0 (1.2 in. on the drawing)", source: "McMaster drawing; viewer model 30.0", confidence: high}
-  - {feature: "screw holes", value_mm: "2X M6, 15 from the other leg's face", source: "McMaster drawing", confidence: high}
-  - {feature: "leg thickness at the walls / under the screw heads", value_mm: "5.5 / 5.0", source: "viewer model", confidence: high}
-  - {feature: "side walls", value_mm: "6.5 thick, |x| 7.0 to 13.5", source: "viewer model", confidence: high}
-  - {feature: "gusset truncation and window", value_mm: "tips cut 3.0; window 4.6 in from the hypotenuse", source: "viewer model", confidence: medium}
-  - {feature: "counterbore for the button head", value_mm: "11.0", source: "viewer model head 10.5; bore agent-sized", confidence: medium}
-  - {feature: "clearance hole", value_mm: "6.6", source: "agent-proposed (ISO 273 medium); not dimensioned on the drawing", confidence: medium}
-  - {feature: "included screw", value_mm: "M6 x 12 button head (10.5 x 3.3)", source: "page (thread length 12 mm, button head, M6, 2 included)", confidence: high}
-  - {feature: "drop-in nut body", value_mm: "11.6 x 16.0 x 4.6, seated against the lip", source: "viewer model (its spring tab, drawn uncompressed past the slot floor, is left out)", confidence: medium}
+  - {feature: "width", value_mm: "27.0", source: "McMaster drawing; McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "leg length", value_mm: "30.0 (1.2 in. on the drawing)", source: "McMaster drawing; McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "screw holes", value_mm: "2X M6, 15 from the other leg's face", source: "McMaster drawing; McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "body profile", value_mm: "one profile across the full width: legs 5.0 thick, their ends rounded r 5 into a 45 deg gusset web 5.0 thick (between y + z = -2.071 and y + z = 5.0), an open triangular pocket in the corner with r 0.5 corners; the earlier side walls and window (viewer model) are not in the STEP", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "clearance hole", value_mm: "7.0", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "counterbore for the button head", value_mm: "14.0, from each leg's inner face (seat 10.0 from the corner face) out through the web", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "included screw", value_mm: "M6 x 12 button head 10.5 x 3.3: rim 0.495, flat top 6.0, 4 mm socket 2.31 deep, 0.75 tip chamfer (as 92095A226, mcmaster-carr/_bhcs.py); thread at the major diameter", source: "page (thread length 12 mm, button head, M6, 2 included); McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "drop-in nut", value_mm: "11.6 across x 16.0 long x 4.6 high: boss 7.9 wide and 1.0 high (enters the 8 mm slot opening) with a 120 deg V groove 1.49 wide and 0.43 deep along it; shoulders at the boss's foot out to 5.6, rounded r 0.2 into flanks that run tangent into two r 4 arcs centered 1.375 off the axis; 45 deg countersinks 7.22 (bottom) and 6.22 (top); M6 thread at the major diameter", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "nut position", value_mm: "default: shoulders on the lip's underside (2.0 below the rail face), as tightened; nut_drop=0.9 draws them where the STEP does (hanging free, shoulders 2.9 down)", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "nut spring tab", value_mm: "not modeled: the STEP draws each nut's 0.15 mm spring strip (16.3 mm3) uncompressed, lying on the nut's flank and curling 2.7 mm past the slot floor", source: "McMaster's STEP, measured (issue 48)", confidence: high}
 key_dimensions:
-  envelope_mm: {reconstruction: "27.0 x 30.0 x 30.0", viewer_model: "27.0 x 30.0 x 30.0"}
-  body_volume_mm3: {reconstruction: 9197, viewer_model: 9838, difference_pct: -6.5, note: "window and wall blends simplified; mating faces and holes exact"}
+  envelope_mm: {reconstruction: "27.0 x 30.0 x 30.0", step: "27.0 x 30.0 x 30.0", note: "body alone"}
+  body_volume_mm3: {reconstruction: 9835.6, step: 9835.6, difference_pct: 0.0, note: "body profile, holes and counterbores from the STEP (issue 48)"}
 datums:
   leg_a_face: {origin: [0, 0, -15], normal: [0, 0, -1], screw_axis: [0, 0, -1], mates: "mcmaster-carr/5537T902 slot face of member A"}
   leg_b_face: {origin: [0, -15, 0], normal: [0, -1, 0], screw_axis: [0, -1, 0], mates: "mcmaster-carr/5537T902 slot face of member B"}
   corner: {origin: [0, -15, -15]}
-fidelity_note: "McMaster's STEP adds the drop-in nuts' spring clips (two small solids reaching 4.7 mm past the reconstruction's screw and nut), so its box is 4.7 mm longer along Y and Z by design. The leg faces, the screw axes and the 27 x 30 mm leg outline match (checked in the PR 40 integration pass); the diagonal web differs by up to 2 mm, which mates with nothing."
+fidelity_note: "Compared at nut_drop=0.9, where the STEP draws the nuts (issue 48). The body matches the STEP exactly (9835.6 mm3); the screws are the 92095A226 button head and the nuts the STEP's profile, both with the thread at the major diameter. The two spring tabs (drawn uncompressed) are left out: they account for the 4.7 mm the STEP's box is longer along Y and Z, and are the part's fidelity exceptions together with the thread forms."
+fidelity:
+  exceptions:
+    - gates: [envelope, mating, surface]
+      axes: [y, z]
+      kinds: [cylinder]
+      d_range: [5.9, 8.6]
+      regions:
+        - [-5.8, 3.5, -7.55, 7.55, -26.75, -21.55]
+        - [-5.8, -3.4, -7.55, 7.55, -21.55, -18.35]
+        - [-5.8, 3.5, -26.75, -21.55, -7.55, 7.55]
+        - [-5.8, -3.4, -21.55, -18.35, -7.55, 7.55]
+      what: the drop-in nuts' spring tabs (two 16.3 mm3 solids in the STEP)
+      kind: free-state spring, not modeled
+      reason: McMaster's STEP draws each nut's 0.15 mm spring strip uncompressed, lying on the nut's flank and curling 2.7 mm past the rail's slot floor, a shape it can only have outside the rail; installed it is pressed flat between the nut and the slot floor, so the model leaves it out (it makes the STEP's box 4.7 mm longer along Y and Z)
+    - gates: [surface]
+      face_types: [bspline]
+      regions:
+        - [-3.1, 3.1, -3.1, 3.1, -22.01, -10.01]
+        - [-3.1, 3.1, -22.01, -10.01, -3.1, 3.1]
+      what: the thread forms on the screws and in the nuts
+      kind: cosmetic
+      reason: McMaster's STEP draws the M6 threads as helical B-spline flanks; the model draws the screws' shanks and the nuts' bores at the major diameter (library convention), so the file's flanks sit up to a thread depth from ours
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      d_range: [4.6, 4.8]
+      face_types: [cylinder]
+      regions:
+        - [-2.4, 2.4, -2.4, 2.4, -22.01, -11.0]
+        - [-2.4, 2.4, -22.01, -11.0, -2.4, 2.4]
+      what: the screw threads' root (minor diameter)
+      kind: cosmetic
+      reason: McMaster's STEP draws each screw thread's root as a cylinder at the minor diameter between the flanks; the model draws no thread form
+    - gates: [surface]
+      face_types: [cone]
+      regions:
+        - [-3.1, 3.1, -3.1, 3.1, -11.25, -10.3]
+        - [-3.1, 3.1, -11.25, -10.3, -3.1, 3.1]
+      what: the screw threads' run-out cones under the heads
+      kind: cosmetic
+      reason: McMaster's STEP starts each thread with a conical run-out just under the head, inside the major-diameter shank the model draws
+    - gates: [surface]
+      face_types: [cone]
+      regions:
+        - [-3.05, 3.05, -3.05, 3.05, -21.55, -16.85]
+        - [-3.05, 3.05, -21.55, -16.85, -3.05, 3.05]
+      what: the nuts' countersinks where they cut into the thread
+      kind: cosmetic
+      reason: in McMaster's STEP each nut's 45 deg countersinks run on inside the major diameter until they meet the thread's crests; with the bore drawn at the major diameter, the model's countersinks end there
+    - gates: [surface]
+      face_types: [cylinder, plane]
+      regions:
+        - [-0.8, 0.8, -3.05, 3.05, -17.35, -16.85]
+        - [-0.8, 0.8, -17.35, -16.85, -3.05, 3.05]
+      what: the nuts' V grooves inside the thread's major diameter
+      kind: cosmetic
+      reason: in McMaster's STEP the V groove across each nut's boss runs on inside the major diameter until it meets the thread's crests; with the bore drawn at the major diameter, the model's groove ends there

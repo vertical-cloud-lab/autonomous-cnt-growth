@@ -47,6 +47,18 @@ documents:
     sha256_16: c95d2b0b92d81b7b
     gives: "names the head 'C.I. Electronics Ltd. (U.K.), modelo MK2-M5 vacuum head': anodized aluminum, cylindrical, PTFE-lined inside; three ports in the underside, two for the hang-downs (counterweight on the left arm, sample on the right) and one feeding the N2 purge of the movement (so the NW10 is a purge inlet in that lab); 5 g sample, 500 mg maximum imbalance, 0.1 ug. Fig. II-3 is CI's covered-head photo; Fig. II-4 is P7 at 1.33x with the same aspect as CI's copy (an affine fit over 277 SIFT matches gives y/x 1.0024 +- 0.0004, check_p7_aspect.py), so P7 is not stretched; Fig. II-5 is a schematic, not to scale (its plate is 2.5x the hang-down spacing; the head's is 2.1x)"
     confidence: high (text); schematic not to scale
+  - id: S16
+    what: "MKS 'Series 31 ISO-KF Fittings' data sheet (Series 31_05/25, 28 pages), p. 2, Figure 1 'ISO-KF Flange Dimensions' (read 2026-12-11)"
+    url: "https://www.mks.com/mam/celum/celum_assets/resources/isokf.pdf"
+    sha256_16: 8cf8203081a7e159
+    gives: "the ISO interface dimensions of the NW 10 ISO-KF flange (S11's 'Edwards NW10 flange'): OD 1.18 in. (30), rim .12 (3), back taper 15 deg, face counterbore .48 (12) diameter and .10 (2.5) deep; p. 3: the NW 10 flange uses the same basic flange and clamp as the NW 16"
+    confidence: high (standard interface, maker's figure)
+  - id: S17
+    what: "Nor-Cal Products NW-10FL drawing (NC0721A), p. 2 (read 2026-12-11)"
+    url: "https://www.n-c.com/documents/categories/Flanges%20Fittings/NW-10FL.pdf"
+    sha256_16: 2e3a18bdc6b07339
+    gives: "a second NW 10 ISO-KF drawing (DIN 28403 and ISO 2861): flange OD 1.18 in., back taper 15 deg; its bore (0.380 in.) belongs to Nor-Cal's tube, not to the standard"
+    confidence: high (standard interface)
 photos:
   - id: P1
     what: "Covered head from the front left and slightly above, underside visible (right half of a two-photo composite with the DISBAL)"

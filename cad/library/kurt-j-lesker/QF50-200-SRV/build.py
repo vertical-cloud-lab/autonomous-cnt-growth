@@ -32,8 +32,13 @@ def own_parts(installed: bool = True):
     return kf.ring(SIZE, installed)
 
 
-def reconstruction(installed: bool = True) -> cq.Workplane:
-    metal, oring = kf.ring(SIZE, installed)
+def reconstruction(installed: bool = True, oring_free_id: bool = False, fused: bool = False) -> cq.Workplane:
+    """installed: the O-ring squeezed (assemblies); False: as sold; oring_free_id: as sold at its free ID, the way
+    Lesker's STEPs of the QF16, QF40 and QF50 rings draw it; fused: ring and O-ring as one solid, as the QF16 and
+    QF40 STEPs have them (comparison only)."""
+    metal, oring = kf.ring(SIZE, installed, oring_free_id)
+    if fused:
+        return metal.union(oring)
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(metal.solids().vals() + oring.solids().vals())])
 
 

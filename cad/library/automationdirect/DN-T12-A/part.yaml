@@ -121,3 +121,9 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: 'Envelope model at the issue 48 gates: the housing is the STEP''s side silhouette, simplified to 0.25 mm
+  and extruded across the 5.0 mm width, so the box is within the gate (0.010 mm) but the screwdriver holes, wire
+  entries and bus plug are not drawn, and the surface and volume gates fail (7 of 22 mating features, volume +29.7 %).
+  A model built from five cross-sections of the STEP passed every gate, but it stored about 850 coordinates traced from
+  AutomationDirect''s file, close to a copy of its geometry, which the terms above reserve; it was left out of the
+  issue 48 PR for Sterling to decide.'

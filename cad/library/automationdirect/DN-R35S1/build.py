@@ -3,7 +3,8 @@
 Part frame (DIN-rail library frame): X along the rail from x = 0, Y across it (centerline y = 0), Z out
 of the panel; the rail's back sits on the panel at z = -7.5 and its front (top-hat) face is z = 0, so a
 device's rail_seat datum lands on it directly. Reconstruction from AutomationDirect's drawing
-DN-R35S1 (35.0 wide, 7.5 high, 1.0 thick, 27.0 inside the base, 6.3 x 18.0 slots on 25.0 mm pitch)
+DN-R35S1 (35.0 wide, 7.5 high, 1.0 thick, 27.0 over the webs' outer faces, so 25.0 inside the base, 6.3 x 18.0
+slots on 25.0 mm pitch)
 and EN 60715. AutomationDirect publishes no STEP for this part. build() is 1 m; cut(length) gives a
 cut length with the slot pattern starting 12.5 mm from the end.
 """
@@ -17,7 +18,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 import cadquery as cq  # noqa: E402
 import libcad as L  # noqa: E402
 
-W, H, T, BASE_IN = 35.0, 7.5, 1.0, 27.0      # drawing DN-R35S1
+W, H, T, BASE_IN = 35.0, 7.5, 1.0, 25.0      # drawing DN-R35S1: its 27.0 is over the webs' outer faces (issue 48; was 27.0 inside)
 SLOT_W, SLOT_L, PITCH = 6.3, 18.0, 25.0      # drawing DN-R35S1
 LENGTH = 1000.0
 

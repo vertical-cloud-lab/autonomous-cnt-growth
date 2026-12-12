@@ -20,10 +20,18 @@ python cad/library/fetch_vendor_cad.py                       # all parts, or nam
 `build("auto")` uses the cached vendor file when its hash matches and otherwise the reconstruction
 that `build.py` draws from the maker's dimensioned drawing (`build("drawing")` forces it), so checks
 and renders run on a fresh checkout. `check_fidelity.py` compares the two wherever the vendor file is
-cached (bounding box and its faces, outlines of 12 sections along the part, volume) and writes a markdown
-table with `--out` (the in-situ one is [`design/in-situ/cad/FIDELITY.md`](../../design/in-situ/cad/FIDELITY.md)).
-A `fidelity_note` in `part.yaml` records why a part may differ, for example when the maker's drawing and
-STEP disagree. `render_library.py` writes each part's `render.png`; with `--vendor <dir outside the repo>`
+cached and writes a markdown table with `--out` and every reading with `--json`. Its gates, also the defaults
+of `check_mating.py`, are absolute (issue 48, [`fidelity_gates.py`](fidelity_gates.py)): mating features
+(bores, holes, bolt circles, flange and tube diameters, knife edges, grooves, port axes, datum faces) within
+0.025 mm in diameter, 0.05 mm in position and 0.1 deg in direction; every bounding-box length within 0.1 mm
+or 0.1 %, whichever is larger; the maker's faces sampled densely, each point within 0.1 mm of our surface on
+mating faces and 0.25 mm elsewhere (RMS reported); volume within 0.5 %. What is honestly cosmetic (thread
+helices, knurls, lettering) or where the maker's file contradicts its own drawing goes in `part.yaml`'s
+`fidelity.exceptions`, each with what it is, its kind and a reason; a part whose every miss is excepted is
+"explained". Where file and drawing disagree, the drawing stays the default and `vendor_cad.files[].build_kwargs`
+names the CAD-true variant the file is compared with. Parts with no vendor file are checked dimension by
+dimension against their drawing (`check_dimensions.py`, `fidelity.dimension_checks` with a source for each).
+A `fidelity_note` in `part.yaml` records why a part may differ. `render_library.py` writes each part's `render.png`; with `--vendor <dir outside the repo>`
 it also renders the maker's file beside it for checking by eye (never commit those).
 
 Vendor files that may not be published (McMaster-Carr, Omron, Agilent, Vaisala and, by default, any other

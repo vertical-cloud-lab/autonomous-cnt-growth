@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -54,6 +55,100 @@ SOURCES = [
 
 def r3(x):
     return round(float(x), 3)
+
+
+IN = 25.4
+TABLE = "Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM"
+
+
+def dimension_checks() -> list[dict]:
+    """fidelity.dimension_checks (cad/library/check_dimensions.py): every dimension S1's table and mounting line state,
+    and the standards the model is drawn to, each measured on build("drawing"). The stated values are the documents'
+    numbers, typed here, never _mc's constants; _mc only places the near points on the faces meant."""
+    M = _mc
+    W, D, H, PY, PZ = M.W, M.D, M.H, M.PORT_Y, M.PORT_Z
+    (x1, y1), (x2, y2) = M.HOLES
+    rm = M.HOLE_MINOR / 2
+    r_npt5 = M.NPT_FACE_D / 2 - 5.0 / 32                       # the port's taper envelope, 5 mm in from the face
+    dx, dy = M.DB9_X, M.DB9_Y
+    fw, fh, _ = M.DB9_FLANGE
+    p1, p2 = dx - M.DB9_POST_PITCH / 2, dx + M.DB9_POST_PITCH / 2
+    zt = H + M.DB9_POST_TOP - 1.0                               # inside the posts' tapped holes
+    dsub = ("D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, "
+            "DB9_POST_PITCH, DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run")
+
+    def chk(name, stated, source, measure, tol=0.05, note=None):
+        d = {"name": name, "stated_mm": round(stated, 4), "tol_mm": round(tol, 4), "source": source, "measure": measure}
+        if note:
+            d["note"] = note
+        return d
+    return [
+        chk("overall width W (end face to end face)", 91.1, f"{TABLE}: W 91.1 mm (3.59 in.)",
+            {"plane_gap": {"normal": [1, 0, 0], "near": [[0.0, 20.0, 3.0], [W, 18.0, 3.0]]}},
+            note="the mm column is used: 3.59 in. is 91.19, rounded to 0.01 in.; the outlet-end plug (1.6 proud) is not part of W"),
+        chk("overall depth D (front face to back face)", 26.7, f"{TABLE}: D 26.7 mm (1.05 in.)",
+            {"plane_gap": {"normal": [0, 1, 0], "near": [[7.0, 0.0, 5.0], [7.0, D, 5.0]]}},
+            note="the keys stand 0.25 proud of the front face and are not part of D"),
+        chk("overall height H (bottom face to top face)", 103.3, f"{TABLE}: H 103.3 mm (4.07 in.)",
+            {"plane_gap": {"normal": [0, 0, 1], "near": [[5.0, 10.0, 0.0], [45.0, 5.0, H]]}},
+            note="the DB-9 stands 5.1 above the top face and is not part of H (the table's drawing shows the mini-DIN option)"),
+        chk("process port height A (port axis above the bottom face)", 8.9, f"{TABLE}: A 8.9 mm (0.35 in.)",
+            {"value": PZ}, note="no primitive measures an axis from a plane; the measured check is 'process port axis from the "
+                                "bottom-front edge' below. The model's port point is DATUMS ports.inlet.point"),
+        chk("process port from the front face B", 13.3, f"{TABLE}: B 13.3 mm (0.53 in.)",
+            {"value": PY}, note="the table's own columns disagree: 13.3 mm against 0.53 in. (13.46). The model centers the port "
+                                "in D (13.35; the drawing's vector art puts it at 13.33 to 13.38), the end of the 0.05 band"),
+        chk("process port axis from the bottom-front edge, sqrt(A^2 + B^2)", math.hypot(8.9, 13.3),
+            f"{TABLE}: A 8.9 and B 13.3 mm",
+            {"axis_radius": {"near": [11.0, PY + M.PORT_DRILL_D / 2, PZ], "about": [1, 0, 0]}},
+            note="derived from A and B; measured on the 7.47 bore beyond the thread, coaxial with the port"),
+        chk("process port 1/8-27 NPT: taper 1 in 16 on diameter (included angle, deg)", 2 * math.degrees(math.atan(1 / 32)),
+            "ASME B1.20.1 (taper 1:16 on diameter); port type from S1 p. 2, RANGE-SPECIFIC TECHNICAL DATA (1/8 in. NPT female)",
+            {"cone_angle": {"near": [5.0, PY, PZ + r_npt5]}},
+            note="degrees, not mm: the port is drawn as its thread's taper envelope"),
+        {"name": "process port 1/8-27 NPT thread form (27 threads per in., pitch diameters E0 and E1)",
+         "stated_mm": round(0.37476 * IN, 4), "tol_mm": 0.05,
+         "source": "ASME B1.20.1, 1/8-27 NPT: E1 0.37476 in. (pitch diameter at the hand-tight plane)",
+         "represented": False,
+         "why": "threads are drawn as the 1:16 taper envelope (10.23 at the face, so a made-up male sits 0.05 clear), not as a "
+                "thread form; there is no pitch-diameter surface to measure"},
+        chk("mounting holes 8-32 UNC: tapped-hole minor diameter (class 2B, 0.1300 to 0.1389 in.)", (0.1300 + 0.1389) / 2 * IN,
+            "S1 p. 1, MECHANICAL, Mounting holes: 2x 8-32 UNC threaded, 0.350 in. [8.89 mm] deep (100 SCCM - 20 SLPM); "
+            "ASME B1.1 8-32 UNC-2B minor diameter 0.1300 to 0.1389 in.",
+            {"cyl_d": {"near": [x1 + rm, y1, 4.0], "axis": [0, 0, 1]}}, tol=(0.1389 - 0.1300) / 2 * IN,
+            note="the model draws the tap-drill bore (3.40), not the thread"),
+        chk("mounting holes: thread depth 0.350 in.", 0.350 * IN,
+            "S1 p. 1, MECHANICAL, Mounting holes: 2x 8-32 UNC threaded, 0.350 in. [8.89 mm] deep",
+            {"value": M.HOLE_DEPTH}, note="no primitive measures a blind hole's depth (its floor is the drill point's cone); "
+                                          "_mc.HOLE_DEPTH draws the bore to 8.89, then a 118 deg point"),
+        chk("mounting hole (F, C): axis from the frame's z axis, sqrt((W - F)^2 + C^2)", math.hypot(91.1 - 3.8, 3.2),
+            f"{TABLE}: W 91.1, F 3.8 (0.15 in.), C 3.2 mm (0.13 in.)",
+            {"axis_radius": {"near": [x1 + rm, y1, 4.0], "about": [0, 0, 1]}},
+            note="derived: the hole at x = W - F, y = C (the drawing's bottom view); with the next two checks it fixes C, E, F and G"),
+        chk("mounting hole (G, E): axis from the frame's z axis, sqrt((W - G)^2 + E^2)", math.hypot(91.1 - 56.5, 23.5),
+            f"{TABLE}: W 91.1, G 56.5 (2.23 in.), E 23.5 mm (0.93 in.)",
+            {"axis_radius": {"near": [x2 + rm, y2, 4.0], "about": [0, 0, 1]}},
+            note="derived: the hole at x = W - G, y = E"),
+        chk("mounting holes: center to center, sqrt((G - F)^2 + (E - C)^2)", math.hypot(56.5 - 3.8, 23.5 - 3.2),
+            f"{TABLE}: C 3.2, E 23.5, F 3.8, G 56.5 mm",
+            {"axis_gap": {"near": [[x1 + rm, y1, 4.0], [x2 + rm, y2, 4.0]]}}, note="derived from C, E, F and G"),
+        chk("electronics housing length along x (the M meter's body width)", 60.3,
+            "Alicat DOC-SPECS-M-MID rev 6 (September 2024) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: W 60.3 mm (2.38 in.)",
+            {"plane_gap": {"normal": [1, 0, 0], "near": [[M.X_H, 20.0, 80.0], [W, 20.0, 80.0]]}},
+            note="the M meter is the same body without the valve block; its C, E, F, G and H match the MC's"),
+        chk("DB-9 flange width", 30.81, dsub,
+            {"plane_gap": {"normal": [1, 0, 0], "near": [[dx - fw / 2, dy, H + 0.4], [dx + fw / 2, dy, H + 0.4]]}}),
+        chk("DB-9 flange height", 12.55, dsub,
+            {"plane_gap": {"normal": [0, 1, 0], "near": [[p1 - 1.5, dy - fh / 2, H + 0.4], [p1 - 1.5, dy + fh / 2, H + 0.4]]}}),
+        chk("DB-9 male shell outside width (wide side)", 16.92, dsub,
+            {"bbox": {"axis": "x", "region": [p1 + 2.9, p2 - 2.9, 0.0, D, H + 1.5, H + M.DB9_SHELL_TOP]}}),
+        chk("DB-9 male shell outside height", 8.36, dsub,
+            {"bbox": {"axis": "y", "region": [p1 + 2.9, p2 - 2.9, 0.0, D, H + 1.5, H + M.DB9_SHELL_TOP]}}),
+        chk("DB-9 jack posts: center to center", 24.99, dsub,
+            {"axis_gap": {"near": [[p1 + 1.1, dy, zt], [p2 + 1.1, dy, zt]]}}),
+        chk("DB-9 jack post hex across flats (3/16 in.)", 3 / 16 * IN, dsub,
+            {"plane_gap": {"normal": [0, 1, 0], "near": [[p1, dy - M.DB9_POST_AF / 2, H + 2.0], [p1, dy + M.DB9_POST_AF / 2, H + 2.0]]}}),
+    ]
 
 
 def recon_features() -> list[dict]:
@@ -281,7 +376,8 @@ def main() -> int:
                                     {"feature": "overall H", "catalog_mm": 103.3, "model_mm": _mc.H, "diff_pct": 0.0,
                                      "measured": "top face (the DB-9 rises 5.1 above it)"}],
                          "bbox_mm": {"x": [r3(bb.xmin), r3(bb.xmax)], "y": [r3(bb.ymin), r3(bb.ymax)], "z": [r3(bb.zmin), r3(bb.zmax)]},
-                         "visual": "silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)"},
+                         "visual": "silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)",
+                         "dimension_checks": dimension_checks()},
             "not_faithful": ("Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed "
                              "logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; "
                              "valve can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can."),

@@ -16,7 +16,9 @@ reconstruction:
   - {feature: "mount thickness", value_mm: "5.0 +/- 0.1", source: "Edmund page", confidence: "high"}
   - {feature: "clear aperture", value_mm: "45", source: "Edmund page", confidence: "high"}
   - {feature: "glass thickness", value_mm: "3.5 +/- 0.5 typical", source: "Edmund page", confidence: "high"}
-  - {feature: "lip and glass position in the ring", source: "agent-drawn (centered); Edmund STEP has three solids (ring, glass, retainer)", confidence: "low"}
+  - {feature: "ring lip and seat", value_mm: "front lip 45.21 aperture x 0.38; seat undercut 49.21 to z 0.69; bore 49.09", source: "Edmund's STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "glass", value_mm: "48.8 dia x 3.5, on the lip (z 0.38 to 3.88)", source: "Edmund's STEP, measured (issue 48); was centered in the ring, 46 dia", confidence: "high"}
+  - {feature: "retaining ring", value_mm: "48.95 / 45.34 dia x 0.38, behind the glass", source: "Edmund's STEP, measured (issue 48)", confidence: "high"}
 optics: {cwl_nm: 470, fwhm_nm: "10.00 +/- 2.0", od: ">= 4.0", substrate: optical glass}
 datums:
   face_lens_side: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "design/in-situ/cad/parts/filter_cell shoulder"}

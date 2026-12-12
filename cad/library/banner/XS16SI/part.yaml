@@ -41,7 +41,7 @@ reconstruction:
   source: measured on the vendor STEP, simplified to 0.25 mm
   confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
 - feature: housing width (stacking pitch) and side features
-  value_mm: 25.00 wide (x -12.38 to 12.62); 1 side feature box(es) outside it
+  value_mm: 25.00 wide (x -12.5 to 12.5, centered on the rail; issue 48, from the STEP's housing faces); 1 side feature box(es) outside it
   source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
   confidence: medium (the bus plug of one module enters its neighbor)
 - feature: bus blade and side rim (left face)
@@ -58,6 +58,10 @@ reconstruction:
   value_mm: drawing W 25.0 H 110.2 D 128.3
   source: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174026_pdf.pdf
   confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+- feature: "housing x range"
+  value_mm: "x -12.5 to 12.5 (25.0, centered on the rail; was -12.38 to 12.62); the STEP's 0.02 mm label on the right face is not drawn"
+  source: "maker's STEP, housing faces measured (issue 48)"
+  confidence: "high"
 datums:
   rail_seat:
     origin:
@@ -81,7 +85,7 @@ datums:
     - 1.0
   left_side:
     origin:
-    - -12.38
+    - -12.5
     - 0.0
     - 0.0
     normal:
@@ -91,7 +95,7 @@ datums:
     note: housing face; stacking pitch is the housing width
   right_side:
     origin:
-    - 12.62
+    - 12.5
     - 0.0
     - 0.0
     normal:
@@ -116,3 +120,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the housing faces (25.0 wide, centered on the rail), the side silhouette with the DIN-rail clip and the bus blade on the left face are faithful to Banner's STEP; terminals, the display, vents, the inside and lettering are not drawn, so the surface and volume gates fail by design."

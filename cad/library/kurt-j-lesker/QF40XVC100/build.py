@@ -40,18 +40,22 @@ BACKUP = [(BORE / 2, -45.568), (15.087, -45.568), (15.087, -43.917), (16.510, -4
 NUT = [(16.846, -31.217), (19.621, -31.217), (20.6375, -32.233), (20.6375, -49.251), (19.621, -50.267),
        (BORE / 2, -50.267), (BORE / 2, -47.219), (16.846, -47.219)]
 KNURL = dict(z=(-34.86, -45.86), r=20.547)    # the nut's knurl band, drawn at its root diameter (model)
-ORING = dict(center_r=13.757, z=-44.806, cord=2.616)  # free cord as Lesker draws it (AS568-120)
+ORING = dict(center_r=13.843, z=-44.806, cord=2.616)  # free cord as Lesker's STEP draws it (AS568-120; the mesh gave 13.757)
 DATUMS = dict(kf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40 face"),
               tube_entry=dict(origin=[0, 0, -B], normal=[0, 0, -1], xref=[1, 0, 0],
                               note="end of the nut where the 1 in. tube enters"))
 
 
-def _body():
+def _body(thread_overlap: bool = False):
+    """thread_overlap: the thread zone at the full OD, overlapping the nut, the way Lesker's STEP draws it (comparison
+    only; the models keep the zone at the nut's minor diameter so the two solids do not interfere)."""
     b = BODY
     ro, rn, rb = b["od"] / 2, NUT_MINOR / 2 - 0.01, BORE / 2
-    pts = [(rb, b["z0"]), (ro, b["z0"]), (ro, b["thread"][0]), (rn, b["thread"][0]), (rn, b["thread"][1] + 0.4),
-           (b["chamfer_to"][0] / 2, b["chamfer_to"][1]), (b["gland_od"] / 2, b["chamfer_to"][1]),
-           (b["gland_od"] / 2, b["end"]), (rb, b["end"])]
+    zone = ([(ro, b["thread"][1])] if thread_overlap else
+            [(ro, b["thread"][0]), (rn, b["thread"][0]), (rn, b["thread"][1] + 0.4)])
+    pts = ([(rb, b["z0"]), (ro, b["z0"])] + zone +
+           [(b["chamfer_to"][0] / 2, b["chamfer_to"][1]), (b["gland_od"] / 2, b["chamfer_to"][1]),
+            (b["gland_od"] / 2, b["end"]), (rb, b["end"])])
     return kf._rev(pts)
 
 
@@ -71,16 +75,16 @@ def _oring(installed: bool):
     return kf._rev(pts)
 
 
-def own_parts(installed: bool = True) -> dict:
+def own_parts(installed: bool = True, thread_overlap: bool = False) -> dict:
     """Plate, body, backup ring, O-ring and nut. installed=True draws the O-ring squeezed onto the 1 in. tube (the gland
     it fills is smaller than the free cord's section: Lesker's model shows the free cord overlapping the metal)."""
-    return {"plate": kf._rev(PLATE), "body": _body(), "backup_ring": kf._rev(BACKUP), "oring": _oring(installed),
+    return {"plate": kf._rev(PLATE), "body": _body(thread_overlap), "backup_ring": kf._rev(BACKUP), "oring": _oring(installed),
             "nut": _nut()}
 
 
-def reconstruction(installed: bool = True) -> cq.Workplane:
+def reconstruction(installed: bool = True, thread_overlap: bool = False) -> cq.Workplane:
     sol = []
-    for w in own_parts(installed).values():
+    for w in own_parts(installed, thread_overlap).values():
         sol += list(w.solids().vals())
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(sol)])
 

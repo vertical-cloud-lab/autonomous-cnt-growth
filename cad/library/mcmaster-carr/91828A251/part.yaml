@@ -11,8 +11,27 @@ vendor_cad:
   terms: "McMaster offers CAD per part after interaction in the browser; not fetched. Drawn from ISO 4032."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "91828A251.step", sha256: 9720e3d6cb1ff93b52de41fe9a6808d8b5aa460d8734099ae67bd6ae07c79e21, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.6]}}
+    - {file: "91828A251.step", sha256: 9720e3d6cb1ff93b52de41fe9a6808d8b5aa460d8734099ae67bd6ae07c79e21, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.5]}}
 reconstruction:
   - {feature: "M6 x 1, 10 AF x 5.0", source: "McMaster's STEP (cached privately, never published; integration pass PR 40) and DIN 934; was ISO 4032's 5.2 (4 % thick)", confidence: "high"}
+  - {feature: "hex corners", value_mm: "rounded r 0.15 (11.50 across corners)", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "face chamfers", value_mm: "30 deg from a 10.0 dia circle, both faces", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "thread countersinks", value_mm: "90 deg, 6.7 dia at both faces", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "thread", value_mm: "6.02 dia bore (major diameter plus 0.01 a side; thread form not drawn)", source: "agent convention, so an M6 screw drawn at 6.0 touches nothing", confidence: high}
+  - {feature: "vendor frame", value_mm: "to_part_frame z shift 2.5 (was 2.6: the file sat 0.1 high)", source: "McMaster's STEP, measured (issue 48)", confidence: high}
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-3.1, 3.1, -3.1, 3.1, 0.3, 4.7]
+      what: the thread in the bore
+      kind: cosmetic
+      reason: McMaster's STEP draws the internal thread's flanks as helical B-spline faces reaching in toward the minor diameter; the model draws the bore at the major diameter, so the file's flanks sit up to a thread depth inside our bore and its volume is larger by the thread's crests (the end slabs outside the thread match the file's volume to 0.05 %)
+    - gates: [surface]
+      face_types: [cone]
+      regions: [[-3.05, 3.05, -3.05, 3.05, 0.34, 1.01], [-3.05, 3.05, -3.05, 3.05, 3.99, 4.66]]
+      what: the countersinks where they cut the thread's crests
+      kind: cosmetic
+      reason: McMaster's STEP carries each 90 degree countersink on inside the major diameter, where it bevels the thread's crests down to the minor diameter; the model draws the countersink to the major-diameter bore and no thread form

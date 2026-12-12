@@ -19,11 +19,13 @@ STEP (one point of the 20 mm adjustment).
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "SM2F32-A" / "mtn006603-e0w.step"
 
@@ -34,7 +36,7 @@ D_BODY, BODY_Z1 = 64.0, 81.818    # STEP: SM2 housing 64 mm, ends at x = 81.0, h
 D_KNURL, KNURL_Z0, KNURL_Z1 = 74.5, 4.318, 60.318   # drawing 74.5 mm; STEP span, high
 N_RIB, RIB_DEPTH = 24, 0.8        # STEP: 24 ribs on the two end bands of the ring (depth assumed), high / low
 BANDS = ((4.818, 15.318), (49.318, 59.818))   # STEP: ribbed bands, high
-N_FLAT, FLAT_R, GRIP = 12, 36.0, (16.118, 48.518)   # STEP: 12-lobe grip band; flat depth assumed, high / low
+N_FLAT, FLAT_R, GRIP = 12, 36.1, (16.118, 48.518)   # STEP: 12-lobe grip band, the +y flat 36.1 from the axis (issue 48), high
 D_OUT, OUT_Z0, OUT_Z1 = 69.0, 81.818, 84.818        # STEP: output thread adapter flange, high
 D_OUT_BORE = 53.2                 # STEP: SM2 internal thread at the output face (modeled at the major diameter), high
 D_CA = 47.0                       # drawing: clear aperture, high
@@ -108,9 +110,11 @@ def vendor():
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention: the maker's CAD from the cache
     for "auto" or "vendor" when it is there, otherwise own(), the reconstruction ("drawing")."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor()
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")

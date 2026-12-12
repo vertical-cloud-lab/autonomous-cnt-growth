@@ -16,6 +16,50 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip
 reconstruction:
-  - {feature: "profile", value_mm: "35 x 7.5 top hat, 1.0 thick", source: "page and EN 60715", confidence: high}
-  - {feature: "slots", value_mm: "15 x 5.2 on 25 pitch", source: "2-D drawing, read by the agent", confidence: medium}
+  - {feature: "profile", value_mm: "35 x 7.5 top hat, 1.0 thick, 27.0 over the webs; the base on the panel (z -7.5 to -6.5) and the lips at the front (z -1 to 0), where devices seat", source: "drawing DN-R35S1.pdf (the same rail) and EN 60715 (issue 48: the profile was drawn the other way up, lips on the panel and a 25 mm crown at the front)", confidence: high}
+  - {feature: "slots", value_mm: "18.0 x 6.3 rounded slots on 25.0 pitch, through the base", source: "drawing DN-R35S1.pdf (issue 48; was 15 x 5.2 boxes)", confidence: high}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    - name: overall width
+      stated_mm: 35.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 35.0 [1.38]"
+      measure: {bbox: y}
+    - name: height
+      stated_mm: 7.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 7.5 [0.30]"
+      measure: {bbox: z}
+    - name: sheet thickness
+      stated_mm: 1.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 1.0 [0.04]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[100, 16, 0], [100, 16, -1]]}}
+    - name: base width over the webs
+      stated_mm: 27.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 27.0 [1.06], extension lines on the webs' outer faces (EN 60715 TS 35 x 7.5)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[100, -13.5, -4], [100, 13.5, -4]]}}
+    - name: slot width
+      stated_mm: 6.3
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 6.3 [0.25]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[12.5, -3.15, -7], [12.5, 3.15, -7]]}}
+    - name: slot length, end to end
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 18.0 [0.71]"
+      measure: {value: 18.0}
+      note: "no primitive measures a slot's end-to-end length; checked as the model's slot2D length (its end radius is the 6.3 slot width checked above and its pitch is checked below)"
+    - name: slot pitch
+      stated_mm: 25.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 25.0 [0.98]"
+      measure: {axis_gap: {near: [[21.5, 0, -7], [46.5, 0, -7]], axis: [0, 0, 1]}}
+    - name: length
+      stated_mm: 1000.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 1000 [39.37]"
+      represented: false
+      why: "build() draws the 200 mm piece the growth controls cut from the 1 m bar (drawing(length) takes any length)"

@@ -56,10 +56,11 @@ dimensions:
 - {name: seal recess diameter, value: 82.547, unit: mm, inch: 3.2499, uncertainty: +-0.01 (S3), source: S3, confidence: high}
 - {name: 'bolt circle, holes', value: '92.151; 8 x 8.433 through, no chamfers', unit: mm, uncertainty: +-0.01 (S3), source: 'S3,
     S1', confidence: high}
-- {name: leak-check grooves, value: '2 at 90 and 270 deg, round floor r 1.865, 0.75 deep', unit: mm, uncertainty: +-0.02 (S3),
-  source: 'S3, S2', confidence: high}
-- {name: OD groove, value: 'at mid-thickness: an arc r 1.041 cut 0.254 deep (1.359 wide)', unit: mm, uncertainty: '+-0.005 (circle
-    fit to S3 vertices, rms 0.007: r 1.041, 0.252 deep)', source: S3, confidence: high}
+- {name: leak-check grooves, value: '2 at 90 and 270 deg, 3/16 in. round floor (r 2.381), 0.761 deep', unit: mm, uncertainty: +-0.005,
+  source: 'Lesker DXF (arc r 0.094 in.) and VacuCAD STEP (groove axis 1.621 above the face), issue 48; was r 1.865 x 0.75 from the
+    tessellated model', confidence: high}
+- {name: OD groove, value: 'at mid-thickness: an arc r 1.016 (0.040 in.) cut 0.254 deep', unit: mm, uncertainty: '+-0.005',
+  source: 'Lesker DXF (arc r 0.040 in. over 82.8 deg), issue 48; the circle fit to S3 vertices gave r 1.041', confidence: high}
 - {name: vacuum-side bore, value: 70.127, unit: mm, inch: 2.7609, uncertainty: +-0.01 (S3), source: S3, confidence: high}
 - {name: air-side bore and counterbore, value: '74.371 (2.928 in.), step at z = -5.918; counterbore 78.209 x 1.803 (3.0791 x 0.071
     in.)', unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
@@ -138,3 +139,12 @@ vendor_cad:
   files:
     - {file: "vpzl-450.stp", sha256: bf03d3b25d99f8d54a0c78d710f5dccbbc7fe9313b77b0b122e172c2e2733e61, to_part_frame: {translate: [0.0, 0.0, -17.272]}}
     - {file: "vpzl-450.dxf", sha256: bcf4ffd164bcdb2c895cdcd28dc3632fcba81786f38d1f97c041bd0d22b5fada, kind: 2D drawing}
+fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      d_range: [4.7, 4.8]
+      region: [-3.0, 3.0, 37.5, 39.5, -1.0, 0.0]
+      what: the +y leak-check groove where it crosses the knife tip
+      kind: file detail
+      reason: Lesker's STEP runs the +y groove on across the knife tip (a 0.1 mm notch, which would be a leak path) while its -y groove ends near the recess wall, as on Lesker's other CF flanges; the model ends both there

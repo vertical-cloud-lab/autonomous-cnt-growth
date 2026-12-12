@@ -287,16 +287,84 @@ joints:
 - '1/2 in. Swagelok tube fitting: D 0.90 in. (22.86 mm) from the stop to the nut''s back face, nut 7/8 in. hex;
   1-1/4 turns from finger-tight (3/4-20 thread, 1.5875 mm).'
 fidelity:
-- feature: end to end A
-  drawing_mm: 75.184
-  model_mm: 75.184
-  diff_pct: 0.0
-  measured: bbox along the flow
-- feature: body hex B (across flats)
-  drawing_mm: 25.4
-  model_mm: 25.4
-  diff_pct: 0.0
-  measured: slice through the outlet hex
+  checks:
+  - feature: end to end A
+    drawing_mm: 75.184
+    model_mm: 75.184
+    diff_pct: 0.0
+    measured: bbox along the flow
+  - feature: body hex B (across flats)
+    drawing_mm: 25.4
+    model_mm: 25.4
+    diff_pct: 0.0
+    measured: slice through the outlet hex
+  dimension_checks:
+  - name: end to end A
+    stated_mm: 75.184
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-176 rev N (December 2025) p. 12 table, SS-CHS8-: A 2.96 in.'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-37.592, 8.9, 0.0], [37.592, 8.9, 0.0]]}}
+  - name: inlet body hex across flats B
+    stated_mm: 25.4
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-176 rev N (December 2025) p. 12 table, SS-CHS8-: B 1 in. flat'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[-13.621, 12.7, 0.0], [-13.621, -12.7, 0.0]]}}
+  - name: outlet body hex across flats B
+    stated_mm: 25.4
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-176 rev N (December 2025) p. 12 table, SS-CHS8-: B 1 in. flat'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[13.771, 12.7, 0.0], [13.771, -12.7, 0.0]]}}
+  - name: 'port inlet: tube stop to nut back face D (finger-tight)'
+    stated_mm: 22.86
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), 1/2 in. tables (union SS-810-6): D 0.90 in.'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-14.732, 5.8035, 0.0], [-37.592, 8.9, 0.0]]}}
+  - name: 'port inlet: nut hex across flats (7/8 in.)'
+    stated_mm: 22.225
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-812-1: 7/8 in. hex'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[-26.4893, 11.1125, 0.0], [-26.4893, -11.1125, 0.0]]}}
+  - name: 'port inlet: nut length L'
+    stated_mm: 17.526
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-812-1: L 0.69 in.'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-20.066, 10.4, 0.0], [-37.592, 8.9, 0.0]]}}
+  - name: 'port inlet: body thread major diameter (3/4-20 UNEF-2A)'
+    stated_mm: 18.91411
+    tol_mm: 0.10287
+    source: 3/4-20 UNEF body thread of the 1/2 in. ends (build.py); ASME B1.1 class 2A major diameter 0.7487 to
+      0.7406 in. (allowance 0.0013 in., tolerance 0.0081 in.), computed from the standard's formulas (no copy read
+      in this run)
+    measure: {cyl_d: {near: [-23.052, 9.495, 0.0], axis: [-1.0, 0.0, 0.0]}}
+  - name: 'port outlet: tube stop to nut back face D (finger-tight)'
+    stated_mm: 22.86
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), 1/2 in. tables (union SS-810-6): D 0.90 in.'
+    measure: {plane_gap: {normal: [1.0, 0.0, 0.0], near: [[14.732, 5.8035, 0.0], [37.592, 8.9, 0.0]]}}
+  - name: 'port outlet: nut hex across flats (7/8 in.)'
+    stated_mm: 22.225
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-812-1: 7/8 in. hex'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[26.4893, 11.1125, 0.0], [26.4893, -11.1125, 0.0]]}}
+  - name: 'port outlet: nut length L'
+    stated_mm: 17.526
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-812-1: L 0.69 in.'
+    measure: {plane_gap: {normal: [1.0, 0.0, 0.0], near: [[20.066, 10.4, 0.0], [37.592, 8.9, 0.0]]}}
+  - name: 'port outlet: body thread major diameter (3/4-20 UNEF-2A)'
+    stated_mm: 18.91411
+    tol_mm: 0.10287
+    source: 3/4-20 UNEF body thread of the 1/2 in. ends (build.py); ASME B1.1 class 2A major diameter 0.7487 to
+      0.7406 in. (allowance 0.0013 in., tolerance 0.0081 in.), computed from the standard's formulas (no copy read
+      in this run)
+    measure: {cyl_d: {near: [23.052, 9.495, 0.0], axis: [1.0, 0.0, 0.0]}}
+  - name: tube OD the ports take (1/2 in.)
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026): 1/2 in. Swagelok tube fitting ends'
+    measure: {value: 12.7}
+    note: the fitting holds no tube; its socket is drawn 0.05 mm per side over the tube OD (_swagelok.py CLR), so
+      this is the model's stated tube size, not a measurement
 fidelity_summary:
   compared_to: Swagelok MS-01-176 rev N (December 2025), Check Valves
   source_used: drawing

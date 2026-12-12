@@ -19,6 +19,7 @@ Side-by-sides with the photos were made in `/tmp` and are not committed.
 |---|---|---|---|
 | Hang-down spacing | 80.0 | published | datasheet S11: arm radius 40 mm |
 | NW10 (KF10) flange OD and bore | 30.0, 10.0 | published | S11 "Edwards NW10 flange"; ISO 2861 |
+| NW10 rim, back taper, face counterbore | 3.0; 15 deg; 12.0 x 2.5 deep | standard | ISO-KF NW 10 as drawn in MKS's Series 31 data sheet, Figure 1 (S16); until issue 48 the model drew the photo's 3.28 rim, a guessed 33 deg taper and a 15 x 0.5 recess. The sealing face (vacuum_port datum) stays where the fit put it, so the flange top is now 52.03 below the mounting face |
 | S35 socket sphere | 35.0 | published | S11 "S35 greaseless O-ring joint"; seat datum derived from the O-ring |
 | Base plate | 169.67 x 125.84 x 18.93 | 1.0, 0.9, 0.16 | joint fit of P1 and P2 |
 | Cover diameter, top above the mounting face | 118.91, 79.93 | 0.8, 0.5 | joint fit |

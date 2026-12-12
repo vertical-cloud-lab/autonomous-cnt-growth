@@ -94,8 +94,9 @@ def _contact_block() -> cq.Workplane:
     x0, x1 = BLOCK_X
     blk = cq.Workplane("YZ").polyline([(y, z) for z, y in BLOCK_ZY]).close().extrude(x1 - x0).translate((x0, 0, 0))
     # the block's front frame: its half of the □29.6 square in the front view (two blocks make the whole square);
-    # side view: y from -14.45 to 14.0, z from -17.0 (estimate, hidden by the latch arms) to -12.75
-    frame = L.box(-ADAPTER / 2, x1, -14.45, 14.0, -17.0, -12.75).edges("|Z and <X").chamfer(0.8)
+    # y ±14.8: the front view dimensions □29.6 vertically, centered on the axis (was -14.45 to 14.0, traced from
+    # the side view, which draws it 0.3 to 0.9 smaller); z from -17.0 (estimate, hidden by the latch arms) to -12.75
+    frame = L.box(-ADAPTER / 2, x1, -ADAPTER / 2, ADAPTER / 2, -17.0, -12.75).edges("|Z and <X").chamfer(0.8)
     blk = blk.union(frame)
     for x, y in SCREW_XY:
         s = 1 if y > 0 else -1

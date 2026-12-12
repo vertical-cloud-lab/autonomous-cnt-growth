@@ -20,7 +20,7 @@ from libcad import box  # noqa: E402
 W, H = 304.8, 402.6          # body 12.00 x 15.85 in. (vendor STEP; drawing 12.00 x 16.00 nominal)
 Z_BACK, Z_FRONT = -101.6, 107.9   # body back face and the door seat (vendor STEP)
 T = 1.9                      # 14 gauge walls (vendor STEP sliced: side and back walls 1.91)
-DOOR = (-144.1, 130.2, -178.6, 178.6, 107.9, 122.2)   # door tray (vendor STEP; drawing 10.80 x 14.06 in.)
+DOOR = (-144.1, 130.2, -178.562, 178.562, 107.9, 122.2)   # door tray: drawing 10.80 x 14.06 in. (issue 48: was +-178.6); depth and offset from the vendor STEP
 FOOT_HOLE = 11.2             # 0.44 in. (drawing)
 FOOT_PITCH = (241.3, 436.6)  # 9.50 x 17.19 in. (drawing)
 STUD_PITCH = (184.15, 285.75)  # 7.25 x 11.25 in. subpanel studs (drawing)

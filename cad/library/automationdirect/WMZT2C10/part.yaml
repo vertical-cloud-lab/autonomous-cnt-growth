@@ -13,12 +13,73 @@ drawing:
   url: https://ftp.automationdirect.com/support/drawings/2d/WMZT2C10.zip (WMZT2C10.pdf)
 reconstruction:
   - {feature: "width", value_mm: "35.4", source: "drawing WMZT2C10", confidence: "high"}
-  - {feature: "body height x depth to the front section", value_mm: "80.0 x 49.5", source: "drawing (WMZ series side view)", confidence: "high"}
-  - {feature: "front section height x depth", value_mm: "45.0 x 64.7 (71.1 with the toggle)", source: "drawing", confidence: "high"}
+  - {feature: "body height x depth to the front section", value_mm: "105.0 x 49.5", source: "drawing WMZT2C10 (right view 4.13 [105.0], 1.95 [49.5]); issue 48: was 80.0, from the WMZS1C04 drawing, a different housing", confidence: "high"}
+  - {feature: "front section height x depth", value_mm: "45.0 x 16.0 (to 65.5; 73.0 with the handle)", source: "drawing WMZT2C10 (1.77 [45.0], 0.63 [16.0], 0.30 [7.5], 2.88 [73.0]); issue 48: was 64.7 and 71.1", confidence: "high"}
   - {feature: "terminal screw pitch", value_mm: "66.0", source: "drawing", confidence: "high"}
   - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption (not dimensioned)", confidence: "medium"}
-  - {feature: "toggle size; DIN clip slider", value_mm: "12 x 10 x 6.4; slider flush with the bottom face, screwdriver slot 4 x 4 x 3", source: "6.4 protrusion from the drawing; the rest estimated (the drawing gives 3.15 in. as the overall height, so nothing is drawn below it)", confidence: "low"}
+  - {feature: "toggle size; DIN clip slider", value_mm: "12 x 10 x 7.5 proud; slider flush with the bottom face, screwdriver slot 4 x 4 x 3", source: "7.5 from the drawing (0.30 [7.5]); the rest estimated (the drawing gives 4.13 in. as the overall height, so nothing is drawn below it). The back is drawn at the rail face; the same Eaton housing (FAZ-C20-2-NA-L, vendor STEP) sits 5.5 mm behind it, which this drawing does not dimension", confidence: "low"}
 datums:
   rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
   line_terminal: {origin: [0, 33.0, 43.5], normal: [0, 0, 1]}
   load_terminal: {origin: [0, -33.0, 43.5], normal: [0, 0, 1]}
+fidelity:
+  dimension_checks:
+    # AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip); "Units: inches [mm]", mm values used (Eaton's metric numbers). No tolerances given: 0.05 mm.
+    - name: width (2 poles)
+      stated_mm: 35.4
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), front view: 1.39 [35.4]"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-17.7, 0, 30], [17.7, 0, 30]]}}
+    - name: height
+      stated_mm: 105.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 4.13 [105.0]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -52.5, 25], [0, 52.5, 25]]}}
+    - name: overall depth with the handle
+      stated_mm: 73.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), bottom view: 2.88 [73.0]"
+      measure: {bbox: z}
+    - name: back to the front section
+      stated_mm: 49.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 1.95 [49.5]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -40, 0], [0, -35, 49.5]]}}
+    - name: front section depth
+      stated_mm: 16.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 0.63 [16.0]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -35, 49.5], [0, 15, 65.5]]}}
+    - name: handle proud of the front section
+      stated_mm: 7.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 0.30 [7.5]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 15, 65.5], [8.85, 0, 73.0]]}}
+    - name: front section height
+      stated_mm: 45.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 1.77 [45.0]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -22.5, 57], [0, 22.5, 57]]}}
+    - name: terminal screw pitch
+      stated_mm: 66.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), front view: 2.60 [66.0]"
+      measure: {axis_gap: {near: [[-6.25, -33, 45.5], [-6.25, 33, 45.5]], axis: [0, 0, 1]}}
+    - name: rail clip, inner span
+      stated_mm: 29.8
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 1.17 [29.8]"
+      represented: false
+      why: "the rail channel and clip in the back are not drawn beyond a 1 mm relief (the drawing gives no depth for them)"
+    - name: rail clip, outer span
+      stated_mm: 36.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), right view: 1.42 [36.0]"
+      represented: false
+      why: "rail channel not drawn (see above)"
+    - name: clip slider features from the back (bottom view)
+      stated_mm: 14.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZT2C10.pdf (in WMZT2C10.zip), bottom view: 0.57 [14.5] and 0.93 [23.5]"
+      represented: false
+      why: "the clip slider's features on the bottom face are not drawn (only an estimated screwdriver slot)"

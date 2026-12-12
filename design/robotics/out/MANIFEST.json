@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T03:15:44Z",
-  "git_commit": "b1c7731bee6d7bd0992bbd447ad0bc7f8ce06a50",
+  "git_commit": "1046344a17b7533820a50526cdf32ee4ba823e39",
   "git_dirty": false,
   "sources": [
     "design/robotics/cad",
@@ -45,8 +45,8 @@
     },
     {
       "path": "fidelity.md",
-      "bytes": 4724,
-      "sha256": "652e27f439c7aaee2588239b71d3708f8b56b3b26e0a6e7931c7327d81422727"
+      "bytes": 5705,
+      "sha256": "374759053df3beeecf78297e755027ea68b3682ac643346048fcf1f55405de4b"
     },
     {
       "path": "growth_handoff.png",
@@ -123,5 +123,6 @@
       "bytes": 13023,
       "sha256": "72997172aca712979772206669274d2d5f0edbf72e8991a884f8969f55f5c53b"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at 1046344 (issue 48): robotiq/hnd-grp build.py gained the fidelity check's variant without the kit's M5 screws (c39c8ce); build('drawing') is unchanged (same box and volume), so the robotics outputs stand; earlier: manifest rewritten at d4f79a8 (issue 48): since b1c7731 the sources changed in issue 48's dimension checks of the robot parts and in the fidelity reader: MiR250 signal lights flush with the bumpers (its box was 803 x 583, the spec 800 x 580) and its top-module M8 taps 33 mm deep; MiR Charge 48V side lights flush (624 to 622 wide); UR12e base pin and slot at the drawing's FG8 midpoints (8.019 and 8.015 mm) and a build('drawing') for the library checks; RealSense D405 M2 locking-screw holes and 58 g; checks added to the ER-FLEX top module's part.yaml; design/robotics/cad/fidelity.py reads the new fidelity mapping, and fidelity.md was regenerated with it at 3d8ab0f (rehashed here). No robot part's box moved more than 1.5 mm, so the stills, the sample-path animation, checks.md, ik.json, parts.txt and the custom parts' STEP files stand; the robotics model's checks pass on this branch"
 }

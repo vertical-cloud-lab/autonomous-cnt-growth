@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 import _shcs  # noqa: E402
 import libcad as L  # noqa: E402
 
-D, LEN, HEAD_D, HEAD_H, KEY = 6.0, 10.0, 10.0, 6.0, 5.0
+D, LEN, HEAD_D, HEAD_H, KEY = 6.0, 10.0, 10.0, 6.0, 5.08  # socket: middle of ISO 4762:2004 Table 1 s 5.02 to 5.14 (5 mm key)
 DATUMS = _shcs.datums(LEN)
 
 

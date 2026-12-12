@@ -110,3 +110,12 @@ vendor_cad:
     - {file: "hbs25028138.stp", sha256: b85900f08d9b5b0523dd589acb043a10fa353805d3d31157adfbc0fe9d3ac60e, to_part_frame: {translate: [14.681, 25.429, 7.166]}}
     - {file: "hbs25028138.dxf", sha256: cfe11ee0ca8d7f0f8f9b3b69cd7b8d734b8c6957e2fe59ba2453654e20acea6f, kind: 2D drawing}
 fidelity_note: "The hex head's chamfer outline at the bearing face differs by 0.26 mm (ours follows ASME B18.2.1); shank, thread length, nut and washer match. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"
+fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [knife]
+      d_range: [6.2, 6.4]
+      region: [-5.0, 5.0, -5.0, 5.0, 9.0, 10.0]
+      what: the ring where the thread starts
+      kind: cosmetic
+      reason: Lesker's STEP marks the start of the thread with a shallow V-groove ring (two 60 degree cones, 0.02 mm deep); the model draws the shank plain

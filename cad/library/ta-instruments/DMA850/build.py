@@ -330,16 +330,20 @@ def body_parts(p: P) -> dict:
     # Power button on the right side (base band is full width there).
     pw = _cyl_x(16.0, hw - 1.0, hw + 3.0, p.power_y, p.power_zc)
     parts["power_button"] = Part(pw.val(), GREEN, "body", note="green ring; photo")
-    # Gas port, left shoulder: 1/8 in tube fitting (hex 7/16 in = 11.1 mm A/F) and tube stub.
+    # Gas port, left shoulder: the furnace's Cooling Gas inlet. TA's factory Cooling Gas tube is 1/4 in tubing from the
+    # rear 1/4 in COOLING GAS OUTLET to the Swagelok fitting here (S8 pp. 37-38, Fig 20), so a 1/4 in tube fitting: nut
+    # 9/16 in = 14.29 mm A/F (Swagelok MS-01-140), body hex drawn the same. Was a 1/8 in fitting (7/16 in hex) after the
+    # site guide's 1/8 in tubing, which is the air-bearing line (S8 p. 33) (issue 48).
+    gas_tube, gas_hex = 6.35, 14.2875
     side_x = -(hw - (p.gasport_zc - p.base_top) * math.tan(math.radians(p.body_taper_deg)))
-    hexb = (cq.Workplane("YZ").polygon(6, 11.1 / math.cos(math.pi / 6)).extrude(14.0)
+    hexb = (cq.Workplane("YZ").polygon(6, gas_hex / math.cos(math.pi / 6)).extrude(14.0)
             .translate((side_x - 14.0, p.gasport_y, p.gasport_zc)))
-    nut = (cq.Workplane("YZ").polygon(6, 11.1 / math.cos(math.pi / 6)).extrude(10.0)
+    nut = (cq.Workplane("YZ").polygon(6, gas_hex / math.cos(math.pi / 6)).extrude(10.0)
            .translate((side_x - 30.0, p.gasport_y, p.gasport_zc)))
-    stub = _cyl_x(3.175, side_x - p.gasport_reach, side_x - 14.0, p.gasport_y, p.gasport_zc)
+    stub = _cyl_x(gas_tube, side_x - p.gasport_reach, side_x - 14.0, p.gasport_y, p.gasport_zc)
     hexb = hexb.union(nut)
     parts["gas_port"] = Part(hexb.union(stub).val(), STEEL, "body",
-                             note="1/8 in tube fitting; TA supplies 1/8 in tubing (site guide p. 6)")
+                             note="1/4 in Swagelok tube fitting and TA's factory 1/4 in Cooling Gas tube (S8 pp. 37-38)")
     # Deck seat ring around the shield stack, with screw heads.
     ax, ay = 0.0, p.axis_y
     seat = (cq.Workplane("XY").workplane(offset=p.deck_z).center(ax, ay)
@@ -439,16 +443,20 @@ def rear_parts(p: P) -> dict:
     cc = cc.union(_cyl_y(7.0, y0, y0 + 4.0, -128.0, 300.0))
     parts["furnace_cable_clamp"] = Part(cc.val(), STEEL, "rear", note="furnace cable clamp and ground screw")
     # Gas bulkheads: brass hex and green push-in collet. COOLING GAS INLET at +x (Fig 10, 1/4 in Legris, 830 kPa max),
-    # COOLING GAS OUTLET above AIR BEARING GAS INLET at -x (Fig 12).
+    # COOLING GAS OUTLET above AIR BEARING GAS INLET at -x (Fig 12). Tube sizes (S8): 1/4 in into the cooling gas inlet
+    # and outlet (pp. 37-38), the thin 1/8 in tubing from the air filter regulator into the air bearing inlet (p. 33;
+    # drawn 1/4 in before, issue 48). Hex and collet sizes are photo estimates.
     hexes, collets = None, None
-    for x, z in ((p.rear_port_x, p.cool_in_z), (-p.rear_port_x, p.cool_out_z), (-p.rear_port_x, p.air_in_z)):
+    for x, z, tube in ((p.rear_port_x, p.cool_in_z, 6.35), (-p.rear_port_x, p.cool_out_z, 6.35),
+                       (-p.rear_port_x, p.air_in_z, 3.175)):
         h = (cq.Workplane("XZ").polygon(6, 19.0 / math.cos(math.pi / 6)).extrude(8.0)
              .translate((x, y0 + 8.0, z)))
-        c = _cyl_y(13.0, y0 + 8.0, y0 + 14.0, x, z).cut(_cyl_y(6.35, y0 + 7.0, y0 + 15.0, x, z))
+        c = _cyl_y(13.0, y0 + 8.0, y0 + 14.0, x, z).cut(_cyl_y(tube, y0 + 7.0, y0 + 15.0, x, z))
         hexes = h if hexes is None else hexes.union(h)
         collets = c if collets is None else collets.union(c)
     parts["rear_gas_fittings"] = Part(hexes.val(), BRASS, "rear", note="bulkheads: cooling gas in/out, air bearing in")
-    parts["rear_gas_collets"] = Part(collets.val(), GREEN, "rear", note="1/4 in push-in collets (Legris)")
+    parts["rear_gas_collets"] = Part(collets.val(), GREEN, "rear",
+                                     note="push-in collets (Legris): 1/4 in cooling gas in and out, 1/8 in air bearing in")
     # Connector strip, low on the panel (Fig 10, Fig 11, S9 Fig 27): EXT INPUT (BNC), EVENT (mini-DIN), ETHERNET
     # (RJ45), COM1 (DB9), CAN BUS (dual RJ), MAIN POWER (circular, from the power control box); USB at -x (Fig 12).
     zc = 70.0

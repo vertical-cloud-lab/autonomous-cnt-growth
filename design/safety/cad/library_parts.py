@@ -59,7 +59,7 @@ Z_UP = {"matheson/1179F", "labconco/3887320", "labconco/3924401", "power-sonic/P
 KEYDIMS = {
     "banner/TL50GYRAQ": ((50.0, 50.0, 200.7), "datasheet 142406: 50 dia; H 173.4 above the base, plus the 19 mm M30 base and the 8.3 mm M12 QD"),
     "automationdirect/WMZS1C04": ((17.8, 80.0, 71.1), "drawing WMZS1C04.pdf: 0.70 x 3.15 x 2.80 in."),
-    "automationdirect/WMZT2C10": ((35.4, 80.0, 71.1), "drawing WMZT2C10.pdf: 1.39 x 3.15 x 2.80 in."),
+    "automationdirect/WMZT2C10": ((35.4, 105.0, 73.0), "drawing WMZT2C10.pdf: 1.39 x 4.13 x 2.88 in. (issue 48: was 3.15 x 2.80, the WMZS1C04 housing)"),
     "automationdirect/SCE-30P24": ((533.4, 685.8, None), "drawing SCE-30P24.pdf: 21 x 27 in. nominal; the plate measures 531.8 x 684.2 on Saginaw's STEP"),
     "automationdirect/SCE-30H2408LP": ((609.6, None, None), "drawing: 24 x 30 x 8 in. body; the frame's Y includes the mounting feet (825.5) and Z the door and latch (237.4)"),
     "automationdirect/DN-R35S1": ((None, 35.0, 7.5), "drawing DN-R35S1.pdf: 35 x 7.5 x 1.0 rail; X is the cut length"),
@@ -417,6 +417,10 @@ def fidelity_rows(y: dict) -> tuple[list[dict], str]:
     (one row, or feature name -> row or text), and a sentence (waveshare/PI5-CASE-DIN-RAIL-B). The reference value is
     drawing_mm, else published_mm, so both spellings read the same."""
     f = y.get("fidelity")
+    if isinstance(f, dict):                # issue 48: old rows under fidelity.checks; the new gate keys are not rows
+        f = f["checks"] if "checks" in f else (
+            {k: v for k, v in f.items() if k not in ("dimension_checks", "exceptions", "mating_faces", "scores_file")}
+            or None)
     rows, text = [], ""
     if isinstance(f, list):
         rows = [dict(q) for q in f if isinstance(q, dict)]

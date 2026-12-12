@@ -46,6 +46,11 @@ cad_source:
     url: https://industry.panasonic.eu/storage/download-files/import/ds_hlg1_en.pdf
     sha256: 9e3e4e14c234765cf634dc02445f9cca12fc2bad198e66c2fe6ad187814ebb58
     note: "'All Rights Reserved'; it dimensions only other HL-G1 heads and refers to the CAD data for the HL-G103; body 20.4 x 60 x 57 mm and the 2 x 4.5 mm holes on 51.4 x 49.4 mm agree with the STEP"
+  dimension_figure:
+    url: https://ap.industry.panasonic.com/hubfs/pid-corp/products/fasys/measurement/measurement/hl-g1/size_figure/images/pic02.jpg
+    title: "HL-G1□-S-J sensor head (diffuse reflection, high-function type) dimensions, from the HL-G1 product page's Dimensions section (industry.panasonic.com/ap/en/products/fasys/measurement/measurement/hl-g1); mm [in.]; HL-G103-S-J: measurement center distance 30 mm, angle 30 deg"
+    read: 2026-12-11
+    note: "the dimensioned drawing for this head (the data sheet dimensions only the HL-G125); source of fidelity.dimension_checks"
   own_model: build.py own(), reconstruction from the vendor STEP (1), the 2D data and the data sheet (2)
 
 dimensions:
@@ -90,6 +95,66 @@ fidelity:
   mating_features: "beam exit at the vendor origin (emitter slot centers x = +/-1.5, the oval centered); measuring face z = 0.000 = vendor; both mounting-hole datum points on the vendor hole axes (0.000 mm)"
   not_faithful: "the indicator LEDs and the 0.1 mm boot details are omitted; the cable is the vendor's shortened stub, not the real 0.5 m lead"
   timing: "own() 0.15 s; vendor() 0.05 s"
+  dimension_checks:   # issue 48: build("drawing") (own()) against Panasonic's HL-G1□-S-J dimensions figure (cad_source.dimension_figure)
+    - name: body width (x)
+      stated_mm: 20.4
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure (cad_source.dimension_figure), end view: 20.4 [0.803 in.]; the same body in data sheet CE-HLG1A-4 p. 6 (HL-G125-S-J)"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[10.2, -20.0, 20.0], [-10.2, -20.0, 20.0]]}}
+    - name: body length (y)
+      stated_mm: 60.0
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, side view: 60 [2.362 in.]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[8.0, 12.5, 30.0], [0, -47.5, 20.0]]}}
+    - name: body height along the beam (z)
+      stated_mm: 57.0
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, side view: 57 [2.244 in.]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -40.0, 0], [0, 5.0, 57.0]]}}
+    - name: beam-emitting axis to the cable-end (-y) face
+      stated_mm: 47.5
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, end view: 47.5 [1.870 in.]"
+      note: "the part frame's z axis is the beam-emitting axis (origin at the emitter window center), so the -y face's position is this offset"
+      measure: {plane_pos: {normal: [0, -1, 0], near: [0, -47.5, 20.0]}}
+    - name: mounting hole diameter (2 holes)
+      stated_mm: 4.5
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, side view: 2-ø4.5 [ø0.177 in.]"
+      measure: {cyl_d: {near: [0, 10.45, 53.2], axis: [1, 0, 0]}}
+    - name: mounting holes, diagonal of the 51.4 (y) x 49.4 (z) spacing
+      stated_mm: 71.290
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, side view: 51.4 [2.024 in.] and 49.4 [1.945 in.] between the hole centers, 4.3 [0.169 in.] and 3.8 [0.150 in.] from the -y and measuring faces"
+      note: "check_dimensions has no axis-to-plane or per-direction axis offset, so the diagonal sqrt(51.4^2 + 49.4^2) = 71.290 is checked; the 4.3 and 3.8 edge distances are not measured (the model's hole axes sit at y -43.2 / 8.2, z 3.8 / 53.2, which give them)"
+      measure: {axis_gap: {near: [[0, 10.45, 53.2], [0, -40.95, 3.8]], axis: [1, 0, 0]}}
+    - name: cable diameter
+      stated_mm: 6.85
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure: ø6.85 [ø0.270 in.]"
+      measure: {cyl_d: {near: [3.425, -61.91, 70.02], axis: [0, -0.726, 0.688]}}
+    - name: connector length (reference)
+      stated_mm: 43.0
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure: (43) [(1.693 in.)], from the start of the connector's taper to its end"
+      measure: {plane_gap: {normal: [0, -0.726, 0.688], near: [[4.0, -80.063, 87.22], [0, -111.28, 116.80]]}}
+    - name: connector diameter (reference)
+      stated_mm: 12.5
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure: (ø12.5) [(ø0.492 in.)]; also ø12.5 for the HL-G1CCJ extension cable's connector, data sheet CE-HLG1A-4 p. 6"
+      note: "conflict between Panasonic's two sources, left failing: the figure's extension lines run from the knurled coupling nut (the connector's largest section), but the STEP (sha256 b308260f..., re-measured 2026-12-11) draws that nut ø13.0 and the body behind it ø12.497; the model follows the STEP (nut t 76.5 to 88.5 along the cable, body t 61.5 to 77). The figure's value is a parenthesized reference dimension"
+      measure: {cyl_d: {near: [6.5, -103.66, 109.58], axis: [0, -0.726, 0.688]}}
+    - name: cable length
+      stated_mm: 500.0
+      represented: false
+      why: "the model, like Panasonic's STEP, cuts the 0.5 m cable to a 50 mm stub before the connector"
+      source: "Panasonic HL-G1□-S-J dimensions figure: 0.5 m [1.640 ft]"
+    - name: measurement center distance (HL-G103-S-J)
+      stated_mm: 30.0
+      tol_mm: 0.05
+      source: "Panasonic HL-G1□-S-J dimensions figure, model table (HL-G103-S-J: 30 mm [1.181 in.], 30 deg); data sheet CE-HLG1A-4 specifications"
+      note: "a datum below the beam exit (DATUMS measuring_center, build.py CENTER), not a face of the solid"
+      measure: {value: 30.0}
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

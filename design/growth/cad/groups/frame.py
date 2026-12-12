@@ -52,8 +52,9 @@ class FrameParams:
     x_seam: float = -180.0             # deck and shelf seam: McMaster's largest stocked 6061 plate is 24 x 48 in.
                                        #   (89155K137, 1/2 in.; 89155K117, 1/4 in.), shorter than the 1470 mm
                                        #   bench, so each is two plates: 870 x 600 left, 600 x 600 right
-    foot_gap: float = 5.5              # exposed M8 stem between the mount's hex and its jam nut: leg ends
-                                       #   32.5 mm above the floor, legs 717.5 mm, +-5 mm of leveling left
+    foot_gap: float = 6.0              # exposed M8 stem between the mount's hex and its jam nut: leg ends
+                                       #   32.5 mm above the floor, legs 677.5 mm, +-5 mm of leveling left
+                                       #   (issue 48: was 5.5 with the hex top at 20.5; McMaster's 52 - 32 = 20.0)
     lip: float = 2.0                   # rail face to the underside of the slot lip (5537T902 viewer model)
     nut_t: float = 3.0                 # T-nut plate under the lip (5537T67 viewer model)
     slot_floor: float = 9.0            # rail face to slot floor (5537T902 drawing)

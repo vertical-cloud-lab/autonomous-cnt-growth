@@ -33,7 +33,7 @@ dimensions:
 
 features:
   - {feature: Sorbothane cylinder, source: drawing, confidence: high}
-  - {feature: "M6 thread in the top face, 10.0 deep (modeled as a dia 6.0 bore; insert merged)", source: "drawing and STEP", confidence: high}
+  - {feature: "M6 thread in the top face, 10.0 deep: a 7.5 OD insert (M6 drawn at its 6.0 major diameter) in a 7.5 pocket, two solids as in the STEP", source: "drawing and STEP (insert kept separate, issue 48)", confidence: high}
 
 datums:
   bottom_face: {origin: [0, 0, 0], normal: [0, 0, -1]}

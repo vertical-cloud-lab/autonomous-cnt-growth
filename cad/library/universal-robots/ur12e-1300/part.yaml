@@ -62,7 +62,7 @@ dimensions:  # value, unit, source id and location, confidence (high = maker's d
   base_pcd: {value: 170.0, unit: mm, holes: "4 x Ø8.4 at 45 deg", source: ur10e-user-manual 6.1, confidence: high}
   base_bolts: {value: "4 x M8 strength class 8.8, 20 Nm", source: ur10e-user-manual 6.1 (torque updated SW 5.18), confidence: high}
   base_bolt_seat_height: {value: 16.0, unit: mm, source: "UR base visual mesh, pocket floor at z = 16.0", confidence: medium}
-  base_locating: {value: "Ø8 FG8 hole and 8 FG8 x 13 slot, 120 mm apart, 10 mm off the center line, depth 8.5 min; ISO 2338 Ø8 h6 pins standing 5 ±1 mm", source: ur10e-user-manual 6.1, confidence: high}
+  base_locating: {value: "Ø8 FG8 (+0.030/+0.008) hole and 8 FG8 (+0.024/+0.006) x 13 slot, 120 mm apart, 10 mm off the center line, depth 8.5 min; ISO 2338 Ø8 h6 pins standing 5 ±1 mm. Drawn at the midpoints 8.019 and 8.015 (8.000 before issue 48, under the minimum)", source: ur10e-user-manual 6.1, confidence: high}
   base_mounting_flatness: {value: 0.05, unit: mm, source: ur10e-user-manual 6.1, confidence: high}
   base_locating_orientation: {value: "pin and slot toward -y of the base frame", source: "drawing shows them toward the base cable; the cable's angle in UR's base_link frame is not in the meshes", confidence: low}
   mass: {value: 33.5, unit: kg, note: with cable, source: ur-tech-sheet, confidence: high}
@@ -79,6 +79,7 @@ datums:  # point (mm) and axis in the frame named in build.py
   base_slot_8fg8x13: {frame: base, point: [-60.0, -10.0, 0], axis: [0, 0, -1], note: slot along x}
 
 fidelity:  # reconstruction against the maker's data at the same view; the figures are in design/robotics/out/fidelity.md
+  checks:   # was the whole fidelity list (issue 48 adds dimension_checks beside it)
   - feature: wrist 3 outer diameter
     model: 90.0
     reference: "UR mesh 89.68; drawing Ø90 ±0.1"
@@ -88,3 +89,143 @@ fidelity:  # reconstruction against the maker's data at the same view; the figur
   - feature: wrist 3 length
     model: 48.75
     reference: "UR mesh 48.85; drawing 48.75"
+  dimension_checks:   # on build("drawing"): the flange in tool0, the base coaxial below it with its mounting face at z = -200
+    - name: wrist 3 outer diameter (90 +/-0.1)
+      stated_mm: 90.0
+      tol_mm: 0.1
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 90 +/-0.1"
+      measure: {cyl_d: {near: [45.0, 0, -30.0], axis: [0, 0, 1]}}
+    - name: tool flange boss diameter (63 h8)
+      stated_mm: 62.977
+      tol_mm: 0.023
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 63 h8 (ISO 286-2: 62.954 to 63.000)"
+      measure: {cyl_d: {near: [31.5, 0, -3.0], axis: [0, 0, 1]}}
+    - name: centering recess diameter (31.50 H7)
+      stated_mm: 31.5125
+      tol_mm: 0.0125
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 31.50 H7 (ISO 286-2: 31.500 to 31.525)"
+      measure: {cyl_d: {near: [15.75, 0, -3.0], axis: [0, 0, 1]}}
+    - name: centering recess depth
+      stated_mm: 6.2
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange', section A-A: 6.20"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[23.0, 0, 0], [0, 0, -6.2]]}}
+    - name: boss height
+      stated_mm: 6.5
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange', section A-A: 6.50"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[23.0, 0, 0], [40.0, 0, -6.5]]}}
+    - name: wrist 3 length, back face to flange face
+      stated_mm: 48.75
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange', section A-A: 48.75"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[23.0, 0, 0], [0, 0, -48.75]]}}
+    - name: M6 bolt circle diameter (50 +/-0.1)
+      stated_mm: 50.0
+      tol_mm: 0.1
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 50 +/-0.1 (ISO 9409-1-50-4-M6)"
+      measure: {axis_radius: {near: [19.445, 19.445, -4.0], about: [0, 0, 1]}, x2: true}
+    - name: M6-6H tap drill diameter (4 x 5, 8 deep)
+      stated_mm: 5.0
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 4 x 5 depth 8, M6-6H depth 8"
+      measure: {cyl_d: {near: [19.445, 19.445, -4.0], axis: [0, 0, 1]}}
+    - name: M6 thread and drill depth
+      stated_mm: 8.0
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': M6-6H depth 8; caution: no bolt more than 8 mm into the flange"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[23.0, 0, 0], [17.678, 17.678, -8.0]]}}
+    - name: adjacent M6 holes, 90 deg on the 50 circle
+      stated_mm: 35.3553
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 4 x 90 deg on 50 (chord 50 sin 45 deg)"
+      measure: {axis_gap: {near: [[19.445, 19.445, -4.0], [-19.445, 19.445, -4.0]]}}
+    - name: pin hole diameter (6 H7)
+      stated_mm: 6.006
+      tol_mm: 0.006
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 6 H7 depth 6.20 +/-0.20 (ISO 286-2: 6.000 to 6.012)"
+      measure: {cyl_d: {near: [0, -22.0, -3.0], axis: [0, 0, 1]}}
+    - name: pin hole depth (6.20 +/-0.20)
+      stated_mm: 6.2
+      tol_mm: 0.2
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 6 H7 depth 6.20 +/-0.20"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[23.0, 0, 0], [0, -25.0, -6.2]]}}
+    - name: pin hole on the 50 circle
+      stated_mm: 50.0
+      tol_mm: 0.1
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': pin hole on the 50 +/-0.1 circle"
+      measure: {axis_radius: {near: [0, -22.0, -3.0], about: [0, 0, 1]}, x2: true}
+    - name: pin hole to the nearest M6 hole, 45 deg on the 50 circle
+      stated_mm: 19.1342
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange': 45 deg from the pin to the bolt (chord 50 sin 22.5 deg)"
+      measure: {axis_gap: {near: [[0, -22.0, -3.0], [19.445, -19.445, -4.0]]}}
+    - name: tool connector axis behind the flange face
+      stated_mm: 35.65
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 9.2, printed p. 99, 'Dimensions and hole pattern of the tool flange', section A-A: 35.65 (Lumberg RKMW 8-354)"
+      measure: {axis_radius: {near: [4.0, -49.0, -35.65], about: [0, 1, 0], axis: [0, 1, 0]}}
+    - name: base bolt circle diameter
+      stated_mm: 170.0
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 170"
+      measure: {axis_radius: {near: [63.074, 63.074, -195.0], about: [0, 0, 1]}, x2: true}
+    - name: base bolt holes (4 x 8.4)
+      stated_mm: 8.4
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 4 x 8.4"
+      measure: {cyl_d: {near: [63.074, 63.074, -195.0], axis: [0, 0, 1]}}
+    - name: adjacent base bolt holes, 45 deg off the pin line, 90 deg apart on 170
+      stated_mm: 120.2082
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 45 deg on 170 (chord 170 sin 45 deg)"
+      measure: {axis_gap: {near: [[63.074, 63.074, -195.0], [-63.074, 63.074, -195.0]]}}
+    - name: locating hole diameter (8 FG8, +0.030/+0.008)
+      stated_mm: 8.019
+      tol_mm: 0.011
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 8 FG8 +0.030/+0.008, depth 8.5 min"
+      measure: {cyl_d: {near: [64.0, -10.0, -195.0], axis: [0, 0, 1]}}
+    - name: locating hole depth (8.5 min)
+      stated_mm: 8.5
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': depth 8.5 min"
+      note: "a minimum; drawn at it"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -200.0], [60.0, -10.0, -191.5]]}}
+    - name: locating slot width (8 FG8, +0.024/+0.006)
+      stated_mm: 8.015
+      tol_mm: 0.009
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 8 FG8 +0.024/+0.006 x 13, depth 8.5 min"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[-60.0, -6.0, -195.0], [-60.0, -14.0, -195.0]]}}
+    - name: locating slot length 13 (end-arc centers 13 - 8.015 apart)
+      stated_mm: 4.985
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': x 13"
+      note: "13 end to end = end-arc center distance + width; checked as 13 - 8.015"
+      measure: {axis_gap: {near: [[-53.5, -10.0, -195.0], [-66.5, -10.0, -195.0]]}}
+    - name: locating slot depth (8.5 min)
+      stated_mm: 8.5
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': depth 8.5 min"
+      note: "a minimum; drawn at it"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -200.0], [-60.0, -10.0, -191.5]]}}
+    - name: locating hole to slot center, 120 (to the slot's near end arc, 120 - 4.985/2)
+      stated_mm: 117.5075
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 120"
+      measure: {axis_gap: {near: [[64.0, -10.0, -195.0], [-53.5, -10.0, -195.0]]}}
+    - name: slot center line 10 below the base center line (slot's far wall at 10 + 8.015/2)
+      stated_mm: 14.0075
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 10"
+      measure: {plane_pos: {normal: [0, -1, 0], near: [-60.0, -14.0, -195.0]}}
+    - name: locating hole from the base axis (60 and 10 from the center lines)
+      stated_mm: 60.8276
+      tol_mm: 0.05
+      source: "UR10e User Manual 711-039-00 (SW 5.26), section 6.1, printed p. 42, 'Dimensions and hole pattern for mounting the robot': 120 (60 each side of the center line) and 10"
+      note: "derived: sqrt(60^2 + 10^2)"
+      measure: {axis_gap: {near: [[64.0, -10.0, -195.0], [95.0, 0, -195.0]]}}
+    - name: base outer diameter (not on the drawing)
+      stated_mm: 189.96
+      tol_mm: 0.05
+      source: "UR ROS 2 description d2d53bb, meshes/ur10e/collision/base.stl: r 94.98 (the drawing shows the outline undimensioned; scaled off it at the 170 circle, 189.6)"
+      measure: {cyl_d: {near: [95.0, 0, -195.0], axis: [0, 0, 1]}}

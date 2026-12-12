@@ -15,7 +15,7 @@ vendor_cad:
   files: []
 drawing:
   url: https://m.labconco.com/download/xpert-nano-enclosures-manual/7JIW2emUGIoKHD5jLMRCu
-  note: XPert Nano manual Figure B-2 (enclosure with exhaust collar), as read by the sourcing research
+  note: XPert Nano manual (Part 3881800 Rev. J) Figure B-2, p. 58 (enclosure with exhaust collar); re-read 2026-12-11 (issue 48). The figure prints inches only; the mm values here are conversions rounded to 0.1 mm
 reconstruction:
   - {feature: "collar inside diameter", value_mm: "153.9 (accepts 6 in. nominal duct)", source: "Figure B-2", confidence: "high"}
   - {feature: "collar top above the enclosure top", value_mm: "104.9 (overall 1076.5)", source: "Figure B-2", confidence: "high"}
@@ -27,5 +27,33 @@ datums:
   enclosure_top: {origin: [0, 297.2, 971.6], normal: [0, 0, -1], mates: "labconco/3887320 exhaust_outlet"}
   duct_end: {origin: [0, 297.2, 1076.5], normal: [0, 0, 1], inside_diameter: 153.9}
 fidelity:
-  - {feature: "collar ID", drawing_mm: 153.9, model_mm: 153.9, diff_pct: 0.0}
-  - {feature: "collar top height (frame z)", drawing_mm: 1076.5, model_mm: 1076.5, diff_pct: 0.0}
+  collar_id: {feature: "collar ID", drawing_mm: 153.9, model_mm: 153.9, diff_pct: 0.0}
+  collar_top_height: {feature: "collar top height (frame z)", drawing_mm: 1076.5, model_mm: 1076.5, diff_pct: 0.0}
+  dimension_checks:
+    - name: exhaust collar inside diameter
+      stated_mm: 153.924
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Appendix B, Figure B-2 (p. 58): 6.06 ID EXHAUST COLLAR; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {cyl_d: {near: [76.95, 297.2, 1050.0], axis: [0, 0, 1]}}
+    - name: collar top above the enclosure top
+      stated_mm: 104.902
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-2 (p. 58): 4.13 in. (overall 42.38 less enclosure 38.25); the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[129.4, 297.2, 971.6], [77.55, 297.2, 1076.5]]}}
+    - name: overall height (collar top above the stand)
+      stated_mm: 1076.452
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-2 (p. 58): OVERALL HEIGHT 42.38 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {bbox_face: {axis: z, side: max}}
+    - name: seat on the enclosure top (enclosure height)
+      stated_mm: 971.55
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-2 (p. 58): ENCLOSURE HEIGHT 38.25 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "The model's 971.6 (shared with labconco/3887320) is the 0.1 mm rounding, 0.05 mm over."
+      measure: {bbox_face: {axis: z, side: min}}
+    - name: duct centerline from the enclosure back face
+      stated_mm: 297.18
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-2 (p. 58): DUCT CENTERLINE 11.70 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "Measured as the collar axis's distance from the frame's Z axis (on the enclosure's back face), valid because the collar is centered left-right (x = 0; the front view shows it centered, not dimensioned)."
+      measure: {axis_radius: {near: [76.95, 297.2, 1050.0], about: [0, 0, 1]}}

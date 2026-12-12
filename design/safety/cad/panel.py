@@ -251,19 +251,38 @@ def build() -> dict:
                 bom=role, rail=row, seat=(dx, r["y"], RAIL_Z))
     # ---- duct pieces (cut to length) and their screws
     T1 = L.load_module("automationdirect/T1-1515W-1")
+
+    P24 = L.load_module("automationdirect/SCE-30P24")
+    sub_holes = [(sx * P24.STUD_X / 2, sy * P24.STUD_Y / 2, P24.HOLE_D / 2) for sx in (-1, 1) for sy in (-1, 1)]
+    sub_holes += [(sx * P24.AUX_HOLES[0], sy * P24.AUX_HOLES[1], P24.AUX_D / 2) for sx in (-1, 1) for sy in (-1, 1)]
+
+    def stations(length, fracs, place):
+        """Duct screws go through the duct's own 6.5 x 14 mm base slots (pitch 50 mm); the head bears on the base,
+        or on the boss top where the slot runs through one of the duct's bosses. The tapped hole keeps a head's
+        width clear of the subpanel's stud and auxiliary holes. Returns (x along the duct, seat above the panel)."""
+        _, _, x0 = T1.BASE_SLOTS[0]
+        bosses = [T1.BOSS_FIRST + T1.BOSS_PITCH * k for k in range(int(length // T1.BOSS_PITCH) + 1)
+                  if T1.BOSS_FIRST + T1.BOSS_PITCH * k + T1.BOSS_D0 / 2 <= length]
+        slots = [x0 + T1.BASE_SLOT_PITCH * j for j in range(int(length // T1.BASE_SLOT_PITCH) + 1)]
+        slots = [x for x in slots if SCREW_HEAD_D / 2 + 1.0 <= x <= length - SCREW_HEAD_D / 2 - 1.0
+                 and all(math.dist(place(x), (hx, hy)) >= hr + SCREW_HEAD_D / 2 + 1.0 for hx, hy, hr in sub_holes)]
+        pick = sorted({min(slots, key=lambda x: abs(x - f * length)) for f in fracs})
+        return [(x, T1.BASE + (T1.BOSS_H if any(abs(x - b) < 0.01 for b in bosses) else 0.0)) for x in pick]
+
     for name, y0, xa, xb in ducts:
         if xa is None:
             length = SUB_H - 2 * EDGE
             d = T1.cut(length).val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90)
             d = d.moved(cq.Location(cq.Vector(X_VDUCT + DUCT / 2, y0, SUB_Z)))
-            pts = [(X_VDUCT + DUCT / 2, y0 + f * length) for f in (0.05, 0.35, 0.65, 0.95)]
+            place = lambda x: (X_VDUCT + DUCT / 2, y0 + x)  # noqa: E731
+            pts = [(*place(x), seat) for x, seat in stations(length, (0.05, 0.35, 0.65, 0.95), place)]
         else:
             length = xb - xa
             d = T1.cut(length).val().moved(cq.Location(cq.Vector(xa, y0 + DUCT / 2, SUB_Z)))
-            pts = [(xa + f * length, y0 + DUCT / 2) for f in ((0.08, 0.5, 0.92) if length > 300 else (0.1, 0.9))]
-        for px, py in pts:
-            d = d.cut(L.cyl(3.25, SUB_Z - 1, SUB_Z + 3, px, py).val())
-            screws.append((f"{name} screw ({px:.0f}, {py:.0f})", px, py, SUB_Z + 1.8))
+            place = lambda x: (xa + x, y0 + DUCT / 2)  # noqa: E731
+            pts = [(*place(x), seat) for x, seat in stations(length, (0.08, 0.5, 0.92) if length > 300 else (0.1, 0.9), place)]
+        for px, py, seat in pts:
+            screws.append((f"{name} screw ({px:.0f}, {py:.0f})", px, py, SUB_Z + seat))
         add(f"{name} duct", d, "#d5dae0", "duct", "automationdirect/T1-1515W-1",
             "T1-1515W-1 duct" if name == "D1" else None, bom=f"control E820, {length:.0f} mm")
     # tray screws seat on the back flange
@@ -273,7 +292,7 @@ def build() -> dict:
     screw = lib("thorlabs/SH6MS10").rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180)  # head toward the door
     for name, sx, sy, zseat in screws:
         sub = sub.cut(L.cyl(TAP / 2, SUB_Z - 4, SUB_Z + 0.01, sx, sy).val())
-        # the shank passes the rail slot, duct hole or tray hole (all cut wider) and threads into its tapped hole
+        # the shank passes the rail slot, duct base slot or tray hole (all wider than the shank) and threads into its tapped hole
         add(name, screw.moved(cq.Location(cq.Vector(sx, sy, zseat))), "#6b6f73", "screw", "thorlabs/SH6MS10",
             None, bom="control E827")
     add("panel subpanel", sub, "#f4f4f0", "subpanel", "automationdirect/SCE-30P24", "SCE-30P24 subpanel", bom="control E818")

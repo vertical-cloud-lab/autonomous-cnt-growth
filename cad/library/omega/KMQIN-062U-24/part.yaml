@@ -43,7 +43,7 @@ sources:
   - {id: S1, kind: product page, url: "https://www.dwyeromega.com/en-us/thermocouple-probes-with-molded-miniature-connectors/JMQSS/p/KMQIN-062U-24", read: "2026-12-10 through the lab Pi", gives: "type K, ungrounded, 0.062 in., 24 in., Inconel 600; molded miniature male connector; mating SMPW-K-F; clamp PCLM-SMP; connector 0 to 180 C", confidence: high}
   - {id: S2, kind: data sheet, url: "https://assets.dwyeromega.com/0/datasheets/2017_JMQSS_EN_Datasheet.pdf", sha256: 09a2cc327c066fc25a1c856c15425a0d99f6bff74a16ad32f795284bb0b44fff, gives: "0.040 in. and larger probes have the connector molded on; glass-filled nylon body; mating SMPW-K-F, clamp PCLM-SMP, clip SMCL", confidence: high}
   - {id: S3, kind: dimensioned drawing, url: "https://assets.rs-online.com/v1696590529/Datasheets/db3b36d3548ec172b6b510991ef123c6.pdf", gives: "SMPW male 20.6 x 16.8 x 7.9, pins 2.3 / 3.3 x 0.8 x 12.7 at 7.9, pin face 3.3 from one broad face, clip hole 2.5 at 4.8; SMPW female 25.4 long, clip hole 7.16 from its face, wire hole 4.93", confidence: high}
-  - {id: S4, kind: dimensioned drawing, url: "https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf", gives: "molded connector: 16.662 over body, 17.018 over ribs, 7.924 thick, 8.280 over ribs, boss 6.35 dia x 1.397 (angled version), pins 2.286 / 3.175 x 0.793 x 12.7 at 7.924, pin face 3.175 from one broad face, clip hole 2.54 at 4.826", confidence: "high for that connector; family evidence for the straight plug"}
+  - {id: S4, kind: dimensioned drawing, url: "https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf", gives: "molded connector: 16.662 over body, 17.018 over ribs, 7.924 thick, 8.280 over ribs, boss 6.35 dia x 1.397 (angled version), pins 2.286 / 3.048 (0.090 / 0.120 in.) x 0.793 x 12.7 at 7.924, pin face 3.175 (0.125 in.) from one broad face (side view), clip hole 2.54 at 4.826, half-width 8.331 from the center line (the leaders' arrowheads read on the vector art, issue 48)", confidence: "high for that connector; family evidence for the straight plug"}
   - {id: S5, kind: catalog page, url: "https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf", gives: "2007 page A-57: molded from 0.032 in.; glass-filled nylon to 220 C; mating connector, cable clamp and locking clip included", confidence: medium (old)}
   - {id: S5b, kind: catalog page, url: "https://www.farnell.com/datasheets/3767926.pdf", gives: "Omega's xMQSS page (created 2018, revised 2022; Farnell's copy): molded from 0.040 in.; glass-filled nylon connector body rated to 220 C; mating connector SMPW-K-F, cable clamp PCLM-SMP and safety clip SMCL sold separately", confidence: high}
   - {id: S6, kind: standard, url: "https://store.astm.org/e1684_e1684m-19.html", gives: "ASTM E1684 miniature prongs: positive 2.28 to 2.49 wide, negative 3.07 to 3.27, 0.73 to 0.86 thick, 7.80 to 8.05 apart (table rows quoted from public previews)", confidence: medium (secondary)}
@@ -94,11 +94,11 @@ dimensions:
   - {name: groove across the narrow faces, value: "7.95 to 9.1 behind the mating face, 0.5 deep", unit: mm, uncertainty: "+-0.2 on the edges (P5a 7.84 to 8.96, P5b 8.06 to 9.29); depth guessed", source: "P5a, P5b, P2a", confidence: "medium (position), low (depth)"}
   - {name: label recess front edge, value: 9.45, unit: mm, uncertainty: "+-0.2 (P5a 9.29, P5b 9.29 to 9.58)", source: "P5a, P5b", confidence: medium}
   - {name: "+ and - marks", value: "2.2 across, centers 5.0 behind the mating face and 3.7 either side of the center line", unit: mm, uncertainty: "+-0.3 (in line with the clip hole in both photos)", source: "P5a, P5b, P2a", confidence: medium}
-  - {name: pin widths, value: "2.286 (+), 3.175 (-)", unit: mm, uncertainty: published, source: "S4 (S3: 2.3, 3.3; S6 limits)", confidence: high}
+  - {name: pin widths, value: "2.286 (+), 3.048 (-)", unit: mm, uncertainty: published, source: "S4: 2.286 (0.090) and 3.048 (0.120) across the pins (S3: 2.3, 3.3; S6 limits: the negative pin 3.07 to 3.27). Was 3.175 (-) until issue 48: S4's side-view 3.175 (0.125), the pins' offset from a broad face, read as the width", confidence: high}
   - {name: pin thickness, value: 0.793, unit: mm, uncertainty: published, source: "S4 (S3: 0.8)", confidence: high}
   - {name: pin length beyond the face, value: 12.7, unit: mm, uncertainty: "published; the photos put the negative pin's tip 0.46 to 0.55 mm further out in both views (see views), not adopted", source: "S3, S4", confidence: high}
   - {name: pin pitch, value: 7.924, unit: mm, uncertainty: published, source: "S4 (S3: 7.9)", confidence: high}
-  - {name: pin offset toward the marking face, value: 0.32, unit: mm, uncertainty: "+-0.1 (S3 implies 0.25, S4 0.39; which face is inferred from third-angle projection)", source: "S3, S4", confidence: low}
+  - {name: pin offset toward the marking face, value: 0.3905, unit: mm, uncertainty: "+-0.1 (S3 implies 0.25, S4 0.39; which face is inferred from third-angle projection)", source: "S4 side view: the pins' face 3.175 (0.125) from a broad face (S4 is the molded plug's drawing; S3 is the SMPW plug's); was 0.32, between the two, until issue 48", confidence: low}
   - {name: pin tip, value: "full radius in plan; chisel over the last 2.0 mm to 0.35 thick", unit: mm, uncertainty: "chisel guessed from S4's side view and photos", source: "P2a, P2b, S4", confidence: low}
   - {name: clip through-hole, value: "2.54 dia, center 4.826 from the mating face", unit: mm, uncertainty: published, source: "S4 (S3: 2.5 at 4.8)", confidence: high}
   - {name: negative-pin detent notches, value: "0.4 radius on both edges, 4.2 from the tip", unit: mm, uncertainty: "position from S3 (4.1) and V1 frames (4.4); radius by eye", source: "S3, V1, P2b", confidence: low}
@@ -178,7 +178,7 @@ targets:
 still_guessed:
   - "plug body length to +-0.3 mm: no drawing of the straight molded plug and no photo at a known focal length (the groove and the CAD silhouette narrow it from +-0.5); one caliper reading on the delivered probe settles it"
   - "boss: fitted, but Omega's angled version has a 6.35 x 1.397 boss; the straight plug's fits agree on 7.5 x 2.65"
-  - "pin offset toward the marking face (0.32 mm), the chisel tip, and whether the negative pin is 0.5 mm longer than 12.7"
+  - "pin offset toward the marking face (0.39 mm), the chisel tip, and whether the negative pin is 0.5 mm longer than 12.7"
   - "label recess depth and back edge, mark relief, edge radius, groove depth, rib width (visible only); the rib and panel positions come from 2014 and 2015 production (P5a, P5b), which P2a (2024) matches by eye"
   - "junction depth inside the tip (1.6 mm assumed) and the tip's exact shape"
   - "SMPW-K-F socket depth and contact shape (envelope only)"
@@ -187,7 +187,7 @@ datums:
   junction: {origin: [0, 0, 0], normal: [0, 0, -1], note: "sheath tip apex (straight probe frame)"}
   junction_est: {origin: [0, 0, 1.6], normal: [0, 0, -1], note: "assumed junction position inside the tip"}
   sheath_end: {origin: [0, 0, 609.6], normal: [0, 0, 1], note: "the sheath enters the plug's boss"}
-  mating_face: {origin: [0, 0, 631.85], normal: [0, 0, 1], note: "the SMPW-K-F's face seats here; pins at x = -3.962 (+) and +3.962 (-), y = +0.32"}
+  mating_face: {origin: [0, 0, 631.85], normal: [0, 0, 1], note: "the SMPW-K-F's face seats here; pins at x = -3.962 (+) and +3.962 (-), y = +0.39"}
   pins: {origin: [0, 0, 644.55], normal: [0, 0, 1], note: "pin tips"}
   clip_hole: {origin: [0, 0, 627.024], normal: [0, 1, 0], note: "2.54 mm through-hole; the jack's 2.5 mm hole is 11.99 mm further along when mated (SMCL clip)"}
 
@@ -216,3 +216,86 @@ youtube: {note: "rendered from 4268a3b, before the detent notches and the SMPW o
 fidelity:
   compared_to: "Omega's dimensioned drawings (S3, S4) for every published number; silhouettes of P2a and P2b for the rest (IoU 0.974 and 0.952); P5a and P5b for positions along the marking face (within 0.16 mm for the ribs); V1 frames for the SMPW option (IoU 0.958 mean)"
   not_faithful: "plug length +-0.3 mm, relief details, jack internals; measure a delivered probe to close"
+  dimension_checks:
+  - name: "sheath diameter (0.062 in.)"
+    stated_mm: 1.5748
+    tol_mm: 0.05
+    source: "Omega product page KMQIN-062U-24 (part.yaml S1): 0.062 in. sheath, 24 in. long"
+    measure: {cyl_d: {near: [0.7874, 0, 300], axis: [0, 0, 1]}}
+  - name: "sheath length, tip to the plug's boss (24 in.)"
+    stated_mm: 609.6
+    tol_mm: 0.05
+    source: "Omega product page KMQIN-062U-24 (part.yaml S1): 0.062 in. sheath, 24 in. long"
+    measure: {plane_pos: {normal: [0, 0, 1], near: [2, 0, 609.6]}}
+    note: "the tip's apex is the frame origin (z = 0), so the boss's back face's z is the length; Omega gives no length tolerance"
+  - name: "plug width over the body (0.656 in.)"
+    stated_mm: 16.662
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 16.662 (0.656) TYP. OVER BODY"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-8.331, 0, 627.7], [8.331, 0, 627.7]]}}
+  - name: "plug side face from the pins' center line (0.328 in.)"
+    stated_mm: 8.331
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 8.331 (0.328)"
+    measure: {plane_pos: {normal: [1, 0, 0], near: [8.331, 0, 627.7]}}
+    note: "the leaders' arrowheads end on the center line through the clip hole and on the side face (vector art)"
+  - name: "plug width over the ribs (0.670 in.)"
+    stated_mm: 17.018
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 17.018 (0.670) TYP. OVER RIBS"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-8.509, 0, 617.82], [8.509, 0, 617.82]]}}
+  - name: "plug thickness over the body (0.312 in.)"
+    stated_mm: 7.924
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 7.924 (0.312) TYP. OVER BODY"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[5, -3.962, 626.18], [5.5, 3.962, 628.3]]}}
+  - name: "plug thickness over the ribs (0.326 in.)"
+    stated_mm: 8.28
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 8.280 (0.326) TYP. OVER RIBS"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[7.4, -4.14, 617.82], [7.4, 4.14, 617.82]]}}
+  - name: "clip hole diameter (0.100 in.)"
+    stated_mm: 2.54
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 2.54 (0.100) DIA. THRU"
+    measure: {cyl_d: {near: [1.27, -3, 627.024], axis: [0, 1, 0]}}
+  - name: "mating face to the clip hole's near edge, 4.826 - 2.54/2"
+    stated_mm: 3.556
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 4.826 (0.190) from the mating face to the hole's center; 2.54 (0.100) DIA."
+    measure: {bbox: {axis: "z", region: [-0.01, 0.01, -3.01, -2.99, 627.024, 636.85]}}
+    note: "derived (no primitive measures an axis from a plane): the body's material on the center line between the hole and the mating face"
+  - name: "pin length beyond the mating face (0.500 in.)"
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 12.7 (0.500)"
+    measure: {bbox: {axis: "z", region: [-5.2, -2.7, -1, 1.5, 631.85, 651.85]}}
+  - name: "positive (chromel) pin width (0.090 in.)"
+    stated_mm: 2.286
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 2.286 (0.090)"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-5.105, 0.3905, 637.55], [-2.819, 0.3905, 637.55]]}}
+  - name: "negative (alumel) pin width (0.120 in.)"
+    stated_mm: 3.048
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 3.048 (0.120)"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[2.438, 0.3905, 635.85], [5.486, 0.3905, 635.85]]}}
+    note: "sources differ: S3 (SMPW plug drawing) 3.3, ASTM E1684 (S6, quoted from previews) 3.07 to 3.27; the drawing's 3.048 is kept. The model had 3.175 until issue 48 (S4's side-view 0.125 in. pin offset read as the width)"
+  - name: "pins: gap between them, 7.924 - (2.286 + 3.048)/2"
+    stated_mm: 5.257
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): pitch 7.924 (0.312) between the pins' center lines; widths 2.286 and 3.048"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-2.819, 0.3905, 635.85], [2.438, 0.3905, 635.85]]}}
+    note: "derived from the pitch and the widths (the flat pins have no axis to measure)"
+  - name: "pin thickness (0.031 in.)"
+    stated_mm: 0.793
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses): 0.793 (0.031)"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[-3.962, -0.006, 635.85], [-3.962, 0.787, 635.85]]}}
+    note: "the drawing's two units differ: 0.031 in. is 0.787; the printed mm value is used"
+  - name: "pins' face from the broad face (0.125 in.)"
+    stated_mm: 3.175
+    tol_mm: 0.05
+    source: "Omega HGJMQIN drawing (part.yaml S4, p. 1; mm first, inches in parentheses), side view: 3.175 (0.125)"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[5.5, 3.962, 628.3], [-3.962, 0.787, 635.85]]}}
+    note: "which broad face is not shown; taken as the marking face (+y), low-medium. The model had the pins 0.07 farther out (between S4 and S3's 3.3) until issue 48"

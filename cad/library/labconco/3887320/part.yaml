@@ -16,7 +16,7 @@ vendor_cad:
   files: []
 drawing:
   url: https://m.labconco.com/download/xpert-nano-enclosures-manual/7JIW2emUGIoKHD5jLMRCu
-  note: XPert Nano Enclosures manual, Part 3881800 Rev. J, Appendix B, Figure B-1 (p. 57) and Figure B-2 (p. 58), as read by the sourcing research (not re-read in this pass)
+  note: XPert Nano Enclosures manual, Part 3881800 Rev. J, Appendix B, Figure B-1 (p. 57) and Figure B-2 (p. 58); re-read 2026-12-11 (issue 48). The figures print inches only; the mm values here are conversions rounded to 0.1 mm
 reconstruction:
   - {feature: "exterior width x depth x height", value_mm: "908.1 x 739.9 x 971.6", source: "Figure B-1", confidence: "high"}
   - {feature: "interior width x depth x height", value_mm: "881.6 x 593.9 x 574.8", source: "Figure B-1", confidence: "high"}
@@ -35,6 +35,64 @@ datums:
   sash_opening: {origin: [0, 739.9, 157.15], normal: [0, 1, 0], width: 881.6, height: 238.3}
   exhaust_outlet: {origin: [0, 297.2, 971.6], normal: [0, 0, 1], diameter: 153.9, mates: "labconco/3924401 (identical frame)"}
 fidelity:
-  - {feature: "exterior width x depth x height", drawing_mm: "908.1 x 739.9 x 971.6", model_mm: "908.1 x 739.9 x 971.6", diff_pct: 0.0}
-  - {feature: "interior width x depth x height", drawing_mm: "881.6 x 593.9 x 574.8", model_mm: "881.6 x 593.9 x 574.8", diff_pct: 0.0}
-  - {feature: "overall height with the 3924401 collar", drawing_mm: 1076.5, model_mm: "1076.5 (3887320 + 3924401 at identity)", diff_pct: 0.0}
+  exterior: {feature: "exterior width x depth x height", drawing_mm: "908.1 x 739.9 x 971.6", model_mm: "908.1 x 739.9 x 971.6", diff_pct: 0.0}
+  interior: {feature: "interior width x depth x height", drawing_mm: "881.6 x 593.9 x 574.8", model_mm: "881.6 x 593.9 x 574.8", diff_pct: 0.0}
+  overall_height_with_collar: {feature: "overall height with the 3924401 collar", drawing_mm: 1076.5, model_mm: "1076.5 (3887320 + 3924401 at identity)", diff_pct: 0.0}
+  dimension_checks:
+    - name: exterior width (3 ft)
+      stated_mm: 908.05
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Appendix B, Figure B-1 (p. 57): 35.75 in. (3 FT); the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "The model's 908.1 is the 0.1 mm rounding, 0.05 mm over."
+      measure: {bbox: x}
+    - name: exterior depth
+      stated_mm: 739.902
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): 29.13 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {bbox: y}
+    - name: enclosure height
+      stated_mm: 971.55
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57) and Figure B-2 (p. 58, ENCLOSURE HEIGHT): 38.25 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "The model's 971.6 is the 0.1 mm rounding, 0.05 mm over."
+      measure: {bbox: z}
+    - name: interior width (3 ft)
+      stated_mm: 881.634
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): 34.71 in. (3 FT); the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-440.8, 406.95, 400.0], [440.8, 406.95, 400.0]]}}
+    - name: interior depth
+      stated_mm: 593.852
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): INTERIOR DEPTH 23.38 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "The drawing measures to the sloped front glass; the model's interior is a box whose front face stands at the stated depth."
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 110.0, 450.0], [0, 703.9, 450.0]]}}
+    - name: interior height
+      stated_mm: 574.802
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): INTERIOR HEIGHT 22.63 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 400.0, 38.0], [0, 400.0, 612.8]]}}
+    - name: sash (work opening) height
+      stated_mm: 238.252
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): SASH HEIGHT 9.38 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 720.0, 38.0], [0, 720.0, 276.3]]}}
+    - name: duct centerline from the back face
+      stated_mm: 297.18
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-2 (p. 58): DUCT CENTERLINE 11.70 in. from the back; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "Measured as the exhaust outlet's axis distance from the frame's Z axis (on the back face), valid because the outlet is centered left-right (x = 0; the front view shows it centered, not dimensioned)."
+      measure: {axis_radius: {near: [76.95, 297.2, 960.0], about: [0, 0, 1]}}
+    - name: controls height
+      stated_mm: 670.052
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): CONTROLS 26.38 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      note: "Figure B-2 (p. 58) prints 26.41 in. for the same dimension; Figure B-1's value is kept."
+      represented: false
+      why: "The control panel is not modeled (the blower housing is a plain block with a 3 mm front recess)."
+    - name: visibility height
+      stated_mm: 528.32
+      tol_mm: 0.05
+      source: "XPert Nano Enclosures manual, Part 3881800 Rev. J, Figure B-1 (p. 57): VISIBILITY 20.80 in.; the figure prints inches only, no tolerance; stated_mm is the exact conversion"
+      represented: false
+      why: "The sloped front glass is not modeled; the model's front is a vertical frame."

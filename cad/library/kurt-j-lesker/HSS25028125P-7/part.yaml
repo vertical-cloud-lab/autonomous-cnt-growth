@@ -66,3 +66,49 @@ vendor_cad:
   terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in the Lesker questions draft (outreach/growth/kurt-j-lesker-vacucad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/HSS25028125P-7/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []
 views: 'none: Lesker has no 3D model or render of this part'
+fidelity:
+  dimension_checks:
+  - name: stud length (1-1/4 in.)
+    stated_mm: 31.75
+    tol_mm: 0.05
+    source: 'S1: Lesker part page HSS25028125P-7 and the part number (1/4-28 x 1.25 in. socket set screws), as transcribed in part.yaml sources (lesker.com closes the connection to a plain fetch, 2026-12-11)'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[2.3, 0, 22.75], [2.3, 0, -9.0]]}}
+  - name: stud thread major diameter (1/4-28 UNF, drawn at the basic major diameter)
+    stated_mm: 6.35
+    tol_mm: 0.05
+    source: 'S1: thread 1/4-28 UNF; ASME B1.1 basic major diameter 0.2500 in.'
+    measure: {cyl_d: {near: [3.175, 0, 5.0], axis: [0, 0, 1]}}
+  - name: stud hex socket across flats (1/8 in.)
+    stated_mm: 3.175
+    tol_mm: 0.05
+    source: 'S9: ASME B18.3 socket set screws, 1/4 in. size: 1/8 in. hex socket (as transcribed in part.yaml sources; the standard was not opened in this run)'
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 1.5875, 21.2], [0, -1.5875, 21.2]]}}
+  - name: nut across flats (7/16 in.)
+    stated_mm: 11.1125
+    tol_mm: 0.05
+    source: 'Lesker''s 1/4-28 nut as measured on its HBS25028138 CAD (S3 of that part, +-0.01 mm): 7/16 in.; as transcribed in part.yaml dimensions (nut and washer)'
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 5.55625, 16.3], [0, -5.55625, 16.3]]}}
+  - name: nut height (7/32 in.)
+    stated_mm: 5.55625
+    tol_mm: 0.05
+    source: 'Lesker''s 1/4-28 nut, HBS25028138 CAD (S3 there): 7/32 in. (5.556); as transcribed in part.yaml dimensions'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[4.0, 0, 13.5128], [4.0, 0, 19.069]]}}
+  - name: washer OD (0.500 in.)
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Lesker''s 1/4 in. washer, HBS25028138 CAD (S3 there): 0.500 in.; as transcribed in part.yaml dimensions'
+    measure: {cyl_d: {near: [6.35, 0, 13.1], axis: [0, 0, 1]}}
+  - name: washer ID (0.265 in.)
+    stated_mm: 6.731
+    tol_mm: 0.05
+    source: 'Lesker''s 1/4 in. washer, HBS25028138 CAD (S3 there): 0.265 in.; as transcribed in part.yaml dimensions'
+    measure: {cyl_d: {near: [3.3655, 0, 13.1], axis: [0, 0, 1]}}
+  - name: washer thickness (0.032 in.)
+    stated_mm: 0.8128
+    tol_mm: 0.05
+    source: 'Lesker''s 1/4 in. washer, HBS25028138 CAD (S3 there): 0.032 in. (part.yaml dimensions round it to 0.813); as transcribed'
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[5.0, 0, 12.7], [5.0, 0, 13.5128]]}}
+  - name: stud hex socket depth and cup point
+    stated_mm: 3.175
+    represented: false
+    why: 'not stated by any source: the 0.125 in. key depth, the 118 deg cup and the 0.4 mm end chamfers are assumed (part.yaml still_guessed)'

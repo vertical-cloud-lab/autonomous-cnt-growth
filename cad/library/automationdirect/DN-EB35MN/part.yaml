@@ -24,3 +24,14 @@ reconstruction:
   - {feature: "geometry", value_mm: "automationdirect/DN-EB35 (the safety run's outline measured on DN-EB35.STEP)", source: "same STEP for both part numbers (sha256 above equals DN-EB35's)", confidence: high}
   - {feature: "envelope", value_mm: "9.0 x 58.0 x 39.7", source: "vendor STEP", confidence: high}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    - name: width along the rail
+      stated_mm: 9.0
+      tol_mm: 0.05
+      source: "AutomationDirect item description for DN-EB35MN and DN-EB35 (screw-down end bracket, 9 mm wide), as transcribed in part.yaml description"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-4.5, 0, 14], [4.5, 0, 14]]}}
+      note: >-
+        The only other maker document is AutomationDirect's 2-D drawing DN-EB35MN.zip / DN-EB35.zip, which holds a DWG
+        only (AutoCAD 2000, 2020-02-13, no PDF) that could not be read on the runner; the outline is DN-EB35's, measured
+        on DN-EB35.STEP and checked against that file under automationdirect/DN-EB35.

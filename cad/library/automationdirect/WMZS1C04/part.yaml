@@ -17,8 +17,55 @@ reconstruction:
   - {feature: "front section height x depth", value_mm: "45.0 x 64.7 (71.1 with the toggle)", source: "drawing", confidence: "high"}
   - {feature: "terminal screw pitch", value_mm: "66.0", source: "drawing", confidence: "high"}
   - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption (not dimensioned)", confidence: "medium"}
-  - {feature: "toggle size; DIN clip slider", value_mm: "12 x 10 x 6.4; slider flush with the bottom face, screwdriver slot 4 x 4 x 3", source: "6.4 protrusion from the drawing; the rest estimated (the drawing gives 3.15 in. as the overall height, so nothing is drawn below it)", confidence: "low"}
+  - {feature: "toggle size; DIN clip slider", value_mm: "12 x 10, 6.4 proud of the front section (64.7 from the back); slider flush with the bottom face, screwdriver slot 4 x 4 x 3", source: "estimated. Issue 48: the drawing's 0.25 [6.4] is a width across the device in its top view (a feature on the top face), not the toggle's protrusion; the drawing gives only the 71.1 overall depth, so where the front section ends (64.7) is not dimensioned (about 66 to scale)", confidence: "low"}
 datums:
   rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
   line_terminal: {origin: [0, 33.0, 43.5], normal: [0, 0, 1]}
   load_terminal: {origin: [0, -33.0, 43.5], normal: [0, 0, 1]}
+fidelity:
+  dimension_checks:
+    # AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip); "Units: inches [mm]", mm values used (Eaton's metric numbers). No tolerances given: 0.05 mm.
+    - name: width
+      stated_mm: 17.8
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), front view: 0.70 [17.8]"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-8.9, 0, 30], [8.9, 0, 30]]}}
+    - name: height
+      stated_mm: 80.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), side view: 3.15 [80.0]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -40, 25], [0, 40, 25]]}}
+    - name: overall depth with the toggle
+      stated_mm: 71.1
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), top view: 2.80 [71.1]"
+      measure: {bbox: z}
+    - name: back to the front section
+      stated_mm: 49.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), side view: 1.95 [49.5]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -28.8, 0], [0, -31, 49.5]]}}
+    - name: front section height
+      stated_mm: 45.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), side view: 1.77 [45.0]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -22.5, 57], [0, 22.5, 57]]}}
+    - name: terminal screw pitch
+      stated_mm: 66.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), front view: 2.60 [66.0]"
+      measure: {axis_gap: {near: [[2.6, -33, 45.5], [2.6, 33, 45.5]], axis: [0, 0, 1]}}
+    - name: top-view feature width (0.25 [6.4])
+      stated_mm: 6.4
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), top view: 0.25 [6.4]"
+      represented: false
+      why: >-
+        a width across the device of a feature on the top face, about 21 to 28 mm in front of the back (by scale), not
+        drawn; the model had read it as the toggle's protrusion, which the drawing does not dimension (part.yaml corrected)
+    - name: handle swing
+      stated_mm: 45.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing WMZS1C04.pdf (in WMZS1C04.zip), side view: 45 deg"
+      represented: false
+      why: "an angle of the handle's travel; the toggle is drawn as a fixed block"

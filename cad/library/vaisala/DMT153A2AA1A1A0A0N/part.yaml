@@ -81,3 +81,4 @@ vendor_cad:
       - 0
       - 0
       - 12.5
+fidelity_note: "Envelope model (issue 48): the bounding box (within the gate), the hex with its sealing face (z = 0) and the ISO G1/2 thread (at its major diameter) follow Vaisala's data-sheet drawing; the thread helix, the filter, the M12 connector's keying and lettering are not drawn, so the mating, surface and volume gates fail by design."
