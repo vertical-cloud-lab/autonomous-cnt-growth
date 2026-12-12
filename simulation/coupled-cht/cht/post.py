@@ -260,6 +260,17 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
         conv = dict(iteration=float(pc[-1, 0]), probe_C=[round(v - 273.15, 2) for v in last],
                     change_last_200_it_K=[round(float(a - b), 3) for a, b in zip(last, prev)])
     parts = part_stats(case, t, spec)
+    gas_speed = {}
+    up = case / t / "gas" / "U"
+    if up.exists():   # the velocity damping (spec "UMax") must be idle in a converged case
+        txt = up.read_text()
+        i = txt.index("internalField")
+        if "nonuniform" in txt[i: i + 200]:
+            sp = np.linalg.norm(_parse_list(txt, i, vec=True), axis=1)
+            gas_speed = dict(max_m_s=round(float(sp.max()), 3), p99_9_m_s=round(float(np.percentile(sp, 99.9)), 3))
+            if spec.get("UMax"):
+                gas_speed["UMax_m_s"] = float(spec["UMax"])
+                gas_speed["cells_within_1pct_of_UMax"] = int((sp >= 0.99 * float(spec["UMax"])).sum())
     Tc_center = float(Z[len(gy) // 2, len(gx) // 2] - 273.15)
     s = dict(name=name, time=t, spec={k: v for k, v in spec.items() if not k.startswith("_")},
              heater_W=round(heater, 2), outside_W=outside, outside_total_W=round(sum(outside.values()), 2),
@@ -269,7 +280,7 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
                              range_K=round(float(Z.max() - Z.min()), 1),
                              faces=int(len(x)), area_mm2=round(float(A.sum() * 1e6), 1)),
              uniform_zone_coupon=zones, uniform_zone_carrier=zones_c,
-             convergence=conv, parts=parts)
+             convergence=conv, gas_speed=gas_speed, parts=parts)
     (OUT / f"{name}.json").write_text(json.dumps(s, indent=1) + "\n")
     import csv
     with open(OUT / f"{name}_zone.csv", "w", newline="") as fh:
