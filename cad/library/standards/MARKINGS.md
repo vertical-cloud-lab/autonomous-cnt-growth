@@ -28,11 +28,11 @@ distance from the maker's faces to ours, on mating faces and elsewhere (mm); vol
 
 | Part | Before: status, surface max, volume | After: status, surface max, volume | Mating matched (excepted) | Marking added | What is left |
 |---|---|---|---|---|---|
-| McMaster-Carr 7592T663 (DANGER sign) | explained, 0.063 / 0.063, -0.40 | **pass**, 0.013 / 0.013, -0.00 | 41 of 41 (was 33, 8 excepted) | black band, the four-arc DANGER oval with its white ring and red fill, DANGER and HYDROGEN, as ink layers 0.0063 and 0.0127 mm thick | none |
-| Accu-Glass 100791 (thermocouple feedthrough) | explained, 0.029 / 0.138, 0.00 | **pass**, 0.086 / 0.138, -0.01 | 36 of 36 (was 35, 1 excepted) | "Accu-Glass Products, Inc." round the flange's rim, 0.127 deep, floors on a coaxial 54.61 mm cylinder | none |
+| McMaster-Carr 7592T663 (DANGER sign) | explained, 0.063 / 0.063, -0.40 | **pass**, 0.013 / 0.013, -0.00 | 41 of 41 (was 33, 8 excepted) | black band, the four-arc DANGER oval with its white ring and red fill, DANGER and HYDROGEN, as ink layers of the STEP's two print thicknesses | none |
+| Accu-Glass 100791 (thermocouple feedthrough) | explained, 0.029 / 0.138, 0.00 | **pass**, 0.086 / 0.138, -0.01 | 36 of 36 (was 35, 1 excepted) | "Accu-Glass Products, Inc." engraved round the flange's rim to the STEP's depth, the floors on one cylinder coaxial with the flange | none |
 | Accu-Glass 100201 (9-pin feedthrough) | explained, 0.033 / 0.126, 0.05 | explained, 0.085 / 0.126, 0.04 | 36 of 37 (1 excepted) | the same rim lettering | only the slit between the insert and the flange bore (a file detail, kept as asked); the lettering exception is gone |
-| Thorlabs MB3030/M (breadboard) | explained, 0.002 / 0.003, 0.00 | explained, 0.100 / 0.100, -0.00 | 158 of 182 (24 excepted) | the THORLABS logo and "MB3030/M" on the -y edge face, 0.1 deep | narrowed: the mating gate on the logo's 24 small arcs (was mating and surface over the whole marking) |
-| Thorlabs MB3060/M (breadboard) | explained, 0.002 / 0.003, 0.00 | explained, 0.002 / 0.100, 0.00 | 304 of 328 (24 excepted) | the THORLABS logo and "MB3060/M", as MB3030/M | as MB3030/M, plus the surface gate on the logo's arcs only: this file is 300.0000001 mm wide, so its engraving reads 0.10000005 mm deep |
+| Thorlabs MB3030/M (breadboard) | explained, 0.002 / 0.003, 0.00 | explained, 0.100 / 0.100, -0.00 | 158 of 182 (24 excepted) | the THORLABS logo and "MB3030/M" engraved on the -y edge face to the STEP's depth | narrowed: the mating gate on the logo's 24 small arcs (was mating and surface over the whole marking) |
+| Thorlabs MB3060/M (breadboard) | explained, 0.002 / 0.003, 0.00 | explained, 0.002 / 0.100, 0.00 | 304 of 328 (24 excepted) | the THORLABS logo and "MB3060/M", as MB3030/M | as MB3030/M, plus the surface gate on the logo's arcs only: this file is 1e-7 mm wider than its nominal size, so its engraving reads 5e-8 mm over the limit there |
 
 Two parts now pass outright (7592T663, 100791). 100201 is explained only by its unrelated slit, and both breadboards
 by a narrower exception than before.
@@ -43,17 +43,17 @@ Notes:
   floor radius); the letterforms come from a font fitted to those boxes. The files are only read: nothing from them is
   committed, rendered or published, and the tables carry differences.
 - The surface numbers for the breadboards rose from 0.002 to 0.100 because the engraving is now inside the gate (before,
-  its points were excepted). 0.100 is the engraving's depth, reached where our letterforms and Thorlabs' differ; it is
-  within the 0.1 mm limit for mating faces and the 0.25 mm limit elsewhere.
+  its points were excepted). The maximum is reached where our letterforms and Thorlabs' differ, and it is within the
+  0.1 mm limit for mating faces and the 0.25 mm limit elsewhere.
 - Why the breadboards keep an exception: Thorlabs draws its wordmark with arcs of 1 to 7 mm radius, which the mating
   gate treats as cylinders to match within 0.025 mm. Matching them means copying the wordmark's outline from the file,
   which is Thorlabs' artwork; the model draws the logo from its measured boxes in Liberation Sans Bold instead. The
   part numbers are gated in full.
-- The Accu-Glass 't' is squeezed from 1.379 to 1.30 mm tall: the maker's font sets its crossbar about 0.1 mm lower
-  than Liberation Sans does, and the squeeze puts both the bar and the stem's top within 0.08 mm of the STEP's.
-- MB3060/M's file is 300.0000001 mm wide, so centered in the part frame its 0.1 mm engraving reads 0.10000005 mm
-  deep, and the logo's arcs (mating faces, held to 0.1 mm) miss by 5e-8 mm where our letterforms differ from the
-  wordmark. That one surface exception covers only the logo's cylindrical faces; the logo's other faces and the part
+- The Accu-Glass 't' is squeezed about 6 % in height: the maker's font sets its crossbar about 0.1 mm lower than
+  Liberation Sans does, and the squeeze puts both the bar and the stem's top within 0.08 mm of the STEP's.
+- MB3060/M's file is 1e-7 mm wider than its nominal 300 mm, so centered in the part frame its engraving reads 5e-8 mm
+  deeper than ours, and the logo's arcs (mating faces, held to 0.1 mm) miss by that 5e-8 mm where our letterforms
+  differ from the wordmark. That one surface exception covers only the logo's cylindrical faces; the logo's other faces and the part
   number stay gated, and MB3030/M, the same engraving from the same code, passes the surface gate over its whole
   marking.
 
