@@ -4,7 +4,7 @@
 Sterling's comment on the narrated video v3 at 11:06 (question 6, "the NSF division that would
 manage it"): "figure out the best division (top three) including PMs."
 
-**Status: agent-proposed (DEC-990), for Sterling and Rob to accept or change.** Built 2026-12-12 from
+**Status: agent-proposed (DEC-184), for Sterling and Rob to accept or change.** Built 2026-12-12 from
 public NSF pages and NSF's public award API ([`fetch_nsf_awards.py`](fetch_nsf_awards.py), which
 writes [`data/nsf_mri_awards.csv`](data/nsf_mri_awards.csv), [`data/analog_awards.csv`](data/analog_awards.csv)
 and [`out/unit_stats.json`](out/unit_stats.json)). Names are public NSF staff names from award records
@@ -23,7 +23,7 @@ choice, for a proposal that leads with the reactor rather than the forest.**
 | Rank | Research.gov choice | Who manages its MRI awards (public award records, July 2024 on) | Why it fits | What weakens it |
 |---|---|---|---|---|
 | 1 | MPS → **Materials Research** (MRS; the Division of Materials Research, DMR, before NSF's 2026 reorganization) | **Krystle Wilson** (15 of 22 MRI awards), **Beth Masimore** (7 of 22) | 9 of the 21 proposed science questions ask how growth conditions set a carbon material's structure (SQ-01, 02, 03, 07, 32, 33, 34, 35, 72). The Ceramics program covers "inorganic carbon-based materials" and lists "Nucleation and growth of thin films" and "Deposition techniques". 8 of its 68 MRI awards since 2022 were development awards (CMMI: 7 of 61), and 15 of the 68 were within 3 % of this request's range. | The Ceramics page says machine learning "should play a supporting role and not be the primary focus". Write AI as the instrument's tool, and the growth science as the aim. |
-| 2 | ENG → **Civil, Mechanical and Manufacturing Innovation** (CMMI) | **Lesley Sneed** (30 of 31) | 10 of the 21 questions are mechanics: indentation, cyclic loading, bending on foil, growth under load (SQ-04, 05, 06, 51 to 55, 71, 73). MAMS "supports research related to material response, including contact, fracture, and fatigue"; AMDO names "robotics, artificial intelligence" as of special interest. CMMI's recent development MRIs are the closest in kind: a metal printer "with In-situ Characterization and Closed-loop Control" (2510512) and "Machine-Learning Assisted" fiber deposition (2509047). | Growth chemistry and the reactor are outside its mechanics programs, so reviewers may read the instrument as materials synthesis. |
+| 2 | ENG → **Civil, Mechanical and Manufacturing Innovation** (CMMI) | **Lesley Sneed** (30 of 31) | 10 of the 21 questions are mechanics: indentation, cyclic loading, bending on foil, growth under load (SQ-04, 05, 06, 51 to 55, 71, 73). MAMS "supports research related to material response, including contact, fracture, and fatigue"; AMDO names "robotics, artificial intelligence" as of special interest. CMMI's recent development MRIs are the closest in kind: a metal printer "with In-situ Characterization and Closed-loop Control" ([2510512](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2510512)) and "Machine-Learning Assisted" fiber deposition ([2509047](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2509047)). | Growth chemistry and the reactor are outside its mechanics programs, so reviewers may read the instrument as materials synthesis. |
 | 3 | ENG → **Chemical, Bioengineering, Energy and Transport Systems** (CBET) | **Fangyu Cao** (15 of 18) | The reactor questions: run-to-run variation (SQ-08), gas preheat against substrate temperature (SQ-31) and the water window (SQ-35). Chemical Process Systems "spans reaction engineering and molecular thermodynamics; reactor design; catalysis" and supports "in situ and operando characterization" and "process design and optimization that uses tools such as artificial intelligence, machine learning". | Its MRI record is mostly acquisitions: 1 development award of 36 since 2022, and none since July 2024. |
 
 **If the science questions change, so does the order.** The order counts the questions as proposed
@@ -128,7 +128,7 @@ it does not require anything of proposers. The section-by-section mapping and wh
 - **CBET.** The same Chemistry and Materials Science priority names "catalysis, synthesis, and reaction
   mechanisms" (M-26-16, p. 3).
 
-Don't stretch it: the instrument is not a user facility, a foundation model or a large-scale experiment
+Don't stretch it: the instrument is not a user facility, a foundation model or a large-scale experiment <!-- overreach: ok -->
 (section 4 of `national-priorities.md`).
 
 ## Sources

@@ -16,7 +16,7 @@ requests are in [`outreach/vendors/`](../../outreach/vendors/) (12 to 23), for S
 | Route | What it costs | Basis |
 |---|---|---|
 | **Custom at-line indenter (DEC-524)** | **$16,810 to $19,808** | `design/mechanical/bom.csv`: the at-line station ($14,399 to $14,726), shared parts and 40 h of BYU shop time ($2,381 to $4,962), and foil specimens ($30 to $120). The in-situ probe in the reactor is another $5,780 to $11,685 and has no commercial equivalent. |
-| A commercial benchtop nanoindenter (flat punch and cyclic loading) | **$114,800 to $600,678**, median $418,935 (7 purchases, 2016 to 2026) | US federal contracts and an NSF award made without cost sharing |
+| A commercial benchtop nanoindenter (flat punch and cyclic loading) | **$114,800 to $600,678**, median $418,935 (7 purchases, 2016 to 2026) | US federal contracts and one NSF award from 2026, the full price |
 | Add a DMA for bending on foil | $120,720 to $133,300 (2 purchases, 2024 and 2025) | US federal contracts (TA Instruments) |
 | A nanoindenter plus a DMA, for all three tests | **$235,520 to $733,978** | the two rows above |
 | In the BOM as priced fallbacks (qty 0) | G200X $185,000 to $455,000 (M90); DMA 850 $100,000 to $160,000 (M91) | `design/mechanical/bom.csv` |
@@ -31,7 +31,7 @@ $1,564,612 with a commercial indenter, against $735,097 to $1,074,612 with the c
 ## Published prices
 
 All prices are nominal, in the year paid. NSF MRI award amounts before 2023 are NSF's share only (MRI then
-required 30 % cost sharing at Ph.D.-granting institutions), so those instruments may have cost up to the
+required 30 % cost sharing at Ph.D.-granting institutions), so those instruments may have cost up to the <!-- overreach: ok -->
 award divided by 0.7. US federal contract amounts can include accessories, installation or service. UK
 amounts are in pounds, excluding VAT, and are not converted.
 

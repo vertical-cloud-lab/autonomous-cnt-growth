@@ -407,3 +407,20 @@ beside the comparison of the reconstructions with the makers' own CAD.
 6. Facilities: which room has 600 cfm of exhaust to spare, plus fan status as a dry contact, sprinkler and paging paths, and where spare cylinders live. [`facility/requirements.md:105`](../facility/requirements.md), [`outreach/byu-ehs-safety-prereview.txt:48`](../outreach/byu-ehs-safety-prereview.txt)
 7. Research Development and SPO: is there still an internal MRI step, does the ten-business-day rule give January 14 or January 7 (DEC-181), and is a complex-proposal notice due Friday, December 18 (DEC-182)? [`proposal/timeline.md:154`](../proposal/timeline.md), [`proposal/timeline.md:156`](../proposal/timeline.md), [`proposal/timeline.md:158`](../proposal/timeline.md)
 8. SPO: who signs the operations and maintenance letter (awards 2214708 and 2407868), which equipment threshold applies ($10,000 or $5,000), and what are the current indirect and fringe rates? [`proposal/timeline.md:160`](../proposal/timeline.md), [`proposal/timeline.md:162`](../proposal/timeline.md), [`proposal/timeline.md:165`](../proposal/timeline.md)
+
+### Added by the proposal-strategy run (2026-12-12)
+
+- **Question 35 (managing unit):** select Materials Research first and CMMI second, with CBET as the
+  third choice (DEC-184, agent-proposed; [`proposal/strategy/divisions.md`](../proposal/strategy/divisions.md)).
+  The MRI program managers on recent awards are Krystle Wilson and Beth Masimore (Materials Research),
+  Lesley Sneed (CMMI) and Fangyu Cao (CBET). A draft note to Krystle Wilson is in `outreach/nsf/`,
+  unsent. **Rob and Sterling.**
+- **Question 7 (which test first):** Sterling decided to set up all three tests in parallel
+  (DEC-525). The plan validates all three by week 12 or 13 after the go-ahead, with the KDC101's lead
+  time on the critical path ([`proposal/strategy/setup-plan.md`](../proposal/strategy/setup-plan.md)).
+  The question now only decides which result is reported first. **Rob and Brian:** check the
+  durations, owners and pass criteria.
+- **Question 26 (commercial price):** in 7 public purchases since 2016, a commercial nanoindenter cost
+  $114,800 to $600,678 (median $418,935). A nanoindenter plus a DMA cost $235,520 to $733,978. The
+  custom at-line station's parts and shop time come to $16,810 to $19,808
+  ([`proposal/strategy/commercial-indenters.md`](../proposal/strategy/commercial-indenters.md)).

@@ -30,7 +30,7 @@ count weeks from the go-ahead, whenever that comes. No dates are set for anyone.
 
 To shorten it, order the long-lead controllers (KDC101, KPC101) first and alone. The BOM's alternative
 stage (Zaber X-LSM025A, BOM M01) has its controller built in, which would remove the KDC101 from the
-path. That is an option for Brian and Sterling, not a change made here.
+path. Brian and Sterling can choose it; this plan leaves the BOM as it is.
 
 ## What each test needs
 
