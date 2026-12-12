@@ -6,8 +6,8 @@
 tubes 5 to 15 nm across, forests micrometers to millimeters tall, on 15 to 20 mm silicon coupons: 15 mm square in the substrate run's current design, 20 mm in `docs/interfaces.md`), possibly loaded
 by the robot (UR12e with a Robotiq Hand-E on a MiR250), and could we build our own SEM?
 
-**Method:** plain web searches and page reads on 2026-12-12; no sign-ins, no forms, no contact with anyone,
-nothing through the lab Pi. Bracketed numbers point to the sources in section 6; each gives the URL, the kind
+**Method:** plain web searches and page reads on 2026-12-12; without signing in, filling in forms or contacting
+anyone. Bracketed numbers point to the sources in section 6; each gives the URL, the kind
 of source and the read date. "Snippet" marks a figure seen only in a search-result snippet. Three helper
 agents read some of the pages, and those sources say so. The shared web-search budget (200 searches) ran out
 partway through, so some gaps remain (section 7). Afterwards the lead run read BYU's facility rates and some
@@ -33,7 +33,7 @@ used-instrument listings through the lab Pi (2026-12-12); those additions are ma
 
 ## 1. Desktop and benchtop SEMs
 
-Tables 1a and 1b share rows: 1a is what each instrument images and holds, 1b is automation and buying.
+Tables 1a and 1b share rows: Table 1a gives what each instrument images and holds, and Table 1b covers automation and buying.
 Figures are as each maker states them (best case, on a test sample). Newer generations have replaced several
 of the models asked about: Thermo Fisher's XL G3 and Pure G7 datasheets are dated 2025 [3][11] and its
 product pages now list the Pure, Pro and ProX G7 [12]; Hitachi launched the TM4000PlusIII and TM4000III on
@@ -230,7 +230,7 @@ this group, but a research topic, not a shortcut.
 - **Vibration and stray fields.** Coxem asks for a magnetic field below 0.50 mG (50 nT) at its tungsten
   benchtops [20]. A homemade column without mu-metal shielding and a stiff frame will see more than that
   in a lab with a robot, pumps and heaters.
-- **Detectors.** An Everhart–Thornley detector needs a scintillator at about +10 kV, a light pipe and a
+- **Detectors.** An Everhart-Thornley detector needs a scintillator at about +10 kV, a light pipe and a
   photomultiplier [76]; Krasnow used a phosphor screen and a photomultiplier [69]. A photodiode
   backscatter detector is simpler, and an open-hardware design with a BOM was published in HardwareX in 2023
   [77]. Detector prices were not found.
@@ -340,7 +340,7 @@ reported the quoted figure.
 73. Open Beam Interface, an open-source scan generator and image capture for legacy SEMs: images up to 16,384 x 16,384 pixels, minimum dwell about 50 to 250 ns, set up and calibrated per microscope (news article, 2026-08); 14-bit converters and a CERN-OHL-W license (project docs, search snippet). https://www.opensourceforu.com/2026/08/open-source-interface-digitises-legacy-electron-microscopes/ and https://nanographs.github.io/Open-Beam-Interface/. News article and project docs; read 2026-12-12 (by a helper agent).
 74. Nanoscience Instruments blog, "Which Electron Source is Best?", 2023-03-28: emitting diameter 100 µm, 25 µm and 100 nm; resolution at 30 kV 4, 3 and 1 nm; at 1 kV 50, 25 and 5 nm; lifetime 100 h, 3,000 h and >10,000 h; vacuum 10⁻¹ to 10⁻⁵ mbar, 10⁻⁷ mbar and 10⁻⁹ mbar (superscripts restored) (tungsten, CeB6, Schottky). https://www.nanoscience.com/community/blog/which-electron-source-is-best/. Distributor blog; read 2026-12-12.
 75. JEOL USA, "Choose the right SEM": brightness 10⁵ (tungsten) versus 10⁷ to 10⁸ A cm⁻² sr⁻¹ (Schottky); energy spread 1 to 3 versus 0.5 to 0.6 eV; tungsten SEMs suit structures of "hundreds of nm". https://www.jeolusa.com/RESOURCES/Electron-Optics/Documents-Downloads/choose-the-right-sem-analysis-edition. Manufacturer web page; read 2026-12-12 (by a helper agent).
-76. Wikipedia, "Everhart–Thornley detector" (scintillator biased to about +10 kV, light pipe to a photomultiplier). https://en.wikipedia.org/wiki/Everhart%E2%80%93Thornley_detector. Encyclopedia; read 2026-12-12 (by a helper agent).
+76. Wikipedia, "Everhart-Thornley detector" (scintillator biased to about +10 kV, light pipe to a photomultiplier). https://en.wikipedia.org/wiki/Everhart%E2%80%93Thornley_detector. Encyclopedia; read 2026-12-12 (by a helper agent).
 77. Hackaday, 2023-04-14, "Building an electron microscope for research": an open-hardware photodiode backscatter detector published in HardwareX (2023) with a BOM and build instructions. https://hackaday.com/2023/04/14/building-an-electron-microscope-for-research. Hackaday article (the HardwareX page was blocked); read 2026-12-12 (by a helper agent).
 
 ## 7. Gaps and what to check next

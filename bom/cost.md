@@ -85,7 +85,7 @@ requirements are all enabling (safety, facility, operation, proposal) are alloca
 | R12 | robotics | OPTION (fixed-arm route): robot pedestal for UR arms | not priced | Part number from a search snippet ('UR-compatible robot base'); confirm fit and price before use |
 | MTR18 | metrology | Option: Film Sense FS-RT300 mapping stage instead of the custom stages | not priced | Vendor-integrated alternative to MTR2, MTR3 and MTR8; asked about in the quote request. |
 
-Counted in another BOM (qty 0 here, kept for the trace): in-situ C23, mechanical M59, control E801, control E802, control E803, control E804, safety SF7, safety SF9, safety SF25.
+Counted in another BOM (qty 0 here, kept for the trace): in-situ C23, mechanical M59, control E801, control E802, control E803, control E804, safety SF7, safety SF9, safety SF25, metrology MTR19.
 
 ## 4. MRI budget scenarios against NSF 27-500
 

@@ -1,17 +1,17 @@
 # Trace summary
 
-21 science questions, 92 requirements; 0 errors, 2 warnings.
+21 science questions, 95 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
 | SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 18 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251 | 0 of 17 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 20 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-401 | 0 of 9 |
-| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251 | 0 of 22 |
+| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
 | SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710, REQ-251 | 0 of 7 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710, REQ-251, REQ-201 | 0 of 8 |
 | SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311 | 0 of 8 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310 | 0 of 8 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
@@ -19,11 +19,11 @@
 | SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
 | SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
 | SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
-| SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514 | 0 of 8 |
+| SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-202 | 0 of 9 |
 | SQ-54 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-55 | proposed | REQ-507, REQ-508 | 0 of 2 |
 | SQ-71 | proposed | REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 6 |
-| SQ-72 | proposed | REQ-701, REQ-710 | 0 of 2 |
+| SQ-72 | proposed | REQ-701, REQ-710, REQ-201, REQ-203 | 0 of 4 |
 | SQ-73 | proposed | REQ-708, REQ-710 | 0 of 2 |
 
 ## Agent-proposed numbers waiting for a person
@@ -104,6 +104,9 @@
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
 - REQ-251: Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma) or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in 3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the calibration they rest on) written to the run record.
+- REQ-201: Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down, with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the requested thickness (whichever is larger), checked against witness pieces.
+- REQ-202: Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
+- REQ-203: Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for putting bare coupons into deposition carriers.
 
 ## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
 
@@ -127,6 +130,7 @@
 - RISK-920 (level II): A fault during an unattended run goes unnoticed
 - RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
+- RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
 
 ## BOM cost by science question
 
@@ -139,7 +143,7 @@
 | enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 3 | 5,000 | 14,000 | 0 |
-| enabling: safety | 98 | 44,027 | 67,357 | 0 |
+| enabling: safety | 100 | 44,027 | 67,357 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 24 | 9,569 | 13,877 | 0 |
@@ -150,7 +154,7 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 27 | 8,995 | 9,904 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 210 | 245 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 14 | 35,932 | 76,282 | 1 |
+| shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 15 | 35,932 | 76,282 | 2 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-31 | 10 | 827 | 927 | 0 |
@@ -162,9 +166,9 @@
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
 | shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 4 | 3,052 | 4,160 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 8 | 10,043 | 14,247 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 9 | 10,983 | 15,207 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
 | shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 2 | 3,025 | 6,060 | 0 |
 | shared: SQ-04 + SQ-53 | 29 | 9,340 | 9,501 | 0 |
-| shared: SQ-04 + SQ-71 | 12 | 1,727 | 3,557 | 1 |
+| shared: SQ-04 + SQ-71 | 13 | 2,827 | 4,677 | 1 |

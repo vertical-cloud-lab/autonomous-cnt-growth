@@ -1,0 +1,113 @@
+{
+ "title": "Ellipsometry reads 1 nm of Fe well inside the 0.05 nm target; profilers and XRR miss it",
+ "tag": "SIMULATED (our model) and makers' numbers; new prices, USD",
+ "size": "full",
+ "name": "precision_vs_price",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "metrology/analysis/out/thin_film_optics.md",
+   "what": "ellipsometer sigma 0.003 to 0.011 nm (Fe2O3 from 1 nm Fe, Al2O3 fitted too); bias 0.275 to 0.418 nm; WLI error 0.58 nm; monitor 0.01 nm"
+  },
+  {
+   "commit": "file",
+   "path": "metrology/research/nonoptical.md",
+   "what": "stylus 0.4 to 0.5 nm 1 sigma, DektakXT-A $75,350; XRR about 0.2 nm, $180k to $350k; QCM 0.047 and 0.005 A of Fe, $1,685 to $7,987"
+  },
+  {
+   "commit": "file",
+   "path": "metrology/research/optical.md",
+   "what": "F20-UV floor 3 nm, F20 under $12,000 (1998); Profilm3D from $25,000 (2016)"
+  },
+  {
+   "commit": "file",
+   "path": "metrology/bom.csv",
+   "what": "FS-8 price $25,000 to $60,000 (quote placeholder)"
+  }
+ ],
+ "numbers": {
+  "se": {
+   "price_usd": [
+    25000,
+    60000
+   ],
+   "nm": [
+    0.003,
+    0.011
+   ]
+  },
+  "qcm": {
+   "price_usd": [
+    1685,
+    7987
+   ],
+   "nm": [
+    0.0005,
+    0.0047
+   ]
+  },
+  "mon": {
+   "price_usd": [
+    1000,
+    2000
+   ],
+   "nm": [
+    0.009,
+    0.011
+   ]
+  },
+  "stylus": {
+   "price_usd": [
+    75350,
+    75350
+   ],
+   "nm": [
+    0.4,
+    0.5
+   ]
+  },
+  "wli": {
+   "price_usd": [
+    25000,
+    25000
+   ],
+   "nm": [
+    0.58,
+    0.58
+   ]
+  },
+  "refl": {
+   "price_usd": [
+    12000,
+    12000
+   ],
+   "nm": [
+    3.0,
+    3.0
+   ]
+  },
+  "xrr": {
+   "price_usd": [
+    180000,
+    350000
+   ],
+   "nm": [
+    0.2,
+    0.2
+   ]
+  },
+  "se_bias_nm": [
+   0.275,
+   0.418
+  ]
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "b186e42",
+ "checks": "pass"
+}

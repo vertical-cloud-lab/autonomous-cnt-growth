@@ -18,8 +18,8 @@ where it grew, to about 0.05 nm for Fe. Which method can do that, on a robot's s
   2. **At-line:** a robot-loaded spectroscopic ellipsometer measures every coupon after deposition. That means
      a Film Sense FS-8 with its 0.25 x 0.55 mm focused beam, on a small custom station: a Zaber stage scans the
      coupon under the spot and a vertical stage sets its height. It maps the bare border, an Al2O3-only strip and
-     about 9 points along the Fe wedge in about 30 to 45 s of measuring. That is precise to about 0.01 nm (our
-     model).
+     13 points along the Fe wedge in about 25 s of measuring, about 65 s per coupon with the robot's place and
+     pick. That is precise to about 0.01 nm (our model).
   3. **Reference, a few times a year:** RBS (send-out) and AFM steps on calibration coupons fix the accuracy of
      both. Ellipsometry on oxidized nanometer Fe is precise but can be biased by tenths of a nanometer by the
      oxide's optical constants.
@@ -46,8 +46,9 @@ Supporting work in this folder:
 | [`research/byu-facilities.md`](research/byu-facilities.md) | What BYU already has, and how Rob's group measures its catalyst today |
 | [`used-market.csv`](used-market.csv) | 31 used listings read through the lab Pi (eBay via PicClick, LabX), 2026-12-12 |
 | [`bom.csv`](bom.csv) | The at-line station and the reference work (MTR lines), rolled into [`../bom/bom.csv`](../bom/bom.csv) |
-| [`cad/`](cad/) | CadQuery sketch of the station, with its checks and renders |
+| [`cad/`](cad/) and [`figures/`](figures/) | CadQuery sketch of the station with its checks, its render, and the precision-against-price figure |
 | [`cell-layout-notes.md`](cell-layout-notes.md) | Where the station goes in the cell, and what it needs |
+| [`worklog.md`](worklog.md) | What this run did, found and left open |
 | [`sem-survey.md`](sem-survey.md) | Side note: benchtop SEMs for imaging forests, and whether to build one (don't). Not in the BOM |
 
 ## 1. What has to be measured
@@ -76,6 +77,11 @@ All numbers carry a source in the research notes. "Our model" means
 assumed noise of 0.02° in Δ and 0.01° in Ψ). Used prices are asking prices read through the lab Pi on
 2026-12-12 ([`used-market.csv`](used-market.csv)). Speed is for one coupon at 9 points. Robot loading is
 our reading for the UR12e with Hand-E fingers on the MiR250.
+
+![Ellipsometry reads 1 nm of Fe well inside the 0.05 nm target; profilers and XRR miss it](figures/precision_vs_price.png)
+
+The figure ([`figures/precision_vs_price.py`](figures/precision_vs_price.py)) leaves out XRF, whose precision
+figures and prices come from different instruments.
 
 | Method (models) | Fe 0.5 to 3 nm | Al2O3 about 10 nm | Step or mask edge? | Gradients and maps | Time per coupon | Robot-loadable? | Price new | Used (asking) | Lead time | At BYU |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -156,16 +162,39 @@ order:
 
 1. The bare ledge: the Si and native-oxide reference for this coupon.
 2. The Al2O3-only strip, if the evaporator leaves one (see the note for child 4).
-3. About 9 points along the wedge.
+3. 13 points along the wedge, 1 mm apart.
 4. The bare ledge again.
 
 A vertical stage sets the height once per carrier from the FS-8's own alignment signal. The fixed head and the
 moving sample keep the optics untouched by the robot. The station sits under a light-tight cover with an opening for the robot's hand, a
 station camera like the cell's others, Ethernet to the control PC and 24 V for the stages.
 
+![The robot sets each coupon down in the open; the stage scans its wedge under the 65 degree beams](figures/station.png)
+
+The sketch is [`cad/station.py`](cad/station.py) (CadQuery). It is drawn from envelopes: the Zaber bodies and the
+Film Sense arms are sized from the makers' specification pages and estimates, not their CAD. It exports
+[`cad/out/station_revA.step.gz`](cad/out/station_revA.step.gz) and checks itself on every run
+([`cad/out/report.md`](cad/out/report.md)); all ten checks pass:
+
+| Check | Result |
+|---|---|
+| Interference, every pair, at load and scan ends, Z low and high | none |
+| Moving stack against fixed parts over the full travel | 13.5 mm closest (limit 5 mm) |
+| Both beams at all 15 measurement points | clear (2 mm radius) |
+| Robot corridor above the load end (100 x 150 x 250 mm, estimate) | clear, 5.8 mm to the cover |
+| Stage travel | 8.8 mm to spare |
+| Height spread of the carrier stack (+/-0.15 mm) | inside the 20 mm Z travel |
+| Thickness change inside the spot (0.115 nm/mm x 0.25 mm) | 0.029 nm, against 0.05 nm |
+| Points along the wedge | 13, against 5 |
+| Time per coupon, robot place and pick included | 65 s, against 180 s |
+| On its breadboard | yes, 300 x 600 mm |
+
+The first pass failed two of these: the arms went through their posts and the cover, and the arms (about
+400 mm across, as the FS-8's 180 x 400 mm base suggests) did not fit across the board. The board now turns its
+600 mm side along the arms, and the posts stop under the arms' sloped undersides.
+
 Parts and costs are in [`bom.csv`](bom.csv): the station is MTR1 to MTR13, the reference work MTR14 and MTR15,
-and the options MTR16 to MTR18. The sketch is in [`cad/`](cad/), and the
-placement is in [`cell-layout-notes.md`](cell-layout-notes.md). The carrier format is still open (IF-01: the
+and the options MTR16 to MTR18; MTR19 lists the carrier and coupon, drawn for fit and counted elsewhere. The placement is in [`cell-layout-notes.md`](cell-layout-notes.md). The carrier format is still open (IF-01: the
 growth model's 44 x 32 mm quartz plate, the cell's 60 x 30 mm one), so the nest is parametric.
 
 ## 5. Note for child 4 (substrate supply and the autonomous evaporator)
