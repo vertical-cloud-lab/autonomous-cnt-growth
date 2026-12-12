@@ -19,7 +19,7 @@ accepts it and Rob confirms the science (DEC-201 to DEC-203 in [`decisions/decis
    person-hours a year against cleanroom coupons, a payback of 3.7 to 8.7 years. The reason to build it is
    the science (section 1), not the savings.
 3. **Coupon size:** on today's quartz carrier, a **15 x 15 mm coupon** keeps its 13 x 13 mm catalyst square
-   within **7.1 K**, inside REQ-301's 10 K. A 20 mm coupon's 18 mm square spans **39.6 K**. Proposed:
+   within **7.1 K**, inside REQ-301's 10 K; an 18 mm coupon spans 15.6 K and a 20 mm one **39.6 K**. Proposed:
    **one 15 mm coupon a run** on the 44 x 32 x 1.6 mm growth carrier, with the robot's two V-notches, at
    every station. That closes IF-01 if growth, robotics and mechanical adopt it (section 6).
 
@@ -196,15 +196,21 @@ The simulation wave's thermal FE model (HeatWave 1 in. button heater, 44 x 32 x 
 in Ar, heater at 950 C, coupon about 775 C) was rerun with the coupon resized. The forest covers the
 catalyst square, 1 mm in from each edge. Spread across the catalyst square, by coupon side:
 
-| Coupon (catalyst) | Quartz carrier | SiC carrier | Polished Mo carrier | Mesh |
-|---|---|---|---|---|
-| 10 mm (8 mm) | 2.0 K | 2.1 K | | coarse |
-| 15 mm (13 mm) | **7.1 K** (7.4 coarse) | 4.9 K (5.7 coarse) | | medium |
-| 20 mm (18 mm) | **39.6 K** | 32.7 K | 8.6 K (16 mm forest, coarse) | medium |
+| Coupon (catalyst) | Quartz carrier (today's) | SiC carrier | Polished Mo carrier |
+|---|---|---|---|
+| 10 mm (8 mm) | 2.0 K | 2.1 K | 1.1 K |
+| 12 mm (10 mm) | 4.6 K | 3.1 K | 1.4 K |
+| 15 mm (13 mm) | **7.4 K** (medium mesh 7.1 K) | 5.7 K (medium 4.9 K) | 2.1 K |
+| 18 mm (16 mm) | 15.6 K | 18.8 K | 4.4 K |
+| 20 mm (18 mm) | **42.7 K** (medium 39.6 K) | 33.0 K (medium 32.7 K) | 8.7 K |
 
-Other runs and the 750 C set point are in [`coupon/out/trade.json`](coupon/out/trade.json); more sizes were
-still running at the time of writing and are listed in the work log. A low-emissivity, conducting carrier
-widens the zone: polished Mo (emissivity 0.15) holds a 20 mm coupon within 10 K. SiC does not help much,
+Coarse mesh unless marked; the medium mesh gives up to 8 % less, so the coarse numbers are on the safe side.
+
+All 15 runs, and the 15 mm coupon on quartz at heater set points of 750 and 1100 C (9.0 and 5.3 K across
+the catalyst), are in [`coupon/out/trade.json`](coupon/out/trade.json). On quartz the spread passes 10 K
+between 15 and 18 mm (about 16 mm by interpolation), so 15 mm is the largest round size with margin. A
+low-emissivity, conducting carrier widens the zone: polished Mo (emissivity 0.15) holds a 20 mm coupon
+within 10 K. SiC does not help much,
 because it radiates more. Mo carburizes and soots in C2H4, so its emissivity rises with use; it stays an
 option.
 
