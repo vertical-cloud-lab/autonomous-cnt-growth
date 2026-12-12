@@ -22,8 +22,9 @@ def solid():
     return _FAMILY.solid(LENGTH)
 
 
-def build(source: str = "auto"):
-    return libcad.choose(HERE, lambda: _FAMILY.drawing(LENGTH), source)
+def build(source: str = "auto", threads: bool = False):
+    """threads=True: the helical thread (the family's builder)."""
+    return libcad.choose(HERE, lambda: _FAMILY.drawing(LENGTH, threads), source)
 
 
 DATUMS = _FAMILY.datums(LENGTH)
