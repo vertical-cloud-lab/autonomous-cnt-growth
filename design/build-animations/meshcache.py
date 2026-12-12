@@ -62,9 +62,75 @@ def mechanical():
     return M.build(M.Params(), config="retracted")
 
 
+def _location(t):
+    """4 x 4 rigid transform -> cq.Location (the rotation re-orthonormalized, so OCCT accepts it)."""
+    import cadquery as cq
+    from OCP.gp import gp_Trsf
+    t = np.asarray(t, dtype=float)
+    u, _, vt = np.linalg.svd(t[:3, :3])
+    r = u @ vt
+    tr = gp_Trsf()
+    tr.SetValues(*r[0], t[0, 3], *r[1], t[1, 3], *r[2], t[2, 3])
+    return cq.Location(tr)
+
+
+def robotics():
+    """The robotics task's drawn parts and the end effector they mount on. The end effector (coupling, Hand-E,
+    fingers with their V-inserts, camera bracket, D405) is placed in UR's tool flange frame exactly as the
+    robotics model places it (Robot.__init__: HANDE_IN_FLANGE, BRKT.camera_pose()); the carrier, hotel, pod,
+    fiducial plate and VL-marker stay in their own part frames and the clip lays them out."""
+    import cadquery as cq
+    M = _load(ROOT / "design/robotics/cad/model.py", "robotics_model")
+    seat = cq.Location(cq.Vector(0, 0, M.CPL.C["seat_z"]))
+    s0 = M.FING.F["grip_stroke"]
+    face = s0 - M.FING.F["face_offset"]
+    org, xd, zd = M.BRKT.camera_pose()
+    t_cam = M.HANDE_IN_FLANGE @ M.tf(org, np.column_stack([xd, np.cross(zd, xd), zd]))
+    ins = M.FING.v_insert(face)
+
+    def P(shape, color, bom, opacity=1.0, material=None):
+        return dict(shape=_shape(shape), color=color, opacity=opacity, bom=bom, material=material)
+
+    return {
+        "coupling": P(M.CPL.build("drawing")[0], "#2f3338", "R2 (Robotiq coupling)"),
+        "hand_e": P(_shape(M.HND.build("drawing")[0]).moved(seat), "#3a3f45", "R2 (Robotiq Hand-E)"),
+        "finger_px": P(_shape(M.FING.build(1, s0, insert=False)).moved(seat), "#cfd4d9", "R3", material="6061"),
+        "finger_mx": P(_shape(M.FING.build(-1, s0, insert=False)).moved(seat), "#cfd4d9", "R3", material="6061"),
+        "insert_px": P(_shape(ins).moved(seat), "#c8a165", "R3", material="PEEK"),
+        "insert_mx": P(_shape(ins).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 180).moved(seat), "#c8a165",
+                       "R3", material="PEEK"),
+        "camera_bracket": P(_shape(M.BRKT.build()).moved(seat), "#b9c0c7", "R5", material="5052"),
+        "d405": P(_shape(M.D405.build()).moved(_location(t_cam)), "#22262b", "R4 (Intel RealSense D405)"),
+        "carrier": P(M.CARR.build(), "#d6eef7", "R8", opacity=0.75, material="fused quartz"),
+        "hotel_plate": P(M.HOTEL.build("plate"), "#cfd4d9", "R9", material="6061"),
+        "hotel_lid": P(M.HOTEL.build("lid"), "#cfe3f0", "R9", opacity=0.35, material="polycarbonate"),
+        "pod_plate": P(M.POD.build("plate"), "#cfd4d9", "R10", material="6061"),
+        "pod_lid": P(M.POD.build("lid"), "#cfe3f0", "R10", opacity=0.35, material="polycarbonate"),
+        "fiducial": P(M.FIDU.build(), "#e9ecef", "R6", material="6061"),
+        "vl_marker": P(M.VLM.build(), "#b9c0c7", "R7", material="5052"),
+    }
+
+
+def safety():
+    """The safety and control panel (design/safety/cad/panel.py), turned so its subpanel stands upright: panel
+    +y (up the subpanel) -> +z, panel +z (toward the door) -> -y (toward the viewer at the front)."""
+    import cadquery as cq
+    M = _load(ROOT / "design/safety/cad/panel.py", "safety_panel")
+    out = {}
+    for n, d in M.build().items():
+        if d.get("shape") is None:
+            continue
+        d = dict(d)
+        d["shape"] = _shape(d["shape"]).rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90)
+        out[n] = d
+    return out
+
+
 MODELS = {"growth": ("design/growth/cad/model.py", growth),
           "insitu": ("design/in-situ/cad/model.py", insitu),
-          "mechanical": ("design/mechanical/cad/model.py", mechanical)}
+          "mechanical": ("design/mechanical/cad/model.py", mechanical),
+          "robotics": ("design/robotics/cad/model.py", robotics),
+          "safety": ("design/safety/cad/panel.py", safety)}
 
 
 def tess(shape) -> list[tuple[np.ndarray, np.ndarray, tuple]]:
@@ -107,6 +173,8 @@ def get(name: str) -> dict:
     print(f"[meshcache] {name}: built {len(parts)} parts in {time.time() - t0:.0f} s", flush=True)
     out = {}
     for n, d in parts.items():
+        if not isinstance(d, dict) or d.get("shape") is None:
+            continue
         sol = tess(d["shape"])
         if sol:
             out[n] = dict(color=d.get("color") or "#b0b0b0", opacity=float(d.get("opacity", 1.0) or 1.0),

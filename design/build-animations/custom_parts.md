@@ -17,8 +17,8 @@ Sizes and processes are the models' (mostly agent-proposed); nothing here has be
 | Stem clamp halves, 304 | Accu-Glass 111301 bar | mill, drill and tap 4-40 | G12m | `stage.py` `stem_clamp_px`, `stem_clamp_mx` | heater stage |
 | Radiation shields (2), Mo | Thermo 010044.GH foil | shear 40 mm squares, punch the stem hole | G12o | `stage.py` `shield_lower`, `shield_upper` | heater stage |
 | Heater power leads, OFE copper | Accu-Glass 111321 wire | cut, form, crimp T-3 contacts | G12n | `stage.py` `power_wires` | heater stage |
-| Cell stands (pair), 6061 | 4 x 4 in. bar, McMaster 9008K68 | saw, mill to 2 x 4 in., bore the cradle, drill and tap M6 | G60 | `design/growth/cad/groups/frame.py` `cell_stand` | bench; reaction chamber |
-| Sample carrier, fused quartz, 44 x 32 x 1.6 mm | quartz plate (glass shop) | cut, grind the gripper notches, etch the 2D code | G30, R8 | growth `carrier`; `design/robotics/cad/parts/carrier/` | reaction chamber; carriers and racks |
+| Cell stands (pair), 6061 | 4 x 4 in. bar, McMaster 9008K68 | saw, mill to 2 x 4 in., bore the cradle, drill and tap M6 | G60 | `design/growth/cad/groups/frame.py` `cell_stand` | bench and frame; reaction chamber |
+| Sample carrier, fused quartz, 44 x 32 x 1.6 mm | quartz plate (glass shop) | cut, grind the gripper notches, etch the 2D code | G30, R8 | growth `carrier`; `design/robotics/cad/parts/carrier/` | reaction chamber; robot fixtures, carriers and racks |
 | Preheat tube, 25 x 20.5 mm quartz, 750 mm | MTI 1000 mm tube | cut and fire-polish (glass shop, X1) | G2 | growth `preheat_tube` | reaction chamber |
 | Cooling coil, 1/4 in. soft copper | 10 ft coils | wound on the five arms in place | G50 | `design/growth/cad/groups/cell.py` `cooling_coil` | reaction chamber |
 
@@ -26,11 +26,11 @@ Sizes and processes are the models' (mostly agent-proposed); nothing here has be
 
 | Piece | Made from | Process | BOM | CAD | Clip |
 |---|---|---|---|---|---|
-| Deck plates, left and right, 1/2 in. 6061 | McMaster 89155K137, 89155K46 | saw, CNC: 150 mm stage hole, 60 mm exhaust hole, counterbored and tapped M6 | G71, G71a | `frame.py` `deck` | bench |
-| Shelf plates, left and right, 1/4 in. 6061 | McMaster 89155K117, 89155K26 | saw, notch at the legs, drill | G72, G72a | `frame.py` `shelf` | bench |
-| Furnace platform, 1/2 in. 6061 | G71 offcut | cut, four counterbored M6 holes | G61 | `frame.py` `furnace_riser` | bench |
-| Furnace foot shims (4), 32 mm discs | G72 offcut | cut, face to the measured thickness | G61a | `frame.py` `furnace_shims` | bench |
-| T-slot rails cut to length (legs tapped M8) | McMaster 5537T902 | cut and tapped by the vendor; assembled here | G70 to G70d | `frame.py` `frame`, `frame_top`, `gas_panel_posts`, `controls_hangers` | bench |
+| Deck plates, left and right, 1/2 in. 6061 | McMaster 89155K137, 89155K46 | saw, CNC: 150 mm stage hole, 60 mm exhaust hole, counterbored and tapped M6 | G71, G71a | `frame.py` `deck` | bench and frame |
+| Shelf plates, left and right, 1/4 in. 6061 | McMaster 89155K117, 89155K26 | saw, notch at the legs, drill | G72, G72a | `frame.py` `shelf` | bench and frame |
+| Furnace platform, 1/2 in. 6061 | G71 offcut | cut, four counterbored M6 holes | G61 | `frame.py` `furnace_riser` | bench and frame |
+| Furnace foot shims (4), 32 mm discs | G72 offcut | cut, face to the measured thickness | G61a | `frame.py` `furnace_shims` | bench and frame |
+| T-slot rails cut to length (legs tapped M8) | McMaster 5537T902 | cut and tapped by the vendor; assembled here | G70 to G70d | `frame.py` `frame`, `frame_top`, `gas_panel_posts`, `controls_hangers` | bench and frame |
 
 ## Gas panel (growth)
 
@@ -76,17 +76,18 @@ Sizes and processes are the models' (mostly agent-proposed); nothing here has be
 | Reference sheath with sample cup, fused quartz | glass shop | custom glasswork | M30 | `model.py` `probe_sheath` | in-situ probe |
 | Heat shield, substrate post, reed clamp, ceramic | M31 machinable ceramic | turn, mill | M31 | `model.py` `probe_heat_shield`, `probe_substrate_post`, `reed_clamp` | in-situ probe |
 | Reeds (2), 304 foil | M40 foil | shear | M40 | `model.py` `reed_active`, `reed_reference` | in-situ probe |
+| Cell hub, cell plate and push pad (304); probe frame with its split collar (6061) | M29 rod, M12 bar | turn, mill, drill and tap 6-32 and M4 | XM1 | `model.py` `probe_cell_hub`, `probe_cell_plate`, `probe_push_pad`, `probe_frame` | in-situ probe |
 
 ## Robot fixtures (robotics)
 
 | Piece | Made from | Process | BOM | CAD | Clip |
 |---|---|---|---|---|---|
-| Gripper fingers with PEEK V-inserts (3 sets) | 6061 bar 1-1/2 in. square (R3a), PEEK | mill, pocket the inserts | R3, R3a | `design/robotics/cad/parts/fingers/` | robot fixtures |
-| Camera bracket on the Hand-E, bent 1/8 in. 5052 | sheet | laser-cut, brake-bend | R5 | `design/robotics/cad/parts/camera_bracket/` | robot fixtures |
-| Station fiducial plates (8), AprilTag 36h11 on 1/8 in. 6061 | R6a sheet | cut, print or engrave the tag | R6, R6a | `design/robotics/cad/parts/fiducial_plate/` | robot fixtures |
-| MiR VL-markers (6), bent 1/8 in. 5052 | R7a sheet | laser-cut, brake-bend | R7, R7a | `design/robotics/cad/parts/vl_marker/` | robot fixtures |
-| Sample hotel: 24-pocket plate with finger reliefs and a hinged lid | R9a plate, 1/2 in. 6061 | CNC pockets and reliefs, hinge holes | R9, R9a | `design/robotics/cad/parts/hotel_rack/` | carriers and racks |
-| Transport pod on the ER-FLEX deck: 6 pockets, polycarbonate lid | R10a plate, 1/2 in. 6061 | CNC pockets, lid hinge | R10, R10a | `design/robotics/cad/parts/transport_pod/` | carriers and racks |
+| Gripper fingers with PEEK V-inserts (3 sets) | 6061 bar 1-1/2 in. square (R3a), PEEK | mill, pocket the inserts | R3, R3a | `design/robotics/cad/parts/fingers/` | robot fixtures, carriers and racks |
+| Camera bracket on the Hand-E, bent 1/8 in. 5052 | sheet | laser-cut, brake-bend | R5 | `design/robotics/cad/parts/camera_bracket/` | robot fixtures, carriers and racks |
+| Station fiducial plates (8), AprilTag 36h11 on 1/8 in. 6061 | R6a sheet | cut, print or engrave the tag | R6, R6a | `design/robotics/cad/parts/fiducial_plate/` | robot fixtures, carriers and racks |
+| MiR VL-markers (6), bent 1/8 in. 5052 | R7a sheet | laser-cut, brake-bend | R7, R7a | `design/robotics/cad/parts/vl_marker/` | robot fixtures, carriers and racks |
+| Sample hotel: 24-pocket plate with finger reliefs and a hinged lid | R9a plate, 1/2 in. 6061 | CNC pockets and reliefs, hinge holes | R9, R9a | `design/robotics/cad/parts/hotel_rack/` | robot fixtures, carriers and racks |
+| Transport pod on the ER-FLEX deck: 6 pockets, polycarbonate lid | R10a plate, 1/2 in. 6061 | CNC pockets, lid hinge | R10, R10a | `design/robotics/cad/parts/transport_pod/` | robot fixtures, carriers and racks |
 
 ## Enclosures (control and safety)
 
