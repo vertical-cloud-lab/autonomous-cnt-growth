@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import math
 
+from pathlib import Path
+
 import numpy as np
 
 # k (W/m K) and cp (J/kg K) at 300, 800 and 1200 K; rho (kg/m3): run 1's MAT, ids in its properties.yaml
@@ -52,11 +54,32 @@ def quad3(vals) -> list[float]:
 GAS_T = np.linspace(280.0, 1450.0, 60)
 
 
+_TG = {}
+
+
+def transport_gas(species: tuple):
+    """gri30's species and transport data (its C2H4 viscosity matches NIST better than CRECK's), plus helium taken
+    from CRECK C1-C3 (run 3's mechanism; helium's Lennard-Jones data are the standard 2.576 A, 10.2 K) when needed."""
+    import cantera as ct
+    key = "he" if "HE" in species else "gri"
+    if key not in _TG:
+        if key == "gri":
+            g = ct.Solution("gri30.yaml")
+        else:
+            gri = ct.Solution("gri30.yaml")
+            creck = Path(__file__).resolve().parent / "chem" / "mech-cache" / "creck.yaml"
+            he = [sp for sp in ct.Species.list_from_file(str(creck)) if sp.name == "HE"]
+            g = ct.Solution(thermo="ideal-gas", kinetics="none", transport_model="mixture-averaged",
+                            species=list(gri.species()) + he)
+        g.transport_model = "mixture-averaged"
+        _TG[key] = g
+    return _TG[key]
+
+
 def gas_props(X: dict, P: float = 101325.0, T=GAS_T):
     import cantera as ct
-    g = ct.Solution("gri30.yaml")
-    g.transport_model = "mixture-averaged"
     comp = {k.upper(): v for k, v in X.items() if v > 0}
+    g = transport_gas(tuple(sorted(comp)))
     comp = {("AR" if k == "AR" else k): v for k, v in comp.items()}
     rows = []
     for t in T:

@@ -1,0 +1,4 @@
+{"name": "mesh_byua_medium", "mesh": "medium_bare", "mesh_build": ["medium", true], "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0, "iters": 4000, "writeInterval": 1000}
+{"name": "mesh_h2ar60_medium", "mesh": "medium", "mesh_build": ["medium", false], "gas": {"H2": 720, "AR": 480}, "sccm": 1200.0, "iters": 4000, "writeInterval": 1000}
+{"name": "mesh_byua_fine", "mesh": "fine_bare", "mesh_build": ["fine", true], "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0, "iters": 6000, "writeInterval": 1000}
+{"name": "mesh_h2ar60_fine", "mesh": "fine", "mesh_build": ["fine", false], "gas": {"H2": 720, "AR": 480}, "sccm": 1200.0, "iters": 6000, "writeInterval": 1000}

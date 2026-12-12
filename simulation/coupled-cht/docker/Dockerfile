@@ -17,3 +17,8 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends wget ca
 RUN wget -q https://github.com/precice/openfoam-adapter/releases/download/v${OF_ADAPTER_VER}/openfoam-adapter-${OF_ADAPTER_VER}-OpenFOAMv1812-v2606-newer.tar.gz \
  && mkdir -p /opt/of-adapter && tar xzf openfoam-adapter-*.tar.gz -C /opt/of-adapter --strip-components=1 && rm -f openfoam-adapter-*.tar.gz \
  && bash -c 'source /usr/lib/openfoam/openfoam2412/etc/bashrc && cd /opt/of-adapter && export FOAM_USER_LIBBIN=$FOAM_SITE_LIBBIN && mkdir -p $FOAM_USER_LIBBIN && ./Allwmake > /opt/of-adapter/build.log 2>&1; ls $FOAM_SITE_LIBBIN; tail -5 /opt/of-adapter/build.log'
+# OpenBLAS for CalculiX's dense cavity-radiation solve (the netlib reference BLAS it links by default is several
+# times slower); registered through the Debian alternatives for libblas.so.3 and liblapack.so.3.
+# Built locally as cnt-cht:2412-ob (cht/case.py's default image).
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libopenblas0-pthread > /dev/null \
+ && rm -rf /var/lib/apt/lists/*

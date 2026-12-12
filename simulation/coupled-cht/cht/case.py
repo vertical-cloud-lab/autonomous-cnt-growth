@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 import props as P  # noqa: E402
 
 RUNS = Path(os.environ.get("CHT_RUNS", "/home/runner/work/cht-runs"))
-IMAGE = os.environ.get("CHT_IMAGE", "cnt-cht:2412")
+IMAGE = os.environ.get("CHT_IMAGE", "cnt-cht:2412-ob")   # docker/Dockerfile (with OpenBLAS for CalculiX)
 OUT = ROOT / "out" / "cht"
 NP = int(os.environ.get("CHT_NP", "4"))
 
@@ -88,10 +88,16 @@ def write(path: Path, cls: str, obj: str, body: dict | str, loc: str = ""):
 
 
 def docker(case: Path, cmd: str, log: str, check=True, timeout=None) -> int:
+    """Run an OpenFOAM/CalculiX command in the solver container with the case mounted at /case.
+    CHT_RUNNER=apptainer (ORC, where Docker is not available) runs the same image as a SIF file (CHT_SIF)."""
     full = (f"source /usr/lib/openfoam/openfoam2412/etc/bashrc > /dev/null 2>&1; export HOME=/tmp; "
             f"export OMPI_MCA_btl_vader_single_copy_mechanism=none; cd /case && {cmd}")
-    args = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "--shm-size=1g",
-            "-v", f"{case}:/case", IMAGE, "bash", "-c", full]
+    if os.environ.get("CHT_RUNNER") == "apptainer":
+        args = ["apptainer", "exec", "--cleanenv", "--bind", f"{case}:/case", os.environ["CHT_SIF"],
+                "bash", "-c", full]
+    else:
+        args = ["docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}", "--shm-size=1g",
+                "-v", f"{case}:/case", IMAGE, "bash", "-c", full]
     with open(case / log, "w") as fh:
         r = subprocess.run(args, stdout=fh, stderr=subprocess.STDOUT, timeout=timeout)
     if check and r.returncode != 0:
@@ -476,6 +482,33 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
 
 
 # ------------------------------------------------------------------------------------------------ run
+def splice_init(case: Path, src: Path):
+    """Start from another converged case on the same mesh: copy its latest internal fields (T in every region; U,
+    p_rgh and p in the gas) into this case's 0/ files, keeping this case's boundary conditions."""
+    times = [d for d in src.iterdir() if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name) and d.name != "0"]
+    if not times:
+        raise SystemExit(f"{src} has no reconstructed time")
+    t = max(times, key=lambda d: float(d.name))
+    n = 0
+    for reg in (case / "0").iterdir():
+        if not reg.is_dir():
+            continue
+        for fld in ("T", "U", "p_rgh", "p"):
+            f_new, f_src = reg / fld, t / reg.name / fld
+            if not (f_new.exists() and f_src.exists()):
+                continue
+            ts = f_src.read_text()
+            i = ts.index("internalField")
+            j = ts.index("boundaryField", i)
+            block = ts[i:j].rstrip() + "\n"
+            tn = f_new.read_text()
+            a = tn.index("internalField")
+            b = tn.index(";", a) + 1
+            f_new.write_text(tn[:a] + block + tn[b:])
+            n += 1
+    return dict(init_from=src.name, time=t.name, fields=n)
+
+
 def run(spec: dict, fresh=False, mesh_from: str | None = None):
     case = RUNS / spec["name"]
     if fresh and case.exists():
@@ -494,6 +527,8 @@ def run(spec: dict, fresh=False, mesh_from: str | None = None):
     minfo = json.loads((case / "mesh_setup.json").read_text())
     regions = minfo["regions"]
     w = write_case(case, spec, regions, minfo)
+    if spec.get("init_from"):
+        spec["_init"] = splice_init(case, RUNS / spec["init_from"])
     (case / "spec.json").write_text(json.dumps(spec, indent=1))
     t_set = time.time()
     if NP > 1:

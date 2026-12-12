@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import subprocess
 import sys
@@ -32,7 +33,7 @@ import ccx  # noqa: E402
 import geometry as G  # noqa: E402
 import props as P  # noqa: E402
 
-RUNS = Path("/home/runner/work/cht-runs")
+RUNS = Path(os.environ.get("CHT_RUNS", "/home/runner/work/cht-runs"))   # cht/case.py's run folder
 PART_MAT = {
     "CROSS": "ss304", "VP_FLANGE": "ss304", "VP_GLASS": "kodial", "VP_KOVAR": "kovar", "GV_NIPPLE": "ss304",
     "GV_ISORING": "al6061", "GV_BODY": "al6061", "GV_GATE": "al6061", "TOP_REDUCER": "ss304", "TOP_NIPPLE": "ss304",
@@ -51,6 +52,8 @@ ELASTIC = {"ss304": (193e9, 0.29, 17.3e-6), "kodial": (64e9, 0.22, 5.1e-6), "kov
            "moly": (329e9, 0.31, 5.2e-6), "sapphire": (345e9, 0.29, 5.3e-6)}
 LEVELS = {   # quadratic tets (mm): coupon and carrier, other hot parts, mid, posts, glass, far walls
     "coarse": dict(h_sub=2.5, h_hot=3.5, h_mid=5.5, h_post=8.0, h_glass=6.0, h_far=18.0, grad=0.35),
+    # for the coupled transient: fewer cavity faces (the radiation solve scales with their square)
+    # (a coarser "coupled" level failed in gmsh: thin parts intersect, so the coupled run uses "coarse")
     "medium": dict(h_sub=1.8, h_hot=2.6, h_mid=4.2, h_post=6.0, h_glass=4.5, h_far=14.0, grad=0.30),
 }
 SIG = 5.670374419e-8
