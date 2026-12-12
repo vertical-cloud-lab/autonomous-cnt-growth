@@ -31,7 +31,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cad" / "library"))
 import libcad as L  # noqa: E402
-import check_mating as M  # noqa: E402
 
 GATES = dict(mating_r_mm=0.025, mating_pos_mm=0.05, box_mm=0.1, box_pct=0.1, surf_mating_mm=0.1, vol_pct=0.5)
 
@@ -253,8 +252,55 @@ def _edge_distance(faces, pts, step=0.05):
     return d
 
 
+R_MIN = 1.0      # mm: smaller cylinders are fillets, thread roots and pins
+
+
+# check_mating.features() as it stood when the tight_gates records were made (issues 50 and 59); issue 48's rewrite
+# (PR 57) replaced it with fidelity_gates.census(), so it is kept here to reproduce those records
+def _features(shape):
+    """(cylinders [(r, point on axis nearest the origin, unit direction)], knife tips [(r, center)])."""
+    import cadquery as cq
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Cone, GeomAbs_Cylinder
+    from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE
+    from OCP.TopExp import TopExp
+    from OCP.TopoDS import TopoDS
+    from OCP.TopTools import TopTools_IndexedDataMapOfShapeListOfShape
+    cyl, tips = {}, {}
+    for f in shape.Faces():
+        s = BRepAdaptor_Surface(f.wrapped)
+        if s.GetType() != GeomAbs_Cylinder:
+            continue
+        c = s.Cylinder()
+        r = c.Radius()
+        if r < R_MIN:
+            continue
+        a = c.Axis()
+        p, d = a.Location(), a.Direction()
+        dd = (d.X(), d.Y(), d.Z())
+        k = max(range(3), key=lambda i: abs(dd[i]))
+        dd = tuple(x if dd[k] > 0 else -x for x in dd)
+        t = p.X() * dd[0] + p.Y() * dd[1] + p.Z() * dd[2]
+        q = (p.X() - t * dd[0], p.Y() - t * dd[1], p.Z() - t * dd[2])
+        cyl[(round(r, 2), tuple(round(x, 1) for x in q), tuple(round(x, 2) for x in dd))] = (r, q, dd)
+    m = TopTools_IndexedDataMapOfShapeListOfShape()
+    TopExp.MapShapesAndAncestors_s(shape.wrapped, TopAbs_EDGE, TopAbs_FACE, m)
+    for i in range(1, m.Extent() + 1):
+        e = cq.Edge(TopoDS.Edge_s(m.FindKey(i)))
+        if e.geomType() != "CIRCLE":
+            continue
+        kinds = [BRepAdaptor_Surface(TopoDS.Face_s(f)).GetType() for f in m.FindFromIndex(i)]
+        if len(kinds) == 2 and all(k == GeomAbs_Cone for k in kinds):
+            c = e._geomAdaptor().Circle()
+            p = c.Location()
+            tips[(round(c.Radius(), 2), round(p.X(), 1), round(p.Y(), 1), round(p.Z(), 1))] = (c.Radius(), (p.X(), p.Y(), p.Z()))
+    return list(cyl.values()), list(tips.values())
+
+
+
+
 def mating_features(vs, ds):
-    fv, fd = M.features(vs), M.features(ds)
+    fv, fd = _features(vs), _features(ds)
     rows = []
     for r, q, u in fv[0]:
         best = None

@@ -5,8 +5,9 @@ Needs the private vendor cache only to make the JSON files:
     python design/integrated/fidelity/vendor_table.py /tmp/fidelity*.json --before design/integrated/fidelity/before_issue48.json
 
 --before adds each part's status and worst numbers from an earlier run of the same gates (the "before" of a fixing
-pass). before_issue48.json keeps issue 48's: the models as they stood before its fixes, and SS-400-3 as PR 53 left it
-(issue 50), before its hand-checked exceptions were written as fidelity.exceptions. The table carries differences
+pass). before_issue48.json keeps issue 48's: the models as they stood before its fixes, SS-400-3 as PR 53 left it
+(issue 50), before its hand-checked exceptions were written as fidelity.exceptions, and G46 (MKS 0248D-10000SV) as
+PR 62 left it (issue 59), before its CAD-true variant drew the file's sharp edges. The table carries differences
 only, never the maker's sizes. The hand readings of the earlier 1 % pass (PR 40, issue 45) stay in vendor_notes.json.
 """
 import json
@@ -104,7 +105,8 @@ out = ["# Vendor CAD against our reconstructions, at hundredths of a millimeter 
  "(`scripts/traceparts/tight_gates.py`, the `tight_gates` block of its `part.yaml`); its row here is the scripted check.",
  "MKS's 248A STEP (the 248D's predecessor, linked from the 248D page) came from mks.com signed in (issue 59) and reaches",
  "the cache the same way (release `vendor-cad-mks-20261211`). It is `fidelity_only` for G46 (0248D-10000SV), was checked",
- "by hand the same way, and is compared here with the CAD-true variant, as the scripted check.",
+ "by hand the same way, and is compared here with the CAD-true variant, as the scripted check (its Before is the variant",
+ "as PR 62 left it, whose edge breaks missed the surface gate).",
  "", "Re-run (needs the private cache; the Before column is `before_issue48.json`, from issue 48's run of the same gates):",
  "", "```bash",
  "/tmp/cadvenv/bin/python cad/library/check_fidelity.py --all-cached --with-default --json /tmp/fidelity.json",

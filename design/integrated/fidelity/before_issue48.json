@@ -87,6 +87,7 @@
 {"ref": "mean-well/DRC-100B", "status": "FAIL", "mating": {"worst_gated": Infinity}, "surface": {"mating": {"max": 25.554}, "other": {"max": null}}, "volume": {"pct": 667.38}},
 {"ref": "mean-well/SDR-120-24", "status": "FAIL", "mating": {"worst_gated": Infinity}, "surface": {"mating": {"max": 20.0}, "other": {"max": null}}, "volume": {"pct": 403.99}},
 {"ref": "mean-well/SDR-240-24", "status": "FAIL", "mating": {"worst_gated": Infinity}, "surface": {"mating": {"max": 31.499}, "other": {"max": null}}, "volume": {"pct": 493.24}},
+{"ref": "mks-instruments/0248D-10000SV", "status": "FAIL", "mating": {"worst_gated": 0.0}, "surface": {"mating": {"max": 0.125}, "other": {"max": 0.408}}, "volume": {"pct": -0.02}},
 {"ref": "omron/E5CC-QX2ASM-800", "status": "FAIL", "mating": {"worst_gated": 0.0}, "surface": {"mating": {"max": 7.0}, "other": {"max": null}}, "volume": {"pct": null}},
 {"ref": "robotiq/grp-es-cpl-077", "status": "FAIL", "mating": {"worst_gated": Infinity}, "surface": {"mating": {"max": 5.507}, "other": {"max": null}}, "volume": {"pct": 28.28}},
 {"ref": "robotiq/hnd-grp", "status": "FAIL", "mating": {"worst_gated": Infinity}, "surface": {"mating": {"max": 11.054}, "other": {"max": null}}, "volume": {"pct": 2.96}},
