@@ -214,7 +214,13 @@ Every ORC result must be reproducible and its data kept, not just its summary.
 6. **Scrub before anything leaves ORC:** no ORC username, home paths, numeric user id or full hostnames. Run the repo's scrub or scan on every bundle.
 7. **Report:** end each ORC report with a data table: what, size, sha256, and where each copy lives (repo path, Zenodo draft, Hugging Face, OneDrive).
 
-**Public archive workflow (2026-12-11):** `.github/workflows/orc-data.yml` (manual dispatch) calls the lab's `zenodo-dataset.yml`, which makes or updates an unpublished Zenodo dataset draft from a run's artifact (plain, scrubbed bundles plus `MANIFEST.csv`). `ZENODO_DATASET_TARGET` is `production`, but the workflow only ever makes drafts: Sterling publishes on zenodo.org. After he publishes, rerunning with `mode: community` adds the record to the vcl community and, with `hf_repo`, pushes the same files to a public Hugging Face dataset under `vertical-cloud-lab`, but only if every file matches the published record. Box and OneDrive copies come from the ORC session itself through the upload-only links, not from this workflow. The claude-orc job's own artifacts are age-encrypted (the repo is public), so they reach the archive only after Sterling's local session decrypts and reviews them.
+**Public archive workflow (2026-12-11):** `.github/workflows/orc-data.yml` (manual dispatch) calls the lab's `zenodo-dataset.yml` in the `orc-data` environment (never `byu-rc`). It decrypts the run's `*.age` artifacts with `ORC_DATA_AGE_IDENTITY`, checks them against `MANIFEST.csv`, and makes or updates an unpublished Zenodo dataset draft. `ZENODO_DATASET_TARGET` is `production`, but it only ever makes drafts: Sterling publishes on zenodo.org. After he publishes, rerunning with `mode: community` adds the record to the vcl community and, with `hf_repo`, pushes the same files to a public Hugging Face dataset under `vertical-cloud-lab`, but only if every file matches the published record.
+
+**Encryption rules for ORC bundles:**
+- **Actions artifacts** (the repo is public): encrypt each bundle to both keys, `age -r "$ORC_DATA_AGE_RECIPIENT" -r <transcript recipient>`. `ORC_DATA_AGE_RECIPIENT` is a repo variable.
+- **Box and OneDrive copies:** upload them **plain**. Those folders are private and upload-only.
+- **`MANIFEST.csv`:** its sha256 values are always of the plain files.
+- **Very large campaigns:** send the bulk only to Box and OneDrive. As artifacts, send only what a Zenodo record will hold (50 GB or less).
 
 ## `@claude-super`
 

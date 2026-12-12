@@ -4,9 +4,10 @@
 # and push the same, unchanged files to a public Hugging Face dataset. Box and OneDrive copies come from
 # the ORC session, not from here.
 #
-# The artifact must hold plain, already-scrubbed bundles plus MANIFEST.csv (this is public data). The
-# claude-orc job's own artifacts are age-encrypted, so they are re-uploaded plain only after review
-# (CLAUDE.md, "ORC provenance and data retention"). Runs only in the default environment: never byu-rc.
+# The artifact holds scrubbed bundles plus MANIFEST.csv (sha256 of the plain files). The claude-orc job's
+# artifacts are age-encrypted to ORC_DATA_AGE_RECIPIENT (and the transcript key); the workflow decrypts them
+# (CLAUDE.md, "ORC provenance and data retention"). The reusable workflow decrypts *.age with ORC_DATA_AGE_IDENTITY,
+# a secret of the orc-data environment (main only). Never pass byu-rc.
 name: Archive ORC data
 
 on:
@@ -28,5 +29,6 @@ jobs:
       artifact: ${{ inputs.artifact }}
       mode: ${{ inputs.mode }}
       hf_repo: ${{ inputs.hf_repo }}
+      environment: orc-data
       target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}  # production in CNT; drafts only
     secrets: inherit
