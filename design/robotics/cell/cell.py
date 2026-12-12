@@ -75,6 +75,10 @@ CELL = {
     "fiducial_time": (1.5, "agent-proposed: the D405 reads the station's AprilTag and the arm corrects, s"),
     "lid_time": (2.0, "agent-proposed: open or close a pod or hotel lid, s (not yet planned as an arm motion)"),
     "tray_time": (8.0, "agent-proposed: growth load-lock tray out or in, s (growth task to set)"),
+    "z_hub": (1250.0, "agent-proposed (DEC-712): the hand turns between a station and the pod only at or above this "
+                      "height: above the growth tray's approach (1210 mm) and 350 mm above the benches (900 mm)"),
+    "r_hub": (350.0, "agent-proposed (DEC-712): before turning, the hand pulls in to at most this far from the arm's "
+                     "base axis, so the turn stays in front of the growth enclosure face and off the at-line front"),
     "dt": (0.01, "plan sample time, s"),
 }
 C = {k: v[0] for k, v in CELL.items()}
@@ -212,8 +216,8 @@ def build_cell(cache: dict | None = None) -> Cell:
     cell.notes.append(f"IF-17 fix: the at-line station moved {off:.0f} mm along -y; its seat rides a Zaber "
                       f"X-LSM150A between y = {y_test:.0f} (under the punch) and y = {y_load:.0f} (the robot's "
                       f"hand-off); the stage body starts {y_body0 - col[1][1]:.0f} mm in front of the column")
-    add_room_items(cell)
     cell.parts_tm = cache["parts_tm"]
+    add_room_items(cell)
     return cell
 
 
@@ -221,8 +225,11 @@ def build_cell(cache: dict | None = None) -> Cell:
 # Room items this task adds: exit door, cameras, extinguisher, charging spot, consumables
 # ---------------------------------------------------------------------------------------------------------------
 ROOM = {
-    "door": ((4100.0, 5000.0), "agent-proposed: 900 mm exit door in the south wall, swinging in, hinge on its west "
-                               "jamb (clear of the charger lane); the facility task sets the real room (IF-08)"),
+    "door": ((4100.0, 5000.0), "agent-proposed: 900 mm exit door in the south wall, swinging out into the corridor "
+                               "(the direction of egress; NFPA 101 7.2.1.4.2 asks for it where a door serves a "
+                               "high-hazard contents area, and BYU EHS decides whether this room is one). Swinging "
+                               "in, its leaf stood in the MiR250's turn at the at-line lane's entry (first full "
+                               "check, 2026-12-12). The facility task sets the real room (IF-08)"),
     "ext330_at": ((5150.0, 0.0), "agent-proposed: Amerex 330 on the south wall beside the door's latch side"),
     "ext330": ((178.0, 610.0, 300.0), "Amerex 330 10 lb CO2: about 7 in. (178 mm) diameter, 24 in. (610 mm) tall, "
                                        "12 in. (300 mm) with its horn (distributor listings; Amerex sheet to confirm)"),
@@ -234,6 +241,7 @@ ROOM = {
                                                           "(spare carriers, quartz tubes and parts, tips, wipes)"),
 }
 R_ = {k: v[0] for k, v in ROOM.items()}
+DOOR_SWING = "out"   # "in" only as a planted fault (run.py --plant-fault door)
 
 # cameras as in byu-vcl's vertical lab: Raspberry Pi 5 units; overview = Camera Module 3 Wide (102 x 67 deg),
 # station = HQ Camera with the 16 mm C-mount lens (22.2 x 16.7 deg on the IMX477, byu-vcl vertical-lab README)
@@ -309,11 +317,20 @@ def camera_mesh(cam):
 
 def add_room_items(cell):
     import trimesh
-    # exit door (drawn open 90 deg, its leaf against the west jamb) and its swing, for the route check
+    # exit door, drawn open 90 deg on its west jamb: outside the room (swinging out, ROOM["door"]); DOOR_SWING = "in"
+    # is the planted fault that puts the leaf back in the robot's turn
     x0, x1 = R_["door"]
-    leaf = box_tm((x0, 0.0, 0.0), (x0 + 45.0, x1 - x0, 2100.0))
+    if DOOR_SWING == "in":
+        leaf = box_tm((x0, 0.0, 0.0), (x0 + 45.0, x1 - x0, 2100.0))
+    else:
+        leaf = box_tm((x0, -(x1 - x0), 0.0), (x0 + 45.0, -60.0, 2100.0))
     cell.items["exit_door_leaf_open"] = Item("exit_door_leaf_open", leaf, "facility", hexrgb("#b9a27e"), 1.0, "room",
-                                             label="Exit door (drawn open)")
+                                             label="Exit door, swinging out")
+    # the sample hotel's lid, standing open behind the plate (design/robotics/cad/parts/hotel_rack): the arm works
+    # beside it at every hotel pick and place, so it is a collision item (the robotics model's own check left it out)
+    lid = cell.parts_tm["hotel_lid"].copy().apply_translation((rob.HOTEL_REF[0], rob.HOTEL_REF[1], P["bench_h"]))
+    cell.items["hotel_lid_open"] = Item("hotel_lid_open", lid, "robotics", hexrgb("#d6eaf8"), 0.45, "station:hotel",
+                                        label="Hotel lid (open)")
     # wall extinguisher: Amerex 330, cylinder plus horn hose, on a wall hook
     ex, ey = R_["ext330_at"]
     dia, h, w = R_["ext330"]

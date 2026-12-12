@@ -5,11 +5,18 @@ where the carrier is, the stations' moving parts (growth tray, at-line shuttle, 
 drive the MuJoCo run (mujoco_sim.py), the exact collision check (check.py) and the CAD renders (render.py).
 
 S1 rack to growth: charger -> hotel (pick a fresh coupon's carrier) -> growth load-lock tray (place); tray in.
-S2 growth to the custom indenter: tray out -> pick the grown forest -> pod on the robot's deck (lid closed) -> drive
-   -> at-line indenter: pick from the pod, place on the shuttle's seat at the load position; shuttle under the punch.
+S2 growth to the custom indenter: tray out -> pick the grown forest -> tray in -> pod on the robot's deck (lid closed)
+   -> drive -> at-line indenter: pick from the pod, place on the shuttle's seat at the load position; shuttle under
+   the punch.
 S3 unloading: shuttle back -> pick the tested forest -> pod -> drive -> hotel: pick from the pod, place in an archive
    pocket.
 S4 docking to charge: hotel -> charger lane -> onto the MiR Charge 48V's contacts, arm stowed.
+
+Every arm transfer goes through hubs (DEC-712): the hand rises and pulls in toward the arm's base axis over the
+station it leaves (C["z_hub"], at most C["r_hub"] out), turns in joint space only up there, and comes down over the
+pocket it goes to; each joint takes its shortest equivalent angle (UR joints turn +/-360 deg). The first full check
+(2026-12-12) found joint moves straight from a station to the pod sweeping the hand through the growth enclosure,
+the load-lock tray, the at-line enclosure's front and the hotel bench.
 """
 from __future__ import annotations
 
@@ -186,9 +193,21 @@ class Planner:
                                         f"{caption.split(':')[0]}", "wait", name)
 
     # --- the arm ------------------------------------------------------------------------------------------------
+    @staticmethod
+    def unwrap(q, ref):
+        """Shift each +/-360 deg joint by a full turn toward ref (the elbow's range is +/-180 deg)."""
+        q = np.array(q, float)
+        for j in (0, 3, 4, 5):
+            while q[j] - ref[j] > math.pi and q[j] - 2 * math.pi >= LIM["q_lo"][j]:
+                q[j] -= 2 * math.pi
+            while ref[j] - q[j] > math.pi and q[j] + 2 * math.pi <= LIM["q_hi"][j]:
+                q[j] += 2 * math.pi
+        return q
+
     def ik(self, target, seed, base=None, tag=""):
         t_arm = self.t_arm(base)
         q, perr, rerr = self.arm.ik(target, t_arm, rob.seeds_for(self.arm, seed))
+        q = self.unwrap(q, np.asarray(seed, float))
         fr = self.arm.frames(q, t_arm)
         self.ik_log.append(dict(seq=self.seq, tag=tag, pos_err_mm=perr, rot_err_deg=rerr,
                                 q_deg=[round(math.degrees(a), 2) for a in q],
@@ -208,28 +227,20 @@ class Planner:
         dj, vj = abs(dq[j]), vmax[j]
         self.advance(T, lambda u, tau: dict(q=q0 + dq * trap_u(tau, T, dj, vj, a)), "arm", caption, station)
 
-    def movel(self, p0, p1, yaw, caption, station="", v=None, frame=None):
-        """Straight-line tool move between carrier positions p0 -> p1 (world, or robot frame when frame='robot')."""
+    def movel(self, p0, p1, yaw_w, caption, station="", v=None):
+        """Straight-line tool move between carrier positions p0 -> p1 (world), carrier yaw yaw_w (world, deg)."""
         v = v or C["movel_v"]
         L = math.dist(p0, p1)
         T = trap(L, v, C["movel_a"])
         if T <= 0:
             return
-        base = self.state.base
-        t_rob = self.t_robot()
-
-        def to_world(p):
-            if frame == "robot":
-                return tuple((t_rob @ np.array([*p, 1.0]))[:3])
-            return p
-
-        yaw_w = yaw + (base[2] if frame == "robot" else 0.0)
         qprev = [self.state.q.copy()]
 
         def fn(u, tau):
             s = trap_u(tau, T, L, v, C["movel_a"])
-            p = tuple(a + (b - a) * s for a, b in zip(to_world(p0), to_world(p1)))
+            p = tuple(a + (b - a) * s for a, b in zip(p0, p1))
             q = self.arm.ik(rob.grip_target(p, yaw_w), self.t_arm(), [qprev[0]])[0]
+            q = self.unwrap(q, qprev[0])
             qprev[0] = q
             return dict(q=q.copy())
 
@@ -248,46 +259,62 @@ class Planner:
             self.advance(C["grip_time"], lambda u, tau: dict(opening=o0 + (o1 - o0) * min(1, 2 * u)), "grip", caption,
                          station)
 
-    # --- a pick or a place at a station's vias (world) or a pocket (robot frame) -----------------------------------
+    # --- hubs: where the hand turns between a station and the pod ---------------------------------------------------
+    def hub_point(self, p_world, over=False):
+        """Above p (over=True: straight above it; else pulled in toward the arm's base axis to at most r_hub),
+        at z_hub or the point's own height if that is higher."""
+        ab = self.t_arm()[:3, 3]
+        d = np.array(p_world[:2], float) - ab[:2]
+        r = float(np.linalg.norm(d))
+        rr = r if over else min(r, C["r_hub"])
+        xy = ab[:2] + (d / r * rr if r > 1e-6 else 0.0)
+        return (float(xy[0]), float(xy[1]), max(C["z_hub"], float(p_world[2])))
+
+    def to_world(self, p, frame):
+        return tuple((self.t_robot() @ np.array([*p, 1.0]))[:3]) if frame == "robot" else tuple(p)
+
     def pick_place(self, kind: str, vias: list, yaw: float, label: str, station: str, frame=None, place_at=None,
                    fid=True):
-        """Approach vias[0] (MoveJ), straight lines down the vias, pick or place, straight back up."""
+        """Joint move to the hub over the station (or the pod), straight down the vias, pick or place, straight back
+        up to the hub."""
         caption = f"{label}: {kind}"
-        t_rob = self.t_robot()
-
-        def world(p):
-            return tuple((t_rob @ np.array([*p, 1.0]))[:3]) if frame == "robot" else p
-
+        wv = [self.to_world(v, frame) for v in vias]
         yaw_w = yaw + (self.state.base[2] if frame == "robot" else 0.0)
-        q_app = self.ik(rob.grip_target(world(vias[0]), yaw_w), self.state.q, tag=f"{station} {kind} approach")
-        self.movej(q_app, caption, station)
+        hub = self.hub_point(wv[0], over=(frame == "robot"))
+        q_hub = self.ik(rob.grip_target(hub, yaw_w), self.state.q, tag=f"{station} {kind} hub")
+        self.movej(q_hub, caption, station)
+        if math.dist(hub, wv[0]) > 0.5:
+            self.movel(hub, wv[0], yaw_w, caption, station)
+        self.ik(rob.grip_target(wv[0], yaw_w), self.state.q, tag=f"{station} {kind} approach")
         if fid:
             self.wait(C["fiducial_time"], f"{label}: wrist D405 reads the station's AprilTag", "wait", station)
-        for a, b in zip(vias[:-1], vias[1:]):
-            last = b == vias[-1]
+        for a, b in zip(wv[:-1], wv[1:]):
+            last = b == wv[-1]
             if last and math.dist(a, b) > 20.0:   # the last 20 mm at seat speed
                 mid = tuple(bb + (aa_ - bb) * 20.0 / math.dist(a, b) for aa_, bb in zip(a, b))
-                self.movel(a, mid, yaw, caption, station, frame=frame)
-                self.movel(mid, b, yaw, caption, station, v=C["movel_v_seat"], frame=frame)
+                self.movel(a, mid, yaw_w, caption, station)
+                self.movel(mid, b, yaw_w, caption, station, v=C["movel_v_seat"])
             else:
-                self.movel(a, b, yaw, caption, station, v=C["movel_v_seat"] if last else None, frame=frame)
-        self.ik(rob.grip_target(world(vias[-1]), yaw_w), self.state.q, tag=f"{station} {kind}")
+                self.movel(a, b, yaw_w, caption, station, v=C["movel_v_seat"] if last else None)
+        self.ik(rob.grip_target(wv[-1], yaw_w), self.state.q, tag=f"{station} {kind}")
         if kind == "pick":
             self.grip(True, caption, station)
         else:
             self.grip(False, caption, station, carrier=place_at[0], carrier_tf=place_at[1])
-        rev = vias[::-1]
+        rev = wv[::-1]
         for a, b in zip(rev[:-1], rev[1:]):
-            first = a == vias[-1]
+            first = a == wv[-1]
             if first and math.dist(a, b) > 20.0:
                 mid = tuple(aa_ + (bb - aa_) * 20.0 / math.dist(a, b) for aa_, bb in zip(a, b))
-                self.movel(a, mid, yaw, caption, station, v=C["movel_v_seat"], frame=frame)
-                self.movel(mid, b, yaw, caption, station, frame=frame)
+                self.movel(a, mid, yaw_w, caption, station, v=C["movel_v_seat"])
+                self.movel(mid, b, yaw_w, caption, station)
             else:
-                self.movel(a, b, yaw, caption, station, frame=frame)
+                self.movel(a, b, yaw_w, caption, station)
+        if math.dist(hub, wv[0]) > 0.5:
+            self.movel(wv[0], hub, yaw_w, caption, station)
 
     def stow(self, caption, station=""):
-        self.movej(np.array(rob.STOW_Q), caption, station)
+        self.movej(self.unwrap(np.array(rob.STOW_Q), self.state.q), caption, station)
 
 
 def station_vias(st):
@@ -324,7 +351,8 @@ def plan_all(cell, arm=None) -> Planner:
     pl.wait(2.0, "S2: growth done, carrier cooled to 60 C or less (time not to scale)", "wait", "growth")
     pl.advance(C["tray_time"], lambda u, tau: dict(tray=u), "station", "Load-lock tray out", "growth")
     pl.pick_place("pick", v, gro.carrier_yaw, "Growth load-lock tray (grown forest)", "growth")
-    pl.wait(C["lid_time"], "Transport pod: lid opens", "station", "growth", pod_lid=1.0)
+    pl.advance(C["tray_time"], lambda u, tau: dict(tray=1.0 - u, pod_lid=1.0 if u > 0.75 else 0.0), "station",
+               "Load-lock tray back in, empty; transport pod lid opens", "growth")
     pl.pick_place("place", pod_vias, 0.0, "Transport pod on the deck", "pod", frame="robot",
                   place_at=("pod", rob.tf(pod_p)), fid=False)
     pl.stow("Arm stowed", "growth")
@@ -364,3 +392,20 @@ def plan_all(cell, arm=None) -> Planner:
     pl.drive_to("charger", "S4: drive to the MiR Charge 48V")
     pl.wait(3.0, "Charging contacts engaged (MiR Charge 48V)", "wait", "charger")
     return pl
+
+
+def carrier_world(s, cell, robot=None, arm=None) -> np.ndarray:
+    """The carrier's planned world pose (bottom-face center frame) at a sample: in the hand, in the robot's pod, on
+    the growth tray (which slides in), on the at-line shuttle's seat (which slides under the punch) or in the hotel."""
+    if s.carrier == "hand":
+        arm = arm or rob.Arm("ur12e")
+        t0 = arm.frames(s.q, rob.arm_base_tf(rob.robot_base_tf(s.base)))[-1] @ arm.t_tool0
+        return t0 @ arm.t_tcp @ rob.tf((0, 0, P["carrier_t"] / 2), rob.rpy(math.pi, 0, 0))
+    M = np.asarray(s.carrier_tf, float)
+    if s.carrier == "pod":
+        return rob.robot_base_tf(s.base) @ M
+    if s.carrier == "tray":
+        return rob.tf((0.0, (1.0 - s.tray) * P["tray_protrusion"], 0.0)) @ M
+    if s.carrier == "seat":
+        return rob.tf((0.0, -(1.0 - s.shuttle) * cell.shuttle["travel"], 0.0)) @ M
+    return M

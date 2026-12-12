@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
 """Renders and clips of the robot cell: the overview, the charging dock, and each sequence (S1 to S4) twice, as the
-MuJoCo simulation (the physics state: the carrier where the sim put it) and as a CAD render of the same plan (the
-exact geometry the collision check used). Both use the same shots, so the two clips of a sequence match frame for
-frame. Every frame is 1920 x 1080 with the whole scene in view, a title bar, tool names on leader lines and a
-caption band; drives, waits and station moves play faster than real time, and the clock shows plan time.
+MuJoCo simulation (the physics state: the carrier where the simulation put it) and as a CAD render of the same plan
+(the robot's exact meshes posed as the collision check posed them). Both use the same frame timeline and the same
+camera track, so the two clips of a sequence match frame for frame.
 
-    CNT_VENDOR_CAD=off MUJOCO_GL=egl xvfb-run -a -s "-screen 0 1920x1080x24" \
-        /tmp/cadvenv/bin/python design/robotics/cell/render.py --what stills
-    ... --what mujoco --seq S1     # one clip; --what cad --seq S1; --what all
+Every frame is 1920 x 1080: a title band (64 px, the clip's one message), the scene (1920 x 830, never covered by
+text), and a bottom band with the step (48 px) and the tag (48 px, gray: SIMULATED or RENDER, the plan time and the
+playback speed). Tool names sit in 48 px boxes on leader lines (doumont-figures skill). Drives, waits and station
+moves play faster than real time; the clock shows plan time.
+
+    export CNT_VENDOR_CAD=off MUJOCO_GL=egl
+    /tmp/cadvenv/bin/python design/robotics/cell/render.py stills
+    /tmp/cadvenv/bin/python design/robotics/cell/render.py clip --kind mujoco --seq S1 [--part 0/3]
+    /tmp/cadvenv/bin/python design/robotics/cell/render.py clip --kind cad --seq S1 [--part 0/3]   (under xvfb-run)
+    /tmp/cadvenv/bin/python design/robotics/cell/render.py encode --clip S1_mujoco
+    /tmp/cadvenv/bin/python design/robotics/cell/render.py sheet --clip S1_mujoco    (contact sheet for the audit)
+
+Inputs: build/plan.pkl, build/sim_rec.pkl and build/mjcf/cell.xml from run.py; out/results.json for the numbers in
+the titles. Frames go to build/frames/<clip>/ (ignored), clips to out/clips/<clip>.mp4.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import pickle
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -25,44 +37,63 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from cell import C, P, rob  # noqa: E402
+from cell import C, P, rob, build_cell, load_cache, CAMS  # noqa: E402
 
 OUT = HERE / "out"
+BUILD = HERE / "build"
 W, H = 1920, 1080
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-TITLES = {"S1": "S1  Fresh coupon: sample hotel to the growth module",
-          "S2": "S2  Grown forest: growth module to the custom at-line indenter",
-          "S3": "S3  Unloading: tested forest to the hotel's archive",
-          "S4": "S4  Docking to charge: MiR Charge 48V"}
-SPEED = {"drive": 4.0, "wait": 5.0, "station": 4.0, "arm": 1.5, "grip": 1.0}
+TOP, BOT = 100, 150                   # title band; step + tag bands
+SH = H - TOP - BOT                    # scene height, 830 px
+FOVY = 40.0                           # vertical field of view of both renderers (deg)
 FPS = 15
+FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+FONT_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+if not Path(FONT).exists():
+    FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+PX_TITLE, PX_TEXT = 64, 48
+SPEED = {"drive": 4.0, "wait": 4.0, "station": 3.0, "arm": 1.5, "grip": 1.0}
+HOLD = 1.5                            # s of video held on the first and last frame of a clip
 
-# shots: (lookat xyz mm, distance mm, azimuth deg, elevation deg); MuJoCo free-camera convention
+COLORS = dict(rob.COLORS) | {"extinguisher_322": "#c0392b", "pod_lid": "#d6eaf8", "coupon": "#7f8c8d",
+                             "forest": "#111111"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Shots: (lookat xyz mm, distance mm, azimuth deg, elevation deg), MuJoCo's free-camera convention:
+# forward = (cos el cos az, cos el sin az, sin el), camera = lookat - distance * forward
+# ---------------------------------------------------------------------------------------------------------------
 SHOTS = {
-    "room": ((3400.0, 2450.0, 400.0), 9800.0, -62.0, -42.0),
-    "hotel": ((900.0, 3050.0, 850.0), 3300.0, -28.0, -30.0),
-    "growth": ((2350.0, 3900.0, 1000.0), 3200.0, -55.0, -26.0),
-    "mechanical": ((3000.0, 1000.0, 950.0), 3300.0, 62.0, -28.0),
-    "charger": ((6050.0, 1250.0, 500.0), 3400.0, -118.0, -30.0),
-    "pod": None,   # follows the robot: chosen per frame from its dock
+    "room": ((3300.0, 2350.0, 350.0), 10400.0, 118.0, -48.0),
+    "hotel": ((820.0, 3330.0, 760.0), 3300.0, 72.0, -24.0),
+    "growth": ((2250.0, 3920.0, 820.0), 3600.0, 128.0, -22.0),
+    "mechanical": ((2950.0, 950.0, 780.0), 3500.0, -118.0, -24.0),
+    "charger": ((6300.0, 1150.0, 380.0), 3300.0, -32.0, -22.0),
+    "dock_close": ((6480.0, 1080.0, 300.0), 2300.0, -58.0, -20.0),
+    "overview": ((3300.0, 2400.0, 300.0), 10600.0, 125.0, -42.0),
+}
+TITLE_FMT = {
+    "S1": "S1: fresh coupon, hotel to growth tray in {t:.0f} s",
+    "S2": "S2: grown forest to the at-line indenter in {t:.0f} s",
+    "S3": "S3: tested forest back to the hotel archive in {t:.0f} s",
+    "S4": "S4: back onto the MiR Charge 48V in {t:.0f} s",
 }
 
 
-def cam_pose(shot):
+def cam_vectors(shot):
     (lx, ly, lz), dist, az, el = shot
     a, e = math.radians(az), math.radians(el)
     fwd = np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)])
-    pos = np.array([lx, ly, lz]) - dist * fwd
-    return pos, np.array([lx, ly, lz]), fwd
+    look = np.array([lx, ly, lz], float)
+    return look - dist * fwd, look, fwd
 
 
-def project(pts, pos, fwd, fovy_deg=40.0, w=W, h=H):
-    up0 = np.array([0, 0, 1.0])
-    right = np.cross(fwd, up0)
+def project(pts, shot, w=W, h=SH):
+    """Pixel coordinates (scene image) of world points (mm) for a shot; None behind the camera."""
+    pos, _, fwd = cam_vectors(shot)
+    right = np.cross(fwd, np.array([0, 0, 1.0]))
     right /= np.linalg.norm(right)
     up = np.cross(right, fwd)
-    t = math.tan(math.radians(fovy_deg) / 2)
+    t = math.tan(math.radians(FOVY) / 2)
     out = []
     for p in pts:
         v = np.asarray(p, float) - pos
@@ -70,124 +101,601 @@ def project(pts, pos, fwd, fovy_deg=40.0, w=W, h=H):
         if z <= 1:
             out.append(None)
             continue
-        xn = (v @ right) / z / (t * w / h)
-        yn = (v @ up) / z / t
-        out.append((w / 2 * (1 + xn), h / 2 * (1 - yn)))
+        out.append((w / 2 * (1 + (v @ right) / z / (t * w / h)), h / 2 * (1 - (v @ up) / z / t)))
     return out
 
 
-def shot_for(s):
-    """Which shot a sample is shown in."""
-    if s.phase == "drive":
-        return "room"
-    st = s.station
-    if st == "pod":
-        # the pod picks happen at the dock the robot is at
-        for k, sh in (("hotel", "hotel"), ("growth", "growth"), ("mechanical", "mechanical")):
-            if math.dist(s.base[:2], DOCKS[k][:2]) < 5:
-                return sh
-        return "room"
-    return st if st in SHOTS and SHOTS[st] else "room"
+def blend_shot(a, b, u):
+    u = 0.5 - 0.5 * math.cos(math.pi * min(max(u, 0.0), 1.0))
+    (la, da, aa, ea), (lb, db, ab, eb) = a, b
+    daz = (ab - aa + 180.0) % 360.0 - 180.0
+    return (tuple(np.array(la) + (np.array(lb) - np.array(la)) * u), da + (db - da) * u, aa + daz * u,
+            ea + (eb - ea) * u)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Inputs
+# ---------------------------------------------------------------------------------------------------------------
+def load_inputs():
+    with open(BUILD / "plan.pkl", "rb") as f:
+        samples = pickle.load(f)
+    res = json.loads((OUT / "results.json").read_text()) if (OUT / "results.json").exists() else {}
+    return samples, res
 
 
 DOCKS = {}
 
 
+def station_at(s):
+    for k, d in DOCKS.items():
+        if math.dist(s.base[:2], d[:2]) < 5.0:
+            return k
+    return None
+
+
+def shot_for(s) -> str:
+    if s.phase == "drive":
+        return "room"
+    st = s.station
+    if st == "pod":
+        st = station_at(s) or "room"
+    if st in ("hotel", "growth", "mechanical", "charger"):
+        return st
+    return "room"
+
+
 def timeline(samples, seq):
-    """Sample indices for each video frame of one sequence, with the playback speed of each phase."""
+    """[(sample index, shot name)] for each video frame of one sequence, with HOLD seconds at both ends."""
     idx = [i for i, s in enumerate(samples) if s.seq == seq]
-    frames, vt, nxt = [], 0.0, 0.0
+    frames = [idx[0]] * int(HOLD * FPS)
+    vt, nxt = 0.0, 0.0
     for k in range(1, len(idx)):
         s0, s1 = samples[idx[k - 1]], samples[idx[k]]
-        sp = SPEED.get(s1.phase, 1.0)
-        vt += (s1.t - s0.t) / sp
+        vt += (s1.t - s0.t) / SPEED.get(s1.phase, 1.0)
         while vt >= nxt:
             frames.append(idx[k])
             nxt += 1.0 / FPS
+    frames += [idx[-1]] * int(HOLD * FPS)
     return frames
 
 
-def labels_for(s, cell, sh):
-    """Tool names in view: (xyz, text)."""
+def camera_track(samples, frames, blend_frames=int(1.2 * FPS)):
+    """One camera per frame: the frame's shot, blended over blend_frames after every change of shot."""
+    names = [shot_for(samples[i]) for i in frames]
+    # a drive that lasts under 2 s of video keeps the station shot (no whip pan to the room and back)
+    k = 0
+    while k < len(names):
+        j = k
+        while j < len(names) and names[j] == names[k]:
+            j += 1
+        if names[k] == "room" and (j - k) < 2 * FPS and k > 0 and j < len(names) and names[k - 1] == names[j]:
+            for m in range(k, j):
+                names[m] = names[k - 1]
+        k = j
+    cams, cur, start, frm = [], SHOTS[names[0]], 0, SHOTS[names[0]]
+    for f, n in enumerate(names):
+        tgt = SHOTS[n]
+        if tgt != cur:
+            frm, cur, start = cams[-1] if cams else tgt, tgt, f
+        u = (f - start) / blend_frames
+        cams.append(blend_shot(frm, cur, u) if u < 1.0 else cur)
+    return cams, names
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Tool names on screen
+# ---------------------------------------------------------------------------------------------------------------
+STATION_LABELS = {
+    "hotel": [((412.0, 3060.0, 925.0), "Sample hotel (24 pockets)"),
+              ((80.0, 2620.0, 1650.0), "Hotel camera: Pi 5 + HQ Camera")],
+    "growth": [((2400.0, 4190.0, 1050.0), "Growth load-lock tray"),
+               ((2950.0, 4230.0, 1790.0), "Load-lock camera: Pi 5 + HQ"),
+               ((2000.0, 4600.0, 1750.0), "Growth module enclosure")],
+    "mechanical": [((3110.0, 470.0, 1200.0), "Custom at-line indenter"),
+                   ((3100.0, 600.0, 935.0), "Zaber X-LSM150A load shuttle"),
+                   ((3420.0, 160.0, 1520.0), "Indenter camera: Pi 5 + HQ")],
+    "charger": [((6910.0, 1110.0, 330.0), "MiR Charge 48V"),
+                ((6960.0, 1600.0, 1470.0), "Charger camera: Pi 5 + HQ"),
+                ((5150.0, 150.0, 1000.0), "Amerex 330 CO₂, 10 lb")],
+    "room": [((2400.0, 4500.0, 1900.0), "Growth module"),
+             ((3100.0, 470.0, 1500.0), "At-line indenter"),
+             ((412.0, 3233.0, 1000.0), "Sample hotel"),
+             ((6600.0, 4700.0, 2050.0), "Gas cabinet"),
+             ((6910.0, 1110.0, 360.0), "MiR Charge 48V")],
+}
+
+
+def robot_points(s, arm):
     t_robot = rob.robot_base_tf(s.base)
+    fr = arm.frames(s.q, rob.arm_base_tf(t_robot))
+
     def rp(x, y, z):
         return tuple((t_robot @ np.array([x, y, z, 1.0]))[:3])
-    arm = rob.Arm("ur12e")
-    fr = arm.frames(s.q, rob.arm_base_tf(t_robot))
     tcp = (fr[-1] @ arm.t_tool0)[:3, 3]
-    elbow = fr[3][:3, 3]
-    L = [(rp(150, 0, 330), "MiR250 base + ER-FLEX 250 top module"),
-         (tuple(elbow), "UR12e-1300 arm"),
-         (tuple(tcp + np.array([0, 0, 60.0])), "Robotiq Hand-E + RealSense D405"),
-         (rp(150, -195, 520), "Amerex 322 CO2 (on the robot)"),
-         (rp(235, 60, 420), "Transport pod (lidded)")]
-    near = {"hotel": [((450.0, 3200.0, 960.0), "Sample hotel (24 pockets)"),
-                      ((210.0, 1260.0, 470.0), "Sealed CNT waste"), ((260.0, 550.0, 920.0), "Consumables cabinet")],
-            "growth": [((2400.0, 4180.0, 1080.0), "Load-lock tray (growth module)"),
-                       ((2950.0, 4230.0, 1800.0), "Load-lock camera (Pi 5 + HQ)")],
-            "mechanical": [((3100.0, 470.0, 1080.0), "Custom at-line indenter"),
-                           ((3100.0, 560.0, 900.0), "X-LSM150A load shuttle"),
-                           ((3420.0, 160.0, 1540.0), "Indenter camera")],
-            "charger": [((6900.0, 1110.0, 380.0), "MiR Charge 48V"),
-                        ((5150.0, 140.0, 1100.0), "Amerex 330 CO2 (wall, by exit)"),
-                        ((6960.0, 1600.0, 1500.0), "Charger camera")],
-            "room": [((6450.0, 4700.0, 2050.0), "Gas cabinet 1179F (H2, C2H4)"),
-                     ((2400.0, 4600.0, 1500.0), "Growth module"), ((3100.0, 450.0, 1400.0), "Custom at-line indenter"),
-                     ((450.0, 3200.0, 1000.0), "Sample hotel"), ((6900.0, 1110.0, 420.0), "MiR Charge 48V"),
-                     ((150.0, 4850.0, 2350.0), "Overview camera"), ((5150.0, 140.0, 1150.0), "Amerex 330 CO2"),
-                     ((4835.0, 4950.0, 1400.0), "Safety and control panel"),
-                     ((6550.0, 3000.0, 900.0), "Microbalance")]}
-    return L + near.get(sh, [])
+    return {"base": rp(330.0, 0.0, 250.0), "arm": tuple((fr[2][:3, 3] + fr[3][:3, 3]) / 2), "hand": tuple(tcp),
+            "ext": rp(150.0, -195.0, 440.0), "pod": rp(235.0, 60.0, 400.0)}
 
 
-def overlay(img, title, caption, clock, labels, shot, note="Render of a concept, not a photo"):
-    from PIL import Image, ImageDraw, ImageFont
-    im = Image.fromarray(img).convert("RGB")
-    dr = ImageDraw.Draw(im, "RGBA")
-    f_t = ImageFont.truetype(FONT_B, 34)
-    f_c = ImageFont.truetype(FONT, 28)
-    f_l = ImageFont.truetype(FONT, 22)
-    f_s = ImageFont.truetype(FONT, 20)
-    dr.rectangle((0, 0, W, 62), fill=(255, 255, 255, 225))
-    dr.text((24, 12), title, font=f_t, fill=(20, 20, 20))
-    dr.text((W - 24, 18), clock, font=f_c, fill=(60, 60, 60), anchor="ra")
-    dr.rectangle((0, H - 70, W, H), fill=(255, 255, 255, 225))
-    dr.text((24, H - 54), caption, font=f_c, fill=(20, 20, 20))
-    dr.text((W - 24, H - 46), note, font=f_s, fill=(110, 110, 110), anchor="ra")
-    pos, look, fwd = cam_pose(shot)
-    pts = project([p for p, _ in labels], pos, fwd)
-    placed = []
-    for (p3, txt), uv in zip(labels, pts):
-        if uv is None:
-            continue
-        u, v = uv
-        if not (0.03 * W < u < 0.97 * W and 0.08 * H < v < 0.86 * H):
-            continue
-        tw = dr.textlength(txt, font=f_l)
-        lx = min(max(u + 40, 20), W - tw - 30)
-        ly = v - 46
-        for _ in range(12):   # avoid overlapping label boxes
-            if any(abs(ly - py) < 32 and lx < px + pw + 10 and px < lx + tw + 10 for px, py, pw in placed):
-                ly -= 34
-            else:
-                break
-        ly = min(max(ly, 70), H - 110)
-        placed.append((lx, ly, tw))
-        dr.line((u, v, lx, ly + 14), fill=(30, 30, 30, 230), width=2)
-        dr.ellipse((u - 4, v - 4, u + 4, v + 4), fill=(200, 40, 40, 255))
-        dr.rectangle((lx - 6, ly - 2, lx + tw + 6, ly + 28), fill=(255, 255, 255, 215), outline=(60, 60, 60, 200))
-        dr.text((lx, ly), txt, font=f_l, fill=(15, 15, 15))
-    return np.asarray(im)
+def labels_for(s, shot_name, arm):
+    rp = robot_points(s, arm)
+    if shot_name == "room":
+        robot = [(rp["base"], "UR12e on MiR250")]
+    elif shot_name in ("charger", "dock_close"):
+        robot = [(rp["base"], "MiR250 base"), (rp["ext"], "Amerex 322 CO₂, 5 lb")]
+    else:
+        robot = [(rp["arm"], "UR12e arm"), (rp["hand"], "Robotiq Hand-E + D405"), (rp["base"], "MiR250 base")]
+        if s.pod_lid > 0.5 or s.station == "pod":
+            robot.append((rp["pod"], "Transport pod"))
+    return robot + STATION_LABELS.get(shot_name if shot_name != "dock_close" else "charger", [])
 
 
-def write_video(frames_iter, path: Path, fps=FPS):
-    import imageio.v2 as imageio
-    path.parent.mkdir(parents=True, exist_ok=True)
-    w = imageio.get_writer(str(path), fps=fps, codec="libx264", quality=7, macro_block_size=8,
-                           ffmpeg_params=["-pix_fmt", "yuv420p"])
-    n = 0
-    for fr in frames_iter:
-        w.append_data(fr)
-        n += 1
-    w.close()
-    return n
+class Labeler:
+    """Places label boxes beside their anchors without overlaps, keeping each label's side between frames."""
+
+    OFFS = [(1, -1), (-1, -1), (1, 1), (-1, 1)]
+
+    def __init__(self):
+        from PIL import ImageFont
+        self.f = ImageFont.truetype(FONT_B, PX_TEXT)
+        self.prev = {}
+
+    def place(self, draw, items, shot):
+        uv = project([p for p, _ in items], shot)
+        boxes, out = [], []
+        anchors = [u for u in uv if u is not None]
+        for (p, txt), a in zip(items, uv):
+            if a is None:
+                continue
+            u, v = a
+            if not (8 < u < W - 8 and 8 < v < SH - 8):
+                continue
+            tw = draw.textlength(txt, font=self.f)
+            bw, bh = tw + 28, PX_TEXT + 18
+            order = [self.prev[txt]] + [o for o in self.OFFS if o != self.prev.get(txt)] if txt in self.prev \
+                else list(self.OFFS)
+            best = None
+            for dist in (70, 120, 180, 250):
+                for sx, sy in order:
+                    x0 = u + (dist * 0.6 if sx > 0 else -dist * 0.6 - bw)
+                    y0 = v + (dist * 0.5 if sy > 0 else -dist * 0.5 - bh)
+                    box = (x0, y0, x0 + bw, y0 + bh)
+                    if box[0] < 10 or box[2] > W - 10 or box[1] < 10 or box[3] > SH - 10:
+                        continue
+                    if any(box[0] < b[2] + 8 and box[2] > b[0] - 8 and box[1] < b[3] + 8 and box[3] > b[1] - 8
+                           for b in boxes):
+                        continue
+                    if any(box[0] - 6 < au < box[2] + 6 and box[1] - 6 < av < box[3] + 6 for au, av in anchors):
+                        continue
+                    best = (box, (sx, sy))
+                    break
+                if best:
+                    break
+            if best is None:
+                continue
+            box, side = best
+            self.prev[txt] = side
+            boxes.append(box)
+            out.append((a, box, txt))
+        return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Overlay
+# ---------------------------------------------------------------------------------------------------------------
+class Overlay:
+    def __init__(self):
+        from PIL import ImageFont
+        self.ft = ImageFont.truetype(FONT_B, PX_TITLE)
+        self.fs = ImageFont.truetype(FONT, PX_TEXT)
+        self.fb = ImageFont.truetype(FONT_B, PX_TEXT)
+        self.lab = Labeler()
+
+    def fit(self, d, text, font, width):
+        if d.textlength(text, font=font) <= width:
+            return text
+        while text and d.textlength(text + "...", font=font) > width:
+            text = text[:-1]
+        return text.rstrip(" ,;:") + "..."
+
+    def compose(self, scene, title, step, tag, clock, labels, shot):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (W, H), (255, 255, 255))
+        sc = Image.fromarray(np.asarray(scene)[:, :, :3])
+        if sc.size != (W, SH):
+            sc = sc.resize((W, SH))
+        dr0 = ImageDraw.Draw(sc, "RGBA")
+        for (u, v), box, txt in self.lab.place(dr0, labels, shot):
+            cx = min(max(u, box[0]), box[2])
+            cy = box[1] if v < box[1] else (box[3] if v > box[3] else (box[1] + box[3]) / 2)
+            dr0.line((u, v, cx, cy), fill=(25, 25, 25, 255), width=4)
+            dr0.ellipse((u - 8, v - 8, u + 8, v + 8), fill=(214, 84, 0, 255), outline=(255, 255, 255, 255), width=2)
+            dr0.rounded_rectangle(box, 8, fill=(255, 255, 255, 232), outline=(40, 40, 40, 255), width=2)
+            dr0.text((box[0] + 14, box[1] + 7), txt, font=self.lab.f, fill=(15, 15, 15))
+        im.paste(sc, (0, TOP))
+        d = ImageDraw.Draw(im)
+        d.text((28, (TOP - PX_TITLE) // 2 - 4), self.fit(d, title, self.ft, W - 56), font=self.ft, fill=(15, 15, 15))
+        d.line((0, TOP - 1, W, TOP - 1), fill=(200, 200, 200), width=2)
+        d.line((0, TOP + SH, W, TOP + SH), fill=(200, 200, 200), width=2)
+        d.text((28, TOP + SH + 12), self.fit(d, step, self.fs, W - 56), font=self.fs, fill=(15, 15, 15))
+        cw = d.textlength(clock, font=self.fs)
+        d.text((28, TOP + SH + 80), self.fit(d, tag, self.fs, W - cw - 100), font=self.fs, fill=(120, 120, 120))
+        d.text((W - 28 - cw, TOP + SH + 80), clock, font=self.fs, fill=(120, 120, 120))
+        return np.asarray(im)
+
+
+STEPS = [  # (caption starts with, phase or None, words on screen); first match wins
+    ("S1: undock", None, "The MiR250 backs off the MiR Charge 48V"),
+    ("S4: drive to the MiR Charge 48V", "drive", "The MiR250 drives back to its charger"),
+    ("Docked to the charger", None, "Docked: the charging contacts close"),
+    ("Charging contacts engaged", None, "Charging on the MiR Charge 48V"),
+    ("Docked to the VL-marker", None, "Docked at the station's VL-marker"),
+    ("S1: drive to the sample hotel", "drive", "The MiR250 drives to the sample hotel"),
+    ("S1: drive to the growth module", "drive", "The MiR250 drives to the growth module"),
+    ("S2: drive to the custom at-line indenter", "drive", "The MiR250 drives to the at-line indenter"),
+    ("S3: drive to the sample hotel", "drive", "The MiR250 drives back to the sample hotel"),
+    ("Sample hotel: lid opens", None, "The hotel lid opens"),
+    ("Sample hotel: lid closes", None, "The hotel lid closes"),
+    ("Pod and hotel lids open", None, "The pod and hotel lids open"),
+    ("Lids close", None, "The pod and hotel lids close"),
+    ("Transport pod: lid opens", None, "The transport pod's lid opens"),
+    ("Transport pod: lid closes", None, "The pod's lid closes: forests travel covered"),
+    ("Load-lock tray back in", None, "The empty tray goes back in; the pod lid opens"),
+    ("Load-lock tray in", None, "Tray in: the growth run starts (not to scale)"),
+    ("Load-lock tray out", None, "The growth module pushes the load-lock tray out"),
+    ("S2: growth done", None, "Growth done; carrier cooled to 60 \u00b0C or less"),
+    ("S3: indentation done", None, "Indentation done (not to scale)"),
+    ("Shuttle to the test position", None, "The X-LSM150A shuttle carries the forest under the punch"),
+    ("Shuttle back to the load position", None, "The shuttle brings the tested forest back out"),
+    ("Arm folded over the deck", None, "The UR12e folds over the deck, carrier in hand"),
+    ("Arm stowed; growth system pulls", None, "Arm stowed; the growth module pulls the tray in"),
+    ("Arm stowed; shuttle", None, "Arm stowed, clear of the indenter"),
+    ("Arm stowed", None, "The UR12e folds over the deck for driving"),
+]
+ACTS = [  # (label starts with, kind, words)
+    ("Sample hotel (fresh", "pick", "The Hand-E lifts a fresh coupon's carrier from the hotel"),
+    ("Sample hotel, archive", "place", "The Hand-E sets the tested forest in an archive pocket"),
+    ("Growth load-lock tray (grown", "pick", "The Hand-E lifts the grown forest off the tray"),
+    ("Growth load-lock tray", "place", "The Hand-E sets the carrier on the load-lock tray"),
+    ("Transport pod", "place", "The Hand-E sets the carrier in the transport pod"),
+    ("Transport pod", "pick", "The Hand-E lifts the carrier out of the pod"),
+    ("Custom at-line indenter (tested", "pick", "The Hand-E lifts the tested forest off the shuttle seat"),
+    ("Custom at-line indenter", "place", "The Hand-E sets the forest on the shuttle's seat"),
+]
+
+
+def step_text(s) -> str:
+    """The step in plain words, at most 12 words, naming the tool that acts."""
+    c = s.caption
+    if "AprilTag" in c:
+        return "The wrist D405 camera reads the station's AprilTag"
+    if "(docking at 0.1 m/s)" in c:
+        return "Docking onto the VL-marker at 0.1 m/s" if "Charge" not in c else "Docking onto the charger at 0.1 m/s"
+    for head, kind, words in ACTS:
+        if c.startswith(head) and c.endswith(": " + kind):
+            return words
+    for head, phase, words in STEPS:
+        if c.startswith(head) and (phase is None or s.phase == phase):
+            return words
+    w = c.replace(" (time not to scale)", "").split()
+    return " ".join(w[:12])
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Scene renderers
+# ---------------------------------------------------------------------------------------------------------------
+class MjScene:
+    """MuJoCo's own renderer on the simulated state (build/sim_rec.pkl)."""
+
+    def __init__(self, xml=BUILD / "mjcf" / "cell.xml"):
+        import mujoco
+        self.mj = mujoco
+        self.m = mujoco.MjModel.from_xml_path(str(xml))
+        self.d = mujoco.MjData(self.m)
+        self.r = mujoco.Renderer(self.m, SH, W)
+        self.cam = mujoco.MjvCamera()
+        self.cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+        self.opt = mujoco.MjvOption()
+        self.opt.geomgroup[3] = 0
+        with open(BUILD / "sim_rec.pkl", "rb") as f:
+            rec = pickle.load(f)
+        self.rec_t = np.array([t for t, _ in rec["rec"]])
+        self.rec_q = np.array([q for _, q in rec["rec"]])
+        self.alpha = {}
+        for n in ("pod_lid", "pod_lid_open", "hotel_lid", "hotel_lid_open", "coupon", "forest"):
+            try:
+                g = self.m.geom(n).id
+                self.alpha[n] = (g, float(self.m.geom_rgba[g, 3]))
+            except KeyError:
+                pass
+
+    def frame(self, s, shot):
+        mj = self.mj
+        i = int(np.clip(np.searchsorted(self.rec_t, s.t), 0, len(self.rec_t) - 1))
+        self.d.qpos[:] = self.rec_q[i]
+        mj.mj_kinematics(self.m, self.d)
+        vis = {"pod_lid": s.pod_lid < 0.5, "pod_lid_open": s.pod_lid >= 0.5, "hotel_lid": s.hotel_lid < 0.5,
+               "hotel_lid_open": s.hotel_lid >= 0.5, "coupon": True, "forest": s.seq in ("S2", "S3", "S4")}
+        for n, (g, a) in self.alpha.items():
+            self.m.geom_rgba[g, 3] = a if vis.get(n, True) else 0.0
+        (lx, ly, lz), dist, az, el = shot
+        self.cam.lookat[:] = (lx * 1e-3, ly * 1e-3, lz * 1e-3)
+        self.cam.distance = dist * 1e-3
+        self.cam.azimuth = az
+        self.cam.elevation = el
+        self.r.update_scene(self.d, camera=self.cam, scene_option=self.opt)
+        return self.r.render()
+
+
+def hotel_lid_meshes(parts_tm):
+    """The hotel lid open (standing behind the plate, as the robotics model draws it) and closed (flat over the
+    pockets, 2 mm above the carriers), in the room frame."""
+    import trimesh
+    lid_open = parts_tm["hotel_lid"].copy().apply_translation((rob.HOTEL_REF[0], rob.HOTEL_REF[1], P["bench_h"]))
+    Hh = rob.HOTEL.H
+    z0 = P["bench_h"] + Hh["t"] + 1.5 + 2.0
+    m = trimesh.creation.box(extents=(Hh["lx"], Hh["ly"], Hh["lid_t"]))
+    m.apply_translation((P["hotel_x"], P["hotel_y"], z0 + Hh["lid_t"] / 2))
+    return lid_open, m
+
+
+def coupon_meshes():
+    """A 25 mm catalyst coupon in the carrier's pocket and the forest grown on it (1.5 mm, drawn to scale), in the
+    carrier's frame (origin at its bottom-face center)."""
+    import trimesh
+    t = P["carrier_t"]
+    cp = trimesh.creation.box(extents=(25.0, 25.0, 0.5))
+    cp.apply_translation((0, 0, t - 1.0 + 0.25))
+    fo = trimesh.creation.box(extents=(24.0, 24.0, 1.5))
+    fo.apply_translation((0, 0, t - 0.5 + 0.75))
+    return cp, fo
+
+
+class CadScene:
+    """pyvista render of the cell's CAD with the robot's exact meshes posed per plan sample."""
+
+    MOVING = {"loadlock_tray", "pads_growth"}
+
+    def __init__(self, cell, robot, arm, ssaa=False, max_faces_env=60000):
+        import pyvista as pv
+        import trimesh
+        import check as CK
+        pv.OFF_SCREEN = True
+        self.pv, self.cell, self.robot, self.arm = pv, cell, robot, arm
+        pl = pv.Plotter(off_screen=True, window_size=(W, SH))
+        pl.set_background("white")
+        pl.enable_anti_aliasing("ssaa" if ssaa else "fxaa")
+        pl.enable_depth_peeling(4)
+        self.pl = pl
+        self.act = {}
+
+        def pvm(m):
+            faces = np.hstack([np.full((len(m.faces), 1), 3), m.faces]).ravel()
+            return pv.PolyData(np.asarray(m.vertices, float), faces)
+
+        def add(key, mesh, color, opacity=1.0, smooth=True):
+            a = pl.add_mesh(pvm(mesh), color=color, opacity=opacity, smooth_shading=smooth,
+                            split_sharp_edges=smooth)
+            self.act[key] = a
+            return a
+
+        self.pvm = pvm
+        for n, it in cell.items.items():
+            if n == "floor":
+                continue
+            m = it.mesh
+            if len(m.faces) > max_faces_env:
+                try:
+                    m = m.simplify_quadric_decimation(face_count=max_faces_env)
+                except Exception:
+                    pass
+            op = it.opacity if n not in ("wall_north", "wall_west") else 0.5
+            add("env:" + n, m, it.rgb, op, smooth=len(m.faces) > 500)
+        # floor
+        fl = trimesh.creation.box(extents=(P["room_x"], P["room_y"], 10.0))
+        fl.apply_translation((P["room_x"] / 2, P["room_y"] / 2, -5.0))
+        add("floor", fl, (0.93, 0.93, 0.92), 1.0, smooth=False)
+        # the hotel's other carriers, the hotel lid both ways
+        cars = []
+        for i in range(rob.HOTEL.H["nx"]):
+            for j in range(rob.HOTEL.H["ny"]):
+                if (i, j) in (cell.hotel_fresh, cell.hotel_archive):
+                    continue
+                x, y = rob.hotel_pocket((i, j))
+                cars.append(cell.parts_tm["carrier"].copy().apply_translation(
+                    (x, y, P["bench_h"] + rob.HOTEL.carrier_floor_z())))
+        add("hotel_cars", trimesh.util.concatenate(cars), COLORS["carrier"], 1.0)
+        lo, lc = hotel_lid_meshes(cell.parts_tm)
+        add("hotel_lid_open", lo, COLORS["pod_lid"], 0.45)
+        add("hotel_lid", lc, COLORS["pod_lid"], 0.45)
+        # shuttle's moving group
+        for n, m in cell.shuttle["moving"].items():
+            add("shuttle:" + n, m, (0.55, 0.6, 0.66) if n != "seat_pads" else (0.93, 0.93, 0.88), 1.0)
+        # the robot: visual meshes in their own frames
+        rp = CK.RobotParts(robot)
+        self.rp = rp
+        vis = dict(rp.local)
+        vis["mir250_base"] = robot.base_mesh
+        vis["top_module"] = robot.module_mesh
+        for ln in ["base"] + rob.LINK_MESHES:
+            vis["arm_" + ln] = robot.link_meshes_visual.get(ln, robot.link_meshes[ln])
+        # the pod's plate and its lid apart, so the lid can be shown closed or open
+        pod_plate = rob.to_trimesh(rob.POD.build("plate")).apply_translation(
+            (rob.POD.POD_XY[0], rob.POD.POD_XY[1], P["deck_top_z"]))
+        pod_lid = rob.to_trimesh(rob.POD.build("lid")).apply_translation(
+            (rob.POD.POD_XY[0], rob.POD.POD_XY[1], P["deck_top_z"]))
+        pod_lid_open = rob.to_trimesh(rob.POD.build("lid_open")).apply_translation(
+            (rob.POD.POD_XY[0], rob.POD.POD_XY[1], P["deck_top_z"]))
+        vis.pop("transport_pod", None)
+        vis.pop("transport_pod_open", None)
+        vis |= {"pod_plate": pod_plate, "pod_lid": pod_lid, "pod_lid_open": pod_lid_open}
+        cp, fo = coupon_meshes()
+        vis |= {"coupon": cp, "forest": fo}
+        self.rvis = vis
+        for k, m in vis.items():
+            col = COLORS.get(k, COLORS.get("transport_pod") if k.startswith("pod") else "#9aa4ad")
+            add("rob:" + k, m, col, 0.45 if k.startswith("pod_lid") else 1.0)
+        self.tray_items = [k for k in self.act if k[4:] in self.MOVING]
+
+    def frame(self, s, shot):
+        pl, R = self.pl, rob
+        poses = self.rp.poses(s, self.arm)
+        t_robot = poses["mir250_base"]
+        for k in self.rvis:
+            a = self.act["rob:" + k]
+            if k in poses:
+                a.user_matrix = poses[k]
+                a.SetVisibility(True)
+            elif k in ("pod_plate",):
+                a.user_matrix = t_robot
+            elif k == "pod_lid":
+                a.user_matrix = t_robot
+                a.SetVisibility(s.pod_lid < 0.5)
+            elif k == "pod_lid_open":
+                a.user_matrix = t_robot
+                a.SetVisibility(s.pod_lid >= 0.5)
+        # the carrier where the plan has it
+        if s.carrier == "hand":
+            M = poses["carrier"]
+        else:
+            M = np.asarray(s.carrier_tf, float)
+            if s.carrier == "pod":
+                M = t_robot @ M
+            elif s.carrier == "tray":
+                M = R.tf((0.0, (1.0 - s.tray) * P["tray_protrusion"], 0.0)) @ M
+            elif s.carrier == "seat":
+                M = R.tf((0.0, -(1.0 - s.shuttle) * self.cell.shuttle["travel"], 0.0)) @ M
+        ca = self.act["rob:carrier"]
+        ca.user_matrix = M
+        ca.SetVisibility(True)
+        self.act["rob:coupon"].user_matrix = M
+        self.act["rob:forest"].user_matrix = M
+        self.act["rob:forest"].SetVisibility(s.seq in ("S2", "S3", "S4"))
+        for k in ("transport_pod", "transport_pod_open"):
+            if "rob:" + k in self.act:
+                self.act["rob:" + k].SetVisibility(False)
+        # station moves
+        for k in self.tray_items:
+            self.act[k].user_matrix = R.tf((0.0, (1.0 - s.tray) * P["tray_protrusion"], 0.0))
+        for n in self.cell.shuttle["moving"]:
+            self.act["shuttle:" + n].user_matrix = R.tf((0.0, -(1.0 - s.shuttle) * self.cell.shuttle["travel"], 0.0))
+        self.act["hotel_lid"].SetVisibility(s.hotel_lid < 0.5)
+        self.act["hotel_lid_open"].SetVisibility(s.hotel_lid >= 0.5)
+        pos, look, _ = cam_vectors(shot)
+        pl.camera_position = [tuple(pos), tuple(look), (0, 0, 1)]
+        pl.camera.view_angle = FOVY
+        pl.camera.clipping_range = (50.0, 60000.0)
+        pl.render()
+        return pl.screenshot(return_img=True)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Clips
+# ---------------------------------------------------------------------------------------------------------------
+def clip_meta(seq, kind, res):
+    t = res.get("times", {}).get(seq, {}).get("total_s", 0.0)
+    title = TITLE_FMT[seq].format(t=t)
+    if kind == "mujoco":
+        tag = "SIMULATED in MuJoCo: physics of the planned motion"
+    else:
+        tag = "RENDER of the cell CAD: the posed meshes the collision check used"
+    return title, tag
+
+
+def render_clip(kind, seq, part=(0, 1), only=None):
+    samples, res = load_inputs()
+    cache = load_cache()
+    cell = build_cell(cache)
+    DOCKS.update({k: s.dock for k, s in cell.sts.items()})
+    DOCKS["charger"] = rob.CHARGER_DOCK
+    arm = rob.Arm("ur12e")
+    frames = timeline(samples, seq)
+    cams, names = camera_track(samples, frames)
+    title, tag = clip_meta(seq, kind, res)
+    if kind == "mujoco":
+        sc = MjScene()
+    else:
+        robot = rob.Robot(arm, cell.parts_tm)
+        sc = CadScene(cell, robot, arm)
+    ov = Overlay()
+    outd = BUILD / "frames" / f"{seq}_{kind}"
+    outd.mkdir(parents=True, exist_ok=True)
+    k0, n = part
+    todo = [f for f in range(len(frames)) if f % n == k0]
+    if only is not None:
+        todo = [f for f in todo if f in only]
+    t0 = time.time()
+    from PIL import Image
+    for c, f in enumerate(todo):
+        s = samples[frames[f]]
+        img = sc.frame(s, cams[f])
+        sp = SPEED.get(s.phase, 1.0)
+        clock = f"t = {s.t - samples[frames[0]].t:5.1f} s" + (f", {sp:g}× speed" if sp != 1 else "")
+        fr = ov.compose(img, title, step_text(s), tag, clock, labels_for(s, names[f], arm), cams[f])
+        Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
+        if c % 50 == 0:
+            print(f"{seq} {kind} part {k0}/{n}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
+    print(f"{seq} {kind} part {k0}/{n}: {len(todo)} frames in {time.time() - t0:.0f} s", flush=True)
+    return len(frames)
+
+
+def encode(clip, fps=FPS):
+    d = BUILD / "frames" / clip
+    out = OUT / "clips" / f"{clip}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    files = sorted(d.glob("*.jpg"))
+    nums = [int(f.stem) for f in files]
+    if nums != list(range(len(nums))):
+        missing = sorted(set(range(max(nums) + 1)) - set(nums))
+        raise SystemExit(f"{clip}: missing frames {missing[:10]}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(d / "%05d.jpg"),
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
+                    "-movflags", "+faststart", str(out)], check=True)
+    print(f"{out.relative_to(HERE)}: {len(files)} frames, {len(files) / fps:.1f} s, "
+          f"{out.stat().st_size / 1e6:.1f} MB")
+    return out
+
+
+def contact_sheet(clip, n=12, cols=4):
+    from PIL import Image
+    d = BUILD / "frames" / clip
+    files = sorted(d.glob("*.jpg"))
+    pick = [files[int(round(i * (len(files) - 1) / (n - 1)))] for i in range(n)]
+    tw, th = W // 4, H // 4
+    rows = (n + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw + (cols + 1) * 8, rows * th + (rows + 1) * 8), (255, 255, 255))
+    for i, f in enumerate(pick):
+        im = Image.open(f).resize((tw, th), Image.LANCZOS)
+        sheet.paste(im, (8 + (i % cols) * (tw + 8), 8 + (i // cols) * (th + 8)))
+    out = OUT / "clips" / f"{clip}_sheet.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out, quality=88)
+    print(out.relative_to(HERE))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("clip")
+    c.add_argument("--kind", choices=["mujoco", "cad"], required=True)
+    c.add_argument("--seq", choices=["S1", "S2", "S3", "S4"], required=True)
+    c.add_argument("--part", default="0/1")
+    c.add_argument("--only", default=None, help="comma-separated frame numbers (tests)")
+    e = sub.add_parser("encode")
+    e.add_argument("--clip", required=True)
+    s = sub.add_parser("sheet")
+    s.add_argument("--clip", required=True)
+    a = ap.parse_args()
+    if a.cmd == "clip":
+        k, n = (int(x) for x in a.part.split("/"))
+        only = None if a.only is None else {int(x) for x in a.only.split(",")}
+        render_clip(a.kind, a.seq, (k, n), only)
+    elif a.cmd == "encode":
+        encode(a.clip)
+    elif a.cmd == "sheet":
+        contact_sheet(a.clip)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

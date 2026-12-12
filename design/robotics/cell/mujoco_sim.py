@@ -32,6 +32,8 @@ from cell import C, P, rob  # noqa: E402
 
 SC = RM.SCALE
 BUILD = HERE / "build" / "mjcf"
+MOVING = ("loadlock_tray", "pads_growth")      # on the growth tray's slide joint, not static
+NAMED = ("hotel_lid_open", "exit_door_leaf_open")
 
 
 def env_geoms(cell, mesh_dir: Path, max_faces_item=40000, min_diag=12.0):
@@ -42,14 +44,23 @@ def env_geoms(cell, mesh_dir: Path, max_faces_item=40000, min_diag=12.0):
     k = 0
     for n, it in cell.items.items():
         m = it.mesh
-        if n in ("floor",) or len(m.faces) == 0:
+        if n in ("floor",) + MOVING or len(m.faces) == 0:
+            continue
+        if n in NAMED:   # one geom named after its item, so a render can show or hide it
+            RM.write_mesh(m, mesh_dir / f"{n}.stl", max_faces=4000)
+            assets.append(f'<mesh name="{n}" file="{n}.stl" inertia="shell"/>')
+            rgba = f"{it.rgb[0]:.3f} {it.rgb[1]:.3f} {it.rgb[2]:.3f} {min(1.0, max(0.12, it.opacity)):.2f}"
+            geoms.append(f'<geom name="{n}" type="mesh" mesh="{n}" rgba="{rgba}" contype="0" conaffinity="0" group="0"/>')
+            names.append((n, n, it.owner, it.collide))
             continue
         try:
             parts = m.split(only_watertight=False)
         except Exception:
             parts = [m]
-        if len(parts) > 400:   # very fragmented reconstructions: keep as one visual mesh plus its hull for collision
+        if len(parts) > 60:    # screw sets and fragmented reconstructions: one geom (its hull bounds the clearance)
             parts = [m]
+        parts = [p for p in parts if len(p.vertices) >= 4 and p.extents.min() > 0.05] or \
+            ([m] if len(m.vertices) >= 4 else [])
         small = []
         rgba = f"{it.rgb[0]:.3f} {it.rgb[1]:.3f} {it.rgb[2]:.3f} {min(1.0, max(0.12, it.opacity)):.2f}"
         for p in parts:
@@ -60,15 +71,16 @@ def env_geoms(cell, mesh_dir: Path, max_faces_item=40000, min_diag=12.0):
             mn = f"e{k}"
             k += 1
             RM.write_mesh(p, mesh_dir / f"{mn}.stl", max_faces=min(max_faces_item, max(200, len(p.faces))))
-            assets.append(f'<mesh name="{mn}" file="{mn}.stl"/>')
+            assets.append(f'<mesh name="{mn}" file="{mn}.stl" inertia="shell"/>')
             col = 'contype="0" conaffinity="0"'
             geoms.append(f'<geom name="{mn}" type="mesh" mesh="{mn}" rgba="{rgba}" {col} group="0"/>')
             names.append((mn, n, it.owner, it.collide))
+        small = [p for p in small if len(p.vertices) >= 4]
         if small:
             mn = f"e{k}"
             k += 1
             RM.write_mesh(trimesh.util.concatenate(small), mesh_dir / f"{mn}.stl", max_faces=20000)
-            assets.append(f'<mesh name="{mn}" file="{mn}.stl"/>')
+            assets.append(f'<mesh name="{mn}" file="{mn}.stl" inertia="shell"/>')
             geoms.append(f'<geom name="{mn}" type="mesh" mesh="{mn}" rgba="{rgba}" contype="0" conaffinity="0" '
                          f'group="0"/>')
             names.append((mn, n, it.owner, False))
@@ -104,7 +116,7 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
     for n, m in sh["moving"].items():
         mn = f"sh_{n}"
         RM.write_mesh(m, mesh_dir / f"{mn}.stl", 6000)
-        e_assets.append(f'<mesh name="{mn}" file="{mn}.stl"/>')
+        e_assets.append(f'<mesh name="{mn}" file="{mn}.stl" inertia="shell"/>')
         bits = 'contype="8" conaffinity="8"' if n == "seat_pads" else 'contype="0" conaffinity="0"'
         A(f'  <geom name="{mn}" type="mesh" mesh="{mn}" rgba="0.55 0.6 0.66 1" {bits} friction="0.6 0.01 0.001"/>')
     A('</body>')
@@ -115,6 +127,23 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
         A(f'<geom name="hotel_floor_{tag}" type="box" pos="{RM.fmt(np.array([x, y, z - 2.0]) * SC)}" '
           f'size="{RM.fmt(np.array([31.0, 16.0, 2.0]) * SC)}" rgba="0.6 0.64 0.68 0" contype="8" conaffinity="8" '
           f'friction="0.6 0.01 0.001" group="3"/>')
+    # visuals only: the hotel's other carriers and its lid closed (flat over the pockets)
+    import trimesh
+    cars = []
+    for i in range(rob.HOTEL.H["nx"]):
+        for j in range(rob.HOTEL.H["ny"]):
+            if (i, j) in (cell.hotel_fresh, cell.hotel_archive):
+                continue
+            x, y = rob.hotel_pocket((i, j))
+            cars.append(cell.parts_tm["carrier"].copy().apply_translation((x, y, P["bench_h"] + rob.HOTEL.carrier_floor_z())))
+    RM.write_mesh(trimesh.util.concatenate(cars), mesh_dir / "hotel_cars.stl", 20000)
+    e_assets.append('<mesh name="hotel_cars" file="hotel_cars.stl" inertia="shell"/>')
+    A('<geom name="hotel_cars" type="mesh" mesh="hotel_cars" rgba="0.97 0.86 0.44 1" contype="0" conaffinity="0"/>')
+    Hh = rob.HOTEL.H
+    zl = P["bench_h"] + Hh["t"] + 1.5 + 2.0 + Hh["lid_t"] / 2
+    A(f'<geom name="hotel_lid" type="box" pos="{RM.fmt(np.array([P["hotel_x"], P["hotel_y"], zl]) * SC)}" '
+      f'size="{RM.fmt(np.array([Hh["lx"] / 2, Hh["ly"] / 2, Hh["lid_t"] / 2]) * SC)}" rgba="0.84 0.92 0.97 0.45" '
+      f'contype="0" conaffinity="0"/>')
     # the carrier (fused quartz 60 x 30 x 3, 12 g): contact box across the notch apexes, visual box at full width
     c0 = plan.samples[0].carrier_tf
     car_pos = c0[:3, 3] + np.array([0, 0, P["carrier_t"] / 2])
@@ -127,8 +156,11 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
       f'rgba="0.8 0.9 1 0" group="3"/>')
     A(f'  <geom name="carrier_vis" type="box" size="{RM.fmt(np.array([30.0, 15.0, 1.5]) * SC)}" contype="0" '
       f'conaffinity="0" rgba="0.86 0.93 0.98 0.85"/>')
-    A(f'  <geom name="forest" type="box" pos="0 0 {1.5 * SC + 0.0006:.5f}" size="{RM.fmt(np.array([10.0, 10.0, 0.6]) * SC)}" '
-      f'contype="0" conaffinity="0" rgba="0.08 0.08 0.08 0"/>')
+    # a 25 mm coupon in the carrier's 1 mm pocket and, from S2 on, the forest grown on it (1.5 mm, to scale)
+    A(f'  <geom name="coupon" type="box" pos="0 0 {(1.5 - 1.0 + 0.25) * SC:.5f}" '
+      f'size="{RM.fmt(np.array([12.5, 12.5, 0.25]) * SC)}" contype="0" conaffinity="0" rgba="0.50 0.55 0.58 1"/>')
+    A(f'  <geom name="forest" type="box" pos="0 0 {(1.5 - 0.5 + 0.75) * SC:.5f}" '
+      f'size="{RM.fmt(np.array([12.0, 12.0, 0.75]) * SC)}" contype="0" conaffinity="0" rgba="0.07 0.07 0.07 1"/>')
     A('</body>')
     # pod pocket floor on the robot (the robot body is built by robot_mjcf; add a support geom to the mir250 body)
     pod_k = 1
@@ -199,7 +231,7 @@ def unwrap_targets(X):
     return X
 
 
-def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print) -> dict:
+def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print, only_seqs=None) -> dict:
     import mujoco
     t0 = time.time()
     m = mujoco.MjModel.from_xml_path(str(model_path))
@@ -222,9 +254,11 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
     # geoms for the clearance queries
     robot_g = [g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name in
                ("mir250", "ur_base", "shoulder", "upperarm", "forearm", "wrist1", "wrist2", "wrist3", "tool",
-                "finger_0", "finger_1") and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
-    env_g = [g for g in range(m.ngeom) if m.geom(g).name.startswith("e") and m.geom_bodyid[g] == 0
-             and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+                "finger_0", "finger_1") and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
+               and not m.geom(g).name.startswith("pod_lid")]
+    env_g = [g for g in range(m.ngeom) if (m.geom(g).name.startswith("e") or m.geom(g).name in NAMED)
+             and m.geom_bodyid[g] == 0 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
+             and m.geom(g).name != "exit_door_leaf_open"]
     names = {g: m.geom(g).name for g in robot_g + env_g}
     carrier_b = m.body("carrier").id
     tcp_site = m.site("tcp").id
@@ -235,10 +269,20 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
     track_err = np.zeros(len(jn))
     max_torque = np.zeros(6)
     slip = []
+    place_dev = []          # (t, mm, seq, where): set-down carrier against the plan's pose
     fromto = np.zeros(6)
+    from plan import carrier_world
+    cell_ = getattr(plan, "cell", None)
     n_steps = 0
     car_rel0 = None
-    for i in range(len(plan.samples) - 1):
+    last = len(plan.samples) - 1
+    if only_seqs:
+        last = max(i for i, s in enumerate(plan.samples) if s.seq in only_seqs)
+    t_log = time.time()
+    for i in range(last):
+        if time.time() - t_log > 60:
+            t_log = time.time()
+            log(f"  MuJoCo: sample {i} of {last}, sim t = {d.time:.1f} s ({time.time() - t0:.0f} s wall)")
         for k in range(steps_per):
             u = (k + 1) / steps_per
             xt = X[i] + (X[i + 1] - X[i]) * u
@@ -277,6 +321,10 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
             slip.append((s.t, float(np.linalg.norm(rel_t - car_rel0) * 1000.0), s.seq))
         else:
             car_rel0 = None
+            if cell_ is not None and (i % 10 == 0 or i == len(plan.samples) - 2):
+                M = carrier_world(s, cell_)
+                want = (M @ np.array([0, 0, P["carrier_t"] / 2, 1.0]))[:3] * SC
+                place_dev.append((s.t, float(np.linalg.norm(d.xpos[carrier_b] - want) * 1000.0), s.seq, s.carrier))
     log(f"simulated {d.time:.1f} s in {n_steps} steps ({time.time() - t0:.0f} s wall)")
     return dict(model=m, data=d, rec=rec, clr=clr, track_err=track_err, max_torque=max_torque, slip=slip,
-                joint_names=jn, X=X, t=tt)
+                place_dev=place_dev, joint_names=jn, X=X, t=tt, wall_s=time.time() - t0, version=mujoco.__version__)

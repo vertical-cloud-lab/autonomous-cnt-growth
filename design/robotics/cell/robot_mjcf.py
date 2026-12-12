@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 
 SCALE = 1e-3  # mm -> m
+GRIP_FORCE_N = 60.0   # per finger: inside the Hand-E's 20 to 185 N (Robotiq); 2 N only as a planted fault
 
 # UR12e-1300 (UR10e renamed, "mechanically unchanged"): UR e-Series tech sheet and UR's ROS 2 description
 # (config/ur10e/joint_limits.yaml at d2d53bb: effort 330/330/150/56/56/56 N m, velocity 2.094/2.094/3.142/3.142/3.142/3.142
@@ -97,14 +98,18 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
 
     def mesh_asset(name, m, max_faces=None):
         p = write_mesh(m, mesh_dir / f"{name}.stl", max_faces)
-        assets.append(f'<mesh name="{name}" file="{p.name}"/>')
+        assets.append(f'<mesh name="{name}" file="{p.name}" inertia="shell"/>')
         info["meshes"][name] = len(m.faces)
         return name
 
     # robot-owned meshes, each in its body frame (mm)
     mesh_asset("mir250", robot.base_mesh, 60000)
     mesh_asset("erflex", robot.module_col, 20000)
-    mesh_asset("pod", robot.pod_mesh, 20000)
+    # the pod's plate and its lid apart (closed and swung open), so a render can show the lid as the plan has it
+    pod_at = (rob.POD.POD_XY[0], rob.POD.POD_XY[1], P["deck_top_z"])
+    mesh_asset("pod", rob.to_trimesh(rob.POD.build("plate")).apply_translation(pod_at), 20000)
+    mesh_asset("pod_lid", rob.to_trimesh(rob.POD.build("lid")).apply_translation(pod_at), 2000)
+    mesh_asset("pod_lid_open", rob.to_trimesh(rob.POD.build("lid_open")).apply_translation(pod_at), 2000)
     for ln in ["base"] + rob.LINK_MESHES:
         mesh_asset(f"ur_{ln}", robot.link_meshes_visual.get(ln, robot.link_meshes[ln]), 30000)
     mesh_asset("hande", robot.gripper, 30000)
@@ -135,6 +140,8 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
     A(f'  <geom name="mir250_body" type="mesh" mesh="mir250" rgba="{dark}" {clr} group="1"/>')
     A(f'  <geom name="erflex" type="mesh" mesh="erflex" rgba="0.36 0.40 0.44 1" {clr} group="1"/>')
     A(f'  <geom name="pod" type="mesh" mesh="pod" rgba="0.18 0.53 0.76 1" {clr} group="1"/>')
+    A(f'  <geom name="pod_lid" type="mesh" mesh="pod_lid" rgba="0.84 0.92 0.97 0.45" {clr} group="1"/>')
+    A(f'  <geom name="pod_lid_open" type="mesh" mesh="pod_lid_open" rgba="0.84 0.92 0.97 0.45" {clr} group="1"/>')
     A(f'  <site name="robot_center" pos="0 0 0.02" size="0.01"/>')
     A(f'  <body name="ur_base" {pose_attr(t_arm)}>')
     A(f'    <geom name="ur_base" type="mesh" mesh="ur_base" rgba="{gray}" {clr} group="1"/>')
@@ -198,7 +205,8 @@ def actuators_xml() -> str:
     for i, j in enumerate(LIMITS["names"]):
         e = LIMITS["effort_nm"][i]
         out.append(f'<position name="a_{j}" joint="{j}" kp="{kp[i]}" kv="{kp[i] / 12:.0f}" forcerange="{-e} {e}"/>')
-    # Hand-E: 20 to 185 N per finger (Robotiq); the servo's force limit is set to the grip force used, 60 N
+    # Hand-E: 20 to 185 N per finger (Robotiq); the servo's force limit is set to the grip force used
+    g = GRIP_FORCE_N
     for f in ("finger_0", "finger_1"):
-        out.append(f'<position name="a_{f}" joint="{f}_slide" kp="20000" kv="200" forcerange="-60 60"/>')
+        out.append(f'<position name="a_{f}" joint="{f}_slide" kp="20000" kv="200" forcerange="{-g:g} {g:g}"/>')
     return "\n".join(out)
