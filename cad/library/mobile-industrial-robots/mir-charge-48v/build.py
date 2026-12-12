@@ -49,7 +49,8 @@ K = dict(depth=179.0, width=622.0, height=345.0,   # MiR's product render and gu
          bracket=dict(t=4.0, width=45.0, notch_depth=40.0, notch_h=55.0, inset=10.0, hole=9.0),
          vent=dict(x0=45.0, x1=150.0, z0=75.0, z1=305.0, slots=8),  # vent panels on both ends (renders; estimate)
          mount="4 x M8 wall holes, one in each corner",  # operating guide v1.3 p. 13 (Fig 3.1)
-         dock_front_from_wall=192.0,                 # docked MiR250's front from the wall: body_depth + 13 (design/robotics);
+         dock_front_from_wall=192.0,                 # docked MiR250's front from the wall: body_depth + 12.6 mm bumper gap,
+                                                     # rounded (pads on contacts: design/robotics/cell/dock.py, DEC-716);
                                                      # the docked render allows 145 to 285 (calibrations in part.yaml): +/- 50
          dock_center_from_wall=592.0,                # docked MiR250's center from the wall (= front + 400)
          mass_kg=20.0)                               # IDEC

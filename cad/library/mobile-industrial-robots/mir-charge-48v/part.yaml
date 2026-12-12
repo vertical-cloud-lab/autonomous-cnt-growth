@@ -35,7 +35,7 @@ features:   # value, source, confidence, sigma (1 standard deviation, mm)
   mass: {value: 20, unit: kg, source: "IDEC and distributor listings, 20 to 21 kg", confidence: medium}
 
 docking:   # where the docked MiR250 sits; what the cell model and the robotics checks use
-  model: {robot_front_from_wall: 192, robot_center_from_wall: 592, robot_centerline_y: 192, basis: "179 + 13 mm gap (design/robotics) + 400; the robot drives onto the plate, so its centerline is the plate's. IDEC_ENVELOPE gives 250 and 650"}
+  model: {robot_front_from_wall: 192, robot_center_from_wall: 592, robot_centerline_y: 192, basis: "179 + the 12.6 mm bumper gap the robot is left with when its pads rest on the contacts, rounded (design/robotics/cell/dock.py, DEC-716) + 400; the robot drives onto the plate, so its centerline is the plate's. IDEC_ENVELOPE gives 250 and 650"}
   calibration: >-
     The docked render (DOCK) was fitted with the MiR250 silhouette for the camera, then the wall-side bracket edge
     was back-projected onto the unit's end face. The second robot in the render hides this robot's rear end, so
