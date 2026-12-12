@@ -196,6 +196,26 @@ def figure_curves(agg, path, arms, lab="virtual"):
     plt.close(fig)
 
 
+def runs_to_within(agg, a, pcts=(5, 10, 20)):
+    """For each p, the median over seeds of the first checkpoint (runs) at which the recommended recipe's true
+    height is within p % of the true maximum, and how many seeds got there; a seed that never got there counts as
+    beyond the horizon (censored, as child 6's Kaplan-Meier medians), so the median reads ">horizon" when half the
+    seeds or more never did."""
+    out = {}
+    for p in pcts:
+        hits = []
+        for c in agg[a]["curves"].values():
+            n = next((row[0] for row in c if row[1] is not None and row[1] >= 1.0 - p / 100.0), None)
+            hits.append(np.inf if n is None else n)
+        hits = np.sort(np.array(hits, float))
+        med = float(np.median(hits))
+        horizon = max(row[0] for c in agg[a]["curves"].values() for row in c)
+        out[f"{p}pct"] = dict(median_runs=None if not np.isfinite(med) else med, censored_at=horizon,
+                              seeds_reached=int(np.isfinite(hits).sum()), seeds=len(hits),
+                              text=(f"{med:.0f}" if np.isfinite(med) else f">{horizon}"))
+    return out
+
+
 def main(d, out=None):
     global OUT
     OUT = Path(out) if out else OUT
@@ -220,7 +240,8 @@ def main(d, out=None):
     best, m_best, m_conv = figure_dots(agg, OUT / f"prelim_{tag}_dots.png", n_runs, lab)
     figure_curves(agg, OUT / f"prelim_{tag}_curves.png",
                   list(dict.fromkeys([best, "conventional", "qnipv", "nipv_then_lognei", "sobol", "random"])), lab)
-    summ = {a: dict(rec_frac_median=float(np.nanmedian(_final(agg, a, "rec_frac"))),
+    summ = {a: dict(runs_to_within=runs_to_within(agg, a),
+                    rec_frac_median=float(np.nanmedian(_final(agg, a, "rec_frac"))),
                     rec_frac_q25_q75=[float(q) for q in np.nanpercentile(_final(agg, a, "rec_frac"), [25, 75])],
                     rmse_median=float(np.nanmedian(_final(agg, a, "rmse"))),
                     cover90_median=float(np.nanmedian(_final(agg, a, "cover90"))),
@@ -230,7 +251,8 @@ def main(d, out=None):
     for a, v in sorted(summ.items(), key=lambda kv: -kv[1]["rec_frac_median"]):
         print(f"{a:22s} rec {100 * v['rec_frac_median']:5.1f} % [{100 * v['rec_frac_q25_q75'][0]:4.1f}, "
               f"{100 * v['rec_frac_q25_q75'][1]:4.1f}]  rmse {v['rmse_median']:.3f}  cover {v['cover90_median']:.2f} "
-              f"n={v['n_seeds']} {v['median_s']:.0f}s")
+              f"n={v['n_seeds']} {v['median_s']:.0f}s  within5% {v['runs_to_within']['5pct']['seeds_reached']}"
+              f"/{v['runs_to_within']['5pct']['seeds']} seeds (median {v['runs_to_within']['5pct']['text']})")
     return summ
 
 

@@ -122,6 +122,9 @@ class VirtualLab:
     def run(self, X, indent=None):
         return self.lab.run(np.atleast_2d(X), indent=None if indent is None else np.asarray(indent, bool))
 
+    def files(self):
+        return sha256_files([S.CAMPAIGN / "virtual_lab.py", S.CAMPAIGN / "out" / "truth_max.json"])
+
 
 class TwinTruthLab:
     """Child 2's truth (``twin/truth.py``, INTERFACES v0.2) behind this loop. The loop plays the facility's part: it
@@ -143,6 +146,12 @@ class TwinTruthLab:
         self.rng = np.random.default_rng([seed, 4])
         self.frng = np.random.default_rng([seed, 1])
         self._max = None
+
+    def files(self):
+        d = Path(self._oracle_dirs[1]).parent
+        return dict(truth_seed=self.truth_seed, **sha256_files(
+            [d / f for f in ("truth.py", "truth_growth.py", "truth_mech.py", "noise.py", "physics.py")]
+            + [q / "oracle.json" for q in self._oracle_dirs]))
 
     def truth_height(self, U):
         return np.asarray(self.T.expected_batch(S.from_unit(np.atleast_2d(U)))["H"], float)
@@ -276,8 +285,28 @@ def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_ever
         timing=dict(total_s=time.time() - t0, policy_s=t_pol),
         versions=dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
                       botorch=botorch.__version__, threads=torch.get_num_threads()),
+        code=code_version(),
+        truth_files=getattr(L, "files", lambda: {})(),
         cost_source=P.COST_SOURCE,
     )
+
+
+def code_version():
+    """The commit this loop ran from, and whether twin/ or simulation/campaign/ had uncommitted changes."""
+    import subprocess
+    try:
+        head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"], capture_output=True,
+                              text=True, timeout=20).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "twin", "simulation/campaign"],
+                               capture_output=True, text=True, timeout=20).stdout.strip()
+        return dict(commit=head or None, dirty=bool(dirty))
+    except Exception:
+        return dict(commit=None, dirty=None)
+
+
+def sha256_files(paths):
+    import hashlib
+    return {str(Path(q).name): hashlib.sha256(Path(q).read_bytes()).hexdigest()[:16] for q in paths if Path(q).exists()}
 
 
 def parse_range(s):
