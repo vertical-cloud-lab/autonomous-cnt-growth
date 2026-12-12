@@ -40,7 +40,9 @@ KNOWN_OPEN = {
     "IF-07": "more tools want the cell's single top port than it has",
     "IF-08": "the safety and robotics tasks drew different rooms (facility sets the real one)",
     "IF-11": "run-record keys the integrated hardware needs that control/data-format.md lacks",
-    "IF-17": "the at-line station's parked punch sits over its seat, in the robot's top-down place",
+    "IF-17": "the at-line station's parked punch sits over its seat, in the robot's top-down place (fix proposed "
+             "and checked in design/robotics/cell: the seat on a load shuttle, DEC-714; not yet in the mechanical "
+             "model)",
 }
 
 

@@ -131,9 +131,9 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
     lines = []
     A = lines.append
     A('<body name="mir250" pos="0 0 0">')
-    A('  <joint name="base_x" type="slide" axis="1 0 0" damping="2000" armature="50"/>')
-    A('  <joint name="base_y" type="slide" axis="0 1 0" damping="2000" armature="50"/>')
-    A('  <joint name="base_yaw" type="hinge" axis="0 0 1" damping="2000" armature="50"/>')
+    A('  <joint name="base_x" type="slide" axis="1 0 0" damping="100" armature="50"/>')
+    A('  <joint name="base_y" type="slide" axis="0 1 0" damping="100" armature="50"/>')
+    A('  <joint name="base_yaw" type="hinge" axis="0 0 1" damping="100" armature="50"/>')
     # MiR250 94 kg at its center, ER-FLEX 95 kg with its center of mass behind the robot's center (reconstruction)
     A(f'  <inertial pos="{fmt([P["module_com_x"] * 95 / 189 * SCALE, 0, (150 * 94 + P["module_com_z"] * 95) / 189 * SCALE])}" '
       f'mass="189" diaginertia="{box_inertia(189, (0.8, 0.58, 0.6))}"/>')
@@ -153,7 +153,7 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
         lo, hi = LIMITS["pos_deg"][i]
         m, c = arm.masses[i], np.array(arm.cogs[i]) * SCALE
         A(f'{ind}<body name="{ln}" {pose_attr(jo[i])} gravcomp="1">')
-        A(f'{ind}  <joint name="{j}" type="hinge" axis="0 0 1" range="{lo} {hi}" damping="40" armature="0.5" '
+        A(f'{ind}  <joint name="{j}" type="hinge" axis="0 0 1" range="{lo} {hi}" damping="2" armature="0.5" '
           f'frictionloss="1"/>')
         A(f'{ind}  <inertial pos="{fmt(c)}" mass="{m}" diaginertia="{box_inertia(m, (0.12, 0.12, 0.3 if i in (1, 2) else 0.12))}"/>')
         rgba = ur_blue if ln in ("shoulder", "wrist3") else gray

@@ -17,7 +17,9 @@ NAMES = {"S1": "S1 fresh coupon: hotel to growth tray", "S2": "S2 grown forest: 
          "S3": "S3 unloading: tested forest to the hotel archive", "S4": "S4 docking to charge"}
 FAULT_TEXT = {
     "shuttle": ("IF-17 unfixed: no load shuttle, the seat stays under the parked punch", "exact check, S2"),
-    "door": ("the exit door swings into the room again", "exact check, S2"),
+    "standoff": ("the at-line dock back at the robotics model's 100 mm gap from the enclosure front",
+                 "exact check, S2"),
+    "hub": ("no hub transfers: one joint move from a station's approach to the pod's", "exact check, S2"),
     "pod_lid": ("the transport pod's lid stays shut while the arm places into it", "exact check, S2"),
     "dock": ("the robot docks 30 mm deeper into the MiR Charge 48V", "exact check, S4"),
     "grip": ("the Hand-E's force limit is 2 N per finger instead of 60 N", "MuJoCo, S1"),

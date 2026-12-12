@@ -23,7 +23,7 @@ from __future__ import annotations
 import math
 import pickle
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -77,6 +77,15 @@ CELL = {
     "tray_time": (8.0, "agent-proposed: growth load-lock tray out or in, s (growth task to set)"),
     "z_hub": (1250.0, "agent-proposed (DEC-712): the hand turns between a station and the pod only at or above this "
                       "height: above the growth tray's approach (1210 mm) and 350 mm above the benches (900 mm)"),
+    "atline_standoff": (250.0, "agent-proposed (DEC-713): the robot docks this much farther from the at-line "
+                               "enclosure's front than the robotics model's 100 mm gap, so the upper arm (612 mm, "
+                               "elbow housing about 75 mm) cannot reach the front's posts at any pan angle: their "
+                               "nearest corners are then 707 mm from the arm's base axis (second full check: the "
+                               "upper arm hit them by up to 225 mm)"),
+    "drive_hub": ((2300.0, 2700.0), "agent-proposed (DEC-713): the open-floor turning point between drives moves "
+                                    "from the robotics model's (3500, 2700) mm, whose leg to the hotel crosses the "
+                                    "at-line VL-marker once that dock moves back (third check: 0 mm). The 2-D sweep "
+                                    "of the open-floor legs keeps 228 mm from everything (the consumables cabinet)"),
     "r_hub": (350.0, "agent-proposed (DEC-712): before turning, the hand pulls in to at most this far from the arm's "
                      "base axis, so the turn stays in front of the growth enclosure face and off the at-line front"),
     "dt": (0.01, "plan sample time, s"),
@@ -148,11 +157,22 @@ def hexrgb(c):
 def build_cell(cache: dict | None = None) -> Cell:
     import trimesh
     cache = cache or load_cache()
-    cell = Cell(sts=cache["sts"])
+    cell = Cell(sts=dict(cache["sts"]))
+    # the at-line dock, its lane entry and its VL-marker move away from the enclosure's front (DEC-713)
+    dy = C["atline_standoff"]
+    st = cell.sts["mechanical"]
+    cell.sts["mechanical"] = replace(st, dock=(st.dock[0], st.dock[1] + dy, st.dock[2]),
+                                     entry=(st.entry[0], st.entry[1] + dy, st.entry[2]))
     for n, e in cache["env"].items():
         if n.startswith("mech:"):
             continue  # the at-line station is placed below, with its shuttle
-        cell.items[n] = Item(n, e["mesh"], e["owner"], e["rgb"], e["opacity"], e["group"], e.get("collide", True))
+        m = e["mesh"]
+        if n == "vl_mechanical":
+            m = m.copy().apply_translation((0.0, dy, 0.0))
+        cell.items[n] = Item(n, m, e["owner"], e["rgb"], e["opacity"], e["group"], e.get("collide", True))
+    rob.P["hub_x"], rob.P["hub_y"] = C["drive_hub"]       # read by rob.drive_poses at call time
+    cell.notes.append(f"at-line dock {dy:.0f} mm farther from the enclosure front: arm base axis at y = "
+                      f"{cell.sts['mechanical'].dock[1]:.0f} mm (DEC-713)")
 
     # --- the custom at-line indenter on its riser, with the IF-17 load shuttle -------------------------------------
     M2R = cache["M2R"]
@@ -260,7 +280,7 @@ CAMS = [
          label="Indenter camera (Pi 5 + HQ Camera, 16 mm)"),
     dict(name="cam_balance", kind="station", pos=(6960.0, 2560.0, 1500.0), look=(6550.0, 3000.0, 856.0),
          fov=(22.2, 16.7), mount="wall", station="balance", label="Balance camera (Pi 5 + HQ Camera, 16 mm)"),
-    dict(name="cam_charger", kind="station", pos=(6960.0, 1600.0, 1450.0), look=(6400.0, 1110.0, 300.0),
+    dict(name="cam_charger", kind="station", pos=(6960.0, 1600.0, 1900.0), look=(6400.0, 1110.0, 300.0),
          fov=(22.2, 16.7), mount="wall", station="charger", label="Charger camera (Pi 5 + HQ Camera, 16 mm)"),
 ]
 

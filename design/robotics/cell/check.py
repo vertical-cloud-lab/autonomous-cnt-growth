@@ -294,6 +294,9 @@ def run(cell, plan, robot, arm, every: int = 10, log=print, seqs=None, workers: 
     chunks = [pairs[k:k + size] for k in range(0, len(pairs), size)]
     checked, worst, fails, unresolved, keep, n_q = set(), {}, [], [], {}, 0
     if workers > 1:
+        import gc
+        gc.collect()
+        gc.freeze()          # keep the collector from touching (and so copying) the parent's objects in each child
         pool_ctx = mp.get_context("fork")
         with pool_ctx.Pool(workers) as pool:
             results = pool.imap_unordered(_work, chunks)

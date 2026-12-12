@@ -9,7 +9,8 @@ dock_check below), and write out/results.json. report.py turns it into out/check
 
 Planted faults (each run only on the sequences it touches):
   shuttle   IF-17 unfixed: the at-line seat stays under the parked punch (no load shuttle)        exact check, S2
-  door      the exit door swings in again                                                        exact check, S2
+  standoff  the at-line dock back at the robotics model's 100 mm gap from the enclosure front          exact check, S2
+  hub       no hub transfers: one joint move from a station's approach to the pod's                exact check, S2
   pod_lid   the transport pod's lid stays shut while the arm places into it                     exact check, S2
   dock      the robot docks 30 mm deeper into the MiR Charge 48V                                 exact check, S4
   grip      the Hand-E's force limit set to 2 N per finger                                       MuJoCo, S1
@@ -38,8 +39,9 @@ from cell import C, CELL, P, ROOM, CAMS, build_cell, load_cache, rob, box_tm, It
 from plan import LIM, plan_all  # noqa: E402
 
 OUT = HERE / "out"
-FAULTS = {"shuttle": ("exact", ["S2"]), "door": ("exact", ["S2"]), "pod_lid": ("exact", ["S2"]),
-          "dock": ("exact", ["S4"]), "grip": ("mujoco", ["S1"]), "keepout": ("dock", [])}
+FAULTS = {"shuttle": ("exact", ["S2"]), "standoff": ("exact", ["S2"]), "hub": ("exact", ["S2"]),
+          "pod_lid": ("exact", ["S2"]), "dock": ("exact", ["S4"]), "grip": ("mujoco", ["S1"]),
+          "keepout": ("dock", [])}
 SIM_LIMITS = {"slip_mm": (0.5, "agent-proposed: the carrier may shift at most 0.5 mm in the fingers during a transfer "
                                 "(the hotel pocket's clearance is 1.5 mm per side)"),
               "set_down_mm": (1.0, "agent-proposed: where the simulation sets the carrier down, within 1 mm of the "
@@ -89,9 +91,22 @@ def joint_stats(pl) -> list:
     return rows
 
 
-def dock_check(cell, extra_obstacle=None) -> dict:
+def robot_top_z(robot, arm, s) -> float:
+    """Highest point of the robot (base, module, pod, stowed arm and hand) at a plan sample, mm."""
+    rp = CK.RobotParts(robot)
+    poses = rp.poses(s, arm)
+    z = 0.0
+    for n, M in poses.items():
+        if n in rp.local:
+            v = np.asarray(rp.local[n].vertices) @ M[:3, :3].T + M[:3, 3]
+            z = max(z, float(v[:, 2].max()))
+    return z
+
+
+def dock_check(cell, extra_obstacle=None, z_top=1300.0) -> dict:
     """The charging spot: the docked robot's gap to the MiR Charge 48V, the docking lane and side clearances free of
-    obstacles, the robot over the charging plate's contacts, and the charger camera seeing the docked robot."""
+    anything lower than z_top (the docked robot's highest point plus 100 mm; a wall camera above it doesn't block the
+    floor), the robot's footprint over the plate's contact strips, and the charger camera seeing the docked robot."""
     from shapely.geometry import box as sbox, Point
     import routes as RT
     K = rob.CHG.K
@@ -105,15 +120,18 @@ def dock_check(cell, extra_obstacle=None) -> dict:
     side = C["charger_side_clear"]
     sides = [sbox(rx - K["depth"] - 300.0, rob.CHARGER_Y + K["width"] / 2, rx, rob.CHARGER_Y + K["width"] / 2 + side),
              sbox(rx - K["depth"] - 300.0, rob.CHARGER_Y - K["width"] / 2 - side, rx, rob.CHARGER_Y - K["width"] / 2)]
-    polys = RT.footprints(cell)
+    polys = RT.footprints(cell, z_max=z_top)
     polys.pop("charger", None)
     if extra_obstacle is not None:
         polys["planted_cart"] = extra_obstacle
     in_lane = sorted(n for n, p in polys.items() if p.intersects(lane))
     in_side = sorted(n for n, p in polys.items() if any(p.intersects(z) for z in sides))
-    # the plate's contact strips under the robot: their front end K["contacts_front_x"] from the wall
-    contacts_x = (rx - K["contacts_front_x"], rx - K["depth"])
-    over = (dock[0] - P["mir_length"] / 2 <= contacts_x[0]) and (front_x >= contacts_x[1] - 1.0)
+    # the plate's contact strips (library model: front ends K["contacts_front_x"] from the wall, the long strips
+    # 159.7 mm long) must lie wholly under the docked robot's footprint
+    ln = max(c[1] for c in K["contacts"])
+    contacts_x = (rx - K["contacts_front_x"], rx - K["contacts_front_x"] + ln)
+    rear_x = dock[0] - P["mir_length"] / 2
+    over = (rear_x <= contacts_x[0]) and (front_x >= contacts_x[1]) and abs(dock[1] - rob.CHARGER_Y) <= 1.0
     # charger camera: the docked robot's center inside its field of view
     cam = next(c for c in CAMS if c["name"] == "cam_charger")
     R = CM.look_rot(cam["pos"], cam["look"])
@@ -125,6 +143,8 @@ def dock_check(cell, extra_obstacle=None) -> dict:
     ext_clear = Point(ext["xyz"][0], ext["xyz"][1]).distance(lane)
     ok = gap > CK.THR and not in_lane and not in_side and over and seen and ext_clear > 0
     return dict(ok=bool(ok), gap_mm=float(gap), lane=[round(float(x)) for x in lane.bounds], lane_blocked_by=in_lane,
+                z_top_mm=float(z_top), contacts_x=[round(float(x), 1) for x in contacts_x],
+                robot_x=[round(float(rear_x), 1), round(float(front_x), 1)],
                 side_clear_mm=side, side_blocked_by=in_side, over_contacts=bool(over), camera_sees_dock=bool(seen),
                 camera_angles_deg=(round(ang_h, 1), round(ang_v, 1)), extinguisher_to_lane_mm=float(ext_clear))
 
@@ -135,19 +155,26 @@ def main() -> int:
     ap.add_argument("--no-mujoco", action="store_true")
     ap.add_argument("--no-exact", action="store_true")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--seqs", default=None, help="comma-separated sequences to check and simulate (tests)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     fault = a.plant_fault
     kind, seqs = FAULTS.get(fault, (None, None))
+    if a.seqs:
+        seqs = a.seqs.split(",")
+    official = fault is None and not a.seqs      # the run whose plan, simulation and routes the renders use
     run_exact = not a.no_exact and (fault is None or kind == "exact")
     run_mj = not a.no_mujoco and (fault is None or kind == "mujoco")
     cache = load_cache()
     if fault == "shuttle":
         CM.C["shuttle_offset"] = 0.0          # the seat left under the parked punch
-    if fault == "door":
-        CM.DOOR_SWING = "in"
+    if fault == "standoff":
+        CM.C["atline_standoff"] = 0.0          # the robotics model's 100 mm gap to the at-line front
+    if fault == "hub":
+        import plan as PL
+        PL.HUBS = False
     if fault == "dock":
         rob.CHARGER_DOCK = (rob.CHARGER_DOCK[0] + 30.0, rob.CHARGER_DOCK[1], rob.CHARGER_DOCK[2])
     cell = build_cell(cache)
@@ -192,8 +219,9 @@ def main() -> int:
     if run_mj:
         if fault == "grip":
             RM.GRIP_FORCE_N = 2.0
-        mb = MS.build_model(cell, robot, pl, **({} if fault is None else {"out_dir": out / "mjcf"}))
-        sim = MS.simulate(mb["xml"], pl, robot, only_seqs=seqs)
+        mb = MS.build_model(cell, robot, pl, **({} if official else {"out_dir": out / "mjcf"}))
+        skip_env = {e[0] for e in mb["env_names"] if e[1] in MS.CLEARANCE_SKIP or not e[3]}
+        sim = MS.simulate(mb["xml"], pl, robot, only_seqs=seqs, skip_env=skip_env)
         clr = sim["clr"]
         by = {}
         for t, dmin, g1, g2, seq in clr:
@@ -224,22 +252,22 @@ def main() -> int:
         bad_tq = any(x > lim for x, lim in zip(tq, RM.LIMITS["effort_nm"]))
         if bad_slip or bad_dev or bad_tq:
             fails.append("MuJoCo")
-        if fault is None:
+        if official:
             with open(HERE / "build" / "sim_rec.pkl", "wb") as f:
                 pickle.dump(dict(rec=sim["rec"], clr=clr, qpos_names=[sim["model"].joint(j).name for j in
                                                                     range(sim["model"].njnt)]), f)
-    if fault in (None, "keepout"):
+    if official or fault == "keepout":
         import routes as RT
         cart = None
         if fault == "keepout":
             from shapely.geometry import box as sbox
             cx = rob.CHARGER_DOCK[0] - P["mir_length"] / 2 - 600.0
             cart = sbox(cx - 300, rob.CHARGER_Y - 200, cx + 300, rob.CHARGER_Y + 200)
-        dk = dock_check(cell, cart)
+        dk = dock_check(cell, cart, z_top=robot_top_z(robot, arm, pl.samples[-1]) + 100.0)
         res["dock"] = dk
         if not dk["ok"]:
             fails.append("charging spot")
-        if fault is None:
+        if official:
             rt = RT.run(cell)
             res["routes"] = dict(rows=[{k: v for k, v in r.items() if k != "xy"} for r in rt["rows"]],
                                  ext=rt["ext"], points={k: list(v) for k, v in rt["points"].items()},
@@ -253,7 +281,7 @@ def main() -> int:
     res["result"] = "PASS" if not fails else "FAIL"
     res["seconds"] = time.time() - t0
     (out / "results.json").write_text(json.dumps(res, indent=1, default=float))
-    if fault is None:
+    if official:
         with open(HERE / "build" / "plan.pkl", "wb") as f:
             pickle.dump(pl.samples, f)
     summ = dict(times={k: round(v["total_s"], 1) for k, v in times.items()},

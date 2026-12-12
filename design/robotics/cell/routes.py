@@ -36,7 +36,8 @@ EXT_TRAVEL = (9144.0, "NFPA 10 Table 6.3.1.1: 10-B unit, ordinary Class B hazard
 
 def footprints(cell, z_max=1800.0, skip=("floor", "charger_keep_clear", "charging_plate", "exit_door_leaf_open")):
     """2-D convex footprints of every collision item that reaches below z_max (shapely polygons)."""
-    from shapely.geometry import MultiPoint
+    from scipy.spatial import ConvexHull
+    from shapely.geometry import MultiPoint, Polygon
     out = {}
     for n, it in cell.items.items():
         if n in skip or not it.collide:
@@ -45,7 +46,15 @@ def footprints(cell, z_max=1800.0, skip=("floor", "charger_keep_clear", "chargin
         if len(v) == 0 or v[:, 2].min() > z_max:
             continue
         v = v[v[:, 2] <= z_max] if (v[:, 2] <= z_max).sum() >= 3 else v
-        hull = MultiPoint([tuple(p) for p in v[:, :2]]).convex_hull
+        hull = None
+        if len(v) >= 3:
+            try:     # qhull: fast on millions of vertices (a shapely MultiPoint of them takes minutes)
+                h = ConvexHull(v[:, :2])
+                hull = Polygon(v[h.vertices, :2])
+            except Exception:
+                hull = None
+        if hull is None:
+            hull = MultiPoint([tuple(p) for p in v[:, :2]]).convex_hull
         if hull.area < 1.0:
             hull = hull.buffer(5.0)
         out[n] = hull
@@ -136,21 +145,28 @@ class FloorGrid:
 
     def widest(self, a, b, reach=700.0, floor_half=150.0):
         """The widest route's bottleneck: the largest clear width w such that a path from a to b keeps w / 2 from
-        every obstacle (maximin Dijkstra over the clearance map), and where its narrowest point is."""
+        every obstacle (maximin Dijkstra over the clearance map), and where its narrowest point is. Cells within
+        `reach` of either end don't count: a person stands beside what they work on, so the standing spot is
+        always close to it; the bottleneck is the aisle between."""
         ok = self.clear >= floor_half
-        s = self.nearest_ok(a, ok, reach)
-        goals = self.region(b, ok, reach)
-        if s is None or not goals:
+        S, G = self.region(a, ok, reach), self.region(b, ok, reach)
+        if not S or not G:
             return None
-        best = {s: self.clear[s]}
+        inf = float("inf")
+
+        def eff(c):
+            return inf if (c in S or c in G) else float(self.clear[c])
+
+        best = {c: inf for c in S}
         prev = {}
-        pq = [(-self.clear[s], s)]
+        pq = [(-inf, c) for c in S]
+        heapq.heapify(pq)
         nb = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
         end = None
         while pq:
             nw, c = heapq.heappop(pq)
             w = -nw
-            if c in goals:
+            if c in G:
                 end = c
                 break
             if w < best.get(c, -1):
@@ -159,7 +175,7 @@ class FloorGrid:
                 n = (c[0] + dx, c[1] + dy)
                 if not (0 <= n[0] < self.nx and 0 <= n[1] < self.ny) or not ok[n]:
                     continue
-                wn = min(w, self.clear[n])
+                wn = min(w, eff(n))
                 if wn > best.get(n, -1):
                     best[n] = wn
                     prev[n] = c
@@ -167,10 +183,13 @@ class FloorGrid:
         if end is None:
             return None
         pts = [end]
-        while pts[-1] != s:
+        while pts[-1] in prev:
             pts.append(prev[pts[-1]])
-        k = int(np.argmin([self.clear[p] for p in pts]))
-        pinch = ((pts[k][0] + 0.5) * RES, (pts[k][1] + 0.5) * RES)
+        mid = [p for p in pts if eff(p) < inf]
+        if not mid:
+            return dict(width_mm=None, pinch=None, pinch_between=[], note="the two ends are within reach")
+        k = int(np.argmin([self.clear[p] for p in mid]))
+        pinch = ((mid[k][0] + 0.5) * RES, (mid[k][1] + 0.5) * RES)
         from shapely.geometry import Point
         near = sorted(self.polys.items(), key=lambda kv: kv[1].distance(Point(pinch)))
         return dict(width_mm=float(best[end]) * 2.0, pinch=pinch, pinch_between=[n for n, _ in near[:2]])
@@ -262,6 +281,7 @@ def run(cell, log=print) -> dict:
     for what, mover, a, b, freq, note in ROUTES:
         lim, src = LIMITS[mover]
         r = g.path(pts[a], pts[b], lim / 2)
+        wd = g.widest(pts[a], pts[b]) or {}
         if r is None:
             # report the widest it could be
             best = None
@@ -272,17 +292,13 @@ def run(cell, log=print) -> dict:
                     break
             rows.append(dict(what=what, mover=mover, frm=a, to=b, freq=freq, note=note, ok=False, limit_mm=lim,
                              length_m=None if best is None else best["length_mm"] / 1000,
-                             width_mm=None if g.widest(pts[a], pts[b]) is None else g.widest(pts[a], pts[b])["width_mm"],
-                             xy=None if best is None else best["xy"],
-                             pinch=None if g.widest(pts[a], pts[b]) is None else g.widest(pts[a], pts[b])["pinch"],
-                             pinch_between=None if g.widest(pts[a], pts[b]) is None else
-                             g.widest(pts[a], pts[b])["pinch_between"]))
+                             width_mm=wd.get("width_mm"), xy=None if best is None else best["xy"],
+                             pinch=wd.get("pinch"), pinch_between=wd.get("pinch_between")))
             fails.append(what)
             continue
-        wd = g.widest(pts[a], pts[b])
         rows.append(dict(what=what, mover=mover, frm=a, to=b, freq=freq, note=note, ok=True, limit_mm=lim,
-                         length_m=r["length_mm"] / 1000, width_mm=wd["width_mm"], xy=r["xy"],
-                         pinch=wd["pinch"], pinch_between=wd["pinch_between"]))
+                         length_m=r["length_mm"] / 1000, width_mm=wd.get("width_mm"), xy=r["xy"],
+                         pinch=wd.get("pinch"), pinch_between=wd.get("pinch_between")))
     # extinguisher walking distance: the wall unit and the robot's own unit (robot parked at the charger)
     ext_xy = [(R_["ext330_at"][0], 250.0)]
     t = rob.robot_base_tf(rob.CHARGER_DOCK)

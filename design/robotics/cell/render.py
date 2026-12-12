@@ -64,11 +64,11 @@ COLORS = dict(rob.COLORS) | {"extinguisher_322": "#c0392b", "pod_lid": "#d6eaf8"
 # ---------------------------------------------------------------------------------------------------------------
 SHOTS = {
     "room": ((3300.0, 2350.0, 350.0), 10400.0, 118.0, -48.0),
-    "hotel": ((820.0, 3330.0, 760.0), 3300.0, 72.0, -24.0),
+    "hotel": ((700.0, 3250.0, 950.0), 2700.0, 153.4, -28.4),
     "growth": ((2250.0, 3920.0, 820.0), 3600.0, 128.0, -22.0),
     "mechanical": ((2950.0, 950.0, 780.0), 3500.0, -118.0, -24.0),
     "charger": ((6300.0, 1150.0, 380.0), 3300.0, -32.0, -22.0),
-    "dock_close": ((6480.0, 1080.0, 300.0), 2300.0, -58.0, -20.0),
+    "dock_close": ((6450.0, 1200.0, 800.0), 3700.0, -55.0, -19.0),
     "overview": ((3300.0, 2400.0, 300.0), 10600.0, 125.0, -42.0),
 }
 TITLE_FMT = {
@@ -195,8 +195,9 @@ STATION_LABELS = {
                    ((3100.0, 600.0, 935.0), "Zaber X-LSM150A load shuttle"),
                    ((3420.0, 160.0, 1520.0), "Indenter camera: Pi 5 + HQ")],
     "charger": [((6910.0, 1110.0, 330.0), "MiR Charge 48V"),
-                ((6960.0, 1600.0, 1470.0), "Charger camera: Pi 5 + HQ"),
-                ((5150.0, 150.0, 1000.0), "Amerex 330 CO₂, 10 lb")],
+                ((6960.0, 1600.0, 1920.0), "Charger camera: Pi 5 + HQ"),
+                ((5150.0, 150.0, 1000.0), "Amerex 330 CO₂, 10 lb"),
+                ((5300.0, 1110.0, 5.0), "Keep-clear floor tape")],
     "room": [((2400.0, 4500.0, 1900.0), "Growth module"),
              ((3100.0, 470.0, 1500.0), "At-line indenter"),
              ((412.0, 3233.0, 1000.0), "Sample hotel"),
@@ -205,19 +206,23 @@ STATION_LABELS = {
 }
 
 
-def robot_points(s, arm):
+def robot_points(s, arm, cam_pos=None):
     t_robot = rob.robot_base_tf(s.base)
     fr = arm.frames(s.q, rob.arm_base_tf(t_robot))
 
     def rp(x, y, z):
         return tuple((t_robot @ np.array([x, y, z, 1.0]))[:3])
     tcp = (fr[-1] @ arm.t_tool0)[:3, 3]
-    return {"base": rp(330.0, 0.0, 250.0), "arm": tuple((fr[2][:3, 3] + fr[3][:3, 3]) / 2), "hand": tuple(tcp),
+    # the MiR250's body: the middle of whichever side faces the camera, at mid-height (not the deck's load)
+    sides = [rp(0.0, -P["mir_width"] / 2, 150.0), rp(0.0, P["mir_width"] / 2, 150.0),
+             rp(P["mir_length"] / 2, 0.0, 150.0), rp(-P["mir_length"] / 2, 0.0, 150.0)]
+    base = rp(330.0, 0.0, 250.0) if cam_pos is None else min(sides, key=lambda p: math.dist(p, cam_pos))
+    return {"base": base, "arm": tuple(fr[3][:3, 3]), "hand": tuple(tcp),
             "ext": rp(150.0, -195.0, 440.0), "pod": rp(235.0, 60.0, 400.0)}
 
 
-def labels_for(s, shot_name, arm):
-    rp = robot_points(s, arm)
+def labels_for(s, shot_name, arm, shot=None):
+    rp = robot_points(s, arm, cam_vectors(shot or SHOTS.get(shot_name, SHOTS["room"]))[0])
     if shot_name == "room":
         robot = [(rp["base"], "UR12e on MiR250")]
     elif shot_name in ("charger", "dock_close"):
@@ -595,27 +600,17 @@ def clip_meta(seq, kind, res):
     t = res.get("times", {}).get(seq, {}).get("total_s", 0.0)
     title = TITLE_FMT[seq].format(t=t)
     if kind == "mujoco":
-        tag = "SIMULATED in MuJoCo: physics of the planned motion"
+        tag = "SIMULATED in MuJoCo (physics)"
     else:
-        tag = "RENDER of the cell CAD: the posed meshes the collision check used"
+        tag = "RENDER: cell CAD posed as checked"
     return title, tag
 
 
 def render_clip(kind, seq, part=(0, 1), only=None):
-    samples, res = load_inputs()
-    cache = load_cache()
-    cell = build_cell(cache)
-    DOCKS.update({k: s.dock for k, s in cell.sts.items()})
-    DOCKS["charger"] = rob.CHARGER_DOCK
-    arm = rob.Arm("ur12e")
+    samples, res, cell, arm, sc = _setup(kind)
     frames = timeline(samples, seq)
     cams, names = camera_track(samples, frames)
     title, tag = clip_meta(seq, kind, res)
-    if kind == "mujoco":
-        sc = MjScene()
-    else:
-        robot = rob.Robot(arm, cell.parts_tm)
-        sc = CadScene(cell, robot, arm)
     ov = Overlay()
     outd = BUILD / "frames" / f"{seq}_{kind}"
     outd.mkdir(parents=True, exist_ok=True)
@@ -630,12 +625,125 @@ def render_clip(kind, seq, part=(0, 1), only=None):
         img = sc.frame(s, cams[f])
         sp = SPEED.get(s.phase, 1.0)
         clock = f"t = {s.t - samples[frames[0]].t:5.1f} s" + (f", {sp:g}× speed" if sp != 1 else "")
-        fr = ov.compose(img, title, step_text(s), tag, clock, labels_for(s, names[f], arm), cams[f])
+        fr = ov.compose(img, title, step_text(s), tag, clock, labels_for(s, names[f], arm, cams[f]), cams[f])
         Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
         if c % 50 == 0:
             print(f"{seq} {kind} part {k0}/{n}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
     print(f"{seq} {kind} part {k0}/{n}: {len(todo)} frames in {time.time() - t0:.0f} s", flush=True)
     return len(frames)
+
+
+OVERVIEW_LABELS = [((2400.0, 4500.0, 1900.0), "Growth module"),
+                   ((3100.0, 470.0, 1500.0), "Custom at-line indenter"),
+                   ((412.0, 3233.0, 1000.0), "Sample hotel"),
+                   ((6600.0, 4700.0, 2050.0), "Gas cabinet"),
+                   ((6910.0, 1110.0, 360.0), "MiR Charge 48V"),
+                   ((260.0, 550.0, 900.0), "Consumables cabinet"),
+                   ((220.0, 1260.0, 460.0), "Sealed CNT waste"),
+                   ((5150.0, 120.0, 900.0), "Amerex 330 CO₂, 10 lb"),
+                   ((4550.0, 0.0, 1900.0), "Exit door, swinging out")]
+
+
+def _setup(kind):
+    samples, res = load_inputs()
+    cell = build_cell(load_cache())
+    DOCKS.update({k: s.dock for k, s in cell.sts.items()})
+    DOCKS["charger"] = rob.CHARGER_DOCK
+    arm = rob.Arm("ur12e")
+    if kind == "mujoco":
+        sc = MjScene()
+    else:
+        robot = rob.Robot(arm, cell.parts_tm)
+        sc = CadScene(cell, robot, arm)
+    return samples, res, cell, arm, sc
+
+
+def render_overview(part=(0, 1), only=None, seconds=16.0, az=(100.0, 160.0)):
+    """A slow turn around the cell with the robot docked on its charger (CAD render)."""
+    from PIL import Image
+    samples, res, cell, arm, sc = _setup("cad")
+    s = samples[-1]
+    n, hold = int(seconds * FPS), int(HOLD * FPS)
+    azs = [az[0]] * hold + [az[0] + (az[1] - az[0]) * (0.5 - 0.5 * math.cos(math.pi * k / (n - 1))) for k in range(n)] \
+        + [az[1]] * hold
+    ov = Overlay()
+    title = "The robot cell: a UR12e on a MiR250 serves every station and charges itself"
+    step = "Docked on its charger between runs; stations and safety gear named"
+    tag = "RENDER: cell CAD (vendor CAD off)"
+    outd = BUILD / "frames" / "overview_cad"
+    outd.mkdir(parents=True, exist_ok=True)
+    k0, nn = part
+    t0 = time.time()
+    rp = robot_points(s, arm)
+    labels = [(rp["base"], "UR12e on MiR250")] + OVERVIEW_LABELS
+    todo = [f for f in range(len(azs)) if f % nn == k0 and (only is None or f in only)]
+    for c, f in enumerate(todo):
+        shot = ((3500.0, 2450.0, 500.0), 10600.0, azs[f], -38.0)
+        img = sc.frame(s, shot)
+        fr = ov.compose(img, title, step, tag, "", labels, shot)
+        Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
+        if c % 40 == 0:
+            print(f"overview part {k0}/{nn}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
+    return len(azs)
+
+
+def render_dock(kind="cad", part=(0, 1), only=None):
+    """S4's last approach and docking onto the MiR Charge 48V, close up."""
+    from PIL import Image
+    samples, res, cell, arm, sc = _setup(kind)
+    frames = timeline(samples, "S4")
+    # from the moment the base enters the charger's lane (within 1.5 m of the dock) to the end
+    d0 = next(k for k, i in enumerate(frames) if samples[i].phase == "drive" and
+              math.dist(samples[i].base[:2], rob.CHARGER_DOCK[:2]) < 1500.0)
+    frames = [frames[d0]] * int(HOLD * FPS) + frames[d0:] + [frames[-1]] * int(1.5 * FPS)
+    ov = Overlay()
+    dk = res.get("dock", {})
+    gap = dk.get("gap_mm", 13.0)
+    title = f"Docking: the MiR250 stops {gap:.0f} mm short of the MiR Charge 48V"
+    tag = ("SIMULATED in MuJoCo (physics)" if kind == "mujoco" else
+           "RENDER: cell CAD posed as checked")
+    outd = BUILD / "frames" / f"dock_{kind}"
+    outd.mkdir(parents=True, exist_ok=True)
+    k0, nn = part
+    t0 = time.time()
+    shot = SHOTS["dock_close"]
+    todo = [f for f in range(len(frames)) if f % nn == k0 and (only is None or f in only)]
+    for c, f in enumerate(todo):
+        s = samples[frames[f]]
+        img = sc.frame(s, shot)
+        sp = SPEED.get(s.phase, 1.0)
+        clock = f"t = {s.t - samples[frames[0]].t:5.1f} s" + (f", {sp:g}× speed" if sp != 1 else "")
+        fr = ov.compose(img, title, step_text(s), tag, clock, labels_for(s, "dock_close", arm, shot), shot)
+        Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
+        if c % 40 == 0:
+            print(f"dock {kind} part {k0}/{nn}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
+    return len(frames)
+
+
+def stills(kind="cad"):
+    """One frame per shot, at a sample where that shot is in use, for framing checks (out/stills/)."""
+    from PIL import Image
+    samples, res, cell, arm, sc = _setup(kind)
+    ov = Overlay()
+    outd = OUT / "stills"
+    outd.mkdir(parents=True, exist_ok=True)
+    pick = {}
+    for seq in ("S1", "S2", "S3", "S4"):
+        fr = timeline(samples, seq)
+        cams, names = camera_track(samples, fr)
+        for k, (i, nm) in enumerate(zip(fr, names)):
+            if samples[i].phase == "arm" and nm != "room" and nm not in pick:
+                pick[nm] = (i, SHOTS[nm], seq)
+            if nm == "room" and "room" not in pick and samples[i].phase == "drive":
+                pick["room"] = (i, SHOTS["room"], seq)
+    pick["dock_close"] = (len(samples) - 1, SHOTS["dock_close"], "S4")
+    for nm, (i, shot, seq) in pick.items():
+        s = samples[i]
+        img = sc.frame(s, shot)
+        title, tag = clip_meta(seq, kind, res)
+        fr = ov.compose(img, title, step_text(s), tag, f"t = {s.t:5.1f} s", labels_for(s, nm, arm, shot), shot)
+        Image.fromarray(fr).save(outd / f"{kind}_{nm}.png")
+        print(outd / f"{kind}_{nm}.png", flush=True)
 
 
 def encode(clip, fps=FPS):
@@ -685,6 +793,15 @@ def main() -> int:
     e.add_argument("--clip", required=True)
     s = sub.add_parser("sheet")
     s.add_argument("--clip", required=True)
+    o = sub.add_parser("overview")
+    o.add_argument("--part", default="0/1")
+    o.add_argument("--only", default=None)
+    dk = sub.add_parser("dock")
+    dk.add_argument("--kind", choices=["mujoco", "cad"], default="cad")
+    dk.add_argument("--part", default="0/1")
+    dk.add_argument("--only", default=None)
+    st = sub.add_parser("stills")
+    st.add_argument("--kind", choices=["mujoco", "cad"], default="cad")
     a = ap.parse_args()
     if a.cmd == "clip":
         k, n = (int(x) for x in a.part.split("/"))
@@ -694,6 +811,15 @@ def main() -> int:
         encode(a.clip)
     elif a.cmd == "sheet":
         contact_sheet(a.clip)
+    elif a.cmd in ("overview", "dock"):
+        k, n = (int(x) for x in a.part.split("/"))
+        only = None if a.only is None else {int(x) for x in a.only.split(",")}
+        if a.cmd == "overview":
+            render_overview((k, n), only)
+        else:
+            render_dock(a.kind, (k, n), only)
+    elif a.cmd == "stills":
+        stills(a.kind)
     return 0
 
 

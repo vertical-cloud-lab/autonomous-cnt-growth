@@ -34,6 +34,10 @@ SC = RM.SCALE
 BUILD = HERE / "build" / "mjcf"
 MOVING = ("loadlock_tray", "pads_growth")      # on the growth tray's slide joint, not static
 NAMED = ("hotel_lid_open", "exit_door_leaf_open")
+# left out of MuJoCo's clearances: MuJoCo measures convex hulls, and the MiR250's hull fills the space under its body
+# down to its wheels, so it "overlaps" the 22 mm charging plate it drives onto; the hotel rack's hull fills the pockets
+# the fingers reach into. The exact check measures the real meshes of both.
+CLEARANCE_SKIP = ("charging_plate", "hotel_rack")   # the rack's hull also fills its 24 pockets, which the fingers enter
 
 
 def env_geoms(cell, mesh_dir: Path, max_faces_item=40000, min_diag=12.0):
@@ -156,6 +160,15 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
       f'rgba="0.8 0.9 1 0" group="3"/>')
     A(f'  <geom name="carrier_vis" type="box" size="{RM.fmt(np.array([30.0, 15.0, 1.5]) * SC)}" contype="0" '
       f'conaffinity="0" rgba="0.86 0.93 0.98 0.85"/>')
+    # the notches' ends: the V-notch locks the carrier along its length between the finger's V flanks; a friction
+    # box alone would let it creep. Stand-in: walls 0.3 mm beyond each end of the 10 mm pads, felt only by the pads
+    for sy in (-1.0, 1.0):
+        for sx in (-1.0, 1.0):
+            A(f'  <geom name="notch_{"n" if sy < 0 else "p"}{"n" if sx < 0 else "p"}" type="box" '
+              f'pos="{RM.fmt(np.array([sx * 5.8, sy * (hw + 0.5), 0.0]) * SC)}" '
+              f'size="{RM.fmt(np.array([0.5, 1.0, 1.5]) * SC)}" contype="4" conaffinity="4" '
+              f'friction="0.6 0.01 0.001" condim="4" solref="0.004 1" solimp="0.95 0.99 0.0005" rgba="1 0 0 0" '
+              f'group="3"/>')
     # a 25 mm coupon in the carrier's 1 mm pocket and, from S2 on, the forest grown on it (1.5 mm, to scale)
     A(f'  <geom name="coupon" type="box" pos="0 0 {(1.5 - 1.0 + 0.25) * SC:.5f}" '
       f'size="{RM.fmt(np.array([12.5, 12.5, 0.25]) * SC)}" contype="0" conaffinity="0" rgba="0.50 0.55 0.58 1"/>')
@@ -187,6 +200,7 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
     <map znear="0.01" zfar="60"/>
   </visual>
   <asset>
+    <texture name="sky" type="skybox" builtin="gradient" width="256" height="256" rgb1="1 1 1" rgb2="0.93 0.94 0.95"/>
     <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.93 0.93 0.92" rgb2="0.88 0.88 0.87"/>
     <material name="floor" texture="grid" texrepeat="14 10" reflectance="0.05"/>
     {r_assets}
@@ -231,7 +245,8 @@ def unwrap_targets(X):
     return X
 
 
-def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print, only_seqs=None) -> dict:
+def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print, only_seqs=None,
+             skip_env=()) -> dict:
     import mujoco
     t0 = time.time()
     m = mujoco.MjModel.from_xml_path(str(model_path))
@@ -258,7 +273,7 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
                and not m.geom(g).name.startswith("pod_lid")]
     env_g = [g for g in range(m.ngeom) if (m.geom(g).name.startswith("e") or m.geom(g).name in NAMED)
              and m.geom_bodyid[g] == 0 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
-             and m.geom(g).name != "exit_door_leaf_open"]
+             and m.geom(g).name != "exit_door_leaf_open" and m.geom(g).name not in skip_env]
     names = {g: m.geom(g).name for g in robot_g + env_g}
     carrier_b = m.body("carrier").id
     tcp_site = m.site("tcp").id
@@ -311,7 +326,8 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
         track_err = np.maximum(track_err, e)
         max_torque = np.maximum(max_torque, np.abs(d.actuator_force[aid[3:9]]))
         s = plan.samples[i + 1]
-        if s.carrier == "hand":
+        if s.carrier == "hand" and s.phase != "grip":
+            # slip: the carrier's drift in the hand's frame from the end of the grip to the release
             tcp = d.site_xpos[tcp_site].copy()
             rel = d.xpos[carrier_b] - tcp
             R = d.site_xmat[tcp_site].reshape(3, 3)
@@ -319,6 +335,8 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
             if car_rel0 is None:
                 car_rel0 = rel_t
             slip.append((s.t, float(np.linalg.norm(rel_t - car_rel0) * 1000.0), s.seq))
+        elif s.carrier == "hand":
+            pass
         else:
             car_rel0 = None
             if cell_ is not None and (i % 10 == 0 or i == len(plan.samples) - 2):

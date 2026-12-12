@@ -79,6 +79,9 @@ def trap_u(t: float, T: float, dist: float, v: float, a: float) -> float:
     return min(1.0, max(0.0, s / dist))
 
 
+HUBS = True     # False only as a planted fault (run.py --plant-fault hub)
+
+
 class Planner:
     def __init__(self, cell, arm=None):
         self.cell = cell
@@ -214,6 +217,36 @@ class Planner:
                                 wrist_dist_mm=float(np.linalg.norm(fr[4][:3, 3] - fr[2][:3, 3]))))
         return q
 
+    def ik_chain(self, targets, tags):
+        """IK for a station's hub and vias in one branch: the deepest target first, from many seeds, keeping the
+        solution farthest from the shoulder's and elbow's bounds (the elbow-up branch's edges, where a straight line
+        stalls); then each shallower target seeded from the one below it, so the straight lines between them stay in
+        that branch. Returns the joint vectors in the order given."""
+        t_arm = self.t_arm()
+        lo, hi = self.arm.limits
+        best = None
+        for sd in rob.seeds_for(self.arm, self.state.q):
+            q, perr, rerr = self.arm.ik(targets[-1], t_arm, [sd])
+            if perr > 0.05 or rerr > 0.05:
+                continue
+            margin = min(q[1] - lo[1], hi[1] - q[1], q[2] - lo[2], hi[2] - q[2])
+            if best is None or margin > best[0] + 1e-3:
+                best = (margin, q)
+        out = [None] * len(targets)
+        q_next = best[1] if best is not None else self.state.q
+        for k in range(len(targets) - 1, -1, -1):
+            q, perr, rerr = self.arm.ik(targets[k], t_arm, [q_next])
+            if k == len(targets) - 1 and best is not None:
+                q = best[1]
+                perr, rerr = self.arm.ik(targets[k], t_arm, [q])[1:]
+            fr = self.arm.frames(q, t_arm)
+            self.ik_log.append(dict(seq=self.seq, tag=tags[k], pos_err_mm=perr, rot_err_deg=rerr,
+                                    q_deg=[round(math.degrees(a), 2) for a in q],
+                                    wrist_dist_mm=float(np.linalg.norm(fr[4][:3, 3] - fr[2][:3, 3]))))
+            out[k] = q
+            q_next = q
+        return out
+
     def movej(self, q1, caption, station=""):
         q0 = self.state.q.copy()
         dq = np.asarray(q1) - q0
@@ -235,16 +268,27 @@ class Planner:
         if T <= 0:
             return
         qprev = [self.state.q.copy()]
+        worst = [0.0, 0.0, 0.0]       # position error (mm), rotation error (deg), wrist distance (mm) along the line
+        t_arm = self.t_arm()
 
         def fn(u, tau):
             s = trap_u(tau, T, L, v, C["movel_a"])
             p = tuple(a + (b - a) * s for a, b in zip(p0, p1))
-            q = self.arm.ik(rob.grip_target(p, yaw_w), self.t_arm(), [qprev[0]])[0]
+            q, perr, rerr = self.arm.ik(rob.grip_target(p, yaw_w), t_arm, [qprev[0]])
             q = self.unwrap(q, qprev[0])
             qprev[0] = q
+            fr = self.arm.frames(q, t_arm)
+            worst[0] = max(worst[0], perr)
+            worst[1] = max(worst[1], rerr)
+            worst[2] = max(worst[2], float(np.linalg.norm(fr[4][:3, 3] - fr[2][:3, 3])))
             return dict(q=q.copy())
 
         self.advance(T, fn, "arm", caption, station)
+        # every sample of the line is an IK solve: the reach check sees the worst one (a line that leaves the arm's
+        # branch or hits a joint bound stops short of its target and shows here)
+        self.ik_log.append(dict(seq=self.seq, tag=f"{station} line {tuple(round(x) for x in p1)}",
+                                pos_err_mm=worst[0], rot_err_deg=worst[1],
+                                q_deg=[round(math.degrees(a), 2) for a in qprev[0]], wrist_dist_mm=worst[2]))
 
     def grip(self, close: bool, caption, station="", carrier=None, carrier_tf=None):
         o0 = self.state.opening
@@ -262,7 +306,10 @@ class Planner:
     # --- hubs: where the hand turns between a station and the pod ---------------------------------------------------
     def hub_point(self, p_world, over=False):
         """Above p (over=True: straight above it; else pulled in toward the arm's base axis to at most r_hub),
-        at z_hub or the point's own height if that is higher."""
+        at z_hub or the point's own height if that is higher. With HUBS off (a planted fault) the hub is the
+        approach point itself: one joint move from a station's approach to the pod's, as before DEC-712."""
+        if not HUBS:
+            return tuple(float(v) for v in p_world)
         ab = self.t_arm()[:3, 3]
         d = np.array(p_world[:2], float) - ab[:2]
         r = float(np.linalg.norm(d))
@@ -281,11 +328,12 @@ class Planner:
         wv = [self.to_world(v, frame) for v in vias]
         yaw_w = yaw + (self.state.base[2] if frame == "robot" else 0.0)
         hub = self.hub_point(wv[0], over=(frame == "robot"))
-        q_hub = self.ik(rob.grip_target(hub, yaw_w), self.state.q, tag=f"{station} {kind} hub")
+        chain = self.ik_chain([rob.grip_target(p, yaw_w) for p in [hub] + wv],
+                              [f"{station} {kind} hub"] + [f"{station} {kind} via {k}" for k in range(len(wv))])
+        q_hub = self.unwrap(chain[0], self.state.q)
         self.movej(q_hub, caption, station)
         if math.dist(hub, wv[0]) > 0.5:
             self.movel(hub, wv[0], yaw_w, caption, station)
-        self.ik(rob.grip_target(wv[0], yaw_w), self.state.q, tag=f"{station} {kind} approach")
         if fid:
             self.wait(C["fiducial_time"], f"{label}: wrist D405 reads the station's AprilTag", "wait", station)
         for a, b in zip(wv[:-1], wv[1:]):
@@ -296,7 +344,6 @@ class Planner:
                 self.movel(mid, b, yaw_w, caption, station, v=C["movel_v_seat"])
             else:
                 self.movel(a, b, yaw_w, caption, station, v=C["movel_v_seat"] if last else None)
-        self.ik(rob.grip_target(wv[-1], yaw_w), self.state.q, tag=f"{station} {kind}")
         if kind == "pick":
             self.grip(True, caption, station)
         else:
