@@ -166,8 +166,9 @@ def _xz_prism(pts_xz, y0, y1):
     return w
 
 
-def parts(antennas: bool = False, wheels: bool = True) -> dict:
-    """Named solids for rendering and checks: {name: (cadquery Workplane, color)}."""
+def parts(antennas: bool = False, wheels: bool = True, markings: bool = False) -> dict:
+    """Named solids for rendering and checks: {name: (cadquery Workplane, color)}. markings=True adds MiR's wordmark
+    molded into the left (+y) skirt, 1 mm deep, with its floor as the named solid "logo" (LOGO)."""
     import cadquery as cq
     f = F
     out = {}
@@ -183,6 +184,10 @@ def parts(antennas: bool = False, wheels: bool = True) -> dict:
                             n["z_mid"], (n["x_back"], n["x_front_bot"] - (n["x_front_bot"] - n["x_front_top"]) * (n["z_mid"] - n["z_bot"]) / (173.0 - n["z_bot"]), -n["y_mid"], n["y_mid"])))
     r = f["rear"]
     hull = hull.union(_loft(z0, (r["x_bot"], r["x_front"], -r["y_bot"], r["y_bot"]), z1, (r["x_top"], r["x_front"], -r["y_top"], r["y_top"])))
+    if markings:
+        tool, floor = _logo()
+        hull = hull.cut(tool)
+        out["logo"] = (floor, LOGO["color"])
     out["lower_hull"] = (hull, dark)
     R = f["corner_r"]
     body = _rbox(-390, 390, -280, 280, *f["lower_band"], R)
@@ -312,13 +317,38 @@ def parts(antennas: bool = False, wheels: bool = True) -> dict:
     return out
 
 
-def build(source: str = "drawing", antennas: bool = False):
+# MiR's wordmark molded into the left (+y) skirt between the wheels, toward the rear: MiR's docked-robot render
+# (charging.png, https://a.storyblok.com/f/230581/1675x808/b53dda15fe/charging.png) shows it tone on tone on the
+# skirt's outer face; read off at 1.08 mm per pixel against the skirt's width at that height and its bottom edge
+# (z 31): 106.8 x 48 mm (the outline of ../../standards/logos.py, traced from MiR's charger render, at 48 tall),
+# reading toward the rear, its bottom-left corner (seen from outside) at x -41.3, z 49 (+/-5 mm); depth 1.0 mm and
+# the floor's 0.05 mm color layer are estimates (part.yaml reconstruction)
+LOGO = dict(x0=-41.3, z0=49.0, height=48.0, depth=1.0, floor=0.05, color="#24272a")
+
+
+def _logo():
+    """(cut tool, floor solid): the wordmark recessed LOGO depth into the +y skirt's outer face (y = skirt y_out)."""
+    import sys
+    std = str(Path(__file__).resolve().parents[2] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import cadquery as cq
+    import logos
+    import markings as M
+    faces = logos.mir(LOGO["height"])
+    o, n, xd = (LOGO["x0"], F["skirt"]["y_out"], LOGO["z0"]), (0, 1, 0), (-1, 0, 0)   # reads toward -x seen from +y
+    tool = M.engrave_tool(faces, o, n, xd, LOGO["depth"])
+    floor = M.on_plane(M.prism(faces, -LOGO["depth"], -LOGO["depth"] + LOGO["floor"]), o, n, xd)
+    return cq.Workplane("XY").newObject([tool]), cq.Workplane("XY").newObject([floor])
+
+
+def build(source: str = "drawing", antennas: bool = False, markings: bool = False):
     """The MiR250 as one solid (body, bumpers, top cover with its 4 x M8, sensors, lights, wheels).
 
     `source` takes the library's build("drawing") call (check_dimensions.py and the other library tools); there is no
-    vendor CAD, so it is always this reconstruction. Antennas only by keyword."""
+    vendor CAD, so it is always this reconstruction. Antennas and MiR's side wordmark (markings) only by keyword."""
     body = None
-    for name, (s, _c) in parts(antennas=antennas).items():
+    for name, (s, _c) in parts(antennas=antennas, markings=markings).items():
         body = s if body is None else body.union(s)
     return body
 

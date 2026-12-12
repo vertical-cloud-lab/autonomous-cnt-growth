@@ -134,3 +134,9 @@ fidelity:
       source: "as above: 150 mm sides"
       note: "a slanted wall's length; no primitive measures it; the model draws it from K['v_side'] = 150"
       measure: {value: 150.0}
+
+reconstruction:   # makers' markings, drawn only with build(markings=True) / parts(markings=True) (cad/library/standards/MARKINGS.md)
+  - feature: "MiR wordmark printed in gray on the front face, right of the VL-marker window (parts() 'logo', color #9d9fa1, a 0.02 mm ink layer)"
+    value_mm: "178 x 80 (cap height 80), bottom-left corner at y 24.9, z 184.2 on the front face x 179; reads along +y"
+    source: "MiR's product render charger-48v.png (https://a.storyblok.com/f/230581/4096x4096/175e1da639/charger-48v.png, served 2000 x 1287), rectified onto the front face by a homography from the face's two top corners and three corners of the V window (residuals 0.6 mm or less); outline redrawn from lines and arcs in cad/library/standards/logos.py mir()"
+    confidence: "high (presence, color, position relative to the window: +/-2 mm); medium (letter outlines, +/-1 mm at this size); the print's thickness is a render aid"

@@ -170,3 +170,9 @@ open_items:
   - "Charging-pad position and size under the robot (guessed; MiR's service drawings are behind the sign-in)."
   - "Antenna height and whether the antennas stay on when a top module covers the compartments."
   - "Lower-hull detail between the casters (skirt length differs from DFKI's mesh by 21 mm at the bottom)."
+
+reconstruction:   # makers' markings, drawn only with build(markings=True) / parts(markings=True) (cad/library/standards/MARKINGS.md)
+  - feature: "MiR wordmark molded tone on tone into the left (+y) skirt between the wheels, toward the rear (cut from 'lower_hull'; its floor is parts() 'logo', a 0.05 mm layer colored #24272a)"
+    value_mm: "106.8 x 48 (cap height 48), recessed 1.0; reads toward -x seen from +y; bottom-left corner (seen from outside) at x -41.3, z 49.0 on the skirt face y 263"
+    source: "MiR's docked-robot render charging.png (https://a.storyblok.com/f/230581/1675x808/b53dda15fe/charging.png): position and size read at 1.08 mm per pixel against the skirt's width at the logo's height and its bottom edge (z 31); outline from cad/library/standards/logos.py mir() (traced from MiR's charger render)"
+    confidence: "medium (position and size, +/-5 mm); low (depth 1.0 mm and the floor layer: estimates). The right (-y) side is not shown in MiR's renders, so no logo is drawn there"
