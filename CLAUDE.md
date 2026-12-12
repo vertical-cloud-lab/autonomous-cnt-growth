@@ -172,7 +172,10 @@ exception).
 - Check the connection with `ssh -O check orc`. If it is gone, say so in the thread and stop; Sterling starts a new ORC
   session. Do not try to log in yourself, and do not ask for the password or a code.
 - Keep this repo's work on ORC in `~/cnt_hpc`, with a partial clone of this repo in `~/autonomous-cnt-growth`, apart from
-  byu-vcl's `~/byu-vcl` and `~/vcl_hpc`.
+  byu-vcl's `~/byu-vcl` and `~/vcl_hpc`. Sessions from different threads can run at once (one per thread), so each
+  works in its own folder, `~/cnt_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree:
+  `git -C ~/autonomous-cnt-growth worktree add -q --detach <folder>/repo <commit>`. Never check out a branch in the shared clone or change another session's folder; shared installs
+  (environments, downloads) stay where they are.
 - What byu-vcl's first run found (2026-12-06): CPU jobs with no constraint land on partition `m8` (older Intel Xeons);
   `CONSTRAINT=zen3` asks for the AMD nodes on `m12`. GPU jobs ran on `m13l` (NVIDIA L40S, 46 GB), whose nodes have
   NVIDIA's Vulkan and EGL drivers. Set no QOS and let ORC choose: the `test` QOS takes at most 3 submitted jobs per
