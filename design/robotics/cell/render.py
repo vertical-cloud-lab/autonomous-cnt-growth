@@ -742,8 +742,8 @@ def stills(kind="cad"):
         img = sc.frame(s, shot)
         title, tag = clip_meta(seq, kind, res)
         fr = ov.compose(img, title, step_text(s), tag, f"t = {s.t:5.1f} s", labels_for(s, nm, arm, shot), shot)
-        Image.fromarray(fr).save(outd / f"{kind}_{nm}.png")
-        print(outd / f"{kind}_{nm}.png", flush=True)
+        Image.fromarray(fr).save(outd / f"{kind}_{nm}.jpg", quality=90)
+        print(outd / f"{kind}_{nm}.jpg", flush=True)
 
 
 def encode(clip, fps=FPS):

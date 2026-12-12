@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 FAULTS = ["shuttle", "standoff", "hub", "pod_lid", "dock", "grip", "keepout"]
+WORKERS = __import__("os").environ.get("CELL_WORKERS", "2")
 
 
 def found(fault: str, r: dict) -> str:
@@ -47,8 +48,8 @@ def main() -> int:
     for f in todo:
         d = Path("/tmp/cell_faults") / f
         t0 = time.time()
-        p = subprocess.run([sys.executable, "-u", str(HERE / "run.py"), "--plant-fault", f, "--out", str(d)],
-                           capture_output=True, text=True)
+        p = subprocess.run([sys.executable, "-u", str(HERE / "run.py"), "--plant-fault", f, "--out", str(d),
+                            "--workers", WORKERS], capture_output=True, text=True)
         rj = d / "results.json"
         if not rj.exists():
             print(p.stdout[-2000:], p.stderr[-2000:])

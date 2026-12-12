@@ -91,6 +91,21 @@ def env_geoms(cell, mesh_dir: Path, max_faces_item=40000, min_diag=12.0):
     return assets, geoms, names
 
 
+def pocket_walls(name: str, cx: float, cy: float, z_floor: float) -> list[str]:
+    """The walls of one carrier pocket (hotel R9 and transport pod R10, as drawn): 1.5 mm clearance per side,
+    1.5 mm deep, the long walls cut by the finger reliefs (|x| < 15 mm). Carrier long axis along x; mm in, MJCF out."""
+    H = rob.HOTEL.H
+    hx, hy = H["carrier_l"] / 2 + H["clear"], H["carrier_w"] / 2 + H["clear"]
+    hz, rx = H["pocket_depth"] / 2, H["relief_x"] / 2
+    boxes = [(f"{name}_end_p", (hx + 1.0, 0.0), (1.0, hy + 2.0)), (f"{name}_end_n", (-hx - 1.0, 0.0), (1.0, hy + 2.0))]
+    for sy, ty in ((1.0, "p"), (-1.0, "n")):
+        for sx, tx in ((1.0, "p"), (-1.0, "n")):
+            boxes.append((f"{name}_side_{ty}{tx}", (sx * (rx + hx) / 2, sy * (hy + 1.0)), ((hx - rx) / 2, 1.0)))
+    return [f'<geom name="{n}" type="box" pos="{RM.fmt(np.array([cx + x, cy + y, z_floor + hz]) * SC)}" '
+            f'size="{RM.fmt(np.array([a, b, hz]) * SC)}" contype="8" conaffinity="8" friction="0.6 0.01 0.001" '
+            f'rgba="0.6 0.64 0.68 0" group="3"/>' for n, (x, y), (a, b) in boxes]
+
+
 def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
     """Write cell.xml and its meshes; return the name map."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -131,6 +146,7 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
         A(f'<geom name="hotel_floor_{tag}" type="box" pos="{RM.fmt(np.array([x, y, z - 2.0]) * SC)}" '
           f'size="{RM.fmt(np.array([31.0, 16.0, 2.0]) * SC)}" rgba="0.6 0.64 0.68 0" contype="8" conaffinity="8" '
           f'friction="0.6 0.01 0.001" group="3"/>')
+        lines.extend(pocket_walls(f"hotel_{tag}", x, y, z))
     # visuals only: the hotel's other carriers and its lid closed (flat over the pockets)
     import trimesh
     cars = []
@@ -148,27 +164,35 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
     A(f'<geom name="hotel_lid" type="box" pos="{RM.fmt(np.array([P["hotel_x"], P["hotel_y"], zl]) * SC)}" '
       f'size="{RM.fmt(np.array([Hh["lx"] / 2, Hh["ly"] / 2, Hh["lid_t"] / 2]) * SC)}" rgba="0.84 0.92 0.97 0.45" '
       f'contype="0" conaffinity="0"/>')
-    # the carrier (fused quartz 60 x 30 x 3, 12 g): contact box across the notch apexes, visual box at full width
+    # the carrier (fused quartz 60 x 30 x 3, 12 g) with its contact geometry as drawn (cad/parts/carrier): the plate,
+    # and a 90 deg V-notch 3 mm deep in each long edge at x = 0. The fingers' V-inserts seat in the notches, which
+    # centers the carrier along its length and keeps it square (as on the real part); friction holds it vertically.
     c0 = plan.samples[0].carrier_tf
     car_pos = c0[:3, 3] + np.array([0, 0, P["carrier_t"] / 2])
     A(f'<body name="carrier" pos="{RM.fmt(car_pos * SC)}">')
     A('  <freejoint name="carrier"/>')
     A(f'  <inertial pos="0 0 0" mass="{P["carrier_mass"]}" diaginertia="{RM.box_inertia(P["carrier_mass"], (0.06, 0.03, 0.003))}"/>')
-    hw = P["grip_gap"] / 2 + 0.15
-    A(f'  <geom name="carrier_contact" type="box" size="{RM.fmt(np.array([30.0, hw, 1.5]) * SC)}" contype="12" '
-      f'conaffinity="12" friction="0.6 0.01 0.001" condim="4" solref="0.004 1" solimp="0.95 0.99 0.0005" '
-      f'rgba="0.8 0.9 1 0" group="3"/>')
-    A(f'  <geom name="carrier_vis" type="box" size="{RM.fmt(np.array([30.0, 15.0, 1.5]) * SC)}" contype="0" '
-      f'conaffinity="0" rgba="0.86 0.93 0.98 0.85"/>')
-    # the notches' ends: the V-notch locks the carrier along its length between the finger's V flanks; a friction
-    # box alone would let it creep. Stand-in: walls 0.3 mm beyond each end of the 10 mm pads, felt only by the pads
+    hl, hw, ht, nd = 30.0, 15.0, P["carrier_t"] / 2, 3.0
+    phys = ('friction="0.6 0.01 0.001" condim="4" solref="0.004 1" solimp="0.95 0.99 0.0005" rgba="0.8 0.9 1 0" '
+            'group="3"')
+    A(f'  <geom name="carrier_core" type="box" size="{RM.fmt(np.array([hl, hw - nd, ht]) * SC)}" contype="12" '
+      f'conaffinity="12" {phys}/>')
     for sy in (-1.0, 1.0):
         for sx in (-1.0, 1.0):
-            A(f'  <geom name="notch_{"n" if sy < 0 else "p"}{"n" if sx < 0 else "p"}" type="box" '
-              f'pos="{RM.fmt(np.array([sx * 5.8, sy * (hw + 0.5), 0.0]) * SC)}" '
-              f'size="{RM.fmt(np.array([0.5, 1.0, 1.5]) * SC)}" contype="4" conaffinity="4" '
-              f'friction="0.6 0.01 0.001" condim="4" solref="0.004 1" solimp="0.95 0.99 0.0005" rgba="1 0 0 0" '
-              f'group="3"/>')
+            tag = f'{"n" if sy < 0 else "p"}{"n" if sx < 0 else "p"}'
+            c = np.array([sx * (nd + hl) / 2, sy * (hw - nd / 2), 0.0])
+            A(f'  <geom name="carrier_edge_{tag}" type="box" pos="{RM.fmt(c * SC)}" '
+              f'size="{RM.fmt(np.array([(hl - nd) / 2, nd / 2, ht]) * SC)}" contype="12" conaffinity="12" {phys}/>')
+            # the notch flank from the apex (0, 12) to the edge (3, 15): a 2 mm slab of the plate behind it
+            d = np.array([sx, sy, 0.0]) / math.sqrt(2)
+            n_in = np.array([sx, -sy, 0.0]) / math.sqrt(2)
+            L = nd * math.sqrt(2)
+            c = np.array([0.0, sy * (hw - nd), 0.0]) + d * L / 2 + n_in * 1.0
+            A(f'  <geom name="carrier_flank_{tag}" type="box" pos="{RM.fmt(c * SC)}" '
+              f'size="{RM.fmt(np.array([L / 2, 1.0, ht]) * SC)}" xyaxes="{RM.fmt(d)} {RM.fmt(n_in)}" contype="4" '
+              f'conaffinity="4" {phys}/>')
+    A(f'  <geom name="carrier_vis" type="box" size="{RM.fmt(np.array([30.0, 15.0, 1.5]) * SC)}" contype="0" '
+      f'conaffinity="0" rgba="0.86 0.93 0.98 0.85"/>')
     # a 25 mm coupon in the carrier's 1 mm pocket and, from S2 on, the forest grown on it (1.5 mm, to scale)
     A(f'  <geom name="coupon" type="box" pos="0 0 {(1.5 - 1.0 + 0.25) * SC:.5f}" '
       f'size="{RM.fmt(np.array([12.5, 12.5, 0.25]) * SC)}" contype="0" conaffinity="0" rgba="0.50 0.55 0.58 1"/>')
@@ -183,6 +207,8 @@ def build_model(cell, robot, plan, out_dir: Path = BUILD) -> dict:
                             f'<geom name="pod_floor" type="box" pos="{RM.fmt(pod_floor * SC)}" '
                             f'size="{RM.fmt(np.array([31.0, 16.0, 2.0]) * SC)}" contype="8" conaffinity="8" '
                             f'friction="0.6 0.01 0.001" rgba="0 0 0 0" group="3"/>\n  <site name="robot_center"', 1)
+    walls = pocket_walls("pod", pod_floor[0], pod_floor[1], pod_floor[2] + 2.0)
+    r_body = r_body.replace('<site name="robot_center"', "\n  ".join(walls) + '\n  <site name="robot_center"', 1)
     # robot clearance geoms: no contacts in the dynamics (measured with mj_geomDistance instead)
     r_body = r_body.replace('contype="1" conaffinity="2" margin="0.06" gap="0.06"', 'contype="0" conaffinity="0"')
     # cameras for the renders
@@ -290,6 +316,7 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
     cell_ = getattr(plan, "cell", None)
     n_steps = 0
     car_rel0 = None
+    t_release = -1e9        # plan time the carrier last left the fingers
     last = len(plan.samples) - 1
     if only_seqs:
         last = max(i for i, s in enumerate(plan.samples) if s.seq in only_seqs)
@@ -338,11 +365,19 @@ def simulate(model_path: Path, plan, robot, record_hz=30, clear_hz=10, log=print
         elif s.carrier == "hand":
             pass
         else:
+            if car_rel0 is not None or (i > 0 and plan.samples[i].carrier == "hand"):
+                t_release = s.t
             car_rel0 = None
             if cell_ is not None and (i % 10 == 0 or i == len(plan.samples) - 2):
                 M = carrier_world(s, cell_)
                 want = (M @ np.array([0, 0, P["carrier_t"] / 2, 1.0]))[:3] * SC
-                place_dev.append((s.t, float(np.linalg.norm(d.xpos[carrier_b] - want) * 1000.0), s.seq, s.carrier))
+                dv = (d.xpos[carrier_b] - want) * 1000.0
+                # in the pocket's axes (the carrier's long axis along x): the pod turns with the base
+                yaw = math.radians(s.base[2]) if s.carrier == "pod" else 0.0
+                dx = math.cos(yaw) * dv[0] + math.sin(yaw) * dv[1]
+                dy = -math.sin(yaw) * dv[0] + math.cos(yaw) * dv[1]
+                place_dev.append((s.t, float(np.linalg.norm(dv)), s.seq, s.carrier, float(dx), float(dy),
+                                  float(dv[2]), s.t - t_release))
     log(f"simulated {d.time:.1f} s in {n_steps} steps ({time.time() - t0:.0f} s wall)")
     return dict(model=m, data=d, rec=rec, clr=clr, track_err=track_err, max_torque=max_torque, slip=slip,
                 place_dev=place_dev, joint_names=jn, X=X, t=tt, wall_s=time.time() - t0, version=mujoco.__version__)

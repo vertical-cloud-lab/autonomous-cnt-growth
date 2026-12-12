@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import pickle
 import subprocess
@@ -45,7 +46,11 @@ FAULTS = {"shuttle": ("exact", ["S2"]), "standoff": ("exact", ["S2"]), "hub": ("
 SIM_LIMITS = {"slip_mm": (0.5, "agent-proposed: the carrier may shift at most 0.5 mm in the fingers during a transfer "
                                 "(the hotel pocket's clearance is 1.5 mm per side)"),
               "set_down_mm": (1.0, "agent-proposed: where the simulation sets the carrier down, within 1 mm of the "
-                                   "plan's pose"),
+                                   "plan's pose during the first second after release, and throughout on the "
+                                   "growth tray's and the seat's flat pads"),
+              "pocket_mm": (2.0, "resting in a walled pocket (transport pod R10, hotel R9) while the robot drives: "
+                                 "within the pocket's 1.5 mm clearance per side plus 0.5 mm for MuJoCo's soft "
+                                 "contact (solimp width), along each axis, and never lifted more than 0.5 mm"),
               "torque_frac": (1.0, "UR12e-1300 joint torque limits (UR ROS 2 description, robot_mjcf.LIMITS)")}
 
 
@@ -149,6 +154,17 @@ def dock_check(cell, extra_obstacle=None, z_top=1300.0) -> dict:
                 camera_angles_deg=(round(ang_h, 1), round(ang_v, 1)), extinguisher_to_lane_mm=float(ext_clear))
 
 
+def dump_atomic(path: Path, obj) -> None:
+    """Write text or a pickle to a temporary file and rename it, so a render reading the file never sees half of it."""
+    tmp = path.with_name(path.name + ".tmp")
+    if isinstance(obj, str):
+        tmp.write_text(obj)
+    else:
+        with open(tmp, "wb") as f:
+            pickle.dump(obj, f)
+    os.replace(tmp, path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plant-fault", choices=sorted(FAULTS), default=None)
@@ -156,6 +172,7 @@ def main() -> int:
     ap.add_argument("--no-exact", action="store_true")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--seqs", default=None, help="comma-separated sequences to check and simulate (tests)")
+    ap.add_argument("--workers", type=int, default=3, help="processes for the exact check")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -202,7 +219,7 @@ def main() -> int:
     if any(j["hw_margin_deg"] < 0 or j["max_speed_deg_s"] > j["speed_limit_deg_s"] for j in jst):
         fails.append("joint limits")
     if run_exact:
-        ck = CK.run(cell, pl, robot, arm, seqs=seqs)
+        ck = CK.run(cell, pl, robot, arm, seqs=seqs, workers=a.workers)
         worst_rows = sorted(((d, seq, n, pair, pl.samples[i].t, pl.samples[i].caption) for (seq, n, pair), (d, i) in
                              ck["worst"].items()), key=lambda r: r[0])
         res["exact"] = dict(checked=ck["checked"], samples=ck["samples"], queries=ck["queries"],
@@ -232,15 +249,26 @@ def main() -> int:
         slip, dev = {}, {}
         for t, mm, seq in sim["slip"]:
             slip[seq] = max(slip.get(seq, 0.0), mm)
-        for t, mm, seq, where in sim["place_dev"]:
+        pocket = {}
+        for t, mm, seq, where, dx, dy, dz, since in sim["place_dev"]:
+            if where in ("pod", "hotel") and since > 1.0:
+                r = pocket.setdefault(seq, dict(mm=0.0))
+                mx = max(abs(dx), abs(dy))
+                if mx > r["mm"] or dz > r.get("lift_mm", -1e9):
+                    r.update(lift_mm=max(dz, r.get("lift_mm", -1e9)))
+                    if mx > r["mm"]:
+                        r.update(mm=mx, t=t, where=where, dx=dx, dy=dy)
+                continue
             r = dev.setdefault(seq, dict(mm=0.0))
             if mm > r["mm"]:
                 r.update(mm=mm, t=t, where=where)
         te = sim["track_err"]
         tq = [float(x) for x in sim["max_torque"]]
-        res["mujoco"] = dict(model=str(mb["xml"].relative_to(HERE)), geoms=int(sim["model"].ngeom),
+        xml = Path(mb["xml"])
+        res["mujoco"] = dict(model=str(xml.relative_to(HERE)) if xml.is_relative_to(HERE) else str(xml),
+                             geoms=int(sim["model"].ngeom),
                              meshes=int(sim["model"].nmesh), sim_s=float(sim["data"].time), wall_s=sim["wall_s"],
-                             clearance=by, carrier_slip_mm=slip, set_down_dev=dev, grip_force_n=RM.GRIP_FORCE_N,
+                             clearance=by, carrier_slip_mm=slip, set_down_dev=dev, in_pocket=pocket, grip_force_n=RM.GRIP_FORCE_N,
                              tracking_err=dict(base_mm=float(max(te[0], te[1]) * 1000),
                                                base_heading_deg=float(math.degrees(te[2])),
                                                joints_deg=[float(math.degrees(x)) for x in te[3:9]],
@@ -248,14 +276,15 @@ def main() -> int:
                              max_torque_nm=tq, torque_limit_nm=RM.LIMITS["effort_nm"], limits=SIM_LIMITS,
                              mujoco_version=sim["version"])
         bad_slip = max(slip.values(), default=0.0) > SIM_LIMITS["slip_mm"][0]
-        bad_dev = max((r["mm"] for r in dev.values()), default=0.0) > SIM_LIMITS["set_down_mm"][0]
+        bad_dev = (max((r["mm"] for r in dev.values()), default=0.0) > SIM_LIMITS["set_down_mm"][0]
+                   or max((r["mm"] for r in pocket.values()), default=0.0) > SIM_LIMITS["pocket_mm"][0]
+                   or max((r["lift_mm"] for r in pocket.values()), default=0.0) > 0.5)
         bad_tq = any(x > lim for x, lim in zip(tq, RM.LIMITS["effort_nm"]))
         if bad_slip or bad_dev or bad_tq:
             fails.append("MuJoCo")
         if official:
-            with open(HERE / "build" / "sim_rec.pkl", "wb") as f:
-                pickle.dump(dict(rec=sim["rec"], clr=clr, qpos_names=[sim["model"].joint(j).name for j in
-                                                                    range(sim["model"].njnt)]), f)
+            dump_atomic(HERE / "build" / "sim_rec.pkl", dict(rec=sim["rec"], clr=clr, qpos_names=[
+                sim["model"].joint(j).name for j in range(sim["model"].njnt)]))
     if official or fault == "keepout":
         import routes as RT
         cart = None
@@ -273,17 +302,16 @@ def main() -> int:
                                  ext=rt["ext"], points={k: list(v) for k, v in rt["points"].items()},
                                  dest={k: [list(v[0]), v[1]] for k, v in rt["dest"].items()},
                                  limits={k: list(v) for k, v in RT.LIMITS.items()}, ext_limit=list(RT.EXT_TRAVEL))
-            with open(HERE / "build" / "routes.pkl", "wb") as f:
-                pickle.dump(dict(rows=rt["rows"], occ=rt["grid"].occ, polys=rt["grid"].polys), f)
+            dump_atomic(HERE / "build" / "routes.pkl", dict(rows=rt["rows"], occ=rt["grid"].occ,
+                                                            polys=rt["grid"].polys))
             if rt["fails"]:
                 fails.append("routes")
     res["fails"] = fails
     res["result"] = "PASS" if not fails else "FAIL"
     res["seconds"] = time.time() - t0
-    (out / "results.json").write_text(json.dumps(res, indent=1, default=float))
+    dump_atomic(out / "results.json", json.dumps(res, indent=1, default=float))
     if official:
-        with open(HERE / "build" / "plan.pkl", "wb") as f:
-            pickle.dump(pl.samples, f)
+        dump_atomic(HERE / "build" / "plan.pkl", pl.samples)
     summ = dict(times={k: round(v["total_s"], 1) for k, v in times.items()},
                 exact_min_mm={k: round(v["min_mm"], 1) for k, v in res.get("exact", {}).get("by_seq", {}).items()},
                 exact_fails=res.get("exact", {}).get("n_fail"), unresolved=res.get("exact", {}).get("unresolved"),

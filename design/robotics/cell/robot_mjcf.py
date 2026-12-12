@@ -169,9 +169,33 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
     # fingers: slide along the stroke axis; 0 = the grip stroke (V-apex gap grip_gap), + opens
     open_max = (rob.Robot.stroke(P["open_gap"] + 6.0) - rob.FING.F["grip_stroke"])
     close_min = -(rob.FING.F["grip_stroke"] - rob.Robot.stroke(P["grip_gap"] - 6.0))
-    # V-insert pads (the contact surfaces on the carrier's notches): thin boxes at the V apex, in the tool frame
+    # PEEK V-inserts as drawn (cad/parts/fingers: 90 deg V, 0.6 mm flat, 3.2 mm proud of a 12 mm wide boss), in the
+    # tool frame. Each flank is a 2 mm slab whose face is the flank; the boss face behind the V keeps the carrier
+    # square. At joint value 0 (V apexes grip_gap apart) the flanks touch the carrier's notch flanks.
     zc = tcp[2, 3]
     half_gap = P["grip_gap"] / 2
+    zt = np.array([0.0, 0.0, 1.0])
+    axh = ax - ax.dot(zt) * zt
+    axh /= np.linalg.norm(axh)
+    wv = np.cross(zt, axh)                       # along the carrier's length at the grip
+    FF = rob.FING.F
+    proud, flat2 = FF["v_proud"], FF["v_flat"] / 2
+    pad_bits = ('contype="4" conaffinity="4" friction="0.6 0.01 0.001" solref="0.004 1" '
+                'solimp="0.95 0.99 0.0005" condim="4" rgba="0.95 0.75 0.35 1" group="3"')
+
+    def v_insert(o):
+        """Geoms of one V-insert whose outward direction (from the carrier's center) is o."""
+        out = []
+        L = proud * math.sqrt(2)
+        for sv, tag in ((1.0, "p"), (-1.0, "n")):
+            d = (o + sv * wv) / math.sqrt(2)          # along the flank, from the apex outward
+            n_in = (o - sv * wv) / math.sqrt(2)       # into the insert
+            c = half_gap * o + flat2 * sv * wv + d * L / 2 + n_in * 1.0 + zc * zt
+            out.append((f"vflank_{tag}", c, (L / 2, 1.0, 3.0), d, n_in))
+        c = (half_gap + proud + 1.0) * o + zc * zt
+        out.append(("boss", c, (1.0, FF["insert_w"] / 2, 3.0), o, wv))
+        return out
+
     for k, (fname, sgn) in enumerate((("finger_0", -1.0), ("finger_1", 1.0))):
         A(f'{ind}  <body name="{fname}" gravcomp="1">')
         A(f'{ind}    <joint name="{fname}_slide" type="slide" axis="{fmt(ax * sgn)}" range="{close_min * SCALE:.4f} '
@@ -179,12 +203,10 @@ def robot_xml(rob, robot, mesh_dir: Path, carrier_rgba="0.85 0.92 0.98 0.9") -> 
         A(f'{ind}    <inertial pos="{fmt(ax * sgn * (half_gap + 8) * SCALE + np.array([0, 0, zc - 20]) * SCALE)}" '
           f'mass="0.05" diaginertia="2e-5 2e-5 2e-5"/>')
         A(f'{ind}    <geom name="{fname}" type="mesh" mesh="{fname}" rgba="0.80 0.81 0.83 1" {clr} group="1"/>')
-        # grip pad: 6 x 10 mm face at the V apex (PEEK insert), collides only with the carrier (bit 4)
-        pc = ax * sgn * (half_gap + 1.0) + np.array([0, 0, zc])
-        A(f'{ind}    <geom name="{fname}_pad" type="box" size="{fmt(np.array([1.0, 5.0, 3.0]) * SCALE)}" '
-          f'pos="{fmt(pc * SCALE)}" euler="0 0 {math.degrees(math.atan2(ax[1], ax[0])):.4f}" '
-          f'rgba="0.95 0.75 0.35 1" contype="4" conaffinity="4" friction="0.6 0.01 0.001" solref="0.004 1" '
-          f'solimp="0.95 0.99 0.0005" condim="4" group="3"/>')
+        # the V-insert's flanks and boss: collide only with the carrier (bit 4)
+        for gname, c, half, xa, ya in v_insert(axh * sgn):
+            A(f'{ind}    <geom name="{fname}_{gname}" type="box" size="{fmt(np.array(half) * SCALE)}" '
+              f'pos="{fmt(c * SCALE)}" xyaxes="{fmt(xa)} {fmt(ya)}" {pad_bits}/>')
         A(f'{ind}  </body>')
     A(f'{ind}</body>')
     for i in range(6, 0, -1):

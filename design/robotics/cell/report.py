@@ -87,8 +87,11 @@ def main() -> int:
         tl = mj["torque_limit_nm"]
         A(f"| MuJoCo simulation | {'pass' if 'MuJoCo' not in r['fails'] else 'FAIL'} | carrier slip in the fingers "
           f"at most {max(slip.values(), default=0):.2f} mm; set down within {max((v['mm'] for v in dev.values()), default=0):.2f} mm "
-          f"of the plan; joint torque at most {max(a / b for a, b in zip(tq, tl)) * 100:.0f} % of its limit | slip "
-          f"{mj['limits']['slip_mm'][0]} mm, set-down {mj['limits']['set_down_mm'][0]} mm (agent-proposed); UR12e "
+          f"of the plan; resting in the pod and hotel pockets within "
+          f"{max((v['mm'] for v in mj.get('in_pocket', {}).values()), default=0):.2f} mm per axis; joint torque at most "
+          f"{max(a / b for a, b in zip(tq, tl)) * 100:.0f} % of its limit | slip "
+          f"{mj['limits']['slip_mm'][0]} mm, set-down {mj['limits']['set_down_mm'][0]} mm (agent-proposed); in a "
+          f"pocket {mj['limits']['pocket_mm'][0]} mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e "
           f"torque limits {', '.join(str(x) for x in tl)} N m |")
     if dk:
         A(f"| Charging spot | {'pass' if dk['ok'] else 'FAIL'} | docked {dk['gap_mm']:.0f} mm from the MiR Charge 48V; "
@@ -163,16 +166,20 @@ def main() -> int:
         A(f"MuJoCo {mj['mujoco_version']}, {mj['geoms']} geoms ({mj['meshes']} meshes), {mj['sim_s']:.0f} s simulated "
           f"at 1 ms in {mj['wall_s'] / 60:.0f} min. The MiR250's x, y and heading, the six UR joints, the two "
           "fingers, the growth tray and the at-line shuttle are position servos tracking the plan; the carrier is a "
-          f"free body held only by friction between the fingers' PEEK pads ({mj['grip_force_n']:.0f} N per finger, "
-          "friction 0.6) and set on pads, pockets and seats by contact.")
+          f"free body held by the fingers' PEEK V-inserts in its two 90 deg side notches (as drawn; the servo limits "
+          f"the grip to {mj['grip_force_n']:.0f} N per finger, friction 0.6) and set on pads, pockets (walls as "
+          "drawn, 1.5 mm clearance per side) and seats by contact.")
         A("")
-        A("| Sequence | Carrier slip in the fingers (mm) | Set-down vs. plan (mm) | Closest approach, convex hulls (mm) |")
-        A("|---|---|---|---|")
+        A("| Sequence | Carrier slip in the fingers (mm) | Set-down vs. plan (mm) | Resting in a pocket, per axis (mm) "
+          "| Closest approach, convex hulls (mm) |")
+        A("|---|---|---|---|---|")
         for k in ("S1", "S2", "S3", "S4"):
             c = mj["clearance"].get(k, {})
             d = mj["set_down_dev"].get(k, {})
-            A(f"| {NAMES[k]} | {f1(mj['carrier_slip_mm'].get(k), 2)} | {f1(d.get('mm'), 2)} | "
-              f"{f1(c.get('min_mm'))} |")
+            pk = mj.get("in_pocket", {}).get(k, {})
+            A(f"| {NAMES[k]} | {f1(mj['carrier_slip_mm'].get(k), 2)} | {f1(d.get('mm'), 2)}"
+              f"{' (' + d['where'] + ')' if d.get('where') else ''} | {f1(pk.get('mm'), 2)}"
+              f"{' (' + pk['where'] + ')' if pk.get('where') else ''} | {f1(c.get('min_mm'))} |")
         A("")
         te = mj["tracking_err"]
         A(f"Tracking: base within {te['base_mm']:.2f} mm and {te['base_heading_deg']:.2f} deg of the plan, joints "
