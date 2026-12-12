@@ -757,7 +757,12 @@ def full_cut(data: dict, quick: bool = False):
                     "-movflags", "+faststart", str(mp4)], check=True)
     secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                                  "default=nw=1:nk=1", str(mp4)], capture_output=True, text=True).stdout.strip() or 0)
+    # the BOM these clips show: the last commit that changed bom/bom.csv in this tree (check_clips.py reconciles
+    # against bom/cost.md at that commit, since sibling runs keep adding lines after a render)
+    bc = subprocess.run(["git", "log", "-1", "--format=%h", "--", "bom/bom.csv"], cwd=KD.ROOT, capture_output=True,
+                        text=True).stdout.strip() or None
     res = dict(slug="full", lines=n, vendors=vend, total_low_usd=round(lo, 2), total_high_usd=round(hi, 2),
+               bom_commit=bc,
                kits=[dict(title=t, lines=ln, vendors=v, low=l_, high=h_) for t, ln, v, l_, h_ in rows],
                seconds=round(secs, 1))
     (out / "steps.json").write_text(json.dumps(res, indent=1))
