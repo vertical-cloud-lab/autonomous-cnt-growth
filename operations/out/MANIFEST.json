@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T21:42:44Z",
-  "git_commit": "ad3e97c7b850b72fd58220dbc5560db157b602a3",
+  "generated_utc": "2026-12-12T21:43:21Z",
+  "git_commit": "33a3d010b700729ed539f0912cc8b4f7ef037d0b",
   "git_dirty": false,
   "sources": [],
   "command": "python operations/model/hotel.py && python operations/model/run_all.py --n 200 && python operations/model/costs.py && python operations/model/report.py && python operations/model/summary.py",
