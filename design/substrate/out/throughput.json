@@ -130,7 +130,10 @@
     0.4
    ]
   },
-  "evaporator_capital_usd": null,
+  "evaporator_capital_usd": [
+   136724.39,
+   181374.39000000004
+  ],
   "routes": [
    {
     "route": "A. Self-run e-beam at a university nanofab (Utah), scribe and cleave in own lab",
@@ -146,7 +149,10 @@
      -9542.067697962933,
      22517.138918670542
     ],
-    "payback_years": null
+    "payback_years": [
+     6.072014321794329,
+     null
+    ]
    },
    {
     "route": "B. Self-run e-beam and dicing saw at Utah",
@@ -162,7 +168,10 @@
      2500.2052381681724,
      41784.775616480314
     ],
-    "payback_years": null
+    "payback_years": [
+     3.272110188048362,
+     72.54380049730949
+    ]
    },
    {
     "route": "C. Mail-in (staff-run) e-beam and dicing at Utah",
@@ -178,8 +187,33 @@
      40232.66043804564,
      86742.59457803644
     ],
-    "payback_years": null
+    "payback_years": [
+     1.5762082131057116,
+     4.5081381152832005
+    ]
    }
   ]
+ },
+ "operations": {
+  "source": "operations/out/summary.json at 6da39f9, scenarios 'hotel 72, unattended' and 'hotel 72, unattended, in-cell evaporator'",
+  "forests_year": 5854,
+  "cost_per_forest_base": [
+   12.05,
+   23.59
+  ],
+  "cost_per_forest_evap": [
+   8.47,
+   17.24
+  ],
+  "cost_year_base": [
+   70540,
+   138135
+  ],
+  "cost_year_evap": [
+   49598,
+   100951
+  ],
+  "person_h_base": 1104,
+  "person_h_evap": 911
  }
 }

@@ -27,11 +27,6 @@ NOT_SIMULATED = {
 }
 
 # planned-maintenance id -> manual step id
-MAINT_TO_STEP = {"P01": "H09", "P02": "H10", "P03": "H11", "P04": "H12", "P05": "H13", "P06": "H14",
-                 "P07": "H15", "P08": "H15", "P09": "H15", "P10": "H15", "P11": "H15", "P18": "H15", "P19": "H15",
-                 "P12": "H16", "P13": "H16", "P14": "H17", "P15": "H20", "P16": "H18", "P17": "H19", "P20": "H24"}
-
-
 def step_of(task: str, maint: dict, faults: dict) -> str:
     if task.startswith("morning check"):
         return "H01"
@@ -46,7 +41,7 @@ def step_of(task: str, maint: dict, faults: dict) -> str:
     if task.startswith("gas cylinder change"):
         return "H06"
     if task.startswith("maintenance: "):
-        return MAINT_TO_STEP[maint[task[len("maintenance: "):]]]
+        return maint[task[len("maintenance: "):]]
     for prefix in ("repair: ", "remote reset: "):
         if task.startswith(prefix):
             return "H08" if faults[task[len(prefix):]] else "H07"
@@ -56,7 +51,8 @@ def step_of(task: str, maint: dict, faults: dict) -> str:
 def main():
     res = json.loads((OUT / "results.json").read_text())
     steps = list(csv.DictReader(open(DATA / "manual_steps.csv")))
-    maint = {r["task"]: r["id"] for r in csv.DictReader(open(DATA / "maintenance.csv"))}
+    from params import load_maintenance
+    maint = {k["task"]: k["step"] for k in load_maintenance()}   # task -> manual step (data/maintenance_ops.csv)
     faults = {r["name"]: r["needs_part"] == "1" for r in csv.DictReader(open(DATA / "failure_modes.csv"))}
     rates = {r["skill"]: r for r in csv.DictReader(open(DATA / "labor_rates.csv"))}
     out = {}

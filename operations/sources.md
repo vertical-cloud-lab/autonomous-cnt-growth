@@ -10,7 +10,7 @@ Where the model's inputs come from:
 | `data/labor_rates.csv` | BYU Physics RA wages and PhD stipends; BYU benefit rates; BLS; a BYU lab manager posting (section 1) |
 | `data/consumables.csv` | University Wafer; UT Arlington and Caltech Airgas price lists; BYU Chemistry Stores; RKI kit; Provo Power; EIA (section 1) |
 | `data/failure_modes.csv` | UR, MiR, Bronkhorst, Brooks, TDK-Lambda, Raspberry Pi, HeatWave, IMEKO and ASTM thermocouple data (section 2); the rest are marked assumption |
-| `data/maintenance.csv` | UR inspection plan, MiR250 periodic tasks, Agilent tip-seal interval, Alicat, Honeywell and RKI calibration intervals (section 2) |
+| `tools/maintenance.csv` (ping E) and `data/maintenance_ops.csv` | Ping E's schedule carries its own sources (its `interval_source` column: UR inspection plan, MiR250 periodic tasks, Robotiq, Macurco, Alicat, OSHA, the subsystem design reviews). The overlay gives a reason on every row; its tip-seal interval is Agilent's brochure (section 2). This folder's earlier 20-task list (`data/maintenance.csv`, in git history before DEC-965) used the vendor sources in section 2 |
 | fault rate check (README) | Burger et al. 2020, A-Lab 2023, ARES, Robofurnace, Dai 2024, Volk 2024 (sections 2 and 3) |
 
 ## 1. Calendar, labor rates and prices

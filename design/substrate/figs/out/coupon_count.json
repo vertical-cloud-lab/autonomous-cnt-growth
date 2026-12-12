@@ -7,7 +7,7 @@
  "scene": "",
  "sources": [
   {
-   "commit": "027edb5",
+   "commit": "f7636cc",
    "path": "design/substrate/coupon/out/trade.json",
    "what": "per_wafer and sites_1mm by coupon side (coupon/trade.py)"
   }
@@ -23,6 +23,6 @@
   1920,
   1080
  ],
- "built_at_commit": "027edb5",
+ "built_at_commit": "f7636cc",
  "checks": "pass"
 }

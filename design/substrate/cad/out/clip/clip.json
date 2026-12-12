@@ -1,0 +1,66 @@
+{
+ "model_commit": "0c122f5",
+ "fps": 24,
+ "frames": 7,
+ "seconds": 43,
+ "segments": [
+  {
+   "seg": 1,
+   "seconds": 4,
+   "title": "Catalyst library evaporator (concept): e-beam, 8 coupons a batch, loaded by the cell's robot",
+   "parts": "two 10 in. CF crosses, e-beam gun, HiPace 300 turbo, gate valve, load lock"
+  },
+  {
+   "seg": 2,
+   "seconds": 7,
+   "title": "1. The robot sets 8 deposition carriers, coupons face down, into the open load lock",
+   "parts": "6061 deposition carriers (44 x 32 mm, V-notches), 15 mm Si coupons"
+  },
+  {
+   "seg": 3,
+   "seconds": 4,
+   "title": "2. The lid closes; the load lock pumps down; the 4 in. gate valve opens",
+   "parts": "pneumatic lid hinge, O-ring seal, dry scroll pump, 4 in. gate valve"
+  },
+  {
+   "seg": 4,
+   "seconds": 5,
+   "title": "3. The transfer arm pushes the tray in until carrier 1 sits over the 24 mm aperture",
+   "parts": "magnetically coupled transfer arm, 36 in. stroke, stepper drive"
+  },
+  {
+   "seg": 5,
+   "seconds": 10,
+   "title": "4. Al2O3, then Fe: the tray steps carrier by carrier; the crystal monitor sets each thickness",
+   "parts": "4-pocket e-beam gun, aperture plate, quartz crystal monitor (QCM)"
+  },
+  {
+   "seg": 6,
+   "seconds": 7,
+   "title": "5. Or a wedge: carrier 4 crosses the aperture edge at a set speed, 0.5 to 2 nm Fe",
+   "parts": "aperture edge as the shadow mask; no lithography"
+  },
+  {
+   "seg": 7,
+   "seconds": 6,
+   "title": "6. Back to the load lock; it vents; the robot flips each coupon into a growth carrier",
+   "parts": "flipper station (not modeled); growth carrier 44 x 32 x 1.6 mm quartz"
+  }
+ ],
+ "tag": "RENDER: concept, agent-proposed; model.py at 0c122f5",
+ "fe_example_nm": [
+  0.5,
+  0.7,
+  1.0,
+  1.4,
+  2.0,
+  1.0,
+  1.2,
+  0
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "built_utc": "2026-12-12 22:17"
+}

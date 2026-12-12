@@ -109,6 +109,15 @@ even the drawn 21.3 mm element field of the 1 in. button heater, and a unit like
 18.3 mm. The hot-zone and uniformity assumptions behind the coupon size have to allow for cooler corners, or
 the coupon shrinks to about 15 x 15 mm (21.2 mm across; agent-proposed).
 
+**Substrate run (ping I, PR 70; DEC-201, agent-proposed):** the thermal FE model, rerun with the coupon resized,
+gives 7.1 K across a 15 mm coupon's 13 mm catalyst square and 39.6 K across a 20 mm coupon's 18 mm square
+(quartz carrier, heater at 950 C, medium mesh). Proposed format: one 15 x 15 x 0.5 mm coupon a run in a 15.6 mm
+pocket 0.3 mm deep, centered on the 44 x 32 x 1.6 mm growth carrier with the robot's two 90 degree V-notches
+(3 mm deep, centered on the 44 mm sides); the at-line seat takes the same carrier (3 pads, 3 edge pins, a spring
+pusher, on an XY stage); REQ-402's three substrates become three 4 mm stripes or a wedge on the one coupon. The
+catalyst evaporator's deposition carriers share the outline and notches
+([`design/substrate/README.md`](../design/substrate/README.md) section 6).
+
 ### IF-02 and IF-03 Transfer into the cell, and its height
 
 The growth model's checks move a fork 520 mm along +Y through the gate valve and set the carrier on

@@ -1,5 +1,5 @@
 {
- "title": "A tested forest costs \\$12 to \\$24 to run; bought wafers, gases and supplies are 34 % of it",
+ "title": "A tested forest costs \\$13 to \\$25 to run; bought wafers, gases and supplies are 32 % of it",
  "tag": "SIMULATED year with stated prices (operations/out/costs.md)",
  "size": "full",
  "name": "cost_breakdown",
@@ -12,41 +12,41 @@
  "numbers": {
   "totals": {
    "consumables bought": [
-    24033,
-    46200
+    22969,
+    44182
    ],
    "consumables made in-house": [
-    12204,
-    33780
+    11802,
+    32669
    ],
    "labor": [
-    22712,
-    31460
+    25932,
+    36189
    ],
    "maintenance parts and service": [
-    9476,
-    22708
+    10747,
+    22265
    ],
    "utilities": [
-    2115,
-    3987
+    2109,
+    3973
    ]
   },
   "total": [
-   70540,
-   138135
+   73559,
+   139277
   ],
   "per_forest": [
-   12.05,
-   23.59
+   13.0,
+   24.6
   ],
-  "forests": 5854
+  "forests": 5661
  },
  "notes": "",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "38d5902",
+ "built_at_commit": "d434f52",
  "checks": "pass"
 }

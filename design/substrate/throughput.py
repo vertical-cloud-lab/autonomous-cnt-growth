@@ -64,6 +64,12 @@ BARE_SI_PER_COUPON = (23.0 / 21, 23.0 / 21)  # RVM W100S-1 $23 a wafer (lot of 2
 DICING_PER_COUPON = (0.0, 104.72 * 30 / 60 / 21)
 SOURCES_PER_COUPON = (0.10, 0.40)  # assumption: Al2O3 and Fe charge, liners, QCM crystals, filaments a coupon
 CLEANROOM_PERSON_MIN_PER_COUPON = 150 / (4 * 21)  # operations/data/params.yaml: 150 person-min for 4 wafers
+# operations' simulated year with labor and consumables (ping H, operations/out/summary.json at 6da39f9; it reads
+# this script's earlier output for its "in-cell evaporator" coupon route)
+OPS = dict(source="operations/out/summary.json at 6da39f9, scenarios 'hotel 72, unattended' and "
+                  "'hotel 72, unattended, in-cell evaporator'",
+           forests_year=5854, cost_per_forest_base=(12.05, 23.59), cost_per_forest_evap=(8.47, 17.24),
+           cost_year_base=(70540, 138135), cost_year_evap=(49598, 100951), person_h_base=1104, person_h_evap=911)
 
 
 def v(d, k):
@@ -99,8 +105,9 @@ def bom_capital():
     lo = hi = 0.0
     with open(p, newline="") as fh:
         for r in csv.DictReader(fh):
-            q = float(r["qty"] or 0) or (1.0 if "evaporator option" in r["notes"] else 0.0)
-            if "evaporator option" not in r["notes"] and float(r["qty"] or 0) == 0:
+            opt = "evaporator option" in r["notes"].lower()
+            q = float(r["qty"] or 0) or (1.0 if opt else 0.0)
+            if not opt and float(r["qty"] or 0) == 0:
                 continue
             lo += q * float(r["unit_low_usd"] or 0)
             hi += q * float(r["unit_high_usd"] or 0)
@@ -149,6 +156,7 @@ def main():
                   in_house_parts=dict(bare_si=BARE_SI_PER_COUPON, dicing=DICING_PER_COUPON,
                                       sources=SOURCES_PER_COUPON),
                   evaporator_capital_usd=cap, routes=rows),
+        operations=OPS,
     )
     (OUT / "throughput.json").write_text(json.dumps(out, indent=1) + "\n")
 
@@ -182,8 +190,17 @@ def main():
         pb = r["payback_years"]
         pbs = "BOM not written" if not cap else "never on parts alone" if not pb else (f"{pb[0]:.1f} to {pb[1]:.1f}" if pb[1] else f"{pb[0]:.1f} or more")
         md.append(f"| {r['route']} | ${lo:.2f} to ${hi:.2f} | {m(ylo)} to {m(yhi)} | {m(slo)} to {m(shi)} | {pbs} |")
-    md += ["", "Labor, travel and the evaporator's own upkeep are left out of both sides; the bought routes also fix "
-               "each wafer's Fe thickness weeks ahead, which is the reason to build (README section 3)."]
+    sav = (OPS["cost_year_base"][0] - OPS["cost_year_evap"][0], OPS["cost_year_base"][1] - OPS["cost_year_evap"][1])
+    md += ["", "Labor, travel and the evaporator's own upkeep are left out of this table; the bought routes also fix "
+               "each wafer's Fe thickness weeks ahead, which is the reason to build (README section 1).", "",
+           f"**With labor (operations' simulated year, {OPS['source']}):** {OPS['forests_year']:,} tested forests a "
+           f"year ({OPS['forests_year'] / 52:.0f} a week). Running cost a tested forest ${OPS['cost_per_forest_evap'][0]:.2f} "
+           f"to ${OPS['cost_per_forest_evap'][1]:.2f} with the evaporator against ${OPS['cost_per_forest_base'][0]:.2f} to "
+           f"${OPS['cost_per_forest_base'][1]:.2f} with cleanroom coupons: {m(sav[0])} to {m(sav[1])} a year less, and "
+           f"{OPS['person_h_base'] - OPS['person_h_evap']} person-hours a year less ({OPS['person_h_base']:,} to "
+           f"{OPS['person_h_evap']:,})."
+           + (f" Against the evaporator's parts ({m(cap[0])} to {m(cap[1])}) that is a payback of "
+              f"{cap[0] / sav[1]:.1f} to {cap[1] / sav[0]:.1f} years." if cap else "")]
     (OUT / "throughput.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

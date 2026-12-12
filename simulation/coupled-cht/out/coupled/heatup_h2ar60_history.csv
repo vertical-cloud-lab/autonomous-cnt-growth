@@ -1,0 +1,4 @@
+t_s,heater_W,substrate_center_C,forest_area_min_C,forest_area_max_C,glass_max_C,glass_mean_C,glass_ramp_C_per_min,peek_C,feedthrough_flange_C,tube_oring_C,kf_ring_max_C,gate_C
+60.0,35.6,95.3,95.3,97.1,22.1,22.0,,22.1,22.0,22.5,22.0,22.0
+120.0,50.61,181.8,181.8,184.5,22.5,22.2,0.2,22.3,22.0,22.7,22.1,22.0
+180.0,nan,267.7,267.7,271.4,23.2,22.6,0.4,22.9,22.1,22.9,22.2,22.0

@@ -721,13 +721,14 @@ def render_dock(kind="cad", part=(0, 1), only=None):
     n_main, n_det = len(frames), int(5 * FPS)
     todo = [f for f in range(n_main + n_det) if f % nn == k0 and (only is None or f in only)]
     det = None
+    if any(f >= n_main for f in todo):
+        # drawn first, before the cell's frames, so a failure in its own (pyvista) windows shows at once
+        import dock as DK
+        img = DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
+        det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
+                         "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
     for c, f in enumerate(todo):
         if f >= n_main:
-            if det is None:
-                import dock as DK
-                img = DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
-                det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
-                                 "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
             Image.fromarray(det).save(outd / f"{f:05d}.jpg", quality=92)
             continue
         s = samples[frames[f]]

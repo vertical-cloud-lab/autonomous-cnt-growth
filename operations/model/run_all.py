@@ -72,6 +72,8 @@ SENSITIVITIES = {
     "heater lasts 2,000 h hot": {"fault_set": {"F08": {"mean_between": 2000.0}}},
     "heater lasts 10,000 h hot": {"fault_set": {"F08": {"mean_between": 10000.0}}},
     "no spare heater on the shelf": {"fault_set": {"F08": {"spares": 0}}},
+    "MFCs away 2 weeks a year (no loaners)": {"maint_set": {"MT-07": {"cell_min": 14 * 1440.0}}},
+    "quartz tube swapped every 100 runs, not 50": {"maint_set": {"MT-13": {"interval": 100.0}}},
 }
 
 

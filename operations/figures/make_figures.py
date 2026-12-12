@@ -266,7 +266,7 @@ def week_data(slug="design"):
     labels = {}
     for lab, L in stretches.items():
         t0, t1 = max(L, key=lambda z: z[1] - z[0])
-        if t1 - t0 >= 120:
+        if t1 - t0 >= (60 if SHOW_COLOR[lab] == S.DARK else 120):   # short dark stops (tube swaps) get a label too
             labels[lab] = (t0, t1)
     hx = [(t, n) for t, n in hh if a - 1440 <= t <= b]
     return dict(a=a, b=b, monday=monday, run_h=run_h, states=states, ppl=ppl, hx=hx, people_min=people_min,

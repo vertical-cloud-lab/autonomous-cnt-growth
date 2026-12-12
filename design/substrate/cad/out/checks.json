@@ -2,32 +2,32 @@
  {
   "check": "interference, loading (lid open, gate shut)",
   "ok": true,
-  "detail": "68 touching pairs checked; no overlap"
+  "detail": "79 touching pairs checked; no overlap"
  },
  {
   "check": "interference, pocket 1 over the source",
   "ok": true,
-  "detail": "75 touching pairs checked; no overlap"
+  "detail": "88 touching pairs checked; no overlap"
  },
  {
   "check": "interference, pocket 8 over the source",
   "ok": true,
-  "detail": "74 touching pairs checked; no overlap"
+  "detail": "87 touching pairs checked; no overlap"
  },
  {
   "check": "tray travel clears everything fixed (rails carry it)",
   "ok": true,
-  "detail": "31 positions, closest 3.8 mm (dc1 to load_lock at tray x 496); limit 2.0 mm (229 s)"
+  "detail": "32 positions, closest 3.8 mm (dc1 to load_lock at tray x 524); limit 2.0 mm (266 s)"
  },
  {
   "check": "source sees the whole window of the carrier over it",
   "ok": true,
-  "detail": "5 rays to the 13 mm window's corners and center, throw 306 mm"
+  "detail": "5 rays to the 13 mm window's corners and center, throw 373 mm"
  },
  {
-  "check": "the aperture plate shadows the next carrier",
+  "check": "the aperture plate shadows the neighboring carriers",
   "ok": true,
-  "detail": "ray to the next window's center blocked"
+  "detail": "rays to the near edges of both neighbors' windows (x = +/-42.1 mm) blocked"
  },
  {
   "check": "QCM sees the source",
@@ -37,12 +37,22 @@
  {
   "check": "thickness fall-off across a 13 mm window (cos^2 source)",
   "ok": true,
-  "detail": "0.18 % at the window corner, throw 306 mm; limit 1 %"
+  "detail": "0.12 % at the window corner, throw 373 mm; limit 1 %"
  },
  {
-  "check": "tray and carriers pass the 4 in. gate valve bore",
+  "check": "tray and carriers pass the spool and the 4 in. gate valve",
   "ok": true,
-  "detail": "tray corner at 34.6 mm from the axis, bore radius 50.0 mm (3 mm margin)"
+  "detail": "tray corner at 34.6 mm from the axis; smallest bore radius 48.7 mm (spool), limit 45.7 mm"
+ },
+ {
+  "check": "transfer arm stroke covers the tray's travel",
+  "ok": true,
+  "detail": "travel 740 mm, stroke 914 mm (20 mm kept in reserve)"
+ },
+ {
+  "check": "gun envelope fits the source cross (pocket anywhere from -60 to +60 mm on the body)",
+  "ok": true,
+  "detail": "pocket at -60 mm: 20.3 mm; pocket at +0 mm: 20.3 mm; pocket at +60 mm: 20.3 mm to the cross's wall (limit 5.0 mm; Telemark 244 drawing envelope, ends at one end)"
  },
  {
   "check": "robot reaches every tray pocket through the open lid",

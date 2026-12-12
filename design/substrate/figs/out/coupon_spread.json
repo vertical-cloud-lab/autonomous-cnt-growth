@@ -1,13 +1,13 @@
 {
- "title": "On today's quartz carrier, a 15 mm coupon keeps its catalyst within REQ-301's ±5 K; 20 mm does not",
- "tag": "SIMULATED, thermal FE model, 950 °C set point",
+ "title": "On today's quartz carrier, a 15 mm coupon keeps its catalyst within REQ-301's 10 K; 18 mm does not",
+ "tag": "SIMULATED, thermal FE model: heater at 950 °C, coupon about 775 °C",
  "size": "full",
  "name": "coupon_spread",
  "replaces": "",
  "scene": "",
  "sources": [
   {
-   "commit": "027edb5",
+   "commit": "f7636cc",
    "path": "design/substrate/coupon/out/trade.json",
    "what": "matched FE runs: each coupon size on its own mesh (coupon/trade.py)"
   },
@@ -20,18 +20,31 @@
  "numbers": {
   "quartz": {
    "10 mm": 2.02,
-   "15 mm": 7.4
+   "12 mm": 4.61,
+   "15 mm": 7.4,
+   "18 mm": 15.59,
+   "20 mm": 42.74
   },
   "sic": {
    "10 mm": 2.07,
-   "15 mm": 5.65
+   "12 mm": 3.06,
+   "15 mm": 5.65,
+   "18 mm": 18.82,
+   "20 mm": 32.95
+  },
+  "moly": {
+   "10 mm": 1.09,
+   "12 mm": 1.37,
+   "15 mm": 2.13,
+   "18 mm": 4.39,
+   "20 mm": 8.69
   }
  },
- "notes": "Coarse mesh, 2000 rays a face; 1 mm catalyst border; H2/Ar 60 % gas; see trade.json mesh_check.",
+ "notes": "Coarse mesh, 2000 rays a face; 1 mm catalyst border; H2/Ar 60 % gas. Medium mesh (trade.json mesh_check): 15 mm quartz 7.06 K, 20 mm quartz 39.6 K, so the coarse mesh errs high by under 8 %.",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "027edb5",
+ "built_at_commit": "f7636cc",
  "checks": "pass"
 }

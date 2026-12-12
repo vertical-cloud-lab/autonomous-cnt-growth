@@ -258,7 +258,9 @@ def write_deck(d: Path, m: SolidModel, spec: dict, vwf: str | None):
             for t, v in amp:
                 fh.write(f"{t:.6g}, {v:.6g}\n")
         if spec.get("steady"):
-            fh.write("*STEP, INC=1000\n*HEAT TRANSFER, STEADY STATE\n1., 1.\n")
+            # steady two-way: each increment is one steady solve with the gas's latest heat flux (one coupling
+            # window of pseudo-time; serial-explicit coupling makes the windows a fixed-point iteration)
+            fh.write(f"*STEP, INC=1000\n*HEAT TRANSFER, STEADY STATE, DIRECT\n{spec.get('dt', 1.0)}, {spec.get('t_end', 1.0)}\n")
         else:
             fh.write(f"*STEP, INC=100000\n*HEAT TRANSFER, DIRECT\n{spec['dt']}, {spec['t_end']}\n")
         if amp:
@@ -289,13 +291,24 @@ def write_deck(d: Path, m: SolidModel, spec: dict, vwf: str | None):
     return dict(h_coil=h_coil, coil_faces=len(m.coil), coil_area_m2=coil_area)
 
 
-def make(name: str, level="coarse", bare=True, variant=None, spec=None, rays=2000):
+def make(name: str, level="coarse", bare=True, variant=None, spec=None, rays=2000, vwf_from=None):
     d = RUNS / name / "solid"
     d.mkdir(parents=True, exist_ok=True)
     nodes, elems, surfs = build_mesh(level, bare, variant or {})
     m = SolidModel(nodes, elems, surfs)
     n = m.export_faces(d / "faces.npz")
     vwf = d / "cavity.vwf"
+    src = RUNS / vwf_from / "solid" if vwf_from else None
+    if src and not vwf.exists() and (src / "cavity.vwf").exists():
+        # the same mesh gives the same faces: reuse the other run's view factors if the face sets match exactly
+        a, b = np.load(d / "faces.npz"), np.load(src / "faces.npz")
+        if all(np.array_equal(a[k], b[k]) for k in a.files if k in b.files) and set(a.files) == set(b.files):
+            os.link(src / "cavity.vwf", vwf) if os.stat(src).st_dev == os.stat(d).st_dev else None
+            if not vwf.exists():
+                import shutil
+                shutil.copy(src / "cavity.vwf", vwf)
+            if (src / "vwf.json").exists():
+                (d / "vwf.json").write_text((src / "vwf.json").read_text())
     if not vwf.exists():
         r = subprocess.run([sys.executable, str(HERE / "viewfactors.py"), "--faces", str(d / "faces.npz"), "--out",
                             str(vwf), "--rays", str(rays), "--open", "--ccx-version", "2.20", "--json", str(d / "vwf.json")],

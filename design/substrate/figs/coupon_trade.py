@@ -40,12 +40,17 @@ def save(fig, name, sources, numbers, notes=""):
         print(f"ok {OUT / (name + '.png')}")
 
 
-def spread_labels(ax, ends, min_px=60):
-    """Place end labels (x, y, text, color) at the right of their lines, pushed apart vertically."""
+def spread_labels(ax, ends, min_px=60, avoid_y=None, avoid_px=34):
+    """Place end labels (x, y, text, color) at the right of their lines, pushed apart vertically, and off a
+    horizontal reference line at avoid_y (data units) if one runs past them."""
     ends = sorted(ends, key=lambda e: e[1])
     to_px = ax.transData.transform
     from_px = ax.transData.inverted().transform
     ys = [to_px((e[0], e[1]))[1] for e in ends]
+    if avoid_y is not None:
+        yl = to_px((0, avoid_y))[1]
+        ys = [min(y, yl - avoid_px) if abs(y - yl) < avoid_px and y <= yl + 6 else
+              (max(y, yl + avoid_px) if abs(y - yl) < avoid_px else y) for y in ys]
     for i in range(1, len(ys)):
         ys[i] = max(ys[i], ys[i - 1] + min_px)
     for (x, _, text, color), yp in zip(ends, ys):
@@ -54,8 +59,8 @@ def spread_labels(ax, ends, min_px=60):
 
 def spread_figure(trade):
     rows = [m for m in trade["matched"] if m["tset_C"] == 950 and m["forest_mm"] == m["side_mm"] - 2]
-    fig, ax = S.frame("On today's quartz carrier, a 15 mm coupon keeps its catalyst within REQ-301's ±5 K; "
-                      "20 mm does not", tag="SIMULATED, thermal FE model, 950 °C set point",
+    fig, ax = S.frame("On today's quartz carrier, a 15 mm coupon keeps its catalyst within REQ-301's 10 K; "
+                      "18 mm does not", tag="SIMULATED, thermal FE model: heater at 950 °C, coupon about 775 °C",
                       rect=(0.13, 0.22, 0.52, 0.52))
     numbers = {}
     ends = []
@@ -77,13 +82,15 @@ def spread_figure(trade):
     ax.set_ylabel("spread across\ncatalyst (K)", fontsize=S.TEXT, color=S.DARK)
     S.ref_line(ax, 10.0, "REQ-301: 10 K", axis="y", label_pos="start", ha="left")
     fig.canvas.draw()
-    spread_labels(ax, ends)
+    spread_labels(ax, ends, avoid_y=10.0)
     ax.axvline(PROPOSED, color=S.LIGHT, lw=40, zorder=0)
+    ax.text(PROPOSED, ax.get_ylim()[1], "proposed", ha="center", va="bottom", fontsize=S.TEXT, color=S.GRAY)
     srcs = [dict(commit=commit(), path="design/substrate/coupon/out/trade.json",
                  what="matched FE runs: each coupon size on its own mesh (coupon/trade.py)"),
             dict(commit="f041611", path="simulation/thermal-fea", what="the simulation wave's thermal FE model")]
     save(fig, "coupon_spread", srcs, numbers,
-         notes="Coarse mesh, 2000 rays a face; 1 mm catalyst border; H2/Ar 60 % gas; see trade.json mesh_check.")
+         notes="Coarse mesh, 2000 rays a face; 1 mm catalyst border; H2/Ar 60 % gas. Medium mesh (trade.json "
+               "mesh_check): 15 mm quartz 7.06 K, 20 mm quartz 39.6 K, so the coarse mesh errs high by under 8 %.")
 
 
 def count_figure(trade):
