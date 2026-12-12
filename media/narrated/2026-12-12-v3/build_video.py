@@ -74,7 +74,9 @@ SHOTS = {
     "c5": closeup("5_imaging"), "insitu_height_error": fig("insitu_height_error"),
     "c6": closeup("6_termination"), "termination_discrimination": fig("termination_discrimination"),
     "c7": closeup("7_cooldown"), "cooldown": fig("cooldown"),
-    "c8": closeup("8_pickup"), "runs_per_day": fig("runs_per_day"),
+    # phase 8: ping C's close-up draws a fork on the robot reaching into the cell, which REQ-704 forbids (IF-02);
+    # ping A's S2 shows the likely design instead: the growth module pushes its load-lock tray out to the robot
+    "c8": dl("S2_cad", (2.2, 11.0), **ROBOT), "runs_per_day": fig("runs_per_day"),
     "c9": closeup("9_indent"), "indent_lu2012": fig("indent_lu2012"),
     # 12-15: ping A's sequences, CAD render and MuJoCo on one timeline (segment times are clip seconds)
     "s1_cad": dl("S1_cad", (12.4, 22.0), (33.4, 39.4), **ROBOT),
@@ -105,7 +107,9 @@ SHOTS = {
     "b_enclosures": dl("enclosures", (6.5, 12.8), **BUILD),
     # 18-22: figures; 19 and 23-24: cards
     "gas_alarm": fig("gas_alarm"),
-    "forests_per_year": card("forests_per_year"), "closed_loop_vs_grid": fig("closed_loop_vs_grid"),
+    # the forests-per-year card, one more row each beat
+    **{f"fpy_{i}": card(f"forests_per_year_{i}") for i in range(1, 7)},
+    "closed_loop_vs_grid": fig("closed_loop_vs_grid"),
     "mlip_ranking": fig("mlip_ranking"), "gpu_hours": fig("gpu_hours"),
     "fidelity": fig("fidelity"),
     "modules": fig("modules"), "request": fig("request"), "used": fig("used"),

@@ -88,7 +88,7 @@ render, a simulation or published data: nothing is built, ordered or approved.
 
 ### 10. Pickup and cycle time
 
-- **Source:** `closeup_8_pickup`, `runs_per_day`; sizing S8; REQ-310
+- **Source:** ping A's S2 clip (the growth module pushes the load-lock tray out; see README on ping C's phase 8), `runs_per_day`; sizing S8; REQ-310
 
 [c8] Once the coupon is cool enough, the carrier comes out through the gate valve to the robot.
 [runs_per_day] Our earlier estimates had the stage cooling about three times faster than the thermal model says. With the slower cool-down, a run takes longer than the 45 minutes in requirement REQ-310.
@@ -170,9 +170,14 @@ render, a simulation or published data: nothing is built, ordered or approved.
 
 ### 19. From cycle time to forests a year
 
-- **Source:** `runs_per_day` (ping C); `forests_per_year` card (`cards.py`); REQ-708
+- **Source:** `runs_per_day` (ping C); the `forests_per_year` card, built up one row a beat (`cards.py`); REQ-708; RISK-953
 
-[forests_per_year] Here is the arithmetic once. The run time is from the cross-checked thermal model. The schedule is our assumption: around the clock on weekdays, with one day in ten for maintenance, like cleaning the cell and swapping cylinders, and one in ten lost to faults. The indenter tests each forest while the next one grows. Night runs with no one present need BYU's approval. With only one eight-hour shift a day, it's about a third as many.
+[fpy_1] Here is the arithmetic once. The run time is from the cross-checked thermal model.
+[fpy_2] The schedule is our assumption. The cell runs around the clock on weekdays.
+[fpy_3] One day in ten goes to maintenance, like cleaning the cell and swapping cylinders.
+[fpy_4] And one day in ten is lost to faults.
+[fpy_5] The indenter tests each forest while the next one grows, so every run gives a tested forest.
+[fpy_6] Night runs with no one present need BYU's approval. With only a day shift of eight hours, it's about a third as many.
 [closed_loop_vs_grid] At that pace, a 30-run campaign takes a day or a day and a half. In simulation, letting a model pick each next recipe beats working through a fixed grid.
 
 ## Models and checks
@@ -206,7 +211,7 @@ render, a simulation or published data: nothing is built, ordered or approved.
 
 - **Source:** `docs/overview.md` section 8, questions 1, 7, 12, 20, 33 to 35, 44, 48, 49 and 56
 
-[q1] Now, what we need from you. First, Rob: all 21 science questions are still proposals, and every part of the design traces back to the ones you keep, and their order.
+[q1] Now, what we need from you. First, Rob: all 21 science questions are still proposals. Every part of the design is meant to trace back to the ones you keep, so we need your choice and their order.
 [q2] Second: our estimate is 4,000 to 5,600 forests a year. If the science needs far fewer, we can skip night runs.
 [q3] Third, Rob and Brian: the indenter can run all three tests. Which one answers the science first? And is there a BYU nanoindenter we could use for the first proof-of-concept test?
 [q4] Fourth: today the robot's carrier and the indenter's seat assume different coupon sizes, so the answer decides how a forest gets from the reactor to the test.

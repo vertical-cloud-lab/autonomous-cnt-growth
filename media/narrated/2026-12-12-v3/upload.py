@@ -35,6 +35,28 @@ OUTRO = (
 )
 
 
+def full_clips():
+    """Links to the whole clips this video cuts from, for anyone who wants every step."""
+    import json
+    robot = json.loads((REPO / "design/robotics/cell/out/videos.json").read_text())
+    build = json.loads((REPO / "design/build-animations/videos.json").read_text())
+    names = {"reaction-chamber": "Reaction chamber", "heater-stage": "Heater stage", "gas-panel": "Gas panel",
+             "imaging-mounts": "Imaging mounts", "atline-indenter": "At-line indenter",
+             "insitu-probe": "In-situ probe", "robot-fixtures": "Robot fixtures", "enclosures": "Enclosures",
+             "bench-frame": "Bench frame"}
+    lines = ["Full build animations (every step):"]
+    lines += [f"{label}: https://youtu.be/{build[k]}" for k, label in names.items() if k in build]
+    lines += ["", "Robot cell, as rendered from the CAD and as simulated in MuJoCo:",
+              f"The cell: https://youtu.be/{robot['overview_cad']['id']}"]
+    trips = [("S1", "fresh coupon to the growth tray"), ("S2", "grown forest to the indenter"),
+             ("S3", "tested forest to the archive"), ("S4", "back to the charger"), ("dock", "the charging spot")]
+    for k, what in trips:
+        lines.append(f"{k if k != 'dock' else 'Dock'}, {what}: CAD https://youtu.be/{robot[k + '_cad']['id']} , "
+                     f"MuJoCo https://youtu.be/{robot[k + '_mujoco']['id']}")
+    lines += ["", "Close-up of one growth run: https://youtu.be/Tlc5su6YeC0"]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -46,7 +68,7 @@ def main():
     a = ap.parse_args()
 
     chapters = Path(a.chapters).read_text().strip()
-    parts = [INTRO] + ([a.note] if a.note else []) + ["Chapters\n" + chapters, FEEDBACK.format(ts=example_time(a.timeline)), OUTRO]
+    parts = [INTRO] + ([a.note] if a.note else []) + ["Chapters\n" + chapters, FEEDBACK.format(ts=example_time(a.timeline)), full_clips(), OUTRO]
     description = "\n\n".join(parts)
     title = TITLE + a.title_suffix
     print(title)
