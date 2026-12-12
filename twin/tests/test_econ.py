@@ -316,17 +316,20 @@ def test_run_cost_adds_up_to_the_year():
 
 def test_records_and_ledger_agree_on_the_engine():
     """Child 1's per-event records and its per-day ledger cost the same year within 1 % (runs once the facility
-    engine is on the same branch; checked by hand at child 1's 2efb9c4: 0.01 % for the proposed case)."""
+    engine is on the same branch; checked at child 1's 6b2c45d in a trial merge: 0.01 % for the proposed case, 0.24 %
+    for the conventional one, the same tested forests)."""
     pytest.importorskip("simpy")
     try:
         from twin.campaign import run_one
         from twin.records import econ_records
     except ImportError:
         pytest.skip("child 1's engine (twin/campaign.py, twin/records.py) is not on this branch")
-    s, f = run_one("proposed", "random", seed=0, years=1.0, record_events=True)
-    A = E.from_facility(s, "1y")
-    B = E.ledger(econ_records(f), "autonomous", days=365.25)
-    assert abs(B.total()[1] / A.total()[1] - 1) < 0.01
+    for case, arm in (("proposed", "autonomous"), ("conventional", "conventional")):
+        s, f = run_one(case, "random", seed=0, years=1.0, record_events=True)
+        A = E.from_facility(s, "1y")
+        B = E.ledger(econ_records(f), arm, days=365.25)
+        assert abs(B.total()[1] / A.total()[1] - 1) < 0.01, case
+        assert B.tested == pytest.approx(A.tested), case      # a core-facility session counts all its forests
 
 
 def test_run_cost_takes_the_facility_fidelities():

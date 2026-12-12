@@ -1376,8 +1376,12 @@ def ledger(records: list, arm: str, days: float | None = None, capital: bool = T
             op_h += max((g(r, "t_end_h", 0.0) or 0.0) - t0, 0.0)
             if g(r, "outcome", "ok") == "ok":
                 forests += 1
-        if g(r, "tested", False):
-            tested += float(g(r, "tested_n", 1) or 1)       # a shared-instrument session may test several forests
+        if g(r, "tested", False):       # a shared-instrument session tests several forests: tested_n, or its hours
+            n = g(r, "tested_n", None)
+            if n is None and g(r, "forest_id", None) is None:
+                ih = float((g(r, "items", {}) or {}).get("core_indenter_h", 0.0) or 0.0)
+                n = round(ih / _c("indent_instrument_h", 0)) if ih > 0 else 1
+            tested += float(n or 1)
         if ev == "fault" and str(g(r, "fault", "") or "").startswith("F16"):
             breaks += 1
         for k, v in (g(r, "gas_sl", {}) or {}).items():
