@@ -108,7 +108,7 @@ def main(quick: bool) -> dict:
           prefer=(225, 30), margin=1.6)
     c.fit(["reed_clamp"], (1, 0, 0), 25, "Fix the reed clamp under the cup",
           "Ceramic clamp on the cup's outer bottom", "The reed readout above sees both reeds",
-          focus=["reed_clamp", "probe_sheath"], prefer=(220, 30), margin=1.4)
+          focus=["reed_clamp", "probe_substrate_post"], prefer=(220, 30), margin=1.8)
     c.fit(["reed_active", "reed_reference"], (1, 0, 0), 20, "Slide the two reeds into the reed clamp",
           "304 foil reeds: one grows a forest, one stays bare", "Measured before and after growth",
           focus=["reed_active", "reed_reference", "reed_clamp"], prefer=(220, 35), margin=1.6)
@@ -198,13 +198,13 @@ def main(quick: bool) -> dict:
           "Custom 6061 plate with a split collar and two cheeks", focus=["probe_frame", "probe_bellows"],
           prefer=(235, 25), margin=1.2)
     drive([scr["screw_collar"]], "Close the collar on the bellows body", "M4 x 16 socket head · 3 mm hex key",
-          focus=["probe_frame"], prefer=(235, 30), margin=1.3)
+          focus=["probe_frame", "probe_bellows"], prefer=(235, 30), spread=35, margin=1.2)
     c.fit(["probe_stage"], (1, 0, 0), 80, "Set the DRV225 drive in the cheeks",
           "Thorlabs DRV225 stepper actuator, 25 mm travel", "Its tip meets the push pad",
-          focus=["probe_stage", "probe_frame"], prefer=(235, 25), margin=1.2)
+          focus=["probe_stage", "probe_frame", "probe_bellows"], prefer=(235, 25), spread=35, margin=1.2)
     drive([scr["screw_drv_1"], scr["screw_drv_2"]], "Screw the drive to the frame",
-          "Two M4 x 40 socket heads through the near cheek · 3 mm hex key", focus=["probe_stage", "probe_frame"],
-          prefer=(250, 25), margin=1.3)
+          "Two M4 x 40 socket heads through the near cheek · 3 mm hex key",
+          focus=["probe_stage", "probe_frame", "probe_bellows"], prefer=(250, 25), spread=35, margin=1.2)
     c.fit(["probe_tc_jack", "probe_tc_leads"], (0, 1, 0), 60, "Plug the thermocouple into its jack",
           "Omega SMPW-K-F jack in the tee", "Its leads run to the PEEK cable's ribbon",
           focus=["probe_tc_jack", "probe_kf_tee"], prefer=(262, 12), spread=80, margin=1.4)
