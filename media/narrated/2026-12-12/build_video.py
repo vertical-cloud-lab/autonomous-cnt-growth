@@ -38,16 +38,13 @@ SIMW = "7820f96"   # PR 42's branch (simulation wave), head on 2026-12-12
 MAIN = "09c3963"   # main on 2026-12-12
 
 ASSETS = {
-    "cell_main": (MAIN, "design/integrated/out/still_cell.png"),
     "exploded": (PR46, "design/integrated/out/still_exploded.png"),
-    "assembly": (PR46, "design/integrated/out/assembly.mp4"),
     "growth": (MAIN, "design/growth/cad/img/overview.png"),
     "insitu": (MAIN, "design/in-situ/cad/out/coldwall_closeup.png"),
     "growth_sim": (MAIN, "design/in-situ/cad/out/growth_sim.mp4"),
     "atline": (MAIN, "design/mechanical/cad/out/atline_station.png"),
     "mech_anim": (MAIN, "design/mechanical/cad/out/animation.mp4"),
     "robot_cell": (MAIN, "design/robotics/out/cell_overview.png"),
-    "sample_path": (MAIN, "design/robotics/out/sample_path.mp4"),
     "control_contact": (MAIN, "control/viz/out/baseline-contact.png"),
     "control_still": (MAIN, "control/viz/out/baseline-still.png"),
     "gas_alarm": (MAIN, "control/viz/out/gas-alarm-still.png"),
@@ -66,16 +63,19 @@ ASSETS = {
 }
 
 R, S = "Render, not a photo", "Simulation, not validated"
-ASM_CROP = (0.0, 0.065, 0.62, 0.925)  # the assembly render without its BOM table, title and key
-# The 1080p re-film has no overlays, but its cameras still keep the subject in the area left of where
-# the parts table would be (animate_assembly.py safe(): x 0 to 0.62 W, y 0.11 to 0.91 H).
+# The 1080p re-film (assembly_1080.py) has no overlays, but its close-ups still keep the subject in the
+# area left of where the parts table would be (animate_assembly.py safe(): x 0 to 0.62 W, y 0.11 to
+# 0.91 H); wide shots use the whole frame.
 ASM1080 = (0.0, 0.10, 0.63, 0.915)
 NO_FOOT = (0.0, 0.0, 1.0, 0.925)  # a still without its small-print footer
 # Per scene: shots in order. w = share of the scene's length. crop = fraction of the source
 # (x0, y0, x1, y1). zoom = (start, end) scale of the push in. tag overrides the scene's tag.
 SHOTS = {
-    1: [dict(kind="frame", src="assembly", t=290.0, w=0.55, zoom=(1.0, 1.08), focus=(0.5, 0.5)),
-        dict(kind="still", src="cell_main", w=0.45, zoom=(1.0, 1.08), focus=(0.4, 0.5))],
+    # 1 and 7: part B of the 1080p re-film (the cell); the robot's planned sample path is split
+    # between them so no footage repeats
+    1: [dict(kind="frame", file="asm1080/b.mp4", t=39.2, w=0.40, zoom=(1.0, 1.15),           # the room
+             focus=(0.5, 0.55)),
+        dict(kind="clip", file="asm1080/b.mp4", ss=43.0, len=7.3, w=0.60)],  # hotel, balance, growth
     2: [dict(kind="still", src="control_contact", w=0.6, zoom=(1.0, 1.04)),
         dict(kind="still", src="control_still", w=0.4, zoom=(1.0, 1.08), focus=(0.5, 0.45))],
     # 3 and 4: the 1080p re-film of PR 46's steps A8 and A15 (assembly_1080.py; README)
@@ -89,10 +89,12 @@ SHOTS = {
         dict(kind="still", src="growth", w=0.33, zoom=(1.5, 1.7), focus=(0.25, 0.36),      # the five MFCs
              crop=NO_FOOT)],
     5: [dict(kind="still", src="insitu", w=0.6, zoom=(1.0, 1.08), focus=(0.45, 0.5)),
-        dict(kind="clip", src="growth_sim", ss=0.0, len=5.0, w=0.4)],
+        dict(kind="clip", src="growth_sim", ss=0.0, len=5.0, w=0.4,
+             tag="Simulation, illustrative growth curves")],
     6: [dict(kind="still", src="atline", w=0.5, zoom=(1.0, 1.07)),
         dict(kind="clip", src="mech_anim", ss=0.0, len=12.0, w=0.5)],
-    7: [dict(kind="clip", src="sample_path", ss=8.0, len=16.0)],
+    7: [dict(kind="clip", file="asm1080/b.mp4", ss=40.3, len=2.2, w=0.2, crop=ASM1080),  # robot set down
+        dict(kind="clip", file="asm1080/b.mp4", ss=50.3, len=5.8, w=0.8)],  # load lock, then the test station
     8: [dict(kind="still", src="safety", w=0.55, zoom=(1.0, 1.07)),
         dict(kind="still", src="gas_alarm", w=0.45, zoom=(1.0, 1.06), tag="Simulation")],
     9: [dict(kind="still", src="thermal", w=0.16, zoom=(1.0, 1.05)),

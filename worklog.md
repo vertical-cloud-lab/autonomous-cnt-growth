@@ -4,6 +4,49 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-12: Narrated status video for Rob and Brian, issue 63 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48923131999))
+
+- **Asked for:** [issue 63](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/63): a narrated video (Kokoro, voice `af_heart`) of where the instrument
+  stands, for Rob Davis and Brian Jensen, 4 to 6 minutes, with every claim on screen as a real render, plot or clip
+  from the repo, ending on the decisions only they can make; uploaded unlisted with chapters; the scripts in
+  `media/narrated/2026-12-12/`; a PR; and Sterling's Outlook email draft.
+- **Changed:** `media/narrated/2026-12-12/`: script, narration, Whisper check, charts, builder, 1080p re-film driver,
+  sources table, upload script, README and chapters. Also `outreach/2026-12-12-narrated-status-rob-brian.txt`
+  ([PR 65](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/65)). No MP4 or audio is committed.
+- **Found:**
+  - First cut [7Iej98dSxaM](https://www.youtube.com/watch?v=7Iej98dSxaM) (6:07, unlisted) went up at 03:52 UTC.
+    The revised cut [kiKcnP2ZDz8](https://www.youtube.com/watch?v=kiKcnP2ZDz8) (6:00, unlisted, the issue's exact
+    title) went up at 05:03 UTC.
+  - The first cut's preheat sentence compared two different numbers: the time near the set point at the top flow
+    (0.5 to 0.7 s) and the time in the whole heated zone at today's flow (1.6 s). The revised cut keeps them apart
+    (PR 42's `simulation/cfd/README.md`).
+  - Whisper round trip on the first narration: four phrases were misheard ("mass during" as "mastering", "at-line"
+    as "outline", "bought" as "bot") or dropped ("chemistry"). They were reworded. In the revised narration only
+    spelling differs (34 of 920 words: numbers and hyphens).
+  - Re-filming PR 46's assembly at 1080p with no text on the frame (steps A8 and A15, and part B) met issue 41's
+    visibility targets in every move: 15 of 15, 15 of 15 and 10 of 10. Part C can't be filmed alone, because the
+    script returns after part A when part B isn't playing, so it wasn't used. The stills the script writes
+    (`still_cell.png` and others) keep their overlays even with the frame text off, so the video uses frames from
+    the clean MP4 instead.
+- **Decided (working):**
+  - Narration at speed 1.08 keeps the length near 6 minutes.
+  - PRs 42 and 46 aren't merged, so their visuals come from their branches at pinned commits. `SOURCES.md` gives
+    each shot's commit and its on-screen tag.
+  - The robot's sample path is split between scenes 1 and 7 so no footage repeats.
+- **Unsure / blocked:**
+  - PRs 42 and 46 are still open. If either changes, the numbers in scenes 9 to 12 and the footage in scenes 1, 3,
+    4 and 7 may need a re-check.
+  - The first cut's title ends in "(first cut)", and it still has the preheat sentence fixed above. The upload token
+    can't edit or delete videos, so Sterling may want to remove it in Studio.
+  - The upload token can't add to the "design progression" playlist either; Sterling can add the video by hand.
+  - The ORC MLIP production round was queued at 03:14 UTC (PR 42's thread). The video says only that the
+    jobs were queued.
+  - The email draft is about 180 words, over cringe-filter's 170-word email budget.
+- **Next:** Sterling watches the revised cut, sends the email from `outreach/`, and adds the video to the playlist if
+  he wants it there.
+- **Time:** agent about 2 h (reading 0.2, script and narration 0.5, charts and builder 0.6, 1080p re-film 0.5,
+  mostly waiting on renders, checks and uploads 0.2); person hands-on 0.
+
 ## 2026-12-11: main merged into issue 48's branch, SS-400-3 at the tight gates, PR 57 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48873545390))
 
 - **Asked for:** [PR 57](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/57) (Sterling approved
