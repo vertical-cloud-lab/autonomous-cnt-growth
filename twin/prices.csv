@@ -20,9 +20,11 @@ wafer_100_bare,Si wafer 100 mm prime bare,consumables,substrates_bought,23,USD/w
 iml_evaporator_hour,BYU cleanroom evaporator time,consumables,substrates_made,55,USD/h,30,80,,,yes,assumption: BYU IML publishes no rate (operations K20)
 cleanroom_sources_per_batch,"Fe and Al2O3 sources and crucible wear, a cleanroom batch",consumables,catalyst_sources,12.5,USD/batch,5,20,,,yes,assumption (operations K21)
 coupon_cutting,Cutting a coupon (hand scribe or shared dicing saw),consumables,substrates_made,1.245,USD/coupon,0,2.49,,,yes,"design/substrate/throughput.py: Utah Nanofab saw $104.72/h, 20-30 min a wafer of 21 coupons (operations K41)"
-evap_fe_charge,Fe evaporation charge,consumables,catalyst_sources,150,USD/each,100,250,,,yes,PROVISIONAL placeholder
-evap_al2o3_charge,Al2O3 evaporation charge,consumables,catalyst_sources,150,USD/each,100,250,,,yes,PROVISIONAL placeholder
-qcm_crystal,QCM sensor crystal 6 MHz,consumables,catalyst_sources,25,USD/each,15,40,,,yes,PROVISIONAL placeholder
+evap_fe_charge,"Iron pellets 99.95 %, 100 g (e-beam Fe source)",consumables,catalyst_sources,83,USD/each,83,83,bom:SB26,2026-12-12,no,Kurt J. Lesker EVMFE35QXQD https://www.lesker.com/deposition-materials/depositionmaterials-evaporationmaterials-1/part/evmfe35qxqd; BOM price basis fetched
+evap_al2o3_charge,"Aluminum oxide 99.99 %, sapphire pieces (e-beam Al2O3 source)",consumables,catalyst_sources,125,USD/each,125,125,bom:SB27,2026-12-12,no,Kurt J. Lesker EVMALO-1220B https://www.lesker.com/deposition-materials/depositionmaterials-evaporationmaterials-1/part/evmalo-1220b; BOM price basis fetched
+evap_liner_fe,"Crucible liners, FABMATE graphite, Telemark 7 cc, set of 2",consumables,catalyst_sources,266,USD/each,266,266,bom:SB24,2026-12-12,no,Kurt J. Lesker EVCFABEB-23 https://www.lesker.com/evaporation-sources/e-beam-crucibles-fabmate/part/evcfabeb-23; BOM price basis fetched
+evap_liner_al2o3,"Crucible liners, tungsten, Telemark 7 cc, set of 2",consumables,catalyst_sources,440,USD/each,440,440,bom:SB25,2026-12-12,no,Kurt J. Lesker EVCEB-23W https://www.lesker.com/evaporation-sources/e-beam-crucibles-tungsten/part/evceb-23w; BOM price basis fetched
+qcm_crystal,"QCM crystal, 6 MHz, gold (one of 20)",consumables,catalyst_sources,5.5,USD/each,5.5,5.5,bom:SB31/20,2026-12-12,no,"Kurt J. Lesker KJLCRYSTAL6-G10 https://www.lesker.com/process-instruments/qcm-deposition-rate-monitoring-crystals/part/kjlcrystal6-g10; BOM price basis fetched; two packs of 10 at the BOM price, divided by 20"
 coupon_bought_coated,"Coupon bought coated (mail-in e-beam and dicing, 15 mm)",consumables,substrates_bought,10.5,USD/coupon,9,12,,,yes,"design/substrate/out/throughput.md route C (Utah, staff-run), from published rates"
 quartz_carrier,Quartz sample carrier,consumables,quartz,80.0,USD/each,40.0,120.0,bom:R8,2026-12-09,yes,quartz fabricator (to quote)  ; BOM price basis estimate;
 quartz_preheat_tube,Fused quartz preheat tube 25 mm OD,consumables,quartz,109.0,USD/each,109.0,109.0,bom:G2,2026-12-09,no,MTI Corporation TQ25D1000 https://mtixtl.com/products/qztube-25ge-1000; BOM price basis fetched;
@@ -44,8 +46,8 @@ water_sewer_kgal,"City water and sewer, per 1,000 gallons",running,cooling_water
 makeup_air_cfm_year,Make-up air: condition and move 1 cfm for a year,running,exhaust_hvac,3.1,USD/cfm-yr,2.2,4.0,,,yes,"simulation/power-utilities README (claude/simulation-wave, run 5): $1,650-3,000 a year for 750 cfm"
 svc_robot_frac,"Robot service plan, a year, share of the robots price",running,service_contracts,0.03,fraction/yr,0.0,0.05,,,yes,assumption: UR and MiR service plans are quote-only; byu-vcl assumed 5 %
 cal_mfc,"MFC recalibration, a unit",running,calibration,325,USD/unit,250,400,,,yes,PROVISIONAL: tools/maintenance.csv MT-07 agent estimate
-cal_misc_year,"Calibrations: thermocouple calibrator, torque tools, hygrometer (every 2 years), a year",running,calibration,570,USD/yr,380,760,,,yes,"tools/maintenance.csv MT-56, MT-57, MT-08 (agent estimates)"
 cal_loadcell,Load cell calibration certificate,running,calibration,250,USD/each,150,400,,,yes,PROVISIONAL placeholder
 software_year,"Software, a year",running,software,0,USD/yr,0,500,,,yes,assumption: the control stack is Python (open source)
 emf_sem_hour,"BYU Electron Microscopy Facility SEM, an hour",running,core_facility_fees,30,USD/h,30,80,,,yes,PROVISIONAL: metrology/research/byu-facilities.md (CMPS rate $30/h; standard $80/h)
 indenter_recharge_hour,"Shared indenter time, an hour",running,core_facility_fees,25,USD/h,0,60,,,yes,assumption
+vendor_service_hour,"Vendor field service engineer (robots), an hour",running,service_contracts,200,USD/h,150,250,operations/data/labor_rates.csv,,yes,assumption there: UR and MiR service is quote-only; no price published

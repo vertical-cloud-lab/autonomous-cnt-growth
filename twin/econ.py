@@ -47,6 +47,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
+
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "twin"
@@ -306,16 +308,15 @@ class Activity:
     kwh: float = 0.0
     op_h: float = 0.0                 # hours the cell ran (cooling water)
     labor: list = field(default_factory=list)        # [(item, role, task, hours)]
-    tube_swaps: float = 0.0
-    cf_openings: float = 0.0          # 4.5 in. CF joints opened (viewport swaps, heater work)
-    window_openings: float = 0.0      # 2.75 in. CF joints opened (in-situ windows)
-    carriers_worn: float = 0.0
-    repair_parts: tuple = (0.0, 0.0)  # USD low-high for the period (operations' simulated failures)
-    maint_parts: tuple = (0.0, 0.0)   # USD low-high, planned maintenance parts and outside services
-    mfc_recals: float = 0.0
+    parts: dict = field(default_factory=dict)        # maintenance task (MT-, P-) or failure mode (F) id -> count
+    carriers_worn: float = 0.0        # quartz carriers retired by wear (breakage is failure mode F16, in parts)
+    mfc_recals: float = 0.0           # MFC units recalibrated outside task MT-07 (the conventional furnaces)
     sem_h: float = 0.0                # core-facility SEM hours (conventional heights, autonomous spot checks)
     indent_h: float = 0.0             # shared-instrument indentation hours (conventional)
+    indentations: float = 0.0         # mechanical tests run (the punch wears per test); 0 means one a tested forest
+    substrate: dict = field(default_factory=dict)    # the facility's coupon ledger; empty: derived from runs
     cylinders_on_site: float = 0.0    # average cylinders on site (rental)
+    pi_included: bool = False         # the PI's hours are already in labor (the facility model)
     notes: list = field(default_factory=list)
 
     def as_dict(self) -> dict:
@@ -324,26 +325,94 @@ class Activity:
         return d
 
 
-def _ops_parts(scenario: dict) -> tuple:
-    """(repair parts low-high, planned-maintenance parts and services low-high, MFC recalibration count) from the
-    operations year: each simulated event priced at its part range's ends (operations/model/costs.py's method)."""
+_PARTS: dict = {}
+
+
+def part_table() -> dict:
+    """Every maintenance task (MT-, P-) and failure mode (F) of the operations model: its part (and outside
+    service) price range in USD, its name, and whether it is driven by the work done ('run': runs, transfers,
+    operating hours) or by the calendar ('cal')."""
+    if _PARTS:
+        return _PARTS
     sys.path.insert(0, str(ROOT / "operations" / "model"))
     try:
         import params as OP   # operations/model/params.py
         P = OP.load()
     finally:
         sys.path.pop(0)
-    fl = {m["id"]: m["parts_usd"] for m in P["faults"]}
-    ml = {k["id"]: k["parts_usd"] for k in P["maintenance"]}
-    rep, mnt = [0.0, 0.0], [0.0, 0.0]
+    for m in P["maintenance"]:
+        _PARTS[m["id"]] = dict(usd=tuple(m["parts_usd"]), name=m["task"], kind="maint",
+                               drive="cal" if m["basis"] == "days" else "run")
+    for f in P["faults"]:
+        _PARTS[f["id"]] = dict(usd=tuple(f["parts_usd"]), name=f["name"], kind="fault",
+                               drive="cal" if f["basis"] == "cal_hours" else "run")
+    return _PARTS
+
+
+# The parts of these tasks are the consumables and calibrations the request names, so they are itemized under
+# those (with this repo's prices) rather than lumped into maintenance parts: id -> (category, subcategory, label,
+# (price key, units a task) or None for the operations model's own range). The rest of the MT- and P- tasks are
+# running / maintenance_parts and the F modes running / spares, each at the operations model's range.
+PART_LINE = {
+    "MT-02": ("consumables", "orings_gaskets", "KF and ISO centering rings, the yearly set", None),
+    "MT-03": ("consumables", "filters", "inline gas filters, 7 um, the set of five", ("filter_inline", 5.0)),
+    "MT-15": ("consumables", "orings_gaskets", "4.5 in. CF copper gasket, one a viewport swap", ("cf_gasket_450_pack", 0.1)),
+    "MT-19": ("consumables", "orings_gaskets", "4.5 in. CF copper gasket, one a heater service", ("cf_gasket_450_pack", 0.1)),
+    "MT-16": ("consumables", "orings_gaskets", "2.75 in. CF annealed gaskets, two a window swap", ("cf_gasket_275_pack", 0.4)),
+    "MT-13": ("consumables", "quartz", "preheat tube swaps: one tube in ten retired, and the coupling O-ring",
+              ("quartz_preheat_tube", 0.1)),
+    "MT-07": ("running", "calibration", "MFC recalibration, six units a visit", ("cal_mfc", 6.0)),
+    "MT-08": ("running", "calibration", "hygrometer calibration", None),
+    "MT-56": ("running", "calibration", "torque screwdriver and wrench calibration", None),
+    "MT-57": ("running", "calibration", "thermocouple calibrator certificate", None),
+    "F16": ("consumables", "quartz", "carriers broken at a transfer", ("quartz_carrier", 1.0)),
+}
+
+
+def _ops_parts(scenario: dict) -> dict:
+    """Counts of every maintenance task and of every failure that used a part in the operations year. Failures
+    are counted as operations/model/costs.py priced them (dollars over the range's middle)."""
+    T = part_table()
+    n = {k: float(v) for k, v in scenario.get("maintenance", {}).items()}
     for key, usd in scenario["parts_usd"].items():
-        maint = key.startswith("maint:")
-        lo, hi = ml[key[6:]] if maint else fl[key]
-        n = usd / ((lo + hi) / 2) if lo + hi > 0 else 0.0
-        acc = mnt if maint else rep
-        acc[0] += n * lo
-        acc[1] += n * hi
-    return tuple(rep), tuple(mnt)
+        if key.startswith("maint:"):
+            continue
+        lo, hi = T[key]["usd"]
+        if lo + hi > 0:
+            n[key] = usd / ((lo + hi) / 2)
+    return n
+
+
+def _add_parts(L, a: "Activity") -> None:
+    """One line for each task or failure mode with a priced part (PART_LINE for the itemized ones)."""
+    T = part_table()
+    for pid, cnt in sorted(a.parts.items()):
+        if cnt <= 0 or pid not in T:
+            continue
+        t = T[pid]
+        lo, hi = t["usd"]
+        if pid in PART_LINE:
+            cat, sub, label, spec = PART_LINE[pid]
+            if spec:
+                key, k = spec
+                uc = _uc(key, k)
+                if pid == "MT-13":       # the coupling O-ring, at the operations model's range
+                    uc = (uc[0] + lo, uc[1] + (lo + hi) / 2, uc[2] + hi)
+                L.add(cat, sub, f"{label} ({pid}): {cnt:,.1f}", cnt, "task" if t["kind"] == "maint" else "event",
+                      uc, (key,), f"operations task {pid}; count from the simulated year")
+                continue
+        else:
+            if lo + hi <= 0:
+                continue
+            cat, sub = ("running", "maintenance_parts") if t["kind"] == "maint" else ("running", "spares")
+            label = t["name"].split(" (MT-")[0]
+        L.add(cat, sub, f"{label} ({pid}): {cnt:,.1f}", cnt, "task" if t["kind"] == "maint" else "event",
+              (lo, (lo + hi) / 2, hi), (), "operations/data/maintenance_ops.csv, tools/maintenance.csv and "
+              "operations/data/failure_modes.csv (parts and outside services a task)")
+
+
+CARRIER_WEAR = (0.05 * 146 / 5752.0, "5 % of the 146-carrier set retired a year (operations K09) at the operations "
+                "model's 5,752 runs a year: one carrier per 788 uses (assumed); breakage is failure mode F16")
 
 
 def autonomous_activity(route: str = "cleanroom", scenario: dict | None = None, recipe_gas: dict | None = None) -> Activity:
@@ -367,22 +436,15 @@ def autonomous_activity(route: str = "cleanroom", scenario: dict | None = None, 
     kwh = sc["op_h"] * P[0] + (sc["year_h"] - sc["op_h"]) * P[1]
     labor = [(s, r, t, h) for (s, r, t, d, h) in ops_labor(sc)]
     labor += [(i, r, t, h) for (i, r, t, h) in NOT_SIMULATED]
-    m = sc.get("maintenance", {})
-    rep, mnt = _ops_parts(sc)
     scale = YEAR_D / (sc["year_h"] / 24.0)          # the operations year is 2028 (366 days)
+    parts = {k: v * scale for k, v in _ops_parts(sc).items()}
     a = Activity("autonomous", YEAR_D, runs * scale, sc["runs_completed"]["mean"] * scale, tested * scale, route,
                  {k: v * scale for k, v in gas.items()}, kwh * scale, sc["op_h"] * scale,
-                 [(i, r, t, h * scale) for (i, r, t, h) in labor],
-                 tube_swaps=m.get("MT-13", 0.0) * scale,
-                 cf_openings=(m.get("MT-15", 0.0) + m.get("MT-19", 0.0)) * scale,
-                 window_openings=m.get("MT-16", 0.0) * scale,
-                 carriers_worn=0.05 * 146 + sc["faults"].get("F16", 0.0) * scale,
-                 repair_parts=tuple(x * scale for x in rep), maint_parts=tuple(x * scale for x in mnt),
-                 mfc_recals=6.0 * m.get("MT-07", 1.0) * scale, sem_h=0.0, indent_h=0.0,
+                 [(i, r, t, h * scale) for (i, r, t, h) in labor], parts=parts,
+                 carriers_worn=CARRIER_WEAR[0] * runs * scale, sem_h=0.0, indent_h=0.0,
                  cylinders_on_site=7.0 + (2.0 if gas.get("He", 0.0) > 0 else 0.0))
     a.notes += [f"operations/out/results.json scenario '{name}' (mean of {sc['n']} simulated years), scaled from "
-                f"366 to 365 days", "carriers worn: 5 % of the 146-carrier set a year (operations K09) plus breakage "
-                "(F16)", "cylinders on site: operations K05's seven, plus a helium cylinder and its spare when the "
+                f"366 to 365 days", "carriers worn: " + CARRIER_WEAR[1], "cylinders on site: operations K05's seven, plus a helium cylinder and its spare when the "
                 "campaign uses helium"]
     return a
 
@@ -517,6 +579,211 @@ def activity(arm: str, **kw) -> Activity:
     return autonomous_activity(**kw) if arm == "autonomous" else conventional_activity(**kw)
 
 
+# ------------------------------------------------------------------------------- the facility's ledger (child 1)
+# twin/INTERFACES.md section 5 (child 1, version 0.2): per-day sums of flat ``group.item`` keys, read through
+# ``Facility.summary()["windows"]["<y>y"]["use"]`` (cumulative from day 0 to year y).
+INTERFACES = "0.2"
+H_YEAR = 365.25 * 24.0
+SKILL_ROLE = {"operator": "undergrad", "operator (cleanroom trained)": "undergrad", "trained operator (gas)": "staff",
+              "technician": "staff", "technician (vendor service)": "vendor", "researcher": "gra", "PI": "pi"}
+SKILL_ROLE_SRC = "operations/data/labor_rates.csv (the skill's role and rate)"
+CAT_TASK = {"stock": "stocking", "load": "loading", "prep": "substrate_prep", "maintain": "maintenance",
+            "repair": "repair", "review": "data_review", "decide": "decisions", "handson": "hands_on",
+            "training": "training"}
+# Which skill does which kind of step in the facility model (its _ptask calls): the pattern for the proportional
+# fit used only when neither the ledger nor an event record splits the minutes by skill and category.
+SKILL_CATS = {"operator": ("stock", "load", "maintain", "repair", "review", "prep"),
+              "operator (cleanroom trained)": ("prep",),
+              "trained operator (gas)": ("maintain", "repair"),
+              "technician": ("maintain", "repair"),
+              "technician (vendor service)": ("maintain", "repair"),
+              "researcher": ("decide", "maintain", "repair", "review", "handson"),
+              "PI": ("decide",)}
+STANDBY_SRC = ("the facility ledger's energy is the runs, self-tests, indenter, SEM and evaporator; the cell's "
+               "standby draw while ready and not running (operations' power_kw_idle) is added here")
+
+
+def _years_of(window: str | None) -> float:
+    return 0.0 if not window else float(window.rstrip("y"))
+
+
+def _ipf(skill_h: dict, cat_h: dict, iters: int = 200) -> dict:
+    """Fit hours by (skill, category) to row totals ``skill_h`` and column totals ``cat_h`` (iterative
+    proportional fitting from SKILL_CATS' pattern). Columns come out exact; rows as close as the pattern allows."""
+    skills = [k for k, v in skill_h.items() if v > 0]
+    cats = [k for k, v in cat_h.items() if v > 0]
+    if not skills or not cats:
+        return {}
+    M = np.array([[1.0 if c in SKILL_CATS.get(s, ()) else 0.0 for c in cats] for s in skills])
+    for j in range(len(cats)):
+        if M[:, j].sum() == 0:
+            M[:, j] = 1.0
+    col = np.array([cat_h[c] for c in cats])
+    row = np.array([skill_h[s] for s in skills], float)
+    row = row / row.sum() * col.sum()
+    for _ in range(iters):
+        M *= (row / np.maximum(M.sum(1), 1e-12))[:, None]
+        M *= (col / np.maximum(M.sum(0), 1e-12))[None, :]
+    return {(s, c): float(M[i, j]) for i, s in enumerate(skills) for j, c in enumerate(cats) if M[i, j] > 1e-9}
+
+
+def person_hours(summary: dict, window: str = "1y", since: str | None = None, events: list | None = None) -> tuple:
+    """Person-hours by (skill, category) in a window of the facility's run, and how they were found:
+    'ledger' (``person_min_by.<skill>|<category>`` keys, if the facility adds them), 'events' (the event record,
+    ``record_events=True``), or 'fit' (the summary's hours by skill, for the whole run, fitted to the window's
+    minutes by category)."""
+    w1 = summary["windows"][window]
+    w0 = summary["windows"][since] if since else None
+    use = {k: v - (w0["use"].get(k, 0.0) if w0 else 0.0) for k, v in w1["use"].items()}
+    by = {k[len("person_min_by."):]: v for k, v in use.items() if k.startswith("person_min_by.")}
+    if by:
+        out = {}
+        for k, v in by.items():
+            sk, _, c = k.replace("/", "|").rpartition("|")
+            out[(sk, c)] = out.get((sk, c), 0.0) + v / 60.0
+        return out, "ledger"
+    if events is not None:
+        d0, d1 = int(_years_of(since) * H_YEAR // 24), math.ceil(_years_of(window) * H_YEAR / 24)
+        out = {}
+        for e in events:
+            if e.get("station") != "person" or not (d0 <= int(e["t0_h"] // 24) < d1):
+                continue
+            ps = e.get("person") or {}
+            key = (ps.get("skill"), ps.get("task"))
+            out[key] = out.get(key, 0.0) + float(ps.get("minutes", 0.0)) / 60.0
+        return out, "events"
+    cats = {k[len("person_min."):]: v / 60.0 for k, v in use.items() if k.startswith("person_min.") and v > 0}
+    return _ipf(summary.get("person_h_skill") or {}, cats), "fit"
+
+
+def facility_activity(summary: dict, window: str = "1y", since: str | None = None, events: list | None = None,
+                      arm: str | None = None) -> Activity:
+    """What the facility did between window ``since`` (None: day 0) and window ``window`` ('1y', '2y', '5y', '10y'),
+    as an Activity for build(). ``summary`` is ``Facility.summary()`` (or campaign.run_one's first return), JSON or
+    not; ``events`` (optional) the facility's event list, for the exact person-hours by skill and task."""
+    if str(summary.get("interfaces", INTERFACES)) != INTERFACES:
+        raise ValueError(f"facility summary is INTERFACES {summary.get('interfaces')}; this econ reads {INTERFACES}")
+    W = summary["windows"]
+    w1, w0 = W[window], (W[since] if since else None)
+    y0, y1 = _years_of(since), _years_of(window)
+    t0_h, t1_h = y0 * H_YEAR, y1 * H_YEAR
+    days = (y1 - y0) * 365.25
+
+    def delta(sub):
+        return {k: float(v) - (float(w0.get(sub, {}).get(k, 0.0)) if w0 else 0.0) for k, v in w1.get(sub, {}).items()}
+
+    use, counts, busy = delta("use"), delta("counts"), delta("busy_h")
+    cfg = summary.get("config", {})
+    arm = arm or ("conventional" if cfg.get("kind") == "conventional" else "autonomous")
+    tested = w1["forests_tested"] - (w0["forests_tested"] if w0 else 0)
+    grown = w1["forests_grown"] - (w0["forests_grown"] if w0 else 0)
+    runs = use.get("carrier", 0.0) or float(w1.get("results", 0) - (w0.get("results", 0) if w0 else 0))
+    evap = use.get("coupons.made_evaporator", 0.0) > use.get("coupons.made_cleanroom", 0.0)
+    route = "evaporator" if evap else "cleanroom"
+    gas = {"Ar_all": use.get("gas_sL.Ar", 0.0), "H2": use.get("gas_sL.H2", 0.0),
+           "C2H4": use.get("gas_sL.C2H4", 0.0), "He": use.get("gas_sL.He", 0.0)}
+    kwh = use.get("energy_kWh", 0.0)
+    notes = [f"facility summary (INTERFACES {INTERFACES}), case '{summary.get('case', '?')}', seed "
+             f"{summary.get('seed', '?')}, window {since or '0'} to {window}"]
+    if arm == "autonomous":
+        ready_h = float(summary.get("ready_day", 0.0)) * 24.0
+        open_h = max(0.0, t1_h - max(t0_h, ready_h)) * float(cfg.get("n_cells", 1))
+        standby_h = max(0.0, open_h - busy.get("growth", 0.0))
+        kwh += standby_h * _ops_energy()[1]
+        notes.append(f"standby: {standby_h:,.0f} cell-hours at {_ops_energy()[1]} kW; " + STANDBY_SRC)
+    cross, how = person_hours(summary, window, since, events)
+    labor = [(f"{sk}: {c} (facility model, {how})", SKILL_ROLE.get(sk, "staff"), CAT_TASK.get(c, c), h)
+             for (sk, c), h in sorted(cross.items(), key=lambda kv: (str(kv[0][0]), str(kv[0][1])))]
+    f = days / YEAR_D
+    if not any(c == "training" for (_, c) in cross):
+        labor += [(i + ", not in the facility model", r, t, h * f) for (i, r, t, h) in NOT_SIMULATED
+                  if t == "training"]
+    parts = {k[len("parts."):]: v for k, v in use.items() if k.startswith("parts.") and v > 0}
+    if counts.get("fault.F16", 0.0) > 0:
+        parts.setdefault("F16", counts["fault.F16"])
+    sub = dict(wafers=use.get("wafers", 0.0),
+               coupons_made=use.get("coupons_produced.cleanroom", 0.0) + use.get("coupons_produced.bare", 0.0))
+    if evap:
+        sub["batches"] = use.get("coupons.made_evaporator_witness", 0.0)    # one witness a batch
+    else:
+        sub["evap_h"] = use.get("cleanroom_evaporator_h", 0.0)
+    he = gas["He"] > 0
+    cyl_site = (7.0 + (2.0 if he else 0.0)) if arm == "autonomous" else (3.0 + (1.0 if he else 0.0))
+    a = Activity(arm, days, runs, grown, tested, route, gas, kwh, busy.get("growth", busy.get("furnace", 0.0)), labor,
+                 parts=parts, carriers_worn=CARRIER_WEAR[0] * use.get("carrier", 0.0),
+                 mfc_recals=3.0 * f if arm != "autonomous" else 0.0, indent_h=use.get("core_indenter_h", 0.0),
+                 indentations=use.get("indenter_tip", 0.0), substrate=sub, cylinders_on_site=cyl_site,
+                 pi_included=any(sk == "PI" for (sk, _) in cross))
+    a.notes += notes + [f"person-hours by skill and task: {how}", "carriers worn: " + CARRIER_WEAR[1]]
+    a.cylinder_changes = {k[len("cylinders."):]: v for k, v in use.items() if k.startswith("cylinders.")}
+    return a
+
+
+def from_facility(summary: dict, window: str = "1y", since: str | None = None, events: list | None = None,
+                  arm: str | None = None, route: str | None = None, capital: bool = True, **kw) -> Ledger:
+    """Cost a window of the facility's run, line by line in the four categories. ``route`` 'bought' prices the
+    same coupons as bought coated instead of made (the buy-versus-make comparison)."""
+    a = facility_activity(summary, window, since, events, arm)
+    if route:
+        a.route = route
+    L = build(a, capital=capital, frac_capital=a.days / YEAR_D, **kw)
+    L.meta.update(window=window, since=since or "0", case=summary.get("case"), seed=summary.get("seed"),
+                  ready_day=summary.get("ready_day"))
+    return L
+
+
+def facility_years(summary: dict, events: list | None = None, **kw) -> list:
+    """One Ledger a year from the facility's windows: year 1 = 0-1y, year 2 = 1y-2y, years 3-5 each a third of
+    2y-5y, years 6-10 each a fifth of 5y-10y (the summary keeps those windows only)."""
+    have = sorted((_years_of(k), k) for k in summary["windows"])
+    out, prev = [], None
+    for y, k in have:
+        L = from_facility(summary, k, prev, events, **kw)
+        n = int(round(y - _years_of(prev)))
+        for i in range(n):
+            Li = L if n == 1 else _divide(L, n)
+            Li.meta.update(year=int(round(_years_of(prev))) + i + 1, from_window=f"{prev or '0'}-{k}")
+            out.append(Li)
+        prev = k
+    return out
+
+
+def _divide(L: "Ledger", n: int) -> "Ledger":
+    import copy
+    M = copy.deepcopy(L)
+    for ln in M.lines:
+        ln.qty /= n
+        ln.low /= n
+        ln.mid /= n
+        ln.high /= n
+        if ln.hours:
+            ln.hours /= n
+    M.activity = {k: (v / n if isinstance(v, (int, float)) else v) for k, v in M.activity.items()}
+    M.days = L.days / n
+    return M
+
+
+def cost_by_year(summaries: list, events: list | None = None, **kw) -> dict:
+    """Mean and 10th-90th percentile over seeds of each year's cost by category (middle prices), tested forests
+    and cost per tested forest: {year: {category or 'total' or 'tested' or 'per_tested': (mean, p10, p90)}}."""
+    per = [facility_years(s, None, **kw) for s in summaries]
+    out = {}
+    for y in range(1, max(len(x) for x in per) + 1):
+        rows = []
+        for Ys in per:
+            if len(Ys) >= y:
+                L = Ys[y - 1]
+                t = L.totals()
+                r = {c: t[c][1] for c in CATEGORIES}
+                r["total"] = sum(r.values())
+                r["tested"] = L.tested
+                r["per_tested"] = r["total"] / max(L.tested, 1e-9)
+                rows.append(r)
+        out[y] = {k: (float(np.mean([r[k] for r in rows])), float(np.percentile([r[k] for r in rows], 10)),
+                      float(np.percentile([r[k] for r in rows], 90))) for k in rows[0]}
+    return out
+
+
 # ------------------------------------------------------------------------------------------------------- capital
 # Life of each BOM module (years, straight line by default). BYU capitalizes equipment over 3-10 years
 # (prices.csv byu_capitalization); the choices within that range are ours.
@@ -609,9 +876,12 @@ def add_capital(L: Ledger, arm: str, route: str = "cleanroom", discount: float =
 
 
 # ------------------------------------------------------------------------------------------------------- the ledger
-GAS_ITEM = {"C2H4": "cyl_c2h4", "H2": "cyl_h2", "Ar": "cyl_ar", "He": "cyl_he", "O2Ar": "cyl_o2ar", "purge": "cyl_ar"}
+GAS_ITEM = {"C2H4": "cyl_c2h4", "H2": "cyl_h2", "Ar": "cyl_ar", "He": "cyl_he", "O2Ar": "cyl_o2ar", "purge": "cyl_ar",
+            "Ar_all": "cyl_ar"}
+EVAP_ITEMS = ("fe_source", "al2o3_source", "liner_fe", "liner_al2o3", "qcm_crystal")
 GAS_LABEL = {"C2H4": "ethylene", "H2": "hydrogen", "Ar": "argon (growth step)", "He": "helium",
-             "O2Ar": "1 % O2 in Ar (water source)", "purge": "argon used as purge (backfills, window purge, cool)"}
+             "O2Ar": "1 % O2 in Ar (water source)", "purge": "argon used as purge (backfills, window purge, cool)",
+             "Ar_all": "argon (growth, purges, cool-down)"}
 
 
 def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario: str | None = None,
@@ -632,62 +902,51 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
               "cylinder", _uc(it.price_key), (it.price_key,), S.CYL[S.CYL_OF[it.key]]["src"])
     # ---- consumables: substrates (bought and made as separate lines)
     runs = a.runs
+    sb = a.substrate or {}
     if a.route == "cleanroom":
-        per_wafer = 12.0
-        wafers = runs / per_wafer
+        wafers = sb.get("wafers", runs / 12.0)
         L.add("consumables", "substrates_bought", f"Si wafers with 100 nm oxide: {wafers:,.0f} (12 coupons of 20 mm a "
               "wafer, operations/data/params.yaml)", wafers, "wafer", _uc("wafer_100_oxide"), ("wafer_100_oxide",))
-        batches = runs / 48.0
+        evap_h = sb.get("evap_h", runs / 48.0 * 3.0)
+        batches = evap_h / 3.0
         L.add("consumables", "substrates_made", f"catalyst films made in BYU's cleanroom: {batches:,.0f} batches of "
-              "four wafers, 3 h of evaporator time each", batches * 3.0, "evaporator h", _uc("iml_evaporator_hour"),
+              "four wafers, 3 h of evaporator time each", evap_h, "evaporator h", _uc("iml_evaporator_hour"),
               ("iml_evaporator_hour",), "BYU's IML publishes no rate; an estimate")
         L.add("consumables", "catalyst_sources", "Fe and Al2O3 sources for the cleanroom batches", batches, "batch",
               _uc("cleanroom_sources_per_batch"), ("cleanroom_sources_per_batch",))
     elif a.route == "evaporator":
-        per_wafer = 21.0
-        wafers = runs / per_wafer
+        wafers = sb.get("wafers", runs / 21.0)
         L.add("consumables", "substrates_bought", f"bare Si wafers: {wafers:,.0f} (21 coupons of 15 mm a wafer, "
               "design/substrate/throughput.py)", wafers, "wafer", _uc("wafer_100_bare"), ("wafer_100_bare",))
-        L.add("consumables", "substrates_made", f"coupons coated in the autonomous evaporator: {runs:,.0f}; cutting "
-              "(hand scribe, or a shared dicing saw)", runs, "coupon", _uc("coupon_cutting"), ("coupon_cutting",))
-        batches = runs / 7.0          # 7 coupons and a witness a batch (design/substrate/out/throughput.md)
-        for k in ("fe_source", "al2o3_source", "qcm_crystal"):
+        made = sb.get("coupons_made", runs)
+        L.add("consumables", "substrates_made", f"coupons cut for the autonomous evaporator: {made:,.0f} (hand scribe, "
+              "or a shared dicing saw)", made, "coupon", _uc("coupon_cutting"), ("coupon_cutting",))
+        batches = sb.get("batches", runs / 7.0)     # design: 7 coupons and a witness a batch (out/throughput.md)
+        for k in EVAP_ITEMS:
             it = S.ITEMS[k]
             n = batches * it.per
-            L.add("consumables", "catalyst_sources", f"{it.name}: {n:,.1f} ({it.note})", n, it.unit,
-                  _uc(it.price_key), (it.price_key,))
+            L.add("consumables", "catalyst_sources", f"{it.name}: {n:,.2f} for {batches:,.0f} batches ({it.note})", n,
+                  it.unit, _uc(it.price_key), (it.price_key,))
     elif a.route == "bought":
         L.add("consumables", "substrates_bought", f"coupons bought coated (mail-in e-beam and dicing): {runs:,.0f}",
               runs, "coupon", _uc("coupon_bought_coated"), ("coupon_bought_coated",))
-    # ---- consumables: quartz, tips, filters, gaskets, supplies, waste
+    # ---- consumables: quartz, tips, supplies, waste (filters, gaskets, rings, tubes come with their tasks below)
     if a.carriers_worn:
-        L.add("consumables", "quartz", f"quartz carriers replaced: {a.carriers_worn:,.1f}", a.carriers_worn, "each",
-              _uc("quartz_carrier"), ("quartz_carrier",))
-    if a.tube_swaps:
-        n = a.tube_swaps * S.ITEMS["preheat_tube"].per
-        L.add("consumables", "quartz", f"quartz preheat tubes retired: {n:,.1f} ({a.tube_swaps:,.0f} swaps; "
-              f"{S.ITEMS['preheat_tube'].note})", n, "each", _uc("quartz_preheat_tube"), ("quartz_preheat_tube",))
-    n = a.tested * S.ITEMS["indenter_tip"].per
-    L.add("consumables", "indenter_tips", f"indenter punches: {n:,.1f}", n, "each", _uc("indenter_tip"),
-          ("indenter_tip",))
-    if a.arm == "autonomous":
-        L.add("consumables", "filters", "inline gas filters, 7 um, the set of five once a year (MT-03)", 5.0 * yr,
-              "each", _uc("filter_inline"), ("filter_inline",))
-        n = a.cf_openings * S.ITEMS["cf_gasket"].per
-        L.add("consumables", "orings_gaskets", f"4.5 in. CF copper gaskets: {a.cf_openings:,.0f} openings", n,
-              "pack", _uc("cf_gasket_450_pack"), ("cf_gasket_450_pack",))
-        n = a.window_openings * 2 * S.ITEMS["cf_gasket_275"].per
-        L.add("consumables", "orings_gaskets", f"2.75 in. CF annealed gaskets: two per window opening, "
-              f"{a.window_openings:,.0f} openings", n, "pack", _uc("cf_gasket_275_pack"), ("cf_gasket_275_pack",))
-        L.add("consumables", "orings_gaskets", "KF40 centering rings, the set of 18 once a year (MT-02)", 18.0 * yr,
-              "each", _uc("kf40_ring"), ("kf40_ring",))
-    else:
+        L.add("consumables", "quartz", f"quartz carriers retired by wear: {a.carriers_worn:,.1f}", a.carriers_worn,
+              "each", _uc("quartz_carrier"), ("quartz_carrier",), CARRIER_WEAR[1])
+    n_ind = a.indentations or a.tested
+    n = n_ind * S.ITEMS["indenter_tip"].per
+    L.add("consumables", "indenter_tips", f"indenter punches: {n:,.1f} for {n_ind:,.0f} tests", n, "each",
+          _uc("indenter_tip"), ("indenter_tip",))
+    if a.arm != "autonomous":
         L.add("consumables", "orings_gaskets", "tube-end O-rings and fittings for the furnace", yr, "year",
               _uc("conv_orings_year"), ("conv_orings_year",))
     L.add("consumables", "lab_supplies", f"gloves, wipes, IPA, archive boxes: {a.forests:,.0f} forests", a.forests,
           "forest", _uc("lab_supplies_per_forest"), ("lab_supplies_per_forest",))
     L.add("consumables", "waste", "CNT waste bags and sealed containers", yr, "year", _uc("waste_year"),
           ("waste_year",))
+    # ---- parts of planned maintenance and repairs (itemized consumables, calibration, maintenance parts, spares)
+    _add_parts(L, a)
     # ---- running costs
     L.add("running", "electricity", f"electricity: {a.kwh:,.0f} kWh", a.kwh, "kWh", _uc("elec_kwh"), ("elec_kwh",))
     if a.arm == "autonomous":
@@ -706,13 +965,6 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
     L.add("running", "gas_fees", f"order fees: {cyl_count:,.0f} cylinders", cyl_count, "cylinder", _uc("chem_stores_fee"),
           ("chem_stores_fee",))
     if a.arm == "autonomous":
-        lo, hi = a.maint_parts
-        L.add("running", "maintenance_parts", "planned maintenance: parts per task and ping E's outside services "
-              "(operations model's simulated task counts)", 1, "year", (lo, (lo + hi) / 2, hi), (),
-              "tools/maintenance.csv and operations/data/maintenance_ops.csv")
-        lo, hi = a.repair_parts
-        L.add("running", "spares", "spares used in repairs and replaced (operations model's simulated failures)", 1,
-              "year", (lo, (lo + hi) / 2, hi), (), "operations/data/failure_modes.csv")
         lo, hi = _mc_yearly()
         L.add("running", "maintenance_parts", "maintenance supplies, yearly (ping E's list, tools/bom-consumables.csv)",
               yr, "year", (lo, (lo + hi) / 2, hi), ())
@@ -720,16 +972,14 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
         r_mid = (rob[0] + rob[1]) / 2
         L.add("running", "service_contracts", "robot service plan (UR12e, MiR250, Hand-E) as a share of the robots' "
               f"price (${r_mid:,.0f})", r_mid * yr, "USD of robot", _uc("svc_robot_frac"), ("svc_robot_frac",))
+        L.add("running", "calibration", "indenter load cells: an outside certificate a year", 2 * yr, "each",
+              _uc("cal_loadcell"), ("cal_loadcell",))
     else:
         L.add("running", "maintenance_parts", "furnace upkeep: element, thermocouple and tube replacements", yr, "year",
               _uc("conv_maint_year"), ("conv_maint_year",))
-    L.add("running", "calibration", f"MFC recalibration: {a.mfc_recals:.0f} units", a.mfc_recals, "unit",
-          _uc("cal_mfc"), ("cal_mfc",))
-    if a.arm == "autonomous":
-        L.add("running", "calibration", "thermocouple calibrator, torque tools, hygrometer (ping E MT-56, MT-57, MT-08)",
-              yr, "year", _uc("cal_misc_year"), ("cal_misc_year",))
-        L.add("running", "calibration", "indenter load cells: an outside certificate a year", 2 * yr, "each",
-              _uc("cal_loadcell"), ("cal_loadcell",))
+    if a.mfc_recals:
+        L.add("running", "calibration", f"MFC recalibration: {a.mfc_recals:.0f} units", a.mfc_recals, "unit",
+              _uc("cal_mfc"), ("cal_mfc",))
     L.add("running", "software", "software (control stack is open source; BYU Box and ORC carry no charge)", yr,
           "year", _uc("software_year"), ("software_year",))
     if a.sem_h:
@@ -738,16 +988,21 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
     if a.indent_h:
         L.add("running", "core_facility_fees", f"shared indenter time: {a.indent_h:,.0f} h", a.indent_h, "h",
               _uc("indenter_recharge_hour"), ("indenter_recharge_hour",))
-    # ---- labor
+    # ---- labor (a vendor's field service is bought, so it is a running cost)
     for item, role, task, h in a.labor:
         if h <= 0:
             continue
+        if role == "vendor":
+            L.add("running", "service_contracts", f"vendor field service: {item}: {h:,.1f} h", h, "h",
+                  _uc("vendor_service_hour"), ("vendor_service_hour",))
+            continue
         uc = tuple(hourly(role, w) for w in WHICH)
         L.add("labor", role, f"{item}: {h:,.1f} h", h, "h", uc, (), "", role, task, h)
-    pi = PI_DECISIONS_H_WEEK
-    h = pi[0] * 50 * yr
-    L.add("labor", "pi", f"PI oversight of the campaigns: {h:,.0f} h (opportunity cost)", h, "h",
-          tuple(hourly("pi", w) for w in WHICH), (), pi[3], "pi", "decisions", h)
+    if not a.pi_included:
+        pi = PI_DECISIONS_H_WEEK
+        h = pi[0] * 50 * yr
+        L.add("labor", "pi", f"PI oversight of the campaigns: {h:,.0f} h (opportunity cost)", h, "h",
+              tuple(hourly("pi", w) for w in WHICH), (), pi[3], "pi", "decisions", h)
     sh = SHOP_H_YEAR[a.arm]
     h = sh[0] * yr
     L.add("labor", "shop", f"machine shop: {h:,.0f} h", h, "h", tuple(hourly("shop", w) for w in WHICH), (), sh[3],
@@ -797,12 +1052,12 @@ def scale(a: Activity, f: float, days: float = YEAR_D, fixed_f: float | None = N
     import copy
     b = copy.deepcopy(a)
     ff = f if fixed_f is None else fixed_f
-    for k in ("runs", "forests", "tested", "kwh", "op_h", "tube_swaps", "cf_openings", "window_openings",
-              "carriers_worn", "sem_h", "indent_h"):
+    for k in ("runs", "forests", "tested", "kwh", "op_h", "carriers_worn", "sem_h", "indent_h", "indentations"):
         setattr(b, k, getattr(a, k) * f)
     b.gas_sl = {k: v * f for k, v in a.gas_sl.items()}
-    b.repair_parts = tuple(x * f for x in a.repair_parts)
-    b.maint_parts = tuple(x * ff for x in a.maint_parts)
+    b.substrate = {k: v * f for k, v in a.substrate.items()}
+    T = part_table()
+    b.parts = {k: v * (ff if T.get(k, {}).get("drive") == "cal" else f) for k, v in a.parts.items()}
     b.mfc_recals = a.mfc_recals * ff
     lab = []
     for item, role, task, h in a.labor:
@@ -875,27 +1130,30 @@ def daily_use(a: Activity) -> dict:
     d = max(a.days, 1e-9)
     g = a.gas_sl
     it = S.ITEMS
+    sb = a.substrate or {}
+    pt = a.parts
+    ar = g.get("Ar", 0.0) + g.get("purge", 0.0) + g.get("Ar_all", 0.0)
     use = {
         "cyl_h2": g.get("H2", 0.0) * it["cyl_h2"].per / d,
         "cyl_c2h4": g.get("C2H4", 0.0) * it["cyl_c2h4"].per / d,
-        "cyl_ar": (g.get("Ar", 0.0) + g.get("purge", 0.0)) * it["cyl_ar"].per / d,
+        "cyl_ar": ar * it["cyl_ar"].per / d,
         "cyl_he": g.get("He", 0.0) * it["cyl_he"].per / d,
         "cyl_o2ar": g.get("O2Ar", 0.0) * it["cyl_o2ar"].per / d,
-        "wafer_oxide": (a.runs / 12.0 if a.route == "cleanroom" else 0.0) / d,
-        "wafer_bare": (a.runs / 21.0 if a.route == "evaporator" else 0.0) / d,
-        "quartz_carrier": a.carriers_worn / d,
-        "preheat_tube": a.tube_swaps * it["preheat_tube"].per / d,
-        "indenter_tip": a.tested * it["indenter_tip"].per / d,
+        "wafer_oxide": (sb.get("wafers", a.runs / 12.0) if a.route == "cleanroom" else 0.0) / d,
+        "wafer_bare": (sb.get("wafers", a.runs / 21.0) if a.route == "evaporator" else 0.0) / d,
+        "quartz_carrier": (a.carriers_worn + pt.get("F16", 0.0)) / d,
+        "preheat_tube": pt.get("MT-13", 0.0) * it["preheat_tube"].per / d,
+        "indenter_tip": (a.indentations or a.tested) * it["indenter_tip"].per / d,
         "lab_supplies": a.forests / d,
+        "filter_inline": pt.get("MT-03", 0.0) * 5.0 / d,
+        "kf_ring": pt.get("MT-02", 0.0) * 18.0 / d,
+        "cf_gasket": (pt.get("MT-15", 0.0) + pt.get("MT-19", 0.0)) * it["cf_gasket"].per / d,
+        "cf_gasket_275": pt.get("MT-16", 0.0) * 2 * it["cf_gasket_275"].per / d,
     }
     if a.route == "evaporator":
-        b = a.runs / 7.0
-        for k in ("fe_source", "al2o3_source", "qcm_crystal"):
+        b = sb.get("batches", a.runs / 7.0)
+        for k in EVAP_ITEMS:
             use[k] = b * it[k].per / d
-    if a.arm == "autonomous":
-        use.update(filter_inline=5.0 / YEAR_D, kf_ring=18.0 / YEAR_D,
-                   cf_gasket=a.cf_openings * it["cf_gasket"].per / d,
-                   cf_gasket_275=a.window_openings * 2 * it["cf_gasket_275"].per / d)
     return {k: v for k, v in use.items() if v > 0}
 
 
@@ -905,7 +1163,8 @@ def stock_rules(a: Activity, seed: int = 0) -> dict:
     for k, u in daily_use(a).items():
         it = S.ITEMS[k]
         cover = COVER_DAYS["gas"] if it.subcategory == "gas" else (
-            COVER_DAYS["slow"] if k in ("filter_inline", "kf_ring", "cf_gasket", "cf_gasket_275", "preheat_tube")
+            COVER_DAYS["slow"] if k in ("filter_inline", "kf_ring", "cf_gasket", "cf_gasket_275", "preheat_tube",
+                                         "fe_source", "al2o3_source", "liner_fe", "liner_al2o3")
             else COVER_DAYS["default"])
         rules[k] = S.reorder_rule(it, u, cover_days=cover, seed=seed, work_frac=work_frac)
     return rules
