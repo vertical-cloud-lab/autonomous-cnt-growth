@@ -107,11 +107,16 @@ def main(quick: bool) -> dict:
              "8 bolt sets, 5/16-24 x 2 in., heads up · 1/2 in. socket",
              "Star pattern, small steps, until the flanges meet",
              focus=["stage_flange"] + j_stage["heads"], prefer=(250, 20), spread=60)
+    tc = [n for n in ("heater_tc", "heater_tc_wires", "heater_tc_extension") if n in c.items and c.items[n].shown]
+    for n in tc:                            # outline the thermocouple so it stands out from the power leads
+        c.items[n].state = "active"
     c.look(["heater_tc", "heater_tc_wires", "heater_body", "stage_flange"],
            "The stage's thermocouple reads through the flange",
            "Type K at the heater (HeatWave 101689-01), on the flange's T-1 pins",
            "Check polarity before power: Chromel +, Alumel - (magnetic)", prefer=(250, 12), seconds=2.6,
            margin=1.25)
+    for n in tc:
+        c.items[n].state = "fitted"
     c.uncut("cell_cross")
 
     # ---------------------------------------------------------------- viewport (+y) and top port (+z)

@@ -1,0 +1,527 @@
+{
+ "slug": "bench-frame",
+ "name": "Bench and frame: from cut rails to a level deck",
+ "fps": 25,
+ "frames": 1868,
+ "seconds": 74.7,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 3142,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Cut and machine the deck and shelf plates",
+   "active": [
+    "deck_left",
+    "deck_right",
+    "shelf_left",
+    "shelf_right"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Stand up the six legs on their leveling mounts",
+   "active": [
+    "legs",
+    "feet"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fit",
+   "title": "Join the legs with the shelf ring",
+   "active": [
+    "ring_lower",
+    "tnuts_shelf"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.943,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "legs"
+   ],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Fix every rail end with a gusset bracket",
+   "active": [
+    "gussets_lower"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.483,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "legs",
+    "ring_lower"
+   ],
+   "edge_ghosts": [
+    "feet"
+   ],
+   "mates": [
+    "legs",
+    "ring_lower"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 37,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fit",
+   "title": "Drop in the two shelf plates",
+   "active": [
+    "shelf_left",
+    "shelf_right"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.954,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "legs"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "ring_lower",
+    "tnuts_shelf"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 60,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fasten",
+   "title": "Screw the shelf down",
+   "active": [
+    "shelf_scr0",
+    "shelf_scr1",
+    "shelf_scr2",
+    "shelf_scr3",
+    "shelf_scr4",
+    "shelf_scr5",
+    "shelf_scr6",
+    "shelf_scr7",
+    "shelf_scr8",
+    "shelf_scr9",
+    "shelf_scr10",
+    "shelf_scr11",
+    "shelf_scr12",
+    "shelf_scr13",
+    "shelf_scr14",
+    "shelf_scr15",
+    "shelf_scr16",
+    "shelf_scr17",
+    "shelf_scr18",
+    "shelf_scr19",
+    "shelf_scr20",
+    "shelf_scr21"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "legs",
+    "feet"
+   ],
+   "mates": [
+    "tnuts_shelf",
+    "shelf_left",
+    "shelf_right"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 830,
+   "meets_targets": true,
+   "count": 22
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Fit the hanger rails for the controls enclosure",
+   "active": [
+    "controls_hangers"
+   ],
+   "part": 0.988,
+   "mate": null,
+   "part_before_ghosts": 0.988,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Close the top ring",
+   "active": [
+    "ring_top",
+    "tnuts_deck"
+   ],
+   "part": 0.998,
+   "mate": null,
+   "part_before_ghosts": 0.998,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fit",
+   "title": "Fix the top ring with 20 gusset brackets",
+   "active": [
+    "gussets_top"
+   ],
+   "part": 0.995,
+   "mate": 1.0,
+   "part_before_ghosts": 0.558,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "legs",
+    "ring_top"
+   ],
+   "edge_ghosts": [
+    "feet",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "controls_hangers"
+   ],
+   "mates": [
+    "legs",
+    "ring_top"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 49,
+   "meets_targets": true
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Lay the two deck plates",
+   "active": [
+    "deck_left",
+    "deck_right"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "ring_top",
+    "tnuts_deck"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 50,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fasten",
+   "title": "Screw the deck down",
+   "active": [
+    "deck_scr0",
+    "deck_scr1",
+    "deck_scr2",
+    "deck_scr3",
+    "deck_scr4",
+    "deck_scr5",
+    "deck_scr6",
+    "deck_scr7",
+    "deck_scr8",
+    "deck_scr9",
+    "deck_scr10",
+    "deck_scr11",
+    "deck_scr12",
+    "deck_scr13",
+    "deck_scr14",
+    "deck_scr15",
+    "deck_scr16",
+    "deck_scr17",
+    "deck_scr18",
+    "deck_scr19",
+    "deck_scr20",
+    "deck_scr21",
+    "deck_scr22",
+    "deck_scr23",
+    "deck_scr24",
+    "deck_scr25",
+    "deck_scr26",
+    "deck_scr27"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.818,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "deck_left",
+    "deck_right"
+   ],
+   "edge_ghosts": [
+    "legs",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower"
+   ],
+   "mates": [
+    "ring_top",
+    "tnuts_deck",
+    "deck_left",
+    "deck_right"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1026,
+   "meets_targets": true,
+   "count": 28
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Bolt the two gas-panel posts to the deck",
+   "active": [
+    "gas_panel_posts"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "legs",
+    "feet",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "deck_scr13",
+    "controls_hangers"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Lay the furnace platform on the deck",
+   "active": [
+    "furnace_riser"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "legs",
+    "feet",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "deck_scr4",
+    "gas_panel_posts"
+   ],
+   "mates": [
+    "deck_left"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 69,
+   "meets_targets": true
+  },
+  {
+   "step": 14,
+   "kind": "fasten",
+   "title": "Screw the platform down",
+   "active": [
+    "riser_scr0",
+    "riser_scr1",
+    "riser_scr2",
+    "riser_scr3"
+   ],
+   "part": 0.842,
+   "mate": 1.0,
+   "part_before_ghosts": 0.526,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "furnace_riser"
+   ],
+   "edge_ghosts": [
+    "legs",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "gas_panel_posts"
+   ],
+   "mates": [
+    "furnace_riser"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 138,
+   "meets_targets": true,
+   "count": 4
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Set a shim under each furnace foot",
+   "active": [
+    "furnace_shims"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "legs",
+    "feet",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "deck_scr4",
+    "gas_panel_posts"
+   ],
+   "mates": [
+    "furnace_riser"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 143,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Set the cell stands either side of the stage hole",
+   "active": [
+    "cell_stand"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "legs",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "controls_hangers",
+    "gas_panel_posts",
+    "furnace_riser",
+    "furnace_shims"
+   ],
+   "mates": [
+    "deck_right"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 12,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fasten",
+   "title": "Screw the stands down from under the deck",
+   "active": [
+    "stand_scr0",
+    "stand_scr1",
+    "stand_scr2",
+    "stand_scr3",
+    "stand_scr4",
+    "stand_scr5",
+    "stand_scr6",
+    "stand_scr7"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "cell_stand",
+    "deck_right"
+   ],
+   "edge_ghosts": [
+    "legs",
+    "ring_lower",
+    "tnuts_shelf",
+    "gussets_lower",
+    "ring_top",
+    "tnuts_deck",
+    "gussets_top",
+    "controls_hangers",
+    "gas_panel_posts",
+    "furnace_riser",
+    "furnace_shims"
+   ],
+   "mates": [
+    "deck_right",
+    "cell_stand"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 239,
+   "meets_targets": true,
+   "count": 8
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The bench, ready for the cell and the gas panel"
+  }
+ ],
+ "source": "design/growth/cad/groups/frame.py",
+ "instructions": "design/growth/build/ASSEMBLY.md steps 1, 2, 4, 5, 6",
+ "steps_meeting_targets": "17 of 17"
+}

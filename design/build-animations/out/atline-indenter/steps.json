@@ -1,0 +1,1051 @@
+{
+ "slug": "atline-indenter",
+ "name": "At-line indenter: the custom frame and its stack",
+ "fps": 25,
+ "frames": 3415,
+ "seconds": 136.6,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 5011,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Machine the frame, brackets and holder",
+   "active": [
+    "atline_column",
+    "atline_arm",
+    "laser_bracket",
+    "camera_mount",
+    "lens_mount",
+    "backlight_mount",
+    "backlight_cap",
+    "specimen_riser",
+    "atline_cell_bracket",
+    "atline_tip_holder"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Stand the C-frame column on the breadboard",
+   "active": [
+    "atline_column"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 16,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fasten",
+   "title": "Bolt the column from under the breadboard",
+   "active": [
+    "screw_atline_column_1",
+    "screw_atline_column_2",
+    "screw_atline_column_3",
+    "screw_atline_column_4"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.463,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_base",
+    "atline_column"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "atline_base",
+    "atline_column"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 420,
+   "meets_targets": true,
+   "count": 4
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Mount the Z stage on the column face",
+   "active": [
+    "atline_z_stage"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "atline_column"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 210,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fasten",
+   "title": "Screw the stage to the column",
+   "active": [
+    "screw_stage_1",
+    "screw_stage_2",
+    "screw_stage_3",
+    "screw_stage_4",
+    "screw_stage_5",
+    "screw_stage_6",
+    "screw_stage_7",
+    "screw_stage_8"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "atline_column",
+    "atline_z_stage"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "atline_z_stage",
+    "atline_column"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 861,
+   "meets_targets": true,
+   "count": 8
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Fit the crosshead arm on the stage carriage",
+   "active": [
+    "atline_arm"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "atline_z_stage"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 363,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fasten",
+   "title": "Screw the arm to the carriage",
+   "active": [
+    "screw_arm_1",
+    "screw_arm_2",
+    "screw_arm_3",
+    "screw_arm_4"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.422,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_arm"
+   ],
+   "edge_ghosts": [
+    "atline_z_stage"
+   ],
+   "mates": [
+    "atline_z_stage",
+    "atline_arm"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 896,
+   "meets_targets": true,
+   "count": 4
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Hang the piezo actuator under the arm",
+   "active": [
+    "atline_piezo"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.921,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_arm"
+   ],
+   "edge_ghosts": [
+    "atline_z_stage"
+   ],
+   "mates": [
+    "atline_arm"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 150,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fasten",
+   "title": "Screw the piezo to the arm",
+   "active": [
+    "screw_piezo_base"
+   ],
+   "part": 0.783,
+   "mate": 1.0,
+   "part_before_ghosts": 0.357,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_arm"
+   ],
+   "edge_ghosts": [
+    "atline_z_stage",
+    "screw_stage_8",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_piezo",
+    "atline_arm"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 995,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Screw the load-cell bracket to the piezo tip",
+   "active": [
+    "atline_cell_bracket"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.901,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_piezo"
+   ],
+   "edge_ghosts": [
+    "atline_z_stage",
+    "atline_arm",
+    "screw_piezo_base",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_piezo"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 319,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fasten",
+   "title": "Screw the bracket to the piezo tip",
+   "active": [
+    "screw_piezo_tip"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.153,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_cell_bracket",
+    "atline_piezo"
+   ],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "atline_cell_bracket",
+    "atline_piezo"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1016,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Fit the 1 N load cell under the bracket",
+   "active": [
+    "atline_load_cell_1n"
+   ],
+   "part": 0.971,
+   "mate": 1.0,
+   "part_before_ghosts": 0.757,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_cell_bracket"
+   ],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_cell_bracket",
+    "screw_piezo_tip"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 451,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fasten",
+   "title": "Screw the load cell to its bracket",
+   "active": [
+    "screw_cell_atline"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_cell_bracket",
+    "atline_load_cell_1n"
+   ],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_load_cell_1n",
+    "atline_cell_bracket"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1064,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 14,
+   "kind": "fit",
+   "title": "Thread the punch holder into the load point",
+   "active": [
+    "atline_tip_holder",
+    "atline_flag"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.886,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_load_cell_1n"
+   ],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_load_cell_1n"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 348,
+   "meets_targets": true
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Press the alumina punch into the holder",
+   "active": [
+    "atline_punch"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.396,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_flag",
+    "atline_tip_holder"
+   ],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_tip_holder",
+    "atline_flag"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1005,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Bolt the laser bracket to the column",
+   "active": [
+    "laser_bracket"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "atline_column"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 78,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fasten",
+   "title": "Screw the laser bracket on",
+   "active": [
+    "screw_laser_bracket_1",
+    "screw_laser_bracket_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.579,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "laser_bracket"
+   ],
+   "edge_ghosts": [
+    "atline_load_cell_1n",
+    "atline_cell_bracket",
+    "screw_piezo_tip",
+    "atline_piezo",
+    "atline_z_stage",
+    "atline_arm",
+    "screw_stage_5",
+    "screw_stage_6",
+    "atline_column"
+   ],
+   "mates": [
+    "laser_bracket",
+    "atline_column"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 751,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Fit the laser displacement sensor",
+   "active": [
+    "atline_laser_sensor"
+   ],
+   "part": 0.997,
+   "mate": 1.0,
+   "part_before_ghosts": 0.997,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_z_stage",
+    "atline_column"
+   ],
+   "mates": [
+    "laser_bracket"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 301,
+   "meets_targets": true
+  },
+  {
+   "step": 19,
+   "kind": "fasten",
+   "title": "Screw the sensor to its bracket",
+   "active": [
+    "screw_laser_1",
+    "screw_laser_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.501,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_laser_sensor",
+    "laser_bracket"
+   ],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "atline_laser_sensor",
+    "laser_bracket"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 874,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 20,
+   "kind": "fit",
+   "title": "Set the backlight cradle on the breadboard",
+   "active": [
+    "backlight_mount"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_laser_sensor",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 71,
+   "meets_targets": true
+  },
+  {
+   "step": 21,
+   "kind": "fasten",
+   "title": "Bolt the cradle from under the breadboard",
+   "active": [
+    "screw_backlight_mount_1",
+    "screw_backlight_mount_2"
+   ],
+   "part": 0.696,
+   "mate": 1.0,
+   "part_before_ghosts": 0.451,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "backlight_mount"
+   ],
+   "edge_ghosts": [
+    "atline_laser_sensor",
+    "screw_laser_2",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_base",
+    "backlight_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 636,
+   "meets_targets": false,
+   "count": 2
+  },
+  {
+   "step": 22,
+   "kind": "fit",
+   "title": "Lay the LED and its collimator in the cradle",
+   "active": [
+    "atline_collimator",
+    "atline_backlight"
+   ],
+   "part": 0.987,
+   "mate": 1.0,
+   "part_before_ghosts": 0.987,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_laser_sensor",
+    "laser_bracket",
+    "atline_column"
+   ],
+   "mates": [
+    "backlight_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 104,
+   "meets_targets": true
+  },
+  {
+   "step": 23,
+   "kind": "fit",
+   "title": "Cap the cradle",
+   "active": [
+    "backlight_cap"
+   ],
+   "part": 0.946,
+   "mate": 1.0,
+   "part_before_ghosts": 0.946,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_laser_sensor",
+    "laser_bracket",
+    "atline_column"
+   ],
+   "mates": [
+    "atline_collimator",
+    "backlight_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 500,
+   "meets_targets": true
+  },
+  {
+   "step": 24,
+   "kind": "fasten",
+   "title": "Screw the cap down",
+   "active": [
+    "screw_backlight_cap_1",
+    "screw_backlight_cap_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.005,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "backlight_cap",
+    "backlight_mount"
+   ],
+   "edge_ghosts": [
+    "atline_piezo",
+    "atline_laser_sensor",
+    "laser_bracket",
+    "atline_column",
+    "atline_collimator"
+   ],
+   "mates": [
+    "backlight_mount",
+    "backlight_cap"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 903,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 25,
+   "kind": "fit",
+   "title": "Set the lens clamp on the breadboard",
+   "active": [
+    "lens_mount"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_flag",
+    "atline_load_cell_1n",
+    "atline_cell_bracket",
+    "screw_piezo_tip",
+    "atline_piezo",
+    "atline_column",
+    "atline_collimator",
+    "backlight_mount"
+   ],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 34,
+   "meets_targets": true
+  },
+  {
+   "step": 26,
+   "kind": "fasten",
+   "title": "Bolt the lens clamp from below",
+   "active": [
+    "screw_lens_mount_1",
+    "screw_lens_mount_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.354,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_base",
+    "lens_mount"
+   ],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "lens_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 548,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 27,
+   "kind": "fit",
+   "title": "Slide the telecentric lens into the clamp",
+   "active": [
+    "atline_lens"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.785,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "lens_mount"
+   ],
+   "edge_ghosts": [
+    "atline_load_cell_1n",
+    "atline_column"
+   ],
+   "mates": [
+    "lens_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 276,
+   "meets_targets": true
+  },
+  {
+   "step": 28,
+   "kind": "fasten",
+   "title": "Close the lens clamp",
+   "active": [
+    "screw_lens_clamp"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.147,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "lens_mount"
+   ],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "lens_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 629,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 29,
+   "kind": "fit",
+   "title": "Set the camera bracket on the breadboard",
+   "active": [
+    "camera_mount"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.995,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_column",
+    "atline_lens",
+    "lens_mount"
+   ],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 55,
+   "meets_targets": true
+  },
+  {
+   "step": 30,
+   "kind": "fasten",
+   "title": "Bolt the camera bracket from below",
+   "active": [
+    "screw_camera_mount_1",
+    "screw_camera_mount_2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.333,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_base",
+    "camera_mount"
+   ],
+   "edge_ghosts": [
+    "atline_lens"
+   ],
+   "mates": [
+    "camera_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 548,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 31,
+   "kind": "fit",
+   "title": "Fit the camera to the lens",
+   "active": [
+    "atline_camera"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_column"
+   ],
+   "mates": [
+    "atline_lens",
+    "camera_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 390,
+   "meets_targets": true
+  },
+  {
+   "step": 32,
+   "kind": "fasten",
+   "title": "Screw the camera to its bracket",
+   "active": [
+    "screw_camera_mount_1",
+    "screw_camera_mount_2",
+    "screw_camera"
+   ],
+   "part": 0.808,
+   "mate": 1.0,
+   "part_before_ghosts": 0.345,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "atline_camera",
+    "camera_mount"
+   ],
+   "edge_ghosts": [
+    "atline_lens"
+   ],
+   "mates": [
+    "atline_camera",
+    "camera_mount"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 642,
+   "meets_targets": true,
+   "count": 3
+  },
+  {
+   "step": 33,
+   "kind": "fit",
+   "title": "Bolt the specimen riser under the punch",
+   "active": [
+    "specimen_riser"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_tip_holder",
+    "atline_load_cell_1n",
+    "atline_column",
+    "lens_mount",
+    "atline_collimator",
+    "backlight_mount",
+    "backlight_cap",
+    "screw_backlight_cap_1",
+    "screw_backlight_cap_2"
+   ],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 60,
+   "meets_targets": true
+  },
+  {
+   "step": 34,
+   "kind": "fasten",
+   "title": "Bolt the riser from under the breadboard",
+   "active": [
+    "screw_specimen_riser_1",
+    "screw_specimen_riser_2"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "atline_base",
+    "specimen_riser"
+   ],
+   "edge_ghosts": [
+    "atline_tip_holder",
+    "atline_column",
+    "atline_lens",
+    "lens_mount",
+    "atline_collimator",
+    "backlight_mount",
+    "backlight_cap",
+    "screw_backlight_cap_1",
+    "screw_backlight_cap_2"
+   ],
+   "mates": [
+    "atline_base",
+    "specimen_riser"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 673,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 35,
+   "kind": "fit",
+   "title": "Screw the kinematic base onto the riser",
+   "active": [
+    "kinematic_base"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_punch",
+    "atline_tip_holder",
+    "atline_flag",
+    "atline_column",
+    "lens_mount",
+    "atline_collimator",
+    "backlight_mount",
+    "backlight_cap"
+   ],
+   "mates": [
+    "specimen_riser"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 419,
+   "meets_targets": true
+  },
+  {
+   "step": 36,
+   "kind": "fasten",
+   "title": "Screw the kinematic base down",
+   "active": [
+    "screw_kb_base"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.356,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "kinematic_base"
+   ],
+   "edge_ghosts": [
+    "specimen_riser",
+    "atline_tip_holder",
+    "atline_load_cell_1n",
+    "atline_column",
+    "lens_mount",
+    "atline_collimator",
+    "backlight_mount"
+   ],
+   "mates": [
+    "specimen_riser",
+    "kinematic_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 942,
+   "meets_targets": true,
+   "count": 1
+  },
+  {
+   "step": 37,
+   "kind": "fit",
+   "title": "Set a specimen carrier on the base",
+   "active": [
+    "specimen_carrier",
+    "substrate_atline",
+    "forest_atline"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "specimen_riser",
+    "atline_load_cell_1n",
+    "screw_cell_atline",
+    "atline_cell_bracket",
+    "screw_laser_2",
+    "atline_column",
+    "atline_collimator",
+    "backlight_mount",
+    "backlight_cap"
+   ],
+   "mates": [
+    "kinematic_base",
+    "screw_kb_base",
+    "atline_punch"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 866,
+   "meets_targets": true
+  },
+  {
+   "step": 38,
+   "kind": "fit",
+   "title": "Set the three-point bend fixture beside it",
+   "active": [
+    "bend_fixture",
+    "bend_rollers",
+    "bend_foil",
+    "forest_bend"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "atline_lens",
+    "lens_mount"
+   ],
+   "mates": [
+    "atline_base"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 30,
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The at-line indenter, ready for its first specimen"
+  }
+ ],
+ "source": "design/mechanical/cad/model.py (build_atline)",
+ "decision": "DEC-524",
+ "steps_meeting_targets": "37 of 38"
+}

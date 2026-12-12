@@ -129,7 +129,17 @@ def main(quick: bool) -> dict:
              "Star pattern in small steps until the flanges meet", focus=top_bolts + ["viewport_top"],
              prefer=(240, 40), margin=1.4)
 
-    # ---------------------------------------------------------------- camera: post stack, filter cell, lens
+    # ---------------------------------------------------------------- camera port: filters, before the post stack
+    c.show(["filter_cell"], state="plain")
+    c.fit(["bandpass_filter", "kg3_filter"], (-1, 0, 0), 40, "Load the filter cell",
+          "470 nm bandpass first, then the KG3 heat-absorbing glass",
+          "The KG3 faces the cell and takes the infrared off", focus=["filter_cell"], prefer=(200, 25),
+          margin=1.8)
+    cc = c.center(["retaining_ring"])
+    c.fit(["retaining_ring"], (-1, 0, 0), 30, "Lock the filters in", "SM2 retaining ring · SM2 spanner wrench",
+          focus=["filter_cell"], prefer=(185, 15), spread=40, margin=1.8, spin=((1, 0, 0), cc, 360))
+
+    # ---------------------------------------------------------------- camera: post stack, lens, camera
     c.fit(["base_cam"], (0, 0, -1), 60, "Set the camera's base on the deck", "Thorlabs BA2 mounting base",
           "Deck taps 25.4 mm either side of the optical axis", focus=["base_cam"], prefer=(225, 30), margin=1.6)
     c.fasten(["deck_screw_cam_1", "deck_screw_cam_2"], [], (0, 0, -1), "Bolt the base down",
@@ -142,14 +152,6 @@ def main(quick: bool) -> dict:
           "1/2 in. post, inverted; a 1/4-20 set screw joins it to the clamp",
           "The holder's thumbscrew sets the height", focus=["lens_clamp", "post_holder_cam"], prefer=(225, 25),
           margin=1.2)
-    c.show(["filter_cell"], state="plain")
-    c.fit(["bandpass_filter", "kg3_filter"], (-1, 0, 0), 40, "Load the filter cell",
-          "470 nm bandpass first, then the KG3 heat-absorbing glass",
-          "The KG3 faces the cell and takes the infrared off", focus=["filter_cell"], prefer=(200, 25),
-          margin=1.8)
-    cc = c.center(["retaining_ring"])
-    c.fit(["retaining_ring"], (-1, 0, 0), 30, "Lock the filters in", "SM2 retaining ring · SM2 spanner wrench",
-          focus=["filter_cell"], prefer=(200, 25), margin=1.8, spin=((1, 0, 0), cc, 360))
     cc = c.center(["telecentric_lens"])
     c.fit(["telecentric_lens"], (1, 0, 0), 60, "Thread the lens onto the filter cell",
           "Edmund 0.5x telecentric lens: M46 x 0.75 filter thread",
@@ -170,19 +172,21 @@ def main(quick: bool) -> dict:
              "Two 1/4-20 x 3/4 in. cap screws · 3/16 in. hex key", "Snug; no torque given", focus=["base_bl"],
              prefer=(320, 35), margin=1.6, star=False)
     c.fit(["post_holder_bl", "base_screw_bl", "post_bl"], (0, 0, -1), 100, "Fix the post holder and post",
-          "Thorlabs PH6 and a 1/2 in. post · 3/16 in. hex key", focus=["post_holder_bl", "base_bl"],
-          prefer=(320, 25), margin=1.3)
+          "Thorlabs PH6 and a 1/2 in. post · 3/16 in. hex key",
+          focus=["post_holder_bl", "base_bl", "post_bl"], prefer=(320, 25), margin=1.2)
     cc = c.center(["backlight_bracket"])
     c.fit(["backlight_bracket"], (0, 0, -1), 40, "Screw the bracket onto the post's stud",
-          "Custom 6061 bracket, 8-32 tap for the post's stud", focus=["backlight_bracket", "post_bl"],
-          prefer=(320, 25), margin=1.5, spin=((0, 0, 1), cc, 180))
+          "Custom 6061 bracket, 8-32 tap for the post's stud",
+          focus=["backlight_bracket", "post_bl", "post_holder_bl", "base_bl"], prefer=(320, 25), margin=1.2,
+          spin=((0, 0, 1), cc, 180))
     c.fit(["backlight", "bracket_nut_1", "bracket_nut_2"], (0, 0, -1), 80, "Set the backlight on the bracket",
           "470 nm collimated LED backlight; two M6 nuts slid into its channel",
           focus=["backlight", "backlight_bracket"], prefer=(320, 20), margin=1.2)
     c.fasten(["bracket_screw_1", "bracket_screw_2"], [], (0, 0, 1), "Screw the light to the bracket",
              "Two M6 x 10 cap screws from below · 5 mm hex key",
-             "Slotted counterbores: 6 mm either way to center the light", focus=["backlight_bracket"],
-             prefer=(320, -20), spread=80, margin=1.6, star=False)
+             "Slotted counterbores: 6 mm either way to center the light",
+             focus=["backlight_bracket", "backlight", "bracket_screw_1", "bracket_screw_2"],
+             prefer=(320, -15), spread=60, margin=1.25, star=False)
     c.look(["camera", "telecentric_lens", "viewport_cam", "viewport_bl", "backlight"],
            "Line of sight: backlight, cell, lens, camera", "One axis through both viewports",
            "Focus on the forest by the post's height and the lens clamp", prefer=(250, 15), seconds=2.5,

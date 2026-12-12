@@ -144,8 +144,8 @@ def main(quick: bool) -> dict:
           focus=[h_lid, h_plate], prefer=(240, 25), margin=1.1)
     c.fit(h_carr, (0, 0, -1), 50, "Load carriers into the hotel",
           "One carrier per pocket, long axis along the rows",
-          "The finger reliefs let the V-inserts reach each notch", focus=h_carr + [h_plate], prefer=(240, 45),
-          margin=1.15)
+          "The finger reliefs let the V-inserts reach each notch", focus=h_carr + [h_plate, h_lid],
+          prefer=(240, 45), margin=1.12)
     c.fit([p_plate], (0, 0, -1), 80, "Bolt the transport pod to the ER-FLEX deck",
           "Four M6 x 20 cap screws into the deck's 100 mm M6 grid · 5 mm hex key",
           "Six pockets: a batch rides between stations", focus=[p_plate], prefer=(240, 40), margin=1.3)

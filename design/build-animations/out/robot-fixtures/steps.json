@@ -1,0 +1,361 @@
+{
+ "slug": "robot-fixtures",
+ "name": "Robot fixtures, carriers and racks",
+ "fps": 25,
+ "frames": 1868,
+ "seconds": 74.7,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 968,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Mill the fingers and inserts; bend the camera bracket",
+   "active": [
+    "finger_px",
+    "finger_mx",
+    "insert_px",
+    "insert_mx",
+    "camera_bracket"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Bolt the coupling to the UR12e's tool flange",
+   "active": [
+    "coupling"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fit",
+   "title": "Set the Hand-E on the coupling",
+   "active": [
+    "hand_e"
+   ],
+   "part": 0.991,
+   "mate": 1.0,
+   "part_before_ghosts": 0.991,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "coupling"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 277,
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Screw a finger onto each rack",
+   "active": [
+    "finger_px",
+    "finger_mx"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "hand_e"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 249,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fit",
+   "title": "Fix a PEEK V-insert in each finger",
+   "active": [
+    "insert_px",
+    "insert_mx"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.751,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "finger_mx",
+    "finger_px"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "finger_px",
+    "finger_mx"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 777,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Screw the camera bracket to the Hand-E",
+   "active": [
+    "camera_bracket"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "hand_e"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 288,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Screw the depth camera onto the bracket",
+   "active": [
+    "d405"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "camera_bracket"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 315,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Grip a carrier by its side notches",
+   "active": [
+    "carrier_grip"
+   ],
+   "part": 0.972,
+   "mate": 1.0,
+   "part_before_ghosts": 0.941,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "insert_px"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "finger_px",
+    "finger_mx",
+    "insert_px",
+    "insert_mx"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 555,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "stock",
+   "title": "Machine the hotel and pod plates",
+   "active": [
+    "hotel_plate",
+    "pod_plate"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Bolt the sample hotel to the bench",
+   "active": [
+    "hotel_plate"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fit",
+   "title": "Hang the hotel's lid on its hinges",
+   "active": [
+    "hotel_lid"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Load carriers into the hotel",
+   "active": [
+    "carrier_h0",
+    "carrier_h1",
+    "carrier_h2",
+    "carrier_h3",
+    "carrier_h4",
+    "carrier_h5",
+    "carrier_h6",
+    "carrier_h7",
+    "carrier_h8",
+    "carrier_h9",
+    "carrier_h10",
+    "carrier_h11"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "hotel_plate"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 327,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Bolt the transport pod to the ER-FLEX deck",
+   "active": [
+    "pod_plate"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 14,
+   "kind": "fit",
+   "title": "Load carriers into the pod",
+   "active": [
+    "carrier_p0",
+    "carrier_p1",
+    "carrier_p2",
+    "carrier_p3",
+    "carrier_p4",
+    "carrier_p5"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "pod_plate"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 456,
+   "meets_targets": true
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Hinge the pod's lid on its long edge",
+   "active": [
+    "pod_lid"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "stock",
+   "title": "Etch an AprilTag fiducial for each station",
+   "active": [
+    "fiducial"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "stock",
+   "title": "Cut and bend a VL-marker for each docking spot",
+   "active": [
+    "vl_marker"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "Fixtures, carriers and racks, ready for the cell"
+  }
+ ],
+ "source": "design/robotics/cad/parts/*/build.py; design/robotics/cad/model.py (end effector)",
+ "instructions": "joints and screws as each part's build.py states them",
+ "steps_meeting_targets": "17 of 17"
+}
