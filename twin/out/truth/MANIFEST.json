@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:36:56Z",
-  "git_commit": "d86db6f535c90e56c8eb4cacf32dfc6795c6eb87",
+  "generated_utc": "2026-12-12T23:38:56Z",
+  "git_commit": "4f5958d6459243700999dd908bdf4978d19a97ce",
   "git_dirty": false,
   "sources": [
     "twin/truth.py",
@@ -33,8 +33,8 @@
     },
     {
       "path": "calibration.md",
-      "bytes": 23298,
-      "sha256": "a70c8a5bbf2d9ba9a7a65ccafad88b5782a5e80154063a19fe198fc4d43c3695"
+      "bytes": 23396,
+      "sha256": "70a6aaeaacb1408dc572e664550afa4adcaf4862f7ffa4213f7af2a690b9d849"
     },
     {
       "path": "calibration_mech_points.csv",
