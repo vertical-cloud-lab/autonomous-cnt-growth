@@ -253,19 +253,136 @@ def nut_and_ferrules(s: float, advance: float = 0.0, nut_kw: dict | None = None)
 
 def tube_port(s: float, axis=(0, 0, 1), origin=(0, 0, 0), face: float = BODY_FACE, advance: float = 0.0,
               bore: float = BORE, depth: float = 30.0, relief_r: float = RELIEF_R, runout: float = THREAD_RUNOUT,
-              lead_in: float | None = None, nut_kw: dict | None = None):
+              lead_in: float | None = None, nut_kw: dict | None = None, threads: bool = False):
     """(body stub, bore cut, nut+ferrules) for a port whose stop is `s` along `axis` from `origin`; the body's
     hex or block face toward this port is `face` mm from the stop (negative: behind it). `depth` is how far
     the flow bore runs past the stop: a branch bore ends at the run's axis (s), not through the far wall.
     `relief_r`, `runout`, `lead_in` (port_body) and `nut_kw` (nut) let a part whose maker's file gives them
-    pass its own; the defaults are the p. 17 art and the catalog."""
-    parts = [port_body(s, face, relief_r, runout, lead_in), port_bore(s, depth_below=depth, bore=bore),
-             nut_and_ferrules(s, advance, nut_kw)]
+    pass its own; the defaults are the p. 17 art and the catalog. threads=True draws the stub's and the nut's
+    7/16-20 threads as right-hand helices (port_body_helix, nut_helix) instead of rings."""
+    if threads:
+        n = nut(s, advance, **(nut_kw or {}))
+        parts = [port_body_helix(s, face, relief_r, runout, lead_in), port_bore(s, depth_below=depth, bore=bore),
+                 cq.Compound.makeCompound([nut_helix(n, s, advance)] + ferrules(s, advance, n))]
+    else:
+        parts = [port_body(s, face, relief_r, runout, lead_in), port_bore(s, depth_below=depth, bore=bore),
+                 nut_and_ferrules(s, advance, nut_kw)]
     out = []
     for p in parts:
         q = _rot_to(p, axis)
         out.append(q.translate(cq.Vector(*origin)))
     return out
+
+
+# ------------------------------------------------------------------------------------------------ helical threads
+# threads=True: the rings' own profile carried along a right-hand helix (cad/library/standards/threads.py), as
+# SS-400-3's build.py first drew it. Crest flat P/8 and 60 deg flanks; crest on the UNF-2A major and root on the 2A
+# minor (body), crest on the 2B minor and root on the 2B major (nut). Phase: the rings' crests where the helix crosses
+# the port's local +X (the phase is a free choice: none of these parts has a maker's file to fit it to). The nut's
+# root flats sit on the body's helix, so its ridges stay half a pitch from the body's crests wherever it is turned to.
+def threads_module():
+    """cad/library/standards/threads.py, imported only when a part asks for threads (the default builds never load it)."""
+    from pathlib import Path
+    std = str(Path(__file__).resolve().parents[1] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import threads
+    return threads
+
+
+def thread_forms(pitch: float, ext: tuple, int_: tuple):
+    """threads.Form pair (external, internal) for a Swagelok nut thread drawn as its rings are: crest flat P/8, 60 deg,
+    external crest and root on ext = (major_r, minor_r), internal crest and root on int_ = (minor_r, major_r)."""
+    TH = threads_module()
+    e = TH.Form(pitch, 2 * ext[0], pitch / 8, pitch / 8).with_depth(ext[0] - ext[1])
+    i = TH.Form(pitch, 2 * int_[1], pitch / 8, pitch / 8, external=False).with_depth(int_[1] - int_[0])
+    return e, i
+
+
+def _forms_7_16():
+    return thread_forms(PITCH, (EXT_MAJOR_R, EXT_MINOR_R), (INT_MINOR_R, INT_MAJOR_R))
+
+
+def port_body_helix(s: float, face: float = BODY_FACE, relief_r: float = RELIEF_R, runout: float = THREAD_RUNOUT,
+                    lead_in: float | None = None) -> cq.Shape:
+    """port_body(...) with a helical 7/16-20 thread in place of the rings: the stub drawn at the major diameter from
+    the thread's start, the groove cut, then the same 45 deg end chamfer and (with `lead_in`) lead-in clips."""
+    TH = threads_module()
+    ext, _ = _forms_7_16()
+    big, r_end = 12.0, EXT_MINOR_R - 0.1
+    z_end = s + SOCKET_L
+    plain = revolve([(s + face - 0.6, 0.0), (s + face - 0.6, relief_r), (s + runout - 0.3, relief_r),
+                     (s + runout, EXT_MINOR_R), (s + runout, EXT_MAJOR_R), (z_end, EXT_MAJOR_R), (z_end, 0.0)])
+    # the groove reaches no deeper than the minor radius, so running it past both ends cuts nothing more there
+    phase = round((s + EXT_PHASE) % PITCH, 6)
+    out = plain.cut(TH.external_cutter(ext, round(s + runout, 6), round(z_end, 6), phase, "right", limit=False))
+    out = out.intersect(revolve([(s + face - 1.0, 0.0), (s + face - 1.0, big), (z_end - (big - r_end), big),
+                                 (z_end, r_end), (z_end, 0.0)]))
+    if lead_in is not None:
+        z0, r0 = s + lead_in, relief_r + 1e-3
+        out = out.intersect(revolve([(s + face - 1.0, 0.0), (s + face - 1.0, r0), (z0, r0), (z0 + big - r0, big),
+                                     (z_end + 1.0, big), (z_end + 1.0, 0.0)]))
+    return out.clean()
+
+
+def nut_helix(n: cq.Shape, s: float, advance: float = 0.0) -> cq.Shape:
+    """A nut(s, advance, ...) solid with its rings filled back to the minor diameter, the entry countersink cut again,
+    and the helical 7/16-20 groove cut from the front face to the last ridge (NUT_THREAD_END)."""
+    TH = threads_module()
+    _, inn = _forms_7_16()
+    f, z_end = s + NUT_FRONT - advance, s + NUT_THREAD_END - advance
+    out = n.fuse(TH.annulus(INT_MINOR_R, INT_MAJOR_R + 0.05, f, z_end))
+    out = out.cut(zcone(2 * INT_MAJOR_R + 0.2, 2 * INT_MINOR_R, f - 0.01, 0.55))
+    phase = round((s + EXT_PHASE) % PITCH, 6)
+    return out.cut(TH.internal_cutter(inn, round(f - 1.0, 6), round(z_end, 6), phase, "right")).clean()
+
+
+def ext_thread_helix(z_lo: float, z_hi: float, z_phase: float) -> cq.Shape:
+    """ext_thread(z_lo, z_hi, z_phase) as a right-hand helix: the major cylinder, the groove (crests at z_phase + k P
+    where the helix crosses +X), and the same 45 deg end clips down to just under the minor radius."""
+    TH = threads_module()
+    ext, _ = _forms_7_16()
+    r0 = EXT_MINOR_R - 0.1
+    rise = min(1.5, (z_hi - z_lo) / 2 - 0.01)
+    clip = revolve([(z_lo, 0.0), (z_lo, r0), (z_lo + rise, r0 + rise), (z_hi - rise, r0 + rise), (z_hi, r0),
+                    (z_hi, 0.0)])
+    plain = zcyl(2 * EXT_MAJOR_R, z_lo, z_hi - z_lo)
+    g = TH.external_cutter(ext, round(z_lo, 6), round(z_hi, 6), round(z_phase % PITCH, 6), "right", limit=False)
+    return plain.cut(g).intersect(clip).clean()
+
+
+def locknut_helix(af: float, z0: float, t: float, z_phase: float) -> cq.Shape:
+    """locknut(af, z0, t, z_phase) with a right-hand helical 7/16-20 thread: root flats on the external thread's helix
+    (crests at z_phase), so the ridges sit half a pitch from its crests."""
+    TH = threads_module()
+    _, inn = _forms_7_16()
+    out = body_hex(af, z0, z0 + t).cut(zcyl(2 * INT_MINOR_R, z0 - 1.0, t + 2.0))
+    out = out.cut(TH.internal_cutter(inn, round(z0 - 1.0, 6), round(z0 + t + 1.0, 6), round(z_phase % PITCH, 6),
+                                     "right"))
+    for k in (zcone(2 * INT_MAJOR_R + 0.2, 2 * INT_MINOR_R, z0 - 0.01, 0.55),
+              zcone(2 * INT_MINOR_R, 2 * INT_MAJOR_R + 0.2, z0 + t - 0.54, 0.55)):
+        out = out.cut(k)
+    return out.clean()
+
+
+def npt_male_helix(length: float = 0.392 * IN, e0: float = 0.36351, tpi: float = 27.0, phase: float = 0.0,
+                   chamfer: float = 0.35) -> cq.Shape:
+    """1/8-27 NPT male thread along -Z from z = 0 (large end) to z = -length (small end, the thread's end) as a
+    right-hand tapered helix (threads.tapered_external_cutter): ASME B1.20.1 basic form (60 deg, flanks square to the
+    axis, h = 0.8 P, flats 0.038 P), pitch diameter e0 in. at the small end, 1:16 taper on the diameter, complete
+    threads over the whole length (the standard's vanish and imperfect threads past L2 are not drawn), and a 45 deg
+    chamfer at the small end from `chamfer` mm under the minor diameter. `phase`: the crests' axial position, mod P,
+    where the helix crosses +X, measured from the small end toward the large end."""
+    TH = threads_module()
+    f = TH.npt(tpi, e0)
+    tz = 1 / 32
+    r_maj = lambda z: f.major / 2 + z * tz          # noqa: E731  z from the small end
+    blank = cq.Solid.makeCone(r_maj(0.0), r_maj(length), length, cq.Vector(0, 0, 0))
+    g = TH.tapered_external_cutter(f, 0.0, 0.0, round(length, 6), round(phase % f.pitch, 6), "right")
+    r_end, big = f.minor / 2 - chamfer, 12.0
+    clip = revolve([(0.0, 0.0), (0.0, r_end), (big - r_end, big), (length + 1.0, big), (length + 1.0, 0.0)])
+    th = blank.cut(g).intersect(clip)
+    return th.translate(cq.Vector(0, 0, -length)).clean()
 
 
 def port_datum(s: float, axis, origin=(0, 0, 0), kind: str = "swagelok-1/4", face: float = BODY_FACE) -> dict:

@@ -12,7 +12,9 @@ and the thread starts with a 45 deg lead-in there (the shared joint's relief, 4.
 is the p. 17 art's). Where the file contradicts the catalog, the default keeps the catalog: the nut is SS-402-1's
 9/16 in. hex (the file's hex is 0.064 mm smaller across flats, its collar matches its hex and its chamfers are
 shorter). drawing(nut="cad") is the CAD-true variant the fidelity checks compare (part.yaml build_kwargs); the
-assembly uses the default.
+assembly uses the default. drawing(threads=True) draws the body's and the nuts' 7/16-20 threads as helices
+(cad/library/standards/threads.py) on the same diameters and 60 deg form as the shared joint's rings; the checks keep
+the rings, since Swagelok's file draws each thread as a plain cylinder.
 Frame: run along X (ports 'a' at -X, 'b' at +X), branch 'c' along +Z, body flats normal to Y. Units: mm.
 
     python build.py --step /tmp/SS-400-3.step --render render.png
@@ -26,7 +28,9 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parents[1] / "standards"))
 import _swagelok as S  # noqa: E402
+import threads as TH  # noqa: E402
 
 A = 2.12 * S.IN          # end to end, nuts finger-tight
 AX = 1.06 * S.IN         # center to branch nut back face
@@ -39,6 +43,16 @@ RELIEF_R = 4.477         # thread relief radius (Swagelok's STEP, issue 50; the 
 RUNOUT = 0.3             # the relief runs to the stop's plane (z = RUNOUT - 0.3 = 0) and the thread starts here
 LEAD_IN = 0.0            # 45 deg thread lead-in rising from the relief at the stop's plane (Swagelok's STEP)
 AXES = {"a": (-1, 0, 0), "b": (1, 0, 0), "c": (0, 0, 1)}
+
+# threads=True: the rings' own profile carried along a helix (right hand). Crest flat P/8 and 60 deg flanks, crest on
+# the UNF-2A major and root on the 2A minor (body), crest on the 2B minor and root on the 2B major (nut), as
+# _swagelok.thread_profile draws them. Phase: the rings' crests (EXT_PHASE from the stop) where each port's helix
+# crosses its local +X; the nut's root flats sit on the same helix, so the nut's ridges stay half a pitch from the
+# body's crests wherever it is turned to.
+EXT_FORM = TH.Form(S.PITCH, 2 * S.EXT_MAJOR_R, S.PITCH / 8, S.PITCH / 8).with_depth(S.EXT_MAJOR_R - S.EXT_MINOR_R)
+INT_FORM = TH.Form(S.PITCH, 2 * S.INT_MAJOR_R, S.PITCH / 8, S.PITCH / 8, external=False).with_depth(
+    S.INT_MAJOR_R - S.INT_MINOR_R)
+PHASE = round((STOP + S.EXT_PHASE) % S.PITCH, 6)
 
 
 def _body():
@@ -53,14 +67,51 @@ def ports():
     return {k: S.port_datum(STOP, ax, face=FACE) for k, ax in AXES.items()}
 
 
-def drawing(advance: float = 0.0, nut: str = "catalog") -> cq.Workplane:
+def _stub_helix(s: float) -> cq.Shape:
+    """S.port_body(s, FACE, RELIEF_R, RUNOUT, LEAD_IN) with a helical thread in place of the rings: the stub drawn at
+    the major diameter from the thread's start, the groove cut, then the same 45 deg end chamfer and lead-in clips."""
+    big, r_end = 12.0, S.EXT_MINOR_R - 0.1
+    z_end = s + S.SOCKET_L
+    plain = S.revolve([(s + FACE - 0.6, 0.0), (s + FACE - 0.6, RELIEF_R), (s + RUNOUT - 0.3, RELIEF_R),
+                       (s + RUNOUT, S.EXT_MINOR_R), (s + RUNOUT, S.EXT_MAJOR_R), (z_end, S.EXT_MAJOR_R), (z_end, 0.0)])
+    # the groove reaches no deeper than the minor radius, so running it on past both ends cuts nothing more there
+    out = plain.cut(TH.external_cutter(EXT_FORM, s + RUNOUT, z_end, PHASE, "right", limit=False))
+    out = out.intersect(S.revolve([(s + FACE - 1.0, 0.0), (s + FACE - 1.0, big), (z_end - (big - r_end), big),
+                                   (z_end, r_end), (z_end, 0.0)]))
+    z0, r0 = s + LEAD_IN, RELIEF_R + 1e-3
+    return out.intersect(S.revolve([(s + FACE - 1.0, 0.0), (s + FACE - 1.0, r0), (z0, r0), (z0 + big - r0, big),
+                                    (z_end + 1.0, big), (z_end + 1.0, 0.0)])).clean()
+
+
+def _nut_helix(n: cq.Shape, s: float, advance: float) -> cq.Shape:
+    """S.nut's solid with its rings filled back to the minor diameter, the entry countersink cut again, and the
+    helical groove cut from the front face to the last ridge (S.NUT_THREAD_END)."""
+    f, z_end = s + S.NUT_FRONT - advance, s + S.NUT_THREAD_END - advance
+    out = n.fuse(TH.annulus(S.INT_MINOR_R, S.INT_MAJOR_R + 0.05, f, z_end))
+    out = out.cut(S.zcone(2 * S.INT_MAJOR_R + 0.2, 2 * S.INT_MINOR_R, f - 0.01, 0.55))
+    return out.cut(TH.internal_cutter(INT_FORM, round(f - 1.0, 6), round(z_end, 6), PHASE, "right")).clean()
+
+
+def _port_helix(ax, advance: float, kw: dict | None, depth: float):
+    """S.tube_port(...) for this part, with helical threads on the stub and the nut."""
+    n = S.nut(STOP, advance, **(kw or {}))
+    nf = cq.Compound.makeCompound([_nut_helix(n, STOP, advance)] + S.ferrules(STOP, advance, n))
+    parts = [_stub_helix(STOP), S.port_bore(STOP, depth_below=depth), nf]
+    return [S._rot_to(p, ax) for p in parts]
+
+
+def drawing(advance: float = 0.0, nut: str = "catalog", threads: bool = False) -> cq.Workplane:
     """nut: "catalog" (SS-402-1, 9/16 in. hex; the default and what the assembly uses) or "cad" (as Swagelok's
-    STEP draws it, for the fidelity checks)."""
+    STEP draws it, for the fidelity checks). threads: helical 7/16-20 threads on the body and the nuts instead of
+    the default 60 deg rings (much heavier; for close-ups and fit checks)."""
     kw = {"catalog": None, "cad": S.NUT_CAD}[nut]
     # the branch bore stops at the run's axis: the far wall under it is solid (p. 40 cutaway)
-    ps = [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP if k == "c" else 30.0, relief_r=RELIEF_R,
-                      runout=RUNOUT, lead_in=LEAD_IN, nut_kw=kw)
-          for k, ax in AXES.items()]
+    if threads:
+        ps = [_port_helix(ax, advance, kw, STOP if k == "c" else 30.0) for k, ax in AXES.items()]
+    else:
+        ps = [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP if k == "c" else 30.0,
+                          relief_r=RELIEF_R, runout=RUNOUT, lead_in=LEAD_IN, nut_kw=kw)
+              for k, ax in AXES.items()]
     return cq.Workplane().add(S.assemble(_body(), ps))
 
 

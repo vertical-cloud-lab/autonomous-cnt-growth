@@ -7,7 +7,7 @@ the drawing; issue 48) and drawn by mcmaster-carr/_bhcs.py. One builder serves e
 
     92095A226  M6 x 12   92095A240  M6 x 20   92095A242  M6 x 25
 
-The thread is drawn as a 6.0 mm cylinder (major diameter), so it touches the 6.0 mm holes drawn in the
+By default the thread is drawn as a 6.0 mm cylinder (major diameter), so it touches the 6.0 mm holes drawn in the
 T-nuts and tapped parts without overlapping them.
 
 Local frame: head on top, bearing face at z = 0, shank along -Z to z = -length.
@@ -25,8 +25,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "standards"))
 import _bhcs  # noqa: E402
 import libcad  # noqa: E402
+import threads as TH  # noqa: E402
 
 HEAD_D, HEAD_H, SOCKET_AF, D = 10.5, 3.3, 4.0, 6.0   # McMaster table (head) and ISO 7380 (socket)
 # McMaster's STEP (issue 48): a 0.495 mm cylindrical rim, then a spherical dome to a 6.0 mm flat top; the socket 2.31
@@ -43,12 +45,26 @@ def solid(length: float = 12.0) -> cq.Solid:
     return _CACHE[key]
 
 
-def drawing(length: float = 12.0) -> cq.Workplane:
-    return cq.Workplane("XY").newObject([solid(length)])
+# The thread (threads=True; cad/library/standards/THREADS.md): M6 x 1 right hand in McMaster's form (crest and root
+# flats P/8, depth 3H/4, 60 degrees), its phase (the same in every length's STEP) and the run-out fitted to McMaster's
+# STEP: a plain neck 0.5 mm long under the head, then the groove's floor along a 45 degree cone
+THREAD = TH.mcmaster_external(D, 1.0)
+PHASE = 0.5625                       # mm along +Z: the middle of the crest flat where the thread crosses +X
+NECK = 0.5
+RUNOUT = (-(NECK + D / 2), 45.0, 1)    # (z_apex, half angle, widens toward +Z)
 
 
-def build(source: str = "auto", length: float = 12.0):
-    return libcad.choose(HERE, lambda: drawing(length), source)
+def drawing(length: float = 12.0, threads: bool = False) -> cq.Workplane:
+    s = solid(length)
+    if threads:
+        s = TH.cut(s, TH.external_cutter(THREAD, -length, 0.0, PHASE, "right", runout=RUNOUT, limit=False))
+    return cq.Workplane("XY").newObject([s])
+
+
+def build(source: str = "auto", length: float = 12.0, threads: bool = False):
+    """threads=False (default): the shank at the major diameter, light enough for assemblies; True: the helical
+    thread."""
+    return libcad.choose(HERE, lambda: drawing(length, threads), source)
 
 
 def datums(length: float = 12.0) -> dict:
