@@ -138,16 +138,16 @@ With `Config(record_events=True)`, `Facility.events` holds one `dict` per bookin
 | Field | Type | Meaning |
 |---|---|---|
 | `t0_h`, `t1_h` | float | start and end (hours from day 0) |
-| `station` | str | `growth`, `indenter`, `metrology`, `evaporator`, `sem`, `robot`, `person`, `furnace` (conventional) |
+| `station` | str | `growth`, `indenter`, `metrology`, `evaporator`, `sem`, `robot`, `person`, `gas` (cylinder changes), `cleanroom` or `bench` (coupon batches), `furnace` (conventional) |
 | `unit` | int | which unit of the station (growth cell number) |
-| `what` | str | `purge`, `heat`, `reduce`, `grow`, `cool`, `indent`, `indent+cyclic`, `measure_film`, `evaporate`, `image`, `transfer_S1`, `transfer_S2`, `transfer_S3`, `transfer_S4`, `transfer_to_hotel`, `fetch_for_test`, `evaporator_load`, `evaporator_unload`, `selftest`, `leaktest`, `maintain`, `signoff`, or a person's task |
+| `what` | str | `run` (one summary record a run, carrying its gas, energy and coupon; `fault` set if it was lost), `fault`, `make_coupons`, `cylinder_change`, `purge`, `heat`, `reduce`, `grow`, `cool`, `indent`, `indent+cyclic`, `measure_film`, `evaporate`, `image`, `transfer_S1`, `transfer_S2`, `transfer_S3`, `transfer_S4`, `transfer_to_hotel`, `fetch_for_test`, `evaporator_load`, `evaporator_unload`, `selftest`, `leaktest`, `maintain`, `signoff`, or a person's task |
 | `run_id` | int or None | the run it served |
 | `person` | dict or None | `dict(skill, task, minutes)`; `task` is a category of section 5 |
 | `wait_h` | float | time it waited (decision windows) |
-| `fault` | str or None | maintenance id (`MT-xx`) for `maintain` |
+| `fault` | str or None | fault mode (`F01`..`F19`, `R00` for a recipe fault) or maintenance id (`MT-xx`) |
 | `use` | dict or None | consumption (section 5) |
 
-Busy hours by station and day are always kept (`Facility.ledger.busy`), events or not. **Decision windows**
+Busy hours by station and day are always kept (`Facility.ledger.busy`), events or not; summary records (`run`, `fault`, `make_coupons`, `cylinder_change`) don't count as busy time. `twin/records.py` turns the events into child 3's per-event records (twin/ECON.md on `claude/twin-econ`): `econ_records(facility)`; samples are in `twin/out/records/`. **Decision windows**
 (ported from byu-vcl round 5's `DECISIONS`): the staffed-morning review (operations H02: 8:30, 30 min),
 a weekly meeting (Friday 13:00, nominal) and the sign-off of requests outside `Config.approved_box` at the
 next review at least 2 h after they were proposed. The conventional lab picks its recipes at a 13:00

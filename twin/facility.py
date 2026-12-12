@@ -347,10 +347,13 @@ class Facility:
         else:
             c_["next_fail"][m["id"]] = None
 
-    def _event(self, t0, t1, station, what, run_id=None, unit=0, person=None, wait_h=0.0, fault=None, use=None):
+    def _event(self, t0, t1, station, what, run_id=None, unit=0, person=None, wait_h=0.0, fault=None, use=None,
+               busy=True):
+        """Every booking and every consumption goes through here: the ledger always, the event list if recorded.
+        ``busy=False`` for summary records (a whole run, a fault, a delivery) whose time is not a station's work."""
         if use:
             self.ledger.add(t0, use)
-        if station not in ("person",):
+        if busy and station not in ("person",):
             self.ledger.busy_add(station, t0, t1)
         if self.events is not None:
             self.events.append(dict(t0_h=round(t0, 4), t1_h=round(t1, 4), station=station, unit=unit, what=what,
@@ -572,7 +575,8 @@ class Facility:
                 self.cabinet["bare"] += nb
                 use = dict(wafers=c["wafers_per_batch"], coupons_produced=dict(bare=nb))
             self._ptask(t, c["person_min_per_batch"], c["task"], c["skill"], "prep")
-            self.ledger.add(t, use)
+            self._event(t, t, "cleanroom" if self.cfg.coupon_route == "cleanroom" else "bench", "make_coupons",
+                        use=use, busy=False)
             self.n["coupon_batches"] += 1
             self.n["coupons_made"] += nb
 
@@ -673,7 +677,7 @@ class Facility:
         self.cylinders[g] += 1
         self.gas_left[g] = min(self.gas_left[g] + v["usable_L"], v["usable_L"] * v["connected"])
         self._ptask(t, v["change_min"], f"gas cylinder change ({g})", "trained operator (gas)", "maintain")
-        self.ledger.add(t, dict(cylinders={g: 1.0}))
+        self._event(t, t, "gas", "cylinder_change", use=dict(cylinders={g: 1.0}), busy=False)
         for c_ in self.cells:
             c_["need_leaktest"] = True
 
@@ -903,8 +907,10 @@ class Facility:
         self._state(k, t0 + wait_robot, env.now, "growth run" if aborted is None else "growth run (aborted by a fault)")
         frac = 1.0 if aborted is None else min(1.0, run_h / max(T, 1e-6))
         route = "made_evaporator" if self.cfg.coupon_route == "evaporator" else "made_cleanroom"
-        self.ledger.add(t0, dict(gas_sL={GAS_KEY[g]: v * frac for g, v in gas.items()}, energy_kWh=energy,
-                                 coupons={route: 1.0}, carrier=1.0))
+        self._event(t0, env.now, "growth", "run", run_id=rid, unit=k, busy=False,
+                    fault=None if aborted is None else aborted["id"],
+                    use=dict(gas_sL={GAS_KEY[g]: v * frac for g, v in gas.items()}, energy_kWh=energy,
+                             coupons={route: 1.0}, carrier=1.0))
         c_["runs"] += 1
         if aborted is not None:
             self.n["runs_aborted"] += 1
@@ -1138,7 +1144,8 @@ class Facility:
         self._ptask(s, sum(m["repair_min"]) / 2, f"repair: {m['name']}", m["skill"], "repair")
         self.indenter_down_until = max(self.indenter_down_until, fin)
         self.parts_usd[m["id"]] += rr.uniform(*m["parts_usd"])
-        self.ledger.add(t, dict(parts=[(m["id"], 1.0)]))
+        self._event(t, fin, "indenter", "fault", fault=m["id"], busy=False,
+                    use=dict(parts=[(m["id"], 1.0)]) if m.get("needs_part") else None)
         self._draw_next(c_, m)
 
     def fault(self, c_, m, tf, idle=False):
@@ -1157,6 +1164,7 @@ class Facility:
                 yield env.timeout(end - t)
                 self.down_by_mode[m["id"]] += end - t
             self.n["auto_recoveries"] += 1
+            self._event(t, max(end, t), "growth", "fault", unit=k, fault=m["id"], busy=False)
             if m["id"] != "R00":
                 self._draw_next(c_, m)
             return
@@ -1172,6 +1180,7 @@ class Facility:
                 self.shared_hold_until = max(self.shared_hold_until, fin)
             yield env.timeout(max(fin - t, 1e-3))
             self.down_by_mode[m["id"]] += env.now - t_start
+            self._event(t_start, env.now, "growth", "fault", unit=k, fault=m["id"], busy=False)
             self._draw_next(c_, m)
             return
         arr = self.response(tf)
@@ -1204,8 +1213,8 @@ class Facility:
             yield env.timeout(m["after_min"] / 60.0)
         self.down_by_mode[m["id"]] += env.now - t_start
         self.parts_usd[m["id"]] += rr.uniform(*m["parts_usd"])
-        if m.get("needs_part"):
-            self.ledger.add(env.now, dict(parts=[(m["id"], 1.0)]))
+        self._event(t_start, env.now, "growth", "fault", unit=k, fault=m["id"], busy=False,
+                    use=dict(parts=[(m["id"], 1.0)]) if m.get("needs_part") else None)
         self._draw_next(c_, m)
 
     # ------------------------------------------------------------------------------------------ maintenance

@@ -20,7 +20,7 @@ from twin.calendar import check_against_operations  # noqa: E402
 from twin.campaign import run_one  # noqa: E402
 
 EVENT_FIELDS = {"t0_h", "t1_h", "station", "unit", "what", "run_id", "person", "wait_h", "fault", "use"}
-STATIONS = {"hotel", "growth", "indenter", "metrology", "evaporator", "sem", "robot", "person", "cleanroom",
+STATIONS = {"hotel", "growth", "indenter", "metrology", "evaporator", "sem", "robot", "person", "cleanroom", "gas", "bench",
             "furnace"}
 
 
