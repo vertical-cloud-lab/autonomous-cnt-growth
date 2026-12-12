@@ -77,7 +77,7 @@ def load_faults(path=DATA / "failure_modes.csv"):
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             out.append(dict(
-                id=r["id"], name=r["name"], basis=r["basis"], skill=r["skill"],
+                id=r["id"], name=r["name"], component=r["component"], basis=r["basis"], skill=r["skill"],
                 mean_between=_num(r["mean_between_h"]), prob=_num(r["prob"]),
                 aborts_run=r["aborts_run"] == "1", stops=r["stops"], remote_ok=r["remote_ok"] == "1",
                 auto_frac=float(r["auto_frac"]), auto_min=float(r["auto_min"]),

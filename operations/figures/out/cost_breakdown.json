@@ -1,0 +1,52 @@
+{
+ "title": "A tested forest costs \\$12 to \\$24 to run; bought wafers, gases and supplies are 34 % of it",
+ "tag": "SIMULATED year with stated prices (operations/out/costs.md)",
+ "size": "full",
+ "name": "cost_breakdown",
+ "sources": [
+  {
+   "path": "operations/out/costs.json",
+   "what": "['hotel 72, unattended'].totals, per_forest"
+  }
+ ],
+ "numbers": {
+  "totals": {
+   "consumables bought": [
+    24033,
+    46200
+   ],
+   "consumables made in-house": [
+    12204,
+    33780
+   ],
+   "labor": [
+    22712,
+    31460
+   ],
+   "maintenance parts and service": [
+    9476,
+    22708
+   ],
+   "utilities": [
+    2115,
+    3987
+   ]
+  },
+  "total": [
+   70540,
+   138135
+  ],
+  "per_forest": [
+   12.05,
+   23.59
+  ],
+  "forests": 5854
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "ca29f34",
+ "checks": "pass"
+}

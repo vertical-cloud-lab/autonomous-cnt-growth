@@ -1,0 +1,49 @@
+{
+ "title": "Faults left waiting for a person cost the most: 1,140 h a year, about 1,000 runs",
+ "tag": "SIMULATED: operations model, mean of 200 years",
+ "size": "full",
+ "name": "losses_by_cause",
+ "sources": [
+  {
+   "path": "operations/out/results.json",
+   "what": "scenarios['hotel 72, unattended'].state_h"
+  }
+ ],
+ "numbers": {
+  "a fault waits for a person": {
+   "hours": 1140,
+   "runs": 1000
+  },
+  "a part is on order": {
+   "hours": 378,
+   "runs": 332
+  },
+  "the hotel is empty": {
+   "hours": 45,
+   "runs": 39
+  },
+  "planned maintenance, self-tests, cylinder changes": {
+   "hours": 383,
+   "runs": 336
+  },
+  "repairs and the pump-down after them": {
+   "hours": 108,
+   "runs": 95
+  },
+  "runs stopped by a fault": {
+   "hours": 49,
+   "runs": 43
+  },
+  "runs not allowed (policy)": {
+   "hours": 0,
+   "runs": 0
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "ca29f34",
+ "checks": "pass"
+}

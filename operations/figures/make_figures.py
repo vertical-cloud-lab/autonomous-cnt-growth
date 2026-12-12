@@ -93,8 +93,8 @@ def fig_hotel_sweep():
     a_pick = sw[str(pick)]["forests_tested"]["mean"]
     title = (f"A {pick}-pocket hotel lasts a weekend and lifts the year from {r100(a24):,} to "
              f"{r100(a_pick):,} tested forests")
-    fig, ax = S.frame(title, "SIMULATED, one-year operations model, 200 years per point; assumptions in operations/data")
-    xmax = 300
+    fig, ax = S.frame(title, "SIMULATED: one-year operations model, 200 years per point")
+    xmax = 144
     keep = [i for i, x in enumerate(xs) if x <= xmax]
     X = np.array(xs)[keep]
     ax.fill_between(X, lo[keep], hi[keep], color=S.FAINT, lw=0)
@@ -102,7 +102,7 @@ def fig_hotel_sweep():
     ax.plot(X, mw[keep], color=S.GRAY, lw=S.LW)
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, 8000)
-    ax.set_xticks([0, 24, 72, 144, 216, 288])
+    ax.set_xticks([0, 24, 48, 72, 96, 120, 144])
     ax.set_yticks([0, 2000, 4000, 6000, 8000])
     ax.set_yticklabels(["0", "2,000", "4,000", "6,000", "8,000"])
     ax.set_xlabel("Pockets in the sample hotel", fontsize=S.TEXT, color=S.DARK)
@@ -110,9 +110,10 @@ def fig_hotel_sweep():
     S.end_label(ax, X[-1], m[keep][-1] + 450, "nights and weekends", color=S.EMPH, ha="right", dx_px=0)
     S.end_label(ax, X[-1], mw[keep][-1] - 500, "weeknights only", color=S.GRAY, ha="right", dx_px=0)
     ax.axvline(24, color=S.DARK, ls=(0, (6, 4)), lw=S.LW_REF)
-    ax.text(30, 1000, "as drawn: 24", fontsize=S.TEXT, color=S.DARK, ha="left")
-    ax.axvline(n_we, color=S.DARK, ls=(0, (6, 4)), lw=S.LW_REF)
-    ax.text(n_we + 6, 2600, f"a weekend: {n_we}", fontsize=S.TEXT, color=S.DARK, ha="left")
+    ax.text(27, 1000, "as drawn: 24", fontsize=S.TEXT, color=S.DARK, ha="left")
+    ax.axvline(pick, color=S.DARK, ls=(0, (6, 4)), lw=S.LW_REF)
+    ax.text(pick + 3, 2600, f"proposed: {pick}", fontsize=S.TEXT, color=S.DARK, ha="left")
+    ax.text(X[-1], lo[keep][-1] - 150, "9 years in 10", fontsize=S.TEXT, color=S.GRAY, ha="right", va="top")
     save(fig, "hotel_sweep",
          sources=[dict(path="operations/out/results.json", what="hotel_sweep, hotel_sweep_weeknights"),
                   dict(path="operations/out/hotel.json", what="recommend.weekend.pockets")],
@@ -129,14 +130,18 @@ def fig_losses():
     top = items[-1][0]
     fig, ax = S.frame(f"Faults left waiting for a person cost the most: {L[top]['hours']:,.0f} h a year, "
                       f"about {r100(L[top]['runs']):,} runs",
-                      "SIMULATED, one-year operations model, mean of 200 years; fault rates are mostly assumptions",
+                      "SIMULATED: operations model, mean of 200 years",
                       rect=(0.47, 0.16, 0.38, 0.62))
     ys = np.arange(len(items))
     for i, (k, v) in enumerate(items):
         ax.barh(i, v["hours"], color=S.EMPH if k == top else S.LIGHT, height=0.62)
         ax.text(v["hours"] + 25, i, f"{v['hours']:,.0f} h", va="center", fontsize=S.TEXT, color=S.DARK)
+    short = {"a fault waits for a person": "a fault waits for a person", "a part is on order": "a part is on order",
+             "planned maintenance, self-tests, cylinder changes": "maintenance, self-tests, gas",
+             "repairs and the pump-down after them": "repairs", "runs stopped by a fault": "runs cut short",
+             "the hotel is empty": "the hotel is empty", "runs not allowed (policy)": "not allowed to run"}
     ax.set_yticks(ys)
-    ax.set_yticklabels([k for k, _ in items], fontsize=S.TEXT, color=S.DARK)
+    ax.set_yticklabels([short[k] for k, _ in items], fontsize=S.TEXT, color=S.DARK)
     ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(axis="y", length=0)
@@ -156,9 +161,12 @@ def fig_costs():
     tot = c["totals"]
     big = max(cats, key=lambda k: tot[k][1])
     share = (tot[big][0] + tot[big][1]) / (c["total"][0] + c["total"][1])
-    fig, ax = S.frame(f"A tested forest costs ${c['per_forest'][0]:,.0f} to ${c['per_forest'][1]:,.0f} to run; "
-                      f"{big} is {share * 100:.0f} % of it",
-                      "SIMULATED year with stated prices and rates; see operations/out/costs.md",
+    what = {"consumables bought": "bought wafers, gases and supplies", "labor": "labor",
+            "consumables made in-house": "making catalyst films", "maintenance parts and service": "maintenance parts",
+            "utilities": "power and make-up air"}[big]
+    fig, ax = S.frame(f"A tested forest costs \\${c['per_forest'][0]:,.0f} to \\${c['per_forest'][1]:,.0f} to run; "
+                      f"{what} are {share * 100:.0f} % of it",
+                      "SIMULATED year with stated prices (operations/out/costs.md)",
                       rect=(0.40, 0.16, 0.36, 0.62))
     order = sorted(cats, key=lambda k: tot[k][1])
     for i, k in enumerate(order):
@@ -167,7 +175,7 @@ def fig_costs():
         if lo < hi:
             ax.plot([lo, lo], [i - 0.31, i + 0.31], color="white", lw=4)
         ax.text(hi + max(t[1] for t in tot.values()) * 0.02, i,
-                f"${lo / 1000:,.0f}k to ${hi / 1000:,.0f}k", va="center", fontsize=S.TEXT, color=S.DARK)
+                f"\\${lo / 1000:,.0f}k to \\${hi / 1000:,.0f}k a year", va="center", fontsize=S.TEXT, color=S.DARK)
     ax.set_yticks(range(len(order)))
     ax.set_yticklabels([names[k] for k in order], fontsize=S.TEXT, color=S.DARK)
     ax.set_xticks([])
@@ -212,80 +220,147 @@ def pick_week(st, year_start_weekday):
     return min(weeks, key=lambda x: abs(x[0] - med))
 
 
-SHOW = {  # cell states shown, and how
+SHOW = {  # cell states shown, and how (blue: a person is needed or at work)
     "growth run": ("growing", S.LIGHT),
     "waiting for a person (fault)": ("waiting for a person", S.EMPH),
+    "repair by a person": ("repair", S.EMPH),
     "waiting for a part": ("waiting for a part", S.EMPH),
+    "planned maintenance": ("maintenance", S.DARK),
+    "gas cylinder change": ("gas cylinder change", S.DARK),
+    "pump-down, bake and leak test after work": ("pump-down", S.DARK),
     "hotel empty, coupons in stock": ("hotel empty", S.DARK),
     "hotel empty, no coupons made": ("hotel empty", S.DARK),
 }
 
 
-def fig_week(slug="design"):
+SHOW_COLOR = {lab: col for lab, col in SHOW.values()}
+PX_PER_DAY = 0.80 * 1920 / 7      # the week axes are 80 % of a 1920 px frame wide
+
+SHORT = {"restock the hotel (swap carriers)": "restock the hotel",
+         "carrier prep (unbox forest to archive, clean carrier, load coupon)": "prepare carriers",
+         "coupon making (catalyst film, dicing, cleaning)": "make coupons",
+         "morning check (alarms, log, gauges)": "morning check",
+         "data review and next campaign": "review the runs"}
+
+
+def week_data(slug="design"):
     st, pp, hh = load_year(slug)
     run_h, a, monday = pick_week(st, 0)
     b = a + 7 * 1440
-    days = 7
     ppl = [(max(t0, a), min(t1, b), task) for t0, t1, task, k in pp if t1 > a and t0 < b]
-    person_h = sum(t1 - t0 for t0, t1, _ in ppl) / 60
-    people_min = sum(m for (t0, t1, task, k) in pp for m in [t1 - t0] if a <= t0 < b)
-    staffed = 45.0
-    in_staffed = True
-    for t0, t1, _ in ppl:
-        mm = (t0 - a) % 1440
-        if not (480 <= mm <= 1020) or int((t0 - a) // 1440) >= 5:
-            in_staffed = False
+    people_min = sum(t1 - t0 for (t0, t1, task, k) in pp if a <= t0 < b)
+    in_staffed = all(480 <= (t0 - a) % 1440 <= 1020 and int((t0 - a) // 1440) < 5 for t0, t1, _ in ppl)
     runs_week = sum(1 for t0, t1, s in st if s == "growth run" and a <= t0 < b)
-    title = (f"In a typical week the cell runs {runs_week} times; people work {people_min / 60:.0f} h, "
-             f"all between 8 am and 5 pm")
-    fig, ax = S.frame(title, f"SIMULATED week of the operations model (hotel {DP}, nights and weekends allowed)",
-                      rect=(0.17, 0.20, 0.80, 0.56))
-    X = lambda t: (t - a) / 1440.0  # noqa: E731
-    # staffed bands
-    for d in range(5):
-        ax.add_patch(Rectangle((d + 8 / 24, -0.2), 9 / 24, 3.4, color=S.FAINT, lw=0, zorder=0))
-    # lane 2: cell states
-    for t0, t1, s in st:
-        if t1 <= a or t0 >= b or s not in SHOW:
-            continue
-        lab, col = SHOW[s]
-        ax.add_patch(Rectangle((X(max(t0, a)), 1.7), X(min(t1, b)) - X(max(t0, a)), 0.8, color=col, lw=0))
-    # lane 1: people's tasks
-    for t0, t1, task in ppl:
-        w = max(X(t1) - X(t0), 0.012)
-        ax.add_patch(Rectangle((X(t0), 0.4), w, 0.8, color=S.EMPH, lw=0))
-    # hotel stock line (lane 3, scaled)
+    title = (f"A typical week: the cell grows {runs_week} forests; people work {people_min / 60:.0f} h"
+             + (", all between 8 am and 5 pm" if in_staffed else ""))
+    states = [(max(t0, a), min(t1, b), s) for t0, t1, s in st if t1 > a and t0 < b and s in SHOW]
+    # where each state's direct label goes: the middle of its longest stretch (gaps under 30 min merged)
+    stretches = {}
+    for t0, t1, s in sorted(states):
+        lab = SHOW[s][0]
+        L = stretches.setdefault(lab, [])
+        if L and t0 - L[-1][1] < 30:
+            L[-1][1] = t1
+        else:
+            L.append([t0, t1])
+    labels = {}
+    for lab, L in stretches.items():
+        t0, t1 = max(L, key=lambda z: z[1] - z[0])
+        if t1 - t0 >= 120:
+            labels[lab] = (t0, t1)
     hx = [(t, n) for t, n in hh if a - 1440 <= t <= b]
-    if hx:
-        cap = RES["scenarios"][DESIGN]["overrides"].get("hotel.pockets", 24)
-        xs, ys = [], []
-        prev = None
-        for t, n in hx:
-            if prev is not None:
-                xs.append(X(t))
-                ys.append(prev)
+    return dict(a=a, b=b, monday=monday, run_h=run_h, states=states, ppl=ppl, hx=hx, people_min=people_min,
+                in_staffed=in_staffed, runs_week=runs_week, title=title, labels=labels, slug=slug)
+
+
+def draw_week(W, tc=None, clock=False):
+    """The week on one frame: people's tasks, the cell's state and the hotel's stock, drawn up to time tc."""
+    a, b = W["a"], W["b"]
+    tc = b if tc is None else tc
+    fig, ax = S.frame(W["title"], f"SIMULATED week, operations model, {DP}-pocket hotel",
+                      rect=(0.17, 0.15, 0.80, 0.58))
+    X = lambda t: (t - a) / 1440.0  # noqa: E731
+    Y_PEO, Y_CELL, Y_HOT, H = 0.3, 1.6, 3.0, 0.7
+    for d in range(5):   # staffed hours, Monday to Friday
+        ax.add_patch(Rectangle((d + 8 / 24, -0.2), 9 / 24, 3.95, color=S.FAINT, lw=0, zorder=0))
+    ax.text(8 / 24, 3.8, "8 am to 5 pm", fontsize=S.TEXT, color=S.GRAY, ha="left", va="bottom")
+    for t0, t1, s in W["states"]:
+        if t0 >= tc:
+            continue
+        ax.add_patch(Rectangle((X(t0), Y_CELL), X(min(t1, tc)) - X(t0), H, color=SHOW[s][1], lw=0))
+    taken = {"above": [], "below": []}
+    for lab, (t0, t1) in sorted(W["labels"].items(), key=lambda kv: kv[1][0]):
+        if t1 > tc:
+            continue
+        half = len(lab) * 0.55 * S.TEXT_PX / 2 / PX_PER_DAY      # half the label's width, in days
+        xm = min(max(X((t0 + t1) / 2), half + 0.02), 7 - half - 0.02)
+        if lab == "growing":
+            ax.text(xm, Y_CELL + H / 2, lab, fontsize=S.TEXT, color=S.DARK, ha="center", va="center")
+            continue
+        col = S.EMPH if SHOW_COLOR[lab] == S.EMPH else S.DARK
+        for where, y, va in (("above", Y_CELL + H + 0.08, "bottom"), ("below", Y_CELL - 0.08, "top")):
+            if all(xm + half < a_ or xm - half > b_ for a_, b_ in taken[where]):
+                ax.text(xm, y, lab, fontsize=S.TEXT, color=col, ha="center", va=va)
+                taken[where].append((xm - half, xm + half))
+                break
+    now_task = None
+    for t0, t1, task in W["ppl"]:
+        if t0 >= tc:
+            continue
+        ax.add_patch(Rectangle((X(t0), Y_PEO), max(X(min(t1, tc)) - X(t0), 0.012), H, color=S.EMPH, lw=0))
+        if t0 <= tc <= max(t1, t0 + 40):
+            now_task = task
+    cap = RES["scenarios"][DESIGN]["overrides"].get("hotel.pockets", 24)
+    before = [n for t, n in W["hx"] if t <= a]
+    prev = before[-1] if before else None
+    xs, ys = ([0.0], [prev]) if prev is not None else ([], [])
+    for t, n in W["hx"]:
+        if t <= a:
+            continue
+        if t > tc:
+            break
+        if prev is not None:
             xs.append(X(t))
-            ys.append(n)
-            prev = n
-        ys = 2.75 + 0.45 * np.array(ys) / cap
-        ax.plot(np.clip(xs, 0, 7), ys, color=S.DARK, lw=3)
-    ax.set_xlim(0, days)
-    ax.set_ylim(-0.2, 3.3)
-    ax.set_yticks([0.8, 2.1, 2.97])
+            ys.append(prev)
+        xs.append(X(t))
+        ys.append(n)
+        prev = n
+    if prev is not None:
+        xs.append(X(tc))
+        ys.append(prev)
+        ax.plot(xs, Y_HOT + H * np.array(ys) / cap, color=S.DARK, lw=3)
+        if tc >= b:
+            ax.text(7, Y_HOT + H * prev / cap - 0.1, f"{prev} of {cap} left", fontsize=S.TEXT, color=S.DARK,
+                    ha="right", va="top")
+    ax.set_xlim(0, 7)
+    ax.set_ylim(-0.2, 4.3)
+    ax.set_yticks([Y_PEO + H / 2, Y_CELL + H / 2, Y_HOT + H / 2])
     ax.set_yticklabels(["people", "cell", "hotel stock"], fontsize=S.TEXT, color=S.DARK)
     ax.set_xticks(np.arange(7) + 0.5)
     ax.set_xticklabels(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], fontsize=S.TEXT, color=S.DARK)
     ax.tick_params(axis="both", length=0)
     for s_ in ("left", "bottom"):
         ax.spines[s_].set_visible(False)
-    fig.text(0.17, 0.80, "gray: growing   blue: a person is needed or working   shading: 8 am to 5 pm",
-             fontsize=S.TEXT, color=S.GRAY, ha="left")
+    if clock:
+        import datetime as dt
+        ax.axvline(X(tc), color=S.DARK, lw=2)
+        c = dt.datetime.combine(W["monday"], dt.time()) + dt.timedelta(minutes=tc - a)
+        fig.text(0.17, 0.765, c.strftime("%a %-I:%M %p"), fontsize=S.TEXT, color=S.INK, ha="left")
+        if now_task:
+            name = SHORT.get(now_task, now_task.replace("maintenance: ", "").replace("repair: ", "repair: "))
+            fig.text(0.97, 0.765, "now: " + name[:38], fontsize=S.TEXT, color=S.EMPH, ha="right")
+    return fig, ax
+
+
+def fig_week(slug="design"):
+    W = week_data(slug)
+    fig, ax = draw_week(W)
     save(fig, "typical_week",
          sources=[dict(path=f"operations/out/year_states_{slug}.csv", what="cell states, one simulated year"),
                   dict(path=f"operations/out/year_people_{slug}.csv", what="people's tasks"),
                   dict(path=f"operations/out/year_hotel_{slug}.csv", what="fresh coupons in the hotel")],
-         numbers=dict(week_starting=str(monday), runs=runs_week, person_hours=round(people_min / 60, 1),
-                      growth_hours=round(run_h / 60, 1), all_in_staffed_hours=in_staffed))
+         numbers=dict(week_starting=str(W["monday"]), runs=W["runs_week"], person_hours=round(W["people_min"] / 60, 1),
+                      growth_hours=round(W["run_h"] / 60, 1), all_in_staffed_hours=W["in_staffed"]))
 
 
 def main():

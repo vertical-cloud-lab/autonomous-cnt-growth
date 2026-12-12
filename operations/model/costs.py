@@ -26,10 +26,11 @@ CATS = ["consumables bought", "consumables made in-house", "labor", "maintenance
 def drivers(case: dict, P: dict) -> dict:
     c = case["counts"]
     runs = case["runs_started"]["mean"]
-    coupons = runs  # one coupon a run, aborted runs too
+    coupons = c.get("coupons_made", runs)   # made in batches; one is used a run, aborted runs too
     cyl = case["cylinders"]
     return dict(
-        year=1.0, runs=runs, coupons=coupons, wafers=coupons / P["coupons"]["coupons_per_wafer"],
+        year=1.0, runs=runs, coupons=coupons,
+        wafers=c.get("coupon_batches", 0.0) * P["coupons"]["wafers_per_batch"],
         forests=case["forests_tested"]["mean"], batches=c.get("coupon_batches", 0.0),
         evap_hours=c.get("coupon_batches", 0.0) * P["coupons"]["evaporator_hours_per_batch"],
         cyl_hydrogen=cyl.get("hydrogen", 0.0), cyl_ethylene=cyl.get("ethylene", 0.0), cyl_argon=cyl.get("argon", 0.0),
@@ -65,11 +66,27 @@ def cost_case(case: dict, P: dict, faults_parts: dict | None = None) -> dict:
         lo, hi, r = rates[skill]
         lines.append(dict(id="L:" + skill, item=f"{skill}: {h:,.0f} h", category="labor", driver="person-hours",
                           qty=h, low=h * lo, high=h * hi, source=r["source"]))
+    # steps the simulation does not model (training, outside users, safety walk-through; report.py)
+    from report import NOT_SIMULATED
+    for sid, skill in (("H21", "operator"), ("H22", "researcher"), ("H23", "technician")):
+        h, why = NOT_SIMULATED[sid]
+        lo, hi, r = rates[skill]
+        lines.append(dict(id="L:" + sid, item=f"{sid} ({why}), {skill} rate: {h:,.0f} h", category="labor",
+                          driver="person-hours", qty=h, low=h * lo, high=h * hi, source=r["source"]))
     # parts from the simulation (faults and planned maintenance); the range is the simulation's own draw
-    parts = sum(case["parts_usd"].values())
+    # Each event draws its price uniformly from the part's range, so the simulated mean sits at the middle;
+    # the low and high ends are the same events priced at the range's ends.
+    lo_p = hi_p = 0.0
+    fl = {m["id"]: m["parts_usd"] for m in P["faults"]}
+    ml = {k["id"]: k["parts_usd"] for k in P["maintenance"]}
+    for key, usd in case["parts_usd"].items():
+        lo, hi = ml[key[6:]] if key.startswith("maint:") else fl[key]
+        events = usd / ((lo + hi) / 2) if lo + hi > 0 else 0.0
+        lo_p += events * lo
+        hi_p += events * hi
     lines.append(dict(id="SIM:parts", item="parts used in repairs and planned maintenance (simulated)",
-                      category="maintenance parts and service", driver="simulation", qty=1, low=parts, high=parts,
-                      source="data/failure_modes.csv and data/maintenance.csv parts ranges, drawn per event"))
+                      category="maintenance parts and service", driver="simulation", qty=1, low=lo_p, high=hi_p,
+                      source="data/failure_modes.csv and data/maintenance.csv parts ranges; event counts simulated"))
     tot = {c: [0.0, 0.0] for c in CATS}
     for ln in lines:
         tot[ln["category"]][0] += ln["low"]
@@ -81,6 +98,17 @@ def cost_case(case: dict, P: dict, faults_parts: dict | None = None) -> dict:
                 per_forest=[allc[0] / F, allc[1] / F], per_forest_by_cat={c: [v[0] / F, v[1] / F] for c, v in tot.items()})
 
 
+def spares_kit(P: dict) -> dict:
+    """One-time cost of the spares the model keeps on the shelf (failure_modes.csv spares x part price)."""
+    items, lo, hi = [], 0.0, 0.0
+    for m in P["faults"]:
+        if m["needs_part"] and m["spares"] > 0:
+            a, b = m["spares"] * m["parts_usd"][0], m["spares"] * m["parts_usd"][1]
+            items.append(dict(id=m["id"], part=m["component"], spares=m["spares"], low=a, high=b))
+            lo, hi = lo + a, hi + b
+    return dict(items=items, low=lo, high=hi)
+
+
 def main():
     from params import load
     R = json.loads((OUT / "results.json").read_text())
@@ -88,11 +116,15 @@ def main():
     for name, case in R["scenarios"].items():
         P = load(**{k: v for k, v in case["overrides"].items()})
         out[name] = cost_case(case, P)
+    kit = spares_kit(load())
+    out["_spares_kit_one_time"] = kit
     (OUT / "costs.json").write_text(json.dumps(out, indent=1))
     L = ["# Yearly operating cost by category", "",
          "Means over the simulated years; low and high use each line's low and high price. Utilities may be "
          "carried by BYU rather than the project.", ""]
     for name, c in out.items():
+        if name.startswith("_"):
+            continue
         F = c["drivers"]["forests"]
         L += [f"## {name}: {F:,.0f} tested forests a year", "",
               "| Category | Per year | Per tested forest |", "|---|---|---|"]
@@ -106,6 +138,12 @@ def main():
             L.append(f"| {ln['item']} | {ln['category']} | {ln['qty']:,.1f} ({ln['driver']}) | "
                      f"${ln['low']:,.0f} to ${ln['high']:,.0f} | {ln['source']} |")
         L.append("")
+    L += ["## One time: spares on the shelf (not in the yearly cost)", "",
+          "| Fault | Part | Spares | Cost |", "|---|---|---|---|"]
+    for it in kit["items"]:
+        L.append(f"| {it['id']} | {it['part']} | {it['spares']} | ${it['low']:,.0f} to ${it['high']:,.0f} |")
+    L.append(f"| | **total** | | **${kit['low']:,.0f} to ${kit['high']:,.0f}** |")
+    L.append("")
     (OUT / "costs.md").write_text("\n".join(L))
     print("\n".join(L[:40]))
 

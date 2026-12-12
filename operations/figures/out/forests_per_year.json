@@ -1,0 +1,71 @@
+{
+ "title": "With a 72-pocket hotel the cell tests about 5,900 forests a year; faults left waiting cost most",
+ "rows": [
+  [
+   "One run: 65 min, the carrier cooled to 60 °C",
+   "68.4 min avg"
+  ],
+  [
+   "Nonstop, 8,784 h in 2028 would hold",
+   "7,700 runs"
+  ],
+  [
+   "Lost: a fault waits for a person (nights, weekends)",
+   "− 1,000"
+  ],
+  [
+   "Lost: a spare part is on order",
+   "− 300"
+  ],
+  [
+   "Lost: maintenance, self-tests, cylinder swaps",
+   "− 300"
+  ],
+  [
+   "Lost: repairs and pump-downs",
+   "− 100"
+  ],
+  [
+   "Lost: the 72-pocket hotel is empty",
+   "− 39"
+  ],
+  [
+   "Lost: runs cut short by a fault",
+   "− 43"
+  ],
+  [
+   "Tested forests a year, 9 years in 10:",
+   "5,900 (5,200 to 6,300)"
+  ],
+  [
+   "Hotel as drawn (24): 4,800. Weeknights only: 3,900. Attended only: 1,600",
+   ""
+  ]
+ ],
+ "numbers": {
+  "cycle_min": 65.29,
+  "cycle_mean_min": 68.39,
+  "year_h": 8784.0,
+  "ideal_runs": 7706,
+  "losses": {
+   "a fault waits for a person": 1000,
+   "a part is on order": 332,
+   "the hotel is empty": 39,
+   "planned maintenance, self-tests, cylinder changes": 336,
+   "repairs and the pump-down after them": 95,
+   "runs stopped by a fault": 43,
+   "runs not allowed (policy)": 0
+  },
+  "forests": {
+   "mean": 5854.455,
+   "p5": 5173.8,
+   "p50": 5922.5,
+   "p95": 6332.3,
+   "sd": 379.49690114018057
+  },
+  "as_drawn": 4756.91,
+  "weeknights": 3855.72,
+  "attended": 1560.34,
+  "design_pockets": 72
+ }
+}

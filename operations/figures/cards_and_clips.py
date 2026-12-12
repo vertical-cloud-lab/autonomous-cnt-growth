@@ -120,95 +120,36 @@ def ffmpeg_slideshow(paths, durations, out):
 # --- the week clip ------------------------------------------------------------------------------------------
 def week_clip(fps=25, seconds=24):
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Rectangle
     import style as S
     import make_figures as MF
-    st, pp, hh = MF.load_year("design")
-    run_h, a, monday = MF.pick_week(st, 0)
-    b = a + 7 * 1440
-    X = lambda t: (t - a) / 1440.0  # noqa: E731
-    cap = DP
+    W = MF.week_data("design")
+    a, b = W["a"], W["b"]
     frames = OUT / "week_frames"
     if frames.exists():
         shutil.rmtree(frames)
     frames.mkdir(parents=True)
-    states = [(max(t0, a), min(t1, b), s) for t0, t1, s in st if t1 > a and t0 < b and s in MF.SHOW]
-    tasks = [(max(t0, a), min(t1, b), task) for t0, t1, task, k in pp if t1 > a and t0 < b]
-    hx = [(t, n) for t, n in hh if a - 1440 <= t <= b]
-    runs_week = sum(1 for t0, t1, s in st if s == "growth run" and a <= t0 < b)
-    people_min = sum(t1 - t0 for t0, t1, task, k in pp if a <= t0 < b)
-    title = (f"In a typical week the cell runs {runs_week} times; people work {people_min / 60:.0f} h, "
-             f"all between 8 am and 5 pm")
     n = fps * seconds
-    short = {"restock the hotel (swap carriers)": "restock the hotel",
-             "carrier prep (unbox forest to archive, clean carrier, load coupon)": "carrier prep",
-             "coupon making (catalyst film, dicing, cleaning)": "make coupons",
-             "morning check (alarms, log, gauges)": "morning check",
-             "data review and next campaign": "review runs"}
     checked = []
     for i in range(n + 1):
         tc = a + (b - a) * i / n
-        fig, ax = S.frame(title, f"SIMULATED week of the operations model (hotel {DP}, nights and weekends allowed)",
-                          rect=(0.17, 0.20, 0.80, 0.50))
-        for d in range(5):
-            ax.add_patch(Rectangle((d + 8 / 24, -0.2), 9 / 24, 3.4, color=S.FAINT, lw=0, zorder=0))
-        for t0, t1, s in states:
-            if t0 >= tc:
-                continue
-            lab, col = MF.SHOW[s]
-            ax.add_patch(Rectangle((X(t0), 1.7), X(min(t1, tc)) - X(t0), 0.8, color=col, lw=0))
-        now_task = None
-        for t0, t1, task in tasks:
-            if t0 >= tc:
-                continue
-            ax.add_patch(Rectangle((X(t0), 0.4), max(X(min(t1, tc)) - X(t0), 0.012), 0.8, color=S.EMPH, lw=0))
-            if t0 <= tc <= max(t1, t0 + 40):
-                now_task = task
-        xs, ys, prev = [], [], None
-        for t, k in hx:
-            if t > tc:
-                break
-            if prev is not None:
-                xs.append(X(t))
-                ys.append(prev)
-            xs.append(X(t))
-            ys.append(k)
-            prev = k
-        if prev is not None:
-            xs.append(X(tc))
-            ys.append(prev)
-            ax.plot(np.clip(xs, 0, 7), 2.75 + 0.45 * np.array(ys) / cap, color=S.DARK, lw=3)
-        ax.axvline(X(tc), color=S.DARK, lw=2)
-        ax.set_xlim(0, 7)
-        ax.set_ylim(-0.2, 3.3)
-        ax.set_yticks([0.8, 2.1, 2.97])
-        ax.set_yticklabels(["people", "cell", "hotel stock"], fontsize=S.TEXT, color=S.DARK)
-        ax.set_xticks(np.arange(7) + 0.5)
-        ax.set_xticklabels(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], fontsize=S.TEXT, color=S.DARK)
-        ax.tick_params(axis="both", length=0)
-        for s_ in ("left", "bottom"):
-            ax.spines[s_].set_visible(False)
-        clock = (dt.datetime.combine(monday, dt.time()) + dt.timedelta(minutes=tc - a))
-        fig.text(0.17, 0.80, clock.strftime("%a %-I:%M %p"), fontsize=S.TEXT, color=S.INK, ha="left")
-        if now_task:
-            fig.text(0.97, 0.80, "now: " + short.get(now_task, now_task.replace("maintenance: ", "")[:40]),
-                     fontsize=S.TEXT, color=S.EMPH, ha="right")
-        if i % 60 == 0 or i == n:
+        fig, ax = MF.draw_week(W, tc=tc, clock=True)
+        if i % 50 == 0 or i == n:
             probs = S.check(fig)
             checked.append((i, probs))
             if probs:
                 raise SystemExit(f"week clip frame {i}: " + "; ".join(probs))
         fig.savefig(frames / f"f{i:05d}.png", dpi=S.DPI)
         plt.close(fig)
-    hold = fps * 3
     last = frames / f"f{n:05d}.png"
-    for k in range(1, hold + 1):
+    for k in range(1, fps * 4 + 1):
         shutil.copy(last, frames / f"f{n + k:05d}.png")
     out = OUT / "typical_week.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(frames / "f%05d.png"),
                     "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
                    check=True)
-    shutil.copy(frames / f"f{n // 2:05d}.png", OUT / "typical_week_midclip.png")
+    for k, name in ((n // 4, "typical_week_clip_tue.png"), (n // 2, "typical_week_clip_thu.png"),
+                    (n, "typical_week_clip_end.png")):
+        shutil.copy(frames / f"f{k:05d}.png", OUT / name)
     shutil.rmtree(frames)
     print("ok typical_week.mp4", len(checked), "frames checked")
     return out
