@@ -1,8 +1,17 @@
 {
-  "generated_utc": "2026-12-12T21:20:33Z",
-  "git_commit": "d4e8a45a3c02f2b4959bfdefa4bef2f3bbf02d37",
-  "git_dirty": true,
-  "sources": [],
+  "generated_utc": "2026-12-12T21:22:42Z",
+  "git_commit": "1d01e8fb37f68996ecbe8bdbbce58bfbf63408b0",
+  "git_dirty": false,
+  "sources": [
+    "proposal/strategy/fetch_nsf_awards.py",
+    "proposal/strategy/costs.py",
+    "proposal/strategy/schedule.py",
+    "proposal/strategy/figures.py",
+    "proposal/strategy/data",
+    "design/mechanical/bom.csv",
+    "media/figures-v3/style.py",
+    "media/narrated/2026-12-12-v3/cards.py"
+  ],
   "command": "python proposal/strategy/fetch_nsf_awards.py --offline && python proposal/strategy/costs.py && python proposal/strategy/schedule.py && python proposal/strategy/figures.py",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
