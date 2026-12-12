@@ -277,6 +277,46 @@ def stress(cases: list[tuple[str, str]], title: str | None = None, name: str = "
            + [dict(commit="f041611", path="simulation/thermal-fea/README.md", what="run 1: 8.3 MPa steady (section 7)")])
 
 
+# ------------------------------------------------------------------------------------------------- design variants
+VARIANTS = [("byua_950_coarse_bare", "now: 1 in. button,\nquartz carrier"), ("byua_950_sic", "SiC carrier"),
+            ("byua_950_btn2_sic", "2 in. button,\nSiC carrier"), ("byua_950_sub10", "10 mm coupon,\nquartz carrier")]
+
+
+def zones(title: str | None = None, name: str = "uniform_zone_variants"):
+    rows = {r["case"]: r for r in csv.DictReader(open(ROOT / "out" / "uniform_zone_summary.csv"))}
+    vals = [(lab, rows[c]) for c, lab in VARIANTS if c in rows]
+    fig, ax = S.frame(title or "", tag="SIMULATED, 3D heat and gas flow model, BYU recipe A at a 950 °C set point",
+                      rect=(0.30, 0.20, 0.28, 0.50))
+    y = np.arange(len(vals))[::-1]
+    for yi, (lab, r) in zip(y, vals):
+        rng = float(r["coupon_range_K"])
+        ax.barh(yi, rng, color=S.EMPH if "now" not in lab else S.LIGHT, height=0.55)
+        ax.text(rng + 1.0, yi, f"{rng:.0f} K", va="center", fontsize=S.TEXT, color=S.INK)
+        ax.text(-2.0, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 70)
+    ax.set_xticks([0, 30, 60])
+    ax.set_title("coldest to hottest point", fontsize=S.TEXT, color=S.DARK, loc="left", pad=16)
+    ax2 = fig.add_axes((0.66, 0.20, 0.15, 0.50))
+    S.style_axes(ax2)
+    for yi, (lab, r) in zip(y, vals):
+        z5 = float(r["coupon_square_pm5K_mm"])
+        side = float(r["coupon_mm"].split("x")[0])
+        ax2.barh(yi, side, color=S.FAINT, height=0.55)
+        ax2.barh(yi, z5, color=S.EMPH if "now" not in lab else S.LIGHT, height=0.55)
+        ax2.text(max(z5, side) + 0.6, yi, f"{z5:g} mm", va="center", fontsize=S.TEXT, color=S.INK)
+    ax2.set_yticks([])
+    ax2.spines["left"].set_visible(False)
+    ax2.set_xlim(0, 22)
+    ax2.set_xticks([0, 10, 20])
+    ax2.set_title("square within ±5 K", fontsize=S.TEXT, color=S.DARK, loc="left", pad=16)
+    nums = {lab.replace("\n", " "): dict(range_K=float(r["coupon_range_K"]), zone5_mm=float(r["coupon_square_pm5K_mm"]),
+                                          heater_W=float(r["heater_W"]), center_C=float(r["coupon_center_C"]))
+            for lab, r in vals}
+    S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/uniform_zone_summary.csv", "cht/zone_table.py")])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("what")
@@ -285,4 +325,4 @@ if __name__ == "__main__":
     ap.add_argument("--name", default=None)
     a = ap.parse_args()
     {"coupon": lambda: coupon(a.case, a.title, a.name), "section": lambda: section(a.case, a.title, a.name),
-     "heatup": lambda: heatup(a.case, a.title, a.name)}[a.what]()
+     "heatup": lambda: heatup(a.case, a.title, a.name), "zones": lambda: zones(a.title)}[a.what]()
