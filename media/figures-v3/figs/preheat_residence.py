@@ -90,7 +90,8 @@ def main():
                         heated_zone_s_1200sccm_750C=dict(zip(q750, [r[2] for r in t750]))[q_req]),
            replaces="PR 65 charts.py `residence`", scene="9",
            notes="Requirement REQ-302: at least 1 s residence at 1200 sccm (requirements.yaml on SIM). "
-                 "Curves join the table's points as power laws in flow; no new CFD.")
+                 "Curves join the table's points with 1/t linear in flow (plug flow), as the CFD README "
+                 "interpolates; no new CFD.")
 
 
 if __name__ == "__main__":

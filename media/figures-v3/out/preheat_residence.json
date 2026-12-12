@@ -28,11 +28,11 @@
   "flow_for_1s_at_750C_sccm": 841,
   "heated_zone_s_1200sccm_750C": 0.9
  },
- "notes": "Requirement REQ-302: at least 1 s residence at 1200 sccm (requirements.yaml on SIM). Curves join the table's points as power laws in flow; no new CFD.",
+ "notes": "Requirement REQ-302: at least 1 s residence at 1200 sccm (requirements.yaml on SIM). Curves join the table's points with 1/t linear in flow (plug flow), as the CFD README interpolates; no new CFD.",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "7f201e5",
+ "built_at_commit": "745d7c6",
  "checks": "pass"
 }
