@@ -12,7 +12,7 @@ literature, not a measurement on this instrument, which does not exist yet.
 | [`truth_mech.py`](truth_mech.py) | the property truth: axial modulus, buckling stress, recovery, loss and cyclic retention from density, alignment and diameter, with its own random field | the strength and corrosion parts of `truth_al.py`, `truth_cu.py` |
 | [`physics.py`](physics.py) | closed forms with sources: stretched-exponential catalyst death, collective stop, areal mass, preheat conversion, tube geometry, foam scaling, waviness, flat punch on a transversely isotropic forest | `physics.py` |
 | [`noise.py`](noise.py) | input scatter, run and stripe scatter, and the measurement layer per output and fidelity, with a table of sources | the test noise inside byu-vcl's truths |
-| [`oracle.py`](oracle.py) | the true optima by dense search for each truth seed, written to [`out/oracle.json`](out/oracle.json) | `oracle.py` |
+| [`oracle.py`](oracle.py) | the true optima by dense search for each truth seed, written to [`out/truth/oracle.json`](out/truth/oracle.json) | `oracle.py` |
 | [`calibrate_truth.py`](calibrate_truth.py) | the fits: growth (stage A per curve, stage B jointly), properties, and the run-to-run scatter | none (byu-vcl's truths were set by hand) |
 | [`calibration_report.py`](calibration_report.py), [`truth_figures.py`](truth_figures.py) | [`out/truth/calibration.md`](out/truth/calibration.md) (all 92 Run 10 datasets: used, read or not applicable, and the fit quality) and the figures in `out/truth/` | none |
 
@@ -72,3 +72,21 @@ the tests.
 `python -m twin.truth_figures` writes `out/truth/fig_truth_*.png`: the Meshot 2009 preheat response, in-situ curves
 from two reactors, density and alignment, moduli and recovery, noise by output and fidelity, and slices through the
 true optimum.
+
+## How to regenerate
+
+From a clean runner with Python 3.12 or later and `twin/requirements-truth.txt` installed, at the repo root:
+
+```bash
+python -m twin.calibrate_truth        # fits -> twin/data/truth_*_params.json, twin/out/truth/*.csv (a few minutes)
+python -m twin.oracle --seeds 16      # -> twin/out/truth/oracle.json (about 8 min on 2 vCPUs)
+python -m twin.calibration_report     # -> twin/out/truth/calibration.md
+python -m twin.truth_figures          # -> twin/out/truth/fig_truth_*.png
+```
+
+## Checks that must pass
+
+```bash
+python -m pytest twin/tests/test_truth.py -q
+python .claude/skills/provenance/scripts/manifest.py check twin/out/truth
+```

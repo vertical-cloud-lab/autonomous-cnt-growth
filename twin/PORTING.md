@@ -24,7 +24,7 @@ sibling run on issue 72 adds its own section below for the modules it ported.
   purchasable simulation step could be added if one is wanted.
 - `spaces.py` (composition rules, encode and decode): replaced by the 10-input recipe box, identical to the campaign
   run's `virtual_lab.DIMS`.
-- Reference alloy tables: replaced by reference recipes in `twin/out/oracle.json`.
+- Reference alloy tables: replaced by reference recipes in `twin/out/truth/oracle.json`.
 - Not modeled in the truth: carbon infiltration after growth (a later stage of the instrument), catalyst annealing
   time and pretreatment, pressure (the cell runs at 1 atm), gases beyond C₂H₄, H₂, He, Ar and water, and the
   temperature gradient within a stripe (one offset per stripe from ping J's map; the within-stripe spread is read but

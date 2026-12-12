@@ -1,6 +1,6 @@
 """What the truth says, with no lab in the way: the true optima the campaigns are scored against.
 
-    python -m twin.oracle                 # 16 truth seeds -> twin/out/oracle.json
+    python -m twin.oracle                 # 16 truth seeds -> twin/out/truth/oracle.json
     python -m twin.oracle --seeds 2       # quicker
 
 The CNT counterpart of byu-vcl's ``vertical-lab/twin/oracle.py``. For each truth seed (the seed moves the hidden
@@ -23,7 +23,7 @@ Objectives:
 It also writes the thresholds for the time-to-within-1, 2 and 5 % metric, the share of the box that grows a forest,
 quantiles, the values at the reference recipes (BYU's baseline, Oliver 2013's standard), and how well models without
 the hidden effects rank recipes (``screens``). The campaigns read
-``twin/out/oracle.json``; a policy never does (the hidden-truth check in ``twin/tests/test_truth.py``).
+``twin/out/truth/oracle.json``; a policy never does (the hidden-truth check in ``twin/tests/test_truth.py``).
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ from twin import truth as T
 from twin import truth_growth as G
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out" / "oracle.json"
+OUT = HERE / "out" / "truth" / "oracle.json"
 N_SOBOL, N_STARTS = 2 ** 16, 32
 
 
@@ -169,6 +169,14 @@ def load(path=OUT) -> dict:
 
 def true_max(seed=0, objective="H", path=OUT) -> float:
     return float(load(path)["seeds"][str(seed)][objective]["max"])
+
+
+def campaign_true_max(seed=0, path=OUT) -> dict:
+    """The height optimum in the keys of the campaign run's ``simulation/campaign/campaign.true_max()`` (which children
+    5 and 6 read today), so switching to this truth is a one-line change."""
+    r = load(path)["seeds"][str(seed)]["H"]
+    return dict(H_max_um=float(r["max"]), u_star=r["u_star"], x_star=r["x_star"],
+                sobol_65536_best_um=float(r["sobol"]["best"]), seed=int(seed), method=load(path)["method"])
 
 
 if __name__ == "__main__":

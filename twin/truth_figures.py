@@ -5,7 +5,7 @@ as a full-sentence title, direct labels, one emphasis color, a SIMULATED / REAL 
 
 The literature panels use the calibrated model at each paper's own conditions (its reactor family's offsets and the
 stated assumptions in calibrate_truth.build_datasets); the cell panels use the campaign's truth (seed 0, with its
-hidden field) and twin/out/oracle.json.
+hidden field) and twin/out/truth/oracle.json.
 """
 from __future__ import annotations
 
