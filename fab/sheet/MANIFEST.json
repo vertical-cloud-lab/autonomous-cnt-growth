@@ -1,0 +1,78 @@
+{
+  "generated_utc": "2026-12-12T23:48:05Z",
+  "git_commit": "66c9957ee7a27221c16718f62006b2d97de6f324",
+  "git_dirty": false,
+  "sources": [
+    "fab/sheet_files.py",
+    "fab/pieces.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python fab/sheet_files.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "FP-11.dxf",
+      "bytes": 18499,
+      "sha256": "172eafc0575331deb546b613874644e3fb924946db64524819a1b8918a48e728"
+    },
+    {
+      "path": "FP-12.dxf",
+      "bytes": 19066,
+      "sha256": "39d18345877028df0ac7d47d7bff5ef342b4704d8382bc46a23d28c47bf3d8fd"
+    },
+    {
+      "path": "FP-13.dxf",
+      "bytes": 18931,
+      "sha256": "db038c13f972dd50fad880c784a968edca83f90f8d10b70957225e5ed5dd4930"
+    },
+    {
+      "path": "FP-14.dxf",
+      "bytes": 18203,
+      "sha256": "894963b3d633037d948679a6a6be444e522c30eadb7505b63295cc2a126fca8d"
+    },
+    {
+      "path": "FP-15.dxf",
+      "bytes": 16374,
+      "sha256": "d86ea90e6576f7ecf3b23a9e81c03034475f68da3576e3fd68e8d9d09ce49d48"
+    },
+    {
+      "path": "FP-18.dxf",
+      "bytes": 23641,
+      "sha256": "635a8905cb0178caf81e38292fdbf832ab59c060d1b4269dc65cc4c92f2de93f"
+    },
+    {
+      "path": "FP-33.dxf",
+      "bytes": 16557,
+      "sha256": "f3edbdda0e5f09236949f64d79c08bddcb96e3f3e68edcef0bd48b7c0a203eec"
+    },
+    {
+      "path": "FP-55.step",
+      "bytes": 57108,
+      "sha256": "f83bc4e9a0b830777742ee522cb21a8d27870416d6de082b68cb9c05ac011a15"
+    },
+    {
+      "path": "FP-56.dxf",
+      "bytes": 16874,
+      "sha256": "d5163f4041eac6c97c6fc1e661e10a8a238ddf600209a125c79032bb38ece2b3"
+    },
+    {
+      "path": "FP-57.step",
+      "bytes": 79298,
+      "sha256": "083a337e7d78aff911e3f454a9a797a5979742f3bac4eddac9b6dcab14bd3818"
+    },
+    {
+      "path": "FP-60.dxf",
+      "bytes": 15834,
+      "sha256": "7aa7e86479c393585e954d7a5b1cc368bb7a5ce3d358fa8a6b677ad12c2310c7"
+    },
+    {
+      "path": "FP-61.step",
+      "bytes": 60864,
+      "sha256": "25ead37fdee16db098cdc7ddfdd5286d181489e1253bf497a6ca528a1a7f7bc5"
+    }
+  ]
+}
