@@ -202,13 +202,8 @@ class Clip:
         self.out = HERE / "out" / slug
         (self.out / "keys").mkdir(parents=True, exist_ok=True)
         self.items: dict[str, Item] = {}
-        self.pl = pv.Plotter(off_screen=True, window_size=(VW, VH))
-        self.pl.set_background("white")
-        if aa:
-            self.pl.enable_anti_aliasing(aa)
-        self.an = pv.Plotter(off_screen=True, window_size=(AW, AH))
-        self.an.set_background("black")
-        self.an.disable_anti_aliasing()
+        self.pl = self._plotter((VW, VH), "white", aa)
+        self.an = self._plotter((AW, AH), "black", None)
         self.cam = None                       # (u: unit vector focal -> camera, focal, distance)
         self.log: list[dict] = []
         self.n_step = 0
@@ -220,6 +215,35 @@ class Clip:
         self.overlay = None                   # callable(PIL image of the 3-D view) for insets
         self.id_of: dict[int, str] = {}
         self.ground: set[str] = set()         # context items never made see-through for being cut by the frame
+
+    @staticmethod
+    def _plotter(size, bg, aa):
+        """An off-screen plotter that has rendered once. On the runner the first render of a GL context
+        sometimes fails (the anti-aliasing pass cannot build its shader); a fresh plotter then works."""
+        last = None
+        for attempt in range(6):
+            pl = pv.Plotter(off_screen=True, window_size=size)
+            pl.set_background(bg)
+            if aa:
+                pl.enable_anti_aliasing(aa)
+            else:
+                pl.disable_anti_aliasing()
+            try:
+                a = pl.add_mesh(pv.Sphere(), color="gray")
+                pl.screenshot(return_img=True)
+                pl.render()
+                pl.screenshot(return_img=True)
+                pl.remove_actor(a)
+                return pl
+            except Exception as e:  # noqa: BLE001
+                last = e
+                print(f"  plotter warm-up failed ({type(e).__name__}), new plotter (try {attempt + 2})", flush=True)
+                try:
+                    pl.close()
+                except Exception:  # noqa: BLE001
+                    pass
+                time.sleep(2.0)
+        raise RuntimeError(f"no working plotter: {last}")
 
     # ---------------------------------------------------------------- items
     def load(self, model: str) -> dict:
@@ -316,6 +340,28 @@ class Clip:
                 groups.append([s])
                 cents.append(c)
         return [(self.add(f"{prefix}{gi}", mesh_of(g), color or d["color"]), cents[gi]) for gi, g in enumerate(groups)]
+
+    def solids(self, model: str, part: str, prefix: str, where=None, color=None) -> list[str]:
+        """One item per solid of a part (each screw of a compound), in a stable order."""
+        d = self.data[model][part]
+        sol = [s for s in d["solids"] if where is None or where(np.asarray(s[2]))]
+        return [self.add(f"{prefix}{k}", mesh_of([s]), color or d["color"]) for k, s in enumerate(sol)]
+
+    def screw_dir(self, name: str) -> np.ndarray:
+        """Travel direction of a screw drawn seated: along its longest bounding-box axis, from the head (the wider
+        end) toward the tip."""
+        P = self.items[name].mesh.points
+        lo, hi = P.min(0), P.max(0)
+        k = int(np.argmax(hi - lo))
+        o = [i for i in range(3) if i != k]
+        t = (P[:, k] - lo[k]) / max(1e-9, hi[k] - lo[k])
+        c = (lo + hi) / 2
+        rad = np.hypot(P[:, o[0]] - c[o[0]], P[:, o[1]] - c[o[1]])
+        r_lo = rad[t < 0.2].max() if (t < 0.2).any() else 0
+        r_hi = rad[t > 0.8].max() if (t > 0.8).any() else 0
+        d = np.zeros(3)
+        d[k] = 1.0 if r_lo > r_hi else -1.0          # head at the low end: travel toward +k
+        return d
 
     def box(self, name, b, color="#cfd4d9", opacity=1.0) -> str:
         """A drawn block (raw stock): b = (x0, x1, y0, y1, z0, z1)."""
@@ -430,7 +476,7 @@ class Clip:
         it.cut_actor = it.cut_edge = it.cut_an = None
 
     # ---------------------------------------------------------------- camera
-    def frame(self, pts: np.ndarray, u, margin: float = 1.10, dmin: float = 60.0, left: float | None = None):
+    def frame(self, pts: np.ndarray, u, margin: float = 1.10, dmin: float = 150.0, left: float | None = None):
         """Camera (u, focal, distance) that keeps every point inside the view with a margin. left: keep the
         subject in that share of the view's width, from the left edge (room for an inset on the right)."""
         u = unit(u)
@@ -678,8 +724,22 @@ class Clip:
     def render_view(self) -> np.ndarray:
         self.apply()
         self._set(self.pl, self.cam)
-        self.pl.render()                      # pyvista only renders on the first screenshot() of a plotter
-        img = self.pl.screenshot(return_img=True)
+        img = None
+        for attempt in range(5):              # the first render of a second GL context on the runner can fail
+            try:
+                self.pl.render()              # pyvista only renders on the first screenshot() of a plotter
+                img = self.pl.screenshot(return_img=True)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  [{self.slug}] render retry {attempt + 1}: {type(e).__name__}", flush=True)
+                time.sleep(1.0)
+                try:
+                    self.pl.render_window.MakeCurrent()
+                    self.pl.render_window.Render()
+                except Exception:  # noqa: BLE001
+                    pass
+        if img is None:
+            raise RuntimeError("render failed five times")
         if self.overlay is not None:
             im = Image.fromarray(img)
             self.overlay(im)
@@ -742,7 +802,8 @@ class Clip:
         """Fit items along `along` (their direction of travel into the seat) from `dist` mm away.
         Several names move together (a sub-assembly); spin=(axis, center, degrees) turns them while they travel."""
         names = [names] if isinstance(names, str) else list(names)
-        along = unit_v = unit(along)
+        dirs = ({n: unit(along[n]) for n in names} if isinstance(along, dict) else {n: unit(along) for n in names})
+        along = dirs[names[0]]
         self.begin(title, line1, line2, tag)
         for n in names:
             it = self.items[n]
@@ -753,7 +814,7 @@ class Clip:
         f = list(focus) if focus else list(names)
         # frame the seated items and their start positions together
         for n in names:
-            self.items[n].M = T(-unit_v * dist)
+            self.items[n].M = T(-dirs[n] * dist)
         pts_start = self.bounds(names)
         for n in names:
             self.items[n].M = np.eye(4)
@@ -771,7 +832,7 @@ class Clip:
             for n in names:
                 it = self.items[n]
                 it.fade = min(1.0, 0.15 + 3 * k / n_in)
-                m = T(-unit_v * dist * (1 - x))
+                m = T(-dirs[n] * dist * (1 - x))
                 if spin is not None:
                     ax, cen, deg = spin
                     m = m @ rot_about(ax, deg * (1 - x), cen)
@@ -859,17 +920,20 @@ class Clip:
         return info
 
     def stock(self, names, blanks, title, line1="", line2="", prefer=None, fixed=None, seconds=1.4, hold=0.8,
-              margin=1.15):
-        """Raw stock first: the blanks (drawn blocks or rods) are shown, then fade to the finished parts."""
+              margin=1.15, layout: dict | None = None, keep: bool = True):
+        """Raw stock first: the blanks (drawn blocks or rods) are shown, then fade to the finished parts.
+        layout: name -> offset (mm) to lay a part and its blank out on the bench for this step only;
+        keep=False hides the parts again afterward (they are fitted in later steps)."""
         names = [names] if isinstance(names, str) else list(names)
         blanks = [blanks] if isinstance(blanks, str) else list(blanks)
+        layout = layout or {}
         self.begin(title, line1, line2)
         for b in blanks:
             it = self.items[b]
-            it.shown, it.state, it.fade, it.M = True, "plain", 1.0, np.eye(4)
+            it.shown, it.state, it.fade, it.M = True, "plain", 1.0, T(layout.get(b, (0, 0, 0)))
         for n_ in names:
             it = self.items[n_]
-            it.shown, it.state, it.fade, it.M = True, "plain", 0.0, np.eye(4)
+            it.shown, it.state, it.fade, it.M = True, "plain", 0.0, T(layout.get(n_, (0, 0, 0)))
         u = direction(*(fixed or prefer or (235, 30)))
         shot = self.frame(self.bounds(blanks + names), u, margin)
         self.move_cam(shot)
@@ -889,7 +953,10 @@ class Clip:
         self.shoot(self.nf(hold))
         self._record("stock", title, names, dict(part=1.0, mate=1.0, ghosts=[], mates=[]))
         for n_ in names:
-            self.items[n_].state = "fitted"
+            it = self.items[n_]
+            it.state, it.M = "fitted", np.eye(4)
+            if not keep:
+                it.shown = False
 
     def look(self, names, title, line1="", line2="", seconds=2.0, prefer=(235, 30), margin=1.10, state="plain",
              key=True, tag="RENDER", unmute=False):
