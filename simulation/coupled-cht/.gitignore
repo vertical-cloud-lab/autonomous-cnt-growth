@@ -1,0 +1,4 @@
+# meshes are rebuilt by mesh/make_mesh.py in seconds; the cases themselves live outside the repo
+out/mesh/*/cell.msh
+__pycache__/
+*.pyc
