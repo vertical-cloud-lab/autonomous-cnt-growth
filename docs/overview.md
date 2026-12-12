@@ -438,3 +438,10 @@ beside the comparison of the reconstructions with the makers' own CAD.
 - **For Sterling and Rob:** the spare heater (DEC-962), the MiR250's 20,000 h design life (RISK-962),
   Type K probes above 920 °C (RISK-964), and whether the catalyst films stay in BYU's cleanroom
   (DEC-304) or move to the substrate run's in-cell evaporator (about 190 person-hours a year less).
+- **Maintenance (DEC-965):** the model reads ping E's maintenance schedule
+  ([`tools/maintenance.csv`](../tools/maintenance.csv)), with the growth design's quartz tube swap every 50
+  runs, the viewport swap every 250 runs and the safety-chain checks. With it the proposed case gives 5,661
+  tested forests a year (4,989 to 6,110 in 9 years of 10), 24.5 person-hours a week and $13 to $25 a tested
+  forest; the numbers above are from the run before the schedule was read in. The 72-pocket hotel runs along the west bench,
+  1,330 x 334 mm (DEC-964). New for Sterling: loaner MFCs for the yearly recalibration (RISK-965; two weeks
+  without them costs about 210 forests a year).

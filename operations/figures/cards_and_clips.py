@@ -55,6 +55,7 @@ def fpy_rows():
     order = ["a fault waits for a person", "a part is on order",
              "planned maintenance, self-tests, cylinder changes", "repairs and the pump-down after them",
              "the hotel is empty", "runs stopped by a fault"]
+    order = sorted(order, key=lambda k: -L[k]["runs"])   # biggest loss first, so the card reads in order of size
     words = {"a fault waits for a person": "Lost: a fault waits for a person (nights, weekends)",
              "a part is on order": "Lost: a spare part is on order",
              "planned maintenance, self-tests, cylinder changes": "Lost: maintenance, self-tests, cylinder swaps",

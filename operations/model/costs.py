@@ -6,7 +6,10 @@ Categories, kept apart as Sterling asked: consumables bought; consumables made i
 labor (person-hours from the simulation times the rates in data/labor_rates.csv); maintenance parts and
 service; utilities (electricity and make-up air, which BYU may carry). Each line of data/consumables.csv
 names a driver (a count from the simulation) and a quantity per driver, with a low and high unit price and
-its source. Writes operations/out/costs.json and costs.md.
+its source. Planned maintenance (intervals, person-hours, outside services, and the maintenance
+consumables and spares) comes from ping E's tools/maintenance.csv and tools/bom-consumables.csv, not from a
+copy here: per-task parts are priced in data/maintenance_ops.csv, the rest of ping E's consumables list is
+a yearly line, and its spares are one time. Writes operations/out/costs.json and costs.md.
 """
 from __future__ import annotations
 
@@ -19,6 +22,22 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 DATA = HERE.parent / "data"
 OUT = HERE.parent / "out"
+
+TOOLS = HERE.parent.parent / "tools"
+# ping E's maintenance consumables (tools/bom-consumables.csv), split three ways so nothing counts twice:
+MC_PER_TASK = {"MC1", "MC3", "MC4", "MC5", "MC6", "MC7", "MC8", "MC9", "MC10", "MC11", "MC29"}  # in maintenance_ops.csv parts
+MC_ONE_TIME = {"MC12", "MC13", "MC14", "MC15", "MC16", "MC27"}   # spares on the shelf and the multi-year wire
+# every other MC line is a yearly supply, at ping E's quantities
+
+
+def mc_lines():
+    rows = list(csv.DictReader(open(TOOLS / "bom-consumables.csv", newline="")))
+    yearly = [r for r in rows if r["id"] not in MC_PER_TASK | MC_ONE_TIME]
+    once = [r for r in rows if r["id"] in MC_ONE_TIME]
+    cost = lambda rs, k: sum(float(r["qty"]) * float(r[k]) for r in rs)
+    return dict(yearly=(cost(yearly, "unit_low_usd"), cost(yearly, "unit_high_usd")), yearly_ids=[r["id"] for r in yearly],
+                once=(cost(once, "unit_low_usd"), cost(once, "unit_high_usd")), once_items=once)
+
 
 CATS = ["consumables bought", "consumables made in-house", "labor", "maintenance parts and service", "utilities"]
 
@@ -35,7 +54,6 @@ def drivers(case: dict, P: dict) -> dict:
         evap_hours=c.get("coupon_batches", 0.0) * P["coupons"]["evaporator_hours_per_batch"],
         cyl_hydrogen=cyl.get("hydrogen", 0.0), cyl_ethylene=cyl.get("ethylene", 0.0), cyl_argon=cyl.get("argon", 0.0),
         cylinders=sum(cyl.values()),
-        cleanouts=case["maintenance"].get("P03", 0.0), bump_tests=case["maintenance"].get("P01", 0.0),
         restocks=c.get("restocks", 0.0), carriers_broken=case["faults"].get("F16", 0.0),
         kwh=case["op_h"] * P["energy"]["power_kw_running"] + (case["year_h"] - case["op_h"]) * P["energy"]["power_kw_idle"],
         hotel_carriers=2 * P["hotel"]["pockets"] + P["hotel"]["in_process"],
@@ -78,17 +96,27 @@ def cost_case(case: dict, P: dict, faults_parts: dict | None = None) -> dict:
     # parts from the simulation (faults and planned maintenance); the range is the simulation's own draw
     # Each event draws its price uniformly from the part's range, so the simulated mean sits at the middle;
     # the low and high ends are the same events priced at the range's ends.
-    lo_p = hi_p = 0.0
+    acc = {"repair": [0.0, 0.0], "maint": [0.0, 0.0]}
     fl = {m["id"]: m["parts_usd"] for m in P["faults"]}
     ml = {k["id"]: k["parts_usd"] for k in P["maintenance"]}
     for key, usd in case["parts_usd"].items():
-        lo, hi = ml[key[6:]] if key.startswith("maint:") else fl[key]
+        kind = "maint" if key.startswith("maint:") else "repair"
+        lo, hi = ml[key[6:]] if kind == "maint" else fl[key]
         events = usd / ((lo + hi) / 2) if lo + hi > 0 else 0.0
-        lo_p += events * lo
-        hi_p += events * hi
-    lines.append(dict(id="SIM:parts", item="parts used in repairs and planned maintenance (simulated)",
-                      category="maintenance parts and service", driver="simulation", qty=1, low=lo_p, high=hi_p,
-                      source="data/failure_modes.csv and data/maintenance.csv parts ranges; event counts simulated"))
+        acc[kind][0] += events * lo
+        acc[kind][1] += events * hi
+    lines.append(dict(id="SIM:repair", item="parts used in repairs (simulated failures)",
+                      category="maintenance parts and service", driver="simulation", qty=1,
+                      low=acc["repair"][0], high=acc["repair"][1],
+                      source="data/failure_modes.csv parts ranges; failure counts simulated"))
+    lines.append(dict(id="SIM:maint", item="planned maintenance: parts per task and outside services (simulated counts)",
+                      category="maintenance parts and service", driver="simulation", qty=1,
+                      low=acc["maint"][0], high=acc["maint"][1],
+                      source="tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"))
+    mc = mc_lines()
+    lines.append(dict(id="MC:yearly", item="maintenance supplies, yearly (ping E's list: " + ", ".join(mc["yearly_ids"]) + ")",
+                      category="maintenance parts and service", driver="year", qty=1, low=mc["yearly"][0],
+                      high=mc["yearly"][1], source="tools/bom-consumables.csv (ping E), quantities as listed there"))
     tot = {c: [0.0, 0.0] for c in CATS}
     for ln in lines:
         tot[ln["category"]][0] += ln["low"]
@@ -104,10 +132,18 @@ def spares_kit(P: dict) -> dict:
     """One-time cost of the spares the model keeps on the shelf (failure_modes.csv spares x part price)."""
     items, lo, hi = [], 0.0, 0.0
     for m in P["faults"]:
+        if m["id"] == "F09":
+            continue   # thermocouple spares are ping E's MC12 to MC15 (tools/bom-consumables.csv), added below
         if m["needs_part"] and m["spares"] > 0:
             a, b = m["spares"] * m["parts_usd"][0], m["spares"] * m["parts_usd"][1]
             items.append(dict(id=m["id"], part=m["component"], spares=m["spares"], low=a, high=b))
             lo, hi = lo + a, hi + b
+    mc = mc_lines()
+    for r in mc["once_items"]:
+        q = float(r["qty"])
+        items.append(dict(id=r["id"] + " (ping E)", part=r["item"], spares=int(q),
+                          low=q * float(r["unit_low_usd"]), high=q * float(r["unit_high_usd"])))
+    lo, hi = lo + mc["once"][0], hi + mc["once"][1]
     return dict(items=items, low=lo, high=hi)
 
 

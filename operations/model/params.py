@@ -90,17 +90,69 @@ def load_faults(path=DATA / "failure_modes.csv"):
     return out
 
 
-def load_maintenance(path=DATA / "maintenance.csv"):
+TOOLS = HERE.parent.parent / "tools"          # ping E's maintenance schedule (the source; not copied here)
+_UNIT_DAYS = {"day": 1.0, "week": 7.0, "month": 365.25 / 12, "year": 365.25}
+
+
+def _usd_range(txt):
+    """'1500-2400' -> (1500.0, 2400.0); '' -> (0, 0)."""
+    txt = (txt or "").strip()
+    if not txt:
+        return 0.0, 0.0
+    a, _, b = txt.partition("-")
+    return float(a), float(b or a)
+
+
+def load_maintenance(schedule=TOOLS / "maintenance.csv", overlay=DATA / "maintenance_ops.csv"):
+    """Planned maintenance as the simulation sees it.
+
+    Intervals, person-hours and outside-service prices come from ping E's tools/maintenance.csv
+    (MT-01 on). data/maintenance_ops.csv adds what only operations decides: whether the task stops the
+    cell and for how long, the skill, the manual-step id, per-task parts, and any interval it overrides
+    (with the reason). Rows marked skip or event are not scheduled here (see the overlay's why column).
+    Rows with a P id are operations-only tasks that ping E's schedule does not cover.
+    """
+    E = {r["task_id"]: r for r in csv.DictReader(open(schedule, newline=""))}
     out = []
-    with open(path, newline="") as f:
-        for r in csv.DictReader(f):
-            out.append(dict(
-                id=r["id"], task=r["task"], basis=r["basis"], interval=float(r["interval"]),
-                person_min=float(r["person_min"]), cell_min=float(r["cell_min"]), blocks=r["blocks"],
-                skill=r["skill"], parts_usd=(float(r["parts_usd_low"]), float(r["parts_usd_high"])),
-                leaktest_after=r["leaktest_after"] == "1", status=r["status"], source=r["source"],
-            ))
+    for o in csv.DictReader(open(overlay, newline="")):
+        if o["cell"] in ("skip", "event"):
+            continue
+        e = E.get(o["id"])
+        if e is None and not o["id"].startswith("P"):
+            raise KeyError(f"{o['id']} is in maintenance_ops.csv but not in tools/maintenance.csv")
+        if o["basis"]:
+            basis, interval = o["basis"], float(o["interval"])
+        else:
+            n, unit = float(e["interval_n"]), e["interval_unit"]
+            if unit in _UNIT_DAYS:
+                basis, interval = "days", n * _UNIT_DAYS[unit]
+            elif unit == "run":
+                basis, interval = "runs", n
+            else:
+                raise ValueError(f"{o['id']}: unit {unit} needs an interval in maintenance_ops.csv")
+        person_min = float(o["person_min"]) if o["person_min"] else 60.0 * float(e["person_hours"])
+        svc = _usd_range(e["service_usd"]) if e else (0.0, 0.0)
+        parts = (float(o["parts_usd_low"] or 0) + svc[0], float(o["parts_usd_high"] or 0) + svc[1])
+        if e:
+            item = e["item"].split(" [")[0]
+            task = f"{item} ({o['id']})"
+            source = f"tools/maintenance.csv {o['id']}: {e['interval_source']}"
+        else:
+            task, source = o["task"], "operations/data/maintenance_ops.csv"
+        out.append(dict(
+            id=o["id"], task=task, basis=basis, interval=interval, person_min=person_min,
+            cell_min=float(o["cell_min"]) if o["cell"] == "stop" else 0.0,
+            blocks="cell" if o["cell"] == "stop" else "none", skill=o["skill"], step=o["step"],
+            parts_usd=parts, leaktest_after=o["leaktest_after"] == "1",
+            status="ping E schedule" if e else "operations", source=source, why=o["why"],
+        ))
     return out
+
+
+def gas_change_minutes(schedule=TOOLS / "maintenance.csv"):
+    """Person minutes per cylinder change: MT-40 (flammable) plus MT-31 (low-pressure switch test)."""
+    E = {r["task_id"]: r for r in csv.DictReader(open(schedule, newline=""))}
+    return 60.0 * float(E["MT-40"]["person_hours"]), 60.0 * float(E["MT-31"]["person_hours"])
 
 
 def _set(d, dotted, value):
@@ -114,7 +166,7 @@ def load(**overrides) -> dict:
     y = yaml.safe_load(open(DATA / "params.yaml"))
     P = copy.deepcopy(y)
     for k, v in overrides.items():
-        if k in ("faults_scale", "maint_scale", "cycle_scenario", "gas_high", "h2_generator", "argon_dewar", "fault_set",
+        if k in ("faults_scale", "maint_scale", "maint_set", "cycle_scenario", "gas_high", "h2_generator", "argon_dewar", "fault_set",
                  "coupon_route"):
             continue
         _set(P, k.replace("__", "."), v)
@@ -161,7 +213,14 @@ def load(**overrides) -> dict:
     ms = overrides.get("maint_scale", 1.0)
     for k in maint:
         k["interval"] /= ms
+    for mid, fields in (overrides.get("maint_set") or {}).items():   # e.g. {"MT-07": {"cell_min": 21600}}
+        k = next(x for x in maint if x["id"] == mid)
+        k.update(fields)
     P["maintenance"] = maint
+    change, switch_test = gas_change_minutes()
+    for g, v in P["gas"].items():
+        # hydrogen and ethylene: ping E's MT-40 change-out; argon (inert) keeps its own time; MT-31 rides on all
+        v["change_min"] = (change if g in ("hydrogen", "ethylene") else v["change_min"]) + switch_test
     return P
 
 
