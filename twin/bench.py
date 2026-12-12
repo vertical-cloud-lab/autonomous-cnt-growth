@@ -158,10 +158,21 @@ def _sim_campaign70(c: dict) -> dict:
     marks = []                                    # (elapsed s) at each checkpoint's evaluation, in order
     orig_eval = C.evaluate
 
+    gp_hash = hashlib.sha256()
+    last = {}
+
     def fit(X, y, seed, warm=None):               # the campaign's fit, inside a fork: torch's global generator is
         fit_log.append(int(seed))                 # restored after it, so nothing outside a fit sees it move
         with torch.random.fork_rng(devices=[]):
-            return orig_fit(X, y, seed, warm)
+            out = orig_fit(X, y, seed, warm)
+        # the GP state: every fit's hyperparameters as exact floats (a last-bit difference in a fit shows here
+        # before it changes any decision; byu-vcl's gpcheck6 found row and log hashes alone miss it)
+        ls, os_, noise, mean = out
+        vals = [float(v).hex() for v in list(np.asarray(ls).reshape(-1)) + [os_, noise, mean]]
+        gp_hash.update((",".join(vals) + ";").encode())
+        last.update(lengthscales=[float(v) for v in np.asarray(ls).reshape(-1)], outputscale=float(os_),
+                    noise=float(noise), mean=float(mean), n_points=int(len(y)))
+        return out
 
     t0 = time.time()
 
@@ -200,6 +211,7 @@ def _sim_campaign70(c: dict) -> dict:
         reports=reports,
         within_years=_within(years, fr),
         seeds=dict(seeds.to_dict(extra=dict(campaign=res["seeds"]))),
+        gp_state=dict(fits_sha256=gp_hash.hexdigest(), n_fits=len(fit_log), last_fit=last),
         torch_rng_used=moved,
         timing=dict(total_s=round(total, 2), acquisition_s=round(res["timing"]["acquisition_s"], 2),
                     hyperfit_s=round(res["timing"]["hyperfit_s"], 2), n_fits=len(fit_log),
