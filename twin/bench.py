@@ -240,11 +240,12 @@ ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin}
 def simulate(c: dict) -> dict:
     """One row: run the config and wrap the engine's output with the run id, environment and code."""
     from twin.seeding import seed_globals
+    code = R.code()                                    # the code as the run starts (and as it was imported)
     seed_globals(c["seed"])
     body = ENGINES[c["engine"]](c)
     row = dict(run_id=run_id(c), cfg=dict(c), **body)
     row["env"] = _env_short()
-    row["code"] = R.code()
+    row["code"] = code
     row["made_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     row["row_sha256"] = R.row_hash(row)
     return row
