@@ -509,7 +509,7 @@ def splice_init(case: Path, src: Path):
     return dict(init_from=src.name, time=t.name, fields=n)
 
 
-def splice_map(case: Path, src: Path):
+def splice_map(case: Path, src: Path, fields=("T", "U", "p_rgh", "p")):
     """Start from a converged case on another mesh of the same geometry (the mesh study): every cell of this case
     takes the latest internal value of the source cell whose center is nearest, region by region (T in every region;
     U, p_rgh and p in the gas), keeping this case's boundary conditions. Cell centers come from writeCellCentres at
@@ -536,7 +536,7 @@ def splice_map(case: Path, src: Path):
         Cn, Cs = centres(case, r), centres(src, r)
         k = cKDTree(Cs).query(Cn)[1]
         cells[r] = [len(Cn), len(Cs)]
-        for fld in ("T", "U", "p_rgh", "p"):
+        for fld in fields:
             f_new, f_src = case / "0" / r / fld, t / r / fld
             if not (f_new.exists() and f_src.exists()):
                 continue
@@ -581,7 +581,7 @@ def run(spec: dict, fresh=False, mesh_from: str | None = None):
     if spec.get("init_from"):
         spec["_init"] = splice_init(case, RUNS / spec["init_from"])
     elif spec.get("map_from"):
-        spec["_init"] = splice_map(case, RUNS / spec["map_from"])
+        spec["_init"] = splice_map(case, RUNS / spec["map_from"], tuple(spec.get("map_fields", ("T", "U", "p_rgh", "p"))))
     (case / "spec.json").write_text(json.dumps(spec, indent=1))
     t_set = time.time()
     if NP > 1:

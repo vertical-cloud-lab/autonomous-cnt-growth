@@ -92,6 +92,48 @@ def coupon(case: str, title: str | None = None, name: str | None = None):
            sources=[SRC(f"out/cht/{case}.json", "coupon field summary"), SRC(f"out/cht/{case}_coupon.npz", "map")])
 
 
+def coupons(cases, title: str, name: str = "coupon_sizes", vmin=None, vmax=None):
+    """Coupon top-face fields side by side at true scale and on one color scale, with the heater element's edge
+    (9.15 mm radius) and the button's edge (12.7 mm) drawn."""
+    data = []
+    for case, lab in cases:
+        z = np.load(ROOT / "out" / "cht" / f"{case}_coupon.npz")
+        js = json.loads((ROOT / "out" / "cht" / f"{case}.json").read_text())
+        T = z["T"] - 273.15 if np.nanmax(z["T"]) > 673 else z["T"]
+        data.append((case, lab, z["gx"] * 1e3, z["gy"] * 1e3, T, js))
+    lo = vmin if vmin is not None else min(np.nanmin(d[4]) for d in data)
+    hi = vmax if vmax is not None else max(np.nanmax(d[4]) for d in data)
+    n = len(data)
+    w = 0.25
+    x0 = (1 - n * w - (n - 1) * 0.04) / 2
+    fig, ax0 = S.frame(title, tag="SIMULATED, 3D heat and gas flow model, BYU recipe A, heater at 950 °C",
+                       rect=(x0, 0.27, w, w * 16 / 9))
+    axes = [ax0] + [fig.add_axes((x0 + i * (w + 0.04), 0.27, w, w * 16 / 9)) for i in range(1, n)]
+    nums = {}
+    th = np.linspace(0, 2 * np.pi, 200)
+    for ax, (case, lab, gx, gy, T, js) in zip(axes, data):
+        ax.set_aspect("equal")
+        ax.pcolormesh(gx, gy, T, cmap=CMAP, shading="auto", vmin=lo, vmax=hi)
+        for r, ls in ((9.15, "-"), (12.7, "--")):
+            ax.plot(r * np.cos(th), r * np.sin(th), color=S.GRAY, lw=3.5, ls=ls, zorder=4)
+        ax.set_xlim(-13.5, 13.5)
+        ax.set_ylim(-13.5, 13.5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ct = js["coupon_top"]
+        ax.text(0, -15.5, f"{lab}: {ct['range_K']:.1f} K" if ct["range_K"] < 10 else f"{lab}: {ct['range_K']:.0f} K",
+                ha="center", va="top", fontsize=S.TEXT, color=S.INK)
+        ax.text(0, -19.5, f"{ct['min_C']:.0f} to {ct['max_C']:.0f} °C", ha="center", va="top", fontsize=S.TEXT,
+                color=S.DARK)
+        nums[case] = dict(range_K=ct["range_K"], min_C=ct["min_C"], max_C=ct["max_C"], center_C=ct["center_C"])
+    fig.text(0.5, 0.27 + w * 16 / 9 + 0.03, "circles: edge of the heater element (solid) and of the button (dashed); gas flows →",
+             fontsize=S.TEXT, color=S.DARK, va="bottom", ha="center")
+    S.save(fig, name, out=OUT, numbers=nums,
+           sources=[SRC(f"out/cht/{c}.json", "coupon summary") for c, _ in cases])
+
+
 # ------------------------------------------------------------------------------------------------- section cut
 def sample_section(z, h=0.5, xlim=(-175, 175), zlim=(-60, 70)):
     """Nearest cell center (3D) for every pixel of the y = 0 plane: region index, T, gas velocity."""
@@ -336,13 +378,59 @@ def zones(title: str | None = None, name: str = "uniform_zone_variants"):
     S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/uniform_zone_summary.csv", "cht/zone_table.py")])
 
 
+CHEM_SPECIES = (("C2H2", "acetylene, C₂H₂"), ("C4H4", "vinylacetylene, C₄H₄"), ("CH4", "methane, CH₄"),
+                ("C3H6", "propene, C₃H₆"), ("C2H6", "ethane, C₂H₆"))
+
+
+def chem_preheat(off: str = "byua_950_coarse_bare", on: str = "byua_950_pre_it2", title: str | None = None,
+                 name: str = "chem_preheat"):
+    """Species reaching the catalyst with the preheater off and on (Cantera on the coupled model's gas field)."""
+    a = json.loads((ROOT / "out" / "chem" / f"{off}.json").read_text())
+    b = json.loads((ROOT / "out" / "chem" / f"{on}.json").read_text())
+    ca, cb = a["carbon_species_ppm"], b["carbon_species_ppm"]
+    fig, ax = S.frame(title or "", tag="SIMULATED, Cantera (CRECK) on the 3D heat and gas flow model, BYU recipe A",
+                      rect=(0.36, 0.25, 0.42, 0.47))
+    S.style_axes(ax)
+    y = np.arange(len(CHEM_SPECIES))[::-1]
+    nums = {}
+    for yi, (sp, lab) in zip(y, CHEM_SPECIES):
+        va, vb = max(ca.get(sp, 0.0), 0.1), max(cb.get(sp, 0.0), 0.1)
+        ax.plot([va, vb], [yi, yi], color=S.LIGHT, lw=S.LW_REF, zorder=1)
+        ax.plot([va], [yi], "o", ms=22, color=S.GRAY, zorder=2)
+        ax.plot([vb], [yi], "o", ms=22, color=S.EMPH, zorder=3)
+        ax.text(vb * 1.6, yi, f"{cb.get(sp, 0.0):,.0f}", va="center", ha="left", fontsize=S.TEXT, color=S.EMPH)
+        v0 = ca.get(sp, 0.0)
+        ax.text(va / 1.6, yi, "<0.1" if v0 < 0.1 else (f"{v0:,.1f}" if v0 < 10 else f"{v0:,.0f}"),
+                va="center", ha="right", fontsize=S.TEXT, color=S.GRAY)
+        ax.text(0.003, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK)
+        nums[sp] = dict(off_ppm=ca.get(sp, 0.0), on_ppm=cb.get(sp, 0.0))
+    ax.set_xscale("log")
+    ax.set_xlim(0.01, 3e6)
+    ax.set_xticks([1, 1000, 1000000])
+    ax.set_xticklabels(["1", "1,000", "1,000,000"])
+    ax.tick_params(labelsize=S.TEXT)
+    ax.set_xlabel("ppm at the catalyst", fontsize=S.TEXT, color=S.DARK)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_ylim(-0.6, len(CHEM_SPECIES) - 0.3)
+    sp0 = CHEM_SPECIES[0][0]
+    ax.text(max(ca.get(sp0, 0.0), 0.1), y[0] + 0.42, "preheater off", color=S.GRAY, fontsize=S.TEXT, va="bottom",
+            ha="right")
+    ax.text(max(cb.get(sp0, 0.0), 0.1), y[0] + 0.42, "on, 750 °C", color=S.EMPH, fontsize=S.TEXT, va="bottom",
+            ha="left")
+    nums["chemical_heat_W"] = dict(off=a["chemical_heat_W"], on=b["chemical_heat_W"])
+    nums["tube_residence_s"] = b["tube_residence_s"]
+    S.save(fig, name, out=OUT, numbers=nums, sources=[SRC(f"out/chem/{off}.json", "preheater off"),
+                                                       SRC(f"out/chem/{on}.json", "preheater on")])
+
+
 DOE_LABEL = {"T_set_C": "set point 850 to 950 °C", "sccm": "flow 600 to 1200 sccm", "x_C2H4": "C₂H₄ 20 to 58 %",
              "x_He": "He 0 to 30 %", "ar_share": "Ar share 0 to 50 %", "h2o_ppm": "water 0 to 500 ppm",
              "T_inlet": "preheat off to 727 °C"}
 
 
 def doe_effects(title: str | None = None, name: str = "doe_effects",
-                panels=(("coupon_range_K", "coupon spread", "K"), ("active_C_ppm", "carbon at catalyst", "ppm"))):
+                panels=(("coupon_range_K", "coupon spread", "K"), ("c2h2_ppm", "acetylene at catalyst", "ppm"))):
     """Main effects from the 8-run fraction: each bar is the size of the response's change when one setting goes
     from its low to its high level; the label gives the sign."""
     eff = json.loads((ROOT / "out" / "doe" / "effects.json").read_text())
@@ -402,4 +490,7 @@ if __name__ == "__main__":
     {"coupon": lambda: coupon(a.case, a.title, a.name), "section": lambda: section(a.case, a.title, a.name),
      "heatup": lambda: heatup(a.case, a.title, a.name), "zones": lambda: zones(a.title),
      "stress": lambda: stress_twoway(a.case or "heatup_h2ar60", a.title),
-     "doe": lambda: doe_effects(a.title)}[a.what]()
+     "doe": lambda: doe_effects(a.title),
+     "chem": lambda: chem_preheat(title=a.title),
+     "coupons": lambda: coupons([(c.split(":")[0], c.split(":")[1]) for c in a.case.split(",")], a.title,
+                                a.name or "coupon_sizes")}[a.what]()
