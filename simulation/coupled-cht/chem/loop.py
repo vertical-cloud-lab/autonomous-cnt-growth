@@ -103,7 +103,24 @@ def stirred_cell(g, Y_in: np.ndarray, Tb: np.ndarray, Vb: np.ndarray, mdot: floa
     return Y, np.array(q), tau, float(resid), sol.nfev
 
 
-def run(case_name: str, write_source=False, bins=24):
+def continue_case(case: Path, iters: int, nproc: int = 2) -> int:
+    """Continue a converged steady CHT case for `iters` more iterations with the source in place (the solver is
+    called directly: cht/case.py would rewrite constant/gas/fvOptions and drop the coded source)."""
+    from case import docker
+    t = latest_time(case)
+    cd = case / "system" / "controlDict"
+    txt = cd.read_text()
+    end = int(round(float(t))) + iters
+    txt = re.sub(r"\nendTime\s+[^;]+;", f"\nendTime {end};", txt)
+    cd.write_text(txt)
+    docker(case, "decomposePar -allRegions -force -latestTime", "log.decompose_chem")
+    rc = docker(case, f"mpirun --oversubscribe -np {nproc} chtMultiRegionSimpleFoam -parallel", "log.solve_chem",
+                check=False)
+    docker(case, "reconstructPar -allRegions -latestTime", "log.reconstruct_chem", check=False)
+    return rc
+
+
+def run(case_name: str, write_source=False, bins=24, tag=""):
     case = RUNS / case_name
     spec = json.loads((case / "spec.json").read_text())
     t = latest_time(case)
@@ -145,7 +162,7 @@ def run(case_name: str, write_source=False, bins=24):
                carbon_per_molecule_in=round(carbon_in, 4), steady_residual=resid, rhs_evaluations=nfev,
                mechanism="CRECK C1-C3 HT (run 3), " + str(MECH.name))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{case_name}.json").write_text(json.dumps(res, indent=1) + "\n")
+    (OUT / f"{case_name}{tag}.json").write_text(json.dumps(res, indent=1) + "\n")
     if write_source:
         write_coded_source(case, Tb, q)
     return res
@@ -203,7 +220,13 @@ if __name__ == "__main__":
     ap.add_argument("case")
     ap.add_argument("--source", action="store_true")
     ap.add_argument("--bins", type=int, default=24)
+    ap.add_argument("--tag", default="", help="suffix for out/chem/<case><tag>.json (loop iterations)")
+    ap.add_argument("--continue-iters", type=int, default=0,
+                    help="after writing the source, continue the CHT case this many iterations")
+    ap.add_argument("--np", type=int, default=2)
     a = ap.parse_args()
-    r = run(a.case, a.source, a.bins)
+    r = run(a.case, a.source, a.bins, a.tag)
+    if a.source and a.continue_iters:
+        r["continue_returncode"] = continue_case(RUNS / a.case, a.continue_iters, a.np)
     print(json.dumps({k: r[k] for k in ("cell_residence_s", "tube_residence_s", "chemical_heat_W",
                                          "carbon_species_ppm", "steady_residual")}, indent=1))

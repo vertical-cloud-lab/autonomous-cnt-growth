@@ -40,12 +40,15 @@ def amplitude(spec):
 def build(name: str, src: str, spec: dict):
     run = RUNS / name
     run.mkdir(parents=True, exist_ok=True)
-    amp = amplitude(spec)
+    steady = bool(spec.get("steady"))      # steady two-way: pseudo-time windows, the heater at its set point
+    amp = None if steady else amplitude(spec)
     sspec = dict(T_set_C=spec["T_set_C"], gas=spec["gas"], carrier=spec["carrier"], coil=spec["coil"],
-                 dt=spec["window"], t_end=spec["t_end"], amplitude=amp, T_init=spec["T_init"],
-                 out_every=max(1, int(round(60.0 / spec["window"]))))
-    sinfo = S.make(name, spec.get("solid_level", "coarse"), spec["bare"], spec.get("variant") or {}, sspec, rays=spec["rays"])
-    finfo = F.make_fluid(run, RUNS / src, spec, spec["window"], spec["n_sub"], spec["nproc"])
+                 dt=spec["window"], t_end=spec["t_end"], amplitude=amp, T_init=spec["T_init"], steady=steady,
+                 out_every=1 if steady else max(1, int(round(60.0 / spec["window"]))))
+    sinfo = S.make(name, spec.get("solid_level", "coarse"), spec["bare"], spec.get("variant") or {}, sspec,
+                   rays=spec["rays"], vwf_from=spec.get("vwf_from"))
+    finfo = F.make_fluid(run, RUNS / src, spec, spec["window"], spec["n_sub"], spec["nproc"],
+                         write_every=spec.get("write_every", 60.0))
     F.write_precice(run, spec["window"], spec["t_end"], spec["max_it"], spec["tol_T"], spec["tol_q"],
                     spec["map_T"], spec["map_q"], spec["explicit"])
     finfo["prerun"] = F.prerun(run, spec.get("prerun_iters", 400), max(2, spec["nproc"]))

@@ -1,0 +1,40 @@
+{
+ "case": "h2ar60_950_coarse",
+ "time": "3000",
+ "mesh": "all.msh",
+ "parts": {
+  "VP_GLASS": {
+   "region": "glass",
+   "nodes": 1890,
+   "linear": 1492,
+   "nearest": 398,
+   "source_points": 3052,
+   "T_C": [
+    39.2,
+    58.68
+   ]
+  },
+  "VP_KOVAR": {
+   "region": "kovar",
+   "nodes": 725,
+   "linear": 536,
+   "nearest": 189,
+   "source_points": 912,
+   "T_C": [
+    38.54,
+    40.47
+   ]
+  },
+  "VP_FLANGE": {
+   "region": "steel",
+   "nodes": 1162,
+   "linear": 1122,
+   "nearest": 40,
+   "source_points": 104410,
+   "T_C": [
+    37.83,
+    39.24
+   ]
+  }
+ }
+}
