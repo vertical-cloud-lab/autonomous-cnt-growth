@@ -192,7 +192,7 @@ Child 1's discrete-event facility (twin/facility.py, the commit in each fixture'
 | consumables / substrates_bought | Si wafers with 100 nm oxide: 478 (12 coupons of 20 mm a wafer, operations/data/params.yaml) | $11,377 | $12,725 | $22,697 | wafer_100_oxide |
 | consumables / substrates_made | catalyst films made in BYU's cleanroom: 120 batches of four wafers, 3 h of evaporator time each | $10,756 | $19,719 | $28,682 | iml_evaporator_hour |
 | consumables / catalyst_sources | Fe and Al2O3 sources for the cleanroom batches | $598 | $1,494 | $2,390 | cleanroom_sources_per_batch |
-| consumables / quartz | quartz carriers retired by wear: 7.3 | $291 | $582 | $874 | quartz_carrier |
+| consumables / quartz_wear | quartz carriers retired by wear: 7.3 | $291 | $582 | $874 | quartz_carrier |
 | consumables / indenter_tips | indenter punches: 2.3 for 5,645 tests | $34 | $68 | $102 | indenter_tip |
 | consumables / lab_supplies | gloves, wipes, IPA, archive boxes: 5,653 forests | $2,826 | $5,653 | $8,479 | lab_supplies_per_forest |
 | consumables / waste | CNT waste bags and sealed containers | $100 | $200 | $300 | waste_year |
@@ -354,7 +354,7 @@ Child 1's discrete-event facility (twin/facility.py, the commit in each fixture'
 | consumables / catalyst_sources | Crucible liners, FABMATE graphite, 7 cc, set of 2 (BOM SB24): 4.10 for 819 batches (about 100 heat cycles a liner (assumed)) | $1,090 | $1,090 | $1,090 | evap_liner_fe |
 | consumables / catalyst_sources | Crucible liners, tungsten, 7 cc, set of 2 (BOM SB25): 2.05 for 819 batches (about 200 heat cycles a liner (assumed)) | $901 | $901 | $901 | evap_liner_al2o3 |
 | consumables / catalyst_sources | QCM crystal, 6 MHz, gold (BOM SB31, packs of 10): 8.19 for 819 batches (about 1 um of mostly Al2O3 a crystal, 100 batches at about 10 nm (assumed)) | $45 | $45 | $45 | qcm_crystal |
-| consumables / quartz | quartz carriers retired by wear: 7.3 | $291 | $582 | $874 | quartz_carrier |
+| consumables / quartz_wear | quartz carriers retired by wear: 7.3 | $291 | $582 | $874 | quartz_carrier |
 | consumables / indenter_tips | indenter punches: 2.3 for 5,645 tests | $34 | $68 | $102 | indenter_tip |
 | consumables / lab_supplies | gloves, wipes, IPA, archive boxes: 5,653 forests | $2,826 | $5,653 | $8,479 | lab_supplies_per_forest |
 | consumables / waste | CNT waste bags and sealed containers | $100 | $200 | $300 | waste_year |

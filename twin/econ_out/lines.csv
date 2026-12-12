@@ -6,7 +6,7 @@ autonomous,consumables,gas_purge,"argon used as purge (backfills, window purge, 
 autonomous,consumables,substrates_bought,"Si wafers with 100 nm oxide: 478 (12 coupons of 20 mm a wafer, operations/data/params.yaml)",478.0287,wafer,11377.08,12725.12,22696.8,wafer_100_oxide,,,0.0
 autonomous,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 120 batches of four wafers, 3 h of evaporator time each",358.5215,evaporator h,10755.64,19718.68,28681.72,iml_evaporator_hour,,,0.0
 autonomous,consumables,catalyst_sources,Fe and Al2O3 sources for the cleanroom batches,119.5072,batch,597.54,1493.84,2390.14,cleanroom_sources_per_batch,,,0.0
-autonomous,consumables,quartz,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
+autonomous,consumables,quartz_wear,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
 autonomous,consumables,indenter_tips,"indenter punches: 2.3 for 5,645 tests",2.258,each,33.87,67.74,101.61,indenter_tip,,,0.0
 autonomous,consumables,lab_supplies,"gloves, wipes, IPA, archive boxes: 5,653 forests",5652.5336,forest,2826.27,5652.53,8478.8,lab_supplies_per_forest,,,0.0
 autonomous,consumables,waste,CNT waste bags and sealed containers,1.0,year,100.0,200.0,300.0,waste_year,,,0.0
@@ -163,7 +163,7 @@ autonomous_evaporator,consumables,catalyst_sources,"Aluminum oxide, 99.99 %, sap
 autonomous_evaporator,consumables,catalyst_sources,"Crucible liners, FABMATE graphite, 7 cc, set of 2 (BOM SB24): 4.10 for 819 batches (about 100 heat cycles a liner (assumed))",4.0974,set,1089.91,1089.91,1089.91,evap_liner_fe,,,0.0
 autonomous_evaporator,consumables,catalyst_sources,"Crucible liners, tungsten, 7 cc, set of 2 (BOM SB25): 2.05 for 819 batches (about 200 heat cycles a liner (assumed))",2.0487,set,901.43,901.43,901.43,evap_liner_al2o3,,,0.0
 autonomous_evaporator,consumables,catalyst_sources,"QCM crystal, 6 MHz, gold (BOM SB31, packs of 10): 8.19 for 819 batches (about 1 um of mostly Al2O3 a crystal, 100 batches at about 10 nm (assumed))",8.1948,each,45.07,45.07,45.07,qcm_crystal,,,0.0
-autonomous_evaporator,consumables,quartz,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
+autonomous_evaporator,consumables,quartz_wear,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
 autonomous_evaporator,consumables,indenter_tips,"indenter punches: 2.3 for 5,645 tests",2.258,each,33.87,67.74,101.61,indenter_tip,,,0.0
 autonomous_evaporator,consumables,lab_supplies,"gloves, wipes, IPA, archive boxes: 5,653 forests",5652.5336,forest,2826.27,5652.53,8478.8,lab_supplies_per_forest,,,0.0
 autonomous_evaporator,consumables,waste,CNT waste bags and sealed containers,1.0,year,100.0,200.0,300.0,waste_year,,,0.0

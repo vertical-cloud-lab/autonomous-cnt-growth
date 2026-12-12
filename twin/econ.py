@@ -790,7 +790,7 @@ def cost_by_year(summaries: list, events: list | None = None, **kw) -> dict:
 
 # ------------------------------------------------------------------------------- cost of one run (for policies)
 VARIABLE_SUBS = ("gas_", "substrates_bought", "substrates_made", "catalyst_sources", "indenter_tips", "lab_supplies",
-                 "electricity", "gas_fees")
+                 "electricity", "gas_fees", "quartz_wear")   # what run_cost prices per run; the rest is in its time cost
 
 
 def unit_costs(route: str = "cleanroom", which: str = "value") -> dict:
@@ -1060,7 +1060,7 @@ def build(a: Activity, capital: bool = True, discount: float = 0.0, bom_scenario
               runs, "coupon", _uc("coupon_bought_coated"), ("coupon_bought_coated",))
     # ---- consumables: quartz, tips, supplies, waste (filters, gaskets, rings, tubes come with their tasks below)
     if a.carriers_worn:
-        L.add("consumables", "quartz", f"quartz carriers retired by wear: {a.carriers_worn:,.1f}", a.carriers_worn,
+        L.add("consumables", "quartz_wear", f"quartz carriers retired by wear: {a.carriers_worn:,.1f}", a.carriers_worn,
               "each", _uc("quartz_carrier"), ("quartz_carrier",), CARRIER_WEAR[1])
     n_ind = a.indentations or a.tested
     n = n_ind * S.ITEMS["indenter_tip"].per
