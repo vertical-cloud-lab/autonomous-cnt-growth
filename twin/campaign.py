@@ -22,8 +22,7 @@ import numpy as np
 
 from twin import INTERFACES_VERSION
 from twin import recipe as RC
-from twin.facility import H_YEAR, Config, Facility
-from twin.seeding import seed_record
+from twin.facility import H_YEAR, STREAM, Config, Facility
 from twin.stubs import FixedPolicy, RandomPolicy, StubTruth
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +72,24 @@ POLICIES = {
     "ops_recipe": lambda: FixedPolicy(ops_recipe(), fidelity="indent"),
     "byu_baseline": lambda: FixedPolicy(None, fidelity="indent"),
 }
+
+
+def seed_record(master: int, extra: dict | None = None) -> dict:
+    """The seed record written into every result (INTERFACES.md section 6). Child 5's twin/seeding.py SeedRecord is
+    the full version (per-fit torch seeds); the engine itself draws only numpy streams."""
+    import platform
+    import subprocess
+    import simpy
+    try:
+        commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short=7", "HEAD"], capture_output=True,
+                                text=True, timeout=10).stdout.strip() or None
+    except Exception:
+        commit = None
+    rec = dict(master=int(master), streams=dict(STREAM), numpy=np.__version__, simpy=simpy.__version__,
+               python=platform.python_version(), commit=commit, interfaces=INTERFACES_VERSION,
+               rule="np.random.default_rng([master, stream id, sub ids...]); each built once, never re-seeded")
+    rec.update(extra or {})
+    return rec
 
 
 def best_so_far(history, truth, objective="H"):

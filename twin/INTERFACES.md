@@ -182,7 +182,7 @@ in the ledger; child 3 amortizes it separately.
 
 One master seed per replicate. Every random stream is a `numpy.random.Generator` built once, at the
 start, as `np.random.default_rng([master, STREAM[name], *sub])`, and never re-seeded during a run (no seed
-switches mid-replay). `twin/seeding.py` (child 5 may extend it; the ids are fixed):
+switches mid-replay). The ids are fixed; `twin/seeding.py` is child 5's module (its `SeedRecord`, per-fit torch seeds with `SeedRecord.fit()`, and the common seed designs), and the engine's own `Streams` (`twin/facility.py`) use the same ids:
 
 | Stream | id | Used for |
 |---|---|---|
@@ -192,9 +192,10 @@ switches mid-replay). `twin/seeding.py` (child 5 may extend it; the ids are fixe
 | `truth` | 4 | every observation |
 | `policy` | 5 | the policy's own choices |
 | `supply` | 6 | lead times and prices (child 3) |
-| `torch` | 7 | per-fit torch seeds, `Streams.fit_seed()`, drawn in order |
+| `torch` | 7 | per-fit torch seeds, drawn in order (`SeedRecord.fit()` in child 5's `twin/seeding.py`) |
+| `design` | 8 | Sobol scrambles and candidate sets a policy draws (child 5) |
 
-`seed_record(master)` is written into every result: `dict(master, streams, numpy, torch, botorch, simpy,
+`twin.campaign.seed_record(master)` is written into every engine result: `dict(master, streams, numpy, simpy,
 python, commit, interfaces, rule)`. Compared arms share master seeds (common random numbers), so the ready
 day and the failure-mode streams are the same for every policy, as in byu-vcl's twin.
 

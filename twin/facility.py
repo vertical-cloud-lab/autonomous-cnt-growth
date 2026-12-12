@@ -31,7 +31,6 @@ import simpy
 from twin import INTERFACES_VERSION
 from twin import recipe as RC
 from twin.calendar import H_DAY, Calendar
-from twin.seeding import Streams
 
 ROOT = Path(__file__).resolve().parents[1]
 H_YEAR = 365.25 * H_DAY
@@ -45,6 +44,32 @@ def _load(name, path):
 
 
 OPS = _load("twin_ops_params", ROOT / "operations" / "model" / "params.py")   # the operations model's loader
+
+# ---------------------------------------------------------------------------------------------- random streams
+# INTERFACES.md section 6. The ids are the ones in twin/seeding.py (child 5's module, which owns the seed record);
+# they are repeated here so the engine does not depend on that module's other contents.
+STREAM = dict(facility=1, failures=2, readiness=3, truth=4, policy=5, supply=6, torch=7, design=8)
+
+
+class Streams:
+    """A replicate's generators, each built once from [master, stream id, sub ids...] and never re-seeded."""
+
+    def __init__(self, master: int):
+        self.master = int(master)
+        self.rngs = {k: np.random.default_rng([self.master, v]) for k, v in STREAM.items()}
+
+    def __getitem__(self, k) -> np.random.Generator:
+        return self.rngs[k]
+
+    def sub(self, name: str, i: int) -> np.random.Generator:
+        key = f"{name}:{i}"
+        if key not in self.rngs:
+            self.rngs[key] = np.random.default_rng([self.master, STREAM[name], int(i)])
+        return self.rngs[key]
+
+    def fit_seed(self) -> int:
+        return int(self.rngs["torch"].integers(2 ** 31))
+
 
 # ---------------------------------------------------------------------------------------------- station constants
 CYCLE = dict(
