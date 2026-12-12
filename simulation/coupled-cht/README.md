@@ -32,9 +32,11 @@ All numbers are simulated. Cases ran on the coarse mesh on the GitHub runner unl
 - **Why:** the corners sit 14.1 mm from the center, beyond the 25.4 mm button's 12.7 mm radius, so the carrier under
   them overhangs the heater. The incoming gas is cold (42 °C entering the cell with the preheater off) and tilts the
   field by about 8 K, colder upstream, but the heater's size sets most of the spread.
-- **What helps:** a SiC carrier cuts the spread to 41 K, and putting the 1 in. heater's element in a 2 in. alumina
-  button with a SiC carrier, to 32 K. A 2 in. heater with a matching heated field, and a 10 mm coupon, are running
-  now (table in [Coupon uniformity](#coupon-uniformity)).
+- **What helps most is a smaller coupon:** a 10 mm coupon on the same heater spans 7.5 K, and its ±5 K square is
+  9 mm, nearly all of it. Its corners sit 7.1 mm from the center, inside the heater element's 9.15 mm radius.
+- **What else helps:** a SiC carrier cuts the 20 mm coupon's spread to 41 K, and putting the 1 in. heater's element
+  in a 2 in. alumina button with a SiC carrier, to 32 K. A 2 in. heater with a matching heated field is running now
+  (table in [Coupon uniformity](#coupon-uniformity)).
 
 **2. Can the heat, flow and stress be combined?** Yes, in two ways, both done here:
 
@@ -129,6 +131,11 @@ own mean.
 | 1 in. button, quartz carrier (as drawn, coupon centered) | 130 W | 779 °C | 60 K | 8 mm | 12 mm | 15 mm |
 | SiC carrier | 174 W | 729 °C | 41 K | 10 mm | 13 mm | 16 mm |
 | 2 in. alumina button, 1 in. heated field, SiC carrier | 196 W | 730 °C | 32 K | 11 mm | 14 mm | 17 mm |
+| 10 mm coupon, quartz carrier | 131 W | 778 °C | 7.5 K | 9 mm (of 10) | 9 mm (of 10) | 9 mm (of 10) |
+
+Squares are tested in whole millimeters inside the sampled grid, so 9 mm is the largest a 10 mm coupon can show;
+its whole top lies within 5.0 K of its mean (776 °C). The 10 mm case was stopped at 2,000 iterations to
+free the runner for the sweep; its coupon range had stayed within 0.5 K since iteration 1,500.
 
 ![](out/figures/uniform_zone_variants.png)
 

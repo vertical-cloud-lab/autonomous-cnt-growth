@@ -296,7 +296,9 @@ def stress(cases: list[tuple[str, str]], title: str | None = None, name: str = "
 
 # ------------------------------------------------------------------------------------------------- design variants
 VARIANTS = [("byua_950_coarse_bare", "now: 1 in. button,\nquartz carrier"), ("byua_950_sic", "SiC carrier"),
-            ("byua_950_btn2_sic", "2 in. button,\nSiC carrier"), ("byua_950_sub10", "10 mm coupon,\nquartz carrier")]
+            ("byua_950_btn2_sic", "2 in. button, 1 in.\nheated field, SiC"),
+            ("byua_950_btn2e_sic", "2 in. button and\nheated field, SiC"),
+            ("byua_950_sub10", "10 mm coupon,\nquartz carrier")]
 
 
 def zones(title: str | None = None, name: str = "uniform_zone_variants"):
@@ -308,7 +310,7 @@ def zones(title: str | None = None, name: str = "uniform_zone_variants"):
     for yi, (lab, r) in zip(y, vals):
         rng = float(r["coupon_range_K"])
         ax.barh(yi, rng, color=S.EMPH if "now" not in lab else S.LIGHT, height=0.55)
-        ax.text(rng + 1.0, yi, f"{rng:.0f} K", va="center", fontsize=S.TEXT, color=S.INK)
+        ax.text(rng + 1.0, yi, f"{rng:.1f} K" if rng < 10 else f"{rng:.0f} K", va="center", fontsize=S.TEXT, color=S.INK)
         ax.text(-2.0, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK)
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
@@ -334,6 +336,54 @@ def zones(title: str | None = None, name: str = "uniform_zone_variants"):
     S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/uniform_zone_summary.csv", "cht/zone_table.py")])
 
 
+DOE_LABEL = {"T_set_C": "set point 850 to 950 °C", "sccm": "flow 600 to 1200 sccm", "x_C2H4": "C₂H₄ 20 to 58 %",
+             "x_He": "He 0 to 30 %", "ar_share": "Ar share 0 to 50 %", "h2o_ppm": "water 0 to 500 ppm",
+             "T_inlet": "preheat off to 727 °C"}
+
+
+def doe_effects(title: str | None = None, name: str = "doe_effects",
+                panels=(("coupon_range_K", "coupon spread", "K"), ("active_C_ppm", "carbon at catalyst", "ppm"))):
+    """Main effects from the 8-run fraction: each bar is the size of the response's change when one setting goes
+    from its low to its high level; the label gives the sign."""
+    eff = json.loads((ROOT / "out" / "doe" / "effects.json").read_text())
+    fits = eff["fits"]
+    names = list(DOE_LABEL)
+    fig, ax0 = S.frame(title or "", tag="SIMULATED, 3D heat and gas flow model, 8 runs changing 7 settings at once",
+                       rect=(0.33, 0.13, 0.22, 0.55))
+    axes = [ax0] + [fig.add_axes((0.33 + 0.33 * i, 0.13, 0.22, 0.55)) for i in range(1, len(panels))]
+    y = np.arange(len(names))[::-1]
+    nums = {}
+    for ax, (resp, label, unit) in zip(axes, panels):
+        S.style_axes(ax)
+        e = fits[resp]["effects"]
+        vals = np.array([e[n] for n in names])
+        big = int(np.argmax(np.abs(vals)))
+        m = float(np.abs(vals).max()) or 1.0
+        for i, (yi, v) in enumerate(zip(y, vals)):
+            ax.barh(yi, abs(v), color=S.EMPH if i == big else S.LIGHT, height=0.6)
+            txt = f"{v:+.0f}" if abs(v) >= 10 else f"{v:+.1f}"
+            ax.text(abs(v) + 0.05 * m, yi, f"{txt.replace('-', '−')} {unit}", va="center", ha="left",
+                    fontsize=S.TEXT, color=S.INK if i == big else S.DARK)
+        ax.set_xlim(0, 1.9 * m)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_visible(False)
+        ax.axvline(0, color=S.GRAY, lw=2)
+        ax.set_title(f"{label}, {unit}\naverage {fits[resp]['mean']:.0f} {unit}", fontsize=S.TEXT, color=S.DARK,
+                     loc="left", pad=20, linespacing=1.2)
+        nums[resp] = dict(mean=fits[resp]["mean"], effects=e)
+    for yi, n in zip(y, names):
+        ax0.text(-0.06, (yi + 0.5) / len(names), DOE_LABEL[n], transform=ax0.transAxes, va="center", ha="right",
+                 fontsize=S.TEXT, color=S.INK)
+    ax0.set_ylim(-0.5, len(names) - 0.5)
+    for ax in axes[1:]:
+        ax.set_ylim(-0.5, len(names) - 0.5)
+    S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/doe/effects.json", "doe/fit.py")],
+           notes="8-run resolution III fraction: each effect includes its aliased two-factor interactions; "
+                 "bars show the size of the change from the low to the high level, labels its sign")
+
+
 def stress_twoway(run: str = "heatup_h2ar60", title: str | None = None):
     j = json.loads((ROOT / "out" / "stress" / f"{run}_t900s.json").read_text())["headline"]["sleeve"]["peak_s1_MPa"]
     stress([("OpenFOAM alone,\nmapped one way, steady", "h2ar60_950_coarse_oneway"),
@@ -351,4 +401,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     {"coupon": lambda: coupon(a.case, a.title, a.name), "section": lambda: section(a.case, a.title, a.name),
      "heatup": lambda: heatup(a.case, a.title, a.name), "zones": lambda: zones(a.title),
-     "stress": lambda: stress_twoway(a.case or "heatup_h2ar60", a.title)}[a.what]()
+     "stress": lambda: stress_twoway(a.case or "heatup_h2ar60", a.title),
+     "doe": lambda: doe_effects(a.title)}[a.what]()
