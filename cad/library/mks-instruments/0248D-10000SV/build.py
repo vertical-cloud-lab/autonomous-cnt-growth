@@ -166,11 +166,16 @@ def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True, o
     if outline not in ("catalog", "cad"):
         raise ValueError(outline)
     cad = outline == "cad"
-    # body block and collar (separate parts on the real valve; fused here, the joint kept as its groove)
+    # body block and collar (separate parts on the real valve; fused here, the joint kept as its groove). The photos'
+    # edge breaks (0.3 mm on the block's corners, 0.5 mm round the collar top) are left out of outline="cad": MKS's
+    # file draws these edges sharp, and issue 48's surface gate reads them (0.12 and 0.41 mm)
     zj = BLOCK_H + SEAM["h"] / 2
-    block = cq.Workplane("XY").box(BASE, BASE, zj, centered=(True, True, False)).edges("|Z").fillet(0.3)
-    plate = (cq.Workplane("XY").box(BASE, BASE, TOP - zj, centered=(True, True, False)).faces(">Z").edges()
-             .chamfer(0.5).translate((0, 0, zj)))
+    block = cq.Workplane("XY").box(BASE, BASE, zj, centered=(True, True, False))
+    plate = cq.Workplane("XY").box(BASE, BASE, TOP - zj, centered=(True, True, False))
+    if not cad:
+        block = block.edges("|Z").fillet(0.3)
+        plate = plate.faces(">Z").edges().chamfer(0.5)
+    plate = plate.translate((0, 0, zj))
     body = block.union(plate)
     seam = (cq.Workplane("XY").rect(BASE + 2, BASE + 2).rect(BASE - 2 * SEAM["d"], BASE - 2 * SEAM["d"])
             .extrude(SEAM["h"]).translate((0, 0, BLOCK_H)))

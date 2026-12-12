@@ -145,31 +145,31 @@ fidelity:
     stated_mm: 85.852
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Table 1: B 3.38 in. (85.9), all fittings"
-    measure: {plane_gap: {normal: [0, 0, 1], near: [[10, 5, 0], [3.3, 0, 85.9]]}}
-    note: "the manual gives inches with mm for reference; the model uses the reference 85.9, 0.048 over 3.38 in."
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[10, 5, 0], [3.3, 0, 85.852]]}}
+    note: "the manual gives inches with mm for reference; the model draws 3.38 in. exactly, as MKS's 248A file does (issue 59; it drew the 85.9 reference before, 0.048 over)"
   - name: "mounting holes apart (1.00 in.)"
     stated_mm: 25.4
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 1.00 (25.4)"
-    measure: {axis_gap: {near: [[1.8986, -12.7, 4], [1.8986, 12.7, 4]]}}
+    measure: {axis_gap: {near: [[2.413, -12.7, 4], [2.413, 12.7, 4]]}}
     note: "Figure 3 does not say which way the hole pair runs; drawn across the flow (part.yaml still_guessed)"
   - name: "mounting hole from the orifice center line (0.50 in.)"
     stated_mm: 12.7
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 0.50 (12.7)"
-    measure: {axis_radius: {near: [1.8986, 12.7, 4], about: [0, 0, 1]}}
+    measure: {axis_radius: {near: [2.413, 12.7, 4], about: [0, 0, 1]}}
   - name: "mounting hole thread depth (0.31 in.)"
     stated_mm: 7.874
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 10-24 UNC-2B x 0.31 DP, 2 holes for mounting"
     measure: {plane_pos: {normal: [0, 0, 1], near: [0, 12.7, 7.874]}}
     note: "drawn as a flat-bottomed bore of the thread depth"
-  - name: "mounting holes 10-24 UNC-2B: minor diameter (0.1450 to 0.1555 in.)"
-    stated_mm: 3.8163
-    tol_mm: 0.1334
-    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3: 10-24 UNC-2B; ASME B1.1 class 2B minor diameter limits 0.1450 to 0.1555 in. (standard not opened in this run; the basic internal minor diameter, 0.1449 in., checked on eFunda's UNC table, 2026-12-11)"
-    measure: {cyl_d: {near: [1.8986, 12.7, 4], axis: [0, 0, 1]}}
-    note: "the model draws the No. 25 tap-drill bore (0.1495 in.), not the thread"
+  - name: "mounting holes 10-24 UNC-2B: drawn at the major diameter (0.190 in.)"
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3: 10-24 UNC-2B (No. 10, 0.190 in. basic major diameter, ASME B1.1); MKS's 248A STEP (issue 59) draws the holes at this diameter"
+    measure: {cyl_d: {near: [2.413, 12.7, 4], axis: [0, 0, 1]}}
+    note: "drawn at the major diameter as MKS's 248A file draws them, so a screw at its nominal size fits (issue 59, DEC-989); issue 48 wrote this check for the No. 25 tap-drill bore (0.1495 in.) drawn before, against the class 2B minor diameter limits (0.1450 to 0.1555 in.)"
   - name: "fitting body hex across flats (SS-400-1-2ST, 1/2 in.)"
     stated_mm: 12.7
     tol_mm: 0.05
@@ -214,17 +214,17 @@ fidelity:
     stated_mm: 6.858
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 head diameter 0.270 in. (max), as transcribed in build.py SHCS"
-    measure: {cyl_d: {near: [17.629, 14.2, 39.5], axis: [0, 0, 1]}}
+    measure: {cyl_d: {near: [17.797, 14.368, 39.7], axis: [0, 0, 1]}}
   - name: "collar screw head height (8-32 socket-head cap screw, 0.164 in.)"
     stated_mm: 4.1656
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 head height 0.164 in. (max), as transcribed in build.py SHCS"
-    measure: {plane_gap: {normal: [0, 0, 1], near: [[16, 0, 37.9], [16.8, 14.2, 42.0556]]}}
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[16, 0, 38.1], [16.8, 14.368, 42.2556]]}}
   - name: "collar screw hex socket across flats (9/64 in.)"
     stated_mm: 3.5719
     tol_mm: 0.05
     source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 hex socket 9/64 in., as transcribed in build.py SHCS"
-    measure: {plane_gap: {normal: [0, 1, 0], near: [[14.2, 12.4141, 40.9], [14.2, 15.9859, 40.9]]}}
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[14.368, 12.5821, 41.1], [14.368, 16.1539, 41.1]]}}
 sources:
 - {url: 'https://api.p1.mks.com/medias/sys_master/resources/hed/h07/9952802832414/248ABCman/248ABCman.pdf', gives: 'Figure 3 (to-scale front and bottom
     views, A, B, the 10-24 holes, the 0.62 in. access hole), Table 1 (A per fitting, B), mounting text, parts list (8-32 screws, 7/16-14 nut, 3-902 O-rings
@@ -312,6 +312,11 @@ tight_gates:
     kind: cosmetic
     reason: ours has a 0.5 mm chamfer on the collar top and 0.3 mm fillets on the block's corners; the file's edges are sharp (0.41 max,
       within 0.6 mm of an edge; the mounting face's 0.088 is at the corner fillets)
+  scripted: 'superseded by issue 48''s check_fidelity.py and check_mating.py (merged with PR 57, run 2026-12-12). As merged,
+    outline=''cad'' failed their surface gate only at the edge breaks above (0.125 mm on the mounting face, 0.408 mm at the
+    collar''s top corners), which this hand check excluded near edges; outline=''cad'' now draws the block and collar edges
+    sharp, as the file does, and passes with no fidelity.exceptions: mating 0.000 mm (13 of 13), box 0.000 mm, surface 0.002
+    / 0.002 mm, volume 0.00 %. The default keeps the photos'' edge breaks.'
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'MKS Terms of Use (https://www.mks.com/terms-of-use, read 2026-12-11): ''all text, photographs, drawings, and descriptions
