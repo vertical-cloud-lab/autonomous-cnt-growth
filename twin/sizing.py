@@ -1,15 +1,32 @@
-"""Sizing the full grid from measured rows: CPU-hours, GPU-hours and wall time on ORC and on GitHub's runners.
+"""Sizing the full grid from measured rows: CPU-hours, GPU-hours and wall time on ORC.
 
     python -m twin.bench size          # writes twin/out/bench/sizing.md and sizing.json from the committed rows
 
-**The model.** A row's cost is its decisions' cost. For the campaign70 engine every decision refits nothing but the
-sparse GP's posterior (hyperparameters on a doubling schedule, capped at 400 points), scores 512 to 1,280 candidates
-and updates the recommendation over every tested stripe; the schedule (simulation/campaign/engine.py ``schedule``)
-gives 80 decisions of 7 runs, 90 of 16, 87 of 112 to two years and then 26 a year of 224. So the cost of the years
-after the last measured one is taken as linear in time at the slope of the last measured year (the per-decision cost
-grows slowly with the data, and the decisions per year fall after year two; both are visible in the measured
-checkpoint times). Where a row of the arm was run to ten years, that row's own checkpoint times are used and nothing
-is extrapolated.
+**What is measured.** Every row records its wall and CPU seconds (one thread a row under the portable pin, so CPU
+seconds are the work, whatever else ran on the machine). Campaign-engine rows record the seconds at each checkpoint
+(runs 28 to 58,540); twin rows record the CPU seconds at each of the policy's decisions against the simulated day,
+and the scoring's CPU seconds (one exact-GP fit per report year).
+
+**The model.**
+
+* *Campaign engine* (``campaign70``): the arm's cumulative seconds against years, from its rows' checkpoints, averaged
+  over seeds; inside the measured range it is interpolated, beyond it extrapolated linearly at the slope of the last
+  measured year. Seven ten-year rows (``scaling``) measure every arm to ten years, so nothing is extrapolated there.
+  These rows record wall seconds only (made before ``cpu_s`` existed), with three to six rows sharing four cores, so
+  they overstate the work by up to about 1.5 times; that is kept as margin.
+* *Twin*: per arm, the simulation's cumulative CPU seconds against the simulated day, from every row of the arm
+  (seeds averaged at the same day). Beyond the measured day the cost per day is extrapolated as a power of the
+  simulated day, fitted to the last half of the measured operating period (after the facility is ready): exponent 0
+  is a constant cost a day (exact GP at its caps of 600 fitted and 4,000 conditioned points), 1 a cost a day growing
+  with the data (the parts that touch every tested stripe: the recommendation, local candidates, qLogNEI's
+  baseline). Exponents are clipped to [0, 2]. The scoring adds one exact-GP fit per report year (measured).
+* *ORC*: the runner's core (AMD EPYC 9V45 under the AVX2 pin) against an ORC core is a planning factor,
+  ``ORC_FACTOR`` = 1.5 (m8's older Xeons and m12's zen3 are slower per core); the smoke job's GP check (112 s here)
+  measures it, and ``orc.sh submit`` should be sized with the measured ratio.
+* *GPU*: none. The models are small dense algebra (at most 4,000 conditioned points and 600 fitted, 256 to 1,280
+  candidates, 128 Monte Carlo samples), one thread a row; and the replay is bit for bit only under the CPU pin. A
+  GPU job would need its own determinism check (cuBLAS and TF32 paths) and would not shorten the grid, whose cost is
+  many independent rows, not one large matrix.
 """
 from __future__ import annotations
 
@@ -17,10 +34,14 @@ import json
 import math
 
 YEAR_RUNS = 5854
+YEAR_D = 365.25
+ORC_FACTOR = 1.5                    # an ORC core's time over the runner's (planning; the smoke job measures it)
+JOB_CPUS = 4                        # twin/orc/twin_slices.sbatch: 4 rows at once a job
 
 
+# ------------------------------------------------------------------------------------------- campaign engine
 def _arm_curve(engine: str, arm: str):
-    """(years, cumulative seconds) points of the arm's longest measured row, averaged over its seeds at each point."""
+    """(years, cumulative seconds) points of the arm's measured rows, averaged over its seeds at each point."""
     from twin import bench as B
     pts = {}
     longest = 0.0
@@ -39,9 +60,7 @@ def _arm_curve(engine: str, arm: str):
     return curve, longest
 
 
-def estimate(c: dict, tm=None) -> float | None:
-    """Expected seconds of a row from the arm's measured curve: interpolated inside it, extrapolated linearly at
-    the last measured year's slope beyond it."""
+def _c70_estimate(c: dict) -> float | None:
     curve, _ = _arm_curve(c["engine"], c["arm"])
     if not curve:
         return None
@@ -58,35 +77,233 @@ def estimate(c: dict, tm=None) -> float | None:
     return slast + slope * (y - ylast)
 
 
-def table() -> dict:
-    """Every experiment's left and total core-hours by arm, and the full grid's summary."""
+# ------------------------------------------------------------------------------------------------------ twin
+def _twin_rows(arm: str) -> list:
     from twin import bench as B
-    out = dict(experiments={}, arms={})
+    return [r for r in B.rows().values() if r["cfg"]["engine"] == "twin" and r["cfg"]["arm"] == arm
+            and (r.get("timing") or {}).get("decisions") is not None]
+
+
+def _score_cost(case: str | None = None) -> float:
+    """CPU seconds of one report year's scoring (median over twin rows with a report; the case's if it has some)."""
+    from twin import bench as B
+    v = {}
+    for r in B.rows().values():
+        if r["cfg"]["engine"] != "twin":
+            continue
+        t = r.get("timing") or {}
+        n = sum(1 for y in B.REPORT_YEARS if y <= r["cfg"]["years"] + 1e-9)
+        if n and t.get("cpu_s") is not None and t.get("sim_cpu_s") is not None:
+            v.setdefault(r["cfg"]["arm"].split("+")[0], []).append((t["cpu_s"] - t["sim_cpu_s"]) / n)
+    pool = v.get(case) or [x for xs in v.values() for x in xs]
+    if not pool:
+        return 30.0
+    pool = sorted(pool)
+    return pool[len(pool) // 2]
+
+
+def _row_curve(r: dict):
+    """(days, cumulative simulation CPU seconds), the ready day and the last measured day of one twin row."""
+    t = r["timing"]
+    pts = [(float(d[0]), float(d[3])) for d in t["decisions"]]
+    end = r["cfg"]["years"] * YEAR_D
+    pts.append((end, float(t.get("sim_cpu_s", pts[-1][1] if pts else 0.0))))
+    ready = float((r.get("result") or {}).get("ready_day") or (pts[0][0] if pts else 0.0))
+    return pts, ready, end
+
+
+def _power_fit(pts, ready, end):
+    """Cost a day as A * day^p over the last half of the operating period: (A, p) with p clipped to [0, 2]."""
+    lo = ready + 0.5 * (end - ready)
+    seg = [(d, s) for d, s in pts if d >= lo]
+    if len(seg) < 4:
+        seg = pts[-4:]
+    # cost a day from differences over windows of a tenth of the segment
+    w = max((seg[-1][0] - seg[0][0]) / 10.0, 1.0)
+    xs, ys = [], []
+    i = 0
+    for j in range(len(seg)):
+        while seg[j][0] - seg[i][0] > w:
+            i += 1
+        if j > i and seg[j][0] - seg[i][0] >= 0.5 * w:
+            rate = (seg[j][1] - seg[i][1]) / (seg[j][0] - seg[i][0])
+            if rate > 0:
+                xs.append(math.log(0.5 * (seg[i][0] + seg[j][0]) - ready + 1.0))
+                ys.append(math.log(rate))
+    if len(xs) < 3:
+        rate = (seg[-1][1] - seg[0][1]) / max(seg[-1][0] - seg[0][0], 1e-9)
+        return max(rate, 0.0), 0.0, end
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    p = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx > 0 else 0.0
+    p = min(max(p, 0.0), 2.0)
+    # anchor the rate at the end of the measured period
+    rate_end = math.exp(my + p * (math.log(end - ready + 1.0) - mx))
+    return rate_end, p, end
+
+
+def _twin_row_estimate(r: dict, years: float) -> tuple:
+    """(simulation CPU s, extrapolated?) of one arm's row taken to ``years``."""
+    pts, ready, end = _row_curve(r)
+    D = years * YEAR_D
+    if D <= end + 1e-6:
+        prev = (0.0, 0.0)
+        for d, s in pts:
+            if d >= D:
+                d0, s0 = prev
+                return s0 + (s - s0) * (D - d0) / max(d - d0, 1e-9), False
+            prev = (d, s)
+        return pts[-1][1], False
+    rate, p, end = _power_fit(pts, ready, end)
+    x0, x1 = end - ready + 1.0, D - ready + 1.0
+    if p == 0.0:
+        extra = rate * (x1 - x0)
+    else:                                   # integral of rate * (x / x0)^p from x0 to x1
+        extra = rate * x0 / (p + 1.0) * ((x1 / x0) ** (p + 1.0) - 1.0)
+    return pts[-1][1] + extra, True
+
+
+def twin_estimate(arm: str, years: float) -> dict | None:
+    """CPU seconds of one twin row of ``arm`` to ``years`` (simulation plus scoring), from the arm's measured rows."""
+    from twin import bench as B
+    rs = _twin_rows(arm)
+    if not rs:
+        return None
+    longest = max(rs, key=lambda r: r["cfg"]["years"])["cfg"]["years"]
+    use = [r for r in rs if r["cfg"]["years"] >= longest - 1e-9]       # extrapolate from the longest rows
+    ests = [_twin_row_estimate(r, years) for r in use]
+    sim = sum(e[0] for e in ests) / len(ests)
+    exps = [_power_fit(*_row_curve(r))[1] for r in use]
+    n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
+    score = n_rep * _score_cost(arm.split("+")[0])
+    rss = max(((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in use)
+    return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=any(e[1] for e in ests),
+                measured_to_years=round(longest, 3), n_rows=len(use), exponent=round(sum(exps) / len(exps), 2),
+                maxrss_mb=rss or None)
+
+
+# ------------------------------------------------------------------------------------------------- one row
+def estimate(c: dict, tm=None) -> float | None:
+    """Expected runner seconds of a row (any engine); None when the arm has no measured row."""
+    if c["engine"] == "twin":
+        e = twin_estimate(c["arm"], c["years"])
+        return None if e is None else e["cpu_s"]
+    return _c70_estimate(c)
+
+
+# ------------------------------------------------------------------------------------------------- the grids
+GRIDS = {
+    # name: (engine, seeds, horizons in years that need rows); the reports at 1, 2 and 5 years come from the same rows
+    "initial_twin_orc": ("twin", 12, (1.0,)),
+    "full_twin_10y": ("twin", 16, (10.0,)),
+    "full_twin_5y_plus_10y": ("twin", 16, (5.0, 10.0)),
+    "full_c70_10y": ("campaign70", 16, (10.0,)),
+}
+
+
+def table() -> dict:
+    from twin import bench as B
+    out = dict(orc_factor=ORC_FACTOR, job_cpus=JOB_CPUS, arms={}, grids={}, experiments={})
+    for arm in B.TWIN_ARMS:
+        row = {}
+        for y in (1.0, 2.0, 5.0, 10.0):
+            e = twin_estimate(arm, y)
+            row[f"{int(y)}y"] = None if e is None else dict(cpu_h=round(e["cpu_s"] / 3600.0, 4),
+                                                            extrapolated=e["extrapolated"])
+        e1 = twin_estimate(arm, 1.0)
+        row["measured_to_years"] = e1["measured_to_years"] if e1 else None
+        row["exponent"] = e1["exponent"] if e1 else None
+        row["maxrss_mb"] = e1["maxrss_mb"] if e1 else None
+        row["n_rows"] = e1["n_rows"] if e1 else 0
+        out["arms"]["twin:" + arm] = row
+    for arm in B.C70_ARMS:
+        row = {}
+        for y in (1.0, 2.0, 5.0, 10.0):
+            s = _c70_estimate(B.cfg("campaign70", arm, 0, y))
+            row[f"{int(y)}y"] = None if s is None else dict(cpu_h=round(s / 3600.0, 4), extrapolated=False)
+        _, longest = _arm_curve("campaign70", arm)
+        row["measured_to_years"] = longest
+        out["arms"]["c70:" + arm] = row
+    for g, (engine, seeds, horizons) in GRIDS.items():
+        arms = B.TWIN_ARMS if engine == "twin" else B.C70_ARMS
+        if g == "initial_twin_orc":
+            arms = B.TWIN_EXACT_GP                        # the runner makes the other arms' rows
+        tot, longest, missing, by_arm = 0.0, 0.0, [], {}
+        for a in arms:
+            s = 0.0
+            for y in horizons:
+                v = estimate(B.cfg(engine, a, 0, y))
+                if v is None:
+                    missing.append(a)
+                    break
+                s += v
+                longest = max(longest, v)
+            else:
+                by_arm[a] = round(seeds * s / 3600.0, 2)
+                tot += seeds * s
+        runner_h = tot / 3600.0
+        orc_h = runner_h * ORC_FACTOR
+        out["grids"][g] = dict(engine=engine, seeds=seeds, horizons=horizons, rows=seeds * len(arms) * len(horizons),
+                               runner_core_h=round(runner_h, 1), orc_core_h=round(orc_h, 1), gpu_h=0,
+                               longest_row_orc_h=round(longest * ORC_FACTOR / 3600.0, 2), arms_without_rows=missing,
+                               by_arm_runner_core_h=by_arm,
+                               wall_h_with_jobs={str(n): round(max(orc_h / (JOB_CPUS * n),
+                                                                   longest * ORC_FACTOR / 3600.0), 1)
+                                                 for n in (10, 25, 50)})
     for name, e in B.EXPERIMENTS.items():
         try:
             cs = B.cfgs_of(name)
         except Exception:
             continue
+        have = B.rows()
         secs = [estimate(c) for c in cs]
+        left = [s for c, s in zip(cs, secs) if B.run_id(c) not in have]
         known = [s for s in secs if s is not None]
-        out["experiments"][name] = dict(engine=e["engine"], rows=len(cs), years=e["years"],
-                                        core_h=round(sum(known) / 3600.0, 2) if known else None,
-                                        rows_without_estimate=len(cs) - len(known),
-                                        longest_row_h=round(max(known) / 3600.0, 3) if known else None)
+        out["experiments"][name] = dict(engine=e["engine"], rows=len(cs), rows_made=len(cs) - len(left),
+                                        years=round(e["years"], 4),
+                                        runner_core_h=round(sum(known) / 3600.0, 2) if known else None,
+                                        rows_without_estimate=len(cs) - len(known))
     return out
+
+
+def _f(v, nd=1):
+    return "n/a" if v is None else f"{v:,.{nd}f}"
 
 
 def write() -> str:
     from twin import bench as B
     t = table()
-    lines = ["# Sizing the CNT twin's grid", "", "Made by `python -m twin.bench size` from the committed rows "
-             "(twin/out/bench/runs/). Everything is simulated.", "",
-             "| Experiment | Engine | Rows | Years | Core-hours | Longest row (h) | Rows without an estimate |",
-             "|---|---|---|---|---|---|---|"]
+    L = ["# Sizing the CNT twin's grids", "",
+         "Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/runs/`); the model is in "
+         "`twin/sizing.py`'s docstring. Everything is simulated. Hours are CPU core-hours (one thread a row); "
+         f"ORC hours are the runner's times {ORC_FACTOR} (a planning factor the smoke job's GP check replaces). "
+         "No grid needs a GPU (see the docstring).", "",
+         "## The grids", "",
+         "| Grid | Engine | Seeds | Horizons (years) | Rows | Runner core-h | ORC core-h | GPU-h | Longest row on ORC (h) "
+         "| Wall on ORC with 10 / 25 / 50 four-core jobs (h) | Arms without a measured row |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for g, d in t["grids"].items():
+        w = d["wall_h_with_jobs"]
+        L.append(f"| {g} | {d['engine']} | {d['seeds']} | {', '.join(f'{h:g}' for h in d['horizons'])} | {d['rows']} | "
+                 f"{_f(d['runner_core_h'])} | {_f(d['orc_core_h'])} | 0 | {_f(d['longest_row_orc_h'], 2)} | "
+                 f"{w['10']} / {w['25']} / {w['50']} | {', '.join(d['arms_without_rows']) or 'none'} |")
+    L += ["", "## One row, by arm (runner CPU-hours; * extrapolated past the measured horizon)", "",
+          "| Arm | 1 year | 2 years | 5 years | 10 years | Measured to (years) | Cost-a-day exponent | Peak memory (MB) |"
+          " Rows |", "|---|---|---|---|---|---|---|---|---|"]
+    for a, d in t["arms"].items():
+        cells = []
+        for k in ("1y", "2y", "5y", "10y"):
+            v = d.get(k)
+            cells.append("n/a" if v is None else f"{v['cpu_h']:.3f}{'*' if v['extrapolated'] else ''}")
+        L.append(f"| {a} | " + " | ".join(cells) + f" | {d.get('measured_to_years')} | {d.get('exponent', '')} | "
+                 f"{d.get('maxrss_mb') or ''} | {d.get('n_rows', '')} |")
+    L += ["", "## Experiments in `twin/bench.py`", "",
+          "| Experiment | Engine | Rows | Made | Years | Runner core-h (all rows) | Rows without an estimate |",
+          "|---|---|---|---|---|---|---|"]
     for name, e in t["experiments"].items():
-        lines.append(f"| {name} | {e['engine']} | {e['rows']} | {e['years']:g} | {e['core_h']} | "
-                     f"{e['longest_row_h']} | {e['rows_without_estimate']} |")
-    text = "\n".join(lines) + "\n"
+        L.append(f"| {name} | {e['engine']} | {e['rows']} | {e['rows_made']} | {e['years']:g} | "
+                 f"{_f(e['runner_core_h'], 2)} | {e['rows_without_estimate']} |")
+    text = "\n".join(L) + "\n"
     B.OUT.mkdir(parents=True, exist_ok=True)
     (B.OUT / "sizing.md").write_text(text)
     (B.OUT / "sizing.json").write_text(json.dumps(t, indent=1) + "\n")
