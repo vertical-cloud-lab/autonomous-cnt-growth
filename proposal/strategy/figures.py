@@ -125,7 +125,7 @@ def cost_figure() -> None:
     recs = list(csv.DictReader((HERE / "data" / "commercial_prices.csv").open()))
     usd = [r for r in recs if r["cur"] == "USD" and int(r["year"]) >= 2016 and "share" not in r["note"]
            and "unconfirmed" not in r["basis"]]
-    nano = sorted(float(r["price"]) for r in usd if r["kind"] == "benchtop nanoindenter")
+    nano = sorted(float(r["price"]) for r in usd if r["kind"] == "nanoindenter")
     dma = sorted(float(r["price"]) for r in usd if r["kind"] == "DMA")
     tester = sorted(float(r["price"]) for r in usd if r["kind"].startswith("benchtop tester"))
     cu = cost["custom_at_line"]
@@ -137,7 +137,7 @@ def cost_figure() -> None:
     rows = [
         ("Custom at-line station", [cu["low"], cu["high"]], None, True),
         ("Benchtop tester", tester, tester, False),
-        ("Benchtop nanoindenter", nano, nano, False),
+        ("Nanoindenter", nano, nano, False),
         ("DMA, for bending", dma, dma, False),
         ("Nanoindenter + DMA", [pair["low"], pair["high"]], None, False),
     ]

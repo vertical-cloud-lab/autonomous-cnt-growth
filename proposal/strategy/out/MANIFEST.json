@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-12T21:18:49Z",
-  "git_commit": "4037059393af0a2c94f023f0c4a3be44fc074ca7",
-  "git_dirty": false,
+  "generated_utc": "2026-12-12T21:20:33Z",
+  "git_commit": "d4e8a45a3c02f2b4959bfdefa4bef2f3bbf02d37",
+  "git_dirty": true,
   "sources": [],
   "command": "python proposal/strategy/fetch_nsf_awards.py --offline && python proposal/strategy/costs.py && python proposal/strategy/schedule.py && python proposal/strategy/figures.py",
   "python": "3.14.4",
@@ -23,18 +23,18 @@
     },
     {
       "path": "indenter_cost.json",
-      "bytes": 1287,
-      "sha256": "9e7df2f6508719c5a5174fc25a6c742187f9337880120efb4d67568e0a7024e1"
+      "bytes": 1339,
+      "sha256": "77e58bc32a28572d007e1efd77bd20ea93c184c3c99e7c82b21d47e59ef267ed"
     },
     {
       "path": "indenter_cost.png",
-      "bytes": 180238,
-      "sha256": "9b2ce0cd46d48933355a5c656b632f6b0817a31cf993ad503a89dc28da2bfec7"
+      "bytes": 178418,
+      "sha256": "4a760ffaf707d60a9e0dbeb22dfee48b9380e003f8c2941db22ae08e865a26b2"
     },
     {
       "path": "indenter_costs.json",
-      "bytes": 2553,
-      "sha256": "8dfaa0279fdc98348d0528338e8f23fcb38d122df2b3b5250a1e1b1f947729a9"
+      "bytes": 2554,
+      "sha256": "d62e6118dbab24d4f54395a2dfab4489d6e356062708cebce1bdd2b9ad951f8b"
     },
     {
       "path": "schedule.json",
@@ -44,7 +44,7 @@
     {
       "path": "setup_gantt.json",
       "bytes": 914,
-      "sha256": "3d62af5fa0ed8a6d8efca919c486a4e15502b863fcf846e731d692a033f4c24e"
+      "sha256": "3b9a4576e47658f9406b209b4f2dea804a92463113d60f953c1a04398b02a0c2"
     },
     {
       "path": "setup_gantt.png",

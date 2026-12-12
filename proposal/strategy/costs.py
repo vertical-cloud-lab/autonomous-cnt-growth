@@ -29,7 +29,7 @@ SURVEY = "design/mechanical/commercial-survey.md"
 
 # kind: what the instrument is; covers: which of the three tests it can run as sold
 # (P flat punch, C cyclic loading, B bending on foil), from the capability table in SURVEY.
-NANO, SEM, DMA, UTM, SOFT = ("benchtop nanoindenter", "in-SEM or vacuum indenter", "DMA",
+NANO, SEM, DMA, UTM, SOFT = ("nanoindenter", "in-SEM or in-situ indenter", "DMA",
                              "benchtop tester with a small load cell", "soft-matter nanoindenter")
 RECORDS = [
     # US federal contracts (USAspending.gov): what an agency paid
@@ -53,6 +53,26 @@ RECORDS = [
          covers="P C", price=520_045, cur="USD", year=2026, buyer="NASA", basis="US federal contract",
          ref="80TECH26P0015", url=USA.format("80TECH26P0015_8000_-NONE-_-NONE-"),
          note="model name as written in the record"),
+    dict(instrument="Nanomechanical tester (Bruker)", maker="Bruker", kind=NANO, covers="P C", price=169_950,
+         cur="USD", year=2021, buyer="U.S. Army", basis="US federal contract", ref="W911QY21P0176",
+         url=USA.format("W911QY21P0176_9700_-NONE-_-NONE-"), note="model not named"),
+    dict(instrument="Nanomechanical tester (KLA)", maker="KLA", kind=NANO, covers="P C", price=320_271, cur="USD",
+         year=2022, buyer="U.S. Air Force", basis="US federal contract", ref="FA239622P0128",
+         url=USA.format("FA239622P0128_9700_-NONE-_-NONE-"), note="model not named"),
+    dict(instrument="Hysitron TS 77 Select nanoindenter (Bruker)", maker="Bruker", kind=NANO, covers="P C",
+         price=151_560, cur="USD", year=2024, buyer="U.S. Navy", basis="US federal contract", ref="N6893624P0408",
+         url=USA.format("N6893624P0408_9700_-NONE-_-NONE-"), note=""),
+    dict(instrument="IX05 operando indenter (FemtoTools)", maker="FemtoTools (Oxford Instruments)", kind=NANO,
+         covers="P C", price=295_000, cur="USD", year=2024, buyer="U.S. Army", basis="US federal contract",
+         ref="W911PT25P0030", url=USA.format("W911PT25P0030_9700_-NONE-_-NONE-"),
+         note="the model NASA bought in 2026 (80TECH26P0015)"),
+    dict(instrument="In-situ indenter (Alemnis)", maker="Alemnis", kind=SEM, covers="P C", price=412_051,
+         cur="USD", year=2026, buyer="NIST", basis="US federal contract", ref="1333ND26PNB030244",
+         url=USA.format("1333ND26PNB030244_1341_-NONE-_-NONE-"), note=""),
+    dict(instrument="In-situ indenter (Hysitron, now Bruker)", maker="Bruker", kind=SEM, covers="P C",
+         price=179_741, cur="USD", year=2015, buyer="NIST", basis="US federal contract", ref="DOCSB134115SU0949",
+         url=USA.format("DOCSB134115SU0949_1341_-NONE-_-NONE-"),
+         note="with installation, training, warranty and service options"),
     dict(instrument="Chiaro nanoindenter (Optics11)", maker="Optics11", kind=SOFT, covers="P C", price=132_651,
          cur="USD", year=2018, buyer="U.S. Dept. of Veterans Affairs", basis="US federal contract",
          ref="36C24418P5031", url=USA.format("36C24418P5031_3600_-NONE-_-NONE-"), note="sold by a distributor"),

@@ -17,7 +17,7 @@ Run: https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49
    agent-proposed). The draft e-mail to the top program manager is in `outreach/nsf/`.
 3. **Commercial prices.** I added US federal contract prices (USAspending.gov keyword search:
    nanoindenter, DMA, universal testing machine) and UK tender awards (Find a Tender, Contracts Finder)
-   to the mechanical survey's NSF award prices and list prices, in `costs.py` (26 records). The custom
+   to the mechanical survey's NSF award prices and list prices, in `costs.py` (32 records). The custom
    cost comes from the BOM at run time.
 4. **Parallel setup.** 23 tasks with owners, durations and predecessors (`data/setup_tasks.csv`), and
    the critical path from `schedule.py`. Sterling's 10:31 comment is recorded as DEC-525.

@@ -151,10 +151,10 @@
   }
  },
  "nanoindenter_paid_2016_on": {
-  "n": 7,
+  "n": 11,
   "low": 114800,
   "high": 600678,
-  "median": 418935,
+  "median": 295000,
   "basis": "US federal contracts and NSF awards without cost sharing"
  },
  "dma_paid_2016_on": {
@@ -174,5 +174,5 @@
   "low": 11.9,
   "high": 43.7
  },
- "n_records": 26
+ "n_records": 32
 }
