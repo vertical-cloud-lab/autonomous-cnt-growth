@@ -1,0 +1,179 @@
+"""Figures for the twin's economics, Doumont style (.claude/skills/doumont-figures/SKILL.md): one message per figure
+as a full-sentence title, direct labels instead of a legend, one emphasis color (labor), the rest gray, and a
+SIMULATED tag in the bottom-left corner.
+
+    python -m twin.econ figure          # from twin/econ_out/summary.json
+    from twin import econ_figures as F; F.stacked_by_year(ax, {"autonomous": ledgers, ...})   # child 6
+
+Functions take ledgers (twin.econ.Ledger) or the summary dict, so child 6 can draw its own comparisons with them.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "twin"
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from twin import econ as E  # noqa: E402
+
+OUT = E.OUT
+# one emphasis color for labor (the line that separates the two labs); the rest gray, capital hatched (kept apart)
+COLOR = {"consumables": "#9a9a9a", "running": "#5f5f5f", "labor": "#1f6fd1", "capital": "#d9d9d9"}
+HATCH = {"capital": "///"}
+LABEL = {"consumables": "consumables", "running": "running costs", "labor": "labor", "capital": "capital, amortized"}
+ARM_LABEL = {"autonomous": "autonomous", "conventional": "conventional (by hand)",
+             "conventional_equal": "conventional at equal output"}
+
+
+def _style(ax):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(length=0)
+    ax.grid(axis="y", color="#eeeeee", linewidth=0.8)
+    ax.set_axisbelow(True)
+
+
+def _k(x: float) -> str:
+    return f"\\${x / 1e6:.2f}M" if x >= 1e6 else f"\\${x / 1e3:,.0f}k" if x >= 1e3 else f"\\${x:,.0f}"
+
+
+def _d(text: str) -> str:
+    """Escape dollar signs so matplotlib does not read them as math."""
+    return text.replace("$", "\\$")
+
+
+def stacked_by_year(ax, years_by_arm: dict, which: int = 1, label_right: bool = True):
+    """Stacked bars of cost by category for each year, one group per year, one bar per arm.
+    ``years_by_arm``: {arm: [Ledger for year 1, 2, ...]}. ``which``: 0 low, 1 middle, 2 high."""
+    arms = list(years_by_arm)
+    n_y = max(len(v) for v in years_by_arm.values())
+    w = 0.8 / len(arms)
+    tops = {}
+    for j, arm in enumerate(arms):
+        for y, L in enumerate(years_by_arm[arm]):
+            x = y + (j - (len(arms) - 1) / 2) * w
+            t = L.totals()
+            b = 0.0
+            for c in E.CATEGORIES:
+                v = t[c][which]
+                ax.bar(x, v, w * 0.92, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
+                       linewidth=0.6)
+                b += v
+            tops[(arm, y)] = (x, b)
+            if y == 0:
+                ax.text(x, b * 1.03, ARM_LABEL.get(arm, arm), rotation=90, ha="center", va="bottom",
+                        fontsize=9, color="#333333")
+    ax.set_xticks(range(n_y))
+    ax.set_xticklabels([f"year {y + 1}" for y in range(n_y)])
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _k(v)))
+    _style(ax)
+    if label_right:      # direct labels at the last bar of the first arm
+        arm = arms[0]
+        L = years_by_arm[arm][-1]
+        x, _ = tops[(arm, n_y - 1)]
+        b = 0.0
+        for c in E.CATEGORIES:
+            v = L.totals()[c][which]
+            if v > 0:
+                ax.text(n_y - 0.5 + 0.05, b + v / 2, LABEL[c], va="center", ha="left", fontsize=9,
+                        color=COLOR[c] if c != "capital" else "#777777")
+            b += v
+        ax.set_xlim(-0.6, n_y + 0.6)
+    return tops
+
+
+def per_tested_bars(ax, ledgers: dict, which: int = 1):
+    """Horizontal stacked bars, one per arm, of cost per tested forest by category; the total and its low-high range
+    at the bar's end, and the tested forests a year in the arm's label."""
+    names = list(ledgers)
+    ys = list(range(len(names)))[::-1]
+    xmax = 0.0
+    for y, arm in zip(ys, names):
+        L = ledgers[arm]
+        t = L.per_tested()
+        b = 0.0
+        tot = sum(t[c][which] for c in E.CATEGORIES)
+        for c in E.CATEGORIES:
+            v = t[c][which]
+            ax.barh(y, v, 0.55, left=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white", linewidth=0.6)
+            if v >= 0.18 * tot and v >= 12:
+                ax.text(b + v / 2, y, _d(f"${v:,.0f}"), ha="center", va="center", fontsize=8.5,
+                        color="white" if c in ("labor", "running") else "#222222")
+            b += v
+        lo, hi = L.total()[0] / max(L.tested, 1e-9), L.total()[2] / max(L.tested, 1e-9)
+        ax.errorbar(b, y, xerr=[[b - lo], [hi - b]], color="#333333", capsize=3, linewidth=0.8)
+        ax.text(hi + 6, y, _d(f"${b:,.0f}"), va="center", ha="left", fontsize=10, fontweight="bold")
+        xmax = max(xmax, hi)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([f"{ARM_LABEL.get(a, a)}\n{ledgers[a].tested:,.0f} tested a year" for a in names], fontsize=9)
+    ax.set_xlim(0, xmax * 1.22)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _d(f"${v:,.0f}")))
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color="#eeeeee", linewidth=0.8)
+    # direct labels for the categories, once, above the widest bar, staggered where segments are narrow
+    widest = max(names, key=lambda a: sum(ledgers[a].per_tested()[c][which] for c in E.CATEGORIES))
+    y0 = ys[names.index(widest)] + 0.33
+    t = ledgers[widest].per_tested()
+    b, k = 0.0, 0
+    for c in E.CATEGORIES:
+        v = t[c][which]
+        if v > 0:
+            ax.text(b + v / 2, y0 + 0.17 * (k % 2), LABEL[c], ha="center", va="bottom", fontsize=8,
+                    color=COLOR[c] if c != "capital" else "#777777")
+            k += 1
+        b += v
+
+
+def figure_cost_by_category(path: Path = OUT / "cost_by_category.png", years: int = 5):
+    Ya = E.horizon("autonomous", years)
+    Yc = E.horizon("conventional", years)
+    La = E.annual("autonomous")
+    Lc = E.annual("conventional")
+    Leq = E.build(E.conventional_for(La.tested))
+    per_a = La.total()[1] / La.tested
+    per_c = Lc.total()[1] / Lc.tested
+    yr_ratio = La.total()[1] / Lc.total()[1]
+    title = _d(f"The autonomous lab costs {yr_ratio:.1f} times as much a year but tests "
+               f"{La.tested / Lc.tested:.0f} times as many forests, at ${per_a:,.0f} against ${per_c:,.0f} each")
+    fig = plt.figure(figsize=(14.5, 6.4), dpi=180)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1.0], wspace=0.42)
+    ax1 = fig.add_subplot(gs[0])
+    ax2 = fig.add_subplot(gs[1])
+    stacked_by_year(ax1, {"autonomous": Ya, "conventional": Yc})
+    ax1.set_title("Cost a year (USD), years 1 to 5; the autonomous lab is ready on day 80", fontsize=10.5,
+                  loc="left", color="#333333")
+    per_tested_bars(ax2, {"autonomous": La, "conventional": Lc, "conventional_equal": Leq})
+    ax2.set_title("Cost per tested forest (USD), a steady year", fontsize=10.5, loc="left", color="#333333")
+    ax2.set_ylim(-0.5, 2.6)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13.5, y=0.995)
+    lab_a, lab_c, lab_e = La.labor_table(), Lc.labor_table(), Leq.labor_table()
+    foot = (f"Labor a year: autonomous {La.gra_fte():.2f} GRA FTE and {La.undergrad_hours():,.0f} undergraduate h; "
+            f"by hand {Lc.gra_fte():.2f} GRA FTE and {Lc.undergrad_hours():,.0f} h; by hand at equal output "
+            f"{Leq.gra_fte():.1f} GRA FTE and {Leq.undergrad_hours():,.0f} h.\nBars: middle prices; whiskers: "
+            "low to high prices. Every price: twin/prices.csv.")
+    fig.text(0.01, 0.015, "SIMULATED", fontsize=9, color="#999999", ha="left")
+    fig.text(0.09, 0.015, foot, fontsize=8.5, color="#555555", ha="left")
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.88, bottom=0.15)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    return dict(path=str(path), title=title)
+
+
+def main(summary: dict | None = None):
+    r = figure_cost_by_category()
+    print("figure:", r["path"])
+    print("title:", r["title"])
+    return r
+
+
+if __name__ == "__main__":
+    main()

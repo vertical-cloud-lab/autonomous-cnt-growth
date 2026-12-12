@@ -864,6 +864,100 @@ def dataset_cost(arm: str, n_tested: float = 1000.0, years: int = 10, ready_day:
                 note=f"fewer than {n_tested:.0f} tested forests in {years} years ({got:,.0f})")
 
 
+# ------------------------------------------------------------------------------------------------------- stock
+COVER_DAYS = {"gas": 14.0, "default": 30.0, "slow": 90.0}
+COVER_SRC = ("assumed: gas ordered for two weeks at a time (Chemistry Stores' cylinder deliveries), most items for a "
+             "month, slow movers (filters, gaskets, rings, tubes) for a quarter; whole packs, at least one")
+
+
+def daily_use(a: Activity) -> dict:
+    """Mean units a day of every stocked item (twin/supply.py ITEMS) for an activity."""
+    d = max(a.days, 1e-9)
+    g = a.gas_sl
+    it = S.ITEMS
+    use = {
+        "cyl_h2": g.get("H2", 0.0) * it["cyl_h2"].per / d,
+        "cyl_c2h4": g.get("C2H4", 0.0) * it["cyl_c2h4"].per / d,
+        "cyl_ar": (g.get("Ar", 0.0) + g.get("purge", 0.0)) * it["cyl_ar"].per / d,
+        "cyl_he": g.get("He", 0.0) * it["cyl_he"].per / d,
+        "cyl_o2ar": g.get("O2Ar", 0.0) * it["cyl_o2ar"].per / d,
+        "wafer_oxide": (a.runs / 12.0 if a.route == "cleanroom" else 0.0) / d,
+        "wafer_bare": (a.runs / 21.0 if a.route == "evaporator" else 0.0) / d,
+        "quartz_carrier": a.carriers_worn / d,
+        "preheat_tube": a.tube_swaps * it["preheat_tube"].per / d,
+        "indenter_tip": a.tested * it["indenter_tip"].per / d,
+        "lab_supplies": a.forests / d,
+    }
+    if a.route == "evaporator":
+        b = a.runs / 7.0
+        for k in ("fe_source", "al2o3_source", "qcm_crystal"):
+            use[k] = b * it[k].per / d
+    if a.arm == "autonomous":
+        use.update(filter_inline=5.0 / YEAR_D, kf_ring=18.0 / YEAR_D,
+                   cf_gasket=a.cf_openings * it["cf_gasket"].per / d,
+                   cf_gasket_275=a.window_openings * 2 * it["cf_gasket_275"].per / d)
+    return {k: v for k, v in use.items() if v > 0}
+
+
+def stock_rules(a: Activity, seed: int = 0) -> dict:
+    work_frac = 1.0 if a.arm == "autonomous" else 5.0 / 7.0
+    rules = {}
+    for k, u in daily_use(a).items():
+        it = S.ITEMS[k]
+        cover = COVER_DAYS["gas"] if it.subcategory == "gas" else (
+            COVER_DAYS["slow"] if k in ("filter_inline", "kf_ring", "cf_gasket", "cf_gasket_275", "preheat_tube")
+            else COVER_DAYS["default"])
+        rules[k] = S.reorder_rule(it, u, cover_days=cover, seed=seed, work_frac=work_frac)
+    return rules
+
+
+def stock_report(arm: str = "autonomous", seeds: int = 16, years: int = 5, scenario: str = "historical",
+                 act: Activity | None = None) -> dict:
+    """Reorder points for every stocked item and a day-by-day replay of ``years`` with ``seeds`` seeded markets:
+    daily use is Poisson about the mean on working days (every day for the autonomous cell, which runs nights and
+    weekends; weekdays for the conventional lab), so the rule meets real bunching. Returns the rules and, per item,
+    orders a year, days short summed over seeds, and spend a year."""
+    import numpy as np
+    a = act or activity(arm)
+    rules = stock_rules(a)
+    days = int(years * YEAR_D)
+    res = {k: dict(orders=[], short_days=[], spend=[]) for k in rules}
+    for sd in range(seeds):
+        rng = np.random.default_rng(60_000 + sd)
+        m = S.Market(scenario, seed=sd, days=days + 1)
+        work = np.ones(days) if arm == "autonomous" else np.array([1.0 if (d % 7) < 5 else 0.0 for d in range(days)])
+        scale_w = days / max(work.sum(), 1.0)
+        dem = {}
+        for k, r in rules.items():
+            lam = r.daily_use * scale_w * work
+            unit = S.ITEMS[k]
+            if unit.subcategory == "gas":
+                dem[k] = lam * rng.gamma(4.0, 0.25, days)     # gas: continuous, +-50 % day to day
+            elif unit.set_size:                               # a full set at a yearly task, on a random day
+                dem[k] = np.zeros(days)
+                for y in range(years):
+                    dem[k][int(y * YEAR_D + rng.uniform(0, YEAR_D - 1))] = unit.set_size
+            else:
+                dem[k] = rng.poisson(lam).astype(float)
+        out = S.simulate_stock(rules, dem, days, m, arm)
+        for k, v in out.items():
+            res[k]["orders"].append(v["orders"] / years)
+            res[k]["short_days"].append(v["short_days"])
+            res[k]["spend"].append(v["spend"] / years)
+    table = []
+    for k, r in rules.items():
+        v = res[k]
+        table.append(dict(item=k, name=S.ITEMS[k].name, daily_use=round(r.daily_use, 4),
+                          lead_q99_days=round(r.lead_q99_days, 1), reorder_point=r.rop, order_qty=r.order_qty,
+                          opening_stock=r.opening, orders_per_year=round(float(np.mean(v["orders"])), 1),
+                          short_days_all_seeds=int(np.sum(v["short_days"])),
+                          seeds_with_a_shortage=int(sum(1 for x in v["short_days"] if x > 0)),
+                          spend_per_year=round(float(np.mean(v["spend"])), 0)))
+    return dict(arm=arm, seeds=seeds, years=years, scenario=scenario, cover=COVER_DAYS, cover_src=COVER_SRC,
+                rule="ROP = ceil(1.5 x mean daily use x the 99th-percentile lead) + cylinders on the manifold",
+                items=table)
+
+
 # ------------------------------------------------------------------------------------------------------- event log
 def ledger(records: list, arm: str, days: float | None = None, capital: bool = True, route: str | None = None) -> Ledger:
     """Cost a list of the facility's consumption records (twin/ECON.md; dicts or objects with those fields).

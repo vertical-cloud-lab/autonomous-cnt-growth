@@ -157,6 +157,8 @@ class Item:
     fail_days: float = 21.0
     hazmat: bool = False           # compressed gas: delivered by the gas supplier's truck on its route
     connected: int = 0             # cylinders on the manifold at once (in use, not stock)
+    office: bool = True            # goes through BYU purchasing (False: a standing account, e.g. gas cylinders)
+    set_size: int = 0              # used as a full set at a scheduled task (filters, KF rings): keep one set on hand
     note: str = ""
 
 
@@ -190,21 +192,22 @@ def cylinder_liters(gas: str) -> float:
 def catalogue() -> list:
     """The stocked items. Prices are keys into twin/prices.csv; lead times are typical (sources in each line)."""
     I = Item
-    gas_lead = "BYU Chemistry Stores delivers cylinders on its route (assumed 1-3 days)"
+    gas_lead = ("BYU Chemistry Stores delivers cylinders on its route (assumed 1-3 days); a standing account, so no "
+                "purchasing step")
     items = [
         I("cyl_h2", "Hydrogen, UHP, small cylinder (60 ft3)", "cylinder", "gas_h2_cyl", "gas", "gas:H2",
-          1.0 / cylinder_liters("H2"), 2.0, 1.6, gas_lead, hazmat=True, connected=CYL["H2"]["connected"]),
+          1.0 / cylinder_liters("H2"), 2.0, 1.6, gas_lead, hazmat=True, connected=CYL["H2"]["connected"], office=False),
         I("cyl_c2h4", "Ethylene, quarter-size cylinder (108 ft3)", "cylinder", "gas_c2h4_cyl", "gas", "gas:C2H4",
           1.0 / cylinder_liters("C2H4"), 3.0, 1.8, gas_lead + "; ethylene is not always on the truck (assumed)",
-          hazmat=True, connected=CYL["C2H4"]["connected"]),
+          hazmat=True, connected=CYL["C2H4"]["connected"], office=False),
         I("cyl_ar", "Argon, UHP, size 300", "cylinder", "gas_ar_cyl", "gas", "gas:Ar", 1.0 / cylinder_liters("Ar"),
-          2.0, 1.5, gas_lead, hazmat=True, connected=CYL["Ar"]["connected"]),
+          2.0, 1.5, gas_lead, hazmat=True, connected=CYL["Ar"]["connected"], office=False),
         I("cyl_he", "Helium, UHP, size 300", "cylinder", "gas_he_cyl", "gas", "gas:He", 1.0 / cylinder_liters("He"),
           3.0, 2.0, gas_lead + "; allocation in a shortage (2022) stretched it (assumed)", commodity="helium",
-          passthrough=0.6, p_fail=0.05, fail_days=14.0, hazmat=True, connected=CYL["He"]["connected"]),
+          passthrough=0.6, p_fail=0.05, fail_days=14.0, hazmat=True, connected=CYL["He"]["connected"], office=False),
         I("cyl_o2ar", "1 % O2 in Ar, certified mix (size 200)", "cylinder", "gas_o2ar_cyl", "gas", "gas:O2Ar",
           1.0 / cylinder_liters("O2Ar"), 14.0, 1.6, "assumed: certified mixes are blended to order, about 2 weeks",
-          hazmat=True, connected=CYL["O2Ar"]["connected"]),
+          hazmat=True, connected=CYL["O2Ar"]["connected"], office=False),
         I("wafer_oxide", "Si wafer, 100 mm, prime, 100 nm thermal oxide", "wafer", "wafer_100_oxide",
           "substrates_bought", "wafer_oxide", 1.0, 7.0, 1.6, "assumed: in stock at the wafer vendor, parcel",
           pack=25.0),
@@ -225,13 +228,13 @@ def catalogue() -> list:
           "indenter_tips", "tested", 1.0 / 2500.0, 5.0, 1.5, "assumed: rod from stock, lapped in house",
           note="two a year at the operations model's 5,700 tests (operations K12)"),
         I("filter_inline", "Inline gas filter, 7 um (tools MC10, Swagelok SS-4FW-7)", "each", "filter_inline",
-          "filters", "year", 5.0, 10.0, 1.6, "assumed"),
+          "filters", "year", 5.0, 10.0, 1.6, "assumed", set_size=5, note="the set of five once a year (MT-03)"),
         I("cf_gasket", "Copper gasket, 4.5 in. CF (tools MC1, pack of 10)", "pack", "cf_gasket_450_pack",
           "orings_gaskets", "cf_open", 1.0 / 10.0, 5.0, 1.5, "assumed: Lesker stock item"),
         I("cf_gasket_275", "Copper gasket, 2.75 in. CF annealed (tools MC3, pack of 5)", "pack", "cf_gasket_275_pack",
           "orings_gaskets", "window_open", 1.0 / 5.0, 5.0, 1.5, "assumed: Lesker stock item"),
         I("kf_ring", "KF40 centering ring with FKM O-ring (tools MC4)", "each", "kf40_ring", "orings_gaskets", "year",
-          18.0, 5.0, 1.5, "assumed: Lesker stock item", note="the full set once a year (MT-02)"),
+          18.0, 5.0, 1.5, "assumed: Lesker stock item", set_size=18, note="the full set once a year (MT-02)"),
         I("lab_supplies", "Gloves, wipes, IPA, archive boxes (per forest)", "forest", "lab_supplies_per_forest",
           "lab_supplies", "forest", 1.0, 3.0, 1.5, "assumed"),
     ]
@@ -323,7 +326,8 @@ class Market:
 
     def lead_time(self, item: Item, day: float) -> tuple:
         """Days from the order to the shelf (office included), and whether the first channel failed."""
-        lt = item.lead_days * math.exp(self.rng.normal(0.0, math.log(item.lead_gsd))) + self.office_delay()
+        lt = item.lead_days * math.exp(self.rng.normal(0.0, math.log(item.lead_gsd)))
+        lt += self.office_delay() if item.office else 0.0
         p = item.p_fail
         if item.commodity and self.sc.key == "helium_shortage" and day < 18 * 30:
             p = max(p, 0.25)
@@ -340,6 +344,8 @@ def lead_quantile(item: Item, q: float = 0.99, n: int = 20_000, seed: int = 0) -
     vend = item.lead_days * np.exp(rng.normal(0.0, math.log(item.lead_gsd), n))
     off = Market.OFFICE_MEDIAN_DAYS * np.exp(rng.normal(0.0, math.log(Market.OFFICE_GSD), n))
     off = off + np.where(rng.random(n) < Market.OFFICE_LAPSE_P, Market.OFFICE_LAPSE_DAYS, 0.0)
+    if not item.office:
+        off = np.zeros(n)
     fail = np.where(rng.random(n) < item.p_fail, item.fail_days * np.exp(rng.normal(0.0, 0.4, n)), 0.0)
     return float(np.quantile(vend + off + fail, q))
 
@@ -357,19 +363,27 @@ class StockRule:
 
 
 def reorder_rule(item: Item, daily_use: float, peak: float = 1.5, q: float = 0.99, cover_days: float = 30.0,
-                 seed: int = 0) -> StockRule:
-    """Round 6c's rule: the reorder point covers the q-quantile of the whole lead at ``peak`` times the mean daily
-    use; each order covers ``cover_days`` of mean use, in whole packs, at least one pack. Cylinders on the manifold
-    (``connected``) are in use, not stock, and are added on top."""
+                 seed: int = 0, work_frac: float = 1.0) -> StockRule:
+    """Round 6c's rule: the reorder point covers the q-quantile of the whole lead at ``peak`` times the daily use on
+    working days (the mean over ``work_frac``, the share of days the lab works), and, for items used a few whole
+    units at a time, the Poisson q-quantile of the use over that lead; each order covers ``cover_days`` of
+    mean use, in whole packs, at least one pack. Cylinders on the manifold (``connected``) are in use, not stock,
+    and are added on top. An item used as a full set at a scheduled task keeps a set on hand above that."""
     L = lead_quantile(item, q, seed=seed)
-    rop = math.ceil(peak * daily_use * L - 1e-9) + item.connected
-    raw = max(daily_use * cover_days, 1e-9)
+    u = daily_use / max(work_frac, 1e-9)
+    base = math.ceil(peak * u * L - 1e-9)
+    if item.subcategory != "gas":     # few, whole units: also cover the Poisson q-quantile of use over the lead
+        from scipy.stats import poisson
+        base = max(base, int(poisson.ppf(q, u * L)))
+    rop = base + item.connected + item.set_size
+    raw = max(daily_use * cover_days, item.set_size, 1e-9)
     packs = max(1, math.ceil(raw / item.pack - 1e-9))
     qty = packs * item.pack
     opening = rop + qty
     opy = daily_use * YEAR / qty if qty > 0 else 0.0
     return StockRule(item.key, daily_use, L, float(rop), float(qty), float(opening), opy,
-                     note=f"ROP = ceil({peak} x {daily_use:.4g}/d x {L:.1f} d) + {item.connected} on the manifold")
+                     note=f"ROP = ceil({peak} x {u:.4g}/working day x {L:.1f} d) + {item.connected} on the manifold"
+                          f" + a set of {item.set_size}")
 
 
 def simulate_stock(rules: dict, daily_use: dict, days: int, market: Market, arm: str = "") -> dict:

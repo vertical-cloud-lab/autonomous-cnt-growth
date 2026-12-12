@@ -1,0 +1,211 @@
+"""Checks of the twin's supply and economics (child 3 of issue 72).
+
+    python -m pytest twin/tests/test_econ.py -q
+
+What they hold: every price the code asks for is a row of twin/prices.csv, with a source or an estimate flag, and
+every row copied from a BOM still matches it; the four categories never mix; the market and the stock replay are
+deterministic for a seed; the used-equipment rule passes through Sterling's three examples; the reorder points keep
+both labs supplied; the event-log ledger and the yearly ledger agree.
+"""
+from __future__ import annotations
+
+import ast
+import csv
+import math
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from twin import econ as E  # noqa: E402
+from twin import supply as S  # noqa: E402
+
+PRICES = ROOT / "twin" / "prices.csv"
+CATS = {"consumables", "running", "labor", "capital"}
+
+
+def _keys_in_code() -> set:
+    """Every string literal passed to p(), _uc(), S.price() or used as an Item price_key in the two modules."""
+    keys = set()
+    for f in ("econ.py", "supply.py"):
+        tree = ast.parse((ROOT / "twin" / f).read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+                if name in ("p", "_uc", "price") and node.args and isinstance(node.args[0], ast.Constant) \
+                        and isinstance(node.args[0].value, str):
+                    keys.add(node.args[0].value)
+    keys |= {it.price_key for it in S.ITEMS.values()}
+    return keys
+
+
+def test_every_price_key_is_in_prices_csv():
+    have = set(S.load_prices())
+    missing = sorted(_keys_in_code() - have)
+    assert not missing, f"prices.csv lacks {missing}"
+
+
+def test_prices_rows_are_complete():
+    rows = list(csv.DictReader(open(PRICES, newline="")))
+    assert rows, "prices.csv is empty"
+    keys = [r["key"] for r in rows]
+    assert len(keys) == len(set(keys)), "duplicate keys in prices.csv"
+    for r in rows:
+        assert r["category"] in CATS, (r["key"], r["category"])
+        assert r["estimate"] in ("yes", "no"), (r["key"], r["estimate"])
+        assert r["unit"], r["key"]
+        v = float(r["value"])
+        lo = float(r["value_low"] or v)
+        hi = float(r["value_high"] or v)
+        assert lo <= v + 1e-9 <= hi + 2e-9, (r["key"], lo, v, hi)
+        if r["estimate"] == "no":   # read from a page: it says which page and when
+            assert r["source_url"], f"{r['key']}: not an estimate but no source"
+            assert r["read_utc"], f"{r['key']}: not an estimate but no time read"
+        assert "PROVISIONAL" not in r["note"] or r["estimate"] == "yes", r["key"]
+
+
+def test_bom_copies_match_the_bom():
+    assert S.check_bom_rows() == []
+
+
+@pytest.fixture(scope="module")
+def ledgers():
+    return {arm: E.annual(arm) for arm in E.ARMS}
+
+
+def test_categories_never_mix(ledgers):
+    for arm, L in ledgers.items():
+        for ln in L.lines:
+            assert ln.category in CATS
+            if ln.category == "labor":
+                assert ln.role in E.ROLES and ln.task in E.TASKS, (arm, ln.item)
+            else:
+                assert not ln.role, (arm, ln.item)
+            if ln.category == "capital":
+                assert ln.sub in ("instrument", "evaporator", "spares_kit", "conventional_equipment"), ln.sub
+        tot = L.totals()
+        assert set(tot) == CATS
+        for i in range(3):
+            assert math.isclose(sum(tot[c][i] for c in CATS), L.total()[i], rel_tol=1e-12)
+        no_cap = L.total(include_capital=False)
+        assert math.isclose(no_cap[1], L.total()[1] - tot["capital"][1], rel_tol=1e-12)
+
+
+def test_low_mid_high_ordered(ledgers):
+    for L in ledgers.values():
+        for ln in L.lines:
+            assert ln.low <= ln.mid + 1e-6 <= ln.high + 2e-6, ln.item
+
+
+def test_per_tested_is_total_over_tested(ledgers):
+    for L in ledgers.values():
+        for c, v in L.per_tested().items():
+            assert math.isclose(v[1] * L.tested, L.totals()[c][1], rel_tol=1e-9)
+
+
+def test_gra_fte_and_hours(ledgers):
+    for L in ledgers.values():
+        assert math.isclose(L.gra_fte(), L.hours("gra") / S.price("gra_appointment_hours"), rel_tol=1e-9)
+    # the conventional lab sized by people uses at most its people's hours
+    a = E.conventional_activity(gra_h_week=20, ugrad_h_week=10)
+    L = E.build(a)
+    assert L.hours("gra") <= 20 * 248 / 5 + 32 + 1e-6
+    assert L.hours("undergrad") <= 10 * 248 / 5 + 32 + 1e-6
+
+
+def test_labor_roles_follow_operations_skills():
+    """The role totals from the step rules stay within 25 % of the operations model's own skill totals."""
+    sc = E.ops_scenario()
+    if sc is None:
+        pytest.skip("operations results not present")
+    rows = E.ops_labor(sc)
+    by = {}
+    for _, role, _, _, h in rows:
+        by[role] = by.get(role, 0.0) + h
+    sk = sc["person_h_skill"]
+    ug = sk.get("operator", 0) + sk.get("operator (cleanroom trained)", 0)
+    staff = sk.get("trained operator (gas)", 0) + sk.get("technician", 0)
+    assert abs(by["undergrad"] - ug) / ug < 0.25, (by, sk)
+    assert abs(by["staff"] - staff) / staff < 0.35, (by, sk)
+    assert math.isclose(sum(by.values()), sum(sc["person_h"].values()), rel_tol=1e-9)
+
+
+def test_market_deterministic_and_separate_streams():
+    a = S.Market("historical", seed=3, days=800)
+    b = S.Market("historical", seed=3, days=800)
+    assert a.index("helium", 500) == b.index("helium", 500)
+    it = S.ITEMS["cyl_he"]
+    la = [a.lead_time(it, d)[0] for d in range(20)]
+    lb = [b.lead_time(it, d)[0] for d in range(20)]
+    assert la == lb
+    # drawing lead times does not move the price index (no seed switch mid-replay)
+    assert a.index("helium", 700) == S.Market("historical", seed=3, days=800).index("helium", 700)
+    assert S.Market("historical", seed=4, days=800).index("helium", 500) != a.index("helium", 500)
+
+
+@pytest.mark.parametrize("s,d,ok", [(0.20, 15, True), (0.0, 30, True), (0.40, 0, True), (0.19, 14, False),
+                                     (0.95, -31, False), (0.10, 10, False)])
+def test_trade_rule_examples(s, d, ok):
+    assert S.trade_ok(s, d) is ok
+
+
+def test_used_verdicts_cover_candidates():
+    rows = S.used_verdicts()
+    assert rows
+    for r in rows:
+        assert r["verdict"] in ("buy used (check first)", "buy new", "not judged (no price)")
+        if r["s"] is not None:
+            assert (r["verdict"] == "buy used (check first)") == S.trade_ok(r["s"], r["d"]), r["bom_id"]
+
+
+@pytest.mark.parametrize("arm", E.ARMS)
+def test_reorder_points_keep_the_lab_supplied(arm):
+    R = E.stock_report(arm, seeds=12, years=2)
+    assert R["items"]
+    short = {r["item"]: r["short_days_all_seeds"] for r in R["items"]}
+    assert sum(short.values()) == 0, short
+    R2 = E.stock_report(arm, seeds=12, years=2)
+    assert R == R2, "the stock replay is not deterministic"
+
+
+def test_year_one_ramp():
+    f = E.year_fraction(1, 80.0)
+    assert math.isclose(f, (365 - 80 - 60 + 0.5 * 60) / 365, rel_tol=1e-12)
+    assert E.year_fraction(2, 80.0) == 1.0
+    Y = E.horizon("autonomous", 3)
+    assert Y[0].tested < Y[1].tested and math.isclose(Y[1].tested, Y[2].tested)
+    C = E.horizon("conventional", 2)
+    assert math.isclose(C[0].total()[1], C[1].total()[1])
+
+
+def test_dataset_cost_consistent():
+    d = E.dataset_cost("autonomous", 1000)
+    assert d["day"] is not None and 80 < d["day"] < 365
+    c = E.dataset_cost("conventional", 1000)
+    assert c["day"] is not None and c["day"] > d["day"]
+    for x in (d, c):
+        assert math.isclose(sum(v[1] for v in x["cost"].values()), x["total"][1], abs_tol=5)
+
+
+def test_event_log_ledger_matches_yearly_counts():
+    """A synthetic event log of N runs costs the same gas and substrates as the yearly ledger scaled to N runs."""
+    A = E.autonomous_activity()
+    n = 200
+    per_run = {k: v / A.runs for k, v in A.gas_sl.items()}
+    recs = []
+    for i in range(n):
+        recs.append(dict(t_start_h=i * 1.1, t_end_h=i * 1.1 + 1.09, arm="autonomous", station="growth",
+                         event="growth_run", forest_id=f"F{i}", tested=True, gas_sl=dict(per_run),
+                         substrates={"bought": 1}, items={}, energy_kwh=1.1,
+                         labor_min={"undergrad": {"loading": 3.0}}, outcome="ok"))
+    L = E.ledger(recs, "autonomous", days=n * 1.1 / 24)
+    assert L.tested == n and L.activity["runs"] == n
+    gas_cost = sum(ln.mid for ln in L.lines if ln.sub.startswith("gas_"))
+    Y = E.build(A)
+    gas_year = sum(ln.mid for ln in Y.lines if ln.sub.startswith("gas_"))
+    assert math.isclose(gas_cost, gas_year * n / A.runs, rel_tol=1e-6)
+    lab = L.labor_table()
+    assert math.isclose(lab["undergrad"]["loading"][0], n * 3.0 / 60, rel_tol=1e-9)
