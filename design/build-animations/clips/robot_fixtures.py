@@ -70,6 +70,7 @@ def main(quick: bool) -> dict:
     zc = 11.0 + fing.F["tip_z"] - fing.F["insert_h"] / 2 - 1.0
     grip = placed(c, "carrier", "carrier_grip", (0.0, 0.0, zc - 1.5), rot_z=90.0)
     fid = placed(c, "fiducial", "fiducial", (0.0, -260.0, 0.0))
+    c.items[fid].color = E.hex2rgb("#2b2f33")          # black anodized (the 0.02 mm tag etch is too fine to draw)
     vlm = placed(c, "vl_marker", "vl_marker", (0.0, 0.0, 0.0))
     c.ground = set()
 
@@ -102,6 +103,7 @@ def main(quick: bool) -> dict:
             prefer=(250, 35), layout=lay, keep=False)
 
     # ---------------------------------------------------------------- end effector
+    # From the fingers on, each shot frames the whole end effector so nothing runs off the frame.
     c.fit(["coupling"], (0, 0, -1), 60, "Bolt the coupling to the UR12e's tool flange",
           "Robotiq coupling GRP-ES-CPL-077, from the Hand-E kit", "Screws and pins from Robotiq's kit",
           prefer=(235, 25), margin=1.6)
@@ -110,27 +112,27 @@ def main(quick: bool) -> dict:
           focus=["hand_e", "coupling"], prefer=(235, 25), margin=1.3)
     c.fit(["finger_px", "finger_mx"], (0, 0, -1), 45, "Screw a finger onto each rack",
           "Two M3 x 8 cap screws and two dowels each · 2.5 mm hex key",
-          "Two screws, not three: the blade stands over the middle hole", focus=["finger_px", "finger_mx"],
-          prefer=(240, 30), margin=1.4)
+          "Two screws, not three: the blade stands over the middle hole", focus=["finger_px", "finger_mx", "hand_e", "coupling"],
+          prefer=(240, 30), margin=1.15)
     c.fit(["insert_px", "insert_mx"], {"insert_px": (1, 0, 0), "insert_mx": (-1, 0, 0)}, 25,
           "Fix a PEEK V-insert in each finger", "One M3 flat head from the back of the blade · 2 mm hex key",
-          "The V seats in the carrier's 90° side notch", focus=["insert_px", "insert_mx", "finger_px"],
-          prefer=(250, 20), margin=1.6)
+          "The V seats in the carrier's 90° side notch", focus=["insert_px", "insert_mx", "finger_px", "finger_mx", "hand_e", "coupling"],
+          prefer=(250, 20), margin=1.15)
     c.fit(["camera_bracket"], (0, -1, 0), 45, "Screw the camera bracket to the Hand-E",
           "Bent 5052 bracket: two M4 x 8 cap screws · 3 mm hex key",
-          "Into the flat's accessory holes, 4.8 mm of thread", focus=["camera_bracket", "hand_e"],
-          prefer=(60, 25), spread=80, margin=1.4)
+          "Into the flat's accessory holes, 4.8 mm of thread", focus=["camera_bracket", "finger_px", "finger_mx", "hand_e", "coupling"],
+          prefer=(60, 25), spread=80, margin=1.15)
     c.fit(["d405"], (0, 0, -1), 50, "Screw the depth camera onto the bracket",
           "Intel RealSense D405: two M3 x 6 cap screws · 2.5 mm hex key",
-          "Looking past the fingertips; its USB-C exits away from the fingers", focus=["d405", "camera_bracket"],
-          prefer=(60, 30), spread=80, margin=1.4)
+          "Looking past the fingertips; its USB-C exits away from the fingers", focus=["d405", "camera_bracket", "finger_px", "finger_mx", "hand_e", "coupling"],
+          prefer=(60, 30), spread=80, margin=1.15)
     c.fit([grip], (0, 0, 1), 70, "Grip a carrier by its side notches",
           "Quartz carrier, 60 x 30 x 3 mm: one V-insert in each notch",
-          "The fingers never touch the forest (DEC-704)", focus=[grip, "insert_px", "insert_mx"],
-          prefer=(240, 20), margin=1.6)
+          "The fingers never touch the forest (DEC-704)", focus=[grip, "insert_px", "insert_mx", "finger_px", "finger_mx", "d405", "camera_bracket", "hand_e", "coupling"],
+          prefer=(240, 20), margin=1.12)
 
     # ---------------------------------------------------------------- hotel and pod
-    c.hide([grip])
+    c.hide([grip] + ee)                     # the end effector comes back for the closing orbit
     c.stock([h_plate, p_plate], [blank(h_plate, 3.0), blank(p_plate, 3.0)],
             "Machine the hotel and pod plates", "1/2 in. 6061 plate: CNC pockets and finger reliefs",
             "Same pocket and relief sizes in both", prefer=(250, 40), keep=False)

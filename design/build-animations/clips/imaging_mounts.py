@@ -53,7 +53,6 @@ def main(quick: bool) -> dict:
     top_bolts = c.parts(M, [f"cf_bolt_top_{k}" for k in range(1, 7)])
     top_nuts = c.parts(M, [f"cf_nut_top_{k}" for k in range(1, 7)])
     c.ground = set()
-    c.show(ctx, state="plain")
 
     c.card("Imaging mounts: camera, backlight and purged viewports",
            ["The forest is imaged in silhouette: a 470 nm backlight on one side port, a telecentric lens and "
@@ -84,6 +83,7 @@ def main(quick: bool) -> dict:
             "Spacers: 304L bar, knife edges both faces · cell and bracket: 6061",
             "Each spacer's purge groove is fed by a welded 1/4 in. tube stub", prefer=(250, 35), layout=lay,
             keep=False)
+    c.show(ctx, state="plain")              # the chamber comes in after the stock, so it can't crowd that frame
 
     # ---------------------------------------------------------------- camera port
     cam = side["cam"]

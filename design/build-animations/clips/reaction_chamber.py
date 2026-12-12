@@ -197,7 +197,7 @@ def main(quick: bool) -> dict:
           focus=["gate_adapter", "gate_valve"], prefer=(250, 18), spread=60)
     c.fit(["gate_claws"], (0, 1, 0), 70, "Pull the valve on with four claw clamps",
           "4 claw clamps, M8 into the valve's tapped face · 13 mm wrench", "Tighten evenly, opposite pairs",
-          focus=["gate_valve", "gate_claws"], prefer=(250, 18), spread=60)
+          focus=["gate_valve", "gate_claws"], prefer=(270, 20), spread=25)
 
     # ---------------------------------------------------------------- preheater and gas inlet
     kf_in = [n for n in ["hw_inlet_kf"]]
@@ -248,11 +248,12 @@ def main(quick: bool) -> dict:
     c.fit(k_angle + ["pump_valve", "pump_valve_solenoid"], (-1, 0, 0), 140,
           "Fit the pump isolation valve on the right port",
           "Lesker KF40 right-angle valve, pneumatic, normally closed", "Its arrow points toward the pump",
-          focus=["exhaust_cross", "pump_valve"], prefer=(320, 22), spread=60)
+          focus=["exhaust_cross", "pump_valve", "pump_valve_solenoid"] + k_angle, prefer=(320, 22), spread=60)
     c.fit(k_rest + ["drop_reducer", "exhaust_line", "pump_reducer"], (0, 0, 1), 120,
           "Run the bellows down through the deck to the pump",
           "KF25 bellows, 24 in. (MH-QF-B24), reducers · KF clamps", "No bend tighter than 51 mm radius; no twist",
-          focus=["exhaust_line", "pump"], prefer=(320, 12), spread=60)
+          focus=k_rest + ["pump_valve", "drop_reducer", "exhaust_line", "pump_reducer"], prefer=(320, 12),
+          spread=60)
     c.fit(["pump"], (0, 0, 1), 60, "Connect the dry scroll pump on the shelf",
           "Agilent IDP-3 scroll pump, NW16 inlet", "60 L/min; 0.25 Torr ultimate", focus=["exhaust_line", "pump"],
           prefer=(320, 15), spread=60, seconds=1.0)
