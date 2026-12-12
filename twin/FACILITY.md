@@ -26,10 +26,13 @@ python -m twin.throughput run --procs 4 && python -m twin.throughput decade --pr
 python -m twin.throughput report                     # out/throughput/summary.json and summary.md
 python twin/figures/make_figures.py                  # figures/out/*.png and *.json (refuses a figure failing its checks)
 python -m twin.records                               # out/records/: child 3's per-event records, daily ledgers
+python -m twin.battery                               # out/battery/: the robot's battery through a year of its events
 ```
 
-A rerun skips rows already in `out/throughput/rows_*.jsonl`; delete them to start over. Every row carries its seed
-record (master seed, stream ids, package versions and the commit, marked `+uncommitted` if the engine's code or
+A rerun skips rows already in `out/throughput/rows_*.jsonl`; delete them to start over. The rows here were all made
+at `6b2c45d`. That rerun matched 204 of 208 rows from earlier runs bit for bit. The other 4 differ only in the year
+one part (F11) is booked, a change the single event path made before the rerun. Runs under three `PYTHONHASHSEED`
+values agree, so nothing depends on set or dict order. Every row carries its seed record (master seed, stream ids, package versions and the commit, marked `+uncommitted` if the engine's code or
 inputs had uncommitted edits). Each output folder has a `MANIFEST.json` from
 `.claude/skills/provenance/scripts/manifest.py`.
 
@@ -67,7 +70,7 @@ python .claude/skills/provenance/scripts/manifest.py check twin/out/records
 | Sample hotel | 72 pockets (3 plates of 24) and 2 carriers in process, restocked at the 8:30 and 16:30 rounds | DEC-960, DEC-964; operations model |
 | Coupons | Cleanroom lots of 48 (4 wafers of 12) on Tuesdays and Thursdays, a request snapping to the nearest lot in the hotel; or the in-cell evaporator coating 7 coupons and a witness in 71 min with 26.5 min of robot time | DEC-304; `design/substrate/out/throughput.md` |
 | Film | Fe scatters 4 % and Al₂O₃ 5 % (log-normal) around the target; the at-line ellipsometer reads them to 0.01 nm and 0.05 nm in 65 s with the robot | DEC-251; ping F (`metrology/README.md`) |
-| Robot | UR12e on a MiR250: hotel to growth 122.1 s, growth to indenter 135.9 s, indenter to hotel 126.5 s, docking 72.2 s. It parks on its charger between runs | Ping A (`design/robotics/cell/out/checks.md`) |
+| Robot | UR12e on a MiR250: hotel to growth 122.1 s, growth to indenter 135.9 s, indenter to hotel 126.5 s, docking 72.2 s. It parks on its charger between runs; `battery.py` replays its battery afterwards (4.5 h of work from 100 % to 10 %, 40 min from 20 % to 80 %) | Ping A (`design/robotics/cell/out/checks.md`); `design/robotics/bom.csv` R1 (MiR's MC250 sheet) |
 | Indenter | 15 min a forest with its recovery hold; 6 more for 100 cycles | DEC-524; POC-501 plan |
 | Benchtop SEM (switch) | 10 min a forest, off in the proposed case | `metrology/sem-survey.md` |
 | People | Counted, not limited. They answer a fault in 10 to 45 min in staffed hours, or on the next morning's round otherwise; each task is booked by skill and role | Operations model's response model |
@@ -149,6 +152,10 @@ What the runs show:
   800 °C, ethylene fraction above 0.4 or flow above 1,500 sccm, an illustrative envelope), each waits for the 8:30
   review. The cell then spends most of the year waiting for a sign-off and tests about 1,000 forests a year. Child
   4's policies read `budget["approved_box"]`.
+- **Charging never holds the robot up.** Replayed through a year of the robot's own events, the MiR250's battery
+  never falls below 97.5 % in the proposed case, 89 % with the evaporator and 86 % with two cells. It would have to
+  stop for a charge only below 20 % ([`out/battery/battery.json`](out/battery/battery.json)), so the engine's
+  robot needs no battery model.
 - **People.** The proposed case takes about 23 person-hours an operating week (22 averaged over the 5 years, the
   months before the ready day included), against 24.5 in the operations model. The conventional lab takes about 27,
   nearly all of it the researcher's hands-on time.
