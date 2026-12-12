@@ -131,7 +131,7 @@ The autonomous lab's year of coupons by each route (consumables: wafers, evapora
 |---|---|---|---|---|---|---|---|
 | cleanroom | 5,736 | $33,938 ($22,730 to $53,769) | $5.92 ($3.96 to $9.37) | 302 | $4,743 | $0 | $6.74 |
 | evaporator | 5,736 | $15,734 ($6,366 to $25,836) | $2.74 ($1.11 to $4.50) | 117 | $1,835 | $15,905 | $5.84 |
-| bought | 5,736 | $60,232 ($51,627 to $68,836) | $10.50 ($9.00 to $12.00) | 302 | $0 | $0 | $10.50 |
+| bought | 5,736 | $60,232 ($51,627 to $68,836) | $10.50 ($9.00 to $12.00) | 0 | $0 | $0 | $10.50 |
 
 ## Reorder points
 
@@ -169,7 +169,7 @@ Rule (byu-vcl round 6): buy used when s/0.2 + d/15 >= 2 and it is at most 30 day
 
 ## Costed from the facility engine (child 1)
 
-Child 1's discrete-event facility (twin/facility.py) with the stub truth and a random policy, seed 0, two years; the ready day is drawn (60 to 100). Fixtures in `twin/tests/fixtures/`.
+Child 1's discrete-event facility (twin/facility.py, the commit in each fixture's `_provenance`) with the stub truth and a random policy, seed 0, two years; the ready day is drawn (60 to 100). Fixtures in `twin/tests/fixtures/`. Sixteen seeds over ten years: [`facility_cost_by_year.md`](facility_cost_by_year.md).
 
 | Case | Year | Tested | Consumables | Running | Labor | Capital | Per tested | GRA FTE | Undergraduate h |
 |---|---|---|---|---|---|---|---|---|---|

@@ -170,60 +170,89 @@ def figure_cost_by_category(path: Path = OUT / "cost_by_category.png", years: in
 
 FAC_LABEL = {"proposed": "autonomous, cleanroom coupons", "evaporator": "autonomous, in-cell evaporator",
              "conventional": "conventional (by hand)"}
+FAC_SHORT = {"proposed": "autonomous", "evaporator": "evaporator", "conventional": "by hand"}
 FAC_COLOR = {"proposed": "#1f6fd1", "evaporator": "#7aa7e0", "conventional": "#555555"}
 
 
+def _get(by: dict, y):
+    """A year's entry from cost_by_year's output, whether its keys are ints or (after JSON) strings."""
+    return by.get(y) if y in by else by.get(str(y))
+
+
+def _spread(values: list, gap: float) -> list:
+    """Label positions at least ``gap`` apart, each as close to its value as it can be (keeps the order)."""
+    order = sorted(range(len(values)), key=lambda k: values[k])
+    pos = [values[k] for k in order]
+    for k in range(1, len(pos)):
+        pos[k] = max(pos[k], pos[k - 1] + gap)
+    out = [0.0] * len(values)
+    for k, i in enumerate(order):
+        out[i] = pos[k]
+    return out
+
+
 def stacked_by_year_stats(ax, stats: dict, years=(1, 2, 5, 10), label_right: bool = True):
-    """Stacked bars of the seeds' mean cost by category for chosen years, one group per year and one bar per case,
-    with the 10th to 90th percentile of the total as a whisker. ``stats``: {case: econ.cost_by_year(...)}."""
+    """Stacked bars of the seeds' mean cost by category for chosen years, one group per year and one bar per case
+    (named once, above the first group), with the 10th to 90th percentile of the total as a whisker; the categories are labeled
+    once, beside the last bar. ``stats``: {case: econ.cost_by_year(...)}."""
     cases = list(stats)
     w = 0.8 / len(cases)
-    for j, case in enumerate(cases):
-        for i, y in enumerate(years):
-            d = stats[case].get(y) or stats[case].get(str(y))
+    last = None
+    for i, y in enumerate(years):
+        for j, case in enumerate(cases):
+            d = _get(stats[case], y)
             if not d:
                 continue
             x = i + (j - (len(cases) - 1) / 2) * w
             b = 0.0
             for c in E.CATEGORIES:
                 v = d[c][0]
-                ax.bar(x, v, w * 0.92, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
+                ax.bar(x, v, w * 0.86, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
                        linewidth=0.6)
                 b += v
             m, lo, hi = d["total"]
             ax.errorbar(x, m, yerr=[[m - lo], [hi - m]], color="#333333", capsize=2, linewidth=0.8)
-            if i == 0:
-                ax.text(x, hi * 1.03, FAC_LABEL.get(case, case), rotation=90, ha="center", va="bottom", fontsize=8.5,
-                        color="#333333")
+            if i == 0:      # the cases are named once, above the first group's bars
+                ax.annotate(FAC_SHORT.get(case, case), xy=(x, hi), xytext=(0, 4), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=8.5, color="#333333")
+            last = (x, d)
     ax.set_xticks(range(len(years)))
     ax.set_xticklabels([f"year {y}" for y in years])
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _k(v)))
     _style(ax)
-    if label_right:
-        d = stats[cases[0]].get(years[-1]) or stats[cases[0]].get(str(years[-1]))
-        b = 0.0
+    if label_right and last:
+        x, d = last
+        mids, b = [], 0.0
         for c in E.CATEGORIES:
             v = d[c][0]
-            if v > 0:
-                ax.text(len(years) - 0.5 + 0.05, b + v / 2, LABEL[c], va="center", ha="left", fontsize=9,
-                        color=COLOR[c] if c != "capital" else "#777777")
+            mids.append(b + v / 2)
             b += v
-        ax.set_xlim(-0.6, len(years) + 0.7)
+        ys = _spread(mids, 0.06 * b)
+        for c, yv in zip(E.CATEGORIES, ys):
+            if d[c][0] > 0:
+                ax.text(x + w * 0.5 + 0.06, yv, LABEL[c], va="center", ha="left", fontsize=9,
+                        color=COLOR[c] if c != "capital" else "#777777")
+        ax.set_xlim(-0.6, len(years) - 1 + 0.5 + 1.0)
 
 
 def per_tested_lines(ax, stats: dict):
     """The seeds' mean cost per tested forest by year (all four categories), with the 10th-90th percentile band and
-    each case labeled at its line's end."""
+    each case labeled at its line's end (labels pushed apart where lines end close together)."""
+    ends, top = [], 0.0
     for case, by in stats.items():
         ys = sorted(int(y) for y in by)
-        m = [by[y]["per_tested"][0] if y in by else by[str(y)]["per_tested"][0] for y in ys]
-        lo = [by[y]["per_tested"][1] if y in by else by[str(y)]["per_tested"][1] for y in ys]
-        hi = [by[y]["per_tested"][2] if y in by else by[str(y)]["per_tested"][2] for y in ys]
+        m = [_get(by, y)["per_tested"][0] for y in ys]
+        lo = [_get(by, y)["per_tested"][1] for y in ys]
+        hi = [_get(by, y)["per_tested"][2] for y in ys]
         col = FAC_COLOR.get(case, "#333333")
         ax.fill_between(ys, lo, hi, color=col, alpha=0.15, linewidth=0)
         ax.plot(ys, m, color=col, linewidth=1.8, marker="o", markersize=3)
-        ax.text(ys[-1] + 0.25, m[-1], _d(f"{FAC_LABEL.get(case, case)}: ${m[-1]:,.0f}"), va="center", ha="left",
-                fontsize=8.5, color=col)
+        ends.append((case, ys[-1], m[-1], col))
+        top = max(top, max(hi))
+    pos = _spread([e[2] for e in ends], 0.06 * top)
+    for (case, x, v, col), yv in zip(ends, pos):
+        ax.text(x + 0.25, yv, _d(f"{FAC_SHORT.get(case, case)}: ${v:,.0f}"), va="center", ha="left", fontsize=9.5,
+                color=col)
     ax.set_xticks(range(1, 11))
     ax.set_xlabel("year")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _d(f"${v:,.0f}")))
@@ -232,7 +261,8 @@ def per_tested_lines(ax, stats: dict):
 
 
 def figure_facility_by_year(path: Path = OUT / "facility_cost_by_year.png"):
-    """Child 1's engine, 16 seeds over ten years, costed by year (twin/econ_campaign.py)."""
+    """Child 1's engine, 16 seeds over ten years, costed by year (twin/econ_campaign.py): autonomous (cleanroom
+    coupons) against conventional; the in-cell evaporator variant is in the footnote and the table."""
     import gzip
     import json
     runs_path = OUT / "facility_runs.json.gz"
@@ -240,28 +270,34 @@ def figure_facility_by_year(path: Path = OUT / "facility_cost_by_year.png"):
         return None
     runs = json.loads(gzip.open(runs_path, "rt").read())
     stats = {c: E.cost_by_year(v) for c, v in runs["runs"].items()}
-    a, c = stats.get("proposed"), stats.get("conventional")
     tot = {k: (sum(stats[k][y]["total"][0] for y in stats[k]), sum(stats[k][y]["tested"][0] for y in stats[k]))
            for k in stats}
-    pa, pc = tot["proposed"][0] / tot["proposed"][1], tot["conventional"][0] / tot["conventional"][1]
-    title = _d(f"Over ten simulated years, a tested forest costs ${pa:,.0f} in the autonomous lab and ${pc:,.0f} by "
-               f"hand, all four categories counted")
+    per = {k: tot[k][0] / tot[k][1] for k in tot}
+    pa, pc = per["proposed"], per["conventional"]
+    title = _d(f"Over ten simulated years, the autonomous lab tests {tot['proposed'][1] / tot['conventional'][1]:.0f} "
+               f"times as many forests for {tot['proposed'][0] / tot['conventional'][0]:.1f} times the cost: "
+               f"${pa:,.0f} a tested forest against ${pc:,.0f} by hand")
+    show = {c: stats[c] for c in ("conventional", "proposed") if c in stats}
     fig = plt.figure(figsize=(14.5, 6.4), dpi=180)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1.0], wspace=0.55)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1.0], wspace=0.5)
     ax1 = fig.add_subplot(gs[0])
     ax2 = fig.add_subplot(gs[1])
-    stacked_by_year_stats(ax1, stats)
-    ax1.set_title("Cost a year (USD): the seeds' mean by category; whiskers: 10th to 90th percentile", fontsize=10.5,
+    stacked_by_year_stats(ax1, show)
+    ax1.set_title("Cost a year (USD), the seeds' mean by category; whisker: 10th to 90th percentile", fontsize=10.5,
                   loc="left", color="#333333")
-    per_tested_lines(ax2, stats)
-    ax2.set_title("Cost per tested forest (USD), years 1 to 10", fontsize=10.5, loc="left", color="#333333")
+    per_tested_lines(ax2, show)
+    ax2.set_title("Cost per tested forest (USD); band: 10th to 90th percentile", fontsize=10.5, loc="left",
+                  color="#333333")
     fig.suptitle(title, x=0.01, ha="left", fontsize=13.5, y=0.995)
+    evap = (f"The in-cell evaporator variant: \\${per['evaporator']:,.2f} a tested forest over ten years "
+            f"(cleanroom coupons \\${pa:,.2f}). " if "evaporator" in per else "")
     foot = (f"Child 1's facility engine at {runs['engine_commit']} (stub truth, random policy), {runs['seeds']} seeds; "
             "ready day drawn from 60 to 100. Middle prices from twin/prices.csv; capital amortized and charged every "
-            "year.\nYears 3 to 5 and 6 to 10 are even shares of the engine's 2-to-5- and 5-to-10-year windows.")
+            "year.\nYears 3 to 5 and 6 to 10 are even shares of the engine's 2-to-5- and 5-to-10-year windows.\n"
+            f"{evap}Table: twin/econ_out/facility_cost_by_year.md.")
     fig.text(0.01, 0.015, "SIMULATED", fontsize=9, color="#999999", ha="left")
     fig.text(0.09, 0.015, foot, fontsize=8.5, color="#555555", ha="left")
-    fig.subplots_adjust(left=0.06, right=0.86, top=0.88, bottom=0.15)
+    fig.subplots_adjust(left=0.06, right=0.89, top=0.88, bottom=0.17)
     fig.savefig(path, dpi=180)
     plt.close(fig)
     return dict(path=str(path), title=title)

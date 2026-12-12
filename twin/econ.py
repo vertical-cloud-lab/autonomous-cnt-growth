@@ -1470,7 +1470,7 @@ def summary(discount: float = 0.0, stock_seeds: int = 16, facility: dict | None 
         L = build(a)
         subs = [ln for ln in L.lines if ln.sub in ("substrates_bought", "substrates_made", "catalyst_sources")]
         lo, mid, hi = (sum(getattr(ln, k) for ln in subs) for k in ("low", "mid", "high"))
-        labor_h = sum(h for (_, _, t, h) in a.labor if t == "substrate_prep")
+        labor_h = sum(ln.hours for ln in L.lines if ln.category == "labor" and ln.task == "substrate_prep")
         labor_usd = sum(ln.mid for ln in L.lines if ln.category == "labor" and ln.task == "substrate_prep")
         cap = sum(ln.mid for ln in L.lines if ln.category == "capital" and ln.sub == "evaporator")
         rows.append(dict(route=route, coupons=round(a.runs), consumables=[round(lo), round(mid), round(hi)],
@@ -1611,8 +1611,9 @@ def costs_md(S_: dict) -> str:
     # facility
     if S_.get("facility"):
         L_ += ["## Costed from the facility engine (child 1)", "", "Child 1's discrete-event facility "
-               "(twin/facility.py) with the stub truth and a random policy, seed 0, two years; the ready day is drawn "
-               "(60 to 100). Fixtures in `twin/tests/fixtures/`.", "",
+               "(twin/facility.py, the commit in each fixture's `_provenance`) with the stub truth and a random policy, "
+               "seed 0, two years; the ready day is drawn (60 to 100). Fixtures in `twin/tests/fixtures/`. Sixteen "
+               "seeds over ten years: [`facility_cost_by_year.md`](facility_cost_by_year.md).", "",
                "| Case | Year | Tested | Consumables | Running | Labor | Capital | Per tested | GRA FTE | Undergraduate h |",
                "|---|---|---|---|---|---|---|---|---|---|"]
         for name, f in S_["facility"].items():
