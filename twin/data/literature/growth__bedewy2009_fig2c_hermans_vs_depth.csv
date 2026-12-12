@@ -1,0 +1,48 @@
+# dataset: bedewy2009_fig2c_hermans_vs_depth
+# title: Hermans orientation parameter (SAXS) vs distance from the top of the forest, for self-terminated and induced-termination forests (cold wall, Ts 825 C, Tp 1040 C)
+# serves: Run 9 (alignment loss at self-termination); Run 7 (forest structure vs height)
+# source: M. Bedewy, E. R. Meshot, H. Guo, E. A. Verploegen, W. Lu, A. J. Hart, "Collective mechanism for the evolution and self-termination of vertically aligned carbon nanotube growth", J. Phys. Chem. C 113, 20576-20582 (2009)
+# doi: 10.1021/jp904152v
+# access: oa (authors' copy with supporting information posted on the Hart group website, mechanosynthesis.mit.edu/journals/041_bedewy_09_densitydecay.pdf, read from the Internet Archive snapshot of 2015-09-23 because the live link now returns 404)
+# location: Fig. 2C, p. 20578
+# extraction: digitized-raster (embedded image 730 x 1521 px; axes calibrated on the tick marks, 0.2 mm and 0.1 steps; markers located as the largest blob of the series color within +/-6 px of each plotted position; script digitize_bedewy2009.py)
+# uncertainty: calibration residual 0.0009 mm and 0.0007; pixel = 0.0028 mm x 0.0018; marker centers +/-1.5 px (+/-0.003); the X-ray beam is about 100 um high, which smooths the profile (p. 20578)
+# verified: Run 10 growth helper, 2026-12-11: full text read; the text says H rises sharply at the top, stays about constant, then decays steeply before termination, and that the induced-termination forests stay aligned at the base (p. 20578); the digitized profiles follow that
+# conditions: cold-wall reactor (Absolute Nano SabreTube: substrate on a resistively heated Si platform in a quartz tube with Kapton windows, mounted in the CHESS synchrotron beamline), Ts = 825 C, gas preheated upstream at Tp = 1040 C, anneal in H2/He 310/300 sccm, growth in C2H4/H2/He 120/310/180 sccm (SI Fig. S2); 1/10 nm Fe/Al2O3 on oxidized Si; height by laser displacement sensor (Keyence LK-G152) on a cap; X-ray beam spot about 100 um high (p. 20578)
+# units: curve=-; z_nominal_mm=mm; z_mm=mm; hermans_H=-; marker=-
+# notes: z is measured from the top of the forest (first-grown crust); the large filled circle at the end of each series marks the forest base where the SEM images were taken. z_nominal_mm is the plotted 0.1 mm step; z_mm is the digitized marker center.
+# use: alignment profile through self-terminated vs deliberately stopped forests (loss of alignment only at a self-terminated base).
+curve,z_nominal_mm,z_mm,hermans_H,marker
+self-termination,0.0,0.004,0.3178,marker
+self-termination,0.1,0.105,0.4678,marker
+self-termination,0.2,0.198,0.4986,marker
+self-termination,0.3,0.299,0.5145,marker
+self-termination,0.4,0.400,0.5251,marker
+self-termination,0.5,0.501,0.5364,marker
+self-termination,0.6,0.599,0.5380,marker
+self-termination,0.7,0.700,0.5229,marker
+self-termination,0.8,0.800,0.5124,marker
+self-termination,0.9,0.901,0.4919,marker
+self-termination,1.0,1.000,0.4735,marker
+self-termination,1.1,1.100,0.4473,marker
+self-termination,1.2,1.201,0.4113,marker
+self-termination,1.3,1.300,0.3740,marker
+self-termination,1.4,1.399,0.3122,marker
+self-termination,1.5,1.501,0.2517,marker
+self-termination,1.6,1.601,0.1877,marker
+self-termination,1.7,1.700,0.1147,circle (forest base)
+gas-induced termination,0.0,-0.000,0.2209,marker
+gas-induced termination,0.1,0.097,0.3793,marker
+gas-induced termination,0.2,0.199,0.4279,marker
+gas-induced termination,0.3,0.300,0.4412,marker
+gas-induced termination,0.4,0.400,0.4463,marker
+gas-induced termination,0.5,0.499,0.4101,marker
+gas-induced termination,0.6,0.599,0.3919,marker
+gas-induced termination,0.7,0.700,0.3548,circle (forest base)
+temperature-induced termination,0.0,0.006,0.1953,marker
+temperature-induced termination,0.1,0.097,0.4399,marker
+temperature-induced termination,0.2,0.200,0.4079,marker
+temperature-induced termination,0.3,0.300,0.3979,marker
+temperature-induced termination,0.4,0.400,0.3931,marker
+temperature-induced termination,0.5,0.502,0.3903,marker
+temperature-induced termination,0.6,0.598,0.3309,circle (forest base)

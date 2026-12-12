@@ -1,0 +1,30 @@
+dataset,observable,n,rmse,bias,metric,r2_linear,within_2sigma
+Meshot2009_growth_vs_preheat,v0,25,0.3507,0.05396,log (about relative),0.8372,0.8
+Meshot2009_growth_vs_preheat,H_term,26,0.7692,0.08024,log (about relative),0.5203,0.6154
+Meshot2009_growth_vs_preheat,tau_eff,22,0.7705,-0.2202,log (about relative),0.03789,0.9545
+meshot2008_fig2_insitu_height [Tp 1010],H,10,0.1588,-0.09799,log (about relative),0.9123,1
+meshot2008_fig2_insitu_height [Tp 1040],H,10,0.2831,0.1297,log (about relative),0.631,0.9
+meshot2008_fig2_insitu_height [Tp 1070],H,10,0.2006,-0.02019,log (about relative),0.3015,1
+meshot2008_fig2_insitu_height [Tp 1120],H,10,0.222,-0.1343,log (about relative),0.8159,1
+bedewy2009_fig2b_insitu_height,H,11,0.06593,0.04274,log (about relative),0.9636,1
+gravimetric_bedewy2011_fig6_areal_mass_kinetics,mass,4,0.1928,-0.05713,log (about relative),0.7703,1
+li2016_fig8,H,24,0.2351,0.02142,log (about relative),0.9025,0.875
+li2016_fig8,rho,24,0.3556,-0.1445,log (about relative),0.3316,0.875
+li2016_fig8c,v0,4,0.04564,-0.0013,log (about relative),0.909,1
+bedewy2009_fig3_mass_density_kinetics,H,6,0.1754,-0.06913,log (about relative),0.7993,1
+bedewy2009_fig3_mass_density_kinetics,mass,6,0.2775,0.1056,log (about relative),0.9023,0.8333
+"run_to_run_variation (Oliver 2013, Robofurnace)",rho,1,0.6663,0.6663,log (about relative),,0
+"run_to_run_variation (Oliver 2013, Robofurnace)",H,1,0.1749,0.1749,log (about relative),,1
+plata2009_preheat_summary,H_term,5,0.7457,-0.02244,log (about relative),0.04776,0.4
+plata2009_preheat_summary,rate_avg,5,0.2177,-0.07825,log (about relative),0.8473,1
+plata2009_preheat_summary,t_c,5,0.7292,0.04653,log (about relative),0.5125,0.6
+byu_baseline_growth,H,31,0.5147,-0.09718,log (about relative),0.6408,0.871
+byu_forest_density + growth_kinetics_vs_T_compiled (diameters),d_o,4,0.3749,0.2099,log (about relative),-7.424,0.5
+bedewy2009_fig3 + byu_forest_density (tube number density),N_a,2,0.8044,0.7862,log (about relative),,0.5
+byu_forest_density (Jensen 2012),rho,1,2.273,2.273,log (about relative),,0
+bedewy2009_fig2c_hermans_vs_depth,S_depth_term,18,0.0838,-0.06189,absolute,0.5539,0.7778
+meshot2008_fig5_hermans_vs_height,S_height_term,17,0.06631,-0.01919,absolute,0.5828,0.9412
+bedewy2009_fig4_hermans_vs_depth_time,S_depth_t,180,0.08116,0.01137,absolute,0.3561,0.8944
+Norinaga2008_c2h4_pyrolysis_8kPa_major,x_C2H4,6,0.1902,0.08078,log (about relative),0.975,0.3333
+Norinaga2007_c2h4_pyrolysis_1173K_vs_time_pressure,x_C2H4,16,0.05431,-0.01744,log (about relative),0.8933,1
+stage A shape k (in-situ curves),k,32,0.4563,0.03738,absolute,0.1137,0.7188

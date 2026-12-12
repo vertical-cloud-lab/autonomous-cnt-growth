@@ -1,0 +1,379 @@
+{
+ "note": "Growth-truth parameters calibrated on Run 10's literature datasets by twin/calibrate_truth.py. A model of the literature, not of this instrument.",
+ "params": {
+  "v_ref": 3.4437218381523333,
+  "E_v": 1.4353735133105336,
+  "p_sat": 299.46665110099394,
+  "Fe_opt_v": 1.241280734320329,
+  "s_Fe_v": 1.273773741675761,
+  "w_amp": 1.648548613763384,
+  "w_half": 28.477794702975707,
+  "tau_ref": 7.943209362513222,
+  "E_tau": 0.4238183594799533,
+  "p_c": 599.9999992566474,
+  "G_w": 2.1304524253791954,
+  "r_opt": 0.6630399667582857,
+  "s_w": 1.8408415414143924,
+  "k_ref": 0.6682647680634676,
+  "k_T": 0.00554275081289119,
+  "f_c": 0.18088871432092593,
+  "R_v": 17.269276686048933,
+  "k_p1173": 0.6886470254547138,
+  "E_p": 1.5270983326364036,
+  "G_a": 12.826099900934365,
+  "a_half": 0.2714136342087911,
+  "m_a": 3.5161532013677927,
+  "a_pah": 0.19364119155855244,
+  "n_pah": 2.4120482728016643,
+  "f_act": 0.08422175105476037,
+  "d_a": 2.686387682046347,
+  "d_b": 5.979462826147943,
+  "d_e": 0.6597845469991932,
+  "N_S": 32350457349.378777,
+  "f_h": 0.12270075318125455,
+  "c_crust": 0.5878028307794763,
+  "t_org": 0.8714741269109032
+ },
+ "se": {
+  "v_ref": 1.6492435846233027,
+  "E_v": 0.08556477509918685,
+  "p_sat": 204.01459855667693,
+  "Fe_opt_v": 0.536783966066195,
+  "s_Fe_v": 0.28303285444576576,
+  "w_amp": 0.8094115028413239,
+  "w_half": 11.751079687365014,
+  "tau_ref": 4.061810735250609,
+  "E_tau": 0.21606606609776538,
+  "p_c": 243.54339714072884,
+  "G_w": 1.2695069355812891,
+  "r_opt": 0.23158922631675075,
+  "s_w": 0.534840364798073,
+  "k_ref": 0.0696625198492634,
+  "k_T": 0.0013483155920574017,
+  "f_c": 0.05371391847316611,
+  "R_v": 17.51303942977027,
+  "k_p1173": 0.03274558174648758,
+  "E_p": 0.04195020689369599,
+  "G_a": 7.45617686094677,
+  "a_half": 0.04319343154774461,
+  "m_a": 0.6857860647794858,
+  "a_pah": 0.03934823101326046,
+  "n_pah": 0.30380365283598726,
+  "f_act": 0.014740293809596475,
+  "d_a": 1.0594830043428676,
+  "d_b": 1.331589311038186,
+  "d_e": 0.1571897282807292,
+  "N_S": 8728628665.96162,
+  "f_h": 0.038789884325529496,
+  "c_crust": 0.055581186334156235,
+  "t_org": 0.24478318726691078
+ },
+ "nuisance": {
+  "t_hw": 0.9557180937292801
+ },
+ "source_offsets": {
+  "lv_sabretube": 0.48815913182256854,
+  "lv_hotwall_mit": -0.12338704141855786,
+  "lv_plata": 2.6614102218846294,
+  "lt_sabretube": 0.3755495947056668,
+  "lt_hotwall_mit": 0.7248739577764048,
+  "lt_plata": 0.03934207309210092
+ },
+ "prior": {
+  "v_ref": {
+   "value": 5.4,
+   "sd": 1.0,
+   "space": "log",
+   "source": "um/min at 750 C, 10 kPa C2H4, no preheat, no water, Fe at its optimum, no H2"
+  },
+  "E_v": {
+   "value": 1.35,
+   "sd": 0.3,
+   "space": "lin",
+   "source": "eV; literature 1.0 to 2.8 eV (Run 10 growth_kinetics_vs_T_compiled.csv: Hart 1.4, Einarsson 1.5, Bronikowski 2.0)"
+  },
+  "p_sat": {
+   "value": 100.0,
+   "sd": 1.0,
+   "space": "log",
+   "source": "kPa, Langmuir saturation of the carbon supply (assumed; high, so the preheat products can\nraise the rate up to 20x as in Meshot 2009)"
+  },
+  "Fe_opt_v": {
+   "value": 2.5,
+   "sd": 0.4,
+   "space": "log",
+   "source": "nm, fastest per-forest rate (Moulton 2010: 3 nm on 30 nm Al2O3)"
+  },
+  "s_Fe_v": {
+   "value": 1.0,
+   "sd": 0.4,
+   "space": "log",
+   "source": "width of that optimum in ln(Fe) (assumed)"
+  },
+  "w_amp": {
+   "value": 1.6,
+   "sd": 0.5,
+   "space": "log",
+   "source": "rate gain from water at saturation (Li 2016: 52 to 78 um/min, 14 to 450 ppm)"
+  },
+  "w_half": {
+   "value": 20.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "ppm, water for half that gain (assumed)"
+  },
+  "tau_ref": {
+   "value": 17.0,
+   "sd": 1.0,
+   "space": "log",
+   "source": "min, lifetime scale at 750 C"
+  },
+  "E_tau": {
+   "value": 1.0,
+   "sd": 0.5,
+   "space": "lin",
+   "source": "eV, lifetime falls with temperature (run 5's fit gave 1.5 on Einarsson 2008)"
+  },
+  "p_c": {
+   "value": 80.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "kPa, carbon-supply cliff at 750 C (run 5)"
+  },
+  "E_c": {
+   "value": 1.8,
+   "sd": 0.6,
+   "space": "lin",
+   "source": "eV, the cliff moves up with temperature (assumed)"
+  },
+  "n_c": {
+   "value": 4.0,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "sharpness of the cliff (assumed)"
+  },
+  "G_w": {
+   "value": 3.0,
+   "sd": 0.5,
+   "space": "log",
+   "source": "lifetime gain at the best water ratio (Futaba 2005; Li 2016)"
+  },
+  "r_opt": {
+   "value": 0.8,
+   "sd": 0.8,
+   "space": "log",
+   "source": "best water per C2H4, parts per thousand (Futaba 2006's 1:1000 order)"
+  },
+  "s_w": {
+   "value": 0.9,
+   "sd": 0.4,
+   "space": "log",
+   "source": "width of the water optimum in ln(ratio) (assumed)"
+  },
+  "r_kill": {
+   "value": 6.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "water per C2H4 (per mille) where oxidation kills the catalyst (assumed)"
+  },
+  "k_ref": {
+   "value": 0.65,
+   "sd": 0.1,
+   "space": "lin",
+   "source": "stretched-exponential shape at 750 C (run 5: 0.44 to 0.97, median 0.67)"
+  },
+  "k_T": {
+   "value": 0.0032,
+   "sd": 0.002,
+   "space": "lin",
+   "source": "1/C, shape change with temperature (run 5)"
+  },
+  "f_c": {
+   "value": 0.12,
+   "sd": 0.4,
+   "space": "log",
+   "source": "live fraction at the collective stop (Bedewy 2009 order; run 9)"
+  },
+  "R_v": {
+   "value": 2.0,
+   "sd": 1.0,
+   "space": "log",
+   "source": "per-tube rate decays R_v times slower than the live-tube count (Bedewy 2009: the height rate holds while the density falls tenfold)"
+  },
+  "k_p1173": {
+   "value": 0.7,
+   "sd": 0.5,
+   "space": "log",
+   "source": "1/s, C2H4 pyrolysis rate at 1173 K and 8 kPa (Norinaga 2008: 70.5 % left at 0.5 s)"
+  },
+  "E_p": {
+   "value": 1.73,
+   "sd": 0.3,
+   "space": "lin",
+   "source": "eV, apparent activation energy of C2H4 pyrolysis, 1123 to 1273 K (Norinaga 2008)"
+  },
+  "n_p": {
+   "value": 0.3,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "pressure order of the pyrolysis rate, 2 to 15 kPa at 1173 K (Norinaga 2007)"
+  },
+  "G_a": {
+   "value": 30.0,
+   "sd": 1.0,
+   "space": "log",
+   "source": "rate gain from preheat products at full effect (Meshot 2009: up to 20x)"
+  },
+  "a_half": {
+   "value": 0.3,
+   "sd": 1.0,
+   "space": "log",
+   "source": "conversion for half that gain (assumed)"
+  },
+  "m_a": {
+   "value": 2.0,
+   "sd": 0.4,
+   "space": "log",
+   "source": "shape of the gain against conversion (assumed)"
+  },
+  "a_pah": {
+   "value": 0.25,
+   "sd": 0.7,
+   "space": "log",
+   "source": "conversion at which tar starts to kill the catalyst (Plata 2009; Meshot 2009)"
+  },
+  "n_pah": {
+   "value": 2.0,
+   "sd": 0.3,
+   "space": "log",
+   "source": "sharpness of the tar effect (assumed)"
+  },
+  "f_act": {
+   "value": 0.02,
+   "sd": 0.7,
+   "space": "log",
+   "source": "active fraction of Fe particles at full activation (Bedewy 2009's 1.6e10 cm^-2)"
+  },
+  "N_crit": {
+   "value": 3000000000.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "cm^-2, crowding needed for a vertical forest (assumed)"
+  },
+  "d_a": {
+   "value": 2.5,
+   "sd": 0.3,
+   "space": "log",
+   "source": "nm, outer diameter d_o = d_a + d_b Fe^d_e (Hart 2006: 8 nm on 1 nm Fe)"
+  },
+  "d_b": {
+   "value": 5.0,
+   "sd": 0.3,
+   "space": "log",
+   "source": "nm (Roberts 2023: 7.5 nm on 2 nm; Kane 2018: 8 to 15 nm on 4 nm Fe)"
+  },
+  "d_e": {
+   "value": 0.45,
+   "sd": 0.3,
+   "space": "lin",
+   "source": "exponent (assumed prior; fitted)"
+  },
+  "S_max": {
+   "value": 0.8,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "Hermans of the best-aligned slice (assumed)"
+  },
+  "N_S": {
+   "value": 8000000000.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "cm^-2, tube density for half the best alignment (Bedewy 2009; Meshot 2008)"
+  },
+  "w_S": {
+   "value": 0.8,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "width of that step in ln(N) (assumed)"
+  },
+  "f_h": {
+   "value": 0.2,
+   "sd": 0.4,
+   "space": "log",
+   "source": "live fraction at which a slice keeps half its alignment (Bedewy 2009 Fig. 2c)"
+  },
+  "q_S": {
+   "value": 2.0,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "sharpness (assumed)"
+  },
+  "c_crust": {
+   "value": 0.4,
+   "sd": 0.5,
+   "space": "log",
+   "source": "alignment deficit of the first-grown crust (Bedewy 2009: 0.32 against 0.54)"
+  },
+  "t_org": {
+   "value": 0.7,
+   "sd": 0.7,
+   "space": "log",
+   "source": "min, time for the crust to organize (assumed)"
+  },
+  "cool": {
+   "value": 0.02,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "coupon cooling coefficient of this cell (virtual_lab, assumed)"
+  }
+ },
+ "fitted": [
+  "v_ref",
+  "E_v",
+  "p_sat",
+  "Fe_opt_v",
+  "s_Fe_v",
+  "w_amp",
+  "w_half",
+  "tau_ref",
+  "E_tau",
+  "p_c",
+  "G_w",
+  "r_opt",
+  "s_w",
+  "k_ref",
+  "k_T",
+  "f_c",
+  "R_v",
+  "k_p1173",
+  "E_p",
+  "G_a",
+  "a_half",
+  "m_a",
+  "a_pah",
+  "n_pah",
+  "f_act",
+  "d_a",
+  "d_b",
+  "d_e",
+  "N_S",
+  "f_h",
+  "c_crust",
+  "t_org"
+ ],
+ "n_residuals": 560,
+ "n_params": 39,
+ "chi2_reduced": 2.0435080925904563,
+ "cost_start": 14320.601929974686,
+ "cost_end": 532.3338581198137,
+ "status": 3,
+ "message": "`xtol` termination condition is satisfied.",
+ "seconds": 100.5,
+ "data_manifest": "twin/data/literature/MANIFEST.json",
+ "versions": {
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ }
+}
