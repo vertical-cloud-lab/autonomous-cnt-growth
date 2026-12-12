@@ -25,6 +25,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +33,9 @@ from scipy.interpolate import LinearNDInterpolator
 
 HERE = Path(__file__).resolve().parent
 THERMAL = HERE.parent / "thermal" / "out"
+THERMAL_MEDIUM = HERE.parent / "thermal" / "out_medium"
 OUT = HERE / "out"
+CASE = re.compile(r"coupon(?P<s>\d+)_f(?P<f>\d+)_(?P<carrier>[a-z]+)_(?P<gas>[a-z0-9]+)_(?P<tset>\d+)")
 
 BORDER = 1.0            # mm, bare border masked by the deposition carrier's ledge (agent-proposed)
 KERF = 0.1              # mm, dicing saw kerf (agent-proposed; scribe-and-break has almost none)
@@ -47,10 +50,27 @@ CARRIER = dict(w=32.0, notch=3.0, robot_pocket=25.6)
 SIDES = np.round(np.arange(6.0, 25.01, 0.5), 2)
 
 
-def load_field(name: str):
-    p = THERMAL / f"{name}_top.csv"
+def load_field(name: str, folder: Path = THERMAL):
+    p = folder / f"{name}_top.csv"
     d = np.genfromtxt(p, delimiter=",", names=True)
     return d["x_mm"], d["y_mm"], d["T_C"]
+
+
+def summarize(case: str, field) -> dict:
+    """One FE run on its own: center temperature, spread over its catalyst square (side - 2 borders), its
+    forest square and its whole top face."""
+    m = CASE.fullmatch(case)
+    s, fw = float(m["s"]), float(m["f"])
+    x, y, t = field
+    i0 = int(np.argmin(x ** 2 + y ** 2))
+    cat = spread(field, s - 2 * BORDER)
+    forest = spread(field, fw)
+    return dict(case=case, side_mm=s, forest_mm=fw, carrier=m["carrier"], gas=m["gas"], tset_C=int(m["tset"]),
+                center_C=round(float(t[i0]), 1), catalyst_mm=s - 2 * BORDER,
+                catalyst_K=None if cat is None else round(cat[0], 2),
+                forest_K=None if forest is None else round(forest[0], 2),
+                whole_K=round(float(t.max() - t.min()), 2), max_C=round(float(t.max()), 1),
+                min_C=round(float(t.min()), 1))
 
 
 def spread(field, a: float, step: float = 0.1):
@@ -116,11 +136,26 @@ def main():
     for c in cases:
         ok = [r["side_mm"] for r in rows if r[f"spread_K_{c}"] is not None and r[f"spread_K_{c}"] <= 10.0]
         largest[c] = max(ok) if ok else None
+    # each modeled coupon on its own: the FE run for that coupon size, so the coupon's own heat flow is in the field
+    matched = [summarize(c, f) for c, f in fields.items() if CASE.fullmatch(c)]
+    matched.sort(key=lambda m: (m["carrier"], m["tset_C"], m["side_mm"], m["forest_mm"]))
+    # mesh check: the same cases on the medium mesh, where they were run
+    mesh = []
+    for p in sorted(THERMAL_MEDIUM.glob("*_top.csv")) if THERMAL_MEDIUM.exists() else []:
+        c = p.name[:-8]
+        if c in fields:
+            a, b = summarize(c, fields[c]), summarize(c, load_field(c, THERMAL_MEDIUM))
+            mesh.append(dict(case=c, **{f"coarse_{k}": a[k] for k in ("center_C", "catalyst_K", "whole_K")},
+                             **{f"medium_{k}": b[k] for k in ("center_C", "catalyst_K", "whole_K")}))
     out = dict(
         inputs=dict(border_mm=BORDER, kerf_mm=KERF, wafer_mm=WAFER_D, edge_exclusion_mm=EDGE_EXCL, flat_mm=FLAT_L,
                     camera_field_mm=CAM_FIELD, camera_dof_mm=CAM_DOF, spacing_punch_diameters=SPACING,
                     punches_mm=PUNCHES, carrier=CARRIER, thermal_cases=cases),
-        largest_side_within_10K=largest, rows=rows)
+        largest_side_within_10K=largest, matched=matched, mesh_check=mesh, rows=rows)
+    for m in matched:
+        print("matched", m)
+    for m in mesh:
+        print("mesh", m)
     (OUT / "trade.json").write_text(json.dumps(out, indent=1) + "\n")
     with open(OUT / "trade.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))

@@ -1,0 +1,52 @@
+[
+ {
+  "check": "interference, loading (lid open, gate shut)",
+  "ok": true,
+  "detail": "68 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, pocket 1 over the source",
+  "ok": true,
+  "detail": "75 touching pairs checked; no overlap"
+ },
+ {
+  "check": "interference, pocket 8 over the source",
+  "ok": true,
+  "detail": "74 touching pairs checked; no overlap"
+ },
+ {
+  "check": "tray travel clears everything fixed (rails carry it)",
+  "ok": true,
+  "detail": "31 positions, closest 3.8 mm (dc1 to load_lock at tray x 496); limit 2.0 mm (229 s)"
+ },
+ {
+  "check": "source sees the whole window of the carrier over it",
+  "ok": true,
+  "detail": "5 rays to the 13 mm window's corners and center, throw 306 mm"
+ },
+ {
+  "check": "the aperture plate shadows the next carrier",
+  "ok": true,
+  "detail": "ray to the next window's center blocked"
+ },
+ {
+  "check": "QCM sees the source",
+  "ok": true,
+  "detail": "clear"
+ },
+ {
+  "check": "thickness fall-off across a 13 mm window (cos^2 source)",
+  "ok": true,
+  "detail": "0.18 % at the window corner, throw 306 mm; limit 1 %"
+ },
+ {
+  "check": "tray and carriers pass the 4 in. gate valve bore",
+  "ok": true,
+  "detail": "tray corner at 34.6 mm from the axis, bore radius 50.0 mm (3 mm margin)"
+ },
+ {
+  "check": "robot reaches every tray pocket through the open lid",
+  "ok": true,
+  "detail": "finger blades at least 35.0 mm from the end walls and 29.0 mm from the side walls (limit 3 mm); pocket depth below the lid's sealing face 10 mm to the carriers' bottoms"
+ }
+]
