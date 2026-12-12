@@ -13,8 +13,9 @@ Seven factors, two levels each:
 runner: the 2^(7-4) resolution III fraction (8 runs, generators D = AB, E = AC, F = BC, G = ABC) plus the BYU recipe A
 baseline, each restarted from the converged baseline, on the coarse mesh. Main effects only (each effect averages
 4 runs against 4); interactions are aliased with them.
-orc: a 64-run space-filling design (scrambled Sobol, scipy.stats.qmc) over the same ranges, on the medium mesh, from
-which a quadratic response surface with its own error estimate can be fitted (orc/README.md).
+orc: a 64-run space-filling design (scrambled Sobol, scipy.stats.qmc) over the same ranges, on the coarse mesh (the
+medium if the ORC mesh study says the coarse one is not enough), from which a quadratic response surface with its
+own error estimate can be fitted (orc/README.md).
 
     python doe/design.py            # writes doe/runner_design.csv and doe/orc_design.csv
 """

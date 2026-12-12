@@ -1,0 +1,192 @@
+{
+ "pid": "FP-01",
+ "name": "Stage post",
+ "process": "lathe+mill",
+ "mat": "304",
+ "frame": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "bbox": [
+  -3.175,
+  3.175,
+  -3.175,
+  3.175,
+  0.0,
+  64.8
+ ],
+ "volume": 1930.77,
+ "setups": [
+  {
+   "setup": "FP-01_B",
+   "up": "+Y",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -3.175,
+    -64.675,
+    -3.174,
+    6.35,
+    64.551,
+    6.348
+   ],
+   "gcode": "gcode/FP-01_B.ngc",
+   "ops": [
+    {
+     "label": "Drill \u00d80.99 at 0.0 -8.9, z 3.17 to -3.97",
+     "tool": 20,
+     "tool_name": "0.99 mm drill, jobber (17 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 42.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:41",
+     "commands": 9,
+     "cut_min": 0.27,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d80.99 at 0.0 -55.9, z 3.17 to -3.97",
+     "tool": 20,
+     "tool_name": "0.99 mm drill, jobber (17 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 42.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:01:47",
+     "commands": 9,
+     "cut_min": 0.27,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 0.54,
+   "rapid_min": 0.01,
+   "total_min": 0.55
+  }
+ ],
+ "holes": [
+  {
+   "d": 0.8,
+   "axis": "Y",
+   "line": [
+    -0.0,
+    8.89
+   ],
+   "depth": 6.35,
+   "thread": null
+  },
+  {
+   "d": 0.8,
+   "axis": "Y",
+   "line": [
+    -0.0,
+    55.91
+   ],
+   "depth": 6.35,
+   "thread": null
+  },
+  {
+   "d": 2.844,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 64.8,
+   "thread": "6-32"
+  },
+  {
+   "d": 2.26,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 49.56,
+   "thread": "4-40"
+  }
+ ],
+ "notes": [],
+ "silhouette_vs_disc": [
+  31.7,
+  31.7
+ ],
+ "stock_part": [
+  -3.175,
+  3.175,
+  -3.174,
+  3.174,
+  0.125,
+  64.675
+ ],
+ "plate": false,
+ "stock": "G12k Accu-Glass 111309 rod, 0.250 in.",
+ "lathe_holes": [
+  {
+   "d": 2.844,
+   "depth": 64.8,
+   "z": [
+    0.0,
+    64.80000000000001
+   ],
+   "thread": "6-32"
+  },
+  {
+   "d": 2.26,
+   "depth": 49.56,
+   "z": [
+    7.6200000000000045,
+    57.18000000000001
+   ],
+   "thread": "4-40"
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T20": {
+   "name": "0.99 mm drill, jobber (17 mm flutes)",
+   "shape": "drill",
+   "d": 0.99,
+   "rpm": 8100,
+   "mm_rev": 0.025,
+   "length": 22.91,
+   "edge": 16.91,
+   "angle": 118.0
+  }
+ }
+}

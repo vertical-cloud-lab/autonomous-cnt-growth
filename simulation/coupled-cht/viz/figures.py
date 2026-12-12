@@ -170,40 +170,49 @@ def section(case: str, title: str | None = None, name: str | None = None, vmax=N
 
 
 # ------------------------------------------------------------------------------------------------- heat-up, both ways
-RUN1 = dict(t=[60, 300, 600, 900, 1200, 1800], coupon=[102.9, 449.9, 776.5, 778.2, 778.4, 778.5],
-            glass=[22.1, 28.2, 59.9, 76.9, 80.6, 83.0], heater=[30.3, 75.3, 130.1, 125.7, 124.8, 124.4])
+def _run1():
+    """Run 1's one-way heat-up history (same recipe), as embedded in precice/post_coupled.py."""
+    sys.path.insert(0, str(ROOT / "precice"))
+    from post_coupled import RUN1_HEATUP
+    t = sorted(RUN1_HEATUP)
+    col = list(zip(*[RUN1_HEATUP[k] for k in t]))
+    return dict(t=t, coupon=list(col[0]), glass=list(col[1]), heater=list(col[2]), peek=list(col[3]),
+                glass_dT=list(col[4]))
 
 
 def heatup(run: str, title: str | None = None, name: str | None = None):
     d = json.loads((ROOT / "out" / "coupled" / f"{run}.json").read_text())
     h = d["history"]
+    R = _run1()
     t = np.array([x["t_s"] for x in h])
     tc = np.array([x["substrate"]["center"] for x in h])
-    gm = np.array([x["glass"]["max"] for x in h])
-    i900 = int(np.argmin(np.abs(t - 900)))
-    j900 = RUN1["t"].index(900)
-    title = title or (f"Coupled both ways, the coupon reaches {tc[i900]:.0f} °C by 900 s; the glass is at "
-                      f"{gm[i900]:.0f} °C, run 1 said {RUN1['glass'][j900]:.0f}")
+    gd = np.array([x["glass"]["max"] - x["glass"]["min"] for x in h])
+    i = len(t) - 1
+    j = R["t"].index(int(round(t[i]))) if int(round(t[i])) in R["t"] else int(np.argmin(np.abs(np.array(R["t"]) - t[i])))
+    title = title or (f"Coupled both ways, the glass's hot-to-cold difference is {gd[i]:.0f} K at "
+                      f"{t[i] / 60:.0f} min; run 1 had {R['glass_dT'][j]:.0f} K")
     fig, ax = S.frame(title, tag="SIMULATED, OpenFOAM gas + CalculiX solids through preCICE; run 1: CalculiX alone",
-                      rect=(0.10, 0.22, 0.36, 0.50))
+                      rect=(0.10, 0.22, 0.34, 0.50))
+    rt = np.array(R["t"]) / 60
+    ax.plot(rt, R["coupon"], color=S.GRAY, lw=S.LW)
     ax.plot(t / 60, tc, color=S.EMPH, lw=S.LW)
-    ax.plot(np.array(RUN1["t"]) / 60, RUN1["coupon"], "o", color=S.GRAY, ms=14)
-    S.end_label(ax, t[-1] / 60, tc[-1], "both ways", color=S.EMPH, va="bottom")
-    ax.text(RUN1["t"][1] / 60 + 0.6, RUN1["coupon"][1], "run 1", color=S.GRAY, fontsize=S.TEXT, va="center")
+    S.end_label(ax, rt[-1], R["coupon"][-1], "run 1", color=S.GRAY, va="bottom")
+    ax.text(t[i] / 60 + 0.8, tc[i] - 60, f"both ways:\n{tc[i]:.0f} °C at\n{t[i] / 60:.0f} min; run 1,\n"
+            f"{R['coupon'][j]:.0f} °C", color=S.EMPH, fontsize=S.TEXT, va="top")
     ax.set_xlabel("minutes from heater on", fontsize=S.TEXT, color=S.DARK)
     ax.set_title("coupon center, °C", fontsize=S.TEXT, color=S.DARK, loc="left", pad=20)
     ax.set_xlim(0, 31)
-    ax2 = fig.add_axes((0.58, 0.22, 0.30, 0.50))
+    ax2 = fig.add_axes((0.56, 0.22, 0.30, 0.50))
     S.style_axes(ax2)
-    ax2.plot(t / 60, gm, color=S.EMPH, lw=S.LW)
-    ax2.plot(np.array(RUN1["t"]) / 60, RUN1["glass"], "o", color=S.GRAY, ms=14)
-    S.end_label(ax2, t[-1] / 60, gm[-1], "both ways", color=S.EMPH)
-    S.end_label(ax2, RUN1["t"][-1] / 60, RUN1["glass"][-1], "run 1", color=S.GRAY)
+    ax2.plot(rt, R["glass_dT"], color=S.GRAY, lw=S.LW)
+    ax2.plot(t / 60, gd, color=S.EMPH, lw=S.LW)
+    S.end_label(ax2, rt[-1], R["glass_dT"][-1], "run 1", color=S.GRAY)
+    S.end_label(ax2, t[i] / 60, gd[i], "both ways", color=S.EMPH)
     ax2.set_xlabel("minutes from heater on", fontsize=S.TEXT, color=S.DARK)
-    ax2.set_title("viewport glass, hottest point, °C", fontsize=S.TEXT, color=S.DARK, loc="left", pad=20)
+    ax2.set_title("viewport glass, max − min, K", fontsize=S.TEXT, color=S.DARK, loc="left", pad=20)
     ax2.set_xlim(0, 31)
     S.save(fig, name or f"heatup_{run}", out=OUT,
-           numbers=dict(t_s=t.tolist(), coupon_C=tc.tolist(), glass_max_C=gm.tolist(), run1=RUN1),
+           numbers=dict(t_s=t.tolist(), coupon_C=tc.tolist(), glass_dT_K=gd.round(1).tolist(), run1=R),
            sources=[SRC(f"out/coupled/{run}.json", "two-way history (precice/post_coupled.py)"),
                     dict(commit="f041611", path="simulation/thermal-fea/out/cell/coarse/heatup_950_dt20.json",
                          what="run 1's one-way heat-up, same recipe")])
@@ -238,43 +247,149 @@ def glass_face_s1(work: Path, mount="sleeve", level=1):
     return P[face, 0], P[face, 2], s1[face]
 
 
-def stress(cases: list[tuple[str, str]], title: str | None = None, name: str = "viewport_stress", close: str = ""):
-    """cases: (label, out/stress/<name>.json stem); close: the stem whose glass face is drawn as the close-up."""
+RUN1_STRESS = [("CalculiX alone, steady\n(run 1)", 8.3, "section 7: steady 950 C, opaque glass"),
+               ("CalculiX alone, 20 min\n(run 1's heat-up peak)", 9.3, "section 7: 20 min into the heat-up")]
+
+
+def stress(cases: list[tuple[str, str]], title: str | None = None, name: str = "viewport_stress", close: str = "",
+           emph: tuple[str, ...] = ()):
+    """cases: (label, out/stress/<name>.json stem); emph: stems drawn in the emphasis color; close: the stem whose
+    glass face is drawn as the close-up. Run 1's two FE results (8.3 and 9.3 MPa) are added in gray."""
     vals = []
     for lab, stem in cases:
         d = json.loads((ROOT / "out" / "stress" / f"{stem}.json").read_text())
         hl = d["headline"]["sleeve"]
-        vals.append((lab, hl["peak_s1_MPa"], d["thermal_model_glass_C"]["max"]))
-    vals.append(("run 1 (one-way,\nassumed convection)", 8.3, None))
+        vals.append((lab, hl["peak_s1_MPa"], d["thermal_model_glass_C"]["max"], stem in emph))
+    vals += [(lab, v, None, False) for lab, v, _ in RUN1_STRESS]
     title = title or "The glass's peak stress depends on how radiation reaches it"
-    fig, ax = S.frame(title, tag="SIMULATED, CalculiX on run 1's VPZL-450 viewport model (Kovar sleeve)",
-                      rect=(0.36, 0.20, 0.30, 0.52))
+    fig, ax = S.frame(title, tag="SIMULATED, CalculiX on run 1's VPZL-450 viewport model (Kovar sleeve mount)",
+                      rect=(0.40, 0.23, 0.27, 0.50))
     y = np.arange(len(vals))[::-1]
     ax.axvspan(4.0, 6.0, color=S.FAINT, zorder=0)
-    ax.text(5.0, 1.02, "4 to 6 MPa allowable", ha="center", va="bottom", fontsize=S.TEXT, color=S.DARK,
+    ax.text(5.0, 1.02, "4 to 6 MPa\nallowable", ha="center", va="bottom", fontsize=S.TEXT, color=S.DARK,
             transform=ax.get_xaxis_transform())
-    for yi, (lab, v, g) in zip(y, vals):
-        ax.barh(yi, v, color=S.EMPH if g is not None else S.LIGHT, height=0.55)
-        ax.text(v + 0.15, yi, f"{v:.1f} MPa" + (f", glass {g:.0f} °C" if g is not None else ""), va="center",
-                fontsize=S.TEXT, color=S.INK)
-        ax.text(-0.3, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK)
+    for yi, (lab, v, g, e) in zip(y, vals):
+        ax.barh(yi, v, color=S.EMPH if e else S.LIGHT, height=0.55)
+        ax.text(v + 0.15, yi, f"{v:.1f}", va="center", fontsize=S.TEXT, color=S.INK)
+        ax.text(-0.3, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK, linespacing=1.15)
     ax.set_yticks([])
     ax.set_xlim(0, 10)
     ax.set_xticks([0, 5, 10])
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("peak tensile stress in the glass, MPa", fontsize=S.TEXT, color=S.DARK)
-    nums = {lab: dict(peak_MPa=v, glass_max_C=g) for lab, v, g in vals}
+    ax.set_xlabel("peak tension in the glass, MPa", fontsize=S.TEXT, color=S.DARK)
+    nums = {lab.replace("\n", " "): dict(peak_MPa=v, glass_max_C=g) for lab, v, g, _ in vals}
     if close:
         x, zz, s1 = glass_face_s1(ROOT / "out" / "stress" / close)
-        ax3 = fig.add_axes((0.74, 0.22, 0.22, 0.40))
+        ax3 = fig.add_axes((0.77, 0.24, 0.19, 0.34))
         ax3.set_aspect("equal")
         ax3.tricontourf(x, zz, s1, levels=30, cmap=CMAP)
         ax3.set_axis_off()
-        ax3.set_title("vacuum face,\nmax principal", fontsize=S.TEXT, color=S.DARK)
+        ax3.set_title("glass, vacuum side:\ntension peaks\nat the rim", fontsize=S.TEXT, color=S.DARK)
+        ax3.text(0.5, -0.08, f"{max(s1.min(), 0):.0f} to {s1.max():.1f} MPa", transform=ax3.transAxes, ha="center",
+                 va="top", fontsize=S.TEXT, color=S.DARK)
         nums["closeup"] = dict(stem=close, s1_min=round(float(s1.min()), 2), s1_max=round(float(s1.max()), 2))
     S.save(fig, name, out=OUT, numbers=nums,
-           sources=[SRC(f"out/stress/{stem}.json", lab) for lab, stem in cases]
-           + [dict(commit="f041611", path="simulation/thermal-fea/README.md", what="run 1: 8.3 MPa steady (section 7)")])
+           sources=[SRC(f"out/stress/{stem}.json", lab.replace("\n", " ")) for lab, stem in cases]
+           + [dict(commit="f041611", path="simulation/thermal-fea/README.md", what=f"run 1: {v} MPa, {w}")
+              for _, v, w in RUN1_STRESS])
+
+
+# ------------------------------------------------------------------------------------------------- design variants
+VARIANTS = [("byua_950_coarse_bare", "now: 1 in. button,\nquartz carrier"), ("byua_950_sic", "SiC carrier"),
+            ("byua_950_btn2_sic", "2 in. button, 1 in.\nheated field, SiC"),
+            ("byua_950_btn2e_sic", "2 in. button and\nheated field, SiC"),
+            ("byua_950_sub10", "10 mm coupon,\nquartz carrier")]
+
+
+def zones(title: str | None = None, name: str = "uniform_zone_variants"):
+    rows = {r["case"]: r for r in csv.DictReader(open(ROOT / "out" / "uniform_zone_summary.csv"))}
+    vals = [(lab, rows[c]) for c, lab in VARIANTS if c in rows]
+    fig, ax = S.frame(title or "", tag="SIMULATED, 3D heat and gas flow model, BYU recipe A at a 950 °C set point",
+                      rect=(0.30, 0.20, 0.28, 0.50))
+    y = np.arange(len(vals))[::-1]
+    for yi, (lab, r) in zip(y, vals):
+        rng = float(r["coupon_range_K"])
+        ax.barh(yi, rng, color=S.EMPH if "now" not in lab else S.LIGHT, height=0.55)
+        ax.text(rng + 1.0, yi, f"{rng:.1f} K" if rng < 10 else f"{rng:.0f} K", va="center", fontsize=S.TEXT, color=S.INK)
+        ax.text(-2.0, yi, lab, va="center", ha="right", fontsize=S.TEXT, color=S.INK)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 70)
+    ax.set_xticks([0, 30, 60])
+    ax.set_title("coldest to hottest point", fontsize=S.TEXT, color=S.DARK, loc="left", pad=16)
+    ax2 = fig.add_axes((0.66, 0.20, 0.15, 0.50))
+    S.style_axes(ax2)
+    for yi, (lab, r) in zip(y, vals):
+        z5 = float(r["coupon_square_pm5K_mm"])
+        side = float(r["coupon_mm"].split("x")[0])
+        ax2.barh(yi, side, color=S.FAINT, height=0.55)
+        ax2.barh(yi, z5, color=S.EMPH if "now" not in lab else S.LIGHT, height=0.55)
+        ax2.text(max(z5, side) + 0.6, yi, f"{z5:g} mm", va="center", fontsize=S.TEXT, color=S.INK)
+    ax2.set_yticks([])
+    ax2.spines["left"].set_visible(False)
+    ax2.set_xlim(0, 22)
+    ax2.set_xticks([0, 10, 20])
+    ax2.set_title("square within ±5 K", fontsize=S.TEXT, color=S.DARK, loc="left", pad=16)
+    nums = {lab.replace("\n", " "): dict(range_K=float(r["coupon_range_K"]), zone5_mm=float(r["coupon_square_pm5K_mm"]),
+                                          heater_W=float(r["heater_W"]), center_C=float(r["coupon_center_C"]))
+            for lab, r in vals}
+    S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/uniform_zone_summary.csv", "cht/zone_table.py")])
+
+
+DOE_LABEL = {"T_set_C": "set point 850 to 950 °C", "sccm": "flow 600 to 1200 sccm", "x_C2H4": "C₂H₄ 20 to 58 %",
+             "x_He": "He 0 to 30 %", "ar_share": "Ar share 0 to 50 %", "h2o_ppm": "water 0 to 500 ppm",
+             "T_inlet": "preheat off to 727 °C"}
+
+
+def doe_effects(title: str | None = None, name: str = "doe_effects",
+                panels=(("coupon_range_K", "coupon spread", "K"), ("active_C_ppm", "carbon at catalyst", "ppm"))):
+    """Main effects from the 8-run fraction: each bar is the size of the response's change when one setting goes
+    from its low to its high level; the label gives the sign."""
+    eff = json.loads((ROOT / "out" / "doe" / "effects.json").read_text())
+    fits = eff["fits"]
+    names = list(DOE_LABEL)
+    fig, ax0 = S.frame(title or "", tag="SIMULATED, 3D heat and gas flow model, 8 runs changing 7 settings at once",
+                       rect=(0.33, 0.13, 0.22, 0.55))
+    axes = [ax0] + [fig.add_axes((0.33 + 0.33 * i, 0.13, 0.22, 0.55)) for i in range(1, len(panels))]
+    y = np.arange(len(names))[::-1]
+    nums = {}
+    for ax, (resp, label, unit) in zip(axes, panels):
+        S.style_axes(ax)
+        e = fits[resp]["effects"]
+        vals = np.array([e[n] for n in names])
+        big = int(np.argmax(np.abs(vals)))
+        m = float(np.abs(vals).max()) or 1.0
+        for i, (yi, v) in enumerate(zip(y, vals)):
+            ax.barh(yi, abs(v), color=S.EMPH if i == big else S.LIGHT, height=0.6)
+            txt = f"{v:+.0f}" if abs(v) >= 10 else f"{v:+.1f}"
+            ax.text(abs(v) + 0.05 * m, yi, f"{txt.replace('-', '−')} {unit}", va="center", ha="left",
+                    fontsize=S.TEXT, color=S.INK if i == big else S.DARK)
+        ax.set_xlim(0, 1.9 * m)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_visible(False)
+        ax.axvline(0, color=S.GRAY, lw=2)
+        ax.set_title(f"{label}, {unit}\naverage {fits[resp]['mean']:.0f} {unit}", fontsize=S.TEXT, color=S.DARK,
+                     loc="left", pad=20, linespacing=1.2)
+        nums[resp] = dict(mean=fits[resp]["mean"], effects=e)
+    for yi, n in zip(y, names):
+        ax0.text(-0.06, (yi + 0.5) / len(names), DOE_LABEL[n], transform=ax0.transAxes, va="center", ha="right",
+                 fontsize=S.TEXT, color=S.INK)
+    ax0.set_ylim(-0.5, len(names) - 0.5)
+    for ax in axes[1:]:
+        ax.set_ylim(-0.5, len(names) - 0.5)
+    S.save(fig, name, out=OUT, numbers=nums, sources=[SRC("out/doe/effects.json", "doe/fit.py")],
+           notes="8-run resolution III fraction: each effect includes its aliased two-factor interactions; "
+                 "bars show the size of the change from the low to the high level, labels its sign")
+
+
+def stress_twoway(run: str = "heatup_h2ar60", title: str | None = None):
+    j = json.loads((ROOT / "out" / "stress" / f"{run}_t900s.json").read_text())["headline"]["sleeve"]["peak_s1_MPa"]
+    stress([("OpenFOAM alone,\nmapped one way, steady", "h2ar60_950_coarse_oneway"),
+            ("both ways, 10 min", f"{run}_t600s"), ("both ways, 15 min", f"{run}_t900s")],
+           title=title or f"Coupled both ways, the glass reaches {j:.1f} MPa at 15 min, above the 4 to 6 MPa allowable",
+           name="viewport_stress", close=f"{run}_t900s", emph=(f"{run}_t600s", f"{run}_t900s"))
 
 
 if __name__ == "__main__":
@@ -285,4 +400,6 @@ if __name__ == "__main__":
     ap.add_argument("--name", default=None)
     a = ap.parse_args()
     {"coupon": lambda: coupon(a.case, a.title, a.name), "section": lambda: section(a.case, a.title, a.name),
-     "heatup": lambda: heatup(a.case, a.title, a.name)}[a.what]()
+     "heatup": lambda: heatup(a.case, a.title, a.name), "zones": lambda: zones(a.title),
+     "stress": lambda: stress_twoway(a.case or "heatup_h2ar60", a.title),
+     "doe": lambda: doe_effects(a.title)}[a.what]()

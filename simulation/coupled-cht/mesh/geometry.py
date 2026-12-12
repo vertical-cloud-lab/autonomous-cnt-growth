@@ -123,7 +123,7 @@ def _box(occ, x0, x1, y0, y1, z0, z1):
 
 def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = False, heat_shield: bool = False,
           inlet_open: bool = False, outlet_open: bool = False, with_forest: bool = True, sub=None, sub_dy: float = 0.0,
-          btn_r: float | None = None, rec_r: float | None = None, carrier=None):
+          btn_r: float | None = None, rec_r: float | None = None, carrier=None, elem_r: float | None = None):
     """Create the solids in the current gmsh model. Returns {part name: [volume tags]} after fragmenting, so that
     every interface is shared (conformal mesh). fill_recess: design variant (run 1): the button's recessed field
     filled with the button's alumina (a flat top), so the carrier rests on solid material over the element."""
@@ -133,6 +133,7 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
     CARg = tuple(carrier) if carrier else CARRIER               # coupled-cht: carrier size (x, y, t)
     BTN_Rg = btn_r or BTN_R                                     # coupled-cht: button radius (2 in. variant)
     REC_Rg = rec_r or (REC_R if not btn_r else REC_R * btn_r / BTN_R)
+    ELEM_Rg = elem_r or REC_Rg                                  # coupled-cht: heated field radius (default: recess)
 
     def add(name, tags):
         parts.setdefault(name, []).extend(tags if isinstance(tags, list) else [tags])
@@ -242,7 +243,7 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
         btnc, _ = occ.cut([(3, btn)], [(3, _cyl(occ, "z", Z_FACE - REC_D, Z_FACE + 1, REC_Rg))])
     btn_t = [t for d, t in btnc]
     z_e1 = Z_FACE - REC_D - ELEM_DZ
-    elem = _cyl(occ, "z", z_e1 - ELEM_T, z_e1, REC_Rg)
+    elem = _cyl(occ, "z", z_e1 - ELEM_T, z_e1, ELEM_Rg)
     btn2, _ = occ.cut([(3, t) for t in btn_t], [(3, elem)], removeTool=False)
     add("BUTTON", [t for d, t in btn2])
     add("ELEMENT", elem)

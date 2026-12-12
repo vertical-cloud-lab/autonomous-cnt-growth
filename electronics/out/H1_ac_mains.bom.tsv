@@ -1,0 +1,70 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, BAT PS-1270 F2, SF31: two 12 V 7 Ah batteries in series, 4 pins	1		BAT
+2	Connector, C4 66-855, C4: backlight supply (plug-in), 1 pins	1		C4
+3	Connector, ENC1 SCE-30H2408LP, E817: panel enclosure and door (bonding studs), 3 pins	1		ENC1
+4	Connector, ENC2 SCE-16H1208LP, G80: growth enclosure and door (bonding studs), 2 pins	1		ENC2
+5	Connector, F1 WMZS1C04, E825: branch protector F1, 1-pole 4 A C (retired part; repla, 2 pins	1		F1
+6	Connector, F2 WMZS1C04, E825: branch protector F2, 1-pole 4 A C (retired part; repla, 2 pins	1		F2
+7	Connector, F3 WMZS1C04, E825: branch protector F3, 1-pole 4 A C (retired part; repla, 2 pins	1		F3
+8	Connector, FAC-A NEMA 5-20R (facility), facility: 120 V 20 A circuit A (panel P1), REQ-932, 3 pins	1		FAC-A
+9	Connector, FAC-B NEMA 5-20R (facility), facility: 120 V 20 A circuit B (furnace G1, dedicated), REQ-, 3 pins	1		FAC-B
+10	Connector, FAC-C NEMA 5-20R (facility), facility: 120 V 20 A circuit C (stage-heater supply G84 and, 3 pins	1		FAC-C
+11	Connector, FAC-D NEMA 5-20R (facility), facility: 120 V 20 A circuit D (at-line station, camera unit, 1 pins	1		FAC-D
+12	Connector, FAC-E NEMA 5-20R (facility), facility: 120 V 20 A circuit E (MiR Charge 48V, dedicated), 1 pins	1		FAC-E
+13	Connector, FAC-F NEMA 5-20R (facility), facility: 120 V 20 A circuit F (scroll pump G40, gas detecto, 1 pins	1		FAC-F
+14	Connector, FB1 FHAC0001ZXJA, SF38: in-line ATO fuse holder with SF39 10 A fuse, 2 pins	1		FB1
+15	Connector, G1 OTF-1200X-S, G1: tube furnace, 120 V 1.2 kW, 1 pins	1		G1
+16	Connector, G40 IDP3B01, G40: dry scroll pump, 115 V, 1 pins	1		G40
+17	Connector, G84 Z20-10-U, G84: stage-heater DC supply 20 V 10 A, 1 pins	1		G84
+18	Connector, K1 CWBS12-33-30C03, G85: heater safety contactor K1, 4 pins	1		K1
+19	Connector, K2 CWBS12-33-30C03, G85: heater safety contactor K2, 4 pins	1		K2
+20	Connector, K3 CWBS12-33-30C03, G85: heater safety contactor K3, 4 pins	1		K3
+21	Connector, K4 CWBS12-33-30C03, G85: heater safety contactor K4, 4 pins	1		K4
+22	Connector, PE DN-QG12, E823: protective-earth terminals PE1-PE4, 4 pins	1		PE
+23	Connector, PE2 DN-G10-10, G80f: growth enclosure PE terminals, 4 pins	1		PE2
+24	Connector, PS1 SDR-240-24, E811: 24 V 10 A control supply, 3 pins	1		PS1
+25	Connector, PS2 SDR-120-24, SF11: 24 V 5 A safety-output supply (mains only), 3 pins	1		PS2
+26	Connector, PS3 DRC-100B, SF12: 27.6 V UPS supply with battery charger, 5 pins	1		PS3
+27	Connector, PS6 HDR-150-24, G82: growth 24 V supply, 2 pins	1		PS6
+28	Connector, QF0 WMZT2C10, E819: main breaker, 2-pole 10 A C (retired part; replace), 4 pins	1		QF0
+29	Connector, QF1 FAZ-C20-2-NA-L, G80c: furnace branch breaker 2-pole 20 A C, 4 pins	1		QF1
+30	Connector, QF2 FAZ-C6-2-NA-L, G80d: supplies branch breaker 2-pole 6 A C, 4 pins	1		QF2
+31	Connector, R11 MiR Charge 48V, R11: charging station, 1 pins	1		R11
+32	Connector, R17.1 SC1431, R17: camera unit 1 computer, 1 pins	1		R17_1
+33	Connector, R17.2 SC1431, R17: camera unit 2 computer, 1 pins	1		R17_2
+34	Connector, R17.3 SC1431, R17: camera unit 3 computer, 1 pins	1		R17_3
+35	Connector, R17.4 SC1431, R17: camera unit 4 computer, 1 pins	1		R17_4
+36	Connector, R17.5 SC1431, R17: camera unit 5 computer, 1 pins	1		R17_5
+37	Connector, R17.6 SC1431, R17: camera unit 6 computer, 1 pins	1		R17_6
+38	Connector, R17.7 SC1431, R17: camera unit 7 computer, 1 pins	1		R17_7
+39	Connector, R17a.1 27 W USB-C supply, R17a: 27 W USB-C supply for unit 1, 2 pins	1		R17a_1
+40	Connector, R17a.2 27 W USB-C supply, R17a: 27 W USB-C supply for unit 2, 2 pins	1		R17a_2
+41	Connector, R17a.3 27 W USB-C supply, R17a: 27 W USB-C supply for unit 3, 2 pins	1		R17a_3
+42	Connector, R17a.4 27 W USB-C supply, R17a: 27 W USB-C supply for unit 4, 2 pins	1		R17a_4
+43	Connector, R17a.5 27 W USB-C supply, R17a: 27 W USB-C supply for unit 5, 2 pins	1		R17a_5
+44	Connector, R17a.6 27 W USB-C supply, R17a: 27 W USB-C supply for unit 6, 2 pins	1		R17a_6
+45	Connector, R17a.7 27 W USB-C supply, R17a: 27 W USB-C supply for unit 7, 2 pins	1		R17a_7
+46	Connector, TL1 E5CC-QX2ASM-800, G83: stage-heater limit controller, 2 pins	1		TL1
+47	Connector, TL2 E5CC-QX2ASM-800, G83: furnace limit controller, 2 pins	1		TL2
+48	Connector, X0 DN-T12-A, E822: AC neutral group (3 blocks), end plate to X1, 5 pins	1		X0
+49	Connector, X1 DN-T12-A, E822: field terminal strip, 2 pins	1		X1
+50	Connector, X2 DN-T12-A, G80e: growth enclosure terminal strip, 4 pins	1		X2
+51	Connector, XS1 NEMA 5-20R, not sourced (EL note): furnace receptacle, switched by K1 an, 3 pins	1		XS1
+52	Connector, XS2 NEMA 5-20R, not sourced (EL note): stage-heater supply receptacle, switc, 3 pins	1		XS2
+53	Wire, 12 AWG, BK	9.8	m	W_B_K1-K2_12_22, W_B_K2-XS1_12_23, W_B_QF1-K1_12_21, W_H1-CORD-A_1, W_H1-CORD-B_20, W_H1-CORD-C_26
+54	Wire, 12 AWG, GN	16.2	m	W_B_ENC1-ENC1_12_18, W_B_ENC2-ENC2_12_37, W_B_PE-ENC1_12_17, W_B_PE2-ENC2_12_36, W_B_PE2-PE_12_38, W_B_PE2-XS1_12_24, W_H1-CORD-A_1, W_H1-CORD-B_20, W_H1-CORD-C_26
+55	Wire, 12 AWG, WH	9.8	m	W_B_K1-K2_12_22, W_B_K2-XS1_12_23, W_B_QF1-K1_12_21, W_H1-CORD-A_1, W_H1-CORD-B_20, W_H1-CORD-C_26
+56	Wire, 14 AWG, BK	0.25	m	W_B_F1-F2_14_3, W_B_F2-F3_14_4, W_B_QF0-F1_14_2
+57	Wire, 14 AWG, GNYE	0.4	m	W_B_PE2-XS2_14_30
+58	Wire, 14 AWG, WH	0.4	m	W_B_QF0-X0_14_5
+59	Wire, 16 AWG, BK	2.3	m	W_B_F1-PS1_16_7, W_B_F2-PS2_16_10, W_B_F3-PS3_16_13, W_B_K3-K4_16_28, W_B_K4-XS2_16_29, W_B_QF2-K3_16_27, W_B_QF2-X2_16_32, W_B_X2-PS6_16_33
+60	Wire, 16 AWG, GNYE	1.2	m	W_B_PE-PS1_16_9, W_B_PE-PS2_16_12, W_B_PE-PS3_16_15
+61	Wire, 16 AWG, OG	0.9	m	W_H1-BAT_16
+62	Wire, 16 AWG, WH	2.6	m	W_B_K3-K4_16_28, W_B_K4-XS2_16_29, W_B_QF2-K3_16_27, W_B_QF2-X2_16_32, W_B_X0-PS1_16_8, W_B_X0-PS2_16_11, W_B_X0-PS3_16_14, W_B_X2-PS6_16_33
+63	Wire, 16 AWG, WHBU	0.3	m	W_H1-BAT_16
+64	Wire, 18 AWG, GNYE	0.3	m	W_B_PE-X1_18_19
+65	Wire, 18 AWG, RD	1.2	m	W_B_X2-TL1_18_34, W_B_X2-TL2_18_35
+66	Wire, 18 AWG, WH	1.2	m	W_B_X2-TL1_18_34, W_B_X2-TL2_18_35
+67	Wire, factory (17 AWG per Raspberry Pi), GY	8.4	m	W_R17-USBC1_43, W_R17-USBC2_45, W_R17-USBC3_47, W_R17-USBC4_49, W_R17-USBC5_51, W_R17-USBC6_53, W_R17-USBC7_55
+68	Wire, factory, GY	16.5	m	W_C4-CORD_41, W_G1-CORD_25, W_G40-CORD_39, W_G84-CORD_31, W_R11-CORD_40, W_R17-PSU1_42, W_R17-PSU2_44, W_R17-PSU3_46, W_R17-PSU4_48, W_R17-PSU5_50, W_R17-PSU6_52, W_R17-PSU7_54
+69	Wire, jumper (DN-24J2Y), GY	0	m	W_jumpers_6

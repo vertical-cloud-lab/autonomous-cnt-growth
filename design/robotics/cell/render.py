@@ -649,9 +649,6 @@ OVERVIEW_LABELS = [((2400.0, 4500.0, 1900.0), "Growth module"),
                    ((220.0, 1260.0, 460.0), "Sealed CNT waste"),
                    ((5150.0, 120.0, 900.0), "Amerex 330 CO₂, 10 lb"),
                    ((4550.0, 0.0, 1900.0), "Exit door, swinging out")]
-if CM_LAYOUT == "lab":      # the lab layout's shots, tool names and labels (design/lab-layout/lab_cell.py)
-    import cell as _cm
-    _cm.LAB.patch_render(sys.modules[__name__])
 
 
 def _setup(kind):
@@ -697,6 +694,13 @@ def render_overview(part=(0, 1), only=None, seconds=16.0, az=(100.0, 160.0)):
     return len(azs)
 
 
+def _dock_detail(dk: dict):
+    """dock.detail_scene at the clip's scene size, for render_dock's child process."""
+    import dock as DK
+    ov = Overlay()
+    return DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
+
+
 def render_dock(kind="cad", part=(0, 1), only=None):
     """S4's last approach and docking onto the MiR Charge 48V, close up."""
     from PIL import Image
@@ -721,13 +725,16 @@ def render_dock(kind="cad", part=(0, 1), only=None):
     n_main, n_det = len(frames), int(5 * FPS)
     todo = [f for f in range(n_main + n_det) if f % nn == k0 and (only is None or f in only)]
     det = None
+    if any(f >= n_main for f in todo):
+        # drawn first, in a fresh process: its pyvista (GLX) windows fail with X_GLXMakeCurrent BadAccess in a
+        # process that already holds MuJoCo's EGL context (and, under load, now and then after the cell's own window)
+        import multiprocessing as mp
+        with mp.get_context("spawn").Pool(1) as pool:
+            img = pool.apply(_dock_detail, (dk,))
+        det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
+                         "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
     for c, f in enumerate(todo):
         if f >= n_main:
-            if det is None:
-                import dock as DK
-                img = DK.detail_scene(rob, dk, size=(W, SH), font_b=ov.fb, font=ov.fs)
-                det = ov.compose(img, title, "From above, robot body hidden: its four pads rest on the contacts",
-                                 "RENDER: cell CAD at the docked pose (dock.py)", "", [], shot)
             Image.fromarray(det).save(outd / f"{f:05d}.jpg", quality=92)
             continue
         s = samples[frames[f]]
@@ -779,7 +786,7 @@ def encode(clip, fps=FPS):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(d / "%05d.jpg"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
                     "-movflags", "+faststart", str(out)], check=True)
-    print(f"{out.relative_to(HERE)}: {len(files)} frames, {len(files) / fps:.1f} s, "
+    print(f"{os.path.relpath(out, HERE)}: {len(files)} frames, {len(files) / fps:.1f} s, "
           f"{out.stat().st_size / 1e6:.1f} MB")
     return out
 
@@ -798,7 +805,7 @@ def contact_sheet(clip, n=12, cols=4):
     out = OUT / "clips" / f"{clip}_sheet.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out, quality=88)
-    print(out.relative_to(HERE))
+    print(os.path.relpath(out, HERE))
     return out
 
 
@@ -842,6 +849,13 @@ def main() -> int:
     elif a.cmd == "stills":
         stills(a.kind)
     return 0
+
+
+# the lab layout's shots, tool names, labels, titles and overview (design/lab-layout/lab_cell.py), patched after every
+# definition above so its replacements stick
+if CM_LAYOUT == "lab":
+    import cell as _cm
+    _cm.LAB.patch_render(sys.modules[__name__])
 
 
 if __name__ == "__main__":

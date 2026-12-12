@@ -1,0 +1,197 @@
+[
+ {
+  "pid": "FP-11",
+  "name": "Deck plate, left",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G71",
+  "material": "G71 6061-T651, 1/2 in.",
+  "file": "sheet/FP-11.dxf",
+  "thickness_mm": 12.7,
+  "size_mm": [
+   870.0,
+   600.0
+  ],
+  "cut_length_mm": 3302.0,
+  "note": "laser the outline, stage and exhaust holes and through holes; counterbore and tap at BYU by hand (870 mm is past a VF-2's 762 mm X travel)"
+ },
+ {
+  "pid": "FP-12",
+  "name": "Deck plate, right",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G71a",
+  "material": "G71a 6061-T651, 1/2 in.",
+  "file": "sheet/FP-12.dxf",
+  "thickness_mm": 12.7,
+  "size_mm": [
+   600.0,
+   600.0
+  ],
+  "cut_length_mm": 3599.0,
+  "note": "as the left deck"
+ },
+ {
+  "pid": "FP-13",
+  "name": "Shelf plate, left",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G72",
+  "material": "G72 6061-T651, 1/4 in.",
+  "file": "sheet/FP-13.dxf",
+  "thickness_mm": 6.35,
+  "size_mm": [
+   870.0,
+   600.0
+  ],
+  "cut_length_mm": 3311.0,
+  "note": ""
+ },
+ {
+  "pid": "FP-14",
+  "name": "Shelf plate, right",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G72a",
+  "material": "G72a 6061-T651, 1/4 in.",
+  "file": "sheet/FP-14.dxf",
+  "thickness_mm": 6.35,
+  "size_mm": [
+   600.0,
+   600.0
+  ],
+  "cut_length_mm": 2632.0,
+  "note": ""
+ },
+ {
+  "pid": "FP-15",
+  "name": "Furnace platform",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G61",
+  "material": "G61 from G71's 1/2 in. stock",
+  "file": "sheet/FP-15.dxf",
+  "thickness_mm": 12.7,
+  "size_mm": [
+   338.0,
+   378.0
+  ],
+  "cut_length_mm": 1515.0,
+  "note": "laser with the decks; four M6 counterbores by hand at BYU"
+ },
+ {
+  "pid": "FP-18",
+  "name": "Gas panel plate",
+  "qty": 1,
+  "process": "laser",
+  "bom": "G73",
+  "material": "G73 6061-T651, 1/4 in.",
+  "file": "sheet/FP-18.dxf",
+  "thickness_mm": 6.35,
+  "size_mm": [
+   622.7,
+   710.0
+  ],
+  "cut_length_mm": 3719.0,
+  "note": "every hole is a clearance hole"
+ },
+ {
+  "pid": "FP-33",
+  "name": "Punch flag",
+  "qty": 1,
+  "process": "laser",
+  "bom": "XM1",
+  "material": "5052 sheet 0.080 in. (2.03 mm; the model's 2.0 mm, agent-proposed)",
+  "file": "sheet/FP-33.dxf",
+  "thickness_mm": 2.0,
+  "size_mm": [
+   40.0,
+   12.0
+  ],
+  "cut_length_mm": 125.0,
+  "note": ""
+ },
+ {
+  "pid": "FP-55",
+  "name": "Wrist camera bracket",
+  "qty": 1,
+  "process": "laser+bend",
+  "bom": "R5",
+  "material": "5052-H32 1/8 in.",
+  "file": "sheet/FP-55.step",
+  "thickness_mm": 3.175,
+  "size_mm": [
+   46.0,
+   49.0,
+   33.2
+  ],
+  "cut_length_mm": null,
+  "note": ""
+ },
+ {
+  "pid": "FP-56",
+  "name": "Station fiducial plate",
+  "qty": 8,
+  "process": "laser",
+  "bom": "R6, R6a",
+  "material": "6061 1/8 in.",
+  "file": "sheet/FP-56.dxf",
+  "thickness_mm": null,
+  "size_mm": [
+   70.0,
+   54.0
+  ],
+  "cut_length_mm": 271.0,
+  "note": "laser and countersink; print and bond the AprilTag"
+ },
+ {
+  "pid": "FP-57",
+  "name": "MiR VL-marker",
+  "qty": 6,
+  "process": "laser+bend",
+  "bom": "R7, R7a",
+  "material": "5052-H32 1/8 in.",
+  "file": "sheet/FP-57.step",
+  "thickness_mm": 3.175,
+  "size_mm": [
+   116.6,
+   610.6,
+   300.0
+  ],
+  "cut_length_mm": null,
+  "note": ""
+ },
+ {
+  "pid": "FP-60",
+  "name": "Hotel and pod lids, polycarbonate",
+  "qty": 2,
+  "process": "router",
+  "bom": "R9b",
+  "material": "R9b polycarbonate 1/4 in.",
+  "file": "sheet/FP-60.dxf",
+  "thickness_mm": 6.35,
+  "size_mm": [
+   334.0,
+   430.0
+  ],
+  "cut_length_mm": 1528.0,
+  "note": ""
+ },
+ {
+  "pid": "FP-61",
+  "name": "Battery tray, 14 ga steel",
+  "qty": 1,
+  "process": "laser+bend",
+  "bom": "E828",
+  "material": "14 ga (0.075 in.) mild steel",
+  "file": "sheet/FP-61.step",
+  "thickness_mm": null,
+  "size_mm": [
+   139.8,
+   156.8,
+   85.9
+  ],
+  "cut_length_mm": null,
+  "note": ""
+ }
+]

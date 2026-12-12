@@ -1,0 +1,46 @@
+{
+ "lab": [
+  {
+   "dim": "W",
+   "start": 4650.0,
+   "min_pass": 4625.0,
+   "fails_at": 4600.0,
+   "rules": [
+    "hood face zone 1,000 mm free of robot motion: robot's swept area enters the zone in front of the sash (closest 0 mm)"
+   ]
+  },
+  {
+   "dim": "L",
+   "start": 6000.0,
+   "min_pass": 6000.0,
+   "fails_at": 5975.0,
+   "rules": [
+    "MiR pivot circle 1,800 mm: growth->mechanical turn at (4903, 2400): hits charger",
+    "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+   ]
+  }
+ ],
+ "tidy_room_no_hood": [
+  {
+   "dim": "W",
+   "start": 4650.0,
+   "min_pass": 4600.0,
+   "fails_at": 4575.0,
+   "rules": [
+    "MiR corridor 1,450 mm: growth->mechanical leg (1647,2400)->(4903,2400): vl_growth inside",
+    "MiR corridor 1,450 mm: mechanical->hotel leg (4903,2400)->(2460,2400): vl_growth inside",
+    "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+   ]
+  },
+  {
+   "dim": "L",
+   "start": 6000.0,
+   "min_pass": 6000.0,
+   "fails_at": 5975.0,
+   "rules": [
+    "MiR pivot circle 1,800 mm: growth->mechanical turn at (4903, 2400): hits charger",
+    "MiR pivot circle 1,800 mm: some trip has no turn spot with a free pivot circle"
+   ]
+  }
+ ]
+}

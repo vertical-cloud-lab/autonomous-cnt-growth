@@ -1,0 +1,69 @@
+{
+ "title": "Coupled both ways, the glass reaches 7.9 MPa at 15 min, above the 4 to 6 MPa allowable",
+ "tag": "SIMULATED, CalculiX on run 1's VPZL-450 viewport model (Kovar sleeve mount)",
+ "size": "full",
+ "name": "viewport_stress",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/stress/h2ar60_950_coarse_oneway.json",
+   "what": "OpenFOAM alone, mapped one way, steady"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/stress/heatup_h2ar60_t600s.json",
+   "what": "both ways, 10 min"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/stress/heatup_h2ar60_t900s.json",
+   "what": "both ways, 15 min"
+  },
+  {
+   "commit": "f041611",
+   "path": "simulation/thermal-fea/README.md",
+   "what": "run 1: 8.3 MPa, section 7: steady 950 C, opaque glass"
+  },
+  {
+   "commit": "f041611",
+   "path": "simulation/thermal-fea/README.md",
+   "what": "run 1: 9.3 MPa, section 7: 20 min into the heat-up"
+  }
+ ],
+ "numbers": {
+  "OpenFOAM alone, mapped one way, steady": {
+   "peak_MPa": 4.61,
+   "glass_max_C": 58.68
+  },
+  "both ways, 10 min": {
+   "peak_MPa": 5.38,
+   "glass_max_C": 51.94
+  },
+  "both ways, 15 min": {
+   "peak_MPa": 7.922,
+   "glass_max_C": 68.06
+  },
+  "CalculiX alone, steady (run 1)": {
+   "peak_MPa": 8.3,
+   "glass_max_C": null
+  },
+  "CalculiX alone, 20 min (run 1's heat-up peak)": {
+   "peak_MPa": 9.3,
+   "glass_max_C": null
+  },
+  "closeup": {
+   "stem": "heatup_h2ar60_t900s",
+   "s1_min": -0.02,
+   "s1_max": 7.92
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "acf7db5",
+ "checks": "pass"
+}

@@ -1,0 +1,22 @@
+%
+(FP-41 Specimen carrier disc, op A2: lathe, second end (soft jaws on the finished diameter))
+(posted by fab/lathe.py: nose-center paths, LinuxCNC tool orientation 9)
+G18 G7 G21 G90 G40 G80 G95
+G54
+(begin operation: Face to Z0 (0.5 mm off))
+M5
+M9
+G0 X49.400 Z50.000
+T1 M6
+G43
+G96 D3000 S90 M3
+M8
+G0 X29.400 Z1.800
+G0 X29.400 Z0.800
+G1 X-1.600 Z0.800 F0.080
+G0 X-1.600 Z1.800
+M5
+M9
+G0 X49.400 Z50.000
+M2
+%

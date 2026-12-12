@@ -1,0 +1,310 @@
+{
+ "pid": "FP-45",
+ "name": "Probe heat shield",
+ "process": "lathe",
+ "mat": "ceramic",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   -0.0,
+   -0.0
+  ]
+ ],
+ "bbox": [
+  -21.4,
+  21.4,
+  -21.393,
+  21.393,
+  0.0,
+  3.0
+ ],
+ "volume": 3302.42,
+ "setups": [
+  {
+   "setup": "FP-45_B",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -21.4,
+    -21.393,
+    0.0,
+    42.8,
+    42.787,
+    3.0
+   ],
+   "gcode": "gcode/FP-45_B.ngc",
+   "ops": [
+    {
+     "label": "Drill \u00d85.00 for M6 tap at 13.0 7.5, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at 13.0 -7.5, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at 0.0 -15.0, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at 0.0 15.0, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -13.0 7.5, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -13.0 -7.5, z 3.00 to -2.00",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 177.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:11",
+     "commands": 9,
+     "cut_min": 0.04,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d81.60 for M2 tap at 12.8 0.0, z 3.00 to -0.98",
+     "tool": 21,
+     "tool_name": "1.60 mm drill, jobber (22 mm flutes)",
+     "rpm": 2025,
+     "feed_mm_min": 56.7,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M2",
+     "tap_depth": 3.0,
+     "freecad_cycle_time": "00:00:31",
+     "commands": 9,
+     "cut_min": 0.12,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 7,
+   "cut_min": 0.36,
+   "rapid_min": 0.01,
+   "total_min": 0.38
+  }
+ ],
+ "holes": [
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    12.99,
+    7.5
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  },
+  {
+   "d": 2.0,
+   "axis": "Z",
+   "line": [
+    12.8,
+    0.0
+   ],
+   "depth": 3.0,
+   "thread": "M2"
+  },
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    12.99,
+    -7.5
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  },
+  {
+   "d": 14.5,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 3.0,
+   "thread": null
+  },
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    0.0,
+    -15.0
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    -0.0,
+    15.0
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    -12.99,
+    7.5
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "Z",
+   "line": [
+    -12.99,
+    -7.5
+   ],
+   "depth": 3.0,
+   "thread": "M6"
+  }
+ ],
+ "notes": [
+  "a lathe-only piece has mill work on +Z: 7 holes, 0 floors (added as a mill setup)"
+ ],
+ "silhouette_vs_disc": [
+  1438.7,
+  1438.7
+ ],
+ "stock_part": [
+  -21.4,
+  21.4,
+  -21.393,
+  21.393,
+  0.0,
+  3.0
+ ],
+ "plate": false,
+ "stock": "machinable ceramic rod 2 in. (M31)",
+ "lathe_holes": [
+  {
+   "d": 14.5,
+   "depth": 3.0,
+   "z": [
+    0.0,
+    3.0
+   ],
+   "thread": null
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T20": {
+   "name": "5.00 mm drill, jobber (53 mm flutes)",
+   "shape": "drill",
+   "d": 5.0,
+   "rpm": 8100,
+   "mm_rev": 0.125,
+   "length": 59.0,
+   "edge": 53.0,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "1.60 mm drill, jobber (22 mm flutes)",
+   "shape": "drill",
+   "d": 1.6,
+   "rpm": 8100,
+   "mm_rev": 0.04,
+   "length": 28.4,
+   "edge": 22.4,
+   "angle": 118.0
+  }
+ }
+}

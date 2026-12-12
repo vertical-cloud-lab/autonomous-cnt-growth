@@ -1,0 +1,68 @@
+%
+(FP-01 Stage post, op A1: lathe, first end (304 G12k Accu-Glass 111309 rod, 0.250 in.))
+(posted by fab/lathe.py: nose-center paths, LinuxCNC tool orientation 9)
+G18 G7 G21 G90 G40 G80 G95
+G54
+(blank: G12k Accu-Glass 111309 rod, 0.250 in.; saw to 67.8 mm long (1.5 mm per end to face))
+(begin operation: Face to Z0 (1.5 mm off))
+M5
+M9
+G0 X30.350 Z50.000
+T1 M6
+G43
+G96 D3000 S90 M3
+M8
+G0 X10.350 Z2.500
+G0 X10.350 Z1.500
+G1 X-1.600 Z1.500 F0.200
+G0 X-1.600 Z2.500
+G0 X10.350 Z1.800
+G0 X10.350 Z0.800
+G1 X-1.600 Z0.800 F0.080
+G0 X-1.600 Z1.800
+(begin operation: Center drill)
+M5
+M9
+G0 X30.350 Z50.000
+T6 M6
+G43
+G97 S1580 M3
+M8
+G0 X0.000 Z3.000
+G1 X0.000 Z-2.500 F0.050
+G0 X0.000 Z3.000
+(begin operation: Drill 2.26 mm, 10.1 mm deep)
+M5
+M9
+G0 X30.350 Z50.000
+T20 M6
+G43
+G97 S2110 M3
+M8
+G0 X0.000 Z2.000
+G1 X0.000 Z-2.260 F0.027
+G0 X0.000 Z2.000
+G0 X0.000 Z-1.760
+G1 X0.000 Z-4.520 F0.027
+G0 X0.000 Z2.000
+G0 X0.000 Z-4.020
+G1 X0.000 Z-6.780 F0.027
+G0 X0.000 Z2.000
+G0 X0.000 Z-6.280
+G1 X0.000 Z-9.040 F0.027
+G0 X0.000 Z2.000
+G0 X0.000 Z-8.540
+G1 X0.000 Z-10.773 F0.027
+G0 X0.000 Z2.000
+(begin operation: Tap 4-40, 7.6 mm deep, by hand with the tailstock tap holder)
+G97 S50 M3
+M8
+M5
+M9
+(tap 4-40 to 7.6 mm full thread with the tailstock tap holder, spindle off)
+M0
+M5
+M9
+G0 X30.350 Z50.000
+M2
+%

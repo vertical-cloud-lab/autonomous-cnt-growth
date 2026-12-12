@@ -39,11 +39,11 @@ estimates throughout.
 <!-- BEGIN totals -->
 | Total | Value |
 |---|---|
-| Tools listed (tools.csv) | 49 |
+| Tools listed (tools.csv) | 50 |
 | To buy here (bom-tools.csv, 13 lines with qty > 0) | 13 tools, $4,187 to $4,967 |
 | To borrow, or a shop does the job (bom-tools.csv qty 0: TL14, TL15, TL16, TL17, TL18) | 5 tools |
 | Already bought by a subsystem BOM (G12e, G12f, G74, G75, M33, SF21) | 6 tools |
-| Likely on hand at BYU (tools.csv 'yes') | 25 tools |
+| Likely on hand at BYU (tools.csv 'yes') | 26 tools |
 | First-year maintenance consumables and spares (bom-consumables.csv, 30 lines) | $4,091 to $6,827 |
 | Outside services a year, averaged (calibrations, extinguisher service; maintenance.csv service_usd) | $1,940 to $3,300 |
 | Maintenance person-hours a year, base assumption | 268 h |
@@ -153,6 +153,7 @@ correction.
 | TL-47 | Two-person lift (no tool) | n/a | 0 (estimate) | yes: no tool needed | lift the furnace and the deck with two people (ASSEMBLY.md 'Before you start'); none of these needs a lift table | n/a | assembly |  |
 | TL-48 | Gas cylinder wrench, open end, for regulator and pigtail nuts | any (brass or steel cylinder wrench) | 15-40 (estimate) | yes: any lab that changes its own gas cylinders keeps one | cylinder change-outs in the exhausted cabinet (SF22): regulator and pigtail nuts (maintenance.csv MT-40) | snug, no torque given (follow the regulator maker; never use thread tape on CGA connections) | maintenance |  |
 | TL-49 | Tape measure, 5 m (16 ft) | any | 10-25 (estimate) | yes: in every lab and shop | MiR250 wheel diameters every 6 months (wrap the tread, divide the circumference by pi; replace casters under 122 mm and drive wheels under 190 mm, MiR's operator tasks); cell layout and the 860 mm cylinder routes (design/robotics/cell/README.md) | n/a | both |  |
+| TL-50 | Insulation resistance tester, 500 V and 1000 V | Fluke 1507 or any 500 V megohmmeter | 600-750 (estimate) | yes: an electrical or facilities shop at BYU keeps one; borrow it for the first power-up | test the AC wiring (harness H1) between conductors and to protective earth before the first power-up (electronics/README.md) | n/a | assembly |  |
 <!-- END tools-table -->
 
 ## Maintenance schedule

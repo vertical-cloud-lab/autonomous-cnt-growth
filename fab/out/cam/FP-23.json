@@ -1,0 +1,427 @@
+{
+ "pid": "FP-23",
+ "name": "V9 bracket",
+ "process": "mill",
+ "mat": "6061",
+ "frame": [
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.0,
+   -0.0
+  ],
+  [
+   -0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  40.0,
+  -0.0,
+  40.0,
+  0.0,
+  46.7
+ ],
+ "volume": 27447.35,
+ "setups": [
+  {
+   "setup": "FP-23_A",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -5.4,
+    -5.4,
+    -6.0,
+    50.8,
+    50.8,
+    53.7
+   ],
+   "gcode": "gcode/FP-23_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 47.70 to z 46.70",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 7600,
+     "feed_mm_min": 1737.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:15",
+     "commands": 19,
+     "cut_min": 0.16,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Outside, adaptive, z 46.70 to -0.00",
+     "tool": 8,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
+     "rpm": 6000,
+     "feed_mm_min": 1143.0,
+     "kind": "outline",
+     "safe_z": 50.69999999999999,
+     "freecad_cycle_time": "00:03:53",
+     "commands": 1682,
+     "cut_min": 3.17,
+     "rapid_min": 0.02
+    },
+    {
+     "label": "Drill \u00d85.50 at 11.0 11.0, z 46.70 to 32.35",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:04",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.50 at 29.0 11.0, z 46.70 to 32.35",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:05",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.50 at 11.0 29.0, z 46.70 to 32.35",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:05",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.50 at 29.0 29.0, z 46.70 to 32.35",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:06",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 3,
+   "taps": 0,
+   "cut_min": 3.39,
+   "rapid_min": 0.04,
+   "total_min": 3.43
+  },
+  {
+   "setup": "FP-23_B",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -5.4,
+    -45.4,
+    -47.7,
+    50.8,
+    50.8,
+    53.7
+   ],
+   "gcode": "gcode/FP-23_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 6.00 to z 0.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 7600,
+     "feed_mm_min": 1737.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:11",
+     "commands": 19,
+     "cut_min": 0.17,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Step floor at z -34.00 from 0.00, 34 x 40 mm",
+     "tool": 6,
+     "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill",
+     "rpm": 5100,
+     "feed_mm_min": 1943.1,
+     "kind": "step",
+     "corner_r": null,
+     "freecad_cycle_time": "00:00:16",
+     "commands": 46,
+     "cut_min": 0.21,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 0,
+   "cut_min": 0.37,
+   "rapid_min": 0.0,
+   "total_min": 0.38
+  },
+  {
+   "setup": "FP-23_C",
+   "up": "+X",
+   "rotation": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -5.4,
+    -6.0,
+    -5.4,
+    50.8,
+    53.7,
+    50.8
+   ],
+   "gcode": "gcode/FP-23_C.ngc",
+   "ops": [
+    {
+     "label": "Face top 45.40 to z 40.00",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:04",
+     "commands": 2,
+     "cut_min": 0.0,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.50 at 8.0 17.0, z 6.35 to -2.15",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:06",
+     "commands": 9,
+     "cut_min": 0.01,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.50 at 32.0 17.0, z 6.35 to -2.15",
+     "tool": 20,
+     "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1117.8,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:07",
+     "commands": 9,
+     "cut_min": 0.01,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 0,
+   "cut_min": 0.02,
+   "rapid_min": 0.01,
+   "total_min": 0.03
+  }
+ ],
+ "holes": [
+  {
+   "d": 5.5,
+   "axis": "Z",
+   "line": [
+    11.02,
+    11.02
+   ],
+   "depth": 12.7,
+   "thread": null
+  },
+  {
+   "d": 5.5,
+   "axis": "Z",
+   "line": [
+    28.98,
+    11.02
+   ],
+   "depth": 12.7,
+   "thread": null
+  },
+  {
+   "d": 5.5,
+   "axis": "Z",
+   "line": [
+    11.02,
+    28.98
+   ],
+   "depth": 12.7,
+   "thread": null
+  },
+  {
+   "d": 5.5,
+   "axis": "Z",
+   "line": [
+    28.98,
+    28.98
+   ],
+   "depth": 12.7,
+   "thread": null
+  },
+  {
+   "d": 5.5,
+   "axis": "X",
+   "line": [
+    8.0,
+    17.0
+   ],
+   "depth": 6.35,
+   "thread": null
+  },
+  {
+   "d": 5.5,
+   "axis": "X",
+   "line": [
+    32.0,
+    17.0
+   ],
+   "depth": 6.35,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "stock_part": [
+  -5.4,
+  45.4,
+  -5.4,
+  45.4,
+  -6.0,
+  47.7
+ ],
+ "plate": false,
+ "stock": "6061 bar 2 x 2 in. (G94)",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T1": {
+   "name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+   "shape": "endmill",
+   "d": 63.5,
+   "flutes": 4,
+   "rpm": 3000,
+   "ipt": 0.004,
+   "length": 60.0,
+   "edge": 8.0
+  },
+  "T2": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 7600,
+   "ipt": 0.003,
+   "length": 45.0,
+   "edge": 32.0
+  },
+  "T6": {
+   "name": "3/4 in. (19.05 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 19.05,
+   "flutes": 3,
+   "rpm": 5100,
+   "ipt": 0.005,
+   "length": 66.0,
+   "edge": 38.1
+  },
+  "T8": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 6000,
+   "ipt": 0.0025,
+   "length": 70.0,
+   "edge": 50.8
+  },
+  "T20": {
+   "name": "5.50 mm drill, jobber (58 mm flutes)",
+   "shape": "drill",
+   "d": 5.5,
+   "rpm": 8100,
+   "mm_rev": 0.138,
+   "length": 63.5,
+   "edge": 57.5,
+   "angle": 118.0
+  }
+ }
+}
