@@ -72,7 +72,7 @@ def tube(g, X_in: dict, T_pre: float, mdot: float, P: float):
     r = ct.IdealGasConstPressureReactor(g, energy="off")
     net = ct.ReactorNet([r])
     net.advance(tau)
-    return dict(r.thermo.Y), tau
+    return r.thermo.Y.copy(), tau
 
 
 def stirred_cell(g, Y_in: np.ndarray, Tb: np.ndarray, Vb: np.ndarray, mdot: float, P: float, t_end_tau=8.0):
@@ -175,13 +175,19 @@ def write_coded_source(case: Path, Tb, q):
     body = """
 chemHeat
 {
-    type            coded;
+    type            scalarCodedSource;
     selectionMode   all;
     fields          (h);
     name            chemHeat;
     codeInclude
     #{
         #include "interpolateXY.H"
+    #};
+    codeCorrect
+    #{
+    #};
+    codeConstrain
+    #{
     #};
     codeAddSupRho
     #{

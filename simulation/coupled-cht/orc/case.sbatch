@@ -24,14 +24,17 @@ lock="$case_dir/env_lock.txt"; env_lock > "$lock"
 prov begin "$case_dir" --job "$(basename "$SPECS" .jsonl)" --script "$0" --lock "$lock" \
     --input "$SPECS" "$CHT_SIF" "$CC_DIR/cht/case.py" "$CC_DIR/props.py"
 
-# a mesh this list needs and nobody built yet (medium, fine): built once, under a lock, by the first task
-mb=$($PY -c 'import json,sys; m=json.loads(sys.argv[1]).get("mesh_build"); print("" if not m else f"{m[0]} {int(m[1])}")' "$spec")
+# a mesh this list needs and nobody built yet (medium, fine, the coupon geometries): built once, under a lock, by the
+# first task. mesh_build is [level, bare] or [level, bare, variant, mesh name].
+mb=$($PY -c 'import json,sys,shlex; m=json.loads(sys.argv[1]).get("mesh_build") or []
+print(" ".join([m[0], str(int(m[1])), shlex.quote(m[3] if len(m) > 3 else ""),
+                shlex.quote(json.dumps(m[2]) if len(m) > 2 else "")]) if m else "")' "$spec")
 if [ -n "$mb" ]; then
-    set -- $mb
-    mname=$1$([ "$2" = 1 ] && echo _bare)
+    eval set -- $mb
+    mname=${3:-$1$([ "$2" = 1 ] && echo _bare)}
     ( flock 9
       [ -f "$CC_DIR/out/mesh/$mname/cell.msh" ] || $PY mesh/make_mesh.py --level "$1" $([ "$2" = 1 ] && echo --bare) \
-          > "$WORK/mesh_$mname.log" 2>&1 ) 9> "$WORK/mesh_$mname.lock"
+          ${4:+--variant "$4"} ${3:+--name "$3"} > "$WORK/mesh_$mname.log" 2>&1 ) 9> "$WORK/mesh_$mname.lock"
 fi
 mf=$($PY -c 'import json,sys; print(json.loads(sys.argv[1]).get("mesh_from",""))' "$spec")
 prov cmd "$case_dir" -- $PY cht/case.py "$case_dir/orc_spec.json" ${mf:+--mesh-from $mf}
