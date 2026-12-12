@@ -1,5 +1,9 @@
 # Edison literature queries: cold-wall substrate temperature uniformity
 
+> **Status (2026-12-12): not run.** Edison refused the repository's key (403 at `/auth/login`; with JWT auth,
+> "Permission denied for task job-futurehouse-paperqa3"), so no task was created and `task-ids.json` does not
+> exist. Details: [`../search-log.md`](../search-log.md).
+
 Two Edison Scientific literature tasks for the cold-wall substrate temperature uniformity survey
 (coupled CHT study of the CNT growth cell). Task ids are written to [`task-ids.json`](task-ids.json) at
 submission; each task's answer and fetched artifacts go in its `<label>-<task id>/` folder.

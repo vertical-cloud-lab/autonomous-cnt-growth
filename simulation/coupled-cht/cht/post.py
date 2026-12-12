@@ -65,13 +65,13 @@ def read_field(path: Path, ncells: int):
         k = j + m.end()
         blk_end = txt.index("\n    }", k)
         blk = txt[k:blk_end]
-        if "value" in blk:
-            vi = blk.index("value")
-            vline = blk[vi: blk.index(";", vi) if "nonuniform" not in blk[vi: vi + 40] else vi + 40]
+        mv = re.search(r"\n\s+value\s+", "\n" + blk)
+        if mv:
+            vi = mv.end() - 1
             if "nonuniform" in blk[vi: vi + 40]:
                 bf[name] = _parse_list(txt, k + vi)
             else:
-                bf[name] = float(blk[vi: blk.index(";", vi)].split()[-1])
+                bf[name] = float(blk[vi: blk.index(";", vi)].split()[-1].replace("uniform", ""))
     return internal, bf
 
 
