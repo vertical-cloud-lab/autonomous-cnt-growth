@@ -88,8 +88,9 @@ def main(quick: bool) -> dict:
     c.fit(["gas_check_valves", "gas_tees", "gas_cross", "gas_mfc_connectors"], (0, 1, 0), 100,
           "Fit check valves, tees, the cross and MFC connectors",
           "1/3 psig check valves CV1 to CV6; union tees and cross",
-          "PTFE tape on the MFCs' 1/8 NPT threads only: two wraps", focus=["gas_check_valves", "gas_cross", "mfc_h2"],
-          prefer=(250, 15), spread=60)
+          "PTFE tape on the MFCs' 1/8 NPT threads only: two wraps",
+          focus=["gas_check_valves", "gas_tees", "gas_cross", "gas_mfc_connectors"], prefer=(250, 15), spread=60,
+          margin=1.08)
     c.fit(["gas_brackets", "gas_metering_valve", "screws_m5x16", "nuts_m5"], (0, 1, 0), 90,
           "Mount the purge metering valve in its channel",
           "Swagelok S-series metering valve on a bent 5052 channel", "It sets the purge flow (REQ-921)",
@@ -105,7 +106,7 @@ def main(quick: bool) -> dict:
     c.fit(["gas_tees_deck", "gas_kf_adapter", "gas_kf_ring", "gas_kf_clamp"], (0, 0, 1), 60,
           "Fit the run/vent tee and the feed into the inlet",
           "Union tees, KF25 adapter, centering ring and clamp", "The feed rises into the inlet tee's branch",
-          focus=["gas_tees_deck", "gas_kf_adapter"], prefer=(240, 25), spread=60)
+          focus=["gas_tees_deck", "gas_kf_adapter", "gas_kf_ring", "gas_kf_clamp"], prefer=(240, 25), spread=60)
 
     # ---------------------------------------------------------------- tubing
     for nm, title, l1, l2, foc in (

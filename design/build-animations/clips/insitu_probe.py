@@ -198,7 +198,7 @@ def main(quick: bool) -> dict:
           "Custom 6061 plate with a split collar and two cheeks", focus=["probe_frame", "probe_bellows"],
           prefer=(235, 25), margin=1.2)
     drive([scr["screw_collar"]], "Close the collar on the bellows body", "M4 x 16 socket head · 3 mm hex key",
-          focus=["probe_frame", "probe_bellows"], prefer=(235, 30), spread=35, margin=1.2)
+          focus=["probe_frame", "probe_bellows"], fixed=(235, 25), margin=1.2)
     c.fit(["probe_stage"], (1, 0, 0), 80, "Set the DRV225 drive in the cheeks",
           "Thorlabs DRV225 stepper actuator, 25 mm travel", "Its tip meets the push pad",
           focus=["probe_stage", "probe_frame", "probe_bellows"], prefer=(235, 25), spread=35, margin=1.2)

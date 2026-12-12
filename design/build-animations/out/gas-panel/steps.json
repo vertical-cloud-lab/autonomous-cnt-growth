@@ -9,7 +9,7 @@
   1080
  ],
  "quick": false,
- "render_seconds": 2698,
+ "render_seconds": 1698,
  "targets": {
   "part": 0.7,
   "mate": 0.9
@@ -327,14 +327,16 @@
     "gas_cross",
     "gas_mfc_connectors"
    ],
-   "part": 0.937,
+   "part": 0.946,
    "mate": 1.0,
-   "part_before_ghosts": 0.937,
+   "part_before_ghosts": 0.946,
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
     "gas_panel_posts",
-    "gas_panel"
+    "gas_panel",
+    "gas_filters",
+    "m6_5"
    ],
    "mates": [
     "mfc_c2h4",
@@ -342,7 +344,7 @@
     "mfc_he",
     "mfc_ar"
    ],
-   "in_frame": 0.92,
+   "in_frame": 1.0,
    "joint_points": 120,
    "meets_targets": true
   },
@@ -445,10 +447,12 @@
     "gas_spacers",
     "gas_valves",
     "gas_valves_sw",
-    "gas_tees"
+    "gas_tees",
+    "gas_mfc_connectors",
+    "m5_7"
    ],
    "mates": [],
-   "in_frame": 0.998,
+   "in_frame": 1.0,
    "joint_points": 0,
    "meets_targets": true
   },
