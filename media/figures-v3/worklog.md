@@ -12,7 +12,8 @@ top-level `worklog.md` (shared with pings A and B on the same PR) was not edited
   [`sources.py`](sources.py), 20 figure scripts in [`figs/`](figs/) with their PNG and JSON in [`out/`](out/) and
   data in [`data/`](data/), [`compare.py`](compare.py) with [`before/`](before/) and [`compare/`](compare/),
   [`growth_closeup/closeup.py`](growth_closeup/closeup.py) and its clips, [`README.md`](README.md). Commits on
-  `claude/video-v3`: 7f201e5, 299715d, 64bc9a6, 777b1c5, 745d7c6, 40414da and the close-up's render commit.
+  `claude/video-v3`: 7f201e5, 299715d, 64bc9a6, 777b1c5, 745d7c6, 40414da, 2eedc2b, 1bbf053, b914258 and
+  9eec48c (the close-up's clips).
 - **Found:** the recount differs from the video in places, each listed in the README's table and its list for the
   next cut. The main ones: CAD fidelity is 32 of 113 parts (the video said 31 of 112; PR 62 added a part); the
   runs-per-day chart drew REQ-310 at 32 runs a day, which REQ-310 does not say; the $1.4M line is NSF's point for
@@ -28,7 +29,7 @@ top-level `worklog.md` (shared with pings A and B on the same PR) was not edited
   Leave out the residence chart's 649 sccm bar, which measured a different quantity.
 - **Unsure / blocked:** the growth curve in the close-up is illustrative, not BYU data; the thermal and flow
   models are not validated. The video IDs cannot be put into the playlist from here (the upload token has no
-  playlist scope); Sterling adds them.
+  playlist scope); Sterling adds them. The close-up went up unlisted as `Tlc5su6YeC0`.
 - **Next:** ping D uses the clips and replots in the next cut and fixes the narration lines the README lists;
   ping A decides how a forest moves from the growth carrier to the at-line specimen mount.
 - **Time:** agent about 2.5 h on replots, recounts, the close-up and its renders; person hands-on 0 h.

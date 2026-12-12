@@ -115,7 +115,7 @@ with a 20 mm coupon out of the cell (phase 8), but the at-line station holds an 
 (phase 9). Nothing yet moves a forest from one to the other; the robot-cell work (ping A) should decide whether
 the carrier changes or a transfer step is added.
 
-**Video:** see the PR 70 report for the unlisted YouTube ID.
+**Video:** the full close-up is on YouTube, unlisted, as `Tlc5su6YeC0` (https://youtu.be/Tlc5su6YeC0), uploaded 2026-12-12 from `closeup_all.mp4`.
 
 ## Rebuild
 
