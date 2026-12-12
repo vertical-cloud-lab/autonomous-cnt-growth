@@ -1,0 +1,41 @@
+job 16309566 task 4 on m13l-2-2: grace-2l-omat, 6 C, a frame every 0.1 ps
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797049747.925826 1188002 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797049752.615116 1188002 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
+~/.conda/envs/mlip-grace/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+~/.conda/envs/mlip-grace/lib/python3.12/site-packages/ase/md/langevin.py:151: FutureWarning: The implementation of `fixcm=True` in `Langevin` does not strictly sample the correct NVT distributions. The deviations are typically small for large systems but can be more pronounced for small systems. Use `fixcm=False` together with `ase.constraints.FixCom`. `fixcm` is deprecated since ASE 3.28.0 and will be removed in a future release.
+  warnings.warn(msg, FutureWarning)
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from ~/.cache/grace/GRACE-2L-OMAT
+Model license: Academic Software License
+grace-2l-omat C6 T=700 K  lindemann=0.047  pe=-7.2490  0.007 s/step
+grace-2l-omat C6 T=750 K  lindemann=0.043  pe=-7.2486  0.007 s/step
+grace-2l-omat C6 T=800 K  lindemann=0.045  pe=-7.2431  0.007 s/step
+grace-2l-omat C6 T=850 K  lindemann=0.054  pe=-7.2332  0.007 s/step
+grace-2l-omat C6 T=900 K  lindemann=0.074  pe=-7.1996  0.007 s/step
+grace-2l-omat C6 T=950 K  lindemann=0.072  pe=-7.1878  0.007 s/step
+grace-2l-omat C6 T=1000 K  lindemann=0.076  pe=-7.1887  0.007 s/step
+grace-2l-omat C6 T=1050 K  lindemann=0.084  pe=-7.1690  0.007 s/step
+grace-2l-omat C6 T=1100 K  lindemann=0.088  pe=-7.1598  0.007 s/step
+grace-2l-omat C6 T=1150 K  lindemann=0.112  pe=-7.1422  0.007 s/step
+grace-2l-omat C6 T=1200 K  lindemann=0.113  pe=-7.1289  0.007 s/step
+grace-2l-omat C6 T=1250 K  lindemann=0.128  pe=-7.1138  0.007 s/step
+grace-2l-omat C6 T=1300 K  lindemann=0.133  pe=-7.1167  0.007 s/step
+grace-2l-omat C6 T=1350 K  lindemann=0.130  pe=-7.1074  0.007 s/step
+grace-2l-omat C6 T=1400 K  lindemann=0.144  pe=-7.0847  0.007 s/step
+grace-2l-omat C6 T=1450 K  lindemann=0.151  pe=-7.0715  0.007 s/step
+grace-2l-omat C6 T=1500 K  lindemann=0.147  pe=-7.0742  0.007 s/step
+grace-2l-omat C6 T=1550 K  lindemann=0.150  pe=-7.0607  0.007 s/step
+grace-2l-omat C6 T=1600 K  lindemann=0.171  pe=-7.0275  0.007 s/step
+grace-2l-omat C6 T=1650 K  lindemann=0.164  pe=-7.0347  0.007 s/step
+grace-2l-omat C6 T=1700 K  lindemann=0.182  pe=-7.0152  0.007 s/step
+grace-2l-omat C6 T=1750 K  lindemann=0.172  pe=-7.0125  0.007 s/step
+grace-2l-omat C6 T=1800 K  lindemann=0.196  pe=-6.9892  0.007 s/step
+grace-2l-omat C6 T=1850 K  lindemann=0.181  pe=-6.9866  0.007 s/step
+grace-2l-omat C6 T=1900 K  lindemann=0.193  pe=-6.9790  0.007 s/step
+T_melt 1125.0 1150.0 875.0

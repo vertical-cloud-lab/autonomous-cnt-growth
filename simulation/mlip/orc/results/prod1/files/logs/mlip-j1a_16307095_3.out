@@ -1,0 +1,3 @@
+job 16307285 task 3 on m13l-2-1: set j1a, rows 3 to 3; LAMMPS stops after 05:44:53 (05:59:53 left)
+NVIDIA L40S, 46068 MiB, 580.196.11
+T=1300 k=10 seed=101: finished; T=1300.0 k=10.0/ns frames=161 last: {'nC': 80, 'dissolved': 17, 'surface_mono': 0, 'in_CC_bonds': 63, 'networked_ge5': 41, 'largest_C_cluster': 11, 'fe_surface_

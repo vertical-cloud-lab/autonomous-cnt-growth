@@ -1,0 +1,46 @@
+{
+ "bundle": "prod1_check-j1a_01.tar.zst",
+ "campaign": "prod1",
+ "job": "check-j1a",
+ "created_utc": "2026-12-12T05:51:36Z",
+ "files": [
+  {
+   "path": "check/j1a/PROVENANCE.json",
+   "bytes": 4829,
+   "sha256": "95a01fccfed9982b2962791184a699b85b5a718fae42f3df4b626bcab91e11d9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1a/check_j1a.json",
+   "bytes": 7746,
+   "sha256": "ef60715c55c55a217dcd9636df84fbd996ee9423f8ddc1fe627fc0ddaddc7f5a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1a/check_j1a.md",
+   "bytes": 804,
+   "sha256": "8982cddd6133352c52d22b16ffb6ea0ed0bfaa875b3ea8af3a05272f931b8cd8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1a/env_lock-744e7a4d5b9b.txt",
+   "bytes": 4300,
+   "sha256": "744e7a4d5b9bc38f424758b726c8fcbf2ca702062aaee538b55e2adc9ddb2483",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1a/slurm_script-16307105.sh",
+   "bytes": 1530,
+   "sha256": "1cd5d659c1df978a778ecc6d0f7c1a4fb474999ac445ba27e1047aa0c306903f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1a/.prov/segment-16307105.json",
+   "bytes": 2829,
+   "sha256": "7ec9c577c88ae6159b5ebdfc89c400206fb768a8e1fb5d78f5d881ee5970c6e5",
+   "scrubbed": "yes"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a"
+}

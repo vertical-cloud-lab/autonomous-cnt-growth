@@ -1,0 +1,90 @@
+{
+ "segment": "16307678_5",
+ "start_utc": "2026-12-12T03:27:17Z",
+ "start_epoch": 1797046037.2764788,
+ "job": "j1a",
+ "campaign": "prod1",
+ "slurm": {
+  "job_id": "16307678",
+  "array_job_id": "16307095",
+  "array_task_id": "5",
+  "job_name": "mlip-j1a",
+  "partition": "m13l",
+  "qos": "gpu",
+  "cluster": "fsl",
+  "nodelist": "m13l-2-2"
+ },
+ "node": {
+  "node": "m13l-2-2",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8562Y+",
+  "cores": 64,
+  "mem_gb": 503.3,
+  "gpus": [
+   "NVIDIA L40S, 46068 MiB, 580.196.11"
+  ],
+  "features": "rhel7,intel,m13,sse4.1,sse4.2,avx,avx2,avx512,fma,lovelace,xorg",
+  "gres": "gpu:l40s:4"
+ },
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-12T03:27:17Z",
+   "argv": "python ~/autonomous-cnt-growth/simulation/mlip/orc/make_data.py --nc 0 --box 40 --out data.fe55"
+  },
+  {
+   "utc": "2026-12-12T03:27:19Z",
+   "argv": "lmp -in in.csupply.lmp -var MODEL deepcnt-22.pb -var DATA data.fe55 -var T 1100 -var EVERY 50000 -var NADD 80 -var SEED 102 -var CX 20 -var CY 20 -var CZ 20 -var TRAJEVERY 500 -var RESTARTEVERY 200000 -var TIMEOUT 05:44:53 -var TIMEOUTEVERY 1000 -log log.lammps.20261212T032719"
+  },
+  {
+   "utc": "2026-12-12T04:28:43Z",
+   "argv": "python ~/autonomous-cnt-growth/simulation/mlip/orc/analyze_csupply.py traj.lammpstrj --T 1100 --k 10 --out summary.json"
+  }
+ ],
+ "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j1a --time=06:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%A_%a.out --array=0-7 --gpus=l40s:1 csupply.sbatch | SET=j1a PACK=1",
+ "settings": {
+  "NVIDIA_TF32_OVERRIDE": "0",
+  "OMP_NUM_THREADS": "1",
+  "TF_FORCE_GPU_ALLOW_GROWTH": "true",
+  "TF_CPP_MIN_LOG_LEVEL": "2",
+  "DP_INTRA_OP_PARALLELISM_THREADS": "1",
+  "DP_INTER_OP_PARALLELISM_THREADS": "1",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "SET": "j1a",
+  "PACK": "1",
+  "CAMPAIGN": "prod1",
+  "TRAJEVERY": "500",
+  "RESTARTEVERY": "200000",
+  "MARGIN_S": "900",
+  "SLURM_CPUS_PER_TASK": "8",
+  "SLURM_MEM_PER_NODE": "32768",
+  "SLURM_GPUS": "l40s:1",
+  "SLURM_GPUS_ON_NODE": "1"
+ },
+ "time_limit": "05:59:53",
+ "env_lock": {
+  "path": "run:env_lock-f820df2f7cb7.txt",
+  "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16307678_5.sh",
+  "bytes": 6154,
+  "sha256": "0ae41fb5b4690e94cb860d4c1e36b099914b11e8a324352e614dd6208011c2bb"
+ },
+ "seed": "102",
+ "inputs_declared": [
+  "~/autonomous-cnt-growth/simulation/mlip/md/md_tools.py",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/analyze_csupply.py",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/csupply.sbatch",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/in.csupply.lmp",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/j1_runs.csv",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/lib.sh",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/make_data.py",
+  "~/cnt_hpc/mlip/models/deepcnt-22.pb"
+ ],
+ "end_utc": "2026-12-12T04:28:48Z",
+ "elapsed_s": 3691.4,
+ "exit_code": 0,
+ "state": "finished"
+}

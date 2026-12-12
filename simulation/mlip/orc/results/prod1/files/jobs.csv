@@ -1,0 +1,10 @@
+submitted_utc,campaign,what,job_id,name,dependency,array,time,commit,script,settings
+2026-12-12T03:13:59Z,prod1,j1a,16307095,mlip-j1a,none,0-7,06:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,csupply.sbatch,SET=j1a PACK=1
+2026-12-12T03:13:59Z,prod1,j3,16307096,mlip-j3-grace-2l-omat,none,0-5,08:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,melt.sbatch,PICK=grace-2l-omat ENV=grace
+2026-12-12T03:14:00Z,prod1,j1x-orb-v3-c-inf-mpa,16307097,mlip-j1x-orb-v3-c-inf-mpa,none,0-3,04:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,xsupply.sbatch,PICK=orb-v3-c-inf-mpa ENV=orb
+2026-12-12T03:14:00Z,prod1,j1x-grace-2l-omat,16307104,mlip-j1x-grace-2l-omat,none,0-3,04:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,xsupply.sbatch,PICK=grace-2l-omat ENV=grace
+2026-12-12T03:14:00Z,prod1,j1check,16307105,mlip-j1check,afterany:16307095,none,01:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,j1check.sbatch,SET=j1a J1CHECK_ARGS=
+2026-12-12T03:14:00Z,prod1,j1b,16307106,mlip-j1b,afterok:16307105,0-7,16:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,csupply.sbatch,SET=j1b PACK=1
+2026-12-12T03:14:01Z,prod1,j1c,16307107,mlip-j1c,afterok:16307105,0-3,24:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,csupply.sbatch,SET=j1c PACK=1
+2026-12-12T03:14:01Z,prod1,j1c-2,16307108,mlip-j1c-2,aftercorr:16307107,0-3,24:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,csupply.sbatch,SET=j1c PACK=1
+2026-12-12T03:14:02Z,prod1,j2,16307112,mlip-j2-grace-2l-omat,afterok:16307105,0-5,10:00:00,7820f963e970b1ad9de973c8391ea1bdaf6e203a,fm_gas.sbatch,PICK=grace-2l-omat ENV=grace PS=500

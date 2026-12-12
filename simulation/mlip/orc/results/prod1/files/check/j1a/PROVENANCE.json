@@ -1,0 +1,148 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "prod1",
+ "job": "check-j1a",
+ "run": "j1a",
+ "state": "pass",
+ "written_utc": "2026-12-12T05:24:51Z",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "env_lock_sha256": [
+  "744e7a4d5b9bc38f424758b726c8fcbf2ca702062aaee538b55e2adc9ddb2483"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16307105",
+   "start_utc": "2026-12-12T05:24:49Z",
+   "job": "check-j1a",
+   "campaign": "prod1",
+   "slurm": {
+    "job_id": "16307105",
+    "job_name": "mlip-j1check",
+    "partition": "m8",
+    "qos": "normal",
+    "cluster": "fsl",
+    "nodelist": "m8-20-1"
+   },
+   "node": {
+    "node": "m8-20-1",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "cores": 24,
+    "mem_gb": 125.7,
+    "gpus": [
+     "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+    ],
+    "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+    "gres": "(null)"
+   },
+   "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-12T05:24:50Z",
+     "argv": "python3 -I ~/autonomous-cnt-growth/simulation/mlip/orc/check_j1.py --campaign-dir ~/cnt_hpc/mlip/campaigns/prod1 --set j1a --runs ~/autonomous-cnt-growth/simulation/mlip/orc/j1_runs.csv --out-dir ~/cnt_hpc/mlip/campaigns/prod1/check/j1a"
+    }
+   ],
+   "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j1check --time=01:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%j.out --dependency=afterany:16307095 --kill-on-invalid-dep=yes j1check.sbatch | SET=j1a J1CHECK_ARGS=",
+   "settings": {
+    "OMP_NUM_THREADS": "1",
+    "SET": "j1a",
+    "CAMPAIGN": "prod1",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURM_MEM_PER_NODE": "4096",
+    "SLURM_JOB_DEPENDENCY": "afterany:16307095"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-744e7a4d5b9b.txt",
+    "sha256": "744e7a4d5b9bc38f424758b726c8fcbf2ca702062aaee538b55e2adc9ddb2483"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16307105.sh",
+    "bytes": 1530,
+    "sha256": "1cd5d659c1df978a778ecc6d0f7c1a4fb474999ac445ba27e1047aa0c306903f"
+   },
+   "end_utc": "2026-12-12T05:24:51Z",
+   "elapsed_s": 2.1,
+   "exit_code": 0,
+   "state": "pass"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1100_k1_s11.json",
+   "bytes": 13462,
+   "sha256": "3652435fb7a1dbe3354ef79c1211c53dc4587cf0cfdefc0efec9ad31e15b0e0f"
+  },
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1100_k2_s11.json",
+   "bytes": 13603,
+   "sha256": "1e915a99a724894dacc1ebf719f9b0ca01935356b3863625c5d47db30f4cda4f"
+  },
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1100_k4_s11.json",
+   "bytes": 13768,
+   "sha256": "89c7b71b4e7a32542bcd39f9291bb9ed19acaaa69edff99faf8cec9de2b2c70c"
+  },
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1300_k1_s11.json",
+   "bytes": 13541,
+   "sha256": "cb7abd3c7ca6d3b690fd80feb4633915a805a38fa3938151f9d968466d8b5211"
+  },
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1300_k2_s11.json",
+   "bytes": 13536,
+   "sha256": "7663dc8e7ce6e8d39acd7bf79119690b14fc19c99f3071dd6f6b511e5b3ce54d"
+  },
+  {
+   "path": "repo:simulation/mlip/md/out/csupply_deepcnt-22_T1300_k4_s11.json",
+   "bytes": 13537,
+   "sha256": "3e014b3a3a8c7489ceaae2cea2398a460adda20b5e9a183c6dfb7aee4a287c99"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/check_j1.py",
+   "bytes": 11419,
+   "sha256": "0478a0d6a9d143b35ef2c4aaee861a60d9783e886f0101d7200edef8449fffc1"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/j1_runs.csv",
+   "bytes": 403,
+   "sha256": "0e061c4911be8159409f98053ada8f7492f6d2199ea025430e1a342aba231a05"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/j1check.sbatch",
+   "bytes": 1530,
+   "sha256": "1cd5d659c1df978a778ecc6d0f7c1a4fb474999ac445ba27e1047aa0c306903f"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/lib.sh",
+   "bytes": 5196,
+   "sha256": "be6b50704f781e273e522395a1f9ea53a09353392cedca40bca3a0aec8c301ad"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "check_j1a.json",
+   "bytes": 7746,
+   "sha256": "ef60715c55c55a217dcd9636df84fbd996ee9423f8ddc1fe627fc0ddaddc7f5a"
+  },
+  {
+   "path": "check_j1a.md",
+   "bytes": 804,
+   "sha256": "8982cddd6133352c52d22b16ffb6ea0ed0bfaa875b3ea8af3a05272f931b8cd8"
+  },
+  {
+   "path": "env_lock-744e7a4d5b9b.txt",
+   "bytes": 4300,
+   "sha256": "744e7a4d5b9bc38f424758b726c8fcbf2ca702062aaee538b55e2adc9ddb2483"
+  },
+  {
+   "path": "slurm_script-16307105.sh",
+   "bytes": 1530,
+   "sha256": "1cd5d659c1df978a778ecc6d0f7c1a4fb474999ac445ba27e1047aa0c306903f"
+  }
+ ],
+ "dropped": [],
+ "bytes_total": 14380
+}
