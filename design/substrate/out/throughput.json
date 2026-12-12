@@ -1,0 +1,185 @@
+{
+ "demand": {
+  "runs_per_day": 22.06,
+  "coupons_per_week": 154.4,
+  "coupons_per_year": 8028,
+  "inputs": {
+   "cycle_min": [
+    65.29,
+    "operations/data/params.yaml cycle.scenarios.pick_60C (REQ-705's 60 C pick)"
+   ],
+   "coupons_per_run": [
+    1,
+    "IF-01 format proposal: one 15 x 15 mm coupon a run (README section 6)"
+   ],
+   "hours_per_week": [
+    168.0,
+    "unattended around the clock (operations/data/params.yaml policy: unattended)"
+   ]
+  }
+ },
+ "batch": {
+  "steps_min": {
+   "robot loads the carriers": 8.0,
+   "rough the load lock": 3.0,
+   "gate open, pump down": 12.0,
+   "tray in": 1.0,
+   "Al2O3 source to rate": 3.0,
+   "Al2O3, 8 coupons": 10.0,
+   "Fe source to rate": 3.0,
+   "Fe, 8 coupons": 15.33,
+   "source cools": 5.0,
+   "tray out": 1.0,
+   "vent the load lock": 2.0,
+   "robot unloads the carriers": 8.0
+  },
+  "minutes": 71.3,
+  "usable_coupons": 7,
+  "inputs": {
+   "carriers": [
+    8,
+    "tray pockets, design/substrate/cad/model.py P['n_pockets']"
+   ],
+   "witness": [
+    1,
+    "assumption: one bare Si witness a batch for ellipsometry or an AFM step (Rob's call)"
+   ],
+   "robot_load_min_per_carrier": [
+    1.0,
+    "assumption; ping A's S1 to S4 take 6.0 min of robot time a run (design/robotics/cell/out/checks.md)"
+   ],
+   "rough_min": [
+    3.0,
+    "assumption: 2 L load lock (430 x 110 x 40 mm inside) to 0.05 Torr on a dry pump, valves"
+   ],
+   "gate_pump_min": [
+    12.0,
+    "assumption: gate open, main chamber back below 5e-6 Torr (first build measures it)"
+   ],
+   "transfer_min": [
+    1.0,
+    "914 mm arm stroke at about 20 mm/s (agent-proposed)"
+   ],
+   "ramp_min": [
+    3.0,
+    "assumption: source to rate behind its shutter, each material"
+   ],
+   "al2o3_nm": [
+    30.0,
+    "BYU's barrier, 30 to 40 nm (simulation/literature/references.md item 9; theses in research/literature_raw.md)"
+   ],
+   "al2o3_rate_nm_s": [
+    0.5,
+    "assumption: 5 A/s; BYU's theses report e-beam Al2O3 at 60 to 90 nm/min"
+   ],
+   "fe_nm": [
+    1.0,
+    "the ping's range is 0.5 to 2 nm; BYU uses 4 nm (literature_raw.md)"
+   ],
+   "fe_rate_nm_s": [
+    0.01,
+    "assumption: 0.1 A/s, so 100 s a coupon and a 0.1 s shutter error is 0.1 %"
+   ],
+   "step_s": [
+    15.0,
+    "assumption: tray step of 48 mm and settle"
+   ],
+   "cool_min": [
+    5.0,
+    "assumption: source power off before the gate closes"
+   ],
+   "vent_min": [
+    2.0,
+    "assumption: load lock vented with dry N2"
+   ],
+   "robot_unload_min_per_carrier": [
+    1.0,
+    "as loading"
+   ],
+   "flip_min_per_coupon": [
+    1.5,
+    "assumption: robot sandwich flip into a growth carrier at the flipper station (off the evaporator's critical path)"
+   ]
+  }
+ },
+ "supply": {
+  "batches_per_week_max": 141.3,
+  "coupons_per_week_max": 989,
+  "margin_over_demand": 6.4,
+  "batches_per_week_needed": 22.1,
+  "evaporator_hours_per_week": 26.2,
+  "robot_hours_per_week": 9.7,
+  "cleanroom_person_hours_per_week_replaced": 4.6
+ },
+ "cost": {
+  "in_house_usd_per_coupon": [
+   1.2,
+   3.99
+  ],
+  "in_house_parts": {
+   "bare_si": [
+    1.0952380952380953,
+    1.0952380952380953
+   ],
+   "dicing": [
+    0.0,
+    2.493333333333333
+   ],
+   "sources": [
+    0.1,
+    0.4
+   ]
+  },
+  "evaporator_capital_usd": null,
+  "routes": [
+   {
+    "route": "A. Self-run e-beam at a university nanofab (Utah), scribe and cleave in own lab",
+    "usd_per_coupon": [
+     2.8,
+     4.0
+    ],
+    "usd_per_year": [
+     22478.909480778064,
+     32112.72782968295
+    ],
+    "in_house_saving_per_year": [
+     -9542.067697962933,
+     22517.138918670542
+    ],
+    "payback_years": null
+   },
+   {
+    "route": "B. Self-run e-beam and dicing saw at Utah",
+    "usd_per_coupon": [
+     4.3,
+     6.4
+    ],
+    "usd_per_year": [
+     34521.18241690917,
+     51380.364527492726
+    ],
+    "in_house_saving_per_year": [
+     2500.2052381681724,
+     41784.775616480314
+    ],
+    "payback_years": null
+   },
+   {
+    "route": "C. Mail-in (staff-run) e-beam and dicing at Utah",
+    "usd_per_coupon": [
+     9.0,
+     12.0
+    ],
+    "usd_per_year": [
+     72253.63761678664,
+     96338.18348904885
+    ],
+    "in_house_saving_per_year": [
+     40232.66043804564,
+     86742.59457803644
+    ],
+    "payback_years": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "title": "On today's quartz carrier, a 15 mm coupon keeps its catalyst within REQ-301's ±5 K; 20 mm does not",
+ "tag": "SIMULATED, thermal FE model, 950 °C set point",
+ "size": "full",
+ "name": "coupon_spread",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "027edb5",
+   "path": "design/substrate/coupon/out/trade.json",
+   "what": "matched FE runs: each coupon size on its own mesh (coupon/trade.py)"
+  },
+  {
+   "commit": "f041611",
+   "path": "simulation/thermal-fea",
+   "what": "the simulation wave's thermal FE model"
+  }
+ ],
+ "numbers": {
+  "quartz": {
+   "10 mm": 2.02,
+   "15 mm": 7.4
+  },
+  "sic": {
+   "10 mm": 2.07,
+   "15 mm": 5.65
+  }
+ },
+ "notes": "Coarse mesh, 2000 rays a face; 1 mm catalyst border; H2/Ar 60 % gas; see trade.json mesh_check.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "027edb5",
+ "checks": "pass"
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Smaller coupons give more per wafer but fewer indent sites; 15 mm gives 21 and 9",
+ "tag": "SIMULATED, geometry: 100 mm wafer, 1 mm punch",
+ "size": "full",
+ "name": "coupon_count",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "027edb5",
+   "path": "design/substrate/coupon/out/trade.json",
+   "what": "per_wafer and sites_1mm by coupon side (coupon/trade.py)"
+  }
+ ],
+ "numbers": {
+  "per_wafer_15mm": 21,
+  "sites_1mm_15mm": 9,
+  "per_wafer_20mm": 12,
+  "sites_1mm_20mm": 25
+ },
+ "notes": "Spots 3 punch diameters apart and from the forest edge (RISK-512); 0.1 mm kerf, 3 mm edge exclusion.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "027edb5",
+ "checks": "pass"
+}
