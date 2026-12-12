@@ -1,0 +1,743 @@
+#!/usr/bin/env python3
+"""Unboxing and kitting clips: every bought line of bom/bom.csv comes out of its carton, one subsystem kit at a time,
+with its vendor, part number, quantity and BOM price on screen, and each kit ends on a table with every part laid out,
+the count and the subtotal (PR 70, ping G; Sterling at 7:56 of the v3 video).
+
+Frames follow ping B's engine (design/build-animations/engine.py) and the doumont-figures skill: 1920 x 1080, a
+title band (64 px), a 1920 x 736 view and a bottom band (48 px, the RENDER tag in gray at the bottom left). In the
+view, the left 860 px show the part rising out of its carton and the right 1060 px its label at 48 px or larger.
+Small parts (screws, gaskets, fittings) come out by the bag: one tray per vendor box, up to eight lines at a time.
+
+Each frame is checked as it is written: the close-up and the table view must leave a white margin on every side
+(nothing cropped), and no text may run past the band or panel it is drawn in (it is shortened with an ellipsis and
+logged instead). The clip's steps, timings and checks go to out/<kit>/steps.json.
+
+    xvfb-run -a -s "-screen 0 1920x1080x24" python media/parts-kit/kit_render.py growth [--quick]
+    xvfb-run -a ... python media/parts-kit/kit_render.py full      # the full cut from the kit clips, with cards
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pyvista as pv
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "design" / "build-animations"))
+sys.path.insert(0, str(HERE))
+import engine as E   # noqa: E402  (bands, fonts and colors of ping B's build animations)
+import kit_data as KD  # noqa: E402
+
+W, H, TOP, BOT, VH = E.W, E.H, E.TOP, E.BOT, E.VH
+CW = 860                      # close-up view width; the label panel takes the rest
+LW = W - CW
+FPS = 25
+KRAFT, KRAFT_IN, TRAY, TABLE = "#c9a273", "#b88f60", "#4d5863", "#e3e5e8"
+SMALL_WORDS = ("screw", "bolt", "nut", "washer", "gasket", "o-ring", "ferrule", "pin", "rivet", "spacer", "standoff",
+               "clip", "fuse", "insert", "seal", "ring", "plug", "cap", "spring", "tee", "elbow", "union", "fitting",
+               "connector", "terminal", "clamp")
+TRAY_ROWS = 8
+CLOSE_BUDGET, TABLE_BUDGET = 150_000, 8_000     # triangles per line in the close-up and on the table
+AZ, EL = -58.0, 24.0                            # close-up camera: from the front left, above
+PX = E.TEXT_PX
+
+
+# ---------------------------------------------------------------- text
+def money(x: float | None) -> str:
+    if x is None:
+        return "?"
+    if x >= 100:
+        return f"${x:,.0f}"
+    return f"${x:,.2f}"
+
+
+def price_text(it) -> str:
+    lo, hi, q, u = it["lo"], it["hi"], it["qty"], (it["unit"] or "").strip().lower()
+    qs = f"{q:g}"
+    each = u in ("", "ea", "each", "pc", "pcs", "piece", "pieces", "unit", "units", "set", "kit", "pack", "box", "pair",
+                 "lot")
+    if lo is None:
+        return f"{qs} {'' if each else u + ' '}(no price in the BOM yet)".replace("  ", " ")
+    p = money(lo) if abs((hi or lo) - lo) < 0.005 else f"{money(lo)} to {money(hi)}"
+    if each:
+        unit_word = "each" if u in ("", "ea", "each", "pc", "pcs", "piece", "pieces", "unit", "units") else f"per {u}"
+        return f"{qs} at {p} {unit_word}"
+    return f"{qs} {u} at {p} per {u}"
+
+
+TRUNCATED: list[str] = []
+
+
+def fit(text: str, f, width: int) -> str:
+    if f.getlength(text) <= width:
+        return text
+    TRUNCATED.append(text)
+    while text and f.getlength(text + "...") > width:
+        text = text[:-1]
+    return text.rstrip(" ,;-") + "..."
+
+
+def bands(title: str, line1: str, line2: str, tag: str = "RENDER") -> tuple[np.ndarray, np.ndarray]:
+    top = Image.new("RGB", (W, TOP), "white")
+    d = ImageDraw.Draw(top)
+    ft = E.font(E.TITLE_PX, True)
+    lines = E.wrap(title, ft, W - 2 * E.MARGIN)
+    if len(lines) > 2:
+        lines = [lines[0], fit(" ".join(lines[1:]), ft, W - 2 * E.MARGIN)]
+    lh = E.TITLE_PX + 12
+    y0 = (TOP - lh * len(lines)) // 2 + 2
+    for k, ln in enumerate(lines):
+        d.text((E.MARGIN, y0 + k * lh), ln, font=ft, fill=E.INK)
+    bot = Image.new("RGB", (W, BOT), "white")
+    d = ImageDraw.Draw(bot)
+    fx = E.font(PX)
+    d.text((E.MARGIN, 14), fit(line1, fx, W - 2 * E.MARGIN), font=fx, fill=E.INK)
+    tw = fx.getlength(tag + "   ")
+    d.text((E.MARGIN, 14 + PX + 26), tag, font=fx, fill=E.GRAY)
+    d.text((E.MARGIN + tw, 14 + PX + 26), fit(line2, fx, int(W - 2 * E.MARGIN - tw)), font=fx, fill=E.DARK)
+    return np.asarray(top), np.asarray(bot)
+
+
+def panel_part(it) -> np.ndarray:
+    """The label of one line: vendor, part number, what it is, quantity and price, the price's date, the size."""
+    im = Image.new("RGB", (LW, VH), "white")
+    d = ImageDraw.Draw(im)
+    x, wd = 24, LW - 24 - E.MARGIN
+    fv, fb, fx = E.font(56, True), E.font(52, True), E.font(PX)
+    y = 64
+    d.text((x, y), fit(short_vendor(it["vendor"]), fv, wd), font=fv, fill=E.INK)
+    y += 76
+    pn = it["pn"] or "(no part number)"
+    fpn = fb if fb.getlength(pn) <= wd else E.font(PX, True)
+    d.text((x, y), fit(pn, fpn, wd), font=fpn, fill=E.EMPH)
+    y += 74
+    desc = E.wrap(it["item"], fx, wd)
+    if len(desc) > 2:
+        desc = [desc[0], fit(" ".join(desc[1:]), fx, wd)]
+    for ln in desc:
+        d.text((x, y), ln, font=fx, fill=E.INK)
+        y += PX + 14
+    y += 18
+    d.text((x, y), fit(price_text(it), fx, wd), font=fx, fill=E.INK)
+    y += PX + 14
+    est = " (estimate)" if "estim" in (it["basis"] or "").lower() else ""
+    d.text((x, y), fit(f"BOM price{est}, {it['date'] or 'no date'}", fx, wd), font=fx, fill=E.DARK)
+    y += PX + 14
+    if it.get("dims") and " + " in it["source"]:
+        n = it["source"].count(" + ") + 1
+        d.text((x, y), f"{n} parts, shown side by side", font=fx, fill=E.GRAY)
+    elif it.get("dims"):
+        a, b, c = it["dims"]
+        d.text((x, y), fit(f"size {a:.0f} x {b:.0f} x {c:.0f} mm", fx, wd), font=fx, fill=E.GRAY)
+    else:
+        d.text((x, y), "no 3-D model yet: its carton only", font=fx, fill=E.GRAY)
+    return np.asarray(im)
+
+
+def panel_tray(page, n_pages, k_page) -> np.ndarray:
+    """A bag of small parts: one row per line (part number, quantity, unit price)."""
+    im = Image.new("RGB", (LW, VH), "white")
+    d = ImageDraw.Draw(im)
+    x, wd = 24, LW - 24 - E.MARGIN
+    fb, fx = E.font(52, True), E.font(PX)
+    y = 40
+    head = f"Small parts, {plural(len(page), 'line')}" + (f" ({k_page + 1} of {n_pages})" if n_pages > 1 else "")
+    d.text((x, y), fit(head, fb, wd), font=fb, fill=E.INK)
+    y += 80
+    for it in page:
+        lo, hi = it["lo"], it["hi"]
+        p = "no price" if lo is None else (money(lo) if abs((hi or lo) - lo) < 0.005 else f"{money(lo)}-{money(hi)}")
+        left = f"{it['pn']}"
+        right = f"{it['qty']:g} x {p}"
+        rw = fx.getlength(right)
+        d.text((x, y), fit(left, fx, int(wd - rw - 24)), font=fx, fill=E.EMPH)
+        d.text((x + wd - rw, y), right, font=fx, fill=E.INK)
+        y += PX + 23
+    return np.asarray(im)
+
+
+# ---------------------------------------------------------------- meshes
+def lay_flat(pts: np.ndarray) -> np.ndarray:
+    """Rotation (3 x 3) putting the part's smallest extent vertical and its largest along x."""
+    ext = pts.max(0) - pts.min(0)
+    order = np.argsort(-ext)
+    R = np.zeros((3, 3))
+    for new, old in enumerate(order):
+        R[new, old] = 1.0
+    if np.linalg.det(R) < 0:
+        R[1] *= -1
+    return R
+
+
+def poly(mesh_list, budget: int, R: np.ndarray | None = None, smooth: bool = True) -> pv.PolyData:
+    """[(points, triangles, color)] -> one PolyData with rgb point colors, decimated to about `budget` triangles,
+    rotated by R, centered in x and y with its bottom at z = 0."""
+    import fast_simplification as fs
+    total = sum(len(t) for _, t, _ in mesh_list)
+    keep = 1.0 if total <= budget else budget / total
+    P, F, C, n0 = [], [], [], 0
+    for pts, tris, col in mesh_list:
+        pts, tris = np.asarray(pts, np.float64), np.asarray(tris, np.int64)
+        if keep < 1.0 and len(tris) > 400:
+            try:
+                p2, t2 = fs.simplify(pts.astype(np.float32), tris.astype(np.int32), target_reduction=1.0 - keep)
+                if len(t2):
+                    pts, tris = np.asarray(p2, np.float64), np.asarray(t2, np.int64)
+            except Exception:  # noqa: BLE001
+                pass
+        rgb = (E.hex2rgb(col if isinstance(col, str) else "#b8bcc2") * 255).astype(np.uint8)
+        P.append(pts)
+        F.append(tris + n0)
+        C.append(np.tile(rgb, (len(pts), 1)))
+        n0 += len(pts)
+    pts = np.concatenate(P)
+    if R is not None:
+        pts = pts @ R.T
+    lo, hi = pts.min(0), pts.max(0)
+    pts = pts - np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
+    tris = np.concatenate(F)
+    m = pv.PolyData(pts, np.hstack([np.full((len(tris), 1), 3), tris]).ravel())
+    m.point_data["rgb"] = np.concatenate(C)
+    if smooth and m.n_cells < 400_000:
+        try:
+            m = m.compute_normals(split_vertices=True, feature_angle=35.0, auto_orient_normals=False,
+                                  consistent_normals=False)
+        except Exception:  # noqa: BLE001
+            pass
+    return m
+
+
+def box(b, color) -> tuple[pv.PolyData, str]:
+    return pv.Box(bounds=b), color
+
+
+def carton(dx: float, dy: float, dz: float):
+    """An open-top carton: (body PolyData, [(flap PolyData, hinge point, hinge axis)]). Flaps are drawn closed (lying
+    over the opening) and open by rotating about their hinges."""
+    t = max(1.5, 0.018 * max(dx, dy, dz))
+    walls = [(-dx / 2, dx / 2, -dy / 2, dy / 2, 0, t), (-dx / 2, dx / 2, -dy / 2, -dy / 2 + t, 0, dz),
+             (-dx / 2, dx / 2, dy / 2 - t, dy / 2, 0, dz), (-dx / 2, -dx / 2 + t, -dy / 2, dy / 2, 0, dz),
+             (dx / 2 - t, dx / 2, -dy / 2, dy / 2, 0, dz)]
+    body = pv.Box(bounds=walls[0])
+    for b in walls[1:]:
+        body = body.merge(pv.Box(bounds=b))
+    flaps = []
+    for d, ln in (((0, 1, 0), dy / 2), ((0, -1, 0), dy / 2), ((1, 0, 0), dx / 2), ((-1, 0, 0), dx / 2)):
+        d = np.array(d, float)
+        edge = -d * (dy / 2 if d[1] else dx / 2)          # the wall the flap hangs from
+        hinge = np.array([edge[0], edge[1], dz])
+        if d[1]:
+            b = (-dx / 2, dx / 2, min(hinge[1], hinge[1] + d[1] * ln), max(hinge[1], hinge[1] + d[1] * ln), dz,
+                 dz + t)
+        else:
+            b = (min(hinge[0], hinge[0] + d[0] * ln), max(hinge[0], hinge[0] + d[0] * ln), -dy / 2, dy / 2, dz,
+                 dz + t)
+        axis = np.cross(d, (0, 0, 1.0))
+        flaps.append((pv.Box(bounds=b), hinge, axis))
+    return body, flaps, t
+
+
+def tray_layout(items) -> tuple[list, tuple]:
+    """Small parts laid flat and packed in rows in a tray: ([(item, mesh, x, y)], (tray dx, dy, wall height))."""
+    meshes = []
+    for it in items:
+        pts = np.concatenate([m[0] for m in it["mesh"]])
+        meshes.append((it, poly(it["mesh"], 30_000, lay_flat(pts))))
+    dims = [(m.bounds[1] - m.bounds[0], m.bounds[3] - m.bounds[2]) for _, m in meshes]
+    gap = max(4.0, 0.25 * max(max(a, b) for a, b in dims))
+    area = sum((a + gap) * (b + gap) for a, b in dims)
+    tw = max(max(a for a, _ in dims) + gap, math.sqrt(area * 1.5))
+    pos, x, y, row = [], 0.0, 0.0, 0.0
+    for a, b in dims:
+        if x + a > tw and x > 0:
+            x, y, row = 0.0, y - row - gap, 0.0
+        pos.append((x + a / 2, y - b / 2))
+        x += a + gap
+        row = max(row, b)
+    xs = [p[0] + dims[i][0] / 2 for i, p in enumerate(pos)]
+    W_, D_ = max(xs), -(y - row)
+    out = [(it, m, px - W_ / 2, py + D_ / 2) for (it, m), (px, py) in zip(meshes, pos)]
+    hmax = max(m.bounds[5] for _, m in meshes)
+    return out, (W_ + 2 * gap, D_ + 2 * gap, max(4.0, 0.5 * hmax))
+
+
+# ---------------------------------------------------------------- the clip
+class Writer:
+    def __init__(self, path: Path):
+        self.path, self.n, self.issues = path, 0, []
+        self.ff = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r",
+             str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+             "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
+
+    def write(self, fr: np.ndarray, n: int = 1):
+        assert fr.shape == (H, W, 3), fr.shape
+        b = fr.tobytes()
+        for _ in range(n):
+            self.ff.stdin.write(b)
+            self.n += 1
+
+    def close(self):
+        self.ff.stdin.close()
+        self.ff.wait()
+
+
+def margin_ok(img: np.ndarray, px: int = 4) -> bool:
+    """True when the outer `px` pixels of a rendered view are all background (the subject is whole)."""
+    ring = np.concatenate([img[:px].reshape(-1, 3), img[-px:].reshape(-1, 3), img[:, :px].reshape(-1, 3),
+                           img[:, -px:].reshape(-1, 3)])
+    return bool((ring.min(axis=1) >= 245).all())
+
+
+def fit_camera(pts: np.ndarray, az: float, el: float, aspect: float, margin: float = 1.14):
+    """(focal point, camera position) showing every point, from direction (az, el), view angle 30 degrees."""
+    v = E.direction(az, el)
+    right = E.unit(np.cross(-v, (0, 0, 1.0)))
+    up = np.cross(right, -v)
+    c = (pts.min(0) + pts.max(0)) / 2
+    x, y = (pts - c) @ right, (pts - c) @ up
+    c = c + right * (x.max() + x.min()) / 2 + up * (y.max() + y.min()) / 2
+    P = pts - c
+    x, y, z = P @ right, P @ up, P @ v
+    tv = math.tan(math.radians(E.VIEW_ANGLE / 2))
+    th = tv * aspect
+    d = max(np.max(np.abs(x) * margin / th + z), np.max(np.abs(y) * margin / tv + z), 1.0)
+    return c, c + v * d, d
+
+
+def set_cam(pl, c, pos, d):
+    pl.camera.focal_point = tuple(c)
+    pl.camera.position = tuple(pos)
+    pl.camera.up = (0.0, 0.0, 1.0)
+    pl.camera.view_angle = E.VIEW_ANGLE
+    pl.camera.clipping_range = (max(0.5, d * 0.02), d * 6 + 3000)
+
+
+_PL = None
+
+
+def plotter(size):
+    """One off-screen plotter for the whole process, resized as needed: a second GL window under xvfb can fail
+    (GLX BadAccess when two renders share the machine), so the table and every kit reuse the first."""
+    global _PL
+    if _PL is None:
+        _PL = E.Clip._plotter(size, "white", "ssaa")
+    else:
+        _PL.clear_actors()
+        _PL.window_size = [int(size[0]), int(size[1])]
+    return _PL
+
+
+class KitClip:
+    def __init__(self, slug: str, data: dict, quick: bool = False):
+        self.slug, self.quick = slug, quick
+        self.kit = data["kits"][slug]
+        self.out = HERE / "out" / slug
+        (self.out / "keys").mkdir(parents=True, exist_ok=True)
+        for f in (self.out / "keys").glob("*.jpg"):
+            f.unlink()
+        self.pa = plotter((CW, VH))
+        self.writer = Writer(self.out / f"{slug}.mp4")
+        self.steps, self.bad_frames = [], []
+        self.lines = [it for b in self.kit["boxes"].values() for it in b]
+        self.n_lines = len(self.lines)
+        self.done, self.lo, self.hi = 0, 0.0, 0.0
+
+    def nf(self, s: float) -> int:
+        n = max(1, int(round(s * FPS)))
+        return min(n, 2) if self.quick else n
+
+    def compose(self, view: np.ndarray, panel: np.ndarray, top, bot) -> np.ndarray:
+        fr = np.empty((H, W, 3), np.uint8)
+        fr[:TOP] = top
+        fr[TOP:TOP + VH, :CW] = view
+        fr[TOP:TOP + VH, CW:] = panel
+        fr[TOP + VH:] = bot
+        return fr
+
+    def card(self, title: str, body: list[str], seconds: float = 3.0, key: str = "00-card"):
+        im = Image.new("RGB", (W, H), "white")
+        d = ImageDraw.Draw(im)
+        ft, fx = E.font(E.TITLE_PX, True), E.font(PX)
+        y = 330
+        for ln in E.wrap(title, ft, W - 2 * E.MARGIN - 160):
+            d.text((E.MARGIN + 80, y), ln, font=ft, fill=E.INK)
+            y += E.TITLE_PX + 14
+        y += 30
+        for para in body:
+            for ln in E.wrap(para, fx, W - 2 * E.MARGIN - 160):
+                d.text((E.MARGIN + 80, y), ln, font=fx, fill=E.DARK)
+                y += PX + 14
+            y += 14
+        assert y < H - 120, "card text runs off the frame"
+        d.text((E.MARGIN, H - E.MARGIN - PX), "RENDER", font=fx, fill=E.GRAY)
+        fr = np.asarray(im)
+        self.writer.write(fr, self.nf(seconds))
+        im.save(self.out / "keys" / f"{key}.jpg", quality=88)
+
+    def status(self) -> str:
+        return (f"Unboxed {self.done} of {self.n_lines} lines; subtotal so far {money(self.lo)} to {money(self.hi)}")
+
+    def beat(self, title: str, mesh: pv.PolyData | None, panel: np.ndarray, seconds: float, line2: str, key=None,
+             tray=None):
+        """One carton: it opens and the part (or the tray of small parts) rises out of it and turns slowly."""
+        pa = self.pa
+        actors = []
+        if mesh is not None:
+            b = mesh.bounds
+            dx, dy, dz = b[1] - b[0], b[3] - b[2], b[5] - b[4]
+        else:
+            dx, dy, dz = 160.0, 110.0, 90.0
+        S = max(dx, dy, dz)
+        pad = 0.10 * S + 8.0
+        cdx, cdy = dx + 2 * pad, dy + 2 * pad
+        cdz = max(dz + pad, 0.45 * max(cdx, cdy)) if mesh is not None else dz
+        body, flaps, t = carton(cdx, cdy, cdz)
+        actors.append(pa.add_mesh(body, color=E.hex2rgb(KRAFT), specular=0.05, diffuse=0.9, ambient=0.2))
+        fl_actors = [(pa.add_mesh(f, color=E.hex2rgb(KRAFT_IN), specular=0.05, diffuse=0.9, ambient=0.2), h, a)
+                     for f, h, a in flaps]
+        actors += [a for a, _, _ in fl_actors]
+        part = None
+        if mesh is not None:
+            part = pa.add_mesh(mesh, scalars="rgb", rgb=True, specular=0.3, specular_power=25, diffuse=0.85,
+                               ambient=0.18, smooth_shading=True)
+            actors.append(part)
+        rise = cdz + 0.10 * S                    # the part's bottom ends this far up
+        r_xy = math.hypot(dx, dy) / 2
+        open_deg = 118.0 if mesh is not None else 0.0
+        el = 50.0 if tray else EL
+        if tray:
+            rise = cdz + 0.22 * S
+        fl_len = max(cdx, cdy) / 2
+        # framing: the open carton and the risen part turning about z
+        ang = np.linspace(0, 2 * math.pi, 24, endpoint=False)
+        ring = np.stack([np.cos(ang), np.sin(ang)], 1)
+        grow = 0.55 if mesh is not None else 0.0          # a closed carton (no model) is framed without open flaps
+        pts = [np.array([[sx * (cdx / 2 + fl_len * grow), sy * (cdy / 2 + fl_len * grow), z]
+                         for sx in (-1, 1) for sy in (-1, 1) for z in (0, cdz + (fl_len * 0.9 if grow else t))])]
+        if mesh is not None:
+            for z in (rise, rise + dz):
+                pts.append(np.column_stack([ring * r_xy, np.full(len(ring), z)]))
+        pts = np.concatenate(pts)
+        c, pos, d = fit_camera(pts, AZ, el, CW / VH)
+        set_cam(pa, c, pos, d)
+        n = self.nf(seconds)
+        top, bot = bands(title, self.status(), line2)
+        white = np.full_like(panel, 255)
+        for f in range(n):
+            u = f / max(1, n - 1)
+            a_open = E.smootherstep(u / 0.22) * open_deg
+            for act, h, ax in fl_actors:
+                act.user_matrix = E.rot_about(ax, a_open, h)
+            if part is not None:
+                r = E.smootherstep((u - 0.12) / 0.45)
+                z = t + (rise - t) * r
+                spin = -25.0 + 25.0 * r + 22.0 * max(0.0, (u - 0.57) / 0.43)
+                part.user_matrix = E.T((0, 0, z)) @ E.rot_about((0, 0, 1), spin, (0, 0, 0))
+            pa.render()
+            img = pa.screenshot(return_img=True)
+            if not margin_ok(img):
+                self.bad_frames.append((self.writer.n, title))
+            k = min(1.0, f / 4.0)
+            pan = (white * (1 - k) + panel * k).astype(np.uint8) if k < 1.0 else panel
+            fr = self.compose(img, pan, top, bot)
+            self.writer.write(fr)
+            if key and f == int(n * 0.7):
+                Image.fromarray(fr).save(self.out / "keys" / f"{key}.jpg", quality=88)
+        for a in actors:
+            pa.remove_actor(a)
+
+    def run(self):
+        t0 = time.time()
+        k = self.kit
+        boxes = list(k["boxes"].items())
+        vendors = len(boxes)
+        js = summary_for(k)
+        self.card(f"The {k['title'].lower()} kit is {self.n_lines} bought lines from {plural(vendors, 'vendor')}",
+                  ["Each part comes out of its carton with its vendor, part number and BOM price; small parts "
+                   "come out by the bag. Made parts and services are left out."], 3.5)
+        for bi, (vendor, items) in enumerate(boxes):
+            big = [it for it in items if not is_small(it)]
+            small = [it for it in items if is_small(it)]
+            title = (f"{short_vendor(vendor)} sends {len(items)} of the {k['title'].lower()} kit's {self.n_lines} lines "
+                     f"(box {bi + 1} of {vendors})")
+            for j, it in enumerate(big):
+                if it["mesh"]:
+                    m = poly(it["mesh"], CLOSE_BUDGET)
+                    b = m.bounds
+                    it["dims"] = (b[1] - b[0], b[3] - b[2], b[5] - b[4])
+                else:
+                    m = None
+                    it["dims"] = None
+                secs = 1.9 if j == 0 else 1.7
+                self.beat(title, m, panel_part(it), secs, src_text(it["source"]),
+                          key=f"{bi + 1:02d}-{j:02d}" if j == 0 else None)
+                self.done += 1
+                self.lo += (it["lo"] or 0.0) * it["qty"]
+                self.hi += (it["hi"] or 0.0) * it["qty"]
+                self.steps.append(dict(kind="part", box=vendor, id=it["id"], pn=it["pn"], seconds=secs,
+                                       source=it["source"]))
+            pages = [small[i:i + TRAY_ROWS] for i in range(0, len(small), TRAY_ROWS)]
+            for pi, page in enumerate(pages):
+                lay, (tdx, tdy, th) = tray_layout(page)
+                tray = carton(tdx, tdy, th)[0]
+                parts = [tray.copy()]
+                cols = [np.tile((E.hex2rgb(TRAY) * 255).astype(np.uint8), (tray.n_points, 1))]
+                for it, m, x, y in lay:
+                    mm = m.copy()
+                    mm.points = mm.points + np.array([x, y, max(1.5, 0.018 * max(tdx, tdy, th))])
+                    parts.append(mm)
+                    cols.append(np.asarray(m.point_data["rgb"]))
+                tr = parts[0]
+                for p in parts[1:]:
+                    tr = tr.merge(p, merge_points=False)
+                tr.point_data["rgb"] = np.concatenate(cols)
+                secs = max(2.6, 0.55 * len(page))
+                self.beat(title, tr, panel_tray(page, len(pages), pi), secs,
+                          "shapes: cad/library and the CAD models; small parts by the bag",
+                          key=f"{bi + 1:02d}-t{pi}", tray=True)
+                for it in page:
+                    self.done += 1
+                    self.lo += (it["lo"] or 0.0) * it["qty"]
+                    self.hi += (it["hi"] or 0.0) * it["qty"]
+                    self.steps.append(dict(kind="bag", box=vendor, id=it["id"], pn=it["pn"],
+                                           seconds=round(secs / len(page), 2), source=it["source"]))
+            print(f"  [{self.slug}] box {bi + 1}/{vendors} {vendor[:30]:30s} {len(items):3d} lines "
+                  f"({time.time() - t0:.0f} s, {self.writer.n} frames)", flush=True)
+        self.table(js)
+        self.writer.close()
+        res = dict(slug=self.slug, title=k["title"], frames=self.writer.n, seconds=round(self.writer.n / FPS, 1),
+                   render_seconds=round(time.time() - t0), lines=self.n_lines, vendors=vendors,
+                   subtotal_low_usd=round(self.lo, 2), subtotal_high_usd=round(self.hi, 2),
+                   summary_low_usd=js["subtotal_low_usd"], summary_high_usd=js["subtotal_high_usd"],
+                   frames_touching_edge=len(self.bad_frames), touching_edge=self.bad_frames[:20],
+                   truncated_text=sorted(set(TRUNCATED)), steps=self.steps, quick=self.quick)
+        (self.out / "steps.json").write_text(json.dumps(res, indent=1))
+        contact_sheet(self.out)
+        print(f"[{self.slug}] {self.writer.n} frames, {self.writer.n / FPS:.1f} s in {time.time() - t0:.0f} s; "
+              f"{len(self.bad_frames)} frames touch the edge; {len(set(TRUNCATED))} labels shortened", flush=True)
+        return res
+
+    def table(self, js: dict):
+        """Every line laid out on one table, the count and the subtotal."""
+        items = []
+        for vendor, its in self.kit["boxes"].items():
+            small = [it for it in its if is_small(it)]
+            for it in its:
+                if is_small(it):
+                    continue
+                if it["mesh"]:
+                    pts = np.concatenate([m[0] for m in it["mesh"]])
+                    S = float((pts.max(0) - pts.min(0)).max())
+                    R = None if S >= 200.0 else lay_flat(pts)
+                    items.append(poly(it["mesh"], TABLE_BUDGET, R, smooth=False))
+                else:                                  # no model: its closed carton
+                    items.append(carton(160.0, 110.0, 90.0)[0].merge(pv.Box(bounds=(-80, 80, -55, 55, 88.0, 90.0))))
+            for i in range(0, len(small), 24):
+                lay, (tdx, tdy, th) = tray_layout(small[i:i + 24])
+                tray = carton(tdx, tdy, th)[0]
+                tray.point_data["rgb"] = np.tile((E.hex2rgb(TRAY) * 255).astype(np.uint8), (tray.n_points, 1))
+                tr = tray
+                for _, m, x, y in lay:
+                    mm = m.copy()
+                    mm.points = mm.points + np.array([x, y, 2.0])
+                    tr = tr.merge(mm, merge_points=False)
+                items.append(tr)
+        for m in items:
+            if "rgb" not in m.point_data:
+                m.point_data["rgb"] = np.tile((E.hex2rgb(KRAFT) * 255).astype(np.uint8), (m.n_points, 1))
+        # shelf packing, rows left to right, deepest first
+        gap = 40.0
+        dims = [(m.bounds[1] - m.bounds[0], m.bounds[3] - m.bounds[2]) for m in items]
+        area = sum((a + gap) * (b + gap) for a, b in dims)
+        tw = max(max(a for a, _ in dims) + gap, math.sqrt(area * 3.2) * 1.08)
+        order = sorted(range(len(items)), key=lambda i: -dims[i][1])
+        place, x, y, row_d = {}, 0.0, 0.0, 0.0
+        for i in order:
+            a, b = dims[i]
+            if x + a > tw and x > 0:
+                x, y, row_d = 0.0, y - row_d - gap, 0.0
+            place[i] = (x + a / 2, y - b / 2)
+            x += a + gap
+            row_d = max(row_d, b)
+        depth = -(y - row_d)
+        pl = plotter((W, VH))
+        slab = pv.Box(bounds=(-gap * 2, tw + gap, -depth - gap * 2, gap * 2, -25.0, 0.0))
+        pl.add_mesh(slab, color=E.hex2rgb(TABLE), specular=0.05, diffuse=0.9, ambient=0.25)
+        acts = []
+        seq = []                                   # the order the parts appear: box order
+        for i in range(len(items)):
+            m = items[i]
+            px, py = place[i]
+            mm = m.translate((px, py, 0.0), inplace=False)
+            a = pl.add_mesh(mm, scalars="rgb", rgb=True, specular=0.25, diffuse=0.85, ambient=0.2)
+            a.SetVisibility(False)
+            acts.append(a)
+            seq.append(i)
+        pts = np.array([[sx, sy, sz] for sx in (-gap * 2, tw + gap) for sy in (-depth - gap * 2, gap * 2)
+                        for sz in (-25.0, max(m.bounds[5] for m in items))])
+        lo, hi = js["subtotal_low_usd"], js["subtotal_high_usd"]
+        title = (f"The {self.kit['title'].lower()} kit: {self.n_lines} bought lines from "
+                 f"{plural(len(self.kit['boxes']), 'vendor')} cost {money(lo)} to {money(hi)}")
+        d0, d1 = js["price_dates"] if js["price_dates"] else ("?", "?")
+        line1 = f"{self.n_lines} lines: {js['modeled']} drawn, {len(js['not_modeled'])} as closed cartons (no model yet)"
+        line2 = "BOM unit price x qty, priced " + (d0 if d0 == d1 else f"{d0} to {d1}")
+        top, bot = bands(title, line1, line2)
+        n_in, n_hold = self.nf(3.2), self.nf(4.0)
+        shown = 0
+        for f in range(n_in + n_hold):
+            u = min(1.0, f / max(1, n_in - 1))
+            target = int(round(len(seq) * E.smootherstep(u)))
+            while shown < target:
+                acts[seq[shown]].SetVisibility(True)
+                shown += 1
+            el = 60.0 - 15.0 * E.smootherstep(f / (n_in + n_hold - 1))
+            c, pos, d = fit_camera(pts, -90.0, el, W / VH, margin=1.06)
+            set_cam(pl, c, pos, d)
+            pl.render()
+            img = pl.screenshot(return_img=True)
+            if not margin_ok(img):
+                self.bad_frames.append((self.writer.n, "table"))
+            fr = np.empty((H, W, 3), np.uint8)
+            fr[:TOP], fr[TOP:TOP + VH], fr[TOP + VH:] = top, img, bot
+            self.writer.write(fr)
+            if f == n_in + n_hold - 1:
+                Image.fromarray(fr).save(self.out / "keys" / "99-table.jpg", quality=88)
+        pl.clear_actors()
+        pl.window_size = [CW, VH]
+        self.steps.append(dict(kind="table", items=len(items), seconds=round((n_in + n_hold) / FPS, 1),
+                               table_mm=[round(tw), round(depth)]))
+
+
+def short_vendor(v: str) -> str:
+    """The vendor as the title and label name it: the BOM's wording without notes in parentheses or 'authorized'."""
+    v = re.sub(r"\s*\([^)]*\)", "", v).strip()
+    return v.replace(" authorized distributor", " distributor")
+
+
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def src_text(src: str) -> str:
+    """Where the shape on screen comes from, for the bottom band."""
+    if src.startswith("library: "):
+        refs = src[len("library: "):].split(" + ")
+        if len(refs) == 1:
+            return "shape: " + refs[0]
+        return "shapes: cad/library " + ", ".join(r.split("/")[-1] for r in refs)
+    if src.startswith("model: "):
+        return "shape: the CAD model, " + src[len("model: "):]
+    if src.startswith("stock: "):
+        return "shape: a stock block at the BOM's size"
+    if src.startswith("fastener: "):
+        return "shape: a plain ISO fastener at the BOM's size"
+    return "shape: none yet (carton only)"
+
+
+def summary_for(k: dict) -> dict:
+    """Count, subtotal and price dates of one kit (the numbers kit_data.summary() writes to out/kit.json)."""
+    lines = [it for b in k["boxes"].values() for it in b]
+    dates = sorted({it["date"] for it in lines if it["date"]})
+    return dict(lines=len(lines), subtotal_low_usd=round(sum((it["lo"] or 0.0) * it["qty"] for it in lines), 2),
+                subtotal_high_usd=round(sum((it["hi"] or 0.0) * it["qty"] for it in lines), 2),
+                price_dates=[dates[0], dates[-1]] if dates else [], modeled=sum(1 for it in lines if it["mesh"]),
+                not_modeled=[it["id"] for it in lines if not it["mesh"]])
+
+
+def is_small(it) -> bool:
+    if not it["mesh"]:
+        return False
+    s = it.get("size_mm") or 0.0
+    words = it["item"].lower()
+    return s < KD.SMALL_MM or (s < 90.0 and any(w in words for w in SMALL_WORDS))
+
+
+def contact_sheet(out: Path, cols: int = 4, w: int = 480):
+    keys = sorted((out / "keys").glob("*.jpg"))
+    if not keys:
+        return
+    h = int(w * H / W)
+    rows = math.ceil(len(keys) / cols)
+    sheet = Image.new("RGB", (cols * w, rows * h), "white")
+    for i, k in enumerate(keys):
+        sheet.paste(Image.open(k).resize((w, h), Image.LANCZOS), ((i % cols) * w, (i // cols) * h))
+    sheet.save(out / "contact_sheet.jpg", quality=85)
+
+
+def full_cut(data: dict, quick: bool = False):
+    """The full cut: an opening card, every kit clip in order, a closing card with each kit's count and subtotal."""
+    out = HERE / "out" / "full"
+    (out / "keys").mkdir(parents=True, exist_ok=True)
+    rows = []
+    for slug in KD.KITS:
+        s = json.loads((HERE / "out" / slug / "steps.json").read_text())
+        rows.append((s["title"], s["lines"], s["vendors"], s["summary_low_usd"], s["summary_high_usd"]))
+    n = sum(r[1] for r in rows)
+    lo, hi = sum(r[3] for r in rows), sum(r[4] for r in rows)
+    vend = len({v for k in data["kits"].values() for v in k["boxes"]})
+
+    def card_mp4(name, title, body_rows, seconds):
+        im = Image.new("RGB", (W, H), "white")
+        d = ImageDraw.Draw(im)
+        ft, fx = E.font(E.TITLE_PX, True), E.font(PX)
+        y = 200 if len(body_rows) > 3 else 330
+        for ln in E.wrap(title, ft, W - 2 * E.MARGIN - 160):
+            d.text((E.MARGIN + 80, y), ln, font=ft, fill=E.INK)
+            y += E.TITLE_PX + 14
+        y += 40
+        for left, right in body_rows:
+            d.text((E.MARGIN + 80, y), left, font=fx, fill=E.DARK)
+            if right:
+                rw = fx.getlength(right)
+                d.text((W - E.MARGIN - 80 - rw, y), right, font=fx, fill=E.INK)
+            y += PX + 22
+        assert y < H - 110
+        d.text((E.MARGIN, H - E.MARGIN - PX), "RENDER", font=fx, fill=E.GRAY)
+        im.save(out / "keys" / f"{name}.jpg", quality=88)
+        p = out / f"{name}.mp4"
+        w = Writer(p)
+        w.write(np.asarray(im), max(1, int(seconds * FPS)) if not quick else 2)
+        w.close()
+        return p
+
+    a = card_mp4("00-open", f"Every bought part of the instrument, unboxed: {n} BOM lines from {vend} vendors",
+                 [("Five kits: growth, in-situ imaging, indenter, robot cell, control and safety", ""),
+                  ("Prices: the BOM's unit range times the quantity", "")], 4.0)
+    body = [(f"{t}: {ln} lines", f"{money(l_)} to {money(h_)}") for t, ln, _, l_, h_ in rows]
+    body.append((f"All bought parts: {n} lines", f"{money(lo)} to {money(hi)}"))
+    z = card_mp4("99-close", "What the bought parts add up to, by kit", body, 6.0)
+    lst = out / "concat.txt"
+    lst.write_text("".join(f"file '{p}'\n" for p in [a] + [HERE / "out" / s / f"{s}.mp4" for s in KD.KITS] + [z]))
+    mp4 = out / "full.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(mp4)], check=True)
+    secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                 "default=nw=1:nk=1", str(mp4)], capture_output=True, text=True).stdout.strip() or 0)
+    res = dict(slug="full", lines=n, vendors=vend, total_low_usd=round(lo, 2), total_high_usd=round(hi, 2),
+               kits=[dict(title=t, lines=ln, vendors=v, low=l_, high=h_) for t, ln, v, l_, h_ in rows],
+               seconds=round(secs, 1))
+    (out / "steps.json").write_text(json.dumps(res, indent=1))
+    contact_sheet(out)
+    print(f"[full] {secs:.1f} s; {n} lines, {money(lo)} to {money(hi)}", flush=True)
+    return res
+
+
+if __name__ == "__main__":
+    quick = "--quick" in sys.argv
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    data = KD.build()
+    for slug in args or list(KD.KITS):
+        if slug == "full":
+            full_cut(data, quick)
+        else:
+            TRUNCATED.clear()
+            KitClip(slug, data, quick).run()

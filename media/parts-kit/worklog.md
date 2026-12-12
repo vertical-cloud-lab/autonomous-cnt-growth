@@ -1,0 +1,96 @@
+# Work log: ping G (parts kit, threads and markings, the docking gap), 2026-12-12
+
+PR 70, ping G (vcl-bot, approved by Sterling), run started 20:45 UTC with a six-hour box. Branch
+`claude/video-v3-g-kit`, pushed to the hub `claude/video-v3`. Two helper agents worked in their own worktrees on
+`claude/video-v3-g-threads` and `claude/video-v3-g-marks` and were merged in.
+
+## The docking gap (Sterling at 5:58: "13 mm short? Why not fix this?")
+
+- What it was: the plan's stop point. `design/robotics/cad/model.py` set `CHARGER_DOCK` to the room wall minus
+  the station's depth minus a typed 13 mm. The check only asked that the contact strips lie somewhere under the
+  robot, which holds for any stop within about 80 mm.
+- What MiR says:
+  - The robot docks by its contacts: it drives onto the plate until the pads under its front sit on the four
+    contacts, then a CAN handshake over the two inner contacts starts charging (MiRCharge 48V operating guide v1.3,
+    pp. 14 and 17 to 19).
+  - MiR250 Specifications (2023):
+    - p. 1: 25 to 28 mm ground clearance;
+    - p. 4: ±3 mm docking to a VL-marker;
+    - p. 5: 2,800 mm free in front of a charger, up to 44 s to dock and 8 s to undock;
+    - p. 7: 700 and 350 mm from the marker to walls on the right and left;
+    - p. 8: 550 mm free at each side.
+- A second error found on the way: the cell drew the station as a box with its plate centered. MiR's plate is
+  192 mm right of the unit's center (the library model, from MiR's Fig. 4.1).
+- Changed:
+  - `dock.py` (new) holds MiR's numbers with their pages, works out the docked pose from the pads centered on the
+    short CAN strips, and checks the pose.
+  - `model.py`: `charger_dock_x()`, and `CHARGER_UNIT_Y` = 1302 mm.
+  - `cell.py`: the station is the library model.
+  - `plan.py`: MiR's docking and undocking times.
+  - `run.py` and `report.py`: the new check and its row.
+  - `run_faults.py`: the new faults `pads` and `centered`.
+  - `render.py`: the step wording, the new title, and a 5 s top view of the pads on the contacts at the end of the
+    charging-spot clip.
+  - Decision: DEC-716 (agent-proposed).
+- Result:
+  - The pads sit 5.4 mm inside each strip, and 2.4 mm inside at MiR's worst error.
+  - The bumper is 12.6 mm from the face (9.6 mm at worst).
+  - MiR's free spaces are clear.
+  - The plate (23 mm with its contacts) is under the 25 mm clearance.
+  - S4 takes 72.2 s (was 38.0 s) and S1 122.1 s (was 118.9 s).
+  - The full run passes: exact check 0 failing pairs (S4's closest approach is 12.4 mm), MuJoCo carrier slip at
+    most 0.41 mm, and 8 of 8 routes.
+
+### What failed, and how it was fixed
+
+1. The first full re-run had 24 failing pairs. The new `charging_plate` item had collisions on, and the robot's
+   collision shape is its convex hull, which reaches the floor between the wheels. The robot drives over the plate
+   by design, so the plate is now left out of the collision check like the floor. `dock.check()` tests the real
+   rule instead: the plate's top (23 mm) under the MiR250's 25 mm ground clearance.
+2. The log looked stalled. `check.run()` prints without flushing, so the log showed nothing for 10 minutes while
+   the exact check ran. Its child processes had already finished. The output (`build/mjcf` being written) was the
+   tell.
+3. Rebase onto ping F's layout work. It conflicted in `run_faults.py`. Both sides were kept: F's `OUT` for the
+   lab layout, and this run's nine faults.
+4. The first push was rejected because the hub had moved. I fetched, rebased again, moved the main checkout's
+   branch to the rebased commit (`git reset --keep`) and pushed.
+
+## The parts kit (Sterling at 7:56)
+
+- `kit_data.py`:
+  - Every bought line goes into five kits by BOM module, one box per vendor.
+  - Shapes come from library reconstructions (vendor CAD off), stock blocks, plain ISO fasteners, or the subsystem
+    models' parts.
+  - A line with no shape is a closed carton.
+  - The counts and subtotals are checked against `bom/cost.md`.
+- `kit_render.py`:
+  - Ping B's frame layout.
+  - Each part comes out of its carton with a label at 48 px or more; small parts come out by the bag.
+  - Each kit ends on a table with the count and the subtotal.
+  - Every frame is checked for a white margin, so no subject is cropped.
+- `check_clips.py`: checks frames, lengths and counts against `bom/cost.md`.
+
+### What failed, and how it was fixed
+
+1. The first data pass mapped screws to their host parts. The BOM's `cad_part` names the part a screw
+   fastens, so R5a's M4 screws showed as the camera bracket. Fastener lines now take a plain ISO screw at the BOM's
+   size, or one solid of a fastener set. They never take their host part.
+2. The robot cell kit had 25 of 30 lines without shapes:
+   - R1 and R2 name model parts that the meshcache robotics model doesn't have; they are now library composites
+     (MiR250, ER-FLEX top module, UR12e-1300; Hand-E and coupling);
+   - the stock lines are now blocks at the BOM's size;
+   - the screws are now ISO shapes.
+
+   11 lines stay cartons (cameras, Pi kits, extinguishers, tape, cable, hinges).
+3. One mechanical line too many against `bom/cost.md`. M13b is marked dropped. Dropped lines are now left out,
+   as `bom/rollup.py` does.
+4. Two renders on the machine crashed at the kit table with GLX BadAccess when opening a second window. There is
+   now one plotter per process, resized for the table.
+5. Labels ran long: long vendor names, DigiKey part numbers and the date line. Vendor notes in parentheses are
+   dropped, a part number that doesn't fit at 52 px uses 48 px, and the bottom band was shortened. Shortened text is
+   logged in each `steps.json`.
+
+## Threads and markings
+
+Two helper agents in their own worktrees (see `cad/library/standards/THREADS.md` and `MARKINGS.md`). Their numbers,
+and the fidelity gates re-run on the merged branch, are in the PR report and `V4-HANDOFF.md`.

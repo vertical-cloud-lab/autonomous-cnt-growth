@@ -46,10 +46,10 @@ sample's inverse kinematics is checked.
 |---|---|---|---|
 | Reach | pass | 96 IK solves (hubs, approaches, picks and places); worst position error 0.000 mm; shoulder to wrist at most 877 mm | under 1125 mm (95 % of the upper arm plus forearm, UR12e-1300 kinematics); errors under 0.1 mm and 0.1 deg |
 | Joint limits | pass | smallest margin to a hardware limit 21 deg; fastest joint at 60 % of its limit | UR12e-1300: +/-360 deg (elbow +/-180), 120 deg/s base and shoulder, 180 deg/s elbow and wrists (tech sheet) |
-| Exact collision check | pass | 4,403 of 41,977 samples checked (352,341 distance queries), the rest covered by a continuous bound; 0 failing pairs, 0 unresolved intervals; closest approach S1 2.3, S2 2.3, S3 2.3, S4 12.8 | 1.5 mm between any robot part and anything in the cell (DAL's motion-replay threshold); the carrier may touch only the surface it is set on |
+| Exact collision check | pass | 4,779 of 45,728 samples checked (381,668 distance queries), the rest covered by a continuous bound; 0 failing pairs, 0 unresolved intervals; closest approach S1 2.3, S2 2.3, S3 2.3, S4 12.4 | 1.5 mm between any robot part and anything in the cell (DAL's motion-replay threshold); the carrier may touch only the surface it is set on |
 | Keep-outs (REQ-704) | pass | closest robot part to the growth enclosure: 23 mm (wrist 3, S1); the gas cabinet: 1723 mm (MiR250 base, S1) | growth enclosure 20 mm, gas cabinet 500 mm (REQ-704) |
 | MuJoCo simulation | pass | carrier slip in the fingers at most 0.41 mm; set down within 0.37 mm of the plan; resting in the pod and hotel pockets within 1.76 mm per axis; joint torque at most 9 % of its limit | slip 0.5 mm, set-down 1.0 mm (agent-proposed); in a pocket 2.0 mm per axis (its 1.5 mm clearance plus MuJoCo's contact give); UR12e torque limits 330, 330, 150, 56, 56, 56 N m |
-| Charging spot | pass | docked 13 mm from the MiR Charge 48V; lane 2013 x 780 mm clear; 550 mm free each side; robot over the plate's contacts: yes; charger camera sees the docked robot: yes | MiR: free space in front of and beside the station (550 mm each side, as byu-vcl's warehouse used); gap over 1.5 mm |
+| Charging spot | pass | docked as MiR specifies: the four pads under the robot sit 5.4 mm inside the charger's contact strips (2.4 mm at MiR's worst docking error), the bumper 12.6 mm from the charger (9.6 mm worst); the charging plate's top (about 23 mm) under the robot's 25 mm ground clearance; 2,800 mm free in front; lane 2013 x 780 mm clear; 550 mm free each side; charger camera sees the docked robot: yes | MiR250 Specifications 2023: ground clearance 25 to 28 mm (p. 1), docking +/-3 mm (p. 4), 2,800 mm free in front (p. 5), 550 mm free each side (p. 8); MiRCharge 48V operating guide v1.3: pads on contacts 3 and 6 (pp. 17 to 19); gap over 1.5 mm; worked out in [`dock.py`](dock.py) (DEC-716) |
 | Consumables routes (people) | pass | 8 of 8 routes have a path at the clear width they need (table below) | 711 mm on foot (OSHA 1910.37(a)(3)); 860 mm with a cylinder hand truck (agent-proposed) |
 | Extinguisher distance | pass | farthest walk to an extinguisher 7.0 m | 9.1 m: NFPA 10 Table 6.3.1.1, a 10-B unit in an ordinary Class B hazard |
 | Planted faults | pass | 7 of 7 planted faults caught (table below) | each must make its check fail |
@@ -92,6 +92,20 @@ planted faults) are in [`out/checks.md`](out/checks.md); the raw numbers in [`ou
    stays within 1.8 mm of its pocket's center along each axis (1.5 mm clearance per side), and the V-notch
    re-centers it at the next pick. The set-down limit (1 mm) now applies for the first second after release and
    throughout on the flat pads of the growth tray and the seat.
+7. **Docking (PR 70, ping G):** the v3 video showed the MiR250 stopping 13 mm short of its charger. The 13 mm
+   was a stop point typed into the robotics model, and the old check passed for any stop that left the contacts
+   somewhere under the robot (about 80 mm of play). The cell also drew the charger with its plate centered, while
+   MiR's plate sits 192 mm right of the charger's center, so the drawn robot stood beside the real plate.
+   [`dock.py`](dock.py) now places the robot as MiR defines docking: its four pads, which move up and down (MiR250 User
+   Guide 2.1, pp. 21 and 110) rest on the plate's four contacts (MiRCharge 48V guide, pp. 17 to 19), at least
+   2.4 mm inside each strip even at MiR's +/-3 mm docking error. That stop leaves the bumper 12.6 mm from the
+   charger's face; closing the gap to 0 would push the pads 7.2 mm off the short strips. The charger's center moved
+   to y = 1302 mm so its plate lies under the robot's centerline (y = 1110 mm). S4 now takes MiR's 44 s to dock and
+   S1 its 8 s to undock. The first full re-run then had 24 failing pairs: the new plate counted as an obstacle,
+   and the robot's convex hull reaches the floor. The robot drives over the plate by design, so the plate is out
+   of the collision check, and the dock check instead tests that the plate's top stays under the robot's 25 mm
+   ground clearance (MiR250 Specifications, p. 1). Two new planted faults check the fix: `pads` (the robot stops
+   10 mm short) and `centered` (the charger back where it was).
 
 ## Consumables and transfers
 
@@ -154,8 +168,10 @@ render's decimation); MuJoCo renders through software EGL (`libegl1 libegl-mesa0
 - The four sequences are the ones Sterling listed; the full sample path also visits the balance (before and after
   growth), which these sequences skip, so REQ-708's 15 minutes per sample is not checked here.
 - The pod and hotel lids open and close as station events (2 s), not arm motions; what opens them is open.
-- The plan docks exactly. MiR docks within +/-3 mm and +/-0.5 deg; the wrist D405 reads each station's AprilTag
-  and corrects the hand-off (POC-702, DEC-705).
+- The plan docks exactly. MiR docks within +/-3 mm and +/-0.5 deg: the dock check allows for the 3 mm (the pads
+  keep 2.4 mm on their contacts), and at the stations the wrist D405 reads each station's AprilTag and corrects the
+  hand-off (POC-702, DEC-705). The charging plate's 22 mm height is an estimate from MiR's drawings; if it is over
+  24 mm the robot's underside would touch it, and the dock check fails.
 - MuJoCo measures convex hulls, so its clearances are conservative; the exact check is the authority. Its soft
   contacts let a resting carrier creep during drives (bounded by the pocket walls here); the growth tray's and the
   seat's locating features are not drawn yet, so there the carrier rests on flat pads.
