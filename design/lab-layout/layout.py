@@ -61,7 +61,13 @@ RULES = {
     "vl_wall_left": (500.0, "MiR250 Specifications: minimum space to an adjacent wall for a VL-marker, 500 mm to "
                             "the left (read as from the marker's docking axis; to confirm with MiR)"),
     "vl_wall_right": (450.0, "MiR250 Specifications: ... 450 mm to the right"),
-    "charger_side": (550.0, "MiR250 Specifications: minimum space around MiR Charge 48V, 550 mm to the sides"),
+    "charger_side": (550.0, "MiR250 Specifications p. 8: minimum space around MiR Charge 48V, 550 mm to the sides"),
+    "charger_front": (2800.0, "MiR250 Specifications p. 5: minimum space required in front of chargers, default "
+                              "footprint and SICK safety configuration (read as dock.py does: the unit's width plus "
+                              "550 mm each side, from its face; design/robotics/cell/dock.py, ping G)"),
+    "charger_wall_right": (700.0, "MiR250 Specifications p. 7: a charging station's marker 700 mm from an adjacent "
+                                  "wall to its right"),
+    "charger_wall_left": (350.0, "MiR250 Specifications p. 7: 350 mm to the left of the marker"),
     "lane_len": (1850.0, "agent-proposed: the lane starts where the VL-marker's 2,400 mm front zone starts "
                          "(2,400 - 550 mm from the marker's apex to the docked robot's center)"),
     "lane_clear": (50.0, "agent-proposed: the base's footprint keeps 50 mm from fixed things while it docks at "
@@ -88,8 +94,13 @@ ROBOT = dict(length=800.0, width=580.0, arm_x=-247.0, apex=550.0)
 # y along its width; the L-leg is the long side (-y), which falls on the docked robot's left (yaw = heading + 180)
 VL_X = (-40.0, 76.6)
 VL_Y = (-479.9, 130.7)
-CHG = dict(depth=179.0, width=622.0, plate_total=487.0, plate_w=212.0, height=345.0)
-CHARGER_GAP = 13.0  # ping A's docked gap to the wall unit; the parts-kit run's dock fix changes it (rebase)
+# MiR Charge 48V (cad/library mobile-industrial-robots/mir-charge-48v, as design/robotics/cad/model.py reads it): the
+# charging plate is plate_y = 192 mm right of the unit's center (MiR's Fig. 4.1), so on the east wall the unit's center
+# is 192 mm north of the docking line; v_apex_y: the VL-marker's apex 125 mm left of the unit's center
+CHG = dict(depth=179.0, width=622.0, plate_total=487.0, plate_w=212.0, height=345.0, plate_y=192.0, v_apex_y=-125.0)
+# the docked bumper's gap to the unit's face: 12.6 mm, from the robot's four pads centered on the plate's short (CAN)
+# contact strips (design/robotics/cell/dock.py and model.charger_dock_x, ping G's fix, DEC-716; it was 13 mm typed in)
+CHARGER_GAP = 12.6
 
 
 def rect(x0, y0, x1, y1):
@@ -161,11 +172,20 @@ def straight(p0, p1, h, step=120.0):
     return [(p0[0] + (p1[0] - p0[0]) * k / n, p0[1] + (p1[1] - p0[1]) * k / n, h) for k in range(1, n + 1)]
 
 
+def hub_points(hub):
+    """A trip's turn spots as a list of (x, y): hub is one spot (x, y), a sequence of spots, or None."""
+    if hub is None:
+        return []
+    if len(hub) == 2 and not hasattr(hub[0], "__len__"):
+        return [(float(hub[0]), float(hub[1]))]
+    return [(float(q[0]), float(q[1])) for q in hub]
+
+
 def drive_poses(dock_a, entry_a, dock_b, entry_b, hub):
-    """model.py's drive_poses with the hub given per trip (lab layout: a turn spot or the next entry)."""
+    """model.py's drive_poses with the turn spots given per trip (lab layout: one or two spots, or the next entry)."""
     out = lane(entry_a, dock_a, reverse=True)[1:]
     x, y, h = entry_a
-    for (lx, ly) in (hub, (entry_b[0], entry_b[1])):
+    for (lx, ly) in hub_points(hub) + [(entry_b[0], entry_b[1])]:
         if math.dist((x, y), (lx, ly)) < 1:
             continue
         hd = math.degrees(math.atan2(ly - y, lx - x))
@@ -214,6 +234,7 @@ class Plan:
     door: tuple = (0.0, 0.0)
     hood: dict = field(default_factory=dict)
     panel: dict = field(default_factory=dict)
+    charger: dict = field(default_factory=dict)
     zones: dict = field(default_factory=dict)       # named clearance zones (not obstacles)
     trips: list = field(default_factory=list)       # (from, to, hub, poses)
     notes: list = field(default_factory=list)
@@ -235,6 +256,10 @@ DEFAULTS = dict(
     hood_x=0.0,       # hood in the north-west corner, the dead end farthest from the door
     gas_dx=45.0,      # gas cabinet this far east of the growth module's VL-marker
     panel_y=600.0,    # safety panel on the east wall, south of the charger's side space
+    y_ch=2000.0,      # the charger's docking line, 400 mm south of the travel line: MiR's 2,800 mm in front of the
+                      # charger (unit width plus 550 mm each side) then clears the growth VL-marker (y >= 3,179) and
+                      # the panel (y <= 1,210); on the travel line (2,400) it covered 274 mm of the growth marker
+    hood=True,        # False: the tidy-room option, no hood on the robot's side of the room (check_layout --search)
 )
 
 STATION_FACE_GAP = dict(hotel=R["vl_wall_left"] - ROBOT["width"] / 2, balance=R["vl_wall_left"] - ROBOT["width"] / 2,
@@ -274,10 +299,11 @@ def build(p=None) -> Plan:
     # hood on its base cabinet against the north wall, in the north-west corner
     hood, base = PRODUCTS["hood"], PRODUCTS["hood_base"]
     hx = p["hood_x"]
-    F["hood"] = Fixture("hood", rect(hx, W - hood["d"], hx + hood["w"], W), "floor", (0, base["h"] + hood["h"]),
-                        "Fume hood: Labconco XStream 4 ft on a 48 in. base cabinet")
-    pl.hood = dict(x0=hx, x1=hx + hood["w"], face_y=W - hood["d"])
-    pl.zones["hood_face"] = rect(hx, W - hood["d"] - R["hood_face"], hx + hood["w"], W - hood["d"])
+    if p["hood"]:
+        F["hood"] = Fixture("hood", rect(hx, W - hood["d"], hx + hood["w"], W), "floor", (0, base["h"] + hood["h"]),
+                            "Fume hood: Labconco XStream 4 ft on a 48 in. base cabinet")
+        pl.hood = dict(x0=hx, x1=hx + hood["w"], face_y=W - hood["d"])
+        pl.zones["hood_face"] = rect(hx, W - hood["d"] - R["hood_face"], hx + hood["w"], W - hood["d"])
     # gas cabinet (1179F, 1016 x 516) against the north wall, east of the growth module's VL-marker
     vg = marker_poly(pl.docks["growth"]).bounds
     gx = vg[2] + p["gas_dx"]
@@ -293,13 +319,19 @@ def build(p=None) -> Plan:
         F["vl_" + n] = Fixture("vl_" + n, marker_poly(d), "marker", (0, 300.0), f"VL-marker ({n})", n)
     # --- charger on the east wall, on the travel line ------------------------------------------------------------
     ych = p.get("y_ch", yc)
-    F["charger"] = Fixture("charger", rect(L - CHG["depth"], ych - CHG["width"] / 2, L, ych + CHG["width"] / 2),
+    uy = ych + CHG["plate_y"]                     # the wall unit's center (the plate is on the docking line)
+    F["charger"] = Fixture("charger", rect(L - CHG["depth"], uy - CHG["width"] / 2, L, uy + CHG["width"] / 2),
                            "floor", (0, CHG["height"]), "MiR Charge 48V")
     pl.docks["charger"] = (L - CHG["depth"] - CHARGER_GAP - ROBOT["length"] / 2, ych, 0.0)
     pl.entries["charger"] = (pl.docks["charger"][0] - 1200.0, ych, 0.0)
+    # MiR's free spaces, as dock.py checks them: the sides beside the unit over the plate's depth, the front from the
+    # unit's face, and the marker's distances to the side walls
     pl.zones["charger_sides"] = unary_union([
-        rect(L - 1000.0, ych + CHG["width"] / 2, L, ych + CHG["width"] / 2 + R["charger_side"]),
-        rect(L - 1000.0, ych - CHG["width"] / 2 - R["charger_side"], L, ych - CHG["width"] / 2)])
+        rect(L - CHG["plate_total"], uy + CHG["width"] / 2, L, uy + CHG["width"] / 2 + R["charger_side"]),
+        rect(L - CHG["plate_total"], uy - CHG["width"] / 2 - R["charger_side"], L, uy - CHG["width"] / 2)])
+    pl.zones["charger_front"] = rect(L - CHG["depth"] - R["charger_front"], uy - CHG["width"] / 2 - R["charger_side"],
+                                     L - CHG["depth"], uy + CHG["width"] / 2 + R["charger_side"])
+    pl.charger = dict(unit_y=uy, marker_y=uy - CHG["v_apex_y"])
     # --- door, extinguisher, panel, consumables, waste ----------------------------------------------------------
     pl.door = (p["door_x"], p["door_x"] + 915.0)
     pl.zones["door_landing"] = rect(pl.door[0], 0, pl.door[1], 1000.0)
@@ -338,8 +370,26 @@ def free_circle(pl, c, r, skip=()):
     return True, ""
 
 
+def legs_free(pl, ea, hub, eb):
+    """MiR's 1,450 mm operational corridor (flat ends, as check_layout.py tests it) free along each open-floor leg
+    entry -> hub -> entry."""
+    pts = [tuple(ea[:2])] + [q for q in hub_points(hub) if math.dist(q, ea[:2]) > 1 and math.dist(q, eb[:2]) > 1] \
+        + [tuple(eb[:2])]
+    room = rect(0, 0, pl.L, pl.W).buffer(1.0)
+    obs = pl.obstacles()
+    for p0, p1 in zip(pts[:-1], pts[1:]):
+        if math.dist(p0, p1) <= 1:
+            continue
+        corr = LineString([p0, p1]).buffer(R["mir_corridor"] / 2, cap_style=2)
+        if not room.contains(corr) or any(f.poly.intersects(corr) for f in obs):
+            return False
+    return True
+
+
 def plan_trips(pl, spots=None):
-    """For each trip pick the hub (turn spot) whose in-place turns all have MiR's 1,800 mm pivot circle free."""
+    """For each trip pick the hub (turn spot) whose in-place turns all have MiR's 1,800 mm pivot circle free and whose
+    open-floor legs have MiR's 1,450 mm corridor free (the corridor test was added when the charger's docking line left
+    the travel line, ping G's dock rules; before that every leg ran along the travel line)."""
     spots = spots if spots is not None else [(x, pl.yc) for x in np.arange(900.0, pl.L - 900.0 + 1, 50.0)]
     pl.trips = []
     ok_all = True
@@ -350,13 +400,27 @@ def plan_trips(pl, spots=None):
             poses = drive_poses(da, ea, db, eb, hub)
             pv = pivots(poses)
             bad = [c for c in pv if not free_circle(pl, c, R["mir_pivot"] / 2)[0]]
-            if bad:
+            if bad or not legs_free(pl, ea, hub, eb):
                 continue
             length = sum(math.dist(p0[:2], p1[:2]) for p0, p1 in zip(poses[:-1], poses[1:]))
             if best is None or length < best[0] - 1.0:
                 best = (length, hub, poses)
             if hub in ((eb[0], eb[1]), (ea[0], ea[1])):
                 break           # a direct drive is the shortest when it works
+        if best is None:
+            # two turn spots (a trip that must turn around on the travel line and then leave it: the charger's docking
+            # line is south of the travel line). Spots whose pivot circle is free, 100 mm apart; legs tested first
+            free = [q for q in spots[::2] if free_circle(pl, q, R["mir_pivot"] / 2)[0]]
+            for s1 in free:
+                for s2 in free:
+                    if math.dist(s1, s2) < 1 or not legs_free(pl, ea, (s1, s2), eb):
+                        continue
+                    poses = drive_poses(da, ea, db, eb, (s1, s2))
+                    if any(not free_circle(pl, c, R["mir_pivot"] / 2)[0] for c in pivots(poses)):
+                        continue
+                    length = sum(math.dist(p0[:2], p1[:2]) for p0, p1 in zip(poses[:-1], poses[1:]))
+                    if best is None or length < best[0] - 1.0:
+                        best = (length, (tuple(s1), tuple(s2)), poses)
         if best is None:
             ok_all = False
             pl.trips.append((a, b, None, drive_poses(da, ea, db, eb, (eb[0], eb[1]))))

@@ -649,9 +649,6 @@ OVERVIEW_LABELS = [((2400.0, 4500.0, 1900.0), "Growth module"),
                    ((220.0, 1260.0, 460.0), "Sealed CNT waste"),
                    ((5150.0, 120.0, 900.0), "Amerex 330 CO₂, 10 lb"),
                    ((4550.0, 0.0, 1900.0), "Exit door, swinging out")]
-if CM_LAYOUT == "lab":      # the lab layout's shots, tool names and labels (design/lab-layout/lab_cell.py)
-    import cell as _cm
-    _cm.LAB.patch_render(sys.modules[__name__])
 
 
 def _setup(kind):
@@ -789,7 +786,7 @@ def encode(clip, fps=FPS):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(d / "%05d.jpg"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
                     "-movflags", "+faststart", str(out)], check=True)
-    print(f"{out.relative_to(HERE)}: {len(files)} frames, {len(files) / fps:.1f} s, "
+    print(f"{os.path.relpath(out, HERE)}: {len(files)} frames, {len(files) / fps:.1f} s, "
           f"{out.stat().st_size / 1e6:.1f} MB")
     return out
 
@@ -808,7 +805,7 @@ def contact_sheet(clip, n=12, cols=4):
     out = OUT / "clips" / f"{clip}_sheet.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out, quality=88)
-    print(out.relative_to(HERE))
+    print(os.path.relpath(out, HERE))
     return out
 
 
@@ -852,6 +849,13 @@ def main() -> int:
     elif a.cmd == "stills":
         stills(a.kind)
     return 0
+
+
+# the lab layout's shots, tool names, labels, titles and overview (design/lab-layout/lab_cell.py), patched after every
+# definition above so its replacements stick
+if CM_LAYOUT == "lab":
+    import cell as _cm
+    _cm.LAB.patch_render(sys.modules[__name__])
 
 
 if __name__ == "__main__":
