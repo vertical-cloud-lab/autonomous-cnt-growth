@@ -2532,5 +2532,19 @@
   "numpy": "2.5.5",
   "scipy": "1.18.1"
  },
- "seconds": 498.0
+ "seconds": 498.0,
+ "screens_seed0": {
+  "n": 4096,
+  "forest_frac": 0.583984375,
+  "prior": {
+   "spearman_all": 0.7398020622528456,
+   "spearman_forests": 0.6080562805033394,
+   "top10pct_recall": 0.6536585365853659
+  },
+  "calibrated": {
+   "spearman_all": 0.9989315952352454,
+   "spearman_forests": 0.9963662779317188,
+   "top10pct_recall": 0.9536585365853658
+  }
+ }
 }
