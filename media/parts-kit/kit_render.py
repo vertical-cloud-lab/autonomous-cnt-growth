@@ -106,39 +106,71 @@ def bands(title: str, line1: str, line2: str, tag: str = "RENDER") -> tuple[np.n
     return np.asarray(top), np.asarray(bot)
 
 
+def wrap_fit(text: str, sizes: tuple, width: int, max_lines: int, bold: bool):
+    """(font, lines): the text on one line at the largest size in `sizes` that fits; else wrapped at the smallest
+    size, by words, and a word wider than the panel (a long part number) broken after a hyphen or between
+    characters; past `max_lines` the last line is shortened (logged in TRUNCATED)."""
+    for px in sizes:
+        f = E.font(px, bold)
+        if f.getlength(text) <= width:
+            return f, [text]
+    f = E.font(sizes[-1], bold)
+    out = []
+    for word_line in E.wrap(text, f, width):
+        cur = ""
+        for ch in word_line:
+            if cur and f.getlength(cur + ch) > width:
+                k = cur.rfind("-")
+                if k >= len(cur) // 2:
+                    out.append(cur[:k + 1])
+                    cur = cur[k + 1:] + ch
+                else:
+                    out.append(cur)
+                    cur = ch
+            else:
+                cur += ch
+        out.append(cur)
+    out = [ln.strip() for ln in out if ln.strip()]
+    if len(out) > max_lines:
+        out = out[:max_lines - 1] + [fit(" ".join(out[max_lines - 1:]), f, width)]
+    return f, out
+
+
 def panel_part(it) -> np.ndarray:
-    """The label of one line: vendor, part number, what it is, quantity and price, the price's date, the size."""
+    """The label of one line: vendor, part number, what it is, quantity and price, the price's date, the size.
+    Vendor and part number are never shortened: they step down to 48 px, then wrap (a part number after a hyphen);
+    the description takes up to 3 lines."""
     im = Image.new("RGB", (LW, VH), "white")
     d = ImageDraw.Draw(im)
     x, wd = 24, LW - 24 - E.MARGIN
-    fv, fb, fx = E.font(56, True), E.font(52, True), E.font(PX)
-    y = 64
-    d.text((x, y), fit(short_vendor(it["vendor"]), fv, wd), font=fv, fill=E.INK)
-    y += 76
-    pn = it["pn"] or "(no part number)"
-    fpn = fb if fb.getlength(pn) <= wd else E.font(PX, True)
-    d.text((x, y), fit(pn, fpn, wd), font=fpn, fill=E.EMPH)
-    y += 74
-    desc = E.wrap(it["item"], fx, wd)
-    if len(desc) > 2:
-        desc = [desc[0], fit(" ".join(desc[1:]), fx, wd)]
-    for ln in desc:
-        d.text((x, y), ln, font=fx, fill=E.INK)
-        y += PX + 14
-    y += 18
-    d.text((x, y), fit(price_text(it), fx, wd), font=fx, fill=E.INK)
-    y += PX + 14
+    fx = E.font(PX)
+    rows = []                                  # (text, font, color, space after)
+    fv, vl = wrap_fit(short_vendor(it["vendor"]), (56, PX), wd, 2, True)
+    rows += [(ln, fv, E.INK, 14) for ln in vl]
+    fp, pl_ = wrap_fit(it["pn"] or "(no part number)", (52, PX), wd, 3, True)
+    rows[-1] = rows[-1][:3] + (20,)
+    rows += [(ln, fp, E.EMPH, 12) for ln in pl_]
+    rows[-1] = rows[-1][:3] + (24,)
+    _, dl = wrap_fit(it["item"], (PX,), wd, 3, False)
+    rows += [(ln, fx, E.INK, 14) for ln in dl]
+    rows[-1] = rows[-1][:3] + (32,)
+    rows.append((fit(price_text(it), fx, wd), fx, E.INK, 14))
     est = " (estimate)" if "estim" in (it["basis"] or "").lower() else ""
-    d.text((x, y), fit(f"BOM price{est}, {it['date'] or 'no date'}", fx, wd), font=fx, fill=E.DARK)
-    y += PX + 14
+    rows.append((fit(f"BOM price{est}, {it['date'] or 'no date'}", fx, wd), fx, E.DARK, 14))
     if it.get("dims") and " + " in it["source"]:
         n = it["source"].count(" + ") + 1
-        d.text((x, y), f"{n} parts, shown side by side", font=fx, fill=E.GRAY)
+        rows.append((f"{n} parts, shown side by side", fx, E.GRAY, 0))
     elif it.get("dims"):
         a, b, c = it["dims"]
-        d.text((x, y), fit(f"size {a:.0f} x {b:.0f} x {c:.0f} mm", fx, wd), font=fx, fill=E.GRAY)
+        rows.append((fit(f"size {a:.0f} x {b:.0f} x {c:.0f} mm", fx, wd), fx, E.GRAY, 0))
     else:
-        d.text((x, y), "no 3-D model yet: its carton only", font=fx, fill=E.GRAY)
+        rows.append(("no 3-D model yet: its carton only", fx, E.GRAY, 0))
+    height = sum(f.size + gap for _, f, _, gap in rows)
+    y = 64 if height <= VH - 64 - 24 else max(16, (VH - height) // 2)
+    for text, f, color, gap in rows:
+        d.text((x, y), text, font=f, fill=color)
+        y += f.size + gap
+    assert y <= VH, f"label taller than the panel: {it['id']}"
     return np.asarray(im)
 
 
@@ -155,10 +187,11 @@ def panel_tray(page, n_pages, k_page) -> np.ndarray:
     for it in page:
         lo, hi = it["lo"], it["hi"]
         p = "no price" if lo is None else (money(lo) if abs((hi or lo) - lo) < 0.005 else f"{money(lo)}-{money(hi)}")
-        left = f"{it['pn']}"
+        # a line without a catalog number shows its BOM description instead, in ink rather than the part-number blue
+        left = it["pn"] or it["item"]
         right = f"{it['qty']:g} x {p}"
         rw = fx.getlength(right)
-        d.text((x, y), fit(left, fx, int(wd - rw - 24)), font=fx, fill=E.EMPH)
+        d.text((x, y), fit(left, fx, int(wd - rw - 24)), font=fx, fill=E.EMPH if it["pn"] else E.DARK)
         d.text((x + wd - rw, y), right, font=fx, fill=E.INK)
         y += PX + 23
     return np.asarray(im)
