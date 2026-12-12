@@ -36,6 +36,7 @@ features:
   - {feature: "chromel pins on the upper row, alumel on the lower", source: drawing, confidence: high}
   - {feature: "8 pins 0.99 dia with r 0.46 rounded tips, z -1.07 to -13.26, at x +-2.77, +-5.54 (upper row) and +-1.385, +-4.155 (lower row)", source: "Accu-Glass's STEP, measured (issue 48); rows at y +-1.42 (D-sub standard), the STEP's +1.42 and -1.63 in own(cad_true=True)", confidence: high}
   - {feature: "vacuum-side 4-40 jackscrew holes at x +-12.51, 5.84 deep from the recess floor", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "maker's name engraved round the rim (build(markings=True))", source: "Accu-Glass's STEP, measured", confidence: high}
 
 datums:
   seal_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
@@ -49,19 +50,14 @@ joints:
 reconstruction:
   - {feature: "body (flange, groove, hub, vacuum recess and D pocket, jackscrew holes, air-side ears and D shell)", value_mm: "as 100201", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
   - {feature: "thermocouple pins", value_mm: "0.99 dia, r 0.46 tips, z -1.07 to -13.26", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "maker's name on the rim (build(markings=True))", value_mm: "'Accu-Glass Products, Inc.' engraved 0.127 deep (floors on a 54.61 dia cylinder, coaxial), capitals 1.398 tall, baseline at z -0.825, read with the seal face down, centered on the -x side (u -9.09 to 9.20 along the rim); this STEP sets it 0.123 mm further along the text than 100201's (RIM_SHIFT)", source: "Accu-Glass's STEP, measured (every letter's box: 100201's build.py RIM_BOXES)", confidence: "high (depth, height, place, spacing)"}
+  - {feature: "rim lettering's letterforms", value_mm: "Liberation Sans (Arial's metrics) fitted letter by letter to the STEP's boxes; the 't' squeezed to 1.30 tall so its crossbar sits where the STEP's font has it", source: "font fit to the STEP; every point of the STEP's letters within 0.1 mm of ours (the surface gate)", confidence: medium}
 
 fidelity_note: "As for 100201, Accu-Glass's STEP is 14.71 mm deep (the drawing: .59 in.) and sets the pin rows 3.05 mm apart (the D-sub standard: 2.84), so the default keeps the drawing and the standard and the check compares the file with own(cad_true=True); its insert is turned 0.085 deg and 0.04 mm off the flange's axis, split by vendor() (issue 48)."
 fidelity:
   checks:
     - "2026-12-10: envelope and volume against the STEP: depth 14.99 (drawing) vs 14.71 (STEP), 1.9 %; the drawing kept"
   exceptions:
-    - gates: [mating, surface]
-      kinds: [cylinder]
-      d_range: [54.5, 54.7]
-      region: [-27.5, -25.7, -9.1, 9.1, -2.3, -0.5]
-      what: the lettering engraved on the flange's rim
-      kind: cosmetic
-      reason: the STEP engraves the part number and maker's name 0.13 mm deep into the rim (letter floors on a 54.61 dia cylinder, letter walls as small planes and B-splines); the model draws the plain rim
 
 vendor_cad:
   terms: the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed
@@ -70,6 +66,6 @@ vendor_cad:
     url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100791_agp_3.zip
     sha256: e48ec203df622751c4e5e2a1d00cab033ccad92a6e4cc402cb0ea256cdd3eb38
     member: 100791 AGP.stp
-    build_kwargs: {cad_true: true}
+    build_kwargs: {cad_true: true, markings: true}
     fidelity_only: "as for 100201: the STEP is 14.71 mm deep against the drawing's .59 in. (14.99) and sets the lower pin row 3.05 mm from the upper (the D-sub standard and the 100330 cable's sockets: 2.84); the default keeps the drawing and the standard, and the check compares the file with own(cad_true=True)"
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
