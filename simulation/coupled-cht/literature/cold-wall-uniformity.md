@@ -1,9 +1,10 @@
 # Substrate temperature uniformity and heater-to-substrate offset in cold-wall CVD
 
 Sterling asked whether a temperature difference across the substrate is simply typical of CNT growth in cold-wall
-reactors. Our coupled heat-transfer models put the 20 mm Si coupon, on a quartz carrier over the 1 in. HeatWave
-102746 button heater, 63 to 171 K below the heater thermocouple, with 20 to 170 K across the coupon (about 11 K with
-a 2 in. button and a SiC carrier). This survey collects published measurements, then simulations and vendor
+reactors. Our models put the 20 mm Si coupon, on a quartz carrier over the 1 in. HeatWave 102746 button heater, 63
+to 171 K below the heater thermocouple (run 1 and ping C's thermal figures). The coupled 3D model of this folder
+gives 60 K between the coupon's center and its corners in BYU recipe A at a 950 °C set point (55 K in run 1's
+H2/Ar recipe), 41 K on a SiC carrier, and 32 K with a 2 in. button under the SiC carrier (out/uniform_zone_summary.csv). This survey collects published measurements, then simulations and vendor
 specifications, of the spread across the substrate and of the offset between the heater's sensor and the
 substrate surface.
 
@@ -63,7 +64,8 @@ case.
 Spreads: the one CNT heat-transfer model keeps a 10 mm chip within a few kelvin ([Aurenzi2025](https://doi.org/10.1021/acs.iecr.5c04214)); heater stages are
 specified at ±3 K over 4 in. at 800 °C in UHV ([DCAManipulator](https://dca.fi/products/components/substrate-manipulator/)) or ±1 %, about ±8 K, at 800 °C
 ([CVDEquipPECVD200](https://www.cvdequipment.com/DOCs/Systems/CVD/PECVD-FINAL.pdf)); groups that saw center-to-edge forest differences changed the hardware ([NajafTomaraei2025](https://doi.org/10.1021/acs.iecr.4c03787),
-[Meshot2020](https://doi.org/10.1016/j.carbon.2019.12.023)). Our 20 to 170 K is far outside these.
+[Meshot2020](https://doi.org/10.1016/j.carbon.2019.12.023)). Our 32 to 60 K across a 20 mm coupon is far outside these; the middle 8 to 11 mm
+square stays within ±5 K.
 
 Fixes used: a heater larger than the substrate ([HeatWaveTB212](https://www.cathode.com/pdf/tb-212%20specifying%20heaters.pdf)), a better holder ([NajafTomaraei2025](https://doi.org/10.1021/acs.iecr.4c03787)), heaters
 above and below the wafer ([Meshot2020](https://doi.org/10.1016/j.carbon.2019.12.023)), a cover over the sample during anneal ([Dee2015](http://hdl.handle.net/1721.1/101328)), and calibration in place,

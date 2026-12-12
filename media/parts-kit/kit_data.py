@@ -52,7 +52,7 @@ KITS = OrderedDict([          # kit slug -> (title, BOM modules, meshcache model
     ("mechanical", ("Custom at-line indenter", ["mechanical"], ["mechanical"])),
     ("robotics", ("Robot cell", ["robotics"], ["robotics"])),
     ("control-safety", ("Control and safety", ["control", "safety"], ["safety"])),
-    ("metrology", ("Thickness station and benches", ["metrology", "lab-layout"], [])),
+    ("metrology", ("Thickness station and benches", ["metrology", "lab-layout"], ["metrology"])),
 ])
 MADE = {"BYU shop", "BYU machine shop"}
 COMPOSITES = {   # one BOM line, several library parts (shown side by side, as they ship)
@@ -119,6 +119,11 @@ def library_color(text: str) -> str:
     return "#b8bcc2"
 
 
+def is_service(r) -> bool:
+    """A service, not a part: ids X* (as bom/rollup.py counts them) and send-out measurements (MTR15's RBS)."""
+    return r["id"].startswith("X") or "send-out service" in r["item"].lower()
+
+
 def bought_lines() -> list[dict]:
     rows = list(csv.DictReader(open(ROOT / "bom" / "bom.csv")))
     out = []
@@ -127,7 +132,7 @@ def bought_lines() -> list[dict]:
             q = float(r["qty"] or 0)
         except ValueError:
             q = 0.0
-        if q <= 0 or r["id"].startswith("X") or r["status"].strip() == "dropped":
+        if q <= 0 or is_service(r) or r["status"].strip() == "dropped":
             continue                       # services, options and dropped lines (as bom/rollup.py counts them)
         if r["vendor"].strip() in MADE:
             continue
@@ -353,6 +358,12 @@ def model_mesh(models: list, names: list, first_solid: bool = False) -> list:
     """[(points, triangles, color)] for the first named part and every other named part next to it (one instance:
     'viewport_cam; window_cam; viewport_bl; window_bl' gives the camera-side viewport and its window)."""
     import meshcache
+    if "metrology" not in meshcache.MODELS:
+        # the thickness station (metrology/cad/station.py) is not in the shared mesh cache's list yet; registered
+        # here so design/build-animations/meshcache.py stays as ping B left it (same part format as the others)
+        def _metrology():
+            return meshcache._load(meshcache.ROOT / "metrology/cad/station.py", "metrology_station").build()
+        meshcache.MODELS["metrology"] = ("metrology/cad/station.py", _metrology)
     found = []
     for nm in names:
         for mod in models:
@@ -488,7 +499,7 @@ def excluded() -> dict:
             q = 0.0
         if q <= 0 or r["id"] in bought or r["status"].strip() == "dropped":
             continue
-        why = ("service" if r["id"].startswith("X") else "made in the BYU shop" if r["vendor"].strip() in MADE
+        why = ("service" if is_service(r) else "made in the BYU shop" if r["vendor"].strip() in MADE
                else "drawn part, no catalog number")
         lo, hi = price(r)
         m = out.setdefault(r["module"], dict(lines=0, low_usd=0.0, high_usd=0.0, items=[]))

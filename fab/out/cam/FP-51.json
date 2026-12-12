@@ -1,0 +1,137 @@
+{
+ "pid": "FP-51",
+ "name": "Push pad",
+ "process": "lathe+mill",
+ "mat": "304",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "bbox": [
+  -14.0,
+  14.0,
+  -14.0,
+  14.0,
+  0.0,
+  24.8
+ ],
+ "volume": 9735.76,
+ "setups": [
+  {
+   "setup": "FP-51_B",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -18.545,
+    -18.539,
+    0.124,
+    37.09,
+    37.078,
+    24.552
+   ],
+   "gcode": "gcode/FP-51_B.ngc",
+   "ops": [
+    {
+     "label": "Outside, adaptive, z 24.80 to 0.00",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 2430,
+     "feed_mm_min": 166.6,
+     "kind": "outline",
+     "safe_z": 27.676,
+     "freecad_cycle_time": "00:57:34",
+     "commands": 5654,
+     "cut_min": 52.07,
+     "rapid_min": 0.03
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 52.07,
+   "rapid_min": 0.03,
+   "total_min": 52.1
+  }
+ ],
+ "holes": [
+  {
+   "d": 12.8,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 20.8,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "silhouette_vs_disc": [
+  776.3,
+  1080.4
+ ],
+ "mill_outline_on": "+Z",
+ "stock_part": [
+  -18.545,
+  18.545,
+  -18.539,
+  18.539,
+  0.124,
+  24.676
+ ],
+ "plate": false,
+ "stock": "304 round bar 1-1/2 in. (M29; the 28 mm square flange's corners reach 18.5 mm)",
+ "lathe_holes": [
+  {
+   "d": 12.8,
+   "depth": 20.8,
+   "z": [
+    0.0,
+    20.800000000000068
+   ],
+   "thread": null
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T3": {
+   "name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+   "shape": "endmill",
+   "d": 6.35,
+   "flutes": 3,
+   "rpm": 8100,
+   "ipt": 0.0015,
+   "length": 38.0,
+   "edge": 25.4
+  }
+ }
+}

@@ -21,11 +21,13 @@
   "rendered_from": "083a02a"
  },
  "S4_cad": {
-  "id": "L0cCT5QiIFY",
-  "url": "https://youtu.be/L0cCT5QiIFY",
+  "id": "-dZWbfJg10s",
+  "url": "https://youtu.be/-dZWbfJg10s",
   "privacy": "unlisted",
   "source": "out/clips/S4_cad.mp4 (not committed)",
-  "rendered_from": "083a02a"
+  "rendered_from": "9583ab4",
+  "replaces": "L0cCT5QiIFY",
+  "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
  "overview_cad": {
   "id": "91M_zJVZ8vA",
@@ -35,11 +37,13 @@
   "rendered_from": "083a02a"
  },
  "dock_cad": {
-  "id": "jo1m4t74Cc4",
-  "url": "https://youtu.be/jo1m4t74Cc4",
+  "id": "Swgyo0bvYxo",
+  "url": "https://youtu.be/Swgyo0bvYxo",
   "privacy": "unlisted",
   "source": "out/clips/dock_cad.mp4 (not committed)",
-  "rendered_from": "083a02a"
+  "rendered_from": "9583ab4",
+  "replaces": "jo1m4t74Cc4",
+  "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
  "S1_mujoco": {
   "id": "9RyVLT_7mhc",
@@ -63,11 +67,13 @@
   "rendered_from": "083a02a"
  },
  "S4_mujoco": {
-  "id": "YX3vpsXdJuQ",
-  "url": "https://youtu.be/YX3vpsXdJuQ",
+  "id": "FRqHgCk-jbk",
+  "url": "https://youtu.be/FRqHgCk-jbk",
   "privacy": "unlisted",
   "source": "out/clips/S4_mujoco.mp4 (not committed)",
-  "rendered_from": "083a02a"
+  "rendered_from": "9583ab4",
+  "replaces": "YX3vpsXdJuQ",
+  "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
  "dock_mujoco": {
   "id": "U1FC4qTf4gE",

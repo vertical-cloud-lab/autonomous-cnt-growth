@@ -1,0 +1,30 @@
+{
+ "run": "heatup_h2ar60",
+ "seconds": 24.0,
+ "fps": 30,
+ "frames": 721,
+ "t_end_s": 900.0,
+ "src_section": "h2ar60_950_coarse",
+ "speed": "37.5 x real time",
+ "blending": "linear in time between outputs",
+ "solid_frames": 15,
+ "gas_frames": 16,
+ "solid_nodes_in_slab": 8034,
+ "gas_cells_in_slab": 59901,
+ "checks": {
+  "frame_0": "pass",
+  "frame_720": "pass"
+ },
+ "mp4": "out/clips/heatup_h2ar60/heatup_h2ar60.mp4",
+ "sources": [
+  "out/coupled/heatup_h2ar60.json",
+  "<runs>/heatup_h2ar60/solid/solid.frd",
+  "<runs>/heatup_h2ar60/fluid/<time>/T"
+ ],
+ "youtube": {
+  "id": "OHe7TkZMkos",
+  "privacy": "unlisted",
+  "uploaded_utc": "2026-12-12T22:51Z",
+  "title": "CNT growth cell heat-up, coupled both ways: OpenFOAM gas + CalculiX solids (simulated)"
+ }
+}

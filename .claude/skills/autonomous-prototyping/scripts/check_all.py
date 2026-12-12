@@ -74,6 +74,8 @@ def main() -> int:
         run("BOM", [py, str(SKILLS / "bom-and-sourcing/scripts/bom_check.py"), "bom/bom.csv",
                     "--md", "bom/summary.md"], root, results, a.tail)
     sub_boms = sorted(root.glob("design/*/bom.csv")) + sorted(root.glob("control/bom*.csv"))
+    # the cross-cutting BOMs (electronics, fab shop hours, tools and consumables) are checked the same way
+    sub_boms += [b for b in sorted(root.glob("*/bom-*.csv")) if b not in sub_boms]
     for sb in sub_boms:
         sub = sb.parent.name
         cmd = [py, str(SKILLS / "bom-and-sourcing/scripts/bom_check.py"), str(sb.relative_to(root))]

@@ -1,0 +1,354 @@
+{
+ "pid": "FP-39",
+ "name": "Backlight cap",
+ "process": "mill",
+ "mat": "6061",
+ "frame": [
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  96.0,
+  0.0,
+  45.25,
+  -0.0,
+  30.0
+ ],
+ "volume": 60878.45,
+ "setups": [
+  {
+   "setup": "FP-39_A",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -2.775,
+    -6.0,
+    99.0,
+    50.8,
+    37.0
+   ],
+   "gcode": "gcode/FP-39_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 31.00 to z 30.00",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:03",
+     "commands": 2,
+     "cut_min": 0.0,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Outside, adaptive, z 30.00 to 0.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 7600,
+     "feed_mm_min": 1737.4,
+     "kind": "outline",
+     "safe_z": 34.0,
+     "freecad_cycle_time": "00:07:08",
+     "commands": 4607,
+     "cut_min": 4.18,
+     "rapid_min": 0.19
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 0,
+   "cut_min": 4.18,
+   "rapid_min": 0.19,
+   "total_min": 4.38
+  },
+  {
+   "setup": "FP-39_B",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -48.025,
+    -31.0,
+    99.0,
+    50.8,
+    37.0
+   ],
+   "gcode": "gcode/FP-39_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 6.00 to z 0.00",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:01",
+     "commands": 2,
+     "cut_min": 0.0,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 0.0,
+   "rapid_min": 0.0,
+   "total_min": 0.0
+  },
+  {
+   "setup": "FP-39_C",
+   "up": "+Y",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -31.0,
+    -2.775,
+    99.0,
+    37.0,
+    50.8
+   ],
+   "gcode": "gcode/FP-39_C.ngc",
+   "ops": [
+    {
+     "label": "Face top 48.02 to z 45.25",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:05",
+     "commands": 2,
+     "cut_min": 0.0,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d87.40 at 90.5 -15.0, z 35.25 to -2.72",
+     "tool": 20,
+     "tool_name": "7.40 mm drill, jobber (75 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1215.0,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:09",
+     "commands": 9,
+     "cut_min": 0.03,
+     "rapid_min": 0.02
+    },
+    {
+     "label": "Drill \u00d87.40 at 5.5 -15.0, z 35.25 to -2.72",
+     "tool": 20,
+     "tool_name": "7.40 mm drill, jobber (75 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1215.0,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:06",
+     "commands": 9,
+     "cut_min": 0.03,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Drill \u00d84.50 at 5.5 -15.0, z 45.25 to 33.90",
+     "tool": 21,
+     "tool_name": "4.50 mm drill, jobber (48 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 915.3,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:05",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d84.50 at 90.5 -15.0, z 45.25 to 33.90",
+     "tool": 21,
+     "tool_name": "4.50 mm drill, jobber (48 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 915.3,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:10",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 3,
+   "taps": 0,
+   "cut_min": 0.1,
+   "rapid_min": 0.04,
+   "total_min": 0.14
+  }
+ ],
+ "holes": [
+  {
+   "d": 7.4,
+   "axis": "Y",
+   "line": [
+    90.5,
+    15.0
+   ],
+   "depth": 35.25,
+   "thread": null
+  },
+  {
+   "d": 7.4,
+   "axis": "Y",
+   "line": [
+    5.5,
+    15.0
+   ],
+   "depth": 35.25,
+   "thread": null
+  },
+  {
+   "d": 4.5,
+   "axis": "Y",
+   "line": [
+    5.5,
+    15.0
+   ],
+   "depth": 10.0,
+   "thread": null
+  },
+  {
+   "d": 4.5,
+   "axis": "Y",
+   "line": [
+    90.5,
+    15.0
+   ],
+   "depth": 10.0,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "stock_part": [
+  -1.5,
+  97.5,
+  -2.775,
+  48.025,
+  -6.0,
+  31.0
+ ],
+ "plate": false,
+ "stock": "6061 bar 1-1/4 x 2 in. (M12)",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T1": {
+   "name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+   "shape": "endmill",
+   "d": 63.5,
+   "flutes": 4,
+   "rpm": 3000,
+   "ipt": 0.004,
+   "length": 60.0,
+   "edge": 8.0
+  },
+  "T2": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 7600,
+   "ipt": 0.003,
+   "length": 45.0,
+   "edge": 32.0
+  },
+  "T20": {
+   "name": "7.40 mm drill, jobber (75 mm flutes)",
+   "shape": "drill",
+   "d": 7.4,
+   "rpm": 8100,
+   "mm_rev": 0.15,
+   "length": 80.60000000000001,
+   "edge": 74.60000000000001,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "4.50 mm drill, jobber (48 mm flutes)",
+   "shape": "drill",
+   "d": 4.5,
+   "rpm": 8100,
+   "mm_rev": 0.113,
+   "length": 54.5,
+   "edge": 48.5,
+   "angle": 118.0
+  }
+ }
+}

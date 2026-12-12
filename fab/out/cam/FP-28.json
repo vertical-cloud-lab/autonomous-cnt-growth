@@ -1,0 +1,147 @@
+{
+ "pid": "FP-28",
+ "name": "Backlight bracket",
+ "process": "mill",
+ "mat": "6061",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  84.0,
+  0.0,
+  32.0,
+  0.0,
+  8.0
+ ],
+ "volume": 18168.09,
+ "setups": [
+  {
+   "setup": "FP-28_A",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -5.0,
+    -37.0,
+    -8.0,
+    94.0,
+    42.0,
+    8.0
+   ],
+   "gcode": "gcode/FP-28_A.ngc",
+   "ops": [
+    {
+     "label": "Outside, adaptive, z 0.00 to -8.30",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "rpm": 7600,
+     "feed_mm_min": 1737.4,
+     "kind": "outline",
+     "safe_z": 3.0,
+     "freecad_cycle_time": "00:00:43",
+     "commands": 381,
+     "cut_min": 0.64,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.45 for 8-32 tap at 42.0 -16.0, z 0.00 to -8.04",
+     "tool": 20,
+     "tool_name": "3.45 mm drill, jobber (39 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 696.6,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "8-32",
+     "tap_depth": 7.0,
+     "freecad_cycle_time": "00:00:05",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 1,
+   "cut_min": 0.66,
+   "rapid_min": 0.01,
+   "total_min": 0.66
+  }
+ ],
+ "holes": [
+  {
+   "d": 4.18,
+   "axis": "Z",
+   "line": [
+    42.0,
+    16.0
+   ],
+   "depth": 7.0,
+   "thread": "8-32"
+  }
+ ],
+ "notes": [],
+ "stock_part": [
+  -5.0,
+  89.0,
+  -5.0,
+  37.0,
+  0.0,
+  8.0
+ ],
+ "plate": true,
+ "stock": "6061 bar 3/8 x 1-1/2 in., faced to 8 mm",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T2": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 7600,
+   "ipt": 0.003,
+   "length": 45.0,
+   "edge": 32.0
+  },
+  "T20": {
+   "name": "3.45 mm drill, jobber (39 mm flutes)",
+   "shape": "drill",
+   "d": 3.45,
+   "rpm": 8100,
+   "mm_rev": 0.086,
+   "length": 45.05,
+   "edge": 39.05,
+   "angle": 118.0
+  }
+ }
+}

@@ -79,7 +79,7 @@ def make(level: str, bare: bool, variant: dict, name: str):
     gmsh.option.setNumber("General.NumThreads", 1)
     gmsh.model.add(name)
     geo_kw = dict(inlet_open=True, outlet_open=True, with_forest=not bare)
-    geo_kw.update({k: v for k, v in variant.items() if k in ("sub", "sub_dy", "btn_r", "rec_r", "carrier")})
+    geo_kw.update({k: v for k, v in variant.items() if k in ("sub", "sub_dy", "btn_r", "rec_r", "carrier", "elem_r")})
     res = G.build(**geo_kw)
     occ = gmsh.model.occ
     # the button's recess under the carrier is a sealed gas pocket (1.35 mm): no flow can develop in it (Ra about
@@ -207,7 +207,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--level", default="coarse", choices=list(LEVELS))
     ap.add_argument("--bare", action="store_true", help="no forest (a bare coupon, start of growth)")
-    ap.add_argument("--variant", default="", help="JSON dict of geometry options (sub, sub_dy, btn_r, carrier)")
+    ap.add_argument("--variant", default="", help="JSON dict of geometry options (sub, sub_dy, btn_r, rec_r, elem_r, carrier)")
     ap.add_argument("--name", default="")
     a = ap.parse_args()
     var = json.loads(a.variant) if a.variant else {}

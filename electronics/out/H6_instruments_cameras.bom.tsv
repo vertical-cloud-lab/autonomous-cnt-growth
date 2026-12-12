@@ -1,0 +1,67 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, AP Wi-Fi access point (not chosen), proposed (Wi-Fi access point): site Wi-Fi for the MiR250 (de, 1 pins	1		AP
+2	Connector, C2 Alvium 1800 U-319m, C2: side-view camera, USB3 Micro-B, 1 pins	1		C2
+3	Connector, C3 BX2 2x2 470 nm (73-830), C3: collimated backlight, 1 pins	1		C3
+4	Connector, C4 66-855, C4: backlight supply (plug-in), 1 pins	1		C4
+5	Connector, CB1 CB37, EL (cb37): LabJack CB37 terminal board on G81's DB37, 6 pins	1		CB1
+6	Connector, CB2 CB37, EL (cb37): CB37 on M04's DB37, 5 pins	1		CB2
+7	Connector, CPU P1-540, E805: PLC CPU, 1 pins	1		CPU
+8	Connector, DB9B Adafruit 3122, EL (db9_breakout): DB9 female to screw terminal breakout, 7 pins	1		DB9B
+9	Connector, FAC-D NEMA 5-20R (facility), facility: 120 V 20 A circuit D (at-line station, camera unit, 1 pins	1		FAC-D
+10	Connector, G81 T7, G81: LabJack T7 (growth DAQ) with CB37, 1 pins	1		G81
+11	Connector, HUB powered USB 3 hub (not chosen), proposed (powered USB 3 hub): powered USB hub (design change, 8 pins	1		HUB
+12	Connector, M01 MTS25/M-Z8, M01: vertical stage, 1 pins	1		M01
+13	Connector, M01b KDC101, M01b: K-Cube DC servo controller, 3 pins	1		M01b
+14	Connector, M02.1 GSO-100, M02: in-situ probe load cell 0-1 N, 5 pins	1		M02_1
+15	Connector, M02.2 GSO-100, M02: at-line load cell 0-1 N, 5 pins	1		M02_2
+16	Connector, M04 T7-PRO, M04: LabJack T7-Pro (load cells), 3 pins	1		M04
+17	Connector, M05 HL-G103-S-J, M05: laser displacement sensor, 4 pins	1		M05
+18	Connector, M06 PAS005, M06: piezo actuator, 1 pins	1		M06
+19	Connector, M07 KPC101, M07: K-Cube piezo controller, 3 pins	1		M07
+20	Connector, M08 CS165MU/M, M08: at-line camera, USB 3.0 Micro-B, 1 pins	1		M08
+21	Connector, M10 M530L4, M10: mounted LED, 1 pins	1		M10
+22	Connector, M10b UPLED, M10b: USB LED driver, 3 pins	1		M10b
+23	Connector, M21 DRV225, M21: stepper actuator for the probe feedthrough, 1 pins	1		M21
+24	Connector, M21b KST201, M21b: K-Cube stepper controller (in-situ probe push), 3 pins	1		M21b
+25	Connector, M23 100201, M23: 9-pin D-sub feedthrough, 2 pins	1		M23
+26	Connector, M23b 100330, M23b: PEEK 9D female on Kapton ribbon, 28 AWG copper, 8 pins	1		M23b
+27	Connector, M23c 101040, M23c: 9D air service cable, 10 ft, straight through, 8 pins	1		M23c
+28	Connector, M26b SMPW-K-F, M26b: type K mini jack inside the tee, 2 pins	1		M26b
+29	Connector, M93 X-LSM150A, M93: Zaber load shuttle, 2 pins	1		M93
+30	Connector, PC SC1432, E814: supervisor, Raspberry Pi 5 in DIN case E831, 1 pins	1		PC
+31	Connector, PCA SC1432, proposed (station computer, at-line): at-line station comput, 3 pins	1		PCA
+32	Connector, PCG SC1432, proposed (station computer, growth bench): growth-bench stat, 4 pins	1		PCG
+33	Connector, PS7 24 V supply (not chosen), proposed (24 V plug-in or DIN supply at the at-line station), 2 pins	1		PS7
+34	Connector, R1 MC250 (MiR250 + UR12e), R1: mobile manipulator (Wi-Fi only), 1 pins	1		R1
+35	Connector, R15.1 SC1224, R15: overview camera 1 (Camera Module 3 Wide), 1 pins	1		R15_1
+36	Connector, R15.2 SC1224, R15: overview camera 2 (Camera Module 3 Wide), 1 pins	1		R15_2
+37	Connector, R16.1 SC0261, R16: station camera 1 (HQ Camera), 1 pins	1		R16_1
+38	Connector, R16.2 SC0261, R16: station camera 2 (HQ Camera), 1 pins	1		R16_2
+39	Connector, R16.3 SC0261, R16: station camera 3 (HQ Camera), 1 pins	1		R16_3
+40	Connector, R16.4 SC0261, R16: station camera 4 (HQ Camera), 1 pins	1		R16_4
+41	Connector, R16.5 SC0261, R16: station camera 5 (HQ Camera), 1 pins	1		R16_5
+42	Connector, R17.1 SC1431, R17: camera unit 1 computer, 2 pins	1		R17_1
+43	Connector, R17.2 SC1431, R17: camera unit 2 computer, 2 pins	1		R17_2
+44	Connector, R17.3 SC1431, R17: camera unit 3 computer, 2 pins	1		R17_3
+45	Connector, R17.4 SC1431, R17: camera unit 4 computer, 2 pins	1		R17_4
+46	Connector, R17.5 SC1431, R17: camera unit 5 computer, 2 pins	1		R17_5
+47	Connector, R17.6 SC1431, R17: camera unit 6 computer, 2 pins	1		R17_6
+48	Connector, R17.7 SC1431, R17: camera unit 7 computer, 2 pins	1		R17_7
+49	Connector, R4 82635DSD405, R4: RealSense D405, 1 pins	1		R4
+50	Connector, SW SE3-SW8U, E813: instrument Ethernet switch, 8 ports, 8 pins	1		SW
+51	Connector, SW2 SE3-SW8U, proposed (second SE3-SW8U): second switch for the camera uni, 8 pins	1		SW2
+52	Connector, U3 USB-RS485-WE-1800-BT, EL (usb485): USB to RS-485 adapter for M05, 4 pins	1		U3
+53	Wire, 24 AWG, BK	2.5	m	W_B_DB9B-CB1_24_27, W_H6-LC-ATL_49, W_H6-M05_48
+54	Wire, 24 AWG, BN	1	m	W_H6-M05_48
+55	Wire, 24 AWG, BU	1	m	W_H6-M05_48
+56	Wire, 24 AWG, GN	2.5	m	W_B_DB9B-CB1_24_27, W_H6-LC-ATL_49, W_H6-M05_48
+57	Wire, 24 AWG, GY	2.5	m	W_B_DB9B-CB1_24_27, W_H6-LC-ATL_49, W_H6-M05_48
+58	Wire, 24 AWG, RD	2	m	W_B_DB9B-CB1_24_27, W_H6-LC-ATL_49
+59	Wire, 24 AWG, WH	1.5	m	W_B_DB9B-CB1_24_27, W_H6-LC-ATL_49
+60	Wire, 24 AWG, YE	0.5	m	W_B_DB9B-CB1_24_27
+61	Wire, 28 AWG, BK	0.5	m	W_H6-PROBE-VAC_25
+62	Wire, 28 AWG, GN	0.5	m	W_H6-PROBE-VAC_25
+63	Wire, 28 AWG, GY	1.5	m	W_H6-PROBE-VAC_25
+64	Wire, 28 AWG, RD	0.5	m	W_H6-PROBE-VAC_25
+65	Wire, 28 AWG, WH	0.5	m	W_H6-PROBE-VAC_25
+66	Wire, factory, GY	135.6	m	W_B_CB2-M04_factory_50, W_B_M23-M23c_factory_29, W_B_M23b-M23_factory_28, W_H6-C14_23, W_H6-C3_24, W_H6-CSI-1_10, W_H6-CSI-2_12, W_H6-CSI-3_14, W_H6-CSI-4_16, W_H6-CSI-5_18, W_H6-CSI-6_20, W_H6-CSI-7_22, W_H6-D405_51, W_H6-ETH-AP_7, W_H6-ETH-CPU_2, W_H6-ETH-G81_5, W_H6-ETH-M04_6, W_H6-ETH-PCA_4, W_H6-ETH-PCG_3, W_H6-ETH-PC_1, W_H6-ETH-R17_1_9, W_H6-ETH-R17_2_11, W_H6-ETH-R17_3_13, W_H6-ETH-R17_4_15, W_H6-ETH-R17_5_17, W_H6-ETH-R17_6_19, W_H6-ETH-R17_7_21, W_H6-ETH-SW2_8, W_H6-HUB_33, W_H6-M01_41, W_H6-M01bPWR_44, W_H6-M06_42, W_H6-M07PWR_45, W_H6-M10_43, W_H6-M10bPWR_46, W_H6-M21PWR_32, W_H6-M21USB_31, W_H6-M21_30, W_H6-M93PWR_47, W_H6-NOWIRE_52, W_H6-PROBE-AIR_26, W_H6-USB-M01b_35, W_H6-USB-M04_40, W_H6-USB-M07_36, W_H6-USB-M08_34, W_H6-USB-M10b_37, W_H6-USB-M93_38, W_H6-USB-U3_39

@@ -1,0 +1,114 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:12:50.700976)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC2_Job_FP_31_C)
+(machine units: mm/min)
+(TC2_Job_FP_31_C) 
+M5
+M6 T2 
+G43 H2 
+M3 S7600 
+(finish operation: TC2_Job_FP_31_C)
+(begin operation: Face top 76.46 to z 74.96)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 76.46 to z 74.96) 
+G0 Z81.460 
+G0 X51.750 Y27.020 
+G0 Z79.460 
+G1 X51.750 Y27.020 Z74.960 F868.680 
+G1 X51.750 Y34.650 Z74.960 F1737.360 
+G1 X-11.750 Y34.650 Z74.960 F1737.360 
+G1 X-11.750 Y27.020 Z74.960 F1737.360 
+G1 X51.750 Y27.020 Z74.960 F1737.360 
+G1 X51.750 Y18.130 Z74.960 F1737.360 
+G1 X-11.750 Y18.130 Z74.960 F1737.360 
+G1 X-11.750 Y9.240 Z74.960 F1737.360 
+G1 X51.750 Y9.240 Z74.960 F1737.360 
+G1 X51.750 Y0.350 Z74.960 F1737.360 
+G1 X-11.750 Y0.350 Z74.960 F1737.360 
+G0 Z81.460 
+G0 Z81.460 
+(finish operation: Face top 76.46 to z 74.96)
+(Coolant Off:Flood)
+M9
+(begin operation: TC22_Job_FP_31_C)
+(machine units: mm/min)
+(TC22_Job_FP_31_C) 
+M5
+M6 T22 
+G43 H22 
+M3 S8100 
+(finish operation: TC22_Job_FP_31_C)
+(begin operation: Drill Ø3.40 at 32.5 7.5, z 74.96 to 65.94)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.40 at 32.5 7.5, z 74.96 to 65.94) 
+(Begin Drilling) 
+G0 Z81.460 
+G90 
+G98 
+G0 X32.500 Y7.500 
+G83 X32.500 Y7.500 Z65.940 F688.500 Q3.400 R76.960 
+G80 
+G0 Z81.460 
+(finish operation: Drill Ø3.40 at 32.5 7.5, z 74.96 to 65.94)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø3.40 at 32.5 32.5, z 74.96 to 65.94)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.40 at 32.5 32.5, z 74.96 to 65.94) 
+(Begin Drilling) 
+G0 Z81.460 
+G90 
+G98 
+G0 X32.500 Y32.500 
+G83 X32.500 Y32.500 Z65.940 F688.500 Q3.400 R76.960 
+G80 
+G0 Z81.460 
+(finish operation: Drill Ø3.40 at 32.5 32.5, z 74.96 to 65.94)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø3.40 at 7.5 7.5, z 74.96 to 65.94)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.40 at 7.5 7.5, z 74.96 to 65.94) 
+(Begin Drilling) 
+G0 Z81.460 
+G90 
+G98 
+G0 X7.500 Y7.500 
+G83 X7.500 Y7.500 Z65.940 F688.500 Q3.400 R76.960 
+G80 
+G0 Z81.460 
+(finish operation: Drill Ø3.40 at 7.5 7.5, z 74.96 to 65.94)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø3.40 at 7.5 32.5, z 74.96 to 65.94)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø3.40 at 7.5 32.5, z 74.96 to 65.94) 
+(Begin Drilling) 
+G0 Z81.460 
+G90 
+G98 
+G0 X7.500 Y32.500 
+G83 X7.500 Y32.500 Z65.940 F688.500 Q3.400 R76.960 
+G80 
+G0 Z81.460 
+(finish operation: Drill Ø3.40 at 7.5 32.5, z 74.96 to 65.94)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

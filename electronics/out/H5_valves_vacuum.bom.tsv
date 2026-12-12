@@ -1,0 +1,56 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, AI P1-08ADL-1, E809: 8 x 4-20 mA inputs (P1-10RTB), 3 pins	1		AI
+2	Connector, CB1 CB37, EL (cb37): LabJack CB37 terminal board on G81's DB37, 2 pins	1		CB1
+3	Connector, CPU P1-540, E805: PLC CPU, 2 pins	1		CPU
+4	Connector, DI P1-16ND3, E806: 16 DC inputs (P2-RTB), 2 pins	1		DI
+5	Connector, DO P1-08TD2, E807: 8 DC sourcing outputs (P1-10RTB), 6 pins	1		DO
+6	Connector, DO2 P1-08TD2, proposed (second E807): second 8-point output module (design, 3 pins	1		DO2
+7	Connector, F5 WMZS1C04, E825: branch protector F5, 1-pole 4 A C (retired part; repla, 2 pins	1		F5
+8	Connector, F6 WMZS1C04, E825: branch protector F6, 1-pole 4 A C (retired part; repla, 2 pins	1		F6
+9	Connector, FU1 DN-F10L24, EL (fuse_tb): fuse terminal, 2 A (MFC power), 2 pins	1		FU1
+10	Connector, FU2 DN-F10L24, EL (fuse_tb): fuse terminal, 1 A (G43, G44), 2 pins	1		FU2
+11	Connector, G16 AGV0250PVIF, G16: pneumatic gate valve: 24 V solenoid and position switch, 4 pins	1		G16
+12	Connector, G39 PV40PKA, G39: pump isolation valve, position microswitch, 2 pins	1		G39
+13	Connector, G41 SE024D3XX, G41: pilot solenoid for G39, 24 V 4.5 W, 2 pins	1		G41
+14	Connector, G42 ASVQF25-24DC, G42: vent valve, 24 V, 2 pins	1		G42
+15	Connector, G43 KJL275808, G43: convection gauge with controller, 4 pins	1		G43
+16	Connector, G44 DMT153A2AA1A1A0A0N, G44: dew point transmitter, M12 5-pin, 1 pins	1		G44
+17	Connector, G44c 223263SP, not in BOM (Vaisala cable): Vaisala M12 5-pin cable to open, 6 pins	1		G44c
+18	Connector, PC SC1432, E814: supervisor, Raspberry Pi 5 in DIN case E831, 2 pins	1		PC
+19	Connector, PS1 SDR-240-24, E811: 24 V 10 A control supply, 4 pins	1		PS1
+20	Connector, PS4 DDR-30G-5, E812: 24 V to 5 V DC-DC for the supervisor, 4 pins	1		PS4
+21	Connector, PS6 HDR-150-24, G82: growth 24 V supply, 4 pins	1		PS6
+22	Connector, SI2 XS16SI, proposed (second SF2): second safety input expansion (design, 1 pins	1		SI2
+23	Connector, SW SE3-SW8U, E813: instrument Ethernet switch, 8 ports, 2 pins	1		SW
+24	Connector, V1SW 6LVV-DPS4-CM-2, G86: V1 (H2) indicator switch, SPST NC, 2 pins	1		V1SW
+25	Connector, V2SW 6LVV-DPS4-CM-2, G86: V2 (C2H4) indicator switch, SPST NC, 2 pins	1		V2SW
+26	Connector, X1 DN-T12-A, E822: field terminal strip, 36 pins	1		X1
+27	Connector, X2 DN-T12-A, G80e: growth enclosure terminal strip, 13 pins	1		X2
+28	Connector, X3 DN-T12-A, proposed (gas-panel junction, DN-T12-A from E822): gas-panel, 15 pins	1		X3
+29	Connector, YV1 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V1, 2 pins	1		YV1
+30	Connector, YV2 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V2, 2 pins	1		YV2
+31	Connector, YV3 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V3, 2 pins	1		YV3
+32	Connector, YV6 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V6, 2 pins	1		YV6
+33	Connector, YV7 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V7, 2 pins	1		YV7
+34	Connector, YV8V9 pilot solenoid 24 VDC 3/2 (G76, part not chosen), G76: pilot solenoid for V8V9, 2 pins	1		YV8V9
+35	Connector, YVS1 cabinet source valve pilot (SF22, part not chosen), SF22: H2 source valve pilot, 2 pins	1		YVS1
+36	Connector, YVS2 cabinet source valve pilot (SF22, part not chosen), SF22: C2H4 source valve pilot, 2 pins	1		YVS2
+37	Wire, 14 AWG, BU	0.6	m	W_B_PS1-F5_14_7, W_B_PS1-F6_14_1
+38	Wire, 14 AWG, WHBU	0.4	m	W_B_PS1-X1_14_5
+39	Wire, 16 AWG, BK	0.4	m	W_B_PS4-PC_16_12
+40	Wire, 16 AWG, BU	0.8	m	W_B_PS4-PC_16_12, W_B_PS6-FU1_16_37, W_B_PS6-FU2_16_39
+41	Wire, 16 AWG, WHBU	0.4	m	W_B_PS6-X2_16_42
+42	Wire, 18 AWG, BU	6	m	W_B_DO-DO2_18_9, W_B_F5-DO_18_8, W_B_F6-X1_18_2, W_B_FU1-X2_18_38, W_B_FU2-X2_18_40, W_B_X1-CPU_18_3, W_B_X1-PS4_18_11, W_B_X1-SW_18_6, W_B_X1-X1_18_15, W_B_X2-X2_18_41, W_B_X3-YV1_18_19, W_B_X3-YV2_18_20, W_B_X3-YV3_18_23, W_B_X3-YV8V9_18_24
+43	Wire, 18 AWG, GY	157	m	W_H5-AIRUN_36, W_H5-CAB_28, W_H5-DECK_30, W_H5-G43_33, W_H5-P1GP_14
+44	Wire, 18 AWG, OG	2	m	W_B_X1-SI2_18_18, W_B_X1-X1_18_15, W_B_X3-YV6_18_21, W_B_X3-YV7_18_22
+45	Wire, 18 AWG, WHBU	5.1	m	W_B_DO-DO2_18_9, W_B_PS1-CPU_18_4, W_B_X1-DO_18_10, W_B_X1-PS4_18_11, W_B_X1-SW_18_6, W_B_X2-X2_18_41, W_B_X3-YV1_18_19, W_B_X3-YV2_18_20, W_B_X3-YV3_18_23, W_B_X3-YV6_18_21, W_B_X3-YV7_18_22, W_B_X3-YV8V9_18_24, W_B_YVS1-YVS2_18_29
+46	Wire, 20 AWG, BU	4.5	m	W_B_DO-X1_20_17, W_B_DO2-X1_20_31, W_B_X1-AI_20_13, W_B_X1-DI_20_32
+47	Wire, 20 AWG, WHBU	0.5	m	W_B_X1-AI_20_13
+48	Wire, 22 AWG, GY	1.6	m	W_B_V1SW-V2SW_22_26, W_B_V2SW-X3_22_27, W_B_X3-V1SW_22_25
+49	Wire, 24 AWG, BK	1.5	m	W_H5-G44_34
+50	Wire, 24 AWG, BN	1.5	m	W_H5-G44_34
+51	Wire, 24 AWG, BU	1.5	m	W_H5-G44_34
+52	Wire, 24 AWG, GY	1.5	m	W_H5-G44_34
+53	Wire, 24 AWG, WH	1.5	m	W_H5-G44_34
+54	Wire, factory, GY	0	m	W_B_G44c-G44_factory_35
+55	Wire, jumper (DN-24J2Y), GY	0	m	W_jumpers_16
