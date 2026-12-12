@@ -16,8 +16,8 @@ accepts it and Rob confirms the science (DEC-201 to DEC-203 in [`decisions/decis
    **154 a week** at most. The control software chooses each coupon's Al2O3 and Fe thickness, or lays
    down an Fe wedge with no lithography. Its parts cost **$136,724 to $181,374** (55 option lines in
    [`bom.csv`](bom.csv), section 8). With operations' labor model it saves $20,942 to $37,184 and 193
-   person-hours a year against cleanroom coupons, a payback of 3.7 to 8.7 years. The reason to build it is
-   the science (section 1), not the savings.
+   person-hours a year against cleanroom coupons, a payback of 3.7 to 8.7 years. The case for building it
+   rests on the science (section 1).
 3. **Coupon size:** on today's quartz carrier, a **15 x 15 mm coupon** keeps its 13 x 13 mm catalyst square
    within **7.1 K**, inside REQ-301's 10 K; an 18 mm coupon spans 15.6 K and a 20 mm one **39.6 K**. Proposed:
    **one 15 mm coupon a run** on the 44 x 32 x 1.6 mm growth carrier, with the robot's two V-notches, at
@@ -44,8 +44,7 @@ the proposed questions: SQ-02 (porosity and profile), SQ-04 and SQ-53 (mechanics
 asks whether a closed loop that chooses the substrate and catalyst finds the dependence in fewer runs than a
 grid. SQ-08 lists catalyst-film variation as a source of run-to-run spread. A commercial CVD system takes
 whatever coupons it is given. A loop can treat catalyst thickness as a variable only if the next coupon's
-thickness can be chosen when the loop asks for it, and that is what bought or cleanroom-made wafers cannot
-do. Two more questions only an integrated evaporator can answer cheaply:
+thickness can be chosen when the loop asks for it; bought or cleanroom-made wafers fix it in advance, a batch at a time. Two more questions only an integrated evaporator can answer cheaply:
 
 - **Does an air break between the Al2O3 and the Fe matter?** BYU's process puts the alumina through resist,
   developer (which removes about 3 nm of it, Hutchison 2008) and air before the Fe goes on. No controlled
@@ -71,7 +70,7 @@ contacted):
 - **Quote only:** University Wafer has quoted this stack for CNT growth before (its reference 215005). SVM
   lists both films. Where a lower limit is published it is 1 nm or more (Silson and MSE "1-500 nm"; the
   University of Iowa's e-beam 5 nm), so 0.5 to 1 nm has to be agreed with witness pieces.
-- **No gradient libraries for sale:** NREL, NIST and Intermolecular offer the capability, not a product.
+- **No gradient libraries for sale:** NREL, NIST and Intermolecular make them only as custom or collaborative work.
 - **Cost of each route, per 15 x 15 mm coupon (21 to 24 a 100 mm wafer), estimates from published rates:**
 
 | Route | $ a 15 mm coupon | Source |
