@@ -7,7 +7,8 @@ growth times and gas use, not on how they are chosen; child 4's policies replace
 
     python -m twin.throughput run [--seeds 16] [--years 5] [--procs 2]
     python -m twin.throughput decade [--seeds 16]
-    python -m twin.throughput report        # tables and the figure from the saved rows
+    python -m twin.throughput case --case envelope random 5 --procs 1   # one grid line, in its own rows file
+    python -m twin.throughput report        # tables from every saved rows_*.jsonl
 
 Writes twin/out/throughput/rows_grid.jsonl and rows_decade.jsonl (one line per case and seed; a rerun skips rows
 already there), summary.json and summary.md. The figures come from twin/figures/make_figures.py.
@@ -31,7 +32,7 @@ FIG = HERE / "figures"
 GRID = [  # (case, policy, years)
     ("proposed", "random", 5), ("evaporator", "random", 5), ("evaporator_sem", "random_sem", 5),
     ("two_cells", "random", 5), ("two_cells_hotel144", "random", 5), ("hotel24", "random", 5), ("weeknights", "random", 5), ("attended", "random", 5),
-    ("conventional", "random_mixed", 5), ("ops_check", "ops_recipe", 1),
+    ("conventional", "random_mixed", 5), ("ops_check", "ops_recipe", 1), ("envelope", "random", 5),
 ]
 DECADE = [("proposed", "random", 10), ("conventional", "random_mixed", 10)]
 
@@ -54,8 +55,8 @@ def run(grid, seeds, procs, tag):
     tasks = [(c, p, y if tag != "decade" else y, s) for (c, p, y) in grid for s in range(seeds)]
     path = OUT / f"rows_{tag}.jsonl"
     done = set()
-    if path.exists():
-        for line in path.read_text().splitlines():
+    for p in sorted(OUT.glob("rows_*.jsonl")):          # a row in any rows file counts as done
+        for line in p.read_text().splitlines():
             r = json.loads(line)
             done.add((r["case"], r["policy"], r["years"], r["seed"]))
     todo = [t for t in tasks if (t[0], t[1], float(t[2]), t[3]) not in done and (t[0], t[1], t[2], t[3]) not in done]
@@ -87,7 +88,7 @@ def q(v, p):
 
 
 def summarize():
-    rows = load("grid") + load("decade")
+    rows = [r for p in sorted(OUT.glob("rows_*.jsonl")) for r in load(p.stem[len("rows_"):])]
     by = {}
     for r in rows:
         by.setdefault((r["case"], r["policy"], int(r["years"])), []).append(r)
@@ -138,6 +139,7 @@ NAMES = {
     "attended": "Runs only in staffed hours",
     "conventional": "Conventional lab (hot-wall furnace by hand, half the forests indented on a shared indenter)",
     "ops_check": "Operations model's case (ops recipe, ready on day 0)",
+    "envelope": "Proposed, 70 % of requests outside the approved envelope (sign-off at 8:30)",
 }
 
 
@@ -163,7 +165,9 @@ def table_md(s: dict) -> str:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["run", "decade", "report"])
+    ap.add_argument("what", choices=["run", "decade", "report", "case"])
+    ap.add_argument("--case", nargs=3, metavar=("CASE", "POLICY", "YEARS"), help="with 'case': one grid line, "
+                    "written to rows_<CASE>.jsonl so it can run beside the grid")
     ap.add_argument("--seeds", type=int, default=16)
     ap.add_argument("--procs", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     a = ap.parse_args()
@@ -171,6 +175,9 @@ if __name__ == "__main__":
         run(GRID, a.seeds, a.procs, "grid")
     elif a.what == "decade":
         run(DECADE, a.seeds, a.procs, "decade")
+    elif a.what == "case":
+        c, pol, yrs = a.case
+        run([(c, pol, int(yrs))], a.seeds, a.procs, c)
     s = summarize()
     (OUT / "summary.md").write_text(
         "# Twin facility throughput (written by `python -m twin.throughput report`)\n\n"

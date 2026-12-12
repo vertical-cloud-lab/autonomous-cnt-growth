@@ -501,8 +501,10 @@ class Facility:
             lo, hi = RC.lows_highs()
             r["recipe"] = np.clip(r["recipe"], lo, hi)
             r.setdefault("fidelity", "indent")
-            if r["fidelity"] not in self.fidelities():
-                r["fidelity"] = "indent"
+            if r["fidelity"] not in self.fidelities():   # grow-only means the same in both labs; else indent
+                r["fidelity"] = {"insitu": "final", "final": "insitu"}.get(r["fidelity"], "indent")
+                if r["fidelity"] not in self.fidelities():
+                    r["fidelity"] = "indent"
             r["t_proposed_h"] = t
             if self.dec and not self.in_box(r["recipe"]):
                 self.hold.append(r)
@@ -522,7 +524,8 @@ class Facility:
             if t - r["t_proposed_h"] >= lag:
                 self.waits["signoff"] += t - r["t_proposed_h"]
                 self.queue.append(r)
-                self._event(t, t, "person", "signoff", person=dict(skill="researcher", task="decide", minutes=2.0))
+                self._ptask(t, 2.0, "sign off a request outside the approved envelope", "researcher", "decide")
+                self.n["signoffs"] += 1
             else:
                 keep.append(r)
         if len(keep) != len(self.hold):

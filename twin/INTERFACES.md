@@ -125,7 +125,8 @@ policy.catalyst_lots(history, budget, rng)               # optional: cleanroom l
 - `rng`: the policy's own `numpy.random.Generator` (the `policy` stream). Torch fits take
   `seed = streams.fit_seed()` inside `torch.random.fork_rng()` with `torch.manual_seed(seed)` (section 6).
 - A request is `dict(recipe=<10 physical values>, fidelity=<str>, tag=<str, optional>)`. Values outside the
-  box are clipped; an unknown fidelity becomes `indent`.
+  box are clipped. A fidelity the facility doesn't offer becomes the nearest it does: `insitu` (grow only) is
+  `final` in the conventional lab and `final` is `insitu` in the autonomous one; anything else becomes `indent`.
 
 The facility asks when a result lands, when the hotel is restocked, when a cell would otherwise wait, and
 at every staffed round; it keeps about `queue_target` requests queued (2 per cell; 8 with the evaporator).
@@ -217,8 +218,8 @@ day and the failure-mode streams are the same for every policy, as in byu-vcl's 
 ## Change log
 
 - v0.2, additive (2026-12-12 23:15 UTC, child 1): ledger key `core_sem_h`; the conventional lab takes child 3's
-  `CONV` mid values (3 runs a workday, half the forests tested by the stub policy). Nothing renamed or removed, so
-  pins to 0.2 stand.
+  `CONV` mid values (3 runs a workday, half the forests tested by the stub policy); a grow-only request maps between
+  `insitu` and `final` instead of becoming `indent`. Nothing renamed or removed, so pins to 0.2 stand.
 - v0.2 (2026-12-12, child 1, with the engine): the truth gets the **actual** recipe with the film already
   drawn, and must not add film scatter or drop runs itself; the catalyst routes (lots that snap, or the
   evaporator); `Result` fields; `budget` fields; `history` passed by reference; `catalyst_lots`;

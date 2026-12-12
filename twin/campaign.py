@@ -51,6 +51,10 @@ CASES = {
     "conventional": Config(kind="conventional", metrology=False),
     # the operations model's own case, to check the engine against it (no ready day, the ops recipe)
     "ops_check": Config(readiness_days=(0.0, 0.0, 0.0)),
+    # decision windows: requests outside a person-approved envelope (REQ-104, REQ-920) wait for the 8:30 review
+    "envelope": Config(approved_box=(RC.lows_highs()[0],
+                                     np.minimum(RC.lows_highs()[1], [800.0, 9e9, 9e9, 0.4, 9e9, 9e9, 9e9, 1500.0, 9e9,
+                                                                     9e9]))),
 }
 CASE_NOTES = {
     "proposed": "1 growth cell, 72-pocket hotel (DEC-960), cleanroom coupons (DEC-304), at-line metrology, at-line "
@@ -67,6 +71,9 @@ CASE_NOTES = {
                     "the forests the policy picks are indented at a weekly session on a shared nanoindenter "
                     "(CONVENTIONAL in facility.py, child 3's mid values)",
     "ops_check": "the operations model's base case (72 pockets, unattended, ops recipe, ready on day 0)",
+    "envelope": "proposed, with an approved envelope of T_s up to 800 C, ethylene fraction up to 0.4 and total flow up "
+                "to 1,500 sccm (ASSUMPTION, illustrative); a request outside it waits for the 8:30 review's sign-off. "
+                "The random stub ignores budget['approved_box'], so about 70 % of its requests wait",
 }
 POLICIES = {
     "random": lambda: RandomPolicy(fidelity="indent"),
