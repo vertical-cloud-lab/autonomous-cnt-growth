@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:42:52Z",
-  "git_commit": "8c23c72adf9360141c2562f36802623bbf42947b",
+  "generated_utc": "2026-12-12T23:44:33Z",
+  "git_commit": "0b9e29020c601fb812833a48dc73af97af0d2292",
   "git_dirty": false,
   "sources": [
     "twin/supply.py",
@@ -35,8 +35,8 @@
     },
     {
       "path": "costs.md",
-      "bytes": 51388,
-      "sha256": "6295a5123fcd20814ba17f6431c835173b7dd236b2cc4eec7891d7423e98c7e2"
+      "bytes": 51398,
+      "sha256": "272dbdb732bff374a0c8dd94d2345eea7d044f5a94dca87e4769db1c5a8728d8"
     },
     {
       "path": "facility_cost_by_year.csv",
@@ -60,8 +60,8 @@
     },
     {
       "path": "lines.csv",
-      "bytes": 50190,
-      "sha256": "40fcb165710a42bc3c597e46c5e9dc8aa2d203e9dfb46d633ab1b84008280fa7"
+      "bytes": 50200,
+      "sha256": "cf8cc7f79f8fa4b82790bd9e79496adc4327fe1e0d7977df55ee637e51c96dd8"
     },
     {
       "path": "reorder_points.csv",
@@ -70,8 +70,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 185432,
-      "sha256": "64c21788e4651bf44a259a4a49ea28b76977dede06f53b88ac6363f6c3721eed"
+      "bytes": 185442,
+      "sha256": "e93ea2bf8374e15fedda4e910417dcb9336925c96fad5c87d6d732410b6fbf70"
     },
     {
       "path": "used_trade.csv",
