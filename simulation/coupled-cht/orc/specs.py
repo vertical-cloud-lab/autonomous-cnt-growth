@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Case lists for the ORC campaign (one JSON spec per line; case.sbatch runs line SLURM_ARRAY_TASK_ID + 1).
 
-    python orc/specs.py            writes orc/specs/{base,mesh,rays,sweep}.jsonl
+    python orc/specs.py            writes orc/specs/{base,mesh,rays,sweep,coupons}.jsonl
 
 - base:  the two reference cases the others restart from: BYU A (500 H2 + 700 C2H4 sccm, 950 C, quartz carrier,
          bare 20 mm coupon) and the run 1 validation recipe (H2/Ar 60/40, 1200 sccm, forest), coarse mesh.
@@ -9,6 +9,9 @@
 - rays:  the BYU A case at coarse with 48 and 96 fvDOM directions instead of 24 (the viewport glass runs cooler
          here than in run 1's exact view factors, see out/README.md).
 - sweep: the 64-run scrambled Sobol design in doe/orc_design.csv, each restarted from base/byua.
+- coupons: coupon side (10, 12, 15, 18, 20 mm) x carrier (quartz, SiC) x heated field (the 1 in. button as drawn,
+         or a 2 in. button with a 36.6 mm heated field), BYU A at 950 C, from a uniform start: the uniform zone
+         against coupon size for the substrate run's coupon format (DEC-201). Each geometry builds its own mesh.
 """
 from __future__ import annotations
 
@@ -52,10 +55,26 @@ def sweep():
     return out
 
 
+TWO_IN = {"btn_r": 25.4, "rec_r": 9.15, "elem_r": 18.3}   # 2 in. alumina button, heated field 36.6 mm across
+
+
+def coupons():
+    out = []
+    for side in (10, 12, 15, 18, 20):
+        for heater, var in (("1in", {}), ("2in", TWO_IN)):
+            v = dict(var, sub=[side, side, 0.5])
+            mname = f"coarse_bare_c{side}_{heater}"
+            for carrier in ("quartz", "sic"):
+                out.append(dict(name=f"coupon_{side}_{carrier}_{heater}", mesh=mname,
+                                mesh_build=["coarse", True, v, mname], variant=v, carrier=carrier, gas=BYUA,
+                                sccm=1200.0, iters=3000, writeInterval=1000))
+    return out
+
+
 def main():
     d = HERE / "specs"
     d.mkdir(exist_ok=True)
-    for name, f in (("base", base), ("mesh", mesh), ("rays", rays), ("sweep", sweep)):
+    for name, f in (("base", base), ("mesh", mesh), ("rays", rays), ("sweep", sweep), ("coupons", coupons)):
         rows = f()
         (d / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         print(f"{name}: {len(rows)} cases")

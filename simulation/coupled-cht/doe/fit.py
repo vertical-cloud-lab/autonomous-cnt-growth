@@ -13,7 +13,9 @@ Responses per case (out/cht/<case>.json from cht/post.py, out/chem/<case>.json f
   tau_cell_s           gas volume over the volumetric flow (the whole cell, mixing-tank residence)
   tau_hot_s            residence time in gas hotter than 700 C (the gas the catalyst sees), from the volume
                        binned by temperature and the ideal-gas density of each bin
-  c2h2_ppm, active_C_ppm   acetylene, and the carbon in every hydrocarbon but C2H4, at the catalyst (CRECK)
+  c2h2_ppm, alkyne_C_ppm   acetylene, and the carbon in the alkynes (C2H2, C4H4, C4H2) at the catalyst (CRECK);
+                           alkynes are the decomposition products reported to speed forest growth (Plata 2010)
+  c2h6_ppm, ch4_ppm        ethane and methane at the catalyst (the preheater's main products; not counted as active)
   glass_max_C, peek_max_C, kf_ring_max_C   the viewport glass, the PEEK connector, the hotter KF ring
 Coded factors are -1 / +1 at doe/design.py's LEVELS. The 8-run fraction is resolution III: each main effect is
 aliased with two-factor interactions (D = AB, E = AC, F = BC, G = ABC), so an effect is the factor's or its alias's.
@@ -38,7 +40,8 @@ MW = {"H2": 2.016, "C2H4": 28.054, "AR": 39.948, "HE": 4.0026, "H2O": 18.015, "N
 FACTOR_LABEL = {"T_set_C": "heater set point", "sccm": "total flow", "x_C2H4": "C2H4 fraction", "x_He": "He fraction",
                 "ar_share": "Ar share of the rest", "h2o_ppm": "water", "T_inlet": "preheat"}
 RESPONSES = ["coupon_range_K", "zone5_mm", "zone10_mm", "zone20_mm", "coupon_center_C", "heater_W", "tau_cell_s",
-             "tau_hot_s", "c2h2_ppm", "active_C_ppm", "glass_max_C", "peek_max_C", "kf_ring_max_C"]
+             "tau_hot_s", "c2h2_ppm", "alkyne_C_ppm", "c2h6_ppm", "ch4_ppm", "glass_max_C", "peek_max_C",
+             "kf_ring_max_C"]
 
 
 def factors_of(spec: dict) -> dict:
@@ -72,9 +75,10 @@ def responses(cht: dict, chem: dict | None) -> dict:
         r["tau_cell_s"] = chem["cell_residence_s"]
         r["tau_hot_s"] = round(float((Vb[hot] * rho[hot]).sum() / chem["mdot_kg_s"]), 4)
         cs = chem["carbon_species_ppm"]
-        ncarb = {"CH4": 1, "C2H2": 2, "C2H6": 2, "C3H6": 3, "C4H4": 4, "C4H2": 4, "C6H6": 6}
         r["c2h2_ppm"] = cs.get("C2H2", 0.0)
-        r["active_C_ppm"] = round(sum(ncarb[k] * v for k, v in cs.items() if k in ncarb), 2)
+        r["alkyne_C_ppm"] = round(2 * cs.get("C2H2", 0.0) + 4 * cs.get("C4H4", 0.0) + 4 * cs.get("C4H2", 0.0), 2)
+        r["c2h6_ppm"] = cs.get("C2H6", 0.0)
+        r["ch4_ppm"] = cs.get("CH4", 0.0)
     return r
 
 
