@@ -320,6 +320,20 @@ def _model_error(gp, Ut, yt, forest):
                 cover90=float(np.mean(np.abs(z) < 1.645)))
 
 
+def _gp_mean(gp, U, chunk=4000):
+    """The posterior mean of child 4's ExactGP at many points, without the posterior covariance: ``gp.predict`` over
+    every tested stripe builds the full n-by-n covariance (about 30 CPU-s and 6 GB at 12,000 stripes; 7 s and 1 GB
+    this way). Chunks bound the cross-covariance's memory."""
+    import gpytorch
+    import numpy as np
+    import torch
+    out = []
+    with torch.no_grad(), gpytorch.settings.skip_posterior_variances(True):
+        for i in range(0, len(U), chunk):
+            out.append(gp.model(torch.as_tensor(np.asarray(U[i:i + chunk], float))).mean.numpy())
+    return np.concatenate(out) * gp.sd + gp.mu
+
+
 _TEST = {}
 
 
@@ -363,7 +377,7 @@ def _score_twin(history, truth, years: float, seed: int, hmax: float, fit_seeds:
         fit_seeds.append(s)
         with torch.random.fork_rng(devices=[]):
             gp = S.ExactGP(n_fit_max=600, n_cond_max=3000).fit(Ue, ye, s)
-            mu, _ = gp.predict(Ue)
+            mu = _gp_mean(gp, Ue)
             err = _model_error(gp, Ut, yt, forest)
         j = int(np.argmax(mu))
         Hrec = float(truth.expected(S.from_unit(Ue[j][None])[0])["H"])
