@@ -56,12 +56,12 @@
     -6.0,
     29.92,
     31.75,
-    15.82
+    15.875
    ],
    "gcode": "gcode/FP-19_A.ngc",
    "ops": [
     {
-     "label": "Face top 9.82 to z 8.82",
+     "label": "Face top 9.88 to z 8.82",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "rpm": 7600,
@@ -79,9 +79,9 @@
      "rpm": 8100,
      "feed_mm_min": 925.8,
      "kind": "outline",
-     "safe_z": 12.819999999999993,
-     "freecad_cycle_time": "00:01:05",
-     "commands": 406,
+     "safe_z": 12.875,
+     "freecad_cycle_time": "00:00:58",
+     "commands": 360,
      "cut_min": 0.71,
      "rapid_min": 0.01
     },
@@ -149,9 +149,9 @@
    "errors": [],
    "tool_changes": 3,
    "taps": 0,
-   "cut_min": 0.82,
+   "cut_min": 0.81,
    "rapid_min": 0.02,
-   "total_min": 0.84
+   "total_min": 0.83
   },
   {
    "setup": "FP-19_B",
@@ -176,10 +176,10 @@
    "stock_box_setup": [
     -1.5,
     -29.335,
-    -9.82,
+    -9.875,
     29.92,
     31.75,
-    15.82
+    15.875
    ],
    "gcode": "gcode/FP-19_B.ngc",
    "ops": [
@@ -253,10 +253,10 @@
   -2.415,
   29.335,
   -6.0,
-  9.82
+  9.875
  ],
  "plate": false,
- "stock": "6061 bar 3/8 x 1-1/4 in. (G93: bar stock)",
+ "stock": "6061 bar 5/8 x 1-1/4 in. (G93: bar stock)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {

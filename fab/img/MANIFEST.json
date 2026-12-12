@@ -1,0 +1,65 @@
+{
+  "generated_utc": "2026-12-12T23:48:05Z",
+  "git_commit": "66c9957ee7a27221c16718f62006b2d97de6f324",
+  "git_dirty": false,
+  "sources": [
+    "fab/sim.py",
+    "fab/lathe.py",
+    "fab/cam_clips.py",
+    "fab/gcodeutil.py",
+    "fab/cam.py",
+    "fab/pieces.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python fab/sim.py && /tmp/cadvenv/bin/python fab/lathe.py && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python fab/cam_clips.py   # sim-check.png, lathe-check.png, clip-*.png (clips themselves are on YouTube, see fab/README.md)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "trimesh": "5.2.5"
+  },
+  "files": [
+    {
+      "path": "clip-FP-01.png",
+      "bytes": 76717,
+      "sha256": "1cc66d00378c3493e60843f0b151436648a56d2a687d26536003231c36f193ef"
+    },
+    {
+      "path": "clip-FP-02.png",
+      "bytes": 124219,
+      "sha256": "b916a63657de22834255011f8d92a84c5837f91aa1ee2c682fa808aa70ee1089"
+    },
+    {
+      "path": "clip-FP-03.png",
+      "bytes": 161646,
+      "sha256": "b9f9939e8d8110ea918d4805920e420c5b4980c42b9b335f8001f378739100f6"
+    },
+    {
+      "path": "clip-FP-04.png",
+      "bytes": 161668,
+      "sha256": "71471c935fbfdad2218ce18dd73f12f7def16539676a0e1c40c67636ebc11906"
+    },
+    {
+      "path": "clip-FP-07.png",
+      "bytes": 132853,
+      "sha256": "33a2cb55b46ae43e5381380e8c70be761a23c406b64b8cf1e927a7be53d79e19"
+    },
+    {
+      "path": "clip-FP-26.png",
+      "bytes": 95482,
+      "sha256": "4e5dff60ec02306053ad4f7c80a7954883c6abc638dabc5364aa3608406022b6"
+    },
+    {
+      "path": "lathe-check.png",
+      "bytes": 115440,
+      "sha256": "26c3783e66c9f2d39ed885c8b0dc9a22334cfc435fbbc38497a25833f2e3fe6b"
+    },
+    {
+      "path": "sim-check.png",
+      "bytes": 534134,
+      "sha256": "ee33c189198d89b510b123b2c3219f90a3546c743c03bfbd0e1dacf9c45f13b3"
+    }
+  ]
+}

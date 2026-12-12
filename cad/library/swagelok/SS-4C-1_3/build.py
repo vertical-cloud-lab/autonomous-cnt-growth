@@ -41,8 +41,10 @@ def _body():
     return body.cut(S.engraved_arrow(BARREL_D / 2, length=9.0, width=3.6))
 
 
-def drawing(advance: float = 0.0) -> cq.Workplane:
-    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance)
+def drawing(advance: float = 0.0, threads: bool = False) -> cq.Workplane:
+    """threads=True: both ports' 7/16-20 threads on the body and nuts as right-hand helices (S.tube_port);
+    much heavier, for close-ups and fit checks. The joint where the outlet half screws in stays a groove."""
+    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance, threads=threads)
                                                    for ax in AXES.values()]))
 
 
@@ -51,9 +53,10 @@ def datums() -> dict:
             "flow": (0.0, 0.0, 1.0), "body_hexes": [[-HEX[1], -HEX[0]], [HEX[0], HEX[1]]]}
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", threads: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. threads=True: helical threads
+    (see drawing); the default keeps the rings."""
+    return S.lib_build(HERE, lambda: drawing(threads=threads), source)
 
 
 DATUMS = datums()

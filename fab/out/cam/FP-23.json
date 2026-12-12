@@ -205,7 +205,7 @@
      "corner_r": null,
      "freecad_cycle_time": "00:00:16",
      "commands": 46,
-     "cut_min": 0.21,
+     "cut_min": 0.2,
      "rapid_min": 0.0
     }
    ],
@@ -214,7 +214,7 @@
    "taps": 0,
    "cut_min": 0.37,
    "rapid_min": 0.0,
-   "total_min": 0.38
+   "total_min": 0.37
   },
   {
    "setup": "FP-23_C",

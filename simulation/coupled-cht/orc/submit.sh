@@ -1,18 +1,18 @@
 #!/bin/bash
 # Submit the whole campaign in one go, the later lists waiting on the base cases they restart from:
-#   RUN_DIR=~/cnt_hpc/runs/<thread>-<run id> CAMPAIGN=cht1 bash orc/submit.sh [base mesh rays sweep coupled]
+#   RUN_DIR=~/cnt_hpc/runs/<thread>-<run id> CAMPAIGN=cht1 bash orc/submit.sh [base mesh rays sweep coupons coupled]
 # Prints one line per list: name, job id, array size, limits. No QOS is set: ORC chooses (CLAUDE.md).
 # CONSTRAINT=zen3 asks for the AMD nodes on m12; unset, jobs land wherever there is room.
 . "$(dirname "$0")/lib.sh"
 cd "$CC_DIR"
-lists=${*:-base mesh rays sweep coupled}
+lists=${*:-base mesh rays sweep coupons coupled}
 jobs_csv="$CHT_RUNS/jobs.csv"; [ -f "$jobs_csv" ] || echo "list,job_id,tasks,time,mem,submitted_utc" > "$jobs_csv"
 cons=${CONSTRAINT:+--constraint=$CONSTRAINT}
-declare -A TIME=([base]=04:00:00 [mesh]=24:00:00 [rays]=04:00:00 [sweep]=03:00:00)
-declare -A MEM=([base]=16G [mesh]=48G [rays]=16G [sweep]=16G)
+declare -A TIME=([base]=04:00:00 [mesh]=24:00:00 [rays]=04:00:00 [sweep]=03:00:00 [coupons]=06:00:00)
+declare -A MEM=([base]=16G [mesh]=48G [rays]=16G [sweep]=16G [coupons]=16G)
 base_id=""
 for l in $lists; do
-    dep=""; [ -n "$base_id" ] && [ "$l" != base ] && [ "$l" != mesh ] && dep="--dependency=afterok:$base_id"
+    dep=""; [ -n "$base_id" ] && [ "$l" != base ] && [ "$l" != mesh ] && [ "$l" != coupons ] && dep="--dependency=afterok:$base_id"
     if [ "$l" = coupled ]; then
         id=$(sbatch --parsable $cons $dep --export=ALL,RUN_DIR="$RUN_DIR",CAMPAIGN="$CAMPAIGN" \
              --chdir="$CHT_RUNS" orc/coupled.sbatch)

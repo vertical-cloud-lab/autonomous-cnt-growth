@@ -68,9 +68,9 @@
      "feed_mm_min": 312.7,
      "kind": "outline",
      "safe_z": 28.2755,
-     "freecad_cycle_time": "02:32:47",
-     "commands": 21252,
-     "cut_min": 140.92,
+     "freecad_cycle_time": "02:32:45",
+     "commands": 21322,
+     "cut_min": 140.95,
      "rapid_min": 0.14
     },
     {
@@ -167,9 +167,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 6,
-   "cut_min": 141.67,
+   "cut_min": 141.71,
    "rapid_min": 0.21,
-   "total_min": 141.88
+   "total_min": 141.92
   },
   {
    "setup": "FP-26_C",

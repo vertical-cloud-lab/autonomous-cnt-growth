@@ -15,7 +15,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NCARB = {"CH4": 1, "C2H2": 2, "C2H6": 2, "C3H6": 3, "C4H4": 4, "C4H2": 4, "C6H6": 6}
 
 
 def main():
@@ -37,8 +36,9 @@ def main():
             cs = c["carbon_species_ppm"]
             row.update(chemical_heat_W=c["chemical_heat_W"], tube_residence_s=c["tube_residence_s"],
                        cell_residence_s=c["cell_residence_s"], volume_above_700C_mL=round(c["volume_above_700C_L"] * 1e3, 1),
-                       c2h2_ppm=cs.get("C2H2", 0.0), ch4_ppm=cs.get("CH4", 0.0),
-                       active_C_ppm=round(sum(NCARB[s] * v for s, v in cs.items() if s in NCARB), 1))
+                       c2h2_ppm=cs.get("C2H2", 0.0), c4h4_ppm=cs.get("C4H4", 0.0), ch4_ppm=cs.get("CH4", 0.0),
+                       c2h6_ppm=cs.get("C2H6", 0.0),
+                       alkyne_C_ppm=round(2 * cs.get("C2H2", 0.0) + 4 * cs.get("C4H4", 0.0) + 4 * cs.get("C4H2", 0.0), 1))
         rows.append(row)
     if not rows:
         raise SystemExit(f"no loop iterations for {case} in {loop_dir}")

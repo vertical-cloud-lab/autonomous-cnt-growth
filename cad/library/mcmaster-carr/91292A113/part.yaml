@@ -10,24 +10,11 @@ vendor_cad:
   terms: "Not fetched; drawn from the standard."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "91292A113.step", sha256: 8456a32836d2071dcd5b05181c2d7d99175f58707e755fbde8991544afa4ea17, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.0, 3.5]}}
+    - {file: "91292A113.step", sha256: 8456a32836d2071dcd5b05181c2d7d99175f58707e755fbde8991544afa4ea17, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.0, 3.5]}, build_kwargs: {threads: true}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ISO 4762 M3: head 5.5 x 3, 2.5 mm hex (agent-applied)", confidence: "medium"}
+  - {feature: "thread (build threads=True)", value_mm: "M3 x 0.5 right hand in McMaster's form: crest and root flats P/8, depth 3H/4, 60 deg flanks; phase 0.34375 (middle of the crest flat at +X); the groove's floor runs out along a 45 deg cone r = 1.5508 - z under the head", source: "ISO 68-1 profile (cad/library/standards/threads.py), form, phase and run-out fitted to McMaster's STEP (standards/fit_thread.py: flank angle 60.00 deg, flank RMS 0.0006 mm)", confidence: high}
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, 10.0], normal: [0, 0, 1]}
-fidelity:
-  exceptions:
-    - gates: [surface, volume]
-      face_types: [bspline]
-      region: [-1.6, 1.6, -1.6, 1.6, -0.01, 10.01]
-      what: the thread on the shank
-      kind: cosmetic
-      reason: McMaster's STEP draws the thread form as helical B-spline faces; the model draws the shank at the major diameter, so the file's thread flanks sit up to a thread depth inside ours and its volume is smaller by the thread's grooves
-    - gates: [surface]
-      face_types: [cone]
-      region: [-1.6, 1.6, -1.6, 1.6, -0.01, 1.5]
-      what: the thread's run-out cone under the head
-      kind: cosmetic
-      reason: McMaster's STEP starts the thread with a conical run-out just under the head, inside the major-diameter shank the model draws

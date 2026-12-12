@@ -1,0 +1,1030 @@
+{
+ "slug": "growth",
+ "title": "Growth module",
+ "frames": 4304,
+ "seconds": 172.2,
+ "render_seconds": 1449,
+ "lines": 125,
+ "vendors": 12,
+ "subtotal_low_usd": 49804.04,
+ "subtotal_high_usd": 60375.53,
+ "summary_low_usd": 49804.04,
+ "summary_high_usd": 60375.53,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [
+  "Screws, M5 x 0.8 x 8 mm socket head, 18-8 SS"
+ ],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "MTI Corporation",
+   "id": "G1",
+   "pn": "OTF1200XS25V110",
+   "seconds": 1.9,
+   "source": "library: cad/library/mti/OTF-1200X-S"
+  },
+  {
+   "kind": "part",
+   "box": "MTI Corporation",
+   "id": "G2",
+   "pn": "TQ25D1000",
+   "seconds": 1.7,
+   "source": "library: cad/library/mti/TQ25D1000"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G13",
+   "pn": "F0450XQF40",
+   "seconds": 1.9,
+   "source": "library: cad/library/kurt-j-lesker/F0450XQF40"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G10",
+   "pn": "C6-0450",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/C6-0450"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G17",
+   "pn": "VPZL-450",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/VPZL-450"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G18",
+   "pn": "RF450X275",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/RF450X275"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G19",
+   "pn": "FN-0275",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/FN-0275"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G20",
+   "pn": "F0275X000N",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/F0275X000N"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G35",
+   "pn": "F0450XQF63",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/F0450XQF63"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G16",
+   "pn": "AGV0250PVIF",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/AGV0250PVIF"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G37",
+   "pn": "QF63-SAVR",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF63-SAVR"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G21",
+   "pn": "F0450XQF40",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/F0450XQF40"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G22",
+   "pn": "QF40-150-6X",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-6X"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G23",
+   "pn": "MH-QF-B24",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/MH-QF-B24"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G39",
+   "pn": "C41411000",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/C41411000"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G41",
+   "pn": "SE024D3XX",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/SE024D3XX"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G42",
+   "pn": "ASVQF25-24DC",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/ASVQF25-24DC"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G112",
+   "pn": "CV0150SVQF",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/CV0150SVQF"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G47",
+   "pn": "QF40XQF25",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF40XQF25"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G111",
+   "pn": "QF25XQF16",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF25XQF16"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G113",
+   "pn": "QF40-150-SB",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-SB"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G49",
+   "pn": "QF40-150-C",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-C"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "G43",
+   "pn": "KJL275808",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/KJL275808"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G14",
+   "pn": "QF40XVC100",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF40XVC100"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G15",
+   "pn": "QF25XVC100",
+   "seconds": 0.55,
+   "source": "model: growth (inlet_cap)"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G36",
+   "pn": "QF25-100-T",
+   "seconds": 0.55,
+   "source": "model: growth (inlet_cap)"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G38",
+   "pn": "QF-SSC-ALM",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF-SSC-ALM"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G63",
+   "pn": "GA-0450",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/GA-0450"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G64",
+   "pn": "HBS31224200",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/HBS31224200"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G65",
+   "pn": "GA-0275",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/GA-0275"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G66",
+   "pn": "HBS25028138",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/HBS25028138"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G110",
+   "pn": "HSS25028125P-7",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/HSS25028125P-7"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G114",
+   "pn": "QF40-150-SRV",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-SRV"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G115",
+   "pn": "QF25-100-SRV",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF25-100-SRV"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G116",
+   "pn": "QF25-100-C",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF25-100-C"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G117",
+   "pn": "QF16-075-SRV",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF16-075-SRV"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G118",
+   "pn": "QF16-075-C",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF16-075-C"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G91",
+   "pn": "QF25-100-SRV",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF25-100-SRV"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "G92",
+   "pn": "QF25-100-C",
+   "seconds": 0.55,
+   "source": "library: cad/library/kurt-j-lesker/QF25-100-C"
+  },
+  {
+   "kind": "part",
+   "box": "HeatWave Labs",
+   "id": "G11",
+   "pn": "102746-01",
+   "seconds": 1.9,
+   "source": "model: growth (heater_body)"
+  },
+  {
+   "kind": "part",
+   "box": "HeatWave Labs",
+   "id": "G11a",
+   "pn": "101689-01",
+   "seconds": 1.7,
+   "source": "model: growth (heater_tc)"
+  },
+  {
+   "kind": "bag",
+   "box": "HeatWave Labs",
+   "id": "G11b",
+   "pn": "101470-03",
+   "seconds": 1.3,
+   "source": "model: growth (heater_inline_connectors)"
+  },
+  {
+   "kind": "bag",
+   "box": "HeatWave Labs",
+   "id": "G11c",
+   "pn": "101471-01",
+   "seconds": 1.3,
+   "source": "model: growth (heater_beads)"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12",
+   "pn": "100800",
+   "seconds": 1.9,
+   "source": "model: growth (stage_flange)"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12e",
+   "pn": "100190",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12f",
+   "pn": "101080",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12g",
+   "pn": "100840",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12k",
+   "pn": "111309",
+   "seconds": 1.7,
+   "source": "model: growth (stage_posts)"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12l",
+   "pn": "111307",
+   "seconds": 1.7,
+   "source": "stock: 152 x 152 x 3.0 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12m",
+   "pn": "111301",
+   "seconds": 1.7,
+   "source": "stock: 305 x 25 x 9.5 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "G12n",
+   "pn": "111321",
+   "seconds": 1.7,
+   "source": "model: growth (heater_power_wires)"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12a",
+   "pn": "100970",
+   "seconds": 0.55,
+   "source": "model: growth (stage_connector)"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12b",
+   "pn": "100980",
+   "seconds": 0.55,
+   "source": "model: growth (stage_contacts)"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12c",
+   "pn": "100990",
+   "seconds": 0.55,
+   "source": "model: growth (stage_contacts)"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12d",
+   "pn": "101000",
+   "seconds": 0.55,
+   "source": "model: growth (stage_contacts)"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12h",
+   "pn": "210003",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12i",
+   "pn": "210005",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "G12j",
+   "pn": "210426",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "part",
+   "box": "Thermo Fisher Scientific",
+   "id": "G12o",
+   "pn": "010044.GH",
+   "seconds": 1.9,
+   "source": "stock: 100 x 100 x 0.2 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70",
+   "pn": "5537T902",
+   "seconds": 1.9,
+   "source": "library: cad/library/mcmaster-carr/5537T902"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70a",
+   "pn": "5537T902",
+   "seconds": 1.7,
+   "source": "library: cad/library/mcmaster-carr/5537T902"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70b",
+   "pn": "5537T902",
+   "seconds": 1.7,
+   "source": "library: cad/library/mcmaster-carr/5537T902"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70c",
+   "pn": "5537T902",
+   "seconds": 1.7,
+   "source": "library: cad/library/mcmaster-carr/5537T902"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70d",
+   "pn": "5537T902",
+   "seconds": 1.7,
+   "source": "library: cad/library/mcmaster-carr/5537T902"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G70g",
+   "pn": "5537T983",
+   "seconds": 1.7,
+   "source": "library: cad/library/mcmaster-carr/5537T983"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G71",
+   "pn": "89155K137",
+   "seconds": 1.7,
+   "source": "stock: 1219 x 610 x 12.7 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G71a",
+   "pn": "89155K46",
+   "seconds": 1.7,
+   "source": "stock: 610 x 610 x 12.7 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G72",
+   "pn": "89155K117",
+   "seconds": 1.7,
+   "source": "stock: 1219 x 610 x 6.3 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G72a",
+   "pn": "89155K26",
+   "seconds": 1.7,
+   "source": "stock: 610 x 610 x 6.3 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G73",
+   "pn": "89155K116",
+   "seconds": 1.7,
+   "source": "stock: 914 x 914 x 6.3 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G60",
+   "pn": "9008K68",
+   "seconds": 1.7,
+   "source": "stock: 305 x 102 x 101.6 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G33",
+   "pn": "89785K824",
+   "seconds": 1.7,
+   "source": "model: growth (gas_lines)"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G67",
+   "pn": "9548K201",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "G68",
+   "pn": "9548K111",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G70e",
+   "pn": "5537T536",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/5537T536"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G70f",
+   "pn": "5537T67",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/5537T67"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G70h",
+   "pn": "92095A226",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/92095A226"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G70i",
+   "pn": "92095A240",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/92095A240"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G60a",
+   "pn": "92095A242",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/92095A242"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G96",
+   "pn": "91292A128",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/91292A128"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G97",
+   "pn": "91292A127",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/91292A127"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G59",
+   "pn": "",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G98",
+   "pn": "92196A198",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/92196A198"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G99",
+   "pn": "91292A125",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/91292A125"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G58",
+   "pn": "91292A126",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/91292A126"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G79",
+   "pn": "93625A200",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/93625A200"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G80i",
+   "pn": "91116A150",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "G81a",
+   "pn": "92095A190",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "part",
+   "box": "Agilent",
+   "id": "G40",
+   "pn": "IDP3B01",
+   "seconds": 1.9,
+   "source": "library: cad/library/agilent/IDP3B01"
+  },
+  {
+   "kind": "bag",
+   "box": "Agilent",
+   "id": "G90",
+   "pn": "KASW025025",
+   "seconds": 2.6,
+   "source": "library: cad/library/agilent/KASW025025"
+  },
+  {
+   "kind": "part",
+   "box": "Vaisala",
+   "id": "G44",
+   "pn": "DMT153A2AA1A1A0A0N",
+   "seconds": 1.9,
+   "source": "library: cad/library/vaisala/DMT153A2AA1A1A0A0N"
+  },
+  {
+   "kind": "part",
+   "box": "Vaisala",
+   "id": "G119",
+   "pn": "225220SP",
+   "seconds": 1.7,
+   "source": "library: cad/library/vaisala/225220SP"
+  },
+  {
+   "kind": "part",
+   "box": "Vaisala",
+   "id": "G120",
+   "pn": "221524SP",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "G24",
+   "pn": "MC-1SLPM-D-DB9M kit",
+   "seconds": 1.9,
+   "source": "library: cad/library/alicat/MC-1SLPM-D-DB9M"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "G25",
+   "pn": "MC-1SLPM-D-DB9M kit",
+   "seconds": 1.7,
+   "source": "library: cad/library/alicat/MC-1SLPM-D-DB9M"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "G26",
+   "pn": "MC-2SLPM-D-DB9M kit",
+   "seconds": 1.7,
+   "source": "library: cad/library/alicat/MC-2SLPM-D-DB9M"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "G27",
+   "pn": "MC-1SLPM-D-DB9M kit",
+   "seconds": 1.7,
+   "source": "library: cad/library/alicat/MC-1SLPM-D-DB9M"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "G28",
+   "pn": "MC-100SCCM-D-DB9M kit",
+   "seconds": 1.7,
+   "source": "library: cad/library/alicat/MC-100SCCM-D-DB9M"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G32",
+   "pn": "6LVV-DPS4-C",
+   "seconds": 1.9,
+   "source": "library: cad/library/swagelok/6LVV-DPS4-C"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G55",
+   "pn": "SS-4C-1/3",
+   "seconds": 1.7,
+   "source": "library: cad/library/swagelok/SS-4C-1_3"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G56",
+   "pn": "SS-4FW-7",
+   "seconds": 1.7,
+   "source": "library: cad/library/swagelok/SS-4FW-7"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G86",
+   "pn": "6LVV-DPS4-CM-2",
+   "seconds": 1.7,
+   "source": "library: cad/library/swagelok/6LVV-DPS4-CM-2"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G87",
+   "pn": "6LVV-DPLS4",
+   "seconds": 1.7,
+   "source": "library: cad/library/swagelok/6LVV-DPLS4"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G74",
+   "pn": "MS-HTB-4",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G75",
+   "pn": "MS-IG-468",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "G34",
+   "pn": "6LVV-DPS4-O",
+   "seconds": 1.7,
+   "source": "library: cad/library/swagelok/6LVV-DPS4-O"
+  },
+  {
+   "kind": "bag",
+   "box": "Swagelok",
+   "id": "G52",
+   "pn": "SS-400-3",
+   "seconds": 0.55,
+   "source": "library: cad/library/swagelok/SS-400-3"
+  },
+  {
+   "kind": "bag",
+   "box": "Swagelok",
+   "id": "G53",
+   "pn": "SS-400-1-2",
+   "seconds": 0.55,
+   "source": "library: cad/library/swagelok/SS-400-1-2"
+  },
+  {
+   "kind": "bag",
+   "box": "Swagelok",
+   "id": "G54",
+   "pn": "SS-400-61",
+   "seconds": 0.55,
+   "source": "library: cad/library/swagelok/SS-400-61"
+  },
+  {
+   "kind": "bag",
+   "box": "Swagelok",
+   "id": "G88",
+   "pn": "SS-400-4",
+   "seconds": 0.55,
+   "source": "library: cad/library/swagelok/SS-400-4"
+  },
+  {
+   "kind": "bag",
+   "box": "Swagelok",
+   "id": "G89",
+   "pn": "SS-SS4",
+   "seconds": 0.55,
+   "source": "library: cad/library/swagelok/SS-SS4"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G80",
+   "pn": "SCE-16H1208LP",
+   "seconds": 1.9,
+   "source": "library: cad/library/automationdirect/SCE-16H1208LP"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G80a",
+   "pn": "SCE-16P12",
+   "seconds": 1.7,
+   "source": "library: cad/library/automationdirect/SCE-16P12"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G80b",
+   "pn": "DN-R35S1-2",
+   "seconds": 1.7,
+   "source": "library: cad/library/automationdirect/DN-R35S1-2"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G80c",
+   "pn": "FAZ-C20-2-NA-L",
+   "seconds": 1.7,
+   "source": "library: cad/library/automationdirect/FAZ-C20-2-NA-L"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G80d",
+   "pn": "FAZ-C6-2-NA-L",
+   "seconds": 1.7,
+   "source": "library: cad/library/automationdirect/FAZ-C6-2-NA-L"
+  },
+  {
+   "kind": "part",
+   "box": "AutomationDirect",
+   "id": "G85",
+   "pn": "CWBS12-33-30C03",
+   "seconds": 1.7,
+   "source": "library: cad/library/automationdirect/CWBS12-33-30C03"
+  },
+  {
+   "kind": "bag",
+   "box": "AutomationDirect",
+   "id": "G80e",
+   "pn": "DN-T12-A",
+   "seconds": 0.65,
+   "source": "library: cad/library/automationdirect/DN-T12-A"
+  },
+  {
+   "kind": "bag",
+   "box": "AutomationDirect",
+   "id": "G80f",
+   "pn": "DN-G10-10",
+   "seconds": 0.65,
+   "source": "library: cad/library/automationdirect/DN-G10-10"
+  },
+  {
+   "kind": "bag",
+   "box": "AutomationDirect",
+   "id": "G80g",
+   "pn": "DN-EB35MN",
+   "seconds": 0.65,
+   "source": "library: cad/library/automationdirect/DN-EB35MN"
+  },
+  {
+   "kind": "bag",
+   "box": "AutomationDirect",
+   "id": "G80h",
+   "pn": "DN-EC1210MN",
+   "seconds": 0.65,
+   "source": "library: cad/library/automationdirect/DN-EC1210MN"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "G81",
+   "pn": "2173-T7-ND",
+   "seconds": 1.9,
+   "source": "library: cad/library/labjack/T7"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "G82",
+   "pn": "1866-5578-ND",
+   "seconds": 1.7,
+   "source": "library: cad/library/mean-well/HDR-150-24"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "G83",
+   "pn": "E5CC-QX2ASM-800-ND",
+   "seconds": 1.7,
+   "source": "library: cad/library/omron/E5CC-QX2ASM-800"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "G84",
+   "pn": "285-2199-ND",
+   "seconds": 1.7,
+   "source": "library: cad/library/tdk-lambda/Z20-10-U"
+  },
+  {
+   "kind": "table",
+   "items": 83,
+   "seconds": 7.2,
+   "table_mm": [
+    4628,
+    1896
+   ]
+  }
+ ],
+ "quick": false
+}

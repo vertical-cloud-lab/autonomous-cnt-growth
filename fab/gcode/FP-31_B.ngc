@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:50.700976)
+(Output Time:2026-12-12 23:16:22.160104)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -55,7 +55,7 @@ M8
 (Step floor at z -15.00 from 0.00, 24 x 67 mm) 
 G0 Z11.000 
 G0 X57.435 Y-22.475 
-G0 Z9.000 
+G0 Z8.000 
 G1 X57.435 Y-22.475 Z-10.000 F971.550 
 G1 X57.435 Y-17.525 Z-10.000 F1943.100 
 G1 X51.609 Y-17.525 Z-10.000 F1943.100 

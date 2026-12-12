@@ -54,11 +54,17 @@ PR 70, ping G (vcl-bot, approved by Sterling), run started 20:45 UTC with a six-
    lab layout, and this run's nine faults.
 4. The first push was rejected because the hub had moved. I fetched, rebased again, moved the main checkout's
    branch to the rebased commit (`git reset --keep`) and pushed.
+5. The first charging-spot render ran its 5 s close-up to the frame's right edge (the station body cut by the
+   frame). The close-up is now an inset with a border and a margin.
+6. Re-renders of the charging-spot clip crashed with `X_GLXMakeCurrent BadAccess`: once when two renders started in
+   the same second (`xvfb-run -a` handed both the same display), once at the close-up after the cell's frames, and
+   every time in the MuJoCo clip. MuJoCo holds an EGL context in that process, and the close-up's pyvista windows
+   use GLX. The close-up is now drawn first, in a spawned process (`render.py`, `_dock_detail`).
 
 ## The parts kit (Sterling at 7:56)
 
 - `kit_data.py`:
-  - Every bought line goes into five kits by BOM module, one box per vendor.
+  - Every bought line goes into six kits by BOM module, one box per vendor.
   - Shapes come from library reconstructions (vendor CAD off), stock blocks, plain ISO fasteners, or the subsystem
     models' parts.
   - A line with no shape is a closed carton.
@@ -89,6 +95,21 @@ PR 70, ping G (vcl-bot, approved by Sterling), run started 20:45 UTC with a six-
 5. Labels ran long: long vendor names, DigiKey part numbers and the date line. Vendor notes in parentheses are
    dropped, a part number that doesn't fit at 52 px uses 48 px, and the bottom band was shortened. Shortened text is
    logged in each `steps.json`.
+6. The first full pass (growth 171 s, indenter 90 s, robot cell 55 s) still shortened 9 labels, one a DigiKey part
+   number (`1939-USBC10KM302M0USBAMWHR-ND`), and showed small-part rows with a price but no name (lines without a
+   part number). Vendor and part number now step down to 48 px and then wrap (a part number after a hyphen), the
+   description takes three lines, and a row without a part number shows its description. A test over every line
+   of every kit shortens nothing.
+7. Two lines looked wrong: the molybdenum foil (bought as a 100 x 100 x 0.25 mm sheet) showed as the shield made
+   from it, because the stock rule read inches only; and a $2,000 to $5,000 HeatWave part rode in the small-parts
+   bag. Metric stock sizes and foil are read now, and a part of $500 or more always gets its own label.
+8. The BOM grew while the clips rendered. The metrology and lab-layout modules arrived first (ping F), so a sixth
+   kit takes them, with the station's shapes from `metrology/cad/station.py` (registered at run time, so ping B's
+   `meshcache.py` stays as it was). Then ping E added the electronics, fab and tools modules (80 lines). The clips
+   stop at the BOM of commit f7636cc: the full cut records it, and `check_clips.py` reconciles against
+   `bom/cost.md` at that commit. A send-out measurement (MTR15) is a service and is left out like the X* lines.
+9. All kits were re-rendered for 6 to 8, in a separate worktree with the threads and markings helpers' commits
+   merged, so the robot-cell renders running in the main worktree were not disturbed.
 
 ## Threads and markings
 

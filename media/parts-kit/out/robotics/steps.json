@@ -1,0 +1,270 @@
+{
+ "slug": "robotics",
+ "title": "Robot cell",
+ "frames": 1383,
+ "seconds": 55.3,
+ "render_seconds": 452,
+ "lines": 30,
+ "vendors": 6,
+ "subtotal_low_usd": 126299.55,
+ "subtotal_high_usd": 192671.93,
+ "summary_low_usd": 126299.55,
+ "summary_high_usd": 192671.93,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [
+  "Sample carriers: fused quartz plate with gripper notches and etched 2D code"
+ ],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "MiR / Universal Robots authorized distributor (to quote)",
+   "id": "R1",
+   "pn": "MC250 with UR12e-1300 (named UR10e on MiR's sheets), MiR250 (non-ESD)",
+   "seconds": 1.9,
+   "source": "library: cad/library/mobile-industrial-robots/mir250 + cad/library/enabled-robotics/102450 + cad/library/universal-robots/ur12e-1300"
+  },
+  {
+   "kind": "part",
+   "box": "MiR / Universal Robots authorized distributor (to quote)",
+   "id": "R11",
+   "pn": "MiR Charge 48V",
+   "seconds": 1.7,
+   "source": "library: cad/library/mobile-industrial-robots/mir-charge-48v"
+  },
+  {
+   "kind": "part",
+   "box": "Automation Distribution (Robotiq distributor)",
+   "id": "R2",
+   "pn": "HND-ES-UR-KIT",
+   "seconds": 1.9,
+   "source": "library: cad/library/robotiq/hnd-grp + cad/library/robotiq/grp-es-cpl-077"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R3a",
+   "pn": "9008K46",
+   "seconds": 1.9,
+   "source": "stock: 305 x 38 x 38.1 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R3b",
+   "pn": "9089K124",
+   "seconds": 1.7,
+   "source": "stock: 305 x 25 x 12.7 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R6a",
+   "pn": "89015K18",
+   "seconds": 1.7,
+   "source": "stock: 305 x 305 x 3.2 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R7a",
+   "pn": "88895K66",
+   "seconds": 1.7,
+   "source": "stock: 1219 x 610 x 3.2 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R9a",
+   "pn": "89155K29",
+   "seconds": 1.7,
+   "source": "stock: 457 x 457 x 12.7 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R9b",
+   "pn": "8574K55",
+   "seconds": 1.7,
+   "source": "stock: 610 x 610 x 6.3 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R9c",
+   "pn": "1586A22",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R10a",
+   "pn": "89155K442",
+   "seconds": 1.7,
+   "source": "stock: 305 x 305 x 12.7 mm block from the BOM's stock size"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "R21",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R3c",
+   "pn": "91292A112",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R3d",
+   "pn": "91585A194",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R3e",
+   "pn": "92125A128",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R5a",
+   "pn": "91292A108",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R5b",
+   "pn": "91292A111",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R6b",
+   "pn": "92125A190",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "R9d",
+   "pn": "91292A137",
+   "seconds": 0.55,
+   "source": "fastener: plain ISO shape from the BOM's size"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R4",
+   "pn": "2311-82635DSD405-ND",
+   "seconds": 1.9,
+   "source": "library: cad/library/intel-realsense/82635dsd405"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R4a",
+   "pn": "1939-USBC10KM302M0USBAMWHR-ND",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R15",
+   "pn": "2648-SC1224-ND",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R16",
+   "pn": "SC0261",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R16a",
+   "pn": "SC0123",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R17",
+   "pn": "2648-SC1431-ND",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "R17a",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "quartz fabricator (to quote)",
+   "id": "R8",
+   "pn": "",
+   "seconds": 2.6,
+   "source": "model: robotics (carrier)"
+  },
+  {
+   "kind": "part",
+   "box": "Airgas",
+   "id": "R19",
+   "pn": "A61330",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Airgas",
+   "id": "R20",
+   "pn": "A61322",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Airgas",
+   "id": "R20a",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "table",
+   "items": 24,
+   "seconds": 7.2,
+   "table_mm": [
+    3752,
+    1392
+   ]
+  }
+ ],
+ "quick": false
+}

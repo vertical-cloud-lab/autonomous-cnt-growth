@@ -41,19 +41,22 @@ FACE_BOT = -HEX_Z[0] - STOP               # hex face toward the bottom port, rel
 PHASE = 0.7                               # panel thread crest phase (a free section azimuth)
 
 
-def _body():
+def _body(threads: bool = False):
     hexb = S.body_hex(F, HEX_Z[0], HEX_Z[1])
     core = S.revolve([(HEX_Z[1] - 0.2, 0.0), (HEX_Z[1] - 0.2, COLLAR[2]), (COLLAR[1], COLLAR[2]),
                       (COLLAR[1], UNDERCUT[2]), (UNDERCUT[1] + 0.05, UNDERCUT[2]), (UNDERCUT[1] + 0.05, 0.0)])
-    thread = S.ext_thread(THREAD_Z[0], THREAD_Z[1], PHASE)
+    thread = (S.ext_thread_helix if threads else S.ext_thread)(THREAD_Z[0], THREAD_Z[1], PHASE)
     relief = S.zcyl(2 * RELIEF_TOP[1], THREAD_Z[1] - 0.05, STOP + FACE_TOP - THREAD_Z[1] + 0.1)
     return S.fuse([hexb, core, thread, relief])
 
 
-def drawing(panel_t: float = 6.35, advance: float = 0.0) -> cq.Workplane:
-    nut = S.locknut(F, PANEL_FACE + panel_t, NUT_T, PHASE)
-    c = S.assemble(_body(), [S.tube_port(STOP, (0, 0, 1), face=FACE_TOP, advance=advance),
-                             S.tube_port(STOP, (0, 0, -1), face=FACE_BOT, advance=advance)])
+def drawing(panel_t: float = 6.35, advance: float = 0.0, threads: bool = False) -> cq.Workplane:
+    """threads=True: the panel thread and the locknut (7/16-20, as the rings) and both ports' 7/16-20 threads on the
+    body and nuts as right-hand helices (S.ext_thread_helix, S.locknut_helix, S.tube_port); much heavier, for
+    close-ups and fit checks."""
+    nut = (S.locknut_helix if threads else S.locknut)(F, PANEL_FACE + panel_t, NUT_T, PHASE)
+    c = S.assemble(_body(threads), [S.tube_port(STOP, (0, 0, 1), face=FACE_TOP, advance=advance, threads=threads),
+                                    S.tube_port(STOP, (0, 0, -1), face=FACE_BOT, advance=advance, threads=threads)])
     return cq.Workplane().add(cq.Compound.makeCompound(list(c.Solids()) + [nut]))
 
 
@@ -67,9 +70,10 @@ def datums(panel_t: float = 6.35) -> dict:
             "thread_engaged_by_locknut": min(NUT_T, THREAD_Z[1] - (PANEL_FACE + panel_t))}
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", threads: bool = False):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py. threads=True: helical threads
+    (see drawing); the default keeps the rings."""
+    return S.lib_build(HERE, lambda: drawing(threads=threads), source)
 
 
 DATUMS = datums()

@@ -1,7 +1,7 @@
 # Brief for an approval-gated ORC session: the coupled-cht campaign (ready to post)
 
 Post this as the comment that starts the ORC session on PR 70 (or the issue that replaces it), with the ORC handle
-at the start. It runs about 110 core-hours of CPU work (about 220 allocated), no GPUs.
+at the start. It runs about 130 core-hours of CPU work (about 260 allocated), no GPUs.
 
 ---
 
@@ -11,11 +11,11 @@ Work in your run folder `~/cnt_hpc/runs/<thread>-<run id>` with a worktree of th
 
 1. **Setup:** `RUN_DIR=<run folder> bash <run folder>/repo/simulation/coupled-cht/orc/setup.sh`. If the image
    build fails without root, build and copy the image from the runner as `orc/README.md` says ("The solver
-   image"), then rerun setup.sh. Report: Python OK, image OK, meshes built, the case counts (2, 4, 2, 64).
+   image"), then rerun setup.sh. Report: Python OK, image OK, meshes built, the case counts (2, 4, 2, 64, 20).
 2. **Smoke test:** run line 1 of `specs/base.jsonl` with a 30-minute limit and `iters` set to 50 (copy the line,
    edit, and point `SPECS` at the copy). Check that `post.json` has a heater power and a coupon field, and that
    `PROVENANCE.json` lists the inputs and outputs. Cancel nothing you didn't submit.
-3. **Submit:** `RUN_DIR=... CAMPAIGN=cht1 bash orc/submit.sh` (all five lists; `base` first, the restarts wait on
+3. **Submit:** `RUN_DIR=... CAMPAIGN=cht1 bash orc/submit.sh` (all six lists; `base` first, the restarts wait on
    it). Post the job ids and array sizes.
 4. **Watch:** `squeue --me`, and the per-case `post.json` as they land. If a case fails, read its `log.solve` and
    `case_run.err`, fix it in the repo (commit on the thread's branch), and resubmit that case alone.

@@ -25,7 +25,7 @@
   "url": "https://youtu.be/-dZWbfJg10s",
   "privacy": "unlisted",
   "source": "out/clips/S4_cad.mp4 (not committed)",
-  "rendered_from": "9583ab4",
+  "rendered_from": "b208ba9",
   "replaces": "L0cCT5QiIFY",
   "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
@@ -41,7 +41,7 @@
   "url": "https://youtu.be/Swgyo0bvYxo",
   "privacy": "unlisted",
   "source": "out/clips/dock_cad.mp4 (not committed)",
-  "rendered_from": "9583ab4",
+  "rendered_from": "b208ba9",
   "replaces": "jo1m4t74Cc4",
   "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
@@ -71,15 +71,17 @@
   "url": "https://youtu.be/FRqHgCk-jbk",
   "privacy": "unlisted",
   "source": "out/clips/S4_mujoco.mp4 (not committed)",
-  "rendered_from": "9583ab4",
+  "rendered_from": "b208ba9",
   "replaces": "YX3vpsXdJuQ",
   "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  },
  "dock_mujoco": {
-  "id": "U1FC4qTf4gE",
-  "url": "https://youtu.be/U1FC4qTf4gE",
+  "id": "3u3YUGUWGYU",
+  "url": "https://youtu.be/3u3YUGUWGYU",
   "privacy": "unlisted",
   "source": "out/clips/dock_mujoco.mp4 (not committed)",
-  "rendered_from": "083a02a"
+  "rendered_from": "b208ba9",
+  "replaces": "U1FC4qTf4gE",
+  "why": "PR 70, ping G: docked as MiR specifies (pads on the charger's contacts), MiR's 44 s docking"
  }
 }

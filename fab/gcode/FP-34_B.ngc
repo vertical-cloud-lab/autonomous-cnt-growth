@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:52.995497)
+(Output Time:2026-12-12 23:16:23.846600)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,13 +12,13 @@ M6 T1
 G43 H1 
 M3 S3000 
 (finish operation: TC1_Job_FP_34_B)
-(begin operation: Face top 6.00 to z 0.00)
+(begin operation: Face top 5.87 to z 0.00)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 6.00 to z 0.00) 
-G0 Z11.000 
-(finish operation: Face top 6.00 to z 0.00)
+(Face top 5.87 to z 0.00) 
+G0 Z10.875 
+(finish operation: Face top 5.87 to z 0.00)
 (Coolant Off:Flood)
 M9
 (begin operation: TC3_Job_FP_34_B)
@@ -34,41 +34,50 @@ M3 S8100
 (Coolant On:Flood)
 M8
 (Step floor at z -1.00 from 0.00, 14 x 42 mm) 
-G0 Z11.000 
-G0 X38.825 Y-10.825 
-G0 Z9.000 
-G1 X38.825 Y-10.825 Z-1.000 F462.915 
-G1 X38.825 Y-7.233 Z-1.000 F925.830 
-G1 X35.233 Y-10.825 Z-1.000 F925.830 
-G1 X31.641 Y-10.825 Z-1.000 F925.830 
-G1 X38.825 Y-3.641 Z-1.000 F925.830 
-G1 X38.825 Y-3.175 Z-1.000 F925.830 
-G1 X35.699 Y-3.175 Z-1.000 F925.830 
-G1 X28.049 Y-10.825 Z-1.000 F925.830 
-G1 X24.457 Y-10.825 Z-1.000 F925.830 
-G1 X32.107 Y-3.175 Z-1.000 F925.830 
-G1 X28.514 Y-3.175 Z-1.000 F925.830 
-G1 X20.864 Y-10.825 Z-1.000 F925.830 
-G1 X17.272 Y-10.825 Z-1.000 F925.830 
-G1 X24.922 Y-3.175 Z-1.000 F925.830 
-G1 X21.330 Y-3.175 Z-1.000 F925.830 
-G1 X13.680 Y-10.825 Z-1.000 F925.830 
-G1 X10.088 Y-10.825 Z-1.000 F925.830 
-G1 X17.738 Y-3.175 Z-1.000 F925.830 
-G1 X14.146 Y-3.175 Z-1.000 F925.830 
-G1 X6.496 Y-10.825 Z-1.000 F925.830 
-G1 X3.175 Y-10.825 Z-1.000 F925.830 
-G1 X3.175 Y-10.554 Z-1.000 F925.830 
-G1 X10.554 Y-3.175 Z-1.000 F925.830 
-G1 X6.962 Y-3.175 Z-1.000 F925.830 
-G1 X3.175 Y-6.962 Z-1.000 F925.830 
-G1 X3.175 Y-3.370 Z-1.000 F925.830 
+G0 Z10.875 
+G0 
+G0 X24.237 Y-7.967 
+G0 X24.237 Y-7.967 Z7.875 
+G1 X24.237 Y-7.967 Z-1.000 F462.915 
+G1 X24.237 Y-6.033 Z-1.000 F925.830 
+G1 X6.033 Y-6.032 Z-1.000 F925.830 
+G1 X6.033 Y-7.967 Z-1.000 F925.830 
+G1 X24.237 Y-7.967 Z-1.000 F925.830 
+G0 Z10.875 
+G0 X27.095 Y-10.825 Z10.875 
+G0 X27.095 Y-10.825 Z7.875 
+G1 X27.095 Y-10.825 Z-1.000 F462.915 
+G1 X27.095 Y-3.175 Z-1.000 F925.830 
 G1 X3.175 Y-3.175 Z-1.000 F925.830 
-G1 X3.370 Y-3.175 Z-1.000 F925.830 
-G1 X3.175 Y-3.370 Z-1.000 F925.830 
-G0 Z11.000 
-G0 Z11.000 
+G1 X3.175 Y-10.825 Z-1.000 F925.830 
+G1 X27.095 Y-10.825 Z-1.000 F925.830 
+G0 Z10.875 
+G0 Z10.875 
 (finish operation: Step floor at z -1.00 from 0.00, 14 x 42 mm)
+(Coolant Off:Flood)
+M9
+(begin operation: TC22_Job_FP_34_B)
+(machine units: mm/min)
+(TC22_Job_FP_34_B) 
+M5
+M6 T22 
+G43 H22 
+M3 S8100 
+(finish operation: TC22_Job_FP_34_B)
+(begin operation: Drill Ø5.00 for M6 tap at 8.0 -7.0, z -1.00 to -6.10)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.00 for M6 tap at 8.0 -7.0, z -1.00 to -6.10) 
+(Begin Drilling) 
+G0 Z10.875 
+G90 
+G98 
+G0 X8.000 Y-7.000 
+G83 X8.000 Y-7.000 Z-6.100 F1012.500 Q5.000 R1.000 
+G80 
+G0 Z10.875 
+(finish operation: Drill Ø5.00 for M6 tap at 8.0 -7.0, z -1.00 to -6.10)
 (Coolant Off:Flood)
 M9
 (begin postamble)

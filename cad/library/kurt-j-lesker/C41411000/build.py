@@ -31,7 +31,9 @@ from pathlib import Path
 import cadquery as cq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
 import libcad  # noqa: E402
+import threads as TH  # noqa: E402
 
 VENDOR, PN = "kurt-j-lesker", "C41411000"
 
@@ -225,7 +227,16 @@ def pneumatic_fitting(heights: str = "table") -> cq.Workplane:
                  .translate((xo - 0.01, 0, zc)))
 
 
-def body(neck_od: float = NECK_OD, heights: str = "table") -> cq.Workplane:
+# Threads (cad/library/standards/THREADS.md). threads=True: the four actuator-screw holes in the body get a right-hand
+# M5 x 0.8 thread (the size follows from the 4.12 tap-drill bore, as part.yaml says), ISO 68-1 basic internal profile
+# (crest flat P/4 at the minor diameter, root flat P/8 at the 5.000 major), cut as a helical groove from the drawn bore
+# (Edwards' 4.124, 0.01 under the basic minor) over the hole's whole drawn depth to its flat floor (the thread depth is
+# not published). Nothing fixes the phase (the file draws the holes plain): the root flat's middle crosses +X at z = 0.
+# The Rp 1/8 inlet stays a plain bore: its Whitworth form has rounded crests and roots, which threads.py does not draw.
+M5_INT = TH.iso_basic(5.0, 0.8, external=False)
+
+
+def body(neck_od: float = NECK_OD, heights: str = "table", threads: bool = False) -> cq.Workplane:
     blk = _box(-W / 2, W / 2, -W / 2, W / 2, Z_BLOCK, Z_PART)
     act = _box(-W / 2, W / 2, -W / 2, W / 2, Z_ACT[0], Z_ACT[1]).edges("|Z").fillet(ACT_R)
     spig = _box(-36.1, 36.1, -36.1, 36.1, Z_PART - 0.01, Z_ACT[0] + 0.01)
@@ -257,6 +268,10 @@ def body(neck_od: float = NECK_OD, heights: str = "table") -> cq.Workplane:
             b = b.cut(cq.Workplane("XY").circle(3.0).extrude(Z_ACT[1] - Z_PART + 0.5).translate((sx * SCREW_XY, sy * SCREW_XY, Z_PART - 0.01)))
             b = b.cut(cq.Workplane("XY").circle(BODY_TAP[0] / 2).extrude(Z_PART - BODY_TAP[1] + 0.02)
                       .translate((sx * SCREW_XY, sy * SCREW_XY, BODY_TAP[1])))
+    if threads:
+        g = TH.internal_cutter(M5_INT, BODY_TAP[1], Z_PART + 0.5, 0.0, "right")   # above Z_PART: the 6.0 hole
+        b = b.newObject([b.val().cut(cq.Compound.makeCompound(
+            [g.translate(cq.Vector(sx * SCREW_XY, sy * SCREW_XY, 0)) for sx in (-1, 1) for sy in (-1, 1)])).clean()])
     # counterbore around the pneumatic fitting
     D_ = TABLE["D"] if heights == "table" else CAD["D"]
     b = b.cut(cq.Workplane("YZ").circle(PORT_CB[0] / 2).extrude(PORT_CB[1] + 0.01).translate((-W / 2 - 0.01, 0, A + D_)))
@@ -290,12 +305,13 @@ def poppet_pose(open_frac: float) -> dict:
 
 
 def reconstruction(neck_od: float = NECK_OD, heights: str = "table", part: str = "valve",
-                   poppet_at: float | None = None) -> cq.Workplane:
+                   poppet_at: float | None = None, threads: bool = False) -> cq.Workplane:
     """part "valve": the envelope as in Edwards' CAD (no internals); poppet_at 0 (closed) to 1 (open) adds the
-    guessed pad and bellows inside it. part "poppet": the moving parts alone at poppet_at (default closed)."""
+    guessed pad and bellows inside it. part "poppet": the moving parts alone at poppet_at (default closed).
+    threads=True: the four M5 actuator-screw holes' threads (M5_INT)."""
     if part == "poppet":
         return poppet(poppet_at or 0.0)
-    v = body(neck_od, heights).union(cap(heights)).union(indicator(heights)).union(connector(heights))
+    v = body(neck_od, heights, threads).union(cap(heights)).union(indicator(heights)).union(connector(heights))
     v = v.union(pneumatic_fitting(heights))
     if poppet_at is not None:
         v = v.union(poppet(poppet_at))

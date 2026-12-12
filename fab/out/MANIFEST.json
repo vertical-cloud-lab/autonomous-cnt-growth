@@ -1,0 +1,294 @@
+{
+  "generated_utc": "2026-12-12T23:48:04Z",
+  "git_commit": "66c9957ee7a27221c16718f62006b2d97de6f324",
+  "git_dirty": false,
+  "sources": [
+    "fab/extract.py",
+    "fab/cam.py",
+    "fab/lathe.py",
+    "fab/sim.py",
+    "fab/hours.py",
+    "fab/sheet_files.py",
+    "fab/pieces.py",
+    "fab/tools.py",
+    "fab/gcodeutil.py",
+    "fab/run_cam.sh"
+  ],
+  "command": "/tmp/cadvenv/bin/python fab/extract.py && bash fab/run_cam.sh && /tmp/cadvenv/bin/python fab/lathe.py && /tmp/cadvenv/bin/python fab/sim.py && /tmp/cadvenv/bin/python fab/sheet_files.py && /tmp/cadvenv/bin/python fab/hours.py   # FreeCAD 1.0.2 AppImage (freecadcmd), CAM posted with linuxcnc_post",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "trimesh": "5.2.5",
+    "cadquery": "2.8.0",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "cam/FP-01.json",
+      "bytes": 2675,
+      "sha256": "3cb370a8f2642839d0e39fdefbb0b32d6701469393917faff3f1b2c820d3e288"
+    },
+    {
+      "path": "cam/FP-02.json",
+      "bytes": 6089,
+      "sha256": "af8524bbf8b89082df4e3baab1a4366d0e042ea8408dab93f9c39474b570699d"
+    },
+    {
+      "path": "cam/FP-03.json",
+      "bytes": 7323,
+      "sha256": "9df30ca27183610971a5a57a009bd43f6abd16c39deef192422a334b174a9abe"
+    },
+    {
+      "path": "cam/FP-04.json",
+      "bytes": 7833,
+      "sha256": "49b244fcde0af657dc642e802da7cb0b766cbf5f7f464dd5ee928460686ec7b5"
+    },
+    {
+      "path": "cam/FP-07.json",
+      "bytes": 5797,
+      "sha256": "b2f1afad70c5a7fae7fb1cbc3b05d22def799f2c7e751ae5ccf911b0f18b1aec"
+    },
+    {
+      "path": "cam/FP-16.json",
+      "bytes": 608,
+      "sha256": "53686f41778e6b511e53998a6b127c4a42cd5d679401b2255ae885a555c0fc9d"
+    },
+    {
+      "path": "cam/FP-19.json",
+      "bytes": 4964,
+      "sha256": "21a2622663db206a53d2104d92bf9c84f64edbf225c06b6a0080bf9ac349f2d0"
+    },
+    {
+      "path": "cam/FP-20.json",
+      "bytes": 3986,
+      "sha256": "1d024fa48342351d46e57eb49c46650a9323ec3f256f236d70d814c2d55f8a4e"
+    },
+    {
+      "path": "cam/FP-21.json",
+      "bytes": 6809,
+      "sha256": "e353d23565e115e1fcdcab17b33e7122096b8074b7fdcdc024ea8c9d529e7344"
+    },
+    {
+      "path": "cam/FP-22.json",
+      "bytes": 5943,
+      "sha256": "a537dc8fc117fad7406ed425a1b40d7bc7bf8224496e5b3e14a0fe3a74bfb8f3"
+    },
+    {
+      "path": "cam/FP-23.json",
+      "bytes": 7444,
+      "sha256": "1a5293e8d5911629fa5b858346dc211a6353e1820acb6afa454ca345e331d3b4"
+    },
+    {
+      "path": "cam/FP-24.json",
+      "bytes": 7401,
+      "sha256": "2a5b337f6dee529f042d30f663b5ad33632a34c53764f001c10419870826db40"
+    },
+    {
+      "path": "cam/FP-26.json",
+      "bytes": 11715,
+      "sha256": "78a7a6fa7790751049b4e0dd4e3bc25bf512ffca66334bc3a593468a0bc4f379"
+    },
+    {
+      "path": "cam/FP-27.json",
+      "bytes": 2710,
+      "sha256": "39733962cb94f96e91ea29da25fae3db4796fb2004d1a1e2758106541ef4eab7"
+    },
+    {
+      "path": "cam/FP-28.json",
+      "bytes": 2200,
+      "sha256": "c151b7ba8546a6f9e14054de07bc3f6710162e59d1946afd57c27e1f770bb7d9"
+    },
+    {
+      "path": "cam/FP-30.json",
+      "bytes": 18879,
+      "sha256": "33e01d49b904d5b76d0fa9e6096baa078ea6b736839f3d3a2abab3b831860c4d"
+    },
+    {
+      "path": "cam/FP-31.json",
+      "bytes": 8236,
+      "sha256": "a1cd9d8da7e917f9d640a244c034e7068895e3fd3352220d05c7f2dd93a57702"
+    },
+    {
+      "path": "cam/FP-32.json",
+      "bytes": 757,
+      "sha256": "971dcc2278db5344218bc388cab611b92eee8c1b24178f459691552d6fc3cc36"
+    },
+    {
+      "path": "cam/FP-34.json",
+      "bytes": 5351,
+      "sha256": "2b633e991e9b7b6a19c1d999cba4a4c314ca1de8c2fc79cf8e4a2e1135ffd853"
+    },
+    {
+      "path": "cam/FP-35.json",
+      "bytes": 9007,
+      "sha256": "92dbeaf3d12b31a29501b3c9eed4d8789ab38efee01718cec24aba8cd021d137"
+    },
+    {
+      "path": "cam/FP-36.json",
+      "bytes": 6933,
+      "sha256": "a59d908713865e1e35d51c740f45c0470bad84094c1292613cd0f19ce9e276ba"
+    },
+    {
+      "path": "cam/FP-37.json",
+      "bytes": 8662,
+      "sha256": "861266250e509305134f0a62eccf51c7b17390ff4187bc2c4eef8f4442aa9a3c"
+    },
+    {
+      "path": "cam/FP-38.json",
+      "bytes": 7842,
+      "sha256": "3fbc510f8de6ab78f3fcdec9def530db59eb4fe59c0ffd6fee7a98c295c0cd1c"
+    },
+    {
+      "path": "cam/FP-39.json",
+      "bytes": 6972,
+      "sha256": "bb1e28737e4191dceffb6d92e0090b6e166d5048fe0a338738f956e76c8268d9"
+    },
+    {
+      "path": "cam/FP-40.json",
+      "bytes": 5027,
+      "sha256": "c5b628de664d7d554e62f54fc34c27a23d92f2542284f73c531783eee50e3c04"
+    },
+    {
+      "path": "cam/FP-41.json",
+      "bytes": 781,
+      "sha256": "0b01528dbbe87d543a23f58db5d3897d178aa4732fca728a36914f386b4d210d"
+    },
+    {
+      "path": "cam/FP-42.json",
+      "bytes": 2759,
+      "sha256": "36ed4c7e10fbf9d5b0ca75951858f6510a77b3dabbf194617557935ec3e0f7cc"
+    },
+    {
+      "path": "cam/FP-43.json",
+      "bytes": 3847,
+      "sha256": "d69c838172e1b1c134ec8d9fad2d176f3d629327968656c75f06f2ed52285ed5"
+    },
+    {
+      "path": "cam/FP-45.json",
+      "bytes": 5232,
+      "sha256": "5a93fd94031739d3ee50a5c8b40dd7c36808ff41d56bb10f9976b6e0b15e8c73"
+    },
+    {
+      "path": "cam/FP-46.json",
+      "bytes": 2843,
+      "sha256": "c76b67333802c456c70fe6c40c9ba70ed23a0eec4a8cf98e5320cecfad058b06"
+    },
+    {
+      "path": "cam/FP-47.json",
+      "bytes": 2646,
+      "sha256": "788933b321d98b44976813ccff6dd0c6888748e19cb5da7092b26d6c78d24f69"
+    },
+    {
+      "path": "cam/FP-49.json",
+      "bytes": 4644,
+      "sha256": "7d5be274a5e5e2347401005fa50b6e60b5030dad676ceb9fd1ffc286b5be9717"
+    },
+    {
+      "path": "cam/FP-50.json",
+      "bytes": 7216,
+      "sha256": "a8e623be4137a461c23f1b15d29fe1905ecdde3808ba2cebedaee26d2540e684"
+    },
+    {
+      "path": "cam/FP-51.json",
+      "bytes": 1884,
+      "sha256": "7e07dd274dfc92502e53609a6045992637933e35a73084b983aafb215e6fe3df"
+    },
+    {
+      "path": "cam/FP-52.json",
+      "bytes": 11092,
+      "sha256": "17e8d9677361f374ae3fd87c83cbf5722a460e22db3eab683efbe4c321a98268"
+    },
+    {
+      "path": "cam/FP-53.json",
+      "bytes": 9276,
+      "sha256": "84954935cdf303c3a80ff5fcbf1a94bc578003f02f97fe248643e8965ec30d6e"
+    },
+    {
+      "path": "cam/FP-54.json",
+      "bytes": 3675,
+      "sha256": "0142491bdf4191c3c1bed2b16ff412b318f99f2344f4d388cb757a983a492297"
+    },
+    {
+      "path": "cam/FP-58.json",
+      "bytes": 31524,
+      "sha256": "3ff4b707a6141fa8e21853ad86e8ac04d75bd2e8c3e44bc5c64df16f96cb8813"
+    },
+    {
+      "path": "cam/FP-59.json",
+      "bytes": 12385,
+      "sha256": "8d174ab95d388396f626d25a36a847ef5f8ab38bad05ee879e089741ec0085d0"
+    },
+    {
+      "path": "hours.csv",
+      "bytes": 9304,
+      "sha256": "10ea95c092d15a49cecc16b38423544b3c3a23ffab7acb4d89659ba6d38ac213"
+    },
+    {
+      "path": "hours.json",
+      "bytes": 25931,
+      "sha256": "57fa4d723c2a970b55ed70fb78dbdc64baf1f1e5bb24102d3ae4b6f8a4c8468b"
+    },
+    {
+      "path": "lathe/FP-01.json",
+      "bytes": 3557,
+      "sha256": "11c93b4e49064303100515b73f696242c8d87f6146dc57844e4e66e95acd4345"
+    },
+    {
+      "path": "lathe/FP-16.json",
+      "bytes": 1697,
+      "sha256": "cb290e836ee3573f46d4b9fb26580fec2423606b050365b043b2e0fbeb466ba6"
+    },
+    {
+      "path": "lathe/FP-26.json",
+      "bytes": 4681,
+      "sha256": "4bcb195160e660480ac9591ce811f2f79da47dbfebc7290e8f078b1bc7ba9117"
+    },
+    {
+      "path": "lathe/FP-27.json",
+      "bytes": 4919,
+      "sha256": "ab06a84d2f221ead5fbc50eb67a23448e278114c6555d7f5296d6e131af2a4c8"
+    },
+    {
+      "path": "lathe/FP-32.json",
+      "bytes": 3773,
+      "sha256": "dfa780ea5d9adbb9d2816d3f9d66c9f3f26170a160d535784f5e48b691183f5e"
+    },
+    {
+      "path": "lathe/FP-41.json",
+      "bytes": 3786,
+      "sha256": "7c309af3a5c61c77a2aa2724a38b712b1a53254cc6cf1c14f09b56865cea0484"
+    },
+    {
+      "path": "lathe/FP-43.json",
+      "bytes": 4152,
+      "sha256": "781e774117e9de66adbc8cea0f506223dcc8e43a22456294ac76ec5f619246a4"
+    },
+    {
+      "path": "lathe/FP-45.json",
+      "bytes": 3592,
+      "sha256": "8a73a1be31edfcc20e6c5652b5328327fd4d632d83b0453660edb16e5972dee3"
+    },
+    {
+      "path": "lathe/FP-49.json",
+      "bytes": 3574,
+      "sha256": "9d4312e46dcbb25a0696949f6f8a79176b1e223ce23edf10ba29ed820524f0ec"
+    },
+    {
+      "path": "lathe/FP-51.json",
+      "bytes": 3286,
+      "sha256": "a473eaafd91706ac53edcf4611a1d86035968d8a2c6a13b5c0f79436168f43ac"
+    },
+    {
+      "path": "sheet_parts.json",
+      "bytes": 3730,
+      "sha256": "25ac58f2669b08e6b8a10648fc7f570f768fd3fde78c5efc46b043de3985ab7d"
+    },
+    {
+      "path": "sim.json",
+      "bytes": 40660,
+      "sha256": "2a4971aed6badf6de64545d1d8bd82ec1bdcddef5303310d670a074c03ac1de5"
+    }
+  ]
+}
