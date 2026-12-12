@@ -51,9 +51,10 @@ sibling run on issue 72 adds its own section below for the modules it ported.
   fail per cell.
 - Untested forests waiting for a repaired indenter move to a side rack at the hotel swap, as in the operations
   model, where they hold no pockets; the robot fetches them (one S3-length transfer each).
-- The conventional lab's furnace, ex-situ height and weekly indenter session are assumptions (facility.py
-  `CONVENTIONAL`) until Rob's group's own numbers come in; child 4's conventional policy and child 6's comparison
-  read them from there.
+- The conventional lab takes child 3's `CONV` mid values (3 runs a workday, 60 min of hands-on time a run, half the
+  forests indented at 0.75 h each on a shared instrument), so the twin has one conventional lab; the furnace's
+  timing and the weekly indenter session are assumptions (facility.py `CONVENTIONAL`) until Rob's group's own
+  numbers come in.
 
 
 ## Policies and surrogates (child 4: `twin/policies.py`, `twin/surrogates.py`, `twin/policy_loop.py`)

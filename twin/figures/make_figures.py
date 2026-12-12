@@ -26,14 +26,15 @@ SUM = json.loads((TWIN / "out" / "throughput" / "summary.json").read_text())
 OPS_REF = dict(mean=5661, p5=4989, p95=6110, src="operations/out/summary.json on claude/video-v3, 'hotel 72, "
                                                   "unattended' (200 simulated years)")
 LABELS = {
-    "two_cells/random/5y": "Two cells, evaporator",
+    "two_cells_hotel144/random/5y": "Two cells, 144 pockets",
+    "two_cells/random/5y": "Two cells, 72 pockets",
     "evaporator/random/5y": "Evaporator coupons",
-    "proposed/random/5y": "Proposed: cleanroom coupons",
-    "evaporator_sem/random_sem/5y": "Evaporator, SEM on every forest",
-    "hotel24/random/5y": "24-pocket hotel as drawn",
+    "proposed/random/5y": "Proposed",
+    "hotel24/random/5y": "24-pocket hotel",
     "weeknights/random/5y": "Weeknights only",
     "attended/random/5y": "Staffed hours only",
-    "conventional/random/5y": "Conventional lab",
+    "envelope/random/5y": "Most requests signed off",
+    "conventional/random_mixed/5y": "Conventional lab",
 }
 
 
@@ -66,11 +67,12 @@ def fig_cases():
     rows = sorted(keys, key=lambda k: SUM[k]["tested_per_operating_year"]["mean"])
     m = {k: SUM[k]["tested_per_operating_year"] for k in rows}
     prop = m["proposed/random/5y"]["mean"]
-    conv = m["conventional/random/5y"]["mean"]
-    ratio = prop / conv
+    conv = m.get("conventional/random_mixed/5y", {}).get("mean")
+    ratio = prop / conv if conv else float("nan")
     title = (f"One unattended cell tests about {r100(prop):,} forests a year, "
-             f"{ratio:.0f} times the conventional lab")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.36, 0.17, 0.56, 0.60))
+             f"{ratio:.0f} times the conventional lab" if conv else
+             f"One unattended cell tests about {r100(prop):,} forests a year")
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.33, 0.22, 0.57, 0.60))
     y = np.arange(len(rows))
     for i, k in enumerate(rows):
         c = S.EMPH if k == "proposed/random/5y" else S.GRAY
@@ -95,9 +97,14 @@ def fig_cases():
     nums["ratio_proposed_to_conventional"] = round(ratio, 1)
     nums["operations_model"] = OPS_REF
     save(fig, "throughput_cases", SRC, nums,
-         notes="Per operating year: from the ready day (day 60 to 100) to the end of 5 years. Band: the operations "
-               "model's 9 years in 10 for the same cell. Conventional lab: a person runs a hot-wall furnace in staffed "
-               "hours and indents at a weekly shared session (assumptions in twin/facility.py CONVENTIONAL).")
+         notes="Per operating year: from the ready day (day 60 to 100) to the end of 5 years; dot the mean of 16 "
+               "seeds, bar P5 to P95. Band: the operations model's P5 to P95 for the same cell and its fixed recipe. "
+               "Stub policy: random recipes over the whole box, every forest indented. Conventional lab: a person runs "
+               "a hot-wall furnace in staffed hours (3 runs a workday) and half the forests are indented on a shared "
+               "instrument (child 3's CONV values; twin/facility.py CONVENTIONAL). 'Most requests signed off': about "
+               "70 % of the stub's requests fall outside an illustrative approved envelope and wait for the 8:30 "
+               "review. The evaporator case with a benchtop SEM on every forest matches the evaporator case and is "
+               "in summary.json.")
 
 
 STATE_LABEL = {
@@ -131,7 +138,7 @@ def fig_cell_hours():
     grow = dict(items)["Growing (runs)"]
     title = (f"Faults left until someone arrives cost the cell {r100(worst[1]):,} h a year, "
              f"against {r100(grow):,} h growing")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.36, 0.15, 0.52, 0.62))
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.36, 0.25, 0.52, 0.52))
     y = np.arange(len(items))
     for i, (lab, v) in enumerate(items):
         c = S.EMPH if lab == worst[0] else (S.DARK if lab == "Growing (runs)" else S.LIGHT)
@@ -157,24 +164,16 @@ STATION_LABEL = {"growth": "Growth cell", "indenter": "At-line indenter", "robot
 
 def fig_utilization():
     a = SUM["proposed/random/5y"]["utilization"]
-    b = SUM["evaporator_sem/random_sem/5y"]["utilization"]
-    c = SUM["two_cells/random/5y"]["utilization"]
-    st = ["growth", "indenter", "robot", "evaporator", "metrology", "sem"]
-    title = (f"The growth cell is the bottleneck: {a['growth'] * 100:.0f} % busy, against "
+    st = [k for k in ("growth", "indenter", "robot", "metrology") if k in a]
+    title = (f"The growth cell is the bottleneck: busy {a['growth'] * 100:.0f} % of the year, against "
              f"{a['indenter'] * 100:.0f} % for the indenter")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.30, 0.15, 0.50, 0.62))
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.30, 0.25, 0.55, 0.52))
     y = np.arange(len(st))[::-1]
-    h = 0.26
-    rows = [("proposed", a, S.EMPH, h), ("evaporator and SEM", b, S.GRAY, 0.0), ("two cells", c, S.LIGHT, -h)]
-    for name, u, col, off in rows:
-        for yi, k in zip(y, st):
-            v = u.get(k, 0.0)
-            if v <= 0:
-                continue
-            ax.barh(yi + off, v * 100, color=col, height=h * 0.9)
-    for name, u, col, off in rows:
-        v = u.get("growth", 0.0) * 100
-        S.end_label(ax, v, y[0] + off, name, color=S.EMPH if col == S.EMPH else S.DARK, dx_px=16)
+    for yi, k in zip(y, st):
+        v = a[k] * 100
+        c = S.EMPH if k == "growth" else S.LIGHT
+        ax.barh(yi, v, color=c, height=0.62)
+        S.end_label(ax, v, yi, f"{v:.0f} %", color=S.EMPH if k == "growth" else S.DARK, dx_px=16)
     ax.set_yticks(y)
     ax.set_yticklabels([STATION_LABEL[k] for k in st])
     ax.set_xlim(0, 100)
@@ -182,13 +181,53 @@ def fig_utilization():
     ax.set_xlabel("Share of the operating year busy (%)", fontsize=S.TEXT, color=S.DARK)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    nums = {name: {STATION_LABEL[k]: round(u.get(k, 0.0) * 100, 1) for k in st} for name, u, _, _ in rows}
+    nums = {"proposed": {STATION_LABEL[k]: round(a[k] * 100, 1) for k in st}}
+    for key, name in (("evaporator_sem/random_sem/5y", "evaporator and SEM"), ("two_cells/random/5y", "two cells")):
+        if key in SUM:
+            nums[name] = {STATION_LABEL.get(k, k): round(v * 100, 1) for k, v in SUM[key]["utilization"].items()}
     save(fig, "utilization", SRC, nums,
-         notes="Busy time per station over the operating years (ready day to year 5), mean of 16 seeds. The two-cell "
-               "bars are per cell for the growth cells.")
+         notes="Busy time per station over the operating years (ready day to year 5), mean of 16 seeds; the other "
+               "cases' numbers are in the JSON. The growth cell's busy time is its runs (purge to cool), self-tests, leak "
+               "tests and planned maintenance; the rest of its year goes to faults, waits for a person or a part, and "
+               "an empty hotel.")
+
+
+def fig_cumulative():
+    rows = [json.loads(x) for x in (TWIN / "out" / "throughput" / "rows_decade.jsonl").read_text().splitlines()]
+    yrs = [1, 2, 5, 10]
+    curves = {}
+    for case, pol in (("proposed", "random"), ("conventional", "random_mixed")):
+        rs = [r for r in rows if r["case"] == case and r["policy"] == pol]
+        v = np.array([[r["windows"][f"{y}y"]["forests_tested"] for y in yrs] for r in rs], float)
+        curves[case] = dict(n=len(rs), mean=v.mean(0), p5=np.percentile(v, 5, axis=0), p95=np.percentile(v, 95, axis=0))
+    a, c = curves["proposed"], curves["conventional"]
+    title = (f"In ten years the cell tests about {round(a['mean'][-1] / 1000.0):.0f},000 forests, "
+             f"the conventional lab about {r100(c['mean'][-1]):,}")
+    fig, ax = S.frame(title, tag=f"SIMULATED, twin facility, {a['n']} seeds a lab", rect=(0.14, 0.22, 0.55, 0.56))
+    for name, d, col in (("Proposed cell", a, S.EMPH), ("Conventional lab", c, S.GRAY)):
+        ax.fill_between(yrs, d["p5"], d["p95"], color=S.EMPH_LIGHT if col == S.EMPH else S.FAINT, lw=0, zorder=1)
+        ax.plot(yrs, d["mean"], color=col, lw=S.LW, marker="o", ms=14, zorder=3)
+        S.end_label(ax, yrs[-1], d["mean"][-1], f"{name}, {r100(d['mean'][-1]):,}",
+                    color=S.EMPH if col == S.EMPH else S.DARK, dx_px=22)
+    ax.set_xlim(0, 10.4)
+    ax.set_xticks([0, 1, 2, 5, 10])
+    ax.set_ylim(0, 60000)
+    ax.set_yticks([0, 20000, 40000, 60000])
+    ax.set_yticklabels(["0", "20,000", "40,000", "60,000"])
+    ax.set_xlabel("Years from day 0 (ready on day 60 to 100)", fontsize=S.TEXT, color=S.DARK)
+    ax.set_ylabel("Forests tested", fontsize=S.TEXT, color=S.DARK)
+    nums = {name: {f"{y} y": dict(mean=round(float(d["mean"][i])), p5=round(float(d["p5"][i])),
+                                   p95=round(float(d["p95"][i]))) for i, y in enumerate(yrs)}
+            for name, d in (("proposed", a), ("conventional", c))}
+    save(fig, "cumulative", [dict(commit="file", path="twin/out/throughput/rows_decade.jsonl",
+                                  what="16 seeds a lab, 10 years, stub policy")], nums,
+         notes="Cumulative forests tested from day 0 at years 1, 2, 5 and 10; line the mean of 16 seeds, band P5 to "
+               "P95. Year 1 loses the days before the facility is ready. Conventional lab: child 3's CONV values "
+               "(3 runs a workday, half the forests indented).")
 
 
 if __name__ == "__main__":
     fig_cases()
     fig_cell_hours()
     fig_utilization()
+    fig_cumulative()

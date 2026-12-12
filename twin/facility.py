@@ -116,14 +116,19 @@ HE_CYLINDER = dict(content_ft3=291.0, usable_frac=0.95, connected=1, change_min=
 GAS_KEY = dict(argon="Ar", hydrogen="H2", ethylene="C2H4", helium="He")   # INTERFACES.md section 5 names
 DEFAULT_LOTS = [(fe, al) for al in (10.0, 30.0) for fe in (0.5, 1.0, 2.0, 3.0, 4.5)]
 CONVENTIONAL = dict(
-    load_min=15.0, heat_min=30.0, reduce_min=10.0, cool_min=60.0, unload_min=10.0, attend_frac=0.25,
-    runs_per_day_max=4, days=(0, 1, 2, 3, 4), height_min=10.0, indent_session=(3, 9.0, 4.0), indent_min=20.0,
-    review_h=13.0,
-    source="ASSUMPTION for Rob's group's manual hot-wall tube furnace: a person loads and purges (15 min), 30 min "
-           "heat-up, 10 min reduce, the growth, 60 min hot-wall cool-down under Ar, 10 min unload; a person watches "
-           "a quarter of the run; a run must finish by 5 pm; at most 4 runs a day (science/questions.md quotes five "
-           "runs a day as a conventional pace, Hajilounezhad 2021); height ex situ (optical, 10 min a forest); "
-           "indentation in a weekly 4 h session on a shared nanoindenter (Thursday 9 am, 20 min a forest)")
+    load_min=15.0, heat_min=30.0, reduce_min=10.0, cool_min=60.0, unload_min=10.0, hands_on_min=60.0,
+    runs_per_day_max=3, days=(0, 1, 2, 3, 4), height_min=20.0, core_sem_h=0.25,
+    indent_session=(3, 9.0, 8.0), indent_h=0.75, indent_hands_on_min=60.0, review_h=13.0,
+    source="Rob's group's hot-wall practice by hand, with child 3's CONV mid values (twin/econ.py on "
+           "claude/twin-econ, read 2026-12-12 23:10 UTC) so the twin has one conventional lab: 3 runs a workday "
+           "(Oliver et al. 2013, Rev. Sci. Instrum. 84, 115105: 2 to 4 by hand), 60 min of a person's hands-on time a "
+           "run, height from a cleaved cross section or an optical side view (20 min of a person, 0.25 h of the "
+           "core facility's SEM), and a shared nanoindenter at 0.75 h of instrument time and 60 min of a person a "
+           "tested forest. The tube furnace's timing is an ASSUMPTION consistent with Hutchison 2008 (BYU: a 25 min "
+           "ramp to 750 C in H2, then cooling under Ar for 40 to 90 min): load and purge 15 min, heat 30, reduce "
+           "10, the growth, cool 60, unload 10, done by 5 pm. ASSUMPTION: the indenter is booked one day a week "
+           "(Thursday from 9 am, up to 8 h, so up to 10 forests); which forests are tested is the policy's choice "
+           "(child 3 assumes half)")
 
 
 # ---------------------------------------------------------------------------------------------- configuration
@@ -297,7 +302,11 @@ class Facility:
         self.maint = defaultdict(int)
         self.parts_usd = defaultdict(float)
         self.waits = defaultdict(float)           # hours requests waited for decision windows
-        self.qt = cfg.queue_target or (8 if cfg.coupon_route == "evaporator" else 2 * cfg.n_cells)
+        # requests kept ahead of the cells: 2 a cell; with the evaporator, a full batch of 7 on top of a low mark of 2
+        # coated coupons a cell (a batch takes about 98 min with the robot's loading, under 2 runs) on each side
+        self.evap_low = 2 * cfg.n_cells
+        self.qt = cfg.queue_target or (STATIONS["evap_batch_n"] + 2 * self.evap_low if cfg.coupon_route == "evaporator"
+                                       else 2 * cfg.n_cells)
         # failure modes per cell (cell-level parts) and shared (robot, software, safety, power, gas panel)
         self.cells = []
         for k in range(cfg.n_cells):
@@ -477,8 +486,9 @@ class Facility:
         room = self.qt - len(self.queue) - len(self.hold)
         if self.cfg.coupon_route == "cleanroom":
             room = min(room, len(self.hotel_fresh) - len(self.queue))
-        else:
-            room = min(room, len(self.hotel_fresh) + len(self.hotel_ready) - len(self.queue))
+        else:   # coated coupons count against the target; uncoated requests need a bare coupon each
+            room = min(room - len(self.hotel_ready),
+                       len(self.hotel_fresh) - sum(1 for r in self.queue if not r.get("_coating")))
         if room <= 0:
             return 0
         reqs = self.policy.propose(self.history, self.budget(room), self.r_policy) or []
@@ -491,8 +501,10 @@ class Facility:
             lo, hi = RC.lows_highs()
             r["recipe"] = np.clip(r["recipe"], lo, hi)
             r.setdefault("fidelity", "indent")
-            if r["fidelity"] not in self.fidelities():
-                r["fidelity"] = "indent"
+            if r["fidelity"] not in self.fidelities():   # grow-only means the same in both labs; else indent
+                r["fidelity"] = {"insitu": "final", "final": "insitu"}.get(r["fidelity"], "indent")
+                if r["fidelity"] not in self.fidelities():
+                    r["fidelity"] = "indent"
             r["t_proposed_h"] = t
             if self.dec and not self.in_box(r["recipe"]):
                 self.hold.append(r)
@@ -512,7 +524,8 @@ class Facility:
             if t - r["t_proposed_h"] >= lag:
                 self.waits["signoff"] += t - r["t_proposed_h"]
                 self.queue.append(r)
-                self._event(t, t, "person", "signoff", person=dict(skill="researcher", task="decide", minutes=2.0))
+                self._ptask(t, 2.0, "sign off a request outside the approved envelope", "researcher", "decide")
+                self.n["signoffs"] += 1
             else:
                 keep.append(r)
         if len(keep) != len(self.hold):
@@ -623,10 +636,11 @@ class Facility:
         self.archive = 0
         for _ in range(n_in):
             self.hotel_fresh.append(self._take_coupon())
-        minutes = hp["swap_fixed_min"] + hp["swap_min_per_carrier"] * (n_out + n_in)
-        self._ptask(t, minutes, "restock the hotel (swap carriers, H03)", "operator", "stock")
-        self._ptask(t, hp["prep_min_per_carrier"] * max(n_out, n_in),
-                    "carrier prep (forest to archive, clean carrier, load coupon, H04)", "operator", "load")
+        if self.cfg.kind != "conventional":     # by hand, this is inside the run's 60 min of hands-on time
+            minutes = hp["swap_fixed_min"] + hp["swap_min_per_carrier"] * (n_out + n_in)
+            self._ptask(t, minutes, "restock the hotel (swap carriers, H03)", "operator", "stock")
+            self._ptask(t, hp["prep_min_per_carrier"] * max(n_out, n_in),
+                        "carrier prep (forest to archive, clean carrier, load coupon, H04)", "operator", "load")
         self.n["restocks"] += 1
         self.n["forests_out"] += n_out
         if n_in:
@@ -683,11 +697,10 @@ class Facility:
 
     # ------------------------------------------------------------------------------------------ the cell
     def next_job(self, c_):
-        """Pop the next request that can start now, with its coupon."""
-        if not self.queue:
-            return None
+        """Pop the next request that can start now, with its coupon. On the evaporator route the coated coupons in
+        the hotel already carry their requests, so they run even when the queue of uncoated requests is empty."""
         if self.cfg.coupon_route == "cleanroom":
-            if not self.hotel_fresh:
+            if not self.queue or not self.hotel_fresh:
                 return None
             r = self.queue.popleft()
             lots = sorted({cp["lot"] for cp in self.hotel_fresh})
@@ -801,9 +814,12 @@ class Facility:
                 self.n["restock_calls"] += 1
                 self.restock(env.now, scheduled=False)
                 return
-        elif self.cfg.coupon_route == "evaporator" and self.queue and not self.hotel_ready:
-            why = "waiting for coated coupons" if (self.hotel_fresh or self.evap.count) else "hotel empty (no bare coupons)"
-            if not self.hotel_fresh and cal.is_staffed(t) and self.cabinet.get("bare", 0) > 0 and not self.evap.count:
+        elif self.cfg.coupon_route == "evaporator" and not self.hotel_ready and (
+                self._coating or self.evap.count or (self.queue and self.hotel_fresh)):
+            why = "waiting for coated coupons"
+        elif self.cfg.coupon_route == "evaporator" and not self.hotel_ready and not self.hotel_fresh:
+            why = "hotel empty, coupons in stock" if self.cabinet.get("bare", 0) > 0 else "hotel empty, no coupons"
+            if cal.is_staffed(t) and self.cabinet.get("bare", 0) > 0:
                 arr = self.response(t)
                 self._state(k, t, arr, why)
                 yield env.timeout(max(arr - t, 1e-3))
@@ -1048,13 +1064,14 @@ class Facility:
 
     # ------------------------------------------------------------------------------------------ the evaporator
     def evap_proc(self):
-        """Coat bare coupons for queued requests in batches of up to 7 (plus a witness), then measure them."""
+        """Coat bare coupons for queued requests in batches of up to 7 (plus a witness), then measure them. A batch
+        starts when the coated coupons in the hotel fall to the low mark (2 a cell), so batches are full whenever the
+        policy has 7 requests queued (design/substrate/out/throughput.md assumes full batches)."""
         env = self.env
         while env.now < self.horizon_h:
             want = [r for r in self.queue if not r.get("_coating")]
-            room = max(0, self.qt - len(self.hotel_ready) - self._coating)
-            n = min(len(want), len(self.hotel_fresh), STATIONS["evap_batch_n"], room)
-            if env.now < self.ready_h or n <= 0:
+            n = min(len(want), len(self.hotel_fresh), STATIONS["evap_batch_n"])
+            if env.now < self.ready_h or n <= 0 or len(self.hotel_ready) + self._coating > self.evap_low:
                 ev = self.kick
                 yield ev | env.timeout(1.0)
                 continue
@@ -1280,8 +1297,9 @@ class Facility:
 
     # ------------------------------------------------------------------------------------------ conventional lab
     def conv_proc(self):
-        """A person runs a hot-wall tube furnace in staffed hours (CONVENTIONAL, assumptions), measures heights ex
-        situ, and books a weekly nanoindenter session; recipes are chosen at the daily 13:00 review."""
+        """A person runs a hot-wall tube furnace in staffed hours (CONVENTIONAL), measures heights ex situ, and
+        indents the forests the policy picked at a weekly session on a shared nanoindenter; recipes are chosen at the
+        daily 13:00 review."""
         env, cal = self.env, self.cal
         cv = CONVENTIONAL
         n_today, day_seen = 0, -1
@@ -1331,8 +1349,7 @@ class Facility:
                         use=dict(gas_sL={GAS_KEY[g]: v for g, v in gas.items()}, energy_kWh=1.5 * T,
                                  coupons=dict(made_cleanroom=1.0), carrier=1.0))
             self._state(0, t0, env.now, "growth run")
-            self._ptask(t0, cv["load_min"] + cv["unload_min"] + cv["attend_frac"] * (T * 60.0 - cv["load_min"] - cv["unload_min"]),
-                        "run the furnace by hand", "researcher", "handson", run_id=rid)
+            self._ptask(t0, cv["hands_on_min"], "run the furnace by hand", "researcher", "handson", run_id=rid)
             n_today += 1
             self.n["runs_completed"] += 1
             fid = job["req"]["fidelity"]
@@ -1349,7 +1366,10 @@ class Facility:
         s, fin = cal.work(env.now, cv["height_min"] / 60.0)
         if fin > env.now:
             yield env.timeout(fin - env.now)
-        self._ptask(s, cv["height_min"], "measure height ex situ (optical)", "researcher", "handson", run_id=rec["run_id"])
+        self._ptask(s, cv["height_min"], "measure height ex situ (cross section or side view)", "researcher", "handson",
+                    run_id=rec["run_id"])
+        self._event(s, fin, "bench", "measure_height", run_id=rec["run_id"], busy=False,
+                    use=dict(core_sem_h=cv["core_sem_h"]))
         if rec["fidelity"] != "indent":
             self.archive += 1
             self._land(rec, env.now)
@@ -1359,7 +1379,7 @@ class Facility:
     def conv_indent_proc(self):
         env = self.env
         wd, hh, dur = CONVENTIONAL["indent_session"]
-        per = CONVENTIONAL["indent_min"] / 60.0
+        per = CONVENTIONAL["indent_h"]
         for d in range(int(self.horizon_h // H_DAY) + 1):
             if (self.start + dt.timedelta(days=d)).weekday() != wd or not self.cal.staffed_day[d]:
                 continue
@@ -1373,7 +1393,8 @@ class Facility:
             batch = [self.waiting_test.popleft() for _ in range(n)]
             yield env.timeout(n * per)
             self._event(t, env.now, "indenter", "core-facility session", use=dict(core_indenter_h=n * per))
-            self._ptask(t, n * per * 60.0, "nanoindenter session (core facility)", "researcher", "handson")
+            self._ptask(t, n * CONVENTIONAL["indent_hands_on_min"], "nanoindenter session (shared instrument)",
+                        "researcher", "handson")
             for rec in batch:
                 self.n["forests_tested"] += 1
                 self.ledger.tick("forests_tested", env.now)
@@ -1489,7 +1510,7 @@ def bottleneck(s: dict) -> dict:
     util = s.get("utilization", {})
     busiest = max(util.items(), key=lambda kv: kv[1]) if util else (None, 0.0)
     lost = {k: v for k, v in s.get("cell_state_h", {}).items()
-            if k not in ("growth run", "unload", "before the facility is ready", "closed (people's hours)")}
+            if k not in ("growth run", "unload", "before the facility is ready")}
     worst = max(lost.items(), key=lambda kv: kv[1]) if lost else (None, 0.0)
     return dict(busiest_station=busiest[0], busiest_utilization=busiest[1], cell_lost_most_to=worst[0],
                 cell_lost_h=worst[1])

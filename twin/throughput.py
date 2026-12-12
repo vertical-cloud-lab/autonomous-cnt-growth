@@ -2,15 +2,16 @@
 
 16 seeds per case (the lab's twin standard: at least 12), a 5-year horizon reported at 1, 2 and 5 years, and a
 10-year run of the proposed and conventional cases. The policy is the stub (random recipes, indentation on every
-forest) because throughput depends on the recipes' growth times and gas use, not on how they are chosen; child 4's
-policies replace it.
+forest; in the conventional lab on half of them, child 3's assumption) because throughput depends on the recipes'
+growth times and gas use, not on how they are chosen; child 4's policies replace it.
 
     python -m twin.throughput run [--seeds 16] [--years 5] [--procs 2]
     python -m twin.throughput decade [--seeds 16]
-    python -m twin.throughput report        # tables and the figure from the saved rows
+    python -m twin.throughput case --case envelope random 5 --procs 1   # one grid line, in its own rows file
+    python -m twin.throughput report        # tables from every saved rows_*.jsonl
 
-Writes twin/out/throughput/rows.jsonl (one line per case and seed), summary.json and summary.md, and
-twin/figures/throughput.png.
+Writes twin/out/throughput/rows_grid.jsonl and rows_decade.jsonl (one line per case and seed; a rerun skips rows
+already there), summary.json and summary.md. The figures come from twin/figures/make_figures.py.
 """
 from __future__ import annotations
 
@@ -30,10 +31,10 @@ OUT = HERE / "out" / "throughput"
 FIG = HERE / "figures"
 GRID = [  # (case, policy, years)
     ("proposed", "random", 5), ("evaporator", "random", 5), ("evaporator_sem", "random_sem", 5),
-    ("two_cells", "random", 5), ("hotel24", "random", 5), ("weeknights", "random", 5), ("attended", "random", 5),
-    ("conventional", "random", 5), ("ops_check", "ops_recipe", 1),
+    ("two_cells", "random", 5), ("two_cells_hotel144", "random", 5), ("hotel24", "random", 5), ("weeknights", "random", 5), ("attended", "random", 5),
+    ("conventional", "random_mixed", 5), ("ops_check", "ops_recipe", 1), ("envelope", "random", 5),
 ]
-DECADE = [("proposed", "random", 10), ("conventional", "random", 10)]
+DECADE = [("proposed", "random", 10), ("conventional", "random_mixed", 10)]
 
 
 def _one(task):
@@ -54,8 +55,8 @@ def run(grid, seeds, procs, tag):
     tasks = [(c, p, y if tag != "decade" else y, s) for (c, p, y) in grid for s in range(seeds)]
     path = OUT / f"rows_{tag}.jsonl"
     done = set()
-    if path.exists():
-        for line in path.read_text().splitlines():
+    for p in sorted(OUT.glob("rows_*.jsonl")):          # a row in any rows file counts as done
+        for line in p.read_text().splitlines():
             r = json.loads(line)
             done.add((r["case"], r["policy"], r["years"], r["seed"]))
     todo = [t for t in tasks if (t[0], t[1], float(t[2]), t[3]) not in done and (t[0], t[1], t[2], t[3]) not in done]
@@ -87,7 +88,7 @@ def q(v, p):
 
 
 def summarize():
-    rows = load("grid") + load("decade")
+    rows = [r for p in sorted(OUT.glob("rows_*.jsonl")) for r in load(p.stem[len("rows_"):])]
     by = {}
     for r in rows:
         by.setdefault((r["case"], r["policy"], int(r["years"])), []).append(r)
@@ -127,9 +128,46 @@ def summarize():
     return out
 
 
+NAMES = {
+    "proposed": "Proposed: 1 cell, 72-pocket hotel, cleanroom coupons, metrology, indenter",
+    "evaporator": "Proposed with the in-cell evaporator",
+    "evaporator_sem": "Evaporator, benchtop SEM on every forest",
+    "two_cells": "Two growth cells, evaporator, 72-pocket hotel",
+    "two_cells_hotel144": "Two growth cells, evaporator, 144-pocket hotel",
+    "hotel24": "24-pocket hotel as drawn",
+    "weeknights": "Unattended on weeknights only",
+    "attended": "Runs only in staffed hours",
+    "conventional": "Conventional lab (hot-wall furnace by hand, half the forests indented on a shared indenter)",
+    "ops_check": "Operations model's case (ops recipe, ready on day 0)",
+    "envelope": "Proposed, 70 % of requests outside the approved envelope (sign-off at 8:30)",
+}
+
+
+def table_md(s: dict) -> str:
+    """The summary as markdown: tested forests per operating year, cumulative at 1, 2 and 5 years (and 10), the
+    busiest station and what the cell lost the most time to."""
+    def f(d, k):
+        v = d.get(k)
+        return f"{v['mean']:,.0f}" if v else "-"
+    lines = ["| Case | Seeds | Tested a year (mean, P5 to P95) | Grown a year | Tested by year 1 | by year 2 | "
+             "by year 5 | by year 10 | Busiest station | Cell lost most to | Person-h a week |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k, d in sorted(s.items(), key=lambda kv: -kv[1]["tested_per_operating_year"]["mean"]):
+        t = d["tested_per_operating_year"]
+        u = d["utilization"].get(d["busiest_station"], 0.0)
+        lines.append(f"| {NAMES.get(d['case'], d['case'])} ({d['years']} y) | {d['n_seeds']} | {t['mean']:,.0f} "
+                     f"({t['p5']:,.0f} to {t['p95']:,.0f}) | {d['grown_per_operating_year']:,.0f} | "
+                     f"{f(d, 'tested_1y')} | {f(d, 'tested_2y')} | {f(d, 'tested_5y')} | {f(d, 'tested_10y')} | "
+                     f"{d['busiest_station']} ({u * 100:.0f} %) | {d['cell_lost_most_to']} | "
+                     f"{d['person_h_per_week']:.1f} |")
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["run", "decade", "report"])
+    ap.add_argument("what", choices=["run", "decade", "report", "case"])
+    ap.add_argument("--case", nargs=3, metavar=("CASE", "POLICY", "YEARS"), help="with 'case': one grid line, "
+                    "written to rows_<CASE>.jsonl so it can run beside the grid")
     ap.add_argument("--seeds", type=int, default=16)
     ap.add_argument("--procs", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     a = ap.parse_args()
@@ -137,7 +175,15 @@ if __name__ == "__main__":
         run(GRID, a.seeds, a.procs, "grid")
     elif a.what == "decade":
         run(DECADE, a.seeds, a.procs, "decade")
+    elif a.what == "case":
+        c, pol, yrs = a.case
+        run([(c, pol, int(yrs))], a.seeds, a.procs, c)
     s = summarize()
+    (OUT / "summary.md").write_text(
+        "# Twin facility throughput (written by `python -m twin.throughput report`)\n\n"
+        "Stub policy (random recipes in the full box, indentation on every forest; `random_sem`: the SEM too) and stub "
+        "truth. Per operating year: from the ready day (triangular, day 60 to 100) to the horizon. 'Tested by year N' "
+        "counts from day 0, so year 1 loses the days before the facility is ready.\n\n" + table_md(s))
     for k, d in s.items():
         t = d.get("tested_1y", {}).get("mean", float("nan"))
         print(f"{k:40s} tested/op-yr {d['tested_per_operating_year']['mean']:7.0f}  year 1 {t:7.0f}  "

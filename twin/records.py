@@ -148,7 +148,7 @@ def main():
     recs = econ_records(f, t0_h=f.ready_h, t1_h=f.ready_h + 14 * 24.0)
     write_csv(recs, out / "econ_records_2weeks_proposed_s0.csv")
     write_csv(ledger_table(f), out / "ledger_days_proposed_s0.csv")
-    sf, ff = run_one("conventional", "random", seed=0, years=1.0, record_events=True)
+    sf, ff = run_one("conventional", "random_mixed", seed=0, years=1.0, record_events=True)
     write_csv(econ_records(ff, t0_h=ff.ready_h, t1_h=ff.ready_h + 14 * 24.0), out / "econ_records_2weeks_conventional_s0.csv")
     write_csv(ledger_table(ff), out / "ledger_days_conventional_s0.csv")
     tot = defaultdict(float)
