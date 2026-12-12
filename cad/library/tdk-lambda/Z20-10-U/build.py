@@ -31,7 +31,8 @@ from libcad import box  # noqa: E402
 W, H_BODY, D = 70.0, 83.0, 350.0     # 70.0 +/-0.5 wide, 83.0 +/-0.5 body, 350.0 +/-1.0 front panel to rear panel
 H_TOTAL = 89.5                       # 89.5 +/-1.0 over the rubber legs
 FOOT_H = H_TOTAL - H_BODY            # 6.5
-KNOB_PROUD = 12.0                    # 12.0 +/-1.0: knobs in front of the front panel
+KNOB_PROUD = 11.3                    # knobs in front of the front panel: 11.3 on TDK-Lambda's STEP (issue 48), within the
+                                     # datasheet's 12.0 +/-1.0
 FRONT_FRAME = 20.0                   # (20.0): plastic front frame depth before the metal case (drawn 19.5)
 REAR_PROUD = 26.0                    # 26.0 +/-1.0: busbars behind the rear panel
 FOOT_X0, FOOT_PITCH_X = 11.5, 47.0   # 11.5 from the left edge (front view) and 47.0 +/-1.0 apart
@@ -284,7 +285,7 @@ def drawing() -> cq.Workplane:
 
 DATUMS = {
     "front_panel": {"origin": (0.0, 0.0, Z0 + H_BODY / 2), "normal": (0.0, -1.0, 0.0),
-                    "note": "displays, encoders (12.0 proud), keys and the power switch; keep 15 mm in front for hands"},
+                    "note": "displays, encoders (11.3 proud), keys and the power switch; keep 15 mm in front for hands"},
     "feet": {"origin": (0.0, D / 2, 0.0), "normal": (0.0, 0.0, -1.0),
              "points": [(u - W / 2, y, 0.0) for y in (FOOT_Y_REAR - FOOT_PITCH_Y, FOOT_Y_REAR) for u in (FOOT_X0, FOOT_X0 + FOOT_PITCH_X)],
              "note": "rubber legs, 13 mm, removable; remove them to screw the supply down"},

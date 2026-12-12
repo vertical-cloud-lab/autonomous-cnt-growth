@@ -32,7 +32,8 @@ IN = 25.4
 BODY_D, BODY_L = 65.0, 74.7      # 2.56 in. [65], 2.94 in. [74.7]
 PORT_TUBE_END = 40.4             # 1.59 in. [40.4]: body face to the tube end (the extension line lands on the
                                  # tube end inside the KF16 flange, as in the straight-tube and NW-KF-25 views)
-CONN_PROUD = 5.0                 # .20 in. [5]: D-sub shell proud of the rear face
+CONN_PROUD = 0.20 * IN           # .20 in. [5]: D-sub shell proud of the rear face (5.08: the drawing gives
+                                 # inches, mm referenced, so [5] is the rounded reference; issue 48)
 TUBE_OD = 0.50 * IN              # STRAIGHT TUBE .50 O.D. (data sheet: 1/2 in. (12.7 mm) OD tube)
 # ---- measured on the drawing's NW-KF-16 view (0.8134 mm/unit)
 FACE_BEYOND_TUBE = 2.5           # drawn KF16 sealing face 3.1 units beyond the tube end (see part.yaml)

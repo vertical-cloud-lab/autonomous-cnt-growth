@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-10T17:26:22Z",
-  "git_commit": "647e5a19fe6606bbd4e665d2e3fb33656a349640",
+  "git_commit": "d4f79a855b376473649423bfef944b64c488f849",
   "git_dirty": false,
   "sources": [
     "cad/library/ta-instruments/DMA850/build.py",
@@ -21,18 +21,18 @@
   "files": [
     {
       "path": "DMA850_closed_3pb20_recon_revB.step",
-      "bytes": 5957144,
-      "sha256": "b664181e152d257823ce135a4aa7ea93a40dc1ab46dd6f5298a6d2086b193b19"
+      "bytes": 5957542,
+      "sha256": "e4d8554c70cfa6814986697857f3dab4f78c7196189e51629d3d4504cb05070c"
     },
     {
       "path": "DMA850_open_3pb20_recon_revB.step",
-      "bytes": 5971317,
-      "sha256": "38e6316b5c58dc1d197ab0542f51675171cf40db2d01603bc4bd5857a3c68420"
+      "bytes": 5971715,
+      "sha256": "9bca69b623c0daa8c26fa333247795ce1b5778c330f3598ca6a4f65516429524"
     },
     {
       "path": "DMA850_open_film_recon_revB.step",
-      "bytes": 5930470,
-      "sha256": "b4ab80bc60ea06c6e4edfbd9b3aed66711acef232beab10f1c282be3718c832d"
+      "bytes": 5930868,
+      "sha256": "94a2f397db6c5ded1708d5143db64cf639b99b793755fb562a551f8d99197250"
     },
     {
       "path": "README.md",
@@ -74,5 +74,6 @@
       "bytes": 42790,
       "sha256": "e17d8c6f7533f777a630cdae67e7c87b114214548670b7a65d807e064a4eefa2"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at d4f79a8 (issue 48): since 647e5a1 build.py changed only in the gas fittings (issue 48 dimension checks, TA's site guide S8): the left-shoulder Cooling Gas inlet is a 1/4 in Swagelok fitting with TA's 1/4 in tube (9/16 in hex, was a 1/8 in fitting with a 7/16 in hex), and the rear air-bearing inlet takes 1/8 in tubing (was drawn 1/4 in). The three STEP exports were regenerated with the command above (build.py --step, CNT_VENDOR_CAD=off; all build checks pass) and rehashed; the renders (views, clamp close-ups, turntable.gif) are not re-rendered, as the change is a few millimeters on one fitting of a 0.6 m instrument"
 }

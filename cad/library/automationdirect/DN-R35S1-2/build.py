@@ -17,20 +17,23 @@ sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 from libcad import box  # noqa: E402
 
-W, HT, T = 35.0, 7.5, 1.0      # EN 60715 top hat 35 x 7.5, 1 mm steel (page: 35 mm wide, 7.5 mm high)
-CROWN = 25.0                   # top-hat crown width (EN 60715)
-SLOT = (15.0, 5.2, 25.0)       # slot length, width, pitch (DINnector slotted rail; agent-read from the 2-D drawing)
+W, HT, T = 35.0, 7.5, 1.0      # drawing DN-R35S1 (EN 60715 top hat 35 x 7.5, 1 mm steel)
+CROWN = 25.0                   # inside width between the webs: the drawing's 27.0 is over their outer faces
+SLOT = (18.0, 6.3, 25.0)       # slot length (end to end), width, pitch: drawing DN-R35S1 (issue 48; was 15 x 5.2 boxes)
 
 
 def drawing(length: float = 200.0) -> cq.Workplane:
-    c = CROWN / 2
-    pts = [(-W / 2, -HT), (-c + T, -HT), (-c + T, -T), (c - T, -T), (c - T, -HT), (W / 2, -HT), (W / 2, -HT + T),
-           (c, -HT + T), (c, 0.0), (-c, 0.0), (-c, -HT + T), (-W / 2, -HT + T)]
+    """The top hat as mounted: the base (27.0 over the webs) on the panel at z = -7.5 and the 1.0 mm lips out to
+    35.0 at the front, z = -1 to 0, where devices seat and hook behind (issue 48: the profile was drawn the other
+    way up, lips on the panel); rounded slots through the base, centered on the cut length."""
+    c, o = CROWN / 2, CROWN / 2 + T
+    pts = [(-W / 2, 0.0), (-c, 0.0), (-c, -HT + T), (c, -HT + T), (c, 0.0), (W / 2, 0.0), (W / 2, -T),
+           (o, -T), (o, -HT), (-o, -HT), (-o, -T), (-W / 2, -T)]
     rail = cq.Workplane("YZ").polyline(pts).close().extrude(length)
     n = int((length - SLOT[0]) // SLOT[2]) + 1
     x0 = (length - (n - 1) * SLOT[2]) / 2
     for i in range(n):
-        rail = rail.cut(box(x0 + i * SLOT[2] - SLOT[0] / 2, x0 + i * SLOT[2] + SLOT[0] / 2, -SLOT[1] / 2, SLOT[1] / 2, -HT - 1, 1))
+        rail = rail.cut(cq.Workplane("XY").slot2D(SLOT[0], SLOT[1]).extrude(T + 2).translate((x0 + i * SLOT[2], 0, -HT - 1)))
     return rail
 
 

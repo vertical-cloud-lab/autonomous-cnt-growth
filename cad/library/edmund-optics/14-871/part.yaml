@@ -44,6 +44,7 @@ reconstruction:
   - {feature: "sensor plane 17.526 behind the front face", source: "C-Mount flange focal distance; Allied Vision gives ML = 19.929 mm (sensor mounting area to flange) for the 319", confidence: "high"}
   - {feature: "square cover to z = -29.75, then an off-center USB Micro-B housing to -38.2 (x -4.4 to 14.5, y -11.5 to 9.8, narrowing)", source: "Allied Vision USB180 cover STEP sections", confidence: "high"}
 mass_g: 60
+fidelity_note: "Left failing (issue 48, time-boxed): Allied Vision's STEP draws the Alvium housing as a thin-walled shell with internal bosses, ribs and screw holes (7,171 mm3), the model a solid block (23,580 mm3) whose box (within 0.02 mm), front face, back face and side planes match the file; the volume, the cavity's faces and 46 of the file's 60 features have no counterpart, which a camera placed by its front face and box does not need."
 datums:
   front_face: {origin: [0, 0, 0], normal: [0, 0, 1], thread: "C-Mount 1-32 UNS-2B female", mates: "edmund-optics/62-932 cmount_flange"}
   sensor_plane: {origin: [0, 0, -17.526], normal: [0, 0, 1], note: "Sony IMX265, 2064 x 1544, 3.45 um pixels (7.1 x 5.3 mm)"}

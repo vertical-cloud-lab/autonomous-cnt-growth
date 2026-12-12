@@ -34,6 +34,56 @@ def dim(name, value, unc, source, confidence):
             "source": source, "confidence": confidence}
 
 
+def dimension_checks() -> list[dict]:
+    """fidelity.dimension_checks (issue 48, item 3) for cad/library/check_dimensions.py: every dimension a source states
+    (the S11 datasheet and the ISO-KF NW 10 flange it names, S16 and S17) with the drawing's tolerance (0.05 where none is
+    given). stated_mm is always the source's number, never the model's; only the `near` points follow build.py so they
+    stay on the faces they name."""
+    x, y = B.NW_XY
+    zs, zt = B.Z_NW_SEAL, B.Z_NW_TOP
+    zb = (B.Z_JUNCTION + B.Z_ORING_TOP) / 2                   # middle of the S35 fitting body's cylinder
+
+    def p(*v):
+        return [round(float(c), 3) for c in v]
+    s11 = "S11 (CI datasheet DataRM V1.0 Aug12), as transcribed in part.yaml sources"
+    kf = "S16 (MKS Series 31 ISO-KF Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF"
+    metric = "metric flange (ISO 2861, DIN 28403): the drawing's mm value; "
+    return [
+        {"name": "hang-down spacing (two arms of radius 40)", "stated_mm": 80.0, "tol_mm": 0.05,
+         "source": f"{s11}: 'ARM RADIUS 40 mm'",
+         "measure": {"axis_gap": {"near": [p(B.XB + 40 + B.R_BALL, B.YB, zb), p(B.XB - 40 - B.R_BALL, B.YB, zb)],
+                                  "axis": [0, 0, 1]}}},
+        {"name": "NW10 flange outer diameter", "stated_mm": 30.0, "tol_mm": 0.05,
+         "source": f"{s11}: 'Edwards NW10 flange fitting'; {kf}: 1.18 in. (30); S17 (Nor-Cal NW-10FL) Dim A 1.18 in.",
+         "note": metric + "1.18 in. is 29.97",
+         "measure": {"cyl_d": {"near": p(x + 15.0, y, (zs + zt) / 2), "axis": [0, 0, 1]}}},
+        {"name": "NW10 rim thickness (sealing face to the start of the back taper)", "stated_mm": 3.0, "tol_mm": 0.05,
+         "source": f"{kf}: .12 in. (3)",
+         "note": metric + ".12 in. is 3.05 (Lesker's KF meshes: 3.048, kurt-j-lesker/_kf.py RIM). Measured as the height of "
+                 "the flange's OD cylinder in a sliver at r 14.99 to 15.01, where the taper adds 0.003",
+         "measure": {"bbox": {"axis": "z", "region": p(x + 14.99, x + 15.01, y - 0.05, y + 0.05, zs - 5, zs + 10)}}},
+        {"name": "NW10 back taper, 15 deg from the face plane (cone included angle 150 deg)", "stated_mm": 150.0,
+         "tol_mm": 0.05, "source": f"{kf}: 15 deg; S17 (Nor-Cal NW-10FL, NC0721A, p. 2): 15 deg",
+         "note": "degrees, not mm: cone_angle gives the cone's included angle, 180 - 2 x 15",
+         "measure": {"cone_angle": {"near": p(x + 11.8, y, zt + 3.2 * math.tan(math.radians(15.0)))}}},
+        {"name": "NW10 face counterbore (centering-ring seat) diameter", "stated_mm": 12.0, "tol_mm": 0.05,
+         "source": f"{kf}: .48 in. (12)", "note": metric + ".48 in. is 12.19",
+         "measure": {"cyl_d": {"near": p(x + 6.0, y, zs + 1.25), "axis": [0, 0, 1]}}},
+        {"name": "NW10 face counterbore depth", "stated_mm": 2.5, "tol_mm": 0.05, "source": f"{kf}: .10 in. (2.5)",
+         "note": metric + ".10 in. is 2.54 (Lesker's KF16 meshes: 2.667, _kf.py CB_DEPTH)",
+         "measure": {"plane_gap": {"normal": [0, 0, 1], "near": [p(x + 10.0, y, zs), p(x + 5.5, y, zs + 2.5)]}}},
+        {"name": "NW10 bore (DN 10)", "stated_mm": 10.0, "tol_mm": 0.05,
+         "source": "ISO 2861 nominal size DN 10 (S11 'NW10'), as transcribed in part.yaml fitted_dimensions",
+         "note": "a nominal bore: S16 gives none for NW 10, and real stubs follow their tube (S17's NW-10FL: 0.380 in., 9.65)",
+         "measure": {"cyl_d": {"near": p(x + 5.0, y, -27.0), "axis": [0, 0, 1]}}},
+        {"name": "S35 socket sphere (seat) diameter", "stated_mm": 35.0, "tol_mm": 0.05,
+         "source": f"{s11}: 'S35 greaseless O-ring joint'",
+         "note": "the glass socket is the user's (S2) and not modeled: build.py's S35_R only places the sample_s35_seat and "
+                 "counter_s35_seat datums, so the number is checked as stated",
+         "measure": {"value": 2 * B.S35_R}},
+    ]
+
+
 def main(video_id: str = "ZTEqvWVmfxQ") -> None:
     S, J, RC, F = R("scale.json"), R("joint_disbal.json"), R("ring_circles.json"), R("p1_features.json")
     NW, DG, P7, V, MC = R("nw10_silhouette.json"), R("dog_azimuth.json"), R("p7_movement.json"), R("validation.json"), \
@@ -114,7 +164,13 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "show a gas line dropping between the hang-downs on the sample side, as here, but hide the port behind that fitting, so "
             "neither narrows the band", "low"),
         dim("NW10 flange top center Y", B.NW_XY[1], "see X", "fit_nw10_silhouette.py", "low"),
-        dim("NW10 flange top below the mounting face", -B.Z_NW_TOP, "+-7 (along the ray)", "fit_nw10_silhouette.py", "low"),
+        dim("NW10 sealing face below the mounting face", -B.Z_NW_SEAL, "+-7 (along the ray)",
+            "fit_nw10_silhouette.py: flange top 51.75 plus the 3.28 rim back-projected in P1 (the vacuum_port datum)", "low"),
+        dim("NW10 rim thickness (flange top 52.03 below the mounting face)", B.NW_RIM, 0.0,
+            "ISO-KF NW 10: MKS ISO-KF data sheet Figure 1, .12 in. (3); P1's back-projection gave 3.28 +-1", "high (standard)"),
+        dim("NW10 face counterbore (centering-ring seat) diameter", B.NW_CB_D, 0.0,
+            f"ISO-KF NW 10: MKS ISO-KF data sheet Figure 1, .48 in. (12), {B.NW_CB_DEPTH} (.10 in.) deep; not visible in the photos",
+            "high (standard)"),
         dim("NW10 tube outer diameter", B.NW_TUBE_D, 1.0, "tube-to-flange width ratio 0.444 in P1 times the published 30 mm", "medium"),
         dim("movement block width", B.MOVEMENT[0], 0.4, "measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the "
             "block's face standing 7.45 mm behind them (perspective); P8 alone gives 61.8 +- 1", "high"),
@@ -287,6 +343,7 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "silhouettes": f"P1 IoU {vv['P1']['iou']} (cover {vv['P1']['iou_by_region']['cover']}), P2 {vv['P2']['iou']}, P8 (cover off) "
                            f"{vv['P8']['iou']}, P7 movement {P7['iou_by_region']['movement']} and beam {P7['iou_by_region']['beam']}",
             "self_check": "recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact",
+            "dimension_checks": dimension_checks(),
         },
         "guessed": [
             "cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts "

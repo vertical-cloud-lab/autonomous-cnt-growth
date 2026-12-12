@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T18:06:52Z",
-  "git_commit": "0444fed6327ecb1095a7f616ba905d346a818ccf",
+  "generated_utc": "2026-12-11T21:51:22Z",
+  "git_commit": "33d34729aa3f091785356d645a2acd0ac582cf39",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -10,7 +10,7 @@
     "design/growth/build/steps.json",
     "design/growth/build/make_build_doc.py"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a python design/growth/build/make_build_doc.py  # model at 8f6aa9d (issue 50: SS-400-3's arms and thread relief from Swagelok's STEP); python is the CadQuery venv's",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a python design/growth/build/make_build_doc.py  # model at 33d3472 (main merged into issue 48's branch at c979de3: issue 48's library, and SS-400-3's arms and thread relief from Swagelok's STEP (issue 50)); python is the CadQuery venv's. Step 3 still shows the LabJack T7 on two M4 x 10 screws from above, the mount the assembly replay rejects: the T7 mounts through floor keyholes (LabJack's drawing), left for Sterling (an M4 x 14 for BOM G81a and a lift-and-slide step 3)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -27,99 +27,98 @@
     },
     {
       "path": "step01.png",
-      "bytes": 100534,
-      "sha256": "ccd8943d7311fd152b506e2e87a7be25b4ee917d93fcdd0a50a8c52f2d3f7fb0"
+      "bytes": 100298,
+      "sha256": "27d331c7607072eb540e1a7cf65f4fc62980818eb69a7affc2885dfa11a3ba7d"
     },
     {
       "path": "step02.png",
-      "bytes": 78685,
-      "sha256": "e2241250fdfec913f004c949f94ca178d176d4ab72baf3128d09f821868f4c99"
+      "bytes": 78411,
+      "sha256": "d1a948ce363b8dd762115ed4f9c2a39d55e2f505cad2221b50e585ebf661b9e1"
     },
     {
       "path": "step03.png",
-      "bytes": 179233,
-      "sha256": "ef2ecff5edae43354ed82060373c20ceb033b94df4b0866b7c7368d18520ffb6"
+      "bytes": 178694,
+      "sha256": "1a40296db8790e7434a47ab0a5a600ad12ce8d58a0b18bc275f6b68507018dd0"
     },
     {
       "path": "step04.png",
-      "bytes": 157914,
-      "sha256": "a7c24ef378ea0ffca809b8f8f8ab174ad1414f295f23d027ff64d32d71184d28"
+      "bytes": 157633,
+      "sha256": "fbb991f012adce30672318c86f73bb3f80df564dbfdce9222260e2b905c3710e"
     },
     {
       "path": "step05.png",
-      "bytes": 266215,
-      "sha256": "adb7163816ebf7eac730d96fc0c48ad01aa61a7d2cd24b3951421093ab90dd93"
+      "bytes": 265577,
+      "sha256": "4db4b932e92ff8ecbf060bff3548a556081893d940f98cf7819ea30cfc27f575"
     },
     {
       "path": "step06.png",
-      "bytes": 453334,
-      "sha256": "d0f0f75e4d73f397020b5b815538f0f0136aa0cd73126a1695b6b7d5405261a0"
+      "bytes": 453439,
+      "sha256": "cd979e029b21aa1853fb880df66af15da7d6133231222eb74d049805b8ad32ce"
     },
     {
       "path": "step07.png",
-      "bytes": 318078,
-      "sha256": "23ea0b33cdad5f9ab7805744a2666bd274bb1bfac3d04c1cdc73d31e0fe34e9f"
+      "bytes": 317730,
+      "sha256": "588dcc2ce6b53c719c3cd9b2fa397fed1e5d43bd6755f4246c96f4108fcfa7c3"
     },
     {
       "path": "step08.png",
-      "bytes": 441975,
-      "sha256": "9bb14e862bece1b3093b8960b09099f7c4c6aca2eb1d23ee86ff905919de738b"
+      "bytes": 441647,
+      "sha256": "eb229f2235f606efd7ec5bffbcb79ee0679f478e885aeb8d92c3bfbff643ffae"
     },
     {
       "path": "step09.png",
-      "bytes": 257550,
-      "sha256": "4bebd58e4a2e015481382ba3469589c85dcd0e91a6b44e92a762b89f052b1a60"
+      "bytes": 257228,
+      "sha256": "a65624a7964245784db0e9dbd5d38a8e19447086df007adb1d4c20b88cdb2ece"
     },
     {
       "path": "step10.png",
-      "bytes": 409614,
-      "sha256": "ff0d7fade7f3d45239c64b86b38823198e6d6602f01895e1ad4e95fceadc97d9"
+      "bytes": 409067,
+      "sha256": "4257c865930f034c4ebb479b41e066ab81bdf27d8f7e2e494ffffb85a1e4ece5"
     },
     {
       "path": "step11.png",
-      "bytes": 414881,
-      "sha256": "e2deb91a8518e1f5fce305035ab556b19346741e01f9b5a5afb2de89263dddd7"
+      "bytes": 414541,
+      "sha256": "913222830cd857ce67262cc953085967c93afcc32c3cc6fa8db4e07674d757bb"
     },
     {
       "path": "step12.png",
-      "bytes": 428655,
-      "sha256": "25a1f16a8e6f08ae3b4b1e238c63f63a5002e26402491fc244a24f8a732fae5f"
+      "bytes": 428182,
+      "sha256": "79dd85c62340b8ec5341488336c71e8048b6ed3344c99bbcd220de4b95012526"
     },
     {
       "path": "step13.png",
-      "bytes": 284051,
-      "sha256": "8f7e297d43e484072cf7105e33332986262d25d217dd676f34d0f20eb3f4a9b8"
+      "bytes": 283903,
+      "sha256": "cf282421c28be6313d2ef8d0b1cc7f148e938ca1de2e41d5f0f2bb0570f1e4c9"
     },
     {
       "path": "step14.png",
-      "bytes": 462458,
-      "sha256": "07aa6e55fc8cc66b807e192727058b0ab1c7998dde84ba388aa72553303354c4"
+      "bytes": 462231,
+      "sha256": "5ce3fb7f91f51dc070480467d7fd96ad09d6b54c757185491212dfc814ce169b"
     },
     {
       "path": "step15.png",
-      "bytes": 495961,
-      "sha256": "934cc8d9d03bd9a9dbe39a3581c3ff8928d71543f0ba7c6eee750c4104200715"
+      "bytes": 495421,
+      "sha256": "ef062e8653da21edf9fa86558f9368420a4481986c3b7c89fbecbb80b945ea71"
     },
     {
       "path": "step16.png",
-      "bytes": 484438,
-      "sha256": "805c6bc779b085023aad8c44ab8143e0012cf42677c0fd5ba90f28cc971d86f0"
+      "bytes": 483998,
+      "sha256": "1c3068fb165912077d14f0cdc462240c70e5e281ee797b362e0a45d89d4aae51"
     },
     {
       "path": "step17.png",
-      "bytes": 542689,
-      "sha256": "17aed9cc96d6584a55298f6826d4283ffb8a36c8055aef39c9d470fdcd028095"
+      "bytes": 542158,
+      "sha256": "a3bdf8633e1f829071ce2d186b825db8bf52329fb471995b5c98b0f402e269b8"
     },
     {
       "path": "step18.png",
-      "bytes": 554244,
-      "sha256": "c1636e8b010e7b9633863731b4bd97ab4076dbe0aa22e09c71c89ee21356e90e"
+      "bytes": 553750,
+      "sha256": "af980338c80a5ea24c047532b4968dfd712bf4e674db3f263ce3d3eef6f3ff11"
     },
     {
       "path": "step19.png",
-      "bytes": 553980,
-      "sha256": "6ee5478c5856cf39596b628b8b0dbb5c45c9268461f567abcf0ad1ff60589a03"
+      "bytes": 553484,
+      "sha256": "c9f6d8d0641613b43677cbf2d520cf490d05e6a4d719103bb19f9340e9d61ffe"
     }
-  ],
-  "rewritten": "manifest rewritten at 0444fed (issue 59): since 59d6c10 the sources changed only in cad/library/mks-instruments: 0248D-10000SV's build.py, part.yaml, RECONSTRUCTION.md and render.png (the body fixed from MKS's 248A STEP, an outline='cad' variant for the fidelity checks, its vendor_cad entry and tight gates) and AA01A13TGAS3B00000's part.yaml (no CAD offered). No model places G45 or G46 (options, qty 0), so these outputs cannot change; the output files match their recorded hashes"
+  ]
 }

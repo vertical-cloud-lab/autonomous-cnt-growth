@@ -44,7 +44,8 @@ P = dict(
     # cabinet (outer). "jfit" is the joint model-based bundle adjustment in fit/ (fit_result.yaml: three KLA
     # images, NSYSU's photo and five frames of KLA's slider footage with SfM poses; W sets the scale); the
     # +- after it is the total of fit/jackknife.yaml (statistical and leave-one-view-out systematic).
-    W=813.0,            # agilent-g200-preinstall (snippet): "assembled cabinet 32 in wide"; the fit's only scale
+    W=812.8,            # agilent-g200-preinstall (snippet): "assembled cabinet 32 in wide" (812.8 mm exactly; was the
+                        # rounded 813.0, the fit's scale: 0.025 % larger, inside its 0.71 %; not refit; issue 48)
     D=885.1,            # jfit D 885.1 +- 16.2 (KLA's renders disagree: 854 without S1, 885 with it)
     feet_h=44.0,        # fit (earlier, S1): plinth under the front-left corner; held in jfit to anchor z
     foot_h=10.0,        # agent-proposed: leveling feet under the recessed plinth
@@ -79,7 +80,7 @@ P = dict(
     # viewing window in the lid's front lip (jfit: S2c, V1)
     win_x0=-166.5, win_x1=169.0, win_z0=1156.3, win_z1=1266.5,   # +- 2.0, 3.0, 7.5, 7.9
     # Minus K negative-stiffness isolator (minusk-bm8 footprint; width and height measured)
-    iso_w=457.1,        # jfit 457.1 +- 3.2 (catalog BM-8: 457)
+    iso_w=457.2,        # minusk-bm8 catalog 18 in (457.2 mm); jfit 457.1 +- 3.2 agrees (was 457.1; issue 48)
     iso_d=508.0,        # minusk-bm8 catalog (the rear is never visible)
     iso_h=105.4,        # jfit 105.4 +- 1.8 (catalog BM-8: 117; the OEM unit is lower)
     iso_front_y=240.3,  # jfit 240.3 +- 6.2
@@ -332,8 +333,8 @@ def _isolator() -> dict:
     body = _box(cx - hw, cx + hw, y0, y0 + P["iso_d"], z0, zt - P["iso_tp"])
     top = _box(cx - hw, cx + hw, y0, y0 + P["iso_d"], zt - P["iso_tp"], zt)
     parts = {"iso_body": Part(body, BLACK, "steel", "isolator",
-                              notes="Minus K negative-stiffness isolator (OEM BM-8 class): 457.1 x 105.4 mm measured, "
-                                    "508 mm deep from the catalog"),
+                              notes="Minus K negative-stiffness isolator (OEM BM-8 class): 457.2 mm wide and 508 mm "
+                                    "deep from the catalog (the fit's 457.1 agrees), 105.4 mm high measured"),
              "iso_platform": Part(top, (0.15, 0.15, 0.16), "steel", "isolator",
                                   notes="payload platform; the frame stands on it")}
     for i, x in enumerate((-70.0, 70.0)):

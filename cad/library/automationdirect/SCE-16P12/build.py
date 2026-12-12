@@ -18,7 +18,8 @@ import libcad  # noqa: E402
 from libcad import box  # noqa: E402
 
 W, H, T = 228.6, 330.2, 2.64   # 9 x 13 in., 12 gauge (page; vendor STEP)
-SLOT = 7.1                     # mounting holes on the 7.25 x 11.25 in. studs (agent estimate of the slot width)
+SLOT = 12.7                    # mounting holes on the 7.25 x 11.25 in. studs: drawing SCE-16P12, dia. .50 typ. (issue 48; was 7.1, an estimate)
+GROUND_HOLE = (7.112, 31.75)   # drawing: dia. .28 hole 1.25 in. above the lower-left mounting hole
 
 
 def drawing() -> cq.Workplane:
@@ -26,6 +27,7 @@ def drawing() -> cq.Workplane:
     for sx in (-1, 1):
         for sy in (-1, 1):
             p = p.cut(cq.Workplane("XY").circle(SLOT / 2).extrude(T + 2).translate((sx * 92.075, sy * 142.875, -T - 1)))
+    p = p.cut(cq.Workplane("XY").circle(GROUND_HOLE[0] / 2).extrude(T + 2).translate((-92.075, -142.875 + GROUND_HOLE[1], -T - 1)))
     return p
 
 

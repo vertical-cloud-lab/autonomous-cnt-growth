@@ -267,7 +267,10 @@ def build(plant_fault: bool = False) -> dict:
     pparts = PNL.build()
     shapes = [p["shape"] for n, p in pparts.items() if n != "_meta"]
     px, pz = P("panel_xz")
-    comp = cq.Compound.makeCompound([s.rotate(V0, VX, 90).moved(cq.Location(cq.Vector(px, W, pz))) for s in shapes])
+    # on its wall-mount feet: their wall face is 5.461 behind the enclosure's back (Saginaw's STEP, issue 48)
+    wall_z = LIB.load_module("automationdirect/SCE-30H2408LP").DATUMS["wall_face"]["origin"][2]
+    comp = cq.Compound.makeCompound([s.rotate(V0, VX, 90).moved(cq.Location(cq.Vector(px, W + wall_z, pz)))
+                                     for s in shapes])
     add("control_panel", comp, "#9aa0a6", label="Safety and control panel (panel.py)")
 
     # mobile robot envelope and its path (the path is a check volume, drawn flat)

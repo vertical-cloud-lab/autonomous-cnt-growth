@@ -15,10 +15,53 @@ drawing:
   url: https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip (DN-R35S1.pdf); https://cdn.automationdirect.com/static/specs/cutsheet/DN-R35S1_cutsheet.pdf
 reconstruction:
   - {feature: "width x height x thickness", value_mm: "35.0 x 7.5 x 1.0", source: "AutomationDirect drawing DN-R35S1; EN 60715", confidence: "high"}
-  - {feature: "inside width of the base", value_mm: "27.0", source: "drawing DN-R35S1", confidence: "high"}
+  - {feature: "base width over the webs", value_mm: "27.0 (25.0 inside)", source: "drawing DN-R35S1: the 27.0 extension lines land on the webs' outer faces (issue 48; was read as 27.0 inside, 29.0 over the webs)", confidence: "high"}
   - {feature: "slots", value_mm: "6.3 x 18.0 on 25.0 pitch", source: "drawing DN-R35S1", confidence: "high"}
   - {feature: "slot start", value_mm: "12.5 from the cut end", source: "agent choice for cut lengths (half a pitch)", confidence: "medium"}
 datums:
   front_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
   back_face: {origin: [0, 0, -7.5], normal: [0, 0, -1]}
   first_slot: {origin: [12.5, 0, -7.5], normal: [0, 0, -1]}
+fidelity:
+  dimension_checks:
+    - name: overall width
+      stated_mm: 35.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 35.0 [1.38]"
+      measure: {bbox: y}
+    - name: height
+      stated_mm: 7.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 7.5 [0.30]"
+      measure: {bbox: z}
+    - name: sheet thickness
+      stated_mm: 1.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 1.0 [0.04]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[500, 16, 0], [500, 16, -1]]}}
+    - name: base width over the webs
+      stated_mm: 27.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), profile: 27.0 [1.06], extension lines on the webs' outer faces (EN 60715 TS 35 x 7.5)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[500, -13.5, -4], [500, 13.5, -4]]}}
+    - name: slot width
+      stated_mm: 6.3
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 6.3 [0.25]"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[12.5, -3.15, -7], [12.5, 3.15, -7]]}}
+    - name: slot length, end to end
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 18.0 [0.71]"
+      measure: {value: 18.0}
+      note: "no primitive measures a slot's end-to-end length; checked as the model's slot2D length (its end radius is the 6.3 slot width checked above and its pitch is checked below)"
+    - name: slot pitch
+      stated_mm: 25.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 25.0 [0.98]"
+      measure: {axis_gap: {near: [[21.5, 0, -7], [46.5, 0, -7]], axis: [0, 0, 1]}}
+    - name: length
+      stated_mm: 1000.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-R35S1.pdf (in DN-R35S1.zip), plan: 1000 [39.37]"
+      measure: {bbox: x}

@@ -37,8 +37,71 @@ fidelity:
   result: 4 stated dimensions, largest difference 0.49 % (target under 2 %)
   visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
   not_faithful: Vaisala publishes no CAD for this flange; the wrench flats' orientation is assumed. Figure 20 shows the face recess 1.0 deep and
-    the rim 3.5 thick; the shared KF40 profile draws 2.0 and 3.05 (the centering-ring lip enters 1.8 mm), to reconcile with the KF profile measured
-    on Accu-Glass's STEP
+    the rim 3.5 thick; the shared KF40 profile draws 2.667 and 3.048 (the centering-ring lip enters 1.8 mm), to reconcile with the KF profile measured
+    on Accu-Glass's STEP (corrected 2026-12-11, issue 48; the text said 2.0 and 3.05, while the profile has drawn the 0.105 in. depth since reconstruction 12)
+  # Figure 20's KF40 interface (OD 55, counterbore 41.2, recess 1.0, rim 3.5) disagrees with the shared KF40 profile the model draws
+  # (cad/library/standards/vacuum_flanges.py, Lesker Figure 6C: 54.864, 41.402, 2.667, 3.048), which every mating KF40 part uses; those four
+  # checks fail on purpose until someone decides which source governs (the centering ring's 1.8 mm lip would not enter a 1.0 mm recess).
+  dimension_checks:
+    - name: overall length
+      stated_mm: 21.0
+      tol_mm: 0.05
+      source: "Vaisala DMT152 user guide M210865EN-H p. 30, Figure 20 (225220SP), as transcribed in part.yaml dimensions"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[24, 0, 0], [0, 13, 21]]}}
+    - name: boss length
+      stated_mm: 14.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[15.602, 0, 7.01], [0, 13, 21]]}}
+    - name: boss diameter
+      stated_mm: 33.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [0, 16.5, 14]}}
+    - name: boss across flats
+      stated_mm: 30.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[15, 0, 14], [-15, 0, 14]]}}
+    - name: through bore
+      stated_mm: 17.8
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [8.9, 0, 5]}}
+    - name: G1/2 thread depth
+      stated_mm: 13.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[9.7, 0, 8], [0, 13, 21]]}}
+    - name: G1/2 thread major diameter
+      stated_mm: 20.955
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20: G1/2 (ISO 228-1 major diameter 20.955 mm)"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [10.4775, 0, 14]}}
+    - name: flange OD (KF40)
+      stated_mm: 55.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      note: "conflict: the shared KF40 profile (Lesker Figure 6C, 2.16 in.) draws 54.864; kept at Figure 20's value"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [27.432, 0, 1.5]}}
+    - name: centering-ring counterbore diameter
+      stated_mm: 41.2
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml dimensions"
+      note: "conflict: the shared KF40 profile (Lesker Figure 6C) draws 41.402; kept at Figure 20's value"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [20.701, 0, 1.3]}}
+    - name: face recess depth
+      stated_mm: 1.0
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml fidelity.not_faithful"
+      note: "conflict: the shared KF40 profile draws 2.667 (0.105 in., Lesker's KF meshes); the centering ring's lip enters 1.8 mm"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[24, 0, 0], [15, 0, 2.667]]}}
+    - name: flange rim thickness
+      stated_mm: 3.5
+      tol_mm: 0.05
+      source: "Vaisala M210865EN-H p. 30, Figure 20, as transcribed in part.yaml fidelity.not_faithful"
+      note: "conflict: the shared KF40 profile draws 3.048 (0.12 in., Lesker Figure 6C); measured on a 0.01 mm sliver at the OD, where the 15 deg back taper starts"
+      measure: {bbox: {axis: z, region: [27.422, 27.5, -0.5, 0.5, -1, 30]}}
 render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
 vendor_cad:
   terms: Vaisala publishes no CAD for the 225220SP (checked 2026-12-10)

@@ -17,3 +17,17 @@ reconstruction:
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, 18.0], normal: [0, 0, 1]}
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-2.6, 2.6, -2.6, 2.6, -0.01, 18.01]
+      what: the thread on the shank
+      kind: cosmetic
+      reason: McMaster's STEP draws the thread form as helical B-spline faces; the model draws the shank at the major diameter, so the file's thread flanks sit up to a thread depth inside ours and its volume is smaller by the thread's grooves
+    - gates: [surface]
+      face_types: [cone]
+      region: [-2.6, 2.6, -2.6, 2.6, -0.01, 1.5]
+      what: the thread's run-out cone under the head
+      kind: cosmetic
+      reason: McMaster's STEP starts the thread with a conical run-out just under the head, inside the major-diameter shank the model draws

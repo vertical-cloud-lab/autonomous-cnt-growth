@@ -27,6 +27,13 @@ joints:
 
 fidelity:
   compared_to: "nothing: envelope only (no drawing, STEP or photo used)"
+  dimension_checks:
+    - name: cable length (10 ft)
+      stated_mm: 3048.0
+      tol_mm: 0.05
+      source: "Accu-Glass product page, part number 101040, model AIR-9D-10MF: '10' long' (read 2026-12-11; the page offers no outline drawing, and it states no other dimension)"
+      represented: false
+      why: "own(cable) draws only the cable's first run (80 mm by default; design/mechanical passes 60 mm); the rest is routed in the assembly. The hood (31 x 16 x 38) and cable diameter (6.0) are assumed, generic molded DE-9 values that no source states, so there is nothing else to check"
 
 vendor_cad:
   terms: none

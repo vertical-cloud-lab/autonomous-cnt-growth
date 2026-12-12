@@ -4,6 +4,56 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: main merged into issue 48's branch, SS-400-3 at the tight gates, PR 57 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48873545390))
+
+- **Asked for:** [PR 57](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/57) (Sterling approved
+  merging it): merge `main` (PRs 49, 53, 54, 55, 56, 58, 60) into the branch without a force-push, resolve the 12
+  conflicts keeping both sides' intent, make SS-400-3's TraceParts fixes (PR 53) pass issue 48's gates, rebuild the
+  generated outputs with their scripts, run `check_fidelity.py`, `check_mating.py` and `check_all.py`, and update the
+  PR's before/after table.
+- **State:** merged ([c979de3](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/c979de3)) and
+  pushed; GitHub reports the PR mergeable.
+- **Conflicts, by hand:** `decisions.csv`: both sides added DEC-987; main's (SS-400-3) keeps it and issue 48's gates
+  decision is DEC-988 (its two mentions in issue 48's entry follow). `worklog.md`: both sides' entries, newest on
+  top; PR 54 left the file with CRLF line endings on main, kept. `vendor_table.py`: issue 48's rewrite, plus main's
+  SS-400-3 row (growth G52) and a note on its TraceParts source; main's "tight gates by hand" section, meant for
+  until issue 48's scripts merged, is superseded by the scripted row. Swagelok's `_write_yaml.py` (both sides changed
+  it, merged cleanly): a rewrite now also keeps `fidelity.exceptions` and `fidelity.mating_faces`, as main's change
+  keeps `tight_gates`; every Swagelok part.yaml was regenerated from the merged sources (the twelve others unchanged).
+- **SS-400-3 at issue 48's gates:** as merged it failed (tube sockets and threads at 0.100 and 0.0625 mm in diameter,
+  surface 0.497 / 0.621 mm, volume -6.02 %): PR 53's exceptions sat in its `tight_gates` block, which the scripts
+  don't read, and PR 53 had not applied the 0.25 mm surface gate. They are now `fidelity.exceptions`, each scoped by
+  region and face type (tube sockets, the 7/16-20 threads, edge breaks within 0.3 mm of an edge, the internal
+  volume), plus one PR 53 did not list: the inside corners between the arms, which MS-01-140's p. 40 art rounds (1.5
+  mm, as the model draws them) and the file draws sharp (0.62 mm). Result: explained, with the worst gated mating
+  feature 0.001 mm, the box 0.000 mm and the surface 0.040 / 0.225 mm; `check_mating.py` explained (6 of 10 matched,
+  4 excepted); `check_dimensions.py` passes its 19 catalog dimensions.
+- **Vendor table:** `check_fidelity.py --all-cached --with-default` over all 112 cached files (MB3030_M's Thorlabs
+  file was missing from this run's cache clone and was fetched again, sha256 matching). The 111 earlier rows
+  reproduce issue 48's table byte for byte; with SS-400-3, 31 pass, 32 explained and 49 fail. The Before column is
+  now a committed file, `design/integrated/fidelity/before_issue48.json` (issue 48's before rows, read back from its
+  table, and SS-400-3 as merged), so the table can be regenerated. `check_mating.py --all-cached`: 52 pass, 14
+  explained, 46 fail. `check_dimensions.py --all`: 87 parts, 962 dimensions, 70 pass and the same 17 fail; 86 have no
+  vendor CAD now (69 pass).
+- **Rebuilt:** growth, with each folder's recorded command (CNT_VENDOR_CAD=off): `model.py` (33 checks pass; 8911
+  pairs, no overlap), the STEP, `report.md` (only the two tee groups change, 25.3 to 25.7 and 16.8 to 17.1 cm3, as in
+  PR 53), the gas tables (unchanged), the bench still, `render.py --only all` and the 19 build-step images
+  (ASSEMBLY.md unchanged). In-situ and mechanical: the merge changed `cad/library` only in Swagelok's folder and
+  `MANUAL_DOWNLOADS.md`; these models load no Swagelok part, and the 17 other parts that use `_swagelok.py` build
+  with the same volume and box before and after the merge. Their `model.py --out`, re-run at c979de3 into a
+  temporary folder, matched the committed outputs (checks and parts lists identical, reports but for the commit line,
+  STEP exports the same solids, volumes and boxes), so their three manifests were written at c979de3 with that reason.
+- **Checks:** `check_all.py` (48 min, after the rebuilds): trace, the roll-up, the rolled-up BOM and the six subsystem BOMs, the CAD checks of
+  all five models (growth, in-situ, mechanical, robotics, safety), the in-situ assembly replay, the interfaces (6
+  pass, 8 open, 0 unexpected), vendors, safety calculations, bibliography, memo quotes and 18 of the 19 manifests
+  pass. The two failures are the ones issue 48 left on purpose: the growth assembly's step 3 (the LabJack T7's
+  screws, left for Sterling) and `design/integrated/out` (the video waits for PR 46). The cntctl tests were skipped
+  (pytest, jsonschema or event-model not installed).
+- **Unsure / for Sterling:** the SS-400-3 exceptions are agent-proposed (DEC-987, DEC-988); the inside-corner one is
+  new, a reading of catalog art against Swagelok's file. The earlier items in issue 48's entry still stand (the
+  LabJack T7 screws, the video once PR 46 is in, 5537T536, DN-T12-A, 63-442, BOM G70).
+- **Time:** agent about 1.7 h; person 0 h.
+
 ## 2026-12-11: MKS Instruments CAD through the lab Pi, issue 59 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48870899370))
 
 - **Asked for:** [issue 59](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/59): MKS CAD for G45
@@ -11,7 +61,7 @@ release notes).
   The method is issues 45 and 50's: sign in once with Sterling's mks.com account, cache the files, register their
   sha256, check the reconstructions at issue 48's tight gates, note prices and lead times, and hand the files over
   encrypted.
-- **State:** done. DEC-988 is agent-proposed. Nothing was ordered, carted or asked of MKS.
+- **State:** done. DEC-989 is agent-proposed. Nothing was ordered, carted or asked of MKS.
 - **How:** the server-rendered family pages were plain-fetched first, and they flag 2D and 3D CAD per part. Then
   plain headed Chrome on Xvfb went through the CubXL Pi (AS6510), driven only by `xdotool` (`scripts/mks/`).
   - It signed in once at 20:43 UTC with no captcha or code prompt.
@@ -44,9 +94,41 @@ release notes).
   checks re-run on the final tree pass (34 of 34). The interfaces are unchanged (6 pass, 8 known open).
 - **Next (Sterling):**
   - decrypt the drop into `cnt-vendor-cad` and delete the pre-release;
-  - accept or change DEC-988;
+  - accept or change DEC-989;
   - send the MKS questions if he agrees;
   - decide whether to complete MKS's registration form, which may be what the site's "not authorized" banner wants.
+
+## 2026-12-11: CAD fidelity gates at hundredths of a millimeter, issue 48 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48809124755))
+
+- **Asked for:** [issue 48](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/48): tighten
+  `check_fidelity.py` and `check_mating.py` from 1 to 2 % to absolute gates (mating 0.025 mm in radius or diameter,
+  0.05 mm in position, 0.1 deg in axis; envelope 0.1 mm or 0.1 %; surface max 0.1 mm on mating faces and 0.25 mm
+  elsewhere; volume 0.5 %), re-run every cached vendor file, fix what misses, check the parts with no vendor CAD
+  dimension by dimension, and carry the changes downstream.
+- **State:** done for this run; every reading, exception and CAD-true variant is agent-proposed and waits for
+  Sterling (DEC-988).
+- **Gates and tools:** `cad/library/fidelity_gates.py` holds the gates, the exception format
+  (`fidelity.exceptions` in part.yaml: gates, region, face types, what, kind, reason) and the measurements both
+  checkers share: a feature census (cylinders, knife edges, datum planes), exact point-to-surface distances with libigl
+  on about 400,000 samples of the maker's faces, and a guard that drops mesh triangles cutting across their own face
+  (one on QF50-200-T read as a 23.5 mm miss) and faces with no area (point-sized empty shells in McMaster's screw
+  files). `check_dimensions.py` checks parts with no vendor CAD against their drawings (`fidelity.dimension_checks`,
+  each with its source). `design/integrated/fidelity/vendor_table.py` writes the before and after table.
+- **Vendor files:** all 111 cached vendor files (Lesker, Thorlabs, McMaster-Carr, Edmund, Accu-Glass, AutomationDirect, MEAN WELL, Banner, Robotiq, Agilent, Omron and the rest) re-run at the new gates: 9 passed and 102 failed before; now 31 pass, 31 are explained by listed exceptions and 49 fail, each with a note saying what matches (mostly envelope models of complex products, the cast KF clamps and the valve bodies). The files that contradict their own drawings (QF50XQF40, QF40-150-C, VZCUA38, C41411000, QF25-100-C, and CV0150SVQF's neck) keep the drawing as the default, which the assemblies use, and are compared with a CAD-true variant. The volume gate is skipped where the maker's file is surfaces only. Table: `design/integrated/fidelity/vendor_vs_reconstruction.md`.
+- **No vendor CAD:** all 87 library parts with no 3D vendor file are checked dimension by dimension by `check_dimensions.py` (962 dimensions, each at the drawing's tolerance or 0.05 mm, with its source in part.yaml): 70 pass, 17 fail, each a conflict between two of the maker's sources or between a published figure and the evidence the model was fitted to, noted in its part.yaml.
+- **Downstream:** one full `check_all.py` run (18:50 to 20:15 UTC, while the last fixes landed) passed every BOM, trace, interface, safety-calculation, bibliography and memo-quote check and the in-situ, mechanical, robotics and safety CAD checks. What the tighter parts changed in the assemblies, each fixed and re-checked: the DIN rail profile turned right way up, so the growth controls' devices take it out of their backs (they had overlapped the rail by 6 to 636 mm3); the leveling mount's hex top 0.5 mm lower, so 6.0 mm of exposed stem keeps the legs at 677.5 mm, on McMaster's cut step; the in-situ BA2 base screw seats on the measured 6.858 mm counterbore floor, and the PH6's spring plunger is an engaged joint in the model and an allowed contact in the assembly replay; the 9D-K40's jackscrew holes clear the PEEK cable in the mechanical model; the safety panel takes the 105 mm WMZT2C10, the duct screws go through the ducts' base slots (BOM E827's placement list), and the enclosure hangs on its feet, 5.461 mm off the wall, in the safety layout and the integrated animation. Regenerated: the safety, in-situ, mechanical and growth outputs and the renders of the six library parts that changed visibly; manifests of renders that still stand say why. `bom/rollup.py --check` passes. Still failing on purpose: the growth assembly's step 3 (LabJack T7, below) and `design/integrated/out` (the video, below).
+- **Unsure / for Sterling:** every exception, reading and CAD-true variant is agent-proposed (DEC-988). To
+  review first: the 5537T536 exception (its STEP draws each T-nut's spring strip uncompressed, curling 2.7 mm past
+  the slot floor, so the strips are left out); DN-T12-A, whose passing model (850 coordinates traced from
+  AutomationDirect's STEP) was left out as close to a copy of reserved geometry; the LabJack T7's keyhole mount, which
+  needs longer screws (M4 x 14 in place of BOM G81a's M4 x 10) and a lift-and-slide step 3; the safety panel's duct
+  ends, which cover the subpanel's stud holes (there before this run); Edmund's 63-442 STEP, which swaps the base's tapped and clearance holes against our reading of its drawing; and BOM line G70, which still cuts the legs to 717.5 mm while the model has had 677.5 mm since the deck was lowered 40 mm (before this run). The Lesker questions draft
+  (`outreach/growth/kurt-j-lesker-vacucad-questions.txt`) is ready for Sterling to send.
+- **Next:** re-render the assembly video once PR 46 (issue 41's camera rules) is merged,
+  since the safety panel's devices moved visibly, and upload it unlisted; the T7 screw change; the cast clamps, valve bodies and envelope models of products that still fail are listed with
+  their notes in the vendor table; the subsystem screening reports (mechanical and safety `library_fidelity.md`,
+  robotics `fidelity.md`) still use their own 2 % box check.
+- **Time:** agent about 6 h (one session plus six sub-agents in worktrees); person 0 h.
 
 ## 2026-12-11: Used-market sourcing through the lab Pi, issue 52 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48816352862))
 

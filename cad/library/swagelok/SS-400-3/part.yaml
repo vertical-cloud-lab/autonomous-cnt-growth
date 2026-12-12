@@ -440,21 +440,240 @@ joints:
   back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns (1.5875 mm of nut travel); gap-gauge with
   MS-IG-468. drawing(advance=1.5875) gives the made-up state.'
 fidelity:
-- feature: end to end A
-  drawing_mm: 53.848
-  model_mm: 53.848
-  diff_pct: 0.0
-  measured: bbox along the run
-- feature: center to branch nut back Ax
-  drawing_mm: 26.924
-  model_mm: 26.924
-  diff_pct: 0.0
-  measured: bbox top
-- feature: body flats F
-  drawing_mm: 12.7
-  model_mm: 12.7
-  diff_pct: 0.0
-  measured: slice through the run arm, inside its end face
+  checks:
+  - feature: end to end A
+    drawing_mm: 53.848
+    model_mm: 53.848
+    diff_pct: 0.0
+    measured: bbox along the run
+  - feature: center to branch nut back Ax
+    drawing_mm: 26.924
+    model_mm: 26.924
+    diff_pct: 0.0
+    measured: bbox top
+  - feature: body flats F
+    drawing_mm: 12.7
+    model_mm: 12.7
+    diff_pct: 0.0
+    measured: slice through the run arm, inside its end face
+  dimension_checks:
+  - name: end to end A (a-b)
+    stated_mm: 53.848
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: A 2.12 in.'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-26.924, 5.25, 0.0], [26.924, 5.25, 0.0]]}}
+  - name: center to port c nut back face Ax
+    stated_mm: 26.924
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: Ax 1.06 in.'
+    measure: {plane_pos: {normal: [0.0, 0.0, 1.0], near: [0.0, 5.25, 26.924]}}
+  - name: body flats F
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: F 1/2 in.'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[0.0, 6.35, -3.0], [0.0, -6.35, -3.0]]}}
+  - name: 'port a: tube stop to nut back face D (finger-tight)'
+    stated_mm: 15.24
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), dimension tables pp. 14-57: D 0.60 in. for 1/4 in. Swagelok
+      tube fitting ends'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-11.684, 2.819, 0.0], [-26.924, 5.25, 0.0]]}}
+  - name: 'port a: nut hex across flats (9/16 in.)'
+    stated_mm: 14.2875
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: 9/16 in. hex (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[-19.164, 7.1437, 0.0], [-19.164, -7.1437, 0.0]]}}
+  - name: 'port a: nut length L'
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: L 0.50 in. (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [-1.0, 0.0, 0.0], near: [[-14.224, 6.4, 0.0], [-26.924, 5.25, 0.0]]}}
+  - name: 'port a: body thread major diameter (7/16-20 UNF-2A)'
+    stated_mm: 10.97661
+    tol_mm: 0.10287
+    source: 7/16-20 UNF body thread of the 1/4 in. ends (_swagelok.py); ASME B1.1 class 2A major diameter 0.4362
+      to 0.4281 in. (basic 0.4375 less the 0.0013 in. allowance; tolerance 0.060 p^(2/3) = 0.0081 in.), computed
+      from the standard's formulas (no copy read in this run)
+    measure: {cyl_d: {near: [-16.194, 5.525, 0.0], axis: [-1.0, 0.0, 0.0]}}
+  - name: 'port a: minimum opening E'
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: E 0.19 in. (minimum opening)'
+    measure: {cyl_d: {near: [-9.684, 2.413, 0.0], axis: [-1.0, 0.0, 0.0]}}
+  - name: 'port b: tube stop to nut back face D (finger-tight)'
+    stated_mm: 15.24
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), dimension tables pp. 14-57: D 0.60 in. for 1/4 in. Swagelok
+      tube fitting ends'
+    measure: {plane_gap: {normal: [1.0, 0.0, 0.0], near: [[11.684, 2.819, 0.0], [26.924, 5.25, 0.0]]}}
+  - name: 'port b: nut hex across flats (9/16 in.)'
+    stated_mm: 14.2875
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: 9/16 in. hex (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[19.164, 7.1437, 0.0], [19.164, -7.1437, 0.0]]}}
+  - name: 'port b: nut length L'
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: L 0.50 in. (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [1.0, 0.0, 0.0], near: [[14.224, 6.4, 0.0], [26.924, 5.25, 0.0]]}}
+  - name: 'port b: body thread major diameter (7/16-20 UNF-2A)'
+    stated_mm: 10.97661
+    tol_mm: 0.10287
+    source: 7/16-20 UNF body thread of the 1/4 in. ends (_swagelok.py); ASME B1.1 class 2A major diameter 0.4362
+      to 0.4281 in. (basic 0.4375 less the 0.0013 in. allowance; tolerance 0.060 p^(2/3) = 0.0081 in.), computed
+      from the standard's formulas (no copy read in this run)
+    measure: {cyl_d: {near: [16.194, 5.525, 0.0], axis: [1.0, 0.0, 0.0]}}
+  - name: 'port b: minimum opening E'
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: E 0.19 in. (minimum opening)'
+    measure: {cyl_d: {near: [9.684, 2.413, 0.0], axis: [1.0, 0.0, 0.0]}}
+  - name: 'port c: tube stop to nut back face D (finger-tight)'
+    stated_mm: 15.24
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), dimension tables pp. 14-57: D 0.60 in. for 1/4 in. Swagelok
+      tube fitting ends'
+    measure: {plane_gap: {normal: [0.0, 0.0, 1.0], near: [[0.0, 2.819, 11.684], [0.0, 5.25, 26.924]]}}
+  - name: 'port c: nut hex across flats (9/16 in.)'
+    stated_mm: 14.2875
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: 9/16 in. hex (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 1.0, 0.0], near: [[0.0, 7.1437, 19.164], [0.0, -7.1437, 19.164]]}}
+  - name: 'port c: nut length L'
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026), nut SS-402-1: L 0.50 in. (as transcribed in _swagelok.py
+      and the part.yaml sources)'
+    measure: {plane_gap: {normal: [0.0, 0.0, 1.0], near: [[0.0, 6.4, 14.224], [0.0, 5.25, 26.924]]}}
+  - name: 'port c: body thread major diameter (7/16-20 UNF-2A)'
+    stated_mm: 10.97661
+    tol_mm: 0.10287
+    source: 7/16-20 UNF body thread of the 1/4 in. ends (_swagelok.py); ASME B1.1 class 2A major diameter 0.4362
+      to 0.4281 in. (basic 0.4375 less the 0.0013 in. allowance; tolerance 0.060 p^(2/3) = 0.0081 in.), computed
+      from the standard's formulas (no copy read in this run)
+    measure: {cyl_d: {near: [0.0, 5.525, 16.194], axis: [0.0, 0.0, 1.0]}}
+  - name: 'port c: minimum opening E'
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026) p. 40 table, Union Tee SS-400-3: E 0.19 in. (minimum opening)'
+    measure: {cyl_d: {near: [0.0, 2.413, 9.684], axis: [0.0, 0.0, 1.0]}}
+  - name: tube OD the ports take (1/4 in.)
+    stated_mm: 6.35
+    tol_mm: 0.05
+    source: 'Swagelok MS-01-140 rev AJ (February 2026): 1/4 in. Swagelok tube fitting ends'
+    measure: {value: 6.35}
+    note: the fitting holds no tube; its socket is drawn 0.05 mm per side over the tube OD (_swagelok.py CLR), so
+      this is the model's stated tube size, not a measurement
+  exceptions:
+  - gates:
+    - mating
+    - surface
+    kinds:
+    - cylinder
+    d_range:
+    - 6.3
+    - 6.4
+    face_types:
+    - cylinder
+    regions:
+    - - 11.69
+      - 26.93
+      - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+    - - -26.93
+      - -11.69
+      - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+    - - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+      - 11.69
+      - 26.93
+    what: tube sockets
+    kind: file detail
+    reason: the file's socket is one line-to-line bore at the tube OD from the stop to the nut's back face; the
+      library keeps 0.05 mm radial clearance in every tube bore (CLR, so a tube never overlaps its fitting), and
+      the fitting's camming mouth ahead of the front ferrule (0.15 mm), the gap between the ferrules (0.19 mm),
+      the nut's back bore (0.085 mm) and its entry chamfer (0.44 mm at the back face) are internal
+  - gates:
+    - mating
+    - surface
+    kinds:
+    - cylinder
+    d_range:
+    - 11.0
+    - 11.2
+    face_types:
+    - cylinder
+    - cone
+    regions:
+    - - 12.6
+      - 14.23
+      - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+    - - -14.23
+      - -12.6
+      - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+    - - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+      - 12.6
+      - 14.23
+    what: 7/16-20 body threads
+    kind: cosmetic
+    reason: the file draws each thread as a plain cylinder at the basic major diameter (7/16 in.) ending in its
+      45 deg lead-in; ours draws 60 deg rings at the UNF-2A major (11.05 mm), so the file's cylinder sits up to
+      0.50 mm off our flanks
+  - gates:
+    - surface
+    face_types:
+    - plane
+    regions:
+    - - 6.3
+      - 7.0
+      - -6.4
+      - 6.4
+      - 6.3
+      - 7.0
+    - - -7.0
+      - -6.3
+      - -6.4
+      - 6.4
+      - 6.3
+      - 7.0
+    what: inside corners between the arms
+    kind: file vs drawing
+    reason: MS-01-140's p. 40 art shows the tee's inside corners rounded (read as 1.5 mm, which the model draws);
+      the file draws them sharp, so its faces run up to 0.62 mm into our round, within 0.6 mm of each corner
+  - gates:
+    - surface
+    near_edges: 0.3
+    what: edge breaks
+    kind: cosmetic
+    reason: ours has 0.4 mm chamfers on the body's edges and arm ends and on the nut's back, and the nut's entry
+      chamfer; the file's edges are sharp (up to 0.46 mm off where three chamfers meet, within 0.25 mm of an edge)
+  - gates:
+    - volume
+    what: internal detail
+    kind: file detail
+    reason: the file is one solid with no ferrules, thread form or nut cavity (raw -6.0 %); with each port's joint
+      zone filled in both shapes the volumes agree within 0.12 % (tight_gates, issue 50)
 fidelity_summary:
   compared_to: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings
   source_used: drawing
@@ -467,7 +686,9 @@ fidelity_note: 'Swagelok''s STEP (TraceParts, issue 50) is a simplified envelope
   (the file''s nut, 0.064 mm smaller across flats; the catalog''s 9/16 in. hex is the default), the box, port axes,
   tube stops, flow bore, thread relief, body flats and nut flats agree within 0.001 mm; the tube sockets differ
   by the library''s 0.05 mm tube clearance, and the volume by the internal detail the file leaves out (within 0.12
-  % with each joint zone filled in both). See tight_gates.'
+  % with each joint zone filled in both). At issue 48''s gates (check_fidelity.py) it is explained: every miss is
+  one of fidelity.exceptions (tube sockets, threads, the inside corners the catalog art rounds, edge breaks, the
+  internal volume). tight_gates keeps the hand check that came first.'
 tight_gates:
   by: 'scripts/traceparts/tight_gates.py: issue 48''s targets applied by hand (issue 50, 2026-12-11), before issue
     48''s scripts merged'
@@ -518,10 +739,10 @@ tight_gates:
     nut_collar_radius_mm: 0.048
     envelope_volume_pct: 0.78
   fixed:
-  - 'arm end faces 0.844 mm farther from the center (the p. 40 art''s reading was short): body flats max 0.99 mm ->
-    0.000 away from edges'
-  - thread relief radius 0.173 mm smaller, the relief run to the stop's plane and a 45 deg lead-in (was a thread from
-    0.98 mm behind it)
+  - 'arm end faces 0.844 mm farther from the center (the p. 40 art''s reading was short): body flats max 0.99 mm
+    -> 0.000 away from edges'
+  - thread relief radius 0.173 mm smaller, the relief run to the stop's plane and a 45 deg lead-in (was a thread
+    from 0.98 mm behind it)
   - 'to_part_frame: the run axis on the file''s (translate z 0, not the box-centering 0.018)'
   - CAD-true nut variant (nut='cad', NUT_CAD in _swagelok.py) for the file's hex, 0.064 mm smaller across flats
   exceptions:

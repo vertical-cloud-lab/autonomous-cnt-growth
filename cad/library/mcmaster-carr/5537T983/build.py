@@ -1,9 +1,10 @@
 """McMaster-Carr 5537T983: antislip leveling mount for 30 and 40 mm T-slotted rail, M8 x 1.25 stem, 25 mm base.
 
-Reconstruction (revolved profile) from McMaster's drawing: 52 mm overall, 25 mm base, 12 mm hex, M8 x 1.25 stem
-32 mm above the hex, 7.5 degree swivel; the base, rubber pad and jam nut heights are read off the drawing at its
-scale and checked against McMaster's 3-D viewer model (part.yaml). The stem threads into the rail end, tapped
-M8 x 1.25 in the rail's 7 mm center hole, as McMaster's listing says ("tap a hole in the end of the rail").
+Reconstruction from McMaster's drawing (52 mm overall, 25 mm base, 12 mm hex, M8 x 1.25 stem 32 mm above the hex,
+7.5 degree swivel), with the rest measured on McMaster's STEP (issue 48): four solids as the file has them, the
+rubber pad, the steel base (a chamfer, a cylinder, three cones and a spherical socket), the stud (the ball, the
+chamfered hex and the stem) and the jam nut. The stem threads into the rail end, tapped M8 x 1.25 in the rail's 7 mm
+center hole, as McMaster's listing says ("tap a hole in the end of the rail").
 
 Local frame: floor at z = 0, axis +Z. `gap` is the exposed thread between the hex and the jam nut, which sets the
 height of the rail end: rail_end_z(gap) = HEX_TOP + gap + NUT_H.
@@ -26,19 +27,36 @@ import libcad  # noqa: E402
 
 OVERALL = 52.0      # drawing
 BASE_D = 25.0       # drawing
-PAD_H = 3.0         # rubber cushion (drawing scale; viewer model groove at 2 to 3 mm)
-BASE_H = 8.0        # steel base cylinder top (drawing scale; viewer model 8.0)
-CONE_TOP_H, CONE_TOP_D = 13.5, 15.0   # tapered top of the base (drawing scale, +-0.5 mm)
-COLLAR_H, COLLAR_D = 15.5, 13.0       # collar under the hex (drawing scale)
-HEX_AF, HEX_TOP = 12.0, 20.5          # 12 mm hex (drawing), top 20.5 mm above the floor (drawing: 52 - 32 + 0.5)
-STEM_D = 8.0                          # M8 (drawing)
-NUT_AF, NUT_H = 13.0, 6.5             # M8 jam nut (viewer model: corner radius 7.5 mm, 6.5 mm high)
+# measured on McMaster's STEP (issue 48): four solids, the rubber pad, the steel base with a spherical socket, the stud
+# (ball, hex and stem) and the jam nut
+PAD_H = 3.175       # rubber pad, 1/8 in.
+BASE_CH = 0.762     # 45 deg chamfer on the base's bottom edge (the V between pad and base)
+BASE_H = 7.62       # top of the base's 25 mm cylinder
+BASE_PROFILE = [(8.0645, 11.557), (7.62, 13.589), (6.35, 15.113)]   # (r, z): three cones up to the base's top face
+BALL_R, BALL_Z = 5.492, 13.589        # the stud's ball and the base's socket (the socket opens at r 5.28)
+HEX_AF, HEX_BOT, HEX_TOP = 12.0, 16.0, 20.0   # 12 mm hex (drawing), 30 deg chamfers; top 52 - 32 (drawing)
+STEM_D, TIP_CH = 8.0, 0.947           # M8 (drawing); 45 deg tip chamfer
+NUT_AF, NUT_H, NUT_CSK = 13.0, 6.5, 0.156     # M8 jam nut, 30 deg chamfers, 45 deg countersinks
+STEP_GAP = 25.0 / 6                   # the STEP draws the jam nut 4.17 mm above the hex
 
 
 def _hex(af, z0, h):
+    """A hex prism with 30 deg chamfers at both ends (the chamfer circle = the width across flats)."""
     r = af / 2 / math.cos(math.pi / 6)
     pts = [(r * math.cos(math.pi / 3 * k), r * math.sin(math.pi / 3 * k)) for k in range(6)]
-    return cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(h).val()
+    prism = cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(h).val()
+    rise = (r - af / 2) * math.tan(math.radians(30))
+    prof = [(0, z0), (af / 2, z0), (r + 0.01, z0 + rise + 0.01 * math.tan(math.radians(30))),
+            (r + 0.01, z0 + h - rise - 0.01 * math.tan(math.radians(30))), (af / 2, z0 + h), (0, z0 + h)]
+    cham = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
+    return prism.intersect(cham)
+
+
+def _revolve(prof, down: bool = False) -> cq.Shape:
+    """Revolve (r, z) about z. down: the outline walked the other way, so its cones' axes point -z with positive
+    half-angles, as in McMaster's file (the fidelity census pairs knife-edge cone angles by their signed values)."""
+    pts = list(reversed(prof)) if down else prof
+    return cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
 
 
 def rail_end_z(gap: float = 5.5) -> float:
@@ -60,17 +78,21 @@ def build(source: str = "auto", gap: float = 5.5):
 
 
 def drawing(gap: float = 5.5) -> cq.Workplane:
-    prof = [(0, 0), (BASE_D / 2, 0), (BASE_D / 2, BASE_H), (CONE_TOP_D / 2, CONE_TOP_H),
-            (COLLAR_D / 2, CONE_TOP_H), (COLLAR_D / 2, COLLAR_H), (0, COLLAR_H)]
-    base = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
-    groove = cq.Solid.makeCylinder(BASE_D / 2, 1.0, cq.Vector(0, 0, PAD_H - 1.0)).cut(
-        cq.Solid.makeCylinder(BASE_D / 2 - 0.9, 1.0, cq.Vector(0, 0, PAD_H - 1.0)))
-    base = base.cut(groove)
-    hexb = _hex(HEX_AF, COLLAR_H, HEX_TOP - COLLAR_H)
-    stem = cq.Solid.makeCylinder(STEM_D / 2, OVERALL - HEX_TOP, cq.Vector(0, 0, HEX_TOP))
-    nut = _hex(NUT_AF, HEX_TOP + gap, NUT_H).cut(cq.Solid.makeCylinder(STEM_D / 2, NUT_H + 2, cq.Vector(0, 0, HEX_TOP + gap - 1)))
-    body = base.fuse(hexb).fuse(stem).clean()
-    return cq.Workplane("XY").newObject([cq.Compound.makeCompound([body, nut])])
+    """Pad, base, stud and jam nut as four solids, as McMaster's STEP draws them (issue 48)."""
+    pad = cq.Solid.makeCylinder(BASE_D / 2, PAD_H)
+    base = _revolve([(0, PAD_H), (BASE_D / 2 - BASE_CH, PAD_H), (BASE_D / 2, PAD_H + BASE_CH), (BASE_D / 2, BASE_H)]
+                    + BASE_PROFILE + [(0, BASE_PROFILE[-1][1])], down=True)
+    ball = cq.Solid.makeSphere(BALL_R, cq.Vector(0, 0, BALL_Z), angleDegrees1=-90, angleDegrees2=90)
+    base = base.cut(ball)
+    ball = ball.cut(cq.Solid.makeCylinder(BALL_R + 1, 10, cq.Vector(0, 0, HEX_BOT)))
+    stem = _revolve([(0, HEX_TOP - 0.5), (STEM_D / 2, HEX_TOP - 0.5), (STEM_D / 2, OVERALL - TIP_CH),
+                     (STEM_D / 2 - TIP_CH, OVERALL), (0, OVERALL)])
+    stud = ball.fuse(_hex(HEX_AF, HEX_BOT, HEX_TOP - HEX_BOT)).fuse(stem).clean()
+    z0 = HEX_TOP + gap
+    nut = _hex(NUT_AF, z0, NUT_H).cut(_revolve([(0, z0 - 0.01), (STEM_D / 2 + NUT_CSK + 0.01, z0 - 0.01),
+                                                 (STEM_D / 2, z0 + NUT_CSK), (STEM_D / 2, z0 + NUT_H - NUT_CSK),
+                                                 (STEM_D / 2 + NUT_CSK + 0.01, z0 + NUT_H + 0.01), (0, z0 + NUT_H + 0.01)]))
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound([pad, base, stud, nut])])
 
 
 if __name__ == "__main__":

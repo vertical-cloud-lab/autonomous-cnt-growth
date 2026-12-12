@@ -25,3 +25,52 @@ reconstruction:
   - {feature: "envelope", value_mm: "3.5 x 44.0 x 35.0", source: "vendor STEP", confidence: high}
   - {feature: "ribs and recesses", value_mm: "not reproduced: the solid outline has 2.6 x the STEP's volume", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    # AutomationDirect drawing DN-EC1210.pdf (in DN-EC1210.zip), "latest version 1/26/2023"; metric units used for part design, mm [inch].
+    # No tolerances given: 0.05 mm.
+    - name: overall width
+      stated_mm: 44.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), front view: 44.0 [1.73]"
+      measure: {bbox: y}
+    - name: overall height
+      stated_mm: 35.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), front view: 35.0 [1.38]"
+      measure: {bbox: z}
+    - name: foot width (at the rail)
+      stated_mm: 28.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), front view: 28.0 [1.10]"
+      measure: {bbox: {axis: y, region: [-5, 5, -30, 30, 0, 0.3]}}
+      note: "measured at the bottom edge, where the drawing's extension lines start; the simplified outline's sides lean 2.5 deg (28.32 at z = 3.66)"
+    - name: overall thickness (over the pins and ribs)
+      stated_mm: 3.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), side view: 3.5 [0.14]"
+      measure: {bbox: x}
+    - name: plate thickness
+      stated_mm: 1.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), side view: 1.5 [0.06]"
+      represented: false
+      why: "the model fills the 3.5 mm envelope as a solid (part.yaml: ribs and recesses not reproduced)"
+    - name: locating pins, spacing
+      stated_mm: 27.7
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), front view: 27.7 [1.09]"
+      represented: false
+      why: "the two pins that locate the cover on the terminal block are inside the 3.5 mm envelope and not drawn"
+    - name: locating pins, dia.
+      stated_mm: 2.8
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), side view: dia. 2.8 [0.11]"
+      represented: false
+      why: "pins not drawn (see above)"
+    - name: locating pins, height above the foot
+      stated_mm: 21.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing DN-EC1210.pdf (1/26/2023), front view: 21.0 [0.83]"
+      represented: false
+      why: "pins not drawn (see above)"

@@ -60,7 +60,8 @@ class P:
     cavity_depth: float = 35.0 # cavity depth per half (photos: 70 mm total opening; medium-low)
     heated_L: float = 200.0    # heating zone 8 in. (200 mm): MTI product page
     uniform_L: float = 60.0    # uniform zone 60 mm (+/-2 C) at 600 C: MTI product page
-    liner_channel_d: float = 26.0  # tube channel through the liner ends: drawing 25 mm (1 in. option) + clearance
+    liner_channel_d: float = 25.0  # tube channel through the liner ends: module drawing OTF-1200X--S-dimension1.jpg, 25 mm
+                                   # (1 in. option); was 26 (25 + an agent-added clearance), issue 48
     coil_n: int = 4            # heating coils per half (module photo, WSU open-lid frames 0:20 to 1:06)
     coil_d: float = 7.0        # coil (helix) outer diameter, drawn as a solid rod (medium-low)
     # ---- thermal blocks (fibrous ceramic, a pair ships with the furnace; MTI howto-tube.pdf, FY7RXo9pbNg)
@@ -281,7 +282,7 @@ def _chamber_half(p: P, g: dict, upper: bool) -> dict:
     out[f"split_plates_{half}"] = (plates, "steel", "stainless steel")
     out[f"shell_{half}"] = (shell, "beige", "painted steel")
     # liner: fibrous alumina half-cylinder R 95 (190 wide, 95 tall), 280 long; rectangular cavity 85 wide,
-    # 200 long, 35 deep; 26 mm tube channel through the ends; four coil grooves along X in the cavity floor
+    # 200 long, 35 deep; 25 mm tube channel through the ends; four coil grooves along X in the cavity floor
     sgn = 1.0 if upper else -1.0
     R = p.liner_half_h
     liner = (cq.Workplane("YZ", origin=(-p.liner_L / 2, 0, 0)).circle(R).extrude(p.liner_L)

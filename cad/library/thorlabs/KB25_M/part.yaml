@@ -23,33 +23,37 @@ cad_source:
     sha256: a0b5dcf0b4c4ee3f4b861283d608a743ce83a7f7a9ead13716d4db3aecc5982f
     fetched: 2026-12-10
     terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
-  own_model: "build.py own(), reconstruction from the drawing (2), with positions and depths read from the maker's STEP (1); two solids in one compound"
+  own_model: "build.py own(), reconstruction from the drawing (2), with positions and depths read from the maker's STEP (1); the maker's 15 solids (2 plates, 4 magnets, 3 balls, 6 dowel pins) in one compound (issue 48)"
 
 dimensions:
   - {name: plate size, value_mm: "25.0 x 25.0", source: "drawing (STEP 24.994)", confidence: high}
-  - {name: seated height, value_mm: 12.66, source: "STEP 12.659 (drawing 12.7)", confidence: high}
-  - {name: plate thickness, value_mm: 6.10, source: STEP, confidence: high}
-  - {name: gap between seated plates, value_mm: 0.46, source: STEP, confidence: high}
+  - {name: seated height, value_mm: 12.659, source: "STEP 12.659 (drawing 12.7)", confidence: high}
+  - {name: plate thickness, value_mm: 6.096, source: "Thorlabs' STEP, measured (issue 48): 0.240 in", confidence: high}
+  - {name: gap between seated plates, value_mm: 0.467, source: STEP, confidence: high}
+  - {name: top plate bevels, value_mm: "0.254 x 45 deg on the top and bottom edges and the hole entries; vertical corners sharp", source: "Thorlabs' STEP, measured (issue 48); drawing views", confidence: high}
   - {name: M4 clearance / counterbore, value_mm: "dia 4.78 / dia 7.95", source: STEP, confidence: high}
   - {name: counterbore head seats, value_mm: "z 1.78 (bottom plate, facing up), z 10.88 (top plate, facing down)", source: STEP, confidence: high}
-  - {name: magnets, value_mm: "dia 6.35 at (+-7.37, 0), 0.32 below each mating face", source: STEP, confidence: high}
-  - {name: balls, value_mm: "dia 4.76 (3/16 in) at (0, 8.64), (+-8.13, -8.13), centers z 7.94", source: STEP, confidence: high}
-  - {name: dowel pins, value_mm: "dia 1.59 x 6.35, two per seat, 4.32 apart, radial", source: STEP, confidence: high}
+  - {name: magnets, value_mm: "dia 6.35 x 3.175, edges R0.3175, at (+-7.366, 0), flush with each mating face", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: magnet pockets, value_mm: "dia 6.5024 entry, then dia 6.3246 press fit; bottom plate step z 4.572, floor 2.870; top plate step 8.087, floor 9.789", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: balls, value_mm: "dia 4.7625 (3/16 in) at (0, 8.636), (+-8.128, -8.128), centers z 7.942, in dia 4.7625 holes to z 9.306 with a drill point", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: dowel pins, value_mm: "dia 1.5875 x 6.35 (end chamfers 0.127 in, 0.254 out), two per seat, 4.318 apart, radial, in dia 1.5748 round-ended slots, floor z 4.826", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: metric identification marks, value_mm: "blind holes 0.508 deep: dia 1.6002 at (-7.366, 8.636) in the bottom plate, dia 1.5875 at (0, -8.128) in the top plate", source: "drawing (marks), Thorlabs' STEP (sizes; issue 48)", confidence: high}
 
 features:
-  - {feature: two plates with 0.25 mm edge chamfers and the top bevel, source: "drawing and STEP", confidence: high}
+  - {feature: "two plates, sharp vertical corners, the top plate beveled 0.254 top and bottom", source: "drawing and Thorlabs' STEP (issue 48)", confidence: high}
   - {feature: "centered M4 counterbores (bottom plate from the top, top plate from the bottom)", source: "drawing and STEP", confidence: high}
-  - {feature: "3 dowel seats (pocket + 2 radial pins) and 3 balls", source: "drawing and STEP", confidence: high}
-  - {feature: "magnet recesses (magnets themselves merged into the plates)", source: STEP, confidence: high}
-  - {feature: "engraved HIGH LOAD MOUNTING REGION triangle, metric mark", source: not modeled, confidence: n/a}
+  - {feature: "3 dowel seats (pocket + 2 radial pins in slots) and 3 balls in drilled holes, each a separate solid as in the file", source: "drawing and Thorlabs' STEP (issue 48)", confidence: high}
+  - {feature: "4 magnets as separate solids in stepped pockets", source: "Thorlabs' STEP (issue 48)", confidence: high}
+  - {feature: "metric identification marks", source: "drawing and Thorlabs' STEP (issue 48)", confidence: high}
+  - {feature: "engraved HIGH LOAD MOUNTING REGION triangle (0.003 deep in the file), THORLABS side lettering", source: not modeled, confidence: n/a}
 
 datums:
   bottom_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
-  top_face: {origin: [0, 0, 12.663], normal: [0, 0, 1]}
+  top_face: {origin: [0, 0, 12.659], normal: [0, 0, 1]}
   bottom_plate_m4_cbore: {origin: [0, 0, 1.78], normal: [0, 0, 1], points: [[0, 0, 1.78]], note: "head seat; M4 (#8) cap screw down into the table"}
-  top_plate_m4_cbore: {origin: [0, 0, 10.88], normal: [0, 0, -1], points: [[0, 0, 12.663]], note: "head seat facing down; M4 cap screw up through the top face into the carried part"}
-  kinematic_balls: {origin: [0, 0, 7.943], normal: [0, 0, -1], points: [[0, 8.64, 7.943], [-8.13, -8.13, 7.943], [8.13, -8.13, 7.943]]}
-  magnets: {origin: [0, 0, 6.10], normal: [0, 0, 1], points: [[-7.37, 0, 6.10], [7.37, 0, 6.10]]}
+  top_plate_m4_cbore: {origin: [0, 0, 10.88], normal: [0, 0, -1], points: [[0, 0, 12.659]], note: "head seat facing down; M4 cap screw up through the top face into the carried part"}
+  kinematic_balls: {origin: [0, 0, 7.942], normal: [0, 0, -1], points: [[0, 8.636, 7.942], [-8.128, -8.128, 7.942], [8.128, -8.128, 7.942]]}
+  magnets: {origin: [0, 0, 6.096], normal: [0, 0, 1], points: [[-7.366, 0, 6.096], [7.366, 0, 6.096]]}
   top_plate_bottom: {origin: [0, 0, 6.563], normal: [0, 0, -1]}
 
 joints:
@@ -59,15 +63,15 @@ joints:
 
 fidelity:
   compared_to: "maker's STEP in this frame"
-  envelope_own_mm: [25.00, 25.00, 12.663]
+  envelope_own_mm: [25.00, 25.00, 12.659]
   envelope_vendor_mm: [24.994, 24.994, 12.659]
-  envelope_pct_diff: [0.03, 0.03, 0.03]
-  volume_own_mm3: 7072
+  envelope_pct_diff: [0.02, 0.02, 0.00]
+  volume_own_mm3: 7045
   volume_vendor_mm3: 7040
-  volume_ratio_own_over_vendor: 1.005
-  mating_features: "center hole axes 0.000 mm, ball and magnet centers within 0.004 mm, bottom and top faces within 0.004 mm"
+  volume_ratio_own_over_vendor: 1.001
+  mating_features: "issue 48 check: all 49 mating features within 0.005 mm (hole, pocket, ball-hole and slot diameters, axes and faces); surface within 0.005 mm on mating faces and 0.09 mm elsewhere"
   over_2_pct: none
-  own_build_s: 0.40
+  own_build_s: 0.56
   valid: true
 
 render: render.png, made by design/mechanical/cad/render_library.py

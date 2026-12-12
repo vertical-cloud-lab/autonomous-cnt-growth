@@ -4,7 +4,9 @@
 Each part's reconstruction is measured here, from the built solid rather than from the constants that drew
 it, and compared with the catalog dimension it was drawn from. The evidence (sources, per-feature values
 with uncertainty, and the fit of the model to every reference view: IoU, outline error, camera) is in
-_evidence.py; prices, links and descriptions come from the BOM row so the two cannot drift.
+_evidence.py; prices, links and descriptions come from the BOM row so the two cannot drift. `fidelity.checks` holds
+those measured rows; `fidelity.dimension_checks` lists every dimension the catalog tables state, with its source and
+how cad/library/check_dimensions.py measures it on build("drawing") (issue 48).
 
     /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py            # all Swagelok parts, part.yaml only
     xvfb-run -a /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py --render   # and render.png
@@ -17,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib.util
+import math
 import sys
 from pathlib import Path
 
@@ -107,6 +110,255 @@ def axis_extent(s, axis: str = "x", r: float = 3.75) -> float:
     return s.intersect(probe).BoundingBox().zlen
 
 
+# ------------------------------------------------------------------------------------ dimension checks (issue 48)
+# fidelity.dimension_checks: every dimension the catalog tables state, measured on build("drawing") by
+# cad/library/check_dimensions.py. Near points come from the parts' own datums and the constants their builds use,
+# so they follow the model. The catalogs give no tolerances ("dimensions, shown with Swagelok tube fitting nuts
+# finger-tight, are for reference only"), so tol_mm is 0.05 except where a standard gives limits (thread major
+# diameters: midpoint and half the class 2A range).
+TOL = 0.05
+YN = [0.0, 1.0, 0.0]                                   # every nut's and body hex's flats face +-Y in these frames
+CATS = {k: D[k][1].split(",")[0] for k in D}           # "Swagelok MS-01-140 rev AJ (February 2026)"
+TH716 = ("7/16-20 UNF body thread of the 1/4 in. ends (_swagelok.py); ASME B1.1 class 2A major diameter 0.4362 to "
+         "0.4281 in. (basic 0.4375 less the 0.0013 in. allowance; tolerance 0.060 p^(2/3) = 0.0081 in.), computed "
+         "from the standard's formulas (no copy read in this run)")
+TH34 = ("3/4-20 UNEF body thread of the 1/2 in. ends (build.py); ASME B1.1 class 2A major diameter 0.7487 to 0.7406 in. "
+        "(allowance 0.0013 in., tolerance 0.0081 in.), computed from the standard's formulas (no copy read in this run)")
+
+
+class Flow(dict):
+    """A mapping yaml writes on one line ({plane_gap: {normal: [...], near: [...]}}), as the hand-written part.yaml files do."""
+
+
+yaml.SafeDumper.add_representer(Flow, lambda d, v: d.represent_mapping("tag:yaml.org,2002:map", v, flow_style=True))
+
+
+def _vec(*terms) -> list:
+    """sum of scale * vector terms, as a list rounded to 4 decimals (yaml-safe)."""
+    out = [0.0, 0.0, 0.0]
+    for k, v in terms:
+        out = [o + k * float(x) for o, x in zip(out, v)]
+    return [round(x, 4) + 0.0 for x in out]
+
+
+def _chk(name, stated, source, measure, tol=TOL, note=None) -> dict:
+    d = {"name": name, "stated_mm": round(stated, 6), "tol_mm": round(tol, 6), "source": source, "measure": Flow(measure)}
+    if note:
+        d["note"] = note
+    return d
+
+
+def _gap(normal, p, q) -> dict:
+    return {"plane_gap": {"normal": [float(x) for x in normal], "near": [list(p), list(q)]}}   # copies: no yaml anchors
+
+
+def joint_checks(label: str, port: dict, e_src: str | None = None, bore: float | None = None,
+                 nut_src: str | None = None) -> list:
+    """D, nut hex and length, body thread and (where the table gives it) the minimum opening E of one 1/4 in. port."""
+    s, u, nb, nf = port["stop"], port["axis"], port["nut_back"], port["nut_front"]
+    b = bore or S.BORE
+    r_stop = (b / 2 + S.TUBE_OD / 2 + S.CLR) / 2                     # middle of the tube-stop shoulder
+    p_stop, p_back, p_front = _vec((1, s), (r_stop, YN)), _vec((1, nb), (5.25, YN)), _vec((1, nf), (6.4, YN))
+    mid = _vec((1, s), (sum(S.NUT_HEX_Z) / 2, u))
+    c140 = CATS["MS-01-140"]
+    out = [
+        _chk(f"port {label}: tube stop to nut back face D (finger-tight)", 0.60 * IN,
+             f"{c140}, dimension tables pp. 14-57: D 0.60 in. for 1/4 in. Swagelok tube fitting ends", _gap(u, p_stop, p_back)),
+        _chk(f"port {label}: nut hex across flats (9/16 in.)", 9 / 16 * IN,
+             nut_src or f"{c140}, nut SS-402-1: 9/16 in. hex (as transcribed in _swagelok.py and the part.yaml sources)",
+             _gap(YN, _vec((1, mid), (S.NUT_HEX / 2, YN)), _vec((1, mid), (-S.NUT_HEX / 2, YN)))),
+        _chk(f"port {label}: nut length L", 0.50 * IN,
+             f"{c140}, nut SS-402-1: L 0.50 in. (as transcribed in _swagelok.py and the part.yaml sources)", _gap(u, p_front, p_back)),
+        _chk(f"port {label}: body thread major diameter (7/16-20 UNF-2A)", (0.4362 + 0.4281) / 2 * IN, TH716,
+             {"cyl_d": {"near": _vec((1, s), (S.EXT_PHASE - 2 * S.PITCH, u), (S.EXT_MAJOR_R, YN)), "axis": list(u)}},
+             tol=(0.4362 - 0.4281) / 2 * IN),
+    ]
+    if e_src:
+        out.append(_chk(f"port {label}: minimum opening E" if not bore else f"port {label}: orifice", b, e_src,
+                        {"cyl_d": {"near": _vec((1, s), (-2.0, u), (b / 2, YN)), "axis": list(u)}}))
+    return out
+
+
+def tube_od_check(od_in: float = 0.25) -> dict:
+    return _chk(f"tube OD the ports take ({'1/4' if od_in == 0.25 else '1/2'} in.)", od_in * IN,
+                f"{CATS['MS-01-140']}: {'1/4' if od_in == 0.25 else '1/2'} in. Swagelok tube fitting ends", {"value": od_in * IN},
+                note="the fitting holds no tube; its socket is drawn 0.05 mm per side over the tube OD (_swagelok.py CLR), "
+                     "so this is the model's stated tube size, not a measurement")
+
+
+def nut_back_gap(name: str, stated: float, source: str, pa: dict, pb: dict, r: float = 5.25) -> dict:
+    """End to end between two ports' nut back faces (both normal to pa's axis); r is a radius on the back face
+    (1/4 in. nut: 3.76 to 6.76; 1/2 in. nut: 7.23 to 10.51)."""
+    return _chk(name, stated, source, _gap(pa["axis"], _vec((1, pa["nut_back"]), (r, YN)), _vec((1, pb["nut_back"]), (r, YN))))
+
+
+def hex_flats(name: str, af: float, center, source: str) -> dict:
+    return _chk(name, af, source, _gap(YN, _vec((1, center), (af / 2, YN)), _vec((1, center), (-af / 2, YN))))
+
+
+def dims_dp(variant: str, lock: bool, m) -> list:
+    import _dp
+    Dt, c = m.DATUMS, CATS["MS-01-165"]
+    pin, pout = Dt["ports"]["inlet"], Dt["ports"]["outlet"]
+    h, zb = _dp.BODY / 2, _dp.Z_BOT
+    out = [
+        nut_back_gap("end to end H, nuts finger-tight", 2.46 * IN, f"{c} p. 5 table, 6LVV-DPS4-: H 2.46 in.", pin, pout),
+        _chk("body square, across the port faces (X)", 1.06 * IN, f"{c} p. 5 drawing, bottom view: 1.06 in.",
+             _gap([1, 0, 0], [h, 8.0, -6.0], [-h, 8.0, -6.0])),
+        _chk("body square, front to back (Y)", 1.06 * IN, f"{c} p. 5 drawing, bottom view: 1.06 in.",
+             _gap([0, 1, 0], [8.0, h, -8.0], [8.0, -h, -8.0])),
+        _chk("flow centerline above the mounting face", 0.44 * IN, f"{c} p. 5 drawing: 0.44 in.",
+             {"plane_pos": {"normal": [0, 0, -1], "near": [0.0, 0.0, round(zb, 4)]}}),
+    ]
+    if lock:
+        out += [
+            _chk("body bottom to the handle top (open)", 3.73 * IN, f"{c} p. 5 drawing, lockout handle: 3.73 in. open",
+                 _gap([0, 0, 1], [0.0, 0.0, round(zb, 4)], [0.0, 0.0, round(_dp.Z_LOCK_TOP, 4)])),
+            _chk("body bottom to the handle top (closed and locked)", 4.07 * IN, f"{c} p. 5 drawing, lockout handle: 4.07 in. closed and locked",
+                 {"value": round(_dp.Z_LOCK_TOP_LOCKED - zb, 4)},
+                 note="build('drawing') is the open state; drawing(locked=True) raises the tab to this height"),
+            _chk("handle width", 1.49 * IN, f"{c} p. 5 drawing, lockout handle: 1.49 in. wide",
+                 {"bbox": {"axis": "x", "region": [-30, 30, -20, 20, 40, 58]}},
+                 note="the double-D lower block, 37.8 mm across in the drawing read (+-0.3); the catalog's 1.49 in. is 37.85"),
+            _chk("padlock hole diameter", 0.33 * IN, f"{c} p. 5 drawing, lockout handle: padlock hole 0.33 in.",
+                 {"cyl_d": {"near": [0.0, 10.0, 70.2], "axis": [0, 1, 0]}}),
+        ]
+    else:
+        out += [
+            _chk("body bottom to the actuator top", 3.38 * IN, f"{c} p. 5 drawing, pneumatic actuator: 3.38 in.",
+                 _gap([0, 0, 1], [0.0, 0.0, round(zb, 4)], [0.0, 10.0, round(_dp.Z_ACT_TOP, 4)])),
+            _chk("actuator diameter", 1.49 * IN, f"{c} p. 5 drawing, pneumatic actuator: 1.49 in. dia",
+                 {"cyl_d": {"near": [round(_dp.ACT_D / 2, 4), 0.0, 50.0], "axis": [0, 0, 1]}}),
+        ]
+    holes = _dp.mount_holes()
+    rh = 4.2 / 2
+    for i, (x, y) in enumerate(holes):
+        out.append(_chk(f"M5 mounting hole {i + 1} on the 1.00 in. circle", 1.00 * IN,
+                        f"{c} p. 5 drawing, bottom view: four M5 x 0.8 holes at 45 deg on a 1.00 in. circle",
+                        {"axis_radius": {"near": [round(x + rh, 4), round(y, 4), round(zb + 3.0, 4)], "about": [0, 0, 1]}, "x2": True}))
+    x, y = holes[0]
+    out += [
+        _chk("M5 x 0.8 hole: minor diameter (6H)", (4.134 + 4.334) / 2,
+             f"{c} p. 5 drawing, bottom view: M5 x 0.8; ISO 965-2 6H minor diameter 4.134 to 4.334 mm",
+             {"cyl_d": {"near": [round(x + rh, 4), round(y, 4), round(zb + 3.0, 4)], "axis": [0, 0, 1]}}, tol=0.1,
+             note="the tapped hole is drawn at its minor diameter (4.2 mm), threads not modeled"),
+        _chk("M5 hole thread depth", 0.25 * IN, f"{c} p. 5 drawing, bottom view: 0.25 in. deep",
+             _gap([0, 0, 1], [round(x, 4), round(y, 4), round(zb + _dp.M5_DEPTH, 4)], [0.0, 0.0, round(zb, 4)])),
+    ]
+    out += joint_checks("inlet", pin) + joint_checks("outlet", pout) + [tube_od_check()]
+    return out
+
+
+def dims_fitting(m, page: str, item: str, pairs: list, singles: list, flats_center, flats_name: str = "body flats F",
+                 af: float = 0.5 * IN) -> list:
+    """Tee, cross and elbow (MS-01-140): end-to-end A between port pairs, center to nut back for single ports, flats F,
+    and each port's joint with E."""
+    P, c = m.DATUMS["ports"], CATS["MS-01-140"]
+    src = f"{c} p. {page} table, {item}"
+    out = [nut_back_gap(f"end to end A ({a}-{b})", 2.12 * IN, f"{src}: A 2.12 in.", P[a], P[b]) for a, b in pairs]
+    for k, sym in singles:
+        u = P[k]["axis"]
+        out.append(_chk(f"center to port {k} nut back face {sym}", 1.06 * IN, f"{src}: {sym} 1.06 in.",
+                        {"plane_pos": {"normal": [float(x) for x in u], "near": _vec((1, P[k]["nut_back"]), (5.25, YN))}}))
+    out.append(hex_flats(flats_name, af, flats_center, f"{src}: F 1/2 in."))
+    for k in P:
+        out += joint_checks(k, P[k], e_src=f"{src}: E 0.19 in. (minimum opening)")
+    return out + [tube_od_check()]
+
+
+def dims_400_1_2(m) -> list:
+    P, c = m.DATUMS["ports"]["tube"], CATS["MS-01-140"]
+    src = f"{c} p. 17 table, Male Connector SS-400-1-2"
+    z_end = round(m.L4 - 9.97, 4)                                    # npt_male's default length: its end face
+    return [
+        _chk("thread end to nut back face A", 1.29 * IN, f"{src}: A 1.29 in.",
+             _gap([0, 0, 1], [0.0, 3.1, z_end], _vec((1, P["nut_back"]), (5.25, YN))),
+             note="the NPT is drawn 9.97 mm long on L4 9.957 mm, so its end sits 0.013 mm past z = 0"),
+        hex_flats("body hex across flats F", 0.5 * IN, [0.0, 0.0, round((m.HEX_LO + m.STOP + m.FACE) / 2, 4)], f"{src}: F 1/2 in."),
+        _chk("1/8 NPT: outside diameter at the large end", 0.405 * IN,
+             "ASME B1.20.1 Table 1, 1/8-27 NPT: pipe OD D 0.405 in. (thread size from MS-01-140 p. 17, SS-400-1-2)",
+             {"radius_max": {"about": [0, 0, 1], "region": [-8, 8, -8, 8, -1, round(m.L4 - 0.3, 4)]}, "x2": True},
+             note="largest thread crest, half a pitch inside the large end of the 1:16 taper"),
+    ] + joint_checks("tube", P, e_src=f"{src}: E 0.19 in. (minimum opening)") + [tube_od_check()]
+
+
+def dims_400_61(m) -> list:
+    Dt, c = m.DATUMS, CATS["MS-01-140"]
+    P = Dt["ports"]
+    src = f"{c} p. 16 table, Bulkhead Union SS-400-61"
+    hz, ln = Dt["hex_flats"], Dt["locknut"]
+    return [
+        nut_back_gap("end to end A", 2.27 * IN, f"{src}: A 2.27 in.", P["top"], P["bottom"]),
+        hex_flats("body hex across flats F", 5 / 8 * IN, [0.0, 0.0, round((hz[0][2] + hz[1][2]) / 2, 4)], f"{src}: F 5/8 in."),
+        hex_flats("locknut across flats F", 5 / 8 * IN, [0.0, 0.0, round((ln[0] + ln[1]) / 2, 4)], f"{src}: F 5/8 in. (body hex and locknut)"),
+        _chk("panel hole diameter", 29 / 64 * IN, f"{src}: panel hole 29/64 in.", {"value": round(Dt["panel_hole_d"], 4)},
+             note="the hole is in the panel, not the fitting: the model's datum panel_hole_d"),
+        _chk("panel thickness, minimum", 0.06 * IN, f"{src}: panel 0.06 in. min.", {"value": round(Dt["panel_min"], 4)}),
+        _chk("panel thickness, maximum", 0.40 * IN, f"{src}: panel 0.40 in. max.", {"value": round(Dt["panel_max"], 4)}),
+    ] + [x for k in P for x in joint_checks(k, P[k], e_src=f"{src}: E 0.19 in. (minimum opening)")] + [tube_od_check()]
+
+
+def dims_valve_z(m, doc: str, page: str, item: str, a_in: float, hex_name: str, hex_in: float, hex_ranges: list,
+                 nut_c: bool = False, orifice: float | None = None) -> list:
+    """In-line valves and filters along Z (inlet -Z, outlet +Z): end to end, body hexes, each port's joint."""
+    P, c = m.DATUMS["ports"], CATS[doc]
+    src = f"{c} p. {page} table, {item}"
+    out = [nut_back_gap("end to end A", a_in * IN, f"{src}: A {a_in:.2f} in.", P["inlet"], P["outlet"])]
+    for (z0, z1), side in zip(hex_ranges, ("inlet", "outlet")):
+        out.append(hex_flats(f"{side} body hex across flats", hex_in * IN, [0.0, 0.0, round((z0 + z1) / 2, 4)], f"{src}: {hex_name}"))
+    nut_src = f"{src}: C 9/16 in. flat (nut); MS-01-140 rev AJ, nut SS-402-1" if nut_c else None
+    for k in P:
+        out += joint_checks(k, P[k], nut_src=nut_src,
+                            e_src=(f"{src}: orifice 0.187 in." if orifice else None), bore=orifice)
+    return out + [tube_od_check()]
+
+
+def dims_ss4(m) -> list:
+    Dt, c = m.DATUMS, CATS["MS-01-142"]
+    P = Dt["ports"]
+    src = f"{c} p. 5 table and drawing, SS-SS4 (straight pattern)"
+    return [
+        nut_back_gap("end to end B", 2.04 * IN, f"{src}: B 2.04 in.", P["inlet"], P["outlet"]),
+        _chk("flow centerline to the handle top A", 2.34 * IN, f"{src}: A 2.34 in. (the angle pattern's A 3.36 in. less its D 1.02 in.)",
+             {"plane_pos": {"normal": [0, 0, 1], "near": [0.0, 0.0, round(m.A, 4)]}}),
+        _chk("handle diameter E", 0.38 * IN, f"{src}: E 0.38 in.",
+             {"cyl_d": {"near": [round(m.E / 2 * math.cos(math.radians(5)), 4), round(m.E / 2 * math.sin(math.radians(5)), 4),
+                                 round(m.Z_HANDLE + 8.0, 4)], "axis": [0, 0, 1]}},
+             note="the knurl's crests between its 36 grooves"),
+        _chk("flow centerline to the panel's back face N", 0.92 * IN, f"{src}: N 0.92 in. (top of the bonnet hex)",
+             {"plane_pos": {"normal": [0, 0, 1], "near": [6.3, 0.0, round(m.N, 4)]}}),
+        _chk("panel hole G", 0.45 * IN, f"{src}: G 0.45 in.", {"value": round(Dt["panel_hole_d"], 4)},
+             note="the hole is in the panel, not the valve: the model's datum panel_hole_d"),
+        _chk("panel thickness, maximum", 0.16 * IN, f"{c} p. 4, ordering information: S series panel 0.16 in. max.",
+             {"value": round(Dt["panel_max"], 4)}),
+    ] + joint_checks("inlet", P["inlet"]) + joint_checks("outlet", P["outlet"]) + [tube_od_check()]
+
+
+def dims_chs8(m) -> list:
+    """SS-CHS8-1/3: 1/2 in. ends; the part is built along Z and turned so +Z becomes +X (flats stay on +-Y)."""
+    P, c, c140 = m.DATUMS["ports"], CATS["MS-01-176"], CATS["MS-01-140"]
+    src = f"{c} p. 12 table, SS-CHS8-"
+    out = [nut_back_gap("end to end A", 2.96 * IN, f"{src}: A 2.96 in.", P["inlet"], P["outlet"], r=8.9)]
+    for (z0, z1), side in zip(m.HEXES, ("inlet", "outlet")):
+        out.append(hex_flats(f"{side} body hex across flats B", 1.0 * IN, [round((z0 + z1) / 2, 4), 0.0, 0.0], f"{src}: B 1 in. flat"))
+    for k, pt in P.items():
+        s, u = pt["stop"], pt["axis"]
+        r_stop = (m.E8 / 2 + m.D_TUBE / 2 + S.CLR) / 2
+        p_back, p_front = _vec((1, pt["nut_back"]), (8.9, YN)), _vec((1, pt["nut_front"]), (10.4, YN))
+        mid = _vec((1, s), (m.NUT_FRONT8 + 0.733 * m.NUT_L / 2, u))
+        out += [
+            _chk(f"port {k}: tube stop to nut back face D (finger-tight)", 0.90 * IN,
+                 f"{c140}, 1/2 in. tables (union SS-810-6): D 0.90 in.", _gap(u, _vec((1, s), (r_stop, YN)), p_back)),
+            _chk(f"port {k}: nut hex across flats (7/8 in.)", 7 / 8 * IN, f"{c140}, nut SS-812-1: 7/8 in. hex",
+                 _gap(YN, _vec((1, mid), (m.NUT_AF / 2, YN)), _vec((1, mid), (-m.NUT_AF / 2, YN)))),
+            _chk(f"port {k}: nut length L", 0.69 * IN, f"{c140}, nut SS-812-1: L 0.69 in.", _gap(u, p_front, p_back)),
+            _chk(f"port {k}: body thread major diameter (3/4-20 UNEF-2A)", (0.7487 + 0.7406) / 2 * IN, TH34,
+                 {"cyl_d": {"near": _vec((1, s), (m.PHASE - 2 * S.PITCH, u), (m.EXT_MAJ, YN)), "axis": [float(x) for x in u]}},
+                 tol=(0.7487 - 0.7406) / 2 * IN),
+        ]
+    return out + [tube_od_check(0.5)]
+
+
 def dp_part(variant: str, lock: bool):
     top = 3.73 * IN if lock else 3.38 * IN
     meas = [
@@ -154,6 +406,7 @@ def dp_part(variant: str, lock: bool):
         views = [dict(v, note=(v.get("note", "") + " The switch is not in either reference (the drawing and photo are of -C); it was excluded by construction.").strip()) for v in views]
     return {
         "drawing": "MS-01-165", "sources": E.DP_SOURCES, "recon": recon, "views": views, "meas": meas,
+        "dims": lambda m: dims_dp(variant, lock, m),
         "frame": "Flow axis X (inlet -X, outlet +X; the body arrow points +X), actuator or handle up +Z, mounting face (body bottom) at z = -11.18 facing -Z.",
         "joints": [SW_JOINT, "Mounting: four M5 x 0.8 screws, 6.4 mm thread depth, from behind the panel through a spacer (groups/gas.py) or from under the deck.",
                    ("Manual: quarter turn; lock out with a padlock through the 8.4 mm hole (drawing(locked=True) raises the tab to 92.2)." if lock
@@ -173,6 +426,7 @@ PARTS = {
         "meas": [("end to end A", 2.12 * IN, lambda s, d: bb(s).xlen, "bbox along the run"),
                  ("center to branch nut back Ax", 1.06 * IN, lambda s, d: bb(s).zmax, "bbox top"),
                  ("body flats F", 0.5 * IN, lambda s, d: section_min(s, "x", -7.6, -7.4), "slice through the run arm, inside its end face")],
+        "dims": lambda m: dims_fitting(m, "40", "Union Tee SS-400-3", [("a", "b")], [("c", "Ax")], [0.0, 0.0, -3.0]),
     },
     "swagelok/SS-400-4": {
         "bom": ("growth", "G88"), "drawing": "MS-01-140",
@@ -180,12 +434,14 @@ PARTS = {
         "meas": [("end to end A (run)", 2.12 * IN, lambda s, d: bb(s).xlen, "bbox X"),
                  ("end to end A (branch)", 2.12 * IN, lambda s, d: bb(s).zlen, "bbox Z"),
                  ("body flats F", 0.5 * IN, lambda s, d: section_min(s, "x", -7.6, -7.4), "slice through the run arm, inside its end face")],
+        "dims": lambda m: dims_fitting(m, "46", "Union Cross SS-400-4", [("a", "b"), ("d", "c")], [], [0.0, 0.0, 0.0]),
     },
     "swagelok/SS-400-61": {
         "bom": ("growth", "G54"), "drawing": "MS-01-140",
         "frame": "Axis Z; port 'top' at +Z, 'bottom' at -Z; the body hex's panel face at z = PANEL_FACE (-5.09), the panel on its +Z side, clamped by the locknut.",
         "meas": [("end to end A", 2.27 * IN, lambda s, d: bb(s).zlen, "bbox along the axis"),
                  ("body hex F (across flats)", 5 / 8 * IN, lambda s, d: section_min(s, "z", d["panel_face"] - 2.0, d["panel_face"] - 1.0), "slice through the body hex")],
+        "dims": dims_400_61,
         "joints_extra": ["Panel: through a 29/64 in. hole in the vent angle (G94), clamped between the body hex and the locknut; panel 0.06 to 0.40 in. "
                          "drawing(panel_t=...) places the locknut on a panel of that thickness."],
     },
@@ -194,6 +450,7 @@ PARTS = {
         "frame": "Axis Z; 1/8 NPT thread end at z = 0 pointing -Z, tube port at +Z.",
         "meas": [("thread end to nut back A", 1.29 * IN, lambda s, d: bb(s).zlen, "bbox along the axis"),
                  ("body hex (across flats)", 0.5 * IN, lambda s, d: section_min(s, "z", 11.0, 12.0), "slice through the hex")],
+        "dims": dims_400_1_2,
         "joints_extra": ["1/8 NPT male into the Alicat MC's female port: 7.39 mm engagement (L1 + 3 turns), the MC port drawn as a 1:16 taper so the made-up thread does not overlap it; PTFE tape."],
     },
     "swagelok/SS-400-9": {
@@ -202,6 +459,7 @@ PARTS = {
         "meas": [("center to nut back A (port a)", 1.06 * IN, lambda s, d: bb(s).xmax, "bbox +X"),
                  ("center to nut back A (port b)", 1.06 * IN, lambda s, d: bb(s).zmax, "bbox +Z"),
                  ("body flats F", 0.5 * IN, lambda s, d: section_min(s, "x", 7.4, 7.6), "slice through arm a, inside its end face")],
+        "dims": lambda m: dims_fitting(m, "33", "Union Elbow SS-400-9", [], [("a", "A"), ("b", "A")], [3.0, 0.0, 0.0]),
         "note": "Not used in the current layout: every turn is a bend made with the MS-HTB-4 (fewer joints, less dead volume). Kept for re-routes.",
     },
     "swagelok/SS-4C-1_3": {
@@ -209,12 +467,16 @@ PARTS = {
         "frame": "Axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z); the folder name uses '_' for the '/' in the ordering number.",
         "meas": [("end to end A", 2.35 * IN, lambda s, d: bb(s).zlen, "bbox along the axis"),
                  ("body hex B (across flats)", 5 / 8 * IN, lambda s, d: section_min(s, "z", 9.0, 10.0), "slice through the outlet-side hex")],
+        "dims": lambda m: dims_valve_z(m, "MS-01-176", "11", "C Series SS-4C-", 2.35, "B 5/8 in. flat", 5 / 8,
+                                       m.DATUMS["body_hexes"], nut_c=True),
     },
     "swagelok/SS-4FW-7": {
         "bom": ("growth", "G56"), "drawing": "MS-01-92",
         "frame": "Axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z).",
         "meas": [("end to end A", 2.15 * IN, lambda s, d: bb(s).zlen, "bbox along the axis"),
                  ("body hex (across flats)", 1.0 * IN, lambda s, d: section_min(s, "z", 5.0, 7.0), "slice through the outlet-side hex")],
+        "dims": lambda m: dims_valve_z(m, "MS-01-92", "6", "FW Series SS-4FW-", 2.15, "1 in. body hexes", 1.0,
+                                       m.DATUMS["body_hexes"], orifice=0.187 * IN),
     },
     "swagelok/SS-CHS8-1-3": {
         "bom": ("safety", "SF25"), "drawing": "MS-01-176", "pn": "SS-CHS8-1/3", "joint": "1/2",
@@ -222,6 +484,7 @@ PARTS = {
                  "+Z up through the flow arrow on the barrel; +Y = Z x X.",
         "meas": [("end to end A", 2.96 * IN, lambda s, d: bb(s).xlen, "bbox along the flow"),
                  ("body hex B (across flats)", 1.0 * IN, lambda s, d: section_min(s, "x", 12.0, 14.0), "slice through the outlet hex")],
+        "dims": dims_chs8,
         "description": "Swagelok CH series poppet check valve, 316 SS, 1/2 in. Swagelok tube fitting both ends, 1/3 psig (0.03 bar) nominal "
                        "cracking, FKM O-ring, 6000 psig (process exhaust check valve, safety BOM SF25)",
         "note": "Alternative only (safety BOM SF25, qty 0): the growth model uses the Kurt J. Lesker KF40 check valve (G112) on the process exhaust.",
@@ -234,6 +497,7 @@ PARTS = {
                  ("centerline to handle top A", 2.34 * IN, lambda s, d: bb(s).zmax, "bbox top"),
                  ("handle diameter E", 0.38 * IN, lambda s, d: section_max(s, "z", d["handle"]["bottom"] + 5.0, d["handle"]["bottom"] + 7.0),
                   "slice through the knurl (its crests; the plain cap above is 0.2 mm smaller)")],
+        "dims": dims_ss4,
         "joints_extra": ["Panel mount: bonnet through an 11.4 mm hole in the metering-valve channel (G94), panel nut on the front."],
     },
 }
@@ -351,7 +615,7 @@ def main() -> int:
             "intrinsics": intrinsics(views) if views else [],
             "datums": clean(Dt),
             "joints": p.get("joints", [SW_JOINT8 if half else SW_JOINT]) + p.get("joints_extra", []),
-            "fidelity": fid,
+            "fidelity": {"checks": fid, "dimension_checks": p["dims"](m) if p.get("dims") else []},
             "fidelity_summary": {"compared_to": drawing[1], "source_used": used,
                                  "rule": "every published dimension matched (diff 0 within rounding); mating and envelope within 1 %"},
             "not_faithful": p.get("not_faithful", "internal flow passages and poppet or element not drawn (bores only); threads drawn as 60 deg rings, "
@@ -362,10 +626,15 @@ def main() -> int:
             y["note"] = p["note"]
         out = LIB / ref / "part.yaml"
         # Keys other tools write into part.yaml survive a rewrite: the vendor files register_vendor_cache.py lists
-        # (vendor_cad with files), and the fidelity notes and tight-gate results of a check against them.
+        # (vendor_cad with files), the fidelity notes and tight-gate results of a check against them, and the
+        # fidelity.exceptions and fidelity.mating_faces that check_fidelity.py reads (issue 48's gates).
         old = yaml.safe_load(out.read_text()) if out.exists() else {}
         if ((old or {}).get("vendor_cad") or {}).get("files"):
             y["vendor_cad"] = old["vendor_cad"]
+        old_fid = (old or {}).get("fidelity")
+        for k in ("exceptions", "mating_faces"):
+            if isinstance(old_fid, dict) and old_fid.get(k):
+                y["fidelity"][k] = old_fid[k]
         for k in ("fidelity_note", "tight_gates"):
             if (old or {}).get(k):
                 y[k] = old[k]

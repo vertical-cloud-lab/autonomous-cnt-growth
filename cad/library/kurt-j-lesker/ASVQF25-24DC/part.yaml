@@ -6,7 +6,7 @@ link: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
 price_usd: 945.60 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G42]
 units: mm
-frame: axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70 facing +x, axis at z = 70; hex flats face +-x, corners
+frame: axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70.104 facing +x, axis at z = 70.104; hex flats face +-x, corners
   on +-y; bonnet boss top at z = 144; solenoid on top toward -x
 cad_source:
   vendor_step: "none offered: the part page has no VacuCAD file (checked signed in, 2026-12-11, issue 45; asked in the Lesker questions draft)"
@@ -28,14 +28,14 @@ sources:
       on its side; fit and label)'], gives: 'body length and bonnet, cone and plate proportions; screw positions; label face; the unit
     in the video has its solenoid coil removed (bare armature tube on the axis), so the solenoid follows S1', confidence: medium}
 dimensions:
-- {name: side-port face to main axis, value_mm: 70.0, uncertainty_mm: 0.13, source: 'S1, 2.76 in.', confidence: high}
-- {name: side-port axis above the axial face, value_mm: 70.0, uncertainty_mm: 0.13, source: 'S1, 2.76 in.', confidence: high}
-- {name: side-port axis to bonnet boss top, value_mm: 74.0, uncertainty_mm: 0.15, source: 'S1, 2.92 in.', confidence: high}
-- {name: bonnet boss top to solenoid top, value_mm: 33.0, uncertainty_mm: '0.25 (S1 gives 33 and 1.29 in. = 32.77)', source: 'S1, 1.29 in.', confidence: high}
-- {name: hex flat to axis; across flats, value_mm: 47.0; 94.0, uncertainty_mm: 0.13, source: 'S1, 1.85 in.', confidence: high}
-- {name: hex across corners, value_mm: 108.3, uncertainty_mm: 0.2, source: 'S1 states 4.27 in. (108.46); a regular 94 hexagon gives 108.54, less a 0.25 corner chamfer',
+- {name: side-port face to main axis, value_mm: 70.104, uncertainty_mm: 0.05, source: 'S1, 2.76 in. (labeled 70; the inch is the primary unit, issue 48)', confidence: high}
+- {name: side-port axis above the axial face, value_mm: 70.104, uncertainty_mm: 0.05, source: 'S1, 2.76 in. (labeled 70)', confidence: high}
+- {name: side-port axis to bonnet boss top, value_mm: 74.168, uncertainty_mm: 0.05, source: 'S1, 2.92 in. (labeled 74)', confidence: high}
+- {name: bonnet boss top to solenoid top, value_mm: 32.766, uncertainty_mm: 0.05, source: 'S1, 1.29 in. (labeled 33)', confidence: high}
+- {name: hex flat to axis; across flats, value_mm: 46.99; 93.98, uncertainty_mm: 0.05, source: 'S1, 1.85 in. (labeled 47)', confidence: high}
+- {name: hex across corners, value_mm: 108.458, uncertainty_mm: 0.05, source: 'S1, 4.27 in. (labeled 108); a regular 93.98 hexagon gives 108.519, less a 0.061 corner chamfer',
   confidence: high}
-- {name: solenoid connector beyond the -x flat, value_mm: 31.0, uncertainty_mm: '0.5 (S1 gives 31 and 1.20 in. = 30.48)', source: 'S1, 1.20 in.', confidence: high}
+- {name: solenoid connector beyond the -x flat, value_mm: 30.48, uncertainty_mm: '0.52 (S1 labels it 31 and 1.20 in. = 30.48; the inch value is taken, as for the other five)', source: 'S1, 1.20 in.', confidence: medium}
 - {name: extruded hex body, value_mm: z 22.5 to 102.1 (79.6 long), uncertainty_mm: 1.5, source: V1 fit, confidence: medium}
 - {name: bonnet hex plate, value_mm: z 102.1 to 121.4 (19.3 thick), uncertainty_mm: 1.5, source: 'V1 fit (S1 reads 18.9)', confidence: medium}
 - {name: bonnet cone, value_mm: 'diameter 89 at z 121.4 to 43 at z 138.5, then the 43 boss to z 144', uncertainty_mm: 2.0, source: V1 fit,
@@ -85,17 +85,53 @@ datums:
 joints:
 - side KF25 to the exhaust line (design/growth/cad/groups/exhaust.py places port_side at A)
 fidelity:
+  dimension_checks:     # issue 48: Lesker's drawing (S1) gives no tolerance, so 0.05 mm; its inch values are primary
+    - name: side-port face to the main axis (2.76 in.)
+      stated_mm: 70.104
+      tol_mm: 0.05
+      source: "S1 (Lesker dimensional drawing ASVQF25-24DC.svg), 2.76 in. [70]"
+      measure: {plane_pos: {near: [70.104, 0, 86.104], normal: [1, 0, 0]}}
+    - name: side-port axis above the axial face (2.76 in.)
+      stated_mm: 70.104
+      tol_mm: 0.05
+      source: "S1, 2.76 in. [70]"
+      measure: {axis_radius: {near: [67.0, 0, 81.104], about: [1, 0, 0]}}
+    - name: bonnet boss top above the axial face (2.76 + 2.92 in.)
+      stated_mm: 144.272
+      tol_mm: 0.05
+      source: "S1, 2.76 in. [70] plus 2.92 in. [74], side-port axis to the boss top"
+      measure: {plane_pos: {near: [-8.0, 12.0, 144.272], normal: [0, 0, 1]}}
+    - name: bonnet boss top to the solenoid top (1.29 in.)
+      stated_mm: 32.766
+      tol_mm: 0.05
+      source: "S1, 1.29 in. [33]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[-42.35, 0, 177.038], [-8.0, 12.0, 144.272]]}}
+    - name: hex across flats (2 x 1.85 in., flat to axis)
+      stated_mm: 93.98
+      tol_mm: 0.05
+      source: "S1, 1.85 in. [47] from the axis to a flat"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-46.99, 0, 28.0], [46.99, 0, 28.0]]}}
+    - name: hex across corners (4.27 in.)
+      stated_mm: 108.458
+      tol_mm: 0.05
+      source: "S1, 4.27 in. [108]"
+      measure: {bbox: {axis: y, region: [-60, 60, -60, 60, 25, 100]}}
+    - name: solenoid connector beyond the -x flat (1.20 in.)
+      stated_mm: 30.48
+      tol_mm: 0.05
+      source: "S1, 1.20 in. (its mm label, 31, is not 1.20 in.; the inch value is taken, as the other five labels show the inch is primary)"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-77.47, 8.0, 152.0], [-46.99, 0, 28.0]]}}
   compared_to: the stated numbers (S1) measured on the built model by /tmp-only measure_asv.py (sections and bounding boxes)
   checks:
-  - {name: side-port face to axis, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
-  - {name: side-port axis above axial face, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
-  - {name: side-port axis to boss top, stated_mm: 74.0, model_mm: 74.0, diff_pct: 0.0, mating: false}
-  - {name: boss top to solenoid top, stated_mm: 33.0, model_mm: 33.0, diff_pct: 0.0, mating: false}
-  - {name: solenoid beyond the flat, stated_mm: 31.0, model_mm: 31.0, diff_pct: 0.0, mating: false}
-  - {name: flat to axis, stated_mm: 47.0, model_mm: 47.0, diff_pct: 0.0, mating: false}
-  - {name: across corners, stated_mm: 108.46, model_mm: 108.29, diff_pct: -0.16, mating: false}
+  - {name: side-port face to axis, stated_mm: 70.104, model_mm: 70.104, diff_pct: 0.0, mating: true}
+  - {name: side-port axis above axial face, stated_mm: 70.104, model_mm: 70.104, diff_pct: 0.0, mating: true}
+  - {name: side-port axis to boss top, stated_mm: 74.168, model_mm: 74.168, diff_pct: 0.0, mating: false}
+  - {name: boss top to solenoid top, stated_mm: 32.766, model_mm: 32.766, diff_pct: 0.0, mating: false}
+  - {name: solenoid beyond the flat, stated_mm: 30.48, model_mm: 30.48, diff_pct: 0.0, mating: false}
+  - {name: flat to axis, stated_mm: 46.99, model_mm: 46.99, diff_pct: 0.0, mating: false}
+  - {name: across corners, stated_mm: 108.458, model_mm: 108.458, diff_pct: 0.0, mating: false}
   - {name: KF25 flange OD, stated_mm: 39.878, model_mm: 39.878, diff_pct: 0.0, mating: true}
-  result: 8 stated dimensions, largest difference 0.16 % (the hex corner chamfer)
+  result: 8 stated dimensions, all within 0.05 mm since issue 48 (inch values; check_dimensions.py measures the first seven)
   video_fit:
     method: 'SAM 2.1 masks of two V1 frames (holes filled; the red protective caps and the elbow excluded from scoring); a primitive model of the
       valve without its coil and one pinhole camera per frame fitted jointly (Nelder-Mead on 1 - IoU plus outline distance) with the stated

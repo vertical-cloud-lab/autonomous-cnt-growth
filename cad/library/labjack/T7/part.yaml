@@ -2,15 +2,15 @@ part_number: "T7"
 vendor: DigiKey
 manufacturer: LabJack
 description: >-
-  LabJack T7: USB/Ethernet DAQ, 14 analog inputs (DigiKey 2173-T7-ND); enclosure with screw terminals and two end mounting slots for #8 screws.
+  LabJack T7: USB/Ethernet DAQ, 14 analog inputs (DigiKey 2173-T7-ND); enclosure with screw terminals and two keyhole mounting slots for #8 screws in its floor.
 link: https://www.digikey.com/en/products/detail/labjack-corporation/T7/10447019
 price_usd: {value: 759.80, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G81"}
 used_in: [design/growth controls (groups/controls.py)]
 frame: >-
-  Vendor STEP frame: X along the length (+-93.98 with the mounting tabs), Y up from the base (base at y = -17.34, top y = 14.29), Z across (-40.13 to 37.54).
+  Vendor STEP frame: X along the length (ends at +-93.98), Y up from the base (base at y = -17.34, top y = 14.29), Z across (-40.13 at the DB37/DB15 shells to 37.465 at the enclosure side; the STEP's 37.54 is two LED tips, not drawn).
 vendor_cad:
   terms: >-
-    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+    LabJack serves its STEP, IGES, Parasolid and DXF files on the B-2 support page without sign-in; no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`); the part frame is the STEP's own.
   files: []
   reference:
     - file: t7_20200925.STEP
@@ -20,8 +20,81 @@ vendor_cad:
       fetched: 2026-12-10
   drawing:
     url: https://support.labjack.com/docs/b-2-t7-drawings-and-cad-models-t-series-datasheet
+    image: "t7_views_3.PNG on that page (dimensions in inches; the T7-Pro is drawn, with its antenna)"
 reconstruction:
-  - {feature: "length over tabs / height / width", value_mm: "187.96 / 31.63 / 77.67", source: "vendor STEP (LabJack, free download)", confidence: high}
-  - {feature: "body length", value_mm: "150", source: "agent estimate from the STEP render", confidence: low}
-  - {feature: "mounting", value_mm: "two slots for #8 pan heads", source: "LabJack B-2 page", confidence: high}
+  - {feature: "length / height / width", value_mm: "187.96 / 31.62 / 74.93 (7.400 / 1.245 / 2.950 in.)", source: "LabJack drawing t7_views_3; vendor STEP 187.96 / 31.62 / 74.93", confidence: high}
+  - {feature: "DB37 and DB15 shells", value_mm: "to z = -40.13, (3.055) in. over the shells from the far side; x -3.03 to 66.32 and -59.11 to -19.96", source: "drawing (3.055); positions along X from the vendor STEP", confidence: high}
+  - {feature: "mounting", value_mm: "keyholes in the floor, centers 0.825 and 6.575 in. from the -X end (+-73.025): R0.170 in. relief and two dia. 0.170 in. lobes; two dia. 0.17 in. holes 7.030 in. from the -X end at +-0.750 in.", source: "LabJack drawing t7_views_3 (bottom view); lobe offsets and floor heights from the vendor STEP", confidence: high}
+  - {feature: "body length (was 150 with 3 mm end tabs)", value_mm: "replaced 2026-12-11: the drawing's 7.400 in. runs the full height; the T7 has no tabs", source: "LabJack drawing t7_views_3 (issue 48)", confidence: high}
+  - {feature: "screw terminals, feet, U-pockets at the +X end, DIN-clip receptacles", value_mm: "not reproduced (feet and floor drawn solid down to the base)", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    - name: enclosure length (7.400 in.)
+      stated_mm: 187.96
+      tol_mm: 0.05
+      source: "LabJack T-Series Datasheet B-2, drawing t7_views_3.PNG, front view: 7.400 in."
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[93.98, 5, 0], [-93.98, 5, 0]]}}
+    - name: enclosure width (2.950 in.)
+      stated_mm: 74.93
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, top view: 2.950 in."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 12, 37.465], [0, 12, -37.465]]}}
+    - name: width over the DB37/DB15 shells ((3.055) in.)
+      stated_mm: 77.597
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, top view: (3.055) in., reference dimension"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[30, 1.6, -40.132], [0, 12, 37.465]]}}
+    - name: height over the feet (1.245 in.)
+      stated_mm: 31.623
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, front view: 1.245 in."
+      measure: {bbox: y}
+    - name: keyhole center relief (R0.170 in., as a diameter)
+      stated_mm: 8.636
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: R0.170 [2] PL"
+      measure: {cyl_d: {near: [-69.972, -12, 3.053], axis: [0, 1, 0]}}
+    - name: keyhole lobe diameter (0.170 in.)
+      stated_mm: 4.318
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: dia. 0.170 [4] PL"
+      measure: {cyl_d: {near: [-79.937, -12, 6.917], axis: [0, 1, 0]}}
+    - name: keyhole center spacing (6.575 - 0.825 in.)
+      stated_mm: 146.05
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 0.825 and 6.575 in. from the -X end"
+      measure: {axis_gap: {near: [[-69.972, -12, 3.053], [76.078, -12, 3.053]], axis: [0, 1, 0]}}
+      note: "the difference of the two stated positions"
+    - name: keyhole center from the -X end (0.825 in.)
+      stated_mm: 73.025
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 0.825 in. from the -X end"
+      measure: {axis_radius: {near: [-69.972, -12, 3.053], about: [0, 1, 0]}}
+      note: "measured from the part's center: 7.400 / 2 - 0.825 = 2.875 in. (the ends are checked above; no primitive measures a plane to an axis)"
+    - name: end holes diameter (0.17 in.)
+      stated_mm: 4.318
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: dia. 0.17 [2] PL"
+      measure: {cyl_d: {near: [86.741, -14, -19.05], axis: [0, 1, 0]}}
+    - name: end holes spacing (2 x 0.750 in.)
+      stated_mm: 38.1
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 0.750 and 0.750 in. either side of the keyhole line"
+      measure: {axis_gap: {near: [[86.741, -14, -19.05], [86.741, -14, 19.05]], axis: [0, 1, 0]}}
+    - name: end hole from the +X keyhole center (7.030 - 6.575 in. along, 0.750 in. across)
+      stated_mm: 22.2815
+      tol_mm: 0.05
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 7.030, 6.575 and 0.750 in."
+      measure: {axis_gap: {near: [[86.741, -14, 19.05], [76.078, -12, 3.053]], axis: [0, 1, 0]}}
+      note: "hypot(0.455, 0.750) in.; places the 7.030 in. position, which no primitive measures from the end face"
+    - name: DIN-rail clip receptacles, 1.535 in. from the -X end
+      stated_mm: 38.989
+      represented: false
+      why: "receptacle holes for LabJack's plastic DIN-rail clip (TKAD); the controls layout screws the T7 to its shelf, so they are not drawn"
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 1.535 in., note 2"
+    - name: DIN-rail clip receptacles, 5.660 in. from the -X end
+      stated_mm: 143.764
+      represented: false
+      why: "as above"
+      source: "LabJack drawing t7_views_3.PNG, bottom view: 5.660 in., note 2"

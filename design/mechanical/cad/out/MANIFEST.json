@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:12Z",
-  "git_commit": "0444fed6327ecb1095a7f616ba905d346a818ccf",
+  "generated_utc": "2026-12-11T21:34:06Z",
+  "git_commit": "c979de319199780157654f622b6c926ca0d8a0dd",
   "git_dirty": false,
   "sources": [
     "design/mechanical/cad/model.py",
@@ -11,7 +11,7 @@
   ],
   "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -59,13 +59,13 @@
     },
     {
       "path": "library_fidelity.md",
-      "bytes": 4236,
-      "sha256": "24fb145c57cb29e9b1e09d0c9acf77184a09f34e27bad12a1ac074aae6a57b46"
+      "bytes": 4193,
+      "sha256": "388ffd3e529785e949fe928fdc2ecb25d90e1d1ea0da1a380a17fcfb5691be0e"
     },
     {
       "path": "mechanical_module_revB.step.gz",
-      "bytes": 3310593,
-      "sha256": "c7b43b3ef3718cff0d502ef17d7e24d066beca26cab0a49458b69834e704b807"
+      "bytes": 3655332,
+      "sha256": "5a9fd642b086b4af17299cf4b25e1c8e9efd3f772c1c5a3f6df4320c411f7a75"
     },
     {
       "path": "overview.png",
@@ -80,7 +80,7 @@
     {
       "path": "report.md",
       "bytes": 19493,
-      "sha256": "10fd5be3300b5615f2393ed7e4b3c75c366197bc86eed86b8b6d0096e4136537"
+      "sha256": "a49e0b8439c0318549f66f0abf3eff2c7db3d3fc06f49d1f4d2d5e3d17142af7"
     },
     {
       "path": "turntable.mp4",
@@ -88,8 +88,5 @@
       "sha256": "a31ba22c4b9f85dd4db582873e40b52f88a59b938b9c4a61eccf9ef5abe9f6ed"
     }
   ],
-  "not_redone": {
-    "library_fidelity.md": "check_library.py was not re-run into the repo: it loads the cached vendor STEP files (some vendor() readers ignore CNT_VENDOR_CAD), and libcad refuses in-repo writes after that. Only the own-reconstruction columns of the rows for QF40-150-C, QF40-150-SRV, QF50-200-C, QF50-200-SRV, GSO-100 and KMQIN-062U-24 were updated, from each part's build('drawing') bounding box; the vendor columns are as check_library.py wrote them at 63a128e"
-  },
-  "rewritten": "manifest rewritten at 0444fed (issue 59): since 8f6aa9d the sources changed only in cad/library/mks-instruments: 0248D-10000SV's build.py, part.yaml, RECONSTRUCTION.md and render.png (the body fixed from MKS's 248A STEP, an outline='cad' variant for the fidelity checks, its vendor_cad entry and tight gates) and AA01A13TGAS3B00000's part.yaml (no CAD offered). No model places G45 or G46 (options, qty 0), so these outputs cannot change; the output files match their recorded hashes; earlier: manifest rewritten at 8f6aa9d (issue 50): since 79cb3ee the sources changed only in cad/library: swagelok/SS-400-3's build.py and part.yaml (its arms, thread relief and lead-in taken from Swagelok's STEP, its vendor_cad entry and tight gates), the shared swagelok/_swagelok.py (per-part options whose defaults draw every other Swagelok part as before: all twelve built on main and on this branch, volumes and boxes identical), swagelok/_write_yaml.py and swagelok/_evidence.py (the Swagelok part.yaml generator and its data) and MANUAL_DOWNLOADS.md (documentation). This model loads no Swagelok part, so its outputs cannot change; the output files match their recorded hashes; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  "rewritten": "manifest rewritten at c979de3 (main merged into issue 48's branch: PRs 49, 53, 54, 55, 56, 58, 60): the merge changed cad/library only in MANUAL_DOWNLOADS.md and the Swagelok folder (SS-400-3's arms and thread relief from Swagelok's STEP, _swagelok.py's per-part options, the part.yaml writer and SS-400-3's fidelity records); this model loads no Swagelok part, and the five other library parts that use _swagelok.py (Alicat's three MFCs, MKS 0248D-10000SV, Agilent KASW025025) and the twelve other Swagelok parts build with the same volume and box before and after the merge. model.py --out was re-run at c979de3 into a temporary folder: every check passes, parts.txt identical, report.md identical but for its commit line and its file list (renders not re-made there), and the STEP holds the same 207 solids (each volume, box); so the committed outputs, renders and animations stand, and library_fidelity.md stays check_library.py's; earlier: manifest rewritten at 4c09fc1 (issue 48): report.md, parts.txt and the STEP regenerated with model.py --out, library_fidelity.md with check_library.py (CNT_VENDOR_CAD=off for the model; every check passes, no overlap); the renders and animations are kept: the parts in view moved at most 0.10 mm (Lesker KF50 and KF40 parts, Thorlabs, the Accu-Glass 9D-K40 now with its vacuum-side jackscrew holes); earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

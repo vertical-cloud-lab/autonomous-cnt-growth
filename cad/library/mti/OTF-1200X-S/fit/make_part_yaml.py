@@ -132,6 +132,79 @@ def views():
     return out
 
 
+PAGE = ("MTI OTF-1200X-S product page (mtixtl.com/products/otf-1200x-s), DIMENSION tab, read 2026-12-10 through the lab "
+        "Pi; as transcribed in part.yaml sources")
+MOD_SIZE = "MTI heating-module drawing OTF1200_ModuleSize.jpg (cdn.shopify.com; opened 2026-12-11)"
+MOD_DIM = "MTI module drawing OTF-1200X--S-dimension1.jpg, 'OTF-1200X-S Module Dimension' (cdn.shopify.com; opened 2026-12-11)"
+
+
+def dimension_checks(env_o) -> list:
+    """Issue 48: every dimension MTI states for this furnace (page, module drawings), checked on build("drawing")
+    (closed, no tube) by cad/library/check_dimensions.py. MTI gives no tolerances: 0.05 mm. Near points follow the
+    model's own parameters."""
+    p, g = P0, G
+    xe = p.ch_L / 2
+    zb0 = g["floor"] + p.foot_h
+    xl = p.liner_L / 2
+    return [
+        {"name": "base width (closed L)", "stated_mm": 350.0, "tol_mm": 0.05,
+         "source": PAGE + " (350 x 390 x 400 mm, L x W x H, closed; the dimension photo's 350 arrow runs along the base's front edge)",
+         "measure": {"plane_gap": {"normal": [1, 0, 0], "near": [[-p.base_W / 2, 100.0, -200.0], [p.base_W / 2, 100.0, -200.0]]}}},
+        {"name": "base depth, lower front edge to the rear face (closed W)", "stated_mm": 390.0, "tol_mm": 0.05,
+         "source": PAGE + " (390, along the base's side in the dimension photo)",
+         "measure": {"bbox": {"axis": "y", "region": [-p.base_W / 2 + 5, p.base_W / 2 - 5, -400.0, 400.0, zb0, zb0 + 1.0]}}},
+        {"name": "height, closed (floor to the lid top)", "stated_mm": 400.0, "tol_mm": 0.05, "source": PAGE,
+         "measure": {"bbox": "z"}},
+        {"name": "depth, lid open", "stated_mm": 440.0, "tol_mm": 0.05, "source": PAGE + " (350 x 440 x 560 mm, lid open)",
+         "measure": {"value": r1(env_o[1])},
+         "note": ("build('drawing') is closed; the value is the model's envelope with the lid at 90 deg (part.yaml derived). "
+                  "Conflict: MTI's 440 x 560 put the hinge axis 5.0 behind the rear face and 2.2 above the split (fit_table); "
+                  "the model draws it at the split (module rear photo), and MTI's open photo rests the lid at 104 deg")},
+        {"name": "height, lid open (floor to the lid's front face)", "stated_mm": 560.0, "tol_mm": 0.05,
+         "source": PAGE + " (350 x 440 x 560 mm, lid open)",
+         "measure": {"value": r1(G["axis_z"] + P0.ch_D + P0.hinge_axis_back)},
+         "note": "the model's casing height with the lid at 90 deg (part.yaml derived.open_envelope_90deg.H_casing); same hinge conflict as the open depth"},
+        {"name": "chamber length (end-cap outer faces)", "stated_mm": 330.0, "tol_mm": 0.05, "source": MOD_SIZE + ": 330 mm",
+         "measure": {"plane_gap": {"normal": [1, 0, 0], "near": [[-xe, -50.0, 60.0], [xe, -50.0, 60.0]]}}},
+        {"name": "chamber depth (front to rear face)", "stated_mm": 270.0, "tol_mm": 0.05, "source": MOD_SIZE + ": 270 mm",
+         "measure": {"plane_gap": {"normal": [0, 1, 0], "near": [[-xe + 15.0, g["ch_front"], 50.0], [-xe + 15.0, g["ch_rear"], 50.0]]}}},
+        {"name": "chamber height (bottom to the lid top)", "stated_mm": 230.0, "tol_mm": 0.05, "source": MOD_SIZE + ": 230 mm",
+         "measure": {"bbox": {"axis": "z", "region": [-xe + 5.0, -xe + 25.0, g["ch_front"] + 5.0, g["ch_rear"] - 5.0, g["ch_bot"] - 4.0, g["ch_top"] + 4.0]}},
+         "note": ("Conflict: the drawing shows an older casing (labeled OTF-1200X, with the 2 in. module's 50 mm bore); the model's "
+                  "223.0 +/- 3 is the four-view photo fit of the current 1 in. unit (fit_table, ch_H), which with the base's 162.1 "
+                  "and the 14.9 gap gives the page's 400 closed height")},
+        {"name": "end-cap bore (I.D)", "stated_mm": 50.0, "tol_mm": 0.05,
+         "source": MOD_SIZE + ": I.D 50 mm (the 2 in. module; the 1 in. module's bore is not drawn)",
+         "measure": {"cyl_d": {"near": [xe - 15.0, 0.0, p.endcap_bore_d / 2], "axis": [1, 0, 0]}}},
+        {"name": "liner length", "stated_mm": 280.0, "tol_mm": 0.05, "source": MOD_DIM + ": 280mm",
+         "measure": {"plane_gap": {"normal": [1, 0, 0], "near": [[-xl, 0.0, -60.0], [xl, 0.0, -60.0]]}}},
+        {"name": "liner width (each half; rounded outer profile)", "stated_mm": 190.0, "tol_mm": 0.05, "source": MOD_DIM + ": 190mm",
+         "measure": {"cyl_d": {"near": [0.0, 0.0, -p.liner_half_h], "axis": [1, 0, 0]}}},
+        {"name": "liner half height", "stated_mm": 95.0, "tol_mm": 0.05,
+         "source": "MTI module photo KSL1100XSfinal_dimen.jpg (module page): each half 95 tall; as transcribed in part.yaml sources",
+         "measure": {"bbox": {"axis": "z", "region": [-xl + 1.0, xl - 1.0, -p.liner_D / 2 + 1.0, p.liner_D / 2 - 1.0, -100.0, 0.0]}}},
+        {"name": "heating cavity width", "stated_mm": 85.0, "tol_mm": 0.05, "source": MOD_DIM + ": 85mm",
+         "measure": {"plane_gap": {"normal": [0, 1, 0], "near": [[0.0, -p.cavity_w / 2, -20.0], [0.0, p.cavity_w / 2, -20.0]]}}},
+        {"name": "tube channel through the liner ends", "stated_mm": 25.0, "tol_mm": 0.05, "source": MOD_DIM + ": 25mm",
+         "measure": {"cyl_d": {"near": [xl - 20.0, 0.0, -p.liner_channel_d / 2], "axis": [1, 0, 0]}},
+         "note": "issue 48: was drawn 26 (25 + an agent-added clearance); now the drawing's 25, a zero-clearance fit on the 25.0 tube (MTI's tube tolerance is +/-0.5)"},
+        {"name": "heated zone (cavity length)", "stated_mm": 200.0, "tol_mm": 0.05,
+         "source": "MTI OTF-1200X-S product page: heating zone 8 in. (200 mm), single zone; as transcribed in part.yaml sources",
+         "measure": {"plane_gap": {"normal": [1, 0, 0], "near": [[-p.heated_L / 2, -30.0, -20.0], [p.heated_L / 2, -30.0, -20.0]]}},
+         "note": "the heated length is drawn as the liner cavity's length; MTI's 8 in. is 203.2, its metric 200 is used"},
+        {"name": "shipped tube outside diameter", "stated_mm": 25.0, "tol_mm": 0.05,
+         "source": "MTI OTF-1200X-S product page: 1 in. option, 25 mm OD x 20.5 mm ID x 450 mm L quartz tube; as transcribed in part.yaml sources",
+         "measure": {"value": p.tube_od},
+         "note": "build('drawing') leaves the tube out (include_tube=False); cad/library/mti/TQ25D1000 measures the same section"},
+        {"name": "shipped tube inside diameter", "stated_mm": 20.5, "tol_mm": 0.05,
+         "source": "MTI OTF-1200X-S product page: 25 mm OD x 20.5 mm ID x 450 mm L; as transcribed in part.yaml sources",
+         "measure": {"value": p.tube_id}},
+        {"name": "shipped tube length", "stated_mm": 450.0, "tol_mm": 0.05,
+         "source": "MTI OTF-1200X-S product page: 25 mm OD x 20.5 mm ID x 450 mm L; as transcribed in part.yaml sources",
+         "measure": {"value": p.tube_L}},
+    ]
+
+
 HEADER = """# MTI OTF-1200X-S compact split tube furnace, 1 in. tube option, 110 V (SKU OTF1200XS25V110). Units: mm.
 # A reconstruction: MTI publishes no CAD for this furnace. Generated by fit/make_part_yaml.py from build.py and
 # fit/views.json (2026-12-10, "Reconstruction 1 of 10"); edit those, not this file. Frame: origin on the tube
@@ -248,6 +321,7 @@ def main():
         "growth_model": "design/growth/cad/model.py run with the final part (--out /tmp, 2026-12-10 17:40 UTC): every furnace check passes (tube in the 26 mm channel, seal 100 mm from the cap, feet on 4.80 mm shims in a 0 to 9 mm range, platform 338 x 378 in the 349 x 610 offcut); its all-pairs interference check fails on 9 pairs, none a furnace part (cell_cross, HeatWave stage, gate valve, top port: other runs' parts)",
         "envelope": "python build.py prints the closed and 90 deg envelopes",
     }
+    doc["fidelity"] = {"dimension_checks": dimension_checks(env_o)}
     doc["findings_for_integration"] = [
         "Chamber taller (223.0, was 216.4) and base wider (350, was 340 in this run's S4 model, 347.7 before); the tube axis is unchanged within 0.3 mm (282.5). The growth model was re-run with the final part (2026-12-10 17:40 UTC): all furnace checks pass (platform 338 x 378 in the 349 x 610 offcut, shims 4.80 mm); re-render the integrated assembly.",
         "IF-19 (lid sweep): update 571 high x 442 deep to the swept envelope: 573.9 mm above the floor during the swing (at 70.5 deg) and, at rest (90 to 104 deg, no gas spring), 442.7 to 500.5 mm from the base's front edge, reaching up to 110.5 mm behind the base's rear (y = 315.5 in this frame). Leave at least that behind the furnace; robot paths stay out, or the lid opens only in the service state (REQ-930). Measure the rest angle on arrival.",
@@ -270,7 +344,11 @@ def main():
                     "render": "render.png (five views: closed with tube and flanges, open 90 deg, panel, two sections)"}
     text = HEADER + "\n"
     for k, v in doc.items():
-        if k in ("dimensions", "datums", "validation_views", "derived", "intrinsics", "cad_source", "checks", "video", "build"):
+        if k == "fidelity":   # one flow mapping per check, as the hand-written part.yaml files have them
+            text += f"{k}:\n"
+            for kk, vv in v.items():
+                text += f"  {kk}:\n" + "".join(f"    - {flow(item)}\n" for item in vv)
+        elif k in ("dimensions", "datums", "validation_views", "derived", "intrinsics", "cad_source", "checks", "video", "build"):
             text += f"{k}:\n"
             for kk, vv in v.items():
                 text += f"  {kk}: {flow(vv) if isinstance(vv, (dict, list)) else flow(vv)}\n"

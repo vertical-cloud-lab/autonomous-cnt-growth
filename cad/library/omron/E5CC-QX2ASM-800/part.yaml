@@ -11,14 +11,14 @@ units: mm
 frame: >-
   Panel frame: the panel's (door's) outer face at z = 0, +Z out of the panel toward the operator, X to the right
   and Y up when facing the front; the body is behind the panel at z < 0.
-fidelity_note: "The maker's IGES (cached privately; PR 40 integration pass) draws the bezel and its packing as one 5.0 mm block and the key strip 1.0 mm proud of the bezel front, where this reconstruction keeps the keys inside the rim (side view), so its box is 1.1 mm deeper. Registered on the bezel's back face (the panel face): the 48 x 48 bezel, the 44.8 body, the depth to the terminals (0.13 mm apart) and the adapter's 58 mm match."
+fidelity_note: "Envelope model (issue 48): registered on the bezel's back face (the panel face); the 48 x 48 bezel, the 44.8 body, the depth to the terminals and the panel adapter follow Omron's datasheet. Omron's IGES (surfaces only) draws the keys 1.009 above the bezel rim and one terminal column's screw heads 0.128 proud of the rear face, where the datasheet's side view keeps the keys inside the rim; the check compares build(cad_true=True), which draws the file's keys and screws, and its box matches the file's. Key legends, the display and the inside are not drawn."
 vendor_cad:
   terms: >-
     No vendor STEP read for this part: Omron's CAD downloads need a sign-in and its dimension page returns 403 to
     the runner; runs never sign in. The reconstruction is from the datasheet's vector drawing and a video frame below.
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "E5CC.igs", sha256: a8c2346e2aa458d8ba19a5ac45f891b28880e6c7e65eee3938335048352b37e8, surfaces_only: true, to_part_frame: {translate: [0.0, 0.0, 1.009]}}
+    - {file: "E5CC.igs", sha256: a8c2346e2aa458d8ba19a5ac45f891b28880e6c7e65eee3938335048352b37e8, surfaces_only: true, to_part_frame: {translate: [0.0, 0.0, 1.009]}, build_kwargs: {cad_true: true}, fidelity_only: "the IGES draws the keys 1.009 above the bezel rim and one terminal column's screw heads 0.128 proud of the rear face; the datasheet's side view keeps the keys inside the rim, which the default follows (issue 48)"}
   reference: []
   drawing:
     url: https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf

@@ -10,10 +10,30 @@ vendor_cad:
   terms: "McMaster-Carr's CAD terms forbid reproducing, displaying or redistributing its models. The part number comes from the file Sterling cached for this BOM line (its STEP header names an 18-8 stainless steel nylon-insert locknut; the measured size matches M5)."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "93625A200.step", sha256: c0a95c43cf2550b6dac031c7b88b9b5bcadf6f9f490a2346bb54207e00228872, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 270}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.5]}}
+    - {file: "93625A200.step", sha256: c0a95c43cf2550b6dac031c7b88b9b5bcadf6f9f490a2346bb54207e00228872, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, 2.5]}}
 reconstruction:
   - {feature: "thread", source: "growth BOM G79 and the cached file's measured size (integration pass, PR 40)", confidence: "high"}
-  - {feature: "8 mm across flats, 5 mm high", source: "ISO 10511 M5 (agent-applied)", confidence: "medium"}
+  - {feature: "8 mm across flats, 5 mm high", source: "ISO 10511 M5 (agent-applied); McMaster's STEP agrees (issue 48)", confidence: "high"}
+  - {feature: "hex body", value_mm: "3.9133 high; corners rounded r 0.4118 (9.11 across corners); 30 deg chamfers from an 8.0 dia circle at both ends", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "collar and lip", value_mm: "8.0 OD, 0.175 wall, curled into a 0.175 lip with a 5.8 dia hole; rounds r 0.35 outside, 0.175 inside", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "nylon insert", value_mm: "separate solid filling the collar, 3.961 bore", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "thread countersinks", value_mm: "90 deg, 5.8 dia at both ends of the hex body", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "thread bore", value_mm: "5.02 dia (major diameter plus 0.01 a side; thread form not drawn; was the 4.134 minor diameter)", source: "agent convention, as for 91828A251, so an M5 screw drawn at 5.0 touches no steel", confidence: high}
+  - {feature: "vendor frame", value_mm: "turned end for end (x rotation 90, was 270): the file's collar was at the bearing face", source: "McMaster's STEP, measured (issue 48)", confidence: high}
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   top: {origin: [0, 0, 5.0], normal: [0, 0, 1]}
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-2.6, 2.6, -2.6, 2.6, 0.3, 3.6]
+      what: the thread in the bore
+      kind: cosmetic
+      reason: McMaster's STEP draws the internal thread's flanks as helical B-spline faces reaching in toward the minor diameter; the model draws the bore at the major diameter, so the file's flanks sit up to a thread depth inside our bore and its volume is larger by the thread's crests (the slabs outside the thread match the file's volume to 0.03 %)
+    - gates: [surface]
+      face_types: [cone]
+      regions: [[-2.55, 2.55, -2.55, 2.55, 0.39, 0.93], [-2.55, 2.55, -2.55, 2.55, 2.98, 3.53]]
+      what: the countersinks where they cut the thread's crests
+      kind: cosmetic
+      reason: McMaster's STEP carries each 90 degree countersink on inside the major diameter, where it bevels the thread's crests down to the minor diameter; the model draws the countersinks to the major-diameter bore and no thread form

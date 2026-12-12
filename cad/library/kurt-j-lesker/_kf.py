@@ -199,18 +199,20 @@ def oring_installed(size: str, height: float = ORING_SQUEEZE_H):
     return _rev(pts)
 
 
-def oring_free(size: str):
-    """The O-ring as sold, stretched onto the groove (round cord)."""
+def oring_free(size: str, free_id: bool = False):
+    """The O-ring as sold, stretched onto the groove (round cord). free_id: at the AS568 ring's free ID instead,
+    overlapping the groove, the way Lesker's QF16, QF40 and QF50 centering-ring STEPs draw it (comparison only)."""
     rw = RING[size][2] / 2
-    rc = rw - RING_GROOVE[0] + ORING_CS / 2
+    rc = (RING[size][3] * IN / 2 if free_id else rw - RING_GROOVE[0]) + ORING_CS / 2
     return cq.Workplane("XY").newObject([cq.Solid.makeTorus(rc, ORING_CS / 2, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1))])
 
 
-def ring(size: str, installed: bool = True):
+def ring(size: str, installed: bool = True, free_id: bool = False):
     """(metal, oring) of the centering ring on the joint plane z = 0. installed=True: the O-ring squeezed to the
-    joint (what assemblies use); False: the free cord, as sold (overlaps the faces of a closed joint)."""
+    joint (what assemblies use); False: the free cord, as sold (overlaps the faces of a closed joint); free_id: the
+    free cord at its free ID (see oring_free)."""
     metal = _rev(_ring_metal_profile(size))
-    return metal, (oring_installed(size) if installed else oring_free(size))
+    return metal, (oring_installed(size) if installed else oring_free(size, free_id))
 
 
 def oring_stretch(size: str) -> float:
@@ -227,13 +229,15 @@ SEAT_GAP = JOINT_GAP  # the flank's inner edge bears on the flange taper at this
 
 CLAMP = {
     "KF16": dict(  # Lesker QF16-075-C model (detailed); M5 swing bolt
+        # issue 48: link width, bolt neck and thread take the round values of Lesker's STEP (9.0, 4.3, 5.0; the
+        # 3D-viewer mesh read 8.90, 4.25, 4.95), and KF25 follows QF16 as before
         od=42.40, w=16.0, lip_r=11.20, bot_r=16.20, split=2.0, ro_round=1.0, ri_round=0.5,
         ear_top=(13.0, 13.0), hinge=dict(x=24.30, y=7.00, end="round", end_r=6.0, end_c=(24.30, 7.0)),
         bolt_ear=dict(x_end=-32.70, r_top=1.5, r_bot=1.5), slot_h=(1.725, 19.35), slot_b=(3.40, -18.70),
-        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=8.90, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=9.00, t=3.00),
         pivot=(-26.70, -7.00),
-        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.25, neck_y=(-0.301, 3.70),
-                  thread_d=4.95, end_y=32.70, chamfer=0.5),
+        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.30, neck_y=(-0.301, 3.70),
+                  thread_d=5.00, end_y=32.70, chamfer=0.5),
         washer=dict(od=10.0, id=5.5, t=1.0),
         nut=dict(hub=(10.95, 8.95), hub_h=10.0, top=23.5, inner=4.50, top_r=1.0, t=3.5, web_t=1.5, twist=0.0,
                  outer=[(5.27, 1.99), (8.44, 4.97), (11.19, 8.73), (13.23, 13.13), (14.36, 17.96), (14.50, 22.5)])),
@@ -243,10 +247,10 @@ CLAMP = {
         od=52.00, w=16.0, lip_r=15.90, bot_r=21.35, split=1.5, ro_round=1.0, ri_round=0.5,
         ear_top=(12.3, 12.3), hinge=dict(x=30.00, y=7.00, end="round", end_r=5.3, end_c=(30.00, 7.0)),
         bolt_ear=dict(x_end=-38.00, r_top=1.5, r_bot=1.5), slot_h=(1.725, 25.05), slot_b=(3.40, -24.00),
-        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=8.90, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=15.3, link=dict(w=9.00, t=3.00),
         pivot=(-34.00, -7.00),
-        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.25, neck_y=(-0.301, 3.70),
-                  thread_d=4.95, end_y=32.00, chamfer=0.5),
+        bolt=dict(eye_w=6.16, eye_t=6.13, ball=(3.08, -9.20), eye_top=-2.637, neck_d=4.30, neck_y=(-0.301, 3.70),
+                  thread_d=5.00, end_y=32.00, chamfer=0.5),
         washer=dict(od=10.0, id=5.5, t=1.0),
         nut=dict(hub=(10.95, 8.95), hub_h=10.0, top=23.5, inner=4.50, top_r=1.0, t=3.5, web_t=1.5, twist=0.0,
                  outer=[(5.27, 1.99), (8.44, 4.97), (11.19, 8.73), (13.23, 13.13), (14.36, 17.96), (14.50, 22.5)])),
@@ -262,15 +266,17 @@ CLAMP = {
         washer=dict(od=12.88, id=5.18, t=1.015),
         nut=dict(hub=(10.61, 10.61), hub_h=10.033, top=22.984, inner=6.33, top_r=1.52, t=1.524, web_t=None, twist=0.0,
                  outer=[(6.80, 0.50), (10.59, 6.00), (13.47, 12.54), (14.60, 16.88), (14.60, 21.46)])),
-    "KF50": dict(  # Lesker QF50-200-C model (detailed); M6 swing bolt
-        od=91.97, w=20.0, lip_r=31.00, bot_r=40.00, split=2.0, ro_round=0.5, ri_round=0.3,
+    "KF50": dict(  # Lesker QF50-200-C model (detailed); M6 swing bolt. Issue 48: OD, pin holes, bolt neck and
+        # thread and washer take the round values of Lesker's STEP (92.0, 3.4, 5.2, 6.0, 13.0 x 6.4; the 3D-viewer
+        # mesh read 91.97, 3.48, 5.17, 5.97, 12.95 x 6.36)
+        od=92.00, w=20.0, lip_r=31.00, bot_r=40.00, split=2.0, ro_round=0.5, ri_round=0.3,
         ear_top=(17.0, 17.0), hinge=dict(x=48.30, y=8.50, end="round", end_r=8.0, end_c=(47.30, 9.0)),
         bolt_ear=dict(x_end=-57.70, r_top=3.0, r_bot=0.0), slot_h=(1.60, 41.594), slot_b=(3.20, -43.701),
-        pin_d=3.24, hole_d=3.48, pin_len=19.8, link=dict(w=9.50, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=19.8, link=dict(w=9.50, t=3.00),
         pivot=(-50.70, -8.50),
-        bolt=dict(eye_w=6.20, eye_t=6.20, ball=(3.10, -11.50), eye_top=-3.167, neck_d=5.17, neck_y=(-2.301, 6.199),
-                  thread_d=5.97, end_y=41.20, chamfer=0.4),
-        washer=dict(od=12.95, id=6.36, t=1.0),
+        bolt=dict(eye_w=6.20, eye_t=6.20, ball=(3.10, -11.50), eye_top=-3.167, neck_d=5.20, neck_y=(-2.301, 6.199),
+                  thread_d=6.00, end_y=41.20, chamfer=0.4),
+        washer=dict(od=13.00, id=6.40, t=1.0),
         nut=dict(hub=(10.93, 8.71), hub_h=10.0, top=23.5, inner=4.584, top_r=2.0, t=4.5, web_t=None, twist=8.0,
                  outer=[(5.36, 2.00), (8.95, 6.04), (11.90, 11.00), (13.98, 16.63), (14.60, 21.36)])),
 }
@@ -442,9 +448,16 @@ def _wing_nut(size):
     return nut.translate((bx, y0, 0))
 
 
-def clamp_parts(size: str, gap: float = SEAT_GAP) -> dict:
+def clamp_parts(size: str, gap: float = SEAT_GAP, **over) -> dict:
     """The clamp's pieces in the clamp frame: two half rings, hinge link, two hinge pins, pivot pin, swing bolt,
-    washer and wing nut."""
+    washer and wing nut. `over` replaces entries of CLAMP[size] for this call only (a CAD-true variant, issue 48)."""
+    if over:
+        saved = CLAMP[size]
+        CLAMP[size] = dict(saved, **over)
+        try:
+            return clamp_parts(size, gap)
+        finally:
+            CLAMP[size] = saved
     c = CLAMP[size]
     up = _half_ring(size, gap)
     h = c["hinge"]
@@ -456,10 +469,11 @@ def clamp_parts(size: str, gap: float = SEAT_GAP) -> dict:
     return {k: v.rotate((0, 0, 0), (0, 0, 1), -90) for k, v in parts.items()}
 
 
-def clamp(size: str, wall: float | None = None, gap: float = SEAT_GAP):
-    """The whole clamp as one compound in the clamp frame (`wall` is ignored; kept for older callers)."""
+def clamp(size: str, wall: float | None = None, gap: float = SEAT_GAP, **over):
+    """The whole clamp as one compound in the clamp frame (`wall` is ignored; kept for older callers; `over` as in
+    clamp_parts)."""
     sol = []
-    for wp in clamp_parts(size, gap).values():
+    for wp in clamp_parts(size, gap, **over).values():
         sol += list(wp.solids().vals())
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(sol)])
 

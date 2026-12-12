@@ -43,6 +43,8 @@ FILES = [  # (id, url, local path, sha256 first 16)
     ("P8b", "https://web.archive.org/web/20070320031228im_/http://www.cielec.com:80/images/microbalance_closup.jpg",
      "wb/cielec_2007_microbalance_closup.jpg", "8a86d0046200bcfe"),
     ("S15", "https://zaguan.unizar.es/record/106238/files/TESIS-2021-177.pdf", "thesis/TESIS-2021-177.pdf", "c95d2b0b92d81b7b"),
+    ("S16", "https://www.mks.com/mam/celum/celum_assets/resources/isokf.pdf", "kf/mks_isokf.pdf", "8cf8203081a7e159"),
+    ("S17", "https://www.n-c.com/documents/categories/Flanges%20Fittings/NW-10FL.pdf", "kf/norcal_NW-10FL.pdf", "2e3a18bdc6b07339"),
 ]
 PDF_IMAGES = [  # (id, pdf path, page index, image xref, output path)
     ("P9", "media2/2018_05_Univ-of-Aberdeen-Press-Release-for-Website.pdf", 2, 7,

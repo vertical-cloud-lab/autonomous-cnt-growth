@@ -388,7 +388,9 @@ class Layout:
             items.append((s, p["color"], 1.0 if p["role"] == "enclosure" else p["opacity"]))   # open box: opaque
         px, pz = PANEL_XZ
         self.items["panel"] = dict(
-            parts=by_look(items), check={}, M=T((px, self.room_y, pz)) @ RX(90), path=(0.0, -1.0, 0.0),
+            # on its wall-mount feet, whose wall face is 5.461 behind the back (Saginaw's STEP, issue 48)
+            parts=by_look(items), check={}, M=T((px, self.room_y + enc_lib.DATUMS["wall_face"]["origin"][2], pz)) @ RX(90),
+            path=(0.0, -1.0, 0.0),
             drop=OPTION_DROP, kind="safety", label="Safety and control panel, SCE-30H2408LP (door off): E817 and DIN devices",
             short="Safety and control panel", where="room")
 

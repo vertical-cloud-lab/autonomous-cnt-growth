@@ -332,6 +332,97 @@ fidelity:
   mass: "25.6 g modeled (GSO-100; 25.9 g GSO-1K; aluminum 2.70 g/cm3, steel set screws, no cable) vs the specification's round 1 oz (28.35 g): -10 %. The earlier full-height placeholder flexure gave 29.0 g; the round figure does not tell the two apart"
   stiffness_check: "with the webs sized for 1 mV/V, the flexure (circular-notch hinges, Paros and Weisbord) is 32 N/mm (GSO-100) and 573 N/mm (GSO-1K): 0.030 and 0.017 mm at R.O., inside the published 0.004 in. (0.10 mm), which is an upper bound; with the modeled 5.7 g free block it rings at 377 and 1590 Hz against the published 610 and 2000 Hz (0.62 and 0.80). Calibrate the stiffness in place"
   not_faithful: "the flexure's topology is inferred (its webs are sized from the published output, not seen); hole depths of the set screws and pins are guessed; the counterbore is known to pass the top plate (seam at 0.075 in.) but its floor depth (0.120 in.) is scaled from the drawing"
+  # Issue 48 item 3 (cad/library/check_dimensions.py): every dimension D1 prints, and the thread standards, measured on
+  # build("drawing"). D1 (cad_source.drawing) read 2026-12-11, sha256 as recorded; it gives no tolerances, so each is
+  # checked at 0.05 mm. Photo-fitted values (notch, counterbore, pins, cable exit, labels) are not drawing dimensions:
+  # their fits are in `dimensions` above. GSO-1K/part.yaml carries the same checks (the same body).
+  dimension_checks:
+    - name: length (1.350 in.)
+      stated_mm: 34.29
+      tol_mm: 0.05
+      source: "D1, the maker's drawing 'GSO Series, dimensions in inches, GSO-10 through 1000', side view: 1.350; no tolerance given"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[0, 10.4, 8], [34.29, 10.4, 8]]}}
+    - name: width (.900 in.)
+      stated_mm: 22.86
+      tol_mm: 0.05
+      source: "D1 end view: .900; no tolerance given"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[30, 11.43, 8], [30, -11.43, 8]]}}
+      note: "measured on the housing beyond the labels (x 0.76 to 26.16 mm), which stand 0.08 mm proud of both long faces"
+    - name: height (.630 in.)
+      stated_mm: 16.002
+      tol_mm: 0.05
+      source: "D1 side view: .630; no tolerance given"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[20, 5, 0], [20, 5, 16.002]]}}
+      note: "the older copy of the drawing (D2) gives .625 in. (15.875 mm), the photo fits 0.626 +- 0.003 in.; the current drawing's .630 is kept"
+    - name: side wall thickness, +y (.080 TYP)
+      stated_mm: 2.032
+      tol_mm: 0.05
+      source: "D1 end view: .080 TYP; no tolerance given"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[28, 11.43, 8], [28, 9.398, 8]]}}
+    - name: side wall thickness, -y (.080 TYP)
+      stated_mm: 2.032
+      tol_mm: 0.05
+      source: "D1 end view: .080 TYP; no tolerance given"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[28, -11.43, 8], [28, -9.398, 8]]}}
+    - name: top plate thickness (.080 TYP)
+      stated_mm: 2.032
+      tol_mm: 0.05
+      source: "D1 end view: .080 TYP; no tolerance given"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[20, 5, 16.002], [20, 5, 13.97]]}}
+    - name: bottom plate thickness (.080 TYP)
+      stated_mm: 2.032
+      tol_mm: 0.05
+      source: "D1 end view: .080 TYP; no tolerance given"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[20, 5, 0], [20, 5, 2.032]]}}
+      note: "TYP read as covering the separate bottom plate too (its joint line 0.08 in. above the bottom in the photos: features)"
+    - name: bolt-down hole from the cable end (.175 in.)
+      stated_mm: 4.445
+      tol_mm: 0.05
+      source: "D1 top view: .175; no tolerance given"
+      measure: {axis_radius: {near: [6.34365, 0, 1.0], about: [0, 0, 1]}}
+      note: "the frame's origin is on the cable-end face and the hole is on the centerline (y = 0), so its axis's distance from the z axis is its distance from the cable end"
+    - name: bolt-down hole to the load point (1.050 in.)
+      stated_mm: 26.67
+      tol_mm: 0.05
+      source: "D1 top view: 1.050; no tolerance given"
+      measure: {axis_gap: {near: [[6.34365, 0, 1.0], [32.8676, 0, 8.0]]}}
+    - name: load point from the cable end (.175 + 1.050 = 1.225 in.)
+      stated_mm: 31.115
+      tol_mm: 0.05
+      source: "D1 top view: .175 and 1.050, chained (the sum is not printed)"
+      measure: {axis_radius: {near: [32.8676, 0, 8.0], about: [0, 0, 1]}}
+    - name: load point thread, 6-32 UNC major diameter
+      stated_mm: 3.5052
+      tol_mm: 0.05
+      source: "D1 note 'LOAD POINT 6-32 TAPPED THRU'; ASME B1.1, No. 6-32 UNC basic major diameter 0.1380 in."
+      measure: {cyl_d: {near: [32.8676, 0, 8.0], axis: [0, 0, 1]}}
+      note: "the thread form is not modeled; the hole is drawn at the major diameter so a stud does not read as interference (build.py TAP_D)"
+    - name: set screw hole, top +y (No. 4-40 major diameter)
+      stated_mm: 2.8448
+      tol_mm: 0.05
+      source: "ASME B1.1, No. 4-40 UNC basic major diameter 0.1120 in.; the size is read from photos (features: four No. 4-40 socket set screws), not stated by the maker"
+      measure: {cyl_d: {near: [4.445, 8.4074, 14.5], axis: [0, 0, 1]}}
+    - name: set screw hole, bottom -y (No. 4-40 major diameter)
+      stated_mm: 2.8448
+      tol_mm: 0.05
+      source: "ASME B1.1, No. 4-40 UNC basic major diameter 0.1120 in.; size read from photos, as above"
+      measure: {cyl_d: {near: [4.445, -8.4074, 1.0], axis: [0, 0, 1]}}
+    - name: set screw hex socket, top +y (0.050 in.)
+      stated_mm: 1.27
+      tol_mm: 0.05
+      source: "ASME B18.3, hexagon socket set screws, No. 4: socket size 0.050 in. (thread size read from photos, as above)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[4.445, 7.62, 15.4], [4.445, 6.35, 15.4]]}}
+    - name: set screw hex socket, bottom -y (0.050 in.)
+      stated_mm: 1.27
+      tol_mm: 0.05
+      source: "ASME B18.3, hexagon socket set screws, No. 4: socket size 0.050 in. (thread size read from photos, as above)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[4.445, -6.35, 1.4], [4.445, -7.62, 1.4]]}}
+    - name: cable length (10 ft)
+      stated_mm: 3048
+      tol_mm: 0.05
+      source: "D1 note: '10' 4 CONDUCTOR COLOR CODED SHIELDED CABLE SUPPLIED'"
+      represented: false
+      why: "the model draws a 25 mm stub of the cable (build.py CABLE_STUB)"
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

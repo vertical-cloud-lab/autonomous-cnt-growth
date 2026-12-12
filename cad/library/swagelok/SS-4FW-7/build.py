@@ -27,6 +27,7 @@ HEX = (2.75, 9.5)                # body hexes, |z| range (art, +-0.3)
 WAIST_D = 24.0                   # (art, +-0.5)
 FACE = HEX[1] - STOP             # -2.57
 CONE = (6.45, 4.9, 1.55)         # 45 deg cone from the hex face (art)
+ORIFICE = 0.187 * S.IN           # 4.75: the table's orifice, the ports' flow bore (the tube fittings' E 0.19 in. is 4.83)
 AXES = {"inlet": (0, 0, -1), "outlet": (0, 0, 1)}
 
 
@@ -40,7 +41,7 @@ def _body():
 
 
 def drawing(advance: float = 0.0) -> cq.Workplane:
-    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance)
+    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance, bore=ORIFICE)
                                                    for ax in AXES.values()]))
 
 

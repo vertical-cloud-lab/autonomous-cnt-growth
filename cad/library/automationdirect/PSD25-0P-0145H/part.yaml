@@ -69,3 +69,4 @@ datums:
     - 0.0
     - 0.0
     - 1.0
+fidelity_note: "Envelope model (issue 48): the bounding box and the radius profile along the axis (revolved, with the hex) are faithful to AutomationDirect's STEP; the process thread is drawn at its major diameter, and the M12 connector keying, flats and lettering are round or not drawn, so the mating, surface and volume gates fail by design."

@@ -29,12 +29,12 @@ dimensions:
 - name: lip OD
   value_mm: 69.596
   u_mm: 0.01
-  source: Lesker's mesh (Table 1 prints 70 nominal)
+  source: Lesker's DXF (circle 1.370 in. radius) and VacuCAD STEP, plain over the lip's length (issue 48; the viewer mesh had a 0.21 relief beside the web); Table 1 prints 70 nominal
   confidence: high
 - name: lip ID
   value_mm: 66.802
   u_mm: 0.01
-  source: Lesker's mesh and ISO note Table 1 (66.8)
+  source: Lesker's DXF (circle 1.315 in. radius), VacuCAD STEP and ISO note Table 1 (66.8), plain over the lip's length (issue 48; the viewer mesh had lead-in tapers to 66.388)
   confidence: high
 - name: web thickness (the ISO joint's gap)
   value_mm: 3.914
@@ -44,7 +44,7 @@ dimensions:
 - name: outer ring OD
   value_mm: 94.996
   u_mm: 0.01
-  source: Lesker's mesh
+  source: Lesker's DXF (circle 1.870 in. radius) and VacuCAD STEP; a semicircular groove r 0.978 (DXF arc 0.0385 in.) centered on the OD
   confidence: high
 - name: inner web OD and outer ring ID
   value_mm: 75.80, 87.60
@@ -174,6 +174,6 @@ vendor_cad:
   terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
   cache_note: "Downloaded 2026-12-11 (issue 45) in a headed browser signed in with Sterling's lesker.com account, and handed to Sterling encrypted (release vendor-cad-lesker-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build('auto') keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "qf63-savr.stp", sha256: c8faadf726a799353cf782539c7c10a0df7529033c13ede702115fc3126495d3, fidelity_only: "drawn as sold (the O-ring round); the models need the ring installed", to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 90}], translate: [0.0, 0.0, 3.962]}, build_kwargs: {installed: false}}
+    - {file: "qf63-savr.stp", sha256: c8faadf726a799353cf782539c7c10a0df7529033c13ede702115fc3126495d3, fidelity_only: "drawn as sold (the O-ring round) and merged into one solid, the web unbroken under the O-ring; the models need the ring installed and its three pieces", to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 90}], translate: [0.0, 0.0, 3.962]}, build_kwargs: {installed: false, merged: true}}
     - {file: "qf63-savr.dxf", sha256: cc3bc7e3494db52e1da7dbda596bbca713218b5cbe823153034fd0a0926e194c, kind: 2D drawing}
 fidelity_note: "Compared with build(installed=False): Lesker's STEP draws the O-ring round, as sold, where the default build squeezes it. The centering ring and the outer ring match (face sections within 0.3 mm). (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

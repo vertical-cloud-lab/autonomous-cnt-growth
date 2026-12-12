@@ -115,8 +115,12 @@ def key_dims():
             model = k.get("model", k.get("drawing"))
             ref = k.get("reference", k.get("vendor"))
             rows.append((rel, k.get("name"), model, ref, k.get("difference", "")))
-        for k in y.get("fidelity") or []:
-            rows.append((rel, k.get("feature"), k.get("model"), k.get("reference"), ""))
+        fid = y.get("fidelity") or []
+        if isinstance(fid, dict):          # issue 48: the old rows sit under fidelity.checks, beside dimension_checks
+            fid = fid.get("checks") or []
+        for k in fid:
+            if isinstance(k, dict):
+                rows.append((rel, k.get("feature"), k.get("model"), k.get("reference"), ""))
     return rows
 
 

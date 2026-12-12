@@ -8,8 +8,8 @@ uncertainty and confidence is in part.yaml and the method in RECONSTRUCTION.md. 
 a login, so it is not used: a person can save it in cad/vendor-cache/kurt-j-lesker/ASVQF25-24DC/, list it in
 part.yaml `vendor_cad.files` (file and sha256), and build() will return it instead.
 
-Frame (mm): axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70 facing +x, its axis at
-z = 70; hex flats face +-x (side port on +x, solenoid over -x), corners on +-y; bonnet boss top at z = 144.
+Frame (mm): axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70.104 facing +x, its axis at
+z = 70.104; hex flats face +-x (side port on +x, solenoid over -x), corners on +-y; bonnet boss top at z = 144.272.
 """
 import math
 import sys
@@ -24,14 +24,17 @@ import libcad  # noqa: E402
 
 VENDOR, PN = "kurt-j-lesker", "ASVQF25-24DC"
 
-# ---- stated on Lesker's drawing (in. and mm) ----
-A = 70.0                       # side-port face to the main axis, and side-port axis above the axial face (2.76 in.)
-BODY_H = 74.0                  # side-port axis to the top of the bonnet boss (2.92 in.)
-HEAD_H = 33.0                  # bonnet boss top to the top of the solenoid (1.29 in.)
-HEX_AF = 94.0                  # 2 x 47 mm, flat to axis (1.85 in.)
-HEX_AC = 108.0                 # stated across corners (4.27 in.); a regular 94 mm hexagon gives 108.5
-SOL_REACH = 31.0               # solenoid connector beyond the -x flat (1.20 in.)
-TOP = A + BODY_H               # 144.0
+# ---- stated on Lesker's drawing (in. and mm). The inch is its primary unit: five of its six mm labels are the inch
+# values rounded to whole mm (2.92 in. reads 74, 1.29 in. 33, 4.27 in. 108), so the model takes the inch values
+# (issue 48; it took the mm labels before, up to 0.46 mm off) ----
+A = 70.104                     # side-port face to the main axis, and side-port axis above the axial face (2.76 in.)
+BODY_H = 74.168                # side-port axis to the top of the bonnet boss (2.92 in.)
+HEAD_H = 32.766                # bonnet boss top to the top of the solenoid (1.29 in.)
+HEX_AF = 93.98                 # 2 x 46.99, flat to axis (1.85 in.)
+HEX_AC = 108.458               # across corners (4.27 in.): a regular 93.98 hexagon is 108.519, so the corners carry a
+HEX_CH = HEX_AF / math.cos(math.pi / 6) - HEX_AC   # 0.061 mm chamfer (a chamfer of leg c takes c off the width)
+SOL_REACH = 30.48              # solenoid connector beyond the -x flat (1.20 in.; its mm label, 31, is not 1.20 in.)
+TOP = A + BODY_H               # 144.272
 
 # ---- fitted to two frames of MKS's service video (run 13; uncertainties in part.yaml) ----
 BODY_Z0, BODY_Z1 = 22.5, 102.1        # extruded hex body
@@ -60,7 +63,7 @@ STROKE = 10.0                                                          # lift fr
 
 # ---- solenoid assembly (Lesker's drawing at about 5.45 px/mm; the video unit has its coil removed) ----
 SOL = dict(coil_x=(-53.4, -20.9), coil_z=(144.9, 174.3), coil_w=29.0,
-           din_x=(-78.0, -53.4), din_z=(146.2, 172.0), din_w=27.0,
+           din_x=(-(HEX_AF / 2 + SOL_REACH), -53.4), din_z=(146.2, 172.0), din_w=27.0,
            bump_x=(-47.5, -37.2), bump_top=TOP + HEAD_H,
            tube_x=(-20.9, 0.0), tube_z=159.0, tube_d=12.0,
            elbow_x=14.0, elbow_d=10.0, elbow_top=164.0,
@@ -208,12 +211,12 @@ def reconstruction(part: str = "all", actuator_at: float = 0.0) -> cq.Workplane:
     if part == "actuator":
         return cq.Workplane("XY").newObject([a.val() for a in _actuator(actuator_pose(actuator_at))])
     rc = HEX_AF / math.sqrt(3)
-    body = _hex(BODY_Z0, BODY_Z1).edges("|Z").chamfer(0.25)
+    body = _hex(BODY_Z0, BODY_Z1).edges("|Z").chamfer(HEX_CH)
     sd = SADDLE                                # the extrusion's +x boss, full length
     body = body.union(cq.Workplane("XY").box(HEX_AF / 2 - sd["x0"], sd["w"], BODY_Z1 - BODY_Z0)
                       .translate(((HEX_AF / 2 + sd["x0"]) / 2, 0, (BODY_Z0 + BODY_Z1) / 2)).edges("|Z").chamfer(0.25))
     bon_z1 = BODY_Z1 + BONNET_T
-    bonnet = _hex(BODY_Z1, bon_z1).edges("|Z").chamfer(0.25)
+    bonnet = _hex(BODY_Z1, bon_z1).edges("|Z").chamfer(HEX_CH)
     cone = cq.Workplane("XY").workplane(offset=bon_z1 - 0.01).circle(CONE["d0"] / 2).workplane(
         offset=CONE["z1"] - bon_z1 + 0.01).circle(CONE["d1"] / 2).loft()
     boss = cq.Workplane("XY").circle(CONE["d1"] / 2).extrude(TOP - CONE["z1"] + 0.01).translate((0, 0, CONE["z1"] - 0.01))

@@ -53,7 +53,15 @@ CONN_FACE_D = 15.85                      # connector face (outer rim) diameter (
 # 33.3 mm apart). The silhouette fit against SAM 2.1's mask, constrained to clear the +X fitting that hides the
 # flange's right side, gives t = 0.28 (recon/results/nw10_silhouette.json).
 NW_XY = (21.74, 8.67)                    # (+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across it)
-Z_NW_TOP, NW_RIM = -51.75, 3.28          # flange top (+-7 along the ray) and rim thickness (+-1, back-projection)
+Z_NW_SEAL = -51.75 - 3.28                # sealing face (the vacuum_port datum): where the fit put it, flange top -51.75
+                                         # (+-7 along the ray) less its back-projected rim 3.28 (+-1)
+# ISO-KF NW10 flange (MKS ISO-KF data sheet, Figure 1, NW 10: rim .12 in. (3), back taper 15 deg from the face plane,
+# face counterbore .48 in. (12) x .10 in. (2.5) deep for the centering ring); the rim and taper drawn until issue 48
+# were the photo fit's 3.28 and a guessed 33 deg (4.2 mm rise), the counterbore a guessed 15 x 0.5
+NW_RIM = 3.0
+NW_TAPER = 15.0
+NW_CB_D, NW_CB_DEPTH = 12.0, 2.5
+Z_NW_TOP = Z_NW_SEAL + NW_RIM            # flange top (rim back), -52.03: the sealing face stays put
 NW_TUBE_D = 13.3                         # (+-1; from the tube-to-flange width ratio 0.444)
 # S35 male fittings (P1 limb and arc fit at the final scale, scale.json "fittings")
 Z_JUNCTION, R_BALL = -38.15, 15.99       # cone-to-body junction height and body radius (+-0.4, +-0.4)
@@ -219,9 +227,10 @@ def s35_fitting(x: float) -> dict[str, cq.Workplane]:
 
 def nw10_port() -> cq.Workplane:
     z_seal = Z_NW_TOP - NW_RIM
-    prof = [(NW10_BORE / 2, 0.0), (10.0, 0.0), (10.0, -3.0), (NW_TUBE_D / 2, -3.0), (NW_TUBE_D / 2, Z_NW_TOP + 4.2),
-            (8.6, Z_NW_TOP + 4.2), (NW10_OD / 2, Z_NW_TOP), (NW10_OD / 2, z_seal), (NW10_BORE / 2 + 2.5, z_seal),
-            (NW10_BORE / 2 + 2.5, z_seal + 0.5), (NW10_BORE / 2, z_seal + 0.5)]
+    z_back = Z_NW_TOP + (NW10_OD / 2 - 8.6) * math.tan(math.radians(NW_TAPER))   # the 15 deg taper ends at r 8.6
+    prof = [(NW10_BORE / 2, 0.0), (10.0, 0.0), (10.0, -3.0), (NW_TUBE_D / 2, -3.0), (NW_TUBE_D / 2, z_back),
+            (8.6, z_back), (NW10_OD / 2, Z_NW_TOP), (NW10_OD / 2, z_seal), (NW_CB_D / 2, z_seal),
+            (NW_CB_D / 2, z_seal + NW_CB_DEPTH), (NW10_BORE / 2, z_seal + NW_CB_DEPTH)]
     return L.revolve_profile(prof).translate((NW_XY[0], NW_XY[1], 0))
 
 

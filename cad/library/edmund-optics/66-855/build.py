@@ -1,8 +1,10 @@
-"""Edmund Optics #66-855, 24 V power supply with tinned leads (USA), for the #73-830 backlight.
+"""Edmund Optics #66-855 (Advanced Illumination PS24-TL), 24 V power supply with tinned leads (USA), for the #73-830 backlight.
 
-Envelope only: Edmund's spec sheet gives no dimensions on the page (2026-12-10); a 24 V wall-plug
-adapter body is drawn 60 x 45 x 35 mm (agent-assumed) with a 1.8 m lead not modeled. Not placed in
-the in-situ model (it sits in the controls enclosure or on the bench).
+Envelope of the desktop supply's body from Advanced Illumination's PS24-TL datasheet (Edmund document 525877, p. 2,
+Mechanical Specs, inches [mm]): 3.73 x 2.11 x 1.22 in. [94.66 x 53.60 x 31.00 mm]. The detachable US AC cord and the
+tinned DC lead are not modeled. Until issue 48 this was an agent-assumed 60 x 45 x 35 wall-plug body with blades;
+the datasheet shows a brick with a separate cord. Not placed in the in-situ model (it sits in the controls
+enclosure or on the bench).
 """
 from __future__ import annotations
 
@@ -13,12 +15,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import libcad as L  # noqa: E402
 
+BODY_L, BODY_W, BODY_H = 94.66, 53.60, 31.00   # PS24-TL datasheet p. 2, the bracketed mm values
+
 DATUMS = {"base": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0)}}
 
 
 def drawing():
-    body = L.box(-30.0, 30.0, -22.5, 22.5, 0.0, 35.0)
-    return body.union(L.box(-8.0, 8.0, -3.0, 3.0, 35.0, 52.0))   # US blades (envelope)
+    return L.box(-BODY_L / 2, BODY_L / 2, -BODY_W / 2, BODY_W / 2, 0.0, BODY_H)
 
 
 def build(source: str = "auto"):

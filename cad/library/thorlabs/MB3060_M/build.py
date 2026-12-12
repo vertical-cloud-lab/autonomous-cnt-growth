@@ -11,11 +11,13 @@ y along the 300 mm width. Tap (i, j), i = 0..23, j = 0..11, is at x = -287.5 + 2
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "MB3060_M" / "6281-e0w.step"
 
@@ -23,6 +25,8 @@ LX, LY, T = 600.0, 300.0, 12.7          # drawing, high
 PITCH, EDGE = 25.0, 12.5                # drawing, high
 NX, NY = 24, 12                         # drawing: 288 taps, high
 R_CORNER = 3.0                          # drawing, high
+CSK_D, EDGE_CH, CB_CH_D = 7.0, 0.3, 11.5   # STEP (issue 48): tap countersinks 1.0 x 45 deg both faces, 0.3 x 45 deg on
+                                        # the top and bottom edges, counterbores chamfered to 11.5; high
 D_TAP = 5.0                             # MB3030/M STEP (same family), medium
 D_CB, CB_DEPTH, D_CLR = 11.0, 6.2, 6.6  # MB3030/M STEP (same family), medium
 CBORES = [(-275.0, -125.0), (-275.0, 125.0), (275.0, -125.0), (275.0, 125.0), (0.0, 0.0)]  # drawing 550 / 275 / 250 / 125; the fifth at the center (STEP)
@@ -35,13 +39,31 @@ def tap(i: int, j: int) -> tuple[float, float]:
     return (X0 + PITCH * i, Y0 + PITCH * j)
 
 
+def _hole_tool(d: float, csk_d: float, d2: float | None = None, z_cb: float | None = None) -> cq.Solid:
+    """A through hole at the origin from z = 0 down to -T with 45 deg countersinks to csk_d at both faces (the taps,
+    Thorlabs' STEP, issue 48), or with d2 and z_cb: a counterbore d down to z_cb, chamfered csk_d at the top, then d2."""
+    import libcad as _L
+    if z_cb is None:
+        c = (csk_d - d) / 2
+        pts = [(0, 1), (csk_d / 2 + 1, 1), (csk_d / 2 + 1, 0), (csk_d / 2, 0), (d / 2, -c), (d / 2, -T + c),
+               (csk_d / 2, -T), (csk_d / 2 + 1, -T), (csk_d / 2 + 1, -T - 1), (0, -T - 1)]
+    else:
+        c = (csk_d - d) / 2
+        pts = [(0, 1), (csk_d / 2 + 1, 1), (csk_d / 2 + 1, 0), (csk_d / 2, 0), (d / 2, -c), (d / 2, z_cb), (d2 / 2, z_cb),
+               (d2 / 2, -T - 1), (0, -T - 1)]
+    return _L.revolve_profile(pts).val()
+
+
+def _cut_at(plate, tool: cq.Solid, points):
+    return plate.cut(cq.Workplane("XY").newObject([cq.Compound.makeCompound([tool.moved(cq.Location(cq.Vector(x, y, 0)))
+                                                                               for x, y in points])]))
+
+
 def own():
     plate = cq.Workplane("XY").rect(LX, LY).extrude(-T).edges("|Z").fillet(R_CORNER)
-    top = cq.Workplane("XY")
-    plate = plate.cut(top.pushPoints(TAPS).circle(D_TAP / 2).extrude(-T))
-    plate = plate.cut(top.pushPoints(CBORES).circle(D_CB / 2).extrude(-CB_DEPTH))
-    plate = plate.cut(top.pushPoints(CBORES).circle(D_CLR / 2).extrude(-T))
-    return plate
+    plate = plate.faces(">Z").chamfer(EDGE_CH).faces("<Z").chamfer(EDGE_CH)
+    plate = _cut_at(plate, _hole_tool(D_TAP, CSK_D), TAPS)
+    return _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
 
 
 def vendor():
@@ -66,9 +88,11 @@ def vendor():
 
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor()
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")

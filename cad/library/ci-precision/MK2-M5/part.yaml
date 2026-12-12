@@ -66,6 +66,16 @@ sources:
     (so the NW10 is a purge inlet in that lab); 5 g sample, 500 mg maximum imbalance, 0.1 ug. Fig. II-3 is CI''s covered-head photo; Fig. II-4
     is P7 at 1.33x with the same aspect as CI''s copy (an affine fit over 277 SIFT matches gives y/x 1.0024 +- 0.0004, check_p7_aspect.py), so
     P7 is not stretched; Fig. II-5 is a schematic, not to scale (its plate is 2.5x the hang-down spacing; the head''s is 2.1x)'
+- id: S16
+  what: MKS 'Series 31 ISO-KF Fittings' data sheet (Series 31_05/25, 28 pages), p. 2, Figure 1 'ISO-KF Flange Dimensions' (read 2026-12-11)
+  url: https://www.mks.com/mam/celum/celum_assets/resources/isokf.pdf
+  gives: 'the ISO interface dimensions of the NW 10 ISO-KF flange (S11''s ''Edwards NW10 flange''): OD 1.18 in. (30), rim .12 (3), back taper
+    15 deg, face counterbore .48 (12) diameter and .10 (2.5) deep; p. 3: the NW 10 flange uses the same basic flange and clamp as the NW 16'
+- id: S17
+  what: Nor-Cal Products NW-10FL drawing (NC0721A), p. 2 (read 2026-12-11)
+  url: https://www.n-c.com/documents/categories/Flanges%20Fittings/NW-10FL.pdf
+  gives: 'a second NW 10 ISO-KF drawing (DIN 28403 and ISO 2861): flange OD 1.18 in., back taper 15 deg; its bore (0.380 in.) belongs to Nor-Cal''s
+    tube, not to the standard'
 - id: P1
   what: Covered head from the front left and slightly above, underside visible (right half of a two-photo composite with the DISBAL)
   url: https://www.ciprecision.com/wp-content/uploads/2018/04/RM-kit-pic-1.jpg
@@ -343,11 +353,21 @@ fitted_dimensions:
   uncertainty_mm: see X
   source: fit_nw10_silhouette.py
   confidence: low
-- name: NW10 flange top below the mounting face
-  value_mm: 51.75
+- name: NW10 sealing face below the mounting face
+  value_mm: 55.03
   uncertainty_mm: +-7 (along the ray)
-  source: fit_nw10_silhouette.py
+  source: 'fit_nw10_silhouette.py: flange top 51.75 plus the 3.28 rim back-projected in P1 (the vacuum_port datum)'
   confidence: low
+- name: NW10 rim thickness (flange top 52.03 below the mounting face)
+  value_mm: 3.0
+  uncertainty_mm: 0.0
+  source: 'ISO-KF NW 10: MKS ISO-KF data sheet Figure 1, .12 in. (3); P1''s back-projection gave 3.28 +-1'
+  confidence: high (standard)
+- name: NW10 face counterbore (centering-ring seat) diameter
+  value_mm: 12.0
+  uncertainty_mm: 0.0
+  source: 'ISO-KF NW 10: MKS ISO-KF data sheet Figure 1, .48 in. (12), 2.5 (.10 in.) deep; not visible in the photos'
+  confidence: high (standard)
 - name: NW10 tube outer diameter
   value_mm: 13.3
   uncertainty_mm: 1.0
@@ -739,6 +759,124 @@ fidelity:
     along one camera ray'
   silhouettes: P1 IoU 0.9736 (cover 0.9942), P2 0.9712, P8 (cover off) 0.9488, P7 movement 0.9516 and beam 0.9448
   self_check: 'recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact'
+  dimension_checks:
+  - name: hang-down spacing (two arms of radius 40)
+    stated_mm: 80.0
+    tol_mm: 0.05
+    source: 'S11 (CI datasheet DataRM V1.0 Aug12), as transcribed in part.yaml sources: ''ARM RADIUS 40 mm'''
+    measure:
+      axis_gap:
+        near:
+        - - 55.64
+          - -18.29
+          - -43.4
+        - - -56.34
+          - -18.29
+          - -43.4
+        axis:
+        - 0
+        - 0
+        - 1
+  - name: NW10 flange outer diameter
+    stated_mm: 30.0
+    tol_mm: 0.05
+    source: 'S11 (CI datasheet DataRM V1.0 Aug12), as transcribed in part.yaml sources: ''Edwards NW10 flange fitting''; S16 (MKS Series 31 ISO-KF
+      Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF: 1.18 in. (30); S17 (Nor-Cal NW-10FL) Dim A 1.18 in.'
+    note: 'metric flange (ISO 2861, DIN 28403): the drawing''s mm value; 1.18 in. is 29.97'
+    measure:
+      cyl_d:
+        near:
+        - 36.74
+        - 8.67
+        - -53.53
+        axis:
+        - 0
+        - 0
+        - 1
+  - name: NW10 rim thickness (sealing face to the start of the back taper)
+    stated_mm: 3.0
+    tol_mm: 0.05
+    source: 'S16 (MKS Series 31 ISO-KF Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF: .12 in. (3)'
+    note: 'metric flange (ISO 2861, DIN 28403): the drawing''s mm value; .12 in. is 3.05 (Lesker''s KF meshes: 3.048, kurt-j-lesker/_kf.py RIM).
+      Measured as the height of the flange''s OD cylinder in a sliver at r 14.99 to 15.01, where the taper adds 0.003'
+    measure:
+      bbox:
+        axis: z
+        region:
+        - 36.73
+        - 36.75
+        - 8.62
+        - 8.72
+        - -60.03
+        - -45.03
+  - name: NW10 back taper, 15 deg from the face plane (cone included angle 150 deg)
+    stated_mm: 150.0
+    tol_mm: 0.05
+    source: 'S16 (MKS Series 31 ISO-KF Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF: 15 deg; S17 (Nor-Cal NW-10FL, NC0721A, p. 2):
+      15 deg'
+    note: 'degrees, not mm: cone_angle gives the cone''s included angle, 180 - 2 x 15'
+    measure:
+      cone_angle:
+        near:
+        - 33.54
+        - 8.67
+        - -51.173
+  - name: NW10 face counterbore (centering-ring seat) diameter
+    stated_mm: 12.0
+    tol_mm: 0.05
+    source: 'S16 (MKS Series 31 ISO-KF Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF: .48 in. (12)'
+    note: 'metric flange (ISO 2861, DIN 28403): the drawing''s mm value; .48 in. is 12.19'
+    measure:
+      cyl_d:
+        near:
+        - 27.74
+        - 8.67
+        - -53.78
+        axis:
+        - 0
+        - 0
+        - 1
+  - name: NW10 face counterbore depth
+    stated_mm: 2.5
+    tol_mm: 0.05
+    source: 'S16 (MKS Series 31 ISO-KF Fittings, Series 31_05/25) p. 2, Figure 1, NW 10 ISO-KF: .10 in. (2.5)'
+    note: 'metric flange (ISO 2861, DIN 28403): the drawing''s mm value; .10 in. is 2.54 (Lesker''s KF16 meshes: 2.667, _kf.py CB_DEPTH)'
+    measure:
+      plane_gap:
+        normal:
+        - 0
+        - 0
+        - 1
+        near:
+        - - 31.74
+          - 8.67
+          - -55.03
+        - - 27.24
+          - 8.67
+          - -52.53
+  - name: NW10 bore (DN 10)
+    stated_mm: 10.0
+    tol_mm: 0.05
+    source: ISO 2861 nominal size DN 10 (S11 'NW10'), as transcribed in part.yaml fitted_dimensions
+    note: 'a nominal bore: S16 gives none for NW 10, and real stubs follow their tube (S17''s NW-10FL: 0.380 in., 9.65)'
+    measure:
+      cyl_d:
+        near:
+        - 26.74
+        - 8.67
+        - -27.0
+        axis:
+        - 0
+        - 0
+        - 1
+  - name: S35 socket sphere (seat) diameter
+    stated_mm: 35.0
+    tol_mm: 0.05
+    source: 'S11 (CI datasheet DataRM V1.0 Aug12), as transcribed in part.yaml sources: ''S35 greaseless O-ring joint'''
+    note: 'the glass socket is the user''s (S2) and not modeled: build.py''s S35_R only places the sample_s35_seat and counter_s35_seat datums,
+      so the number is checked as stated'
+    measure:
+      value: 35.0
 guessed:
 - cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts pass through it)
 - the block toes over the ring's flange (stepped in P7, depth not seen)

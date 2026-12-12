@@ -27,7 +27,7 @@ import libcad  # noqa: E402
 VENDOR, PN = "kurt-j-lesker", "KJL275808"
 
 # ---- published (KJLC 275i manual, section 1.3) ----
-L = 104.7            # display face to tube end, 4.12 in.
+L = 4.12 * 25.4       # display face to tube end, 4.12 in. (104.648; was 104.7, 0.052 long: issue 48 dimension check)
 D_HEAD = 48.3        # display head, 1.9 in. (stated to 0.1 in.; the photo fit gives 47.9 +/- 0.6)
 D_TUBE = 29.0        # sensor tube, 1.14 in.
 A_KF40 = 33.0        # tube bottom to the KF40 sealing face, 1.30 in. (NW40KF row of the fitting table)

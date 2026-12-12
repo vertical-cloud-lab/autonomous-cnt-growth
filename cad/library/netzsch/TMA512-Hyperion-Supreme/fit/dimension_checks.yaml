@@ -1,0 +1,49 @@
+# Published dimensions of the TMA 512 Hyperion Supreme, checked on build("drawing") (the closed Supreme, SiC furnace
+# over the sample, steel furnace parked, no H2Secure box) by cad/library/check_dimensions.py (issue 48, item 3).
+# Hand-written; fit/make_part_yaml.py copies this list into part.yaml under fidelity.dimension_checks. Instrument frame
+# as in build.py (x right seen from the front, y back from the front face, z up from the bench). NETZSCH publishes no
+# drawing or site-preparation sheet; its only dimensions are S3's W x D x H and S1's accessory sizes, with no
+# tolerance, so every check uses 0.05 mm. S1 and S3 were re-read 2026-12-11 (sha256 as in sources).
+dimension_checks:
+  - name: body width (W)
+    stated_mm: 600.0
+    tol_mm: 0.05
+    source: "S3: NETZSCH Japan, TMA Series brochure (2026-07, Japanese), p. 25 TMA 512 Select/Supreme specifications
+      table, dimensions (W x D x H) 600 mm x 600 mm x 650 mm"
+    note: "Taken as the white body's side faces; the KF port (to x = -330) and the side buttons stick out on the left
+      (datum footprint)."
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-300, 300, 200], [300, 300, 200]]}}
+  - name: body depth (D)
+    stated_mm: 600.0
+    tol_mm: 0.05
+    source: "S3 p. 25 specifications table: W x D x H 600 mm x 600 mm x 650 mm"
+    note: "Taken as the front panels to the back face; the bezel stands 4.3 mm in front (datum footprint)."
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[200, 0, 100], [200, 600, 150]]}}
+  - name: overall height (H), furnace closed
+    stated_mm: 650.0
+    tol_mm: 0.05
+    source: "S3 p. 25 specifications table: W x D x H 600 mm x 600 mm x 650 mm"
+    note: "Known conflict, kept as published (part.yaml height_conflict). S3 does not say what H is measured to. At
+      the published 600 mm width the heights fitted in four views put the highest point (hoist cap, SiC cap knob) at
+      686.6 mm, 5.6 % over; from the plinth's underside, without the 27.1 mm leveling feet, it is 659.5 (the likeliest
+      reading, 1.5 % over); on the unit in NETZSCH's videos (config 'video', smaller caps) 683.7, or 656.6 from the
+      plinth. The furnace's top ring is at 602.3. build.py checks only that 650 lies between the top ring and the
+      highest point. The model is not rescaled to 650: that would contradict every fitted view, and the screen
+      cross-check reads the width as 580 to 585, not less. NETZSCH's site-preparation sheet would settle it (needed)."
+    measure: {bbox: z}
+  - name: expansion pushrod diameter (fused silica, flat tip)
+    stated_mm: 4.0
+    tol_mm: 0.05
+    source: "S1: NETZSCH brochure TMA 512 Hyperion Series (English, 0426), p. 7 accessories: fused silica
+      expansion/compression pushrod with flat tip, dia 4 mm"
+    note: "Measured on the rod. The model's dark tip (dia 7, 6 mm above the holder's rim) is read from S5 7:50; S1
+      does not say whether its 4 mm is the rod or the tip, nor which tip the video unit carries."
+    measure: {cyl_d: {near: [-85.2, 253.9, 490.0], axis: [0, 0, 1]}}
+  - name: KF25 flange outer diameter (left-side port)
+    stated_mm: 40.0
+    tol_mm: 0.05
+    source: "ISO 2861 (DIN 28403) KF25 flange outer diameter 40 mm; KF25 is fit/v7_port.py's reading of the clamp ring
+      (54.8 +- 1.3 mm, V7); NETZSCH states no port size"
+    represented: false
+    why: "Inside the clamp: the model draws the wing-nut clamp ring around the flange and blank as one dia 54.8
+      cylinder."

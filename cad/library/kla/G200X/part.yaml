@@ -64,7 +64,7 @@ sources:
   - id: S5
     what: "Agilent G200 site-preparation guide (secondhand copy attached to a public ResearchGate Q&A thread, file nano6.pdf)"
     url: "not linked: the copy sits behind a captcha for the runner and the lab Pi; read only as search-engine snippets (2026-12-10)"
-    used: "assembled cabinet 32 in (813 mm) wide and 70 in (1778 mm) tall; 102 in (2591 mm) of ceiling to open the top fully; three crates, about 1,100 lb"
+    used: "assembled cabinet 32 in (812.8 mm) wide and 70 in (1778 mm) tall; 102 in (2591 mm) of ceiling to open the top fully; three crates, about 1,100 lb"
     confidence: "medium for the width (matches the camera fit's proportions); the 70 in height does not match the G200X (see conflicts)"
   - id: S6
     what: "Agilent G200 pre-install information, as summarized by search snippets; Unitest G200 brochure (4 pages)"
@@ -78,7 +78,7 @@ sources:
   - id: S13
     what: "Minus K BM-8 bench-top platform specification, as listed by Findlight (search snippet)"
     url: https://www.findlight.net/opto-mechanics/optical-tables/vibration-isolation/bm-8-negative-stiffness-bench-top-vibration-isolation-platform
-    used: "18 in W x 20 in D x 4.6 in H (457 x 508 x 117 mm), 40 lb (16 kg); the BM-6 listing on DirectIndustry shows the same footprint"
+    used: "18 in W x 20 in D x 4.6 in H (457.2 x 508.0 x 116.84 mm), 40 lb (16 kg); the BM-6 listing on DirectIndustry shows the same footprint"
     confidence: "medium: one listing, and the OEM BM-8 inside the G200X may differ"
   - id: S8
     what: "Agilent G200 frame image (marketing render reused on the UKAEA facility page)"
@@ -139,7 +139,7 @@ key_dimensions:
   # *_with_scale add W's own 0.70 % (the isolator cross-check), common to every length and position.
   # Generated from fit/dimensions.yaml; confidence: high if pct <= half the target, medium if within it, low if not.
   width_W: {value: 813.0, uncertainty: 5.73, pct: 0.71, target_pct: 1, class: envelope, source: 'input: G200 site guide, 32 in (S5); see width_check_from_isolator; uncertainty from the isolator cross-check',
-    confidence: medium}
+    confidence: medium, note: 'the fit ran at 813.0 (32 in rounded); build.py draws 812.8, 32 in exactly (issue 48 dimension check), so the fitted lengths are 0.025 % large at that scale, inside its 0.71 %; not refit'}
   width_check_from_isolator: {value: 812.84, uncertainty: 5.73, pct: 0.71, target_pct: 1, class: envelope, source: 'W implied by the BM-8 catalog width (457 mm, S13) and the measured isolator/cabinet ratio',
     confidence: medium}
   depth_D: {value: 885.07, uncertainty: 16.23, pct: 1.83, target_pct: 1, class: envelope, uncertainty_with_scale: 17.39, pct_with_scale: 1.96, source: joint fit, confidence: low, note: 'KLA''s renders disagree:
@@ -290,14 +290,14 @@ datums:
     axis: [0, 0, 1]
     note: center of the lower cabinet's front face, on the floor
   footprint:
-    box: [-406.5, 406.5, 0, 885.1, 0, 0]
+    box: [-406.4, 406.4, 0, 885.1, 0, 0]
     note: outer footprint of the cabinet
   feet:
     points:
-    - [-356.5, 50, 0]
-    - [356.5, 50, 0]
-    - [-356.5, 835.1, 0]
-    - [356.5, 835.1, 0]
+    - [-356.4, 50, 0]
+    - [356.4, 50, 0]
+    - [-356.4, 835.1, 0]
+    - [356.4, 835.1, 0]
   overall_height_closed: {value: 1624.2, note: 'top of the hinge knuckles, lid closed'}
   lid_swing_peak: {value: 2671.0, at_deg: 110.0, rendered: 2338.9, note: highest point of the lid with its handle and fittings}
   lid_hinge_axis:
@@ -307,25 +307,25 @@ datums:
     max_deg_assumed: 110.0
     note: positive rotation lifts the front edge; open_deg is the angle in KLA's render
   door_hinge_axis:
-    point: [-406.5, 0, 0]
+    point: [-406.4, 0, 0]
     axis: [0, 0, 1]
     note: door swings to the operator's left, radius about 800 mm
   loading_opening:
     plane_y: 17.5
-    box: [-338.7, 338.7, 17.5, 17.5, 887.0, 1943.8]
+    box: [-338.6, 338.6, 17.5, 17.5, 887.0, 1943.8]
     note: 'front of the isolation enclosure with the lid at the rendered angle: open over the inner width between the 67.8 mm side walls,
       from the enclosure floor to the lid''s lowest point above the front plane; the sides are open in front of the walls'' split edges;
       nothing is open with the lid down'
   split_line_left:
-    from: [-406.5, 197.1, 887.0]
-    to: [-406.5, 795.2, 1431.9]
+    from: [-406.4, 197.1, 887.0]
+    to: [-406.4, 795.2, 1431.9]
     note: lower edge of the lid's side panel (closed); the panel laps the fixed wall's rebate above it
   split_line_right:
-    from: [406.5, 197.1, 887.0]
-    to: [406.5, 795.2, 1431.9]
+    from: [406.4, 197.1, 887.0]
+    to: [406.4, 795.2, 1431.9]
   wall_split_edge_right:
-    from: [406.5, 92.8, 1007.3]
-    to: [406.5, 795.2, 1489.7]
+    from: [406.4, 92.8, 1007.3]
+    to: [406.4, 795.2, 1489.7]
     note: top edge of the fixed side wall (67.8 mm thick), seen with the lid up; mirrored at -x
   arch_opening:
     box: [-289.35, 272.35, 330.6, 690.6, 1032.4, 1248.8]
@@ -404,6 +404,53 @@ fidelity:
     (3.44 % vs 2 %); tile_border (4.72 % vs 2 %); window_height (5.11 % vs 2 %). With W''s own 0.70 % scale added, these also go over:
     . The two items the task named are fixed: the open lid (4 % before) now fits S1 at 80.0 +- 0.24 deg with IoU 0.992 above the hinge,
     and the isolator height (6 % before) is 105.37 +- 1.75 mm (1.66 %).'
+  # Issue 48, item 3: the published dimensions, checked on build("drawing") (lid closed) by check_dimensions.py.
+  # KLA publishes no drawing or envelope for the G200X (S1, S3, S4 and S6 read 2026-12-11: none). Not listed:
+  # S5's 102 in (2590.8 mm) of ceiling to open the G200's top fully, a site figure for the earlier cabinet, not a
+  # dimension of this one (conflicts.ceiling), and the fitted proportions in key_dimensions, which no document states.
+  dimension_checks:
+    - name: assembled cabinet width (32 in), lid closed
+      stated_mm: 812.8
+      tol_mm: 0.05
+      source: "S5, Agilent G200 site-preparation guide (nano6.pdf): 'assembled cabinet 32 in wide', as transcribed in part.yaml sources (search snippet; the copy sits behind a captcha)"
+      measure: {bbox: x}
+      note: "the G200's cabinet, which the G200X fit takes as its only scale; the isolator's catalog width confirms it to 0.71 %. build.py drew 813.0 (32 in rounded); now 812.8 (issue 48)"
+    - name: assembled cabinet height (70 in), G200
+      stated_mm: 1778.0
+      tol_mm: 0.05
+      source: "S5, Agilent G200 site-preparation guide: 'assembled cabinet ... 70 in tall', as transcribed in part.yaml sources"
+      note: "Known conflict, left failing: S5 describes the earlier Agilent G200 cabinet; the G200X has a new cabinet (why_this_model) and the joint fit gives 1602.2 mm to its top, 1624.2 with the hinge knuckles (conflicts.height), so the model draws the fit. The width check above takes its 32 in from the same S5."
+      measure: {bbox: z}
+    - name: isolator width (Minus K BM-8, 18 in)
+      stated_mm: 457.2
+      tol_mm: 0.05
+      source: "S13, Minus K BM-8 bench-top platform specification (Findlight listing): 18 in W, as transcribed in part.yaml sources"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-249.7, 500, 920], [207.5, 500, 920]]}}
+      note: "the G200X carries an OEM BM-8 (S7), which may differ from the bench-top unit; the joint fit measures 457.09 +- 3.25 mm, which agrees. build.py drew the fit's 457.1; now the catalog's 457.2 (issue 48)"
+    - name: isolator depth (Minus K BM-8, 20 in)
+      stated_mm: 508.0
+      tol_mm: 0.05
+      source: "S13, Minus K BM-8 bench-top platform specification (Findlight listing): 20 in D, as transcribed in part.yaml sources"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[-21.1, 240.3, 920], [-21.1, 748.3, 920]]}}
+      note: "the isolator's rear is never visible; the model takes the catalog depth"
+    - name: isolator height (Minus K BM-8 bench-top, 4.6 in)
+      stated_mm: 116.84
+      tol_mm: 0.05
+      source: "S13, Minus K BM-8 bench-top platform specification (Findlight listing): 4.6 in H, as transcribed in part.yaml sources"
+      note: "Known conflict, left failing: the catalog's bench-top unit; the G200X's OEM unit measures 105.37 +- 1.75 mm in KLA's renders and video (conflicts.isolator_height), and the model draws the measured height. The width and depth checks take S13's values."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[-21.1, 494.3, 887.0], [-21.1, 494.3, 992.4]]}}
+    - name: useable surface area (stage travel), each axis
+      stated_mm: 100.0
+      tol_mm: 0.05
+      source: "S3, Keysight Nano Indenter G200 data sheet 5990-4172, p. 7: 'Useable surface area 100 mm x 100 mm' (the same in S6, Unitest G200 brochure, p. 4)"
+      measure: {value: 100.0}
+      note: "a motion range, not a dimension of a solid: P['travel'] and the datum stage_travel. NSYSU's sheet (S14) gives a 'stage range 200 x 200 mm2' for its G200X, not reconciled"
+    - name: total indenter travel (XP head)
+      stated_mm: 1.5
+      tol_mm: 0.05
+      source: "S3, Keysight Nano Indenter G200 data sheet 5990-4172, p. 7: 'Total indenter travel 1.5 mm' (the same in S6 p. 4 and S14)"
+      represented: false
+      why: "the head is drawn as its visible lower housing; the indenter column and its travel are inside it (the sample surface datum sits 1 mm under the retracted tip)"
 video:
   turntable: {id: yiVjjMAfZ4Q, url: 'https://www.youtube.com/watch?v=yiVjjMAfZ4Q', privacy: unlisted, model: 'build.py as committed
       at stage 6d (b26dbbb); stages 6e to 6g (the window''s edges in S1, then N1''s and S2c''s edge lines) moved no edge by more than

@@ -11,16 +11,20 @@ distance is measured from the front of the housing.
 
 Frame: z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the
 flange that seats on the camera's C-mount face); the C-mount thread reaches back to z = -4.0; the front
-of the housing is at z = +166.55 and the object plane at z = +276.55. A set screw in the ring is on +y.
+of the housing is at z = +166.55 and the object plane at z = +276.55. Two set screws in the ring, on +y and -y.
+The M20 bore's entry chamfer and thread relief and the 45 degree edges where the ring meets the body are measured on
+the STEP (issue 48).
 """
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "edmund-optics" / "63-729" / "step_63729.step"
 
@@ -32,9 +36,16 @@ D_TUBE, L_TUBE = 18.00, 73.11     # drawing, high
 D_RING, L_RING = 30.00, 8.00      # drawing, high
 D_CMOUNT, L_CMOUNT = 25.4, 4.00   # drawing: 1"-32 UN-2A, modeled at the major diameter, high
 D_M20, M20_DEPTH = 19.4, 10.0     # drawing M20 x 0.5-6H, 10.00 deep; STEP bore 19.4 mm, high
-D_FILTER, FRONT_RECESS = 36.2, 2.0   # drawing: M37 x 0.75 filter thread (STEP bore 36.2 mm), element 2.00 mm in, high
+D_FILTER, FRONT_RECESS = 36.2, 2.0   # drawing: M37 x 0.75 filter thread (STEP bore 36.2 mm, 0.5 x 45 deg entry), element 2.00 mm in, high
 N_SCALLOP, R_SCALLOP, R_SCALLOP_C = 12, 3.0, 17.5   # STEP: ring scallops, high
 GROOVE_Z = L - (222.15 - 110.0)   # STEP: V groove on the 18 mm tube (the line on the drawing), high
+# measured on Edmund's STEP (issue 48)
+M20_CH, M20_RELIEF_D, M20_RELIEF_Z = 0.3, 20.2, 5.2   # bore entry chamfer; thread relief 20.2 dia from z 5.2 to 6.0
+GROOVE_DEPTH = 0.3                # the tube's two sawtooth grooves (a wall, then a 45 deg flank): at GROOVE_Z and the taper
+RETAINER_T, RETAINER_IN, RETAINER_IN_TOP = 0.4076, 15.52, 16.39   # front element's retaining ring: 65 deg inner cone
+SLOT_W, SLOT_DEG = 0.8, -0.441    # its spanner slot, across the ring
+BODY_TOP, BODY_R, RING_IN = 7.8, 12.4, 12.8   # the body's face inside the ring (z 7.8, out to r 12.4) and the ring's
+#                                               inner edge (r 12.8 at z 8.0): 45 deg chamfers on both meet at z 7.7
 
 
 def own():
@@ -46,7 +57,11 @@ def own():
             .lineTo(D_CMOUNT / 2 - 0.3, -L_CMOUNT).lineTo(D_CMOUNT / 2, -L_CMOUNT + 0.3)
             .lineTo(D_CMOUNT / 2, 0).lineTo(D_RING / 2 - 0.5, 0).lineTo(D_RING / 2, 0.5)
             .lineTo(D_RING / 2, L_RING - 0.5).lineTo(D_RING / 2 - 0.5, L_RING)
-            .lineTo(D_TUBE / 2, L_RING)
+            .lineTo(RING_IN, L_RING).lineTo(RING_IN - (L_RING - BODY_TOP + 0.1), BODY_TOP - 0.1)
+            .lineTo(BODY_R, BODY_TOP).lineTo(D_TUBE / 2, BODY_TOP)
+            .lineTo(D_TUBE / 2, GROOVE_Z - GROOVE_DEPTH).lineTo(D_TUBE / 2 - GROOVE_DEPTH, GROOVE_Z - GROOVE_DEPTH)
+            .lineTo(D_TUBE / 2, GROOVE_Z)
+            .lineTo(D_TUBE / 2, z_tube - GROOVE_DEPTH).lineTo(D_TUBE / 2 - GROOVE_DEPTH, z_tube)
             .lineTo(D_TUBE / 2, z_tube)
             .lineTo(r_blend, z_blend)
             .threePointArc((20.0 * math.cos(math.radians(15)), L - L_FRONT - 20.0 * math.sin(math.radians(15))),
@@ -56,15 +71,24 @@ def own():
     body = prof.revolve(360, (0, 0, 0), (0, 1, 0))
     # front: filter thread recess to the front element; back: M20 x 0.5 internal thread
     body = body.cut(cq.Workplane("XY").workplane(offset=L).circle(D_FILTER / 2).extrude(-FRONT_RECESS))
-    body = body.cut(cq.Workplane("XY").workplane(offset=-L_CMOUNT).circle(D_M20 / 2).extrude(M20_DEPTH))
+    body = body.cut(cq.Workplane("XZ").polyline([(0, L - 0.5), (D_FILTER / 2, L - 0.5), (D_FILTER / 2 + 0.51, L + 0.01),
+                                                 (0, L + 0.01)]).close().revolve(360, (0, 0, 0), (0, 1, 0)))
+    z_el = L - FRONT_RECESS                                   # the front element's face, and its retaining ring
+    ret = (cq.Workplane("XZ").polyline([(RETAINER_IN, z_el - 0.01), (D_FILTER / 2 + 0.01, z_el - 0.01),
+                                        (D_FILTER / 2 + 0.01, z_el + RETAINER_T), (RETAINER_IN_TOP, z_el + RETAINER_T)])
+           .close().revolve(360, (0, 0, 0), (0, 1, 0)))
+    slot = cq.Workplane("XY").box(2 * D_FILTER, SLOT_W, RETAINER_T + 0.02).translate((0, 0, z_el + RETAINER_T / 2))
+    body = body.union(ret.cut(slot.rotate((0, 0, 0), (0, 0, 1), SLOT_DEG)))
+    body = body.cut(cq.Workplane("XZ").moveTo(0, -L_CMOUNT - 0.01).lineTo(D_M20 / 2 + M20_CH + 0.01, -L_CMOUNT - 0.01)
+                    .lineTo(D_M20 / 2, -L_CMOUNT + M20_CH).lineTo(D_M20 / 2, M20_RELIEF_Z)
+                    .lineTo(M20_RELIEF_D / 2, M20_RELIEF_Z).lineTo(M20_RELIEF_D / 2, -L_CMOUNT + M20_DEPTH)
+                    .lineTo(0, -L_CMOUNT + M20_DEPTH).close().revolve(360, (0, 0, 0), (0, 1, 0)))
     body = body.cut(cq.Workplane("XY").workplane(offset=-L_CMOUNT + M20_DEPTH - 0.01).circle(7.8).extrude(2.0))
-    # V groove on the tube, twelve scallops on the knurled ring, set-screw hole on +y
-    body = body.cut(cq.Workplane("XY").workplane(offset=GROOVE_Z - 0.15).circle(D_TUBE / 2 + 1).circle(D_TUBE / 2 - 0.3)
-                    .extrude(0.3))
+    # V groove on the tube, twelve scallops on the knurled ring (its two set screws, on +-y, are drawn in place: the
+    # STEP has them flush with the ring; issue 48)
     pts = [(R_SCALLOP_C * math.cos(math.radians(15 + 30 * i)), R_SCALLOP_C * math.sin(math.radians(15 + 30 * i)))
            for i in range(N_SCALLOP)]
     body = body.cut(cq.Workplane("XY").workplane(offset=-0.1).pushPoints(pts).circle(R_SCALLOP).extrude(L_RING + 0.2))
-    body = body.cut(cq.Workplane("XZ").workplane(offset=-D_RING / 2 - 0.1).center(0, 4.0).circle(1.0).extrude(4.0))
     return body
 
 
@@ -87,9 +111,11 @@ def vendor():
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention: the maker's CAD from the cache
     for "auto" or "vendor" when it is there, otherwise own(), the reconstruction ("drawing")."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor()
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")

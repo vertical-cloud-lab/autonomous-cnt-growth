@@ -36,6 +36,7 @@ reconstruction:
   - {feature: "stroke: hole-group centers at +/-1.51 closed, +/-26.51 open (50 mm)", source: "manual p.115 (50 mm); Robotiq's with-fingers STEP (pads at +/-25.000 open); closed derived", confidence: medium}
   - {feature: "4 x M4x0.7 accessory holes 6 deep at x = +/-9, z = 76 on the two flats", source: "manual Fig. 5-1 (4X M4X0.7 6.0, 18, 76)", confidence: high}
   - {feature: "M5 screw-access windows on the lower body", source: "not modeled (cosmetic)", confidence: n/a}
+  - {feature: "mounting screws in the maker's file", source: "Robotiq STEP (issue 48): four M5 x 25 screws, tips 4.9 below the base; left out of the comparison by build.py vendor()", confidence: "high"}
 mass_properties: {mass_g: 1068, com_from_flange_mm: 59.0, tcp_from_flange_mm: 157.0, note: "manual p.109 table (with coupling); 'Weight (with coupling) 1070 g' p.115"}
 limits:
   - "Fingertip force at most 139 N in any direction (manual p.111)"
@@ -52,3 +53,4 @@ open_items:
   - >-
     The Hand-E's own Ø4 dowel hole is not in Robotiq's defeatured STEP; the 0 vs 180 degree turn about Z comes
     from drawing D-A01's bottom view. The part is symmetric under that turn apart from which rack is which.
+fidelity_note: "Envelope and mating model (issue 48): the bounding box, the Ø71 h8 pilot and Ø75 base band, the 4 x Ø5.3 holes on 54 x 32 and the finger racks at the STEP's stroke are faithful; the inside, cables and lettering are not drawn. Robotiq's STEP also draws the four M5 x 25 mounting screws (HND-SCREW-KIT hardware); build.py's vendor() leaves them out of the comparison."

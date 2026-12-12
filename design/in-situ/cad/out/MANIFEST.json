@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:11Z",
-  "git_commit": "0444fed6327ecb1095a7f616ba905d346a818ccf",
+  "generated_utc": "2026-12-11T21:34:05Z",
+  "git_commit": "c979de319199780157654f622b6c926ca0d8a0dd",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
@@ -10,7 +10,7 @@
   ],
   "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -24,13 +24,13 @@
   "files": [
     {
       "path": "checks.json",
-      "bytes": 6389,
-      "sha256": "d72a431c4735cccfeeb5d6b3b434d6fefc2e585a959739d9a2be0d4cba0d95a2"
+      "bytes": 6505,
+      "sha256": "ab90ba39c2ba2875ad6af11be224e3af54bd129e6fb8c2aa7b9a0475aff5d9e9"
     },
     {
       "path": "coldwall_assembly_revB.step",
-      "bytes": 6288514,
-      "sha256": "c2aa226aba16acf13dcf3ecc3e910e31d2db4131b6a66a6836e500c3fb1f0f2e"
+      "bytes": 7302986,
+      "sha256": "21470369577ac01b988b1c365e752232e82de151e8a5547c54dea8d33f2f8f82"
     },
     {
       "path": "coldwall_closeup.png",
@@ -79,13 +79,13 @@
     },
     {
       "path": "report.md",
-      "bytes": 12559,
-      "sha256": "f74302c176d83c76d6cc41ccbb9192bded45f84343ca12aed723295a6de2f59d"
+      "bytes": 12675,
+      "sha256": "3c7f6a1301bc3ff8f52ddad8b4ecb95a7b751b94799c486b2a3a43548b24b041"
     },
     {
       "path": "tube_assembly_revB.step",
-      "bytes": 2039240,
-      "sha256": "c527f684c37c602e0910e32f50d4e107e04df9774cf5024f1ba5473a23c43e09"
+      "bytes": 2993145,
+      "sha256": "8fa6e74feb4303d5e05956c78877fd89ae84e123d2a59b655a957e6818aea8d8"
     },
     {
       "path": "tube_overview.png",
@@ -98,13 +98,5 @@
       "sha256": "4ab83876bdc8836498d78e02eea4e4d1ee311932fff220df63d69ed281a1d172"
     }
   ],
-  "not_redone": {
-    "growth_sim.gif, growth_sim.mp4, growth_sim_last.png": "made by animate.py from the model at 776a4ba (revA optics); not re-run after the revB optics"
-  },
-  "video": {
-    "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091, before the integration pass raised the post stacks 40 mm for the lower growth deck; the committed MP4 is the newer one)",
-    "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
-  },
-  "step_images": "../build/img/ has its own MANIFEST.json (render_steps.py with build/steps.json); the files here do not depend on steps.json",
-  "rewritten": "manifest rewritten at 0444fed (issue 59): since 8f6aa9d the sources changed only in cad/library/mks-instruments: 0248D-10000SV's build.py, part.yaml, RECONSTRUCTION.md and render.png (the body fixed from MKS's 248A STEP, an outline='cad' variant for the fidelity checks, its vendor_cad entry and tight gates) and AA01A13TGAS3B00000's part.yaml (no CAD offered). No model places G45 or G46 (options, qty 0), so these outputs cannot change; the output files match their recorded hashes; earlier: manifest rewritten at 8f6aa9d (issue 50): since 79cb3ee the sources changed only in cad/library: swagelok/SS-400-3's build.py and part.yaml (its arms, thread relief and lead-in taken from Swagelok's STEP, its vendor_cad entry and tight gates), the shared swagelok/_swagelok.py (per-part options whose defaults draw every other Swagelok part as before: all twelve built on main and on this branch, volumes and boxes identical), swagelok/_write_yaml.py and swagelok/_evidence.py (the Swagelok part.yaml generator and its data) and MANUAL_DOWNLOADS.md (documentation). This model loads no Swagelok part, so its outputs cannot change; the output files match their recorded hashes; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  "rewritten": "manifest rewritten at c979de3 (main merged into issue 48's branch: PRs 49, 53, 54, 55, 56, 58, 60): the merge changed cad/library only in MANUAL_DOWNLOADS.md and the Swagelok folder (SS-400-3's arms and thread relief from Swagelok's STEP, _swagelok.py's per-part options, the part.yaml writer and SS-400-3's fidelity records); this model loads no Swagelok part, and the five other library parts that use _swagelok.py (Alicat's three MFCs, MKS 0248D-10000SV, Agilent KASW025025) and the twelve other Swagelok parts build with the same volume and box before and after the merge. model.py --out was re-run at c979de3 into a temporary folder: checks.json and parts.txt identical, report.md identical but for its commit line, and both STEP exports hold the same solids (count, each volume, box), their color entities numbered in another order; so the committed outputs, renders and animations stand; earlier: manifest rewritten at 4c09fc1 (issue 48): checks.json, parts.txt, report.md and both STEP exports regenerated with model.py --out (CNT_VENDOR_CAD=off; every check passes, the PH6 plunger on its post listed as an engaged joint); the renders and the growth animation are kept: in view, the BA2 base screw seats 0.46 mm higher (Thorlabs' 6.858 mm counterbore floor) and the other parts moved at most 0.10 mm; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

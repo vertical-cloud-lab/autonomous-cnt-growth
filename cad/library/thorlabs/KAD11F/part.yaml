@@ -16,10 +16,30 @@ vendor_cad:
       to_part_frame: {}
   drawing: {url: "https://media.thorlabs.com/globalassets/items/k/ka/kad/kad11f/TTN021739-E0W.pdf"}
 reconstruction:
-  - {feature: "SM1 body 26.3 x 11.43", source: "Thorlabs drawing (0.45 in.) and STEP", confidence: "high"}
-  - {feature: "SM1NT ring 31.8 x 2.8 at z = -7.11", source: "Thorlabs drawing (1.25 in.) and STEP slices", confidence: "high"}
-  - {feature: "kinematic plate 23.6 x 5.7, 11.0 bore", source: "Thorlabs drawing (0.93 in., 0.23 in.) and STEP", confidence: "high"}
-  - {feature: "adjuster pins and link ring", source: "agent-drawn to the STEP's extents", confidence: "low"}
+  - {feature: "SM1 body: thread at the 1.035 in major diameter (26.289) with 30 deg end chamfers, 11.43 long, dia 13.589 bore", source: "Thorlabs drawing (0.45 in.) and Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "SM1NT ring 31.75 x 2.794 at z = -7.112, 60 deg thread entries", source: "Thorlabs drawing (1.25 in.) and Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "kinematic plate 23.622 x 5.715, dia 11.074 bore with its side lobe, the 8-32 radial hole with its cone-point set screw (drawn at the major diameter), the +x pad pocket", source: "Thorlabs drawing (0.93 in., 0.23 in.) and Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "two adjuster screws at (+-9.334, 0) with 5/64 hex sockets and ball tips, the pivot ball at (0, -9.334) between 90 deg seats, two extension springs at (+-7.809, -4.508) hooked over four dowel pins in round-ended slots, two spanner holes", source: "Thorlabs' STEP, measured (issue 48); separate solids as in the file", confidence: "high"}
+  - {feature: "spring hooks (straight wire ends), spring coil phase, pin slot length", source: "agent-drawn to the STEP's extents", confidence: "low"}
+  - {feature: "the -x adjuster's V rods and pocket, front-face lettering, thread forms", source: "not modeled", confidence: "n/a"}
 datums:
   sm1_thread: {origin: [0, 0, -11.43], normal: [0, 0, 1], thread: "SM1 (1.035-40) external"}
-  bore: {origin: [0, 0, -19.69], normal: [0, 0, 1], diameter: 11.0, mates: "thorlabs/CPS635R barrel"}
+  bore: {origin: [0, 0, -19.685], normal: [0, 0, 1], diameter: 11.074, mates: "thorlabs/CPS635R barrel"}
+fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      d_range: [3.5, 3.6]
+      face_types: [cylinder, cone]
+      region: [-9.9, -4.0, 4.0, 9.9, -19.0, -14.6]
+      what: the set screw's 8-32 thread in the plate's radial hole
+      kind: cosmetic
+      reason: Thorlabs' STEP models the thread form as tilted cylinder segments at the 3.551 minor diameter between 60 deg cone flanks; the model draws the screw at the 4.166 major diameter, the library's convention for threads
+    - gates: [mating, surface]
+      kinds: [cylinder, plane]
+      face_types: [cylinder, plane, bspline]
+      region: [-10.7, -1.4, 3.3, 10.8, -0.01, 0.01]
+      what: the lettering engraved 0.003 mm deep in the body's front face
+      kind: cosmetic
+      reason: Thorlabs' STEP engraves text 0.003 mm deep along an arc on the front face, its letter strokes read as dozens of cylinder segments; the model leaves the face plain, and nothing seats on the lettering
+fidelity_note: "Close to faithful (issue 48): 16 of the file's 18 solids are drawn (body, SM1NT ring, plate, adjusters with hex sockets and ball tips, pad, pivot ball, set screw, 4 dowel pins in their slots, the 2 extension springs as swept coils), and the bounding box, SM1 thread, 11.074 bore, every mating feature (lettering and the set screw's thread excepted) and the volume (+0.3 %) match Thorlabs' STEP; it stays FAIL on surface only, where the springs' hooks are drawn as straight wire ends (0.66 mm off) and the spring holes' front chamfers run all round where the file stops them at the pin slots (0.18 mm). Not drawn: the -x adjuster's two small V rods and their pocket."

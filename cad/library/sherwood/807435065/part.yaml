@@ -43,7 +43,55 @@ datums:
   prd: {origin: [-33.78, 0, 42.67], normal: [-1, 0, 0]}
   handwheel_top: {origin: [0, 0, 127.0], normal: [0, 0, 1], diameter: 63.5}
 fidelity:
-  - {feature: "overall height", drawing_mm: 127.0, model_mm: 127.0, diff_pct: 0.0}
-  - {feature: "outlet centerline height", drawing_mm: 52.3, model_mm: 52.32, diff_pct: 0.0}
-  - {feature: "outlet face to PRD end (X extent of the body)", drawing_mm: 63.2, model_mm: 63.24, diff_pct: 0.0}
-  - {feature: "overall X extent (handwheel rim sets +X)", drawing_mm: "not dimensioned (65.3 if the 63.5 handwheel estimate holds)", model_mm: 65.33, diff_pct: null}
+  checks:
+    - {feature: "overall height", drawing_mm: 127.0, model_mm: 127.0, diff_pct: 0.0}
+    - {feature: "outlet centerline height", drawing_mm: 52.3, model_mm: 52.32, diff_pct: 0.0}
+    - {feature: "outlet face to PRD end (X extent of the body)", drawing_mm: 63.2, model_mm: 63.24, diff_pct: 0.0}
+    - {feature: "overall X extent (handwheel rim sets +X)", drawing_mm: "not dimensioned (65.3 if the 63.5 handwheel estimate holds)", model_mm: 65.33, diff_pct: null}
+  # The datasheet fetched with a plain request on 2026-12-11 (3 pages, numbered 56 to 58); its drawing gives no tolerances.
+  dimension_checks:
+    - name: inlet bottom to outlet centerline (2.06 in.)
+      stated_mm: 52.324
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet (SWD0215, (c)2023) p. 56 drawing: 2.06"
+      measure: {axis_radius: {about: [1, 0, 0], near: [20, 0, 62.8015]}}
+    - name: outlet centerline to handwheel top (2.94 in.)
+      stated_mm: 74.676
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 56 drawing: 2.94"
+      measure: {bbox: {axis: z, region: [-100, 100, -100, 100, 52.324, 200]}}
+    - name: inlet bottom to handwheel top (2.06 + 2.94 in.)
+      stated_mm: 127.0
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 56 drawing: 2.06 and 2.94, chained from the inlet bottom"
+      measure: {bbox: z}
+    - name: outlet face from the axis (1.16 in.)
+      stated_mm: 29.464
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 56 drawing: 1.16"
+      measure: {plane_pos: {normal: [1, 0, 0], near: [29.464, 0, 59.324]}}
+    - name: PRD centerline above the inlet bottom (1.68 in.)
+      stated_mm: 42.672
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 56 drawing: 1.68"
+      measure: {axis_radius: {about: [1, 0, 0], near: [-25, 0, 50.172]}}
+    - name: PRD end from the axis (1.33 in.)
+      stated_mm: 33.782
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 56 drawing: 1.33"
+      measure: {plane_pos: {normal: [-1, 0, 0], near: [-33.782, 0, 42.672]}}
+    - name: outlet thread major diameter (CGA 350, .825-14 NGO LH external)
+      stated_mm: 20.955
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 58 ordering table, 807435065-XXX: CGA 350, .825-14 NGO LH Ext."
+      measure: {cyl_d: {axis: [1, 0, 0], near: [20, 0, 62.8015]}}
+    - name: inlet thread taper, included angle in degrees (3/4 in. NGT, 1:16 on diameter)
+      stated_mm: 3.5798
+      tol_mm: 0.05
+      source: "Sherwood 8074 Series datasheet p. 58 ordering table, 807435065-XXX: 3/4 in. NGT inlet; NGT taper 3/4 in. per foot on the diameter (CGA V-7, as ASME B1.20.1), 2 atan(1/32) = 3.5798 deg"
+      measure: {cone_angle: {near: [12.99, 0, 11]}}
+    - name: RFO tap major diameter (5/16-24 UNF)
+      stated_mm: 7.9375
+      tol_mm: 0.05
+      source: "as transcribed in part.yaml reconstruction (Ray Murray 5074 option text: outlet bore tapped 5/16-24 UNF for the RFO); not on Sherwood's datasheet"
+      measure: {cyl_d: {axis: [1, 0, 0], near: [25, 0, 56.29275]}}

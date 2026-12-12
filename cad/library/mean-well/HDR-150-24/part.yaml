@@ -24,7 +24,49 @@ vendor_cad:
     url: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF
 reconstruction:
   - {feature: "side outline (30 points)", value_mm: "measured on Mean Well's STEP, simplified to 0.25 mm, extruded across 105", source: "vendor STEP (HDR-150.stp, sha256 above)", confidence: high}
-  - {feature: "envelope", value_mm: "105.0 x 91.7 x 58.3 (z -4.9 to 53.4 from the rail face; the spec's 54.5 depth is to the housing back)", source: "vendor STEP; Mean Well spec 105 x 90 x 54.5", confidence: high}
+  - {feature: "envelope", value_mm: "105.0 x 91.7 x 58.3 (z -4.9 to 53.4 from the rail face; the spec's 54.5 depth is to the tip of the DIN latch hook, 1.0 mm behind the rail seat, as the drawing scales; the 91.7 includes the latch tab, extruded across the width)", source: "vendor STEP; Mean Well spec 105 x 90 x 54.5", confidence: high}
   - {feature: "rail seat", value_mm: "the crown channel's bottom, 4.6 mm into the housing; the channel (26.7 mm in the STEP) opened to 27.2 so the rail crown clears", source: "vendor STEP sliced; agent clearance", confidence: medium}
   - {feature: "terminals, LED, trim pot", value_mm: "not reproduced", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    - name: width along the rail
+      stated_mm: 105.0
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (file dated 2026-10-09) p. 4, Mechanical Specification (Unit: mm, tolerance +-0.5 mm), front view: 105"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[52.5, 20, 20], [-52.5, 20, 20]]}}
+    - name: height across the rail (housing back)
+      stated_mm: 90.0
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (2026-10-09) p. 4, Mechanical Specification, side view: 90"
+      measure: {bbox: {axis: y, region: [-60, 60, -60, 60, 0.05, 3.5]}}
+      note: >-
+        Measured on the back just in front of the rail seat (z 0.05 to 3.5). Behind the seat (z < 0) the extruded side
+        outline carries the DIN latch tab across the full width (y to -43.91, 91.71 overall); on the drawing's front view
+        the tab is about 21 mm wide and stands about 2.3 mm below the 90 (scaled, not dimensioned).
+    - name: middle step height
+      stated_mm: 63.65
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (2026-10-09) p. 4, Mechanical Specification, side view: 63.65"
+      measure: {bbox: {axis: y, region: [-60, 60, -60, 60, 30.6, 41.0]}}
+      note: "the extension lines meet the step's base corners; the outline's step faces carry draft, so the base (z 30.6) is where it is widest"
+    - name: front step height
+      stated_mm: 45.15
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (2026-10-09) p. 4, Mechanical Specification, side view: 45.15"
+      measure: {bbox: {axis: y, region: [-60, 60, -60, 60, 42.2, 49.0]}}
+      note: "measured at the step's base, as the extension lines are drawn"
+    - name: depth, front face to the DIN latch hook
+      stated_mm: 54.5
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (2026-10-09) p. 4, Mechanical Specification, side view: 54.5"
+      measure: {bbox: {axis: z, region: [-60, 60, 16.0, 17.5, -3, 60]}}
+      note: >-
+        Scaled on the drawing (90 = 144.75 pt), the 54.5 extension line meets the tip of the latch hook at the rail
+        channel's edge, 1.0 mm behind the rail seat (the channel bottom, z = 0, scales 53.3 from the front; the model has
+        53.4). The hook tip is the outline vertex (16.71, -0.9). part.yaml used to read 54.5 as the housing back.
+    - name: overall depth over the DIN clip
+      stated_mm: 58.4
+      tol_mm: 0.5
+      source: "MEAN WELL HDR-150-SPEC (2026-10-09) p. 4, Mechanical Specification, side view: 58.4"
+      measure: {bbox: z}

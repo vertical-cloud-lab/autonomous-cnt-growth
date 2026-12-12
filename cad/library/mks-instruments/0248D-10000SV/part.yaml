@@ -124,6 +124,107 @@ fidelity:
   visual_check: render compared side by side with Figure 3 and the photos at the fitted views (in /tmp, not committed)
   not_faithful: internal orifice, armature and springs not drawn; threads drawn as plain cylinders; knurl on the screw heads, the label and the lettering's
     font are cosmetic; coil-nut clocking is arbitrary
+  dimension_checks:
+  - name: "footprint along the flow (1.50 in.)"
+    stated_mm: 38.1
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 1.50 (38.1)"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-19.05, 12, 28], [19.05, 12, 28]]}}
+  - name: "footprint across the flow (1.50 in.)"
+    stated_mm: 38.1
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 1.50 (38.1)"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[15, -19.05, 28], [15, 19.05, 28]]}}
+  - name: "A, end to end, 1/4 in. Swagelok (2.76 +/-0.06 in.)"
+    stated_mm: 70.104
+    tol_mm: 1.524
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Table 1, 1/4 in. Swagelok: A 2.76 in. (70.1); Figure 3: A +/-.06"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[-35.05, 0, 17.2], [35.05, 0, 17.2]]}}
+    note: "taken over the fitting bodies, nuts excluded (part.yaml dimensions and still_guessed: what A spans on the Swagelok version is not drawn; Figure 3 draws the 4 VCR ends)"
+  - name: "B, base to the top of the center-shaft end (3.38 in.)"
+    stated_mm: 85.852
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Table 1: B 3.38 in. (85.9), all fittings"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[10, 5, 0], [3.3, 0, 85.9]]}}
+    note: "the manual gives inches with mm for reference; the model uses the reference 85.9, 0.048 over 3.38 in."
+  - name: "mounting holes apart (1.00 in.)"
+    stated_mm: 25.4
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 1.00 (25.4)"
+    measure: {axis_gap: {near: [[1.8986, -12.7, 4], [1.8986, 12.7, 4]]}}
+    note: "Figure 3 does not say which way the hole pair runs; drawn across the flow (part.yaml still_guessed)"
+  - name: "mounting hole from the orifice center line (0.50 in.)"
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 0.50 (12.7)"
+    measure: {axis_radius: {near: [1.8986, 12.7, 4], about: [0, 0, 1]}}
+  - name: "mounting hole thread depth (0.31 in.)"
+    stated_mm: 7.874
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3, bottom view: 10-24 UNC-2B x 0.31 DP, 2 holes for mounting"
+    measure: {plane_pos: {normal: [0, 0, 1], near: [0, 12.7, 7.874]}}
+    note: "drawn as a flat-bottomed bore of the thread depth"
+  - name: "mounting holes 10-24 UNC-2B: minor diameter (0.1450 to 0.1555 in.)"
+    stated_mm: 3.8163
+    tol_mm: 0.1334
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 10, Figure 3: 10-24 UNC-2B; ASME B1.1 class 2B minor diameter limits 0.1450 to 0.1555 in. (standard not opened in this run; the basic internal minor diameter, 0.1449 in., checked on eFunda's UNC table, 2026-12-11)"
+    measure: {cyl_d: {near: [1.8986, 12.7, 4], axis: [0, 0, 1]}}
+    note: "the model draws the No. 25 tap-drill bore (0.1495 in.), not the thread"
+  - name: "fitting body hex across flats (SS-400-1-2ST, 1/2 in.)"
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: "Swagelok MS-01-140, as transcribed in part.yaml (SS-400-1-2ST body, SS-402-1 nut) and cad/library/swagelok/_swagelok.py"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[22, -6.35, 12.7], [22, 6.35, 12.7]]}}
+  - name: "fitting nut across flats (SS-402-1, 9/16 in.)"
+    stated_mm: 14.2875
+    tol_mm: 0.05
+    source: "Swagelok MS-01-140, as transcribed in part.yaml (SS-400-1-2ST body, SS-402-1 nut) and cad/library/swagelok/_swagelok.py"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[34.7, -7.1438, 12.7], [34.7, 7.1438, 12.7]]}}
+  - name: "fitting nut length (SS-402-1, 0.50 in.)"
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: "Swagelok MS-01-140, as transcribed in part.yaml (SS-400-1-2ST body, SS-402-1 nut) and cad/library/swagelok/_swagelok.py"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[29.59, 0, 19.1], [42.29, 0, 17.7]]}}
+  - name: "tube stop to the nut's back face, finger-tight (D, 0.60 in.)"
+    stated_mm: 15.24
+    tol_mm: 0.05
+    source: "Swagelok MS-01-140, as transcribed in part.yaml (SS-400-1-2ST body, SS-402-1 nut) and cad/library/swagelok/_swagelok.py"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[27.05, 0, 15.5], [42.29, 0, 17.7]]}}
+  - name: "fitting minimum opening (E, 0.19 in.)"
+    stated_mm: 4.826
+    tol_mm: 0.05
+    source: "Swagelok MS-01-140, as transcribed in part.yaml (SS-400-1-2ST body, SS-402-1 nut) and cad/library/swagelok/_swagelok.py (BORE)"
+    measure: {cyl_d: {near: [23.05, 0, 15.113], axis: [1, 0, 0]}}
+  - name: "coil nut across flats (7/16-14 hex nut, 11/16 in.)"
+    stated_mm: 17.4625
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): hex nut 7/16-14; ASME B18.2.2 regular hex nut, 11/16 in. across flats (basic), as transcribed in part.yaml"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -8.7313, 78.8], [0, 8.7313, 78.8]]}}
+  - name: "coil nut thickness (7/16-14 hex nut, 3/8 in.)"
+    stated_mm: 9.525
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): hex nut 7/16-14; ASME B18.2.2 regular hex nut, 3/8 in. thick (basic), as transcribed in part.yaml"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 10, 74], [0, 7, 83.525]]}}
+  - name: "center-shaft end through the coil nut (7/16 in.)"
+    stated_mm: 11.1125
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): center shaft with the 7/16-14 hex nut on it, as transcribed in part.yaml"
+    measure: {cyl_d: {near: [5.5562, 0, 84.5], axis: [0, 0, 1]}}
+  - name: "collar screw head diameter (8-32 socket-head cap screw, 0.270 in.)"
+    stated_mm: 6.858
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 head diameter 0.270 in. (max), as transcribed in build.py SHCS"
+    measure: {cyl_d: {near: [17.629, 14.2, 39.5], axis: [0, 0, 1]}}
+  - name: "collar screw head height (8-32 socket-head cap screw, 0.164 in.)"
+    stated_mm: 4.1656
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 head height 0.164 in. (max), as transcribed in build.py SHCS"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[16, 0, 37.9], [16.8, 14.2, 42.0556]]}}
+  - name: "collar screw hex socket across flats (9/64 in.)"
+    stated_mm: 3.5719
+    tol_mm: 0.05
+    source: "MKS 248A/B/C instruction manual (248ABCman.pdf) p. 17, Table 1 (components): socket head screw 8-32 x 0.50; ASME B18.3 hex socket 9/64 in., as transcribed in build.py SHCS"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[14.2, 12.4141, 40.9], [14.2, 15.9859, 40.9]]}}
 sources:
 - {url: 'https://api.p1.mks.com/medias/sys_master/resources/hed/h07/9952802832414/248ABCman/248ABCman.pdf', gives: 'Figure 3 (to-scale front and bottom
     views, A, B, the 10-24 holes, the 0.62 in. access hole), Table 1 (A per fitting, B), mounting text, parts list (8-32 screws, 7/16-14 nut, 3-902 O-rings

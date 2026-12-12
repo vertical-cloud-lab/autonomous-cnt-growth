@@ -159,3 +159,11 @@ vendor_cad:
   files:
     - {file: "rf450x275.stp", sha256: 66642a4b2580ca397c4a9d99d934243f191536585559566e9a0718917dd59584, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, 0.0, -8.636]}}
     - {file: "rf450x275.dxf", sha256: fde12efd903dae308eb12bf6b630d4cefeff777a1b88b98d7eb9f328cdf7a181, kind: 2D drawing}
+fidelity:
+  exceptions:
+    - gates: [surface]
+      region: [-21.0, 21.0, -21.0, 21.0, -16.6, -15.6]
+      near_edges: 0.3
+      what: the bore's edge at the DN40 face's inner floor
+      kind: file vs drawing
+      reason: Lesker's DXF draws a 0.010 in. round there (drawn here as a 0.010 in. chamfer); its STEP leaves the edge sharp (0.18 mm at the corner)

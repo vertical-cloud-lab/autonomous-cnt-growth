@@ -110,3 +110,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box and the side silhouette with the DIN-rail clip and its seat are faithful to AutomationDirect's STEP; ports, the bus connector, LEDs, the inside and lettering are not drawn (the housing is the outline extruded across the width), so the surface and volume gates fail by design."

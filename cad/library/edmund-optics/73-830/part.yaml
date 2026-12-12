@@ -24,3 +24,68 @@ datums:
   channel_ny: {origin: [0, -53.35, -9.55], normal: [0, -1, 0], note: "M6 nut channel along X on the -Y face; mates design/in-situ backlight_bracket"}
   tab_px: {origin: [68.15, 0, -12.7], normal: [0, 0, 1], note: "two 5.1 x 7.9 slots at y = +/-9.55"}
   tab_nx: {origin: [-68.15, 0, -12.7], normal: [0, 0, 1], note: "two 5.1 x 7.9 slots at y = +/-9.55"}
+fidelity:
+  dimension_checks:
+    - name: housing length (X)
+      stated_mm: 106.7
+      tol_mm: 0.05
+      source: "Edmund page (106.7 L x 106.7 W x 19.1 T), as transcribed in part.yaml sources (the page returns 403 to the runner, 2026-12-11)"
+      note: "The drawing's rule, unit = active size + 2.20 in., gives 4.20 in. = 106.68 mm."
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[53.35, 30.0, -3.0], [-53.35, 30.0, -3.0]]}}
+    - name: housing width (Y)
+      stated_mm: 106.7
+      tol_mm: 0.05
+      source: "Edmund page (106.7 L x 106.7 W x 19.1 T), as transcribed in part.yaml sources (the page returns 403 to the runner, 2026-12-11)"
+      note: "The drawing's rule, unit = active size + 2.20 in., gives 4.20 in. = 106.68 mm."
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[30.0, 53.35, -3.0], [30.0, -53.35, -3.0]]}}
+    - name: housing thickness
+      stated_mm: 19.1
+      tol_mm: 0.05
+      source: "Edmund page (106.7 L x 106.7 W x 19.1 T), as transcribed in part.yaml sources (the page returns 403 to the runner, 2026-12-11)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[40.0, 40.0, 0.0], [0, 0, -19.1]]}}
+    - name: window, square
+      stated_mm: 49.276
+      tol_mm: 0.05
+      source: "Installation drawing BX2-XXXYYY: window = active size - 0.06 in., so 1.94 in. for the 2 in. unit; as transcribed in part.yaml sources"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[24.65, 0, -0.5], [-24.65, 0, -0.5]]}}
+    - name: mounting tab width
+      stated_mm: 27.2
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[60.0, 13.6, -14.2], [60.0, -13.6, -14.2]]}}
+    - name: mounting tab reach from the side face
+      stated_mm: 23.9
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[53.35, 30.0, -3.0], [77.25, 0, -14.2]]}}
+    - name: mounting tab thickness
+      stated_mm: 3.0
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[60.0, 0, -12.7], [60.0, 0, -15.7]]}}
+    - name: mounting tab plate from the back face
+      stated_mm: 6.4
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -19.1], [60.0, 0, -12.7]]}}
+    - name: tab slot pitch
+      stated_mm: 19.1
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {axis_gap: {near: [[72.1, 9.55, -14.2], [72.1, -9.55, -14.2]]}}
+    - name: tab slot width
+      stated_mm: 5.1
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      measure: {cyl_d: {near: [72.1, 9.55, -14.2], axis: [0, 0, 1]}}
+    - name: tab slot length (end centers 7.9 - 5.1 apart)
+      stated_mm: 2.8
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11): slot 5.1 x 7.9, so its end arcs' centers are 7.9 - 5.1 = 2.8 apart"
+      measure: {axis_gap: {near: [[72.1, 9.55, -14.2], [64.2, 9.55, -14.2]]}}
+    - name: tab slot center from the tab's free end
+      stated_mm: 9.1
+      tol_mm: 0.05
+      source: "Advanced Illumination installation drawing BX2-XXXYYY rev -, 2024-07-02, detail A (NTS), as transcribed in part.yaml sources (dimensions as printed; the drawing could not be opened, 2026-12-11)"
+      note: "No measure primitive gives a plane-to-axis distance or a slot's center, so this is the model's stated value (W / 2 + TAB_OUT - 9.1 in build.py)."
+      measure: {value: 9.1}

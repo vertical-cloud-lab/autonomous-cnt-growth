@@ -51,6 +51,9 @@ LCD_RECESS = 0.5
 KEY_STRIP = (-19.95, 19.9, -19.1, -14.65)  # rounded key strip
 KEY_X = (-17.0, -8.5, 0.0, 8.5, 17.0)      # five keys: level, mode, PF/shift, down, up (8.5 pitch)
 KEY_Y, KEY_W, KEY_H, KEY_PROUD = -17.15, 4.5, 3.4, 0.35   # keys stand 0.35 proud of the strip (side view)
+# Omron's IGES (issue 48) draws 4.0 x 3.0 keys at y -17.0 whose tops are 1.009 above the bezel rim (z 6.009), and the
+# 1-6 column's terminal screw heads 0.128 proud of the rear face: build(cad_true=True), for the fidelity check only.
+KEYS_FILE = (-17.0, 4.0, 3.0, 1.409)
 ADAPTER_W = 48.0             # adapter frame width, read off the front and rear views (48.0 +/- 0.5; not dimensioned)
 ADAPTER_D = 19.1             # adapter depth from the panel's back face (side view u 3.9 to 23.0)
 ADAPTER_BAR_T = 3.2          # top and bottom bars to the 58 envelope; inner edge at 25.8 (front 25.95, rear 25.69,
@@ -74,6 +77,7 @@ TERM_X = (13.2, -0.3, -13.3)             # terminal columns in the front frame (
 TERM_Y0, TERM_PITCH = 17.4, 7.04         # six rows, top to bottom
 TERM_HEAD = 5.5              # M3 terminal screw head diameter (rear view)
 TERM_SINK = 1.0              # screw head below the block's rear face
+TERM_OUT_FILE = {13.2: -0.128}   # the IGES's 1-6 column (cad_true)
 
 
 def _rrect(x0, x1, y0, y1, z0, z1, r):
@@ -84,7 +88,7 @@ def _rrect(x0, x1, y0, y1, z0, z1, r):
     return s.translate(((x0 + x1) / 2, (y0 + y1) / 2, z0))
 
 
-def drawing(panel_t: float = PANEL_T, cover: bool = False, adapter: bool = True) -> cq.Workplane:
+def drawing(panel_t: float = PANEL_T, cover: bool = False, adapter: bool = True, cad_true: bool = False) -> cq.Workplane:
     """The controller in its panel frame; adapter=False leaves out the mounting adapter, which is fitted from
     behind the panel after the controller goes through the cutout (adapter_part() draws it alone)."""
     zb = PACKING_T                       # bezel back face
@@ -99,8 +103,9 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False, adapter: bool = True)
     strip = _rrect(*KEY_STRIP, zf - FACE_RECESS - 0.3, zf, 2.2)
     bezel = bezel.cut(strip)
     for x in KEY_X:
-        bezel = bezel.union(_rrect(x - KEY_W / 2, x + KEY_W / 2, KEY_Y - KEY_H / 2, KEY_Y + KEY_H / 2,
-                                   zf - FACE_RECESS - 0.3, zf - FACE_RECESS + KEY_PROUD, 1.0))
+        ky, kw, kh, kp = KEYS_FILE if cad_true else (KEY_Y, KEY_W, KEY_H, KEY_PROUD)
+        bezel = bezel.union(_rrect(x - kw / 2, x + kw / 2, ky - kh / 2, ky + kh / 2,
+                                   zf - FACE_RECESS - 0.3, zf - FACE_RECESS + kp, 1.0))
     packing = _rrect(-h + 0.6, h - 0.6, -h + 0.6, h - 0.6, 0.0, zb, R_BEZEL - 1.2).cut(   # one closed ring
         box(-BODY / 2 - 0.1, BODY / 2 + 0.1, -BODY / 2 - 0.1, BODY / 2 + 0.1, -1, zb + 1))
     b = BODY / 2
@@ -115,9 +120,10 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False, adapter: bool = True)
         for k in range(6):
             y = TERM_Y0 - k * TERM_PITCH
             tb = tb.union(box(x - 6.0, x + 6.0, y + TERM_PITCH / 2 - 0.35, y + TERM_PITCH / 2 + 0.35, zr, zr + 2.5)) if k else tb
-            head = libcad.cyl(TERM_HEAD / 2, zr + TERM_SINK, zr + 2.5, x, y)
-            slot = (box(x - 2.0, x + 2.0, y - 0.35, y + 0.35, zr + TERM_SINK - 0.1, zr + TERM_SINK + 0.7)
-                    .union(box(x - 0.35, x + 0.35, y - 2.0, y + 2.0, zr + TERM_SINK - 0.1, zr + TERM_SINK + 0.7)))
+            sink = TERM_OUT_FILE.get(x, TERM_SINK) if cad_true else TERM_SINK
+            head = libcad.cyl(TERM_HEAD / 2, zr + sink, zr + 2.5, x, y)
+            slot = (box(x - 2.0, x + 2.0, y - 0.35, y + 0.35, zr + sink - 0.1, zr + sink + 0.7)
+                    .union(box(x - 0.35, x + 0.35, y - 2.0, y + 2.0, zr + sink - 0.1, zr + sink + 0.7)))
             tb = tb.union(head.cut(slot))
     body = front.union(mid).union(tb)
     parts = [bezel.val(), packing.val(), body.val()] + ([_adapter(panel_t).val()] if adapter else [])
@@ -181,7 +187,10 @@ DATUMS = {
 }
 
 
-def build(source: str = "auto"):
+def build(source: str = "auto", cad_true: bool = False):
+    """cad_true=True draws the IGES's keys and terminal screws (issue 48; the fidelity check's variant)."""
+    if cad_true:
+        return drawing(cad_true=True), "drawing"
     return libcad.choose(HERE, drawing, source)
 
 

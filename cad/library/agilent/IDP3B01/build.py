@@ -368,7 +368,8 @@ def rear_cowl() -> cq.Workplane:
     return body
 
 
-def base_plate() -> cq.Workplane:
+def base_plate(x_off: float = 0.0) -> cq.Workplane:
+    """x_off moves the plate with its slots, holes and feet along X (the cad_true variant)."""
     p = PLATE
     plate = (cq.Workplane("XY", origin=(0, (p["y0"] + p["y1"]) / 2, p["z0"])).rect(W, p["y1"] - p["y0"])
              .extrude(p["z1"] - p["z0"]).edges("|Z").fillet(p["r"]))
@@ -387,7 +388,7 @@ def base_plate() -> cq.Workplane:
                     .union(cq.Workplane("XY", origin=(x, y, f["h"] - 0.01)).circle(f["d_top"] / 2)
                            .extrude(p["z0"] - f["h"] + 0.02)))
             plate = plate.union(foot)
-    return plate
+    return plate.translate((x_off, 0, 0)) if x_off else plate
 
 
 def exhaust_fitting(variant: str = "agilent") -> cq.Workplane:
@@ -424,10 +425,24 @@ def exhaust_fitting(variant: str = "agilent") -> cq.Workplane:
     return fit.union(gb)
 
 
-def reconstruction(variant: str = "agilent") -> cq.Workplane:
+# Agilent's STEP (issue 48) has the base plate, its slots and holes 0.192 mm toward -X of the housing's center line
+# (holes at X -63.692 and 63.308) and the front cowl's +X side drafted 2 deg out to X 70.039 over Y 67.233 to 93.625,
+# Z 30.778 to 166.989; drawing S5215 centers the 5.50 in. plate. cad_true=True draws the file's (the fidelity check).
+CAD_TRUE_PLATE_X = -0.192
+CAD_TRUE_FLARE = dict(xy=((69.118, 67.233), (70.039, 93.625)), x_in=68.5, z=(30.778, 166.989))
+
+
+def reconstruction(variant: str = "agilent", cad_true: bool = False) -> cq.Workplane:
     """variant "agilent" (default; current units: flush D panel with a bolt cap) or "varian" (drawing S5215: finned
-    D windows with the hex head bolt). Everything else is common to both."""
-    body = (front_cowl().union(frame(variant)).union(rear_cowl()).union(base_plate()).union(exhaust_fitting(variant)))
+    D windows with the hex head bolt). Everything else is common to both. cad_true: Agilent's STEP's offsets."""
+    plate = base_plate(CAD_TRUE_PLATE_X if cad_true else 0.0)
+    body = (front_cowl().union(frame(variant)).union(rear_cowl()).union(plate).union(exhaust_fitting(variant)))
+    if cad_true:
+        (xa, ya), (xb, yb) = CAD_TRUE_FLARE["xy"]
+        z0, z1 = CAD_TRUE_FLARE["z"]
+        xi = CAD_TRUE_FLARE["x_in"]
+        flare = cq.Workplane("XY", origin=(0, 0, z0)).polyline([(xi, ya), (xa, ya), (xb, yb), (xi, yb)]).close().extrude(z1 - z0)
+        body = body.union(flare)
     return body
 
 

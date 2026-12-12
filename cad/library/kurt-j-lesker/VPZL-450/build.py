@@ -32,7 +32,7 @@ SIZE = "DN63CF"
 S = CF.SIZES[SIZE]
 T = S["t"]                              # 17.272 (0.680 in.)
 OD = CF._in(4.500)
-OD_GROOVE = (CF._in(0.041), CF._in(0.010))  # OD groove: arc radius, depth (circle fit on Lesker's model, rms 0.007)
+OD_GROOVE = (CF._in(0.040), CF._in(0.010))  # OD groove: arc radius, depth (Lesker's DXF; the mesh fit gave r 0.041 in.)
 KNIFE = CF.knife(SIZE, "VPZL-450")
 BORE_VAC, BORE_AIR = CF._in(2.7609), CF._in(2.928)                 # vacuum-side and air-side bores
 Z_STEP = -(T - CF._in(0.4470))                                     # -5.918: where they meet
@@ -44,7 +44,7 @@ SLEEVE_OD, SLEEVE_ID = CF._in(2.927), CF._in(2.843)                # Kovar sleev
 NECK_OD, NECK_ID, LIP_ID, LIP_T = CF._in(2.7604), CF._in(2.7209), CF._in(2.5009), CF._in(0.020)
 SLEEVE_Z0 = -(T - CF._in(0.031))                                   # -16.485: the sleeve's air-side end
 BEND_R = (1.393, 1.376)                                            # neck-to-lip bend: outer, inner arc radii
-SLOT_R, SLOT_DEPTH = 1.865, 0.75                                   # leak-check grooves, 2.99 wide on the model
+SLOT_R, SLOT_DEPTH = CF._in(0.09375), 0.7607                       # leak-check grooves: 3/16 in. round (DXF), depth (STEP)
 DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                            note="DN63CF knife-edge face (vacuum side); 8 clearance holes straddle xref"),
               air_face=dict(origin=[0, 0, -T], normal=[0, 0, -1], xref=[1, 0, 0], note="air-side face, camera side"),
@@ -54,11 +54,11 @@ DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
 
 def flange_body() -> cq.Workplane:
     fl = CF.disc(OD, T, 0.0, S["chamfer"])
-    fl = fl.cut(CF.recess_cutter(KNIFE, BORE_VAC / 2, S["bore_round"]))
+    fl = fl.cut(CF.recess_cutter(KNIFE, BORE_VAC / 2, 0.0))   # bore edge sharp on Lesker's DXF and STEP (issue 48)
     fl = fl.cut(CF._rev([(0, 1), (BORE_VAC / 2, 1), (BORE_VAC / 2, Z_STEP), (BORE_AIR / 2, Z_STEP),
                          (BORE_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T - 1),
                          (0, -T - 1)]))
-    fl = fl.cut(CF.od_groove(OD, T, OD_GROOVE[0], OD_GROOVE[1]))   # measured: r 0.041 in., 0.010 in. deep
+    fl = fl.cut(CF.od_groove(OD, T, OD_GROOVE[0], OD_GROOVE[1]))   # r 0.040 in., 0.010 in. deep
     fl = fl.cut(CF.clearance_holes(SIZE, 0.0, -T, ch=0.0))                # square-edged holes on Lesker's model
     return fl.cut(CF.leak_slots(SIZE, KNIFE, OD, r=SLOT_R, depth=SLOT_DEPTH))
 

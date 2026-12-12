@@ -30,14 +30,21 @@ SIZE = "KF25"
 # faces kf.SEAT_GAP apart (the subsystem models' 4.0 mm; Lesker draws its clamps fully closed, 0.1 to 0.2 mm deeper).
 
 
-def own_parts(gap: float = kf.SEAT_GAP) -> dict:
+# Lesker's STEP is a simplified envelope that turns the wing nut 90 deg on its bolt (wings along the joint axis) and
+# draws the ring as a thin-walled channel with no V-groove. cad_true=True turns the nut as the file does, for the
+# fidelity check only; the channel is not drawn (a clamp without a groove cannot seat a KF joint). The default, used
+# by the assemblies, keeps the nut's wings in the joint plane and the groove.
+CAD_TRUE = dict(nut=dict(kf.CLAMP[SIZE]["nut"], twist=90.0))
+
+
+def own_parts(gap: float = kf.SEAT_GAP, cad_true: bool = False) -> dict:
     """The clamp's nine pieces: two half rings, hinge link, two hinge pins, pivot pin, swing bolt, washer, wing nut."""
-    return kf.clamp_parts(SIZE, gap)
+    return kf.clamp_parts(SIZE, gap, **(CAD_TRUE if cad_true else {}))
 
 
-def reconstruction(gap: float = kf.SEAT_GAP) -> cq.Workplane:
-    """The closed clamp as one compound, its groove seated on flanges `gap` apart."""
-    return kf.clamp(SIZE, gap=gap)
+def reconstruction(gap: float = kf.SEAT_GAP, cad_true: bool = False) -> cq.Workplane:
+    """The closed clamp as one compound, its groove seated on flanges `gap` apart (cad_true: the file's nut pose)."""
+    return kf.clamp(SIZE, gap=gap, **(CAD_TRUE if cad_true else {}))
 
 
 own = reconstruction

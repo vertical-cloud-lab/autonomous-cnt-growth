@@ -322,3 +322,5 @@ vendor_cad:
   files:
     - {file: "qf16-075-c.stp", sha256: 91eba6a4e6273b86d70c171308ecac8f94a74a88f8dcaa4c9ced126a35bee56c, fidelity_only: "drawn fully closed: in a made-up joint its groove flanks sit about 0.55 mm (radially) inside the backs of two KF16 flanges, 35 mm3 per flange; the models need the clamp as installed", to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, -0.022, 0.0]}}
     - {file: "qf16-075-c.dxf", sha256: 520d5bcdc54496ab546ab6df153e261908be636f21acba9418c1e8264296e8c1, kind: 2D drawing}
+
+fidelity_note: "Issue 48: link width, bolt neck and thread now take the STEP's round values (9.0, 4.3, 5.0; the 3D-viewer mesh read 8.90, 4.25, 4.95): 17 of the file's 54 mating features match at 0.025 mm; the rest are cast detail (rivet ends, the wing nut's arcs, the hinge and bolt ears), and the clamp still fails at the new gates."

@@ -51,7 +51,7 @@ dimensions:
     dimensioned tube end. Both MKS product images favor a longer port with a 15 mm hub on the flange (silhouette IoU at 40.4 / 42.9 / 45.9:
     Lesker photo 0.957 / 0.974 / 0.989, data sheet cover 0.935 / 0.951 / 0.966, still rising at 47.4); kept at the drawing until a unit is
     measured; range 40.4 to 48', confidence: medium}
-- {name: connector shell proud of the rear face; jack screws proud, value_mm: 5.0; 5.2, uncertainty_mm: 0.2, source: 'printed .20 in. [5]; jack
+- {name: connector shell proud of the rear face; jack screws proud, value_mm: 5.08; 5.2, uncertainty_mm: 0.2, source: 'printed .20 in. [5] (inches, mm referenced: 5.08); jack
     screws 6.4 units on the side view', confidence: 'high; medium'}
 - {name: port tube OD x wall, value_mm: 12.7 x 0.89, uncertainty_mm: 0.1, source: 'STRAIGHT TUBE .50 O.D. view and data sheet; hatched wall 1.1
     units (0.035 in. assumed)', confidence: 'high (OD), medium (wall)'}
@@ -104,7 +104,7 @@ fidelity:
   - {name: body diameter (2.56 in.), stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
   - {name: 'body length, front face to rear face (2.94 in.)', stated_mm: 74.7, model_mm: 74.7, diff_pct: 0.0, mating: false}
   - {name: body face to the tube end (1.59 in.), stated_mm: 40.4, model_mm: 40.4, diff_pct: 0.0, mating: false}
-  - {name: D-sub shell proud of the rear face (.20 in.), stated_mm: 5.0, model_mm: 5.0, diff_pct: 0.0, mating: false}
+  - {name: D-sub shell proud of the rear face (.20 in.), stated_mm: 5.08, model_mm: 5.08, diff_pct: 0.0, mating: false}
   - {name: port tube OD (.50 in.), stated_mm: 12.7, model_mm: 12.7, diff_pct: 0.0, mating: true}
   - {name: 'KF16 flange OD (1.18 in., Lesker KF note)', stated_mm: 29.97, model_mm: 29.972, diff_pct: 0.01, mating: true}
   - {name: 'jack-screw pitch (1.312 in., MIL-DTL-24308 shell A)', stated_mm: 33.32, model_mm: 33.325, diff_pct: 0.01, mating: true}
@@ -134,6 +134,67 @@ fidelity:
   visual_check: render and overlays compared by eye with the drawing and photo (overlays in /tmp, not committed)
   not_faithful: internal diaphragm and electronics not modeled; tube wall and KF recess are section estimates; text and the label artwork are not
     modeled
+  dimension_checks:
+  - name: "body diameter (2.56 in.)"
+    stated_mm: 65.024
+    tol_mm: 0.05
+    source: "MKS a-Baratron AA01 dimensional drawing (a-baratron-AA01-DIM.pdf; 'dimensions are nominal values in inches (mm referenced)'), end view: 2.56 [65]"
+    measure: {cyl_d: {near: [22.981, 22.981, 80], axis: [0, 0, 1]}}
+    note: "the model uses the reference 65.0, 0.024 under 2.56 in."
+  - name: "body length, front face to rear face (2.94 in.)"
+    stated_mm: 74.676
+    tol_mm: 0.05
+    source: "MKS a-Baratron AA01 dimensional drawing (a-baratron-AA01-DIM.pdf; 'dimensions are nominal values in inches (mm referenced)'), NW-KF-16 view: 2.94 [74.7]"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[20, 5, 42.9], [21.35, 21.35, 117.6]]}}
+    note: "the model uses the reference 74.7, 0.024 over 2.94 in.; measured to the rear face outside the 0.15 label disc"
+  - name: "body front face to the tube end in the KF16 flange (1.59 in.)"
+    stated_mm: 40.386
+    tol_mm: 0.05
+    source: "MKS a-Baratron AA01 dimensional drawing (a-baratron-AA01-DIM.pdf; 'dimensions are nominal values in inches (mm referenced)'), NW-KF-16 view: 1.59 [40.4]"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[6.3, 0, 2.5], [20, 5, 42.9]]}}
+    note: "the extension line lands on the tube end inside the flange (part.yaml dimensions); the sealing face is drawn 2.5 beyond it, scaled, not printed"
+  - name: "D-sub shell proud of the rear face (.20 in.)"
+    stated_mm: 5.08
+    tol_mm: 0.05
+    source: "MKS a-Baratron AA01 dimensional drawing (a-baratron-AA01-DIM.pdf; 'dimensions are nominal values in inches (mm referenced)'), every side view: .20 [5]"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[21.35, 21.35, 117.6], [0, 14.3, 122.68]]}}
+  - name: "port tube OD (.50 in.)"
+    stated_mm: 12.7
+    tol_mm: 0.05
+    source: "MKS a-Baratron AA01 dimensional drawing (a-baratron-AA01-DIM.pdf; 'dimensions are nominal values in inches (mm referenced)'): STRAIGHT TUBE .50 O.D. (view label)"
+    measure: {cyl_d: {near: [6.35, 0, 20], axis: [0, 0, 1]}}
+  - name: "KF16 flange OD (1.18 in.)"
+    stated_mm: 29.972
+    tol_mm: 0.05
+    source: "Lesker KF note Figure 6C, KF16, as transcribed in cad/library/standards/vacuum_flanges.py"
+    measure: {cyl_d: {near: [14.986, 0, 1.5], axis: [0, 0, 1]}}
+  - name: "KF16 flange rim thickness at the OD (0.12 in.)"
+    stated_mm: 3.048
+    tol_mm: 0.05
+    source: "Lesker KF note Figure 6C, KF16, as transcribed in cad/library/standards/vacuum_flanges.py"
+    measure: {bbox: {axis: "z", region: [14.976, 14.986, -0.005, 0.005, -1, 10]}}
+    note: "box of the flange cut to a 0.01 mm column just inside the OD: the rim plus 0.003 of the 15 deg taper"
+  - name: "KF16 flange back taper, 15 deg from the face (included cone angle, deg)"
+    stated_mm: 150
+    tol_mm: 0.05
+    source: "Lesker KF note Figure 6C, KF16, as transcribed in cad/library/standards/vacuum_flanges.py"
+    measure: {cone_angle: {near: [11, 0, 4.116]}}
+    note: "degrees, not mm"
+  - name: "KF16 flange counterbore at the face (0.69 in.)"
+    stated_mm: 17.526
+    tol_mm: 0.05
+    source: "Lesker KF note Figure 6C, KF16, as transcribed in cad/library/standards/vacuum_flanges.py"
+    measure: {cyl_d: {near: [8.763, 0, 1.3], axis: [0, 0, 1]}}
+  - name: "jack-screw pitch (1.312 in.)"
+    stated_mm: 33.3248
+    tol_mm: 0.05
+    source: "MIL-DTL-24308 shell A (DA-15), as transcribed in part.yaml dimensions and build.py JACK; the standard was not opened in this run"
+    measure: {axis_gap: {near: [[-15.5324, 9.9, 121.6], [17.7924, 9.9, 121.6]]}}
+  - name: "jack-screw hex across flats (3/16 in.)"
+    stated_mm: 4.7625
+    tol_mm: 0.05
+    source: "MIL-DTL-24308 shell A (DA-15), as transcribed in part.yaml dimensions and build.py JACK; the standard was not opened in this run"
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[14.2811, 9.9, 120.6], [19.0436, 9.9, 120.6]]}}
 still_guessed:
 - KF16 face position (42.9 from the body face as drawn; the product images suggest 46 to 48) until a unit is measured; whether the real flange
   has the 15 mm hub both product images show

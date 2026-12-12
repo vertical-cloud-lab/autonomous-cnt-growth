@@ -13,7 +13,7 @@ vendor_cad:
   terms: "McMaster CAD terms forbid redistribution; not fetched. Modeled from the table."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "7592T663.step", sha256: 8294afcdda515db87b6a8b8c5cb1b928230e893ead01a8232146b75b946304b0, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 1, 0], deg: 90}], translate: [0.0, 0.0, 0.502]}}
+    - {file: "7592T663.step", sha256: 8294afcdda515db87b6a8b8c5cb1b928230e893ead01a8232146b75b946304b0, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 270}], translate: [0.0, 0.0, 0.5207]}}
 drawing:
   url: https://www.mcmaster.com/products/hydrogen-signs/
   note: McMaster hydrogen signs table (size, material, thickness, hole count and diameter); no readable drawing
@@ -21,12 +21,21 @@ reconstruction:
   - {feature: "width x height", value_mm: "254 x 177.8 (10 x 7 in.)", source: "McMaster table", confidence: "high"}
   - {feature: "thickness", value_mm: "1.016 (0.04 in.)", source: "McMaster table", confidence: "high"}
   - {feature: "mounting holes", value_mm: "4 x 4.76 dia (3/16 in.)", source: "McMaster table", confidence: "high"}
-  - {feature: "hole positions", value_mm: "9.5 in from each edge at the corners", source: "estimate", confidence: "low"}
-  - {feature: "corner radius", value_mm: "6.35", source: "estimate", confidence: "low"}
-  - {feature: "Danger header band", value_mm: "top 28 % of the height, 0.8 wide x 0.1 deep score line", source: "OSHA/ANSI layout; cosmetic", confidence: "low"}
+  - {feature: "hole positions", value_mm: "12.7 (1/2 in.) from each edge at the corners: (+-114.3, +-76.2); were 9.525 (estimate)", source: "McMaster's STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "corner radius", value_mm: "8.89 (0.35 in.); was 6.35 (estimate)", source: "McMaster's STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "Danger header band", value_mm: "from the top edge down to y = 13.19 (the STEP's printed band); 0.8 wide x 0.05 deep score line at its lower edge (render aid)", source: "McMaster's STEP, measured (issue 48); cosmetic", confidence: "high"}
+  - {feature: "vendor frame", value_mm: "to_part_frame turned 270 deg about y, z shift 0.5207 (the file's printed face was on the wall side and its header at the bottom)", source: "McMaster's STEP, measured (issue 48)", confidence: "high"}
 datums:
   wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   front_face: {origin: [0, 0, 1.016], normal: [0, 0, 1]}
-  mounting_holes: {points: [[-117.5, -79.4, 0], [-117.5, 79.4, 0], [117.5, -79.4, 0], [117.5, 79.4, 0]], diameter: 4.76, screw: "#8 or M4, not included; positions estimated"}
+  mounting_holes: {points: [[-114.3, -76.2, 0], [-114.3, 76.2, 0], [114.3, -76.2, 0], [114.3, 76.2, 0]], diameter: 4.76, screw: "#8 or M4, not included; positions from McMaster's STEP (issue 48)"}
 fidelity:
-  - {feature: "width x height x thickness", drawing_mm: "254 x 177.8 x 1.016", model_mm: "254.0 x 177.8 x 1.02", diff_pct: 0.0}
+  checks:
+    - {feature: "width x height x thickness", drawing_mm: "254 x 177.8 x 1.016", model_mm: "254.0 x 177.8 x 1.02", diff_pct: 0.0}
+  exceptions:
+    - gates: [mating]
+      kinds: [cylinder]
+      region: [-127.1, 127.1, -89.0, 89.0, 1.0165, 1.03]
+      what: the printed DANGER oval
+      kind: cosmetic
+      reason: McMaster's STEP prints the sign's graphics (the DANGER oval, the header band and the lettering) as raised faces 0.006 to 0.013 mm thick on the front, and the oval's arcs read as cylinders; the model draws the front face flat (with a 0.05 mm score at the header band's lower edge for renders), within 0.013 mm of every printed face

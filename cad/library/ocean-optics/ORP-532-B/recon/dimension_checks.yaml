@@ -1,0 +1,211 @@
+# Drawing and spec-table dimensions of the ORP-532-B and the ORP-LWD-47, checked on build("drawing") by
+# cad/library/check_dimensions.py (issue 48, item 3). Hand-written; recon/write_part_yaml.py copies this list into
+# part.yaml under fidelity.dimension_checks. Part frame and numbers as in build.py (origin on the probe axis at the
+# boss's front face, +Z toward the sample). build("drawing") is the BOM C22b configuration: the ORP-LWD-47 barrel on
+# the boss, both fibers, engraved top face. Neither drawing prints a tolerance (only "dimensions in brackets are in
+# inches"), so every check uses 0.05 mm. The drawings were re-read 2026-12-11 (sha256 as in sources).
+dimension_checks:
+  # ---- printed on CD_ORP-XXX (probe)
+  - name: body width (straight side to chamfered side)
+    stated_mm: 23.238
+    tol_mm: 0.05
+    source: "Ocean Optics customer drawing CD_ORP-XXX (2026-05 upload, sha256 ba4c59dd), top view: printed 23.238 [.915]"
+    note: "The product sheet (rev 05222025) gives the body as 0.96 in. (24.38 mm) wide; the drawing's value is kept (the
+      calibrated photos read 23.1 +- 0.4, cross_checks)."
+    measure: {plane_gap: {normal: [1, 0, 0], near: [[6.759, 0, -30], [-16.479, 0, -30]]}}
+  - name: body height (top face to bottom face)
+    stated_mm: 14.738
+    tol_mm: 0.05
+    source: "CD_ORP-XXX, front view: printed 14.738 [.580] (the product sheet's 0.58 in. agrees)"
+    measure: {plane_gap: {normal: [0, 1, 0], near: [[3.0, 6.629, -10], [3.0, -8.109, -10]]}}
+  - name: rear end of the FC threads to the boss's front face
+    stated_mm: 66.530
+    tol_mm: 0.05
+    source: "CD_ORP-XXX, top and front views: printed 66.530 [2.619]"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[3.94, 0, -66.53], [2.0, 0, 0]]}}
+  - name: standard shaft diameter (3/8 in.)
+    stated_mm: 9.525
+    tol_mm: 0.05
+    source: "CD_ORP-XXX, front view: printed 9.525 [.375]; product sheet: shaft 3/8 x 2 in., 316 SS"
+    note: "Drawn in build(barrel='standard') only; build('drawing') carries the ORP-LWD-47 instead, and
+      check_dimensions.py cannot pass the configuration. The value is the model's (build.py P['shaft_d']); measured
+      9.525 on build(barrel='standard') with check_dimensions.measure (cyl_d near [4.7625, 0, 25]) on 2026-12-11."
+    measure: {value: 9.525}
+  - name: standard shaft length (boss face to tip, 2 in.)
+    stated_mm: 50.801
+    tol_mm: 0.05
+    source: "CD_ORP-XXX, top and front views: printed 50.801 [2.000]"
+    note: "As above: build(barrel='standard') only; the model's P['shaft_len'], measured 50.801 there (plane_gap z,
+      boss face to tip face) on 2026-12-11."
+    measure: {value: 50.801}
+  - name: overall length with the standard shaft (rear of the FC threads to the tip)
+    stated_mm: 117.331
+    tol_mm: 0.05
+    source: "CD_ORP-XXX, top and front views: printed 117.331 [4.619]"
+    note: "As above: build(barrel='standard') only; 66.530 + 50.801 in the model, measured 117.331 there (plane_gap z)
+      on 2026-12-11."
+    measure: {value: 117.331}
+  # ---- printed on CD_ORP-LWD-47 (barrel)
+  - name: ORP-LWD-47 barrel diameter (1 in.)
+    stated_mm: 25.400
+    tol_mm: 0.05
+    source: "Ocean Optics customer drawing CD_ORP-LWD-47 (2026-05 upload, sha256 4a082d08): printed 25.400 [1.000];
+      lens-barrel page: 1 in. diameter"
+    measure: {cyl_d: {near: [12.7, 0, 60], axis: [0, 0, 1]}}
+  - name: ORP-LWD-47 collar diameter
+    stated_mm: 28.575
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: printed 28.575 [1.125] (twice)"
+    measure: {cyl_d: {near: [14.2875, 0, 82.6], axis: [0, 0, 1]}}
+  - name: ORP-LWD-47 front face to the collar's front shoulder
+    stated_mm: 10.168
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: printed 10.168 [.400]"
+    note: "The model uses 10.20, the drawing's vectors at the shoulder where the collar's 0.78 chamfer starts
+      (recon/measure_drawings.py); printed and vector readings differ by 0.032."
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[11.0, 0, 98.37], [13.1, 0, 88.17]]}}
+  - name: ORP-LWD-47 collar length
+    stated_mm: 11.113
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: printed 11.113 [.438]"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[13.1, 0, 88.17], [13.1, 0, 77.06]]}}
+  - name: ORP-LWD-47 length, front face to the stalk's shoulder (on the boss face)
+    stated_mm: 98.370
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: printed 98.370 [3.873]; the lens-barrel page's 3.9 in. agrees"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[11.0, 0, 98.37], [2.0, 0, 0]]}}
+  - name: ORP-LWD-47 M7 x 0.5 external thread length
+    stated_mm: 6.0
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: printed 6 [.236], M7 x 0.5 External Thread"
+    represented: false
+    why: "Inside the boss: the model draws the boss solid and ends the barrel's stalk at the boss's front face (Z = 0),
+      so neither the thread nor its tapped hole is drawn."
+  - name: M7 x 0.5 thread major diameter
+    stated_mm: 7.0
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47: M7 x 0.5 External Thread; ISO 261 basic major diameter 7 mm"
+    represented: false
+    why: "Inside the boss, as above."
+  # ---- measured from the drawings' vectors (recon/measure_drawings.py, about 0.02 mm); no printed value or tolerance
+  - name: body length, rear face to front face (without the boss)
+    stated_mm: 54.00
+    tol_mm: 0.05
+    source: "CD_ORP-XXX front view, vectors (recon/drawing_measurements.json: front_view edges 54.00 long)"
+    note: "The product sheet's 2.25 in. (57.15) matches neither 54.0 nor 58.49 with the boss; the drawing is kept."
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[-5.0, 0, -58.49], [3.0, 5.0, -4.49]]}}
+  - name: FC threads proud of the body's rear face
+    stated_mm: 8.04
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and front views, vectors (recon/measure_drawings.py)"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[3.94, 0, -66.53], [-5.0, 0, -58.49]]}}
+  - name: boss diameter
+    stated_mm: 9.50
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and front views, vectors (recon/measure_drawings.py)"
+    measure: {cyl_d: {near: [4.75, 0, -2.5], axis: [0, 0, 1]}}
+  - name: boss length, body front face to the boss's front face
+    stated_mm: 4.49
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and front views, vectors (4.12 straight + 0.37 chamfer)"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[3.0, 5.0, -4.49], [2.0, 0, 0]]}}
+  - name: optical axis to the body's straight side
+    stated_mm: 6.759
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top view: half the printed 23.238 width less the axis offset 4.86 read from the vectors"
+    measure: {plane_pos: {normal: [1, 0, 0], near: [6.759, 0, -30]}}
+  - name: optical axis above the body's bottom face
+    stated_mm: 8.109
+    tol_mm: 0.05
+    source: "CD_ORP-XXX front view: half the printed 14.738 height plus the axis offset 0.74 read from the vectors"
+    measure: {plane_pos: {normal: [0, -1, 0], near: [3.0, -8.109, -10]}}
+  - name: FC receptacle spacing (excitation to collection axis)
+    stated_mm: 11.00
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and rear views, vectors (receptacles at +-5.50 from the body's width center)"
+    measure: {axis_gap: {near: [[-5.86, 0, -60], [5.14, 0, -60]], axis: [0, 0, 1]}}
+  - name: FC receptacle base diameter
+    stated_mm: 9.00
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and rear views, vectors"
+    measure: {cyl_d: {near: [5.14, 0, -60], axis: [0, 0, 1]}}
+  - name: FC receptacle base length (neck to the body's rear face)
+    stated_mm: 3.20
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top and front views, vectors"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[4.64, 0, -61.69], [-5.0, 0, -58.49]]}}
+  - name: FC receptacle neck diameter
+    stated_mm: 6.98
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top view, vectors"
+    measure: {cyl_d: {near: [4.13, 0, -62.24], axis: [0, 0, 1]}}
+  - name: FC receptacle neck length
+    stated_mm: 1.10
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top view, vectors"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[4.39, 0, -62.79], [4.64, 0, -61.69]]}}
+  - name: FC coupling thread major diameter (M8 x 0.75)
+    stated_mm: 8.00
+    tol_mm: 0.05
+    source: "IEC 61754-13 (FC connector interface): M8 x 0.75 coupling thread, as transcribed in part.yaml sources;
+      CD_ORP-XXX vectors 8.00"
+    measure: {cyl_d: {near: [4.64, 0, -65.405], axis: [0, 0, 1]}}
+  - name: FC coupling thread length
+    stated_mm: 3.74
+    tol_mm: 0.05
+    source: "CD_ORP-XXX top view, vectors"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[3.94, 0, -66.53], [4.39, 0, -62.79]]}}
+  - name: FC receptacle bore diameter
+    stated_mm: 6.08
+    tol_mm: 0.05
+    source: "CD_ORP-XXX rear view, vectors"
+    measure: {cyl_d: {near: [3.68, 0, -66.0], axis: [0, 0, 1]}}
+  - name: FC ferrule alignment-sleeve bore (2.5 mm ferrule)
+    stated_mm: 2.5
+    tol_mm: 0.05
+    source: "IEC 61754-13: 2.5 mm ferrule, as transcribed in part.yaml sources"
+    measure: {cyl_d: {near: [1.89, 0, -64.0], axis: [0, 0, 1]}}
+  - name: FC keyway width
+    stated_mm: 2.15
+    tol_mm: 0.05
+    source: "IEC 61754-13: keyway >= 2.15 mm, as transcribed in part.yaml sources"
+    note: "The standard gives a minimum; the model draws the minimum."
+    measure: {plane_gap: {normal: [-0.76604, -0.64279, 0], near: [[2.06627, -3.37214, -66.03], [3.71325, -1.99014, -66.03]]}}
+  - name: ORP-LWD-47 barrel length, front face to its rear face
+    stated_mm: 66.39
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47 side view, vectors (recon/measure_drawings.py)"
+    measure: {plane_gap: {normal: [0, 0, 1], near: [[11.0, 0, 98.37], [8.0, 0, 31.98]]}}
+  - name: ORP-LWD-47 stalk diameter (3/8 in.)
+    stated_mm: 9.52
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47 side view, vectors"
+    measure: {cyl_d: {near: [4.76, 0, 15], axis: [0, 0, 1]}}
+  - name: ORP-LWD-47 front aperture diameter
+    stated_mm: 20.10
+    tol_mm: 0.05
+    source: "CD_ORP-LWD-47 front view, vectors (two circles, 20.02 and 20.12)"
+    measure: {cyl_d: {near: [10.05, 0, 97.5], axis: [0, 0, 1]}}
+  # ---- spec tables
+  - name: armored cable outer diameter (stainless-steel BX)
+    stated_mm: 5.0
+    tol_mm: 0.05
+    source: "Ocean Optics, Optical Fiber Technical Information page, jacket table: stainless-steel BX 5.0 mm (fetched
+      2026-12-10); product sheet: 1 m stainless steel armor cable"
+    note: "That the ORP uses the BX jacket is inferred from P1 (4.87 +- 0.15, recon/armor_check.py)."
+    measure: {cyl_d: {near: [3.14, 0, -102.28], axis: [0, 0, 1]}}
+  - name: ORP-LWD-47 working distance (from the barrel's front face)
+    stated_mm: 47.0
+    tol_mm: 0.05
+    source: "Lens Barrels for Raman Probes page; Raman Probes and Accessories brochure (Oct 2025) p. 9; Raman
+      applications brochure (Feb 2026) p. 6: WD 47 mm (20 to 100 mm available)"
+    note: "A datum, not geometry: DATUMS['focus'] sits 47.0 beyond the barrel's front face. No source names the
+      reference face; the barrel's front face is assumed."
+    measure: {value: 47.0}
+  - name: standard lens working distance (from the shaft tip)
+    stated_mm: 7.0
+    tol_mm: 0.05
+    source: "General Purpose Raman Probe product sheet (rev 05222025): 9 mm focal length, 7 mm working distance"
+    note: "A datum, not geometry: DATUMS['focus_standard'] sits 7.0 beyond the shaft tip. The series page gives the
+      ORP-532-B lens as 10 mm focal length, the product sheet 9 mm; neither changes the 7 mm working distance."
+    measure: {value: 7.0}

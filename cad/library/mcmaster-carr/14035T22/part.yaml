@@ -19,11 +19,34 @@ reconstruction:
   - {feature: "vertex-to-vertex height x width", value_mm: "279.4 x 279.4 (11 x 11 in.)", source: "McMaster table (read as the diamond's extent)", confidence: "medium"}
   - {feature: "thickness", value_mm: "2.54 (0.1 in.)", source: "McMaster table", confidence: "high"}
   - {feature: "mounting holes", value_mm: "4 x 5.56 dia (7/32 in.)", source: "McMaster table", confidence: "high"}
-  - {feature: "hole positions", value_mm: "on the axes, 22 in from each vertex (117.7 from center)", source: "estimate", confidence: "low"}
+  - {feature: "hole positions", value_mm: "on the axes, 22 mm in from each vertex (117.7 from center)", source: "estimate", confidence: "low"}
   - {feature: "field boundaries", value_mm: "two 1.0 wide x 0.2 deep score lines, edge midpoint to edge midpoint", source: "NFPA 704 layout; cosmetic for rendering", confidence: "medium"}
 datums:
   wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   front_face: {origin: [0, 0, 2.54], normal: [0, 0, 1]}
   mounting_holes: {points: [[0, 117.7, 0], [117.7, 0, 0], [0, -117.7, 0], [-117.7, 0, 0]], diameter: 5.56, screw: "#10 or M5, not included; positions estimated"}
 fidelity:
-  - {feature: "height x width x thickness", drawing_mm: "279.4 x 279.4 x 2.54", model_mm: "279.4 x 279.4 x 2.54", diff_pct: 0.0}
+  envelope: {feature: "height x width x thickness", drawing_mm: "279.4 x 279.4 x 2.54", model_mm: "279.4 x 279.4 x 2.54", diff_pct: 0.0}
+  dimension_checks:
+    - name: height, vertex to vertex (11 in.)
+      stated_mm: 279.4
+      tol_mm: 0.05
+      source: "McMaster-Carr NFPA diamonds table, 14035T22 row: 11 x 11 in. (as transcribed in part.yaml sources; the page needs JavaScript, 2026-12-11)"
+      measure: {bbox: y}
+      note: "the table's 11 x 11 in. is read as the diamond's vertex-to-vertex extent (medium confidence)"
+    - name: width, vertex to vertex (11 in.)
+      stated_mm: 279.4
+      tol_mm: 0.05
+      source: "McMaster-Carr NFPA diamonds table, 14035T22 row: 11 x 11 in. (as transcribed in part.yaml sources)"
+      measure: {bbox: x}
+    - name: thickness (0.1 in. fiberglass)
+      stated_mm: 2.54
+      tol_mm: 0.05
+      source: "McMaster-Carr NFPA diamonds table, 14035T22 row: thickness 0.1 in. (as transcribed in part.yaml sources)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[50, 0, 0], [50, 0, 2.54]]}}
+    - name: mounting hole diameter (7/32 in.)
+      stated_mm: 5.55625
+      tol_mm: 0.05
+      source: "McMaster-Carr NFPA diamonds table, 14035T22 row: 4 mounting holes, 7/32 in. dia. (as transcribed in part.yaml sources)"
+      measure: {cyl_d: {near: [2.778, 117.7, 1.27], axis: [0, 0, 1]}}
+  note: "McMaster's table gives no hole positions, so they are not checked; the model's 22 mm in from each vertex is an estimate"

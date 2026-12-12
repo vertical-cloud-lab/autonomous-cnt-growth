@@ -18,6 +18,12 @@ The model builds from the committed reconstructions (`--source drawing`), so the
 the model can be from the maker's own file. All 13 are within 2 % on every bounding-box length and box
 face; TR6 is the one documented exception.
 
+> **Superseded gates (issue 48, 2026-12-11).** The 2 % box check below is the 2026-12-10 record. The library
+> now gates every part at hundredths of a millimeter (mating features 0.025 mm, envelope 0.1 mm or 0.1 %,
+> surface 0.1 mm on mating faces and 0.25 mm elsewhere, volume 0.5 %), and the Thorlabs parts here were
+> re-measured from their STEP files to meet them (BA2's counterbore is 6.858 deep, not 6.4). Each part's
+> current reading is in [`design/integrated/fidelity/vendor_vs_reconstruction.md`](../../integrated/fidelity/vendor_vs_reconstruction.md).
+
 | Part | Status | Vendor box X x Y x Z (mm) | Drawn box (mm) | Length diff X / Y / Z (%) | Largest face shift (mm, % of size) | Worst section outline diff (mm, at z) | Volume vendor / drawn (cm3, diff %) |
 |---|---|---|---|---|---|---|---|
 | Edmund Optics 62-932 | pass | 50.0 x 50.0 x 178.9 | 50.0 x 50.0 x 178.9 | -0.0 / -0.0 / -0.0 | 0.00 (0.0 %) | 0.35 (z 137.6) | 188.3 / 189.9 (+1 %) |
