@@ -1,0 +1,539 @@
+"""The CNT twin's benchmark grid: arms x seeds x horizon, the rows it makes, and the tools a compute slice needs.
+Ported from byu-vcl's ``vertical-lab/twin/bench6.py`` (round 6, branch claude/twin-round6).
+
+    python -m twin.bench status                       # every experiment: rows done and left, estimated hours
+    python -m twin.bench run EXPERIMENT [--workers N] [--seeds 0-11]   # an experiment's rows, here
+    python -m twin.bench ids FILE|ID ... [--slice K] [--workers N] [--hours H]   # a list of run ids (a compute
+                                                      # slice); with --hours, runs not started by then are left
+                                                      # for the next job (rows are atomic: a row is whole or absent)
+    python -m twin.bench plan EXPERIMENT ... --name NAME [--jobs N] [--workers W] [--hours H]   # a slice plan:
+                                                      # the runs packed into jobs by longest-processing-time first,
+                                                      # with the code tree it was made for (twin/out/bench/plans/)
+    python -m twin.bench timings [EXPERIMENT ...]     # measured seconds per row, by engine, arm and horizon
+    python -m twin.bench size                         # the full grid in CPU- and GPU-hours (twin/out/bench/sizing.md)
+    python -m twin.bench one ENGINE ARM SEED YEARS    # one run, printed, not kept
+    python -m twin.bench smoke [YEARS]                # seed 0 of every arm of every engine, timed, rows not kept
+
+**Engines.** A row is one replicate of one arm: ``simulate(cfg)`` runs it and returns the row. The engines:
+
+* ``campaign70``: the campaign run's virtual lab and sparse-GP engine (simulation/campaign/ on claude/video-v3, the
+  run of PR 70 comment 7660594072), used unchanged. Its arms are its policies (sobol, grid, qnipv, qnipv_cost,
+  ucb, ei, hybrid) and its clock is the operations model's 5,854 tested forests a year. The adapter adds the twin's
+  standards around it without editing it: each BoTorch fit runs inside ``torch.random.fork_rng()`` (the fit still
+  seeds itself with the campaign's own ``seed + n``, so the rows are the campaign run's rows), the fits' seeds are
+  recorded, and the row says whether anything drew from torch's global generator outside a fit.
+* ``twin``: the discrete-event twin of children 1, 2 and 4 (twin/campaign.py, twin/truth_*.py, twin/policies.py),
+  through ``twin_engine()``. Until those land it runs ``twin/stub.py``, a placeholder marked as such in every row.
+
+**Rows.** One JSON line per run in ``twin/out/bench/runs/<experiment>.jsonl`` (``<experiment>.slice-<K>.jsonl`` from
+a slice, ``.errors.jsonl`` for runs that raised). Every row carries its config, its result, the 1, 2 and 5-year
+reports and the time to within 1, 2 and 5 % of the true maximum (where the horizon reaches), its seed record,
+whether torch's global generator moved, the machine and pin (``env``, twin/repro.py), the commit and code trees
+(``code``), and its timings. ``twin.repro row RUN_ID`` reruns a committed row and compares it bit for bit.
+
+**The lab's twin standards** (issue 72): at least 12 seeds per arm (``FLOOR``; 16 in the full grid), a 5-year
+horizon reported at 1, 2 and 5 years plus a decade run for the time to within 1, 2 and 5 % (``full`` runs ten years
+and reads the 1, 2 and 5-year reports from the same rows, since nothing in a run depends on its horizon before the
+horizon: checked by ``twin/tests/test_bench.py``), no stopping rule, heteroscedastic noise (the engines' own),
+seeds set everywhere and recorded, no seed switches mid-replay.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+if __package__ in (None, ""):                         # python twin/bench.py: make "twin" importable
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from twin import repro as R  # noqa: E402
+
+R.apply()                                              # before numpy, scipy or torch load
+
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import time  # noqa: E402
+from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
+from datetime import datetime, timezone  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+CAMPAIGN = ROOT / "simulation" / "campaign"
+OUT = Path(os.environ.get("TWIN_BENCH_OUT", HERE / "out" / "bench"))
+RUNS = OUT / "runs"
+PLANS = OUT / "plans"
+FLOOR = 12
+YEAR_RUNS = 5854                     # simulation/campaign: the operations model's tested forests a year
+REPORT_YEARS = (1, 2, 5, 10)
+WITHIN = (1, 2, 5)                   # percent of the true maximum
+
+C70_ARMS = ("sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid")
+
+
+def twin_arms() -> tuple:
+    """The twin engine's arms: (lab, policy) pairs, from twin.campaign when it lands, else the stub's."""
+    return tuple(twin_engine().ARMS)
+
+
+EXPERIMENTS = {
+    # the runner's first grid: every arm, 12 seeds, one year (issue 72, child 5)
+    "initial": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(12)), years=1.0),
+    "initial_twin": dict(engine="twin", arms=None, seeds=list(range(12)), years=1.0),
+    # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
+    "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
+    "full_twin": dict(engine="twin", arms=None, seeds=list(range(16)), years=10.0),
+    # short rows the determinism check reruns (twin/gpcheck.py): the GP arms of both engines
+    "gpcheck": dict(engine="campaign70", arms=("qnipv", "ucb", "ei"), seeds=[0], years=400 / YEAR_RUNS),
+    # the horizon check: the same runs at two horizons must agree up to the shorter one
+    "horizon": dict(engine="campaign70", arms=("qnipv", "ucb"), seeds=[1], years=800 / YEAR_RUNS),
+    # measured cost curves for sizing: one ten-year row of every arm (seed 0), timed at every checkpoint
+    "scaling": dict(engine="campaign70", arms=C70_ARMS, seeds=[0], years=10.0),
+}
+
+
+def arms_of(exp: dict) -> tuple:
+    return tuple(exp["arms"]) if exp.get("arms") else twin_arms()
+
+
+def cfgs_of(name: str, seeds=None) -> list:
+    e = EXPERIMENTS[name]
+    seeds = list(seeds) if seeds is not None else e["seeds"]
+    return [cfg(e["engine"], a, s, e["years"]) for s in seeds for a in arms_of(e)]
+
+
+def cfg(engine: str, arm: str, seed: int, years: float) -> dict:
+    return dict(engine=engine, arm=arm, seed=int(seed), years=float(years))
+
+
+def _years_tag(y: float) -> str:
+    runs = round(y * YEAR_RUNS)
+    if abs(y - round(y)) < 1e-9:
+        return f"{int(round(y))}y"
+    return f"{runs}r"
+
+
+def run_id(c: dict) -> str:
+    short = {"campaign70": "c70", "twin": "twin"}[c["engine"]]
+    return f"{short}_{c['arm']}_s{c['seed']}_{_years_tag(c['years'])}"
+
+
+def parse_id(rid: str) -> dict:
+    eng, rest = rid.split("_", 1)
+    arm, s, tag = rest.rsplit("_", 2)
+    years = float(tag[:-1]) if tag.endswith("y") else float(tag[:-1]) / YEAR_RUNS
+    return cfg({"c70": "campaign70", "twin": "twin"}[eng], arm, int(s[1:]), years)
+
+
+# ------------------------------------------------------------------------------------------------------ the engines
+def _campaign_modules():
+    if str(CAMPAIGN) not in sys.path:
+        sys.path.insert(0, str(CAMPAIGN))
+    import warnings
+    warnings.filterwarnings("ignore")
+    import campaign as C
+    import engine as E
+    import virtual_lab as V
+    return C, E, V
+
+
+def _within(curve_years, fracs, levels=WITHIN):
+    """Years until the recommendation first comes within each level (percent) of the true maximum, or None."""
+    out = {}
+    for p in levels:
+        t = next((y for y, f in zip(curve_years, fracs) if f >= 1.0 - p / 100.0), None)
+        out[f"{p}pct"] = None if t is None else round(float(t), 5)
+    return out
+
+
+def _sim_campaign70(c: dict) -> dict:
+    import numpy as np
+    import torch
+
+    from twin.seeding import SeedRecord, master_seed
+    C, E, V = _campaign_modules()
+    n_total = int(round(c["years"] * YEAR_RUNS))
+    seeds = SeedRecord(master_seed(c["seed"]), arm=c["arm"])
+    fit_log = []
+    orig_fit = E.fit_hypers
+    marks = []                                    # (elapsed s) at each checkpoint's evaluation, in order
+    orig_eval = C.evaluate
+
+    def fit(X, y, seed, warm=None):               # the campaign's fit, inside a fork: torch's global generator is
+        fit_log.append(int(seed))                 # restored after it, so nothing outside a fit sees it move
+        with torch.random.fork_rng(devices=[]):
+            return orig_fit(X, y, seed, warm)
+
+    t0 = time.time()
+
+    def evaluate(*a, **k):
+        marks.append(round(time.time() - t0, 3))
+        return orig_eval(*a, **k)
+
+    E.fit_hypers, C.evaluate = fit, evaluate
+    expected = torch.Generator().manual_seed(c["seed"]).get_state()    # torch's state right after C.run seeds it
+    tmp = OUT / "tmp" / f"{run_id(c)}.{os.getpid()}.json"
+    try:
+        res = C.run(c["arm"], c["seed"], n_total, tmp)
+    finally:
+        E.fit_hypers, C.evaluate = orig_fit, orig_eval
+        tmp.unlink(missing_ok=True)
+    total = time.time() - t0
+    moved = not torch.equal(expected, torch.get_rng_state())
+    seeds._fit_seeds = [("campaign fit (seed + n)", s) for s in fit_log]
+    cps = res["checkpoints"]
+    curve = res["rec_curve"]
+    years = [float(V.years_from_minutes(cm)) for _, cm, _ in curve]
+    fr = [f for _, _, f in curve]
+    reports = {}
+    for y in REPORT_YEARS:
+        r = next((r for r in cps if r["n_runs"] >= y * YEAR_RUNS), None)
+        if r is not None and y <= c["years"] + 1e-9:
+            reports[f"{y}y"] = {k: r.get(k) for k in ("n_runs", "rmse_logH", "rmse_logH_forest", "cover90",
+                                                      "cover90_forest", "rec_frac", "rmse_logE_forest",
+                                                      "rmse_logrho_forest", "years_5854", "rel_err_forest_pct")}
+    # the recommendation curve, kept at every decision for the first 2,000 runs and every fourth one after
+    keep = [i for i, (n, _, _) in enumerate(curve) if n <= 2000 or i % 4 == 0 or i == len(curve) - 1]
+    return dict(
+        result=dict(H_max_um=res["H_max_um"], n_runs=res["n_runs"], checkpoints=cps,
+                    rec_curve=[[curve[i][0], curve[i][1], curve[i][2]] for i in keep],
+                    final_rec_frac=fr[-1] if fr else None),
+        reports=reports,
+        within_years=_within(years, fr),
+        seeds=dict(seeds.to_dict(extra=dict(campaign=res["seeds"]))),
+        torch_rng_used=moved,
+        timing=dict(total_s=round(total, 2), acquisition_s=round(res["timing"]["acquisition_s"], 2),
+                    hyperfit_s=round(res["timing"]["hyperfit_s"], 2), n_fits=len(fit_log),
+                    checkpoint_s=[[r["n_runs"], m] for r, m in zip(cps, marks)]),
+        settings=res["settings"],
+        versions=res["versions"],
+    )
+
+
+def twin_engine():
+    """The discrete-event twin when children 1, 2 and 4 have landed it (twin/campaign.py with ``ARMS`` and
+    ``simulate(cfg) -> dict``), else the placeholder twin/stub.py."""
+    try:
+        from twin import campaign as TC
+        if hasattr(TC, "simulate") and hasattr(TC, "ARMS"):
+            return TC
+    except Exception:
+        pass
+    from twin import stub
+    return stub
+
+
+def _sim_twin(c: dict) -> dict:
+    eng = twin_engine()
+    t0 = time.time()
+    before = R.torch_rng_state()
+    out = eng.simulate(dict(c))
+    out.setdefault("torch_rng_used", R.torch_rng_used(before))
+    out.setdefault("timing", {})
+    out["timing"]["total_s"] = round(time.time() - t0, 2)
+    out["engine_module"] = eng.__name__
+    return out
+
+
+ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin}
+
+
+def simulate(c: dict) -> dict:
+    """One row: run the config and wrap the engine's output with the run id, environment and code."""
+    from twin.seeding import seed_globals
+    seed_globals(c["seed"])
+    body = ENGINES[c["engine"]](c)
+    row = dict(run_id=run_id(c), cfg=dict(c), **body)
+    row["env"] = _env_short()
+    row["code"] = R.code()
+    row["made_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    row["row_sha256"] = R.row_hash(row)
+    return row
+
+
+_ENV = {}
+
+
+def _env_short() -> dict:
+    if not _ENV:
+        fp = R.fingerprint()
+        _ENV.update({k: fp.get(k) for k in ("python", "cpu", "cpu_vendor", "pin", "hash_pinned", "numpy", "scipy",
+                                            "torch", "botorch", "gpytorch", "torch_cpu", "glibc")})
+        _ENV["numpy_simd"] = (fp.get("numpy_simd") or {}).get("enabled")
+        _ENV["blas"] = [f"{d['api']}:{d['arch']}:{d['threads']}" for d in fp.get("blas") or []]
+        _ENV["mkl_cnr"] = (fp.get("mkl") or {}).get("cnr")
+        _ENV["problems"] = R.problems(fp)
+    return dict(_ENV)
+
+
+# ------------------------------------------------------------------------------------------------- rows on disk
+_CACHE = {}
+
+
+def _lines(p: Path) -> list:
+    """The rows of one file, cached by its size and modification time."""
+    if not p.exists():
+        return []
+    st = p.stat()
+    key = (str(p), st.st_size, st.st_mtime_ns)
+    if key not in _CACHE:
+        _CACHE[key] = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    return _CACHE[key]
+
+
+def rows(name: str | None = None) -> dict:
+    """run id -> row, from every rows file of the experiment (or of all experiments)."""
+    out = {}
+    if not RUNS.exists():
+        return out
+    for p in sorted(RUNS.glob("*.jsonl")):
+        if p.name.endswith(".errors.jsonl"):
+            continue
+        if name and not (p.name == f"{name}.jsonl" or p.name.startswith(f"{name}.slice-")):
+            continue
+        for r in _lines(p):
+            out.setdefault(r["run_id"], r)
+    return out
+
+
+def find_row(rid: str, path: str | None = None) -> dict | None:
+    if path:
+        return next((r for r in _lines(Path(path)) if r["run_id"] == rid), None)
+    return rows().get(rid)
+
+
+def experiment_of(rid: str) -> str:
+    for name in EXPERIMENTS:
+        try:
+            if any(run_id(c) == rid for c in cfgs_of(name)):
+                return name
+        except Exception:
+            continue
+    return "adhoc"
+
+
+def _append(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as fh:
+        fh.write(json.dumps(row, separators=(",", ":")) + "\n")
+
+
+def _safe(c):
+    try:
+        return simulate(c)
+    except Exception:
+        import traceback
+        return dict(cfg=c, run_id=run_id(c), error=traceback.format_exc()[-4000:])
+
+
+def _run(todo: list, workers: int, dest, stop_at=None, log=print) -> dict:
+    """Run configs in a process pool, longest first; append each row as it lands. ``dest(cfg) -> Path``."""
+    tm = timings()
+    todo = sorted(todo, key=lambda c: -(est_seconds(c, tm) or 0.0))
+    done, failed, left = 0, 0, []
+    started = time.time()
+    with ProcessPoolExecutor(max(1, workers)) as ex:
+        futs = {}
+        queue = list(todo)
+
+        def submit():
+            while queue and len(futs) < max(1, workers):
+                c = queue.pop(0)
+                if stop_at is not None and time.time() >= stop_at:
+                    left.append(c)
+                    log(f"{run_id(c)}: not started (the slice's hours are up)")
+                    continue
+                futs[ex.submit(_safe, c)] = c
+
+        submit()
+        while futs:
+            for f in as_completed(list(futs)):
+                c = futs.pop(f)
+                r = f.result()
+                p = dest(c)
+                if "error" in r:
+                    failed += 1
+                    _append(p.with_name(p.name.replace(".jsonl", ".errors.jsonl")), r)
+                    log(f"{r['run_id']}: FAILED {r['error'].strip().splitlines()[-1][:200]}")
+                else:
+                    done += 1
+                    _append(p, r)
+                    log(f"{r['run_id']}: row in {r['timing']['total_s']:.0f} s "
+                        f"({done + failed}/{len(todo)}, {time.time() - started:.0f} s)")
+                break
+            submit()
+    return dict(done=done, failed=failed, not_started=[run_id(c) for c in left])
+
+
+def run(name: str, workers: int = 4, seeds=None) -> dict:
+    have = rows(name)
+    todo = [c for c in cfgs_of(name, seeds) if run_id(c) not in have]
+    print(f"{name}: {len(todo)} rows to make ({len(have)} already)", flush=True)
+    return _run(todo, workers, lambda c: RUNS / f"{name}.jsonl")
+
+
+def run_ids(ids: list, workers: int = 4, slice_k: str | None = None, hours: float | None = None) -> dict:
+    have = rows()
+    todo = [parse_id(r) for r in ids if r not in have]
+    stop_at = time.time() + hours * 3600.0 if hours else None
+    suffix = f".slice-{slice_k}" if slice_k else ""
+    print(f"{len(todo)} of {len(ids)} runs to make{f' (slice {slice_k})' if slice_k else ''}", flush=True)
+    return _run(todo, workers, lambda c: RUNS / f"{experiment_of(run_id(c))}{suffix}.jsonl", stop_at=stop_at)
+
+
+# ------------------------------------------------------------------------------------------- timings and sizing
+def timings(names=None) -> dict:
+    """(engine, arm, years) -> list of measured seconds, from every committed row."""
+    out = {}
+    for r in rows().values():
+        c = r["cfg"]
+        if names and experiment_of(r["run_id"]) not in names:
+            continue
+        out.setdefault((c["engine"], c["arm"], round(c["years"], 6)), []).append(r["timing"]["total_s"])
+    return out
+
+
+def per_year_cost(arm: str, engine: str = "campaign70", tm=None) -> dict | None:
+    """Seconds of a row by horizon, from the checkpoint times of the longest rows of the arm: the measured part of
+    the curve and a linear extrapolation of its last year (``size`` explains the model)."""
+    tm = tm if tm is not None else timings()
+    best = None
+    for r in rows().values():
+        c = r["cfg"]
+        if c["engine"] == engine and c["arm"] == arm and r["timing"].get("checkpoint_s"):
+            if best is None or c["years"] > best["cfg"]["years"]:
+                best = r
+    return best
+
+
+def est_seconds(c: dict, tm=None) -> float | None:
+    """A row's expected seconds: the mean of measured rows of the same engine, arm and horizon; else scaled from
+    the longest measured horizon of the arm by the number of decisions (see ``size``); else None."""
+    tm = tm if tm is not None else timings()
+    k = (c["engine"], c["arm"], round(c["years"], 6))
+    if tm.get(k):
+        return sum(tm[k]) / len(tm[k])
+    from twin import sizing
+    return sizing.estimate(c, tm)
+
+
+def _lpt(est: list, n: int) -> list:
+    """Longest processing time first: (run id, seconds) into n bins of about equal total."""
+    bins = [[0.0, []] for _ in range(n)]
+    for rid, s in sorted(est, key=lambda x: -x[1]):
+        b = min(bins, key=lambda x: x[0])
+        b[0] += s
+        b[1].append(rid)
+    return bins
+
+
+def plan(names: list, name: str, jobs: int | None = None, workers: int = 4, hours: float = 5.2) -> dict:
+    """A slice plan: the experiments' runs without rows, packed into jobs of ``workers`` processes by LPT so each
+    job's work fits ``hours`` (by estimate), with the code tree the estimates belong to."""
+    have = rows()
+    tm = timings()
+    est = []
+    for n in names:
+        for c in cfgs_of(n):
+            rid = run_id(c)
+            if rid not in have:
+                est.append((rid, est_seconds(c, tm) or 3600.0))
+    total = sum(s for _, s in est)
+    if jobs is None:
+        jobs = max(1, math.ceil(total / (workers * hours * 3600.0 * 0.85)))
+    bins = _lpt(est, jobs)
+    p = dict(name=name, experiments=names, n_runs=len(est), est_core_h=round(total / 3600.0, 2),
+             workers=workers, hours=hours, code_tree=R.code_tree(), commit=R.code()["commit"],
+             made_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             jobs=[dict(job=i, est_core_h=round(b[0] / 3600.0, 2),
+                        est_wall_h=round(b[0] / 3600.0 / workers, 2), runs=b[1]) for i, b in enumerate(bins)])
+    PLANS.mkdir(parents=True, exist_ok=True)
+    (PLANS / f"{name}.json").write_text(json.dumps(p, indent=1) + "\n")
+    return p
+
+
+def status() -> str:
+    have = rows()
+    tm = timings()
+    L = ["| Experiment | Engine | Arms | Seeds | Years | Rows | Left | Est. core-hours left |", "|---|---|---|---|---|---|---|---|"]
+    for name, e in EXPERIMENTS.items():
+        try:
+            cs = cfgs_of(name)
+        except Exception as ex:
+            L.append(f"| {name} | {e['engine']} | ? | | | | | ({ex!r}) |")
+            continue
+        left = [c for c in cs if run_id(c) not in have]
+        est = sum(est_seconds(c, tm) or 0.0 for c in left) / 3600.0
+        L.append(f"| {name} | {e['engine']} | {len(arms_of(e))} | {len(e['seeds'])} | {e['years']:g} | "
+                 f"{len(cs) - len(left)} | {len(left)} | {est:.1f} |")
+    return "\n".join(L)
+
+
+def main(argv) -> int:
+    import argparse
+    R.reexec_pinned("twin.bench")
+    ap = argparse.ArgumentParser(prog="python -m twin.bench")
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("status")
+    p = sub.add_parser("run")
+    p.add_argument("experiment")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--seeds", default=None)
+    p = sub.add_parser("ids")
+    p.add_argument("ids", nargs="+")
+    p.add_argument("--slice", default=None)
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--hours", type=float, default=None)
+    p = sub.add_parser("plan")
+    p.add_argument("experiments", nargs="+")
+    p.add_argument("--name", required=True)
+    p.add_argument("--jobs", type=int, default=None)
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--hours", type=float, default=5.2)
+    sub.add_parser("timings")
+    sub.add_parser("size")
+    p = sub.add_parser("one")
+    p.add_argument("engine")
+    p.add_argument("arm")
+    p.add_argument("seed", type=int)
+    p.add_argument("years", type=float)
+    a = ap.parse_args(argv)
+    if a.cmd == "status" or a.cmd is None:
+        print(status())
+        return 0
+    if a.cmd == "run":
+        seeds = None
+        if a.seeds:
+            seeds = [int(x) for part in a.seeds.split(",") for x in
+                     (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1) if "-" in part else [part])]
+        r = run(a.experiment, a.workers, seeds)
+        print(json.dumps(r))
+        return 1 if r["failed"] else 0
+    if a.cmd == "ids":
+        ids = []
+        for x in a.ids:
+            ids += Path(x).read_text().split() if Path(x).exists() else [x]
+        r = run_ids(ids, a.workers, a.slice, a.hours)
+        print(json.dumps(r))
+        return 1 if r["failed"] else 0
+    if a.cmd == "plan":
+        p = plan(a.experiments, a.name, a.jobs, a.workers, a.hours)
+        print(json.dumps({k: v for k, v in p.items() if k != "jobs"} | dict(n_jobs=len(p["jobs"]))))
+        return 0
+    if a.cmd == "timings":
+        for k, v in sorted(timings().items()):
+            print(k, f"n={len(v)} mean={sum(v) / len(v):.1f}s max={max(v):.1f}s")
+        return 0
+    if a.cmd == "size":
+        from twin import sizing
+        print(sizing.write())
+        return 0
+    if a.cmd == "one":
+        r = simulate(cfg(a.engine, a.arm, a.seed, a.years))
+        print(json.dumps({k: r[k] for k in ("run_id", "reports", "within_years", "timing", "torch_rng_used")}))
+        return 0
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

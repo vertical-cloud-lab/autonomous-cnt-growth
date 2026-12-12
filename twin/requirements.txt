@@ -1,0 +1,20 @@
+# The CNT twin's pinned environment (twin/repro.py records it in every row). torch comes from the CPU index:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+#   pip install -r twin/requirements.txt
+# Python 3.14.4, as byu-vcl's round-6 twin (vertical-lab/out/twin6/requirements.txt), so the same kernels and the
+# same pins apply on the runner, on GitHub's hosted runners (twin/ci/twin-slices.yml) and on ORC (twin/orc/).
+botorch==0.18.1
+gpytorch==1.15.2
+linear_operator==0.6.1
+matplotlib==3.11.2
+multipledispatch==1.0.0
+numpy==2.5.5
+opt_einsum==3.4.0
+pandas==3.1.1
+pillow==13.0.0
+pyro-ppl==1.9.2
+pytest==9.2.0
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.8.0
+torch==2.15.0+cpu
