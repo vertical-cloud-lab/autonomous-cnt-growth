@@ -53,10 +53,16 @@ its thread gives the form, hand, phase and run-out, where each came from, and a 
   starts. `thread_mark=True` draws that ring, and it is what the check builds. `threads=True` draws real threads on
   the bolts and nuts in the ASME B1.1 basic form; their phase is not fitted, since the files give none (confidence
   medium).
-- **Swagelok SS-400-3: unchanged.** The file draws the 7/16-20 body threads as plain cylinders with a lead-in chamfer
-  and no thread form; ours draws 60 deg rings at the class 2A major diameter, from the shared `swagelok/_swagelok.py`.
-  Any thread form, helical or not, differs from a plain cylinder by up to the thread's depth, so the "7/16-20 body
-  threads" exception stays, and it is the honest one: the file leaves the thread out.
+- **Swagelok SS-400-3: check unchanged.** The file draws the 7/16-20 body threads as plain cylinders with a lead-in
+  chamfer and no thread form; by default ours draws 60 deg rings at the class 2A major diameter, from the shared
+  `swagelok/_swagelok.py`. Any thread form, helical or not, differs from a plain cylinder by up to the thread's depth,
+  so the "7/16-20 body threads" exception stays, and it is the honest one: the file leaves the thread out.
+  `threads=True` (in the part's own `build.py`) carries the rings' profile along a right-hand helix on the body's three
+  stubs and the three nuts, with the nut's ridges half a pitch from the body's crests at any nut position (no overlap
+  finger-tight or made up). The phase is not fitted, since the file gives none: the rings' crest position where
+  each port's helix crosses its local +X. The check still builds the rings (`nut: cad`). Its `part.yaml` is written by
+  `swagelok/_write_yaml.py` from `_evidence.py`, so this option is recorded in `build.py`'s docstring, not in its
+  `reconstruction:`.
 
 ## Before and after
 
@@ -89,8 +95,8 @@ excepted thread area, whose own largest difference is in the fourth column; afte
 | swagelok/SS-400-3 | explained → explained (b) | 0.040 / 0.225 → 0.040 / 0.225 | 0.621 | 0.074 → 0.074 | -6.02 → -6.02 |
 
 (a) Leaves out the remaining narrowed exception (largest difference 0.377 mm there; see below).
-(b) Not changed in this work; its other exceptions (tube sockets, inside corners, edge breaks, internal detail) are
-not about threads.
+(b) The check builds the same rings as before (see above); its other exceptions (tube sockets, inside corners, edge
+breaks, internal detail) are not about threads.
 
 **20 of the 22 parts now pass with no exception.** 91292A126 and SS-400-3 are explained.
 
@@ -114,7 +120,7 @@ not about threads.
   across the curved surface, so samples on those triangles sit up to 0.35 mm off the file's own exact surface, while
   the triangles' corners lie within 0.0022 mm of our thread. Volume is +0.26 %, and mating, envelope and the rest of
   the surface pass.
-- **SS-400-3**: as before (see above).
+- **SS-400-3**: as before, the file draws no thread form (see above).
 
 ## Cost of threads=True
 
@@ -131,6 +137,7 @@ loaded (load average about 20), so read them as upper bounds.
 | Leveling mount 5537T983 | 0.45 | 8.4 | 60 → 162 |
 | Lesker bolt sets, bolt and nut threads (HBS25028138, HBS31224200) | 0.20 | 9.9 to 11.6 | 31 → 144 or 176 |
 | Thorlabs SS25S050 | 0.17 | 5.2 | 19 → 61 |
+| Swagelok SS-400-3, body and three nuts | 1.6 | 19.3 | 364 → 379 |
 
 Lesker's `thread_mark=True` (what their check builds) adds under 0.1 s. The cutters are cached by their arguments, so
 a second screw of the same size in one process costs only the boolean. Keep assemblies and renders on the default and
