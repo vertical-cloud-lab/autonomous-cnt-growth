@@ -1,1 +1,51 @@
 key,item,category,subcategory,value,unit,value_low,value_high,source_url,read_utc,estimate,note
+gra_stipend,"BYU Physics PhD RA stipend, a year",labor,gra,30706,USD/yr,29328,32084,https://physics.byu.edu/graduate/handbook,,yes,PROVISIONAL: operations/data/labor_rates.csv reading (year 1 to year 4); to be re-read
+gra_appointment_hours,"Hours a year of a BYU Physics RA appointment (20 h a week, 52 weeks)",labor,gra,1040,h/yr,,,https://physics.byu.edu/graduate/handbook,,yes,PROVISIONAL
+tuition_grad_semester,"BYU graduate tuition, a semester",labor,gra,4468,USD/semester,4468,8936,https://catalog.byu.edu/policy/tuition-and-fees,,yes,PROVISIONAL: byu-vcl econ.py reading (Latter-day Saint rate); high = non-Latter-day Saint (assumed double)
+ugrad_wage,BYU Physics undergraduate RA wage,labor,undergrad,15.675,USD/h,13.6,17.75,https://physics.byu.edu/undergraduate/ras,,yes,PROVISIONAL
+fringe_student,"BYU payroll benefit rate, students",labor,fringe,0.0385,fraction,0.0,0.077,https://finserve.byu.edu,,yes,"PROVISIONAL: hourly students 0 %, students subject to FICA 7.7 %"
+staff_tech_wage,Staff technician hourly wage,labor,staff,37.35,USD/h,29.03,45.67,https://www.bls.gov/ooh,,yes,PROVISIONAL: operations labor_rates.csv
+fringe_staff,"BYU payroll benefit rate, full-time staff",labor,fringe,0.485,fraction,,,https://finserve.byu.edu,,yes,PROVISIONAL
+faculty_hourly,Faculty hourly proxy for PI oversight,labor,pi,60,USD/h,40,90,,,yes,PROVISIONAL placeholder
+shop_rate,Machine shop rate (machine and machinist),labor,shop,70,USD/h,50,90,bom:X2,2026-12-09,yes,BOM X2 machine shop hours $50-90/h (estimate; rate to confirm with the BYU shop); fab/tools.py RATE_USD_H = 50
+gas_h2_cyl,"Hydrogen UHP, small cylinder (60 ft3)",consumables,gas,80,USD/cylinder,60,100,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K02"
+gas_c2h4_cyl,"Ethylene, quarter-size cylinder (108 ft3)",consumables,gas,465,USD/cylinder,300,640,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K03"
+gas_ar_cyl,"Argon UHP, size 300",consumables,gas,67,USD/cylinder,54.18,79.86,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K04"
+gas_he_cyl,"Helium UHP, size 300",consumables,gas,400,USD/cylinder,300,600,,,yes,PROVISIONAL placeholder
+gas_o2ar_cyl,"1 % O2 in Ar certified mix, size 200",consumables,gas,250,USD/cylinder,150,400,,,yes,PROVISIONAL placeholder
+cyl_rent_day,"Cylinder rental, a cylinder-day",running,cylinder_rental,0.36,USD/cylinder-day,0.22,0.5,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K05"
+chem_stores_fee,"BYU Chemistry Stores order fee, a cylinder",running,gas_fees,16,USD/cylinder,12,20,https://chem.byu.edu/fs-dashboard/chem-stores,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K06"
+wafer_100_oxide,Si wafer 100 mm prime with 100 nm thermal oxide,consumables,substrates_bought,37.05,USD/wafer,26.62,47.48,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K01"
+wafer_100_bare,Si wafer 100 mm prime bare,consumables,substrates_bought,23,USD/wafer,23,23,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K40"
+iml_evaporator_hour,BYU cleanroom evaporator time,consumables,substrates_made,55,USD/h,30,80,,,yes,assumption: BYU IML publishes no rate (operations K20)
+cleanroom_sources_per_batch,"Fe and Al2O3 sources and crucible wear, a cleanroom batch",consumables,catalyst_sources,12.5,USD/batch,5,20,,,yes,assumption (operations K21)
+coupon_cutting,Cutting a coupon (hand scribe or shared dicing saw),consumables,substrates_made,1.245,USD/coupon,0,2.49,,,yes,"design/substrate/throughput.py: Utah Nanofab saw $104.72/h, 20-30 min a wafer of 21 coupons (operations K41)"
+evap_fe_charge,Fe evaporation charge,consumables,catalyst_sources,150,USD/each,100,250,,,yes,PROVISIONAL placeholder
+evap_al2o3_charge,Al2O3 evaporation charge,consumables,catalyst_sources,150,USD/each,100,250,,,yes,PROVISIONAL placeholder
+qcm_crystal,QCM sensor crystal 6 MHz,consumables,catalyst_sources,25,USD/each,15,40,,,yes,PROVISIONAL placeholder
+coupon_bought_coated,"Coupon bought coated (mail-in e-beam and dicing, 15 mm)",consumables,substrates_bought,10.5,USD/coupon,9,12,,,yes,"design/substrate/out/throughput.md route C (Utah, staff-run), from published rates"
+quartz_carrier,Quartz sample carrier,consumables,quartz,80.0,USD/each,40.0,120.0,bom:R8,2026-12-09,yes,quartz fabricator (to quote)  ; BOM price basis estimate;
+quartz_preheat_tube,Fused quartz preheat tube 25 mm OD,consumables,quartz,109.0,USD/each,109.0,109.0,bom:G2,2026-12-09,no,MTI Corporation TQ25D1000 https://mtixtl.com/products/qztube-25ge-1000; BOM price basis fetched;
+indenter_tip,Tungsten carbide rod for a flat punch,consumables,indenter_tips,30.0,USD/each,15.0,45.0,bom:M13,2026-12-09,yes,McMaster-Carr 8788A457 https://www.mcmaster.com/8788A457/; BOM price basis estimate;
+filter_inline,Inline gas filter 7 um,consumables,filters,205.0,USD/each,150.0,260.0,bom:MC10,2026-12-12,yes,Swagelok (authorized sales and service center) SS-4FW-7 https://products.swagelok.com/en/p/SS-4FW-7; BOM price basis estimate;
+cf_gasket_450_pack,"Copper gaskets 4.5 in. CF, pack of 10",consumables,orings_gaskets,58.9,USD/pack,58.9,58.9,bom:MC1,2026-12-09,no,Kurt J. Lesker GA-0450 https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0450; BOM price basis fetched;
+cf_gasket_275_pack,"Copper gaskets 2.75 in. CF annealed, pack of 5",consumables,orings_gaskets,22.1,USD/pack,22.1,22.1,bom:MC3,2026-12-10,no,Kurt J. Lesker VZCUA38 https://www.lesker.com/flanges/hardware-cf-gaskets/part/vzcua38; BOM price basis fetched;
+kf40_ring,KF40 centering ring with FKM O-ring,consumables,orings_gaskets,13.5,USD/each,13.5,13.5,bom:MC4,2026-12-10,no,Kurt J. Lesker QF40-150-SRV https://www.lesker.com/flanges/hardware-kf-centeringrings/part/qf40-150-srv; BOM price basis fetched;
+conv_furnace,"1 in. tube furnace (conventional lab, replacement value)",capital,conventional_equipment,3396.0,USD/each,3396.0,3396.0,bom:G1,2026-12-09,no,MTI Corporation OTF1200XS25V110 https://mtixtl.com/products/otf-1200x-s?variant=44631001071864; BOM price basis fetched;
+conv_gas_panel,"Conventional gas panel: three MFCs, regulators, valves",capital,conventional_equipment,7500,USD/each,6500,9500,https://store.alicat.com/products/flow-controller?variant=363936971818,2026-12-09,yes,"three Alicat MC-1SLPM-D-DB9M kits at $1,841 each (BOM G24, fetched 2026-12-09, not re-read) plus regulators, valves and tubing ($1,000-4,000, estimate)"
+conv_hood_share,Share of a fume hood for the furnace exhaust,capital,conventional_equipment,5000,USD/each,2500,10000,,,yes,assumption: a quarter of an installed hood
+conv_orings_year,"Furnace tube O-rings and fittings, a year",consumables,orings_gaskets,100,USD/yr,50,200,,,yes,assumption
+conv_maint_year,"Furnace upkeep parts, a year",running,maintenance_parts,500,USD/yr,250,1000,,,yes,assumption
+lab_supplies_per_forest,"Gloves, wipes, IPA, archive boxes, per forest",consumables,lab_supplies,1.0,USD/forest,0.5,1.5,,,yes,assumption (operations K10)
+waste_year,"CNT waste bags and sealed containers, a year",consumables,waste,200,USD/yr,100,300,,,yes,assumption (operations K11)
+elec_kwh,Electricity,running,electricity,0.078,USD/kWh,0.05,0.106,,,yes,"PROVISIONAL: operations/data/consumables.csv (operations run, PR 70; not re-read) K30"
+cooling_water_lpm,Cooling water flow while running (once-through),running,cooling_water,0.75,L/min,0.5,1.0,,,yes,simulation/power-utilities README (claude/simulation-wave): water at 0.5 to 1 L/min
+water_sewer_kgal,"City water and sewer, per 1,000 gallons",running,cooling_water,6,USD/kgal,4,9,,,yes,PROVISIONAL placeholder
+makeup_air_cfm_year,Make-up air: condition and move 1 cfm for a year,running,exhaust_hvac,3.1,USD/cfm-yr,2.2,4.0,,,yes,"simulation/power-utilities README (claude/simulation-wave, run 5): $1,650-3,000 a year for 750 cfm"
+svc_robot_frac,"Robot service plan, a year, share of the robots price",running,service_contracts,0.03,fraction/yr,0.0,0.05,,,yes,assumption: UR and MiR service plans are quote-only; byu-vcl assumed 5 %
+cal_mfc,"MFC recalibration, a unit",running,calibration,325,USD/unit,250,400,,,yes,PROVISIONAL: tools/maintenance.csv MT-07 agent estimate
+cal_misc_year,"Calibrations: thermocouple calibrator, torque tools, hygrometer (every 2 years), a year",running,calibration,570,USD/yr,380,760,,,yes,"tools/maintenance.csv MT-56, MT-57, MT-08 (agent estimates)"
+cal_loadcell,Load cell calibration certificate,running,calibration,250,USD/each,150,400,,,yes,PROVISIONAL placeholder
+software_year,"Software, a year",running,software,0,USD/yr,0,500,,,yes,assumption: the control stack is Python (open source)
+emf_sem_hour,"BYU Electron Microscopy Facility SEM, an hour",running,core_facility_fees,30,USD/h,30,80,,,yes,PROVISIONAL: metrology/research/byu-facilities.md (CMPS rate $30/h; standard $80/h)
+indenter_recharge_hour,"Shared indenter time, an hour",running,core_facility_fees,25,USD/h,0,60,,,yes,assumption
