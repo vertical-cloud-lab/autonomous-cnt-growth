@@ -173,8 +173,9 @@ def test_twin_horizon_does_not_change_the_first_year():
     twin row run to 1.5 years reports its first year exactly as a one-year row does: the full grid's 10-year rows
     give the 1, 2 and 5-year reports (twin/out/bench/sizing.md)."""
     from twin import bench as B
+    def nz(d):        # a longer row's window also lists, at zero, event types that first happen after year 1
+        return {k: nz(v) for k, v in d.items() if v != 0} if isinstance(d, dict) else d
     a = B.simulate(B.cfg("twin", "proposed+sobol", 3, 1.0))
     b = B.simulate(B.cfg("twin", "proposed+sobol", 3, 1.5))
-    assert a["reports"]["1y"] == b["reports"]["1y"]
-    assert [p for p in a["best_curve"] if p[0] <= 300] == [p for p in b["best_curve"] if p[0] <= 300] or \
-        a["reports"]["1y"]["best_tested_frac"] == b["reports"]["1y"]["best_tested_frac"]
+    assert nz(a["reports"]["1y"]) == nz(b["reports"]["1y"])
+    assert a["reports"]["1y"]["model_rec_frac"] == b["reports"]["1y"]["model_rec_frac"]

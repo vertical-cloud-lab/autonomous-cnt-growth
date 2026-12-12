@@ -182,11 +182,72 @@ def twin_estimate(arm: str, years: float) -> dict | None:
                 maxrss_mb=rss or None)
 
 
+# ------------------------------------------------------------------- twin arms too slow for a row here
+def _dc():
+    from twin import bench as B
+    p = B.OUT / "decision_cost.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _power(points):
+    """(A, p) of cost = A * stripes^p through the measured (stripes, CPU s) points (least squares in logs)."""
+    pts = [(n, c) for n, c in points if n > 0 and c > 0]
+    if not pts:
+        return None
+    if len(pts) == 1:
+        return pts[0][1], 0.0
+    xs = [math.log(n) for n, _ in pts]
+    ys = [math.log(c) for _, c in pts]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    p = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx > 0 else 0.0
+    p = min(max(p, 0.0), 3.0)
+    return math.exp(my - p * mx), p
+
+
+def dc_estimate(arm: str, years: float) -> dict | None:
+    """CPU seconds of one row of ``proposed+<arm>`` to ``years`` from decision_cost.json: the steady cost a decision,
+    A * stripes^p through the measured sizes, integrated over the decisions of the measured one-year history (its
+    decisions and stripes a day held after year one), plus a refit at every 20 % of growth, the facility's own
+    simulation and the scoring."""
+    d = _dc()
+    if not d or arm not in d.get("arms", {}) or not d["arms"][arm].get("sizes"):
+        return None
+    h = d["history"]
+    sz = d["arms"][arm]["sizes"]
+    A, p = _power([(x["stripes"], x["steady_cpu_s"]) for x in sz])
+    ready = float(h.get("ready_day") or 91.0)
+    op1 = YEAR_D - ready
+    r_dec = h["n_decisions"] / op1                          # decisions an operating day
+    str_per_res = sum(x["stripes"] / (x["k"] + 3) for x in sz) / len(sz)
+    r_str = h["n_results"] / op1 * str_per_res               # stripes an operating day
+    D = max(years * YEAR_D - ready, 0.0)
+    n_end = r_str * D
+    steady = r_dec * A * r_str ** p * D ** (p + 1.0) / (p + 1.0)
+    n0 = max(sz[0]["stripes"], 21)
+    refits = max(math.log(max(n_end, n0) / n0) / math.log(1.2), 0.0) + 1.0
+    extra = [max(x["refit_cpu_s"] - x["steady_cpu_s"], 0.0) for x in sz]
+    refit = refits * (sum(extra) / len(extra))
+    sim = 11.4 * years                                       # the facility itself (measured, proposed+sobol)
+    from twin import bench as B
+    n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
+    score = n_rep * _score_cost("proposed")
+    peak = max(x.get("maxrss_mb") or 0.0 for x in sz)
+    return dict(cpu_s=steady + refit + sim + score, steady_cpu_s=steady, refit_cpu_s=refit, exponent=round(p, 2),
+                A=A, stripes_end=round(n_end), measured_to_stripes=max(x["stripes"] for x in sz),
+                extrapolated=n_end > max(x["stripes"] for x in sz) * 1.05, maxrss_mb_at_measured=peak or None)
+
+
 # ------------------------------------------------------------------------------------------------- one row
 def estimate(c: dict, tm=None) -> float | None:
-    """Expected runner seconds of a row (any engine); None when the arm has no measured row."""
+    """Expected runner seconds of a row (any engine); None when the arm has no measured row or decision cost."""
     if c["engine"] == "twin":
         e = twin_estimate(c["arm"], c["years"])
+        if e is None or e.get("measured_to_years", 0) < 0.9:
+            case, pol = c["arm"].split("+", 1)
+            de = dc_estimate(pol, c["years"]) if case == "proposed" else None
+            if de is not None:
+                return de["cpu_s"]
         return None if e is None else e["cpu_s"]
     return _c70_estimate(c)
 
@@ -215,6 +276,16 @@ def table() -> dict:
         row["exponent"] = e1["exponent"] if e1 else None
         row["maxrss_mb"] = e1["maxrss_mb"] if e1 else None
         row["n_rows"] = e1["n_rows"] if e1 else 0
+        if e1 is None or e1["measured_to_years"] < 0.9:          # from the decision costs instead
+            case, pol = arm.split("+", 1)
+            if case == "proposed" and dc_estimate(pol, 1.0) is not None:
+                for y in (1.0, 2.0, 5.0, 10.0):
+                    de = dc_estimate(pol, y)
+                    row[f"{int(y)}y"] = dict(cpu_h=round(de["cpu_s"] / 3600.0, 4), extrapolated=de["extrapolated"])
+                de = dc_estimate(pol, 1.0)
+                row.update(source="decision_cost.json", exponent=de["exponent"],
+                           maxrss_mb=de["maxrss_mb_at_measured"], measured_to_stripes=de["measured_to_stripes"],
+                           stripes_1y=de["stripes_end"], stripes_10y=dc_estimate(pol, 10.0)["stripes_end"])
         out["arms"]["twin:" + arm] = row
     for arm in B.C70_ARMS:
         row = {}
