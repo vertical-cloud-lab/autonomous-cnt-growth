@@ -52,6 +52,7 @@ KITS = OrderedDict([          # kit slug -> (title, BOM modules, meshcache model
     ("mechanical", ("Custom at-line indenter", ["mechanical"], ["mechanical"])),
     ("robotics", ("Robot cell", ["robotics"], ["robotics"])),
     ("control-safety", ("Control and safety", ["control", "safety"], ["safety"])),
+    ("metrology", ("Thickness station and benches", ["metrology", "lab-layout"], [])),
 ])
 MADE = {"BYU shop", "BYU machine shop"}
 COMPOSITES = {   # one BOM line, several library parts (shown side by side, as they ship)
