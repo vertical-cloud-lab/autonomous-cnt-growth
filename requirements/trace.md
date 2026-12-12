@@ -138,7 +138,7 @@
 | enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 3 | 5,000 | 14,000 | 0 |
-| enabling: safety | 95 | 43,194 | 66,395 | 0 |
+| enabling: safety | 98 | 44,027 | 67,357 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 24 | 9,569 | 13,877 | 0 |
@@ -158,10 +158,10 @@
 | shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 3 | 55 | 165 | 0 |
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
 | shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 4 | 3,052 | 4,160 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 3 | 110,369 | 170,369 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 8 | 10,043 | 14,247 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
-| shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 1 | 3,000 | 6,000 | 0 |
-| shared: SQ-04 + SQ-53 | 27 | 6,538 | 6,559 | 0 |
+| shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 2 | 3,025 | 6,060 | 0 |
+| shared: SQ-04 + SQ-53 | 29 | 9,340 | 9,501 | 0 |
 | shared: SQ-04 + SQ-71 | 12 | 1,727 | 3,557 | 1 |
