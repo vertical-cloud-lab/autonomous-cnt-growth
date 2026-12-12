@@ -1419,3 +1419,60 @@
     0.011 nm on 0.5 to 2 nm of oxidized Fe on 10 nm Al2O3, but assuming the wrong iron oxide biases it by 0.14
     to 0.85 nm, so the accuracy half of this requirement rests on the RBS calibration (DEC-251).
   evidence: "metrology/README.md"
+
+# ===== Substrate and catalyst supply (ping I on PR 70, design/substrate/; agent-proposed) =====
+# REQ-201..203: the catalyst library evaporator (an option in bom/budget.yaml until Sterling and Rob accept it).
+
+- id: REQ-201
+  statement: >-
+    Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down,
+    with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the
+    requested thickness (whichever is larger), checked against witness pieces.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (ping I, PR 70); range from design/substrate/research/literature_raw.md (Noda's libraries
+    0.2 to 3 nm Fe; BYU 2 to 7 nm Fe on 20 to 70 nm Al2O3)
+  standard: null
+  verification: test
+  verified_by: "POC-201 (crystal monitor against AFM steps and sheet resistance on witnesses)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-202
+  statement: >-
+    Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up
+    to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
+  traces_to: [SQ-02, SQ-04, SQ-53]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (ping I, PR 70); Sterling's comment on the v3 video (10:46, flat samples or macro masks);
+    shutter stepping at BYU (Hutchison 2008) and gradient libraries (Noda 2006 to 2010) in literature_raw.md Q2
+  standard: null
+  verification: test
+  verified_by: "POC-202 (wedge profile on a witness by AFM steps or XRF line scan)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-203
+  statement: >-
+    Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min
+    run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for
+    putting bare coupons into deposition carriers.
+  traces_to: [SQ-72, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: "agent-proposed (ping I, PR 70); demand from operations/data/params.yaml (pick_60C cycle)"
+  standard: null
+  verification: analysis
+  verified_by: "design/substrate/throughput.py"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true

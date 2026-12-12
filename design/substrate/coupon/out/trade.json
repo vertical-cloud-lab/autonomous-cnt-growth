@@ -198,7 +198,26 @@
    "min_C": 724.8
   }
  ],
- "mesh_check": [],
+ "mesh_check": [
+  {
+   "case": "coupon15_f13_quartz_h2ar60_950",
+   "coarse_center_C": 777.6,
+   "coarse_catalyst_K": 7.4,
+   "coarse_whole_K": 7.41,
+   "medium_center_C": 774.8,
+   "medium_catalyst_K": 7.06,
+   "medium_whole_K": 7.14
+  },
+  {
+   "case": "coupon15_f13_sic_h2ar60_950",
+   "coarse_center_C": 768.6,
+   "coarse_catalyst_K": 5.65,
+   "coarse_whole_K": 11.62,
+   "medium_center_C": 765.6,
+   "medium_catalyst_K": 4.86,
+   "medium_whole_K": 10.83
+  }
+ ],
  "rows": [
   {
    "side_mm": 6.0,
