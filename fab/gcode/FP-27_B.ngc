@@ -1,0 +1,34 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:12:48.588623)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC20_Job_FP_27_B)
+(machine units: mm/min)
+(TC20_Job_FP_27_B) 
+M5
+M6 T20 
+G43 H20 
+M3 S8100 
+(finish operation: TC20_Job_FP_27_B)
+(begin operation: Drill Ø2.50 for M3 tap at 0.0 6.4, z 29.00 to -30.25)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø2.50 for M3 tap at 0.0 6.4, z 29.00 to -30.25) 
+(Begin Drilling) 
+G0 Z34.000 
+G90 
+G98 
+G0 X0.000 Y6.420 
+G83 X0.000 Y6.420 Z-30.250 F502.200 Q2.500 R31.000 
+G80 
+G0 Z34.000 
+(finish operation: Drill Ø2.50 for M3 tap at 0.0 6.4, z 29.00 to -30.25)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

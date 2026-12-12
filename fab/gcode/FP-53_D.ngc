@@ -1,0 +1,81 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:13:04.109984)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC2_Job_FP_53_D)
+(machine units: mm/min)
+(TC2_Job_FP_53_D) 
+M5
+M6 T2 
+G43 H2 
+M3 S7600 
+(finish operation: TC2_Job_FP_53_D)
+(begin operation: Face top 1.50 to z 0.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 1.50 to z 0.00) 
+G0 Z6.500 
+G0 X-29.300 Y18.080 
+G0 Z4.500 
+G1 X-29.300 Y18.080 Z0.000 F868.680 
+G1 X-29.300 Y25.700 Z0.000 F1737.360 
+G1 X-3.900 Y25.700 Z0.000 F1737.360 
+G1 X-3.900 Y18.080 Z0.000 F1737.360 
+G1 X-29.300 Y18.080 Z0.000 F1737.360 
+G1 X-29.300 Y9.190 Z0.000 F1737.360 
+G1 X-3.900 Y9.190 Z0.000 F1737.360 
+G1 X-3.900 Y0.300 Z0.000 F1737.360 
+G1 X-29.300 Y0.300 Z0.000 F1737.360 
+G0 Z6.500 
+G0 Z6.500 
+(finish operation: Face top 1.50 to z 0.00)
+(Coolant Off:Flood)
+M9
+(begin operation: TC5_Job_FP_53_D)
+(machine units: mm/min)
+(TC5_Job_FP_53_D) 
+M5
+M6 T5 
+G43 H5 
+M3 S8100 
+(finish operation: TC5_Job_FP_53_D)
+(begin operation: Pocket floor at z -4.00 from 0.00, 1 x 2 mm)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Pocket floor at z -4.00 from 0.00, 1 x 2 mm) 
+G0 Z6.500 
+(finish operation: Pocket floor at z -4.00 from 0.00, 1 x 2 mm)
+(Coolant Off:Flood)
+M9
+(begin operation: TC22_Job_FP_53_D)
+(machine units: mm/min)
+(TC22_Job_FP_53_D) 
+M5
+M6 T22 
+G43 H22 
+M3 S8100 
+(finish operation: TC22_Job_FP_53_D)
+(begin operation: Drill Ø1.60 for M2 tap at -26.2 8.5, z 0.00 to -4.48)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø1.60 for M2 tap at -26.2 8.5, z 0.00 to -4.48) 
+(Begin Drilling) 
+G0 Z6.500 
+G90 
+G98 
+G0 X-26.250 Y8.500 
+G83 X-26.250 Y8.500 Z-4.480 F324.000 Q1.600 R2.000 
+G80 
+G0 Z6.500 
+(finish operation: Drill Ø1.60 for M2 tap at -26.2 8.5, z 0.00 to -4.48)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

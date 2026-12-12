@@ -1,0 +1,188 @@
+tag,bom,part,location,description
+FAC-A,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit A (panel P1), REQ-932"
+FAC-B,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit B (furnace G1, dedicated), REQ-932"
+FAC-C,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit C (stage-heater supply G84 and growth 24 V), REQ-932"
+FAC-D,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit D (at-line station, camera units)"
+FAC-E,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit E (MiR Charge 48V, dedicated)"
+FAC-F,facility,NEMA 5-20R (facility),wall,"120 V 20 A circuit F (scroll pump G40, gas detectors' horn none)"
+QF0,E819,WMZT2C10,P1 rail R1,"main breaker, 2-pole 10 A C (retired part; replace)"
+F1,E825,WMZS1C04,P1 rail R1,"branch protector F1, 1-pole 4 A C (retired part; replace)"
+F2,E825,WMZS1C04,P1 rail R1,"branch protector F2, 1-pole 4 A C (retired part; replace)"
+F3,E825,WMZS1C04,P1 rail R1,"branch protector F3, 1-pole 4 A C (retired part; replace)"
+F4,E825,WMZS1C04,P1 rail R1,"branch protector F4, 1-pole 4 A C (retired part; replace)"
+F5,E825,WMZS1C04,P1 rail R1,"branch protector F5, 1-pole 4 A C (retired part; replace)"
+F6,E825,WMZS1C04,P1 rail R1,"branch protector F6, 1-pole 4 A C (retired part; replace)"
+PS1,E811,SDR-240-24,P1 rail R1,24 V 10 A control supply
+PS2,SF11,SDR-120-24,P1 rail R1,24 V 5 A safety-output supply (mains only)
+PS3,SF12,DRC-100B,P1 rail R1,27.6 V UPS supply with battery charger
+PS4,E812,DDR-30G-5,P1 rail R1,24 V to 5 V DC-DC for the supervisor
+BAT,SF31,PS-1270 F2,P1 battery tray,two 12 V 7 Ah batteries in series
+FB1,SF38,FHAC0001ZXJA,P1 battery lead,in-line ATO fuse holder with SF39 10 A fuse
+CPU,E805,P1-540,P1 rail R2,PLC CPU
+DI,E806,P1-16ND3,P1 rail R2,16 DC inputs (P2-RTB)
+DO,E807,P1-08TD2,P1 rail R2,8 DC sourcing outputs (P1-10RTB)
+DO2,proposed (second E807),P1-08TD2,P1 rail R2,second 8-point output module (design change)
+TC,E808,P1-04THM,P1 rail R2,4 thermocouple inputs
+AI,E809,P1-08ADL-1,P1 rail R2,8 x 4-20 mA inputs (P1-10RTB)
+SW,E813,SE3-SW8U,P1 rail R2,"instrument Ethernet switch, 8 ports"
+SC,SF1,XS26-2,P1 rail R2,safety controller base
+SI,SF2,XS16SI,P1 rail R2,safety input expansion
+SI2,proposed (second SF2),XS16SI,P1 rail R2,second safety input expansion (design change)
+SO,SF3,XS2SO,P1 rail R2,safety output expansion (powered from PS2)
+KM1,SF10,CWBS9-33-30C03,P1 rail R2,flammable-valve power contactor 1
+KM2,SF10,CWBS9-33-30C03,P1 rail R2,flammable-valve power contactor 2
+X0,E822,DN-T12-A,P1 rail R3,"AC neutral group (3 blocks), end plate to X1"
+X1,E822,DN-T12-A,P1 rail R3,field terminal strip
+PE,E823,DN-QG12,P1 rail R3,protective-earth terminals PE1-PE4
+FU4,EL (fuse_tb),DN-F10L24,P1 rail R3,"fuse terminal, 3 A time-lag (PS2 output: XS2so, contactor coils, valve power)"
+FU5,EL (fuse_tb),DN-F10L24,P1 rail R3,"fuse terminal, 1 A time-lag (sensor branch on the UPS bus: detectors, O2, M12 switches, valve position loop)"
+PC,E814,SC1432,P1 rail R3,"supervisor, Raspberry Pi 5 in DIN case E831"
+ENC1,E817,SCE-30H2408LP,P1,panel enclosure and door (bonding studs)
+QF1,G80c,FAZ-C20-2-NA-L,P2 row A,furnace branch breaker 2-pole 20 A C
+QF2,G80d,FAZ-C6-2-NA-L,P2 row A,supplies branch breaker 2-pole 6 A C
+K1,G85,CWBS12-33-30C03,P2 row B,heater safety contactor K1
+K2,G85,CWBS12-33-30C03,P2 row B,heater safety contactor K2
+K3,G85,CWBS12-33-30C03,P2 row B,heater safety contactor K3
+K4,G85,CWBS12-33-30C03,P2 row B,heater safety contactor K4
+PS6,G82,HDR-150-24,P2 row B,growth 24 V supply
+TL1,G83,E5CC-QX2ASM-800,P2 door,stage-heater limit controller
+TL2,G83,E5CC-QX2ASM-800,P2 door,furnace limit controller
+X2,G80e,DN-T12-A,P2 row C,growth enclosure terminal strip
+PE2,G80f,DN-G10-10,P2 row C,growth enclosure PE terminals
+ENC2,G80,SCE-16H1208LP,P2,growth enclosure and door (bonding studs)
+XS1,not sourced (EL note),NEMA 5-20R,P2 side,"furnace receptacle, switched by K1 and K2"
+XS2,not sourced (EL note),NEMA 5-20R,P2 side,"stage-heater supply receptacle, switched by K3 and K4"
+G1,G1,OTF-1200X-S,bench,"tube furnace, 120 V 1.2 kW"
+G84,G84,Z20-10-U,bench shelf,stage-heater DC supply 20 V 10 A
+G12g,G12g,100840,bench,"Accu-Glass air-side cable, 2 TC pairs + 2 power, 96 in."
+G12,G12,100800,cell flange,"stage flange, 2 type K pairs + 2 power pins"
+G12a,G12a,100970,in vacuum,"PEEK connector, T-1 (TC) and T-3 (power) contacts"
+G11,G11,102746-01,in vacuum,HeatWave 1 in. button heater
+G11a,G11a,101689-01,in vacuum,"heater thermocouple, type K"
+G3.2,G3,"TC probe, type K (G3, part not chosen)",in vacuum,stage limit thermocouple
+G3.1,G3,"TC probe, type K (G3, part not chosen)",furnace outlet,furnace monitor thermocouple (IO-20)
+G3.3,G3,"TC probe, type K (G3, part not chosen)",gas inlet,gas thermocouple (spare channel)
+SF8,SF8,KQIN-18U-12,furnace,furnace limit thermocouple
+TJ1,EL (tc_conn_f),SMPW-K-F,bench,"mini type K jack, extension to the 100840 TC pair 1"
+TJ2,EL (tc_conn_f),SMPW-K-F,bench,"mini type K jack, extension to the 100840 TC pair 2"
+TJ3,not sourced (standard type K jack),OSTW-K-F,bench,standard-size type K jack for SF8 (agent-proposed: KQIN code = standard plug)
+TJ4,EL (tc_conn_f),SMPW-K-F,bench,mini type K jack for G3.1
+TJ5,EL (tc_conn_f),SMPW-K-F,bench,mini type K jack for G3.3
+G81,G81,T7,bench shelf,LabJack T7 (growth DAQ) with CB37
+CB1,EL (cb37),CB37,bench shelf,LabJack CB37 terminal board on G81's DB37
+G51,G51,"flow switch (G51, part not chosen)",bench,"cooling water flow switch, NO, closes on flow"
+G16,G16,AGV0250PVIF,cell,pneumatic gate valve: 24 V solenoid and position switches
+G39,G39,PV40PKA,deck,"pump isolation valve, position microswitch"
+G41,G41,SE024D3XX,deck,"pilot solenoid for G39, 24 V 4.5 W"
+G42,G42,ASVQF25-24DC,deck,"vent valve, 24 V"
+G43,G43,KJL275808,cell,convection gauge with controller
+G44,G44,DMT153A2AA1A1A0A0N,gas line,"dew point transmitter, M12 5-pin"
+G44c,not in BOM (Vaisala cable),223263SP,gas line,"Vaisala M12 5-pin cable to open wires, 1.5 m"
+G40,G40,IDP3B01,floor,"dry scroll pump, 115 V"
+X3,"proposed (gas-panel junction, DN-T12-A from E822)",DN-T12-A,gas panel,gas-panel junction terminal strip
+YV1,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V1
+YV2,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V2
+YV3,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V3
+YV6,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V6
+YV7,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V7
+YV8V9,G76,"pilot solenoid 24 VDC 3/2 (G76, part not chosen)",gas panel,pilot solenoid for V8V9
+YVS1,SF22,"cabinet source valve pilot (SF22, part not chosen)",gas cabinet,H2 source valve pilot
+YVS2,SF22,"cabinet source valve pilot (SF22, part not chosen)",gas cabinet,C2H4 source valve pilot
+V1SW,G86,6LVV-DPS4-CM-2,gas panel,"V1 (H2) indicator switch, SPST NC"
+V2SW,G86,6LVV-DPS4-CM-2,gas panel,"V2 (C2H4) indicator switch, SPST NC"
+G24,G24,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, C2H4"
+G24-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for G24
+G25,G25,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, H2"
+G25-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for G25
+G26,G26,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, Ar"
+G26-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for G26
+G27,G27,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, He"
+G27-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for G27
+G28,G28,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, 1 % O2 in Ar"
+G28-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for G28
+C12,C12,MC series DB9M (RS-485 option),gas panel,"Alicat MFC, Ar purge"
+C12-P,"EL (db9_f_solder, db9_hood)",DE09-SD,gas panel,DB9 female solder-cup plug for C12
+U1,EL (usb485),USB-RS485-WE-1800-BT,P1,"USB to RS-485 adapter, Alicat bus"
+U2,EL (usb485),USB-RS485-WE-1800-BT,P1,"USB to RS-485 adapter, furnace controller"
+RT1,EL (term120),CF14JT120R,gas panel,120 ohm bus termination at the far end
+SF4.1,SF4,XW1E-BV402M-R,instrument front,E-stop 1 (instrument front)
+SF4.2,SF4,XW1E-BV402M-R,gas cabinet,E-stop 2 (gas cabinet)
+SF4.3,SF4,XW1E-BV402M-R,room exit,E-stop 3 (room exit)
+E815,E815,HW1B-M1F10-S,instrument front,"chain reset pushbutton, blue, 1 NO"
+SF19.1,SF19,ADPS-08-2-N,gas cabinet exhaust,exhaust flow (dP) switch 1
+SF13.1,SF13,GD-6,cabinet exhaust,gas detector 1
+SF19.2,SF19,ADPS-08-2-N,enclosure exhaust,exhaust flow (dP) switch 2
+SF13.2,SF13,GD-6,enclosure high point,gas detector 2
+SF19.3,SF19,ADPS-08-2-N,process exhaust,exhaust flow (dP) switch 3
+SF13.3,SF13,GD-6,ceiling,gas detector 3
+SF16,SF16,OX-6,breathing height,room oxygen monitor
+SF17.1,SF17,PSD25-0P-0145H,gas panel,"low-pressure switch, H2 delivery"
+SF18.1,SF18,CD12L-0B-020-A0,gas panel,M12 4-pin cordset for SF17.1
+SF17.2,SF17,PSD25-0P-0145H,gas panel,"low-pressure switch, C2H4 delivery"
+SF18.2,SF18,CD12L-0B-020-A0,gas panel,M12 4-pin cordset for SF17.2
+SF17.3,SF17,PSD25-0P-0145H,gas panel,"low-pressure switch, inert purge supply"
+SF18.3,SF18,CD12L-0B-020-A0,gas panel,M12 4-pin cordset for SF17.3
+SF20.1,SF20,SI-RFDT-HP8,enclosure door,RFID door switch 1
+MQ8.1,EL (m12_8),MQDC2S-815,enclosure door,8-pin M12 cordset for SF20.1
+SF20.2,SF20,SI-RFDT-HP8,enclosure door,RFID door switch 2
+MQ8.2,EL (m12_8),MQDC2S-815,enclosure door,8-pin M12 cordset for SF20.2
+SF6,SF6,TL50GYRAQ,instrument top,tower light green/yellow/red + audible
+MQ5,EL (m12_5),MQDC1-515,instrument top,5-pin M12 cordset for SF6
+PCG,"proposed (station computer, growth bench)",SC1432,bench shelf,growth-bench station computer (design change)
+PCA,"proposed (station computer, at-line)",SC1432,at-line station,at-line station computer (design change)
+HUB,proposed (powered USB 3 hub),powered USB 3 hub (not chosen),at-line station,powered USB hub (design change)
+C2,C2,Alvium 1800 U-319m,cell side,"side-view camera, USB3 Micro-B"
+C3,C3,BX2 2x2 470 nm (73-830),cell side,collimated backlight
+C4,C4,66-855,bench,backlight supply (plug-in)
+M08,M08,CS165MU/M,at-line,"at-line camera, USB 3.0 Micro-B"
+M01b,M01b,KDC101,at-line,K-Cube DC servo controller
+M07,M07,KPC101,at-line,K-Cube piezo controller
+M21b,M21b,KST201,growth cell,K-Cube stepper controller (in-situ probe push)
+M10b,M10b,UPLED,at-line,USB LED driver
+M01,M01,MTS25/M-Z8,at-line,vertical stage
+M06,M06,PAS005,at-line,piezo actuator
+M21,M21,DRV225,growth cell,stepper actuator for the probe feedthrough
+M10,M10,M530L4,at-line,mounted LED
+M93,M93,X-LSM150A,at-line,Zaber load shuttle
+M04,M04,T7-PRO,at-line,LabJack T7-Pro (load cells)
+CB2,EL (cb37),CB37,at-line,CB37 on M04's DB37
+M02.2,M02,GSO-100,at-line,at-line load cell 0-1 N
+M03,M03,GSO-1K,at-line,at-line load cell 0-10 N (swap-in)
+M02.1,M02,GSO-100,in-situ probe,in-situ probe load cell 0-1 N
+M26,M26,KMQIN-062U-24,in-situ probe,"probe thermocouple, type K"
+M26b,M26b,SMPW-K-F,KF50 tee,type K mini jack inside the tee
+M23b,M23b,100330,in vacuum,"PEEK 9D female on Kapton ribbon, 28 AWG copper"
+M23,M23,100201,KF40 port,9-pin D-sub feedthrough
+M23c,M23c,101040,bench,"9D air service cable, 10 ft, straight through"
+DB9B,EL (db9_breakout),Adafruit 3122,bench shelf,DB9 female to screw terminal breakout
+M05,M05,HL-G103-S-J,at-line,laser displacement sensor
+U3,EL (usb485),USB-RS485-WE-1800-BT,at-line,USB to RS-485 adapter for M05
+R4,R4,82635DSD405,robot wrist,RealSense D405
+R1,R1,MC250 (MiR250 + UR12e),mobile,mobile manipulator (Wi-Fi only)
+R11,R11,MiR Charge 48V,east wall,charging station
+R17.1,R17,SC1431,camera unit,camera unit 1 computer
+R17a.1,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 1
+R17.2,R17,SC1431,camera unit,camera unit 2 computer
+R17a.2,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 2
+R17.3,R17,SC1431,camera unit,camera unit 3 computer
+R17a.3,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 3
+R17.4,R17,SC1431,camera unit,camera unit 4 computer
+R17a.4,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 4
+R17.5,R17,SC1431,camera unit,camera unit 5 computer
+R17a.5,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 5
+R17.6,R17,SC1431,camera unit,camera unit 6 computer
+R17a.6,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 6
+R17.7,R17,SC1431,camera unit,camera unit 7 computer
+R17a.7,R17a,27 W USB-C supply,camera unit,27 W USB-C supply for unit 7
+R15.1,R15,SC1224,room corner,overview camera 1 (Camera Module 3 Wide)
+R15.2,R15,SC1224,room corner,overview camera 2 (Camera Module 3 Wide)
+R16.1,R16,SC0261,station,station camera 1 (HQ Camera)
+R16.2,R16,SC0261,station,station camera 2 (HQ Camera)
+R16.3,R16,SC0261,station,station camera 3 (HQ Camera)
+R16.4,R16,SC0261,station,station camera 4 (HQ Camera)
+R16.5,R16,SC0261,station,station camera 5 (HQ Camera)
+AP,proposed (Wi-Fi access point),Wi-Fi access point (not chosen),ceiling,site Wi-Fi for the MiR250 (design change)
+SW2,proposed (second SE3-SW8U),SE3-SW8U,camera network,second switch for the camera units (design change)
+FU1,EL (fuse_tb),DN-F10L24,P2 row C,"fuse terminal, 2 A (MFC power)"
+FU2,EL (fuse_tb),DN-F10L24,P2 row C,"fuse terminal, 1 A (G43, G44)"
+PS7,proposed (24 V plug-in or DIN supply at the at-line station),24 V supply (not chosen),at-line,24 V for M05

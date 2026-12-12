@@ -739,7 +739,11 @@ def run():
                         op.Base = [(base, [n])]
                         op.BoundaryShape = "Face Region"
                         op.StepOver = 40
-                        op.ClearEdges = True
+                        # ClearEdges would push the tool 0.51 D past every edge of the face, walls included (FreeCAD
+                        # 1.0.2 MillFace): the voxel check found it cutting up to 8.7 mm into the walls beside steps.
+                        # As in digital-alloy-lab, keep the tool inside the face; the strip it leaves along an open
+                        # edge is reported by sim.py as material left.
+                        op.ClearEdges = False
                         kind_ = "step"
                     set_depths(op, z_start, z_floor, STEP.get(t, 1.0) * (0.5 if mat in ("304", "ceramic") else 1))
                     finish(op, "%s floor at z %.2f from %.2f, %.0f x %.0f mm" % (
