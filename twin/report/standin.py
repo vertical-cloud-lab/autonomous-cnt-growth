@@ -15,8 +15,9 @@ sibling module lands, ``compare.py`` reads its rows instead and this file stays 
   9 years in 10 between 4,989 and 6,110, so each seed draws its own rate). Coupons carry three Fe stripes (DEC-201),
   the camera reads height four times a run, and the at-line indenter tests every stripe that grew (DEC-524).
 * Conventional: a hot-wall tube furnace that is there on day 0, run by a person on staffed days only (8 am to 5 pm,
-  Monday to Friday, less BYU holidays), ``RUNS_PER_STAFFED_DAY`` growths a day; one uniform catalyst film a substrate;
-  height read once, after growth, ex situ; a share of forests indented at a shared nanoindenter. Its inputs are the
+  Monday to Friday, less BYU holidays), ``RUNS_PER_STAFFED_DAY`` growths a day (child 3's ``twin/econ.py`` CONV: 2 to 4
+  a workday, Oliver et al. 2013); one uniform catalyst film a substrate; height read once, after growth, ex situ;
+  half the forests indented at a shared nanoindenter (child 3's assumed share). Its inputs are the
   ones a tube furnace sets: no separate preheater, no helium line, water not controlled (``CONV_FIXED``).
 * Decision windows: the conventional lab plans each week's runs on the week's first staffed day from the results so
   far (a person reviews the data: one decision a week). The autonomous lab decides as soon as a batch ends.
@@ -68,8 +69,8 @@ READY_DAYS = (60.0, 100.0)            # autonomous facility ready, uniform (the 
 AUTO_FORESTS_PER_YEAR = 5661.0        # operations model, proposed case (PR 70 ping H)
 AUTO_RATE_SD = 0.060                  # per-seed spread: 9 years in 10 between 4,989 and 6,110 (ping H)
 CYCLE_REF_MIN = 65.3                  # min a run at a 10-min growth (operations; virtual_lab.OPS)
-RUNS_PER_STAFFED_DAY = 2              # conventional tube furnace: heat-up, growth, cool-down, unload, by hand
-CONV_INDENT_SHARE = 0.25              # share of conventional forests taken to the shared nanoindenter
+RUNS_PER_STAFFED_DAY = 3              # by hand: 2 to 4 a workday (Oliver et al. 2013, via child 3's twin/econ.py CONV)
+CONV_INDENT_SHARE = 0.5               # share of forests tested by hand: 0.3 to 0.8, assumed (child 3's CONV)
 CONV_FIXED = {"f_He": 0.0, "water": 10.0}   # no He line; water not set (what the gas lines carry)
 CONV_TIED = {"T_p": "T_s"}                  # hot wall: the gas is heated to the furnace temperature on its way in
 CONV_WATER_SCATTER = 0.60             # ln-sd of the water a furnace actually has, when it is not controlled

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -223,49 +224,113 @@ def activity_year(A, arm, y) -> dict | None:
     return {k: float(np.median(v)) for k, v in vals.items()}
 
 
+ECON_ROOT = Path(os.environ.get("TWIN_ECON_ROOT", "/tmp/sib/econ"))   # a checkout of child 3's branch
+
+
 def econ_api():
-    """Child 3's twin/econ.py if it has annual(activity), else None (the stand-in is used)."""
-    try:
-        sys.path.insert(0, str(HERE.parents[1]))
-        from twin import econ  # noqa: F401
-        return econ if hasattr(econ, "annual") else None
-    except Exception:
-        return None
+    """Child 3's ``twin/econ.py`` (``annual``, ``scale``, ``Activity``): from this tree if it has it, else from a
+    checkout of ``claude/twin-econ`` at ``TWIN_ECON_ROOT``. Returns (module, provenance) or (None, None)."""
+    import hashlib
+    import importlib.util
+    import subprocess
+    for root in (HERE.parents[1], ECON_ROOT):
+        f = root / "twin" / "econ.py"
+        if not f.exists():
+            continue
+        spec = importlib.util.spec_from_file_location("twin_econ_c3", f)
+        sys.path.insert(0, str(root))
+        try:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+        except Exception as e:                                   # noqa: BLE001
+            print("child 3's econ did not load:", e)
+            continue
+        finally:
+            sys.path.remove(str(root))
+        if not hasattr(mod, "annual") or not hasattr(mod, "scale"):
+            continue
+        try:
+            commit = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True,
+                                    text=True).stdout.strip()
+        except Exception:                                        # noqa: BLE001
+            commit = "?"
+        prov = dict(path=str(f.relative_to(root)), root="this tree" if root == HERE.parents[1] else "claude/twin-econ",
+                    commit=commit, sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+        return mod, prov
+    return None, None
 
 
-def costs(A) -> dict:
-    """Cost a year by category, per tested forest and per forest grown, at years 1, 2 and 5, with hours by role and
-    task. The autonomous lab's year 1 starts on day 0, so its first 60 to 100 days carry costs and no forests: the
-    capital and the fixed yearly lines are charged for the whole year (which counts against the autonomous lab)."""
+TASK_MAP = {"stocking": "stocking", "loading": "loading", "maintenance": "maintenance", "data review": "data_review",
+            "decisions": "decisions", "hands-on": "hands_on", "other": "training"}
+ROLE_MAP = {"GRA": "gra", "undergraduate": "undergrad", "staff": "staff", "PI": "pi"}
+
+
+def _econ_c3(E, lab, act, year, ready_day):
+    """One year of a lab priced by child 3's econ: its default activity scaled to this row's counts."""
+    base = E.autonomous_activity() if lab == "autonomous" else E.conventional_activity()
+    f = act["runs"] / max(base.runs, 1e-9)
+    if lab == "autonomous":
+        d0, d1 = (year - 1) * E.YEAR_D, year * E.YEAR_D
+        ff = max(0.0, min(1.0, (d1 - max(d0, ready_day)) / E.YEAR_D))
+    else:
+        ff = 1.0
+    a = E.scale(base, f, E.YEAR_D, ff)
+    a.forests, a.tested = act["forests"], act["tested"]
+    if lab == "conventional" and base.tested:
+        a.indent_h = base.indent_h * act["tested"] / base.tested       # tests by hand follow the tested count
+    L = E.build(a)
+    tot = {k: list(v) for k, v in L.totals(include_capital=True).items()}
+    lt = L.labor_table()
+    hours = {r: {t: v[0] for t, v in d.items()} for r, d in lt.items()}
+    by_role = {r: sum(d.values()) for r, d in hours.items()}
+    tasks = sorted({t for d in hours.values() for t in d})
+    by_task = {t: sum(hours[r].get(t, 0.0) for r in hours) for t in tasks}
+    return dict(totals=tot, hours=hours, hours_by_role=by_role, hours_by_task=by_task, gra_equiv=L.gra_fte(),
+                undergrad_hours=L.undergrad_hours(), lines=[ln.__dict__ for ln in L.lines],
+                source="child 3's twin/econ.py (annual ledger, activity scaled to this arm's counts)")
+
+
+def _econ_standin(lab, act):
+    c = K.year_costs(lab, act)
+    tot = {}
+    for k, v in c["totals"].items():
+        key = "capital" if k.startswith("capital") else k
+        tot[key] = [v[0], (v[0] + v[1]) / 2, v[1]]
+    hours = {ROLE_MAP[r]: {TASK_MAP[t]: h for t, h in d.items() if h} for r, d in c["hours"].items()}
+    by_role = {r: sum(d.values()) for r, d in hours.items()}
+    tasks = sorted({t for d in hours.values() for t in d})
+    by_task = {t: sum(hours[r].get(t, 0.0) for r in hours) for t in tasks}
+    return dict(totals=tot, hours=hours, hours_by_role=by_role, hours_by_task=by_task, gra_equiv=c["gra_equiv"],
+                undergrad_hours=c["undergrad_hours"], lines=c["lines"], source=c["source"])
+
+
+def costs(A, use_econ=True) -> dict:
+    """Cost a year by category (consumables, running, labor, capital amortized and kept apart), per tested forest
+    and per forest grown, at years 1, 2 and 5, with hours by role and task, priced by child 3's econ when it
+    loads (else ``cost_standin.py``). Each is [low, mid, high] in US dollars."""
     out = {}
-    econ = econ_api()
+    E, prov = econ_api() if use_econ else (None, None)
     for arm in A:
         lab = LAB_OF[arm]
+        rd = float(np.median([r["ready_day"] for r in A[arm].values()])) if lab == "autonomous" else 0.0
         o = {}
         for y in REPORT_YEARS:
             act = activity_year(A, arm, y)
             if act is None:
                 continue
-            if econ is not None:
-                c = econ.annual(dict(act, lab=lab, year=y))
-            else:
-                c = K.year_costs(lab, act)
+            c = _econ_c3(E, lab, act, y, rd) if E is not None else _econ_standin(lab, act)
             tot = c["totals"]
-            running = {k: v for k, v in tot.items() if k != "capital (amortized)"}
-            sum_lo = sum(v[0] for v in running.values())
-            sum_hi = sum(v[1] for v in running.values())
-            cap = tot["capital (amortized)"]
-            per = lambda x, n: [x[0] / n, x[1] / n] if n else [None, None]
-            o[f"y{y}"] = dict(activity=act, totals=tot, total_without_capital=[sum_lo, sum_hi],
-                              total_with_capital=[sum_lo + cap[0], sum_hi + cap[1]],
-                              per_tested=per([sum_lo, sum_hi], act["tested"]),
-                              per_tested_with_capital=per([sum_lo + cap[0], sum_hi + cap[1]], act["tested"]),
-                              per_forest=per([sum_lo, sum_hi], act["forests"]),
+            run = [sum(tot[k][i] for k in ("consumables", "running", "labor")) for i in range(3)]
+            withc = [run[i] + tot["capital"][i] for i in range(3)]
+            per = lambda x, n: [v / n for v in x] if n else [None] * 3
+            o[f"y{y}"] = dict(activity=act, totals=tot, total_without_capital=run, total_with_capital=withc,
+                              per_tested=per(run, act["tested"]), per_tested_with_capital=per(withc, act["tested"]),
+                              per_forest=per(run, act["forests"]), per_forest_with_capital=per(withc, act["forests"]),
                               per_tested_by_cat={k: per(v, act["tested"]) for k, v in tot.items()},
-                              hours_by_role=c["hours_by_role"], hours_by_task=c["hours_by_task"],
-                              hours=c["hours"], gra_equiv=c["gra_equiv"], undergrad_hours=c["undergrad_hours"],
-                              lines=c["lines"], source=c["source"])
+                              hours_by_role=c["hours_by_role"], hours_by_task=c["hours_by_task"], hours=c["hours"],
+                              gra_equiv=c["gra_equiv"], undergrad_hours=c["undergrad_hours"], source=c["source"])
         out[arm] = o
+    out["_econ"] = prov or dict(root="twin/report/cost_standin.py")
     return out
 
 
@@ -288,7 +353,8 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
         factors_like=factors(A, Hmax, Hfurn, LIKE, n_boot, min_seeds),
         factors_policy=factors(A, Hmax, Hfurn, POLICY, n_boot, min_seeds),
         costs=costs(A),
-        standin=any_row.get("standin"), econ="child 3 twin/econ.py" if econ_api() else "cost_standin.py",
+        costs_standin=costs(A, use_econ=False),
+        standin=any_row.get("standin"),
         capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=str(rows_dir),
     )
     out = Path(out)
@@ -312,7 +378,7 @@ def _f(x, nd=0):
 def _usd(r):
     if r is None or r[0] is None:
         return "-"
-    lo, hi = r
+    lo, hi = r[0], r[-1]
     if hi < 100:
         return f"${lo:,.2f} to ${hi:,.2f}"
     return f"${lo:,.0f} to ${hi:,.0f}"
@@ -360,17 +426,23 @@ def tables_md(s) -> str:
               "|---|---|---|"]
         for f in s[key]:
             L.append(f"| {f['what']} | {f['target'].replace('_', ', within ')} % | {f['text']} |")
-    L += ["", "## 4. Cost by category, a year and per tested forest (stand-in prices; capital apart)", ""]
+    src = s["costs"].get("_econ", {})
+    L += ["", "## 4. Cost by category, a year and per tested forest (low to high; capital amortized, apart)", "",
+          "Priced by " + (f"child 3's `twin/econ.py` ({src.get('root')} at {src.get('commit')})" if src.get("commit")
+                          else "the stand-in `cost_standin.py`") + ", each lab's activity scaled to its arm's counts.",
+          ""]
     L += ["| Arm | Year | Consumables | Running | Labor | Capital (amortized) | Per tested forest, no capital | with capital | GRA equivalents | Undergraduate h |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for a, o in s["costs"].items():
+        if a.startswith("_"):
+            continue
         for y in REPORT_YEARS:
             c = o.get(f"y{y}")
             if not c:
                 continue
             t = c["totals"]
             L.append(f"| {ARM_NAME.get(a, a)} | {y} | {_usd(t.get('consumables'))} | {_usd(t.get('running'))} | "
-                     f"{_usd(t.get('labor'))} | {_usd(t.get('capital (amortized)'))} | {_usd(c['per_tested'])} | "
+                     f"{_usd(t.get('labor'))} | {_usd(t.get('capital'))} | {_usd(c['per_tested'])} | "
                      f"{_usd(c['per_tested_with_capital'])} | {c['gra_equiv']:.2f} | {c['undergrad_hours']:,.0f} |")
     L.append("")
     return "\n".join(L)

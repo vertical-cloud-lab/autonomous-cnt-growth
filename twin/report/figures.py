@@ -240,15 +240,13 @@ def fig_costs(s, year=2):
         cy = c[arm][f"y{year}"]
         left = 0.0
         for key, lab, col in CATS:
-            lo, hi = cy["totals"][key]
-            v = (lo + hi) / 2 / 1000
+            v = cy["totals"][key][1] / 1000
             ax.barh(ypos[arm], v, left=left, color=col, height=0.55, edgecolor="white", lw=2)
             if v > 6:
                 ax.text(left + v / 2, ypos[arm], f"{lab}\n${v:,.0f}k", ha="center", va="center", fontsize=SMALL_PT,
                         color="white" if col != "#c4c4c4" else INK)
             left += v
-        caplo, caphi = cy["totals"]["capital (amortized)"]
-        cap = (caplo + caphi) / 2 / 1000
+        cap = cy["totals"]["capital"][1] / 1000
         if cap > 0:
             ax.barh(ypos[arm], cap, left=left + 3, color="white", edgecolor=BLUE, hatch="///", height=0.55, lw=1.5)
             ax.text(left + 3 + cap / 2, ypos[arm] + 0.42, f"capital, amortized: ${cap:,.0f}k", ha="center",
@@ -263,13 +261,13 @@ def fig_costs(s, year=2):
     # per tested forest
     for arm in arms:
         cy = c[arm][f"y{year}"]
-        lo, hi = cy["per_tested"]
-        lo2, hi2 = cy["per_tested_with_capital"]
+        lo, hi = cy["per_tested"][0], cy["per_tested"][2]
+        lo2, hi2 = cy["per_tested_with_capital"][0], cy["per_tested_with_capital"][2]
         ax2.plot([lo, hi], [ypos[arm] + 0.12] * 2, color=COLOR[arm], lw=6, solid_capstyle="butt")
         ax2.plot([lo2, hi2], [ypos[arm] - 0.12] * 2, color=COLOR[arm], lw=6, alpha=0.4, solid_capstyle="butt")
         ax2.text(hi * 1.15, ypos[arm] + 0.12, f"${lo:,.0f} to ${hi:,.0f}", va="center", fontsize=SMALL_PT,
                  color=COLOR[arm])
-        ax2.text(hi2 * 1.15, ypos[arm] - 0.12, "with capital" if lo2 != lo else "no new capital", va="center",
+        ax2.text(hi2 * 1.15, ypos[arm] - 0.12, f"${lo2:,.0f} to ${hi2:,.0f} with capital", va="center",
                  fontsize=SMALL_PT, color=INK2)
     ax2.set_xscale("log")
     ax2.set_yticks([])
@@ -280,19 +278,25 @@ def fig_costs(s, year=2):
     ax2.set_xlim(left=5, right=ax2.get_xlim()[1] * 6)
     a = c["auto"][f"y{year}"]
     cc = c["conv"][f"y{year}"]
-    am = sum(a["per_tested_with_capital"]) / 2
-    cm = sum(cc["per_tested"]) / 2
-    _title(None, f"A tested forest costs about ${am:,.0f} in the autonomous lab, capital included, "
-                 f"against ${cm:,.0f} by hand", fig)
+    am = a["per_tested_with_capital"][1]
+    cm = cc["per_tested_with_capital"][1]
+    _title(None, f"A tested forest costs about ${am:,.0f} in the autonomous lab and ${cm:,.0f} by hand, "
+                 f"capital included", fig)
     fig.subplots_adjust(left=0.16, right=0.97, top=0.84, bottom=0.15, wspace=0.12)
-    fig.text(0.16, 0.885, f"Year {year}; categories never mixed; capital apart, straight line over "
-             f"{s.get('capital_life_years', 7):g} years", color=INK2, fontsize=SMALL_PT)
-    _tag(fig, _prelim(s) + "; stand-in prices until child 3's econ lands")
+    src = c.get("_econ", {})
+    by = (f"child 3's econ ({src.get('commit')})" if src.get("commit") else "the stand-in prices")
+    fig.text(0.16, 0.885, f"Year {year}, midpoints, priced by {by}; capital amortized and shown apart",
+             color=INK2, fontsize=SMALL_PT)
+    _tag(fig, _prelim(s))
     return _save(fig, "cost_by_category.png")
 
 
 # ------------------------------------------------------------------ 5. labor by task
-TASK_ORDER = ["hands-on", "stocking", "loading", "maintenance", "data review", "decisions", "other"]
+TASK_ORDER = ["hands_on", "substrate_prep", "stocking", "loading", "maintenance", "data_review", "decisions",
+              "training"]
+TASK_LABEL = {"hands_on": "hands-on", "substrate_prep": "substrate\nprep", "stocking": "stocking",
+              "loading": "loading", "maintenance": "mainte-\nnance", "data_review": "data\nreview",
+              "decisions": "decisions", "training": "training"}
 
 
 def fig_labor(s, year=2):
@@ -310,7 +314,7 @@ def fig_labor(s, year=2):
                 ax.text(xi + (k - 0.5) * wbar, v + 8, f"{v:,.0f}", ha="center", fontsize=SMALL_PT - 1,
                         color=COLOR[arm])
     ax.set_xticks(x)
-    ax.set_xticklabels([t.replace(" ", "\n") for t in TASK_ORDER])
+    ax.set_xticklabels([TASK_LABEL[t] for t in TASK_ORDER])
     ax.set_ylabel(f"Person-hours in year {year}")
     ax.tick_params(axis="x", length=0)
     ymax = ax.get_ylim()[1]
@@ -318,14 +322,16 @@ def fig_labor(s, year=2):
         cy = c[arm][f"y{year}"]
         hr = cy["hours_by_role"]
         ax.text(len(TASK_ORDER) - 0.6, ymax * (0.92 - 0.2 * k),
-                f"{SHORT[arm]}: {cy['gra_equiv']:.2f} GRA-equivalents,\n{hr['undergraduate']:,.0f} undergraduate h, "
-                f"{hr['staff']:,.0f} staff h, {hr['PI']:,.0f} PI h", color=COLOR[arm], fontsize=SMALL_PT,
+                f"{SHORT[arm]}: {cy['gra_equiv']:.2f} GRA-equivalents,\n{hr.get('undergrad', 0):,.0f} undergraduate h, "
+                f"{hr.get('staff', 0):,.0f} staff h, {hr.get('pi', 0):,.0f} PI h", color=COLOR[arm], fontsize=SMALL_PT,
                 ha="right", va="top", fontweight="bold" if arm == "auto" else "normal")
     a, cc = c["auto"][f"y{year}"], c["conv"][f"y{year}"]
     at = sum(a["hours_by_role"].values())
     ct = sum(cc["hours_by_role"].values())
-    _title(None, f"The autonomous lab needs {at:,.0f} person-hours a year, mostly stocking; the conventional lab "
-                 f"{ct:,.0f}, mostly hands-on", fig)
+    top_a = max(a["hours_by_task"], key=a["hours_by_task"].get).replace("_", " ")
+    top_c = max(cc["hours_by_task"], key=cc["hours_by_task"].get).replace("_", " ")
+    _title(None, f"The autonomous lab takes {at:,.0f} person-hours a year, most in {top_a}; the conventional lab "
+                 f"{ct:,.0f}, most {top_c}", fig)
     fig.subplots_adjust(left=0.1, right=0.97, top=0.86, bottom=0.17)
     _tag(fig, _prelim(s) + "; one GRA-equivalent is 20 h a week for 52 weeks")
     return _save(fig, "labor.png")
