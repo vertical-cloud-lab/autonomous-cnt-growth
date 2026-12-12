@@ -78,7 +78,11 @@ def twin_arms() -> tuple:
 EXPERIMENTS = {
     # the runner's first grid: every arm, 12 seeds, one year (issue 72, child 5)
     "initial": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(12)), years=1.0),
+    # the twin's: every arm, 12 seeds, one year (the runner makes the cheap and sparse arms' rows; the exact-GP arms
+    # take 0.5 to 1 CPU-hour a row in the autonomous cell, so their rows are the ORC session's first job)
     "initial_twin": dict(engine="twin", arms=None, seeds=list(range(12)), years=1.0),
+    # cost curves of the twin's exact-GP arms for the sizing: seed 0, half a year (183 days; ready by day 91)
+    "twin_timing": dict(engine="twin", arms="TWIN_EXACT_GP", seeds=[0], years=183 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
     "full_twin": dict(engine="twin", arms=None, seeds=list(range(16)), years=10.0),
@@ -94,6 +98,8 @@ EXPERIMENTS = {
 
 
 def arms_of(exp: dict) -> tuple:
+    if isinstance(exp.get("arms"), str):                 # a named set defined below (TWIN_EXACT_GP, ...)
+        return tuple(globals()[exp["arms"]])
     return tuple(exp["arms"]) if exp.get("arms") else twin_arms()
 
 
@@ -107,22 +113,23 @@ def cfg(engine: str, arm: str, seed: int, years: float) -> dict:
     return dict(engine=engine, arm=arm, seed=int(seed), years=float(years))
 
 
-def _years_tag(y: float) -> str:
-    runs = round(y * YEAR_RUNS)
+def _years_tag(y: float, engine: str = "campaign70") -> str:
     if abs(y - round(y)) < 1e-9:
         return f"{int(round(y))}y"
-    return f"{runs}r"
+    if engine == "twin":                                  # the twin's clock is calendar days
+        return f"{round(y * 365.25)}d"
+    return f"{round(y * YEAR_RUNS)}r"                     # the campaign run's clock is runs (5,854 a year)
 
 
 def run_id(c: dict) -> str:
     short = {"campaign70": "c70", "twin": "twin"}[c["engine"]]
-    return f"{short}_{c['arm']}_s{c['seed']}_{_years_tag(c['years'])}"
+    return f"{short}_{c['arm']}_s{c['seed']}_{_years_tag(c['years'], c['engine'])}"
 
 
 def parse_id(rid: str) -> dict:
     eng, rest = rid.split("_", 1)
     arm, s, tag = rest.rsplit("_", 2)
-    years = float(tag[:-1]) if tag.endswith("y") else float(tag[:-1]) / YEAR_RUNS
+    years = {"y": 1.0, "d": 1 / 365.25, "r": 1 / YEAR_RUNS}[tag[-1]] * float(tag[:-1])
     return cfg({"c70": "campaign70", "twin": "twin"}[eng], arm, int(s[1:]), years)
 
 
@@ -257,11 +264,20 @@ def _sim_campaign70(c: dict) -> dict:
 # the autonomous instrument; ``conventional``, Rob's group's manual hot-wall lab) and a policy of child 4's
 # twin/policies.py. TWIN_ARMS is the grid's set; any case+policy pair runs with ``twin.bench one twin CASE+POLICY ...``.
 TWIN_ARMS = (
-    "proposed+random", "proposed+sobol", "proposed+heuristic", "proposed+qnipv", "proposed+qlognei",
-    "proposed+ucb", "proposed+nipv_then_lognei", "proposed+mf_qnipv", "proposed+pigp_qlognei",
-    "proposed+hybrid_ucb", "proposed+sparse_qnipv", "proposed+sparse_ucb", "proposed+sparse_hybrid",
-    "conventional+conventional", "conventional+heuristic",
+    # the autonomous cell (child 1's "proposed" case) with each of child 4's policy families
+    "proposed+random", "proposed+sobol", "proposed+heuristic", "proposed+tiered", "proposed+conventional",
+    "proposed+qnipv", "proposed+qlognei", "proposed+ucb", "proposed+nipv_then_lognei", "proposed+mf_qnipv",
+    "proposed+pigp_qlognei", "proposed+hybrid_ucb", "proposed+sparse_qnipv", "proposed+sparse_ucb",
+    "proposed+sparse_hybrid",
+    # Rob's group's manual hot-wall lab (the "conventional" case): its own sweeps, a grower, and the optimizer
+    # (child 6's like-with-like comparison: each lab with both policies)
+    "conventional+conventional", "conventional+heuristic", "conventional+nipv_then_lognei",
 )
+# The twin arms by cost (measured, twin/out/bench/sizing.md): exact-GP arms in the autonomous cell are the dear ones.
+TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.startswith("proposed+") and a.split("+")[1] in (
+    "qnipv", "qlognei", "ucb", "nipv_then_lognei", "mf_qnipv", "pigp_qlognei", "hybrid_ucb"))
+TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
+TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
 H_YEAR = 365.25 * 24.0
 
 
@@ -293,56 +309,120 @@ class _ForkedFits:
         self.E.fit_hypers = self.orig
 
 
-def _twin_dataset(history, t_max_h):
-    """The campaign engine's height dataset (unit stripe inputs with the reading time, ln(H + 1 um)) from the
-    twin's results landed by ``t_max_h``: every stripe, every in-situ reading."""
+def _model_error(gp, Ut, yt, forest):
+    """RMSE of ln(H + 1 um) on the held-out recipes (all, and forests over 50 um) and 90 % coverage: child 4's
+    twin/policy_loop.py ``model_error``, copied so the bench does not import a script module."""
     import numpy as np
-    C, E, V = _campaign_modules()
-    UH, yH = [], []
-    for h in history:
-        if h["t_result_h"] > t_max_h or not h["obs"].get("ok", True):
-            continue
-        obs = h["obs"]
-        H = np.asarray(obs.get("H_um"), float)
-        tr = np.asarray(obs.get("t_read_min"), float)
-        if H.ndim != 2 or not np.isfinite(H).any():
-            continue
-        x = np.asarray(h.get("recipe_nominal", h["request"]["recipe"]), float)
-        Us = V.to_unit(V.stripes(x[None])[0])
-        ut = E.u_time(np.maximum(tr, 1e-3))
-        for si in range(H.shape[0]):
-            for j in range(H.shape[1]):
-                if np.isfinite(H[si, j]) and tr[j] >= V.DIMS[V.I_TG][3] - 1e-9:
-                    u = Us[si].copy()
-                    u[V.I_TG] = ut[j]
-                    UH.append(u)
-                    yH.append(np.log(max(H[si, j], 0.0) + 1.0))
-    return np.array(UH).reshape(-1, V.D), np.array(yH)
+    mu, sd = gp.predict(Ut, noise=False)
+    err = mu - yt
+    z = err / np.maximum(sd, 1e-9)
+    return dict(rmse=float(np.sqrt(np.mean(err ** 2))), rmse_forest=float(np.sqrt(np.mean(err[forest] ** 2))),
+                cover90=float(np.mean(np.abs(z) < 1.645)))
 
 
-def _score_twin(history, years: float, seed: int, fit_log: list) -> dict:
-    """The dataset's quality at 1, 2, 5 and 10 years (where the horizon reaches), with the campaign run's model and
-    held-out set: the same sparse GP (seed + 7 for its own draws) fitted to every in-situ reading landed by then,
-    scored on 2,048 Sobol recipes against the noise-free truth (RMSE of ln(H + 1 um), over all recipes and over
-    forests taller than 50 um, 90 % interval coverage). The same scorer for every arm, so arms compare."""
-    C, E, V = _campaign_modules()
-    Ut, tt = C.test_set()
-    forest = tt["H"] > 50.0
+_TEST = {}
+
+
+def _test_set(truth, seed: int):
+    """512 held-out recipes (scrambled Sobol, seed 777, as child 4's policy_loop.test_set) and the noise-free truth."""
+    import numpy as np
+    from scipy.stats import qmc
+
+    from twin import surrogates as S
+    if seed not in _TEST:
+        Ut = qmc.Sobol(S.D, scramble=True, seed=777).random(512)
+        H = np.asarray(truth.expected_batch(S.from_unit(Ut))["H"], float)
+        _TEST[seed] = (Ut, np.log(H + 1.0), H > 50.0)
+    return _TEST[seed]
+
+
+def _score_twin(history, truth, years: float, seed: int, hmax: float, fit_seeds: list) -> dict:
+    """Every arm's dataset scored the same way, at each report year the horizon reaches (child 4's policy_loop scoring
+    on child 2's truth): an exact GP (surrogates.ExactGP, 600 points for the hyperparameters, 3,000 conditioned) on the
+    final height of every stripe landed by then; its error on 512 held-out recipes against the noise-free truth (RMSE
+    of ln(H + 1 um), all and forests over 50 um, 90 % coverage); and its recommendation (the tested stripe with the
+    highest posterior mean), whose true height over the true maximum is ``rec_frac``. Fit seeds derive from
+    (seed, 777, year), apart from the policy's streams, and each fit runs in torch.random.fork_rng."""
+    import numpy as np
+    import torch
+
+    from twin import surrogates as S
+    Ut, yt, forest = _test_set(truth, seed)
     out = {}
-    with _ForkedFits(E, fit_log):
-        for y in REPORT_YEARS:
-            if y > years + 1e-9:
-                continue
-            U, yv = _twin_dataset(history, y * H_YEAR)
-            if len(yv) < 30:
-                out[f"{y}y"] = dict(n_obs_H=int(len(yv)))
-                continue
-            m = E.Model(seed + 7)
-            m.update(U, yv)
-            ev = C.evaluate(m, Ut, tt, forest)
-            ev["n_obs_H"] = int(len(yv))
-            out[f"{y}y"] = ev
+    for y in REPORT_YEARS:
+        if y > years + 1e-9:
+            continue
+        cut = [h for h in history if h["t_result_h"] <= y * H_YEAR]
+        D = S.Data().sync(cut)
+        Ue, ye = D.get("Uend"), D.get("yend")
+        rep = dict(n_results=len(cut), n_stripes=int(len(ye)))
+        if len(ye) < 2 * S.N_STRIPES:
+            out[f"{y}y"] = rep
+            continue
+        s = int(S.derive_seed(seed, 777, y))
+        fit_seeds.append(s)
+        with torch.random.fork_rng(devices=[]):
+            gp = S.ExactGP(n_fit_max=600, n_cond_max=3000).fit(Ue, ye, s)
+            mu, _ = gp.predict(Ue)
+            err = _model_error(gp, Ut, yt, forest)
+        j = int(np.argmax(mu))
+        Hrec = float(truth.expected(S.from_unit(Ue[j][None])[0])["H"])
+        rep.update(rmse_logH=round(err["rmse"], 6), rmse_logH_forest=round(err["rmse_forest"], 6),
+                   cover90=round(err["cover90"], 6), rec_H_um=round(Hrec, 4), rec_frac=round(Hrec / hmax, 6),
+                   best_obs_H_um=round(float(np.expm1(ye.max())), 4))
+        out[f"{y}y"] = rep
     return out
+
+
+# ---------------------------------------------------------------------------- the true maxima (child 2's oracle)
+ORACLE = OUT / "oracle_H.json"
+
+
+def oracle_H(seed: int, write: bool = False) -> dict:
+    """The true maximum forest height of truth seed ``seed``: child 2's ``twin.oracle.search`` (objective H, its own
+    settings: 65,536 Sobol points, L-BFGS-B from the best 32, Nelder-Mead, Sobol seed 1000 + seed). Read from
+    twin/out/bench/oracle_H.json (``python -m twin.bench oracle 0-15`` writes it) so every row of a seed reads the
+    same number; computed in place (and not written) if the file lacks the seed."""
+    d = json.loads(ORACLE.read_text()) if ORACLE.exists() else {}
+    if str(seed) in d.get("seeds", {}):
+        return dict(d["seeds"][str(seed)])
+    from twin import oracle as O
+    from twin import truth as T
+    r = O.search(T.Truth(seed=seed), "H", seed=1000 + seed)
+    rec = dict(H_max_um=r["max"], u_star=r["u_star"], within_um=r["within"], on_bounds=r["on_bounds"],
+               seconds=r["seconds"], n_sobol=O.N_SOBOL, n_starts=O.N_STARTS, sobol_seed=1000 + seed)
+    if write:
+        d = json.loads(ORACLE.read_text()) if ORACLE.exists() else dict(
+            note="True maximum forest height per truth seed (child 2's twin.oracle.search, objective H), computed "
+                 "under the portable pin by twin.bench oracle; rows read it so every arm of a seed shares it.",
+            seeds={})
+        d["seeds"][str(seed)] = rec
+        d["seeds"] = dict(sorted(d["seeds"].items(), key=lambda kv: int(kv[0])))
+        ORACLE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = ORACLE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, indent=1) + "\n")
+        os.replace(tmp, ORACLE)
+    return rec
+
+
+def _timed(pol, log: list):
+    """Record (simulated day, results landed, wall s, CPU s) at each of the policy's decisions: the cost curve the
+    sizing reads. The instance's ``propose`` is wrapped; nothing the policy sees or draws changes."""
+    orig = pol.propose
+    w0, c0 = time.time(), time.process_time()
+
+    def propose(history, budget, rng=None):
+        out = orig(history, budget, rng)
+        log.append((round(float(budget.get("t_now_h", 0.0)) / 24.0, 3), len(history), round(time.time() - w0, 3),
+                    round(time.process_time() - c0, 3)))
+        return out
+    pol.propose = propose
+    return pol
+
+
+def _decimate(seq, n=150):
+    k = max(1, math.ceil(len(seq) / n))
+    return [v for i, v in enumerate(seq) if i % k == 0 or i == len(seq) - 1]
 
 
 def _sim_twin(c: dict) -> dict:
@@ -352,39 +432,56 @@ def _sim_twin(c: dict) -> dict:
     from twin import policies as P
     from twin.seeding import SeedRecord, master_seed
     case, pol_name = c["arm"].split("+", 1)
-    sr = SeedRecord(master_seed(c["seed"]), arm=c["arm"])
-    pol = P.make(pol_name, seed=c["seed"], seed_record=sr)
+    seed = master_seed(c["seed"])
+    try:
+        from twin.truth import Truth                       # child 2's truth (INTERFACES v0.2, section 2)
+        truth, truth_src = Truth(seed=seed), "twin.truth.Truth (child 2)"
+        orc = oracle_H(seed)
+        hmax = float(orc["H_max_um"])
+    except ImportError:                                    # before child 2 lands: the campaign run's virtual lab
+        from twin.stubs import StubTruth
+        truth, truth_src = StubTruth(), "twin.stubs.StubTruth (virtual_lab)"
+        C, E, V = _campaign_modules()
+        orc = dict(H_max_um=C.true_max()["H_max_um"], source="simulation/campaign truth_max")
+        hmax = float(orc["H_max_um"])
+    sr = SeedRecord(seed, arm=c["arm"])
+    tlog = []
+    pol = _timed(P.make(pol_name, seed=c["seed"], seed_record=sr), tlog)
     expected = R.torch_rng_state()
-    t0 = time.time()
-    s, f = TC.run_one(case=case, policy=pol, seed=c["seed"], years=c["years"], score=True)
-    t_sim = time.time() - t0
+    t0, c0 = time.time(), time.process_time()
+    s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True)
+    t_sim, c_sim = time.time() - t0, time.process_time() - c0
     moved = R.torch_rng_used(expected)
-    C, E, V = _campaign_modules()
-    hmax = C.true_max()["H_max_um"]
+    fit_seeds = []
+    quality = _score_twin(f.history, truth, c["years"], seed, hmax, fit_seeds)
+    t_score = time.time() - t0 - t_sim
     best = s.get("best_so_far_H_um") or []
     yrs = [t / H_YEAR for t, _ in best]
     fr = [b / hmax for _, b in best]
-    fit_log = []
-    quality = _score_twin(f.history, c["years"], c["seed"], fit_log)
-    t_score = time.time() - t0 - t_sim
     reports = {}
     for k, w in (s.get("windows") or {}).items():
-        reports[k] = dict(w, **{f"model_{kk}": vv for kk, vv in (quality.get(k) or {}).items()})
         prior = [f_ for y_, f_ in zip(yrs, fr) if y_ <= float(k[:-1]) + 1e-9]
-        reports[k]["best_tested_frac"] = round(prior[-1], 5) if prior else None
+        reports[k] = dict(w, **{f"model_{kk}": vv for kk, vv in (quality.get(k) or {}).items()},
+                          best_tested_frac=round(prior[-1], 6) if prior else None)
     result = json.loads(json.dumps(s, default=TC._json))
     result.pop("seed_record", None)
-    keep = [i for i in range(len(best)) if i < 200 or i % 4 == 0 or i == len(best) - 1]
-    result["best_so_far_H_um"] = [best[i] for i in keep]
+    result["best_so_far_H_um"] = _decimate([[round(t, 3), round(b, 4)] for t, b in best], 400)
+    lab = "conventional" if TC.CASES[case].kind == "conventional" else "autonomous"
     return dict(
+        lab=lab, policy="ofat" if pol_name == "conventional" else pol_name, twin_policy=pol_name, case=case,
+        horizon_days=round(c["years"] * 365.25, 3),
+        best_curve=_decimate([[round(t / 24.0, 3), round(v, 6)] for t, v in zip([t for t, _ in best], fr)], 400),
         result=result, reports=reports, within_years=_within(yrs, fr), H_max_um=hmax,
+        truth=dict(source=truth_src, seed=seed, oracle=orc),
         seeds=sr.to_dict(extra=dict(facility=json.loads(json.dumps(s.get("seed_record"), default=TC._json)),
-                                    scorer_fits=fit_log[:50], policy_seed_log=_seed_log(pol))),
+                                    scorer_fit_seeds=fit_seeds, policy_seed_log=_seed_log(pol))),
         torch_rng_used=moved,
-        timing=dict(sim_s=round(t_sim, 2), score_s=round(t_score, 2), n_fits=sr.n_fits),
-        engine_module="twin.campaign + twin.policies (children 1 and 4); truth: "
-                      + type(getattr(f, "truth", None)).__name__,
-        versions=dict(numpy=np.__version__),
+        timing=dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2),
+                    sim_s=round(t_sim, 2), sim_cpu_s=round(c_sim, 2), score_s=round(t_score, 2), n_fits=sr.n_fits,
+                    n_decisions=len(tlog), decisions=_decimate(tlog)),
+        engine_module="twin.campaign + twin.facility (child 1), twin.policies (child 4), " + truth_src,
+        versions=dict(numpy=np.__version__, interfaces=s.get("interfaces"),
+                      policies_interfaces=getattr(P, "INTERFACES", None)),
     )
 
 
@@ -672,6 +769,8 @@ def main(argv) -> int:
     p.add_argument("--max-row-h", type=float, default=None)
     sub.add_parser("timings")
     sub.add_parser("size")
+    p = sub.add_parser("oracle")
+    p.add_argument("seeds", nargs="?", default="0-15")
     p = sub.add_parser("one")
     p.add_argument("engine")
     p.add_argument("arm")
@@ -703,6 +802,12 @@ def main(argv) -> int:
     if a.cmd == "timings":
         for k, v in sorted(timings().items()):
             print(k, f"n={len(v)} mean={sum(v) / len(v):.1f}s max={max(v):.1f}s")
+        return 0
+    if a.cmd == "oracle":
+        lo, _, hi = a.seeds.partition("-")
+        for sd in range(int(lo), int(hi or lo) + 1):
+            r = oracle_H(sd, write=True)
+            print(f"seed {sd}: H_max {r['H_max_um']:.2f} um ({r.get('seconds')} s)", flush=True)
         return 0
     if a.cmd == "size":
         from twin import sizing
