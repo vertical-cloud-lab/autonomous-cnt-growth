@@ -159,7 +159,8 @@ def cmd_provenance(out: Path, start: str, cmd: list):
     """PROVENANCE.json for one array task, written into its job folder (and so staged with its rows): the job id,
     partition and node type, start and end UTC, the commit, the command line, the environment lock and its hash, and
     every input and output with its size and sha256. Paths are relative to the worktree; no host name, no user."""
-    wt = Path.cwd()
+    wt = Path.cwd().resolve()
+    out = out.resolve()
     jd = out.parent
     lock = jd / "env-lock.txt"
     freeze = _run(sys.executable, "-m", "pip", "freeze", "--all")
