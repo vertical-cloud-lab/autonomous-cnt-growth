@@ -1,0 +1,24 @@
+dataset,observable,rho,S,d_o,strain,value,model,sigma,note
+brieland2014_ald_modulus_strength_vs_density,E_z,0.0479,0.45,9,,13.9,19.38,0.3,as-grown point; diameter 9 nm and Hermans 0.45 assumed
+cebeci2014_modulus_vs_volume_fraction,E_z,0.017,0.383,8,,3.89,4.126,0.8,"as grown, 1 vol. % (Berkovich and spherical, geometric mean); waviness 0.20 (Stein 2015)"
+cebeci2014_modulus_vs_volume_fraction,E_z,0.17,0.627,8,,103.6,146.8,0.5,densified to 10 vol. %; waviness 0.134 (Stein 2015 fit)
+cebeci2014_modulus_vs_volume_fraction,E_z,0.34,0.761,8,,895.2,465.8,0.5,densified to 20 vol. %; waviness 0.10
+forest_waviness_vs_volume_fraction,E_z,0.017,0.383,8,,4,4.126,0.5,Stein 2015: array modulus 4 MPa at 1 vol. %
+yaglioglu2012_fixed_vs_floating_catalyst,E_z,0.008,0.4,25.8,,1.86,1.594,0.5,fixed catalyst Ar anneal; Hermans 0.40 assumed
+yaglioglu2012_fixed_vs_floating_catalyst,E_z,0.015,0.4,8.1,,7.44,3.584,0.5,fixed catalyst H2 anneal; Hermans 0.40 assumed
+yaglioglu2012_fixed_vs_floating_catalyst,E_z,0.2,0.4,89.9,,138.5,140,0.5,floating catalyst; Hermans 0.40 assumed
+run 6 class S (forest_mechanics_compiled; pathak/poelma),recovery,0.11,0.45,8,0.84,0.048,0.05723,0.5,run 6's calibrated class; density of L assumed 0.05 g/cm^3
+run 6 class S (forest_mechanics_compiled; pathak/poelma),loss,0.11,0.45,8,0.84,0.876,0.8118,0.3,first-cycle dissipated fraction
+run 6 class S (forest_mechanics_compiled; pathak/poelma),sigma_b,0.04783,0.45,8,,0.177,0.1997,0.4,peak stress at the base density (class S: 3.6x top-to-base gradient)
+run 6 class L (forest_mechanics_compiled; pathak/poelma),recovery,0.05,0.45,7.2,0.133,0.401,0.4297,0.5,run 6's calibrated class; density of L assumed 0.05 g/cm^3
+run 6 class L (forest_mechanics_compiled; pathak/poelma),loss,0.05,0.45,7.2,0.133,0.744,0.8206,0.3,first-cycle dissipated fraction
+run 6 class M (forest_mechanics_compiled; pathak/poelma),recovery,0.125,0.45,60,0.8,0.85,0.8462,0.5,run 6's calibrated class; density of L assumed 0.05 g/cm^3
+run 6 class M (forest_mechanics_compiled; pathak/poelma),loss,0.125,0.45,60,0.8,0.601,0.5851,0.3,first-cycle dissipated fraction
+run 6 class M (forest_mechanics_compiled; pathak/poelma),sigma_b,0.125,0.45,60,,1.39,0.9897,0.4,peak stress at the base density (class S: 3.6x top-to-base gradient)
+run 6 class D (forest_mechanics_compiled; pathak/poelma),recovery,0.23,0.45,60,0.8,0.806,0.8103,0.5,run 6's calibrated class; density of L assumed 0.05 g/cm^3
+run 6 class D (forest_mechanics_compiled; pathak/poelma),loss,0.23,0.45,60,0.8,0.568,0.5851,0.3,first-cycle dissipated fraction
+run 6 class D (forest_mechanics_compiled; pathak/poelma),sigma_b,0.23,0.45,60,,2.02,2.733,0.4,peak stress at the base density (class S: 3.6x top-to-base gradient)
+forest_mechanics_compiled (Abadi 2012),recovery,0.05,0.45,7.2,0.3,0.13,0.2983,0.8,LPCVD-shortest; density and strain (0.3) assumed
+forest_mechanics_compiled (Abadi 2012),recovery,0.05,0.45,7.2,0.3,0.55,0.2983,0.8,LPCVD-tallest; density and strain (0.3) assumed
+forest_mechanics_compiled (Abadi 2012),recovery,0.05,0.45,8.8,0.3,0.46,0.3977,0.8,APCVD; density and strain (0.3) assumed
+forest_mechanics_compiled (Abadi 2012),recovery,0.05,0.45,9.3,0.3,0.45,0.4271,0.8,P-LPCVD; density and strain (0.3) assumed

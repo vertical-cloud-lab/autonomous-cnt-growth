@@ -14,8 +14,10 @@ Growth
   * Collective stop: growth ends when the live fraction falls below f_c, because the remaining tubes can
     no longer lift the crust (run 9, ``simulation/mesoscale/termination/models.py`` M2/M4; Bedewy et al.
     2009, JPCC 113, 20576, doi:10.1021/jp904152v).
-  * Areal mass: new slices hold only live tubes, so dm/dt = rho0 * v0 * f(t)^2 (run 9's M4), and the
-    mean density falls as the forest ages (Bedewy 2009, Fig. 3).
+  * Areal mass: new slices hold only live tubes, so dm/dt = rho0 * v0 * f(t) g(t), with g the per-tube
+    rate (run 9's M4 has g = f), and the mean density falls as the forest ages (Bedewy 2009, Fig. 3). The
+    truth lets the live tubes keep most of their rate while their number falls (g decays R_v times slower than
+    f), as Bedewy 2009 observed: the height rate holds while the density decays, then growth stops abruptly.
   * Tubes: outer diameter from the Fe film (an assumed power law through Bedewy 2009's 11 nm at 1 nm Fe
     after ripening, and Kane 2018's 14.8 nm at 4 nm Fe), wall count from the 0.34 nm interlayer spacing
     with an inner diameter near half the outer one, linear mass from the wall density 2.2 g/cm^3
@@ -96,10 +98,18 @@ def terminal_height(v0, tau, k, t_c):
     return v0 * weib_int(t_c, tau, k)
 
 
-def mean_density_ratio(t, tau, k, t_c):
-    """Mean density of the forest at time t relative to the first-grown slice (run 9's M4)."""
+def mean_density_ratio(t, tau, k, t_c, R_v=1.0):
+    """Mean density of the forest at time t relative to the first-grown slice. A slice grown at s holds the live
+    tubes, density ~ f(s) = exp(-(s/tau)^k), and is v0 g(s) ds thick, g(s) = exp(-(s/(R_v tau))^k) the
+    per-tube rate (R_v = 1 is run 9's M4, where both decay together)."""
     te = np.maximum(np.minimum(t, t_c), 1e-9)
-    return weib2_int(te, tau, k) / weib_int(te, tau, k)
+    return mass_integral(te, tau, k, R_v) / weib_int(te, R_v * tau, k)
+
+
+def mass_integral(t, tau, k, R_v=1.0):
+    """int_0^t f(s) g(s) ds = int exp(-(s/tau)^k (1 + R_v^-k)) ds (areal mass per rho0 v0)."""
+    k = np.asarray(k, float)
+    return weib_int(t, tau / (1.0 + np.asarray(R_v, float) ** (-k)) ** (1.0 / k), k)
 
 
 def base_density_ratio(t, tau, k, t_c):
@@ -203,10 +213,16 @@ def hermans_from_waviness(w):
     return ((1.5 * cos2 - 0.5) * ds).sum(1) / ds.sum(1)
 
 
+_W_GRID = None
+
+
 def waviness_from_hermans(S):
-    """Inverse of hermans_from_waviness (monotone; interpolated)."""
-    wg = np.linspace(0.0, 1.2, 1201)
-    Sg = hermans_from_waviness(wg)
+    """Inverse of hermans_from_waviness (monotone; interpolated on a grid built once)."""
+    global _W_GRID
+    if _W_GRID is None:
+        wg = np.linspace(0.0, 1.2, 1201)
+        _W_GRID = (wg, hermans_from_waviness(wg))
+    wg, Sg = _W_GRID
     return np.interp(-np.asarray(S, float), -Sg, wg)
 
 
