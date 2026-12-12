@@ -101,9 +101,10 @@ true maxima and the hidden-truth check; the facility never calls it.
 | `indent` | at-line indenter (DEC-524): weigh, punch and recovery on 3 stripes | density, modulus, recovery | 15 min |
 | `indent_cyclic` | indenter with the cyclic block (POC-501: 100 cycles at 1 Hz) | cyclic retention | 15 + 6 min |
 | `sem` | indenter with the cyclic block, then the benchtop SEM (`Config.sem=True` only) | diameter, alignment | + 10 min SEM |
-| `final` | conventional lab only: ex-situ final height (optical), no curve | | person 10 min |
+| `final` | conventional lab only: ex-situ final height (cross section or side view), no curve | | person 20 min, core SEM 0.25 h |
 
-In the conventional lab `indent` means the weekly session on a shared nanoindenter.
+In the conventional lab `indent` means the weekly session on a shared nanoindenter (0.75 h of instrument time and
+60 min of a person a forest, after the height); the conventional numbers follow child 3's `CONV` mid values.
 
 ```python
 batch = policy.propose(history, budget, rng) -> list[dict]
@@ -173,6 +174,7 @@ Every consuming step adds to `Facility.ledger` (per-day sums; `ledger.to_dict(t0
 | `person_min.stock`, `.load`, `.maintain`, `.repair`, `.review`, `.decide`, `.handson`, `.prep` | min | every human step (restock, carrier prep, maintenance, repairs, reviews and meetings, conventional hands-on steps, coupon making) |
 | `parts.<F or MT id>` | count | each repair that needs a part and each planned maintenance task |
 | `core_indenter_h` | h | conventional lab: the shared nanoindenter's session time |
+| `core_sem_h` | h | conventional lab: the core facility's SEM for ex-situ heights (0.25 h a forest) |
 
 Person-minutes also come split by skill in `summary()["person_h_skill"]` (operator, cleanroom operator,
 trained gas operator, technician, researcher, PI), matching `operations/data/labor_rates.csv`. Capital is not
@@ -214,6 +216,9 @@ day and the failure-mode streams are the same for every policy, as in byu-vcl's 
 
 ## Change log
 
+- v0.2, additive (2026-12-12 23:15 UTC, child 1): ledger key `core_sem_h`; the conventional lab takes child 3's
+  `CONV` mid values (3 runs a workday, half the forests tested by the stub policy). Nothing renamed or removed, so
+  pins to 0.2 stand.
 - v0.2 (2026-12-12, child 1, with the engine): the truth gets the **actual** recipe with the film already
   drawn, and must not add film scatter or drop runs itself; the catalyst routes (lots that snap, or the
   evaporator); `Result` fields; `budget` fields; `history` passed by reference; `catalyst_lots`;

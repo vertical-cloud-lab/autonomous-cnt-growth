@@ -7,8 +7,8 @@ policy, truth and economics plug in through twin/INTERFACES.md.
     python -m twin.campaign --case proposed --policy random --seed 0 --years 1
     python -m twin.campaign --case conventional --policy random --seed 3 --years 5 --out twin/out/runs/x.json
 
-Every random number comes from the master seed through twin/seeding.py's fixed streams, and the seed record is
-written into the result.
+Every random number comes from the master seed through the engine's fixed streams (facility.STREAM, the same ids as
+child 5's twin/seeding.py), and the seed record is written into the result.
 """
 from __future__ import annotations
 
@@ -44,6 +44,7 @@ CASES = {
     "evaporator": Config(coupon_route="evaporator"),
     "evaporator_sem": Config(coupon_route="evaporator", sem=True),
     "two_cells": Config(coupon_route="evaporator", n_cells=2),
+    "two_cells_hotel144": Config(coupon_route="evaporator", n_cells=2, hotel_pockets=144),
     "hotel24": Config(hotel_pockets=24),
     "weeknights": Config(run_policy="weeknights"),
     "attended": Config(run_policy="attended"),
@@ -58,17 +59,19 @@ CASE_NOTES = {
                   "catalyst on demand",
     "evaporator_sem": "with the evaporator and the optional benchtop SEM on every forest",
     "two_cells": "two growth cells sharing the robot, indenter, metrology and evaporator",
+    "two_cells_hotel144": "two growth cells and a 144-pocket hotel (six plates), enough bare coupons for a weekend",
     "hotel24": "the 24-pocket hotel as drawn (R9)",
     "weeknights": "unattended runs on weeknights only (RISK-953 not approved for weekends)",
     "attended": "runs only while people are there (8 am to 5 pm on staffed days)",
-    "conventional": "a person runs a hot-wall tube furnace in staffed hours; heights ex situ; weekly nanoindenter "
-                    "session (CONVENTIONAL in facility.py, assumptions)",
+    "conventional": "a person runs a hot-wall tube furnace in staffed hours (3 runs a workday); heights ex situ; "
+                    "the forests the policy picks are indented at a weekly session on a shared nanoindenter "
+                    "(CONVENTIONAL in facility.py, child 3's mid values)",
     "ops_check": "the operations model's base case (72 pockets, unattended, ops recipe, ready on day 0)",
 }
 POLICIES = {
     "random": lambda: RandomPolicy(fidelity="indent"),
     "random_sem": lambda: RandomPolicy(fidelity="sem"),
-    "random_mixed": lambda: RandomPolicy(fidelity="indent", p_insitu=0.5),
+    "random_mixed": lambda: RandomPolicy(fidelity="indent", p_insitu=0.5),   # half tested (conventional: child 3)
     "ops_recipe": lambda: FixedPolicy(ops_recipe(), fidelity="indent"),
     "byu_baseline": lambda: FixedPolicy(None, fidelity="indent"),
 }

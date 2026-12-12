@@ -96,8 +96,9 @@ class RandomPolicy:
         U = rng.random((n, RC.D))
         X = RC.from_unit(U)
         out = []
+        alt = "insitu" if "insitu" in budget.get("fidelities", ["insitu"]) else "final"   # conventional: final
         for x in X:
-            f = "insitu" if rng.random() < self.p_insitu else self.fidelity
+            f = alt if rng.random() < self.p_insitu else self.fidelity
             out.append(dict(recipe=x, fidelity=f, tag="random"))
         return out
 

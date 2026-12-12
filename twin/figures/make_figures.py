@@ -26,14 +26,14 @@ SUM = json.loads((TWIN / "out" / "throughput" / "summary.json").read_text())
 OPS_REF = dict(mean=5661, p5=4989, p95=6110, src="operations/out/summary.json on claude/video-v3, 'hotel 72, "
                                                   "unattended' (200 simulated years)")
 LABELS = {
-    "two_cells/random/5y": "Two cells, evaporator",
+    "two_cells/random/5y": "Two growth cells",
     "evaporator/random/5y": "Evaporator coupons",
-    "proposed/random/5y": "Proposed: cleanroom coupons",
-    "evaporator_sem/random_sem/5y": "Evaporator, SEM on every forest",
-    "hotel24/random/5y": "24-pocket hotel as drawn",
+    "proposed/random/5y": "Proposed",
+    "evaporator_sem/random_sem/5y": "Evaporator and SEM",
+    "hotel24/random/5y": "24-pocket hotel",
     "weeknights/random/5y": "Weeknights only",
     "attended/random/5y": "Staffed hours only",
-    "conventional/random/5y": "Conventional lab",
+    "conventional/random_mixed/5y": "Conventional lab",
 }
 
 
@@ -66,11 +66,12 @@ def fig_cases():
     rows = sorted(keys, key=lambda k: SUM[k]["tested_per_operating_year"]["mean"])
     m = {k: SUM[k]["tested_per_operating_year"] for k in rows}
     prop = m["proposed/random/5y"]["mean"]
-    conv = m["conventional/random/5y"]["mean"]
-    ratio = prop / conv
+    conv = m.get("conventional/random_mixed/5y", {}).get("mean")
+    ratio = prop / conv if conv else float("nan")
     title = (f"One unattended cell tests about {r100(prop):,} forests a year, "
-             f"{ratio:.0f} times the conventional lab")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.36, 0.17, 0.56, 0.60))
+             f"{ratio:.0f} times the conventional lab" if conv else
+             f"One unattended cell tests about {r100(prop):,} forests a year")
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.30, 0.25, 0.60, 0.52))
     y = np.arange(len(rows))
     for i, k in enumerate(rows):
         c = S.EMPH if k == "proposed/random/5y" else S.GRAY
@@ -131,7 +132,7 @@ def fig_cell_hours():
     grow = dict(items)["Growing (runs)"]
     title = (f"Faults left until someone arrives cost the cell {r100(worst[1]):,} h a year, "
              f"against {r100(grow):,} h growing")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.36, 0.15, 0.52, 0.62))
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.36, 0.25, 0.52, 0.52))
     y = np.arange(len(items))
     for i, (lab, v) in enumerate(items):
         c = S.EMPH if lab == worst[0] else (S.DARK if lab == "Growing (runs)" else S.LIGHT)
@@ -157,24 +158,16 @@ STATION_LABEL = {"growth": "Growth cell", "indenter": "At-line indenter", "robot
 
 def fig_utilization():
     a = SUM["proposed/random/5y"]["utilization"]
-    b = SUM["evaporator_sem/random_sem/5y"]["utilization"]
-    c = SUM["two_cells/random/5y"]["utilization"]
-    st = ["growth", "indenter", "robot", "evaporator", "metrology", "sem"]
-    title = (f"The growth cell is the bottleneck: {a['growth'] * 100:.0f} % busy, against "
+    st = [k for k in ("growth", "indenter", "robot", "metrology") if k in a]
+    title = (f"The growth cell is the bottleneck: busy {a['growth'] * 100:.0f} % of the year, against "
              f"{a['indenter'] * 100:.0f} % for the indenter")
-    fig, ax = S.frame(title, tag="SIMULATED, twin facility, 16 seeds", rect=(0.30, 0.15, 0.50, 0.62))
+    fig, ax = S.frame(title, tag="SIMULATED, twin facility, proposed case, 16 seeds", rect=(0.30, 0.25, 0.55, 0.52))
     y = np.arange(len(st))[::-1]
-    h = 0.26
-    rows = [("proposed", a, S.EMPH, h), ("evaporator and SEM", b, S.GRAY, 0.0), ("two cells", c, S.LIGHT, -h)]
-    for name, u, col, off in rows:
-        for yi, k in zip(y, st):
-            v = u.get(k, 0.0)
-            if v <= 0:
-                continue
-            ax.barh(yi + off, v * 100, color=col, height=h * 0.9)
-    for name, u, col, off in rows:
-        v = u.get("growth", 0.0) * 100
-        S.end_label(ax, v, y[0] + off, name, color=S.EMPH if col == S.EMPH else S.DARK, dx_px=16)
+    for yi, k in zip(y, st):
+        v = a[k] * 100
+        c = S.EMPH if k == "growth" else S.LIGHT
+        ax.barh(yi, v, color=c, height=0.62)
+        S.end_label(ax, v, yi, f"{v:.0f} %", color=S.EMPH if k == "growth" else S.DARK, dx_px=16)
     ax.set_yticks(y)
     ax.set_yticklabels([STATION_LABEL[k] for k in st])
     ax.set_xlim(0, 100)
@@ -182,10 +175,15 @@ def fig_utilization():
     ax.set_xlabel("Share of the operating year busy (%)", fontsize=S.TEXT, color=S.DARK)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    nums = {name: {STATION_LABEL[k]: round(u.get(k, 0.0) * 100, 1) for k in st} for name, u, _, _ in rows}
+    nums = {"proposed": {STATION_LABEL[k]: round(a[k] * 100, 1) for k in st}}
+    for key, name in (("evaporator_sem/random_sem/5y", "evaporator and SEM"), ("two_cells/random/5y", "two cells")):
+        if key in SUM:
+            nums[name] = {STATION_LABEL.get(k, k): round(v * 100, 1) for k, v in SUM[key]["utilization"].items()}
     save(fig, "utilization", SRC, nums,
-         notes="Busy time per station over the operating years (ready day to year 5), mean of 16 seeds. The two-cell "
-               "bars are per cell for the growth cells.")
+         notes="Busy time per station over the operating years (ready day to year 5), mean of 16 seeds; the other "
+               "cases' numbers are in the JSON. The growth cell's busy time is its runs (purge to cool), self-tests, leak "
+               "tests and planned maintenance; the rest of its year goes to faults, waits for a person or a part, and "
+               "an empty hotel.")
 
 
 if __name__ == "__main__":

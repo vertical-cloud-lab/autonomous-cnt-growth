@@ -83,3 +83,25 @@ def test_observations_follow_interfaces():
 def test_holidays_match_operations_table():
     r = check_against_operations()
     assert not r["missing"] and not r["extra"], r
+
+
+def test_evaporator_runs_full_batches_and_coated_coupons_always_run():
+    # 0.5 year with two cells: batches of 7 and a witness (design/substrate/out/throughput.md), and no cell waits for a
+    # request while coated coupons are in the hotel (they already carry their requests)
+    s, f = run_one("two_cells_hotel144", "random", seed=5, years=0.5)
+    use = f.ledger.to_dict(0.0, f.horizon_h)["use"]
+    assert use["coupons.made_evaporator"] / use["coupons.made_evaporator_witness"] > 5.0
+    assert s["cell_state_h"].get("no request from the policy", 0.0) < 24.0, s["cell_state_h"]
+
+
+def test_conventional_lab_three_runs_a_workday_half_tested():
+    s, f = run_one("conventional", "random_mixed", seed=6, years=1.0)
+    per_day = {}
+    for h in f.history:
+        d = int(h["t_start_h"] // 24)
+        per_day[d] = per_day.get(d, 0) + 1
+    assert max(per_day.values()) <= 3
+    p = s["per_operating_year"]
+    assert 0.35 < p["forests_tested"] / p["forests_grown"] < 0.65, p
+    assert 600 < p["forests_grown"] < 800, p
+    assert s["bottleneck"]["cell_lost_most_to"] == "closed (people's hours)"
