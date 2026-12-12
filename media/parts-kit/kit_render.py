@@ -745,7 +745,7 @@ def full_cut(data: dict, quick: bool = False):
         return p
 
     a = card_mp4("00-open", f"Every bought part of the instrument, unboxed: {n} BOM lines from {vend} vendors",
-                 [("Five kits: growth, in-situ imaging, indenter, robot cell, control and safety", ""),
+                 [("Six kits: one per subsystem, one box per vendor", ""),
                   ("Prices: the BOM's unit range times the quantity", "")], 4.0)
     body = [(f"{t}: {ln} lines", f"{money(l_)} to {money(h_)}") for t, ln, _, l_, h_ in rows]
     body.append((f"All bought parts: {n} lines", f"{money(lo)} to {money(hi)}"))
