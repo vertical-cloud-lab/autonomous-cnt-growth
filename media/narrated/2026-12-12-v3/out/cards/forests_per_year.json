@@ -1,0 +1,32 @@
+{
+ "minutes_per_run": [
+  51.84,
+  71.35
+ ],
+ "runs_per_day_24h": [
+  20,
+  28
+ ],
+ "runs_per_day_exact": [
+  20.18,
+  27.78
+ ],
+ "weekdays": 250,
+ "maintenance_days": 25,
+ "fault_days": 25,
+ "running_days": 200,
+ "forests_per_year": [
+  4000,
+  5600
+ ],
+ "one_8h_shift_runs_per_day": [
+  6,
+  9
+ ],
+ "one_8h_shift": [
+  1200,
+  1800
+ ],
+ "source": "media/figures-v3/out/runs_per_day.json (PR 42 cross-check T1)",
+ "schedule": "agent-proposed: 24 h on weekdays, 50 weeks; 1 day in 10 maintenance, 1 in 10 faults"
+}
