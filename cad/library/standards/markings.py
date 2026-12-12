@@ -139,6 +139,36 @@ def text_faces(txt: str, cap_height: float, font: str = "Liberation Sans", kind:
     return [f.translate(cq.Vector(dx, dy, 0)) for f in faces]
 
 
+def boxed_text(txt: str, boxes, font: str = "Liberation Sans", kind: str = "bold") -> list:
+    """Glyph faces fitted letter by letter to measured ink boxes [(x0, x1, y0, y1), ...] (one per non-space
+    character, e.g. read off a maker's file or a scaled photo): each glyph's own ink box is stretched onto its box,
+    so the lettering's size, spacing and weight follow the source even where the font is only a near match."""
+    path = font_file(font, kind)
+    size = 10.0
+    faces, k = [], 0
+    for c in txt:
+        fs = _char_faces(c, size, path, kind)
+        if not fs:
+            continue
+        x0, x1, y0, y1 = boxes[k]
+        k += 1
+        b = cq.Compound.makeCompound(fs).BoundingBox()
+        sx, sy = (x1 - x0) / b.xlen, (y1 - y0) / b.ylen
+        for f in fs:
+            g = _affine2(f.translate(cq.Vector(-b.xmin, -b.ymin, 0)), sx, sy)
+            faces.append(g.translate(cq.Vector(x0, y0, 0)))
+    return faces
+
+
+def _affine2(face, sx: float, sy: float):
+    from OCP.gp import gp_GTrsf, gp_Mat, gp_XYZ
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_GTransform
+    g = gp_GTrsf()
+    g.SetVectorialPart(gp_Mat(sx, 0, 0, 0, sy, 0, 0, 0, 1))
+    g.SetTranslationPart(gp_XYZ(0, 0, 0))
+    return cq.Face(BRepBuilderAPI_GTransform(face.wrapped, g, True).Shape())
+
+
 def _affine(face, sx: float, k: float):
     """x' = sx * x + k * y (a stretch along x and a shear), y' = y."""
     from OCP.gp import gp_GTrsf, gp_Mat, gp_XYZ

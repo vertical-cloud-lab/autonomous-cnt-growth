@@ -7,6 +7,11 @@ the hole diameters and counterbore depth (see part.yaml).
 
 Frame: z up, origin at the center of the TOP face (the bottom is z = -12.7); x and y along the edges.
 Tap (i, j), i, j = 0..11, is at x = -137.5 + 25 i, y = -137.5 + 25 j.
+
+own(markings=True) engraves what Thorlabs' STEP engraves on the -y edge face, 0.1 mm deep, 7.5 mm in from the -x end:
+the THORLABS logo (THOR, then LABS in a box) and the part number. The part number's letters are fitted one by one to
+their boxes in the STEP (markings.boxed_text, Liberation Sans Bold: Helvetica's metrics); the logo is drawn from its
+measured boxes (THOR's letters, the LABS box and its frame) in the same font, which is not Thorlabs' wordmark artwork.
 """
 from __future__ import annotations
 
@@ -29,6 +34,39 @@ CSK_D, EDGE_CH, CB_CH_D = 7.0, 0.3, 11.5   # STEP (issue 48): tap countersinks 1
 D_TAP = 5.0                   # STEP: M6 tap drill, through, with 1.0 mm countersinks top and bottom (the thread not drawn), high
 CB_AT = 125.0                 # drawing: counterbored holes 25.0 mm from the edges (250.0 mm apart), high
 D_CB, CB_DEPTH, D_CLR = 11.0, 6.2, 6.6   # STEP: counterbore dia 11.0 x 6.2 deep from the top, M6 clearance dia 6.6, high
+
+# --- the engraving on the -y edge face (markings=True), measured on Thorlabs' STEP; u from the plate's -x end, z ---
+MARK_DEPTH = 0.1
+MARK_PN = {"MB3030/M": [(39.735, 43.101, -8.225, -4.725), (43.819, 46.421, -8.225, -4.725),
+                        (46.870, 49.114, -8.270, -4.725), (49.562, 51.806, -8.270, -4.725),
+                        (52.255, 54.498, -8.270, -4.725), (54.947, 57.190, -8.270, -4.725),
+                        (57.415, 58.773, -8.225, -4.725), (59.075, 62.440, -8.225, -4.725)]}
+MARK_THOR = [(7.50, 10.18, -8.225, -4.442), (10.64, 13.84, -8.225, -4.442), (14.02, 17.00, -8.225, -4.442),
+             (17.10, 20.56, -8.225, -4.442)]                     # THOR, letter boxes (approximate: its own artwork)
+MARK_BOX, MARK_ISLAND = (20.76, 32.421, -8.225, -4.442), (20.953, 32.234, -8.038, -4.663)   # LABS box, its inside
+MARK_LABS = [(21.45, 23.45, -7.65, -5.05), (23.75, 26.45, -7.65, -5.05), (26.85, 29.15, -7.65, -5.05),
+             (29.45, 31.70, -7.65, -5.05)]                       # LABS inside the box (approximate)
+
+
+def marking_faces(pn: str = "MB3030/M", boxes=None) -> list:
+    """The engraving's faces in the edge face's frame (x along the plate from its -x end, y = z): logo and part
+    number."""
+    sys.path.insert(0, str(HERE.parents[1] / "standards"))
+    import markings as M
+    font = ("Liberation Sans", "bold")
+    faces = M.boxed_text(pn, boxes or MARK_PN[pn], *font) + M.boxed_text("THOR", MARK_THOR, *font)
+    (a0, a1, b0, b1), (c0, c1, d0, d1) = MARK_BOX, MARK_ISLAND
+    frame_ = M.outline_face([M.rounded_rect(a1 - a0, b1 - b0, 0.0, (a0 + a1) / 2, (b0 + b1) / 2),
+                             M.rounded_rect(c1 - c0, d1 - d0, 0.0, (c0 + c1) / 2, (d0 + d1) / 2)])
+    return faces + [frame_] + M.boxed_text("LABS", MARK_LABS, *font)
+
+
+def marking_tool(x_end: float, y_face: float, pn: str = "MB3030/M", boxes=None):
+    """The engraving's cut tool on the -y edge face at y = y_face, starting from the plate's -x end x_end."""
+    sys.path.insert(0, str(HERE.parents[1] / "standards"))
+    import markings as M
+    return M.engrave_tool(marking_faces(pn, boxes), (x_end, y_face, 0.0), (0.0, -1.0, 0.0), (1.0, 0.0, 0.0), MARK_DEPTH)
+
 
 FIRST = -L / 2 + EDGE         # -137.5
 TAPS = [(FIRST + PITCH * i, FIRST + PITCH * j) for i in range(N) for j in range(N)]
@@ -55,11 +93,14 @@ def _cut_at(plate, tool: cq.Solid, points):
                                                                                for x, y in points])]))
 
 
-def own():
+def own(markings: bool = False):
     plate = cq.Workplane("XY").rect(L, L).extrude(-T).edges("|Z").fillet(R_CORNER)
     plate = plate.faces(">Z").chamfer(EDGE_CH).faces("<Z").chamfer(EDGE_CH)
     plate = _cut_at(plate, _hole_tool(D_TAP, CSK_D), TAPS)
-    return _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
+    plate = _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
+    if markings:
+        plate = plate.cut(cq.Workplane("XY").newObject([marking_tool(-L / 2, -L / 2)]))
+    return plate
 
 
 def vendor():
