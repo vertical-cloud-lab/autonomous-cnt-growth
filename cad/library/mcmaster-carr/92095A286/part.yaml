@@ -16,7 +16,7 @@ vendor_cad:
     blocked-site-search browser: open the product page, the viewer loads the file).
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "92095A286.step", sha256: 595ccc3c4a7d7d2f9d8d3aaf49618bd6f7d00b4d6dca2a619e5a2f7f95c0074e, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, 0.0, -12.5]}}
+    - {file: "92095A286.step", sha256: 595ccc3c4a7d7d2f9d8d3aaf49618bd6f7d00b4d6dca2a619e5a2f7f95c0074e, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, 0.0, -12.5]}, build_kwargs: {threads: true}}
 reconstruction:
   - {feature: "head diameter x height", value_mm: "14 x 4.4", source: "McMaster listing table", confidence: high}
   - {feature: "length under the head", value_mm: "25", source: "McMaster listing table", confidence: high}
@@ -25,22 +25,9 @@ reconstruction:
   - {feature: "socket depth and mouth", value_mm: "3.08 deep to a flat floor; 90 deg countersink to the hex corners", source: "McMaster's STEP, measured (issue 48)", confidence: high}
   - {feature: "point chamfer", value_mm: "0.9375 x 45 deg", source: "McMaster's STEP, measured (issue 48)", confidence: high}
   - {feature: "thread", value_mm: "8 dia cylinder (major diameter; thread form not drawn)", source: "agent convention, so tapped holes drawn at major diameter touch without overlap", confidence: high}
+  - {feature: "thread (build threads=True)", value_mm: "M8 x 1.25 right hand in McMaster's form: crest and root flats P/8, depth 3H/4 (root radius 3.1881), 60 deg flanks; phase 0.078125 (middle of the crest flat at +X); a 0.625 plain neck under the head, then the groove's floor runs out along a 45 deg cone", source: "ISO 68-1 profile (cad/library/standards/threads.py), form, phase and run-out fitted to McMaster's STEP (standards/fit_thread.py: flank angle 60.0 deg, flats P/8 within 0.005 mm)", confidence: high}
 family: one builder (this folder) draws 92095A286 (M8 x 25) and 92095A290 (M8 x 30)
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, -25]}
   drive: {origin: [0, 0, 4.4], hex_af: 5, axis: [0, 0, -1]}
-fidelity:
-  exceptions:
-    - gates: [surface, volume]
-      face_types: [bspline]
-      region: [-4.1, 4.1, -4.1, 4.1, -25.01, 0.01]
-      what: the thread on the shank
-      kind: cosmetic
-      reason: McMaster's STEP draws the thread form as helical B-spline flanks; the model draws the shank at the major diameter, so the file's flanks sit up to a thread depth inside ours and its volume is smaller by the thread's grooves (the head and the neck above the thread match the file's volume)
-    - gates: [surface]
-      face_types: [cone]
-      region: [-4.1, 4.1, -4.1, 4.1, -1.5, -0.57]
-      what: the thread's run-out cone under the head
-      kind: cosmetic
-      reason: McMaster's STEP starts the thread with a conical run-out just under the head, inside the major-diameter shank the model draws
