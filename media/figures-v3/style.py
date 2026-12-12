@@ -240,16 +240,19 @@ def check(fig) -> list[str]:
 
 
 def save(fig, name: str, sources: list[dict], numbers: dict | None = None, notes: str = "",
-         out: Path = OUT, strict: bool = True) -> Path:
+         replaces: str = "", scene: str = "", out: Path = OUT, strict: bool = True) -> Path:
     """Check the figure, then write out/<name>.png and out/<name>.json.
 
     sources: [{"commit": "7820f96", "path": "simulation/...", "what": "..."}] (commit may be "file"
     for a file in this folder). numbers: every number shown on the figure, by name, as recounted.
+    replaces: the figure it replaces ("<commit>:<path>" or "charts.py <key>"); scene: the narrated
+    video's scene number(s) it appeared in (PR 65's SOURCES.md), if any.
     """
     out.mkdir(parents=True, exist_ok=True)
     problems = check(fig)
     meta = dict(getattr(fig, "_v3", {}))
-    meta.update(name=name, sources=sources, numbers=numbers or {}, notes=notes,
+    meta.update(name=name, replaces=replaces, scene=scene, sources=sources, numbers=numbers or {},
+                notes=notes,
                 size_px=[int(fig.bbox.width), int(fig.bbox.height)], built_at_commit=git_rev(),
                 checks="pass" if not problems else problems)
     png = out / f"{name}.png"

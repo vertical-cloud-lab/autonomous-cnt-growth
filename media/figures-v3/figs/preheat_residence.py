@@ -88,6 +88,7 @@ def main():
                         within_25K_s_1000C={f"{q:.0f} sccm": w for q, w in zip(q1000, w1000)},
                         flow_for_1s_at_750C_sccm=round(q_cross),
                         heated_zone_s_1200sccm_750C=dict(zip(q750, [r[2] for r in t750]))[q_req]),
+           replaces="PR 65 charts.py `residence`", scene="9",
            notes="Requirement REQ-302: at least 1 s residence at 1200 sccm (requirements.yaml on SIM). "
                  "Curves join the table's points as power laws in flow; no new CFD.")
 
