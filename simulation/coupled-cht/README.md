@@ -26,9 +26,9 @@ All numbers are simulated. Cases ran on the coarse mesh on the GitHub runner unl
   table below). Ours is larger than most: in BYU recipe A at a 950 °C set point the coupon's center sits at 779 °C,
   171 K below the heater. Most of that falls across the 1.35 mm gas pocket between the button's recessed face and
   the quartz carrier (ping C's thermal-cut figure).
-- **The spread across the coupon is not typical:** the 20 mm coupon runs 60 K colder at its corners than at its
-  center, and only its middle 8 mm square stays within ±5 K. Published cold-wall stages report a few kelvin across
-  the sample, and vendors specify ±2 to ±8 K.
+- **The spread across a 20 mm coupon is large:** its corners run 60 K colder than its center, and only its middle
+  8 mm square stays within ±5 K. Published cold-wall stages report a few kelvin across the sample, and vendors
+  specify ±2 to ±8 K.
 - **Why:** the corners sit 14.1 mm from the center, beyond the 25.4 mm button's 12.7 mm radius, so the carrier under
   them overhangs the heater. The incoming gas is cold (42 °C entering the cell with the preheater off) and tilts the
   field by about 8 K, colder upstream, but the heater's size sets most of the spread.
@@ -235,9 +235,10 @@ session (Sterling starts one; this run did not):
 | mesh | 4 | medium and fine meshes of both baselines |
 | rays | 2 | fvDOM with 48 and 96 directions |
 | sweep | 64 | the response-surface design, 1,500 iterations each |
+| coupons | 20 | coupon side 10 to 20 mm × quartz or SiC carrier × 1 in. or 2 in. heated field, 3,000 iterations each |
 | coupled | 1 | the two-way heat-up to 30 min on the medium solid mesh |
 
-Sized at about 110 core-hours of compute (about 220 allocated), from the 861 s × 4 vCPU a coarse 3,000-iteration case
+Sized at about 130 core-hours of compute (about 260 allocated), from the 861 s × 4 vCPU a coarse 3,000-iteration case
 took on the runner. Every job writes `PROVENANCE.json` and the campaign a `MANIFEST.csv`, per CLAUDE.md's ORC rules;
 a coarse case keeps 125 MB raw (47 MB packed), the campaign about 4 GB, so one Zenodo record.
 
