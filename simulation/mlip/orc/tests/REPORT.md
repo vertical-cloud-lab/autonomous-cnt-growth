@@ -17,7 +17,7 @@ link is set.
 
 ## 2026-12-12: the upload rules (two keys, plain Box and OneDrive copies, Box's terms box)
 
-Run 2026-12-12, 08:14 to 08:44 UTC, on the GitHub runner, with the scripts as committed alongside this
+Run 2026-12-12, 08:14 to 08:45 UTC, on the GitHub runner, with the scripts as committed alongside this
 note. `run_fake_campaign.sh` was **not** run again: it needs run 11's ML environments, which this runner
 doesn't have. Its section 4 was updated for the new rules (two test keys, plain copies, `MANIFEST.csv.age`)
 and two tests that need no ML environments were run instead:

@@ -94,7 +94,9 @@ failed step and report it.
    - The five bundles from the first session (`prod1_campaign_01`, `prod1_check-j1a_01`, `prod1_j1a_01`,
      `prod1_j1x_01`, `prod1_j3_01`) are copied again for their Box copy and their artifact copy to both
      keys; nothing new from them goes into the repo, and OneDrive doesn't get them again. The summary line
-     should say "5 copied again for missing copies" (or say why not).
+     should say "5 copied again for missing copies" (or say why not). Only if Sterling's comment asks for
+     plain OneDrive copies of these five: blank their `onedrive` cells in `results/prod1/bundles.csv`
+     before the fetch, and it sends them too.
    - It records everything only at the end. The round's new bundles are about 1.5 GB: minutes directly
      from the runner, but through the Pi each GB takes about 9 minutes per service. If the uploads go
      through the Pi, fetch in batches that fit the 60 minute limit on one command, for example

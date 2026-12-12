@@ -55,10 +55,10 @@ SENDABLE = re.compile(r"^(?:[A-Za-z0-9][A-Za-z0-9._-]*_\d{2}\.tar\.zst|ORC_uploa
 REFUSED = re.compile(r"captcha|unusual traffic|are you a robot|not a robot|verify you are (a )?human|access denied|"
                      r"request blocked", re.I)
 CAPTCHA = re.compile(r"captcha|are you a robot|not a robot|verify you are (a )?human", re.I)
-DONE = re.compile(r"uploaded|upload complete|success|submitted|thank you|all done|received", re.I)
+DONE = re.compile(r"uploaded|upload complete|success|submitted|thank you|all done|received|(were|was|been) sent", re.I)
 # a whole confirmation, as opposed to a file's status word ("Uploaded") that can show while the form still waits
 STRONG = re.compile(r"success|thank you|(have|has) been (uploaded|submitted|received|sent)|"
-                    r"(were|was) (uploaded|submitted|received)|you('ve| have)? (uploaded|submitted)|"
+                    r"(were|was) (uploaded|submitted|received|sent)|you('ve| have)? (uploaded|submitted)|"
                     r"uploads? (is |are )?complete|upload complete|submitted", re.I)
 TERMS = re.compile(r"terms of service", re.I)
 FOLDER = re.compile(r"VCL ORC data", re.I)
