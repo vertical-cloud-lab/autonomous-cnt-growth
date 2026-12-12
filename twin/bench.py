@@ -71,8 +71,8 @@ C70_ARMS = ("sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid")
 
 
 def twin_arms() -> tuple:
-    """The twin engine's arms: (lab, policy) pairs, from twin.campaign when it lands, else the stub's."""
-    return tuple(twin_engine().ARMS)
+    """The twin engine's arms: "<facility case>+<policy>" pairs (TWIN_ARMS below)."""
+    return TWIN_ARMS
 
 
 EXPERIMENTS = {
@@ -252,29 +252,152 @@ def _sim_campaign70(c: dict) -> dict:
     )
 
 
+# ------------------------------------------------------------------------------------------- the twin engine
+# An arm of the twin engine is "<facility case>+<policy>": a case of child 1's twin/campaign.py CASES (``proposed``,
+# the autonomous instrument; ``conventional``, Rob's group's manual hot-wall lab) and a policy of child 4's
+# twin/policies.py. TWIN_ARMS is the grid's set; any case+policy pair runs with ``twin.bench one twin CASE+POLICY ...``.
+TWIN_ARMS = (
+    "proposed+random", "proposed+sobol", "proposed+heuristic", "proposed+qnipv", "proposed+qlognei",
+    "proposed+ucb", "proposed+nipv_then_lognei", "proposed+mf_qnipv", "proposed+pigp_qlognei",
+    "proposed+hybrid_ucb", "proposed+sparse_qnipv", "proposed+sparse_ucb", "proposed+sparse_hybrid",
+    "conventional+conventional", "conventional+heuristic",
+)
+H_YEAR = 365.25 * 24.0
+
+
 def twin_engine():
-    """The discrete-event twin when children 1, 2 and 4 have landed it (twin/campaign.py with ``ARMS`` and
-    ``simulate(cfg) -> dict``), else the placeholder twin/stub.py."""
-    try:
-        from twin import campaign as TC
-        if hasattr(TC, "simulate") and hasattr(TC, "ARMS"):
-            return TC
-    except Exception:
-        pass
-    from twin import stub
-    return stub
+    """The discrete-event twin of children 1 and 4 (twin/campaign.py run_one, twin/policies.py make)."""
+    from twin import campaign as TC
+    TC.ARMS = TWIN_ARMS
+    return TC
+
+
+class _ForkedFits:
+    """Inside the block, the campaign engine's hyperparameter fits run in torch.random.fork_rng (as campaign70)."""
+
+    def __init__(self, E, log):
+        self.E, self.log, self.orig = E, log, E.fit_hypers
+
+    def __enter__(self):
+        import torch
+        orig, log = self.orig, self.log
+
+        def fit(X, y, seed, warm=None):
+            log.append(int(seed))
+            with torch.random.fork_rng(devices=[]):
+                return orig(X, y, seed, warm)
+        self.E.fit_hypers = fit
+        return self
+
+    def __exit__(self, *a):
+        self.E.fit_hypers = self.orig
+
+
+def _twin_dataset(history, t_max_h):
+    """The campaign engine's height dataset (unit stripe inputs with the reading time, ln(H + 1 um)) from the
+    twin's results landed by ``t_max_h``: every stripe, every in-situ reading."""
+    import numpy as np
+    C, E, V = _campaign_modules()
+    UH, yH = [], []
+    for h in history:
+        if h["t_result_h"] > t_max_h or not h["obs"].get("ok", True):
+            continue
+        obs = h["obs"]
+        H = np.asarray(obs.get("H_um"), float)
+        tr = np.asarray(obs.get("t_read_min"), float)
+        if H.ndim != 2 or not np.isfinite(H).any():
+            continue
+        x = np.asarray(h.get("recipe_nominal", h["request"]["recipe"]), float)
+        Us = V.to_unit(V.stripes(x[None])[0])
+        ut = E.u_time(np.maximum(tr, 1e-3))
+        for si in range(H.shape[0]):
+            for j in range(H.shape[1]):
+                if np.isfinite(H[si, j]) and tr[j] >= V.DIMS[V.I_TG][3] - 1e-9:
+                    u = Us[si].copy()
+                    u[V.I_TG] = ut[j]
+                    UH.append(u)
+                    yH.append(np.log(max(H[si, j], 0.0) + 1.0))
+    return np.array(UH).reshape(-1, V.D), np.array(yH)
+
+
+def _score_twin(history, years: float, seed: int, fit_log: list) -> dict:
+    """The dataset's quality at 1, 2, 5 and 10 years (where the horizon reaches), with the campaign run's model and
+    held-out set: the same sparse GP (seed + 7 for its own draws) fitted to every in-situ reading landed by then,
+    scored on 2,048 Sobol recipes against the noise-free truth (RMSE of ln(H + 1 um), over all recipes and over
+    forests taller than 50 um, 90 % interval coverage). The same scorer for every arm, so arms compare."""
+    C, E, V = _campaign_modules()
+    Ut, tt = C.test_set()
+    forest = tt["H"] > 50.0
+    out = {}
+    with _ForkedFits(E, fit_log):
+        for y in REPORT_YEARS:
+            if y > years + 1e-9:
+                continue
+            U, yv = _twin_dataset(history, y * H_YEAR)
+            if len(yv) < 30:
+                out[f"{y}y"] = dict(n_obs_H=int(len(yv)))
+                continue
+            m = E.Model(seed + 7)
+            m.update(U, yv)
+            ev = C.evaluate(m, Ut, tt, forest)
+            ev["n_obs_H"] = int(len(yv))
+            out[f"{y}y"] = ev
+    return out
 
 
 def _sim_twin(c: dict) -> dict:
-    eng = twin_engine()
+    import numpy as np
+
+    from twin import campaign as TC
+    from twin import policies as P
+    from twin.seeding import SeedRecord, master_seed
+    case, pol_name = c["arm"].split("+", 1)
+    sr = SeedRecord(master_seed(c["seed"]), arm=c["arm"])
+    pol = P.make(pol_name, seed=c["seed"], seed_record=sr)
+    expected = R.torch_rng_state()
     t0 = time.time()
-    before = R.torch_rng_state()
-    out = eng.simulate(dict(c))
-    out.setdefault("torch_rng_used", R.torch_rng_used(before))
-    out.setdefault("timing", {})
-    out["timing"]["total_s"] = round(time.time() - t0, 2)
-    out["engine_module"] = eng.__name__
-    return out
+    s, f = TC.run_one(case=case, policy=pol, seed=c["seed"], years=c["years"], score=True)
+    t_sim = time.time() - t0
+    moved = R.torch_rng_used(expected)
+    C, E, V = _campaign_modules()
+    hmax = C.true_max()["H_max_um"]
+    best = s.get("best_so_far_H_um") or []
+    yrs = [t / H_YEAR for t, _ in best]
+    fr = [b / hmax for _, b in best]
+    fit_log = []
+    quality = _score_twin(f.history, c["years"], c["seed"], fit_log)
+    t_score = time.time() - t0 - t_sim
+    reports = {}
+    for k, w in (s.get("windows") or {}).items():
+        reports[k] = dict(w, **{f"model_{kk}": vv for kk, vv in (quality.get(k) or {}).items()})
+        prior = [f_ for y_, f_ in zip(yrs, fr) if y_ <= float(k[:-1]) + 1e-9]
+        reports[k]["best_tested_frac"] = round(prior[-1], 5) if prior else None
+    result = json.loads(json.dumps(s, default=TC._json))
+    result.pop("seed_record", None)
+    keep = [i for i in range(len(best)) if i < 200 or i % 4 == 0 or i == len(best) - 1]
+    result["best_so_far_H_um"] = [best[i] for i in keep]
+    return dict(
+        result=result, reports=reports, within_years=_within(yrs, fr), H_max_um=hmax,
+        seeds=sr.to_dict(extra=dict(facility=json.loads(json.dumps(s.get("seed_record"), default=TC._json)),
+                                    scorer_fits=fit_log[:50], policy_seed_log=_seed_log(pol))),
+        torch_rng_used=moved,
+        timing=dict(sim_s=round(t_sim, 2), score_s=round(t_score, 2), n_fits=sr.n_fits),
+        engine_module="twin.campaign + twin.policies (children 1 and 4); truth: "
+                      + type(getattr(f, "truth", None)).__name__,
+        versions=dict(numpy=np.__version__),
+    )
+
+
+def _seed_log(pol):
+    log = getattr(pol, "seed_log", None)
+    if not log:
+        return None
+    try:
+        txt = json.dumps(log, default=str)
+    except Exception:
+        txt = repr(log)
+    return dict(n=len(log), sha256=hashlib.sha256(txt.encode()).hexdigest(), first=json.loads(txt)[:5]
+                if txt.startswith("[") else None)
 
 
 ENGINES = {"campaign70": _sim_campaign70, "twin": _sim_twin}
