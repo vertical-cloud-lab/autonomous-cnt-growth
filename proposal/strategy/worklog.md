@@ -42,6 +42,12 @@ Run: https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49
   them from the cost figure's title and labels; `figures.py` now turns math parsing off. The Gantt
   chart's axis label overlapped its tag; I moved the axes up and shortened the lane names.
 - Find a Tender returned 403 to the web fetch tool; a plain request with a browser user agent worked.
+- The draft e-mail called this a "Track 1" proposal; NSF 27-500 has no tracks (`proposal/solicitation.md`),
+  so the phrase is gone. A last check of the award dates added the 2026 counts: Krystle Wilson managed
+  all 6 of Materials Research's 2026 MRI awards and Lesley Sneed all 8 of CMMI's; Beth Masimore's latest
+  was in August 2025, and CBET's 5 were split three ways.
+- The first provenance manifest listed no sources, so `check_all.py` would not have caught a stale figure.
+  It now lists the four scripts, `data/`, `design/mechanical/bom.csv` and the two figure-style files.
 
 ## Checks
 
