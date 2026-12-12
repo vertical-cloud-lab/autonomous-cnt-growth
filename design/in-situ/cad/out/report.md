@@ -1,6 +1,6 @@
 # CAD report: side-view height imaging (OPT-1) on two generic reactors
 
-Built from commit `1046344` by `design/in-situ/cad/model.py`.
+Built from commit `635bb55` by `design/in-situ/cad/model.py`.
 Units: mm. Reactor geometry is an agent-proposed placeholder for the growth-reactor task; optics, posts, viewports, gaskets and fasteners are catalog parts from cad/library (geometry source: drawing); filter cell, backlight bracket and purge spacers are drawn parts in parts/.
 
 ## coldwall

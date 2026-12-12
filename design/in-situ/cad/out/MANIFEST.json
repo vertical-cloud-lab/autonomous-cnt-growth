@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T21:34:05Z",
-  "git_commit": "c979de319199780157654f622b6c926ca0d8a0dd",
+  "generated_utc": "2026-12-12T03:58:07Z",
+  "git_commit": "635bb5517dd59a881781007191ecf75d7cc1adc3",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
@@ -8,7 +8,7 @@
     "design/in-situ/cad/orbit.py",
     "cad/library/"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240  # at 635bb55 (main, with issue 48's gates (PR 57), merged into PR 62, whose only library change is MKS's G45 and G46, which no model places): the renders and the orbit are new (the committed ones were PR 40's, from before issue 48's library and model changes); coldwall_assembly_revB.step and tube_assembly_revB.step are kept from their last export, which the re-export matched in every geometry entity and part color (only the timestamp and the order of the color records differ); checks.json, parts.txt and the growth simulation came out byte-identical",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -34,28 +34,28 @@
     },
     {
       "path": "coldwall_closeup.png",
-      "bytes": 62827,
-      "sha256": "cda0f1a2345f45442cf49b701abbe6bf2cffd9a4864bf961b8a3822f90b91378"
+      "bytes": 63287,
+      "sha256": "9db141f4950e0c53c13964b40b547f89f450e7a259e0ccf5d9b14b21863a6dfc"
     },
     {
       "path": "coldwall_orbit.mp4",
-      "bytes": 3179232,
-      "sha256": "94e2a3973199686507959933d3d2cacd15230e82550a8560752339deec72aca6"
+      "bytes": 3180164,
+      "sha256": "f81e77218b8174fbac1b191ad99a481f707a6b754a343248a404be4b0b7ff945"
     },
     {
       "path": "coldwall_orbit_first.png",
-      "bytes": 155423,
-      "sha256": "b7deccd0d7929bdeef271a9965fbacc3da7bc268e8a168252a8156c409038305"
+      "bytes": 157223,
+      "sha256": "b329f8e3ff0a2068e3d87cb3f03119855bc9c50254c4772bf1918901c41e7a70"
     },
     {
       "path": "coldwall_overview.png",
-      "bytes": 306405,
-      "sha256": "a0be9936b703e08c04cbdf9d9ded5e2957f5c4eb7d6ca21e6ea738ad8ab82fb5"
+      "bytes": 310124,
+      "sha256": "b1aea47aa0fcc1eba42b364b014302b8dd31215a241928a6106287d22d0b5e67"
     },
     {
       "path": "coldwall_section.png",
-      "bytes": 130487,
-      "sha256": "c4b9cd2a92f75ad3d355b738763800044b73e003f530426b4268cbc122d2ef62"
+      "bytes": 131537,
+      "sha256": "73d24e28ecc9d653184a3ecccfe06987bf691ef9fcebacd159701e6cfbd6aae2"
     },
     {
       "path": "growth_sim.gif",
@@ -80,7 +80,7 @@
     {
       "path": "report.md",
       "bytes": 12675,
-      "sha256": "3c7f6a1301bc3ff8f52ddad8b4ecb95a7b751b94799c486b2a3a43548b24b041"
+      "sha256": "1e4cbab37388038ff93a9b0f43c376e7cba974004aac86f5d50e64342a706d52"
     },
     {
       "path": "tube_assembly_revB.step",
@@ -89,14 +89,13 @@
     },
     {
       "path": "tube_overview.png",
-      "bytes": 286123,
-      "sha256": "38e7085f45776a51815d957900855b782a586a6401744758d28e14d04cc1f003"
+      "bytes": 288117,
+      "sha256": "93d3f94b5b87dd18f8fb5123d0d4df24df87bab0220609c6c2026d6ac9e07595"
     },
     {
       "path": "tube_section.png",
-      "bytes": 95028,
-      "sha256": "4ab83876bdc8836498d78e02eea4e4d1ee311932fff220df63d69ed281a1d172"
+      "bytes": 95934,
+      "sha256": "70c3636235fd846c3d3c60f762cead37aacbcebc6b061cbe0faaa48f8e3178df"
     }
-  ],
-  "rewritten": "manifest rewritten at c979de3 (main merged into issue 48's branch: PRs 49, 53, 54, 55, 56, 58, 60): the merge changed cad/library only in MANUAL_DOWNLOADS.md and the Swagelok folder (SS-400-3's arms and thread relief from Swagelok's STEP, _swagelok.py's per-part options, the part.yaml writer and SS-400-3's fidelity records); this model loads no Swagelok part, and the five other library parts that use _swagelok.py (Alicat's three MFCs, MKS 0248D-10000SV, Agilent KASW025025) and the twelve other Swagelok parts build with the same volume and box before and after the merge. model.py --out was re-run at c979de3 into a temporary folder: checks.json and parts.txt identical, report.md identical but for its commit line, and both STEP exports hold the same solids (count, each volume, box), their color entities numbered in another order; so the committed outputs, renders and animations stand; earlier: manifest rewritten at 4c09fc1 (issue 48): checks.json, parts.txt, report.md and both STEP exports regenerated with model.py --out (CNT_VENDOR_CAD=off; every check passes, the PH6 plunger on its post listed as an engaged joint); the renders and the growth animation are kept: in view, the BA2 base screw seats 0.46 mm higher (Thorlabs' 6.858 mm counterbore floor) and the other parts moved at most 0.10 mm; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  ]
 }
