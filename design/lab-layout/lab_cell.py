@@ -137,7 +137,7 @@ def install(cm):
     # per-trip turn spots from the plan-view search (layout.plan_trips): the base turns in place only where MiR's
     # 1,800 mm pivot circle is free
     for a, b, hub, _ in PL.trips:
-        _HUBS[(_key(PL.entries[a]), _key(PL.entries[b]))] = hub
+        _HUBS[(_key(PL.entries[a]), _key(PL.entries[b]))] = None if hub is None else (float(hub[0]), float(hub[1]))
     orig = rob.drive_poses
 
     def drive_poses_lab(dock_a, entry_a, dock_b, entry_b):
@@ -153,8 +153,15 @@ def install(cm):
                 if all(LY.free_circle(PL, c, LY.R["mir_pivot"] / 2)[0] for c in pv):
                     hub = cand
                     break
-        P["hub_x"], P["hub_y"] = hub
-        return orig(dock_a, entry_a, dock_b, entry_b)
+        P["hub_x"], P["hub_y"] = float(hub[0]), float(hub[1])
+        # straight-through trips give zero-angle "turns" (a pose repeated): drop repeats so no two samples share a time
+        out, prev = [], tuple(dock_a)
+        for q in orig(dock_a, entry_a, dock_b, entry_b):
+            if math.dist(q[:2], prev[:2]) < 0.5 and abs(LY._wrap(q[2] - prev[2])) < 0.01:
+                continue
+            out.append(q)
+            prev = q
+        return out
 
     rob.drive_poses = drive_poses_lab
     cm.LAB = sys.modules[__name__]
@@ -205,6 +212,16 @@ def apply(cell):
                             vias=[pt(M, v) for v in st.vias], fiducial=fid,
                             boxes=[_tbox(M, b) for b in st.boxes
                                    if b.name not in ("bench_west", "isolation_table", "weighing_table")])
+    # the hotel lid hinges on the plate edge away from the robot. Ping A's robot docked east of the plate (the part's
+    # +x, "toward the robot"), so the lid stood open on the west edge; on bench S1 the robot docks north of the plate,
+    # where a west-edge lid stands beside the forearm (the exact check found contact, 0.0 mm, at the pick). Here the
+    # two hinges go on the south edge (agent-proposed), and the open lid stands 430 mm tall behind the plate.
+    # cell.add_room_items (collision item) and render.hotel_lid_meshes both read parts_tm["hotel_lid"].
+    Hh = rob.HOTEL.H
+    cx, cy = P["hotel_x"] - rob.HOTEL_REF[0], P["hotel_y"] - rob.HOTEL_REF[1]   # plate center in the parts frame
+    lid = trimesh.creation.box(extents=(Hh["lx"], Hh["lid_t"], Hh["ly"]))
+    lid.apply_translation((cx, cy - Hh["ly"] / 2 - Hh["lid_gap"] - Hh["lid_t"] / 2, Hh["t"] + Hh["ly"] / 2))
+    cell.parts_tm["hotel_lid"] = lid
     # the at-line shuttle rides with its station (translation only)
     sh, M = cell.shuttle, G["mechanical"]
     d = M[:3, 3]

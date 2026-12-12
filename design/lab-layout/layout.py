@@ -238,9 +238,11 @@ DEFAULTS = dict(
 )
 
 STATION_FACE_GAP = dict(hotel=R["vl_wall_left"] - ROBOT["width"] / 2, balance=R["vl_wall_left"] - ROBOT["width"] / 2,
-                        growth=150.0 + 100.0, mechanical=100.0 + 250.0)
+                        growth=150.0 + 100.0 + 50.0, mechanical=100.0 + 250.0)
 # growth: the load-lock tray protrudes 150 mm and ping A docks 100 mm from its end (both above the 210 mm the
-# VL-marker wall rule asks); mechanical: ping A's 100 mm gap + DEC-713's 250 mm standoff
+# VL-marker wall rule asks), plus 50 mm because the station is on the robot's left here (ping A: right), so the arm's
+# stow from the pod swings the upper arm toward the enclosure: the exact check found -7.1 mm at 250 mm, and REQ-704
+# keeps the robot 20 mm off the face; mechanical: ping A's 100 mm gap + DEC-713's 250 mm standoff
 
 
 def build(p=None) -> Plan:
