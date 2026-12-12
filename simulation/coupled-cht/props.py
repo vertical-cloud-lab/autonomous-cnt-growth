@@ -116,9 +116,8 @@ def gas_fits(X: dict, P: float = 101325.0) -> dict:
 
 def mass_flow(X: dict, sccm: float) -> float:
     """kg/s for a flow in sccm at 0 C and 1 atm (design/growth/analysis/sizing.py's convention)."""
-    import cantera as ct
-    g = ct.Solution("gri30.yaml")
     comp = {k.upper(): v for k, v in X.items() if v > 0}
+    g = transport_gas(tuple(sorted(comp)))         # gri30, plus CRECK's helium when the mixture has it
     g.TPX = 300.0, 101325.0, comp
     n = sccm * 1e-6 / 60.0 * 101325.0 / (8.314462618 * 273.15)      # mol/s
     return n * g.mean_molecular_weight / 1000.0
