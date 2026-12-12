@@ -1,6 +1,6 @@
 # Twin supply and economics (child 3 of 6, issue 72)
 
-**Status, 2026-12-12 23:45 UTC:** built and tested (29 tests pass; 1 is skipped until child 1's engine is on this branch). The results come from two sources: the operations model's steady year, and child 1's engine at `6b2c45d`, 16 seeds over ten years (the same numbers as at `2efb9c4`). Open: five prices with no source, the coupon format (under "Choices"), and a per-forest `tested` count in child 1's records.
+**Status, 2026-12-12 23:58 UTC:** built and tested (30 tests pass; 1 is skipped until child 1's engine is on this branch, and it passes in a trial merge with child 1's `6b2c45d`). The results come from two sources: the operations model's steady year, and child 1's engine at `6b2c45d`, 16 seeds over ten years. Open: four prices with no source, BYU's own rates for its cleanroom evaporator and a shared nanoindenter (priced at the University of Utah's published rates until then; drafts in `outreach/twin/`), and the coupon format (under "Choices").
 
 `twin/prices.csv`, `twin/supply.py`, `twin/econ.py`, `twin/econ_campaign.py` and `twin/econ_figures.py` price what
 the twin's lab does. Each cost is reported per year and per tested forest in four categories that are never mixed:
