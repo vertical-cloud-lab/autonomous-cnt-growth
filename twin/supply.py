@@ -270,15 +270,17 @@ class Scenario:
 SCENARIOS = {
     "calm": Scenario("calm", "prices flat, no shocks, quoted lead times", service_drift=0.0),
     "historical": Scenario("historical", "3 %/yr drift on services and consumables; helium at 15 %/yr log volatility "
-                           "with a 2022-type shortage about once a decade (+40 % decaying over a year)",
-                           vol={"helium": 0.15}, shock_rate={"helium": 0.1}, shock_size={"helium": (0.34, 0.1)}),
-    "helium_shortage": Scenario("helium_shortage", "historical, plus a shortage in the first year: helium +60 % "
-                                "decaying over 18 months, allocation (a 25 % chance an order fails first time)",
+                           "with a 2022-type shortage about once a decade (+48 %, USGS Grade-A helium $210 to $310 "
+                           "per Mcf from 2021 to 2022, decaying over a year)",
+                           vol={"helium": 0.15}, shock_rate={"helium": 0.1}, shock_size={"helium": (0.39, 0.1)}),
+    "helium_shortage": Scenario("helium_shortage", "historical, plus a shortage in the first year: helium +86 % (USGS "
+                                "Grade-A $210 to $390 per Mcf from 2021 to 2023) decaying over 18 months, allocation "
+                                "(a 25 % chance an order fails first time)",
                                 vol={"helium": 0.15}, shock_rate={"helium": 0.1},
-                                shock_size={"helium": (0.47, 0.05)}, half_life_days=540.0),
+                                shock_size={"helium": (0.62, 0.05)}, half_life_days=540.0),
     "inflation": Scenario("inflation", "6 %/yr on services and consumables, helium as historical",
                           service_drift=0.06, vol={"helium": 0.15}, shock_rate={"helium": 0.1},
-                          shock_size={"helium": (0.34, 0.1)}),
+                          shock_size={"helium": (0.39, 0.1)}),
 }
 
 

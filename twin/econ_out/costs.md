@@ -173,10 +173,10 @@ Child 1's discrete-event facility (twin/facility.py) with the stub truth and a r
 
 | Case | Year | Tested | Consumables | Running | Labor | Capital | Per tested | GRA FTE | Undergraduate h |
 |---|---|---|---|---|---|---|---|---|---|
-| conventional (ready day 91) | 1 | 452 | $6,210 | $6,671 | $38,863 | $2,272 | $120 | 0.83 | 130 |
-| conventional (ready day 91) | 2 | 612 | $6,593 | $8,091 | $50,338 | $2,272 | $110 | 1.11 | 151 |
-| evaporator (ready day 91) | 1 | 4,071 | $37,709 | $24,399 | $23,655 | $76,521 | $40 | 0.14 | 610 |
-| evaporator (ready day 91) | 2 | 5,506 | $50,642 | $21,515 | $29,712 | $76,521 | $32 | 0.18 | 778 |
+| conventional (ready day 91) | 1 | 377 | $5,787 | $14,119 | $50,226 | $2,272 | $192 | 1.15 | 56 |
+| conventional (ready day 91) | 2 | 510 | $5,854 | $18,088 | $65,509 | $2,272 | $180 | 1.54 | 54 |
+| evaporator (ready day 91) | 1 | 4,277 | $26,084 | $24,096 | $23,255 | $76,521 | $35 | 0.14 | 579 |
+| evaporator (ready day 91) | 2 | 5,598 | $34,565 | $21,799 | $29,048 | $76,521 | $29 | 0.17 | 734 |
 | proposed (ready day 91) | 1 | 4,289 | $39,035 | $24,019 | $25,202 | $56,531 | $34 | 0.14 | 701 |
 | proposed (ready day 91) | 2 | 5,586 | $50,516 | $21,691 | $31,400 | $56,531 | $29 | 0.17 | 887 |
 

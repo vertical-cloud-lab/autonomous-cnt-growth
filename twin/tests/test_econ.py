@@ -224,7 +224,7 @@ def test_facility_ledger_keys_are_all_read():
     """Every key in the facility's v0.2 ledger is one econ reads (a new key fails here until it is costed)."""
     known = ("gas_sL.", "cylinders.", "coupons.", "coupons_produced.", "parts.", "person_min.", "target_nm.")
     single = {"wafers", "cleanroom_evaporator_h", "qcm_crystal", "indenter_tip", "carrier", "energy_kWh",
-              "robot_min", "core_indenter_h"}
+              "robot_min", "core_indenter_h", "core_sem_h"}
     for case in ("proposed", "conventional", "evaporator"):
         s = _fixture(case)
         assert s["interfaces"] == E.INTERFACES
@@ -298,3 +298,32 @@ def test_two_cells_double_the_cell_modules():
     cap = E.bom_capital("Science case + catalyst evaporator")
     extra = sum((cap[m][0] + cap[m][1]) / 2 / E.LIFE[m] for m in ("growth", "in-situ") if m in cap)
     assert math.isclose(two - one, extra * 365.25 / E.YEAR_D, rel_tol=1e-6)     # a window is 365.25 days
+
+
+def test_run_cost_adds_up_to_the_year():
+    """Runs x the average run's cost (variable + the cell's fixed cost a minute) is the steady year's total, within 5 %
+    (wear and breakage lines, the cylinder fee rounding and the tests-per-run ratio make up the rest)."""
+    A = E.autonomous_activity()
+    L = E.build(A)
+    r = E.run_cost(fidelity="indent")
+    total = sum(v[1] for v in L.totals().values())
+    assert abs(r["total"] * A.runs - total) <= 0.05 * total, (r["total"] * A.runs, total)
+    # a helium-rich run costs more than the average one; a longer run costs more time
+    he = E.run_cost(gas_sl={"argon": 60, "hydrogen": 7, "ethylene": 1.4, "helium": 30})
+    assert he["variable"] > r["variable"]
+    assert E.run_cost(cell_min=120)["time"] > E.run_cost(cell_min=60)["time"]
+
+
+def test_records_and_ledger_agree_on_the_engine():
+    """Child 1's per-event records and its per-day ledger cost the same year within 1 % (runs once the facility
+    engine is on the same branch; checked by hand at child 1's 2efb9c4: 0.01 % for the proposed case)."""
+    pytest.importorskip("simpy")
+    try:
+        from twin.campaign import run_one
+        from twin.records import econ_records
+    except ImportError:
+        pytest.skip("child 1's engine (twin/campaign.py, twin/records.py) is not on this branch")
+    s, f = run_one("proposed", "random", seed=0, years=1.0, record_events=True)
+    A = E.from_facility(s, "1y")
+    B = E.ledger(econ_records(f), "autonomous", days=365.25)
+    assert abs(B.total()[1] / A.total()[1] - 1) < 0.01

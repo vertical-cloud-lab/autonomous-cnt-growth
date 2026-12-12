@@ -714,6 +714,7 @@ def facility_activity(summary: dict, window: str = "1y", since: str | None = Non
     a = Activity(arm, days, runs, grown, tested, route, gas, kwh, busy.get("growth", busy.get("furnace", 0.0)), labor,
                  parts=parts, carriers_worn=CARRIER_WEAR[0] * use.get("carrier", 0.0),
                  mfc_recals=3.0 * f if arm != "autonomous" else 0.0, indent_h=use.get("core_indenter_h", 0.0),
+                 sem_h=use.get("core_sem_h", 0.0),
                  indentations=use.get("indenter_tip", 0.0), substrate=sub, cylinders_on_site=cyl_site,
                  pi_included=any(sk == "PI" for (sk, _) in cross), cells=int(cfg.get("n_cells", 1)),
                  indenters=int(cfg.get("indenter_units", 1)))
@@ -785,6 +786,80 @@ def cost_by_year(summaries: list, events: list | None = None, **kw) -> dict:
         out[y] = {k: (float(np.mean([r[k] for r in rows])), float(np.percentile([r[k] for r in rows], 10)),
                       float(np.percentile([r[k] for r in rows], 90))) for k in rows[0]}
     return out
+
+
+# ------------------------------------------------------------------------------- cost of one run (for policies)
+VARIABLE_SUBS = ("gas_", "substrates_bought", "substrates_made", "catalyst_sources", "indenter_tips", "lab_supplies",
+                 "electricity", "gas_fees")
+
+
+def unit_costs(route: str = "cleanroom", which: str = "value") -> dict:
+    """USD for each thing a run uses: a standard liter of each gas, one coupon by route, one carrier use (wear),
+    one indentation (punch wear), a kWh, the supplies a forest, and the order fee a liter of gas (by cylinder)."""
+    gas = {}
+    for g, k in (("H2", "cyl_h2"), ("C2H4", "cyl_c2h4"), ("Ar", "cyl_ar"), ("He", "cyl_he"), ("O2Ar", "cyl_o2ar")):
+        it = S.ITEMS[k]
+        gas[g] = (p(it.price_key, which) + p("chem_stores_fee", which)) * it.per
+    if route == "cleanroom":
+        coupon = (p("wafer_100_oxide", which) / 12.0 + 3.0 * p("iml_evaporator_hour", which) / 48.0
+                  + p("cleanroom_sources_per_batch", which) / 48.0)
+    elif route == "evaporator":
+        coupon = (p("wafer_100_bare", which) / 21.0 + p("coupon_cutting", which)
+                  + sum(S.ITEMS[k].per * p(S.ITEMS[k].price_key, which) for k in EVAP_ITEMS) / 7.0)
+    else:
+        coupon = p("coupon_bought_coated", which)
+    return dict(gas_per_sl=gas, coupon=coupon, carrier_use=CARRIER_WEAR[0] * p("quartz_carrier", which),
+                indentation=S.ITEMS["indenter_tip"].per * p("indenter_tip", which), kwh=p("elec_kwh", which),
+                supplies=p("lab_supplies_per_forest", which), sem_core_h=p("emf_sem_hour", which),
+                indenter_core_h=p("indenter_recharge_hour", which))
+
+
+def cell_minute_cost(arm: str = "autonomous", route: str = "cleanroom", which: int = 1) -> float:
+    """The fixed cost of a minute of the growth cell's running time: everything in a steady year that does not scale
+    with runs (capital, labor, running costs other than electricity and gas fees) over the minutes the cell ran.
+    ``which``: 0 low, 1 middle, 2 high prices."""
+    a = activity(arm) if arm == "conventional" else autonomous_activity(route)
+    L = build(a)
+    fixed = sum((ln.low, ln.mid, ln.high)[which] for ln in L.lines if not ln.sub.startswith(VARIABLE_SUBS))
+    return fixed / max(a.op_h * 60.0, 1e-9)
+
+
+_CELL_MIN: dict = {}
+
+
+def run_cost(gas_sl: dict | None = None, cell_min: float | None = None, fidelity: str = "indent",
+             route: str = "cleanroom", arm: str = "autonomous", kw_running: float | None = None,
+             which: str = "value") -> dict:
+    """The cost of one growth run and its measurement, in USD, for a cost-aware policy (child 4).
+
+    ``gas_sl``: standard liters by gas for the run ('Ar', 'H2', 'C2H4', 'He', 'O2Ar'; 'argon', 'hydrogen', 'ethylene'
+    and 'helium' as the facility's gas_use returns them are read too); None takes the operations model's average run.
+    ``cell_min``: minutes the cell is busy with the run; None takes the operations model's average.
+    ``fidelity``: 'height' (in situ only), 'indent', 'indent_cyclic' (two indentations), 'sem' (the conventional lab's
+    core-facility hour share, 0.25 h; in house it costs time only).
+    Returns variable (what the run uses), time (the cell's fixed cost a minute times its minutes) and their total."""
+    A = autonomous_activity(route if route != "bought" else "cleanroom")
+    alias = {"argon": "Ar", "hydrogen": "H2", "ethylene": "C2H4", "helium": "He", "purge": "Ar", "Ar_all": "Ar"}
+    if gas_sl is None:
+        gas_sl = {k: v / A.runs for k, v in A.gas_sl.items()}
+    g = {}
+    for k, v in gas_sl.items():
+        k2 = alias.get(k, k)
+        g[k2] = g.get(k2, 0.0) + float(v)
+    if cell_min is None:
+        cell_min = A.op_h * 60.0 / A.runs
+    u = unit_costs(route, which)
+    kwr = _ops_energy()[0] if kw_running is None else kw_running
+    parts = dict(gas=sum(u["gas_per_sl"].get(k, 0.0) * v for k, v in g.items()), coupon=u["coupon"],
+                 carrier=u["carrier_use"], supplies=u["supplies"], electricity=kwr * cell_min / 60.0 * u["kwh"],
+                 measurement={"height": 0.0, "indent": u["indentation"], "indent_cyclic": 2 * u["indentation"],
+                              "sem": (0.25 * u["sem_core_h"] if arm == "conventional" else 0.0)}[fidelity])
+    key = (arm, route if route != "bought" else "cleanroom", which)
+    if key not in _CELL_MIN:
+        _CELL_MIN[key] = cell_minute_cost(arm, key[1], WHICH.index(which))
+    var = sum(parts.values())
+    t = _CELL_MIN[key] * cell_min
+    return dict(variable=var, time=t, total=var + t, per_cell_minute=_CELL_MIN[key], parts=parts)
 
 
 # ------------------------------------------------------------------------------------------------------- capital
@@ -1236,8 +1311,12 @@ def stock_report(arm: str = "autonomous", seeds: int = 16, years: int = 5, scena
 
 # ------------------------------------------------------------------------------------------------------- event log
 def ledger(records: list, arm: str, days: float | None = None, capital: bool = True, route: str | None = None) -> Ledger:
-    """Cost a list of the facility's consumption records (twin/ECON.md; dicts or objects with those fields).
-    Labor minutes come in as {role: {task: minutes}}; gas in standard liters; substrates as coupon counts."""
+    """Cost a list of per-event consumption records (twin/ECON.md; child 1's ``twin.records.econ_records``), dicts or
+    objects with those fields. Labor minutes come in as {role: {task: minutes}}; gas in standard liters; coupons as
+    counts ('made' in the in-cell evaporator, 'cleanroom' or 'bought'); items by name: child 1's ``carrier_use``,
+    ``indenter_tip_use``, ``part_<MT or F id>``, ``wafers``, ``coupons_produced_*``, ``cleanroom_evaporator_h``,
+    ``coupons_made_evaporator_witness``, ``core_indenter_h``, ``core_sem_h``, or a supply.py item key. What the records
+    do not carry (parts, carriers) comes from the operations model's year scaled to the records' runs."""
     def g(r, k, d=None):
         return r.get(k, d) if isinstance(r, dict) else getattr(r, k, d)
 
@@ -1246,16 +1325,22 @@ def ledger(records: list, arm: str, days: float | None = None, capital: bool = T
         days = max(t1 / 24.0, 1.0)
     gas, lab, items = {}, {}, {}
     runs = forests = tested = kwh = op_h = 0.0
+    first_run_h = None
+    breaks = 0.0
     sub = {"bought": 0.0, "made": 0.0}
     for r in records:
         ev = g(r, "event", "")
         if ev == "growth_run":
             runs += 1
-            op_h += max((g(r, "t_end_h", 0.0) or 0.0) - (g(r, "t_start_h", 0.0) or 0.0), 0.0)
+            t0 = g(r, "t_start_h", 0.0) or 0.0
+            first_run_h = t0 if first_run_h is None else min(first_run_h, t0)
+            op_h += max((g(r, "t_end_h", 0.0) or 0.0) - t0, 0.0)
             if g(r, "outcome", "ok") == "ok":
                 forests += 1
         if g(r, "tested", False):
-            tested += 1
+            tested += float(g(r, "tested_n", 1) or 1)       # a shared-instrument session may test several forests
+        if ev == "fault" and str(g(r, "fault", "") or "").startswith("F16"):
+            breaks += 1
         for k, v in (g(r, "gas_sl", {}) or {}).items():
             gas[k] = gas.get(k, 0.0) + float(v)
         for k, v in (g(r, "substrates", {}) or {}).items():
@@ -1266,23 +1351,63 @@ def ledger(records: list, arm: str, days: float | None = None, capital: bool = T
         for role, tasks in (g(r, "labor_min", {}) or {}).items():
             for task, m in tasks.items():
                 lab[(role, task)] = lab.get((role, task), 0.0) + float(m) / 60.0
-    rt = route or ("evaporator" if sub.get("made", 0) > sub.get("bought", 0) else "cleanroom")
-    base = autonomous_activity(route=rt) if arm == "autonomous" else conventional_activity()
+    rt = route or ("evaporator" if sub.get("made", 0) > max(sub.get("bought", 0), sub.get("cleanroom", 0)) else
+                   "cleanroom")
+    base = autonomous_activity(route=rt if rt != "bought" else "cleanroom") if arm == "autonomous" else \
+        conventional_activity()
     f = days / YEAR_D
     a = scale(base, (runs / base.runs) if base.runs else 0.0, days, f)
+    a.route = rt
     a.runs, a.forests, a.tested = runs, forests, tested
     if gas:
-        a.gas_sl = gas
-    if kwh:
-        a.kwh = kwh
+        if "purge" not in gas and "Ar" in gas:          # child 1's argon is every step's
+            gas["Ar_all"] = gas.pop("Ar")
+        a.gas_sl = {GAS_ALIAS.get(k, k): v for k, v in gas.items()}
     if op_h:
         a.op_h = op_h
+    if kwh:
+        a.kwh = kwh
+        if arm == "autonomous":                         # the cell's standby draw from its first run, as in from_facility
+            a.kwh += max(0.0, days * 24.0 - (first_run_h or 0.0) - op_h) * _ops_energy()[1]
+    he = a.gas_sl.get("He", 0.0) > 0
+    a.cylinders_on_site = (7.0 + (2.0 if he else 0.0)) if arm == "autonomous" else (3.0 + (1.0 if he else 0.0))
     if lab:
-        a.labor = [(f"{task} (event log)", role, task, h) for (role, task), h in lab.items()]
+        a.labor = [(f"{task} (event records)", role, task, h) for (role, task), h in lab.items()]
+        a.pi_included = any(role == "pi" for (role, _) in lab)
+        if not any(t == "training" for (_, t) in lab):
+            a.labor += [(i + ", not in the records", r, t, h * f) for (i, r, t, h) in NOT_SIMULATED if t == "training"]
+    parts = {k[5:]: v for k, v in items.items() if k.startswith("part_")}
+    if parts:
+        if breaks:
+            parts.setdefault("F16", breaks)
+        a.parts = parts
+    if "carrier_use" in items:
+        a.carriers_worn = CARRIER_WEAR[0] * items["carrier_use"]
     if "quartz_carrier" in items:
         a.carriers_worn = items["quartz_carrier"]
+    if "indenter_tip_use" in items:
+        a.indentations = items["indenter_tip_use"]
+    sb = {}
+    if "wafers" in items:
+        sb["wafers"] = items["wafers"]
+    made = sum(v for k, v in items.items() if k.startswith("coupons_produced_"))
+    if made:
+        sb["coupons_made"] = made
+    if "cleanroom_evaporator_h" in items:
+        sb["evap_h"] = items["cleanroom_evaporator_h"]
+    if "coupons_made_evaporator_witness" in items:
+        sb["batches"] = items["coupons_made_evaporator_witness"]
+    if sb:
+        a.substrate = sb
+    if "core_indenter_h" in items:
+        a.indent_h = items["core_indenter_h"]
+    if "core_sem_h" in items:
+        a.sem_h = items["core_sem_h"]
     a.notes.append(f"costed from {len(records)} consumption records over {days:.1f} days")
-    return build(a, capital=capital)
+    return build(a, capital=capital, frac_capital=f)
+
+
+GAS_ALIAS = {"argon": "Ar", "hydrogen": "H2", "ethylene": "C2H4", "helium": "He"}
 
 
 # ------------------------------------------------------------------------------------------------------- report

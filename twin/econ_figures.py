@@ -168,10 +168,113 @@ def figure_cost_by_category(path: Path = OUT / "cost_by_category.png", years: in
     return dict(path=str(path), title=title)
 
 
+FAC_LABEL = {"proposed": "autonomous, cleanroom coupons", "evaporator": "autonomous, in-cell evaporator",
+             "conventional": "conventional (by hand)"}
+FAC_COLOR = {"proposed": "#1f6fd1", "evaporator": "#7aa7e0", "conventional": "#555555"}
+
+
+def stacked_by_year_stats(ax, stats: dict, years=(1, 2, 5, 10), label_right: bool = True):
+    """Stacked bars of the seeds' mean cost by category for chosen years, one group per year and one bar per case,
+    with the 10th to 90th percentile of the total as a whisker. ``stats``: {case: econ.cost_by_year(...)}."""
+    cases = list(stats)
+    w = 0.8 / len(cases)
+    for j, case in enumerate(cases):
+        for i, y in enumerate(years):
+            d = stats[case].get(y) or stats[case].get(str(y))
+            if not d:
+                continue
+            x = i + (j - (len(cases) - 1) / 2) * w
+            b = 0.0
+            for c in E.CATEGORIES:
+                v = d[c][0]
+                ax.bar(x, v, w * 0.92, bottom=b, color=COLOR[c], hatch=HATCH.get(c), edgecolor="white",
+                       linewidth=0.6)
+                b += v
+            m, lo, hi = d["total"]
+            ax.errorbar(x, m, yerr=[[m - lo], [hi - m]], color="#333333", capsize=2, linewidth=0.8)
+            if i == 0:
+                ax.text(x, hi * 1.03, FAC_LABEL.get(case, case), rotation=90, ha="center", va="bottom", fontsize=8.5,
+                        color="#333333")
+    ax.set_xticks(range(len(years)))
+    ax.set_xticklabels([f"year {y}" for y in years])
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _k(v)))
+    _style(ax)
+    if label_right:
+        d = stats[cases[0]].get(years[-1]) or stats[cases[0]].get(str(years[-1]))
+        b = 0.0
+        for c in E.CATEGORIES:
+            v = d[c][0]
+            if v > 0:
+                ax.text(len(years) - 0.5 + 0.05, b + v / 2, LABEL[c], va="center", ha="left", fontsize=9,
+                        color=COLOR[c] if c != "capital" else "#777777")
+            b += v
+        ax.set_xlim(-0.6, len(years) + 0.7)
+
+
+def per_tested_lines(ax, stats: dict):
+    """The seeds' mean cost per tested forest by year (all four categories), with the 10th-90th percentile band and
+    each case labeled at its line's end."""
+    for case, by in stats.items():
+        ys = sorted(int(y) for y in by)
+        m = [by[y]["per_tested"][0] if y in by else by[str(y)]["per_tested"][0] for y in ys]
+        lo = [by[y]["per_tested"][1] if y in by else by[str(y)]["per_tested"][1] for y in ys]
+        hi = [by[y]["per_tested"][2] if y in by else by[str(y)]["per_tested"][2] for y in ys]
+        col = FAC_COLOR.get(case, "#333333")
+        ax.fill_between(ys, lo, hi, color=col, alpha=0.15, linewidth=0)
+        ax.plot(ys, m, color=col, linewidth=1.8, marker="o", markersize=3)
+        ax.text(ys[-1] + 0.25, m[-1], _d(f"{FAC_LABEL.get(case, case)}: ${m[-1]:,.0f}"), va="center", ha="left",
+                fontsize=8.5, color=col)
+    ax.set_xticks(range(1, 11))
+    ax.set_xlabel("year")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _d(f"${v:,.0f}")))
+    ax.set_ylim(bottom=0)
+    _style(ax)
+
+
+def figure_facility_by_year(path: Path = OUT / "facility_cost_by_year.png"):
+    """Child 1's engine, 16 seeds over ten years, costed by year (twin/econ_campaign.py)."""
+    import gzip
+    import json
+    runs_path = OUT / "facility_runs.json.gz"
+    if not runs_path.exists():
+        return None
+    runs = json.loads(gzip.open(runs_path, "rt").read())
+    stats = {c: E.cost_by_year(v) for c, v in runs["runs"].items()}
+    a, c = stats.get("proposed"), stats.get("conventional")
+    tot = {k: (sum(stats[k][y]["total"][0] for y in stats[k]), sum(stats[k][y]["tested"][0] for y in stats[k]))
+           for k in stats}
+    pa, pc = tot["proposed"][0] / tot["proposed"][1], tot["conventional"][0] / tot["conventional"][1]
+    title = _d(f"Over ten simulated years, a tested forest costs ${pa:,.0f} in the autonomous lab and ${pc:,.0f} by "
+               f"hand, all four categories counted")
+    fig = plt.figure(figsize=(14.5, 6.4), dpi=180)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1.0], wspace=0.55)
+    ax1 = fig.add_subplot(gs[0])
+    ax2 = fig.add_subplot(gs[1])
+    stacked_by_year_stats(ax1, stats)
+    ax1.set_title("Cost a year (USD): the seeds' mean by category; whiskers: 10th to 90th percentile", fontsize=10.5,
+                  loc="left", color="#333333")
+    per_tested_lines(ax2, stats)
+    ax2.set_title("Cost per tested forest (USD), years 1 to 10", fontsize=10.5, loc="left", color="#333333")
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13.5, y=0.995)
+    foot = (f"Child 1's facility engine at {runs['engine_commit']} (stub truth, random policy), {runs['seeds']} seeds; "
+            "ready day drawn from 60 to 100. Middle prices from twin/prices.csv; capital amortized and charged every "
+            "year.\nYears 3 to 5 and 6 to 10 are even shares of the engine's 2-to-5- and 5-to-10-year windows.")
+    fig.text(0.01, 0.015, "SIMULATED", fontsize=9, color="#999999", ha="left")
+    fig.text(0.09, 0.015, foot, fontsize=8.5, color="#555555", ha="left")
+    fig.subplots_adjust(left=0.06, right=0.86, top=0.88, bottom=0.15)
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    return dict(path=str(path), title=title)
+
+
 def main(summary: dict | None = None):
     r = figure_cost_by_category()
     print("figure:", r["path"])
     print("title:", r["title"])
+    f = figure_facility_by_year()
+    if f:
+        print("figure:", f["path"])
+        print("title:", f["title"])
     return r
 
 
