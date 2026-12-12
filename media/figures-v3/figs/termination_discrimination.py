@@ -46,6 +46,8 @@ def main():
         ax.plot([h[m], hm[m]], [y, y], color=S.LIGHT, lw=5, zorder=1, solid_capstyle="round")
         ax.plot([h[m]], [y], "o", ms=26, color=S.GRAY, zorder=2)
         ax.plot([hm[m]], [y], "o", ms=26, color=S.EMPH, zorder=3)
+        if h[m] == hm[m]:  # the gray dot is hidden under the blue one: say so
+            ax.text(hm[m] + 0.45, y, "both", ha="left", va="center", fontsize=S.TEXT, color=S.GRAY)
         ax.text(-0.03, y, NAMES[m], transform=ax.get_yaxis_transform(), ha="right", va="center",
                 fontsize=S.TEXT, color=S.INK if m == "M2" else S.DARK)
     ytop = len(order) - 1
