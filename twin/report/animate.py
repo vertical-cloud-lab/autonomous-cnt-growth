@@ -142,7 +142,8 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
            "can run")
     fig.text(0.02, y_sub, sub, fontsize=18, color=INK2, ha="left", va="top")
     axes, ims, scats, recents, texts = {}, {}, {}, {}, {}
-    for k, (arm, col, name) in enumerate((("auto", BLUE, "Autonomous lab"), ("conv", GRAY, "Conventional lab"))):
+    for k, (arm, col, name, kind) in enumerate((("auto", BLUE, "Autonomous lab", "the proposed cell, day and night"),
+                                                ("conv", GRAY, "Conventional lab", "hot-wall furnace by hand, no water control"))):
         x0 = 0.04 + k * 0.44
         ax = fig.add_axes([x0 + 0.12, 0.155, 0.29, 0.505])
         im = ax.imshow(np.zeros((n, n)), origin="lower", extent=[T_ax[0], T_ax[-1], 0, n - 1], aspect="auto",
@@ -172,8 +173,9 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
             axi.set_axis_off()
             fig.text(x0 - 0.025, 0.70, F._wrap(fig, "RENDER: " + cap, 12, frac=0.135), fontsize=12, color="#8a8a8a",
                      ha="left", va="top")
-        fig.text(x0 + 0.13, 0.815, name, fontsize=27, color=col, fontweight="bold", ha="left", va="center")
-        texts[arm] = fig.text(x0 + 0.13, 0.74, "", fontsize=19, color=INK, ha="left", va="center")
+        fig.text(x0 + 0.13, 0.818, name, fontsize=27, color=col, fontweight="bold", ha="left", va="center")
+        fig.text(x0 + 0.13, 0.774, kind, fontsize=16, color=INK2, ha="left", va="center")
+        texts[arm] = fig.text(x0 + 0.13, 0.716, "", fontsize=19, color=INK, ha="left", va="center")
         axes[arm], ims[arm], scats[arm], recents[arm] = ax, im, sc, rc_
     # the true window's key
     key = fig.text(0.985, 0.028, "true growth window: half the tallest forest on this slice", color=INK2,

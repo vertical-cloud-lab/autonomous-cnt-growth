@@ -40,12 +40,17 @@ WITHIN = (5, 2, 1)
 MIN_SEEDS = 12
 HEADLINE = ("auto", "conv")                  # each lab with its own policy
 LIKE = [("auto", "conv_bo", "the same optimizer (qNIPV, then log EI) in both labs"),
-        ("auto_ofat", "conv", "the same one-factor-at-a-time sweeps in both labs")]
+        ("auto_ofat", "conv", "the same one-factor-at-a-time sweeps in both labs"),
+        ("auto_ofat", "conv_w", "the same sweeps in both labs, water set in both")]
+HEADLINE = [("auto", "conv", "each lab with its own policy"),
+            ("auto", "conv_w", "each lab with its own policy, the furnace with water set")]
 POLICY = [("auto", "auto_ofat", "autonomous lab: optimizer over sweeps"),
           ("conv_bo", "conv", "conventional lab: optimizer over sweeps")]
 ARM_NAME = {"auto": "autonomous lab, qNIPV then log EI", "conv": "conventional lab, one factor at a time",
-            "auto_ofat": "autonomous lab, one factor at a time", "conv_bo": "conventional lab, qNIPV then log EI"}
-LAB_OF = {"auto": "autonomous", "auto_ofat": "autonomous", "conv": "conventional", "conv_bo": "conventional"}
+            "auto_ofat": "autonomous lab, one factor at a time", "conv_bo": "conventional lab, qNIPV then log EI",
+            "conv_w": "conventional lab with water set (bubbler), one factor at a time"}
+LAB_OF = {"auto": "autonomous", "auto_ofat": "autonomous", "conv": "conventional", "conv_bo": "conventional",
+          "conv_w": "conventional"}
 
 
 # ------------------------------------------------------------------ rows
@@ -349,8 +354,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
         H_max_um=Hmax, furnace_max_um=Hfurn, seeds=seeds, too_few_seeds=short,
         horizons={a: sorted({r["horizon_days"] for r in s.values()}) for a, s in A.items()},
         throughput=throughput(A), quality=quality(A), targets=targets(A, Hmax, Hfurn),
-        factors_headline=factors(A, Hmax, Hfurn, [("auto", "conv", "each lab with its own policy")], n_boot,
-                                 min_seeds),
+        factors_headline=factors(A, Hmax, Hfurn, HEADLINE, n_boot, min_seeds),
         factors_like=factors(A, Hmax, Hfurn, LIKE, n_boot, min_seeds),
         factors_policy=factors(A, Hmax, Hfurn, POLICY, n_boot, min_seeds),
         costs=costs(A),
@@ -362,6 +366,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
     (out / "tables.md").write_text(tables_md(summ))
+    (out / "headline.md").write_text(headline_md(summ))
     return summ
 
 
@@ -383,6 +388,82 @@ def _usd(r):
     if hi < 100:
         return f"${lo:,.2f} to ${hi:,.2f}"
     return f"${lo:,.0f} to ${hi:,.0f}"
+
+
+def headline_md(s) -> str:
+    """The README's comparison table: the autonomous lab against each furnace, one column an arm."""
+    cols = [a for a in ("auto", "conv", "conv_w") if a in s["throughput"]]
+    head = {"auto": "Autonomous lab", "conv": "Furnace, water not set", "conv_w": "Furnace, water set (bubbler)"}
+    Hmax = s["H_max_um"]
+    rel = lambda x: 100.0 * (math.exp(x) - 1.0)
+
+    def cnt(a, k):
+        d = s["throughput"][a].get(k)
+        return f"{d['median']:,.0f} ({d['lo']:,.0f} to {d['hi']:,.0f})" if d else "-"
+
+    def err(a, k):
+        d = s["quality"][a].get(k)
+        return f"{rel(d['median']):,.0f} % ({rel(d['lo']):,.0f} to {rel(d['hi']):,.0f})" if d else "-"
+
+    def cov(a, k):
+        d = s["quality"][a].get(k)
+        return f"{100 * d['median']:.0f} %" if d else "-"
+
+    def hit(a, k):
+        d = s["targets"][a].get(k)
+        if not d:
+            return "-"
+        m = d["km_median"]
+        when = f"day {m:,.0f}" if math.isfinite(m) else "median not reached"
+        return f"{d['hit']} of {d['n']} ({when})"
+
+    def best(a, y):
+        d = s["targets"][a].get(f"best_y{y}")
+        return f"{d['median']:,.0f} µm ({100 * d['median'] / Hmax:.0f} %)" if d else "-"
+
+    def money(a, k, y=2):
+        c = s["costs"].get(a, {}).get(f"y{y}")
+        if not c:
+            return "-"
+        lo, mid, hi = c["totals"][k]
+        return f"${mid / 1000:,.1f}k (${lo / 1000:,.1f}k to ${hi / 1000:,.1f}k)"
+
+    def per(a, k, y=2):
+        c = s["costs"].get(a, {}).get(f"y{y}")
+        if not c:
+            return "-"
+        lo, mid, hi = c[k]
+        return f"${mid:,.0f} (${lo:,.0f} to ${hi:,.0f})"
+
+    def labor(a, y=2):
+        c = s["costs"].get(a, {}).get(f"y{y}")
+        return f"{c['gra_equiv']:.2f} GRA-equivalents; {c['undergrad_hours']:,.0f} undergraduate h" if c else "-"
+
+    rows = [
+        ("Forests grown, year 2", lambda a: cnt(a, "y2_forests")),
+        ("Tested forests, year 2", lambda a: cnt(a, "y2_tested")),
+        ("Model error on held-out furnace recipes, day 365", lambda a: err(a, "d365_rmse_logH_furnace")),
+        ("the same, year 5", lambda a: err(a, "d1826_rmse_logH_furnace")),
+        ("Model error over all ten inputs, day 365", lambda a: err(a, "d365_rmse_logH")),
+        ("Truths inside the 90 % interval (furnace recipes), day 365 and year 5",
+         lambda a: cov(a, "d365_cover90_furnace") + " and " + cov(a, "d1826_cover90_furnace")),
+        (f"Seeds within 5 % of the true maximum ({Hmax:,.0f} µm) in 10 years", lambda a: hit(a, "global_5")),
+        ("within 2 %", lambda a: hit(a, "global_2")),
+        ("within 1 %", lambda a: hit(a, "global_1")),
+        ("Best recipe's true height, year 1", lambda a: best(a, 1)),
+        ("Best recipe's true height, year 5", lambda a: best(a, 5)),
+        ("Year 2 cost, consumables (midpoint, range)", lambda a: money(a, "consumables")),
+        ("running (power, cooling, exhaust, cylinders)", lambda a: money(a, "running")),
+        ("labor", lambda a: money(a, "labor")),
+        ("capital, amortized over 7 years, kept apart", lambda a: money(a, "capital")),
+        ("Per tested forest, without capital", lambda a: per(a, "per_tested")),
+        ("Per tested forest, with capital", lambda a: per(a, "per_tested_with_capital")),
+        ("Labor, year 2", lambda a: labor(a)),
+    ]
+    L = ["| Measure | " + " | ".join(head[a] for a in cols) + " |", "|---" * (len(cols) + 1) + "|"]
+    for name, f in rows:
+        L.append(f"| {name} | " + " | ".join(f(a) for a in cols) + " |")
+    return "\n".join(L) + "\n"
 
 
 def tables_md(s) -> str:

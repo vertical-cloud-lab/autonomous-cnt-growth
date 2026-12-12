@@ -32,10 +32,11 @@ INK = "#191919"
 INK2 = "#555555"
 W, H, DPI = 9.0, 5.6, 200          # 1800 x 1120 px, read at about 900 px wide in a README
 TITLE_PT, TEXT_PT, SMALL_PT = 19, 15, 12.5
-COLOR = {"auto": BLUE, "auto_ofat": BLUE, "conv": GRAY, "conv_bo": GRAY}
-DASH = {"auto": "-", "conv": "-", "auto_ofat": (0, (5, 3)), "conv_bo": (0, (5, 3))}
+COLOR = {"auto": BLUE, "auto_ofat": BLUE, "conv": GRAY, "conv_bo": GRAY, "conv_w": GRAY}
+DASH = {"auto": "-", "conv": "-", "auto_ofat": (0, (5, 3)), "conv_bo": (0, (5, 3)), "conv_w": (0, (5, 3))}
 SHORT = {"auto": "Autonomous lab", "conv": "Conventional lab", "auto_ofat": "Autonomous lab, sweeps",
-         "conv_bo": "Conventional lab, optimizer"}
+         "conv_bo": "Conventional lab, optimizer", "conv_w": "Conventional lab, water set"}
+END = {"auto": "Autonomous\nlab", "conv": "Conventional lab,\nno water control", "conv_w": "Conventional lab,\nwater set"}
 YEAR = 365.25
 
 plt.rcParams.update({
@@ -163,6 +164,20 @@ def _end_label(ax, x, y, text, color, dy=0.0, fs=TEXT_PT, ha="left", dx=6):
                 fontsize=fs, va="center", ha=ha, fontweight="bold" if color == BLUE else "normal")
 
 
+def _spread(ax, items, gap_frac=0.09):
+    """Label positions (arm, x, y) nudged apart vertically so end labels never sit on each other."""
+    lo, hi = ax.get_ylim()
+    log = ax.get_yscale() == "log"
+    f = (lambda v: math.log10(v)) if log else (lambda v: v)
+    g = (lambda v: 10 ** v) if log else (lambda v: v)
+    span = f(hi) - f(lo)
+    its = sorted(items, key=lambda t: t[2])
+    ys = [f(max(y, lo * 1.0001 if log else lo)) for _, _, y in its]
+    for k in range(1, len(ys)):
+        ys[k] = max(ys[k], ys[k - 1] + gap_frac * span)
+    return [(a, x, g(y)) for (a, x, _), y in zip(its, ys)]
+
+
 def _horizon(A, cap=None):
     hz = min(min(r["horizon_days"] for r in A[a].values()) for a in ("auto", "conv") if a in A)
     return min(hz, cap) if cap else hz
@@ -224,21 +239,21 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
     grid = np.array(days, float)
     ends = {}
     ckey = "cover90_furnace" if key.endswith("furnace") else "cover90"
-    for arm in ("conv", "auto"):
+    for arm in [a for a in ("conv", "conv_w", "auto") if a in A]:
         curves = [CMP.quality_curve(r, key) for r in A[arm].values()]
         b = S.band(curves, grid, qs=(0.25, 0.5, 0.75))
         ok = np.isfinite(b[1])
-        ax.fill_between(grid[ok] / YEAR, _rel(b[0][ok]), _rel(b[2][ok]), color=COLOR[arm], alpha=0.18, lw=0)
-        ax.plot(grid[ok] / YEAR, _rel(b[1][ok]), color=COLOR[arm], lw=2.4, marker="o", ms=4)
+        if arm != "conv_w":
+            ax.fill_between(grid[ok] / YEAR, _rel(b[0][ok]), _rel(b[2][ok]), color=COLOR[arm], alpha=0.18, lw=0)
+        ax.plot(grid[ok] / YEAR, _rel(b[1][ok]), color=COLOR[arm], lw=2.4, marker="o", ms=4, ls=DASH[arm])
         ends[arm] = (grid[ok][-1] / YEAR, _rel(b[1][ok][-1]))
         cc = [CMP.quality_curve(r, ckey) for r in A[arm].values()]
         bc = S.band(cc, grid, qs=(0.25, 0.5, 0.75))
         okc = np.isfinite(bc[1])
-        ax2.fill_between(grid[okc] / YEAR, 100 * bc[0][okc], 100 * bc[2][okc], color=COLOR[arm], alpha=0.18, lw=0)
-        ax2.plot(grid[okc] / YEAR, 100 * bc[1][okc], color=COLOR[arm], lw=2.4, marker="o", ms=4)
-    hi_arm = max(ends, key=lambda a: ends[a][1])
-    for arm, (x, y) in ends.items():
-        _end_label(ax, x, y, SHORT[arm], COLOR[arm], dy=16 if arm == hi_arm else -26, ha="right", fs=SMALL_PT + 1)
+        if arm != "conv_w":
+            ax2.fill_between(grid[okc] / YEAR, 100 * bc[0][okc], 100 * bc[2][okc], color=COLOR[arm], alpha=0.18,
+                             lw=0)
+        ax2.plot(grid[okc] / YEAR, 100 * bc[1][okc], color=COLOR[arm], lw=2.4, marker="o", ms=4, ls=DASH[arm])
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1, 2, 5)))
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} %"))
@@ -248,6 +263,16 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
     ax.set_xlabel("Years from the money")
     ax.set_ylabel("Typical height error")
     ax.set_xlim(0, hz / YEAR)
+    if "conv_w" in ends:        # three lines: labels at the right edge inside the panel, nudged apart
+        for a, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.11):
+            ax.annotate(END[a].replace("\n", " ") if a == "auto" else END[a], (hz / YEAR, y), xytext=(-4, 10),
+                        textcoords="offset points", ha="right", va="bottom", color=COLOR[a], fontsize=SMALL_PT,
+                        fontweight="bold" if a == "auto" else "normal")
+    else:
+        hi_arm = max(ends, key=lambda a: ends[a][1])
+        for arm, (x, y) in ends.items():
+            _end_label(ax, x, y, SHORT[arm], COLOR[arm], dy=16 if arm == hi_arm else -26, ha="right",
+                       fs=SMALL_PT + 1)
     ax2.axhline(90, color=INK2, lw=1, ls=(0, (2, 2)))
     ax2.text(hz / YEAR, 91, "90 %: calibrated", color=INK2, fontsize=SMALL_PT, ha="right", va="bottom")
     ax2.set_ylim(min(40, ax2.get_ylim()[0]), 101)
@@ -277,15 +302,16 @@ def fig_optimum(s, A):
     hz = _horizon(A)
     grid = np.arange(0, hz + 1, 7.0)
     ends = {}
-    for arm in ("conv", "auto"):
+    for arm in [a for a in ("conv", "conv_w", "auto") if a in A]:
         curves = []
         for r in A[arm].values():
             bc = np.asarray(r["best_curve"], float)
             curves.append((bc[:, 0], bc[:, 1] * Hmax) if len(bc) else (np.array([]), np.array([])))
         b = S.band(curves, grid, qs=(0.25, 0.5, 0.75))
         ok = np.isfinite(b[1])
-        ax.fill_between(grid[ok] / YEAR, b[0][ok], b[2][ok], color=COLOR[arm], alpha=0.18, lw=0)
-        ax.plot(grid[ok] / YEAR, b[1][ok], color=COLOR[arm], lw=2.4)
+        ax.fill_between(grid[ok] / YEAR, b[0][ok], b[2][ok], color=COLOR[arm], alpha=0.12 if arm == "conv_w" else 0.18,
+                        lw=0)
+        ax.plot(grid[ok] / YEAR, b[1][ok], color=COLOR[arm], lw=2.4, ls=DASH[arm])
         ends[arm] = (grid[ok][-1] / YEAR, b[1][ok][-1])
     ax.axhspan(0.95 * Hmax, Hmax, color=BLUE, alpha=0.07, lw=0)
     ax.axhline(Hmax, color=INK2, lw=1)
@@ -293,30 +319,36 @@ def fig_optimum(s, A):
     ax.text(0.015, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
             fontsize=SMALL_PT, va="bottom", transform=xa)
     ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax.text(0.015, Hf + 0.012 * Hmax, f"tallest forest a hot-wall furnace can grow, {Hf:,.0f} µm", color=INK2,
-            fontsize=SMALL_PT, va="bottom", transform=xa)
-    for arm, (x, y) in ends.items():
-        _end_label(ax, x, y, SHORT[arm].replace(" lab", "\nlab"), COLOR[arm])
+    ax.text(0.015, Hf + 0.012 * Hmax, f"tallest forest a furnace without water control can grow, {Hf:,.0f} µm",
+            color=INK2, fontsize=SMALL_PT, va="bottom", transform=xa)
     ax.set_xlim(0, hz / YEAR)
     ax.set_ylim(0, Hmax * 1.1)
+    for arm, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.13):
+        _end_label(ax, x, y, END.get(arm, SHORT[arm]), COLOR[arm], fs=SMALL_PT + 1)
     ax.set_xlabel("Years from the day the money arrives")
     ax.set_ylabel("True height (µm)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     tg = s["targets"]
     m5 = tg["auto"]["global_5"]
-    if math.isfinite(m5["km_median"]):
+    conv_arms = [a for a in ("conv_w", "conv") if a in A]
+    years_ok = [y for y in (1, 2, 5) if all(tg[a].get(f"best_y{y}") for a in ["auto"] + conv_arms)]
+    yb = max(years_ok)
+    ba = tg["auto"][f"best_y{yb}"]["median"] / Hmax
+    if "conv_w" in A:
+        bw = tg["conv_w"][f"best_y{yb}"]["median"] / Hmax
+        msg = (f"After {yb} years the autonomous lab's best is {100 * ba:.0f} % of the maximum; a furnace with "
+               f"water, {100 * bw:.0f} %")
+    elif math.isfinite(m5["km_median"]):
         msg = (f"The autonomous lab gets within 5 % of the tallest forest by day {m5['km_median']:,.0f}; "
                f"the furnace never can")
     else:
-        yb = max(y for y in (1, 2, 5, 10) if tg["auto"].get(f"best_y{y}") and tg["conv"].get(f"best_y{y}"))
-        ba = tg["auto"][f"best_y{yb}"]["median"] / Hmax
         bc = tg["conv"][f"best_y{yb}"]["median"] / Hmax
         msg = (f"After {yb} years the autonomous lab's best forest is {100 * ba:.0f} % of the tallest possible; "
                f"by hand, {100 * bc:.0f} %")
     top = _header(fig, msg, "The recipe each lab would recommend, grown on the true response; median and "
                             "interquartile range over seeds")
     bot = _footer(fig, _prelim(s))
-    fig.subplots_adjust(left=0.12, right=0.8, top=top, bottom=bot + 0.12)
+    fig.subplots_adjust(left=0.12, right=0.77, top=top, bottom=bot + 0.12)
     return _save(fig, "time_to_optimum.png")
 
 
@@ -447,8 +479,8 @@ def fig_labor(s, year=2):
 # ------------------------------------------------------------------ 6. like with like
 def fig_like(s, A):
     """Four arms: each lab with each policy, error on furnace recipes at one year and the best height at one year."""
-    arms = [a for a in ("auto", "auto_ofat", "conv_bo", "conv") if a in A]
-    if len(arms) < 4:
+    arms = [a for a in ("auto", "auto_ofat", "conv_bo", "conv", "conv_w") if a in A]
+    if len([a for a in arms if a != "conv_w"]) < 4:
         return None
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI)
     Hmax = s["H_max_um"]
@@ -465,8 +497,10 @@ def fig_like(s, A):
             axx.plot([f(d["median"])], [yi], marker=mk, color=COLOR[arm], ms=10,
                      mfc=COLOR[arm] if DASH[arm] == "-" else "white", mew=2)
     ax.set_yticks(y)
-    ax.set_yticklabels(["Autonomous lab,\noptimizer", "Autonomous lab,\nsweeps", "Conventional lab,\noptimizer",
-                        "Conventional lab,\nsweeps"][:len(arms)])
+    LIKE_LABEL = {"auto": "Autonomous lab,\noptimizer", "auto_ofat": "Autonomous lab,\nsweeps",
+                  "conv_bo": "Conventional lab,\noptimizer", "conv": "Conventional lab,\nsweeps",
+                  "conv_w": "Conventional lab,\nsweeps, water set"}
+    ax.set_yticklabels([LIKE_LABEL[a] for a in arms])
     for t, arm in zip(ax.get_yticklabels(), arms):
         t.set_color(COLOR[arm])
         t.set_fontweight("bold" if arm == "auto" else "normal")

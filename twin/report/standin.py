@@ -364,7 +364,9 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
             t0 = time.time()
             if ofat is not None:
                 Ub = fix(ofat.propose())
-                B = len(Ub)
+                B, rep = len(Ub), 1          # the sweep carries its own replicates; the schedule's 56 x 4 is not
+                #                              for sweeps (before this fix the autonomous sweeps arm ran only the two
+                #                              lowest levels after 11,708 runs and walked into dead recipes)
             elif ds.n_runs == 0:
                 U0 = init[:Bd] if len(init) >= Bd else qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(Bd)
                 Ub = fix(U0)
