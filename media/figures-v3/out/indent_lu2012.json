@@ -1,0 +1,49 @@
+{
+ "title": "Fitted only to compression, the model predicts 0.58 MPa under the punch; Lu 2012 measured 0.50 to 0.60",
+ "tag": "SIMULATED against published data (run 6, forest model)",
+ "size": "full",
+ "name": "indent_lu2012",
+ "replaces": "299882d:simulation/forest-mechanics/figures/indent_lu2012.png",
+ "scene": "11",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/forest-mechanics/out/indentation/lu2012_curves.csv",
+   "what": "pressure against depth for the 7 model cases"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/forest-mechanics/out/indentation/lu2012.json",
+   "what": "published plateau (Lu 2012) and each case's pressure at depth/diameter 0.10"
+  }
+ ],
+ "numbers": {
+  "model_G_x1_at_0p10_MPa": 0.5788,
+  "variants_at_0p10_MPa": {
+   "G x1": 0.5788,
+   "G x0.3": 0.5024,
+   "G x3": 0.6208,
+   "G x1, mesh h/2": 0.5579,
+   "G x1, 2x loading time": 0.5783,
+   "G x1, wider domain (10a)": 0.5795,
+   "G x3, mesh h/2": 0.5966
+  },
+  "range_at_0p10_MPa": [
+   0.5,
+   0.62
+  ],
+  "published_plateau_MPa": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "model_G_x1_plateau_0p15_0p30_MPa": 0.607
+ },
+ "notes": "Blind check: class L was fitted to Lu 2012's uniaxial compression only (215 um forest, 0.48 MPa peak), then indented with Lu's 100 um flat punch (axisymmetric explicit FE). Variants: shear coupling 0.3x and 3x, mesh h/2 (G x1 and x3), 2x loading time, 10a domain; five stop early where the forest shears off at the punch rim. The G x1 curve's spikes past depth 0.16 are in the model output and are plotted as computed. data/indent_lu2012.csv holds the plotted G x1 curve.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

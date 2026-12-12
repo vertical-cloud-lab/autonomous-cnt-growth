@@ -1,0 +1,79 @@
+{
+ "title": "The preheater makes the methane of Plata's growth runs at settings of 744 to 792 °C",
+ "tag": "SIMULATED, gas chemistry of the preheater (run 3), not validated",
+ "size": "full",
+ "name": "preheat_methane",
+ "replaces": "299882d:simulation/gas-chemistry/out/figures/dose_vs_preheat.png",
+ "scene": "9",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/gas-chemistry/out/dose/dose_sweep.json",
+   "what": "CH4 leaving the tube, CRECK, BYU feed 1200 sccm, 600 to 1000 C"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/gas-chemistry/out/dose/dose_match.csv",
+   "what": "settings that match Plata's 860 and 1040 C methane, per mechanism"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/gas-chemistry/literature/validation_data/plata2009_thesis_effluent.csv",
+   "what": "Plata 2009 thesis Ch. 4 Fig. 3, methane at 1.75 and 2.00 A"
+  }
+ ],
+ "numbers": {
+  "plata_methane_ppm": {
+   "860 C": 1140.0,
+   "1040 C": 16900.0
+  },
+  "creck_window_C": [
+   744.5,
+   792.0
+  ],
+  "other_mechanisms_window_C": [
+   785.2,
+   836.6
+  ],
+  "windows_C": {
+   "creck": [
+    744.5,
+    792.0
+   ],
+   "aramco3": [
+    785.2,
+    826.0
+   ],
+   "norinaga": [
+    790.7,
+    836.6
+   ]
+  },
+  "creck_methane_ppm": {
+   "600 C": 1.6,
+   "625 C": 4.4,
+   "650 C": 10.5,
+   "675 C": 25.8,
+   "700 C": 72.8,
+   "725 C": 290.7,
+   "750 C": 1677.4,
+   "775 C": 8100.1,
+   "800 C": 23888.9,
+   "825 C": 47574.7,
+   "850 C": 75977.9,
+   "875 C": 106833.4,
+   "900 C": 138153.6,
+   "925 C": 167638.0,
+   "950 C": 192793.5,
+   "975 C": 211814.2,
+   "1000 C": 223821.5
+  }
+ },
+ "notes": "Plata's growth rate rose from 1.7 to 9.1 um/s over the 860 to 1040 C preheat (thesis Ch. 4). Other mechanisms: AramcoMech 3.0 785 to 826 C, Norinaga-Deutschmann 791 to 837 C (dose_match.csv). Across four species the README's window is 744 to 821 C (CRECK). The narration's '770 to 810 degrees' is the hot-wall equivalence (BYU's 750 C furnace, 768 to 809 C), a different comparison.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "777b1c5",
+ "checks": "pass"
+}

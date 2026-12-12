@@ -1,0 +1,52 @@
+{
+ "title": "Height alone names the right stop mechanism in 33 of 48 runs; height plus mass, 48 of 48",
+ "tag": "SIMULATED, synthetic 40 min runs from each model (run 9)",
+ "size": "full",
+ "name": "termination_discrimination",
+ "replaces": "299882d:simulation/mesoscale/out/termination/discrimination.png",
+ "scene": "12",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/mesoscale/out/termination/discrimination.json",
+   "what": "mc_req_height_only and mc_req_height_and_mass: share of the 8 Monte Carlo runs per true hypothesis called as each model"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/mesoscale/README.md",
+   "what": "section 2.3, noise levels and the reading of the result"
+  }
+ ],
+ "numbers": {
+  "runs_per_hypothesis": 8,
+  "height_only_correct": {
+   "M1": 7,
+   "M1s": 6,
+   "M2": 0,
+   "M3": 4,
+   "M4": 8,
+   "M5": 8
+  },
+  "height_and_mass_correct": {
+   "M1": 8,
+   "M1s": 8,
+   "M2": 8,
+   "M3": 8,
+   "M4": 8,
+   "M5": 8
+  },
+  "height_only_total": "33/48",
+  "height_and_mass_total": "48/48",
+  "M2_called_with_height_only": "M1s",
+  "height_noise": "2 um at 1 Hz (REQ-401)",
+  "mass_noise": "10 ug per 10 s on 1 cm2 (REQ-404)",
+  "synthetic_forest": "about 1 mm at 0.03 g/cm3, 40 min"
+ },
+ "notes": "M1 every tube slows; M1s slows then all stop at once; M2 tubes die one by one and the forest stops when too few are left (collective stop); M3 both; M4 tubes die one by one and stay anchored, the front slows; M5 carbon supply limited by diffusion through the forest. With height alone, M2 runs were called M1s in 8 of 8. The synthetic forest is denser than BYU's: the integration cross-check puts REQ-404's margin at 1.6 to 3.5 on a 300 um BYU forest (docs/overview.md on SIM), so the 48 of 48 holds for the 1 mm, 0.03 g/cm3 case shown.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64bc9a6",
+ "checks": "pass"
+}
