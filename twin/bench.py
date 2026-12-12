@@ -86,6 +86,8 @@ EXPERIMENTS = {
     "gpcheck": dict(engine="campaign70", arms=("qnipv", "ucb", "ei"), seeds=[0], years=400 / YEAR_RUNS),
     # the horizon check: the same runs at two horizons must agree up to the shorter one
     "horizon": dict(engine="campaign70", arms=("qnipv", "ucb"), seeds=[1], years=800 / YEAR_RUNS),
+    # tiny rows for the slice and ORC tests (twin/tests/test_slices.py): seconds each
+    "tiny": dict(engine="campaign70", arms=("sobol", "qnipv"), seeds=[0, 1], years=60 / YEAR_RUNS),
     # measured cost curves for sizing: one ten-year row of every arm (seed 0), timed at every checkpoint
     "scaling": dict(engine="campaign70", arms=C70_ARMS, seeds=[0], years=10.0),
 }
@@ -465,7 +467,9 @@ def plan(names: list, name: str, jobs: int | None = None, workers: int = 4, hour
              made_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              too_long=[dict(run=r, est_h=round(s / 3600.0, 2)) for r, s in too_long],
              jobs=[dict(job=i, est_core_h=round(b[0] / 3600.0, 2),
-                        est_wall_h=round(b[0] / 3600.0 / workers, 2), runs=b[1]) for i, b in enumerate(bins)])
+                        est_wall_h=round(b[0] / 3600.0 / workers, 2),
+                        max_row_h=round(max([dict(est)[r] for r in b[1]] + [0.0]) / 3600.0, 3), runs=b[1])
+                   for i, b in enumerate(bins)])
     PLANS.mkdir(parents=True, exist_ok=True)
     (PLANS / f"{name}.json").write_text(json.dumps(p, indent=1) + "\n")
     return p
