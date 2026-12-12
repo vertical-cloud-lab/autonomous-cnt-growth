@@ -107,7 +107,7 @@ def drawing(markings: bool = False) -> cq.Workplane:
     return v.clean()
 
 
-def parts(markings: bool = True) -> dict:
+def parts(markings: bool = False) -> dict:
     """Colored sub-solids for renders: name -> (workplane, color)."""
     if not markings:
         return {"sign": (drawing(), COLORS["sign"])}

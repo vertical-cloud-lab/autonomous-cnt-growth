@@ -65,6 +65,7 @@ fidelity_note: "Accu-Glass's STEP is 14.71 mm deep (the drawing: .59 in., 14.99)
 fidelity:
   checks:
     - "2026-12-10: envelope and volume against the STEP: depth 14.99 (drawing) vs 14.71 (STEP), 1.9 %; the drawing kept"
+    - "2026-12-12 (markings): with the rim lettering engraved (own(cad_true=True, markings=True)) its exception is gone; only the slit's file-detail exceptions remain (mating 36 of 37, surface max 0.085 mm on mating faces and 0.126 elsewhere, volume 0.04 %)"
   exceptions:
     - gates: [mating]
       kinds: [cylinder]
