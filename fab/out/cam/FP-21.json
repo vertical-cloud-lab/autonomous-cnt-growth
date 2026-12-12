@@ -81,41 +81,13 @@
      "kind": "outline",
      "safe_z": 50.543000000000006,
      "freecad_cycle_time": "00:04:47",
-     "commands": 2278,
+     "commands": 2262,
      "cut_min": 3.12,
      "rapid_min": 0.06
     },
     {
-     "label": "Step floor at z 3.18 from 46.54, 30 x 32 mm",
-     "tool": 8,
-     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
-     "rpm": 6000,
-     "feed_mm_min": 1143.0,
-     "kind": "step",
-     "corner_r": null,
-     "freecad_cycle_time": "00:00:59",
-     "commands": 118,
-     "cut_min": 0.79,
-     "rapid_min": 0.0
-    },
-    {
-     "label": "Drill \u00d811.40 at 19.2 16.0, z 3.18 to -3.92",
-     "tool": 20,
-     "tool_name": "11.40 mm drill, jobber (100 mm flutes)",
-     "rpm": 5260,
-     "feed_mm_min": 789.0,
-     "kind": "drill",
-     "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:10",
-     "commands": 9,
-     "cut_min": 0.01,
-     "rapid_min": 0.0
-    },
-    {
      "label": "Drill \u00d85.50 at 23.2 7.0, z 46.54 to 41.72",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1117.8,
@@ -130,7 +102,7 @@
     },
     {
      "label": "Drill \u00d85.50 at 23.2 25.0, z 46.54 to 41.72",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "5.50 mm drill, jobber (58 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 1117.8,
@@ -145,11 +117,11 @@
     }
    ],
    "errors": [],
-   "tool_changes": 4,
+   "tool_changes": 3,
    "taps": 0,
-   "cut_min": 4.04,
+   "cut_min": 3.24,
    "rapid_min": 0.07,
-   "total_min": 4.12
+   "total_min": 3.31
   },
   {
    "setup": "FP-21_B",
@@ -194,25 +166,27 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Step floor at z -43.37 from 0.00, 30 x 32 mm",
-     "tool": 8,
-     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
-     "rpm": 6000,
-     "feed_mm_min": 1143.0,
-     "kind": "step",
-     "corner_r": null,
-     "freecad_cycle_time": "00:00:55",
-     "commands": 118,
-     "cut_min": 0.8,
+     "label": "Drill \u00d811.40 at 19.2 -16.0, z 0.00 to -6.60",
+     "tool": 21,
+     "tool_name": "11.40 mm drill, jobber (100 mm flutes)",
+     "rpm": 5260,
+     "feed_mm_min": 789.0,
+     "kind": "drill",
+     "holes": 1,
+     "thread": null,
+     "tap_depth": null,
+     "freecad_cycle_time": "00:00:04",
+     "commands": 9,
+     "cut_min": 0.01,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 0.92,
+   "cut_min": 0.13,
    "rapid_min": 0.0,
-   "total_min": 0.92
+   "total_min": 0.13
   },
   {
    "setup": "FP-21_C",
@@ -310,7 +284,10 @@
    "thread": null
   }
  ],
- "notes": [],
+ "notes": [
+  "FP-21_A: the floor at z 3.18 (30 x 32 mm) has 2576 mm3 of the piece over it (an overhang): not programmed from this side; a side setup or a design change has to make it",
+  "FP-21_B: the floor at z -43.37 (30 x 32 mm) has 2576 mm3 of the piece over it (an overhang): not programmed from this side; a side setup or a design change has to make it"
+ ],
  "stock_part": [
   -8.8,
   42.0,
@@ -322,6 +299,28 @@
  "plate": false,
  "stock": "6061 bar 1-1/2 x 2 in. (G94)",
  "lathe_holes": [],
+ "unprogrammed": [
+  {
+   "setup": "FP-21_A",
+   "z": 3.18,
+   "size": [
+    30.0,
+    32.0
+   ],
+   "overhang_mm3": 2575.6,
+   "tool": null
+  },
+  {
+   "setup": "FP-21_B",
+   "z": -43.37,
+   "size": [
+    30.0,
+    32.0
+   ],
+   "overhang_mm3": 2575.6,
+   "tool": null
+  }
+ ],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {
   "T1": {
@@ -365,16 +364,6 @@
    "edge": 50.8
   },
   "T20": {
-   "name": "11.40 mm drill, jobber (100 mm flutes)",
-   "shape": "drill",
-   "d": 11.4,
-   "rpm": 5260,
-   "mm_rev": 0.15,
-   "length": 106.0,
-   "edge": 100.0,
-   "angle": 118.0
-  },
-  "T21": {
    "name": "5.50 mm drill, jobber (58 mm flutes)",
    "shape": "drill",
    "d": 5.5,
@@ -382,6 +371,16 @@
    "mm_rev": 0.138,
    "length": 63.5,
    "edge": 57.5,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "11.40 mm drill, jobber (100 mm flutes)",
+   "shape": "drill",
+   "d": 11.4,
+   "rpm": 5260,
+   "mm_rev": 0.15,
+   "length": 106.0,
+   "edge": 100.0,
    "angle": 118.0
   }
  }

@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:13:04.109984)
+(Output Time:2026-12-12 22:47:18.231318)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -51,14 +51,14 @@ G0 Z6.500
 (finish operation: Pocket floor at z -4.00 from 0.00, 1 x 2 mm)
 (Coolant Off:Flood)
 M9
-(begin operation: TC22_Job_FP_53_D)
+(begin operation: TC21_Job_FP_53_D)
 (machine units: mm/min)
-(TC22_Job_FP_53_D) 
+(TC21_Job_FP_53_D) 
 M5
-M6 T22 
-G43 H22 
+M6 T21 
+G43 H21 
 M3 S8100 
-(finish operation: TC22_Job_FP_53_D)
+(finish operation: TC21_Job_FP_53_D)
 (begin operation: Drill Ø1.60 for M2 tap at -26.2 8.5, z 0.00 to -4.48)
 (machine units: mm/min)
 (Coolant On:Flood)

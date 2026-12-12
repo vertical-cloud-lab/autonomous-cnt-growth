@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:13:05.155554)
+(Output Time:2026-12-12 23:16:28.048803)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,14 +12,14 @@ M6 T2
 G43 H2 
 M3 S6080 
 (finish operation: TC2_Job_FP_54_A)
-(begin operation: Face top 6.00 to z -0.00)
+(begin operation: Face top 5.50 to z -0.00)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 6.00 to z -0.00) 
-G0 Z11.000 
+(Face top 5.50 to z -0.00) 
+G0 Z10.500 
 G0 X9.150 Y-3.460 
-G0 Z9.000 
+G0 Z8.500 
 G1 X9.150 Y-3.460 Z-0.000 F694.944 
 G1 X9.150 Y0.350 Z-0.000 F1389.888 
 G1 X4.850 Y0.350 Z-0.000 F1389.888 
@@ -27,9 +27,9 @@ G1 X4.850 Y-3.460 Z-0.000 F1389.888
 G1 X9.150 Y-3.460 Z-0.000 F1389.888 
 G1 X9.150 Y-12.350 Z-0.000 F1389.888 
 G1 X4.850 Y-12.350 Z-0.000 F1389.888 
-G0 Z11.000 
-G0 Z11.000 
-(finish operation: Face top 6.00 to z -0.00)
+G0 Z10.500 
+G0 Z10.500 
+(finish operation: Face top 5.50 to z -0.00)
 (Coolant Off:Flood)
 M9
 (begin operation: TC3_Job_FP_54_A)
@@ -45,8 +45,8 @@ M3 S6480
 (Coolant On:Flood)
 M8
 (Outside, adaptive, z -0.00 to -6.20) 
-G0 Z11.000 
-G0 X16.756 Y-21.191 Z11.000 
+G0 Z10.500 
+G0 X16.756 Y-21.191 Z10.500 
 G1 X16.756 Y-21.191 Z-6.000 F370.332 
 (Adaptive - depth: -6.000000) 
 G1 X16.756 Y-21.191 F740.664 
@@ -809,9 +809,9 @@ G1 X-0.617 Y3.100 F740.664
 G1 X-0.100 Y3.163 F740.664 
 G1 X13.990 Y3.167 F740.664 
 G1 X13.990 Y3.163 F740.664 
-G0 Z11.000 
-G0 Z11.000 
-G0 X16.756 Y-21.191 Z11.000 
+G0 Z10.500 
+G0 Z10.500 
+G0 X16.756 Y-21.191 Z10.500 
 G1 X16.756 Y-21.191 Z-6.200 F370.332 
 (Adaptive - depth: -6.200000) 
 G1 X16.756 Y-21.191 F740.664 
@@ -1574,8 +1574,8 @@ G1 X-0.617 Y3.100 F740.664
 G1 X-0.100 Y3.163 F740.664 
 G1 X13.990 Y3.167 F740.664 
 G1 X13.990 Y3.163 F740.664 
-G0 Z11.000 
-G0 Z11.000 
+G0 Z10.500 
+G0 Z10.500 
 (finish operation: Outside, adaptive, z -0.00 to -6.20)
 (Coolant Off:Flood)
 M9
@@ -1592,9 +1592,9 @@ M3 S6480
 (Coolant On:Flood)
 M8
 (Step floor at z -3.20 from -0.00, 2 x 14 mm) 
-G0 Z11.000 
+G0 Z10.500 
 G0 X13.000 Y-1.500 
-G0 Z9.000 
+G0 Z7.500 
 G1 X13.000 Y-1.500 Z-0.500 F82.296 
 G1 X13.000 Y-1.000 Z-0.500 F164.592 
 G1 X12.369 Y-1.000 Z-0.500 F164.592 
@@ -1777,8 +1777,8 @@ G1 X1.055 Y-1.000 Z-3.200 F164.592
 G3 X1.000 Y-1.000 Z-3.200 I-0.027 J-0.027 F164.592 
 G3 X1.000 Y-1.055 Z-3.200 I0.027 J-0.027 F164.592 
 G1 X1.055 Y-1.000 Z-3.200 F164.592 
-G0 Z11.000 
-G0 Z11.000 
+G0 Z10.500 
+G0 Z10.500 
 (finish operation: Step floor at z -3.20 from -0.00, 2 x 14 mm)
 (Coolant Off:Flood)
 M9
@@ -1787,9 +1787,9 @@ M9
 (Coolant On:Flood)
 M8
 (Step floor at z -3.20 from -0.00, 2 x 14 mm001) 
-G0 Z11.000 
+G0 Z10.500 
 G0 X13.000 Y-11.000 
-G0 Z9.000 
+G0 Z7.500 
 G1 X13.000 Y-11.000 Z-0.500 F82.296 
 G1 X13.000 Y-10.500 Z-0.500 F164.592 
 G1 X12.369 Y-10.500 Z-0.500 F164.592 
@@ -1972,8 +1972,8 @@ G1 X1.055 Y-10.500 Z-3.200 F164.592
 G3 X1.000 Y-10.500 Z-3.200 I-0.027 J-0.027 F164.592 
 G3 X1.000 Y-10.555 Z-3.200 I0.027 J-0.027 F164.592 
 G1 X1.055 Y-10.500 Z-3.200 F164.592 
-G0 Z11.000 
-G0 Z11.000 
+G0 Z10.500 
+G0 Z10.500 
 (finish operation: Step floor at z -3.20 from -0.00, 2 x 14 mm001)
 (Coolant Off:Flood)
 M9

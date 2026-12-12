@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:58.391846)
+(Output Time:2026-12-12 23:16:27.254077)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,22 +12,22 @@ M6 T2
 G43 H2 
 M3 S7600 
 (finish operation: TC2_Job_FP_42_A)
-(begin operation: Face top 9.00 to z 8.00)
+(begin operation: Face top 9.88 to z 8.00)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 9.00 to z 8.00) 
-G0 Z14.000 
+(Face top 9.88 to z 8.00) 
+G0 Z14.875 
 G0 X25.150 Y11.175 
-G0 Z12.000 
+G0 Z12.875 
 G1 X25.150 Y11.175 Z8.000 F868.680 
 G1 X25.150 Y4.825 Z8.000 F1737.360 
 G1 X4.850 Y4.825 Z8.000 F1737.360 
 G1 X4.850 Y11.175 Z8.000 F1737.360 
 G1 X25.150 Y11.175 Z8.000 F1737.360 
-G0 Z14.000 
-G0 Z14.000 
-(finish operation: Face top 9.00 to z 8.00)
+G0 Z14.875 
+G0 Z14.875 
+(finish operation: Face top 9.88 to z 8.00)
 (Coolant Off:Flood)
 M9
 (begin operation: TC3_Job_FP_42_A)
@@ -43,8 +43,8 @@ M3 S8100
 (Coolant On:Flood)
 M8
 (Outside, adaptive, z 8.00 to 0.00) 
-G0 Z14.000 
-G0 X32.756 Y-4.014 Z14.000 
+G0 Z14.875 
+G0 X32.756 Y-4.014 Z14.875 
 G1 X32.756 Y-4.014 Z2.000 F462.915 
 (Adaptive - depth: 2.000000) 
 G1 X32.756 Y-4.014 F925.830 
@@ -157,9 +157,9 @@ G1 X33.225 Y16.144 F925.830
 G1 X33.196 Y15.990 F925.830 
 G1 X33.196 Y15.990 F925.830 
 G1 X33.206 Y1.292 F925.830 
-G0 Z14.000 
-G0 Z14.000 
-G0 X32.756 Y-4.014 Z14.000 
+G0 Z14.875 
+G0 Z14.875 
+G0 X32.756 Y-4.014 Z14.875 
 G1 X32.756 Y-4.014 Z0.000 F462.915 
 (Adaptive - depth: 0.000000) 
 G1 X32.756 Y-4.014 F925.830 
@@ -272,8 +272,8 @@ G1 X33.225 Y16.144 F925.830
 G1 X33.196 Y15.990 F925.830 
 G1 X33.196 Y15.990 F925.830 
 G1 X33.206 Y1.292 F925.830 
-G0 Z14.000 
-G0 Z14.000 
+G0 Z14.875 
+G0 Z14.875 
 (finish operation: Outside, adaptive, z 8.00 to 0.00)
 (Coolant Off:Flood)
 M9

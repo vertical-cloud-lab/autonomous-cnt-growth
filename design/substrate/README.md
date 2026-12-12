@@ -203,7 +203,7 @@ catalyst square, 1 mm in from each edge. Spread across the catalyst square, by c
 | 18 mm (16 mm) | 15.6 K | 18.8 K | 4.4 K |
 | 20 mm (18 mm) | **42.7 K** (medium 39.6 K) | 33.0 K (medium 32.7 K) | 8.7 K |
 
-Coarse mesh unless marked; the medium mesh gives up to 8 % less, so the coarse numbers are on the safe side.
+Coarse mesh unless marked. In the four cases run on both meshes, the medium mesh gives 1 to 14 % less, so the coarse numbers are on the safe side.
 
 All 15 runs, and the 15 mm coupon on quartz at heater set points of 750 and 1100 C (9.0 and 5.3 K across
 the catalyst), are in [`coupon/out/trade.json`](coupon/out/trade.json). On quartz the spread passes 10 K
@@ -333,6 +333,13 @@ RUN1_PY312=/tmp/cadvenv/bin/python python3 design/substrate/thermal/coupon_field
 python3 design/substrate/throughput.py
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/substrate/cad/model.py --out design/substrate/cad/out
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/substrate/cad/render.py
+# the figure clip (the two figures, 8 s each), from design/substrate/figs/out
+ffmpeg -y -loop 1 -t 8 -i coupon_spread.png -loop 1 -t 8 -i coupon_count.png -filter_complex \
+    "[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,setsar=1,fps=24[a];[1:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,setsar=1,fps=24[b];[a][b]concat=n=2:v=1:a=0,format=yuv420p[v]" \
+    -map "[v]" -c:v libx264 -crf 20 -movflags +faststart coupon_trade.mp4
+# provenance for cad/out (move the ignored STL folders, plain STEP files and clip frames out first)
+python .claude/skills/provenance/scripts/manifest.py write design/substrate/cad/out --cmd "<the model and render commands above>" \
+    --sources design/substrate/cad/model.py design/substrate/cad/render.py
 ```
 
 Units are millimeters in the model and its exports.
