@@ -135,6 +135,7 @@ def measure(arm: str, sizes=SIZES, seed: int = 0, window_h: float | None = None,
                         maxrss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)))
         print(f"{arm} k={k} stripes={n_str}: refit {c1:.2f} s, steady {c2:.2f} s, "
               f"peak {out[-1]['maxrss_mb']:.0f} MB", flush=True)
+        print("PARTIAL " + json.dumps(dict(arm=arm, seed=seed, sizes=out, window_h=window_h)), flush=True)
     return dict(arm=arm, seed=seed, sizes=out, window_h=window_h, plan_runs=int(plan_runs) if window_h else None,
                 decisions_a_year=count_decisions(budgets, window_h, plan_runs))
 
@@ -201,17 +202,23 @@ def main(argv=None) -> int:
                     p.kill()
                     p.wait()
                     procs.remove((arm, p, t0))
-                    res["arms"][key] = dict(arm=arm, window_h=a.window, code=res["code"],
-                                            error=f"stopped after {a.timeout_min:g} wall-min",
-                                            cpu_s_before_stop=cpu, sizes_asked=list(sizes),
-                                            printed=[ln for ln in (p.stdout.read() or "").splitlines()
-                                                     if not ln.startswith("RESULT ")])
+                    lines = (p.stdout.read() or "").splitlines()
+                    part = [json.loads(ln[8:]) for ln in lines if ln.startswith("PARTIAL ")]
+                    res["arms"][key] = dict(part[-1] if part else dict(arm=arm, window_h=a.window),
+                                            code=res["code"], stopped=f"after {a.timeout_min:g} wall-min",
+                                            cpu_s_before_stop=cpu, sizes_asked=list(sizes))
+                    if not part:
+                        res["arms"][key]["error"] = "no size finished"
+                    if a.window and part:
+                        hist_d = pickle.loads(HIST.read_bytes())
+                        res["arms"][key]["decisions_a_year"] = count_decisions(hist_d["budgets"], a.window,
+                                                                               a.plan_runs)
                     DEST.write_text(json.dumps(res, indent=1) + "\n")
                 continue
             procs.remove((arm, p, t0))
             lines = (p.stdout.read() or "").splitlines()
             for ln in lines:
-                if not ln.startswith("RESULT "):
+                if not ln.startswith(("RESULT ", "PARTIAL ")):
                     print(ln, flush=True)
             got = [ln for ln in lines if ln.startswith("RESULT ")]
             if got:
