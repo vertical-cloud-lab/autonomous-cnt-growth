@@ -1,0 +1,141 @@
+{
+ "file": "out/marks/marks_still.png",
+ "size": [
+  1920,
+  1080
+ ],
+ "commit": "0808e84",
+ "library_clean": true,
+ "vendor_cad": "off",
+ "title": "Threads and makers' marks are now drawn on the library parts.",
+ "title_lines": 2,
+ "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+ "source_fits": true,
+ "panels": [
+  {
+   "ref": "mcmaster-carr/91292A125",
+   "options": [
+    "threads"
+   ],
+   "solids": 1,
+   "triangles": 26436,
+   "framed": "whole part",
+   "focus_solids": 0,
+   "whole_part_in_view": true,
+   "cut_open": "no",
+   "label": "M5 x 0.8 screw thread",
+   "kind": "threads",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 534,
+   "label_fits": true,
+   "blank": false
+  },
+  {
+   "ref": "kurt-j-lesker/HBS25028138",
+   "options": [
+    "threads"
+   ],
+   "solids": 1,
+   "triangles": 33384,
+   "framed": "whole part",
+   "focus_solids": 0,
+   "whole_part_in_view": true,
+   "cut_open": "no",
+   "label": "1/4-28 CF bolt and nut",
+   "kind": "threads",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 540,
+   "label_fits": true,
+   "blank": false
+  },
+  {
+   "ref": "swagelok/SS-400-3",
+   "options": [],
+   "solids": 1,
+   "triangles": 32814,
+   "framed": "window ((0.28, 0.72), (0.0, 1.0), (0.5, 1.0)) of the part's box",
+   "focus_solids": 0,
+   "whole_part_in_view": false,
+   "cut_open": "on the center plane normal to y",
+   "label": "7/16-20 nut, cut open",
+   "kind": "threads",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 522,
+   "label_fits": true,
+   "blank": false
+  },
+  {
+   "ref": "alicat/MC-1SLPM-D-DB9M",
+   "options": [
+    "markings"
+   ],
+   "solids": 11,
+   "triangles": 41466,
+   "framed": "the marks (logo) x 1.9",
+   "focus_solids": 2,
+   "whole_part_in_view": false,
+   "cut_open": "no",
+   "label": "Alicat logo",
+   "kind": "markings",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 252,
+   "label_fits": true,
+   "blank": false
+  },
+  {
+   "ref": "mobile-industrial-robots/mir-charge-48v",
+   "options": [
+    "markings"
+   ],
+   "solids": 7,
+   "triangles": 3320,
+   "framed": "the marks (logo) x 1.7",
+   "focus_solids": 1,
+   "whole_part_in_view": false,
+   "cut_open": "no",
+   "label": "MiR charger wordmark",
+   "kind": "markings",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 545,
+   "label_fits": true,
+   "blank": false
+  },
+  {
+   "ref": "mti/OTF-1200X-S",
+   "options": [
+    "markings"
+   ],
+   "solids": 73,
+   "triangles": 493502,
+   "framed": "the marks (label_, badge_, logo_) x 1.15",
+   "focus_solids": 18,
+   "whole_part_in_view": false,
+   "cut_open": "no",
+   "label": "MTI furnace labels",
+   "kind": "markings",
+   "panel_px": [
+    602,
+    292
+   ],
+   "label_px": 439,
+   "label_fits": true,
+   "blank": false
+  }
+ ],
+ "all_checks_pass": true
+}
