@@ -14,8 +14,8 @@ release notes).
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
   80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
-  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `tests/test_report.py`, the child 6 section of
-  `twin/PORTING.md`, and DEC-681 to DEC-688. Commits from dc0acde to 9bc3918 and the provenance commits after it.
+  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `diag_sweeps.py` (with `out/twin/diag_sweeps/`), `tests/test_report.py`, the child 6 section of
+  `twin/PORTING.md`, and DEC-681 to DEC-689. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
@@ -61,6 +61,11 @@ release notes).
     inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
     never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
     `Conventional._close_sweep` matches runs to its baseline exactly (81 sweeps, none adopted; the arm is left out).
+  - child 4's sweeps with that bug fixed (`diag_sweeps.py`: each planned run tagged with its sweep and level and
+    found by the tag, both sweep arms, 12 seeds; DEC-689): the cell with sweeps tests 1,743 forests, misses
+    held-out recipes by 1,381 % (coverage 22 %) and reaches 38 % of the maximum. The bug also hits the furnace:
+    fixed, its sweeps reach 37 % rather than 30 %, with about the same model error (530 %). The table keeps
+    child 4's code; the README gives the fixed figure beside each 30 %;
   - why seed 1 fails (`twin/report/diag_sparse.py`, under child 5's pin): the first fit, on 7 recipes, sets
     lengthscales below 1e-4 for T_s, x_C2H4 and f_He and 141 for Fe, so each run's three Fe stripes act as one
     inducing point. Child 5's jitter retry (in `twin/bench.py`, for campaign-engine rows only) gets the row through
@@ -69,7 +74,7 @@ release notes).
     and their lengthscales move, but in seed 0 water's stays at 100 to 200 from the third fit on;
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
-  table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's
+  table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-689 (DEC-685: in child 5's
   decade grid the sparse-GP qNIPV-then-EI arm takes the autonomous lab's column, since the exact-GP arm runs on ORC
   for one year only).
 - **Unsure / blocked:** whether Rob's furnace sets water (DEC-681), and which truth holds for the preheat; child 3's 510 tested a year by hand comes from
@@ -80,7 +85,7 @@ release notes).
   `design/integrated/out`, `operations/out` and `proposal/strategy/out`, the same 3 as on `claude/video-v3` at
   64f055d; none is in this branch's files.
 - **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
-  and drop this run's twin rows; child 4 to match a sweep's runs by index, child 5 or PR 70 to add jitter to the
+  and drop this run's twin rows; child 4 to match a sweep's runs by what it asked for (as `diag_sweeps.py` does with a tag), child 5 or PR 70 to add jitter to the
   sparse GP's inducing points; operations to weigh a person on call for remote resets (about 5 % more tested
   forests in the what-if, against an on-call cost the twin doesn't price); ask Rob whether the
   group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
