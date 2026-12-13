@@ -338,12 +338,17 @@ def env_lock() -> dict:
 
 
 # --------------------------------------------------------------------------------------------------- the row rerun
-VOLATILE = ("timing", "env", "code", "provenance", "made_utc", "host", "row_sha256")
+VOLATILE = ("timing", "env", "code", "provenance", "made_utc", "host", "row_sha256", "versions")
 
 
-# Fields inside a twin row that differ between identical reruns, from rows made before the bench moved them out:
-# child 1's facility summary times itself, and its seed record carries the commit and the policy object's repr.
-NESTED_VOLATILE = (("result", "wall_s"), ("seeds", "facility", "commit"), ("seeds", "facility", "policy"))
+# Fields inside a row that differ between identical reruns or only label the code and environment (the row's
+# ``code`` and ``env`` hold those): child 1's facility summary times itself and its seed record carries the commit
+# and the policy object's repr (rows made before the bench moved them out); every seed record carries the
+# INTERFACES version and package versions.
+NESTED_VOLATILE = (("result", "wall_s"), ("seeds", "facility", "commit"), ("seeds", "facility", "policy"),
+                   ("seeds", "facility", "interfaces"), ("seeds", "facility", "numpy"), ("seeds", "facility", "simpy"),
+                   ("seeds", "facility", "python"), ("seeds", "interfaces"), ("seeds", "versions"),
+                   ("seeds", "numpy"), ("seeds", "python"), ("seeds", "torch"), ("seeds", "botorch"))
 
 
 def _drop(d: dict, path: tuple) -> dict:
