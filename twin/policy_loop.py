@@ -132,7 +132,7 @@ class TwinTruthLab:
     of runs lost to faults from its own facility stream, and passes the truth its own truth stream. Campaign seed s
     plays on hidden landscape s mod 16 (child 2's truth seed: the random field, the coupon map and the seasoning), so
     12 seeds are 12 landscapes as well as 12 noise draws; the true maximum of each is child 2's oracle
-    (twin/out/oracle.json, one entry per truth seed)."""
+    (twin/out/truth/oracle.json, one entry per truth seed)."""
 
     def __init__(self, seed, truth_seed=None):
         try:
@@ -142,13 +142,14 @@ class TwinTruthLab:
                               "PYTHONPATH") from e
         self.truth_seed = int(seed) % 16 if truth_seed is None else int(truth_seed)
         self.T = T.Truth(seed=self.truth_seed)
-        self._oracle_dirs = [ROOT / "twin" / "out", Path(T.__file__).resolve().parent / "out"]
+        here, there = ROOT / "twin" / "out", Path(T.__file__).resolve().parent / "out"
+        self._oracle_dirs = [here / "truth", here, there / "truth", there]   # child 2 moved it to out/truth/
         self.rng = np.random.default_rng([seed, 4])
         self.frng = np.random.default_rng([seed, 1])
         self._max = None
 
     def files(self):
-        d = Path(self._oracle_dirs[1]).parent
+        d = Path(self._oracle_dirs[3]).parent
         return dict(truth_seed=self.truth_seed, **sha256_files(
             [d / f for f in ("truth.py", "truth_growth.py", "truth_mech.py", "noise.py", "physics.py")]
             + [q / "oracle.json" for q in self._oracle_dirs]))
@@ -157,8 +158,8 @@ class TwinTruthLab:
         return np.asarray(self.T.expected_batch(S.from_unit(np.atleast_2d(U)))["H"], float)
 
     def true_max(self):
-        """Child 2's oracle maximum of H for this landscape (twin/out/oracle.json, one entry per truth seed); a
-        single ``oracle.search`` result in ``TRUTH2_ORACLE`` is accepted for truth seed 0."""
+        """Child 2's oracle maximum of H for this landscape (twin/out/truth/oracle.json, one entry per truth seed);
+        a single ``oracle.search`` result in ``TRUTH2_ORACLE`` is accepted for truth seed 0."""
         if self._max is None:
             for p in [q / "oracle.json" for q in self._oracle_dirs]:
                 if p.exists():
