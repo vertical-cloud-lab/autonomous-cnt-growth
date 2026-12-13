@@ -49,6 +49,20 @@ POLICY = [("auto", "auto_ofat", "autonomous lab: optimizer over sweeps"),
 ARM_NAME = {"auto": "autonomous lab, qNIPV then log EI", "conv": "conventional lab, one factor at a time",
             "auto_ofat": "autonomous lab, one factor at a time", "conv_bo": "conventional lab, qNIPV then log EI",
             "conv_w": "conventional lab with water set (bubbler), one factor at a time"}
+TWIN_POLICY_NAME = {"conventional": "one factor at a time (child 4)", "nipv_then_lognei": "qNIPV then log NEI",
+                    "sparse_hybrid": "qNIPV then EI, sparse GP"}
+
+
+def arm_name(s: dict, a: str) -> str:
+    """An arm's name in the tables: this report's names, or from child 5's "<case>+<policy>" in twin mode."""
+    tw = (s.get("twin_arm_of") or {}).get(a)
+    if not tw or "+" not in tw:
+        return ARM_NAME.get(a, a)
+    case, pol = tw.split("+", 1)
+    return ("autonomous lab, " if case == "proposed" else "conventional lab, ") + TWIN_POLICY_NAME.get(
+        pol, pol.replace("_", " "))
+
+
 LAB_OF = {"auto": "autonomous", "auto_ofat": "autonomous", "conv": "conventional", "conv_bo": "conventional",
           "conv_w": "conventional"}
 
@@ -561,7 +575,7 @@ def tables_md(s) -> str:
           "| Arm | Year 1 forests | Year 1 tested | Year 2 forests | Year 2 tested | Year 5 forests | Year 5 tested |",
           "|---|---|---|---|---|---|---|"]
     for a, t in s["throughput"].items():
-        L.append(f"| {ARM_NAME.get(a, a)} | " + " | ".join(_f(t.get(f"y{y}_{k}")) for y in REPORT_YEARS
+        L.append(f"| {arm_name(s, a)} | " + " | ".join(_f(t.get(f"y{y}_{k}")) for y in REPORT_YEARS
                                                             for k in ("forests", "tested")) + " |")
     L += ["", "## 2. Dataset quality: model error against the hidden truth (median, interquartile range)", "",
           ("RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, from one exact GP fitted to "
@@ -574,7 +588,7 @@ def tables_md(s) -> str:
           "| Arm | Day 182 all | Day 365 all | Day 730 all | Day 1826 all | Day 365 furnace | Day 1826 furnace | Coverage day 365 | Coverage day 1826 |",
           "|---|---|---|---|---|---|---|---|---|"]
     for a, q in s["quality"].items():
-        L.append(f"| {ARM_NAME.get(a, a)} | " + " | ".join(
+        L.append(f"| {arm_name(s, a)} | " + " | ".join(
             _f(q.get(k), 2) for k in ("d182_rmse_logH", "d365_rmse_logH", "d730_rmse_logH", "d1826_rmse_logH",
                                       "d365_rmse_logH_furnace", "d1826_rmse_logH_furnace", "d365_cover90",
                                       "d1826_cover90")) + " |")
@@ -591,7 +605,7 @@ def tables_md(s) -> str:
             m = v["km_median"]
             cells.append((f"day {m:,.0f}" if math.isfinite(m) else f"> day {v['horizon']:,.0f}")
                          + f"; {v['hit']}/{v['n']}")
-        L.append(f"| {ARM_NAME.get(a, a)} | " + " | ".join(cells) + f" | {_f(o.get('best_y1'))} | {_f(o.get('best_y5'))} |")
+        L.append(f"| {arm_name(s, a)} | " + " | ".join(cells) + f" | {_f(o.get('best_y1'))} | {_f(o.get('best_y5'))} |")
     for title, key in (("Each lab with its own policy (conventional over autonomous)", "factors_headline"),
                        ("Like with like: the same policy in both labs (conventional over autonomous)", "factors_like"),
                        ("The policy's effect within a lab (sweeps over optimizer)", "factors_policy")):
@@ -614,7 +628,7 @@ def tables_md(s) -> str:
             if not c:
                 continue
             t = c["totals"]
-            L.append(f"| {ARM_NAME.get(a, a)} | {y} | {_usd(t.get('consumables'))} | {_usd(t.get('running'))} | "
+            L.append(f"| {arm_name(s, a)} | {y} | {_usd(t.get('consumables'))} | {_usd(t.get('running'))} | "
                      f"{_usd(t.get('labor'))} | {_usd(t.get('capital'))} | {_usd(c['per_tested'])} | "
                      f"{_usd(c['per_tested_with_capital'])} | {c['gra_equiv']:.2f} | {c['undergrad_hours']:,.0f} |")
     L.append("")

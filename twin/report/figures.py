@@ -149,10 +149,10 @@ def _prelim(s) -> str:
     if not s.get("preliminary", True):
         return ""
     ns = sorted({len(v) for v in s["seeds"].values()})
-    n = f"{ns[0]}" if len(ns) == 1 else f"{ns[0]} to {ns[-1]}"
+    n = (f"{ns[0]} seed" + ("s" if ns[0] != 1 else "")) if len(ns) == 1 else f"{ns[0]} to {ns[-1]} seeds"
     if s.get("bench"):
-        return f"child 5's twin rows (children 1, 2 and 4's modules), {n} seeds per arm; the ORC grid has not run"
-    return f"stand-in labs on the campaign run's virtual lab, {n} seeds per arm; the ORC grid has not run"
+        return f"child 5's twin rows (children 1, 2 and 4's modules), {n} per arm; the ORC grid has not run"
+    return f"stand-in labs on the campaign run's virtual lab, {n} per arm; the ORC grid has not run"
 
 
 def _usd(v, k=False):
@@ -581,7 +581,7 @@ def _twin_label(arm, r):
         lab = "Autonomous lab" if case == "proposed" else "Conventional lab"
     pol = {"conventional": "the hand-run sweeps" if arm != "conv" else "its sweeps",
            "nipv_then_lognei": "qNIPV then log NEI",
-           "sparse_hybrid": "qNIPV then EI, sparse GP"}.get(pol, pol.replace("_", " "))
+           "sparse_hybrid": "qNIPV then EI,\nsparse GP"}.get(pol, pol.replace("_", " "))
     return f"{lab},\n{pol}"
 
 
@@ -618,6 +618,8 @@ def fig_year1_arms(s, A):
         ax.set_xlabel(name, fontsize=SMALL_PT + 1)
         ax.tick_params(axis="y", length=0)
         if scale == "log":
+            lo_, hi_ = ax.get_xlim()
+            ax.set_xlim(lo_ / 1.6, hi_ * 1.6)
             ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=4))
             ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
             ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())

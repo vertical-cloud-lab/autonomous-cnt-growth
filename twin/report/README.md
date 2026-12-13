@@ -201,7 +201,7 @@ autonomous arm. There, `proposed+sparse_hybrid` takes the autonomous lab's colum
 the campaign engine's inducing-point GP, as in the stand-ins. The tables and the headline name it whenever it does,
 and it keeps its own name when exact-GP rows are present (DEC-685). An arm with fewer than 12 seeds is left out of
 every table and figure and listed in `tables.md`; `--min-seeds 1` is for format tests only. A format test on short
-runner rows of three arms (one seed and one year each, a check of the format only) ran through both scripts.
+runner rows of four arms (one seed and one year each, a check of the format only) ran through both scripts.
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
 without water control and about 2 minutes with it.
