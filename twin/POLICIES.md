@@ -134,11 +134,11 @@ CPU-hours without a window (child 5). Four things cut that on the policy side:
   and the baseline once (`surrogates.tabulate`) and scores every batch by slicing it. qLogNEI's baseline is capped
   to the 64 tested stripes with the highest posterior mean (`BASELINE_MAX`), which BoTorch then prunes as before;
   a stripe below the top 64 almost never wins the incumbent draw. At 849 stripes with 15 runs in flight, a 16-run
-  decision now takes 11 CPU-s for qLogNEI and 10 s for UCB (8 s each when nothing new has landed); the same
-  qLogNEI decision on the direct path had not finished after 12 CPU-min. With the cap open, the table picks the
-  same runs, draws the same seeds and gives the same acquisition values to round-off (1e-12 measured;
-  `test_tabulated_decision_matches_direct`). At or below 512 stripes the direct path runs as before, so the
-  committed 140-run rows (at most 420 stripes) replay unchanged.
+  decision now takes 11 CPU-s for qLogNEI and 10 s for UCB (8 s each when nothing new has landed). The same
+  qLogNEI decision on the direct path took 728 CPU-s, and the table path, cap included, picked the same 16 runs.
+  With the cap open, the table also draws the same seeds and gives the same acquisition values to round-off
+  (1e-12 measured; `test_tabulated_decision_matches_direct`). At or below 512 stripes the direct path runs as
+  before, so the committed 140-run rows (at most 420 stripes) replay unchanged.
 
 **Integration check** (a scratch merge of children 1, 2, 4 and 5, not pushed): qLogNEI ran in child 1's facility on
 child 2's truth for 4 days, with the facility ready on day 1.

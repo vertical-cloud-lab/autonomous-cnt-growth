@@ -123,19 +123,42 @@ SHORT = {"conventional": "conventional lab", "nipv_then_lognei": "qNIPV, then qL
          "sparse_qnipv": "qNIPV, sparse GP", "sparse_ei": "EI, sparse GP", "sparse_ucb": "UCB, sparse GP"}
 
 
-def declutter(fig, texts, step=6, tries=60):
-    """Nudge annotation labels down, top to bottom, until no two overlap (a simple repel for direct labels)."""
+OFFSETS = [(6, 5), (6, -16), (6, 18), (-6, 5), (-6, -16), (34, 5), (34, -16), (6, 30), (6, -28), (-6, 18),
+           (62, 5), (62, -16), (-34, 5), (-34, -16), (90, 5), (90, -16)]
+
+
+def declutter(fig, texts, marks=None):
+    """Direct labels, placed top to bottom: each at the first of a few offsets from its dot (right, below, above,
+    left, then further out; a label left of its dot is right-aligned) where it overlaps no label already placed and
+    no other arm's dot or whisker (``marks``: (label, artist) pairs, the artists of each label's own arm, which it
+    may touch), inside the axes. If no offset is clear, the offset with the least cost: a label overlapped counts
+    10, leaving the axes 5, a mark overlapped 1. A thin leader line joins a moved label to its dot."""
+    from matplotlib.text import Text
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
+    ext = lambda t: Text.get_window_extent(t, r)        # the text alone (an Annotation's extent includes its leader)
+    obstacles = [(own, ext(m) if isinstance(m, Text) else m.get_window_extent(r)) for own, m in (marks or [])]
     placed = []
     for t in sorted(texts, key=lambda t: -t.xy[1]):
-        for _ in range(tries):
-            bb = t.get_window_extent(r).expanded(1.03, 1.15)
-            if not any(bb.overlaps(q) for q in placed):
+        others = [bb for own, bb in obstacles if own is not t]
+
+        def cost(off):
+            t.xyann = off
+            t.set_ha("right" if off[0] < 0 else "left")
+            bb = ext(t).expanded(1.03, 1.15)
+            box = t.axes.get_window_extent(r)
+            outside = bb.x0 < box.x0 or bb.x1 > box.x1 or bb.y0 < box.y0 or bb.y1 > box.y1
+            return 10 * sum(bb.overlaps(q) for q in placed) + sum(bb.overlaps(q) for q in others) + 5 * outside
+        costs = []
+        for off in OFFSETS:
+            costs.append(cost(off))
+            if costs[-1] == 0:
                 break
-            dx, dy = t.xyann
-            t.xyann = (dx, dy - step)
-        placed.append(t.get_window_extent(r))
+        best = OFFSETS[int(np.argmin(costs))]
+        cost(best)
+        if getattr(t, "arrow_patch", None) is not None:
+            t.arrow_patch.set_visible(best != OFFSETS[0])
+        placed.append(ext(t))
 
 
 def place_labels(ax, items, x, gap_frac=0.05):
@@ -243,21 +266,44 @@ def figure_tradeoff(agg, path, n_runs, lab="virtual"):
     span_e = max(max(me.values()) - best_e, 1e-9)
     pick = min(front, key=lambda a: max((best_r - mr[a]) / span_r, (me[a] - best_e) / span_e))
     fig, ax = plt.subplots(figsize=(12, 8.5), dpi=200)
-    texts = []
+    color = {a: emph if a == pick else (dark if a == "conventional" else gray) for a in arms}
+    q_err = {a: np.nanpercentile(err[a], [25, 75]) for a in arms}
+    own = {}
     for a in arms:
-        c = emph if a == pick else (dark if a == "conventional" else gray)
-        q = np.nanpercentile(err[a], [25, 75]), np.nanpercentile(rec[a], [25, 75])
-        ax.plot(q[0], [mr[a]] * 2, color=c, lw=1.2, alpha=0.8)
-        ax.plot([me[a]] * 2, q[1], color=c, lw=1.2, alpha=0.8)
-        ax.plot(me[a], mr[a], "o", color=c, ms=8 if c != gray else 6)
-        texts.append(ax.annotate(SHORT.get(a, LABEL.get(a, a)), (me[a], mr[a]), xytext=(6, 5),
-                                 textcoords="offset points", color=c, fontsize=11.5 if c != gray else 10.5))
+        c = color[a]
+        lines = ax.plot(q_err[a], [mr[a]] * 2, color=c, lw=1.2, alpha=0.8)
+        lines += ax.plot([me[a]] * 2, np.nanpercentile(rec[a], [25, 75]), color=c, lw=1.2, alpha=0.8)
+        own[a] = lines + ax.plot(me[a], mr[a], "o", color=c, ms=8 if c != gray else 6)
     ax.set_xlabel("Model error on 512 held-out recipes (RMSE of ln height; lower is better)")
     ax.set_ylabel("True height of the recommended recipe (% of the tallest)")
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.set_ylim(0, 100)
-    declutter(fig, texts)
+    # gray arms whose dots sit within 30 px of each other share one stacked label, right of their whiskers
+    fig.canvas.draw()
+    disp = {a: ax.transData.transform((me[a], mr[a])) for a in arms}
+    groups = []                       # single linkage: a gray dot joins (and merges) every gray group within 30 px
+    for a in sorted(arms, key=lambda a: -mr[a]):
+        near = [g for g in groups if color[a] == gray and all(color[b] == gray for b in g)
+                and any(np.hypot(*(disp[a] - disp[b])) < 30 for b in g)]
+        merged = [b for g in near for b in g] + [a]
+        groups = [g for g in groups if g not in near] + [sorted(merged, key=lambda b: -mr[b])]
+    texts, marks = [], []
+    for g in groups:
+        if len(g) > 1:
+            x_px = max(ax.transData.transform((q_err[b][1], mr[b]))[0] for b in g) + 6 * fig.dpi / 72
+            x = ax.transData.inverted().transform((x_px, 0))[0]
+            t = ax.text(x, float(np.mean([mr[b] for b in g])), "\n".join(SHORT.get(b, LABEL.get(b, b)) for b in g),
+                        color=gray, fontsize=10.5, va="center", ha="left")
+            marks += [(None, t)] + [(None, m) for b in g for m in own[b]]
+            continue
+        a = g[0]
+        t = ax.annotate(SHORT.get(a, LABEL.get(a, a)), (me[a], mr[a]), xytext=(6, 5), textcoords="offset points",
+                        color=color[a], fontsize=11.5 if color[a] != gray else 10.5,
+                        arrowprops=dict(arrowstyle="-", color=color[a], lw=0.6, alpha=0.7, shrinkA=1, shrinkB=4))
+        texts.append(t)
+        marks += [(t, m) for m in own[a]]
+    declutter(fig, texts, marks=marks)
     n_seeds = min(len(agg[a]["seeds"]) for a in arms)
     fig.suptitle(f"After {n_runs} runs, {LABEL.get(pick, pick)} comes closest to both bests: {mr[pick]:.0f} % of the "
                  f"tallest forest (best {best_r:.0f} %),\nmodel error {me[pick]:.2f} (best {best_e:.2f})",
