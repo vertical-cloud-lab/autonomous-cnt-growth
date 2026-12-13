@@ -1169,6 +1169,9 @@ jobs:
           # encrypted ORC bundles (CLAUDE.md, ORC provenance). Read on the runner only.
           BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
           ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+          # Recipients for the age-encrypted ORC artifacts (CLAUDE.md, ORC provenance). Public keys.
+          ORC_DATA_AGE_RECIPIENT: ${{ vars.ORC_DATA_AGE_RECIPIENT }}
+          CLAUDE_TRANSCRIPT_AGE_RECIPIENT: ${{ vars.CLAUDE_TRANSCRIPT_AGE_RECIPIENT || 'age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf' }}
         with:
           claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # claude-code-action v1.0.273+ denies python, pip, node and other code-running
