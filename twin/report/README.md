@@ -151,10 +151,11 @@ the cell, and a tested forest costs $151 with capital. Seeds 4, 6 and 13 failed 
 did, so this arm has seeds 0 to 3, 5, 7 to 12 and 14.
 
 The other like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the
-cell the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
-exactly, finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted
-none, against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by their index
-would fix it (child 4).
+cell each run's recipe, as the policy records it, carries the at-line ellipsometer's measured Fe and AlOx (`entry` in
+`twin/surrogates.py`). `Conventional._close_sweep` matches runs to the sweep's levels and baseline exactly, so it
+finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted none,
+against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by what it asked for,
+rather than by the recorded recipe, would fix it (child 4).
 
 Why seed 1 failed ([`diag_sparse.py`](diag_sparse.py), a diagnostic run under child 5's pin). The first fit, on 7
 recipes, sets lengthscales below 1e-4 (on the unit cube) for T_s, x_C2H4 and f_He and 141 for Fe. The three Fe stripes
