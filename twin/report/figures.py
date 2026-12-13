@@ -151,7 +151,9 @@ def _prelim(s) -> str:
     ns = sorted({len(v) for v in s["seeds"].values()})
     n = (f"{ns[0]} seed" + ("s" if ns[0] != 1 else "")) if len(ns) == 1 else f"{ns[0]} to {ns[-1]} seeds"
     if s.get("bench"):
-        return f"child 5's twin rows (children 1, 2 and 4's modules), {n} per arm; the ORC grid has not run"
+        yrs = max(h for v in s["horizons"].values() for h in v) / 365.25
+        hz = "one year" if yrs < 1.5 else f"{yrs:.0f} years"
+        return f"child 5's twin engine (children 1, 2 and 4's modules), {hz}, {n} per arm; the ORC grid has not run"
     return f"stand-in labs on the campaign run's virtual lab, {n} per arm; the ORC grid has not run"
 
 
@@ -581,7 +583,7 @@ def _twin_label(arm, r):
         lab = "Autonomous lab" if case == "proposed" else "Conventional lab"
     pol = {"conventional": "the hand-run sweeps" if arm != "conv" else "its sweeps",
            "nipv_then_lognei": "qNIPV then log NEI",
-           "sparse_hybrid": "qNIPV then EI,\nsparse GP"}.get(pol, pol.replace("_", " "))
+           "sparse_hybrid": "qNIPV then EI,\nsparse GP", "sobol": "Sobol recipes"}.get(pol, pol.replace("_", " "))
     return f"{lab},\n{pol}"
 
 
@@ -649,7 +651,7 @@ def fig_year1_arms(s, A):
                   "Every arm at day 365; dots are medians, bars interquartile ranges over seeds; bold: each lab with "
                   "its own policy")
     bot = _footer(fig, _prelim(s))
-    fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.14, wspace=0.18)
+    fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.14, wspace=0.30)
     return _save(fig, "year1_arms.png")
 
 

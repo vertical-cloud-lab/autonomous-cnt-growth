@@ -1,7 +1,8 @@
 # Sources of the report's figures and video
 
 Every figure and the video here are **Simulation** outputs: stand-in campaigns of the two labs on the campaign run's
-virtual lab (PR 70), not measurements and not the ORC grid. Each carries a gray "SIMULATED · PRELIMINARY" tag. The
+virtual lab (PR 70), or (in `twin/fig/`) one year of child 5's twin engine run on the GitHub runner; none is a
+measurement or the ORC grid. Each carries a gray "SIMULATED · PRELIMINARY" tag. The
 video's two small pictures of the labs are **Renders** of this repo's CAD models, captioned "RENDER" in the frame.
 Hashes of every file are in [`../MANIFEST.csv`](../MANIFEST.csv) and [`MANIFEST.json`](MANIFEST.json).
 
@@ -14,6 +15,9 @@ Hashes of every file are in [`../MANIFEST.csv`](../MANIFEST.csv) and [`MANIFEST.
 | `fig/like_with_like.png` | Simulation | each lab with each policy at day 365: model error and best height | `figures.py` |
 | `fig/cost_by_category.png` | Simulation | year-2 cost by category and per tested forest (child 3's `econ.annual`) | `figures.py` |
 | `fig/labor.png` | Simulation | year-2 hours by role and by task | `figures.py` |
+| `twin/fig/year1_arms.png` | Simulation | each arm of the twin engine at day 365: tested forests, model error, coverage, best tested recipe | `figures.py` from `twin/summary.json` |
+| `twin/fig/cost_by_category.png` | Simulation | the twin's year-1 cost by category and per tested forest | `figures.py` |
+| `twin/fig/labor.png` | Simulation | the twin's year-1 hours by role and by task | `figures.py` |
 | `anim/campaign_side_by_side.mp4` | Simulation, two Render insets | one slice of each lab's model filling in over 10 years, seed 1 | `animate.py` |
 | `anim/frame_000.png`, `frame_067.png`, `frame_200.png` | Simulation, two Render insets | the video's first, middle and last frames | `animate.py` |
 

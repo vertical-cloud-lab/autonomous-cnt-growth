@@ -90,6 +90,17 @@ def test_seed_floor_leaves_out_arms_below_twelve_seeds():
     assert set(kept) == {"auto"} and short == {"conv": 11}
 
 
+def test_drop_leaves_an_arm_out_and_says_why(tmp_path):
+    import json
+    p = tmp_path / "rows.jsonl"
+    p.write_text("".join(json.dumps(_twin_row(arm, seed=s, years=1.0)) + "\n"
+                         for arm in ("conventional+conventional", "proposed+conventional") for s in range(2)))
+    s = CMP.run(bench=[p], min_seeds=2, n_boot=10, out=tmp_path / "out",
+                drop={"proposed+conventional": "a bug in the policy"})
+    assert "auto_ofat" not in s["seeds"] and s["dropped"] == {"proposed+conventional": "a bug in the policy"}
+    assert "Left out on purpose: proposed+conventional (a bug in the policy)" in (tmp_path / "out" / "tables.md").read_text()
+
+
 def test_stand_in_rows_load_and_count():
     rows = Path(__file__).resolve().parents[1] / "out" / "standin" / "rows"
     if not rows.exists():

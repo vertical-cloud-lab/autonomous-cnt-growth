@@ -1,0 +1,1179 @@
+{
+ "preliminary": true,
+ "basis": "child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the report years only (no furnace-recipe subset); a forest is any good growth and 'tested' any indented or SEM-measured one; each seed has its own true maximum; rows: twin/report/out/twin/rows/initial_twin.slice-child6.jsonl, twin/report/out/twin/rows/adhoc.slice-child6b.jsonl, twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl",
+ "H_max_um": 10676.737576406937,
+ "furnace_max_um": null,
+ "seeds": {
+  "conv": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "proposed+sobol": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "auto": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "too_few_seeds": {},
+ "min_seeds": 12,
+ "dropped": {
+  "proposed+conventional": "child 4's hand-run policy never adopts a sweep's result in the cell, because the cell records the deposited film thicknesses and the policy matches runs to its baseline exactly"
+ },
+ "horizons": {
+  "conv": [
+   365.25
+  ],
+  "proposed+sobol": [
+   365.25
+  ],
+  "auto": [
+   365.25
+  ]
+ },
+ "throughput": {
+  "conv": {
+   "y1_runs": {
+    "median": 378.0,
+    "lo": 368.0,
+    "hi": 397.0,
+    "n": 12
+   },
+   "y1_forests": {
+    "median": 378.0,
+    "lo": 368.0,
+    "hi": 397.0,
+    "n": 12
+   },
+   "y1_tested": {
+    "median": 188.0,
+    "lo": 183.0,
+    "hi": 197.5,
+    "n": 12
+   },
+   "y2_runs": null,
+   "y2_forests": null,
+   "y2_tested": null,
+   "y5_runs": null,
+   "y5_forests": null,
+   "y5_tested": null,
+   "mean5_runs": null,
+   "mean5_forests": null,
+   "mean5_tested": null,
+   "ready_day": null
+  },
+  "proposed+sobol": {
+   "y1_runs": {
+    "median": 4344.5,
+    "lo": 4076.0,
+    "hi": 4894.0,
+    "n": 12
+   },
+   "y1_forests": {
+    "median": 4206.5,
+    "lo": 3934.3,
+    "hi": 4747.4,
+    "n": 12
+   },
+   "y1_tested": {
+    "median": 4206.5,
+    "lo": 3934.3,
+    "hi": 4747.4,
+    "n": 12
+   },
+   "y2_runs": null,
+   "y2_forests": null,
+   "y2_tested": null,
+   "y5_runs": null,
+   "y5_forests": null,
+   "y5_tested": null,
+   "mean5_runs": null,
+   "mean5_forests": null,
+   "mean5_tested": null,
+   "ready_day": {
+    "median": 82.71,
+    "lo": 69.69699999999999,
+    "hi": 94.641,
+    "n": 12
+   }
+  },
+  "auto": {
+   "y1_runs": {
+    "median": 3558.5,
+    "lo": 3365.2,
+    "hi": 3887.4,
+    "n": 12
+   },
+   "y1_forests": {
+    "median": 3448.5,
+    "lo": 3265.8,
+    "hi": 3772.7000000000003,
+    "n": 12
+   },
+   "y1_tested": {
+    "median": 3448.5,
+    "lo": 3265.8,
+    "hi": 3772.7000000000003,
+    "n": 12
+   },
+   "y2_runs": null,
+   "y2_forests": null,
+   "y2_tested": null,
+   "y5_runs": null,
+   "y5_forests": null,
+   "y5_tested": null,
+   "mean5_runs": null,
+   "mean5_forests": null,
+   "mean5_tested": null,
+   "ready_day": {
+    "median": 84.21,
+    "lo": 75.483,
+    "hi": 95.444,
+    "n": 12
+   }
+  }
+ },
+ "quality": {
+  "conv": {
+   "d182_rmse_logH": null,
+   "d182_cover90": null,
+   "d182_rmse_logH_furnace": null,
+   "d182_cover90_furnace": null,
+   "d182_rel_err_forest_pct": null,
+   "d182_rel_err_forest_pct_furnace": null,
+   "d182_mean_z2": null,
+   "d365_rmse_logH": {
+    "median": 1.837697,
+    "lo": 1.7277719999999999,
+    "hi": 1.91749875,
+    "n": 12
+   },
+   "d365_cover90": {
+    "median": 0.513672,
+    "lo": 0.4228515,
+    "hi": 0.5273435,
+    "n": 12
+   },
+   "d365_rmse_logH_furnace": null,
+   "d365_cover90_furnace": null,
+   "d365_rel_err_forest_pct": null,
+   "d365_rel_err_forest_pct_furnace": null,
+   "d365_mean_z2": null,
+   "d730_rmse_logH": null,
+   "d730_cover90": null,
+   "d730_rmse_logH_furnace": null,
+   "d730_cover90_furnace": null,
+   "d730_rel_err_forest_pct": null,
+   "d730_rel_err_forest_pct_furnace": null,
+   "d730_mean_z2": null,
+   "d1826_rmse_logH": null,
+   "d1826_cover90": null,
+   "d1826_rmse_logH_furnace": null,
+   "d1826_cover90_furnace": null,
+   "d1826_rel_err_forest_pct": null,
+   "d1826_rel_err_forest_pct_furnace": null,
+   "d1826_mean_z2": null
+  },
+  "proposed+sobol": {
+   "d182_rmse_logH": null,
+   "d182_cover90": null,
+   "d182_rmse_logH_furnace": null,
+   "d182_cover90_furnace": null,
+   "d182_rel_err_forest_pct": null,
+   "d182_rel_err_forest_pct_furnace": null,
+   "d182_mean_z2": null,
+   "d365_rmse_logH": {
+    "median": 0.378828,
+    "lo": 0.3706955,
+    "hi": 0.39143075000000005,
+    "n": 12
+   },
+   "d365_cover90": {
+    "median": 0.8388675000000001,
+    "lo": 0.82617175,
+    "hi": 0.85058575,
+    "n": 12
+   },
+   "d365_rmse_logH_furnace": null,
+   "d365_cover90_furnace": null,
+   "d365_rel_err_forest_pct": null,
+   "d365_rel_err_forest_pct_furnace": null,
+   "d365_mean_z2": null,
+   "d730_rmse_logH": null,
+   "d730_cover90": null,
+   "d730_rmse_logH_furnace": null,
+   "d730_cover90_furnace": null,
+   "d730_rel_err_forest_pct": null,
+   "d730_rel_err_forest_pct_furnace": null,
+   "d730_mean_z2": null,
+   "d1826_rmse_logH": null,
+   "d1826_cover90": null,
+   "d1826_rmse_logH_furnace": null,
+   "d1826_cover90_furnace": null,
+   "d1826_rel_err_forest_pct": null,
+   "d1826_rel_err_forest_pct_furnace": null,
+   "d1826_mean_z2": null
+  },
+  "auto": {
+   "d182_rmse_logH": null,
+   "d182_cover90": null,
+   "d182_rmse_logH_furnace": null,
+   "d182_cover90_furnace": null,
+   "d182_rel_err_forest_pct": null,
+   "d182_rel_err_forest_pct_furnace": null,
+   "d182_mean_z2": null,
+   "d365_rmse_logH": {
+    "median": 0.4936935,
+    "lo": 0.454353,
+    "hi": 0.5149652499999999,
+    "n": 12
+   },
+   "d365_cover90": {
+    "median": 0.785156,
+    "lo": 0.760742,
+    "hi": 0.80712925,
+    "n": 12
+   },
+   "d365_rmse_logH_furnace": null,
+   "d365_cover90_furnace": null,
+   "d365_rel_err_forest_pct": null,
+   "d365_rel_err_forest_pct_furnace": null,
+   "d365_mean_z2": null,
+   "d730_rmse_logH": null,
+   "d730_cover90": null,
+   "d730_rmse_logH_furnace": null,
+   "d730_cover90_furnace": null,
+   "d730_rel_err_forest_pct": null,
+   "d730_rel_err_forest_pct_furnace": null,
+   "d730_mean_z2": null,
+   "d1826_rmse_logH": null,
+   "d1826_cover90": null,
+   "d1826_rmse_logH_furnace": null,
+   "d1826_cover90_furnace": null,
+   "d1826_rel_err_forest_pct": null,
+   "d1826_rel_err_forest_pct_furnace": null,
+   "d1826_mean_z2": null
+  }
+ },
+ "targets": {
+  "conv": {
+   "global_5": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_2": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_1": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "best_y1": {
+    "median": 3196.161795143643,
+    "lo": 2382.283498416432,
+    "hi": 3523.1523604679765,
+    "n": 12
+   },
+   "best_y2": null,
+   "best_y5": null
+  },
+  "proposed+sobol": {
+   "global_5": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_2": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_1": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "best_y1": {
+    "median": 4621.5109813926465,
+    "lo": 4202.093136538266,
+    "hi": 4891.282647512802,
+    "n": 12
+   },
+   "best_y2": null,
+   "best_y5": null
+  },
+  "auto": {
+   "global_5": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_2": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "global_1": {
+    "km_median": Infinity,
+    "hit": 0,
+    "n": 12,
+    "horizon": 365.25
+   },
+   "best_y1": {
+    "median": 6960.206203295015,
+    "lo": 6344.340523077028,
+    "hi": 7410.420369214159,
+    "n": 12
+   },
+   "best_y2": null,
+   "best_y5": null
+  }
+ },
+ "factors_headline": [
+  {
+   "first": "auto",
+   "second": "conv",
+   "what": "each lab with its own policy",
+   "target": "global_5",
+   "horizon_days": 365.25,
+   "factor": null,
+   "text": "too few seeds"
+  },
+  {
+   "first": "auto",
+   "second": "conv",
+   "what": "each lab with its own policy",
+   "target": "global_2",
+   "horizon_days": 365.25,
+   "factor": null,
+   "text": "too few seeds"
+  },
+  {
+   "first": "auto",
+   "second": "conv",
+   "what": "each lab with its own policy",
+   "target": "global_1",
+   "horizon_days": 365.25,
+   "factor": null,
+   "text": "too few seeds"
+  }
+ ],
+ "factors_like": [],
+ "factors_policy": [],
+ "costs": {
+  "conv": {
+   "y1": {
+    "activity": {
+     "runs": 378.0,
+     "forests": 378.0,
+     "tested": 188.0
+    },
+    "totals": {
+     "consumables": [
+      2203.448785280525,
+      3930.271409442637,
+      6248.295754207533
+     ],
+     "running": [
+      4676.962836816398,
+      12569.851683774028,
+      22776.660879717536
+     ],
+     "labor": [
+      30216.189987768663,
+      32796.356618800004,
+      41123.45988485117
+     ],
+     "capital": [
+      1770.857142857143,
+      2270.8571428571427,
+      3270.8571428571427
+     ]
+    },
+    "total_without_capital": [
+     37096.60160986558,
+     49296.47971201667,
+     70148.41651877624
+    ],
+    "total_with_capital": [
+     38867.45875272273,
+     51567.336854873814,
+     73419.27366163339
+    ],
+    "per_tested": [
+     197.32234898864672,
+     262.2153176171099,
+     373.12987509987363
+    ],
+    "per_tested_with_capital": [
+     206.74180187618472,
+     274.29434497273303,
+     390.52805139166696
+    ],
+    "per_forest": [
+     98.13915769805709,
+     130.4139674921076,
+     185.57782147824403
+    ],
+    "per_forest_with_capital": [
+     102.82396495429293,
+     136.42152607109475,
+     194.23088270273382
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      11.720472262130452,
+      20.905698986397006,
+      33.235615713869855
+     ],
+     "running": [
+      24.877461897959563,
+      66.86091321156398,
+      121.15245148785924
+     ],
+     "labor": [
+      160.72441482855672,
+      174.44870541914895,
+      218.74180789814451
+     ],
+     "capital": [
+      9.419452887537995,
+      12.079027355623099,
+      17.398176291793312
+     ]
+    },
+    "hours_by_role": {
+     "undergrad": 336.09713636363637,
+     "gra": 614.8053636363636,
+     "staff": 8.281866539274807,
+     "pi": 50.0,
+     "shop": 8.0
+    },
+    "hours_by_task": {
+     "data_review": 91.66499999999999,
+     "decisions": 99.6,
+     "hands_on": 683.55,
+     "maintenance": 57.6,
+     "stocking": 33.081866539274806,
+     "substrate_prep": 19.687500000000004,
+     "training": 32.0
+    },
+    "hours": {
+     "undergrad": {
+      "hands_on": 236.3932460136047,
+      "substrate_prep": 9.303890350031672,
+      "maintenance": 49.6,
+      "stocking": 24.8,
+      "training": 16.0
+     },
+     "gra": {
+      "hands_on": 447.1567539863953,
+      "substrate_prep": 10.383609649968331,
+      "data_review": 91.66499999999999,
+      "decisions": 49.6,
+      "training": 16.0
+     },
+     "staff": {
+      "stocking": 8.281866539274807
+     },
+     "pi": {
+      "decisions": 50.0
+     },
+     "shop": {
+      "maintenance": 8.0
+     }
+    },
+    "gra_equiv": 0.5911590034965035,
+    "undergrad_hours": 336.09713636363637,
+    "source": "child 3's twin/econ.py (annual ledger, activity scaled to this arm's counts)"
+   }
+  },
+  "proposed+sobol": {
+   "y1": {
+    "activity": {
+     "runs": 4344.5,
+     "forests": 4206.5,
+     "tested": 4206.5
+    },
+    "totals": {
+     "consumables": [
+      25586.48305420571,
+      44248.646837667286,
+      69208.5527928813
+     ],
+     "running": [
+      11182.060242437685,
+      20940.306081697563,
+      31355.2730620258
+     ],
+     "labor": [
+      23305.56528322018,
+      27579.97884672163,
+      35763.69916123166
+     ],
+     "capital": [
+      43914.63414285715,
+      56569.4125,
+      69224.19085714284
+     ]
+    },
+    "total_without_capital": [
+     60074.108579863576,
+     92768.93176608648,
+     136327.52501613877
+    ],
+    "total_with_capital": [
+     103988.74272272072,
+     149338.34426608647,
+     205551.7158732816
+    ],
+    "per_tested": [
+     14.281257239953305,
+     22.053710154781047,
+     32.4087780853771
+    ],
+    "per_tested_with_capital": [
+     24.72096582021175,
+     35.50180536457541,
+     48.86525992470738
+    ],
+    "per_forest": [
+     14.281257239953305,
+     22.053710154781047,
+     32.4087780853771
+    ],
+    "per_forest_with_capital": [
+     24.72096582021175,
+     35.50180536457541,
+     48.86525992470738
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      6.082606217569407,
+      10.519112525298297,
+      16.452764244117745
+     ],
+     "running": [
+      2.658281289061615,
+      4.978082986258781,
+      7.4540052447464165
+     ],
+     "labor": [
+      5.540369733322282,
+      6.55651464322397,
+      8.502008596512935
+     ],
+     "capital": [
+      10.439708580258445,
+      13.448095209794365,
+      16.456481839330284
+     ]
+    },
+    "hours_by_role": {
+     "undergrad": 675.261548704279,
+     "gra": 154.3802360655738,
+     "staff": 143.8299156464014,
+     "pi": 50.0,
+     "shop": 20.0
+    },
+    "hours_by_task": {
+     "data_review": 64.01658469945357,
+     "decisions": 119.02993169398908,
+     "loading": 212.02456047811566,
+     "maintenance": 322.05117138358094,
+     "stocking": 72.86129383968382,
+     "substrate_prep": 228.80706542525633,
+     "training": 24.681092896174867
+    },
+    "hours": {
+     "undergrad": {
+      "substrate_prep": 228.80706542525633,
+      "loading": 212.02456047811566,
+      "maintenance": 206.60970340199995,
+      "stocking": 15.479672950819666,
+      "training": 12.340546448087434
+     },
+     "gra": {
+      "data_review": 64.01658469945357,
+      "decisions": 69.02993169398908,
+      "maintenance": 8.993173224043717,
+      "training": 12.340546448087434
+     },
+     "staff": {
+      "stocking": 57.381620888864155,
+      "maintenance": 86.44829475753724
+     },
+     "pi": {
+      "decisions": 50.0
+     },
+     "shop": {
+      "maintenance": 20.0
+     }
+    },
+    "gra_equiv": 0.14844253467843635,
+    "undergrad_hours": 675.261548704279,
+    "source": "child 3's twin/econ.py (annual ledger, activity scaled to this arm's counts)"
+   }
+  },
+  "auto": {
+   "y1": {
+    "activity": {
+     "runs": 3558.5,
+     "forests": 3448.5,
+     "tested": 3448.5
+    },
+    "totals": {
+     "consumables": [
+      21122.93824734106,
+      36465.6461529588,
+      56966.718776767564
+     ],
+     "running": [
+      10384.008694727083,
+      19825.53130245336,
+      29919.506051116856
+     ],
+     "labor": [
+      21296.113443334812,
+      25180.087669522745,
+      32624.003853707378
+     ],
+     "capital": [
+      43914.63414285715,
+      56569.4125,
+      69224.19085714284
+     ]
+    },
+    "total_without_capital": [
+     52803.060385402954,
+     81471.2651249349,
+     119510.2286815918
+    ],
+    "total_with_capital": [
+     96717.6945282601,
+     138040.6776249349,
+     188734.41953873466
+    ],
+    "per_tested": [
+     15.311892238771337,
+     23.625131252699695,
+     34.65571369627136
+    ],
+    "per_tested_with_capital": [
+     28.046308403149222,
+     40.02919461358124,
+     54.72942425365656
+    ],
+    "per_forest": [
+     15.311892238771337,
+     23.625131252699695,
+     34.65571369627136
+    ],
+    "per_forest_with_capital": [
+     28.046308403149222,
+     40.02919461358124,
+     54.72942425365656
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      6.125253950222143,
+      10.574350051604696,
+      16.51927469240759
+     ],
+     "running": [
+      3.0111667956291384,
+      5.749030390736077,
+      8.676092808791317
+     ],
+     "labor": [
+      6.175471492920056,
+      7.301750810358922,
+      9.460346195072459
+     ],
+     "capital": [
+      12.734416164377889,
+      16.404063360881544,
+      20.07371055738519
+     ]
+    },
+    "hours_by_role": {
+     "undergrad": 576.2485458553817,
+     "gra": 153.55990819672132,
+     "staff": 126.02565080039349,
+     "pi": 50.0,
+     "shop": 20.0
+    },
+    "hours_by_task": {
+     "data_review": 63.67642076502734,
+     "decisions": 118.66312841530055,
+     "loading": 173.66541568911833,
+     "maintenance": 295.4698894251186,
+     "stocking": 62.397648552775074,
+     "substrate_prep": 187.41165664996538,
+     "training": 24.54994535519126
+    },
+    "hours": {
+     "undergrad": {
+      "substrate_prep": 187.41165664996538,
+      "loading": 173.66541568911833,
+      "maintenance": 187.49908198624334,
+      "stocking": 15.39741885245901,
+      "training": 12.27497267759563
+     },
+     "gra": {
+      "data_review": 63.67642076502734,
+      "decisions": 68.66312841530055,
+      "maintenance": 8.945386338797814,
+      "training": 12.27497267759563
+     },
+     "staff": {
+      "stocking": 47.00022970031606,
+      "maintenance": 79.02542110007744
+     },
+     "pi": {
+      "decisions": 50.0
+     },
+     "shop": {
+      "maintenance": 20.0
+     }
+    },
+    "gra_equiv": 0.14765375788146282,
+    "undergrad_hours": 576.2485458553817,
+    "source": "child 3's twin/econ.py (annual ledger, activity scaled to this arm's counts)"
+   }
+  },
+  "_econ": {
+   "path": "twin/econ.py",
+   "root": "claude/twin-econ",
+   "commit": "b96507d",
+   "sha256": "715ac88b38089dcd814e7c8de4d245988dd4cc55d63773408f53433bb1f16f2c"
+  }
+ },
+ "costs_standin": {
+  "conv": {
+   "y1": {
+    "activity": {
+     "runs": 378.0,
+     "forests": 378.0,
+     "tested": 188.0
+    },
+    "totals": {
+     "consumables": [
+      2455.6096070928093,
+      3911.37310040841,
+      5367.136593724012
+     ],
+     "running": [
+      4802.9,
+      9364.052,
+      13925.204
+     ],
+     "labor": [
+      26601.1671024505,
+      27892.769690431334,
+      29184.372278412164
+     ],
+     "capital": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "total_without_capital": [
+     33859.67670954331,
+     41168.19479083974,
+     48476.71287213617
+    ],
+    "total_with_capital": [
+     33859.67670954331,
+     41168.19479083974,
+     48476.71287213617
+    ],
+    "per_tested": [
+     180.10466334863463,
+     218.9797595257433,
+     257.854855702852
+    ],
+    "per_tested_with_capital": [
+     180.10466334863463,
+     218.9797595257433,
+     257.854855702852
+    ],
+    "per_forest": [
+     89.57586431096114,
+     108.91056822973476,
+     128.2452721485084
+    ],
+    "per_forest_with_capital": [
+     89.57586431096114,
+     108.91056822973476,
+     128.2452721485084
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      13.06175322921707,
+      20.805176066002183,
+      28.548598902787298
+     ],
+     "running": [
+      25.547340425531914,
+      49.808787234042555,
+      74.0702340425532
+     ],
+     "labor": [
+      141.49556969388564,
+      148.36579622569857,
+      155.2360227575115
+     ],
+     "capital": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "hours_by_role": {
+     "gra": 933.8091171081738,
+     "undergrad": 19.6875,
+     "staff": 0,
+     "pi": 52.0
+    },
+    "hours_by_task": {
+     "data_review": 94.5,
+     "decisions": 156.0,
+     "hands_on": 708.0,
+     "maintenance": 24.0,
+     "stocking": 22.99661710817389
+    },
+    "hours": {
+     "gra": {
+      "stocking": 3.30911710817389,
+      "maintenance": 24.0,
+      "data_review": 94.5,
+      "decisions": 104.0,
+      "hands_on": 708.0
+     },
+     "undergrad": {
+      "stocking": 19.6875
+     },
+     "staff": {},
+     "pi": {
+      "decisions": 52.0
+     }
+    },
+    "gra_equiv": 0.8978933818347825,
+    "undergrad_hours": 19.6875,
+    "source": "twin/report/cost_standin.py (stand-in for child 3's twin/econ.py)"
+   }
+  },
+  "proposed+sobol": {
+   "y1": {
+    "activity": {
+     "runs": 4344.5,
+     "forests": 4206.5,
+     "tested": 4206.5
+    },
+    "totals": {
+     "consumables": [
+      25631.16530882849,
+      41323.3347557136,
+      57015.50420259871
+     ],
+     "running": [
+      13848.0772856154,
+      20893.276386516794,
+      27938.475487418185
+     ],
+     "labor": [
+      21048.700963005555,
+      25009.27235618895,
+      28969.843749372347
+     ],
+     "capital": [
+      42918.28571428572,
+      55018.142857142855,
+      67118.0
+     ]
+    },
+    "total_without_capital": [
+     60527.94355744944,
+     87225.88349841934,
+     113923.82343938925
+    ],
+    "total_with_capital": [
+     103446.22927173515,
+     142244.0263555622,
+     181041.82343938923
+    ],
+    "per_tested": [
+     14.389146215963258,
+     20.735976108027895,
+     27.082806000092535
+    ],
+    "per_tested_with_capital": [
+     24.591995547779664,
+     33.815292132547775,
+     43.038588717315875
+    ],
+    "per_forest": [
+     14.389146215963258,
+     20.735976108027895,
+     27.082806000092535
+    ],
+    "per_forest_with_capital": [
+     24.591995547779664,
+     33.815292132547775,
+     43.038588717315875
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      6.093228410514321,
+      9.823685904127803,
+      13.554143397741285
+     ],
+     "running": [
+      3.2920663938227506,
+      4.966902742545297,
+      6.641739091267844
+     ],
+     "labor": [
+      5.0038514116261865,
+      5.945387461354796,
+      6.886923511083406
+     ],
+     "capital": [
+      10.202849331816408,
+      13.079316024519875,
+      15.955782717223345
+     ]
+    },
+    "hours_by_role": {
+     "gra": 184.16,
+     "undergrad": 726.3528090981318,
+     "staff": 138.6465588082214,
+     "pi": 52.0
+    },
+    "hours_by_task": {
+     "data_review": 53.16,
+     "decisions": 176.5,
+     "loading": 164.80226597080002,
+     "maintenance": 258.3391992823443,
+     "stocking": 368.35790265320895,
+     "training": 80.0
+    },
+    "hours": {
+     "gra": {
+      "data_review": 11.66,
+      "decisions": 124.5,
+      "training": 48.0
+     },
+     "undergrad": {
+      "stocking": 310.9762817643448,
+      "loading": 164.80226597080002,
+      "maintenance": 177.07426136298704,
+      "data_review": 41.5,
+      "training": 32.0
+     },
+     "staff": {
+      "stocking": 57.38162088886416,
+      "maintenance": 81.26493791935724
+     },
+     "pi": {
+      "decisions": 52.0
+     }
+    },
+    "gra_equiv": 0.17707692307692308,
+    "undergrad_hours": 726.3528090981318,
+    "source": "twin/report/cost_standin.py (stand-in for child 3's twin/econ.py)"
+   }
+  },
+  "auto": {
+   "y1": {
+    "activity": {
+     "runs": 3558.5,
+     "forests": 3448.5,
+     "tested": 3448.5
+    },
+    "totals": {
+     "consumables": [
+      21071.880021053326,
+      34004.720618760926,
+      46937.56121646853
+     ],
+     "running": [
+      13785.388631236576,
+      20795.482085685828,
+      27805.575540135083
+     ],
+     "labor": [
+      18949.326789936244,
+      22441.46167237815,
+      25933.596554820062
+     ],
+     "capital": [
+      42918.28571428572,
+      55018.142857142855,
+      67118.0
+     ]
+    },
+    "total_without_capital": [
+     53806.59544222614,
+     77241.6643768249,
+     100676.73331142368
+    ],
+    "total_with_capital": [
+     96724.88115651187,
+     132259.80723396776,
+     167794.73331142368
+    ],
+    "per_tested": [
+     15.602898489843742,
+     22.39862675853992,
+     29.194355027236096
+    ],
+    "per_tested_with_capital": [
+     28.048392389883098,
+     38.352851162525084,
+     48.657309935167085
+    ],
+    "per_forest": [
+     15.602898489843742,
+     22.39862675853992,
+     29.194355027236096
+    ],
+    "per_forest_with_capital": [
+     28.048392389883098,
+     38.352851162525084,
+     48.657309935167085
+    ],
+    "per_tested_by_cat": {
+     "consumables": [
+      6.11044802698371,
+      9.860728032118582,
+      13.611008037253452
+     ],
+     "running": [
+      3.9975028653723577,
+      6.030297835489583,
+      8.063092805606809
+     ],
+     "labor": [
+      5.494947597487674,
+      6.507600890931753,
+      7.520254184375833
+     ],
+     "capital": [
+      12.445493900039356,
+      15.954224403985169,
+      19.462954907930985
+     ]
+    },
+    "hours_by_role": {
+     "gra": 184.16,
+     "undergrad": 609.408876781149,
+     "staff": 126.84089872690893,
+     "pi": 52.0
+    },
+    "hours_by_task": {
+     "data_review": 53.16,
+     "decisions": 176.5,
+     "loading": 134.98650327013277,
+     "maintenance": 225.34281267032392,
+     "stocking": 302.4204595676013,
+     "training": 80.0
+    },
+    "hours": {
+     "gra": {
+      "data_review": 11.66,
+      "decisions": 124.5,
+      "training": 48.0
+     },
+     "undergrad": {
+      "stocking": 255.42022986728526,
+      "loading": 134.98650327013277,
+      "maintenance": 145.50214364373105,
+      "data_review": 41.5,
+      "training": 32.0
+     },
+     "staff": {
+      "stocking": 47.00022970031606,
+      "maintenance": 79.84066902659288
+     },
+     "pi": {
+      "decisions": 52.0
+     }
+    },
+    "gra_equiv": 0.17707692307692308,
+    "undergrad_hours": 609.408876781149,
+    "source": "twin/report/cost_standin.py (stand-in for child 3's twin/econ.py)"
+   }
+  },
+  "_econ": {
+   "root": "twin/report/cost_standin.py"
+  }
+ },
+ "standin": {
+  "conv": null,
+  "proposed+sobol": null,
+  "auto": null
+ },
+ "capital_life_years": 7.0,
+ "capital_parts_usd": [
+  300428.0,
+  469826.0
+ ],
+ "rows_dir": null,
+ "bench": [
+  "twin/report/out/twin/rows/initial_twin.slice-child6.jsonl",
+  "twin/report/out/twin/rows/adhoc.slice-child6b.jsonl",
+  "twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl"
+ ],
+ "twin_arm_of": {
+  "conv": "conventional+conventional",
+  "proposed+sobol": "proposed+sobol",
+  "auto": "proposed+sparse_hybrid"
+ }
+}

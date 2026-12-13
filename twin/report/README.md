@@ -1,8 +1,9 @@
 # The autonomous lab against the conventional lab (twin child 6, issue 72)
 
-> **PRELIMINARY.** These are stand-in campaigns run on the GitHub runner: 16 seeds per arm on the campaign run's
-> virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. Neither the ORC grid (child 5) nor
-> a learning campaign on the integrated twin (children 1 to 4) has run yet. Every figure says so in its gray tag.
+> **PRELIMINARY.** Most of this report rests on stand-in campaigns run on the GitHub runner: 16 seeds per arm on the
+> campaign run's virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. A first year on the
+> integrated twin (child 5's engine with children 1, 2 and 4's modules, three arms, 12 seeds) ran here too and has its
+> own section. The ORC grid hasn't run. Every figure says so in its gray tag.
 
 ## What is compared
 
@@ -64,6 +65,53 @@ stand-in grows about 506 times a year and tests 254, because the furnace waits w
 4's hand-run policy, which plans a week at a time, gives about the same on child 1's engine: one runner row (seed 0, a
 format test) grew 368 times and tested 183 in its first year from a day-91 start, about 490 and 245 per operating
 year.
+
+## The integrated twin's first year
+
+Child 5's twin engine runs child 4's policies on child 1's facility and child 2's truth. Its `initial_twin` rows
+weren't pushed by 02:00 UTC, so three of its arms ran here, one year and 12 seeds each, with child 5's own command and
+numerical pin at `db56787` (DEC-686; rows in [`out/twin/rows/`](out/twin/rows/)). The arms are the cell with the
+sparse-GP qNIPV-then-EI policy, the hand-run lab with child 4's weekly sweeps, and the cell on Sobol recipes as a
+reference. Both labs are ready on a day drawn from 60 to 100. Seed 1 of the sparse-GP arm failed at its first GP fit
+(the Cholesky of the inducing points' kernel matrix in `simulation/campaign/engine.py` fails at the seventh point), so
+that arm has seeds 0 and 2 to 12.
+
+| Measure | Autonomous lab (child 1's proposed case, sparse-GP policy) | Conventional lab (child 1's conventional case) |
+|---|---|---|
+| Forests grown, year 1 | 3,448 (3,266 to 3,773) | 378 (368 to 397) |
+| Tested forests, year 1 | 3,448 (3,266 to 3,773) | 188 (183 to 198) |
+| Model error over all inputs, day 365 | 64 % (58 to 67) | 528 % (463 to 580) |
+| Truths inside the 90 % interval (all inputs), day 365 | 79 % | 51 % |
+| Seeds within 5 % of the true maximum (10,677 µm, median over seeds) in one year | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
+| within 2 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
+| within 1 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
+| Best recipe tested, its true height, year 1 | 6,960 µm (65 %) | 3,196 µm (30 %) |
+| Year 1 cost, consumables (midpoint, range) | $36.5k ($21.1k to $57.0k) | $3.9k ($2.2k to $6.2k) |
+| running (power, cooling, exhaust, cylinders) | $19.8k ($10.4k to $29.9k) | $12.6k ($4.7k to $22.8k) |
+| labor | $25.2k ($21.3k to $32.6k) | $32.8k ($30.2k to $41.1k) |
+| capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | $2.3k ($1.8k to $3.3k) |
+| Per tested forest, without capital | $24 ($15 to $35) | $262 ($197 to $373) |
+| Per tested forest, with capital | $40 ($28 to $55) | $274 ($207 to $391) |
+| Labor, year 1 | 0.15 GRA-equivalents; 576 undergraduate h | 0.59 GRA-equivalents; 336 undergraduate h |
+
+![every arm at day 365](out/twin/fig/year1_arms.png)
+
+Costs and labor: [`out/twin/fig/cost_by_category.png`](out/twin/fig/cost_by_category.png) and
+[`out/twin/fig/labor.png`](out/twin/fig/labor.png); every table: [`out/twin/tables.md`](out/twin/tables.md).
+
+In its first year the cell tests 18 times as many forests as the hand-run lab, and its model misses held-out recipes
+over all inputs by 64 % against 528 %. Its best recipe reaches 65 % of the tallest forest, against 30 %; neither lab
+gets within 5 % in a year. A tested forest costs $40 against $274 with capital. The Sobol cell maps best (46 %) but
+finds less (43 % of the maximum), the same trade between mapping and optimizing as in child 5's campaign-engine grid
+below. The twin agrees with the stand-ins on throughput and cost per tested forest. On the twin the hand-run lab's
+model is worse (528 % over all inputs, against 328 %), and the cell's best recipe after a year is further from the
+maximum (65 % against 86 %).
+
+The like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the cell
+the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
+exactly, finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted
+none, against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by their index
+would fix it (child 4).
 
 ## Child 5's initial grid (cross-check on the policy)
 
@@ -151,7 +199,9 @@ year. That is 14 times as many as a group growing them by hand in a tube furnace
 nanoindenter. Each tested forest costs about $40 with the instrument's capital spread over seven years, against about
 $250 by hand. The instrument costs more each year, so the saving comes from throughput. After one year, a model
 trained on the autonomous lab's data predicts the height of held-out recipes with a typical error of about 50 %; the
-hand-run lab's data give about 155 %. On the same simulated response, a furnace that can set water finds a taller
+hand-run lab's data give about 155 %. A second simulation, built from separate models of the facility, the growth
+physics and the decision policies, gives the same picture for the first year: about 18 times as many tested forests,
+at about $40 each against about $270. On the same simulated response, a furnace that can set water finds a taller
 forest sooner than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest
 forest needs water control but neither He nor a separate preheat. On a second simulated response, fitted to published
 growth data, the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with

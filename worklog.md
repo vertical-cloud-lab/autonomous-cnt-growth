@@ -13,8 +13,8 @@ release notes).
   [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
-  80 rows, 7 figures and the video), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681
-  to DEC-685. Commits from dc0acde to 9bc3918 and the provenance commits after it.
+  80 rows, 7 figures and the video; `out/twin/` with 48 twin-engine rows, their summary and 3 figures;
+  `out/twin_truth/`), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-686. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
@@ -35,7 +35,14 @@ release notes).
   - on child 2's truth the stand-in's furnace finding doesn't hold: the furnace compared here (no He line) gets within
     5 % of the tallest forest on none of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
     bubbler a furnace reaches a median 85 %, with an He line 86 %; the rest is the separate preheat, which child
-    2's optimum sets 15 to 163 °C below the substrate.
+    2's optimum sets 15 to 163 °C below the substrate;
+  - the integrated twin's first year (child 5's engine at db56787 with its pin, run here because its rows hadn't
+    landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
+    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $274 per tested forest;
+  - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
+    inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
+    never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
+    `Conventional._close_sweep` matches runs to its baseline exactly (81 sweeps, none adopted; the arm is left out).
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
   table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's
@@ -48,7 +55,8 @@ release notes).
   class breaks ties toward the lowest level. `check_all.py` fails 11 checks, the same 11 as on `claude/video-v3`
   at 8e7774d (stale CAD, operations and strategy manifests); none is in this branch's files.
 - **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
-  (format-tested on four one-seed runner rows); ask Rob whether the
+  and drop this run's twin rows; child 4 to match a sweep's runs by index, child 5 or PR 70 to add jitter to the
+  sparse GP's inducing points; ask Rob whether the
   group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
 - **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
 

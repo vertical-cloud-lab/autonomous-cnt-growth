@@ -50,7 +50,7 @@ ARM_NAME = {"auto": "autonomous lab, qNIPV then log EI", "conv": "conventional l
             "auto_ofat": "autonomous lab, one factor at a time", "conv_bo": "conventional lab, qNIPV then log EI",
             "conv_w": "conventional lab with water set (bubbler), one factor at a time"}
 TWIN_POLICY_NAME = {"conventional": "one factor at a time (child 4)", "nipv_then_lognei": "qNIPV then log NEI",
-                    "sparse_hybrid": "qNIPV then EI, sparse GP"}
+                    "sparse_hybrid": "qNIPV then EI, sparse GP", "sobol": "Sobol recipes (space-filling)"}
 
 
 def arm_name(s: dict, a: str) -> str:
@@ -407,9 +407,19 @@ def seed_floor(A: dict, min_seeds: int = MIN_SEEDS) -> tuple[dict, dict]:
     return {a: s for a, s in A.items() if a not in short}, short
 
 
-def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None) -> dict:
-    """The summary, tables and headline table. ``bench``: child 5's twin rows (jsonl paths) instead of ``rows_dir``."""
-    A, short = seed_floor(from_bench(bench) if bench else load_rows(rows_dir), min_seeds)
+def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None, drop=None) -> dict:
+    """The summary, tables and headline table. ``bench``: child 5's twin rows (jsonl paths) instead of ``rows_dir``.
+    ``drop``: {arm or twin arm: reason}, arms left out on purpose (recorded in the summary and printed in the tables)."""
+    A = from_bench(bench) if bench else load_rows(rows_dir)
+    drop = drop or {}
+    dropped = {}
+    for a in list(A):
+        tw = next(iter(A[a].values())).get("twin_arm")
+        why = drop.get(a) or (drop.get(tw) if tw else None)
+        if why:
+            dropped[tw or a] = why
+            del A[a]
+    A, short = seed_floor(A, min_seeds)
     if not A:
         raise SystemExit(f"no arm has {min_seeds} seeds (left out: {short})")
     any_row = next(iter(next(iter(A.values())).values()))
@@ -423,6 +433,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None) ->
                if bench else
                "stand-in campaigns (twin/report/standin.py) on PR 70's campaign virtual lab; not the ORC grid"),
         H_max_um=Hmax, furnace_max_um=Hfurn, seeds=seeds, too_few_seeds=short, min_seeds=min_seeds,
+        **({"dropped": dropped} if dropped else {}),
         horizons={a: sorted({r["horizon_days"] for r in s.values()}) for a, s in A.items()},
         throughput=throughput(A), quality=quality(A), targets=targets(A, Hmax, Hfurn),
         factors_headline=factors(A, Hmax, Hfurn, HEADLINE, n_boot, min_seeds),
@@ -559,7 +570,7 @@ def headline_md(s) -> str:
 def tables_md(s) -> str:
     twin = s["basis"].startswith("child 5's twin engine")
     fm = s.get("furnace_max_um")
-    L = ["# Twin report tables (preliminary: " + ("child 5's twin rows" if twin else
+    L = ["# Twin report tables (preliminary: " + ("child 5's twin engine" if twin else
                                                  "stand-in campaigns, not the ORC grid") + ")", "",
          f"Made by `python twin/report/compare.py` from {s['basis']}. Seeds per arm: "
          + ", ".join(f"{a} {len(v)}" for a, v in s["seeds"].items())
@@ -569,7 +580,9 @@ def tables_md(s) -> str:
             "inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674)."
             if twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK else "")
          + (" Left out for having fewer than " + str(s.get("min_seeds", MIN_SEEDS)) + " seeds: "
-            + ", ".join(f"{a} ({n})" for a, n in s["too_few_seeds"].items()) + "." if s.get("too_few_seeds") else ""),
+            + ", ".join(f"{a} ({n})" for a, n in s["too_few_seeds"].items()) + "." if s.get("too_few_seeds") else "")
+         + (" Left out on purpose: " + "; ".join(f"{a} ({why})" for a, why in s["dropped"].items()) + "."
+            if s.get("dropped") else ""),
          ""]
     L += ["## 1. Throughput (median over seeds, 10th to 90th percentile)", "",
           "| Arm | Year 1 forests | Year 1 tested | Year 2 forests | Year 2 tested | Year 5 forests | Year 5 tested |",
@@ -643,6 +656,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--bench", nargs="*", default=None,
                     help="child 5's twin rows (jsonl, e.g. twin/out/bench/runs/initial_twin.jsonl) instead of --rows")
+    ap.add_argument("--drop", nargs="*", default=[], metavar="ARM=REASON",
+                    help="leave an arm out on purpose (its rows' arm or twin arm), with the reason the tables print")
     a = ap.parse_args()
-    s = run(Path(a.rows), a.boot, a.min_seeds, Path(a.out), bench=a.bench)
+    drop = dict(d.split("=", 1) if "=" in d else (d, "left out on purpose") for d in a.drop)
+    s = run(Path(a.rows), a.boot, a.min_seeds, Path(a.out), bench=a.bench, drop=drop)
     print((Path(a.out) / "tables.md").read_text())

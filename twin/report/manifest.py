@@ -52,7 +52,18 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             continue
         rel = p.relative_to(ROOT).as_posix()
         a = arm_of(p.name)
-        if a:
+        twin = "twin" in p.relative_to(OUT).parts[:1]          # out/twin/: child 5's twin engine, run here
+        if twin and p.parent.name == "rows":
+            made = ("python -m twin.bench ids <run ids> --slice child6 (child6b: sparse-GP seed 12; child6c: Sobol), "
+                    "workers 3, portable pin, GitHub runner")
+            code = "claude/twin-repro db56787 (child 5's engine with children 1, 2 and 4's modules)"
+        elif twin and p.parent.name == "fig":
+            made, code = ("python twin/report/figures.py --summary twin/report/out/twin/summary.json "
+                          "--fig twin/report/out/twin/fig", "this commit")
+        elif twin:
+            made, code = ("python twin/report/compare.py --bench <the three row files> --drop proposed+conventional=... "
+                          "(child 3's econ.annual via TWIN_ECON_ROOT)", "this commit; claude/twin-econ b96507d")
+        elif a:
             grid, commit, code_sha, cmd = GRIDS[a]
             made = f"python twin/report/{cmd} ({grid}, GitHub runner, Python 3.12, torch CPU)"
             code = f"{commit}; twin/report/standin.py sha256 {code_sha}"
