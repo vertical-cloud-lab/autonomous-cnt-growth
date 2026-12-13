@@ -339,3 +339,5 @@ def test_oracle_file_matches_the_truth():
         assert r["max"] >= eb[obj].max(), obj
         assert r["within"]["1pct"] == pytest.approx(0.99 * r["max"])
     assert len(d["seeds"]) >= 12
+    c = O.campaign_true_max(0)
+    assert c["H_max_um"] == d["seeds"]["0"]["H"]["max"] and set(c["x_star"]) == set(G.NAMES)
