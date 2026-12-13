@@ -15,13 +15,18 @@
 #   bash orc.sh fetch PLAN               ON THE RUNNER, in this repo's checkout: pack over the open connection, copy,
 #                                        unpack, fold the rows in with twin/ci/twin_slices.py fold (needs ORC_RUN_DIR,
 #                                        the session folder as the remote shell sees it, e.g. ~/cnt_hpc/runs/72-123)
+#   bash orc.sh rerun PLAN RUN_ID ...    on a compute node (the plan's CONSTRAINT), rerun rows the plan made and
+#                                        compare them bit for bit with what was staged (twin_rerun.sbatch): the check
+#                                        of BRIEF.md step 6 when ORC's CPU is not the runner's
 #
 # Where things live (CLAUDE.md, BYU supercomputer): the shared partial clone ~/autonomous-cnt-growth (never check a
 # branch out in it); this session's folder RUN_DIR = ~/cnt_hpc/runs/<thread>-<run id> with its own worktree at
 # RUN_DIR/repo (this script's checkout); a plan's jobs under RUN_DIR/twin/<plan>/jobs/job-<k>, one worktree each, at
 # the commit the plan was first submitted from; logs in RUN_DIR/logs. The environment cnt-twin is a shared install.
 # Settings from the environment: TIME (24:00:00), CPUS (4), MEM (16G), QOS (none: ORC chooses), CONSTRAINT (e.g.
-# zen3 for m12's AMD nodes), THROTTLE (most array tasks at once), HOURS (else TIME less the longest row and 15 min),
+# zen3 for m12's AMD nodes), THROTTLE (most array tasks at once), HOURS (else TIME less the longest row on ORC and
+# 15 min), ORC_FACTOR (an ORC core's time over the runner's, 1.5; the smoke job's GP check measures it), TWIN_CROSS_CPU
+# (1: accept a node of another CPU model where only torch's arithmetic differs; BRIEF.md step 2),
 # REPO (~/autonomous-cnt-growth), RUN_DIR, TWIN_ENV (cnt-twin).
 # submit is safe to repeat and is how a task that failed, was cancelled or hit its limit gets its runs done.
 
@@ -80,10 +85,12 @@ setup() {  # the pinned environment of twin-slices.yml
     rm -f "$req" "$req.notorch"
 }
 
-hours_for() {  # TIME PLAN -> twin.bench --hours: the limit less the plan's longest row (with 20 % to spare) and 15 min
+hours_for() {  # TIME PLAN -> twin.bench --hours: the limit less the plan's longest row on ORC (its runner hours times
+    # ORC_FACTOR, 1.5 until the smoke job measures it, with 20 % to spare) and 15 min: a row started later can't finish
     python3 - "$1" "$2" <<'PY'
-import json, sys
+import json, os, sys
 t, plan = sys.argv[1], json.load(open(sys.argv[2]))
+f = float(os.environ.get("ORC_FACTOR", "1.5"))
 if "-" in t:
     dd, rest = t.split("-", 1)
     p = [int(x) for x in rest.split(":")] + [0, 0]
@@ -92,7 +99,7 @@ else:
     p = [int(x) for x in t.split(":")]
     secs = p[0] * 60 if len(p) == 1 else p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
 longest = max([j.get("max_row_h", 0.0) for j in plan["jobs"]] + [0.0])
-print(f"{max(0.25, secs / 3600 - 1.2 * longest - 0.25):.2f}")
+print(f"{max(0.25, secs / 3600 - 1.2 * f * longest - 0.25):.2f}")
 PY
 }
 
@@ -218,14 +225,28 @@ fetch() {  # PLAN, on the runner
     rm -rf "$tmp"
 }
 
+rerun() {  # PLAN RUN_ID ...
+    local plan_rel="${1:-}" d
+    [ -n "$plan_rel" ] && [ $# -gt 1 ] || die "usage: orc.sh rerun twin/out/bench/plans/<plan>.json RUN_ID [RUN_ID ...]"
+    shift
+    need_run_dir
+    d="$(plan_dir "$plan_rel")"
+    [ -d "$d/jobs/job-0" ] || die "no job worktree for this plan yet: submit it first"
+    cd "$RUN_DIR"
+    echo "rerunning $# rows of $(basename "$d") on a compute node${CONSTRAINT:+ (CONSTRAINT=$CONSTRAINT)}"
+    sbatch --time="${TIME:-02:00:00}" ${QOS:+--qos="$QOS"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} \
+        --export="ALL,PLAN_DIR=$d,RERUN_IDS=$*,TWIN_ENV=$TWIN_ENV" "$HERE/twin_rerun.sbatch" | scrub
+}
+
 case "$ACTION" in
 setup) setup "${2:-}" ;;
 submit) submit "${2:-}" "${3:-}" ;;
 status) status "${2:-}" ;;
 pack) pack "${2:?usage: orc.sh pack PLAN}" ;;
 fetch) fetch "${2:?usage: orc.sh fetch PLAN}" ;;
+rerun) shift; rerun "$@" ;;
 *)
-    echo "usage: bash orc.sh {setup|submit|status|pack|fetch} ...; see the top of this file" >&2
+    echo "usage: bash orc.sh {setup|submit|status|pack|fetch|rerun} ...; see the top of this file" >&2
     exit 2
     ;;
 esac

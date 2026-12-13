@@ -178,12 +178,10 @@ def _twin_row_estimate(r: dict, years: float) -> tuple:
     return pts[-1][1] + extra, True
 
 
-def twin_estimate(arm: str, years: float) -> dict | None:
-    """CPU seconds of one twin row of ``arm`` to ``years`` (simulation plus scoring), from the arm's measured rows."""
+def _power_estimate(arm: str, years: float, rs: list) -> dict:
+    """The arm's measured rows taken to ``years`` with their own cost-a-day power law (arms with no decision cost:
+    the model-free arms and the manual lab)."""
     from twin import bench as B
-    rs = _twin_rows(arm)
-    if not rs:
-        return None
     longest = max(rs, key=lambda r: r["cfg"]["years"])["cfg"]["years"]
     use = [r for r in rs if r["cfg"]["years"] >= longest - 1e-9]       # extrapolate from the longest rows
     ests = [_twin_row_estimate(r, years) for r in use]
@@ -194,7 +192,78 @@ def twin_estimate(arm: str, years: float) -> dict | None:
     rss = max(((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in use)
     return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=any(e[1] for e in ests),
                 measured_to_years=round(longest, 3), n_rows=len(use), exponent=round(sum(exps) / len(exps), 2),
-                maxrss_mb=rss or None)
+                maxrss_mb=rss or None, calib=None, source="rows (own power law)" if any(e[1] for e in ests)
+                else "rows")
+
+
+def _base_at(day: float) -> float:
+    """CPU s of the facility's own simulation to ``day`` (the cheapest policy's rows, proposed+sobol): its measured
+    curve, and past it the last measured year's rate."""
+    rs = _twin_rows("proposed+sobol")
+    if not rs:
+        return 11.4 * day / YEAR_D
+    r = max(rs, key=lambda r: r["cfg"]["years"])
+    pts, _, end = _row_curve(r)
+    if day <= end + 1e-6:
+        prev = (0.0, 0.0)
+        for d, s in pts:
+            if d >= day:
+                d0, s0 = prev
+                return s0 + (s - s0) * (day - d0) / max(d - d0, 1e-9)
+            prev = (d, s)
+        return pts[-1][1]
+    lo = [p for p in pts if p[0] <= end - YEAR_D + 1.0] or pts[:1]
+    rate = (pts[-1][1] - lo[-1][1]) / max(pts[-1][0] - lo[-1][0], 1e-9)
+    return pts[-1][1] + rate * (day - end)
+
+
+def _dc_key(arm: str) -> str | None:
+    case, pol = arm.split("+", 1)
+    return pol if case == "proposed" else None
+
+
+def twin_estimate(arm: str, years: float) -> dict | None:
+    """CPU seconds of one twin row of ``arm`` to ``years`` (simulation plus scoring).
+
+    Model-based arms of the autonomous cell (those with a decision cost in decision_cost.json): the facility's own
+    simulation (``_base_at``), plus the policy's CPU seconds, plus the scoring. The policy's part is measured inside
+    the facility up to the arm's longest committed row (H), and past H it follows the decision-cost model (the steady
+    cost of a plan at the data's size, measured to 87,000 stripes on a ten-year history, times the decisions an
+    operating day, plus the refits) scaled by the arm's calibration: its measured policy seconds to H over the model's
+    (``calib``; below 1 when the facility often asks for a plan with nothing new to learn, which child 4's policies
+    answer without a refit). An arm with no row is the model alone (``calib`` None). Other arms: ``_power_estimate``."""
+    from twin import bench as B
+    rs = _twin_rows(arm)
+    key = _dc_key(arm)
+    if key is None or dc_policy(key, years) is None:
+        return _power_estimate(arm, years, rs) if rs else None
+    n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
+    score = n_rep * _score_cost("proposed")
+    dcp = dc_policy(key, years)
+    if rs:
+        H = max(r["cfg"]["years"] for r in rs)
+        use = [r for r in rs if r["cfg"]["years"] >= H - 1e-9]
+        meas = sum(max(r["timing"]["sim_cpu_s"] - _base_at(H * YEAR_D), 0.0) for r in use) / len(use)
+        rss = max(((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in use)
+        if years <= H + 1e-9:
+            sim = sum(_twin_row_estimate(r, years)[0] for r in use) / len(use)
+            return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=False,
+                        measured_to_years=round(H, 3), n_rows=len(use), exponent=dcp["exponent"],
+                        maxrss_mb=rss or None, calib=None, source="rows")
+        dH = dc_policy(key, H)["cpu_s"]
+        calib = meas / dH if dH > 0 else 1.0
+        policy = meas + calib * (dcp["cpu_s"] - dH)
+        src = f"rows to {H * YEAR_D:.0f} d, then decision_cost x {calib:.2f}"
+    else:
+        H, use, rss, calib = 0.0, [], 0.0, None
+        policy = dcp["cpu_s"]
+        src = "decision_cost only (no row: uncalibrated)"
+    sim = _base_at(years * YEAR_D) + policy
+    return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=True,
+                measured_to_years=round(H, 3), n_rows=len(use), exponent=dcp["exponent"],
+                maxrss_mb=max(rss, dcp.get("maxrss_mb") or 0.0) or None, calib=None if calib is None
+                else round(calib, 3), source=src, decisions=dcp["decisions"], stripes_end=dcp["stripes_end"],
+                cost_per_decision_end_s=dcp["cost_per_decision_end_s"], measured_to_stripes=dcp["measured_to_stripes"])
 
 
 # ------------------------------------------------------------------- twin arms too slow for a row here
@@ -253,10 +322,11 @@ def _last_exponent(sz):
     return min(max(math.log(max(c1, 1e-9) / max(c0, 1e-9)) / math.log(n1 / n0), 0.0), 3.0) if n1 > n0 else 0.0
 
 
-def dc_estimate(arm: str, years: float) -> dict | None:
-    """CPU seconds of one row of ``proposed+<arm>`` to ``years`` from decision_cost.json: the steady cost a decision
-    (``_cost_at``) summed over the decisions of the measured one-year history (its decisions and stripes an operating
-    day held after year one), plus a refit at every 20 % of growth, the facility's own simulation and the scoring."""
+def dc_policy(arm: str, years: float) -> dict | None:
+    """The policy's CPU seconds in a row of ``proposed+<arm>`` to ``years``, from decision_cost.json: the steady cost
+    of a decision (``_cost_at``) summed over the decisions the measured history makes an operating day (with the
+    window, its plans: ``count_decisions`` on the facility's recorded asks), as the stripes grow at the history's
+    rate, plus a refit at every 20 % of growth. No facility and no scoring (``twin_estimate`` adds both)."""
     d = _dc()
     if not d or arm not in d.get("arms", {}) or not d["arms"][arm].get("sizes"):
         return None
@@ -274,19 +344,15 @@ def dc_estimate(arm: str, years: float) -> dict | None:
     steady = sum(_cost_at(sz, r_str * (i + 0.5) * dt) * r_dec * dt for i in range(steps))
     n_end = r_str * D
     n0 = max(sz[0]["stripes"], 21)
-    refits = max(math.log(max(n_end, n0) / n0) / math.log(1.2), 0.0) + 1.0
+    refits = (max(math.log(max(n_end, n0) / n0) / math.log(1.2), 0.0) + 1.0) if D > 0 else 0.0
     extra = [max(x["refit_cpu_s"] - x["steady_cpu_s"], 0.0) for x in sz]
     refit = refits * max(extra)
-    sim = 11.4 * years                                       # the facility itself (measured, proposed+sobol)
-    from twin import bench as B
-    n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
-    score = n_rep * _score_cost("proposed")
     peak = max(x.get("maxrss_mb") or 0.0 for x in sz)
-    return dict(cpu_s=steady + refit + sim + score, steady_cpu_s=steady, refit_cpu_s=refit,
+    return dict(cpu_s=steady + refit, steady_cpu_s=steady, refit_cpu_s=refit,
                 exponent=round(_last_exponent(sz), 2), decisions=round(r_dec * D), stripes_end=round(n_end),
                 measured_to_stripes=max(x["stripes"] for x in sz),
                 cost_per_decision_end_s=round(_cost_at(sz, n_end), 2),
-                extrapolated=n_end > max(x["stripes"] for x in sz) * 1.05, maxrss_mb_at_measured=peak or None)
+                extrapolated=n_end > max(x["stripes"] for x in sz) * 1.05, maxrss_mb=peak or None)
 
 
 # ------------------------------------------------------------------------------------------------- one row
@@ -294,11 +360,6 @@ def estimate(c: dict, tm=None) -> float | None:
     """Expected runner seconds of a row (any engine); None when the arm has no measured row or decision cost."""
     if c["engine"] == "twin":
         e = twin_estimate(c["arm"], c["years"])
-        if e is None or e.get("measured_to_years", 0) < 0.9:
-            case, pol = c["arm"].split("+", 1)
-            de = dc_estimate(pol, c["years"]) if case == "proposed" else None
-            if de is not None:
-                return de["cpu_s"]
         return None if e is None else e["cpu_s"]
     return _c70_estimate(c)
 
@@ -324,55 +385,92 @@ GRIDS = {
 }
 
 
+# The ORC plans of twin/orc/BRIEF.md, in the order they are submitted: (order, tier, plan, experiments, what).
+# Tier 1 is what the comparison needs; tier 2 only if Sterling's comment asks for it.
+ORC_PLANS = (
+    (1, 1, "twin-window-1y", ("initial_twin_window",),
+     "the model-based arms with child 4's daily plan (three sparse GPs, qNIPV and UCB), one year, 12 seeds"),
+    (2, 1, "twin-decade", ("full_twin",),
+     "the cheap arms and the sparse-GP arms with the daily plan, ten years (reports at 1, 2, 5 and 10), 16 seeds"),
+    (3, 1, "c70-decade", ("full",), "the campaign engine's seven arms, ten years, 16 seeds"),
+    (4, 2, "twin-gp-decade", ("full_twin_gp",), "the exact-GP qNIPV and UCB with the daily plan, ten years, 16 seeds"),
+    (5, 2, "twin-gp-asis-1y", ("initial_twin_gp",),
+     "qNIPV as written (a decision at every ask: what the daily plan costs in quality), one year, 12 seeds"),
+)
+SMOKE_PLAN = ("orc-smoke", ("tiny", "smoke_orc"))
+JOBS_AT_ONCE = 25
+
+
+def _plan_settings(longest_orc_h: float, peak_mb: float) -> dict:
+    """A plan's Slurm settings: TIME covers the longest row on ORC with a fifth more and half an hour, in whole hours;
+    MEM covers four rows at their peak with a quarter more, in 8 GB steps, at least 16 GB."""
+    h = max(1, math.ceil(longest_orc_h * 1.2 + 0.5))
+    time_s = f"{h // 24}-{h % 24:02d}:00:00" if h >= 24 else f"{h:02d}:00:00"
+    mem = max(16, 8 * math.ceil(JOB_CPUS * (peak_mb or 1000.0) * 1.25 / 1024.0 / 8))
+    return dict(time_h=h, time=time_s, mem_gb=mem, hours_runner=round(h / ORC_FACTOR, 2))
+
+
+def plan_rows(experiments) -> list:
+    """(config, runner seconds or None) of every run of the experiments without a committed row."""
+    from twin import bench as B
+    have = B.rows()
+    out = []
+    for n in experiments:
+        for c in B.cfgs_of(n):
+            if B.run_id(c) not in have:
+                out.append((c, estimate(c)))
+    return out
+
+
+def _peak(c: dict) -> float:
+    if c["engine"] == "twin":
+        e = twin_estimate(c["arm"], c["years"])
+        return (e or {}).get("maxrss_mb") or 0.0
+    from twin import bench as B
+    v = [((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in B.rows().values()
+         if r["cfg"]["engine"] == c["engine"] and r["cfg"]["arm"] == c["arm"]]
+    return max(v) if v else 0.0
+
+
 def table() -> dict:
     from twin import bench as B
-    out = dict(orc_factor=ORC_FACTOR, job_cpus=JOB_CPUS, arms={}, grids={}, experiments={})
+    out = dict(orc_factor=ORC_FACTOR, job_cpus=JOB_CPUS, jobs_at_once=JOBS_AT_ONCE, arms={}, grids={},
+               experiments={}, plans={}, tiers={})
     for arm in B.TWIN_ARMS + B.TWIN_SPARSE_WINDOW + B.TWIN_GP_WINDOW:
         row = {}
         for y in (1.0, 2.0, 5.0, 10.0):
             e = twin_estimate(arm, y)
             row[f"{int(y)}y"] = None if e is None else dict(cpu_h=round(e["cpu_s"] / 3600.0, 4),
                                                             extrapolated=e["extrapolated"])
-        e1 = twin_estimate(arm, 1.0)
-        row["measured_to_years"] = e1["measured_to_years"] if e1 else None
-        row["exponent"] = e1["exponent"] if e1 else None
-        row["maxrss_mb"] = e1["maxrss_mb"] if e1 else None
-        row["n_rows"] = e1["n_rows"] if e1 else 0
-        if e1 is None or e1["measured_to_years"] < 0.9:          # from the decision costs instead
-            case, pol = arm.split("+", 1)
-            if case == "proposed" and dc_estimate(pol, 1.0) is not None:
-                for y in (1.0, 2.0, 5.0, 10.0):
-                    de = dc_estimate(pol, y)
-                    row[f"{int(y)}y"] = dict(cpu_h=round(de["cpu_s"] / 3600.0, 4), extrapolated=de["extrapolated"])
-                de = dc_estimate(pol, 1.0)
-                row.update(source="decision_cost.json", exponent=de["exponent"],
-                           maxrss_mb=de["maxrss_mb_at_measured"], measured_to_stripes=de["measured_to_stripes"],
-                           stripes_1y=de["stripes_end"], stripes_10y=dc_estimate(pol, 10.0)["stripes_end"])
+        e10 = twin_estimate(arm, 10.0) or {}
+        for k in ("measured_to_years", "exponent", "maxrss_mb", "n_rows", "calib", "source", "stripes_end",
+                  "cost_per_decision_end_s", "measured_to_stripes", "decisions"):
+            row[k] = e10.get(k)
         out["arms"]["twin:" + arm] = row
     for arm in B.C70_ARMS:
         row = {}
         _, longest = _arm_curve("campaign70", arm)
         for y in (1.0, 2.0, 5.0, 10.0):
-            s = _c70_estimate(B.cfg("campaign70", arm, 0, y))
-            row[f"{int(y)}y"] = None if s is None else dict(cpu_h=round(s / 3600.0, 4),
-                                                            extrapolated=y > longest + 1e-9)
+            sec = _c70_estimate(B.cfg("campaign70", arm, 0, y))
+            row[f"{int(y)}y"] = None if sec is None else dict(cpu_h=round(sec / 3600.0, 4),
+                                                              extrapolated=y > longest + 1e-9)
         row["measured_to_years"] = longest
         out["arms"]["c70:" + arm] = row
     for g, (engine, seeds, horizons, set_name) in GRIDS.items():
         arms = tuple(getattr(B, set_name))
         tot, longest, missing, by_arm = 0.0, 0.0, [], {}
         for a in arms:
-            s = 0.0
+            sec = 0.0
             for y in horizons:
                 v = estimate(B.cfg(engine, a, 0, y))
                 if v is None:
                     missing.append(a)
                     break
-                s += v
+                sec += v
                 longest = max(longest, v)
             else:
-                by_arm[a] = round(seeds * s / 3600.0, 2)
-                tot += seeds * s
+                by_arm[a] = round(seeds * sec / 3600.0, 2)
+                tot += seeds * sec
         runner_h = tot / 3600.0
         orc_h = runner_h * ORC_FACTOR
         out["grids"][g] = dict(engine=engine, arms=set_name, seeds=seeds, horizons=horizons,
@@ -383,6 +481,36 @@ def table() -> dict:
                                wall_h_with_jobs={str(n): round(max(orc_h / (JOB_CPUS * n),
                                                                    longest * ORC_FACTOR / 3600.0), 1)
                                                  for n in (10, 25, 50)})
+    for order, tier, name, exps, what in ((0, 0, SMOKE_PLAN[0], SMOKE_PLAN[1], "the smoke test"),) + ORC_PLANS:
+        pr = plan_rows(exps)
+        secs = [v for _, v in pr if v is not None]
+        runner_h = sum(secs) / 3600.0
+        longest = max(secs) / 3600.0 if secs else 0.0
+        peak = max([_peak(c) for c, _ in pr] + [0.0])
+        st = _plan_settings(longest * ORC_FACTOR, peak)
+        by_arm = {}
+        for c, v in pr:
+            a = by_arm.setdefault(c["arm"], dict(rows=0, runner_core_h=0.0, row_runner_h=0.0))
+            a["rows"] += 1
+            a["runner_core_h"] = round(a["runner_core_h"] + (v or 0.0) / 3600.0, 3)
+            a["row_runner_h"] = round(max(a["row_runner_h"], (v or 0.0) / 3600.0), 3)
+        orc_h = runner_h * ORC_FACTOR
+        out["plans"][name] = dict(order=order, tier=tier, experiments=list(exps), what=what, rows=len(pr),
+                                  rows_without_estimate=sum(1 for _, v in pr if v is None),
+                                  runner_core_h=round(runner_h, 2), orc_core_h=round(orc_h, 1),
+                                  longest_row_runner_h=round(longest, 2),
+                                  longest_row_orc_h=round(longest * ORC_FACTOR, 2), peak_row_mb=round(peak),
+                                  wall_h_25=round(max(orc_h / (JOB_CPUS * JOBS_AT_ONCE), longest * ORC_FACTOR), 1),
+                                  by_arm=by_arm, **st)
+    for tier in (1, 2):
+        ps = [d for d in out["plans"].values() if d["tier"] == tier]
+        orc_h = sum(d["orc_core_h"] for d in ps)
+        longest = max([d["longest_row_orc_h"] for d in ps] + [0.0])
+        out["tiers"][str(tier)] = dict(plans=[n for n, d in out["plans"].items() if d["tier"] == tier],
+                                       rows=sum(d["rows"] for d in ps), orc_core_h=round(orc_h, 1),
+                                       runner_core_h=round(sum(d["runner_core_h"] for d in ps), 1),
+                                       longest_row_orc_h=round(longest, 2),
+                                       wall_h_25=round(max(orc_h / (JOB_CPUS * JOBS_AT_ONCE), longest), 1))
     for name, e in B.EXPERIMENTS.items():
         try:
             cs = B.cfgs_of(name)
@@ -390,8 +518,8 @@ def table() -> dict:
             continue
         have = B.rows()
         secs = [estimate(c) for c in cs]
-        left = [s for c, s in zip(cs, secs) if B.run_id(c) not in have]
-        known = [s for s in secs if s is not None]
+        left = [sec for c, sec in zip(cs, secs) if B.run_id(c) not in have]
+        known = [sec for sec in secs if sec is not None]
         out["experiments"][name] = dict(engine=e["engine"], rows=len(cs), rows_made=len(cs) - len(left),
                                         years=round(e["years"], 4),
                                         runner_core_h=round(sum(known) / 3600.0, 2) if known else None,
@@ -407,30 +535,43 @@ def write() -> str:
     from twin import bench as B
     t = table()
     L = ["# Sizing the CNT twin's grids", "",
-         "Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/runs/`); the model is in "
-         "`twin/sizing.py`'s docstring. Everything is simulated. Hours are CPU core-hours (one thread a row); "
-         f"ORC hours are the runner's times {ORC_FACTOR} (a planning factor the smoke job's GP check replaces). "
-         "No grid needs a GPU (see the docstring).", "",
-         "## The grids", "",
-         "| Grid | Engine | Arms | Seeds | Horizons (years) | Rows | Runner core-h | ORC core-h | GPU-h | Longest row on ORC "
-         "(h) | Wall on ORC with 10 / 25 / 50 four-core jobs (h) | Arms without a measured row |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/runs/`) and the decision costs "
+         "(`twin/out/bench/decision_cost*.json`); the model is in `twin/sizing.py` (`twin_estimate`). Everything is "
+         "simulated. Hours are CPU core-hours (one thread a row); ORC hours are the runner's times "
+         f"{ORC_FACTOR} (a planning factor the smoke job's GP check replaces). No grid needs a GPU.", "",
+         "## The ORC plans (what twin/orc/BRIEF.md submits; rows already committed are left out)", "",
+         "| Order | Tier | Plan | Rows | Runner core-h | ORC core-h | Longest row on ORC (h) | Wall with 25 jobs (h) "
+         "| TIME | MEM | Peak a row (MB) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for n, d in sorted(t["plans"].items(), key=lambda kv: kv[1]["order"]):
+        L.append(f"| {d['order'] or 'smoke'} | {d['tier'] or ''} | {n} | {d['rows']} | {_f(d['runner_core_h'])} | "
+                 f"{_f(d['orc_core_h'])} | {_f(d['longest_row_orc_h'], 2)} | {_f(d['wall_h_25'])} | {d['time']} | "
+                 f"{d['mem_gb']}G | {d['peak_row_mb']:,} |")
+    for k, d in t["tiers"].items():
+        L.append(f"| tier {k} | | {', '.join(d['plans'])} | {d['rows']} | {_f(d['runner_core_h'])} | "
+                 f"{_f(d['orc_core_h'])} | {_f(d['longest_row_orc_h'], 2)} | {_f(d['wall_h_25'])} | | | |")
+    L += ["", "## The grids (every row, made or not)", "",
+          "| Grid | Engine | Arms | Seeds | Horizons (years) | Rows | Runner core-h | ORC core-h | GPU-h | Longest row on ORC "
+          "(h) | Wall on ORC with 10 / 25 / 50 four-core jobs (h) | Arms without an estimate |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for g, d in t["grids"].items():
         w = d["wall_h_with_jobs"]
         L.append(f"| {g} | {d['engine']} | `{d['arms']}` | {d['seeds']} | {', '.join(f'{h:g}' for h in d['horizons'])} | "
                  f"{d['rows']} | "
                  f"{_f(d['runner_core_h'])} | {_f(d['orc_core_h'])} | 0 | {_f(d['longest_row_orc_h'], 2)} | "
                  f"{w['10']} / {w['25']} / {w['50']} | {', '.join(d['arms_without_rows']) or 'none'} |")
-    L += ["", "## One row, by arm (runner CPU-hours; * extrapolated past the measured horizon)", "",
-          "| Arm | 1 year | 2 years | 5 years | 10 years | Measured to (years) | Cost-a-day exponent | Peak memory (MB) |"
-          " Rows |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "## One row, by arm (runner CPU-hours; * past the measured horizon)", "",
+          "| Arm | 1 year | 2 years | 5 years | 10 years | Measured to (years) | Rows | Calibration | Basis | "
+          "Plan at ten years (s) | Stripes at ten years | Peak memory (MB) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for a, d in t["arms"].items():
         cells = []
         for k in ("1y", "2y", "5y", "10y"):
             v = d.get(k)
             cells.append("n/a" if v is None else f"{v['cpu_h']:.3f}{'*' if v['extrapolated'] else ''}")
-        L.append(f"| {a} | " + " | ".join(cells) + f" | {d.get('measured_to_years')} | {d.get('exponent', '')} | "
-                 f"{d.get('maxrss_mb') or ''} | {d.get('n_rows', '')} |")
+        L.append(f"| {a} | " + " | ".join(cells) + f" | {d.get('measured_to_years')} | {d.get('n_rows') or ''} | "
+                 f"{d.get('calib') if d.get('calib') is not None else ''} | {d.get('source') or ''} | "
+                 f"{d.get('cost_per_decision_end_s') or ''} | {_f(d.get('stripes_end'), 0) if d.get('stripes_end') else ''} | "
+                 f"{_f(d.get('maxrss_mb'), 0) if d.get('maxrss_mb') else ''} |")
     L += ["", "## Experiments in `twin/bench.py`", "",
           "| Experiment | Engine | Rows | Made | Years | Runner core-h (all rows) | Rows without an estimate |",
           "|---|---|---|---|---|---|---|"]

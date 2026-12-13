@@ -114,6 +114,26 @@ def test_first_diff():
     assert R.stable({"timing": 1, "env": 2, "x": 3}) == {"x": 3}
 
 
+def test_gpcheck_accepts_another_cpu_only_when_asked_and_only_for_torch():
+    """byu-vcl's rule stays the default; --cross-cpu accepts a node of another CPU model where nothing but torch's
+    arithmetic differs (twin/out/checks/cross_cpu/README.md: AMD EPYC and Intel Xeon differ there under the pin)."""
+    from twin import gpcheck as G
+    def check(cpu="Intel(R) Xeon(R) 6975P-C", ref="AMD EPYC 9V45", differ=("torch_blas", "torch_math", "gp_fit"),
+              runs_ok=False, versions=None):
+        groups = ("numpy_math", "numpy_blas", "scipy", "torch_math", "torch_blas", "gp_fit", "virtual_lab")
+        return dict(pin="portable", problems=[], env=dict(cpu=cpu), reference_cpu=ref,
+                    comparison=dict(match=False, probe={g: g not in differ for g in groups},
+                                    runs={f"r{i}": runs_ok for i in range(3)}, versions_differ=versions or {}))
+    assert G.accept(check())[0] is False                                  # strict: the runs differ
+    ok, msg = G.accept(check(), cross_cpu=True)
+    assert ok and msg.startswith("cross-CPU")
+    assert G.accept(check(differ=("torch_blas",), runs_ok=True))[0] is True   # byu-vcl's own case
+    assert G.accept(check(differ=("scipy", "torch_blas")), cross_cpu=True)[0] is False
+    assert G.accept(check(ref="Intel(R) Xeon(R) 6975P-C"), cross_cpu=True)[0] is False   # same CPU: must replay
+    assert G.accept(check(versions={"torch": ["2.15.0", "2.14.1"]}), cross_cpu=True)[0] is False
+    assert G.accept(dict(check(), problems=["MKL_CBWR unset"]), cross_cpu=True)[0] is False
+
+
 # ---------------------------------------------------------------------------------------------- committed rows
 def test_gpcheck_reference_names_the_committed_rows():
     ref = json.loads((ROOT / "twin" / "out" / "checks" / "gpcheck.json").read_text())

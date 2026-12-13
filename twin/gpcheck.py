@@ -10,6 +10,8 @@ Ported from byu-vcl's ``vertical-lab/twin/gpcheck6.py`` (round 6, branch claude/
     python -m twin.gpcheck probe            # the kernel probe only (seconds), compared with the reference
     python -m twin.gpcheck accept FILE      # after exit 1: exit 0 if only torch's BLAS or math probe groups differ
                                             # and every run matches (byu-vcl's rule for its slices)
+    python -m twin.gpcheck accept FILE --cross-cpu   # also a node of another CPU model where only torch's
+                                            # arithmetic differs (its runs may differ: rows replay on its own model)
 
 Two parts, each in a fresh interpreter started with the pin's environment and nothing else that could steer the
 libraries (``MKL_*``, ``OPENBLAS_*``, ``NPY_*``, ``ATEN_*``, ``ONEDNN_*``, ``OMP_*`` dropped first):
@@ -201,19 +203,35 @@ def compare(got: dict, ref: dict) -> dict:
                 probe=probe, runs=runs, versions_differ=vd)
 
 
-def accept(d: dict) -> tuple:
+# torch's arithmetic: MKL's BLAS and vector math inside torch, and the BoTorch fit built on them. On a CPU of another
+# vendor these differ in the last bits under the portable pin (twin/out/checks/cross_cpu/README.md: an Intel Xeon
+# 6975P-C against AMD EPYC 9V45 and 7763), and a GP campaign's fits, then its decisions, follow.
+TORCH_GROUPS = {"torch_blas", "torch_math", "gp_fit"}
+
+
+def accept(d: dict, cross_cpu: bool = False) -> tuple:
     """byu-vcl's rule: a check that differs only in torch's BLAS or math probe groups, with every run identical, is
-    accepted (the runs, which are what rows are made of, agree bit for bit)."""
+    accepted (the runs, which are what rows are made of, agree bit for bit).
+
+    With ``cross_cpu`` (``accept FILE --cross-cpu``; twin/orc/twin_slices.sbatch passes it when TWIN_CROSS_CPU=1),
+    also a node whose CPU model is not the reference's and where nothing but torch's arithmetic differs (numpy, scipy,
+    OpenBLAS and the virtual lab all match): its runs may differ, so its rows replay bit for bit on its own CPU model
+    and not on the reference's. The verdict says so, and the job's gpcheck.json keeps it."""
     c = d.get("comparison") or {}
     if c.get("match"):
         return True, "match"
     bad_probe = sorted(k for k, v in (c.get("probe") or {}).items() if v is not True)
     bad_runs = sorted(k for k, v in (c.get("runs") or {}).items() if v is not True)
-    ok = (d.get("pin") == "portable" and not d.get("problems") and not c.get("versions_differ")
-          and len(c.get("runs") or {}) >= 3 and not bad_runs and bad_probe
-          and set(bad_probe) <= {"torch_blas", "torch_math"})
+    base = (d.get("pin") == "portable" and not d.get("problems") and not c.get("versions_differ")
+            and len(c.get("runs") or {}) >= 3 and not d.get("probe_error"))
+    ok = base and not bad_runs and bad_probe and set(bad_probe) <= {"torch_blas", "torch_math"}
     msg = f"probe groups that differ: {', '.join(bad_probe) or 'none'}; runs that differ: {', '.join(bad_runs) or 'none'}"
-    return ok, msg
+    cpu, ref_cpu = (d.get("env") or {}).get("cpu"), d.get("reference_cpu")
+    if not ok and cross_cpu and base and cpu and ref_cpu and cpu != ref_cpu and set(bad_probe) <= TORCH_GROUPS \
+            and all(v is not None for v in (c.get("runs") or {}).values()):
+        return True, (f"cross-CPU ({cpu}; the reference is {ref_cpu}): only torch's arithmetic differs ({msg}). "
+                      "Rows made here replay bit for bit on this CPU model, not on the reference's")
+    return bool(ok), msg
 
 
 def main(argv) -> int:
@@ -222,7 +240,7 @@ def main(argv) -> int:
         print(json.dumps(dict(probe=probe())))
         return 0
     if argv and argv[0] == "accept":
-        ok, msg = accept(json.loads(Path(argv[1]).read_text()))
+        ok, msg = accept(json.loads(Path(argv[1]).read_text()), cross_cpu="--cross-cpu" in argv)
         print(("Accepted: " if ok else "Stopped: ") + msg)
         return 0 if ok else 1
     if R.problems():

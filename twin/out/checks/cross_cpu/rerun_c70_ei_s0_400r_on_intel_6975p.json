@@ -1,0 +1,74 @@
+{
+ "run_id": "c70_ei_s0_400r",
+ "ref_cpu": "AMD EPYC 9V45 96-Core Processor",
+ "got_cpu": "Intel(R) Xeon(R) 6975P-C",
+ "identical": false,
+ "n_diff_leaves": 222,
+ "by_top_key": {
+  "gp_state": 14,
+  "result": 204,
+  "seeds": 4
+ },
+ "first": [
+  [
+   ".gp_state.fits_sha256",
+   "7499cc64cf998051a8000fea2d64a5ecc3d0e7417ac795352a8a507145b80620",
+   "af4246a930ffb1a1e18955225c6cefe79b1ff86469622fbbdc33e1b535aaa62b"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[0]",
+   "0.25747210023041955",
+   "0.6423681468378394"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[1]",
+   "1.7295294577814233",
+   "1.2146666917389728"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[2]",
+   "1.4239594859176044",
+   "1.3392856641200181"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[3]",
+   "12.691536937529788",
+   "25.405285379425578"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[4]",
+   "1.7757258280549604",
+   "0.5500097084537766"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[5]",
+   "17.139518252522645",
+   "36.156986392344166"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[6]",
+   "16.127346487157883",
+   "2.6045069944675427"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[7]",
+   "18.95361345113562",
+   "25.175275163755302"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[8]",
+   "9.134406421897102",
+   "33.47138221917559"
+  ],
+  [
+   ".gp_state.last_fit.lengthscales[9]",
+   "1.2650425061472406",
+   "2.1051145349182048"
+  ],
+  [
+   ".gp_state.last_fit.mean",
+   "-5.70522501194091",
+   "-5.980068597693379"
+  ]
+ ]
+}
