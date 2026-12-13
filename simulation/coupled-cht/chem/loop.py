@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -113,7 +114,10 @@ def continue_case(case: Path, iters: int, nproc: int = 2) -> int:
     txt = cd.read_text()
     end = int(round(float(t))) + iters
     txt = re.sub(r"\nendTime\s+[^;]+;", f"\nendTime {end};", txt)
-    txt = re.sub(r"\nwriteInterval\s+[^;]+;", f"\nwriteInterval {iters};", txt, count=1)   # write the last one
+    # OpenFOAM writes when the time index is a multiple of writeInterval, counted from zero, so the last iteration
+    # is written only if the interval divides both the start and the length
+    txt = re.sub(r"\nwriteInterval\s+[^;]+;", f"\nwriteInterval {math.gcd(int(round(float(t))), iters) or iters};",
+                 txt, count=1)
     cd.write_text(txt)
     for proc in case.glob("processor*"):   # a stale decomposition holds later, partial time folders
         shutil.rmtree(proc)

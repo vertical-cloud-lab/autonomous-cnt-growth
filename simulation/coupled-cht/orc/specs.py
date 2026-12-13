@@ -6,9 +6,10 @@
 - base:  the two reference cases the others restart from: BYU A (500 H2 + 700 C2H4 sccm, 950 C, quartz carrier,
          bare 20 mm coupon) and the run 1 validation recipe (H2/Ar 60/40, 1200 sccm, forest), coarse mesh.
 - mesh:  the same two recipes on the medium and fine meshes (mesh convergence; each starts from a uniform field).
-         Each carries a velocity damping above 2 m/s (UMax): the runner's medium mesh ran away in a few cells beside a
-         stage post without it. Converged gas peaks at 0.8 m/s, so the damping must end idle; post.py reports the
-         peak speed and the cells at the cap ("gas_speed").
+         Each carries a velocity damping above 2 m/s (UMax): the runner's medium mesh ran away in a few cells beside
+         two stage posts without it, and kept 113 runaway cells there even with it (BRIEF.md: fix those cells
+         first). Converged gas peaks at 0.8 m/s, so the damping must end idle; post.py reports the peak speed and the
+         cells at the cap ("gas_speed").
 - rays:  the BYU A case at coarse with 48 and 96 fvDOM directions instead of 24 (the viewport glass runs cooler
          here than in run 1's exact view factors, see out/README.md).
 - sweep: the 64-run scrambled Sobol design in doe/orc_design.csv, each restarted from base/byua.

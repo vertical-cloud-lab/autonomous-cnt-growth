@@ -1,0 +1,286 @@
+{
+ "kind": "main effects (high minus low), resolution III: each aliased with two-factor interactions",
+ "fits": {
+  "coupon_range_K": {
+   "mean": 53.9625,
+   "effects": {
+    "T_set_C": 16.475,
+    "sccm": 0.275,
+    "x_C2H4": -4.825,
+    "x_He": -0.375,
+    "ar_share": -8.475,
+    "h2o_ppm": 1.825,
+    "T_inlet": 0.175
+   },
+   "n": 8
+  },
+  "zone5_mm": {
+   "mean": 10.0,
+   "effects": {
+    "T_set_C": -2.0,
+    "sccm": -1.0,
+    "x_C2H4": 1.0,
+    "x_He": -0.0,
+    "ar_share": 3.0,
+    "h2o_ppm": -1.0,
+    "T_inlet": 0.0
+   },
+   "n": 8
+  },
+  "zone10_mm": {
+   "mean": 12.875,
+   "effects": {
+    "T_set_C": -1.75,
+    "sccm": -0.25,
+    "x_C2H4": 1.25,
+    "x_He": 0.25,
+    "ar_share": 1.75,
+    "h2o_ppm": -0.75,
+    "T_inlet": -0.25
+   },
+   "n": 8
+  },
+  "zone20_mm": {
+   "mean": 15.375,
+   "effects": {
+    "T_set_C": -1.25,
+    "sccm": -0.25,
+    "x_C2H4": 0.75,
+    "x_He": -0.25,
+    "ar_share": 0.75,
+    "h2o_ppm": -0.25,
+    "T_inlet": -0.25
+   },
+   "n": 8
+  },
+  "coupon_center_C": {
+   "mean": 742.8375,
+   "effects": {
+    "T_set_C": 73.725,
+    "sccm": -0.275,
+    "x_C2H4": -3.175,
+    "x_He": 0.775,
+    "ar_share": -0.925,
+    "h2o_ppm": 0.275,
+    "T_inlet": 0.325
+   },
+   "n": 8
+  },
+  "heater_W": {
+   "mean": 115.6075,
+   "effects": {
+    "T_set_C": 26.87,
+    "sccm": 0.31,
+    "x_C2H4": -2.865,
+    "x_He": 0.195,
+    "ar_share": -11.05,
+    "h2o_ppm": 2.99,
+    "T_inlet": 0.495
+   },
+   "n": 8
+  },
+  "tau_cell_s": {
+   "mean": 137.025,
+   "effects": {
+    "T_set_C": -0.65,
+    "sccm": -92.5,
+    "x_C2H4": -2.6,
+    "x_He": -0.1,
+    "ar_share": -2.3,
+    "h2o_ppm": 1.55,
+    "T_inlet": 1.55
+   },
+   "n": 8
+  },
+  "tau_hot_s": {
+   "mean": 0.0235,
+   "effects": {
+    "T_set_C": 0.0265,
+    "sccm": -0.0136,
+    "x_C2H4": -0.0028,
+    "x_He": -0.0072,
+    "ar_share": -0.0027,
+    "h2o_ppm": 0.0012,
+    "T_inlet": 0.0054
+   },
+   "n": 8
+  },
+  "c2h2_ppm": {
+   "mean": 125.8975,
+   "effects": {
+    "T_set_C": 4.665,
+    "sccm": -74.385,
+    "x_C2H4": 85.225,
+    "x_He": 69.175,
+    "ar_share": -58.775,
+    "h2o_ppm": -22.625,
+    "T_inlet": 219.465
+   },
+   "n": 8
+  },
+  "alkyne_C_ppm": {
+   "mean": 280.635,
+   "effects": {
+    "T_set_C": -19.51,
+    "sccm": -189.87,
+    "x_C2H4": 211.15,
+    "x_He": 179.05,
+    "ar_share": -158.65,
+    "h2o_ppm": -74.09,
+    "T_inlet": 496.61
+   },
+   "n": 8
+  },
+  "c2h6_ppm": {
+   "mean": 6313.525,
+   "effects": {
+    "T_set_C": 4142.535,
+    "sccm": -8752.935,
+    "x_C2H4": -5511.185,
+    "x_He": -5512.81,
+    "ar_share": -8751.98,
+    "h2o_ppm": 4137.06,
+    "T_inlet": 12618.985
+   },
+   "n": 8
+  },
+  "ch4_ppm": {
+   "mean": 362.36,
+   "effects": {
+    "T_set_C": -236.455,
+    "sccm": -534.135,
+    "x_C2H4": 343.935,
+    "x_He": 343.79,
+    "ar_share": -533.99,
+    "h2o_ppm": -236.83,
+    "T_inlet": 724.345
+   },
+   "n": 8
+  },
+  "chem_heat_W": {
+   "mean": 0.0019,
+   "effects": {
+    "T_set_C": 0.0002,
+    "sccm": -0.0028,
+    "x_C2H4": -0.0012,
+    "x_He": -0.0002,
+    "ar_share": -0.0038,
+    "h2o_ppm": 0.0022,
+    "T_inlet": 0.0058
+   },
+   "n": 8
+  },
+  "glass_max_C": {
+   "mean": 54.575,
+   "effects": {
+    "T_set_C": 6.05,
+    "sccm": -0.25,
+    "x_C2H4": 2.65,
+    "x_He": -0.55,
+    "ar_share": 1.95,
+    "h2o_ppm": -0.65,
+    "T_inlet": -0.15
+   },
+   "n": 8
+  },
+  "glass_dT_K": {
+   "mean": 14.925,
+   "effects": {
+    "T_set_C": 2.95,
+    "sccm": -0.15,
+    "x_C2H4": 1.95,
+    "x_He": -0.45,
+    "ar_share": 1.75,
+    "h2o_ppm": -0.55,
+    "T_inlet": -0.15
+   },
+   "n": 8
+  },
+  "peek_max_C": {
+   "mean": 66.1125,
+   "effects": {
+    "T_set_C": 4.975,
+    "sccm": -0.225,
+    "x_C2H4": -1.625,
+    "x_He": 0.125,
+    "ar_share": 1.325,
+    "h2o_ppm": -0.575,
+    "T_inlet": -0.225
+   },
+   "n": 8
+  },
+  "kf_ring_max_C": {
+   "mean": 80.3125,
+   "effects": {
+    "T_set_C": 5.225,
+    "sccm": 5.375,
+    "x_C2H4": 3.575,
+    "x_He": 2.475,
+    "ar_share": 5.175,
+    "h2o_ppm": 4.125,
+    "T_inlet": 97.025
+   },
+   "n": 8
+  },
+  "coupling_max_C": {
+   "mean": 110.1,
+   "effects": {
+    "T_set_C": 8.4,
+    "sccm": 2.8,
+    "x_C2H4": 1.35,
+    "x_He": 1.2,
+    "ar_share": 2.35,
+    "h2o_ppm": 8.05,
+    "T_inlet": 158.05
+   },
+   "n": 8
+  }
+ },
+ "cases": [
+  "doe01",
+  "doe02",
+  "doe03",
+  "doe04",
+  "doe05",
+  "doe06",
+  "doe07",
+  "doe08"
+ ],
+ "factors": {
+  "T_set_C": {
+   "low": 850.0,
+   "high": 950.0,
+   "label": "heater set point"
+  },
+  "sccm": {
+   "low": 600.0,
+   "high": 1200.0,
+   "label": "total flow"
+  },
+  "x_C2H4": {
+   "low": 0.2,
+   "high": 0.58,
+   "label": "C2H4 fraction"
+  },
+  "x_He": {
+   "low": 0.0,
+   "high": 0.3,
+   "label": "He fraction"
+  },
+  "ar_share": {
+   "low": 0.0,
+   "high": 0.5,
+   "label": "Ar share of the rest"
+  },
+  "h2o_ppm": {
+   "low": 0.0,
+   "high": 500.0,
+   "label": "water"
+  },
+  "T_inlet": {
+   "low": 315.0,
+   "high": 1000.0,
+   "label": "preheat"
+  }
+ }
+}
