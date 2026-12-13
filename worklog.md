@@ -32,8 +32,8 @@ release notes).
     and tests 371 a year; the stand-in grows about 506 times and tests 254, because the furnace waits while a person
     plans each sweep, and child 4's policy on child 1's engine gives about the same (one format-test row: about 490
     and 245 per operating year);
-  - on child 2's truth the stand-in's furnace finding doesn't hold: no furnace gets within 5 % of the tallest forest
-    on any of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
+  - on child 2's truth the stand-in's furnace finding doesn't hold: the furnace compared here (no He line) gets within
+    5 % of the tallest forest on none of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
     bubbler a furnace reaches a median 85 %, with an He line 86 %; the rest is the separate preheat, which child
     2's optimum sets 15 to 163 °C below the substrate.
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day

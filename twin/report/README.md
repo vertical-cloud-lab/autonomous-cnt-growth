@@ -121,14 +121,14 @@ stays higher.
   count alone doesn't explain it, since the cell's own policy stays under 90 % through ten years and about 36,000
   runs.
 - That depends on the truth. On child 2's truth (`twin/truth.py`, fitted to published growth data; maxima of 9.8 to
-  12.1 mm), no furnace gets within 5 % of the tallest forest on any of 16 truth seeds
-  ([`furnace_ceiling_twin.py`](furnace_ceiling_twin.py),
+  12.1 mm), the furnace compared here, which has no He line, gets within 5 % of the tallest forest on none of 16 truth
+  seeds ([`furnace_ceiling_twin.py`](furnace_ceiling_twin.py),
   [`out/twin_truth/furnace_ceilings.md`](out/twin_truth/furnace_ceilings.md)). With a bubbler, a furnace reaches a
   median 85 % of it (67 to 95 %) when the gas is heated with the substrate, and 71 % with the preheat off; without
-  water control, 15 to 18 %. An He line adds little (86 %). The rest of the gap is the separate preheat: child 2's
-  optimum heats the gas 15 to 163 °C below the substrate, which the single-zone furnace compared here can't do (one
-  with a separate preheater upstream could). So on that truth the furnace can't match the cell's tallest forest, and
-  the comparison of time to the optimum may flip once child 5's twin rows land.
+  water control, 15 to 18 %. An He line adds little (a median 86 %, and 1 of 16 seeds within 5 %). The rest of the gap
+  is the separate preheat: child 2's optimum heats the gas 15 to 163 °C below the substrate, which the single-zone
+  furnace compared here can't do (one with a separate preheater upstream could). So on that truth the furnace can't
+  match the cell's tallest forest, and the comparison of time to the optimum may flip once child 5's twin rows land.
 - The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
