@@ -72,8 +72,9 @@ at the operations model's rate, seven policies, 12 seeds each. Three policies ha
 | qNIPV (map first) | 5,854 | 42 % (41 to 42) | 88 % | 52 % (41 to 61) | 0 of 12 |
 
 The trade is the policy's: log EI finds the tallest forests within a year but leaves a poor map, and qNIPV maps well
-but doesn't look for the top. This report's cell switches from qNIPV to log EI after 129 days, and lands between them
-(86 % of the maximum and a 46 % error over all inputs at day 365).
+but doesn't look for the top. This report's cell switches from qNIPV to log EI after 129 days and lands between them:
+86 % of the maximum and a 46 % error over all inputs at day 365. It ran about 3,400 runs in its first year to child
+5's 5,854.
 
 ## Figures
 
@@ -109,8 +110,10 @@ stays higher.
   ([`furnace_ceiling.py`](furnace_ceiling.py),
   [`out/standin/furnace_ceilings.json`](out/standin/furnace_ceilings.json)). The furnace with a bubbler and sweeps
   gets within 5 % of the maximum in 14 of 16 seeds (median day 588) and ends year 5 at 96 %. The cell's optimizer gets
-  there in 6 of 16 and levels off at 86 to 88 %. That plateau belongs to the policy: with log EI from day 0, child 5's
-  grid reaches 96 % in a year on the same engine and truth (above), but its model misses by 157 % (46 % here).
+  there in 6 of 16 and levels off at 86 to 88 %. The plateau is the policy's: with log EI from day 0, child 5's grid
+  reaches 96 % within a year on the same engine and truth (above), but its model misses by 157 % (46 % here). Run
+  count alone doesn't explain it, since the cell's own policy stays under 90 % through ten years and about 36,000
+  runs.
 - The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
@@ -183,8 +186,10 @@ python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig 
 like-with-like pair; the other arms keep their names. Three measures differ from the stand-ins: time to the optimum
 follows the best recipe tested so far (judged by the truth) instead of the model's recommendation, the model's error
 is over all inputs only, and each seed has its own true maximum. One-year rows get one figure of every arm at day 365
-(`year1_arms.png`) instead of the time courses. A format test on four short rows made on the runner (one seed each,
-not results) ran through both scripts.
+(`year1_arms.png`) instead of the time courses. Child 5's brief sends the cell's exact-GP arms,
+`proposed+nipv_then_lognei` among them, to ORC, so the runner's grid may lack the autonomous lab's column; the figure
+of every arm then shows the cell's other policies and the cost figures wait. A format test on three short runner rows
+(one seed and one year each, a check of the format only) ran through both scripts.
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
 without water control and about 2 minutes with it.
