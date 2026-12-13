@@ -63,6 +63,15 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             made = (f"PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <claude/twin-repro db56787> --mode {mode} "
                     f"--seed {seed} (a diagnostic of the sparse-GP cell's fits, not a result)")
             code = "this commit; claude/twin-repro db56787"
+        elif twin and "diag_sweeps" in p.relative_to(OUT).parts:
+            if p.parent.name == "compare":
+                made = ("python twin/report/compare.py --bench out/twin/diag_sweeps/rows.jsonl <the six row files> "
+                        "(the tagged sweep rows first, so they replace the comparison's; a diagnostic, not a result)")
+                code = "this commit; claude/twin-econ b96507d"
+            else:
+                made = ("PYTHONHASHSEED=0 python twin/report/diag_sweeps.py --repro <claude/twin-repro db56787> "
+                        "--seeds 0-11 (child 4's sweeps with each sweep's runs found by a tag; a diagnostic, not a result)")
+                code = "this commit; claude/twin-repro db56787"
         elif twin and p.parent.name == "whatif":
             made = ("PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro <claude/twin-repro db56787> "
                     "--seeds 0-11 --check 0 (a what-if: child 1's remote_reset on, the Sobol policy; not a result)")

@@ -17,7 +17,8 @@
   in the first year, so most of that gap is how recipes are chosen.
 - Which lab finds the tallest forest first depends on the truth. On the stand-in truth a furnace with a bubbler gets
   within 5 % sooner than the cell's optimizer. On child 2's truth a single-zone furnace with a bubbler tops out near
-  85 % of the maximum, and in the twin's first year the cell's best recipe is already ahead (65 % against 30 %).
+  85 % of the maximum, and in the twin's first year the cell's best recipe is already ahead (65 % against 30 %,
+  or 37 % with child 4's sweep bug fixed).
 - Open: the twin covers one year, with a sparse-GP stand-in for the cell's exact-GP policy; child 1's furnace has no
   faults; two bugs (a sparse-GP fit, and child 4's sweeps in the cell) are described below for children 4 and 5.
 
@@ -118,12 +119,13 @@ Calendar-driven costs count from each lab's ready day, since in the twin the han
 (DEC-687).
 
 In its first year the cell tests 18 times as many forests as the hand-run lab, and its model misses held-out recipes
-over all inputs by 64 % against 528 %. Its best recipe reaches 65 % of the tallest forest, against 30 %; neither lab
-gets within 5 % in a year. A tested forest costs $40 against $267 with capital. The Sobol cell maps best (46 %) but
-finds less (43 % of the maximum), the same trade between mapping and optimizing as in child 5's campaign-engine grid
-below. The twin is close to the stand-ins on throughput and cost per tested forest (14 times as many tested forests in
-year 2 there, $40 against $255). On the twin the hand-run lab's model is worse (528 % over all inputs, against 328 %),
-and the cell's best recipe after a year is further from the maximum (65 % against 86 %).
+over all inputs by 64 % against 528 %. Its best recipe reaches 65 % of the tallest forest, against 30 % (37 % with
+child 4's sweep bug fixed, below); neither lab gets within 5 % in a year. A tested forest costs $40 against $267 with
+capital. The Sobol cell maps best (46 %) but finds less (43 % of the maximum), the same trade between mapping and
+optimizing as in child 5's campaign-engine grid below. The twin is close to the stand-ins on throughput and cost per
+tested forest (14 times as many tested forests in year 2 there, $40 against $255). On the twin the hand-run lab's
+model is worse (528 % over all inputs, against 328 %), and the cell's best recipe after a year is further from the
+maximum (65 % against 86 %).
 
 ![where each instrument's hours go in year one](out/twin/fig/hours.png)
 
@@ -146,16 +148,24 @@ against 528 % with sweeps and 64 % in the cell. So in the first year the map's a
 the lab's pace, as in the stand-ins' like-with-like arms. Two caveats favor this arm's map. Child 1's hand-run
 facility accepts the whole recipe box, so this furnace can set He and a separate preheat, which child 4's sweeps hold
 fixed. And at 386 runs a year the policy never reaches the 2,000 runs at which it switches from mapping (qNIPV) to
-looking for the tallest forest (EI). Its best recipe reaches 25 % of the maximum, against 30 % with sweeps and 65 % in
-the cell, and a tested forest costs $151 with capital. Seeds 4, 6 and 13 failed at a fit the way the cell's seed 1
-did, so this arm has seeds 0 to 3, 5, 7 to 12 and 14.
+looking for the tallest forest (EI). Its best recipe reaches 25 % of the maximum, against 30 % with sweeps (37 % with
+the sweep bug fixed) and 65 % in the cell, and a tested forest costs $151 with capital. Seeds 4, 6 and 13 failed at a
+fit the way the cell's seed 1 did, so this arm has seeds 0 to 3, 5, 7 to 12 and 14.
 
-The other like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the
-cell each run's recipe, as the policy records it, carries the at-line ellipsometer's measured Fe and AlOx (`entry` in
+**Child 4's sweeps, with its bug fixed.** The other like-with-like arm, the cell running child 4's hand-run policy, is
+left out of the table and figure, because there the policy never adopts a sweep's result. In the cell each run's
+recipe, as the policy records it, carries the at-line ellipsometer's measured Fe and AlOx (`entry` in
 `twin/surrogates.py`). `Conventional._close_sweep` matches runs to the sweep's levels and baseline exactly, so it
-finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted none,
-against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by what it asked for,
-rather than by the recorded recipe, would fix it (child 4).
+finds none: in a 0.4-year run of seed 0 it closed 81 sweeps and adopted none. The furnace loses some sweeps too (it
+adopted 6 of 7). [`diag_sweeps.py`](diag_sweeps.py) reruns both sweep arms, 12 seeds each, with each planned run
+tagged with its sweep and level and found by that tag; every sweep then finds all its runs. The cell with child 4's
+sweeps grows 3,484 forests in its first year and tests 1,743, the middle replicate of each level. Its model misses
+held-out recipes over all inputs by 1,381 % (coverage 22 %), its best recipe reaches 38 % of the maximum, and a tested
+forest costs $79 with capital. The furnace's sweeps reach 37 % rather than 30 %, with about the same model error (530
+%, coverage 59 %). So with sweeps, nine times the tested forests buys the cell one point of best recipe in its first
+year, and a worse map. The table keeps child 4's code as it stands; matching each sweep's runs by what it asked for,
+rather than by the recorded recipe, would fix both arms (child 4). Rows, every sweep's close and the comparison's
+tables for the fixed arms: [`out/twin/diag_sweeps/`](out/twin/diag_sweeps/).
 
 Why seed 1 failed ([`diag_sparse.py`](diag_sparse.py), a diagnostic run under child 5's pin). The first fit, on 7
 recipes, sets lengthscales below 1e-4 (on the unit cube) for T_s, x_C2H4 and f_He and 141 for Fe. The three Fe stripes
@@ -197,7 +207,8 @@ own hidden response. Child 4's sweeps recommend 29 % of the tallest forest, with
 65 % coverage; qNIPV then qLogNEI recommends 67 %, with 0.87 and 88 %. qNIPV alone maps as well as any policy (0.68,
 84 %) and recommends under 20 %. No policy gets within 5 % of the maximum by 140 runs. The twin's like-with-like arm
 behaves like child 4's qNIPV row, since at 386 runs a year it never reaches the switch to EI. Its map is better than
-the sweeps' and its best recipe lower (25 % against 30 % in the twin).
+the sweeps' and its best recipe lower (25 % against 30 % in the twin, or 37 % with
+the sweep bug fixed).
 
 ## Figures
 
@@ -246,7 +257,8 @@ stays higher.
   is the separate preheat: child 2's optimum heats the gas 15 to 163 °C below the substrate, which the single-zone
   furnace compared here can't do (one with a separate preheater upstream could). So on that truth the furnace can't
   match the cell's tallest forest, and the comparison of time to the optimum may flip once child 5's twin rows land;
-  in the twin's first year the cell's best recipe is already ahead (65 % of the maximum against 30 %).
+  in the twin's first year the cell's best recipe is already ahead (65 % of the maximum against 30 %, or
+  37 % with child 4's sweep bug fixed).
 - The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
@@ -373,6 +385,13 @@ for s in 0 2; do              # the same fits on two seeds that don't fail (abou
   PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode trace --seed $s \
     --out twin/report/out/twin/diag_sparse_s${s}_trace.json
 done
+# child 4's sweeps with each sweep's runs found by a tag (a diagnostic), both labs, about 7 minutes; then the
+# comparison with those rows first, so they replace the comparison's sweep rows
+PYTHONHASHSEED=0 python twin/report/diag_sweeps.py --repro /path/to/claude/twin-repro \
+  --out twin/report/out/twin/diag_sweeps --seeds 0-11
+python twin/report/compare.py --bench twin/report/out/twin/diag_sweeps/rows.jsonl $R/initial_twin.slice-child6.jsonl \
+  $R/adhoc.slice-child6b.jsonl $R/initial_twin.slice-child6c.jsonl $R/adhoc.slice-child6d.jsonl \
+  $R/adhoc.slice-child6e.jsonl $R/adhoc.slice-child6f.jsonl --out twin/report/out/twin/diag_sweeps/compare
 # what-if: an on-call person resets faults remotely (child 1's remote_reset), the Sobol cell, about 6 minutes
 PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro /path/to/claude/twin-repro \
   --rows twin/report/out/twin/whatif/remote_reset.jsonl --seeds 0-11 --check 0
