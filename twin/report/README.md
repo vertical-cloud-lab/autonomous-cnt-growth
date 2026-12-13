@@ -14,13 +14,15 @@
   hours 62 % of the year. The rest of the gap is more forests per growing hour and testing every forest.
 - After a year the cell's model misses held-out recipes by 51 % (stand-ins, furnace recipes) to 64 % (twin, all
   inputs), the hand-run lab's by 155 % to 528 %. Run by the cell's policy, the hand-run lab's model does about as well
-  in the first year, so most of that gap is how recipes are chosen.
+  in the first year, and run by child 4's sweeps the cell's is worse than the furnace's (1,381 % against 530 %), so
+  most of that gap is how recipes are chosen.
 - Which lab finds the tallest forest first depends on the truth. On the stand-in truth a furnace with a bubbler gets
   within 5 % sooner than the cell's optimizer. On child 2's truth a single-zone furnace with a bubbler tops out near
   85 % of the maximum, and in the twin's first year the cell's best recipe is already ahead (65 % against 30 %,
   or 37 % with child 4's sweep bug fixed).
 - Open: the twin covers one year, with a sparse-GP stand-in for the cell's exact-GP policy; child 1's furnace has no
-  faults; two bugs (a sparse-GP fit, and child 4's sweeps in the cell) are described below for children 4 and 5.
+  faults; two bugs (a sparse-GP fit, and child 4's sweep matching, which also costs the furnace) are described below
+  for children 4 and 5.
 
 ## What is compared
 
@@ -292,15 +294,17 @@ are chosen: run by the instrument's policy, the hand-run lab's model does about 
 simulation, built from separate models of the facility, the growth physics and the decision policies, gives the same
 picture for the first year: about 18 times as many tested forests, at about $40 each against about $270. In that
 simulation the instrument grows forests 56 % of the year; the hand-run furnace grows them 10 % of it and stands idle
-outside working hours. On the first simulation's response, a furnace that can set water finds a taller forest sooner
-than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest forest needs
-water control but neither He nor a separate preheat. On the second simulation's response, fitted to published growth
-data, the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with water
-control reaches only about 85 % of it. Pointed only at the tallest forest (log expected improvement), the same
-simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What the instrument adds is
-the size of the map of the growth window, the cost of each point on it, recipes a furnace can't run, and the choice
-between mapping and optimizing. Which of the two responses holds is itself a question the instrument can settle, since
-it sets the preheat apart from the substrate.
+outside working hours. Run with the hand-run lab's one-factor-at-a-time sweeps, the instrument in that simulation
+tests nine times as many forests, yet its map is worse and its best recipe about the same (38 % of the maximum against
+37 %). On the first simulation's response, a furnace that can set water finds a taller forest sooner than the
+instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest forest needs water
+control but neither He nor a separate preheat. On the second simulation's response, fitted to published growth data,
+the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with water control
+reaches only about 85 % of it. Pointed only at the tallest forest (log expected improvement), the same simulated
+instrument reaches 96 % of the maximum within a year, with a much poorer map. What the instrument adds is the size of
+the map of the growth window, the cost of each point on it, recipes a furnace can't run, and the choice between
+mapping and optimizing. Which of the two responses holds is itself a question the instrument can settle, since it sets
+the preheat apart from the substrate.
 
 ## Stand-ins, and where the siblings differ
 
