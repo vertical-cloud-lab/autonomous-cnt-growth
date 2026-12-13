@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:48:05Z",
-  "git_commit": "66c9957ee7a27221c16718f62006b2d97de6f324",
+  "generated_utc": "2026-12-13T00:20:04Z",
+  "git_commit": "286cd2fede27d27f3d3b51ad0d5f0b11a73a02f9",
   "git_dirty": false,
   "sources": [
     "electronics/build_harnesses.py",
@@ -39,13 +39,13 @@
     },
     {
       "path": "H2_safety_chain.png",
-      "bytes": 1633345,
-      "sha256": "3b835b2f9fbdbf421872a59aa2aef2976a282a26f37591a85e937afb3c124fa0"
+      "bytes": 1633073,
+      "sha256": "ddfe5da369b2391ec29da81323c55e3cfc5add51a0d9b355cd2d08fd05b4abc9"
     },
     {
       "path": "H2_safety_chain.svg",
-      "bytes": 1164690,
-      "sha256": "c90c4f11d4796b8ad633047558624e285a506123928791e9e86ce551c2bd6a5f"
+      "bytes": 1164519,
+      "sha256": "343c9e6ebe4c7f6f0c93b14cefac3f3a6fe4c67909f92a3ddb3c81afc7f40354"
     },
     {
       "path": "H3_heater_thermocouples.bom.tsv",
@@ -84,28 +84,28 @@
     },
     {
       "path": "H5_valves_vacuum.png",
-      "bytes": 1195793,
-      "sha256": "2c383c7335624d0bec38a5b220ca69eda3a3a130a95fcd85abbae84ec360a394"
+      "bytes": 1194689,
+      "sha256": "33e0e47388b4c48fc9c5ff78a506ede2c88ea00ef73b5fe62a7d3542af7afe0d"
     },
     {
       "path": "H5_valves_vacuum.svg",
-      "bytes": 504122,
-      "sha256": "bb324bf18dc943dc740f9772a5401f0a0af6e8e6f0fe8999284f091361bedd77"
+      "bytes": 503958,
+      "sha256": "e1f8b7abd6a7c39cd35994866fa6d53f0b612a693404cace28eab4c61b64d66f"
     },
     {
       "path": "H6_instruments_cameras.bom.tsv",
       "bytes": 5852,
-      "sha256": "35fe48164ddfdab2166280172ec3973030f69f3bc90c353f9c1fb79770547c64"
+      "sha256": "15b1bd207f7d96abbebd3d18c851cf6eef167c055a94237df10e896861b71711"
     },
     {
       "path": "H6_instruments_cameras.png",
-      "bytes": 867123,
-      "sha256": "e5e544b87294e56da50ff7f92eb8d54f0326a7ce977ad9ab8c5c8c1d72222f29"
+      "bytes": 867152,
+      "sha256": "093822a37b682a4c4348b4852c1e5b4d3807500531d45a5a94c805b3391a1c6a"
     },
     {
       "path": "H6_instruments_cameras.svg",
       "bytes": 372884,
-      "sha256": "3c37dcab5fc9ea22e8f73edf27314aafb9546ebe2da211b72da9a7e8903874fa"
+      "sha256": "055c5605038d84d882c1e0ad96e3f538edc455e72bc83c9f6c7a32054e4bc082"
     },
     {
       "path": "H7_robot_charger.bom.tsv",

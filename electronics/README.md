@@ -77,9 +77,14 @@ H4 uses Alicat's DB9M pins 3 (B), 5 (A), 7 (power) and 8/9 (ground) on one 2-wir
 USB-RS485-WE-1800-BT cable, Belden 3105A cable and a 120 ohm resistor at the far end. H7 is mostly wireless: the
 MiR250 talks only over Wi-Fi, so robot stop and robot-clear signals are not wired (items 5 and 6).
 
-Clip (unlisted, 42 s): [DQHplrCvWH8](https://www.youtube.com/watch?v=DQHplrCvWH8), each harness whole, then one cable
+Clip (unlisted, 42 s): [DQHplrCvWH8](https://www.youtube.com/watch?v=DQHplrCvWH8), H1 to H6 each whole, then one cable
 close up with every wire's id, gauge, color, length, pins and terminations
-([`harness_clip.py`](harness_clip.py); still: [`out/harness-clip-frame.png`](out/harness-clip-frame.png)).
+([`harness_clip.py`](harness_clip.py); still: [`out/harness-clip-frame.png`](out/harness-clip-frame.png)). H7 is
+not in it because it has no wires to make: the charger's contacts and the MC250's internal safety I/O are factory
+work, the robot's link is Wi-Fi, and its two safety-controller inputs are reserved. The clip was made before
+the datasheet check renamed terminals in H2, H5 and H6 (items 29 to 37): its six close-up cables are unchanged,
+and its whole views of those three show the old names at 13 to 22 % scale, too small to read; the drawings in
+`out/` are current.
 
 io-list: **43 of 43 ids mapped** (38 to conductors, including USB and Ethernet cables; 5 by stated reason: IO-23
 analog channel reserved, IO-30 robot stop not wireable, IO-34 laser cover inputs reserved, IO-36 robot_clear replaced
@@ -97,11 +102,13 @@ at the 5.7 A nameplate sum, and FU4 has 3 A against 2.41 A (125 % of 1.93 A, wit
 
 ## Pinout verification
 
-607 connector pins are used; all 607 have a row in [`pinouts.md`](pinouts.md). Of its 122 rows: **69 verified**,
-**18 partly verified**, **30 not verified** and 5 n/a (our own terminal-strip numbering). The not-verified rows are
-mostly pages that blocked the runner (lesker.com timed out, agilent.com, edmundoptics.com and the FTDI site returned
-403 or a challenge; no workaround was tried), parts not chosen yet, and the MTI furnace, whose plug and DB9 pinout are
-not published.
+607 connector pins are used; all 607 have a row in [`pinouts.md`](pinouts.md). Of its 122 rows: **82 verified**,
+**18 partly verified**, **17 not verified** and 5 n/a (our own terminal-strip numbering). The pages that blocked the
+runner (lesker.com, edmundoptics.com, the Macurco portal, Dwyer Omega, Thorlabs) were read through the lab Pi
+(blocked-site-search skill, no sign-ins), which moved 13 rows to verified and 6 to partly verified and found the
+conflicts in items 29 to 37 below. Still not verified: parts not chosen yet, the MTI furnace (plug and DB9 pinout not
+published), Agilent's IDP-3 page (403 on both routes), and the FTDI cable and IDEC HW1B contacts (bot checks, not
+retried).
 
 ## Custom PCB: none
 
@@ -203,8 +210,41 @@ All agent-proposed; none has been made in the other subsystems' files. Each need
     18 AWG carries 7 A); PS2 and PS6 leads 18 to 16 AWG; battery leads orange and white/blue (were red and black).
 27. **13 cords on one facility circuit.** FAC-D (at-line station and camera units) has 13 plug-in supplies (about
     5 A): use a listed power tap or add receptacles.
-28. **Detector supply range.** BOM line SF13 says the GD-6 takes 12-48 VDC; Macurco's page says 12-32 VDC. The
+28. **Detector supply range.** BOM line SF13 says the GD-6 takes 12-48 VDC; Macurco's page and manual say 12-32 VDC. The
     27.6 V UPS bus is inside both.
+29. **Gas detector 4-20 mA returns and alarm sense (GD-6).** The netlist wires only 4-20+ (W-H2-070, 081, 092): add
+    a 4-20 mA return conductor per detector (the manual does not tie it to power 0 V). gas_ok must be closed with no
+    alarm, but the detector's alarm relay defaults to NO (closed on alarm): set it to nC in the Arc menu (GD-xx manual
+    p. 23) and test that the contact opens when the detector loses power. Terminal names are now A/B and COM/NO.
+30. **G16 gate valve has one close switch, not two (AGV0250PVIF).** The KJLC manual shows one open and one close
+    microswitch, each a single contact on pins 1-2 of a 3M 3-pin connector. The dual-channel gate-closed input
+    (W-H2-141 to 144, CLOSED-1 and CLOSED-2) cannot get two independent contacts from the valve as delivered: add a
+    second close-position switch on the actuator or use a single-channel input the safety controller monitors
+    another way, and order the mating 3M connectors. The SAIA contacts are rated 3 A: check them at test-pulse
+    currents.
+31. **Convection gauge on a flammable foreline (G43, KJL275808).** Its manual says not to use it on combustible gases
+    or gas mixtures (the sensor wire runs at 125 °C), and G43 sits on the H2/C2H4 foreline. Proposed for the hazard
+    register (RISK-984): a gauge rated for flammable service, or G43 valved off whenever flammable gas flows. Its
+    DE-9 pins are now 3 (power), 4 (ground), 5 (analog out) and 8 (analog ground); its output is 0.375 to 5.659 V,
+    which the LabJack AIN4 reads directly (item 14's 4-20 mA question is closed). Its case needs a 12 AWG or larger
+    ground to the chamber, and 18 AWG cores do not fit standard DE-9 solder cups: use 22 AWG on this run or a DE-9
+    screw-terminal adapter.
+32. **Vent valve G42 (ASVQF25-24DC).** MKS says to wire the coil in parallel with the pump's power and to ground the
+    solenoid by its lug. Here DO ch8 switches it (W-H5-058/059): keep it energized whenever the pump runs, or the
+    valve isolates and vents the running pump; add the ground conductor.
+33. **Ethernet switch power (SE3-SW8U).** Power goes on V1+/V1- (renamed from PWR+/PWR-); with one supply, jumper
+    V1+ to V2+ and V1- to V2-, or the fault relay stays open and the fault LED on; bond the chassis screw.
+34. **Backlight leads (73-830, BX2 with the IC controller).** Four flying leads: brown 24 V, blue ground, white
+    0-10 V dimming, black gate low. W-H6-024 is one conductor: wire brown and blue from the 66-855's + and -, and
+    decide the white and black leads (open behavior is in the IC controller manual, not read).
+35. **Piezo voltage and cable (PAS005).** Rated 0 to 75 V, not 150 V: set the KPC101's output limit to 75 V. Its
+    cable is 3 m (netlist length now 3.0 m).
+36. **Enclosure subpanel ground (SCE-30H2408LP).** Saginaw lists ground studs on the door and body only; W-H1-025's
+    "subpanel stud" needs a defined landing (a collar stud with bonding hardware or a stud added to the SCE-30P24).
+37. **Smaller items.** PV40PKA terminals are 3 (common) and 2 (NO); its maker warns against using the switch where
+    its failure could cause harm, so IO-43 stays status-only. The 6LVV-DPS4 indicator switch leads end in an inline
+    clip: cut it off for the butt splices (W-H5-049 to 051) or use the mating clip. The HL-G1's RS-485 - lead
+    (W-H6-069) is still unassigned (likely sky blue).
 
 ## Not sourced (no BOM line yet)
 
