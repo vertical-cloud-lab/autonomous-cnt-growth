@@ -21,8 +21,8 @@ GRIDS = {
              "standin.py --arms auto --seeds 0-15 --years 10 --workers 3"),
     "conv": ("grid 2", "d75bd2a", "d702bc8f742b338d8894f2d1448d36db8e9a165a3349ce6574a4f6e623b34998",
              "standin.py --arms conv --seeds 0-15 --years 10 --workers 4"),
-    "auto_ofat": ("grid 2", "d75bd2a", "d702bc8f742b338d8894f2d1448d36db8e9a165a3349ce6574a4f6e623b34998",
-                  "standin.py --arms auto_ofat,conv_bo --seeds 0-15 --years 5 --workers 4"),
+    "auto_ofat": ("grid 4", "fe67d06", "62f032db8de5eb4be8fb4db94172061e8dbe3b75e2fa2fbf14eda0a0c52630b5",
+                  "standin.py --arms auto_ofat --seeds 0-15 --years 5 --workers 4"),   # rerun: the sweeps' replicate fix
     "conv_bo": ("grid 2", "d75bd2a", "d702bc8f742b338d8894f2d1448d36db8e9a165a3349ce6574a4f6e623b34998",
                 "standin.py --arms auto_ofat,conv_bo --seeds 0-15 --years 5 --workers 4"),
     "conv_w": ("grid 3", "f128e7c", "028f5706caace88c60302e076ee10e39db107ca4157807b52e21ad282e0ab075",
@@ -58,10 +58,18 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             code = f"{commit}; twin/report/standin.py sha256 {code_sha}"
         elif p.parent.name == "fig":
             made, code = "python twin/report/figures.py", "this commit"
+        elif p.name == "youtube_description.txt":
+            made, code = "written for the upload (cringe-filter, context any: 0 findings)", "this commit"
         elif p.parent.name == "anim":
             made, code = "python twin/report/animate.py", "this commit"
-        elif p.name in ("summary.json", "tables.md"):
-            made, code = "python twin/report/compare.py (child 3's econ.annual via TWIN_ECON_ROOT)", "this commit"
+        elif p.name in ("summary.json", "tables.md", "headline.md"):
+            made, code = ("python twin/report/compare.py (child 3's econ.annual via TWIN_ECON_ROOT)",
+                          "this commit; claude/twin-econ d7ca050")
+        elif p.name.startswith("child5_initial"):
+            made, code = ("python twin/report/child5_initial.py --rows initial.jsonl --code 2a6d898",
+                          "this commit; claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl")
+        elif p.name == "furnace_ceilings.json":
+            made, code = "python twin/report/furnace_ceiling.py", "this commit"
         elif p.name == "furnace_max.json":
             made, code = "standin.furnace_max() (multi-start L-BFGS-B on the campaign run's truth)", "ccf54a7"
         else:

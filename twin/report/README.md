@@ -1,0 +1,174 @@
+# The autonomous lab against the conventional lab (twin child 6, issue 72)
+
+> **PRELIMINARY.** These are stand-in campaigns run on the GitHub runner: 16 seeds per arm on the campaign run's
+> virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. Neither the ORC grid (child 5) nor
+> a learning campaign on the integrated twin (children 1 to 4) has run yet. Every figure says so in its gray tag.
+
+## What is compared
+
+- The autonomous lab is the proposed cell. It is ready on a day drawn from 60 to 100, then runs day and night at the
+  operations model's rate (5,661 tested forests a year at a 10-minute growth, PR 70 ping H; fewer at longer growths).
+  Each coupon has three Fe stripes, the height is read in situ, and every stripe of 20 µm or more is indented at line.
+  Policy: qNIPV, then log EI (the campaign engine's `qnipv_ei`).
+- The conventional lab is a hot-wall tube furnace run by hand from day 0, 3 growths a staffed workday (children 1 and
+  3; Oliver 2013 gives 2 to 4), Monday to Friday less BYU holidays. One film per substrate, the height read after
+  growth, half the forests indented on a shared nanoindenter. No He line, and the gas is heated with the substrate. A
+  person plans each sweep of one factor at a time (10 runs) within 0.5 to 3 days. Two versions: **water not set** (it
+  scatters around 10 ppm) and **water set by a bubbler** (`conv_w`; child 4's manual policy sweeps water).
+- The like-with-like arms run the cell with sweeps, and the furnace (water not set) with the optimizer.
+- Every arm has 16 seeds, no stopping rule and heteroscedastic noise. It reports at 1, 2 and 5 years (and a decade for
+  the own-policy arms), records every seed in each row, and gives each human step a decision window.
+- A growth counts as a forest when any stripe reaches 50 µm, and as tested when any stripe is indented. The cell
+  indents stripes from 20 µm, so in its first year it tests a few hundred coupons that don't count as forests; from
+  year 2 on the two counts are the same.
+
+## The comparison
+
+Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range otherwise.
+
+| Measure | Autonomous lab | Furnace, water not set | Furnace, water set (bubbler) |
+|---|---|---|---|
+| Forests grown, year 2 | 3,603 (3,289 to 3,841) | 499 (486 to 516) | 498 (484 to 518) |
+| Tested forests, year 2 | 3,603 (3,289 to 3,841) | 254 (237 to 262) | 250 (232 to 264) |
+| Model error on held-out furnace recipes, day 365 | 51 % (48 to 57) | 155 % (118 to 196) | 179 % (119 to 223) |
+| the same, year 5 | 76 % (68 to 83) | 446 % (235 to 693) | 319 % (236 to 612) |
+| Model error over all ten inputs, day 365 | 46 % (45 to 49) | 328 % (293 to 352) | 378 % (333 to 468) |
+| Truths inside the 90 % interval (furnace recipes), day 365 and year 5 | 84 % and 49 % | 84 % and 38 % | 85 % and 64 % |
+| Seeds within 5 % of the true maximum (2,532 µm) in 10 years | 6 of 16 (median not reached) | 0 of 16 (median not reached) | 14 of 16 (day 588) |
+| within 2 % | 4 of 16 (median not reached) | 0 of 16 (median not reached) | 5 of 16 (median not reached) |
+| within 1 % | 0 of 16 (median not reached) | 0 of 16 (median not reached) | 0 of 16 (median not reached) |
+| Best recipe's true height, year 1 | 2,182 µm (86 %) | 376 µm (15 %) | 2,368 µm (94 %) |
+| Best recipe's true height, year 5 | 2,240 µm (88 %) | 379 µm (15 %) | 2,437 µm (96 %) |
+| Year 2 cost, consumables (midpoint, range) | $37.8k ($21.9k to $58.9k) | $5.2k ($2.9k to $8.2k) | $5.1k ($2.9k to $8.2k) |
+| running (power, cooling, exhaust, cylinders) | $21.9k ($11.7k to $32.9k) | $16.0k ($5.6k to $29.1k) | $15.9k ($5.6k to $28.9k) |
+| labor | $28.5k ($24.3k to $36.9k) | $41.2k ($38.2k to $51.6k) | $41.1k ($38.1k to $51.5k) |
+| capital, amortized over 7 years, kept apart | $56.5k ($44.0k to $69.0k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
+| Per tested forest, without capital | $24 ($16 to $36) | $246 ($184 to $351) | $248 ($186 to $354) |
+| Per tested forest, with capital | $40 ($28 to $55) | $255 ($191 to $364) | $257 ($193 to $367) |
+| Labor, year 2 | 0.19 GRA-equivalents; 628 undergraduate h | 0.77 GRA-equivalents; 419 undergraduate h | 0.77 GRA-equivalents; 418 undergraduate h |
+
+Costs are child 3's `econ.annual` (`claude/twin-econ` at d7ca050, with its sourced cleanroom-evaporator and
+shared-indenter rates) applied to each arm's counts; one GRA-equivalent is 20 hours a week for 52 weeks. The furnace
+with a bubbler is priced like the one without (the bubbler isn't in child 3's prices). Full tables:
+[`out/tables.md`](out/tables.md); every number: [`out/summary.json`](out/summary.json).
+
+Child 3's own runs (`twin/econ_out/` on `claude/twin-econ`) agree on scale. On child 1's facility engine with a random
+policy (16 seeds), the cell tests 5,395 forests in year 2 and the hand-run lab 510, at $31 and $201 per tested forest
+with capital. A 1,000-forest dataset costs about $37k and 152 days in the cell, against $250k and 1,160 days by hand.
+Matching the cell's output by hand would take 16 furnaces and 8.2 GRA FTEs, about $1.07M a year (midpoints, capital
+included). Child 1's engine counts 510 tested forests a year by hand against 254 here, though both indent half; that
+gap isn't traced yet.
+
+## Child 5's initial grid (cross-check on the policy)
+
+Child 5's runner grid runs the same campaign engine and virtual lab for the autonomous lab alone: one year from day 0
+at the operations model's rate, seven policies, 12 seeds each. Three policies had all 12 seeds at `2a6d898`
+([`child5_initial.py`](child5_initial.py), [`out/child5_initial.md`](out/child5_initial.md)):
+
+| Policy (autonomous lab, one year, 12 seeds) | Runs | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the maximum | Seeds within 5 % |
+|---|---|---|---|---|---|
+| log EI | 5,854 | 157 % (143 to 180) | 43 % | 96 % (88 to 97) | 7 of 12 |
+| UCB | 5,854 | 159 % (137 to 224) | 46 % | 89 % (87 to 97) | 7 of 12 |
+| qNIPV (map first) | 5,854 | 42 % (41 to 42) | 88 % | 52 % (41 to 61) | 0 of 12 |
+
+The trade is the policy's: log EI finds the tallest forests within a year but leaves a poor map, and qNIPV maps well
+but doesn't look for the top. This report's cell switches from qNIPV to log EI after 129 days, and lands between them
+(86 % of the maximum and a 46 % error over all inputs at day 365).
+
+## Figures
+
+![throughput](out/fig/throughput.png)
+
+![dataset quality](out/fig/quality.png)
+
+![time to the optimum](out/fig/time_to_optimum.png)
+
+![like with like](out/fig/like_with_like.png)
+
+![cost by category](out/fig/cost_by_category.png)
+
+![labor](out/fig/labor.png)
+
+The same model error over all ten inputs: [`out/fig/quality_all_inputs.png`](out/fig/quality_all_inputs.png).
+
+**Like with like.** Swapping the policies separates the lab from the policy. On furnace recipes at day 365 the model's
+error follows the policy: 51 % in the cell with the optimizer and 128 % with sweeps; 35 % in the furnace with the
+optimizer and 155 % with sweeps. The furnace run by the optimizer has the best model on its own recipes, but misses by
+1,029 % over all ten inputs, because it never varies He or a separate preheat. The best height follows water control:
+at year 1, 376 µm (sweeps) and 371 µm (optimizer) in the furnace without it, 2,368 µm with a bubbler, and 2,182 and
+2,179 µm in the cell.
+
+Animation (preliminary, unlisted): [youtu.be/GZnuMW4sE18](https://youtu.be/GZnuMW4sE18). It shows the response surface
+filling in on one slice, the autonomous lab against the furnace without water control. On this seed's slice the
+hand-run lab's error dips below the cell's from day 1,450 to 2,260; over held-out furnace recipes and 16 seeds it
+stays higher.
+
+## Where the autonomous lab doesn't win
+
+- On this truth the tallest forest needs water control but neither He nor a separate preheat
+  ([`furnace_ceiling.py`](furnace_ceiling.py),
+  [`out/standin/furnace_ceilings.json`](out/standin/furnace_ceilings.json)). The furnace with a bubbler and sweeps
+  gets within 5 % of the maximum in 14 of 16 seeds (median day 588) and ends year 5 at 96 %. The cell's optimizer gets
+  there in 6 of 16 and levels off at 86 to 88 %. That plateau belongs to the policy: with log EI from day 0, child 5's
+  grid reaches 96 % in a year on the same engine and truth (above), but its model misses by 157 % (46 % here).
+- The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
+  advantage is the cost per tested forest.
+- The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
+  (628 against 419).
+- Its model gets worse after year 1. The error on furnace recipes rises from 51 % at day 365 to 76 % at year 5, and
+  the share of truths inside the 90 % interval falls from 84 % to 49 %. The steps line up with the campaign engine's
+  refits, which come on a doubling schedule. Whether a policy that keeps spending runs on the map holds the error down
+  is untested.
+- The furnace runs from day 0; the cell is ready between day 60 and day 100.
+- On its own recipes the furnace's model can be better. Run by the optimizer, it misses furnace recipes by 35 % at day
+  365, against 51 % for the cell.
+
+## Sentences for the proposal
+
+Checked with cringe-filter (proposal context). Every number will move when the ORC grid runs; keep the word
+"simulated" with them.
+
+In a simulated comparison (preliminary; 16 seeds per arm), the autonomous lab grows and tests about 3,600 forests a
+year. That is 14 times as many as a group growing them by hand in a tube furnace and testing them on a shared
+nanoindenter. Each tested forest costs about $40 with the instrument's capital spread over seven years, against about
+$250 by hand. The instrument costs more each year, so the saving comes from throughput. After one year, a model
+trained on the autonomous lab's data predicts the height of held-out recipes with a typical error of about 50 %; the
+hand-run lab's data give about 155 %. On the same simulated response, a furnace that can set water finds a taller
+forest sooner than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest
+forest needs water control but neither He nor a separate preheat. Pointed only at the tallest forest (log expected
+improvement), the same simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What
+the instrument adds is the size and accuracy of the map of the growth window, the cost of each point on it, and the
+choice between mapping and optimizing.
+
+## Stand-ins, and where the siblings differ
+
+| Piece | Stand-in here | Sibling | Difference |
+|---|---|---|---|
+| Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). The two haven't been compared yet. |
+| Policies | the campaign engine's `qnipv_ei` and a one-factor-at-a-time class | child 4, `twin/policies.py` | Child 4's manual policy sweeps water, plans a week at a time and quotes 5 growths a day (Hajilounezhad et al. 2021). |
+| Facility | the operations model's rate and the BYU calendar | child 1, `twin/campaign.py` | Child 1 draws the ready day from a triangle with mode 80 (uniform here) and starts on Monday 2028-01-03 (2027-09-01 here, which only shifts holidays). Child 1 doesn't model water control. |
+| Costs | child 3's `econ.annual` | the same | `cost_standin.py` stays as the cross-check (`costs_standin` in the summary). |
+
+Rows came from four grids, each run from a frozen worktree:
+
+- `ccf54a7`: the autonomous lab's decade;
+- `d75bd2a`: the furnace without water control, and the furnace run by the optimizer;
+- `f128e7c`: the furnace with a bubbler;
+- `fe67d06`: the cell running sweeps. This arm was rerun: before this commit the sweeps took the schedule's four
+  repeats after 11,708 runs and ran only their two lowest levels.
+
+[`MANIFEST.csv`](MANIFEST.csv) lists every file with its sha256 and the code that made it.
+
+## Rerun
+
+```bash
+export TWIN_ECON_ROOT=/path/to/a/checkout/of/claude/twin-econ   # without it, costs come from cost_standin.py
+python twin/report/standin.py --arms auto,conv,conv_w --seeds 0-15 --years 10 --workers 4
+python twin/report/standin.py --arms auto_ofat,conv_bo --seeds 0-15 --years 5 --workers 4
+python twin/report/compare.py --rows twin/report/out/standin/rows     # out/summary.json, out/tables.md
+python twin/report/figures.py                                         # out/fig/*.png; checks text layout
+python twin/report/animate.py                                         # out/anim/campaign_side_by_side.mp4
+```
+
+On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
+without water control and about 2 minutes with it.

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -51,8 +52,9 @@ plt.rcParams.update({
 def _wrap(fig, text, fontsize, weight="normal", frac=0.97):
     """Greedy word wrap measured with the renderer, so a line never runs past `frac` of the figure width."""
     r = fig.canvas.get_renderer()
+    text = re.sub(r"(\d) (%|µm)", "\\1\u00a0\\2", text)     # a number and its unit stay on one line
     lines, cur = [], ""
-    for w in text.split():
+    for w in text.split(" "):
         trial = (cur + " " + w).strip()
         t = fig.text(0, 0, trial, fontsize=fontsize, fontweight=weight)
         wide = t.get_window_extent(renderer=r).width > frac * fig.bbox.width
@@ -263,11 +265,11 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
     ax.set_xlabel("Years from the money")
     ax.set_ylabel("Typical height error")
     ax.set_xlim(0, hz / YEAR)
-    if "conv_w" in ends:        # three lines: labels at the right edge inside the panel, nudged apart
-        for a, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.11):
-            ax.annotate(END[a].replace("\n", " ") if a == "auto" else END[a], (hz / YEAR, y), xytext=(-4, 10),
-                        textcoords="offset points", ha="right", va="bottom", color=COLOR[a], fontsize=SMALL_PT,
-                        fontweight="bold" if a == "auto" else "normal")
+    if "conv_w" in ends:        # two gray lines end close together: one gray label, the line styles in the subtitle
+        yg = max(ends["conv"][1], ends["conv_w"][1])
+        ax.annotate("Conventional lab", (hz / YEAR, yg), xytext=(-4, 12), textcoords="offset points", ha="right",
+                    va="bottom", color=GRAY, fontsize=SMALL_PT + 1)
+        _end_label(ax, ends["auto"][0], ends["auto"][1], "Autonomous lab", BLUE, dy=-26, ha="right", fs=SMALL_PT + 1)
     else:
         hi_arm = max(ends, key=lambda a: ends[a][1])
         for arm, (x, y) in ends.items():
@@ -283,11 +285,18 @@ def fig_quality(s, A, key="rmse_logH_furnace", name="quality.png"):
     q = s["quality"]
     k1 = "d365_" + key
     a1 = _rel(q["auto"][k1]["median"])
-    c1 = _rel(q["conv"][k1]["median"])
+    cs = sorted(_rel(q[c][k1]["median"]) for c in ("conv", "conv_w") if c in q)
     where = "recipes a tube furnace can run" if key.endswith("furnace") else "recipes over all ten inputs"
-    top = _header(fig, f"After one year the autonomous lab's model misses heights by {a1:.0f} %, the conventional "
-                       f"lab's by {c1:.0f} %",
-                  f"Held-out {where}; error as a typical factor; median and interquartile range over seeds")
+    if len(cs) > 1:
+        title = (f"After one year the autonomous lab's model misses by {a1:.0f} %; the conventional lab's, by "
+                 f"{cs[0]:.0f} to {cs[-1]:.0f} %")
+        sub = (f"Held-out {where}; error as a typical factor; medians, interquartile ranges. Gray: solid, no water "
+               f"control; dashed, water set")
+    else:
+        title = (f"After one year the autonomous lab's model misses heights by {a1:.0f} %, the conventional lab's by "
+                 f"{cs[0]:.0f} %")
+        sub = f"Held-out {where}; error as a typical factor; median and interquartile range over seeds"
+    top = _header(fig, title, sub)
     bot = _footer(fig, _prelim(s))
     fig.subplots_adjust(left=0.135, right=0.98, top=top, bottom=bot + 0.12, wspace=0.4)
     return _save(fig, name)
@@ -316,15 +325,24 @@ def fig_optimum(s, A):
     ax.axhspan(0.95 * Hmax, Hmax, color=BLUE, alpha=0.07, lw=0)
     ax.axhline(Hmax, color=INK2, lw=1)
     xa = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
-    ax.text(0.015, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm (within 5 %: shaded)", color=INK2,
-            fontsize=SMALL_PT, va="bottom", transform=xa)
+    ax.text(0.015, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm", color=INK2, fontsize=SMALL_PT, va="bottom",
+            transform=xa)
     ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax.text(0.015, Hf + 0.012 * Hmax, f"tallest forest a furnace without water control can grow, {Hf:,.0f} µm",
-            color=INK2, fontsize=SMALL_PT, va="bottom", transform=xa)
+    ax.text(0.985, Hf + 0.012 * Hmax, f"tallest forest a furnace without water control can grow, {Hf:,.0f} µm",
+            color=INK2, fontsize=SMALL_PT, va="bottom", ha="right", transform=xa)
     ax.set_xlim(0, hz / YEAR)
     ax.set_ylim(0, Hmax * 1.1)
-    for arm, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.13):
-        _end_label(ax, x, y, END.get(arm, SHORT[arm]), COLOR[arm], fs=SMALL_PT + 1)
+    if "conv_w" in ends:        # inside the plot: water set above the maximum line, the others under their lines
+        xe = hz / YEAR
+        ax.annotate("Conventional lab, water set (dashed)", (xe, Hmax), xytext=(-4, 4), textcoords="offset points",
+                    ha="right", va="bottom", color=GRAY, fontsize=SMALL_PT + 1)
+        ax.annotate("Autonomous lab", (xe, ends["auto"][1]), xytext=(-4, -14), textcoords="offset points",
+                    ha="right", va="top", color=BLUE, fontsize=SMALL_PT + 1, fontweight="bold")
+        ax.annotate("Conventional lab, no water control", (xe, ends["conv"][1]), xytext=(-4, -10),
+                    textcoords="offset points", ha="right", va="top", color=GRAY, fontsize=SMALL_PT + 1)
+    else:
+        for arm, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.13):
+            _end_label(ax, x, y, END.get(arm, SHORT[arm]), COLOR[arm], fs=SMALL_PT + 1)
     ax.set_xlabel("Years from the day the money arrives")
     ax.set_ylabel("True height (µm)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
@@ -345,10 +363,10 @@ def fig_optimum(s, A):
         bc = tg["conv"][f"best_y{yb}"]["median"] / Hmax
         msg = (f"After {yb} years the autonomous lab's best forest is {100 * ba:.0f} % of the tallest possible; "
                f"by hand, {100 * bc:.0f} %")
-    top = _header(fig, msg, "The recipe each lab would recommend, grown on the true response; median and "
-                            "interquartile range over seeds")
+    top = _header(fig, msg, "The recipe each lab would recommend, grown on the true response; medians, interquartile "
+                            "ranges; shaded: within 5 % of the maximum")
     bot = _footer(fig, _prelim(s))
-    fig.subplots_adjust(left=0.12, right=0.77, top=top, bottom=bot + 0.12)
+    fig.subplots_adjust(left=0.12, right=0.97 if "conv_w" in ends else 0.77, top=top, bottom=bot + 0.12)
     return _save(fig, "time_to_optimum.png")
 
 
@@ -514,18 +532,25 @@ def fig_like(s, A):
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
     ax2.axvline(s["furnace_max_um"], color=INK2, lw=1, ls=(0, (2, 2)))
-    ax2.text(s["furnace_max_um"] * 1.05 + 0.01 * Hmax, y[0] + 0.25, "furnace's ceiling", color=INK2,
+    ax2.text(s["furnace_max_um"] * 1.05 + 0.01 * Hmax, y[0] + 0.25, "ceiling without water control", color=INK2,
              fontsize=SMALL_PT - 1)
     ax2.set_xlabel("Best recipe's true height (µm)")
     ax2.set_xlim(0, Hmax * 1.02)
     ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     for axx in (ax, ax2):
         axx.set_ylim(-0.6, len(arms) - 0.25)
-    qa = _rel(s["quality"]["conv_bo"]["d365_rmse_logH_furnace"]["median"])
-    qc = _rel(s["quality"]["conv"]["d365_rmse_logH_furnace"]["median"])
-    top = _header(fig, f"In the furnace, an optimizer instead of sweeps cuts the model's error from {qc:.0f} % to "
-                       f"{qa:.0f} %",
-                  "Each lab with each policy at day 365; dots are medians, bars interquartile ranges over seeds")
+    err = {a: s["quality"][a]["d365_rmse_logH_furnace"]["median"] for a in arms}
+    best = {a: s["targets"][a]["best_y1"]["median"] for a in arms}
+    both = err["auto"] < err["auto_ofat"] and err["conv_bo"] < err["conv"]
+    water = "conv_w" in arms and best["conv_w"] > 1.5 * max(best["conv"], best["conv_bo"])
+    if both and water:
+        title = ("An optimizer cuts the model's error in both labs; in the furnace, only water control lifts the best "
+                 "height")
+    else:
+        title = (f"In the furnace, an optimizer instead of sweeps cuts the model's error from "
+                 f"{_rel(err['conv']):.0f} % to {_rel(err['conv_bo']):.0f} %")
+    top = _header(fig, title, "Day 365. Filled: each lab with its own policy; open: policy swapped, or water set. "
+                              "Medians, interquartile ranges")
     bot = _footer(fig, _prelim(s))
     fig.subplots_adjust(left=0.24, right=0.97, top=top, bottom=bot + 0.12, wspace=0.2)
     return _save(fig, "like_with_like.png")

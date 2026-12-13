@@ -217,15 +217,15 @@ def main(rows_dir=CMP.ROWS, seed=None, fps=24, hold=3, out=OUT, max_years=None, 
             mr = m & (rd > d - 28)
             Fr = np.interp(np.log(Fe[mr]), np.log(Fe_ax), np.arange(n))
             recents[arm].set_offsets(np.c_[T[mr], Fr] if mr.any() else np.empty((0, 2)))
-            g, t = cum(r, "forests", d), cum(r, "tested", d)
+            g, t = cum(r, "runs", d), cum(r, "tested", d)   # a coupon counts as tested when any stripe is indented
             if Hm is None:
                 txt = "not running yet" if arm == "auto" else "no runs yet"
                 if arm == "auto":
                     txt = f"cell being commissioned (ready day {r['ready_day']:.0f})"
             else:
-                txt = f"{g:,} forests grown, {t:,} tested\nmodel's typical error here: {err:,.0f} %"
+                txt = f"{g:,} growths, {t:,} tested\nmodel's typical error here: {err:,.0f} %"
             texts[arm].set_text(txt)
-            row[arm] = dict(err=err, grown=g, tested=t)
+            row[arm] = dict(err=err, growths=g, tested=t)
         clock.set_text(f"Day {d:,.0f}  ·  year {d / YEAR:.1f}")
         stats.append(dict(day=d, **{f"{a}_{k}": v for a in row for k, v in row[a].items()}))
         if fi == 0 or fi == len(common) - 1:

@@ -1,0 +1,7 @@
+SIMULATED, PRELIMINARY. Stand-in campaigns for the autonomous carbon nanotube growth instrument (vertical-cloud-lab/autonomous-cnt-growth, issue 72, twin report).
+
+Left: the autonomous lab (qNIPV, then log expected improvement; runs day and night once the cell is ready on day 60 to 100). Right: a hot-wall tube furnace run by hand, one factor at a time, with no water control.
+
+Each panel shows that lab's model of forest height on one slice of the recipe space: substrate temperature against Fe thickness, with the other eight inputs at the tallest recipe such a furnace can run. Dots are the runs projected onto the slice (large ones: the last four weeks), and the dashed orange line is the true growth window. The counters give each lab's growths so far and the coupons tested (any stripe indented). Seed 1, the middle of the four seeds kept for animation by year-one model error. On this seed's slice the hand-run lab's error dips below the autonomous lab's from day 1,450 to 2,260; over held-out furnace recipes and 16 seeds it stays higher.
+
+The report also runs the same furnace with a water bubbler, which on this simulated truth reaches the tallest forests sooner than the autonomous lab's optimizer (twin/report/README.md in the repository). The virtual lab is the campaign run's (PR 70), standing in for the twin's truth model. The full grid on BYU's supercomputer has not run, so every number here will move.
