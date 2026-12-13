@@ -310,6 +310,10 @@ python twin/report/compare.py --bench twin/report/out/twin/rows/initial_twin.sli
   twin/report/out/twin/rows/adhoc.slice-child6b.jsonl twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl \
   --drop "proposed+conventional=<the reason in tables.md>" --out twin/report/out/twin
 python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig
+for m in dump retry; do      # why seed 1 of the sparse-GP cell fails (a diagnostic; retry takes about 9 minutes)
+  PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode $m \
+    --out twin/report/out/twin/diag_sparse_s1_$m.json
+done
 ```
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
