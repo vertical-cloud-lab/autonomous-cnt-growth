@@ -513,11 +513,11 @@ connectors:
     pinlabels:
     - PWR+
     - PWR-
-    - ALM-C
-    - ALM-NO
+    - A
+    - B
     - 4-20+
-    - FAN-NO
-    - FAN-C
+    - 'NO'
+    - COM
   AI:
     type: AI P1-08ADL-1
     subtype: 'E809: 8 x 4-20 mA inputs (P1-10RTB)'
@@ -572,11 +572,11 @@ connectors:
     pinlabels:
     - PWR+
     - PWR-
-    - ALM-C
-    - ALM-NO
+    - A
+    - B
     - 4-20+
-    - FAN-NO
-    - FAN-C
+    - 'NO'
+    - COM
   SF13_3:
     type: SF13.3 GD-6
     subtype: 'SF13: gas detector 3'
@@ -591,11 +591,11 @@ connectors:
     pinlabels:
     - PWR+
     - PWR-
-    - ALM-C
-    - ALM-NO
+    - A
+    - B
     - 4-20+
-    - FAN-NO
-    - FAN-C
+    - 'NO'
+    - COM
   SF16:
     type: SF16 OX-6
     subtype: 'SF16: room oxygen monitor'
