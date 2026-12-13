@@ -349,3 +349,28 @@ def test_decision_window_serves_a_plan():
     e = pol.propose(hist, budget(126.0, approved_box=(lo, (np.asarray(lo) + np.asarray(hi)) / 2)))
     assert pol.k == k + 2                                        # a new approved box: decide again
     assert all(np.all(np.asarray(r["recipe"]) <= (np.asarray(lo) + np.asarray(hi)) / 2 + 1e-9) for r in e)
+
+
+def test_conventional_fills_idle_furnace_only_with_a_clock():
+    """With a clock (child 1's facility) the conventional lab grows baseline replicates while a sweep's results are
+    out, grow-only and at most a day's runs outstanding; the next sweep starts after the sweep's runs and the fill
+    runs before it (one furnace, first in, first out). Without a clock (the policy loop) it waits, as before."""
+    lab = L.LABS["stub"](0)
+    for clock in (False, True):
+        pol = P.make("conventional", 0)
+        hist = []
+        b = lambda: dict(n=4, fidelities=["final", "indent"], **({"t_now_h": 1.0} if clock else {}))
+        asks = [pol.propose(hist, b()) for _ in range(4)]     # the sweep's 10 runs, asked 4 at a time, then more
+        runs = [r for a in asks for r in a]
+        sweep1 = [r for r in runs if "one factor at a time" in r["why"]]
+        fill = [r for r in runs if "baseline replicate" in r["why"]]
+        assert len(sweep1) == 10
+        if not clock:
+            assert fill == [] and asks[3] == []
+            continue
+        assert len(fill) == 3 and not any(any(r["indent"]) for r in fill)   # a day's runs, grow-only
+        recs = lab.run(np.array([r["recipe"] for r in sweep1]), indent=np.array([r["indent"] for r in sweep1]))
+        hist += [dict(u=r["u"], rec=x) for r, x in zip(sweep1, recs)]
+        more = pol.propose(hist, b())                        # the sweep's results are in: the next sweep starts
+        assert len(more) == 4 and all("x_C2H4" in r["why"] for r in more)
+        assert pol.sweep["start"] == 13                      # after the 10 sweep runs and the 3 fill runs

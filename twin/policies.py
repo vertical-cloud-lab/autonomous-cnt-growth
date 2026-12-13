@@ -284,6 +284,7 @@ class Policy:
             U.append(u)
             info.append(dict(why=why))
         if len(U) < n:
+            self._n_pre = len(U)          # rows of this call taken before _propose (common seed designs)
             U2, info2 = self._propose(n - len(U))
             if len(U2):
                 U = list(U) + list(np.atleast_2d(U2))
@@ -895,15 +896,22 @@ class Conventional(Policy):
     Held fixed, as a hot-wall furnace and a wafer stock fix them: Al2O3 (30 nm), the He share (no He line) and the
     preheat (no separate preheater). The lab has no in-situ camera: final heights only.
 
+    In child 1's facility (a budget with a clock, ``t_now_h``) the furnace does not sit idle while a sweep's results
+    are out: free slots grow replicates of the current baseline, as a grower makes forests at the best-known recipe
+    for other uses. They are grow-only, so they never hold up the sweep's indentations in the shared weekly session,
+    and at most a day's fill runs (RUNS_PER_DAY) are out at once, so the next sweep is not held up behind them.
+    The pace is the facility's (child 3's CONV: 3 runs a staffed day). The policy loop has no clock and compares
+    policies at equal runs, so it never fills.
+
     The numbers marked *assumption* need Rob's group to confirm (docs/overview.md open question 12 asks for the
-    runs-per-year number): five runs a day is the manual-furnace pace Hajilounezhad et al. 2021 quote
-    (science/questions.md, "almost a 100 years at five runs a day")."""
+    runs-per-year number). Hajilounezhad et al. 2021 quote five runs a day for a manual furnace
+    (science/questions.md, "almost a 100 years at five runs a day"); child 3 and child 1 use three."""
     name = "conventional"
     family = "conventional"
     human_decisions = True
     cadence = "weekly"
     insitu = False
-    RUNS_PER_DAY = 5           # Hajilounezhad et al. 2021 (npj Comput. Mater. 7, 134), quoted in science/questions.md
+    RUNS_PER_DAY = 3           # child 3's CONV (twin/econ.py), as child 1's facility; Hajilounezhad et al. 2021 quote 5
     DAYS_PER_WEEK = 5
     LEVELS = 5                 # assumption
     REPS = 2                   # assumption: duplicate runs per level (Oliver 2013: 15 % height scatter at one recipe)
@@ -919,6 +927,10 @@ class Conventional(Policy):
         self.pending = []          # (unit design, indent flags, why) not yet proposed
         self.sweep = None          # dict(factor, levels, runs (indices into history))
         self.history_runs = 0
+        self.fill_idle = kw.get("fill_idle", "auto")   # "auto": fill free slots only when the budget has a clock
+        self._fill = False
+        self.n_fill = 0
+        self._fill_landed = 0
 
     def weekly_budget(self):
         return self.RUNS_PER_DAY * self.DAYS_PER_WEEK
@@ -945,7 +957,7 @@ class Conventional(Policy):
         if self.factor_i == len(self.FACTORS):
             self.factor_i, self.round = 0, self.round + 1
 
-    def _plan_sweep(self):
+    def _plan_sweep(self, offset=0):
         f = self.FACTORS[self.factor_i]
         j = NAMES.index(f)
         span = self.SPAN0 / 2 ** self.round
@@ -960,7 +972,9 @@ class Conventional(Policy):
                 self.pending.append((u, ind, f"one factor at a time: {f} at level {lv:.2f} of the unit range, "
                                              f"round {self.round + 1}, replicate {r + 1}"))
         self.sweep["n_runs"] = len(levels) * self.REPS
-        self.sweep["start"] = self.data.n_runs + len([p for p in self.pending]) - self.sweep["n_runs"]
+        # the sweep's runs land after every run proposed before them (one furnace, first in, first out), fill runs
+        # still out included; without fill this equals the runs landed so far
+        self.sweep["start"] = len(self.proposed) + offset
 
     def _propose(self, n):
         U, info = [], []
@@ -968,10 +982,17 @@ class Conventional(Policy):
             if not self.pending:
                 if self.sweep is not None:
                     done = self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]
-                    if not done:
-                        break             # the week's runs wait for the sweep's results (the person decides weekly)
+                    if not done:          # the next sweep waits for this one's results (the person decides weekly)
+                        out_fill = self.n_fill - self._fill_landed                  # fill runs not yet back
+                        cap = len(U) + max(0, self.RUNS_PER_DAY - out_fill)          # at most a day's runs out
+                        while self._fill and len(U) < min(n, cap):
+                            self.n_fill += 1
+                            U.append(self.base.copy())
+                            info.append(dict(why="baseline replicate while the sweep's results are out",
+                                             indent=[False] * S.N_STRIPES))
+                        break
                     self._close_sweep()
-                self._plan_sweep()
+                self._plan_sweep(offset=getattr(self, "_n_pre", 0) + len(U))
             u, ind, why = self.pending.pop(0)
             U.append(u)
             info.append(dict(why=why, indent=ind))
@@ -982,6 +1003,11 @@ class Conventional(Policy):
     def propose(self, history, budget, rng=None):
         # a sweep closes only on results: sync first so that a finished sweep is adopted before planning the next
         self.data.sync(history)
+        has_clock = isinstance(budget, dict) and budget.get("t_now_h") is not None
+        self._fill = has_clock if self.fill_idle == "auto" else bool(self.fill_idle)
+        if self._fill:                     # fill runs back, from the requests the facility returns with results
+            self._fill_landed = sum(1 for h in history if isinstance(h, dict) and
+                                    str((h.get("request") or {}).get("why", "")).startswith("baseline replicate"))
         if self.sweep is not None and not self.pending and self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]:
             self._close_sweep()
         return super().propose(history, budget, rng)

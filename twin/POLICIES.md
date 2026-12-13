@@ -101,6 +101,39 @@ Every BoTorch fit and acquisition runs inside `torch.random.fork_rng()` with `to
 torch's global generator never moves and a GP row replays bit-identically on CPU. The test moves the global
 generator between two replays and compares every proposal bit for bit. Every seed used is in `seed_log`.
 
+A replay across commits: qLogNEI seed 0 on the virtual lab, rerun from a later commit (with the v0.2 changes)
+under a different CPU load, matched the grid's row bit for bit (every curve value, all 20 decisions, every seed).
+
+## Cost in the facility: the decision window
+
+Child 1's facility asks the policy for runs whenever a slot frees: about once per result, so 4,023 asks in the
+first year (child 5's count). An exact-GP decision costs 10 to 25 CPU-s, so a year-long row costs about 16 to 25
+CPU-hours without a window (child 5). Three things cut that on the policy side:
+
+- **No refit without new data.** A GP, hybrid or multi-fidelity arm keeps its fitted model when nothing has
+  landed since its last fit (no fit seed is drawn either).
+- **Mean-only, chunked predictions.** The recommendation and the local candidates need only the posterior mean, so
+  their predictions skip the variances (the means are bit-identical). Every prediction is made in chunks of 4,096
+  points, so the predictive covariance never spans every tested stripe (child 5 measured 6 GB at 12,000).
+- **An optional decision window.** `make(arm, seed, window_h=24, plan_runs=16)` plans `plan_runs` runs at the
+  first ask of a window and serves later asks from that plan, without a fit or an acquisition. A new decision starts
+  when:
+  - the window closes;
+  - the plan runs out;
+  - the approved box, the lots in the hotel or the fidelities change.
+
+  The plan does not see results that land inside the window, which is the price of the cheaper rows. With
+  16 runs, about a day of one cell, the window takes a year from about 4,000 decisions to about 365. It is off by
+  default, and off whenever the budget has no `t_now_h` (the policy loop), so the loop's rows are unchanged.
+
+**Integration check** (a scratch merge of children 1, 2, 4 and 5, not pushed): qLogNEI ran in child 1's facility on
+child 2's truth for 4 days, with the facility ready on day 1.
+
+- No errors; 45 results, all usable, every stripe indented; the best height was 3.8 mm by day 4.
+- The facility asked 44 times, for 1 or 2 runs each, at about 14 s a decision under the grid's load.
+- Multi-fidelity qNIPV (3 days, 37 results), the conventional sweeps in the conventional lab (45 days) and
+  qNIPV-then-qLogNEI in the conventional lab (30 days, 33 results) also ran without errors.
+
 ## The qNIPV-then-qLogNEI switch rule
 
 The arm switches at the first decision where the GP's mean posterior variance over the 256 reference recipes has
@@ -147,10 +180,25 @@ much longer than 6 min.
 - **Fixed inputs.** Al₂O₃, the He share and the preheat stay fixed (a wafer stock, no He line, no separate
   preheater).
 - **No camera.** The lab sees final heights only: its requests are `insitu`, which the facility maps to `final`.
+- **No idle furnace (in the facility only).** While a sweep's results are out, free furnace slots grow replicates
+  of the current baseline, as a grower makes forests at the best-known recipe for other uses.
+  - They are grow-only, so they never hold up the sweep's indentations in the shared weekly session.
+  - At most a day's runs of them are out at once, so the next sweep never waits behind them.
+  - This happens only when the budget has a clock (`t_now_h`, child 1's facility). The policy loop compares
+    policies at equal runs and never fills, so its rows are unchanged; `fill_idle=False` turns the fill off.
+
+In child 1's conventional lab (ready on day 1, seeds 0 to 2, 120 days), the fill takes the lab from 164 forests to
+239, about 3 a staffed day (child 3's figure). It completes the same 16 sweeps. Two earlier versions held the next
+sweep up and completed fewer:
+
+| Fill runs | Sweeps completed |
+|---|---|
+| indented, queued freely | 12 |
+| grow-only, queued freely | 14 |
 
 *Assumptions for Rob's group to confirm (docs/overview.md open question 12):* five levels, two replicates, one
-forest a level indented. The pace belongs to the facility: child 1 takes child 3's conventional values (3 runs a
-workday, half tested), while the policy plans whatever the week's budget allows.
+forest a level indented, and the baseline replicates. The pace belongs to the facility (child 3's CONV: 3 runs a
+staffed day). `RUNS_PER_DAY` is set to 3 to match it; Hajilounezhad et al. 2021 quote five for a manual furnace.
 
 ## The labs behind the loop
 
@@ -161,7 +209,7 @@ next batch is chosen. It has three truths, each hidden from the policies.
 |---|---|---|
 | `stub` | an analytic landscape (tests only) | 1,500 µm by construction |
 | `virtual` | the campaign run's virtual lab (`simulation/campaign/virtual_lab.py`), one truth for every seed | 2,531.5 µm (`simulation/campaign/out/truth_max.json`) |
-| `truth2` | child 2's truth (`twin/truth.py`); seed s plays on hidden landscape s mod 16 | child 2's oracle, per landscape (10.6 to 11.3 mm) |
+| `truth2` | child 2's truth (`twin/truth.py`); seed s plays on hidden landscape s mod 16 | child 2's oracle, per landscape (9.8 to 12.1 mm over the 16) |
 
 On `truth2` the loop draws the deposited film (Fe 4 %, Al₂O₃ 5 % log scatter, the evaporator route) and the 1.3 %
 of runs lost to faults from the facility stream (1), and passes the truth its own stream (4). Child 2's files stay
