@@ -12,6 +12,7 @@ the twin's lab does. Each cost is reported per year and per tested forest in fou
 python -m twin.econ all                    # prices -> econ_out/: costs.md, summary.json, lines.csv, figure
 python -m twin.econ_campaign --engine DIR  # run child 1's engine over seeds and years, cost every year
 python -m pytest twin/tests/test_econ.py -q
+python twin/tests/make_fixtures.py --engine DIR  # rebuild the tests' fixtures from child 1's engine (seed 0, two years)
 ```
 
 ## Prices
