@@ -23,9 +23,11 @@ twin child. Each child writes its own section; keep all of them when branches me
 - *The alloy targets* (`T1`, `T2` in `bench6.py`). The CNT targets are within 5, 2 and 1 % of the
   true maximum height. The second set is the same percentages of the tallest forest a hot-wall furnace can grow,
   because the conventional lab cannot reach the first set at all.
-- *`twin5_decisions.png` and `twin5_idle.png`* (when people decided, and idle instrument hours). The stand-in
-  campaigns have decision windows but no model of people's time. Child 1's facility engine has one; add these two
-  figures when the report reads the integrated twin's rows.
+- *`twin5_decisions.png`* (when people decided). The stand-in campaigns have decision windows but no model of
+  people's time. Child 1's facility engine has one, and the twin's rows carry people's hours by task, but they reach
+  the report through child 3's labor cost (`labor.png`); a timeline of decisions needs the event log, which the rows
+  leave out (`record_events` off). `twin5_idle.png` (idle instrument hours) is ported as `report/figures.py`
+  `fig_hours` (`hours.png`): the hours by child 1's facility states, grouped in `compare.STATE_GROUP`.
 - *`cloud.py`* (selling the automated lab's idle hours to outside users). Not part of this comparison. It could
   become a broader-impacts number once the facility engine reports idle hours.
 - *`trace.py`* (a per-run event trace). Child 1's event records and child 5's rows already hold the events; the

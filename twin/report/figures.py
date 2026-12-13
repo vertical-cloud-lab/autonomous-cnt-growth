@@ -11,6 +11,7 @@ import json
 import math
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -655,6 +656,67 @@ def fig_year1_arms(s, A):
     return _save(fig, "year1_arms.png")
 
 
+def fig_hours(s):
+    """Where each lab's instrument hours go in the twin (child 1's facility states, grouped as in
+    compare.STATE_GROUP): a dot per lab and group, the median over seeds, with its 10th to 90th percentile."""
+    Hs = s.get("hours") or {}
+    if not all(a in Hs for a in ("auto", "conv")):
+        return None
+    labs = (("auto", BLUE, 0.2), ("conv", GRAY, -0.2))
+    groups = [g for g in CMP.GROUP_ORDER if any(g in Hs[a]["groups"] for a, _, _ in labs)]
+    groups += sorted({g for a, _, _ in labs for g in Hs[a]["groups"]} - set(groups))
+    yrs = Hs["auto"]["horizon_h"] / (24 * YEAR)
+    fig, ax = plt.subplots(figsize=(W, H + 1.2), dpi=DPI)
+    y = np.arange(len(groups))[::-1].astype(float)
+    xmax = max(Hs[a]["groups"][g]["hi"] for a, _, _ in labs for g in Hs[a]["groups"])
+    for a, col, dy in labs:
+        for yi, g in zip(y, groups):
+            d = Hs[a]["groups"].get(g)
+            if d is None:                  # the arm logs no such state
+                ax.text(0.004 * xmax, yi + dy, "none logged", color=col, fontsize=SMALL_PT - 1, va="center",
+                        ha="left", style="italic")
+                continue
+            ax.plot([d["lo"], d["hi"]], [yi + dy] * 2, color=col, lw=4, alpha=0.45, solid_capstyle="butt")
+            ax.plot([d["median"]], [yi + dy], "o", color=col, ms=6.5)
+    g0 = "growing forests"
+    name = {"auto": "Autonomous cell", "conv": "Hand-run furnace"}
+    for a, col, dy in labs:                 # direct labels: the lab on the first row, then the values that matter
+        d = Hs[a]["groups"][g0]
+        left = d["hi"] > 0.5 * xmax         # a long bar takes its label on the left, inside the axes
+        _end_label(ax, d["lo"] if left else d["hi"], y[0] + dy, f"{name[a]}, {_fmt_int(d['median'])} h", col,
+                   fs=SMALL_PT, dx=8, ha="right" if left else "left")
+    for a, g in (("conv", "lab closed (outside people's hours)"), ("auto", "waiting for a person after a fault"),
+                 ("conv", "waiting for the next decision")):
+        d = Hs[a]["groups"].get(g)
+        if d and g in groups:
+            col, dy = {k: (c, o) for k, c, o in labs}[a]
+            _end_label(ax, d["hi"], y[groups.index(g)] + dy, f"{_fmt_int(d['median'])} h", col, fs=SMALL_PT, dx=8)
+    ax.set_yticks(y)
+    ax.set_yticklabels([textwrap.fill(g[0].upper() + g[1:], 21) for g in groups], fontsize=SMALL_PT,
+                       linespacing=1.05)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, xmax * 1.32)
+    ax.set_ylim(y[-1] - 0.6, y[0] + 0.6)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    yr = "year one" if yrs < 1.5 else f"{yrs:.0f} years"
+    ax.set_xlabel(f"Hours in {yr} ({Hs['auto']['horizon_h']:,.0f} in all)", fontsize=SMALL_PT + 1)
+    ax.grid(axis="x", color="#e6e6e6", lw=0.8)
+    ax.set_axisbelow(True)
+    share = {a: Hs[a]["groups"][g0]["median"] / Hs[a]["horizon_h"] for a, _, _ in labs}
+    closed = Hs["conv"]["groups"].get("lab closed (outside people's hours)")
+    span = "the year" if yrs < 1.5 else f"the {yrs:.0f} years"
+    title = (f"The cell grows forests {100 * share['auto']:.0f} % of {span}; the hand-run furnace "
+             f"{100 * share['conv']:.0f} %" + (f", and stands closed {100 * closed['median'] / Hs['conv']['horizon_h']:.0f} %"
+                                               if closed else ""))
+    rd = [Hs[a]["ready_day"]["median"] for a, _, _ in labs if Hs[a].get("ready_day")]
+    sub = (f"Hours in each state child 1's facility logs, median of {Hs['auto']['n']} seeds (bars: 10th to 90th "
+           f"percentile). Both labs start when the facility is ready (day {min(rd):.0f} to {max(rd):.0f}). "
+           "Child 1's furnace logs no faults, repairs or maintenance." if rd else None)
+    top = _header(fig, title, sub)
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.10)
+    return _save(fig, "hours.png")
+
 def main(summary=OUT / "summary.json", fig_dir=None):
     global FIG
     if fig_dir is not None:
@@ -664,7 +726,7 @@ def main(summary=OUT / "summary.json", fig_dir=None):
         A = CMP.from_bench(s["bench"])
         yc = 2 if all("y2" in s["costs"].get(a, {}) for a in ("auto", "conv")) else 1   # one-year rows: year 1
         both = all(a in A and a in s["costs"] for a in ("auto", "conv"))   # the cell's exact-GP arm may be ORC-only
-        made = [fig_year1_arms(s, A)] + ([fig_costs(s, yc), fig_labor(s, yc)] if both else [])
+        made = [fig_year1_arms(s, A)] + ([fig_costs(s, yc), fig_labor(s, yc), fig_hours(s)] if both else [])
         if both and _horizon(A) > 1.5 * YEAR:        # a time course needs more than the one-year report
             made += [fig_throughput(s, A), fig_quality(s, A, "rmse_logH", "quality.png"), fig_optimum(s, A),
                      fig_like(s, A)]

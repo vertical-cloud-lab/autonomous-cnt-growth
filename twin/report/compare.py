@@ -93,6 +93,48 @@ TWIN_BASIS = ("child 5's twin engine (children 1, 2 and 4's modules) on child 2'
               "report years only (no furnace-recipe subset); a forest is any good growth and 'tested' any indented or "
               "SEM-measured one; each seed has its own true maximum")
 
+# Child 1's facility states (`cell_state_h`) in the groups of hours.png, in its order; a state not listed is its own
+# group. Child 1's hand-run furnace logs only its working states, from the day the facility is ready.
+STATE_GROUP = {
+    "growth run": "growing forests",
+    "before the facility is ready": "before the facility is ready",
+    "closed (people's hours)": "lab closed (outside people's hours)",
+    "waiting for a person (fault)": "waiting for a person after a fault",
+    "waiting for a person (gas cylinder empty)": "waiting for a person after a fault",
+    "repair by a person": "repairs, recovery and aborted runs",
+    "automatic recovery": "repairs, recovery and aborted runs",
+    "growth run (aborted by a fault)": "repairs, recovery and aborted runs",
+    "no request from the policy": "waiting for the next decision",
+    "planned maintenance": "maintenance, checks, gas and unloading",
+    "automated self-test and leak test": "maintenance, checks, gas and unloading",
+    "pump-down, bake and leak test after work": "maintenance, checks, gas and unloading",
+    "gas cylinder change": "maintenance, checks, gas and unloading",
+    "unload": "maintenance, checks, gas and unloading",
+    "waiting for a part": "waiting for parts, coupons or the robot",
+    "no coupons": "waiting for parts, coupons or the robot",
+    "hotel empty, coupons in stock": "waiting for parts, coupons or the robot",
+    "waiting for the robot": "waiting for parts, coupons or the robot",
+}
+GROUP_ORDER = ["growing forests", "before the facility is ready", "lab closed (outside people's hours)",
+               "waiting for a person after a fault", "repairs, recovery and aborted runs",
+               "waiting for the next decision", "maintenance, checks, gas and unloading",
+               "waiting for parts, coupons or the robot"]
+
+
+def state_hours(r: dict) -> dict:
+    """Hours by facility state over a twin row's horizon. Child 1's furnace log starts on the ready day, so the hours
+    before it are added as "before the facility is ready"; a gap over 0.1 % of the horizon is "not accounted for"."""
+    res = r.get("result") or {}
+    st = {k: float(v) for k, v in (res.get("cell_state_h") or {}).items()}
+    if not st:
+        return {}
+    if "before the facility is ready" not in st and res.get("ready_day"):
+        st["before the facility is ready"] = 24.0 * float(res["ready_day"])
+    gap = 24.0 * float(r["horizon_days"]) - sum(st.values())
+    if abs(gap) > 0.001 * 24.0 * float(r["horizon_days"]):          # rounding in the log is a few hours a year
+        st["not accounted for"] = gap
+    return st
+
 
 def from_twin_row(r: dict) -> dict:
     """One row of child 5's twin engine in this module's fields (``load_rows``'s format)."""
@@ -115,7 +157,7 @@ def from_twin_row(r: dict) -> dict:
                 seed=c["seed"], years=c["years"], horizon_days=r["horizon_days"], ready_day=res.get("ready_day"),
                 H_max_um=r["H_max_um"], furnace_max_um=None, best_curve=r.get("best_curve") or [],
                 quality=quality, cum_week=cw, run_id=r.get("run_id"), row_sha256=r.get("row_sha256"),
-                source="twin")
+                state_h=state_hours(r), source="twin")
 
 
 def from_bench(paths) -> dict:
@@ -332,14 +374,12 @@ ROLE_MAP = {"GRA": "gra", "undergraduate": "undergrad", "staff": "staff", "PI": 
 
 
 def _econ_c3(E, lab, act, year, ready_day):
-    """One year of a lab priced by child 3's econ: its default activity scaled to this row's counts."""
+    """One year of a lab priced by child 3's econ: its default activity scaled to this row's counts, and its
+    calendar-driven parts and hours to the share of the year after ``ready_day``."""
     base = E.autonomous_activity() if lab == "autonomous" else E.conventional_activity()
     f = act["runs"] / max(base.runs, 1e-9)
-    if lab == "autonomous":
-        d0, d1 = (year - 1) * E.YEAR_D, year * E.YEAR_D
-        ff = max(0.0, min(1.0, (d1 - max(d0, ready_day)) / E.YEAR_D))
-    else:
-        ff = 1.0
+    d0, d1 = (year - 1) * E.YEAR_D, year * E.YEAR_D        # the share of the year after the ready day
+    ff = max(0.0, min(1.0, (d1 - max(d0, ready_day or 0.0)) / E.YEAR_D))
     a = E.scale(base, f, E.YEAR_D, ff)
     a.forests, a.tested = act["forests"], act["tested"]
     if lab == "conventional" and base.tested:
@@ -378,7 +418,11 @@ def costs(A, use_econ=True) -> dict:
     E, prov = econ_api() if use_econ else (None, None)
     for arm in A:
         lab = LAB_OF.get(arm) or next(iter(A[arm].values())).get("lab")
-        rd = float(np.median([r["ready_day"] for r in A[arm].values()])) if lab == "autonomous" else 0.0
+        r0 = next(iter(A[arm].values()))
+        # The cell waits for its facility; in the twin the hand-run lab does too (child 1's ready day), while the
+        # stand-ins' furnace runs from day 0. Calendar-driven costs and hours count from that day.
+        rd = (float(np.median([r["ready_day"] for r in A[arm].values()]))
+              if lab == "autonomous" or r0.get("source") == "twin" else 0.0)
         o = {}
         for y in REPORT_YEARS:
             act = activity_year(A, arm, y)
@@ -397,6 +441,26 @@ def costs(A, use_econ=True) -> dict:
                               gra_equiv=c["gra_equiv"], undergrad_hours=c["undergrad_hours"], source=c["source"])
         out[arm] = o
     out["_econ"] = prov or dict(root="twin/report/cost_standin.py")
+    return out
+
+
+def hours(A) -> dict:
+    """Instrument hours by facility state (child 5's twin rows only): per arm, the median and 10th to 90th
+    percentile over seeds of each state and of each group in STATE_GROUP, the horizon's hours and the ready day."""
+    out = {}
+    for a, S in A.items():
+        rows = [r for r in S.values() if r.get("state_h")]
+        if not rows:
+            continue
+        states = sorted({k for r in rows for k in r["state_h"]})
+        groups = sorted({STATE_GROUP.get(k, k) for k in states},
+                        key=lambda g: (GROUP_ORDER.index(g) if g in GROUP_ORDER else 99, g))
+        out[a] = dict(
+            n=len(rows), horizon_h=float(np.median([24 * r["horizon_days"] for r in rows])),
+            ready_day=_med_rng([r.get("ready_day") for r in rows]),
+            states={k: _med_rng([r["state_h"].get(k, 0.0) for r in rows]) for k in states},
+            groups={g: _med_rng([sum(v for k, v in r["state_h"].items() if STATE_GROUP.get(k, k) == g)
+                                 for r in rows]) for g in groups})
     return out
 
 
@@ -445,6 +509,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None, dr
         capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=None if bench else str(rows_dir),
         bench=[str(x) for x in bench] if bench else None,
         twin_arm_of={a: next(iter(s.values())).get("twin_arm") for a, s in A.items()} if bench else None,
+        **({"hours": H} if (H := hours(A)) else {}),
     )
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -629,7 +694,9 @@ def tables_md(s) -> str:
     src = s["costs"].get("_econ", {})
     L += ["", "## 4. Cost by category, a year and per tested forest (low to high; capital amortized, apart)", "",
           "Priced by " + (f"child 3's `twin/econ.py` ({src.get('root')} at {src.get('commit')})" if src.get("commit")
-                          else "the stand-in `cost_standin.py`") + ", each lab's activity scaled to its arm's counts.",
+                          else "the stand-in `cost_standin.py`") + ", each lab's activity scaled to its arm's counts."
+          + (" Calendar-driven parts and hours count from each lab's ready day: in the twin the hand-run lab waits "
+             "for the facility too." if twin else ""),
           ""]
     L += ["| Arm | Year | Consumables | Running | Labor | Capital (amortized) | Per tested forest, no capital | with capital | GRA equivalents | Undergraduate h |",
           "|---|---|---|---|---|---|---|---|---|---|"]
@@ -644,6 +711,25 @@ def tables_md(s) -> str:
             L.append(f"| {arm_name(s, a)} | {y} | {_usd(t.get('consumables'))} | {_usd(t.get('running'))} | "
                      f"{_usd(t.get('labor'))} | {_usd(t.get('capital'))} | {_usd(c['per_tested'])} | "
                      f"{_usd(c['per_tested_with_capital'])} | {c['gra_equiv']:.2f} | {c['undergrad_hours']:,.0f} |")
+    H = s.get("hours") or {}
+    if H:
+        arms = list(H)
+        L += ["", "## 5. Where the instrument's hours go (child 1's facility states; median, 10th to 90th percentile)",
+              "", "Hours over each row's horizon, by the state child 1's facility logs (`cell_state_h`). The hand-run "
+              "furnace's log starts on the day the facility is ready; the hours before it are added as \"before the "
+              "facility is ready\". A dash: the arm logs no such state. *Group* is the row of `hours.png`.", "",
+              "| State | Group | " + " | ".join(arm_name(s, a) for a in arms) + " |", "|---|---|" + "---|" * len(arms)]
+        order = {k: i for i, k in enumerate(GROUP_ORDER)}
+        states = sorted({k for a in arms for k in H[a]["states"]},
+                        key=lambda k: (order.get(STATE_GROUP.get(k, k), 99),
+                                       -max((H[a]["states"].get(k) or {"median": 0})["median"] for a in arms)))
+
+        def hr(d):
+            return "-" if d is None else f"{d['median']:,.0f} ({d['lo']:,.0f} to {d['hi']:,.0f})"
+        for k in states:
+            L.append(f"| {k} | {STATE_GROUP.get(k, k)} | " + " | ".join(hr(H[a]["states"].get(k)) for a in arms)
+                     + " |")
+        L.append("| Hours in the horizon | | " + " | ".join(f"{H[a]['horizon_h']:,.0f}" for a in arms) + " |")
     L.append("")
     return "\n".join(L)
 

@@ -38,7 +38,7 @@ release notes).
     2's optimum sets 15 to 163 °C below the substrate;
   - the integrated twin's first year (child 5's engine at db56787 with its pin, run here because its rows hadn't
     landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
-    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $274 per tested forest;
+    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest;
   - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
     inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
     never adopts a sweep's result in the cell, because the cell's runs carry the measured film and

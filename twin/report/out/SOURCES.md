@@ -18,6 +18,7 @@ Hashes of every file are in [`../MANIFEST.csv`](../MANIFEST.csv) and [`MANIFEST.
 | `twin/fig/year1_arms.png` | Simulation | each arm of the twin engine at day 365: tested forests, model error, coverage, best tested recipe | `figures.py` from `twin/summary.json` |
 | `twin/fig/cost_by_category.png` | Simulation | the twin's year-1 cost by category and per tested forest | `figures.py` |
 | `twin/fig/labor.png` | Simulation | the twin's year-1 hours by role and by task | `figures.py` |
+| `twin/fig/hours.png` | Simulation | where each instrument's hours go in the twin's first year, by child 1's facility states | `figures.py` |
 | `anim/campaign_side_by_side.mp4` | Simulation, two Render insets | one slice of each lab's model filling in over 10 years, seed 1 | `animate.py` |
 | `anim/frame_000.png`, `frame_067.png`, `frame_200.png` | Simulation, two Render insets | the video's first, middle and last frames | `animate.py` |
 

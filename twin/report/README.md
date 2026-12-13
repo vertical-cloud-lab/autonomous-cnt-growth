@@ -87,25 +87,35 @@ that arm has seeds 0 and 2 to 12.
 | within 1 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | Best recipe tested, its true height, year 1 | 6,960 µm (65 %) | 3,196 µm (30 %) |
 | Year 1 cost, consumables (midpoint, range) | $36.5k ($21.1k to $57.0k) | $3.9k ($2.2k to $6.2k) |
-| running (power, cooling, exhaust, cylinders) | $19.8k ($10.4k to $29.9k) | $12.6k ($4.7k to $22.8k) |
-| labor | $25.2k ($21.3k to $32.6k) | $32.8k ($30.2k to $41.1k) |
+| running (power, cooling, exhaust, cylinders) | $19.8k ($10.4k to $29.9k) | $12.3k ($4.4k to $22.3k) |
+| labor | $25.2k ($21.3k to $32.6k) | $31.8k ($29.3k to $39.9k) |
 | capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | $2.3k ($1.8k to $3.3k) |
-| Per tested forest, without capital | $24 ($15 to $35) | $262 ($197 to $373) |
-| Per tested forest, with capital | $40 ($28 to $55) | $274 ($207 to $391) |
-| Labor, year 1 | 0.15 GRA-equivalents; 576 undergraduate h | 0.59 GRA-equivalents; 336 undergraduate h |
+| Per tested forest, without capital | $24 ($15 to $35) | $255 ($191 to $364) |
+| Per tested forest, with capital | $40 ($28 to $55) | $267 ($201 to $382) |
+| Labor, year 1 | 0.15 GRA-equivalents; 576 undergraduate h | 0.58 GRA-equivalents; 316 undergraduate h |
 
 ![every arm at day 365](out/twin/fig/year1_arms.png)
 
 Costs and labor: [`out/twin/fig/cost_by_category.png`](out/twin/fig/cost_by_category.png) and
 [`out/twin/fig/labor.png`](out/twin/fig/labor.png); every table: [`out/twin/tables.md`](out/twin/tables.md).
+Calendar-driven costs count from each lab's ready day, since in the twin the hand-run lab also waits for the facility
+(DEC-687).
 
 In its first year the cell tests 18 times as many forests as the hand-run lab, and its model misses held-out recipes
 over all inputs by 64 % against 528 %. Its best recipe reaches 65 % of the tallest forest, against 30 %; neither lab
-gets within 5 % in a year. A tested forest costs $40 against $274 with capital. The Sobol cell maps best (46 %) but
+gets within 5 % in a year. A tested forest costs $40 against $267 with capital. The Sobol cell maps best (46 %) but
 finds less (43 % of the maximum), the same trade between mapping and optimizing as in child 5's campaign-engine grid
 below. The twin is close to the stand-ins on throughput and cost per tested forest (14 times as many tested forests in
 year 2 there, $40 against $255). On the twin the hand-run lab's model is worse (528 % over all inputs, against 328 %),
 and the cell's best recipe after a year is further from the maximum (65 % against 86 %).
+
+![where each instrument's hours go in year one](out/twin/fig/hours.png)
+
+Where the hours go explains the gap in throughput. The cell grows forests 56 % of its first year and the hand-run
+furnace 10 %; the furnace stands closed outside people's hours 62 % of the year. Both labs first wait about 83 days
+for the facility. After that, the cell's largest loss is waiting for a person after a fault: 887 h, 10 % of the year.
+Child 1's furnace logs no faults, repairs or maintenance, so its hours are optimistic. Every state is in section 5 of
+[`out/twin/tables.md`](out/twin/tables.md).
 
 The like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the cell
 the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
@@ -186,7 +196,12 @@ stays higher.
   the share of truths inside the 90 % interval falls from 84 % to 49 %. The steps line up with the campaign engine's
   refits, which come on a doubling schedule. Whether a policy that keeps spending runs on the map holds the error down
   is untested.
-- The furnace runs from day 0; the cell is ready between day 60 and day 100.
+- The furnace runs from day 0; the cell is ready between day 60 and day 100. In the twin both labs wait for the
+  facility (a median of 83 days).
+- In the twin's first year the cell waits for a person after a fault for 887 h (10 % of the year), more than its
+  maintenance, checks, gas changes and unloading together (568 h). Child 1's furnace logs no faults, so the hand-run
+  lab's hours are optimistic. An on-call person who resets faults remotely (child 1's `remote_reset`, off in these
+  rows) is the lever to test.
 - On its own recipes the furnace's model can be better. Run by the optimizer, it misses furnace recipes by 35 % at day
   365, against 51 % for the cell.
 

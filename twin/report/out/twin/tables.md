@@ -48,10 +48,36 @@ RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, fro
 
 ## 4. Cost by category, a year and per tested forest (low to high; capital amortized, apart)
 
-Priced by child 3's `twin/econ.py` (claude/twin-econ at b96507d), each lab's activity scaled to its arm's counts.
+Priced by child 3's `twin/econ.py` (claude/twin-econ at b96507d), each lab's activity scaled to its arm's counts. Calendar-driven parts and hours count from each lab's ready day: in the twin the hand-run lab waits for the facility too.
 
 | Arm | Year | Consumables | Running | Labor | Capital (amortized) | Per tested forest, no capital | with capital | GRA equivalents | Undergraduate h |
 |---|---|---|---|---|---|---|---|---|---|
-| conventional lab, one factor at a time (child 4) | 1 | $2,203 to $6,248 | $4,677 to $22,777 | $30,216 to $41,123 | $1,771 to $3,271 | $197 to $373 | $207 to $391 | 0.59 | 336 |
+| conventional lab, one factor at a time (child 4) | 1 | $2,203 to $6,248 | $4,442 to $22,339 | $29,324 to $39,891 | $1,771 to $3,271 | $191 to $364 | $201 to $382 | 0.58 | 316 |
 | autonomous lab, Sobol recipes (space-filling) | 1 | $25,586 to $69,209 | $11,182 to $31,355 | $23,306 to $35,764 | $43,915 to $69,224 | $14.28 to $32.41 | $24.72 to $48.87 | 0.15 | 675 |
 | autonomous lab, qNIPV then EI, sparse GP | 1 | $21,123 to $56,967 | $10,384 to $29,920 | $21,296 to $32,624 | $43,915 to $69,224 | $15.31 to $34.66 | $28.05 to $54.73 | 0.15 | 576 |
+
+## 5. Where the instrument's hours go (child 1's facility states; median, 10th to 90th percentile)
+
+Hours over each row's horizon, by the state child 1's facility logs (`cell_state_h`). The hand-run furnace's log starts on the day the facility is ready; the hours before it are added as "before the facility is ready". A dash: the arm logs no such state. *Group* is the row of `hours.png`.
+
+| State | Group | conventional lab, one factor at a time (child 4) | autonomous lab, Sobol recipes (space-filling) | autonomous lab, qNIPV then EI, sparse GP |
+|---|---|---|---|---|
+| growth run | growing forests | 902 (804 to 948) | 4,824 (4,519 to 5,446) | 4,885 (4,611 to 5,246) |
+| before the facility is ready | before the facility is ready | 1,985 (1,673 to 2,271) | 1,985 (1,673 to 2,271) | 2,021 (1,812 to 2,291) |
+| closed (people's hours) | lab closed (outside people's hours) | 5,439 (5,254 to 5,660) | - | - |
+| waiting for a person (fault) | waiting for a person after a fault | - | 904 (680 to 1,071) | 886 (719 to 995) |
+| waiting for a person (gas cylinder empty) | waiting for a person after a fault | - | 0 (0 to 0) | 1 (0 to 31) |
+| growth run (aborted by a fault) | repairs, recovery and aborted runs | - | 87 (80 to 96) | 73 (65 to 85) |
+| repair by a person | repairs, recovery and aborted runs | - | 67 (37 to 97) | 73 (58 to 126) |
+| automatic recovery | repairs, recovery and aborted runs | - | 19 (15 to 21) | 12 (11 to 16) |
+| no request from the policy | waiting for the next decision | 425 (387 to 446) | - | - |
+| planned maintenance | maintenance, checks, gas and unloading | - | 292 (279 to 344) | 269 (260 to 305) |
+| unload | maintenance, checks, gas and unloading | - | 158 (148 to 179) | 130 (123 to 142) |
+| automated self-test and leak test | maintenance, checks, gas and unloading | - | 112 (107 to 121) | 109 (104 to 120) |
+| gas cylinder change | maintenance, checks, gas and unloading | - | 41 (37 to 47) | 53 (44 to 114) |
+| pump-down, bake and leak test after work | maintenance, checks, gas and unloading | - | 8 (1 to 11) | 7 (1 to 13) |
+| waiting for a part | waiting for parts, coupons or the robot | - | 41 (0 to 450) | 71 (0 to 499) |
+| no coupons | waiting for parts, coupons or the robot | 38 (37 to 40) | - | - |
+| hotel empty, coupons in stock | waiting for parts, coupons or the robot | - | 38 (6 to 65) | 1 (0 to 10) |
+| waiting for the robot | waiting for parts, coupons or the robot | - | 0 (0 to 1) | 0 (0 to 1) |
+| Hours in the horizon | | 8,766 | 8,766 | 8,766 |

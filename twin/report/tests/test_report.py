@@ -60,6 +60,22 @@ def test_from_twin_row_maps_counts_quality_and_arm():
     assert CMP.time_to(x, 0.95) == (730.5, False)
 
 
+
+def test_state_hours_adds_the_furnace_hours_before_the_facility_is_ready():
+    r = _twin_row(years=1.0)
+    hz = 24 * r["horizon_days"]                                   # 8,766 h
+    ready = 24 * r["result"]["ready_day"]
+    r["result"]["cell_state_h"] = {"closed (people's hours)": hz - ready - 900.0, "growth run": 900.0}
+    st = CMP.from_twin_row(r)["state_h"]
+    assert st["before the facility is ready"] == pytest.approx(ready)
+    assert "not accounted for" not in st and sum(st.values()) == pytest.approx(hz)
+    r["result"]["cell_state_h"]["growth run"] = 800.0             # 100 h missing from the log: reported, not hidden
+    assert CMP.from_twin_row(r)["state_h"]["not accounted for"] == pytest.approx(100.0)
+    H = CMP.hours({"conv": {3: CMP.from_twin_row(r)}})["conv"]
+    assert H["groups"]["growing forests"]["median"] == 800.0
+    assert H["groups"]["lab closed (outside people's hours)"]["median"] == pytest.approx(hz - ready - 900.0)
+    assert CMP.hours({"conv": {3: CMP.from_twin_row(_twin_row())}}) == {}    # no log, no hours
+
 def test_from_bench_keeps_other_arms_and_skips_errors(tmp_path):
     import json
     p = tmp_path / "initial_twin.jsonl"
