@@ -9,7 +9,7 @@ twin/report/out/anim/youtube_description.txt,1422,2156c303d6d2f4049e6866d1a008b1
 twin/report/out/child5_initial.json,1811,00bf33173a841e4095de675ad0891e1690e5c28dc18fc2e993694711fe22608a,python twin/report/child5_initial.py --rows initial.jsonl --code 2a6d898,this commit; claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl,repo
 twin/report/out/child5_initial.md,422,6545c143f17f2d3b497c10b413b28d3b6986b41ed5f8dd737d9a03ac5c04452d,python twin/report/child5_initial.py --rows initial.jsonl --code 2a6d898,this commit; claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl,repo
 twin/report/out/fig/cost_by_category.png,198846,73e5a233a5cd23794c2b1fa06568f9012e35c7e481fdccaf2a924545e55637ce,python twin/report/figures.py,this commit,repo
-twin/report/out/fig/labor.png,204245,6ef1e791e6e11313174367c0ff3d5d627fb7ff68193023ddb07d7eb9bda082e3,python twin/report/figures.py,this commit,repo
+twin/report/out/fig/labor.png,206905,9fd2876de3cefe73ba7a643790357801352c61530181402691c6960d68806860,python twin/report/figures.py,this commit,repo
 twin/report/out/fig/like_with_like.png,162355,81a0a0de28b472c5caf0608b19082cd81f7e8c41763651c908d9a38a12cd25ac,python twin/report/figures.py,this commit,repo
 twin/report/out/fig/quality.png,248775,0c6f6f774740fb016ea036ecd0fcb9e6fbcc417589008ece5ef9c01708000a36,python twin/report/figures.py,this commit,repo
 twin/report/out/fig/quality_all_inputs.png,246801,4ce54f6eac5694a02053e6bdbb3fdc327e89988003aa4e18a912758cec4fdbff,python twin/report/figures.py,this commit,repo
