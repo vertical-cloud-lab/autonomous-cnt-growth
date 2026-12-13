@@ -42,9 +42,13 @@ decisions; it is not an approval (approvals are quoted in `decisions/decisions.c
     surfaces (FP-07's cradle, FP-22's arch) are not programmed; the voxel check shows them as stock left, and
     `hours.py` prices that stock at a cautious roughing rate plus an hour of hand programming.
   - Electronics: 638 conductor records in seven harnesses and a fuse schedule. All 607 connector pins used have a
-    row in `pinouts.md`; of its 122 rows, 69 are verified against makers' documents, 18 partly, 30 not (mostly
-    pages that blocked the runner) and 5 n/a. No custom PCB is needed (DEC-995). The
-    wiring forced 28 proposed changes (terminal count, breakers, fuses, supplies, a second safety relay).
+    row in `pinouts.md`; of its 122 rows, 82 are verified against makers' documents, 18 partly, 17 not and 5 n/a.
+    The pages that blocked the runner were read through the lab Pi (no sign-ins), which turned 13 rows to verified
+    and 6 to partly. Of the 17 left, 10 are parts not yet chosen, 2 are retired parts, the furnace's 2 are not
+    published, and 3 pages blocked both routes (IDP3B01, HW1B-M1F10-S, USB-RS485-WE-1800-BT). No custom PCB is
+    needed (DEC-995). The wiring forced 37 proposed changes (terminal count, breakers, fuses, supplies, a second
+    safety relay; from the datasheets: the gas detector's alarm contacts, one close switch on the gate valve, and a
+    convection gauge on a flammable foreline, proposed as RISK-984).
   - Tools: 49 tools (13 to buy, 25 likely on hand at BYU), 58 maintenance tasks, about 268 person-hours a year.
 - **Decided (working):** the CAM's hours replace the X2 and XM1 guesses (DEC-991); consumables stay out of the
   baseline (DEC-996); bar pieces get the bar their program needs (DEC-997); FP-07's stock, FP-26, FP-51 and FP-52 are left to their owners as proposals.
@@ -59,8 +63,8 @@ decisions; it is not an approval (approvals are quoted in `decisions/decisions.c
   old 14 mm stock. C65B3X23EuY is a duplicate of the FP-01 clip (a retry after the first
   upload printed no link); the upload token cannot delete it. A first FP-26 upload failed on YouTube's 100-character
   title limit.
-- **Unsure:** NFPA 79 ampacities were recalled, not read (nfpa.org was down); 30 pinouts are not verified (vendor
-  pages blocked the runner); the shop allowances are digital-alloy-lab's, not BYU's.
+- **Unsure:** NFPA 79 ampacities were recalled, not read (nfpa.org was down); 17 pinout rows are not verified (parts not
+  chosen, retired parts, unpublished pinouts and three pages that blocked both routes); the shop allowances are digital-alloy-lab's, not BYU's.
 - **Next:** the CAD owners decide the proposed changes; the BYU shop reviews the programs on its control and dry
-  runs them; SendCutSend quotes the plates on upload; the blocked pinouts through the lab Pi.
+  runs them; SendCutSend quotes the plates on upload; the unverified pinouts are checked on receipt (the list at the end of `electronics/pinouts.md`); Brian and BYU EHS decide RISK-984.
 - **Time:** 20:40 to about 02:40 UTC (six hours).
