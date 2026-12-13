@@ -327,3 +327,25 @@ def test_no_refit_when_nothing_new_landed(arm):
     assert fits() == n1, "refit without new data"
     ua, ub = np.array([r["u"] for r in a]), np.array([r["u"] for r in b])
     assert len(b) == 2 and not any(np.allclose(x, y) for x in ub for y in ua)
+
+
+def test_decision_window_serves_a_plan():
+    """window_h (child 5's sizing): the first ask plans plan_runs runs and serves n; later asks inside the window are
+    served from that plan with no new fit or acquisition; after the window, or when the approved box changes, the
+    policy decides again. Without t_now_h (the policy loop) nothing changes."""
+    pol, hist, _ = _campaign("qlognei", decisions=6, batch=3, window_h=24.0, plan_runs=8)
+    budget = lambda t, **kw: dict(n=2, fidelities=["insitu", "indent"], t_now_h=t, **kw)
+    a = pol.propose(hist, budget(100.0))
+    k, n_seeds = pol.k, len(pol.seed_log)
+    b = pol.propose(hist, budget(101.0))
+    c = pol.propose(hist, budget(110.0))
+    assert pol.k == k and len(pol.seed_log) == n_seeds, "decided again inside the window"
+    U = np.array([r["u"] for r in a + b + c])
+    assert len(U) == 6 and len(np.unique(np.round(U, 9), axis=0)) == 6
+    assert all("planned at 100.0 h" in r["why"] for r in b + c)
+    d = pol.propose(hist, budget(125.0))                        # the window has closed
+    assert pol.k == k + 1 and len(d) == 2
+    lo, hi = S.VL.lows_highs()
+    e = pol.propose(hist, budget(126.0, approved_box=(lo, (np.asarray(lo) + np.asarray(hi)) / 2)))
+    assert pol.k == k + 2                                        # a new approved box: decide again
+    assert all(np.all(np.asarray(r["recipe"]) <= (np.asarray(lo) + np.asarray(hi)) / 2 + 1e-9) for r in e)

@@ -221,6 +221,11 @@ class Policy:
         self.fidelities = ("insitu", "indent")
         self.interfaces_pkg = _check_interfaces()
         self.proposed = []          # unit designs of every run this policy asked for, in order
+        # an optional decision window (child 5's sizing, issue 72): plan about a day's runs at once and serve the
+        # facility's asks from that plan until the window closes, instead of deciding at every ask
+        self.window_h = kw.get("window_h")
+        self.plan_runs = int(kw.get("plan_runs", 16))
+        self._plan, self._plan_t, self._plan_ctx = [], None, None
 
     # seeds
     def tseed(self, purpose):
@@ -262,6 +267,17 @@ class Policy:
         self.data.sync(history)
         if n <= 0:
             return []
+        t_now = budget.get("t_now_h") if isinstance(budget, dict) else None
+        windowed = bool(self.window_h) and t_now is not None
+        if windowed:
+            ctx = (None if self.box is None else (tuple(np.round(self.box[0], 9)), tuple(np.round(self.box[1], 9))),
+                   None if self.lots is None else tuple(self.lots), self.fidelities)
+            if (self._plan and len(self._plan) >= n and ctx == self._plan_ctx
+                    and float(t_now) < self._plan_t + float(self.window_h)):
+                out, self._plan = self._plan[:n], self._plan[n:]
+                self.proposed += [r["u"].copy() for r in out]
+                return [dict(r, why=r["why"] + f" (planned at {self._plan_t:.1f} h)") for r in out]
+            n_ask, n = n, max(n, self.plan_runs)
         U, info = [], []
         while self.seed_queue and len(U) < n:
             u, why = self.seed_queue.pop(0)
@@ -275,7 +291,6 @@ class Policy:
         if not len(U):
             return []
         U = self.snap(self.in_box(np.clip(np.atleast_2d(np.array(U)), 0.0, 1.0)))[:n]
-        self.proposed += [u.copy() for u in U]
         out = []
         can_indent = "indent" in self.fidelities
         for u, inf in zip(U, info):
@@ -286,6 +301,10 @@ class Policy:
                             tag=why[:60], priority=inf.get("acq"), u=u, x=S.as_recipe(u), indent=ind, why=why,
                             policy=self.name, decision=self.k))
         self.k += 1
+        if windowed:
+            out, self._plan = out[:n_ask], out[n_ask:]
+            self._plan_t, self._plan_ctx = float(t_now), ctx
+        self.proposed += [r["u"].copy() for r in out]
         return out
 
     def inflight(self):
@@ -542,8 +561,8 @@ class GPArm(Policy):
         self._fit_key = key
         return self.sur
 
-    def predict(self, U):
-        return self.sur.predict(U)
+    def predict(self, U, mean_only=False):
+        return self.sur.predict(U, mean_only=mean_only)
 
     def recommend(self, history):
         self.data.sync(history)
@@ -551,14 +570,14 @@ class GPArm(Policy):
         if len(Ue) < 2 * S.N_STRIPES:
             return super().recommend(history)
         self.fit()
-        mu, _ = self.predict(Ue)
+        mu, _ = self.predict(Ue, mean_only=True)
         return Ue[int(np.argmax(mu))]
 
     def candidates(self, local=True):
         Uc = self.sobol(self.n_cand)
         if local and self.n_local:
             Ue = self.data.get("Uend")
-            mu, _ = self.predict(Ue)
+            mu, _ = self.predict(Ue, mean_only=True)
             top = Ue[np.argsort(-mu)[:10]]
             Uc = np.vstack([Uc, self.snap(self.in_box(S.ENG.local_candidates(top, self.n_local, self.drng)))])
         return Uc
@@ -807,7 +826,7 @@ class MFQNIPV(GPArm):
         self._fit_key = key
         return self.two
 
-    def predict(self, U):
+    def predict(self, U, mean_only=False):
         return self.two.predict(U, 0)
 
     def recommend(self, history):
