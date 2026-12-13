@@ -22,7 +22,7 @@ results to its own branch:
 |---|---|---|---|---|
 | This brief: the twin's grid | `twin/orc/BRIEF.md` on `claude/twin-repro` (PR 77) | any time | as above | `~/cnt_hpc/runs/<thread>-<run id>` (`twin/` under it with the other brief) |
 | The coupled heat, flow and chemistry campaign for the reaction cell (ping J) | [`simulation/coupled-cht/orc/BRIEF.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/claude/video-v3/simulation/coupled-cht/orc/BRIEF.md) on `claude/video-v3` (PR 70) | any time | about 200 core-hours of CPU (about 400 allocated), 93 cases, no GPUs, 4 to 6 h of wall time once it starts (its `orc/README.md`, "Sizing") | its own run folder (`cht/` under it with this brief), worktree at the commit that has `simulation/coupled-cht/orc/`; shared installs in `~/cnt_hpc/shared` |
-| The MLIP fetch (run 11, round `prod1`: j1b, j1c and j2) | [`simulation/mlip/orc/BRIEF.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/claude/simulation-wave/simulation/mlip/orc/BRIEF.md) on `claude/simulation-wave` (PR 42) | once j2's last tasks end, estimated at 15:00 UTC on 2026-12-14 | a fetch, no new compute; about 1.5 GB of bundles, encrypted artifact copies and plain Box and OneDrive copies, as its brief says | `~/cnt_hpc/mlip/` (its campaign, made before the one-folder-per-session rule); runs `orc_mlip.sh` from a checkout of `claude/simulation-wave` |
+| The MLIP fetch (run 11, round `prod1`: j1b, j1c and j2) | [`simulation/mlip/orc/BRIEF.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/claude/simulation-wave/simulation/mlip/orc/BRIEF.md) on `claude/simulation-wave` (PR 42) | once j2's last tasks end, estimated by Slurm at 15:00 UTC on 2026-12-14 (posting earlier fetches what has finished and lists the rest) | a fetch, no new compute: about 1.5 GB of new bundles, plus the first session's five (125 MB) copied to Box again; encrypted artifact copies and plain Box and OneDrive copies, as its brief says | `~/cnt_hpc/mlip/` (its campaign, made before the one-folder-per-session rule); runs `orc_mlip.sh` from a checkout of `claude/simulation-wave` |
 
 - **The twin and the coupled-heat-flow campaign can share one session.** Give each its own folder under the
   session's run folder, each with its own `repo` worktree: the twin's at `claude/twin-repro`, ping J's at
@@ -61,8 +61,8 @@ the plan's commit.
    - **"match", or "Accepted"** (byu-vcl's rule): ORC computes what the runner computed. Go on.
    - **"GP check exit 1 ... no rows made here", with only `torch_blas`, `torch_math` and `gp_fit` in its "probe groups
      that differ"** and a CPU of another model than the reference's: this is the known cross-CPU caveat. torch's
-     MKL arithmetic follows the CPU's vendor even under the portable pin, so a GP campaign's fits, and then its
-     decisions, drift from the runner's (`twin/out/checks/cross_cpu/README.md`). Report it, submit the smoke plan
+     CPU kernels give different last bits on AMD EPYC and Intel Xeon even under the portable pin, so a GP
+     campaign's fits, and then its decisions, drift from the runner's (`twin/out/checks/cross_cpu/README.md`). Report it, submit the smoke plan
      again with `TWIN_CROSS_CPU=1` in front, and use `TWIN_CROSS_CPU=1` for every submit from then on. Rows made
      there replay bit for bit on ORC's CPU model, not on the runner's.
    - **Anything else** (numpy, scipy, OpenBLAS or the virtual lab differs, the pin has problems, versions differ):
@@ -83,7 +83,7 @@ the plan's commit.
    its rows can be rerun on a node like the one that made them. If ORC's factor from step 2 is above 2, say so
    before submitting the decade plans: their longest rows may not fit the limit.
    No GPU job: the arms that would gain from one (the exact GPs) run on the CPU only in child 4's code, and a GPU
-   row would not replay bit for bit against the CPU pin (DEC-676).
+   row would not replay bit for bit against the CPU pin (DEC-674).
 4. **Watch:** `bash twin/orc/orc.sh status <plan>` shows the queue and what each job has left. A task that failed,
    was cancelled or hit its limit is fixed by running `submit` again: rows are atomic, so only unfinished rows
    rerun. Read a failed task's log in `$RUN_DIR/logs/`. Don't cancel jobs you didn't submit in this session.
@@ -130,8 +130,8 @@ How the hours are estimated (`twin/sizing.py` `twin_estimate`; measured rows in 
 ## Cross-CPU: what replays bit for bit, and where
 
 Under the portable pin, a row replays bit for bit on a machine with the same CPU model as the one that made it
-(recorded in each row's `env.cpu`). Across CPU vendors, torch's MKL arithmetic differs in the last bits, and a GP
-campaign's fits and then its decisions drift. On this runner (an {{REF_CPU}}), the three GP rows made on an AMD EPYC
+(recorded in each row's `env.cpu`). Between AMD EPYC and Intel Xeon CPUs, torch's CPU kernels (matrix products and
+elementwise math) differ in the last bits, and a GP campaign's fits and then its decisions drift. On this runner (an {{REF_CPU}}), the three GP rows made on an AMD EPYC
 9V45 under the same pin and code all reran differently. byu-vcl's own kernel probe agrees: it matches its AMD
 reference in numpy, scipy, OpenBLAS and whole GP fits, and not in torch's BLAS and math. The evidence and what was
 tried are in `twin/out/checks/cross_cpu/README.md`. Rows from different CPUs are still valid replicates of their
