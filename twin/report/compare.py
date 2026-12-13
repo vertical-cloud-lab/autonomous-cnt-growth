@@ -69,6 +69,10 @@ def load_rows(rows_dir: Path = ROWS) -> dict:
 # facility, child 4's policies and child 2's truth. The four that match this report's arms; the others keep their names.
 TWIN_ARM = {"proposed+nipv_then_lognei": "auto", "conventional+conventional": "conv",
             "proposed+conventional": "auto_ofat", "conventional+nipv_then_lognei": "conv_bo"}
+# The exact-GP arm runs on ORC only, for one year (child 5's DEC-674), so the decade grid's autonomous lab is the same
+# policy on the campaign engine's inducing-point GP: qNIPV, then EI after the engine's switch (twin/policies.py
+# SparseArm kind "hybrid"). It stands in for "auto" only where the exact-GP arm has no rows; the summary records it.
+TWIN_AUTO_FALLBACK = "proposed+sparse_hybrid"
 TWIN_BASIS = ("child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in "
               "rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins "
               "follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the "
@@ -117,6 +121,10 @@ def from_bench(paths) -> dict:
             a = A.setdefault(x["arm"], {})
             if x["seed"] not in a or x["horizon_days"] > a[x["seed"]]["horizon_days"]:
                 a[x["seed"]] = x
+    if "auto" not in A and TWIN_AUTO_FALLBACK in A:         # the decade grid: no exact-GP rows
+        A["auto"] = A.pop(TWIN_AUTO_FALLBACK)
+        for x in A["auto"].values():
+            x["arm"] = "auto"
     return A
 
 
@@ -406,6 +414,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None) ->
         standin={a: next(iter(s.values())).get("standin") for a, s in A.items()},       # per arm: grids differ
         capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=None if bench else str(rows_dir),
         bench=[str(x) for x in bench] if bench else None,
+        twin_arm_of={a: next(iter(s.values())).get("twin_arm") for a, s in A.items()} if bench else None,
     )
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -439,7 +448,9 @@ def headline_md(s) -> str:
     """The README's comparison table: the autonomous lab against each furnace, one column an arm."""
     twin = s["basis"].startswith("child 5's twin engine")
     cols = [a for a in ("auto", "conv", "conv_w") if a in s["throughput"]]
-    head = ({"auto": "Autonomous lab (child 1's proposed case)", "conv": "Conventional lab (child 1's conventional case)"}
+    sparse = twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK
+    head = ({"auto": "Autonomous lab (child 1's proposed case" + (", sparse-GP policy)" if sparse else ")"),
+             "conv": "Conventional lab (child 1's conventional case)"}
             if twin else
             {"auto": "Autonomous lab", "conv": "Furnace, water not set", "conv_w": "Furnace, water set (bubbler)"})
     Hmax = s["H_max_um"]
@@ -534,7 +545,10 @@ def tables_md(s) -> str:
          f"Made by `python twin/report/compare.py` from {s['basis']}. Seeds per arm: "
          + ", ".join(f"{a} {len(v)}" for a, v in s["seeds"].items())
          + (f". True maximum {s['H_max_um']:,.0f} um" + (" (median over the seeds' truths)" if twin else ""))
-         + (f"; the hot-wall furnace's own maximum {fm:,.0f} um." if fm else "; no furnace maximum is known."),
+         + (f"; the hot-wall furnace's own maximum {fm:,.0f} um." if fm else "; no furnace maximum is known.")
+         + (f" The autonomous lab's arm here is {TWIN_AUTO_FALLBACK} (qNIPV, then EI, on the campaign engine's "
+            "inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674)."
+            if twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK else ""),
          ""]
     L += ["## 1. Throughput (median over seeds, 10th to 90th percentile)", "",
           "| Arm | Year 1 forests | Year 1 tested | Year 2 forests | Year 2 tested | Year 5 forests | Year 5 tested |",

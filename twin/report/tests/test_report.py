@@ -72,6 +72,18 @@ def test_from_bench_keeps_other_arms_and_skips_errors(tmp_path):
     assert A["proposed+sobol"][0]["arm"] == "proposed+sobol"
 
 
+def test_from_bench_sparse_arm_stands_in_for_the_autonomous_lab_only_when_needed(tmp_path):
+    import json
+    p = tmp_path / "full_twin.jsonl"
+    p.write_text(json.dumps(_twin_row("proposed+sparse_hybrid", seed=1)) + "\n")
+    A = CMP.from_bench([p])
+    assert set(A) == {"auto"} and A["auto"][1]["twin_arm"] == "proposed+sparse_hybrid"
+    q = tmp_path / "initial_twin.jsonl"                  # with the exact-GP arm present, the sparse one keeps its name
+    q.write_text(json.dumps(_twin_row("proposed+nipv_then_lognei", seed=1)) + "\n")
+    A = CMP.from_bench([p, q])
+    assert set(A) == {"auto", "proposed+sparse_hybrid"} and A["auto"][1]["twin_arm"] == "proposed+nipv_then_lognei"
+
+
 def test_stand_in_rows_load_and_count():
     rows = Path(__file__).resolve().parents[1] / "out" / "standin" / "rows"
     if not rows.exists():

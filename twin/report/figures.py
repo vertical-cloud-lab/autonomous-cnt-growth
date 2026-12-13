@@ -573,11 +573,14 @@ def fig_like(s, A):
 # ------------------------------------------------------------------ 7. every arm at day 365 (child 5's one-year twin rows)
 def _twin_label(arm, r):
     """A readable name for a twin arm ("<case>+<policy>", or one of this report's four)."""
-    if arm in SHORT and arm in ("auto", "conv"):
-        return SHORT[arm] + {"auto": ",\nqNIPV then log NEI", "conv": ",\nits sweeps"}[arm]
     case, pol = (r.get("twin_arm") or arm).split("+", 1)
-    lab = "Autonomous lab" if case == "proposed" else "Conventional lab"
-    pol = {"conventional": "the hand-run sweeps", "nipv_then_lognei": "qNIPV then log NEI"}.get(pol, pol.replace("_", " "))
+    if arm in SHORT and arm in ("auto", "conv"):
+        lab = SHORT[arm]
+    else:
+        lab = "Autonomous lab" if case == "proposed" else "Conventional lab"
+    pol = {"conventional": "the hand-run sweeps" if arm != "conv" else "its sweeps",
+           "nipv_then_lognei": "qNIPV then log NEI",
+           "sparse_hybrid": "qNIPV then EI, sparse GP"}.get(pol, pol.replace("_", " "))
     return f"{lab},\n{pol}"
 
 
