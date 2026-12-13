@@ -110,11 +110,12 @@ and the cell's best recipe after a year is further from the maximum (65 % agains
 
 ![where each instrument's hours go in year one](out/twin/fig/hours.png)
 
-Where the hours go explains the gap in throughput. The cell grows forests 56 % of its first year and the hand-run
-furnace 10 %; the furnace stands closed outside people's hours 62 % of the year. Both labs first wait about 83 days
-for the facility. After that, the cell's largest loss is waiting for a person after a fault: 887 h, 10 % of the year.
-Child 1's furnace logs no faults, repairs or maintenance, so its hours are optimistic. Every state is in section 5 of
-[`out/twin/tables.md`](out/twin/tables.md).
+Where the hours go explains much of the gap in throughput. The cell grows forests 56 % of its first year and the
+hand-run furnace 10 %; the furnace stands closed outside people's hours 62 % of the year. That is a factor of 5.4. The
+rest is that the cell grows more forests in each hour of growing (0.7 against 0.4) and tests every one, while the
+hand-run lab tests half. Both labs first wait about 83 days for the facility. After that, the cell's largest loss is
+waiting for a person after a fault: 887 h, 10 % of the year. Child 1's furnace logs no faults, repairs or maintenance,
+so its hours are optimistic. Every state is in section 5 of [`out/twin/tables.md`](out/twin/tables.md).
 
 The like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the cell
 the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
@@ -244,7 +245,7 @@ instrument can settle, since it sets the preheat apart from the substrate.
 
 | Piece | Stand-in here | Sibling | Difference |
 |---|---|---|---|
-| Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). Compared only for what a furnace can reach: on child 2's truth a furnace with a bubbler gets 85 % of the maximum, against 100 % here (above). |
+| Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). Compared for what a furnace can reach (on child 2's truth a furnace with a bubbler gets 85 % of the maximum, against 100 % here) and, in the twin's first year, for both labs (above). |
 | Policies | the campaign engine's `qnipv_ei` and a one-factor-at-a-time class | child 4, `twin/policies.py` | Child 4's manual policy sweeps water, plans a week at a time and quotes 5 growths a day (Hajilounezhad et al. 2021). |
 | Facility | the operations model's rate and the BYU calendar | child 1, `twin/campaign.py` | Child 1 draws the ready day from a triangle with mode 80 (uniform here) and starts on Monday 2028-01-03 (2027-09-01 here, which only shifts holidays). Child 1 doesn't model water control, and it holds the hand-run lab to the same ready day (day 91 for seed 0); here the furnace runs from day 0, as a lab that already exists would. |
 | Costs | child 3's `econ.annual` | the same | `cost_standin.py` stays as the cross-check (`costs_standin` in the summary). |
