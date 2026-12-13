@@ -103,9 +103,9 @@ In its first year the cell tests 18 times as many forests as the hand-run lab, a
 over all inputs by 64 % against 528 %. Its best recipe reaches 65 % of the tallest forest, against 30 %; neither lab
 gets within 5 % in a year. A tested forest costs $40 against $274 with capital. The Sobol cell maps best (46 %) but
 finds less (43 % of the maximum), the same trade between mapping and optimizing as in child 5's campaign-engine grid
-below. The twin agrees with the stand-ins on throughput and cost per tested forest. On the twin the hand-run lab's
-model is worse (528 % over all inputs, against 328 %), and the cell's best recipe after a year is further from the
-maximum (65 % against 86 %).
+below. The twin is close to the stand-ins on throughput and cost per tested forest (14 times as many tested forests in
+year 2 there, $40 against $255). On the twin the hand-run lab's model is worse (528 % over all inputs, against 328 %),
+and the cell's best recipe after a year is further from the maximum (65 % against 86 %).
 
 The like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the cell
 the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
@@ -176,7 +176,8 @@ stays higher.
   water control, 15 to 18 %. An He line adds little (a median 86 %, and 1 of 16 seeds within 5 %). The rest of the gap
   is the separate preheat: child 2's optimum heats the gas 15 to 163 °C below the substrate, which the single-zone
   furnace compared here can't do (one with a separate preheater upstream could). So on that truth the furnace can't
-  match the cell's tallest forest, and the comparison of time to the optimum may flip once child 5's twin rows land.
+  match the cell's tallest forest, and the comparison of time to the optimum may flip once child 5's twin rows land;
+  in the twin's first year the cell's best recipe is already ahead (65 % of the maximum against 30 %).
 - The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
@@ -265,8 +266,23 @@ among them, on ORC for one year only (their DEC-674), so its decade grid (`full_
 autonomous arm. There, `proposed+sparse_hybrid` takes the autonomous lab's column: the same qNIPV-then-EI policy on
 the campaign engine's inducing-point GP, as in the stand-ins. The tables and the headline name it whenever it does,
 and it keeps its own name when exact-GP rows are present (DEC-685). An arm with fewer than 12 seeds is left out of
-every table and figure and listed in `tables.md`; `--min-seeds 1` is for format tests only. A format test on short
-runner rows of four arms (one seed and one year each, a check of the format only) ran through both scripts.
+every table and figure and listed in `tables.md`; `--min-seeds 1` is for format tests only.
+
+The twin rows in [`out/twin/rows/`](out/twin/rows/) were made in a checkout of `claude/twin-repro` at `db56787`, whose
+CLI reruns itself under child 5's portable pin, and read here:
+
+```bash
+python -m twin.bench ids $(for a in proposed+sparse_hybrid conventional+conventional proposed+conventional; do
+  for s in $(seq 0 11); do echo twin_${a}_s${s}_1y; done; done) --slice child6 --workers 3
+python -m twin.bench ids twin_proposed+sparse_hybrid_s12_1y --slice child6b --workers 1     # seed 1 failed
+python -m twin.bench ids $(for s in $(seq 0 11); do echo twin_proposed+sobol_s${s}_1y; done) --slice child6c --workers 1
+# in this repo, with the four files copied to twin/report/out/twin/rows/
+python twin/report/compare.py --bench twin/report/out/twin/rows/initial_twin.slice-child6.jsonl \
+  twin/report/out/twin/rows/adhoc.slice-child6b.jsonl twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl \
+  --drop "proposed+conventional=<the reason in tables.md>" --out twin/report/out/twin
+python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig
+```
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
-without water control and about 2 minutes with it.
+without water control and about 2 minutes with it. Under child 5's pin a year of the twin took 9 to 13 minutes a seed
+for the sparse-GP cell (median 649 s). Sobol recipes took about 1.5 minutes and the hand-run lab 12 to 45 s.
