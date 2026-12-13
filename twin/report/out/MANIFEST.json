@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T02:37:45Z",
-  "git_commit": "149fb0009d8dcfaebc894defb844037ec9c0b756",
+  "generated_utc": "2026-12-13T02:49:59Z",
+  "git_commit": "40b3e7863955b85304610fba49ab29e49708f0f8",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -12,7 +12,7 @@
     "twin/report/furnace_ceiling_twin.py",
     "twin/report/diag_sparse.py"
   ],
-  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv && PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> --mode dump --out twin/report/out/twin/diag_sparse_s1_dump.json && (the same with --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json)",
+  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), conventional+sparse_hybrid seeds 0 to 11 (--slice child6d), 12 and 13 (child6e) and 14 (child6f), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl out/twin/rows/adhoc.slice-child6d.jsonl out/twin/rows/adhoc.slice-child6e.jsonl out/twin/rows/adhoc.slice-child6f.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv && PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> --mode dump --out twin/report/out/twin/diag_sparse_s1_dump.json && (the same with --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -568,18 +568,43 @@
     },
     {
       "path": "twin/fig/year1_arms.png",
-      "bytes": 170878,
-      "sha256": "1dcf282222d52152ded09e91a4f31bd11dc26a981e9674530d702494c513faa5"
+      "bytes": 184763,
+      "sha256": "ffaac560f5fff0e91bd942f6b828f13baf86542d044e57323559a664edd0952b"
     },
     {
       "path": "twin/headline.md",
       "bytes": 1450,
-      "sha256": "4ebb1f9a61843e4e52ae90626bd38bb071c734c9b8b50490162466d0a95eb1d0"
+      "sha256": "18a528028c0a70dd4c31dbc782bd41c96d532a1a6a59c09ddac757f6f271d79f"
     },
     {
       "path": "twin/rows/adhoc.slice-child6b.jsonl",
       "bytes": 17119,
       "sha256": "c2172283aa739dbb0e401a84ab9a73d9d002ba1b961e445c3eca8b5501424f32"
+    },
+    {
+      "path": "twin/rows/adhoc.slice-child6d.errors.jsonl",
+      "bytes": 5652,
+      "sha256": "9de26ec92f487a9eda2bb4c9e1673b0d9b01c1e34c441b65a24959561c3ea9c1"
+    },
+    {
+      "path": "twin/rows/adhoc.slice-child6d.jsonl",
+      "bytes": 88383,
+      "sha256": "dea35ec17e89745898a35e67e2a7a086b1b3eee7ce2f4dc3cf1d2ab1976b5e8e"
+    },
+    {
+      "path": "twin/rows/adhoc.slice-child6e.errors.jsonl",
+      "bytes": 2826,
+      "sha256": "981e0b1a3878d13c4e376c6b534e8ea9e62eaf8947a69f56b10fff94cb9a8ba6"
+    },
+    {
+      "path": "twin/rows/adhoc.slice-child6e.jsonl",
+      "bytes": 8745,
+      "sha256": "e9156f1a64726efe9ff8649f11cb790ba78a187bc661c8a99b8b299b8d57e415"
+    },
+    {
+      "path": "twin/rows/adhoc.slice-child6f.jsonl",
+      "bytes": 9095,
+      "sha256": "64a9d1d4d3b7d130ae998b865e2b2ac0a1db07036368be35bf8f70cd95b16e52"
     },
     {
       "path": "twin/rows/initial_twin.slice-child6.errors.jsonl",
@@ -598,13 +623,13 @@
     },
     {
       "path": "twin/summary.json",
-      "bytes": 33536,
-      "sha256": "056876b8c0e168140dce1ffd08a7203d94cd3a3380c17d601f7821e3d529b823"
+      "bytes": 44149,
+      "sha256": "c9d9be970562794306e43036cff1447357b81e82de2758d091556de6dad1def4"
     },
     {
       "path": "twin/tables.md",
-      "bytes": 7659,
-      "sha256": "b16d2511be09af72c41ab647191beaa4fc41610438621fb1aa4858c1ed7d89ab"
+      "bytes": 9299,
+      "sha256": "6bd66fea925aafca3610c40f6e8354d7343b2228e69d982ecc4136eddaa05dc2"
     },
     {
       "path": "twin_truth/furnace_ceilings.json",
