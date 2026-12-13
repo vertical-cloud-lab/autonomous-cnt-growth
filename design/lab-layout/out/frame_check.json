@@ -1,0 +1,76 @@
+{
+ "S3_cad": {
+  "frames": 952,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S2_cad": {
+  "frames": 1004,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "overview_cad": {
+  "frames": 284,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S1_cad": {
+  "frames": 643,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S4_cad": {
+  "frames": 313,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S3_mujoco": {
+  "frames": 952,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S2_mujoco": {
+  "frames": 1004,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [
+   575
+  ],
+  "n_aba": 1,
+  "ok": false
+ },
+ "S1_mujoco": {
+  "frames": 643,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ },
+ "S4_mujoco": {
+  "frames": 313,
+  "wrong_size": [],
+  "n_wrong_size": 0,
+  "aba_frames": [],
+  "n_aba": 0,
+  "ok": true
+ }
+}
