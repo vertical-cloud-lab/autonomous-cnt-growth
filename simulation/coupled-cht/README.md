@@ -272,6 +272,8 @@ With the preheater on, the inlet's seals run hot. Steady, BYU recipe A at 1200 s
     ([DuPont](https://www.dupont.com/products/kalrez-7075.html)), only 28 K above the coupling's settled 299 °C;
   - a thermocouple on the coupling in POC-302 with the preheater on.
 
+![](out/figures/inlet_seals.png)
+
 ## Cantera in the loop
 
 BYU recipe A at 1200 sccm with the preheater on (gas leaving the tube at 750 °C), heater at 950 °C
