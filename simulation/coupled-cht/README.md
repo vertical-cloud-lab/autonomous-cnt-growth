@@ -62,9 +62,10 @@ All numbers are simulated. Cases ran on the coarse mesh on the GitHub runner unl
 **3. What do the gas mixture and flow do?** An 8-case sweep over C₂H₄, He, Ar and H₂ fractions, water, total
 flow and the heater and preheater set points ([Design of experiments](#design-of-experiments)):
 
-- **The set point and the gas's conductivity set the coupon's spread.** Going from 850 to 950 °C widens it by 16.5 K;
-  argon in place of hydrogen narrows it by 8.5 K. Preheating the gas to 727 °C changes it by 0.2 K, so the cold
-  inflow barely affects how even the coupon is.
+- **The set point and the gas's conductivity set the coupon's spread.** Going from 850 to 950 °C widens it by 16.4 K;
+  argon in place of hydrogen narrows it by 9.1 K. Preheating the gas to 727 °C narrows it by 1.7 K, less than the
+  preheated cases' spreads drifted while they settled (up to 3.5 K), so the cold inflow barely affects how even the
+  coupon is.
 - **The preheater sets the chemistry:** it adds 219 ppm of acetylene at the catalyst on average. Fed back into the
   model, the reactions' heat (0.02 W for recipe A with the preheater on) changes no temperature
   ([Cantera in the loop](#cantera-in-the-loop)).
@@ -257,8 +258,12 @@ With the preheater on, the inlet's seals run hot. Steady, BYU recipe A at 1200 s
   253 °C at 1,500 iterations, 262 °C at 1,700, 292 °C at 3,400 and 298 °C at 5,100. The four readings fit an
   exponential approach with a settling constant of 970 iterations to within 0.03 K (`cht/settling.py`). Fitted to
   the first three, it had predicted 297.6 °C at 5,100. The earlier figure, 253 °C, came from stopping at 1,500
-  iterations, and the sweep's preheated cases (1,000 iterations) read lower still. ORC's sweep now runs 5,000
-  iterations and checks every part between its last two saves.
+  iterations. ORC's sweep now runs 5,000 iterations and checks every part between its last two saves.
+- **The sweep's four preheated cases** (gas leaving the tube at 727 °C, not 750 °C) ran on to 3,000 iterations.
+  Fitted over their saves at 1,000, 2,000 and 3,000 iterations ([`out/seals/`](out/seals/)), their couplings settle
+  at 244, 247, 261 and 274 °C (doe02, 03, 05 and 08), all above FKM's 204 °C, and their inlet KF40 rings at
+  191, 197, 201 and 221 °C. Only doe08's ring (950 °C set point, 1200 sccm) is over 204 °C. A three-point fit
+  has no spare points, so these are estimates; recipe A's three-point estimate was 0.2 K off.
 - **Settled, the coupling's O-ring would run 95 K above FKM's continuous rating, and the centering ring 36 K
   above it.** The coupling grips the quartz tube, which carries the hot gas: the gas and the inlet face's radiation
   give the tube 44 W there, and the tube passes it to the steel.
@@ -319,48 +324,50 @@ flow (600 or 1200 sccm), the C₂H₄ fraction (20 or 58 %), the He fraction (0 
 or 50 %; H₂ makes up the remainder), water (0 or 500 ppm) and the preheater (off, or gas leaving the tube at
 727 °C). Each case starts from the converged baseline and runs 1,000 iterations; over the last 200 the coupon's
 probes moved at most 1.2 K, and the gas peaks at 0.7 to 0.85 m/s. The inlet hardware of the four preheated cases
-had not settled by then, so their inlet-coupling temperatures are lower bounds
-([Seals with the preheater on](#seals-with-the-preheater-on)). Results: [`out/doe/cases.csv`](out/doe/cases.csv);
+settles slowly ([Seals with the preheater on](#seals-with-the-preheater-on)), so they ran on to 3,000 iterations and
+the table gives them there; their chemistry is from iteration 1,000. Between 1,000 and 3,000 iterations their
+coupon centers moved 1.1 to 2.2 K and their spreads up to 3.5 K (doe03), so smaller effects than that on the coupon are
+within the solver's drift; ORC's sweep runs every case to 5,000 iterations. Results: [`out/doe/cases.csv`](out/doe/cases.csv);
 main effects: [`out/doe/effects.json`](out/doe/effects.json) ([`doe/fit.py`](doe/fit.py)). All 20 mm coupon,
 quartz carrier.
 
-| Case | Set point | Flow, sccm | C₂H₄ | He | Ar share | Water | Preheat | Spread | ±5 K square | Center | Heater | Acetylene | Inlet coupling (lower bound when preheated) | Glass max − min |
+| Case | Set point | Flow, sccm | C₂H₄ | He | Ar share | Water | Preheat | Spread | ±5 K square | Center | Heater | Acetylene | Inlet coupling | Glass max − min |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | doe01 | 850 °C | 600 | 20 % | 30 % | 50 % | 500 ppm | off | 44.4 K | 12 mm | 707.6 °C | 99.3 W | 2 ppm | 31 °C | 13.0 K |
-| doe02 | 850 °C | 600 | 58 % | 30 % | 0 % | 0 | 727 °C | 46.4 K | 11 mm | 705.4 °C | 105.0 W | 388 ppm | 180 °C | 13.6 K |
-| doe03 | 850 °C | 1200 | 20 % | 0 % | 50 % | 0 | 727 °C | 43.4 K | 12 mm | 706.6 °C | 96.9 W | 101 ppm | 182 °C | 13.7 K |
+| doe02 | 850 °C | 600 | 58 % | 30 % | 0 % | 0 | 727 °C | 46.4 K | 9 mm | 703.2 °C | 105.7 W | 388 ppm | 234 °C | 13.1 K |
+| doe03 | 850 °C | 1200 | 20 % | 0 % | 50 % | 0 | 727 °C | 39.9 K | 13 mm | 707.7 °C | 96.8 W | 101 ppm | 238 °C | 14.4 K |
 | doe04 | 850 °C | 1200 | 58 % | 0 % | 0 % | 500 ppm | off | 48.7 K | 9 mm | 704.3 °C | 107.6 W | 3 ppm | 31 °C | 13.5 K |
-| doe05 | 950 °C | 600 | 20 % | 0 % | 0 % | 500 ppm | 727 °C | 69.9 K | 7 mm | 781.8 °C | 137.5 W | 216 ppm | 194 °C | 14.5 K |
+| doe05 | 950 °C | 600 | 20 % | 0 % | 0 % | 500 ppm | 727 °C | 67.5 K | 8 mm | 783.9 °C | 136.2 W | 216 ppm | 250 °C | 14.8 K |
 | doe06 | 950 °C | 600 | 58 % | 0 % | 50 % | 0 | off | 54.6 K | 12 mm | 777.1 °C | 120.1 W | 46 ppm | 31 °C | 18.9 K |
 | doe07 | 950 °C | 1200 | 20 % | 30 % | 0 % | 0 | off | 67.8 K | 7 mm | 781.7 °C | 134.5 W | 14 ppm | 31 °C | 14.6 K |
-| doe08 | 950 °C | 1200 | 58 % | 30 % | 50 % | 500 ppm | 727 °C | 56.5 K | 10 mm | 778.2 °C | 124.1 W | 237 ppm | 201 °C | 17.6 K |
+| doe08 | 950 °C | 1200 | 58 % | 30 % | 50 % | 500 ppm | 727 °C | 55.0 K | 10 mm | 779.4 °C | 124.1 W | 237 ppm | 265 °C | 17.5 K |
 
 Main effects: the change in a response when one setting goes from its low to its high level, averaged over the
 others.
 
 | Response | Average | Largest effects |
 |---|---|---|
-| Coupon spread (hottest minus coldest) | 54 K | set point +16.5 K; Ar share −8.5 K; C₂H₄ −4.8 K; preheater +0.2 K |
-| ±5 K square | 10 mm | Ar share +3 mm; set point −2 mm |
-| Coupon center | 743 °C | set point +74 K; every other setting within 3.2 K |
-| Heater power | 116 W | set point +27 W; Ar share −11 W |
+| Coupon spread (hottest minus coldest) | 53 K | set point +16.4 K; Ar share −9.1 K; C₂H₄ −3.7 K; water +1.7 K; preheater −1.7 K |
+| ±5 K square | 10 mm | Ar share +3.5 mm; set point −1.5 mm; He −1.0 mm |
+| Coupon center | 743 °C | set point +75 K; every other setting within 4.2 K |
+| Heater power | 116 W | set point +26 W; Ar share −11 W |
 | Gas residence in the cell (volume over flow) | 137 s | flow −93 s (183 s at 600 sccm, 91 s at 1200) |
 | Time spent in gas above 700 °C | 0.024 s | set point +0.027 s; flow −0.014 s |
 | Acetylene at the catalyst | 126 ppm | preheater +219 ppm; C₂H₄ +85 ppm; flow −74 ppm; He +69 ppm; Ar share −59 ppm |
 | Heat released by the gas reactions | 0.002 W | at most 0.01 W in any case |
-| Viewport glass, hottest minus coldest | 14.9 K | set point +3.0 K; C₂H₄ +2.0 K; Ar share +1.8 K |
+| Viewport glass, hottest minus coldest | 15.0 K | set point +3.0 K; Ar share +2.0 K; C₂H₄ +1.6 K |
 | PEEK connector | 66 °C | set point +5 K; at most 69 °C, against 143 °C |
-| Inlet coupling (FKM O-ring) | 110 °C | preheater at least +158 K (up to 201 °C here, still rising at 1,000 iterations) |
+| Inlet coupling (FKM O-ring) | 139 °C | preheater +216 K at 3,000 iterations; settled, 244 to 274 °C in the four preheated cases, against 204 °C |
 
 What the sweep says:
 
 - **The set point and the gas's conductivity set the spread, not the gas's temperature.** Going from 850 to
-  950 °C widens the 20 mm coupon's spread by 16.5 K. Hydrogen and helium conduct heat well: the two 950 °C recipes
-  that are mostly hydrogen (20 % C₂H₄, no argon) spread 68 and 70 K, the two with 58 % C₂H₄ and argon 55 and
-  57 K. Preheating the gas to 727 °C changes the spread by 0.2 K and the center by 0.3 K.
+  950 °C widens the 20 mm coupon's spread by 16.4 K. Hydrogen and helium conduct heat well: the two 950 °C recipes
+  with 20 % C₂H₄ and no argon spread 68 K each, the two with 58 % C₂H₄ and argon 55 K each. Preheating the gas to
+  727 °C narrows the spread by 1.7 K and raises the center by 0.9 K, within the solver's drift.
 - **The preheater changes the chemistry and heats the inlet seal.** It adds 219 ppm of acetylene at the catalyst
-  on average, and at least 158 K at the inlet coupling; recipe A's coupling took more than 3,400 iterations to
-  settle ([Seals with the preheater on](#seals-with-the-preheater-on)).
+  on average. With gas leaving the tube at 727 °C, the inlet coupling settles at 244 to 274 °C in the four
+  preheated cases, against 204 °C for its FKM O-ring ([Seals with the preheater on](#seals-with-the-preheater-on)).
 - **The reactions don't heat the cell.** At most 0.01 W against 97 to 138 W from the heater, so the chemistry
   responds to the temperatures and not the other way round (as the loop below confirms).
 - **Glass stress across recipes:** the glass's hot-to-cold difference in the single model runs 13.0 to 18.9 K.
@@ -435,8 +442,8 @@ a coarse case keeps 125 MB raw (47 MB packed), the campaign about 4 GB, so one Z
   189 °C) came from stopping at 1,500 iterations, where the coupon's probes had settled. A control run for the
   chemistry loop showed the coupling still rising 9 K per 200 iterations. Run on to 5,100 iterations, it reached
   298 °C, and a fit over four saves gives 299 °C settled. `cht/post.py` now compares every part between the last
-  two saves, and ORC's sweep runs 5,000 iterations. The runner sweep's preheated inlet-coupling values (1,000
-  iterations) are lower bounds.
+  two saves, and ORC's sweep runs 5,000 iterations. The runner sweep's four preheated cases, first read at 1,000
+  iterations, ran on to 3,000 for the same reason.
 - **Steady two-way coupling diverged.** Solving the solids as steady in each exchange, with explicit coupling, blew
   up in the second exchange: CalculiX's Newton iterations swung 1,800 K under the first, unsettled gas fluxes. The
   transient coupling converges in every window, so the steady state is reached by running the heat-up longer (the

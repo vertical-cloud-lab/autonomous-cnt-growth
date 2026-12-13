@@ -1,5 +1,5 @@
 {
- "title": "Set point widens the spread (+16 K), argon the ±5 K square (+3 mm); preheating adds acetylene (+219 ppm)",
+ "title": "Set point widens the spread (+16 K), argon the ±5 K square (+3.5 mm); preheating adds acetylene (+219 ppm)",
  "tag": "SIMULATED, 3D heat and gas flow model, 8 runs changing 7 settings at once",
  "size": "full",
  "name": "doe_effects",
@@ -14,15 +14,15 @@
  ],
  "numbers": {
   "coupon_range_K": {
-   "mean": 53.9625,
+   "mean": 53.0375,
    "effects": {
-    "T_set_C": 16.475,
-    "sccm": 0.275,
-    "x_C2H4": -4.825,
-    "x_He": -0.375,
-    "ar_share": -8.475,
-    "h2o_ppm": 1.825,
-    "T_inlet": 0.175
+    "T_set_C": 16.375,
+    "sccm": -0.375,
+    "x_C2H4": -3.725,
+    "x_He": 0.725,
+    "ar_share": -9.125,
+    "h2o_ppm": 1.725,
+    "T_inlet": -1.675
    }
   },
   "c2h2_ppm": {
@@ -40,12 +40,12 @@
   "zone5_mm": {
    "mean": 10.0,
    "effects": {
-    "T_set_C": -2.0,
-    "sccm": -1.0,
-    "x_C2H4": 1.0,
-    "x_He": -0.0,
-    "ar_share": 3.0,
-    "h2o_ppm": -1.0,
+    "T_set_C": -1.5,
+    "sccm": -0.5,
+    "x_C2H4": 0.0,
+    "x_He": -1.0,
+    "ar_share": 3.5,
+    "h2o_ppm": -0.5,
     "T_inlet": 0.0
    }
   }
@@ -55,6 +55,6 @@
   1920,
   1080
  ],
- "built_at_commit": "e2431f0",
+ "built_at_commit": "93c526e",
  "checks": "pass"
 }

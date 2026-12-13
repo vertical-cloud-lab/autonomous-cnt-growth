@@ -1,0 +1,119 @@
+{
+ "case": "doe02",
+ "iterations": [
+  1000.0,
+  2000.0,
+  3000.0
+ ],
+ "sources": [
+  "out/seals/doe02_it1000_cht.json",
+  "out/seals/doe02_it2000_cht.json",
+  "out/seals/doe02_it3000_cht.json"
+ ],
+ "model": "T(n) = T_settled - A exp(-n / tau), least squares over the saved iterations",
+ "parts": {
+  "IN_COUPLING": {
+   "hottest_C": [
+    179.6,
+    219.2,
+    234.3
+   ],
+   "settled_C": 243.6,
+   "tau_iterations": 1037,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": 9.3
+  },
+  "IN_KFRING": {
+   "hottest_C": [
+    121.9,
+    164.0,
+    180.3
+   ],
+   "settled_C": 190.6,
+   "tau_iterations": 1054,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": 10.3
+  },
+  "IN_ADAPTER": {
+   "hottest_C": [
+    120.7,
+    162.6,
+    178.7
+   ],
+   "settled_C": 188.7,
+   "tau_iterations": 1046,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": 10.0
+  },
+  "QUARTZ_TUBE": {
+   "hottest_C": [
+    246.3,
+    281.3,
+    294.6
+   ],
+   "settled_C": 302.8,
+   "tau_iterations": 1034,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": 8.2
+  },
+  "VP_GLASS": {
+   "hottest_C": [
+    52.0,
+    51.0,
+    50.6
+   ],
+   "settled_C": 50.3,
+   "tau_iterations": 1091,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": -0.3
+  },
+  "VP_FLANGE": {
+   "hottest_C": [
+    37.0,
+    36.4,
+    36.0
+   ],
+   "settled_C": null,
+   "tau_iterations": 2466,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": null,
+   "note": "still changing -0.4 K over the last 1000 iterations; the fit's settling constant (2466) exceeds the saved span (2000), so no settled value"
+  },
+  "EX_TEE": {
+   "hottest_C": [
+    33.2,
+    33.1,
+    33.3
+   ],
+   "settled_C": null,
+   "tau_iterations": 15110837,
+   "fit_rms_K": 0.07,
+   "still_to_rise_K": null,
+   "note": "still changing +0.2 K over the last 1000 iterations; the fit's settling constant (15110837) exceeds the saved span (2000), so no settled value"
+  },
+  "EX_KFRING": {
+   "hottest_C": [
+    31.2,
+    31.3,
+    31.9
+   ],
+   "settled_C": null,
+   "tau_iterations": 13233912,
+   "fit_rms_K": 0.12,
+   "still_to_rise_K": null,
+   "note": "still changing +0.6 K over the last 1000 iterations; the fit's settling constant (13233912) exceeds the saved span (2000), so no settled value"
+  },
+  "CROSS": {
+   "hottest_C": [
+    82.9,
+    80.1,
+    78.3
+   ],
+   "settled_C": null,
+   "tau_iterations": 2263,
+   "fit_rms_K": 0.0,
+   "still_to_rise_K": null,
+   "note": "still changing -1.8 K over the last 1000 iterations; the fit's settling constant (2263) exceeds the saved span (2000), so no settled value"
+  }
+ }
+}

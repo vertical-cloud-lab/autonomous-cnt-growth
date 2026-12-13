@@ -15,9 +15,9 @@
 - **15 mm coupon:** 12.1 K; its middle 10 mm square is within ±5 K.
 - **20 mm coupon:** 59.7 K; only its middle 8 mm square is within ±5 K.
 
-Across the eight sweep cases the 20 mm coupon's ±5 K square runs from 7 to 12 mm. Two settings move it most. On
-average over the sweep, replacing half the hydrogen with argon widens it by 3 mm, and raising the set point from 850
-to 950 °C narrows it by 2 mm ([`doe/effects.json`](doe/effects.json)). In this eight-run design each main effect is
+Across the eight sweep cases the 20 mm coupon's ±5 K square runs from 7 to 13 mm. Two settings move it most. On
+average over the sweep, replacing half the hydrogen with argon widens it by 3.5 mm, and raising the set point from 850
+to 950 °C narrows it by 1.5 mm ([`doe/effects.json`](doe/effects.json)). In this eight-run design each main effect is
 mixed with two-factor interactions, so read these as leads, not laws.
 
 | Case (heater at 950 °C, coupon centered; BYU recipe A unless noted) | Coupon center | Range | ±5 K square | ±5 K circle | ±10 K square | ±20 K square |
@@ -30,7 +30,7 @@ mixed with two-factor interactions, so read these as leads, not laws.
 | 15 mm coupon, quartz carrier | 780.5 °C | 12.1 K | 10 mm | 14 mm | 14 mm | 14 mm |
 | 20 mm coupon, preheater on (gas enters the cell at 750 °C; 5,100 iterations) | 778.4 °C | 60.9 K | 8 mm | 12 mm | 12 mm | 15 mm |
 | 20 mm coupon, medium mesh (731k cells; the rest use 313k) | 779.8 °C | 62.7 K | 10 mm | 15 mm | 13 mm | 15 mm |
-| 20 mm coupon, eight sweep cases (850 or 950 °C, 600 or 1200 sccm, mixtures in `doe/cases.csv`) | 704.3 to 781.8 °C | 43.4 to 69.9 K | 7 to 12 mm | 10 to 17 mm | 10 to 14 mm | 14 to 16 mm |
+| 20 mm coupon, eight sweep cases (850 or 950 °C, 600 or 1200 sccm, mixtures in `doe/cases.csv`; preheated cases at 3,000 iterations) | 703.2 to 783.9 °C | 39.9 to 67.8 K | 7 to 13 mm | 10 to 18 mm | 11 to 15 mm | 14 to 17 mm |
 
 Sizes are tested in whole millimeters inside the coupon, so a 10 mm coupon can show at most 9 mm and a 15 mm coupon
 at most 14 mm.
