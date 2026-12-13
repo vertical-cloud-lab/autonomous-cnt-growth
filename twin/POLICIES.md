@@ -108,7 +108,7 @@ under a different CPU load, matched the grid's row bit for bit (every curve valu
 
 Child 1's facility asks the policy for runs whenever a slot frees: about once per result, so 4,023 asks in the
 first year (child 5's count). An exact-GP decision costs 10 to 25 CPU-s, so a year-long row costs about 16 to 25
-CPU-hours without a window (child 5). Three things cut that on the policy side:
+CPU-hours without a window (child 5). Four things cut that on the policy side:
 
 - **No refit without new data.** A GP, hybrid or multi-fidelity arm keeps its fitted model when nothing has
   landed since its last fit (no fit seed is drawn either).
@@ -125,6 +125,20 @@ CPU-hours without a window (child 5). Three things cut that on the policy side:
   The plan does not see results that land inside the window, which is the price of the cheaper rows. With
   16 runs, about a day of one cell, the window takes a year from about 4,000 decisions to about 365. It is off by
   default, and off whenever the budget has no `t_now_h` (the policy loop), so the loop's rows are unchanged.
+- **One joint posterior per decision for qLogNEI and UCB.** BoTorch scores each batch of 128 candidate runs on
+  the posterior over that batch, the pending stripes and (for qLogNEI) the noisy baseline, computed afresh against
+  every conditioning stripe. Incremental qLogNEI also adds every pending stripe to its baseline. At 849 stripes one
+  such forward took 1.0 CPU-s with no pending stripes and 5.4 s with 45, and a 16-run decision makes about a
+  hundred of them; child 5 stopped one qLogNEI decision at 858 stripes after 30 CPU-min. Above 512 tested stripes
+  (`GPArm.TABULATE_ABOVE`), the arm now computes the joint posterior over the candidate stripes, the pending stripes
+  and the baseline once (`surrogates.tabulate`) and scores every batch by slicing it. qLogNEI's baseline is capped
+  to the 64 tested stripes with the highest posterior mean (`BASELINE_MAX`), which BoTorch then prunes as before;
+  a stripe below the top 64 almost never wins the incumbent draw. At 849 stripes with 15 runs in flight, a 16-run
+  decision now takes 11 CPU-s for qLogNEI and 10 s for UCB (8 s each when nothing new has landed); the same
+  qLogNEI decision on the direct path had not finished after 12 CPU-min. With the cap open, the table picks the
+  same runs, draws the same seeds and gives the same acquisition values to round-off (1e-12 measured;
+  `test_tabulated_decision_matches_direct`). At or below 512 stripes the direct path runs as before, so the
+  committed 140-run rows (at most 420 stripes) replay unchanged.
 
 **Integration check** (a scratch merge of children 1, 2, 4 and 5, not pushed): qLogNEI ran in child 1's facility on
 child 2's truth for 4 days, with the facility ready on day 1.

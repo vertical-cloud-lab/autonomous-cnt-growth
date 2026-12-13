@@ -14,7 +14,11 @@ What they check:
   - a SeedRecord supplies the policy's streams and its torch seeds in order;
   - INTERFACES.md v0.2: policies learn from the nominal recipe with the measured film and never read recipe_actual;
     on the cleanroom route requests snap to the lots in the hotel, and the catalyst_lots hook names new films;
-  - the loop on child 2's truth (skipped until twin/truth.py is importable).
+  - the loop on child 2's truth (skipped until twin/truth.py is importable);
+  - no refit when nothing new has landed; the decision window serves a plan; the conventional lab fills an idle
+    furnace only when it has a clock;
+  - above TABULATE_ABOVE tested stripes, qLogNEI and UCB on one joint posterior per decision pick what the direct
+    BoTorch path picks.
 """
 from __future__ import annotations
 
@@ -374,3 +378,26 @@ def test_conventional_fills_idle_furnace_only_with_a_clock():
         more = pol.propose(hist, b())                        # the sweep's results are in: the next sweep starts
         assert len(more) == 4 and all("x_C2H4" in r["why"] for r in more)
         assert pol.sweep["start"] == 13                      # after the 10 sweep runs and the 3 fill runs
+
+
+@pytest.mark.parametrize("arm", ["qlognei", "ucb", "pigp_qlognei"])
+def test_tabulated_decision_matches_direct(arm):
+    """Above TABULATE_ABOVE tested stripes qLogNEI and UCB score candidates on one joint posterior per decision
+    (S.tabulate; child 5 found the direct path takes tens of CPU-minutes a decision at 850 stripes). With the
+    baseline cap wide open the table must pick the runs the direct BoTorch path picks, draw the same seeds and give
+    the same acquisition values to round-off; with the cap at 4 stripes it still proposes a full batch."""
+    _, hist, _ = _campaign(arm, decisions=10, batch=3)
+    infl = hist[-2:]                                  # two runs still in flight: pending points
+    out = {}
+    for mode, (above, cap) in dict(direct=(10 ** 9, 10 ** 9), table=(0, 10 ** 9), capped=(0, 4)).items():
+        pol = P.make(arm, 0, fast=True)
+        pol.TABULATE_ABOVE, pol.BASELINE_MAX = above, cap
+        pol.data.sync(hist[:-2])
+        pol.inflight = lambda: np.array([h["u"] for h in infl])
+        U, info = pol._propose(4)
+        out[mode] = (U, np.array([i["acq"] for i in info]), list(pol.seed_log))
+    (Ud, ad, sd), (Ut, at, st), (Uc, ac, sc) = out["direct"], out["table"], out["capped"]
+    assert np.array_equal(Ud, Ut), f"{arm}: the table picked other runs"
+    assert sd == st == sc, "the table path drew other seeds"
+    assert np.allclose(ad, at, rtol=0, atol=1e-9)
+    assert len(Uc) == 4 and np.all(np.isfinite(ac))

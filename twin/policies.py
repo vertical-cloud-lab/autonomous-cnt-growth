@@ -53,7 +53,9 @@ Added for CNT growth:
                            ``qnipv_botorch`` is the same criterion through BoTorch's qNegIntegratedPosteriorVariance
                            (fantasy models; slower), kept to validate the fast form
   qlognei, ucb             optimization: qLogNoisyExpectedImprovement and qUpperConfidenceBound (beta = 4, i.e. 2 sd,
-                           as the campaign run's BETA_SQRT)
+                           as the campaign run's BETA_SQRT). Above 512 tested stripes both score candidates on one
+                           joint posterior per decision (surrogates.tabulate), and qLogNEI's noisy baseline is the
+                           64 tested stripes with the highest posterior mean (GPArm._greedy_table)
   pigp_*                   the same acquisitions on the physics-informed GP (kinetic-model mean, surrogates.PIGP)
   hybrid_ucb               the hybrid mechanistic plus residual-ML model (kinetic model + MLP ensemble), UCB
   mf_qnipv                 multi-fidelity, cost-aware dataset building: each candidate run is either grown only
@@ -537,6 +539,8 @@ class GPArm(Policy):
     family = "gp"
     N_INIT = 7
     REFIT_GROW = 1.2      # refit hyperparameters when the readings have grown by 20 % (else condition only)
+    TABULATE_ABOVE = 512  # tested stripes; above this, qLogNEI and UCB score on one joint posterior per decision
+    BASELINE_MAX = 64     # ... and qLogNEI's noisy baseline is the tested stripes with the highest posterior means
 
     def __init__(self, seed=0, name=None, acq="qlognei", surrogate="gp", fast=False, **kw):
         super().__init__(seed, name, fast, **kw)
@@ -631,19 +635,48 @@ class GPArm(Policy):
             why += ["space-filling while the first results come back"] * (n - len(why))
         return np.array(U), [dict(why=w) for w in why]
 
-    def _acqf(self, kind, model):
+    def _acqf(self, kind, model, objective="auto", X_baseline=None):
+        """The BoTorch acquisition on ``model`` (the GP, or its table from ``_greedy_table`` with the table's
+        objective and baseline rows)."""
         from botorch.acquisition.active_learning import qNegIntegratedPosteriorVariance
         from botorch.acquisition.logei import qLogNoisyExpectedImprovement
         from botorch.acquisition.monte_carlo import qUpperConfidenceBound
-        obj = self.sur.objective() if self.surrogate == "pigp" and kind != "qnipv" else None
+        obj = (self.sur.objective() if self.surrogate == "pigp" and kind != "qnipv" else None) \
+            if objective == "auto" else objective
         if kind in ("qnipv", "qnipv_botorch"):
             return qNegIntegratedPosteriorVariance(model, mc_points=torch.as_tensor(self.ref))
         if kind == "ucb":
             return qUpperConfidenceBound(model, beta=4.0, sampler=_sampler(self.n_mc, self.tseed("sampler")),
                                          objective=obj)
-        Xb = torch.as_tensor(self.data.get("Uend"))
+        Xb = torch.as_tensor(self.data.get("Uend")) if X_baseline is None else X_baseline
         return qLogNoisyExpectedImprovement(model, X_baseline=Xb, sampler=_sampler(self.n_mc, self.tseed("sampler")),
                                             objective=obj, prune_baseline=True, cache_root=False)
+
+    def _greedy_table(self, kind, Xs, n, Xp=None):
+        """``greedy_runs`` on one joint posterior per decision (``S.tabulate``) over the candidate stripes, the
+        pending stripes and, for qLogNEI, the noisy baseline capped to the ``BASELINE_MAX`` tested stripes with the
+        highest posterior mean (BoTorch then prunes it as before). Used above ``TABULATE_ABOVE`` tested stripes,
+        where scoring every batch of candidates against the whole conditioning set made one decision take tens of
+        CPU-minutes (child 5, issue 72). The table gives the same posterior up to round-off; the cap drops tested
+        stripes whose mean is below the top 64, which almost never win the incumbent draw. Same seeds drawn, in the
+        same order, as the direct path."""
+        C, q = Xs.shape[0], Xs.shape[1]
+        parts = [Xs.reshape(-1, D)] + ([Xp] if Xp is not None and len(Xp) else [])
+        nb = 0
+        if kind == "qlognei":
+            Ue = self.data.get("Uend")
+            mu, _ = self.predict(Ue, mean_only=True)
+            top = np.argsort(-mu, kind="stable")[:self.BASELINE_MAX]
+            parts.append(torch.as_tensor(Ue[np.sort(top)]))
+            nb = len(top)
+        table, rows = S.tabulate(self.sur.model, torch.cat(parts))
+        obj = None
+        if self.surrogate == "pigp":
+            obj = S.tabulated_objective(self.sur.objective(), torch.cat(parts))
+        npend = len(rows) - C * q - nb
+        acqf = self._acqf(kind, table, objective=obj, X_baseline=rows[len(rows) - nb:] if nb else None)
+        return greedy_runs(acqf, rows[:C * q].reshape(C, q, 1), n,
+                           pending=rows[C * q:C * q + npend] if npend else None)
 
     def _propose(self, n, kind=None, extra_pending=None):
         first = self._first(n)
@@ -659,6 +692,8 @@ class GPArm(Policy):
             torch.manual_seed(self.tseed("acq"))
             if kind in ("qnipv", "qnipv_cost"):
                 idx, vals = self._ipv_cost(Uc, Xs, n, unit=kind == "qnipv", Xp=Xp)
+            elif kind in ("qlognei", "ucb") and len(self.data.get("Uend")) > self.TABULATE_ABOVE:
+                idx, vals = self._greedy_table(kind, Xs, n, Xp)
             else:
                 acqf = self._acqf(kind, self.sur.model)
                 idx, vals = greedy_runs(acqf, Xs, n, pending=Xp)
@@ -746,7 +781,7 @@ class CostAware(GPArm):
         Xs = S.stripes_unit(Uc)
         mu, sd = self.predict(Xs.reshape(-1, D))
         mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
-        best = float(np.max(self.predict(self.data.get("Uend"))[0]))
+        best = float(np.max(self.predict(self.data.get("Uend"), mean_only=True)[0]))
         z = (mu - best) / np.maximum(sd, 1e-9)
         ei = np.maximum((mu - best) * norm.cdf(z) + sd * norm.pdf(z), 1e-12).max(1)
         score = ei / run_cost(Uc, S.N_STRIPES)

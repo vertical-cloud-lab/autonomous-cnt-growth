@@ -336,6 +336,78 @@ class ExactGP:
         return self.model.covar_module.base_kernel.lengthscale.detach().reshape(-1).numpy()
 
 
+# ------------------------------------------------------------------ one joint posterior per decision
+_TABULATED = None
+
+
+def _tabulated_class():
+    global _TABULATED
+    if _TABULATED is None:
+        from botorch.models.model import Model
+        from botorch.posteriors.gpytorch import GPyTorchPosterior
+        from gpytorch.distributions import MultivariateNormal
+        from linear_operator.operators import DenseLinearOperator
+
+        class Tabulated(Model):
+            """A GP's joint posterior over a fixed table of points, served by row number: an input is a
+            ``(..., q, 1)`` tensor of rows, and ``posterior`` returns the slice of the table's mean and covariance
+            (the same multivariate normal the GP would return for those points, up to round-off)."""
+            _num_outputs = 1
+
+            def __init__(self, mean, cov):
+                super().__init__()
+                self.register_buffer("mean_", mean)
+                self.register_buffer("cov_", cov)
+
+            @property
+            def num_outputs(self):
+                return 1
+
+            @property
+            def batch_shape(self):
+                return torch.Size([])
+
+            def posterior(self, X, output_indices=None, observation_noise=False, posterior_transform=None, **kw):
+                i = X[..., 0].round().long()
+                cov = DenseLinearOperator(self.cov_[i.unsqueeze(-1), i.unsqueeze(-2)])   # lazy: Cholesky with jitter
+                post = GPyTorchPosterior(MultivariateNormal(self.mean_[i], cov))                # as the GP's own
+                return post if posterior_transform is None else posterior_transform(post)
+
+        _TABULATED = Tabulated
+    return _TABULATED
+
+
+def tabulate(model, X):
+    """The joint posterior of a BoTorch ``model`` over the rows of ``X``, computed once, as a model served by row
+    number. BoTorch's qLogNEI and qUCB otherwise recompute the posterior over (baseline, pending, candidate) points
+    for every batch of candidates they score, each time against every conditioning point: at 850 tested stripes one
+    forward over 128 candidate runs took 1 s with no pending stripes and 5 s with 45, and a 16-run decision makes
+    about a hundred of them. With the table each forward only slices it. Returns the model and the row numbers
+    ``(len(X), 1)`` to use as its inputs."""
+    with torch.no_grad():
+        p = model.posterior(X)
+        mean, cov = p.mean.squeeze(-1), p.distribution.covariance_matrix
+    rows = torch.arange(len(X), dtype=X.dtype).unsqueeze(-1)
+    return _tabulated_class()(mean.detach(), cov.detach()), rows
+
+
+def tabulated_objective(objective, X):
+    """An MC objective of the form samples + g(x) (the PI-GP's: residual GP plus the kinetic mean m(x)), served by
+    row number of the table over ``X``: g is evaluated once per decision instead of once per forward."""
+    from botorch.acquisition.objective import GenericMCObjective
+    Xb = X.unsqueeze(0)
+    z = torch.zeros(1, len(X), 1, dtype=X.dtype)
+    with torch.no_grad():
+        g = objective(z, X=Xb)[0]
+        if not torch.allclose(objective(z + 1.0, X=Xb)[0] - g, torch.ones_like(g)):
+            raise ValueError("tabulated_objective needs an objective of the form samples + g(x)")
+
+    def f(samples, X=None):
+        base = samples[..., 0]
+        return base if X is None else base + g[X[..., 0].round().long()]
+    return GenericMCObjective(f)
+
+
 # ------------------------------------------------------------------ the kinetic model, refitted on a schedule
 class Kinetic:
     """The campaign run's kinetic model (H = v0 * int exp(-(s/tau)^k) ds with Arrhenius rate and lifetime, water,
