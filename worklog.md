@@ -27,6 +27,9 @@ release notes).
   - `twin/econ_out/`: `costs.md`, `facility_cost_by_year.md` and `.csv`, both figures, `reorder_points.csv`,
     `used_trade.csv`, the campaign's runs and `MANIFEST.json`.
   - Decisions DEC-631 to DEC-637 (agent-proposed).
+  - `twin/tests/make_fixtures.py`, which rebuilds the fixtures (from child 1's `08cf708`, unchanged in content), and
+    `outreach/twin/rate-requests-2026-12-12.md`: drafts, not sent, asking for BYU's cleanroom evaporator rate, a shared
+    nanoindenter's rate and a robot service plan.
 - **Found:**
   - A steady year (the operations model's): $31 a tested forest ($21 to $43) in the autonomous lab with cleanroom
     coupons, $29 ($21 to $39) with the in-cell evaporator, and $250 ($188 to $357) by hand. Labor is $161 of the $250
@@ -62,7 +65,8 @@ release notes).
     and proposal manifests. The new `twin/econ_out` manifest passes.
 - **Next:** child 4 calls `run_cost`, and child 6 uses `cost_by_year` and the figure helpers. When child 1's engine
   changes, rerun the campaign (`python -m twin.econ_campaign --engine <checkout> --seeds 16 --years 10`).
-- **Time:** agent about 1.4 h (22:38 to 00:05 UTC), on porting, sourcing prices, the campaign (9 minutes of CPU),
+- **Time:** agent about 1.5 h of work (22:38 to 00:05 UTC), then hourly checks of PR 70 and the siblings to 03:55 UTC
+  (four merges of the base, the fixtures rebuilt), on porting, sourcing prices, the campaign (9 minutes of CPU),
   figures and the records; person hands-on 0 h.
 
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
