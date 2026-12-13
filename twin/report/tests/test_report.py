@@ -1,0 +1,85 @@
+"""Fast checks of the report's statistics and of the reader for child 5's twin rows (seconds, no simulation).
+
+    python -m pytest twin/report/tests -q
+"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import compare as CMP  # noqa: E402
+import stats as S  # noqa: E402
+
+
+def test_km_median_all_reached():
+    assert S.km_median([10, 20, 30, 40], [True] * 4) == 20.0
+
+
+def test_km_median_with_censoring():
+    # two of four seeds got there: the survival curve reaches 0.5 exactly at the second event
+    assert S.km_median([10, 20, 100, 100], [True, True, False, False]) == 20.0
+    # one of four: the curve stays above 0.5
+    assert math.isinf(S.km_median([10, 100, 100, 100], [True, False, False, False]))
+
+
+def test_factor_refuses_fewer_than_twelve_seeds():
+    t, ok = [1.0] * 11, [True] * 11
+    assert S.factor(t, ok, t, ok) is None
+    assert S.factor([2.0] * 12, [True] * 12, [1.0] * 12, [True] * 12, n_boot=50)["factor"] == pytest.approx(2.0)
+
+
+def test_factor_bound_when_one_lab_never_gets_there():
+    f = S.factor([3650.0] * 12, [False] * 12, [100.0] * 12, [True] * 12, n_boot=50)
+    assert math.isinf(f["median_conv"]) and f["bound"][0] == "lower"
+    assert f["bound"][1] == pytest.approx(36.5)
+    assert f["auto_first"] == 12 and f["conv_first"] == 0
+
+
+def _twin_row(arm="conventional+conventional", seed=3, years=2.0):
+    """The fields of child 5's twin rows (twin/bench.py ``_sim_twin`` at claude/twin-repro 1711f0d) the reader uses."""
+    win = {"1y": dict(results=370, forests_grown=368, forests_tested=183),
+           "2y": dict(results=900, forests_grown=890, forests_tested=440)}
+    reports = {k: dict(w, model_rmse_logH=1.0 + i, model_cover90=0.8, model_rmse_logH_forest=0.9,
+                       model_rec_frac=0.3 + 0.1 * i, model_n_results=w["results"])
+               for i, (k, w) in enumerate(win.items())}
+    return dict(cfg=dict(engine="twin", arm=arm, seed=seed, years=years), lab="conventional", policy="ofat",
+                horizon_days=years * 365.25, H_max_um=10_000.0, best_curve=[[91.6, 0.01], [300.0, 0.33]],
+                reports=reports, result=dict(ready_day=90.8, windows=win), run_id="t", row_sha256="0")
+
+
+def test_from_twin_row_maps_counts_quality_and_arm():
+    x = CMP.from_twin_row(_twin_row())
+    assert x["arm"] == "conv" and x["seed"] == 3 and x["furnace_max_um"] is None
+    assert CMP.count_in_year(x, "tested", 1) == 183 and CMP.count_in_year(x, "tested", 2) == 440 - 183
+    assert CMP.count_in_year(x, "runs", 2) == 900 - 370
+    assert CMP.quality_at(x, 365, "rmse_logH") == 1.0 and CMP.quality_at(x, 730, "rmse_logH") == 2.0
+    assert CMP.time_to(x, 0.3) == (300.0, True)
+    assert CMP.time_to(x, 0.95) == (730.5, False)
+
+
+def test_from_bench_keeps_other_arms_and_skips_errors(tmp_path):
+    import json
+    p = tmp_path / "initial_twin.jsonl"
+    rows = [_twin_row(), _twin_row("proposed+sobol", seed=0), dict(cfg=dict(engine="twin", arm="x+y", seed=0),
+                                                                    error="raised")]
+    p.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (tmp_path / "initial_twin.errors.jsonl").write_text(json.dumps(rows[2]) + "\n")
+    A = CMP.from_bench([p, tmp_path / "initial_twin.errors.jsonl"])
+    assert set(A) == {"conv", "proposed+sobol"}
+    assert A["proposed+sobol"][0]["arm"] == "proposed+sobol"
+
+
+def test_stand_in_rows_load_and_count():
+    rows = Path(__file__).resolve().parents[1] / "out" / "standin" / "rows"
+    if not rows.exists():
+        pytest.skip("no stand-in rows")
+    A = CMP.load_rows(rows)
+    assert {"auto", "conv", "conv_w", "auto_ofat", "conv_bo"} <= set(A)
+    assert all(len(s) >= CMP.MIN_SEEDS for s in A.values())
+    r = A["auto"][0]
+    y2 = CMP.count_in_year(r, "tested", 2)
+    assert y2 is not None and y2 > 1000
+    assert np.all(np.diff([d for d, _ in r["best_curve"]]) >= 0)

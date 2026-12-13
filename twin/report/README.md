@@ -171,6 +171,7 @@ python twin/report/standin.py --arms auto_ofat,conv_bo --seeds 0-15 --years 5 --
 python twin/report/compare.py --rows twin/report/out/standin/rows     # out/summary.json, out/tables.md
 python twin/report/figures.py                                         # out/fig/*.png; checks text layout
 python twin/report/animate.py                                         # out/anim/campaign_side_by_side.mp4
+python -m pytest twin/report/tests -q                                 # statistics and the twin-row reader, seconds
 ```
 
 When child 5's twin rows land (its `initial_twin` grid of one year and 12 seeds, or the ORC grid), the same scripts
