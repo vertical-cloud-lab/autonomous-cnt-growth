@@ -131,6 +131,7 @@
 - RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
 - RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
+- RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 
 ## BOM cost by science question
 
