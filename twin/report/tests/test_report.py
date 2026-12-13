@@ -169,3 +169,17 @@ def test_whatif_summary_pairs_seeds_and_groups_hours(tmp_path):
     assert s["hours_median"]["growing forests"]["remote_reset"] == 110.0
     assert s["tested_paired_ratio"]["median"] == pytest.approx(1.05)
     assert "check" not in s
+
+
+def test_diag_sweeps_figure_is_labeled_and_lays_out(tmp_path, monkeypatch):
+    import figures as F
+
+    root = Path(__file__).resolve().parents[3]
+    summary = root / "twin/report/out/twin/diag_sweeps/compare/summary.json"
+    if not summary.exists():
+        pytest.skip("no diag_sweeps comparison")
+    monkeypatch.chdir(root)                    # the summary lists its row files relative to the repo
+    bad = F.main(summary, tmp_path, diag_sweeps=True)
+    assert not bad and (tmp_path / "year1_arms.png").exists()
+    assert F.DIAG_SWEEPS is True
+    F.DIAG_SWEEPS = False

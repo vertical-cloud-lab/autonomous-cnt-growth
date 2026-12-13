@@ -85,6 +85,9 @@ def _header(fig, title: str, sub: str | None = None, gap=0.035):
     return y - gap
 
 
+DIAG_SWEEPS = False                      # set by main(diag_sweeps=True)
+
+
 def _footer(fig, prelim: str, extra: str = "") -> float:
     """The gray SIMULATED tag, bottom left, PRELIMINARY while the ORC grid hasn't run; returns its top."""
     r = fig.canvas.get_renderer()
@@ -639,7 +642,18 @@ def fig_year1_arms(s, A):
     t1 = s["throughput"]
     nc = max(t1["conv"]["y1_tested"]["median"], 1)
     ec = _rel(s["quality"]["conv"]["d365_rmse_logH"]["median"])
-    if "auto" in arms:
+    sub = ("Every arm at day 365; dots are medians, bars interquartile ranges over seeds; bold: each lab with "
+           "its own policy")
+    extra = ""
+    if DIAG_SWEEPS and "auto_ofat" in arms:    # diag_sweeps.py: child 4's sweeps with each sweep's runs found by a tag
+        k = t1["auto_ofat"]["y1_tested"]["median"] / nc
+        eo = _rel(s["quality"]["auto_ofat"]["d365_rmse_logH"]["median"])
+        title = (f"Run by child 4's sweeps, {k:.0f} times the tested forests give the cell a "
+                 f"{'worse' if eo > ec else 'better'} map than the furnace's")
+        sub = ("Every arm at day 365, with child 4's sweeps fixed in both labs (each sweep's runs found by a tag); dots "
+               "are medians, bars interquartile ranges over seeds; bold: each lab with its own policy")
+        extra = "a diagnostic (diag_sweeps.py), not the comparison's table, which keeps child 4's code as it stands"
+    elif "auto" in arms:
         k = t1["auto"]["y1_tested"]["median"] / nc
         ea = _rel(s["quality"]["auto"]["d365_rmse_logH"]["median"])
         title = f"In year one the autonomous lab tests {k:.0f} times as many forests; model error {ea:,.0f} % against {ec:,.0f} %"
@@ -648,10 +662,8 @@ def fig_year1_arms(s, A):
         ks = sorted(t1[a]["y1_tested"]["median"] / nc for a in cell)
         title = (f"In year one each autonomous-lab policy tests {ks[0]:.0f} to {ks[-1]:.0f} times as many forests "
                  f"as the hand-run lab" if cell else "Every arm at day 365")
-    top = _header(fig, title,
-                  "Every arm at day 365; dots are medians, bars interquartile ranges over seeds; bold: each lab with "
-                  "its own policy")
-    bot = _footer(fig, _prelim(s))
+    top = _header(fig, title, sub)
+    bot = _footer(fig, _prelim(s), extra)
     fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.14, wspace=0.30)
     return _save(fig, "year1_arms.png")
 
@@ -717,12 +729,15 @@ def fig_hours(s):
     fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.10)
     return _save(fig, "hours.png")
 
-def main(summary=OUT / "summary.json", fig_dir=None):
-    global FIG
+def main(summary=OUT / "summary.json", fig_dir=None, diag_sweeps=False):
+    global FIG, DIAG_SWEEPS
     if fig_dir is not None:
         FIG = Path(fig_dir)
+    DIAG_SWEEPS = diag_sweeps
     s = json.loads(Path(summary).read_text())
-    if s.get("bench"):                       # child 5's twin rows: no furnace-recipe set, so one quality figure
+    if diag_sweeps:                          # only the year-one figure, from diag_sweeps' comparison
+        made = [fig_year1_arms(s, CMP.from_bench(s["bench"]))]
+    elif s.get("bench"):                       # child 5's twin rows: no furnace-recipe set, so one quality figure
         A = CMP.from_bench(s["bench"])
         yc = 2 if all("y2" in s["costs"].get(a, {}) for a in ("auto", "conv")) else 1   # one-year rows: year 1
         both = all(a in A and a in s["costs"] for a in ("auto", "conv"))   # the cell's exact-GP arm may be ORC-only
@@ -748,5 +763,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary", default=str(OUT / "summary.json"))
     ap.add_argument("--fig", default=str(FIG))
+    ap.add_argument("--diag-sweeps", action="store_true",
+                    help="the year-one figure of diag_sweeps' comparison (child 4's sweeps fixed), labeled a diagnostic")
     a = ap.parse_args()
-    main(Path(a.summary), Path(a.fig))
+    main(Path(a.summary), Path(a.fig), a.diag_sweeps)

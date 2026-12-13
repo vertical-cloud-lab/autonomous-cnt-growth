@@ -169,6 +169,8 @@ year, and a worse map. The table keeps child 4's code as it stands; matching eac
 rather than by the recorded recipe, would fix both arms (child 4). Rows, every sweep's close and the comparison's
 tables for the fixed arms: [`out/twin/diag_sweeps/`](out/twin/diag_sweeps/).
 
+![child 4's sweeps fixed in both labs, every arm at day 365 (a diagnostic)](out/twin/diag_sweeps/fig/year1_arms.png)
+
 Why seed 1 failed ([`diag_sparse.py`](diag_sparse.py), a diagnostic run under child 5's pin). The first fit, on 7
 recipes, sets lengthscales below 1e-4 (on the unit cube) for T_s, x_C2H4 and f_He and 141 for Fe. The three Fe stripes
 of each run are then nearly the same inducing point, and the Cholesky of their kernel matrix fails despite its 1e-6
@@ -396,6 +398,8 @@ PYTHONHASHSEED=0 python twin/report/diag_sweeps.py --repro /path/to/claude/twin-
 python twin/report/compare.py --bench twin/report/out/twin/diag_sweeps/rows.jsonl $R/initial_twin.slice-child6.jsonl \
   $R/adhoc.slice-child6b.jsonl $R/initial_twin.slice-child6c.jsonl $R/adhoc.slice-child6d.jsonl \
   $R/adhoc.slice-child6e.jsonl $R/adhoc.slice-child6f.jsonl --out twin/report/out/twin/diag_sweeps/compare
+python twin/report/figures.py --summary twin/report/out/twin/diag_sweeps/compare/summary.json \
+  --fig twin/report/out/twin/diag_sweeps/fig --diag-sweeps
 # what-if: an on-call person resets faults remotely (child 1's remote_reset), the Sobol cell, about 6 minutes
 PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro /path/to/claude/twin-repro \
   --rows twin/report/out/twin/whatif/remote_reset.jsonl --seeds 0-11 --check 0

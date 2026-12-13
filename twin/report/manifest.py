@@ -64,7 +64,11 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
                     f"--seed {seed} (a diagnostic of the sparse-GP cell's fits, not a result)")
             code = "this commit; claude/twin-repro db56787"
         elif twin and "diag_sweeps" in p.relative_to(OUT).parts:
-            if p.parent.name == "compare":
+            if p.parent.name == "fig":
+                made = ("python twin/report/figures.py --summary out/twin/diag_sweeps/compare/summary.json "
+                        "--fig out/twin/diag_sweeps/fig --diag-sweeps (a diagnostic, not a result)")
+                code = "this commit"
+            elif p.parent.name == "compare":
                 made = ("python twin/report/compare.py --bench out/twin/diag_sweeps/rows.jsonl <the six row files> "
                         "(the tagged sweep rows first, so they replace the comparison's; a diagnostic, not a result)")
                 code = "this commit; claude/twin-econ b96507d"
