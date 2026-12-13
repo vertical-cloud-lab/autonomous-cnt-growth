@@ -197,6 +197,15 @@ def recon_features() -> list[dict]:
     add("six keys: rounded frustums 11.68 x 7.63 r 1.39 at the base to 11.00 x 6.84 r 1.14, 0.25 proud",
         {"x_left": [r3(v) for v in M.KEY_X0], "z_bottom": [r3(v) for v in M.KEY_Z0]}, "S1 front, top and side views", "high (outline), medium (0.25 proud)")
     add("logo key (backlight), 31.4 x 7.56, 0.1 proud", [r3(v) for v in M.LOGO_KEY], "S1 front view; proud height guessed", "high (outline), low (height)")
+    add("Alicat Scientific mark printed on the face plate, drawn only with build(markings=True): red ALICAT wordmark with "
+        "its swept block (12 traced pieces) over the logo key, white underline and SCIENTIFIC (cap 1.85) below; ink "
+        f"{M.INK} proud of the logo key (parts() 'logo (red print)' #e2231a and 'logo (white print)' #f2f2f2)",
+        {"red_bottom_left_xz": list(M.LOGO_AT), "red_extent": [42.89, 9.58], "underline_x": [39.2, 63.4],
+         "scientific_x": [64.8, 79.35], "scientific_z0": 30.6},
+        "S7 (nearly frontal) rectified onto the face plate by a homography from the six keys' corners (rms 0.13 mm, max 0.37); "
+        "the red outline traced at 0.025 mm and simplified to 0.035 mm (../standards/logos.py alicat()); S5, Alicat's "
+        "current image, shows the same mark; SCIENTIFIC set in Liberation Sans, fitted to the photo's width",
+        "high (presence, colors, position +-0.3), medium (outline +-0.15; SCIENTIFIC's letter shapes)")
     add("top cap seam (rounded rectangle r 0.45)", [r3(v) for v in M.TOP_PANEL], "S1 top view", "high")
     add("DC power jack: bezel d 9.58, 6.4 bore, 2.0 center pin", [r3(v) for v in M.DC_JACK],
         "S1 top view; back-projected on three DB-9 units at 41.03 to 41.49 (validation/db9_check.json); "
@@ -378,8 +387,9 @@ def main() -> int:
                          "bbox_mm": {"x": [r3(bb.xmin), r3(bb.xmax)], "y": [r3(bb.ymin), r3(bb.ymax)], "z": [r3(bb.zmin), r3(bb.zmax)]},
                          "visual": "silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)",
                          "dimension_checks": dimension_checks()},
-            "not_faithful": ("Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed "
-                             "logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; "
+            "not_faithful": ("Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; the printed "
+                             "logo only with build(markings=True); the back label and display content left out; display recess, "
+                             "logo-key height and DB-9 orientation guessed; "
                              "valve can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can."),
             "render": f"render.png: python ../_render.py still render.png --label \"Alicat {pn} (reconstruction)\"",
         }

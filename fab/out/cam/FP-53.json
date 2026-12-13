@@ -80,9 +80,9 @@
      "feed_mm_min": 1737.4,
      "kind": "outline",
      "safe_z": 9.049999999999997,
-     "freecad_cycle_time": "00:02:21",
-     "commands": 2459,
-     "cut_min": 1.44,
+     "freecad_cycle_time": "00:02:14",
+     "commands": 2345,
+     "cut_min": 1.36,
      "rapid_min": 0.06
     },
     {
@@ -95,7 +95,7 @@
      "corner_r": null,
      "freecad_cycle_time": "00:00:18",
      "commands": 20,
-     "cut_min": 0.13,
+     "cut_min": 0.12,
      "rapid_min": 0.0
     },
     {
@@ -115,9 +115,9 @@
    "errors": [],
    "tool_changes": 4,
    "taps": 0,
-   "cut_min": 1.63,
+   "cut_min": 1.55,
    "rapid_min": 0.06,
-   "total_min": 1.69
+   "total_min": 1.61
   },
   {
    "setup": "FP-53_B",
@@ -225,38 +225,34 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Drill \u00d85.70 at 26.2 4.0, z 6.00 to 1.19",
-     "tool": 20,
-     "tool_name": "5.70 mm drill, jobber (59 mm flutes)",
+     "label": "Bore \u00d85.70, flat bottom, helix z 6.00 to 2.90",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
      "rpm": 8100,
-     "feed_mm_min": 1158.3,
-     "kind": "drill",
+     "feed_mm_min": 329.2,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:06",
-     "commands": 9,
-     "cut_min": 0.01,
-     "rapid_min": 0.01
+     "freecad_cycle_time": "00:01:00",
+     "commands": 23,
+     "cut_min": 0.15,
+     "rapid_min": 0.0
     },
     {
-     "label": "Drill \u00d85.70 at 26.2 22.0, z 6.00 to 1.19",
-     "tool": 20,
-     "tool_name": "5.70 mm drill, jobber (59 mm flutes)",
+     "label": "Bore \u00d85.70, flat bottom, helix z 6.00 to 2.091",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
      "rpm": 8100,
-     "feed_mm_min": 1158.3,
-     "kind": "drill",
+     "feed_mm_min": 329.2,
+     "kind": "bore",
      "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:07",
-     "commands": 9,
-     "cut_min": 0.01,
+     "freecad_cycle_time": "00:01:06",
+     "commands": 23,
+     "cut_min": 0.15,
      "rapid_min": 0.0
     },
     {
      "label": "Drill \u00d83.40 at 26.2 4.0, z 2.90 to -1.52",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "3.40 mm drill, jobber (39 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 688.5,
@@ -271,7 +267,7 @@
     },
     {
      "label": "Drill \u00d83.40 at 26.2 22.0, z 2.90 to -1.52",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "3.40 mm drill, jobber (39 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 688.5,
@@ -288,9 +284,9 @@
    "errors": [],
    "tool_changes": 3,
    "taps": 0,
-   "cut_min": 0.11,
+   "cut_min": 0.39,
    "rapid_min": 0.02,
-   "total_min": 0.14
+   "total_min": 0.41
   },
   {
    "setup": "FP-53_D",
@@ -349,7 +345,7 @@
     },
     {
      "label": "Drill \u00d81.60 for M2 tap at -26.2 8.5, z 0.00 to -4.48",
-     "tool": 22,
+     "tool": 21,
      "tool_name": "1.60 mm drill, jobber (22 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 324.0,
@@ -467,6 +463,16 @@
    "length": 38.0,
    "edge": 25.4
   },
+  "T4": {
+   "name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+   "shape": "endmill",
+   "d": 3.175,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0008,
+   "length": 16.0,
+   "edge": 9.5
+  },
   "T5": {
    "name": "2.0 mm 2-flute carbide end mill",
    "shape": "endmill",
@@ -488,16 +494,6 @@
    "edge": 38.1
   },
   "T20": {
-   "name": "5.70 mm drill, jobber (59 mm flutes)",
-   "shape": "drill",
-   "d": 5.7,
-   "rpm": 8100,
-   "mm_rev": 0.143,
-   "length": 65.30000000000001,
-   "edge": 59.300000000000004,
-   "angle": 118.0
-  },
-  "T21": {
    "name": "3.40 mm drill, jobber (39 mm flutes)",
    "shape": "drill",
    "d": 3.4,
@@ -507,7 +503,7 @@
    "edge": 38.599999999999994,
    "angle": 118.0
   },
-  "T22": {
+  "T21": {
    "name": "1.60 mm drill, jobber (22 mm flutes)",
    "shape": "drill",
    "d": 1.6,

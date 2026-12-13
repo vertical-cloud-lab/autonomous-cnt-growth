@@ -165,6 +165,34 @@ def bezel_parts(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- furnaces
+# Makers' markings (build_parts(markings=True)): the white lettering under the screen, measured on NETZSCH's product
+# render TMA_512_Hyperion_Select_Supreme_03 (1600 x 900; part.yaml reconstruction) with the bezel's own edges as the
+# scale (407 px for its 292.2 mm, 50.5 px from the recess's bottom edge to the bezel's): x across the bezel face, z up.
+# (text, x0, x1, baseline z, cap height, font kind)
+BEZEL_TEXT = [("TMA 512", -129.0, -77.3, 147.0, 8.8, "bold"),
+              ("Hyperion", -71.5, -26.2, 146.8, 8.7, "italic"),
+              ("NETZSCH", 77.3, 133.4, 145.5, 12.3, "bold")]
+INK = 0.02
+
+
+def markings_parts(p: P) -> dict:
+    """The bezel's printed lettering (white, INK thick on its face at y = -bz_prot)."""
+    std = str(HERE.parents[1] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import markings as M
+    faces = []
+    for txt, x0, x1, base, cap, kind in BEZEL_TEXT:
+        fam = "DejaVu Sans" if txt == "NETZSCH" else "Liberation Sans"   # NETZSCH's wordmark is a heavy, wide sans
+        f = M.text_faces(txt, cap, fam, kind)
+        b = cq.Compound.makeCompound(f).BoundingBox()
+        f = M.text_faces(txt, cap, fam, kind, width_scale=(x1 - x0) / (b.xmax - b.xmin))
+        b = cq.Compound.makeCompound(f).BoundingBox()
+        faces += [fc.translate(cq.Vector(x0 - b.xmin, base, 0)) for fc in f]
+    ink = M.printed(faces, (0.0, -p.bz_prot, 0.0), (0, -1, 0), (1, 0, 0), INK)
+    return {"bezel_lettering": Part(ink, WHITE, "bezel_lettering")}
+
+
 def furnace_sic(p: P, x: float, y: float, dz: float = 0.0, real_cap: str = "") -> dict:
     """SiC furnace (RT to 1500/1600 C): white rings, dark band, finned cap, handle slot at the front. real_cap: the cap
     of the unit in NETZSCH's videos instead of the render's (slotted stainless, no dark lid; geom.vid_cap*): 'f1' the
@@ -451,7 +479,7 @@ def furnace_second_sic(p: P, sw: dict) -> dict:
 
 
 def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str = "supreme",
-                lift: float | None = None, swivel: float | None = None) -> dict:
+                lift: float | None = None, swivel: float | None = None, markings: bool = False) -> dict:
     """state: 'closed' (SiC furnace down over the sample), 'raised' (lifted by p.hoist_travel), 'raised_swapped'
     and 'swapped' (carrier turned so the parked furnace is over the sample; Supreme). lift (mm) and swivel (deg,
     about swivel_axis) override the state, for animation.
@@ -468,6 +496,8 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
     parts = {}
     parts.update(body_parts(p))
     parts.update(bezel_parts(p))
+    if markings:   # TMA 512 Hyperion and NETZSCH under the screen (markings_parts)
+        parts.update(markings_parts(p))
     parts.update(column_parts(geom.for_config(p, config), 0.0, parked=(config in TWO_FURNACE)))
     parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, 0.0, real_cap="f1" if config == "video" else ""))
     if config == "supreme":
@@ -735,13 +765,15 @@ def run_checks(p: P = P(), verbose: bool = True):
     return ok, rows
 
 
-def build(source: str = "auto", p: P = P(), state: str = "closed", config: str = "supreme", h2: bool = False):
-    """(cadquery.Workplane of the instrument, source used), as libcad.part() expects."""
+def build(source: str = "auto", p: P = P(), state: str = "closed", config: str = "supreme", h2: bool = False,
+          markings: bool = False):
+    """(cadquery.Workplane of the instrument, source used), as libcad.part() expects. markings=True adds the
+    bezel's lettering."""
     if source == "vendor":
         raise FileNotFoundError("NETZSCH publishes no CAD for the TMA 512; only the reconstruction exists")
     if source not in ("auto", "drawing"):
         raise ValueError(source)
-    parts = build_parts(p, state, h2=h2, config=config)
+    parts = build_parts(p, state, h2=h2, config=config, markings=markings)
     comp = cq.Compound.makeCompound([v.shape for v in parts.values()])
     return cq.Workplane("XY").add(comp), "drawing"
 

@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T20:16:34Z",
-  "git_commit": "f760ec5342d40cb9ba18b467b04a4fbaf13dd9ce",
+  "git_commit": "b3c5479f2232b4c17c0f8f2b1054dabf97b52a99",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -136,5 +136,8 @@
       "bytes": 232177,
       "sha256": "14f77331cc48616dd56b3a98d158af0842797c703342f73189293efba3043621"
     }
+  ],
+  "rewritten": [
+    "manifest rewritten at b3c5479 (PR 70, ping G): since f760ec5, cad/library changed only by ping G's threads=True and markings=True options (off by default), their shared helpers (standards/threads.py, knurls.py, fit_thread.py, markings.py, logos.py, swagelok/_swagelok.py and _dp.py, alicat/_mc.py), documentation and fidelity_queue.py. The default build('drawing') of all 53 parts that changed or import a changed helper has the same volume, face and solid counts and box at a2e9768 and here, and parts() is unchanged where it existed (7592T663 gained one; its build() is unchanged), so these outputs stand"
   ]
 }

@@ -1,0 +1,131 @@
+{
+  "generated_utc": "2026-12-13T00:20:04Z",
+  "git_commit": "286cd2fede27d27f3d3b51ad0d5f0b11a73a02f9",
+  "git_dirty": false,
+  "sources": [
+    "electronics/build_harnesses.py",
+    "electronics/harness_clip.py",
+    "electronics/harnesses",
+    "electronics/connections.csv",
+    "electronics/devices.csv"
+  ],
+  "command": "/tmp/cadvenv/bin/python electronics/build_harnesses.py && /tmp/cadvenv/bin/python electronics/harness_clip.py   # WireViz 0.4.1 with Graphviz; harness-clip-frame.png is a still of the clip",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "wireviz": "0.4.1",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "H1_ac_mains.bom.tsv",
+      "bytes": 6337,
+      "sha256": "90660e9fa21447340af53a79805b8395623fd639ab097f09748b43479ad79527"
+    },
+    {
+      "path": "H1_ac_mains.png",
+      "bytes": 780915,
+      "sha256": "d35c6b48fa240ffed791e421832537adaacc435d37647f2de2f7cb7e45083b05"
+    },
+    {
+      "path": "H1_ac_mains.svg",
+      "bytes": 446775,
+      "sha256": "d18ef1e157c9022b942f4112f668f972cb0ece747aa4afeda9445c1e2c9ed2cd"
+    },
+    {
+      "path": "H2_safety_chain.bom.tsv",
+      "bytes": 5819,
+      "sha256": "59064c3032dd84c1ab5e73e28514f238469f8ece4ad4648f5762aa76a7aeafe3"
+    },
+    {
+      "path": "H2_safety_chain.png",
+      "bytes": 1633073,
+      "sha256": "ddfe5da369b2391ec29da81323c55e3cfc5add51a0d9b355cd2d08fd05b4abc9"
+    },
+    {
+      "path": "H2_safety_chain.svg",
+      "bytes": 1164519,
+      "sha256": "343c9e6ebe4c7f6f0c93b14cefac3f3a6fe4c67909f92a3ddb3c81afc7f40354"
+    },
+    {
+      "path": "H3_heater_thermocouples.bom.tsv",
+      "bytes": 2812,
+      "sha256": "56d81de237f84c631d370d136d7f0ea9e5c315153ae6178cd9647ff026fb19bc"
+    },
+    {
+      "path": "H3_heater_thermocouples.png",
+      "bytes": 302846,
+      "sha256": "07b27f37eec12de22b5e082c1ce7efa33932e0e576667809d9b9b283944367c6"
+    },
+    {
+      "path": "H3_heater_thermocouples.svg",
+      "bytes": 173269,
+      "sha256": "25327d4ee8b31f82bb6e4daa99c9c75fafb58178592967bdc5ad775e039656b1"
+    },
+    {
+      "path": "H4_mfc_bus.bom.tsv",
+      "bytes": 2990,
+      "sha256": "1e952f780ac6e8d58cb077028be295c4f64b888e0ef42df9ee29215da4f14e83"
+    },
+    {
+      "path": "H4_mfc_bus.png",
+      "bytes": 744721,
+      "sha256": "3c1437f28a2d8498367b8bf0d3e621b3037f1b79c73f4d859e3b9f1cd3739fdf"
+    },
+    {
+      "path": "H4_mfc_bus.svg",
+      "bytes": 278352,
+      "sha256": "fc9420806a75e1efeafc8127c382e651b69d5d30da965bdca3d9e21ee2d10523"
+    },
+    {
+      "path": "H5_valves_vacuum.bom.tsv",
+      "bytes": 4850,
+      "sha256": "dbf84a68e11e3250300e2daae921bcb667924d15cb2511dd67e8a963ce1df766"
+    },
+    {
+      "path": "H5_valves_vacuum.png",
+      "bytes": 1194689,
+      "sha256": "33e0e47388b4c48fc9c5ff78a506ede2c88ea00ef73b5fe62a7d3542af7afe0d"
+    },
+    {
+      "path": "H5_valves_vacuum.svg",
+      "bytes": 503958,
+      "sha256": "e1f8b7abd6a7c39cd35994866fa6d53f0b612a693404cace28eab4c61b64d66f"
+    },
+    {
+      "path": "H6_instruments_cameras.bom.tsv",
+      "bytes": 5852,
+      "sha256": "15b1bd207f7d96abbebd3d18c851cf6eef167c055a94237df10e896861b71711"
+    },
+    {
+      "path": "H6_instruments_cameras.png",
+      "bytes": 867152,
+      "sha256": "093822a37b682a4c4348b4852c1e5b4d3807500531d45a5a94c805b3391a1c6a"
+    },
+    {
+      "path": "H6_instruments_cameras.svg",
+      "bytes": 372884,
+      "sha256": "055c5605038d84d882c1e0ad96e3f538edc455e72bc83c9f6c7a32054e4bc082"
+    },
+    {
+      "path": "H7_robot_charger.bom.tsv",
+      "bytes": 242,
+      "sha256": "371a23541567f15406930c66e173b4910a071c740447882ea959d78314d6b607"
+    },
+    {
+      "path": "H7_robot_charger.png",
+      "bytes": 25022,
+      "sha256": "09904a0c0a88e00bb811d217d5eb6f51542eaba87e107cd0374a7bf15b039d41"
+    },
+    {
+      "path": "H7_robot_charger.svg",
+      "bytes": 11546,
+      "sha256": "810e83ae593f74593c46b877b6e93639c7bd16fa350af626c042618ee2b77b17"
+    },
+    {
+      "path": "harness-clip-frame.png",
+      "bytes": 156607,
+      "sha256": "cbd90987a53c3145662abc9f95b65de8bd481cfb57cc39bd2f4e2b9e30be05ff"
+    }
+  ]
+}

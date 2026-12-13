@@ -11,6 +11,8 @@ Method from digital-alloy-lab's desktop-lpbf/fast-track/fab/hours.py (MIT, Verti
            tapped hole on the mill; lathe time from lathe.py (feed per rev at the spindle speed along each move, plus
            2 min per hand-tapping stop); times qty
   deburr   0.25 h a piece (+0.05 h for each extra), 1 h for a piece with a sealing face
+  left     stock the voxel check finds left on a piece (over 1 cm3), which no posted program cuts: its volume at a
+           cautious roughing rate (MRR below), plus 1 h of programming by hand
 Low: 0.7 h of CAM a piece and 20 min a setup (DAL's low bound). High: 1.5 h a mill setup (2.0 h over 200 mm), 1.0 h a
 lathe op, machine time x 1.3, and any piece the voxel or lathe check flags (gouge or unprogrammed floor) programmed
 twice (CAM again).
@@ -43,6 +45,12 @@ HAND_H = (6.0, 10.0, 16.0)
 SUBSYS = {"growth": "growth", "insitu": "in-situ", "mechanical": "mechanical", "robotics": "robotics",
           "safety": "safety"}
 LOAD_H = 5 / 60.0
+# stock the posted programs leave on a piece (the voxel check's "left", over 1 cm3): features this CAM does not program
+# (openings seen only from a side, curved surfaces such as FP-07's cradle, overhangs). Priced at a cautious roughing
+# rate (cm3/min) plus an hour of programming by hand in FreeCAD, so the hours are not low by what the programs miss
+MRR = {"6061": 8.0, "5052": 8.0, "PC": 8.0, "PEEK": 8.0, "Cu": 4.0, "steel": 3.0, "304": 2.0, "316": 2.0, "Mo": 1.0,
+       "ceramic": 0.5}
+LEFT_MIN_CM3 = 1.0
 TRACE = {"growth": "REQ-309", "mechanical": "REQ-505;REQ-502", "in-situ": "REQ-505;REQ-502",
          "robotics": "REQ-309", "safety": "REQ-309"}   # as the X2 and XM1 lines they replace
 
@@ -70,9 +78,17 @@ def piece_hours(pc, cam, lathe, sim, lchk):
     load_h = (qty - 1) * (n_mill + n_lathe) * LOAD_H
     deb = (A["deburr_seal"] if pc["pid"] in SEAL else A["deburr"]) + A["deburr_extra"] * (qty - 1)
     mach_h = (mill_min + lathe_min) * qty / 60.0
-    exp = cam_h + su_h + load_h + mach_h + deb
+    left = sim.get("left_thick_cm3", 0.0) if sim else 0.0
+    left_h = 0.0
+    if left > LEFT_MIN_CM3:
+        left_h = left / MRR.get(pc["mat"], 2.0) / 60.0 * qty
+        cam_h += 1.0
+    exp = cam_h + su_h + load_h + mach_h + left_h + deb
     low = A["low_cam_per_part"] + A["low_setup"] * (n_mill + n_lathe) + load_h + mach_h + deb
     flagged = []
+    if left > LEFT_MIN_CM3:
+        flagged.append("voxel check: %.1f cm3 left that no program cuts (priced at %.0f cm3/min)" % (
+            left, MRR.get(pc["mat"], 2.0)))
     if cam and cam.get("unprogrammed"):
         flagged.append("unprogrammed floor")
     if sim and sim.get("gouge_deep_cm3", 0) > 0.05:
@@ -82,14 +98,15 @@ def piece_hours(pc, cam, lathe, sim, lchk):
     if lchk and (lchk["gouge_outside_mm"] or lchk["gouge_inside_mm"] or lchk["left_outside_mm"] > 0.5):
         flagged.append("lathe check")
     high = (cam_h * (2 if flagged else 1) + n_mill * (A["high_setup_large"] if large else A["high_setup"]) +
-            n_lathe * A["high_setup_lathe"] + load_h + mach_h * 1.3 + deb)
+            n_lathe * A["high_setup_lathe"] + load_h + (mach_h + left_h) * 1.3 + deb)
     return dict(pid=pc["pid"], name=pc["name"], subsystem=subsystem(pc), carried_by=CARRIED.get(pc["pid"], "fab"),
                 qty=qty, mat=pc["mat"],
                 process=pc["process"], stock=pc["stock"][2] if pc.get("stock") else "",
                 mill_setups=n_mill, lathe_ops=n_lathe, holes=holes, taps=taps, large=large,
                 mill_min_each=round(mill_min, 1), lathe_min_each=round(lathe_min, 1),
                 cam_h=round(cam_h, 2), setup_h=round(su_h + load_h, 2), machine_h=round(mach_h, 2),
-                deburr_h=round(deb, 2), low_h=round(low, 2), expected_h=round(exp, 2), high_h=round(high, 2),
+                deburr_h=round(deb, 2), left_cm3=round(left, 1), left_h=round(left_h, 2),
+                low_h=round(low, 2), expected_h=round(exp, 2), high_h=round(high, 2),
                 gcode=" ".join(s["gcode"].replace("gcode/", "") for s in (lathe["setups"] if lathe else []) + mill),
                 flags="; ".join(flagged))
 

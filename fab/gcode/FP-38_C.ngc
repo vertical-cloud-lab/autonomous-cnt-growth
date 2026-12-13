@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:56.102695)
+(Output Time:2026-12-12 23:16:25.263594)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -27,48 +27,8 @@ M9
 M5
 M6 T20 
 G43 H20 
-M3 S5360 
-(finish operation: TC20_Job_FP_38_C)
-(begin operation: Drill Ø11.20 at 10.0 -19.8, z 56.00 to 46.64)
-(machine units: mm/min)
-(Coolant On:Flood)
-M8
-(Drill Ø11.20 at 10.0 -19.8, z 56.00 to 46.64) 
-(Begin Drilling) 
-G0 Z66.750 
-G90 
-G98 
-G0 X10.000 Y-19.818 
-G83 X10.000 Y-19.818 Z46.640 F804.000 Q11.200 R58.000 
-G80 
-G0 Z66.750 
-(finish operation: Drill Ø11.20 at 10.0 -19.8, z 56.00 to 46.64)
-(Coolant Off:Flood)
-M9
-(begin operation: Drill Ø11.20 at 160.0 -19.8, z 56.00 to 46.64)
-(machine units: mm/min)
-(Coolant On:Flood)
-M8
-(Drill Ø11.20 at 160.0 -19.8, z 56.00 to 46.64) 
-(Begin Drilling) 
-G0 Z66.750 
-G90 
-G98 
-G0 X160.000 Y-19.818 
-G83 X160.000 Y-19.818 Z46.640 F804.000 Q11.200 R58.000 
-G80 
-G0 Z66.750 
-(finish operation: Drill Ø11.20 at 160.0 -19.8, z 56.00 to 46.64)
-(Coolant Off:Flood)
-M9
-(begin operation: TC21_Job_FP_38_C)
-(machine units: mm/min)
-(TC21_Job_FP_38_C) 
-M5
-M6 T21 
-G43 H21 
 M3 S8100 
-(finish operation: TC21_Job_FP_38_C)
+(finish operation: TC20_Job_FP_38_C)
 (begin operation: Drill Ø6.60 at 160.0 -19.8, z 60.00 to 54.02)
 (machine units: mm/min)
 (Coolant On:Flood)

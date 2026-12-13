@@ -1,12 +1,24 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-12. 368 lines, 33 vendors.
+Checked 2026-12-13. 563 lines, 41 vendors.
 
-**Total (qty > 0, priced lines): $251,578 to $373,449.** Unpriced lines: M92, R12.
+**Total (qty > 0, priced lines): $304,206 to $478,050.** Unpriced lines: M92, R12, MTR18, MTR19.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
+| consumables: maintenance | 4,091 | 6,827 |
 | control and safety | 2,442 | 2,522 |
+| electronics: I/O expansion | 514 | 514 |
+| electronics: cable entry | 133 | 156 |
+| electronics: cable management | 154 | 154 |
+| electronics: communication | 116 | 119 |
+| electronics: labels | 786 | 786 |
+| electronics: network | 576 | 576 |
+| electronics: protection | 166 | 203 |
+| electronics: signal | 556 | 630 |
+| electronics: terminals | 814 | 935 |
+| electronics: wiring | 2,368 | 2,607 |
+| fab | 3,284 | 13,860 |
 | growth: controls | 4,354 | 4,354 |
 | growth: exhaust and vacuum | 10,902 | 11,819 |
 | growth: frame | 2,767 | 2,767 |
@@ -14,12 +26,15 @@ Checked 2026-12-12. 368 lines, 33 vendors.
 | growth: preheater | 4,020 | 4,170 |
 | growth: reaction cell | 11,139 | 15,057 |
 | growth: samples | 690 | 2,240 |
-| growth: services | 1,750 | 3,690 |
+| growth: services | 450 | 1,350 |
 | in-situ characterization | 8,108 | 9,129 |
+| lab-layout | 2,040 | 2,080 |
 | mechanical/at-line | 14,399 | 14,726 |
 | mechanical/in-situ | 5,780 | 11,685 |
-| mechanical/shared | 2,381 | 4,962 |
+| mechanical/shared | 381 | 962 |
 | mechanical/specimens | 30 | 120 |
+| metrology/at-line | 31,347 | 67,232 |
+| metrology/reference | 4,795 | 9,295 |
 | robotics | 135,735 | 217,347 |
 | safety | 2,161 | 3,501 |
 | safety-detection | 4,223 | 5,117 |
@@ -29,34 +44,38 @@ Checked 2026-12-12. 368 lines, 33 vendors.
 | safety-laser | 250 | 570 |
 | safety-services | 5,000 | 14,000 |
 | safety-signage | 25 | 60 |
+| tools: assembly | 1,442 | 1,722 |
+| tools: maintenance | 2,745 | 3,246 |
 
 | Vendor | Lines |
 |---|---|
-| McMaster-Carr | 69 |
-| Kurt J. Lesker | 47 |
-| Thorlabs | 32 |
-| AutomationDirect | 30 |
-| DigiKey | 29 |
+| DigiKey | 75 |
+| McMaster-Carr | 72 |
+| AutomationDirect | 62 |
+| Kurt J. Lesker | 56 |
+| Thorlabs | 35 |
 | Accu-Glass Products | 19 |
 | Swagelok | 14 |
+| BYU shop | 11 |
 | Edmund Optics | 9 |
-| BYU shop | 9 |
+| Zoro | 8 |
+| BYU machine shop | 6 |
 | Alicat Scientific | 6 |
+| HeatWave Labs | 5 |
+| Zaber Technologies | 5 |
 | Airgas | 5 |
-| HeatWave Labs | 4 |
-| BYU machine shop | 3 |
+| Dwyer Omega | 5 |
+| Swagelok (authorized sales and service center) | 5 |
+| Agilent | 3 |
 | Vaisala | 3 |
 | MiR / Universal Robots authorized distributor (to quote) | 3 |
 | TRC Electronics | 3 |
 | MTI Corporation | 2 |
-| Agilent | 2 |
+| Thermo Fisher Scientific | 2 |
 | Transducer Techniques | 2 |
 | Omega Engineering | 2 |
-| Dwyer Omega | 2 |
-| Zoro | 2 |
 | Labconco or distributor (quote) | 2 |
-| Thermo Fisher Scientific | 1 |
-| Zaber Technologies | 1 |
+| Uline | 2 |
 | Automation Distribution (Robotiq distributor) | 1 |
 | quartz fabricator (to quote) | 1 |
 | Waveshare | 1 |
@@ -65,12 +84,18 @@ Checked 2026-12-12. 368 lines, 33 vendors.
 | Matheson (online store) | 1 |
 | Airgas (gas supplier fits the valve and RFO) | 1 |
 | laboratory-equipment.com (Labconco reseller) | 1 |
+| Film Sense | 1 |
+| Gaertner Scientific | 1 |
+| send-out lab (University at Albany ion beam lab or Measurlabs) | 1 |
+| ADI Global Distribution | 1 |
+| Macurco | 1 |
+| MiR distributor | 1 |
 
-Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF11 24 VDC power supply for the safety circuit (TRC Electronics, up to 119 d); SF27 Hydrogen generator (option C) (, up to 112 d); G84 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (DigiKey, up to 98 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); SF21 Handheld combustible gas leak detector (DigiKey, up to 84 d); E803 Emergency stop (Wolf Automation, up to 81 d); R15 Overview camera: Raspberry Pi Camera Module 3 Wide (DigiKey, up to 70 d); XS2 Qualified-person review of furnace and gas train (, up to 60 d); XS1 Field evaluation of the finished instrument (, up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d); R17 Camera computer: Raspberry Pi 5, 4 GB (one per camera unit) (DigiKey, up to 60 d); R14 OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) (Automation Distribution (Robotiq distributor), up to 60 d); C23 Dew point sensor for the growth-gas feed (, up to 60 d)
+Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF11 24 VDC power supply for the safety circuit (TRC Electronics, up to 119 d); SF27 Hydrogen generator (option C) (, up to 112 d); MC15 Spare heater thermocouple (G11a) (HeatWave Labs, up to 98 d); G84 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (DigiKey, up to 98 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); EL55 Heat-shrink wire marker cartridge, 0.125 in., white, 7 ft (DigiKey, up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); SF21 Handheld combustible gas leak detector (DigiKey, up to 84 d); E803 Emergency stop (Wolf Automation, up to 81 d); TL9 Wire-marker printer (tools.csv TL-35) (DigiKey, up to 70 d); TL11 Crimper for insulated ring and fork terminals, 26-10 AWG (tools.csv TL-30) (DigiKey, up to 70 d); SB17 E-beam power supply, solid state, 6 kW, 0 to -10 kV, 50 A filament option (Telemark ST-6) (Telemark, up to 70 d); R15 Overview camera: Raspberry Pi Camera Module 3 Wide (DigiKey, up to 70 d); LL4 OPTION (tidy room): hood base cabinet, 48 in., Labconco Protector standard storage (Labconco distributor (to quote), up to 70 d); LL3 OPTION (tidy room): bench-top fume hood, 4 ft, Labconco Protector XStream (Fisher Scientific, up to 70 d); XS2 Qualified-person review of furnace and gas train (, up to 60 d); XS1 Field evaluation of the finished instrument (, up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d); R17 Camera computer: Raspberry Pi 5, 4 GB (one per camera unit) (DigiKey, up to 60 d); R14 OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) (Automation Distribution (Robotiq distributor), up to 60 d); C23 Dew point sensor for the growth-gas feed (, up to 60 d)
 
-Price basis: fetched 233, estimate 108, search-snippet 19, quote-placeholder 5, (none) 2
+Price basis: fetched 349, estimate 160, search-snippet 34, agent-sourced 7, quote-placeholder 6, (none) 4
 
-Status: candidate 304, to-source 55, quote-draft 8
+Status: candidate 473, to-source 72, quote-draft 15
 
 ## Errors
 
@@ -128,4 +153,24 @@ none
 - line 350 (SF22): link does not contain the part number 1179F; check it is the exact part
 - line 356 (SF28): link does not contain the part number 3887320; check it is the exact part
 - line 364 (SF34): link does not contain the part number 3924401; check it is the exact part
-- 33 vendors; with 1-2 lines (consolidation candidates): Agilent, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Dwyer Omega, Kele, Labconco or distributor (quote), MTI Corporation, Matheson (online store), Omega Engineering, Thermo Fisher Scientific, Transducer Techniques, Waveshare, Wolf Automation, Zaber Technologies, Zoro, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote)
+- line 370 (MTR1): link does not contain the part number FS-8; check it is the exact part
+- line 370 (MTR1): price is a placeholder, not a received quote
+- line 380 (MTR11): link does not contain the part number SC0123; check it is the exact part
+- line 387 (MTR18): link does not contain the part number FS-RT300; check it is the exact part
+- line 393 (SB01): no lead time
+- line 394 (SB02): link does not contain the part number FN-CA13D080; check it is the exact part
+- line 408 (SB16): link does not contain the part number 244-28 (assembly 244-9928-1); check it is the exact part
+- line 409 (SB17): link does not contain the part number 107-9961-1; check it is the exact part
+- line 410 (SB18): link does not contain the part number Digital Sweep (chassis 135-0600-1); check it is the exact part
+- line 410 (SB18): no lead time
+- line 411 (SB19): link does not contain the part number 275-0703-3; check it is the exact part
+- line 412 (SB20): link does not contain the part number 275-0212-2; check it is the exact part
+- line 413 (SB21): link does not contain the part number 271-0831-3; check it is the exact part
+- line 414 (SB22): link does not contain the part number indexer per quote (Model 396/398/399/391 family); check it is the exact part
+- line 414 (SB22): no lead time
+- line 415 (SB23): link does not contain the part number 102110.31; check it is the exact part
+- line 423 (SB32): no lead time
+- line 446 (SB55): link does not contain the part number W100S-1; check it is the exact part
+- line 447 (SB56): link does not contain the part number 54351; 54359; 54361; check it is the exact part
+- line 549 (MC15): link does not contain the part number 101689-01; check it is the exact part
+- 41 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Film Sense, Gaertner Scientific, Kele, Labconco or distributor (quote), MTI Corporation, Macurco, Matheson (online store), MiR distributor, Omega Engineering, Thermo Fisher Scientific, Transducer Techniques, Uline, Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)

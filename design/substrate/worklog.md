@@ -25,7 +25,7 @@ quoted in `decisions/decisions.csv`).
     coupons is $20,942 to $37,184 a year, a payback of 3.7 to 8.7 years.
   - Coupon runs (coarse mesh, matched catalyst, heater 950 C): quartz 2.0, 4.6, 7.4, 15.6 and 42.7 K at 10, 12,
     15, 18 and 20 mm; SiC 2.1, 3.1, 5.7, 18.8 and 33.0 K; Mo 1.1, 1.4, 2.1, 4.4 and 8.7 K. The 15 mm coupon on
-    quartz spans 9.0 K at a 750 C set point and 5.3 K at 1100 C. The medium mesh gives up to 8 % less.
+    quartz spans 9.0 K at a 750 C set point and 5.3 K at 1100 C. In the four cases run on both meshes, the medium mesh gives 1 to 14 % less.
 - **Failures and fixes:**
   - The first rev A1 shutter pivot put the open paddle into the source cross's wall where the arms meet
     (29.4 mm3, three interference failures). The pivot moved to (30, 65) mm and the paddle swings 90 degrees.
@@ -45,6 +45,17 @@ quoted in `decisions/decisions.csv`).
   - `python bom/rollup.py`, then `python bom/rollup.py --check`
   - `python .claude/skills/bom-and-sourcing/scripts/bom_check.py design/substrate/bom.csv --model-parts design/substrate/cad/out/parts.txt`
   - `python design/substrate/throughput.py`; `python design/substrate/coupon/trade.py`; `python design/substrate/figs/coupon_trade.py`
+- **Self-check:** `check_all.py`, run once over the hub branch (65 min, with the slow lanes also run in parallel):
+  44 of 55 checks pass. These include the trace (two warnings on SQ-72 and SQ-73 predate this run), the BOM
+  roll-up, all 9 BOMs, the CAD checks of all six models (substrate 12 of 12), the in-situ assembly, interfaces
+  (6 pass, 8 open, 0 unexpected), vendors, safety calculations, the bibliography, 82 control tests, memo quotes
+  and the new `design/substrate/cad/out` manifest. None of the 11 failures comes from this run: growth's
+  assembly replay (the DAQ screws and a hex key hit the DAQ in step 3, also reported by the robotics run) and
+  10 of 30 manifests made stale by other runs' source changes (`cad/library` threads and marks, ping E's
+  mechanical BOM, the robot cell's code, PR 57). A first single-process attempt hit a 55 min timeout with its
+  output buffered; the rerun used `python3 -u`.
+- **Visuals:** the concept clip (43 s, unlisted, W8GmTF9kDoo) and the figure clip (16 s, unlisted, 4UJl51RczyE);
+  IDs and narration lines in `V4-HANDOFF.md`.
 - **Next:** the same as below, plus the vendor drawings the Telemark and Lesker drafts ask for (the pocket's
   position on the gun body and the width of its fittings are still unconfirmed).
 

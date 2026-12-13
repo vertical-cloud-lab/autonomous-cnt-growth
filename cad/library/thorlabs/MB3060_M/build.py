@@ -8,6 +8,9 @@ and the counterbore depth are the MB3030/M's, read from that part's STEP (same p
 
 Frame: z up, origin at the center of the TOP face (bottom at z = -12.7); x along the 600 mm length,
 y along the 300 mm width. Tap (i, j), i = 0..23, j = 0..11, is at x = -287.5 + 25 i, y = -137.5 + 25 j.
+
+own(markings=True) engraves the THORLABS logo and "MB3060/M" on the -y edge face as Thorlabs' STEP does, 7.5 mm in from
+the -x end, with MB3030/M's marking_faces() (same layout; this part number's letter boxes measured on this STEP).
 """
 from __future__ import annotations
 
@@ -35,6 +38,20 @@ X0, Y0 = -LX / 2 + EDGE, -LY / 2 + EDGE
 TAPS = [(X0 + PITCH * i, Y0 + PITCH * j) for i in range(NX) for j in range(NY)]
 
 
+# the part number's letter boxes on the -y edge face, measured on this STEP (u from the -x end, z); the logo is MB3030/M's
+MARK_PN = [(39.735, 43.101, -8.225, -4.725), (43.819, 46.421, -8.225, -4.725), (46.870, 49.114, -8.270, -4.725),
+           (49.562, 51.806, -8.270, -4.725), (52.165, 54.498, -8.270, -4.725), (54.947, 57.190, -8.270, -4.725),
+           (57.415, 58.773, -8.225, -4.725), (59.075, 62.440, -8.225, -4.725)]
+
+
+def _mb3030():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tl_mb3030m", HERE.parent / "MB3030_M" / "build.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def tap(i: int, j: int) -> tuple[float, float]:
     return (X0 + PITCH * i, Y0 + PITCH * j)
 
@@ -59,11 +76,15 @@ def _cut_at(plate, tool: cq.Solid, points):
                                                                                for x, y in points])]))
 
 
-def own():
+def own(markings: bool = False):
     plate = cq.Workplane("XY").rect(LX, LY).extrude(-T).edges("|Z").fillet(R_CORNER)
     plate = plate.faces(">Z").chamfer(EDGE_CH).faces("<Z").chamfer(EDGE_CH)
     plate = _cut_at(plate, _hole_tool(D_TAP, CSK_D), TAPS)
-    return _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
+    plate = _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
+    if markings:
+        tool = _mb3030().marking_tool(-LX / 2, -LY / 2, "MB3060/M", MARK_PN)
+        plate = plate.cut(cq.Workplane("XY").newObject([tool]))
+    return plate
 
 
 def vendor():
@@ -96,7 +117,7 @@ def build(source: str = "auto", **kw):
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")
-    return own(), "drawing"
+    return own(**kw), "drawing"
 
 
 DATUMS = {

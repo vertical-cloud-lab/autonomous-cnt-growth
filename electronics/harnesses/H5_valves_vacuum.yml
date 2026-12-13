@@ -121,8 +121,8 @@ connectors:
     - 1
     - 2
     pinlabels:
-    - PWR+
-    - PWR-
+    - V1+
+    - V1-
   F5:
     type: F5 WMZS1C04
     subtype: 'E825: branch protector F5, 1-pole 4 A C (retired part; repla'
@@ -363,8 +363,8 @@ connectors:
     - 1
     - 2
     pinlabels:
-    - C
-    - 'NO'
+    - '3'
+    - '2'
   DI:
     type: DI P1-16ND3
     subtype: 'E806: 16 DC inputs (P2-RTB)'
@@ -414,10 +414,10 @@ connectors:
     - 3
     - 4
     pinlabels:
-    - PWR+
-    - PWR-
-    - AOUT+
-    - AOUT-
+    - '3'
+    - '4'
+    - '5'
+    - '8'
   CB1:
     type: CB1 CB37
     subtype: 'EL (cb37): LabJack CB37 terminal board on G81''s DB37'

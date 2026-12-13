@@ -110,8 +110,41 @@ PR 70, ping G (vcl-bot, approved by Sterling), run started 20:45 UTC with a six-
    `bom/cost.md` at that commit. A send-out measurement (MTR15) is a service and is left out like the X* lines.
 9. All kits were re-rendered for 6 to 8, in a separate worktree with the threads and markings helpers' commits
    merged, so the robot-cell renders running in the main worktree were not disturbed.
+10. The MTI furnace and the Alicat controllers came out in one gray. The loader read only a part's own `parts()`
+    and otherwise fell back to the one-color build, while MTI's colored solids come from `build_parts()` and
+    Alicat's from `cad/library/alicat/_mc.py` (a list of (name, solid, color)). `_parts_fn` now reads all three.
+    The uploaded clips were not re-rendered for it (README, "Two limits").
 
-## Threads and markings
+## Threads and markings (Sterling at 9:43)
 
-Two helper agents in their own worktrees (see `cad/library/standards/THREADS.md` and `MARKINGS.md`). Their numbers,
-and the fidelity gates re-run on the merged branch, are in the PR report and `V4-HANDOFF.md`.
+Three helper agents worked on `cad/library` in their own worktrees; their write-ups are
+`cad/library/standards/THREADS.md` and `MARKINGS.md`. Every default build stays as it was (same volume, box, faces
+and solids), so assemblies and their checks are unchanged; the detail is an option.
+
+- Threads, two passes, 38 parts: `threads=True` cuts helical threads on McMaster's metric and inch socket screws,
+  set screws, nuts and locknut, Lesker's CF bolt and stud sets and tapped holes, Swagelok's tube nuts, 1/8 NPT and
+  panel threads, and the MKS valve's Swagelok ends. Where a maker's file draws its thread, the form, phase and
+  run-out were fitted to it.
+- Markings, 14 parts: `markings=True` adds engraved, raised or printed lettering and logos. They were measured from
+  the makers' STEP files where those model them (Accu-Glass rim lettering, the DANGER sign, the Thorlabs breadboards'
+  edge engraving, DRV225's LinEng) and taken from the makers' photos and renders where they don't (MiR, Alicat, MTI,
+  KLA, NETZSCH), with the confidence stated in each `part.yaml`.
+- The fidelity gates of issue 48 were re-run on all 113 cached parts: 54 pass, 10 explained, 49 FAIL (issue 48
+  left 32, 32 and 49). All 22 changes are explained to pass: 20 of the 22 parts excused for threads and 2 of the 5
+  excused for lettering. The FAILs are the same 49 parts, for other misses (`design/integrated/fidelity/vendor_vs_reconstruction.md`).
+
+### What failed, and how it was fixed
+
+1. `check_fidelity.py --all-cached` runs in one process and writes its JSON only at the end; on the loaded runner
+   it was heading for 2.7 h. `cad/library/fidelity_queue.py` runs the same comparison in several processes, each
+   claiming parts from a shared list and saving after every part: 106 parts on the tree with the threads merged,
+   then the 7 parts the markings touched on the final tree.
+2. The still's first render framed each panel with the previous panel's camera: pyvista renders only on a
+   plotter's first screenshot. A `render()` before each screenshot fixed it.
+3. The Swagelok nut's thread is inside the nut, so its panel cuts the tee on its center plane.
+4. The markings option changed the TMA 512's `build.py`, so its output manifest went stale. Its default build is
+   unchanged (the six STEP exports regenerate to the same solids), so the manifest was rewritten with a note, as
+   issue 48 did for the same part.
+5. The hub moved while the helpers' branches were merged in. It was merged rather than rebased onto, so the helper
+   and render-branch commits that the records name (`c9c6a8f` in `out/videos.json`, `5213865` and `d3f7924` in the
+   kit commit) keep their hashes.

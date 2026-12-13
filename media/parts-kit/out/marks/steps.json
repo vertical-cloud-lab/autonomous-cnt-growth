@@ -1,0 +1,127 @@
+{
+ "file": "out/marks/marks_clip.mp4 (not committed)",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 25,
+ "frames": 850,
+ "seconds": 34.0,
+ "commit": "671ef50",
+ "library_clean": true,
+ "vendor_cad": "off",
+ "steps": [
+  {
+   "start_frame": 0,
+   "title": "The M5 socket screw now has its real thread.",
+   "body": "McMaster-Carr 91292A125: M5 x 0.8 mm, 12 mm long",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "threads",
+   "ref": "mcmaster-carr/91292A125",
+   "options": [
+    "threads"
+   ],
+   "solids": 1,
+   "triangles": 26436,
+   "framed": "whole part",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": 0,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 125,
+   "title": "The ConFlat bolts carry their 1/4-28 thread.",
+   "body": "Kurt J. Lesker HBS25028138: bolt, nut and two washers",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "threads",
+   "ref": "kurt-j-lesker/HBS25028138",
+   "options": [
+    "threads"
+   ],
+   "solids": 1,
+   "triangles": 33384,
+   "framed": "whole part",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": 0,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 250,
+   "title": "Cut open, the Swagelok nut shows its 7/16-20 thread.",
+   "body": "Swagelok SS-400-3 union tee, cut on its center plane",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "threads",
+   "ref": "swagelok/SS-400-3",
+   "options": [],
+   "solids": 1,
+   "triangles": 32814,
+   "framed": "window of the part's box",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": null,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 375,
+   "title": "The flow controllers carry Alicat's mark.",
+   "body": "Alicat MC-1SLPM-D-DB9M face plate, from a product photo",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "markings",
+   "ref": "alicat/MC-1SLPM-D-DB9M",
+   "options": [
+    "markings"
+   ],
+   "solids": 11,
+   "triangles": 41466,
+   "framed": "the marks",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": null,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 500,
+   "title": "The charger carries MiR's wordmark.",
+   "body": "MiR Charge 48V front, from MiR's product render",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "markings",
+   "ref": "mobile-industrial-robots/mir-charge-48v",
+   "options": [
+    "markings"
+   ],
+   "solids": 7,
+   "triangles": 3320,
+   "framed": "the marks",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": null,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 625,
+   "title": "The tube furnace carries MTI's labels.",
+   "body": "MTI OTF-1200X-S: DANGER and WARNING labels, badge, model letters",
+   "tag": "RENDER: library drawings with threads and marks; no vendor CAD",
+   "kind": "markings",
+   "ref": "mti/OTF-1200X-S",
+   "options": [
+    "markings"
+   ],
+   "solids": 73,
+   "triangles": 493502,
+   "framed": "the marks",
+   "turn_deg": 24.0,
+   "whole_part_frames_touching_edge": null,
+   "frames": 125,
+   "blank_frames": 0
+  },
+  {
+   "start_frame": 750,
+   "still": "out/marks/marks_still.png",
+   "frames": 100
+  }
+ ],
+ "all_checks_pass": true
+}

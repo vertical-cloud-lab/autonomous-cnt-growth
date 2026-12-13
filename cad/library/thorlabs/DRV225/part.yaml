@@ -52,7 +52,8 @@ features:
   - {feature: "moving tip: plunger, hex jam nut, R2.0 ball", source: "drawing and STEP", confidence: high}
   - {feature: cable stub, source: STEP, confidence: high}
   - {feature: "hub face, rear D-flat shaft, drafted connector housing, the cover's front screw in its counterbore", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
-  - {feature: "label recesses, the other screw heads, lettering, motor internals, internal lead screw and bore", source: not modeled, confidence: n/a}
+  - {feature: "the motor maker's name \"LinEng\" raised 0.2 mm on the damper's back face, an oblique (markings=True only)", source: "Thorlabs' STEP: each letter's ink box, the baseline (z -12.1), the lean (0.169 mm per mm, 9.6 deg) and the height measured; the font is Liberation Sans regular, sheared and fitted letter by letter to those boxes (cad/library/standards/markings.py boxed_text)", confidence: "high (size, place, lean, height); medium (glyph outlines: a near font, worst 0.099 mm at the tip of the g's tail)"}
+  - {feature: "label recesses, the other screw heads, motor internals, internal lead screw and bore", source: not modeled, confidence: n/a}
 
 datums:   # at extension = 18.0; datums(extension) gives them at any extension
   tip: {origin: [18.0, 0, 0], normal: [1, 0, 0], note: "front point of the R2.0 ball (contact point); x = extension"}
@@ -70,14 +71,6 @@ joints:
   - "cable: 1000 mm to a D-sub DE-15 male (drawing); only the maker's 42.6 mm stub is modeled"
 
 fidelity:
-  exceptions:
-    - gates: [mating, surface]
-      kinds: [plane]
-      face_types: [plane, bspline]
-      region: [-144.15, -143.85, -5.0, 5.1, -14.8, -11.2]
-      what: the maker's lettering on the damper's back face
-      kind: cosmetic
-      reason: Thorlabs' STEP raises the motor maker's name 0.2 mm from the damper's back face (the letter tops are planes at x -144.1); the model leaves the face plain, and nothing mounts there
   compared_to: "maker's STEP in this frame, both at extension = 18.0 (vendor tip group moved by +12.5 mm); also at 5.5 (STEP as modeled) and 30.5"
   envelope_own_mm: [162.00, 35.00, 77.46]
   envelope_vendor_mm: [162.10, 35.00, 77.462]
@@ -86,8 +79,9 @@ fidelity:
   volume_own_mm3: 136497
   volume_vendor_mm3: 120173
   volume_ratio_own_over_vendor: 1.136
-  mating_features: "tip on the maker's ball within 0.001 mm at 5.5, 18.0 and 30.5; both mounting-hole axes on the maker's holes (the nearest maker face to each axis point is the dia 4.1 bore wall, 2.05 mm away); front face x = 0, motor back x = -129.0 (around the D-flat shaft), damper back x = -143.9, its hub face x = -144.0 and the cover screw's head z = 21.8 are maker faces (issue 48: all 25 matched, the 5 lettering tops excepted; mating surfaces within 0.01 mm)"
-  over_2_pct: "volume only: own() is solid where the maker's body has the motor, lead screw and bearings, the top-cover channel, the bore around the plunger and pockets under the labels. The 0.1 mm left in x is the maker's lettering, 0.2 mm proud of the damper back (an exception)"
+  mating_features: "tip on the maker's ball within 0.001 mm at 5.5, 18.0 and 30.5; both mounting-hole axes on the maker's holes (the nearest maker face to each axis point is the dia 4.1 bore wall, 2.05 mm away); front face x = 0, motor back x = -129.0 (around the D-flat shaft), damper back x = -143.9, its hub face x = -144.0 and the cover screw's head z = 21.8 are maker faces (issue 48: all 25 matched, the 5 lettering tops among them since the check builds markings=True; mating surfaces within 0.1 mm, the worst 0.099 at the tip of the g's tail, 0.010 away from the lettering)"
+  over_2_pct: "volume only: own() is solid where the maker's body has the motor, lead screw and bearings, the top-cover channel, the bore around the plunger and pockets under the labels. The default build (markings off) is 0.1 mm short in x: the maker's lettering, 0.2 mm proud of the damper back; with markings=True (build_kwargs, what the check compares) the box matches within 0.002 mm"
+  markings: "2026-12-12: the lettering exception was removed; check_fidelity with markings: true gives mating 25 of 25 (was 20 of 25, 5 excepted), envelope worst 0.002 mm (was 0.100), surface max 0.099 mating / 13.928 elsewhere, volume +13.58 % (unchanged); still FAIL, on the volume and the internal faces as before"
   own_build_s: 0.32
   valid: true
 
@@ -99,5 +93,6 @@ vendor_cad:
   - file: etn043210-e0w.step
     url: https://media.thorlabs.com/globalassets/items/d/dr/drv/drv225/etn043210-e0w.step
     sha256: 12d9cf912e4d863dbb2330dfb60cd65cc762f7b66d828c1b7a55e8ab0e65de70
+    build_kwargs: {markings: true}
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
 fidelity_note: "Envelope model (issue 48): the bounding box (within 0.1 mm), the front face, the R2.0 ball tip at every extension, both dia 4.1 mounting holes, the motor back, the damper (with its hub face 0.1 mm proud), the drafted connector housing and the cover's front screw recess match Thorlabs' STEP; the motor, lead screw and bearings inside, the top-cover channel and the label pockets are not drawn (own() is solid there), so the check stays FAIL on volume (+13.6 %) and on the surface of those internal faces."
