@@ -32,7 +32,7 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 | [`out/figures/coupon_sizes.png`](out/figures/coupon_sizes.png) | A 20 mm coupon spans 60 K on this heater; 15 mm, 12 K; 10 mm, 7.5 K | "Shrink the coupon and the spread falls fast: 60 degrees across 20 millimeters, 12 across 15, and 7.5 across 10." |
 | [`out/figures/chem_preheat.png`](out/figures/chem_preheat.png) | Preheating the gas to 750 °C raises acetylene at the catalyst from 29 to 576 ppm | "The preheater's job is chemistry, not heat: it raises the acetylene reaching the catalyst from 29 to 576 parts per million, and leaves the coupon's temperature where it was." |
 | [`out/figures/inlet_seals.png`](out/figures/inlet_seals.png) | The inlet coupling reaches 298 °C with 750 °C gas; its FKM O-ring is rated to 204 °C | "Here the preheated gas enters the cell. The steel coupling that grips the quartz tube settles near 300 degrees, well past the 204 its O-ring is rated for." |
-| [`out/figures/doe_effects.png`](out/figures/doe_effects.png) | Set point widens the spread (+16 K), argon the ±5 K square (+3 mm); preheating adds acetylene (+219 ppm) | "Across eight runs that change seven settings at once, the set point decides how uneven the coupon is, argon in place of hydrogen evens it out, and the preheater decides the chemistry." |
+| [`out/figures/doe_effects.png`](out/figures/doe_effects.png) | Set point widens the spread (+16 K), argon the ±5 K square (+3.5 mm); preheating adds acetylene (+219 ppm) | "Across eight runs that change seven settings at once, the set point decides how uneven the coupon is, argon in place of hydrogen evens it out, and the preheater decides the chemistry." |
 
 ## Numbers for narration
 
@@ -53,10 +53,10 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 | Spread across a 15 mm coupon (the substrate run's format, DEC-201) | 12.1 K | 60 K for 20 mm, 7.5 K for 10 mm | [`out/cht/byua_950_sub15.json`](out/cht/byua_950_sub15.json) |
 | DEC-201's 13 mm catalyst square on that coupon | 10.5 K hottest to coldest | REQ-301's ±5 °C (10 K); DEC-201 cited 7.1 K from the still-gas model | [`out/cht/byua_950_sub15_zone.csv`](out/cht/byua_950_sub15_zone.csv) |
 | A 10 mm catalyst square on the same coupon | 8.6 K | the same 10 K | same |
-| Acetylene at the catalyst, preheater off and on | 29 and 576 ppm | Plata's growth runs (ping C's methane figure) | [`out/chem/byua_950_coarse_bare.json`](out/chem/byua_950_coarse_bare.json), [`out/chem/byua_950_pre_it2.json`](out/chem/byua_950_pre_it2.json) |
+| Acetylene at the catalyst, preheater off and on | 29 and 576 ppm | with the preheater on, the methane beside it (2,876 ppm) falls inside the 1,140 to 16,900 ppm Plata measured in growth runs (ping C's methane figure) | [`out/chem/byua_950_coarse_bare.json`](out/chem/byua_950_coarse_bare.json), [`out/chem/byua_950_pre_it2.json`](out/chem/byua_950_pre_it2.json) |
 | Heat the gas-phase reactions release, preheater on | 0.02 W | the heater's 130 W | [`out/chem/byua_950_pre_loop.json`](out/chem/byua_950_pre_loop.json) |
 | Coupon spread, preheater on against off | 60.9 and 59.7 K | | [`out/cht/byua_950_pre.json`](out/cht/byua_950_pre.json) |
-| Main effect of the set point (850 to 950 °C) on the 20 mm coupon's spread | +16.5 K | argon for half the hydrogen, −8.5 K; preheater, +0.2 K | [`out/doe/effects.json`](out/doe/effects.json) |
+| Main effect of the set point (850 to 950 °C) on the 20 mm coupon's spread | +16.4 K | argon for half the hydrogen, −9.1 K; preheater, −1.7 K (within the solver's drift of up to 3.5 K) | [`out/doe/effects.json`](out/doe/effects.json) |
 | Main effect of the preheater on acetylene at the catalyst | +219 ppm | the eight runs' mean | same |
 | Inlet coupling (QF40XVC100) with the preheater on, settled | 299 °C (an upper bound: hot zone ending at the coupling) | 204 °C continuous for its FKM O-ring; 327 °C for Kalrez 7075 FFKM; 31 °C with the preheater off | [`out/cht/byua_950_pre.json`](out/cht/byua_950_pre.json), RISK-312 |
 | KF40 centering ring at the inlet, preheater on, settled | 240 °C | the same 204 °C | same; [`out/seals/byua_950_pre_settling.json`](out/seals/byua_950_pre_settling.json) |
