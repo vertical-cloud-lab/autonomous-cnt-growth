@@ -1,6 +1,6 @@
 # Trace summary
 
-21 science questions, 95 requirements; 14 errors, 2 warnings.
+21 science questions, 95 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
@@ -145,15 +145,16 @@
 | enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 119 | 49,255 | 74,141 | 0 |
+| enabling: safety | 121 | 49,323 | 74,311 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 24 | 9,569 | 13,877 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 25 | 9,669 | 14,277 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 24 | 5,563 | 8,001 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 24 | 11,224 | 12,713 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 4 | 582 | 582 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 23 | 5,360 | 6,271 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 35 | 9,566 | 10,475 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 41 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 210 | 245 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 15 | 35,932 | 76,282 | 2 |
@@ -162,7 +163,7 @@
 | shared: SQ-01 + SQ-02 + SQ-31 | 12 | 1,204 | 1,332 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
-| shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 13 | 3,430 | 5,365 | 1 |
+| shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 14 | 3,511 | 5,446 | 1 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 + SQ-53 | 7 | 4,477 | 13,265 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 3 | 55 | 165 | 0 |
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
@@ -175,6 +176,6 @@
 | shared: SQ-02 + SQ-72 | 11 | 0 | 0 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
-| shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 2 | 3,025 | 6,060 | 0 |
+| shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 3 | 3,825 | 8,060 | 0 |
 | shared: SQ-04 + SQ-53 | 30 | 9,409 | 9,570 | 0 |
-| shared: SQ-04 + SQ-71 | 13 | 2,827 | 4,677 | 1 |
+| shared: SQ-04 + SQ-71 | 14 | 2,837 | 4,702 | 1 |
