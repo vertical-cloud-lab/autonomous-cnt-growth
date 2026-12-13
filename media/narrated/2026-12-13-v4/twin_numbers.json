@@ -1,5 +1,5 @@
 {
- "_note": "Numbers for the v4 twin cards, copied from the digital-twin comparison (issue 72, child 6, PRELIMINARY), branch claude/twin-compare at 364e669 (draft PR 73 into claude/video-v3; not merged when v4 was cut). Each value names its file at that commit.",
+ "_note": "Numbers for the v4 twin cards, copied from issue 72's digital twin (PRELIMINARY). Year one, the stand-in labs and the best recipe: child 6's comparison, branch claude/twin-compare at 364e669 (draft PR 73 into claude/video-v3; not merged when v4 was cut). Ten years ('ten_year'): child 3's supply and economics model, branch claude/twin-econ at bb1cd83 (PR 74). Each value names its file at its commit.",
  "commit": "364e669",
  "year1_tested": {
   "cell": 3448,
@@ -42,5 +42,37 @@
   "value": 0,
   "of": 16,
   "source": "same section: on child 2's truth the furnace (no He line) gets within 5 % on none of 16 truth seeds"
+ },
+ "ten_year": {
+  "commit": "bb1cd83",
+  "cell": {
+   "tested": 53336,
+   "total": 1658010,
+   "per_tested": 31.09,
+   "year10": {
+    "tested": 5473,
+    "consumables": 56763,
+    "running": 23875,
+    "labor": 30759,
+    "capital": 56608,
+    "total": 168005,
+    "per_tested": 31
+   }
+  },
+  "furnace": {
+   "tested": 4866,
+   "total": 997439,
+   "per_tested": 204.98,
+   "year10": {
+    "tested": 500,
+    "consumables": 7059,
+    "running": 27290,
+    "labor": 65263,
+    "capital": 2272,
+    "total": 101884,
+    "per_tested": 204
+   }
+  },
+  "source": "issue 72, twin child 3 (supply and economics), branch claude/twin-econ at bb1cd83 (PR 74, not merged when v4 was cut): twin/econ_out/facility_cost_by_year.md. Child 1's facility engine, stub truth, random policy, 16 seeds over 10 years; middle prices from twin/prices.csv (each with its source URL); capital amortized and charged every year. 'cell' is the autonomous lab with cleanroom coupons ('proposed'); 'furnace' is the hand-run lab ('conventional'). year10 is the year-10 row (seeds' mean)."
  }
 }

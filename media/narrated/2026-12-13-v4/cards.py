@@ -303,9 +303,41 @@ def twin_cards(out):
             TEXT_PX, DARK)
     c2.text((M, y + 70), f"but its predictions for untried recipes are then off by {le['model_miss_pct']} %.",
             TEXT_PX, DARK)
-    c2.text((M, y + 150), f"On the twin's other truth, the furnace gets within 5 % in "
-            f"{'none' if tt['value'] == 0 else tt['value']} of {tt['of']}.", TEXT_PX, GRAY)
+    # child 2's growth model (fitted to published data): its best recipe heats the gas apart from the coupon,
+    # which a single-zone furnace can't do (issue 72's README, "Where the autonomous lab doesn't win")
+    c2.para((M, y + 150), f"Where the best recipe also needs the gas preheated on its own, the furnace gets within "
+            f"5 % in {'none' if tt['value'] == 0 else tt['value']} of {tt['of']}.", TEXT_PX, GRAY, W - 2 * M)
     c2.save(out / "twin_2.png")
+
+    # the second model: child 3's costs by category over ten years (issue 72 at bb1cd83)
+    ty = t["ten_year"]
+    cell, furn = ty["cell"], ty["furnace"]
+    n_ratio = cell["tested"] / furn["tested"]
+    c_ratio = cell["total"] / furn["total"]
+    c3 = Card(f"Over ten simulated years, the cell tests {n_ratio:.0f} times as many forests for "
+              f"{c_ratio:.1f} times the cost",
+              f"SIMULATED, PRELIMINARY: second model, 16 runs of 10 years; issue 72 at {ty['commit']}")
+    y = c3.top + 10
+    c3.text((M, y), "A steady year (year 10)", TEXT_PX, GRAY)
+    c3.text((xb, y), "the cell", TEXT_PX, EMPH, bold=True, anchor="ra")
+    c3.text((xc + 300, y), "by hand", TEXT_PX, GRAY, bold=True, anchor="ra")
+    y += 80
+    c3.d.line((M, y - 12, W - M, y - 12), fill=LIGHT, width=3)
+    a10, b10 = cell["year10"], furn["year10"]
+    rows = [("Tested forests a year", f"{a10['tested']:,}", f"{b10['tested']:,}"),
+            ("Consumables", k(a10["consumables"]), k(b10["consumables"])),
+            ("Capital, amortized", k(a10["capital"]), k(b10["capital"])),
+            ("Labor", k(a10["labor"]), k(b10["labor"])),
+            ("Running costs: power, service, spares", k(a10["running"]), k(b10["running"])),
+            ("A year in all", k(a10["total"]), k(b10["total"])),
+            ("Per tested forest, over ten years", f"${cell['per_tested']:.0f}", f"${furn['per_tested']:.0f}")]
+    for i, (a_, b_, d_) in enumerate(rows):
+        last = i >= len(rows) - 2
+        c3.text((xa, y), a_, TEXT_PX, INK if last else DARK, bold=last and i == len(rows) - 1)
+        c3.text((xb, y), b_, TEXT_PX, EMPH, bold=True, anchor="ra")
+        c3.text((xc + 300, y), d_, TEXT_PX, GRAY, anchor="ra")
+        y += 80
+    c3.save(out / "twin_3.png")
 
 
 QUESTIONS = [

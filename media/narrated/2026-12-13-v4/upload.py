@@ -65,6 +65,7 @@ def sources():
         lines.append(f"{label}: {ids}")
     lines.append("Close-up of one growth run: https://youtu.be/Tlc5su6YeC0")
     lines.append("Evaporator concept: https://youtu.be/W8GmTF9kDoo")
+    lines.append("Digital twin, autonomous against hand-run (issue 72, preliminary): https://youtu.be/GZnuMW4sE18")
     return "\n".join(lines)
 
 

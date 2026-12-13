@@ -154,7 +154,7 @@ SHOTS = {
     "gpu_hours": still(f"{FIG}/gpu_hours.png"),
     "closed_loop_vs_grid": still(f"{FIG}/closed_loop_vs_grid.png"),
     # 24: the digital twin's year against a hand-run furnace (issue 72, preliminary; cards from twin_numbers.json)
-    "twin_1": card("twin_1"), "twin_2": card("twin_2"),
+    "twin_1": card("twin_1"), "twin_3": card("twin_3"), "twin_2": card("twin_2"),
     # 25-27: cost and the proposal (cards from bom/cost.md; ping K's strategy figures)
     "cost_parts": card("cost_parts"), "cost_request": card("cost_request"),
     "indenter_cost": still(f"{STRAT}/indenter_cost.png"),
@@ -292,9 +292,14 @@ def main():
     rows, total = plan(scenes, meta, a)
     work = Path(a.work)
     work.mkdir(parents=True, exist_ok=True)
-    # frame boundaries from the running time, so the picture never drifts from the narration
+    # frame boundaries from the running time, so the picture never drifts from the narration. Each beat ends
+    # where the next one starts: rounding start and end separately let two v4 beats overlap by a frame, so the
+    # beat files held 2 frames more than the time line and the picture ran up to 40 ms behind the speech
     for r in rows:
-        r["f0"], r["f1"] = round(r["start"] * FPS), round((r["start"] + r["dur"]) * FPS)
+        r["f0"] = round(r["start"] * FPS)
+    for r, nxt in zip(rows, rows[1:]):
+        r["f1"] = nxt["f0"]
+    rows[-1]["f1"] = round(total * FPS)
     (work / "timeline.json").write_text(json.dumps(rows, indent=1))
     holds = []
     for r in rows:
@@ -328,9 +333,12 @@ def main():
                     "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(work / "narration.wav")], check=True)
     lst = work / "beats.txt"
     lst.write_text("".join(f"file 'beats/{r['name']}.mp4'\n" for r in rows))
+    # the narration is padded and the cut is set to the planned length: -shortest dropped the last video frame
+    # (the muxer ends at the audio's last packet), so v4's first complete cut had 53,893 of 53,894 frames
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i",
-                    str(work / "narration.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out], check=True)
+                    str(work / "narration.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad",
+                    "-c:a", "aac", "-b:a", "192k", "-t", f"{rows[-1]['f1'] / FPS:.3f}", "-movflags", "+faststart",
+                    a.out], check=True)
 
     # chapters: the first beat of each `##` section
     lines, seen = [], set()

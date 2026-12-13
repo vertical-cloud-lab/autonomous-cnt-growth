@@ -12,6 +12,11 @@ them to "Autonomous CNT growth instrument: design progression" is by hand):
 | first complete v4 | [MpSZt2qkWVc](https://www.youtube.com/watch?v=MpSZt2qkWVc) | 17:58 | 87 beats, 12 chapters; uploaded 05:44 UTC; flicker check and frame checks in [`out/complete/`](out/complete/) |
 | final | VIDEO_ID_FINAL | LENGTH_FINAL | |
 
+**From the first complete cut to the final:** child 3's ten-year cost result added to the twin section (one
+card and one sentence, 22 s); "faults wait for staffed hours", which Whisper heard as "false wait", now reads
+"anything that goes wrong waits for staffed hours"; the closing card's last frame, which the first cut's mux
+dropped, is back; the description links the twin animation.
+
 Nothing shown is built, ordered or approved. Every frame carries a REAL, RENDER or SIMULATED tag; the twin
 section is also marked PRELIMINARY.
 
@@ -39,7 +44,9 @@ section is also marked PRELIMINARY.
 | 11:08 | Reduce the floor area; Rob's lab as the default, a tidy room as an option | 27.9 m² against 35.0 m², 20 % less; the tidy room is only 25 mm narrower, because the robot's turning circles set the size | scene 7 |
 
 Also from the request: no deadlines or dates in the narration; numbers given with what they are compared
-with; US spelling; a short digital-twin section (issue 72's comparison landed, preliminary, before the cut).
+with; US spelling; a short digital-twin section from issue 72's finished children, preliminary: child 6's year
+of the cell against a hand-run furnace (`twin_1`, `twin_2`) and, in the final cut, child 3's ten years priced by
+category (`twin_3`: 11 times as many tested forests for 1.7 times the cost, $31 against $205 a tested forest).
 
 ## The flicker (v3 at 4:49 and elsewhere)
 
@@ -79,16 +86,18 @@ rather than slowing down, so no clip plays at other than 1x; the opening overvie
 | [`script.md`](script.md) | the narration, by chapter and scene, with each scene's sources |
 | [`factcheck.md`](factcheck.md) | the claims checked against outside sources (one corrected: Noda 2007), and the repo records behind each number |
 | [`clips.json`](clips.json) | the lab's uploads v4 cuts from (MP4s not committed) |
-| [`twin_numbers.json`](twin_numbers.json) | the digital-twin numbers on the twin cards, with their files at 364e669 |
+| [`twin_numbers.json`](twin_numbers.json) | the digital-twin numbers on the twin cards, with their files (child 6 at 364e669, child 3 at bb1cd83) |
 | [`fetch_clips.py`](fetch_clips.py) | downloads the clips (through the lab Pi when YouTube refuses the runner) and keeps each clip's own frame rate |
 | [`step_titles.py`](step_titles.py) | reads each clip's step titles with OCR, to choose the segments |
 | [`check_flicker.py`](check_flicker.py) | the flicker and cadence check every cut must pass |
+| [`check_frames.py`](check_frames.py) | every frame at 1080p: size and count, black or blank frames, frozen stretches, audio length; then sheets of every beat's first, middle and last frame for the eye |
 | [`cards.py`](cards.py) | the cards (questions, MLIP context, costs, evaporator, twin, feedback), with a layout check |
 | [`narrate.py`](narrate.py) | Kokoro `af_heart` narration, one WAV per beat |
 | [`build_video.py`](build_video.py) | the cut: shots, timing, 50 fps encode, chapters, contact sheet |
 | [`check_narration.py`](check_narration.py) | Whisper round trip of the narration |
 | [`upload.py`](upload.py) | unlisted upload with chapters and the numbered questions |
-| [`out/`](out/) | chapters, timeline, flicker and narration reports, contact sheet |
+| [`out/`](out/) | per cut ([`complete/`](out/complete/), [`final/`](out/final/)): chapters, timeline, flicker, frame and narration reports; the final's by-eye sheets |
+| [`worklog.md`](worklog.md) | what each run did, when, and what it found |
 
 ## Rebuild
 
@@ -101,5 +110,6 @@ python build_video.py --audio work/audio --cards work/cards --clips work/clips -
 python cards.py --out work/cards --timeline work/timeline.json   # the closing card's example time
 python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4
 python check_flicker.py work/video.mp4 --timeline work/timeline.json --out work/flicker.json
+python check_frames.py work/video.mp4 --timeline work/timeline.json --out work/frames
 python check_narration.py --audio work/audio --out work/narration_check.md
 ```

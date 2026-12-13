@@ -187,7 +187,7 @@ data: nothing is built, ordered or approved.
 [fpy_1] Here is the year, from 200 simulated years of operation. A run takes 65 to 68 minutes, so a year with no stops would hold about 7,700 runs.
 [fpy_2] The biggest loss: a fault at night or on a weekend waits for people to come in. That costs about a thousand runs.
 [fpy_5] Maintenance and self-tests cost about 500, mostly swapping the quartz tube every 50 runs. Waiting for spare parts costs about 300, and the repairs themselves about 100.
-[fpy_8] After a few dozen runs cut short or waiting on an empty hotel, that leaves about 5,700 tested forests a year, and 5,000 to 6,100 in nine years out of ten. The limit is people: faults wait for staffed hours.
+[fpy_8] After a few dozen runs cut short or waiting on an empty hotel, that leaves about 5,700 tested forests a year, and 5,000 to 6,100 in nine years out of ten. The limit is people: anything that goes wrong waits for staffed hours.
 [fpy_9] That needs a bigger hotel and BYU's approval to run unattended. With the hotel as drawn, it's 4,600. With someone present for every run, 1,400.
 
 ### 20. Where people come in
@@ -222,11 +222,12 @@ data: nothing is built, ordered or approved.
 
 ## The cell against a hand-run furnace
 
-### 24. A year in the digital twin
+### 24. The digital twin: one year, then ten
 
-- **Source:** issue 72's digital twin, child 6's comparison (PRELIMINARY), branch `claude/twin-compare` at 364e669: `twin/report/out/twin/tables.md`, `twin/report/out/twin/fig/cost_by_category.png`, `twin/report/README.md` ("Where the autonomous lab doesn't win"); the numbers used are copied, with their files, into `twin_numbers.json`
+- **Source:** issue 72's digital twin, child 6's comparison (PRELIMINARY), branch `claude/twin-compare` at 364e669: `twin/report/out/twin/tables.md`, `twin/report/out/twin/fig/cost_by_category.png`, `twin/report/README.md` ("Where the autonomous lab doesn't win"); and child 3's ten-year costs (supply and economics, PRELIMINARY), branch `claude/twin-econ` at bb1cd83: `twin/econ_out/facility_cost_by_year.md` (16 runs of 10 years, middle prices from `twin/prices.csv`, capital amortized every year); the numbers used are copied, with their files, into `twin_numbers.json`
 
 [twin_1] A digital twin, still preliminary, runs a year of this lab against a tube furnace run by hand. The cell grows forests 56 percent of the year, the furnace 10, so it tests about 18 times as many, at 40 dollars a forest against 267, though it costs more each year.
+[twin_3] A second model, run for ten simulated years, gives the cell a smaller lead: 11 times as many tested forests for 1.7 times the cost, or 31 dollars a tested forest against 205. By hand, about two thirds of the money pays for people's time; in the cell, about two thirds buys supplies and equipment.
 [twin_2] It doesn't win everything. If the tallest forest only needs the water set right, a furnace with a bubbler gets within 5 percent of it in 14 of 16 simulated tries, the cell in 6. The gap is how the cell picks recipes, so that's what we'd tune next.
 
 ## Cost and the proposal
