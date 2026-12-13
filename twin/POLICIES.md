@@ -101,6 +101,53 @@ Every BoTorch fit and acquisition runs inside `torch.random.fork_rng()` with `to
 torch's global generator never moves and a GP row replays bit-identically on CPU. The test moves the global
 generator between two replays and compares every proposal bit for bit. Every seed used is in `seed_log`.
 
+A replay across commits: qLogNEI seed 0 on the virtual lab, rerun from a later commit (with the v0.2 changes)
+under a different CPU load, matched the grid's row bit for bit (every curve value, all 20 decisions, every seed).
+
+## Cost in the facility: the decision window
+
+Child 1's facility asks the policy for runs whenever a slot frees: about once per result, so 4,023 asks in the
+first year (child 5's count). An exact-GP decision costs 10 to 25 CPU-s, so a year-long row costs about 16 to 25
+CPU-hours without a window (child 5). Four things cut that on the policy side:
+
+- **No refit without new data.** A GP, hybrid or multi-fidelity arm keeps its fitted model when nothing has
+  landed since its last fit (no fit seed is drawn either).
+- **Mean-only, chunked predictions.** The recommendation and the local candidates need only the posterior mean, so
+  their predictions skip the variances (the means are bit-identical). Every prediction is made in chunks of 4,096
+  points, so the predictive covariance never spans every tested stripe (child 5 measured 6 GB at 12,000).
+- **An optional decision window.** `make(arm, seed, window_h=24, plan_runs=16)` plans `plan_runs` runs at the
+  first ask of a window and serves later asks from that plan, without a fit or an acquisition. A new decision starts
+  when:
+  - the window closes;
+  - the plan runs out;
+  - the approved box, the lots in the hotel or the fidelities change.
+
+  The plan does not see results that land inside the window, which is the price of the cheaper rows. With
+  16 runs, about a day of one cell, the window takes a year from about 4,000 decisions to about 365. It is off by
+  default, and off whenever the budget has no `t_now_h` (the policy loop), so the loop's rows are unchanged.
+- **One joint posterior per decision for qLogNEI and UCB.** BoTorch scores each batch of 128 candidate runs on
+  the posterior over that batch, the pending stripes and (for qLogNEI) the noisy baseline, computed afresh against
+  every conditioning stripe. Incremental qLogNEI also adds every pending stripe to its baseline. At 849 stripes one
+  such forward took 1.0 CPU-s with no pending stripes and 5.4 s with 45, and a 16-run decision makes about a
+  hundred of them; child 5 stopped one qLogNEI decision at 858 stripes after 30 CPU-min. Above 512 tested stripes
+  (`GPArm.TABULATE_ABOVE`), the arm now computes the joint posterior over the candidate stripes, the pending stripes
+  and the baseline once (`surrogates.tabulate`) and scores every batch by slicing it. qLogNEI's baseline is capped
+  to the 64 tested stripes with the highest posterior mean (`BASELINE_MAX`), which BoTorch then prunes as before;
+  a stripe below the top 64 almost never wins the incumbent draw. At 849 stripes with 15 runs in flight, a 16-run
+  decision now takes 11 CPU-s for qLogNEI and 10 s for UCB (8 s each when nothing new has landed). The same
+  qLogNEI decision on the direct path took 728 CPU-s, and the table path, cap included, picked the same 16 runs.
+  With the cap open, the table also draws the same seeds and gives the same acquisition values to round-off
+  (1e-12 measured; `test_tabulated_decision_matches_direct`). At or below 512 stripes the direct path runs as
+  before, so the committed 140-run rows (at most 420 stripes) replay unchanged.
+
+**Integration check** (a scratch merge of children 1, 2, 4 and 5, not pushed): qLogNEI ran in child 1's facility on
+child 2's truth for 4 days, with the facility ready on day 1.
+
+- No errors; 45 results, all usable, every stripe indented; the best height was 3.8 mm by day 4.
+- The facility asked 44 times, for 1 or 2 runs each, at about 14 s a decision under the grid's load.
+- Multi-fidelity qNIPV (3 days, 37 results), the conventional sweeps in the conventional lab (45 days) and
+  qNIPV-then-qLogNEI in the conventional lab (30 days, 33 results) also ran without errors.
+
 ## The qNIPV-then-qLogNEI switch rule
 
 The arm switches at the first decision where the GP's mean posterior variance over the 256 reference recipes has
@@ -147,10 +194,25 @@ much longer than 6 min.
 - **Fixed inputs.** Al₂O₃, the He share and the preheat stay fixed (a wafer stock, no He line, no separate
   preheater).
 - **No camera.** The lab sees final heights only: its requests are `insitu`, which the facility maps to `final`.
+- **No idle furnace (in the facility only).** While a sweep's results are out, free furnace slots grow replicates
+  of the current baseline, as a grower makes forests at the best-known recipe for other uses.
+  - They are grow-only, so they never hold up the sweep's indentations in the shared weekly session.
+  - At most a day's runs of them are out at once, so the next sweep never waits behind them.
+  - This happens only when the budget has a clock (`t_now_h`, child 1's facility). The policy loop compares
+    policies at equal runs and never fills, so its rows are unchanged; `fill_idle=False` turns the fill off.
+
+In child 1's conventional lab (ready on day 1, seeds 0 to 2, 120 days), the fill takes the lab from 164 forests to
+239, about 3 a staffed day (child 3's figure). It completes the same 16 sweeps. Two earlier versions held the next
+sweep up and completed fewer:
+
+| Fill runs | Sweeps completed |
+|---|---|
+| indented, queued freely | 12 |
+| grow-only, queued freely | 14 |
 
 *Assumptions for Rob's group to confirm (docs/overview.md open question 12):* five levels, two replicates, one
-forest a level indented. The pace belongs to the facility: child 1 takes child 3's conventional values (3 runs a
-workday, half tested), while the policy plans whatever the week's budget allows.
+forest a level indented, and the baseline replicates. The pace belongs to the facility (child 3's CONV: 3 runs a
+staffed day). `RUNS_PER_DAY` is set to 3 to match it; Hajilounezhad et al. 2021 quote five for a manual furnace.
 
 ## The labs behind the loop
 
@@ -161,7 +223,7 @@ next batch is chosen. It has three truths, each hidden from the policies.
 |---|---|---|
 | `stub` | an analytic landscape (tests only) | 1,500 µm by construction |
 | `virtual` | the campaign run's virtual lab (`simulation/campaign/virtual_lab.py`), one truth for every seed | 2,531.5 µm (`simulation/campaign/out/truth_max.json`) |
-| `truth2` | child 2's truth (`twin/truth.py`); seed s plays on hidden landscape s mod 16 | child 2's oracle, per landscape (10.6 to 11.3 mm) |
+| `truth2` | child 2's truth (`twin/truth.py`); seed s plays on hidden landscape s mod 16 | child 2's oracle, per landscape (9.8 to 12.1 mm over the 16) |
 
 On `truth2` the loop draws the deposited film (Fe 4 %, Al₂O₃ 5 % log scatter, the evaporator route) and the 1.3 %
 of runs lost to faults from the facility stream (1), and passes the truth its own stream (4). Child 2's files stay
@@ -169,6 +231,94 @@ on `claude/twin-truth` until the twin branches merge, so put a checkout of that 
 
 The full twin (child 1's facility, child 2's truth, these policies, child 3's costs) runs in child 5's bench
 (`twin/bench.py`); this loop is for comparing policies quickly and for tests.
+
+## Preliminary results
+
+*Simulated and preliminary.* Every arm is scored the same way, by the loop, not by the arm. The loop fits an exact
+GP to the final heights of every tested stripe, then reports two numbers:
+
+- the true height of that GP's best tested stripe, as a share of the true maximum;
+- the GP's error on 512 held-out recipes (RMSE of ln(H + 1 µm)), with the coverage of its 90 % intervals.
+
+140 runs is about 9 days of the autonomous lab at child 3's 5,736 runs a year, and about 11 weeks of the
+conventional lab at 649 a year. The time axis, horizons of 1, 2 and 5 years, and time to within 1, 2 and 5 % of
+the maximum come from child 5's bench with child 1's facility.
+
+### The campaign run's virtual lab: 17 arms, 12 seeds, 140 runs
+
+Files: [`out/policies/`](out/policies/) (rows, aggregates, [`SOURCES.md`](out/policies/SOURCES.md),
+[`MANIFEST.json`](out/policies/MANIFEST.json)).
+
+![trade-off](out/policies/prelim_virtual_140_tradeoff.png)
+
+| Arm | Recommended recipe, % of the tallest (median, quartiles) | Held-out RMSE of ln H | 90 % coverage |
+|---|---|---|---|
+| qLogNEI | 91 (86–92) | 1.16 | 0.82 |
+| EI per cell minute | 90 (84–92) | 1.33 | 0.76 |
+| EI, sparse GP (campaign engine) | 86 (82–91) | 0.86 | 0.89 |
+| qNIPV, then qLogNEI | 86 (84–90) | 0.70 | 0.87 |
+| qLogNEI, physics-mean GP | 85 (82–88) | 1.16 | 0.77 |
+| UCB, kinetic + MLP | 85 (82–87) | 1.12 | 0.82 |
+| UCB | 85 (82–87) | 0.73 | 0.88 |
+| grower's hill-climb | 71 (58–74) | 1.48 | 0.63 |
+| conventional lab | 35 (32–36) | 1.66 | 0.57 |
+| random | 29 (21–47) | 0.60 | 0.86 |
+| qNIPV | 28 (23–36) | 0.55 | 0.87 |
+| Sobol design | 27 (20–31) | 0.58 | 0.85 |
+
+The other five arms are in [`prelim_virtual_140_summary.json`](out/policies/prelim_virtual_140_summary.json).
+
+- **qNIPV-then-qLogNEI comes closest to both goals.** Its recommendation is about 6 points behind the best
+  optimizer, and its model error (0.70) is close to the dataset builders' (0.55 to 0.60). The qLogNEI arms (plain,
+  physics-mean and per cell minute) leave a model about twice as wrong (1.16 to 1.33); UCB's exploration keeps its
+  model at 0.73.
+- **The conventional sweeps** find 35 % of the tallest forest in 140 runs. Their data, clustered on one-factor
+  lines, give the worst model of any arm (1.66, 57 % coverage).
+- **Physics-informed and hybrid models do not beat the plain GP here.** They are within the seeds' spread of
+  qLogNEI. The physics-mean GP and qNIPV-then-qLogNEI each get within 5 % of the maximum in 3 of 12 seeds; no
+  other arm does it in more than 1.
+- **No arm is reliably within 5 % of the maximum by 140 runs.**
+- **Multi-fidelity qNIPV is scored on height only**, so the modulus data it buys earn it nothing in this table.
+
+![curves](out/policies/prelim_virtual_140_curves.png)
+
+### Child 2's truth: 8 arms, 12 seeds, 140 runs
+
+Seed s plays on child 2's hidden landscape s, so the 12 seeds are 12 landscapes. Their maxima are 9.8 to 12.1 mm,
+at the edge of the recipe box (850 °C, 70 % ethylene, 2,000 sccm): much taller than the virtual lab's 2.5 mm, and
+harder to reach. The arms are the ones child 5's bench and child 6's comparison use. Files:
+[`rows_truth2_140.jsonl`](out/policies/rows_truth2_140.jsonl) and the `prelim_truth2_140` aggregates in
+[`out/policies/`](out/policies/), made with child 2's branch at `787867a` on `PYTHONPATH` (see
+[`SOURCES.md`](out/policies/SOURCES.md)).
+
+![trade-off](out/policies/prelim_truth2_140_tradeoff.png)
+
+| Arm | Recommended recipe, % of the tallest (median, quartiles) | Held-out RMSE of ln H | 90 % coverage |
+|---|---|---|---|
+| qLogNEI | 74 (64–80) | 1.25 | 0.82 |
+| qLogNEI, physics-mean GP | 68 (52–79) | 1.33 | 0.77 |
+| qNIPV, then qLogNEI | 67 (62–72) | 0.87 | 0.88 |
+| UCB | 64 (59–72) | 0.87 | 0.86 |
+| conventional lab | 29 (27–33) | 1.95 | 0.65 |
+| qNIPV | 19 (14–22) | 0.68 | 0.84 |
+| Sobol design | 16 (13–18) | 0.68 | 0.83 |
+| random | 16 (14–19) | 0.68 | 0.84 |
+
+- **The virtual lab's picture holds.** qLogNEI recommends the tallest forests. qNIPV-then-qLogNEI again comes
+  closest to both goals: 7 points behind on height, with a model error of 0.87 against the dataset builders'
+  0.68 and qLogNEI's 1.25. The conventional sweeps again end lowest of the optimizing arms (29 %), with the
+  worst model (1.95, 65 % coverage).
+- **No arm gets within 5 % of the maximum in any seed by 140 runs.** The decade rows in child 5's bench measure
+  how long it takes.
+- **The physics-mean GP is the least predictable arm.** Its quartiles run from 52 to 79 %, the widest of any arm.
+  Seed by seed it beats plain qLogNEI on 6 of the 12 landscapes and falls far behind on others (34 against 79 %
+  on landscape 0, 44 against 83 % on landscape 4). Its mean is the campaign run's kinetic model, not child 2's
+  truth, so the mean helps where the two agree and misleads where they don't. A physics-informed model is only
+  as good as its physics.
+- **The dataset builders are indistinguishable here.** qNIPV, Sobol and random reach the same model error by
+  140 runs (0.68). qNIPV's advantage on the virtual lab was small too (0.55 against 0.58 to 0.60).
+
+![curves](out/policies/prelim_truth2_140_curves.png)
 
 ## Running it
 

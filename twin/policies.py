@@ -53,7 +53,9 @@ Added for CNT growth:
                            ``qnipv_botorch`` is the same criterion through BoTorch's qNegIntegratedPosteriorVariance
                            (fantasy models; slower), kept to validate the fast form
   qlognei, ucb             optimization: qLogNoisyExpectedImprovement and qUpperConfidenceBound (beta = 4, i.e. 2 sd,
-                           as the campaign run's BETA_SQRT)
+                           as the campaign run's BETA_SQRT). Above 512 tested stripes both score candidates on one
+                           joint posterior per decision (surrogates.tabulate), and qLogNEI's noisy baseline is the
+                           64 tested stripes with the highest posterior mean (GPArm._greedy_table)
   pigp_*                   the same acquisitions on the physics-informed GP (kinetic-model mean, surrogates.PIGP)
   hybrid_ucb               the hybrid mechanistic plus residual-ML model (kinetic model + MLP ensemble), UCB
   mf_qnipv                 multi-fidelity, cost-aware dataset building: each candidate run is either grown only
@@ -284,6 +286,7 @@ class Policy:
             U.append(u)
             info.append(dict(why=why))
         if len(U) < n:
+            self._n_pre = len(U)          # rows of this call taken before _propose (common seed designs)
             U2, info2 = self._propose(n - len(U))
             if len(U2):
                 U = list(U) + list(np.atleast_2d(U2))
@@ -536,6 +539,8 @@ class GPArm(Policy):
     family = "gp"
     N_INIT = 7
     REFIT_GROW = 1.2      # refit hyperparameters when the readings have grown by 20 % (else condition only)
+    TABULATE_ABOVE = 512  # tested stripes; above this, qLogNEI and UCB score on one joint posterior per decision
+    BASELINE_MAX = 64     # ... and qLogNEI's noisy baseline is the tested stripes with the highest posterior means
 
     def __init__(self, seed=0, name=None, acq="qlognei", surrogate="gp", fast=False, **kw):
         super().__init__(seed, name, fast, **kw)
@@ -630,19 +635,48 @@ class GPArm(Policy):
             why += ["space-filling while the first results come back"] * (n - len(why))
         return np.array(U), [dict(why=w) for w in why]
 
-    def _acqf(self, kind, model):
+    def _acqf(self, kind, model, objective="auto", X_baseline=None):
+        """The BoTorch acquisition on ``model`` (the GP, or its table from ``_greedy_table`` with the table's
+        objective and baseline rows)."""
         from botorch.acquisition.active_learning import qNegIntegratedPosteriorVariance
         from botorch.acquisition.logei import qLogNoisyExpectedImprovement
         from botorch.acquisition.monte_carlo import qUpperConfidenceBound
-        obj = self.sur.objective() if self.surrogate == "pigp" and kind != "qnipv" else None
+        obj = (self.sur.objective() if self.surrogate == "pigp" and kind != "qnipv" else None) \
+            if objective == "auto" else objective
         if kind in ("qnipv", "qnipv_botorch"):
             return qNegIntegratedPosteriorVariance(model, mc_points=torch.as_tensor(self.ref))
         if kind == "ucb":
             return qUpperConfidenceBound(model, beta=4.0, sampler=_sampler(self.n_mc, self.tseed("sampler")),
                                          objective=obj)
-        Xb = torch.as_tensor(self.data.get("Uend"))
+        Xb = torch.as_tensor(self.data.get("Uend")) if X_baseline is None else X_baseline
         return qLogNoisyExpectedImprovement(model, X_baseline=Xb, sampler=_sampler(self.n_mc, self.tseed("sampler")),
                                             objective=obj, prune_baseline=True, cache_root=False)
+
+    def _greedy_table(self, kind, Xs, n, Xp=None):
+        """``greedy_runs`` on one joint posterior per decision (``S.tabulate``) over the candidate stripes, the
+        pending stripes and, for qLogNEI, the noisy baseline capped to the ``BASELINE_MAX`` tested stripes with the
+        highest posterior mean (BoTorch then prunes it as before). Used above ``TABULATE_ABOVE`` tested stripes,
+        where scoring every batch of candidates against the whole conditioning set made one decision take tens of
+        CPU-minutes (child 5, issue 72). The table gives the same posterior up to round-off; the cap drops tested
+        stripes whose mean is below the top 64, which almost never win the incumbent draw. Same seeds drawn, in the
+        same order, as the direct path."""
+        C, q = Xs.shape[0], Xs.shape[1]
+        parts = [Xs.reshape(-1, D)] + ([Xp] if Xp is not None and len(Xp) else [])
+        nb = 0
+        if kind == "qlognei":
+            Ue = self.data.get("Uend")
+            mu, _ = self.predict(Ue, mean_only=True)
+            top = np.argsort(-mu, kind="stable")[:self.BASELINE_MAX]
+            parts.append(torch.as_tensor(Ue[np.sort(top)]))
+            nb = len(top)
+        table, rows = S.tabulate(self.sur.model, torch.cat(parts))
+        obj = None
+        if self.surrogate == "pigp":
+            obj = S.tabulated_objective(self.sur.objective(), torch.cat(parts))
+        npend = len(rows) - C * q - nb
+        acqf = self._acqf(kind, table, objective=obj, X_baseline=rows[len(rows) - nb:] if nb else None)
+        return greedy_runs(acqf, rows[:C * q].reshape(C, q, 1), n,
+                           pending=rows[C * q:C * q + npend] if npend else None)
 
     def _propose(self, n, kind=None, extra_pending=None):
         first = self._first(n)
@@ -658,6 +692,8 @@ class GPArm(Policy):
             torch.manual_seed(self.tseed("acq"))
             if kind in ("qnipv", "qnipv_cost"):
                 idx, vals = self._ipv_cost(Uc, Xs, n, unit=kind == "qnipv", Xp=Xp)
+            elif kind in ("qlognei", "ucb") and len(self.data.get("Uend")) > self.TABULATE_ABOVE:
+                idx, vals = self._greedy_table(kind, Xs, n, Xp)
             else:
                 acqf = self._acqf(kind, self.sur.model)
                 idx, vals = greedy_runs(acqf, Xs, n, pending=Xp)
@@ -745,7 +781,7 @@ class CostAware(GPArm):
         Xs = S.stripes_unit(Uc)
         mu, sd = self.predict(Xs.reshape(-1, D))
         mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
-        best = float(np.max(self.predict(self.data.get("Uend"))[0]))
+        best = float(np.max(self.predict(self.data.get("Uend"), mean_only=True)[0]))
         z = (mu - best) / np.maximum(sd, 1e-9)
         ei = np.maximum((mu - best) * norm.cdf(z) + sd * norm.pdf(z), 1e-12).max(1)
         score = ei / run_cost(Uc, S.N_STRIPES)
@@ -895,15 +931,22 @@ class Conventional(Policy):
     Held fixed, as a hot-wall furnace and a wafer stock fix them: Al2O3 (30 nm), the He share (no He line) and the
     preheat (no separate preheater). The lab has no in-situ camera: final heights only.
 
+    In child 1's facility (a budget with a clock, ``t_now_h``) the furnace does not sit idle while a sweep's results
+    are out: free slots grow replicates of the current baseline, as a grower makes forests at the best-known recipe
+    for other uses. They are grow-only, so they never hold up the sweep's indentations in the shared weekly session,
+    and at most a day's fill runs (RUNS_PER_DAY) are out at once, so the next sweep is not held up behind them.
+    The pace is the facility's (child 3's CONV: 3 runs a staffed day). The policy loop has no clock and compares
+    policies at equal runs, so it never fills.
+
     The numbers marked *assumption* need Rob's group to confirm (docs/overview.md open question 12 asks for the
-    runs-per-year number): five runs a day is the manual-furnace pace Hajilounezhad et al. 2021 quote
-    (science/questions.md, "almost a 100 years at five runs a day")."""
+    runs-per-year number). Hajilounezhad et al. 2021 quote five runs a day for a manual furnace
+    (science/questions.md, "almost a 100 years at five runs a day"); child 3 and child 1 use three."""
     name = "conventional"
     family = "conventional"
     human_decisions = True
     cadence = "weekly"
     insitu = False
-    RUNS_PER_DAY = 5           # Hajilounezhad et al. 2021 (npj Comput. Mater. 7, 134), quoted in science/questions.md
+    RUNS_PER_DAY = 3           # child 3's CONV (twin/econ.py), as child 1's facility; Hajilounezhad et al. 2021 quote 5
     DAYS_PER_WEEK = 5
     LEVELS = 5                 # assumption
     REPS = 2                   # assumption: duplicate runs per level (Oliver 2013: 15 % height scatter at one recipe)
@@ -919,6 +962,10 @@ class Conventional(Policy):
         self.pending = []          # (unit design, indent flags, why) not yet proposed
         self.sweep = None          # dict(factor, levels, runs (indices into history))
         self.history_runs = 0
+        self.fill_idle = kw.get("fill_idle", "auto")   # "auto": fill free slots only when the budget has a clock
+        self._fill = False
+        self.n_fill = 0
+        self._fill_landed = 0
 
     def weekly_budget(self):
         return self.RUNS_PER_DAY * self.DAYS_PER_WEEK
@@ -945,7 +992,7 @@ class Conventional(Policy):
         if self.factor_i == len(self.FACTORS):
             self.factor_i, self.round = 0, self.round + 1
 
-    def _plan_sweep(self):
+    def _plan_sweep(self, offset=0):
         f = self.FACTORS[self.factor_i]
         j = NAMES.index(f)
         span = self.SPAN0 / 2 ** self.round
@@ -960,7 +1007,9 @@ class Conventional(Policy):
                 self.pending.append((u, ind, f"one factor at a time: {f} at level {lv:.2f} of the unit range, "
                                              f"round {self.round + 1}, replicate {r + 1}"))
         self.sweep["n_runs"] = len(levels) * self.REPS
-        self.sweep["start"] = self.data.n_runs + len([p for p in self.pending]) - self.sweep["n_runs"]
+        # the sweep's runs land after every run proposed before them (one furnace, first in, first out), fill runs
+        # still out included; without fill this equals the runs landed so far
+        self.sweep["start"] = len(self.proposed) + offset
 
     def _propose(self, n):
         U, info = [], []
@@ -968,10 +1017,17 @@ class Conventional(Policy):
             if not self.pending:
                 if self.sweep is not None:
                     done = self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]
-                    if not done:
-                        break             # the week's runs wait for the sweep's results (the person decides weekly)
+                    if not done:          # the next sweep waits for this one's results (the person decides weekly)
+                        out_fill = self.n_fill - self._fill_landed                  # fill runs not yet back
+                        cap = len(U) + max(0, self.RUNS_PER_DAY - out_fill)          # at most a day's runs out
+                        while self._fill and len(U) < min(n, cap):
+                            self.n_fill += 1
+                            U.append(self.base.copy())
+                            info.append(dict(why="baseline replicate while the sweep's results are out",
+                                             indent=[False] * S.N_STRIPES))
+                        break
                     self._close_sweep()
-                self._plan_sweep()
+                self._plan_sweep(offset=getattr(self, "_n_pre", 0) + len(U))
             u, ind, why = self.pending.pop(0)
             U.append(u)
             info.append(dict(why=why, indent=ind))
@@ -982,6 +1038,11 @@ class Conventional(Policy):
     def propose(self, history, budget, rng=None):
         # a sweep closes only on results: sync first so that a finished sweep is adopted before planning the next
         self.data.sync(history)
+        has_clock = isinstance(budget, dict) and budget.get("t_now_h") is not None
+        self._fill = has_clock if self.fill_idle == "auto" else bool(self.fill_idle)
+        if self._fill:                     # fill runs back, from the requests the facility returns with results
+            self._fill_landed = sum(1 for h in history if isinstance(h, dict) and
+                                    str((h.get("request") or {}).get("why", "")).startswith("baseline replicate"))
         if self.sweep is not None and not self.pending and self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]:
             self._close_sweep()
         return super().propose(history, budget, rng)
