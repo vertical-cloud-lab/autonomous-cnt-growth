@@ -114,7 +114,23 @@ def figure_dots(agg, path, n_runs, lab="virtual"):
     return best, m_best, m_conv
 
 
-SHORT = {"conventional": "conventional lab", "nipv_then_lognei": "qNIPV, then qLogNEI", "sobol": "Sobol design"}
+SHORT = {"conventional": "conventional lab", "nipv_then_lognei": "qNIPV, then qLogNEI", "sobol": "Sobol design",
+         "sparse_qnipv": "qNIPV, sparse GP", "sparse_ei": "EI, sparse GP", "sparse_ucb": "UCB, sparse GP"}
+
+
+def declutter(fig, texts, step=6, tries=60):
+    """Nudge annotation labels down, top to bottom, until no two overlap (a simple repel for direct labels)."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    placed = []
+    for t in sorted(texts, key=lambda t: -t.xy[1]):
+        for _ in range(tries):
+            bb = t.get_window_extent(r).expanded(1.03, 1.15)
+            if not any(bb.overlaps(q) for q in placed):
+                break
+            dx, dy = t.xyann
+            t.xyann = (dx, dy - step)
+        placed.append(t.get_window_extent(r))
 
 
 def place_labels(ax, items, x, gap_frac=0.05):
@@ -196,6 +212,52 @@ def figure_curves(agg, path, arms, lab="virtual"):
     plt.close(fig)
 
 
+def figure_tradeoff(agg, path, n_runs, lab="virtual"):
+    """Each arm's median true height of its recommendation against its dataset's held-out model error, with the
+    quartiles as whiskers: which arms both find the tallest forest and model the whole recipe space."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 13, "font.family": "DejaVu Sans"})
+    gray, emph, dark = "#9a9a9a", "#0072B2", "#333333"
+    arms = list(agg)
+    rec = {a: _final(agg, a, "rec_frac") * 100 for a in arms}
+    err = {a: _final(agg, a, "rmse") for a in arms}
+    mr = {a: float(np.nanmedian(rec[a])) for a in arms}
+    me = {a: float(np.nanmedian(err[a])) for a in arms}
+    front = [a for a in arms if not any(mr[b] >= mr[a] and me[b] <= me[a] and (mr[b] > mr[a] or me[b] < me[a])
+                                        for b in arms)]
+    best_r, best_e = max(mr.values()), min(me.values())
+    span_r = max(best_r - min(mr.values()), 1e-9)
+    span_e = max(max(me.values()) - best_e, 1e-9)
+    pick = min(front, key=lambda a: max((best_r - mr[a]) / span_r, (me[a] - best_e) / span_e))
+    fig, ax = plt.subplots(figsize=(12, 8.5), dpi=200)
+    texts = []
+    for a in arms:
+        c = emph if a == pick else (dark if a == "conventional" else gray)
+        q = np.nanpercentile(err[a], [25, 75]), np.nanpercentile(rec[a], [25, 75])
+        ax.plot(q[0], [mr[a]] * 2, color=c, lw=1.2, alpha=0.8)
+        ax.plot([me[a]] * 2, q[1], color=c, lw=1.2, alpha=0.8)
+        ax.plot(me[a], mr[a], "o", color=c, ms=8 if c != gray else 6)
+        texts.append(ax.annotate(SHORT.get(a, LABEL.get(a, a)), (me[a], mr[a]), xytext=(6, 5),
+                                 textcoords="offset points", color=c, fontsize=11.5 if c != gray else 10.5))
+    ax.set_xlabel("Model error on 512 held-out recipes (RMSE of ln height; lower is better)")
+    ax.set_ylabel("True height of the recommended recipe (% of the tallest)")
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.set_ylim(0, 100)
+    declutter(fig, texts)
+    n_seeds = min(len(agg[a]["seeds"]) for a in arms)
+    fig.suptitle(f"After {n_runs} runs, {LABEL.get(pick, pick)} comes closest to both bests: {mr[pick]:.0f} % of the "
+                 f"tallest forest (best {best_r:.0f} %),\nmodel error {me[pick]:.2f} (best {best_e:.2f})",
+                 fontsize=16, x=0.02, ha="left", y=1.0)
+    fig.text(0.02, -0.01, f"SIMULATED, PRELIMINARY: {LAB_NOTE.get(lab, lab)}; {n_seeds} seeds per arm; dots are "
+                          f"medians, whiskers the quartiles", color="#888888", fontsize=11)
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+    return pick, front
+
+
 def runs_to_within(agg, a, pcts=(5, 10, 20)):
     """For each p, the median over seeds of the first checkpoint (runs) at which the recommended recipe's true
     height is within p % of the true maximum, and how many seeds got there; a seed that never got there counts as
@@ -238,6 +300,8 @@ def main(d, out=None):
                     w.writerow([a, s] + [("" if v is None else (round(v, 5) if isinstance(v, float) else v))
                                          for v in row])
     best, m_best, m_conv = figure_dots(agg, OUT / f"prelim_{tag}_dots.png", n_runs, lab)
+    pick, front = figure_tradeoff(agg, OUT / f"prelim_{tag}_tradeoff.png", n_runs, lab)
+    print("front:", front, "| closest to both bests:", pick)
     figure_curves(agg, OUT / f"prelim_{tag}_curves.png",
                   list(dict.fromkeys([best, "conventional", "qnipv", "nipv_then_lognei", "sobol", "random"])), lab)
     summ = {a: dict(runs_to_within=runs_to_within(agg, a),
