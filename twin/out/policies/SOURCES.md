@@ -14,6 +14,13 @@ instrument. The command and the commit of each are in [`MANIFEST.json`](MANIFEST
 | [`prelim_virtual_140_dots.png`](prelim_virtual_140_dots.png) | Simulation | figure: every arm at 140 runs (true height of the recommendation, held-out model error), median, quartiles and every seed |
 | [`prelim_virtual_140_curves.png`](prelim_virtual_140_curves.png) | Simulation | figure: the leading arm, the conventional sweeps, qNIPV, qNIPV-then-qLogNEI, Sobol and random against runs |
 | [`prelim_virtual_140_tradeoff.png`](prelim_virtual_140_tradeoff.png) | Simulation | figure: each arm's true height of the recommendation against its dataset's held-out model error |
+| [`rows_truth2_140.jsonl`](rows_truth2_140.jsonl) | Simulation | every campaign of the grid on child 2's truth, one JSON object a line: 8 arms x 12 seeds x 140 runs |
+| [`prelim_truth2_140.json`](prelim_truth2_140.json) | Simulation | the child 2 grid aggregated by arm, as `prelim_virtual_140.json` |
+| [`prelim_truth2_140.csv`](prelim_truth2_140.csv) | Simulation | the child 2 grid's curves as a table, as `prelim_virtual_140.csv` |
+| [`prelim_truth2_140_summary.json`](prelim_truth2_140_summary.json) | Simulation | the child 2 grid per arm at 140 runs, as `prelim_virtual_140_summary.json` |
+| [`prelim_truth2_140_dots.png`](prelim_truth2_140_dots.png) | Simulation | figure: every arm at 140 runs on child 2's truth |
+| [`prelim_truth2_140_curves.png`](prelim_truth2_140_curves.png) | Simulation | figure: the arms against runs on child 2's truth |
+| [`prelim_truth2_140_tradeoff.png`](prelim_truth2_140_tradeoff.png) | Simulation | figure: true height of the recommendation against held-out model error on child 2's truth |
 | [`env-freeze.txt`](env-freeze.txt) | Simulation | the Python environment of the figure run (pip freeze) |
 
 **How the rows were made.** The grid ran at commit `b8e8374` (the `COMMIT` of the run) with
@@ -23,6 +30,19 @@ on this path: qLogNEI, the conventional sweeps and Sobol (seed 0) rerun at later
 bit. The aggregates and figures come from `python twin/figures/policies_regret.py <the rows' folder>` at the commit
 in `MANIFEST.json`.
 
-**What it is not.** A model of the literature behind the campaign run's virtual lab, not of this instrument; no
-clock (child 1's facility gives the time axis in child 5's bench); 140 runs, about 9 days of the autonomous lab at
-child 3's 5,736 runs a year and about 11 weeks of the conventional lab at 649 a year.
+**How the child 2 rows were made.** At commit `d4d8875` with child 2's truth from `claude/twin-truth` at
+`787867a` on `PYTHONPATH` (the files `twin/truth.py`, `truth_growth.py`, `truth_mech.py`, `noise.py`, `physics.py`
+and `out/truth/oracle.json`; each row records their sha256), with
+`python twin/policy_loop.py --arms random,sobol,conventional,qnipv,qlognei,ucb,pigp_qlognei,nipv_then_lognei --seeds 0-11 --runs 140 --batch 7 --lab truth2 --workers 4`,
+on the same runner between 01:30 and 02:51 UTC on 2026-12-13. Seed s plays on child 2's hidden landscape s
+(s mod 16), and its true maximum comes from child 2's oracle (9.8 to 12.1 mm across landscapes 0 to 15).
+
+**Replays after the table change.** Commit `8859e62` scores qLogNEI and UCB on one joint posterior per decision
+above 512 tested stripes; every row here stays at or below 420. qLogNEI seed 0 rerun at `cf998d5` matched its
+rows on both labs: the same curves, decisions, seeds and true maxima. The only uncommitted file then was this
+`SOURCES.md`.
+
+**What it is not.** Neither truth is this instrument. The campaign run's virtual lab and child 2's truth are
+models built from the literature. There is no clock: child 1's facility gives the time axis in child 5's bench.
+140 runs is about 9 days of the autonomous lab at child 3's 5,736 runs a year, and about 11 weeks of the
+conventional lab at 649 a year.

@@ -282,6 +282,44 @@ The other five arms are in [`prelim_virtual_140_summary.json`](out/policies/prel
 
 ![curves](out/policies/prelim_virtual_140_curves.png)
 
+### Child 2's truth: 8 arms, 12 seeds, 140 runs
+
+Seed s plays on child 2's hidden landscape s, so the 12 seeds are 12 landscapes. Their maxima are 9.8 to 12.1 mm,
+at the edge of the recipe box (850 °C, 70 % ethylene, 2,000 sccm): much taller than the virtual lab's 2.5 mm, and
+harder to reach. The arms are the ones child 5's bench and child 6's comparison use. Files:
+[`rows_truth2_140.jsonl`](out/policies/rows_truth2_140.jsonl) and the `prelim_truth2_140` aggregates in
+[`out/policies/`](out/policies/), made with child 2's branch at `787867a` on `PYTHONPATH` (see
+[`SOURCES.md`](out/policies/SOURCES.md)).
+
+![trade-off](out/policies/prelim_truth2_140_tradeoff.png)
+
+| Arm | Recommended recipe, % of the tallest (median, quartiles) | Held-out RMSE of ln H | 90 % coverage |
+|---|---|---|---|
+| qLogNEI | 74 (64–80) | 1.25 | 0.82 |
+| qLogNEI, physics-mean GP | 68 (52–79) | 1.33 | 0.77 |
+| qNIPV, then qLogNEI | 67 (62–72) | 0.87 | 0.88 |
+| UCB | 64 (59–72) | 0.87 | 0.86 |
+| conventional lab | 29 (27–33) | 1.95 | 0.65 |
+| qNIPV | 19 (14–22) | 0.68 | 0.84 |
+| Sobol design | 16 (13–18) | 0.68 | 0.83 |
+| random | 16 (14–19) | 0.68 | 0.84 |
+
+- **The virtual lab's picture holds.** qLogNEI recommends the tallest forests. qNIPV-then-qLogNEI again comes
+  closest to both goals: 7 points behind on height, with a model error of 0.87 against the dataset builders'
+  0.68 and qLogNEI's 1.25. The conventional sweeps again end lowest of the optimizing arms (29 %), with the
+  worst model (1.95, 65 % coverage).
+- **No arm gets within 5 % of the maximum in any seed by 140 runs.** The decade rows in child 5's bench measure
+  how long it takes.
+- **The physics-mean GP is the least predictable arm.** Its quartiles run from 52 to 79 %, the widest of any arm.
+  Seed by seed it beats plain qLogNEI on 6 of the 12 landscapes and falls far behind on others (34 against 79 %
+  on landscape 0, 44 against 83 % on landscape 4). Its mean is the campaign run's kinetic model, not child 2's
+  truth, so the mean helps where the two agree and misleads where they don't. A physics-informed model is only
+  as good as its physics.
+- **The dataset builders are indistinguishable here.** qNIPV, Sobol and random reach the same model error by
+  140 runs (0.68). qNIPV's advantage on the virtual lab was small too (0.55 against 0.58 to 0.60).
+
+![curves](out/policies/prelim_truth2_140_curves.png)
+
 ## Running it
 
 ```bash
