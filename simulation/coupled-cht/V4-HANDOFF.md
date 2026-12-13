@@ -7,7 +7,7 @@ Each figure's JSON next to it lists its sources and every number it shows.
 Where it fits in v3's story: the "one growth run, up close" chapter (heat-up and gas on), and the answer to
 Sterling's comment about uneven heating under the button heater. A suggested order for that beat: the heat-up clip,
 then `coupon_sizes` (why the coupon is uneven and what size fixes it), `chem_preheat` (what the preheater does), and
-`doe_effects` (what the gas settings do), ending on the inlet seal (RISK-312) as an open item.
+`doe_effects` (what the gas settings do), ending on `inlet_seals` (RISK-312) as an open item.
 
 ## Clips
 
@@ -31,6 +31,7 @@ The upload token can't edit playlists: please add it to "Autonomous CNT growth i
 | [`out/figures/viewport_stress.png`](out/figures/viewport_stress.png) | Coupled both ways, the glass reaches 7.9 MPa at 15 min, above the 4 to 6 MPa allowable | "Even so, the window's glass is pulled at 7.9 megapascals at its rim, above the 4 to 6 that glass takes for years, so run 1's fix, a sapphire window in the same mount, still applies." |
 | [`out/figures/coupon_sizes.png`](out/figures/coupon_sizes.png) | A 20 mm coupon spans 60 K on this heater; 15 mm, 12 K; 10 mm, 7.5 K | "Shrink the coupon and the spread falls fast: 60 degrees across 20 millimeters, 12 across 15, and 7.5 across 10." |
 | [`out/figures/chem_preheat.png`](out/figures/chem_preheat.png) | Preheating the gas to 750 °C raises acetylene at the catalyst from 29 to 576 ppm | "The preheater's job is chemistry, not heat: it raises the acetylene reaching the catalyst from 29 to 576 parts per million, and leaves the coupon's temperature where it was." |
+| [`out/figures/inlet_seals.png`](out/figures/inlet_seals.png) | The inlet coupling reaches 298 °C with 750 °C gas; its FKM O-ring is rated to 204 °C | "Here the preheated gas enters the cell. The steel coupling that grips the quartz tube settles near 300 degrees, well past the 204 its O-ring is rated for." |
 | [`out/figures/doe_effects.png`](out/figures/doe_effects.png) | Set point widens the spread (+16 K), argon the ±5 K square (+3 mm); preheating adds acetylene (+219 ppm) | "Across eight runs that change seven settings at once, the set point decides how uneven the coupon is, argon in place of hydrogen evens it out, and the preheater decides the chemistry." |
 
 ## Numbers for narration

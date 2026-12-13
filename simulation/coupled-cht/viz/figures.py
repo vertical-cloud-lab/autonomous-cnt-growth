@@ -135,7 +135,7 @@ def coupons(cases, title: str, name: str = "coupon_sizes", vmin=None, vmax=None)
 
 
 # ------------------------------------------------------------------------------------------------- section cut
-def sample_section(z, h=0.5, xlim=(-175, 175), zlim=(-60, 70)):
+def sample_section(z, h=0.5, xlim=(-175, 175), zlim=(-60, 70), far_mm=9.0):
     """Nearest cell center (3D) for every pixel of the y = 0 plane: region index, T, gas velocity."""
     from scipy.spatial import cKDTree
     regs = sorted({k[:-2] for k in z.files if k.endswith("_x")})
@@ -152,7 +152,7 @@ def sample_section(z, h=0.5, xlim=(-175, 175), zlim=(-60, 70)):
     d, k = cKDTree(P).query(q)
     reg = R[k].reshape(X.shape)
     Tg = T[k].reshape(X.shape)
-    far = (d > 9.0).reshape(X.shape)
+    far = (d > far_mm).reshape(X.shape)
     gi = regs.index("gas")
     g0 = sum(len(z[f"{r}_x"]) for r in regs[:gi])
     U = np.full(X.shape, np.nan)
@@ -209,6 +209,65 @@ def section(case: str, title: str | None = None, name: str | None = None, vmax=N
     cax.text(-0.02, 0.5, "°C", transform=cax.transAxes, ha="right", va="center", fontsize=S.TEXT, color=S.DARK)
     S.save(fig, name or f"section_{case}", out=OUT, numbers=dict(case=case, time=meta["time"], vmax_C=vmax),
            sources=[SRC(f"out/viz/{case}_section.npz", "y = 0 section, cell centers within 1.5 mm")])
+
+
+def inlet(case: str = "byua_950_pre", title: str | None = None, name: str = "inlet_seals", vmax: float = 800.0):
+    """Close-up of the inlet at y = 0 with the preheater on: the quartz tube in the QF40XVC100 coupling, the KF40
+    centering ring and the CF-to-KF40 adapter, with the hottest cell of each part from cht/post.py."""
+    z = np.load(ROOT / "out" / "viz" / f"{case}_section.npz")
+    meta = json.loads(str(z["meta"]))
+    res = json.loads((ROOT / "out" / "cht" / f"{case}.json").read_text())
+    parts = res["parts"]
+    t_in = res["spec"]["T_inlet"] - 273.15
+    pk = {k: parts[k]["max_C"] for k in ("IN_COUPLING", "IN_KFRING", "IN_ADAPTER", "QUARTZ_TUBE")}
+    r0 = {k: int(v + 0.5) for k, v in pk.items()}   # round half up, as the README's tables do (238.5 -> 239)
+    title = title or (f"The inlet coupling reaches {r0['IN_COUPLING']} °C with {t_in:.0f} °C gas; "
+                      "its FKM O-ring is rated to 204 °C")
+    fig, ax = S.frame(title, tag="SIMULATED, 3D heat and gas flow model, BYU recipe A, section through the inlet",
+                      rect=(0.05, 0.19, 0.56, 0.60))
+    ax.set_aspect("equal")
+    xl, zl = (-212.0, -20.0), (-62.0, 62.0)
+    sm = sample_section(z, h=0.25, xlim=xl, zlim=zl, far_mm=6.5)
+    img = np.ma.masked_where(sm["far"], np.clip(sm["T"], 0, vmax))
+    ax.imshow(img, origin="lower", extent=(sm["xs"][0], sm["xs"][-1], sm["zs"][0], sm["zs"][-1]), cmap=CMAP,
+              vmin=0, vmax=vmax, interpolation="nearest", zorder=2)
+    edge = np.zeros(sm["reg"].shape, bool)
+    edge[1:, :] |= sm["reg"][1:, :] != sm["reg"][:-1, :]
+    edge[:, 1:] |= sm["reg"][:, 1:] != sm["reg"][:, :-1]
+    edge &= ~sm["far"]
+    ax.contour(sm["X"], sm["Z"], edge.astype(float), levels=[0.5], colors=[S.DARK], linewidths=0.8, zorder=3)
+    ax.streamplot(sm["X"], sm["Z"], np.nan_to_num(sm["U"], nan=0.0), np.nan_to_num(sm["W"], nan=0.0),
+                  color=S.GRAY, linewidth=1.4, density=1.2, arrowsize=1.4, zorder=4, broken_streamlines=True)
+    ax.set_xlim(*xl)
+    ax.set_ylim(*zl)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_visible(False)
+    # direct labels in a column to the right, each with a leader to its part (upper half of the section)
+    xr0 = (xl[1] - xl[0])
+    lab = [("QF40XVC100 coupling\n(FKM O-ring): " + f"{r0['IN_COUPLING']} °C", (-185.0, 18.0), 0.71),
+           ("inlet KF40 centering\nring (FKM): " + f"{r0['IN_KFRING']} °C", (-155.5, 19.0), 0.57),
+           ("CF-to-KF40 adapter: " + f"{r0['IN_ADAPTER']} °C", (-128.0, 18.0), 0.45),
+           (f"quartz tube: {r0['QUARTZ_TUBE']} °C", (-70.0, -11.5), 0.32)]
+    for text, xy, fy in lab:
+        ax.annotate(text, xy=xy, xycoords="data", xytext=(0.64, fy), textcoords="figure fraction",
+                    fontsize=S.TEXT, color=S.INK, ha="left", va="center", linespacing=1.15,
+                    arrowprops=dict(arrowstyle="-", color=S.INK, lw=2, shrinkA=6, shrinkB=0), zorder=6)
+    ax.annotate(f"gas in, {t_in:.0f} °C", xy=(-209.0, -4.0), xytext=(-200.0, -50.0), fontsize=S.TEXT, color=S.INK,
+                ha="left", va="center", arrowprops=dict(arrowstyle="-", color=S.INK, lw=2), zorder=6)
+    cax = fig.add_axes((0.08, 0.125, 0.30, 0.025))
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0, vmax), cmap=CMAP), cax=cax, orientation="horizontal")
+    cb.set_ticks([0, vmax / 2, vmax])
+    cb.ax.tick_params(labelsize=S.TEXT, colors=S.GRAY, labelcolor=S.DARK)
+    cb.outline.set_visible(False)
+    cax.text(1.03, 0.5, "°C", transform=cax.transAxes, ha="left", va="center", fontsize=S.TEXT, color=S.DARK)
+    S.save(fig, name, out=OUT, numbers=dict(case=case, time=meta["time"], T_inlet_C=round(t_in, 1), **pk,
+                                            FKM_continuous_C=204.0),
+           sources=[SRC(f"out/viz/{case}_section.npz", "y = 0 section, cell centers within the slab"),
+                    SRC(f"out/cht/{case}.json", "cht/post.py parts: hottest cell of each part")],
+           notes="Upper bound for a preheater whose hot zone ends at the coupling: the 750 C gas starts at the "
+                 "coupling's upstream face, which radiates into the tube as a black disc at 750 C")
 
 
 # ------------------------------------------------------------------------------------------------- heat-up, both ways
@@ -499,5 +558,6 @@ if __name__ == "__main__":
                                                   ("c2h2_ppm", "acetylene", "ppm"),
                                                   ("zone5_mm", "±5 K square", "mm"))),
      "chem": lambda: chem_preheat(title=a.title),
+     "inlet": lambda: inlet(a.case or "byua_950_pre", a.title),
      "coupons": lambda: coupons([(c.split(":")[0], c.split(":")[1]) for c in a.case.split(",")], a.title,
                                 a.name or "coupon_sizes")}[a.what]()
