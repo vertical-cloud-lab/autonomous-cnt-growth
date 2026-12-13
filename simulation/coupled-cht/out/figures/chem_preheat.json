@@ -1,0 +1,54 @@
+{
+ "title": "Preheating the gas to 750 °C raises acetylene at the catalyst from 29 to 576 ppm",
+ "tag": "SIMULATED, Cantera (CRECK) on the 3D heat and gas flow model, BYU recipe A",
+ "size": "full",
+ "name": "chem_preheat",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/chem/byua_950_coarse_bare.json",
+   "what": "preheater off"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/chem/byua_950_pre_it2.json",
+   "what": "preheater on"
+  }
+ ],
+ "numbers": {
+  "C2H2": {
+   "off_ppm": 29.37,
+   "on_ppm": 576.08
+  },
+  "C4H4": {
+   "off_ppm": 0.0,
+   "on_ppm": 47.59
+  },
+  "CH4": {
+   "off_ppm": 0.5,
+   "on_ppm": 2875.73
+  },
+  "C3H6": {
+   "off_ppm": 6.49,
+   "on_ppm": 2789.29
+  },
+  "C2H6": {
+   "off_ppm": 8.54,
+   "on_ppm": 33961.69
+  },
+  "chemical_heat_W": {
+   "off": -0.003,
+   "on": 0.02
+  },
+  "tube_residence_s": 0.881
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "9bbed10",
+ "checks": "pass"
+}
