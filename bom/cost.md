@@ -40,17 +40,17 @@ requirements are all enabling (safety, facility, operation, proposal) are alloca
 | SQ-01: What stops a forest from growing? When growth slows and stops, is it because each nanotube... | 180 | $95,095 to $157,818 | $24,445 to $40,858 |
 | SQ-02: How do the gas ratios, the catalyst thickness and the substrate set a forest's porosity (m... | 174 | $211,392 to $328,788 | $54,012 to $83,609 |
 | SQ-03: Is a forest's catalyst lifetime fixed by its starting conditions, or does it depend on the... | 132 | $47,730 to $59,002 | $11,702 to $14,393 |
-| SQ-04: How do the gas ratios, the catalyst thickness and the substrate, through the density profi... | 103 | $189,498 to $314,557 | $59,510 to $95,284 |
+| SQ-04: How do the gas ratios, the catalyst thickness and the substrate, through the density profi... | 104 | $189,567 to $314,626 | $59,579 to $95,353 |
 | SQ-05: When a forest grows against a load, does the load slow each tube, or stop tubes so that fe... | 20 | $9,457 to $20,320 | $3,023 to $6,633 |
 | SQ-06: Grown on thin stainless steel foil, how much stress does a forest exert on its substrate a... | 71 | $139,439 to $211,958 | $35,226 to $53,499 |
 | SQ-07: How do an as-grown forest's density profile and the infiltration conditions set how carbon... | 66 | $30,851 to $41,794 | $7,703 to $11,135 |
-| SQ-08: What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon... | 82 | $174,125 to $281,577 | $43,868 to $71,500 |
+| SQ-08: What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon... | 84 | $174,294 to $281,747 | $44,038 to $71,670 |
 | enabling only: facility, operation | | | $160 to $240 |
-| enabling only: operation | | | $7 |
+| enabling only: operation | | | $697 to $749 |
+| enabling only: operation, regulatory | | | $43 |
 | enabling only: operation, safety | | | $1,061 |
-| enabling only: regulatory | | | $10,141 to $19,631 |
-| enabling only: safety | | | $47,199 to $70,829 |
-| enabling only: untraced | | | $2,059 to $2,545 |
+| enabling only: regulatory | | | $10,305 to $19,795 |
+| enabling only: safety | | | $48,121 to $72,185 |
 | **total** | | | **$300,115 to $471,223** |
 
 ## 2a. Operating consumables (not in the baseline)
