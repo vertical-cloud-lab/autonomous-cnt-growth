@@ -492,10 +492,12 @@ def fig_labor(s, year=2):
     a, cc = c["auto"][f"y{year}"], c["conv"][f"y{year}"]
     at = sum(a["hours_by_role"].values())
     ct = sum(cc["hours_by_role"].values())
-    top_a = TASK_PHRASE.get(max(a["hours_by_task"], key=a["hours_by_task"].get), "")
-    top_c = TASK_PHRASE.get(max(cc["hours_by_task"], key=cc["hours_by_task"].get), "")
-    top = _header(fig, f"The autonomous lab takes {at:,.0f} person-hours a year, mostly {top_a}; the conventional "
-                       f"lab {ct:,.0f}, mostly {top_c}",
+    def most(h):           # "mostly X" only when X is over half of the hours; otherwise "X the largest part"
+        k = max(h, key=h.get)
+        return (f"mostly {TASK_PHRASE.get(k, k)}" if h[k] > 0.5 * sum(h.values())
+                else f"{TASK_PHRASE.get(k, k)} the largest part")
+    top = _header(fig, f"The autonomous lab takes {at:,.0f} person-hours a year, {most(a['hours_by_task'])}; the "
+                       f"conventional lab {ct:,.0f}, {most(cc['hours_by_task'])}",
                   "Hours by task from child 3's labor ledger; one GRA-equivalent is 20 h a week for 52 weeks")
     bot = _footer(fig, _prelim(s))
     fig.subplots_adjust(left=0.11, right=0.98, top=top, bottom=bot + 0.16)
