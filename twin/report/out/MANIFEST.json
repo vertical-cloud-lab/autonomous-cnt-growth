@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T00:36:58Z",
-  "git_commit": "6e039bdde9a0082f306395e8396c47e95abc6207",
+  "generated_utc": "2026-12-13T01:09:10Z",
+  "git_commit": "2b57b756db5744c125f601ee9137cc56a7ddc511",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -8,9 +8,10 @@
     "twin/report/animate.py",
     "twin/report/child5_initial.py",
     "twin/report/stats.py",
-    "twin/report/furnace_ceiling.py"
+    "twin/report/furnace_ceiling.py",
+    "twin/report/furnace_ceiling_twin.py"
   ],
-  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at d7ca050> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv",
+  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -71,8 +72,8 @@
     },
     {
       "path": "fig/cost_by_category.png",
-      "bytes": 198846,
-      "sha256": "73e5a233a5cd23794c2b1fa06568f9012e35c7e481fdccaf2a924545e55637ce"
+      "bytes": 199837,
+      "sha256": "d70dcd7242060330422673eff5bf87ee2c6c9c05b3442e7b293de32860715ac5"
     },
     {
       "path": "fig/labor.png",
@@ -107,7 +108,7 @@
     {
       "path": "headline.md",
       "bytes": 2080,
-      "sha256": "3d98aa0e8c71247b757062b322788cb58848a676a4fa93deaf67e90c1226582a"
+      "sha256": "bced6a94b630c833d5a212f2c55b8985d9cfa72f7a54265e9a1c082e16346c29"
     },
     {
       "path": "standin/furnace_ceilings.json",
@@ -531,13 +532,23 @@
     },
     {
       "path": "summary.json",
-      "bytes": 136362,
-      "sha256": "ebc2757c11477215474e43d7616654a78bd3357fdcd96fa99d88b6bce256dce5"
+      "bytes": 136315,
+      "sha256": "447b705442c01ca492365784c9294a5a43f5f24d854fd4b6913f2046f62739e6"
     },
     {
       "path": "tables.md",
       "bytes": 12466,
-      "sha256": "bc399e775da96b93f2089d89b878b7017bc451a410d8af4ce231470c245c1ce0"
+      "sha256": "8ba79903abb4522579b013b472dfdd316145b5d7f698ac15780d6ae9d3c0f4d2"
+    },
+    {
+      "path": "twin_truth/furnace_ceilings.json",
+      "bytes": 43953,
+      "sha256": "6548eefad29cf0eca2eeb39d5a4057f09c4f4fd6c0ee90f17677f780ebcd9e5c"
+    },
+    {
+      "path": "twin_truth/furnace_ceilings.md",
+      "bytes": 948,
+      "sha256": "d1b0fa235c3b98e16877be5be30cda63a3ad180428dc2531310353537b1adb6e"
     }
   ]
 }
