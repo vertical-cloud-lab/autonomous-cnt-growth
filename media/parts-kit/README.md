@@ -81,8 +81,9 @@ Two limits of the uploaded clips, found after they rendered:
 | `out/robotics/robotics.mp4` | [HYr1IENSUSk](https://youtu.be/HYr1IENSUSk) | 0:55 | Robot cell: 30 lines from 6 vendors, $126,300 to $192,672 | [sheet](out/robotics/contact_sheet.jpg) |
 | `out/control-safety/control-safety.mp4` | [GCJa3qVHRcY](https://youtu.be/GCJa3qVHRcY) | 1:54 | Control and safety: 59 lines from 15 vendors, $27,144 to $32,955 | [sheet](out/control-safety/contact_sheet.jpg) |
 | `out/metrology/metrology.mp4` | [-YcIE0xGgV8](https://youtu.be/-YcIE0xGgV8) | 0:34 | Thickness station and lab benches: 13 lines from 6 vendors, $34,432 to $69,507 | [sheet](out/metrology/contact_sheet.jpg) |
+| `out/marks/marks_clip.mp4` | [c7hM7PXaPX8](https://youtu.be/c7hM7PXaPX8) | 0:34 | Threads and makers' marks: six library parts turning (M5 screw, 1/4-28 CF bolt set, a Swagelok nut cut open, the Alicat, MiR and MTI marks), then the still `out/marks/marks_still.png` | [sheet](out/marks/contact_sheet.jpg) |
 
-Please add them to the playlist "Autonomous CNT growth instrument: design progression" (the upload token can't). Every clip passed `check_clips.py` (`out/checks.json`): 1920 x 1080, no frame with a subject touching the edge, counts and subtotals as in `bom/cost.md` at f7636cc.
+Please add them to the playlist "Autonomous CNT growth instrument: design progression" (the upload token can't). Every kit clip passed `check_clips.py` (`out/checks.json`): 1920 x 1080, no frame with a subject touching the edge, counts and subtotals as in `bom/cost.md` at f7636cc. The marks clip checks its own frames (`out/marks/steps.json`: 1920 x 1080, no whole part touching the edge, no blank view).
 
 ## Run it
 
@@ -94,6 +95,7 @@ CNT_VENDOR_CAD=off xvfb-run -n 152 -s "-screen 0 1920x1080x24" $PY media/parts-k
 CNT_VENDOR_CAD=off xvfb-run -n 153 -s "-screen 0 1920x1080x24" $PY media/parts-kit/kit_render.py full
 $PY media/parts-kit/check_clips.py                           # frames, edges, labels, counts and subtotals
 CNT_VENDOR_CAD=off xvfb-run -n 171 -s "-screen 0 1920x1080x24" $PY media/parts-kit/marks_still.py   # the v4 still
+CNT_VENDOR_CAD=off xvfb-run -n 177 -s "-screen 0 1920x1080x24" $PY media/parts-kit/marks_clip.py    # and its 34 s clip
 ```
 
 Give each render its own display number (`-n`): two `xvfb-run -a` started in the same second can get the same
