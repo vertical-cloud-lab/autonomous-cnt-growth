@@ -205,36 +205,65 @@ def _power(points):
     return math.exp(my - p * mx), p
 
 
+def _cost_at(sz, n):
+    """Steady CPU s of a decision at ``n`` stripes: interpolated between the measured sizes (held below the first),
+    and beyond the last as a power of n with the exponent of the last measured segment (0: the arm's data cap holds
+    the cost; above 0: work over every tested stripe that no cap bounds)."""
+    pts = sorted((x["stripes"], x["steady_cpu_s"]) for x in sz)
+    if n <= pts[0][0]:
+        return pts[0][1]
+    for (n0, c0), (n1, c1) in zip(pts, pts[1:]):
+        if n <= n1:
+            return c0 + (c1 - c0) * (n - n0) / max(n1 - n0, 1e-9)
+    if len(pts) >= 2:
+        (n0, c0), (n1, c1) = pts[-2], pts[-1]
+        p = math.log(max(c1, 1e-9) / max(c0, 1e-9)) / math.log(n1 / n0) if n1 > n0 else 0.0
+    else:
+        p = 0.0
+    p = min(max(p, 0.0), 3.0)
+    return pts[-1][1] * (n / pts[-1][0]) ** p
+
+
+def _last_exponent(sz):
+    pts = sorted((x["stripes"], x["steady_cpu_s"]) for x in sz)
+    if len(pts) < 2:
+        return 0.0
+    (n0, c0), (n1, c1) = pts[-2], pts[-1]
+    return min(max(math.log(max(c1, 1e-9) / max(c0, 1e-9)) / math.log(n1 / n0), 0.0), 3.0) if n1 > n0 else 0.0
+
+
 def dc_estimate(arm: str, years: float) -> dict | None:
-    """CPU seconds of one row of ``proposed+<arm>`` to ``years`` from decision_cost.json: the steady cost a decision,
-    A * stripes^p through the measured sizes, integrated over the decisions of the measured one-year history (its
-    decisions and stripes a day held after year one), plus a refit at every 20 % of growth, the facility's own
-    simulation and the scoring."""
+    """CPU seconds of one row of ``proposed+<arm>`` to ``years`` from decision_cost.json: the steady cost a decision
+    (``_cost_at``) summed over the decisions of the measured one-year history (its decisions and stripes an operating
+    day held after year one), plus a refit at every 20 % of growth, the facility's own simulation and the scoring."""
     d = _dc()
     if not d or arm not in d.get("arms", {}) or not d["arms"][arm].get("sizes"):
         return None
     h = d["history"]
     sz = d["arms"][arm]["sizes"]
-    A, p = _power([(x["stripes"], x["steady_cpu_s"]) for x in sz])
     ready = float(h.get("ready_day") or 91.0)
     op1 = YEAR_D - ready
     r_dec = h["n_decisions"] / op1                          # decisions an operating day
     str_per_res = sum(x["stripes"] / (x["k"] + 3) for x in sz) / len(sz)
     r_str = h["n_results"] / op1 * str_per_res               # stripes an operating day
     D = max(years * YEAR_D - ready, 0.0)
+    steps = 2000
+    dt = D / steps
+    steady = sum(_cost_at(sz, r_str * (i + 0.5) * dt) * r_dec * dt for i in range(steps))
     n_end = r_str * D
-    steady = r_dec * A * r_str ** p * D ** (p + 1.0) / (p + 1.0)
     n0 = max(sz[0]["stripes"], 21)
     refits = max(math.log(max(n_end, n0) / n0) / math.log(1.2), 0.0) + 1.0
     extra = [max(x["refit_cpu_s"] - x["steady_cpu_s"], 0.0) for x in sz]
-    refit = refits * (sum(extra) / len(extra))
+    refit = refits * max(extra)
     sim = 11.4 * years                                       # the facility itself (measured, proposed+sobol)
     from twin import bench as B
     n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
     score = n_rep * _score_cost("proposed")
     peak = max(x.get("maxrss_mb") or 0.0 for x in sz)
-    return dict(cpu_s=steady + refit + sim + score, steady_cpu_s=steady, refit_cpu_s=refit, exponent=round(p, 2),
-                A=A, stripes_end=round(n_end), measured_to_stripes=max(x["stripes"] for x in sz),
+    return dict(cpu_s=steady + refit + sim + score, steady_cpu_s=steady, refit_cpu_s=refit,
+                exponent=round(_last_exponent(sz), 2), decisions=round(r_dec * D), stripes_end=round(n_end),
+                measured_to_stripes=max(x["stripes"] for x in sz),
+                cost_per_decision_end_s=round(_cost_at(sz, n_end), 2),
                 extrapolated=n_end > max(x["stripes"] for x in sz) * 1.05, maxrss_mb_at_measured=peak or None)
 
 

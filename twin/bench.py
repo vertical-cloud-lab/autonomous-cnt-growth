@@ -78,11 +78,13 @@ def twin_arms() -> tuple:
 EXPERIMENTS = {
     # the runner's first grid: every arm, 12 seeds, one year (issue 72, child 5)
     "initial": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(12)), years=1.0),
-    # the twin's: every arm, 12 seeds, one year (the runner makes the cheap and sparse arms' rows; the exact-GP arms
-    # take 0.5 to 1 CPU-hour a row in the autonomous cell, so their rows are the ORC session's first job)
+    # the twin's: every arm, 12 seeds, one year. The runner makes the cheap and sparse arms' rows; the exact-GP arms
+    # cost 10 to 25 CPU-s a decision and decide about 4,000 times a year in the autonomous cell (decision_cost.py),
+    # so their rows go to ORC (twin/orc/BRIEF.md)
     "initial_twin": dict(engine="twin", arms=None, seeds=list(range(12)), years=1.0),
-    # cost curves of the twin's exact-GP arms for the sizing: seed 0, half a year (183 days; ready by day 91)
-    "twin_timing": dict(engine="twin", arms="TWIN_EXACT_GP", seeds=[0], years=183 / 365.25),
+    # tiny twin rows for the ORC smoke job: a cheap arm, an exact-GP arm and the manual lab, 120 days
+    "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv", "conventional+conventional"),
+                      seeds=[0], years=120 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
     "full_twin": dict(engine="twin", arms=None, seeds=list(range(16)), years=10.0),
