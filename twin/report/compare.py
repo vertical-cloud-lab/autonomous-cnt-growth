@@ -386,24 +386,29 @@ def costs(A, use_econ=True) -> dict:
     return out
 
 
+def seed_floor(A: dict, min_seeds: int = MIN_SEEDS) -> tuple[dict, dict]:
+    """The arms with at least ``min_seeds`` seeds, and {arm: seeds} for those left out. Nothing is reported for an
+    arm below the floor (the twin standard: at least 12 seeds an arm, never fewer)."""
+    short = {a: len(s) for a, s in A.items() if len(s) < min_seeds}
+    return {a: s for a, s in A.items() if a not in short}, short
+
+
 def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None) -> dict:
     """The summary, tables and headline table. ``bench``: child 5's twin rows (jsonl paths) instead of ``rows_dir``."""
-    A = from_bench(bench) if bench else load_rows(rows_dir)
-    A = {a: s for a, s in A.items() if len(s) >= 1}
+    A, short = seed_floor(from_bench(bench) if bench else load_rows(rows_dir), min_seeds)
     if not A:
-        raise SystemExit("no rows")
+        raise SystemExit(f"no arm has {min_seeds} seeds (left out: {short})")
     any_row = next(iter(next(iter(A.values())).values()))
     Hmax = (float(np.median([r["H_max_um"] for s in A.values() for r in s.values()])) if bench
             else any_row["H_max_um"])
     Hfurn = any_row["furnace_max_um"]
     seeds = {a: sorted(s) for a, s in A.items()}
-    short = {a: len(s) for a, s in A.items() if len(s) < min_seeds}
     summ = dict(
         preliminary=True,
         basis=(TWIN_BASIS + "; rows: " + ", ".join(map(str, bench if isinstance(bench, (list, tuple)) else [bench]))
                if bench else
                "stand-in campaigns (twin/report/standin.py) on PR 70's campaign virtual lab; not the ORC grid"),
-        H_max_um=Hmax, furnace_max_um=Hfurn, seeds=seeds, too_few_seeds=short,
+        H_max_um=Hmax, furnace_max_um=Hfurn, seeds=seeds, too_few_seeds=short, min_seeds=min_seeds,
         horizons={a: sorted({r["horizon_days"] for r in s.values()}) for a, s in A.items()},
         throughput=throughput(A), quality=quality(A), targets=targets(A, Hmax, Hfurn),
         factors_headline=factors(A, Hmax, Hfurn, HEADLINE, n_boot, min_seeds),
@@ -548,7 +553,9 @@ def tables_md(s) -> str:
          + (f"; the hot-wall furnace's own maximum {fm:,.0f} um." if fm else "; no furnace maximum is known.")
          + (f" The autonomous lab's arm here is {TWIN_AUTO_FALLBACK} (qNIPV, then EI, on the campaign engine's "
             "inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674)."
-            if twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK else ""),
+            if twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK else "")
+         + (" Left out for having fewer than " + str(s.get("min_seeds", MIN_SEEDS)) + " seeds: "
+            + ", ".join(f"{a} ({n})" for a, n in s["too_few_seeds"].items()) + "." if s.get("too_few_seeds") else ""),
          ""]
     L += ["## 1. Throughput (median over seeds, 10th to 90th percentile)", "",
           "| Arm | Year 1 forests | Year 1 tested | Year 2 forests | Year 2 tested | Year 5 forests | Year 5 tested |",

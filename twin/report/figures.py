@@ -148,7 +148,8 @@ def _save(fig, name):
 def _prelim(s) -> str:
     if not s.get("preliminary", True):
         return ""
-    n = min(len(v) for v in s["seeds"].values())
+    ns = sorted({len(v) for v in s["seeds"].values()})
+    n = f"{ns[0]}" if len(ns) == 1 else f"{ns[0]} to {ns[-1]}"
     if s.get("bench"):
         return f"child 5's twin rows (children 1, 2 and 4's modules), {n} seeds per arm; the ORC grid has not run"
     return f"stand-in labs on the campaign run's virtual lab, {n} seeds per arm; the ORC grid has not run"

@@ -84,6 +84,12 @@ def test_from_bench_sparse_arm_stands_in_for_the_autonomous_lab_only_when_needed
     assert set(A) == {"auto", "proposed+sparse_hybrid"} and A["auto"][1]["twin_arm"] == "proposed+nipv_then_lognei"
 
 
+def test_seed_floor_leaves_out_arms_below_twelve_seeds():
+    A = {"auto": {i: {} for i in range(12)}, "conv": {i: {} for i in range(11)}}
+    kept, short = CMP.seed_floor(A)
+    assert set(kept) == {"auto"} and short == {"conv": 11}
+
+
 def test_stand_in_rows_load_and_count():
     rows = Path(__file__).resolve().parents[1] / "out" / "standin" / "rows"
     if not rows.exists():
