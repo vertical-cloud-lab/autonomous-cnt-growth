@@ -345,8 +345,31 @@ def _db9() -> cq.Shape:
     return flange.fuse(shell, *pins, *posts).clean()
 
 
-def parts() -> list[tuple[str, cq.Shape, str]]:
-    """(name, shape, render color) for each visible part, in the part frame. build() fuses them."""
+# Alicat Scientific's mark on the face plate (markings=True): the red ALICAT wordmark and swept block over the logo key,
+# the white underline and SCIENTIFIC below it, traced from a nearly frontal product photo rectified onto this face by the
+# six keys' corners (../standards/logos.py alicat(); part.yaml reconstruction). Printed as ink standing INK proud of the
+# logo key (and so LOGO_PROUD + INK of the plate around it), sunk 0.05 into the plate for a clean union.
+LOGO_AT = (39.64, 33.04)    # x, z of the red mark's bottom-left corner (+-0.3)
+INK = 0.02
+
+
+def _logo_prints() -> list[tuple[str, cq.Shape, str]]:
+    import sys
+    from pathlib import Path
+    std = str(Path(__file__).resolve().parents[1] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import logos
+    import markings as Mk
+    marks = logos.alicat()
+    o = (LOGO_AT[0], 0.0, LOGO_AT[1])
+    return [(f"logo ({k} print)", Mk.raised(marks[k], o, (0, -1, 0), (1, 0, 0), LOGO_PROUD + INK, sink=0.05), c)
+            for k, c in (("red", "#e2231a"), ("white", "#f2f2f2"))]
+
+
+def parts(markings: bool = False) -> list[tuple[str, cq.Shape, str]]:
+    """(name, shape, render color) for each visible part, in the part frame. build() fuses them. markings=True adds
+    Alicat's printed mark on the face plate (red and white prints)."""
     front, back, keys = _face_plates()
     return [("flow body (stainless)", _flow_body(), "#c9ced3"),
             ("FLOW marking (paint)", _flow_marking(), "#2b2e33"),
@@ -356,12 +379,12 @@ def parts() -> list[tuple[str, cq.Shape, str]]:
             ("back plate", back, "#16171a"),
             ("keys", keys[0].fuse(*keys[1:]), "#3a3d42"),
             ("display glass", _display(), "#c4dbe8"),
-            ("DB-9 male", _db9(), "#c3c7cb")]
+            ("DB-9 male", _db9(), "#c3c7cb")] + (_logo_prints() if markings else [])
 
 
-def build() -> cq.Workplane:
-    """One solid: every part fused; the FLOW marking stays engraved."""
-    ps = {n: s for n, s, _ in parts()}
+def build(markings: bool = False) -> cq.Workplane:
+    """One solid: every part fused; the FLOW marking stays engraved. markings=True adds Alicat's printed mark."""
+    ps = {n: s for n, s, _ in parts(markings)}
     mark = ps.pop("FLOW marking (paint)")
     body = ps.pop("flow body (stainless)")
     body = body.fuse(*ps.values()).cut(mark).clean()

@@ -1,0 +1,134 @@
+{
+ "meshes": [
+  {
+   "level": "xcoarse",
+   "case": "byua_950_xcoarse_bare",
+   "cells": 135834,
+   "iterations": "2000",
+   "last_200_it_change_K": [
+    -0.206,
+    0.104,
+    -0.051,
+    -0.982
+   ]
+  },
+  {
+   "level": "coarse",
+   "case": "byua_950_coarse_bare",
+   "cells": 313409,
+   "iterations": "3000",
+   "last_200_it_change_K": [
+    -0.186,
+    -0.49,
+    0.248,
+    1.207
+   ]
+  }
+ ],
+ "refinement_ratios": [
+  1.321
+ ],
+ "gci_note": "index on the finest mesh's value, in the quantity's unit: Celik 2008 with three meshes (observed order capped at 2), else 3 |difference| / (r^2 - 1)",
+ "rows": [
+  {
+   "quantity": "heater power, W",
+   "xcoarse": 128.52,
+   "coarse": 130.18,
+   "finest_minus_next": 1.66,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 6.68,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "coupon center, C",
+   "xcoarse": 769.8,
+   "coarse": 778.6,
+   "finest_minus_next": 8.8,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 35.43,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "coupon coldest, C",
+   "xcoarse": 712.1,
+   "coarse": 719.8,
+   "finest_minus_next": 7.7,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 31.01,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "coupon hottest, C",
+   "xcoarse": 771.1,
+   "coarse": 779.5,
+   "finest_minus_next": 8.4,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 33.82,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "coupon coldest to hottest, K",
+   "xcoarse": 58.9,
+   "coarse": 59.7,
+   "finest_minus_next": 0.8,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 3.22,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "square within +-5 K, mm",
+   "xcoarse": 8.0,
+   "coarse": 8.0,
+   "finest_minus_next": 0.0,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 0.0,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "square within +-10 K, mm",
+   "xcoarse": 12.0,
+   "coarse": 12.0,
+   "finest_minus_next": 0.0,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 0.0,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "viewport glass hottest, C",
+   "xcoarse": 59.7,
+   "coarse": 58.3,
+   "finest_minus_next": -1.4,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 5.64,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "PEEK connector hottest, C",
+   "xcoarse": 65.3,
+   "coarse": 65.6,
+   "finest_minus_next": 0.3,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 1.21,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  },
+  {
+   "quantity": "hotter KF ring, C",
+   "xcoarse": 33.8,
+   "coarse": 32.7,
+   "finest_minus_next": -1.1,
+   "observed_order": null,
+   "extrapolated": null,
+   "gci_finest": 4.43,
+   "method": "two-grid, p = 2 assumed, Fs = 3"
+  }
+ ]
+}

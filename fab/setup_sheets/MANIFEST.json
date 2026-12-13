@@ -1,0 +1,217 @@
+{
+  "generated_utc": "2026-12-12T23:48:39Z",
+  "git_commit": "a4fa1d77e76a8af5dbf456229a9abd78b76a1340",
+  "git_dirty": false,
+  "sources": [
+    "fab/setup_sheets.py",
+    "fab/out/cam",
+    "fab/out/lathe",
+    "fab/out/hours.json",
+    "fab/out/sim.json",
+    "fab/pieces.py",
+    "fab/tools.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python fab/setup_sheets.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "FP-01.md",
+      "bytes": 3371,
+      "sha256": "167289dae02bbddd10be67fd43cb8c5ef2e1e2dad8bc875926e96630b4dfa9c1"
+    },
+    {
+      "path": "FP-02.md",
+      "bytes": 2347,
+      "sha256": "9856b1ac2c1f71f7e739e9e7ad84a7d4e0c02aea37e0aa8d2a0d2cb79a75a2ee"
+    },
+    {
+      "path": "FP-03.md",
+      "bytes": 4030,
+      "sha256": "55f142cd9e3b0d4420498892871680e16f125ccca5147cf961182ba4a1afa160"
+    },
+    {
+      "path": "FP-04.md",
+      "bytes": 4143,
+      "sha256": "b83d9c1e701851e2cd2bc8520ca3702da93f84126f45bfd4a460bf1237b9feb7"
+    },
+    {
+      "path": "FP-07.md",
+      "bytes": 3430,
+      "sha256": "7024a2967c4fa4082db2e2207f6529d5c5b8514ed71d9b4fb500df74e612a5c4"
+    },
+    {
+      "path": "FP-16.md",
+      "bytes": 1763,
+      "sha256": "8688cf88996f306c90909ab00d72f8b45769c2ab1f53a08f3b8d37e6357de03f"
+    },
+    {
+      "path": "FP-19.md",
+      "bytes": 2429,
+      "sha256": "6ca5e6a9f49115ff08b58cd68ac2682406e6f7ca5cb1cf22f23819121c311491"
+    },
+    {
+      "path": "FP-20.md",
+      "bytes": 2299,
+      "sha256": "96dbfd6a5e494fc2a927cfb12084eb1292200a34da416e8a4cc4a4a345a7f9c6"
+    },
+    {
+      "path": "FP-21.md",
+      "bytes": 3555,
+      "sha256": "565c114673cdef2a68bfc5bbff51728ec29ea5fb9c0598761c227c31ceeb1583"
+    },
+    {
+      "path": "FP-22.md",
+      "bytes": 3206,
+      "sha256": "92e625c6e9b8d26c8aac0444e10c558ee3bbd94cdeb10900698b78cbc1b08ee5"
+    },
+    {
+      "path": "FP-23.md",
+      "bytes": 3414,
+      "sha256": "c4a5e3fca3763dcdc373b08b598151ba62a32431603124f548e08e5803362c87"
+    },
+    {
+      "path": "FP-24.md",
+      "bytes": 2933,
+      "sha256": "b836678f4637ed29ace7fc048330ca754de9899a887bae33217d1075d36d6748"
+    },
+    {
+      "path": "FP-26.md",
+      "bytes": 6836,
+      "sha256": "6e791449ab842f10d329ebea8af246c6666fea644425191faecc6fd3afc441de"
+    },
+    {
+      "path": "FP-27.md",
+      "bytes": 4129,
+      "sha256": "74521213c3dabbe08ee1349edd5b32b306a3cd4cb27c894b911aac08ed14a57c"
+    },
+    {
+      "path": "FP-28.md",
+      "bytes": 1667,
+      "sha256": "34bf7ede7ca2f610e25243131028651943ebc5c58b565280d0b67e6e121fefa5"
+    },
+    {
+      "path": "FP-30.md",
+      "bytes": 6708,
+      "sha256": "014c531548f6a941c8679003c424853dfaa3252550520077dabfda21af0c3783"
+    },
+    {
+      "path": "FP-31.md",
+      "bytes": 3630,
+      "sha256": "53badd04a472914327e5c0ddd4e28fd344ca950a212dee11f1269e9ed9554ab7"
+    },
+    {
+      "path": "FP-32.md",
+      "bytes": 2418,
+      "sha256": "e3beb5d2e8a7daf6682bd00f5e3a6785f67f10b67fd2b0511860d020d5931c59"
+    },
+    {
+      "path": "FP-34.md",
+      "bytes": 2687,
+      "sha256": "a0180b055eca13629f8e424bba78532461869e9dde0f3a2fef61654aaf065671"
+    },
+    {
+      "path": "FP-35.md",
+      "bytes": 5069,
+      "sha256": "f74c986bb7e847c83248155b49359053133ab1dec2be4cd677aa8987008c44a6"
+    },
+    {
+      "path": "FP-36.md",
+      "bytes": 3436,
+      "sha256": "78d35e5fcaa7e773fcb924046ac1be7b696f8dfa81f0c6a9094a60f9339a2dc7"
+    },
+    {
+      "path": "FP-37.md",
+      "bytes": 4864,
+      "sha256": "8f561e17b8d5100a3f3a31a20c1db93bdb4bd775065b9bdce0ebd22c1936d30c"
+    },
+    {
+      "path": "FP-38.md",
+      "bytes": 4060,
+      "sha256": "c9217191147acd102f282fc27a9760da688556bb850a73d3905d9ae55fa080f1"
+    },
+    {
+      "path": "FP-39.md",
+      "bytes": 4090,
+      "sha256": "631fd992f795e405a3e92836c3dad71058c70b4b7bd840a12110934599a089cb"
+    },
+    {
+      "path": "FP-40.md",
+      "bytes": 2680,
+      "sha256": "1860cd6f7518b4848f989f30de14697a3762e04fe0a0d2d899b7be0d209af423"
+    },
+    {
+      "path": "FP-41.md",
+      "bytes": 2439,
+      "sha256": "6607d7b318d3abdd8ffeab900ef0f02cca959cceff49b24c1042d0a6025e111c"
+    },
+    {
+      "path": "FP-42.md",
+      "bytes": 2074,
+      "sha256": "a79c6dfe10b6bcf3b57fbad18c604125bbe0adf185d76743dc02f5ad9bdaf656"
+    },
+    {
+      "path": "FP-43.md",
+      "bytes": 3911,
+      "sha256": "dcdeb1bf9999834154aa7010158a4fc111ed2c266b37d404f80f1a35b773f961"
+    },
+    {
+      "path": "FP-45.md",
+      "bytes": 3948,
+      "sha256": "f57ea3a4ea0d001bd1d0911f669626e5d62f024c3ac00996975535f49bf37008"
+    },
+    {
+      "path": "FP-46.md",
+      "bytes": 2158,
+      "sha256": "7b5a893be15c2e15255426260d235898ae1bc8940aa1ee04a42dbb7a41c8668c"
+    },
+    {
+      "path": "FP-47.md",
+      "bytes": 2102,
+      "sha256": "8d88f4c2c6ae5eb122ab626b5c686a8c5463a5f6b48f0b69ad3f35c138f75d21"
+    },
+    {
+      "path": "FP-49.md",
+      "bytes": 4155,
+      "sha256": "98acc01d0eb0a36e38537ec78e2487e2ce69a3d52c5f953df5206e24037578a9"
+    },
+    {
+      "path": "FP-50.md",
+      "bytes": 3777,
+      "sha256": "1dd4b32c2c133b6e7f2acf08e738847aca01eea8a2ef71b6eaed72c8fbc174bc"
+    },
+    {
+      "path": "FP-51.md",
+      "bytes": 3460,
+      "sha256": "6773aaee7569a61289456e4909a6781c7d422405a9417eb85d04fd887fd001b1"
+    },
+    {
+      "path": "FP-52.md",
+      "bytes": 5314,
+      "sha256": "1cc78a3798dfdba4682772402643c3ccec6d02a81a1ba0505fc79c5f0f016bde"
+    },
+    {
+      "path": "FP-53.md",
+      "bytes": 4564,
+      "sha256": "7508f924e05d2f375131f6a9271272d5b505fab3864fae7538ed87508da882f8"
+    },
+    {
+      "path": "FP-54.md",
+      "bytes": 2339,
+      "sha256": "43e5ece3bc74064aa64049b3586529eb22a642bef8f8df56cfd9b384c09cb4f8"
+    },
+    {
+      "path": "FP-58.md",
+      "bytes": 7904,
+      "sha256": "4884158f3fdb7124b4f5035feccbce86bfc76abdfc810377b0f3138813419516"
+    },
+    {
+      "path": "FP-59.md",
+      "bytes": 3715,
+      "sha256": "4db377571af74131356fba14fb13c4a108f2ac2aa72220ccffb3bcd6d01dc3b7"
+    }
+  ]
+}

@@ -222,7 +222,8 @@ def main() -> int:
         A("| Battery charge | robot | any station -> MiR Charge 48V | when the battery is low | S4 and the "
           "charging-spot check |")
         for x in rt["rows"]:
-            how = (f"{x['length_m']:.1f} m, widest {x['width_mm']:.0f} mm (needs {x['limit_mm']:.0f})"
+            how = ((f"{x['length_m']:.1f} m, widest {x['width_mm']:.0f} mm (needs {x['limit_mm']:.0f})"
+                    if x["width_mm"] is not None else f"{x['length_m']:.1f} m, the two ends within reach")
                    if x["ok"] else f"FAIL: widest {f1(x['width_mm'], 0)} mm, needs {x['limit_mm']:.0f}")
             A(f"| {x['what']} | person{' with a hand truck' if x['mover'] == 'cart' else ''} | {x['frm']} -> "
               f"{x['to']} | {x['freq']} | floor route: {how} |")
