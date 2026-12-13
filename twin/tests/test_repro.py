@@ -168,6 +168,21 @@ def test_a_row_reruns_bit_for_bit_in_fresh_interpreters():
 
 
 @pytest.mark.slow
+def test_a_twin_row_reruns_bit_for_bit_in_fresh_interpreters():
+    """Two fresh interpreters make the same twin row: the autonomous cell with a GP policy (qNIPV, seed 0, 100
+    days: 9 days of operation after the cell is ready on day 91), child 2's truth and the common scorer."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MKL_", "OPENBLAS_", "NPY_", "OMP_"))}
+    env.update(R.pin_env("portable"), PYTHONPATH=str(ROOT))
+    code = ("import json, sys; from twin import bench as B, repro as R; "
+            "r = B.simulate(B.cfg('twin', 'proposed+qnipv', 0, 100 / 365.25)); "
+            "print(R.row_hash(json.loads(json.dumps(r))))")
+    outs = [subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env, cwd=ROOT)
+            for _ in range(2)]
+    hashes = [o.stdout.strip().splitlines()[-1] if o.stdout.strip() else "" for o in outs]
+    assert len(hashes[0]) == 64 and hashes[0] == hashes[1], [o.stderr[-500:] for o in outs]
+
+
+@pytest.mark.slow
 def test_twin_horizon_does_not_change_the_first_year():
     """No facility process or policy reads the horizon (the budget carries ``horizon_h``, which no policy uses), so a
     twin row run to 1.5 years reports its first year exactly as a one-year row does: the full grid's 10-year rows

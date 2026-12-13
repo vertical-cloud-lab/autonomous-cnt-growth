@@ -278,7 +278,7 @@ TWIN_ARMS = (
     "conventional+conventional", "conventional+heuristic", "conventional+nipv_then_lognei",
 )
 # The twin arms by cost (measured, twin/out/bench/sizing.md): exact-GP arms in the autonomous cell are the dear ones.
-TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.startswith("proposed+") and a.split("+")[1] in (
+TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.split("+")[1] in (
     "qnipv", "qlognei", "ucb", "nipv_then_lognei", "mf_qnipv", "pigp_qlognei", "hybrid_ucb"))
 TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
 TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
