@@ -14,7 +14,7 @@ release notes).
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
   80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
-  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `tests/test_report.py`, the child 6 section of
+  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `tests/test_report.py`, the child 6 section of
   `twin/PORTING.md`, and DEC-681 to DEC-688. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
@@ -49,6 +49,14 @@ release notes).
   - where the hours go in that year (child 1's facility states, `hours.png`): the cell grows forests 56 % of the
     year, the hand-run furnace 10 %, and the furnace stands closed outside people's hours 62 %. The cell's largest
     loss after its ready day is waiting for a person after a fault (887 h); child 1's furnace logs no faults;
+  - a what-if on that wait (`whatif_remote_reset.py`: child 1's `remote_reset` switched on as a case at run time,
+    the Sobol cell through child 5's bench, 12 seeds, paired with the comparison's Sobol rows; seed 0's baseline
+    rerun by the same path matches the CLI row exactly): an on-call person who resets faults remotely cuts the
+    wait from 906 to 583 h and adds 5.5 % to the tested forests (2 to 8 % by seed) for 25 more person hours a
+    year; the rest of the wait is faults a person must clear in the lab, and being on call isn't priced;
+  - child 4's own 140-run grid on child 2's truth (d42b1c6, 8 policies, 12 seeds) agrees with the twin's
+    like-with-like arm: its sweeps leave the worst map (ln H error 1.95, coverage 65 %), qNIPV alone among the
+    best (0.68, 84 %) with a lower recommended recipe than the sweeps;
   - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
     inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
     never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
@@ -73,7 +81,8 @@ release notes).
   64f055d; none is in this branch's files.
 - **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
   and drop this run's twin rows; child 4 to match a sweep's runs by index, child 5 or PR 70 to add jitter to the
-  sparse GP's inducing points; try child 1's on-call remote reset (`remote_reset`) on the cell's fault waits; ask Rob whether the
+  sparse GP's inducing points; operations to weigh a person on call for remote resets (about 5 % more tested
+  forests in the what-if, against an on-call cost the twin doesn't price); ask Rob whether the
   group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
 - **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
 
