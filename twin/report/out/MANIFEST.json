@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T00:33:07Z",
-  "git_commit": "faef80675b5734079234afa7ab95686ab8585cf6",
+  "generated_utc": "2026-12-13T00:35:42Z",
+  "git_commit": "10770c40f262fc4e40bc3d54ac3c665fd6c9aa57",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -531,8 +531,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 136344,
-      "sha256": "bd9245dd0cbfc843a9eafdb1475d7f6efbc32e290f627c22b88d35da92de83fc"
+      "bytes": 136362,
+      "sha256": "ebc2757c11477215474e43d7616654a78bd3357fdcd96fa99d88b6bce256dce5"
     },
     {
       "path": "tables.md",
