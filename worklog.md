@@ -13,8 +13,8 @@ release notes).
   [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
-  80 rows, 7 figures and the video), the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-684. Commits from
-  dc0acde to 396cea4 and the provenance commit after it.
+  80 rows, 7 figures and the video), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681
+  to DEC-685. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at d7ca050), but the cell costs more a year ($145k against $65k at midpoints);
@@ -27,16 +27,24 @@ release notes).
     (fixed in fe67d06, arm rerun);
   - the first video's counters showed forests of 50 µm or more beside coupons tested from 20 µm, so tested ran above
     grown in year one. Re-cut and re-uploaded unlisted (youtu.be/GZnuMW4sE18); the first upload can't be deleted with
-    the upload token and is no longer linked.
+    the upload token and is no longer linked;
+  - by hand, child 1's own summary (08cf708, a stub that indents half and picks each recipe at once) grows 742 times
+    and tests 371 a year; the stand-in grows about 506 times and tests 254, because the furnace waits while a person
+    plans each sweep, and child 4's policy on child 1's engine gives about the same (one format-test row: about 490
+    and 245 per operating year).
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
-  is uniform on 60 to 100 (child 1 uses a triangle with mode 80). Bigger choices are DEC-681 to DEC-684.
+  is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
+  table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's
+  decade grid the sparse-GP qNIPV-then-EI arm takes the autonomous lab's column, since the exact-GP arm runs on ORC
+  for one year only).
 - **Unsure / blocked:** whether Rob's furnace sets water (DEC-681); child 3's 510 tested a year by hand comes from
   child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
   about 245, close to the 254 here); child 2's truth (maxima of 9.8 to 12.1 mm) is not
   compared yet; child 5's twin-engine rows and the ORC grid haven't run, so every number is preliminary; the sweep
   class breaks ties toward the lowest level. `check_all.py` fails 11 checks, the same 11 as on `claude/video-v3`
-  (BOM traces for MC9 to MC30, stale CAD and strategy manifests); none is in this branch's files.
-- **Next:** when child 5's twin rows land, read them in `compare.py` and rerun the figures; ask Rob whether the
+  at 8e7774d (stale CAD, operations and strategy manifests); none is in this branch's files.
+- **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
+  (format-tested on four one-seed runner rows); ask Rob whether the
   group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
 - **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
 
