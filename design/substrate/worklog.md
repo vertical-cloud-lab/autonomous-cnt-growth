@@ -45,13 +45,15 @@ quoted in `decisions/decisions.csv`).
   - `python bom/rollup.py`, then `python bom/rollup.py --check`
   - `python .claude/skills/bom-and-sourcing/scripts/bom_check.py design/substrate/bom.csv --model-parts design/substrate/cad/out/parts.txt`
   - `python design/substrate/throughput.py`; `python design/substrate/coupon/trade.py`; `python design/substrate/figs/coupon_trade.py`
-- **Self-check:** `check_all.py` run as one process passed 55 min without finishing (growth's CAD check alone
-  takes 18 min), so its lanes were also run with the same commands in parallel, as the robotics run did. Pass:
-  trace (two warnings on SQ-72 and SQ-73 predate this run), BOM roll-up, the instrument BOM and 8 subsystem
-  BOMs, the CAD checks of all six models (substrate 12 of 12 at HEAD), in-situ assembly, interfaces (6 pass,
-  8 open, 0 unexpected), vendors, safety calculations, bibliography, 82 control tests, memo quotes, and 22 of 24
-  manifests. The two stale manifests (`design/integrated/out`, `design/robotics/out`) predate this run: their
-  sources changed in PR 57 and in the robot-cell run. Growth's assembly check: see the PR report.
+- **Self-check:** `check_all.py`, run once over the hub branch (65 min, with the slow lanes also run in parallel):
+  44 of 55 checks pass. These include the trace (two warnings on SQ-72 and SQ-73 predate this run), the BOM
+  roll-up, all 9 BOMs, the CAD checks of all six models (substrate 12 of 12), the in-situ assembly, interfaces
+  (6 pass, 8 open, 0 unexpected), vendors, safety calculations, the bibliography, 82 control tests, memo quotes
+  and the new `design/substrate/cad/out` manifest. None of the 11 failures comes from this run: growth's
+  assembly replay (the DAQ screws and a hex key hit the DAQ in step 3, also reported by the robotics run) and
+  10 of 30 manifests made stale by other runs' source changes (`cad/library` threads and marks, ping E's
+  mechanical BOM, the robot cell's code, PR 57). A first single-process attempt hit a 55 min timeout with its
+  output buffered; the rerun used `python3 -u`.
 - **Visuals:** the concept clip (43 s, unlisted, W8GmTF9kDoo) and the figure clip (16 s, unlisted, 4UJl51RczyE);
   IDs and narration lines in `V4-HANDOFF.md`.
 - **Next:** the same as below, plus the vendor drawings the Telemark and Lesker drafts ask for (the pocket's

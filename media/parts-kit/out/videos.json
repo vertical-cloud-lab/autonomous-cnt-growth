@@ -68,5 +68,14 @@
   "source": "out/metrology/metrology.mp4 (not committed)",
   "bom_commit": "f7636cc",
   "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "marks_clip": {
+  "id": "c7hM7PXaPX8",
+  "url": "https://youtu.be/c7hM7PXaPX8",
+  "privacy": "unlisted",
+  "title": "Threads and makers' marks on the CNT growth instrument's library parts (render)",
+  "seconds": 34.0,
+  "source": "out/marks/marks_clip.mp4 (not committed); contact sheet out/marks/contact_sheet.jpg, steps out/marks/steps.json",
+  "rendered_in": "claude/video-v3-g-kit at 671ef50 with media/parts-kit/marks_clip.py not yet committed; the script was committed unchanged in c57ed82"
  }
 }
