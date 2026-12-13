@@ -4,10 +4,12 @@
     python twin/policy_loop.py --arms <arms> --seeds 0-11 --runs 140 --workers 4 --out /tmp/policy_runs
     python twin/figures/policies_regret.py /tmp/policy_runs [out_dir]   # -> twin/out/policies/
 
-Reads the per-campaign JSON files of policy_loop.py's grid mode, writes one aggregate JSON and CSV (every curve,
-every seed, the seeds and versions of each row) and two figures in the doumont-figures style: a dot plot of every
-arm at the last checkpoint (true height of the recommended recipe as a share of the true maximum; held-out RMSE of
-ln(H + 1)) and the curves of a few arms against runs. Medians over seeds, with each seed shown.
+Reads the per-campaign JSON files of policy_loop.py's grid mode and writes:
+  - every row (rows_<lab>_<runs>.jsonl), one aggregate JSON and CSV (every curve and seed), and a summary with the
+    runs to within 5, 10 and 20 % of the true maximum;
+  - three figures in the doumont-figures style: a dot plot of every arm at the last checkpoint (true height of the
+    recommended recipe as a share of the true maximum; held-out RMSE of ln(H + 1)), the curves of a few arms
+    against runs, and the trade-off between the two. Medians over seeds, with each seed or the quartiles shown.
 """
 from __future__ import annotations
 
@@ -289,6 +291,9 @@ def main(d, out=None):
     lab = labs[0]
     OUT.mkdir(parents=True, exist_ok=True)
     tag = f"{lab}_{n_runs}"
+    with open(OUT / f"rows_{tag}.jsonl", "w") as fh:      # every campaign as it was written, one per line
+        for r in sorted(rows, key=lambda r: (r["policy"], r["seed"])):
+            fh.write(json.dumps(r, default=str, sort_keys=True) + "\n")
     (OUT / f"prelim_{tag}.json").write_text(json.dumps(agg, indent=0, default=str))
     with open(OUT / f"prelim_{tag}.csv", "w", newline="") as fh:
         w = csv.writer(fh)
