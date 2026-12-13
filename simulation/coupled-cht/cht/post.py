@@ -217,13 +217,18 @@ def wallheat(case: Path, region: str):
 
 
 def probe_history(case: Path, region: str, name: str, field="T"):
+    """Probe rows in time order. A restart supersedes what an earlier run wrote from its start time on: when a row's
+    time does not advance, earlier rows at or after that time are dropped (a killed run's leftovers, or a file
+    appended to by a rerun)."""
     rows = []
     for f in sorted((case / "postProcessing" / name / region).glob(f"*/{field}"), key=lambda p: float(p.parent.name)):
         for line in f.read_text().splitlines():
             if line.startswith("#") or not line.strip():
                 continue
-            w = line.split()
-            rows.append([float(x) for x in w])
+            w = [float(x) for x in line.split()]
+            while rows and rows[-1][0] >= w[0]:
+                rows.pop()
+            rows.append(w)
     return np.array(rows)
 
 

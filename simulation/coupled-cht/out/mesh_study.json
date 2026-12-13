@@ -23,10 +23,23 @@
     0.248,
     1.207
    ]
+  },
+  {
+   "level": "medium",
+   "case": "byua_950_medium_bare3",
+   "cells": 731172,
+   "iterations": "1500",
+   "last_200_it_change_K": [
+    -0.101,
+    -0.354,
+    -0.165,
+    -0.078
+   ]
   }
  ],
  "refinement_ratios": [
-  1.321
+  1.321,
+  1.326
  ],
  "gci_note": "index on the finest mesh's value, in the quantity's unit: Celik 2008 with three meshes (observed order capped at 2), else 3 |difference| / (r^2 - 1)",
  "rows": [
@@ -34,101 +47,111 @@
    "quantity": "heater power, W",
    "xcoarse": 128.52,
    "coarse": 130.18,
-   "finest_minus_next": 1.66,
-   "observed_order": null,
-   "extrapolated": null,
-   "gci_finest": 6.68,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "medium": 130.19,
+   "finest_minus_next": 0.01,
+   "observed_order": 18.36,
+   "extrapolated": 130.19,
+   "gci_finest": 0.02,
+   "method": "Celik 2008, three grids, monotone"
   },
   {
    "quantity": "coupon center, C",
    "xcoarse": 769.8,
    "coarse": 778.6,
-   "finest_minus_next": 8.8,
-   "observed_order": null,
-   "extrapolated": null,
-   "gci_finest": 35.43,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "medium": 779.8,
+   "finest_minus_next": 1.2,
+   "observed_order": 7.17,
+   "extrapolated": 779.98,
+   "gci_finest": 1.98,
+   "method": "Celik 2008, three grids, monotone"
   },
   {
    "quantity": "coupon coldest, C",
    "xcoarse": 712.1,
    "coarse": 719.8,
-   "finest_minus_next": 7.7,
+   "medium": 717.2,
+   "finest_minus_next": -2.6,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 31.01,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 10.29,
+   "method": "not converging monotonically (sign change): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "coupon hottest, C",
    "xcoarse": 771.1,
    "coarse": 779.5,
-   "finest_minus_next": 8.4,
-   "observed_order": null,
-   "extrapolated": null,
-   "gci_finest": 33.82,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "medium": 779.9,
+   "finest_minus_next": 0.4,
+   "observed_order": 10.94,
+   "extrapolated": 779.92,
+   "gci_finest": 0.66,
+   "method": "Celik 2008, three grids, monotone"
   },
   {
    "quantity": "coupon coldest to hottest, K",
    "xcoarse": 58.9,
    "coarse": 59.7,
-   "finest_minus_next": 0.8,
+   "medium": 62.7,
+   "finest_minus_next": 3.0,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 3.22,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 11.87,
+   "method": "not converging monotonically (change grows with refinement): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "square within +-5 K, mm",
    "xcoarse": 8.0,
    "coarse": 8.0,
-   "finest_minus_next": 0.0,
+   "medium": 10.0,
+   "finest_minus_next": 2.0,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 0.0,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 7.91,
+   "method": "not converging monotonically (equal values): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "square within +-10 K, mm",
    "xcoarse": 12.0,
    "coarse": 12.0,
-   "finest_minus_next": 0.0,
+   "medium": 13.0,
+   "finest_minus_next": 1.0,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 0.0,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 3.96,
+   "method": "not converging monotonically (equal values): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "viewport glass hottest, C",
    "xcoarse": 59.7,
    "coarse": 58.3,
-   "finest_minus_next": -1.4,
+   "medium": 56.8,
+   "finest_minus_next": -1.5,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 5.64,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 5.93,
+   "method": "not converging monotonically (change grows with refinement): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "PEEK connector hottest, C",
    "xcoarse": 65.3,
    "coarse": 65.6,
-   "finest_minus_next": 0.3,
+   "medium": 71.5,
+   "finest_minus_next": 5.9,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 1.21,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 23.34,
+   "method": "not converging monotonically (change grows with refinement): two-grid, p = 2 assumed, Fs = 3"
   },
   {
    "quantity": "hotter KF ring, C",
    "xcoarse": 33.8,
    "coarse": 32.7,
-   "finest_minus_next": -1.1,
+   "medium": 33.0,
+   "finest_minus_next": 0.3,
    "observed_order": null,
    "extrapolated": null,
-   "gci_finest": 4.43,
-   "method": "two-grid, p = 2 assumed, Fs = 3"
+   "gci_finest": 1.19,
+   "method": "not converging monotonically (sign change): two-grid, p = 2 assumed, Fs = 3"
   }
  ]
 }

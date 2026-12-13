@@ -19,7 +19,8 @@ Responses per case (out/cht/<case>.json from cht/post.py, out/chem/<case>.json f
   chem_heat_W              heat the gas reactions release (+) or take up (-) in the cell
   glass_max_C, glass_dT_K  the viewport glass's hottest point, and its hottest minus coldest (what sets its stress,
                            about 0.19 MPa per K in run 1's model; the steady single model understates it, see README)
-  peek_max_C, kf_ring_max_C   the PEEK connector, the hotter KF ring
+  peek_max_C, kf_ring_max_C, coupling_max_C   the PEEK connector, the hotter KF ring, and the inlet's QF40XVC100
+                           coupling around the quartz tube (FKM O-ring, 204 C continuous)
 Coded factors are -1 / +1 at doe/design.py's LEVELS. The 8-run fraction is resolution III: each main effect is
 aliased with two-factor interactions (D = AB, E = AC, F = BC, G = ABC), so an effect is the factor's or its alias's.
 """
@@ -44,7 +45,7 @@ FACTOR_LABEL = {"T_set_C": "heater set point", "sccm": "total flow", "x_C2H4": "
                 "ar_share": "Ar share of the rest", "h2o_ppm": "water", "T_inlet": "preheat"}
 RESPONSES = ["coupon_range_K", "zone5_mm", "zone10_mm", "zone20_mm", "coupon_center_C", "heater_W", "tau_cell_s",
              "tau_hot_s", "c2h2_ppm", "alkyne_C_ppm", "c2h6_ppm", "ch4_ppm", "chem_heat_W", "glass_max_C",
-             "glass_dT_K", "peek_max_C", "kf_ring_max_C"]
+             "glass_dT_K", "peek_max_C", "kf_ring_max_C", "coupling_max_C"]
 
 
 def factors_of(spec: dict) -> dict:
@@ -69,6 +70,7 @@ def responses(cht: dict, chem: dict | None) -> dict:
              glass_max_C=parts.get("VP_GLASS", {}).get("max_C"), peek_max_C=parts.get("CONNECTOR", {}).get("max_C"),
              glass_dT_K=(round(parts["VP_GLASS"]["max_C"] - parts["VP_GLASS"]["min_C"], 2)
                          if "VP_GLASS" in parts else None),
+             coupling_max_C=parts.get("IN_COUPLING", {}).get("max_C"),
              kf_ring_max_C=max(parts.get("IN_KFRING", {}).get("max_C", 0), parts.get("EX_KFRING", {}).get("max_C", 0)))
     if chem:
         X = chem.get("X_after_tube") or {}
