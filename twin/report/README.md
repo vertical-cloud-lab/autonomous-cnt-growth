@@ -5,6 +5,22 @@
 > integrated twin (child 5's engine with children 1, 2 and 4's modules, four arms, 12 seeds) ran here too and has its
 > own section. The ORC grid hasn't run. Every figure says so in its gray tag.
 
+## In short
+
+- The cell tests 14 times as many forests as a hand-run tube furnace in the stand-ins' second year, and 18 times in
+  the twin's first year, at about $40 a tested forest against $255 to $267 with capital. It costs more each year
+  ($145k against $65k in the stand-ins' second year, with capital).
+- In the twin the cell grows forests 56 % of the year and the furnace 10 %; the furnace stands closed outside working
+  hours 62 % of the year. The rest of the gap is more forests per growing hour and testing every forest.
+- After a year the cell's model misses held-out recipes by 51 % (stand-ins, furnace recipes) to 64 % (twin, all
+  inputs), the hand-run lab's by 155 % to 528 %. Run by the cell's policy, the hand-run lab's model does about as well
+  in the first year, so most of that gap is how recipes are chosen.
+- Which lab finds the tallest forest first depends on the truth. On the stand-in truth a furnace with a bubbler gets
+  within 5 % sooner than the cell's optimizer. On child 2's truth a single-zone furnace with a bubbler tops out near
+  85 % of the maximum, and in the twin's first year the cell's best recipe is already ahead (65 % against 30 %).
+- Open: the twin covers one year, with a sparse-GP stand-in for the cell's exact-GP policy; child 1's furnace has no
+  faults; two bugs (a sparse-GP fit, and child 4's sweeps in the cell) are described below for children 4 and 5.
+
 ## What is compared
 
 - The autonomous lab is the proposed cell. It is ready on a day drawn from 60 to 100, then runs day and night at the
