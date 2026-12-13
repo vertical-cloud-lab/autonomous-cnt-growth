@@ -312,3 +312,18 @@ def test_truth2_lab_runs_child2_truth_hidden():
         recs = lab.run(np.array([p["recipe"] for p in props]), indent=np.array([p["indent"] for p in props]))
         hist += [dict(u=p["u"], rec=r) for p, r in zip(props, recs)]
     assert len(hist) == 9 and sum(r["rec"] is not None for r in hist) >= 7
+
+
+@pytest.mark.parametrize("arm", ["qlognei", "mf_qnipv", "hybrid_ucb"])
+def test_no_refit_when_nothing_new_landed(arm):
+    """Child 1's facility asks again before the next result lands: the second call keeps the fitted model (no new
+    fit seed drawn) and still proposes new runs (the first call's runs are pending)."""
+    pol, hist, _ = _campaign(arm, decisions=8, batch=3)
+    fits = lambda: sum(1 for k, purpose, s in pol.seed_log if purpose in ("fit", "nn"))
+    budget = dict(n=2, fidelities=["insitu", "indent"])
+    a = pol.propose(hist, budget)
+    n1 = fits()
+    b = pol.propose(hist, budget)
+    assert fits() == n1, "refit without new data"
+    ua, ub = np.array([r["u"] for r in a]), np.array([r["u"] for r in b])
+    assert len(b) == 2 and not any(np.allclose(x, y) for x in ub for y in ua)

@@ -480,6 +480,17 @@ def _sampler(n, seed):
     return SobolQMCNormalSampler(sample_shape=torch.Size([n]), seed=seed)
 
 
+def data_key(*arrays):
+    """A cheap fingerprint of append-only data (length and last rows of each array): equal keys mean nothing new
+    has landed, so a policy can keep its fitted model instead of refitting (child 1's facility often asks again
+    before the next result lands)."""
+    out = []
+    for A in arrays:
+        A = np.asarray(A)
+        out += [A.shape, A[-8:].tobytes()]
+    return tuple(out)
+
+
 def greedy_runs(acqf, Xs, B, chunk=128, pending=None):
     """Pick B candidate runs one at a time; each run is the q-batch of its three stripes, and the picked runs'
     stripes (and the stripes of runs still in flight, ``pending``) are pending points for the next pick
@@ -521,10 +532,14 @@ class GPArm(Policy):
     # the model
     def fit(self):
         U, y = self.data.height()
+        key = data_key(U, y)
+        if key == getattr(self, "_fit_key", None):
+            return self.sur                       # nothing new since the last fit: same data, same model
         refit = len(y) >= self.REFIT_GROW * self._fit_n or self._fit_n == 0
         if refit:
             self._fit_n = len(y)
         self.sur.fit(U, y, self.tseed("fit"), refit=refit)
+        self._fit_key = key
         return self.sur
 
     def predict(self, U):
@@ -747,7 +762,11 @@ class HybridArm(GPArm):
 
     def fit(self):
         U, y = self.data.height()
+        key = data_key(U, y)
+        if key == getattr(self, "_fit_key", None):
+            return self.sur
         self.sur.fit(U, y, self.tseed("nn"))
+        self._fit_key = key
         return self.sur
 
     def _propose(self, n, kind=None, extra_pending=None):
@@ -781,7 +800,11 @@ class MFQNIPV(GPArm):
     def fit(self):
         Ue, ye = self.data.get("Uend"), self.data.get("yend")
         UE, yE = self.data.get("UE"), self.data.get("yE")
+        key = data_key(Ue, ye, UE, yE)
+        if key == getattr(self, "_fit_key", None):
+            return self.two
         self.two.fit(Ue, ye, UE, yE, self.tseed("fit"))
+        self._fit_key = key
         return self.two
 
     def predict(self, U):
