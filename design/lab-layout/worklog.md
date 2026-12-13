@@ -44,7 +44,11 @@ Newest at the top. This folder keeps its own log: ping F was scoped to `design/l
     now drawn by one process, and the lab's labeler keeps a label on its side out to 250 px before it moves it.
     `check_frames.py` checks every frame for this pattern. It first flagged one S3 frame; by eye, that was the robot
     turning in place under a label that stayed put (400 to 550 changed pixels at its scale, where the old alternating
-    labels changed about 3,600), so its threshold is 600.
+    labels changed about 3,600), so its threshold is 600. On all nine clips it then finds one frame in 6,108: in
+    S2's MuJoCo clip (frame 575) two labels sit about 30 px off for one frame and come back, where the arm's label
+    crowds them. A re-run of those frames with a logging labeler showed labels pushed by other labels' boxes, not
+    only by anchor dots, so holding a label over a dot would not remove it; the clip went up with that frame.
+  - All nine clips are uploaded unlisted (IDs in `out/cell/videos.json` and `V4-HANDOFF.md`).
   - All nine planted faults fail as they should on the lab plan, the parts-kit run's two dock faults included (pads
     4.6 mm off their contacts when the robot stops 10 mm short; 182.5 mm off with the charger drawn centered).
   - Ping A's `report.py` stopped on one lab route: the waste-bin trip's two ends are within reach, so `routes.py`
