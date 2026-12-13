@@ -88,7 +88,7 @@ year.
 ## The integrated twin's first year
 
 Child 5's twin engine runs child 4's policies on child 1's facility and child 2's truth. Its `initial_twin` rows
-weren't pushed by 03:00 UTC, so four arms ran here, one year and 12 seeds each, with child 5's own command and
+weren't pushed by 03:30 UTC, so four arms ran here, one year and 12 seeds each, with child 5's own command and
 numerical pin at `db56787` (DEC-686; rows in [`out/twin/rows/`](out/twin/rows/)). The arms are the cell with the
 sparse-GP qNIPV-then-EI policy, the hand-run lab with child 4's weekly sweeps, the cell on Sobol recipes as a
 reference and, for like with like, the hand-run lab run by the cell's policy (DEC-688). Both labs are ready on a day
