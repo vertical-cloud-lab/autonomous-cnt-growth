@@ -14,8 +14,9 @@ them to "Autonomous CNT growth instrument: design progression" is by hand):
 
 **From the first complete cut to the final:** child 3's ten-year cost result added to the twin section (one
 card and one sentence, 22 s); "faults wait for staffed hours", which Whisper heard as "false wait", now reads
-"anything that goes wrong waits for staffed hours"; the closing card's last frame, which the first cut's mux
-dropped, is back; the description links the twin animation.
+"anything that goes wrong waits for staffed hours"; in the first cut one pair of beats overlapped by a frame,
+so from 2:22 the picture ran one frame (20 ms) behind the narration, and its mux dropped the closing card's
+last two frames: beats now end exactly where the next begins; the description links the twin animation.
 
 Nothing shown is built, ordered or approved. Every frame carries a REAL, RENDER or SIMULATED tag; the twin
 section is also marked PRELIMINARY.

@@ -61,7 +61,8 @@ rebased onto `claude/video-v3` and fast-forwarded into it for each push.
   beats came back word for word from Whisper; cringe-filter lint on the new lines: 0 findings.
 - 05:51 to 05:54: the frame count showed 2 frames more than the time line. Cause: each beat's first and last
   frame were rounded separately, so two pairs of beats overlapped by a frame and the picture ran up to 40 ms
-  behind the speech (the first cut had the same kind of slip, hidden by `-shortest` dropping the last frame).
+  behind the speech (the first cut had one such overlap, at 2:22, so its picture ran 20 ms behind from there; `-shortest` then
+  dropped its last two frames, which is why it showed one frame short rather than one over).
   Each beat now ends where the next starts, and the mux pads the narration and cuts at the planned length.
 - 05:54 to 05:58: final checks: flicker check passes (55,026 frames; 0 of 44 A-B-A events reach 5 blocks);
   every frame passes (55,026 of 55,026, audio and picture both 1,100.52 s, no black, blank or over-long frozen
