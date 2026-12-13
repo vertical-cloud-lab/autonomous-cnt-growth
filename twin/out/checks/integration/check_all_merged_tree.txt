@@ -1,0 +1,28 @@
+check_all on the merged tree (video-v3 b31c665 + PRs 75, 76, 78, 74, this stack at 67c99fa, 73), 2026-12-13:
+| CAD checks: growth | skipped (no CadQuery environment) | 0.0 |
+| CAD checks: in-situ | skipped (no CadQuery environment) | 0.0 |
+| CAD checks: mechanical | skipped (no CadQuery environment) | 0.0 |
+| CAD checks: robotics | skipped (no CadQuery environment) | 0.0 |
+| CAD checks: safety | skipped (no CadQuery environment) | 0.0 |
+| CAD checks: substrate | skipped (no CadQuery environment) | 0.0 |
+| interfaces between subsystems | skipped (no CadQuery environment) | 0.0 |
+| control: cntctl tests | skipped (pytest, jsonschema or event-model missing) | 0.0 |
+| manifest: design/integrated/out | FAIL | 0.4 |
+| manifest: operations/out | FAIL | 0.2 |
+| manifest: proposal/strategy/out | FAIL | 0.2 |
+| manifest: twin/data/literature | pass | 0.1 |
+| manifest: twin/econ_out | pass | 0.2 |
+| manifest: twin/figures/out | pass | 0.2 |
+| manifest: twin/out/battery | pass | 0.2 |
+| manifest: twin/out/policies | pass | 0.2 |
+| manifest: twin/out/records | pass | 0.2 |
+| manifest: twin/out/throughput | pass | 0.2 |
+| manifest: twin/out/truth | pass | 0.3 |
+| manifest: twin/report/out | pass | 0.3 |
+exit 1
+
+check_all on claude/video-v3 (b31c665) alone:
+| manifest: design/integrated/out | FAIL | 0.4 |
+| manifest: operations/out | FAIL | 0.2 |
+| manifest: proposal/strategy/out | FAIL | 0.2 |
+exit 1

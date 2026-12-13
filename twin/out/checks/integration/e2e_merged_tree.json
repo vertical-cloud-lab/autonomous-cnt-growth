@@ -1,0 +1,215 @@
+{
+ "tree": "675ec16 Merge remote-tracking branch 'origin/claude/twin-compare' into HEAD",
+ "code": {
+  "commit": "675ec16d39042c18dc45142ba3ae49e3d1b1fcf4",
+  "code_tree": "ee5c3f4d5da1b3c9",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "steps": {
+  "proposed+sobol 1y: facility, truth, policy, econ": {
+   "ok": true,
+   "cpu_s": 15.1,
+   "ready_day": 90.83,
+   "results": 4332,
+   "window_1y": {
+    "results": 4332,
+    "forests_grown": 4179,
+    "forests_tested": 4179
+   },
+   "econ_1y": {
+    "totals_usd": {
+     "consumables": [
+      25812,
+      44825,
+      69809
+     ],
+     "running": [
+      13036,
+      23997,
+      35816
+     ],
+     "labor": [
+      21484,
+      25231,
+      32748
+     ],
+     "capital": [
+      43945,
+      56608,
+      69272
+     ]
+    },
+    "total_usd": [
+     104277,
+     150662,
+     207645
+    ],
+    "per_tested_usd": {
+     "consumables": [
+      6,
+      11,
+      17
+     ],
+     "running": [
+      3,
+      6,
+      9
+     ],
+     "labor": [
+      5,
+      6,
+      8
+     ],
+     "capital": [
+      11,
+      14,
+      17
+     ]
+    },
+    "lines": 69,
+    "tested": 4179.0,
+    "gra_fte": 0.139
+   }
+  },
+  "conventional+conventional 1y: facility, truth, econ": {
+   "ok": true,
+   "cpu_s": 1.4,
+   "ready_day": 90.83,
+   "results": 554,
+   "window_1y": {
+    "results": 554,
+    "forests_grown": 554,
+    "forests_tested": 193
+   },
+   "econ_1y": {
+    "totals_usd": {
+     "consumables": [
+      4343,
+      7704,
+      12136
+     ],
+     "running": [
+      6100,
+      14209,
+      26831
+     ],
+     "labor": [
+      40741,
+      43201,
+      54306
+     ],
+     "capital": [
+      1772,
+      2272,
+      3273
+     ]
+    },
+    "total_usd": [
+     52957,
+     67386,
+     96546
+    ],
+    "per_tested_usd": {
+     "consumables": [
+      23,
+      40,
+      63
+     ],
+     "running": [
+      32,
+      74,
+      139
+     ],
+     "labor": [
+      211,
+      224,
+      281
+     ],
+     "capital": [
+      9,
+      12,
+      17
+     ]
+    },
+    "lines": 30,
+    "tested": 193.0,
+    "gra_fte": 0.973
+   }
+  },
+  "proposed+sparse_qnipv-w24 1y: facility, truth, daily plan, econ": {
+   "ok": true,
+   "cpu_s": 150.6,
+   "ready_day": 90.83,
+   "results": 4255,
+   "window_1y": {
+    "results": 4255,
+    "forests_grown": 4069,
+    "forests_tested": 4069
+   },
+   "econ_1y": {
+    "totals_usd": {
+     "consumables": [
+      26135,
+      45231,
+      70248
+     ],
+     "running": [
+      13098,
+      24072,
+      35909
+     ],
+     "labor": [
+      21644,
+      25445,
+      33085
+     ],
+     "capital": [
+      43945,
+      56608,
+      69272
+     ]
+    },
+    "total_usd": [
+     104822,
+     151356,
+     208514
+    ],
+    "per_tested_usd": {
+     "consumables": [
+      6,
+      11,
+      17
+     ],
+     "running": [
+      3,
+      6,
+      9
+     ],
+     "labor": [
+      5,
+      6,
+      8
+     ],
+     "capital": [
+      11,
+      14,
+      17
+     ]
+    },
+    "lines": 69,
+    "tested": 4069.0,
+    "gra_fte": 0.139
+   }
+  },
+  "bench row proposed+qnipv-w24 110 d (exact GP, daily plan, scored)": {
+   "ok": true,
+   "cpu_s": 188.9,
+   "run_id": "twin_proposed+qnipv-w24_s0_110d",
+   "n_fits": 30,
+   "row_sha256": "d7ae90d56203e8eb88a2963a141a45d8573b8c3ae46a033aed3c7b45015f3704",
+   "engine_module": "twin.campaign + twin.facility (child 1), twin.policies (child 4), twin.truth.Truth (child 2)"
+  }
+ }
+}
