@@ -31,6 +31,37 @@ add them to the playlist "Autonomous CNT growth instrument: design progression".
 
 The MP4s are not committed (they are on YouTube); each clip's contact sheet and `steps.json` (every line on screen, its source and its time) are.
 
+## Threads and markings
+
+[`out/marks/marks_still.png`](out/marks/marks_still.png) (1920 x 1080, RENDER) is one still for scene 21: three
+threads and three makers' marks, drawn from the library's own reconstructions with no vendor CAD. Its record, with
+the parts and the checks, is [`out/marks/marks_still.json`](out/marks/marks_still.json).
+
+| Panel | Part | What it shows |
+|---|---|---|
+| M5 x 0.8 screw thread | McMaster-Carr 91292A125 | the helical M5 thread, with its run-out under the head |
+| 1/4-28 CF bolt and nut | Kurt J. Lesker HBS25028138 | the bolt, its nut and two washers, made up as on a 2.75 in. CF flange; the thread runs along the shank |
+| 7/16-20 nut, cut open | Swagelok SS-400-3 | one nut of the union tee cut on its center plane: the nut's and the body's threads in section |
+| Alicat logo | Alicat MC-1SLPM-D-DB9M | the red Alicat mark and "SCIENTIFIC" on the face plate |
+| MiR charger wordmark | MiR Charge 48V | the gray MiR wordmark on the charger's front |
+| MTI furnace labels | MTI OTF-1200X-S | the DANGER and WARNING labels, MTI's badge and the OTF-1200X letters |
+
+The fidelity gates of issue 48 (mating features within 0.025 mm, surface within 0.1 mm on mating faces) were re-run
+on all 113 parts with a cached maker's file:
+
+| Status | Issue 48 | Now |
+|---|---|---|
+| pass | 32 | 54 |
+| explained (a written exception) | 32 | 10 |
+| FAIL | 49 | 49 (the same parts, for misses other than threads or lettering) |
+
+All 22 changes are explained to pass. Of the 22 parts excused for threads, 20 pass; 91292A126 keeps a narrow
+exception for mesh triangles in McMaster's file, and SS-400-3 stays explained because Swagelok's file draws no
+thread to match. Of the 5 excused for lettering, 2 pass (the DANGER sign 7592T663 and the Accu-Glass 100791);
+100201 keeps only its slit exception, and the Thorlabs breadboards MB3030/M and MB3060/M keep an exception only on
+the THORLABS logo's 24 small arcs (the part numbers are fully checked). Threads are drawn on 38 parts and makers'
+marks on 14; the default builds are unchanged, so assemblies stay light.
+
 ## Numbers and where each comes from
 
 | Number | Value | Source file |
@@ -48,24 +79,26 @@ The MP4s are not committed (they are on YouTube); each clip's contact sheet and 
 | S4 / S1 | 72.2 s (was 38.0 s), 44 s of it docking / 122.1 s (was 118.9 s), 8 s undocking | `design/robotics/cell/out/results.json` (`times`) |
 | Collision check, all four trips | 0 failing pairs; 45,728 positions, 381,668 distance queries; closest 2.3 mm (S1 to S3), 12.4 mm (S4) | same (`exact`) |
 | Planted faults | 9 of 9 caught, two of them new for the docking fix (`pads`: the robot stops 10 mm short, a pad 4.6 mm off its strip; `centered`: the charger back where it was, a pad 182.5 mm off) | `design/robotics/cell/out/planted_faults.json` and `checks.md` |
-| Thread-excused parts that now pass | 20 of 22 | `cad/library/standards/THREADS.md`; FIDELITY |
-| Lettering-excused parts that now pass | LETTERING | FIDELITY |
+| Thread-excused parts that now pass | 20 of 22 | `design/integrated/fidelity/vendor_vs_reconstruction.md`; `cad/library/standards/THREADS.md` |
+| Lettering-excused parts that now pass | 2 of 5 (the other 3 keep exceptions for a slit or the logo's arcs only) | `design/integrated/fidelity/vendor_vs_reconstruction.md`; `cad/library/standards/MARKINGS.md` |
+| Fidelity, all 113 cached parts | 54 pass, 10 explained, 49 FAIL (issue 48: 32, 32, 49) | `design/integrated/fidelity/vendor_vs_reconstruction.md` |
 
 ## Narration, one line per item
 
-- **Opening the kits:** "Here is every part we would buy: 309 lines from 34 vendors, each out of its box with its part number and the price in our parts list."
-- **Growth kit:** "The growth module is 125 lines, about 50 to 60 thousand dollars: the furnace, the vacuum hardware, the gas controllers and valves."
-- **Robot cell kit:** "The robot cell is the biggest line: the mobile base and arm, still a placeholder price until a distributor quotes it."
-- **Closing card:** "Altogether the bought parts come to 264 to 383 thousand dollars; the shop-made parts and services add the rest of the parts list."
-- **Docking clip:** "In version three the robot stopped 13 millimeters short of its charger. That number was typed in, not checked. Now the stop comes from MiR's own rule: the four pads under the robot rest on the charger's four contacts, with five millimeters to spare, and two at the worst docking error MiR quotes."
-- **S4:** "Docking takes the 44 seconds MiR documents, so the trip back to the charger now takes 72 seconds."
-- **Threads and lettering:** "In version three, 27 of the parts checked against their makers' files were excused for threads or lettering. Now the screws, nuts and bolts carry real threads, and 20 of those 22 threaded parts match their maker's files with no excuse." 
+- Opening the kits: "Here is every part we would buy: 309 lines from 34 vendors, each out of its box with its part number and the price in our parts list."
+- Growth kit: "The growth module is 125 lines, about 50 to 60 thousand dollars: the furnace, the vacuum hardware, the gas controllers and valves."
+- Robot cell kit: "The robot cell is the biggest line: the mobile base and arm, still a placeholder price until a distributor quotes it."
+- Closing card: "Altogether the bought parts come to 264 to 383 thousand dollars; the shop-made parts and services add the rest of the parts list."
+- Docking clip: "In version three the robot stopped 13 millimeters short of its charger. That number was typed in, not checked. Now the stop comes from MiR's own rule: the four pads under the robot rest on the charger's four contacts, with five millimeters to spare, and two at the worst docking error MiR quotes."
+- S4: "Docking takes the 44 seconds MiR documents, so the trip back to the charger now takes 72 seconds."
+- Threads and lettering: "In version three, 27 of the parts we check against their makers' files were excused for threads or lettering. Now the screws, bolts and nuts carry real threads and the parts carry their makers' marks: 22 of those 27 match their maker's file with no excuse, and 54 of the 113 parts we check pass outright."
 
 ## Where they go in the v3 script
 
 - Scene 14 (`dock_cad`): replace with the new charging-spot clip, which ends on the top view of the pads.
 - Scene 15 (`checks`): the S4 numbers changed (72.2 s with MiR's 44 s docking; 45,728 checked positions).
-- Scene 21 (`fidelity`): use the new pass counts below; threads and lettering are no longer the usual excuse.
+- Scene 21 (`fidelity`): use the new counts (54 of 113 parts pass, was 32) and the still `out/marks/marks_still.png`;
+  threads and lettering are no longer the usual excuse.
 - Scene 22 (`modules`): the parts-kit full cut can sit before it, or each kit's clip after the scene that builds
   that subsystem.
 
