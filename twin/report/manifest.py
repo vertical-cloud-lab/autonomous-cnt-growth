@@ -55,8 +55,12 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
         twin = "twin" in p.relative_to(OUT).parts[:1]          # out/twin/: child 5's twin engine, run here
         if twin and p.parent.name == "rows":
             made = ("python -m twin.bench ids <run ids> --slice child6 (child6b: sparse-GP seed 12; child6c: Sobol), "
-                    "workers 3, portable pin, GitHub runner")
+                    "workers 3 (child6) and 1 (child6b, child6c), portable pin, GitHub runner")
             code = "claude/twin-repro db56787 (child 5's engine with children 1, 2 and 4's modules)"
+        elif twin and p.name.startswith("diag_sparse"):
+            made = ("PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <claude/twin-repro db56787> --mode "
+                    + p.stem.rsplit("_", 1)[-1] + " (a diagnostic of sparse-GP seed 1, not a result)")
+            code = "this commit; claude/twin-repro db56787"
         elif twin and p.parent.name == "fig":
             made, code = ("python twin/report/figures.py --summary twin/report/out/twin/summary.json "
                           "--fig twin/report/out/twin/fig", "this commit")

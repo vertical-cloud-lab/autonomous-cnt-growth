@@ -73,8 +73,7 @@ weren't pushed by 02:00 UTC, so three of its arms ran here, one year and 12 seed
 numerical pin at `db56787` (DEC-686; rows in [`out/twin/rows/`](out/twin/rows/)). The arms are the cell with the
 sparse-GP qNIPV-then-EI policy, the hand-run lab with child 4's weekly sweeps, and the cell on Sobol recipes as a
 reference. Both labs are ready on a day drawn from 60 to 100. Seed 1 of the sparse-GP arm failed at its first GP fit
-(the Cholesky of the inducing points' kernel matrix in `simulation/campaign/engine.py` fails at the seventh point), so
-that arm has seeds 0 and 2 to 12.
+(below), so that arm has seeds 0 and 2 to 12.
 
 | Measure | Autonomous lab (child 1's proposed case, sparse-GP policy) | Conventional lab (child 1's conventional case) |
 |---|---|---|
@@ -122,6 +121,19 @@ the runs carry the measured film thicknesses, so `Conventional._close_sweep`, wh
 exactly, finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted
 none, against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by their index
 would fix it (child 4).
+
+Why seed 1 failed ([`diag_sparse.py`](diag_sparse.py), a diagnostic run under child 5's pin). The first fit, on 7
+recipes, sets lengthscales below 1e-4 (on the unit cube) for T_s, x_C2H4 and f_He and 141 for Fe. The three Fe stripes
+of each run are then nearly the same inducing point, and the Cholesky of their kernel matrix fails despite its 1e-6
+jitter ([`out/twin/diag_sparse_s1_dump.json`](out/twin/diag_sparse_s1_dump.json)). Child 5's `twin/bench.py` already
+retries with 10, 100 and 1000 times the jitter, but only for the campaign engine's rows. With that retry seed 1 runs
+the year, needing it at 6 of its 11 fits. Every refit starts from the last one (`fit_hypers(..., warm=self.hyp)`), and
+through all 11 fits nine inputs keep the first fit's lengthscales; only t_g's moves. The best recipe it tests is one
+from day 70, at 34 % of the maximum, against a median 65 % for the other seeds. Its 4,799 tested forests still map the
+space well (model error 46 %) ([`out/twin/diag_sparse_s1_retry.json`](out/twin/diag_sparse_s1_retry.json)). So the
+retry gets the run past the failure and leaves the optimizer stuck. A floor on the lengthscales, or a refit that also
+tries a cold start, would address the cause. That row isn't used here, since it doesn't come from child 5's code as it
+stands.
 
 ## Child 5's initial grid (cross-check on the policy)
 

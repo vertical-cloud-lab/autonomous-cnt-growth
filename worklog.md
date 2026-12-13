@@ -47,6 +47,11 @@ release notes).
     inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
     never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
     `Conventional._close_sweep` matches runs to its baseline exactly (81 sweeps, none adopted; the arm is left out).
+  - why seed 1 fails (`twin/report/diag_sparse.py`, under child 5's pin): the first fit, on 7 recipes, sets
+    lengthscales below 1e-4 for T_s, x_C2H4 and f_He and 141 for Fe, so each run's three Fe stripes act as one
+    inducing point. Child 5's jitter retry (in `twin/bench.py`, for campaign-engine rows only) gets the row through
+    the year, but refits start from the last fit, nine inputs keep those lengthscales through all 11 fits, and the
+    best recipe stays the one from day 70 (34 % of the maximum, against a median 65 %);
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
   table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's
