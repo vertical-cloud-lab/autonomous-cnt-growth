@@ -24,7 +24,7 @@ INTRO = (
     "Rob Davis and Brian Jensen (BYU). Version 4 replaces v3 (https://www.youtube.com/watch?v=9ttOTTqbNMw) and "
     "answers its timestamped comments: it opens with the parts kit and the chamber build, puts the robot in a "
     "realistic lab with two benches and a fume hood, fixes the charger docking, adds close-ups, the coupons and "
-    "their catalyst, forests a year with what limits them, costs by category, and the NSF units. Every image is "
+    "their catalyst, forests a year with what limits them, costs by category, the NSF units, and a simulated comparison with a hand-run tube furnace. Every image is "
     "a render, a simulation or published data, tagged as such: nothing is built, ordered or approved, and many "
     "numbers are agent-proposed until Rob and Brian review them."
 )
