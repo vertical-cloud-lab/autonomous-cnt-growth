@@ -4,10 +4,16 @@ Sterling: to start the session, post the text between the two rules below as a c
 Begin the comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on purpose).
 Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
 
-**Size:** about {{TOTAL_ORC_H}} ORC core-hours of CPU work in all, no GPUs ({{TOTAL_RUNNER_H}} on the runner's cores;
-ORC's cores are taken as 1.5 times slower until the smoke job measures it). The table under "Expected hours" breaks
-it down. With 25 four-core jobs at once it is about {{WALL_25}} hours of wall time; the longest single row is
-{{LONGEST_H}} hours on ORC.
+**Size:** tier 1 is about {{TOTAL_ORC_H}} ORC core-hours of CPU work, no GPUs ({{TOTAL_RUNNER_H}} on the runner's
+cores; ORC's cores are taken as 1.5 times slower until the smoke job measures it). Tier 2, which Sterling may add,
+is {{TIER2_ORC_H}} more. The table under "Expected hours" breaks it down. With 25 four-core jobs at once, tier 1 takes
+about {{WALL_25}} hours of wall time, set by its longest single row ({{LONGEST_H}} hours on ORC).
+
+**Why ORC:** the twin's model-based arms decide about 4,000 times in a simulated year as written (the facility asks
+the policy after almost every result), and one decision costs 5 to 8 CPU-seconds for a sparse GP and 11 to 250 for an
+exact GP. With child 4's daily plan (a 24 h decision window, 16 runs a plan) the year's asks become 489 decisions and
+a plan costs about what one decision did, so a sparse-GP year takes about an hour and a decade about a day. The
+runner made the cheap arms' grid; the model-based arms' rows are this brief.
 
 **Sharing the session.** Two other briefs are waiting for ORC, and one session can carry all three, each in its own
 folder (CLAUDE.md, "BYU supercomputer"). The twin's jobs take longest, so submit them first, then the others:
@@ -30,7 +36,8 @@ keeps each plan in its own folder under `<run folder>/twin/`, with one worktree 
 
 0. **Check:** `ssh -O check orc`. Then the time limits: `sinfo -h -o "%P %l"` and
    `sacctmgr -nP show qos format=name,maxwall`. Report the longest `--time` a CPU job may ask for with no QOS set:
-   plan {{LONG_PLAN}} needs {{LONG_TIME}}.
+   plan {{LONG_PLAN}} needs {{LONG_TIME}}. If the limit is shorter, submit that plan with the limit anyway and say so:
+   rows are atomic, so a row longer than the limit never finishes, and the thread decides what to drop.
 1. **Setup** (login node; compute nodes have no internet): `bash <run folder>/repo/twin/orc/orc.sh setup`. It builds
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the
    versions. Then `conda activate cnt-twin && cd <run folder>/repo && python -m twin.repro env`: the pin must read
@@ -46,8 +53,11 @@ keeps each plan in its own folder under `<run folder>/twin/`, with one worktree 
    |---|---|---|---|---|---|
 {{PLAN_TABLE}}
 
-   Set no QOS (ORC chooses). `CONSTRAINT=zen3` asks for m12's AMD nodes if m8's Xeons are slow. If ORC's factor
-   from step 2 is above 2, say so before submitting the long plan: its rows may not fit the limit.
+   Tier 1 is orders 1 to 3; submit tier 2 (order 4 on) only if Sterling's comment asks for it. Set no QOS (ORC
+   chooses). `CONSTRAINT=zen3` asks for m12's AMD nodes if m8's Xeons are slow. If ORC's factor from step 2 is
+   above 2, say so before submitting the decade plans: their longest rows may not fit the limit.
+   No GPU job: the arms that would gain from one (the exact GPs) run on the CPU only in child 4's code, and a GPU
+   row would not replay bit for bit against the CPU pin (DEC-676).
 4. **Watch:** `bash twin/orc/orc.sh status <plan>` shows the queue and what each job has left. A task that failed,
    was cancelled or hit its limit is fixed by running `submit` again: rows are atomic, so only unfinished rows
    rerun. Read a failed task's log in `<run folder>/logs/`. Don't cancel jobs you didn't submit in this session.
@@ -58,8 +68,9 @@ keeps each plan in its own folder under `<run folder>/twin/`, with one worktree 
    `twin/out/bench/runs/` with `twin/ci/twin_slices.py fold`, and keeps the manifest, commit and logs in
    `twin/out/bench/orc/<plan>/<stamp>/` with the bundle's sha256. Check `df -h` first.
 6. **Check on the runner:**
-   - rerun three fetched rows, one of each kind (a campaign row, a cheap twin row, a GP twin row):
-     `python -m twin.repro row <run id>` must exit 0 (bit for bit);
+   - rerun three fetched rows, one of each kind (a campaign row, a cheap twin row, a twin row with the daily plan):
+     `python -m twin.repro row <run id>` must exit 0 (bit for bit); the smoke plan's rows are the cheapest to
+     rerun;
    - `python -m twin.bench status`, then `python -m twin.bench size` and `python -m twin.bench_figures`;
    - commit the rows, the sizing and the figures on the thread's branch.
 7. **Report** in the thread: rows made and left per plan, the GP check's verdict and ORC's factor, the three reruns,
