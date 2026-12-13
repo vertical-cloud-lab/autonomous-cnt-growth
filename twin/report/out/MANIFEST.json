@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T03:13:27Z",
-  "git_commit": "73e30f2670514170a1368b9c0c80c69217c0bbdf",
+  "generated_utc": "2026-12-13T03:27:17Z",
+  "git_commit": "db73f60cbec6f7e0e28aa2c6363ed242c5f20c9b",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -11,9 +11,10 @@
     "twin/report/furnace_ceiling.py",
     "twin/report/furnace_ceiling_twin.py",
     "twin/report/diag_sparse.py",
-    "twin/report/whatif_remote_reset.py"
+    "twin/report/whatif_remote_reset.py",
+    "twin/report/diag_sweeps.py"
   ],
-  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), conventional+sparse_hybrid seeds 0 to 11 (--slice child6d), 12 and 13 (child6e) and 14 (child6f), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl out/twin/rows/adhoc.slice-child6d.jsonl out/twin/rows/adhoc.slice-child6e.jsonl out/twin/rows/adhoc.slice-child6f.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv && PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> --mode dump --out twin/report/out/twin/diag_sparse_s1_dump.json && (the same with --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json) && (the same diagnostic with --mode trace --seed 0 and --seed 2, out diag_sparse_s0_trace.json and diag_sparse_s2_trace.json) && PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro <checkout of claude/twin-repro at db56787> --rows twin/report/out/twin/whatif/remote_reset.jsonl --seeds 0-11 --check 0 && python twin/report/whatif_remote_reset.py summary --rows twin/report/out/twin/whatif/remote_reset.jsonl --baseline twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl --out twin/report/out/twin/whatif_remote_reset.json",
+  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), conventional+sparse_hybrid seeds 0 to 11 (--slice child6d), 12 and 13 (child6e) and 14 (child6f), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl out/twin/rows/adhoc.slice-child6d.jsonl out/twin/rows/adhoc.slice-child6e.jsonl out/twin/rows/adhoc.slice-child6f.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv && PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> --mode dump --out twin/report/out/twin/diag_sparse_s1_dump.json && (the same with --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json) && (the same diagnostic with --mode trace --seed 0 and --seed 2, out diag_sparse_s0_trace.json and diag_sparse_s2_trace.json) && PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro <checkout of claude/twin-repro at db56787> --rows twin/report/out/twin/whatif/remote_reset.jsonl --seeds 0-11 --check 0 && python twin/report/whatif_remote_reset.py summary --rows twin/report/out/twin/whatif/remote_reset.jsonl --baseline twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl --out twin/report/out/twin/whatif_remote_reset.json && PYTHONHASHSEED=0 python twin/report/diag_sweeps.py --repro <checkout of claude/twin-repro at db56787> --out twin/report/out/twin/diag_sweeps --seeds 0-11 && python twin/report/compare.py --bench twin/report/out/twin/diag_sweeps/rows.jsonl <the six row files> --out twin/report/out/twin/diag_sweeps/compare",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -561,6 +562,31 @@
       "path": "twin/diag_sparse_s2_trace.json",
       "bytes": 4560,
       "sha256": "669841d9acf7519aa2a2fe470b248cfaeab423adf86cccf68f52cc14671cc729"
+    },
+    {
+      "path": "twin/diag_sweeps/closes.jsonl",
+      "bytes": 753180,
+      "sha256": "c58864c47eb6890c815b0073bd43d93c14fe4b5b6519f7a95afde10b97d4608a"
+    },
+    {
+      "path": "twin/diag_sweeps/compare/headline.md",
+      "bytes": 1450,
+      "sha256": "9f5b6735a981f005fce6369b08ed78bd8dc7c67ae321f3b610c0f763b6fb9441"
+    },
+    {
+      "path": "twin/diag_sweeps/compare/summary.json",
+      "bytes": 57563,
+      "sha256": "5fb8a7ae6146aeead3bff1f8424190613568d46fe424678bcf60ffefe902c6f5"
+    },
+    {
+      "path": "twin/diag_sweeps/compare/tables.md",
+      "bytes": 10638,
+      "sha256": "ba0be27e67a27cd32054a7612461885795b677fbacabebf929a951d794352804"
+    },
+    {
+      "path": "twin/diag_sweeps/rows.jsonl",
+      "bytes": 313658,
+      "sha256": "ed1478ad82268a458d2afeb6326d4d1f215ce242f918d3bfba60a0ad0091eb73"
     },
     {
       "path": "twin/fig/cost_by_category.png",
