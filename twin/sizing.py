@@ -263,7 +263,7 @@ def dc_estimate(arm: str, years: float) -> dict | None:
     h = d["history"]
     sz = d["arms"][arm]["sizes"]
     ready = float(h.get("ready_day") or 91.0)
-    op1 = YEAR_D - ready
+    op1 = float(h.get("years") or 1.0) * YEAR_D - ready      # operating days of the measured history (1 or 10 years)
     nd = (d["arms"][arm].get("decisions_a_year") or {}).get("decisions") or h["n_decisions"]
     r_dec = nd / op1                                        # decisions an operating day (fewer with a window)
     str_per_res = sum(x["stripes"] / (x["k"] + 3) for x in sz) / len(sz)

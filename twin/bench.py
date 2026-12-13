@@ -90,11 +90,23 @@ EXPERIMENTS = {
     "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv-w24", "proposed+sparse_qnipv-w24",
                                            "conventional+conventional"),
                       seeds=[0], years=120 / 365.25),
+    # the runner's smoke rows of the other model-based arms with the daily plan (120 days, seed 0): with tiny_twin's
+    # seed-0 rows, the measured cost of a plan inside the facility for every windowed arm (twin/sizing.py)
+    "smoke_model": dict(engine="twin", arms=("proposed+sparse_ucb-w24", "proposed+sparse_hybrid-w24",
+                                             "proposed+ucb-w24"),
+                        seeds=[0], years=120 / 365.25),
+    # the ORC smoke job's twin rows: tiny_twin's arms at seed 1 (seed 0's rows were made on the runner), so the
+    # runner reruns rows ORC made (twin/orc/BRIEF.md, steps 2 and 6)
+    "smoke_orc": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv-w24", "proposed+sparse_qnipv-w24",
+                                           "conventional+conventional"),
+                      seeds=[1], years=120 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
     # the twin's decade: the cheap arms and the sparse-GP arms with the window; the exact-GP arms' decade (with the
     # window) is sized in twin/out/bench/sizing.md and waits for a cheaper decision or a GPU path (DEC-674)
     "full_twin": dict(engine="twin", arms="TWIN_DECADE", seeds=list(range(16)), years=10.0),
+    # tier 2 on ORC: the two exact-GP arms with the daily plan, 16 seeds, ten years (twin/orc/BRIEF.md)
+    "full_twin_gp": dict(engine="twin", arms="TWIN_GP_WINDOW", seeds=list(range(16)), years=10.0),
     # short rows the determinism check reruns (twin/gpcheck.py): the GP arms of both engines
     "gpcheck": dict(engine="campaign70", arms=("qnipv", "ucb", "ei"), seeds=[0], years=400 / YEAR_RUNS),
     # the horizon check: the same runs at two horizons must agree up to the shorter one
