@@ -199,9 +199,15 @@ def twin_estimate(arm: str, years: float) -> dict | None:
 
 # ------------------------------------------------------------------- twin arms too slow for a row here
 def _dc():
+    """decision_cost.json, with the arms of any decision_cost_<part>.json beside it (runs made in parallel)."""
     from twin import bench as B
     p = B.OUT / "decision_cost.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    for q in sorted(B.OUT.glob("decision_cost_*.json")):
+        d.setdefault("arms", {}).update(json.loads(q.read_text()).get("arms", {}))
+    return d
 
 
 def _power(points):
@@ -258,7 +264,8 @@ def dc_estimate(arm: str, years: float) -> dict | None:
     sz = d["arms"][arm]["sizes"]
     ready = float(h.get("ready_day") or 91.0)
     op1 = YEAR_D - ready
-    r_dec = h["n_decisions"] / op1                          # decisions an operating day
+    nd = (d["arms"][arm].get("decisions_a_year") or {}).get("decisions") or h["n_decisions"]
+    r_dec = nd / op1                                        # decisions an operating day (fewer with a window)
     str_per_res = sum(x["stripes"] / (x["k"] + 3) for x in sz) / len(sz)
     r_str = h["n_results"] / op1 * str_per_res               # stripes an operating day
     D = max(years * YEAR_D - ready, 0.0)

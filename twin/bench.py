@@ -285,6 +285,10 @@ TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.split("+")[1] in (
 TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
 TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
 TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE
+# child 4's decision window (twin/policies.py, 3515aa4): the first ask in a 24 h window plans PLAN_RUNS runs, later
+# asks are served from the plan; the 4,023 asks of the measured year become 489 decisions (decision_cost.py)
+PLAN_RUNS = 16
+TWIN_GP_WINDOW = tuple(f"{a}-w24" for a in ("proposed+qnipv", "proposed+ucb"))
 # The exact-GP arms whose one-year row fits a three-day ORC job as written (decision_cost.json, twin/sizing.py)
 TWIN_GP_ORC = ("proposed+qnipv",)
 H_YEAR = 365.25 * 24.0
@@ -465,6 +469,8 @@ def _sim_twin(c: dict) -> dict:
     from twin import policies as P
     from twin.seeding import SeedRecord, master_seed
     case, pol_name = c["arm"].split("+", 1)
+    pol_name, _, w = pol_name.partition("-w")             # "qnipv-w24": child 4's decision window of 24 h
+    window = dict(window_h=float(w), plan_runs=PLAN_RUNS) if w else {}
     seed = master_seed(c["seed"])
     try:
         from twin.truth import Truth                       # child 2's truth (INTERFACES v0.2, section 2)
@@ -479,7 +485,7 @@ def _sim_twin(c: dict) -> dict:
         hmax = float(orc["H_max_um"])
     sr = SeedRecord(seed, arm=c["arm"])
     tlog = []
-    pol = _timed(P.make(pol_name, seed=c["seed"], seed_record=sr), tlog)
+    pol = _timed(P.make(pol_name, seed=c["seed"], seed_record=sr, **window), tlog)
     expected = R.torch_rng_state()
     t0, c0 = time.time(), time.process_time()
     s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True)
@@ -503,6 +509,7 @@ def _sim_twin(c: dict) -> dict:
     lab = "conventional" if TC.CASES[case].kind == "conventional" else "autonomous"
     return dict(
         lab=lab, policy="ofat" if pol_name == "conventional" else pol_name, twin_policy=pol_name, case=case,
+        **({"decision_window": window} if window else {}),
         horizon_days=round(c["years"] * 365.25, 3),
         best_curve=_decimate([[round(t / 24.0, 3), round(v, 6)] for t, v in zip([t for t, _ in best], fr)], 400),
         result=result, reports=reports, within_years=_within(yrs, fr), H_max_um=hmax,
