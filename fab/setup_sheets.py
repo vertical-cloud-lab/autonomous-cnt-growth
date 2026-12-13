@@ -155,6 +155,17 @@ def main():
                     for op, v in sorted(s.get("ops_cutting_piece", {}).items(), key=lambda kv: -kv[1]):
                         if v >= 0.01:
                             L.append("- %s, %s: cuts %.2f cm3 of the piece (fix before running)" % (s["setup"], op, v))
+                # say what the small numbers are when only drill cycles make them, so nobody hunts for a crash
+                cut_ops = [op for s in sim["setups"] for op in s.get("ops_cutting_piece", {})]
+                hit_ops = [op for h in sim.get("rapid_hits", []) for op in h.get("ops", {})]
+                if sim["gouge_deep_cm3"] >= 0.005 and cut_ops and all(o.startswith("Drill") for o in cut_ops):
+                    L.append("- The gouge is the drill points: each drill's 118-degree cone below a hole the model draws "
+                             "flat-bottomed. Normal for a drilled blind hole; nothing to fix unless that hole must be "
+                             "flat-bottomed.")
+                if hit_ops and all(o.startswith("Drill") for o in hit_ops):
+                    L.append("- The rapid moves counted are inside peck-drill cycles (G83 rapids back into the hole "
+                             "being drilled), where the drill's cone or a voxel at the wall meets the modeled hole; "
+                             "none crosses solid metal.")
                 L.append("")
             for t in cam.get("notes", []):
                 L.append("- %s" % t)

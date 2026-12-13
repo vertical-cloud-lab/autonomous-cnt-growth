@@ -48,6 +48,12 @@ decisions; it is not an approval (approvals are quoted in `decisions/decisions.c
   - Tools: 49 tools (13 to buy, 25 likely on hand at BYU), 58 maintenance tasks, about 268 person-hours a year.
 - **Decided (working):** the CAM's hours replace the X2 and XM1 guesses (DEC-991); consumables stay out of the
   baseline (DEC-996); bar pieces get the bar their program needs (DEC-997); FP-07's stock, FP-26, FP-51 and FP-52 are left to their owners as proposals.
+- **Checks:** a full rerun of `run_cam.sh` with the committed `cam.py` reproduces every piece's operations, tools,
+  depths and stock (FreeCAD's Adaptive paths differ in point placement between runs); provenance manifests in
+  `fab/gcode`, `fab/out`, `fab/img`, `fab/setup_sheets`, `fab/sheet` and `electronics/out`. The trace check found 24
+  electronics and tools BOM lines tracing to no requirement; each now names the one it serves (the 14 control-BOM
+  errors that remain predate this ping). `check_all.py` hit its 40-minute limit inside the CAD model checks, which
+  this ping does not touch; the rest was run without them (see the PR comment).
 - **Clips (unlisted):** FP-02 x36m7t2XLv8, FP-07 DRpKVtLv0sU, FP-26 _5DYZqFcQRU, FP-01 O4VFE1SYSoY, harnesses
   DQHplrCvWH8. FP-03 qaH6yFpivFw and FP-04 neFKMrLDUfo replace KGoRObB3XCg and MS2v0uTSRfA, which showed the
   old 14 mm stock. C65B3X23EuY is a duplicate of the FP-01 clip (a retry after the first
