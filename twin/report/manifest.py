@@ -48,7 +48,7 @@ def arm_of(name: str) -> str | None:
 def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
     rows = []
     for p in sorted(OUT.rglob("*")):
-        if not p.is_file():
+        if not p.is_file() or p.name == "MANIFEST.json":     # the provenance skill's manifest lists these files
             continue
         rel = p.relative_to(ROOT).as_posix()
         a = arm_of(p.name)
@@ -58,6 +58,8 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             code = f"{commit}; twin/report/standin.py sha256 {code_sha}"
         elif p.parent.name == "fig":
             made, code = "python twin/report/figures.py", "this commit"
+        elif p.name == "SOURCES.md":
+            made, code = "written by hand (media tags: Simulation, Render)", "this commit"
         elif p.name == "youtube_description.txt":
             made, code = "written for the upload (cringe-filter, context any: 0 findings)", "this commit"
         elif p.parent.name == "anim":

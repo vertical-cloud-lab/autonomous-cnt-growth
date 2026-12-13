@@ -1,4 +1,5 @@
 path,bytes,sha256,made_by,code,where
+twin/report/out/SOURCES.md,2370,d20bdd053821ea405574d590f530c55113f2f41c93f1c59804ba2ee509c7cb50,"written by hand (media tags: Simulation, Render)",this commit,repo
 twin/report/out/anim/animation.json,39372,aef9e7c8709772f70838549b794707cc670502abf495f067bcfa15f9ef95ae87,python twin/report/animate.py,this commit,repo
 twin/report/out/anim/campaign_side_by_side.mp4,3089958,d4c8794822cf5b136c5b37c44d7b5596169eac85443162e5672efa525940ae30,python twin/report/animate.py,this commit,repo; YouTube https://youtu.be/GZnuMW4sE18 (unlisted)
 twin/report/out/anim/frame_000.png,231697,8e195c8597ee3b3dae3882ce39eb07185cec57faf087be4a6eab15f5d8522bce,python twin/report/animate.py,this commit,repo

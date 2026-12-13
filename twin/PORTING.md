@@ -11,7 +11,7 @@ twin child. Each child writes its own section; keep all of them when branches me
 |---|---|---|
 | `like6.py`: days to each target as Kaplan-Meier medians, right-censored at the horizon | `report/stats.py` `km_median`, `km_curve` | Nothing. Targets are heights instead of alloy properties. |
 | `like6.py` and `accel.py` (the acceleration factor of self-driving-lab benchmarking): the conventional-over-automated factor, a 95 % paired bootstrap, nearest-rank quantiles, a bound when fewer than half the seeds got there, "who got there first" | `report/stats.py` `factor`, `fmt_factor` | Refuses fewer than 12 seeds per arm (the twin standard). |
-| `like3b.py`, `like6.py`: like with like, the same policy in both labs | `report/compare.py` `LIKE`, `POLICY` | Two labs, each with an optimizer and with one-factor-at-a-time sweeps: four arms. |
+| `like3b.py`, `like6.py`: like with like, the same policy in both labs | `report/compare.py` `LIKE`, `POLICY` | Two labs, each with an optimizer and with one-factor-at-a-time sweeps (four arms), and a fifth: the furnace with water set by a bubbler. |
 | `tables6.py` | `compare.tables_md`, written to `report/out/tables.md` | Four sections: throughput, dataset quality, time to the optimum, cost. |
 | `figures5.py`: `twin5_four_ways`, `twin5_money` | `report/figures.py`: `time_to_optimum`, `like_with_like`, `cost_by_category`, `labor` | Doumont rules: the title is the message, computed from the numbers; direct labels; one emphasis color; a SIMULATED tag. Each figure is checked for overlapping or clipped text before it is saved. |
 | Round 5 notes, "where the automated lab doesn't win" | `report/README.md`, same heading | Same rule: say it plainly. |

@@ -4,6 +4,41 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-13: twin child 6 of 6, the autonomous lab against the conventional lab, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035378968))
+
+- **Asked for:** vcl-bot's hand-off on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), approved by Sterling: compare the autonomous lab
+  with the conventional lab (forests grown and tested a year, dataset quality over time, time to the optimum, cost by
+  category from child 3's API), with Doumont figures, a short README, a side-by-side campaign animation uploaded
+  unlisted, sentences for the proposal and a `twin/PORTING.md` section. Branch `claude/twin-compare`, draft
+  [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
+- **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
+  `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
+  80 rows, 7 figures and the video), the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-684. Commits from
+  dc0acde to 396cea4 and the provenance commit after it.
+- **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
+  - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
+    (child 3's `econ.annual` at d7ca050), but the cell costs more a year ($145k against $65k at midpoints);
+  - after a year the cell's model misses held-out furnace recipes by 51 %, the furnaces' by 155 to 179 %;
+  - on this truth the tallest forest needs water control but neither He nor a separate preheat
+    (`furnace_ceiling.py`). A furnace with a bubbler and sweeps gets within 5 % of the maximum in 14 of 16 seeds
+    (median day 588), the cell's optimizer in 6 of 16 (it levels off at 86 to 88 %). Child 5's initial grid on the
+    same engine shows the plateau is the policy's: log EI reaches 96 % in a year, with a 157 % model error;
+  - a stand-in bug: the sweeps took the schedule's four repeats after 11,708 runs and stopped growing forests
+    (fixed in fe67d06, arm rerun);
+  - the first video's counters showed forests of 50 µm or more beside coupons tested from 20 µm, so tested ran above
+    grown in year one. Re-cut and re-uploaded unlisted (youtu.be/GZnuMW4sE18); the first upload can't be deleted with
+    the upload token and is no longer linked.
+- **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
+  is uniform on 60 to 100 (child 1 uses a triangle with mode 80). Bigger choices are DEC-681 to DEC-684.
+- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681); child 1 counts 510 tested forests a year by hand
+  against 254 here with the same half indented (not traced); child 2's truth (maxima of 9.8 to 12.1 mm) is not
+  compared yet; child 5's twin-engine rows and the ORC grid haven't run, so every number is preliminary; the sweep
+  class breaks ties toward the lowest level. `check_all.py` fails 11 checks, the same 11 as on `claude/video-v3`
+  (BOM traces for MC9 to MC30, stale CAD and strategy manifests); none is in this branch's files.
+- **Next:** when child 5's twin rows land, read them in `compare.py` and rerun the figures; ask Rob whether the
+  group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
+- **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved
