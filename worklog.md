@@ -13,8 +13,8 @@ release notes).
   [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
-  80 rows, 7 figures and the video; `out/twin/` with 48 twin-engine rows, their summary and 3 figures;
-  `out/twin_truth/`), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-686. Commits from dc0acde to 9bc3918 and the provenance commits after it.
+  80 rows, 7 figures and the video; `out/twin/` with 48 twin-engine rows, their summary and 4 figures;
+  `out/twin_truth/`), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-687. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
@@ -38,7 +38,11 @@ release notes).
     2's optimum sets 15 to 163 °C below the substrate;
   - the integrated twin's first year (child 5's engine at db56787 with its pin, run here because its rows hadn't
     landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
-    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest;
+    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest,
+    with the furnace's calendar-driven costs counted from its own ready day like the cell's (DEC-687; $274 before);
+  - where the hours go in that year (child 1's facility states, `hours.png`): the cell grows forests 56 % of the
+    year, the hand-run furnace 10 %, and the furnace stands closed outside people's hours 62 %. The cell's largest
+    loss after its ready day is waiting for a person after a fault (887 h); child 1's furnace logs no faults;
   - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
     inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
     never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
@@ -50,13 +54,14 @@ release notes).
   for one year only).
 - **Unsure / blocked:** whether Rob's furnace sets water (DEC-681), and which truth holds for the preheat; child 3's 510 tested a year by hand comes from
   child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
-  about 245, close to the 254 here); child 2's truth (maxima of 9.8 to 12.1 mm) is not
-  compared yet; child 5's twin-engine rows and the ORC grid haven't run, so every number is preliminary; the sweep
-  class breaks ties toward the lowest level. `check_all.py` fails 11 checks, the same 11 as on `claude/video-v3`
-  at 8e7774d (stale CAD, operations and strategy manifests); none is in this branch's files.
+  about 245, close to the 254 here); child 5's own twin-engine rows haven't landed and the ORC grid hasn't run, so every number is preliminary, and
+  the twin covers one year only; the sweep
+  class breaks ties toward the lowest level. `check_all.py` (02:15 UTC): 49 pass and 3 fail, stale manifests in
+  `design/integrated/out`, `operations/out` and `proposal/strategy/out`, the same 3 as on `claude/video-v3` at
+  64f055d; none is in this branch's files.
 - **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
   and drop this run's twin rows; child 4 to match a sweep's runs by index, child 5 or PR 70 to add jitter to the
-  sparse GP's inducing points; ask Rob whether the
+  sparse GP's inducing points; try child 1's on-call remote reset (`remote_reset`) on the cell's fault waits; ask Rob whether the
   group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
 - **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
 

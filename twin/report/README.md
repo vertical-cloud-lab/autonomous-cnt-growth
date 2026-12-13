@@ -217,15 +217,16 @@ $250 by hand. The instrument costs more each year, so the saving comes from thro
 trained on the autonomous lab's data predicts the height of held-out recipes with a typical error of about 50 %; the
 hand-run lab's data give about 155 %. A second simulation, built from separate models of the facility, the growth
 physics and the decision policies, gives the same picture for the first year: about 18 times as many tested forests,
-at about $40 each against about $270. On the same simulated response, a furnace that can set water finds a taller
-forest sooner than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest
-forest needs water control but neither He nor a separate preheat. On a second simulated response, fitted to published
-growth data, the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with
-water control reaches only about 85 % of it. Pointed only at the tallest forest (log expected improvement), the same
-simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What the instrument adds is
-the size and accuracy of the map of the growth window, the cost of each point on it, and the choice between mapping
-and optimizing. Which of the two responses holds is itself a question the instrument can settle, since it sets the
-preheat apart from the substrate.
+at about $40 each against about $270. In that simulation the instrument grows forests 56 % of the year; the hand-run
+furnace grows them 10 % of it and stands idle outside working hours. On the first simulation's response, a furnace
+that can set water finds a taller forest sooner than the instrument's optimizer: 96 % of the maximum after five years,
+against 88 %. There, the tallest forest needs water control but neither He nor a separate preheat. On the second
+simulation's response, fitted to published growth data, the tallest forest also needs the gas preheated apart from the
+substrate, and a single-zone furnace with water control reaches only about 85 % of it. Pointed only at the tallest
+forest (log expected improvement), the same simulated instrument reaches 96 % of the maximum within a year, with a
+much poorer map. What the instrument adds is the size and accuracy of the map of the growth window, the cost of each
+point on it, and the choice between mapping and optimizing. Which of the two responses holds is itself a question the
+instrument can settle, since it sets the preheat apart from the substrate.
 
 ## Stand-ins, and where the siblings differ
 
