@@ -1,0 +1,3 @@
+iteration,heat_from_chemistry_in_energy_eq,heater_W,coupon_center_C,coupon_range_K,zone5_mm,chemical_heat_W,tube_residence_s,cell_residence_s,volume_above_700C_mL,c2h2_ppm,c4h4_ppm,ch4_ppm,c2h6_ppm,alkyne_C_ppm
+0,no,130.28,778.6,60.5,8.0,0.02,0.881,92.3,2.7,576.15,47.59,2875.3,33961.11,1342.7
+1,yes,130.19,778.5,61.5,8.0,0.02,0.881,92.1,2.7,576.08,47.59,2875.73,33961.69,1342.5

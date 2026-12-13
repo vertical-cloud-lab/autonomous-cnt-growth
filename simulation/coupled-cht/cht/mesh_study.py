@@ -8,7 +8,8 @@ Cases are named coarsest first. The default is the extra-coarse, coarse and medi
 - Three meshes: Celik et al. (2008, J. Fluids Eng. 130:078001) procedure. It gives the observed order p from the
   three values (fixed-point iteration), the extrapolated value, and the fine-grid convergence index
   GCI = 1.25 |f_fine - f_mid| / (r^p - 1), reported in the quantity's own unit. When the three values don't converge
-  monotonically (oscillating, or two equal), it falls back to the two-grid index below and says so. The observed
+  monotonically (oscillating, two equal, or the change growing with refinement), it falls back to the two-grid index
+  below on the two finest meshes and says so. The observed
   order is capped at 2 (the scheme's formal order) inside the index, so a lucky high order can't shrink the band.
 - Two meshes: Roache's two-grid index, GCI = 3 |f_fine - f_coarse| / (r^2 - 1), second order assumed.
 
@@ -71,10 +72,11 @@ def celik(f3: float, f2: float, f1: float, r21: float, r32: float) -> dict:
     e32, e21 = f3 - f2, f2 - f1
     if e21 == 0 and e32 == 0:
         return dict(method="no change on any mesh", order=None, extrapolated=f1, gci=0.0)
-    if e21 == 0 or e32 == 0 or e32 / e21 < 0:
+    if e21 == 0 or e32 == 0 or e32 / e21 < 0 or abs(e21) > abs(e32):
+        why = ("equal values" if 0 in (e21, e32) else "sign change" if e32 / e21 < 0
+               else "change grows with refinement")
         out = two_grid(f2, f1, r21)
-        out["method"] = ("oscillating or flat (" + ("equal values" if 0 in (e21, e32) else "sign change")
-                         + "): two-grid, p = 2 assumed, Fs = 3")
+        out["method"] = f"not converging monotonically ({why}): two-grid, p = 2 assumed, Fs = 3"
         return out
     s = 1.0
     p = 2.0

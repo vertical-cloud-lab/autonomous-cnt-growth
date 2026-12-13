@@ -6,12 +6,17 @@
 - base:  the two reference cases the others restart from: BYU A (500 H2 + 700 C2H4 sccm, 950 C, quartz carrier,
          bare 20 mm coupon) and the run 1 validation recipe (H2/Ar 60/40, 1200 sccm, forest), coarse mesh.
 - mesh:  the same two recipes on the medium and fine meshes (mesh convergence; each starts from a uniform field).
-         Each carries a velocity damping above 2 m/s (UMax): the runner's medium mesh ran away in a few cells beside a
-         stage post without it. Converged gas peaks at 0.8 m/s, so the damping must end idle; post.py reports the
-         peak speed and the cells at the cap ("gas_speed").
+         Each carries a velocity damping above 2 m/s (UMax): the runner's medium mesh ran away in a few cells beside
+         two stage posts without it, and kept 122 runaway cells there even with it (BRIEF.md: fix those cells
+         first). Converged gas peaks at 0.8 m/s, so the damping must end idle; post.py reports the peak speed and the
+         cells at the cap ("gas_speed").
 - rays:  the BYU A case at coarse with 48 and 96 fvDOM directions instead of 24 (the viewport glass runs cooler
          here than in run 1's exact view factors, see out/README.md).
-- sweep: the 64-run scrambled Sobol design in doe/orc_design.csv, each restarted from base/byua.
+- sweep: the 64-run scrambled Sobol design in doe/orc_design.csv, each restarted from base/byua and run 5,000
+         iterations. The coupon settles within 1,000, but with the preheater on the inlet hardware warms slowly: on
+         the runner recipe A's inlet coupling read 253, 262, 292 C at iterations 1,500, 1,700 and 3,400 (settling
+         constant about 960 iterations). post.py compares every part's hottest cell between the last two writes
+         (4,500 and 5,000; "parts_change"), and a case whose largest change exceeds 2 K is continued.
 - coupons: coupon side (10, 12, 15, 18, 20 mm) x carrier (quartz, SiC) x heated field (the 1 in. button as drawn,
          or a 2 in. button with a 36.6 mm heated field), BYU A at 950 C, from a uniform start: the uniform zone
          against coupon size for the substrate run's coupon format (DEC-201). Each geometry builds its own mesh.
@@ -53,7 +58,7 @@ def sweep():
     with open(ROOT / "doe" / "orc_design.csv") as fh:
         for r in csv.DictReader(fh):
             out.append(dict(name=r["run"], mesh="coarse_bare", gas=json.loads(r["gas"]), sccm=float(r["sccm"]),
-                            T_set_C=float(r["T_set_C"]), T_inlet=float(r["T_inlet"]), iters=1500,
+                            T_set_C=float(r["T_set_C"]), T_inlet=float(r["T_inlet"]), iters=5000,
                             writeInterval=500, init_from="base_byua", mesh_from="base_byua"))
     return out
 
