@@ -1,6 +1,6 @@
 # Twin report tables (preliminary: child 5's twin engine)
 
-Made by `python twin/report/compare.py` from child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the report years only (no furnace-recipe subset); a forest is any good growth and 'tested' any indented or SEM-measured one; each seed has its own true maximum; rows: twin/report/out/twin/rows/initial_twin.slice-child6.jsonl, twin/report/out/twin/rows/adhoc.slice-child6b.jsonl, twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl. Seeds per arm: conv 12, proposed+sobol 12, auto 12. True maximum 10,677 um (median over the seeds' truths); no furnace maximum is known. The autonomous lab's arm here is proposed+sparse_hybrid (qNIPV, then EI, on the campaign engine's inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674). Left out on purpose: proposed+conventional (child 4's hand-run policy never adopts a sweep's result in the cell, because the cell records the deposited film thicknesses and the policy matches runs to its baseline exactly).
+Made by `python twin/report/compare.py` from child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the report years only (no furnace-recipe subset); a forest is any good growth and 'tested' any indented or SEM-measured one; each seed has its own true maximum; rows: twin/report/out/twin/rows/initial_twin.slice-child6.jsonl, twin/report/out/twin/rows/adhoc.slice-child6b.jsonl, twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl, twin/report/out/twin/rows/adhoc.slice-child6d.jsonl, twin/report/out/twin/rows/adhoc.slice-child6e.jsonl, twin/report/out/twin/rows/adhoc.slice-child6f.jsonl. Seeds per arm: conv 12, proposed+sobol 12, auto 12, conv_bo 12. True maximum 10,784 um (median over the seeds' truths); no furnace maximum is known. The autonomous lab's arm here is proposed+sparse_hybrid (qNIPV, then EI, on the campaign engine's inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674). The furnace-with-optimizer arm here is conventional+sparse_hybrid, the same sparse-GP policy as the cell's (child 5's conventional+nipv_then_lognei is exact-GP and runs on ORC; DEC-688). Left out on purpose: proposed+conventional (child 4's hand-run policy never adopts a sweep's result in the cell, because the cell records the deposited film thicknesses and the policy matches runs to its baseline exactly).
 
 ## 1. Throughput (median over seeds, 10th to 90th percentile)
 
@@ -9,6 +9,7 @@ Made by `python twin/report/compare.py` from child 5's twin engine (children 1, 
 | conventional lab, one factor at a time (child 4) | 378 (368 to 397) | 188 (183 to 198) | - | - | - | - |
 | autonomous lab, Sobol recipes (space-filling) | 4,206 (3,934 to 4,747) | 4,206 (3,934 to 4,747) | - | - | - | - |
 | autonomous lab, qNIPV then EI, sparse GP | 3,448 (3,266 to 3,773) | 3,448 (3,266 to 3,773) | - | - | - | - |
+| conventional lab, qNIPV then EI, sparse GP | 386 (370 to 406) | 386 (370 to 406) | - | - | - | - |
 
 ## 2. Dataset quality: model error against the hidden truth (median, interquartile range)
 
@@ -19,6 +20,7 @@ RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, fro
 | conventional lab, one factor at a time (child 4) | - | 1.84 (1.73 to 1.92) | - | - | - | - | 0.51 (0.42 to 0.53) | - |
 | autonomous lab, Sobol recipes (space-filling) | - | 0.38 (0.37 to 0.39) | - | - | - | - | 0.84 (0.83 to 0.85) | - |
 | autonomous lab, qNIPV then EI, sparse GP | - | 0.49 (0.45 to 0.51) | - | - | - | - | 0.79 (0.76 to 0.81) | - |
+| conventional lab, qNIPV then EI, sparse GP | - | 0.53 (0.52 to 0.57) | - | - | - | - | 0.89 (0.85 to 0.91) | - |
 
 ## 3. Time to the optimum (Kaplan-Meier median day; seeds that got there)
 
@@ -27,6 +29,7 @@ RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, fro
 | conventional lab, one factor at a time (child 4) | > day 365; 0/12 | > day 365; 0/12 | > day 365; 0/12 | - | - | - | 3,196 (2,382 to 3,523) | - |
 | autonomous lab, Sobol recipes (space-filling) | > day 365; 0/12 | > day 365; 0/12 | > day 365; 0/12 | - | - | - | 4,622 (4,202 to 4,891) | - |
 | autonomous lab, qNIPV then EI, sparse GP | > day 365; 0/12 | > day 365; 0/12 | > day 365; 0/12 | - | - | - | 6,960 (6,344 to 7,410) | - |
+| conventional lab, qNIPV then EI, sparse GP | > day 365; 0/12 | > day 365; 0/12 | > day 365; 0/12 | - | - | - | 2,673 (2,195 to 3,448) | - |
 
 ### Each lab with its own policy (conventional over autonomous)
 
@@ -40,11 +43,17 @@ RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, fro
 
 | Pair | Target | Factor (95 % interval); seeds there, first vs second |
 |---|---|---|
+| the same optimizer (qNIPV then EI, sparse GP) in both labs | global, within 5 % | too few seeds |
+| the same optimizer (qNIPV then EI, sparse GP) in both labs | global, within 2 % | too few seeds |
+| the same optimizer (qNIPV then EI, sparse GP) in both labs | global, within 1 % | too few seeds |
 
 ### The policy's effect within a lab (sweeps over optimizer)
 
 | Pair | Target | Factor (95 % interval); seeds there, first vs second |
 |---|---|---|
+| conventional lab: optimizer over sweeps | global, within 5 % | too few seeds |
+| conventional lab: optimizer over sweeps | global, within 2 % | too few seeds |
+| conventional lab: optimizer over sweeps | global, within 1 % | too few seeds |
 
 ## 4. Cost by category, a year and per tested forest (low to high; capital amortized, apart)
 
@@ -55,29 +64,30 @@ Priced by child 3's `twin/econ.py` (claude/twin-econ at b96507d), each lab's act
 | conventional lab, one factor at a time (child 4) | 1 | $2,203 to $6,248 | $4,442 to $22,339 | $29,324 to $39,891 | $1,771 to $3,271 | $191 to $364 | $201 to $382 | 0.58 | 316 |
 | autonomous lab, Sobol recipes (space-filling) | 1 | $25,586 to $69,209 | $11,182 to $31,355 | $23,306 to $35,764 | $43,915 to $69,224 | $14.28 to $32.41 | $24.72 to $48.87 | 0.15 | 675 |
 | autonomous lab, qNIPV then EI, sparse GP | 1 | $21,123 to $56,967 | $10,384 to $29,920 | $21,296 to $32,624 | $43,915 to $69,224 | $15.31 to $34.66 | $28.05 to $54.73 | 0.15 | 576 |
+| conventional lab, qNIPV then EI, sparse GP | 1 | $2,245 to $6,366 | $4,496 to $33,890 | $29,785 to $40,498 | $1,771 to $3,271 | $95 to $209 | $99 to $218 | 0.59 | 320 |
 
 ## 5. Where the instrument's hours go (child 1's facility states; median, 10th to 90th percentile)
 
 Hours over each row's horizon, by the state child 1's facility logs (`cell_state_h`). The hand-run furnace's log starts on the day the facility is ready; the hours before it are added as "before the facility is ready". A dash: the arm logs no such state. *Group* is the row of `hours.png`.
 
-| State | Group | conventional lab, one factor at a time (child 4) | autonomous lab, Sobol recipes (space-filling) | autonomous lab, qNIPV then EI, sparse GP |
-|---|---|---|---|---|
-| growth run | growing forests | 902 (804 to 948) | 4,824 (4,519 to 5,446) | 4,885 (4,611 to 5,246) |
-| before the facility is ready | before the facility is ready | 1,985 (1,673 to 2,271) | 1,985 (1,673 to 2,271) | 2,021 (1,812 to 2,291) |
-| closed (people's hours) | lab closed (outside people's hours) | 5,439 (5,254 to 5,660) | - | - |
-| waiting for a person (fault) | waiting for a person after a fault | - | 904 (680 to 1,071) | 886 (719 to 995) |
-| waiting for a person (gas cylinder empty) | waiting for a person after a fault | - | 0 (0 to 0) | 1 (0 to 31) |
-| growth run (aborted by a fault) | repairs, recovery and aborted runs | - | 87 (80 to 96) | 73 (65 to 85) |
-| repair by a person | repairs, recovery and aborted runs | - | 67 (37 to 97) | 73 (58 to 126) |
-| automatic recovery | repairs, recovery and aborted runs | - | 19 (15 to 21) | 12 (11 to 16) |
-| no request from the policy | waiting for the next decision | 425 (387 to 446) | - | - |
-| planned maintenance | maintenance, checks, gas and unloading | - | 292 (279 to 344) | 269 (260 to 305) |
-| unload | maintenance, checks, gas and unloading | - | 158 (148 to 179) | 130 (123 to 142) |
-| automated self-test and leak test | maintenance, checks, gas and unloading | - | 112 (107 to 121) | 109 (104 to 120) |
-| gas cylinder change | maintenance, checks, gas and unloading | - | 41 (37 to 47) | 53 (44 to 114) |
-| pump-down, bake and leak test after work | maintenance, checks, gas and unloading | - | 8 (1 to 11) | 7 (1 to 13) |
-| waiting for a part | waiting for parts, coupons or the robot | - | 41 (0 to 450) | 71 (0 to 499) |
-| no coupons | waiting for parts, coupons or the robot | 38 (37 to 40) | - | - |
-| hotel empty, coupons in stock | waiting for parts, coupons or the robot | - | 38 (6 to 65) | 1 (0 to 10) |
-| waiting for the robot | waiting for parts, coupons or the robot | - | 0 (0 to 1) | 0 (0 to 1) |
-| Hours in the horizon | | 8,766 | 8,766 | 8,766 |
+| State | Group | conventional lab, one factor at a time (child 4) | autonomous lab, Sobol recipes (space-filling) | autonomous lab, qNIPV then EI, sparse GP | conventional lab, qNIPV then EI, sparse GP |
+|---|---|---|---|---|---|
+| growth run | growing forests | 902 (804 to 948) | 4,824 (4,519 to 5,446) | 4,885 (4,611 to 5,246) | 1,301 (1,240 to 1,355) |
+| before the facility is ready | before the facility is ready | 1,985 (1,673 to 2,271) | 1,985 (1,673 to 2,271) | 2,021 (1,812 to 2,291) | 2,000 (1,673 to 2,291) |
+| closed (people's hours) | lab closed (outside people's hours) | 5,439 (5,254 to 5,660) | - | - | 5,460 (5,231 to 5,733) |
+| waiting for a person (fault) | waiting for a person after a fault | - | 904 (680 to 1,071) | 886 (719 to 995) | - |
+| waiting for a person (gas cylinder empty) | waiting for a person after a fault | - | 0 (0 to 0) | 1 (0 to 31) | - |
+| growth run (aborted by a fault) | repairs, recovery and aborted runs | - | 87 (80 to 96) | 73 (65 to 85) | - |
+| repair by a person | repairs, recovery and aborted runs | - | 67 (37 to 97) | 73 (58 to 126) | - |
+| automatic recovery | repairs, recovery and aborted runs | - | 19 (15 to 21) | 12 (11 to 16) | - |
+| no request from the policy | waiting for the next decision | 425 (387 to 446) | - | - | 4 (0 to 4) |
+| planned maintenance | maintenance, checks, gas and unloading | - | 292 (279 to 344) | 269 (260 to 305) | - |
+| unload | maintenance, checks, gas and unloading | - | 158 (148 to 179) | 130 (123 to 142) | - |
+| automated self-test and leak test | maintenance, checks, gas and unloading | - | 112 (107 to 121) | 109 (104 to 120) | - |
+| gas cylinder change | maintenance, checks, gas and unloading | - | 41 (37 to 47) | 53 (44 to 114) | - |
+| pump-down, bake and leak test after work | maintenance, checks, gas and unloading | - | 8 (1 to 11) | 7 (1 to 13) | - |
+| waiting for a part | waiting for parts, coupons or the robot | - | 41 (0 to 450) | 71 (0 to 499) | - |
+| no coupons | waiting for parts, coupons or the robot | 38 (37 to 40) | - | - | 1 (0 to 1) |
+| hotel empty, coupons in stock | waiting for parts, coupons or the robot | - | 38 (6 to 65) | 1 (0 to 10) | - |
+| waiting for the robot | waiting for parts, coupons or the robot | - | 0 (0 to 1) | 0 (0 to 1) | - |
+| Hours in the horizon | | 8,766 | 8,766 | 8,766 | 8,766 |

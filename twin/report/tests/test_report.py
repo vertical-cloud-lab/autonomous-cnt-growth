@@ -100,6 +100,21 @@ def test_from_bench_sparse_arm_stands_in_for_the_autonomous_lab_only_when_needed
     assert set(A) == {"auto", "proposed+sparse_hybrid"} and A["auto"][1]["twin_arm"] == "proposed+nipv_then_lognei"
 
 
+
+def test_from_bench_sparse_furnace_arm_stands_in_for_the_like_with_like_furnace(tmp_path):
+    import json
+    p = tmp_path / "adhoc.jsonl"
+    p.write_text("".join(json.dumps(_twin_row(a, seed=1)) + "\n"
+                         for a in ("proposed+sparse_hybrid", "conventional+sparse_hybrid")))
+    A = CMP.from_bench([p])
+    assert set(A) == {"auto", "conv_bo"} and A["conv_bo"][1]["twin_arm"] == "conventional+sparse_hybrid"
+    assert CMP._like_pairs(A)[0][2] == "the same optimizer (qNIPV then EI, sparse GP) in both labs"
+    q = tmp_path / "orc.jsonl"                           # the exact-GP furnace arm, when present, takes the slot
+    q.write_text(json.dumps(_twin_row("conventional+nipv_then_lognei", seed=1)) + "\n")
+    A = CMP.from_bench([p, q])
+    assert A["conv_bo"][1]["twin_arm"] == "conventional+nipv_then_lognei" and "conventional+sparse_hybrid" in A
+    assert CMP._like_pairs(A) == CMP.LIKE
+
 def test_seed_floor_leaves_out_arms_below_twelve_seeds():
     A = {"auto": {i: {} for i in range(12)}, "conv": {i: {} for i in range(11)}}
     kept, short = CMP.seed_floor(A)

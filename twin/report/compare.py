@@ -87,6 +87,9 @@ TWIN_ARM = {"proposed+nipv_then_lognei": "auto", "conventional+conventional": "c
 # policy on the campaign engine's inducing-point GP: qNIPV, then EI after the engine's switch (twin/policies.py
 # SparseArm kind "hybrid"). It stands in for "auto" only where the exact-GP arm has no rows; the summary records it.
 TWIN_AUTO_FALLBACK = "proposed+sparse_hybrid"
+# The like-with-like furnace arm, conventional+nipv_then_lognei, is exact-GP too (ORC only). Its sparse-GP version
+# (not in child 5's TWIN_ARMS; run here with ``twin.bench ids``, DEC-688) stands in for it the same way.
+TWIN_FALLBACK = {"auto": TWIN_AUTO_FALLBACK, "conv_bo": "conventional+sparse_hybrid"}
 TWIN_BASIS = ("child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in "
               "rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins "
               "follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the "
@@ -177,10 +180,11 @@ def from_bench(paths) -> dict:
             a = A.setdefault(x["arm"], {})
             if x["seed"] not in a or x["horizon_days"] > a[x["seed"]]["horizon_days"]:
                 a[x["seed"]] = x
-    if "auto" not in A and TWIN_AUTO_FALLBACK in A:         # the decade grid: no exact-GP rows
-        A["auto"] = A.pop(TWIN_AUTO_FALLBACK)
-        for x in A["auto"].values():
-            x["arm"] = "auto"
+    for arm, alt in TWIN_FALLBACK.items():                # the decade grid: no exact-GP rows
+        if arm not in A and alt in A:
+            A[arm] = A.pop(alt)
+            for x in A[arm].values():
+                x["arm"] = arm
     return A
 
 
@@ -471,6 +475,14 @@ def seed_floor(A: dict, min_seeds: int = MIN_SEEDS) -> tuple[dict, dict]:
     return {a: s for a, s in A.items() if a not in short}, short
 
 
+def _like_pairs(A) -> list:
+    """LIKE, with the optimizer's name as the twin's sparse-GP fallbacks ran it when both labs use them."""
+    tw = {a: next(iter(A[a].values())).get("twin_arm") for a in ("auto", "conv_bo") if a in A}
+    if tw.get("auto") == TWIN_FALLBACK["auto"] and tw.get("conv_bo") == TWIN_FALLBACK["conv_bo"]:
+        return [(a, b, d.replace("(qNIPV, then log EI)", "(qNIPV then EI, sparse GP)")) for a, b, d in LIKE]
+    return LIKE
+
+
 def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None, drop=None) -> dict:
     """The summary, tables and headline table. ``bench``: child 5's twin rows (jsonl paths) instead of ``rows_dir``.
     ``drop``: {arm or twin arm: reason}, arms left out on purpose (recorded in the summary and printed in the tables)."""
@@ -501,7 +513,7 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None, dr
         horizons={a: sorted({r["horizon_days"] for r in s.values()}) for a, s in A.items()},
         throughput=throughput(A), quality=quality(A), targets=targets(A, Hmax, Hfurn),
         factors_headline=factors(A, Hmax, Hfurn, HEADLINE, n_boot, min_seeds),
-        factors_like=factors(A, Hmax, Hfurn, LIKE, n_boot, min_seeds),
+        factors_like=factors(A, Hmax, Hfurn, _like_pairs(A), n_boot, min_seeds),
         factors_policy=factors(A, Hmax, Hfurn, POLICY, n_boot, min_seeds),
         costs=costs(A),
         costs_standin=costs(A, use_econ=False),
@@ -644,6 +656,9 @@ def tables_md(s) -> str:
          + (f" The autonomous lab's arm here is {TWIN_AUTO_FALLBACK} (qNIPV, then EI, on the campaign engine's "
             "inducing-point GP): the exact-GP arm runs on ORC for one year only (child 5's DEC-674)."
             if twin and (s.get("twin_arm_of") or {}).get("auto") == TWIN_AUTO_FALLBACK else "")
+         + (f" The furnace-with-optimizer arm here is {TWIN_FALLBACK['conv_bo']}, the same sparse-GP policy as the "
+            "cell's (child 5's conventional+nipv_then_lognei is exact-GP and runs on ORC; DEC-688)."
+            if twin and (s.get("twin_arm_of") or {}).get("conv_bo") == TWIN_FALLBACK["conv_bo"] else "")
          + (" Left out for having fewer than " + str(s.get("min_seeds", MIN_SEEDS)) + " seeds: "
             + ", ".join(f"{a} ({n})" for a, n in s["too_few_seeds"].items()) + "." if s.get("too_few_seeds") else "")
          + (" Left out on purpose: " + "; ".join(f"{a} ({why})" for a, why in s["dropped"].items()) + "."

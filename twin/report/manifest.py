@@ -54,8 +54,9 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
         a = arm_of(p.name)
         twin = "twin" in p.relative_to(OUT).parts[:1]          # out/twin/: child 5's twin engine, run here
         if twin and p.parent.name == "rows":
-            made = ("python -m twin.bench ids <run ids> --slice child6 (child6b: sparse-GP seed 12; child6c: Sobol), "
-                    "workers 3 (child6) and 1 (child6b, child6c), portable pin, GitHub runner")
+            made = ("python -m twin.bench ids <run ids> --slice child6 (child6b: sparse-GP seed 12; child6c: Sobol; "
+                    "child6d to child6f: conventional+sparse_hybrid seeds 0 to 14), workers 1 to 3, portable pin, "
+                    "GitHub runner")
             code = "claude/twin-repro db56787 (child 5's engine with children 1, 2 and 4's modules)"
         elif twin and p.name.startswith("diag_sparse"):
             made = ("PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <claude/twin-repro db56787> --mode "
@@ -65,7 +66,7 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             made, code = ("python twin/report/figures.py --summary twin/report/out/twin/summary.json "
                           "--fig twin/report/out/twin/fig", "this commit")
         elif twin:
-            made, code = ("python twin/report/compare.py --bench <the three row files> --drop proposed+conventional=... "
+            made, code = ("python twin/report/compare.py --bench <the six row files> --drop proposed+conventional=... "
                           "(child 3's econ.annual via TWIN_ECON_ROOT)", "this commit; claude/twin-econ b96507d")
         elif a:
             grid, commit, code_sha, cmd = GRIDS[a]

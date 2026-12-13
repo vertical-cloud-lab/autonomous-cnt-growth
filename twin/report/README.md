@@ -2,7 +2,7 @@
 
 > **PRELIMINARY.** Most of this report rests on stand-in campaigns run on the GitHub runner: 16 seeds per arm on the
 > campaign run's virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. A first year on the
-> integrated twin (child 5's engine with children 1, 2 and 4's modules, three arms, 12 seeds) ran here too and has its
+> integrated twin (child 5's engine with children 1, 2 and 4's modules, four arms, 12 seeds) ran here too and has its
 > own section. The ORC grid hasn't run. Every figure says so in its gray tag.
 
 ## What is compared
@@ -69,11 +69,12 @@ year.
 ## The integrated twin's first year
 
 Child 5's twin engine runs child 4's policies on child 1's facility and child 2's truth. Its `initial_twin` rows
-weren't pushed by 02:00 UTC, so three of its arms ran here, one year and 12 seeds each, with child 5's own command and
+weren't pushed by 03:00 UTC, so four arms ran here, one year and 12 seeds each, with child 5's own command and
 numerical pin at `db56787` (DEC-686; rows in [`out/twin/rows/`](out/twin/rows/)). The arms are the cell with the
-sparse-GP qNIPV-then-EI policy, the hand-run lab with child 4's weekly sweeps, and the cell on Sobol recipes as a
-reference. Both labs are ready on a day drawn from 60 to 100. Seed 1 of the sparse-GP arm failed at its first GP fit
-(below), so that arm has seeds 0 and 2 to 12.
+sparse-GP qNIPV-then-EI policy, the hand-run lab with child 4's weekly sweeps, the cell on Sobol recipes as a
+reference and, for like with like, the hand-run lab run by the cell's policy (DEC-688). Both labs are ready on a day
+drawn from 60 to 100. Seed 1 of the sparse-GP arm failed at its first GP fit (below), so that arm has seeds 0 and 2 to
+12.
 
 | Measure | Autonomous lab (child 1's proposed case, sparse-GP policy) | Conventional lab (child 1's conventional case) |
 |---|---|---|
@@ -81,7 +82,7 @@ reference. Both labs are ready on a day drawn from 60 to 100. Seed 1 of the spar
 | Tested forests, year 1 | 3,448 (3,266 to 3,773) | 188 (183 to 198) |
 | Model error over all inputs, day 365 | 64 % (58 to 67) | 528 % (463 to 580) |
 | Truths inside the 90 % interval (all inputs), day 365 | 79 % | 51 % |
-| Seeds within 5 % of the true maximum (10,677 µm, median over seeds) in one year | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
+| Seeds within 5 % of the true maximum (10,784 µm, median over seeds) in one year | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | within 2 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | within 1 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | Best recipe tested, its true height, year 1 | 6,960 µm (65 %) | 3,196 µm (30 %) |
@@ -117,8 +118,19 @@ hand-run lab tests half. Both labs first wait about 83 days for the facility. Af
 waiting for a person after a fault: 887 h, 10 % of the year. Child 1's furnace logs no faults, repairs or maintenance,
 so its hours are optimistic. Every state is in section 5 of [`out/twin/tables.md`](out/twin/tables.md).
 
-The like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the cell
-the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
+**Like with like.** The hand-run lab was also run by the cell's policy (`conventional+sparse_hybrid`, standing in for
+child 5's exact-GP arm, which runs on ORC; DEC-688). It then tests every forest it grows, 386 a year, against 188 with
+child 4's sweeps, which indent only some replicates. Its model misses held-out recipes by 70 % (coverage 89 %),
+against 528 % with sweeps and 64 % in the cell. So in the first year the map's accuracy follows the policy more than
+the lab's pace, as in the stand-ins' like-with-like arms. Two caveats favor this arm's map. Child 1's hand-run
+facility accepts the whole recipe box, so this furnace can set He and a separate preheat, which child 4's sweeps hold
+fixed. And at 386 runs a year the policy never reaches the 2,000 runs at which it switches from mapping (qNIPV) to
+looking for the tallest forest (EI). Its best recipe reaches 25 % of the maximum, against 30 % with sweeps and 65 % in
+the cell, and a tested forest costs $151 with capital. Seeds 4, 6 and 13 failed at a fit the way the cell's seed 1
+did, so this arm has seeds 0 to 3, 5, 7 to 12 and 14.
+
+The other like-with-like arm, the cell running child 4's hand-run policy, is left out of the table and figure. In the
+cell the runs carry the measured film thicknesses, so `Conventional._close_sweep`, which matches runs to its baseline
 exactly, finds none and never adopts a sweep's result. In a 0.4-year run of seed 0 it closed 81 sweeps and adopted
 none, against 6 of 7 in the furnace. Its rows stay in `out/twin/rows/`. Matching each sweep's runs by their index
 would fix it (child 4).
@@ -216,7 +228,8 @@ stays higher.
   lab's hours are optimistic. An on-call person who resets faults remotely (child 1's `remote_reset`, off in these
   rows) is the lever to test.
 - On its own recipes the furnace's model can be better. Run by the optimizer, it misses furnace recipes by 35 % at day
-  365, against 51 % for the cell.
+  365, against 51 % for the cell. In the twin's first year, run by the cell's policy, the hand-run lab misses held-out
+  recipes over all inputs by 70 %, against 64 % in the cell (with the caveats above).
 
 ## Sentences for the proposal
 
@@ -228,18 +241,20 @@ year. That is 14 times as many as a group growing them by hand in a tube furnace
 nanoindenter. Each tested forest costs about $40 with the instrument's capital spread over seven years, against about
 $250 by hand. The instrument costs more each year, so the saving comes from throughput. After one year, a model
 trained on the autonomous lab's data predicts the height of held-out recipes with a typical error of about 50 %; the
-hand-run lab's data give about 155 %. A second simulation, built from separate models of the facility, the growth
-physics and the decision policies, gives the same picture for the first year: about 18 times as many tested forests,
-at about $40 each against about $270. In that simulation the instrument grows forests 56 % of the year; the hand-run
-furnace grows them 10 % of it and stands idle outside working hours. On the first simulation's response, a furnace
-that can set water finds a taller forest sooner than the instrument's optimizer: 96 % of the maximum after five years,
-against 88 %. There, the tallest forest needs water control but neither He nor a separate preheat. On the second
-simulation's response, fitted to published growth data, the tallest forest also needs the gas preheated apart from the
-substrate, and a single-zone furnace with water control reaches only about 85 % of it. Pointed only at the tallest
-forest (log expected improvement), the same simulated instrument reaches 96 % of the maximum within a year, with a
-much poorer map. What the instrument adds is the size and accuracy of the map of the growth window, the cost of each
-point on it, and the choice between mapping and optimizing. Which of the two responses holds is itself a question the
-instrument can settle, since it sets the preheat apart from the substrate.
+hand-run lab's data, with recipes chosen one factor at a time, give about 155 %. Much of that gap is how the recipes
+are chosen: run by the instrument's policy, the hand-run lab's model does about as well in the first year. A second
+simulation, built from separate models of the facility, the growth physics and the decision policies, gives the same
+picture for the first year: about 18 times as many tested forests, at about $40 each against about $270. In that
+simulation the instrument grows forests 56 % of the year; the hand-run furnace grows them 10 % of it and stands idle
+outside working hours. On the first simulation's response, a furnace that can set water finds a taller forest sooner
+than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest forest needs
+water control but neither He nor a separate preheat. On the second simulation's response, fitted to published growth
+data, the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with water
+control reaches only about 85 % of it. Pointed only at the tallest forest (log expected improvement), the same
+simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What the instrument adds is
+the size of the map of the growth window, the cost of each point on it, recipes a furnace can't run, and the choice
+between mapping and optimizing. Which of the two responses holds is itself a question the instrument can settle, since
+it sets the preheat apart from the substrate.
 
 ## Stand-ins, and where the siblings differ
 
@@ -305,10 +320,16 @@ python -m twin.bench ids $(for a in proposed+sparse_hybrid conventional+conventi
   for s in $(seq 0 11); do echo twin_${a}_s${s}_1y; done; done) --slice child6 --workers 3
 python -m twin.bench ids twin_proposed+sparse_hybrid_s12_1y --slice child6b --workers 1     # seed 1 failed
 python -m twin.bench ids $(for s in $(seq 0 11); do echo twin_proposed+sobol_s${s}_1y; done) --slice child6c --workers 1
-# in this repo, with the four files copied to twin/report/out/twin/rows/
-python twin/report/compare.py --bench twin/report/out/twin/rows/initial_twin.slice-child6.jsonl \
-  twin/report/out/twin/rows/adhoc.slice-child6b.jsonl twin/report/out/twin/rows/initial_twin.slice-child6c.jsonl \
-  --drop "proposed+conventional=<the reason in tables.md>" --out twin/report/out/twin
+python -m twin.bench ids $(for s in $(seq 0 11); do echo twin_conventional+sparse_hybrid_s${s}_1y; done) \
+  --slice child6d --workers 3                                    # seeds 4 and 6 failed
+python -m twin.bench ids twin_conventional+sparse_hybrid_s12_1y twin_conventional+sparse_hybrid_s13_1y \
+  --slice child6e --workers 2                                    # seed 13 failed
+python -m twin.bench ids twin_conventional+sparse_hybrid_s14_1y --slice child6f --workers 1
+# in this repo, with the files copied to twin/report/out/twin/rows/
+R=twin/report/out/twin/rows
+python twin/report/compare.py --bench $R/initial_twin.slice-child6.jsonl $R/adhoc.slice-child6b.jsonl \
+  $R/initial_twin.slice-child6c.jsonl $R/adhoc.slice-child6d.jsonl $R/adhoc.slice-child6e.jsonl \
+  $R/adhoc.slice-child6f.jsonl --drop "proposed+conventional=<the reason in tables.md>" --out twin/report/out/twin
 python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig
 for m in dump retry; do      # why seed 1 of the sparse-GP cell fails (a diagnostic; retry takes about 9 minutes)
   PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode $m \

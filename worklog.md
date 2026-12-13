@@ -13,8 +13,9 @@ release notes).
   [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
 - **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
-  80 rows, 7 figures and the video; `out/twin/` with 48 twin-engine rows, their summary and 4 figures;
-  `out/twin_truth/`), `tests/test_report.py`, the child 6 section of `twin/PORTING.md`, and DEC-681 to DEC-687. Commits from dc0acde to 9bc3918 and the provenance commits after it.
+  80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
+  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `tests/test_report.py`, the child 6 section of
+  `twin/PORTING.md`, and DEC-681 to DEC-688. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
@@ -40,6 +41,11 @@ release notes).
     landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
     64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest,
     with the furnace's calendar-driven costs counted from its own ready day like the cell's (DEC-687; $274 before);
+  - like with like on the twin (DEC-688): run by the cell's sparse-GP policy, the hand-run lab tests all its forests
+    (386 a year) and its model misses by 70 % (coverage 89 %), against 528 % with child 4's sweeps and 64 % in the
+    cell; its best recipe reaches 25 % of the maximum. Child 1's hand-run facility accepts the whole recipe box, and
+    at 386 runs a year the policy never switches from qNIPV to EI, so both favor its map. Seeds 4, 6 and 13 failed
+    at a fit like the cell's seed 1;
   - where the hours go in that year (child 1's facility states, `hours.png`): the cell grows forests 56 % of the
     year, the hand-run furnace 10 %, and the furnace stands closed outside people's hours 62 %. The cell's largest
     loss after its ready day is waiting for a person after a fault (887 h); child 1's furnace logs no faults;

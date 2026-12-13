@@ -4,7 +4,7 @@
 | Tested forests, year 1 | 3,448 (3,266 to 3,773) | 188 (183 to 198) |
 | Model error over all inputs, day 365 | 64 % (58 to 67) | 528 % (463 to 580) |
 | Truths inside the 90 % interval (all inputs), day 365 | 79 % | 51 % |
-| Seeds within 5 % of the true maximum (10,677 µm, median over seeds) in one year | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
+| Seeds within 5 % of the true maximum (10,784 µm, median over seeds) in one year | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | within 2 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | within 1 % | 0 of 12 (median not reached) | 0 of 12 (median not reached) |
 | Best recipe tested, its true height, year 1 | 6,960 µm (65 %) | 3,196 µm (30 %) |
