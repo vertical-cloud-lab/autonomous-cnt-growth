@@ -168,7 +168,7 @@ water, which sets the furnace ceilings (below), as nearly irrelevant. A floor on
 also tries a cold start, would address the cause. That row isn't used here, since it doesn't come from child 5's code
 as it stands.
 
-## Child 5's initial grid (cross-check on the policy)
+## Cross-checks on the policy: child 5's and child 4's grids
 
 Child 5's runner grid runs the same campaign engine and virtual lab for the autonomous lab alone: one year from day 0
 at the operations model's rate, seven policies, 12 seeds each. Three policies had all 12 seeds at `2a6d898`
@@ -184,6 +184,14 @@ The trade is the policy's: log EI finds the tallest forests within a year but le
 but doesn't look for the top. This report's cell switches from qNIPV to log EI after 129 days and lands between them:
 86 % of the maximum and a 46 % error over all inputs at day 365. It ran about 3,400 runs in its first year to child
 5's 5,854.
+
+Child 4's grid on child 2's truth ([`POLICIES.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/d42b1c6/twin/POLICIES.md)
+at `d42b1c6`) compares the policies alone, with no facility, at 140 runs each: 8 policies and 12 seeds, each seed its
+own hidden response. Child 4's sweeps recommend 29 % of the tallest forest, with a held-out error in ln H of 1.95 and
+65 % coverage; qNIPV then qLogNEI recommends 67 %, with 0.87 and 88 %. qNIPV alone maps as well as any policy (0.68,
+84 %) and recommends under 20 %. No policy gets within 5 % of the maximum by 140 runs. The twin's like-with-like arm
+behaves like child 4's qNIPV row, since at 386 runs a year it never reaches the switch to EI. Its map is better than
+the sweeps' and its best recipe lower (25 % against 30 % in the twin).
 
 ## Figures
 
