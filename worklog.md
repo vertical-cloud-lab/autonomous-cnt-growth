@@ -57,7 +57,8 @@ release notes).
     lengthscales below 1e-4 for T_s, x_C2H4 and f_He and 141 for Fe, so each run's three Fe stripes act as one
     inducing point. Child 5's jitter retry (in `twin/bench.py`, for campaign-engine rows only) gets the row through
     the year, but refits start from the last fit, nine inputs keep those lengthscales through all 11 fits, and the
-    best recipe stays the one from day 70 (34 % of the maximum, against a median 65 %);
+    best recipe stays the one from day 70 (34 % of the maximum, against a median 65 %). Seeds 0 and 2 don't fail
+    and their lengthscales move, but in seed 0 water's stays at 100 to 200 from the third fit on;
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
   table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's

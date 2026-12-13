@@ -144,9 +144,13 @@ the year, needing it at 6 of its 11 fits. Every refit starts from the last one (
 through all 11 fits nine inputs keep the first fit's lengthscales; only t_g's moves. The best recipe it tests is one
 from day 70, at 34 % of the maximum, against a median 65 % for the other seeds. Its 4,799 tested forests still map the
 space well (model error 46 %) ([`out/twin/diag_sparse_s1_retry.json`](out/twin/diag_sparse_s1_retry.json)). So the
-retry gets the run past the failure and leaves the optimizer stuck. A floor on the lengthscales, or a refit that also
-tries a cold start, would address the cause. That row isn't used here, since it doesn't come from child 5's code as it
-stands.
+retry gets the run past the failure and leaves the optimizer stuck. Seeds 0 and 2, which don't fail, move their
+lengthscales between fits ([`out/twin/diag_sparse_s0_trace.json`](out/twin/diag_sparse_s0_trace.json),
+[`s2`](out/twin/diag_sparse_s2_trace.json); both rerun their rows exactly), so the freeze is seed 1's. Seed 0 shows a
+milder form of it: from its third fit to its last, water's lengthscale stays at 100 to 200, so that model treats
+water, which sets the furnace ceilings (below), as nearly irrelevant. A floor on the lengthscales, or a refit that
+also tries a cold start, would address the cause. That row isn't used here, since it doesn't come from child 5's code
+as it stands.
 
 ## Child 5's initial grid (cross-check on the policy)
 
@@ -334,6 +338,10 @@ python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig 
 for m in dump retry; do      # why seed 1 of the sparse-GP cell fails (a diagnostic; retry takes about 9 minutes)
   PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode $m \
     --out twin/report/out/twin/diag_sparse_s1_$m.json
+done
+for s in 0 2; do              # the same fits on two seeds that don't fail (about 7 minutes each)
+  PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode trace --seed $s \
+    --out twin/report/out/twin/diag_sparse_s${s}_trace.json
 done
 ```
 

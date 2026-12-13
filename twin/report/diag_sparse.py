@@ -8,6 +8,7 @@ portable pin (``twin.repro.apply``; start Python with ``PYTHONHASHSEED=0``), wit
   eigenvalues of their kernel block, then fail as the row did (the lengthscales of every fit are recorded in both modes);
 * ``--mode retry``: on that failure, retry with 10, 100 and 1000 times the jitter, as ``twin/bench.py`` already does for
   the campaign engine's rows (its ``_sim_campaign``) but not for the twin engine's sparse arms, and run on.
+* ``--mode trace``: the same as retry, run on a seed that doesn't fail, to see whether its lengthscales move.
 
     PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> \\
         --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json
@@ -21,7 +22,8 @@ import time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--repro", required=True, help="a checkout of claude/twin-repro (db56787)")
-ap.add_argument("--mode", choices=("dump", "retry"), default="dump")
+ap.add_argument("--mode", choices=("dump", "retry", "trace"), default="dump",
+                help="trace: as retry, for a seed that doesn't fail, to record every fit's lengthscales")
 ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--years", type=float, default=1.0)
 ap.add_argument("--out", required=True)

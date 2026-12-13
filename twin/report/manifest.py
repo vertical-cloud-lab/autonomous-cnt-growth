@@ -59,8 +59,9 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
                     "GitHub runner")
             code = "claude/twin-repro db56787 (child 5's engine with children 1, 2 and 4's modules)"
         elif twin and p.name.startswith("diag_sparse"):
-            made = ("PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <claude/twin-repro db56787> --mode "
-                    + p.stem.rsplit("_", 1)[-1] + " (a diagnostic of sparse-GP seed 1, not a result)")
+            seed, mode = p.stem.split("_")[2][1:], p.stem.rsplit("_", 1)[-1]
+            made = (f"PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <claude/twin-repro db56787> --mode {mode} "
+                    f"--seed {seed} (a diagnostic of the sparse-GP cell's fits, not a result)")
             code = "this commit; claude/twin-repro db56787"
         elif twin and p.parent.name == "fig":
             made, code = ("python twin/report/figures.py --summary twin/report/out/twin/summary.json "
