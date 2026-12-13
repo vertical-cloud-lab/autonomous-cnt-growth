@@ -1,0 +1,37 @@
+{
+ "title": "The inlet coupling reaches 298 °C with 750 °C gas; its FKM O-ring is rated to 204 °C",
+ "tag": "SIMULATED, 3D heat and gas flow model, BYU recipe A, section through the inlet",
+ "size": "full",
+ "name": "inlet_seals",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/viz/byua_950_pre_section.npz",
+   "what": "y = 0 section, cell centers within the slab"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_pre.json",
+   "what": "cht/post.py parts: hottest cell of each part"
+  }
+ ],
+ "numbers": {
+  "case": "byua_950_pre",
+  "time": "5100",
+  "T_inlet_C": 750.0,
+  "IN_COUPLING": 297.8,
+  "IN_KFRING": 238.5,
+  "IN_ADAPTER": 236.5,
+  "QUARTZ_TUBE": 360.2,
+  "FKM_continuous_C": 204.0
+ },
+ "notes": "Upper bound for a preheater whose hot zone ends at the coupling: the 750 C gas starts at the coupling's upstream face, which radiates into the tube as a black disc at 750 C",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "de4bc4c",
+ "checks": "pass"
+}

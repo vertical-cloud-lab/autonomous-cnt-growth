@@ -57,8 +57,13 @@ decisions; it is not an approval (approvals are quoted in `decisions/decisions.c
   `fab/gcode`, `fab/out`, `fab/img`, `fab/setup_sheets`, `fab/sheet` and `electronics/out`. The trace check found 38
   lines of this ping's electronics, tools and consumables BOMs tracing to no requirement (14 of them, MC9 to MC30,
   were at first misread as control-BOM lines); each now names the requirement it serves (a consumable takes its
-  parent part's), and the trace check passes with 0 errors. `check_all.py` hit its 40-minute limit inside the CAD model checks, which
-  this ping does not touch; the rest was run without them (see the PR comment).
+  parent part's), and the trace check passes with 0 errors. A first `check_all.py` hit its 40-minute limit inside the CAD model checks; the
+  whole run, CAD included, took 52 minutes at 2f89108: 46 checks pass, 12 fail. The failures not caused by this
+  ping are the growth assembly replay (step 3's DAQ screws hit the LabJack model; steps from PR 40, part from
+  PR 57) and nine manifests other pings' library and script changes made stale. This ping's are the trace (fixed
+  at b3676d8), `proposal/strategy/out` (stale since XM1 was dropped) and, after the run, `operations/out` (stale
+  since the trace fix; only `traces_to` changed, which its model does not read). Both folders are left to their
+  owners.
 - **Clips (unlisted):** FP-02 x36m7t2XLv8, FP-07 DRpKVtLv0sU, FP-26 _5DYZqFcQRU, FP-01 O4VFE1SYSoY, harnesses
   DQHplrCvWH8. FP-03 qaH6yFpivFw and FP-04 neFKMrLDUfo replace KGoRObB3XCg and MS2v0uTSRfA, which showed the
   old 14 mm stock. C65B3X23EuY is a duplicate of the FP-01 clip (a retry after the first
@@ -67,5 +72,5 @@ decisions; it is not an approval (approvals are quoted in `decisions/decisions.c
 - **Unsure:** NFPA 79 ampacities were recalled, not read (nfpa.org was down); 17 pinout rows are not verified (parts not
   chosen, retired parts, unpublished pinouts and three pages that blocked both routes); the shop allowances are digital-alloy-lab's, not BYU's.
 - **Next:** the CAD owners decide the proposed changes; the BYU shop reviews the programs on its control and dry
-  runs them; SendCutSend quotes the plates on upload; the unverified pinouts are checked on receipt (the list at the end of `electronics/pinouts.md`); Brian and BYU EHS decide RISK-984.
-- **Time:** 20:40 to about 02:40 UTC (six hours).
+  runs them; SendCutSend quotes the plates on upload; the unverified pinouts are checked on receipt (the list at the end of `electronics/pinouts.md`); Brian and BYU EHS decide RISK-984; the X3 junction box needs an enclosure line (AutomationDirect's listings load by script and Hammond's pages refuse the runner).
+- **Time:** 20:40 UTC on 2026-12-12 to about 01:30 UTC on 2026-12-13 (plan: six hours, to 02:40).

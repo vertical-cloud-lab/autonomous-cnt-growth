@@ -1,5 +1,5 @@
 {
- "title": "Set point drives coupon spread (+17 K); preheater drives acetylene (+219 ppm) and inlet coupling (+158 K)",
+ "title": "Set point widens the spread (+16 K), argon the ±5 K square (+3 mm); preheating adds acetylene (+219 ppm)",
  "tag": "SIMULATED, 3D heat and gas flow model, 8 runs changing 7 settings at once",
  "size": "full",
  "name": "doe_effects",
@@ -37,16 +37,16 @@
     "T_inlet": 219.465
    }
   },
-  "coupling_max_C": {
-   "mean": 110.1,
+  "zone5_mm": {
+   "mean": 10.0,
    "effects": {
-    "T_set_C": 8.4,
-    "sccm": 2.8,
-    "x_C2H4": 1.35,
-    "x_He": 1.2,
-    "ar_share": 2.35,
-    "h2o_ppm": 8.05,
-    "T_inlet": 158.05
+    "T_set_C": -2.0,
+    "sccm": -1.0,
+    "x_C2H4": 1.0,
+    "x_He": -0.0,
+    "ar_share": 3.0,
+    "h2o_ppm": -1.0,
+    "T_inlet": 0.0
    }
   }
  },
@@ -55,6 +55,6 @@
   1920,
   1080
  ],
- "built_at_commit": "9bbed10",
+ "built_at_commit": "e2431f0",
  "checks": "pass"
 }
