@@ -131,8 +131,13 @@ Where the hours go explains much of the gap in throughput. The cell grows forest
 hand-run furnace 10 %; the furnace stands closed outside people's hours 62 % of the year. That is a factor of 5.4. The
 rest is that the cell grows more forests in each hour of growing (0.7 against 0.4) and tests every one, while the
 hand-run lab tests half. Both labs first wait about 83 days for the facility. After that, the cell's largest loss is
-waiting for a person after a fault: 887 h, 10 % of the year. Child 1's furnace logs no faults, repairs or maintenance,
-so its hours are optimistic. Every state is in section 5 of [`out/twin/tables.md`](out/twin/tables.md).
+waiting for a person after a fault: 887 h, 10 % of the year. In a what-if on the Sobol cell (12 seeds;
+[`whatif_remote_reset.py`](whatif_remote_reset.py),
+[`out/twin/whatif_remote_reset.json`](out/twin/whatif_remote_reset.json)), an on-call person who resets faults
+remotely (child 1's `remote_reset`, off in every row here) cuts the Sobol cell's wait from 906 to 583 h. The cell then
+tests 5 % more forests (2 to 8 % by seed) for 25 more person hours a year; being on call isn't priced. The rest of the
+wait is faults a person must clear in the lab. Child 1's furnace logs no faults, repairs or maintenance, so its hours
+are optimistic. Every state is in section 5 of [`out/twin/tables.md`](out/twin/tables.md).
 
 **Like with like.** The hand-run lab was also run by the cell's policy (`conventional+sparse_hybrid`, standing in for
 child 5's exact-GP arm, which runs on ORC; DEC-688). It then tests every forest it grows, 386 a year, against 188 with
@@ -253,8 +258,8 @@ stays higher.
   facility (a median of 83 days).
 - In the twin's first year the cell waits for a person after a fault for 887 h (10 % of the year), more than its
   maintenance, checks, gas changes and unloading together (568 h). Child 1's furnace logs no faults, so the hand-run
-  lab's hours are optimistic. An on-call person who resets faults remotely (child 1's `remote_reset`, off in these
-  rows) is the lever to test.
+  lab's hours are optimistic. An on-call person who resets faults remotely recovers about a third of that wait in a
+  what-if (above); the rest needs a person in the lab.
 - On its own recipes the furnace's model can be better. Run by the optimizer, it misses furnace recipes by 35 % at day
   365, against 51 % for the cell. In the twin's first year, run by the cell's policy, the hand-run lab misses held-out
   recipes over all inputs by 70 %, against 64 % in the cell (with the caveats above).
@@ -367,6 +372,11 @@ for s in 0 2; do              # the same fits on two seeds that don't fail (abou
   PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro /path/to/claude/twin-repro --mode trace --seed $s \
     --out twin/report/out/twin/diag_sparse_s${s}_trace.json
 done
+# what-if: an on-call person resets faults remotely (child 1's remote_reset), the Sobol cell, about 6 minutes
+PYTHONHASHSEED=0 python twin/report/whatif_remote_reset.py run --repro /path/to/claude/twin-repro \
+  --rows twin/report/out/twin/whatif/remote_reset.jsonl --seeds 0-11 --check 0
+python twin/report/whatif_remote_reset.py summary --rows twin/report/out/twin/whatif/remote_reset.jsonl \
+  --baseline $R/initial_twin.slice-child6c.jsonl --out twin/report/out/twin/whatif_remote_reset.json
 ```
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s

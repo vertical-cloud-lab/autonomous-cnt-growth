@@ -143,3 +143,29 @@ def test_stand_in_rows_load_and_count():
     y2 = CMP.count_in_year(r, "tested", 2)
     assert y2 is not None and y2 > 1000
     assert np.all(np.diff([d for d, _ in r["best_curve"]]) >= 0)
+
+
+def test_whatif_summary_pairs_seeds_and_groups_hours(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    import whatif_remote_reset as WR
+
+    def row(arm, seed, grow, wait, tested):
+        return dict(cfg=dict(arm=arm, seed=seed), horizon_days=10.0,
+                    result=dict(ready_day=2.0, cell_state_h={"growth run": grow, "waiting for a person (fault)": wait,
+                                                            "before the facility is ready": 48.0,
+                                                            "no request from the policy": 192.0 - grow - wait},
+                                windows={"1.0y": dict(forests_tested=tested, forests_grown=tested, results=tested)}))
+
+    what, base = tmp_path / "what.jsonl", tmp_path / "base.jsonl"
+    what.write_text("\n".join(json.dumps(row("remote_reset+sobol", s, 110.0, 10.0, 105)) for s in range(12)) + "\n")
+    base.write_text("\n".join(json.dumps(row("proposed+sobol", s, 100.0, 20.0, 100)) for s in range(12)) + "\n")
+    out = tmp_path / "s.json"
+    WR.summary(SimpleNamespace(rows=str(what), baseline=str(base), policy="sobol", out=str(out)))
+    s = json.loads(out.read_text())
+    assert s["n"] == 12 and s["ready_day_same"]
+    assert s["hours_median"]["waiting for a person after a fault"]["paired_change"] == -10.0
+    assert s["hours_median"]["growing forests"]["remote_reset"] == 110.0
+    assert s["tested_paired_ratio"]["median"] == pytest.approx(1.05)
+    assert "check" not in s
