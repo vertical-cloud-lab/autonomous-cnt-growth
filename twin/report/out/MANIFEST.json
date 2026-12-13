@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T02:12:18Z",
-  "git_commit": "d5d8b099b18a3c98469a7e40ec123d771bf3324f",
+  "generated_utc": "2026-12-13T02:37:45Z",
+  "git_commit": "149fb0009d8dcfaebc894defb844037ec9c0b756",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -9,9 +9,10 @@
     "twin/report/child5_initial.py",
     "twin/report/stats.py",
     "twin/report/furnace_ceiling.py",
-    "twin/report/furnace_ceiling_twin.py"
+    "twin/report/furnace_ceiling_twin.py",
+    "twin/report/diag_sparse.py"
   ],
-  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv",
+  "command": "TWIN_ECON_ROOT=<checkout of claude/twin-econ at b96507d> python twin/report/compare.py --rows twin/report/out/standin/rows && python twin/report/figures.py && python twin/report/animate.py --rows twin/report/out/standin/rows --out /tmp/anim (mp4, frames and animation.json copied to out/anim; its YouTube fields added by hand) && python twin/report/child5_initial.py --rows <claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl> --code 2a6d898 && python twin/report/furnace_ceiling.py && TWIN_TRUTH_ROOT=<checkout of claude/twin-truth at 787867a> python twin/report/furnace_ceiling_twin.py --seeds 16 && (in a checkout of claude/twin-repro at db56787) python -m twin.bench ids <twin_ARM_sSEED_1y for proposed+sparse_hybrid, conventional+conventional and proposed+conventional, seeds 0 to 11> --slice child6 --workers 3, the same for proposed+sparse_hybrid seed 12 (--slice child6b) and proposed+sobol seeds 0 to 11 (--slice child6c), rows copied to out/twin/rows && python twin/report/compare.py --bench out/twin/rows/initial_twin.slice-child6.jsonl out/twin/rows/adhoc.slice-child6b.jsonl out/twin/rows/initial_twin.slice-child6c.jsonl --drop 'proposed+conventional=<reason>' --out twin/report/out/twin && python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig; the rows in out/standin/rows came from twin/report/standin.py at the grid commits listed in twin/report/MANIFEST.csv && PYTHONHASHSEED=0 python twin/report/diag_sparse.py --repro <checkout of claude/twin-repro at db56787> --mode dump --out twin/report/out/twin/diag_sparse_s1_dump.json && (the same with --mode retry --out twin/report/out/twin/diag_sparse_s1_retry.json)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -539,6 +540,16 @@
       "path": "tables.md",
       "bytes": 12466,
       "sha256": "8ba79903abb4522579b013b472dfdd316145b5d7f698ac15780d6ae9d3c0f4d2"
+    },
+    {
+      "path": "twin/diag_sparse_s1_dump.json",
+      "bytes": 3359,
+      "sha256": "e3060329d71f6e6f90430ee88eddad720e3c0127b7b8d936ef5bf61c3670bf7d"
+    },
+    {
+      "path": "twin/diag_sparse_s1_retry.json",
+      "bytes": 20344,
+      "sha256": "f1b34e1248998a480d4d6418e2c0cfc39ab91baac53f8a1a78c1f62e90b3df3f"
     },
     {
       "path": "twin/fig/cost_by_category.png",
