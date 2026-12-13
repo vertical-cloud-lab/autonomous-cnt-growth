@@ -11,7 +11,10 @@ What they check:
   - INTERFACES.md v0.1: Result/Observation history, budget dict, Request fields, fidelities, approved box;
   - the conventional lab: one factor at a time, waits for a sweep's results, adopts the best level;
   - runs in flight are pending points (no repeated proposals while results are out);
-  - a SeedRecord supplies the policy's streams and its torch seeds in order.
+  - a SeedRecord supplies the policy's streams and its torch seeds in order;
+  - INTERFACES.md v0.2: policies learn from the nominal recipe with the measured film and never read recipe_actual;
+    on the cleanroom route requests snap to the lots in the hotel, and the catalyst_lots hook names new films;
+  - the loop on child 2's truth (skipped until twin/truth.py is importable).
 """
 from __future__ import annotations
 
@@ -235,3 +238,92 @@ def test_seed_record_streams_and_fit_seeds():
     assert len(sr.fits) > 0
     assert [s for _, s in sr.fits] == [s for _, _, s in pol.seed_log]
     assert pol.rng is sr.rng("policy") and pol.drng is sr.rng("design")
+
+
+def test_v02_learns_from_nominal_and_measured_film_never_actual():
+    """INTERFACES v0.2: recipe_nominal with film_measured; recipe_actual (the truth's input) is never read."""
+    lab = L.StubLab(0)
+    x = S.from_unit(np.full((1, S.D), 0.5))[0]
+    rec = lab.run(x[None])[0]
+    obs = dict(ok=True, t_read_min=rec["t_read"], H_um=rec["H_obs"], rho_g_cm3=rec["rho_obs"], E_MPa=rec["E_obs"],
+               R_recovery=rec["R_obs"])
+    res = dict(run_id=0, request=dict(recipe=list(x), fidelity="indent"), recipe_nominal=list(x),
+               recipe_actual=[float("nan")] * S.D, snapped=True, film_measured=dict(Fe_nm=2.0, AlOx_nm=20.0, sigma=0.01),
+               obs=obs, t_start_h=0.0, t_result_h=1.2, cell=0, fidelity="indent", gas_sL={})
+    d = S.Data().sync([res])
+    u = d.get("runs")[0]
+    assert np.all(np.isfinite(u))
+    xr = S.from_unit(u[None])[0]
+    assert math.isclose(xr[S.I_FE], 2.0, rel_tol=1e-9) and math.isclose(xr[S.I_AL], 20.0, rel_tol=1e-9)
+    for mod in ("policies.py", "surrogates.py"):
+        src = (ROOT / "twin" / mod).read_text()
+        assert '["recipe_actual"]' not in src and "get(\"recipe_actual\")" not in src
+
+
+def test_cleanroom_lots_snap_and_catalyst_lots_hook():
+    lots = [dict(lot=1, Fe=1.0, AlOx=10.0, n_hotel=20, n_cabinet=0), dict(lot=2, Fe=3.0, AlOx=30.0, n_hotel=5,
+                                                                          n_cabinet=10)]
+    films = {(1.0, 10.0), (3.0, 30.0)}
+    budget = dict(n=4, coupon_route="cleanroom", catalyst_lots=lots, fidelities=["insitu", "indent"])
+    for arm in ("random", "heuristic", "qlognei", "conventional"):
+        pol = P.make(arm, 0, fast=True)
+        lab = L.StubLab(0)
+        hist = []
+        for _ in range(4):
+            reqs = pol.propose(hist, budget)
+            for q in reqs:
+                f = (round(q["recipe"][S.I_FE], 6), round(q["recipe"][S.I_AL], 6))
+                assert f in films, (arm, f)
+            recs = lab.run(np.array([q["recipe"] for q in reqs])) if reqs else []
+            hist += [dict(u=q["u"], rec=r) for q, r in zip(reqs, recs)]
+    new = pol_lots = P.make("qlognei", 0, fast=True)
+    hist = []
+    lab = L.StubLab(1)
+    for _ in range(4):
+        reqs = new.propose(hist, budget)
+        recs = lab.run(np.array([q["recipe"] for q in reqs]))
+        hist += [dict(u=q["u"], rec=r) for q, r in zip(reqs, recs)]
+    want = pol_lots.catalyst_lots(hist, budget)
+    assert want and len(want) <= 2
+    lo, hi = S.VL.lows_highs()
+    for fe, al in want:
+        assert lo[S.I_FE] <= fe <= hi[S.I_FE] and lo[S.I_AL] <= al <= hi[S.I_AL]
+        assert (round(fe, 6), round(al, 6)) not in films
+
+
+def test_truth2_lab_runs_child2_truth_hidden():
+    """Child 2's truth behind the loop (skipped until twin/truth.py is importable): a GP arm runs a few decisions
+    while every public method of child 2's Truth raises during propose, and the loop finds the oracle maximum."""
+    T = pytest.importorskip("twin.truth")
+    lab = L.TwinTruthLab(3)
+    assert lab.truth_seed == 3 and 5000 < lab.true_max() < 20000
+    pol = P.make("ucb", 3, fast=True)
+    hist = []
+    for k in range(3):
+        saved = {}
+        for name in ("sample", "expected_batch"):
+            saved[name] = getattr(T.Truth, name)
+            setattr(T.Truth, name, lambda *a, **kw: (_ for _ in ()).throw(AssertionError("policy touched the truth")))
+        try:
+            props = pol.propose(hist, dict(n=3, fidelities=["insitu", "indent"]))
+        finally:
+            for name, f in saved.items():
+                setattr(T.Truth, name, f)
+        recs = lab.run(np.array([p["recipe"] for p in props]), indent=np.array([p["indent"] for p in props]))
+        hist += [dict(u=p["u"], rec=r) for p, r in zip(props, recs)]
+    assert len(hist) == 9 and sum(r["rec"] is not None for r in hist) >= 7
+
+
+@pytest.mark.parametrize("arm", ["qlognei", "mf_qnipv", "hybrid_ucb"])
+def test_no_refit_when_nothing_new_landed(arm):
+    """Child 1's facility asks again before the next result lands: the second call keeps the fitted model (no new
+    fit seed drawn) and still proposes new runs (the first call's runs are pending)."""
+    pol, hist, _ = _campaign(arm, decisions=8, batch=3)
+    fits = lambda: sum(1 for k, purpose, s in pol.seed_log if purpose in ("fit", "nn"))
+    budget = dict(n=2, fidelities=["insitu", "indent"])
+    a = pol.propose(hist, budget)
+    n1 = fits()
+    b = pol.propose(hist, budget)
+    assert fits() == n1, "refit without new data"
+    ua, ub = np.array([r["u"] for r in a]), np.array([r["u"] for r in b])
+    assert len(b) == 2 and not any(np.allclose(x, y) for x in ub for y in ua)

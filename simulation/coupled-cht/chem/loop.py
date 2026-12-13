@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -112,7 +113,10 @@ def continue_case(case: Path, iters: int, nproc: int = 2) -> int:
     txt = cd.read_text()
     end = int(round(float(t))) + iters
     txt = re.sub(r"\nendTime\s+[^;]+;", f"\nendTime {end};", txt)
+    txt = re.sub(r"\nwriteInterval\s+[^;]+;", f"\nwriteInterval {iters};", txt, count=1)   # write the last one
     cd.write_text(txt)
+    for proc in case.glob("processor*"):   # a stale decomposition holds later, partial time folders
+        shutil.rmtree(proc)
     docker(case, "decomposePar -allRegions -force -latestTime", "log.decompose_chem")
     rc = docker(case, f"mpirun --oversubscribe -np {nproc} chtMultiRegionSimpleFoam -parallel", "log.solve_chem",
                 check=False)

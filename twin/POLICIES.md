@@ -1,0 +1,183 @@
+# Twin policies and surrogates (child 4, issue 72)
+
+What decides the next growth runs in the CNT twin, and the models those decisions learn from. The CNT counterpart
+of byu-vcl's `vertical-lab/twin/policies.py` and its round-2 and round-3 policies (`twin/opt/policies2.py`,
+`policies3.py`). What was ported and what was left out is in [`PORTING.md`](PORTING.md).
+
+| File | What it holds |
+|---|---|
+| [`policies.py`](policies.py) | every arm, behind `propose(history, budget, rng)`; `make(name, seed)` |
+| [`surrogates.py`](surrogates.py) | what the policies learn from: the data adapter, exact BoTorch GPs, the physics-informed GP, the hybrid model, the height-and-modulus GP, exact greedy integrated-variance reduction |
+| [`policy_loop.py`](policy_loop.py) | a minimal closed loop (no facility): stub lab or the campaign run's virtual lab, a common recommender, regret and held-out model error; grid mode for many seeds |
+| [`figures/policies_regret.py`](figures/policies_regret.py) | aggregates a grid into `out/policies/` and draws the comparison |
+| [`tests/test_policies.py`](tests/test_policies.py) | 48 tests, about 6 min on 4 cores (the one on child 2's truth is skipped until `twin/truth.py` is on the branch) |
+
+## The call
+
+As [`INTERFACES.md`](INTERFACES.md) v0.2 section 3 fixes it:
+
+```python
+from twin import policies as P
+pol = P.make("qlognei", seed=3, seed_record=sr, seeding=None)   # sr: twin.seeding.SeedRecord (child 5), optional
+batch = pol.propose(history, budget, rng)    # list of Request dicts: recipe, fidelity, tag, priority (+ extras)
+pol.observe(result)                          # optional, a no-op: propose reads the history
+pol.catalyst_lots(history, budget, rng)      # optional, GP arms: the (Fe, Al2O3) films worth a new cleanroom lot
+u_best = pol.recommend(history)              # the policy's own best recipe (unit cube)
+```
+
+- **History.** `history` is the facility's list of `Result`s, read, never changed. A policy learns from
+  `recipe_nominal`, with the metrology station's `film_measured` for Fe and Al₂O₃ when there is one, and never
+  reads `recipe_actual` (a test checks it). `surrogates.entry` is the one adapter: it also takes v0.1 Results and
+  the virtual lab's records.
+- **Budget.** `budget["n"]` is how many requests the facility takes now. `fidelities` limits the fidelity: an arm
+  that would indent sends `insitu` when the facility has no indenter. `approved_box` bounds the candidates.
+- **Lots.** On the cleanroom route, candidates take the films of the lots in the hotel (`catalyst_lots`). Every
+  request is then snapped to the nearest lot (log distance), as the facility snaps it, so an arm scores what will
+  actually grow.
+- **In flight.** Runs proposed but not back are pending points in every GP arm's acquisition (byu-vcl round 3's
+  kriging believer), so a facility that asks again before results land gets different recipes.
+
+## The arms
+
+All arms are named in `policies.POLICIES`. "Data" arms build a dataset; "optimize" arms look for the tallest
+forest. Times are a 20-decision run on the stub lab (test `fast` settings) and a 140-run campaign on the virtual
+lab (full settings, one core).
+
+| Arm | Goal | What it does | From |
+|---|---|---|---|
+| `random` | data | a random recipe | byu-vcl `Random` |
+| `sobol` | data | a scrambled Sobol design in order | byu-vcl `policies2.Sobol` |
+| `grid` | data | a 3-level full factorial over the ten inputs, random order | campaign run |
+| `heuristic` | optimize | reference recipes, then one or two inputs moved from one of the two best stripes | byu-vcl `policies2.Heuristic` |
+| `tiered`, `tiered_mis` | optimize | screen 256 recipes with the kinetic model at expert parameters, rank the forests by a grower's rule of thumb (correct, or each weight off by a lognormal factor of sigma 0.4), grow the 24 best | byu-vcl `Tiered`, `TieredMis` |
+| `cost_aware` | optimize | EI per instrument minute, distance-penalized batches | byu-vcl `CostAware`, `GPBO` |
+| `qnipv` | data | integrated posterior variance over 256 reference recipes, reduced exactly and greedily (surrogates.greedy_ipv) | added |
+| `qnipv_botorch` | data | the same criterion through BoTorch's `qNegIntegratedPosteriorVariance` (validation; slower) | added |
+| `qnipv_cost` | data | qNIPV per cell minute (55.3 min + growth time) | added |
+| `qlognei`, `ucb` | optimize | BoTorch `qLogNoisyExpectedImprovement`, `qUpperConfidenceBound` (beta 4) | added |
+| `pigp_qnipv`, `pigp_qlognei`, `pigp_ucb` | both | the same on the physics-informed GP (kinetic-model mean) | added |
+| `hybrid_ucb` | optimize | UCB on kinetic model + residual MLP ensemble | added |
+| `mf_qnipv`, `mf_qnipv_usd` | data | multi-fidelity: grow only, or grow and indent, per run; exact variance reduction of a height-and-modulus GP per minute (or per dollar) | added |
+| `nipv_then_lognei`, `pigp_nipv_then_lognei` | both | qNIPV, then qLogNEI (switch rule below) | added |
+| `conventional` | optimize | the manual lab: one factor at a time, a week at a time, decided by a person | added |
+| `sparse_qnipv`, `sparse_qnipv_cost`, `sparse_ucb`, `sparse_ei`, `sparse_hybrid` | both | the campaign run's inducing-point GP and exact greedy batches (`simulation/campaign/engine.py`), for multi-year campaigns | campaign run |
+
+Every GP arm's first batch is the same seven Sobol recipes (the campaign run's first batch), or child 5's `cnt7`
+seed designs with `make(..., seeding="cnt7")`, so no arm's lead is only a warm start (DAL #275).
+
+## Surrogates
+
+- **The GP.** Exact BoTorch `SingleTaskGP`: Matérn-5/2 ARD with BoTorch's dimension-scaled priors, outcomes
+  standardized. It models ln(H + 1 µm) of a stripe over the ten inputs, with the tenth input the time of the
+  reading. The in-situ readings at 25, 50 and 75 % of the growth time are therefore extra points of the same
+  function. Hyperparameters are fit on a seeded subset of at most 600 readings, and the model conditions on up to
+  4,000. Past that, use the sparse arms.
+- **Physics-informed GP (`PIGP`).** A GP prior whose mean is the kinetic model: the campaign run's 27-parameter
+  growth law (Arrhenius rate times stretched-exponential lifetime, with water, carbon-supply and forest terms). It
+  is refit by least squares whenever the readings grow by half. The posterior is the kinetic model plus an exact GP
+  on its residuals.
+  - The mean enters qLogNEI and UCB through an MC objective that adds m(x) to every sample.
+  - qNIPV doesn't depend on the mean, so it uses the residual GP.
+  - The kinetic model is deliberately not the truth's model. It never sees the truth's parameters (child 2's
+    `twin/physics.py` has the shared closed forms that both are written in).
+- **Hybrid.** The kinetic model plus a five-member MLP ensemble on its residuals; the spread gives the interval.
+- **Height and modulus (`TwoOutput`).** One BoTorch `MultiTaskGP` (ICM) on ln(H + 1) of every stripe and ln E of
+  indented stripes, so height-only runs also inform the modulus.
+
+## Seeds and replays
+
+Every random number a policy draws comes from one of these:
+
+- **With a SeedRecord** (child 5's `twin/seeding.py`):
+  - its `policy` stream for choices;
+  - its `design` stream for candidate sets and Sobol scrambles;
+  - `fit_seed()` in order for every torch fit, acquisition and MC sampler.
+- **Without one:**
+  - `default_rng([seed, 5 or 8, crc32(name)])`;
+  - per-fit seeds `derive_seed(seed, crc32(name), decision, purpose)`.
+- **An `rng` passed to `propose`** (the facility's policy stream) is adopted on the first call and kept.
+
+Every BoTorch fit and acquisition runs inside `torch.random.fork_rng()` with `torch.manual_seed(that seed)`, so
+torch's global generator never moves and a GP row replays bit-identically on CPU. The test moves the global
+generator between two replays and compares every proposal bit for bit. Every seed used is in `seed_log`.
+
+## The qNIPV-then-qLogNEI switch rule
+
+The arm switches at the first decision where the GP's mean posterior variance over the 256 reference recipes has
+fallen to **10 % of its prior variance**, which means the model explains 90 % of the variance over the recipe
+space. The rule uses only the model and never looks at the truth. It also switches at **2,000 runs** at the
+latest (the campaign run's `HYBRID_SWITCH_RUNS`). Once switched, it never goes back, and one run in eight stays on
+qNIPV so the dataset keeps improving. There is no stopping rule.
+
+On seed 0 of the virtual lab the ratio falls from 0.33 after 7 runs to 0.088 at 105 runs, so the switch comes at
+run 105. It falls in steps, when the hyperparameters are refit (0.085 to 0.042 at run 126).
+
+## Cost per fidelity
+
+The cost-aware arms charge **instrument minutes**: the cell's 55.3 min plus the growth time (operations model),
+and 15 min of indenter time per indented stripe. `mf_qnipv_usd` charges child 3's marginal consumables instead:
+
+- $8.74 a grown run;
+- $0.012 an indentation test (punches cost $67.74 a year for 5,645 tests).
+
+These come from `twin/econ_out/lines.csv` when it is present, otherwise from the snapshot in `ECON_SNAPSHOT`
+(claude/twin-econ at 839fc36).
+
+**Finding: the multi-fidelity arm indents almost every run.**
+
+- In minutes, three indentations add 45 min to a 65 min run.
+- In dollars, they add about a cent.
+- Meanwhile, the modulus model starts far less certain than the height model.
+
+On the virtual lab (seed 0), 136 of the first 140 runs were indented. The dear fidelity of this instrument is the run
+itself, not the test, so the cost-aware arms charge cell minutes (a shorter growth is cheaper). The choice not to
+indent matters only when the indenter is the bottleneck: the conventional lab's shared indenter, or a cyclic block
+much longer than 6 min.
+
+## The conventional lab
+
+`conventional` is how a CNT growth group runs a hot-wall tube furnace today:
+
+- **One factor at a time** around BYU's hot-wall recipe (750 °C, H₂/C₂H₄ 400/700 sccm, 3 nm Fe on 30 nm Al₂O₃,
+  5 min), in the order temperature, C₂H₄ fraction, H₂ share, Fe, growth time, water, flow.
+- **One sweep a week.** A person plans each sweep in the weekly decision window: five levels across the current
+  span, two runs each. The middle replicate of each level goes to the nanoindenter.
+- **Adopting results.** When a sweep's results are in, the tallest mean becomes the new baseline. After all seven
+  factors the spans halve and the order repeats.
+- **Fixed inputs.** Al₂O₃, the He share and the preheat stay fixed (a wafer stock, no He line, no separate
+  preheater).
+- **No camera.** The lab sees final heights only: its requests are `insitu`, which the facility maps to `final`.
+
+*Assumptions for Rob's group to confirm (docs/overview.md open question 12):* five levels, two replicates, one
+forest a level indented. The pace belongs to the facility: child 1 takes child 3's conventional values (3 runs a
+workday, half tested), while the policy plans whatever the week's budget allows.
+
+## The labs behind the loop
+
+`policy_loop.py` plays the facility's part with no clock: batches of 7 runs, with a run's readings back before the
+next batch is chosen. It has three truths, each hidden from the policies.
+
+| `--lab` | Truth | True maximum |
+|---|---|---|
+| `stub` | an analytic landscape (tests only) | 1,500 µm by construction |
+| `virtual` | the campaign run's virtual lab (`simulation/campaign/virtual_lab.py`), one truth for every seed | 2,531.5 µm (`simulation/campaign/out/truth_max.json`) |
+| `truth2` | child 2's truth (`twin/truth.py`); seed s plays on hidden landscape s mod 16 | child 2's oracle, per landscape (10.6 to 11.3 mm) |
+
+On `truth2` the loop draws the deposited film (Fe 4 %, Al₂O₃ 5 % log scatter, the evaporator route) and the 1.3 %
+of runs lost to faults from the facility stream (1), and passes the truth its own stream (4). Child 2's files stay
+on `claude/twin-truth` until the twin branches merge, so put a checkout of that branch on `PYTHONPATH`.
+
+The full twin (child 1's facility, child 2's truth, these policies, child 3's costs) runs in child 5's bench
+(`twin/bench.py`); this loop is for comparing policies quickly and for tests.
+
+## Running it
+
+```bash
+python -m pytest twin/tests/test_policies.py -q
+python twin/policy_loop.py --policy qlognei --seed 0 --runs 140 --lab virtual
+python twin/policy_loop.py --arms random,qlognei,conventional --seeds 0-11 --runs 140 --workers 4 --out /tmp/runs
+python twin/figures/policies_regret.py /tmp/runs
+PYTHONPATH=<checkout of claude/twin-truth> python twin/policy_loop.py --policy ucb --seed 0 --runs 140 --lab truth2
+```
+
+Dependencies: torch (CPU), botorch, gpytorch, scipy, scikit-learn, matplotlib, on Python 3.12.

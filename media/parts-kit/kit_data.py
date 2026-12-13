@@ -200,7 +200,8 @@ def _parts_fn(m):
             return getattr(m, name)
     d = getattr(m, "drawing", None)
     src = sys.modules.get(getattr(d, "__module__", "") or "")
-    return getattr(src, "parts", None) if src is not None and src is not m else None
+    fn = getattr(src, "parts", None) if src is not None and src is not m else None
+    return fn if callable(fn) else None
 
 
 def library_mesh(ref: str, color: str) -> list:

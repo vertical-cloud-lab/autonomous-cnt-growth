@@ -316,6 +316,184 @@ def _labels(p: P, g: dict) -> dict:
     }
 
 
+# ---- makers' markings (build(markings=True)): the label artwork, MTI's badge and the OTF-1200X letters, read off MTI's
+# 5712 x 3808 front photo (part.yaml sources, sha256 124dfd76) at its fitted scale (5.64 px/mm), each item in its own
+# label's frame (mm from the label's bottom-left corner as modeled in _labels()); text set in free fonts fitted to the
+# photo's line widths (cad/library/standards/markings.py). (text, cap height, u, v baseline, width or 0, font, kind, color)
+INK = 0.02
+_SANS, _COND = "Liberation Sans", "DejaVu Sans Condensed"
+DANGER_ART = dict(
+    band=(0.0, 81.0, 30.4, 46.0),                              # black header band (u0, u1, v0, v1)
+    oval=(40.15, 38.25, 40.5, 10.9, 0.6),                      # red oval: center u, v, width, height, white rim
+    text=[("DANGER", 6.6, 23.75, 34.95, 32.8, _SANS, "bold", "white"),
+          ("NO flammable, explosive or poisonous", 2.9, 4.3, 23.0, 72.8, _COND, "bold", "black"),
+          ("materials allowed in the furnace.", 2.9, 4.7, 17.0, 61.1, _COND, "bold", "black"),
+          ("NO inflammable, explosif ou mat\u00e9riaux", 2.9, 4.3, 8.7, 73.7, _COND, "bold", "black"),
+          ("toxiques permis dans le four.", 2.9, 4.3, 2.7, 0.0, _COND, "bold", "black")])
+YELLOW_ART = dict(
+    frames=[(2.1, 90.0, 30.9, 57.4), (2.1, 90.0, 1.9, 27.4)],  # two framed panels (u0, u1, v0, v1), 0.7 lines
+    split_u=30.4, rules=[(30.4, 90.0, 45.4, 0.35), (30.4, 90.0, 16.2, 0.7)],   # icon column; rules (u0, u1, v, t)
+    disc=(16.3, 44.6, 11.0),                                   # blue mandatory-action disc (ISO 7010 M002): u, v, r
+    triangle=(15.2, 8.0, 17.6, 15.0, 1.0),                     # red-rimmed warning triangle: u center, v base, w, h, rim
+    small=[(36.2, 52.6), (36.2, 41.9)],                        # small warning triangles before the two headers (u, v base)
+    text=[("WARNING", 2.1, 41.0, 52.0, 18.0, _SANS, "bold", "black"),
+          ("Read and understand operation manual and all other", 1.5, 33.4, 49.0, 54.0, _COND, "bold", "black"),
+          ("safety instructions before using this equipment.", 1.5, 33.4, 46.4, 0.0, _COND, "bold", "black"),
+          ("AVERTISSEMENT", 2.2, 40.9, 40.7, 0.0, _SANS, "bold", "black"),
+          ("Lire et comprendre le manuel d'op\u00e9ration et", 1.5, 33.4, 38.0, 0.0, _COND, "bold", "black"),
+          ("toutes les autres consignes de s\u00e9curit\u00e9 avant", 1.5, 33.4, 35.4, 0.0, _COND, "bold", "black"),
+          ("utilisation de cet \u00e9quipement.", 1.5, 33.4, 32.8, 0.0, _COND, "bold", "black"),
+          ("CAUTION", 1.75, 0.0, 23.6, 0.0, _SANS, "bold", "black"),
+          ("The refractory thermoblocks must be placed", 1.3, 33.2, 21.8, 0.0, _COND, "bold", "black"),
+          ("inside the processing tube to minimize the", 1.3, 33.2, 19.7, 0.0, _COND, "bold", "black"),
+          ("heat damage to the silicone O-ring.", 1.3, 33.2, 17.5, 0.0, _COND, "bold", "black"),
+          ("ATTENTION", 1.75, 0.0, 12.9, 0.0, _SANS, "bold", "black"),
+          ("Les thermoblocs r\u00e9fractaires doivent \u00eatre plac\u00e9s", 1.3, 33.2, 10.8, 0.0, _COND, "bold", "black"),
+          ("\u00e0 l'int\u00e9rieur le tube de traitement afin de minimiser", 1.3, 33.2, 8.2, 0.0, _COND, "bold", "black"),
+          ("les dommages de la chaleur", 1.3, 33.2, 5.9, 0.0, _COND, "bold", "black"),
+          ("le joint torique de silicone.", 1.3, 33.2, 3.5, 0.0, _COND, "bold", "black")],
+    centered=("CAUTION", "ATTENTION"), center_u=60.2)
+MTI_BADGE = dict(
+    hexes=[("M", 6.9, 13.0), ("T", 3.7, 6.4), ("I", 11.2, 6.4)], hex_r=3.9, hex_cap=3.2,   # MTI's three hexagons
+    kj=(0.4, 15.1, 0.0, 2.4, 1.5),                             # "KJ GROUP" tab: u0, u1, v0, v1, cap
+    text=[("MTI CORPORATION", 3.3, 17.3, 8.6, 61.3, _SANS, "bold", "white"),
+          ("www.mtixtl.com", 3.0, 22.0, 3.3, 52.3, _SANS, "bold", "white")])
+OTF_LETTERS = dict(text="OTF-1200X", cap=8.9, width=86.0, slant=15.0, proud=1.0,   # chrome italic letters (proud: estimate)
+                   rim=0.6, base=0.6)                          # on a black base 0.6 mm wider, 0.6 mm proud (estimates)
+MARK_COLORS = {"white": "#f7f7f7", "black": "#161616", "red": "#d0202a", "blue": "#1f4e9c", "yellow": "#f0c419",
+               "hex": "#d9dadb", "chrome": "#aeb3b8"}
+
+
+def _markings(p: P, g: dict) -> tuple[dict, dict]:
+    """({name: (shape, color, material)} on the chamber body, the same on the lid): printed label art as INK-thick
+    layers on the labels' faces, MTI's badge on its plate, and the OTF-1200X letters standing proud of the lid."""
+    import sys
+    std = str(Path(__file__).resolve().parents[2] / "standards")
+    if std not in sys.path:
+        sys.path.insert(0, std)
+    import markings as M
+    y = g["ch_front"]
+    lab = _labels(p, g)
+
+    def corner(name, proud=0.3):                       # a label's bottom-left corner on its outer face
+        bb = lab[name][0].val().BoundingBox()
+        return (bb.xmin, y - proud, bb.zmin)
+
+    def lines(items, center_u=None, centered=()):
+        out = {}
+        for txt, cap, u, v, w, font, kind, col in items:
+            f = M.text_faces(txt, cap, font, kind)
+            b = cq.Compound.makeCompound(f).BoundingBox()
+            sx = w / (b.xmax - b.xmin) if w else 1.0
+            if w:
+                f = M.text_faces(txt, cap, font, kind, width_scale=sx)
+                b = cq.Compound.makeCompound(f).BoundingBox()
+            dx = (center_u - (b.xmin + b.xmax) / 2) if txt in centered else (u - b.xmin)
+            out.setdefault(col, []).extend(fc.translate(cq.Vector(dx, v, 0)) for fc in f)
+        return out
+
+    def rect(u0, u1, v0, v1):
+        return M.outline_face([M.rounded_rect(u1 - u0, v1 - v0, 0.0, (u0 + u1) / 2, (v0 + v1) / 2)])
+
+    def ring(u0, u1, v0, v1, t):
+        return [rect(u0, u1, v1 - t, v1), rect(u0, u1, v0, v0 + t), rect(u0, u0 + t, v0, v1), rect(u1 - t, u1, v0, v1)]
+
+    def tri(uc, v0, w, h):
+        return M.outline_face([[(uc - w / 2, v0), ("line", (uc + w / 2, v0)), ("line", (uc, v0 + h)),
+                                ("line", (uc - w / 2, v0))]])
+
+    def ellipse(uc, vc, w, h):
+        e = cq.Workplane("XY").ellipse(w / 2, h / 2).val()
+        return cq.Face.makeFromWires(cq.Wire.assembleEdges([e]) if not isinstance(e, cq.Wire) else e).translate(cq.Vector(uc, vc, 0))
+
+    def put(layers, at, t=INK, base=0.0):
+        return {c: M.raised(fs, at, (0, -1, 0), (1, 0, 0), base + t, sink=-base) for c, fs in layers.items() if fs}
+
+    body, lid = {}, {}
+    # DANGER label: black band, white-rimmed red oval, white DANGER, black body text
+    d = DANGER_ART
+    o = corner("label_danger")
+    layers = {"black": [rect(*d["band"])]}
+    uc, vc, w, h, rim = d["oval"]
+    layers["white"] = [ellipse(uc, vc, w + 2 * rim, h + 2 * rim)]
+    for k, v in put(layers, o).items():
+        body[f"label_danger_{k}"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    top = {"red": [ellipse(uc, vc, w, h)]}
+    for k, v in put(top, o, base=INK).items():
+        body[f"label_danger_{k}"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    tl = lines(d["text"])
+    for k, v in put({"white": tl.get("white", [])}, o, base=2 * INK).items():
+        body["label_danger_text_white"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    for k, v in put({"black": tl.get("black", [])}, o).items():
+        body["label_danger_text_black"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    # yellow WARNING / CAUTION label: frames, rules, icons and text
+    yl = YELLOW_ART
+    o = corner("label_warning")
+    blk = [f for fr in yl["frames"] for f in ring(*fr, 0.7)]
+    blk += [rect(yl["split_u"] - 0.35, yl["split_u"] + 0.35, fr[2], fr[3]) for fr in yl["frames"]]
+    blk += [rect(u0, u1, v - t / 2, v + t / 2) for u0, u1, v, t in yl["rules"]]
+    tl = lines(yl["text"], yl["center_u"], yl["centered"])
+    blk += tl.get("black", [])
+    uc, vc, r = yl["disc"]
+    blue = [cq.Face.makeFromWires(cq.Wire.makeCircle(r, cq.Vector(uc, vc, 0), cq.Vector(0, 0, 1)))]
+    tu, tv, tw, th, trim = yl["triangle"]
+    red = [tri(tu, tv, tw, th)] + [tri(su, sv, 3.4, 2.9) for su, sv in yl["small"]]
+    for k, v in put({"black": blk, "blue": blue, "red": red}, o).items():
+        body[f"label_warning_{k}"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    # second layer: the yellow insides of the triangles, the "!" marks, the white pictogram in the disc (a reader)
+    k_in = trim * 1.9
+    inner = [tri(tu, tv + trim, tw - 2 * k_in, th - k_in - trim * 1.2)]
+    inner += [tri(su, sv + 0.3, 3.4 - 1.1, 2.9 - 0.95) for su, sv in yl["small"]]
+    excl = [rect(tu - 0.6, tu + 0.6, tv + 4.2, tv + 10.0), rect(tu - 0.6, tu + 0.6, tv + 2.4, tv + 3.6)]
+    excl += [rect(su - 0.15, su + 0.15, sv + 0.85, sv + 1.95) for su, sv in yl["small"]]
+    man = [cq.Face.makeFromWires(cq.Wire.makeCircle(1.9, cq.Vector(uc - 3.2, vc + 4.6, 0), cq.Vector(0, 0, 1))),
+           M.outline_face([[(uc - 7.2, vc - 7.0), ("line", (uc + 1.0, vc - 7.0)), ("line", (uc + 0.6, vc + 0.6)),
+                            ("line", (uc - 3.2, vc + 2.2)), ("line", (uc - 6.4, vc + 0.8)), ("line", (uc - 7.2, vc - 7.0))]]),
+           M.outline_face([[(uc - 1.5, vc - 2.5), ("line", (uc + 6.8, vc + 0.5)), ("line", (uc + 5.2, vc + 4.8)),
+                            ("line", (uc - 3.0, vc + 1.8)), ("line", (uc - 1.5, vc - 2.5))]])]
+    for k, v in put({"yellow": inner, "white": man}, o, base=INK).items():
+        body[f"label_warning_{k}"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    for k, v in put({"black": excl}, o, base=2 * INK).items():
+        body["label_warning_exclamation"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "printed label")
+    # MTI's badge on its dark plate: three light hexagons with dark M, T, I; the KJ GROUP tab; white lettering
+    bd = MTI_BADGE
+    o = corner("plate_mti")
+    hx = [M.outline_face([[(hu + bd["hex_r"] * math.cos(math.radians(90 + 60 * i)), hv + bd["hex_r"] * math.sin(math.radians(90 + 60 * i)))
+                           if i == 0 else ("line", (hu + bd["hex_r"] * math.cos(math.radians(90 + 60 * (i % 6))),
+                                                    hv + bd["hex_r"] * math.sin(math.radians(90 + 60 * (i % 6)))))
+                           for i in range(7)]]) for _, hu, hv in bd["hexes"]]
+    u0, u1, v0, v1, kcap = bd["kj"]
+    for k, v in put({"hex": hx + [rect(u0, u1, v0, v1)]}, o).items():
+        lid["badge_mti_hexagons"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "badge")
+    dark = []
+    for ch, hu, hv in bd["hexes"]:
+        f = M.text_faces(ch, bd["hex_cap"], _SANS, "bold", halign="center", valign="center")
+        dark += [fc.translate(cq.Vector(hu, hv, 0)) for fc in f]
+    f = M.text_faces("KJ GROUP", kcap, _SANS, "bold", halign="center", valign="center")
+    dark += [fc.translate(cq.Vector((u0 + u1) / 2, (v0 + v1) / 2, 0)) for fc in f]
+    for k, v in put({"black": dark}, o, base=INK).items():
+        lid["badge_mti_letters"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "badge")
+    for k, v in put(lines(bd["text"]), o).items():
+        lid["badge_mti_text"] = (cq.Workplane().newObject([v]), MARK_COLORS[k], "badge")
+    # OTF-1200X: chrome italic letters centered on the modeled letter box, standing proud of the lid
+    ol = OTF_LETTERS
+    bb = lab["logo_otf"][0].val().BoundingBox()
+    f = M.text_faces(ol["text"], ol["cap"], _SANS, "bold", slant_deg=ol["slant"])
+    b = cq.Compound.makeCompound(f).BoundingBox()
+    f = M.text_faces(ol["text"], ol["cap"], _SANS, "bold", slant_deg=ol["slant"], width_scale=ol["width"] / (b.xmax - b.xmin))
+    b = cq.Compound.makeCompound(f).BoundingBox()
+    f = [fc.translate(cq.Vector((bb.xmin + bb.xmax) / 2 - (b.xmin + b.xmax) / 2, (bb.zmin + bb.zmax) / 2 - ol["cap"] / 2, 0)) for fc in f]
+    lid["logo_otf_letters"] = (cq.Workplane().newObject([M.raised(f, (0.0, y, 0.0), (0, -1, 0), (1, 0, 0), ol["proud"], sink=0.05)]),
+                               MARK_COLORS["chrome"], "chrome-plated letters")
+    # the photo shows each letter on a black base cut 0.6 mm wider than the letter (outer grown, counters shrunk)
+    d = ol["rim"]
+    base = [cq.Face.makeFromWires(fc.outerWire().offset2D(d, "arc")[0],
+                                  [w2 for w in fc.innerWires() for w2 in w.offset2D(-d, "arc")]) for fc in f]
+    base = M.raised(base, (0.0, y, 0.0), (0, -1, 0), (1, 0, 0), ol["base"], sink=0.05).fix()   # fix(): the arc offsets' pcurves
+    lid["logo_otf_base"] = (cq.Workplane().newObject([base]), MARK_COLORS["black"], "letter base")
+    return body, lid
+
+
 def _hinges(p: P, g: dict) -> dict:
     out = {}
     yh, zh = g["hinge_y"], g["hinge_z"]
@@ -527,8 +705,10 @@ def flanges(p: P = P(), accessories: bool = True) -> dict:
     return out
 
 
-def build_parts(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, flanges_on: bool = False) -> dict:
-    """Every part as {"shape", "color", "material", "group"}; the lid group turns open_deg about the hinge axis."""
+def build_parts(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, flanges_on: bool = False,
+                markings: bool = False) -> dict:
+    """Every part as {"shape", "color", "material", "group"}; the lid group turns open_deg about the hinge axis.
+    markings=True adds the labels' printed art, MTI's badge and the OTF-1200X letters (in place of their plain box)."""
     g = geometry(p)
     parts = {}
 
@@ -544,6 +724,11 @@ def build_parts(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, f
     ex = _chamber_extras(p, g)
     add({k: v for k, v in ex.items() if k != "tc_connector"}, "chamber_body")
     lid = _lid_parts(p, g)
+    if markings:
+        mk_body, mk_lid = _markings(p, g)
+        add(mk_body, "chamber_body")
+        lid.pop("logo_otf", None)
+        lid.update(mk_lid)
     if open_deg:
         # opening turns the lid's front up and back about the hinge axis (parallel to X)
         for k, v in lid.items():
@@ -558,19 +743,20 @@ def build_parts(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, f
     return parts
 
 
-def build(source: str = "auto", open_deg: float = 0.0, p: P = P(), include_tube: bool = False):
+def build(source: str = "auto", open_deg: float = 0.0, p: P = P(), include_tube: bool = False, markings: bool = False):
     """(workplane, source used), as cad/library/libcad.py expects. MTI publishes no CAD for this furnace,
-    so the source is always this reconstruction ("drawing")."""
+    so the source is always this reconstruction ("drawing"). markings=True adds the labels' art and lettering."""
     if source not in ("auto", "vendor", "drawing"):
         raise ValueError(source)
     if source == "vendor":
         raise FileNotFoundError("MTI publishes no CAD for the OTF-1200X-S; use the reconstruction")
-    return assembly(open_deg, p, include_tube), "drawing"
+    return assembly(open_deg, p, include_tube, markings=markings), "drawing"
 
 
-def assembly(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, flanges_on: bool = False) -> cq.Workplane:
+def assembly(open_deg: float = 0.0, p: P = P(), include_tube: bool = False, flanges_on: bool = False,
+             markings: bool = False) -> cq.Workplane:
     """One compound of every part (closed by default)."""
-    parts = build_parts(open_deg, p, include_tube, flanges_on)
+    parts = build_parts(open_deg, p, include_tube, flanges_on, markings)
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound([v["shape"].val() for v in parts.values()])])
 
 

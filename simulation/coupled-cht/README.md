@@ -35,8 +35,9 @@ All numbers are simulated. Cases ran on the coarse mesh on the GitHub runner unl
 - **What helps most is a smaller coupon:** a 10 mm coupon on the same heater spans 7.5 K, and its ±5 K square is
   9 mm, nearly all of it. Its corners sit 7.1 mm from the center, inside the heater element's 9.15 mm radius.
 - **What else helps:** a SiC carrier cuts the 20 mm coupon's spread to 41 K, and putting the 1 in. heater's element
-  in a 2 in. alumina button with a SiC carrier, to 32 K. A 2 in. heater with a matching heated field is running now
-  (table in [Coupon uniformity](#coupon-uniformity)).
+  in a 2 in. alumina button with a SiC carrier, to 32 K (table in [Coupon uniformity](#coupon-uniformity)). A 2 in.
+  heater with a matching heated field was too slow to finish here; it is in the ORC list of 20 coupon and heater
+  cases.
 
 **2. Can the heat, flow and stress be combined?** Yes, in two ways, both done here:
 
@@ -252,8 +253,9 @@ a coarse case keeps 125 MB raw (47 MB packed), the campaign about 4 GB, so one Z
   DOE cases would have stopped at setup. The mass flow now uses the same species set as the property fits (gri30
   plus CRECK's helium); the existing cases' flows are unchanged (15.352 mg/s for recipe A).
 - **The 2 in. button kept the 1 in. heated field.** The element's radius was tied to the recess's radius, which had
-  to stay at the 1 in. size so the carrier rests on the button's face. The element now has its own radius, and the
-  2 in. case with a 36.6 mm heated field is running.
+  to stay at the 1 in. size so the carrier rests on the button's face. The element now has its own radius. The 2 in.
+  case with a 36.6 mm heated field was then stopped at 793 of 3,000 iterations to free the runner for the sweep; it
+  is in the ORC coupons list.
 - **The heat-up clip** first showed the whole cell, where the heated zone is a dot, and its tag ran off the frame.
   It is now a close-up of the stage with part outlines, and frames fall on round clock times.
 - **A first draft of the section figure** said "only the last millimeter heats up". Sampling the field gave 767 °C

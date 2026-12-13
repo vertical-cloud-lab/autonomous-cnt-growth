@@ -122,8 +122,81 @@ class VirtualLab:
     def run(self, X, indent=None):
         return self.lab.run(np.atleast_2d(X), indent=None if indent is None else np.asarray(indent, bool))
 
+    def files(self):
+        return sha256_files([S.CAMPAIGN / "virtual_lab.py", S.CAMPAIGN / "out" / "truth_max.json"])
 
-LABS = {"stub": StubLab, "virtual": VirtualLab}
+
+class TwinTruthLab:
+    """Child 2's truth (``twin/truth.py``, INTERFACES v0.2) behind this loop. The loop plays the facility's part: it
+    draws the deposited film (Fe 4 %, Al2O3 5 % log scatter, one draw per coupon, the evaporator route) and the 1.3 %
+    of runs lost to faults from its own facility stream, and passes the truth its own truth stream. Campaign seed s
+    plays on hidden landscape s mod 16 (child 2's truth seed: the random field, the coupon map and the seasoning), so
+    12 seeds are 12 landscapes as well as 12 noise draws; the true maximum of each is child 2's oracle
+    (twin/out/truth/oracle.json, one entry per truth seed)."""
+
+    def __init__(self, seed, truth_seed=None):
+        try:
+            from twin import truth as T
+        except ImportError as e:  # child 2's files live on claude/twin-truth until the twin branches merge
+            raise ImportError("twin/truth.py (child 2) is not importable: put a checkout of claude/twin-truth on "
+                              "PYTHONPATH") from e
+        self.truth_seed = int(seed) % 16 if truth_seed is None else int(truth_seed)
+        self.T = T.Truth(seed=self.truth_seed)
+        here, there = ROOT / "twin" / "out", Path(T.__file__).resolve().parent / "out"
+        self._oracle_dirs = [here / "truth", here, there / "truth", there]   # child 2 moved it to out/truth/
+        self.rng = np.random.default_rng([seed, 4])
+        self.frng = np.random.default_rng([seed, 1])
+        self._max = None
+
+    def files(self):
+        d = Path(self._oracle_dirs[3]).parent
+        return dict(truth_seed=self.truth_seed, **sha256_files(
+            [d / f for f in ("truth.py", "truth_growth.py", "truth_mech.py", "noise.py", "physics.py")]
+            + [q / "oracle.json" for q in self._oracle_dirs]))
+
+    def truth_height(self, U):
+        return np.asarray(self.T.expected_batch(S.from_unit(np.atleast_2d(U)))["H"], float)
+
+    def true_max(self):
+        """Child 2's oracle maximum of H for this landscape (twin/out/truth/oracle.json, one entry per truth seed);
+        a single ``oracle.search`` result in ``TRUTH2_ORACLE`` is accepted for truth seed 0."""
+        if self._max is None:
+            for p in [q / "oracle.json" for q in self._oracle_dirs]:
+                if p.exists():
+                    d = json.loads(p.read_text()).get("seeds", {})
+                    if str(self.truth_seed) in d:
+                        self._max = float(d[str(self.truth_seed)]["H"]["max"])
+                        break
+            else:
+                alt = os.environ.get("TRUTH2_ORACLE")
+                if alt and self.truth_seed == 0:
+                    self._max = float(json.loads(Path(alt).read_text())["max"])
+                else:
+                    raise FileNotFoundError(f"no oracle maximum for truth seed {self.truth_seed}")
+        return self._max
+
+    def run(self, X, indent=None):
+        out = []
+        for i, x in enumerate(np.atleast_2d(X)):
+            if self.frng.random() < 0.013:
+                out.append(None)
+                continue
+            xa = np.array(x, float).copy()
+            xa[S.I_FE] *= math.exp(self.frng.normal(0.0, 0.04))
+            xa[S.I_AL] *= math.exp(self.frng.normal(0.0, 0.05))
+            lo, hi = S.VL.lows_highs()
+            xa = np.clip(xa, lo, hi)
+            fid = "indent" if indent is None or np.any(indent[i]) else "insitu"
+            obs = self.T.sample(xa, self.rng, fidelity=fid)
+            E = np.asarray(obs["E_MPa"], float)
+            out.append(dict(x_run=np.array(x, float), x_stripes=S.VL.stripes(np.array(x, float)[None])[0],
+                            t_read=np.asarray(obs["t_read_min"], float), H_obs=np.asarray(obs["H_um"], float),
+                            rho_obs=float(obs["rho_g_cm3"]), E_obs=E, R_obs=np.asarray(obs["R_recovery"], float),
+                            indented=np.isfinite(E) & (E > 0)))
+        return out
+
+
+LABS = {"stub": StubLab, "virtual": VirtualLab, "truth2": TwinTruthLab}
 
 
 # ------------------------------------------------------------------ the common recommender
@@ -213,8 +286,28 @@ def run(policy, seed, n_runs, batch=7, lab="virtual", fast=False, recommend_ever
         timing=dict(total_s=time.time() - t0, policy_s=t_pol),
         versions=dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
                       botorch=botorch.__version__, threads=torch.get_num_threads()),
+        code=code_version(),
+        truth_files=getattr(L, "files", lambda: {})(),
         cost_source=P.COST_SOURCE,
     )
+
+
+def code_version():
+    """The commit this loop ran from, and whether twin/ or simulation/campaign/ had uncommitted changes."""
+    import subprocess
+    try:
+        head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"], capture_output=True,
+                              text=True, timeout=20).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "twin", "simulation/campaign"],
+                               capture_output=True, text=True, timeout=20).stdout.strip()
+        return dict(commit=head or None, dirty=bool(dirty))
+    except Exception:
+        return dict(commit=None, dirty=None)
+
+
+def sha256_files(paths):
+    import hashlib
+    return {str(Path(q).name): hashlib.sha256(Path(q).read_bytes()).hexdigest()[:16] for q in paths if Path(q).exists()}
 
 
 def parse_range(s):

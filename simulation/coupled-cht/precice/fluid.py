@@ -57,7 +57,8 @@ def make_fluid(run: Path, src_case: Path, spec: dict, window: float, n_sub: int,
             fprgh[pn] = dict(type="fixedFluxPressure", value=f"uniform {p0}")
         elif pn == "outlet":
             fU[pn] = dict(type="inletOutlet", inletValue="uniform (0 0 0)", value="uniform (0 0 0)")
-            fT[pn] = dict(type="inletOutlet", inletValue=f"uniform {Tin}", value=f"uniform {Tin}")
+            Tb = float(spec.get("T_backflow", 315.0))   # exhaust-line gas drawn back in (as cht/case.py)
+            fT[pn] = dict(type="inletOutlet", inletValue=f"uniform {Tb}", value=f"uniform {Tb}")
             fprgh[pn] = dict(type="prghPressure", p=f"uniform {p0}", value=f"uniform {p0}")
         else:
             fU[pn] = dict(type="noSlip")

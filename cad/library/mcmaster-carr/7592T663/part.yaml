@@ -13,7 +13,7 @@ vendor_cad:
   terms: "McMaster CAD terms forbid redistribution; not fetched. Modeled from the table."
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "7592T663.step", sha256: 8294afcdda515db87b6a8b8c5cb1b928230e893ead01a8232146b75b946304b0, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 270}], translate: [0.0, 0.0, 0.5207]}}
+    - {file: "7592T663.step", sha256: 8294afcdda515db87b6a8b8c5cb1b928230e893ead01a8232146b75b946304b0, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 270}], translate: [0.0, 0.0, 0.5207]}, build_kwargs: {markings: true}}
 drawing:
   url: https://www.mcmaster.com/products/hydrogen-signs/
   note: McMaster hydrogen signs table (size, material, thickness, hole count and diameter); no readable drawing
@@ -25,6 +25,11 @@ reconstruction:
   - {feature: "corner radius", value_mm: "8.89 (0.35 in.); was 6.35 (estimate)", source: "McMaster's STEP, measured (issue 48)", confidence: "high"}
   - {feature: "Danger header band", value_mm: "from the top edge down to y = 13.19 (the STEP's printed band); 0.8 wide x 0.05 deep score line at its lower edge (render aid)", source: "McMaster's STEP, measured (issue 48); cosmetic", confidence: "high"}
   - {feature: "vendor frame", value_mm: "to_part_frame turned 270 deg about y, z shift 0.5207 (the file's printed face was on the wall side and its header at the bottom)", source: "McMaster's STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "printed face (build(markings=True))", value_mm: "ink layers on the front face: the red oval 0.0063 thick, the black band and all lettering 0.0127 (the STEP's 0.006 to 0.013 mm raised faces); the band's score line left out", source: "McMaster's STEP, measured (markings follow-up to issue 48)", confidence: "high"}
+  - {feature: "black header band", value_mm: "x -120.66 to 120.64, y 13.19 to 84.31, sharp corners, open round the oval and the two top holes", source: "McMaster's STEP, measured", confidence: "high"}
+  - {feature: "DANGER oval", value_mm: "four tangent arcs: end arcs r 27.481 centered 90.788 either side of (-0.012, 48.753), long arcs r 665.606; a 2.54 white ring inside it round the red (r 24.941 and 663.066)", source: "McMaster's STEP, measured (every arc's radius and center)", confidence: "high"}
+  - {feature: "DANGER (white on the red)", value_mm: "6 letters 34.93 tall (1.375 in.), x -98.97 to 95.58, baseline y 33.04; each letter fitted to its box in the STEP", source: "McMaster's STEP (letter boxes); font Liberation Sans Bold (Helvetica metrics), letter areas within 1.3 % of the STEP's", confidence: "high (size, place, weight); medium (glyph curves)"}
+  - {feature: "HYDROGEN legend (black on white)", value_mm: "8 letters 31.67 tall (1.247 in.), x -119.88 to 122.52, baseline y -49.18; each letter fitted to its box in the STEP", source: "McMaster's STEP (letter boxes); font Liberation Sans regular (Helvetica metrics), letter areas within 0.3 % of the STEP's", confidence: "high (size, place, weight); medium (glyph curves)"}
 datums:
   wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   front_face: {origin: [0, 0, 1.016], normal: [0, 0, 1]}
@@ -32,10 +37,4 @@ datums:
 fidelity:
   checks:
     - {feature: "width x height x thickness", drawing_mm: "254 x 177.8 x 1.016", model_mm: "254.0 x 177.8 x 1.02", diff_pct: 0.0}
-  exceptions:
-    - gates: [mating]
-      kinds: [cylinder]
-      region: [-127.1, 127.1, -89.0, 89.0, 1.0165, 1.03]
-      what: the printed DANGER oval
-      kind: cosmetic
-      reason: McMaster's STEP prints the sign's graphics (the DANGER oval, the header band and the lettering) as raised faces 0.006 to 0.013 mm thick on the front, and the oval's arcs read as cylinders; the model draws the front face flat (with a 0.05 mm score at the header band's lower edge for renders), within 0.013 mm of every printed face
+    - "2026-12-12 (markings): build(markings=True) against the STEP passes every gate with no exception (mating 41 of 41, the oval's eight arcs within 0.013 mm; surface max 0.013 mm; volume -0.00 %); the printed DANGER oval exception is gone"

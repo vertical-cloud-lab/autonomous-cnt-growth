@@ -15,6 +15,10 @@ the STEP), the pin rows (2.84 mm apart, MIL-DTL-24308, as the 100330 cable's soc
 the tapped holes (drawn at the 4-40 major diameter, the library's thread convention, so screws drawn at their major
 diameter touch without overlap; the STEP draws the 2.26 mm tap drill). own(cad_true=True) draws the STEP's values,
 the variant check_fidelity.py compares with the file.
+
+own(markings=True) engraves the maker's name round the flange's rim as the STEP does: "Accu-Glass Products, Inc.",
+0.127 mm deep (the floors on a 54.61 dia cylinder), capitals 1.398 tall, upright with the seal face down, centered on
+the -x side. Each letter is fitted to its box in the STEP (markings.boxed_text, Liberation Sans: Arial's metrics).
 """
 from __future__ import annotations
 
@@ -26,6 +30,7 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
+sys.path.insert(0, str(HERE.parents[1] / "standards"))   # markings
 ROOT = HERE.parents[3]
 CACHE = ROOT / "cad/vendor-cache/accu-glass/100201/100201 AGP.stp"
 
@@ -56,6 +61,32 @@ PIN_D, PIN_TIP_R, PIN_TOP, PIN_BOTTOM = 0.9398, 0.381, 1.0668, 13.7668   # pins:
 PINS = [(x, 1.42) for x in (-5.54, -2.77, 0.0, 2.77, 5.54)] + [(x, -1.42) for x in (-4.155, -1.385, 1.385, 4.155)]
 PINS_STEP = ([(x, 1.422) for x in (-5.537, -2.7685, 0.0, 2.7685, 5.537)]
              + [(x, -1.627) for x in (-4.153, -1.3845, 1.3845, 4.153)])
+
+# --- the maker's name engraved on the rim (markings=True), measured on the STEP ---
+RIM_TEXT = "Accu-Glass Products, Inc."
+RIM_DEPTH, RIM_BASE_Z, RIM_ANGLE = 0.127, -0.825, 180.0   # 0.127 deep; baseline z; text around the -x side
+RIM_FONT = ("Liberation Sans", "regular")
+T_TOP = 1.30   # the 't' measures 1.379 tall, but the STEP's font sets its crossbar 0.1 lower than Liberation Sans does:
+               # squeezed to 1.30, its bar and stem top both sit within 0.08 of the STEP's (fitted)
+# each letter's box (u0, u1, v0, v1): u along the text (mm at the rim's radius, from the -x axis, reading with the seal
+# face down, so toward -y), v up from the baseline (v = RIM_BASE_Z - z: the letters stand toward the air side)
+RIM_BOXES = [(-9.09, -8.055, 0.0, 1.398), (-7.965, -7.237, -0.019, 1.035), (-7.167, -6.439, -0.019, 1.035),
+             (-6.314, -5.643, -0.019, 1.017), (-5.48, -5.044, 0.418, 0.581), (-4.917, -3.846, -0.023, 1.418),
+             (-3.647, -3.502, 0.0, 1.398), (-3.322, -2.539, -0.021, 1.035), (-2.468, -1.778, -0.019, 1.036),
+             (-1.67, -0.98, -0.019, 1.036), (-0.327, 0.544, 0.001, 1.398), (0.725, 1.18, 0.001, 1.036),
+             (1.197, 1.977, -0.018, 1.035), (2.086, 2.812, -0.019, 1.398), (3.024, 3.701, -0.019, 1.017),
+             (3.864, 4.59, -0.018, 1.035), (4.626, 5.043, -0.018, T_TOP), (5.096, 5.787, -0.019, 1.036),
+             (5.966, 6.15, -0.272, 0.2), (6.93, 7.075, 0.0, 1.398), (7.329, 8.001, 0.0, 1.035),
+             (8.164, 8.892, -0.019, 1.035), (9.053, 9.198, 0.001, 0.2)]
+
+
+def rim_text_tool(shift: float = 0.0):
+    """The cut tool for the rim lettering; shift moves it along the text (mm at the rim), for a sibling part whose
+    STEP sets the same lettering a little further round."""
+    import markings as M
+    boxes = [(u0 + shift, u1 + shift, v0, v1) for u0, u1, v0, v1 in RIM_BOXES]
+    faces = M.boxed_text(RIM_TEXT, boxes, *RIM_FONT)
+    return M.rim_tool(faces, OD / 2, RIM_DEPTH, RIM_ANGLE, RIM_BASE_Z, reading=-1)
 
 
 def _arc_pt(c, r, deg):
@@ -128,9 +159,10 @@ def _pin(x, y, d=PIN_D, tip=PIN_TIP_R, top=PIN_TOP, bottom=PIN_BOTTOM) -> cq.Wor
 
 
 def own(cad_true: bool = False, pins=None, pin_d: float = PIN_D, pin_tip: float = PIN_TIP_R,
-        pin_ends=(PIN_TOP, PIN_BOTTOM)):
+        pin_ends=(PIN_TOP, PIN_BOTTOM), markings: bool = False, rim_shift: float = 0.0):
     """cad_true: the STEP's depth, pin rows, tap-drill holes and odd inside corner; pins: [(x, y)] to override the pin
-    layout, with pin_d, pin_tip and pin_ends (the pins' vacuum and air ends, mm below the seal face) for 100791."""
+    layout, with pin_d, pin_tip and pin_ends (the pins' vacuum and air ends, mm below the seal face) for 100791;
+    markings: the maker's name engraved on the rim (rim_shift: along the text, mm)."""
     depth = STEP_DEPTH if cad_true else DEPTH_TOTAL
     hole_d = JACK_TAP_D if cad_true else JACK_D
     pins = pins if pins is not None else (PINS_STEP if cad_true else PINS)
@@ -163,6 +195,8 @@ def own(cad_true: bool = False, pins=None, pin_d: float = PIN_D, pin_tip: float 
                         .extrude(EAR_Z - AIR_HOLE_TOP + 0.01).translate((0, 0, -EAR_Z - 0.01)))
     for x, y in pins:
         body = body.union(_pin(x, y, pin_d, pin_tip, *pin_ends))
+    if markings:
+        body = body.cut(cq.Workplane("XY").newObject([rim_text_tool(rim_shift)]))
     return body
 
 

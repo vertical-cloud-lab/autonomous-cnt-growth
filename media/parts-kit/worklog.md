@@ -110,6 +110,10 @@ PR 70, ping G (vcl-bot, approved by Sterling), run started 20:45 UTC with a six-
    `bom/cost.md` at that commit. A send-out measurement (MTR15) is a service and is left out like the X* lines.
 9. All kits were re-rendered for 6 to 8, in a separate worktree with the threads and markings helpers' commits
    merged, so the robot-cell renders running in the main worktree were not disturbed.
+10. The MTI furnace and the Alicat controllers came out in one gray. The loader read only a part's own `parts()`
+    and otherwise fell back to the one-color build, while MTI's colored solids come from `build_parts()` and
+    Alicat's from `cad/library/alicat/_mc.py` (a list of (name, solid, color)). `_parts_fn` now reads all three.
+    The uploaded clips were not re-rendered for it (README, "Two limits").
 
 ## Threads and markings
 

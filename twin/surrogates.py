@@ -73,7 +73,7 @@ VL, ENG, CS = _load_campaign()
 DIMS = VL.DIMS
 NAMES = [d[0] for d in DIMS]
 D = len(DIMS)
-I_FE, I_TG = NAMES.index("Fe"), NAMES.index("t_g")
+I_FE, I_TG, I_AL = NAMES.index("Fe"), NAMES.index("t_g"), NAMES.index("AlOx")
 N_STRIPES = VL.N_STRIPES
 from_unit, to_unit = VL.from_unit, VL.to_unit
 
@@ -103,16 +103,27 @@ def _obs_dict(obs):
 def entry(e):
     """One history entry -> (unit run design or None, lab record or None).
 
-    Accepts INTERFACES.md v0.1's ``Result`` (dict(run_id, request, obs, t_start_h, t_result_h), with
-    ``request["recipe"]`` the physical recipe and ``obs`` the ``Observation``), this module's own loop entry
+    Accepts INTERFACES.md's ``Result`` (v0.2: dict(run_id, request, recipe_nominal, recipe_actual, snapped,
+    film_measured, obs, ...); v0.1 without the recipe fields, then ``request["recipe"]``), this module's own loop entry
     dict(u=..., rec=...), or a bare virtual-lab record (which carries ``x_run``). A lost run (``obs["ok"]`` False,
     or a record of None) comes back as (u, None)."""
     if e is None:
         return None, None
     if "request" in e and "obs" in e:
-        req = e["request"]
-        x = req["recipe"]
+        # v0.2: the policy learns from recipe_nominal (the lot's film after snapping), with the metrology
+        # station's measured film when there is one; recipe_actual is the truth's input and is never read here
+        x = e.get("recipe_nominal")
+        if x is None:
+            x = e["request"]["recipe"]
         x = np.array([x[n] for n in NAMES], float) if isinstance(x, dict) else np.asarray(x, float).reshape(-1)
+        x = x.copy()
+        fm = e.get("film_measured")
+        if fm:
+            lo, hi = VL.lows_highs()
+            if fm.get("Fe_nm") is not None and np.isfinite(fm["Fe_nm"]):
+                x[I_FE] = float(np.clip(fm["Fe_nm"], lo[I_FE], hi[I_FE]))
+            if fm.get("AlOx_nm") is not None and np.isfinite(fm["AlOx_nm"]):
+                x[I_AL] = float(np.clip(fm["AlOx_nm"], lo[I_AL], hi[I_AL]))
         u = to_unit(x[None])[0]
         obs = _obs_dict(e["obs"])
         if obs is None or not bool(obs.get("ok", True)):
