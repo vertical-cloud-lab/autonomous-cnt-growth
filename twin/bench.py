@@ -82,6 +82,8 @@ EXPERIMENTS = {
     # cost 10 to 25 CPU-s a decision and decide about 4,000 times a year in the autonomous cell (decision_cost.py),
     # so their rows go to ORC (twin/orc/BRIEF.md)
     "initial_twin": dict(engine="twin", arms=None, seeds=list(range(12)), years=1.0),
+    # the exact-GP arms' one-year rows that fit a three-day ORC job as written (their rows join initial_twin's file)
+    "initial_twin_gp": dict(engine="twin", arms="TWIN_GP_ORC", seeds=list(range(12)), years=1.0),
     # tiny twin rows for the ORC smoke job: a cheap arm, an exact-GP arm and the manual lab, 100 days (9 operating)
     "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv", "conventional+conventional"),
                       seeds=[0], years=100 / 365.25),
@@ -283,6 +285,8 @@ TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.split("+")[1] in (
 TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
 TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
 TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE
+# The exact-GP arms whose one-year row fits a three-day ORC job as written (decision_cost.json, twin/sizing.py)
+TWIN_GP_ORC = ("proposed+qnipv",)
 H_YEAR = 365.25 * 24.0
 
 

@@ -298,11 +298,15 @@ def estimate(c: dict, tm=None) -> float | None:
 
 # ------------------------------------------------------------------------------------------------- the grids
 GRIDS = {
-    # name: (engine, seeds, horizons in years that need rows); the reports at 1, 2 and 5 years come from the same rows
-    "initial_twin_orc": ("twin", 12, (1.0,)),
-    "full_twin_10y": ("twin", 16, (10.0,)),
-    "full_twin_5y_plus_10y": ("twin", 16, (5.0, 10.0)),
-    "full_c70_10y": ("campaign70", 16, (10.0,)),
+    # name: (engine, seeds, horizons in years that need rows, the bench's arm set); the reports at 1, 2 and 5 years
+    # come from the same rows (DEC-673)
+    "initial_twin_gp_orc": ("twin", 12, (1.0,), "TWIN_GP_ORC"),
+    "full_c70_10y": ("campaign70", 16, (10.0,), "C70_ARMS"),
+    "full_twin_10y": ("twin", 16, (10.0,), "TWIN_DECADE"),
+    "full_twin_5y_plus_10y": ("twin", 16, (5.0, 10.0), "TWIN_DECADE"),
+    # what the exact-GP arms would cost as written (DEC-674): not planned
+    "exact_gp_1y_as_written": ("twin", 12, (1.0,), "TWIN_EXACT_GP"),
+    "exact_gp_10y_as_written": ("twin", 16, (10.0,), "TWIN_EXACT_GP"),
 }
 
 
@@ -340,10 +344,8 @@ def table() -> dict:
                                                             extrapolated=y > longest + 1e-9)
         row["measured_to_years"] = longest
         out["arms"]["c70:" + arm] = row
-    for g, (engine, seeds, horizons) in GRIDS.items():
-        arms = B.TWIN_ARMS if engine == "twin" else B.C70_ARMS
-        if g == "initial_twin_orc":
-            arms = B.TWIN_EXACT_GP                        # the runner makes the other arms' rows
+    for g, (engine, seeds, horizons, set_name) in GRIDS.items():
+        arms = tuple(getattr(B, set_name))
         tot, longest, missing, by_arm = 0.0, 0.0, [], {}
         for a in arms:
             s = 0.0
@@ -359,7 +361,8 @@ def table() -> dict:
                 tot += seeds * s
         runner_h = tot / 3600.0
         orc_h = runner_h * ORC_FACTOR
-        out["grids"][g] = dict(engine=engine, seeds=seeds, horizons=horizons, rows=seeds * len(arms) * len(horizons),
+        out["grids"][g] = dict(engine=engine, arms=set_name, seeds=seeds, horizons=horizons,
+                               rows=seeds * len(arms) * len(horizons),
                                runner_core_h=round(runner_h, 1), orc_core_h=round(orc_h, 1), gpu_h=0,
                                longest_row_orc_h=round(longest * ORC_FACTOR / 3600.0, 2), arms_without_rows=missing,
                                by_arm_runner_core_h=by_arm,
@@ -395,12 +398,13 @@ def write() -> str:
          f"ORC hours are the runner's times {ORC_FACTOR} (a planning factor the smoke job's GP check replaces). "
          "No grid needs a GPU (see the docstring).", "",
          "## The grids", "",
-         "| Grid | Engine | Seeds | Horizons (years) | Rows | Runner core-h | ORC core-h | GPU-h | Longest row on ORC (h) "
-         "| Wall on ORC with 10 / 25 / 50 four-core jobs (h) | Arms without a measured row |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Grid | Engine | Arms | Seeds | Horizons (years) | Rows | Runner core-h | ORC core-h | GPU-h | Longest row on ORC "
+         "(h) | Wall on ORC with 10 / 25 / 50 four-core jobs (h) | Arms without a measured row |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for g, d in t["grids"].items():
         w = d["wall_h_with_jobs"]
-        L.append(f"| {g} | {d['engine']} | {d['seeds']} | {', '.join(f'{h:g}' for h in d['horizons'])} | {d['rows']} | "
+        L.append(f"| {g} | {d['engine']} | `{d['arms']}` | {d['seeds']} | {', '.join(f'{h:g}' for h in d['horizons'])} | "
+                 f"{d['rows']} | "
                  f"{_f(d['runner_core_h'])} | {_f(d['orc_core_h'])} | 0 | {_f(d['longest_row_orc_h'], 2)} | "
                  f"{w['10']} / {w['25']} / {w['50']} | {', '.join(d['arms_without_rows']) or 'none'} |")
     L += ["", "## One row, by arm (runner CPU-hours; * extrapolated past the measured horizon)", "",
