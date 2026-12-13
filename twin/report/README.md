@@ -56,11 +56,14 @@ Child 3's own runs (`twin/econ_out/` on `claude/twin-econ`) agree on scale. On c
 policy (16 seeds), the cell tests 5,395 forests in year 2 and the hand-run lab 510, at $31 and $201 per tested forest
 with capital. A 1,000-forest dataset costs about $37k and 152 days in the cell, against $250k and 1,160 days by hand.
 Matching the cell's output by hand would take 16 furnaces and 8.2 GRA FTEs, about $1.07M a year (midpoints, capital
-included). The 510 tested by hand comes from child 1's random stub policy, which asks for every forest to be indented;
-the weekly 8-hour session on the shared indenter, at 0.75 h a forest, caps that at 10 a week (`twin/facility.py`
-`CONVENTIONAL`). With child 4's hand-run policy, which indents about half, one runner row of child 1's engine (seed 0,
-a format test) tested 183 forests in its first year from a day-91 start, about 245 per operating year, close to the
-254 here.
+included). The 510 tested by hand comes from the stub policy child 3 ran on child 1's engine, which asks for every
+forest to be indented; the weekly 8-hour session on the shared indenter, at 0.75 h a forest, caps that at 10 a week
+(`twin/facility.py` `CONVENTIONAL`). Child 1's own summary (`twin/out/throughput/summary.md` at 08cf708, 16 seeds)
+uses a stub that indents half and picks each recipe at once: 742 growths and 371 tested per operating year. The
+stand-in grows about 506 times a year and tests 254, because the furnace waits while a person plans each sweep. Child
+4's hand-run policy, which plans a week at a time, gives about the same on child 1's engine: one runner row (seed 0, a
+format test) grew 368 times and tested 183 in its first year from a day-91 start, about 490 and 245 per operating
+year.
 
 ## Child 5's initial grid (cross-check on the policy)
 
@@ -182,7 +185,9 @@ read them directly:
 
 ```bash
 python twin/report/compare.py --bench twin/out/bench/runs/initial_twin*.jsonl --out twin/report/out/twin
+python twin/report/compare.py --bench twin/out/bench/runs/full_twin*.jsonl --out twin/report/out/twin_decade
 python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig
+python twin/report/figures.py --summary twin/report/out/twin_decade/summary.json --fig twin/report/out/twin_decade/fig
 ```
 
 `compare.from_twin_row` maps child 5's arms onto this report's: `proposed+nipv_then_lognei` is the autonomous lab,
@@ -190,10 +195,12 @@ python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig 
 like-with-like pair; the other arms keep their names. Three measures differ from the stand-ins: time to the optimum
 follows the best recipe tested so far (judged by the truth) instead of the model's recommendation, the model's error
 is over all inputs only, and each seed has its own true maximum. One-year rows get one figure of every arm at day 365
-(`year1_arms.png`) instead of the time courses. Child 5's brief sends the cell's exact-GP arms,
-`proposed+nipv_then_lognei` among them, to ORC, so the runner's grid may lack the autonomous lab's column; the figure
-of every arm then shows the cell's other policies and the cost figures wait. A format test on three short runner rows
-(one seed and one year each, a check of the format only) ran through both scripts.
+(`year1_arms.png`) instead of the time courses. Child 5 runs the cell's exact-GP arms, `proposed+nipv_then_lognei`
+among them, on ORC for one year only (their DEC-674), so its decade grid (`full_twin`, 16 seeds) has no exact-GP
+autonomous arm. There, `proposed+sparse_hybrid` takes the autonomous lab's column: the same qNIPV-then-EI policy on
+the campaign engine's inducing-point GP, as in the stand-ins. The tables and the headline name it whenever it does,
+and it keeps its own name when exact-GP rows are present. A format test on short runner rows of three arms (one seed
+and one year each, a check of the format only) ran through both scripts.
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
 without water control and about 2 minutes with it.
