@@ -10,7 +10,8 @@ For the v4 narrated video. It answers three of Sterling's comments on v3:
 
 Every visual is a RENDER (CAD) or SIMULATED (MuJoCo) frame of 1920 x 1080, with the tag in gray at the bottom
 left. Titles are 64 px; the other text is 48 px or more. Each frame was checked whole, with no subject touching the
-edge (`check_clips.py`; the cell's contact sheets). Clips are unlisted on the BYU Vertical Cloud Lab channel. Please
+edge (`check_clips.py`; the cell's contact sheets; the marks clip's close-ups are cut from larger parts on purpose, and
+its whole parts are checked clear of the edge in `out/marks/steps.json`). Clips are unlisted on the BYU Vertical Cloud Lab channel. Please
 add them to the playlist "Autonomous CNT growth instrument: design progression".
 
 ## Clips
@@ -24,6 +25,7 @@ add them to the playlist "Autonomous CNT growth instrument: design progression".
 | [`out/robotics/robotics.mp4`](out/robotics/contact_sheet.jpg) | [HYr1IENSUSk](https://youtu.be/HYr1IENSUSk) | 0:55 | Robot cell kit: 30 lines from 6 vendors (MiR250 with UR12e, Hand-E, MiR Charge 48V), $126,300 to $192,672 |
 | [`out/control-safety/control-safety.mp4`](out/control-safety/contact_sheet.jpg) | [GCJa3qVHRcY](https://youtu.be/GCJa3qVHRcY) | 1:54 | Control and safety kit: 59 lines from 15 vendors, $27,144 to $32,955 |
 | [`out/metrology/metrology.mp4`](out/metrology/contact_sheet.jpg) | [-YcIE0xGgV8](https://youtu.be/-YcIE0xGgV8) | 0:34 | Thickness station and lab benches kit: 13 lines from 6 vendors (Film Sense FS-8, Zaber stages), $34,432 to $69,507 |
+| [`out/marks/marks_clip.mp4`](out/marks/contact_sheet.jpg) | [c7hM7PXaPX8](https://youtu.be/c7hM7PXaPX8) | 0:34 | Threads and makers' marks: the six parts of the still, each turning for 5 s under a one-sentence title, then the still for 4 s |
 | [`design/robotics/cell/out/clips/dock_cad.mp4`](../../design/robotics/cell/out/clips/dock_cad_sheet.jpg) | [Swgyo0bvYxo](https://youtu.be/Swgyo0bvYxo) | 0:22 | The MiR250 drives onto its charger until its four pads rest on the four contacts; then 5 s from above, body hidden: 5.4 mm to spare, bumper 12.6 mm from the charger. Replaces v3's `dock_cad` |
 | [`design/robotics/cell/out/clips/dock_mujoco.mp4`](../../design/robotics/cell/out/clips/dock_mujoco_sheet.jpg) | [3u3YUGUWGYU](https://youtu.be/3u3YUGUWGYU) | 0:22 | The same docking simulated in MuJoCo, ending on the same top view |
 | [`design/robotics/cell/out/clips/S4_cad.mp4`](../../design/robotics/cell/out/clips/S4_cad_sheet.jpg) | [-dZWbfJg10s](https://youtu.be/-dZWbfJg10s) | 0:21 | S4, back onto the charger in 72 s, 44 s of it docking (MiR's time), CAD render |
@@ -33,7 +35,8 @@ The MP4s are not committed (they are on YouTube); each clip's contact sheet and 
 
 ## Threads and markings
 
-[`out/marks/marks_still.png`](out/marks/marks_still.png) (1920 x 1080, RENDER) is one still for scene 21: three
+[`out/marks/marks_still.png`](out/marks/marks_still.png) (1920 x 1080, RENDER) is one still for scene 21, and the clip
+[c7hM7PXaPX8](https://youtu.be/c7hM7PXaPX8) turns each of its parts for 5 s before holding it: three
 threads and three makers' marks, drawn from the library's own reconstructions with no vendor CAD. Its record, with
 the parts and the checks, is [`out/marks/marks_still.json`](out/marks/marks_still.json).
 
@@ -108,3 +111,11 @@ marks on 14; the default builds are unchanged, so assemblies stay light.
 - DEC-716 (where the MiR250 stops on its charger, and where the charger hangs) is agent-proposed: accept or change it.
 - The charging plate's 22 mm thickness and the pads' positions under the MiR250 are estimates from MiR's figures. A
   MiR250 owner's measurement would close them; `dock.py` takes both from one place.
+- The growth kit clip and the full cut draw the MTI furnace and the Alicat controllers in one gray: a loader bug,
+  fixed after the upload (README, "Two limits"). The still shows their labels and marks. Re-rendering would mean
+  new video IDs and a BOM that has grown since f7636cc, so it was left for you to decide.
+- The marks taken from makers' photos and renders (MiR, Alicat, MTI, KLA, NETZSCH) are medium or low confidence on
+  typefaces and pictograms; each part's `part.yaml` says which. The ones measured from makers' STEP files (Accu-Glass,
+  the DANGER sign, the Thorlabs breadboards, DRV225) are checked against those files: DRV225 lost its lettering
+  exception but still fails on volume (+13.6 %) and surface (13.9 mm), as before, for misses that have nothing to
+  do with lettering.
