@@ -56,8 +56,11 @@ Child 3's own runs (`twin/econ_out/` on `claude/twin-econ`) agree on scale. On c
 policy (16 seeds), the cell tests 5,395 forests in year 2 and the hand-run lab 510, at $31 and $201 per tested forest
 with capital. A 1,000-forest dataset costs about $37k and 152 days in the cell, against $250k and 1,160 days by hand.
 Matching the cell's output by hand would take 16 furnaces and 8.2 GRA FTEs, about $1.07M a year (midpoints, capital
-included). Child 1's engine counts 510 tested forests a year by hand against 254 here, though both indent half; that
-gap isn't traced yet.
+included). The 510 tested by hand comes from child 1's random stub policy, which asks for every forest to be indented;
+the weekly 8-hour session on the shared indenter, at 0.75 h a forest, caps that at 10 a week (`twin/facility.py`
+`CONVENTIONAL`). With child 4's hand-run policy, which indents about half, one runner row of child 1's engine (seed 0,
+a format test) tested 183 forests in its first year from a day-91 start, about 245 per operating year, close to the
+254 here.
 
 ## Child 5's initial grid (cross-check on the policy)
 

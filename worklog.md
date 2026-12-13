@@ -30,8 +30,9 @@ release notes).
     the upload token and is no longer linked.
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80). Bigger choices are DEC-681 to DEC-684.
-- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681); child 1 counts 510 tested forests a year by hand
-  against 254 here with the same half indented (not traced); child 2's truth (maxima of 9.8 to 12.1 mm) is not
+- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681); child 3's 510 tested a year by hand comes from
+  child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
+  about 245, close to the 254 here); child 2's truth (maxima of 9.8 to 12.1 mm) is not
   compared yet; child 5's twin-engine rows and the ORC grid haven't run, so every number is preliminary; the sweep
   class breaks ties toward the lowest level. `check_all.py` fails 11 checks, the same 11 as on `claude/video-v3`
   (BOM traces for MC9 to MC30, stale CAD and strategy manifests); none is in this branch's files.
