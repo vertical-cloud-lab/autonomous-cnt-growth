@@ -294,7 +294,9 @@ def _git(*args, cwd=ROOT) -> str:
 # plan or a brief leaves the code tree unchanged. A plan is made for one code tree; a slice refuses to run on another
 # (twin/ci/twin_slices.py check-tree).
 CODE_PATHS = ("twin", "simulation/campaign")
-NOT_CODE = ("twin/out/", "twin/ci/", "twin/orc/", "twin/tests/", "twin/report/", "simulation/campaign/out/")
+NOT_CODE = ("twin/out/", "twin/ci/", "twin/orc/", "twin/tests/", "twin/report/", "simulation/campaign/out/",
+            # tools that read rows but never make them (figures, sizing, the decision-cost benchmark)
+            "twin/figures/", "twin/econ_out/", "twin/sizing.py", "twin/bench_figures.py", "twin/decision_cost.py")
 
 
 def is_code(path: str) -> bool:

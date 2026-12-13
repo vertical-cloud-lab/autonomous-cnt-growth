@@ -60,11 +60,26 @@ def _arm_curve(engine: str, arm: str):
     return curve, longest
 
 
+C70_REF = {"sobol": "sobol", "grid": "sobol"}             # else qnipv: the arms measured to ten years
+
+
 def _c70_estimate(c: dict) -> float | None:
-    curve, _ = _arm_curve(c["engine"], c["arm"])
+    """Seconds of a campaign-engine row: the arm's own curve inside its measured range; past it, the arm's last
+    measured point scaled by the ten-year curve of a measured arm of its kind (Sobol for the model-free arms, qNIPV
+    for the GP arms), since the engine's decisions a year fall after year two and a straight line overstates."""
+    curve, longest = _arm_curve(c["engine"], c["arm"])
     if not curve:
         return None
     y = c["years"]
+    ref = C70_REF.get(c["arm"], "qnipv")
+    if y > longest + 1e-9 and ref != c["arm"]:
+        rcurve, rlong = _arm_curve(c["engine"], ref)
+        if rcurve and rlong >= y - 1e-9:
+            a = _c70_estimate(dict(c, years=longest))
+            r0 = _c70_estimate(dict(c, arm=ref, years=longest))
+            r1 = _c70_estimate(dict(c, arm=ref, years=y))
+            if a and r0 and r1:
+                return a * r1 / r0
     for (y0, s0), (y1, s1) in zip(curve, curve[1:]):
         if y0 <= y <= y1:
             return s0 + (s1 - s0) * (y - y0) / max(y1 - y0, 1e-9)
@@ -318,10 +333,11 @@ def table() -> dict:
         out["arms"]["twin:" + arm] = row
     for arm in B.C70_ARMS:
         row = {}
+        _, longest = _arm_curve("campaign70", arm)
         for y in (1.0, 2.0, 5.0, 10.0):
             s = _c70_estimate(B.cfg("campaign70", arm, 0, y))
-            row[f"{int(y)}y"] = None if s is None else dict(cpu_h=round(s / 3600.0, 4), extrapolated=False)
-        _, longest = _arm_curve("campaign70", arm)
+            row[f"{int(y)}y"] = None if s is None else dict(cpu_h=round(s / 3600.0, 4),
+                                                            extrapolated=y > longest + 1e-9)
         row["measured_to_years"] = longest
         out["arms"]["c70:" + arm] = row
     for g, (engine, seeds, horizons) in GRIDS.items():

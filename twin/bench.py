@@ -87,7 +87,9 @@ EXPERIMENTS = {
                       seeds=[0], years=120 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
-    "full_twin": dict(engine="twin", arms=None, seeds=list(range(16)), years=10.0),
+    # the twin's decade: the arms that can run one (the cheap and sparse-GP arms); the exact-GP arms decide about
+    # 4,000 times a year at 10 to 25 CPU-s a decision, so their decade waits for batched decisions (DEC-674)
+    "full_twin": dict(engine="twin", arms="TWIN_DECADE", seeds=list(range(16)), years=10.0),
     # short rows the determinism check reruns (twin/gpcheck.py): the GP arms of both engines
     "gpcheck": dict(engine="campaign70", arms=("qnipv", "ucb", "ei"), seeds=[0], years=400 / YEAR_RUNS),
     # the horizon check: the same runs at two horizons must agree up to the shorter one
@@ -280,6 +282,7 @@ TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.startswith("proposed+") and a.sp
     "qnipv", "qlognei", "ucb", "nipv_then_lognei", "mf_qnipv", "pigp_qlognei", "hybrid_ucb"))
 TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
 TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
+TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE
 H_YEAR = 365.25 * 24.0
 
 

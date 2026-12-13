@@ -36,7 +36,9 @@ ROOT = Path.cwd()
 OUT = ROOT / "twin" / "out" / "bench"
 RUNS, SLICES = OUT / "runs", OUT / "slices"
 CODE_PATHS = ("twin", "simulation/campaign")
-NOT_CODE = ("twin/out/", "twin/ci/", "twin/orc/", "twin/tests/", "twin/report/", "simulation/campaign/out/")
+NOT_CODE = ("twin/out/", "twin/ci/", "twin/orc/", "twin/tests/", "twin/report/", "simulation/campaign/out/",
+            # tools that read rows but never make them (figures, sizing, the decision-cost benchmark)
+            "twin/figures/", "twin/econ_out/", "twin/sizing.py", "twin/bench_figures.py", "twin/decision_cost.py")
 
 
 def load_plan(path) -> dict:
