@@ -1,6 +1,6 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-12. 563 lines, 41 vendors.
+Checked 2026-12-13. 563 lines, 41 vendors.
 
 **Total (qty > 0, priced lines): $304,206 to $478,050.** Unpriced lines: M92, R12, MTR18, MTR19.
 
@@ -172,43 +172,5 @@ none
 - line 423 (SB32): no lead time
 - line 446 (SB55): link does not contain the part number W100S-1; check it is the exact part
 - line 447 (SB56): link does not contain the part number 54351; 54359; 54361; check it is the exact part
-- line 472 (EL25): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 473 (EL26): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 474 (EL27): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 475 (EL28): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 476 (EL29): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 477 (EL30): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 478 (EL31): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 479 (EL32): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 480 (EL33): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 481 (EL34): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 482 (EL35): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 511 (EL64): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 512 (EL65): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 513 (EL66): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 517 (TL1): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 518 (TL2): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 519 (TL3): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 520 (TL4): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 521 (TL5): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 522 (TL6): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 524 (TL8): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 529 (TL13): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 530 (TL14): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 531 (TL15): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 543 (MC9): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 545 (MC11): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 547 (MC13): traces_to should name REQ-nnn (one or more, ';'-separated)
 - line 549 (MC15): link does not contain the part number 101689-01; check it is the exact part
-- line 549 (MC15): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 551 (MC17): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 552 (MC18): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 553 (MC19): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 555 (MC21): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 556 (MC22): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 557 (MC23): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 561 (MC27): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 562 (MC28): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 563 (MC29): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 564 (MC30): traces_to should name REQ-nnn (one or more, ';'-separated)
 - 41 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Film Sense, Gaertner Scientific, Kele, Labconco or distributor (quote), MTI Corporation, Macurco, Matheson (online store), MiR distributor, Omega Engineering, Thermo Fisher Scientific, Transducer Techniques, Uline, Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)

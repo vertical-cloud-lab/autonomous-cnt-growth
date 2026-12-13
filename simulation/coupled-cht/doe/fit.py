@@ -16,7 +16,10 @@ Responses per case (out/cht/<case>.json from cht/post.py, out/chem/<case>.json f
   c2h2_ppm, alkyne_C_ppm   acetylene, and the carbon in the alkynes (C2H2, C4H4, C4H2) at the catalyst (CRECK);
                            alkynes are the decomposition products reported to speed forest growth (Plata 2010)
   c2h6_ppm, ch4_ppm        ethane and methane at the catalyst (the preheater's main products; not counted as active)
-  glass_max_C, peek_max_C, kf_ring_max_C   the viewport glass, the PEEK connector, the hotter KF ring
+  chem_heat_W              heat the gas reactions release (+) or take up (-) in the cell
+  glass_max_C, glass_dT_K  the viewport glass's hottest point, and its hottest minus coldest (what sets its stress,
+                           about 0.19 MPa per K in run 1's model; the steady single model understates it, see README)
+  peek_max_C, kf_ring_max_C   the PEEK connector, the hotter KF ring
 Coded factors are -1 / +1 at doe/design.py's LEVELS. The 8-run fraction is resolution III: each main effect is
 aliased with two-factor interactions (D = AB, E = AC, F = BC, G = ABC), so an effect is the factor's or its alias's.
 """
@@ -40,8 +43,8 @@ MW = {"H2": 2.016, "C2H4": 28.054, "AR": 39.948, "HE": 4.0026, "H2O": 18.015, "N
 FACTOR_LABEL = {"T_set_C": "heater set point", "sccm": "total flow", "x_C2H4": "C2H4 fraction", "x_He": "He fraction",
                 "ar_share": "Ar share of the rest", "h2o_ppm": "water", "T_inlet": "preheat"}
 RESPONSES = ["coupon_range_K", "zone5_mm", "zone10_mm", "zone20_mm", "coupon_center_C", "heater_W", "tau_cell_s",
-             "tau_hot_s", "c2h2_ppm", "alkyne_C_ppm", "c2h6_ppm", "ch4_ppm", "glass_max_C", "peek_max_C",
-             "kf_ring_max_C"]
+             "tau_hot_s", "c2h2_ppm", "alkyne_C_ppm", "c2h6_ppm", "ch4_ppm", "chem_heat_W", "glass_max_C",
+             "glass_dT_K", "peek_max_C", "kf_ring_max_C"]
 
 
 def factors_of(spec: dict) -> dict:
@@ -64,6 +67,8 @@ def responses(cht: dict, chem: dict | None) -> dict:
     r = dict(coupon_range_K=ct["range_K"], zone5_mm=uz["square_pm5K_mm"], zone10_mm=uz["square_pm10K_mm"],
              zone20_mm=uz["square_pm20K_mm"], coupon_center_C=ct["center_C"], heater_W=cht["heater_W"],
              glass_max_C=parts.get("VP_GLASS", {}).get("max_C"), peek_max_C=parts.get("CONNECTOR", {}).get("max_C"),
+             glass_dT_K=(round(parts["VP_GLASS"]["max_C"] - parts["VP_GLASS"]["min_C"], 2)
+                         if "VP_GLASS" in parts else None),
              kf_ring_max_C=max(parts.get("IN_KFRING", {}).get("max_C", 0), parts.get("EX_KFRING", {}).get("max_C", 0)))
     if chem:
         X = chem.get("X_after_tube") or {}
@@ -79,6 +84,7 @@ def responses(cht: dict, chem: dict | None) -> dict:
         r["alkyne_C_ppm"] = round(2 * cs.get("C2H2", 0.0) + 4 * cs.get("C4H4", 0.0) + 4 * cs.get("C4H2", 0.0), 2)
         r["c2h6_ppm"] = cs.get("C2H6", 0.0)
         r["ch4_ppm"] = cs.get("CH4", 0.0)
+        r["chem_heat_W"] = chem.get("chemical_heat_W")
     return r
 
 

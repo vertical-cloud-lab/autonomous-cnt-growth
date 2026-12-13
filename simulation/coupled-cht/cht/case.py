@@ -342,9 +342,14 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
     write(case / "constant" / "g", "uniformDimensionedVectorField", "g", "dimensions [0 1 -2 0 0 0 0];\nvalue (0 0 -9.81);\n")
     write(case / "constant" / "hRef", "uniformDimensionedScalarField", "hRef", "dimensions [0 1 0 0 0 0 0];\nvalue 0;\n")
     write(g / "turbulenceProperties", "dictionary", "turbulenceProperties", dict(simulationType="laminar"))
-    write(g / "fvOptions", "dictionary", "fvOptions", {
-        "limitT": {"type": "limitTemperature", "active": "yes", "selectionMode": "all", "min": 285.0,
-                   "max": 1440.0}})
+    fvo = {"limitT": {"type": "limitTemperature", "active": "yes", "selectionMode": "all", "min": 285.0,
+                      "max": 1440.0}}
+    if spec.get("UMax"):
+        # damps velocities above UMax only (the converged coarse field peaks at 0.8 m/s): holds the runaway pocket
+        # beside a stage post on the medium mesh; post.py reports whether any cell ends above UMax
+        fvo["dampU"] = {"type": "velocityDampingConstraint", "active": "yes", "selectionMode": "all",
+                        "UMax": float(spec["UMax"])}
+    write(g / "fvOptions", "dictionary", "fvOptions", fvo)
     write(g / "radiationProperties", "dictionary", "radiationProperties", {
         "radiation": "on", "radiationModel": "fvDOM",
         "fvDOMCoeffs": dict(nPhi=spec["nPhi"], nTheta=spec["nTheta"], tolerance=1e-3, maxIter=3),
@@ -371,7 +376,10 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
             fp[pn] = dict(type="calculated", value="uniform 1e5")
         elif pn == "outlet":
             fU[pn] = dict(type="inletOutlet", inletValue="uniform (0 0 0)", value="uniform (0 0 0)")
-            fT[pn] = dict(type="inletOutlet", inletValue=f"uniform {spec['T_inlet']}", value=f"uniform {spec['T_inlet']}")
+            # gas drawn back in from the exhaust line (the outlet carries a buoyant exchange flow) comes from an
+            # unheated line near room temperature, not from the preheater: 315 K unless the spec says otherwise
+            t_back = float(spec.get("T_backflow", 315.0))
+            fT[pn] = dict(type="inletOutlet", inletValue=f"uniform {t_back}", value=f"uniform {t_back}")
             fprgh[pn] = dict(type="prghPressure", p=f"uniform {spec['P']}", value=f"uniform {spec['P']}")
             fp[pn] = dict(type="calculated", value=f"uniform {spec['P']}")
         else:
@@ -565,6 +573,11 @@ def run(spec: dict, fresh=False, mesh_from: str | None = None):
     if fresh and case.exists():
         shutil.rmtree(case)
     case.mkdir(parents=True, exist_ok=True)
+    # a rerun in an old case folder would restart from its last time ("startFrom latestTime"): clear the old
+    # results and any old decomposition, keep the mesh
+    for d in list(case.iterdir()):
+        if d.is_dir() and (d.name.startswith("processor") or (d.name.replace(".", "", 1).isdigit() and float(d.name) > 0)):
+            shutil.rmtree(d)
     t0 = time.time()
     if not (case / "mesh_setup.json").exists():
         if mesh_from and (RUNS / mesh_from / "mesh_setup.json").exists():
