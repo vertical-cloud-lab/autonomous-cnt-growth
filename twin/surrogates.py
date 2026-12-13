@@ -311,12 +311,22 @@ class ExactGP:
         self.X, self.ys = X, ys
         return self
 
-    def predict(self, U, noise=False):
-        with torch.no_grad():
-            p = self.model.posterior(torch.as_tensor(np.asarray(U, float)), observation_noise=noise)
-            mu = p.mean.squeeze(-1).numpy() * self.sd + self.mu
-            sd = np.sqrt(np.clip(p.variance.squeeze(-1).numpy(), 1e-12, None)) * self.sd
-        return mu, sd
+    def predict(self, U, noise=False, mean_only=False, chunk=4096):
+        """Posterior mean and sd at U, in chunks of ``chunk`` points so the predictive covariance stays small
+        (child 5 measured 6 GB at 12,000 stripes unchunked). ``mean_only`` skips the variances (sd is None)."""
+        import gpytorch
+        U = np.asarray(U, float)
+        mus, sds = [], []
+        with torch.no_grad(), gpytorch.settings.skip_posterior_variances(bool(mean_only)):
+            for i in range(0, max(len(U), 1), chunk):
+                p = self.model.posterior(torch.as_tensor(U[i:i + chunk]), observation_noise=noise and not mean_only)
+                mus.append(p.mean.squeeze(-1).numpy() * self.sd + self.mu)
+                if not mean_only:
+                    sds.append(np.sqrt(np.clip(p.variance.squeeze(-1).numpy(), 1e-12, None)) * self.sd)
+        mu = np.concatenate(mus) if len(mus) > 1 else mus[0]
+        if mean_only:
+            return mu, None
+        return mu, (np.concatenate(sds) if len(sds) > 1 else sds[0])
 
     def noise(self):
         """Observation noise variance on the standardized scale."""
@@ -383,8 +393,8 @@ class PIGP:
     def model(self):
         return self.gp.model
 
-    def predict(self, U, noise=False):
-        mu, sd = self.gp.predict(U, noise)
+    def predict(self, U, noise=False, mean_only=False):
+        mu, sd = self.gp.predict(U, noise, mean_only=mean_only)
         return mu + self.m(U), sd
 
     def objective(self):
@@ -426,7 +436,7 @@ class HybridNN:
         self.noise_sd = float(np.sqrt(np.mean((r - mu_r) ** 2)) + 1e-6)
         return self
 
-    def predict(self, U):
+    def predict(self, U, mean_only=False):
         mu_r, sd_r = self.pred(U)
         return self.kin(U) + mu_r, sd_r
 
