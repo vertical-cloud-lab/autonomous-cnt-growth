@@ -218,6 +218,56 @@ on `claude/twin-truth` until the twin branches merge, so put a checkout of that 
 The full twin (child 1's facility, child 2's truth, these policies, child 3's costs) runs in child 5's bench
 (`twin/bench.py`); this loop is for comparing policies quickly and for tests.
 
+## Preliminary results
+
+*Simulated and preliminary.* Every arm is scored the same way, by the loop, not by the arm. The loop fits an exact
+GP to the final heights of every tested stripe, then reports two numbers:
+
+- the true height of that GP's best tested stripe, as a share of the true maximum;
+- the GP's error on 512 held-out recipes (RMSE of ln(H + 1 µm)), with the coverage of its 90 % intervals.
+
+140 runs is about 9 days of the autonomous lab at child 3's 5,736 runs a year, and about 11 weeks of the
+conventional lab at 649 a year. The time axis, horizons of 1, 2 and 5 years, and time to within 1, 2 and 5 % of
+the maximum come from child 5's bench with child 1's facility.
+
+### The campaign run's virtual lab: 17 arms, 12 seeds, 140 runs
+
+Files: [`out/policies/`](out/policies/) (rows, aggregates, [`SOURCES.md`](out/policies/SOURCES.md),
+[`MANIFEST.json`](out/policies/MANIFEST.json)).
+
+![trade-off](out/policies/prelim_virtual_140_tradeoff.png)
+
+| Arm | Recommended recipe, % of the tallest (median, quartiles) | Held-out RMSE of ln H | 90 % coverage |
+|---|---|---|---|
+| qLogNEI | 91 (86–92) | 1.16 | 0.82 |
+| EI per cell minute | 90 (84–92) | 1.33 | 0.76 |
+| EI, sparse GP (campaign engine) | 86 (82–91) | 0.86 | 0.89 |
+| qNIPV, then qLogNEI | 86 (84–90) | 0.70 | 0.87 |
+| qLogNEI, physics-mean GP | 85 (82–88) | 1.16 | 0.77 |
+| UCB, kinetic + MLP | 85 (82–87) | 1.12 | 0.82 |
+| UCB | 85 (82–87) | 0.73 | 0.88 |
+| grower's hill-climb | 71 (58–74) | 1.48 | 0.63 |
+| conventional lab | 35 (32–36) | 1.66 | 0.57 |
+| random | 29 (21–47) | 0.60 | 0.86 |
+| qNIPV | 28 (23–36) | 0.55 | 0.87 |
+| Sobol design | 27 (20–31) | 0.58 | 0.85 |
+
+The other five arms are in [`prelim_virtual_140_summary.json`](out/policies/prelim_virtual_140_summary.json).
+
+- **qNIPV-then-qLogNEI comes closest to both goals.** Its recommendation is about 6 points behind the best
+  optimizer, and its model error (0.70) is close to the dataset builders' (0.55 to 0.60). The qLogNEI arms (plain,
+  physics-mean and per cell minute) leave a model about twice as wrong (1.16 to 1.33); UCB's exploration keeps its
+  model at 0.73.
+- **The conventional sweeps** find 35 % of the tallest forest in 140 runs. Their data, clustered on one-factor
+  lines, give the worst model of any arm (1.66, 57 % coverage).
+- **Physics-informed and hybrid models do not beat the plain GP here.** They are within the seeds' spread of
+  qLogNEI. The physics-mean GP and qNIPV-then-qLogNEI each get within 5 % of the maximum in 3 of 12 seeds; no
+  other arm does it in more than 1.
+- **No arm is reliably within 5 % of the maximum by 140 runs.**
+- **Multi-fidelity qNIPV is scored on height only**, so the modulus data it buys earn it nothing in this table.
+
+![curves](out/policies/prelim_virtual_140_curves.png)
+
 ## Running it
 
 ```bash
