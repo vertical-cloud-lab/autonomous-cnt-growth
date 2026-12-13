@@ -48,9 +48,11 @@ the plan's commit.
 0. **Check:** `ssh -O check orc`, and `git -C ~/autonomous-cnt-growth rev-parse --short HEAD` (the MLIP's waiting
    tasks run from that clone; report the hash, and report it again at the end: it must not change). Then the time
    limits: `sinfo -h -o "%P %l"` and `sacctmgr -nP show qos format=name,maxwall`. Report the longest `--time` a CPU
-   job may ask for with no QOS set: plan {{LONG_PLAN}} needs {{LONG_TIME}}. If the limit is shorter, submit that plan
-   with the limit anyway and say so: rows are atomic, so a row longer than the limit never finishes, and the thread
-   decides what to drop. Also report the CPU models and features per partition (`sinfo -o "%P %f"`).
+   job may ask for with no QOS set: plan {{LONG_PLAN}} needs {{LONG_TIME}}. Rows are atomic, so a row longer than the
+   limit never finishes and only burns its hours. If the limit is shorter than a plan's `TIME`, cut that plan again on
+   the runner for the limit: `python -m twin.bench plan <its experiments> --name <plan> --workers 4 --hours <limit in
+   hours / 1.5>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
+   the rows left out. Also report the CPU models and features per partition (`sinfo -o "%P %f"`).
 1. **Setup** (login node; compute nodes have no internet): `bash $RUN_DIR/repo/twin/orc/orc.sh setup`. It builds
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the
    versions. Then `conda activate cnt-twin && cd $RUN_DIR/repo && python -m twin.repro env`: the pin must read

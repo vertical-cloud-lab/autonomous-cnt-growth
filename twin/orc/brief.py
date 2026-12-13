@@ -153,7 +153,9 @@ def cmd_render() -> int:
     cpu = (dc.get("env") or {}).get("cpu")
     notes = [
         f"- **Where measured:** this runner ({cpu}), one thread a row under the portable pin (`twin/repro.py`), so "
-        "CPU seconds are the work. Two measurements ran at a time, one per physical core.",
+        "CPU seconds are the work. The runner has two physical cores; the plan costs were measured two at a time, "
+        "but some smoke rows shared it with up to three other jobs, so their CPU seconds may read high (on the safe "
+        "side).",
         f"- **The plan-cost model** (`twin/decision_cost.py`, `decision_cost.json`). It uses a ten-year history of the "
         f"autonomous cell on child 2's truth: {_n(hist.get('n_results'))} results and {_n(hist.get('n_decisions'))} asks "
         f"of the policy over {hist.get('years', '?'):g} years, ready on day {hist.get('ready_day')}. With child 4's daily "

@@ -50,12 +50,22 @@ even under the pin, while numpy, scipy and OpenBLAS agree. Every row records its
 
 ## What replays
 
-- **On the same CPU model, everything checked replays bit for bit:**
-  - the GP check's three campaign rows, remade here and rerun in fresh interpreters by `gpcheck write`, then
-    checked again by `gpcheck`;
-  - the twin rows rerun with `python -m twin.repro row` (results in child 5's report on issue 72).
-- **On the other CPU, rows without GP fits may still replay** (a cheap campaign row made on the AMD runner was rerun
-  here; result in child 5's report). Rows with GP fits drift once a fit differs in its last bit.
+- **On the same CPU model, every row checked replays bit for bit** (this runner, Intel Xeon 6975P-C, fresh
+  interpreters, [`../reruns_on_runner.jsonl`](../reruns_on_runner.jsonl)):
+  - the GP check's three campaign rows (400 runs and 11 BoTorch fits each), remade here and rerun by
+    `python -m twin.gpcheck write` and then by the check itself (`../gpcheck_runner.json`);
+  - four twin rows of 120 days, rerun with `python -m twin.repro row`:
+    - exact-GP qNIPV with child 4's daily plan (50 fits);
+    - sparse-GP qNIPV with the daily plan (60 fits);
+    - Sobol;
+    - the conventional lab;
+  - three of those rows again on the merged children's tree
+    ([`../integration/README.md`](../integration/README.md)).
+- **On the other CPU, no row with a GP fit replays, and that includes rows whose policy uses no GP.** The campaign
+  engine's ten-year Sobol row made on the AMD EPYC 9V45 (`c70_sobol_s0_10y`) differs here first in the state of its
+  scoring fits ([`rerun_c70_sobol_s0_10y_on_intel_6975p.json`](rerun_c70_sobol_s0_10y_on_intel_6975p.json)). Every
+  campaign row fits a GP to score itself, and so does every twin row with a report (one exact GP a report year). So
+  across these CPUs only short, unscored rows can be expected to match.
 
 ## What changed because of it
 

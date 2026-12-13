@@ -251,6 +251,38 @@ def _dc_key(arm: str) -> str | None:
     return pol if case == "proposed" else None
 
 
+# Child 4's exact-GP UCB and qLogNEI score their candidates directly (one joint posterior with every pending run at
+# every greedy step) up to TABULATE_ABOVE tested stripes, and on one tabulated posterior a decision above it
+# (twin/policies.py, GPArm._propose). decision_cost.py measures the tabulated path (858 stripes and up), so below the
+# switch a row pays a fixed cost the model doesn't describe: such an arm is calibrated on its rows past the switch,
+# with a quarter more results for runs that end untested.
+SWITCH_STRIPES = {"ucb": 512, "qlognei": 512, "ucb-w24": 512, "qlognei-w24": 512}
+STRIPES_A_RUN = 3
+
+
+def _late_calibration(rows: list, key: str, H: float) -> dict | None:
+    """The arm's calibration on the part of its rows past the policy's switch: measured policy CPU seconds there over
+    the model's, with the day the part starts; None without a switch or when the rows don't pass it."""
+    thr = SWITCH_STRIPES.get(key)
+    if not thr:
+        return None
+    n0 = math.ceil(thr / STRIPES_A_RUN * 1.25)
+    meas, model, days = [], [], []
+    for r in rows:
+        dec = (r.get("timing") or {}).get("decisions") or []
+        start = next((x for x in dec if x[1] >= n0), None)
+        if start is None or sum(1 for x in dec if x[1] >= n0) < 5:
+            continue
+        day0, cpu0 = float(start[0]), float(start[3])
+        m = (r["timing"]["sim_cpu_s"] - cpu0) - (_base_at(H * YEAR_D) - _base_at(day0))
+        d = dc_policy(key, H)["cpu_s"] - dc_policy(key, day0 / YEAR_D)["cpu_s"]
+        if d > 0:
+            meas.append(max(m, 0.0)); model.append(d); days.append(day0)
+    if not meas:
+        return None
+    return dict(calib=sum(meas) / sum(model), from_day=round(sum(days) / len(days), 1), from_results=n0)
+
+
 def twin_estimate(arm: str, years: float) -> dict | None:
     """CPU seconds of one twin row of ``arm`` to ``years`` (simulation plus scoring).
 
@@ -280,9 +312,11 @@ def twin_estimate(arm: str, years: float) -> dict | None:
                         measured_to_years=round(H, 3), n_rows=len(use), exponent=dcp["exponent"],
                         maxrss_mb=rss or None, calib=None, source="rows")
         dH = dc_policy(key, H)["cpu_s"]
-        calib = meas / dH if dH > 0 else 1.0
+        late = _late_calibration(use, key, H)
+        calib = late["calib"] if late else (meas / dH if dH > 0 else 1.0)
         policy = meas + calib * (dcp["cpu_s"] - dH)
-        src = f"rows to {H * YEAR_D:.0f} d, then decision_cost x {calib:.2f}"
+        src = f"rows to {H * YEAR_D:.0f} d, then decision_cost x {calib:.2f}" + (
+            f" (calibrated from day {late['from_day']:.0f}, past the switch to one tabulated posterior)" if late else "")
     else:
         H, use, rss, calib = 0.0, [], 0.0, None
         policy = dcp["cpu_s"]
