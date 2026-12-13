@@ -78,19 +78,22 @@ def twin_arms() -> tuple:
 EXPERIMENTS = {
     # the runner's first grid: every arm, 12 seeds, one year (issue 72, child 5)
     "initial": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(12)), years=1.0),
-    # the twin's: every arm, 12 seeds, one year. The runner makes the cheap and sparse arms' rows; the exact-GP arms
-    # cost 10 to 25 CPU-s a decision and decide about 4,000 times a year in the autonomous cell (decision_cost.py),
-    # so their rows go to ORC (twin/orc/BRIEF.md)
-    "initial_twin": dict(engine="twin", arms=None, seeds=list(range(12)), years=1.0),
-    # the exact-GP arms' one-year rows that fit a three-day ORC job as written (their rows join initial_twin's file)
+    # the twin's, on the runner: the cheap arms, 12 seeds, one year. The model-based arms decide about 4,000 times a
+    # year as written (5 to 8 CPU-s a decision for the sparse GPs, 10 to 250 for the exact GPs; decision_cost.py),
+    # so their rows go to ORC (twin/orc/BRIEF.md): with child 4's decision window (initial_twin_window), and one
+    # exact-GP arm as written to see what the window costs in quality (initial_twin_gp)
+    "initial_twin": dict(engine="twin", arms="TWIN_CHEAP", seeds=list(range(12)), years=1.0),
+    "initial_twin_window": dict(engine="twin", arms="TWIN_WINDOW_INITIAL", seeds=list(range(12)), years=1.0),
     "initial_twin_gp": dict(engine="twin", arms="TWIN_GP_ORC", seeds=list(range(12)), years=1.0),
-    # tiny twin rows for the ORC smoke job: a cheap arm, an exact-GP arm and the manual lab, 100 days (9 operating)
-    "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv", "conventional+conventional"),
+    # tiny twin rows for the ORC smoke job: a cheap arm, an exact-GP arm as written and with the window, a sparse-GP
+    # arm with the window and the manual lab, 100 days (9 operating)
+    "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv", "proposed+qnipv-w24",
+                                           "proposed+sparse_qnipv-w24", "conventional+conventional"),
                       seeds=[0], years=100 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
-    # the twin's decade: the arms that can run one (the cheap and sparse-GP arms); the exact-GP arms decide about
-    # 4,000 times a year at 10 to 25 CPU-s a decision, so their decade waits for batched decisions (DEC-674)
+    # the twin's decade: the cheap arms and the sparse-GP arms with the window; the exact-GP arms' decade (with the
+    # window) is sized in twin/out/bench/sizing.md and waits for a cheaper decision or a GPU path (DEC-674)
     "full_twin": dict(engine="twin", arms="TWIN_DECADE", seeds=list(range(16)), years=10.0),
     # short rows the determinism check reruns (twin/gpcheck.py): the GP arms of both engines
     "gpcheck": dict(engine="campaign70", arms=("qnipv", "ucb", "ei"), seeds=[0], years=400 / YEAR_RUNS),
@@ -284,12 +287,18 @@ TWIN_EXACT_GP = tuple(a for a in TWIN_ARMS if a.split("+")[1] in (
     "qnipv", "qlognei", "ucb", "nipv_then_lognei", "mf_qnipv", "pigp_qlognei", "hybrid_ucb"))
 TWIN_SPARSE = tuple(a for a in TWIN_ARMS if "+sparse_" in a)
 TWIN_CHEAP = tuple(a for a in TWIN_ARMS if a not in TWIN_EXACT_GP + TWIN_SPARSE)
-TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE
-# child 4's decision window (twin/policies.py, 3515aa4): the first ask in a 24 h window plans PLAN_RUNS runs, later
-# asks are served from the plan; the 4,023 asks of the measured year become 489 decisions (decision_cost.py)
+# Child 4's decision window (twin/policies.py, 3515aa4): the first ask in a 24 h window plans PLAN_RUNS runs, later
+# asks are served from the plan. The facility asks once a result or so (4,023 asks in the measured year), so a
+# model-based arm as written decides 4,023 times a year; with the window, 489 times (decision_cost.py). Arms with
+# a window are named "<arm>-w24".
 PLAN_RUNS = 16
+TWIN_SPARSE_WINDOW = tuple(f"{a}-w24" for a in TWIN_SPARSE)
 TWIN_GP_WINDOW = tuple(f"{a}-w24" for a in ("proposed+qnipv", "proposed+ucb"))
-# The exact-GP arms whose one-year row fits a three-day ORC job as written (decision_cost.json, twin/sizing.py)
+TWIN_WINDOW_INITIAL = TWIN_SPARSE_WINDOW + TWIN_GP_WINDOW
+# the decade: the cheap arms as written and the sparse-GP arms with the window (as written, a sparse decade row is
+# about 120 CPU-hours; twin/out/bench/sizing.md)
+TWIN_DECADE = TWIN_CHEAP + TWIN_SPARSE_WINDOW
+# the exact-GP arms whose one-year row fits a three-day ORC job as written (decision_cost.json, twin/sizing.py)
 TWIN_GP_ORC = ("proposed+qnipv",)
 H_YEAR = 365.25 * 24.0
 

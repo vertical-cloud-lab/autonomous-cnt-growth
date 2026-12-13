@@ -305,13 +305,20 @@ def estimate(c: dict, tm=None) -> float | None:
 
 # ------------------------------------------------------------------------------------------------- the grids
 GRIDS = {
-    # name: (engine, seeds, horizons in years that need rows, the bench's arm set); the reports at 1, 2 and 5 years
-    # come from the same rows (DEC-673)
+    # name: (engine, seeds, horizons in years that need rows, the bench's arm set). A row to 10 years also gives the
+    # 1, 2 and 5-year reports (DEC-673), so the 5-year grids are subsets of the decade's work, sized for comparison.
+    # What twin/orc/BRIEF.md plans:
+    "initial_twin_window": ("twin", 12, (1.0,), "TWIN_WINDOW_INITIAL"),
     "initial_twin_gp_orc": ("twin", 12, (1.0,), "TWIN_GP_ORC"),
     "full_c70_10y": ("campaign70", 16, (10.0,), "C70_ARMS"),
     "full_twin_10y": ("twin", 16, (10.0,), "TWIN_DECADE"),
-    "full_twin_5y_plus_10y": ("twin", 16, (5.0, 10.0), "TWIN_DECADE"),
-    # what the exact-GP arms would cost as written (DEC-674): not planned
+    "window_gp_10y": ("twin", 16, (10.0,), "TWIN_GP_WINDOW"),
+    # sized, not planned:
+    "full_c70_5y": ("campaign70", 16, (5.0,), "C70_ARMS"),
+    "full_twin_5y": ("twin", 16, (5.0,), "TWIN_DECADE"),
+    "window_gp_5y": ("twin", 16, (5.0,), "TWIN_GP_WINDOW"),
+    "sparse_1y_as_written": ("twin", 12, (1.0,), "TWIN_SPARSE"),
+    "sparse_10y_as_written": ("twin", 16, (10.0,), "TWIN_SPARSE"),
     "exact_gp_1y_as_written": ("twin", 12, (1.0,), "TWIN_EXACT_GP"),
     "exact_gp_10y_as_written": ("twin", 16, (10.0,), "TWIN_EXACT_GP"),
 }
@@ -320,7 +327,7 @@ GRIDS = {
 def table() -> dict:
     from twin import bench as B
     out = dict(orc_factor=ORC_FACTOR, job_cpus=JOB_CPUS, arms={}, grids={}, experiments={})
-    for arm in B.TWIN_ARMS:
+    for arm in B.TWIN_ARMS + B.TWIN_SPARSE_WINDOW + B.TWIN_GP_WINDOW:
         row = {}
         for y in (1.0, 2.0, 5.0, 10.0):
             e = twin_estimate(arm, y)
