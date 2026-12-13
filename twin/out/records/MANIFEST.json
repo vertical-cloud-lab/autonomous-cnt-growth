@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-12T23:55:54Z",
+  "git_commit": "233874ae1d83f881c87edf73f28ee25c27f35eff",
+  "git_dirty": false,
+  "sources": [
+    "twin/__init__.py",
+    "twin/facility.py",
+    "twin/campaign.py",
+    "twin/stubs.py",
+    "twin/recipe.py",
+    "twin/calendar.py",
+    "simulation/campaign/virtual_lab.py",
+    "operations/model",
+    "operations/data",
+    "twin/records.py"
+  ],
+  "command": "python -m twin.records",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "simpy": "4.1.2"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 813,
+      "sha256": "05d422324d1248f6249d78e042e00b8f1fdf2ebe56a613d7cae38bd50ad3b573"
+    },
+    {
+      "path": "econ_records_2weeks_conventional_s0.csv",
+      "bytes": 24108,
+      "sha256": "2efe5ca6c51fa0fc4961a38ef256ee8f7b4cc146f2b30bd19a91835afdb67c18"
+    },
+    {
+      "path": "econ_records_2weeks_proposed_s0.csv",
+      "bytes": 238297,
+      "sha256": "b3be7baca109577bb9a521a1e113a0ccac34bdb2d5e33aeeb3802caf48a46d2d"
+    },
+    {
+      "path": "ledger_days_conventional_s0.csv",
+      "bytes": 42493,
+      "sha256": "192bbd0fbf03ac46f7a6f40ab01e6a5a8480db42efff0ecdd467723dbcc34652"
+    },
+    {
+      "path": "ledger_days_proposed_s0.csv",
+      "bytes": 222640,
+      "sha256": "59b54b32addc000dce88986ca9f134ee3195243fadc859cbfa9b7bf4a826398a"
+    }
+  ]
+}

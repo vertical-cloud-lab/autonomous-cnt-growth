@@ -84,27 +84,14 @@
      "commands": 3530,
      "cut_min": 17.12,
      "rapid_min": 0.42
-    },
-    {
-     "label": "Step floor at z 12.00 from 103.07, 90 x 228 mm",
-     "tool": 10,
-     "tool_name": "1 in. (25.4 mm) 4-flute HSS-Co end mill, 4 in. flutes (extra long; light cuts)",
-     "rpm": 1200,
-     "feed_mm_min": 365.8,
-     "kind": "step",
-     "corner_r": null,
-     "freecad_cycle_time": "06:34:43",
-     "commands": 3686,
-     "cut_min": 392.96,
-     "rapid_min": 0.01
     }
    ],
    "errors": [],
-   "tool_changes": 3,
+   "tool_changes": 2,
    "taps": 0,
-   "cut_min": 411.1,
+   "cut_min": 18.15,
    "rapid_min": 0.44,
-   "total_min": 411.55
+   "total_min": 18.58
   },
   {
    "setup": "FP-52_B",
@@ -208,57 +195,12 @@
      "corner_r": null,
      "freecad_cycle_time": "00:00:48",
      "commands": 72,
-     "cut_min": 0.38,
-     "rapid_min": 0.01
-    },
-    {
-     "label": "Drill \u00d87.40 at 31.5 -78.8, z 26.60 to 20.38",
-     "tool": 20,
-     "tool_name": "7.40 mm drill, jobber (75 mm flutes)",
-     "rpm": 8100,
-     "feed_mm_min": 1215.0,
-     "kind": "drill",
-     "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:13",
-     "commands": 9,
-     "cut_min": 0.01,
-     "rapid_min": 0.01
-    },
-    {
-     "label": "Drill \u00d87.40 at 19.0 -78.8, z 26.60 to 20.38",
-     "tool": 20,
-     "tool_name": "7.40 mm drill, jobber (75 mm flutes)",
-     "rpm": 8100,
-     "feed_mm_min": 1215.0,
-     "kind": "drill",
-     "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:12",
-     "commands": 9,
-     "cut_min": 0.01,
-     "rapid_min": 0.01
-    },
-    {
-     "label": "Drill \u00d87.40 at 207.6 -97.1, z 39.00 to 29.78",
-     "tool": 20,
-     "tool_name": "7.40 mm drill, jobber (75 mm flutes)",
-     "rpm": 8100,
-     "feed_mm_min": 1215.0,
-     "kind": "drill",
-     "holes": 1,
-     "thread": null,
-     "tap_depth": null,
-     "freecad_cycle_time": "00:00:19",
-     "commands": 9,
-     "cut_min": 0.01,
+     "cut_min": 0.37,
      "rapid_min": 0.01
     },
     {
      "label": "Drill \u00d84.50 at 31.5 -78.8, z 28.60 to 25.25",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "4.50 mm drill, jobber (48 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 915.3,
@@ -273,7 +215,7 @@
     },
     {
      "label": "Drill \u00d84.50 at 19.0 -78.8, z 28.60 to 25.25",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "4.50 mm drill, jobber (48 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 915.3,
@@ -288,7 +230,7 @@
     },
     {
      "label": "Drill \u00d84.50 at 207.6 -97.1, z 44.00 to 37.65",
-     "tool": 21,
+     "tool": 20,
      "tool_name": "4.50 mm drill, jobber (48 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 915.3,
@@ -303,7 +245,7 @@
     },
     {
      "label": "Drill \u00d83.30 for M4 tap at 31.5 -78.8, z 67.40 to 60.41",
-     "tool": 22,
+     "tool": 21,
      "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 672.3,
@@ -318,7 +260,7 @@
     },
     {
      "label": "Drill \u00d83.30 for M4 tap at 19.0 -78.8, z 67.40 to 60.41",
-     "tool": 22,
+     "tool": 21,
      "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 672.3,
@@ -333,7 +275,7 @@
     },
     {
      "label": "Drill \u00d83.30 for M4 tap at 207.6 -97.1, z 58.00 to 45.01",
-     "tool": 22,
+     "tool": 21,
      "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
      "rpm": 8100,
      "feed_mm_min": 672.3,
@@ -348,11 +290,11 @@
     }
    ],
    "errors": [],
-   "tool_changes": 5,
+   "tool_changes": 4,
    "taps": 3,
-   "cut_min": 1.86,
-   "rapid_min": 0.12,
-   "total_min": 1.98
+   "cut_min": 1.84,
+   "rapid_min": 0.08,
+   "total_min": 1.92
   },
   {
    "setup": "FP-52_D",
@@ -406,16 +348,55 @@
      "corner_r": null,
      "freecad_cycle_time": "00:00:39",
      "commands": 72,
-     "cut_min": 0.38,
+     "cut_min": 0.37,
      "rapid_min": 0.0
+    },
+    {
+     "label": "Bore \u00d87.40, flat bottom, helix z -22.60 to -26.60",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+     "rpm": 8100,
+     "feed_mm_min": 329.2,
+     "kind": "bore",
+     "holes": 1,
+     "freecad_cycle_time": "00:01:15",
+     "commands": 39,
+     "cut_min": 0.43,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Bore \u00d87.40, flat bottom, helix z -22.60 to -26.061",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+     "rpm": 8100,
+     "feed_mm_min": 329.2,
+     "kind": "bore",
+     "holes": 1,
+     "freecad_cycle_time": "00:01:16",
+     "commands": 39,
+     "cut_min": 0.43,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Bore \u00d87.40, flat bottom, helix z -32.00 to -39.00",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+     "rpm": 8100,
+     "feed_mm_min": 329.2,
+     "kind": "bore",
+     "holes": 1,
+     "freecad_cycle_time": "00:01:44",
+     "commands": 51,
+     "cut_min": 0.64,
+     "rapid_min": 0.01
     }
    ],
    "errors": [],
-   "tool_changes": 2,
+   "tool_changes": 3,
    "taps": 0,
-   "cut_min": 1.76,
-   "rapid_min": 0.01,
-   "total_min": 1.77
+   "cut_min": 3.25,
+   "rapid_min": 0.03,
+   "total_min": 3.28
   }
  ],
  "holes": [
@@ -512,7 +493,8 @@
  ],
  "notes": [
   "FP-52_A: the floor at z 86.80 (6 x 26 mm) sits 16.3 mm under its walls' top, past the \u00d82.00 end mill's 6 mm flutes: not programmed; check the piece: a recognition artifact, or a feature that needs a design change",
-  "FP-52_A: the floor at z 86.80 (6 x 26 mm) sits 16.3 mm under its walls' top, past the \u00d82.00 end mill's 6 mm flutes: not programmed; check the piece: a recognition artifact, or a feature that needs a design change"
+  "FP-52_A: the floor at z 86.80 (6 x 26 mm) sits 16.3 mm under its walls' top, past the \u00d82.00 end mill's 6 mm flutes: not programmed; check the piece: a recognition artifact, or a feature that needs a design change",
+  "FP-52_A: the floor at z 12.00 (90 x 228 mm) has 18645 mm3 of the piece over it (an overhang): not programmed from this side; a side setup or a design change has to make it"
  ],
  "stock_part": [
   -1.5,
@@ -545,6 +527,16 @@
    ],
    "depth": 16.3,
    "tool": 5
+  },
+  {
+   "setup": "FP-52_A",
+   "z": 12.0,
+   "size": [
+    90.0,
+    227.6
+   ],
+   "overhang_mm3": 18645.1,
+   "tool": null
   }
  ],
  "freecad": "1.0.2 (39319 (Git))",
@@ -559,6 +551,16 @@
    "length": 60.0,
    "edge": 8.0
   },
+  "T4": {
+   "name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+   "shape": "endmill",
+   "d": 3.175,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0008,
+   "length": 16.0,
+   "edge": 9.5
+  },
   "T8": {
    "name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
    "shape": "endmill",
@@ -569,27 +571,7 @@
    "length": 70.0,
    "edge": 50.8
   },
-  "T10": {
-   "name": "1 in. (25.4 mm) 4-flute HSS-Co end mill, 4 in. flutes (extra long; light cuts)",
-   "shape": "endmill",
-   "d": 25.4,
-   "flutes": 4,
-   "rpm": 1200,
-   "ipt": 0.003,
-   "length": 130.0,
-   "edge": 101.6
-  },
   "T20": {
-   "name": "7.40 mm drill, jobber (75 mm flutes)",
-   "shape": "drill",
-   "d": 7.4,
-   "rpm": 8100,
-   "mm_rev": 0.15,
-   "length": 80.60000000000001,
-   "edge": 74.60000000000001,
-   "angle": 118.0
-  },
-  "T21": {
    "name": "4.50 mm drill, jobber (48 mm flutes)",
    "shape": "drill",
    "d": 4.5,
@@ -599,7 +581,7 @@
    "edge": 48.5,
    "angle": 118.0
   },
-  "T22": {
+  "T21": {
    "name": "3.30 mm drill, jobber (38 mm flutes)",
    "shape": "drill",
    "d": 3.3,

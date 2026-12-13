@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-12-12T23:55:23Z",
+  "git_commit": "53f7cc015ce64020a287e8d13611d08e5710c252",
+  "git_dirty": false,
+  "sources": [
+    "twin/__init__.py",
+    "twin/facility.py",
+    "twin/campaign.py",
+    "twin/stubs.py",
+    "twin/recipe.py",
+    "twin/calendar.py",
+    "twin/throughput.py",
+    "simulation/campaign/virtual_lab.py",
+    "operations/model",
+    "operations/data"
+  ],
+  "command": "rm -f twin/out/throughput/rows_*.jsonl; python -m twin.throughput run --seeds 16 --procs 4 && python -m twin.throughput decade --seeds 16 --procs 4 && python -m twin.throughput report (rows made at 6b2c45d, each row's seed_record says so)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "simpy": "4.1.2"
+  },
+  "files": [
+    {
+      "path": "rows_decade.jsonl",
+      "bytes": 230376,
+      "sha256": "7afae1d16c5b93c612fb76bbdf4f4d5985458003f35e608db81f27d57781fd34"
+    },
+    {
+      "path": "rows_grid.jsonl",
+      "bytes": 1364391,
+      "sha256": "49ee0111a0d3707530a911903ede055b310704201e24868d4a60bb586be812d3"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 27122,
+      "sha256": "5a049b2854f54ccec5061fc6142cbfee73a690cd9286c2f00a5c09c1de30edf7"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 2996,
+      "sha256": "898bdc3d52faa28cab5d2794c939b9351b5796dd1cac8c1cbc3de2b9df1c85cd"
+    }
+  ]
+}

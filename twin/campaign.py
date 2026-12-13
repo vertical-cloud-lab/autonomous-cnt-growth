@@ -93,6 +93,12 @@ def seed_record(master: int, extra: dict | None = None) -> dict:
     try:
         commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short=7", "HEAD"], capture_output=True,
                                 text=True, timeout=10).stdout.strip() or None
+        # the code and inputs a result depends on; uncommitted edits there make the commit alone not enough
+        dirty = subprocess.run(["git", "-C", str(HERE.parent), "status", "--porcelain", "--", ":(glob)twin/*.py",
+                                "simulation/campaign", "operations/model", "operations/data"],
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        if commit and dirty:
+            commit += "+uncommitted"
     except Exception:
         commit = None
     rec = dict(master=int(master), streams=dict(STREAM), numpy=np.__version__, simpy=simpy.__version__,

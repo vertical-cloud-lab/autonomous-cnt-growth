@@ -56,12 +56,12 @@
     -7.2,
     17.0,
     25.4,
-    13.2
+    12.7
    ],
    "gcode": "gcode/FP-54_A.ngc",
    "ops": [
     {
-     "label": "Face top 6.00 to z -0.00",
+     "label": "Face top 5.50 to z -0.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "rpm": 6080,
@@ -79,7 +79,7 @@
      "rpm": 6480,
      "feed_mm_min": 740.7,
      "kind": "outline",
-     "safe_z": 9.0,
+     "safe_z": 8.5,
      "freecad_cycle_time": "00:02:04",
      "commands": 1532,
      "cut_min": 1.26,
@@ -93,9 +93,9 @@
      "feed_mm_min": 164.6,
      "kind": "step",
      "corner_r": null,
-     "freecad_cycle_time": "00:01:23",
+     "freecad_cycle_time": "00:01:22",
      "commands": 188,
-     "cut_min": 0.99,
+     "cut_min": 0.97,
      "rapid_min": 0.0
     },
     {
@@ -106,18 +106,18 @@
      "feed_mm_min": 164.6,
      "kind": "step",
      "corner_r": null,
-     "freecad_cycle_time": "00:01:25",
+     "freecad_cycle_time": "00:01:24",
      "commands": 188,
-     "cut_min": 0.99,
+     "cut_min": 0.97,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 3,
    "taps": 0,
-   "cut_min": 3.27,
+   "cut_min": 3.23,
    "rapid_min": 0.02,
-   "total_min": 3.29
+   "total_min": 3.25
   },
   {
    "setup": "FP-54_B",
@@ -142,10 +142,10 @@
    "stock_box_setup": [
     -1.5,
     -6.7,
-    -6.0,
+    -5.5,
     17.0,
     25.4,
-    13.2
+    12.7
    ],
    "gcode": "gcode/FP-54_B.ngc",
    "ops": [
@@ -171,13 +171,15 @@
   }
  ],
  "holes": [],
- "notes": [],
+ "notes": [
+  "held on a 5.5 mm skin: the bar leaves no room for 6 mm"
+ ],
  "stock_part": [
   -1.5,
   15.5,
   -6.7,
   18.7,
-  -6.0,
+  -5.5,
   7.2
  ],
  "plate": false,

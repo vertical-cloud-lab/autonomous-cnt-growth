@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:57.523604)
+(Output Time:2026-12-12 22:47:10.844354)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,53 +12,37 @@ M6 T1
 G43 H1 
 M3 S3000 
 (finish operation: TC1_Job_FP_40_B)
-(begin operation: Face top 6.00 to z 0.00)
+(begin operation: Face top 44.80 to z 41.34)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Face top 6.00 to z 0.00) 
-G0 Z11.000 
-(finish operation: Face top 6.00 to z 0.00)
+(Face top 44.80 to z 41.34) 
+G0 Z49.800 
+(finish operation: Face top 44.80 to z 41.34)
 (Coolant Off:Flood)
 M9
-(begin operation: TC22_Job_FP_40_B)
+(begin operation: TC21_Job_FP_40_B)
 (machine units: mm/min)
-(TC22_Job_FP_40_B) 
+(TC21_Job_FP_40_B) 
 M5
-M6 T22 
-G43 H22 
-M3 S5360 
-(finish operation: TC22_Job_FP_40_B)
-(begin operation: Drill Ø11.20 at 10.0 -10.0, z -8.00 to -18.36)
+M6 T21 
+G43 H21 
+M3 S8100 
+(finish operation: TC21_Job_FP_40_B)
+(begin operation: Drill Ø3.30 for M4 tap at 35.0 35.0, z 41.34 to 30.35)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill Ø11.20 at 10.0 -10.0, z -8.00 to -18.36) 
+(Drill Ø3.30 for M4 tap at 35.0 35.0, z 41.34 to 30.35) 
 (Begin Drilling) 
-G0 Z11.000 
+G0 Z49.800 
 G90 
 G98 
-G0 X10.000 Y-10.000 
-G83 X10.000 Y-10.000 Z-18.360 F804.000 Q11.200 R-6.000 
+G0 X35.000 Y35.000 
+G83 X35.000 Y35.000 Z30.351 F672.300 Q3.300 R43.341 
 G80 
-G0 Z11.000 
-(finish operation: Drill Ø11.20 at 10.0 -10.0, z -8.00 to -18.36)
-(Coolant Off:Flood)
-M9
-(begin operation: Drill Ø11.20 at 60.0 -10.0, z -8.00 to -18.36)
-(machine units: mm/min)
-(Coolant On:Flood)
-M8
-(Drill Ø11.20 at 60.0 -10.0, z -8.00 to -18.36) 
-(Begin Drilling) 
-G0 Z11.000 
-G90 
-G98 
-G0 X60.000 Y-10.000 
-G83 X60.000 Y-10.000 Z-18.360 F804.000 Q11.200 R-6.000 
-G80 
-G0 Z11.000 
-(finish operation: Drill Ø11.20 at 60.0 -10.0, z -8.00 to -18.36)
+G0 Z49.800 
+(finish operation: Drill Ø3.30 for M4 tap at 35.0 35.0, z 41.34 to 30.35)
 (Coolant Off:Flood)
 M9
 (begin postamble)

@@ -1,0 +1,31 @@
+{
+ "proposed": {
+  "lowest_pct": 97.5,
+  "times_below_floor": 0,
+  "robot_work_h": 551.7,
+  "longest_task_min": 7.5,
+  "tasks": 12738
+ },
+ "evaporator": {
+  "lowest_pct": 89.4,
+  "times_below_floor": 0,
+  "robot_work_h": 908.6,
+  "longest_task_min": 31.7,
+  "tasks": 9323
+ },
+ "two_cells_hotel144": {
+  "lowest_pct": 86.1,
+  "times_below_floor": 0,
+  "robot_work_h": 1830.0,
+  "longest_task_min": 40.0,
+  "tasks": 15488
+ },
+ "battery": {
+  "work_pct_per_h": 20.0,
+  "charge_pct_per_h": 90.0,
+  "taper_above_pct": 80.0,
+  "taper_factor": 0.5,
+  "must_charge_below_pct": 20.0,
+  "source": "design/robotics/bom.csv R1 (MiR MC250: 4.5 h operating time 100-10 %, 40 min charge 20-80 %); the taper above 80 % and the 20 % floor are ASSUMPTIONS"
+ }
+}

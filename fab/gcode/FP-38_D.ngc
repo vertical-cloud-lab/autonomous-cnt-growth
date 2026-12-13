@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-12 22:12:56.102695)
+(Output Time:2026-12-12 23:16:25.263594)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -21,14 +21,90 @@ G0 Z6.750
 (finish operation: Face top 1.75 to z 0.00)
 (Coolant Off:Flood)
 M9
-(begin operation: TC22_Job_FP_38_D)
+(begin operation: TC3_Job_FP_38_D)
 (machine units: mm/min)
-(TC22_Job_FP_38_D) 
+(TC3_Job_FP_38_D) 
 M5
-M6 T22 
-G43 H22 
+M6 T3 
+G43 H3 
 M3 S8100 
-(finish operation: TC22_Job_FP_38_D)
+(finish operation: TC3_Job_FP_38_D)
+(begin operation: Bore Ø11.20, flat bottom, helix z -50.00 to -56.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Bore Ø11.20, flat bottom, helix z -50.00 to -56.00) 
+(helix cut operation) 
+G0 Z6.750 
+G0 Z6.750 
+G0 X-10.000 Y-19.818 Z6.750 
+G0 X-10.000 Y-19.818 Z-49.000 
+G0 X-7.575 Y-19.818 
+G1 Z-49.000 F462.915 
+G3 X-12.425 Y-19.818 Z-49.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-50.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-50.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-51.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-51.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-52.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-52.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-53.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-53.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-54.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-54.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-55.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-55.500 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-56.000 I2.425 J0.000 F925.830 
+G3 X-12.425 Y-19.818 Z-56.000 I-2.425 J0.000 F925.830 
+G3 X-7.575 Y-19.818 Z-56.000 I2.425 J0.000 F925.830 
+G0 X-10.000 Y-19.818 Z-56.000 
+G0 Z-49.000 
+G0 Z6.750 
+(finish operation: Bore Ø11.20, flat bottom, helix z -50.00 to -56.00)
+(Coolant Off:Flood)
+M9
+(begin operation: Bore Ø11.20, flat bottom, helix z -50.00 to -56.001)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Bore Ø11.20, flat bottom, helix z -50.00 to -56.001) 
+(helix cut operation) 
+G0 Z6.750 
+G0 Z6.750 
+G0 X-160.000 Y-19.818 Z6.750 
+G0 X-160.000 Y-19.818 Z-49.000 
+G0 X-157.575 Y-19.818 
+G1 Z-49.000 F462.915 
+G3 X-162.425 Y-19.818 Z-49.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-50.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-50.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-51.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-51.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-52.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-52.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-53.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-53.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-54.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-54.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-55.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-55.500 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-56.000 I2.425 J0.000 F925.830 
+G3 X-162.425 Y-19.818 Z-56.000 I-2.425 J0.000 F925.830 
+G3 X-157.575 Y-19.818 Z-56.000 I2.425 J0.000 F925.830 
+G0 X-160.000 Y-19.818 Z-56.000 
+G0 Z-49.000 
+G0 Z6.750 
+(finish operation: Bore Ø11.20, flat bottom, helix z -50.00 to -56.001)
+(Coolant Off:Flood)
+M9
+(begin operation: TC21_Job_FP_38_D)
+(machine units: mm/min)
+(TC21_Job_FP_38_D) 
+M5
+M6 T21 
+G43 H21 
+M3 S8100 
+(finish operation: TC21_Job_FP_38_D)
 (begin operation: Drill Ø3.30 for M4 tap at -42.5 -15.0, z 0.00 to -12.99)
 (machine units: mm/min)
 (Coolant On:Flood)

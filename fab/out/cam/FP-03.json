@@ -53,10 +53,10 @@
    "stock_box_setup": [
     -1.5,
     -8.7,
-    -6.0,
+    -4.7,
     24.0,
     25.4,
-    14.0
+    12.7
    ],
    "gcode": "gcode/FP-03_A.ngc",
    "ops": [
@@ -80,9 +80,9 @@
      "feed_mm_min": 166.6,
      "kind": "outline",
      "safe_z": 11.0,
-     "freecad_cycle_time": "00:20:10",
-     "commands": 3302,
-     "cut_min": 12.41,
+     "freecad_cycle_time": "00:20:08",
+     "commands": 3326,
+     "cut_min": 12.39,
      "rapid_min": 0.05
     },
     {
@@ -119,9 +119,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 13.36,
+   "cut_min": 13.34,
    "rapid_min": 0.05,
-   "total_min": 13.41
+   "total_min": 13.39
   },
   {
    "setup": "FP-03_B",
@@ -149,20 +149,20 @@
     -8.0,
     24.0,
     25.4,
-    14.0
+    12.7
    ],
    "gcode": "gcode/FP-03_B.ngc",
    "ops": [
     {
-     "label": "Face top 6.00 to z 0.00",
+     "label": "Face top 4.70 to z 0.00",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
      "rpm": 2430,
      "feed_mm_min": 166.6,
      "kind": "face",
-     "freecad_cycle_time": "00:03:27",
+     "freecad_cycle_time": "00:03:24",
      "commands": 58,
-     "cut_min": 3.14,
+     "cut_min": 3.12,
      "rapid_min": 0.0
     },
     {
@@ -173,18 +173,18 @@
      "feed_mm_min": 59.3,
      "kind": "step",
      "corner_r": 2.52,
-     "freecad_cycle_time": "00:01:55",
+     "freecad_cycle_time": "00:01:47",
      "commands": 34,
-     "cut_min": 1.08,
+     "cut_min": 1.01,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 4.22,
+   "cut_min": 4.13,
    "rapid_min": 0.0,
-   "total_min": 4.22
+   "total_min": 4.13
   },
   {
    "setup": "FP-03_C",
@@ -211,7 +211,7 @@
     -8.0,
     -8.7,
     24.0,
-    14.0,
+    12.7,
     25.4
    ],
    "gcode": "gcode/FP-03_C.ngc",
@@ -223,9 +223,9 @@
      "rpm": 2430,
      "feed_mm_min": 166.6,
      "kind": "face",
-     "freecad_cycle_time": "00:03:00",
+     "freecad_cycle_time": "00:02:54",
      "commands": 48,
-     "cut_min": 2.44,
+     "cut_min": 2.34,
      "rapid_min": 0.0
     },
     {
@@ -247,9 +247,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 0,
-   "cut_min": 2.49,
+   "cut_min": 2.39,
    "rapid_min": 0.0,
-   "total_min": 2.49
+   "total_min": 2.4
   },
   {
    "setup": "FP-03_D",
@@ -276,7 +276,7 @@
     -8.0,
     -16.7,
     24.0,
-    14.0,
+    12.7,
     25.4
    ],
    "gcode": "gcode/FP-03_D.ngc",
@@ -288,9 +288,9 @@
      "rpm": 2430,
      "feed_mm_min": 166.6,
      "kind": "face",
-     "freecad_cycle_time": "00:02:48",
+     "freecad_cycle_time": "00:02:42",
      "commands": 48,
-     "cut_min": 2.44,
+     "cut_min": 2.34,
      "rapid_min": 0.0
     },
     {
@@ -312,9 +312,9 @@
    "errors": [],
    "tool_changes": 2,
    "taps": 1,
-   "cut_min": 2.49,
+   "cut_min": 2.4,
    "rapid_min": 0.0,
-   "total_min": 2.5
+   "total_min": 2.4
   }
  ],
  "holes": [
@@ -359,17 +359,19 @@
    "thread": null
   }
  ],
- "notes": [],
+ "notes": [
+  "held on a 4.7 mm skin: the bar leaves no room for 6 mm"
+ ],
  "stock_part": [
   -1.5,
   22.5,
   -8.7,
   16.7,
-  -6.0,
+  -4.7,
   8.0
  ],
  "plate": false,
- "stock": "G12m Accu-Glass 111301 bar, 0.375 x 1 x 12 in.",
+ "stock": "304 bar 1/2 x 1 in. (G12m's 3/8 x 1 in. bar is too thin to hold)",
  "lathe_holes": [],
  "freecad": "1.0.2 (39319 (Git))",
  "tools": {

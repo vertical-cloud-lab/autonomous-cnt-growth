@@ -42,7 +42,9 @@ sibling run on issue 72 adds its own section below for the modules it ported.
 - *The HPC station, outside users (`cloud.py`), the instruments package, video and narration*: not needed for the
   facility; child 6 makes the animation.
 - *Battery charging as a constraint*: the robot parks on its charger between runs (design/robotics/cell/README.md)
-  and is busy about 8 % of the time, so docking (S4) is booked after each run but the battery level is not tracked.
+  and is busy about 8 % of the time, so docking (S4) is booked after each run but the engine doesn't track the
+  battery. `twin/battery.py` replays the battery through a year of the robot's events instead. Its lowest charge is
+  97.5 % with one cell and 86 % with two, never near a forced charge.
 
 **Approximations to revisit:**
 
