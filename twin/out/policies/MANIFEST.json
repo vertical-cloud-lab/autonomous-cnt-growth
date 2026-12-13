@@ -1,0 +1,71 @@
+{
+  "generated_utc": "2026-12-13T01:28:43Z",
+  "git_commit": "c9a70acd700e38728e583405d83bcaec2de4cd5d",
+  "git_dirty": false,
+  "sources": [
+    "twin/policies.py",
+    "twin/surrogates.py",
+    "twin/policy_loop.py",
+    "twin/figures/policies_regret.py",
+    "simulation/campaign"
+  ],
+  "command": "python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "botorch": "0.18.1",
+    "gpytorch": "1.15.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 3056,
+      "sha256": "5c6d6246503e15f164cb6b72492c23bf75a648bcc10519ca2ea7088ef0514735"
+    },
+    {
+      "path": "env-freeze.txt",
+      "bytes": 829,
+      "sha256": "296a63557a2a1014de3b630dc2aa769b26b67151e1344ca32d194d350e3340d5"
+    },
+    {
+      "path": "prelim_virtual_140.csv",
+      "bytes": 235997,
+      "sha256": "ec9bb6d45dcaf704c746079a9e30fd22f3d7b4b0f5466dfc7197649ea6e87718"
+    },
+    {
+      "path": "prelim_virtual_140.json",
+      "bytes": 489966,
+      "sha256": "8bc9399c13f1f2bf545a3b7784afd4799482022c9faa50d0b82d0237be0095f1"
+    },
+    {
+      "path": "prelim_virtual_140_curves.png",
+      "bytes": 415645,
+      "sha256": "8e056a033b3c9f912f2cb4132454e2990255168166b5acfc6d26053b4df7675a"
+    },
+    {
+      "path": "prelim_virtual_140_dots.png",
+      "bytes": 285628,
+      "sha256": "0a0fa20d1e7201a2c79a43fb759e0b67122259863825292b1f9ef578ff62e941"
+    },
+    {
+      "path": "prelim_virtual_140_summary.json",
+      "bytes": 11329,
+      "sha256": "02b81a92bb4c77adcb5c10116d7471660da7e70764da06b1fae4686ee053f7ec"
+    },
+    {
+      "path": "prelim_virtual_140_tradeoff.png",
+      "bytes": 232738,
+      "sha256": "e1d6250b69e0f1191f52db1f175cf28e5bac1c3f3acffce22fccdb2d0c939a4d"
+    },
+    {
+      "path": "rows_virtual_140.jsonl",
+      "bytes": 1733786,
+      "sha256": "4bdbb0abe73b6ce87f747479e06d89db1132560d511ccc85c5af1d9b836e5190"
+    }
+  ]
+}
