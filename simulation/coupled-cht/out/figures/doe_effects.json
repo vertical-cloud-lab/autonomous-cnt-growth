@@ -1,0 +1,60 @@
+{
+ "title": "Set point widens the spread (+16 K), argon the ±5 K square (+3 mm); preheating adds acetylene (+219 ppm)",
+ "tag": "SIMULATED, 3D heat and gas flow model, 8 runs changing 7 settings at once",
+ "size": "full",
+ "name": "doe_effects",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/doe/effects.json",
+   "what": "doe/fit.py"
+  }
+ ],
+ "numbers": {
+  "coupon_range_K": {
+   "mean": 53.9625,
+   "effects": {
+    "T_set_C": 16.475,
+    "sccm": 0.275,
+    "x_C2H4": -4.825,
+    "x_He": -0.375,
+    "ar_share": -8.475,
+    "h2o_ppm": 1.825,
+    "T_inlet": 0.175
+   }
+  },
+  "c2h2_ppm": {
+   "mean": 125.8975,
+   "effects": {
+    "T_set_C": 4.665,
+    "sccm": -74.385,
+    "x_C2H4": 85.225,
+    "x_He": 69.175,
+    "ar_share": -58.775,
+    "h2o_ppm": -22.625,
+    "T_inlet": 219.465
+   }
+  },
+  "zone5_mm": {
+   "mean": 10.0,
+   "effects": {
+    "T_set_C": -2.0,
+    "sccm": -1.0,
+    "x_C2H4": 1.0,
+    "x_He": -0.0,
+    "ar_share": 3.0,
+    "h2o_ppm": -1.0,
+    "T_inlet": 0.0
+   }
+  }
+ },
+ "notes": "8-run resolution III fraction: each effect includes its aliased two-factor interactions; bars show the size of the change from the low to the high level, labels its sign",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "e2431f0",
+ "checks": "pass"
+}
