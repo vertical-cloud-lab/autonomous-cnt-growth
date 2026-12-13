@@ -355,7 +355,7 @@ def costs(A, use_econ=True) -> dict:
     out = {}
     E, prov = econ_api() if use_econ else (None, None)
     for arm in A:
-        lab = LAB_OF[arm]
+        lab = LAB_OF.get(arm) or next(iter(A[arm].values())).get("lab")
         rd = float(np.median([r["ready_day"] for r in A[arm].values()])) if lab == "autonomous" else 0.0
         o = {}
         for y in REPORT_YEARS:

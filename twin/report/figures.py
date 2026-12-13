@@ -583,7 +583,7 @@ def fig_year1_arms(s, A):
     """Every arm at day 365: tested forests in year 1, the model's error and coverage over all inputs, and the best
     recipe tested so far as a share of each seed's true maximum (median and interquartile range over seeds)."""
     arms = [a for a in A if s["throughput"].get(a, {}).get("y1_tested") and s["quality"].get(a, {}).get("d365_rmse_logH")]
-    if len(arms) < 2 or "auto" not in arms or "conv" not in arms:
+    if len(arms) < 2 or "conv" not in arms:
         return None
     lab = {a: next(iter(A[a].values())).get("lab") or CMP.LAB_OF.get(a) for a in arms}
     arms.sort(key=lambda a: (lab[a] != "conventional", a not in ("auto", "conv"), a))
@@ -599,7 +599,8 @@ def fig_year1_arms(s, A):
               ("Best tested\n(% of max)", None, None, "linear")]
     for ax, (name, get, f, scale) in zip(axes, panels):
         for yi, a in zip(y, arms):
-            col = BLUE if a == "auto" else (GRAY if a == "conv" else LIGHT)
+            col = (BLUE if a == "auto" else (GRAY if a == "conv" else LIGHT)) if "auto" in arms else \
+                (BLUE if lab[a] == "autonomous" else GRAY)
             if get is None:
                 lo, mid, hi = best[a]
             else:
@@ -625,10 +626,18 @@ def fig_year1_arms(s, A):
         t.set_color(BLUE if a == "auto" else INK2)
         t.set_fontweight("bold" if a in ("auto", "conv") else "normal")
     t1 = s["throughput"]
-    k = t1["auto"]["y1_tested"]["median"] / max(t1["conv"]["y1_tested"]["median"], 1)
-    ea, ec = _rel(s["quality"]["auto"]["d365_rmse_logH"]["median"]), _rel(s["quality"]["conv"]["d365_rmse_logH"]["median"])
-    top = _header(fig, f"In year one the autonomous lab tests {k:.0f} times as many forests; model error {ea:,.0f} % "
-                       f"against {ec:,.0f} %",
+    nc = max(t1["conv"]["y1_tested"]["median"], 1)
+    ec = _rel(s["quality"]["conv"]["d365_rmse_logH"]["median"])
+    if "auto" in arms:
+        k = t1["auto"]["y1_tested"]["median"] / nc
+        ea = _rel(s["quality"]["auto"]["d365_rmse_logH"]["median"])
+        title = f"In year one the autonomous lab tests {k:.0f} times as many forests; model error {ea:,.0f} % against {ec:,.0f} %"
+    else:                                   # the runner's grid without the cell's exact-GP arms (those go to ORC)
+        cell = [a for a in arms if lab[a] == "autonomous"]
+        ks = sorted(t1[a]["y1_tested"]["median"] / nc for a in cell)
+        title = (f"In year one each autonomous-lab policy tests {ks[0]:.0f} to {ks[-1]:.0f} times as many forests "
+                 f"as the hand-run lab" if cell else "Every arm at day 365")
+    top = _header(fig, title,
                   "Every arm at day 365; dots are medians, bars interquartile ranges over seeds; bold: each lab with "
                   "its own policy")
     bot = _footer(fig, _prelim(s))
@@ -644,8 +653,9 @@ def main(summary=OUT / "summary.json", fig_dir=None):
     if s.get("bench"):                       # child 5's twin rows: no furnace-recipe set, so one quality figure
         A = CMP.from_bench(s["bench"])
         yc = 2 if all("y2" in s["costs"].get(a, {}) for a in ("auto", "conv")) else 1   # one-year rows: year 1
-        made = [fig_year1_arms(s, A), fig_costs(s, yc), fig_labor(s, yc)]
-        if _horizon(A) > 1.5 * YEAR:        # a time course needs more than the one-year report
+        both = all(a in A and a in s["costs"] for a in ("auto", "conv"))   # the cell's exact-GP arm may be ORC-only
+        made = [fig_year1_arms(s, A)] + ([fig_costs(s, yc), fig_labor(s, yc)] if both else [])
+        if both and _horizon(A) > 1.5 * YEAR:        # a time course needs more than the one-year report
             made += [fig_throughput(s, A), fig_quality(s, A, "rmse_logH", "quality.png"), fig_optimum(s, A),
                      fig_like(s, A)]
     else:
