@@ -56,3 +56,14 @@ rebased onto `claude/video-v3` and fast-forwarded into it for each push.
   sheets: all whole, titles and tags in place. Whisper round trip: 6.8 % of words differ, nearly all numbers
   written differently; "faults" heard as "false" in the forests-a-year line, to fix in the final.
 - 05:44: first complete v4 uploaded, unlisted: MpSZt2qkWVc.
+- 05:45 to 05:51: final cut. Child 3's ten-year costs added as `twin_3` (card and one sentence, 21.4 s of speech)
+  and the forests-a-year line reworded ("anything that goes wrong waits for staffed hours"); the three new
+  beats came back word for word from Whisper; cringe-filter lint on the new lines: 0 findings.
+- 05:51 to 05:54: the frame count showed 2 frames more than the time line. Cause: each beat's first and last
+  frame were rounded separately, so two pairs of beats overlapped by a frame and the picture ran up to 40 ms
+  behind the speech (the first cut had the same kind of slip, hidden by `-shortest` dropping the last frame).
+  Each beat now ends where the next starts, and the mux pads the narration and cuts at the planned length.
+- 05:54 to 05:58: final checks: flicker check passes (55,026 frames; 0 of 44 A-B-A events reach 5 blocks);
+  every frame passes (55,026 of 55,026, audio and picture both 1,100.52 s, no black, blank or over-long frozen
+  frames); the changed beats checked by eye on the sheets in `out/final/`.
+- 05:58: final uploaded, unlisted: Z0ajEvhfwhA (18:20).

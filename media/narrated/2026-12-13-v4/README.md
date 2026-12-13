@@ -10,7 +10,7 @@ them to "Autonomous CNT growth instrument: design progression" is by hand):
 | Version | Video | Length | Notes |
 |---|---|---|---|
 | first complete v4 | [MpSZt2qkWVc](https://www.youtube.com/watch?v=MpSZt2qkWVc) | 17:58 | 87 beats, 12 chapters; uploaded 05:44 UTC; flicker check and frame checks in [`out/complete/`](out/complete/) |
-| final | VIDEO_ID_FINAL | LENGTH_FINAL | |
+| final | [Z0ajEvhfwhA](https://www.youtube.com/watch?v=Z0ajEvhfwhA) | 18:20 | 88 beats, 12 chapters; uploaded 05:58 UTC; flicker check, frame checks and by-eye sheets in [`out/final/`](out/final/) |
 
 **From the first complete cut to the final:** child 3's ten-year cost result added to the twin section (one
 card and one sentence, 22 s); "faults wait for staffed hours", which Whisper heard as "false wait", now reads
