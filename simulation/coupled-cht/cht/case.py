@@ -602,7 +602,14 @@ def run(spec: dict, fresh=False, mesh_from: str | None = None):
         docker(case, "decomposePar -allRegions -force", "log.decompose")
         app = "chtMultiRegionSimpleFoam" if spec.get("steady", True) else "chtMultiRegionFoam"
         rc = docker(case, f"mpirun --oversubscribe -np {NP} {app} -parallel", "log.solve", check=False)
-        docker(case, "reconstructPar -allRegions -latestTime", "log.reconstruct", check=False)
+        if spec.get("steady", True):
+            # the last two writes (purgeWrite 2), so post.py can check that the solids' temperatures have settled
+            wi = int(spec.get("writeInterval", 500))
+            end = int(spec.get("iters", 3000))
+            times = ",".join(str(x) for x in (end - wi, end) if x > 0)
+            docker(case, f"reconstructPar -allRegions -time '{times}'", "log.reconstruct", check=False)
+        else:
+            docker(case, "reconstructPar -allRegions -latestTime", "log.reconstruct", check=False)
     else:
         app = "chtMultiRegionSimpleFoam" if spec.get("steady", True) else "chtMultiRegionFoam"
         rc = docker(case, app, "log.solve", check=False)

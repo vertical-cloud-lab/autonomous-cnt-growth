@@ -28,6 +28,14 @@ CAR_T, SUB_T = 1.6e-3, 0.5e-3
 
 
 # ------------------------------------------------------------------------------------------------ field reading
+def _is_time(name: str) -> bool:
+    try:
+        float(name)
+        return True
+    except ValueError:
+        return False
+
+
 def latest_time(case: Path) -> str:
     ts = []
     for d in case.iterdir():
@@ -265,6 +273,18 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
         conv = dict(iteration=float(pc[-1, 0]), probe_C=[round(v - 273.15, 2) for v in last],
                     change_last_200_it_K=[round(float(a - b), 3) for a, b in zip(last, prev)])
     parts = part_stats(case, t, spec)
+    # solids settle more slowly than the coupon probes (the inlet hardware with the preheater on took thousands of
+    # iterations): compare every part's hottest cell with the previous saved iteration, if one is kept
+    parts_change = {}
+    earlier = sorted((d.name for d in case.iterdir() if d.is_dir() and _is_time(d.name)
+                      and 0 < float(d.name) < float(t) and (d / "gas" / "T").exists()), key=float)
+    if earlier:
+        prev = part_stats(case, earlier[-1], spec)
+        dmax = {k: round(v["max_C"] - prev[k]["max_C"], 1) for k, v in parts.items()
+                if "max_C" in v and "max_C" in prev.get(k, {})}
+        worst = max(dmax, key=lambda k: abs(dmax[k])) if dmax else None
+        parts_change = dict(since=earlier[-1], iterations=round(float(t) - float(earlier[-1])),
+                            max_C_change=dmax, largest_change=dict(part=worst, K=dmax.get(worst)))
     gas_speed = {}
     up = case / t / "gas" / "U"
     if up.exists():   # the velocity damping (spec "UMax") must be idle in a converged case
@@ -285,7 +305,7 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
                              range_K=round(float(Z.max() - Z.min()), 1),
                              faces=int(len(x)), area_mm2=round(float(A.sum() * 1e6), 1)),
              uniform_zone_coupon=zones, uniform_zone_carrier=zones_c,
-             convergence=conv, gas_speed=gas_speed, parts=parts)
+             convergence=conv, parts_change=parts_change, gas_speed=gas_speed, parts=parts)
     (OUT / f"{name}.json").write_text(json.dumps(s, indent=1) + "\n")
     import csv
     with open(OUT / f"{name}_zone.csv", "w", newline="") as fh:

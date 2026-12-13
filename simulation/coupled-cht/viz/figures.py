@@ -452,6 +452,8 @@ def doe_effects(title: str | None = None, name: str = "doe_effects",
             ax.barh(yi, abs(v), color=S.EMPH if i == big else S.LIGHT, height=0.6)
             # round half up (Python's round-half-even would print 16.5 as 16 while the title says 17)
             txt = (("+" if v >= 0 else "-") + str(int(abs(v) + 0.5))) if abs(v) >= 10 else f"{v:+.1f}"
+            if abs(v) < 0.05:
+                txt = "0.0"   # no sign on a zero effect (it would print as -0.0)
             ax.text(abs(v) + 0.05 * m, yi, f"{txt.replace('-', '−')} {unit}", va="center", ha="left",
                     fontsize=S.TEXT, color=S.INK if i == big else S.DARK)
         ax.set_xlim(0, 1.9 * m)
@@ -495,7 +497,7 @@ if __name__ == "__main__":
      "stress": lambda: stress_twoway(a.case or "heatup_h2ar60", a.title),
      "doe": lambda: doe_effects(a.title, panels=(("coupon_range_K", "coupon spread", "K"),
                                                   ("c2h2_ppm", "acetylene", "ppm"),
-                                                  ("coupling_max_C", "inlet coupling", "K"))),
+                                                  ("zone5_mm", "±5 K square", "mm"))),
      "chem": lambda: chem_preheat(title=a.title),
      "coupons": lambda: coupons([(c.split(":")[0], c.split(":")[1]) for c in a.case.split(",")], a.title,
                                 a.name or "coupon_sizes")}[a.what]()
