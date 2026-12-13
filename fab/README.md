@@ -22,8 +22,11 @@ before it cuts metal.
 | McMaster cut-to-length | 1 | the T-slot rails, cut and tapped by McMaster |
 | no model part yet | 1 | the camera shelf (FP-29), drawn only in the integrated animation |
 
-Nothing is bought instead of made yet. The one candidate is the purge spacer (FP-26, below); a CF spool with a
-welded tube port is a catalog part at the vacuum vendors.
+No piece goes to Xometry by default: it is the fallback for any BYU shop piece (upload the STEP for a quote) if the
+shop's queue is long. The likeliest are the longest jobs: the purge spacer
+FP-26 (14.7 h for two, 304L), the probe frame FP-52 (13.2 h) and the gripper fingers FP-53 (9.5 h for six). Nothing
+is bought instead of made yet. The one candidate is the purge spacer (FP-26, below); a CF spool with a welded tube
+port is a catalog part at the vacuum vendors.
 
 ## Machined pieces
 
@@ -269,5 +272,9 @@ python bom/rollup.py                                   # fold bom-fab.csv into b
   and the CAM doubled on any piece a check flags.
 - Programs post for LinuxCNC. The BYU shop's controls (likely Haas) need the post switched, or the header and tool
   lines edited: the moves are plain G0/G1/G2/G3 and G81/G83.
+- A full rerun of `run_cam.sh` (all 39 pieces) with the committed `cam.py` gives the same operations, tools, depths
+  and stock for every piece. FreeCAD's Adaptive clearing is not bit-for-bit repeatable, so 14 outline paths differ in
+  point placement from run to run (cycle times within 0.05 min); the committed programs are the ones the voxel check
+  cut.
 - Scratch files (exported solids, oriented STL, profiles, voxel masks) live in `/tmp/cnt-fab/` and are rebuilt by the
   commands above. The committed outputs are `gcode/`, `out/`, `setup_sheets/`, `sheet/` and `img/`.

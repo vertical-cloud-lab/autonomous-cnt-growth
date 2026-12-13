@@ -33,6 +33,7 @@ TC_PIN_D, TC_PIN_TIP, TC_PIN_ENDS = 0.9906, 0.4572, (1.0668, 13.2588)   # measur
 # the STEP turns the insert 0.085 deg about z against the flange and sets the flange 0.04 mm off the insert's axis:
 # vendor() turns the file back by that much and splits the offset, so both sit within 0.03 mm of this frame
 STEP_TURN_DEG, STEP_SHIFT_Y = -0.0847, -0.0343
+RIM_SHIFT = -0.123      # the STEP sets the rim lettering (as 100201's) 0.123 mm further along the text, measured
 
 
 def _pins(cad_true: bool):
@@ -43,10 +44,11 @@ def _pins(cad_true: bool):
            [(x, ALUMEL_ROW_Y) for x in (-4.155, -1.385, 1.385, 4.155)]
 
 
-def own(cad_true: bool = False):
-    """100201's body with the eight thermocouple pins; cad_true as there (the STEP's depth, pin rows and holes)."""
+def own(cad_true: bool = False, markings: bool = False):
+    """100201's body with the eight thermocouple pins; cad_true as there (the STEP's depth, pin rows and holes);
+    markings: the maker's name engraved on the rim, as 100201's."""
     return base.own(cad_true=cad_true, pins=_pins(cad_true), pin_d=TC_PIN_D, pin_tip=TC_PIN_TIP,
-                    pin_ends=TC_PIN_ENDS)
+                    pin_ends=TC_PIN_ENDS, markings=markings, rim_shift=RIM_SHIFT)
 
 
 def vendor():

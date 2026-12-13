@@ -316,6 +316,22 @@ def main():
         "Liner, coils and blocks are simplified solids (no steel can, no helix).",
         "The WSU unit's seam rises toward the rear (z/H 0.443 at the front, 0.563 at the rear); not modeled (current unit not checked).",
     ]
+    photo = ("MTI front photo (sources, 5712 x 3808, sha256 124dfd76) at its fitted scale (5.64 px/mm): "
+             "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200XS25_5135aca2-2dc2-4628-8dbf-d09ee8130483.png?v=1782776188")
+    doc["reconstruction"] = [   # makers' markings, drawn only with build(markings=True); positions in each label's frame (mm from its bottom-left)
+        {"feature": "DANGER label art (markings=True): black header band, white-rimmed red oval, white DANGER, four black lines (English, French)",
+         "value_mm": "on the 81 x 46 label at x -128 to -47, z -48 to -2 (front face y = -135.3): band v 30.4 to 46; oval 40.5 x 10.9 at (40.15, 38.25), rim 0.6; DANGER cap 6.6, 32.8 wide; lines cap 2.9, baselines v 23.0, 17.0, 8.7, 2.7 from u 4.3; printed 0.02 thick",
+         "source": photo, "confidence": "medium (layout +/-0.5); fonts are free stand-ins (Liberation Sans Bold, DejaVu Sans Condensed Bold)"},
+        {"feature": "WARNING / CAUTION label art (markings=True): two framed panels, blue mandatory-action disc with a reader, red warning triangle, small header triangles, English and French text",
+         "value_mm": "on the 91 x 60 label at x 31 to 122, z -64 to -4: panels u 2.1 to 90.0, v 30.9 to 57.4 and 1.9 to 27.4, icon column to u 30.4; disc r 11.0 at (16.3, 44.6); triangle 17.6 x 15.0 from (15.2, 8.0); headers cap 1.75 to 2.2, body cap 1.3 to 1.5 at the photo's baselines",
+         "source": photo, "confidence": "medium (layout); low (pictogram drawn simplified, wording at this size)"},
+        {"feature": "MTI badge on the lid plate (markings=True): three light hexagons with M, T, I; KJ GROUP tab; white MTI CORPORATION and www.mtixtl.com",
+         "value_mm": "on the 79 x 17 plate at x -113 to -34, z 65 to 82: hexagons circumradius 3.9 at (6.9, 13.0), (3.7, 6.4), (11.2, 6.4), letters cap 3.2; tab u 0.4 to 15.1, v 0 to 2.4; MTI CORPORATION cap 3.3, 61.3 wide from u 17.3 (baseline 8.6); www.mtixtl.com cap 3.0, 52.3 wide from u 22.0 (baseline 3.3)",
+         "source": photo, "confidence": "medium"},
+        {"feature": "OTF-1200X letters on the lid (markings=True, in place of the plain letter box): chrome italic capitals on a black base",
+         "value_mm": "cap 8.9, 86 wide, slant 15 deg, centered on x 37 to 123, z 17 to 30; letters 1.0 proud, base 0.6 wider and 0.6 proud",
+         "source": photo, "confidence": "medium (size, position); low (relief heights; Liberation Sans Bold stretched 1.32x stands in for MTI's extended italic)"},
+    ]
     doc["checks"] = {
         "interference": "python build.py --check: exact OpenCascade booleans over every pair closed, then the lid group against everything else at 15 to 104 deg (fitted rest angle) with the 450 mm tube, blocks and FL25 pair in place: none (pass, 2026-12-10)",
         "growth_model": "design/growth/cad/model.py run with the final part (--out /tmp, 2026-12-10 17:40 UTC): every furnace check passes (tube in the 26 mm channel, seal 100 mm from the cap, feet on 4.80 mm shims in a 0 to 9 mm range, platform 338 x 378 in the 349 x 610 offcut); its all-pairs interference check fails on 9 pairs, none a furnace part (cell_cross, HeatWave stage, gate valve, top port: other runs' parts)",
@@ -339,7 +355,7 @@ def main():
                     "superseded": "https://www.youtube.com/watch?v=GMMlsgx45PM (previous model)",
                     "playlist": "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"}
     doc["build"] = {"script": "build.py",
-                    "function": "build(source='auto', open_deg=0.0, include_tube=False) -> (cadquery.Workplane, 'drawing'); assembly(open_deg, include_tube, flanges_on); build_parts(open_deg, include_tube, flanges_on) -> named parts with colors and groups; DATUMS / datums(); check_interference(); render(); turntable()",
+                    "function": "build(source='auto', open_deg=0.0, include_tube=False, markings=False) -> (cadquery.Workplane, 'drawing'); assembly(open_deg, include_tube, flanges_on, markings); build_parts(open_deg, include_tube, flanges_on, markings) -> named parts with colors and groups (markings=True adds the label art, MTI's badge and the OTF-1200X letters); DATUMS / datums(); check_interference(); render(); turntable()",
                     "requires": "CadQuery 2.8 on Python 3.12 (see the cad-and-visualization skill)",
                     "render": "render.png (five views: closed with tube and flanges, open 90 deg, panel, two sections)"}
     text = HEADER + "\n"

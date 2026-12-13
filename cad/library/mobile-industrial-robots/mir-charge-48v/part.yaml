@@ -35,7 +35,7 @@ features:   # value, source, confidence, sigma (1 standard deviation, mm)
   mass: {value: 20, unit: kg, source: "IDEC and distributor listings, 20 to 21 kg", confidence: medium}
 
 docking:   # where the docked MiR250 sits; what the cell model and the robotics checks use
-  model: {robot_front_from_wall: 192, robot_center_from_wall: 592, robot_centerline_y: 192, basis: "179 + 13 mm gap (design/robotics) + 400; the robot drives onto the plate, so its centerline is the plate's. IDEC_ENVELOPE gives 250 and 650"}
+  model: {robot_front_from_wall: 192, robot_center_from_wall: 592, robot_centerline_y: 192, basis: "179 + the 12.6 mm bumper gap the robot is left with when its pads rest on the contacts, rounded (design/robotics/cell/dock.py, DEC-716) + 400; the robot drives onto the plate, so its centerline is the plate's. IDEC_ENVELOPE gives 250 and 650"}
   calibration: >-
     The docked render (DOCK) was fitted with the MiR250 silhouette for the camera, then the wall-side bracket edge
     was back-projected onto the unit's end face. The second robot in the render hides this robot's rear end, so
@@ -134,3 +134,9 @@ fidelity:
       source: "as above: 150 mm sides"
       note: "a slanted wall's length; no primitive measures it; the model draws it from K['v_side'] = 150"
       measure: {value: 150.0}
+
+reconstruction:   # makers' markings, drawn only with build(markings=True) / parts(markings=True) (cad/library/standards/MARKINGS.md)
+  - feature: "MiR wordmark printed in gray on the front face, right of the VL-marker window (parts() 'logo', color #9d9fa1, a 0.02 mm ink layer)"
+    value_mm: "178 x 80 (cap height 80), bottom-left corner at y 24.9, z 184.2 on the front face x 179; reads along +y"
+    source: "MiR's product render charger-48v.png (https://a.storyblok.com/f/230581/4096x4096/175e1da639/charger-48v.png, served 2000 x 1287), rectified onto the front face by a homography from the face's two top corners and three corners of the V window (residuals 0.6 mm or less); outline redrawn from lines and arcs in cad/library/standards/logos.py mir()"
+    confidence: "high (presence, color, position relative to the window: +/-2 mm); medium (letter outlines, +/-1 mm at this size); the print's thickness is a render aid"

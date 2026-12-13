@@ -47,7 +47,7 @@ The MP4s are not committed (they are on YouTube); each clip's contact sheet and 
 | Charger moved | its center to y = 1302 mm, so the plate (192 mm right of center) lies under the robot | `design/robotics/cad/model.py` (`CHARGER_UNIT_Y`) |
 | S4 / S1 | 72.2 s (was 38.0 s), 44 s of it docking / 122.1 s (was 118.9 s), 8 s undocking | `design/robotics/cell/out/results.json` (`times`) |
 | Collision check, all four trips | 0 failing pairs; 45,728 positions, 381,668 distance queries; closest 2.3 mm (S1 to S3), 12.4 mm (S4) | same (`exact`) |
-| Planted faults | PLANTED | `design/robotics/cell/out/planted_faults.json` |
+| Planted faults | 9 of 9 caught, two of them new for the docking fix (`pads`: the robot stops 10 mm short, a pad 4.6 mm off its strip; `centered`: the charger back where it was, a pad 182.5 mm off) | `design/robotics/cell/out/planted_faults.json` and `checks.md` |
 | Thread-excused parts that now pass | 20 of 22 | `cad/library/standards/THREADS.md`; FIDELITY |
 | Lettering-excused parts that now pass | LETTERING | FIDELITY |
 

@@ -39,6 +39,7 @@ features:
   - {feature: "vacuum side: oval recess 1.07 deep, a D pocket to z -5.89 whose ends bulge round the jackscrew bosses, 9 pins with rounded tips at z -1.07", source: "maker's STEP, measured (issue 48)", confidence: high}
   - {feature: "air side: oval hub to z -12.7, jackscrew ears to -13.64, the D shell and its pocket (floor at z -8.81)", source: "maker's STEP, measured (issue 48)", confidence: high}
   - {feature: TIG weld bead, source: not modeled, confidence: n/a}
+  - {feature: "maker's name engraved round the rim (build(markings=True))", source: "Accu-Glass's STEP, measured", confidence: high}
 
 datums:
   seal_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "mates a KF40 centering ring and clamp to the QF50XQF40 reducer on the tee branch"}
@@ -57,19 +58,15 @@ reconstruction:
   - {feature: "vacuum side", value_mm: "oval recess (circles r 7.14 at x +-8.37) 1.07 deep; D pocket to z -5.89, 23.71 x 12.70 with r 2.39 corners, its ends bulging round r 2.39 bosses on the jackscrew axes; 4-40 holes at x +-12.51 to z -6.91", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
   - {feature: "air side", value_mm: "oval hub (circles r 7.98 at x +-8.37) to z -12.7; ears r 2.92 round the jackscrew holes to z -13.64; D shell r 3.53 corners, 10.16 tall; its inside r 2.64 corners to the floor at z -8.81", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
   - {feature: "pins", value_mm: "0.94 dia, r 0.38 rounded tips, from z -1.07 to -13.77", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "maker's name on the rim (build(markings=True))", value_mm: "'Accu-Glass Products, Inc.' engraved 0.127 deep (floors on a 54.61 dia cylinder, coaxial), capitals 1.398 tall, baseline at z -0.825, read with the seal face down, centered on the -x side (u -9.09 to 9.20 along the rim)", source: "Accu-Glass's STEP, measured (every letter's box: 100201's build.py RIM_BOXES)", confidence: "high (depth, height, place, spacing)"}
+  - {feature: "rim lettering's letterforms", value_mm: "Liberation Sans (Arial's metrics) fitted letter by letter to the STEP's boxes; the 't' squeezed to 1.30 tall so its crossbar sits where the STEP's font has it", source: "font fit to the STEP; every point of the STEP's letters within 0.1 mm of ours (the surface gate)", confidence: medium}
 
 fidelity_note: "Accu-Glass's STEP is 14.71 mm deep (the drawing: .59 in., 14.99) and sets the 4-pin row 3.05 mm from the 5-pin row (the D-sub standard and the 100330 cable: 2.84), so the default keeps the drawing and the standard and the check compares the file with own(cad_true=True). Every other face is measured on the STEP (issue 48)."
 fidelity:
   checks:
     - "2026-12-10: envelope and volume against the STEP: depth 14.99 (drawing) vs 14.71 (STEP), 1.9 %; the drawing kept"
+    - "2026-12-12 (markings): with the rim lettering engraved (own(cad_true=True, markings=True)) its exception is gone; only the slit's file-detail exceptions remain (mating 36 of 37, surface max 0.085 mm on mating faces and 0.126 elsewhere, volume 0.04 %)"
   exceptions:
-    - gates: [mating, surface]
-      kinds: [cylinder]
-      d_range: [54.5, 54.7]
-      region: [-27.5, -25.7, -9.1, 9.1, -2.3, -0.5]
-      what: the lettering engraved on the flange's rim
-      kind: cosmetic
-      reason: the STEP engraves the part number and maker's name 0.13 mm deep into the rim (letter floors on a 54.61 dia cylinder, letter walls as small planes and B-splines); the model draws the plain rim
     - gates: [mating]
       kinds: [cylinder]
       d_range: [15.85, 15.95]
@@ -96,6 +93,6 @@ vendor_cad:
     url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100201_agp_3.zip
     sha256: e6d7ddda084283c6948fab317499d60518fb9b05aa9d49d2cebc34c144c56c47
     member: 100201 AGP.stp
-    build_kwargs: {cad_true: true}
+    build_kwargs: {cad_true: true, markings: true}
     fidelity_only: "the STEP is 14.71 mm deep against the drawing's .59 in. (14.99), puts the 4-pin row 3.05 mm from the 5-pin row (the D-sub standard and the 100330 cable's sockets: 2.84) and draws the jackscrew holes at the 4-40 tap drill; the default keeps the drawing and the standard, and the check compares the file with own(cad_true=True)"
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

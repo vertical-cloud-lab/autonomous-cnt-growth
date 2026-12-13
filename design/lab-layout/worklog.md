@@ -42,6 +42,14 @@ Newest at the top. This folder keeps its own log: ping F was scoped to `design/l
   - In those clips labels alternated between two spots from one frame to the next (58 frames in S1, 56 in S2, 209 in
     S3): the clips were drawn by two processes, even and odd frames, each with its own label memory. Every clip is
     now drawn by one process, and the lab's labeler keeps a label on its side out to 250 px before it moves it.
+    `check_frames.py` checks every frame for this pattern. It first flagged one S3 frame; by eye, that was the robot
+    turning in place under a label that stayed put (400 to 550 changed pixels at its scale, where the old alternating
+    labels changed about 3,600), so its threshold is 600.
+  - All nine planted faults fail as they should on the lab plan, the parts-kit run's two dock faults included (pads
+    4.6 mm off their contacts when the robot stops 10 mm short; 182.5 mm off with the charger drawn centered).
+  - Ping A's `report.py` stopped on one lab route: the waste-bin trip's two ends are within reach, so `routes.py`
+    gives it no width (by design), and the report formatted that as a number. One line now writes "the two ends
+    within reach"; ping A's own `checks.md` comes out unchanged.
   - The smaller room needs the fixed O2 monitor (18.65 % O2 after a whole argon cylinder; OSHA 19.5 %), and the five
     gas lines need about 21 m of tubing where the growth BOM buys 18.3 m.
   - REQ-930 asks for 40 m²; this plan holds the cell in 27.9 m² (DEC-937 proposes 28 m²).

@@ -61,6 +61,15 @@ In this order (`kit_data.py`), with vendor CAD never loaded (`CNT_VENDOR_CAD=off
    the set;
 5. none: the carton stays closed and the label says "no 3-D model yet".
 
+Two limits of the uploaded clips, found after they rendered:
+
+- The MTI furnace (G1) and the Alicat controllers (G24 to G28) are drawn in one gray, without their labels' colors
+  or the red Alicat mark. The loader then read only a part's own `parts()`, while MTI's colored solids come from
+  `build_parts()` and Alicat's from `cad/library/alicat/_mc.py`, as a list of (name, solid, color). The loader now
+  reads all three (`_parts_fn` in `kit_data.py`); the clips were not re-rendered for it.
+- The kit tessellates at 0.25 mm, so a thread of about 1 mm pitch shows as rings at best. The threads and marks
+  still (`marks_still.py`) tessellates each solid at 1/3000 of its size (0.004 mm at the finest) to show them.
+
 ## Clips
 
 | Clip | YouTube (unlisted) | Length | What it shows | Contact sheet |
@@ -84,6 +93,7 @@ CNT_VENDOR_CAD=off xvfb-run -n 151 -s "-screen 0 1920x1080x24" $PY media/parts-k
 CNT_VENDOR_CAD=off xvfb-run -n 152 -s "-screen 0 1920x1080x24" $PY media/parts-kit/kit_render.py mechanical robotics control-safety
 CNT_VENDOR_CAD=off xvfb-run -n 153 -s "-screen 0 1920x1080x24" $PY media/parts-kit/kit_render.py full
 $PY media/parts-kit/check_clips.py                           # frames, edges, labels, counts and subtotals
+CNT_VENDOR_CAD=off xvfb-run -n 171 -s "-screen 0 1920x1080x24" $PY media/parts-kit/marks_still.py   # the v4 still
 ```
 
 Give each render its own display number (`-n`): two `xvfb-run -a` started in the same second can get the same

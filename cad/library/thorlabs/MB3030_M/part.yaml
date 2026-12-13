@@ -38,7 +38,9 @@ features:
   - {feature: "144 M6 taps (modeled as dia 5.0 through holes with the 1.0 x 45 deg countersinks, both faces)", source: "drawing and STEP (countersinks issue 48)", confidence: high}
   - {feature: "0.3 x 45 deg chamfer on the top and bottom edges; counterbores chamfered to 11.5 at the top", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
   - {feature: "4 counterbored holes for M6 socket head cap screws, from the top", source: "drawing and STEP", confidence: high}
-  - {feature: engraved part number on the edge, source: not modeled, confidence: n/a}
+  - {feature: "engraving on the -y edge face (build(markings=True)): the THORLABS logo and 'MB3030/M', 0.1 deep, from x -142.5 (7.5 from the -x end) to x -87.56, z -8.27 to -4.44", source: "Thorlabs' STEP, measured", confidence: high}
+  - {feature: "part number 'MB3030/M': 8 letters 3.50 tall (baseline z -8.225), each fitted to its box in the STEP", source: "Thorlabs' STEP (letter boxes); font Liberation Sans Bold (Helvetica metrics)", confidence: "high (size, place); medium (letterforms)"}
+  - {feature: "THORLABS logo: THOR 3.78 tall, then LABS in an 11.66 x 3.78 box with a 0.19 frame", source: "Thorlabs' STEP (letter and box extents, measured); letterforms from Liberation Sans Bold, not Thorlabs' wordmark", confidence: "high (place, size, depth); low (letterforms)"}
 
 datums:
   top_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
@@ -52,11 +54,12 @@ joints:
 
 fidelity:
   exceptions:
-    - gates: [mating, surface]
-      region: [-142.6, -87.4, -150.1, -149.85, -8.4, -4.3]
-      what: the engraved Thorlabs logo and part number on the -y edge face
+    - gates: [mating]
+      kinds: [cylinder]
+      region: [-142.6, -117.4, -150.1, -149.85, -8.4, -4.3]
+      what: the THORLABS logo's arcs on the -y edge face
       kind: cosmetic
-      reason: Thorlabs' STEP engraves its logo and part number 0.1 mm deep into the edge face (arcs that read as small cylinders); the model leaves the face plain
+      reason: "Thorlabs' STEP draws its wordmark (THOR, and LABS in a box) with small arcs that read as cylinders of 1 to 7 mm radius; build(markings=True) engraves the logo 0.1 mm deep from its measured boxes in a font (Liberation Sans Bold), not Thorlabs' own letterforms, so those arcs have no exact counterpart. The surface gate covers the whole engraving (every point within 0.1 mm), and the part number is gated in full"
   compared_to: "maker's STEP in this frame"
   envelope_own_mm: [300.0, 300.0, 12.7]
   envelope_vendor_mm: [300.0, 300.0, 12.7]
@@ -77,4 +80,5 @@ vendor_cad:
   - file: 0738-e0w.step
     url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3030_m/0738-e0w.step
     sha256: 5cfc926180fb606b0a3b9f51475d86f40034068405e61b68ca25b57c2f65c6d9
+    build_kwargs: {markings: true}
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
