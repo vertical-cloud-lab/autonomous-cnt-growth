@@ -15,7 +15,7 @@ release notes).
   `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
   80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
   sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `diag_sweeps.py` (with `out/twin/diag_sweeps/`), `tests/test_report.py`, the child 6 section of
-  `twin/PORTING.md`, and DEC-681 to DEC-689. Commits from dc0acde to 9bc3918 and the provenance commits after it.
+  `twin/PORTING.md`, and DEC-681 to DEC-689. Commits from dc0acde to fc584af and the work-log commit after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
     (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
@@ -81,15 +81,16 @@ release notes).
   child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
   about 245, close to the 254 here); child 5's own twin-engine rows haven't landed and the ORC grid hasn't run, so every number is preliminary, and
   the twin covers one year only; the sweep
-  class breaks ties toward the lowest level. `check_all.py` (02:15 UTC): 49 pass and 3 fail, stale manifests in
+  class breaks ties toward the lowest level. `check_all.py` (03:30 UTC): 49 pass and 3 fail, stale manifests in
   `design/integrated/out`, `operations/out` and `proposal/strategy/out`, the same 3 as on `claude/video-v3` at
   64f055d; none is in this branch's files.
 - **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
-  and drop this run's twin rows; child 4 to match a sweep's runs by what it asked for (as `diag_sweeps.py` does with a tag), child 5 or PR 70 to add jitter to the
-  sparse GP's inducing points; operations to weigh a person on call for remote resets (about 5 % more tested
-  forests in the what-if, against an on-call cost the twin doesn't price); ask Rob whether the
-  group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
-- **Time:** agent about 2 h from 22:38 UTC, with about 5 CPU-hours of stand-in campaigns; person hands-on 0 h.
+  and drop this run's twin rows; child 4 to match a sweep's runs by what it asked for (as `diag_sweeps.py` does with a
+  tag), child 5 or PR 70 to add jitter to the sparse GP's inducing points; operations to weigh a person on call for
+  remote resets (about 5 % more tested forests in the what-if, against an on-call cost the twin doesn't price); ask
+  Rob whether the group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
+- **Time:** agent about 5 h, 22:38 to about 03:40 UTC. Runner CPU: about 5 CPU-hours of stand-in campaigns, 2.5 of
+  twin-engine rows, 1 of furnace ceilings and 1 of diagnostics and what-ifs. Person hands-on 0 h.
 
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
