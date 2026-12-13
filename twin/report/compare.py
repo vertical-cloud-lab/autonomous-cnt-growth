@@ -65,23 +65,58 @@ def load_rows(rows_dir: Path = ROWS) -> dict:
     return A
 
 
-def from_bench(path: Path) -> dict:
-    """Rows of child 5's ``twin/bench.py`` (engine ``twin``), normalized to this module's fields, when the twin has
-    labs. Stub rows (``twin/stub.py``) are refused: they are placeholders, not results."""
+# Child 5's twin engine (claude/twin-repro, twin/bench.py ``_sim_twin``): "<facility case>+<policy>" arms of child 1's
+# facility, child 4's policies and child 2's truth. The four that match this report's arms; the others keep their names.
+TWIN_ARM = {"proposed+nipv_then_lognei": "auto", "conventional+conventional": "conv",
+            "proposed+conventional": "auto_ofat", "conventional+nipv_then_lognei": "conv_bo"}
+TWIN_BASIS = ("child 5's twin engine (children 1, 2 and 4's modules) on child 2's truth. Differences from the stand-in "
+              "rows: time to the optimum follows the best recipe tested so far, judged by the truth (the stand-ins "
+              "follow the model's recommendation); model error is over 512 held-out recipes of all inputs at the "
+              "report years only (no furnace-recipe subset); a forest is any good growth and 'tested' any indented or "
+              "SEM-measured one; each seed has its own true maximum")
+
+
+def from_twin_row(r: dict) -> dict:
+    """One row of child 5's twin engine in this module's fields (``load_rows``'s format)."""
+    c = r["cfg"]
+    res = r.get("result") or {}
+    win = res.get("windows") or {}
+    ks = sorted(win, key=lambda k: float(k[:-1]))
+    cw = dict(day=[0.0] + [YEAR * float(k[:-1]) for k in ks],
+              runs=[0] + [win[k]["results"] for k in ks],
+              forests=[0] + [win[k]["forests_grown"] for k in ks],
+              tested=[0] + [win[k]["forests_tested"] for k in ks])
+    quality = []
+    for k, rep in sorted((r.get("reports") or {}).items(), key=lambda kv: float(kv[0][:-1])):
+        q = dict(day=int(round(YEAR * float(k[:-1]))), n_runs=rep.get("model_n_results"))
+        for src, dst in (("model_rmse_logH", "rmse_logH"), ("model_cover90", "cover90"),
+                         ("model_rmse_logH_forest", "rmse_logH_forest"), ("model_rec_frac", "rec_frac")):
+            q[dst] = rep.get(src)
+        quality.append(q)
+    return dict(arm=TWIN_ARM.get(c["arm"], c["arm"]), twin_arm=c["arm"], lab=r.get("lab"), policy=r.get("policy"),
+                seed=c["seed"], years=c["years"], horizon_days=r["horizon_days"], ready_day=res.get("ready_day"),
+                H_max_um=r["H_max_um"], furnace_max_um=None, best_curve=r.get("best_curve") or [],
+                quality=quality, cum_week=cw, run_id=r.get("run_id"), row_sha256=r.get("row_sha256"),
+                source="twin")
+
+
+def from_bench(paths) -> dict:
+    """{arm: {seed: row}} from child 5's bench rows (jsonl files, engine ``twin`` only; the campaign engine's rows
+    have no hand-run lab). The longest horizon is kept when an arm and seed repeat."""
     A = {}
-    if not Path(path).exists():
-        return A
-    for line in Path(path).read_text().splitlines():
-        r = json.loads(line)
-        if r.get("cfg", {}).get("engine") != "twin" or "stub" in json.dumps(r.get("source", "")).lower():
+    for path in ([paths] if isinstance(paths, (str, Path)) else paths):
+        if str(path).endswith(".errors.jsonl"):             # runs that raised
             continue
-        lab = r.get("lab") or r.get("result", {}).get("lab")
-        pol = r.get("policy") or r.get("result", {}).get("policy")
-        if lab is None:
-            continue
-        arm = {("autonomous", "ofat"): "auto_ofat", ("conventional", "ofat"): "conv"}.get((lab, pol))
-        arm = arm or ("auto" if lab == "autonomous" else "conv_bo")
-        A.setdefault(arm, {})[r["cfg"]["seed"]] = r
+        for line in Path(path).read_text().splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("cfg", {}).get("engine") != "twin" or "result" not in r or "horizon_days" not in r:
+                continue
+            x = from_twin_row(r)
+            a = A.setdefault(x["arm"], {})
+            if x["seed"] not in a or x["horizon_days"] > a[x["seed"]]["horizon_days"]:
+                a[x["seed"]] = x
     return A
 
 
@@ -162,7 +197,8 @@ def throughput(A) -> dict:
                 if r["horizon_days"] >= 5 * YEAR - 1:
                     vals.append(sum(count_in_year(r, key, y) for y in range(1, 6)) / 5.0)
             t[f"mean5_{key}"] = _med_rng(vals)
-        t["ready_day"] = _med_rng([r["ready_day"] for r in seeds.values()]) if LAB_OF.get(arm) == "autonomous" else None
+        lab = LAB_OF.get(arm) or next(iter(seeds.values())).get("lab")
+        t["ready_day"] = _med_rng([r["ready_day"] for r in seeds.values()]) if lab == "autonomous" else None
         out[arm] = t
     return out
 
@@ -184,7 +220,8 @@ def targets(A, Hmax, Hfurn, n_boot=2000) -> dict:
     """Time to within 5, 2 and 1 % of the global maximum and of the furnace's own maximum."""
     out = {}
     levels = {f"global_{p}": 1 - p / 100 for p in WITHIN}
-    levels.update({f"furnace_{p}": (1 - p / 100) * Hfurn / Hmax for p in WITHIN})
+    if Hfurn:
+        levels.update({f"furnace_{p}": (1 - p / 100) * Hfurn / Hmax for p in WITHIN})
     for arm, seeds in A.items():
         o = {}
         for name, lv in levels.items():
@@ -193,7 +230,7 @@ def targets(A, Hmax, Hfurn, n_boot=2000) -> dict:
                            hit=int(sum(b for _, b in tt)), n=len(tt),
                            horizon=float(min(r["horizon_days"] for r in seeds.values())))
         for y in REPORT_YEARS:
-            o[f"best_y{y}"] = _med_rng([best_at(r, y * YEAR) * Hmax for r in seeds.values()
+            o[f"best_y{y}"] = _med_rng([best_at(r, y * YEAR) * r.get("H_max_um", Hmax) for r in seeds.values()
                                         if r["horizon_days"] >= y * YEAR - 1], 0.25, 0.75)
         out[arm] = o
     return out
@@ -203,7 +240,8 @@ def factors(A, Hmax, Hfurn, pairs, n_boot=2000, min_seeds=MIN_SEEDS) -> list:
     """Conventional-over-autonomous (or second-over-first) factors on paired seeds, byu-vcl's ``like6.factor``."""
     res = []
     levels = {f"global_{p}": 1 - p / 100 for p in WITHIN}
-    levels.update({f"furnace_{p}": (1 - p / 100) * Hfurn / Hmax for p in WITHIN})
+    if Hfurn:
+        levels.update({f"furnace_{p}": (1 - p / 100) * Hfurn / Hmax for p in WITHIN})
     for a1, a2, what in pairs:
         if a1 not in A or a2 not in A:
             continue
@@ -256,7 +294,7 @@ def econ_api():
         if not hasattr(mod, "annual") or not hasattr(mod, "scale"):
             continue
         try:
-            commit = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], capture_output=True,
+            commit = subprocess.run(["git", "-C", str(root), "rev-parse", "--short=7", "HEAD"], capture_output=True,
                                     text=True).stdout.strip()
         except Exception:                                        # noqa: BLE001
             commit = "?"
@@ -340,17 +378,23 @@ def costs(A, use_econ=True) -> dict:
     return out
 
 
-def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
-    A = load_rows(rows_dir)
+def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT, bench=None) -> dict:
+    """The summary, tables and headline table. ``bench``: child 5's twin rows (jsonl paths) instead of ``rows_dir``."""
+    A = from_bench(bench) if bench else load_rows(rows_dir)
     A = {a: s for a, s in A.items() if len(s) >= 1}
+    if not A:
+        raise SystemExit("no rows")
     any_row = next(iter(next(iter(A.values())).values()))
-    Hmax = any_row["H_max_um"]
+    Hmax = (float(np.median([r["H_max_um"] for s in A.values() for r in s.values()])) if bench
+            else any_row["H_max_um"])
     Hfurn = any_row["furnace_max_um"]
     seeds = {a: sorted(s) for a, s in A.items()}
     short = {a: len(s) for a, s in A.items() if len(s) < min_seeds}
     summ = dict(
         preliminary=True,
-        basis="stand-in campaigns (twin/report/standin.py) on PR 70's campaign virtual lab; not the ORC grid",
+        basis=(TWIN_BASIS + "; rows: " + ", ".join(map(str, bench if isinstance(bench, (list, tuple)) else [bench]))
+               if bench else
+               "stand-in campaigns (twin/report/standin.py) on PR 70's campaign virtual lab; not the ORC grid"),
         H_max_um=Hmax, furnace_max_um=Hfurn, seeds=seeds, too_few_seeds=short,
         horizons={a: sorted({r["horizon_days"] for r in s.values()}) for a, s in A.items()},
         throughput=throughput(A), quality=quality(A), targets=targets(A, Hmax, Hfurn),
@@ -360,7 +404,8 @@ def run(rows_dir=ROWS, n_boot=2000, min_seeds=MIN_SEEDS, out=OUT) -> dict:
         costs=costs(A),
         costs_standin=costs(A, use_econ=False),
         standin={a: next(iter(s.values())).get("standin") for a, s in A.items()},       # per arm: grids differ
-        capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=str(rows_dir),
+        capital_life_years=K.LIFE_YEARS, capital_parts_usd=K.CAPITAL_PARTS, rows_dir=None if bench else str(rows_dir),
+        bench=[str(x) for x in bench] if bench else None,
     )
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -392,9 +437,15 @@ def _usd(r):
 
 def headline_md(s) -> str:
     """The README's comparison table: the autonomous lab against each furnace, one column an arm."""
+    twin = s["basis"].startswith("child 5's twin engine")
     cols = [a for a in ("auto", "conv", "conv_w") if a in s["throughput"]]
-    head = {"auto": "Autonomous lab", "conv": "Furnace, water not set", "conv_w": "Furnace, water set (bubbler)"}
+    head = ({"auto": "Autonomous lab (child 1's proposed case)", "conv": "Conventional lab (child 1's conventional case)"}
+            if twin else
+            {"auto": "Autonomous lab", "conv": "Furnace, water not set", "conv_w": "Furnace, water set (bubbler)"})
     Hmax = s["H_max_um"]
+    yc = 2 if any(s["throughput"][a].get("y2_tested") for a in cols) else 1      # one-year rows: year 1
+    hz = min(min(s["horizons"][a]) for a in cols)
+    best_what = "Best recipe tested, its true height" if twin else "Best recipe's true height"
     rel = lambda x: 100.0 * (math.exp(x) - 1.0)
 
     def cnt(a, k):
@@ -440,37 +491,50 @@ def headline_md(s) -> str:
         return f"{c['gra_equiv']:.2f} GRA-equivalents; {c['undergrad_hours']:,.0f} undergraduate h" if c else "-"
 
     rows = [
-        ("Forests grown, year 2", lambda a: cnt(a, "y2_forests")),
-        ("Tested forests, year 2", lambda a: cnt(a, "y2_tested")),
+        (f"Forests grown, year {yc}", lambda a: cnt(a, f"y{yc}_forests")),
+        (f"Tested forests, year {yc}", lambda a: cnt(a, f"y{yc}_tested")),
         ("Model error on held-out furnace recipes, day 365", lambda a: err(a, "d365_rmse_logH_furnace")),
         ("the same, year 5", lambda a: err(a, "d1826_rmse_logH_furnace")),
-        ("Model error over all ten inputs, day 365", lambda a: err(a, "d365_rmse_logH")),
+        ("Model error over all inputs, day 365" if twin else "Model error over all ten inputs, day 365",
+         lambda a: err(a, "d365_rmse_logH")),
+        ("Truths inside the 90 % interval (all inputs), day 365", lambda a: cov(a, "d365_cover90")) if twin else None,
         ("Truths inside the 90 % interval (furnace recipes), day 365 and year 5",
          lambda a: cov(a, "d365_cover90_furnace") + " and " + cov(a, "d1826_cover90_furnace")),
-        (f"Seeds within 5 % of the true maximum ({Hmax:,.0f} µm) in 10 years", lambda a: hit(a, "global_5")),
+        (f"Seeds within 5 % of the true maximum ({Hmax:,.0f} µm{', median over seeds' if twin else ''}) in "
+         + ("one year" if round(hz / YEAR) == 1 else f"{hz / YEAR:.0f} years"), lambda a: hit(a, "global_5")),
         ("within 2 %", lambda a: hit(a, "global_2")),
         ("within 1 %", lambda a: hit(a, "global_1")),
-        ("Best recipe's true height, year 1", lambda a: best(a, 1)),
-        ("Best recipe's true height, year 5", lambda a: best(a, 5)),
-        ("Year 2 cost, consumables (midpoint, range)", lambda a: money(a, "consumables")),
-        ("running (power, cooling, exhaust, cylinders)", lambda a: money(a, "running")),
-        ("labor", lambda a: money(a, "labor")),
-        ("capital, amortized over 7 years, kept apart", lambda a: money(a, "capital")),
-        ("Per tested forest, without capital", lambda a: per(a, "per_tested")),
-        ("Per tested forest, with capital", lambda a: per(a, "per_tested_with_capital")),
-        ("Labor, year 2", lambda a: labor(a)),
+        (f"{best_what}, year 1", lambda a: best(a, 1)),
+        (f"{best_what}, year 5", lambda a: best(a, 5)),
+        (f"Year {yc} cost, consumables (midpoint, range)", lambda a: money(a, "consumables", yc)),
+        ("running (power, cooling, exhaust, cylinders)", lambda a: money(a, "running", yc)),
+        ("labor", lambda a: money(a, "labor", yc)),
+        ("capital, amortized over 7 years, kept apart", lambda a: money(a, "capital", yc)),
+        ("Per tested forest, without capital", lambda a: per(a, "per_tested", yc)),
+        ("Per tested forest, with capital", lambda a: per(a, "per_tested_with_capital", yc)),
+        (f"Labor, year {yc}", lambda a: labor(a, yc)),
     ]
     L = ["| Measure | " + " | ".join(head[a] for a in cols) + " |", "|---" * (len(cols) + 1) + "|"]
-    for name, f in rows:
-        L.append(f"| {name} | " + " | ".join(f(a) for a in cols) + " |")
+    for row in rows:
+        if row is None:
+            continue
+        name, f = row
+        cells = [f(a) for a in cols]
+        if all(c in ("-", "- and -") for c in cells):       # a measure these rows don't have
+            continue
+        L.append(f"| {name} | " + " | ".join(cells) + " |")
     return "\n".join(L) + "\n"
 
 
 def tables_md(s) -> str:
-    L = ["# Twin report tables (preliminary: stand-in campaigns, not the ORC grid)", "",
+    twin = s["basis"].startswith("child 5's twin engine")
+    fm = s.get("furnace_max_um")
+    L = ["# Twin report tables (preliminary: " + ("child 5's twin rows" if twin else
+                                                 "stand-in campaigns, not the ORC grid") + ")", "",
          f"Made by `python twin/report/compare.py` from {s['basis']}. Seeds per arm: "
          + ", ".join(f"{a} {len(v)}" for a, v in s["seeds"].items())
-         + f". True maximum {s['H_max_um']:,.0f} um; the hot-wall furnace's own maximum {s['furnace_max_um']:,.0f} um.",
+         + (f". True maximum {s['H_max_um']:,.0f} um" + (" (median over the seeds' truths)" if twin else ""))
+         + (f"; the hot-wall furnace's own maximum {fm:,.0f} um." if fm else "; no furnace maximum is known."),
          ""]
     L += ["## 1. Throughput (median over seeds, 10th to 90th percentile)", "",
           "| Arm | Year 1 forests | Year 1 tested | Year 2 forests | Year 2 tested | Year 5 forests | Year 5 tested |",
@@ -479,10 +543,13 @@ def tables_md(s) -> str:
         L.append(f"| {ARM_NAME.get(a, a)} | " + " | ".join(_f(t.get(f"y{y}_{k}")) for y in REPORT_YEARS
                                                             for k in ("forests", "tested")) + " |")
     L += ["", "## 2. Dataset quality: model error against the hidden truth (median, interquartile range)", "",
-          "RMSE of ln(height + 1 um) on 2,048 held-out recipes. *All recipes*: the whole 10-input space. *Furnace "
-          "recipes*: recipes a hot-wall tube furnace can run (no He, water not set, gas heated with the substrate), "
-          "the like-with-like test set. Coverage: share of held-out truths inside the 90 % interval (0.90 is "
-          "calibrated).", "",
+          ("RMSE of ln(height + 1 um) on child 5's 512 held-out recipes over all inputs, from one exact GP fitted to "
+           "each arm's data at the report years (child 5's scorer); no furnace-recipe set. Coverage: share of "
+           "held-out truths inside the 90 % interval (0.90 is calibrated)." if twin else
+           "RMSE of ln(height + 1 um) on 2,048 held-out recipes. *All recipes*: the whole 10-input space. *Furnace "
+           "recipes*: recipes a hot-wall tube furnace can run (no He, water not set, gas heated with the substrate), "
+           "the like-with-like test set. Coverage: share of held-out truths inside the 90 % interval (0.90 is "
+           "calibrated)."), "",
           "| Arm | Day 182 all | Day 365 all | Day 730 all | Day 1826 all | Day 365 furnace | Day 1826 furnace | Coverage day 365 | Coverage day 1826 |",
           "|---|---|---|---|---|---|---|---|---|"]
     for a, q in s["quality"].items():
@@ -496,7 +563,10 @@ def tables_md(s) -> str:
     for a, o in s["targets"].items():
         cells = []
         for k in ("global_5", "global_2", "global_1", "furnace_5", "furnace_2", "furnace_1"):
-            v = o[k]
+            v = o.get(k)
+            if v is None:
+                cells.append("-")
+                continue
             m = v["km_median"]
             cells.append((f"day {m:,.0f}" if math.isfinite(m) else f"> day {v['horizon']:,.0f}")
                          + f"; {v['hit']}/{v['n']}")
@@ -536,6 +606,8 @@ if __name__ == "__main__":
     ap.add_argument("--min-seeds", type=int, default=MIN_SEEDS)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--bench", nargs="*", default=None,
+                    help="child 5's twin rows (jsonl, e.g. twin/out/bench/runs/initial_twin.jsonl) instead of --rows")
     a = ap.parse_args()
-    s = run(Path(a.rows), a.boot, a.min_seeds, Path(a.out))
+    s = run(Path(a.rows), a.boot, a.min_seeds, Path(a.out), bench=a.bench)
     print((Path(a.out) / "tables.md").read_text())

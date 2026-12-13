@@ -149,6 +149,8 @@ def _prelim(s) -> str:
     if not s.get("preliminary", True):
         return ""
     n = min(len(v) for v in s["seeds"].values())
+    if s.get("bench"):
+        return f"child 5's twin rows (children 1, 2 and 4's modules), {n} seeds per arm; the ORC grid has not run"
     return f"stand-in labs on the campaign run's virtual lab, {n} seeds per arm; the ORC grid has not run"
 
 
@@ -202,14 +204,15 @@ def fig_throughput(s, A):
         ax.plot(grid / YEAR, b[1], color=COLOR[arm], lw=2.4)
         ends[arm] = b[1][-1]
     t = s["throughput"]
-    a2 = t["auto"]["y2_tested"]["median"]
-    c2 = t["conv"]["y2_tested"]["median"]
+    yc = 2 if t["auto"].get("y2_tested") and t["conv"].get("y2_tested") else 1      # one-year rows: year 1
+    a2 = t["auto"][f"y{yc}_tested"]["median"]
+    c2 = t["conv"][f"y{yc}_tested"]["median"]
     ax.set_xlim(0, hz / YEAR)
     ax.set_ylim(bottom=0)
     ytop = max(ends.values()) * 1.05
     for arm, v in ends.items():
-        yr = t[arm]["y2_tested"]["median"]
-        _end_label(ax, grid[-1] / YEAR, max(v, 0.12 * ytop), f"{SHORT[arm]}:\n{_fmt_int(yr)} tested\nin year 2",
+        yr = t[arm][f"y{yc}_tested"]["median"]
+        _end_label(ax, grid[-1] / YEAR, max(v, 0.12 * ytop), f"{SHORT[arm]}:\n{_fmt_int(yr)} tested\nin year {yc}",
                    COLOR[arm])
     ax.set_xlabel("Years from the day the money arrives")
     ax.set_ylabel("Forests grown and tested")
@@ -307,7 +310,8 @@ def fig_optimum(s, A):
     """The recommended recipe's true height against the day (median and IQR over seeds), with the furnace's
     ceiling and the 5 % band under the true maximum."""
     fig, ax = plt.subplots(figsize=(W, H), dpi=DPI)
-    Hmax, Hf = s["H_max_um"], s["furnace_max_um"]
+    twin = bool(s.get("bench"))
+    Hmax, Hf = (100.0, None) if twin else (s["H_max_um"], s["furnace_max_um"])   # twin: % of each seed's maximum
     hz = _horizon(A)
     grid = np.arange(0, hz + 1, 7.0)
     ends = {}
@@ -325,11 +329,12 @@ def fig_optimum(s, A):
     ax.axhspan(0.95 * Hmax, Hmax, color=BLUE, alpha=0.07, lw=0)
     ax.axhline(Hmax, color=INK2, lw=1)
     xa = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
-    ax.text(0.015, Hmax * 1.008, f"true maximum, {Hmax:,.0f} µm", color=INK2, fontsize=SMALL_PT, va="bottom",
-            transform=xa)
-    ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
-    ax.text(0.985, Hf + 0.012 * Hmax, f"tallest forest a furnace without water control can grow, {Hf:,.0f} µm",
-            color=INK2, fontsize=SMALL_PT, va="bottom", ha="right", transform=xa)
+    ax.text(0.015, Hmax * 1.008, "each seed's true maximum" if twin else f"true maximum, {Hmax:,.0f} µm", color=INK2,
+            fontsize=SMALL_PT, va="bottom", transform=xa)
+    if Hf:
+        ax.axhline(Hf, color=INK2, lw=1, ls=(0, (2, 2)))
+        ax.text(0.985, Hf + 0.012 * Hmax, f"tallest forest a furnace without water control can grow, {Hf:,.0f} µm",
+                color=INK2, fontsize=SMALL_PT, va="bottom", ha="right", transform=xa)
     ax.set_xlim(0, hz / YEAR)
     ax.set_ylim(0, Hmax * 1.1)
     if "conv_w" in ends:        # inside the plot: water set above the maximum line, the others under their lines
@@ -344,27 +349,30 @@ def fig_optimum(s, A):
         for arm, x, y in _spread(ax, [(a, x, y) for a, (x, y) in ends.items()], 0.13):
             _end_label(ax, x, y, END.get(arm, SHORT[arm]), COLOR[arm], fs=SMALL_PT + 1)
     ax.set_xlabel("Years from the day the money arrives")
-    ax.set_ylabel("True height (µm)")
+    ax.set_ylabel("Share of the true maximum (%)" if twin else "True height (µm)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     tg = s["targets"]
+    Hsum = s["H_max_um"]                                  # the targets' heights are in µm
     m5 = tg["auto"]["global_5"]
     conv_arms = [a for a in ("conv_w", "conv") if a in A]
     years_ok = [y for y in (1, 2, 5) if all(tg[a].get(f"best_y{y}") for a in ["auto"] + conv_arms)]
     yb = max(years_ok)
-    ba = tg["auto"][f"best_y{yb}"]["median"] / Hmax
+    yw = "one year" if yb == 1 else f"{yb} years"
+    ba = tg["auto"][f"best_y{yb}"]["median"] / Hsum
     if "conv_w" in A:
-        bw = tg["conv_w"][f"best_y{yb}"]["median"] / Hmax
-        msg = (f"After {yb} years the autonomous lab's best is {100 * ba:.0f} % of the maximum; a furnace with "
+        bw = tg["conv_w"][f"best_y{yb}"]["median"] / Hsum
+        msg = (f"After {yw} the autonomous lab's best is {100 * ba:.0f} % of the maximum; a furnace with "
                f"water, {100 * bw:.0f} %")
-    elif math.isfinite(m5["km_median"]):
+    elif math.isfinite(m5["km_median"]) and Hf:
         msg = (f"The autonomous lab gets within 5 % of the tallest forest by day {m5['km_median']:,.0f}; "
                f"the furnace never can")
     else:
-        bc = tg["conv"][f"best_y{yb}"]["median"] / Hmax
-        msg = (f"After {yb} years the autonomous lab's best forest is {100 * ba:.0f} % of the tallest possible; "
+        bc = tg["conv"][f"best_y{yb}"]["median"] / Hsum
+        msg = (f"After {yw} the autonomous lab's best forest is {100 * ba:.0f} % of the tallest possible; "
                f"by hand, {100 * bc:.0f} %")
-    top = _header(fig, msg, "The recipe each lab would recommend, grown on the true response; medians, interquartile "
-                            "ranges; shaded: within 5 % of the maximum")
+    top = _header(fig, msg, ("The best recipe each lab has tested, judged by the truth" if twin else
+                             "The recipe each lab would recommend, grown on the true response")
+                  + "; medians, interquartile ranges; shaded: within 5 % of the maximum")
     bot = _footer(fig, _prelim(s))
     fig.subplots_adjust(left=0.12, right=0.97 if "conv_w" in ends else 0.77, top=top, bottom=bot + 0.12)
     return _save(fig, "time_to_optimum.png")
@@ -503,8 +511,10 @@ def fig_like(s, A):
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W, H), dpi=DPI)
     Hmax = s["H_max_um"]
     y = np.arange(len(arms))[::-1]
+    twin = bool(s.get("bench"))
+    qk = "d365_rmse_logH" if twin else "d365_rmse_logH_furnace"
     for yi, arm in zip(y, arms):
-        q = s["quality"][arm]["d365_rmse_logH_furnace"]
+        q = s["quality"][arm][qk]
         b = s["targets"][arm]["best_y1"]
         for axx, d, f in ((ax, q, _rel), (ax2, b, lambda v: v)):
             if d is None:
@@ -528,18 +538,20 @@ def fig_like(s, A):
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f} %"))
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.tick_params(axis="y", labelsize=SMALL_PT + 0.5)
-    ax.set_xlabel("Height error, furnace recipes")
+    ax.set_xlabel("Height error, all inputs" if twin else "Height error, furnace recipes")
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
-    ax2.axvline(s["furnace_max_um"], color=INK2, lw=1, ls=(0, (2, 2)))
-    ax2.text(s["furnace_max_um"] * 1.05 + 0.01 * Hmax, y[0] + 0.25, "ceiling without water control", color=INK2,
+    if s.get("furnace_max_um"):
+        ax2.axvline(s["furnace_max_um"], color=INK2, lw=1, ls=(0, (2, 2)))
+    ax2.text(s["furnace_max_um"] * 1.05 + 0.01 * Hmax if s.get("furnace_max_um") else 0, y[0] + 0.25,
+             "ceiling without water control" if s.get("furnace_max_um") else "", color=INK2,
              fontsize=SMALL_PT - 1)
     ax2.set_xlabel("Best recipe's true height (µm)")
     ax2.set_xlim(0, Hmax * 1.02)
     ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     for axx in (ax, ax2):
         axx.set_ylim(-0.6, len(arms) - 0.25)
-    err = {a: s["quality"][a]["d365_rmse_logH_furnace"]["median"] for a in arms}
+    err = {a: s["quality"][a][qk]["median"] for a in arms}
     best = {a: s["targets"][a]["best_y1"]["median"] for a in arms}
     both = err["auto"] < err["auto_ofat"] and err["conv_bo"] < err["conv"]
     water = "conv_w" in arms and best["conv_w"] > 1.5 * max(best["conv"], best["conv_bo"])
@@ -556,14 +568,90 @@ def fig_like(s, A):
     return _save(fig, "like_with_like.png")
 
 
+# ------------------------------------------------------------------ 7. every arm at day 365 (child 5's one-year twin rows)
+def _twin_label(arm, r):
+    """A readable name for a twin arm ("<case>+<policy>", or one of this report's four)."""
+    if arm in SHORT and arm in ("auto", "conv"):
+        return SHORT[arm] + {"auto": ",\nqNIPV then log NEI", "conv": ",\nits sweeps"}[arm]
+    case, pol = (r.get("twin_arm") or arm).split("+", 1)
+    lab = "Autonomous lab" if case == "proposed" else "Conventional lab"
+    pol = {"conventional": "the hand-run sweeps", "nipv_then_lognei": "qNIPV then log NEI"}.get(pol, pol.replace("_", " "))
+    return f"{lab},\n{pol}"
+
+
+def fig_year1_arms(s, A):
+    """Every arm at day 365: tested forests in year 1, the model's error and coverage over all inputs, and the best
+    recipe tested so far as a share of each seed's true maximum (median and interquartile range over seeds)."""
+    arms = [a for a in A if s["throughput"].get(a, {}).get("y1_tested") and s["quality"].get(a, {}).get("d365_rmse_logH")]
+    if len(arms) < 2 or "auto" not in arms or "conv" not in arms:
+        return None
+    lab = {a: next(iter(A[a].values())).get("lab") or CMP.LAB_OF.get(a) for a in arms}
+    arms.sort(key=lambda a: (lab[a] != "conventional", a not in ("auto", "conv"), a))
+    best = {}
+    for a in arms:
+        v = np.array([CMP.best_at(r, YEAR) for r in A[a].values()], float) * 100
+        best[a] = (np.percentile(v, 25), np.median(v), np.percentile(v, 75))
+    fig, axes = plt.subplots(1, 4, figsize=(W, max(H, 1.2 + 0.34 * len(arms))), dpi=DPI, sharey=True)
+    y = np.arange(len(arms))[::-1]
+    panels = [("Tested forests,\nyear 1", lambda a: s["throughput"][a]["y1_tested"], lambda v: v, "log"),
+              ("Model error (%),\nall inputs", lambda a: s["quality"][a]["d365_rmse_logH"], _rel, "log"),
+              ("In its 90 %\ninterval (%)", lambda a: s["quality"][a]["d365_cover90"], lambda v: 100 * v, "linear"),
+              ("Best tested\n(% of max)", None, None, "linear")]
+    for ax, (name, get, f, scale) in zip(axes, panels):
+        for yi, a in zip(y, arms):
+            col = BLUE if a == "auto" else (GRAY if a == "conv" else LIGHT)
+            if get is None:
+                lo, mid, hi = best[a]
+            else:
+                d = get(a)
+                lo, mid, hi = f(d["lo"]), f(d["median"]), f(d["hi"])
+            ax.plot([lo, hi], [yi, yi], color=col, lw=4, alpha=0.45, solid_capstyle="butt")
+            ax.plot([mid], [yi], "o", color=col, ms=6.5)
+        ax.set_xscale(scale)
+        ax.set_xlabel(name, fontsize=SMALL_PT + 1)
+        ax.tick_params(axis="y", length=0)
+        if scale == "log":
+            ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=4))
+            ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+            ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    axes[2].axvline(90, color=INK2, lw=1, ls=(0, (2, 2)))
+    axes[2].set_xlim(0, 100)
+    axes[2].set_xticks([0, 50, 90])
+    axes[3].set_xticks([0, 50, 100])
+    axes[3].set_xlim(0, 105)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([_twin_label(a, next(iter(A[a].values()))) for a in arms], fontsize=SMALL_PT)
+    for t, a in zip(axes[0].get_yticklabels(), arms):
+        t.set_color(BLUE if a == "auto" else INK2)
+        t.set_fontweight("bold" if a in ("auto", "conv") else "normal")
+    t1 = s["throughput"]
+    k = t1["auto"]["y1_tested"]["median"] / max(t1["conv"]["y1_tested"]["median"], 1)
+    ea, ec = _rel(s["quality"]["auto"]["d365_rmse_logH"]["median"]), _rel(s["quality"]["conv"]["d365_rmse_logH"]["median"])
+    top = _header(fig, f"In year one the autonomous lab tests {k:.0f} times as many forests; model error {ea:,.0f} % "
+                       f"against {ec:,.0f} %",
+                  "Every arm at day 365; dots are medians, bars interquartile ranges over seeds; bold: each lab with "
+                  "its own policy")
+    bot = _footer(fig, _prelim(s))
+    fig.subplots_adjust(left=0.25, right=0.97, top=top, bottom=bot + 0.14, wspace=0.18)
+    return _save(fig, "year1_arms.png")
+
+
 def main(summary=OUT / "summary.json", fig_dir=None):
     global FIG
     if fig_dir is not None:
         FIG = Path(fig_dir)
     s = json.loads(Path(summary).read_text())
-    A = CMP.load_rows(Path(s.get("rows_dir", CMP.ROWS)))
-    made = [fig_throughput(s, A), fig_quality(s, A), fig_quality(s, A, "rmse_logH", "quality_all_inputs.png"),
-            fig_optimum(s, A), fig_costs(s), fig_labor(s), fig_like(s, A)]
+    if s.get("bench"):                       # child 5's twin rows: no furnace-recipe set, so one quality figure
+        A = CMP.from_bench(s["bench"])
+        yc = 2 if all("y2" in s["costs"].get(a, {}) for a in ("auto", "conv")) else 1   # one-year rows: year 1
+        made = [fig_year1_arms(s, A), fig_costs(s, yc), fig_labor(s, yc)]
+        if _horizon(A) > 1.5 * YEAR:        # a time course needs more than the one-year report
+            made += [fig_throughput(s, A), fig_quality(s, A, "rmse_logH", "quality.png"), fig_optimum(s, A),
+                     fig_like(s, A)]
+    else:
+        A = CMP.load_rows(Path(s.get("rows_dir") or CMP.ROWS))
+        made = [fig_throughput(s, A), fig_quality(s, A), fig_quality(s, A, "rmse_logH", "quality_all_inputs.png"),
+                fig_optimum(s, A), fig_costs(s), fig_labor(s), fig_like(s, A)]
     for p in made:
         if p:
             print(p)

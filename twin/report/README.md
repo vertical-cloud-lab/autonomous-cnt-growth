@@ -146,7 +146,7 @@ choice between mapping and optimizing.
 |---|---|---|---|
 | Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). The two haven't been compared yet. |
 | Policies | the campaign engine's `qnipv_ei` and a one-factor-at-a-time class | child 4, `twin/policies.py` | Child 4's manual policy sweeps water, plans a week at a time and quotes 5 growths a day (Hajilounezhad et al. 2021). |
-| Facility | the operations model's rate and the BYU calendar | child 1, `twin/campaign.py` | Child 1 draws the ready day from a triangle with mode 80 (uniform here) and starts on Monday 2028-01-03 (2027-09-01 here, which only shifts holidays). Child 1 doesn't model water control. |
+| Facility | the operations model's rate and the BYU calendar | child 1, `twin/campaign.py` | Child 1 draws the ready day from a triangle with mode 80 (uniform here) and starts on Monday 2028-01-03 (2027-09-01 here, which only shifts holidays). Child 1 doesn't model water control, and it holds the hand-run lab to the same ready day (day 91 for seed 0); here the furnace runs from day 0, as a lab that already exists would. |
 | Costs | child 3's `econ.annual` | the same | `cost_standin.py` stays as the cross-check (`costs_standin` in the summary). |
 
 Rows came from four grids, each run from a frozen worktree:
@@ -169,6 +169,22 @@ python twin/report/compare.py --rows twin/report/out/standin/rows     # out/summ
 python twin/report/figures.py                                         # out/fig/*.png; checks text layout
 python twin/report/animate.py                                         # out/anim/campaign_side_by_side.mp4
 ```
+
+When child 5's twin rows land (its `initial_twin` grid of one year and 12 seeds, or the ORC grid), the same scripts
+read them directly:
+
+```bash
+python twin/report/compare.py --bench twin/out/bench/runs/initial_twin*.jsonl --out twin/report/out/twin
+python twin/report/figures.py --summary twin/report/out/twin/summary.json --fig twin/report/out/twin/fig
+```
+
+`compare.from_twin_row` maps child 5's arms onto this report's: `proposed+nipv_then_lognei` is the autonomous lab,
+`conventional+conventional` the conventional lab, and `proposed+conventional` and `conventional+nipv_then_lognei` the
+like-with-like pair; the other arms keep their names. Three measures differ from the stand-ins: time to the optimum
+follows the best recipe tested so far (judged by the truth) instead of the model's recommendation, the model's error
+is over all inputs only, and each seed has its own true maximum. One-year rows get one figure of every arm at day 365
+(`year1_arms.png`) instead of the time courses. A format test on four short rows made on the runner (one seed each,
+not results) ran through both scripts.
 
 On one runner core a decade of the autonomous arm took 4 to 7 minutes a seed (median 351 s), the furnace 23 to 73 s
 without water control and about 2 minutes with it.
