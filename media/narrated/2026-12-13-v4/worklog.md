@@ -41,3 +41,18 @@ rebased onto `claude/video-v3` and fast-forwarded into it for each push.
   still start and end held, instead of slowed to 0.72x. A per-beat cache (keyed on the exact ffmpeg command
   and its input files) means a rebuild re-encodes only the beats that changed. The contact sheet was
   checked by eye: every frame is whole and uncropped.
+
+## 2026-12-13, second run (resumed after the first run failed)
+
+- 05:01 to 05:17: the first run's failure traced to its own cleanup command (it killed the ffmpeg's parent, which
+  was the session; exit 143). Its last unpushed fixes were rebuilt from its log and pushed (b31c665). Set up the
+  Python 3.12 venv; 25 of the 26 clips fetched through the lab Pi (exit network: Brigham Young University;
+  `lab_S3_mujoco` refused with HTTP 403 and is not used). Narration: 87 beats, 983 s of speech.
+- 05:19 to 05:29: first complete build, 17:58 (1,077.9 s) at 1080p50, 12 chapters.
+- 05:29 to 05:43: flicker check passes (53,893 frames; 107 A-B-A pictures in 44 events, none reaching 5 blocks).
+  check_frames.py (new): 1920 x 1080, no black, blank or over-long frozen frames, audio within one frame; it flags
+  one frame missing at the very end (the mux's `-shortest`). Its sheet step crashed on the last frame's seek; the
+  grab now stays two frames inside the end. Every beat's first, middle and last frame checked by eye on four
+  sheets: all whole, titles and tags in place. Whisper round trip: 6.8 % of words differ, nearly all numbers
+  written differently; "faults" heard as "false" in the forests-a-year line, to fix in the final.
+- 05:44: first complete v4 uploaded, unlisted: MpSZt2qkWVc.

@@ -9,7 +9,7 @@ them to "Autonomous CNT growth instrument: design progression" is by hand):
 
 | Version | Video | Length | Notes |
 |---|---|---|---|
-| first complete v4 | VIDEO_ID_V4 | LENGTH_V4 | |
+| first complete v4 | [MpSZt2qkWVc](https://www.youtube.com/watch?v=MpSZt2qkWVc) | 17:58 | 87 beats, 12 chapters; uploaded 05:44 UTC; flicker check and frame checks in [`out/complete/`](out/complete/) |
 | final | VIDEO_ID_FINAL | LENGTH_FINAL | |
 
 Nothing shown is built, ordered or approved. Every frame carries a REAL, RENDER or SIMULATED tag; the twin
