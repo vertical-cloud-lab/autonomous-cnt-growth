@@ -298,8 +298,13 @@ def twin_cards(out):
         c2.text((x0 + v * scale + 18, y + 4), f"{v} %", TEXT_PX, col, bold=col == EMPH)
         y += 90
     y += 20
-    c2.text((M, y), "The gap is how the cell picks recipes: another rule reaches 96 % in a year.", TEXT_PX, DARK)
-    c2.text((M, y + 70), "On the twin's other truth, the furnace gets within 5 % in none of 16.", TEXT_PX, GRAY)
+    le, tt = t["log_ei_year1_pct"], t["twin_truth_furnace_within_5pct"]
+    c2.text((M, y), f"The gap is how the cell picks recipes: another rule reaches {le['value']} % in a year,",
+            TEXT_PX, DARK)
+    c2.text((M, y + 70), f"but its predictions for untried recipes are then off by {le['model_miss_pct']} %.",
+            TEXT_PX, DARK)
+    c2.text((M, y + 150), f"On the twin's other truth, the furnace gets within 5 % in "
+            f"{'none' if tt['value'] == 0 else tt['value']} of {tt['of']}.", TEXT_PX, GRAY)
     c2.save(out / "twin_2.png")
 
 

@@ -63,7 +63,8 @@ def scan(path, thresh=6.0, t0=None, t1=None):
     """A-B-A test on the distinct pictures, so it works at any output rate.
 
     A frame that repeats the last distinct picture (mean change under 0.35 gray levels and no block over 2) is a
-    held frame, not a new picture: v4 outputs 50 fps, so a 25 fps clip shows each picture twice and a label that
+    held frame, not a new picture; the middle picture of an A-B-A must last at most 0.1 s (a card held for seconds
+    between two similar cards is not flicker): v4 outputs 50 fps, so a 25 fps clip shows each picture twice and a label that
     alternated A-B-A at 25 fps would read A-A-B-B-A-A here. Collapsing the repeats first finds it either way.
     The hold lengths of the distinct pictures in moving stretches are the cadence (2-2-2 is even; 2-2-1 is not).
     """
@@ -85,7 +86,9 @@ def scan(path, thresh=6.0, t0=None, t1=None):
         uniq.append((i, f))
         if len(uniq) > 3:
             uniq.pop(0)
-        if len(uniq) == 3:
+        # flicker shows its odd picture briefly: the middle one must last at most 0.1 s, or a card held for
+        # seconds between two similar cards would count
+        if len(uniq) == 3 and uniq[2][0] - uniq[1][0] <= max(1, round(0.1 * fps)):
             (_, u0), (k1, u1), (_, u2) = uniq
             a = blockmean(np.abs(u1 - u0))
             b = blockmean(np.abs(u2 - u1))

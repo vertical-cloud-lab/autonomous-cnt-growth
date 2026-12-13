@@ -30,5 +30,5 @@ that come from the repo's own runs are checked against those records instead; th
 | 16 | 17 vendors; 71 min a batch; 989 a week against 154; $136,724 to $181,374 | `design/substrate/README.md`, `out/throughput.md` |
 | 19 to 21 | 7,700; 1,000, 500, 300, 100, 42, 41; 5,700 (5,000 to 6,100); 4,600, 3,700, 1,400; 61 and 72 pockets; $73,559 to $139,277 a year, $13 to $25 a forest; 1,280 h, of which 867 undergraduate (operator 564 + cleanroom-trained operator 303) and 191 researcher | `operations/out/summary.json`, `people.md`, `costs.md`, the forests-per-year cards |
 | 22 | 18 potentials; four stop mechanisms and their marks; J1 10 to 160 ns per run | `simulation/mlip/README.md` and `science_case.md` at 7820f96 |
-| 24 | $300,115 to $471,223, 428 lines, 40 vendors; robotics 46 %; 6 placeholders, 50 % of the high end; science case $788,740 to $1,178,211, up to $1,444,066 with indirect on parts | `bom/cost.md` (the cards read it when built) |
-| 25, 26 | $115k to $601k, benchtop $12k to $77k, custom $17k to $20k; 9, 10 and 2 of 21 questions; 15 weeks; 22.9 person-weeks, 18.5 students' | `proposal/strategy/` |
+| 25 | $300,115 to $471,223, 428 lines, 40 vendors; robotics 46 %; 6 placeholders, 50 % of the high end; science case $788,740 to $1,178,211, up to $1,444,066 with indirect on parts | `bom/cost.md` (the cards read it when built) |
+| 26, 27 | $115k to $601k, benchtop $12k to $77k, custom $17k to $20k; 9, 10 and 2 of 21 questions; 15 weeks; 22.9 person-weeks, 18.5 students' | `proposal/strategy/` |

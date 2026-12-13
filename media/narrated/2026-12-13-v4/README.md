@@ -59,6 +59,19 @@ frame exactly twice, the 15 fps clips 3-3-4 times. The remaining events the chec
 are under 5 patches: nuts and screws flying in, which differ from both neighbors because they moved (checked
 by eye at 0:40.56 of the reaction chamber clip).
 
+The check on v4's first build found two more, both fixed before the first upload:
+
+- **The robot-kit summary board in ping G's kit clip** (v4 0:59 to 1:06, 83 pictures, up to 27 patches): the
+  translucent MiR250 cover is drawn in a different depth order every frame, so its shading flips back and
+  forth. v4 shows one steady frame of the finished board, held, instead of playing that span.
+- **A CAM caption on screen for 0.1 s** (v4 3:07): the stage-post clip switched to its "center drill" caption
+  just before the cut to the next CAM clip, which opens on the same "face" caption as before. Both CAM clips
+  now end before their next change. The same fix moved the switch from the cell stand to the stage post to
+  the sentence that names the post.
+
+Clips that are too short for their line hold a steady frame (a still opening or end, or a finished board)
+rather than slowing down, so no clip plays at other than 1x; the opening overview had been slowed to 0.72x.
+
 ## Files
 
 | File | What it is |

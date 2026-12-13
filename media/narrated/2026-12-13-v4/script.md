@@ -109,7 +109,7 @@ data: nothing is built, ordered or approved.
 - **Source:** S3 and S4 on the lab plan (ping F, t4ZL6yPkBvs, KZIfSn59Rrc); the charging-spot clip (ping G, Swgyo0bvYxo); DEC-716; `design/lab-layout/out/cell/results.json`
 
 [s3_cad] After the test, the forest goes back to an archive pocket in the hotel.
-[dock_cad] In version three the robot stopped 13 millimeters short of its charger; that number was typed in, not checked. Now it docks as MiR specifies: its pads rest on the charger's contacts with 5.4 millimeters to spare, and 2.4 at the worst docking error MiR quotes.
+[dock_cad] In version three the robot stopped 13 millimeters short of its charger, a number typed in and never checked. Now it docks as MiR specifies: its pads rest on the charger's contacts with 5.4 millimeters to spare, and 2.4 at the worst docking error MiR quotes.
 [checks] Across about 42,000 checked positions in all four trips, nothing collides; the closest pass is 2.3 millimeters, and all nine faults we planted were caught.
 
 ## One growth run, up close
@@ -134,14 +134,14 @@ data: nothing is built, ordered or approved.
 - **Source:** `closeup_3_gas`; ping J: `out/figures/chem_preheat.png`, `out/figures/inlet_seals.png`, RISK-312
 
 [c3] Then the carbon gas goes on: Alicat flow controllers meter ethylene and hydrogen through a tube furnace that preheats them.
-[chem_preheat] The preheater's job is chemistry, not heat: a chemistry model says it raises the acetylene at the catalyst from 29 to 576 parts per million, and leaves the coupon's temperature alone.
+[chem_preheat] The preheater is there for the chemistry: a chemistry model says it raises the acetylene at the catalyst from 29 to 576 parts per million, and it leaves the coupon's temperature alone.
 [inlet_seals] It also heats the inlet. The coupling that grips the quartz tube settles near 300 degrees here, and above 240 in every preheated case we ran, past its O-ring's 204. The fix proposed is a water-cooled adapter, with a thermocouple there in the first heater test.
 
 ### 14. Growth and height imaging
 
 - **Source:** `closeup_4_growth`, `closeup_5_imaging`, `insitu_height_error` (ping C); `design/in-situ/`
 
-[c4] On the hot coupon the iron breaks into particles a few nanometers across. Each active particle grows a nanotube, and the crowded tubes push each other up into a forest. This curve is illustrative, not BYU data.
+[c4] On the hot coupon the iron breaks into particles a few nanometers across. Each active particle grows a nanotube, and the crowded tubes push each other up into a forest. This curve is an illustration; there is no BYU data yet.
 [c5] Through a side viewport, an Allied Vision Alvium camera with a telecentric lens reads the forest's height from its silhouette.
 [insitu_height_error] In simulated frames with shimmer, vibration and blur, its heights are off by 0.9 micrometers, against the 2 allowed. A first test will measure the real noise at growth temperature.
 
@@ -163,7 +163,7 @@ data: nothing is built, ordered or approved.
 
 [evap_load] Every run needs a fresh coupon with a chosen catalyst, and none of the 17 vendors we checked sells iron at a thickness we pick. So one concept builds coupon-making into the loop: the robot loads eight carriers, face down, into a load lock.
 [evap_dep] One electron-beam gun lays down alumina, then iron, without opening to air; a thermal evaporator can't make the alumina. A crystal monitor sets each thickness, and sliding a coupon across the opening's edge grades the iron from half a nanometer to two, with no lithography.
-[evap_cost] A batch of eight takes about 71 minutes: nearly a thousand coupons a week, against the 154 the cell can use. At 137 to 181 thousand dollars in parts, it stays a budget option.
+[evap_cost] A batch of eight takes 71 minutes in the model: nearly a thousand coupons a week, against the 154 the cell can use. At 137 to 181 thousand dollars in parts, it stays a budget option.
 
 ### 17. One coupon format
 
@@ -209,7 +209,7 @@ data: nothing is built, ordered or approved.
 
 - **Source:** `media/narrated/2026-12-13-v4/cards.py` (`mlip_why`); `factcheck.md`; `media/figures-v3/out/mlip_ranking.json`, `md_activation.json`, `gpu_hours.json` (ping C, run 11 of PR 42)
 
-[mlip_why] Why simulate atoms? To learn how growth stops. Each way it can stop leaves its own mark in what this instrument records: if carbon smothers the iron particles, growth stops sooner when it starts faster; if the iron is lost into the alumina, the carbon feed doesn't matter. Machine-learned potentials, fitted to quantum calculations, can follow one particle for tens of nanoseconds, too long for quantum calculations alone.
+[mlip_why] Why simulate atoms? To learn how growth stops. Each way it can stop leaves its own mark in what this instrument records. If carbon smothers the iron particles, growth stops sooner when it starts faster; if the iron is lost into the alumina, the carbon feed doesn't matter. Machine-learned potentials, fitted to quantum calculations, can follow one particle for tens of nanoseconds, too long for quantum calculations alone.
 [mlip_ranking] We scored 18 published potentials against quantum calculations. None meets every tolerance; our pick is the best at breaking the carbon-carbon bond on iron, the step that turns the gas into carbon.
 [md_activation] Its first runs find even the hardest step of ethylene breaking down on iron far easier than real growth, so something else slows real forests, such as carbon covering the particle.
 [gpu_hours] Runs on BYU's supercomputer now feed carbon at three rates to find where a particle gets covered. The instrument can then test that by sweeping the ethylene at a fixed temperature.
@@ -261,7 +261,7 @@ data: nothing is built, ordered or approved.
 [q2] We'd match the first recipes to what your group grows now.
 [q3] Fifteen millimeters keeps the catalyst within ten degrees on this heater, and fits the robot, the camera and the indenter.
 [q4] With no lithography, a wedge or stripes would let the loop vary the iron on every coupon.
-[q5] The evaporator adds about 137 to 181 thousand dollars in parts and saves about 190 hours of hand work a year.
+[q5] The evaporator adds 137 to 181 thousand dollars in parts and saves about 190 hours of hand work a year.
 [q6] About 5,700 tested forests a year with unattended runs; about 1,400 without.
 [q7] The plan gives 15 weeks from the go-ahead, mostly student time.
 [q8] The thickness stations are sized to that number, so it sets what they cost.

@@ -31,6 +31,7 @@ file is committed with; `card:` stills come from cards.py.
 """
 import argparse
 import concurrent.futures as cf
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -80,11 +81,14 @@ BUILD = dict(min=True)   # ping B's build clips: every chosen step plays out
 
 SHOTS = {
     # 1: ping F's lab layout, the whole cell (slow, even camera move; may slow to 0.7x)
-    "lab_overview": dl("lab_overview", (0, None), smin=0.7, smax=1.0, min=False),
+    # ping F's overview at 1x: its still opening frame holds while the first line starts, its still end holds after
+    "lab_overview": dl("lab_overview", (0.0, 1.8, 3.6), (1.8, None), min=False),
     # 2-3: ping G's parts kit, unboxed (segment times from its box titles, read by step_titles.py)
     "kit_open": dl("kit_full", (0.0, 17.0), min=False),
     "kit_growth": dl("kit_full", (55.5, 60.0), (124.5, 129.5), (170.0, 176.0)),
-    "kit_robot": dl("kit_full", (314.0, 320.0), (358.5, 366.0)),
+    # the MC250 box holds while its line is spoken; the summary board is one held frame, because its
+    # translucent MiR250 cover is drawn in a different depth order every frame (an A-B-A flicker in ping G's render)
+    "kit_robot": dl("kit_full", (314.12, 316.0, 2.0), (316.0, 319.6), (365.60, 365.64, 4.0)),
     "kit_total": dl("kit_full", (513.5, 519.5)),
     "marks": dl("kit_marks", (0.0, None), min=False),
     # 4: ping B's reaction chamber, the steps v3 chose (re-read with step_titles.py; same upload)
@@ -98,7 +102,9 @@ SHOTS = {
     "rc_gauges": dl("reaction-chamber", (141.88, 144.92), (148.12, 151.67), **BUILD),
     "rc_leak": dl("reaction-chamber", (164.0, 180.0), **BUILD),
     # 5: ping E's shop programs and harness drawings
-    "cam_post": dl("cam_FP-07", (0.0, None), extra=[("dl:cam_FP-01", 0.0, None)], min=False),
+    # the cell stand plays through its first sentence and cuts before its 8.0 s view change; the stage post
+    # starts as "This heater-stage post..." is spoken and ends before its 6.0 s change (no 0.1 s caption flash)
+    "cam_post": dl("cam_FP-07", (0.0, 7.95), extra=[("dl:cam_FP-01", 0.0, 5.95)], min=False),
     "cam_spacer": dl("cam_FP-26", (0.0, None), min=False),
     "harness": dl("harness", (0.0, None), min=False),
     # 6: short cuts of the other custom pieces (ping B)
@@ -183,14 +189,17 @@ def duration(path):
 
 
 def segments(shot, a):
-    """[(path, ss, length)] for a clip shot, with open ends resolved."""
+    """[(path, ss, length, hold)] for a clip shot, with open ends resolved.
+
+    A segment is (start, end) or (start, end, hold): hold is how long its last frame stays on screen
+    before the next segment starts (a still of a steady frame, used where the clip itself flickers)."""
     out = []
-    for ss, end in shot["segs"]:
+    for ss, end, *hold in shot["segs"]:
         p = resolve(shot["src"], a)
-        out.append((p, ss, (end if end is not None else duration(p)) - ss))
-    for src, ss, end in shot.get("extra", []):
+        out.append((p, ss, (end if end is not None else duration(p)) - ss, hold[0] if hold else 0.0))
+    for src, ss, end, *hold in shot.get("extra", []):
         p = resolve(src, a)
-        out.append((p, ss, (end if end is not None else duration(p)) - ss))
+        out.append((p, ss, (end if end is not None else duration(p)) - ss, hold[0] if hold else 0.0))
     return out
 
 
@@ -209,7 +218,7 @@ def plan(scenes, beats_meta, a):
             dur = pre + m["speech_s"] + post
             speed = 1.0
             if shot["kind"] == "clip":
-                seg_len = sum(L for _, _, L in segments(shot, a))
+                seg_len = sum(L + h for _, _, L, h in segments(shot, a))
                 speed = min(max(seg_len / dur, shot["smin"]), shot["smax"])
                 if shot.get("min"):
                     dur = max(dur, seg_len / speed)
@@ -236,16 +245,27 @@ def render_beat(row, nframes, a):
     else:
         segs = segments(shot, a)
         cmd = ["ffmpeg", "-v", "error", "-y"]
-        for p, ss, L in segs:
+        for p, ss, L, _ in segs:
             cmd += ["-ss", f"{ss:.3f}", "-t", f"{L:.3f}", "-i", str(p)]
         s = row["speed"]
-        # each source frame is held for a whole number of output frames (nearest-frame mapping, no blending)
-        parts = [f"[{i}:v]setpts=(PTS-STARTPTS)/{s:.5f},fps={FPS},{FIT},setsar=1[v{i}]" for i in range(len(segs))]
+        # each source frame is held for a whole number of output frames (nearest-frame mapping, no blending);
+        # a segment with a hold keeps its last frame on screen that long (tpad clones it)
+        parts = [f"[{i}:v]setpts=(PTS-STARTPTS)/{s:.5f},fps={FPS},{FIT},setsar=1"
+                 + (f",tpad=stop_mode=clone:stop_duration={h:.3f}" if h > 0 else "") + f"[v{i}]"
+                 for i, (_, _, _, h) in enumerate(segs)]
         joined = "".join(f"[v{i}]" for i in range(len(segs)))
         parts.append(f"{joined}concat=n={len(segs)}:v=1:a=0[vc]")
         parts.append(f"[vc]tpad=stop_mode=clone:stop_duration={row['dur'] + 2:.2f},format=yuv420p[out]")
         cmd += ["-filter_complex", ";".join(parts), "-map", "[out]", "-frames:v", str(nframes), *ENC, str(out)]
-    subprocess.run(cmd, check=True)
+    # skip the encode when this exact command already made this beat from the same input files
+    inputs = [cmd[i + 1] for i, c in enumerate(cmd[:-1]) if c == "-i"]
+    key = hashlib.sha256(json.dumps([cmd, [(c, Path(c).stat().st_size, Path(c).stat().st_mtime_ns)
+                                           for c in inputs]]).encode()).hexdigest()
+    stamp = out.with_suffix(".key")
+    if not (out.exists() and stamp.exists() and stamp.read_text() == key):
+        stamp.unlink(missing_ok=True)
+        subprocess.run(cmd, check=True)
+        stamp.write_text(key)
     got = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
                               "stream=nb_read_frames", "-of", "csv=p=0", str(out)],
                              capture_output=True, text=True, check=True).stdout.strip())
@@ -280,7 +300,7 @@ def main():
     for r in rows:
         shot = SHOTS[r["key"]]
         if shot["kind"] == "clip":
-            seg_len = sum(L for _, _, L in segments(shot, a))
+            seg_len = sum(L + h for _, _, L, h in segments(shot, a))
             hold = r["dur"] - seg_len / r["speed"]
             if hold > 3.0:
                 holds.append(f"{r['name']} [{r['key']}] holds its last frame {hold:.1f} s")
