@@ -439,6 +439,16 @@ def _timed(pol, log: list):
     return pol
 
 
+def _facility_seeds(rec, pol_name, TC):
+    """Child 1's seed record without what changes between identical reruns: the commit (the row's ``code`` has it)
+    and the policy object's repr (its name instead)."""
+    d = json.loads(json.dumps(rec, default=TC._json)) if rec else {}
+    d.pop("commit", None)
+    if "policy" in d:
+        d["policy"] = pol_name
+    return d
+
+
 def _decimate(seq, n=150):
     k = max(1, math.ceil(len(seq) / n))
     return [v for i, v in enumerate(seq) if i % k == 0 or i == len(seq) - 1]
@@ -484,6 +494,7 @@ def _sim_twin(c: dict) -> dict:
                           best_tested_frac=round(prior[-1], 6) if prior else None)
     result = json.loads(json.dumps(s, default=TC._json))
     result.pop("seed_record", None)
+    facility_wall = result.pop("wall_s", None)              # a timing, not a result (repro.NESTED_VOLATILE)
     result["best_so_far_H_um"] = _decimate([[round(t, 3), round(b, 4)] for t, b in best], 400)
     lab = "conventional" if TC.CASES[case].kind == "conventional" else "autonomous"
     return dict(
@@ -492,11 +503,12 @@ def _sim_twin(c: dict) -> dict:
         best_curve=_decimate([[round(t / 24.0, 3), round(v, 6)] for t, v in zip([t for t, _ in best], fr)], 400),
         result=result, reports=reports, within_years=_within(yrs, fr), H_max_um=hmax,
         truth=dict(source=truth_src, seed=seed, oracle=orc),
-        seeds=sr.to_dict(extra=dict(facility=json.loads(json.dumps(s.get("seed_record"), default=TC._json)),
+        seeds=sr.to_dict(extra=dict(facility=_facility_seeds(s.get("seed_record"), pol_name, TC),
                                     scorer_fit_seeds=fit_seeds, policy_seed_log=_seed_log(pol))),
         torch_rng_used=moved,
         timing=dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2),
                     sim_s=round(t_sim, 2), sim_cpu_s=round(c_sim, 2), score_s=round(t_score, 2), n_fits=sr.n_fits,
+                    facility_wall_s=facility_wall,
                     n_decisions=len(tlog), decisions=_decimate(tlog)),
         engine_module="twin.campaign + twin.facility (child 1), twin.policies (child 4), " + truth_src,
         versions=dict(numpy=np.__version__, interfaces=s.get("interfaces"),

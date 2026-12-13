@@ -341,9 +341,25 @@ def env_lock() -> dict:
 VOLATILE = ("timing", "env", "code", "provenance", "made_utc", "host", "row_sha256")
 
 
+# Fields inside a twin row that differ between identical reruns, from rows made before the bench moved them out:
+# child 1's facility summary times itself, and its seed record carries the commit and the policy object's repr.
+NESTED_VOLATILE = (("result", "wall_s"), ("seeds", "facility", "commit"), ("seeds", "facility", "policy"))
+
+
+def _drop(d: dict, path: tuple) -> dict:
+    if not isinstance(d, dict) or path[0] not in d:
+        return d
+    if len(path) == 1:
+        return {k: v for k, v in d.items() if k != path[0]}
+    return dict(d, **{path[0]: _drop(d[path[0]], path[1:])})
+
+
 def stable(row: dict) -> dict:
     """A row without the fields that differ between identical reruns (timing, provenance, the machine)."""
-    return {k: v for k, v in row.items() if k not in VOLATILE}
+    out = {k: v for k, v in row.items() if k not in VOLATILE}
+    for path in NESTED_VOLATILE:
+        out = _drop(out, path)
+    return out
 
 
 def row_hash(row: dict) -> str:
