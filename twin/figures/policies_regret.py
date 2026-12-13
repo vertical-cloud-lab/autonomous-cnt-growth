@@ -78,7 +78,7 @@ def figure_dots(agg, path, n_runs, lab="virtual"):
     plt.rcParams.update({"font.size": 13, "font.family": "DejaVu Sans"})
     arms = sorted(agg, key=lambda a: np.nanmedian(_final(agg, a, "rec_frac")))
     best = arms[-1]
-    fig, axes = plt.subplots(1, 2, figsize=(18, 7.75), dpi=200, gridspec_kw=dict(wspace=0.55))
+    fig, axes = plt.subplots(1, 2, figsize=(16, 7.75), dpi=200, gridspec_kw=dict(wspace=0.08))
     gray, emph, dark = "#9a9a9a", "#0072B2", "#333333"
     y = np.arange(len(arms))
     for ax, key, xl, scale in ((axes[0], "rec_frac", "True height of the recommended recipe (% of the tallest)", 100.0),
@@ -93,9 +93,12 @@ def figure_dots(agg, path, n_runs, lab="virtual"):
             ax.plot([q1, q3], [i, i], color=c, lw=3, solid_capstyle="butt")
             ax.plot([m], [i], "o", color=c, ms=8)
         ax.set_yticks(y)
-        ax.set_yticklabels([LABEL.get(a, a) for a in arms])
-        for t, a in zip(ax.get_yticklabels(), arms):
-            t.set_color(emph if a == best else (dark if a == "conventional" else "#555555"))
+        if ax is axes[0]:
+            ax.set_yticklabels([LABEL.get(a, a) for a in arms])
+            for t, a in zip(ax.get_yticklabels(), arms):
+                t.set_color(emph if a == best else (dark if a == "conventional" else "#555555"))
+        else:
+            ax.set_yticklabels([])
         ax.set_xlabel(xl)
         for s in ("top", "right", "left"):
             ax.spines[s].set_visible(False)
@@ -136,20 +139,26 @@ def declutter(fig, texts, step=6, tries=60):
 
 
 def place_labels(ax, items, x, gap_frac=0.05):
-    """Direct labels at the curves' ends, nudged apart vertically so none overlap (items: y, text, color)."""
+    """Direct labels at the curves' ends (items: y, text, color), spaced at least gap_frac of the axis apart: labels
+    that would overlap are merged into a cluster centered on the mean of their curves' ends."""
     lo, hi = ax.get_ylim()
     gap = gap_frac * (hi - lo)
     items = sorted(items, key=lambda t: t[0])
-    ys = [t[0] for t in items]
-    for i in range(1, len(ys)):
-        ys[i] = max(ys[i], ys[i - 1] + gap)
-    over = ys[-1] - (hi - 0.5 * gap) if ys else 0.0
-    if over > 0:
-        ys = [y - over for y in ys]
-        for i in range(len(ys) - 2, -1, -1):
-            ys[i] = min(ys[i], ys[i + 1] - gap)
-    for (y0, text, color), y in zip(items, ys):
-        ax.text(x, y, text, color=color, va="center", fontsize=12, clip_on=False)
+    y0 = [t[0] for t in items]
+    clusters = [[i] for i in range(len(items))]
+    pos = list(y0)
+    while True:
+        for c in clusters:
+            first = float(np.mean([y0[i] for i in c])) - gap * (len(c) - 1) / 2.0
+            for k, i in enumerate(c):
+                pos[i] = first + k * gap
+        j = next((j for j in range(1, len(clusters)) if pos[clusters[j][0]] - pos[clusters[j - 1][-1]] < gap), None)
+        if j is None:
+            break
+        clusters[j - 1] += clusters.pop(j)
+    shift = max(0.0, pos[-1] - (hi - 0.5 * gap)) if pos else 0.0
+    for (y_, text, color), y in zip(items, pos):
+        ax.text(x, y - shift, text, color=color, va="center", fontsize=12, clip_on=False)
 
 
 def median_curve(agg, a, col, scale=1.0):
