@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T02:00:57Z",
-  "git_commit": "a701f98c395977fde358bf81776fee3e515dfa2e",
+  "generated_utc": "2026-12-13T02:12:18Z",
+  "git_commit": "d5d8b099b18a3c98469a7e40ec123d771bf3324f",
   "git_dirty": false,
   "sources": [
     "twin/report/compare.py",
@@ -27,8 +27,8 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 2855,
-      "sha256": "43cad823892dff2172b485fb63801b314585dd5f5fb6c496b5c06cf8eb1488f5"
+      "bytes": 2998,
+      "sha256": "0387027c1a09a7f1f9c09ecd967faf0a8dce61ee2083042feadbc9f8cda1b09a"
     },
     {
       "path": "anim/animation.json",
@@ -542,13 +542,18 @@
     },
     {
       "path": "twin/fig/cost_by_category.png",
-      "bytes": 201391,
-      "sha256": "952a8a4d07395ee6d222cc4801db880fb565245590aec9feff7a9330b9ca9961"
+      "bytes": 202521,
+      "sha256": "2b3c785ecd2956f3d89d028d2bcd4bf67c92dd6ccfe512a26319d5307c2c4e4e"
+    },
+    {
+      "path": "twin/fig/hours.png",
+      "bytes": 254480,
+      "sha256": "cf6c4bdd49b875b2e5bfc58612d5bc2d7d87b42a79fed3093f170ab81119545d"
     },
     {
       "path": "twin/fig/labor.png",
-      "bytes": 202643,
-      "sha256": "796ffa85b23a1f906dc40914edd64f73b834ce0896100fbdd50ef1703a99a9ae"
+      "bytes": 204279,
+      "sha256": "625c8d472c8905dc80929354e573905f8f2eb8097cd928af96f319facfeda49b"
     },
     {
       "path": "twin/fig/year1_arms.png",
@@ -558,7 +563,7 @@
     {
       "path": "twin/headline.md",
       "bytes": 1450,
-      "sha256": "d430722b07f429d9114003bcc85f35022e1ef849aee2b815f8c9349ea5ded9ce"
+      "sha256": "4ebb1f9a61843e4e52ae90626bd38bb071c734c9b8b50490162466d0a95eb1d0"
     },
     {
       "path": "twin/rows/adhoc.slice-child6b.jsonl",
@@ -582,13 +587,13 @@
     },
     {
       "path": "twin/summary.json",
-      "bytes": 25371,
-      "sha256": "cb3988d91031787e8a0c0543d399773776cea6cc1493a48ebb419ab105f2a265"
+      "bytes": 33536,
+      "sha256": "056876b8c0e168140dce1ffd08a7203d94cd3a3380c17d601f7821e3d529b823"
     },
     {
       "path": "twin/tables.md",
-      "bytes": 5021,
-      "sha256": "3201fc8ad4daca9905f62a107bb48776a748c4321bf5a3c539c5d80aa607ecfb"
+      "bytes": 7659,
+      "sha256": "b16d2511be09af72c41ab647191beaa4fc41610438621fb1aa4858c1ed7d89ab"
     },
     {
       "path": "twin_truth/furnace_ceilings.json",
