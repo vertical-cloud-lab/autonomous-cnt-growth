@@ -108,3 +108,11 @@ marks on 14; the default builds are unchanged, so assemblies stay light.
 - DEC-716 (where the MiR250 stops on its charger, and where the charger hangs) is agent-proposed: accept or change it.
 - The charging plate's 22 mm thickness and the pads' positions under the MiR250 are estimates from MiR's figures. A
   MiR250 owner's measurement would close them; `dock.py` takes both from one place.
+- The growth kit clip and the full cut draw the MTI furnace and the Alicat controllers in one gray: a loader bug,
+  fixed after the upload (README, "Two limits"). The still shows their labels and marks. Re-rendering would mean
+  new video IDs and a BOM that has grown since f7636cc, so it was left for you to decide.
+- The marks taken from makers' photos and renders (MiR, Alicat, MTI, KLA, NETZSCH) are medium or low confidence on
+  typefaces and pictograms; each part's `part.yaml` says which. The ones measured from makers' STEP files (Accu-Glass,
+  the DANGER sign, the Thorlabs breadboards, DRV225) are checked against those files: DRV225 lost its lettering
+  exception but still fails on volume (+13.6 %) and surface (13.9 mm), as before, for misses that have nothing to
+  do with lettering.
