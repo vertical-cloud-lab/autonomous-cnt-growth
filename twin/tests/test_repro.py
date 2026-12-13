@@ -169,17 +169,21 @@ def test_a_row_reruns_bit_for_bit_in_fresh_interpreters():
 
 @pytest.mark.slow
 def test_a_twin_row_reruns_bit_for_bit_in_fresh_interpreters():
-    """Two fresh interpreters make the same twin row: the autonomous cell with a GP policy (qNIPV, seed 0, 100
-    days: 9 days of operation after the cell is ready on day 91), child 2's truth and the common scorer."""
+    """Two fresh interpreters make the same twin row: the autonomous cell with an exact-GP policy and child 4's daily
+    plan (qNIPV, seed 0, 110 days: the cell is ready on day 91 and has about 290 results by day 110, so the GP is
+    fitted), child 2's truth and the common scorer."""
     env = {k: v for k, v in os.environ.items() if not k.startswith(("MKL_", "OPENBLAS_", "NPY_", "OMP_"))}
     env.update(R.pin_env("portable"), PYTHONPATH=str(ROOT))
     code = ("import json, sys; from twin import bench as B, repro as R; "
-            "r = B.simulate(B.cfg('twin', 'proposed+qnipv', 0, 100 / 365.25)); "
+            "r = B.simulate(B.cfg('twin', 'proposed+qnipv-w24', 0, 110 / 365.25)); "
+            "print(len(r['seeds']['fits']) if 'fits' in r['seeds'] else -1, r['timing']['n_fits']); "
             "print(R.row_hash(json.loads(json.dumps(r))))")
     outs = [subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env, cwd=ROOT)
             for _ in range(2)]
-    hashes = [o.stdout.strip().splitlines()[-1] if o.stdout.strip() else "" for o in outs]
+    lines = [o.stdout.strip().splitlines() for o in outs]
+    hashes = [ln[-1] if ln else "" for ln in lines]
     assert len(hashes[0]) == 64 and hashes[0] == hashes[1], [o.stderr[-500:] for o in outs]
+    assert any(int(x) > 0 for x in lines[0][-2].split()), f"no GP fit in the row: {lines[0][-2]}"
 
 
 @pytest.mark.slow

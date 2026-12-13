@@ -85,11 +85,11 @@ EXPERIMENTS = {
     "initial_twin": dict(engine="twin", arms="TWIN_CHEAP", seeds=list(range(12)), years=1.0),
     "initial_twin_window": dict(engine="twin", arms="TWIN_WINDOW_INITIAL", seeds=list(range(12)), years=1.0),
     "initial_twin_gp": dict(engine="twin", arms="TWIN_GP_ORC", seeds=list(range(12)), years=1.0),
-    # tiny twin rows for the ORC smoke job: a cheap arm, an exact-GP arm as written and with the window, a sparse-GP
-    # arm with the window and the manual lab, 100 days (9 operating)
-    "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv", "proposed+qnipv-w24",
-                                           "proposed+sparse_qnipv-w24", "conventional+conventional"),
-                      seeds=[0], years=100 / 365.25),
+    # short twin rows for the ORC smoke job: a cheap arm, an exact-GP and a sparse-GP arm with the daily plan, and the
+    # manual lab, 120 days (the cell is ready on day 91 and has about 400 results by day 120, so the GPs are fitted)
+    "tiny_twin": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv-w24", "proposed+sparse_qnipv-w24",
+                                           "conventional+conventional"),
+                      seeds=[0], years=120 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
     # the twin's decade: the cheap arms and the sparse-GP arms with the window; the exact-GP arms' decade (with the
