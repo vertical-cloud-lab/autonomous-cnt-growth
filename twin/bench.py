@@ -571,7 +571,7 @@ def simulate(c: dict) -> dict:
     c0 = time.process_time()
     body = ENGINES[c["engine"]](c)
     body.setdefault("timing", {}).setdefault("cpu_s", round(time.process_time() - c0, 2))   # one thread: the work
-    import resource                                    # the worker's peak memory so far (an upper bound for the row)
+    import resource                                    # the process's peak: the row's own under _run (a process a row)
     body["timing"]["maxrss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
     row = dict(run_id=run_id(c), cfg=dict(c), **body)
     row["env"] = _env_short()
@@ -666,7 +666,9 @@ def _run(todo: list, workers: int, dest, stop_at=None, log=_log) -> dict:
     todo = sorted(todo, key=lambda c: -(est_seconds(c, tm) or 0.0))
     done, failed, left = 0, 0, []
     started = time.time()
-    with ProcessPoolExecutor(max(1, workers)) as ex:
+    # one fresh (spawned) process a row: a row's maxrss_mb is its own peak, not the high-water mark of the rows a
+    # worker made before it (twin/sizing.py _inherited), and no row inherits another's caches or allocations
+    with ProcessPoolExecutor(max(1, workers), max_tasks_per_child=1) as ex:
         futs = {}
         queue = list(todo)
 

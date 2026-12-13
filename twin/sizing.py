@@ -92,6 +92,35 @@ def _c70_estimate(c: dict) -> float | None:
     return slast + slope * (y - ylast)
 
 
+_INHERITED: set | None = None
+
+
+def _inherited() -> set:
+    """Run ids whose ``maxrss_mb`` is not their own. A worker process makes rows one after another and a row reports
+    the process's high-water mark, so a row whose peak equals an earlier row's in the same rows file (to the 0.1 MB
+    the rows keep) only repeats it (tiny_twin: the sparse-GP and conventional rows after the exact-GP row)."""
+    global _INHERITED
+    if _INHERITED is None:
+        from twin import bench as B
+        _INHERITED = set()
+        for p in sorted(B.RUNS.glob("*.jsonl")) if B.RUNS.exists() else []:
+            seen = set()
+            for r in B._lines(p):
+                v = (r.get("timing") or {}).get("maxrss_mb")
+                if v is None:
+                    continue
+                if v in seen:
+                    _INHERITED.add(r["run_id"])
+                seen.add(v)
+    return _INHERITED
+
+
+def _rss(rows) -> float:
+    """The largest peak of the rows that is their own (0.0 if none is)."""
+    return max([((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in rows if r["run_id"] not in _inherited()]
+               + [0.0])
+
+
 # ------------------------------------------------------------------------------------------------------ twin
 def _twin_rows(arm: str) -> list:
     from twin import bench as B
@@ -189,7 +218,7 @@ def _power_estimate(arm: str, years: float, rs: list) -> dict:
     exps = [_power_fit(*_row_curve(r))[1] for r in use]
     n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
     score = n_rep * _score_cost(arm.split("+")[0])
-    rss = max(((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in use)
+    rss = _rss(use)
     return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=any(e[1] for e in ests),
                 measured_to_years=round(longest, 3), n_rows=len(use), exponent=round(sum(exps) / len(exps), 2),
                 maxrss_mb=rss or None, calib=None, source="rows (own power law)" if any(e[1] for e in ests)
@@ -244,7 +273,7 @@ def twin_estimate(arm: str, years: float) -> dict | None:
         H = max(r["cfg"]["years"] for r in rs)
         use = [r for r in rs if r["cfg"]["years"] >= H - 1e-9]
         meas = sum(max(r["timing"]["sim_cpu_s"] - _base_at(H * YEAR_D), 0.0) for r in use) / len(use)
-        rss = max(((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in use)
+        rss = _rss(use)
         if years <= H + 1e-9:
             sim = sum(_twin_row_estimate(r, years)[0] for r in use) / len(use)
             return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=False,
@@ -427,9 +456,7 @@ def _peak(c: dict) -> float:
         e = twin_estimate(c["arm"], c["years"])
         return (e or {}).get("maxrss_mb") or 0.0
     from twin import bench as B
-    v = [((r.get("timing") or {}).get("maxrss_mb") or 0.0) for r in B.rows().values()
-         if r["cfg"]["engine"] == c["engine"] and r["cfg"]["arm"] == c["arm"]]
-    return max(v) if v else 0.0
+    return _rss([r for r in B.rows().values() if r["cfg"]["engine"] == c["engine"] and r["cfg"]["arm"] == c["arm"]])
 
 
 def table() -> dict:
