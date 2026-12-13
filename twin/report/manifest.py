@@ -66,10 +66,13 @@ def main(youtube: str | None = None, out_csv: Path = HERE / "MANIFEST.csv"):
             made, code = "python twin/report/animate.py", "this commit"
         elif p.name in ("summary.json", "tables.md", "headline.md"):
             made, code = ("python twin/report/compare.py (child 3's econ.annual via TWIN_ECON_ROOT)",
-                          "this commit; claude/twin-econ d7ca050")
+                          "this commit; claude/twin-econ b96507d")
         elif p.name.startswith("child5_initial"):
             made, code = ("python twin/report/child5_initial.py --rows initial.jsonl --code 2a6d898",
                           "this commit; claude/twin-repro 2a6d898 twin/out/bench/runs/initial.jsonl")
+        elif p.parent.name == "twin_truth":
+            made, code = ("python twin/report/furnace_ceiling_twin.py --seeds 16 (child 2's truth via TWIN_TRUTH_ROOT)",
+                          "this commit; claude/twin-truth 787867a")
         elif p.name == "furnace_ceilings.json":
             made, code = "python twin/report/furnace_ceiling.py", "this commit"
         elif p.name == "furnace_max.json":

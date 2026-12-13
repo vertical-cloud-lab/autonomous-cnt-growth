@@ -14,7 +14,7 @@
 | Year 2 cost, consumables (midpoint, range) | $37.8k ($21.9k to $58.9k) | $5.2k ($2.9k to $8.2k) | $5.1k ($2.9k to $8.2k) |
 | running (power, cooling, exhaust, cylinders) | $21.9k ($11.7k to $32.9k) | $16.0k ($5.6k to $29.1k) | $15.9k ($5.6k to $28.9k) |
 | labor | $28.5k ($24.3k to $36.9k) | $41.2k ($38.2k to $51.6k) | $41.1k ($38.1k to $51.5k) |
-| capital, amortized over 7 years, kept apart | $56.5k ($44.0k to $69.0k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
+| capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
 | Per tested forest, without capital | $24 ($16 to $36) | $246 ($184 to $351) | $248 ($186 to $354) |
 | Per tested forest, with capital | $40 ($28 to $55) | $255 ($191 to $364) | $257 ($193 to $367) |
 | Labor, year 2 | 0.19 GRA-equivalents; 628 undergraduate h | 0.77 GRA-equivalents; 419 undergraduate h | 0.77 GRA-equivalents; 418 undergraduate h |

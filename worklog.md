@@ -17,7 +17,7 @@ release notes).
   to DEC-685. Commits from dc0acde to 9bc3918 and the provenance commits after it.
 - **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
   - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
-    (child 3's `econ.annual` at d7ca050), but the cell costs more a year ($145k against $65k at midpoints);
+    (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
   - after a year the cell's model misses held-out furnace recipes by 51 %, the furnaces' by 155 to 179 %;
   - on this truth the tallest forest needs water control but neither He nor a separate preheat
     (`furnace_ceiling.py`). A furnace with a bubbler and sweeps gets within 5 % of the maximum in 14 of 16 seeds
@@ -31,13 +31,17 @@ release notes).
   - by hand, child 1's own summary (08cf708, a stub that indents half and picks each recipe at once) grows 742 times
     and tests 371 a year; the stand-in grows about 506 times and tests 254, because the furnace waits while a person
     plans each sweep, and child 4's policy on child 1's engine gives about the same (one format-test row: about 490
-    and 245 per operating year).
+    and 245 per operating year);
+  - on child 2's truth the stand-in's furnace finding doesn't hold: no furnace gets within 5 % of the tallest forest
+    on any of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
+    bubbler a furnace reaches a median 85 %, with an He line 86 %; the rest is the separate preheat, which child
+    2's optimum sets 15 to 163 °C below the substrate.
 - **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
   is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
   table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-685 (DEC-685: in child 5's
   decade grid the sparse-GP qNIPV-then-EI arm takes the autonomous lab's column, since the exact-GP arm runs on ORC
   for one year only).
-- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681); child 3's 510 tested a year by hand comes from
+- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681), and which truth holds for the preheat; child 3's 510 tested a year by hand comes from
   child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
   about 245, close to the 254 here); child 2's truth (maxima of 9.8 to 12.1 mm) is not
   compared yet; child 5's twin-engine rows and the ORC grid haven't run, so every number is preliminary; the sweep

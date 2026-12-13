@@ -42,12 +42,12 @@ Medians over 16 seeds; 10th to 90th percentile for counts, interquartile range o
 | Year 2 cost, consumables (midpoint, range) | $37.8k ($21.9k to $58.9k) | $5.2k ($2.9k to $8.2k) | $5.1k ($2.9k to $8.2k) |
 | running (power, cooling, exhaust, cylinders) | $21.9k ($11.7k to $32.9k) | $16.0k ($5.6k to $29.1k) | $15.9k ($5.6k to $28.9k) |
 | labor | $28.5k ($24.3k to $36.9k) | $41.2k ($38.2k to $51.6k) | $41.1k ($38.1k to $51.5k) |
-| capital, amortized over 7 years, kept apart | $56.5k ($44.0k to $69.0k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
+| capital, amortized over 7 years, kept apart | $56.6k ($43.9k to $69.2k) | $2.3k ($1.8k to $3.3k) | $2.3k ($1.8k to $3.3k) |
 | Per tested forest, without capital | $24 ($16 to $36) | $246 ($184 to $351) | $248 ($186 to $354) |
 | Per tested forest, with capital | $40 ($28 to $55) | $255 ($191 to $364) | $257 ($193 to $367) |
 | Labor, year 2 | 0.19 GRA-equivalents; 628 undergraduate h | 0.77 GRA-equivalents; 419 undergraduate h | 0.77 GRA-equivalents; 418 undergraduate h |
 
-Costs are child 3's `econ.annual` (`claude/twin-econ` at d7ca050, with its sourced cleanroom-evaporator and
+Costs are child 3's `econ.annual` (`claude/twin-econ` at b96507d, with its sourced cleanroom-evaporator and
 shared-indenter rates) applied to each arm's counts; one GRA-equivalent is 20 hours a week for 52 weeks. The furnace
 with a bubbler is priced like the one without (the bubbler isn't in child 3's prices). Full tables:
 [`out/tables.md`](out/tables.md); every number: [`out/summary.json`](out/summary.json).
@@ -120,6 +120,15 @@ stays higher.
   reaches 96 % within a year on the same engine and truth (above), but its model misses by 157 % (46 % here). Run
   count alone doesn't explain it, since the cell's own policy stays under 90 % through ten years and about 36,000
   runs.
+- That depends on the truth. On child 2's truth (`twin/truth.py`, fitted to published growth data; maxima of 9.8 to
+  12.1 mm), no furnace gets within 5 % of the tallest forest on any of 16 truth seeds
+  ([`furnace_ceiling_twin.py`](furnace_ceiling_twin.py),
+  [`out/twin_truth/furnace_ceilings.md`](out/twin_truth/furnace_ceilings.md)). With a bubbler, a furnace reaches a
+  median 85 % of it (67 to 95 %) when the gas is heated with the substrate, and 71 % with the preheat off; without
+  water control, 15 to 18 %. An He line adds little (86 %). The rest of the gap is the separate preheat: child 2's
+  optimum heats the gas 15 to 163 °C below the substrate, which the single-zone furnace compared here can't do (one
+  with a separate preheater upstream could). So on that truth the furnace can't match the cell's tallest forest, and
+  the comparison of time to the optimum may flip once child 5's twin rows land.
 - The cell costs more each year: $145k in year 2 at midpoints with capital ($88k without), against $65k by hand. Its
   advantage is the cost per tested forest.
 - The cell needs about 1,040 person-hours in year 2, against 1,290 by hand, and more of them are undergraduate hours
@@ -144,16 +153,19 @@ $250 by hand. The instrument costs more each year, so the saving comes from thro
 trained on the autonomous lab's data predicts the height of held-out recipes with a typical error of about 50 %; the
 hand-run lab's data give about 155 %. On the same simulated response, a furnace that can set water finds a taller
 forest sooner than the instrument's optimizer: 96 % of the maximum after five years, against 88 %. There, the tallest
-forest needs water control but neither He nor a separate preheat. Pointed only at the tallest forest (log expected
-improvement), the same simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What
-the instrument adds is the size and accuracy of the map of the growth window, the cost of each point on it, and the
-choice between mapping and optimizing.
+forest needs water control but neither He nor a separate preheat. On a second simulated response, fitted to published
+growth data, the tallest forest also needs the gas preheated apart from the substrate, and a single-zone furnace with
+water control reaches only about 85 % of it. Pointed only at the tallest forest (log expected improvement), the same
+simulated instrument reaches 96 % of the maximum within a year, with a much poorer map. What the instrument adds is
+the size and accuracy of the map of the growth window, the cost of each point on it, and the choice between mapping
+and optimizing. Which of the two responses holds is itself a question the instrument can settle, since it sets the
+preheat apart from the substrate.
 
 ## Stand-ins, and where the siblings differ
 
 | Piece | Stand-in here | Sibling | Difference |
 |---|---|---|---|
-| Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). The two haven't been compared yet. |
+| Truth | `simulation/campaign/virtual_lab.py` (PR 70) | child 2, `twin/truth.py` | Child 2's tallest forests are 9.8 to 12.1 mm, against 2.5 mm here (child 5's note). Compared only for what a furnace can reach: on child 2's truth a furnace with a bubbler gets 85 % of the maximum, against 100 % here (above). |
 | Policies | the campaign engine's `qnipv_ei` and a one-factor-at-a-time class | child 4, `twin/policies.py` | Child 4's manual policy sweeps water, plans a week at a time and quotes 5 growths a day (Hajilounezhad et al. 2021). |
 | Facility | the operations model's rate and the BYU calendar | child 1, `twin/campaign.py` | Child 1 draws the ready day from a triangle with mode 80 (uniform here) and starts on Monday 2028-01-03 (2027-09-01 here, which only shifts holidays). Child 1 doesn't model water control, and it holds the hand-run lab to the same ready day (day 91 for seed 0); here the furnace runs from day 0, as a lab that already exists would. |
 | Costs | child 3's `econ.annual` | the same | `cost_standin.py` stays as the cross-check (`costs_standin` in the summary). |
@@ -177,6 +189,9 @@ python twin/report/standin.py --arms auto_ofat,conv_bo --seeds 0-15 --years 5 --
 python twin/report/compare.py --rows twin/report/out/standin/rows     # out/summary.json, out/tables.md
 python twin/report/figures.py                                         # out/fig/*.png; checks text layout
 python twin/report/animate.py                                         # out/anim/campaign_side_by_side.mp4
+python twin/report/furnace_ceiling.py                                 # the furnace's reach on the stand-in truth
+TWIN_TRUTH_ROOT=/path/to/a/checkout/of/claude/twin-truth \
+  python twin/report/furnace_ceiling_twin.py --seeds 16              # the same on child 2's truth, 15 min on 4 cores
 python -m pytest twin/report/tests -q                                 # statistics and the twin-row reader, seconds
 ```
 

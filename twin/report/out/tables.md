@@ -93,16 +93,16 @@ RMSE of ln(height + 1 um) on 2,048 held-out recipes. *All recipes*: the whole 10
 
 ## 4. Cost by category, a year and per tested forest (low to high; capital amortized, apart)
 
-Priced by child 3's `twin/econ.py` (claude/twin-econ at d7ca050), each lab's activity scaled to its arm's counts.
+Priced by child 3's `twin/econ.py` (claude/twin-econ at b96507d), each lab's activity scaled to its arm's counts.
 
 | Arm | Year | Consumables | Running | Labor | Capital (amortized) | Per tested forest, no capital | with capital | GRA equivalents | Undergraduate h |
 |---|---|---|---|---|---|---|---|---|---|
-| autonomous lab, one factor at a time | 1 | $18,347 to $49,338 | $9,965 to $29,205 | $20,215 to $30,911 | $43,959 to $69,025 | $16.10 to $36.31 | $30.68 to $59.21 | 0.15 | 517 |
-| autonomous lab, one factor at a time | 2 | $22,546 to $60,573 | $11,821 to $33,081 | $24,523 to $37,320 | $43,959 to $69,025 | $15.87 to $35.30 | $27.72 to $53.90 | 0.19 | 641 |
-| autonomous lab, one factor at a time | 5 | $23,033 to $61,911 | $11,904 to $33,231 | $24,735 to $37,652 | $43,959 to $69,025 | $15.69 to $34.93 | $27.26 to $53.08 | 0.19 | 651 |
-| autonomous lab, qNIPV then log EI | 1 | $19,571 to $52,534 | $10,288 to $29,783 | $21,032 to $32,190 | $43,959 to $69,025 | $21.15 to $47.58 | $39.41 to $76.26 | 0.15 | 557 |
-| autonomous lab, qNIPV then log EI | 2 | $21,949 to $58,937 | $11,717 to $32,896 | $24,262 to $36,912 | $43,959 to $69,025 | $16.08 to $35.73 | $28.28 to $54.89 | 0.19 | 628 |
-| autonomous lab, qNIPV then log EI | 5 | $21,864 to $58,703 | $11,702 to $32,868 | $24,222 to $36,849 | $43,959 to $69,025 | $16.06 to $35.70 | $28.28 to $54.88 | 0.19 | 626 |
+| autonomous lab, one factor at a time | 1 | $18,347 to $49,338 | $9,965 to $29,205 | $20,215 to $30,911 | $43,915 to $69,224 | $16.10 to $36.31 | $30.67 to $59.27 | 0.15 | 517 |
+| autonomous lab, one factor at a time | 2 | $22,546 to $60,573 | $11,821 to $33,081 | $24,523 to $37,320 | $43,915 to $69,224 | $15.87 to $35.30 | $27.71 to $53.95 | 0.19 | 641 |
+| autonomous lab, one factor at a time | 5 | $23,033 to $61,911 | $11,904 to $33,231 | $24,735 to $37,652 | $43,915 to $69,224 | $15.69 to $34.93 | $27.25 to $53.13 | 0.19 | 651 |
+| autonomous lab, qNIPV then log EI | 1 | $19,571 to $52,534 | $10,288 to $29,783 | $21,032 to $32,190 | $43,915 to $69,224 | $21.15 to $47.58 | $39.40 to $76.35 | 0.15 | 557 |
+| autonomous lab, qNIPV then log EI | 2 | $21,949 to $58,937 | $11,717 to $32,896 | $24,262 to $36,912 | $43,915 to $69,224 | $16.08 to $35.73 | $28.27 to $54.95 | 0.19 | 628 |
+| autonomous lab, qNIPV then log EI | 5 | $21,864 to $58,703 | $11,702 to $32,868 | $24,222 to $36,849 | $43,915 to $69,224 | $16.06 to $35.70 | $28.27 to $54.94 | 0.19 | 626 |
 | conventional lab, qNIPV then log EI | 1 | $2,828 to $7,983 | $5,638 to $25,977 | $38,190 to $51,647 | $1,771 to $3,271 | $234 to $429 | $243 to $446 | 0.77 | 419 |
 | conventional lab, qNIPV then log EI | 2 | $2,917 to $8,245 | $5,668 to $29,059 | $38,439 to $51,976 | $1,771 to $3,271 | $187 to $355 | $194 to $368 | 0.78 | 422 |
 | conventional lab, qNIPV then log EI | 5 | $2,863 to $8,093 | $5,593 to $28,486 | $37,816 to $51,154 | $1,771 to $3,271 | $189 to $358 | $196 to $371 | 0.76 | 415 |
