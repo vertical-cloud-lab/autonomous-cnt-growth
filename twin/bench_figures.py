@@ -40,6 +40,7 @@ LABEL = {"sobol": "Sobol", "grid": "3-level grid", "qnipv": "qNIPV", "qnipv_cost
          "proposed+pigp_qlognei": "cell, physics GP qLogNEI", "proposed+hybrid_ucb": "cell, hybrid model UCB",
          "conventional+conventional": "manual lab, one factor at a time", "conventional+heuristic":
          "manual lab, grower", "conventional+nipv_then_lognei": "manual lab, qNIPV then qLogNEI"}
+LABEL.update({f"{a}-w24": f"{v}, daily plan" for a, v in list(LABEL.items()) if a.startswith("proposed+")})
 KEYS = {"campaign70": ("rmse_logH_forest", "rec_frac"), "twin": ("model_rmse_logH", "model_rec_frac")}
 
 
@@ -154,21 +155,33 @@ def fig_sizing(sz: dict, path: Path):
     if not arms:
         return None
     names = sorted(arms, key=lambda a: arms[a]["10y"]["cpu_h"])
+    planned = set(B.TWIN_DECADE) | set(B.TWIN_GP_WINDOW)
     fig, ax = plt.subplots(figsize=(12, max(5.0, 0.42 * len(names) + 1.5)))
     for i, a in enumerate(names):
         v = arms[a]["10y"]["cpu_h"]
         ex = arms[a]["10y"]["extrapolated"]
-        ax.barh(i, v, color=GRAY if ex else EMPH, height=0.6)
-        ax.text(v * 1.1, i, (f"{v:,.0f} h" if v >= 10 else f"{v:.1f} h") + (" (extrapolated)" if ex else ""),
-                va="center", fontsize=11)
+        ax.barh(i, v, color=EMPH if a in planned else GRAY, height=0.6)
+        ax.text(v * 1.1, i, (f"{v:,.0f} h" if v >= 10 else f"{v:.1f} h" if v >= 1 else f"{60 * v:.0f} min")
+                + ("" if ex else " (measured)"),
+                va="center", fontsize=11, color=EMPH if a in planned else "black")
     ax.set_xscale("log")
     ax.set_yticks(range(len(names)), [LABEL.get(a, a) for a in names], fontsize=11)
+    for t, a in zip(ax.get_yticklabels(), names):
+        t.set_color(EMPH if a in planned else "black")
     ax.set_xlabel("CPU-hours of one ten-year row on the runner (log scale)")
-    cheap = [a for a in names if arms[a]["10y"]["cpu_h"] < 24]
-    title = f"{len(cheap)} of {len(names)} twin arms run a decade in under a CPU-day"
+    pairs = [(a, a + "-w24") for a in names if a + "-w24" in arms]
+    if pairs:
+        a, w = max(pairs, key=lambda p: arms[p[0]]["10y"]["cpu_h"] / max(arms[p[1]]["10y"]["cpu_h"], 1e-9))
+        what = LABEL.get(a, a).partition(", ")[2] or LABEL.get(a, a)
+        title = (f"A daily plan cuts a {what} decade from {arms[a]['10y']['cpu_h']:,.0f} to "
+                 f"{arms[w]['10y']['cpu_h']:,.0f} CPU-hours")
+    else:
+        cheap = [a for a in names if arms[a]["10y"]["cpu_h"] < 24]
+        title = f"{len(cheap)} of {len(names)} twin arms run a decade in under a CPU-day"
     ax.set_title(title, loc="left")
-    fig.text(0.99, 0.01, "blue: measured to the horizon; gray: extrapolated from one-year rows or decision costs "
-             "(twin/sizing.py)", color=GRAY, fontsize=10, ha="right", va="bottom")
+    fig.text(0.99, 0.01, "blue: run by the ORC brief; gray: as written, not planned; extrapolated unless "
+             "marked (twin/sizing.py)",
+             color=GRAY, fontsize=10, ha="right", va="bottom")
     _tag(fig)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path, dpi=150)
