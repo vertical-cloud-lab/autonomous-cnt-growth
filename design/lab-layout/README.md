@@ -58,13 +58,16 @@ a checkbox in [`ROOM-NEEDS.md`](ROOM-NEEDS.md), with a short note on the tidy-ro
 | MuJoCo transfers | `mujoco_sim.py` | carrier slip at most 0.39 mm (limit 0.5), set-down within 0.34 mm (limit 1.0) | 0.41 mm, 0.34 mm |
 | Charging spot, MiR's rules (ping G's `dock.py`) | `run.py` dock check | passes: pads 5.4 mm inside the contacts (2.4 mm at MiR's ±3 mm docking error), bumper 12.6 mm from the face, 2,800 mm in front and 550 mm each side free | same pads and bumper |
 | People's routes and extinguisher travel | `routes.py` | 9 of 9 routes (a hood route added); farthest walk to an extinguisher 6.0 m (limit 9.1 m) | 8 of 8; 7.0 m |
-| Planted faults | `run_faults.py` | 7 of 7 caught before the dock fix; re-running all 9 on it (this row follows) | 7 of 7 caught (ping A's record, from before the dock fix added two) |
+| Planted faults | `run_faults.py` | 9 of 9 caught, the two new dock faults included (pads 4.6 mm off their contacts when the robot stops 10 mm short; 182.5 mm off with the charger drawn centered) | 9 of 9 caught (ping A's record, with the parts-kit run's two dock faults) |
 | Clip cameras: none behind the lab's drawn north and west walls | `check_cameras.py` | 0 of 2,912 frames (S1 to S4) | (not run) |
+| Clip frames: whole 1920 × 1080, no label alternating between two spots | `check_frames.py` | 6,108 frames in nine clips, all whole; 1 flagged: in S2's MuJoCo clip (frame 575) two labels sit about 30 px off for one frame where the arm's label crowds them (looked at, kept) | (not run) |
 | Cycle time S1 / S2 / S3 / S4 | `plan.py` | 105.9 / 130.7 / 115.2 / 71.6 s (423 s) | 122.1 / 135.9 / 126.5 / 72.2 s (457 s) |
 
 S4 includes MiR's 44 s to dock and S1 its 8 s to undock (ping G's fix). `run.py` records HEAD only, so the official
-run and the planted faults were re-run after the lab code was pushed
-([91e9165](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/91e9165)); their results name that commit.
+run and the planted faults were re-run after the lab code was pushed. Their results name
+[91e9165](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/91e9165) or
+[a4fa1d7](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/a4fa1d7); the second adds only the lab's
+rendering code (camera and labels) and other runs' folders, so the checks are the same.
 
 Results: [`out/layout_checks.json`](out/layout_checks.json), [`out/cell/results.json`](out/cell/results.json),
 [`out/cell/checks.md`](out/cell/checks.md), [`out/room_calcs.json`](out/room_calcs.json).
@@ -102,6 +105,25 @@ Two more came later:
    with its own memory of where each label sat, so in S1 to S3 a label could alternate between two spots from one
    frame to the next (58, 56 and 209 frames). Each clip is now drawn by one process, and the lab's labeler
    (`lab_cell.sticky_labeler`) keeps a label on its side out to 250 px before it tries another side.
+   `check_frames.py` then finds one such frame in 6,108: in S2's MuJoCo clip two labels sit about 30 px off for one
+   frame where the arm's label crowds them. That clip went up with it.
+
+## Clips
+
+Unlisted on the BYU Vertical Cloud Lab channel, each drawn by one process from the cell as checked.
+[`V4-HANDOFF.md`](V4-HANDOFF.md) has what each shows, the numbers with their sources and narration lines.
+
+| Clip | Tag | Video | Length | Contact sheet |
+|---|---|---|---|---|
+| Overview of the lab plan | RENDER | [NcJe108tX54](https://youtu.be/NcJe108tX54) | 18.9 s | [sheet](out/cell/clips/overview_cad_sheet.jpg) |
+| S1 hotel to growth tray | RENDER | [-yQtbAJKs0E](https://youtu.be/-yQtbAJKs0E) | 42.9 s | [sheet](out/cell/clips/S1_cad_sheet.jpg) |
+| S2 forest to the at-line indenter | RENDER | [ZpkKmkxU-Rc](https://youtu.be/ZpkKmkxU-Rc) | 66.9 s | [sheet](out/cell/clips/S2_cad_sheet.jpg) |
+| S3 forest back to the hotel | RENDER | [t4ZL6yPkBvs](https://youtu.be/t4ZL6yPkBvs) | 63.5 s | [sheet](out/cell/clips/S3_cad_sheet.jpg) |
+| S4 back onto the charger | RENDER | [3tzTLpuQo1g](https://youtu.be/3tzTLpuQo1g) | 20.9 s | [sheet](out/cell/clips/S4_cad_sheet.jpg) |
+| S1 | SIMULATED | [l1VZjr1746A](https://youtu.be/l1VZjr1746A) | 42.9 s | [sheet](out/cell/clips/S1_mujoco_sheet.jpg) |
+| S2 | SIMULATED | [cgtCGNLt4hk](https://youtu.be/cgtCGNLt4hk) | 66.9 s | [sheet](out/cell/clips/S2_mujoco_sheet.jpg) |
+| S3 | SIMULATED | [ghMpBBJZLx8](https://youtu.be/ghMpBBJZLx8) | 63.5 s | [sheet](out/cell/clips/S3_mujoco_sheet.jpg) |
+| S4 | SIMULATED | [KZIfSn59Rrc](https://youtu.be/KZIfSn59Rrc) | 20.9 s | [sheet](out/cell/clips/S4_mujoco_sheet.jpg) |
 
 ## Safety numbers that change with the smaller room
 
@@ -152,7 +174,8 @@ $PY -u design/robotics/cell/run.py --workers 4     # plan, exact check, MuJoCo, 
 $PY design/robotics/cell/run_faults.py             # each planted fault must fail
 $PY design/robotics/cell/report.py                 # out/cell/checks.md
 $PY design/lab-layout/check_cameras.py             # clip cameras -> out/camera_check.json
-xvfb-run -a $PY design/robotics/cell/render.py clip --kind cad --seq S1   # clips, as in ping A's README
+xvfb-run -a $PY design/robotics/cell/render.py clip --kind cad --seq S1   # one process per clip (no --part split)
+$PY design/lab-layout/check_frames.py              # whole frames, no label flicker -> out/frame_check.json
 ```
 
 `CNT_CELL_LAYOUT=lab` makes ping A's `cell.py` import [`lab_cell.py`](lab_cell.py). It moves each group of the cell
@@ -167,6 +190,7 @@ ping A's scripts behave as before and write to their own `out/`.
 | `layout.py` | The plan view: products, MiR and code rules (each with its source), fixtures, docks, turn spots |
 | `check_layout.py` | The 31 plan-view rules; `--search` for what sets the size |
 | `check_cameras.py` | Every clip frame's camera stays out from behind the drawn walls |
+| `check_frames.py` | Every clip frame is a whole 1920 × 1080 image with no label alternating between two spots |
 | `lab_cell.py` | Puts ping A's 3-D cell on the plan (install, apply, furniture, utilities, render shots) |
 | `room_calcs.py` | Safety numbers for this room, gas line lengths, exhaust totals |
 | `dump_plan.py`, `figures.py` | Plan footprints of both layouts and the before/after figure |
