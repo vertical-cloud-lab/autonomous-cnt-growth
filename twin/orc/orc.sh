@@ -203,7 +203,7 @@ packed_path() {
 
 fetch() {  # PLAN, on the runner
     local plan="$1" remote tmp name stamp
-    [ -n "${ORC_RUN_DIR:-}" ] || die "set ORC_RUN_DIR to the session folder as ORC sees it (~/cnt_hpc/runs/<thread>-<run id>)"
+    [ -n "${ORC_RUN_DIR:-}" ] || die "set ORC_RUN_DIR to the session folder as ORC sees it ('\$HOME/cnt_hpc/runs/<thread>-<run id>' in single quotes: ORC's shell expands it, and a ~ there is not)"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     [ -f "$TOP/$plan" ] || die "usage: orc.sh fetch twin/out/bench/plans/<plan>.json (on the plan's branch)"
     remote="$(ssh orc "bash -lc \"RUN_DIR=$ORC_RUN_DIR bash $ORC_RUN_DIR/repo/twin/orc/orc.sh pack $plan\"" \

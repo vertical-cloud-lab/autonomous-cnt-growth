@@ -55,7 +55,9 @@ the plan's commit.
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the
    versions. Then `conda activate cnt-twin && cd $RUN_DIR/repo && python -m twin.repro env`: the pin must read
    `portable` with no problems. Report the versions and the CPU.
-2. **Smoke test** (about 15 minutes): `TIME=01:00:00 bash twin/orc/orc.sh submit twin/out/bench/plans/orc-smoke.json`.
+2. **Smoke test** (about 15 minutes): `TIME=01:00:00 MEM={{SMOKE_MEM}} bash twin/orc/orc.sh submit
+   twin/out/bench/plans/orc-smoke.json` (the 16 GB default is too little: on 2026-12-14 the exact-GP row's four
+   worker processes went past it).
    Each task first runs the GP determinism check against the runner's reference (`twin/out/checks/gpcheck.json`,
    made on an {{REF_CPU}}). Read the verdict at the top of each task's log in `$RUN_DIR/logs/`:
    - **"match", or "Accepted"** (byu-vcl's rule): ORC computes what the runner computed. Go on.
@@ -70,7 +72,17 @@ the plan's commit.
 
    Report the check's seconds: ORC's factor is those seconds over the runner's {{GPCHECK_S}} s. Then fetch the smoke
    plan (step 5) and rerun its rows (step 6).
-3. **Submit, in this order** (`orc.sh submit` is safe to repeat; it submits only jobs with runs left):
+3. **Submit, in this order** (`orc.sh submit` is safe to repeat; it submits only jobs with runs left).
+   **Files first:** each job is a worktree of about 3,900 files, made at submit, and home has a 2M-file limit
+   that every session on the account shares (1.82M were used on 2026-12-14, when 21 coupled-cht cases writing at
+   once ran it out). Put the grid's plans in ORC's autodelete scratch (20 TiB, its own 2M-file limit) through a
+   link, so every path stays under the run folder: `AD=/nobackup/autodelete/usr/$USER/cnt_hpc/runs/<thread>-<run
+   id>; mkdir -p $AD/twin && ln -s $AD/twin <run folder>/twin-ad && ln -s <run folder>/twin/repo $AD/twin/repo`,
+   then `RUN_DIR=<run folder>/twin-ad` for the grid's submits and `ORC_RUN_DIR='$HOME/cnt_hpc/runs/<thread>-<run
+   id>/twin-ad'` for their fetches (single quotes: ORC's shell expands `$HOME`; a `~` there is not expanded).
+   The autodelete space purges files left unread for a while, so fetch within days. Check the limits with
+   `orcquota` (it prints the username: read the numbers only).
+
 
    | Order | Plan | What | Rows | ORC core-hours | Settings |
    |---|---|---|---|---|---|
@@ -88,7 +100,7 @@ the plan's commit.
    was cancelled or hit its limit is fixed by running `submit` again: rows are atomic, so only unfinished rows
    rerun. Read a failed task's log in `$RUN_DIR/logs/`. Don't cancel jobs you didn't submit in this session.
 5. **Bring back** (on the runner, in this repo's checkout, per plan, as plans finish):
-   `ORC_RUN_DIR=~/cnt_hpc/runs/<thread>-<run id> bash twin/orc/orc.sh fetch twin/out/bench/plans/<plan>.json`
+   `ORC_RUN_DIR='$HOME/cnt_hpc/runs/<thread>-<run id>' bash twin/orc/orc.sh fetch twin/out/bench/plans/<plan>.json`
    (add `/twin` to `ORC_RUN_DIR` if the twin has its own subfolder).
    It packs on ORC (rows, each job's `PROVENANCE.json`, environment lock, GP check and manifest, the plan's
    `MANIFEST.csv`, scrubbed logs), copies the tarball over the open connection, folds the rows into

@@ -287,6 +287,7 @@ def cmd_render() -> int:
         "seconds at every plan, so the first fetched decade rows resize the rest (`python -m twin.bench size`).",
     ]
     vals.update(_orc_vals(S))
+    vals["SMOKE_MEM"] = f"{max(32, t['plans'][S.SMOKE_PLAN[0]]['mem_gb'])}G"
     vals["ROWS_TABLE"] = _rows_table(t)
     vals["HOURS_NOTES"] = "\n".join(notes)
     vals["DATA_MB"] = _n(_data_mb(t), 0)
