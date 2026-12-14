@@ -1,0 +1,14 @@
+{
+ "plan": "twin-decade",
+ "job": 6,
+ "slice": "twin-decade-6",
+ "runs": {
+  "twin_proposed+sparse_ucb-w24_s2_10y": "row",
+  "twin_proposed+sparse_ucb-w24_s3_10y": "row",
+  "twin_proposed+sparse_ucb-w24_s4_10y": "row",
+  "twin_proposed+sparse_ucb-w24_s5_10y": "row"
+ },
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}

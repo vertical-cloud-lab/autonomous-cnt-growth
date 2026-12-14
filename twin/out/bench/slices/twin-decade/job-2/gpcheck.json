@@ -1,0 +1,98 @@
+{
+ "pin": "portable",
+ "problems": [],
+ "env": {
+  "python": "3.14.4",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu_vendor": "AuthenticAMD",
+  "glibc": "glibc-2.34",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "torch_cpu": "AVX2"
+ },
+ "probe": {
+  "numpy_math": "c12cfd92b28a33fd88c7535b0e817bc96d991ce2c2da7c2bcfcab27ed572a029",
+  "numpy_blas": "50a4dadbb41950650d700f01d8a4d79ff544e663d226d376c4ad6357fb27d2dd",
+  "scipy": "8d80a375ef8c8f73d292d5bd15def4a8031a7ec391a6489b4eb9a7384bf2c619",
+  "torch_math": "ac5c15f6f34de94957ef15dec1b51415b76c33ee4a66464aee1509a5b51175f7",
+  "torch_blas": "c0f21e68aa83acc96d29466a6b76f8b7ab6e5f3f4aa70316db1807d339832533",
+  "gp_fit": "87facc056e02878160ca0c99454d25d08aa9682ad5711977a1f411b657f4a6f3",
+  "virtual_lab": "f7c5fd469dd9d6b97f47fff5bcc6abadbc4f4955126d173a1b41862921d0769d"
+ },
+ "runs": {
+  "c70_ei_s0_400r": {
+   "run_id": "c70_ei_s0_400r",
+   "identical": false,
+   "ref_sha256": "e5e11d27a7f8aa15f8c4dc043f96d6090949aa5f140bcfe096cf93d5fa4322de",
+   "got_sha256": "23c567071bcbd033243f80540a78c0d67e19d557402ad81d1442f0ea7750eb0d",
+   "first_diff": [
+    ".gp_state.fits_sha256",
+    "7499cc64cf998051a8000fea2d64a5ecc3d0e7417ac795352a8a507145b80620",
+    "af4246a930ffb1a1e18955225c6cefe79b1ff86469622fbbdc33e1b535aaa62b"
+   ],
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "AMD EPYC 7763 64-Core Processor",
+   "torch_rng_used": false,
+   "secs": 52.52,
+   "exit": 1
+  },
+  "c70_qnipv_s0_400r": {
+   "run_id": "c70_qnipv_s0_400r",
+   "identical": false,
+   "ref_sha256": "749c534a0d9815a03addd38cf849725559f1e49a986cdc70b9ce1f66ac86bd1a",
+   "got_sha256": "91e52c2f1e6b17348f118835d0777c339ec4d4a28ef921b25f17998e97365a99",
+   "first_diff": [
+    ".gp_state.fits_sha256",
+    "c7927bfa0f13abcc7f8e858a1257dec8b5af4eb28abc5c04ded00fe204341576",
+    "53b03e65c557e0e62fa30372705b7052889878b9bd3889afd6718f67f83fd0ad"
+   ],
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "AMD EPYC 7763 64-Core Processor",
+   "torch_rng_used": false,
+   "secs": 53.49,
+   "exit": 1
+  },
+  "c70_ucb_s0_400r": {
+   "run_id": "c70_ucb_s0_400r",
+   "identical": false,
+   "ref_sha256": "c7ea407c70efaa19a00cb843bb82accccacd81c9032f47dc5a3a062edde84b92",
+   "got_sha256": "e6944cba26507da98354a6dfb4fb0e5a467bd19e876f5deeaf3f70c588d89a6a",
+   "first_diff": [
+    ".gp_state.fits_sha256",
+    "558f8b6367e93e7d0683983134439b21d9a75b12a0b1c4db51053ca78ce9fcfc",
+    "e22d7d914c98db8344063f8260c7409d2ec0352d28a5900fec284589a170e113"
+   ],
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "AMD EPYC 7763 64-Core Processor",
+   "torch_rng_used": false,
+   "secs": 58.13,
+   "exit": 1
+  }
+ },
+ "secs": 91.1,
+ "comparison": {
+  "match": false,
+  "probe": {
+   "numpy_math": true,
+   "numpy_blas": true,
+   "scipy": true,
+   "torch_math": false,
+   "torch_blas": true,
+   "gp_fit": false,
+   "virtual_lab": true
+  },
+  "runs": {
+   "c70_ei_s0_400r": false,
+   "c70_qnipv_s0_400r": false,
+   "c70_ucb_s0_400r": false
+  },
+  "versions_differ": {}
+ },
+ "reference_cpu": "Intel(R) Xeon(R) 6975P-C"
+}
