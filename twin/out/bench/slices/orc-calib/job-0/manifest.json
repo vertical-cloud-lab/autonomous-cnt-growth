@@ -1,0 +1,12 @@
+{
+ "plan": "orc-calib",
+ "job": 0,
+ "slice": "orc-calib-0",
+ "runs": {
+  "twin_proposed+qnipv-w24_s0_200d": "no row",
+  "twin_proposed+qnipv_s0_105d": "row"
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 1
+}
