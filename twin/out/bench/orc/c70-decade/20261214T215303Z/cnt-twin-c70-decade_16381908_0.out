@@ -1,0 +1,30 @@
+plan c70-decade, job 0: array job 16381908 on partition m12, 4 CPUs, --hours 1.55 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 96.0}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+19 of 27 runs to make (slice c70-decade-0)
+c70_ei_s1_10y: row in 678 s (1/19, 703 s)
+c70_ucb_s13_10y: row in 681 s (2/19, 703 s)
+c70_ucb_s9_10y: row in 686 s (3/19, 705 s)
+c70_ucb_s5_10y: row in 694 s (4/19, 713 s)
+c70_ei_s9_10y: row in 631 s (5/19, 1346 s)
+c70_ei_s13_10y: row in 636 s (6/19, 1351 s)
+c70_ei_s5_10y: row in 643 s (7/19, 1357 s)
+c70_hybrid_s3_10y: row in 636 s (8/19, 1359 s)
+c70_grid_s1_10y: FAILED torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 75 is not positive-definite).
+c70_hybrid_s11_10y: row in 632 s (10/19, 1993 s)
+c70_hybrid_s7_10y: row in 634 s (11/19, 1993 s)
+c70_hybrid_s15_10y: row in 628 s (12/19, 1995 s)
+c70_grid_s3_10y: row in 310 s (13/19, 2009 s)
+c70_grid_s11_10y: row in 300 s (14/19, 2303 s)
+c70_grid_s7_10y: row in 310 s (15/19, 2313 s)
+c70_grid_s15_10y: row in 318 s (16/19, 2322 s)
+c70_sobol_s6_10y: row in 329 s (17/19, 2347 s)
+c70_sobol_s10_10y: row in 344 s (18/19, 2656 s)
+c70_sobol_s14_10y: row in 346 s (19/19, 2668 s)
+{"done": 18, "failed": 1, "not_started": []}
+twin.bench ids exited 1: a run raised (runs/*.slice-c70-decade-0.errors.jsonl); the next submit retries it
+PROVENANCE.json: 4 inputs, 5 outputs
+{"plan": "c70-decade", "job": 0, "n_rows": 18, "n_waiting": 1}

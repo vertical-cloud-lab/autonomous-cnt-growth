@@ -1,0 +1,67 @@
+{
+ "job_id": "16381908",
+ "array_task": "2",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "4",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-14T20:27:56Z",
+ "end_utc": "2026-12-14T21:38:33Z",
+ "commit": "27da30b127b941af319d7879d64989d59bb1d8f0",
+ "command": "python -m twin.bench ids <job 2 of c70-decade> --slice c70-decade-2 --workers 4 --hours 1.55",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/c70-decade/job-2/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 5024,
+   "sha256": "16b6a60f5da9e91554ab08b5f0d52ba42b94bdc7f0058c7f362a5052ed0c91b6"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-2/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-2/gpcheck.json",
+   "bytes": 3201,
+   "sha256": "86a2f8d3da0df31fc1e5e939c52306b47ad6fa4320819949f88f7df11ce815db"
+  },
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-2/ids.log",
+   "bytes": 1049,
+   "sha256": "e903ecc53d0c76dd6e4f26a0c9d1a2de50911e4bafc013d9db4838ef48920a1b"
+  },
+  {
+   "path": "twin/out/bench/runs/full.slice-c70-decade-2.jsonl",
+   "bytes": 451195,
+   "sha256": "93e40703e6e82b19742c09a45c71f8089394d972fd80895f37ad9124fb619ee1"
+  }
+ ],
+ "dropped": "nothing: rows are complete records (no checkpoints, no intermediate files)"
+}
