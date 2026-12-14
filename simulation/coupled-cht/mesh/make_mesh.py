@@ -61,6 +61,12 @@ HOT = ("BUTTON", "ELEMENT", "CARRIER", "SI", "FOREST", "STEM")
 MID = ("SHIELD_UP", "CLAMP", "PLATE")
 POST = ("POSTS", "CONNECTOR")
 GLASS = ("VP_GLASS", "VP_KOVAR", "HEAT_SHIELD")
+# Levels whose tets also get gmsh's Netgen optimizer. checkMesh -region gas -allGeometry on ORC (2026-12-14,
+# orc/meshcheck.py) found faces with interpolation weight below 0.05 and volume ratio below 0.01 on the medium and
+# fine meshes, all at radius 27 mm and 32 mm below the coupon beside the stage posts at 225 and 315 degrees, where the
+# runner's medium case ran away (BRIEF.md, step 6). Coarse and xcoarse are left as they were, so the campaign's
+# coarse meshes don't change.
+NETGEN = ("medium", "fine")
 
 
 def _box_field(vin, x0, x1, y0, y1, z0, z1, thick=0.0):
@@ -163,7 +169,7 @@ def make(level: str, bare: bool, variant: dict, name: str):
     gmsh.option.setNumber("Mesh.Algorithm", 6)
     gmsh.option.setNumber("Mesh.Algorithm3D", 1)
     gmsh.option.setNumber("Mesh.Optimize", 1)
-    gmsh.option.setNumber("Mesh.OptimizeNetgen", 0)
+    gmsh.option.setNumber("Mesh.OptimizeNetgen", 1 if level in NETGEN else 0)
     t0 = time.time()
     gmsh.model.mesh.generate(3)
     t_mesh = time.time() - t0
@@ -196,7 +202,8 @@ def make(level: str, bare: bool, variant: dict, name: str):
     np.savez_compressed(dst / "cells.npz", part_id=part_ids, names=np.array(names),
                         region=np.array([REGION_OF[n] for n in names]))
     h = hashlib.sha256((dst / "cell.msh").read_bytes()).hexdigest()[:12]
-    info = dict(level=level, name=name, bare=bare, variant=variant, sizes_mm=L, seconds=round(t_mesh, 1),
+    info = dict(level=level, name=name, bare=bare, variant=variant, sizes_mm=L, netgen=level in NETGEN,
+                seconds=round(t_mesh, 1),
                 nodes=len(ntags), tets=n_tet, mesh_hash=h,
                 tets_per_part={n: int((part_ids == i).sum()) for i, n in enumerate(names)},
                 regions=sorted(regions), patches=sorted(patches),
