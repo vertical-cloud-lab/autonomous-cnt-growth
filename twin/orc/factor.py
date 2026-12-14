@@ -32,13 +32,22 @@ from twin import bench as B  # noqa: E402
 ORC_GLIBC = "glibc-2.34"                         # ORC's RHEL 9 nodes (2026-12-14)
 
 
+MIN_CPUS = 3  # the GP check's seconds are the wall time of three campaign rows run at once (one a CPU)
+
+
 def _log_checks() -> list:
-    """(job id, plan, seconds, CPU) of every GP check in the fetched job logs, one per job."""
+    """(job id, plan, seconds, CPU) of every GP check in the fetched job logs, one per job. Jobs with fewer than
+    MIN_CPUS CPUs are left out: their three check rows can't run at once, so the check takes longer for that reason
+    alone (orc-calib-gp2's 2-CPU job took 145.5 s against 83 to 95 s with 4)."""
     out = {}
     for p in sorted((B.OUT / "orc").glob("*/*/cnt-twin-*.out")):
         m = re.search(r"_(\d+)_(\d+)\.out$", p.name)
         job = m.group(1) if m else p.stem
-        for line in p.read_text(errors="replace").splitlines():
+        text = p.read_text(errors="replace")
+        c = re.search(r"(\d+) CPUs, --hours", text)
+        if c and int(c.group(1)) < MIN_CPUS:
+            continue
+        for line in text.splitlines():
             line = line.strip()
             if line.startswith('{"match"'):
                 try:
