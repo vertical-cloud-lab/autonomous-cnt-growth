@@ -39,6 +39,31 @@ def _n(v, nd=0) -> str:
     return f"{v:,.{nd}f}"
 
 
+def _long_rows_apart(p: dict, workers: int) -> dict:
+    """Give the plan's long rows (over half a job's packing budget) jobs of their own, one row a worker, and pack the
+    rest by LPT as before. A job starts its rows longest first (twin/bench.py _run), so a short row behind long ones
+    starts only when a long row ends, and a fifth long row in a four-worker job runs after another long row and can
+    pass TIME; with the long rows apart, every long row starts at the job's start."""
+    from twin import bench as B
+    tm = B.timings()
+    est = {r: B.est_seconds(B.parse_id(r), tm) or 3600.0 for j in p["jobs"] for r in j["runs"]}
+    lim = p["hours"] * 3600.0 / 2.0
+    longs = sorted((r for r in est if est[r] > lim), key=lambda r: (-est[r], r))
+    if not longs:
+        return p
+    shorts = [(r, est[r]) for r in est if est[r] <= lim]
+    groups = [longs[i:i + workers] for i in range(0, len(longs), workers)]
+    n_short = math.ceil(sum(s for _, s in shorts) / (workers * p["hours"] * 3600.0 * 0.85)) if shorts else 0
+    groups += [b[1] for b in B._lpt(shorts, max(1, n_short))] if shorts else []
+    p["jobs"] = [dict(job=i, est_core_h=round(sum(est[r] for r in g) / 3600.0, 2),
+                      est_wall_h=round(max(max(est[r] for r in g), sum(est[r] for r in g) / workers) / 3600.0, 2),
+                      max_row_h=round(max(est[r] for r in g) / 3600.0, 3), runs=g)
+                 for i, g in enumerate(groups) if g]
+    p["long_rows_apart"] = dict(rows=len(longs), over_runner_h=round(lim / 3600.0, 3))
+    (B.PLANS / f"{p['name']}.json").write_text(json.dumps(p, indent=1) + "\n")
+    return p
+
+
 def cmd_plans() -> int:
     from twin import bench as B
     from twin import sizing as S
@@ -46,8 +71,9 @@ def cmd_plans() -> int:
     for order, tier, name, exps, what in ((0, 0, S.SMOKE_PLAN[0], S.SMOKE_PLAN[1], "smoke"),) + S.ORC_PLANS:
         d = t["plans"][name]
         hours = 1.0 / S.ORC_FACTOR if name == S.SMOKE_PLAN[0] else d["pack_h"] / S.ORC_FACTOR
-        p = B.plan(list(exps), name, workers=S.JOB_CPUS, hours=round(hours, 3))
-        print(f"{name}: {p['n_runs']} runs in {len(p['jobs'])} jobs, {p['est_core_h']} runner core-h, "
+        p = _long_rows_apart(B.plan(list(exps), name, workers=S.JOB_CPUS, hours=round(hours, 3)), S.JOB_CPUS)
+        print(f"{name}: {p['n_runs']} runs in {len(p['jobs'])} jobs "
+              f"({(p.get('long_rows_apart') or {}).get('rows', 0)} long rows apart), {p['est_core_h']} runner core-h, "
               f"too long: {len(p['too_long'])}; code tree {p['code_tree']}")
     return 0
 

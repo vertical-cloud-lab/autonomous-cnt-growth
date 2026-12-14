@@ -565,12 +565,14 @@ def _margin(c: dict) -> float:
 
 def _plan_settings(longest_orc_h: float, limit_orc_h: float, peak_mb: float) -> dict:
     """A plan's Slurm settings. Jobs are packed to `pack_h`: the longest row on ORC with a fifth more and half an
-    hour, in whole hours (`hours_runner` is that in runner hours, what `twin.bench plan --hours` takes). TIME covers
-    the longest row with its margin (`_margin`, already applied in `limit_orc_h`) and half an hour, and never less
-    than `pack_h`, so a wider limit is slack, not room for more rows. MEM covers four rows at their peak with a
-    quarter more, in 8 GB steps, at least 16 GB."""
+    hour, in whole hours (`hours_runner` is that in runner hours, what `twin.bench plan --hours` takes), so a
+    worker's share of a job is about 0.85 `pack_h`. A job stops starting rows at TIME less a fifth more than the
+    longest row and a quarter hour (orc.sh hours_for, with ORC_FACTOR set), so TIME is that share plus that reserve;
+    and at least the longest row with its margin (`_margin`, already applied in `limit_orc_h`) and half an hour,
+    for a row that starts with the job. A wider limit is slack, not room for more rows. MEM covers four rows at their
+    peak with a quarter more, in 8 GB steps, at least 16 GB."""
     pack = max(1, math.ceil(longest_orc_h * 1.2 + 0.5))
-    h = max(pack, math.ceil(limit_orc_h + 0.5))
+    h = max(math.ceil(0.85 * pack + 1.2 * longest_orc_h + 0.25), math.ceil(limit_orc_h + 0.5))
     time_s = f"{h // 24}-{h % 24:02d}:00:00" if h >= 24 else f"{h:02d}:00:00"
     mem = max(16, 8 * math.ceil(JOB_CPUS * (peak_mb or 1000.0) * 1.25 / 1024.0 / 8))
     return dict(time_h=h, time=time_s, pack_h=pack, mem_gb=mem, hours_runner=round(pack / ORC_FACTOR, 2))

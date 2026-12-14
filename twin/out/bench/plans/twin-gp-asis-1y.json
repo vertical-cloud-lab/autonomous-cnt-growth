@@ -8,8 +8,8 @@
  "workers": 4,
  "hours": 9.589,
  "code_tree": "622b4eb1e1499b99",
- "commit": "c28aa9ecb5e8a1b1bd11dbda72c7392857e90c97",
- "made_utc": "2026-12-14T19:51:00Z",
+ "commit": "27da30b127b941af319d7879d64989d59bb1d8f0",
+ "made_utc": "2026-12-14T19:57:20Z",
  "too_long": [],
  "jobs": [
   {
@@ -19,9 +19,9 @@
    "max_row_h": 6.86,
    "runs": [
     "twin_proposed+qnipv_s0_1y",
-    "twin_proposed+qnipv_s3_1y",
-    "twin_proposed+qnipv_s6_1y",
-    "twin_proposed+qnipv_s9_1y"
+    "twin_proposed+qnipv_s10_1y",
+    "twin_proposed+qnipv_s11_1y",
+    "twin_proposed+qnipv_s1_1y"
    ]
   },
   {
@@ -30,10 +30,10 @@
    "est_wall_h": 6.86,
    "max_row_h": 6.86,
    "runs": [
-    "twin_proposed+qnipv_s1_1y",
+    "twin_proposed+qnipv_s2_1y",
+    "twin_proposed+qnipv_s3_1y",
     "twin_proposed+qnipv_s4_1y",
-    "twin_proposed+qnipv_s7_1y",
-    "twin_proposed+qnipv_s10_1y"
+    "twin_proposed+qnipv_s5_1y"
    ]
   },
   {
@@ -42,11 +42,15 @@
    "est_wall_h": 6.86,
    "max_row_h": 6.86,
    "runs": [
-    "twin_proposed+qnipv_s2_1y",
-    "twin_proposed+qnipv_s5_1y",
+    "twin_proposed+qnipv_s6_1y",
+    "twin_proposed+qnipv_s7_1y",
     "twin_proposed+qnipv_s8_1y",
-    "twin_proposed+qnipv_s11_1y"
+    "twin_proposed+qnipv_s9_1y"
    ]
   }
- ]
+ ],
+ "long_rows_apart": {
+  "rows": 12,
+  "over_runner_h": 4.795
+ }
 }

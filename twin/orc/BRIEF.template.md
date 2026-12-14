@@ -88,8 +88,10 @@ the plan's commit.
    |---|---|---|---|---|---|
 {{PLAN_TABLE}}
 
-   Put each plan's settings in front of its submit, e.g. `TIME=... MEM=... bash twin/orc/orc.sh submit
-   twin/out/bench/plans/<plan>.json`, with `TWIN_CROSS_CPU=1` if step 2 needed it. Tier 1 is orders 1 to 3; submit
+   Put each plan's settings in front of its submit, e.g. `ORC_FACTOR={{ORC_FACTOR}} TIME=... MEM=... bash
+   twin/orc/orc.sh submit twin/out/bench/plans/<plan>.json`, with `TWIN_CROSS_CPU=1` if step 2 needed it.
+   `ORC_FACTOR` sets when a job stops starting rows (`TIME` less the longest row and a quarter hour); without it an
+   older `orc.sh` assumes 1.5, which for the decade plans leaves a quarter hour. Tier 1 is orders 1 to 3; submit
    tier 2 (order 4 on) only if Sterling's comment asks for it. Set no QOS (ORC chooses). Keep one plan on one CPU
    model where you can (`CONSTRAINT`: `zen3` asks for m12's AMD nodes; `sinfo -o "%P %f"` lists the features), so
    its rows can be rerun on a node like the one that made them. If ORC's factor from step 2 is above 2, say so

@@ -8,72 +8,160 @@
  "workers": 4,
  "hours": 15.068,
  "code_tree": "622b4eb1e1499b99",
- "commit": "c28aa9ecb5e8a1b1bd11dbda72c7392857e90c97",
- "made_utc": "2026-12-14T19:51:00Z",
+ "commit": "27da30b127b941af319d7879d64989d59bb1d8f0",
+ "made_utc": "2026-12-14T19:57:18Z",
  "too_long": [],
  "jobs": [
   {
    "job": 0,
-   "est_core_h": 49.12,
-   "est_wall_h": 12.28,
+   "est_core_h": 47.37,
+   "est_wall_h": 11.84,
    "max_row_h": 11.841,
    "runs": [
     "twin_proposed+sparse_hybrid-w24_s0_10y",
     "twin_proposed+sparse_hybrid-w24_s10_10y",
-    "twin_proposed+sparse_ucb-w24_s8_10y",
-    "twin_proposed+sparse_qnipv-w24_s2_10y",
-    "twin_proposed+sparse_qnipv-w24_s12_10y"
+    "twin_proposed+sparse_hybrid-w24_s11_10y",
+    "twin_proposed+sparse_hybrid-w24_s12_10y"
    ]
   },
   {
    "job": 1,
-   "est_core_h": 49.12,
-   "est_wall_h": 12.28,
+   "est_core_h": 47.37,
+   "est_wall_h": 11.84,
    "max_row_h": 11.841,
    "runs": [
-    "twin_proposed+sparse_hybrid-w24_s1_10y",
-    "twin_proposed+sparse_hybrid-w24_s11_10y",
-    "twin_proposed+sparse_ucb-w24_s9_10y",
-    "twin_proposed+sparse_qnipv-w24_s3_10y",
-    "twin_proposed+sparse_qnipv-w24_s13_10y"
+    "twin_proposed+sparse_hybrid-w24_s13_10y",
+    "twin_proposed+sparse_hybrid-w24_s14_10y",
+    "twin_proposed+sparse_hybrid-w24_s15_10y",
+    "twin_proposed+sparse_hybrid-w24_s1_10y"
    ]
   },
   {
    "job": 2,
-   "est_core_h": 49.12,
-   "est_wall_h": 12.28,
+   "est_core_h": 47.37,
+   "est_wall_h": 11.84,
    "max_row_h": 11.841,
    "runs": [
     "twin_proposed+sparse_hybrid-w24_s2_10y",
-    "twin_proposed+sparse_hybrid-w24_s12_10y",
-    "twin_proposed+sparse_ucb-w24_s10_10y",
-    "twin_proposed+sparse_qnipv-w24_s4_10y",
-    "twin_proposed+sparse_qnipv-w24_s14_10y"
+    "twin_proposed+sparse_hybrid-w24_s3_10y",
+    "twin_proposed+sparse_hybrid-w24_s4_10y",
+    "twin_proposed+sparse_hybrid-w24_s5_10y"
    ]
   },
   {
    "job": 3,
-   "est_core_h": 49.12,
-   "est_wall_h": 12.28,
+   "est_core_h": 47.37,
+   "est_wall_h": 11.84,
    "max_row_h": 11.841,
    "runs": [
-    "twin_proposed+sparse_hybrid-w24_s3_10y",
-    "twin_proposed+sparse_hybrid-w24_s13_10y",
-    "twin_proposed+sparse_ucb-w24_s11_10y",
-    "twin_proposed+sparse_qnipv-w24_s5_10y",
-    "twin_proposed+sparse_qnipv-w24_s15_10y"
+    "twin_proposed+sparse_hybrid-w24_s6_10y",
+    "twin_proposed+sparse_hybrid-w24_s7_10y",
+    "twin_proposed+sparse_hybrid-w24_s8_10y",
+    "twin_proposed+sparse_hybrid-w24_s9_10y"
    ]
   },
   {
    "job": 4,
-   "est_core_h": 44.05,
-   "est_wall_h": 11.01,
-   "max_row_h": 11.841,
+   "est_core_h": 34.65,
+   "est_wall_h": 8.66,
+   "max_row_h": 8.663,
    "runs": [
-    "twin_proposed+sparse_hybrid-w24_s4_10y",
-    "twin_proposed+sparse_hybrid-w24_s14_10y",
-    "twin_proposed+sparse_ucb-w24_s12_10y",
+    "twin_proposed+sparse_ucb-w24_s0_10y",
+    "twin_proposed+sparse_ucb-w24_s10_10y",
+    "twin_proposed+sparse_ucb-w24_s11_10y",
+    "twin_proposed+sparse_ucb-w24_s12_10y"
+   ]
+  },
+  {
+   "job": 5,
+   "est_core_h": 34.65,
+   "est_wall_h": 8.66,
+   "max_row_h": 8.663,
+   "runs": [
+    "twin_proposed+sparse_ucb-w24_s13_10y",
+    "twin_proposed+sparse_ucb-w24_s14_10y",
+    "twin_proposed+sparse_ucb-w24_s15_10y",
+    "twin_proposed+sparse_ucb-w24_s1_10y"
+   ]
+  },
+  {
+   "job": 6,
+   "est_core_h": 34.65,
+   "est_wall_h": 8.66,
+   "max_row_h": 8.663,
+   "runs": [
+    "twin_proposed+sparse_ucb-w24_s2_10y",
+    "twin_proposed+sparse_ucb-w24_s3_10y",
+    "twin_proposed+sparse_ucb-w24_s4_10y",
+    "twin_proposed+sparse_ucb-w24_s5_10y"
+   ]
+  },
+  {
+   "job": 7,
+   "est_core_h": 34.65,
+   "est_wall_h": 8.66,
+   "max_row_h": 8.663,
+   "runs": [
+    "twin_proposed+sparse_ucb-w24_s6_10y",
+    "twin_proposed+sparse_ucb-w24_s7_10y",
+    "twin_proposed+sparse_ucb-w24_s8_10y",
+    "twin_proposed+sparse_ucb-w24_s9_10y"
+   ]
+  },
+  {
+   "job": 8,
+   "est_core_h": 33.56,
+   "est_wall_h": 8.39,
+   "max_row_h": 8.389,
+   "runs": [
+    "twin_proposed+sparse_qnipv-w24_s0_10y",
+    "twin_proposed+sparse_qnipv-w24_s10_10y",
+    "twin_proposed+sparse_qnipv-w24_s11_10y",
+    "twin_proposed+sparse_qnipv-w24_s12_10y"
+   ]
+  },
+  {
+   "job": 9,
+   "est_core_h": 33.56,
+   "est_wall_h": 8.39,
+   "max_row_h": 8.389,
+   "runs": [
+    "twin_proposed+sparse_qnipv-w24_s13_10y",
+    "twin_proposed+sparse_qnipv-w24_s14_10y",
+    "twin_proposed+sparse_qnipv-w24_s15_10y",
+    "twin_proposed+sparse_qnipv-w24_s1_10y"
+   ]
+  },
+  {
+   "job": 10,
+   "est_core_h": 33.56,
+   "est_wall_h": 8.39,
+   "max_row_h": 8.389,
+   "runs": [
+    "twin_proposed+sparse_qnipv-w24_s2_10y",
+    "twin_proposed+sparse_qnipv-w24_s3_10y",
+    "twin_proposed+sparse_qnipv-w24_s4_10y",
+    "twin_proposed+sparse_qnipv-w24_s5_10y"
+   ]
+  },
+  {
+   "job": 11,
+   "est_core_h": 33.56,
+   "est_wall_h": 8.39,
+   "max_row_h": 8.389,
+   "runs": [
     "twin_proposed+sparse_qnipv-w24_s6_10y",
+    "twin_proposed+sparse_qnipv-w24_s7_10y",
+    "twin_proposed+sparse_qnipv-w24_s8_10y",
+    "twin_proposed+sparse_qnipv-w24_s9_10y"
+   ]
+  },
+  {
+   "job": 12,
+   "est_core_h": 6.64,
+   "est_wall_h": 1.66,
+   "max_row_h": 0.097,
+   "runs": [
     "twin_proposed+heuristic_s0_10y",
     "twin_proposed+heuristic_s2_10y",
     "twin_proposed+heuristic_s4_10y",
@@ -82,66 +170,6 @@
     "twin_proposed+heuristic_s10_10y",
     "twin_proposed+heuristic_s12_10y",
     "twin_proposed+heuristic_s14_10y",
-    "twin_proposed+conventional_s0_10y",
-    "twin_proposed+conventional_s2_10y",
-    "twin_proposed+conventional_s4_10y",
-    "twin_proposed+conventional_s6_10y",
-    "twin_proposed+conventional_s8_10y",
-    "twin_proposed+conventional_s10_10y",
-    "twin_proposed+conventional_s12_10y",
-    "twin_proposed+conventional_s14_10y",
-    "twin_proposed+tiered_s0_10y",
-    "twin_proposed+tiered_s2_10y",
-    "twin_proposed+tiered_s4_10y",
-    "twin_proposed+tiered_s6_10y",
-    "twin_proposed+tiered_s8_10y",
-    "twin_proposed+tiered_s10_10y",
-    "twin_proposed+tiered_s12_10y",
-    "twin_proposed+tiered_s14_10y",
-    "twin_proposed+sobol_s0_10y",
-    "twin_proposed+sobol_s2_10y",
-    "twin_proposed+sobol_s4_10y",
-    "twin_proposed+sobol_s6_10y",
-    "twin_proposed+sobol_s8_10y",
-    "twin_proposed+sobol_s10_10y",
-    "twin_proposed+sobol_s12_10y",
-    "twin_proposed+sobol_s14_10y",
-    "twin_proposed+random_s0_10y",
-    "twin_proposed+random_s2_10y",
-    "twin_proposed+random_s4_10y",
-    "twin_proposed+random_s6_10y",
-    "twin_proposed+random_s8_10y",
-    "twin_proposed+random_s10_10y",
-    "twin_proposed+random_s12_10y",
-    "twin_proposed+random_s14_10y",
-    "twin_conventional+conventional_s0_10y",
-    "twin_conventional+conventional_s2_10y",
-    "twin_conventional+conventional_s4_10y",
-    "twin_conventional+conventional_s6_10y",
-    "twin_conventional+conventional_s8_10y",
-    "twin_conventional+conventional_s10_10y",
-    "twin_conventional+conventional_s12_10y",
-    "twin_conventional+conventional_s14_10y",
-    "twin_conventional+heuristic_s0_10y",
-    "twin_conventional+heuristic_s2_10y",
-    "twin_conventional+heuristic_s4_10y",
-    "twin_conventional+heuristic_s6_10y",
-    "twin_conventional+heuristic_s8_10y",
-    "twin_conventional+heuristic_s10_10y",
-    "twin_conventional+heuristic_s12_10y",
-    "twin_conventional+heuristic_s14_10y"
-   ]
-  },
-  {
-   "job": 5,
-   "est_core_h": 44.05,
-   "est_wall_h": 11.01,
-   "max_row_h": 11.841,
-   "runs": [
-    "twin_proposed+sparse_hybrid-w24_s5_10y",
-    "twin_proposed+sparse_hybrid-w24_s15_10y",
-    "twin_proposed+sparse_ucb-w24_s13_10y",
-    "twin_proposed+sparse_qnipv-w24_s7_10y",
     "twin_proposed+heuristic_s1_10y",
     "twin_proposed+heuristic_s3_10y",
     "twin_proposed+heuristic_s5_10y",
@@ -150,6 +178,14 @@
     "twin_proposed+heuristic_s11_10y",
     "twin_proposed+heuristic_s13_10y",
     "twin_proposed+heuristic_s15_10y",
+    "twin_proposed+conventional_s0_10y",
+    "twin_proposed+conventional_s2_10y",
+    "twin_proposed+conventional_s4_10y",
+    "twin_proposed+conventional_s6_10y",
+    "twin_proposed+conventional_s8_10y",
+    "twin_proposed+conventional_s10_10y",
+    "twin_proposed+conventional_s12_10y",
+    "twin_proposed+conventional_s14_10y",
     "twin_proposed+conventional_s1_10y",
     "twin_proposed+conventional_s3_10y",
     "twin_proposed+conventional_s5_10y",
@@ -158,6 +194,14 @@
     "twin_proposed+conventional_s11_10y",
     "twin_proposed+conventional_s13_10y",
     "twin_proposed+conventional_s15_10y",
+    "twin_proposed+tiered_s0_10y",
+    "twin_proposed+tiered_s2_10y",
+    "twin_proposed+tiered_s4_10y",
+    "twin_proposed+tiered_s6_10y",
+    "twin_proposed+tiered_s8_10y",
+    "twin_proposed+tiered_s10_10y",
+    "twin_proposed+tiered_s12_10y",
+    "twin_proposed+tiered_s14_10y",
     "twin_proposed+tiered_s1_10y",
     "twin_proposed+tiered_s3_10y",
     "twin_proposed+tiered_s5_10y",
@@ -166,6 +210,14 @@
     "twin_proposed+tiered_s11_10y",
     "twin_proposed+tiered_s13_10y",
     "twin_proposed+tiered_s15_10y",
+    "twin_proposed+sobol_s0_10y",
+    "twin_proposed+sobol_s2_10y",
+    "twin_proposed+sobol_s4_10y",
+    "twin_proposed+sobol_s6_10y",
+    "twin_proposed+sobol_s8_10y",
+    "twin_proposed+sobol_s10_10y",
+    "twin_proposed+sobol_s12_10y",
+    "twin_proposed+sobol_s14_10y",
     "twin_proposed+sobol_s1_10y",
     "twin_proposed+sobol_s3_10y",
     "twin_proposed+sobol_s5_10y",
@@ -174,6 +226,14 @@
     "twin_proposed+sobol_s11_10y",
     "twin_proposed+sobol_s13_10y",
     "twin_proposed+sobol_s15_10y",
+    "twin_proposed+random_s0_10y",
+    "twin_proposed+random_s2_10y",
+    "twin_proposed+random_s4_10y",
+    "twin_proposed+random_s6_10y",
+    "twin_proposed+random_s8_10y",
+    "twin_proposed+random_s10_10y",
+    "twin_proposed+random_s12_10y",
+    "twin_proposed+random_s14_10y",
     "twin_proposed+random_s1_10y",
     "twin_proposed+random_s3_10y",
     "twin_proposed+random_s5_10y",
@@ -182,6 +242,14 @@
     "twin_proposed+random_s11_10y",
     "twin_proposed+random_s13_10y",
     "twin_proposed+random_s15_10y",
+    "twin_conventional+conventional_s0_10y",
+    "twin_conventional+conventional_s2_10y",
+    "twin_conventional+conventional_s4_10y",
+    "twin_conventional+conventional_s6_10y",
+    "twin_conventional+conventional_s8_10y",
+    "twin_conventional+conventional_s10_10y",
+    "twin_conventional+conventional_s12_10y",
+    "twin_conventional+conventional_s14_10y",
     "twin_conventional+conventional_s1_10y",
     "twin_conventional+conventional_s3_10y",
     "twin_conventional+conventional_s5_10y",
@@ -190,6 +258,14 @@
     "twin_conventional+conventional_s11_10y",
     "twin_conventional+conventional_s13_10y",
     "twin_conventional+conventional_s15_10y",
+    "twin_conventional+heuristic_s0_10y",
+    "twin_conventional+heuristic_s2_10y",
+    "twin_conventional+heuristic_s4_10y",
+    "twin_conventional+heuristic_s6_10y",
+    "twin_conventional+heuristic_s8_10y",
+    "twin_conventional+heuristic_s10_10y",
+    "twin_conventional+heuristic_s12_10y",
+    "twin_conventional+heuristic_s14_10y",
     "twin_conventional+heuristic_s1_10y",
     "twin_conventional+heuristic_s3_10y",
     "twin_conventional+heuristic_s5_10y",
@@ -199,58 +275,10 @@
     "twin_conventional+heuristic_s13_10y",
     "twin_conventional+heuristic_s15_10y"
    ]
-  },
-  {
-   "job": 6,
-   "est_core_h": 46.22,
-   "est_wall_h": 11.55,
-   "max_row_h": 11.841,
-   "runs": [
-    "twin_proposed+sparse_hybrid-w24_s6_10y",
-    "twin_proposed+sparse_ucb-w24_s0_10y",
-    "twin_proposed+sparse_ucb-w24_s4_10y",
-    "twin_proposed+sparse_ucb-w24_s14_10y",
-    "twin_proposed+sparse_qnipv-w24_s10_10y"
-   ]
-  },
-  {
-   "job": 7,
-   "est_core_h": 46.22,
-   "est_wall_h": 11.55,
-   "max_row_h": 11.841,
-   "runs": [
-    "twin_proposed+sparse_hybrid-w24_s7_10y",
-    "twin_proposed+sparse_ucb-w24_s1_10y",
-    "twin_proposed+sparse_ucb-w24_s5_10y",
-    "twin_proposed+sparse_ucb-w24_s15_10y",
-    "twin_proposed+sparse_qnipv-w24_s11_10y"
-   ]
-  },
-  {
-   "job": 8,
-   "est_core_h": 45.95,
-   "est_wall_h": 11.49,
-   "max_row_h": 11.841,
-   "runs": [
-    "twin_proposed+sparse_hybrid-w24_s8_10y",
-    "twin_proposed+sparse_ucb-w24_s2_10y",
-    "twin_proposed+sparse_ucb-w24_s6_10y",
-    "twin_proposed+sparse_qnipv-w24_s0_10y",
-    "twin_proposed+sparse_qnipv-w24_s8_10y"
-   ]
-  },
-  {
-   "job": 9,
-   "est_core_h": 45.95,
-   "est_wall_h": 11.49,
-   "max_row_h": 11.841,
-   "runs": [
-    "twin_proposed+sparse_hybrid-w24_s9_10y",
-    "twin_proposed+sparse_ucb-w24_s3_10y",
-    "twin_proposed+sparse_ucb-w24_s7_10y",
-    "twin_proposed+sparse_qnipv-w24_s1_10y",
-    "twin_proposed+sparse_qnipv-w24_s9_10y"
-   ]
   }
- ]
+ ],
+ "long_rows_apart": {
+  "rows": 48,
+  "over_runner_h": 7.534
+ }
 }
