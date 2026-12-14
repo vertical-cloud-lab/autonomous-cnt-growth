@@ -60,6 +60,9 @@ DONE = re.compile(r"uploaded|upload complete|success|submitted|thank you|all don
 STRONG = re.compile(r"success|thank you|(have|has) been (uploaded|submitted|received|sent)|"
                     r"(were|was) (uploaded|submitted|received|sent)|you('ve| have)? (uploaded|submitted)|"
                     r"uploads? (is |are )?complete|upload complete|submitted", re.I)
+# an instruction shown while the upload runs ("Keep window open until you see a success message"), not a
+# confirmation: it names "success" and appears only after sending, so it must never count as one
+WAITING = re.compile(r"keep (this |the )?(window|page|tab) open|until you see|do not close|don't close", re.I)
 TERMS = re.compile(r"terms of service", re.I)
 FOLDER = re.compile(r"VCL ORC data", re.I)
 SEND = re.compile(r"^\s*(upload|submit|send)\s*$", re.I)
@@ -235,7 +238,7 @@ def upload(page, f: Path, a, on_pi: bool, steps: list, info: dict) -> None:
     steps.append("wait for the confirmation")
     left = (a.timeout_min or default_timeout_min(size)) * 60
     while left > 0:
-        new = [ln for ln in done_lines(page_text(page)) if ln not in before]
+        new = [ln for ln in done_lines(page_text(page)) if ln not in before and not WAITING.search(ln)]
         strong = [ln for ln in new if STRONG.search(ln)]
         if strong or (new and gone(go)):
             info["said"] = scrub((strong or new)[0])[:100]

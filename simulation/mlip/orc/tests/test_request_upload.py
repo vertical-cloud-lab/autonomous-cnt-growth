@@ -6,6 +6,8 @@
 - Box: Submit stays disabled until "I agree to Box's Terms of Service" is ticked; the uploader ticks that box (drawn
   over a hidden input, as component libraries do) and says so, leaves an unrelated checkbox alone, and still
   uploads when the page has no terms box; OneDrive: nothing is ticked, not even a terms box;
+- Box's "Keep window open until you see a success message", shown while the upload runs, never counts as the
+  confirmation (it names "success"): the uploader waits for the success line, and fails without one;
 - a page that never confirms, or shows only a file's "Uploaded" status while its button stays, fails (exit 1) and
   lists the form's controls without the link; an encrypted bundle (.age) or any other file is refused;
 - a 403 and a captcha page count as the service refusing the runner (exit 3), with no Pi rig running;
@@ -176,6 +178,13 @@ def main() -> int:
           rc == 1 and "wait for the confirmation" in out, out)
     check("box: the failure lists the form's controls, without the link",
           "the form:" in out and "checkbox" in out and not private(out), out)
+    got.clear()
+    rc, out = run(py, "box", base + "&box=1&keepopen=1", f)
+    check("box: 'Keep window open until you see a success message' is not the confirmation; the success line is",
+          rc == 0 and sent(f, data) and "Success!" in out and "Keep window" not in out, out)
+    rc, out = run(py, "box", base + "&box=1&keepopen=2", f)
+    check("box: that line alone, with no success line after it, is not a confirmation (exit 1)",
+          rc == 1 and "wait for the confirmation" in out, out)
     rc, out = run(py, "onedrive", base + "&noconfirm=1", f)
     check("no confirmation: exit 1, link not printed", rc == 1 and not private(out), out)
     for name, payload in (("prod1_j1a_01.tar.zst.age", b"x"), ("MANIFEST.csv", b"path,sha256\n"),
