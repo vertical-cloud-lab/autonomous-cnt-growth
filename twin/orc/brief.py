@@ -45,7 +45,7 @@ def cmd_plans() -> int:
     t = S.table()
     for order, tier, name, exps, what in ((0, 0, S.SMOKE_PLAN[0], S.SMOKE_PLAN[1], "smoke"),) + S.ORC_PLANS:
         d = t["plans"][name]
-        hours = 1.0 / S.ORC_FACTOR if name == S.SMOKE_PLAN[0] else d["time_h"] / S.ORC_FACTOR
+        hours = 1.0 / S.ORC_FACTOR if name == S.SMOKE_PLAN[0] else d["pack_h"] / S.ORC_FACTOR
         p = B.plan(list(exps), name, workers=S.JOB_CPUS, hours=round(hours, 3))
         print(f"{name}: {p['n_runs']} runs in {len(p['jobs'])} jobs, {p['est_core_h']} runner core-h, "
               f"too long: {len(p['too_long'])}; code tree {p['code_tree']}")
@@ -185,7 +185,7 @@ def cmd_render() -> int:
     dc = _dc()
     plans = {n: json.loads((B.PLANS / f"{n}.json").read_text()) for n in t["plans"] if (B.PLANS / f"{n}.json").exists()}
     t1, t2 = t["tiers"]["1"], t["tiers"]["2"]
-    long_name, long_d = max(((n, d) for n, d in t["plans"].items() if d["order"]), key=lambda kv: kv[1]["time_h"])
+    long_name, long_d = max(((n, d) for n, d in t["plans"].items() if d["tier"] == 1), key=lambda kv: kv[1]["time_h"])
     vals = dict(TOTAL_ORC_H=_n(t1["orc_core_h"]), TOTAL_RUNNER_H=_n(t1["runner_core_h"]),
                 TIER2_ORC_H=_n(t2["orc_core_h"]), WALL_25=_n(t1["wall_h_25"], 0 if t1["wall_h_25"] >= 10 else 1),
                 LONGEST_H=_n(t1["longest_row_orc_h"], 1), LONG_PLAN=f"`{long_name}`",
@@ -278,9 +278,19 @@ def cmd_render() -> int:
         "they overstate the work by up to about 1.5 times (kept as margin).",
         _orc_note(S) + " `TIME` covers a plan's longest row on ORC with a "
         "fifth to spare plus half an hour, so short plans get short jobs, which Slurm starts sooner and spreads "
-        "over more nodes. `MEM` covers four rows at their measured peak with a "
+        "over more nodes; a row whose horizon is more than three times the longest its arm was measured to (or "
+        "whose arm has no row) gets twice its estimate instead, since a row is atomic and one cut off at `TIME` is "
+        "lost whole. Jobs are still packed to the fifth-more budget, so the wider limit is slack, not room for more "
+        "rows. `MEM` covers four rows at their peak taken to the row's horizon (below) with a "
         "quarter to spare. If a later session measures a factor above 2, cut the decade plans again before "
         "submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).",
+        "- **Memory:** an exact-GP daily-plan row keeps what each of its fits leaves behind: 6.3 GB at day 120 "
+        "after 50 fits on the runner, and ORC's first calibration copy of the 200-day row passed 27 GB and was killed "
+        "at its 32 GB, while one plan alone stays near 4 GB at any data size. So `MEM` takes each row's peak to its "
+        f"horizon: about {_n(t['plans']['twin-window-1y']['peak_row_mb'] / 1024, 0)} GB "
+        f"a row at a year, and {_n(t['plans']['twin-gp-decade']['peak_row_mb'] / 1024, 0)} GB at ten years. Tier 2's "
+        "exact-GP decade therefore needs more than an m12 node's 512 GB a row, and can't run until child 4's exact-GP "
+        "code frees what a fit leaves; the sparse arms grow far less.",
         "- **What is least certain:** decade rows past the largest measured size (they end near "
         f"{_n(max((v.get('stripes_end') or 0) for v in t['arms'].values()))} stripes), and calibrations made on rows "
         f"of {_horizon(min(tw_h)) if tw_h else '?'} to {_horizon(max(tw_h)) if tw_h else '?'}. Rows record their CPU "

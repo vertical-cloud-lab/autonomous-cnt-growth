@@ -1,0 +1,108 @@
+{
+ "name": "twin-window-1y",
+ "experiments": [
+  "initial_twin_window"
+ ],
+ "n_runs": 60,
+ "est_core_h": 44.58,
+ "workers": 4,
+ "hours": 4.11,
+ "code_tree": "622b4eb1e1499b99",
+ "commit": "c28aa9ecb5e8a1b1bd11dbda72c7392857e90c97",
+ "made_utc": "2026-12-14T19:50:59Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 11.14,
+   "est_wall_h": 2.79,
+   "max_row_h": 2.265,
+   "runs": [
+    "twin_proposed+ucb-w24_s0_1y",
+    "twin_proposed+ucb-w24_s4_1y",
+    "twin_proposed+ucb-w24_s8_1y",
+    "twin_proposed+qnipv-w24_s0_1y",
+    "twin_proposed+qnipv-w24_s4_1y",
+    "twin_proposed+qnipv-w24_s8_1y",
+    "twin_proposed+sparse_qnipv-w24_s0_1y",
+    "twin_proposed+sparse_qnipv-w24_s4_1y",
+    "twin_proposed+sparse_qnipv-w24_s8_1y",
+    "twin_proposed+sparse_hybrid-w24_s0_1y",
+    "twin_proposed+sparse_hybrid-w24_s4_1y",
+    "twin_proposed+sparse_hybrid-w24_s8_1y",
+    "twin_proposed+sparse_ucb-w24_s0_1y",
+    "twin_proposed+sparse_ucb-w24_s4_1y",
+    "twin_proposed+sparse_ucb-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 1,
+   "est_core_h": 11.14,
+   "est_wall_h": 2.79,
+   "max_row_h": 2.265,
+   "runs": [
+    "twin_proposed+ucb-w24_s1_1y",
+    "twin_proposed+ucb-w24_s5_1y",
+    "twin_proposed+ucb-w24_s9_1y",
+    "twin_proposed+qnipv-w24_s1_1y",
+    "twin_proposed+qnipv-w24_s5_1y",
+    "twin_proposed+qnipv-w24_s9_1y",
+    "twin_proposed+sparse_qnipv-w24_s1_1y",
+    "twin_proposed+sparse_qnipv-w24_s5_1y",
+    "twin_proposed+sparse_qnipv-w24_s9_1y",
+    "twin_proposed+sparse_hybrid-w24_s1_1y",
+    "twin_proposed+sparse_hybrid-w24_s5_1y",
+    "twin_proposed+sparse_hybrid-w24_s9_1y",
+    "twin_proposed+sparse_ucb-w24_s1_1y",
+    "twin_proposed+sparse_ucb-w24_s5_1y",
+    "twin_proposed+sparse_ucb-w24_s9_1y"
+   ]
+  },
+  {
+   "job": 2,
+   "est_core_h": 11.14,
+   "est_wall_h": 2.79,
+   "max_row_h": 2.265,
+   "runs": [
+    "twin_proposed+ucb-w24_s2_1y",
+    "twin_proposed+ucb-w24_s6_1y",
+    "twin_proposed+ucb-w24_s10_1y",
+    "twin_proposed+qnipv-w24_s2_1y",
+    "twin_proposed+qnipv-w24_s6_1y",
+    "twin_proposed+qnipv-w24_s10_1y",
+    "twin_proposed+sparse_qnipv-w24_s2_1y",
+    "twin_proposed+sparse_qnipv-w24_s6_1y",
+    "twin_proposed+sparse_qnipv-w24_s10_1y",
+    "twin_proposed+sparse_hybrid-w24_s2_1y",
+    "twin_proposed+sparse_hybrid-w24_s6_1y",
+    "twin_proposed+sparse_hybrid-w24_s10_1y",
+    "twin_proposed+sparse_ucb-w24_s2_1y",
+    "twin_proposed+sparse_ucb-w24_s6_1y",
+    "twin_proposed+sparse_ucb-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 3,
+   "est_core_h": 11.14,
+   "est_wall_h": 2.79,
+   "max_row_h": 2.265,
+   "runs": [
+    "twin_proposed+ucb-w24_s3_1y",
+    "twin_proposed+ucb-w24_s7_1y",
+    "twin_proposed+ucb-w24_s11_1y",
+    "twin_proposed+qnipv-w24_s3_1y",
+    "twin_proposed+qnipv-w24_s7_1y",
+    "twin_proposed+qnipv-w24_s11_1y",
+    "twin_proposed+sparse_qnipv-w24_s3_1y",
+    "twin_proposed+sparse_qnipv-w24_s7_1y",
+    "twin_proposed+sparse_qnipv-w24_s11_1y",
+    "twin_proposed+sparse_hybrid-w24_s3_1y",
+    "twin_proposed+sparse_hybrid-w24_s7_1y",
+    "twin_proposed+sparse_hybrid-w24_s11_1y",
+    "twin_proposed+sparse_ucb-w24_s3_1y",
+    "twin_proposed+sparse_ucb-w24_s7_1y",
+    "twin_proposed+sparse_ucb-w24_s11_1y"
+   ]
+  }
+ ]
+}

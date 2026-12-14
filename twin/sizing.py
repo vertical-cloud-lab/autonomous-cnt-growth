@@ -545,13 +545,35 @@ SMOKE_PLAN = ("orc-smoke", ("tiny", "smoke_orc"))
 JOBS_AT_ONCE = 25
 
 
-def _plan_settings(longest_orc_h: float, peak_mb: float) -> dict:
-    """A plan's Slurm settings: TIME covers the longest row on ORC with a fifth more and half an hour, in whole hours;
-    MEM covers four rows at their peak with a quarter more, in 8 GB steps, at least 16 GB."""
-    h = max(1, math.ceil(longest_orc_h * 1.2 + 0.5))
+FAR_STRETCH = 3.0  # a row whose horizon is more than this many times its arm's measured horizon gets the wide margin
+
+
+def _stretch(c: dict) -> float:
+    """How far past its arm's measured horizon a row's estimate reaches (1 when the horizon was measured; infinite
+    for an arm sized from its decision cost alone, with no row of its own)."""
+    if c["engine"] != "twin":
+        return 1.0
+    m = (twin_estimate(c["arm"], c["years"]) or {}).get("measured_to_years") or 0.0
+    return max(1.0, c["years"] / m) if m else math.inf
+
+
+def _margin(c: dict) -> float:
+    """TIME's margin on a row: a fifth more, or twice the estimate when the row reaches past FAR_STRETCH times its
+    arm's measured horizon (a row is atomic, so a row cut off at TIME is lost whole)."""
+    return 2.0 if _stretch(c) > FAR_STRETCH else 1.2
+
+
+def _plan_settings(longest_orc_h: float, limit_orc_h: float, peak_mb: float) -> dict:
+    """A plan's Slurm settings. Jobs are packed to `pack_h`: the longest row on ORC with a fifth more and half an
+    hour, in whole hours (`hours_runner` is that in runner hours, what `twin.bench plan --hours` takes). TIME covers
+    the longest row with its margin (`_margin`, already applied in `limit_orc_h`) and half an hour, and never less
+    than `pack_h`, so a wider limit is slack, not room for more rows. MEM covers four rows at their peak with a
+    quarter more, in 8 GB steps, at least 16 GB."""
+    pack = max(1, math.ceil(longest_orc_h * 1.2 + 0.5))
+    h = max(pack, math.ceil(limit_orc_h + 0.5))
     time_s = f"{h // 24}-{h % 24:02d}:00:00" if h >= 24 else f"{h:02d}:00:00"
     mem = max(16, 8 * math.ceil(JOB_CPUS * (peak_mb or 1000.0) * 1.25 / 1024.0 / 8))
-    return dict(time_h=h, time=time_s, mem_gb=mem, hours_runner=round(h / ORC_FACTOR, 2))
+    return dict(time_h=h, time=time_s, pack_h=pack, mem_gb=mem, hours_runner=round(pack / ORC_FACTOR, 2))
 
 
 def plan_rows(experiments) -> list:
@@ -628,7 +650,8 @@ def table() -> dict:
         runner_h = sum(secs) / 3600.0
         longest = max(secs) / 3600.0 if secs else 0.0
         peak = max([_peak(c) for c, _ in pr] + [0.0])
-        st = _plan_settings(longest * ORC_FACTOR, peak)
+        limit_h = max([v * _margin(c) / 3600.0 for c, v in pr if v is not None] + [0.0])
+        st = _plan_settings(longest * ORC_FACTOR, limit_h * ORC_FACTOR, peak)
         by_arm = {}
         for c, v in pr:
             a = by_arm.setdefault(c["arm"], dict(rows=0, runner_core_h=0.0, row_runner_h=0.0))

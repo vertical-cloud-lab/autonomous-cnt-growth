@@ -1,0 +1,46 @@
+{
+ "factor": 0.73,
+ "rule": "the largest measured ratio (the safe side)",
+ "machines": [
+  {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "glibc": "glibc-2.34",
+   "where": "m12 (zen3)"
+  }
+ ],
+ "runner": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "gpcheck_s": 130.0
+ },
+ "session": {
+  "date": "2026-12-14",
+  "thread": "issue 72",
+  "run": "49308360949"
+ },
+ "measured": [
+  {
+   "kind": "gpcheck",
+   "job": "16376705",
+   "plan": "orc-smoke",
+   "orc_s": 95.3,
+   "runner_s": 130.0,
+   "ratio": 0.733
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16377300",
+   "plan": "orc-smoke",
+   "orc_s": 94.5,
+   "runner_s": 130.0,
+   "ratio": 0.727
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16377305",
+   "plan": "orc-calib",
+   "orc_s": 82.6,
+   "runner_s": 130.0,
+   "ratio": 0.635
+  }
+ ]
+}

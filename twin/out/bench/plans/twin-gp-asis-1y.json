@@ -1,0 +1,52 @@
+{
+ "name": "twin-gp-asis-1y",
+ "experiments": [
+  "initial_twin_gp"
+ ],
+ "n_runs": 12,
+ "est_core_h": 82.32,
+ "workers": 4,
+ "hours": 9.589,
+ "code_tree": "622b4eb1e1499b99",
+ "commit": "c28aa9ecb5e8a1b1bd11dbda72c7392857e90c97",
+ "made_utc": "2026-12-14T19:51:00Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 27.44,
+   "est_wall_h": 6.86,
+   "max_row_h": 6.86,
+   "runs": [
+    "twin_proposed+qnipv_s0_1y",
+    "twin_proposed+qnipv_s3_1y",
+    "twin_proposed+qnipv_s6_1y",
+    "twin_proposed+qnipv_s9_1y"
+   ]
+  },
+  {
+   "job": 1,
+   "est_core_h": 27.44,
+   "est_wall_h": 6.86,
+   "max_row_h": 6.86,
+   "runs": [
+    "twin_proposed+qnipv_s1_1y",
+    "twin_proposed+qnipv_s4_1y",
+    "twin_proposed+qnipv_s7_1y",
+    "twin_proposed+qnipv_s10_1y"
+   ]
+  },
+  {
+   "job": 2,
+   "est_core_h": 27.44,
+   "est_wall_h": 6.86,
+   "max_row_h": 6.86,
+   "runs": [
+    "twin_proposed+qnipv_s2_1y",
+    "twin_proposed+qnipv_s5_1y",
+    "twin_proposed+qnipv_s8_1y",
+    "twin_proposed+qnipv_s11_1y"
+   ]
+  }
+ ]
+}
