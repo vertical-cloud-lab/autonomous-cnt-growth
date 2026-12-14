@@ -7,13 +7,11 @@ comment with the ORC handle (the usual Claude handle with `-orc` added; named in
 run in the `byu-rc` environment, then give it the verification code when it asks.
 
 **Size:** tier 1 is about {{TOTAL_ORC_H}} ORC core-hours of CPU work, no GPUs ({{TOTAL_RUNNER_H}} on the runner's
-cores; ORC's cores are taken as 1.5 times slower until the smoke job measures it). Tier 2, which Sterling may add,
+cores; {{ORC_SPEED}}). Tier 2, which Sterling may add,
 is {{TIER2_ORC_H}} more. The table under "Expected hours" breaks it down. With 25 four-core jobs at once, tier 1 takes
-about {{WALL_25}} hours of wall time, set by its longest single row ({{LONGEST_H}} hours on ORC). Every number is an
-estimate from rows measured on the runner.
+about {{WALL_25}} hours of wall time, set by its longest single row ({{LONGEST_H}} hours on ORC). {{SIZE_BASIS}}
 
-**Why ORC:** {{WHY_ORC}}. The runner made the smoke rows and one seed of each arm that sizes the grid; the grid is
-this brief.
+**Why ORC:** {{WHY_ORC}}. {{WHO_MEASURED}}; the grid is this brief.
 
 **Sharing the session.** Two other briefs are waiting for ORC. They live on other threads, and each commits its
 results to its own branch:
@@ -51,7 +49,7 @@ the plan's commit.
    job may ask for with no QOS set: plan {{LONG_PLAN}} needs {{LONG_TIME}}. Rows are atomic, so a row longer than the
    limit never finishes and only burns its hours. If the limit is shorter than a plan's `TIME`, cut that plan again on
    the runner for the limit: `python -m twin.bench plan <its experiments> --name <plan> --workers 4 --hours <limit in
-   hours / 1.5>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
+   hours / {{ORC_FACTOR}}>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
    the rows left out. Also report the CPU models and features per partition (`sinfo -o "%P %f"`).
 1. **Setup** (login node; compute nodes have no internet): `bash $RUN_DIR/repo/twin/orc/orc.sh setup`. It builds
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the

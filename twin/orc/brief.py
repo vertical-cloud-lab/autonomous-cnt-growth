@@ -7,7 +7,8 @@
 
 Run ``python -m twin.bench size`` first (it writes sizing.json), and cut the plans only once the code is committed:
 a plan is fixed to the code tree it was cut for, and an ORC job refuses to run on any other (orc.sh submit).
-Everything here is simulated, and the hours are estimates from rows measured on the runner (twin/sizing.py).
+Everything here is simulated, and the hours are estimates from rows measured on the runner and on ORC, with ORC's
+measured factor (twin/out/bench/orc_factor.json; twin/sizing.py).
 """
 from __future__ import annotations
 
@@ -275,17 +276,17 @@ def cmd_render() -> int:
            "(Sobol for grid, qNIPV for the GP arms)" if c70_short else "")
         + ". The rows made on the AMD runner record wall seconds only, with three to six rows sharing four cores, so "
         "they overstate the work by up to about 1.5 times (kept as margin).",
-        f"- **ORC:** the runner's core-hours times {S.ORC_FACTOR}, a planning factor (m8's older Xeons and m12's Zen 3 "
-        "are slower per core). The smoke job's GP check measures it. `TIME` covers a plan's longest row on ORC with a "
+        _orc_note(S) + " `TIME` covers a plan's longest row on ORC with a "
         "fifth to spare plus half an hour, so short plans get short jobs, which Slurm starts sooner and spreads "
         "over more nodes. `MEM` covers four rows at their measured peak with a "
-        "quarter to spare. With a measured factor above 2, cut the decade plans again before submitting them "
-        f"(`python twin/orc/brief.py plans` with `ORC_FACTOR` set in `twin/sizing.py`).",
+        "quarter to spare. If a later session measures a factor above 2, cut the decade plans again before "
+        "submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).",
         "- **What is least certain:** decade rows past the largest measured size (they end near "
         f"{_n(max((v.get('stripes_end') or 0) for v in t['arms'].values()))} stripes), and calibrations made on rows "
         f"of {_horizon(min(tw_h)) if tw_h else '?'} to {_horizon(max(tw_h)) if tw_h else '?'}. Rows record their CPU "
         "seconds at every plan, so the first fetched decade rows resize the rest (`python -m twin.bench size`).",
     ]
+    vals.update(_orc_vals(S))
     vals["ROWS_TABLE"] = _rows_table(t)
     vals["HOURS_NOTES"] = "\n".join(notes)
     vals["DATA_MB"] = _n(_data_mb(t), 0)
@@ -317,6 +318,46 @@ def cmd_render() -> int:
     print(f"wrote {BRIEF.relative_to(ROOT)}: tier 1 {vals['TOTAL_ORC_H']} ORC core-h, tier 2 {vals['TIER2_ORC_H']}, "
           f"wall {vals['WALL_25']} h with 25 jobs, longest row {vals['LONGEST_H']} h; no placeholder left")
     return 0
+
+
+def _orc_note(S) -> str:
+    """The ORC factor's basis: measured (twin/out/bench/orc_factor.json) or the planning factor."""
+    o = S.ORC
+    if not o:
+        return (f"- **ORC:** the runner's core-hours times {S.ORC_FACTOR}, a planning factor (m8's older Xeons and "
+                "m12's Zen 3 are slower per core). The smoke job's GP check measures it.")
+    g = [m for m in o["measured"] if m["kind"] == "gpcheck"]
+    rows = [m for m in o["measured"] if m["kind"] == "row"]
+    parts = []
+    if g:
+        lo, hi = min(m["orc_s"] for m in g), max(m["orc_s"] for m in g)
+        parts.append(f"the GP check took {lo:.0f} to {hi:.0f} s in {len(g)} jobs, against {g[0]['runner_s']:.0f} s on "
+                     f"the runner ({min(m['ratio'] for m in g):.2f} to {max(m['ratio'] for m in g):.2f})")
+    for m in rows:
+        parts.append(f"{m['arm']} seed {m['seed']} took {m['orc_cpu_s']:,.0f} CPU-s to day {m['day']:.0f} against "
+                     f"{m['runner_cpu_s']:,.0f} on the runner ({m['ratio']:.2f}; {m['orc_results']} and "
+                     f"{m['runner_results']} results by then)")
+    return (f"- **ORC:** an ORC core takes {S.ORC_FACTOR:.2f} times the runner's time. This was measured on "
+            f"{_cpu_short(o['machines'][0]['cpu'])} nodes ({o['machines'][0].get('where', 'm12')}) in the ORC session "
+            f"of {o['session']['date']}: {'; '.join(parts)}. The sizes take the largest ratio (the safe side). Rows "
+            "made on ORC count at the seconds they took there.")
+
+
+def _orc_vals(S) -> dict:
+    """The template's words for the factor: measured or planning."""
+    o = S.ORC
+    f = f"{S.ORC_FACTOR:.2f}" if o else f"{S.ORC_FACTOR:g}"
+    if o:
+        speed = (f"ORC's cores take {f} times the runner's time, as measured in the ORC session of "
+                 f"{o['session']['date']}")
+        basis = ("Every number is an estimate from rows measured on the runner and on ORC "
+                 "(\"The rows the sizes rest on\").")
+        who = "The runner and the first ORC session made the smoke rows and the rows that size the grid"
+    else:
+        speed = f"ORC's cores are taken as {f} times slower until the smoke job measures it"
+        basis = "Every number is an estimate from rows measured on the runner."
+        who = "The runner made the smoke rows and one seed of each arm that sizes the grid"
+    return dict(ORC_FACTOR=f, ORC_SPEED=speed, SIZE_BASIS=basis, WHO_MEASURED=who)
 
 
 def _row_h(t: dict, arm: str, horizon: str) -> float:

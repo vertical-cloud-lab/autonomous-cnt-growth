@@ -21,10 +21,13 @@ and the scoring's CPU seconds (one exact-GP fit per report year).
   is a constant cost a day (exact GP at its caps of 600 fitted and 4,000 conditioned points), 1 a cost a day growing
   with the data (the parts that touch every tested stripe: the recommendation, local candidates, qLogNEI's
   baseline). Exponents are clipped to [0, 2]. The scoring adds one exact-GP fit per report year (measured).
-* *ORC*: the runner's core (an Intel Xeon 6975P-C under the portable pin since 2026-12-13; the first rows were made
-  on an AMD EPYC 9V45) against an ORC core is a planning factor, ``ORC_FACTOR`` = 1.5 (m8's older Xeons and m12's
-  zen3 are slower per core); the smoke job's GP check (130 s on the Intel runner, twin/out/checks/gpcheck_runner.json)
-  measures it, and ``orc.sh submit`` should be sized with the measured ratio.
+* *ORC*: an ORC core's time over the runner's core (an Intel Xeon 6975P-C under the portable pin since 2026-12-13;
+  the first rows were made on an AMD EPYC 9V45) is ``ORC_FACTOR``. It is measured, in twin/out/bench/orc_factor.json:
+  the ORC session's GP checks (130 s on the Intel runner, twin/out/checks/gpcheck_runner.json) and its calibration
+  rows against the runner's rows of the same arm, seed and day, taking the largest ratio (the safe side). Before any
+  ORC job had run it was a planning factor of 1.5 (``PLANNING_FACTOR``). Rows made on ORC (their ``env`` has ORC's
+  CPU model and glibc) are put into the runner's seconds by dividing by the factor, so the sizes give back exactly
+  the seconds ORC measured for them (``_rows``).
 * *GPU*: none. The models are small dense algebra (at most 4,000 conditioned points and 600 fitted, 256 to 1,280
   candidates, 128 Monte Carlo samples), one thread a row; and the replay is bit for bit only under the CPU pin. A
   GPU job would need its own determinism check (cuBLAS and TF32 paths) and would not shorten the grid, whose cost is
@@ -34,20 +37,71 @@ from __future__ import annotations
 
 import json
 import math
+import os
+from pathlib import Path
 
 YEAR_RUNS = 5854
 YEAR_D = 365.25
-ORC_FACTOR = 1.5                    # an ORC core's time over the runner's (planning; the smoke job measures it)
+PLANNING_FACTOR = 1.5               # an ORC core's time over the runner's, before ORC measured it
 JOB_CPUS = 4                        # twin/orc/twin_slices.sbatch: 4 rows at once a job
+
+
+def _orc_measured() -> dict | None:
+    """twin/out/bench/orc_factor.json (written from an ORC session's GP checks and calibration rows), or None."""
+    p = Path(os.environ.get("TWIN_BENCH_OUT", Path(__file__).resolve().parent / "out" / "bench")) / "orc_factor.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+ORC = _orc_measured()
+ORC_FACTOR = float(ORC["factor"]) if ORC else PLANNING_FACTOR   # an ORC core's time over the runner's
+
+
+def made_on_orc(r: dict) -> bool:
+    """Whether a row was made on ORC: its CPU model and glibc are those orc_factor.json measured (ORC's RHEL 9
+    nodes; the runners' Ubuntu has another glibc, and one runner type has the same AMD EPYC 7763)."""
+    if not ORC:
+        return False
+    e = r.get("env") or {}
+    return any(e.get("cpu") == m["cpu"] and e.get("glibc") == m["glibc"] for m in ORC.get("machines", []))
+
+
+_TIMES = ("total_s", "cpu_s", "sim_s", "sim_cpu_s", "score_s", "acquisition_s", "facility_wall_s")
+
+
+def _in_runner_seconds(r: dict) -> dict:
+    """A row with its seconds in the runner's: a row made on ORC has every time divided by ``ORC_FACTOR``, so that
+    the sizes (the runner's seconds times ``ORC_FACTOR``) give back the seconds it took on ORC."""
+    if not made_on_orc(r):
+        return r
+    t = dict(r.get("timing") or {})
+    for k in _TIMES:
+        if t.get(k) is not None:
+            t[k] = t[k] / ORC_FACTOR
+    if t.get("checkpoint_s"):
+        t["checkpoint_s"] = [[n, s / ORC_FACTOR] for n, s in t["checkpoint_s"]]
+    if t.get("decisions"):
+        t["decisions"] = [[d[0], d[1], d[2] / ORC_FACTOR, d[3] / ORC_FACTOR] + list(d[4:]) for d in t["decisions"]]
+    return dict(r, timing=t)
+
+
+_ROWS: dict | None = None
+
+
+def _rows() -> dict:
+    """Every committed row (``bench.rows``), read once, with the rows made on ORC in the runner's seconds."""
+    global _ROWS
+    if _ROWS is None:
+        from twin import bench as B
+        _ROWS = {k: _in_runner_seconds(r) for k, r in B.rows().items()}
+    return _ROWS
 
 
 # ------------------------------------------------------------------------------------------- campaign engine
 def _arm_curve(engine: str, arm: str):
     """(years, cumulative seconds) points of the arm's measured rows, averaged over its seeds at each point."""
-    from twin import bench as B
     pts = {}
     longest = 0.0
-    for r in B.rows().values():
+    for r in _rows().values():
         c = r["cfg"]
         if c["engine"] != engine or c["arm"] != arm:
             continue
@@ -125,8 +179,7 @@ def _rss(rows) -> float:
 
 # ------------------------------------------------------------------------------------------------------ twin
 def _twin_rows(arm: str) -> list:
-    from twin import bench as B
-    return [r for r in B.rows().values() if r["cfg"]["engine"] == "twin" and r["cfg"]["arm"] == arm
+    return [r for r in _rows().values() if r["cfg"]["engine"] == "twin" and r["cfg"]["arm"] == arm
             and (r.get("timing") or {}).get("decisions") is not None]
 
 
@@ -134,7 +187,7 @@ def _score_cost(case: str | None = None) -> float:
     """CPU seconds of one report year's scoring (median over twin rows with a report; the case's if it has some)."""
     from twin import bench as B
     v = {}
-    for r in B.rows().values():
+    for r in _rows().values():
         if r["cfg"]["engine"] != "twin":
             continue
         t = r.get("timing") or {}
@@ -478,7 +531,7 @@ def _plan_settings(longest_orc_h: float, peak_mb: float) -> dict:
 def plan_rows(experiments) -> list:
     """(config, runner seconds or None) of every run of the experiments without a committed row."""
     from twin import bench as B
-    have = B.rows()
+    have = _rows()
     out = []
     for n in experiments:
         for c in B.cfgs_of(n):
@@ -491,14 +544,13 @@ def _peak(c: dict) -> float:
     if c["engine"] == "twin":
         e = twin_estimate(c["arm"], c["years"])
         return (e or {}).get("maxrss_mb") or 0.0
-    from twin import bench as B
-    return _rss([r for r in B.rows().values() if r["cfg"]["engine"] == c["engine"] and r["cfg"]["arm"] == c["arm"]])
+    return _rss([r for r in _rows().values() if r["cfg"]["engine"] == c["engine"] and r["cfg"]["arm"] == c["arm"]])
 
 
 def table() -> dict:
     from twin import bench as B
-    out = dict(orc_factor=ORC_FACTOR, job_cpus=JOB_CPUS, jobs_at_once=JOBS_AT_ONCE, arms={}, grids={},
-               experiments={}, plans={}, tiers={})
+    out = dict(orc_factor=ORC_FACTOR, orc_factor_measured=bool(ORC), job_cpus=JOB_CPUS, jobs_at_once=JOBS_AT_ONCE,
+               arms={}, grids={}, experiments={}, plans={}, tiers={})
     for arm in B.TWIN_ARMS + B.TWIN_SPARSE_WINDOW + B.TWIN_GP_WINDOW:
         row = {}
         for y in (1.0, 2.0, 5.0, 10.0):
@@ -579,7 +631,7 @@ def table() -> dict:
             cs = B.cfgs_of(name)
         except Exception:
             continue
-        have = B.rows()
+        have = _rows()
         secs = [estimate(c) for c in cs]
         left = [sec for c, sec in zip(cs, secs) if B.run_id(c) not in have]
         known = [sec for sec in secs if sec is not None]
@@ -601,7 +653,10 @@ def write() -> str:
          "Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/runs/`) and the decision costs "
          "(`twin/out/bench/decision_cost*.json`); the model is in `twin/sizing.py` (`twin_estimate`). Everything is "
          "simulated. Hours are CPU core-hours (one thread a row); ORC hours are the runner's times "
-         f"{ORC_FACTOR} (a planning factor the smoke job's GP check replaces). No grid needs a GPU.", "",
+         + (f"{ORC_FACTOR}, ORC's factor measured on {ORC['machines'][0]['cpu']} nodes "
+            f"(`twin/out/bench/orc_factor.json`); rows made on ORC count at the seconds they took there."
+            if ORC else f"{ORC_FACTOR} (a planning factor the smoke job's GP check replaces).")
+         + " No grid needs a GPU.", "",
          "## The ORC plans (what twin/orc/BRIEF.md submits; rows already committed are left out)", "",
          "| Order | Tier | Plan | Rows | Runner core-h | ORC core-h | Longest row on ORC (h) | Wall with 25 jobs (h) "
          "| TIME | MEM | Peak a row (MB) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
