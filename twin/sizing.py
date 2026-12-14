@@ -177,6 +177,32 @@ def _rss(rows) -> float:
                + [0.0])
 
 
+BASE_RSS_MB = 400.0     # a twin row with a model-free policy (proposed+sobol: 320 to 400 MB)
+
+
+def _rss_at(rows, years: float) -> float:
+    """The largest own peak of the rows taken to ``years``. A model-based row keeps memory from every fit (measured
+    on ORC, 2026-12-14: exact-GP qNIPV with the daily plan held 6.3 GB at day 120 after 50 fits and passed 25 GB by
+    about day 180, while one plan alone peaks at 4 GB at any data size, decision_cost.json), so past a row's horizon
+    its peak grows by the memory a fit left behind (its peak above a model-free row's, over its fits) times the fits
+    still to come at the row's rate of fits a day. Rows without fits keep their peak."""
+    best = 0.0
+    for r in rows:
+        if r["run_id"] in _inherited():
+            continue
+        t = r.get("timing") or {}
+        m, fits = t.get("maxrss_mb") or 0.0, t.get("n_fits") or 0
+        if not m:
+            continue
+        if fits and t.get("decisions"):
+            _, ready, end = _row_curve(r)
+            D = years * YEAR_D
+            if D > end + 1e-6 and end > ready:
+                m += max(m - BASE_RSS_MB, 0.0) / fits * fits / (end - ready) * (D - end)
+        best = max(best, m)
+    return best
+
+
 # ------------------------------------------------------------------------------------------------------ twin
 def _twin_rows(arm: str) -> list:
     return [r for r in _rows().values() if r["cfg"]["engine"] == "twin" and r["cfg"]["arm"] == arm
@@ -273,7 +299,7 @@ def _power_estimate(arm: str, years: float, rs: list) -> dict:
     exps = [_power_fit(*_row_curve(r))[1] for r in use]
     n_rep = sum(1 for y in B.REPORT_YEARS if y <= years + 1e-9)
     score = n_rep * _score_cost(arm.split("+")[0])
-    rss = _rss(use)
+    rss = _rss_at(use, years)
     return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=any(e[1] for e in ests),
                 measured_to_years=round(longest, 3), n_rows=len(use), exponent=round(sum(exps) / len(exps), 2),
                 maxrss_mb=rss or None, calib=None, source="rows (own power law)" if any(e[1] for e in ests)
@@ -360,7 +386,7 @@ def twin_estimate(arm: str, years: float) -> dict | None:
         H = max(r["cfg"]["years"] for r in rs)
         use = [r for r in rs if r["cfg"]["years"] >= H - 1e-9]
         meas = sum(max(r["timing"]["sim_cpu_s"] - _base_at(H * YEAR_D), 0.0) for r in use) / len(use)
-        rss = _rss(use)
+        rss = _rss_at(use, years)
         if years <= H + 1e-9:
             sim = sum(_twin_row_estimate(r, years)[0] for r in use) / len(use)
             return dict(cpu_s=sim + score, sim_cpu_s=sim, score_cpu_s=score, extrapolated=False,
