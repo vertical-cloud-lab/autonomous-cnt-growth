@@ -1,24 +1,24 @@
 {
- "orc_factor": 0.73,
+ "orc_factor": 1.33,
  "orc_factor_measured": true,
  "job_cpus": 4,
  "jobs_at_once": 25,
  "arms": {
   "twin:proposed+random": {
    "1y": {
-    "cpu_h": 0.0083,
+    "cpu_h": 0.0124,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0171,
+    "cpu_h": 0.0255,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 0.0329,
+    "cpu_h": 0.0454,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 0.0575,
+    "cpu_h": 0.0742,
     "extrapolated": true
    },
    "measured_to_years": 1.0,
@@ -34,19 +34,19 @@
   },
   "twin:proposed+sobol": {
    "1y": {
-    "cpu_h": 0.0085,
+    "cpu_h": 0.0126,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0176,
+    "cpu_h": 0.026,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 0.0351,
+    "cpu_h": 0.0476,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 0.0635,
+    "cpu_h": 0.0802,
     "extrapolated": true
    },
    "measured_to_years": 1.0,
@@ -62,19 +62,19 @@
   },
   "twin:proposed+heuristic": {
    "1y": {
-    "cpu_h": 0.0082,
+    "cpu_h": 0.0124,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0182,
+    "cpu_h": 0.0265,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 0.0432,
+    "cpu_h": 0.0557,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 0.0967,
+    "cpu_h": 0.1134,
     "extrapolated": true
    },
    "measured_to_years": 1.0,
@@ -90,19 +90,19 @@
   },
   "twin:proposed+tiered": {
    "1y": {
-    "cpu_h": 0.0082,
+    "cpu_h": 0.0124,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0173,
+    "cpu_h": 0.0256,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 0.0356,
+    "cpu_h": 0.0481,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 0.0677,
+    "cpu_h": 0.0844,
     "extrapolated": true
    },
    "measured_to_years": 1.0,
@@ -118,19 +118,19 @@
   },
   "twin:proposed+conventional": {
    "1y": {
-    "cpu_h": 0.0087,
+    "cpu_h": 0.0129,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0189,
+    "cpu_h": 0.0273,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 0.0425,
+    "cpu_h": 0.0551,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 0.0874,
+    "cpu_h": 0.1041,
     "extrapolated": true
    },
    "measured_to_years": 1.0,
@@ -146,27 +146,27 @@
   },
   "twin:proposed+qnipv": {
    "1y": {
-    "cpu_h": 6.8602,
+    "cpu_h": 3.7718,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 16.6993,
+    "cpu_h": 9.1784,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 46.1132,
+    "cpu_h": 25.3276,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 95.1191,
+    "cpu_h": 52.2289,
     "extrapolated": true
    },
    "measured_to_years": 0.287,
    "exponent": 0.0,
    "maxrss_mb": 1529756.465419901,
    "n_rows": 1,
-   "calib": 0.525,
-   "source": "rows to 105 d, then decision_cost x 0.53",
+   "calib": 0.288,
+   "source": "rows to 105 d, then decision_cost x 0.29",
    "stripes_end": 158596,
    "cost_per_decision_end_s": 12.7,
    "measured_to_stripes": 28989,
@@ -390,103 +390,103 @@
   },
   "twin:proposed+sparse_qnipv-w24": {
    "1y": {
-    "cpu_h": 0.1796,
-    "extrapolated": true
+    "cpu_h": 0.0405,
+    "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.5425,
-    "extrapolated": true
+    "cpu_h": 0.0833,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 2.4951,
-    "extrapolated": true
+    "cpu_h": 0.2118,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 8.3889,
-    "extrapolated": true
+    "cpu_h": 0.4965,
+    "extrapolated": false
    },
-   "measured_to_years": 0.329,
+   "measured_to_years": 10.0,
    "exponent": 0.72,
-   "maxrss_mb": 16201.12992056487,
-   "n_rows": 2,
-   "calib": 0.302,
-   "source": "rows to 120 d, then decision_cost x 0.30",
-   "stripes_end": 158899,
-   "cost_per_decision_end_s": 26.8,
-   "measured_to_stripes": 87123,
-   "decisions": 6314
+   "maxrss_mb": 13136.9,
+   "n_rows": 16,
+   "calib": null,
+   "source": "rows",
+   "stripes_end": null,
+   "cost_per_decision_end_s": null,
+   "measured_to_stripes": null,
+   "decisions": null
   },
   "twin:proposed+sparse_ucb-w24": {
    "1y": {
-    "cpu_h": 0.1244,
-    "extrapolated": true
+    "cpu_h": 0.0376,
+    "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.3784,
-    "extrapolated": true
+    "cpu_h": 0.0752,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 2.1018,
-    "extrapolated": true
+    "cpu_h": 0.1882,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 8.663,
-    "extrapolated": true
+    "cpu_h": 0.438,
+    "extrapolated": false
    },
-   "measured_to_years": 0.329,
+   "measured_to_years": 10.0,
    "exponent": 1.04,
-   "maxrss_mb": 10693.067569420637,
-   "n_rows": 1,
-   "calib": 0.21,
-   "source": "rows to 120 d, then decision_cost x 0.21",
-   "stripes_end": 158899,
-   "cost_per_decision_end_s": 47.12,
-   "measured_to_stripes": 87123,
-   "decisions": 6314
+   "maxrss_mb": 19817.8,
+   "n_rows": 16,
+   "calib": null,
+   "source": "rows",
+   "stripes_end": null,
+   "cost_per_decision_end_s": null,
+   "measured_to_stripes": null,
+   "decisions": null
   },
   "twin:proposed+sparse_hybrid-w24": {
    "1y": {
-    "cpu_h": 0.1471,
-    "extrapolated": true
+    "cpu_h": 0.0418,
+    "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.4457,
-    "extrapolated": true
+    "cpu_h": 0.0813,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 2.6667,
-    "extrapolated": true
+    "cpu_h": 0.2069,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 11.8414,
-    "extrapolated": true
+    "cpu_h": 0.4705,
+    "extrapolated": false
    },
-   "measured_to_years": 0.329,
+   "measured_to_years": 10.0,
    "exponent": 1.17,
-   "maxrss_mb": 9496.48320191978,
-   "n_rows": 1,
-   "calib": 0.25,
-   "source": "rows to 120 d, then decision_cost x 0.25",
-   "stripes_end": 158899,
-   "cost_per_decision_end_s": 57.37,
-   "measured_to_stripes": 87123,
-   "decisions": 6314
+   "maxrss_mb": 19134.1,
+   "n_rows": 16,
+   "calib": null,
+   "source": "rows",
+   "stripes_end": null,
+   "cost_per_decision_end_s": null,
+   "measured_to_stripes": null,
+   "decisions": null
   },
   "twin:proposed+qnipv-w24": {
    "1y": {
-    "cpu_h": 0.9987,
+    "cpu_h": 1.0029,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 2.2931,
+    "cpu_h": 2.3015,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 6.2548,
+    "cpu_h": 6.2674,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 13.1995,
+    "cpu_h": 13.2162,
     "extrapolated": true
    },
    "measured_to_years": 0.329,
@@ -502,19 +502,19 @@
   },
   "twin:proposed+ucb-w24": {
    "1y": {
-    "cpu_h": 2.2651,
+    "cpu_h": 2.2693,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 6.1024,
+    "cpu_h": 6.1108,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 22.298,
+    "cpu_h": 22.3105,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 62.4711,
+    "cpu_h": 62.4878,
     "extrapolated": true
    },
    "measured_to_years": 0.0,
@@ -530,19 +530,19 @@
   },
   "c70:sobol": {
    "1y": {
-    "cpu_h": 0.0361,
+    "cpu_h": 0.025,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.047,
+    "cpu_h": 0.0322,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0693,
+    "cpu_h": 0.0487,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.116,
+    "cpu_h": 0.079,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -553,18 +553,18 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0538,
-    "extrapolated": true
+    "cpu_h": 0.0334,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0794,
-    "extrapolated": true
+    "cpu_h": 0.0495,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1328,
-    "extrapolated": true
+    "cpu_h": 0.0767,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0
+   "measured_to_years": 10.0
   },
   "c70:qnipv": {
    "1y": {
@@ -572,34 +572,34 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.1009,
+    "cpu_h": 0.0817,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.137,
+    "cpu_h": 0.1107,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.2082,
+    "cpu_h": 0.1626,
     "extrapolated": false
    },
    "measured_to_years": 10.0
   },
   "c70:qnipv_cost": {
    "1y": {
-    "cpu_h": 0.0688,
+    "cpu_h": 0.0571,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.103,
+    "cpu_h": 0.0966,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1446,
+    "cpu_h": 0.1339,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.2229,
+    "cpu_h": 0.1997,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -610,18 +610,18 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0851,
-    "extrapolated": true
+    "cpu_h": 0.076,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1156,
-    "extrapolated": true
+    "cpu_h": 0.1122,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1755,
-    "extrapolated": true
+    "cpu_h": 0.1687,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0
+   "measured_to_years": 10.0
   },
   "c70:ei": {
    "1y": {
@@ -629,18 +629,18 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0833,
-    "extrapolated": true
+    "cpu_h": 0.0758,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1132,
-    "extrapolated": true
+    "cpu_h": 0.1121,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.172,
-    "extrapolated": true
+    "cpu_h": 0.1698,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0
+   "measured_to_years": 10.0
   },
   "c70:hybrid": {
    "1y": {
@@ -648,18 +648,18 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0621,
-    "extrapolated": true
+    "cpu_h": 0.0695,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0844,
-    "extrapolated": true
+    "cpu_h": 0.1022,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1282,
-    "extrapolated": true
+    "cpu_h": 0.1564,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0
+   "measured_to_years": 10.0
   }
  },
  "grids": {
@@ -671,22 +671,22 @@
     1.0
    ],
    "rows": 60,
-   "runner_core_h": 44.6,
-   "orc_core_h": 32.5,
+   "runner_core_h": 40.7,
+   "orc_core_h": 54.1,
    "gpu_h": 0,
-   "longest_row_orc_h": 1.65,
+   "longest_row_orc_h": 3.02,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+sparse_qnipv-w24": 2.16,
-    "proposed+sparse_ucb-w24": 1.49,
-    "proposed+sparse_hybrid-w24": 1.77,
-    "proposed+qnipv-w24": 11.98,
-    "proposed+ucb-w24": 27.18
+    "proposed+sparse_qnipv-w24": 0.49,
+    "proposed+sparse_ucb-w24": 0.45,
+    "proposed+sparse_hybrid-w24": 0.5,
+    "proposed+qnipv-w24": 12.03,
+    "proposed+ucb-w24": 27.23
    },
    "wall_h_with_jobs": {
-    "10": 1.7,
-    "25": 1.7,
-    "50": 1.7
+    "10": 3.0,
+    "25": 3.0,
+    "50": 3.0
    }
   },
   "initial_twin_gp_orc": {
@@ -697,13 +697,13 @@
     1.0
    ],
    "rows": 12,
-   "runner_core_h": 82.3,
-   "orc_core_h": 60.1,
+   "runner_core_h": 45.3,
+   "orc_core_h": 60.2,
    "gpu_h": 0,
-   "longest_row_orc_h": 5.01,
+   "longest_row_orc_h": 5.02,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 82.32
+    "proposed+qnipv": 45.26
    },
    "wall_h_with_jobs": {
     "10": 5.0,
@@ -719,24 +719,24 @@
     10.0
    ],
    "rows": 112,
-   "runner_core_h": 18.5,
-   "orc_core_h": 13.5,
+   "runner_core_h": 16.2,
+   "orc_core_h": 21.6,
    "gpu_h": 0,
-   "longest_row_orc_h": 0.16,
+   "longest_row_orc_h": 0.27,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "sobol": 1.86,
-    "grid": 2.13,
-    "qnipv": 3.33,
-    "qnipv_cost": 3.57,
-    "ucb": 2.81,
-    "ei": 2.75,
-    "hybrid": 2.05
+    "sobol": 1.26,
+    "grid": 1.23,
+    "qnipv": 2.6,
+    "qnipv_cost": 3.19,
+    "ucb": 2.7,
+    "ei": 2.72,
+    "hybrid": 2.5
    },
    "wall_h_with_jobs": {
-    "10": 0.3,
-    "25": 0.2,
-    "50": 0.2
+    "10": 0.5,
+    "25": 0.3,
+    "50": 0.3
    }
   },
   "full_twin_10y": {
@@ -747,27 +747,27 @@
     10.0
    ],
    "rows": 160,
-   "runner_core_h": 468.9,
-   "orc_core_h": 342.3,
+   "runner_core_h": 30.5,
+   "orc_core_h": 40.5,
    "gpu_h": 0,
-   "longest_row_orc_h": 8.64,
+   "longest_row_orc_h": 0.66,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+random": 0.92,
-    "proposed+sobol": 1.02,
-    "proposed+heuristic": 1.55,
-    "proposed+tiered": 1.08,
-    "proposed+conventional": 1.4,
+    "proposed+random": 1.19,
+    "proposed+sobol": 1.28,
+    "proposed+heuristic": 1.81,
+    "proposed+tiered": 1.35,
+    "proposed+conventional": 1.67,
     "conventional+conventional": 0.34,
     "conventional+heuristic": 0.33,
-    "proposed+sparse_qnipv-w24": 134.22,
-    "proposed+sparse_ucb-w24": 138.61,
-    "proposed+sparse_hybrid-w24": 189.46
+    "proposed+sparse_qnipv-w24": 7.94,
+    "proposed+sparse_ucb-w24": 7.01,
+    "proposed+sparse_hybrid-w24": 7.53
    },
    "wall_h_with_jobs": {
-    "10": 8.6,
-    "25": 8.6,
-    "50": 8.6
+    "10": 1.0,
+    "25": 0.7,
+    "50": 0.7
    }
   },
   "window_gp_10y": {
@@ -778,19 +778,19 @@
     10.0
    ],
    "rows": 32,
-   "runner_core_h": 1210.7,
-   "orc_core_h": 883.8,
+   "runner_core_h": 1211.3,
+   "orc_core_h": 1611.0,
    "gpu_h": 0,
-   "longest_row_orc_h": 45.6,
+   "longest_row_orc_h": 83.11,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv-w24": 211.19,
-    "proposed+ucb-w24": 999.54
+    "proposed+qnipv-w24": 211.46,
+    "proposed+ucb-w24": 999.81
    },
    "wall_h_with_jobs": {
-    "10": 45.6,
-    "25": 45.6,
-    "50": 45.6
+    "10": 83.1,
+    "25": 83.1,
+    "50": 83.1
    }
   },
   "full_c70_5y": {
@@ -801,24 +801,24 @@
     5.0
    ],
    "rows": 112,
-   "runner_core_h": 11.9,
-   "orc_core_h": 8.7,
+   "runner_core_h": 10.7,
+   "orc_core_h": 14.2,
    "gpu_h": 0,
-   "longest_row_orc_h": 0.11,
+   "longest_row_orc_h": 0.18,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "sobol": 1.11,
-    "grid": 1.27,
-    "qnipv": 2.19,
-    "qnipv_cost": 2.31,
-    "ucb": 1.85,
-    "ei": 1.81,
-    "hybrid": 1.35
+    "sobol": 0.78,
+    "grid": 0.79,
+    "qnipv": 1.77,
+    "qnipv_cost": 2.14,
+    "ucb": 1.8,
+    "ei": 1.79,
+    "hybrid": 1.64
    },
    "wall_h_with_jobs": {
-    "10": 0.2,
-    "25": 0.1,
-    "50": 0.1
+    "10": 0.4,
+    "25": 0.2,
+    "50": 0.2
    }
   },
   "full_twin_5y": {
@@ -829,27 +829,27 @@
     5.0
    ],
    "rows": 160,
-   "runner_core_h": 119.7,
-   "orc_core_h": 87.4,
+   "runner_core_h": 14.2,
+   "orc_core_h": 18.9,
    "gpu_h": 0,
-   "longest_row_orc_h": 1.95,
+   "longest_row_orc_h": 0.28,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+random": 0.53,
-    "proposed+sobol": 0.56,
-    "proposed+heuristic": 0.69,
-    "proposed+tiered": 0.57,
-    "proposed+conventional": 0.68,
+    "proposed+random": 0.73,
+    "proposed+sobol": 0.76,
+    "proposed+heuristic": 0.89,
+    "proposed+tiered": 0.77,
+    "proposed+conventional": 0.88,
     "conventional+conventional": 0.23,
     "conventional+heuristic": 0.23,
-    "proposed+sparse_qnipv-w24": 39.92,
-    "proposed+sparse_ucb-w24": 33.63,
-    "proposed+sparse_hybrid-w24": 42.67
+    "proposed+sparse_qnipv-w24": 3.39,
+    "proposed+sparse_ucb-w24": 3.01,
+    "proposed+sparse_hybrid-w24": 3.31
    },
    "wall_h_with_jobs": {
-    "10": 2.2,
-    "25": 1.9,
-    "50": 1.9
+    "10": 0.5,
+    "25": 0.3,
+    "50": 0.3
    }
   },
   "window_gp_5y": {
@@ -860,19 +860,19 @@
     5.0
    ],
    "rows": 32,
-   "runner_core_h": 456.8,
-   "orc_core_h": 333.5,
+   "runner_core_h": 457.2,
+   "orc_core_h": 608.1,
    "gpu_h": 0,
-   "longest_row_orc_h": 16.28,
+   "longest_row_orc_h": 29.67,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv-w24": 100.08,
-    "proposed+ucb-w24": 356.77
+    "proposed+qnipv-w24": 100.28,
+    "proposed+ucb-w24": 356.97
    },
    "wall_h_with_jobs": {
-    "10": 16.3,
-    "25": 16.3,
-    "50": 16.3
+    "10": 29.7,
+    "25": 29.7,
+    "50": 29.7
    }
   },
   "sparse_1y_as_written": {
@@ -931,10 +931,10 @@
     1.0
    ],
    "rows": 96,
-   "runner_core_h": 82.3,
-   "orc_core_h": 60.1,
+   "runner_core_h": 45.3,
+   "orc_core_h": 60.2,
    "gpu_h": 0,
-   "longest_row_orc_h": 5.01,
+   "longest_row_orc_h": 5.02,
    "arms_without_rows": [
     "proposed+qlognei",
     "proposed+ucb",
@@ -945,7 +945,7 @@
     "conventional+nipv_then_lognei"
    ],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 82.32
+    "proposed+qnipv": 45.26
    },
    "wall_h_with_jobs": {
     "10": 5.0,
@@ -961,10 +961,10 @@
     10.0
    ],
    "rows": 128,
-   "runner_core_h": 1521.9,
-   "orc_core_h": 1111.0,
+   "runner_core_h": 835.7,
+   "orc_core_h": 1111.4,
    "gpu_h": 0,
-   "longest_row_orc_h": 69.44,
+   "longest_row_orc_h": 69.46,
    "arms_without_rows": [
     "proposed+qlognei",
     "proposed+ucb",
@@ -975,12 +975,12 @@
     "conventional+nipv_then_lognei"
    ],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 1521.91
+    "proposed+qnipv": 835.66
    },
    "wall_h_with_jobs": {
-    "10": 69.4,
-    "25": 69.4,
-    "50": 69.4
+    "10": 69.5,
+    "25": 69.5,
+    "50": 69.5
    }
   }
  },
@@ -990,7 +990,7 @@
    "rows": 84,
    "rows_made": 38,
    "years": 1.0,
-   "runner_core_h": 4.77,
+   "runner_core_h": 4.5,
    "rows_without_estimate": 0
   },
   "initial_twin": {
@@ -998,15 +998,15 @@
    "rows": 84,
    "rows_made": 7,
    "years": 1.0,
-   "runner_core_h": 0.61,
+   "runner_core_h": 0.86,
    "rows_without_estimate": 0
   },
   "initial_twin_window": {
    "engine": "twin",
    "rows": 60,
-   "rows_made": 0,
+   "rows_made": 36,
    "years": 1.0,
-   "runner_core_h": 44.58,
+   "runner_core_h": 40.71,
    "rows_without_estimate": 0
   },
   "initial_twin_gp": {
@@ -1014,7 +1014,7 @@
    "rows": 12,
    "rows_made": 0,
    "years": 1.0,
-   "runner_core_h": 82.32,
+   "runner_core_h": 45.26,
    "rows_without_estimate": 0
   },
   "tiny_twin": {
@@ -1030,7 +1030,7 @@
    "rows": 3,
    "rows_made": 2,
    "years": 0.3285,
-   "runner_core_h": 0.17,
+   "runner_core_h": 0.16,
    "rows_without_estimate": 0
   },
   "smoke_orc": {
@@ -1054,23 +1054,23 @@
    "rows": 1,
    "rows_made": 1,
    "years": 0.2875,
-   "runner_core_h": 0.19,
+   "runner_core_h": 0.1,
    "rows_without_estimate": 0
   },
   "full": {
    "engine": "campaign70",
    "rows": 112,
-   "rows_made": 3,
+   "rows_made": 109,
    "years": 10.0,
-   "runner_core_h": 18.49,
+   "runner_core_h": 16.2,
    "rows_without_estimate": 0
   },
   "full_twin": {
    "engine": "twin",
    "rows": 160,
-   "rows_made": 0,
+   "rows_made": 48,
    "years": 10.0,
-   "runner_core_h": 468.93,
+   "runner_core_h": 30.46,
    "rows_without_estimate": 0
   },
   "full_twin_gp": {
@@ -1078,7 +1078,7 @@
    "rows": 32,
    "rows_made": 0,
    "years": 10.0,
-   "runner_core_h": 1210.73,
+   "runner_core_h": 1211.27,
    "rows_without_estimate": 0
   },
   "gpcheck": {
@@ -1094,7 +1094,7 @@
    "rows": 2,
    "rows_made": 2,
    "years": 0.1367,
-   "runner_core_h": 0.05,
+   "runner_core_h": 0.04,
    "rows_without_estimate": 0
   },
   "tiny": {
@@ -1102,15 +1102,15 @@
    "rows": 4,
    "rows_made": 4,
    "years": 0.0102,
-   "runner_core_h": 0.03,
+   "runner_core_h": 0.02,
    "rows_without_estimate": 0
   },
   "scaling": {
    "engine": "campaign70",
    "rows": 7,
-   "rows_made": 3,
+   "rows_made": 7,
    "years": 10.0,
-   "runner_core_h": 1.16,
+   "runner_core_h": 1.01,
    "rows_without_estimate": 0
   }
  },
@@ -1128,7 +1128,7 @@
    "runner_core_h": 0.1,
    "orc_core_h": 0.1,
    "longest_row_runner_h": 0.1,
-   "longest_row_orc_h": 0.07,
+   "longest_row_orc_h": 0.13,
    "peak_row_mb": 6320,
    "wall_h_25": 0.1,
    "by_arm": {
@@ -1142,7 +1142,7 @@
    "time": "02:00:00",
    "pack_h": 1,
    "mem_gb": 32,
-   "hours_runner": 1.37
+   "hours_runner": 0.75
   },
   "twin-window-1y": {
    "order": 1,
@@ -1151,46 +1151,31 @@
     "initial_twin_window"
    ],
    "what": "the model-based arms with child 4's daily plan (three sparse GPs, qNIPV and UCB), one year, 12 seeds",
-   "rows": 60,
+   "rows": 24,
    "rows_without_estimate": 0,
-   "runner_core_h": 44.58,
-   "orc_core_h": 32.5,
+   "runner_core_h": 39.27,
+   "orc_core_h": 52.2,
    "longest_row_runner_h": 2.27,
-   "longest_row_orc_h": 1.65,
+   "longest_row_orc_h": 3.02,
    "peak_row_mb": 56090,
-   "wall_h_25": 1.7,
+   "wall_h_25": 3.0,
    "by_arm": {
-    "proposed+sparse_qnipv-w24": {
-     "rows": 12,
-     "runner_core_h": 2.16,
-     "row_runner_h": 0.18
-    },
-    "proposed+sparse_ucb-w24": {
-     "rows": 12,
-     "runner_core_h": 1.488,
-     "row_runner_h": 0.124
-    },
-    "proposed+sparse_hybrid-w24": {
-     "rows": 12,
-     "runner_core_h": 1.764,
-     "row_runner_h": 0.147
-    },
     "proposed+qnipv-w24": {
      "rows": 12,
-     "runner_core_h": 11.988,
-     "row_runner_h": 0.999
+     "runner_core_h": 12.036,
+     "row_runner_h": 1.003
     },
     "proposed+ucb-w24": {
      "rows": 12,
-     "runner_core_h": 27.18,
-     "row_runner_h": 2.265
+     "runner_core_h": 27.228,
+     "row_runner_h": 2.269
     }
    },
-   "time_h": 5,
-   "time": "05:00:00",
-   "pack_h": 3,
+   "time_h": 9,
+   "time": "09:00:00",
+   "pack_h": 5,
    "mem_gb": 280,
-   "hours_runner": 4.11
+   "hours_runner": 3.76
   },
   "twin-decade": {
    "order": 2,
@@ -1199,39 +1184,39 @@
     "full_twin"
    ],
    "what": "the cheap arms and the sparse-GP arms with the daily plan, ten years (reports at 1, 2, 5 and 10), 16 seeds",
-   "rows": 160,
+   "rows": 112,
    "rows_without_estimate": 0,
-   "runner_core_h": 468.93,
-   "orc_core_h": 342.3,
-   "longest_row_runner_h": 11.84,
-   "longest_row_orc_h": 8.64,
-   "peak_row_mb": 16201,
-   "wall_h_25": 8.6,
+   "runner_core_h": 7.98,
+   "orc_core_h": 10.6,
+   "longest_row_runner_h": 0.11,
+   "longest_row_orc_h": 0.15,
+   "peak_row_mb": 1200,
+   "wall_h_25": 0.2,
    "by_arm": {
     "proposed+random": {
      "rows": 16,
-     "runner_core_h": 0.912,
-     "row_runner_h": 0.057
+     "runner_core_h": 1.184,
+     "row_runner_h": 0.074
     },
     "proposed+sobol": {
      "rows": 16,
-     "runner_core_h": 1.024,
-     "row_runner_h": 0.064
+     "runner_core_h": 1.28,
+     "row_runner_h": 0.08
     },
     "proposed+heuristic": {
      "rows": 16,
-     "runner_core_h": 1.552,
-     "row_runner_h": 0.097
+     "runner_core_h": 1.808,
+     "row_runner_h": 0.113
     },
     "proposed+tiered": {
      "rows": 16,
-     "runner_core_h": 1.088,
-     "row_runner_h": 0.068
+     "runner_core_h": 1.344,
+     "row_runner_h": 0.084
     },
     "proposed+conventional": {
      "rows": 16,
-     "runner_core_h": 1.392,
-     "row_runner_h": 0.087
+     "runner_core_h": 1.664,
+     "row_runner_h": 0.104
     },
     "conventional+conventional": {
      "rows": 16,
@@ -1242,28 +1227,13 @@
      "rows": 16,
      "runner_core_h": 0.336,
      "row_runner_h": 0.021
-    },
-    "proposed+sparse_qnipv-w24": {
-     "rows": 16,
-     "runner_core_h": 134.224,
-     "row_runner_h": 8.389
-    },
-    "proposed+sparse_ucb-w24": {
-     "rows": 16,
-     "runner_core_h": 138.608,
-     "row_runner_h": 8.663
-    },
-    "proposed+sparse_hybrid-w24": {
-     "rows": 16,
-     "runner_core_h": 189.456,
-     "row_runner_h": 11.841
     }
    },
-   "time_h": 20,
-   "time": "20:00:00",
-   "pack_h": 11,
-   "mem_gb": 80,
-   "hours_runner": 15.07
+   "time_h": 2,
+   "time": "02:00:00",
+   "pack_h": 1,
+   "mem_gb": 16,
+   "hours_runner": 0.75
   },
   "c70-decade": {
    "order": 3,
@@ -1272,56 +1242,26 @@
     "full"
    ],
    "what": "the campaign engine's seven arms, ten years, 16 seeds",
-   "rows": 109,
+   "rows": 3,
    "rows_without_estimate": 0,
-   "runner_core_h": 17.94,
-   "orc_core_h": 13.1,
-   "longest_row_runner_h": 0.22,
-   "longest_row_orc_h": 0.16,
-   "peak_row_mb": 1190,
-   "wall_h_25": 0.2,
+   "runner_core_h": 0.23,
+   "orc_core_h": 0.3,
+   "longest_row_runner_h": 0.08,
+   "longest_row_orc_h": 0.1,
+   "peak_row_mb": 1644,
+   "wall_h_25": 0.1,
    "by_arm": {
     "grid": {
-     "rows": 16,
-     "runner_core_h": 2.128,
-     "row_runner_h": 0.133
-    },
-    "ucb": {
-     "rows": 16,
-     "runner_core_h": 2.816,
-     "row_runner_h": 0.176
-    },
-    "ei": {
-     "rows": 16,
-     "runner_core_h": 2.752,
-     "row_runner_h": 0.172
-    },
-    "hybrid": {
-     "rows": 16,
-     "runner_core_h": 2.048,
-     "row_runner_h": 0.128
-    },
-    "sobol": {
-     "rows": 15,
-     "runner_core_h": 1.74,
-     "row_runner_h": 0.116
-    },
-    "qnipv": {
-     "rows": 15,
-     "runner_core_h": 3.12,
-     "row_runner_h": 0.208
-    },
-    "qnipv_cost": {
-     "rows": 15,
-     "runner_core_h": 3.345,
-     "row_runner_h": 0.223
+     "rows": 3,
+     "runner_core_h": 0.231,
+     "row_runner_h": 0.077
     }
    },
    "time_h": 2,
    "time": "02:00:00",
    "pack_h": 1,
    "mem_gb": 16,
-   "hours_runner": 1.37
+   "hours_runner": 0.75
   },
   "twin-gp-decade": {
    "order": 4,
@@ -1332,29 +1272,29 @@
    "what": "the exact-GP qNIPV and UCB with the daily plan, ten years, 16 seeds",
    "rows": 32,
    "rows_without_estimate": 0,
-   "runner_core_h": 1210.73,
-   "orc_core_h": 883.8,
-   "longest_row_runner_h": 62.47,
-   "longest_row_orc_h": 45.6,
+   "runner_core_h": 1211.27,
+   "orc_core_h": 1611.0,
+   "longest_row_runner_h": 62.49,
+   "longest_row_orc_h": 83.11,
    "peak_row_mb": 723198,
-   "wall_h_25": 45.6,
+   "wall_h_25": 83.1,
    "by_arm": {
     "proposed+qnipv-w24": {
      "rows": 16,
-     "runner_core_h": 211.2,
-     "row_runner_h": 13.2
+     "runner_core_h": 211.456,
+     "row_runner_h": 13.216
     },
     "proposed+ucb-w24": {
      "rows": 16,
-     "runner_core_h": 999.536,
-     "row_runner_h": 62.471
+     "runner_core_h": 999.808,
+     "row_runner_h": 62.488
     }
    },
-   "time_h": 103,
-   "time": "4-07:00:00",
-   "pack_h": 56,
+   "time_h": 186,
+   "time": "7-18:00:00",
+   "pack_h": 101,
    "mem_gb": 3536,
-   "hours_runner": 76.71
+   "hours_runner": 75.94
   },
   "twin-gp-asis-1y": {
    "order": 5,
@@ -1365,24 +1305,24 @@
    "what": "qNIPV as written (a decision at every ask: what the daily plan costs in quality), one year, 12 seeds",
    "rows": 12,
    "rows_without_estimate": 0,
-   "runner_core_h": 82.32,
-   "orc_core_h": 60.1,
-   "longest_row_runner_h": 6.86,
-   "longest_row_orc_h": 5.01,
+   "runner_core_h": 45.26,
+   "orc_core_h": 60.2,
+   "longest_row_runner_h": 3.77,
+   "longest_row_orc_h": 5.02,
    "peak_row_mb": 118234,
    "wall_h_25": 5.0,
    "by_arm": {
     "proposed+qnipv": {
      "rows": 12,
-     "runner_core_h": 82.32,
-     "row_runner_h": 6.86
+     "runner_core_h": 45.264,
+     "row_runner_h": 3.772
     }
    },
    "time_h": 13,
    "time": "13:00:00",
    "pack_h": 7,
    "mem_gb": 584,
-   "hours_runner": 9.59
+   "hours_runner": 5.26
   }
  },
  "tiers": {
@@ -1392,11 +1332,11 @@
     "twin-decade",
     "c70-decade"
    ],
-   "rows": 329,
-   "orc_core_h": 387.9,
-   "runner_core_h": 531.5,
-   "longest_row_orc_h": 8.64,
-   "wall_h_25": 8.6
+   "rows": 139,
+   "orc_core_h": 63.1,
+   "runner_core_h": 47.5,
+   "longest_row_orc_h": 3.02,
+   "wall_h_25": 3.0
   },
   "2": {
    "plans": [
@@ -1404,10 +1344,10 @@
     "twin-gp-asis-1y"
    ],
    "rows": 44,
-   "orc_core_h": 943.9,
-   "runner_core_h": 1293.0,
-   "longest_row_orc_h": 45.6,
-   "wall_h_25": 45.6
+   "orc_core_h": 1671.2,
+   "runner_core_h": 1256.5,
+   "longest_row_orc_h": 83.11,
+   "wall_h_25": 83.1
   }
  }
 }

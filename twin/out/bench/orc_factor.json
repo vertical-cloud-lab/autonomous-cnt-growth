@@ -1,5 +1,5 @@
 {
- "factor": 0.73,
+ "factor": 1.33,
  "rule": "the largest measured ratio (the safe side)",
  "machines": [
   {
@@ -41,6 +41,52 @@
    "orc_s": 82.6,
    "runner_s": 130.0,
    "ratio": 0.635
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16380806",
+   "plan": "c70-decade",
+   "orc_s": 101.9,
+   "runner_s": 130.0,
+   "ratio": 0.784
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16381165",
+   "plan": "twin-decade",
+   "orc_s": 81.7,
+   "runner_s": 130.0,
+   "ratio": 0.628
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16381908",
+   "plan": "c70-decade",
+   "orc_s": 99.1,
+   "runner_s": 130.0,
+   "ratio": 0.762
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16382906",
+   "plan": "twin-window-1y",
+   "orc_s": 81.2,
+   "runner_s": 130.0,
+   "ratio": 0.625
+  },
+  {
+   "kind": "row",
+   "arm": "proposed+sparse_qnipv-w24",
+   "seed": 0,
+   "day": 120.0,
+   "orc_row": "twin_proposed+sparse_qnipv-w24_s0_1y",
+   "runner_row": "twin_proposed+sparse_qnipv-w24_s0_120d",
+   "runner_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "orc_cpu_s": 27.6,
+   "runner_cpu_s": 20.8,
+   "orc_results": 378,
+   "runner_results": 401,
+   "ratio": 1.33
   }
  ]
 }

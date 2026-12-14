@@ -84,6 +84,8 @@ def _row_pairs(orc_cpu: str) -> list:
             hc, hn = _cpu_at(h, day)
             if hc < 10.0:                            # too short to time (a model-free row)
                 continue
+            if not on or not hn or oc <= 0.0:        # no plan by that day in one row's record (a decade row's
+                continue                             # decisions are thinned to 400), so nothing to compare
             out.append(dict(kind="row", arm=o["cfg"]["arm"], seed=o["cfg"]["seed"], day=round(day, 1),
                             orc_row=o["run_id"], runner_row=h["run_id"], runner_cpu=e.get("cpu"),
                             orc_cpu_s=round(oc, 1), runner_cpu_s=round(hc, 1), orc_results=on, runner_results=hn,
