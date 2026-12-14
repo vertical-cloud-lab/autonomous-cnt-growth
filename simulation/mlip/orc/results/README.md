@@ -27,6 +27,7 @@ what had finished: j1a, J3, J1x and the J1 check, in [`prod1/`](prod1/) (the sec
 | date (UTC) | commit (`REF`) | campaign and jobs | J1 check of j1a | what came back |
 |---|---|---|---|---|
 | 2026-12-12 | `7820f96` | `prod1`: j1a **16307095**, j3 **16307096**, j1x **16307097** (ORB-v3-c-inf-MPA) and **16307104** (GRACE-2L-OMAT), j1check **16307105**, j1b **16307106**, j1c **16307107** then **16307108**, j2 **16307112** | **PASS** (job 16307105, 05:24 UTC): 8 of 8 runs finished with 135 atoms, mean temperature within 0.6 % of the set point, TF32 off, Fe center drift at most 0.23 Å | 5 bundles, 124.8 MB, 573 files: j1a's 8 runs, J3's 6 tasks, J1x's 8 tasks, the check and the campaign's logs. 185 small files are in [`prod1/files/`](prod1/files/). Copies: the session's Actions artifact `orc-data-01` and OneDrive; **not Box** (below). The table is [`prod1/DATA.md`](prod1/DATA.md). j1b, j1c and j2 were still running |
+| 2026-12-14 | `7820f96` on ORC (unchanged); fetched from `4dd9957` on the runner | `prod1`, second fetch (issue 72's ORC session, run 49308360949): j1b **16307106** (8 of 8), j1c **16307107** then **16307108** (4 of 4), j2 **16307112** (6 of 6), all COMPLETED | j1b **PASS**, j1c **PASS** (`check_j1.py` on ORC: every run finished with 135 atoms, mean temperature within 0.4 % of the set point, TF32 off, Fe center drift at most 0.24 Å); J2: C 60, H 160 and Fe 55 in the first and last of 5,000 frames of all 6 runs (500 ps each) | 4 new bundles, 1.5 GB: j1b's 8 runs, j1c's 4 runs (both segments), j2's 6 tasks and the campaign's new files; 361 small files in the repo. The first session's 5 bundles copied again for their Box copy and an artifact copy to both keys. Every bundle: Actions artifact `orc-data-01` of run 49308360949 (9 bundles, 1.6 GB, to the ORC-data key and transcript key, `MANIFEST.csv.age` inside), Box (plain), OneDrive (plain; the first five keep their 2026-12-12 `.age` copies). Nothing is left on ORC to fetch. The upload pages' check needed a fix first (below) |
 
 ## Setup on the login node (15:01 to 16:03 UTC)
 
@@ -301,3 +302,20 @@ way on 2026-12-12 at the commit with the new rules, with the same 193 files and 
 estimates, from time limits and usually pessimistic: j1b's waiting tasks 06:47 UTC on 2026-12-12, j1c's
 14:00 UTC on 2026-12-13, j2's last four 15:00 UTC on 2026-12-14. A later ORC session brings them back with
 `orc_mlip.sh fetch prod1`; finished runs that are already in a bundle are not packed again.
+
+## Second fetch of `prod1` (2026-12-14, issue 72's ORC session)
+
+- **Upload check fixed before the fetch** (`4dd9957`): Box's request page shows "Keep window open until you see a success
+  message" while an upload runs. That line names "success", so `request_upload.py` took it as the confirmation and closed
+  the browser at once; a large bundle would have been cut off and recorded as sent. The wait now skips such instruction
+  lines and needs the real one ("Success! Your file has been submitted."); two stand-in tests cover it (27 of 27 pass).
+  The first upload test of this session had reported Box on that line; the rerun with the fix confirmed on the real one.
+- **Upload test:** Box confirmed by the page ("Success! Your file has been submitted."), Terms of Service box ticked; OneDrive
+  confirmed by the page ("We'll let Sterling Baird know that you uploaded files."). Direct from the runner, no Pi needed.
+- **J1 checks** of j1b and j1c: [`prod1/files/check/j1b/`](prod1/files/check/j1b/) and
+  [`prod1/files/check/j1c/`](prod1/files/check/j1c/) (both PASS).
+- **J2:** atoms conserved in every run (C 60, H 160, Fe 55, first and last frame). The census at 1 ps could not be set beside
+  the runner's 10 ps run: that run's census is not committed on this branch (`md/out/` holds only the carbon-supply runs).
+  At 1 ps, 27 to 29 of the 30 C2H4 are intact and 2 to 4 C sit on the iron; at 10 ps, 19 to 22 intact and 13 to 22 C on
+  the iron; at 500 ps, 0 to 4 intact, 12 to 15 bare C and 6 to 9 dissolved, at every temperature (973, 1073, 1173 K).
+- **What's left:** nothing of `prod1` is on ORC unfetched. Publishing (CLAUDE.md point 5) is a later step.
