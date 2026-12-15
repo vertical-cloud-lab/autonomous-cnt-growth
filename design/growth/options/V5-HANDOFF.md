@@ -32,7 +32,7 @@ A-B-A flicker). Both were run, unchanged, through child 3's `check_clips.py`; th
 | v4 time | v4 beat | How v5 uses it | Clip | YouTube, unlisted | Length | Spans to use (s) |
 |---|---|---|---|---|---|---|
 | 2:51.15 | after `rc_leak` (end of scene 4) | new scene, "Rob's concern: a hot-wall baseline", first beat (still) | [`c_overview.png`](cad/img/c_overview.png) | (a still: v5 reads it from the repo) | hold 6 to 8 s | all |
-| 2:51.15 | same new scene | second beat | [`c_loading.mp4`](cad/clips/c_loading.mp4) | C_LOADING_ID | 12.4 s | all |
+| 2:51.15 | same new scene | second beat | [`c_loading.mp4`](cad/clips/c_loading.mp4) | [DitwPIJWCU8](https://www.youtube.com/watch?v=DitwPIJWCU8) | 12.4 s | all |
 | 2:51.15 | same new scene | third beat: the challenger | [`b_reveal.mp4`](cad/clips/b_reveal.mp4) | [8tLmiH2GeTw](https://www.youtube.com/watch?v=8tLmiH2GeTw) | 6.2 s | all |
 | 6:15.31 to 6:33.63 | `coupon_sizes` | a beat right after it: the three layouts' coupons | [`heatflow_results.mp4`](cad/clips/heatflow_results.mp4) | [5A6dLe-ByV8](https://www.youtube.com/watch?v=5A6dLe-ByV8) | 20.0 s | 0 to 6.5 |
 | 6:56.99 to 7:08.91 | `viewport_stress` | a beat right after it: the windows | same | same | | 13.5 to 20.0 |
