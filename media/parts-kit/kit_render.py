@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "design" / "build-animations"))
 sys.path.insert(0, str(HERE))
 import engine as E   # noqa: E402  (bands, fonts and colors of ping B's build animations)
 import kit_data as KD  # noqa: E402
+import shipping as PKG  # noqa: E402  (how the large items ship: crate on a pallet, carton on a pallet)
 
 W, H, TOP, BOT, VH = E.W, E.H, E.TOP, E.BOT, E.VH
 CW = 860                      # close-up view width; the label panel takes the rest
@@ -136,36 +137,45 @@ def wrap_fit(text: str, sizes: tuple, width: int, max_lines: int, bold: bool):
     return f, out
 
 
-def panel_part(it) -> np.ndarray:
-    """The label of one line: vendor, part number, what it is, quantity and price, the price's date, the size.
-    Vendor and part number are never shortened: they step down to 48 px, then wrap (a part number after a hyphen);
-    the description takes up to 3 lines."""
-    im = Image.new("RGB", (LW, VH), "white")
-    d = ImageDraw.Draw(im)
-    x, wd = 24, LW - 24 - E.MARGIN
-    fx = E.font(PX)
-    rows = []                                  # (text, font, color, space after)
-    fv, vl = wrap_fit(short_vendor(it["vendor"]), (56, PX), wd, 2, True)
-    rows += [(ln, fv, E.INK, 14) for ln in vl]
-    fp, pl_ = wrap_fit(it["pn"] or "(no part number)", (52, PX), wd, 3, True)
-    rows[-1] = rows[-1][:3] + (20,)
-    rows += [(ln, fp, E.EMPH, 12) for ln in pl_]
-    rows[-1] = rows[-1][:3] + (24,)
-    _, dl = wrap_fit(it["item"], (PX,), wd, 3, False)
-    rows += [(ln, fx, E.INK, 14) for ln in dl]
-    rows[-1] = rows[-1][:3] + (32,)
-    rows.append((fit(price_text(it), fx, wd), fx, E.INK, 14))
-    est = " (estimate)" if "estim" in (it["basis"] or "").lower() else ""
-    rows.append((fit(f"BOM price{est}, {it['date'] or 'no date'}", fx, wd), fx, E.DARK, 14))
-    if it.get("dims") and " + " in it["source"]:
-        n = it["source"].count(" + ") + 1
-        rows.append((f"{n} parts, shown side by side", fx, E.GRAY, 0))
-    elif it.get("dims"):
-        a, b, c = it["dims"]
-        rows.append((fit(f"size {a:.0f} x {b:.0f} x {c:.0f} mm", fx, wd), fx, E.GRAY, 0))
-    else:
-        rows.append(("no 3-D model yet: its carton only", fx, E.GRAY, 0))
-    height = sum(f.size + gap for _, f, _, gap in rows)
+def panel_part(it, pack: list[str] | None = None) -> np.ndarray:
+    """The label of one line: vendor, part number, what it is, quantity and price, the price's date, the size (or,
+    for a large item, what it ships in). Vendor and part number are never shortened: they step down to 48 px, then
+    wrap (a part number after a hyphen); the description takes up to 3 lines (fewer when the packaging lines need
+    the room)."""
+    for desc_max in (3, 2, 1):
+        im = Image.new("RGB", (LW, VH), "white")
+        d = ImageDraw.Draw(im)
+        x, wd = 24, LW - 24 - E.MARGIN
+        fx = E.font(PX)
+        rows = []                                  # (text, font, color, space after)
+        fv, vl = wrap_fit(short_vendor(it["vendor"]), (56, PX), wd, 2, True)
+        rows += [(ln, fv, E.INK, 14) for ln in vl]
+        fp, pl_ = wrap_fit(it["pn"] or "(no part number)", (52, PX), wd, 3, True)
+        rows[-1] = rows[-1][:3] + (20,)
+        rows += [(ln, fp, E.EMPH, 12) for ln in pl_]
+        rows[-1] = rows[-1][:3] + (24,)
+        _, dl = wrap_fit(it["item"], (PX,), wd, desc_max, False)
+        rows += [(ln, fx, E.INK, 14) for ln in dl]
+        rows[-1] = rows[-1][:3] + (32,)
+        rows.append((fit(price_text(it), fx, wd), fx, E.INK, 14))
+        est = " (estimate)" if "estim" in (it["basis"] or "").lower() else ""
+        rows.append((fit(f"BOM price{est}, {it['date'] or 'no date'}", fx, wd), fx, E.DARK, 14 if pack else 14))
+        if pack:                                   # a large item: how it ships, in place of its size
+            rows[-1] = rows[-1][:3] + (26,)
+            for ln in pack:
+                for ln2 in E.wrap(ln, fx, wd):
+                    rows.append((ln2, fx, E.DARK, 8))
+        elif it.get("dims") and " + " in it["source"]:
+            n = it["source"].count(" + ") + 1
+            rows.append((f"{n} parts, shown side by side", fx, E.GRAY, 0))
+        elif it.get("dims"):
+            a, b, c = it["dims"]
+            rows.append((fit(f"size {a:.0f} x {b:.0f} x {c:.0f} mm", fx, wd), fx, E.GRAY, 0))
+        else:
+            rows.append(("no 3-D model yet: its carton only", fx, E.GRAY, 0))
+        height = sum(f.size + gap for _, f, _, gap in rows)
+        if height <= VH - 32 or desc_max == 1:
+            break
     y = 64 if height <= VH - 64 - 24 else max(16, (VH - height) // 2)
     for text, f, color, gap in rows:
         d.text((x, y), text, font=f, fill=color)
@@ -278,6 +288,76 @@ def carton(dx: float, dy: float, dz: float):
     return body, flaps, t
 
 
+# ---------------------------------------------------------------- crates and pallets (Sterling at 0:53 of v4)
+PLY, BATTEN, PALLET_COL = "#dcbd8c", "#b38b54", "#a47844"
+H_BOT, H_RUN, H_DECK = 22.0, 95.0, 22.0       # a stringer pallet: bottom boards, runners, deck boards (mm)
+PALLET_H = H_BOT + H_RUN + H_DECK
+CLEAR = 60.0                                  # a crate's inside clearance round the part when no size is published
+LIFT = 0.55                                   # the cover rises this fraction of its height while it fades out
+PACK_SECONDS = 4.2                            # a packed item's beat: cover off, then the item turning in view
+
+
+def _merge(boxes) -> pv.PolyData:
+    out = pv.Box(bounds=boxes[0])
+    for b in boxes[1:]:
+        out = out.merge(pv.Box(bounds=b))
+    return out
+
+
+def pallet(dx: float, dy: float) -> pv.PolyData:
+    """A stringer pallet under a dx by dy load (mm), its deck at z = PALLET_H: three runners along x, deck boards
+    across them, three bottom boards."""
+    b = [(-dx / 2, dx / 2, yc - 45.0, yc + 45.0, H_BOT, H_BOT + H_RUN) for yc in (-dy / 2 + 45.0, 0.0, dy / 2 - 45.0)]
+    n = max(5, int(round(dx / 170.0)) + 1)
+    b += [(xc - 50.0, xc + 50.0, -dy / 2, dy / 2, H_BOT + H_RUN, PALLET_H)
+          for xc in np.linspace(-dx / 2 + 50.0, dx / 2 - 50.0, n)]
+    b += [(xc - 50.0, xc + 50.0, -dy / 2, dy / 2, 0.0, H_BOT) for xc in (-dx / 2 + 50.0, 0.0, dx / 2 - 50.0)]
+    return _merge(b)
+
+
+def crate_cover(dx: float, dy: float, dz: float) -> tuple[pv.PolyData, pv.PolyData]:
+    """A plywood crate's cover (its four walls and the lid, which lift off the pallet as one piece), outside dx by dy,
+    dz tall, bottom at z = 0: (plywood panels, battens)."""
+    t, bw, bt = 12.0, 70.0, 19.0                   # plywood; batten width and thickness
+    panels = [(-dx / 2, dx / 2, -dy / 2, -dy / 2 + t, 0, dz), (-dx / 2, dx / 2, dy / 2 - t, dy / 2, 0, dz),
+              (-dx / 2, -dx / 2 + t, -dy / 2, dy / 2, 0, dz), (dx / 2 - t, dx / 2, -dy / 2, dy / 2, 0, dz),
+              (-dx / 2, dx / 2, -dy / 2, dy / 2, dz - t, dz)]
+    X, Y = dx / 2 + bt, dy / 2 + bt
+    bat = []
+    for z0 in (0.0, dz - bw):                      # rails round the four walls, at the bottom and the top
+        bat += [(-X, X, -Y, -dy / 2, z0, z0 + bw), (-X, X, dy / 2, Y, z0, z0 + bw),
+                (-X, -dx / 2, -dy / 2, dy / 2, z0, z0 + bw), (dx / 2, X, -dy / 2, dy / 2, z0, z0 + bw)]
+    for sy in (-1, 1):                             # uprights on the long walls
+        y0, y1 = sorted((sy * dy / 2, sy * Y))
+        for xc in np.linspace(-dx / 2 + bw / 2, dx / 2 - bw / 2, max(2, int(dx // 600) + 2)):
+            bat.append((xc - bw / 2, xc + bw / 2, y0, y1, bw, dz - bw))
+    for sx in (-1, 1):                             # and on the short walls
+        x0, x1 = sorted((sx * dx / 2, sx * X))
+        for yc in np.linspace(-dy / 2 + bw / 2, dy / 2 - bw / 2, max(2, int(dy // 600) + 2)):
+            bat.append((x0, x1, yc - bw / 2, yc + bw / 2, bw, dz - bw))
+    for xc in np.linspace(-dx / 2 + bw / 2, dx / 2 - bw / 2, max(2, int(dx // 500) + 2)):   # lid battens
+        bat.append((xc - bw / 2, xc + bw / 2, -dy / 2, dy / 2, dz, dz + bt))
+    return _merge(panels), _merge(bat)
+
+
+def product_groups(mesh_list, gap: float = 40.0) -> list[list]:
+    """Split a line that ships as several products (kit_data.composite_mesh puts them side by side along x, 80 mm
+    apart) back into one mesh list per product, by gaps in x."""
+    spans = []
+    for m in mesh_list:
+        p = np.asarray(m[0])
+        spans.append((float(p[:, 0].min()), float(p[:, 0].max())))
+    order = sorted(range(len(mesh_list)), key=lambda i: spans[i][0])
+    groups, hi = [], None
+    for i in order:
+        if hi is None or spans[i][0] > hi + gap:
+            groups.append([])
+            hi = spans[i][1]
+        groups[-1].append(i)
+        hi = max(hi, spans[i][1])
+    return [[mesh_list[i] for i in g] for g in groups]
+
+
 def tray_layout(items) -> tuple[list, tuple]:
     """Small parts laid flat and packed in rows in a tray: ([(item, mesh, x, y)], (tray dx, dy, wall height))."""
     meshes = []
@@ -363,6 +443,9 @@ def plotter(size):
     global _PL
     if _PL is None:
         _PL = E.Clip._plotter(size, "white", "ssaa")
+        # a crate's cover fades as it lifts off: depth peeling draws its see-through walls in the right order every
+        # frame (no A-B-A flicker from sorting); opaque parts render as before
+        _PL.enable_depth_peeling(number_of_peels=6, occlusion_ratio=0.0)
     else:
         _PL.clear_actors()
         _PL.window_size = [int(size[0]), int(size[1])]
@@ -370,15 +453,19 @@ def plotter(size):
 
 
 class KitClip:
-    def __init__(self, slug: str, data: dict, quick: bool = False):
-        self.slug, self.quick = slug, quick
+    def __init__(self, slug: str, data: dict, quick: bool = False, only: set | None = None, tag: str = "",
+                 with_table: bool = True):
+        """only: render just these BOM lines (the others still count in the running total), into
+        out/v5/<slug>-<tag>/; with_table: end on the kit's table (always, for a whole kit)."""
+        self.slug, self.quick, self.only, self.with_table = slug, quick, only, with_table or not only
         self.kit = data["kits"][slug]
-        self.out = HERE / "out" / slug
+        self.out = HERE / "out" / slug if not only else HERE / "out" / "v5" / f"{slug}-{tag}"
         (self.out / "keys").mkdir(parents=True, exist_ok=True)
         for f in (self.out / "keys").glob("*.jpg"):
             f.unlink()
         self.pa = plotter((CW, VH))
-        self.writer = Writer(self.out / f"{slug}.mp4")
+        self.writer = Writer(self.out / (f"{slug}.mp4" if not only else f"{slug}-{tag}.mp4"))
+        self.large_unpacked = []
         self.steps, self.bad_frames = [], []
         self.lines = [it for b in self.kit["boxes"].values() for it in b]
         self.n_lines = len(self.lines)
@@ -418,6 +505,110 @@ class KitClip:
 
     def status(self) -> str:
         return (f"Unboxed {self.done} of {self.n_lines} lines; subtotal so far {money(self.lo)} to {money(self.hi)}")
+
+    def beat_packed(self, title: str, products: list, panel: np.ndarray, seconds: float, line2: str, key=None):
+        """A large item as its maker ships it (shipping.py): each product on its own pallet, in a plywood crate whose
+        cover (walls and lid in one piece) lifts off and fades, or in a carton whose flaps open and the product rises
+        out. Nothing spins on its pallet: the camera turns slowly round the unpacked item instead.
+
+        products: [(PolyData or None, packaging entry)], each PolyData placed as kit_data lays the line out (side by
+        side along x, bottoms at z = 0); a product with no model is its closed package, drawn at its published size."""
+        pa = self.pa
+        actors, covers, flaps_all, risers, pts = [], [], [], [], []
+        for mesh, pk in products:
+            if mesh is not None:
+                b = mesh.bounds
+                cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
+                dx, dy, dz = b[1] - b[0], b[3] - b[2], b[5] - b[4]
+            else:
+                cx, cy, dx, dy, dz = pk.get("x", 0.0), 0.0, 0.0, 0.0, 0.0
+            if pk.get("outside"):
+                L_, W_, H_ = pk["outside"]
+                cdx, cdy, cdz = max(L_, dx + 2 * 20.0), max(W_, dy + 2 * 20.0), max(H_ - PALLET_H, dz + 20.0)
+            else:
+                cdx, cdy, cdz = dx + 2 * CLEAR, dy + 2 * CLEAR, dz + CLEAR
+            pal = pallet(cdx, cdy).translate((cx, cy, 0.0), inplace=False)
+            actors.append(pa.add_mesh(pal, color=E.hex2rgb(PALLET_COL), specular=0.05, diffuse=0.9, ambient=0.22))
+            S = max(cdx, cdy, cdz)
+            top = PALLET_H + cdz
+            if pk["kind"] == "crate":
+                panels, bat = crate_cover(cdx, cdy, cdz)
+                a1 = pa.add_mesh(panels.translate((cx, cy, PALLET_H), inplace=False), color=E.hex2rgb(PLY),
+                                 specular=0.05, diffuse=0.9, ambient=0.22)
+                a2 = pa.add_mesh(bat.translate((cx, cy, PALLET_H), inplace=False), color=E.hex2rgb(BATTEN),
+                                 specular=0.05, diffuse=0.9, ambient=0.22)
+                covers.append((a1, a2, cdz))
+                actors += [a1, a2]
+                top = PALLET_H + cdz * (1.0 + LIFT) + 19.0
+                if mesh is not None:
+                    part = pa.add_mesh(mesh.translate((0.0, 0.0, PALLET_H), inplace=False), scalars="rgb", rgb=True,
+                                       specular=0.3, specular_power=25, diffuse=0.85, ambient=0.18, smooth_shading=True)
+                    actors.append(part)
+                    pts.append(np.array([[cx + sx * dx / 2, cy + sy * dy / 2, PALLET_H + dz]
+                                         for sx in (-1, 1) for sy in (-1, 1)]))
+            else:                                   # a carton on the pallet (or a plain carton, kind "carton")
+                body, flaps, t = carton(cdx, cdy, cdz)
+                actors.append(pa.add_mesh(body.translate((cx, cy, PALLET_H), inplace=False),
+                                          color=E.hex2rgb(KRAFT), specular=0.05, diffuse=0.9, ambient=0.2))
+                fl_len = max(cdx, cdy) / 2
+                for f, h, ax in flaps:
+                    a = pa.add_mesh(f.translate((cx, cy, PALLET_H), inplace=False), color=E.hex2rgb(KRAFT_IN),
+                                    specular=0.05, diffuse=0.9, ambient=0.2)
+                    flaps_all.append((a, np.asarray(h) + np.array([cx, cy, PALLET_H]), ax, mesh is not None))
+                    actors.append(a)
+                rise = cdz + 0.10 * S if mesh is not None else 0.0
+                if mesh is not None:
+                    part = pa.add_mesh(mesh.translate((0.0, 0.0, PALLET_H + t), inplace=False), scalars="rgb",
+                                       rgb=True, specular=0.3, specular_power=25, diffuse=0.85, ambient=0.18,
+                                       smooth_shading=True)
+                    actors.append(part)
+                    risers.append((part, rise - t))
+                    pts.append(np.array([[cx + sx * dx / 2, cy + sy * dy / 2, PALLET_H + rise + z]
+                                         for sx in (-1, 1) for sy in (-1, 1) for z in (0.0, dz)]))
+                grow = 0.55 if mesh is not None else 0.0
+                top = PALLET_H + cdz + (fl_len * 0.9 if grow else t)
+                cdx, cdy = cdx + 2 * fl_len * grow, cdy + 2 * fl_len * grow
+            pts.append(np.array([[cx + sx * cdx / 2, cy + sy * cdy / 2, z] for sx in (-1, 1) for sy in (-1, 1)
+                                 for z in (0.0, top)]))
+        pts = np.concatenate(pts)
+        # one steady, slow turn of the camera: the framing that fits every angle of the turn, kept for the whole beat
+        azs = np.linspace(AZ - 10.0, AZ + 14.0, 13)
+        fits = [fit_camera(pts, a, EL, CW / VH) for a in azs]
+        d = max(f_[2] for f_ in fits)
+        c = np.mean([f_[0] for f_ in fits], axis=0)
+        n = self.nf(seconds)
+        top_b, bot_b = bands(title, self.status(), line2)
+        white = np.full_like(panel, 255)
+        for f in range(n):
+            u = f / max(1, n - 1)
+            lift = E.smootherstep((u - 0.05) / 0.35)
+            fade = 1.0 - E.smootherstep((u - 0.15) / 0.25)
+            for a1, a2, cdz_ in covers:
+                for a in (a1, a2):
+                    a.user_matrix = E.T((0.0, 0.0, lift * LIFT * cdz_))
+                    a.SetVisibility(fade > 0.002)
+                    a.GetProperty().SetOpacity(max(0.0, min(1.0, fade)))
+            a_open = E.smootherstep(u / 0.22) * 118.0
+            for a, h, ax, opens in flaps_all:
+                if opens:
+                    a.user_matrix = E.rot_about(ax, a_open, h)
+            r = E.smootherstep((u - 0.12) / 0.45)
+            for part, dz_rise in risers:
+                part.user_matrix = E.T((0.0, 0.0, dz_rise * r))
+            az = AZ - 10.0 + 24.0 * E.smootherstep(u)
+            set_cam(pa, c, c + E.direction(az, EL) * d, d)
+            pa.render()
+            img = pa.screenshot(return_img=True)
+            if not margin_ok(img):
+                self.bad_frames.append((self.writer.n, title))
+            k = min(1.0, f / 4.0)
+            pan = (white * (1 - k) + panel * k).astype(np.uint8) if k < 1.0 else panel
+            fr = self.compose(img, pan, top_b, bot_b)
+            self.writer.write(fr)
+            if key and f == int(n * 0.7):
+                Image.fromarray(fr).save(self.out / "keys" / f"{key}.jpg", quality=88)
+        for a in actors:
+            pa.remove_actor(a)
 
     def beat(self, title: str, mesh: pv.PolyData | None, panel: np.ndarray, seconds: float, line2: str, key=None,
              tray=None):
@@ -494,32 +685,52 @@ class KitClip:
         boxes = list(k["boxes"].items())
         vendors = len(boxes)
         js = summary_for(k)
-        self.card(f"The {k['title'].lower()} kit is {self.n_lines} bought lines from {plural(vendors, 'vendor')}",
-                  ["Each part comes out of its carton with its vendor, part number and BOM price; small parts "
-                   "come out by the bag. Made parts and services are left out."], 3.5)
+        if not self.only:
+            self.card(f"The {k['title'].lower()} kit is {self.n_lines} bought lines from {plural(vendors, 'vendor')}",
+                      ["Each part comes out of its box with its vendor, part number and BOM price; large items come "
+                       "as their makers ship them, on a pallet, and small parts by the bag. Made parts and services "
+                       "are left out."], 3.5)
         for bi, (vendor, items) in enumerate(boxes):
             big = [it for it in items if not is_small(it)]
             small = [it for it in items if is_small(it)]
             title = (f"{short_vendor(vendor)} sends {len(items)} of the {k['title'].lower()} kit's {self.n_lines} lines "
                      f"(box {bi + 1} of {vendors})")
             for j, it in enumerate(big):
+                draw = self.only is None or it["id"] in self.only
                 if it["mesh"]:
-                    m = poly(it["mesh"], CLOSE_BUDGET)
-                    b = m.bounds
-                    it["dims"] = (b[1] - b[0], b[3] - b[2], b[5] - b[4])
+                    m = poly(it["mesh"], CLOSE_BUDGET) if draw else None
+                    if m is not None:
+                        b = m.bounds
+                        it["dims"] = (b[1] - b[0], b[3] - b[2], b[5] - b[4])
                 else:
                     m = None
                     it["dims"] = None
-                secs = 1.9 if j == 0 else 1.7
-                self.beat(title, m, panel_part(it), secs, src_text(it["source"]),
-                          key=f"{bi + 1:02d}-{j:02d}" if j == 0 else None)
+                products = packed_products(it) if draw else None
+                secs = PACK_SECONDS if products else (1.9 if j == 0 else 1.7)
+                if draw and products:
+                    self.beat_packed(title, products, panel_part(it, pack_rows(it, products)), secs,
+                                     src_text(it["source"]), key=f"{bi + 1:02d}-{j:02d}")
+                elif draw:
+                    self.beat(title, m, panel_part(it), secs, src_text(it["source"]),
+                              key=f"{bi + 1:02d}-{j:02d}" if j == 0 or self.only else None)
+                    if m is not None and max(it["dims"]) >= PKG.LARGE_MM:
+                        self.large_unpacked.append([it["id"], it["pn"], round(max(it["dims"]))])
                 self.done += 1
                 self.lo += (it["lo"] or 0.0) * it["qty"]
                 self.hi += (it["hi"] or 0.0) * it["qty"]
-                self.steps.append(dict(kind="part", box=vendor, id=it["id"], pn=it["pn"], seconds=secs,
-                                       source=it["source"]))
+                if draw:
+                    self.steps.append(dict(kind="part", box=vendor, id=it["id"], pn=it["pn"], seconds=secs,
+                                           source=it["source"],
+                                           packaging=[dict(kind=p["kind"], basis=p["basis"], what=p.get("what", ""))
+                                                      for _, p in (products or [])]))
             pages = [small[i:i + TRAY_ROWS] for i in range(0, len(small), TRAY_ROWS)]
             for pi, page in enumerate(pages):
+                if self.only is not None and not any(it["id"] in self.only for it in page):
+                    for it in page:                     # not drawn: still counted in the running total
+                        self.done += 1
+                        self.lo += (it["lo"] or 0.0) * it["qty"]
+                        self.hi += (it["hi"] or 0.0) * it["qty"]
+                    continue
                 lay, (tdx, tdy, th) = tray_layout(page)
                 tray = carton(tdx, tdy, th)[0]
                 parts = [tray.copy()]
@@ -545,9 +756,11 @@ class KitClip:
                                            seconds=round(secs / len(page), 2), source=it["source"]))
             print(f"  [{self.slug}] box {bi + 1}/{vendors} {vendor[:30]:30s} {len(items):3d} lines "
                   f"({time.time() - t0:.0f} s, {self.writer.n} frames)", flush=True)
-        self.table(js)
+        if self.with_table:
+            self.table(js)
         self.writer.close()
         res = dict(slug=self.slug, title=k["title"], frames=self.writer.n, seconds=round(self.writer.n / FPS, 1),
+                   only=sorted(self.only) if self.only else None, large_unpacked=self.large_unpacked,
                    render_seconds=round(time.time() - t0), lines=self.n_lines, vendors=vendors,
                    subtotal_low_usd=round(self.lo, 2), subtotal_high_usd=round(self.hi, 2),
                    summary_low_usd=js["subtotal_low_usd"], summary_high_usd=js["subtotal_high_usd"],
@@ -648,6 +861,45 @@ class KitClip:
         pl.window_size = [CW, VH]
         self.steps.append(dict(kind="table", items=len(items), seconds=round((n_in + n_hold) / FPS, 1),
                                table_mm=[round(tw), round(depth)]))
+
+
+def packed_products(it) -> list | None:
+    """[(PolyData or None, packaging entry with 'what')] for a line shipping.py lists, else None. A line that ships as
+    several products (kit_data.COMPOSITES) gets one package per product, at its place in the side-by-side layout."""
+    refs = KD.COMPOSITES.get(it["id"])
+    if refs and any(PKG.lookup(it["id"], r) for r in refs) and it["mesh"]:
+        groups = product_groups(it["mesh"])
+        if len(groups) != len(refs):
+            raise SystemExit(f"{it['id']}: {len(groups)} products found for {len(refs)} library parts")
+        allp = np.concatenate([np.asarray(m[0]) for m in it["mesh"]])
+        glo, ghi = allp.min(0), allp.max(0)
+        g0 = np.array([(glo[0] + ghi[0]) / 2, (glo[1] + ghi[1]) / 2, glo[2]])
+        out = []
+        for ref, grp in zip(refs, groups):
+            pk = PKG.lookup(it["id"], ref) or dict(kind="carton-pallet", basis="assumed", what=ref.split("/")[-1])
+            p = np.concatenate([np.asarray(m[0]) for m in grp])
+            lo, hi = p.min(0), p.max(0)
+            m = poly(grp, CLOSE_BUDGET // len(refs))
+            m.translate(np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]) - g0, inplace=True)
+            out.append((m, pk))
+        return out
+    pk = PKG.lookup(it["id"])
+    if pk is None:
+        return None
+    if not it["mesh"]:
+        return [(None, pk)]
+    return [(poly(it["mesh"], CLOSE_BUDGET), pk)]
+
+
+def pack_rows(it, products) -> list[str]:
+    """The label's packaging lines: what each product ships in, and whether that is the maker's word or assumed."""
+    if len(products) == 1:
+        return [PKG.label(products[0][1])]
+    rows = []
+    for _, p in products:
+        what = {"crate": "crate on a pallet", "carton-pallet": "carton on a pallet", "carton": "carton"}[p["kind"]]
+        rows.append(f"{p.get('what', '')}: {what}" + (" (assumed)" if p["basis"] == "assumed" else ""))
+    return rows
 
 
 def short_vendor(v: str) -> str:
@@ -772,7 +1024,11 @@ def full_cut(data: dict, quick: bool = False):
 
 
 if __name__ == "__main__":
+    # --only=R1,R11,R2 --tag=robot [--no-table]: just those lines (the others still count in the running total), into
+    # out/v5/<kit>-<tag>/, for re-cutting one span of a video (v5: the large items as their makers ship them)
     quick = "--quick" in sys.argv
+    opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+    only = set(opt["only"].split(",")) if "only" in opt else None
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     data = KD.build()
     for slug in args or list(KD.KITS):
@@ -780,4 +1036,5 @@ if __name__ == "__main__":
             full_cut(data, quick)
         else:
             TRUNCATED.clear()
-            KitClip(slug, data, quick).run()
+            KitClip(slug, data, quick, only=only, tag=opt.get("tag", "only"),
+                    with_table="--no-table" not in sys.argv).run()

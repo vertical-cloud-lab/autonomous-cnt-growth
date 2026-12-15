@@ -183,6 +183,70 @@ def camera_track(samples, frames, blend_frames=int(1.2 * FPS)):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# Zoom at each grip and place (issue 84; Sterling at 4:59 of the v4 video: "these kinds of pick and place workflows
+# could really use a step where it zooms in and then zooms back out for the cross module transfer"). With --zoom, the
+# camera comes in along its own line of sight to the gripper before the fingers close on a carrier (or open to set it
+# down), holds while they move, and goes back out to the station shot: one smooth path, the same direction throughout,
+# so nothing alternates between framings (check_flicker.py in media/narrated/2026-12-13-v4/).
+# ---------------------------------------------------------------------------------------------------------------
+ZOOM_DIST = 900.0                     # mm from the gripper at the closest (the station shots are 2,700 to 3,600 mm)
+ZOOM_IN_S, ZOOM_OUT_S = 1.8, 1.8      # s of video coming in before a grip or a place, and going back out after it
+ZOOM_HOLD_S = 0.5                     # s held close before the fingers move and after they stop
+
+
+def grip_events(samples, frames, arm):
+    """[(first frame, last frame, gripper xyz, 'grip' or 'place')] for each run of grip frames. A run whose opening
+    closes is a grip; one whose opening widens is a place. Runs closer together than a zoom out and back in are one
+    event (the camera stays in)."""
+    runs, f = [], 0
+    while f < len(frames):
+        if samples[frames[f]].phase != "grip":
+            f += 1
+            continue
+        g = f
+        while g + 1 < len(frames) and samples[frames[g + 1]].phase == "grip":
+            g += 1
+        s0, s1 = samples[frames[f]], samples[frames[g]]
+        kind = "grip" if s1.opening < s0.opening else "place"
+        tcp = np.array(robot_points(s1, arm)["hand"], float)
+        runs.append([f, g, tcp, kind])
+        f = g + 1
+    gap = int(round((ZOOM_IN_S + ZOOM_OUT_S + 2 * ZOOM_HOLD_S) * FPS))
+    out = []
+    for r in runs:
+        if out and r[0] - out[-1][1] < gap and np.linalg.norm(r[2] - out[-1][2]) < 400.0:
+            out[-1][1] = r[1]
+            out[-1][3] = out[-1][3] + "+" + r[3]
+        else:
+            out.append(r)
+    return [tuple(r) for r in out]
+
+
+def zoom_track(samples, frames, cams, arm):
+    """cams with each grip and place zoomed into: a weight from 0 to 1 per frame (linear ramps; blend_shot eases
+    them), and the zoom shot looking at the gripper from the base shot's own direction, ZOOM_DIST away"""
+    w = np.zeros(len(frames))
+    tgt = [None] * len(frames)
+    n_in, n_out, n_hold = (int(round(x * FPS)) for x in (ZOOM_IN_S, ZOOM_OUT_S, ZOOM_HOLD_S))
+    events = grip_events(samples, frames, arm)
+    for f0, f1, tcp, _ in events:
+        a0, a1 = f0 - n_hold - n_in, f0 - n_hold
+        b0, b1 = f1 + n_hold, f1 + n_hold + n_out
+        for f in range(max(0, a0), min(len(frames), b1 + 1)):
+            u = (f - a0) / n_in if f < a1 else (1.0 if f <= b0 else 1.0 - (f - b0) / n_out)
+            if u > w[f]:
+                w[f], tgt[f] = u, tcp
+    out = []
+    for f, c in enumerate(cams):
+        if w[f] <= 0.0:
+            out.append(c)
+            continue
+        _, _, az, el = c
+        out.append(blend_shot(c, (tuple(tgt[f]), ZOOM_DIST, az, el), float(w[f])))
+    return out, events, w
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # Tool names on screen
 # ---------------------------------------------------------------------------------------------------------------
 STATION_LABELS = {
@@ -613,13 +677,23 @@ def clip_meta(seq, kind, res):
     return title, tag
 
 
-def render_clip(kind, seq, part=(0, 1), only=None):
+def render_clip(kind, seq, part=(0, 1), only=None, zoom=False):
     samples, res, cell, arm, sc = _setup(kind)
     frames = timeline(samples, seq)
     cams, names = camera_track(samples, frames)
+    if zoom:
+        cams, events, w = zoom_track(samples, frames, cams, arm)
+        (BUILD / "frames").mkdir(parents=True, exist_ok=True)
+        (OUT / "clips").mkdir(parents=True, exist_ok=True)
+        (OUT / "clips" / f"{seq}_{kind}_zoom_track.json").write_text(json.dumps(dict(
+            seq=seq, fps=FPS, frames=len(frames), zoom_dist_mm=ZOOM_DIST, zoom_in_s=ZOOM_IN_S, zoom_out_s=ZOOM_OUT_S,
+            hold_s=ZOOM_HOLD_S, events=[dict(first=int(a), last=int(b), what=k, gripper_mm=[round(float(v), 1)
+                                                                                         for v in p])
+                                         for a, b, p, k in events],
+            cams=[[list(map(float, c[0])), float(c[1]), float(c[2]), float(c[3])] for c in cams]), indent=0))
     title, tag = clip_meta(seq, kind, res)
     ov = Overlay()
-    outd = BUILD / "frames" / f"{seq}_{kind}"
+    outd = BUILD / "frames" / (f"{seq}_{kind}" + ("_zoom" if zoom else ""))
     outd.mkdir(parents=True, exist_ok=True)
     k0, n = part
     todo = [f for f in range(len(frames)) if f % n == k0]
@@ -817,6 +891,7 @@ def main() -> int:
     c.add_argument("--seq", choices=["S1", "S2", "S3", "S4"], required=True)
     c.add_argument("--part", default="0/1")
     c.add_argument("--only", default=None, help="comma-separated frame numbers (tests)")
+    c.add_argument("--zoom", action="store_true", help="zoom in at each grip and place (clip <seq>_<kind>_zoom)")
     e = sub.add_parser("encode")
     e.add_argument("--clip", required=True)
     s = sub.add_parser("sheet")
@@ -834,7 +909,7 @@ def main() -> int:
     if a.cmd == "clip":
         k, n = (int(x) for x in a.part.split("/"))
         only = None if a.only is None else {int(x) for x in a.only.split(",")}
-        render_clip(a.kind, a.seq, (k, n), only)
+        render_clip(a.kind, a.seq, (k, n), only, zoom=a.zoom)
     elif a.cmd == "encode":
         encode(a.clip)
     elif a.cmd == "sheet":
