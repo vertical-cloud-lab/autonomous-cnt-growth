@@ -37,7 +37,7 @@ A-B-A flicker). Both were run, unchanged, through child 3's `check_clips.py`; th
 | 6:15.31 to 6:33.63 | `coupon_sizes` | a beat right after it: the three layouts' coupons | [`heatflow_results.mp4`](cad/clips/heatflow_results.mp4) | [5A6dLe-ByV8](https://www.youtube.com/watch?v=5A6dLe-ByV8) | 20.0 s | 0 to 6.5 |
 | 6:56.99 to 7:08.91 | `viewport_stress` | a beat right after it: the windows | same | same | | 13.5 to 20.0 |
 | 7:17.51 to 7:30.83 | `chem_preheat` | a beat right after it: option C's gas history | same | same | | 7.0 to 13.0 |
-| 8:05.94 to 8:14.51 | `c5` (the side viewport) | a beat right after it: option C's camera path | [`c_imaging.mp4`](cad/clips/c_imaging.mp4) | C_IMAGING_ID | 6.2 s | all |
+| 8:05.94 to 8:14.51 | `c5` (the side viewport) | a beat right after it: option C's camera path | [`c_imaging.mp4`](cad/clips/c_imaging.mp4) | [QZWUZAPzYOc](https://www.youtube.com/watch?v=QZWUZAPzYOc) | 6.2 s | all |
 | 8:50.11 to 9:04.61 | `c7` (cool-down, the 65 min run) | a beat right after it (still) | [`img/cycle_time.png`](img/cycle_time.png) | (a still) | hold 8 s | all |
 | 18:01.35 to 18:08.72 | after `q11`, the last question card | a twelfth card, for Rob | [`img/q12_cold_wall.png`](img/q12_cold_wall.png) ([`card_q12.py`](card_q12.py), v4's own `Card` class and rules) | (a still) | hold 6 s or more | all |
 
@@ -82,6 +82,9 @@ comes from the file named. The lines pass `cringe-filter lint` (0.2.0, tutorial 
   does. The gate valves are drawn open, and the clip is not to time (the real moves take 1 to 2 min each).
 - **`b_reveal`:** the cut plane reaches the cross only near the end of its 3 s sweep, so most of the sweep looks
   still. Hold its last frame (the labeled section) longer if the narration needs it.
+- **`c_imaging`:** `check_flicker.py` finds one small event from 2.4 to 3.7 s, in 3 blocks (it fails at 5). It is
+  where the moving cut plane passes the furnace's heater rods and lining, so the cut faces change from frame to
+  frame. If it shows on a large screen, start the clip at 3.7 s, after the sweep.
 - **Heat-flow figures:** simulated on the coarse mesh. Option C's medium mesh agrees within 0.1 K; B has no mesh
   check yet (ORC jobs packaged in `simulation/coupled-cht/options/orc/`). B's viewport stress is scaled from A's
   two-way result, not computed.
