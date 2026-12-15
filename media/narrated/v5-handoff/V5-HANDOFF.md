@@ -35,6 +35,7 @@ Cut only the spans listed:
 | 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 3:05.03 to 3:17.03 | `cam_spacer` (`cam_FP-26`, where v4's 0.1 s caption flashed at 3:07) | cam_spacer_FP-26: [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | [at4CcjQcM9U](https://www.youtube.com/watch?v=at4CcjQcM9U) | 0 to 4.96, 30 to 37 | **PASS**: frames OK; each span passes check_flicker; whole clip: 1 failing event, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout | pingA_S1_cad_zoom: [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | [ZMrYm-LUOiU](https://www.youtube.com/watch?v=ZMrYm-LUOiU) | 16.4 to 21.7, 35.5 to 40.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
+| not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S2 for a v5 that shows ping A's layout | pingA_S2_cad_zoom: [`pingA_S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S2_cad_zoom.mp4) | [5pgoudNq1T8](https://www.youtube.com/watch?v=5pgoudNq1T8) | 5.7 to 11.1, 41.9 to 47.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout | pingA_S3_cad_zoom: [`pingA_S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S3_cad_zoom.mp4) | [HnM4OtwebHA](https://www.youtube.com/watch?v=HnM4OtwebHA) | 20.3 to 25.6, 45.4 to 50.7 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
 <!-- clip table: end -->
 
@@ -152,7 +153,11 @@ because the lab layout's clips have the same file names:
 - **S3** (`pingA_S3_cad_zoom.mp4`, HnM4OtwebHA): the place at 20.3 s and the grip at 45.5 s pass. The grip at 8.6 s
   and the place at 56.2 s fail on fast motion in the zoom-in and zoom-out (8, 8 and 5 blocks), as in the lab
   layout's S2 and S3, so `clips.json` lists only the two that pass.
-- **S2:** rendering at hand-over time, see the end of this file.
+- **S2** (`pingA_S2_cad_zoom.mp4`, 5pgoudNq1T8): the two grips, at 5.8 s and 41.9 s, pass. The two places, at
+  17.3 s and 55.7 s, fail the same way (8 to 12 blocks), so `clips.json` lists only the grips.
+
+In all three layouts' clips, the zooms that fail do so only in their zoom-in and zoom-out, at the dolly's top speed.
+A slower zoom (`ZOOM_IN_S` and `ZOOM_OUT_S` in `render.py`) is the fix to try before v5 uses one of them.
 
 ## 2:22, the preheater's role
 

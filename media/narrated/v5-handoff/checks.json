@@ -462,5 +462,39 @@
    }
   ],
   "passed": true
+ },
+ "pingA_S2_cad_zoom.mp4": {
+  "clip": "(scratch) pingA_S2_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 1030,
+  "seconds": 68.67,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "pingA_S2_cad_zoom.mp4: 1030 frames at 15 fps; 101 A-B-A pictures in 15 events, 7 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 753}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 5.7,
+    "t1": 11.1,
+    "rc": 0,
+    "summary": "80 frames at 15 fps; 18 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55}"
+   },
+   {
+    "t0": 41.9,
+    "t1": 47.2,
+    "rc": 0,
+    "summary": "79 frames at 15 fps; 14 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 54}"
+   }
+  ],
+  "passed": true
  }
 }

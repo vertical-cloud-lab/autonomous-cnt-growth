@@ -150,3 +150,12 @@ pushed as `claude/v4-video-fixes`.
 - **22:56, ping A's own-layout S1 zoom.** 686 frames; both zoom spans (16.4 to 21.7 s and 35.5 to 40.9 s) pass
   check_flicker; the 5 failing whole-clip events are the camera moves between shots. Uploaded unlisted:
   ZMrYm-LUOiU, release asset `pingA_S1_cad_zoom.mp4`.
+- **23:04 to 23:19, ping A's own-layout S3 and S2 zooms.** S3 (992 frames): the place at 20.3 s and the grip at
+  45.5 s pass check_flicker; the grip at 8.6 s and the place at 56.2 s fail on fast motion in the zoom-in and
+  zoom-out (8, 8 and 5 blocks). S2 (1030 frames): its second half failed three times on display :197 with "bad X
+  server connection", so it was re-rendered on :195 and the clip encoded again from all 1030 frames. Its two grips
+  (5.8 and 41.9 s) pass; its two places (17.3 and 55.7 s) fail the same way (8 to 12 blocks). `clips.json` lists
+  only the zooms that pass. Uploaded unlisted: S3 HnM4OtwebHA, S2 5pgoudNq1T8 (release assets `pingA_S3_cad_zoom.mp4`
+  and `pingA_S2_cad_zoom.mp4`).
+- **23:05, FP-04 not rendered.** FP-04 is the mirror half of FP-03 (the stem clamp's -x half), so its clip would
+  show the same cuts; the job chain was stopped before it started, to leave the CPU for the checks.
