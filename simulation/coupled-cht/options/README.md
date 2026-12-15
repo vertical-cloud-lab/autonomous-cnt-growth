@@ -197,10 +197,15 @@ read low.
 - **`option_c.square_section`: "50 x 50 mm outside, 3.0 mm wall, so its bore matches the round tube."** It doesn't:
   the 44 × 44 mm square bore's corners lie 31.1 mm from the axis, outside the round tube's 22 mm bore, so each end
   of the square section needs a closing wall (modeled as a 3 mm quartz wall with the 44 mm round hole through it).
-- **`option_c.growth_furnace.bore: 60.0`** cannot take that square section: its diagonal is 70.7 mm. The growth
-  furnace needs a channel of at least about 72 mm at the window (a 3 in. tube furnace, or a split furnace with a
-  machined square cavity), or the square section needs corner radii of at least about 13 mm to pass a 60 mm bore.
-  The model keeps the 60 mm channel's radiation and air-gap coefficients for the flats.
+  The CAD now draws the same walls (`design/growth/options/cad/model_c.py`), and params.yaml's comment says so.
+- **`option_c.growth_furnace.bore: 60.0`** cannot take that square section: its diagonal is 70.7 mm. A round
+  channel would need about 72 mm, or the square section corner radii of about 13 mm or more. The CAD, though,
+  uses MTI's heating cavity from the library model (`cad/library/mti/OTF-1200X-S/`: 85 mm wide, 35 mm deep in
+  each half, from MTI's module photo), which takes the square section with 17.5 mm to spare at the sides and
+  10 mm top and bottom, and its interference checks pass. params.yaml now calls the 60 mm this model's radiation
+  channel. The model keeps the 60 mm channel's radiation and air-gap coefficients for the flats; in the real
+  cavity the flats face the wall across a wider gap, so their air-gap conduction is lower than modeled. MTI's
+  quote for the slotted furnace should confirm the 2 in. module's cavity.
 - **`option_c.sled`** gives no plate thickness or runner height. The model uses a 3 mm plate and runners that stop
   1 mm above the round floor (agent-proposed). The comment "step into the square section's flat floor <= 1 mm"
   holds: at y = ±6 mm the round floor is at z = -21.17 mm and the flat floor at -22.0, a 0.83 mm step.
@@ -223,9 +228,9 @@ read low.
   The real coupon sees part of the furnace wall straight through the tube, which pulls it toward the set point, and
   the real window absorbs and loses less than the model's opaque one. Both models (A, B and C) use the same gray
   surfaces, so the comparison between layouts is fairer than the absolute numbers.
-- **Option C's 50 × 50 mm square section does not fit a 60 mm heater channel.** Its diagonal is 70.7 mm. The model
-  keeps the 60 mm channel's radiation coefficients and leaves the geometry of the larger bore out; see the
-  params.yaml notes above.
+- **Option C's heater channel is a round 60 mm stand-in.** The square section's 70.7 mm diagonal does not fit it;
+  the CAD's 85 x 70 mm cavity does. The model keeps the 60 mm channel's radiation coefficients and leaves the
+  cavity's shape out; see the params.yaml notes above.
 - **Option B's viewport stress is scaled, not computed.** The single model's glass temperatures, scaled by A's
   two-way result; a two-way (preCICE) run of B is the check, and is the parent folder's ORC job pattern.
 - **Option B3's inlet seals** ran 2,000 iterations from B2's field, short of the parent model's 5,000-iteration

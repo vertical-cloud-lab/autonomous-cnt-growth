@@ -135,6 +135,27 @@ below the button heater's thermocouple in today's cell, with a 12.1 K spread acr
 | Corner against center on the dummy coupon | within 5 K | REQ-301 (5 C at the substrate) |
 | Preheat effect on 10 min height, coupon at 750 C | recorded at each preheat; no limit (SQ-31's evidence) | SQ-31 |
 
+**What the coupled model predicts, to check against** ([`simulation/coupled-cht/options/`](../../../../simulation/coupled-cht/options/README.md);
+simulated for the instrument's own parts, recipe A at 1200 sccm, 15 mm coupon, unmeasured):
+
+| Stage | Hardware the model stands for | Coupon center (spread across 15 mm) | Acetylene at the catalyst |
+|---|---|---|---|
+| C1 | option A: one button at 950 C | 780.5 C (12.1 K) | 29 ppm, preheat off; 576 ppm at 750 C |
+| C2 | option B: both buttons at 950 C, 8 mm gap | 865.0 C (33.6 K) | 852 ppm, preheat off; 1,389 ppm at 750 C |
+| A, in a 2 in. tube | option C: furnace at 750 C | 737.7 C (1.9 K) | 456 ppm, preheat off; 952 ppm at 750 C; the feed over-cracked at 850 and 950 C |
+
+- C1 and C2 test the model too, when the stage matches its geometry (a 1 in. button under the 1.6 mm quartz
+  carrier). If the dummy coupon's center reads within 20 K of the table and its corner-to-center difference
+  within 5 K of the model's (agent-proposed limits), the model can stand in for coupon thermocouples in the
+  design work that follows. A borrowed heater of another shape is compared with its own run of the model.
+- C2's viewport: the model scales its glass to 14.1 to 15.4 MPa, against 4 to 6 MPa allowed, because the second
+  heater sits in the viewport's view (RISK-348). Shield the viewport or use a sapphire window in C2, and log its
+  rim temperature.
+- The preheat sweep's top points: in a 2 in. tube (3.5 to 4.2 s in the preheater) the model has 850 and 950 C
+  leave 23 % and 5 % ethylene and 3.6 % and 11 % benzene (RISK-349). In stage A, log the tube's ID and heated
+  length, so the residence at each point is known, and look for tar at the outlet and on the tube after the 850
+  and 950 C runs.
+
 **Extra parts** (BOM columns, notes = poc): a 2.75 in. CF or KF50 cross with a power and thermocouple
 feedthrough, a second feedthrough for C2, 0.25 mm Type K wire and alumina cement, molybdenum wire and alumina
 discs if no button heater can be borrowed, and a second low-voltage DC supply (borrow). About $700 to $1,500 on

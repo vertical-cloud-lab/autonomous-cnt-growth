@@ -15,11 +15,14 @@ depth of today's cell (option A, [`../cad/model.py`](../cad/model.py)). Everythi
 | Robot hand-off | fork through a 2.5 in. gate, no BOM line (IF-02, IF-03 open) | as A | fixed PEEK shelf at ping A's pose, 1059 mm, 75 mm out of the face; checked in ping A's planner ([`robot_check_c.py`](robot_check_c.py)) |
 | Side view | camera through a purged 4.5 in. viewport, no backlight window (IF-04) | as A, with the top heater's glow in the field | shadow image through two furnace slots and a flat quartz wall (closes IF-04) |
 | Top port | free (probe, balance, Raman) | taken by the top heater | none at the growth zone |
-| Preheat residence at 1200 sccm (REQ-302: 1 s) | 0.88 s at 750 C | as A | 4.1 s at 750 C (304 cm3 heated) |
+| Preheat residence at 1200 sccm (REQ-302: 1 s) | 0.88 s at 750 C | as A | 4.1 s at 750 C (304 cm3 heated, gas at the set point); 4.2 s in the coupled 1D model, whose gas is cooler near the inlet |
 | Run time, place to pick at 60 C (REQ-310: 45 min) | 65.3 min | 69 to 77 min | 32 to 53 min ([`cycle-time.md`](cycle-time.md)) |
 | Parts cost against A | | +5,646 to +9,354 USD | +11,875 to +43,272 USD, of which 18,300 to 44,400 are quote placeholders ([`bom-delta.md`](bom-delta.md)) |
 | Window fouling | purged cold viewport; tars settle on it | as A, more gas heated near the coupon | carbon on hot flats; air burn-out with the tube empty (RISK-341, RISK-346) |
-| Heat flow (coupled model) | 12.1 K across a 15 mm coupon; coupon 171 K below the heater thermocouple; viewport 7.9 MPa | being run: `simulation/coupled-cht/options/` | being run: `simulation/coupled-cht/options/` |
+| Coupon in the coupled heat-flow model (15 mm, recipe A) | 780.5 C at a 950 C heater, 12.1 K across it, ±5 K square 10 mm | 865.0 C with both heaters at 950 C, 33.6 K across it, ±5 K square 5 mm | 737.7 C at a 750 C furnace, 1.9 K across it, the whole coupon within ±5 K |
+| Window in the same model | viewport glass 7.9 MPa against 4 to 6 MPa allowed | 14.1 to 15.4 MPa (scaled from A) | square section's flat 615 to 747 C, 2.9 MPa against fused quartz's 7 |
+| Acetylene at the catalyst, preheater off / at 750 C | 29 / 576 ppm | 852 / 1,389 ppm (both heaters at 950 C) | 456 / 952 ppm; 850 and 950 C over-crack the feed (below) |
+| Seals | inlet coupling 299 C with the preheater on, past FKM's 204 C (RISK-312) | as A, plus the top heater's PEEK connector at 160 to 181 C (past PEEK's 143 C glass transition) | quartz at the KF50 couplings 22 to 44 C (inlet) and 32 C (outlet): cold O-rings |
 
 ## Files
 
@@ -34,7 +37,9 @@ depth of today's cell (option A, [`../cad/model.py`](../cad/model.py)). Everythi
 | [`cycle_time.py`](cycle_time.py), [`cycle-time.md`](cycle-time.md) | run time of A, B and C, with the basis of every step; [`img/cycle_time.png`](img/cycle_time.png) |
 | [`imaging-and-fouling.md`](imaging-and-fouling.md) | the imaging path of B and C and the window fouling and burn-out plan |
 | [`twin-ops-cost.md`](twin-ops-cost.md) | what changes in the digital twin (issue 72), in operations and in cost |
-| [`cad/render_opts.py`](cad/render_opts.py), [`cad/img/`](cad/img/) | stills and clips for the v5 re-cut ([`V5-HANDOFF.md`](V5-HANDOFF.md)) |
+| [`cad/render_opts.py`](cad/render_opts.py), [`cad/img/`](cad/img/) | stills for the v5 re-cut ([`V5-HANDOFF.md`](V5-HANDOFF.md)) |
+| [`cad/anim_opts.py`](cad/anim_opts.py), [`cad/clips/`](cad/clips/) | clips for the v5 re-cut: C's loading (every frame's motion replayed against the fixed parts first, [`cad/out/anim_c_loading_check.md`](cad/out/anim_c_loading_check.md)), C's imaging section, B's cutaway, and the heat-flow results |
+| [`../../../simulation/coupled-cht/options/`](../../../simulation/coupled-cht/options/README.md) | the coupled heat-flow model run on B and C, with the mesh checks packaged for ORC |
 
 Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about 10 min, `model_b.py` 7 min,
 `robot_check_c.py` 2.5 min.
@@ -54,6 +59,41 @@ Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about
 - **Option B.** The top stage mirrors today's bottom stage with posts 13.9 mm longer. It passes the top arm with
   3.1 mm radial clearance and leaves 4.0 mm above the coupon on the robot's load path.
 
+## What the heat-flow model found
+
+Ping J's coupled model, run on both layouts ([`simulation/coupled-cht/options/README.md`](../../../simulation/coupled-cht/options/README.md):
+OpenFOAM for the gas and solids, Cantera with the CRECK mechanism for the chemistry, CalculiX for C's window). All
+numbers are simulated on the coarse mesh (C also on the medium mesh, within 0.1 K), for recipe A at 1200 sccm and
+a 15 mm coupon.
+
+- **C holds the coupon evenly.** 737.7 C, 12.3 K under the furnace's set point, with 1.9 K across the coupon. The
+  little spread there is runs toward the two cold slots.
+- **B heats the coupon but not evenly.** With both buttons at 950 C the coupon reaches 865 C, 85 K under the
+  heaters instead of A's 170 K, but its spread nearly triples to 33.6 K: the top button's 25.4 mm face fills less
+  of the view from the coupon's corners than from its center. Turning the top button down to 850 C leaves 27.6 K.
+- **B overheats its glass and its top connector.** The second button doubles the viewport glass's hot-to-cold
+  difference, which scales A's two-way 7.9 MPa to 14.1 to 15.4 MPa, against 4 to 6 MPa allowed for glass. The top
+  stage's PEEK connector reads 160 to 181 C. B needs a shield in the viewport arm and a ceramic connector before
+  anything else (RISK-348).
+- **C's preheat range is off to 750 C.** Its 2 in. tube holds the gas 3.5 to 4.2 s in the preheater, so at 850
+  and 950 C the model has it over-cracked: ethylene falls to 23 % and 5 % of the gas (58 % enters), and benzene,
+  the start of tar and soot, reaches 3.6 % and 11 % (RISK-349). At 750 C it gives 952 ppm of acetylene at the
+  catalyst against A's 576.
+- **C's window flat stays well inside its rating.** The slot cools the flat to 615 C in a 744 C wall, which peaks
+  at 2.85 MPa; fused quartz's low expansion forgives a 129 K difference.
+- **The furnace channel.** The heat-flow model wraps the tube in a round 60 mm channel for its radiation and gap
+  coefficients, which a 50 x 50 mm square section (70.7 mm across its corners) could not pass. The CAD uses MTI's
+  heating cavity instead (85 mm wide, 35 mm deep in each half, from MTI's module photo in
+  `cad/library/mti/OTF-1200X-S/`), which takes the square section with 17.5 mm to spare at the sides and 10 mm
+  top and bottom, and its interference checks pass. MTI's quote for the slotted furnace should confirm the 2 in.
+  module's cavity; if it is smaller, the square section needs corner radii of 13 mm or more.
+
+![Coupon temperature in A, B and C](../../../simulation/coupled-cht/options/out/figures/options_coupons.png)
+
+![Gas temperature history in option C](../../../simulation/coupled-cht/options/out/figures/options_gas_history.png)
+
+![Window stress in A, B and C](../../../simulation/coupled-cht/options/out/figures/options_window.png)
+
 ## Measured against assumed
 
 | Number | Value | Source |
@@ -66,6 +106,9 @@ Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about
 | Cool-down of C's sled to 60 C | 7.4 to 17.2 min | lumped estimate in `cycle_time.py`, unmeasured |
 | Window fouling interval | unknown | POC-IS-01 stage T measures it |
 | Coupon temperature against heater thermocouple | unmeasured | POC-301 extension measures it (REQ-344) |
+| Option C's furnace wall profile (flat over the heated 200 mm, cos² to room temperature at the body's end) | agent-proposed; no measured profile of this furnace family found | a thermocouple traverse of the real furnace |
+| Option C's heating cavity, 85 mm wide and 70 mm tall | MTI module photo, read for the library model; unconfirmed for the 2 in. module | MTI's answer with the slotted-furnace quote |
+| Heat-flow numbers for B and C | coarse mesh (C's medium mesh agrees within 0.1 K); B has no mesh check yet | ORC jobs in `simulation/coupled-cht/options/orc/`, not run |
 
 ## Open for Rob and Sterling
 
@@ -75,6 +118,9 @@ Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about
 3. Air for burn-outs (RISK-346): a new gas for the safety task (IF-14).
 4. Option C's top approach is gone (REQ-308): is at-line top-down measurement enough, with SQ-05 left to option D?
 5. Rob's group's cold-wall experience: the questions in [`../../../outreach/rob-cold-wall-reply.md`](../../../outreach/rob-cold-wall-reply.md).
+6. Option C's preheat cap (RISK-349): the model says 850 and 950 C over-crack the feed in a 2 in. tube. Keep C's
+   preheat at 750 C or below, or give the preheat zone a narrower tube (a joint in the quartz), until POC-301's
+   stage A shows what Rob's furnace does at those set points?
 
 ![Option C overview](cad/img/c_overview.png)
 

@@ -13,15 +13,16 @@ number comes from, so that an issue 72 run can make the change. Nothing below is
 | Run time, place to pick at 60 C (`operations/data/params.yaml`, `cycle.scenarios`) | 65.29 min (`pick_60C`) | 69 to 77 min | 32 to 53 min | [`cycle-time.md`](cycle-time.md) |
 | Runs a day, back to back | 22 | 19 to 21 | 27 to 44 | same |
 | Cost of changing the growth temperature between runs | none: the button ramps at 100 C/min or faster (REQ-301) | none | the growth furnace must settle at each new set point: about 20 to 40 min per 100 C step (agent estimate), so the optimizer should batch runs by temperature, or the twin should charge the settle time | MTI furnace (thermal mass of a split tube furnace); to be measured at commissioning |
-| Coupon temperature against the controlling thermocouple | 171 K below the heater thermocouple (coupled model, unmeasured) with a 12.1 K spread | a smaller offset expected (heated from both sides); unmodeled | close to the furnace's: uniform zone +-2 C over 60 mm at 600 C (MTI page) | ping J; MTI; POC-301 measures A and B (REQ-344) |
-| Preheat residence at 1200 sccm | 0.88 s at 750 C | 0.88 s | 4.1 s at 750 C | REQ-302 note |
+| Coupon temperature against the controlling thermocouple | 169.5 K below the heater (780.5 C at 950 C) with 12.1 K across a 15 mm coupon | 85 K below both heaters at 950 C (865.0 C), but 33.6 K across the coupon | 12.3 K below the furnace (737.7 C at 750 C), 1.9 K across the coupon; MTI's uniform zone +-2 C over 60 mm at 600 C | coupled model, unmeasured ([`simulation/coupled-cht/options/`](../../../simulation/coupled-cht/options/README.md)); POC-301 measures A and B (REQ-344) |
+| Preheat range the optimizer may use | off to 1000 C (REQ-302) | same | off to 750 C: 850 and 950 C over-crack the feed in the 2 in. tube (RISK-349) | coupled model's chemistry, unmeasured |
+| Preheat residence at 1200 sccm | 0.88 s at 750 C | 0.88 s | 4.1 s at 750 C (4.2 s in the coupled 1D model) | REQ-302 note |
 | Window cleaning | manual viewport cleaning (operations' maintenance list) | the same, more often if the hotter gas makes more tar | an automated air burn-out, about 20 min of furnace time every N runs; N from POC-IS-01 stage T | [`imaging-and-fouling.md`](imaging-and-fouling.md) |
 | Chiller and cooling-water faults | yes (IF-13) | yes | none | `model_c.py` (no cooled cell) |
 | New failure modes | | top heater (a second G11) | sled jams or chips, arm coupling slips, door or inner gate fails to seal, burn-out interlock trips | RISK-344, RISK-346; probabilities unknown, to be added to `operations/data/failure_modes.csv` as assumptions |
 
 **Direction (not a twin result):** option C roughly doubles the runs a day where the twin's lab is limited by
 cell time, which the v4 twin says it is for 56 % of the year's hours. It adds a temperature-batching constraint
-that the twin's optimizer (qNIPV then EI) does not have today, and it removes the cell's temperature bias. Option
+that the twin's optimizer (qNIPV then EI) does not have today, and it removes most of the cell's temperature bias (12.3 K under the set point and 1.9 K across the coupon in the coupled model, against A's 169.5 K and 12.1 K). It also narrows the preheat the optimizer may choose to off to 750 C (RISK-349). Option
 B costs a few more minutes a run and keeps A's other inputs. A twin run should change the run time first, then
 the batching constraint, then the burn-out downtime, and report each step's effect on tested forests a year and
 on the best recipe's percent of optimum.

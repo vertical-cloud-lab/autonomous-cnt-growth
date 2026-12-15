@@ -322,7 +322,11 @@ def build_static(p: Params = P0) -> dict:
     tube = tube_x(ro, ri, p.x_in, a).fuse(tube_x(ro, ri, b, p.x_out))
     so, si = p.sq_outer / 2, p.sq_outer / 2 - p.sq_wall
     sq = box(a, b, -so, so, -so, so).cut(box(a - 1, b + 1, -si, si, -si, si))
-    # glass-blown transitions: 6 mm long collars where round meets square (drawn as square-to-round lofts' envelope)
+    # each end of the square section is closed by a wall with the round bore through it: the square bore's corners
+    # lie 31.1 mm from the axis, outside the round tube's 25 mm OD, so an open end would leak (found by the heat-flow
+    # model, simulation/coupled-cht/options/README.md; the glassblower's transition replaces this flat wall)
+    for x0 in (a, b - p.sq_wall):
+        sq = sq.fuse(box(x0, x0 + p.sq_wall, -so, so, -so, so).cut(cyl(ri, (x0 - 1, 0, 0), (1, 0, 0), p.sq_wall + 2)))
     tube = tube.fuse(sq).clean()
     P["tube"] = part(tube, QUARTZ, QUARTZ_C, "GC03", 4, "drawn (custom glass)", explode=(0, 0, 160), opacity=0.35,
                      hot=True)

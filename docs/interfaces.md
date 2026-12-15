@@ -165,7 +165,9 @@ front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off t
 the coupon sits in a flat-walled square quartz section, so the backlight shines through the front slot and the
 camera looks through the rear one. `model_c.py` checks both lines of sight, and the lens front sits 48 mm outside
 the furnace. Option B leaves IF-04 open, and its top heater's glow sits at the top of the camera's field
-(`design/growth/options/imaging-and-fouling.md`).
+(`design/growth/options/imaging-and-fouling.md`). In the coupled heat-flow model, C's window flat peaks at 2.9 MPa
+against fused quartz's 7, while B's second heater, in the viewport's view, raises the glass from A's 7.9 MPa to
+14.1 to 15.4 MPa against 4 to 6 MPa allowed (RISK-348), so B needs a shield or a sapphire window first.
 
 ### IF-07 The single top port
 
@@ -234,8 +236,11 @@ no BOM has a chiller and the facility file assumed one came with "the growth tas
 **Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
 
 **Options B and C (issue 84):** option C has no water-cooled cell. Its only O-rings sit 105 and 115 mm from the
-furnace bodies (`model_c.py` checks 100 mm or more), so IF-13 would close for it, pending the coupled model's seal
-temperatures. Option B keeps the cooled cross and IF-13 as it is.
+furnace bodies (`model_c.py` checks 100 mm or more), and the coupled model puts the quartz there at 22 to 44 °C
+(inlet, by preheat) and 32 °C (outlet) ([`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md)),
+so IF-13 closes for C. Option B keeps the cooled cross and IF-13 as it is, and adds heat: its top flange settles
+at 104 °C and the second heater's PEEK connector reads 160 to 181 °C, above PEEK's 143 °C glass transition
+(RISK-348).
 
 ### IF-14 Gas set and probe mount (not scripted)
 
