@@ -1,0 +1,635 @@
+{
+ "commit_model": "f089229",
+ "checks": [
+  {
+   "check": "cross, new supports: every degree of freedom held once (rank 6, none redundant)",
+   "ok": true,
+   "detail": "6 constraints, rank 6, 0 free, 0 redundant; old round cradles: rank 4, 2 free (roll about the cross's axis and slide along it)"
+  },
+  {
+   "check": "old round cradles would let the gate valve roll the cross (Sterling's 2:21 note)",
+   "ok": true,
+   "detail": "step 10: roll moment -13.6 N m against 3.8 N m of friction (mu 0.3), 3.6 times over"
+  },
+  {
+   "check": "new supports: every V-groove face stays pressed at every build step (no lift-off)",
+   "ok": true,
+   "detail": "lowest face load 22.2 N, at the leak check with the bellows pulling 77 N down"
+  },
+  {
+   "check": "new supports: the exhaust could pull at least twice the bellows' vacuum thrust before a V face unloads",
+   "ok": true,
+   "detail": "with the 200 N hold-down: lift-off at 172 N down at the bellows' top, against 77 N (2.2 times); without it, 6 N; a factor 2 needs 178 N of hold-down"
+  },
+  {
+   "check": "CF flange on the 6061 V-groove: contact pressure under 6061's yield",
+   "ok": true,
+   "detail": "peak 77 MPa at 326 N on one 17.3 mm flange; limit 240 MPa / 2"
+  },
+  {
+   "check": "bottom flange on a locator pad: contact pressure under 6061's yield / 2",
+   "ok": true,
+   "detail": "peak 58 MPa at 150 N on a 14 mm pad"
+  },
+  {
+   "check": "quartz tube: bending where it leaves the furnace, under the inlet cap's weight",
+   "ok": true,
+   "detail": "2.09 MPa against 6.8 MPa (23 times under the 48 MPa design strength); cap 0.85 kg at 204 mm"
+  },
+  {
+   "check": "quartz tube at the coupling: offset allowed for 6.8 MPa is wider than the alignment budget",
+   "ok": true,
+   "detail": "0.45 mm for 6.8 MPa (O-ring 100 N/mm over a 146 mm lever); alignment budget 0.13 mm"
+  },
+  {
+   "check": "quartz tube at the coupling: the alignment budget keeps the tube off the metal bore",
+   "ok": true,
+   "detail": "bore clearance 0.19 mm radial for a 25.4 mm tube (the largest accepted) in the 25.78 mm bore, against the 0.13 mm budget"
+  },
+  {
+   "check": "alignment budget at the coupling within 0.20 mm",
+   "ok": true,
+   "detail": "0.13 mm (sum of 5 items)"
+  },
+  {
+   "check": "bottom flange's thermal growth stays inside the locator play (0.15 mm a side)",
+   "ok": true,
+   "detail": "0.059 mm a side at +60 K"
+  },
+  {
+   "check": "carrier: its center of gravity lies well inside the rim (stable on three points)",
+   "ok": true,
+   "detail": "0.36 mm from the axis against the rim's 10.67 mm inner radius"
+  }
+ ],
+ "dof": {
+  "cross_old": {
+   "constraints": 4,
+   "rank": 4,
+   "free": 2,
+   "redundant": 0
+  },
+  "cross_v_only": {
+   "constraints": 4,
+   "rank": 4,
+   "free": 2,
+   "redundant": 0
+  },
+  "cross_new": {
+   "constraints": 6,
+   "rank": 6,
+   "free": 0,
+   "redundant": 0
+  },
+  "tube": {
+   "constraints": 7,
+   "rank": 5,
+   "free": 1,
+   "redundant": 2,
+   "note": "the tube's spin about its own axis is held by O-ring friction only and doesn't matter; the two redundant rows are soft (O-ring and alumina-fiber liner)"
+  },
+  "carrier": {
+   "constraints": 3,
+   "rank": 3,
+   "free": 3,
+   "redundant": 0
+  }
+ },
+ "bellows": {
+  "A_eff_mm2": 757.0,
+  "thrust_N": 76.7,
+  "top": [
+   357.35400000000004,
+   0.0,
+   -116.05
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "title": "Cross into the two V-grooves",
+   "mass_kg": 6.48,
+   "cg_mm": [
+    -0.6,
+    -0.6,
+    -0.6
+   ],
+   "roll_Nm": -0.04,
+   "friction_old_Nm": 1.09,
+   "rolls_on_old": false,
+   "friction_v_Nm": 1.54,
+   "v_faces_N": [
+    22.6,
+    22.6,
+    22.3,
+    22.3
+   ],
+   "locator_N": [
+    0.0,
+    0.0
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 2,
+   "title": "Set the four locator pads on the bottom flange",
+   "mass_kg": 6.48,
+   "cg_mm": [
+    -0.6,
+    -0.6,
+    -0.6
+   ],
+   "roll_Nm": -0.04,
+   "friction_old_Nm": 1.09,
+   "rolls_on_old": false,
+   "friction_v_Nm": 1.54,
+   "v_faces_N": [
+    22.7,
+    22.5,
+    22.5,
+    22.2
+   ],
+   "locator_N": [
+    0.0,
+    -0.4
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 3,
+   "title": "Heater stage into the bottom port",
+   "mass_kg": 8.15,
+   "cg_mm": [
+    -0.4,
+    -0.5,
+    -22.5
+   ],
+   "roll_Nm": -0.04,
+   "friction_old_Nm": 1.37,
+   "rolls_on_old": false,
+   "friction_v_Nm": 1.94,
+   "v_faces_N": [
+    28.5,
+    28.2,
+    28.3,
+    28.0
+   ],
+   "locator_N": [
+    0.0,
+    -0.4
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 4,
+   "title": "Viewport on the back port",
+   "mass_kg": 8.95,
+   "cg_mm": [
+    -0.4,
+    9.8,
+    -20.4
+   ],
+   "roll_Nm": 0.86,
+   "friction_old_Nm": 1.51,
+   "rolls_on_old": false,
+   "friction_v_Nm": 2.13,
+   "v_faces_N": [
+    28.0,
+    34.4,
+    27.7,
+    34.1
+   ],
+   "locator_N": [
+    -0.0,
+    9.1
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 5,
+   "title": "Reducer, nipple and blank on the top port",
+   "mass_kg": 11.76,
+   "cg_mm": [
+    -0.3,
+    10.1,
+    17.8
+   ],
+   "roll_Nm": 1.16,
+   "friction_old_Nm": 1.98,
+   "rolls_on_old": false,
+   "friction_v_Nm": 2.8,
+   "v_faces_N": [
+    36.6,
+    45.2,
+    36.4,
+    45.0
+   ],
+   "locator_N": [
+    -0.0,
+    12.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 6,
+   "title": "Inlet and exhaust adapters",
+   "mass_kg": 14.83,
+   "cg_mm": [
+    -0.2,
+    8.0,
+    14.2
+   ],
+   "roll_Nm": 1.16,
+   "friction_old_Nm": 2.49,
+   "rolls_on_old": false,
+   "friction_v_Nm": 3.53,
+   "v_faces_N": [
+    47.2,
+    55.8,
+    47.0,
+    55.6
+   ],
+   "locator_N": [
+    -0.0,
+    12.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 7,
+   "title": "Cooling coil, one tube, filled with water",
+   "mass_kg": 15.51,
+   "cg_mm": [
+    -0.2,
+    7.6,
+    13.9
+   ],
+   "roll_Nm": 1.16,
+   "friction_old_Nm": 2.61,
+   "rolls_on_old": false,
+   "friction_v_Nm": 3.69,
+   "v_faces_N": [
+    49.6,
+    58.2,
+    49.4,
+    58.0
+   ],
+   "locator_N": [
+    -0.0,
+    12.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 8,
+   "title": "Gate nipple and centering ring",
+   "mass_kg": 17.3,
+   "cg_mm": [
+    -0.2,
+    -7.5,
+    12.5
+   ],
+   "roll_Nm": -1.28,
+   "friction_old_Nm": 2.91,
+   "rolls_on_old": false,
+   "friction_v_Nm": 4.12,
+   "v_faces_N": [
+    64.9,
+    55.4,
+    64.7,
+    55.1
+   ],
+   "locator_N": [
+    0.0,
+    -13.4
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 9,
+   "title": "Gate valve on its rest, then the claws",
+   "mass_kg": 22.39,
+   "cg_mm": [
+    0.2,
+    -62.1,
+    42.7
+   ],
+   "roll_Nm": -13.64,
+   "friction_old_Nm": 3.77,
+   "rolls_on_old": true,
+   "friction_v_Nm": 5.33,
+   "v_faces_N": [
+    65.8,
+    55.0,
+    65.6,
+    54.8
+   ],
+   "locator_N": [
+    0.0,
+    -15.3
+   ],
+   "fixture": "valve rest",
+   "vacuum": false
+  },
+  {
+   "step": 10,
+   "title": "Valve rest out: the locator holds the valve",
+   "mass_kg": 22.39,
+   "cg_mm": [
+    0.2,
+    -62.1,
+    42.7
+   ],
+   "roll_Nm": -13.64,
+   "friction_old_Nm": 3.77,
+   "rolls_on_old": true,
+   "friction_v_Nm": 5.33,
+   "v_faces_N": [
+    128.1,
+    26.9,
+    128.4,
+    27.2
+   ],
+   "locator_N": [
+    0.0,
+    -143.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 11,
+   "title": "Tube coupling on the inlet adapter",
+   "mass_kg": 22.75,
+   "cg_mm": [
+    -2.6,
+    -61.1,
+    42.1
+   ],
+   "roll_Nm": -13.64,
+   "friction_old_Nm": 3.83,
+   "rolls_on_old": true,
+   "friction_v_Nm": 5.41,
+   "v_faces_N": [
+    131.4,
+    30.2,
+    127.6,
+    26.3
+   ],
+   "locator_N": [
+    0.0,
+    -143.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 12,
+   "title": "Quartz tube in (the furnace carries most of it)",
+   "mass_kg": 22.87,
+   "cg_mm": [
+    -3.6,
+    -60.8,
+    41.9
+   ],
+   "roll_Nm": -13.64,
+   "friction_old_Nm": 3.85,
+   "rolls_on_old": true,
+   "friction_v_Nm": 5.44,
+   "v_faces_N": [
+    132.6,
+    31.4,
+    127.2,
+    26.0
+   ],
+   "locator_N": [
+    0.0,
+    -143.2
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 13,
+   "title": "Exhaust cross, gauge, blank, hygrometer",
+   "mass_kg": 25.29,
+   "cg_mm": [
+    17.3,
+    -57.7,
+    38.2
+   ],
+   "roll_Nm": -14.32,
+   "friction_old_Nm": 4.25,
+   "rolls_on_old": true,
+   "friction_v_Nm": 6.02,
+   "v_faces_N": [
+    267.8,
+    161.5,
+    155.4,
+    49.1
+   ],
+   "locator_N": [
+    0.0,
+    -150.3
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 14,
+   "title": "Vent branch",
+   "mass_kg": 27.78,
+   "cg_mm": [
+    35.9,
+    -38.1,
+    28.2
+   ],
+   "roll_Nm": -10.38,
+   "friction_old_Nm": 4.67,
+   "rolls_on_old": true,
+   "friction_v_Nm": 6.61,
+   "v_faces_N": [
+    243.3,
+    166.2,
+    167.9,
+    90.9
+   ],
+   "locator_N": [
+    0.0,
+    -109.0
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 15,
+   "title": "Pump valve and bellows to the pump",
+   "mass_kg": 30.54,
+   "cg_mm": [
+    62.4,
+    -33.8,
+    16.9
+   ],
+   "roll_Nm": -10.14,
+   "friction_old_Nm": 5.14,
+   "rolls_on_old": true,
+   "friction_v_Nm": 7.26,
+   "v_faces_N": [
+    221.9,
+    146.6,
+    206.7,
+    131.4
+   ],
+   "locator_N": [
+    0.0,
+    -106.5
+   ],
+   "fixture": "",
+   "vacuum": false
+  },
+  {
+   "step": 16,
+   "title": "Leak check: the pumped bellows pulls the exhaust down",
+   "mass_kg": 30.54,
+   "cg_mm": [
+    62.4,
+    -33.8,
+    16.9
+   ],
+   "roll_Nm": -10.14,
+   "friction_old_Nm": 5.14,
+   "rolls_on_old": true,
+   "friction_v_Nm": 7.26,
+   "v_faces_N": [
+    156.5,
+    81.2,
+    326.3,
+    251.0
+   ],
+   "locator_N": [
+    0.0,
+    -106.5
+   ],
+   "fixture": "",
+   "vacuum": true
+  },
+  {
+   "step": 17,
+   "title": "First carrier on the heater",
+   "mass_kg": 30.55,
+   "cg_mm": [
+    62.4,
+    -33.8,
+    16.9
+   ],
+   "roll_Nm": -10.14,
+   "friction_old_Nm": 5.14,
+   "rolls_on_old": true,
+   "friction_v_Nm": 7.27,
+   "v_faces_N": [
+    156.5,
+    81.2,
+    326.3,
+    251.0
+   ],
+   "locator_N": [
+    0.0,
+    -106.5
+   ],
+   "fixture": "",
+   "vacuum": true
+  }
+ ],
+ "liftoff_pull_N": 172.0,
+ "liftoff_pull_no_hold_N": 6.0,
+ "hold_needed_N": 178.0,
+ "hold_design_N": 200.0,
+ "tube": {
+  "I_mm4": 10505.0,
+  "lever_mm": 145.8,
+  "k_oring_N_per_mm": 100.0,
+  "k_tube_cantilever_N_per_mm": 732.0,
+  "stress_MPa_per_mm_offset": 15.26,
+  "offset_allowed_mm": 0.446,
+  "metal_clearance_mm": 0.191,
+  "offset_allowed_mm_k_x0.5": 0.837,
+  "offset_allowed_mm_k_x1.5": 0.315,
+  "inlet_cap_kg": 0.851,
+  "inlet_cap_arm_mm": 203.8,
+  "overhang_mm": 179.2,
+  "inlet_cap_stress_MPa": 2.09
+ },
+ "thermal": {
+  "cross_x_between_V_mm": 0.109,
+  "stand_height_mm": 0.057,
+  "furnace_axis_rise_mm": 0.136,
+  "tube_heated_growth_mm": 0.08,
+  "bottom_flange_growth_per_side_mm": 0.059,
+  "carrier_slip_on_rim_mm": 0.089,
+  "assumptions": "cross +30 K when running (water-cooled), stands +10 K, the furnace's steel base +40 K under a 750 C zone (282.5 mm tube axis above the feet, steel 12e-6/K), heated tube 200 mm at +730 K, bottom flange +60 K (the -Z arm has no coil), button rim at 950 C"
+ },
+ "alignment_budget": {
+  "items": [
+   {
+    "what": "shim setting, 0.001 in. (0.025 mm) shim stock: half a step",
+    "mm": 0.013
+   },
+   {
+    "what": "centering the tube in the coupling's bore: feeler-gauge reading, 0.02 mm leaves",
+    "mm": 0.025
+   },
+   {
+    "what": "thermal: furnace axis rise less stand growth",
+    "mm": 0.079
+   },
+   {
+    "what": "cross reseated in its V-grooves",
+    "mm": 0.01
+   },
+   {
+    "what": "locator play at the coupling (roll 0.15 mm at 95 mm, 0 mm on the axis)",
+    "mm": 0.0
+   }
+  ],
+  "total_mm": 0.127
+ },
+ "carrier": {
+  "mass_g": 5.5,
+  "cg_offset_mm": 0.36,
+  "rim_inner_r_mm": 10.67,
+  "tipping_push_at_end_N": 0.074,
+  "tipping_push_g": 7.5
+ },
+ "contact": {
+  "flange_on_V": {
+   "load_N": 326.3,
+   "length_mm": 17.272,
+   "half_width_mm": 0.156,
+   "p0_MPa": 77.148,
+   "tau_max_MPa": 23.145,
+   "limit_MPa": 240.0
+  },
+  "flange_on_locator_pad": {
+   "load_N": 150.3,
+   "length_mm": 14.0,
+   "half_width_mm": 0.118,
+   "p0_MPa": 58.167,
+   "tau_max_MPa": 17.45
+  },
+  "carrier_on_rim": {
+   "load_N": 0.054,
+   "rim_area_mm2": 149.0,
+   "mean_pressure_kPa": 0.362
+  }
+ },
+ "sf_quartz": 7.06,
+ "mu": 0.3
+}
