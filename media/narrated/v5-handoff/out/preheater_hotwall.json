@@ -1,17 +1,27 @@
 {
  "clip": "out/preheater_hotwall.mp4",
- "seconds": 17.0,
+ "seconds": 21.52,
  "fps": 25,
  "numbers": {
   "residence_today_s": 0.881,
-  "residence_option_c_s": 4.1,
+  "residence_option_c_s": 4.2,
   "growth_furnace_C": 750.0,
   "preheat_C": 750.0,
-  "req302_min_s": 1.0
+  "req302_min_s": 1.0,
+  "c2h2_today_ppm": [
+   29,
+   576
+  ],
+  "c2h2_option_c_ppm": [
+   456.0,
+   952.0
+  ]
  },
  "sources": {
   "residence_today_s": "simulation/coupled-cht/out/chem/byua_950_pre_it2.json tube_residence_s",
-  "residence_option_c_s": "requirements/requirements.yaml REQ-302 result_note, branch claude/hot-vs-cold-wall at fbe14eb (304 cm3 heated)",
+  "c2h2_today_ppm": "simulation/coupled-cht/out/chem/byua_950_coarse_bare.json and byua_950_pre_it2.json X_at_catalyst C2H2 (preheater off, 750 °C)",
+  "residence_option_c_s": "simulation/coupled-cht/options/out/options_summary.csv, C (750) preheat_residence_s 4.167, branch claude/hot-vs-cold-wall at 23e5afb",
+  "c2h2_option_c_ppm": "the same CSV, C (off) and C (750) C2H2_ppm 455.56 and 951.66; RISK-349 (over-cracking at 850 and 950 °C) in requirements/risks.csv, same commit",
   "growth_furnace_C": "design/growth/options/params.yaml option_c.growth_furnace.setpoint, branch claude/hot-vs-cold-wall",
   "still": "design/growth/options/cad/img/c_overview.png at a1bfdd2 (child 1)"
  },
@@ -24,17 +34,27 @@
   {
    "text": "The first furnace preheats the gas, as today; the second heats the coupon",
    "start_s": 6.0,
-   "end_s": 10.52
+   "end_s": 9.0
   },
   {
-   "text": "The 2 in. tube keeps the gas in the preheater 4.1 s, against 0.88 s today",
-   "start_s": 10.52,
-   "end_s": 13.52
+   "text": "The 2 in. tube keeps the gas in the preheater 4.2 s, against 0.88 s today",
+   "start_s": 9.0,
+   "end_s": 12.52
+  },
+  {
+   "text": "The growth furnace alone gives 456 ppm; the preheater doubles it",
+   "start_s": 12.52,
+   "end_s": 15.4
+  },
+  {
+   "text": "At 850 °C and above, the 2 in. tube over-cracks the feed into tar and soot",
+   "start_s": 15.4,
+   "end_s": 18.0
   },
   {
    "text": "Option C as modeled in CadQuery: agent-proposed (DEC-340), not built",
-   "start_s": 13.52,
-   "end_s": 17.0
+   "start_s": 18.0,
+   "end_s": 21.52
   }
  ],
  "short_captions": []

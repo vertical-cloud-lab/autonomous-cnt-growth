@@ -25,12 +25,14 @@ Cut only the spans listed:
 | 0:52.23 to 1:03.75 | `kit_robot` | kit_robot_crate: [`robotics-robot.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/robotics-robot.mp4) | [RLeaGVdaUSM](https://www.youtube.com/watch?v=RLeaGVdaUSM) | 0 to 7, 10.6 to 17.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | about 0:36.7 to 0:41.2 | `kit_growth` (its first span, `kit_full` 55.5 to 60.0: the MTI quartz tube's carton) | kit_inserts: [`kit-inserts.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/kit-inserts.mp4) | [WDysWWhOxXA](https://www.youtube.com/watch?v=WDysWWhOxXA) | 0 to 4.2 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:21.89 to 2:28.56 | `rc_furnace` (follows it, or plays over it) | preheater: [`preheater.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater.mp4) | [S_SbeP9MX_o](https://www.youtube.com/watch?v=S_SbeP9MX_o) | 0 to 10.4 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
-| 2:21.89 to 2:28.56 | `rc_furnace` (the hot-wall version: use it where v5 presents option C, DEC-340, as the baseline) | preheater_hotwall: [`preheater_hotwall.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater_hotwall.mp4) | [ZB5DSwBeJZI](https://www.youtube.com/watch?v=ZB5DSwBeJZI) | 0 to 17 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 2:21.89 to 2:28.56 | `rc_furnace` (the hot-wall version: use it where v5 presents option C, DEC-340, as the baseline) | preheater_hotwall: [`preheater_hotwall.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater_hotwall.mp4) | [gmJlwYDGlGQ](https://www.youtube.com/watch?v=gmJlwYDGlGQ) | 0 to 21.52 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 4:47.24 to 5:03.69 | `s1_cad` (`lab_S1_cad`, same spans) | S1_cad_zoom: [`S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_cad_zoom.mp4) | [zTOQF2PAaxU](https://www.youtube.com/watch?v=zTOQF2PAaxU) | 13.7 to 21.4, 31.7 to 38.8 | **PASS**: frames OK; each span passes check_flicker; whole clip: 6 failing events, all outside the spans |
+| 5:03.69 to 5:14.91 | `s1_mujoco` (`lab_S1_mujoco`, same spans) | S1_mujoco_zoom: [`S1_mujoco_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_mujoco_zoom.mp4) | [KGzggkm5WYY](https://www.youtube.com/watch?v=KGzggkm5WYY) | 13.7 to 21.4, 31.7 to 38 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
 | 5:14.91 to 5:30.19 | `s2_tray` and `s2_seat` (`lab_S2_cad`, same spans) | S2_cad_zoom: [`S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S2_cad_zoom.mp4) | [p6gw5QlqUb0](https://www.youtube.com/watch?v=p6gw5QlqUb0) | 2 to 15, 50.8 to 61.8, 62.7 to 66.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 8 failing events, all outside the spans |
 | 5:30.19 to 5:35.26 | `s3_cad` (`lab_S3_cad`, same span) | S3_cad_zoom: [`S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S3_cad_zoom.mp4) | [ApkIm6rVs98](https://www.youtube.com/watch?v=ApkIm6rVs98) | 51.4 to 60.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 8 failing events, all outside the spans |
 | 1:27.22 to 1:39.40 | `rc_stands` (reaction-chamber build clip 3.62 to 15.80) | rc_stands_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 0 to 11.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
-| 2:51.15 to 2:59.10 | `cam_post`, its first part (`cam_FP`-07 0 to 7.95) | cam_post_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 11.72 to 18.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 2:51.15 to 2:59.10 | `cam_post`, its first part (`cam_FP-07` 0 to 7.95) | cam_post_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 11.72 to 18.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 <!-- clip table: end -->
 
 [`handoff_table.py`](handoff_table.py) writes the table from `clips.json` and `checks.json`; `--check` fails if the
@@ -120,6 +122,12 @@ Each v4 robot segment holds one grip or one place, so v5 can keep v4's segment t
 
 The spans v5 uses pass.
 
+**`s1_mujoco`** (5:03.69 to 5:14.91) shows the same grip and place in MuJoCo's physics. `S1_mujoco_zoom.mp4` has the
+same zooms at the same times as `S1_cad_zoom.mp4`, from a fresh run of the lab layout's MuJoCo simulation (result
+PASS; the carrier slips 0.386 mm in S1, as in ping F's run). Both spans v5 uses pass `check_flicker.py`. Its 5
+failing whole-clip events are the camera moves between shots, at the same times as in the CAD clip. This runner
+has no EGL, so MuJoCo drew through GLFW on the X display (`MUJOCO_GL=glfw`).
+
 The lab-layout clips (ping F's plan, `CNT_CELL_LAYOUT=lab`) are the ones v4 cut from. Ping A's own cell layout has
 the same zooms (`design/robotics/cell/out/clips/S1_cad_zoom.mp4` and so on); `clips.json` lists them, but no v4 beat
 uses them.
@@ -137,24 +145,33 @@ Where the tube furnace first appears (v4 `rc_furnace`, 2:21.89 to 2:28.56), the 
 [`preheater_clip.py`](preheater_clip.py) reads these numbers from ping J's committed results. The clip is a
 10.4 s schematic, tagged as one. It can follow the furnace shot or play over it.
 
-**The hot-wall version** ([`preheater_hotwall_clip.py`](preheater_hotwall_clip.py), 17 s) is for a v5 that presents
-option C as the baseline. Child 1's DEC-340 proposes option C; it is agent-proposed, and DEC-301 stays open for Rob
-and Sterling. The clip shows option C in the same style:
+**The hot-wall version** ([`preheater_hotwall_clip.py`](preheater_hotwall_clip.py), 21.5 s) is for a v5 that
+presents option C as the baseline. Child 1's DEC-340 proposes option C; it is agent-proposed, and DEC-301 stays open
+for Rob and Sterling. The clip shows option C in the same style:
 - A transfer arm sets the coupon on its quartz sled in a second MTI furnace, which stays at the recipe's 750 °C all
   day. The arm backs out and the inner gate closes.
 - Today's MTI furnace still preheats the gas.
 - A bar chart gives the time the gas spends in the preheater at 750 °C and 1,200 sccm: 0.88 s in today's 1 in. tube
-  (ping J's JSON) against 4.1 s in option C's 2 in. tube (REQ-302's note on child 1's branch). REQ-302 asks for at
-  least 1 s.
+  against 4.2 s in option C's 2 in. tube. REQ-302 asks for at least 1 s.
+- A second chart gives acetylene at the catalyst with the preheater off and at 750 °C: 29 to 576 ppm in today's cell,
+  456 to 952 ppm in option C. Option C's growth furnace already heats the gas on its way to the coupon (1.35 s above
+  700 °C), so the preheater doubles the acetylene there rather than raising it twentyfold.
+- The caption then gives the limit child 1's model found (RISK-349): at 850 °C and above, the 2 in. tube over-cracks
+  the feed into tar and soot, so option C's useful preheat is off to 750 °C.
 - It ends on child 1's CadQuery still of option C (`c_overview.png` at a1bfdd2). The still is cropped to its view,
   so every label stays at 48 px.
 
-There is no acetylene number for option C yet: child 1's heat-flow runs on options B and C were still going when
-this was made. If they report one, the bar chart can show it the way `preheater.mp4` does.
+All the option C numbers come from child 1's runs of ping J's coupled model
+(`simulation/coupled-cht/options/out/options_summary.csv` on `claude/hot-vs-cold-wall` at 23e5afb); today's cell's come
+from ping J's own runs of it. The charts are tagged SIMULATED, the schematic and the still RENDER. The first upload
+(ZB5DSwBeJZI, 17 s, residence chart only) was made before child 1's heat-flow results were in; use
+`gmJlwYDGlGQ`. Child 1's draft narration for its heat-flow beat says the same: "Above 750 degrees that cracks too
+much ethylene, so its preheat stops there."
 
 ## Not done
 
-- **MuJoCo clips:** the v4 beat `s1_mujoco` (5:03.69 to 5:14.91) was not re-rendered with zooms.
+- **MuJoCo zooms for S2 and S3:** v4 uses only `s1_mujoco` (5:03.69 to 5:14.91), which `S1_mujoco_zoom.mp4` replaces.
+  S2's and S3's MuJoCo clips were not re-rendered with zooms.
 
 ## Re-making a clip
 
@@ -162,8 +179,8 @@ this was made. If they report one, the bar chart can show it the way `preheater.
 |---|---|
 | Kit | ping G's `media/parts-kit/kit_render.py` (see its README); the packaging comes from `media/parts-kit/shipping.py` |
 | Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/machining/out/`, key frame to `fab/machining/img/` (then `manifest.py write fab/machining`) |
-| Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout) |
-| Preheater | `python media/narrated/v5-handoff/preheater_clip.py`; the hot-wall version `preheater_hotwall_clip.py` (reads child 1's still from commit a1bfdd2, so fetch `claude/hot-vs-cold-wall` first) |
+| Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout). For MuJoCo, first `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/run.py --no-exact --out /tmp/lab_mj_run` (it writes the simulation record under `design/robotics/cell/build/lab/`), then `clip --kind mujoco --seq S1 --zoom` with `MUJOCO_GL=glfw` (or `egl` where it exists) |
+| Preheater | `python media/narrated/v5-handoff/preheater_clip.py`; the hot-wall version `preheater_hotwall_clip.py` (reads child 1's still from commit a1bfdd2, so fetch `claude/hot-vs-cold-wall` first; its option C numbers are written into the script, with their source at 23e5afb) |
 
 The kit, machining and zoom clips need Python 3.12 with CadQuery and PyVista, and an X display (`xvfb-run`); see the
 cad-and-visualization skill. The preheater clips need only Pillow and ffmpeg.

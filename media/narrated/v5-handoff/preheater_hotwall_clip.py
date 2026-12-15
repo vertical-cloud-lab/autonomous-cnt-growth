@@ -11,13 +11,23 @@ with Pillow:
   2. the preheater comes up to 750 °C and the gas leaving it is partly broken down (dots in the emphasis color);
   3. a bar chart: the time the gas spends in the preheater at 750 °C and 1,200 sccm, today's cell against option C,
      with REQ-302's 1 s;
-  4. a cross-fade to child 1's still of the CadQuery model, cropped to its view (its own labels, 48 px).
+  4. the preheater's role in numbers: acetylene at the catalyst with the preheater off and at 750 °C, today's cell
+     against option C, then the limit child 1's model found (RISK-349: hotter than 750 °C, option C's longer time
+     in the preheater over-cracks the feed into tar and soot, so its useful preheat is off to 750 °C);
+  5. a cross-fade to child 1's still of the CadQuery model, cropped to its view (its own labels, 48 px).
 
-Numbers and their sources (read 2026-12-15):
-  0.88 s   today's 1 in. tube: ping J's simulation/coupled-cht/out/chem/byua_950_pre_it2.json, tube_residence_s
-  4.1 s    option C's 2 in. tube, 304 cm3 heated: REQ-302's result_note on claude/hot-vs-cold-wall (fbe14eb)
-  750 °C   option C's growth furnace setpoint, BYU recipe A hot-wall: design/growth/options/params.yaml (same branch)
-  1 s      REQ-302's minimum residence at 1,200 sccm (requirements/requirements.yaml)
+Numbers and their sources (read 2026-12-15). Both designs' numbers come from ping J's coupled heat-flow and Cantera
+(CRECK) model: today's cell from ping J's own runs, option C from child 1's runs of the same model.
+  0.88 s        today's 1 in. tube: ping J's simulation/coupled-cht/out/chem/byua_950_pre_it2.json, tube_residence_s
+  29, 576 ppm   today's cell, acetylene at the catalyst, preheater off and at 750 °C: ping J's byua_950_coarse_bare.json
+                and byua_950_pre_it2.json, X_at_catalyst (read as the first overlay reads them)
+  4.2 s         option C's 2 in. tube at 750 °C: child 1's simulation/coupled-cht/options/out/options_summary.csv,
+                preheat_residence_s 4.167 (branch claude/hot-vs-cold-wall at 23e5afb; REQ-302's note there gives
+                4.1 s from the heated volume, 304 cm3)
+  456, 952 ppm  option C, acetylene at the catalyst, preheater off and at 750 °C: the same CSV, C2H2_ppm 455.56 and
+                951.66 (3,276 and 4,066 ppm at 850 and 950 °C, where the feed over-cracks: RISK-349, same branch)
+  750 °C        option C's growth furnace setpoint, BYU recipe A hot-wall: design/growth/options/params.yaml (same branch)
+  1 s           REQ-302's minimum residence at 1,200 sccm (requirements/requirements.yaml)
 
     /tmp/cadvenv/bin/python media/narrated/v5-handoff/preheater_hotwall_clip.py     # -> out/preheater_hotwall.mp4
 
@@ -51,7 +61,10 @@ STILL_PATH = "design/growth/options/cad/img/c_overview.png"
 STILL_CROP_Y = (245, 985)         # its view, without its title band and tag (740 px, shown at full size)
 
 RES_TODAY_S = None                # read from ping J's JSON below
-RES_C_S = 4.1
+C2H2_TODAY = None                 # (off, 750 °C) ppm, read from ping J's JSONs below
+OPTIONS_COMMIT = "23e5afb"        # child 1's branch head when its option C numbers were read
+RES_C_S = 4.2                     # options_summary.csv, C (750): preheat_residence_s 4.167
+C2H2_C = (456.0, 952.0)           # options_summary.csv, C (off) and C (750): C2H2_ppm 455.56 and 951.66
 T_GROWTH_C = 750.0
 T_PRE_C = 750.0
 REQ302_S = 1.0
@@ -61,9 +74,11 @@ T_IN0, T_IN1 = 0.5, 3.5           # the arm slides the sled in
 T_OUT0, T_OUT1 = 4.0, 5.5         # the arm backs out
 T_GATE0, T_GATE1 = 5.5, 6.0       # the inner gate closes
 T_ON, RAMP = 6.0, 0.8             # the preheater comes up (drawn quickly: the real furnace takes minutes)
-T_BARS = 9.0                      # the bar chart grows
-T_STILL0, T_STILL1 = 13.5, 14.3   # cross-fade to the CadQuery still
-T_END = 17.0
+T_BARS = 9.0                      # the residence chart grows
+T_CHEM = 12.5                     # it gives way to the acetylene chart
+T_LIMIT = 15.4                    # the caption turns to the limit (RISK-349)
+T_STILL0, T_STILL1 = 18.0, 18.8   # cross-fade to the CadQuery still
+T_END = 21.5
 V_GAS = 5.0 * FPS                 # px/s: 5 px a frame, a third of a 16 px dot (no one-frame blinks)
 DOT_R, SPACING = 8.0, 46.0
 
@@ -124,20 +139,31 @@ def gate_closed(t: float) -> float:
     return smooth((t - T_GATE0) / (T_GATE1 - T_GATE0))
 
 
-def captions(t: float) -> str:
+def captions(t: float) -> list[str]:
+    """the caption at time t, with shorter wordings to fall back on (never a smaller font)"""
     if t < T_ON:
-        return "A transfer arm sets the coupon in the growth furnace, hot all day"
-    if t < 10.5:
-        return "The first furnace preheats the gas, as today; the second heats the coupon"
+        return ["A transfer arm sets the coupon in the growth furnace, hot all day"]
+    if t < T_BARS:
+        return ["The first furnace preheats the gas, as today; the second heats the coupon"]
+    if t < T_CHEM:
+        return [f"The 2 in. tube keeps the gas in the preheater {RES_C_S:.1f} s, against {RES_TODAY_S:.2f} s today"]
+    if t < T_LIMIT:
+        # the growth furnace already heats the gas on its way to the coupon (1.35 s above 700 °C in child 1's model)
+        return [f"The growth furnace alone gives {C2H2_C[0]:.0f} ppm; at {T_PRE_C:.0f} °C the preheater doubles it",
+                f"The growth furnace alone gives {C2H2_C[0]:.0f} ppm; the preheater doubles it"]
     if t < T_STILL0:
-        return f"The 2 in. tube keeps the gas in the preheater {RES_C_S:.1f} s, against {RES_TODAY_S:.2f} s today"
-    return "Option C as modeled in CadQuery: agent-proposed (DEC-340), not built"
+        return ["At 850 °C and above, the 2 in. tube over-cracks the feed into tar and soot",
+                "At 850 °C and up, the 2 in. tube over-cracks the feed into tar and soot",
+                "At 850 °C and up, the 2 in. tube over-cracks the feed (RISK-349)"]
+    return ["Option C as modeled in CadQuery: agent-proposed (DEC-340), not built"]
 
 
-def tag(t: float) -> str:
+def tag(t: float) -> tuple[str, str]:
+    if t < T_BARS:
+        return "RENDER", "schematic of option C (DEC-340, agent-proposed)"
     if t < T_STILL0:
-        return "schematic of option C (DEC-340, agent-proposed)"
-    return "CadQuery 2.8 and PyVista render of option C, commit a928571"
+        return "SIMULATED", "heat and flow model with Cantera (CRECK); schematic"
+    return "RENDER", "CadQuery 2.8 and PyVista render of option C, commit a928571"
 
 
 TITLE = ["Hot-wall option C: the same preheater,", "then a second furnace around the coupon"]
@@ -212,29 +238,55 @@ def schematic(t: float) -> Image.Image:
         d.ellipse([(x - DOT_R) * SS, (y - DOT_R) * SS, (x + DOT_R) * SS, (y + DOT_R) * SS], fill=col)
         s += SPACING
 
-    # bar chart: time the gas spends in the preheater
+    white = (255, 255, 255)
+    # bar chart: time the gas spends in the preheater; it fades out at T_CHEM
     g = smooth((t - T_BARS) / 1.0)
-    if t >= T_BARS - 0.5:
-        a = smooth((t - (T_BARS - 0.5)) / 0.5)
+    a = smooth((t - (T_BARS - 0.5)) / 0.5) * (1.0 - smooth((t - T_CHEM) / 0.4))
+    if a > 0:
         y0, x_bar, w_max = 630, 420, 1000.0
         sc = w_max / RES_C_S
         text(d, (60, y0), f"Time the gas spends in the preheater at {T_PRE_C:.0f} °C, 1,200 sccm", f48,
-             mix((255, 255, 255), INK, a))
+             mix(white, INK, a))
         rows = [("today's cell", RES_TODAY_S, (150, 150, 150), f"{RES_TODAY_S:.2f} s"),
                 ("option C", RES_C_S, EMPH, f"{RES_C_S:.1f} s")]
         xr = x_bar + REQ302_S * sc                     # REQ-302's minimum
         for i, (lab, val, col, vt) in enumerate(rows):
             yy = y0 + 78 + 70 * i
-            text(d, (60, yy), lab, f48, mix((255, 255, 255), INK, a))
+            text(d, (60, yy), lab, f48, mix(white, INK, a))
             if g > 0:
                 wb = max(4.0, val * sc * g)
-                rect(d, (x_bar, yy + 8, x_bar + wb, yy + 52), fill=col)
+                rect(d, (x_bar, yy + 8, x_bar + wb, yy + 52), fill=mix(white, col, a))
                 xv = x_bar + wb + 16 if x_bar + wb > xr + 8 else max(x_bar + wb + 16, xr + 16)   # clear of the line
-                text(d, (xv, yy), vt if g >= 1 else f"{val * g:.1f} s", f48, col if col == EMPH else INK)
+                text(d, (xv, yy), vt if g >= 1 else f"{val * g:.1f} s", f48,
+                     mix(white, col if col == EMPH else INK, a))
         for yd in range(y0 + 74, y0 + 210, 16):
-            d.line([(xr * SS, yd * SS), (xr * SS, (yd + 8) * SS)], fill=mix((255, 255, 255), INK, a),
-                   width=int(3 * SS))
-        text(d, (xr - 10, y0 + 214), "REQ-302: at least 1 s", f48, mix((255, 255, 255), GRAYT, a), "ra")
+            d.line([(xr * SS, yd * SS), (xr * SS, (yd + 8) * SS)], fill=mix(white, INK, a), width=int(3 * SS))
+        text(d, (xr - 10, y0 + 214), "REQ-302: at least 1 s", f48, mix(white, GRAYT, a), "ra")
+
+    # the preheater's role: acetylene at the catalyst, preheater off (dot) to 750 °C (arrow head), 1 px per ppm
+    b = smooth((t - T_CHEM - 0.4) / 0.4)
+    if b > 0:
+        g2 = smooth((t - T_CHEM - 0.8) / 1.0)
+        y0, x0, sc = 630, 420, 1.0
+        text(d, (60, y0), f"Acetylene at the catalyst, ppm: preheater off, then {T_PRE_C:.0f} °C", f48,
+             mix(white, INK, b))
+        for i, (lab, (v0, v1), col) in enumerate((("today's cell", C2H2_TODAY, (150, 150, 150)),
+                                                  ("option C", C2H2_C, EMPH))):
+            yy = y0 + 78 + 70 * i
+            yc = yy + 30
+            c = mix(white, col, b)
+            text(d, (60, yy), lab, f48, mix(white, INK, b))
+            xs = x0 + v0 * sc
+            d.ellipse([(xs - 11) * SS, (yc - 11) * SS, (xs + 11) * SS, (yc + 11) * SS], fill=c)
+            text(d, (xs - 20, yy), f"{v0:.0f}", f48, mix(white, col if col == EMPH else INK, b), "ra")
+            if g2 > 0:
+                v = v0 + (v1 - v0) * g2
+                xe = x0 + v * sc
+                if xe - xs > 24:
+                    d.line([(xs * SS, yc * SS), ((xe - 20) * SS, yc * SS)], fill=c, width=int(8 * SS))
+                    d.polygon([((xe - 26) * SS, (yc - 16) * SS), (xe * SS, yc * SS), ((xe - 26) * SS, (yc + 16) * SS)],
+                              fill=c)
+                text(d, (xe + 16, yy), f"{v:.0f}", f48, mix(white, col if col == EMPH else INK, b))
     return im
 
 
@@ -258,11 +310,12 @@ def frame(t: float, still: Image.Image) -> tuple[np.ndarray, str]:
     for i, ln in enumerate(TITLE):
         text(d, (60, 16 + 76 * i), ln, font(64, True), INK)
     f48 = font(48)
-    cap = captions(t)
-    if d.textlength(cap, font=f48) > (W - 120) * SS:
-        raise SystemExit(f"the caption does not fit at 48 px: {cap}")
+    fits = [c for c in captions(t) if d.textlength(c, font=f48) <= (W - 120) * SS]
+    if not fits:
+        raise SystemExit(f"the caption does not fit at 48 px: {captions(t)[-1]}")
+    cap = fits[0]
     text(d, (60, H - BOT + 18), cap, f48, INK)
-    kind, tg = "RENDER", tag(t)
+    kind, tg = tag(t)
     if d.textlength(kind + "  " + tg, font=f48) > (W - 120) * SS:
         raise SystemExit(f"the tag does not fit at 48 px: {tg}")
     text(d, (60, H - 62), kind, f48, GRAYT)
@@ -271,13 +324,15 @@ def frame(t: float, still: Image.Image) -> tuple[np.ndarray, str]:
 
 
 def main() -> int:
-    global RES_TODAY_S
-    on = json.loads((P.CHEM / "byua_950_pre_it2.json").read_text())
-    RES_TODAY_S = float(on["tube_residence_s"])
+    global RES_TODAY_S, C2H2_TODAY
+    n_ = P.numbers()                                  # ping J's JSONs, read as the first overlay reads them
+    RES_TODAY_S = float(n_["tube_s"])
+    C2H2_TODAY = (round(n_["c2h2_off"]), round(n_["c2h2_on"]))
     still = still_layer()
     OUT.mkdir(exist_ok=True)
     n = int(round(T_END * FPS))
-    keys = {int(round(t * FPS)): k for k, t in (("insert", 2.5), ("hot", 9.6), ("bars", 12.0), ("still", 16.0))}
+    keys = {int(round(t * FPS)): k for k, t in (("insert", 2.5), ("hot", 8.0), ("bars", 11.5), ("chem", 15.0),
+                                                ("limit", 17.0), ("still", 20.5))}
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                            f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf",
                            "18", "-movflags", "+faststart", str(OUT / "preheater_hotwall.mp4")], stdin=subprocess.PIPE)
@@ -298,10 +353,16 @@ def main() -> int:
     short = [r for r in runs if int(round((r["end_s"] - r["start_s"]) * FPS)) < int(round(MIN_CAPTION_S * FPS))]
     rep = dict(clip="out/preheater_hotwall.mp4", seconds=round(n / FPS, 2), fps=FPS,
                numbers=dict(residence_today_s=RES_TODAY_S, residence_option_c_s=RES_C_S, growth_furnace_C=T_GROWTH_C,
-                            preheat_C=T_PRE_C, req302_min_s=REQ302_S),
+                            preheat_C=T_PRE_C, req302_min_s=REQ302_S, c2h2_today_ppm=list(C2H2_TODAY),
+                            c2h2_option_c_ppm=list(C2H2_C)),
                sources={"residence_today_s": "simulation/coupled-cht/out/chem/byua_950_pre_it2.json tube_residence_s",
-                        "residence_option_c_s": "requirements/requirements.yaml REQ-302 result_note, branch "
-                                                "claude/hot-vs-cold-wall at fbe14eb (304 cm3 heated)",
+                        "c2h2_today_ppm": "simulation/coupled-cht/out/chem/byua_950_coarse_bare.json and "
+                                          "byua_950_pre_it2.json X_at_catalyst C2H2 (preheater off, 750 °C)",
+                        "residence_option_c_s": "simulation/coupled-cht/options/out/options_summary.csv, C (750) "
+                                                f"preheat_residence_s 4.167, branch claude/hot-vs-cold-wall at "
+                                                f"{OPTIONS_COMMIT}",
+                        "c2h2_option_c_ppm": "the same CSV, C (off) and C (750) C2H2_ppm 455.56 and 951.66; RISK-349 "
+                                             "(over-cracking at 850 and 950 °C) in requirements/risks.csv, same commit",
                         "growth_furnace_C": "design/growth/options/params.yaml option_c.growth_furnace.setpoint, "
                                             "branch claude/hot-vs-cold-wall",
                         "still": f"{STILL_PATH} at {STILL_COMMIT} (child 1)"},

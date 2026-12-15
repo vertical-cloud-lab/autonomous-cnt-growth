@@ -268,8 +268,8 @@
  "preheater_hotwall.mp4": {
   "clip": "media/narrated/v5-handoff/out/preheater_hotwall.mp4",
   "fps": 25.0,
-  "frames": 425,
-  "seconds": 17.0,
+  "frames": 538,
+  "seconds": 21.52,
   "check_frames": {
    "rc": 0,
    "fails": [],
@@ -280,15 +280,83 @@
   "check_flicker": {
    "rc": 0,
    "summary": [
-    "preheater_hotwall.mp4: 425 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 18}"
+    "preheater_hotwall.mp4: 538 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 36}"
    ]
   },
   "segments": [
    {
     "t0": 0.0,
-    "t1": 17.0,
+    "t1": 21.52,
     "rc": 0,
-    "summary": "425 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 18}"
+    "summary": "538 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 36}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-01.mp4": {
+  "clip": "(scratch) FP-01.mp4",
+  "fps": 25.0,
+  "frames": 815,
+  "seconds": 32.6,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "FP-01.mp4: 815 frames at 25 fps; 4 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55, 2: 1, 4: 1, 14: 1, 61: 2, 65: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 2.48,
+    "rc": 0,
+    "summary": "62 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 8}"
+   },
+   {
+    "t0": 25.04,
+    "t1": 28.5,
+    "rc": 0,
+    "summary": "87 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 2, 2: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "S1_mujoco_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S1_mujoco_zoom.mp4",
+  "fps": 15.0,
+  "frames": 643,
+  "seconds": 42.87,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S1_mujoco_zoom.mp4: 643 frames at 15 fps; 69 A-B-A pictures in 13 events, 5 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 500}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 13.7,
+    "t1": 21.4,
+    "rc": 0,
+    "summary": "115 frames at 15 fps; 12 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 105}"
+   },
+   {
+    "t0": 31.7,
+    "t1": 38.0,
+    "rc": 0,
+    "summary": "94 frames at 15 fps; 9 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 83}"
    }
   ],
   "passed": true

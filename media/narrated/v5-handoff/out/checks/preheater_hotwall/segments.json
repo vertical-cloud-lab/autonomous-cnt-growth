@@ -2,9 +2,11 @@
  {
   "clip_key": "preheater_hotwall",
   "t0": 0.0,
-  "t1": 17.0,
+  "t1": 21.52,
   "rc": 0,
-  "summary": "425 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 18}",
-  "events": []
+  "summary": "538 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 36}",
+  "events": [
+   "0:14.12-0:14.12     1 pictures, up to   1 blocks  small"
+  ]
  }
 ]

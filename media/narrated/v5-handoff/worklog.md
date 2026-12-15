@@ -124,3 +124,20 @@ pushed as `claude/v4-video-fixes`.
   v5 uses: 0 to 11.72 s (setup A, for `rc_stands`) and 11.72 to 18.72 s (setup B, for the first part of
   `cam_post`). Uploaded unlisted: boOaenDjSWg. [`clip_sheet.py`](clip_sheet.py) takes one frame from the middle of
   each caption, so the sheet shows every setup and operation.
+- **22:34 to 22:40, FP-01 (the stage post).** 815 frames, 32.6 s at 10x, rendered in 17 min before the writer
+  change, so `--fix-ends FP-01` held its 3 setup ends. It passes check_frames and check_flicker on the whole clip
+  (4 small events, none failing) and on the two spans listed for the second part of `cam_post`: the lathe facing
+  the end (0 to 2.48 s) and the mill drilling (25.04 to 28.5 s), 5.94 s for v4's 5.93 s. Uploaded unlisted:
+  OZpruFlTx6w.
+- **22:40, child 1's heat-flow results for option C.** Child 1's branch (23e5afb) now has option C in ping J's
+  coupled model: acetylene at the catalyst is 456 ppm with the preheater off and 952 ppm at 750 °C (today's cell:
+  29 and 576), and the gas spends 4.2 s in the preheater. RISK-349 (new): at 850 and 950 °C that time over-cracks
+  the feed (23 % and 5 % ethylene left of 58 %, 3.6 % and 11 % benzene), so option C's useful preheat is off to
+  750 °C. The hot-wall overlay now adds the acetylene chart after the residence chart, and its caption gives the
+  limit. The residence for option C is now the model's 4.2 s (REQ-302's note gives 4.1 s from the heated volume),
+  so both charts come from one model. Re-rendered (21.5 s), both checks pass on the whole clip, uploaded unlisted:
+  gmJlwYDGlGQ (replaces ZB5DSwBeJZI).
+- **22:44 to 22:52, S1 MuJoCo zoom (lab layout).** The lab layout's MuJoCo run passed (S1's carrier slips 0.386 mm,
+  as in ping F's run), and the clip rendered through GLFW. 643 frames; check_frames passes, and both spans v5 uses
+  (13.7 to 21.4 s and 31.7 to 38.0 s) pass check_flicker. Its 5 failing whole-clip events (2.0, 4.1, 9.4, 22.9 and
+  29.3 s) are the camera moves between shots, as in the CAD clip. Uploaded unlisted: KGzggkm5WYY.

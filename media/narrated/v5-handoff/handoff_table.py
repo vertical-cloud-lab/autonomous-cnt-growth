@@ -47,7 +47,7 @@ def row(key: str, e: dict, checks: dict) -> str:
         wh = ("whole clip passes" if whole.get("rc") == 0
               else f"whole clip: {wn} failing events" + (", all outside the spans" if segs and seg_ok else ""))
         res = f"**{'PASS' if ck.get('passed') else 'FAIL'}**: {fr}; {sp}; {wh}"
-    rep = re.sub(r"\b((?:kit|rc|cam|lab|s\d)_\w+)", r"`\1`", e.get("replaces", ""))
+    rep = re.sub(r"\b((?:kit|rc|cam|lab|s\d)_[\w-]*\w)", r"`\1`", e.get("replaces", ""))
     return f"| {e.get('v4_time', '')} | {rep} | {key}: {f_md} | {yt_md} | {spans} | {res} |"
 
 
