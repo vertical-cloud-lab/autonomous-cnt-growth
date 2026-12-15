@@ -125,11 +125,11 @@ recipe A, heater set to 950 °C, 1200 sccm, quartz carrier.
 |---|---|---|---|
 | Short, sparse or poorly aligned forests from untreated gas | Hart 2007; Lee 2019; Nessim 2011; Meshot 2012 | MTI preheater at 750 °C with 0.88 s residence; the model puts 576 ppm acetylene at the catalyst with it on against 29 ppm off | **Partly.** 750 °C is at the low end of what worked (825 to 1020 °C), and residence falls short of REQ-302's 1 s (RISK-310). Untested (POC-301). |
 | Coupon heated from one side in a cold box | de Villoria 2009 failed bottom-only and worked top-and-bottom | coupon on a quartz carrier over a 1 in. button; the cross is water-cooled. The model puts only 1.9 mL of the cell's 2.24 L of gas above 700 °C (preheater off) | **No.** This is the closest documented failure, and POC-301 stage B (a Joule-heated strip) would not catch it. |
-| Substrate temperature unknown | de Villoria 2009; In 2011; Najaf Tomaraei 2025 | the model puts the coupon center 171 K below the heater, mostly across a 1.35 mm gas pocket under the carrier | **Partly.** The offset is modeled, not measured. A calibration on a dummy coupon is needed (section 5). |
+| Substrate temperature unknown | de Villoria 2009; In 2011; Najaf Tomaraei 2025 | the model puts the coupon center 171 K below the heater, mostly across a 1.35 mm gas pocket under the carrier | **Partly.** The offset comes from the model alone; a calibration on a dummy coupon would measure it (section 5). |
 | Uneven temperature across the sample | de Villoria 2009; Najaf Tomaraei 2025 | a 20 mm coupon spans 60 K; the 15 mm coupon (DEC-201) spans 12.1 K and a 10 mm one 7.5 K; a 10 to 12 mm catalyst square is the safe reading | **Partly, on paper.** The smaller coupon follows the model; nothing has been measured. |
-| Tube-furnace recipe needs re-tuning | de Villoria 2009 (+75 °C, 65 % more ethylene) and 2011 | POC-301 compares against the hot-wall reference with pass limits (±25 % height, ±20 % G/D) | **Planned, not run.** |
+| Tube-furnace recipe needs re-tuning | de Villoria 2009 (+75 °C, 65 % more ethylene) and 2011 | POC-301 compares against the hot-wall reference with pass limits (±25 % height, ±20 % G/D) | **Planned.** POC-301 hasn't run yet. |
 | Gas switching and flow cool the substrate | In 2011 | heater under closed-loop control; the preheater changes the coupon's spread by only 1.7 K | **Partly.** Transients at the H₂ and C₂H₄ switches are not modeled. |
-| Different catalyst formation from fast heating | Bedewy 2011; Dee 2019 | anneal recipe copied from the hot-wall process | **Open.** Match the anneal's time at temperature, not only its setpoint. |
+| Different catalyst formation from fast heating | Bedewy 2011; Dee 2019 | anneal recipe copied from the hot-wall process | **Open.** Match the anneal's time at temperature as well as its setpoint. |
 | Carbon on windows, heater and walls | Dee 2019; In 2011 | purge ring behind each window, transmission logged every run, air bake, spare viewport (RISK-303, RISK-401); viewport glass at 7.9 MPa against a 4 to 6 MPa allowable, hence sapphire | **Partly.** No published lifetime for a purged window in forest growth; the only purge shown to keep deposits off is on X-ray windows (Landois et al. 2015, Edison). Whether the button heater tolerates an air bake is unknown. |
 | Heater or seal failure in hot H₂ and hydrocarbon | not in the papers read | heater life in H₂ is POC-302; with the preheater on, inlet seals reach up to 299 °C (coupling) and 240 °C (KF40 ring) against FKM's 204 °C (RISK-312) | **Not yet.** Both are open in the design. |
 | Run-to-run scatter | Oliver 2013; Li 2016; BYU thesis 1769 | hygrometer, purge to 10 ppm O₂ in 3 min, rate-of-rise leak checks (REQ-306), gate valve | **Partly.** These controls help either reactor type, so they don't favor the cell. |
@@ -144,7 +144,7 @@ recipe A, heater set to 950 °C, 1200 sccm, quartz carrier.
 | Optical access | best: side windows level with the coupon, top port, purge rings | side view through a slot; top-down only through the lid's hole | side view at 1 Hz (In) or axial view at 2 Hz, 635 mm working distance, 20 µm resolution (Robofurnace); wall carbon adds noise, so bake every run; top-down optics and probing awkward | side view through a slot; top-down Raman or a probe on the forest through the cold window; window fouling untested |
 | Robot loading | gate valve; short reach | as A, with a lid to clear | robot hands the coupon to a boat at the cold end; 10-boat magazine and 15 min load and unload in Robofurnace; magnetic arm in Li 2016 | bottom-loading elevator; custom |
 | Cycle time | fastest heat-up and cool-down; bake schedule unknown (Dee bakes 20 min per run) | close to A | 140 min to cool with the furnace in place; 2.7 min to 100 °C with a moving furnace and fan; 10 to 30 min bake per run | fast cool by lowering the coupon; bake needed |
-| Reactor-specific cost | reaction cell $11,139 to $15,057 and preheater $4,020 to $4,170 (sums of the growth BOM's lines) | A plus a second heater of the G11 class ($2,000 to $5,000) and a custom lid | removes the reaction cell group; adds a slotted or square-section tube, load lock, transfer arm and optional rail (not priced) | furnace, elevator and top flange; custom; not priced |
+| Reactor-specific cost | reaction cell $11,139 to $15,057 and preheater $4,020 to $4,170 (sums of the growth BOM's lines) | A plus a second heater of the G11 class ($2,000 to $5,000) and a custom lid | removes the reaction cell group; adds a slotted or square-section tube, load lock, transfer arm and optional rail (not priced) | furnace, elevator and top flange, all custom and unpriced |
 | Main risk | growth falls short of the hot-wall reference; heater life in H₂; seal temperatures | hot parts close to windows and seals | tube and window fouling; less room for a probe and top-down Raman (SQ-05) | no precedent; buoyant flow in a vertical hot tube |
 
 The reaction cell and preheater groups are about $15,000 to $19,000 of the growth BOM's $51,662 to $66,066
@@ -161,7 +161,7 @@ options, so the choice moves roughly a quarter of the subsystem's cost.
    gas preheat from the substrate heating" (Nessim 2009 thesis, p. 253, verified-full-text in the
    [survey note](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/f041611/simulation/cfd/literature/survey-reactor.md),
    lines 169 and 170).
-2. **Challenger: option B, not A.** If the cold-wall cell stays, it should heat the coupon from above as well
+2. **Challenger: option B.** If the cold-wall cell stays, it should heat the coupon from above as well
    as below. Expect its heater setpoint, ethylene flow and preheat temperature to differ from the tube recipe.
 3. **Extend POC-301 before anything for the cell is ordered** (it already gates G10 to G23 and G35):
    - add a stage with the cell's own heating layout: a coupon on a quartz carrier over a radiant heater, run
@@ -206,6 +206,7 @@ options, so the choice moves roughly a quarter of the subsystem's cost.
 | File | What it holds |
 |---|---|
 | [`sources.md`](sources.md) | search log, access route and tag for every paper, disagreements |
+| [`worklog.md`](worklog.md) | what was done when, tool versions, commits |
 | [`edison/queries.md`](edison/queries.md), [`edison/task-ids.json`](edison/task-ids.json) | the five queries and task ids |
 | `edison/<label>-<task id>/answer.md` | each task's answer with its references, as returned (unverified) |
 | `edison/<label>-<task id>/files/` | Edison's summary table for each task |

@@ -26,7 +26,7 @@ Five tasks were submitted at 04:25 UTC with `edison-client` 0.19.0; login was ok
 | Semantic Scholar batch API | the same DOIs | HTTP 429 four times; replaced by OpenAlex |
 | Web search | cold wall reactor CNT forest problems; tube furnace in situ camera CNT forest; BYU carbon nanotube furnace thesis | BYU senior thesis 1769; Dee 2018 (OSTI); Li 2016 (MIT DSpace) |
 | BYU Physics thesis pages | theses 90, 100, 122, 170, 317, 470, 1652, 1712, 1769 | none mentions a cold-wall reactor; thesis 1769 describes BYU's hot-wall process |
-| MIT DSpace API | Hart 2006 thesis; Guzmán de Villoria conference papers; Dee 2020 thesis | two de Villoria papers read (CC BY-NC-SA); theses located, not read |
+| MIT DSpace API | Hart 2006 thesis; Guzmán de Villoria conference papers; Dee 2020 thesis | two de Villoria papers read (CC BY-NC-SA); the two theses were found but left unread |
 | Europe PMC full-text XML | PMC12164265 (Najaf Tomaraei 2025), PMC12750536 (Aurenzi 2025), PMC10119988 (Giannetto 2023) | first two read; Giannetto returned front matter only |
 | Pi browser (BYU network) | IOP PDF of Guzmán de Villoria 2009; PMC page of Oliver 2013 (Robofurnace); eScholarship PDF of In 2011 thesis | all three read |
 | Pi browser (BYU network) | ASME PDF of Najaf Tomaraei 2024; Wiley page of Hart 2007 | Cloudflare challenge ("Just a moment"); stopped, abstract only |
