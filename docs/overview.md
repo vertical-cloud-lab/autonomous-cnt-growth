@@ -465,3 +465,20 @@ beside the comparison of the reconstructions with the makers' own CAD.
   [`outreach/substrate/rob-questions-2026-12-12.md`](../outreach/substrate/rob-questions-2026-12-12.md)):
   which tool makes today's sputtered Al2O3, whether JIM still makes the Fe, how large the Fe spread is,
   whether blanket coupons would do, and whether a thickness wedge is useful.
+
+### Added by issue 84's child 1 (hot wall versus cold wall, 2026-12-15)
+
+- **Reactor baseline (DEC-340, agent-proposed; DEC-301 stays open):** Rob's v4 comment ("Cold wall reactors are
+  pretty tricky compared to hot wall furnaces") and the cold- versus hot-wall study lead to a proposal, worked up
+  to the depth of today's cell in [`design/growth/options/`](../design/growth/options/README.md):
+  - **Option C, proposed baseline:** a hot-wall tube through two MTI furnaces (preheat and growth). The camera
+    looks through two slots, and the robot loads through a load lock with magnetic transfer arms.
+  - **Option B, challenger:** today's cell heated from both sides.
+
+  The coupled heat-flow model ([`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md);
+  simulated, unmeasured) gives these spreads across a 15 mm coupon: 1.9 K in C, 12.1 K in today's cell and 33.6 K
+  in B. It also limits C's preheat to off to 750 C (RISK-349). C's run is 32 to 53 min against 65, but it needs
+  3.1 x 1.4 m of bench (RISK-343) and a quote-only transfer system (RISK-344). POC-301's stage C decides, under
+  its decision rule. This updates question 17. **Rob and Sterling:** DEC-301 or DEC-340. **Rob:** the five
+  questions about his group's cold-wall systems in
+  [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md) (a draft for Sterling to send).
