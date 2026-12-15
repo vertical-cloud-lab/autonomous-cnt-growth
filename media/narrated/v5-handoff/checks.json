@@ -18,5 +18,25 @@
    ]
   },
   "passed": true
+ },
+ "robotics-robot.mp4": {
+  "clip": "media/parts-kit/out/v5/robotics-robot/robotics-robot.mp4",
+  "fps": 25.0,
+  "frames": 445,
+  "seconds": 17.8,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "robotics-robot.mp4: 445 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 46, 2: 1, 5: 1, 9: 1, 11: 1}"
+   ]
+  },
+  "passed": true
  }
 }

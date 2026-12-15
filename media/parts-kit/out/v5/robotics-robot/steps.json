@@ -1,0 +1,75 @@
+{
+ "slug": "robotics",
+ "title": "Robot cell",
+ "frames": 445,
+ "seconds": 17.8,
+ "only": [
+  "R1",
+  "R11",
+  "R2"
+ ],
+ "large_unpacked": [],
+ "render_seconds": 209,
+ "lines": 30,
+ "vendors": 6,
+ "subtotal_low_usd": 126299.55,
+ "subtotal_high_usd": 192671.93,
+ "summary_low_usd": 126299.55,
+ "summary_high_usd": 192671.93,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [
+  "Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package)"
+ ],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "MiR / Universal Robots authorized distributor (to quote)",
+   "id": "R1",
+   "pn": "MC250 with UR12e-1300 (named UR10e on MiR's sheets), MiR250 (non-ESD)",
+   "seconds": 7.0,
+   "source": "library: cad/library/mobile-industrial-robots/mir250 + cad/library/enabled-robotics/102450 + cad/library/universal-robots/ur12e-1300",
+   "packaging": [
+    {
+     "kind": "collars",
+     "basis": "maker states",
+     "what": "MC250, assembled"
+    }
+   ]
+  },
+  {
+   "kind": "part",
+   "box": "MiR / Universal Robots authorized distributor (to quote)",
+   "id": "R11",
+   "pn": "MiR Charge 48V",
+   "seconds": 1.7,
+   "source": "library: cad/library/mobile-industrial-robots/mir-charge-48v",
+   "packaging": [
+    {
+     "kind": "carton",
+     "basis": "maker states",
+     "what": "MiR Charge 48V"
+    }
+   ]
+  },
+  {
+   "kind": "part",
+   "box": "Automation Distribution (Robotiq distributor)",
+   "id": "R2",
+   "pn": "HND-ES-UR-KIT",
+   "seconds": 1.9,
+   "source": "library: cad/library/robotiq/hnd-grp + cad/library/robotiq/grp-es-cpl-077",
+   "packaging": []
+  },
+  {
+   "kind": "table",
+   "items": 24,
+   "seconds": 7.2,
+   "table_mm": [
+    3387,
+    1245
+   ]
+  }
+ ],
+ "quick": false
+}
