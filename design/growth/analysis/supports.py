@@ -509,9 +509,32 @@ def analyse(mp: dict) -> dict:
     for name, val, det in TUBE_CHECKS:
         check(name, val >= tot, det + f"; alignment budget {tot:.2f} mm")
     TUBE_CHECKS.clear()
+    # ---------------- fused quartz in contact (Hertz). The quartz touches only soft or broad supports: the O-ring
+    # (radial squeeze, no tension), the alumina-fiber liner (a fiber board that crushes long before it can press the
+    # quartz to a Hertz peak) and, for the carrier, a flat on the button's flat rim. The what-if below is the one hard
+    # contact the design could drift into: the tube resting on the coupling's steel bore edge.
+    r_o_kg, _ = tube_share(parts, g)
+    P_edge = r_o_kg * G                                          # the tube's share at the coupling, N
+    L_edge = 5.0                                                 # mm of edge in contact (a short land at the bore's end)
+    hq = hertz_line(P_edge / L_edge, g["tube_od"] / 2, estar("quartz", "stainless 304"))
+    # the tube slides as it heats (tube heated growth, above); with friction the trailing edge of a line contact
+    # carries a surface tension of 2 mu p0 (Johnson, Contact Mechanics, 1985, section 7.2)
+    sig_edge = 2 * MU * hq["p0_MPa"]
+    qz = MAT["quartz"]
+    res["quartz_contact"] = dict(
+        what_if_edge=dict(load_N=round(P_edge, 2), length_mm=L_edge, half_width_mm=round(hq["half_width_mm"], 4),
+                          p0_MPa=round(hq["p0_MPa"], 1), surface_tension_MPa=round(sig_edge, 1),
+                          sf_on_design_strength=round(qz["tensile_design"] / sig_edge, 1),
+                          ratio_to_design_stress=round(sig_edge / qz["allowable"], 2)),
+        oring="compression only (the O-ring squeezes it radially)",
+        liner="a fiber board, which crushes long before it can press the quartz to a Hertz peak",
+        carrier=f"a flat on a flat rim, {hz['carrier_on_rim']['mean_pressure_kPa']:.2f} kPa mean")
     check("quartz tube at the coupling: the alignment budget keeps the tube off the metal bore", clr > tot,
           f"bore clearance {clr:.2f} mm radial for a {TUBE_OD_MAX} mm tube (the largest accepted) in the "
-          f"{g['seal_bore']:.2f} mm bore, against the {tot:.2f} mm budget")
+          f"{g['seal_bore']:.2f} mm bore, against the {tot:.2f} mm budget. If it did rest on the bore's edge "
+          f"({P_edge:.2f} N on {L_edge:.0f} mm), Hertz gives {hq['p0_MPa']:.0f} MPa and, sliding as it heats, "
+          f"{sig_edge:.1f} MPa of surface tension: {qz['tensile_design'] / sig_edge:.1f} times under the 48 MPa design "
+          f"strength but {sig_edge / qz['allowable']:.1f} times the 6.8 MPa design stress, so the tube must stay off it")
     check("alignment budget at the coupling within 0.20 mm", tot <= 0.20, f"{tot:.2f} mm (sum of {len(budget)} items)")
     check("bottom flange's thermal growth stays inside the locator play (0.15 mm a side)",
           th["bottom_flange_growth_per_side_mm"] < 0.15, f"{th['bottom_flange_growth_per_side_mm']:.3f} mm a side at +60 K")
@@ -583,6 +606,22 @@ def write_md(res: dict, mp: dict, path: Path) -> None:
     L += ["", f"Assumptions: {res['thermal']['assumptions']}.", "", "## Contact", ""]
     for k, v in res["contact"].items():
         L.append(f"- {k.replace('_', ' ')}: " + ", ".join(f"{a} {b}" for a, b in v.items()))
+    q = res["quartz_contact"]
+    w = q["what_if_edge"]
+    L += ["", "## Fused quartz in contact", "",
+          f"Design stress {MAT['quartz']['allowable']} MPa: Momentive's practical figure, a safety factor of "
+          f"{res['sf_quartz']:.1f} on its {MAT['quartz']['tensile_design']:.0f} MPa design tensile strength. The quartz "
+          "parts rest only on soft or broad supports, so no Hertz peak forms in normal use:", "",
+          f"- tube in the coupling's O-ring: {q['oring']};",
+          f"- tube in the furnace's alumina-fiber liner: {q['liner']};",
+          f"- carrier on the button heater's alumina rim: {q['carrier']}.", "",
+          f"What-if, the tube on the coupling's steel bore edge ({w['load_N']:.2f} N, its share at the coupling, on "
+          f"{w['length_mm']:.0f} mm of edge): Hertz line contact gives {w['p0_MPa']:.0f} MPa of compression (contact "
+          f"half-width {w['half_width_mm'] * 1000:.0f} um). Sliding as it heats (friction {res['mu']}) puts "
+          f"{w['surface_tension_MPa']:.1f} MPa of tension at the contact's trailing edge (2 mu p0; Johnson, 1985, "
+          f"section 7.2): {w['sf_on_design_strength']:.1f} times under the design strength, but "
+          f"{w['ratio_to_design_stress']:.1f} times the design stress. So the tube must never rest on the bore: the "
+          "alignment budget (Quartz tube, above) keeps it clear, and the build centers it by feeler gauge."]
     c = res["carrier"]
     L += ["", "## Carrier", "", f"{c['mass_g']:.1f} g; its center of gravity is {c['cg_offset_mm']:.2f} mm off the "
           f"axis against the rim's {c['rim_inner_r_mm']:.2f} mm inner radius. A push of {c['tipping_push_g']:.0f} g at "

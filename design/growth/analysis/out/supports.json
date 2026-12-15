@@ -44,7 +44,7 @@
   {
    "check": "quartz tube at the coupling: the alignment budget keeps the tube off the metal bore",
    "ok": true,
-   "detail": "bore clearance 0.19 mm radial for a 25.4 mm tube (the largest accepted) in the 25.78 mm bore, against the 0.13 mm budget"
+   "detail": "bore clearance 0.19 mm radial for a 25.4 mm tube (the largest accepted) in the 25.78 mm bore, against the 0.13 mm budget. If it did rest on the bore's edge (1.16 N on 5 mm), Hertz gives 18 MPa and, sliding as it heats, 10.8 MPa of surface tension: 4.4 times under the 48 MPa design strength but 1.6 times the 6.8 MPa design stress, so the tube must stay off it"
   },
   {
    "check": "alignment budget at the coupling within 0.20 mm",
@@ -600,6 +600,20 @@
    }
   ],
   "total_mm": 0.127
+ },
+ "quartz_contact": {
+  "what_if_edge": {
+   "load_N": 1.16,
+   "length_mm": 5.0,
+   "half_width_mm": 0.0082,
+   "p0_MPa": 18.0,
+   "surface_tension_MPa": 10.8,
+   "sf_on_design_strength": 4.4,
+   "ratio_to_design_stress": 1.59
+  },
+  "oring": "compression only (the O-ring squeezes it radially)",
+  "liner": "a fiber board, which crushes long before it can press the quartz to a Hertz peak",
+  "carrier": "a flat on a flat rim, 0.36 kPa mean"
  },
  "carrier": {
   "mass_g": 5.5,

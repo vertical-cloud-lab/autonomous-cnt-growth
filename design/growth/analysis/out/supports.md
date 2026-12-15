@@ -75,6 +75,16 @@ Assumptions: cross +30 K when running (water-cooled), stands +10 K, the furnace'
 - flange on jack screw: load_N 148.4, length_mm 6.0, limit_MPa 171.2, half_width_mm 0.131, p0_MPa 120.483, tau_max_MPa 36.145
 - carrier on rim: load_N 0.054, rim_area_mm2 149.0, mean_pressure_kPa 0.362
 
+## Fused quartz in contact
+
+Design stress 6.8 MPa: Momentive's practical figure, a safety factor of 7.1 on its 48 MPa design tensile strength. The quartz parts rest only on soft or broad supports, so no Hertz peak forms in normal use:
+
+- tube in the coupling's O-ring: compression only (the O-ring squeezes it radially);
+- tube in the furnace's alumina-fiber liner: a fiber board, which crushes long before it can press the quartz to a Hertz peak;
+- carrier on the button heater's alumina rim: a flat on a flat rim, 0.36 kPa mean.
+
+What-if, the tube on the coupling's steel bore edge (1.16 N, its share at the coupling, on 5 mm of edge): Hertz line contact gives 18 MPa of compression (contact half-width 8 um). Sliding as it heats (friction 0.3) puts 10.8 MPa of tension at the contact's trailing edge (2 mu p0; Johnson, 1985, section 7.2): 4.4 times under the design strength, but 1.6 times the design stress. So the tube must never rest on the bore: the alignment budget (Quartz tube, above) keeps it clear, and the build centers it by feeler gauge.
+
 ## Carrier
 
 5.5 g; its center of gravity is 0.36 mm off the axis against the rim's 10.67 mm inner radius. A push of 8 g at the end of its 44 mm length would tip it.
@@ -91,7 +101,7 @@ Assumptions: cross +30 K when running (water-cooled), stands +10 K, the furnace'
 | bottom flange on a jack screw's flat tip: contact pressure, factor 2 on the onset of yield | pass | peak 120 MPa at 148 N on a 6 mm tip (the screws touch only when something pushes the cross); limit 171 MPa (1.67 x 304's 205 MPa yield, / 2) |
 | quartz tube: bending where it leaves the furnace, under the inlet cap's weight | pass | 2.09 MPa against 6.8 MPa (23 times under the 48 MPa design strength); cap 0.85 kg at 204 mm |
 | quartz tube at the coupling: offset allowed for 6.8 MPa is wider than the alignment budget | pass | 0.45 mm for 6.8 MPa (O-ring 100 N/mm over a 146 mm lever); alignment budget 0.13 mm |
-| quartz tube at the coupling: the alignment budget keeps the tube off the metal bore | pass | bore clearance 0.19 mm radial for a 25.4 mm tube (the largest accepted) in the 25.78 mm bore, against the 0.13 mm budget |
+| quartz tube at the coupling: the alignment budget keeps the tube off the metal bore | pass | bore clearance 0.19 mm radial for a 25.4 mm tube (the largest accepted) in the 25.78 mm bore, against the 0.13 mm budget. If it did rest on the bore's edge (1.16 N on 5 mm), Hertz gives 18 MPa and, sliding as it heats, 10.8 MPa of surface tension: 4.4 times under the 48 MPa design strength but 1.6 times the 6.8 MPa design stress, so the tube must stay off it |
 | alignment budget at the coupling within 0.20 mm | pass | 0.13 mm (sum of 5 items) |
 | bottom flange's thermal growth stays inside the locator play (0.15 mm a side) | pass | 0.059 mm a side at +60 K |
 | carrier: its center of gravity lies well inside the rim (stable on three points) | pass | 0.36 mm from the axis against the rim's 10.67 mm inner radius |
