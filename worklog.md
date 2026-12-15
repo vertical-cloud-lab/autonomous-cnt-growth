@@ -4,6 +4,60 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-15: agent run, issue 84 child 1, hot wall versus cold wall (two attempts; [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629553315))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), child 1 of 3
+  (a super-Claude plan approved by Sterling). Rob's v4 comment at 2:14: "Cold wall reactors are pretty tricky compared
+  to hot wall furnaces." The ask:
+  - develop option C (hot-wall tube, the Edison synthesis's proposed baseline) and option B (today's cell heated from
+    both sides) to the depth of today's cell, including the coupled heat-flow model;
+  - write the extended POC-301 and POC-IS-01;
+  - record C as the agent-proposed baseline;
+  - draft a reply to Rob;
+  - hand clips over for v5.
+  Branch `claude/hot-vs-cold-wall`, [PR 87](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/87)
+  against `claude/video-v3`.
+- **Changed:** the first attempt (19:39 to 22:10 UTC) stopped when its allowance ran out. It committed:
+  - the shared parameters (a928571);
+  - option C's model, STEP and overview still, with DEC-340 (a1bfdd2);
+  - option B's model and still (99e664a, fc03c7f);
+  - BOM lines GC01-GC29 and GB01-GB21 at qty 0, the BOM delta, the robot hand-off in ping A's planner, cycle time,
+    the imaging and fouling plan, POC-301's extension, POC-IS-01's stage T, REQ-341-344, RISK-341-347 and the
+    interface notes (c99de20, fbe14eb);
+  - the draft reply to Rob (bc4606b);
+  - the clip scripts (2498460).
+
+  The retry (22:11 UTC on) committed what the first attempt left uncommitted: the heat-flow runs (6faf342) and the
+  loading clip (b8fa6cb). It then:
+  - put the results into DEC-340, the new RISK-348 and RISK-349, REQ-302, IF-04, IF-13, POC-301 and the twin
+    inputs (9743339);
+  - closed option C's tube at the square section's ends and re-ran its 17 checks (9743339, 88bd290);
+  - rendered, checked and uploaded (unlisted) the clips, and wrote `design/growth/options/V5-HANDOFF.md`
+    (855082b, 88bd290, later commits).
+- **Found:** all simulated on the coarse mesh, unmeasured
+  ([`simulation/coupled-cht/options/`](simulation/coupled-cht/options/README.md)):
+  - Spread across a 15 mm coupon: 1.9 K in C (737.7 C at a 750 C furnace), 12.1 K in today's cell and 33.6 K in B
+    (865.0 C with both heaters at 950 C).
+  - Windows: B's viewport glass scales to 14.1-15.4 MPa against 4-6 allowed, and its top PEEK connector reads
+    160-181 C. C's window flat peaks at 2.9 MPa against fused quartz's 7.
+  - C's 2 in. preheat tube holds the gas 3.5-4.2 s, so 850 and 950 C over-crack the feed (benzene 3.6 and 11 %).
+    C's useful preheat is off to 750 C.
+  - The heat-flow mesher found that C's square section, as drawn, left its corners open where it met the round
+    tube. The CAD now closes each end with a wall. params.yaml's 60 mm furnace "bore" was a stand-in that the
+    square section would not fit; the CAD's MTI cavity (85 x 70 mm) takes it.
+- **Decided (working):** C's tube gets flat end walls at the square section (a glassblower's transition replaces
+  them). The renders keep `c_loading` framed close on the transfer path, with the whole-module still played
+  before it in v5. Clips are committed beside the scripts (each under 1 MB) as well as uploaded unlisted.
+- **Unsure / blocked:**
+  - DEC-301 against DEC-340 is Rob's and Sterling's (POC-301's decision rule).
+  - The 2 in. module's heating cavity needs MTI's confirmation.
+  - The B and C mesh checks are packaged for ORC and not run.
+  - The draft to Rob is not sent (Sterling sends it).
+- **Next:** Sterling reviews PR 87 and the draft reply. v5 cuts the clips in where `V5-HANDOFF.md` says. An ORC
+  session runs `simulation/coupled-cht/options/orc/`. POC-301's stage C and POC-IS-01's stage T run in Rob's lab.
+- **Time:** agent about 2.5 h (first attempt) plus about 3 h (retry) on CAD, the heat-flow model, records, clips
+  and the hand-off; person hands-on 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved

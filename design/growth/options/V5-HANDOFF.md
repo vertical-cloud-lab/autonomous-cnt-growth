@@ -41,15 +41,15 @@ A-B-A flicker). Both were run, unchanged, through child 3's `check_clips.py`; th
 | 8:50.11 to 9:04.61 | `c7` (cool-down, the 65 min run) | a beat right after it (still) | [`img/cycle_time.png`](img/cycle_time.png) | (a still) | hold 8 s | all |
 | 16:48.12 to 18:08.72 | `q1` to `q11` (the question cards) | a twelfth card, for Rob (text below; `cards.py` makes it) | none yet | | 6 s or more | |
 
-The heat-flow clip's three figures each hold for 6.5 s, with 0.5 s fades between them; the spans above skip the
-fades. If DEC-301 settles on option C before v5 is cut, scene 4 (1:27.22 to 2:51.15, the cell's build) needs a
+The heat-flow clip shows its three figures alone for 6.5, 6.0 and 6.5 s, with 0.5 s fades between them. The
+spans above skip the fades, and v5 uses them in v4's order (coupons, windows, gas), not the clip's. If DEC-301 settles on option C before v5 is cut, scene 4 (1:27.22 to 2:51.15, the cell's build) needs a
 build animation of C, which does not exist yet (ping B's build animations, `design/build-animations/`, cover the
 cell only).
 
 ## Narration for the new beats (a draft; plain words, about 12 to 25 words each)
 
 The narrator never reads a title. Each line says what the picture shows and why it matters, and every number
-comes from the file named.
+comes from the file named. The lines pass `cringe-filter lint` (0.2.0, tutorial context: 0 findings).
 
 | Beat | Draft line | Numbers from |
 |---|---|---|
