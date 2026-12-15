@@ -226,22 +226,47 @@ def rot_lerp(Ra, Rb, u):
     return Ru @ Ra
 
 
+END_HOLD = 3                           # a setup's last frames: this many show one picture (see Writer.end_setup)
+
+
 class Writer:
+    """frames to ffmpeg, END_HOLD - 1 frames late, so that end_setup() can still replace the last ones"""
+
     def __init__(self, path):
         self.n = 0
+        self.pending, self.prev = [], None
+        self.ends = []                         # frame indices end_setup() replaced (recorded in the clip's JSON)
         self.ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                     f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
                                     "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)],
                                    stdin=subprocess.PIPE)
 
-    def write(self, fr):
-        self.ff.stdin.write(np.ascontiguousarray(fr).tobytes())
+    def _out(self, fr):
+        self.ff.stdin.write(fr.tobytes())
         self.n += 1
         if self.n == STOP_AT:                  # tests: the first STOP_AT frames only
-            self.close()
+            self.ff.stdin.close()
+            self.ff.wait()
             raise SystemExit(f"stopped after {STOP_AT} frames (CNT_FAB_STOP_AT)")
 
+    def write(self, fr):
+        self.pending.append(np.ascontiguousarray(fr))
+        if len(self.pending) >= END_HOLD:
+            self.prev = self.pending.pop(0)
+            self._out(self.prev)
+
+    def end_setup(self):
+        """A setup's last frames show the tool's final retract: pictures on screen for a frame or two before the cut
+        to the next card, which v4's check_flicker.py reads as flicker (FP-07 at 11.64 to 11.68 and 18.64 to
+        18.68 s). The last END_HOLD frames show the picture from before the retract instead (0.12 s at 25 fps)."""
+        if self.pending and self.prev is not None:
+            self.ends += [self.n + i for i in range(len(self.pending))]
+            self.pending = [self.prev] * len(self.pending)
+
     def close(self):
+        for fr in self.pending:
+            self._out(fr)
+        self.pending = []
         self.ff.stdin.close()
         self.ff.wait()
 
@@ -535,6 +560,8 @@ def run(pid):
         log.append(cap)
         return fr
 
+    shoot.end_setup = wr.end_setup
+
     stock_kw = dict(scalars="rgb", rgb=True, smooth_shading=False, specular=0.25, diffuse=0.85, ambient=0.25)
     tool_kw = dict(color=(0.62, 0.65, 0.69), specular=0.5, smooth_shading=True)
     hold_kw = dict(color=(0.30, 0.32, 0.35), specular=0.3, smooth_shading=True)
@@ -551,6 +578,7 @@ def run(pid):
         su, ops, rot, place = pdat["su"], pdat["ops"], pdat["rot"], pdat["place"]
         letter = su["setup"].split("_")[-1]
         if prev is not None:
+            wr.end_setup()
             # turn the piece over: the camera backs off, the piece turns to its next face up, the camera comes in
             n = int(round(FLIP_S * FPS)) if not QUICK else 3
             us = np.linspace(0, 1, 17)
@@ -639,6 +667,7 @@ def run(pid):
             last_tool = (tool, ghost_at) if ghost_at is not None else None
         prev = pdat
     # the finished piece, held
+    wr.end_setup()
     s = contour(occ, g, prev["rot"], box, c_part, prev["place"])
     q = len(plans)
     done = (f"Done: {len(lp['setups'])} lathe and {q} mill setup{'s' if q > 1 else ''}" if lp else
@@ -653,7 +682,7 @@ def run(pid):
     res = dict(pid=pid, name=cam["name"], clip=str(mp4), frames=wr.n, seconds=round(wr.n / FPS, 2), fps=FPS,
                time_lapse=speed, machine_min=round(total_s / 60, 2), voxel_mm=round(g.h, 3), grid=[int(v) for v in g.n],
                ops=frames_meta, captions=runs, min_caption_s=MIN_CAPTION_S, short_captions=short,
-               render_s=round(time.time() - t_start, 1), quick=QUICK)
+               render_s=round(time.time() - t_start, 1), quick=QUICK, setup_ends=wr.ends)
     (OUT / f"{pid}.json").write_text(json.dumps(res, indent=1))
     if key_frame is not None:
         IMG.mkdir(parents=True, exist_ok=True)
@@ -724,6 +753,7 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
         pts = np.array([[x, y, z] for x in (min(xs), max(xs)) for y in (0.0, R0) for z in (-r_lo, r_hi)])
         focus, dist = fit(pts)
         if prev_view is not None:
+            shoot.end_setup()
             # re-chucked end for end: the piece turns about the vertical through its middle
             n = int(round(FLIP_S * FPS)) if not QUICK else 3
             xc = -Lf / 2.0
@@ -815,6 +845,7 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
         T = T[:, ::-1]
     occ = S.voxelize(T, g)
     n = int(round(HOLD_S * FPS)) if not QUICK else 2
+    shoot.end_setup()
     pm = lathe_part_mesh(sec, prev_view[2], R0, z_lo, z_hi)
     for f in range(n):
         shoot([(pm, LATHE_KW)], prev_view[0], prev_view[1],
@@ -833,7 +864,59 @@ def stock_words(cam):
     return (f"{m.group(1)} {cam['mat']} bar".replace(" ", "\u00a0") if m else f"{cam['mat']} stock")
 
 
+END_CARDS = ("clamped again", "turned end for end", "Done:", "Off the lathe")
+
+
+def fix_ends(pid):
+    """Apply Writer.end_setup()'s rule to a clip rendered before it existed: the last frame before each card (a flip,
+    off the lathe, done) shows the frame before it again. Frame indices from the clip's caption runs in its JSON; the
+    MP4 is decoded and re-encoded in yuv420p (no color conversion), with the same encoder settings."""
+    jp = OUT / f"{pid}.json"
+    res = json.loads(jp.read_text())
+    if res.get("setup_ends"):
+        print(f"[{pid}] already has its setup ends: {res['setup_ends']}")
+        return 0
+    src_of, k = {}, 0                          # replaced frame -> the frame it repeats (from before the retract)
+    for r in res["captions"]:
+        if k >= END_HOLD and any(c in r["caption"] for c in END_CARDS):
+            for j in range(k - END_HOLD + 1, k):
+                src_of[j] = k - END_HOLD
+        k += r["frames"]
+    ends = sorted(src_of)
+    src = pathlib.Path(res["clip"])
+    tmp = src.with_suffix(".fixed.mp4")
+    n_px = W * H * 3 // 2
+    dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(src), "-f", "rawvideo", "-pix_fmt", "yuv420p",
+                            "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s",
+                            f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)], stdin=subprocess.PIPE)
+    kept, i = {}, 0                            # the frame each run of replaced frames repeats
+    need = set(src_of.values())
+    while True:
+        buf = dec.stdout.read(n_px)
+        if len(buf) < n_px:
+            break
+        if i in need:
+            kept[i] = buf
+        enc.stdin.write(kept[src_of[i]] if i in src_of else buf)
+        i += 1
+    enc.stdin.close()
+    enc.wait()
+    dec.wait()
+    if i != res["frames"]:
+        raise SystemExit(f"[{pid}] decoded {i} frames, the JSON says {res['frames']}")
+    tmp.replace(src)
+    res["setup_ends"] = ends
+    res["setup_ends_note"] = "applied after rendering (fix_ends), the same rule as Writer.end_setup()"
+    jp.write_text(json.dumps(res, indent=1))
+    print(f"[{pid}] {i} frames; the last {END_HOLD - 1} frames before each card repeat the one before them: {ends}")
+    return 0
+
+
 def main():
+    if "--fix-ends" in sys.argv:
+        return max(fix_ends(pid) for pid in [a for a in sys.argv[1:] if not a.startswith("-")])
     ids = [a for a in sys.argv[1:] if not a.startswith("-")] or CHAMBER
     out = [run(pid) for pid in ids]
     bad = [r["pid"] for r in out if r["short_captions"]]

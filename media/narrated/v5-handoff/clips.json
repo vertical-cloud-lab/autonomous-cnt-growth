@@ -124,5 +124,35 @@
    ]
   ],
   "what": "the zoom at the place in the sample hotel (53.3 to 58.5 s); the clip also zooms at the indenter grip (8.7 to 13.9 s), the pod (20.5 to 25.7 s) and the pod grip (42.7 to 47.9 s)"
+ },
+ "rc_stands_FP-07": {
+  "id": "boOaenDjSWg",
+  "file": "FP-07.mp4",
+  "run": "child 3, machining clips (FreeCAD CAM G-code cut on a voxel model; fab/machining_clips.py)",
+  "tag": "SIMULATED",
+  "replaces": "rc_stands (reaction-chamber build clip 3.62 to 15.80)",
+  "v4_time": "1:27.22 to 1:39.40",
+  "segments": [
+   [
+    0.0,
+    11.72
+   ]
+  ],
+  "what": "the cell stand (FP-07, two per instrument) from 4 x 4 in. 6061 bar, setup A: face 25.4 mm off with a 2.5 in. face mill, then the outline with a 1/2 in. end mill (11.72 s; the beat is 12.18 s, so hold the last frame 0.46 s). The whole clip: 3 setups, 19.1 min of machine time at 70x, 36.3 s"
+ },
+ "cam_post_FP-07": {
+  "id": "boOaenDjSWg",
+  "file": "FP-07.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "cam_post, its first part (cam_FP-07 0 to 7.95)",
+  "v4_time": "2:51.15 to 2:59.10",
+  "segments": [
+   [
+    11.72,
+    18.72
+   ]
+  ],
+  "what": "the cell stand turned over and clamped again (setup B), then faced (7.0 s), for \"tried first by cutting a computer model of the stock\""
  }
 }

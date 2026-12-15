@@ -176,12 +176,26 @@
    "frozen": []
   },
   "check_flicker": {
-   "rc": 1,
+   "rc": 0,
    "summary": [
-    "FP-07.mp4: 908 frames at 25 fps; 327 A-B-A pictures in 10 events, 2 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 318, 4: 1, 17: 1}"
+    "FP-07.mp4: 908 frames at 25 fps; 3 A-B-A pictures in 3 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 304, 3: 3, 4: 1, 17: 1}"
    ]
   },
-  "passed": false
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 11.72,
+    "rc": 0,
+    "summary": "293 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 165}"
+   },
+   {
+    "t0": 11.72,
+    "t1": 18.72,
+    "rc": 0,
+    "summary": "175 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 127, 4: 1}"
+   }
+  ],
+  "passed": true
  },
  "growth-furnace.mp4": {
   "clip": "media/parts-kit/out/v5/growth-furnace/growth-furnace.mp4",

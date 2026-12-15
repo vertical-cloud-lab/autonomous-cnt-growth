@@ -108,3 +108,19 @@ pushed as `claude/v4-video-fixes`.
   22.1 s) and the grip at the indenter (42.3 and 45.7 s), each 5 to 7 blocks. The rest are camera moves between
   shots. Uploaded unlisted: p6gw5QlqUb0. The hot-wall overlay passes both checks on the whole clip (0 A-B-A
   pictures) and is uploaded unlisted: ZB5DSwBeJZI.
+- **22:05, machining outputs moved to `fab/machining/`.** Ping E's `fab/out/MANIFEST.json` and
+  `fab/img/MANIFEST.json` list every file under those folders, so a new file there fails `check_all`'s manifest
+  check. The machining clips' JSON and key frames now go to `fab/machining/out/` and `fab/machining/img/`, with
+  their own manifest.
+- **22:10, the MuJoCo zoom needs GLFW here.** The first try stopped at "PyOpenGL found no EGL library": this
+  runner has no EGL. With `MUJOCO_GL=glfw` on the Xvfb displays one frame rendered in about 3 s, so the S1
+  MuJoCo zoom was restarted that way.
+- **22:16 to 22:24, FP-07 (the cell stand), and the setup-end hold.** 908 frames, 36.3 s at 70x, rendered in
+  48 min. check_frames passed, but the whole clip had 2 failing check_flicker events (5 and 8 blocks) at 11.68
+  and 18.68 s: the tool's last retract showed for 1 or 2 frames before the "clamped again" card. The writer now
+  holds the last 3 frames of a setup on the picture before the retract (`END_HOLD`), and
+  `machining_clips.py --fix-ends <piece>` applies the same hold to a clip rendered before the change, using the
+  caption runs in its JSON. FP-07 then passes on the whole clip (3 small events, none failing) and on both spans
+  v5 uses: 0 to 11.72 s (setup A, for `rc_stands`) and 11.72 to 18.72 s (setup B, for the first part of
+  `cam_post`). Uploaded unlisted: boOaenDjSWg. [`clip_sheet.py`](clip_sheet.py) takes one frame from the middle of
+  each caption, so the sheet shows every setup and operation.
