@@ -67,7 +67,9 @@ COUPON_X = 1230
 EXH_X = 1560
 
 
-TAG = "Cantera (CRECK) on ping J's coupled heat and flow model, BYU recipe A, 1,200 sccm; schematic"
+# every text is 48 px or more (doumont-figures); the recipe (BYU recipe A, 1,200 sccm) and the model (ping J) are in
+# the hand-off and the JSON
+TAG = "heat and flow model with Cantera (CRECK); schematic"
 
 
 def half_up(x: float) -> int:
@@ -151,7 +153,7 @@ def rect(d, box, fill=None, outline=None, width=2, r=0):
 def frame(t: float, n: dict) -> tuple[np.ndarray, str]:
     im = Image.new("RGB", (W * SS, H * SS), "white")
     d = ImageDraw.Draw(im)
-    f48, f44 = font(48), font(44)
+    f48 = font(48)
     h = heat(t)
 
     # title (one message, about 12 words)
@@ -190,8 +192,8 @@ def frame(t: float, n: dict) -> tuple[np.ndarray, str]:
     text(d, (CELL[0] + 8, Y_GAS + 170), f"coupon on its own heater: {half_up(n['coupon_C'])} °C", f48, INK)
 
     # exhaust
-    text(d, (EXH_X + 20, Y_GAS - 124), "to the", f44, GRAYT)
-    text(d, (EXH_X + 20, Y_GAS - 74), "pump", f44, GRAYT)
+    text(d, (EXH_X + 20, Y_GAS - 136), "to the", f48, GRAYT)
+    text(d, (EXH_X + 20, Y_GAS - 80), "pump", f48, GRAYT)
     d.polygon([((EXH_X + 120) * SS, (Y_GAS - 14) * SS), ((EXH_X + 146) * SS, Y_GAS * SS),
                ((EXH_X + 120) * SS, (Y_GAS + 14) * SS)], fill=LINE)
 
@@ -221,19 +223,14 @@ def frame(t: float, n: dict) -> tuple[np.ndarray, str]:
 
     # caption and tag
     cap = captions(t, n)
-    fc = font(48)
-    while d.textlength(cap, font=fc) > (W - 120) * SS and fc.size > 40 * SS:
-        fc = ImageFont.truetype(FONT, fc.size - 2 * SS)
-    text(d, (60, H - BOT + 18), cap, fc, INK)
+    if d.textlength(cap, font=f48) > (W - 120) * SS:
+        raise SystemExit(f"the caption does not fit at 48 px: {cap}")
+    text(d, (60, H - BOT + 18), cap, f48, INK)
     tag_kind, tag = "SIMULATED", TAG
-    for px in (40, 36, 32):
-        ft = font(px)
-        if d.textlength(tag_kind + "  " + tag, font=ft) <= (W - 120) * SS:
-            break
-    else:
-        raise SystemExit(f"the tag does not fit: {tag}")
-    text(d, (60, H - 62), tag_kind, ft, GRAYT)
-    text(d, (60 + d.textlength(tag_kind + "  ", font=ft) / SS, H - 62), tag, ft, (70, 70, 70))
+    if d.textlength(tag_kind + "  " + tag, font=f48) > (W - 120) * SS:
+        raise SystemExit(f"the tag does not fit at 48 px: {tag}")
+    text(d, (60, H - 62), tag_kind, f48, GRAYT)
+    text(d, (60 + d.textlength(tag_kind + "  ", font=f48) / SS, H - 62), tag, f48, (70, 70, 70))
     return np.asarray(im.resize((W, H), Image.LANCZOS)), cap
 
 

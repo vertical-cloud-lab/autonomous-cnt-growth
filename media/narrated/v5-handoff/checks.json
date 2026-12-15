@@ -119,18 +119,18 @@
   "check_flicker": {
    "rc": 1,
    "summary": [
-    "S3_cad_zoom.mp4: 952 frames at 15 fps; 132 A-B-A pictures in 16 events, 10 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 791, 2: 1}"
+    "S3_cad_zoom.mp4: 952 frames at 15 fps; 124 A-B-A pictures in 16 events, 8 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 746}"
    ]
   },
   "segments": [
    {
     "t0": 51.4,
     "t1": 60.2,
-    "rc": 1,
-    "summary": "132 frames at 15 fps; 24 A-B-A pictures in 2 events, 2 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 121}"
+    "rc": 0,
+    "summary": "132 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 119}"
    }
   ],
-  "passed": false
+  "passed": true
  },
  "FP-07.mp4": {
   "clip": "(scratch) FP-07.mp4",

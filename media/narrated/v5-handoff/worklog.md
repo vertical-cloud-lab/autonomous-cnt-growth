@@ -64,3 +64,22 @@ pushed as `claude/v4-video-fixes`.
   clip in [`clips.json`](clips.json), the spans the v5 cut uses (v4's own robot segments, which each hold one
   grip or place). The robot kit (0 to 7.0 s and 10.6 to 17.8 s), the kit inserts (0 to 4.2 s) and the preheater
   (0 to 10.4 s) pass.
+- **21:25 to 21:40, all text 48 px or more.** The trigger's rule (doumont-figures: titles about 64 px, all other
+  text at least 48 px) caught three places where the clips shrank text to fit: the machining clips' caption
+  (down to 40 px) and tag (40 to 32 px), and the preheater overlay's tag (40 px) and "to the pump" (44 px). Both
+  now draw every text at 48 px. Where a caption or tag is too long, the clip uses a shorter wording given in the
+  script (the tool name drops first), never a smaller font. The machining tag names the tool and the
+  time-lapse ("SIMULATED: FreeCAD 1.0.2 CAM's G-code, 70x time-lapse"); the voxel and section grids stay in each
+  clip's JSON. The preheater's tag is now "heat and flow model with Cantera (CRECK); schematic"; ping J and
+  recipe A (1,200 sccm) are in the hand-off. The preheater re-render passes both checks and replaces the first
+  upload: S_SbeP9MX_o (o5g_DOdeqBw is superseded). The machining renders restarted at 21:28 with the 48 px text
+  and the tool ghost carried across operation changes; the first attempts had neither.
+- **21:32, S3 zoom (lab layout).** 952 frames. check_frames passes. The span v5 uses (51.4 to 60.2 s) passes
+  check_flicker: 2 small events of at most 2 blocks. Across the whole clip, check_flicker flags 8 events of 5
+  to 18 blocks. Four fall in the zoom-in and zoom-out of zooms v5 does not use (21 s, 24 s, 43 s, 47 s); the
+  rest are in pans between stations (28 to 38 s). At 21.5 s the camera track
+  ([`S3_cad_zoom_track.json`](../../../design/lab-layout/out/cell/clips/S3_cad_zoom_track.json)) is smooth: the
+  distance falls 142, 147, 150, 151, 150 and 147 mm per frame, with no reversal. The flagged blocks are on the
+  near bench's legs, which move about one 60 px block per frame there. Two similar dark legs about one block
+  apart change places between frames 321 and 323, and the A-B-A test reads that as flicker (block differences
+  171 and 185 gray levels against 18 between frames 321 and 323). It is fast motion, not a framing jump.

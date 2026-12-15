@@ -100,9 +100,19 @@ def fit_line(d, text, sizes, width):
     return f, " ".join(words).rstrip(",;:")
 
 
+def first_fit(d, texts, f, width):
+    """the first of texts (a string or a list, longest first) that fits on one line; else the last, words dropped"""
+    texts = [texts] if isinstance(texts, str) else list(texts)
+    for t_ in texts:
+        if d.textlength(t_, font=f) <= width:
+            return t_
+    return fit_line(d, texts[-1], (f.size,), width)[1]
+
+
 def compose(view, title, caption, tag, right=""):
-    """one frame: the title band, the view, the operation (left, emphasis color) with the machine clock (right, gray),
-    and the tag"""
+    """one frame: the title band (64 px), the view, the operation (48 px, emphasis color) across the width, and the
+    tag with the machine clock (48 px, gray). Every text is 48 px or more (doumont-figures skill): a caption or tag
+    may be a list of wordings, longest first, and the first that fits is used"""
     im = Image.new("RGB", (W, H), "white")
     im.paste(Image.fromarray(view), (0, TOP))
     d = ImageDraw.Draw(im)
@@ -112,14 +122,13 @@ def compose(view, title, caption, tag, right=""):
     for ln in lines_:
         d.text((60, y), ln, font=ft, fill=INK)
         y += 76
-    fr_ = font(48)
-    rw = d.textlength(right, font=fr_) if right else 0
+    f48 = font(48)
+    cap = first_fit(d, caption, f48, W - 120)
+    d.text((60, H - BOT + 18), cap, font=f48, fill=EMPH)
+    rw = d.textlength(right, font=f48) if right else 0
     if right:
-        d.text((W - 60 - rw, H - BOT + 18), right, font=fr_, fill=GRAYT)
-    fc, cap = fit_line(d, caption, (48, 44, 40), int(W - 120 - rw - (40 if right else 0)))
-    d.text((60, H - BOT + 18), cap, font=fc, fill=EMPH)
-    fg, tg = fit_line(d, tag, (40, 36, 32), W - 120)
-    d.text((60, H - 62), tg, font=fg, fill=GRAYT)
+        d.text((W - 60 - rw, H - 62), right, font=f48, fill=GRAYT)
+    d.text((60, H - 62), first_fit(d, tag, f48, int(W - 120 - rw - (40 if right else 0))), font=f48, fill=GRAYT)
     return np.asarray(im), cap
 
 
@@ -497,8 +506,8 @@ def run(pid):
     title = title_for(pid, cam, total_s, lp)
     log, frames_meta = [], []
     clock = 0.0
-    tag = (f"SIMULATED: FreeCAD 1.0.2 CAM's posted G-code cut on a voxel model of the stock ({g.h:.2f} mm), "
-           f"{speed:.0f}x time-lapse")
+    tag = [f"SIMULATED: FreeCAD 1.0.2 CAM's G-code, {speed:.0f}x time-lapse",       # the voxel size is in the JSON
+           f"SIMULATED: FreeCAD CAM's G-code, {speed:.0f}x time-lapse", f"SIMULATED: FreeCAD CAM's G-code, {speed:.0f}x"]
 
     last_v = [None]
 
@@ -575,7 +584,8 @@ def run(pid):
             op_s = sum(t for *_, t, _ in segs)
             n = max(int(round(MIN_CAPTION_S * FPS)), int(round(op_s / speed * FPS))) if not QUICK else 3
             ends = np.cumsum([t for *_, t, _ in segs])
-            cap = f"Setup {letter}: {short_op(op)}, T{tnum} {short_tool(tool.get('name', ''))}"
+            cap = [f"Setup {letter}: {short_op(op)}, T{tnum} {short_tool(tool.get('name', ''))}",
+                   f"Setup {letter}: {short_op(op)}, T{tnum}"]
             done_i, ghost_at = 0, None
             feed_idx = [i for i, sg in enumerate(segs) if not sg[3]]
             path_all = np.array([[segs[i][0], segs[i][1]] for i in feed_idx]).reshape(-1, 3)
@@ -683,8 +693,8 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
     sec = LS.Section(R0, z_lo, z_hi, h=max(R0, Lf) / 1200.0)
     scale = 1.0
     clock, meta, key, prev_view = 0.0, [], None, None
-    tag_l = (f"SIMULATED: fab/lathe.py's lathe programs cut on a section of the bar ({sec.h:.2f} mm), "
-             f"revolved; {speed:.0f}x time-lapse")
+    tag_l = [f"SIMULATED: fab/lathe.py's G-code, {speed:.0f}x time-lapse",            # the section's grid is in the JSON
+             f"SIMULATED: fab/lathe.py's G-code, {speed:.0f}x"]
     _VDIR[0] = LATHE_VDIR
     for li, ls in enumerate(lp["setups"]):
         su, second = ls["su"], ls["second"]
@@ -732,7 +742,8 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
             op_s = sum(mv["seconds"] for mv in moves)
             n = max(int(round(MIN_CAPTION_S * FPS)), int(round(op_s / speed * FPS))) if not QUICK else 3
             ends = np.cumsum([mv["seconds"] for mv in moves]) if moves else np.array([])
-            cap = f"Setup {letter}: {short_lathe_op(op)}" + (f", T{tnum} {short_tool(name)}" if feeds else "")
+            cap = ([f"Setup {letter}: {short_lathe_op(op)}, T{tnum} {short_tool(name)}",
+                    f"Setup {letter}: {short_lathe_op(op)}, T{tnum}"] if feeds else f"Setup {letter}: {short_lathe_op(op)}")
             path = np.array([[mv["a"], mv["b"]] for mv in feeds]).reshape(-1, 2) if feeds else np.zeros((0, 2))
             nrm = np.array([0.0, -math.sin(TH_FACE), math.cos(TH_FACE)])
 

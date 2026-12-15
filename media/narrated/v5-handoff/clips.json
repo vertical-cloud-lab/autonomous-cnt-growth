@@ -1,9 +1,113 @@
 {
  "_note": "The clips v5 can cut from in place of v4's (issue 84, child 3), in v4's clips.json form plus what each replaces. id: the unlisted YouTube upload. file: the MP4 (a release asset of the same name; the repo commits contact sheets, not MP4s). segments: the spans (s) the v5 cut should use, each checked on its own with v4's check_flicker.py (check_clips.py; results in checks.json). replaces: the v4 beat (build_video.py key) and its time in the v4 cut.",
- "kit_robot_crate": {"id": "RLeaGVdaUSM", "file": "robotics-robot.mp4", "run": "child 3, parts kit (ping G's renderer)", "tag": "RENDER", "replaces": "kit_robot", "v4_time": "0:52.23 to 1:03.75", "segments": [[0.0, 7.0], [10.6, 17.8]], "what": "0 to 7.0 s: the MC250 in Enabled Robotics' collar crate on a EUR pallet, lid then collars lifted; 7.0 to 10.6 s: the MiR Charge 48V and Hand-E boxes; 10.6 to 17.8 s: the robot kit's summary board, now playing (v4 held it as a still)"},
- "kit_inserts": {"id": "WDysWWhOxXA", "file": "kit-inserts.mp4", "run": "child 3, parts kit (ping G's renderer)", "tag": "RENDER", "replaces": "kit_growth (its first span, kit_full 55.5 to 60.0: the MTI quartz tube's carton)", "v4_time": "about 0:36.7 to 0:41.2", "segments": [[0.0, 4.2]], "what": "0 to 4.2 s: the MTI OTF-1200X-S furnace in a plywood crate on a pallet (box 1 of the growth kit; the script names the MTI furnace there). 4.2 to 12.6 s: the Matheson and Labconco cabinets, for the control and safety kit if v5 shows it"},
- "preheater": {"id": "o5g_DOdeqBw", "file": "preheater.mp4", "run": "child 3, preheater overlay (ping J's numbers)", "tag": "SIMULATED", "replaces": "rc_furnace (follows it, or plays over it)", "v4_time": "2:21.89 to 2:28.56", "segments": [[0.0, 10.4]], "what": "the tube furnace preheats the gas (acetylene at the catalyst 29 ppm with it off, 576 ppm at 750 C) while the coupon keeps its own heater (779 C)"},
- "S1_cad_zoom": {"id": "to come", "file": "S1_cad_zoom.mp4", "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)", "tag": "RENDER", "replaces": "s1_cad (lab_S1_cad, same spans)", "v4_time": "4:47.24 to 5:03.69", "segments": [[13.7, 21.4], [31.7, 38.8]], "what": "the zoom in to the Hand-E at the hotel grip (13.8 to 19.0 s) and at the place on the growth tray (31.8 to 37.0 s), and back out"},
- "S2_cad_zoom": {"id": "to come", "file": "S2_cad_zoom.mp4", "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)", "tag": "RENDER", "replaces": "s2_tray and s2_seat (lab_S2_cad, same spans)", "v4_time": "5:14.91 to 5:30.19", "segments": [[2.0, 15.0], [50.8, 61.8], [62.7, 66.9]], "what": "zooms at the growth tray grip (6.7 to 11.9 s) and the place at the indenter (53.9 to 59.1 s); the clip also zooms at the pod (18.3 to 23.5 s) and the indenter grip (41.7 to 46.9 s)"},
- "S3_cad_zoom": {"id": "to come", "file": "S3_cad_zoom.mp4", "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)", "tag": "RENDER", "replaces": "s3_cad (lab_S3_cad, same span)", "v4_time": "5:30.19 to 5:35.26", "segments": [[51.4, 60.2]], "what": "the zoom at the place in the sample hotel (53.3 to 58.5 s); the clip also zooms at the indenter grip (8.7 to 13.9 s), the pod (20.5 to 25.7 s) and the pod grip (42.7 to 47.9 s)"}
+ "kit_robot_crate": {
+  "id": "RLeaGVdaUSM",
+  "file": "robotics-robot.mp4",
+  "run": "child 3, parts kit (ping G's renderer)",
+  "tag": "RENDER",
+  "replaces": "kit_robot",
+  "v4_time": "0:52.23 to 1:03.75",
+  "segments": [
+   [
+    0.0,
+    7.0
+   ],
+   [
+    10.6,
+    17.8
+   ]
+  ],
+  "what": "0 to 7.0 s: the MC250 in Enabled Robotics' collar crate on a EUR pallet, lid then collars lifted; 7.0 to 10.6 s: the MiR Charge 48V and Hand-E boxes; 10.6 to 17.8 s: the robot kit's summary board, now playing (v4 held it as a still)"
+ },
+ "kit_inserts": {
+  "id": "WDysWWhOxXA",
+  "file": "kit-inserts.mp4",
+  "run": "child 3, parts kit (ping G's renderer)",
+  "tag": "RENDER",
+  "replaces": "kit_growth (its first span, kit_full 55.5 to 60.0: the MTI quartz tube's carton)",
+  "v4_time": "about 0:36.7 to 0:41.2",
+  "segments": [
+   [
+    0.0,
+    4.2
+   ]
+  ],
+  "what": "0 to 4.2 s: the MTI OTF-1200X-S furnace in a plywood crate on a pallet (box 1 of the growth kit; the script names the MTI furnace there). 4.2 to 12.6 s: the Matheson and Labconco cabinets, for the control and safety kit if v5 shows it"
+ },
+ "preheater": {
+  "id": "S_SbeP9MX_o",
+  "file": "preheater.mp4",
+  "run": "child 3, preheater overlay (ping J's numbers)",
+  "tag": "SIMULATED",
+  "replaces": "rc_furnace (follows it, or plays over it)",
+  "v4_time": "2:21.89 to 2:28.56",
+  "segments": [
+   [
+    0.0,
+    10.4
+   ]
+  ],
+  "what": "the tube furnace preheats the gas (acetylene at the catalyst 29 ppm with it off, 576 ppm at 750 C) while the coupon keeps its own heater (779 C)",
+  "superseded": [
+   "o5g_DOdeqBw"
+  ],
+  "note": "rev 2: every text 48 px or more (o5g_DOdeqBw had a 40 px tag)"
+ },
+ "S1_cad_zoom": {
+  "id": "to come",
+  "file": "S1_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s1_cad (lab_S1_cad, same spans)",
+  "v4_time": "4:47.24 to 5:03.69",
+  "segments": [
+   [
+    13.7,
+    21.4
+   ],
+   [
+    31.7,
+    38.8
+   ]
+  ],
+  "what": "the zoom in to the Hand-E at the hotel grip (13.8 to 19.0 s) and at the place on the growth tray (31.8 to 37.0 s), and back out"
+ },
+ "S2_cad_zoom": {
+  "id": "to come",
+  "file": "S2_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s2_tray and s2_seat (lab_S2_cad, same spans)",
+  "v4_time": "5:14.91 to 5:30.19",
+  "segments": [
+   [
+    2.0,
+    15.0
+   ],
+   [
+    50.8,
+    61.8
+   ],
+   [
+    62.7,
+    66.9
+   ]
+  ],
+  "what": "zooms at the growth tray grip (6.7 to 11.9 s) and the place at the indenter (53.9 to 59.1 s); the clip also zooms at the pod (18.3 to 23.5 s) and the indenter grip (41.7 to 46.9 s)"
+ },
+ "S3_cad_zoom": {
+  "id": "to come",
+  "file": "S3_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s3_cad (lab_S3_cad, same span)",
+  "v4_time": "5:30.19 to 5:35.26",
+  "segments": [
+   [
+    51.4,
+    60.2
+   ]
+  ],
+  "what": "the zoom at the place in the sample hotel (53.3 to 58.5 s); the clip also zooms at the indenter grip (8.7 to 13.9 s), the pod (20.5 to 25.7 s) and the pod grip (42.7 to 47.9 s)"
+ }
 }
