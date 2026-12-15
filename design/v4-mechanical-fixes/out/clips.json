@@ -1,0 +1,619 @@
+{
+ "source": {
+  "clip": "design/build-animations/out/reaction-chamber/reaction-chamber.mp4",
+  "sha256": "9048435d6cd051a8359b15d5b950c2dfb67bbd4cd369d001a021671ae9058056",
+  "fps": 25,
+  "frames": 6351,
+  "seconds": 254.04,
+  "orbit_start_s": 244.8,
+  "judder_moves_s": [
+   [
+    124.16,
+    126.64
+   ],
+   [
+    131.24,
+    134.08
+   ],
+   [
+    203.96,
+    207.76
+   ]
+  ]
+ },
+ "clips": [
+  {
+   "key": "v5_1m58_supports",
+   "note": "1:58",
+   "replaces": "rc_gaskets, v4 1:49.6 to 2:02.1",
+   "steps": [
+    "1-7",
+    "39",
+    "41-43"
+   ],
+   "titles": [
+    "Machine the two cell stands from 6061 bar",
+    "Set the stands either side of the stage hole",
+    "Screw the stands down from under the deck",
+    "Screw the two locator posts down beside the stage hole",
+    "Thread in the four M8 jack screws, backed off",
+    "Lower the 4.5 in. CF six-way cross into the V-grooves",
+    "Set the locator: each jack screw 0.15 mm off the bottom flange",
+    "Center the tube in the coupling before tightening it",
+    "Screw the hold-down brackets to the inlet stand",
+    "Lay the hold-down bar across the inlet flange pair",
+    "Rods, springs and nuts: 100 N on each side"
+   ],
+   "segments_s": [
+    [
+     3.52,
+     27.68
+    ],
+    [
+     184.72,
+     188.88
+    ],
+    [
+     192.4,
+     203.04
+    ]
+   ],
+   "bridged_moves": [],
+   "seconds": 38.96,
+   "flicker": {
+    "events": 0,
+    "fails": 0
+   },
+   "file": "out/clips/v5_1m58_supports.mp4",
+   "sha256": "42475e64949e0ecdd4e39ac6c60126e274c14adab8a42a91d933dedd9e95ac52"
+  },
+  {
+   "key": "v5_2m15_cooling",
+   "note": "2:15",
+   "replaces": "rc_coil, v4 2:10.3 to 2:14.8",
+   "steps": [
+    "23-26"
+   ],
+   "titles": [
+    "Bend the cooling coil from one copper tube",
+    "Set the chiller on the floor beside the growth enclosure",
+    "Under the deck: adapters and the flow switch",
+    "Hoses to the chiller: supply out, return in"
+   ],
+   "segments_s": [
+    [
+     106.2,
+     137.88
+    ]
+   ],
+   "bridged_moves": [
+    {
+     "cut_s": [
+      17.96,
+      20.44
+     ],
+     "source_s": [
+      124.16,
+      126.64
+     ],
+     "dissolve_s": 0.6
+    },
+    {
+     "cut_s": [
+      25.04,
+      27.88
+     ],
+     "source_s": [
+      131.24,
+      134.08
+     ],
+     "dissolve_s": 0.6
+    }
+   ],
+   "seconds": 25.24,
+   "flicker": {
+    "events": 1,
+    "fails": 0
+   },
+   "file": "out/clips/v5_2m15_cooling.mp4",
+   "sha256": "e3b6709fde06cb314e8c297e304dc5d07b21f6ee586da34dbab522e4913f089b"
+  },
+  {
+   "key": "v5_2m21_gate",
+   "note": "2:21",
+   "replaces": "rc_gate, v4 2:14.8 to 2:21.9",
+   "steps": [
+    "31-34"
+   ],
+   "titles": [
+    "Stand the valve rest on the deck",
+    "Offer up the 2.5 in. gate valve onto the rest",
+    "Pull the valve on with four claw clamps",
+    "Slide the rest out"
+   ],
+   "segments_s": [
+    [
+     154.92,
+     169.6
+    ]
+   ],
+   "bridged_moves": [],
+   "seconds": 14.68,
+   "flicker": {
+    "events": 0,
+    "fails": 0
+   },
+   "file": "out/clips/v5_2m21_gate.mp4",
+   "sha256": "9e350cf527ae2aebbebdfaf3eed0ae0bbc730eda77b21dbcff1949ea9a116778"
+  },
+  {
+   "key": "v5_4m26_site",
+   "note": "4:26",
+   "replaces": "floor_area, v4 4:22.1 to 4:47.2",
+   "stills": [
+    {
+     "file": "out/site_plan.png",
+     "seconds": 8.0
+    },
+    {
+     "file": "out/site_checklist.png",
+     "seconds": 6.0
+    }
+   ],
+   "seconds": 14.0,
+   "file": "out/clips/v5_4m26_site.mp4",
+   "sha256": "fa8c7fc3cfe40e02441aa6a6b151be0764d40467c98ba8fbd8672bafa3463ed8"
+  }
+ ],
+ "v5_shots": {
+  "rc_stands": {
+   "segments_s": [
+    [
+     3.52,
+     12.64
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "1-3"
+   ],
+   "why": "the stands, now with a V-groove"
+  },
+  "rc_supports": {
+   "segments_s": [
+    [
+     12.64,
+     27.68
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "4-7"
+   ],
+   "why": "new for 1:58: locator posts and jack screws, the cross in its V-grooves, the locator set"
+  },
+  "rc_stage": {
+   "segments_s": [
+    [
+     27.68,
+     38.72
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "8-9"
+   ],
+   "why": ""
+  },
+  "rc_gaskets": {
+   "segments_s": [
+    [
+     42.6,
+     56.24
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "11-13"
+   ],
+   "why": ""
+  },
+  "rc_inlet": {
+   "segments_s": [
+    [
+     83.64,
+     87.88
+    ],
+    [
+     95.24,
+     99.68
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "19",
+    "21"
+   ],
+   "why": ""
+  },
+  "rc_coil": {
+   "segments_s": [
+    [
+     106.2,
+     124.16
+    ],
+    [
+     126.64,
+     131.24
+    ],
+    [
+     134.08,
+     137.88
+    ]
+   ],
+   "skipped_moves_s": [
+    [
+     124.16,
+     126.64
+    ],
+    [
+     131.24,
+     134.08
+    ]
+   ],
+   "steps": [
+    "23-26"
+   ],
+   "why": "2:15: one-tube coil, chiller on the floor, flow switch, hoses"
+  },
+  "rc_gate": {
+   "segments_s": [
+    [
+     154.92,
+     169.6
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "31-34"
+   ],
+   "why": "2:21: the valve rest carries the valve while the claws go on"
+  },
+  "rc_furnace": {
+   "segments_s": [
+    [
+     177.84,
+     188.88
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "37-39"
+   ],
+   "why": "the tube centered in its coupling"
+  },
+  "rc_holddown": {
+   "segments_s": [
+    [
+     192.4,
+     203.04
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "41-43"
+   ],
+   "why": "new for 1:58: the spring hold-down on the inlet stand"
+  },
+  "rc_gauges": {
+   "segments_s": [
+    [
+     203.04,
+     203.96
+    ],
+    [
+     207.76,
+     213.96
+    ]
+   ],
+   "skipped_moves_s": [
+    [
+     203.96,
+     207.76
+    ]
+   ],
+   "steps": [
+    "44-45"
+   ],
+   "why": ""
+  },
+  "rc_leak": {
+   "segments_s": [
+    [
+     235.32,
+     244.8
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "52"
+   ],
+   "why": ""
+  },
+  "rc_orbit": {
+   "segments_s": [
+    [
+     244.8,
+     254.04
+    ]
+   ],
+   "skipped_moves_s": [],
+   "steps": [
+    "closing orbit"
+   ],
+   "why": "the finished chamber, new supports and hold-down included"
+  }
+ },
+ "steps": {
+  "1": {
+   "title": "Machine the two cell stands from 6061 bar",
+   "start_s": 3.52,
+   "end_s": 6.36
+  },
+  "2": {
+   "title": "Set the stands either side of the stage hole",
+   "start_s": 6.36,
+   "end_s": 9.48
+  },
+  "3": {
+   "title": "Screw the stands down from under the deck",
+   "start_s": 9.48,
+   "end_s": 12.64
+  },
+  "4": {
+   "title": "Screw the two locator posts down beside the stage hole",
+   "start_s": 12.64,
+   "end_s": 16.32
+  },
+  "5": {
+   "title": "Thread in the four M8 jack screws, backed off",
+   "start_s": 16.32,
+   "end_s": 20.04
+  },
+  "6": {
+   "title": "Lower the 4.5 in. CF six-way cross into the V-grooves",
+   "start_s": 20.04,
+   "end_s": 23.68
+  },
+  "7": {
+   "title": "Set the locator: each jack screw 0.15 mm off the bottom flange",
+   "start_s": 23.68,
+   "end_s": 27.68
+  },
+  "8": {
+   "title": "Raise the heater stage into the bottom port",
+   "start_s": 27.68,
+   "end_s": 31.88
+  },
+  "9": {
+   "title": "Bolt the stage flange to the cross",
+   "start_s": 31.88,
+   "end_s": 38.72
+  },
+  "10": {
+   "title": "The stage's thermocouple reads through the flange",
+   "start_s": 38.72,
+   "end_s": 42.6
+  },
+  "11": {
+   "title": "Seat a new copper gasket in the back port",
+   "start_s": 42.6,
+   "end_s": 46.64
+  },
+  "12": {
+   "title": "Fit the viewport on the back port",
+   "start_s": 46.64,
+   "end_s": 49.68
+  },
+  "13": {
+   "title": "Bolt the viewport: heads on the cross side",
+   "start_s": 49.68,
+   "end_s": 56.24
+  },
+  "14": {
+   "title": "Fit the reducer on the top port",
+   "start_s": 56.24,
+   "end_s": 64.0
+  },
+  "15": {
+   "title": "Bolt the reducer to the top port",
+   "start_s": 64.0,
+   "end_s": 70.96
+  },
+  "16": {
+   "title": "Stud the reducer, then drop the nipple over the studs",
+   "start_s": 70.96,
+   "end_s": 74.56
+  },
+  "17": {
+   "title": "Close the top with the 2.75 in. blank",
+   "start_s": 74.56,
+   "end_s": 77.68
+  },
+  "18": {
+   "title": "Bolt the blank: 6 sets, 1/4-28 x 1-3/8 in.",
+   "start_s": 77.68,
+   "end_s": 83.64
+  },
+  "19": {
+   "title": "Fit the inlet adapter on the left port",
+   "start_s": 83.64,
+   "end_s": 87.88
+  },
+  "20": {
+   "title": "Bolt the inlet adapter: heads on the cross side",
+   "start_s": 87.88,
+   "end_s": 95.24
+  },
+  "21": {
+   "title": "Fit the exhaust adapter on the right port",
+   "start_s": 95.24,
+   "end_s": 99.68
+  },
+  "22": {
+   "title": "Bolt the exhaust adapter",
+   "start_s": 99.68,
+   "end_s": 106.2
+  },
+  "23": {
+   "title": "Bend the cooling coil from one copper tube",
+   "start_s": 106.2,
+   "end_s": 114.16
+  },
+  "24": {
+   "title": "Set the chiller on the floor beside the growth enclosure",
+   "start_s": 114.16,
+   "end_s": 122.36
+  },
+  "25": {
+   "title": "Under the deck: adapters and the flow switch",
+   "start_s": 122.36,
+   "end_s": 130.12
+  },
+  "26": {
+   "title": "Hoses to the chiller: supply out, return in",
+   "start_s": 130.12,
+   "end_s": 137.88
+  },
+  "27": {
+   "title": "Set the first carrier on the heater by hand",
+   "start_s": 137.88,
+   "end_s": 142.32
+  },
+  "28": {
+   "title": "Fit the CF to ISO63 nipple on the front port",
+   "start_s": 142.32,
+   "end_s": 145.72
+  },
+  "29": {
+   "title": "Bolt the nipple: heads on the cross side",
+   "start_s": 145.72,
+   "end_s": 152.24
+  },
+  "30": {
+   "title": "Set the ISO63 centering ring on the nipple",
+   "start_s": 152.24,
+   "end_s": 154.92
+  },
+  "31": {
+   "title": "Stand the valve rest on the deck",
+   "start_s": 154.92,
+   "end_s": 158.44
+  },
+  "32": {
+   "title": "Offer up the 2.5 in. gate valve onto the rest",
+   "start_s": 158.44,
+   "end_s": 161.88
+  },
+  "33": {
+   "title": "Pull the valve on with four claw clamps",
+   "start_s": 161.88,
+   "end_s": 166.04
+  },
+  "34": {
+   "title": "Slide the rest out",
+   "start_s": 166.04,
+   "end_s": 169.6
+  },
+  "35": {
+   "title": "Clamp the tube coupling to the inlet adapter",
+   "start_s": 169.6,
+   "end_s": 173.88
+  },
+  "36": {
+   "title": "Screw the furnace platform down and set its shims",
+   "start_s": 173.88,
+   "end_s": 177.84
+  },
+  "37": {
+   "title": "Lower the tube furnace onto the shims",
+   "start_s": 177.84,
+   "end_s": 180.92
+  },
+  "38": {
+   "title": "Slide the quartz tube through the furnace",
+   "start_s": 180.92,
+   "end_s": 184.72
+  },
+  "39": {
+   "title": "Center the tube in the coupling before tightening it",
+   "start_s": 184.72,
+   "end_s": 188.88
+  },
+  "40": {
+   "title": "Fit the inlet coupling and tee upstream",
+   "start_s": 188.88,
+   "end_s": 192.4
+  },
+  "41": {
+   "title": "Screw the hold-down brackets to the inlet stand",
+   "start_s": 192.4,
+   "end_s": 196.12
+  },
+  "42": {
+   "title": "Lay the hold-down bar across the inlet flange pair",
+   "start_s": 196.12,
+   "end_s": 199.84
+  },
+  "43": {
+   "title": "Rods, springs and nuts: 100 N on each side",
+   "start_s": 199.84,
+   "end_s": 203.04
+  },
+  "44": {
+   "title": "Clamp the KF40 six-way cross to the exhaust adapter",
+   "start_s": 203.04,
+   "end_s": 210.72
+  },
+  "45": {
+   "title": "Fit the convection gauge on top",
+   "start_s": 210.72,
+   "end_s": 213.96
+  },
+  "46": {
+   "title": "Blank the bottom port",
+   "start_s": 213.96,
+   "end_s": 217.0
+  },
+  "47": {
+   "title": "Fit the hygrometer in the front port",
+   "start_s": 217.0,
+   "end_s": 220.76
+  },
+  "48": {
+   "title": "Build the vent branch on the back port",
+   "start_s": 220.76,
+   "end_s": 225.08
+  },
+  "49": {
+   "title": "Fit the pump isolation valve on the right port",
+   "start_s": 225.08,
+   "end_s": 228.92
+  },
+  "50": {
+   "title": "Run the bellows down through the deck to the pump",
+   "start_s": 228.92,
+   "end_s": 232.8
+  },
+  "51": {
+   "title": "Connect the dry scroll pump on the shelf",
+   "start_s": 232.8,
+   "end_s": 235.32
+  },
+  "52": {
+   "title": "Leak check: pump down, isolate, watch the rise",
+   "start_s": 235.32,
+   "end_s": 244.8
+  }
+ }
+}

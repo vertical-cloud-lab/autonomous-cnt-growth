@@ -2,14 +2,14 @@
  "slug": "reaction-chamber",
  "name": "Reaction chamber: the full build",
  "fps": 25,
- "frames": 4627,
- "seconds": 185.1,
+ "frames": 6351,
+ "seconds": 254.0,
  "size": [
   1920,
   1080
  ],
  "quick": false,
- "render_seconds": 4316,
+ "render_seconds": 2530,
  "targets": {
   "part": 0.7,
   "mate": 0.9
@@ -41,9 +41,11 @@
    "mate_before_ghosts": null,
    "ghosts": [],
    "edge_ghosts": [],
-   "mates": [],
+   "mates": [
+    "deck"
+   ],
    "in_frame": 1.0,
-   "joint_points": 0,
+   "joint_points": 10,
    "meets_targets": true
   },
   {
@@ -70,23 +72,28 @@
    ],
    "edge_ghosts": [],
    "mates": [
+    "deck",
     "cell_stand"
    ],
    "in_frame": 1.0,
-   "joint_points": 185,
+   "joint_points": 265,
    "meets_targets": true,
    "count": 8
   },
   {
    "step": 4,
    "kind": "fit",
-   "title": "Lower the 4.5 in. CF six-way cross onto the cradles",
+   "title": "Screw the two locator posts down beside the stage hole",
    "active": [
-    "cell_cross"
+    "cell_locator",
+    "loc6",
+    "loc7",
+    "loc11",
+    "loc12"
    ],
-   "part": 0.985,
+   "part": 0.879,
    "mate": null,
-   "part_before_ghosts": 0.985,
+   "part_before_ghosts": 0.879,
    "mate_before_ghosts": null,
    "ghosts": [],
    "edge_ghosts": [],
@@ -97,6 +104,87 @@
   },
   {
    "step": 5,
+   "kind": "fit",
+   "title": "Thread in the four M8 jack screws, backed off",
+   "active": [
+    "loc0",
+    "loc1",
+    "loc2",
+    "loc3",
+    "loc4",
+    "loc5",
+    "loc8",
+    "loc9",
+    "loc10",
+    "loc13",
+    "loc14",
+    "loc15"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.562,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "cell_locator",
+    "cell_stand"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "cell_stand",
+    "cell_locator"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 328,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Lower the 4.5 in. CF six-way cross into the V-grooves",
+   "active": [
+    "cell_cross"
+   ],
+   "part": 0.98,
+   "mate": null,
+   "part_before_ghosts": 0.98,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "loc1",
+    "loc4"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 56,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "look",
+   "title": "Set the locator: each jack screw 0.15 mm off the bottom flange",
+   "active": [
+    "loc0",
+    "loc1",
+    "loc2",
+    "loc3",
+    "loc4",
+    "loc5",
+    "loc8",
+    "loc9",
+    "loc10",
+    "loc13",
+    "loc14",
+    "loc15",
+    "cell_locator"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 8,
    "kind": "fit",
    "title": "Raise the heater stage into the bottom port",
    "active": [
@@ -125,11 +213,12 @@
    ],
    "part": 0.975,
    "mate": 1.0,
-   "part_before_ghosts": 0.973,
+   "part_before_ghosts": 0.97,
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
-    "cell_stand"
+    "cell_stand",
+    "cell_locator"
    ],
    "mates": [
     "cell_cross"
@@ -139,7 +228,7 @@
    "meets_targets": true
   },
   {
-   "step": 6,
+   "step": 9,
    "kind": "fasten",
    "title": "Bolt the stage flange to the cross",
    "active": [
@@ -160,12 +249,13 @@
     "cfz-nut7",
     "cfz-nut8"
    ],
-   "part": 0.923,
-   "mate": 1.0,
-   "part_before_ghosts": 0.257,
-   "mate_before_ghosts": 1.0,
+   "part": 0.9,
+   "mate": 0.974,
+   "part_before_ghosts": 0.25,
+   "mate_before_ghosts": 0.974,
    "ghosts": [
     "cell_cross",
+    "cell_locator",
     "stage_connector",
     "stage_flange",
     "stage_posts"
@@ -193,7 +283,7 @@
    "count": 8
   },
   {
-   "step": 7,
+   "step": 10,
    "kind": "look",
    "title": "The stage's thermocouple reads through the flange",
    "active": [
@@ -209,7 +299,7 @@
    "meets_targets": true
   },
   {
-   "step": 8,
+   "step": 11,
    "kind": "fit",
    "title": "Seat a new copper gasket in the back port",
    "active": [
@@ -221,7 +311,8 @@
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
-    "cell_stand"
+    "cell_stand",
+    "cell_locator"
    ],
    "mates": [
     "cell_cross"
@@ -231,7 +322,7 @@
    "meets_targets": true
   },
   {
-   "step": 9,
+   "step": 12,
    "kind": "fit",
    "title": "Fit the viewport on the back port",
    "active": [
@@ -244,7 +335,8 @@
    "mate_before_ghosts": null,
    "ghosts": [],
    "edge_ghosts": [
-    "cell_stand"
+    "cell_stand",
+    "cell_locator"
    ],
    "mates": [
     "cell_cross",
@@ -255,7 +347,7 @@
    "meets_targets": true
   },
   {
-   "step": 10,
+   "step": 13,
    "kind": "fasten",
    "title": "Bolt the viewport: heads on the cross side",
    "active": [
@@ -285,7 +377,8 @@
     "viewport_flange"
    ],
    "edge_ghosts": [
-    "cell_stand"
+    "cell_stand",
+    "loc1"
    ],
    "mates": [
     "cell_cross",
@@ -298,7 +391,7 @@
    "count": 8
   },
   {
-   "step": 11,
+   "step": 14,
    "kind": "fit",
    "title": "Fit the reducer on the top port",
    "active": [
@@ -311,7 +404,8 @@
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
-    "cell_stand"
+    "cell_stand",
+    "cell_locator"
    ],
    "mates": [
     "cell_cross"
@@ -321,7 +415,7 @@
    "meets_targets": true
   },
   {
-   "step": 12,
+   "step": 15,
    "kind": "fasten",
    "title": "Bolt the reducer to the top port",
    "active": [
@@ -364,7 +458,7 @@
    "count": 8
   },
   {
-   "step": 13,
+   "step": 16,
    "kind": "fit",
    "title": "Stud the reducer, then drop the nipple over the studs",
    "active": [
@@ -395,7 +489,7 @@
    "meets_targets": true
   },
   {
-   "step": 14,
+   "step": 17,
    "kind": "fit",
    "title": "Close the top with the 2.75 in. blank",
    "active": [
@@ -423,7 +517,7 @@
    "meets_targets": true
   },
   {
-   "step": 15,
+   "step": 18,
    "kind": "fasten",
    "title": "Bolt the blank: 6 sets, 1/4-28 x 1-3/8 in.",
    "active": [
@@ -463,7 +557,7 @@
    "count": 6
   },
   {
-   "step": 16,
+   "step": 19,
    "kind": "fit",
    "title": "Fit the inlet adapter on the left port",
    "active": [
@@ -477,18 +571,18 @@
    "ghosts": [],
    "edge_ghosts": [
     "cell_stand",
-    "top_nipple"
+    "top_nipple",
+    "cell_locator"
    ],
    "mates": [
-    "cell_stand",
     "cell_cross"
    ],
    "in_frame": 1.0,
-   "joint_points": 212,
+   "joint_points": 201,
    "meets_targets": true
   },
   {
-   "step": 17,
+   "step": 20,
    "kind": "fasten",
    "title": "Bolt the inlet adapter: heads on the cross side",
    "active": [
@@ -531,7 +625,7 @@
    "count": 8
   },
   {
-   "step": 18,
+   "step": 21,
    "kind": "fit",
    "title": "Fit the exhaust adapter on the right port",
    "active": [
@@ -540,23 +634,24 @@
    ],
    "part": 1.0,
    "mate": 1.0,
-   "part_before_ghosts": 0.992,
+   "part_before_ghosts": 0.984,
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
     "cell_stand",
-    "top_nipple"
+    "top_nipple",
+    "cell_locator"
    ],
    "mates": [
     "cell_stand",
     "cell_cross"
    ],
    "in_frame": 1.0,
-   "joint_points": 153,
+   "joint_points": 148,
    "meets_targets": true
   },
   {
-   "step": 19,
+   "step": 22,
    "kind": "fasten",
    "title": "Bolt the exhaust adapter",
    "active": [
@@ -604,32 +699,107 @@
    "count": 8
   },
   {
-   "step": 20,
+   "step": 23,
    "kind": "fit",
-   "title": "Wind the cooling coil: two turns on each arm",
+   "title": "Bend the cooling coil from one copper tube",
    "active": [
-    "coil-x"
+    "coilseg0"
    ],
-   "part": 0.981,
-   "mate": 1.0,
-   "part_before_ghosts": 0.572,
-   "mate_before_ghosts": 1.0,
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.915,
+   "mate_before_ghosts": null,
    "ghosts": [
-    "cell_cross"
+    "deck"
    ],
    "edge_ghosts": [
-    "cell_stand",
     "top_nipple"
    ],
-   "mates": [
-    "cell_cross"
-   ],
+   "mates": [],
    "in_frame": 1.0,
-   "joint_points": 153,
+   "joint_points": 0,
    "meets_targets": true
   },
   {
-   "step": 21,
+   "step": 24,
+   "kind": "fit",
+   "title": "Set the chiller on the floor beside the growth enclosure",
+   "active": [
+    "chiller"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "floor"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 25,
+   "kind": "fit",
+   "title": "Under the deck: adapters and the flow switch",
+   "active": [
+    "water_fittings",
+    "flow_switch"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "cell_stand",
+    "cell_locator",
+    "chiller",
+    "frame",
+    "stand-bolt5",
+    "stand-bolt7",
+    "coilseg0",
+    "loc11",
+    "loc12",
+    "floor"
+   ],
+   "mates": [
+    "coilseg0",
+    "coilseg28"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 74,
+   "meets_targets": true
+  },
+  {
+   "step": 26,
+   "kind": "fit",
+   "title": "Hoses to the chiller: supply out, return in",
+   "active": [
+    "water_hoses"
+   ],
+   "part": 0.99,
+   "mate": 1.0,
+   "part_before_ghosts": 0.732,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "chiller",
+    "frame"
+   ],
+   "edge_ghosts": [
+    "floor"
+   ],
+   "mates": [
+    "water_fittings"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 26,
+   "meets_targets": true
+  },
+  {
+   "step": 27,
    "kind": "fit",
    "title": "Set the first carrier on the heater by hand",
    "active": [
@@ -638,15 +808,25 @@
    ],
    "part": 1.0,
    "mate": 1.0,
-   "part_before_ghosts": 0.671,
-   "mate_before_ghosts": 0.712,
+   "part_before_ghosts": 0.782,
+   "mate_before_ghosts": 0.901,
    "ghosts": [
-    "coil-x",
-    "coil-y"
+    "coilseg19",
+    "coilseg3"
    ],
    "edge_ghosts": [
     "cell_stand",
-    "top_nipple"
+    "top_nipple",
+    "top_blank",
+    "water_hoses",
+    "cf275-gasket0",
+    "cf275-bolt1",
+    "cf275-nut1",
+    "cf275-bolt2",
+    "cf275-bolt3",
+    "cf275-bolt4",
+    "cf275-bolt5",
+    "cf275-nut5"
    ],
    "mates": [
     "heater_body",
@@ -659,7 +839,7 @@
    "meets_targets": true
   },
   {
-   "step": 22,
+   "step": 28,
    "kind": "fit",
    "title": "Fit the CF to ISO63 nipple on the front port",
    "active": [
@@ -673,7 +853,8 @@
    "ghosts": [],
    "edge_ghosts": [
     "cell_stand",
-    "top_nipple"
+    "top_nipple",
+    "water_hoses"
    ],
    "mates": [
     "cell_cross"
@@ -683,7 +864,7 @@
    "meets_targets": true
   },
   {
-   "step": 23,
+   "step": 29,
    "kind": "fasten",
    "title": "Bolt the nipple: heads on the cross side",
    "active": [
@@ -704,16 +885,24 @@
     "cfmy-nut7",
     "cfmy-nut8"
    ],
-   "part": 0.926,
+   "part": 0.958,
    "mate": 1.0,
-   "part_before_ghosts": 0.442,
+   "part_before_ghosts": 0.438,
    "mate_before_ghosts": 1.0,
    "ghosts": [
     "cell_cross",
     "gate_adapter"
    ],
    "edge_ghosts": [
-    "cfz45-bolt6"
+    "cell_stand",
+    "top_reducer",
+    "water_hoses",
+    "cfz45-gasket0",
+    "cfz45-bolt3",
+    "cfz45-bolt4",
+    "cfz45-bolt5",
+    "cfz45-bolt6",
+    "cfz45-bolt7"
    ],
    "mates": [
     "cell_cross",
@@ -726,7 +915,7 @@
    "count": 8
   },
   {
-   "step": 24,
+   "step": 30,
    "kind": "fit",
    "title": "Set the ISO63 centering ring on the nipple",
    "active": [
@@ -738,7 +927,16 @@
    "mate_before_ghosts": 1.0,
    "ghosts": [],
    "edge_ghosts": [
-    "cell_cross"
+    "cell_stand",
+    "cell_cross",
+    "inlet_adapter",
+    "top_reducer",
+    "water_hoses",
+    "cfz45-bolt3",
+    "cfz45-bolt4",
+    "cfz45-bolt5",
+    "cfz45-bolt6",
+    "cfz45-bolt7"
    ],
    "mates": [
     "gate_adapter"
@@ -748,9 +946,36 @@
    "meets_targets": true
   },
   {
-   "step": 25,
+   "step": 31,
    "kind": "fit",
-   "title": "Offer up the 2.5 in. gate valve",
+   "title": "Stand the valve rest on the deck",
+   "active": [
+    "valve_rest"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "cell_cross",
+    "viewport_flange",
+    "water_hoses",
+    "shelf",
+    "cfz45-bolt4",
+    "cfz45-bolt5",
+    "cfz45-bolt6",
+    "coilseg19"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 32,
+   "kind": "fit",
+   "title": "Offer up the 2.5 in. gate valve onto the rest",
    "active": [
     "gate_valve",
     "gate_valve_gate"
@@ -760,7 +985,10 @@
    "part_before_ghosts": 1.0,
    "mate_before_ghosts": null,
    "ghosts": [],
-   "edge_ghosts": [],
+   "edge_ghosts": [
+    "water_hoses",
+    "shelf"
+   ],
    "mates": [
     "gate_ring"
    ],
@@ -769,7 +997,7 @@
    "meets_targets": true
   },
   {
-   "step": 26,
+   "step": 33,
    "kind": "fit",
    "title": "Pull the valve on with four claw clamps",
    "active": [
@@ -794,7 +1022,20 @@
    "meets_targets": true
   },
   {
-   "step": 27,
+   "step": 34,
+   "kind": "look",
+   "title": "Slide the rest out",
+   "active": [
+    "valve_rest"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 35,
    "kind": "fit",
    "title": "Clamp the tube coupling to the inlet adapter",
    "active": [
@@ -810,6 +1051,7 @@
     "cell_stand",
     "cell_cross",
     "gate_adapter",
+    "water_hoses",
     "cfz45-bolt5",
     "cfz45-bolt6",
     "cfz45-bolt7",
@@ -817,7 +1059,8 @@
     "cfmy-bolt7",
     "cfmy-nut7",
     "cfmy-bolt8",
-    "cfmy-nut8"
+    "cfmy-nut8",
+    "coilseg19"
    ],
    "mates": [
     "inlet_adapter"
@@ -827,7 +1070,7 @@
    "meets_targets": true
   },
   {
-   "step": 28,
+   "step": 36,
    "kind": "fit",
    "title": "Screw the furnace platform down and set its shims",
    "active": [
@@ -843,6 +1086,8 @@
    "edge_ghosts": [
     "top_blank",
     "gate_valve",
+    "water_hoses",
+    "shelf",
     "cf275-bolt1",
     "cf275-bolt4",
     "cf275-bolt5",
@@ -852,11 +1097,11 @@
     "deck"
    ],
    "in_frame": 1.0,
-   "joint_points": 15,
+   "joint_points": 12,
    "meets_targets": true
   },
   {
-   "step": 29,
+   "step": 37,
    "kind": "fit",
    "title": "Lower the tube furnace onto the shims",
    "active": [
@@ -872,6 +1117,8 @@
    "edge_ghosts": [
     "top_blank",
     "gate_valve",
+    "water_hoses",
+    "shelf",
     "cf275-bolt5",
     "cf275-bolt6"
    ],
@@ -883,13 +1130,13 @@
    "meets_targets": true
   },
   {
-   "step": 30,
+   "step": 38,
    "kind": "fit",
    "title": "Slide the quartz tube through the furnace",
    "active": [
     "preheat_tube"
    ],
-   "part": 0.946,
+   "part": 0.94,
    "mate": 1.0,
    "part_before_ghosts": 0.306,
    "mate_before_ghosts": 1.0,
@@ -902,6 +1149,8 @@
    "edge_ghosts": [
     "top_blank",
     "gate_valve",
+    "water_hoses",
+    "shelf",
     "cf275-bolt5",
     "cf275-bolt6"
    ],
@@ -915,28 +1164,41 @@
    "meets_targets": true
   },
   {
-   "step": 31,
+   "step": 39,
+   "kind": "look",
+   "title": "Center the tube in the coupling before tightening it",
+   "active": [
+    "tube_seal",
+    "preheat_tube",
+    "inlet_adapter"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 40,
    "kind": "fit",
    "title": "Fit the inlet coupling and tee upstream",
    "active": [
     "inlet_cap"
    ],
-   "part": 0.949,
-   "mate": 1.0,
-   "part_before_ghosts": 0.949,
-   "mate_before_ghosts": 1.0,
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
    "ghosts": [],
    "edge_ghosts": [
-    "gate_adapter",
-    "gate_ring",
     "gate_valve",
-    "gate_valve_gate",
-    "gate_claws",
     "furnace_riser",
     "furnace_riser_screws",
     "furnace_shims",
     "furnace",
-    "furnace_chamber"
+    "furnace_chamber",
+    "water_hoses",
+    "shelf"
    ],
    "mates": [
     "preheat_tube"
@@ -946,7 +1208,133 @@
    "meets_targets": true
   },
   {
-   "step": 32,
+   "step": 41,
+   "kind": "fit",
+   "title": "Screw the hold-down brackets to the inlet stand",
+   "active": [
+    "cell_holddown_brackets"
+   ],
+   "part": 0.99,
+   "mate": 1.0,
+   "part_before_ghosts": 0.533,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "cell_stand",
+    "furnace_chamber",
+    "furnace_lid"
+   ],
+   "edge_ghosts": [
+    "cell_cross",
+    "exhaust_adapter",
+    "viewport_flange",
+    "gate_adapter",
+    "gate_valve",
+    "gate_valve_gate",
+    "furnace_riser",
+    "furnace_riser_screws",
+    "furnace_shims",
+    "furnace",
+    "preheat_tube",
+    "water_hoses",
+    "shelf",
+    "cfy-gasket0",
+    "cfy-bolt1",
+    "cfy-bolt2",
+    "cfy-nut2",
+    "cfy-bolt8",
+    "cfy-nut8",
+    "cfpx-gasket0",
+    "cfpx-bolt1",
+    "cfpx-bolt7",
+    "coilseg7",
+    "coilseg9",
+    "coilseg19",
+    "coilseg28"
+   ],
+   "mates": [
+    "cell_stand"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 131,
+   "meets_targets": true
+  },
+  {
+   "step": 42,
+   "kind": "fit",
+   "title": "Lay the hold-down bar across the inlet flange pair",
+   "active": [
+    "cell_holddown"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "cell_stand",
+    "cell_cross",
+    "gate_adapter",
+    "gate_ring",
+    "gate_valve",
+    "gate_claws",
+    "furnace_chamber",
+    "furnace_lid",
+    "preheat_tube",
+    "cell_holddown_brackets",
+    "water_hoses",
+    "cfz45-bolt4",
+    "cfz45-bolt5",
+    "cfz45-bolt6"
+   ],
+   "mates": [
+    "cell_cross",
+    "inlet_adapter"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 104,
+   "meets_targets": true
+  },
+  {
+   "step": 43,
+   "kind": "fit",
+   "title": "Rods, springs and nuts: 100 N on each side",
+   "active": [
+    "cell_holddown_hw"
+   ],
+   "part": 0.884,
+   "mate": 1.0,
+   "part_before_ghosts": 0.442,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "cell_holddown",
+    "cell_holddown_brackets",
+    "furnace_lid"
+   ],
+   "edge_ghosts": [
+    "cell_stand",
+    "cell_cross",
+    "gate_valve",
+    "gate_valve_gate",
+    "furnace",
+    "furnace_chamber",
+    "preheat_tube",
+    "water_hoses",
+    "cfz45-bolt4",
+    "cfz45-bolt5",
+    "cfz45-bolt6",
+    "cfz45-bolt7"
+   ],
+   "mates": [
+    "cell_stand",
+    "cell_holddown",
+    "cell_holddown_brackets"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 552,
+   "meets_targets": true
+  },
+  {
+   "step": 44,
    "kind": "fit",
    "title": "Clamp the KF40 six-way cross to the exhaust adapter",
    "active": [
@@ -969,6 +1357,10 @@
     "gate_adapter",
     "furnace",
     "preheat_tube",
+    "cell_locator",
+    "cell_holddown",
+    "cell_holddown_brackets",
+    "cell_holddown_hw",
     "cfz-bolt2",
     "cfz-bolt3",
     "cfz45-gasket0",
@@ -992,9 +1384,9 @@
     "cfmy-nut6",
     "cfmy-bolt8",
     "cfmy-nut8",
-    "coil-x",
-    "coil-y",
-    "coil+z"
+    "coilseg3",
+    "coilseg5",
+    "coilseg19"
    ],
    "mates": [
     "exhaust_adapter"
@@ -1004,7 +1396,7 @@
    "meets_targets": true
   },
   {
-   "step": 33,
+   "step": 45,
    "kind": "fit",
    "title": "Fit the convection gauge on top",
    "active": [
@@ -1032,6 +1424,10 @@
     "hw_inlet_kf",
     "furnace",
     "furnace_chamber",
+    "cell_locator",
+    "cell_holddown",
+    "cell_holddown_brackets",
+    "cell_holddown_hw",
     "cfmx-gasket0",
     "cfmx-bolt6",
     "cfmx-bolt7",
@@ -1043,7 +1439,8 @@
     "cfmy-bolt4",
     "cfmy-bolt5",
     "cfmy-bolt6",
-    "cfmy-nut6"
+    "cfmy-nut6",
+    "loc14"
    ],
    "mates": [
     "exhaust_cross"
@@ -1053,7 +1450,7 @@
    "meets_targets": true
   },
   {
-   "step": 34,
+   "step": 46,
    "kind": "fit",
    "title": "Blank the bottom port",
    "active": [
@@ -1078,6 +1475,9 @@
     "gate_adapter",
     "preheat_tube",
     "pressure_gauge",
+    "cell_locator",
+    "cell_holddown_brackets",
+    "cell_holddown_hw",
     "stage_flange",
     "stage_posts",
     "stage_plate",
@@ -1099,9 +1499,11 @@
     "cfmy-bolt7",
     "cfmy-nut7",
     "cfmy-bolt8",
-    "coil-x",
-    "coil-y",
-    "coil+z"
+    "coilseg3",
+    "coilseg4",
+    "coilseg5",
+    "coilseg18",
+    "coilseg19"
    ],
    "mates": [
     "exhaust_cross"
@@ -1111,7 +1513,7 @@
    "meets_targets": true
   },
   {
-   "step": 35,
+   "step": 47,
    "kind": "fit",
    "title": "Fit the hygrometer in the front port",
    "active": [
@@ -1145,7 +1547,7 @@
    "meets_targets": true
   },
   {
-   "step": 36,
+   "step": 48,
    "kind": "fit",
    "title": "Build the vent branch on the back port",
    "active": [
@@ -1187,7 +1589,7 @@
    "meets_targets": true
   },
   {
-   "step": 37,
+   "step": 49,
    "kind": "fit",
    "title": "Fit the pump isolation valve on the right port",
    "active": [
@@ -1218,7 +1620,7 @@
    "meets_targets": true
   },
   {
-   "step": 38,
+   "step": 50,
    "kind": "fit",
    "title": "Run the bellows down through the deck to the pump",
    "active": [
@@ -1247,7 +1649,8 @@
    "ghosts": [],
    "edge_ghosts": [
     "gate_valve",
-    "gate_valve_gate"
+    "gate_valve_gate",
+    "shelf"
    ],
    "mates": [
     "pump_valve"
@@ -1257,7 +1660,7 @@
    "meets_targets": true
   },
   {
-   "step": 39,
+   "step": 51,
    "kind": "fit",
    "title": "Connect the dry scroll pump on the shelf",
    "active": [
@@ -1278,6 +1681,7 @@
     "exhaust_blank",
     "vent_valve",
     "drop_reducer",
+    "shelf",
     "kfex8",
     "kfex9",
     "kfex10",
@@ -1296,7 +1700,7 @@
    "meets_targets": true
   },
   {
-   "step": 40,
+   "step": 52,
    "kind": "look",
    "title": "Leak check: pump down, isolate, watch the rise",
    "active": [
@@ -1317,5 +1721,267 @@
  ],
  "source": "design/growth/cad/model.py",
  "instructions": "design/growth/build/ASSEMBLY.md",
- "steps_meeting_targets": "40 of 40"
+ "step_starts": [
+  {
+   "step": 1,
+   "title": "Machine the two cell stands from 6061 bar",
+   "frame": 88
+  },
+  {
+   "step": 2,
+   "title": "Set the stands either side of the stage hole",
+   "frame": 159
+  },
+  {
+   "step": 3,
+   "title": "Screw the stands down from under the deck",
+   "frame": 237
+  },
+  {
+   "step": 4,
+   "title": "Screw the two locator posts down beside the stage hole",
+   "frame": 316
+  },
+  {
+   "step": 5,
+   "title": "Thread in the four M8 jack screws, backed off",
+   "frame": 408
+  },
+  {
+   "step": 6,
+   "title": "Lower the 4.5 in. CF six-way cross into the V-grooves",
+   "frame": 501
+  },
+  {
+   "step": 7,
+   "title": "Set the locator: each jack screw 0.15 mm off the bottom flange",
+   "frame": 592
+  },
+  {
+   "step": 8,
+   "title": "Raise the heater stage into the bottom port",
+   "frame": 692
+  },
+  {
+   "step": 9,
+   "title": "Bolt the stage flange to the cross",
+   "frame": 797
+  },
+  {
+   "step": 10,
+   "title": "The stage's thermocouple reads through the flange",
+   "frame": 968
+  },
+  {
+   "step": 11,
+   "title": "Seat a new copper gasket in the back port",
+   "frame": 1065
+  },
+  {
+   "step": 12,
+   "title": "Fit the viewport on the back port",
+   "frame": 1166
+  },
+  {
+   "step": 13,
+   "title": "Bolt the viewport: heads on the cross side",
+   "frame": 1242
+  },
+  {
+   "step": 14,
+   "title": "Fit the reducer on the top port",
+   "frame": 1406
+  },
+  {
+   "step": 15,
+   "title": "Bolt the reducer to the top port",
+   "frame": 1600
+  },
+  {
+   "step": 16,
+   "title": "Stud the reducer, then drop the nipple over the studs",
+   "frame": 1774
+  },
+  {
+   "step": 17,
+   "title": "Close the top with the 2.75 in. blank",
+   "frame": 1864
+  },
+  {
+   "step": 18,
+   "title": "Bolt the blank: 6 sets, 1/4-28 x 1-3/8 in.",
+   "frame": 1942
+  },
+  {
+   "step": 19,
+   "title": "Fit the inlet adapter on the left port",
+   "frame": 2091
+  },
+  {
+   "step": 20,
+   "title": "Bolt the inlet adapter: heads on the cross side",
+   "frame": 2197
+  },
+  {
+   "step": 21,
+   "title": "Fit the exhaust adapter on the right port",
+   "frame": 2381
+  },
+  {
+   "step": 22,
+   "title": "Bolt the exhaust adapter",
+   "frame": 2492
+  },
+  {
+   "step": 23,
+   "title": "Bend the cooling coil from one copper tube",
+   "frame": 2655
+  },
+  {
+   "step": 24,
+   "title": "Set the chiller on the floor beside the growth enclosure",
+   "frame": 2854
+  },
+  {
+   "step": 25,
+   "title": "Under the deck: adapters and the flow switch",
+   "frame": 3059
+  },
+  {
+   "step": 26,
+   "title": "Hoses to the chiller: supply out, return in",
+   "frame": 3253
+  },
+  {
+   "step": 27,
+   "title": "Set the first carrier on the heater by hand",
+   "frame": 3447
+  },
+  {
+   "step": 28,
+   "title": "Fit the CF to ISO63 nipple on the front port",
+   "frame": 3558
+  },
+  {
+   "step": 29,
+   "title": "Bolt the nipple: heads on the cross side",
+   "frame": 3643
+  },
+  {
+   "step": 30,
+   "title": "Set the ISO63 centering ring on the nipple",
+   "frame": 3806
+  },
+  {
+   "step": 31,
+   "title": "Stand the valve rest on the deck",
+   "frame": 3873
+  },
+  {
+   "step": 32,
+   "title": "Offer up the 2.5 in. gate valve onto the rest",
+   "frame": 3961
+  },
+  {
+   "step": 33,
+   "title": "Pull the valve on with four claw clamps",
+   "frame": 4047
+  },
+  {
+   "step": 34,
+   "title": "Slide the rest out",
+   "frame": 4151
+  },
+  {
+   "step": 35,
+   "title": "Clamp the tube coupling to the inlet adapter",
+   "frame": 4240
+  },
+  {
+   "step": 36,
+   "title": "Screw the furnace platform down and set its shims",
+   "frame": 4347
+  },
+  {
+   "step": 37,
+   "title": "Lower the tube furnace onto the shims",
+   "frame": 4446
+  },
+  {
+   "step": 38,
+   "title": "Slide the quartz tube through the furnace",
+   "frame": 4523
+  },
+  {
+   "step": 39,
+   "title": "Center the tube in the coupling before tightening it",
+   "frame": 4618
+  },
+  {
+   "step": 40,
+   "title": "Fit the inlet coupling and tee upstream",
+   "frame": 4722
+  },
+  {
+   "step": 41,
+   "title": "Screw the hold-down brackets to the inlet stand",
+   "frame": 4810
+  },
+  {
+   "step": 42,
+   "title": "Lay the hold-down bar across the inlet flange pair",
+   "frame": 4903
+  },
+  {
+   "step": 43,
+   "title": "Rods, springs and nuts: 100 N on each side",
+   "frame": 4996
+  },
+  {
+   "step": 44,
+   "title": "Clamp the KF40 six-way cross to the exhaust adapter",
+   "frame": 5076
+  },
+  {
+   "step": 45,
+   "title": "Fit the convection gauge on top",
+   "frame": 5268
+  },
+  {
+   "step": 46,
+   "title": "Blank the bottom port",
+   "frame": 5349
+  },
+  {
+   "step": 47,
+   "title": "Fit the hygrometer in the front port",
+   "frame": 5425
+  },
+  {
+   "step": 48,
+   "title": "Build the vent branch on the back port",
+   "frame": 5519
+  },
+  {
+   "step": 49,
+   "title": "Fit the pump isolation valve on the right port",
+   "frame": 5627
+  },
+  {
+   "step": 50,
+   "title": "Run the bellows down through the deck to the pump",
+   "frame": 5723
+  },
+  {
+   "step": 51,
+   "title": "Connect the dry scroll pump on the shelf",
+   "frame": 5820
+  },
+  {
+   "step": 52,
+   "title": "Leak check: pump down, isolate, watch the rise",
+   "frame": 5883
+  }
+ ],
+ "steps_meeting_targets": "52 of 52"
 }
