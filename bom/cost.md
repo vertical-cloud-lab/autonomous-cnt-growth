@@ -69,19 +69,19 @@ Priced for running the instrument, not building it: 30 lines in [`tools/bom-cons
 | GC04 | growth | KF50 sealing flange for a 50 mm OD tube (option C) | $339 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. Store lists it as availabl |
 | GC05 | growth | Gas inlet cap, KF50 to 1/4 in. tube (option C) | $60 to $150 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: replaces G15 and G36. Not |
 | GC06 | growth | KF50 tee (option C exhaust) | $226 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: the exhaust leaves through |
-| GC07 | growth | Reducer, ISO-K 100 to KF50 (option C) | $344 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC07 | growth | Reducer, ISO-K 100 to KF50 (option C) | $344 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. Parts in design/growth/opt |
 | GC08 | growth | Gate valve, 4 in., pneumatic, ISO-F 100 (option C: inner gate and robot door) | $2,015 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2: replaces G16. A 2.5 in. va |
 | GC09 | growth | Adapter, 6 in. CF to ISO-K 100 (option C) | $335 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The model draws it 110 mm |
 | GC10 | growth | 6-way cross, 6 in. CF (option C load lock) | $2,521 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: replaces G10 (the 4.5 in. |
-| GC11 | growth | Blank, 6 in. CF (option C load lock top) | $170 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC11 | growth | Blank, 6 in. CF (option C load lock top) | $170 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. Parts in design/growth/opt |
 | GC12 | growth | Transfer arm, magnetically coupled linear-rotary, 36 in. stroke (option C, x arm) | $6,000 to $12,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: UHV Design PowerProbe PP40 |
 | GC13 | growth | Motor drive for a transfer arm (option C) | $2,000 to $5,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The datasheet implies a mo |
 | GC14 | growth | Zero-length reducer, 6 in. CF to 2.75 in. CF (option C arm mounts) | $228 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The y arm sits 25.3 mm off |
 | GC15 | growth | Alumina tube, 8 mm, for the arms' keys (option C) | $40 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: keys cut from it. A solid |
-| GC16 | growth | Furnace platforms, shims and deck plate, aluminum (option C) | $300 to $800 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 set. Not yet looked up. |
+| GC16 | growth | Furnace platforms, shims and deck plate, aluminum (option C) | $300 to $800 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 set. Not yet looked up. Par |
 | GC17 | growth | Quartz sled with alumina post (option C) | $400 to $1,200 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2 (one spare). Agent's placeh |
 | GC18 | growth | PEEK sheet for the hand-off shelf (option C) | $60 to $150 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. McMaster blocked the looku |
-| GC19 | growth | Adapter, 6 in. CF to KF40 (option C load-lock pump port) | $465 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC19 | growth | Adapter, 6 in. CF to KF40 (option C load-lock pump port) | $465 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. Parts in design/growth/opt |
 | GC20 | growth | Copper gaskets, 6 in. CF, pack of 10 (option C) | $76 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 pack (6 joints on the cross |
 | GC21 | growth | Bolt set, 6 in. CF, pack of 25 (option C) | $71 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 4 packs (6 joints x 16 bolts) |
 | GC22 | growth | Transfer arm, magnetically coupled linear-rotary, 18 in. stroke (option C, y arm) | $4,000 to $9,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: as GC12. Agent's placehold |

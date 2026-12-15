@@ -33,7 +33,7 @@ depth of today's cell (option A, [`../cad/model.py`](../cad/model.py)). Everythi
 | [`cad/model_b.py`](cad/model_b.py) | today's cell (unchanged) with the top stage added; checks: interference, the top arm's bore, the load path under the top heater, the camera's view, the glass and gate distances |
 | [`cad/out/`](cad/out/) | reports, `info_*.json`, STEP files (`option_c_revA.step.gz`, `option_b_top_stage_revA.step.gz`; mm) |
 | [`robot_check_c.py`](robot_check_c.py) | ping A's planner (UR12e on the MiR250) re-run on option C's hand-off hardware |
-| [`bom_delta.py`](bom_delta.py), [`bom-delta.md`](bom-delta.md) | what B and C add to and take from today's BOM; the option lines are `GB01`-`GB21` and `GC01`-`GC29` in [`../bom.csv`](../bom.csv) at qty 0 |
+| [`bom_delta.py`](bom_delta.py), [`bom-delta.md`](bom-delta.md) | what B and C add to and take from today's BOM; the option lines are `GB01`-`GB21` and `GC01`-`GC29` in [`../bom.csv`](../bom.csv) at qty 0. Their notes name their parts in `model_b.py` or `model_c.py`; their `cad_part` column stays empty, because `bom_check.py` matches that column against the growth cell's own model |
 | [`cycle_time.py`](cycle_time.py), [`cycle-time.md`](cycle-time.md) | run time of A, B and C, with the basis of every step; [`img/cycle_time.png`](img/cycle_time.png) |
 | [`imaging-and-fouling.md`](imaging-and-fouling.md) | the imaging path of B and C and the window fouling and burn-out plan |
 | [`twin-ops-cost.md`](twin-ops-cost.md) | what changes in the digital twin (issue 72), in operations and in cost |
