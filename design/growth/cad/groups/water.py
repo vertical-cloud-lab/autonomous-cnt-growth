@@ -43,9 +43,17 @@ GROMMET_HOLE = 12.7     # 1/2 in. hole in the deck with a rubber grommet (G50c) 
 Z_FIT = -335.0          # under-deck compression adapters (G50a), 22 mm below the deck's underside
 
 # chiller (G57): Laird Thermal Systems NRC400-T0-00-PC2, 413 x 274 x 400 mm (W x D x H), 24 kg dry (user manual
-# rev 02, section 5); on the shelf left of the heater supply, display to the front (-y), couplings at the back
-CHILLER = dict(x0=-640.0, y0=-294.0, w=413.0, d=274.0, h=400.0, feet=10.0)
-Z_SHELF_TOP = -893.65
+# rev 02, section 5). Air enters at the front and leaves at the back; the manual (section 9, fig. 6) asks for 0.4 m
+# clear in front and behind and 0.25 m at each side, so it cannot go on the bench's shelf (600 mm deep, closed in by
+# the frame and the controls enclosure). It stands on the floor beside the growth enclosure, in the 816 mm gap
+# between the enclosure and the fume hood in Rob's lab plan (design/lab-layout/layout.py: hood to x = 1219 mm,
+# enclosure from x = 2035 mm, i.e. this model's x = -2031 and -1215 with the gate at room x = 3250): centered, so
+# each side has 201 mm, 49 mm short of Laird's 0.25 m (an open item in design/lab-layout/site-requirements.md);
+# front to the room, back 400 mm from the north wall (assumed at y = +450: the enclosure is 750 mm deep and its
+# front is the bench's front, y = -300).
+CHILLER = dict(x0=-1830.5, y0=-224.0, w=413.0, d=274.0, h=400.0, feet=10.0)
+Z_FLOOR = -1022.7       # the frame's feet (frame.py), the floor the bench and the chiller stand on
+X_HOOD, X_ENCL, Y_WALL = -2031.0, -1215.0, 450.0
 
 
 def _unit(v):
@@ -258,12 +266,12 @@ def under_deck(P=None) -> dict:
     c = CHILLER
     x0, y0 = c["x0"], c["y0"]
     x1, y1 = x0 + c["w"], y0 + c["d"]
-    zc0 = Z_SHELF_TOP + c["feet"]
+    zc0 = Z_FLOOR + c["feet"]
     body = cq.Solid.makeBox(c["w"], c["d"], c["h"], cq.Vector(x0, y0, zc0))
     out["chiller"].append(body)
     for fx in (x0 + 40, x1 - 40):
         for fy in (y0 + 40, y1 - 40):
-            out["chiller"].append(_cyl(12.0, (fx, fy, Z_SHELF_TOP), (0, 0, 1), c["feet"]))
+            out["chiller"].append(_cyl(12.0, (fx, fy, Z_FLOOR), (0, 0, 1), c["feet"]))
     # couplings on the back face (CPC PLCD, 3/8 in.): outlet (supply) and inlet (return)
     zq = zc0 + 90.0
     q_out, q_in = np.array([x1 - 120.0, y1, zq]), np.array([x1 - 60.0, y1, zq])
@@ -281,14 +289,24 @@ def under_deck(P=None) -> dict:
     out["water_fittings"].append(_hex(15.9, (X_PASS, Y_PASS, z_ret - 20.0), (0, 0, 1), 20.0))     # hose barb (G50d)
     z_sup = Z_FIT - 26.0 - 2.0
     out["water_fittings"].append(_hex(15.9, (-X_PASS, Y_PASS, z_sup - 20.0), (0, 0, 1), 20.0))   # hose barb (G50d)
-    # hoses, 3/8 in. ID x 5/8 in. OD PVC (G50e): from each barb down and across to the chiller's couplings
+    # hoses, 3/8 in. ID x 5/8 in. OD PVC (G50e): from each barb down, west under the deck in front of the controls
+    # enclosure, out through the bench's left end and the enclosure's side wall (a grommet, G50c), then behind the
+    # chiller and into its couplings from the back. The two run side by side (35 mm apart in y, 40 mm in z) and never
+    # cross; 60 mm centerline bends (PVC 3/8 in. ID, agent-proposed).
     hose_r, hose_ri = 7.94, 4.76
-    for start, q in (((-X_PASS, Y_PASS, z_sup - 20.0), q_out), ((X_PASS, Y_PASS, z_ret - 20.0), q_in)):
+    out["hose_len_mm"] = []
+    routes = (
+        ((-X_PASS, Y_PASS, z_sup - 20.0), q_out, [(0, 0, -80.0)], (-X_PASS, -60.0, -560.0), -1300.0, 260.0, -700.0, -760.0),
+        ((X_PASS, Y_PASS, z_ret - 20.0), q_in, [(0, 0, -50.0)], (X_PASS, -95.0, -600.0), -1340.0, 200.0, -720.0, -780.0),
+    )
+    for start, q, down, low, x_turn, y_back, z_turn, z_back in routes:
         s = np.array(start, float)
         e = q + np.array([0, 30.0, 0])
-        W = [s, s + [0, 0, -60.0], (s[0], s[1] - 30.0, -560.0), (e[0], e[1] + 120.0, e[2] + 60.0), e + [0, 60.0, 0], e]
+        W = [s, s + down[0], low, (x_turn, low[1], low[2]), (x_turn, y_back, z_turn), (e[0], y_back, z_back),
+             (e[0], e[1] + 60.0, e[2]), e]
         segs = []
-        fillet_route(W, rb=60.0, n_arc=12, segs_out=segs)
+        pts, *_ = fillet_route(W, rb=60.0, n_arc=12, segs_out=segs)
+        out["hose_len_mm"].append(float(np.linalg.norm(np.diff(np.asarray(pts), axis=0), axis=1).sum()))
         out["water_hoses"] += route_solids(segs, hose_r, inner=hose_ri)
     return out
 
@@ -347,8 +365,11 @@ def build(p, P: dict, part) -> dict:
         "water_fittings": ("brass", "#b08d3c", "G50a; G50d", 11, (0, 0, -120)),
         "flow_switch": ("brass", "#c9a227", "G51", 11, (0, 0, -160)),
         "water_hoses": ("PVC, clear", "#9ec9d9", "G50e", 11, (0, 0, -200)),
-        "chiller": (None, "#d9dde1", "G57", 3, (0, -300, 0)),
+        "chiller": (None, "#d9dde1", "G57", 95, (0, -300, 0)),
     }
+    # the chiller and the hoses run outside the module (site plumbing beside the enclosure): step 95, so the
+    # integrated cell's animation (steps below 90) leaves them out; the module's own build order fits them in step 11
+    spec["water_hoses"] = spec["water_hoses"][:3] + (95,) + spec["water_hoses"][4:]
     out = {}
     for name, (mat, color, bom, step, expl) in spec.items():
         comp = cq.Compound.makeCompound(ud[name])

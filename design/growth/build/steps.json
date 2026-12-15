@@ -1278,7 +1278,7 @@
     {
       "n": 3,
       "title": "Hang the controls enclosure; set the pump, heater supply and DAQ",
-      "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10. Set the chiller on the shelf left of the heater supply, display to the front, couplings to the back.",
+      "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
       "parts": [
         {
           "callout": "B72",
@@ -1409,15 +1409,6 @@
         },
         {
           "callout": "H80",
-          "qty": 1,
-          "insert": [
-            0,
-            0,
-            -1
-          ]
-        },
-        {
-          "callout": "B108",
           "qty": 1,
           "insert": [
             0,
@@ -2201,7 +2192,7 @@
     {
       "n": 11,
       "title": "Bend the cooling coil and connect it to the chiller",
-      "action": "Bend one 1/4 in. copper tube in place: up through the left deck hole behind the cross, two turns on the left (inlet) arm, then the front, right and back arms, joined by quarter bends under them, then up behind the back arm to two and a half turns on the top arm, and down through the right deck hole. Pull each turn tight and clamp it. Slide a silicone sleeve over the tube at each deck hole. Under the deck: a compression adapter on each tail; on the return, the reducing coupling and the flow switch, arrow down; a hose barb on each; hoses to the chiller's couplings (supply to its outlet). Clamp both adapters and the flow switch to the deck's underside with the loop clamps, so the hoses pull on the deck, not on the coil.",
+      "action": "Set the chiller on the floor beside the growth enclosure, display to the room, back 0.4 m from the wall. Bend one 1/4 in. copper tube in place: up through the left deck hole behind the cross, two turns on the left (inlet) arm, then the front, right and back arms, joined by quarter bends under them, then up behind the back arm to two and a half turns on the top arm, and down through the right deck hole. Pull each turn tight and clamp it. Slide a silicone sleeve over the tube at each deck hole. Under the deck: a compression adapter on each tail; on the return, the reducing coupling and the flow switch, arrow down; a hose barb on each; hoses west under the deck, out through the enclosure's side wall, to the chiller's couplings (supply to its outlet). Clamp both adapters and the flow switch to the deck's underside with the loop clamps, so the hoses pull on the deck, not on the coil.",
       "parts": [
         {
           "callout": "B13",
@@ -2238,6 +2229,15 @@
         {
           "callout": "G51",
           "qty": 3
+        },
+        {
+          "callout": "B108",
+          "qty": 1,
+          "insert": [
+            0,
+            0,
+            -1
+          ]
         }
       ],
       "render": "img/step11.png",

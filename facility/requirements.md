@@ -78,7 +78,8 @@ a room which cannot take 750 cfm of exhaust is a weak proposal.
 ### Water and cooling
 
 The growth module's reaction cell is water-cooled: one copper coil on the cross (G50), a small recirculating
-chiller on the instrument's bench shelf (G57, Laird NRC400, 400 W at 20 C), and a flow switch (G51) into the heater
+chiller on the floor beside the growth enclosure (G57, Laird NRC400, 400 W at 20 C; its airflow needs 0.4 m clear in
+front and behind and 0.25 m at the sides, so not on the bench shelf), and a flow switch (G51) into the heater
 interlock (REQ-912, fault F22). It is self-contained and needs only a 120 V circuit (4.85 A maximum) and room for
 about 0.4 kW of heat. Building process water is the alternative, if the room has it: a supply and a return near the
 instrument at 15 to 25 C, at least 1.5 bar between them, and a drain (interface IF-13 in

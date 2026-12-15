@@ -26,14 +26,14 @@
   "coil_factor": 1.1602567491262588,
   "dp_tube_bar": 0.13705486616991833,
   "dp_fittings_bar": 0.047068960854327206,
-  "dp_hoses_bar": 0.0019758250431975203,
+  "dp_hoses_bar": 0.003704671955995351,
   "dp_total_bar": [
-   0.21609965206744303,
-   0.32609965206744307
+   0.21782849898024087,
+   0.3278284989802409
   ],
   "margin_bar": [
-   0.5539003479325569,
-   0.6639003479325569
+   0.5521715010197591,
+   0.6621715010197591
   ]
  },
  "water_rise_K": [
@@ -119,8 +119,8 @@
    "3/8 in. ID PVC hose (G50e), to match the chiller's 3/8 in. couplings"
   ],
   "hose_len_m": [
-   2.4,
-   "groups/water.py: both under-deck hoses, rounded up"
+   4.5,
+   "groups/water.py: the two hoses, 2.25 and 2.23 m, barbs to the chiller on the floor"
   ],
   "K_fittings": [
    {

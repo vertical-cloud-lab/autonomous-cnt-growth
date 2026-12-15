@@ -37,7 +37,7 @@ INPUTS = {
     "tube_id_mm": (water.TUBE_ID, "McMaster 5174K21: 1/4 in. OD x 0.030 in. wall (0.19 in. ID)"),
     "coil_bend_mm": (2 * water.R, "groups/water.py: coil diameter on the arms"),
     "hose_id_mm": (9.53, "3/8 in. ID PVC hose (G50e), to match the chiller's 3/8 in. couplings"),
-    "hose_len_m": (2.4, "groups/water.py: both under-deck hoses, rounded up"),
+    "hose_len_m": (4.5, "groups/water.py: the two hoses, 2.25 and 2.23 m, barbs to the chiller on the floor"),
     "K_fittings": ({"90 deg bends, R/d = 3 (8)": 8 * 0.3, "compression adapters (4)": 4 * 0.5,
                     "hose barbs, entry and exit (4)": 4 * 1.0, "chiller couplings (2)": 2 * 1.5},
                    "loss coefficients for small fittings (Idelchik, Crane TP-410 orders of magnitude; agent-proposed)"),
@@ -138,8 +138,11 @@ def main():
            f"0.88 bar at 1 L/min, so the flow will settle above 1 L/min.", "",
            "## C3. Chiller", "",
            "Laird Thermal Systems NRC400 (thermoelectric, 400 W at a 20 C set point and 20 C ambient, 1 L/min at "
-           "0.88 bar, 100 to 230 V, 4.85 A, RS-232; 413 x 274 x 400 mm, 24 kg). It fits the bench shelf under the deck "
-           "(521 mm clear). It covers the design load with a factor of "
+           "0.88 bar, 100 to 230 V, 4.85 A, RS-232; 413 x 274 x 400 mm, 24 kg). Air enters its front and leaves its back, "
+           "and its manual asks for 0.4 m clear in front and behind and 0.25 m at the sides (section 9, fig. 6), so it "
+           "stands on the floor beside the growth enclosure, not on the bench's shelf (groups/water.py; in Rob's lab "
+           "plan the gap between the enclosure and the fume hood leaves 201 mm at each side, an open item). It covers "
+           "the design load with a factor of "
            f"{v('chiller_W') / design_W:.1f}. If the S5 bound were real, the loop would run warmer than its set point, "
            "not fail: the coil's job is to keep the CF seals, the viewport and the gate valve's O-ring cool. The flow "
            "switch cuts the heater in hardware (design/safety/interlocks.md); the chiller's temperature and alarms are "

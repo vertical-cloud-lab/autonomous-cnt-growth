@@ -163,11 +163,11 @@
    "src": "model volume x 8.0 g/cm3"
   },
   "cooling_coil": {
-   "m": 0.6227,
+   "m": 1.0102,
    "c": [
-    0.0,
-    -0.0,
-    8.8
+    0.37,
+    17.41,
+    -23.51
    ],
    "src": "model volume x 8.96 g/cm3"
   },
@@ -631,10 +631,10 @@
    "src": "envelope, not counted"
   },
   "deck": {
-   "m": 29.4886,
+   "m": 29.4753,
    "c": [
-    -323.86,
-    -0.05,
+    -324.01,
+    -0.07,
     -306.35
    ],
    "src": "model volume x 2.7 g/cm3"
@@ -676,11 +676,11 @@
    "src": "envelope, not counted"
   },
   "cell_stand": {
-   "m": 6.9711,
+   "m": 6.7831,
    "c": [
+    0.07,
     -0.0,
-    0.0,
-    -174.54
+    -177.43
    ],
    "src": "model volume x 2.7 g/cm3"
   },
@@ -719,6 +719,51 @@
     -284.9
    ],
    "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_locator": {
+   "m": 1.5075,
+   "c": [
+    -0.0,
+    -0.0,
+    -191.13
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_locator_screws": {
+   "m": 0.1729,
+   "c": [
+    -0.0,
+    -0.0,
+    -124.21
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "cell_holddown": {
+   "m": 0.1304,
+   "c": [
+    -104.78,
+    0.0,
+    63.5
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_holddown_brackets": {
+   "m": 0.0683,
+   "c": [
+    -104.78,
+    0.0,
+    -98.37
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_holddown_hw": {
+   "m": 0.1593,
+   "c": [
+    -104.78,
+    0.0,
+    -57.83
+   ],
+   "src": "model volume x 8.0 g/cm3"
   },
   "controls_hangers": {
    "m": 1.1632,
@@ -1178,6 +1223,42 @@
     -293.16
    ],
    "src": "envelope, not counted"
+  },
+  "water_fittings": {
+   "m": 0.1627,
+   "c": [
+    -0.0,
+    76.0,
+    -378.57
+   ],
+   "src": "model volume x 8.5 g/cm3"
+  },
+  "flow_switch": {
+   "m": 0.4293,
+   "c": [
+    58.0,
+    76.0,
+    -403.0
+   ],
+   "src": "model volume x 8.5 g/cm3"
+  },
+  "water_hoses": {
+   "m": 0.7096,
+   "c": [
+    -831.84,
+    3.87,
+    -624.2
+   ],
+   "src": "model volume x 1.25 g/cm3"
+  },
+  "chiller": {
+   "m": 25.0,
+   "c": [
+    -1623.96,
+    -86.94,
+    -812.82
+   ],
+   "src": "model's stated mass"
   }
  },
  "geo": {
@@ -1226,5 +1307,5 @@
    0.5
   ]
  },
- "commit": "f089229"
+ "commit": "a7dbd27"
 }

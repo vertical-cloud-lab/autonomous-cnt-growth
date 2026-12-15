@@ -77,7 +77,7 @@ MASS_KG = {
 # stands, or changes the supports. 'fixture' names a temporary support; 'load' an outside force (N, at mm).
 STEPS = [
     dict(n=1, title="Cross into the two V-grooves", add=["cell_cross"], locator=False),
-    dict(n=2, title="Set the four locator pads on the bottom flange", add=[], locator=True),
+    dict(n=2, title="Set the four locator jack screws 0.15 mm off the bottom flange", add=[], locator=True),
     dict(n=3, title="Heater stage into the bottom port", add=["STAGE", "hw_stage"], locator=True),
     dict(n=4, title="Viewport on the back port", add=["viewport_flange", "viewport_glass"], locator=True),
     dict(n=5, title="Reducer, nipple and blank on the top port", add=["top_reducer", "top_nipple", "top_blank", "hw_top"],
@@ -195,7 +195,7 @@ def cross_supports(g: dict, scheme: str, locator: bool = True):
     'old': round cradles 0.5 mm over the flange radius (groups/frame.py before this change): each holds the flange
     at its lowest point (Z) and, through the cradle's curve, sideways (Y).
     'new': a 90 deg V-groove under each +-X flange (two faces, each pushing toward the axis) and, once set, four
-    locator pads around the -Z port's flange: two in X (one constraint, play 0.15 mm each side) and two in Y (one
+    locator jack screws around the -Z port's flange: two in X (one constraint, play 0.15 mm each side) and two in Y (one
     constraint, roll)."""
     c, R = g["cross_c2f"], g["cf45_od"] / 2
     rows = []
@@ -210,8 +210,8 @@ def cross_supports(g: dict, scheme: str, locator: bool = True):
         rows.append(((0, -s, s), (sx * c, R * s, -R * s), f"V-groove {lab}, +Y face"))
     if locator:
         zl = -(c - 19.05 / 2)                                  # mid-height of the -Z port's rotatable ring (19.05 mm)
-        rows.append(((1, 0, 0), (-R, 0, zl), "locator X pads (two-sided)"))
-        rows.append(((0, 1, 0), (0, -R, zl), "locator Y pads (two-sided, roll)"))
+        rows.append(((1, 0, 0), (-R, 0, zl), "locator X jack screws (two-sided)"))
+        rows.append(((0, 1, 0), (0, -R, zl), "locator Y jack screws (two-sided, roll)"))
     return rows
 
 
@@ -422,16 +422,25 @@ def analyse(mp: dict) -> dict:
     h = hertz_line(face_max / L_c, R, Es)
     hz["flange_on_V"] = dict(load_N=round(face_max, 1), length_mm=L_c, **{k: round(v, 3) for k, v in h.items()},
                              limit_MPa=MAT["aluminum 6061-T6"]["yield_"])
-    check("CF flange on the 6061 V-groove: contact pressure under 6061's yield",
-          h["p0_MPa"] < MAT["aluminum 6061-T6"]["yield_"] / 2,
-          f"peak {h['p0_MPa']:.0f} MPa at {face_max:.0f} N on one 17.3 mm flange; limit {MAT['aluminum 6061-T6']['yield_']:.0f} "
-          f"MPa / 2")
+    # line contact yields first below the surface when p0 reaches about 1.67 x the softer part's yield (Johnson,
+    # Contact Mechanics, 1985, section 4.2, Tresca); the limit keeps a factor of 2 on that onset
+    onset = 1.67
+    lim_v = onset * MAT["aluminum 6061-T6"]["yield_"] / 2
+    check("CF flange on the 6061 V-groove: contact pressure, factor 2 on the onset of yield",
+          h["p0_MPa"] < lim_v,
+          f"peak {h['p0_MPa']:.0f} MPa at {face_max:.0f} N on one 17.3 mm flange; limit {lim_v:.0f} MPa "
+          f"(1.67 x 6061's {MAT['aluminum 6061-T6']['yield_']:.0f} MPa yield, / 2)")
     loc_max = max(worst_loc, 1.0)
-    h = hertz_line(loc_max / 14.0, R, Es)
-    hz["flange_on_locator_pad"] = dict(load_N=round(loc_max, 1), length_mm=14.0,
-                                       **{k: round(v, 3) for k, v in h.items()})
-    check("bottom flange on a locator pad: contact pressure under 6061's yield / 2",
-          h["p0_MPa"] < MAT["aluminum 6061-T6"]["yield_"] / 2, f"peak {h['p0_MPa']:.0f} MPa at {loc_max:.0f} N on a 14 mm pad")
+    tip = 6.0                                       # flat end of an M8 screw (about the 6.47 mm minor diameter)
+    Ej = estar("stainless 304", "stainless 304")
+    h = hertz_line(loc_max / tip, R, Ej)
+    lim_j = onset * MAT["stainless 304"]["yield_"] / 2
+    hz["flange_on_jack_screw"] = dict(load_N=round(loc_max, 1), length_mm=tip, limit_MPa=round(lim_j, 1),
+                                      **{k: round(v, 3) for k, v in h.items()})
+    check("bottom flange on a jack screw's flat tip: contact pressure, factor 2 on the onset of yield",
+          h["p0_MPa"] < lim_j,
+          f"peak {h['p0_MPa']:.0f} MPa at {loc_max:.0f} N on a 6 mm tip (the screws touch only when something pushes "
+          f"the cross); limit {lim_j:.0f} MPa (1.67 x 304's {MAT['stainless 304']['yield_']:.0f} MPa yield, / 2)")
     # quartz carrier on the button's alumina rim (HeatWave 102746: rim between 21.34 mm and 25.4 mm)
     mc = parts["carrier"]["m"] + parts["substrate"]["m"]
     rim_area = math.pi / 4 * (25.4 ** 2 - 21.34 ** 2)
