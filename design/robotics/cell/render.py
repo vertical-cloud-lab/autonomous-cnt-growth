@@ -700,8 +700,17 @@ def render_clip(kind, seq, part=(0, 1), only=None, zoom=False):
     if only is not None:
         todo = [f for f in todo if f in only]
     t0 = time.time()
-    from PIL import Image
+    from PIL import Image, ImageDraw
+    # Each label keeps its side from one frame to the next (Labeler.prev), so the labels are placed on every frame
+    # before each one this process draws: a clip rendered in parts then matches one rendered whole. Without this,
+    # the processes of a split render (each seeing every n-th frame) put a label on alternate sides on alternate
+    # frames, the A-B-A flicker that media/narrated/2026-12-13-v4/check_flicker.py fails (issue 84).
+    warm, mine, last = ImageDraw.Draw(Image.new("RGB", (8, 8))), set(todo), 0
     for c, f in enumerate(todo):
+        for g in range(last, f):
+            if g not in mine:
+                ov.lab.place(warm, labels_for(samples[frames[g]], names[g], arm, cams[g]), cams[g])
+        last = f + 1
         s = samples[frames[f]]
         img = sc.frame(s, cams[f])
         sp = SPEED.get(s.phase, 1.0)

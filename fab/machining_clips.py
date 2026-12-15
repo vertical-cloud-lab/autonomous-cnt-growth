@@ -40,6 +40,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import gcodeutil as G  # noqa: E402
+import lathe_sim as LS  # noqa: E402
 import pieces as P  # noqa: E402
 import sim as S  # noqa: E402
 
@@ -53,6 +54,7 @@ MIN_CAPTION_S = 2.5                    # shortest time any operation's caption i
 FLIP_S, HOLD_S = 2.6, 2.6              # turning the piece over between setups; the finished piece at the end
 TARGET_S = 16.0                        # about how long the cutting takes on screen, which sets the time-lapse
 MAX_VOX = 5.0e6
+PATH_SEGS = 400                         # path drawn this many moves behind and ahead of the tool (adaptive paths)
 JAW_H, PARALLEL_H = 44.0, 12.0          # a 6 in. vise's jaw height; parallels under the stock
 EMPH = (214, 96, 26)                   # the one emphasis color: the operation in progress and the cut behind the tool
 INK, GRAYT = (20, 20, 20), (110, 110, 110)
@@ -247,9 +249,17 @@ CLEAR_Z = 12.0                         # the cutter is drawn no higher than this
                                        # changes go higher on the machine), so the frame stays whole
 
 
+_VDIR = [None]                          # a view direction other than AZ, EL (the lathe's, set by lathe_frames)
+LATHE_VDIR = (0.15, -0.95, 0.27)        # across the spindle from the front, a little above: the section square on
+
+
 def view_vectors():
-    a, e = math.radians(AZ), math.radians(EL)
-    v = np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)])
+    if _VDIR[0] is not None:
+        v = np.asarray(_VDIR[0], float)
+        v = v / np.linalg.norm(v)
+    else:
+        a, e = math.radians(AZ), math.radians(EL)
+        v = np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)])
     right = np.cross(-v, (0, 0, 1.0))
     right /= np.linalg.norm(right)
     return v, right, np.cross(right, -v)
@@ -285,19 +295,152 @@ def box_corners(box):
 
 
 def vise_meshes(lo, hi, min_cut_z):
-    """A 6 in. machine vise holding the stock by the skin the setup does not cut (ping E's programs hold each bar
+    """A machine vise (6 in. for FP-07, smaller for small pieces) holding the stock by the skin the setup does not cut (ping E's programs hold each bar
     piece that way, fab/README.md item 11): two jaws on the stock's y faces, two parallels under it, and the vise
     body below. lo, hi: the placed stock's corners (mm). Returns (jaws, body and parallels)."""
     zb = float(lo[2])
     jaw_top = max(zb + 3.0, min(zb + JAW_H, float(min_cut_z) - 2.0))
     cx, L = float(lo[0] + hi[0]) / 2, min(152.0, float(hi[0] - lo[0]))
-    jaws = pv.Box(bounds=(cx - L / 2, cx + L / 2, lo[1] - 22.0, lo[1], zb - PARALLEL_H, jaw_top)).merge(
-        pv.Box(bounds=(cx - L / 2, cx + L / 2, hi[1], hi[1] + 22.0, zb - PARALLEL_H, jaw_top)))
-    body = pv.Box(bounds=(cx - 105.0, cx + 105.0, lo[1] - 60.0, hi[1] + 60.0, zb - PARALLEL_H - 70.0,
-                          zb - PARALLEL_H))
-    for y0 in (lo[1] + 3.0, hi[1] - 9.0):
+    wy = float(hi[1] - lo[1])
+    # a 6 in. vise for the big pieces (FP-07), a smaller one for small pieces, so the piece is not lost in the frame
+    jt = min(22.0, max(8.0, 0.5 * wy))                 # jaw thickness
+    hx = min(105.0, L / 2 + 30.0)                      # half the body's length
+    py = jt + min(38.0, 0.4 * hx)                      # the body past the stock on each side
+    hz = min(70.0, max(25.0, 0.7 * hx))                # the body's height
+    jaws = pv.Box(bounds=(cx - L / 2, cx + L / 2, lo[1] - jt, lo[1], zb - PARALLEL_H, jaw_top)).merge(
+        pv.Box(bounds=(cx - L / 2, cx + L / 2, hi[1], hi[1] + jt, zb - PARALLEL_H, jaw_top)))
+    body = pv.Box(bounds=(cx - hx, cx + hx, lo[1] - py, hi[1] + py, zb - PARALLEL_H - hz, zb - PARALLEL_H))
+    rails = (lo[1] + 3.0, hi[1] - 9.0) if wy >= 20.0 else ((lo[1] + hi[1]) / 2 - 3.0,)   # one under a thin piece
+    for y0 in rails:
         body = body.merge(pv.Box(bounds=(cx - L / 2, cx + L / 2, y0, y0 + 6.0, zb - PARALLEL_H, zb)))
     return jaws, body
+
+
+# ---------------------------------------------------------------- turned setups (FP-01, FP-26 start on the lathe)
+SECTION_RGB = np.array([236, 238, 241], np.uint8)     # the section face of the cutaway
+LATHE_KW = dict(scalars="rgb", rgb=True, smooth_shading=False, specular=0.25, diffuse=0.85, ambient=0.25)
+TH_GAP = (math.radians(90.0), math.radians(270.0))    # the front half cut away: a half-section, as lathe CAM shows it
+TH_FACE = TH_GAP[0]                                   # the upper half of the section: tools and paths drawn on it
+INSERT_RGB, SHANK_RGB, CHUCK_RGB = (0.25, 0.27, 0.30), (0.55, 0.58, 0.62), (0.40, 0.43, 0.47)
+
+
+def lathe_plan(pid, cam):
+    """the piece's turned setups (fab/out/lathe/<pid>.json), each as [(op label, tool, moves)], or None"""
+    lp = HERE / "out" / "lathe" / f"{pid}.json"
+    if not str(cam.get("process", "")).startswith("lathe") or not lp.exists():
+        return None
+    lt = json.loads(lp.read_text())
+    tools = {int(k[1:]): v for k, v in lt["tools"].items()}
+    setups = []
+    for su in lt["setups"]:
+        if su.get("machine") != "lathe":
+            continue
+        ops, cur = [], None
+        for m in LS.parse((HERE / su["gcode"]).read_text(), tools):
+            if m["marker"]:
+                cur = [m["op"], None, []]
+                ops.append(cur)
+            elif cur is not None:
+                cur[1] = m["tool"] if m["tool"] is not None else cur[1]
+                cur[2].append(m)
+        ops = [o for o in ops if any(not m["rapid"] for m in o[2]) or "by hand" in o[0]]
+        setups.append(dict(su=su, ops=ops, second=su["setup"].endswith("2"),
+                           seconds=sum(m["seconds"] for o in ops for m in o[2])))
+    return dict(lt=lt, tools=tools, setups=setups, seconds=sum(s["seconds"] for s in setups))
+
+
+def short_lathe_op(op):
+    m = re.match(r"Face to Z0 \(([\d.]+) mm off\)", op)
+    if m:
+        return f"face the end, {m.group(1)} mm off"
+    if op.startswith("Bore"):
+        ds = [float(x) for x in re.findall(r"([\d.]+) x [\d.]+", op)]
+        return f"bore {len(ds)} diameters, Ø{min(ds):.2f} to Ø{max(ds):.2f} mm" if len(ds) > 1 else op.lower()
+    op = re.sub(r" by hand with the tailstock tap holder", " by hand", op)
+    op = op.replace("Rough outside", "rough the outside").replace("Finish outside", "finish the outside")
+    op = re.sub(r"^Drill ([\d.]+) mm", r"drill Ø\1 mm", op).replace(" (through)", ", through")
+    return op[0].lower() + op[1:] if op else op
+
+
+def slab(poly_rz, x_of_z, thick, th=TH_FACE):
+    """a flat piece drawn in the section plane at angle th: the (r, z) polygon, thick mm across the plane"""
+    pr = np.asarray(poly_rz, float)
+    pts = np.column_stack([x_of_z(pr[:, 1]), pr[:, 0] * math.cos(th), pr[:, 0] * math.sin(th)])
+    nrm = np.array([0.0, -math.sin(th), math.cos(th)])
+    face = pv.PolyData(pts - nrm * thick / 2, faces=np.r_[len(pts), np.arange(len(pts))])
+    return face.extrude(nrm * thick, capping=True).triangulate()
+
+
+def lathe_tool(kind, name, nose, x_of_z, face_z, scale):
+    """the tool at its nose center (r, z): [(mesh, color)]"""
+    rn, zn = nose
+    out = []
+    if kind in ("drill", "center"):
+        d = LS.drill_d(name)
+        tip = float(x_of_z(np.array([zn]))[0])
+        sgn = float(np.sign(x_of_z(np.array([zn + 1.0]))[0] - tip)) or 1.0     # toward the tailstock
+        cone = (d / 2.0) / math.tan(math.radians(59.0 if kind == "drill" else 30.0))
+        body = pv.Cylinder(center=(tip + sgn * (cone + 30.0), 0, 0), direction=(sgn, 0, 0), radius=d / 2,
+                           height=60.0, resolution=36)
+        out.append((body.merge(pv.Cone(center=(tip + sgn * cone / 2, 0, 0), direction=(-sgn, 0, 0), height=cone,
+                                       radius=d / 2, resolution=36)), SHANK_RGB))
+        return out
+    if kind == "bore":
+        e = 6.4 * scale
+        out.append((slab([(rn, zn), (rn - 0.6 * e, zn + 0.9 * e), (rn - 1.1 * e, zn + 0.3 * e),
+                          (rn - 0.5 * e, zn - 0.3 * e)], x_of_z, 3.0 * scale), INSERT_RGB))
+        bar_hi = max(face_z, zn) + 40.0 * scale
+        out.append((slab([(rn - 2.0 * e, zn + 0.6 * e), (rn - 0.5 * e, zn + 0.6 * e), (rn - 0.5 * e, bar_hi),
+                          (rn - 2.0 * e, bar_hi)], x_of_z, 1.5 * e), SHANK_RGB))
+        return out
+    if kind == "groove":
+        w = 3.0
+        out.append((slab([(rn - w / 2, zn - w / 2), (rn - w / 2, zn + w / 2), (rn + 25.0 * scale, zn + w / 2),
+                          (rn + 25.0 * scale, zn - w / 2)], x_of_z, 3.0 * scale), INSERT_RGB))
+        return out
+    # turning and finishing inserts: a rhombus with its nose at the path, the body out and toward the tailstock
+    ang = 80.0 if "80" in name else 35.0
+    e = (12.9 if ang == 80.0 else 16.6) * scale
+    h1, h2 = math.radians(45.0 - ang / 2), math.radians(45.0 + ang / 2)
+    v1 = (rn + e * math.cos(h1), zn + e * math.sin(h1))
+    v3 = (rn + e * math.cos(h2), zn + e * math.sin(h2))
+    v2 = (v1[0] + v3[0] - rn, v1[1] + v3[1] - zn)
+    out.append((slab([(rn, zn), v1, v2, v3], x_of_z, 4.8 * scale), INSERT_RGB))
+    c = (v2[0] + rn) / 2, (v2[1] + zn) / 2
+    out.append((slab([(c[0] + 0.2 * e, c[1]), (c[0] + 2.2 * e, c[1]), (c[0] + 2.2 * e, c[1] + 1.2 * e),
+                      (c[0] + 0.2 * e, c[1] + 1.2 * e)], x_of_z, 1.2 * e), SHANK_RGB))
+    return out
+
+
+def lathe_part_mesh(sec, x_of_z, R0, z_lo, z_hi, n=96, full=False, rot=None, about=None):
+    """the bar as cut so far, revolved: the cutaway (or the whole of it), faces as bought darker, the section face
+    lightest; rot turns it about `about` (a flip)"""
+    th0, th1 = (0.0, 2 * math.pi) if full else (TH_GAP[1], TH_GAP[0] + 2 * math.pi)
+    pts, tris, cap, rz = LS.revolve(sec.profile(), x_of_z, th0, th1, n, caps=not full)
+    if not len(pts):
+        return None
+    m = pv.PolyData(pts, np.hstack([np.full((len(tris), 1), 3), tris]).ravel())
+    h = sec.h
+    bought = (rz[:, 0] >= R0 - 1.5 * h) | (rz[:, 1] >= z_hi - 1.5 * h) | (rz[:, 1] <= z_lo + 1.5 * h)
+    m.point_data["rgb"] = np.where(cap[:, None], SECTION_RGB, np.where(bought[:, None], STOCK_RGB, CUT_RGB))
+    if rot is not None:
+        m.points = (np.asarray(m.points) - about) @ rot.T + about
+    return m
+
+
+def chuck_meshes(x_of_z, r_grip, z0, z1, scale):
+    """jaws gripping the bar from z0 to z1 (A frame of the setup), and the chuck's face behind them, cut away like the
+    bar"""
+    th0, th1 = TH_GAP[1], TH_GAP[0] + 2 * math.pi
+    jaw = np.array([(r_grip, z0), (r_grip + 14.0 * scale, z0), (r_grip + 14.0 * scale, z1), (r_grip, z1)])
+    zb = min(z0, z1)
+    body = np.array([(0.0, zb - 22.0 * scale), (r_grip + 16.0 * scale, zb - 22.0 * scale),
+                     (r_grip + 16.0 * scale, zb), (0.0, zb)])
+    out = []
+    for loop, col in ((jaw, SHANK_RGB), (body, CHUCK_RGB)):
+        pts, tris, _, _ = LS.revolve([loop], x_of_z, th0, th1, 72, caps=True)
+        out.append((pv.PolyData(pts, np.hstack([np.full((len(tris), 1), 3), tris]).ravel()), col))
+    return out
 
 
 def run(pid):
@@ -332,6 +475,9 @@ def run(pid):
         f_, d_ = fit(pts)
         plans.append(dict(su=su, ops=ops, rot=rot, place=place, top=top, focus_off=f_ - place, dist=d_, vise=vise))
         total_s += sum(t for _, _, segs in ops for *_, t, _ in segs)
+    lp = lathe_plan(pid, cam)                                  # turned first (FP-01, FP-26): the lathe's setups
+    if lp:
+        total_s += lp["seconds"]
     speed = max(10.0, round(total_s / TARGET_S / 10.0) * 10.0)
     SCR.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -341,25 +487,24 @@ def run(pid):
     pl.set_background("white")
     pl.enable_anti_aliasing("ssaa")
     pl.enable_lightkit()
-    vdir = view_vectors()[0]
-    title = title_for(pid, cam, total_s)
+    title = title_for(pid, cam, total_s, lp)
     log, frames_meta = [], []
     clock = 0.0
     tag = (f"SIMULATED: FreeCAD 1.0.2 CAM's posted G-code cut on a voxel model of the stock ({g.h:.2f} mm), "
            f"{speed:.0f}x time-lapse")
 
-    def shoot(mesh_list, focus, dist, caption, right=""):
+    def shoot(mesh_list, focus, dist, caption, right="", tag_=None):
         pl.clear_actors()
         for m, kw in mesh_list:
             if m is not None and m.n_points:
                 pl.add_mesh(m, **kw)
         pl.camera.focal_point = tuple(focus)
-        pl.camera.position = tuple(focus + vdir * dist)
+        pl.camera.position = tuple(focus + view_vectors()[0] * dist)
         pl.camera.up = (0, 0, 1)
         pl.camera.view_angle = VIEW
         pl.camera.clipping_range = (dist * 0.05, dist * 4)
         img = pl.screenshot(return_img=True)
-        fr, cap = compose(img, title, caption, tag, right)
+        fr, cap = compose(img, title, caption, tag_ or tag, right)
         wr.write(fr)
         log.append(cap)
         return fr
@@ -372,6 +517,10 @@ def run(pid):
     longest = max(((pi, oi) for pi, p in enumerate(plans) for oi in range(len(p["ops"]))),
                   key=lambda k: sum(t for *_, t, _ in plans[k[0]]["ops"][k[1]][2]))
     key_frame, prev = None, None
+    if lp:
+        occ, clock, lathe_key, lathe_meta = lathe_frames(pid, lp, g, shoot, speed, total_s)
+        frames_meta += lathe_meta
+        key_frame = lathe_key
     for si, pdat in enumerate(plans):
         su, ops, rot, place = pdat["su"], pdat["ops"], pdat["rot"], pdat["place"]
         letter = su["setup"].split("_")[-1]
@@ -438,7 +587,7 @@ def run(pid):
                           (pdat["vise"][1], vise_kw)]
                 nd = int(np.searchsorted(feed_idx, done_i))
                 if len(path_all):
-                    ahead, behind = path_all[2 * nd:], path_all[:2 * nd]
+                    ahead, behind = path_all[2 * nd:2 * (nd + PATH_SEGS)], path_all[max(0, 2 * (nd - PATH_SEGS)):2 * nd]
                     if len(ahead) >= 2:
                         meshes.append((lines(ahead), dict(color=(0.60, 0.60, 0.60), line_width=1.0)))
                     if len(behind) >= 2:
@@ -453,9 +602,11 @@ def run(pid):
     # the finished piece, held
     s = contour(occ, g, prev["rot"], box, c_part, prev["place"])
     q = len(plans)
+    done = (f"Done: {len(lp['setups'])} lathe and {q} mill setup{'s' if q > 1 else ''}" if lp else
+            f"Done: {q} setup{'s' if q > 1 else ''}")
     for f in range(int(round(HOLD_S * FPS)) if not QUICK else 2):
         shoot([(s, stock_kw)], prev["place"] + prev["focus_off"], prev["dist"],
-              f"Done: {q} setup{'s' if q > 1 else ''}, {total_s / 60:.1f} min of machine time",
+              f"{done}, {total_s / 60:.1f} min of machine time",
               f"{total_s / 60:.1f} of {total_s / 60:.1f} min")
     wr.close()
     pl.close()
@@ -480,10 +631,147 @@ def lines(pts):
     return pv.PolyData(pts[:2 * n], lines=cells)
 
 
-def title_for(pid, cam, total_s):
+def title_for(pid, cam, total_s, lp=None):
     name = cam["name"].split(",")[0]
     n = len([s for s in cam["setups"] if s.get("gcode")])
-    return f"{name}: {n} mill setup{'s' if n > 1 else ''}, {total_s / 60:.0f} min of cutting from {stock_words(cam)}"
+    if lp:
+        nl = len(lp["setups"])
+        m = re.search(r"([\d\-/.]+ in\.)", lp["lt"]["stock"])
+        bar = (f"{m.group(1)} {lp['lt']['mat']} bar" if m else f"{lp['lt']['mat']} bar").replace(" ", "\u00a0")
+        return f"{name}: {nl} lathe and {n} mill setup{'s' if n > 1 else ''}, {span(total_s)} of cutting from {bar}"
+    return f"{name}: {n} mill setup{'s' if n > 1 else ''}, {span(total_s)} of cutting from {stock_words(cam)}"
+
+
+def span(sec):
+    """machine time in words: hours past 1.5 h, one decimal under 10 min (so the title agrees with the clock)"""
+    return f"{sec / 3600:.1f} h" if sec >= 5400 else (f"{sec / 60:.1f} min" if sec < 600 else f"{sec / 60:.0f} min")
+
+
+def lathe_frames(pid, lp, g, shoot, speed, total_s):
+    """the turned setups, cut on the bar's half-section and drawn as a cutaway; returns the voxel stock for the mill
+    setups (the turned piece, in the CAM's part frame), the clock, a key frame and each operation's record"""
+    lt, tools = lp["lt"], lp["tools"]
+    R0, Lf = lt["stock_d_mm"] / 2.0, lt["length_mm"]
+    z_hi, z_lo = 1.5, -Lf - 1.5                    # the sawn blank: 1.5 mm to face off at each end (fab/lathe.py)
+    sec = LS.Section(R0, z_lo, z_hi, h=max(R0, Lf) / 1200.0)
+    scale = 1.0
+    clock, meta, key, prev_view = 0.0, [], None, None
+    tag_l = (f"SIMULATED: fab/lathe.py's lathe programs cut on a section of the bar ({sec.h:.2f} mm), "
+             f"revolved; {speed:.0f}x time-lapse")
+    _VDIR[0] = LATHE_VDIR
+    for li, ls in enumerate(lp["setups"]):
+        su, second = ls["su"], ls["second"]
+        letter = su["setup"].split("_")[-1]
+        to_a1 = (lambda z: -Lf - z) if second else (lambda z: z)
+        x_of_z = (lambda z: -Lf - np.asarray(z, float)) if second else (lambda z: np.asarray(z, float))
+        hold = su.get("holding", "")
+        m_out, m_grip = re.search(r"([\d.]+) mm out", hold), re.search(r"([\d.]+) mm of grip", hold)
+        if second:
+            gl = float(m_grip.group(1)) if m_grip else Lf / 3
+            j0, j1 = -Lf, -Lf + gl                     # setup frame (the A1 face is at -Lf)
+            cols = (sec.z >= to_a1(j1)) & (sec.z <= to_a1(j0))
+            r_grip = float(sec.r[np.any(sec.occ[:, cols], axis=1)].max()) + 0.3 if cols.any() else R0
+        else:
+            st = float(m_out.group(1)) if m_out else Lf * 2 / 3
+            j0, j1 = z_lo, -st
+            r_grip = R0 + 0.3
+        chuck = chuck_meshes(lambda z: np.asarray(z, float), r_grip, j0, j1, scale)
+        face_z = 0.0
+        # the frame: the bar, the chuck behind it and room for the tools beyond its face and over its top
+        xs = [float(x_of_z(z_lo)), float(x_of_z(z_hi)), j0 - 22.0, 45.0]
+        r_lo, r_hi = R0 + 18.0, R0 + 45.0              # the chuck below; the tools' shanks above
+        pts = np.array([[x, y, z] for x in (min(xs), max(xs)) for y in (0.0, R0) for z in (-r_lo, r_hi)])
+        focus, dist = fit(pts)
+        if prev_view is not None:
+            # re-chucked end for end: the piece turns about the vertical through its middle
+            n = int(round(FLIP_S * FPS)) if not QUICK else 3
+            xc = -Lf / 2.0
+            cap = f"Setup {letter}: turned end for end, {hold.split(',')[0]}"
+            for f in range(n):
+                u = f / max(1, n - 1)
+                ur = 0.5 - 0.5 * math.cos(math.pi * min(1.0, max(0.0, (u - 0.2) / 0.6)))
+                ph = math.pi * ur
+                Rz = np.array([[math.cos(ph), -math.sin(ph), 0], [math.sin(ph), math.cos(ph), 0], [0, 0, 1.0]])
+                pm = lathe_part_mesh(sec, prev_view[2], R0, z_lo, z_hi, full=True, rot=Rz,
+                                     about=np.array([xc, 0, 0]))
+                fo = prev_view[0] + (focus - prev_view[0]) * ur
+                di = max(prev_view[1], dist)
+                shoot([(pm, LATHE_KW)], fo, di, cap, f"{clock / 60:.1f} of {total_s / 60:.1f} min", tag_l)
+        for op, tnum, moves in ls["ops"]:
+            name = tools.get(tnum, "") if tnum is not None else ""
+            kind = LS.tool_kind(name) if name else "turn"
+            feeds = [mv for mv in moves if not mv["rapid"]]
+            op_s = sum(mv["seconds"] for mv in moves)
+            n = max(int(round(MIN_CAPTION_S * FPS)), int(round(op_s / speed * FPS))) if not QUICK else 3
+            ends = np.cumsum([mv["seconds"] for mv in moves]) if moves else np.array([])
+            cap = f"Setup {letter}: {short_lathe_op(op)}" + (f", T{tnum} {short_tool(name)}" if feeds else "")
+            path = np.array([[mv["a"], mv["b"]] for mv in feeds]).reshape(-1, 2) if feeds else np.zeros((0, 2))
+            nrm = np.array([0.0, -math.sin(TH_FACE), math.cos(TH_FACE)])
+
+            def on_face(rz_):
+                rz_ = np.asarray(rz_, float)
+                return np.column_stack([rz_[:, 1], rz_[:, 0] * math.cos(TH_FACE),
+                                        rz_[:, 0] * math.sin(TH_FACE)]) + nrm * 0.3   # setup frame: x is z
+            done = 0
+            nose = moves[0]["a"] if moves and moves[0]["a"] else None
+            for f in range(n):
+                t_target = op_s * (f + 1) / n
+                while done < len(moves) and ends[done] <= t_target + 1e-9:
+                    mv = moves[done]
+                    if not mv["rapid"]:
+                        sec.cut(kind, (mv["a"][0], to_a1(mv["a"][1])), (mv["b"][0], to_a1(mv["b"][1])), name)
+                    nose = mv["b"]
+                    done += 1
+                if done < len(moves):
+                    mv = moves[done]
+                    w = 0.0 if mv["seconds"] <= 0 else (t_target - (ends[done] - mv["seconds"])) / mv["seconds"]
+                    w = max(0.0, min(1.0, w))
+                    tip = (mv["a"][0] + (mv["b"][0] - mv["a"][0]) * w, mv["a"][1] + (mv["b"][1] - mv["a"][1]) * w)
+                    if not mv["rapid"] and w > 0:
+                        sec.cut(kind, (mv["a"][0], to_a1(mv["a"][1])), (tip[0], to_a1(tip[1])), name)
+                    nose = tip
+                pm = lathe_part_mesh(sec, x_of_z, R0, z_lo, z_hi) if not second else \
+                    lathe_part_mesh(sec, lambda z: -Lf - np.asarray(z, float), R0, z_lo, z_hi)
+                meshes = [(pm, LATHE_KW)] + [(cm, dict(color=c, specular=0.2)) for cm, c in chuck]
+                if feeds and nose is not None:
+                    for tm_, c in lathe_tool(kind, name, nose, lambda z: np.asarray(z, float), face_z, scale):
+                        meshes.append((tm_, dict(color=c, specular=0.4, smooth_shading=False)))
+                if len(path):
+                    nd = sum(1 for mv in moves[:done] if not mv["rapid"])
+                    ahead, behind = path[2 * nd:2 * (nd + PATH_SEGS)], path[max(0, 2 * (nd - PATH_SEGS)):2 * nd]
+                    if len(ahead) >= 2:
+                        meshes.append((lines(on_face(ahead)), dict(color=(0.60, 0.60, 0.60), line_width=1.0)))
+                    if len(behind) >= 2:
+                        meshes.append((lines(on_face(behind)), dict(color=tuple(c_ / 255 for c_ in EMPH),
+                                                                    line_width=2.0)))
+                fr = shoot(meshes, focus, dist, cap, f"{(clock + t_target) / 60:.1f} of {total_s / 60:.1f} min",
+                           tag_l)
+                if key is None and kind == "turn" and "ough" in op and f == n // 2:
+                    key = fr
+            clock += op_s
+            meta.append(dict(setup=su["setup"], op=op, tool=tnum, machine_s=round(op_s, 1), frames=n,
+                             shown_s=round(n / FPS, 2)))
+        prev_view = (focus, dist, x_of_z)
+    # off the lathe: the turned piece in the CAM's part frame (axis on z, the first end at the top), for the mill
+    loops = sec.profile()
+    pts, tris, _, _ = LS.revolve(loops, lambda z: np.asarray(z, float) + Lf, 0.0, 2 * math.pi, 144, caps=False)
+    pts = pts[:, [1, 2, 0]]
+    T = pts[tris]
+    vol = float(np.einsum("ij,ij->i", T[:, 0], np.cross(T[:, 1], T[:, 2])).sum() / 6.0)
+    if vol < 0:
+        T = T[:, ::-1]
+    occ = S.voxelize(T, g)
+    n = int(round(HOLD_S * FPS)) if not QUICK else 2
+    pm = lathe_part_mesh(sec, prev_view[2], R0, z_lo, z_hi)
+    for f in range(n):
+        shoot([(pm, LATHE_KW)], prev_view[0], prev_view[1],
+              f"Off the lathe after {clock / 60:.1f} min; the mill does the rest",
+              f"{clock / 60:.1f} of {total_s / 60:.1f} min", tag_l)
+    _VDIR[0] = None
+    meta.append(dict(setup="lathe", op="turned piece", volume_mm3=round(abs(vol), 1),
+                     left_on_section=[[round(float(v), 2) for v in (l_[:, 0].min(), l_[:, 0].max(), l_[:, 1].min(),
+                                                                     l_[:, 1].max())] for l_ in loops]))
+    return occ, clock, key, meta
 
 
 def stock_words(cam):

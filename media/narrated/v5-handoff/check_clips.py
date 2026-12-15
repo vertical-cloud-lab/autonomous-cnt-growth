@@ -37,7 +37,7 @@ def check(clip: Path) -> dict:
     muxed = d / "with_silence.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-f", "lavfi", "-t", f"{n / fps:.4f}", "-i",
                     "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
-                    "-shortest", str(muxed)], check=True)
+                    str(muxed)], check=True)     # no -shortest: AAC's priming cut S2's picture 3 frames short
     tl = d / "timeline.json"
     tl.write_text(json.dumps([dict(key="s1_cad", name=clip.stem, f0=0, f1=n)]))
     fr = subprocess.run([sys.executable, str(V4 / "check_frames.py"), str(muxed), "--timeline", str(tl), "--out",
