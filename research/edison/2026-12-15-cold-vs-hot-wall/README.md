@@ -57,10 +57,11 @@ BOM or decision record was changed.
 | Commercial showerhead tool, AIXTRON Black Magic (Moyer-Vanderburgh et al. 2022, [doi:10.1021/acsami.2c18396](https://doi.org/10.1021/acsami.2c18396)) | single-wall forests over 100 cm², up to 790 mbar, with acetylene and water | Edison |
 | Low-pressure cold-wall with acetylene (Zhong et al. 2009, [doi:10.1021/jp905134b](https://doi.org/10.1021/jp905134b)) | tall forests; acetylene identified as the key precursor | abstract-only |
 
-What these have in common: the carbon arrives already activated. Either a preheater runs hotter than the
-growth temperature (900 to 1120 °C in Meshot's reactor; 825 °C with 10.4 s residence in Lee's, Edison), or the
-feed contains acetylene. They also measure or calibrate the substrate temperature rather than trusting the
-heater setpoint.
+What the forest-scale reactors share (ARES, at the 10 µm scale, is a different case): the carbon arrives
+already activated. Either a preheater runs at or above the growth temperature (775 to 820 °C in de Villoria's
+cell, 900 to 1120 °C in Meshot's, 825 °C with 10.4 s residence in Lee's, Edison), or the feed contains
+acetylene. The more careful ones also measure the substrate's own temperature rather than the heater's: a
+thermocouple bonded under Hart's platform (Edison), and the Si Raman shift in ARES.
 
 The cold-wall reactors offer things a tube does not: heating and cooling in seconds, gas and substrate
 temperatures set separately, free optical access from the side and top, and room for a probe on the forest
@@ -79,7 +80,8 @@ during growth (Dee 2019). The last matters for SQ-05 (growth under load).
   temperature came from an IR reading of the bottom heater, which was "equated to the growth temperature". The
   authors put the extra 75 °C down to "thermal losses of the heating elements and substrate to the relatively
   large volume of the cold-wall growth chamber". Height was skewed toward the gas nozzle, and the paper
-  concludes "thermal uniformity appears to be the critical parameter" (verified-full-text). The same group
+  concludes "thermal uniformity appears to be the critical parameter". The authors add that their tube recipe
+  had years of tuning behind it and the cell's had not (verified-full-text). The same group
   later found its hot-wall batch forests longer than its cold-wall ones "although the same gas mixtures and
   temperatures are applied" (Guzmán de Villoria et al. 2011, [MIT DSpace](https://hdl.handle.net/1721.1/87560),
   verified-full-text).
@@ -110,8 +112,10 @@ during growth (Dee 2019). The last matters for SQ-05 (growth under load).
 - Inserting the sample quickly with a magnetic transfer arm, and controlling moisture, raised height 21 % and
   cut the run-to-run variance by 76 % in a hot-wall furnace. The moisture came from polymer tubing, the gas
   supply and sample exchange (Li et al. 2016, [doi:10.1021/acs.jpcc.6b02878](https://doi.org/10.1021/acs.jpcc.6b02878),
-  verified-full-text). Water outgassing from reactor walls between runs changed yield tenfold
-  (Najaf Tomaraei et al. 2024, [doi:10.1115/1.4063965](https://doi.org/10.1115/1.4063965), abstract-only).
+  verified-full-text).
+- Wall memory isn't unique to hot walls. In a multizone rapid thermal reactor with a lamp-heated growth zone,
+  water outgassing from the reactor walls between runs changed yield tenfold (Najaf Tomaraei et al. 2024,
+  [doi:10.1115/1.4063965](https://doi.org/10.1115/1.4063965), abstract-only).
 - Hot walls crack the gas everywhere and coat the tube: In 2011 burned the tube out in air at 850 °C for
   10 min before every run (verified-full-text).
 
@@ -123,7 +127,7 @@ recipe A, heater set to 950 °C, 1200 sccm, quartz carrier.
 
 | Likely problem | Evidence | Current design | Addressed? |
 |---|---|---|---|
-| Short, sparse or poorly aligned forests from untreated gas | Hart 2007; Lee 2019; Nessim 2011; Meshot 2012 | MTI preheater at 750 °C with 0.88 s residence; the model puts 576 ppm acetylene at the catalyst with it on against 29 ppm off | **Partly.** 750 °C is at the low end of what worked (825 to 1020 °C), and residence falls short of REQ-302's 1 s (RISK-310). Untested (POC-301). |
+| Short, sparse or poorly aligned forests from untreated gas | Hart 2007; Lee 2019; Nessim 2011; Meshot 2012 | MTI preheater at 750 °C with 0.88 s residence; the model puts 576 ppm acetylene at the catalyst with it on against 29 ppm off | **Partly.** 750 °C is below the preheats that worked (775 to 1120 °C), and residence falls short of REQ-302's 1 s (RISK-310). Untested (POC-301). |
 | Coupon heated from one side in a cold box | de Villoria 2009 failed bottom-only and worked top-and-bottom | coupon on a quartz carrier over a 1 in. button; the cross is water-cooled. The model puts only 1.9 mL of the cell's 2.24 L of gas above 700 °C (preheater off) | **No.** This is the closest documented failure, and POC-301 stage B (a Joule-heated strip) would not catch it. |
 | Substrate temperature unknown | de Villoria 2009; In 2011; Najaf Tomaraei 2025 | the model puts the coupon center 171 K below the heater, mostly across a 1.35 mm gas pocket under the carrier | **Partly.** The offset comes from the model alone; a calibration on a dummy coupon would measure it (section 5). |
 | Uneven temperature across the sample | de Villoria 2009; Najaf Tomaraei 2025 | a 20 mm coupon spans 60 K; the 15 mm coupon (DEC-201) spans 12.1 K and a 10 mm one 7.5 K; a 10 to 12 mm catalyst square is the safe reading | **Partly, on paper.** The smaller coupon follows the model; nothing has been measured. |
@@ -143,7 +147,7 @@ recipe A, heater set to 950 °C, 1200 sccm, quartz carrier.
 | Uniformity over a 15 mm coupon | modeled 12.1 K across the coupon, 171 K below the heater, cold gas above it; unmeasured | vertical gradient reduced; lateral unmodeled | tube zones hold about ±5 °C over 20 cm (Munro 2008 thesis, Edison); slot and square section didn't change growth (In 2011) | as C if the hot zone is long; open top costs some uniformity; unmodeled |
 | Optical access | best: side windows level with the coupon, top port, purge rings | side view through a slot; top-down only through the lid's hole | side view at 1 Hz (In) or axial view at 2 Hz, 635 mm working distance, 20 µm resolution (Robofurnace); wall carbon adds noise, so bake every run; top-down optics and probing awkward | side view through a slot; top-down Raman or a probe on the forest through the cold window; window fouling untested |
 | Robot loading | gate valve; short reach | as A, with a lid to clear | robot hands the coupon to a boat at the cold end; 10-boat magazine and 15 min load and unload in Robofurnace; magnetic arm in Li 2016 | bottom-loading elevator; custom |
-| Cycle time | fastest heat-up and cool-down; bake schedule unknown (Dee bakes 20 min per run) | close to A | 140 min to cool with the furnace in place; 2.7 min to 100 °C with a moving furnace and fan; 10 to 30 min bake per run | fast cool by lowering the coupon; bake needed |
+| Cycle time | about 10 min to temperature at the model's 100 °C/min ramp, and fast cooling; bake schedule unknown (Dee bakes 20 min per run) | close to A | 140 min to cool with the furnace in place; 2.7 min to 100 °C with a moving furnace and fan; 10 to 30 min bake per run | fast cool by lowering the coupon; bake needed |
 | Reactor-specific cost | reaction cell $11,139 to $15,057 and preheater $4,020 to $4,170 (sums of the growth BOM's lines) | A plus a second heater of the G11 class ($2,000 to $5,000) and a custom lid | removes the reaction cell group; adds a slotted or square-section tube, load lock, transfer arm and optional rail (not priced) | furnace, elevator and top flange, all custom and unpriced |
 | Main risk | growth falls short of the hot-wall reference; heater life in H₂; seal temperatures | hot parts close to windows and seals | tube and window fouling; less room for a probe and top-down Raman (SQ-05) | no precedent; buoyant flow in a vertical hot tube |
 
