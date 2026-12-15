@@ -35,6 +35,7 @@ Cut only the spans listed:
 | 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 3:05.03 to 3:17.03 | `cam_spacer` (`cam_FP-26`, where v4's 0.1 s caption flashed at 3:07) | cam_spacer_FP-26: [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | [at4CcjQcM9U](https://www.youtube.com/watch?v=at4CcjQcM9U) | 0 to 4.96, 30 to 37 | **PASS**: frames OK; each span passes check_flicker; whole clip: 1 failing events, all outside the spans |
 |  | not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout | pingA_S1_cad_zoom: [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | [ZMrYm-LUOiU](https://www.youtube.com/watch?v=ZMrYm-LUOiU) | 16.4 to 21.7, 35.5 to 40.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
+|  | not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout | pingA_S3_cad_zoom: [`pingA_S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S3_cad_zoom.mp4) | [HnM4OtwebHA](https://www.youtube.com/watch?v=HnM4OtwebHA) | 20.3 to 25.6, 45.4 to 50.7 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
 <!-- clip table: end -->
 
 [`handoff_table.py`](handoff_table.py) writes the table from `clips.json` and `checks.json`; `--check` fails if the
@@ -145,8 +146,13 @@ failing whole-clip events are the camera moves between shots, at the same times 
 has no EGL, so MuJoCo drew through GLFW on the X display (`MUJOCO_GL=glfw`).
 
 The lab-layout clips (ping F's plan, `CNT_CELL_LAYOUT=lab`) are the ones v4 cut from. Ping A's own cell layout has
-the same zooms (`design/robotics/cell/out/clips/S1_cad_zoom.mp4` and so on); `clips.json` lists them, but no v4 beat
-uses them.
+the same zooms, for a v5 that shows ping A's layout; no v4 beat uses them. Their release assets carry a `pingA_` prefix,
+because the lab layout's clips have the same file names:
+- **S1** (`pingA_S1_cad_zoom.mp4`, ZMrYm-LUOiU): both zooms pass `check_flicker.py`.
+- **S3** (`pingA_S3_cad_zoom.mp4`, HnM4OtwebHA): the place at 20.3 s and the grip at 45.5 s pass. The grip at 8.6 s
+  and the place at 56.2 s fail on fast motion in the zoom-in and zoom-out (8, 8 and 5 blocks), as in the lab
+  layout's S2 and S3, so `clips.json` lists only the two that pass.
+- **S2:** rendering at hand-over time, see the end of this file.
 
 ## 2:22, the preheater's role
 

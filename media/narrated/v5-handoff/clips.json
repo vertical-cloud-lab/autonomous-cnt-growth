@@ -233,5 +233,24 @@
    ]
   ],
   "what": "S1 in ping A's layout: the zoom in to the Hand-E at the grip (16.5 to 21.7 s) and at the place (35.6 to 40.8 s), and back out; 686 frames, 45.7 s"
+ },
+ "pingA_S3_cad_zoom": {
+  "id": "HnM4OtwebHA",
+  "file": "pingA_S3_cad_zoom.mp4",
+  "run": "child 3, ping A's own cell layout with the grip/place zoom (ping A's renderer; the release asset is design/robotics/cell/out/clips/S3_cad_zoom.mp4 renamed)",
+  "tag": "RENDER",
+  "replaces": "not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout",
+  "v4_time": "",
+  "segments": [
+   [
+    20.3,
+    25.6
+   ],
+   [
+    45.4,
+    50.7
+   ]
+  ],
+  "what": "S3 in ping A's layout, the two zooms that pass check_flicker: the place at 20.3 to 25.5 s and the grip at 45.5 to 50.7 s, each in and back out. The clip's other two zooms, the grip at 8.6 to 13.8 s and the place at 56.2 to 61.4 s, fail it on fast motion in the zoom-in and zoom-out (8, 8 and 5 blocks at 9.5, 12.2 and 60.0 s), like the lab layout's S2 and S3 zooms that v5 does not cut; use them only after a slower zoom. 992 frames, 66.1 s"
  }
 }
