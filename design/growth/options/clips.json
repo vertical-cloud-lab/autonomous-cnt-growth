@@ -117,5 +117,16 @@
   "insert_after": "c7",
   "v4_time": "8:50.11 to 9:04.61",
   "what": "run time, place to pick at 60 C: A 65 min, B 69 to 77, C 32 to 53 (agent estimates, cycle-time.md)"
+ },
+ "q12_cold_wall": {
+  "id": null,
+  "file": "q12_cold_wall.png",
+  "path": "design/growth/options/img/q12_cold_wall.png",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "CARD",
+  "still": true,
+  "insert_after": "q11",
+  "v4_time": "18:01.35 to 18:08.72",
+  "what": "question 12, for Rob: what heated the sample in his group's cold-wall reactors (below only or both sides, preheated gas or not), what went wrong, and how the sample's temperature was measured"
  }
 }

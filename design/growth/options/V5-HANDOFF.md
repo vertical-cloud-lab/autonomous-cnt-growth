@@ -39,10 +39,11 @@ A-B-A flicker). Both were run, unchanged, through child 3's `check_clips.py`; th
 | 7:17.51 to 7:30.83 | `chem_preheat` | a beat right after it: option C's gas history | same | same | | 7.0 to 13.0 |
 | 8:05.94 to 8:14.51 | `c5` (the side viewport) | a beat right after it: option C's camera path | [`c_imaging.mp4`](cad/clips/c_imaging.mp4) | C_IMAGING_ID | 6.2 s | all |
 | 8:50.11 to 9:04.61 | `c7` (cool-down, the 65 min run) | a beat right after it (still) | [`img/cycle_time.png`](img/cycle_time.png) | (a still) | hold 8 s | all |
-| 16:48.12 to 18:08.72 | `q1` to `q11` (the question cards) | a twelfth card, for Rob (text below; `cards.py` makes it) | none yet | | 6 s or more | |
+| 18:01.35 to 18:08.72 | after `q11`, the last question card | a twelfth card, for Rob | [`img/q12_cold_wall.png`](img/q12_cold_wall.png) ([`card_q12.py`](card_q12.py), v4's own `Card` class and rules) | (a still) | hold 6 s or more | all |
 
 The heat-flow clip shows its three figures alone for 6.5, 6.0 and 6.5 s, with 0.5 s fades between them. The
-spans above skip the fades, and v5 uses them in v4's order (coupons, windows, gas), not the clip's. If DEC-301 settles on option C before v5 is cut, scene 4 (1:27.22 to 2:51.15, the cell's build) needs a
+spans above skip the fades, and v5 uses them in v4's order (coupons, windows, gas), not the clip's. Option B keeps today's loading and imaging, so v4's robot shots (`s1_cad`, `s2_tray`) and side-viewport shot
+(`c5`) still show it; only its second heater is new, in `b_reveal`. If DEC-301 settles on option C before v5 is cut, scene 4 (1:27.22 to 2:51.15, the cell's build) needs a
 build animation of C, which does not exist yet (ping B's build animations, `design/build-animations/`, cover the
 cell only).
 
@@ -61,7 +62,7 @@ comes from the file named. The lines pass `cringe-filter lint` (0.2.0, tutorial 
 | heat-flow, windows | The tube's flat window peaks near 3 megapascals, under quartz's 7. A second heater would push the cell's viewport to about 15. | same; RISK-348 |
 | `c_imaging` | In the tube, the camera looks through two slots in the furnace, with a blue backlight on the far side. | [`cad/out/report_c.md`](cad/out/report_c.md): the camera's and the backlight's lines of sight |
 | `cycle_time` | A run there takes 32 to 53 minutes, against 65 in the cell, because the sled cools in the load lock, away from the furnace. | [`cycle-time.md`](cycle-time.md) |
-| card 12, for Rob | Card text: "12. Rob: your group's cold-wall reactors: what heated the sample, from below only, with a preheater? What failed, and how was the sample's temperature measured?" Narration: These answers decide whether the cold-wall cell stays as the challenger. | [`outreach/rob-cold-wall-reply.md`](../../../outreach/rob-cold-wall-reply.md) |
+| card 12, for Rob | (the questions are on the card) Your answers decide whether the cold-wall cell stays as the challenger. | [`outreach/rob-cold-wall-reply.md`](../../../outreach/rob-cold-wall-reply.md) |
 
 ## What v4 says that changes if v5 presents option C
 
