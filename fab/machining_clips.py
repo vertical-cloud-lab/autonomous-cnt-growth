@@ -19,8 +19,9 @@ operation instead of flashing its caption (v4's 0.1 s caption at 3:07), and chec
 as written.
 
     xvfb-run -a /tmp/cadvenv/bin/python fab/machining_clips.py FP-07 [FP-02 ...]
-      -> /tmp/cnt-fab/machining/<pid>.mp4 (not committed), fab/out/machining/<pid>.json (every caption's frames, the
-         clip's checks), fab/img/machining-<pid>.png (one frame)
+      -> /tmp/cnt-fab/machining/<pid>.mp4 (not committed), fab/machining/out/<pid>.json (every caption's frames, the
+         clip's checks), fab/machining/img/<pid>.png (one frame). fab/machining/ keeps its own MANIFEST.json, apart
+         from ping E's fab/out and fab/img.
 """
 from __future__ import annotations
 
@@ -45,7 +46,8 @@ import pieces as P  # noqa: E402
 import sim as S  # noqa: E402
 
 SCR = pathlib.Path(os.environ.get("CNT_FAB_SCRATCH", "/tmp/cnt-fab")) / "machining"
-OUT = HERE / "out" / "machining"
+OUT = HERE / "machining" / "out"
+IMG = HERE / "machining" / "img"
 W, H = 1920, 1080
 TOP, BOT = 170, 170                    # title band; operation and tag bands (px)
 VH = H - TOP - BOT
@@ -654,7 +656,8 @@ def run(pid):
                render_s=round(time.time() - t_start, 1), quick=QUICK)
     (OUT / f"{pid}.json").write_text(json.dumps(res, indent=1))
     if key_frame is not None:
-        Image.fromarray(key_frame).save(HERE / "img" / f"machining-{pid}.png")
+        IMG.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(key_frame).save(IMG / f"{pid}.png")
     print(f"[{pid}] {wr.n} frames ({wr.n / FPS:.1f} s), time-lapse {speed:.0f}x, voxel {g.h:.2f} mm, "
           f"{len(short)} short captions, {time.time() - t_start:.0f} s", flush=True)
     return res

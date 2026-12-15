@@ -159,7 +159,7 @@ this was made. If they report one, the bar chart can show it the way `preheater.
 | Clip | Command (from the repo root) |
 |---|---|
 | Kit | ping G's `media/parts-kit/kit_render.py` (see its README); the packaging comes from `media/parts-kit/shipping.py` |
-| Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/out/machining/`, key frame to `fab/img/` |
+| Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/machining/out/`, key frame to `fab/machining/img/` (then `manifest.py write fab/machining`) |
 | Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout) |
 | Preheater | `python media/narrated/v5-handoff/preheater_clip.py`; the hot-wall version `preheater_hotwall_clip.py` (reads child 1's still from commit a1bfdd2, so fetch `claude/hot-vs-cold-wall` first) |
 
