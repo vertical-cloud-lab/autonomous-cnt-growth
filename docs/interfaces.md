@@ -131,6 +131,18 @@ inside the enclosure face, which REQ-704 forbids (no robot part past the face pl
 tray the growth system presents outside it).
 Option (a) is the likely one; it adds a BOM line and a check to the growth model.
 
+**Options B and C (issue 84, DEC-340, agent-proposed; the checks above still read today's cell):** option C
+([`design/growth/options/`](../design/growth/options/README.md)) is a transfer mechanism by design. Two magnetically coupled arms move a quartz
+sled: a 36 in. arm along the tube and an 18 in. arm out through a 4 in. door valve, onto a fixed PEEK shelf at
+ping A's hand-off pose. That pose is 75 mm out of the face, with the carrier bottom 1059 mm above the floor, which
+sets the tube axis at 1066.6 mm and the deck top at 766.6 mm. Ping A's planner, re-run on that hardware
+([`robot_check_c.py`](../design/growth/options/robot_check_c.py), [report](../design/growth/options/cad/out/robot_check_c.md)), reaches the hand-off with the carrier
+turned to yaw 0 (long side along the tube) at all four docking corners. It keeps every robot part 29 mm from the
+face plane, with 2.0 mm from the carrier to the sled's post and 2.8 mm from the fingers to the sled. Ping A's
+growth station has the carrier at yaw 90, so its S1 and S2 poses change, and its carrier part is still
+60 x 30 x 3 mm (IF-01). The arms are BOM lines GC12, GC13, GC22 and GC23 at qty 0, so IF-02 stays open until
+DEC-340 is settled. Option B keeps today's fork path and its open IF-02 and IF-03.
+
 ### IF-04 and IF-05 Side-view height optics on the growth cell
 
 The in-situ channel that ranks first (OPT-1) is a camera and a collimated backlight on opposite sides
@@ -148,6 +160,12 @@ should re-run its model on the growth cell's geometry once the chamber is chosen
 **Since then:** IF-05 is fixed (section 2): the Edmund 62-932, with 173 mm of working distance, puts the lens
 front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off the viewport flange (at least
 15 mm needed). IF-04, the missing backlight window, is still open.
+
+**Options B and C (issue 84):** option C closes IF-04. The growth furnace has a 24 x 16 mm slot on each side, and
+the coupon sits in a flat-walled square quartz section, so the backlight shines through the front slot and the
+camera looks through the rear one. `model_c.py` checks both lines of sight, and the lens front sits 48 mm outside
+the furnace. Option B leaves IF-04 open, and its top heater's glow sits at the top of the camera's field
+(`design/growth/options/imaging-and-fouling.md`).
 
 ### IF-07 The single top port
 
@@ -169,6 +187,11 @@ at X -40.35, same Y and Z, in the head's frame. Only the sample side enters the 
 its own closed tube. Its NW10 purge inlet's sealing face is at X 21.74, Y 8.67, Z -55.03; its two connectors reach X -96.83 and their plugs and cable bends need the space out to X -176.83; it bolts down through four 7.3 mm (M6) holes at X +-74.95, Y -51.22 and 30.56 (two measured on the maker's photos, two mirrored). The in-situ model computes these from the library part's datums (`mk2m5_interface()` in `design/in-situ/cad/model.py`) and checks them.
 The GSO-100 load cell in the probe's KF50 tee (run 7) is 34.29 x 22.86 x 16.00 mm (23.01 mm over its labels)
 with a low cable exit toward -y and a 25 mm cable stub, which the tee has to take.
+
+**Options B and C (issue 84):** neither keeps a top port over the growing forest. Option B's second heater takes
+the cross's +z port, and option C's growth zone is inside a closed furnace. The probe, the hang-down balance and a
+top-down Raman would work at-line or in a separate station. SQ-05 (growth under load) would need option D, a
+vertical tube with a cold top window. REQ-308's note records this.
 
 ### IF-08 The room
 
@@ -209,6 +232,10 @@ it with the growth volume (and the interim rule of at least 5 volumes, DEC-607, 
 The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips on `cooling_ok`, but
 no BOM has a chiller and the facility file assumed one came with "the growth task's furnace package".
 **Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
+
+**Options B and C (issue 84):** option C has no water-cooled cell. Its only O-rings sit 105 and 115 mm from the
+furnace bodies (`model_c.py` checks 100 mm or more), so IF-13 would close for it, pending the coupled model's seal
+temperatures. Option B keeps the cooled cross and IF-13 as it is.
 
 ### IF-14 Gas set and probe mount (not scripted)
 

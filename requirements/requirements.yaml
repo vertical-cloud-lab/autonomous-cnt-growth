@@ -211,7 +211,7 @@
   verification: test
   verified_by: POC-301
   result: not verified
-  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it."
+  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it. Options (issue 84, DEC-340 proposed): option C's 2 in. preheat furnace and 50/44 mm tube heat 304 cm3, which gives 4.1 s at 750 C and 3.3 s at 1000 C at 1200 sccm, meeting the 1 s."
   evidence: "cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration); cad/library/mti/TQ25D1000/part.yaml"
 
 - id: REQ-303
@@ -307,7 +307,7 @@
   verification: analysis
   verified_by: "cad/model.py line-of-sight checks"
   result: null
-  result_note: null
+  result_note: "Options (issue 84, DEC-340 proposed): option C has no top port at the growth zone, and option B's top heater takes today's top port. Either way the top approach is lost: top-down measurements move at-line, and SQ-05's probe would need option D."
   evidence: null
 
 - id: REQ-309
@@ -322,7 +322,7 @@
   verification: analysis
   verified_by: "cad/model.py load-path checks; robotics task's motion replay"
   result: null
-  result_note: null
+  result_note: "Options (issue 84, DEC-340 proposed): option C's sled rides on runners inside the 44 mm quartz tube with 1.56 mm clearance, below this requirement's 60 mm bore and 3 mm. If DEC-340 is accepted, the 60 mm bore applies to the load lock's 4 in. valves (102 mm), and the tube needs a stated exception (1.5 mm, the sled on its runners)."
   evidence: null
 
 - id: REQ-310
@@ -340,7 +340,7 @@
   result_note: "Integration pass, 2026-12-10: with the 4.31 L purge volume (DEC-983, IF-12), a flow purge to
     REQ-905's 1 % O2 takes 19.7 min at 1 slpm (21.6 min for 5 volumes), and two a run would take most of
     the 45 min. The run time therefore rests on REQ-306's pump and backfill (under 3 min) counting as the
-    purge; question 78 in docs/overview.md, for Sterling and BYU EHS. Not resolved here."
+    purge; question 78 in docs/overview.md, for Sterling and BYU EHS. Not resolved here. Options (issue 84, cycle_time.py, agent estimate): today's cell 65.3 min at the 60 C pick, option B 69 to 77 min, option C 32 to 53 min (furnace kept hot, sample cooled in the load lock)."
   evidence: null
 
 - id: REQ-311
@@ -387,6 +387,75 @@
   standard: null
   verification: review
   verified_by: "safety task's hazard analysis and EHS review"
+  result: null
+  result_note: null
+  evidence: null
+
+# ----- issue 84, child 1 (DEC-340, agent-proposed): what options B and C need; none is accepted -----
+
+- id: REQ-341
+  statement: >-
+    Keep the side view's optical path through any hot window at 80 % or more of its clean backlight
+    transmission between cleanings, and restore it to 95 % or more with an automated cleaning step (for a
+    hot-wall tube, an air burn-out with no sample inside) that needs no manual step.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03, SQ-31]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84, DEC-340): 80 % from POC-IS-01's criterion 4; 95 % agent-proposed"
+  standard: null
+  verification: test
+  verified_by: "POC-IS-01 stage T (T-c, T-d, T-e)"
+  result: null
+  result_note: "Applies to option C's square quartz section (design/growth/options/imaging-and-fouling.md)."
+  evidence: null
+
+- id: REQ-342
+  statement: >-
+    Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's
+    hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of
+    the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): ping A's hand-off pose (design/robotics/cad/model.py); 2 mm is ping A's 1.5 mm pocket clearance plus its 0.5 mm placement error (REQ-702)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/options/robot_check_c.py (ping A's planner, growth station)"
+  result: null
+  result_note: "Option C passes at 2.0 mm (carrier to the sled's post) after two fixes: the y arm's key backs off 8 mm at the hand-off, and the seat gap grew from 0.3 to 2.0 mm."
+  evidence: "design/growth/options/cad/out/robot_check_c.md"
+
+- id: REQ-343
+  statement: >-
+    Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the
+    hot zone, so that REQ-310's run time holds.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): design/growth/options/cycle_time.py gives 7.4 min (helium fill) to 17.2 min (argon) for option C's sled in the load lock, lumped estimate"
+  standard: null
+  verification: test
+  verified_by: "commissioning test (to be planned); cycle_time.py (analysis)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-344
+  statement: >-
+    Calibrate the substrate's top-surface temperature against the controlling thermocouple on a dummy
+    coupon (center and one corner) from 550 to 950 C, with the offset repeatable within 10 K over three
+    runs, before REQ-301 is claimed.
+  pass_fail: true
+  traces_to: [SQ-31, SQ-32]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed (issue 84): makes REQ-301's 'after calibration' concrete; the coupled heat-flow model puts the coupon 171 K below the button heater's thermocouple in today's cell (ping J); Rob's question on how his group measured substrate temperature"
+  standard: null
+  verification: test
+  verified_by: "POC-301 extension (coupon thermocouples)"
   result: null
   result_note: null
   evidence: null

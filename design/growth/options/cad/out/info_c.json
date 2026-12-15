@@ -23,7 +23,7 @@
   {
    "name": "transfer clearance to everything else (limit 3.0 mm)",
    "ok": true,
-   "detail": "3.31 mm, sled body to exhaust_tee at insert t = 0.50"
+   "detail": "3.31 mm, sled body to exhaust_tee at insert t = 0.54"
   },
   {
    "name": "runner step at the square section (limit 1.0 mm)",
@@ -63,7 +63,7 @@
   {
    "name": "sled corner inside the robot door's bore (3 mm margin)",
    "ok": true,
-   "detail": "33.3 mm of 51.0"
+   "detail": "34.8 mm of 51.0"
   },
   {
    "name": "x arm stroke covers the load lock to the growth zone",
@@ -78,7 +78,7 @@
   {
    "name": "x rod sag as the sled re-enters the tube (limit 1.0 mm, the bevel)",
    "ok": true,
-   "detail": "0.68 mm"
+   "detail": "0.69 mm"
   },
   {
    "name": "y rod sag as the sled reaches the shelf (limit 1.0 mm, the shelf's bevel)",

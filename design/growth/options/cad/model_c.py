@@ -101,8 +101,10 @@ class Params:
     arm_flange_od: float = 69.9    # DN40CF mounting flange on a 6 in. to 2.75 in. zero-length reducer
     rod_od: float = 16.0           # rod (thin-walled stainless tube) with an alumina key tip of 8 mm
     key_od: float = 8.0
+    key_backoff: float = 8.0       # y key backs off this far at the hand-off (robot_check_c.py; agent-proposed)
     # ---- sled, carrier, coupon
-    sled_l: float = 50.0           # along x; the carrier (44 mm) overhangs 0 at the -x end, post at the +x end
+    sled_l: float = 54.0           # along x: the end stop, the 44 mm carrier and its two 2 mm seat gaps; the post overhangs +x
+    seat_gap: float = 2.0          # carrier to the end stop and to the post, each end: ping A's pocket_clear 1.5 + place_tol 0.5
     sled_w: float = 30.0
     runner_y: float = 3.0          # runner centers (params.yaml said 6; 3 keeps the floor step at 0.37 mm)
     runner_w: float = 2.0
@@ -227,9 +229,9 @@ def sled_solids(p: Params) -> dict:
     for sy in (1, -1):
         body = body.fuse(box(x0, x1, sy * p.runner_y - p.runner_w / 2, sy * p.runner_y + p.runner_w / 2,
                              z_floor, z_body0))
-    stop = box(-hx - 2.0, -hx - 0.3, -8, 8, zc0, zc0 + 1.2)
+    stop = box(-hx - p.seat_gap - 1.7, -hx - p.seat_gap, -8, 8, zc0, zc0 + 1.2)
     body = body.fuse(stop).clean()
-    xp0 = hx + 0.3
+    xp0 = hx + p.seat_gap
     post = box(xp0, xp0 + p.post_l, -14.6, 14.6, z_wide, -p.carrier_top_z + 4.0)
     # T-slots (facing +x and +y) at the tube axis height, drawn as 8 mm bores
     zax = -p.carrier_top_z
@@ -449,7 +451,7 @@ def build_moving(p: Params, config: str, t: float, envelopes: bool) -> dict:
     P: dict = {}
     xs, ys = x_positions(p), y_positions(p)
     xll = xs["x_ll"]
-    x_post_off = p.carrier_wx / 2 + 0.3 + p.post_l / 2        # post center relative to the carrier's center
+    x_post_off = p.carrier_wx / 2 + p.seat_gap + p.post_l / 2        # post center relative to the carrier's center
 
     # ------------------------------------------------------------- transfer arms (envelopes)
     def arm(axis: str, stroke: float, rod_tip: float):
@@ -478,11 +480,15 @@ def build_moving(p: Params, config: str, t: float, envelopes: bool) -> dict:
         return red.fuse(hous).fuse(mot), car, rod, key
 
     sx, sy = sled_pose(p, config, t)
-    x_post = sx + p.carrier_wx / 2 + 0.3 + p.post_l
+    x_post = sx + p.carrier_wx / 2 + p.seat_gap + p.post_l
     # the x arm holds the sled while inserting; otherwise its key waits 40 mm past the y arm's line (clear of it)
     x_tip = x_post if config in ("insert", "park") else (xll + 40.0 + x_post_off)
-    # the y arm holds the sled at the post's +y face; otherwise its key waits 5 mm behind the post's path
-    y_tip = sy + 14.6 if config in ("handoff", "present", "park") else (14.6 + 5.0)
+    # the y arm holds the sled at the post's +y face while it moves; at the hand-off its key unlocks and backs off
+    # key_backoff, so the robot lowers or lifts the carrier with nothing but the sled and shelf under it (the key's
+    # 8 mm diameter overhangs the carrier's corner in plan view by 0.7 x 1.4 mm; robot_check_c.py found the clash);
+    # otherwise the key waits 5 mm behind the post's path
+    y_tip = (sy + 14.6 + p.key_backoff if config == "handoff" else
+             sy + 14.6 if config in ("present", "park") else (14.6 + 5.0))
     xa = arm("x", p.xarm_stroke, x_tip)
     ya = arm("y", p.yarm_stroke, y_tip)
     P["x_arm"] = part(xa[0], SS, ENV_C, "GC12; GC13; GC14", 8, "envelope (catalog)")
@@ -628,14 +634,14 @@ def check(p: Params = P0, quick: bool = False) -> list[tuple[str, bool, str]]:
     S = sled_solids(p)
     zf = S["z_floor"] + p.carrier_top_z
     rad_x = math.hypot(p.sled_w / 2 + 0.0, zf)                     # crossing the inner gate along x
-    rad_y = max(math.hypot(p.sled_l / 2, zf), math.hypot(p.carrier_wx / 2 + 0.3 + p.post_l, zf + 8.0))  # along y
+    rad_y = max(math.hypot(p.sled_l / 2, zf), math.hypot(p.carrier_wx / 2 + p.seat_gap + p.post_l, zf + 8.0))  # along y
     R.append(("sled corner inside the 4 in. inner gate's bore (3 mm margin)", rad_x + p.clearance <= p.gv4_bore / 2,
               f"{rad_x:.1f} mm of {p.gv4_bore / 2:.1f}"))
     R.append(("sled corner inside the robot door's bore (3 mm margin)", rad_y + p.clearance <= p.gv4_bore / 2,
               f"{rad_y:.1f} mm of {p.gv4_bore / 2:.1f}"))
     # 8. arm strokes reach both ends of each move
-    x_off = p.carrier_wx / 2 + 0.3 + p.post_l / 2
-    x_need = (xs["x_ll"] + 40.0 + x_off) - (p.carrier_wx / 2 + 0.3 + p.post_l)
+    x_off = p.carrier_wx / 2 + p.seat_gap + p.post_l / 2
+    x_need = (xs["x_ll"] + 40.0 + x_off) - (p.carrier_wx / 2 + p.seat_gap + p.post_l)
     y_need = (14.6 + 5.0) - (ys["handoff"] + 14.6)
     R.append(("x arm stroke covers the load lock to the growth zone", x_need <= p.xarm_stroke,
               f"needs {x_need:.0f} mm of {p.xarm_stroke:.0f}"))

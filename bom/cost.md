@@ -63,6 +63,56 @@ Priced for running the instrument, not building it: 30 lines in [`tools/bom-cons
 |---|---|---|---|---|
 | G45 | growth | Capacitance manometer, 1000 Torr (option) | $1,405 to $1,506 | option: only needed if low-pressure growth (10-800 Torr within 1 %) stays in scope (open question for Rob). 1, |
 | G46 | growth | Downstream pressure control valve (option) | $826 | option, as G45. With the IDP-3 (about 1 L/s) 0.1-3 slm needs only 0.002-0.15 L/s of conductance, so a 1.5 in. |
+| GC01 | growth | Tube furnace, 2 in. tube, 120 V (option C: preheat and growth furnaces) | $3,498 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2: replaces G1 (the 1 in. ver |
+| GC02 | growth | Viewing-slot modification of the growth furnace (option C) | $500 to $2,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: agent's placeholder for a |
+| GC03 | growth | Custom fused-quartz tube, 50/44 mm with a fused-in 50 mm square window section (option C) | $1,000 to $3,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2 (one in use, one spare: hot |
+| GC04 | growth | KF50 sealing flange for a 50 mm OD tube (option C) | $339 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. Store lists it as availabl |
+| GC05 | growth | Gas inlet cap, KF50 to 1/4 in. tube (option C) | $60 to $150 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: replaces G15 and G36. Not |
+| GC06 | growth | KF50 tee (option C exhaust) | $226 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: the exhaust leaves through |
+| GC07 | growth | Reducer, ISO-K 100 to KF50 (option C) | $344 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC08 | growth | Gate valve, 4 in., pneumatic, ISO-F 100 (option C: inner gate and robot door) | $2,015 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2: replaces G16. A 2.5 in. va |
+| GC09 | growth | Adapter, 6 in. CF to ISO-K 100 (option C) | $335 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The model draws it 110 mm |
+| GC10 | growth | 6-way cross, 6 in. CF (option C load lock) | $2,521 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: replaces G10 (the 4.5 in. |
+| GC11 | growth | Blank, 6 in. CF (option C load lock top) | $170 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC12 | growth | Transfer arm, magnetically coupled linear-rotary, 36 in. stroke (option C, x arm) | $6,000 to $12,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: UHV Design PowerProbe PP40 |
+| GC13 | growth | Motor drive for a transfer arm (option C) | $2,000 to $5,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The datasheet implies a mo |
+| GC14 | growth | Zero-length reducer, 6 in. CF to 2.75 in. CF (option C arm mounts) | $228 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. The y arm sits 25.3 mm off |
+| GC15 | growth | Alumina tube, 8 mm, for the arms' keys (option C) | $40 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: keys cut from it. A solid |
+| GC16 | growth | Furnace platforms, shims and deck plate, aluminum (option C) | $300 to $800 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 set. Not yet looked up. |
+| GC17 | growth | Quartz sled with alumina post (option C) | $400 to $1,200 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2 (one spare). Agent's placeh |
+| GC18 | growth | PEEK sheet for the hand-off shelf (option C) | $60 to $150 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. McMaster blocked the looku |
+| GC19 | growth | Adapter, 6 in. CF to KF40 (option C load-lock pump port) | $465 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. |
+| GC20 | growth | Copper gaskets, 6 in. CF, pack of 10 (option C) | $76 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 pack (6 joints on the cross |
+| GC21 | growth | Bolt set, 6 in. CF, pack of 25 (option C) | $71 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 4 packs (6 joints x 16 bolts) |
+| GC22 | growth | Transfer arm, magnetically coupled linear-rotary, 18 in. stroke (option C, y arm) | $4,000 to $9,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: as GC12. Agent's placehold |
+| GC23 | growth | Stepper controller for the transfer arms (option C) | $1,000 to $3,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1. Listed with no part number |
+| GC24 | growth | Copper gaskets, 2.75 in. CF, pack of 10 (option C arm mounts) | $34 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1 pack. |
+| GC25 | growth | Stud set, 2.75 in. CF blind tapped (option C arm mounts) | $15 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. |
+| GC26 | growth | Single-claw clamp, aluminum, ISO (option C gate valves) | $5 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 16 (4 per joint, 4 joints). |
+| GC27 | growth | Centering ring, ISO100, aluminum with Viton (option C) | $39 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 4. |
+| GC28 | growth | KF50 clamp (option C) | $17 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 4. |
+| GC29 | growth | KF50 centering ring, aluminum with Viton (option C) | $17 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 4. |
+| GB01 | growth | Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (option B: top stage) | $2,000 to $5,000 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G11, fo |
+| GB02 | growth | Heater thermocouple, Type K, 101689-01 (option B: top stage) | $100 to $400 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G11a, f |
+| GB03 | growth | Inline power connection, 101470-03 (option B: top stage) | $20 to $80 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 2: the same part as G11b, f |
+| GB04 | growth | Fish-spine beads, 101471-01 (option B: top stage) | $30 to $120 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G11c, f |
+| GB05 | growth | Stage flange, Accu-Glass 15D-4TC2P-450 (100800), three blind 4-40 holes added (option B: top stage) | $514 to $700 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12, fo |
+| GB06 | growth | In-vacuum connector, 100970 (2 TC pairs, 2 power) (option B: top stage) | $203 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12a, f |
+| GB07 | growth | T-1 socket, Chromel (pack of 5) (option B: top stage) | $78 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12b, f |
+| GB08 | growth | T-1 socket, Alumel (pack of 5) (option B: top stage) | $78 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12c, f |
+| GB09 | growth | T-3 power socket, 12 AWG (pack of 5) (option B: top stage) | $53 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12d, f |
+| GB10 | growth | Air-side cable, 2 TC pairs and 2 power, 96 in. (option B: top stage) | $349 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12g, f |
+| GB11 | growth | Vented screw, 4-40 x 1/4 in. SHCS, 18-8 (pack of 10) (option B: top stage) | $17 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12h, f |
+| GB12 | growth | Vented screw, 4-40 x 3/8 in. SHCS, 18-8 (pack of 10) (option B: top stage) | $21 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12i, f |
+| GB13 | growth | Vented set screw, 4-40 x 1/2 in., 18-8 (pack of 10) (option B: top stage) | $31 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12j, f |
+| GB14 | growth | 304 stainless rod, 0.250 in. x 12 in. (option B: top stage) | $13 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12k, f |
+| GB15 | growth | 304 stainless sheet, 0.120 x 6 x 6 in. (option B: top stage) | $91 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12l, f |
+| GB16 | growth | 304 stainless bar, 0.375 x 1 x 12 in. (option B: top stage) | $43 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12m, f |
+| GB17 | growth | OFE copper conductor, 0.050 in. (16 AWG) (option B: top stage) | $12 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 2: the same part as G12n, f |
+| GB18 | growth | Molybdenum foil, 0.25 mm, 100 x 100 mm (option B: top stage) | $70 to $81 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G12o, f |
+| GB19 | growth | Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (option B: top stage) | $1,688 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G84, fo |
+| GB20 | growth | Over-temperature limit controller (option B: top stage) | $355 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 1: the same part as G83, fo |
+| GB21 | growth | Heater safety contactor (two in series per heater) (option B: top stage) | $120 | option B (DEC-340 challenger, agent-proposed; second heater above the coupon), qty 2: the same part as G85, fo |
 | C20 | in-situ | Hang-down recording microbalance head (OPT-2 option) | $12,000 to $45,000 | Archived maker page (live site returned 502). Needs a DISBAL control unit and LabWeigh software (quote). Takes |
 | C21 | in-situ | Laser diode module, 635 nm, 1.2 mW, collimated (OPT-4 TRR) | $114 | CAD: cad/library/thorlabs/CPS635R (Thorlabs STEP) |
 | C21a | in-situ | 5 VDC, 2 A regulated power supply with USB Type-A port (for the laser module) | $25 | Thorlabs item title checked 2026-12-10. Powers C21 through C21f. |
