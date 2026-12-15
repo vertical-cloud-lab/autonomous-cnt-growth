@@ -36,8 +36,8 @@ the row is instrument data only. Any other entry is a fact from the repo, with i
 - **Power.** Six dedicated 120 V 20 A circuits and a lockable disconnect (REQ-932). The robot's charger is safer
   on 208 V (RN 4), and the chiller adds one 120 V circuit.
 - **Cooling water.** About 0.24 kW into the reaction cell's cooling coil at the hottest growth set point (950 C;
-  0.63 kW on a hand upper bound), at about 1 L/min. The plan is a small chiller on the instrument (G57, Laird
-  NRC400); building process water is the alternative.
+  0.63 kW on a hand upper bound), at about 1 L/min. The plan is a small chiller on the floor beside the growth
+  enclosure (G57, Laird NRC400); building process water is the alternative.
 - **Gases.** Hydrogen and ethylene in an exhausted three-cylinder gas cabinet, at most 200 cu ft of flammable gas
   in the lab (REQ-901); argon and helium cylinders; clean dry air at 60 to 100 psig for valve actuators (G76).
 - **Oxygen and hydrogen.** A whole argon cylinder released into an 84 m³ room leaves 18.65 % O2 (19.38 % in

@@ -7,7 +7,8 @@ Reads the clip's steps.json, which records the frame each step starts on (`step_
                          39 (the quartz tube centered in its coupling) and 41-43 (the spring hold-down)
     2:15  cooling water  steps 23-26 (one-tube coil, the chiller on the floor, adapters and flow switch, hoses)
     2:21  gate valve     steps 31-34 (the valve rest, the valve on it, the claws, the rest out)
-    4:26  site checklist the still out/site_checklist.png, held 8 s
+    4:26  site checklist two stills: out/site_plan.png (the lab plan with what Facilities must confirm), 8 s,
+                         then out/site_checklist.png (open items per section), 6 s
 
 It writes the MP4s to out/clips/ (not committed; they go up as unlisted uploads) and out/clips.json (committed):
 each clip's steps, segments in the source clip, length and sha256, plus every step's start and end time, so the
@@ -49,7 +50,7 @@ BEATS = [
     ("rc_gauges", [(44, 45)], ""),
     ("rc_leak", [(52, 52)], ""),
 ]
-STILL = dict(key="v5_4m26_site", note="4:26", still="out/site_checklist.png", seconds=8.0,
+STILL = dict(key="v5_4m26_site", note="4:26", stills=[("out/site_plan.png", 8.0), ("out/site_checklist.png", 6.0)],
              replaces="floor_area, v4 4:22.1 to 4:47.2")
 
 
@@ -103,11 +104,18 @@ def main() -> None:
                          segments_s=segs, seconds=round(sum(t1 - t0 for t0, t1 in segs), 2),
                          file=f"out/clips/{dst.name}", sha256=sha256(dst)))
     dst = OUT / "clips" / f"{STILL['key']}.mp4"
-    ffmpeg("-loop", "1", "-framerate", str(fps), "-t", f"{STILL['seconds']}", "-i", str(HERE / STILL["still"]),
-           "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-           str(dst))
-    rows.append(dict(key=STILL["key"], note=STILL["note"], replaces=STILL["replaces"], still=STILL["still"],
-                     seconds=STILL["seconds"], file=f"out/clips/{dst.name}", sha256=sha256(dst)))
+    inputs, filt = [], []
+    for k, (still, secs) in enumerate(STILL["stills"]):
+        inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{secs}", "-i", str(HERE / still)]
+        filt.append(f"[{k}:v]scale=1920:1080,setsar=1,format=yuv420p[v{k}]")
+    n = len(STILL["stills"])
+    filt.append("".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[out]")
+    ffmpeg(*inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-c:v", "libx264", "-preset", "slow",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(fps), "-movflags", "+faststart", str(dst))
+    rows.append(dict(key=STILL["key"], note=STILL["note"], replaces=STILL["replaces"],
+                     stills=[dict(file=f, seconds=t) for f, t in STILL["stills"]],
+                     seconds=round(sum(t for _, t in STILL["stills"]), 2), file=f"out/clips/{dst.name}",
+                     sha256=sha256(dst)))
     shots = {}
     for key, spans, why in BEATS:
         shots[key] = dict(segments_s=[(bounds[a]["start_s"], bounds[b]["end_s"]) for a, b in spans],

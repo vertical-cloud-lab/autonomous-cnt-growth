@@ -32,6 +32,35 @@ def r_xy(c):
     return math.hypot(c[0], c[1])
 
 
+class slow_moves:
+    """Slow the camera's moves for a step or a few. On a long move at the engine's default time (at most 2.2 s), the
+    frame posts near the camera shift by more than their own width per frame, which shows as judder and fails
+    check_flicker.py (A-B-A blocks at 0:57, 1:52, 1:57, 2:01 and 3:11 of the first full render). Inside this block,
+    each move takes `factor` times the default, up to `cap` seconds; the engine itself is unchanged."""
+
+    def __init__(self, c: E.Clip, factor: float = 2.5, cap: float = 5.5):
+        self.c, self.factor, self.cap = c, factor, cap
+
+    def __enter__(self):
+        c, orig = self.c, self.c.move_cam
+        self.orig = orig
+
+        def move_cam(shot, seconds=None):
+            if seconds is None and c.cam is not None:
+                (u0, c0, d0), (u1, c1, d1) = c.cam, shot
+                big = E.angle_deg(u0, u1) + np.linalg.norm(c1 - c0) / max(d0, d1) * 60 + abs(math.log(d1 / d0)) * 40
+                if big >= 2:
+                    seconds = min(self.cap, self.factor * min(2.2, 0.7 + big / 60))
+            return orig(shot, seconds)
+
+        c.move_cam = move_cam
+        return c
+
+    def __exit__(self, *exc):
+        self.c.move_cam = self.orig
+        return False
+
+
 def main(quick: bool) -> dict:
     c = E.Clip("reaction-chamber", "Reaction chamber: the full build", quick=quick)
     # the first frame of every step, so a re-cut can take one step out of the video (issue 84: V5-HANDOFF.md)
@@ -185,9 +214,10 @@ def main(quick: bool) -> dict:
              "8 bolt sets, 5/16-24 x 2 in. · 1/2 in. combination wrench",
              "Star pattern, small steps, until the flanges meet",
              focus=["viewport_flange"] + j_vp["heads"], prefer=(60, 22), spread=60)
-    c.fit(j_top["gaskets"] + ["top_reducer"], (0, 0, -1), 140, "Fit the reducer on the top port",
-          "Lesker RF450X275, 4.5 to 2.75 in. CF, new gasket", "Zero length: the top stack stays short",
-          focus=["cell_cross", "top_reducer"], prefer=(225, 30), spread=60)
+    with slow_moves(c):
+        c.fit(j_top["gaskets"] + ["top_reducer"], (0, 0, -1), 140, "Fit the reducer on the top port",
+              "Lesker RF450X275, 4.5 to 2.75 in. CF, new gasket", "Zero length: the top stack stays short",
+              focus=["cell_cross", "top_reducer"], prefer=(225, 30), spread=60)
     c.fasten(j_top["heads"], j_top["nuts"], (0, 0, 1), "Bolt the reducer to the top port",
              "8 bolt sets, 5/16-24 x 2 in. · 1/2 in. combination wrench",
              "Star pattern, small steps, until the flanges meet",
@@ -233,21 +263,22 @@ def main(quick: bool) -> dict:
         c.items[t].state = "fitted"
     c.shoot(c.nf(0.8), key=f"{c.n_step:02d}")              # the step's still shows the whole coil
     c.show(["shelf", "frame", floor])
-    c.fit(["chiller"], (0, 1, 0), 300, "Set the chiller on the floor beside the growth enclosure",
-          "Laird NRC400 recirculating chiller: 400 W at 20 C, 1 L/min",
-          "Its air needs 0.4 m clear in front and behind, so not on the shelf",
-          focus=["chiller", "frame"], prefer=(215, 16), spread=40, margin=1.08)
-    c.show(air, state="fitted")
-    c.shoot(c.nf(1.2), key=f"{c.n_step:02d}")
-    c.fit(["water_fittings", "flow_switch"], (0, 0, 1), 120, "Under the deck: adapters and the flow switch",
-          "1/4 in. compression adapters · flow switch on the return, arrow down",
-          "Below 0.57 L/min it opens, and the heater is cut",
-          focus=["water_fittings", "flow_switch"], prefer=(215, -8), spread=40, margin=1.6)
-    c.hide(air)
-    c.fit(["water_hoses"], (0, 0, 1), 150, "Hoses to the chiller: supply out, return in",
-          "3/8 in. ID PVC hose on brass barbs, clamped",
-          "Run it: the flow switch closes; stop it: the switch opens", focus=["water_hoses", "chiller", "flow_switch"],
-          prefer=(215, 16), spread=40)
+    with slow_moves(c):
+        c.fit(["chiller"], (0, 1, 0), 300, "Set the chiller on the floor beside the growth enclosure",
+              "Laird NRC400 recirculating chiller: 400 W at 20 C, 1 L/min",
+              "Its air needs 0.4 m clear in front and behind, so not on the shelf",
+              focus=["chiller", "frame"], prefer=(215, 16), spread=40, margin=1.08)
+        c.show(air, state="fitted")
+        c.shoot(c.nf(1.2), key=f"{c.n_step:02d}")
+        c.fit(["water_fittings", "flow_switch"], (0, 0, 1), 120, "Under the deck: adapters and the flow switch",
+              "1/4 in. compression adapters · flow switch on the return, arrow down",
+              "Below 0.57 L/min it opens, and the heater is cut",
+              focus=["water_fittings", "flow_switch"], prefer=(215, -8), spread=40, margin=1.6)
+        c.hide(air)
+        c.fit(["water_hoses"], (0, 0, 1), 150, "Hoses to the chiller: supply out, return in",
+              "3/8 in. ID PVC hose on brass barbs, clamped",
+              "Run it: the flow switch closes; stop it: the switch opens", focus=["water_hoses", "chiller", "flow_switch"],
+              prefer=(215, 16), spread=40)
     c.hide(["frame", floor])
 
     # ---------------------------------------------------------------- first carrier, then the gate valve
@@ -325,9 +356,10 @@ def main(quick: bool) -> dict:
     k_gauge = by(kf_ex, lambda q: q[0] >= 170 and q[2] > 30)
     k_blank = by(kf_ex, lambda q: q[0] >= 170 and q[2] < -30)
     k_hyg = by(kf_ex, lambda q: q[0] >= 170 and abs(q[2]) <= 30)
-    c.fit(k_main + ["exhaust_cross"], (1, 0, 0), 140, "Clamp the KF40 six-way cross to the exhaust adapter",
-          "Lesker QF40-150-6X cross · KF40 centering ring and clamp", "KF clamps: wing nut hand tight",
-          focus=["exhaust_adapter", "exhaust_cross"], prefer=(300, 22), spread=60)
+    with slow_moves(c):
+        c.fit(k_main + ["exhaust_cross"], (1, 0, 0), 140, "Clamp the KF40 six-way cross to the exhaust adapter",
+              "Lesker QF40-150-6X cross · KF40 centering ring and clamp", "KF clamps: wing nut hand tight",
+              focus=["exhaust_adapter", "exhaust_cross"], prefer=(300, 22), spread=60)
     c.fit(k_gauge + ["pressure_gauge"], (0, 0, -1), 120, "Fit the convection gauge on top",
           "Lesker KJL275808 gauge, 1e-4 to 1000 Torr · KF40 clamp", "It reads the leak check at the end",
           focus=["exhaust_cross", "pressure_gauge"], prefer=(300, 25), spread=60)

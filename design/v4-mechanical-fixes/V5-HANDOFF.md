@@ -23,7 +23,7 @@ is in [`out/clips.json`](out/clips.json) (`steps`), written by [`cut_clips.py`](
 | 1:58 | `rc_gaskets`, 1:49.6 to 2:02.1 (the cross on round cradles while the stage flange is bolted) | `v5_1m58_supports`: chamber steps 1 to 7, 39 and 41 to 43. SUPPORTS_UPLOAD | SUPPORTS_LENGTH | [`supports_roll.png`](../growth/analysis/out/supports_roll.png) (SIMULATED) |
 | 2:15 | `rc_coil`, 2:10.3 to 2:14.8 (ten loose copper rings) | `v5_2m15_cooling`: chamber steps 23 to 26. COOLING_UPLOAD | COOLING_LENGTH | [`cooling_load.png`](../growth/analysis/out/cooling_load.png) (SIMULATED) |
 | 2:21 | `rc_gate`, 2:14.8 to 2:21.9 (the gate valve swung onto the front port) | `v5_2m21_gate`: chamber steps 31 to 34. GATE_UPLOAD | GATE_LENGTH | the step table in [`supports.md`](../growth/analysis/out/supports.md) (steps 10 and 11) |
-| 4:26 | `floor_area`, 4:22.1 to 4:47.2 (the lab plan's floor area, before and after) | `v5_4m26_site`: the still [`out/site_checklist.png`](out/site_checklist.png) (REAL: counted from the checklist), held 8 s. SITE_UPLOAD | 8.0 s | [`site-requirements.md`](../lab-layout/site-requirements.md) |
+| 4:26 | `floor_area`, 4:22.1 to 4:47.2 (the lab plan's floor area, before and after) | `v5_4m26_site`: two stills, [`out/site_plan.png`](out/site_plan.png) (RENDER: the lab plan with the dimensions and services Facilities must confirm, and the chiller's gap 97 mm short) for 8 s, then [`out/site_checklist.png`](out/site_checklist.png) (REAL: open items counted from the checklist) for 6 s. SITE_UPLOAD | 14.0 s | [`site-requirements.md`](../lab-layout/site-requirements.md) |
 
 ## Suggested narration
 
@@ -33,7 +33,7 @@ and that it works now; none reads a title. Numbers are from the sources below.
 - **1:58:** Is the cross stable on its stands? On round cradles it wasn't: only friction kept it from rolling. Now each stand has a V-groove, and four jack screws stop just short of the bottom flange, so the cross is held once in every direction and never twice. Nothing forces the quartz tube: centered in its coupling with a feeler gauge, it sees about a third of the stress it's allowed. A spring hold-down keeps the inlet stand seated when the pump pulls on the exhaust.
 - **2:15:** The copper coil used to go nowhere. Now it's one tube with no joints on the cross. Under the deck it passes a flow switch and runs to a 400 watt chiller on the floor beside the enclosure, 1.7 times the heat the model expects at 950 degrees. If the water stops, the switch cuts the heater without waiting for the software.
 - **2:21:** The gate valve weighs about 5 kilograms and hangs off to one side, so on the old cradles it would have rolled the cross. Now a rest carries the valve while its four clamps go on, and the locator holds it once the rest comes out. Nobody has to hold it by hand.
-- **4:26:** We still need the real dimensions of both rooms. This checklist has 48 things to answer or measure in each, from door widths and floor loading to power, water, exhaust and gas storage, and it marks what the lab plan already tells us.
+- **4:26:** We still need the real dimensions of both rooms. Our plan assumed a room six meters by four point six five, and the gap we left for the chiller is ten centimeters too narrow. This checklist has 48 things to answer or measure in each room, from door widths and floor loading to power, water, exhaust and gas storage.
 
 The MP4s are not committed (`out/clips/` is ignored); [`out/clips.json`](out/clips.json) lists each one's
 segments in the chamber clip, length and SHA-256, so `cut_clips.py` rebuilds them from the render.
@@ -46,6 +46,8 @@ segments in the chamber clip, length and SHA-256, so `cut_clips.py` rebuilds the
   [`out/cooling.md`](../growth/analysis/out/cooling.md).
 - Open items per room: [`site_figure.py`](site_figure.py), counted from
   [`site-requirements.md`](../lab-layout/site-requirements.md).
+- The lab plan's assumed room and the chiller's gap: [`site_plan_figure.py`](site_plan_figure.py), read from ping F's
+  [`layout.py`](../lab-layout/layout.py) and the checklist's chiller rows.
 
 ## Not redone
 
