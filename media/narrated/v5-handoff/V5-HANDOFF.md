@@ -36,7 +36,7 @@ Cut only the spans listed:
 | 2:51.15 to 2:59.10 | `cam_post`, its first part (`cam_FP-07` 0 to 7.95) | cam_post_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 11.72 to 18.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 3:05.03 to 3:17.03 | `cam_spacer` (`cam_FP-26`, where v4's 0.1 s caption flashed at 3:07) | cam_spacer_FP-26: [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | [at4CcjQcM9U](https://www.youtube.com/watch?v=at4CcjQcM9U) | 0 to 4.96, 30 to 37 | **PASS**: frames OK; each span passes check_flicker; whole clip: 1 failing event, all outside the spans |
-| not in v4 | not in v4 (a chamber part v4 does not show): the heater stage plate | machining_FP-02: `FP-02.mp4` |  | 0 to 36.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| not in v4 | not in v4 (a chamber part v4 does not show): the heater stage plate | machining_FP-02: [`FP-02.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-02.mp4) | [yLlblYHDZOc](https://www.youtube.com/watch?v=yLlblYHDZOc) | 0 to 36.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout | pingA_S1_cad_zoom: [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | [ZMrYm-LUOiU](https://www.youtube.com/watch?v=ZMrYm-LUOiU) | 16.4 to 21.7, 35.5 to 40.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S2 for a v5 that shows ping A's layout | pingA_S2_cad_zoom: [`pingA_S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S2_cad_zoom.mp4) | [5pgoudNq1T8](https://www.youtube.com/watch?v=5pgoudNq1T8) | 5.7 to 11.1, 41.9 to 47.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout | pingA_S3_cad_zoom: [`pingA_S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S3_cad_zoom.mp4) | [HnM4OtwebHA](https://www.youtube.com/watch?v=HnM4OtwebHA) | 20.3 to 25.6, 45.4 to 50.7 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
@@ -116,11 +116,11 @@ model op by op, and the finished part. [`fab/machining_clips.py`](../../../fab/m
 | FP-26 | purge spacer, 2.75 in. CF double knife edge (2) | 5-1/4 in. 304L round bar | 2 lathe, 3 mill | 2.9 h | 660x | at4CcjQcM9U |
 | FP-03 | stem clamp half, +x (not in v4) | 1/2 x 1 in. 304 bar | 4 mill | 22.4 min | 80x | m3z8Qmh1oDo |
 | FP-04 | stem clamp half, -x: FP-03's mirror | 1/2 x 1 in. 304 bar | 4 mill | about 22 min | | not rendered |
-| FP-02 | stage plate (not in v4) | 0.120 x 6 x 6 in. 304 sheet | 1 mill | 5.2 min | 20x | FP02_STATUS |
+| FP-02 | stage plate (not in v4) | 0.120 x 6 x 6 in. 304 sheet | 1 mill | 5.2 min | 20x | yLlblYHDZOc |
 
 Contact sheets, one frame per caption: [`FP-07`](../../../fab/machining/img/FP-07_sheet.jpg),
 [`FP-01`](../../../fab/machining/img/FP-01_sheet.jpg), [`FP-26`](../../../fab/machining/img/FP-26_sheet.jpg),
-[`FP-03`](../../../fab/machining/img/FP-03_sheet.jpg). The JSON beside each (`fab/machining/out/`) lists every
+[`FP-03`](../../../fab/machining/img/FP-03_sheet.jpg), [`FP-02`](../../../fab/machining/img/FP-02_sheet.jpg). The JSON beside each (`fab/machining/out/`) lists every
 operation, caption and setup end with its time.
 
 ## 4:59, robot transfers: zoom in at the grip and the place, then back out
@@ -208,17 +208,48 @@ from ping J's own runs of it. The charts are tagged SIMULATED, the schematic and
 `gmJlwYDGlGQ`. Child 1's draft narration for its heat-flow beat says the same: "Above 750 degrees that cracks too
 much ethylene, so its preheat stops there."
 
+## Release assets
+
+The pre-release [`v5-handoff-clips-2026-12-15`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/v5-handoff-clips-2026-12-15)
+holds every MP4 above. Each file's sha256 was checked against GitHub's digest for the uploaded asset.
+
+| File | `clips.json` entries | YouTube, unlisted | Bytes | sha256 |
+|---|---|---|---|---|
+| [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | `cam_post_FP-01` | OZpruFlTx6w | 684,220 | `c9bdc269d60ab759793feacbf4507daea6482bfbef3d6267084e0a9b52c7ebda` |
+| [`FP-02.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-02.mp4) | `machining_FP-02` | yLlblYHDZOc | 651,804 | `6097e47768054296227081cf6512bdc292d72ebcee2a415a19267d8697a16df6` |
+| [`FP-03.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-03.mp4) | `machining_FP-03` | m3z8Qmh1oDo | 1,220,491 | `beff83d8a9043e56da112c53ca5adacb125263f48094fb3602499c099833c800` |
+| [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | `rc_stands_FP-07`, `cam_post_FP-07` | boOaenDjSWg | 1,351,602 | `55659fd056f9b67856ee9b4e235f8724109bb555e26d6bc7d45d135099273a7c` |
+| [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | `cam_spacer_FP-26` | at4CcjQcM9U | 2,349,258 | `6aa0afe94e9c7be7ae8650ece3aa936e7d7a62e669dd21d362a327d3aa88fab8` |
+| [`kit-inserts.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/kit-inserts.mp4) | `kit_inserts` | WDysWWhOxXA | 684,895 | `740f3629ab35176dc1a63e144d78b2e887fcd68bdeba16b5deba01247ceb892f` |
+| [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | `pingA_S1_cad_zoom` | ZMrYm-LUOiU | 7,428,070 | `de6de605b1e5a529f94be900d59cd7c379e7a7f395ac19d3464f39e66a2cddeb` |
+| [`pingA_S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S2_cad_zoom.mp4) | `pingA_S2_cad_zoom` | 5pgoudNq1T8 | 10,046,020 | `a359c4294c5ccc802bf722639e1a4eeb4fd1e350487eac18137b635129f3e3bf` |
+| [`pingA_S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S3_cad_zoom.mp4) | `pingA_S3_cad_zoom` | HnM4OtwebHA | 9,919,958 | `6cfcded241e1f4ed9717882d4aecb50d0af5a953557820e97676679f232a2d88` |
+| [`preheater.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater.mp4) | `preheater` | S_SbeP9MX_o | 478,062 | `fe6270bd3a954280892a3ed919dca0fc0e2d145aad4713a9617feb16752d89c4` |
+| [`preheater_hotwall.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater_hotwall.mp4) | `preheater_hotwall` | gmJlwYDGlGQ | 1,327,221 | `0b745c3b529691610a5b5e09252b362b3d7ad3cd22a71e2fb4e5962af5c98c70` |
+| [`robotics-robot.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/robotics-robot.mp4) | `kit_robot_crate` | RLeaGVdaUSM | 1,326,595 | `4666e713aea7dd7e282c33d10fc2ea42ba872f54096db74bd97490b8d5fe6644` |
+| [`S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_cad_zoom.mp4) | `S1_cad_zoom` | zTOQF2PAaxU | 8,273,988 | `d41d9a81bec9b6eee6828b23c5886cec960820beb076b491565f865cea539545` |
+| [`S1_mujoco_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_mujoco_zoom.mp4) | `S1_mujoco_zoom` | KGzggkm5WYY | 9,960,030 | `cfff0b19a4202977bbec679935cba64735f5aac9e88229bdbdac6826cab75a8e` |
+| [`S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S2_cad_zoom.mp4) | `S2_cad_zoom` | p6gw5QlqUb0 | 12,171,075 | `6f3182da01df817533b124b456b675a0ad9bd833a01a4c6ca73931d682e7abe8` |
+| [`S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S3_cad_zoom.mp4) | `S3_cad_zoom` | ApkIm6rVs98 | 10,441,672 | `0fa268f21c4136ba44324184bb32e910de50dbb6b8ab487943899812a41783a7` |
+
 ## Not done
 
 - **MuJoCo zooms for S2 and S3:** v4 uses only `s1_mujoco` (5:03.69 to 5:14.91), which `S1_mujoco_zoom.mp4` replaces.
   S2's and S3's MuJoCo clips were not re-rendered with zooms.
+- **Eight zooms that fail on fast motion:** the lab layout's S2 (pod place, indenter grip) and S3 (pod place and
+  grip), and ping A's S2 (both places) and S3 (first grip, last place). No v4 beat uses them, and `clips.json` does
+  not list them. A slower zoom (`ZOOM_IN_S`, `ZOOM_OUT_S`) is the fix to try before v5 uses one.
+- **Machining:** FP-04 (FP-03's mirror half) was not rendered. FP-03's first outline aliases at 80x (4.2 to 11.8 s,
+  not listed). The groove on FP-26 that is too narrow for the 3 mm blade is not programmed, so no clip shows it.
+- **Option C's build:** if Rob and Sterling settle DEC-301 on option C, scene 4's cell build (1:27 to 2:51) needs a
+  build animation of option C. Child 1's hand-off notes this; no clip here covers it.
 
 ## Re-making a clip
 
 | Clip | Command (from the repo root) |
 |---|---|
 | Kit | ping G's `media/parts-kit/kit_render.py` (see its README); the packaging comes from `media/parts-kit/shipping.py` |
-| Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/machining/out/`, key frame to `fab/machining/img/` (then `manifest.py write fab/machining`) |
+| Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/machining/out/`, key frame to `fab/machining/img/`. Then `python media/narrated/v5-handoff/clip_sheet.py fab/machining/out/FP-07.json fab/machining/img/FP-07_sheet.jpg` and `manifest.py write fab/machining` (the manifest records the command). A clip rendered before the setup-end hold: `python fab/machining_clips.py --fix-ends FP-07` |
 | Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout). For MuJoCo, first `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/run.py --no-exact --out /tmp/lab_mj_run` (it writes the simulation record under `design/robotics/cell/build/lab/`), then `clip --kind mujoco --seq S1 --zoom` with `MUJOCO_GL=glfw` (or `egl` where it exists) |
 | Preheater | `python media/narrated/v5-handoff/preheater_clip.py`; the hot-wall version `preheater_hotwall_clip.py` (reads child 1's still from commit a1bfdd2, so fetch `claude/hot-vs-cold-wall` first; its option C numbers are written into the script, with their source at 23e5afb) |
 

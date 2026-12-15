@@ -167,3 +167,13 @@ pushed as `claude/v4-video-fixes`.
   both checks with no A-B-A picture at all, but its title said "from 6 x 6 in. 304 bar": `stock_words` kept only
   the last two of the sheet's three dimensions and called every stock a bar. It now names a sheet or plate by its
   thickness ("0.120 in. 304 sheet"; ping E's other pieces keep their titles), and FP-02 is rendering again.
+- **23:34 to 23:53, FP-02 again.** With the title fix, FP-02 reads "from 0.120 in. 304 sheet". 920 frames, 36.8 s at
+  20x; check_frames passes and check_flicker finds no A-B-A picture at all. Uploaded unlisted: yLlblYHDZOc (the first
+  render, with the wrong title, was never uploaded). Its first try lost the X display at start and the job retried.
+- **23:55, release assets.** 16 MP4s on `v5-handoff-clips-2026-12-15`; each local file's sha256 matches GitHub's
+  digest for the uploaded asset. The table is in [`V5-HANDOFF.md`](V5-HANDOFF.md), "Release assets".
+- **check_all.py.** A full run on a clean checkout of 809b7f7 (CAD checks included) started at 22:58. Under this
+  load its first CAD model check (growth) alone ran past 40 minutes. A run without the CAD checks on the working tree
+  (23:24): everything passes except three manifests that were already stale on `claude/video-v3`
+  (`design/integrated/out`, `operations/out`, `proposal/strategy/out`: their sources changed there after the outputs
+  were made; this branch changes none of those sources).
