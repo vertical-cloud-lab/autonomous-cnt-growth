@@ -295,6 +295,10 @@ PALLET_H = H_BOT + H_RUN + H_DECK
 CLEAR = 60.0                                  # a crate's inside clearance round the part when no size is published
 LIFT = 0.55                                   # the cover rises this fraction of its height while it fades out
 PACK_SECONDS = 4.2                            # a packed item's beat: cover off, then the item turning in view
+COLLAR_SECONDS = 7.0                          # a collar crate's beat: the lid, then each collar, then the item
+COLLAR_H, COLLAR_T = 200.0, 20.0              # a EUR pallet collar: 200 mm tall, boards about 20 mm thick
+COLLAR_LIFT = 300.0                           # how far the lid and each collar rise while they fade out (mm)
+STEEL = "#80868c"
 
 
 def _merge(boxes) -> pv.PolyData:
@@ -338,6 +342,29 @@ def crate_cover(dx: float, dy: float, dz: float) -> tuple[pv.PolyData, pv.PolyDa
     for xc in np.linspace(-dx / 2 + bw / 2, dx / 2 - bw / 2, max(2, int(dx // 500) + 2)):   # lid battens
         bat.append((xc - bw / 2, xc + bw / 2, -dy / 2, dy / 2, dz, dz + bt))
     return _merge(panels), _merge(bat)
+
+
+def collar(dx: float, dy: float) -> tuple[pv.PolyData, pv.PolyData]:
+    """One wooden pallet collar, outside dx by dy, bottom at z = 0: (four boards, the steel hinge straps at its
+    corners). Collars stack into the crate's walls; a plywood lid goes on the top one."""
+    t, h = COLLAR_T, COLLAR_H - 4.0
+    boards = [(-dx / 2, dx / 2, -dy / 2, -dy / 2 + t, 0, h), (-dx / 2, dx / 2, dy / 2 - t, dy / 2, 0, h),
+              (-dx / 2, -dx / 2 + t, -dy / 2 + t, dy / 2 - t, 0, h), (dx / 2 - t, dx / 2, -dy / 2 + t, dy / 2 - t, 0, h)]
+    straps = []
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * dx / 2, sx * (dx / 2 - 80.0)))
+        for sy in (-1, 1):
+            y0, y1 = sorted((sy * dy / 2, sy * (dy / 2 + 3.0)))
+            for z0 in (22.0, h - 62.0):
+                straps.append((x0, x1, y0, y1, z0, z0 + 40.0))
+    return _merge(boards), _merge(straps)
+
+
+def collar_lid(dx: float, dy: float) -> pv.PolyData:
+    """The crate's plywood lid (the ramp the robot drives down), bottom at z = 0, with three battens across it."""
+    b = [(-dx / 2, dx / 2, -dy / 2, dy / 2, 0.0, 12.0)]
+    b += [(xc - 35.0, xc + 35.0, -dy / 2, dy / 2, 12.0, 31.0) for xc in (-dx / 2 + 60.0, 0.0, dx / 2 - 60.0)]
+    return _merge(b)
 
 
 def product_groups(mesh_list, gap: float = 40.0) -> list[list]:
@@ -508,13 +535,14 @@ class KitClip:
 
     def beat_packed(self, title: str, products: list, panel: np.ndarray, seconds: float, line2: str, key=None):
         """A large item as its maker ships it (shipping.py): each product on its own pallet, in a plywood crate whose
-        cover (walls and lid in one piece) lifts off and fades, or in a carton whose flaps open and the product rises
-        out. Nothing spins on its pallet: the camera turns slowly round the unpacked item instead.
+        cover (walls and lid in one piece) lifts off and fades, in a crate of pallet collars whose lid and then each
+        collar (top first) lift off and fade, or in a carton whose flaps open and the product rises out. Nothing spins
+        on its pallet: the camera turns slowly round the unpacked item instead.
 
         products: [(PolyData or None, packaging entry)], each PolyData placed as kit_data lays the line out (side by
         side along x, bottoms at z = 0); a product with no model is its closed package, drawn at its published size."""
         pa = self.pa
-        actors, covers, flaps_all, risers, pts = [], [], [], [], []
+        actors, covers, flaps_all, risers, pts, stack = [], [], [], [], [], []
         for mesh, pk in products:
             if mesh is not None:
                 b = mesh.bounds
@@ -522,7 +550,12 @@ class KitClip:
                 dx, dy, dz = b[1] - b[0], b[3] - b[2], b[5] - b[4]
             else:
                 cx, cy, dx, dy, dz = pk.get("x", 0.0), 0.0, 0.0, 0.0, 0.0
-            if pk.get("outside"):
+            if pk["kind"] == "collars":             # EUR pallet size; as many collars as clear the item
+                L_, W_ = pk["outside"][:2]
+                cdx, cdy = max(L_, dx + 2 * (COLLAR_T + 20.0)), max(W_, dy + 2 * (COLLAR_T + 20.0))
+                n_col = int(np.ceil((dz + CLEAR) / COLLAR_H))
+                cdz = n_col * COLLAR_H
+            elif pk.get("outside") and pk["outside"][2]:
                 L_, W_, H_ = pk["outside"]
                 cdx, cdy, cdz = max(L_, dx + 2 * 20.0), max(W_, dy + 2 * 20.0), max(H_ - PALLET_H, dz + 20.0)
             else:
@@ -531,7 +564,28 @@ class KitClip:
             actors.append(pa.add_mesh(pal, color=E.hex2rgb(PALLET_COL), specular=0.05, diffuse=0.9, ambient=0.22))
             S = max(cdx, cdy, cdz)
             top = PALLET_H + cdz
-            if pk["kind"] == "crate":
+            if pk["kind"] == "collars":
+                lid = pa.add_mesh(collar_lid(cdx, cdy).translate((cx, cy, PALLET_H + cdz), inplace=False),
+                                  color=E.hex2rgb(PLY), specular=0.05, diffuse=0.9, ambient=0.22)
+                stack.append(([lid], 0.03))
+                actors.append(lid)
+                for k_ in range(n_col - 1, -1, -1):  # the top collar comes off first
+                    boards, straps = collar(cdx, cdy)
+                    z_ = PALLET_H + k_ * COLLAR_H
+                    a1 = pa.add_mesh(boards.translate((cx, cy, z_), inplace=False), color=E.hex2rgb(BATTEN),
+                                     specular=0.05, diffuse=0.9, ambient=0.22)
+                    a2 = pa.add_mesh(straps.translate((cx, cy, z_), inplace=False), color=E.hex2rgb(STEEL),
+                                     specular=0.2, diffuse=0.8, ambient=0.2)
+                    stack.append(([a1, a2], 0.10 + 0.05 * (n_col - 1 - k_)))
+                    actors += [a1, a2]
+                top = PALLET_H + cdz + 31.0 + COLLAR_LIFT
+                if mesh is not None:
+                    part = pa.add_mesh(mesh.translate((0.0, 0.0, PALLET_H), inplace=False), scalars="rgb", rgb=True,
+                                       specular=0.3, specular_power=25, diffuse=0.85, ambient=0.18, smooth_shading=True)
+                    actors.append(part)
+                    pts.append(np.array([[cx + sx * dx / 2, cy + sy * dy / 2, PALLET_H + dz]
+                                         for sx in (-1, 1) for sy in (-1, 1)]))
+            elif pk["kind"] == "crate":
                 panels, bat = crate_cover(cdx, cdy, cdz)
                 a1 = pa.add_mesh(panels.translate((cx, cy, PALLET_H), inplace=False), color=E.hex2rgb(PLY),
                                  specular=0.05, diffuse=0.9, ambient=0.22)
@@ -588,6 +642,13 @@ class KitClip:
                     a.user_matrix = E.T((0.0, 0.0, lift * LIFT * cdz_))
                     a.SetVisibility(fade > 0.002)
                     a.GetProperty().SetOpacity(max(0.0, min(1.0, fade)))
+            for acts, s0 in stack:                  # collar crates: the lid, then the collars one by one
+                lift_ = E.smootherstep((u - s0) / 0.16) * COLLAR_LIFT
+                fade_ = 1.0 - E.smootherstep((u - s0 - 0.04) / 0.12)
+                for a in acts:
+                    a.user_matrix = E.T((0.0, 0.0, lift_))
+                    a.SetVisibility(fade_ > 0.002)
+                    a.GetProperty().SetOpacity(max(0.0, min(1.0, fade_)))
             a_open = E.smootherstep(u / 0.22) * 118.0
             for a, h, ax, opens in flaps_all:
                 if opens:
@@ -706,14 +767,15 @@ class KitClip:
                     m = None
                     it["dims"] = None
                 products = packed_products(it) if draw else None
-                secs = PACK_SECONDS if products else (1.9 if j == 0 else 1.7)
+                secs = ((COLLAR_SECONDS if any(p["kind"] == "collars" for _, p in products) else PACK_SECONDS)
+                        if products else (1.9 if j == 0 else 1.7))
                 if draw and products:
                     self.beat_packed(title, products, panel_part(it, pack_rows(it, products)), secs,
                                      src_text(it["source"]), key=f"{bi + 1:02d}-{j:02d}")
                 elif draw:
                     self.beat(title, m, panel_part(it), secs, src_text(it["source"]),
                               key=f"{bi + 1:02d}-{j:02d}" if j == 0 or self.only else None)
-                    if m is not None and max(it["dims"]) >= PKG.LARGE_MM:
+                    if m is not None and max(it["dims"]) >= PKG.LARGE_MM and PKG.lookup(it["id"]) is None:
                         self.large_unpacked.append([it["id"], it["pn"], round(max(it["dims"]))])
                 self.done += 1
                 self.lo += (it["lo"] or 0.0) * it["qty"]
@@ -722,7 +784,8 @@ class KitClip:
                     self.steps.append(dict(kind="part", box=vendor, id=it["id"], pn=it["pn"], seconds=secs,
                                            source=it["source"],
                                            packaging=[dict(kind=p["kind"], basis=p["basis"], what=p.get("what", ""))
-                                                      for _, p in (products or [])]))
+                                                      for _, p in (products or ([(None, PKG.lookup(it["id"]))]
+                                                                               if PKG.lookup(it["id"]) else []))]))
             pages = [small[i:i + TRAY_ROWS] for i in range(0, len(small), TRAY_ROWS)]
             for pi, page in enumerate(pages):
                 if self.only is not None and not any(it["id"] in self.only for it in page):
@@ -780,7 +843,10 @@ class KitClip:
             for it in its:
                 if is_small(it):
                     continue
-                if it["mesh"]:
+                line = PKG.PACK.get(it["id"])
+                if it["mesh"] and line is not None and line.get("assemble"):
+                    items.append(assembled_mesh(it, TABLE_BUDGET, smooth=False))   # as it came off its pallet
+                elif it["mesh"]:
                     pts = np.concatenate([m[0] for m in it["mesh"]])
                     S = float((pts.max(0) - pts.min(0)).max())
                     R = None if S >= 200.0 else lay_flat(pts)
@@ -866,6 +932,11 @@ class KitClip:
 def packed_products(it) -> list | None:
     """[(PolyData or None, packaging entry with 'what')] for a line shipping.py lists, else None. A line that ships as
     several products (kit_data.COMPOSITES) gets one package per product, at its place in the side-by-side layout."""
+    line = PKG.PACK.get(it["id"])
+    if line is not None and line["kind"] == "carton":
+        return None                                 # a plain carton: the usual beat (the entry is in steps.json)
+    if line is not None and line.get("assemble") and it["mesh"]:
+        return [(assembled_mesh(it), line)]
     refs = KD.COMPOSITES.get(it["id"])
     if refs and any(PKG.lookup(it["id"], r) for r in refs) and it["mesh"]:
         groups = product_groups(it["mesh"])
@@ -891,13 +962,52 @@ def packed_products(it) -> list | None:
     return [(poly(it["mesh"], CLOSE_BUDGET), pk)]
 
 
+# Where each product's bounding-box corner (least x, middle y, least z) goes when the MC250 ships assembled, in the
+# MiR250's frame (floor center, x forward). The ER-FLEX shares that frame (cad/library/enabled-robotics/102450/build.py:
+# the tower's rear face at x = -389.8 with the 55 mm teach pendant behind it, the module on the MiR250's 303 mm top).
+ASSEMBLY = {"mobile-industrial-robots/mir250": (-400.0, 0.0, 0.0),
+            "enabled-robotics/102450": (-444.8, 0.0, 303.0)}
+UR_REF, UR_COLOR = "universal-robots/ur12e-1300", "#c9cfd6"
+
+
+def assembled_mesh(it, budget: int = CLOSE_BUDGET, smooth: bool = True) -> pv.PolyData:
+    """The MC250 as it ships: the ER-FLEX on the MiR250 and the UR12e on the tower, folded in the robot model's stow
+    pose (design/robotics/cad/model.py STOW_Q, UR's own link meshes, BSD-3-Clause), instead of the kit's side-by-side
+    layout of the three products (whose UR12e is only its base and flange)."""
+    refs = KD.COMPOSITES[it["id"]]
+    groups = product_groups(it["mesh"])
+    if len(groups) != len(refs):
+        raise SystemExit(f"{it['id']}: {len(groups)} products found for {len(refs)} library parts")
+    out = []
+    for ref, grp in zip(refs, groups):
+        if ref == UR_REF:
+            continue
+        p = np.concatenate([np.asarray(m[0]) for m in grp])
+        lo, hi = p.min(0), p.max(0)
+        off = np.asarray(ASSEMBLY[ref]) - np.array([lo[0], (lo[1] + hi[1]) / 2, lo[2]])
+        out += [(np.asarray(m[0], np.float64) + off, m[1], m[2]) for m in grp]
+    sys.path.insert(0, str(ROOT / "design" / "robotics" / "cad"))
+    import model as RM                               # the robotics model's arm, mount and stow pose
+    arm = RM.Arm("ur12e")
+    frames = arm.frames(RM.STOW_Q, RM.tf((RM.P["arm_mount_x"], RM.P["arm_mount_y"], RM.P["module_top_z"])))
+    for ln, f in zip(["base"] + RM.LINK_MESHES, frames):
+        m = RM.UR.link_mesh(ln, "collision")
+        if m is None:
+            raise SystemExit("UR's link meshes are not cached and cannot be fetched (CAD_OFFLINE?)")
+        m = m.copy()
+        m.apply_transform(f)
+        out.append((np.asarray(m.vertices), np.asarray(m.faces), UR_COLOR))
+    return poly(out, budget, smooth=smooth)
+
+
 def pack_rows(it, products) -> list[str]:
     """The label's packaging lines: what each product ships in, and whether that is the maker's word or assumed."""
     if len(products) == 1:
         return [PKG.label(products[0][1])]
     rows = []
     for _, p in products:
-        what = {"crate": "crate on a pallet", "carton-pallet": "carton on a pallet", "carton": "carton"}[p["kind"]]
+        what = {"crate": "crate on a pallet", "collars": "collar crate on a pallet", "carton-pallet": "carton on a pallet",
+                "carton": "carton"}[p["kind"]]
         rows.append(f"{p.get('what', '')}: {what}" + (" (assumed)" if p["basis"] == "assumed" else ""))
     return rows
 

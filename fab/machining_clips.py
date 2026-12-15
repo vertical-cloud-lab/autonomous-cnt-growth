@@ -53,6 +53,7 @@ MIN_CAPTION_S = 2.5                    # shortest time any operation's caption i
 FLIP_S, HOLD_S = 2.6, 2.6              # turning the piece over between setups; the finished piece at the end
 TARGET_S = 16.0                        # about how long the cutting takes on screen, which sets the time-lapse
 MAX_VOX = 5.0e6
+JAW_H, PARALLEL_H = 44.0, 12.0          # a 6 in. vise's jaw height; parallels under the stock
 EMPH = (214, 96, 26)                   # the one emphasis color: the operation in progress and the cut behind the tool
 INK, GRAYT = (20, 20, 20), (110, 110, 110)
 STOCK_RGB = np.array([168, 173, 179], np.uint8)     # faces as bought (saw-cut or mill-finished bar)
@@ -123,6 +124,9 @@ def short_tool(name):
 
 
 def short_op(op):
+    m = re.match(r"[Ff]ace top (-?[\d.]+) to z (-?[\d.]+)", op or "")
+    if m:                                  # FreeCAD's label gives the heights; the caption says what comes off
+        return f"face the top, {float(m.group(1)) - float(m.group(2)):.1f} mm off"
     op = (op or "").split(",")[0]
     op = re.sub(r"^Outside$", "outline", op)
     op = re.sub(r" at -?[\d.]+ -?[\d.]+$", "", op)
@@ -280,6 +284,22 @@ def box_corners(box):
     return np.array([[x, y, z] for x in box[0:2] for y in box[2:4] for z in box[4:6]], float)
 
 
+def vise_meshes(lo, hi, min_cut_z):
+    """A 6 in. machine vise holding the stock by the skin the setup does not cut (ping E's programs hold each bar
+    piece that way, fab/README.md item 11): two jaws on the stock's y faces, two parallels under it, and the vise
+    body below. lo, hi: the placed stock's corners (mm). Returns (jaws, body and parallels)."""
+    zb = float(lo[2])
+    jaw_top = max(zb + 3.0, min(zb + JAW_H, float(min_cut_z) - 2.0))
+    cx, L = float(lo[0] + hi[0]) / 2, min(152.0, float(hi[0] - lo[0]))
+    jaws = pv.Box(bounds=(cx - L / 2, cx + L / 2, lo[1] - 22.0, lo[1], zb - PARALLEL_H, jaw_top)).merge(
+        pv.Box(bounds=(cx - L / 2, cx + L / 2, hi[1], hi[1] + 22.0, zb - PARALLEL_H, jaw_top)))
+    body = pv.Box(bounds=(cx - 105.0, cx + 105.0, lo[1] - 60.0, hi[1] + 60.0, zb - PARALLEL_H - 70.0,
+                          zb - PARALLEL_H))
+    for y0 in (lo[1] + 3.0, hi[1] - 9.0):
+        body = body.merge(pv.Box(bounds=(cx - L / 2, cx + L / 2, y0, y0 + 6.0, zb - PARALLEL_H, zb)))
+    return jaws, body
+
+
 def run(pid):
     t_start = time.time()
     cam = json.loads((HERE / "out" / "cam" / f"{pid}.json").read_text())
@@ -301,9 +321,16 @@ def run(pid):
         top = place[2] + float(np.max((corners @ rot.T)[:, 2]))
         # the frame for this setup: the stock, and the tallest cutter and holder at CLEAR_Z over it
         tall = max(tool_mesh(tools[t], (0, 0, 0))[2] for _, t, _ in ops)
-        pts = np.vstack([corners @ rot.T + place, (corners @ rot.T + place) * [1, 1, 0] + [0, 0, top + CLEAR_Z + tall]])
+        placed = corners @ rot.T + place
+        # the vise grips below the lowest cut (drills may run through into the gap between the parallels)
+        zs = [min(a[2], b[2]) for _, t, segs in ops if tools[t].get("shape") != "drill" for a, b, _, rp in segs
+              if not rp]
+        vise = vise_meshes(placed.min(0), placed.max(0), min(zs) if zs else placed.max(0)[2])
+        vb = np.array(vise[0].merge(vise[1]).bounds).reshape(3, 2)
+        pts = np.vstack([placed, placed * [1, 1, 0] + [0, 0, top + CLEAR_Z + tall],
+                         [[x, y, z] for x in vb[0] for y in vb[1] for z in vb[2]]])
         f_, d_ = fit(pts)
-        plans.append(dict(su=su, ops=ops, rot=rot, place=place, top=top, focus_off=f_ - place, dist=d_))
+        plans.append(dict(su=su, ops=ops, rot=rot, place=place, top=top, focus_off=f_ - place, dist=d_, vise=vise))
         total_s += sum(t for _, _, segs in ops for *_, t, _ in segs)
     speed = max(10.0, round(total_s / TARGET_S / 10.0) * 10.0)
     SCR.mkdir(parents=True, exist_ok=True)
@@ -340,6 +367,8 @@ def run(pid):
     stock_kw = dict(scalars="rgb", rgb=True, smooth_shading=False, specular=0.25, diffuse=0.85, ambient=0.25)
     tool_kw = dict(color=(0.62, 0.65, 0.69), specular=0.5, smooth_shading=True)
     hold_kw = dict(color=(0.30, 0.32, 0.35), specular=0.3, smooth_shading=True)
+    jaw_kw = dict(color=(0.55, 0.58, 0.62), specular=0.3, smooth_shading=False)
+    vise_kw = dict(color=(0.40, 0.43, 0.47), specular=0.2, smooth_shading=False)
     longest = max(((pi, oi) for pi, p in enumerate(plans) for oi in range(len(p["ops"]))),
                   key=lambda k: sum(t for *_, t, _ in plans[k[0]]["ops"][k[1]][2]))
     key_frame, prev = None, None
@@ -405,7 +434,8 @@ def run(pid):
                 s = contour(occ, g, rot, box, c_part, place)
                 shown = np.array([tip[0], tip[1], min(float(tip[2]), pdat["top"] + CLEAR_Z)])
                 cut_m, hold_m, _ = tool_mesh(tool, shown)
-                meshes = [(s, stock_kw), (cut_m, tool_kw), (hold_m, hold_kw)]
+                meshes = [(s, stock_kw), (cut_m, tool_kw), (hold_m, hold_kw), (pdat["vise"][0], jaw_kw),
+                          (pdat["vise"][1], vise_kw)]
                 nd = int(np.searchsorted(feed_idx, done_i))
                 if len(path_all):
                     ahead, behind = path_all[2 * nd:], path_all[:2 * nd]

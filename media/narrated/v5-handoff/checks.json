@@ -1,0 +1,22 @@
+{
+ "preheater.mp4": {
+  "clip": "media/narrated/v5-handoff/out/preheater.mp4",
+  "fps": 25.0,
+  "frames": 260,
+  "seconds": 10.4,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "preheater.mp4: 260 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 15}"
+   ]
+  },
+  "passed": true
+ }
+}
