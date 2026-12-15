@@ -159,3 +159,11 @@ pushed as `claude/v4-video-fixes`.
   and `pingA_S2_cad_zoom.mp4`).
 - **23:05, FP-04 not rendered.** FP-04 is the mirror half of FP-03 (the stem clamp's -x half), so its clip would
   show the same cuts; the job chain was stopped before it started, to leave the CPU for the checks.
+- **23:29 to 23:33, FP-03 and FP-02.** FP-03 (the stem clamp's +x half; 1051 frames, 42.0 s at 80x) passes
+  check_frames, and check_flicker everywhere except three stretches of setup A's outline (4.2, 7.4 and 10.5 s; 9, 9
+  and 8 blocks). The frames there show the end mill on alternate sides of the part in turn: at 80x it goes around
+  the small outline in about two frames, so it seems to hop (temporal aliasing). `clips.json` lists 0 to 4.2 s and
+  11.8 to 42.04 s, which pass. Uploaded unlisted: m3z8Qmh1oDo. FP-02 (the stage plate; 920 frames at 20x) passed
+  both checks with no A-B-A picture at all, but its title said "from 6 x 6 in. 304 bar": `stock_words` kept only
+  the last two of the sheet's three dimensions and called every stock a bar. It now names a sheet or plate by its
+  thickness ("0.120 in. 304 sheet"; ping E's other pieces keep their titles), and FP-02 is rendering again.

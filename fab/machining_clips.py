@@ -859,9 +859,19 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
 
 
 def stock_words(cam):
+    """the stock in the title's words: a bar by its section, a sheet or plate by its thickness"""
     st = cam.get("stock", "")
-    m = re.search(r"(\d[\d\-/ .]* x [\d\-/ .]+ in\.)", st)
-    return (f"{m.group(1)} {cam['mat']} bar".replace(" ", "\u00a0") if m else f"{cam['mat']} stock")
+    pl = re.search(r"(\d[\d\-/.]*) in\. \d[\d\-/.]* x \d[\d\-/.]* in\.", st)      # "1/2 in. 18 x 18 in." plate
+    m = re.search(r"(\d[\d\-/.]*(?: x [\d\-/.]+){1,2} in\.)", st)                 # "4 x 4 in.", "0.120 x 6 x 6 in."
+    if pl:
+        words = f"{pl.group(1)} in. {cam['mat']} plate"
+    elif m and re.search(r"\bsheet\b", st):
+        words = f"{m.group(1).split(' x ')[0]} in. {cam['mat']} sheet"           # FP-02: "0.120 in. 304 sheet"
+    elif m:
+        words = f"{m.group(1)} {cam['mat']} bar"
+    else:
+        return f"{cam['mat']} stock"
+    return words.replace(" ", "\u00a0")
 
 
 END_CARDS = ("clamped again", "turned end for end", "Done:", "Off the lathe")

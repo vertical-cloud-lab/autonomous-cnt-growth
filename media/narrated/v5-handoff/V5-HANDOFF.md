@@ -13,8 +13,10 @@ The repo commits contact sheets and key frames, not MP4s.
 
 Cut only the spans listed:
 - Each span was checked on its own with v4's [`check_flicker.py`](../2026-12-13-v4/check_flicker.py).
-- The machining spans start and end where a caption changes, so a cut never flashes a caption (the v4 glitch at
-  3:07).
+- The machining spans start where a caption changes, and every caption inside them stays on screen at least
+  2.48 s, so a cut never flashes a caption (the v4 glitch at 3:07).
+- Rows marked "not in v4" are clips no v4 beat uses (ping A's own cell layout, chamber parts v4 does not show), for
+  a v5 that adds them.
 
 [`clips.json`](clips.json) has the same entries in v4's `clips.json` form, with a sentence on what each clip shows.
 [`checks.json`](checks.json) has the full check results.
@@ -34,9 +36,11 @@ Cut only the spans listed:
 | 2:51.15 to 2:59.10 | `cam_post`, its first part (`cam_FP-07` 0 to 7.95) | cam_post_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 11.72 to 18.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 3:05.03 to 3:17.03 | `cam_spacer` (`cam_FP-26`, where v4's 0.1 s caption flashed at 3:07) | cam_spacer_FP-26: [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | [at4CcjQcM9U](https://www.youtube.com/watch?v=at4CcjQcM9U) | 0 to 4.96, 30 to 37 | **PASS**: frames OK; each span passes check_flicker; whole clip: 1 failing event, all outside the spans |
+| not in v4 | not in v4 (a chamber part v4 does not show): the heater stage plate | machining_FP-02: `FP-02.mp4` |  | 0 to 36.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout | pingA_S1_cad_zoom: [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | [ZMrYm-LUOiU](https://www.youtube.com/watch?v=ZMrYm-LUOiU) | 16.4 to 21.7, 35.5 to 40.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S2 for a v5 that shows ping A's layout | pingA_S2_cad_zoom: [`pingA_S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S2_cad_zoom.mp4) | [5pgoudNq1T8](https://www.youtube.com/watch?v=5pgoudNq1T8) | 5.7 to 11.1, 41.9 to 47.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
 | not in v4 | not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout | pingA_S3_cad_zoom: [`pingA_S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S3_cad_zoom.mp4) | [HnM4OtwebHA](https://www.youtube.com/watch?v=HnM4OtwebHA) | 20.3 to 25.6, 45.4 to 50.7 | **PASS**: frames OK; each span passes check_flicker; whole clip: 7 failing events, all outside the spans |
+| not in v4 | not in v4 (a chamber part v4 does not show): the stem clamp's +x half | machining_FP-03: [`FP-03.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-03.mp4) | [m3z8Qmh1oDo](https://www.youtube.com/watch?v=m3z8Qmh1oDo) | 0 to 4.2, 11.8 to 42.04 | **PASS**: frames OK; each span passes check_flicker; whole clip: 3 failing events, all outside the spans |
 <!-- clip table: end -->
 
 [`handoff_table.py`](handoff_table.py) writes the table from `clips.json` and `checks.json`; `--check` fails if the
@@ -100,15 +104,24 @@ model op by op, and the finished part. [`fab/machining_clips.py`](../../../fab/m
   setup". `rc_stands` (12.18 s) gets FP-07's setup A (11.72 s; hold its last frame 0.46 s).
 - **Whole clips:** FP-07 and FP-01 pass `check_flicker.py` from end to end. FP-26 has one failing event outside its
   spans, at 23.0 s in setup A2's roughing: 5 blocks, the threshold. At 660x the lathe's roughing passes go back and
-  forth faster than the frame rate.
+  forth faster than the frame rate. FP-03 fails three times in setup A's outline (4.2, 7.4 and 10.5 s, 8 to 9
+  blocks): at 80x the end mill goes around the small outline in about two frames there, so it seems to hop between
+  two sides of the part on alternate frames. Its listed spans skip that stretch. A lower time-lapse for that one
+  operation, or frames taken at a rate that is not a multiple of the loop time, would fix it.
 
-| Piece | What | Stock | Setups | Machine time | Time-lapse |
-|---|---|---|---|---|---|
-| FP-07 | cell stand (2 per instrument; v4's `rc_stands` step) | 4 x 4 in. 6061 bar | 3 mill | 19.1 min | 70x |
-| FP-01 | stage post (3) | 1/4 in. 304 rod | 2 lathe, 1 mill | 1.3 min | 10x |
-| FP-26 | purge spacer, 2.75 in. CF double knife edge (2) | 5-1/4 in. 304L round bar | 2 lathe, 3 mill | 2.9 h | 660x |
-| FP-02 | stage plate | 0.120 in. 304 sheet | | | |
-| FP-03, FP-04 | stem clamp halves | 1/2 x 1 in. 304 bar | 4 mill each | about 22 min each | 80x |
+| Piece | What | Stock | Setups | Machine time | Time-lapse | Clip (unlisted) |
+|---|---|---|---|---|---|---|
+| FP-07 | cell stand (2 per instrument; v4's `rc_stands` step) | 4 x 4 in. 6061 bar | 3 mill | 19.1 min | 70x | boOaenDjSWg |
+| FP-01 | stage post (3) | 1/4 in. 304 rod | 2 lathe, 1 mill | 1.3 min | 10x | OZpruFlTx6w |
+| FP-26 | purge spacer, 2.75 in. CF double knife edge (2) | 5-1/4 in. 304L round bar | 2 lathe, 3 mill | 2.9 h | 660x | at4CcjQcM9U |
+| FP-03 | stem clamp half, +x (not in v4) | 1/2 x 1 in. 304 bar | 4 mill | 22.4 min | 80x | m3z8Qmh1oDo |
+| FP-04 | stem clamp half, -x: FP-03's mirror | 1/2 x 1 in. 304 bar | 4 mill | about 22 min | | not rendered |
+| FP-02 | stage plate (not in v4) | 0.120 x 6 x 6 in. 304 sheet | 1 mill | 5.2 min | 20x | FP02_STATUS |
+
+Contact sheets, one frame per caption: [`FP-07`](../../../fab/machining/img/FP-07_sheet.jpg),
+[`FP-01`](../../../fab/machining/img/FP-01_sheet.jpg), [`FP-26`](../../../fab/machining/img/FP-26_sheet.jpg),
+[`FP-03`](../../../fab/machining/img/FP-03_sheet.jpg). The JSON beside each (`fab/machining/out/`) lists every
+operation, caption and setup end with its time.
 
 ## 4:59, robot transfers: zoom in at the grip and the place, then back out
 
