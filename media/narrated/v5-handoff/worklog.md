@@ -53,3 +53,14 @@ pushed as `claude/v4-video-fixes`.
   more than a quarter of its diameter, so each patch fades out over two frames.
 - **21:05, kit inserts.** G1 (the MTI furnace in its crate on a pallet) and SF22 and SF28 (the cabinets) pass both
   checks; uploaded together, unlisted: WDysWWhOxXA (0:00 to 0:04.2 the furnace, 0:04.2 to 0:12.6 the cabinets).
+- **21:05 to 21:30, more on the zoom clips.** The S1 and S2 re-renders lost their X display partway (an
+  intermittent "bad X server connection" when a render process opens its window; a direct test opening each
+  display 120 times never failed). The render scripts now retry each part until all its frames exist. Run on
+  S3 (complete), the label fix still left A-B-A events in the span v5 uses (51.4 to 60.2 s). These were labels
+  sliding with their anchors while the camera zoomed, then dropping out. Labels now fade out over 5 frames as a
+  zoom begins and back in as it ends, held still while they fade, and are hidden while the camera is in close
+  (`fade_labels`). Test on S3's frames 760 to 880: 0 failing events (2 small ones, at most 2 blocks).
+- **21:20, checks per span.** `check_clips.py` also runs `check_flicker.py --from/--to` on each span listed for a
+  clip in [`clips.json`](clips.json), the spans the v5 cut uses (v4's own robot segments, which each hold one
+  grip or place). The robot kit (0 to 7.0 s and 10.6 to 17.8 s), the kit inserts (0 to 4.2 s) and the preheater
+  (0 to 10.4 s) pass.

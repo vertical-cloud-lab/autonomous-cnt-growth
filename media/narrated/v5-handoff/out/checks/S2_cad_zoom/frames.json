@@ -1,0 +1,16 @@
+{
+ "frames": 1001,
+ "planned": 1004,
+ "width": 1920,
+ "height": 1080,
+ "video_s": 66.733333,
+ "audio_s": 66.933,
+ "black": 0,
+ "blank": 0,
+ "frozen": [],
+ "fails": [
+  "audio 66.933 s against picture 66.733 s",
+  "1001 frames decoded, 1004 planned"
+ ],
+ "notes": []
+}

@@ -398,6 +398,30 @@ def label_track(ov, samples, frames, names, arm, cams, hold=LABEL_HOLD):
     return final
 
 
+LABEL_FADE_W = 0.2     # labels fade out as the zoom weight rises to this (5 frames at 15 fps), and back in as it falls
+
+
+def fade_labels(placed, w, wf=LABEL_FADE_W):
+    """Labels out of the way while the camera zooms (issue 84): they fade out as a zoom begins and back in as it
+    ends, held where they were on the last (or next) frame without zoom, and are hidden while the camera is in
+    close. Following their anchors through the zoom, labels slid across the frame and then dropped out, the A-B-A
+    that v4's check_flicker.py fails. Returns (placed, opacity per frame)."""
+    n = len(w)
+    out, alpha = list(placed), np.ones(n)
+    for f in range(n):
+        if w[f] <= 0.0:
+            continue
+        alpha[f] = max(0.0, 1.0 - w[f] / wf)
+        if alpha[f] == 0.0:
+            out[f] = []
+            continue
+        g, step = f, (-1 if f == 0 or w[f] >= w[f - 1] else 1)     # zooming in: the frame before; out: the one after
+        while 0 < g < n - 1 and w[g] > 0.0:
+            g += step
+        out[f] = placed[g]
+    return out, alpha
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Overlay
 # ---------------------------------------------------------------------------------------------------------------
@@ -419,21 +443,30 @@ class Overlay:
             text = text[:-1]
         return text.rstrip(" ,;:") + "..."
 
-    def compose(self, scene, title, step, tag, clock, labels, shot, placed=None):
-        """placed: the labels' boxes from label_track (a whole clip's labels, steadied); else placed here"""
+    def compose(self, scene, title, step, tag, clock, labels, shot, placed=None, label_alpha=1.0):
+        """placed: the labels' boxes from label_track (a whole clip's labels, steadied); else placed here.
+        label_alpha: the labels' opacity (fade_labels: they fade out while the camera zooms in)"""
         from PIL import Image, ImageDraw
         im = Image.new("RGB", (W, H), (255, 255, 255))
         sc = Image.fromarray(np.asarray(scene)[:, :, :3])
         if sc.size != (W, SH):
             sc = sc.resize((W, SH))
         dr0 = ImageDraw.Draw(sc, "RGBA")
-        for (u, v), box, txt in (placed if placed is not None else self.lab.place(dr0, labels, shot)):
+        items = placed if placed is not None else self.lab.place(dr0, labels, shot)
+        lay = None
+        if label_alpha < 1.0 and items:
+            lay = Image.new("RGBA", sc.size, (0, 0, 0, 0))
+            dr0 = ImageDraw.Draw(lay)
+        for (u, v), box, txt in (items if label_alpha > 0.0 else []):
             cx = min(max(u, box[0]), box[2])
             cy = box[1] if v < box[1] else (box[3] if v > box[3] else (box[1] + box[3]) / 2)
             dr0.line((u, v, cx, cy), fill=(25, 25, 25, 255), width=4)
             dr0.ellipse((u - 8, v - 8, u + 8, v + 8), fill=(214, 84, 0, 255), outline=(255, 255, 255, 255), width=2)
             dr0.rounded_rectangle(box, 8, fill=(255, 255, 255, 232), outline=(40, 40, 40, 255), width=2)
             dr0.text((box[0] + 14, box[1] + 7), txt, font=self.lab.f, fill=(15, 15, 15))
+        if lay is not None:
+            lay.putalpha(lay.getchannel("A").point(lambda a_: int(round(a_ * label_alpha))))
+            sc = Image.alpha_composite(sc.convert("RGBA"), lay).convert("RGB")
         im.paste(sc, (0, TOP))
         d = ImageDraw.Draw(im)
         d.text((28, (TOP - PX_TITLE) // 2 - 4), self.fit(d, title, self.ft, W - 56), font=self.ft, fill=(15, 15, 15))
@@ -732,6 +765,7 @@ def render_clip(kind, seq, part=(0, 1), only=None, zoom=False):
     samples, res, cell, arm, sc = _setup(kind)
     frames = timeline(samples, seq)
     cams, names = camera_track(samples, frames)
+    w = np.zeros(len(frames))
     if zoom:
         cams, events, w = zoom_track(samples, frames, cams, arm)
         (BUILD / "frames").mkdir(parents=True, exist_ok=True)
@@ -752,13 +786,14 @@ def render_clip(kind, seq, part=(0, 1), only=None, zoom=False):
         todo = [f for f in todo if f in only]
     t0 = time.time()
     from PIL import Image
-    placed = label_track(ov, samples, frames, names, arm, cams)
+    placed, alpha = fade_labels(label_track(ov, samples, frames, names, arm, cams), w)
     for c, f in enumerate(todo):
         s = samples[frames[f]]
         img = sc.frame(s, cams[f])
         sp = SPEED.get(s.phase, 1.0)
         clock = f"t = {s.t - samples[frames[0]].t:5.1f} s" + (f", {sp:g}× speed" if sp != 1 else "")
-        fr = ov.compose(img, title, step_text(s), tag, clock, None, cams[f], placed=placed[f])
+        fr = ov.compose(img, title, step_text(s), tag, clock, None, cams[f], placed=placed[f],
+                        label_alpha=float(alpha[f]))
         Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
         if c % 50 == 0:
             print(f"{seq} {kind} part {k0}/{n}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
