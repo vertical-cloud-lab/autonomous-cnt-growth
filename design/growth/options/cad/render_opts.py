@@ -62,8 +62,10 @@ def frame(P: dict, cam, out: Path | None, title: str, labels: list, tag: str, hi
         m = to_poly(part["shape"]) if name in moving else mesh(name, part, static_key)
         if m.n_points == 0:
             continue
-        if clip_box is not None and name not in ("tube",):
-            pass
+        if clip_box is not None and name in clip_box[0]:      # (names, normal, origin): section the named parts
+            m = m.clip(normal=clip_box[1], origin=clip_box[2], invert=True)
+            if m.n_points == 0:
+                continue
         op = (opacity or {}).get(name, part.get("opacity", 1.0))
         pl.add_mesh(m, color=part["color"], opacity=op, smooth_shading=False, specular=0.15)
     pl.camera_position = cam
@@ -103,13 +105,16 @@ def frame(P: dict, cam, out: Path | None, title: str, labels: list, tag: str, hi
         d.text((60, y + 4), subtitle, font=ImageFont.truetype(FONT, 40), fill="#555555")
     for (text, a, txy), (px, py) in zip(labels, pts):
         tx, ty = txy if txy else (px + 40, py - 60)
-        tw = d.textlength(text, font=fl)
+        rows = text.split("\n")                       # a label may take two lines; one leader, one dot
+        tw = max(d.textlength(r, font=fl) for r in rows)
+        hgt = 58 * len(rows)
         # leader from the text's nearest edge to the anchor
         lx = tx if px < tx else tx + tw
-        d.line([(lx, ty + 28), (px, py)], fill="#555555", width=3)
+        d.line([(lx, ty + hgt / 2), (px, py)], fill="#555555", width=3)
         d.ellipse([px - 6, py - 6, px + 6, py + 6], fill="#d1495b")
-        d.rectangle([tx - 8, ty - 4, tx + tw + 8, ty + 56], fill=(255, 255, 255))
-        d.text((tx, ty), text, font=fl, fill="#1a1a1a")
+        d.rectangle([tx - 8, ty - 4, tx + tw + 8, ty + hgt - 2], fill=(255, 255, 255))
+        for i, r in enumerate(rows):
+            d.text((tx, ty + 58 * i), r, font=fl, fill="#1a1a1a")
     d.text((40, size[1] - 50), tag, font=fs, fill="#8a8a8a")
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -158,6 +163,33 @@ def c_closeup(out: Path):
     frame(P, cam, out, "The camera sees the coupon through a slot and a flat quartz window",
           labels, tag_text(), hide=hide, opacity={"tube": 0.35, "furnace_growth_chamber_body": 1.0},
           subtitle="Growth furnace's lid hidden; the slots are 24 x 16 mm, cut where the furnace's two halves meet")
+
+
+# ------------------------------------------------------------------------------------------------- option B frames
+def b_closeup(out: Path):
+    import model_b as M
+    P, info = M.build()
+    def keep(k):
+        b = M.solid(P, k).BoundingBox()
+        c2 = ((b.xmin + b.xmax) / 2) ** 2 + ((b.ymin + b.ymax) / 2) ** 2 + ((b.zmin + b.zmax) / 2) ** 2
+        return c2 < 190.0 ** 2 and b.zmin > -260.0          # the cell, not its stands or the exhaust cross
+    near = {k: v for k, v in P.items() if v.get("bom") is not None and keep(k)}
+    cut = tuple(k for k in near if k == "cell_cross" or k.startswith("hw_") or k.startswith("gate") or k in (
+        "top_hw_stage", "stage_flange", "top_stage_flange", "inlet_adapter", "tube_seal", "preheat_tube", "cooling_coil",
+        "hw_inlet_kf", "viewport_flange"))
+    f = np.array([-110.0, 0.0, 45.0])
+    d = np.array([-0.38, -1.0, 0.30])
+    cam = [tuple(f + 1080.0 * d / np.linalg.norm(d)), tuple(f), (0, 0, 1)]
+    labels = [
+        ("Viewport for the side camera", (-25, 111, 30), (60, 260)),
+        ("Top heater, face 8 mm\nabove the coupon", (-12.7, 0, 14), (60, 420)),
+        ("Coupon on its quartz carrier", (-14, 2, -10.2), (60, 640)),
+        ("Bottom heater, as today", (-12.7, 0, -26), (60, 860)),
+        ("Its flange replaces\nthe top nipple", (58, 0, 112), (1420, 300)),
+    ]
+    frame(near, cam, out, "Option B adds a second heater 8 mm above the coupon in today's cell",
+          labels, tag_text(), clip_box=(cut, (0, -1, 0), (0, 0, 0)),
+          subtitle="Cutaway: the near half of the cross and the robot-side gate valve are removed")
 
 
 def main() -> int:
