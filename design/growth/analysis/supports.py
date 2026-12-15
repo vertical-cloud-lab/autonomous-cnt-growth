@@ -84,22 +84,22 @@ STEPS = [
          locator=True),
     dict(n=6, title="Inlet and exhaust adapters", add=["inlet_adapter", "exhaust_adapter", "hw_ports"], locator=True),
     dict(n=7, title="Cooling coil, one tube, filled with water", add=["cooling_coil", "WATER"], locator=True),
-    dict(n=8, title="Gate nipple and centering ring", add=["gate_adapter", "hw_gate", "gate_ring"], locator=True),
-    dict(n=9, title="Gate valve on its rest, then the claws", add=["gate_valve", "gate_valve_gate", "gate_claws"],
+    dict(n=8, title="First carrier on the heater", add=["carrier", "substrate"], locator=True),
+    dict(n=9, title="Gate nipple and centering ring", add=["gate_adapter", "hw_gate", "gate_ring"], locator=True),
+    dict(n=10, title="Gate valve on its rest, then the claws", add=["gate_valve", "gate_valve_gate", "gate_claws"],
          locator=True, fixture="valve rest"),
-    dict(n=10, title="Valve rest out: the locator holds the valve", add=[], locator=True),
-    dict(n=11, title="Tube coupling on the inlet adapter", add=["hw_inlet_kf", "tube_seal"], locator=True),
-    dict(n=12, title="Quartz tube in (the furnace carries most of it)", add=["TUBE_SHARE"], locator=True),
-    dict(n=13, hold=True, title="Exhaust cross, gauge, blank, hygrometer",
+    dict(n=11, title="Valve rest out: the locator holds the valve", add=[], locator=True),
+    dict(n=12, title="Tube coupling on the inlet adapter", add=["hw_inlet_kf", "tube_seal"], locator=True),
+    dict(n=13, title="Quartz tube in (the furnace carries most of it)", add=["TUBE_SHARE"], locator=True),
+    dict(n=14, hold=True, title="Hold-down, then exhaust cross, gauge, blank, hygrometer",
          add=["exhaust_cross", "pressure_gauge", "exhaust_blank", "hygrometer_flange", "hygrometer", "hw_exhaust_kf"],
          locator=True),
-    dict(n=14, hold=True, title="Vent branch", add=["vent_reducer", "vent_valve", "vent_reducer_2", "vent_check_valve",
+    dict(n=15, hold=True, title="Vent branch", add=["vent_reducer", "vent_valve", "vent_reducer_2", "vent_check_valve",
                                          "hw_vent_kf"], locator=True),
-    dict(n=15, hold=True, title="Pump valve and bellows to the pump",
+    dict(n=16, hold=True, title="Pump valve and bellows to the pump",
          add=["pump_valve", "drop_reducer", "BELLOWS_HALF", "hw_drop_kf"],
          locator=True),
-    dict(n=16, hold=True, title="Leak check: the pumped bellows pulls the exhaust down", add=[], locator=True, vacuum=True),
-    dict(n=17, hold=True, title="First carrier on the heater", add=["carrier", "substrate"], locator=True, vacuum=True),
+    dict(n=17, hold=True, title="Leak check: the pumped bellows pulls the exhaust down", add=[], locator=True, vacuum=True),
 ]
 ABOVE_DECK_ONLY = {"hw_drop_kf"}   # its KF16 and KF25 joints at the pump inlet rest on the pump, not on the exhaust
 STAGE_NAMES = ["stage_flange", "stage_feedthrough_pins", "stage_connector", "stage_contacts", "stage_post_studs",
@@ -225,7 +225,7 @@ def body(parts: dict, names: list[str], g: dict) -> tuple[float, np.ndarray]:
                     m_tot += parts[s]["m"]
                     mc += parts[s]["m"] * np.array(parts[s]["c"])
             continue
-        if n == "WATER":                                       # water in the coil: 3.8 m of 4.57 mm bore (approx.)
+        if n == "WATER":                                       # water in the coil (groups/water.py: length, bore)
             m = coil_water_kg()
             m_tot += m
             mc += m * np.array(parts["cooling_coil"]["c"])
@@ -246,7 +246,10 @@ def body(parts: dict, names: list[str], g: dict) -> tuple[float, np.ndarray]:
     return m_tot, (mc / m_tot if m_tot else mc)
 
 
-def coil_water_kg(length_m: float = 3.8, bore_mm: float = 4.57) -> float:
+def coil_water_kg(length_m: float = 3.56, bore_mm: float = 4.83) -> float:
+    """Water in the coil: 3.56 m of 1/4 in. x 0.030 in. wall copper (bore 4.83 mm), from groups/water.py's route
+    (water.py --check prints the length). The under-deck fittings, flow switch and hoses are clamped to the deck
+    (BOM G50f), so their weight and the hoses' pull go into the deck, not into the coil."""
     return math.pi / 4 * (bore_mm / 1000) ** 2 * length_m * 1000.0
 
 
@@ -380,15 +383,15 @@ def analyse(mp: dict) -> dict:
                           v_faces_N=[round(float(x), 1) for x in faces], locator_N=[round(float(x), 1) for x in loc],
                           fixture=st.get("fixture", ""), vacuum=bool(st.get("vacuum"))))
     res["steps"] = table
-    gv = next(t for t in table if t["step"] == 10)
+    gv = next(t for t in table if t["title"].startswith("Valve rest out"))
     check("old round cradles would let the gate valve roll the cross (Sterling's 2:21 note)",
           gv["rolls_on_old"],
-          f"step 10: roll moment {gv['roll_Nm']:.1f} N m against {gv['friction_old_Nm']:.1f} N m of friction "
+          f"step {gv['step']}: roll moment {gv['roll_Nm']:.1f} N m against {gv['friction_old_Nm']:.1f} N m of friction "
           f"(mu {MU}), {abs(gv['roll_Nm']) / gv['friction_old_Nm']:.1f} times over")
     check("new supports: every V-groove face stays pressed at every build step (no lift-off)", worst_face > 0,
           f"lowest face load {worst_face:.1f} N, at the leak check with the bellows pulling {thrust:.0f} N down")
     # how much more pull the exhaust could take before stand A's faces unload (leak-check step)
-    lc = next(t for t in table if t["step"] == 16)
+    lc = next(t for t in table if t["title"].startswith("Leak check"))
     m_lc, cg_lc = lc["mass_kg"], np.array(lc["cg_mm"])
     def liftoff(hold):
         lo, hi = 0.0, 5000.0
@@ -582,7 +585,7 @@ def figure(res: dict, path: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    steps = [t for t in res["steps"] if t["step"] <= 15]
+    steps = [t for t in res["steps"] if not t["vacuum"]]
     lab = [f"{t['step']}" for t in steps]
     roll = [abs(t["roll_Nm"]) for t in steps]
     fric = [t["friction_old_Nm"] for t in steps]
@@ -590,7 +593,7 @@ def figure(res: dict, path: Path) -> None:
     x = np.arange(len(steps))
     ax.bar(x, roll, color="#9aa6b2", width=0.62)
     ax.plot(x, fric, color="#d1495b", lw=5, drawstyle="steps-mid")
-    k = next(i for i, t in enumerate(steps) if t["step"] == 10)
+    k = next(i for i, t in enumerate(steps) if t["title"].startswith("Valve rest out"))
     ratio = roll[k] / fric[k]
     ax.text(k - 1.4, max(roll) + 0.5, f"gate valve on: {roll[k]:.1f} N m", fontsize=30, va="bottom", color="#222")
     ax.set_ylim(0, max(roll) + 2.6)

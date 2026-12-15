@@ -359,7 +359,7 @@ class Supervisor:
         t = self._now()
         ins, outs = s["in"], s["out"]
         for key, code in (("estop_ok", Code.ESTOP), ("exhaust_ok", Code.EXHAUST_LOST), ("gas_ok", Code.GAS_ALARM),
-                          ("overtemp_ok", Code.OVERTEMP_TRIP)):
+                          ("overtemp_ok", Code.OVERTEMP_TRIP), ("cooling_ok", Code.COOLING_LOST)):
             if not ins[key]:
                 raise Fault(code, f"{key} is false", t)
         if self.state in TUBE_CLOSED_STATES and not ins["endcap_closed"]:

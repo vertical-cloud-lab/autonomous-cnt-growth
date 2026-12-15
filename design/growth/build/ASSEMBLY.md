@@ -57,8 +57,8 @@ Time: not estimated until a build has been timed.
 | H4 | Bolt sets, 1/4-28 x 1-3/8 in., Lesker HBS25028138 (pack of 25) | 1 | G66 |
 | G4 | Adapter, 4.5 in. CF to KF40 (tube inlet), Lesker F0450XQF40 | 1 | G13 |
 | G5 | Adapter, 4.5 in. CF to KF40 (exhaust), Lesker F0450XQF40 | 1 | G21 |
-| B13 | Cooling coil, 1/4 in. soft copper, 10 ft | 2 | G50 |
-| B14 | Cooling water flow switch | 1 | G51 |
+| B13 | Copper tube, 1/4 in. soft, 20 ft (one continuous coil) | 1 | G50 |
+| B14 | Flow switch, Gems FS-380, 0.15 gpm, brass, 3/8 NPT | 1 | G51 |
 | A7 | Carrier, fused quartz, 44 x 32 x 1.6 mm | 1 | G30 |
 | B15 | Si wafer, 100 mm (coupons 20 x 20 mm) | 1 | G31 |
 | G6 | Nipple, 4.5 in. CF to ISO63-K, 4.31 in., Lesker F0450XQF63 | 1 | G35 |
@@ -114,7 +114,7 @@ Time: not estimated until a build has been timed.
 | A3 | Deck plate, left, 870 x 600 x 1/2 in., 6061 (from 89155K137) | 1 | G71 |
 | A30 | Deck plate, right, 600 x 600 x 1/2 in., 6061, 150 mm stage hole (from 89155K46) | 1 | G71a |
 | A4 | Gas panel plate, 710 x 523 x 1/4 in., 6061 (from 89155K116) | 1 | G73 |
-| A5 | Cell stands, 2 x 4 in. 6061 blocks, cradle bored (pair, from 9008K68) | 1 | G60 |
+| A5 | Cell stands, 2 x 4 in. 6061 blocks, V-grooved (pair, from 9008K68) | 1 | G60 |
 | A6 | Furnace platform, 1/2 in. 6061, four counterbored M6 holes | 1 | G61 |
 | B70 | T-slot rail 30 mm, 717.5 mm (leg), tapped M8 one end (5537T902) | 6 | G70 |
 | B71 | T-slot rail 30 mm, 705.0 mm (5537T902) | 4 | G70a |
@@ -181,6 +181,25 @@ Time: not estimated until a build has been timed.
 | A49 | Stem clamp halves, 304 (from Accu-Glass 111301 bar) | 1 | G12m |
 | B105 | OFE copper, 16 AWG, 2 ft (Accu-Glass 111321) | 2 | G12n |
 | A50 | Mo radiation shields, 2 x 40 mm (from Thermo 010044.GH foil) | 1 | G12o |
+| A51 | Roll-locator posts, 2 x 1 in. 6061, 218 mm, M8 tapped through (pair, from G60c) | 1 | G60c |
+| H101 | M8 socket head jack screws, 18-8: 80 mm (2, through the stands), 50 mm (2, through the posts); with the posts' 4 M6 x 20 (G70i) | 4 | G60d |
+| H102 | M8 jam nut, thin (DIN 439), 18-8 | 4 | G60b |
+| A52 | Hold-down bar, 1/2 x 1 in. 6061, 152 mm | 1 | G60e |
+| A53 | Hold-down brackets, 1-1/2 in. 6061 angle, 30 mm (pair) | 1 | G60f |
+| H103 | Die spring, ISO 10243 light (green), 16 x 25 mm; with rods, nuts, washers and M6 x 16 | 2 | G60g |
+| H104 | M6 threaded rod, 18-8, cut to 217 mm | 1 | G60h |
+| H105 | M6 hex nut, 18-8 (91828A251) | 1 | G60i |
+| H106 | M6 washer and M6 x 16 button head, 18-8 | 1 | G60j |
+| B107 | Shim stock, 0.001 in. (0.025 mm), stainless | 1 | G60k |
+| A54 | Gate valve rest, 2 x 2 in. 6061, 235 mm (assembly fixture) | 1 | G60l |
+| B108 | Chiller, Laird NRC400, 400 W | 1 | G57 |
+| G45 | CPC PLCD hose-end coupling, 3/8 in. barb | 2 | G57a |
+| G46 | Compression adapter, 1/4 in. tube x 1/4 NPT male (50915K315) | 2 | G50a |
+| G47 | Reducing coupling, 1/4 x 3/8 NPT female, brass | 1 | G50b |
+| G48 | Silicone sleeve, 1/4 in. ID, 30 mm | 1 | G50c |
+| G49 | Hose barb, brass, 3/8 in. hose | 2 | G50d |
+| G50 | PVC hose, 3/8 in. ID x 5/8 in. OD, with clamps | 1 | G50e |
+| G51 | Cushioned loop clamp, 3/4 in., screwed under the deck | 3 | G50f |
 
 Parts cards with a picture of each part come with the vendor drawings; for now the BOM ([`../bom.csv`](../bom.csv)) carries the part numbers and links.
 
@@ -210,11 +229,11 @@ Lower the two shelf plates over the legs (notches at the legs, seam over the cro
 
 ![Step 3](img/step03.png)
 
-**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B106 x0, B1 x1, B6 x1, B3 x1, H80 x1
+**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B106 x0, B1 x1, B6 x1, B3 x1, H80 x1, B108 x1
 
 **Tools:** 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 2.5 mm hex key (M4 button head), 2.5 mm hex key (M4 button head)
 
-Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.
+Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10. Set the chiller on the shelf left of the heater supply, display to the front, couplings to the back.
 
 - [ ] **Check:** Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ
 - [ ] **Check:** Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg
@@ -246,25 +265,28 @@ Slide 3 T-nuts into the back slot of each 480 mm post from its top end. Bolt eac
 
 ![Step 6](img/step06.png)
 
-**Parts:** A5 x1, H75 x1, A6 x1, H76 x0, B75 x4
+**Parts:** A5 x1, H75 x1, A6 x1, H76 x0, B75 x4, A51 x1, H101 x4, H102 x4
 
 **Tools:** 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key (M6 button head in its counterbore), 4 mm hex key (M6 button head in its counterbore), 4 mm hex key (M6 button head in its counterbore), 4 mm hex key (M6 button head in its counterbore)
 
-Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Lay the furnace platform on the deck over its four tapped holes and screw it down (4 M6 x 20, heads in the counterbores). Set a shim on the platform under each of the furnace's four feet (positions marked from the furnace).
+Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Lay the furnace platform on the deck over its four tapped holes and screw it down (4 M6 x 20, heads in the counterbores). Set a shim on the platform under each of the furnace's four feet (positions marked from the furnace). Screw the two roll-locator posts down beside the stage hole (4 M6 x 20 up through the deck). Thread an M8 jam nut onto each jack screw and run the screws into the stands and the posts, backed well off.
 
 - [ ] **Check:** Cradle bottoms coplanar within 0.1 mm (straightedge)
 - [ ] **Check:** Shim thickness from the measured furnace: the tube axis must sit 300.0 mm above the deck top; the platform is 12.7 mm and MTI's axis 282.8 mm above the feet, so 4.5 mm nominal (0 to 9 mm available)
 
-## 7. Set the cross
+## 7. Set the cross in the V-grooves and set the locator
 
 ![Step 7](img/step07.png)
 
 **Parts:** B8 x1
 
-Lower the 6-way cross onto the stands, one arm pointing front (-Y) for the gate valve, one left (-X) for the tube.
+Lower the 6-way cross into the stands' V-grooves, one arm pointing front (-Y) for the gate valve, one left (-X) for the tube. Then run each of the four jack screws in until a 0.15 mm feeler just slides between its tip and the bottom port's flange, and lock its jam nut.
 
 - [ ] **Check:** Arms square to the deck edges
+- [ ] **Check:** Each jack screw: 0.15 mm feeler slides, 0.20 mm does not (TL-17)
+- [ ] **Check:** Pushed at a side flange, the cross neither rolls nor slides
 - Note: Wear clean gloves for every vacuum part from here on.
+- Note: The V-grooves hold the cross up and sideways; the jack screws stop it rolling or sliding, each with 0.15 mm of play so nothing is held twice (design/growth/analysis/supports.py).
 
 ## 8. Raise the stage into the bottom port
 
@@ -306,16 +328,19 @@ Bolt the viewport to the back (+Y) port and the zero-length reducer to the top p
 Bolt the KF40 adapters to the left (-X, tube inlet) and right (+X, exhaust) ports, new gaskets, 8 bolt sets each, heads on the cross side.
 
 
-## 11. Wind the cooling coil
+## 11. Bend the cooling coil and connect it to the chiller
 
 ![Step 11](img/step11.png)
 
-**Parts:** B13 x2, B14 x1
+**Parts:** B13 x1, B14 x1, G48 x1, G46 x2, G47 x1, G49 x2, G50 x1, G45 x2, G51 x3
 
-Wind two turns of soft copper tube on each of the five arms next to the body, clamp them, and fit the flow switch on the return.
+Bend one 1/4 in. copper tube in place: up through the left deck hole behind the cross, two turns on the left (inlet) arm, then the front, right and back arms, joined by quarter bends under them, then up behind the back arm to two and a half turns on the top arm, and down through the right deck hole. Pull each turn tight and clamp it. Slide a silicone sleeve over the tube at each deck hole. Under the deck: a compression adapter on each tail; on the return, the reducing coupling and the flow switch, arrow down; a hose barb on each; hoses to the chiller's couplings (supply to its outlet). Clamp both adapters and the flow switch to the deck's underside with the loop clamps, so the hoses pull on the deck, not on the coil.
 
-- [ ] **Check:** Water in at the bottom arm, out at the top; the flow switch trips when the water stops
-- Note: The coil is wound in place, so the replay does not sweep it.
+- [ ] **Check:** One continuous tube: no joints on the cross, no bend tighter than 15 mm radius
+- [ ] **Check:** Flow switch's arrow points with the flow (down, toward the chiller)
+- [ ] **Check:** Chiller running: the flow switch closes (continuity); chiller stopped: it opens
+- [ ] **Check:** No drips at any fitting after 10 min at 1 L/min
+- Note: Compression fittings: 1-1/4 turns past finger-tight for 1/4 in. tube (Swagelok's rule; check the maker's instructions for these brass fittings).
 
 ## 12. Place the first carrier
 
@@ -331,10 +356,12 @@ Slide a carrier with a coupon through the open front port and set it on the butt
 
 ![Step 13](img/step13.png)
 
-**Parts:** G6 x1, H5 x1, H6 x4, B16 x1
+**Parts:** G6 x1, H5 x1, H6 x4, B16 x1, A54 x1
 
-Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the ISO63 centering ring on its ISO-K face, offer up the gate valve and pull it on with 4 claw clamps, M8 into the valve's tapped face, tightened evenly.
+Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the ISO63 centering ring on its ISO-K face. Stand the valve rest on the deck under where the valve's body will be, offer the gate valve up so it sits on the rest, and pull it on with 4 claw clamps, M8 into the valve's tapped face, tightened evenly. Then take the rest out.
 
+- [ ] **Check:** Before the valve goes on: all four jack screws are set and locked (step 7). Without them the valve's 5 kg rolls the cross (13.6 N m against 3.8 N m of friction, supports.py)
+- [ ] **Check:** The rest comes out only after all four claws are tight
 - [ ] **Check:** Gate valve's sealing side faces the cell's vacuum per the valve manual
 - [ ] **Check:** Position indicators read 'closed' with no air
 
@@ -342,22 +369,25 @@ Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the
 
 ![Step 14](img/step14.png)
 
-**Parts:** G7 x1, H9 x1, H7 x1, B17 x1, B18 x1, G8 x1, G9 x1, B11 x1
+**Parts:** G7 x1, H9 x1, H7 x1, B17 x1, B18 x1, G8 x1, G9 x1, B11 x1, B107 x1
 
-Clamp the cell-side tube coupling to the inlet adapter. Lower the furnace onto the riser. Slide the tube through the furnace and the couplings until its end is 10 mm short of the carrier. Fit the inlet coupling and tee upstream, with a thermocouple through the tee.
+Clamp the cell-side tube coupling to the inlet adapter. Lower the furnace onto the riser. Slide the tube through the furnace and the couplings until its end is 10 mm short of the carrier. Before tightening the cell-side O-ring nut, center the tube in the coupling's bore: feeler gauge at 12, 3, 6 and 9 o'clock, within 0.05 mm, trimming the furnace's foot shims with 0.001 in. shim stock (or sliding the furnace) to get there. Fit the inlet coupling and tee upstream, with a thermocouple through the tee.
 
 - [ ] **Check:** Tube end 10 mm from the carrier edge (model; measure through the viewport)
 - [ ] **Check:** O-ring coupling at least 80 mm from the furnace body
+- [ ] **Check:** Tube centered in the cell-side coupling within 0.05 mm before its nut is tightened (supports.py: 0.45 mm off-center would bend it to its 6.8 MPa allowable)
+- [ ] **Check:** Only tubes of 25.0 to 25.4 mm OD (calipers, TL-18)
 - Note: Clean the tube with isopropanol and lint-free wipes before it goes in; hand-tighten the O-ring couplings only.
 
 ## 15. Fit the exhaust
 
 ![Step 15](img/step15.png)
 
-**Parts:** G10 x1, B19 x1, G22 x1, B35 x1, B22 x1, B36 x1, G12 x1, G13 x1, G12 x1, G21 x1, B20 x1, B21 x1, G12 x1, G20 x1, G11 x1, H9 x8, H7 x8, H10 x4, H11 x4, H12 x1, H13 x1
+**Parts:** A52 x1, A53 x1, H103 x2, H104 x1, H105 x1, H106 x1, G10 x1, B19 x1, G22 x1, B35 x1, B22 x1, B36 x1, G12 x1, G13 x1, G12 x1, G21 x1, B20 x1, B21 x1, G12 x1, G20 x1, G11 x1, H9 x8, H7 x8, H10 x4, H11 x4, H12 x1, H13 x1
 
-Clamp the KF40 6-way to the exhaust adapter. On its ports: the gauge on top, the blank underneath, the hygrometer's NW40 flange in front with the DMT153 (copper ring, 25 N m on its 30 mm hex), the vent branch behind (reducer, vent valve side port first, reducer, check valve pointing down) and the angle valve on the +X port with its axial port down. Under the angle valve fit a reducer, feed the 24 in. bellows down through the deck hole and clamp it to the KF25-to-KF16 reducer on the pump inlet. Every KF joint gets a centering ring and a clamp, wing nuts finger tight.
+First fit the spring hold-down on the inlet stand: the two brackets on stand A's sides (2 M6 x 16 each), the bar across the top of the inlet flange pair, a rod through each end of the bar, and under each bracket a spring, washer, nut and jam nut; compress each spring to 18 mm (100 N). Then: Clamp the KF40 6-way to the exhaust adapter. On its ports: the gauge on top, the blank underneath, the hygrometer's NW40 flange in front with the DMT153 (copper ring, 25 N m on its 30 mm hex), the vent branch behind (reducer, vent valve side port first, reducer, check valve pointing down) and the angle valve on the +X port with its axial port down. Under the angle valve fit a reducer, feed the 24 in. bellows down through the deck hole and clamp it to the KF25-to-KF16 reducer on the pump inlet. Every KF joint gets a centering ring and a clamp, wing nuts finger tight.
 
+- [ ] **Check:** Hold-down springs at 18 mm (100 N each) before the first pump-down: the pumped bellows pulls 77 N, enough to lift the inlet stand's V without it (supports.py)
 - [ ] **Check:** Angle valve's arrow points toward the pump
 - [ ] **Check:** Vent check valve points away from the cell (flow down)
 - [ ] **Check:** Bellows bends no tighter than 51 mm radius (66 mm in the model) and is not twisted

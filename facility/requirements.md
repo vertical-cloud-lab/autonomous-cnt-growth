@@ -77,11 +77,13 @@ a room which cannot take 750 cfm of exhaust is a weak proposal.
 
 ### Water and cooling
 
-The growth module's reaction cell is water-cooled (copper coil G50 on the cross, flow switch G51 into
-the heater interlock), but no BOM has a chiller yet (integration, issue 9: interface IF-13 in
-[`docs/interfaces.md`](../docs/interfaces.md)). Either a small recirculating chiller goes into the growth
-BOM, self-contained and needing only a circuit, or building process water supplies it, with a supply and
-return and the flow switch into the safety controller (REQ-912).
+The growth module's reaction cell is water-cooled: one copper coil on the cross (G50), a small recirculating
+chiller on the instrument's bench shelf (G57, Laird NRC400, 400 W at 20 C), and a flow switch (G51) into the heater
+interlock (REQ-912, fault F22). It is self-contained and needs only a 120 V circuit (4.85 A maximum) and room for
+about 0.4 kW of heat. Building process water is the alternative, if the room has it: a supply and a return near the
+instrument at 15 to 25 C, at least 1.5 bar between them, and a drain (interface IF-13 in
+[`docs/interfaces.md`](../docs/interfaces.md); questions for Facilities in
+[`design/lab-layout/site-requirements.md`](../design/lab-layout/site-requirements.md)).
 
 ### Fire protection
 

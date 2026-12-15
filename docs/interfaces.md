@@ -33,7 +33,7 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing | control |
 | IF-11b | In-situ height stream in the run record | pass | |
 | IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation | safety |
-| IF-13 | Cooling water for the cell | **open**: no chiller in any BOM (not scripted) | growth and facility |
+| IF-13 | Cooling water for the cell | **proposed** (agent, issue 84): chiller G57 on the bench shelf, one continuous coil G50, flow switch G51 into `cooling_ok` (F22); building water stays the Facilities alternative (checked by `design/growth/analysis/cooling.py` and `groups/water.py`) | growth and facility |
 | IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open** | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
@@ -204,11 +204,25 @@ the exhaust adapter and tee 0.20 L, the top nipple 0.10 L (hand estimate from th
 parameters). The purge takes about 23 % longer than the safety calculation says; the safety task re-runs
 it with the growth volume (and the interim rule of at least 5 volumes, DEC-607, stays).
 
-### IF-13 Cooling water (not scripted)
+### IF-13 Cooling water (proposed, issue 84)
 
-The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips on `cooling_ok`, but
-no BOM has a chiller and the facility file assumed one came with "the growth task's furnace package".
-**Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
+The cell is water-cooled and the safety matrix trips the heater on `cooling_ok`. Sterling's note on the v4 video
+(2:15) was that the coil was not connected to anything; the growth model now draws the whole circuit
+(`design/growth/cad/groups/water.py`, sized in `design/growth/analysis/cooling.py`):
+
+- **Coil (G50):** one 1/4 in. soft copper tube, 3.56 m, up through the deck behind the cross, two turns on each side
+  arm (inlet arm first, next to the quartz tube's O-ring coupling, RISK-312), two and a half on the top arm, back down
+  through the deck.
+- **Chiller (G57):** Laird NRC400, 400 W at 20 C, on the bench shelf; its pump gives 1 L/min at 0.88 bar against a
+  circuit drop of 0.22 to 0.33 bar. Design load 235 W at 950 C (coupled heat-flow model, scaled); the S5 hand bound
+  (628 W) would only run the loop warmer. Change trigger: POC-302 measures more than 300 W into the water.
+- **Flow switch (G51):** Gems FS-380, 0.15 gpm (0.57 L/min), on the return under the deck, into the safety
+  controller as `cooling_ok` (IO-32); fault F22 COOLING_LOST in `control/faults.csv`, tested in
+  `control/tests/test_faults.py`.
+- **Facility:** one 120 V circuit for the chiller and about 0.4 kW of heat into the room, or building process water
+  instead (`design/lab-layout/site-requirements.md`).
+
+**Owner:** growth (agent-proposed; Rob and Sterling confirm the chiller against building water).
 
 ### IF-14 Gas set and probe mount (not scripted)
 

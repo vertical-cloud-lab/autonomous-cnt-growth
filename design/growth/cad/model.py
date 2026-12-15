@@ -121,7 +121,7 @@ class Params:
 
 # g/cm^3 for the mass table
 DENSITY = {"fused quartz": 2.2, "stainless 304": 8.0, "silicon": 2.33, "aluminum 6061": 2.70,
-           "copper": 8.96, "molybdenum": 10.2}
+           "copper": 8.96, "molybdenum": 10.2, "brass": 8.5, "PVC, clear": 1.25}
 TRANSPARENT = {"preheat_tube", "viewport_glass", "carrier"}
 LIB = Path(__file__).resolve().parents[3] / "cad" / "library"
 # stage parts (stage.py names) -> (this model's name, growth BOM line); stage.py's own BOM tags map to G11 and G12 rows
@@ -309,6 +309,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P.update(load_group("frame").build(p, P, part, exhaust_info))   # groups/frame.py: frame, plates, stands, riser
     P.update(load_group("controls").build(p, P, part))    # groups/controls.py: enclosure, DIN rail, supplies
     P.update(load_group("gas").build(p, P, part))         # groups/gas.py: gas panel, run/vent block, feed (task 2)
+    P.update(load_group("water").build(p, P, part))       # groups/water.py: chiller, hoses, flow switch (v4 note 2:15)
 
     if envelopes:
         zf0 = zs0 + p.sub_t
