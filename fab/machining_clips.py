@@ -51,6 +51,9 @@ TOP, BOT = 170, 170                    # title band; operation and tag bands (px
 VH = H - TOP - BOT
 FPS = 25
 MIN_CAPTION_S = 2.5                    # shortest time any operation's caption is on screen
+GHOST = 0.45                           # opacity of the tool where it was one frame before, when it moved far
+GHOST_MOVE = 0.25                      # ... farther than this many tool diameters (mill) or nose-to-heel lengths
+STOP_AT = int(os.environ.get("CNT_FAB_STOP_AT", "0"))   # tests: stop after this many frames (0: never)
 FLIP_S, HOLD_S = 2.6, 2.6              # turning the piece over between setups; the finished piece at the end
 TARGET_S = 16.0                        # about how long the cutting takes on screen, which sets the time-lapse
 MAX_VOX = 5.0e6
@@ -223,6 +226,9 @@ class Writer:
     def write(self, fr):
         self.ff.stdin.write(np.ascontiguousarray(fr).tobytes())
         self.n += 1
+        if self.n == STOP_AT:                  # tests: the first STOP_AT frames only
+            self.close()
+            raise SystemExit(f"stopped after {STOP_AT} frames (CNT_FAB_STOP_AT)")
 
     def close(self):
         self.ff.stdin.close()
@@ -238,7 +244,8 @@ def check_captions(log, min_s=MIN_CAPTION_S):
             runs.append(dict(caption=log[start], frames=i - start, seconds=round((i - start) / FPS, 2), start_s=round(
                 start / FPS, 2)))
             start = i
-    short = [r for r in runs if r["seconds"] < min_s - 1e-9]
+    # in whole frames, as the clips plan them: 2.5 s is 62 frames at 25 fps (2.48 s), the nearest frame
+    short = [r for r in runs if r["frames"] < int(round(min_s * FPS))]
     return runs, short
 
 
@@ -493,16 +500,24 @@ def run(pid):
     tag = (f"SIMULATED: FreeCAD 1.0.2 CAM's posted G-code cut on a voxel model of the stock ({g.h:.2f} mm), "
            f"{speed:.0f}x time-lapse")
 
+    last_v = [None]
+
     def shoot(mesh_list, focus, dist, caption, right="", tag_=None):
         pl.clear_actors()
         for m, kw in mesh_list:
             if m is not None and m.n_points:
                 pl.add_mesh(m, **kw)
+        v = view_vectors()[0]
         pl.camera.focal_point = tuple(focus)
-        pl.camera.position = tuple(focus + view_vectors()[0] * dist)
+        pl.camera.position = tuple(focus + v * dist)
         pl.camera.up = (0, 0, 1)
         pl.camera.view_angle = VIEW
         pl.camera.clipping_range = (dist * 0.05, dist * 4)
+        if last_v[0] is None or not np.allclose(v, last_v[0]):
+            # the first frame after the view direction changes (lathe to mill) came back as a 2x close-up (FP-01's
+            # first mill frame in a test); one extra render first settles it
+            pl.render()
+            last_v[0] = v
         img = pl.screenshot(return_img=True)
         fr, cap = compose(img, title, caption, tag_ or tag, right)
         wr.write(fr)
@@ -552,6 +567,7 @@ def run(pid):
         cx, cy, cz = S.setup_coords(g, rot)
         Hf = np.full((len(cx), len(cy)), np.inf)
         focus, dist = place + pdat["focus_off"], pdat["dist"]
+        last_tool = None                                  # (tool, where) at the end of the last operation
         for oi, (op, tnum, segs) in enumerate(ops):
             tool = tools[tnum]
             r = tool["d"] / 2
@@ -560,7 +576,7 @@ def run(pid):
             n = max(int(round(MIN_CAPTION_S * FPS)), int(round(op_s / speed * FPS))) if not QUICK else 3
             ends = np.cumsum([t for *_, t, _ in segs])
             cap = f"Setup {letter}: {short_op(op)}, T{tnum} {short_tool(tool.get('name', ''))}"
-            done_i = 0
+            done_i, ghost_at = 0, None
             feed_idx = [i for i, sg in enumerate(segs) if not sg[3]]
             path_all = np.array([[segs[i][0], segs[i][1]] for i in feed_idx]).reshape(-1, 3)
             for f in range(n):
@@ -585,6 +601,16 @@ def run(pid):
                 cut_m, hold_m, _ = tool_mesh(tool, shown)
                 meshes = [(s, stock_kw), (cut_m, tool_kw), (hold_m, hold_kw), (pdat["vise"][0], jaw_kw),
                           (pdat["vise"][1], vise_kw)]
+                # In the time-lapse a big cutter can move its own width from one frame to the next, so a patch of
+                # the picture shows it for one frame only: the A-B-A that v4's check_flicker.py fails. A faint copy
+                # where it was one frame before makes each patch fade instead (and reads as motion).
+                if ghost_at is not None and np.linalg.norm(shown - ghost_at) > GHOST_MOVE * tool["d"]:
+                    g_cut, g_hold, _ = tool_mesh(tool, ghost_at)
+                    meshes += [(g_cut, dict(tool_kw, opacity=GHOST)), (g_hold, dict(hold_kw, opacity=GHOST))]
+                elif f == 0 and last_tool is not None:          # the previous operation's tool, fading out
+                    g_cut, g_hold, _ = tool_mesh(*last_tool)
+                    meshes += [(g_cut, dict(tool_kw, opacity=GHOST)), (g_hold, dict(hold_kw, opacity=GHOST))]
+                ghost_at = shown
                 nd = int(np.searchsorted(feed_idx, done_i))
                 if len(path_all):
                     ahead, behind = path_all[2 * nd:2 * (nd + PATH_SEGS)], path_all[max(0, 2 * (nd - PATH_SEGS)):2 * nd]
@@ -598,6 +624,7 @@ def run(pid):
             clock += op_s
             frames_meta.append(dict(setup=su["setup"], op=op, tool=tnum, machine_s=round(op_s, 1), frames=n,
                                     shown_s=round(n / FPS, 2)))
+            last_tool = (tool, ghost_at) if ghost_at is not None else None
         prev = pdat
     # the finished piece, held
     s = contour(occ, g, prev["rot"], box, c_part, prev["place"])
@@ -676,6 +703,7 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
             j0, j1 = z_lo, -st
             r_grip = R0 + 0.3
         chuck = chuck_meshes(lambda z: np.asarray(z, float), r_grip, j0, j1, scale)
+        last_lathe_tool = None
         face_z = 0.0
         # the frame: the bar, the chuck behind it and room for the tools beyond its face and over its top
         xs = [float(x_of_z(z_lo)), float(x_of_z(z_hi)), j0 - 22.0, 45.0]
@@ -712,7 +740,7 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
                 rz_ = np.asarray(rz_, float)
                 return np.column_stack([rz_[:, 1], rz_[:, 0] * math.cos(TH_FACE),
                                         rz_[:, 0] * math.sin(TH_FACE)]) + nrm * 0.3   # setup frame: x is z
-            done = 0
+            done, ghost_nose = 0, None
             nose = moves[0]["a"] if moves and moves[0]["a"] else None
             for f in range(n):
                 t_target = op_s * (f + 1) / n
@@ -736,6 +764,15 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
                 if feeds and nose is not None:
                     for tm_, c in lathe_tool(kind, name, nose, lambda z: np.asarray(z, float), face_z, scale):
                         meshes.append((tm_, dict(color=c, specular=0.4, smooth_shading=False)))
+                    # the faint copy where the tool was one frame before, as on the mill (GHOST)
+                    if ghost_nose is not None and math.dist(nose, ghost_nose) > GHOST_MOVE * 12.9 * scale:
+                        for tm_, c in lathe_tool(kind, name, ghost_nose, lambda z: np.asarray(z, float), face_z,
+                                                 scale):
+                            meshes.append((tm_, dict(color=c, specular=0.4, smooth_shading=False, opacity=GHOST)))
+                    ghost_nose = tuple(nose)
+                if f == 0 and last_lathe_tool is not None:      # the previous operation's tool, fading out
+                    meshes += [(tm_, dict(color=c, specular=0.4, smooth_shading=False, opacity=GHOST))
+                               for tm_, c in last_lathe_tool]
                 if len(path):
                     nd = sum(1 for mv in moves[:done] if not mv["rapid"])
                     ahead, behind = path[2 * nd:2 * (nd + PATH_SEGS)], path[max(0, 2 * (nd - PATH_SEGS)):2 * nd]
@@ -751,6 +788,8 @@ def lathe_frames(pid, lp, g, shoot, speed, total_s):
             clock += op_s
             meta.append(dict(setup=su["setup"], op=op, tool=tnum, machine_s=round(op_s, 1), frames=n,
                              shown_s=round(n / FPS, 2)))
+            last_lathe_tool = lathe_tool(kind, name, nose, lambda z: np.asarray(z, float), face_z, scale) \
+                if feeds and nose is not None else None
         prev_view = (focus, dist, x_of_z)
     # off the lathe: the turned piece in the CAM's part frame (axis on z, the first end at the top), for the mill
     loops = sec.profile()

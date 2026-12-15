@@ -1,0 +1,13 @@
+{
+ "video": "growth-furnace.mp4",
+ "fps": 25.0,
+ "frames": 105,
+ "moving": 28,
+ "holds": {
+  "1": 28
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}

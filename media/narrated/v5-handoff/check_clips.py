@@ -73,9 +73,11 @@ def main() -> int:
         print(f"{c.name}: {r['frames']} frames at {r['fps']:g} fps; check_frames rc {r['check_frames']['rc']}"
               f" {r['check_frames']['fails'] or ''}; check_flicker rc {r['check_flicker']['rc']}"
               f" {r['check_flicker']['summary']}")
-    for v in old.values():                 # paths relative to the repo, so the record reads the same anywhere
-        v["clip"] = str(Path(v["clip"]).resolve().relative_to(HERE.parents[2])) if Path(v["clip"]).is_absolute() \
-            and HERE.parents[2] in Path(v["clip"]).resolve().parents else v["clip"]
+    for v in old.values():                 # paths relative to the repo, so the record reads the same anywhere;
+        p = Path(v["clip"])                # a clip rendered outside it (fab's scratch folder) by its name only
+        if p.is_absolute():
+            v["clip"] = str(p.resolve().relative_to(HERE.parents[2])) if HERE.parents[2] in p.resolve().parents \
+                else f"(scratch) {p.name}"
     summary.write_text(json.dumps(old, indent=1) + "\n")
     print("PASS" if not bad else f"FAIL ({bad} clips)")
     return 1 if bad else 0

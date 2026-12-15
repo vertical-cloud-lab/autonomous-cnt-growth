@@ -1,0 +1,14 @@
+{
+ "video": "control-safety-cabinets.mp4",
+ "fps": 25.0,
+ "frames": 210,
+ "moving": 10,
+ "holds": {
+  "1": 9,
+  "15": 1
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}

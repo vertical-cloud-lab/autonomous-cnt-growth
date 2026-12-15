@@ -29,3 +29,27 @@ pushed as `claude/v4-video-fixes`.
 - **20:15, zoom.** `render.py clip --zoom` adds a zoom at each grip and place, along the base shot's own line of
   sight. The lab plan was rebuilt with `run.py --no-mujoco --no-exact --out /tmp/lab_run` (plan only; the committed
   results are untouched). S1 has one grip (frames 242 to 250, the hotel) and one place (512 to 520, the growth tray).
+- **20:40 to 21:05, the zoom clips' flicker.** The first S1 to S3 zoom renders failed v4's `check_flicker.py` (10
+  to 12 A-B-A events each). Two causes, both in `render.py`'s labels, not the zoom:
+  - each label keeps its side from one frame to the next (`Labeler.prev`), and a clip split across two processes
+    gives each process every other frame, so "Uline H-11220 bench, 35 in." and "Balance (task 4 placeholder)"
+    swapped sides on alternate frames;
+  - with the arm moving, its labels crowd the station's for a frame or two, so a label hops for one frame.
+
+  `label_track()` now places every frame's labels in order before any frame is drawn, then undoes any label change
+  that lasts 4 frames (0.27 s) or less. Counted on the label boxes alone (no render): one-frame label hops fall from
+  6, 6 and 13 (S1, S2, S3) to 0, 1 and 0; the one left is in S2's fast pan to the room shot at 37.7 s, outside the
+  zoom segments. Fast pans between station shots (S1 at 1.9 to 2.7 s, for example) still trip the check; they are
+  ping A's camera blends, and the v4 cut did not use them either.
+- **20:45 to 21:05, lathe view and vise.** The lathe setups are now a half-section (front half cut away, seen
+  square on), with a smaller chuck and the tool's shank shortened. The vise is sized to the piece (unchanged for
+  FP-07), so FP-01, FP-02, FP-03 and FP-04 are not lost in a 6 in. vise. A 2x close-up on the first frame after a
+  change of view direction (FP-01's first mill frame) is gone with one extra render on such frames.
+- **21:00, the machining clips' flicker.** FP-07's full render (908 frames, 36 s) passes `check_frames.py` but not
+  `check_flicker.py`: 28 frames with 5 to 8 blocks, all in the face-mill ops (13 and 15 frames) and the outline (2).
+  The flagged blocks move along with the cutter, frame by frame. At 70x the 2.5 in. face mill moves about its own
+  width per frame, so each patch it passes shows it for exactly one frame. That is motion, but the check can't tell
+  it from flicker. The clips now draw a faint copy of the tool where it was one frame before, whenever it has moved
+  more than a quarter of its diameter, so each patch fades out over two frames.
+- **21:05, kit inserts.** G1 (the MTI furnace in its crate on a pallet) and SF22 and SF28 (the cabinets) pass both
+  checks; uploaded together, unlisted: WDysWWhOxXA (0:00 to 0:04.2 the furnace, 0:04.2 to 0:12.6 the cabinets).

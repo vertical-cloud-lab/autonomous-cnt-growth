@@ -38,5 +38,148 @@
    ]
   },
   "passed": true
+ },
+ "S1_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S1_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 643,
+  "seconds": 42.87,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S1_cad_zoom.mp4: 643 frames at 15 fps; 107 A-B-A pictures in 15 events, 14 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 503}"
+   ]
+  },
+  "passed": false
+ },
+ "S2_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S2_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 1004,
+  "seconds": 66.93,
+  "check_frames": {
+   "rc": 1,
+   "fails": [
+    "audio 66.933 s against picture 66.733 s",
+    "1001 frames decoded, 1004 planned"
+   ],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S2_cad_zoom.mp4: 1004 frames at 15 fps; 501 A-B-A pictures in 11 events, 9 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 840, 2: 1}"
+   ]
+  },
+  "passed": false
+ },
+ "S3_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S3_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 952,
+  "seconds": 63.47,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S3_cad_zoom.mp4: 952 frames at 15 fps; 238 A-B-A pictures in 15 events, 12 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 796, 2: 1}"
+   ]
+  },
+  "passed": false
+ },
+ "FP-07.mp4": {
+  "clip": "(scratch) FP-07.mp4",
+  "fps": 25.0,
+  "frames": 908,
+  "seconds": 36.32,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "FP-07.mp4: 908 frames at 25 fps; 327 A-B-A pictures in 10 events, 2 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 318, 4: 1, 17: 1}"
+   ]
+  },
+  "passed": false
+ },
+ "growth-furnace.mp4": {
+  "clip": "media/parts-kit/out/v5/growth-furnace/growth-furnace.mp4",
+  "fps": 25.0,
+  "frames": 105,
+  "seconds": 4.2,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "growth-furnace.mp4: 105 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 28}"
+   ]
+  },
+  "passed": true
+ },
+ "control-safety-cabinets.mp4": {
+  "clip": "media/parts-kit/out/v5/control-safety-cabinets/control-safety-cabinets.mp4",
+  "fps": 25.0,
+  "frames": 210,
+  "seconds": 8.4,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "control-safety-cabinets.mp4: 210 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 9, 15: 1}"
+   ]
+  },
+  "passed": true
+ },
+ "kit-inserts.mp4": {
+  "clip": "media/parts-kit/out/v5/kit-inserts.mp4",
+  "fps": 25.0,
+  "frames": 315,
+  "seconds": 12.6,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "kit-inserts.mp4: 315 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 37, 12: 1, 15: 1}"
+   ]
+  },
+  "passed": true
  }
 }

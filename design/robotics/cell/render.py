@@ -348,6 +348,56 @@ class Labeler:
         return out
 
 
+LABEL_HOLD = 4     # frames (0.27 s at 15 fps): a label change that lasts this long or less is undone
+
+
+def label_track(ov, samples, frames, names, arm, cams, hold=LABEL_HOLD):
+    """Every frame's label boxes for a whole clip, placed in frame order and then steadied (issue 84).
+
+    Placing them all in order first means a clip rendered in parts matches one rendered whole: each label keeps its
+    side from one frame to the next (Labeler.prev), so the processes of a split render, each seeing every n-th
+    frame, used to put labels on alternate sides on alternate frames. Then, per label, any change that lasts `hold`
+    frames or fewer (a hop to another place beside its anchor, a brief drop-out or a brief appearance) is undone: the
+    label stays as it was until a change lasts longer. The moving arm's labels crowd the station's for a frame or
+    two. Both were the A-B-A flicker that media/narrated/2026-12-13-v4/check_flicker.py fails. A held box may
+    overlap another for those few frames.
+    Returns [[(anchor, box, text)] per frame]."""
+    from PIL import Image, ImageDraw
+    draw = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    n = len(frames)
+    raw, anchors = [], []
+    for f in range(n):
+        items = labels_for(samples[frames[f]], names[f], arm, cams[f])
+        anchors.append({txt: a for (_, txt), a in zip(items, project([p for p, _ in items], cams[f]))})
+        raw.append(ov.lab.place(draw, items, cams[f]))
+    offs, size = {}, {}
+    for f, out in enumerate(raw):
+        for (u, v), box, txt in out:
+            offs.setdefault(txt, [None] * n)[f] = (round(box[0] - u, 2), round(box[1] - v, 2))
+            size[txt] = (box[2] - box[0], box[3] - box[1])
+    final = [list(out) for out in raw]
+    for txt, seq in offs.items():
+        cur, f = None, 0
+        while f < n:
+            g = f
+            while g + 1 < n and seq[g + 1] == seq[f]:
+                g += 1
+            if f == 0 or g == n - 1 or g - f + 1 > hold:
+                cur = seq[f]                      # a steady place (or a steady absence): taken as it is
+            elif seq[f] != cur:
+                for k in range(f, g + 1):         # a brief one: the label stays as it was (where it was, or hidden)
+                    final[k] = [it for it in final[k] if it[2] != txt]
+                    a = anchors[k].get(txt)
+                    if cur is None or a is None or not (8 < a[0] < W - 8 and 8 < a[1] < SH - 8):
+                        continue
+                    box = (a[0] + cur[0], a[1] + cur[1], a[0] + cur[0] + size[txt][0], a[1] + cur[1] + size[txt][1])
+                    if box[0] < 10 or box[2] > W - 10 or box[1] < 10 or box[3] > SH - 10:
+                        continue
+                    final[k].append((a, box, txt))
+            f = g + 1
+    return final
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Overlay
 # ---------------------------------------------------------------------------------------------------------------
@@ -369,14 +419,15 @@ class Overlay:
             text = text[:-1]
         return text.rstrip(" ,;:") + "..."
 
-    def compose(self, scene, title, step, tag, clock, labels, shot):
+    def compose(self, scene, title, step, tag, clock, labels, shot, placed=None):
+        """placed: the labels' boxes from label_track (a whole clip's labels, steadied); else placed here"""
         from PIL import Image, ImageDraw
         im = Image.new("RGB", (W, H), (255, 255, 255))
         sc = Image.fromarray(np.asarray(scene)[:, :, :3])
         if sc.size != (W, SH):
             sc = sc.resize((W, SH))
         dr0 = ImageDraw.Draw(sc, "RGBA")
-        for (u, v), box, txt in self.lab.place(dr0, labels, shot):
+        for (u, v), box, txt in (placed if placed is not None else self.lab.place(dr0, labels, shot)):
             cx = min(max(u, box[0]), box[2])
             cy = box[1] if v < box[1] else (box[3] if v > box[3] else (box[1] + box[3]) / 2)
             dr0.line((u, v, cx, cy), fill=(25, 25, 25, 255), width=4)
@@ -700,22 +751,14 @@ def render_clip(kind, seq, part=(0, 1), only=None, zoom=False):
     if only is not None:
         todo = [f for f in todo if f in only]
     t0 = time.time()
-    from PIL import Image, ImageDraw
-    # Each label keeps its side from one frame to the next (Labeler.prev), so the labels are placed on every frame
-    # before each one this process draws: a clip rendered in parts then matches one rendered whole. Without this,
-    # the processes of a split render (each seeing every n-th frame) put a label on alternate sides on alternate
-    # frames, the A-B-A flicker that media/narrated/2026-12-13-v4/check_flicker.py fails (issue 84).
-    warm, mine, last = ImageDraw.Draw(Image.new("RGB", (8, 8))), set(todo), 0
+    from PIL import Image
+    placed = label_track(ov, samples, frames, names, arm, cams)
     for c, f in enumerate(todo):
-        for g in range(last, f):
-            if g not in mine:
-                ov.lab.place(warm, labels_for(samples[frames[g]], names[g], arm, cams[g]), cams[g])
-        last = f + 1
         s = samples[frames[f]]
         img = sc.frame(s, cams[f])
         sp = SPEED.get(s.phase, 1.0)
         clock = f"t = {s.t - samples[frames[0]].t:5.1f} s" + (f", {sp:g}× speed" if sp != 1 else "")
-        fr = ov.compose(img, title, step_text(s), tag, clock, labels_for(s, names[f], arm, cams[f]), cams[f])
+        fr = ov.compose(img, title, step_text(s), tag, clock, None, cams[f], placed=placed[f])
         Image.fromarray(fr).save(outd / f"{f:05d}.jpg", quality=92)
         if c % 50 == 0:
             print(f"{seq} {kind} part {k0}/{n}: {c + 1}/{len(todo)} frames ({time.time() - t0:.0f} s)", flush=True)
