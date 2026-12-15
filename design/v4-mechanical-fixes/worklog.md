@@ -71,3 +71,14 @@ assembly check still running on the runner. The retry started at 22:10, picked t
   the first attempt ran with vendor CAD off failed on the DAQ's screws, which pass with vendor CAD on; the committed
   `check_assembly.txt` (vendor CAD on) had one failure before this branch, the limit controllers against the
   controls box. Neither is in the parts this branch changed.
+- **23:17, second full render done:** 6,351 frames, 254.0 s, 52 of 52 steps on target. Three moves still fail the
+  flicker check (steps 25, 26 and 44; up to 16 blocks): the same judder, smaller. Rather than a third 45-minute
+  render, `cut_clips.py` now finds each failing move (check_flicker's events, widened to the run of frames whose
+  picture band changes by more than 2 gray levels per frame) and replaces it with a 0.6 s dissolve in the cut
+  clips, and leaves it out of the v5 shot list. All three cut clips pass (the 2:15 clip: 31.7 s to 25.2 s); the
+  full clip keeps the three moves, noted in V5-HANDOFF.md and the build-animations README. Commit b209ab8.
+- **23:19, ASSEMBLY.md's 19 step pictures re-rendered** at cc3cd6a (vendor CAD off); step 11 now shows the coil
+  connected to the chiller. Image manifest rewritten with the model's own sources. Commit 034afe3.
+- **23:29, uploads (unlisted, no notify):** full chamber clip fE42N5_IY8g (254.0 s, superseding AOsjXiKSUSM),
+  1:58 _LMD7ZcmKVo (39.0 s), 2:15 W5evawAcsYU (25.2 s), 2:21 Azjds4okdg4 (14.7 s); 4:26 was R8Ag-6mCAMs (14.0 s).
+  The first try failed: YouTube refuses titles over 100 characters (the chamber's was 103).
