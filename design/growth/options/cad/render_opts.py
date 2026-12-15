@@ -71,23 +71,41 @@ def frame(P: dict, cam, out: Path | None, title: str, labels: list, tag: str, hi
     pl.camera_position = cam
     pl.camera.view_angle = 30.0
     img = pl.screenshot(return_img=True)
-    # project anchors to pixels
-    pts = []
-    ren = pl.renderer
+    pts = project(pl, [a for _, a, _ in labels], size)
+    pl.close()
+    im = overlay(Image.fromarray(img), pts, title, labels, tag, subtitle, size)
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im.save(out)
+    return im
+
+
+def project(pl, anchors, size=(W, H)) -> list[tuple[float, float]]:
+    """Pixel positions of world points in the plotter's current view."""
     import vtk
     coord = vtk.vtkCoordinate()
     coord.SetCoordinateSystemToWorld()
-    for _, a, _ in labels:
+    pts = []
+    for a in anchors:
         coord.SetValue(*a)
-        x, y = coord.GetComputedDisplayValue(ren)
+        x, y = coord.GetComputedDisplayValue(pl.renderer)
         pts.append((x, size[1] - y))
-    pl.close()
-    im = Image.fromarray(img)
+    return pts
+
+
+def overlay(im: Image.Image, pts, title: str, labels: list, tag: str, subtitle: str | None = None,
+            size=(W, H), band: bool = False) -> Image.Image:
+    """Title (one sentence, two lines at most), optional subtitle, direct labels with leaders, gray tag.
+    band: a white band behind the title, for clips where parts pass under it."""
+    if band:
+        im = im.convert("RGBA")
+        veil = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(veil).rectangle([0, 0, size[0], 236 if subtitle else 180], fill=(255, 255, 255, 225))
+        im = Image.alpha_composite(im, veil).convert("RGB")
     d = ImageDraw.Draw(im)
     ft = ImageFont.truetype(FONT_B, 60)
     fl = ImageFont.truetype(FONT, 46)
     fs = ImageFont.truetype(FONT, 30)
-    # title (one sentence, wrapped to two lines at most)
     words, lines, cur = title.split(), [], ""
     for w_ in words:
         t = (cur + " " + w_).strip()
@@ -108,17 +126,13 @@ def frame(P: dict, cam, out: Path | None, title: str, labels: list, tag: str, hi
         rows = text.split("\n")                       # a label may take two lines; one leader, one dot
         tw = max(d.textlength(r, font=fl) for r in rows)
         hgt = 58 * len(rows)
-        # leader from the text's nearest edge to the anchor
-        lx = tx if px < tx else tx + tw
+        lx = tx if px < tx else tx + tw               # leader from the text's nearest edge to the anchor
         d.line([(lx, ty + hgt / 2), (px, py)], fill="#555555", width=3)
         d.ellipse([px - 6, py - 6, px + 6, py + 6], fill="#d1495b")
         d.rectangle([tx - 8, ty - 4, tx + tw + 8, ty + hgt - 2], fill=(255, 255, 255))
         for i, r in enumerate(rows):
             d.text((tx, ty + 58 * i), r, font=fl, fill="#1a1a1a")
     d.text((40, size[1] - 50), tag, font=fs, fill="#8a8a8a")
-    if out is not None:
-        out.parent.mkdir(parents=True, exist_ok=True)
-        im.save(out)
     return im
 
 
@@ -147,28 +161,46 @@ def c_overview(out: Path):
           labels, tag_text(), hide=("deck",), opacity={"tube": 0.45})
 
 
-def c_closeup(out: Path):
+C_SECTION_CUT = ("furnace_growth_base", "furnace_growth_chamber_body", "furnace_growth_lid", "platform_growth",
+                 "shims_growth", "tube", "deck")
+
+
+def c_imaging_parts(x_cut: float = 0.0):
+    """Option C in the run position with the light path drawn: the camera's and backlight's telecentric bundles
+    (model_c's line-of-sight envelopes), and the growth furnace cut at x = x_cut (the far half kept)."""
     import model_c as M
-    P = M.build(M.P0, "run")
-    hide = tuple(k for k in P if k.startswith("furnace_growth_lid") or k.startswith("furnace_preheat") or k in
-                 ("deck", "x_arm", "y_arm", "x_arm_carriage", "y_arm_carriage", "x_arm_rod", "y_arm_rod"))
-    cam = [(-330.0, -520.0, 330.0), (0.0, 20.0, -10.0), (0, 0, 1)]
-    labels = [
-        ("Square quartz window section", (-30, -25, 22), (60, 250)),
-        ("15 mm coupon on its quartz carrier", (0, 0, -5.8), (1060, 250)),
-        ("Quartz sled with alumina post", (26, 0, 2), (1150, 400)),
-        ("Viewing slot through the furnace", (0, -130, -4), (80, 820)),
-        ("Lens looks in through the rear slot", (0, 190, 0), (1100, 820)),
-    ]
-    frame(P, cam, out, "The camera sees the coupon through a slot and a flat quartz window",
-          labels, tag_text(), hide=hide, opacity={"tube": 0.35, "furnace_growth_chamber_body": 1.0},
-          subtitle="Growth furnace's lid hidden; the slots are 24 x 16 mm, cut where the furnace's two halves meet")
+    P = M.build(M.P0, "run", envelopes=True)
+    for k, colr in (("camera_field", "#f28e2b"), ("backlight_field", "#f28e2b")):
+        P[k] = dict(P[k], bom="light path", color=colr, opacity=0.45)
+    def far(k):        # the outlet, valves and load lock sit behind the growth furnace in this view
+        sh = P[k]["shape"]
+        return (sh.val() if hasattr(sh, "val") else sh).BoundingBox().xmin > 250.0
+    hide = tuple(k for k in P if k.startswith("furnace_preheat") or k.startswith("x_arm") or k.startswith("y_arm") or k in (
+        "platform_preheat", "shims_preheat", "forest", "deck", "coupling_in", "inlet_cap") or far(k))
+    return P, hide, (C_SECTION_CUT, (-1, 0, 0), (x_cut, 0, 0))
+
+
+C_IMAGING_CAM = [(-1150.0, -330.0, 420.0), (0.0, 95.0, -40.0), (0, 0, 1)]
+C_IMAGING_LABELS = [
+    ("Camera", (0, 380, 10), (60, 300)),
+    ("Light path\nto the lens", (0, 160, 4), (330, 560)),
+    ("Flat quartz wall", (2, 25, 12), (560, 290)),
+    ("Coupon on its sled", (2, 0, -5.8), (640, 930)),
+    ("Slot through the\nfurnace wall", (2, -140, 0), (1380, 800)),
+    ("Backlight", (0, -205, 40), (1500, 300)),
+]
+
+
+def c_imaging(out: Path):
+    P, hide, cut = c_imaging_parts(0.0)
+    frame(P, C_IMAGING_CAM, out, "Option C's camera looks across the growth zone through two slots in the furnace",
+          C_IMAGING_LABELS, tag_text(), hide=hide, clip_box=cut, opacity={"tube": 0.45},
+          subtitle="Section at the coupon; slots 24 x 16 mm where the furnace halves meet")
 
 
 # ------------------------------------------------------------------------------------------------- option B frames
-def b_closeup(out: Path):
-    import model_b as M
-    P, info = M.build()
+def b_closeup_parts(M, P):
+    """The cell without its stands and exhaust cross, the parts cut at y = 0, the camera and the labels."""
     def keep(k):
         b = M.solid(P, k).BoundingBox()
         c2 = ((b.xmin + b.xmax) / 2) ** 2 + ((b.ymin + b.ymax) / 2) ** 2 + ((b.zmin + b.zmax) / 2) ** 2
@@ -187,6 +219,13 @@ def b_closeup(out: Path):
         ("Bottom heater, as today", (-12.7, 0, -26), (60, 860)),
         ("Its flange replaces\nthe top nipple", (58, 0, 112), (1420, 300)),
     ]
+    return near, cut, cam, labels
+
+
+def b_closeup(out: Path):
+    import model_b as M
+    P, info = M.build()
+    near, cut, cam, labels = b_closeup_parts(M, P)
     frame(near, cam, out, "Option B adds a second heater 8 mm above the coupon in today's cell",
           labels, tag_text(), clip_box=(cut, (0, -1, 0), (0, 0, 0)),
           subtitle="Cutaway: the near half of the cross and the robot-side gate valve are removed")
