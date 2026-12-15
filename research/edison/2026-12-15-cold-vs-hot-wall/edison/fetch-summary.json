@@ -1,0 +1,124 @@
+{
+  "fetched_at": "2026-12-15T04:43:09Z",
+  "tasks": [
+    {
+      "label": "q1-cold-vs-hot",
+      "task_id": "c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+      "dir": "q1-cold-vs-hot-c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpq1oy66mf.pkl",
+        "files/Cold_Hot_Wall_Evidence_Hierarchy",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 50,
+      "data_entries": 2,
+      "docs_found": 99,
+      "docs_cited": 24,
+      "redactions": 214
+    },
+    {
+      "label": "q2-cold-wall-success",
+      "task_id": "cbf6201b-d333-40e8-9d33-5d23252e2eb0",
+      "dir": "q2-cold-wall-success-cbf6201b-d333-40e8-9d33-5d23252e2eb0",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpadbpe_mx.pkl",
+        "files/Verified_Cold-Wall_CNT_Demonstrations",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 56,
+      "data_entries": 2,
+      "docs_found": 82,
+      "docs_cited": 14,
+      "redactions": 246
+    },
+    {
+      "label": "q3-insitu-hot-wall",
+      "task_id": "7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+      "dir": "q3-insitu-hot-wall-7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpykfckiw1.pkl",
+        "files/Hot-Wall_CNT_Growth_Metrology",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 70,
+      "data_entries": 2,
+      "docs_found": 91,
+      "docs_cited": 17,
+      "redactions": 518
+    },
+    {
+      "label": "q4-autonomous-precedents",
+      "task_id": "c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+      "dir": "q4-autonomous-precedents-c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmpypzzu0_g.pkl",
+        "files/Automated_CNT_Growth_Systems",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 62,
+      "data_entries": 2,
+      "docs_found": 62,
+      "docs_cited": 8,
+      "redactions": 402
+    },
+    {
+      "label": "q5-hybrid-options",
+      "task_id": "b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+      "dir": "q5-hybrid-options-b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+      "files": [
+        "answer.md",
+        "task.json",
+        "response.json",
+        "response.agent_state.json",
+        "agent_state_history.json",
+        "files.json",
+        "files/tmp2_j3t4lk.pkl",
+        "files/CNT_Reactor_Evidence_Comparison",
+        "references.json",
+        "redactions.json"
+      ],
+      "status": "success",
+      "has_successful_answer": true,
+      "history_states": 52,
+      "data_entries": 2,
+      "docs_found": 69,
+      "docs_cited": 8,
+      "redactions": 250
+    }
+  ]
+}

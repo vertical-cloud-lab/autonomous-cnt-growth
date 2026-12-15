@@ -14,12 +14,21 @@ The API key comes from EDISON_PLATFORM_API_KEY and is passed to the client expli
 is never printed or written. Edison output is untrusted data: it is saved, never acted on.
 Before anything is written, each payload is scrubbed of e-mail addresses, signed URLs and
 account fields (user, owner, permitted accessors); redactions.json lists the paths.
+
+After the fetch, files that hold verbatim full-text chunks or page images of the papers Edison
+read (the agent-state dumps and the PaperQA Docs pickle) are moved out of the repo to --raw-dir
+(default /tmp/edison-raw), because this repo is public and may not carry long passages of
+copyrighted papers; the pickles also hold e-mail addresses and exceed GitHub's 100 MB file
+limit. withheld.json lists each one with its size and sha256, and trajectory-steps.json keeps
+the trajectory's own steps (tool names, search arguments, the agent's text, and which papers and
+pages each tool result came from) without the papers' text.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -331,6 +340,105 @@ def fetch_one(c: EdisonClient, label: str, tid: str, out: Path) -> dict[str, Any
     return info
 
 
+RAW_NAMES = ("agent_state_history.json", "response.agent_state.json")
+CHUNK_HEAD_RE = re.compile(r"^## \d+\. (\S+) pages? ([^\n(]+?)\s*\(Context ID: ([^)]+)\)", re.MULTILINE)
+
+
+def sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def text_of(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(str(c.get("text", "")) for c in content if isinstance(c, dict) and c.get("type") == "text")
+    return ""
+
+
+def step_trace(history: list) -> list[dict[str, Any]]:
+    """The conversation in the last agent state, with tool results reduced to what they cite."""
+    last = None
+    for step in history or []:
+        tr = (step or {}).get("state", {}).get("transition", {}) if isinstance(step, dict) else {}
+        for key in ("next_agent_state", "agent_state"):
+            st = tr.get(key) if isinstance(tr, dict) else None
+            if isinstance(st, dict) and isinstance(st.get("messages"), list):
+                if last is None or len(st["messages"]) >= len(last):
+                    last = st["messages"]
+                break
+    trace = []
+    for i, m in enumerate(last or []):
+        if not isinstance(m, dict):
+            continue
+        role = m.get("role")
+        body = text_of(m.get("content"))
+        rec: dict[str, Any] = {"i": i, "role": role}
+        if role == "tool":
+            rec["tool_call_id"] = m.get("tool_call_id")
+            rec["chars"] = len(body)
+            rec["sha256"] = hashlib.sha256(body.encode()).hexdigest()
+            rec["cites"] = [{"doc": a, "pages": b.strip(), "context_id": c} for a, b, c in CHUNK_HEAD_RE.findall(body)]
+            if not rec["cites"]:  # short status messages (search hits, counts) carry no paper text
+                rec["text"] = body[:600]
+        else:
+            rec["text"] = body
+            images = [c for c in (m.get("content") or []) if isinstance(c, dict) and c.get("type") == "image_url"]
+            if images:
+                rec["images_omitted"] = len(images)
+        calls = m.get("tool_calls") or []
+        if calls:
+            rec["tool_calls"] = [
+                {"id": c.get("id"), "name": (c.get("function") or {}).get("name"),
+                 "arguments": (c.get("function") or {}).get("arguments")}
+                for c in calls if isinstance(c, dict)
+            ]
+        trace.append(rec)
+    return trace
+
+
+def withhold_raw(out: Path, raw_dir: Path) -> None:
+    """Move paper-text-bearing files out of the repo and record them (see the module docstring)."""
+    for d in sorted(x for x in out.iterdir() if x.is_dir() and x.name.startswith("q")):
+        rows: list[dict[str, Any]] = []
+        rdir = raw_dir / d.name
+        rdir.mkdir(parents=True, exist_ok=True)
+        resp = d / "response.json"
+        if resp.is_file():  # an agent_state small enough to stay inline still holds paper text
+            r = json.loads(resp.read_text())
+            if isinstance(r.get("agent_state"), (list, dict)):
+                (d / "response.agent_state.json").write_text(dumps(r["agent_state"]))
+                r["agent_state"] = {"$saved_separately": "response.agent_state.json"}
+                resp.write_text(dumps(r))
+        hist = d / "agent_state_history.json"
+        if hist.is_file():
+            (d / "trajectory-steps.json").write_text(dumps(step_trace(json.loads(hist.read_text())), indent=1))
+        cands = [d / n for n in RAW_NAMES] + sorted((d / "files").glob("*.pkl"))
+        for p in cands:
+            if not p.is_file():
+                continue
+            reason = (
+                "PaperQA Docs pickle: full-text chunks of the papers read, e-mail addresses, over GitHub's 100 MB limit"
+                if p.suffix == ".pkl"
+                else "agent messages hold verbatim full-text chunks and page images of copyrighted papers"
+            )
+            rows.append({"file": str(p.relative_to(d)), "bytes": p.stat().st_size, "sha256": sha256(p),
+                         "reason": reason, "kept_at": "not in this repo; re-fetch from Edison by task id"})
+            dest = rdir / p.relative_to(d)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(p), dest)
+        if rows:
+            old = json.loads((d / "withheld.json").read_text()) if (d / "withheld.json").is_file() else []
+            seen = {r["file"] for r in rows}
+            rows += [r for r in old if r["file"] not in seen]
+            (d / "withheld.json").write_text(dumps(rows, indent=2))
+            print(f"[{d.name[:28]}] withheld {len(rows)} file(s) to {raw_dir}", flush=True)
+
+
 def secret_scan(out: Path) -> None:
     """Fail loudly (without printing any value) if the key, a signed URL or an e-mail was written."""
     key = os.environ.get("EDISON_PLATFORM_API_KEY", "").encode()
@@ -452,14 +560,24 @@ def load_ids(out: Path) -> dict[str, str]:
     return json.loads((out / "task-ids.json").read_text())["tasks"]
 
 
-def cmd_fetch(out: Path) -> None:
+def cmd_fetch(out: Path, raw_dir: Path = Path("/tmp/edison-raw"), only_final: bool = False) -> None:
     c = make_client()
-    infos = [fetch_one(c, label, tid, out) for label, tid in load_ids(out).items()]
+    infos = []
+    for label, tid in load_ids(out).items():
+        if only_final and str(c.get_task(tid, lite=True).status).lower() not in FINAL:
+            print(f"[{label}] not final yet: skipped", flush=True)
+            continue
+        infos.append(fetch_one(c, label, tid, out))
+    old = json.loads((out / "fetch-summary.json").read_text()).get("tasks", []) if (out / "fetch-summary.json").is_file() else []
+    got = {i["label"] for i in infos}
+    infos += [i for i in old if i.get("label") not in got]
+    infos.sort(key=lambda i: i["label"])
     (out / "fetch-summary.json").write_text(dumps({"fetched_at": now(), "tasks": infos}, indent=2) + "\n")
+    withhold_raw(out, raw_dir)
     secret_scan(out)
 
 
-def cmd_wait(out: Path, max_wait_min: float, poll_s: float) -> None:
+def cmd_wait(out: Path, max_wait_min: float, poll_s: float, raw_dir: Path = Path("/tmp/edison-raw")) -> None:
     ids = load_ids(out)
     c = make_client()
     start = time.monotonic()
@@ -487,7 +605,7 @@ def cmd_wait(out: Path, max_wait_min: float, poll_s: float) -> None:
     (out / "wait-log.json").write_text(
         dumps({"ended_at": now(), "waited_min": round((time.monotonic() - start) / 60, 1), "status": status}, indent=2) + "\n"
     )
-    cmd_fetch(out)
+    cmd_fetch(out, raw_dir)
 
 
 def main() -> None:
@@ -496,6 +614,8 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--max-wait-min", type=float, default=45.0)
     ap.add_argument("--poll-s", type=float, default=240.0)
+    ap.add_argument("--raw-dir", type=Path, default=Path("/tmp/edison-raw"), help="where withheld raw files go")
+    ap.add_argument("--only-final", action="store_true", help="fetch: skip tasks that are still running")
     a = ap.parse_args()
     out = a.out.resolve()
     if a.cmd == "login":
@@ -503,9 +623,9 @@ def main() -> None:
     elif a.cmd == "submit":
         cmd_submit(out)
     elif a.cmd == "wait":
-        cmd_wait(out, a.max_wait_min, a.poll_s)
+        cmd_wait(out, a.max_wait_min, a.poll_s, a.raw_dir)
     else:
-        cmd_fetch(out)
+        cmd_fetch(out, a.raw_dir, a.only_final)
 
 
 if __name__ == "__main__":

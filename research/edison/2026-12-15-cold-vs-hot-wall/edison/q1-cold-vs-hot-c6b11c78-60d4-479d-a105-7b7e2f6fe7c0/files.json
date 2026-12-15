@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32437575,
+      "data_storage_id": "aef9fc50-7a86-4585-bece-2ed53a244b8a",
+      "operation": "create",
+      "actor_id": "c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:40:31.952637Z",
+      "data_storage": {
+        "name": "pqa:docs:c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "17414a8f67be",
+        "parent_id": null,
+        "dataset_id": "46da35dc-b798-4276-a3d4-59469976c5e9",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "aef9fc50-7a86-4585-bece-2ed53a244b8a",
+        "path": "17414a8f67be",
+        "created_at": "2026-12-15T04:40:31.851034Z",
+        "modified_at": "2026-12-15T04:40:36.015560Z",
+        "tags": null,
+        "file_path": "/tmp/tmpq1oy66mf.pkl",
+        "metadata": {
+          "size": 178420214
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32437551,
+      "data_storage_id": "54f1d3c7-1457-4a07-86d2-7ccc14bafd6c",
+      "operation": "create",
+      "actor_id": "c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:39:20.335694Z",
+      "data_storage": {
+        "name": "Cold–Hot Wall Evidence Hierarchy",
+        "description": "Direct and mechanistically relevant CNT-forest comparisons, with quantitative outcomes separated from unmatched cold-wall demonstrations. The caveat column identifies why none constitutes a fully controlled reactor-geometry comparison across all requested metrics.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "3b22edf2e562",
+        "parent_id": null,
+        "dataset_id": "64ab2a86-f4cc-4147-b0d5-caaae7854b21",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "54f1d3c7-1457-4a07-86d2-7ccc14bafd6c",
+        "path": "3b22edf2e562",
+        "created_at": "2026-12-15T04:39:20.264463Z",
+        "modified_at": "2026-12-15T04:39:20.264463Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+          "artifact_id": "6b842a03-eee1-406f-8886-c8328b4a37fc",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Cold–Hot Wall Evidence Hierarchy",
+          "artifact_caption": "Direct and mechanistically relevant CNT-forest comparisons, with quantitative outcomes separated from unmatched cold-wall demonstrations. The caveat column identifies why none constitutes a fully controlled reactor-geometry comparison across all requested metrics."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

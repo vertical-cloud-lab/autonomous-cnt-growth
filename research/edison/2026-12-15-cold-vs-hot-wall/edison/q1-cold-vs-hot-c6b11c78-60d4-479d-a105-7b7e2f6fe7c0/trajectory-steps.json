@@ -1,0 +1,1280 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests on 15 mm silicon coupons (Fe about 1 nm on Al2O3 about 10 nm; ethylene, hydrogen and argon near 1 atm; about 750 C at the substrate), measures forest height in situ by imaging, and loads samples with a robot. The current concept is a cold-wall cell (a 1 in. resistive button heater under the coupon, a tube furnace upstream as a gas preheater, and purged windows), while the PI's group grows its forests in a hot-wall quartz tube furnace and reports that cold-wall reactors gave them many problems. Question: what direct comparisons exist between cold-wall chemical vapor deposition reactors (only the substrate or a small stage heated: resistive button or stage heaters, Joule-heated suspended silicon platforms, laser or lamp heating, susceptors; walls near room temperature) and hot-wall tube furnaces for growing vertically aligned CNT forests from Fe/Al2O3 thin-film catalysts with ethylene or acetylene and hydrogen, in forest height, growth rate, areal density, alignment, defect level (Raman G/D or D/G ratio) and run-to-run reproducibility? Which failure modes are specific to cold-wall reactors: missing gas-phase thermal treatment of the precursor, vertical and lateral temperature gradients, soot, wall and window deposition, catalyst ripening and deactivation, sensitivity to water, oxygen and leaks, offsets between the heater thermocouple and the substrate surface, and buoyancy-driven recirculation? Give quantitative numbers and the key papers with DOIs.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_YfU9yEiFptRxR4awfkiLi4Kr",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\\\",\\\"rationale\\\":\\\"Direct evidence must be separated from nonmatched demonstrations.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Investigate mechanistic cold-wall failure modes, thermal/gas transport, contamination, sensing, and reproducibility with quantitative evidence.\\\",\\\"rationale\\\":\\\"The reactor design question requires distinguishing documented failures from plausible design risks.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Verify primary text and relevant figures, synthesize comparisons, caveats and practical implications; create evidence artifact.\\\",\\\"rationale\\\":\\\"Avoid spurious cross-study comparisons and substantiate numbers.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Call answer tool with cited final technical report.\\\",\\\"rationale\\\":\\\"Required to submit the final response.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_YfU9yEiFptRxR4awfkiLi4Kr",
+  "chars": 1392,
+  "sha256": "43dd6b37bb24a32d13a9cbaa1d64c8fc342a7e4f1993db15fe7d34153a5fba34",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Investigate mechanistic cold-wall failure modes, thermal/gas transport, contamination, sensing, and reproducibility with quantitative evid"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_szsXGp841vOemBrDbQn7pfb5",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vertically aligned carbon nanotube forests direct comparison cold wall hot wall reactor Fe alumina ethylene hydrogen growth\"}"
+   },
+   {
+    "id": "call_HuFODspydSGLqG8MxUdx8AR9",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall versus hot wall chemical vapor deposition vertically aligned carbon nanotubes acetylene Fe Al2O3 Raman forest\"}"
+   },
+   {
+    "id": "call_QDWpcq0UNW8xst4tiuSWjhTn",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall carbon nanotube forest growth gas phase thermal decomposition preheating ethylene heater furnace\"}"
+   },
+   {
+    "id": "call_zZU35r8HnCHPHXvoTE4p1xW0",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest Joule heated silicon cold wall reactor temperature gradient repeatability Fe alumina ethylene\"}"
+   },
+   {
+    "id": "call_WcZ9TD65zgkJmlBadzm97JM8",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"vertically aligned carbon nanotubes cold wall hot wall CVD reactor comparison growth rate density quality reproducibility\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_szsXGp841vOemBrDbQn7pfb5",
+  "chars": 10898,
+  "sha256": "4d8507e342ffce20cb08844b4e1a4eb57f8dde5910a42ed889857b229ff07e2b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofa pages 1-6', 'in2011reliablegrowthofa pages 6-9', 'in2011reliablegrowthofa pages 9-11', 'in2011reliablegrowthofa pages 11-16', 'in2011reliablegrowthofa pages 16-19', 'in2011reliablegrowthofa pages 19-21', 'in2011reliablegrowthofa pages 21-24', 'in2011reliablegrowthofa pages 24-26', 'in2011reliablegrowthofa pages 26-28', 'in2011reliablegrowthofa pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_HuFODspydSGLqG8MxUdx8AR9",
+  "chars": 12474,
+  "sha256": "4d6363106361005cfcb79cbec8f028485c9401e6ff1d3d0e6574ed9b2b1ce80a",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon Nanotubes grown by chemical vapour deposition: a catalyst activation study\nValid Text Names:\n'cecilia2008carbonnanotubesgrown pages 1-8', 'cecilia2008carbonnanotubesgrown pages 8-15', 'cecilia2008carbonnanotubesgrown pages 15-18', 'cecilia2008carbonnanotubesgrown pages 18-23', 'cecilia2008carbonnanotubesgrown pages 23-27', 'cecilia2008carbonnanotubesgrown pages 27-31', 'cecilia2008carbonnanotubesgrown pages 31-35', 'cecilia2008carbonnanotubesgrown pages 35-39', 'cecilia2008carbonnanotubesgrown pages 39-45', 'cecilia2008carbonnanotubesgrown pages 45-51', 'cecilia2"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_QDWpcq0UNW8xst4tiuSWjhTn",
+  "chars": 24209,
+  "sha256": "03d4c1de61eb4b8b8518d4c69679231058f410cad70883778f31af9ce26a8c3f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Influence of ethylene thermal decomposition on carbon nanotube growth: insights from a two-zone reactor study.\nValid Text Names:\n'shin2025influenceofethylene pages 1-2', 'shin2025influenceofethylene pages 2-3', 'shin2025influenceofethylene pages 3-4', 'shin2025influenceofethylene pages 4-6', 'shin2025influenceofethylene pages 6-8', 'shin2025influenceofethylene pages 8-9', 'shin2025influenceofethylene pages 9-9'\n\nBibTex:\n@article{shin2025influenceofethylene,\n    author = \"Shin, Sangsoo and Jeong, Huijeong and Kim, Jiwoo and Kim, Byeong Jin and Lee, J. and Jung, Sungyup a"
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_zZU35r8HnCHPHXvoTE4p1xW0",
+  "chars": 25020,
+  "sha256": "0fb632738715a8a0b1cef5349d54cc24c4b07f0f918338bc173519e523842ce5",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthof pages 1-6', 'in2011reliablegrowthof pages 6-9', 'in2011reliablegrowthof pages 9-11', 'in2011reliablegrowthof pages 11-16', 'in2011reliablegrowthof pages 16-19', 'in2011reliablegrowthof pages 19-21', 'in2011reliablegrowthof pages 21-24', 'in2011reliablegrowthof pages 24-26', 'in2011reliablegrowthof pages 26-28', 'in2011reliablegrowthof pages 28-31', 'in2011reliablegrowthof pa"
+ },
+ {
+  "i": 8,
+  "role": "tool",
+  "tool_call_id": "call_WcZ9TD65zgkJmlBadzm97JM8",
+  "chars": 17059,
+  "sha256": "d79f1baad47b936090d70e801fc8d96f6af8e562c8758b4b1c8b1c45bf9f0fbd",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Vertically-aligned carbon nanotube at low pressure by cold-wall thermal CVD using a two-phase deposition step\nValid Text Names:\n'jr2021verticallyalignedcarbonnanotube pages 1-2', 'jr2021verticallyalignedcarbonnanotube pages 2-3', 'jr2021verticallyalignedcarbonnanotube pages 3-6', 'jr2021verticallyalignedcarbonnanotube pages 6-7', 'jr2021verticallyalignedcarbonnanotube pages 7-9', 'jr2021verticallyalignedcarbonnanotube pages 9-9', 'jr2021verticallyalignedcarbonnanotube pages 9-10'\n\nBibTex:\n@article{jr2021verticallyalignedcarbonnanotube,\n    author = \"Jr, G Machado and Co"
+ },
+ {
+  "i": 9,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_dmXGGL55dxT7u7vnwID0Yhje",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Identify any actual head-to-head comparison of cold wall locally heated substrate versus hot wall tube furnace using SAME Fe/Al2O3 catalyst and ethylene or acetylene hydrogen CNT forests. Report quantitative height growth rate density Raman and repeatability and DOI; distinguish comparisons to other furnaces or gases.\"}"
+   },
+   {
+    "id": "call_RLYrEkFAK6uwkPwLGqclsaB4",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold wall\\\" \\\"hot wall\\\" \\\"forests\\\" \\\"ethylene\\\" nanotubes comparison\"}"
+   },
+   {
+    "id": "call_bIgwYbQCxnTeTeLQ5tcAZ4ly",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold wall\\\" \\\"hot wall\\\" \\\"alumina\\\" \\\"acetylene\\\" nanotube forest comparison\"}"
+   },
+   {
+    "id": "call_rmqYzU7pAfQhfCntJXHtQEYE",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold-wall\\\" \\\"hot-wall\\\" nanotube forests growth rate Raman density comparison\"}"
+   },
+   {
+    "id": "call_IHWfqbzrLR9Xh27DmR3K6fl1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"site:scholar.google.com carbon nanotube forest resistively heated substrate hot-wall comparison Fe alumina\"}"
+   },
+   {
+    "id": "call_of9BRNRQq0VYbEg7lpzafXgJ",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold wall\\\" \\\"hot wall\\\" CNT forest laser heated substrate ethylene hydrogen\"}"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "role": "tool",
+  "tool_call_id": "call_dmXGGL55dxT7u7vnwID0Yhje",
+  "chars": 11691,
+  "sha256": "f516936e64ef6c09814728fda9f63f226ef7eeb21ee75c891b86b2af890fed9e",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'villoria2009highyieldgrowthof pages 5-6'.\n\nR Guzmán de Villoria, S L Figueredo, A J Hart, S A Steiner III, A H Slocum, and B L Wardle. High-yield growth of vertically aligned carbon nanotubes on a continuously moving substrate. Nanotechnology, 20:405611, Oct 2009. URL: https://doi.org/10.1088/0957-4484/20/40/405611, doi:10.1088/0957-4484/20/40/405611. This article has 83 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt describes a qualitative and quantitative comparison between a cold-wall, locally heate"
+ },
+ {
+  "i": 11,
+  "role": "tool",
+  "tool_call_id": "call_RLYrEkFAK6uwkPwLGqclsaB4",
+  "chars": 7934,
+  "sha256": "054495710c7a07a273167ca2d0ff9559f92015bbcb879b045bab09915ec85510",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Diffusion- and reaction-limited growth of carbon nanotube forests.\nValid Text Names:\n'wirth2009diffusionandreactionlimited pages 1-11', 'wirth2009diffusionandreactionlimited pages 11-20', 'wirth2009diffusionandreactionlimited pages 20-28', 'wirth2009diffusionandreactionlimited pages 28-31'\n\nBibTex:\n@article{wirth2009diffusionandreactionlimited,\n    author = \"Wirth, Christoph Tobias and Zhang, Can and Zhong, Guofang and Hofmann, Stephan and Robertson, John\",\n    title = \"Diffusion- and reaction-limited growth of carbon nanotube forests.\",\n    year = \"2009\",\n    journal ="
+ },
+ {
+  "i": 12,
+  "role": "tool",
+  "tool_call_id": "call_bIgwYbQCxnTeTeLQ5tcAZ4ly",
+  "chars": 20486,
+  "sha256": "8ef8b569ecff839fea04f536216a72a4ea9e122fe42a7db5c33fad7f2fdf99f6",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofe pages 1-6', 'in2011reliablegrowthofe pages 6-9', 'in2011reliablegrowthofe pages 9-11', 'in2011reliablegrowthofe pages 11-16', 'in2011reliablegrowthofe pages 16-19', 'in2011reliablegrowthofe pages 19-21', 'in2011reliablegrowthofe pages 21-24', 'in2011reliablegrowthofe pages 24-26', 'in2011reliablegrowthofe pages 26-28', 'in2011reliablegrowthofe pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 13,
+  "role": "tool",
+  "tool_call_id": "call_rmqYzU7pAfQhfCntJXHtQEYE",
+  "chars": 12929,
+  "sha256": "82ce49a6ec8fc248c4e1b0f11bad7fa1b5a3f69752bdf983769632aa78811182",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Laser-assisted growth of carbon nanotubes\nValid Text Names:\n'burgt2014laserassistedgrowthof pages 1-7', 'burgt2014laserassistedgrowthof pages 7-12', 'burgt2014laserassistedgrowthof pages 12-14', 'burgt2014laserassistedgrowthof pages 14-16', 'burgt2014laserassistedgrowthof pages 16-19', 'burgt2014laserassistedgrowthof pages 19-21', 'burgt2014laserassistedgrowthof pages 21-25', 'burgt2014laserassistedgrowthof pages 25-27', 'burgt2014laserassistedgrowthof pages 27-30', 'burgt2014laserassistedgrowthof pages 30-33', 'burgt2014laserassistedgrowthof pages 33-35', 'burgt2014las"
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_IHWfqbzrLR9Xh27DmR3K6fl1",
+  "chars": 515,
+  "sha256": "08214e77db11cd12193af1ccce428627111fd81c7e96fc6d2b08c40153677c1f",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006]\n\nStatus: Paper Count=33 | Relevant Papers=5 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=7 | Current Cost=$0.0139 | Disease-Target Evidence=0"
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_of9BRNRQq0VYbEg7lpzafXgJ",
+  "chars": 2701,
+  "sha256": "5d487cc9fc8bcf6c7606d40a7c79f93590f3de76512455ae4416d60485d761b1",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofd pages 1-6', 'in2011reliablegrowthofd pages 6-9', 'in2011reliablegrowthofd pages 9-11', 'in2011reliablegrowthofd pages 11-16', 'in2011reliablegrowthofd pages 16-19', 'in2011reliablegrowthofd pages 19-21', 'in2011reliablegrowthofd pages 21-24', 'in2011reliablegrowthofd pages 24-26', 'in2011reliablegrowthofd pages 26-28', 'in2011reliablegrowthofd pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 16,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_A3hyDCc84RMLyQnMVBkZ9Smi",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"wirth2009diffusionandreactionlimited pages 1-11\", \"wirth2009diffusionandreactionlimited pages 11-20\", \"bedewy2011populationgrowthdynamics pages 1-2\", \"bedewy2011populationgrowthdynamics pages 2-4\", \"bedewy2011populationgrowthdynamics pages 4-5\"]}"
+   },
+   {
+    "id": "call_vfxlQd1uJ04cLWYsBYhAasmm",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"villoria2009highyieldgrowthof pages 1-3\", \"villoria2009highyieldgrowthof pages 3-5\", \"villoria2009highyieldgrowthof pages 5-6\", \"lee2019decouplingcatalystdewetting pages 1-5\"]}"
+   },
+   {
+    "id": "call_3OKrgblOaVs7HjfKuhei3Kf4",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For Wirth et al 2009 Diffusion- and reaction-limited growth and Bedewy et al 2011 Population growth dynamics, precisely identify the paired cold-wall and hot-wall synthesis recipes catalyst thickness oxide feed gases pressure temperatures times forest heights rates density growth lifetimes Raman differences. Which comparisons are genuine and which confounded?\", \"text_name_focus_list\": [\"wirth2009diffusionandreactionlimited pages 1-11\", \"wirth2009diffusionandreactionlimited pages 11-20\", \"bedewy2011populationgrowthdynamics pages 1-2\", \"bedewy2011populationgrowthdynamics pages 2-4\", \"bedewy2011populationgrowthdynamics pages 4-5\"]}"
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "role": "tool",
+  "tool_call_id": "call_A3hyDCc84RMLyQnMVBkZ9Smi",
+  "chars": 45854,
+  "sha256": "28ddaa5154fe10927171101a256e4e8bcb3f42fda916c5bef1fce24b3bddb1e8",
+  "cites": [
+   {
+    "doc": "bedewy2011populationgrowthdynamics",
+    "pages": "1-2",
+    "context_id": "pqac-00000007"
+   },
+   {
+    "doc": "bedewy2011populationgrowthdynamics",
+    "pages": "2-4",
+    "context_id": "pqac-00000008"
+   },
+   {
+    "doc": "bedewy2011populationgrowthdynamics",
+    "pages": "4-5",
+    "context_id": "pqac-00000009"
+   },
+   {
+    "doc": "wirth2009diffusionandreactionlimited",
+    "pages": "1-11",
+    "context_id": "pqac-00000010"
+   },
+   {
+    "doc": "wirth2009diffusionandreactionlimited",
+    "pages": "11-20",
+    "context_id": "pqac-00000011"
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "role": "tool",
+  "tool_call_id": "call_vfxlQd1uJ04cLWYsBYhAasmm",
+  "chars": 36811,
+  "sha256": "2f36a67adf0930986b6c159c845245edb96072b7e8309bfeb433a3187c6b8031",
+  "cites": [
+   {
+    "doc": "villoria2009highyieldgrowthof",
+    "pages": "1-3",
+    "context_id": "pqac-00000012"
+   },
+   {
+    "doc": "villoria2009highyieldgrowthof",
+    "pages": "3-5",
+    "context_id": "pqac-00000013"
+   },
+   {
+    "doc": "villoria2009highyieldgrowthof",
+    "pages": "5-6",
+    "context_id": "pqac-00000014"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "1-5",
+    "context_id": "pqac-00000015"
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "role": "tool",
+  "tool_call_id": "call_3OKrgblOaVs7HjfKuhei3Kf4",
+  "chars": 2294,
+  "sha256": "e1b43928c88c8122a1e86362c8600d5aa063612e077c6953fd64c63fc92f54ec",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000016\n\nFrom text 'bedewy2011populationgrowthdynamics pages 4-5'.\n\nMostafa Bedewy, Eric R. Meshot, Michael J. Reinker, and A. John Hart. Population growth dynamics of carbon nanotubes. ACS nano, 5 11:8974-89, Nov 2011. URL: https://doi.org/10.1021/nn203144f, doi:10.1021/nn203144f. This article has 208 citations and is from a highest quality peer-reviewed journal.\n\nThis excerpt supports only a partial comparison of Bedewy et al. 2011’s cold-wall and hot-wall experiments, not a complete recipe comparison with Wirth et al. 2009. Bedewy identifies the "
+ },
+ {
+  "i": 20,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_lBKs5qReOcmN9JV0Ni4aajRE",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\\\",\\\"rationale\\\":\\\"Direct evidence must be separated from nonmatched demonstrations.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Found de Villoria 2009 direct but nonmatched comparison (0.9 vs 1\\u20133 mm/30 min), Bedewy 2011 density comparison confounded by anneal, and ongoing search for stronger comparisons.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "role": "tool",
+  "tool_call_id": "call_lBKs5qReOcmN9JV0Ni4aajRE",
+  "chars": 1515,
+  "sha256": "f6f0b4201d8bcb8755a0e446dd331232981062e187d878210c70c58d1a117369",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"in-progress\",\n      \"result\": \"Found de Villoria 2009 direct but nonmatched comparison (0.9 vs 1–3 mm/30 min), Bedewy 2011 density comparison confounded by anneal, and ongoing search for stronger comparisons.\",\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Investigate mec"
+ },
+ {
+  "i": 22,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_zStkqW8LKK5K2wW4Rd77Zsit",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find quantitative data for Fe/Al2O3 (1 nm Fe/10 nm Al2O3 where possible) CNT forest in cold-wall resistive, lamp IR, laser, Joule systems with ethylene or acetylene hydrogen: height, time, rate, density, Raman ID/IG, alignment, substrate temp. Especially Machado and Coelho 2021 2022, Shin 2025, Villoria 2009, Lee 2019.\"}"
+   },
+   {
+    "id": "call_ozGWPFK5xPn2p9dSE9ppKPa2",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"What are quantitatively demonstrated head-to-head cold-wall vs hot-wall VACNT Fe/alumina ethylene/acetylene: de Villoria 2009 and Bedewy 2011, others? Is Wirth 2009 text corrupted? Look for exact comparable quality metrics and recipes.\"}"
+   },
+   {
+    "id": "call_mNPbbiYFSx7xjSQfLQm2KS9K",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"cold wall\\\" \\\"hot wall\\\" \\\"Fe\\\" \\\"Al2O3\\\" forest growth comparative\"}"
+   },
+   {
+    "id": "call_pfx20yHgz9IYc3CUWC64wgX4",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold-wall hot-wall carbon nanotube forest comparative study Raman ethylene acetylene Joule\"}"
+   },
+   {
+    "id": "call_LilcCFDfdo1gIDDcO1gUFDxB",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"laser cold wall hot wall nanotube forest same catalyst ethylene comparison ARES reproducibility\"}"
+   },
+   {
+    "id": "call_zgP8wChUgObTG6tvX2vd3Jby",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall CNT forest growth buoyancy recirculation thermocouple substrate temperature oxygen moisture soot window\"}"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "role": "tool",
+  "tool_call_id": "call_zStkqW8LKK5K2wW4Rd77Zsit",
+  "chars": 559,
+  "sha256": "2cfe957fe821e4c349da933ee474d13e73318357047c866719b83f6f57379ea1",
+  "cites": [],
+  "text": "No relevant evidence found for your question.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016]\n\nStatus: Paper Count=51 | Relevant Papers=8 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=17 | Current Cost=$0.0336 | Disease-Target Evidence=0"
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_ozGWPFK5xPn2p9dSE9ppKPa2",
+  "chars": 2395,
+  "sha256": "91862e31e0c0d025e73c96cc1bb98d3b4bc46e768ae298ca750ae68618d67fea",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000017\n\nFrom text 'nessim2011precursorgaschemistry pages 1-3'.\n\nGilbert D. Nessim, Matteo Seita, Desirée L. Plata, Kevin P. O’Brien, A. John Hart, Eric R. Meshot, Christopher M. Reddy, Philip M. Gschwend, and Carl V. Thompson. Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature. Carbon, 49:804-810, Mar 2011. URL: https://doi.org/10.1016/j.carbon.2010.10.018, doi:10.1016/j.carbon.2010.10.018. This article has 94 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt provides a u"
+ },
+ {
+  "i": 25,
+  "role": "tool",
+  "tool_call_id": "call_mNPbbiYFSx7xjSQfLQm2KS9K",
+  "chars": 15282,
+  "sha256": "5f07d8c021f008621997168edc487ee112134403ebfe355d90649d9489dcd5a0",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Strategic nanoparticle placement for remote enhancement of boiling heat transfer performance\nValid Text Names:\n'cao2026strategicnanoparticleplacement pages 1-3', 'cao2026strategicnanoparticleplacement pages 3-4', 'cao2026strategicnanoparticleplacement pages 4-7', 'cao2026strategicnanoparticleplacement pages 7-8', 'cao2026strategicnanoparticleplacement pages 8-11', 'cao2026strategicnanoparticleplacement pages 11-12', 'cao2026strategicnanoparticleplacement pages 12-14', 'cao2026strategicnanoparticleplacement pages 14-15', 'cao2026strategicnanoparticleplacement pages 15-16"
+ },
+ {
+  "i": 26,
+  "role": "tool",
+  "tool_call_id": "call_pfx20yHgz9IYc3CUWC64wgX4",
+  "chars": 19394,
+  "sha256": "0b9ca33e864c22f6229f3f205c7fd9cb40bc765beda3dceca5af2a8856beabe4",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon nanotubes deposited by hot wire plasma CVD and water assisted CVD for energetic and environmental applications\nValid Text Names:\n'shahzad2014carbonnanotubesdepositedd pages 1-9', 'shahzad2014carbonnanotubesdepositedd pages 9-13', 'shahzad2014carbonnanotubesdepositedd pages 13-18', 'shahzad2014carbonnanotubesdepositedd pages 18-22', 'shahzad2014carbonnanotubesdepositedd pages 22-25', 'shahzad2014carbonnanotubesdepositedd pages 25-32', 'shahzad2014carbonnanotubesdepositedd pages 32-36', 'shahzad2014carbonnanotubesdepositedd pages 36-41', 'shahzad2014carbonnanotubes"
+ },
+ {
+  "i": 27,
+  "role": "tool",
+  "tool_call_id": "call_LilcCFDfdo1gIDDcO1gUFDxB",
+  "chars": 14009,
+  "sha256": "c3861d4f3fc6dbd37f0b48fb793ce6a900ab207743031c4507cdc5fa948525b2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. In situ monitoring of single-wall carbon nanotube laser assisted growth\nValid Text Names:\n'haluska2010insitumonitoring pages 1-3', 'haluska2010insitumonitoring pages 3-4', 'haluska2010insitumonitoring pages 4-6', 'haluska2010insitumonitoring pages 6-7'\n\nBibTex:\n@article{haluska2010insitumonitoring,\n    author = \"Haluška, Miro and Bellouard, Yves and van de Burgt, Yoeri and Dietzel, Andreas\",\n    title = \"In situ monitoring of single-wall carbon nanotube laser assisted growth\",\n    year = \"2010\",\n    journal = \"Nanotechnology\",\n    volume = \"21\",\n    pages = \"075602\",\n  "
+ },
+ {
+  "i": 28,
+  "role": "tool",
+  "tool_call_id": "call_zgP8wChUgObTG6tvX2vd3Jby",
+  "chars": 666,
+  "sha256": "f231b0f68e7ff7344f8cd28200e692d52a6e4a36cd45645342ddd0b8f11930d6",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016]\n\nStatus: Paper Count=56 | Relevant Papers=8 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Curr"
+ },
+ {
+  "i": 29,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_974fdhxvZEC4jHiy4HQvhmlX",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\\\",\\\"rationale\\\":\\\"Direct evidence must be separated from nonmatched demonstrations.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1\\u20133 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No complete matched metric comparison identified.\\\",\\\"evaluation\\\":\\\"Searched broad and targeted queries, reviewed direct primary texts and DOI; limitations explicitly identified.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "role": "tool",
+  "tool_call_id": "call_974fdhxvZEC4jHiy4HQvhmlX",
+  "chars": 1759,
+  "sha256": "4f73052fd530f29cff09368cb9f18dd52a861afe73eb1043f371551ae1d06700",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 31,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_VjENdxhC9DhMK3SdZiPTSi34",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Investigate mechanistic cold-wall failure modes, thermal/gas transport, contamination, sensing, and reproducibility with quantitative evidence.\\\",\\\"rationale\\\":\\\"The reactor design question requires distinguishing documented failures from plausible design risks.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "role": "tool",
+  "tool_call_id": "call_VjENdxhC9DhMK3SdZiPTSi34",
+  "chars": 1763,
+  "sha256": "833ad5c94d935ab52d9d92149054b2c6a9a7f5a8269bb48d8d71ae15c48aeb74",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 33,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_CoUKLGqyQEqyMGUVCfAMYd78",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Shin 2025 two-zone ethylene thermal decomposition Fe/Al2O3 CNT forest: precise preheater temps 650\\u2013950 C, substrate temps, growth heights rates density, feed composition, acetylene fraction, hydrogen and soot; implications preheater cold wall.\", \"text_name_focus_list\": [\"shin2025influenceofethylene pages 1-2\", \"shin2025influenceofethylene pages 2-3\", \"shin2025influenceofethylene pages 3-4\", \"shin2025influenceofethylene pages 4-6\", \"shin2025influenceofethylene pages 6-8\"]}"
+   },
+   {
+    "id": "call_5tggrUvZTVkEDEJ7nhSSVNCU",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Lee Abdulhafez Bedewy 2019 decoupling thermal decomposition in hot-wall preheater and cold-wall IR growth Fe 1 nm ALD Al2O3 10 nm: temperatures and exact heights number densities/alignment active catalyst percentage; does cold-wall without preheater work?\", \"text_name_focus_list\": [\"lee2019decouplingcatalystdewetting pages 5-8\", \"lee2019decouplingcatalystdewetting pages 8-11\", \"lee2019decouplingcatalystdewetting pages 11-15\", \"lee2019decouplingcatalystdewetting pages 15-18\"]}"
+   },
+   {
+    "id": "call_qBxzu8JB1qmoHJVuSY5OF2eC",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Machado Coelho 2021 cold wall two phase low pressure acetylene H2 and Machado 2022 0.4 mm height temperature analysis: true substrate versus stage/heater thermocouple temps, growth time height rate Raman IG/ID density reproducibility and catalyst composition.\", \"text_name_focus_list\": [\"jr2021verticallyalignedcarbonnanotube pages 1-2\", \"jr2021verticallyalignedcarbonnanotube pages 2-3\", \"jr2021verticallyalignedcarbonnanotube pages 3-6\", \"jr2021verticallyalignedcarbonnanotube pages 6-7\", \"jr.20220.4millimetersvertically pages 1-2\", \"jr.20220.4millimetersvertically pages 2-3\", \"jr.20220.4millimetersvertically pages 3-5\"]}"
+   },
+   {
+    "id": "call_LCDVKeIs5paxQC1vo40PDrl1",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"In 2011 dissertation Reliable Growth of Vertically Aligned Carbon Nanotube Arrays: what specific quantitatively documented cold wall versus hot wall failures, repeatability oxygen ppm water catalyst poisoning gas preheater thermo sensor calibration thermal gradients soot windows and successful corrective interventions?\", \"text_name_focus_list\": [\"in2011reliablegrowthof pages 6-9\", \"in2011reliablegrowthof pages 9-11\", \"in2011reliablegrowthof pages 11-16\", \"in2011reliablegrowthof pages 16-19\", \"in2011reliablegrowthof pages 19-21\", \"in2011reliablegrowthof pages 21-24\", \"in2011reliablegrowthof pages 24-26\", \"in2011reliablegrowthof pages 26-28\", \"in2011reliablegrowthof pages 28-31\", \"in2011reliablegrowthof pages 31-35\"]}"
+   },
+   {
+    "id": "call_BqxK1noY6zblNZuUBkimeFqV",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest cold wall reactor natural convection recirculation CFD local heater flow temperature gradients\"}"
+   },
+   {
+    "id": "call_fzSPxBWPA4mtE946fcZ1iz81",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"CNT forest cold wall heater thermocouple substrate actual temperature offset pyrometry Fe alumina\"}"
+   },
+   {
+    "id": "call_0ymZ30BNkUfKVuiLfoYULZE3",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest cold wall window deposition soot preheater condensation cold spot\"}"
+   },
+   {
+    "id": "call_OjVb0onOJ5cE63OzFd2P9kNW",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"carbon nanotube forest oxygen ppm moisture trace hydrogen catalyst deactivation reproducibility Fe alumina\"}"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "role": "tool",
+  "tool_call_id": "call_CoUKLGqyQEqyMGUVCfAMYd78",
+  "chars": 12705,
+  "sha256": "48df84ae02e4699124bcf4154bcaa2a94082acf4ce6d6c0a8b91c80b3a5dccf7",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000018\n\nFrom text 'shin2025influenceofethylene pages 4-6'.\n\nSangsoo Shin, Huijeong Jeong, Jiwoo Kim, Byeong Jin Kim, J. Lee, Sungyup Jung, and Jaegeun Lee. Influence of ethylene thermal decomposition on carbon nanotube growth: insights from a two-zone reactor study. Nanoscale, Jul 2025. URL: https://doi.org/10.1039/d5nr02143j, doi:10.1039/d5nr02143j. This article has 2 citations and is from a highest quality peer-reviewed journal.\n\nThe excerpt concerns the influence of ethylene-feed decomposition temperature (Tp) in a two-zone CNT-growth system usi"
+ },
+ {
+  "i": 35,
+  "role": "tool",
+  "tool_call_id": "call_5tggrUvZTVkEDEJ7nhSSVNCU",
+  "chars": 11381,
+  "sha256": "41f25d840fdd1a933b021d19569d96c0fe3ba88658b93ee8d8fa80ae5f4c7898",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000025\n\nFrom text 'lee2019decouplingcatalystdewetting pages 11-15'.\n\nJaegeun Lee, Moataz Abdulhafez, and Mostafa Bedewy. Decoupling catalyst dewetting, gas decomposition, and surface reactions in carbon nanotube forest growth reveals dependence of density on nucleation temperature. The Journal of Physical Chemistry C, 123:28726-28738, Nov 2019. URL: https://doi.org/10.1021/acs.jpcc.9b07894, doi:10.1021/acs.jpcc.9b07894. This article has 39 citations.\n\nThe excerpt describes a reactor designed to separate precursor thermal decomposition from catalyst"
+ },
+ {
+  "i": 36,
+  "role": "tool",
+  "tool_call_id": "call_qBxzu8JB1qmoHJVuSY5OF2eC",
+  "chars": 12654,
+  "sha256": "53371eb9aa8270cf8b5d787b38ec4bb2c9f1c8db23fd2a2aacdd8676a1bd3d74",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000031\n\nFrom text 'jr.20220.4millimetersvertically pages 1-2'.\n\nGeorge Machado Jr. 0.4 millimeters vertically aligned carbon nanotubes from a cold wall cvd system at low pressure – temperature analysis. Carbon Trends, 7:100155, Apr 2022. URL: https://doi.org/10.1016/j.cartre.2022.100155, doi:10.1016/j.cartre.2022.100155. This article has 4 citations and is from a peer-reviewed journal.\n\nThe excerpt provides several relevant parameters for comparing the Machado–Coelho 2021 two-phase process with Machado’s 2022 temperature study. The earlier method u"
+ },
+ {
+  "i": 37,
+  "role": "tool",
+  "tool_call_id": "call_LCDVKeIs5paxQC1vo40PDrl1",
+  "chars": 2462,
+  "sha256": "f65966573d19f6b674165e864fa9dbd35e0537178266b7c485c6b775156c3044",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000038\n\nFrom text 'in2011reliablegrowthof pages 26-28'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThis excerpt documents several procedures intended to improve repeatability and prevent contamination or poisoning, but it does not provide a quantitative cold-wall-versus-hot-wall failure comparison, ppm-level oxygen or water results, catalyst-poisoning thresholds, thermocouple calibration data, or measure"
+ },
+ {
+  "i": 38,
+  "role": "tool",
+  "tool_call_id": "call_BqxK1noY6zblNZuUBkimeFqV",
+  "chars": 17037,
+  "sha256": "ad696dcc22eb5020a24bd8cd57e40885eeaedc6dd60959782ca5002cd310d3c6",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Modeling Extreme Rapid Thermal Processing in Chemical Vapor Deposition Reactors for Catalytic Growth of Carbon Nanotubes\nValid Text Names:\n'aurenzi2025modelingextremerapid pages 1-2', 'aurenzi2025modelingextremerapid pages 2-3', 'aurenzi2025modelingextremerapid pages 3-4', 'aurenzi2025modelingextremerapid pages 4-5', 'aurenzi2025modelingextremerapid pages 5-6', 'aurenzi2025modelingextremerapid pages 6-8', 'aurenzi2025modelingextremerapid pages 8-9', 'aurenzi2025modelingextremerapid pages 9-10', 'aurenzi2025modelingextremerapid pages 10-12', 'aurenzi2025modelingextremera"
+ },
+ {
+  "i": 39,
+  "role": "tool",
+  "tool_call_id": "call_fzSPxBWPA4mtE946fcZ1iz81",
+  "chars": 22968,
+  "sha256": "d7e2db95bcae3d2583094a7cccc934eb1141859342f3f9f6ba6e95dbf702b3ef",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Carbon Nanotubes and Carbon Nanotube Structures Used for Temperature Measurement\nValid Text Names:\n'monea2019carbonnanotubesand pages 1-3', 'monea2019carbonnanotubesand pages 3-5', 'monea2019carbonnanotubesand pages 5-6', 'monea2019carbonnanotubesand pages 6-8', 'monea2019carbonnanotubesand pages 8-11', 'monea2019carbonnanotubesand pages 11-15', 'monea2019carbonnanotubesand pages 15-18', 'monea2019carbonnanotubesand pages 18-19', 'monea2019carbonnanotubesand pages 19-21', 'monea2019carbonnanotubesand pages 21-23', 'monea2019carbonnanotubesand pages 23-25', 'monea2019car"
+ },
+ {
+  "i": 40,
+  "role": "tool",
+  "tool_call_id": "call_0ymZ30BNkUfKVuiLfoYULZE3",
+  "chars": 15906,
+  "sha256": "8a48af5f9af313ddd1a493787cf1ee6f341e8f5877b36ff9ccf071444b1626fa",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Delayed condensation and frost formation on superhydrophobic carbon soot coatings by controlling the presence of hydrophilic active sites\nValid Text Names:\n'esmeryan2018delayedcondensationand pages 1-3', 'esmeryan2018delayedcondensationand pages 3-4', 'esmeryan2018delayedcondensationand pages 4-6', 'esmeryan2018delayedcondensationand pages 6-7', 'esmeryan2018delayedcondensationand pages 7-9', 'esmeryan2018delayedcondensationand pages 9-11', 'esmeryan2018delayedcondensationand pages 11-12', 'esmeryan2018delayedcondensationand pages 12-12'\n\nBibTex:\n@article{esmeryan2018de"
+ },
+ {
+  "i": 41,
+  "role": "tool",
+  "tool_call_id": "call_OjVb0onOJ5cE63OzFd2P9kNW",
+  "chars": 18367,
+  "sha256": "c059ac382c506015c8dd3d6b73989d54affb1ddcb6ba2dab9ddbfd2271f918b8",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Boosting Catalytic Lifetime in Chemical Vapor Deposition of Carbon Nanotubes by Rapid Thermal Pretreatment of Alumina-Supported Metal Nanocatalysts\nValid Text Names:\n'lee2021boostingcatalyticlifetime pages 1-2', 'lee2021boostingcatalyticlifetime pages 2-3', 'lee2021boostingcatalyticlifetime pages 3-4', 'lee2021boostingcatalyticlifetime pages 4-6', 'lee2021boostingcatalyticlifetime pages 6-8', 'lee2021boostingcatalyticlifetime pages 8-9', 'lee2021boostingcatalyticlifetime pages 9-10', 'lee2021boostingcatalyticlifetime pages 10-11', 'lee2021boostingcatalyticlifetime pages"
+ },
+ {
+  "i": 42,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_OU2cpNeobOUC03vjA7DwB8pf",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Highly consistent atmospheric pressure synthesis\\\" \\\"moisture transients\\\" Li Bedewy 2016\"}"
+   },
+   {
+    "id": "call_Yd6nxLugHn0GuPoKdqyedqf3",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Statistical analysis of variation\\\" \\\"carbon nanotube forests\\\" Oliver 2013\"}"
+   },
+   {
+    "id": "call_PdUV0u6ScusuNNM2qVCOqB06",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Reducing variability\\\" \\\"gas purification\\\" \\\"sample support\\\" carbon nanotubes 2021\"}"
+   },
+   {
+    "id": "call_dpYWjm6u3btFKvaa7T1hFh2y",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"An effect of gas-phase reactions\\\" \\\"vertically aligned\\\" temperature gradient Youn Yang\"}"
+   },
+   {
+    "id": "call_dgDwhbjoTBi8t2YBhlDzgbSX",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Temperature gradient chemical vapor deposition\\\" \\\"vertically aligned\\\" Youn Frouzakis 2013\"}"
+   },
+   {
+    "id": "call_bK4M9o985mH9mJgbgGTaPx1z",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"1.1-millimeter tall\\\" \\\"multiple-purge\\\" cold wall CNT\"}"
+   },
+   {
+    "id": "call_lanl0iGKjs8pyVmwJg0Co8dm",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"2025 Aurenzi Modeling Extreme Rapid Thermal Processing CNT Fe 1nm alumina 10 nm: experimental quantified offsets between furnace or heater thermocouple and actual substrate temperature, gradients and buoyancy-driven convective recirculation, geometrical substrate support contact differences.\", \"text_name_focus_list\": [\"aurenzi2025modelingextremerapid pages 1-2\", \"aurenzi2025modelingextremerapid pages 2-3\", \"aurenzi2025modelingextremerapid pages 3-4\", \"aurenzi2025modelingextremerapid pages 4-5\", \"aurenzi2025modelingextremerapid pages 5-6\", \"aurenzi2025modelingextremerapid pages 6-8\"]}"
+   },
+   {
+    "id": "call_X1pNWO8wXRvp0SFwjzsbh2hF",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Carpena-Nunez et al 2019 quantify effects of hydrogen exposure and trace carbon residues on Fe/alumina catalyst reduction active particles, CNT density, successive run conditioning. What is truly cold wall specific?\", \"text_name_focus_list\": [\"carpenanunez2019isolatingtheroles pages 1-6\", \"carpenanunez2019isolatingtheroles pages 6-10\", \"carpenanunez2019isolatingtheroles pages 10-14\", \"carpenanunez2019isolatingtheroles pages 14-18\"]}"
+   }
+  ]
+ },
+ {
+  "i": 43,
+  "role": "tool",
+  "tool_call_id": "call_OU2cpNeobOUC03vjA7DwB8pf",
+  "chars": 997,
+  "sha256": "d0bab390eaa0e004c8266f9b52fa627912c8a95005da4ce5d9787f5b3a08049e",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 44,
+  "role": "tool",
+  "tool_call_id": "call_Yd6nxLugHn0GuPoKdqyedqf3",
+  "chars": 997,
+  "sha256": "d0bab390eaa0e004c8266f9b52fa627912c8a95005da4ce5d9787f5b3a08049e",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 45,
+  "role": "tool",
+  "tool_call_id": "call_PdUV0u6ScusuNNM2qVCOqB06",
+  "chars": 8245,
+  "sha256": "3a6d0984822613d127bec62ce732e618358f9ab47790cf0e7c69cfcff38f5a30",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Order-of-Magnitude Increase in Carbon Nanotube Yield Based on Modeling Transient Diffusion and Outgassing of Water From Reactor Walls\nValid Text Names:\n'tomaraei2024orderofmagnitudeincreasein pages 1-2', 'tomaraei2024orderofmagnitudeincreasein pages 1-1', 'tomaraei2024orderofmagnitudeincreasein pages 2-2', 'tomaraei2024orderofmagnitudeincreasein pages 2-4', 'tomaraei2024orderofmagnitudeincreasein pages 4-5', 'tomaraei2024orderofmagnitudeincreasein pages 4-4', 'tomaraei2024orderofmagnitudeincreasein pages 5-5', 'tomaraei2024orderofmagnitudeincreasein pages 5-6', 'tomarae"
+ },
+ {
+  "i": 46,
+  "role": "tool",
+  "tool_call_id": "call_dpYWjm6u3btFKvaa7T1hFh2y",
+  "chars": 997,
+  "sha256": "037871d4bf173851fcf8769cc3c4bdc4e8ba3d9c773733e4df2123fd1fb4aebe",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 47,
+  "role": "tool",
+  "tool_call_id": "call_dgDwhbjoTBi8t2YBhlDzgbSX",
+  "chars": 997,
+  "sha256": "d0bab390eaa0e004c8266f9b52fa627912c8a95005da4ce5d9787f5b3a08049e",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 48,
+  "role": "tool",
+  "tool_call_id": "call_bK4M9o985mH9mJgbgGTaPx1z",
+  "chars": 3490,
+  "sha256": "560e73cf9fe92a61a5e1d6fc9673428b2dd02c676642044e6f54e7184caa6f56",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Experimental and theoretical aspects of the growth of vertically aligned CNTs by CCVD on AZO substrate\nValid Text Names:\n'nanai2024experimentalandtheoretical pages 1-2', 'nanai2024experimentalandtheoretical pages 2-3', 'nanai2024experimentalandtheoretical pages 3-5', 'nanai2024experimentalandtheoretical pages 5-8', 'nanai2024experimentalandtheoretical pages 8-9', 'nanai2024experimentalandtheoretical pages 9-11', 'nanai2024experimentalandtheoretical pages 11-12', 'nanai2024experimentalandtheoretical pages 12-13', 'nanai2024experimentalandtheoretical pages 13-14', 'nanai2"
+ },
+ {
+  "i": 49,
+  "role": "tool",
+  "tool_call_id": "call_lanl0iGKjs8pyVmwJg0Co8dm",
+  "chars": 13586,
+  "sha256": "ebf31abb0d135e6e75b33b23b4d87f71920cfa8b7c0edf5b729d602368124488",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000039\n\nFrom text 'aurenzi2025modelingextremerapid pages 2-3'.\n\nJulia Aurenzi, Moataz Abdulhafez, Golnaz Najaf Tomaraei, Shervin Sammak, and Mostafa Bedewy. Modeling extreme rapid thermal processing in chemical vapor deposition reactors for catalytic growth of carbon nanotubes. Industrial &amp; Engineering Chemistry Research, 64(51):24621-24637, Dec 2025. URL: https://doi.org/10.1021/acs.iecr.5c04214, doi:10.1021/acs.iecr.5c04214. This article has 2 citations and is from a peer-reviewed journal.\n\nThe excerpt directly supports the paper’s focus on e"
+ },
+ {
+  "i": 50,
+  "role": "tool",
+  "tool_call_id": "call_X1pNWO8wXRvp0SFwjzsbh2hF",
+  "chars": 15171,
+  "sha256": "4bf487a8824976eb84393ca76b9b1696ab758fe0825a5226a05f603bf7cac1ef",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000046\n\nFrom text 'carpenanunez2019isolatingtheroles pages 6-10'.\n\nJennifer Carpena-Núñez, Jorge Anibal Boscoboinik, Sammy Saber, Rahul Rao, Jian-Qiang Zhong, Matthew R. Maschmann, Piran R. Kidambi, Nicholas T. Dee, Dmitri N. Zakharov, A. John Hart, Eric A. Stach, and Benji Maruyama. Isolating the roles of hydrogen exposure and trace carbon contamination on the formation of active catalyst populations for carbon nanotube growth. ACS nano, 13:8736-8748, Jul 2019. URL: https://doi.org/10.1021/acsnano.9b01382, doi:10.1021/acsnano.9b01382. This article"
+ },
+ {
+  "i": 51,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_iYeXcg4z4pGHyZkRU225o3SU",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Tomaraei Abdulhafez Bedewy 2024 order of magnitude increase water reactor walls quantify moisture concentrations ppm, interval between runs, CNT heights and rates, Raman ID/IG, type preheater hot-wall cold-wall IR heating, catalyst film and temperature.\", \"text_name_focus_list\": [\"tomaraei2024orderofmagnitudeincreasein pages 1-2\", \"tomaraei2024orderofmagnitudeincreasein pages 2-4\", \"tomaraei2024orderofmagnitudeincreasein pages 4-5\", \"tomaraei2024orderofmagnitudeincreasein pages 5-6\", \"tomaraei2024orderofmagnitudeincreasein pages 6-7\", \"tomaraei2024orderofmagnitudeincreasein pages 7-8\"]}"
+   },
+   {
+    "id": "call_61xVa2vyrbWQymwqsQZC31Cd",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"In 2011 thesis reliable growth specific cold-wall and hot-wall discussion importance gas preheating, precursor acetylene, thermal gradients, oxygen concentration ppm impact on growth rate lifetime run-to-run reproducibility; locate text and numerical values.\", \"text_name_focus_list\": [\"in2011reliablegrowthof pages 9-11\", \"in2011reliablegrowthof pages 11-16\", \"in2011reliablegrowthof pages 16-19\", \"in2011reliablegrowthof pages 19-21\", \"in2011reliablegrowthof pages 21-24\", \"in2011reliablegrowthof pages 35-39\", \"in2011reliablegrowthof pages 39-43\", \"in2011reliablegrowthof pages 43-46\"]}"
+   },
+   {
+    "id": "call_hUohckHLSMlJSKlGlt9oXIKr",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Nessim Seita Plata et al 2011 Carbon preheating precursor structural quality: precise hot-wall and cold-wall independent feed gas temperatures, 550 C crystal transition Raman ID/IG, measured GC-MS volatile aromatic species and comparison conditions.\", \"text_name_focus_list\": [\"nessim2011precursorgaschemistry pages 1-3\", \"nessim2011precursorgaschemistry pages 3-4\"]}"
+   },
+   {
+    "id": "call_eCiKvE1XgaeHKCX6CftVn77G",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Tomaraei 2025 Improving Geometric Uniformity in Dynamic CVD CNT Forests quantitative sample holder effect on actual wafer temp vs thermocouple, gradients, step temperature profile, heights and Raman D/G and surface uniformity.\", \"text_name_focus_list\": [\"tomaraei2025improvinggeometricuniformity pages 1-2\"]}"
+   },
+   {
+    "id": "call_8dqauXDscgNiyYVLmdrd94Bu",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"From Aurenzi et al 2025 modeling RTP CNT CVD find quantitative maximum delta T wafer versus quartz arm thermocouple and edge vs center difference and varying holder, including reported figures later in paper.\", \"text_name_focus_list\": [\"aurenzi2025modelingextremerapid pages 6-8\", \"aurenzi2025modelingextremerapid pages 8-9\", \"aurenzi2025modelingextremerapid pages 9-10\", \"aurenzi2025modelingextremerapid pages 10-12\", \"aurenzi2025modelingextremerapid pages 12-13\", \"aurenzi2025modelingextremerapid pages 13-14\"]}"
+   },
+   {
+    "id": "call_LS0zfSFmEWgSauQf7hzaPsdd",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"10.1021/acs.jpcc.6b02878 moisture transients forests quantification 2016\"}"
+   },
+   {
+    "id": "call_Kyhk8uy0ZhWzRUx0xfgBo4z4",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"10.1021/nn400507y statistical analysis variation CNT forests quantitative percent growth 2013\"}"
+   },
+   {
+    "id": "call_JFSewY59AH5o3T7Ddud7xTVH",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"10.1115/1.4050010 gas purification sample support redesign CNT variability quantitative\"}"
+   }
+  ]
+ },
+ {
+  "i": 52,
+  "role": "tool",
+  "tool_call_id": "call_iYeXcg4z4pGHyZkRU225o3SU",
+  "chars": 14690,
+  "sha256": "cb0cbfb9e8239e9cd71f0597ba1ca13ae6104be569de5cc026793a1bd6527667",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000053\n\nFrom text 'tomaraei2022unexpectedlyhighyields pages 1-2'.\n\nGolnaz Tomaraei, Moataz Abdulhafez, and Mostafa Bedewy. Unexpectedly high yields in chemical vapor deposition of carbon nanotubes based on reactor wall thermochemical history. Volume 1: Additive Manufacturing; Biomanufacturing; Life Cycle Engineering; Manufacturing Equipment and Automation; Nano/Micro/Meso Manufacturing, Jun 2022. URL: https://doi.org/10.1115/msec2022-85633, doi:10.1115/msec2022-85633. This article has 2 citations.\n\nThe excerpt describes Tomaraei, Abdulhafez, and Be"
+ },
+ {
+  "i": 53,
+  "role": "tool",
+  "tool_call_id": "call_61xVa2vyrbWQymwqsQZC31Cd",
+  "chars": 14439,
+  "sha256": "869ac6464401bd7260bd87c5cc313fccad0e8886b4d65ab78a74a08e2afe9156",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000061\n\nFrom text 'in2011reliablegrowthofe pages 26-28'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThe excerpt provides relevant discussion of the hot-wall CVD configuration and thermal gradients, but it does not contain a cold-wall comparison. It states that the furnace operates at 1 atm with moderate flow rates below 1000 SCCM, and that the growth temperature is much higher than ambient, producing una"
+ },
+ {
+  "i": 54,
+  "role": "tool",
+  "tool_call_id": "call_hUohckHLSMlJSKlGlt9oXIKr",
+  "chars": 7988,
+  "sha256": "13b433afc208bc2062a8dc7d801156ba19700b3dfe949f2877639c00bc54b9a1",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000069\n\nFrom text 'nessim2011precursorgaschemistry pages 3-4'.\n\nGilbert D. Nessim, Matteo Seita, Desirée L. Plata, Kevin P. O’Brien, A. John Hart, Eric R. Meshot, Christopher M. Reddy, Philip M. Gschwend, and Carl V. Thompson. Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature. Carbon, 49:804-810, Mar 2011. URL: https://doi.org/10.1016/j.carbon.2010.10.018, doi:10.1016/j.carbon.2010.10.018. This article has 94 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt describes ho"
+ },
+ {
+  "i": 55,
+  "role": "tool",
+  "tool_call_id": "call_eCiKvE1XgaeHKCX6CftVn77G",
+  "chars": 3251,
+  "sha256": "fcf4f0d4ba4c7bd799fe33c37f5bfd02a1cb26072ddc75634c628ce034a8baf6",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000073\n\nFrom text 'aurenzi2025modelingextremerapid pages 1-2'.\n\nJulia Aurenzi, Moataz Abdulhafez, Golnaz Najaf Tomaraei, Shervin Sammak, and Mostafa Bedewy. Modeling extreme rapid thermal processing in chemical vapor deposition reactors for catalytic growth of carbon nanotubes. Industrial &amp; Engineering Chemistry Research, 64(51):24621-24637, Dec 2025. URL: https://doi.org/10.1021/acs.iecr.5c04214, doi:10.1021/acs.iecr.5c04214. This article has 2 citations and is from a peer-reviewed journal.\n\nThe excerpt provides relevant background for assessi"
+ },
+ {
+  "i": 56,
+  "role": "tool",
+  "tool_call_id": "call_8dqauXDscgNiyYVLmdrd94Bu",
+  "chars": 4561,
+  "sha256": "607e00bcfa075bf41cf6da83458730b879e2985ef97330696bdcf4b64150d292",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000074\n\nFrom text 'aurenzi2025modelingextremerapid pages 12-13'.\n\nJulia Aurenzi, Moataz Abdulhafez, Golnaz Najaf Tomaraei, Shervin Sammak, and Mostafa Bedewy. Modeling extreme rapid thermal processing in chemical vapor deposition reactors for catalytic growth of carbon nanotubes. Industrial &amp; Engineering Chemistry Research, 64(51):24621-24637, Dec 2025. URL: https://doi.org/10.1021/acs.iecr.5c04214, doi:10.1021/acs.iecr.5c04214. This article has 2 citations and is from a peer-reviewed journal.\n\nThe excerpt confirms that Aurenzi et al. evaluate "
+ },
+ {
+  "i": 57,
+  "role": "tool",
+  "tool_call_id": "call_LS0zfSFmEWgSauQf7hzaPsdd",
+  "chars": 1327,
+  "sha256": "45fc91100e767289404ee872e299c0222ae1828ce01a6281a5fb6a140e952703",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 58,
+  "role": "tool",
+  "tool_call_id": "call_Kyhk8uy0ZhWzRUx0xfgBo4z4",
+  "chars": 1327,
+  "sha256": "45fc91100e767289404ee872e299c0222ae1828ce01a6281a5fb6a140e952703",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 59,
+  "role": "tool",
+  "tool_call_id": "call_JFSewY59AH5o3T7Ddud7xTVH",
+  "chars": 1327,
+  "sha256": "45fc91100e767289404ee872e299c0222ae1828ce01a6281a5fb6a140e952703",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 60,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_U5m979xlm9rGjkkLdjG8iPBj",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find cold-wall versus hot-wall forest studies involving resistive Joule silicon platforms or laser heating from Fe on alumina acetylene hydrogen: quant height rate Raman G/D and operating pressures; distinguish low-pressure from 1 atm.\", \"text_name_focus_list\": [\"zhong2009acetyleneakey pages 1-2\", \"zhong2009acetyleneakey pages 2-3\", \"zhong2009acetyleneakey pages 3-5\", \"haluska2010insitumonitoring pages 1-3\", \"haluska2010insitumonitoring pages 3-4\", \"everhart2025promotingeffectof pages 1-2\", \"everhart2025promotingeffectof pages 2-3\"]}"
+   },
+   {
+    "id": "call_uHd6a9eyr14hmwXt3r4tGUXd",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Measured effects oxygen water intentionally added Fe/Al2O3 ethylene/H2: ppm or ppb oxygen thresholds etching / enhancement, growth height lifetime, reproducibility; distinguish from cold wall specific. Find primary study oxygen water.\", \"text_name_focus_list\": [\"in2011reliablegrowthof pages 58-61\", \"in2011reliablegrowthof pages 61-64\", \"in2011reliablegrowthof pages 64-68\", \"in2011reliablegrowthof pages 68-72\", \"in2011reliablegrowthof pages 72-75\", \"in2011reliablegrowthof pages 75-80\", \"in2011reliablegrowthof pages 80-83\"]}"
+   },
+   {
+    "id": "call_7Zw36WELIbmQO6ClPmVXH7q7",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Fe alumina ethylene carbon nanotube forest oxygen ppm catalyst activity Hata water 100 ppm\"}"
+   },
+   {
+    "id": "call_5nX03Xw6XefETuFUKbM4nwh0",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Vertically aligned\\\" carbon nanotube cold wall Joule-heated silicon platform furnace preheated acetylene\"}"
+   },
+   {
+    "id": "call_ZRZrsCFloNgXewFLGULbrqKA",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"temperature gradient CNT forest buoyancy cold-wall laser 100 Torr atmospheric J B In growth\"}"
+   },
+   {
+    "id": "call_AQu3T8HoHI6XKIxCxuMd91sH",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"S Noda cold gas chemical vapor deposition vertically aligned carbon nanotubes ethanol 2012 10.1016/j.carbon.2012.02.065\"}"
+   },
+   {
+    "id": "call_YRO6SHqymXwulJYupwivEvmw",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Lee et al 2021 boosting catalytic lifetime exact 3x lifetime absolute minutes catalyst 900C vs 700C and density, heights for Fe/Al2O3 preheated ethylene.\", \"text_name_focus_list\": [\"lee2021boostingcatalyticlifetime pages 3-4\", \"lee2021boostingcatalyticlifetime pages 4-6\", \"lee2021boostingcatalyticlifetime pages 6-8\"]}"
+   }
+  ]
+ },
+ {
+  "i": 61,
+  "role": "tool",
+  "tool_call_id": "call_U5m979xlm9rGjkkLdjG8iPBj",
+  "chars": 15129,
+  "sha256": "03b1558e47fc9471c540a788ffcf5cf2557fc6d6fc92e5ff58be21a1a72971f3",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000076\n\nFrom text 'zhong2009acetyleneakey pages 1-2'.\n\nG. Zhong, S. Hofmann, F. Yan, H. Telg, J. H. Warner, D. Eder, C. Thomsen, W. I. Milne, and J. Robertson. Acetylene: a key growth precursor for single-walled carbon nanotube forests. Journal of Physical Chemistry C, 113:17321-17325, Sep 2009. URL: https://doi.org/10.1021/jp905134b, doi:10.1021/jp905134b. This article has 184 citations and is from a domain leading peer-reviewed journal.\n\nThis excerpt reports a low-pressure cold-wall thermal CVD study of SWNT forests using an Fe/Al2O3 catalyst sup"
+ },
+ {
+  "i": 62,
+  "role": "tool",
+  "tool_call_id": "call_uHd6a9eyr14hmwXt3r4tGUXd",
+  "chars": 15066,
+  "sha256": "057a781479b4d0f26fa493f66d71827aa547a8263c2c62b57d82bad63c4e488c",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000084\n\nFrom text 'in2011reliablegrowthoff pages 83-86'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThe excerpt reports controlled impurity experiments for Fe-based catalyst growth in ethylene/H2/He, apparently relevant to Fe/Al2O3 VACNT synthesis. Water had a condition-dependent effect: moderate additions enhanced initial growth, while excessive water etched carbon adatoms and shortened growth. At 40% H"
+ },
+ {
+  "i": 63,
+  "role": "tool",
+  "tool_call_id": "call_7Zw36WELIbmQO6ClPmVXH7q7",
+  "chars": 13807,
+  "sha256": "fea30a52ce6ca68b99d888d8741fc4ee8629631e1079611b1dab8033f5428dbb",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Hydrogen and carbon nano-materials from the pyrolysis-catalysis of wastes\nValid Text Names:\n'zhang2017hydrogenandcarbona pages 1-6', 'zhang2017hydrogenandcarbona pages 6-9', 'zhang2017hydrogenandcarbona pages 9-11', 'zhang2017hydrogenandcarbona pages 11-14', 'zhang2017hydrogenandcarbona pages 14-16', 'zhang2017hydrogenandcarbona pages 16-22', 'zhang2017hydrogenandcarbona pages 22-28', 'zhang2017hydrogenandcarbona pages 28-32', 'zhang2017hydrogenandcarbona pages 32-36', 'zhang2017hydrogenandcarbona pages 36-40', 'zhang2017hydrogenandcarbona pages 40-43', 'zhang2017hydrog"
+ },
+ {
+  "i": 64,
+  "role": "tool",
+  "tool_call_id": "call_5nX03Xw6XefETuFUKbM4nwh0",
+  "chars": 3239,
+  "sha256": "ce39240ffa31d389989f66d4b0b56d3dd23287dd7809ebffe37b225133c3daaf",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. ADVANCED SINGLE-WALLED CARBON NANOTUBE MEMBRANES FOR OPTOELECTROMECHANICAL APPLICATIONS.\nValid Text Names:\n'benavides2024advancedsinglewalledcarbonc pages 1-8', 'benavides2024advancedsinglewalledcarbonc pages 8-14', 'benavides2024advancedsinglewalledcarbonc pages 14-20', 'benavides2024advancedsinglewalledcarbonc pages 20-27', 'benavides2024advancedsinglewalledcarbonc pages 27-33', 'benavides2024advancedsinglewalledcarbonc pages 33-40', 'benavides2024advancedsinglewalledcarbonc pages 40-48', 'benavides2024advancedsinglewalledcarbonc pages 48-57', 'benavides2024advancedsi"
+ },
+ {
+  "i": 65,
+  "role": "tool",
+  "tool_call_id": "call_ZRZrsCFloNgXewFLGULbrqKA",
+  "chars": 3382,
+  "sha256": "e5abd3000302c70df2435a6b9d1584d3e6805287ea58de491e5ec9f760ba7e3f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofi pages 1-6', 'in2011reliablegrowthofi pages 6-9', 'in2011reliablegrowthofi pages 9-11', 'in2011reliablegrowthofi pages 11-16', 'in2011reliablegrowthofi pages 16-19', 'in2011reliablegrowthofi pages 19-21', 'in2011reliablegrowthofi pages 21-24', 'in2011reliablegrowthofi pages 24-26', 'in2011reliablegrowthofi pages 26-28', 'in2011reliablegrowthofi pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 66,
+  "role": "tool",
+  "tool_call_id": "call_AQu3T8HoHI6XKIxCxuMd91sH",
+  "chars": 1672,
+  "sha256": "3c1cb88ba7a8a7cfaea9f1bc6d3cc82dd9f4b8ed04815a34a059bc4c45774d88",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 67,
+  "role": "tool",
+  "tool_call_id": "call_YRO6SHqymXwulJYupwivEvmw",
+  "chars": 10236,
+  "sha256": "e87ee8c7c0da03ed995fc71632577a1f9826cf1b397780f1e47aa56686219dd2",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000092\n\nFrom text 'lee2021boostingcatalyticlifetime pages 6-8'.\n\nJaegeun Lee, Golnaz Najaf Tomaraei, Moataz Abdulhafez, and Mostafa Bedewy. Boosting catalytic lifetime in chemical vapor deposition of carbon nanotubes by rapid thermal pretreatment of alumina-supported metal nanocatalysts. Chemistry of Materials, 33:6277-6289, Aug 2021. URL: https://doi.org/10.1021/acs.chemmater.0c04692, doi:10.1021/acs.chemmater.0c04692. This article has 24 citations and is from a highest quality peer-reviewed journal.\n\nThe excerpt supports the qualitative mechanism"
+ },
+ {
+  "i": 68,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_MzjO84Ffkkb3MFZ1zWTNtj79",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Investigate mechanistic cold-wall failure modes, thermal/gas transport, contamination, sensing, and reproducibility with quantitative evidence.\\\",\\\"rationale\\\":\\\"The reactor design question requires distinguishing documented failures from plausible design risks.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Documented preheater dependence (Lee 2019), lower-only heater failure (de Villoria), lateral asymmetry, Fe reduction/ripening, quantified O2 8 ppm poisoning and humidity 12 ppm effects (non-cold-wall specific), wall outgassing 1 vs 90 day effects, and laser buoyancy ~100 Torr mitigation. Have key sources for temperature calibration and conditional deposition.\\\",\\\"evaluation\\\":\\\"Multiple full-text primary studies and targeted evidence assess all specified mechanisms; absence of quantitative window fouling and 15-mm cell recirculation measurements flagged.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 69,
+  "role": "tool",
+  "tool_call_id": "call_MzjO84Ffkkb3MFZ1zWTNtj79",
+  "chars": 2297,
+  "sha256": "8b49cc95f4b7631b63f5f267413c8a5939d704049a537b3191a7da9a00ab7178",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 70,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_zVNRpiDFegfHk9gON2EgwJNE",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Verify primary text and relevant figures, synthesize comparisons, caveats and practical implications; create evidence artifact.\\\",\\\"rationale\\\":\\\"Avoid spurious cross-study comparisons and substantiate numbers.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 71,
+  "role": "tool",
+  "tool_call_id": "call_zVNRpiDFegfHk9gON2EgwJNE",
+  "chars": 2301,
+  "sha256": "acb125617545b16f8e94498bf6b0cd176451b7e58f28f42ce86f711153a211b2",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 72,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_1Jx3rnFOveQ1ilWC4vUc5zfS",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"lee2019decouplingcatalystdewetting pages 8-11\", \"lee2019decouplingcatalystdewetting pages 11-15\", \"lee2019decouplingcatalystdewetting pages 15-18\"]}"
+   },
+   {
+    "id": "call_8128WkqrboAsbUr3JqJsJXXs",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"zhong2009acetyleneakey pages 1-2\", \"zhong2009acetyleneakey pages 2-3\", \"zhong2009acetyleneakey pages 3-5\"]}"
+   },
+   {
+    "id": "call_jKfOepI5402fvavRutIcDIbp",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"tomaraei2024orderofmagnitudeincreasein pages 2-4\", \"tomaraei2024orderofmagnitudeincreasein pages 4-5\", \"tomaraei2024orderofmagnitudeincreasein pages 5-6\"]}"
+   },
+   {
+    "id": "call_xwgolpLTQLQxhpCZRejMEcJS",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"in2011reliablegrowthof pages 39-43\", \"in2011reliablegrowthof pages 83-86\", \"aurenzi2025modelingextremerapid pages 8-9\"]}"
+   },
+   {
+    "id": "call_0w4gjuZSp46ujGzOtoUP36iB",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"jr2021verticallyalignedcarbonnanotube pages 6-7\", \"jr2021verticallyalignedcarbonnanotube pages 7-9\", \"jr.20220.4millimetersvertically pages 3-5\"]}"
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "role": "tool",
+  "tool_call_id": "call_1Jx3rnFOveQ1ilWC4vUc5zfS",
+  "chars": 29145,
+  "sha256": "7ea888ebdaf606f890089ad3e26e9c7fca444aee03b35ebf90d6cc5cb110e954",
+  "cites": [
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "8-11",
+    "context_id": "pqac-00000106"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "11-15",
+    "context_id": "pqac-00000107"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "15-18",
+    "context_id": "pqac-00000108"
+   }
+  ]
+ },
+ {
+  "i": 74,
+  "role": "tool",
+  "tool_call_id": "call_8128WkqrboAsbUr3JqJsJXXs",
+  "chars": 29150,
+  "sha256": "32011f4e5e44e8fb17a1868e43285dde60bf3e872be975efaf624f219b756ed2",
+  "cites": [
+   {
+    "doc": "zhong2009acetyleneakey",
+    "pages": "1-2",
+    "context_id": "pqac-00000109"
+   },
+   {
+    "doc": "zhong2009acetyleneakey",
+    "pages": "2-3",
+    "context_id": "pqac-00000110"
+   },
+   {
+    "doc": "zhong2009acetyleneakey",
+    "pages": "3-5",
+    "context_id": "pqac-00000111"
+   }
+  ]
+ },
+ {
+  "i": 75,
+  "role": "tool",
+  "tool_call_id": "call_jKfOepI5402fvavRutIcDIbp",
+  "chars": 29062,
+  "sha256": "3cb281cc7f98ef17c3a0da0a9b2685dd023e15047a0c1831adf7aabd2a603fb4",
+  "cites": [
+   {
+    "doc": "tomaraei2024orderofmagnitudeincreasein",
+    "pages": "2-4",
+    "context_id": "pqac-00000100"
+   },
+   {
+    "doc": "tomaraei2024orderofmagnitudeincreasein",
+    "pages": "4-5",
+    "context_id": "pqac-00000101"
+   },
+   {
+    "doc": "tomaraei2024orderofmagnitudeincreasein",
+    "pages": "5-6",
+    "context_id": "pqac-00000102"
+   }
+  ]
+ },
+ {
+  "i": 76,
+  "role": "tool",
+  "tool_call_id": "call_xwgolpLTQLQxhpCZRejMEcJS",
+  "chars": 28982,
+  "sha256": "cec3bef946651232857e0daf787870df1779a261065ecfc2a5abe6ef744953a2",
+  "cites": [
+   {
+    "doc": "in2011reliablegrowthof",
+    "pages": "39-43",
+    "context_id": "pqac-00000097"
+   },
+   {
+    "doc": "in2011reliablegrowthof",
+    "pages": "83-86",
+    "context_id": "pqac-00000098"
+   },
+   {
+    "doc": "aurenzi2025modelingextremerapid",
+    "pages": "8-9",
+    "context_id": "pqac-00000099"
+   }
+  ]
+ },
+ {
+  "i": 77,
+  "role": "tool",
+  "tool_call_id": "call_0w4gjuZSp46ujGzOtoUP36iB",
+  "chars": 29098,
+  "sha256": "00d3a7dcfc4e1d5dd8a94a3975497dea8288a28a322a258990d9326cfdaf678d",
+  "cites": [
+   {
+    "doc": "jr2021verticallyalignedcarbonnanotube",
+    "pages": "6-7",
+    "context_id": "pqac-00000103"
+   },
+   {
+    "doc": "jr2021verticallyalignedcarbonnanotube",
+    "pages": "7-9",
+    "context_id": "pqac-00000104"
+   },
+   {
+    "doc": "jr.20220.4millimetersvertically",
+    "pages": "3-5",
+    "context_id": "pqac-00000105"
+   }
+  ]
+ },
+ {
+  "i": 78,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_oVlhD2KAYmet1yxXefzeQNG6",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"villoria2009highyieldgrowthof pages 5-6\", \"query\": \"Crop Figure 6: CNT forest height profiles in substrate motion and transverse directions and bar or plot comparing stationary/moving speeds; include actual axes labels and any data, not full page.\"}"
+   }
+  ]
+ },
+ {
+  "i": 79,
+  "role": "tool",
+  "tool_call_id": "call_oVlhD2KAYmet1yxXefzeQNG6",
+  "chars": 2517,
+  "sha256": "66ccb2a66f74eac30d15ffd33f70be9ae8e7608eab77cc56141d8d1d5adb2bce",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from villoria2009highyieldgrowthof.\n## Context ID: pqac-00000112\n\nFigure 6 provides aligned CNT height data. Panel (a) shows a representative CNT height profile along the moving stage direction (substrate motion direction) for stationary growth (0 mm/s). Panel (b) is a plot comparing the maximum and average heights of the CNT arrays at different substrate velocities, including stationary and moving speeds. The text notes that transverse profiles were also measured and showed asymmetry, but only the axial profile is plotted in Figure 6.\nArtifact IDs that may be injected int"
+ },
+ {
+  "i": 80,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_VLDfRg3FdbFUil0L3CCLcMr7",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"bedewy2011populationgrowthdynamics pages 4-5\", \"query\": \"Crop figure 2 panels C and D showing the mass density vs forest vertical position and integrated areal mass density for cold-wall and hot-wall forests; return relevant figure panels only.\"}"
+   }
+  ]
+ },
+ {
+  "i": 81,
+  "role": "tool",
+  "tool_call_id": "call_VLDfRg3FdbFUil0L3CCLcMr7",
+  "chars": 86,
+  "sha256": "ba2572ed08763fb4e2706371c5495e73250a41b3f42bd3a787cb322e7d0fbeca",
+  "cites": [],
+  "text": "Failed to retrieve document 'bedewy2011populationgrowthdynamics pages 4-5' for images."
+ },
+ {
+  "i": 82,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ovcEtLod6VAsm9cOMA2TEQ4Y",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"lee2019decouplingcatalystdewetting pages 11-15\", \"query\": \"Extract figure 3 panel a, forest height versus preheater temperature Tp at fixed substrate Tc=Tg=620 C, crop to chart including numerical axes only.\"}"
+   }
+  ]
+ },
+ {
+  "i": 83,
+  "role": "tool",
+  "tool_call_id": "call_ovcEtLod6VAsm9cOMA2TEQ4Y",
+  "chars": 2374,
+  "sha256": "a53016519ac9cdd495e30d3fbae505b1f450a32dde6d8d46bfe2726830fbf198",
+  "cites": [],
+  "text": "Retrieved 1 image(s) from lee2019decouplingcatalystdewetting.\n## Context ID: pqac-00000113\n\nFigure 3 panel (a) shows the forest height as a function of preheater temperature Tp at a fixed substrate temperature (Tc = Tg = 620 °C). As preheater temperature increases above 750 °C, the forest height increases dramatically, indicating the sensitive dependence of growth on gas-phase precursor decomposition.\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqa"
+ },
+ {
+  "i": 84,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Eyo7UBeidTH6ivH8jYjROEJN",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"tomaraei2024orderofmagnitudeincreasein pages 4-5\", \"query\": \"Find and crop Figure 3(a) in situ CNT forest height versus growth time for 1 day vs 90 day interim, and Figure 5(b) Raman IG/ID comparison if on same page; do not return full pages.\"}"
+   }
+  ]
+ },
+ {
+  "i": 85,
+  "role": "tool",
+  "tool_call_id": "call_Eyo7UBeidTH6ivH8jYjROEJN",
+  "chars": 2757,
+  "sha256": "7684d96c2d5868a98f1254113630379059f882a54c02febebb9fff9889b26b3f",
+  "cites": [],
+  "text": "Retrieved 2 image(s) from tomaraei2024orderofmagnitudeincreasein.\n## Context ID: pqac-00000114\n\nI have found and cropped Figure 3(a) and Figure 5(b) as requested. Figure 3(a) shows the in situ CNT forest height versus growth time for 1-day and 90-day interims, while Figure 5(b) provides the Raman IG/ID ratio comparison. Note that these figures are located on different pages (Page 4 and Page 5, respectively).\n## Context ID: pqac-00000115\n\nI have found and cropped Figure 3(a) and Figure 5(b) as requested. Figure 3(a) shows the in situ CNT forest height versus growth time for 1-day and 90-day int"
+ },
+ {
+  "i": 86,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_8WYQ688fmPt3pDL0jrSm3mVl",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find primary published peer-reviewed numerical run-to-run CV percent forest height cold-wall vs hot-wall; if absent characterize actual replicates for de Villoria 2009 and Machado 2021; distinguish within-coupon height SD from run-run.\"}"
+   }
+  ]
+ },
+ {
+  "i": 87,
+  "role": "tool",
+  "tool_call_id": "call_8WYQ688fmPt3pDL0jrSm3mVl",
+  "chars": 9281,
+  "sha256": "898ed6aeafcf25af9ebb59d1db75564c8c2c60fc991b4f1a15ceb0b82ff41ef6",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000116\n\nFrom text 'jr.20220.4millimetersvertically pages 1-2'.\n\nGeorge Machado Jr. 0.4 millimeters vertically aligned carbon nanotubes from a cold wall cvd system at low pressure – temperature analysis. Carbon Trends, 7:100155, Apr 2022. URL: https://doi.org/10.1016/j.cartre.2022.100155, doi:10.1016/j.cartre.2022.100155. This article has 4 citations and is from a peer-reviewed journal.\n\nThis excerpt does not provide a primary published numerical run-to-run coefficient of variation (CV) comparison between cold-wall and hot-wall CVD. Machado’s paper "
+ },
+ {
+  "i": 88,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_wXB6qoX9CS3ZyistxnPCg4X5",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Create compact evidence-hierarchy comparison table for cold-wall vs hot-wall CNT forests. Columns study DOI; catalyst/precursor/pressure/reactor; actual measured height/time or density and Raman; matching caveat. Rows de Villoria 2009 10.1088/0957-4484/20/40/405611 cold 0.9 mm versus hot 1\\u20133 mm/30min, feed 200/400 vs121/400 and measured heater 825 vs furnace 750; Bedewy 2011 10.1021/nn203144f hot crowding slope ~2x cold anneal differs; Lee 2019 10.1021/acs.jpcc.9b07894 same Fe1/Al2O3 10 hybrid IR+preheater, few forests Tp<750C at Tc=Tg620, grows above800C, NOT hot-wall control; Zhong 2009 10.1021/jp905134b Fe~0.5-0.7/oxidized Al stack 15 mbar acetylene cold, 200um/10min, 1.4mm/90min no matched hot-wall; Machado 2021/2022 10.1016/j.cartre.2021.100087 and 10.1016/j.cartre.2022.100155 FeB1/Al2O3 50nm 4.8-6.8 Torr 134\\u00b121.9um and 404\\u00b116.3um spatial SD no paired furnace. Ensure no invention of numerical Raman or areal density in mismatched studies. Each row cite available context IDs.\"}"
+   }
+  ]
+ },
+ {
+  "i": 89,
+  "role": "tool",
+  "tool_call_id": "call_wXB6qoX9CS3ZyistxnPCg4X5",
+  "chars": 7357,
+  "sha256": "f63a241a2b9766139a9801982844b5ac7da7bb52f227b6b72c1004a2e1992148",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| Evidence level; study and DOI | Catalyst / precursor / pressure / reactor | Measured outcome: height, density, Raman | Matching caveat |\n|---|---|---|---|\n| **Closest direct comparison:** de Villoria et al. (2009), [10.1088/0957-4484/20/40/405611](https://doi.org/10.1088/0957-4484/20/40/405611) | 1 nm Fe / 10 nm Al₂O₃ on Si; atmospheric C₂H₄/H₂/He. Cold-wall: two-sided resistive radiant heaters plus 820 °C gas preheater; heater reading 825 °C; C₂H₄/H₂ = 200/400 sccm. Batch hot-wall tube: furnace zone ≈750 °C; C₂H₄/H₂ = 121/400 sccm. | At 30 min: cold-wall ≈0.9 "
+ },
+ {
+  "i": 90,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_PcELoAkyzbCDnJRKvEanK6P8",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Verify primary text and relevant figures, synthesize comparisons, caveats and practical implications; create evidence artifact.\\\",\\\"rationale\\\":\\\"Avoid spurious cross-study comparisons and substantiate numbers.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Verified original texts de Villoria, Lee, Zhong, Machado, In and Tomaraei; viewed specific height vs speed, preheater height, wall-history Raman figures. Produced comparison artifact artifact-00. Flagged text indexing corruption for Wirth 2009 and missing direct G/D and replicate statistics; density in Zhong ~1e12 is approximate inferred, not direct paired hot-wall.\\\",\\\"evaluation\\\":\\\"Artifact distinguishes directly paired data from cold-wall benchmarks and includes DOI, conditions, measured data, confounding factors; checked numbers in primary text.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 91,
+  "role": "tool",
+  "tool_call_id": "call_PcELoAkyzbCDnJRKvEanK6P8",
+  "chars": 2831,
+  "sha256": "6734b1f5682cded4cf79f8f17752bf8b25c96da952be5823ce990f1acfe3f7fa",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 92,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_jrAz23V2zwdWDSLksbWE67Zx",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Call answer tool with cited final technical report.\\\",\\\"rationale\\\":\\\"Required to submit the final response.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 93,
+  "role": "tool",
+  "tool_call_id": "call_jrAz23V2zwdWDSLksbWE67Zx",
+  "chars": 2835,
+  "sha256": "f5a706ac6312fed66cb9706cf36b91aebe883427a489061ced7629a28a9f057c",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate direct matched cold-wall versus hot-wall Fe/Al2O3 CNT-forest studies and extract quantitative metrics and DOIs.\",\n      \"rationale\": \"Direct evidence must be separated from nonmatched demonstrations.\",\n      \"status\": \"completed\",\n      \"result\": \"Primary paired studies de Villoria et al 2009 (Fe 1 nm/Al2O3 10 nm, C2H4/H2/He, 0.9 vs 1–3 mm in 30 min, confounded feed and heating), Bedewy et al 2011 (hot-wall density crowding slope ~2x cold-wall, anneal differs); Nessim et al 2011 has Fe/Ta/Cu/Ta not Fe/Al2O3. No c"
+ },
+ {
+  "i": 94,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_NzGU4rJ04yvOIIOZOnDxXtqZ",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# Cold-wall versus hot-wall growth of Fe/alumina CNT forests\\n\\n**Bottom line.** Cold-wall heating is demonstrably capable of growing aligned CNT forests, including on approximately 1 nm Fe/10 nm Al\\u2082O\\u2083 with ethylene and hydrogen. But the published evidence does **not** establish an intrinsic cold-wall penalty in forest height, growth rate, density, alignment, Raman defect ratio, or run-to-run reproducibility under otherwise identical conditions. The closest paired studies change the gas recipe or catalyst thermal history along with the reactor. For the proposed instrument, the consequential distinction is whether the *coupon surface and the gas arriving at it* reproduce the PI\\u2019s hot-wall process\\u2014not whether the cell walls themselves are hot. (pqac-00000012, pqac-00000014, pqac-00000009, pqac-00000107)\\n\\nThe table separates the actual reactor comparisons from useful, but nonmatched, cold-wall demonstrations. Rates calculated by dividing final height by growth duration are **run-average rates**, not measured initial growth rates. (pqac-00000014, pqac-00000110)\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\n## What the direct comparisons establish\\n\\n**de Villoria et al., *Nanotechnology* (2009), DOI: 10.1088/0957-4484/20/40/405611, is the closest engineering precedent.** They grew forests from **1 nm Fe/10 nm Al\\u2082O\\u2083** in an atmospheric-pressure, locally heated cell supplied through an **upstream 1-inch quartz-tube gas preheater**\\u2014a particularly close analogue of the proposed layout. Their cold-wall process typically yielded **0.9 mm in 30 min**, versus **1\\u20133 mm in 30 min** in their established batch tube furnace: approximately **30 versus 33\\u2013100 \\u00b5m min\\u207b\\u00b9** as run averages. Both produced aligned multiwall forests. However, the cold-wall process required **200/400 sccm C\\u2082H\\u2084/H\\u2082** versus **121/400 sccm** in the batch furnace, and an **825 \\u00b0C heater reading**, about **75 \\u00b0C above** the batch furnace\\u2019s nominal zone temperature. The authors did not directly measure an equivalent catalyst-surface temperature in both reactors and noted that the batch recipe had undergone years of optimization. Thus, the height difference is an observation about *those two processes*, not an isolated effect of cold walls. Raman showed D, G, and G\\u2032 bands and no detectable quality change with **substrate motion**, but supplied neither a paired numerical furnace-versus-cell **I_D/I_G** nor an areal-density comparison. Each motion-speed experiment was repeated at least twice; a cold-versus-hot run-to-run height CV was not reported. (pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000112)\\n\\n**Bedewy et al., *ACS Nano* (2011), DOI: 10.1021/nn203144f, compared forest interiors rather than matched growth recipes.** X-ray maps of forests grown in a resistively heated-substrate cold-wall reactor and an externally heated quartz-tube furnace showed an approximately **twofold steeper rise in CNT density during early \\u201ccrowding\\u201d** and a higher peak density in the hot-wall specimen. That twofold figure is a **slope of the density profile**, *not* a demonstrated twofold difference in final areal number density. Both samples were annealed in H\\u2082/He at **775 \\u00b0C**, but the cold-wall ramp and anneal were substantially shorter. The authors specifically propose incomplete Fe reduction as an explanation; they collected real-time height kinetics only for the cold-wall process. Neither a wall-temperature-controlled density effect nor a paired growth-rate, Raman, or reproducibility advantage follows from this study. (pqac-00000007, pqac-00000009, pqac-00000016)\\n\\n**The other apparent comparisons answer narrower questions.** Nessim et al., *Carbon* (2011), DOI: **10.1016/j.carbon.2010.10.018**, confirmed that changing upstream ethylene chemistry can change whether low-temperature growth produces crystalline CNTs or poorly crystalline carbon in both hot- and cold-wall arrangements. Their tested catalyst included **Fe on a Ta/Cu/Ta stack, not Fe/Al\\u2082O\\u2083**; it is evidence about precursor treatment, not a matched forest-performance comparison. Zhong et al., *J. Phys. Chem. C* (2009), DOI: **10.1021/jp905134b**, demonstrated excellent cold-wall **acetylene/H\\u2082** forests at **15 mbar**\\u2014about **200 \\u00b5m in 10 min**, and **1.4 mm in 90 min**, with approximately **10\\u00b9\\u00b2 CNT cm\\u207b\\u00b2 estimated** and a weak Raman D band. Its directly tested comparator was **methane/H\\u2082 plasma CVD**, *not* an atmospheric hot-wall furnace. A qualitative discussion of hot-wall carbon overcoating cannot be treated as a paired defect-ratio result. (pqac-00000017, pqac-00000069, pqac-00000109, pqac-00000110, pqac-00000111)\\n\\nThere is likewise no justified cross-paper ranking of **I_G/I_D**, **I_D/I_G**, or reproducibility for resistive-button, suspended-Si Joule, laser, lamp, and susceptor systems. Raman sampling position, excitation, CNT wall count, and contaminating carbon matter; Raman from a forest surface is not an absolute measurement of its internal tube population or density. Low-pressure, direct-acetylene demonstrations and laser-grown microscopic spots cannot be extrapolated quantitatively to a **15 mm coupon at approximately 1 atm with ethylene**. (pqac-00000007, pqac-00000008, pqac-00000081, pqac-00000110)\\n\\n## Failure modes: which are distinctive to the proposed thermal geometry?\\n\\n1. **Missing or altered gas-phase thermal treatment \\u2014 strongly evidenced for ethylene, but contingent on feed and residence time.** In the especially relevant **1 nm Fe/10 nm ALD-Al\\u2082O\\u2083** hybrid reactor of Lee et al., *J. Phys. Chem. C* (2019), DOI: **10.1021/acs.jpcc.9b07894**, a hot-wall preheater and an IR-heated growth stage were controlled independently. At **T_c = T_g = 620 \\u00b0C**, forest height was very small below **T_p \\u2248750 \\u00b0C**, then rose sharply above **800 \\u00b0C**; subsequent experiments set **T_p = 825 \\u00b0C**. Calculated residence was **10.4 s in the heated preheater** versus roughly **1 s in the heated gas immediately around the coupon**. The authors caution that cooling between zones can change the pretreated species. This demonstrates why a substrate setpoint does not substitute for a characterized gas preheater; it does **not** prove that every ethylene recipe at a 750 \\u00b0C surface fails without one. Direct low-pressure acetylene avoids some need to generate an active feedstock upstream, but changes carbon activity and is not an atmospheric-pressure substitute by default. (pqac-00000025, pqac-00000106, pqac-00000107, pqac-00000110)\\n\\n2. **Vertical/lateral thermal gradients and gas delivery \\u2014 directly observed in a closely analogous cell.** During de Villoria\\u2019s development, **bottom-only heating produced sparse, unaligned forests** across attempted heater/preheater combinations; adding a second heater above the substrate enabled aligned growth. Its forest was shorter on one side than near the asymmetrically placed feed nozzle, and height varied along the heater as the moving substrate entered and left the active zone. Cooling by the feed, nozzle-dependent chemistry and heater nonuniformity were proposed, not individually isolated. For a **1-inch button beneath a 15 mm coupon**, the relevant qualification is therefore an *edge-to-center catalyst-surface map under the actual C\\u2082H\\u2084/H\\u2082/Ar flow*, not simply verifying the button diameter or its controller setpoint. This last prescription is an engineering inference from the observed geometry dependence. (pqac-00000013, pqac-00000014, pqac-00112)\\n\\n3. **Heater-thermocouple versus coupon-surface offset \\u2014 a real measurement risk, without a transferable number of degrees.** De Villoria equated an IR reading of a heating element with growth temperature, despite radiative/conductive gaps and cold surroundings. Thermal modeling of a rapid-heating CNT reactor by Aurenzi et al., *Ind. Eng. Chem. Res.* (2025), DOI: **10.1021/acs.iecr.5c04214**, explicitly distinguishes catalyst-chip temperature from a thermocouple embedded in its support: optical properties, support geometry, thermal lag, and gas flow can change the difference. That paper does **not** supply a validated universal correction for a resistive button or the proposed coupon. Calibrate a dummy catalyst-side surface with independent contact or appropriately calibrated optical thermometry during purge, reduction, gas switching, and forest growth; treat the heater thermocouple as an actuator sensor until that mapping exists. (pqac-00000013, pqac-00000039, pqac-00000040, pqac-00000043)\\n\\n4. **Catalyst ripening, activation and deactivation \\u2014 important, but not uniquely cold-wall.** In Lee et al. (2019), calculated Fe-particle activation was about **40%** at **T_c/T_g = 700/600 \\u00b0C**, **15.9%** at **700/700 \\u00b0C**, and **11.4%** at **900/700 \\u00b0C**; higher nucleation temperature could yield taller forests yet *lower density and alignment*. Higher treatment temperature also broadened Fe-particle sizes through ripening. Separately, Lee et al., *Chemistry of Materials* (2021), DOI: **10.1021/acs.chemmater.0c04692**, report approximately **threefold longer catalytic lifetime** from appropriately elevated rapid pretreatment, attributed to denser alumina suppressing subsurface Fe loss. Carpena-N\\u00fa\\u00f1ez et al., *ACS Nano* (2019), DOI: **10.1021/acsnano.9b01382**, show that insufficient reduction of Fe can prevent the dense nucleation needed for forest lift-off, while residues from previous runs can increase activation. A fast cold-wall ramp changes these histories; neither ripening nor carbon poisoning is intrinsically exclusive to it. (pqac-00000027, pqac-00000108, pqac-00000096, pqac-00000049)\\n\\n5. **Soot, walls, windows and preheater carryover \\u2014 two competing risks, not a demonstrated cold-wall-specific defect penalty.** Excessive upstream pyrolysis can form polymerized carbon, carbonaceous overlayers or tar: the 2025 two-zone ethylene study, DOI: **10.1039/d5nr02143j**, found appreciable feed conversion at **800\\u2013900 \\u00b0C** and reported tar on quartz, although it used **Co/MgO, not Fe/Al\\u2082O\\u2083**. Conversely, cold walls can reduce gas-phase cracking and deposition *inside the growth chamber* relative to a hot-wall tube. No retrieved matched Fe/Al\\u2082O\\u2083 study quantified **window obscuration rates**, soot mass, or between-run optical-height bias in a purged-window cell. Treat preheater outlet lines, dead volumes and windows as inspectable and cleanable surfaces; verify that the species generated upstream actually reach the coupon. A clear window is a measurement requirement, not evidence that precursor chemistry is correct. (pqac-00000019, pqac-00000062, pqac-00000107, pqac-00000038)\\n\\n6. **Water, oxygen and leaks \\u2014 acutely important at atmospheric pressure, not cold-wall-specific.** In\\u2019s controlled hot-wall Fe/Al\\u2082O\\u2083 experiments found that **approximately 8 ppm O\\u2082** added to **10% C\\u2082H\\u2084/40% H\\u2082** nearly immediately deactivated growth; water could help or harm depending on dose and H\\u2082. In one gas-purity comparison, lifetime was **19 min with purified gases**, **94 min with nominally pure but unpurified gases**, and **139 min after adding approximately 12 ppm H\\u2082O**. These are *recipe-specific lifetime measurements*, not recommended water setpoints; the underlying study used **2 nm Fe/30 nm Al\\u2082O\\u2083**, rather than the proposed catalyst thickness. In the related 1 nm Fe/10 nm alumina multizone system, Tomaraei et al., *J. Manufacturing Science and Engineering* (2024), DOI: **10.1115/1.4063965**, changed the time between runs from **1 to 90 days** and observed catalyst lifetime change from approximately **6 min to >60 min**, associated with water released by reactor walls; its feed also contained **C\\u2082H\\u2084 plus a small C\\u2082H\\u2082 addition**. Water adsorption, purges, robot-loading exposure and leaks therefore require explicit control, but *hot walls and cold walls can both have memory*. (pqac-00000090, pqac-00000089, pqac-00000098, pqac-00000057, pqac-00000058, pqac-00000100)\\n\\n7. **Buoyancy-driven flow \\u2014 physically credible, demonstrated for a laser hot spot, unquantified for this cell.** In\\u2019s localized laser-CVD experiments at about **1 atm** showed center-starved/short growth, better growth around the beam rim, and inward-oriented material; lowering pressure to about **100 Torr** improved uniformity. The author proposed a buoyant plume lifting the precursor boundary layer; increasing laser power from **0.15 to 0.18\\u20130.19 W** also rapidly deactivated the hot center. This is a useful warning for a cold-walled, locally heated coupon, **not a measurement of recirculation in the specified button-heater geometry**: nozzle momentum, cell orientation, coupon\\u2013window spacing and gas heating will determine whether a recirculation cell actually forms. Gas-flow/temperature modeling or flow visualization is needed before assigning a quantitative penalty to it. (pqac-00000097, pqac-00000068)\\n\\n## Design decision and qualification test\\n\\nThe proposed **button heater + upstream tube preheater** is scientifically defensible as a *hybrid* reactor: it resembles successful published arrangements more than it resembles an unpreheated cold-wall chamber. It is **not yet evidenced to be equivalent** to the PI\\u2019s hot-wall recipe at the same nominal **750 \\u00b0C**, because the preheater\\u2019s **outlet composition and residence time**, the coupon\\u2019s **actual surface-temperature map**, and the Fe-reduction history can differ markedly. Treat the upstream furnace and the coupon heater as independently calibrated process variables. (pqac-00000013, pqac-00000106, pqac-00000107)\\n\\nFor a meaningful go/no-go comparison, split a single Fe/Al\\u2082O\\u2083-coated wafer into randomized **15 mm coupons** and alternate runs between the PI\\u2019s tube and the proposed cell. Hold fixed the *measured coupon-surface temperature and pretreatment time*, feed partial pressures and flow geometry as far as possible, pressure, preheater exposure, loading-to-purge interval, and quantified inlet/outlet **H\\u2082O and O\\u2082**; also record run order and preheater/window cleanliness. Use in-situ height traces to report **induction time, initial slope, final height and time to termination**; measure ex-situ **height maps, forest mass per area, CNT number density, cross-sectional alignment, and spatially matched Raman I_D/I_G under one excitation/analysis protocol**. Report **within-coupon variation separately from between-run variation** and include failures to nucleate in the run-to-run statistics. This factorial comparison would test the PI\\u2019s concern; the published numbers above do not resolve it on their own. (pqac-00000014, pqac-00000008, pqac-00000104, pqac-00000098, pqac-00000055)\"}"
+   }
+  ]
+ }
+]
