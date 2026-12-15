@@ -1,0 +1,197 @@
+{
+ "name": "optB2_top950_pre0",
+ "heater_bottom_W": 113.85,
+ "heater_top_W": 91.19,
+ "coupon_top": {
+  "center_C": 865.0,
+  "min_C": 831.8,
+  "max_C": 865.4,
+  "mean_C": 854.4,
+  "range_K": 33.6,
+  "faces": 390,
+  "area_mm2": 225.0
+ },
+ "uniform_zone_coupon": {
+  "square_pm5K_mm": 5.0,
+  "circle_pm5K_mm": 6.0,
+  "square_pm10K_mm": 8.0,
+  "circle_pm10K_mm": 11.0,
+  "square_pm20K_mm": 12.0,
+  "circle_pm20K_mm": 14.0
+ },
+ "squares": {
+  "10mm": {
+   "range_K": 18.84,
+   "dev_K": 13.34
+  },
+  "12mm": {
+   "range_K": 26.11,
+   "dev_K": 18.57
+  },
+  "13mm": {
+   "range_K": 29.47,
+   "dev_K": 20.81
+  },
+  "14mm": {
+   "range_K": 32.6,
+   "dev_K": 22.75
+  }
+ },
+ "convergence": {
+  "iteration": 3000.0,
+  "probe_C": [
+   865.26,
+   -1e+300,
+   -1e+300,
+   -1e+300
+  ],
+  "change_last_200_it_K": [
+   -0.01,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "parts_change": {
+  "part": "POSTS_T",
+  "K": 13.9
+ },
+ "gas_speed": {
+  "max_m_s": 1.363,
+  "p99_9_m_s": 0.496
+ },
+ "gas": {
+  "volume_L": 2.1,
+  "volume_above_700C_mL": 8.16,
+  "between_heaters_volume_mL": 4.03,
+  "between_heaters_above_700C_mL": 3.55,
+  "between_heaters_mean_C": 793.7,
+  "stirred_tank_time_above_700C_s": 0.105,
+  "cell_residence_s": 80.2,
+  "note": "time above 700 C as the stirred tank sees it (chem/loop.py's model): the gas mass above 700 C over the mass flow; the cell is well mixed (90 s mean residence), so this is the mean time a gas parcel spends above 700 C before it leaves, not a plug-flow path"
+ },
+ "viewport_glass": {
+  "hottest_C": 91.0,
+  "coldest_C": 59.4,
+  "dT_single_model_K": 31.6,
+  "option_A_sub15_dT_single_model_K": 16.2,
+  "anchor_h2ar60_dT_single_model_K": 16.9,
+  "peak_tension_MPa_scaled": 14.8,
+  "option_A_sub15_scaled_MPa": 7.6,
+  "allowable_MPa": "4 to 6 (SCHOTT TIE-33, long term)",
+  "method": "A's two-way 7.9 MPa scaled by the ratio of single-model glass differences (see docstring)"
+ },
+ "parts_max_C": {
+  "TOP_FLANGE": {
+   "B": 98.6,
+   "A": null
+  },
+  "TOP_REDUCER": {
+   "B": 94.0,
+   "A": 89.7
+  },
+  "CONNECTOR_T": {
+   "B": 172.5,
+   "A": null
+  },
+  "POSTS_T": {
+   "B": 364.0,
+   "A": null
+  },
+  "PLATE_T": {
+   "B": 397.4,
+   "A": null
+  },
+  "SHIELD_T": {
+   "B": 439.1,
+   "A": null
+  },
+  "STEM_T": {
+   "B": 818.8,
+   "A": null
+  },
+  "BUTTON_T": {
+   "B": 949.4,
+   "A": null
+  },
+  "CROSS": {
+   "B": 90.7,
+   "A": 90.1
+  },
+  "VP_FLANGE": {
+   "B": 57.7,
+   "A": 39.3
+  },
+  "VP_KOVAR": {
+   "B": 59.2,
+   "A": 40.5
+  },
+  "VP_GLASS": {
+   "B": 91.0,
+   "A": 57.7
+  },
+  "STAGE_FLANGE": {
+   "B": 58.9,
+   "A": 55.4
+  },
+  "CONNECTOR": {
+   "B": 71.7,
+   "A": 66.5
+  },
+  "IN_COUPLING": {
+   "B": 35.1,
+   "A": 31.7
+  },
+  "IN_KFRING": {
+   "B": 35.2,
+   "A": 31.8
+  },
+  "EX_KFRING": {
+   "B": 44.0,
+   "A": 33.2
+  },
+  "GV_BODY": {
+   "B": 28.4,
+   "A": 26.4
+  },
+  "GV_ISORING": {
+   "B": 28.5,
+   "A": 26.5
+  },
+  "QUARTZ_TUBE": {
+   "B": 180.5,
+   "A": 129.6
+  },
+  "EX_TEE": {
+   "B": 43.6,
+   "A": 33.8
+  },
+  "TOP_NIPPLE": {
+   "B": null,
+   "A": 86.8
+  },
+  "TOP_BLANK": {
+   "B": null,
+   "A": 43.2
+  }
+ },
+ "limits_C": {
+  "FKM": 204,
+  "PEEK_glass_transition": 143,
+  "feedthrough_insert": 250,
+  "CF_copper_gasket": 450,
+  "gate_valve_FKM": 120
+ },
+ "option_A": {
+  "heater_W": 129.8,
+  "coupon_top": {
+   "center_C": 780.5,
+   "min_C": 771.1,
+   "max_C": 783.2,
+   "mean_C": 778.3,
+   "range_K": 12.1,
+   "faces": 390,
+   "area_mm2": 225.0
+  }
+ }
+}

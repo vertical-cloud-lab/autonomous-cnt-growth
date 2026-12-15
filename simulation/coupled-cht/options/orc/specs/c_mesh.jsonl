@@ -1,0 +1,2 @@
+{"name": "c_pre750_medium", "preheat": "750", "mesh": "c_medium", "mesh_level": "medium", "iters": 4000, "writeInterval": 1000}
+{"name": "c_pre750_fine", "preheat": "750", "mesh": "c_fine", "mesh_level": "fine", "iters": 6000, "writeInterval": 1000}

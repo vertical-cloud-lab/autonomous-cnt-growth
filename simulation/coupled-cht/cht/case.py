@@ -285,7 +285,8 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
     ctrl = dict(application=app, startFrom="latestTime", startTime=0, stopAt="endTime",
                 endTime=spec["iters"] if steady else spec["endTime"], deltaT=1 if steady else spec["deltaT"],
                 writeControl="timeStep" if steady else "adjustableRunTime",
-                writeInterval=spec.get("writeInterval", 500 if steady else 30), purgeWrite=2 if steady else 0,
+                writeInterval=spec.get("writeInterval", 500 if steady else 30),
+                purgeWrite=spec.get("purgeWrite", 2 if steady else 0),
                 writeFormat="ascii", writePrecision=8, writeCompression="off", timeFormat="general",
                 timePrecision=8, runTimeModifiable="true")
     if not steady:
@@ -309,7 +310,7 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
     for r in solids:
         funcs[f"wallQ_{r}"] = dict(type="wallHeatFlux", libs=["fieldFunctionObjects"], region=r,
                                    writeControl="writeTime", writeFields=True)
-        if r == "element":                      # the heater power, logged every 10 iterations
+        if r in ("element", "element_top"):     # the heater power, logged every 10 iterations
             funcs[f"wallQ_{r}"].update(writeControl="timeStep", writeInterval=10, writeFields=False)
     funcs["wallQ_gas"] = dict(type="wallHeatFlux", libs=["fieldFunctionObjects"], region=FLUID, qr="qr",
                               writeControl="writeTime", writeFields=True)
@@ -439,6 +440,8 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
     init = {"element": T_set, "alumina": 0.5 * (T_set + 300), "carrier": 0.5 * (T_set + 300),
             "coupon": 0.5 * (T_set + 300), "forest": 0.5 * (T_set + 300), "moly": 400.0, "quartz": 300.0,
             "gap": 0.5 * (T_set + 300)}
+    if spec.get("T_set_top_C") is not None:     # options-B: the top heater's layer starts at its own set point
+        init["element_top"] = spec["T_set_top_C"] + 273.15
     init.update(spec.get("init", {}))
     for r in solids:
         mat = region_mat(spec, r)
@@ -480,6 +483,12 @@ def write_case(case: Path, spec: dict, regions: list[str], minfo: dict):
                         "hFinal": dict(solver="PCG", preconditioner="DIC", tolerance=1e-9, relTol=0)},
             "SIMPLE": dict(nNonOrthogonalCorrectors=1), "PIMPLE": dict(nNonOrthogonalCorrectors=1),
             "relaxationFactors": {"equations": {"h": 0.9 if steady else 1.0}}})
+        if r == "element_top":                  # options-B: the top heater, held at its own set point
+            if spec.get("T_set_top_C") is None:
+                raise SystemExit("the mesh has a top heater: the spec needs T_set_top_C")
+            write(cr / "fvOptions", "dictionary", "fvOptions", {
+                "heaterSetPoint": {"type": "fixedTemperatureConstraint", "selectionMode": "all", "mode": "uniform",
+                                   "temperature": f"constant {spec['T_set_top_C'] + 273.15}"}})
         if r == "element":
             temp = (f"constant {T_set}" if not spec.get("ramp") else
                     "table ((0 %g) (%g %g) (1e6 %g))" % (spec["ramp"]["T0"], spec["ramp"]["t_end"], T_set, T_set))

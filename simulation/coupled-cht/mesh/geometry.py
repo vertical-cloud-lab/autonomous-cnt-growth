@@ -72,6 +72,13 @@ SUB = (20.0, 20.0, 0.5)                         # Si coupon
 FOREST = (16.0, 16.0, 1.0)                      # forest_w, forest_h
 COIL_POS = (40.0, 48.0)                         # coil turns, mm from the center on +-X, +-Y, +Z arms (groups/cell.py)
 COIL_ARMS = ("+x", "-x", "+y", "-y", "+z")
+# options-B (issue 84, design/growth/options/params.yaml option_b): a second HeatWave 102746-01 button hung face down
+# from a 2.75 in. CF power and thermocouple feedthrough flange on the top reducer (G18), which replaces the top nipple
+# and blank. Button, recess, heater layer, stem, Mo shield, clamp and plate as the bottom stage (mirrored), with the
+# shield and plate cut to 19.0 and 19.5 mm radius and the three posts on a 15 mm circle so the whole heater passes
+# through the reducer's 39.88 mm bore (agent-proposed); posts run from the plate to the feedthrough flange.
+TOP_FLANGE_T = 12.7                             # 2.75 in. CF flange (FN-0275 part.yaml flange thickness)
+TOP_SHIELD_R, TOP_PLATE_R, TOP_POST_RC = 19.0, 19.5, 15.0
 
 DEFEATURING = [
     "CF joints: the two flanges' faces in full contact over the flange annulus; the copper gasket is not drawn (its "
@@ -123,10 +130,14 @@ def _box(occ, x0, x1, y0, y1, z0, z1):
 
 def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = False, heat_shield: bool = False,
           inlet_open: bool = False, outlet_open: bool = False, with_forest: bool = True, sub=None, sub_dy: float = 0.0,
-          btn_r: float | None = None, rec_r: float | None = None, carrier=None, elem_r: float | None = None):
+          btn_r: float | None = None, rec_r: float | None = None, carrier=None, elem_r: float | None = None,
+          top_heater: dict | None = None):
     """Create the solids in the current gmsh model. Returns {part name: [volume tags]} after fragmenting, so that
     every interface is shared (conformal mesh). fill_recess: design variant (run 1): the button's recessed field
-    filled with the button's alumina (a flat top), so the carrier rests on solid material over the element."""
+    filled with the button's alumina (a flat top), so the carrier rests on solid material over the element.
+    top_heater: options-B variant, e.g. {"gap": 8.0}: a second button heater face down, its face `gap` mm above the
+    coupon's top, hung from a 2.75 in. CF feedthrough flange on the top reducer (no top nipple or blank). None (the
+    default) builds the cell as drawn, unchanged."""
     occ = gmsh.model.occ
     parts: dict[str, list[int]] = {}
     SUBg = tuple(sub) if sub else SUB                           # coupled-cht: coupon size (x, y, t)
@@ -172,12 +183,15 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
     # ---------------------------------------------------------------- +Z reducer, nipple, blank
     add("TOP_REDUCER", _ring(occ, "z", C, C + TF, RF, RED_BORE))
     z1 = C + TF
-    nz = [_cyl(occ, "z", z1, z1 + N275_T, N275_RF), _cyl(occ, "z", z1 + N275_T, z1 + N275_L - N275_T, N275_RO),
-          _cyl(occ, "z", z1 + N275_L - N275_T, z1 + N275_L, N275_RF)]
-    nzf, _ = occ.fuse([(3, nz[0])], [(3, t) for t in nz[1:]])
-    nzc, _ = occ.cut(nzf, [(3, _cyl(occ, "z", z1 - 1, z1 + N275_L + 1, N275_RI))])
-    add("TOP_NIPPLE", [t for d, t in nzc])
-    add("TOP_BLANK", _cyl(occ, "z", z1 + N275_L, z1 + N275_L + N275_T, N275_RF))
+    if not top_heater:
+        nz = [_cyl(occ, "z", z1, z1 + N275_T, N275_RF), _cyl(occ, "z", z1 + N275_T, z1 + N275_L - N275_T, N275_RO),
+              _cyl(occ, "z", z1 + N275_L - N275_T, z1 + N275_L, N275_RF)]
+        nzf, _ = occ.fuse([(3, nz[0])], [(3, t) for t in nz[1:]])
+        nzc, _ = occ.cut(nzf, [(3, _cyl(occ, "z", z1 - 1, z1 + N275_L + 1, N275_RI))])
+        add("TOP_NIPPLE", [t for d, t in nzc])
+        add("TOP_BLANK", _cyl(occ, "z", z1 + N275_L, z1 + N275_L + N275_T, N275_RF))
+    else:                                                       # options-B: feedthrough flange on the reducer
+        add("TOP_FLANGE", _cyl(occ, "z", z1, z1 + TOP_FLANGE_T, N275_RF))
 
     # ---------------------------------------------------------------- -X inlet and +X exhaust adapters
     for side, s in (("IN", -1), ("EX", +1)):
@@ -258,6 +272,39 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
     if heat_shield:
         add("HEAT_SHIELD", _cyl(occ, "y", HS_Y0, HS_Y0 + HS_T, HS_R))
 
+    if top_heater:                                              # options-B: the top stage, the bottom one mirrored
+        zt_face = Z_FACE + CARg[2] + SUBg[2] + float(top_heater.get("gap", 8.0))
+        zt_back = zt_face + BTN_T
+        bt = _cyl(occ, "z", zt_face, zt_back, BTN_Rg)
+        btc, _ = occ.cut([(3, bt)], [(3, _cyl(occ, "z", zt_face - 1, zt_face + REC_D, REC_Rg))])
+        ze0 = zt_face + REC_D + ELEM_DZ
+        elt = _cyl(occ, "z", ze0, ze0 + ELEM_T, ELEM_Rg)
+        bt2, _ = occ.cut(btc, [(3, elt)], removeTool=False)
+        add("BUTTON_T", [t for d, t in bt2])
+        add("ELEMENT_T", elt)
+        # distances behind the button's back as in the bottom stage: shield 9.602 to 10.602, clamp to 18.602, plate
+        # to 21.650, stem 25.4 long
+        d_sh0 = (Z_FACE - BTN_T) - (z_clamp1 + SHIELD_T)
+        zs0 = zt_back + d_sh0
+        zc0 = zs0 + SHIELD_T
+        zc1 = zc0 + CLAMP[2]
+        zp1 = zc1 + PLATE_T
+        add("STEM_T", _cyl(occ, "z", zt_back, zt_back + STEM_L, STEM_R))
+        sht = _cyl(occ, "z", zs0, zc0, TOP_SHIELD_R)
+        shtc, _ = occ.cut([(3, sht)], [(3, _cyl(occ, "z", zs0 - 1, zc0 + 1, STEM_R))])
+        add("SHIELD_T", [t for d, t in shtc])
+        clt = _box(occ, -CLAMP[0] / 2, CLAMP[0] / 2, -CLAMP[1] / 2, CLAMP[1] / 2, zc0, zc1)
+        cltc, _ = occ.cut([(3, clt)], [(3, _cyl(occ, "z", zc0 - 1, zc1 + 1, STEM_R))])
+        add("CLAMP_T", [t for d, t in cltc])
+        plt = _cyl(occ, "z", zc1, zp1, TOP_PLATE_R)
+        pltc, _ = occ.cut([(3, plt)], [(3, _cyl(occ, "z", zc1 - 1, zp1 + 1, STEM_R + 0.8))])
+        add("PLATE_T", [t for d, t in pltc])
+        a = math.sqrt(math.pi) * POST_R / 2
+        for ang in POST_ANG:
+            cx, cy = TOP_POST_RC * math.cos(math.radians(ang)), TOP_POST_RC * math.sin(math.radians(ang))
+            add("POSTS_T", _box(occ, cx - a, cx + a, cy - a, cy + a, zp1, z1))
+        add("CONNECTOR_T", _box(occ, -CONN[0] / 2, CONN[0] / 2, -CONN[1] / 2, CONN[1] / 2, z1 - CONN[2], z1))
+
     occ.synchronize()
     solids = [(3, t) for v in parts.values() for t in v]
     if with_gas:
@@ -265,7 +312,9 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
         gas = [_cyl(occ, a, -C, C, RI) for a in "xyz"]
         gas += [_cyl(occ, "y", C, C + VP_GLASS_Z0, VP_BORE)]                              # viewport, up to the glass
         gas += [_cyl(occ, "y", y_iso - ISO_GAP, -C, RI), _cyl(occ, "y", y_gate + GV_GATE_T / 2, y_gv, GV_BORE)]
-        gas += [_cyl(occ, "z", C, C + TF, RED_BORE), _cyl(occ, "z", z1, z1 + N275_L, N275_RI)]
+        gas += [_cyl(occ, "z", C, C + TF, RED_BORE)]
+        if not top_heater:                                      # options-B: no top nipple
+            gas += [_cyl(occ, "z", z1, z1 + N275_L, N275_RI)]
         gas += [_cyl(occ, "x", -(C + AD_L + KF_GAP), -C, AD_RI), _cyl(occ, "x", C, C + AD_L + KF_GAP, AD_RI),
                 _cyl(occ, "x", xt0, xt0 + TEE_L, TEE_RI)]
         gas += [_cyl(occ, "x", xc1, x_out, TUBE_RI)]                                       # inside the quartz tube

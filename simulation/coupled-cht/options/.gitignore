@@ -1,0 +1,11 @@
+# meshes are rebuilt by options/c_mesh.py in seconds; the OpenFOAM cases live outside the repo ($CHT_RUNS)
+out/mesh/*/cell.msh
+# CalculiX window-stress jobs (options/c_window_stress.py): mesh and input are regenerated; the JSON holds the result
+out/window_ccx/
+__pycache__/
+*.pyc
+# raw OpenFOAM cases live in $CHT_RUNS outside the repo; if one is pointed here, keep it out of git
+runs/
+processor*/
+log.*
+*.foam

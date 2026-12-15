@@ -1,0 +1,43 @@
+{
+ "title": "The tube's window peaks at 2.9 MPa at the slot, under fused quartz's 7 MPa design tension",
+ "tag": "SIMULATED, OpenFOAM v2412 CHT temperatures, CalculiX stress",
+ "size": "full",
+ "name": "options_window",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/c_pre750_window_stress.json",
+   "what": "CalculiX window stress"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/c_pre750_window.npz",
+   "what": "window outside-face temperatures"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/README.md",
+   "what": "A's two-way viewport stress, 7.9 MPa"
+  }
+ ],
+ "numbers": {
+  "c_window_MPa": 2.85,
+  "c_window_T": {
+   "window_max": 744.2,
+   "window_min": 615.3,
+   "slot_center_outer": 615.5,
+   "slot_center_inner": 640.5
+  },
+  "a_viewport_MPa": 7.9,
+  "b_viewport_MPa": 14.8
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "fc03c7f",
+ "checks": "pass"
+}

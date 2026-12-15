@@ -258,6 +258,7 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
     # energy
     Q = {r: wallheat(case, r) for r in json.loads((case / "mesh_setup.json").read_text())["regions"]}
     heater = -sum(v for k, v in Q.get("element", {}).items())
+    heater_top = -sum(v for k, v in Q.get("element_top", {}).items()) if "element_top" in Q else None   # options-B
     outside = {}
     for r, d in Q.items():
         for p, v in d.items():
@@ -298,7 +299,8 @@ def summarize(name: str, t: str | None = None, write_zone: bool = False):
                 gas_speed["cells_within_1pct_of_UMax"] = int((sp >= 0.99 * float(spec["UMax"])).sum())
     Tc_center = float(Z[len(gy) // 2, len(gx) // 2] - 273.15)
     s = dict(name=name, time=t, spec={k: v for k, v in spec.items() if not k.startswith("_")},
-             heater_W=round(heater, 2), outside_W=outside, outside_total_W=round(sum(outside.values()), 2),
+             heater_W=round(heater, 2), **({"heater_top_W": round(heater_top, 2)} if heater_top is not None else {}),
+             outside_W=outside, outside_total_W=round(sum(outside.values()), 2),
              gas_wall_W={k: round(v, 2) for k, v in gasw.items()}, mdot_kg_s=fits["mdot_kg_s"],
              coupon_top=dict(center_C=round(Tc_center, 1), min_C=round(float(Z.min() - 273.15), 1),
                              max_C=round(float(Z.max() - 273.15), 1), mean_C=round(float(Z.mean() - 273.15), 1),

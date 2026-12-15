@@ -1,0 +1,4 @@
+{"name": "optB3_top950_pre750", "mesh": "coarse_bare_sub15_topB", "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0,
+ "T_inlet": 1023.15, "T_set_C": 950.0, "T_set_top_C": 950.0, "carrier": "quartz", "coil": "bare", "nPhi": 2, "nTheta": 3,
+ "solverFreq": 10, "iters": 2000, "writeInterval": 500, "P": 101325.0, "init_from": "optB2_top950_pre0",
+ "variant": {"sub": [15, 15, 0.5], "top_heater": {"gap": 8.0}}}

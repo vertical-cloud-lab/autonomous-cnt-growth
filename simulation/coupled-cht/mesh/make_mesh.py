@@ -44,6 +44,10 @@ REGION_OF = {
     "QUARTZ_TUBE": "quartz", "TUBE_PLUG": "quartz", "CARRIER": "carrier",
     "STEM": "alumina", "BUTTON": "alumina", "ELEMENT": "element",
     "SHIELD_UP": "moly", "CONNECTOR": "peek", "SI": "coupon", "FOREST": "forest", "HEAT_SHIELD": "quartz",
+    # options-B (geometry.build(top_heater=...)): the top stage; its heater layer is its own region so that it can
+    # hold its own set point
+    "TOP_FLANGE": "steel", "BUTTON_T": "alumina", "STEM_T": "alumina", "ELEMENT_T": "element_top",
+    "SHIELD_T": "moly", "CLAMP_T": "steel", "PLATE_T": "steel", "POSTS_T": "steel", "CONNECTOR_T": "peek",
 }
 
 # element sizes in mm (linear tets): stage hot parts, gas at the stage, the jet, the plume, glass, mid parts, posts, far
@@ -57,9 +61,9 @@ LEVELS = {
     "fine": dict(h_hot=0.6, h_stage_gas=0.8, h_jet=1.2, h_plume=1.85, h_glass=2.2, h_mid=1.6, h_post=2.6, h_far=4.4,
                  h_bore=1.15, grad=0.16),
 }
-HOT = ("BUTTON", "ELEMENT", "CARRIER", "SI", "FOREST", "STEM")
-MID = ("SHIELD_UP", "CLAMP", "PLATE")
-POST = ("POSTS", "CONNECTOR")
+HOT = ("BUTTON", "ELEMENT", "CARRIER", "SI", "FOREST", "STEM", "BUTTON_T", "ELEMENT_T", "STEM_T")
+MID = ("SHIELD_UP", "CLAMP", "PLATE", "SHIELD_T", "CLAMP_T", "PLATE_T")
+POST = ("POSTS", "CONNECTOR", "POSTS_T", "CONNECTOR_T")
 GLASS = ("VP_GLASS", "VP_KOVAR", "HEAT_SHIELD")
 
 
@@ -81,7 +85,8 @@ def make(level: str, bare: bool, variant: dict, name: str):
     gmsh.option.setNumber("General.NumThreads", 1)
     gmsh.model.add(name)
     geo_kw = dict(inlet_open=True, outlet_open=True, with_forest=not bare)
-    geo_kw.update({k: v for k, v in variant.items() if k in ("sub", "sub_dy", "btn_r", "rec_r", "carrier", "elem_r")})
+    geo_kw.update({k: v for k, v in variant.items() if k in ("sub", "sub_dy", "btn_r", "rec_r", "carrier", "elem_r",
+                                                               "top_heater")})
     res = G.build(**geo_kw)
     occ = gmsh.model.occ
     # the button's recess under the carrier is a sealed gas pocket (1.35 mm): no flow can develop in it (Ra about
@@ -148,7 +153,11 @@ def make(level: str, bare: bool, variant: dict, name: str):
             fl.append(f)
     car = variant.get("carrier", G.CARRIER)
     hx, hy = car[0] / 2 + 6, car[1] / 2 + 6
-    fl.append(_box_field(L["h_stage_gas"], -hx, hx, -hy, hy, -22.0, G.Z_FACE + car[2] + 8.0, thick=6.0))   # stage gas
+    z_sg = G.Z_FACE + car[2] + 8.0
+    if variant.get("top_heater"):            # options-B: the stage gas reaches the top button's back
+        sub_t = (variant.get("sub") or G.SUB)[2]
+        z_sg = G.Z_FACE + car[2] + sub_t + float(variant["top_heater"].get("gap", 8.0)) + G.BTN_T
+    fl.append(_box_field(L["h_stage_gas"], -hx, hx, -hy, hy, -22.0, z_sg, thick=6.0))                      # stage gas
     fl.append(_box_field(L["h_jet"], -G.C - G.AD_L, 25.0, -16.0, 16.0, -14.0, 16.0, thick=6.0))            # jet, tube tip
     fl.append(_box_field(L["h_plume"], -40.0, 40.0, -40.0, 40.0, -14.0, G.C, thick=10.0))                  # plume
     fl.append(_box_field(L["h_bore"], xc1 - 1, -G.C, -G.TUBE_RO - 1, G.TUBE_RO + 1,
