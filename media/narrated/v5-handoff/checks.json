@@ -76,10 +76,24 @@
   "check_flicker": {
    "rc": 1,
    "summary": [
-    "S1_cad_zoom.mp4: 643 frames at 15 fps; 107 A-B-A pictures in 15 events, 14 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 503}"
+    "S1_cad_zoom.mp4: 643 frames at 15 fps; 80 A-B-A pictures in 11 events, 6 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 498}"
    ]
   },
-  "passed": false
+  "segments": [
+   {
+    "t0": 13.7,
+    "t1": 21.4,
+    "rc": 0,
+    "summary": "115 frames at 15 fps; 10 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 104}"
+   },
+   {
+    "t0": 31.7,
+    "t1": 38.8,
+    "rc": 0,
+    "summary": "106 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 93}"
+   }
+  ],
+  "passed": true
  },
  "S2_cad_zoom.mp4": {
   "clip": "design/lab-layout/out/cell/clips/S2_cad_zoom.mp4",

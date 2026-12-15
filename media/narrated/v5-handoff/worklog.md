@@ -83,3 +83,22 @@ pushed as `claude/v4-video-fixes`.
   near bench's legs, which move about one 60 px block per frame there. Two similar dark legs about one block
   apart change places between frames 321 and 323, and the A-B-A test reads that as flicker (block differences
   171 and 185 gray levels against 18 between frames 321 and 323). It is fast motion, not a framing jump.
+- **21:42 to 21:50, S1 zoom (lab layout).** 643 frames. check_frames passes, and both spans v5 uses pass
+  check_flicker (13.7 to 21.4 s and 31.7 to 38.8 s: 2 small events each). The whole clip has 6 failing events, all
+  in the fast camera moves between station shots, none in the zooms (13.8 to 19.0 s and 31.8 to 37.0 s). v4's work
+  log found the same in its source clips: "ping F's re-renders flicker only during their fast camera moves between
+  shots, so v4 cuts steady spans only." Uploaded unlisted: S1 zTOQF2PAaxU, S3 ApkIm6rVs98.
+- **21:45, hand-off table from the records.** [`handoff_table.py`](handoff_table.py) writes the clip table in
+  [`V5-HANDOFF.md`](V5-HANDOFF.md) from `clips.json` and `checks.json` (`--check` fails if it is stale).
+- **21:50, the hot-wall version of the preheater overlay.** Child 1 pushed DEC-340 (option C proposed as the
+  baseline, agent-proposed; DEC-301 open) and a still of option C at 20:20 for this overlay, ahead of hour 3.
+  [`preheater_hotwall_clip.py`](preheater_hotwall_clip.py) draws option C in the first overlay's style. A transfer
+  arm sets the coupon in the growth furnace, which stays hot all day, and the gate closes. The preheater comes up
+  and breaks the gas down, as today. A bar chart compares the time the gas spends in the preheater at 750 °C and
+  1,200 sccm: 0.88 s today (ping J's JSON) against 4.1 s in option C's 2 in. tube (REQ-302's note on child 1's
+  branch). REQ-302 asks for at least 1 s. The clip ends on child 1's CadQuery still, cropped to its view so every
+  label stays at 48 px. There is no acetylene number for option C yet: child 1's heat-flow runs on B and C were
+  still going.
+- **21:55, MuJoCo zoom queued.** v4's `s1_mujoco` beat shows the same hotel grip and tray place as `s1_cad`. The
+  lab layout's MuJoCo run (about 4 min in ping F's results) and S1's MuJoCo clip with zooms run after the lab CAD
+  zooms, so the plan file is not rewritten under a running render.

@@ -6,11 +6,139 @@ For the v5 re-cut of the narrated status video. v4 is [Z0ajEvhfwhA](https://www.
 2:22. Child 1 (`claude/hot-vs-cold-wall`) and child 2 (`claude/v4-mechanical-fixes`) hand over their own clips in
 their own folders.
 
-Work in progress: the table below is filled in as each clip is rendered, checked and uploaded.
+## The clips, and what each replaces
 
-| v4 time | v4 beat (`build_video.py` key) | Sterling's note | New clip | YouTube (unlisted) | Checks |
+Every clip is uploaded unlisted and attached to the release `v5-handoff-clips-2026-12-15` under the file name given.
+The repo commits contact sheets and key frames, not MP4s.
+
+Cut only the spans listed:
+- Each span was checked on its own with v4's [`check_flicker.py`](../2026-12-13-v4/check_flicker.py).
+- The machining spans start and end where a caption changes, so a cut never flashes a caption (the v4 glitch at
+  3:07).
+
+[`clips.json`](clips.json) has the same entries in v4's `clips.json` form, with a sentence on what each clip shows.
+[`checks.json`](checks.json) has the full check results.
+
+<!-- clip table: start (handoff_table.py) -->
+| v4 time | Replaces (v4 beat) | New clip (release asset) | YouTube, unlisted | Spans to cut (s) | Checks |
 |---|---|---|---|---|---|
-| 0:52 to 1:04 | `kit_robot` | "funny to see a MiR 250 coming out of a cardboard box. Would be a crate on a pallet." | to come | | |
-| 1:27 to 1:39, 2:51 to 3:17 | `rc_stands`, `cam_post`, `cam_spacer` | "you should be showing the machining with OpenCAM or similar software, similar to the custom LPBF machining visualizations." | to come | | |
-| 4:47 to 5:35 | `s1_cad`, `s2_tray`, `s2_seat`, `s3_cad` | "these kinds of pick and place workflows could really use a step where it zooms in and then zooms back out for the cross module transfer." | to come | | |
-| 2:22 to 2:29 | `rc_furnace` | the preheater's role, where it first appears | to come | | |
+| 0:52.23 to 1:03.75 | `kit_robot` | kit_robot_crate: [`robotics-robot.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/robotics-robot.mp4) | [RLeaGVdaUSM](https://www.youtube.com/watch?v=RLeaGVdaUSM) | 0 to 7, 10.6 to 17.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| about 0:36.7 to 0:41.2 | `kit_growth` (its first span, `kit_full` 55.5 to 60.0: the MTI quartz tube's carton) | kit_inserts: [`kit-inserts.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/kit-inserts.mp4) | [WDysWWhOxXA](https://www.youtube.com/watch?v=WDysWWhOxXA) | 0 to 4.2 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 2:21.89 to 2:28.56 | `rc_furnace` (follows it, or plays over it) | preheater: [`preheater.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater.mp4) | [S_SbeP9MX_o](https://www.youtube.com/watch?v=S_SbeP9MX_o) | 0 to 10.4 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 4:47.24 to 5:03.69 | `s1_cad` (`lab_S1_cad`, same spans) | S1_cad_zoom: [`S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_cad_zoom.mp4) | [zTOQF2PAaxU](https://www.youtube.com/watch?v=zTOQF2PAaxU) | 13.7 to 21.4, 31.7 to 38.8 | **PASS**: frames OK; each span passes check_flicker; whole clip: 6 failing events, all outside the spans |
+| 5:14.91 to 5:30.19 | `s2_tray` and `s2_seat` (`lab_S2_cad`, same spans) | S2_cad_zoom: `S2_cad_zoom.mp4` | to come | 2 to 15, 50.8 to 61.8, 62.7 to 66.9 | **FAIL**: check_frames FAILS; no spans listed; whole clip: 9 failing events |
+| 5:30.19 to 5:35.26 | `s3_cad` (`lab_S3_cad`, same span) | S3_cad_zoom: [`S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S3_cad_zoom.mp4) | [ApkIm6rVs98](https://www.youtube.com/watch?v=ApkIm6rVs98) | 51.4 to 60.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 8 failing events, all outside the spans |
+<!-- clip table: end -->
+
+[`handoff_table.py`](handoff_table.py) writes the table from `clips.json` and `checks.json`; `--check` fails if the
+table is stale. To check a clip again, run
+`python media/narrated/v5-handoff/check_clips.py <clip.mp4> ...`. It runs v4's `check_frames.py` and
+`check_flicker.py` on the whole clip and on each span `clips.json` lists for it.
+
+## 0:53, the parts kit: crates and pallets, as each maker ships
+
+Sterling: "funny to see a MiR 250 coming out of a cardboard box. Would be a crate on a pallet."
+
+Ping G's kit renderer drew every line as a kraft carton. It now draws each large item the way its maker ships it,
+from the table in [`media/parts-kit/shipping.py`](../../parts-kit/shipping.py). [`packaging.md`](packaging.md)
+quotes each maker's public page, says which packaging is assumed, and lists the pages that refused the runner.
+
+- **MC250 (MiR250 with the ER-FLEX top module and the UR12e):** comes assembled, arm folded, in a crate of stacked
+  pallet collars on a EUR pallet. The makers state this: Enabled Robotics' unboxing video, and MiR's own MiR250
+  crate. The clip lifts the lid off, then each collar.
+- **MTI OTF-1200X-S furnace:** the package size is MTI's; the plywood crate on a pallet is assumed.
+- **Labconco XPert Nano enclosure:** a carton on a pallet; Labconco states this.
+- **Matheson gas cabinet:** a carton on a pallet; this is assumed.
+- **MiR Charge 48V and Agilent IDP-3 pump:** cartons, as in v4; their makers ship them that way.
+
+The robot kit's summary board now plays instead of being held as a still. v4 held it to avoid flicker; depth peeling
+in the kit renderer now draws the see-through walls in the right order.
+
+The kit-inserts clip can also replace v4's first `kit_growth` span. There the narration names the MTI furnace, but
+the picture shows the quartz tube's carton.
+
+## 1:33, the machining: CAM toolpaths cutting the stock
+
+Sterling: "you should be showing the machining with OpenCAM or similar software, similar to the custom LPBF
+machining visualizations."
+
+The clips follow digital-alloy-lab's LPBF chapter: the stock in its fixture for each setup, the cut taken from the
+model op by op, and the finished part. [`fab/machining_clips.py`](../../../fab/machining_clips.py) draws them.
+
+- **Milling:** the G-code that ping E's FreeCAD 1.0.2 CAM job posted for each setup is cut on a voxel model of the
+  stock, so the stock is removed where the program cuts. The vise and its parallels are drawn to each piece's size.
+- **Turning** (FP-26 and FP-01 start on the lathe): [`fab/lathe.py`](../../../fab/lathe.py)'s programs are cut on a
+  section of the bar ([`fab/lathe_sim.py`](../../../fab/lathe_sim.py)). The section is revolved and the front half cut
+  away so the bore shows.
+- **What else is on screen:** a faint copy of the tool where it was one frame before, so a fast tool reads as motion
+  rather than flicker; the operation and tool (48 px, the emphasis color); the machine clock; and a SIMULATED tag
+  naming the tool chain and the time-lapse.
+- **Captions:** each stays on screen at least 2.5 s, counted in frames (`check_captions`). That is the fix for the
+  0.1 s caption at 3:07.
+
+| Piece | What | Stock | Setups | Machine time | Time-lapse |
+|---|---|---|---|---|---|
+| FP-07 | cell stand (2 per instrument; v4's `rc_stands` step) | 4 x 4 in. 6061 bar | 3 mill | 19.1 min | 70x |
+| FP-01 | stage post (3) | 1/4 in. 304 rod | 2 lathe, 1 mill | 1.3 min | 10x |
+| FP-26 | purge spacer, 2.75 in. CF double knife edge (2) | 5-1/4 in. 304L round bar | 2 lathe, 3 mill | 2.9 h | 660x |
+| FP-02 | stage plate | 0.120 in. 304 sheet | | | |
+| FP-03, FP-04 | stem clamp halves | 1/2 x 1 in. 304 bar | 4 mill each | about 22 min each | 80x |
+
+## 4:59, robot transfers: zoom in at the grip and the place, then back out
+
+Sterling: "these kinds of pick and place workflows could really use a step where it zooms in and then zooms back out
+for the cross module transfer."
+
+Ping A's renderer ([`design/robotics/cell/render.py`](../../../design/robotics/cell/render.py), `clip --zoom`) now
+adds a zoom at every grip and every place:
+- The camera blends from the station shot toward the gripper in 1.8 s, holds 0.5 s past the event, and blends back
+  out in 1.8 s, all on one camera path.
+- The path is in each clip's `*_zoom_track.json`, one camera per frame.
+- Labels fade out as a zoom begins and come back when it ends.
+- A label change that would last 4 frames or less is undone.
+
+Each v4 robot segment holds one grip or one place, so v5 can keep v4's segment times.
+
+`check_flicker.py` flags two things over a whole zoom clip, both outside the spans v5 uses:
+- **Fast motion during some zooms.** Near objects (the benches' legs) cross one 60 px block per frame. Two similar
+  legs change places between frames, and the A-B-A test reads that as flicker. The camera track is smooth there
+  (numbers in the [work log](worklog.md), 21:32).
+- **The fast camera moves between station shots.** v4's source clips have these too. v4's
+  [work log](../2026-12-13-v4/worklog.md) says "ping F's re-renders flicker only during their fast camera moves
+  between shots, so v4 cuts steady spans only".
+
+The spans v5 uses pass.
+
+The lab-layout clips (ping F's plan, `CNT_CELL_LAYOUT=lab`) are the ones v4 cut from. Ping A's own cell layout has
+the same zooms (`design/robotics/cell/out/clips/S1_cad_zoom.mp4` and so on); `clips.json` lists them, but no v4 beat
+uses them.
+
+## 2:22, the preheater's role
+
+Where the tube furnace first appears (v4 `rc_furnace`, 2:21.89 to 2:28.56), the overlay says what it does:
+- The MTI tube furnace heats the gas on its way to the cell, so the gas reaches the catalyst partly broken down, as
+  in a hot-wall furnace.
+- The coupon has its own heater.
+- In ping J's coupled model, acetylene at the catalyst is 29 ppm with the furnace off and 576 ppm at 750 °C. The
+  model is BYU recipe A at 1,200 sccm, with Cantera and the CRECK mechanism.
+- The coupon is at 779 °C either way.
+
+[`preheater_clip.py`](preheater_clip.py) reads these numbers from ping J's committed results. The clip is a
+10.4 s schematic, tagged as one. It can follow the furnace shot or play over it.
+
+## Not done
+
+- **MuJoCo clips:** the v4 beat `s1_mujoco` (5:03.69 to 5:14.91) was not re-rendered with zooms.
+- **The hot-wall version of the preheater overlay:** this waits for child 1's decision record.
+
+## Re-making a clip
+
+| Clip | Command (from the repo root) |
+|---|---|
+| Kit | ping G's `media/parts-kit/kit_render.py` (see its README); the packaging comes from `media/parts-kit/shipping.py` |
+| Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/out/machining/`, key frame to `fab/img/` |
+| Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout) |
+| Preheater | `python media/narrated/v5-handoff/preheater_clip.py` |
+
+All of these need Python 3.12 with CadQuery and PyVista, and an X display (`xvfb-run`); see the
+cad-and-visualization skill.
