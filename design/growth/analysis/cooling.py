@@ -162,5 +162,59 @@ def main():
     return 0 if all(ok for _, ok, _ in checks) else 1
 
 
+def figure() -> Path:
+    """out/cooling_load.png (1920 x 1080, for the v5 re-cut): heat into the water against the chiller's capacity."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    res = json.loads((OUT / "cooling.json").read_text())
+    cap = res["inputs"]["chiller_W"][0]
+    deg = "\u00b0C"
+    names = [f"750 {deg}: coupled heat-flow model", f"950 {deg}: design load", f"750 {deg}: hand upper bound",
+             f"950 {deg}: hand upper bound"]
+    rows = [(nm, w) for nm, (_, w) in zip(names, res["heat_rows"])]
+    design = rows[1][1]
+    fig, ax = plt.subplots(figsize=(19.2, 10.8), dpi=100)
+    fig.subplots_adjust(left=0.03, right=0.97, top=0.84, bottom=0.17)
+    y = [3.0, 2.0, 1.0, 0.0]
+    col = ["#9aa6b2", "#2f6db5", "#c9d0d7", "#c9d0d7"]
+    box = dict(facecolor="white", edgecolor="none", pad=1.5)
+    ax.axvline(cap, color="#222", lw=4, zorder=1)
+    ax.axvline(300, color="#555", lw=3, ls=(0, (6, 4)), zorder=1)
+    for yy, (name, w), c in zip(y, rows, col):
+        ax.barh(yy, w, height=0.42, color=c, zorder=2)
+        ax.text(4, yy + 0.26, name, fontsize=34, va="bottom", ha="left", color="#222", bbox=box, zorder=3)
+        ax.text(w + 8, yy, f"{w:.0f} W", fontsize=34, va="center", ha="left", color="#222", bbox=box, zorder=3)
+    ax.text(cap + 8, 3.78, f"chiller: {cap:.0f} W", fontsize=34, va="bottom", ha="left", color="#222")
+    ax.text(296, 3.78, "POC-302 trigger: 300 W", fontsize=34, va="bottom", ha="right", color="#555")
+    ax.set_xlim(0, 760)
+    ax.set_xticks(range(0, 701, 100))
+    ax.set_ylim(-0.45, 4.3)
+    ax.set_yticks([])
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(axis="x", labelsize=34)
+    ax.set_xlabel("heat into the cooling water (W)", fontsize=34)
+    fig.text(0.03, 0.935, f"The chiller covers the design load {cap / design:.1f} times over",
+             fontsize=44, fontweight="bold", va="center", color="#111")
+    fig.text(0.03, 0.025, f"SIMULATED  \u00b7  cooling.py: 750 {deg} from the coupled heat-flow model, 950 {deg} scaled "
+             "by the hand estimate's ratio", fontsize=24, color="#888")
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    W_, H_ = fig.bbox.width, fig.bbox.height
+    for t in fig.findobj(plt.Text):
+        if not t.get_text() or not t.get_visible():
+            continue
+        b = t.get_window_extent(r)
+        assert b.x0 >= -0.5 and b.x1 <= W_ + 0.5 and b.y0 >= -0.5 and b.y1 <= H_ + 0.5, f"clipped: {t.get_text()!r}"
+    out = OUT / "cooling_load.png"
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    if "--figure" in sys.argv:
+        print("wrote", figure())
+    sys.exit(rc)

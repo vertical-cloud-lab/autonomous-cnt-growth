@@ -27,7 +27,7 @@ Friction coefficient 0.3 (stainless on bare 6061, a cautious low value). Roll mo
 | 7 | Cooling coil, one tube, filled with water | 15.90 | -0, 9, 12 | 1.34 | 2.67 | holds | 50, 60, 50, 60 | -0, 14 |
 | 8 | First carrier on the heater | 15.91 | -0, 9, 12 | 1.34 | 2.68 | holds | 50, 60, 50, 60 | -0, 14 |
 | 9 | Gate nipple and centering ring | 17.70 | -0, -6, 10 | -1.10 | 2.98 | holds | 66, 57, 65, 57 | 0, -12 |
-| 10 | Gate valve on its rest, then the claws (valve rest in) | 22.79 | 0, -60, 41 | -13.46 | 3.83 | rolls | 66, 57, 66, 57 | 0, -13 |
+| 10 | Gate valve on its rest, then the claws (valve rest in) | 22.79 | 0, -60, 41 | -1.28 | 2.99 | holds | 66, 57, 66, 57 | 0, -13 |
 | 11 | Valve rest out: the locator holds the valve | 22.79 | 0, -60, 41 | -13.46 | 3.83 | rolls | 129, 29, 129, 29 | 0, -141 |
 | 12 | Tube coupling on the inlet adapter | 23.14 | -2, -59, 40 | -13.45 | 3.89 | rolls | 132, 32, 128, 28 | 0, -141 |
 | 13 | Quartz tube in (the furnace carries most of it) | 23.26 | -4, -59, 40 | -13.45 | 3.91 | rolls | 133, 33, 128, 28 | 0, -141 |

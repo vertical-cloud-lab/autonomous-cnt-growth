@@ -34,6 +34,13 @@ def r_xy(c):
 
 def main(quick: bool) -> dict:
     c = E.Clip("reaction-chamber", "Reaction chamber: the full build", quick=quick)
+    # the first frame of every step, so a re-cut can take one step out of the video (issue 84: V5-HANDOFF.md)
+    starts, begin0 = [], c.begin
+
+    def begin(title, line1="", line2="", tag="RENDER"):
+        starts.append(dict(step=c.n_step + 1, title=title, frame=c.nframes))
+        begin0(title, line1, line2, tag)
+    c.begin = begin
     g = c.load("growth")
     # ---------------------------------------------------------------- items
     c.parts("growth", ["deck", "cell_stand", "cell_stand_screws", "cell_cross", "inlet_adapter", "exhaust_adapter",
@@ -229,7 +236,7 @@ def main(quick: bool) -> dict:
     c.fit(["chiller"], (0, 1, 0), 300, "Set the chiller on the floor beside the growth enclosure",
           "Laird NRC400 recirculating chiller: 400 W at 20 C, 1 L/min",
           "Its air needs 0.4 m clear in front and behind, so not on the shelf",
-          focus=["chiller", "frame"], prefer=(220, 22), spread=40, margin=1.08)
+          focus=["chiller", "frame"], prefer=(215, 16), spread=40, margin=1.08)
     c.show(air, state="fitted")
     c.shoot(c.nf(1.2), key=f"{c.n_step:02d}")
     c.fit(["water_fittings", "flow_switch"], (0, 0, 1), 120, "Under the deck: adapters and the flow switch",
@@ -361,7 +368,8 @@ def main(quick: bool) -> dict:
             names=["cell_cross", "gate_valve", "furnace_chamber", "exhaust_cross", "pump_valve", "top_blank",
                    "viewport_flange", "cell_stand", "cell_locator", "cell_holddown"], seconds=7.0, degrees=100, el=24,
             az0=215)
-    return c.close(dict(source="design/growth/cad/model.py", instructions="design/growth/build/ASSEMBLY.md"))
+    return c.close(dict(source="design/growth/cad/model.py", instructions="design/growth/build/ASSEMBLY.md",
+                        step_starts=starts))
 
 
 def take_out(c: E.Clip, name: str, along, dist: float, title: str, line1: str, line2: str, focus, prefer):

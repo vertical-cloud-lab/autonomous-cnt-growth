@@ -349,17 +349,20 @@ def analyse(mp: dict) -> dict:
         names = names + st["add"]
         m, cg = body(parts, names, g)
         W = m * G
+        # the valve rest carries the valve's weight while the claws go on: its share comes off the cross
+        mv, cv = 0.0, np.zeros(3)
+        if st.get("fixture") == "valve rest":
+            mv, cv = body(parts, ["gate_valve", "gate_valve_gate"], g)
+        Wc = W - mv * G
         # old cradles: roll moment about the axis against friction at the two cradle lines
-        M_roll = W * cg[1]                                    # N mm (positive rolls the top toward +Y)
-        cap_old = MU * W * friction_R
+        M_roll = W * cg[1] - mv * G * cv[1]                   # N mm (positive rolls the top toward +Y)
+        cap_old = MU * Wc * friction_R
         # V-grooves alone (before the locator is set): friction at four faces, normal sum W / cos 45
-        cap_v = MU * (W / math.cos(math.radians(45))) * R
+        cap_v = MU * (Wc / math.cos(math.radians(45))) * R
         extra = []
         if st.get("vacuum"):
             extra.append(((0, 0, -thrust), (bt[0], bt[1], bt[2])))
-        if st.get("fixture") == "valve rest":
-            # the rest carries the valve's weight while the claws go on: take the valve out of the body's load
-            mv, cv = body(parts, ["gate_valve", "gate_valve_gate"], g)
+        if mv:
             extra.append(((0, 0, mv * G), tuple(cv)))
         if st.get("hold"):
             extra.append(((0, 0, -HOLD_N), (-g["cross_c2f"], 0.0, R)))
@@ -604,7 +607,8 @@ def figure(res: dict, path: Path) -> None:
     ax.plot(x, fric, color="#d1495b", lw=5, drawstyle="steps-mid")
     k = next(i for i, t in enumerate(steps) if t["title"].startswith("Valve rest out"))
     ratio = roll[k] / fric[k]
-    ax.text(k - 1.4, max(roll) + 0.5, f"gate valve on: {roll[k]:.1f} N m", fontsize=30, va="bottom", color="#222")
+    ax.text(k - 1.4, max(roll) + 0.5, f"gate valve on, rest out: {roll[k]:.1f} N m", fontsize=30, va="bottom",
+            color="#222")
     ax.set_ylim(0, max(roll) + 2.6)
     ax.text(len(steps) - 0.5, fric[-1] + 0.6, "friction the old round\ncradles can give", fontsize=26, color="#d1495b",
             ha="right", va="bottom")
