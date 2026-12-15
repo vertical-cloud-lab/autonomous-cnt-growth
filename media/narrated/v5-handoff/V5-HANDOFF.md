@@ -74,8 +74,11 @@ model op by op, and the finished part. [`fab/machining_clips.py`](../../../fab/m
 - **What else is on screen:** a faint copy of the tool where it was one frame before, so a fast tool reads as motion
   rather than flicker; the operation and tool (48 px, the emphasis color); the machine clock; and a SIMULATED tag
   naming the tool chain and the time-lapse.
-- **Captions:** each stays on screen at least 2.5 s, counted in frames (`check_captions`). That is the fix for the
-  0.1 s caption at 3:07.
+- **Captions:** each stays on screen at least 2.5 s, counted in frames (`check_captions`).
+- **The 0.1 s caption at 3:07:** v4's `cam_spacer` (from 3:05.03) played ping E's `cam_FP-26` from its start, and a
+  caption flashed about 2 s in. v4's README had already fixed one such flash, made by cutting just after a caption
+  change. The new FP-26 clip that replaces `cam_FP-26` holds every caption at least 2.5 s. Its listed span starts
+  and ends at caption changes, so neither the clip nor the cut can flash a caption.
 
 | Piece | What | Stock | Setups | Machine time | Time-lapse |
 |---|---|---|---|---|---|
@@ -132,10 +135,24 @@ Where the tube furnace first appears (v4 `rc_furnace`, 2:21.89 to 2:28.56), the 
 [`preheater_clip.py`](preheater_clip.py) reads these numbers from ping J's committed results. The clip is a
 10.4 s schematic, tagged as one. It can follow the furnace shot or play over it.
 
+**The hot-wall version** ([`preheater_hotwall_clip.py`](preheater_hotwall_clip.py), 17 s) is for a v5 that presents
+option C as the baseline. Child 1's DEC-340 proposes option C; it is agent-proposed, and DEC-301 stays open for Rob
+and Sterling. The clip shows option C in the same style:
+- A transfer arm sets the coupon on its quartz sled in a second MTI furnace, which stays at the recipe's 750 °C all
+  day. The arm backs out and the inner gate closes.
+- Today's MTI furnace still preheats the gas.
+- A bar chart gives the time the gas spends in the preheater at 750 °C and 1,200 sccm: 0.88 s in today's 1 in. tube
+  (ping J's JSON) against 4.1 s in option C's 2 in. tube (REQ-302's note on child 1's branch). REQ-302 asks for at
+  least 1 s.
+- It ends on child 1's CadQuery still of option C (`c_overview.png` at a1bfdd2). The still is cropped to its view,
+  so every label stays at 48 px.
+
+There is no acetylene number for option C yet: child 1's heat-flow runs on options B and C were still going when
+this was made. If they report one, the bar chart can show it the way `preheater.mp4` does.
+
 ## Not done
 
 - **MuJoCo clips:** the v4 beat `s1_mujoco` (5:03.69 to 5:14.91) was not re-rendered with zooms.
-- **The hot-wall version of the preheater overlay:** this waits for child 1's decision record.
 
 ## Re-making a clip
 
@@ -144,7 +161,7 @@ Where the tube furnace first appears (v4 `rc_furnace`, 2:21.89 to 2:28.56), the 
 | Kit | ping G's `media/parts-kit/kit_render.py` (see its README); the packaging comes from `media/parts-kit/shipping.py` |
 | Machining | `CNT_FAB_SCRATCH=/tmp/cnt-fab python fab/machining_clips.py FP-07`: MP4 to the scratch folder, JSON to `fab/out/machining/`, key frame to `fab/img/` |
 | Zoom | `CNT_CELL_LAYOUT=lab CNT_VENDOR_CAD=off python design/robotics/cell/render.py clip --kind cad --seq S1 --zoom`, then `encode --clip S1_cad_zoom` and `sheet --clip S1_cad_zoom` (drop `CNT_CELL_LAYOUT` for ping A's layout) |
-| Preheater | `python media/narrated/v5-handoff/preheater_clip.py` |
+| Preheater | `python media/narrated/v5-handoff/preheater_clip.py`; the hot-wall version `preheater_hotwall_clip.py` (reads child 1's still from commit a1bfdd2, so fetch `claude/hot-vs-cold-wall` first) |
 
-All of these need Python 3.12 with CadQuery and PyVista, and an X display (`xvfb-run`); see the
-cad-and-visualization skill.
+The kit, machining and zoom clips need Python 3.12 with CadQuery and PyVista, and an X display (`xvfb-run`); see the
+cad-and-visualization skill. The preheater clips need only Pillow and ffmpeg.
