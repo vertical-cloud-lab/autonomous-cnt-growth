@@ -196,6 +196,25 @@
   ],
   "what": "the heater-stage post (FP-01) from 1/4 in. 304 rod, for \"two lathe operations and one mill setup\": the lathe facing the end in setup A1 (2.48 s), then the mill drilling the first of its two 0.99 mm holes in setup B (3.46 s), 5.94 s for the 5.93 s beat. The whole clip: 2 lathe and 1 mill setup, 1.3 min of machine time at 10x, 32.6 s"
  },
+ "cam_spacer_FP-26": {
+  "id": "at4CcjQcM9U",
+  "file": "FP-26.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "cam_spacer (cam_FP-26, where v4's 0.1 s caption flashed at 3:07)",
+  "v4_time": "3:05.03 to 3:17.03",
+  "segments": [
+   [
+    0.0,
+    4.96
+   ],
+   [
+    30.0,
+    37.0
+   ]
+  ],
+  "what": "the purge spacer (FP-26) from 5-1/4 in. 304L bar, for \"would need a five-and-a-quarter-inch bar\": the lathe facing and center-drilling the bar (4.96 s), then the mill cutting the outline around the port boss, about 2.4 h of the 2.9 h (7.0 s), 11.96 s for the 12.0 s beat. Every caption lasts at least 2.48 s and both spans start at a caption change, so no caption can flash. The groove too narrow for the 3 mm blade is not in the program (ping E's fab/README.md), so it is not shown. The whole clip: 2 lathe and 3 mill setups, 175 min of machine time at 660x, 87.8 s"
+ },
  "pingA_S1_cad_zoom": {
   "id": "ZMrYm-LUOiU",
   "file": "pingA_S1_cad_zoom.mp4",

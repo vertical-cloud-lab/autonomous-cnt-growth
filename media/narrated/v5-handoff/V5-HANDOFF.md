@@ -33,6 +33,7 @@ Cut only the spans listed:
 | 1:27.22 to 1:39.40 | `rc_stands` (reaction-chamber build clip 3.62 to 15.80) | rc_stands_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 0 to 11.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:51.15 to 2:59.10 | `cam_post`, its first part (`cam_FP-07` 0 to 7.95) | cam_post_FP-07: [`FP-07.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-07.mp4) | [boOaenDjSWg](https://www.youtube.com/watch?v=boOaenDjSWg) | 11.72 to 18.72 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:59.10 to 3:05.03 | `cam_post`, its second part (`cam_FP-01` 0 to 5.95) | cam_post_FP-01: [`FP-01.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-01.mp4) | [OZpruFlTx6w](https://www.youtube.com/watch?v=OZpruFlTx6w) | 0 to 2.48, 25.04 to 28.5 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 3:05.03 to 3:17.03 | `cam_spacer` (`cam_FP-26`, where v4's 0.1 s caption flashed at 3:07) | cam_spacer_FP-26: [`FP-26.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/FP-26.mp4) | [at4CcjQcM9U](https://www.youtube.com/watch?v=at4CcjQcM9U) | 0 to 4.96, 30 to 37 | **PASS**: frames OK; each span passes check_flicker; whole clip: 1 failing events, all outside the spans |
 |  | not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout | pingA_S1_cad_zoom: [`pingA_S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/pingA_S1_cad_zoom.mp4) | [ZMrYm-LUOiU](https://www.youtube.com/watch?v=ZMrYm-LUOiU) | 16.4 to 21.7, 35.5 to 40.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 5 failing events, all outside the spans |
 <!-- clip table: end -->
 
@@ -79,11 +80,25 @@ model op by op, and the finished part. [`fab/machining_clips.py`](../../../fab/m
 - **What else is on screen:** a faint copy of the tool where it was one frame before, so a fast tool reads as motion
   rather than flicker; the operation and tool (48 px, the emphasis color); the machine clock; and a SIMULATED tag
   naming the tool chain and the time-lapse.
-- **Captions:** each stays on screen at least 2.5 s, counted in frames (`check_captions`).
+- **Captions:** each stays on screen for 2.5 s or more: at least 62 frames (2.48 s) at 25 frame/s, counted in
+  frames (`check_captions`).
+- **Setup ends:** the last 3 frames of each setup hold the picture from before the tool's last retract, so the
+  retract cannot show for a frame or two before the next card (FP-07's first render failed `check_flicker.py` on
+  that).
 - **The 0.1 s caption at 3:07:** v4's `cam_spacer` (from 3:05.03) played ping E's `cam_FP-26` from its start, and a
   caption flashed about 2 s in. v4's README had already fixed one such flash, made by cutting just after a caption
-  change. The new FP-26 clip that replaces `cam_FP-26` holds every caption at least 2.5 s. Its listed span starts
-  and ends at caption changes, so neither the clip nor the cut can flash a caption.
+  change. The new FP-26 clip that replaces `cam_FP-26` holds every caption at least 2.48 s. Both of its listed
+  spans start at a caption change, and every caption inside them shows for at least 2.48 s, so neither the clip
+  nor the cut can flash a caption.
+- **Spans:** `cam_spacer` (12.0 s, "would need a five-and-a-quarter-inch bar") gets FP-26's lathe on the 5-1/4 in.
+  bar (0 to 4.96 s), then the mill cutting the outline around the port boss (30.0 to 37.0 s), the 2.4 h of milling
+  that ping E's [`fab/README.md`](../../../fab/README.md) gives as the reason to buy or simplify the part. The groove
+  too narrow for the 3 mm blade is not programmed, so no clip shows it. `cam_post` (13.88 s) gets FP-07's setup B
+  (7.0 s) and then FP-01's lathe facing (2.48 s) and mill drilling (3.46 s), for "two lathe operations and one mill
+  setup". `rc_stands` (12.18 s) gets FP-07's setup A (11.72 s; hold its last frame 0.46 s).
+- **Whole clips:** FP-07 and FP-01 pass `check_flicker.py` from end to end. FP-26 has one failing event outside its
+  spans, at 23.0 s in setup A2's roughing: 5 blocks, the threshold. At 660x the lathe's roughing passes go back and
+  forth faster than the frame rate.
 
 | Piece | What | Stock | Setups | Machine time | Time-lapse |
 |---|---|---|---|---|---|

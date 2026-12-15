@@ -141,3 +141,12 @@ pushed as `claude/v4-video-fixes`.
   as in ping F's run), and the clip rendered through GLFW. 643 frames; check_frames passes, and both spans v5 uses
   (13.7 to 21.4 s and 31.7 to 38.0 s) pass check_flicker. Its 5 failing whole-clip events (2.0, 4.1, 9.4, 22.9 and
   29.3 s) are the camera moves between shots, as in the CAD clip. Uploaded unlisted: KGzggkm5WYY.
+- **22:58 to 23:02, FP-26 (the purge spacer).** 2196 frames, 87.8 s at 660x, rendered in 90 min, then
+  `--fix-ends FP-26` (5 setup ends). check_frames passes. Both spans for `cam_spacer` pass check_flicker: the lathe
+  on the 5-1/4 in. bar (0 to 4.96 s) and the mill outline around the port boss (30.0 to 37.0 s). The whole clip
+  has one failing event, at 23.0 s in setup A2's roughing (5 blocks, the threshold), outside the spans: at 660x the
+  roughing passes go back and forth faster than the frame rate. Uploaded unlisted: at4CcjQcM9U. While FP-26
+  finished, FP-02 (not in v4) was paused for 25 min to give it the CPU.
+- **22:56, ping A's own-layout S1 zoom.** 686 frames; both zoom spans (16.4 to 21.7 s and 35.5 to 40.9 s) pass
+  check_flicker; the 5 failing whole-clip events are the camera moves between shots. Uploaded unlisted:
+  ZMrYm-LUOiU, release asset `pingA_S1_cad_zoom.mp4`.
