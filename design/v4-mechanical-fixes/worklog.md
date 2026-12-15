@@ -39,3 +39,35 @@ on the local branch `claude/v4-mechanical-fixes`, from `origin/claude/video-v3` 
 - **21:45 on, render and hand-off.** Full chamber render (`reaction_chamber.py`, CNT_VENDOR_CAD=off) and
   `check_all.py` in parallel; `cut_clips.py` cuts the per-note clips from the render's step frames and writes
   v5's `SHOTS` lines; `V5-HANDOFF.md`.
+
+## 2026-12-15, retry (same job, another seat)
+
+The first attempt ran out of its allowance at 22:10 with the full chamber render, a growth-model rebuild and the
+assembly check still running on the runner. The retry started at 22:10, picked those up, and carried on.
+
+- **22:10 to 22:20, reading.** This log, `V5-HANDOFF.md`, PR 86, the first attempt's progress comment and the three
+  running jobs (render at step 37 of 52).
+- **22:20 to 22:30, 1:58 quartz contact.** The brief asked for contact (Hertz) stress against fused quartz's allowable
+  with a safety factor; `supports.py` had the steel contacts but not the quartz. Now: the quartz rests only on soft or
+  broad supports (O-ring, fiber liner, a flat on the heater's flat rim). The one hard contact the design could drift
+  into, the tube on the coupling's steel bore edge (1.16 N on 5 mm), gives 18 MPa (Hertz line contact) and, sliding
+  as it heats, 10.8 MPa of surface tension (2 mu p0, Johnson 1985, section 7.2): 4.4 times under the 48 MPa design
+  strength, 1.6 times the 6.8 MPa design stress. So the alignment budget and the feeler-gauge step are what keep the
+  tube safe. 12 of 12 checks pass. Commit 04f9bb6.
+- **22:20 to 22:25, BOM.** G57a (the chiller's hose ends) fully specified: CPC PLCD22006, the valved in-line insert
+  that mates the NRC400's PLCD16006 bodies; DigiKey returned a 403 challenge, so Zoro (the flow switch's vendor) from a
+  search snippet. The McMaster lines stay to-source: McMaster's pages are scripted and returned nothing to a plain
+  fetch or to the fetch tool, and search snippets gave conflicting part numbers. Commit 4dd6c60.
+- **22:25 to 22:35, 4:26 still.** `site_plan_figure.py`: the lab plan with the eight things Facilities must confirm
+  (room length, width and ceiling, door, hood airflow, the gas cabinet's outside wall, seven 20 A circuits, the
+  chiller's gap). The chiller's gap is 816 mm against the 913 mm it needs. The 4:26 clip is now this plan (8 s) and
+  the open-item count (6 s); uploaded unlisted as R8Ag-6mCAMs.
+- **22:27, first full render done:** 5,949 frames, 238.0 s, 52 of 52 steps on target. v4's `check_flicker.py` failed
+  it in five camera moves (0:57, 1:52, 1:57, 2:01 and 3:11; up to 80 blocks). By eye: on a long move the frame
+  posts near the camera shift by more than half their width per frame (steps 14, 24, 25, 26 and 44). A `slow_moves`
+  block in the clip script makes those moves 2.5 times the engine's default time (at most 5.5 s); the engine is
+  unchanged. Re-render started 22:33. Commit d873f3f.
+- **22:34, growth model rebuilt** (vendor CAD off, as the committed outputs are): 33 checks pass. The assembly check
+  the first attempt ran with vendor CAD off failed on the DAQ's screws, which pass with vendor CAD on; the committed
+  `check_assembly.txt` (vendor CAD on) had one failure before this branch, the limit controllers against the
+  controls box. Neither is in the parts this branch changed.
