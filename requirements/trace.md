@@ -146,7 +146,7 @@
 | enabling: operation, safety | 7 | 4,285 | 4,285 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 128 | 49,434 | 74,683 | 0 |
+| enabling: safety | 128 | 49,443 | 74,663 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
