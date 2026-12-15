@@ -132,6 +132,7 @@
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
 - RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
+- RISK-322 (level II): Cooling water stops while the stage heater is on, and the cross's seals overheat
 
 ## BOM cost by science question
 
@@ -142,15 +143,15 @@
 | enabling: facility, operation | 3 | 160 | 240 | 0 |
 | enabling: operation | 10 | 697 | 749 | 0 |
 | enabling: operation, regulatory | 1 | 43 | 43 | 0 |
-| enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
+| enabling: operation, safety | 7 | 4,285 | 4,285 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 121 | 49,323 | 74,311 | 0 |
+| enabling: safety | 128 | 49,434 | 74,683 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 25 | 9,669 | 14,277 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 24 | 5,563 | 8,001 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 34 | 5,644 | 8,222 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 24 | 11,224 | 12,713 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 23 | 5,360 | 6,271 | 0 |
@@ -160,7 +161,7 @@
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-08 | 15 | 35,932 | 76,282 | 2 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-31 | 12 | 1,204 | 1,332 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-31 | 13 | 1,214 | 1,362 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 14 | 3,511 | 5,446 | 1 |
