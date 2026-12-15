@@ -51,6 +51,12 @@ Thanks, Rob, this changed the design. We now propose a hot-wall tube furnace wit
   POC-IS-01's stage T (looking in through the end of his tube, no change to his furnace).
 - **What "propose" means here:** DEC-340 is agent-proposed. DEC-301 (today's cell) stays Rob's and Sterling's
   to settle.
+- **If Rob asks what the model says about the three layouts** (added by the retry run, after the coupled model
+  ran on B and C; simulated, coarse mesh, unmeasured;
+  [`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md)): across a 15 mm coupon, the
+  hot-wall tube holds 1.9 K, today's cell 12.1 K and the cell heated from both sides 33.6 K. The hot-wall tube's
+  2 in. preheater keeps the gas 4.2 s at 750 °C, and at 850 and 950 °C the model has it over-cracking the feed,
+  so its useful preheat is off to 750 °C. Neither number changes the email above.
 - **Cringe-filter** (0.2.0, `cringe-filter lint`): the email has 0 findings in the `email` context (170 words,
   at its budget); the short reply has 0 findings in the `message` context (58 words). The first draft had 281
   words, bold headings and an "X, not Y" sentence; all three are gone.

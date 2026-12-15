@@ -142,7 +142,7 @@ def figure(T: dict, out: Path):
              fontsize=44, fontweight="bold", color="#1a1a1a")
     fig.text(0.03, 0.855, "Its furnace stays hot and the sample cools in the load lock (agent estimate, not measured)",
              fontsize=27, color="#555555")
-    fig.text(0.03, 0.012, f"MODEL  |  Python, Matplotlib  |  agent estimate from cycle_time.py, not measured  |  commit {commit()}",
+    fig.text(0.03, 0.012, f"SIMULATED  |  Python, Matplotlib  |  agent estimate from cycle_time.py, not measured  |  commit {commit()}",
              fontsize=20, color="#8a8a8a")
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=100)
