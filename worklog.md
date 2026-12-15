@@ -33,7 +33,11 @@ release notes).
     inputs (9743339);
   - closed option C's tube at the square section's ends and re-ran its 17 checks (9743339, 88bd290);
   - rendered, checked and uploaded (unlisted) the clips, and wrote `design/growth/options/V5-HANDOFF.md`
-    (855082b, 88bd290, later commits).
+    (855082b, 88bd290, febfa04, cd3d5d5). The C clips were re-rendered on the closed tube; all four pass v4's
+    `check_frames.py` and `check_flicker.py` on every span v5 uses (`clips-checks.json`);
+  - added a twelfth question card for Rob (bf10cd0) and a summary in `docs/overview.md` (9fc0c37);
+  - restored the CRLF line endings that edits from both runs had stripped from this file and from two rows of
+    `decisions/decisions.csv` (23e5afb).
 - **Found:** all simulated on the coarse mesh, unmeasured
   ([`simulation/coupled-cht/options/`](simulation/coupled-cht/options/README.md)):
   - Spread across a 15 mm coupon: 1.9 K in C (737.7 C at a 750 C furnace), 12.1 K in today's cell and 33.6 K in B

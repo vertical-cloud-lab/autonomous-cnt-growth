@@ -39,6 +39,9 @@ depth of today's cell (option A, [`../cad/model.py`](../cad/model.py)). Everythi
 | [`twin-ops-cost.md`](twin-ops-cost.md) | what changes in the digital twin (issue 72), in operations and in cost |
 | [`cad/render_opts.py`](cad/render_opts.py), [`cad/img/`](cad/img/) | stills for the v5 re-cut ([`V5-HANDOFF.md`](V5-HANDOFF.md)) |
 | [`cad/anim_opts.py`](cad/anim_opts.py), [`cad/clips/`](cad/clips/) | clips for the v5 re-cut: C's loading (every frame's motion replayed against the fixed parts first, [`cad/out/anim_c_loading_check.md`](cad/out/anim_c_loading_check.md)), C's imaging section, B's cutaway, and the heat-flow results |
+| [`cad/results_clip.py`](cad/results_clip.py) | the heat-flow results clip, made from the model's three figures |
+| [`card_q12.py`](card_q12.py), [`img/q12_cold_wall.png`](img/q12_cold_wall.png) | a twelfth question card for Rob, made with v4's own card code |
+| [`V5-HANDOFF.md`](V5-HANDOFF.md), [`clips.json`](clips.json), [`clips-checks.json`](clips-checks.json) | where each clip and still goes in v5 against v4's timestamps, their unlisted YouTube ids, and v4's frame and flicker checks on every clip |
 | [`../../../simulation/coupled-cht/options/`](../../../simulation/coupled-cht/options/README.md) | the coupled heat-flow model run on B and C, with the mesh checks packaged for ORC |
 
 Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about 10 min, `model_b.py` 7 min,
