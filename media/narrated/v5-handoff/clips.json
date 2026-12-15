@@ -53,6 +53,21 @@
   ],
   "note": "rev 2: every text 48 px or more (o5g_DOdeqBw had a 40 px tag)"
  },
+ "preheater_hotwall": {
+  "id": "ZB5DSwBeJZI",
+  "file": "preheater_hotwall.mp4",
+  "run": "child 3, hot-wall version of the preheater overlay (option C from child 1's DEC-340)",
+  "tag": "RENDER",
+  "replaces": "rc_furnace (the hot-wall version: use it where v5 presents option C, DEC-340, as the baseline)",
+  "v4_time": "2:21.89 to 2:28.56",
+  "segments": [
+   [
+    0.0,
+    17.0
+   ]
+  ],
+  "what": "option C: a transfer arm sets the coupon in the growth furnace (hot all day), the gate closes, the preheater (today's MTI furnace) breaks the gas down; time in the preheater at 750 C and 1,200 sccm 0.88 s today against 4.1 s in option C's 2 in. tube (REQ-302 asks 1 s); ends on child 1's CadQuery still"
+ },
  "S1_cad_zoom": {
   "id": "zTOQF2PAaxU",
   "file": "S1_cad_zoom.mp4",
@@ -73,7 +88,7 @@
   "what": "the zoom in to the Hand-E at the hotel grip (13.8 to 19.0 s) and at the place on the growth tray (31.8 to 37.0 s), and back out"
  },
  "S2_cad_zoom": {
-  "id": "to come",
+  "id": "p6gw5QlqUb0",
   "file": "S2_cad_zoom.mp4",
   "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
   "tag": "RENDER",

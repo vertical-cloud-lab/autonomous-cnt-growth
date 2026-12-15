@@ -25,8 +25,9 @@ Cut only the spans listed:
 | 0:52.23 to 1:03.75 | `kit_robot` | kit_robot_crate: [`robotics-robot.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/robotics-robot.mp4) | [RLeaGVdaUSM](https://www.youtube.com/watch?v=RLeaGVdaUSM) | 0 to 7, 10.6 to 17.8 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | about 0:36.7 to 0:41.2 | `kit_growth` (its first span, `kit_full` 55.5 to 60.0: the MTI quartz tube's carton) | kit_inserts: [`kit-inserts.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/kit-inserts.mp4) | [WDysWWhOxXA](https://www.youtube.com/watch?v=WDysWWhOxXA) | 0 to 4.2 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 2:21.89 to 2:28.56 | `rc_furnace` (follows it, or plays over it) | preheater: [`preheater.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater.mp4) | [S_SbeP9MX_o](https://www.youtube.com/watch?v=S_SbeP9MX_o) | 0 to 10.4 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
+| 2:21.89 to 2:28.56 | `rc_furnace` (the hot-wall version: use it where v5 presents option C, DEC-340, as the baseline) | preheater_hotwall: [`preheater_hotwall.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/preheater_hotwall.mp4) | [ZB5DSwBeJZI](https://www.youtube.com/watch?v=ZB5DSwBeJZI) | 0 to 17 | **PASS**: frames OK; each span passes check_flicker; whole clip passes |
 | 4:47.24 to 5:03.69 | `s1_cad` (`lab_S1_cad`, same spans) | S1_cad_zoom: [`S1_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S1_cad_zoom.mp4) | [zTOQF2PAaxU](https://www.youtube.com/watch?v=zTOQF2PAaxU) | 13.7 to 21.4, 31.7 to 38.8 | **PASS**: frames OK; each span passes check_flicker; whole clip: 6 failing events, all outside the spans |
-| 5:14.91 to 5:30.19 | `s2_tray` and `s2_seat` (`lab_S2_cad`, same spans) | S2_cad_zoom: `S2_cad_zoom.mp4` | to come | 2 to 15, 50.8 to 61.8, 62.7 to 66.9 | **FAIL**: check_frames FAILS; no spans listed; whole clip: 9 failing events |
+| 5:14.91 to 5:30.19 | `s2_tray` and `s2_seat` (`lab_S2_cad`, same spans) | S2_cad_zoom: [`S2_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S2_cad_zoom.mp4) | [p6gw5QlqUb0](https://www.youtube.com/watch?v=p6gw5QlqUb0) | 2 to 15, 50.8 to 61.8, 62.7 to 66.9 | **PASS**: frames OK; each span passes check_flicker; whole clip: 8 failing events, all outside the spans |
 | 5:30.19 to 5:35.26 | `s3_cad` (`lab_S3_cad`, same span) | S3_cad_zoom: [`S3_cad_zoom.mp4`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/download/v5-handoff-clips-2026-12-15/S3_cad_zoom.mp4) | [ApkIm6rVs98](https://www.youtube.com/watch?v=ApkIm6rVs98) | 51.4 to 60.2 | **PASS**: frames OK; each span passes check_flicker; whole clip: 8 failing events, all outside the spans |
 <!-- clip table: end -->
 
@@ -100,9 +101,14 @@ adds a zoom at every grip and every place:
 Each v4 robot segment holds one grip or one place, so v5 can keep v4's segment times.
 
 `check_flicker.py` flags two things over a whole zoom clip, both outside the spans v5 uses:
-- **Fast motion during some zooms.** Near objects (the benches' legs) cross one 60 px block per frame. Two similar
-  legs change places between frames, and the A-B-A test reads that as flicker. The camera track is smooth there
-  (numbers in the [work log](worklog.md), 21:32).
+- **Fast motion in four zooms v5 does not cut.** These are the zoom-in and zoom-out of S2's place in the pod
+  (19.1 and 22.1 s) and grip at the indenter (42.3 and 45.7 s), and of S3's place in the pod and grip from it
+  (21.1 to 24.5 s and 43.2 to 46.3 s). Each event covers 5 to 8 blocks.
+  - **Cause:** at the zoom's top speed, near objects (the benches' legs) cross about one 60 px block per frame at
+    15 fps. Two similar legs change places between frames, and the A-B-A test reads that as flicker. The camera
+    track is smooth there (numbers in the [work log](worklog.md), 21:32).
+  - **If v5 wants one of these zooms:** check the span first. A slower zoom (`ZOOM_IN_S` and `ZOOM_OUT_S` in
+    `render.py`, now 1.8 s) lowers the speed.
 - **The fast camera moves between station shots.** v4's source clips have these too. v4's
   [work log](../2026-12-13-v4/worklog.md) says "ping F's re-renders flicker only during their fast camera moves
   between shots, so v4 cuts steady spans only".

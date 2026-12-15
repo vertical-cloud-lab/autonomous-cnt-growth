@@ -1,0 +1,41 @@
+{
+ "clip": "out/preheater_hotwall.mp4",
+ "seconds": 17.0,
+ "fps": 25,
+ "numbers": {
+  "residence_today_s": 0.881,
+  "residence_option_c_s": 4.1,
+  "growth_furnace_C": 750.0,
+  "preheat_C": 750.0,
+  "req302_min_s": 1.0
+ },
+ "sources": {
+  "residence_today_s": "simulation/coupled-cht/out/chem/byua_950_pre_it2.json tube_residence_s",
+  "residence_option_c_s": "requirements/requirements.yaml REQ-302 result_note, branch claude/hot-vs-cold-wall at fbe14eb (304 cm3 heated)",
+  "growth_furnace_C": "design/growth/options/params.yaml option_c.growth_furnace.setpoint, branch claude/hot-vs-cold-wall",
+  "still": "design/growth/options/cad/img/c_overview.png at a1bfdd2 (child 1)"
+ },
+ "captions": [
+  {
+   "text": "A transfer arm sets the coupon in the growth furnace, hot all day",
+   "start_s": 0.0,
+   "end_s": 6.0
+  },
+  {
+   "text": "The first furnace preheats the gas, as today; the second heats the coupon",
+   "start_s": 6.0,
+   "end_s": 10.52
+  },
+  {
+   "text": "The 2 in. tube keeps the gas in the preheater 4.1 s, against 0.88 s today",
+   "start_s": 10.52,
+   "end_s": 13.52
+  },
+  {
+   "text": "Option C as modeled in CadQuery: agent-proposed (DEC-340), not built",
+   "start_s": 13.52,
+   "end_s": 17.0
+  }
+ ],
+ "short_captions": []
+}

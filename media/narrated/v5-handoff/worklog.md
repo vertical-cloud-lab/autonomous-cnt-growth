@@ -102,3 +102,9 @@ pushed as `claude/v4-video-fixes`.
 - **21:55, MuJoCo zoom queued.** v4's `s1_mujoco` beat shows the same hotel grip and tray place as `s1_cad`. The
   lab layout's MuJoCo run (about 4 min in ping F's results) and S1's MuJoCo clip with zooms run after the lab CAD
   zooms, so the plan file is not rewritten under a running render.
+- **22:00, S2 zoom (lab layout) and the hot-wall overlay.** S2: 1004 frames; check_frames passes, and all three
+  spans v5 uses pass check_flicker (2.0 to 15.0, 50.8 to 61.8 and 62.7 to 66.9 s). Of its 8 failing whole-clip
+  events, 4 fall in the zoom-in and zoom-out of the two zooms v5 does not cut: the place in the pod (19.1 and
+  22.1 s) and the grip at the indenter (42.3 and 45.7 s), each 5 to 7 blocks. The rest are camera moves between
+  shots. Uploaded unlisted: p6gw5QlqUb0. The hot-wall overlay passes both checks on the whole clip (0 A-B-A
+  pictures) and is uploaded unlisted: ZB5DSwBeJZI.

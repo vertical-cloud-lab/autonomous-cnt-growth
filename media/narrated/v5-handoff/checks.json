@@ -101,11 +101,8 @@
   "frames": 1004,
   "seconds": 66.93,
   "check_frames": {
-   "rc": 1,
-   "fails": [
-    "audio 66.933 s against picture 66.733 s",
-    "1001 frames decoded, 1004 planned"
-   ],
+   "rc": 0,
+   "fails": [],
    "black": 0,
    "blank": 0,
    "frozen": []
@@ -113,10 +110,30 @@
   "check_flicker": {
    "rc": 1,
    "summary": [
-    "S2_cad_zoom.mp4: 1004 frames at 15 fps; 501 A-B-A pictures in 11 events, 9 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 840, 2: 1}"
+    "S2_cad_zoom.mp4: 1004 frames at 15 fps; 114 A-B-A pictures in 17 events, 8 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 729}"
    ]
   },
-  "passed": false
+  "segments": [
+   {
+    "t0": 2.0,
+    "t1": 15.0,
+    "rc": 0,
+    "summary": "195 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 106}"
+   },
+   {
+    "t0": 50.8,
+    "t1": 61.8,
+    "rc": 0,
+    "summary": "165 frames at 15 fps; 31 A-B-A pictures in 3 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 132}"
+   },
+   {
+    "t0": 62.7,
+    "t1": 66.9,
+    "rc": 0,
+    "summary": "62 frames at 15 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 7}"
+   }
+  ],
+  "passed": true
  },
  "S3_cad_zoom.mp4": {
   "clip": "design/lab-layout/out/cell/clips/S3_cad_zoom.mp4",
@@ -230,6 +247,34 @@
     "t1": 4.2,
     "rc": 0,
     "summary": "105 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 28}"
+   }
+  ],
+  "passed": true
+ },
+ "preheater_hotwall.mp4": {
+  "clip": "media/narrated/v5-handoff/out/preheater_hotwall.mp4",
+  "fps": 25.0,
+  "frames": 425,
+  "seconds": 17.0,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "preheater_hotwall.mp4: 425 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 18}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 17.0,
+    "rc": 0,
+    "summary": "425 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 18}"
    }
   ],
   "passed": true

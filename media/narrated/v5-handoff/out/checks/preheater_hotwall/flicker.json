@@ -1,0 +1,13 @@
+{
+ "video": "preheater_hotwall.mp4",
+ "fps": 25.0,
+ "frames": 425,
+ "moving": 18,
+ "holds": {
+  "1": 18
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}
