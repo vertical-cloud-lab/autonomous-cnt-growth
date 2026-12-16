@@ -44,6 +44,7 @@ All on the runner (2 vCPU), no ORC:
 | Gap arrangements, each at three wall profiles | `design.py gap` | 408 |
 | The operating window on PR 89's axes: five preheats × preheat off and 600 to 1,000 °C × growth 700 to 800 °C × four flows, plus the profile bracket | `design.py window` | 1,424 |
 | Downstream: CRECK and ABF chemistry to the outlet, wall condensation, soot by thermophoresis, the burn-out's reach, hot purge, dead leg | [`downstream.py`](downstream.py) | 7 cases × 6 outlet variants |
+| Plug-flow bound: a 2D laminar energy march and CRECK along 40 stream tubes through three preheats | [`laminar_check.py`](laminar_check.py) | 3 |
 | Tables, figures, clip, numbers for the gas-ends run | [`analysis.py`](analysis.py), [`figures.py`](figures.py), [`clip.py`](clip.py), [`gas_ends_numbers.py`](gas_ends_numbers.py) | |
 
 Every case gets the gas at the catalyst from CRECK C1-C3 HT and a predicted height from PR 89's two growth links
@@ -270,9 +271,26 @@ The clip ([`out/clip/`](out/clip/), unlisted at https://www.youtube.com/watch?v=
   the preheat body's end. The proposed insert sits inside today's 2 in. tube instead; the outer tube shields it a
   little, so its wall would run somewhat cooler at the zone's ends than modeled. Check with a thermocouple in the
   insert before trusting the set points to better than 50 K.
-- **Plug flow in the 2 in. preheat.** Its Richardson number is 8 to 9, so buoyancy may stir the gas and spread its
-  residence times; the 10 mm tube does not have this problem. A 3D buoyant check is listed in PR 89's ORC brief
-  (step 6b), not run.
+- **Plug flow and one gas temperature per ring.** [`laminar_check.py`](laminar_check.py) bounds it
+  ([`out/laminar_check.json`](out/laminar_check.json)): a 2D laminar energy march (parabolic flow, the 1D wall
+  temperature as the boundary; its fully developed Nusselt number is 3.657, exact 3.657) through each preheat at
+  1,300 sccm, CRECK along 40 stream tubes, mixed at the preheat's exit and carried to the catalyst. The 1D gas lags
+  the laminar mixing-cup temperature during the heat-up (by up to 104 K at one point in the 10 mm tube, 14 to 34 K on
+  average above 500 °C), but that is worth only 2 to 6 K of preheat set point. If no species crossed the
+  streamlines at all (the hot, slow gas at the wall cracking on its own), the tar at the catalyst would triple
+  (15 to 51 ppm in the 10 mm tube at 900 °C; 4 to 31 ppm in the 2 in. tube at 700 °C), worth 24 to 28 K of set
+  point, alike for all three tubes:
+
+  | Preheat (1,300 sccm, growth 750 °C) | Tar at the catalyst: plug / laminar, one plug / laminar, segregated | Benzene, same | Equivalent set-point shift, segregated |
+  |---|---|---|---|
+  | 10 mm, 100 mm at 900 °C | 15 / 20 / 51 ppm | 516 / 618 / 836 ppm | 27 K |
+  | 10 mm, 200 mm at 850 °C | 11 / 13 / 36 ppm | 409 / 440 / 570 ppm | 24 K |
+  | 2 in., 200 mm at 700 °C | 4 / 4 / 31 ppm | 204 / 223 / 422 ppm | 28 K |
+
+  Species diffuse about as fast as heat, so the truth lies between, and in the 2 in. tube buoyancy (Richardson number
+  8 to 9) stirs the gas further toward plug flow. So the window's preheat edges may sit up to about 25 K lower than
+  the 1D model says, for today's tube and the insert alike; the insert's 100 to 150 K gain stands. A 3D buoyant check
+  of the 2 in. preheat is listed in PR 89's ORC brief (step 6b), not run.
 - **CRECK lumps all tar heavier than benzene into one species** (C10H8). The tar mass is an upper bound and its
   volatility unknown, hence the light and heavy brackets. ABF makes far less.
 - **No soot model.** The soot numbers are fractions of whatever soot leaves the growth zone.
@@ -280,7 +298,8 @@ The clip ([`out/clip/`](out/clip/), unlisted at https://www.youtube.com/watch?v=
   nucleation or aerosol growth is modeled.
 - **The growth links and coupon fits are PR 89's** (12 3D cases), with its limits as given; the wall profile is
   agent-proposed and bracketed by 50 mm either way.
-- **Set points are on a 50 K grid**, so each window edge is good to 50 K.
+- **Set points are on a 50 K grid**, so each window edge is good to 50 K, and up to about 25 K lower for the
+  laminar profile (above).
 
 ## Records
 
@@ -304,6 +323,7 @@ The clip ([`out/clip/`](out/clip/), unlisted at https://www.youtube.com/watch?v=
 | `downstream.py` | condensation, soot, burn-out reach, purge and dead leg (`out/downstream.json`) |
 | `gas_ends_numbers.py` | the numbers for the gas-ends run (`out/downstream_for_gas_ends.md`, `.json`) |
 | `figures.py`, `clip.py` | the eight figures and the clip, each with a `MANIFEST.json` |
+| `laminar_check.py` | the plug-flow bound (`out/laminar_check.json`) |
 | `bom_delta.csv` | proposed BOM lines (not applied) |
 | `cad_proposal.md` | proposed CAD changes (not applied) |
 
@@ -316,7 +336,7 @@ python design.py preheat && python run_geom.py doe/preheat.csv --hist
 python design.py gap && python run_geom.py doe/gap.csv --hist
 python design.py window && python run_geom.py doe/window.csv --hist
 python map_ttau.py
-python analysis.py && python downstream.py && python gas_ends_numbers.py
+python analysis.py && python downstream.py && python gas_ends_numbers.py && python laminar_check.py
 python figures.py && cd ../.. && python options/geometry-c/clip.py
 python .claude/skills/provenance/scripts/manifest.py check simulation/coupled-cht/options/geometry-c/out/figures   # from the repo root
 ```
