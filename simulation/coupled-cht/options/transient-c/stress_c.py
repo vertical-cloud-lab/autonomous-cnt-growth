@@ -62,11 +62,14 @@ def solve_part(work: Path, part: str, nodes: dict, elems: dict, temps: dict) -> 
     xyz = np.array([sub_nodes[n] for n in used])
     # 3-2-1 set: the node nearest the part's centroid fixed in x, y, z; one far along x fixed in y, z; one far along y
     # fixed in z (never in a line with the first two)
+    # (b is far along x and near the x line through the centroid; c far along y and near the y line, so the three are
+    # never the same node or in a line, and the set stays statically determinate: no reactions, no stress from it)
     c = xyz.mean(axis=0)
+    d = np.abs(xyz - c)
     a = used[int(np.argmin(np.linalg.norm(xyz - c, axis=1)))]
-    b = used[int(np.argmax(np.abs(xyz[:, 0] - c[0])))]
-    off = np.abs(xyz[:, 1] - c[1]) + np.abs(xyz[:, 2] - c[2])
-    cc_ = used[int(np.argmax(off))]
+    b = used[int(np.argmax(d[:, 0] - 2.0 * (d[:, 1] + d[:, 2])))]
+    cc_ = used[int(np.argmax(d[:, 1] - 2.0 * (d[:, 0] + d[:, 2])))]
+    assert len({a, b, cc_}) == 3, (a, b, cc_)
     mat = S.MAT[part]
     E, nu, al = S.ELASTIC[mat]
     with open(work / "job.inp", "w") as fh:
@@ -87,7 +90,8 @@ def solve_part(work: Path, part: str, nodes: dict, elems: dict, temps: dict) -> 
     P = np.array([nodes[i] for i in ids]) * 1e3
     out = dict(part=part, max_principal_MPa=round(float(s1.max()), 3),
                at_mm=[round(float(v), 1) for v in P[int(np.argmax(s1))]], ccx_s=r["seconds"],
-               p99_MPa=round(float(np.percentile(s1, 99)), 3))
+               p99_MPa=round(float(np.percentile(s1, 99)), 3), p999_MPa=round(float(np.percentile(s1, 99.9)), 3),
+               supports=[int(a), int(b), int(cc_)])
     if part == "TUBE":
         win = (np.abs(P[:, 0]) <= CM.SLOT_X / 2 + 1e-3) & (np.abs(P[:, 2] - CM.SLOT_ZC) <= CM.SLOT_Z / 2 + 1e-3) & \
               (np.abs(P[:, 1]) >= CM.SQ_H - CM.SQ_W - 1e-3)
@@ -102,6 +106,8 @@ def main(name: str, times: list[float], parts: list[str]):
     nodes, elems = load_model(info["spec"].get("level", "coarse"))
     res = ccx.read_frd(run / "solid" / "solid.frd", fields=("NDTEMP",))["NDTEMP"]
     tt = np.array([t for t, _ in res])
+    if info["spec"]["mode"] == "steady":       # each window is a steady solve at step time 1: count windows instead
+        tt = np.arange(1, len(res) + 1) * float(info["spec"]["window"])
     out = dict(name=name, mode=info["spec"]["mode"], point=info["spec"]["point"], limit_MPa=dict(design=7.0, pr89=3.5),
                rows=[])
     # t = 0: the initial condition (the include written by coupled.py), if any
