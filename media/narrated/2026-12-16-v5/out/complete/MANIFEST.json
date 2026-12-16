@@ -1,0 +1,89 @@
+{
+ "generated_utc": "2026-12-16T02:14:19Z",
+ "git_commit": "c2313ce830fcf299c8080f06797e65bb1719c823",
+ "git_dirty": false,
+ "sources": [],
+ "command": "python fetch_clips.py --raw work/raw --release work/release --out work/clips --proxy socks5://127.0.0.1:1080; python narrate.py script.md --out work/audio; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4 --plan-only; python cards.py --out work/cards --timeline work/timeline.json; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4; python check_flicker.py work/video.mp4 --timeline work/timeline.json --out work/flicker.json; python check_frames.py work/video.mp4 --timeline work/timeline.json --out work/frames; python check_narration.py --audio work/audio --out work/narration_check.md (in media/narrated/2026-12-16-v5, with the sources at this commit (c2313ce) and the upload text from upload.py at 7ca43c8; the narration was split across two processes and merged, see worklog.md. Superseded by out/final, so no sources are tracked for staleness; uploaded MP4 ji1BwoavwBE, sha256 abc68eeb27efc051f949460ee2959e186d5fa087146b3ffc9cd6cfc14cbb9b37)",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+ "packages": {
+  "kokoro": "0.9.4",
+  "misaki": "0.9.4",
+  "torch": "2.15.0+cpu",
+  "soundfile": "0.14.0",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "faster-whisper": "1.2.1",
+  "ctranslate2": "4.9.2",
+  "cringe-filter": "0.2.0",
+  "yt-dlp": "2026.12.12",
+  "opencv-python-headless": "5.1.0.95"
+ },
+ "files": [
+  {
+   "path": "beats_1.jpg",
+   "bytes": 1055046,
+   "sha256": "d038ecfeb2e8a2c72687db62c12ed4245d86379cd24e568085db4f846f822ef3"
+  },
+  {
+   "path": "beats_2.jpg",
+   "bytes": 1153356,
+   "sha256": "b9e4db5788b138b554c7626fb6e9aa76ddad09d700a37df6a91592bcfec96848"
+  },
+  {
+   "path": "beats_3.jpg",
+   "bytes": 1221267,
+   "sha256": "e0d43a4faebf2e1075096862022a4f4c8ed7bcc28a7dd37cd33fa5fa129aae41"
+  },
+  {
+   "path": "beats_4.jpg",
+   "bytes": 1130883,
+   "sha256": "39affb28d5ce2886f6b49902b48ce15295ba2f71f4233a9b2964d1129016ada4"
+  },
+  {
+   "path": "beats_5.jpg",
+   "bytes": 563950,
+   "sha256": "52b960c97561988203545c4df3f7f2c5c4a469fa000962c573349cd9916cc529"
+  },
+  {
+   "path": "chapters.txt",
+   "bytes": 457,
+   "sha256": "4a168486f44d72d86fb46aa466dbf4b13452fe7aa108094b20c19aa2f3af34c2"
+  },
+  {
+   "path": "contact_sheet.jpg",
+   "bytes": 1594969,
+   "sha256": "1341670a6b0eadc20690687f4bed6b952a4ce2e3ca7abb743446a43535fd1f15"
+  },
+  {
+   "path": "flicker.json",
+   "bytes": 5844,
+   "sha256": "170cf93e1d13d36333e9d14d267fc1c4dbb1f5d9687780554e50b67186c3e2b4"
+  },
+  {
+   "path": "flicker.txt",
+   "bytes": 6170,
+   "sha256": "acade09eecc15d5cde027ea8b7585a206973a639cd8c6598979fc7580f54bc48"
+  },
+  {
+   "path": "frames.json",
+   "bytes": 183,
+   "sha256": "27cf30cd3388a066cb7f08606a6217beefa0f937eab0735f1a3d8965b87d9c83"
+  },
+  {
+   "path": "narration_check.md",
+   "bytes": 8103,
+   "sha256": "c680b13cba76fa782f5f08bcb533428cb3aa75597494483476de032023d97fe6"
+  },
+  {
+   "path": "timeline.json",
+   "bytes": 54465,
+   "sha256": "c6d710cc88f2fd6e1e4740c49f5ceaf085078c4e14d6061dcffbbacc779a59a9"
+  },
+  {
+   "path": "upload.txt",
+   "bytes": 4784,
+   "sha256": "76be528bf4d227b45f41c7fb3a9c42dfe8c6467b167119aa5756f107772c4e6e"
+  }
+ ]
+}
