@@ -79,7 +79,7 @@ def load_3d() -> pd.DataFrame:
             Tf_C=sc["Tf_C"], gas_C_at_coupon=float(np.interp(0.0, x, Tg)),
             coupon_C=ct["center_C"], coupon_min_C=ct["min_C"], coupon_max_C=ct["max_C"], spread_K=ct["range_K"],
             sq13_range_K=s["squares"].get("13mm", {}).get("range_K"),
-            zone5_mm=z.get("pm5K_square_mm", z.get("square_mm_5K", np.nan)) if isinstance(z, dict) else np.nan,
+            zone5_mm=z.get("square_pm5K_mm", np.nan) if isinstance(z, dict) else np.nan,
             window_out_min_C=s["window"]["outer_face"]["min_C"], window_out_max_C=s["window"]["outer_face"]["max_C"],
             window_in_min_C=s["window"]["inner_face"]["min_C"], window_in_max_C=s["window"]["inner_face"]["max_C"],
             window_tension_MPa=(ws.get("window_flat") or {}).get("max_principal_MPa", np.nan),
@@ -109,6 +109,7 @@ def fit(D: pd.DataFrame):
     for key, (expr, feats) in TARGETS.items():
         y = D.eval(expr).values.astype(float)
         ok = np.isfinite(y)
+        feats = feats[:max(0, int(ok.sum()) - 2)]       # with few 3D cases yet, fit fewer drivers (n >= drivers + 2)
         A = np.column_stack([np.ones(len(D))] + [X3[f].values for f in feats])[ok]
         yy = y[ok]
         beta, *_ = np.linalg.lstsq(A, yy, rcond=None)
@@ -116,7 +117,7 @@ def fit(D: pd.DataFrame):
         for i in range(len(yy)):
             m = np.arange(len(yy)) != i
             b, *_ = np.linalg.lstsq(A[m], yy[m], rcond=None)
-            loo.append(float(A[i] @ b - yy[i]))
+            loo.append(float(A[i] @ b - yy[i]) if m.any() else np.nan)
         res[key] = dict(expr=expr, features=["1"] + feats, beta=beta.tolist(), n=int(ok.sum()),
                         rms_fit=float(np.sqrt(np.mean((A @ beta - yy) ** 2))),
                         rms_loo=float(np.sqrt(np.mean(np.square(loo)))), max_loo=float(np.max(np.abs(loo))),

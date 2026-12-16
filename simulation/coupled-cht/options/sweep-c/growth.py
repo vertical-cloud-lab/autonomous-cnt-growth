@@ -207,16 +207,42 @@ def byu_anchor(P, cal):
 
 
 # ------------------------------------------------------------------ parameters
-def load_draws(n: int, seed: int = 84):
+def draw_z(n: int, seed: int = 84):
+    """The draws of the twin's fitted variables (its own variables: logs for log-scaled constants) from the
+    linearized covariance, clipped to the fit's bounds. Also returns the standard normal variates and the
+    covariance's eigenvalues, from which twin_cov.py's likelihood weights are computed for exactly these draws."""
     cv = json.loads((OUTG / "twin_cov.json").read_text())
-    names, z0 = cv["names"], np.array(cv["z"])
+    z0 = np.array(cv["z"])
     cov = np.array(cv["cov"])
     lo, hi = np.array(cv["lo"]), np.array(cv["hi"])
     rng = np.random.default_rng(seed)
     # symmetric square root (the covariance is near singular for a few pairs)
     w, V = np.linalg.eigh(0.5 * (cov + cov.T))
-    Z = z0 + (rng.standard_normal((n, len(z0))) * np.sqrt(np.clip(w, 0, None))) @ V.T
-    Z = np.clip(Z, lo, hi)
+    xi = rng.standard_normal((n, len(z0)))
+    sc = OUTG / "twin_draw_scales.json"
+    if sc.exists():      # measured widths along each direction (twin_cov.py scales): a split normal
+        d = json.loads(sc.read_text())
+        step = np.where(xi > 0, xi * np.array(d["plus"]), xi * np.array(d["minus"]))
+    else:
+        step = xi * np.sqrt(np.clip(w, 0, None))
+    Z = np.clip(z0 + step @ V.T, lo, hi)
+    return cv, z0, Z, xi, w
+
+
+def draw_weights(n: int, seed: int = 84):
+    """Likelihood weights of the draws (twin_cov.py weights), or None when absent or for other draws."""
+    f = OUTG / "twin_draw_weights.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    if d["n"] != n or d["seed"] != seed:
+        return None
+    return np.array(d["w"]), d
+
+
+def load_draws(n: int, seed: int = 84):
+    cv, z0, Z, _, _ = draw_z(n, seed)
+    names = cv["names"]
     base = G.load_params()
     Ps = []
     for row in np.vstack([z0, Z]):
