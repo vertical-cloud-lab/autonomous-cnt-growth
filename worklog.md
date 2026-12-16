@@ -28,7 +28,13 @@ release notes).
   - A narrow backlight tilted 0.5, 1 and 2 mrad adds 4.9, 10.4 and 19.8 um front vs back, even through flat
     windows (REQ-392).
   - Vacuum plus heat: 4.73 MPa in the inset windows (margin 1.44 on 6.8 MPa), 4.57 MPa in the rounded
-    rectangle, 7.77 MPa at the square section's corners (fails).
+    rectangle, 7.77 MPa at the square section's corners and 8.23 MPa at the fully rectangular tube's (both fail).
+  - A rectangle fails on the outside, where a flat meets the corner radius; its 0.5 mm inside radius sits at -28 MPa
+    in compression. A converged plane-strain slice (`stress/corner_slice.py`) gives 7.83, 3.55 and 1.78 MPa under
+    vacuum for 3, 4 and 5 mm walls, so 4 mm walls would pass. The rectangle's first 3D model (0.5 mm corner
+    mesh, 757k nodes) overran the runner's memory and was stopped; a 1 mm corner mesh agrees with the slice.
+  - Maxima are now taken within the fine mesh (|x| <= 40 mm): the rounded rectangle's 4.35 MPa vacuum peak sat
+    in the coarse mesh at x = 44 mm; the fine mesh and the slice give 3.8 MPa. No other section's peak moved.
   - The section barely moves the coupon (734.5 to 737.6 C at 750 C); the slots cost about 14.5 K against the
     slot-free tube (752.1 C).
   - No US or European stock list has rectangular or square fused quartz near 50 mm; 50 x 50 mm is made to order

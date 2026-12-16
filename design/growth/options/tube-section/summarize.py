@@ -70,16 +70,45 @@ def stress_table() -> list[str]:
         v, o, t, tv = c["vacuum"], c["overpressure"], c.get("thermal", {}), c.get("thermal+vacuum", {})
 
         def where(r):
-            regions = [k[:-8] for k in r if k.endswith("_max_MPa") and k != "max_principal_MPa"]
+            regions = [k[:-8] for k in r if k.endswith("_max_MPa") and k not in ("max_principal_MPa", "fine_mesh_max_MPa")]
             best = max(regions, key=lambda k: r.get(k + "_max_MPa", -1), default=None)
             return best.replace("_", " ") if best else ""
-        vmax = v["max_principal_MPa"]
+
+        def peak(r):  # within the fine mesh (|x| <= 40 mm) when recorded
+            return r.get("fine_mesh_max_MPa", r.get("max_principal_MPa"))
+        vmax = peak(v)
         vtxt = "compressive only" if vmax <= 0.01 else f"{vmax:.2f} ({where(v)})"
-        tvm = tv.get("max_principal_MPa")
+        tvm = peak(tv)
         gov = max(vmax, tvm or 0)
         L.append(f"| {NAMES[s]} | {vtxt} | {v.get('camera_field_max_MPa', 0):.2f} | {o.get('camera_field_max_MPa', 0):.2f} | "
                  f"{t.get('max_principal_MPa', float('nan')):.2f} | {tvm:.2f} ({where(tv)}) | {6.8 / gov:.2f} | {48 / gov:.1f} |"
                  if tvm is not None else f"| {NAMES[s]} | {vtxt} | | | | | | |")
+    return L
+
+
+def slice_table() -> list[str]:
+    d = load(ST / "corner_slice.json")
+    L = ["| Long section | Wall, mm | Corner radius outside / inside, mm | Vacuum: largest tension, MPa (where) | "
+         "Vacuum, mid-flat inside, MPa | Vacuum, inside corner, MPa | Margin on 6.8 MPa | Clamped-strip hand check, MPa | "
+         "1 bar inside: largest tension, MPa (where) | Allowable inside, kPa gauge | Change on the last mesh halving |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    if not d:
+        return L + ["| pending | | | | | | | | | | |"]
+    names = {"rect_3mm": "3 rectangle", "rect_4mm": "3 rectangle, 4 mm wall", "rect_5mm": "3 rectangle, 5 mm wall",
+             "rrect_3mm": "4 rounded rectangle"}
+
+    def at(uv, surf):
+        u, v = uv
+        return f"{surf}, " + ("middle of the corner radius" if abs(u - v) < 1.0 else "flat, next to the corner radius")
+    for k, r in d["sections"].items():
+        f = r["runs"][-1]
+        ch = max(abs(r["change_last_halving_pct"]), abs(r.get("overpressure_change_last_halving_pct", 0.0)))
+        over = (f"{f['overpressure_max_MPa']:.2f} ({at(f['overpressure_at_uv_mm'], f['overpressure_at_surface'])}) | "
+                f"{r['allowable_gauge_kPa_at_design']:.0f}") if "overpressure_max_MPa" in f else " | "
+        L.append(f"| {names.get(k, k)} | {r['wall_mm']:g} | {r['r_out_mm']:g} / {r['r_in_mm']:g} | "
+                 f"{f['max_principal_MPa']:.2f} ({at(f['at_uv_mm'], f['at_surface'])}) | {f['mid_flat_max_MPa']:.2f} | "
+                 f"{f['min_principal_MPa']:.0f} | {r['margin_design']:.2f} | {r['hand_clamped_strip_MPa']:.1f} | "
+                 f"{over} | {ch:.1f} % |")
     return L
 
 
@@ -139,7 +168,7 @@ def endon_table() -> list[str]:
 
 
 def main() -> int:
-    blocks = {"cht": cht_table(), "corners": corner_table(), "stress": stress_table(), "frames": frames_table(),
+    blocks = {"cht": cht_table(), "corners": corner_table(), "stress": stress_table(), "slice": slice_table(), "frames": frames_table(),
               "chief": chief_table(), "endon": endon_table()}
     md = []
     for k, L in blocks.items():

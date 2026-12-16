@@ -62,9 +62,11 @@ to the section, with the existing O-ring compression flanges (inference).
 - No vendor rates rectangular quartz for vacuum. Aixtron's patent says rectangular quartz tubes "are
   not very sturdy under pressure differences" and adds an outer round tube. MTI allows vacuum in round
   tubes only up to 1000 C.
-- My estimate (inference; check by FEA): under 1 atm a 50 mm flat wall sees 12-19 MPa at 3 mm,
-  7-10 MPa at 4 mm and 4-6 MPa at 5 mm (clamped to simply supported long plate), against 0.7 MPa in
-  the round 50 x 44 tube. Staying near 1,000 psi takes 4-5 mm walls at 50 mm, 4 mm at 40 mm.
+- My first estimate (inference): under 1 atm a 50 mm flat wall sees 12-19 MPa at 3 mm, 7-10 MPa at
+  4 mm and 4-6 MPa at 5 mm (clamped to simply supported long plate), against 0.7 MPa in the round
+  50 x 44 tube. The FEA of a long 50 x 50 mm tube with 0.5 mm inside corner radii
+  (`../stress/corner_slice.py`) gives less, because the closed section's corners share the load: 7.83 MPa at
+  3 mm, 3.55 MPa at 4 mm and 1.78 MPa at 5 mm. So 4 mm walls keep a 50 mm rectangle under 1,000 psi.
 
 ## Blocked or unreadable
 

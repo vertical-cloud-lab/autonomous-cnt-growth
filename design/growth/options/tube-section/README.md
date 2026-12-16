@@ -21,7 +21,8 @@ plate set into each side at the growth zone. Each plate is inset 2.5 mm, so the 
   need them.
 - **Why not fully rectangular or rounded-rectangle tubing.** It brings no imaging gain over an inset window, and
   nobody in the US or Europe stocks it near 50 mm. A rectangle's 44 mm flats exceed fused quartz's 6.8 MPa design
-  tension under vacuum (10.9 MPa by hand). The rounded rectangle passes vacuum with a 1.49 margin but needs
+  tension under vacuum: 7.8 MPa where a 3 mm flat meets the corner (CalculiX), and a 4 mm wall would bring that
+  to 3.6 MPa. The rounded rectangle passes vacuum with a 1.49 margin but needs
   rectangle-to-round transitions, and its flat floor puts a 0.37 mm step in the sled's path.
 - **Why not PR 87's square section.** It has the same 44 mm flats and closing end walls, and its corners stand
   outside the tube.
@@ -67,7 +68,7 @@ acts as a lens on the height axis. A flat wall does not.
 |---|---|---|---|---|---|---|---|---|
 | 1 round | in-focus edge 23.4 µm; 39 µm front vs back with a 0.5° backlight, 1 µm with a flooding one | 737.6 °C, 2.5 K spread | 2.4 MPa (slot cold spot); vacuum only compresses | KF50 couplings as today; no joints in the hot zone | round floor | curved wall, burns out evenly | stock (MTI, 179 USD for 1,000 mm) | fails the 20 µm target with a sharp (0.5°) backlight; reads the mean height with a flooding one, but with a 166 µm edge |
 | 2 inset windows | 11.2 µm; 0.1 µm front vs back; -1.0 µm/mm scale | 736.4 °C, 2.7 K spread | 4.7 MPa (margin 1.44); the window joints carry 4.0 MPa under vacuum | KF50 couplings as today; two fused quartz-to-quartz window joints, annealed | round floor; bore ±19.5 mm wide at the windows, sled ±14.6 mm | flats at the cold spot; slot plug during bakes | custom glassblowing (RFQ drafted); polished blanks 25.50 to 135.00 USD | **proposed** |
-| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | 733.1 °C, 2.3 K | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4 to 6 weeks, no price) | fails vacuum at 3 mm; a 4 mm wall would pass by hand (5.6 MPa), with the transitions and the step still to solve |
+| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | 733.1 °C, 2.3 K | 8.2 MPa where the flats meet the corners (margin 0.83); with 4 mm walls, 3.55 MPa under vacuum | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4 to 6 weeks, no price) | fails vacuum at 3 mm; a 4 mm wall passes (vacuum margin 1.92), with the transitions and the step still to solve |
 | 4 rounded rectangle | as 3 | 734.5 °C, 2.3 K | 4.6 MPa (margin 1.49) | transitions to round ends, custom | flat floor: 0.37 mm step | corners R9 inside | custom only (TGP, SCHOTT), no price | works, but costs more and fits worse than 2 |
 | 5 square (PR 87) | 11.2 µm if polished | 737.0 °C, 2.1 K | 7.8 MPa at the corners (margin 0.87) | closing end walls: sharp inside corners, 4 seams | 0.37 mm step at the end walls | dead corners | custom glassblowing | fails vacuum at 3 mm; 5 mm walls would pass but push the corners further out |
 | 6 end-on | gas moves the edge 43 to 130 µm, the height up to 8 µm | no slots: no cold spot | round tube only | end viewport at room temperature (O-ring) | the transfer arm holds the downstream axis | cold end window collects tar | stock viewport; long-WD lens not in the BOM | baseline only |
@@ -195,8 +196,8 @@ The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1
 | Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
 |---|---|---|---|---|---|---|---|
 | 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
-| 775 | 1,700 | pending | | | | | |
-| 725 | 1,000 | pending | | | | | |
+| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 |
+| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 |
 | 775 | 1,000 | pending | | | | | |
 | 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 |
 <!-- /table:corners -->
@@ -206,15 +207,17 @@ The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1
 CalculiX ([`stress/ts_stress.py`](stress/ts_stress.py)) uses a half model (y ≥ 0) with C3D10 elements and the CHT
 tube temperatures mapped in. Load cases: 1 atm outside (vacuum inside), 1 bar inside, the steady thermal field,
 and the two together. Allowables: 6.8 MPa design tension (GE and Momentive: 1,000 psi) and 48 MPa short-term
-strength. Maxima within 15 mm of the model's cut ends are end effects of the supports.
+strength. Each maximum is taken where the mesh is fine (|x| ≤ 40 mm). Past that the elements grow to 2.5 mm,
+about one through the wall, and the rounded rectangle's largest vacuum tension there (4.35 MPa at x = 44 mm) came
+from the coarse mesh: the slice below gives 3.76 MPa.
 
 <!-- table:stress -->
 | Section | Vacuum: largest tension, MPa (where) | Vacuum, camera field, MPa | 1 bar inside, camera field, MPa | Thermal (slot cold spot), MPa | Vacuum plus heat, MPa (where) | Margin on 6.8 MPa | Margin on 48 MPa |
 |---|---|---|---|---|---|---|---|
 | 1 round tube (slots only) | compressive only | 0.00 | 0.79 | 2.45 | 2.44 (camera field) | 2.79 | 19.7 |
 | 2 round tube, inset polished windows | 4.01 (window joints) | 3.95 | 4.82 | 2.76 | 4.73 (camera field) | 1.44 | 10.1 |
-| 3 rectangular, sharp corners | pending | | | | | | |
-| 4 rounded rectangle (R12) | 4.35 (corners) | 3.49 | 5.01 | 2.73 | 4.57 (camera field) | 1.49 | 10.5 |
+| 3 rectangular, sharp corners | 7.78 (corners) | 5.12 | 6.62 | 2.99 | 8.23 (corners) | 0.83 | 5.8 |
+| 4 rounded rectangle (R12) | 3.83 (corners) | 3.49 | 5.01 | 2.73 | 4.57 (camera field) | 1.49 | 10.5 |
 | 5 square section fused in (PR 87) | 7.79 (corners) | 4.49 | 5.97 | 2.86 | 7.77 (corners) | 0.87 | 6.2 |
 <!-- /table:stress -->
 
@@ -225,6 +228,34 @@ square section with 5 mm walls 3.2 MPa. The FEA differs where the edges are held
 flats are 70 mm long between closing walls, which carry part of the load (7.8 MPa, not 10.9), while the inset
 windows' edges turn with the round wall, closer to a simply supported plate (Roark's coefficient for a 40 x 21.8
 mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints and 3.95 MPa mid-window).
+
+**The rectangle's corners** ([`stress/corner_slice.py`](stress/corner_slice.py)). A 3D model of the fully
+rectangular tube needs 0.5 mm elements along its whole corner to resolve the 0.5 mm inside radius: 757k nodes,
+more than the runner's 16 GB could solve. Away from its ends a long section is in plane strain, so a 0.3 mm slice
+of one quarter, held axially on both faces, gives the stress of an infinitely long section; a real one, stiffened
+by its ends, carries less. The peak settles by 0.4 mm corner elements and stays put down to 0.05 mm. The rounded
+rectangle, solved both ways, checks the slice: 3.76 MPa at the corner against 3.83 MPa at mid-length in 3D, and
+3.49 MPa mid-flat in both.
+
+<!-- table:slice -->
+| Long section | Wall, mm | Corner radius outside / inside, mm | Vacuum: largest tension, MPa (where) | Vacuum, mid-flat inside, MPa | Vacuum, inside corner, MPa | Margin on 6.8 MPa | Clamped-strip hand check, MPa | 1 bar inside: largest tension, MPa (where) | Allowable inside, kPa gauge | Change on the last mesh halving |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 rectangle | 3 | 3.5 / 0.5 | 7.83 (outside, flat, next to the corner radius) | 5.13 | -28 | 0.87 | 10.9 | 27.44 (inside, middle of the corner radius) | 25 | 0.7 % |
+| 3 rectangle, 4 mm wall | 4 | 4.5 / 0.5 | 3.55 (outside, flat, next to the corner radius) | 2.53 | -17 | 1.92 | 5.6 | 16.50 (inside, middle of the corner radius) | 41 | 0.1 % |
+| 3 rectangle, 5 mm wall | 5 | 5.5 / 0.5 | 1.78 (outside, flat, next to the corner radius) | 1.40 | -11 | 3.82 | 3.2 | 10.97 (inside, middle of the corner radius) | 62 | 0.9 % |
+| 4 rounded rectangle | 3 | 12 / 9 | 3.76 (outside, middle of the corner radius) | 3.49 | -7 | 1.81 | 3.8 | 6.65 (inside, middle of the corner radius) | 102 | 0.0 % |
+<!-- /table:slice -->
+
+The tight inside radius is not where a rectangle fails: it sits in compression (-28 MPa, against a compressive
+strength over 1.1 GPa in [TGP's property table](https://web.archive.org/web/20191213004822/https://www.technicalglass.com/technical_properties.html)). The largest tension is on the outside, just onto the flat from where the
+3.5 mm outer radius begins: 7.83 MPa at a 3 mm wall, a 0.87 margin. A clamped beam with the 47 mm centerline span
+gives the same number at that point (8.7 MPa of bending less the wall's 0.8 MPa of hoop compression). The
+clamped-plate check's 10.9 MPa is higher because it puts the corner's moment on a 3 mm section, where the glass
+at the corner is several times thicker. A 4 mm wall halves the peak (3.55 MPa, margin 1.92). Pressure inside
+turns the tight radius into the weak spot: 27.4 MPa at 1 bar, so a 3 mm rectangle tolerates 25 kPa of
+overpressure at the design stress. The 0.5 psig reliefs (3.4 kPa) stay well inside that.
+The 3D model with 1 mm corner elements (285k nodes) agrees at mid-length: 7.78 MPa under vacuum where the flat
+meets the corner, 8.23 MPa with the heat added (margin 0.83), and 5.1 MPa mid-flat in the camera's field.
 
 **Vacuum is a real case for option C.** The load lock is pumped to 10 Torr between transfers. A pump-purge or a
 leak check with the inner gate open puts nearly a full atmosphere on the window flats. The gas-ends work caps

@@ -98,7 +98,8 @@ def stress():
         if f.exists():
             c = json.loads(f.read_text())["cases"]
             tv = c.get("thermal+vacuum") or {}
-            res[k] = dict(label=lab, tv=tv.get("max_principal_MPa"), vac=c["vacuum"]["max_principal_MPa"],
+            pk = lambda r: r.get("fine_mesh_max_MPa", r.get("max_principal_MPa"))  # noqa: E731
+            res[k] = dict(label=lab, tv=pk(tv), vac=pk(c["vacuum"]),
                           field=tv.get("camera_field_max_MPa"))
     keys = [k for k, _ in SECTIONS if k in res]
     worst = max(keys, key=lambda k: res[k]["tv"] or res[k]["vac"])

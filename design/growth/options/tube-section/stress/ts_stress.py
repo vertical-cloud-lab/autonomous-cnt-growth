@@ -43,6 +43,7 @@ E, NU, ALPHA, T_REF = 72.7e9, 0.17, 0.55e-6, 295.15
 P_ATM = 0.101325e6
 P_OVER = 0.1e6
 ALLOW_DESIGN, ALLOW_STRENGTH = 6.8, 48.0
+FINE_X = 40.0  # mm: every refinement box lies within |x| <= 40 mm
 RO, RI = 25.0, 22.0
 SLOT_X, SLOT_Z, SLOT_ZC = 24.0, 16.0, -4.0
 DFLAT = dict(y_out=22.5, y_in=19.5, half_len=20.0)
@@ -314,16 +315,16 @@ def regions(sec, Xs):
     return m
 
 
-def main(sec: str, thermal_case: str | None):
+def main(sec: str, thermal_case: str | None, h_corner: float | None = None):
     OUT.mkdir(parents=True, exist_ok=True)
-    nodes, elems, surfs = build(sec)
+    nodes, elems, surfs = build(sec, h_corner=h_corner)
     ids = np.array(sorted(nodes))
     Xn = np.array([nodes[i] for i in ids]) * 1e3
     res = dict(section=sec, mesh=dict(nodes=len(nodes), elements=sum(len(v) for v in elems.values()), type="C3D10",
-                                      half_model=True, x_extent_mm=XLEN[sec]),
+                                      half_model=True, x_extent_mm=XLEN[sec], h_corner_mm=h_corner),
                material=dict(E_GPa=E / 1e9, nu=NU, cte_per_K=ALPHA), allowable_MPa=dict(design=ALLOW_DESIGN,
                                                                                         strength=ALLOW_STRENGTH),
-               faces={k: len(v) for k, v in surfs.items()}, cases={})
+               faces={k: len(v) for k, v in surfs.items()}, fine_mesh_x_mm=FINE_X, cases={})
     stresses = {}
     loads = ["vacuum", "overpressure"]
     Tn = None
@@ -350,21 +351,45 @@ def main(sec: str, thermal_case: str | None):
     for load, (sid, St) in stresses.items():
         s1 = s1_of(St)
         Xs = np.array([nodes[i] for i in sid]) * 1e3
-        m = regions(sec, Xs)
-        r = res["cases"][load]
-        i = int(np.argmax(s1))
-        r["max_principal_MPa"] = round(float(s1[i]), 2)
-        r["at_mm"] = [round(float(v), 1) for v in Xs[i]]
-        for k, mk in m.items():
-            if mk.any():
-                j = np.argmax(np.where(mk, s1, -1e9))
-                r[f"{k}_max_MPa"] = round(float(s1[j]), 2)
-                r[f"{k}_at_mm"] = [round(float(v), 1) for v in Xs[j]]
-        if load == "vacuum":
-            r["margin_design"] = round(ALLOW_DESIGN / max(float(s1.max()), 1e-9), 2)
-        if load == "overpressure":
-            r["allowable_gauge_kPa_at_design"] = round(ALLOW_DESIGN / max(float(s1.max()), 1e-9) * P_OVER / 1e3, 1)
+        stats(sec, load, Xs, s1, res["cases"][load])
         np.savez_compressed(OUT / f"{sec}_{load.replace('+', '_')}_s1.npz", xyz_mm=Xs, s1_MPa=s1)
+    (OUT / f"{sec}.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def stats(sec, load, Xs, s1, r):
+    """Largest tension overall, within the fine mesh (|x| <= FINE_X; past it the elements grow to 2.5 mm, about one
+    through the wall, and a peak there is the mesh's, not the glass's) and in each region."""
+    i = int(np.argmax(s1))
+    r["max_principal_MPa"] = round(float(s1[i]), 2)
+    r["at_mm"] = [round(float(v), 1) for v in Xs[i]]
+    fine = np.abs(Xs[:, 0]) <= FINE_X
+    j = int(np.argmax(np.where(fine, s1, -1e9)))
+    gov = float(s1[j])
+    r["fine_mesh_max_MPa"] = round(gov, 2)
+    r["fine_mesh_at_mm"] = [round(float(v), 1) for v in Xs[j]]
+    for k, mk in regions(sec, Xs).items():
+        mk = mk & fine
+        if mk.any():
+            j = np.argmax(np.where(mk, s1, -1e9))
+            r[f"{k}_max_MPa"] = round(float(s1[j]), 2)
+            r[f"{k}_at_mm"] = [round(float(v), 1) for v in Xs[j]]
+    if load == "vacuum":
+        r["margin_design"] = round(ALLOW_DESIGN / gov, 2) if gov > 0.01 else None  # None: compressive only
+    if load == "overpressure":
+        r["allowable_gauge_kPa_at_design"] = round(ALLOW_DESIGN / gov * P_OVER / 1e3, 1)
+
+
+def repost(sec):
+    """Recompute the statistics of a finished section from its saved stress fields, without solving again."""
+    res = json.loads((OUT / f"{sec}.json").read_text())
+    for load, r in res["cases"].items():
+        z = np.load(OUT / f"{sec}_{load.replace('+', '_')}_s1.npz")
+        keep = {k: r[k] for k in ("ccx_seconds", "max_displacement_um") if k in r}
+        r.clear()
+        r.update(keep)
+        stats(sec, load, z["xyz_mm"], z["s1_MPa"], r)
+    res["fine_mesh_x_mm"] = FINE_X
     (OUT / f"{sec}.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 
@@ -373,6 +398,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("section", choices=list(XLEN))
     ap.add_argument("--thermal-case", default="")
+    ap.add_argument("--h-corner", type=float, default=None,
+                    help="element size at the corners, mm (default 0.5 for rect, which needs more memory than the runner has)")
+    ap.add_argument("--repost", action="store_true", help="recompute statistics from the saved fields only")
     a = ap.parse_args()
-    r = main(a.section, a.thermal_case or None)
+    if a.repost:
+        print(json.dumps(repost(a.section)["cases"], indent=1))
+        raise SystemExit(0)
+    r = main(a.section, a.thermal_case or None, a.h_corner)
     print(json.dumps({k: r[k] for k in ("mesh", "faces", "cases")}, indent=1))

@@ -13,8 +13,8 @@
 | Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
 |---|---|---|---|---|---|---|---|
 | 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
-| 775 | 1,700 | pending | | | | | |
-| 725 | 1,000 | pending | | | | | |
+| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 |
+| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 |
 | 775 | 1,000 | pending | | | | | |
 | 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 |
 <!-- /table:corners -->
@@ -24,10 +24,19 @@
 |---|---|---|---|---|---|---|---|
 | 1 round tube (slots only) | compressive only | 0.00 | 0.79 | 2.45 | 2.44 (camera field) | 2.79 | 19.7 |
 | 2 round tube, inset polished windows | 4.01 (window joints) | 3.95 | 4.82 | 2.76 | 4.73 (camera field) | 1.44 | 10.1 |
-| 3 rectangular, sharp corners | pending | | | | | | |
-| 4 rounded rectangle (R12) | 4.35 (corners) | 3.49 | 5.01 | 2.73 | 4.57 (camera field) | 1.49 | 10.5 |
+| 3 rectangular, sharp corners | 7.78 (corners) | 5.12 | 6.62 | 2.99 | 8.23 (corners) | 0.83 | 5.8 |
+| 4 rounded rectangle (R12) | 3.83 (corners) | 3.49 | 5.01 | 2.73 | 4.57 (camera field) | 1.49 | 10.5 |
 | 5 square section fused in (PR 87) | 7.79 (corners) | 4.49 | 5.97 | 2.86 | 7.77 (corners) | 0.87 | 6.2 |
 <!-- /table:stress -->
+
+<!-- table:slice -->
+| Long section | Wall, mm | Corner radius outside / inside, mm | Vacuum: largest tension, MPa (where) | Vacuum, mid-flat inside, MPa | Vacuum, inside corner, MPa | Margin on 6.8 MPa | Clamped-strip hand check, MPa | 1 bar inside: largest tension, MPa (where) | Allowable inside, kPa gauge | Change on the last mesh halving |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 rectangle | 3 | 3.5 / 0.5 | 7.83 (outside, flat, next to the corner radius) | 5.13 | -28 | 0.87 | 10.9 | 27.44 (inside, middle of the corner radius) | 25 | 0.7 % |
+| 3 rectangle, 4 mm wall | 4 | 4.5 / 0.5 | 3.55 (outside, flat, next to the corner radius) | 2.53 | -17 | 1.92 | 5.6 | 16.50 (inside, middle of the corner radius) | 41 | 0.1 % |
+| 3 rectangle, 5 mm wall | 5 | 5.5 / 0.5 | 1.78 (outside, flat, next to the corner radius) | 1.40 | -11 | 3.82 | 3.2 | 10.97 (inside, middle of the corner radius) | 62 | 0.9 % |
+| 4 rounded rectangle | 3 | 12 / 9 | 3.76 (outside, middle of the corner radius) | 3.49 | -7 | 1.81 | 3.8 | 6.65 (inside, middle of the corner radius) | 102 | 0.0 % |
+<!-- /table:slice -->
 
 <!-- table:frames -->
 | Wall | Backlight | Edge width 10-90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |

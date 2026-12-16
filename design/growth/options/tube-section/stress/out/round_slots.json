@@ -32,6 +32,12 @@
     13.4,
     -21.1
    ],
+   "fine_mesh_max_MPa": 0.0,
+   "fine_mesh_at_mm": [
+    -9.5,
+    16.7,
+    14.3
+   ],
    "camera_field_max_MPa": 0.0,
    "camera_field_at_mm": [
     1.0,
@@ -44,13 +50,19 @@
     21.2,
     -7.5
    ],
-   "margin_design": 5090.42
+   "margin_design": null
   },
   "overpressure": {
    "ccx_seconds": 33.3,
    "max_displacement_um": 0.48,
    "max_principal_MPa": 0.79,
    "at_mm": [
+    -22.9,
+    20.3,
+    8.5
+   ],
+   "fine_mesh_max_MPa": 0.79,
+   "fine_mesh_at_mm": [
     -22.9,
     20.3,
     8.5
@@ -78,6 +90,12 @@
     21.8,
     -3.1
    ],
+   "fine_mesh_max_MPa": 2.45,
+   "fine_mesh_at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
    "camera_field_max_MPa": 2.45,
    "camera_field_at_mm": [
     -0.3,
@@ -94,6 +112,12 @@
   "thermal+vacuum": {
    "max_principal_MPa": 2.44,
    "at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
+   "fine_mesh_max_MPa": 2.44,
+   "fine_mesh_at_mm": [
     -0.3,
     21.8,
     -3.1
@@ -116,5 +140,6 @@
  "mapped_T_C": [
   609.6,
   745.7
- ]
+ ],
+ "fine_mesh_x_mm": 40.0
 }

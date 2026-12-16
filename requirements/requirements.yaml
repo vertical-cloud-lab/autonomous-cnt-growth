@@ -426,7 +426,7 @@
   verification: analysis
   verified_by: "CalculiX (tube-section/stress), then a vacuum hold of the delivered tube at room temperature and at 750 C before first use"
   result: null
-  result_note: "CalculiX (simulated, 2026-12-16): the inset windows (section 2) peak at 4.73 MPa with vacuum and the slot's cold spot, margin 1.44; PR 87's square section reaches 7.77 MPa at its corners and fails. The vacuum hold is still to do."
+  result_note: "CalculiX (simulated, 2026-12-16): the inset windows (section 2) peak at 4.73 MPa with vacuum and the slot's cold spot, margin 1.44; PR 87's square section reaches 7.77 MPa at its corners and fails, and so does a fully rectangular 50 mm tube with 3 mm walls (8.23 MPa where its flats meet the corners; 7.83 MPa under vacuum in a converged plane-strain slice, 3.55 MPa with 4 mm walls). The vacuum hold is still to do."
   evidence: null
 
 - id: REQ-392
