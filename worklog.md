@@ -4,6 +4,62 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-16: agent run, issue 84, the gas train's ends for option C ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749257980))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling's
+  request of 2026-12-16 08:03 UTC ("Btw, did you already account for bubblers or similar at the end? Use a separate
+  ping"). The ask:
+  - design the exhaust end (bubbler and check valve, relief, flashback arrestor, trap, dilution below the LFL,
+    routing);
+  - design controlled water addition (0 to 200 ppm), comparing a bubbler, a permeation tube, vapor delivery and
+    cylinders;
+  - records, interlocks, a failure-modes check, BOM, CAD and an unlisted clip.
+
+  Branch `claude/gas-ends`, [PR 91](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/91) against
+  `claude/hot-vs-cold-wall` (PR 87).
+- **Changed:** all in `design/growth/gas-ends/` unless named.
+  - The Cantera check of DEC-303's O2 line (f02cbdb).
+  - Exhaust sizing (eea9b50, then 985860b with the relief and arrestor fitted to data sheets).
+  - Water options and design (3f78f8e), and the controls: F10, F23, F24, F25, the envelope, the interlock
+    model's P10, the simulator and tests.
+  - BOM GE01 to GE18 and GW01 to GW16; REQ-371 to 378, RISK-371 to 376, DEC-370 to 372 and IF-24/25 (f1c0f5b).
+  - The failure-modes check (37ec486) and the outreach drafts (41ca1f0).
+  - The dry-carrier fix in `control/cntctl/water.py` (18a4558).
+  - Figures (f8fab3d), and the README and sources (e8634af).
+  - CAD and the clip by a forked agent.
+- **Found:**
+  - At 1,000 to 1,700 sccm the tube sits at 1.15 to 1.29 kPa gauge. The arrestor and the check valve's 0.70 kPa
+    crack set most of it (sizing S2).
+  - One relief at 0.5 psig is marginal at full scale (6.2 slpm at 4.5 kPa against 6.1 in), so the design has two.
+  - Dilution gives 1.6 % of the LFL at the window's top. A failed-open regulator gives 29 to 36 % for about 2 s.
+  - DEC-303's dilute O2 makes only 7 to 50 % water in option C.
+  - The Dwyer 1950 is not listed for hydrogen (Group B).
+  - Instrument-air loss stops the purge (V6 is normally closed).
+  - MTI cautions against more than 200 sccm through its quartz tubes.
+  - The first water model treated the MFC's flow as wet; fixed (+1.4 %).
+- **Decided (working):**
+  - Dilution, not burn-off.
+  - Open ends with an air gap at the collar.
+  - The saturator at 10 °C on argon, with a 50 sccm MFC.
+  - Water as a slow variable for the twin, set at the start of the reduce step.
+  - The failure-check criteria (P, A, L, D) are agent-proposed.
+- **Unsure / blocked:**
+  - How Hata 2004 delivered its water: the full text was blocked.
+  - The arrestor's low-flow pressure drop, read from a chart.
+  - The reliefs' flow near set, from one rated point.
+  - A Group B pressure switch.
+  - The DMT153 in hydrogen and ethylene.
+  - REQ-305's 2,000 ppm.
+  - The envelope's gas limits, below the window (PR 87 and PR 89).
+  - The collar's place in PR 86's layout.
+- **Next:**
+  - Sterling sends the drafts in `outreach/gas-ends/`.
+  - Rob answers the README's questions 1 to 3.
+  - EHS rules on dilution and the two residuals.
+  - The safety task adds an air reservoir to V6.
+  - Commissioning measures the wall settling time for water.
+- **Time:** agent about 5.5 h (research, sizing, controls, records, CAD and media); person hands-on 0 h.
+
 ## 2026-12-15: agent run, issue 84 child 1, hot wall versus cold wall (two attempts; [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629553315))
 
 - **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), child 1 of 3
