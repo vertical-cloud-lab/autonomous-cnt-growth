@@ -22,14 +22,16 @@ TITLE = "Autonomous CNT growth instrument: narrated status v5, 2026-12-16"
 INTRO = (
     "Where the autonomous carbon nanotube (CNT) forest instrument stands on December 16, 2026, narrated for "
     "Rob Davis and Brian Jensen (BYU). Version 5 replaces v4 (https://www.youtube.com/watch?v=Z0ajEvhfwhA) and "
-    "answers its comments. Rob's concern about the cold-wall reactor (v4 2:14): the closest published copy of our "
-    "cell grew sparse forests when heated from below only, so we now propose a hot-wall tube furnace with camera "
-    "slots and a robot-loaded load lock as the baseline, with the cold-wall cell, heated from both sides, as the "
-    "challenger; two small tests would decide, and the decision (DEC-301) is Rob's and Sterling's. Sterling's notes: "
-    "crates on pallets (0:53), CAM toolpaths (1:33), V-groove supports (1:58), the cooling circuit (2:15), the "
-    "gate-valve rest (2:21), the preheater's role (2:21), the site checklist (4:26) and zooms at each robot grip "
-    "and place (4:59). Every image is a render, a simulation or published data, tagged as such: nothing is "
-    "built, ordered or approved, and many numbers are agent-proposed until Rob and Brian review them."
+    "answers its comments. Rob's concern about the cold-wall reactor (his comment at v4 2:14) is answered from "
+    "{cw_evidence}: the closest published copy of our cell grew sparse forests when heated from below only, so we "
+    "now propose a hot-wall tube furnace with camera slots and a robot-loaded load lock as the baseline, with the "
+    "cold-wall cell, heated from both sides, as the challenger; two small tests would decide, and the decision "
+    "(DEC-301) is Rob's and Sterling's. Sterling's notes on v4, and where v5 answers them: crates on pallets "
+    "{kit_growth} and {kit_robot}, CAM toolpaths {rc_machine} and {cam_post}, V-groove supports {rc_stands}, the "
+    "cooling circuit {rc_coil}, the gate-valve rest {rc_gate}, the preheater's role {preheater}, the site "
+    "checklist {site} and zooms at each robot grip and place {s1_cad}. Every image is a render, a simulation or "
+    "published data, tagged as such: nothing is built, ordered or approved, and many numbers are agent-proposed "
+    "until Rob and Brian review them."
 )
 FEEDBACK = ("To answer a question or comment on one moment, start your comment with its time, for example "
             "{ts}; YouTube turns it into a link to that moment.")
@@ -51,6 +53,15 @@ EXTRA = [("Option C loading, option B's second heater, heat-flow results, option
 def mmss(t):
     t = int(t)
     return f"{t // 60}:{t % 60:02d}"
+
+
+def intro(timeline):
+    """INTRO with this cut's times: where each v4 note is answered."""
+    rows = json.loads(Path(timeline).read_text())
+    start = {r["key"]: r["start"] for r in rows}
+    keys = ["cw_evidence", "kit_growth", "kit_robot", "rc_machine", "cam_post", "rc_stands", "rc_coil", "rc_gate",
+            "preheater", "site", "s1_cad"]
+    return INTRO.format(**{k: mmss(start[k] + 0.5) for k in keys})
 
 
 def questions(timeline):
@@ -84,7 +95,7 @@ def main():
     a = ap.parse_args()
 
     chapters = Path(a.chapters).read_text().strip()
-    parts = [INTRO] + ([a.note] if a.note else []) + [
+    parts = [intro(a.timeline)] + ([a.note] if a.note else []) + [
         "Chapters\n" + chapters, questions(a.timeline), FEEDBACK.format(ts=example_time(a.timeline)), sources(),
         OUTRO]
     description = "\n\n".join(parts)

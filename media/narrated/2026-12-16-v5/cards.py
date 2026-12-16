@@ -347,11 +347,11 @@ def twin_cards(out):
     c3.save(out / "twin_3.png")
 
 def chapter_time(timeline, key, fallback="4:30"):
-    """m:ss where the beat `key` starts, so a card can point to a later chapter."""
+    """m:ss where the beat `key` starts, rounded down as in the chapter list, so a card can point to a later chapter."""
     if not timeline or not Path(timeline).exists():
         return fallback
     rows = json.loads(Path(timeline).read_text())
-    t = int(next(r["start"] for r in rows if r["key"] == key) + 0.5)
+    t = int(next(r["start"] for r in rows if r["key"] == key))
     return f"{t // 60}:{t % 60:02d}"
 
 

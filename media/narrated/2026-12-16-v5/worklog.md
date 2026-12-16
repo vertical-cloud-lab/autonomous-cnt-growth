@@ -33,3 +33,15 @@ Rob's cold-wall comment on v4 (2:14) and Sterling's seven notes, from the three 
   Thermal Solutions, and the NRC400's 400 W is with Boost Mode on at 20 °C ambient (348 W without); the Gems FS-380
   is a piston flow switch; Momentive recommends 6.8 MPa for fused quartz directly, rather than as a stated safety
   factor on 48 MPa.
+- **01:20 to 01:38, the complete cut.** `build_video.py` rendered the 113 beats in 12 minutes (four cores): 25:52 at
+  50 fps, 14 chapters. Flicker check: 63 A-B-A events, all small (at most 4 blocks; the threshold for a fail is
+  5), none failing. Frame checks: 77,602 frames at 1920 x 1080 as planned, audio and video both 1,552.04 s, no
+  black or blank frames, no frozen stretch past its beat. The five by-eye sheets (first, middle and last frame of
+  every beat) show every frame whole. Holds over 3 s, where a clip ends before its line: `c_loading` 11.2 s,
+  `preheater` and `hf_gas` 8.3 s, `hf_coupons` 7.7 s, `hf_window` 7.1 s, `site` 6.1 s, `c4` 5.9 s, `c7` 5.5 s,
+  and five more between 3.1 and 4.7 s. The upload text now gives v5's own times for each v4 note (computed from
+  the cut's timeline) instead of v4's. Uploaded unlisted at 01:38 UTC: `ji1BwoavwBE`. Outputs in `out/complete/`.
+- **Lint of the narration** (cringe-filter, tutorial context): no errors; warnings on one "X is what" cleft
+  (`supports_roll`), one "worse, not better" (`hf_coupons`), "in today's cell" twice, one 43-word sentence
+  (`poc_tests`), and question lines that repeat earlier lines word for word. For the final.
+

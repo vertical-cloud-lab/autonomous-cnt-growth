@@ -19,7 +19,7 @@ by hand, since the upload token can't edit playlists):
 
 | Version | Video | Length | Notes |
 |---|---|---|---|
-| first complete v5 | (uploading) | 25:52 | 113 beats, 14 chapters |
+| first complete v5 | [ji1BwoavwBE](https://www.youtube.com/watch?v=ji1BwoavwBE) | 25:52 | 113 beats, 14 chapters; uploaded 01:38 UTC; flicker check (63 small events, none failing), frame checks and by-eye sheets in [`out/complete/`](out/complete/) |
 
 Nothing shown is built, ordered or approved. Every frame carries a REAL, RENDER or SIMULATED tag (the plan
 cards say PLAN, the questions OPEN QUESTION). DEC-340, the hot-wall baseline, is agent-proposed; DEC-301 is Rob's
