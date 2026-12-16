@@ -1,0 +1,32 @@
+To: Generant, technical sales (address from the website)
+Subject: VRVI-250SS-V-.5 relief valves on a tube-furnace exhaust: code, flow near set, reverse sealing
+
+Hello,
+
+We're preparing a National Science Foundation instrumentation proposal at Brigham Young University.
+The automated instrument it describes grows carbon nanotubes in a quartz tube at 750 C, in hydrogen
+and ethylene with argon, near atmospheric pressure (0.86 bar absolute at our altitude). The tube
+must stay below about 0.2 bar gauge. Two low-set relief valves in parallel would vent the tube to
+the lab exhaust if its main outlet blocks. We have picked the in-line VRVI series in 316 stainless
+with FKM seals, set at 0.5 psig, and written the code as VRVI-250SS-V-.5. Could you tell us:
+
+1. Whether VRVI-250SS-V-.5 is a valid, complete part number for a 1/4 in. NPT, 316 stainless valve
+   with FKM seals set at 0.5 psig, or what the correct code is. We couldn't find a page for that
+   exact part.
+2. The set-pressure tolerance and the reseat pressure at a 0.5 psig set.
+3. Flow against inlet pressure between 0.5 and 1.0 psig for nitrogen or air (a curve or a Cv). We
+   estimated about 3.4 slpm of nitrogen per valve at 110 % of set from the data sheet's rating, and
+   need the two valves together to pass about 6 slpm before the inlet reaches 0.65 psig.
+4. Whether the valve seals in reverse when its inlet is below atmospheric pressure (up to about
+   0.2 bar below, while the tube cools), and its seat leak rate below the set pressure.
+5. Suitability of the stainless body and FKM seals for hydrogen and ethylene at room temperature.
+6. A budgetary price for two, and the lead time.
+
+This is an early technical inquiry for a grant proposal, not a purchase order, and makes no
+commitment to buy. A reply by December 22 would let us use it in the proposal; anything by
+January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

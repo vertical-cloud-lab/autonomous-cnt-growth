@@ -154,7 +154,7 @@ def main() -> None:
         {"P": True, "A": False, "L": True, "D": True},
         f"the one row where air meets hot flammable gas after a single failure: the tube's {tube_L:.1f} L and 10 s of "
         "flow burn at the crack, not in a closed volume. A smaller crack leaves the pressure above 0.5 kPa and is "
-        "found by the pressure-hold leak check before the next run. EHS to accept"))
+        "found by the rate-of-rise leak check through G39 before the next run (REQ-306). EHS to accept"))
 
     rows.append(case(
         "6. Main outlet blocked", "the trap clogs, the oil gels or the line is crushed", stop,
