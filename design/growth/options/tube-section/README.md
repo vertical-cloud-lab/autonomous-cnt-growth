@@ -67,7 +67,7 @@ acts as a lens on the height axis. A flat wall does not.
 |---|---|---|---|---|---|---|---|---|
 | 1 round | in-focus edge 23.4 µm; 39 µm front vs back with a 0.5° backlight, 1 µm with a flooding one | 737.6 °C, 2.5 K spread | 2.4 MPa (slot cold spot); vacuum only compresses | KF50 couplings as today; no joints in the hot zone | round floor | curved wall, burns out evenly | stock (MTI, 179 USD for 1,000 mm) | fails the 20 µm target with a sharp (0.5°) backlight; reads the mean height with a flooding one, but with a 166 µm edge |
 | 2 inset windows | 11.2 µm; 0.1 µm front vs back; -1.0 µm/mm scale | 736.4 °C, 2.7 K spread | 4.7 MPa (margin 1.44); the window joints carry 4.0 MPa under vacuum | KF50 couplings as today; two fused quartz-to-quartz window joints, annealed | round floor; bore ±19.5 mm wide at the windows, sled ±14.6 mm | flats at the cold spot; slot plug during bakes | custom glassblowing (RFQ drafted); polished blanks 25.50 to 135.00 USD | **proposed** |
-| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | 733.1 °C, 2.3 K | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4 to 6 weeks, no price) | fails vacuum at 3 mm |
+| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | 733.1 °C, 2.3 K | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4 to 6 weeks, no price) | fails vacuum at 3 mm; a 4 mm wall would pass by hand (5.6 MPa), with the transitions and the step still to solve |
 | 4 rounded rectangle | as 3 | 734.5 °C, 2.3 K | 4.6 MPa (margin 1.49) | transitions to round ends, custom | flat floor: 0.37 mm step | corners R9 inside | custom only (TGP, SCHOTT), no price | works, but costs more and fits worse than 2 |
 | 5 square (PR 87) | 11.2 µm if polished | 737.0 °C, 2.1 K | 7.8 MPa at the corners (margin 0.87) | closing end walls: sharp inside corners, 4 seams | 0.37 mm step at the end walls | dead corners | custom glassblowing | fails vacuum at 3 mm; 5 mm walls would pass but push the corners further out |
 | 6 end-on | gas moves the edge 43 to 130 µm, the height up to 8 µm | no slots: no cold spot | round tube only | end viewport at room temperature (O-ring) | the transfer arm holds the downstream axis | cold end window collects tar | stock viewport; long-WD lens not in the BOM | baseline only |
@@ -194,7 +194,7 @@ The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1
 <!-- table:corners -->
 | Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
 |---|---|---|---|---|---|---|---|
-| 725 | 1,700 | pending | | | | | |
+| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
 | 775 | 1,700 | pending | | | | | |
 | 725 | 1,000 | pending | | | | | |
 | 775 | 1,000 | pending | | | | | |
@@ -220,11 +220,11 @@ strength. Maxima within 15 mm of the model's cut ends are end effects of the sup
 
 Hand checks ([`stress/hand_checks.py`](stress/hand_checks.py)). A flat clamped at its edges under 1 atm carries q
 b²/(2 t²): 10.9 MPa for 44 mm flats at 3 mm (sections 3 and 5), 3.8 MPa for the rounded rectangle's 26 mm flats
-and 2.7 MPa for the inset windows. PR 87's square section with 5 mm walls would carry 3.2 MPa. The FEA differs
-where the edges are held differently: the square section's flats are 70 mm long between closing walls, which carry
-part of the load (7.8 MPa, not 10.9), while the inset windows' edges turn with the round wall, closer to a simply
-supported plate (Roark's coefficient for a 40 x 21.8 mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints
-and 3.95 MPa mid-window).
+and 2.7 MPa for the inset windows. A rectangle with 4 mm walls would carry 5.6 MPa (42 mm flats), and PR 87's
+square section with 5 mm walls 3.2 MPa. The FEA differs where the edges are held differently: the square section's
+flats are 70 mm long between closing walls, which carry part of the load (7.8 MPa, not 10.9), while the inset
+windows' edges turn with the round wall, closer to a simply supported plate (Roark's coefficient for a 40 x 21.8
+mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints and 3.95 MPa mid-window).
 
 **Vacuum is a real case for option C.** The load lock is pumped to 10 Torr between transfers. A pump-purge or a
 leak check with the inner gate open puts nearly a full atmosphere on the window flats. The gas-ends work caps
@@ -255,6 +255,11 @@ The same 0.13 MPa on section 2's thermal case gives about 2.9 MPa. A load follow
   inside corners at fused joints in the hot zone, plus four seams to anneal.
 - **6:** a room-temperature viewport on a KF flange at the tube's end, sealed by O-ring. It keeps the tube plain
   but needs a purge to keep tar off the cold glass.
+- **Graded seals and CF ends:** none of the sections needs a graded seal, because every joint is quartz to
+  quartz. One would enter only with borosilicate tubing (VitroCom's large rectangular tubing is borosilicate),
+  and borosilicate cannot take the growth zone: its strain point is about 510 °C and it softens near 820 °C.
+  CF ends would need a graded quartz-to-Kovar seal at each end of the tube; the KF compression couplings avoid
+  that and keep the seals under 50 °C (the transient run's limit), 105 to 115 mm outside the furnace.
 - **Bake:** air at 800 to 850 °C (REQ-341; Robofurnace baked 30 min at 850 °C, In 2011 10 min) is far below the
   strain point. Devitrification grows above about 1,000 °C and where skin oils touched the glass, so handle the
   tube with gloves.
@@ -325,6 +330,16 @@ Pi's browser (TGP, Edmund Optics, Alibaba); Made-in-China showed a captcha there
   the inset windows, the 46.5 mm lens clearance and the vacuum stress.
 - **Outreach:** [`outreach/growth/quartz-window-tube-rfq.txt`](../../../../outreach/growth/quartz-window-tube-rfq.txt),
   a budgetary quote request for Sterling to send to two or three shops.
+
+Next steps, if DEC-390 is accepted:
+
+1. Send the quote request. The answers that matter most: can the shop fuse polished plates without bending them,
+   and how will it measure the bow after fusing (REQ-390, RISK-390)?
+2. In POC-IS-01, measure the backlight's divergence, set its aim through a flat window with the turned step gauge
+   (REQ-392), and image the same gauge through a plain round tube with a backlight that fills the lens. That last
+   run tests the fallback.
+3. Replace GC03's placeholder price with the quotes, and hold the delivered tube under vacuum at 750 °C before
+   first use (REQ-391).
 
 ## Limits
 

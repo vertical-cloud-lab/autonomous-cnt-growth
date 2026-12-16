@@ -12,7 +12,7 @@
 <!-- table:corners -->
 | Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
 |---|---|---|---|---|---|---|---|
-| 725 | 1,700 | pending | | | | | |
+| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
 | 775 | 1,700 | pending | | | | | |
 | 725 | 1,000 | pending | | | | | |
 | 775 | 1,000 | pending | | | | | |
