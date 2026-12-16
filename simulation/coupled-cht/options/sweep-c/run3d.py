@@ -51,7 +51,15 @@ T_ROOM = 295.15
 def row_case(row: dict) -> dict:
     return dict(name=row["name"], Q_sccm=float(row["Q_sccm"]), r=float(row["r"]), dil=float(row["dil"]),
                 inert=row["inert"], water_ppm=float(row.get("water_ppm") or 0.0), Tp_C=C.tp_value(row["Tp_C"]),
-                Tf_C=float(row["Tf_C"]), iters=int(row.get("iters") or 2000), init_from=row.get("init_from") or "")
+                Tf_C=float(row["Tf_C"]), iters=int(row.get("iters") or 2000), init_from=row.get("init_from") or "",
+                mesh=row.get("mesh") or "c_coarse")
+
+
+def read_rows(path: Path) -> list[dict]:
+    """A CSV design (doe/*.csv) or a JSON-lines case list (orc/specs/*.jsonl)."""
+    if path.suffix == ".jsonl":
+        return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return list(csv.DictReader(open(path)))
 
 
 def write_gas1d(c: dict, path: Path) -> dict:
@@ -140,7 +148,7 @@ def run_case(c: dict, fresh: bool = True) -> dict:
     g1 = OUT3 / "gas1d" / f"{name}.csv"
     X = write_gas1d(c, g1)
     spec = dict(CC.SPEC)
-    spec.update(name=name, mesh="c_coarse", preheat="off" if c["Tp_C"] is None else f"{c['Tp_C']:.0f}",
+    spec.update(name=name, mesh=c.get("mesh", "c_coarse"), preheat="off" if c["Tp_C"] is None else f"{c['Tp_C']:.0f}",
                 T_growth_C=c["Tf_C"], gas={k: v * c["Q_sccm"] for k, v in X.items()}, sccm=c["Q_sccm"],
                 iters=c["iters"], gas1d_csv=str(g1), init_T=round(1000.0 * (c["Tf_C"] + 273.15) / 1023.15, 2),   # c_case.py's 1000 K at 750 C
                 sweep_case={k: v for k, v in c.items() if k not in ("name",)})
@@ -179,10 +187,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("design", help="CSV with name, Q_sccm, r, dil, inert, water_ppm, Tp_C, Tf_C, iters, init_from")
     ap.add_argument("--only", nargs="*", type=int)
+    ap.add_argument("--row", type=int, help="one row (a Slurm array task's index)")
     ap.add_argument("--keep", action="store_true", help="keep an existing case folder (continue)")
     a = ap.parse_args()
     OUT3.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(open(C.HERE / a.design if not Path(a.design).is_absolute() else a.design)))
+    rows = read_rows(C.HERE / a.design if not Path(a.design).is_absolute() else Path(a.design))
+    if a.row is not None:
+        a.only = [a.row]
     for i, row in enumerate(rows):
         if a.only and i not in a.only:
             continue
