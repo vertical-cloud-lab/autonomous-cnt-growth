@@ -180,4 +180,14 @@ pushed as `claude/v4-video-fixes`.
 - **00:45, hand-over.** Everything above is committed; the hand-off is [`V5-HANDOFF.md`](V5-HANDOFF.md). Every clip is
   on the lab channel as unlisted (never with a notification) and on the pre-release `v5-handoff-clips-2026-12-15`
   (16 MP4s, sha256 listed). `fab/machining/` has its own provenance manifest. Jobs left on the runner at hand-over:
-  only the full `check_all.py` run (CAD checks) on a clean checkout of 809b7f7.
+  only the full `check_all.py` run (CAD checks) on a clean checkout of 809b7f7, which finished at 00:47 (next entry).
+- **00:47, the full check_all.py.** On a clean checkout of 809b7f7, with the cached vendor CAD present (as for any
+  check), it took 1 h 48 min under this load. All six CAD model checks pass (growth, in-situ, mechanical,
+  robotics, safety, substrate), as do the in-situ assembly replay and the interface checks (6 pass, 8 open, 0
+  unexpected). It exits 1 on two kinds of finding, none in a file this branch changes:
+  - the growth assembly replay fails at step 3: `daq_screws` inserted along -z hit the DAQ (216.9 mm^3, 30 mm
+    before seating), and so does the 2.5 mm hex key at both screw positions (`design/growth/build/steps.json`);
+  - the three manifests already stale on `claude/video-v3`.
+
+  The non-CAD run on the final tree (41d1e78) gives the same three manifests and passes the new `fab/machining`
+  manifest.
