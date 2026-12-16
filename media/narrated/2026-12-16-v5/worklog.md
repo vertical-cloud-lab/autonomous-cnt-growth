@@ -19,3 +19,17 @@ Rob's cold-wall comment on v4 (2:14) and Sterling's seven notes, from the three 
   16 from the cold- versus hot-wall study. New cards: Rob's comment, the closest published copy of the cell, the
   preheats that worked against ours, the two tests and the decision rule. The cost cards read `bom/cost.md` at
   9891533 (with the chiller and supports: $303,549 to $475,050).
+- **01:00 to 01:20, narration.** Kokoro `af_heart`, split across two processes to use all four cores (scenes 1 to 15
+  and 16 to 30; the first was stopped by its exact PID after scene 15 and the two folders merged from the WAVs on
+  disk). 113 beats. Four figure lines were reworded so the narrator no longer reads the figure's title
+  (`cooling_load`, `hf_coupons`, `hf_window`, `hf_gas`, `cycle_time`), and only those beats were voiced again.
+- **01:05 to 01:20, fact check.** A helper checked 13 outside claims against the papers and makers' pages
+  (`factcheck.md`). Three lines changed: the transfer-arm study (Li 2016) had no moisture control, so `c_loading`
+  now credits the magnetic arm alone, and says "spread" (the paper's standard deviation); Robofurnace's 15 % and its
+  group's manual 31 % come from separate studies, so the line says "the same group's manual runs"; de Villoria's
+  gas also held helium, and its authors note their tube recipe had years of tuning behind it, which the card and
+  the line now say. The robot's crate is credited to Enabled Robotics' unboxing video (child 3's `packaging.md`),
+  the one source that shows it. Not in the narration, for the records' owners: Laird Thermal Systems is now Tark
+  Thermal Solutions, and the NRC400's 400 W is with Boost Mode on at 20 °C ambient (348 W without); the Gems FS-380
+  is a piston flow switch; Momentive recommends 6.8 MPa for fused quartz directly, rather than as a stated safety
+  factor on 48 MPa.

@@ -381,7 +381,7 @@ def cw_evidence(out):
     """Guzman de Villoria et al. 2009: the closest published copy of today's cell (verified in full text)."""
     c = Card("In the closest published copy of our cell, heat from below alone grew sparse forests",
              "REAL: published data, Guzm\u00e1n de Villoria et al., Nanotechnology 20, 405611 (2009)")
-    c.text((M, c.top + 10), "Cold-wall chamber, 1 in. tube-furnace preheater, ethylene and hydrogen, Fe on Al\u2082O\u2083",
+    c.text((M, c.top + 10), "Cold-wall chamber, 1 in. tube-furnace preheater, He, H\u2082 and C\u2082H\u2084, Fe on Al\u2082O\u2083",
            TEXT_PX, GRAY)
     x0, x1 = 820, 1640
     vmax = 3.0
@@ -404,7 +404,8 @@ def cw_evidence(out):
     c.text((x0 + 18, y + 4), "sparse, unaligned, at every setting", TEXT_PX, EMPH, bold=True)
     y += step
     axis_ticks(c, x0, scale, y - 10, [0, 1, 2, 3], lambda v: f"{v:g}", "forest height, mm")
-    c.text((M, y + 110), "The fix also needed the heater 75 \u00b0C hotter and 65 % more ethylene.", TEXT_PX, GRAY)
+    c.para((M, y + 100), "The fix also needed the heater 75 \u00b0C hotter and 65 % more ethylene, and the tube "
+           "recipe it was compared with had years of tuning behind it.", TEXT_PX, GRAY, W - 2 * M, step=64)
     c.save(out / "cw_evidence.png")
 
 

@@ -1,4 +1,4 @@
-"""Upload narrated status v4 to the lab's YouTube channel, unlisted, with chapters and the numbered questions.
+"""Upload narrated status v5 to the lab's YouTube channel, unlisted, with chapters and the numbered questions.
 
     YOUTUBE_UPLOAD_TOKEN_PICKLE_B64=... python upload.py work/video.mp4 --chapters work/chapters.txt \
         --timeline work/timeline.json [--title-suffix " (final)"] [--note "..."] [--dry-run]
@@ -18,29 +18,34 @@ sys.path.insert(0, str(REPO / "youtube"))
 
 from cards import QUESTIONS, example_time  # noqa: E402
 
-TITLE = "Autonomous CNT growth instrument: narrated status v4, 2026-12-13"
+TITLE = "Autonomous CNT growth instrument: narrated status v5, 2026-12-16"
 INTRO = (
-    "Where the autonomous carbon nanotube (CNT) forest instrument stands on December 13, 2026, narrated for "
-    "Rob Davis and Brian Jensen (BYU). Version 4 replaces v3 (https://www.youtube.com/watch?v=9ttOTTqbNMw) and "
-    "answers its timestamped comments: it opens with the parts kit and the chamber build, puts the robot in a "
-    "realistic lab with two benches and a fume hood, fixes the charger docking, adds close-ups, the coupons and "
-    "their catalyst, forests a year with what limits them, costs by category, the NSF units, and a simulated comparison with a hand-run tube furnace. Every image is "
-    "a render, a simulation or published data, tagged as such: nothing is built, ordered or approved, and many "
-    "numbers are agent-proposed until Rob and Brian review them."
+    "Where the autonomous carbon nanotube (CNT) forest instrument stands on December 16, 2026, narrated for "
+    "Rob Davis and Brian Jensen (BYU). Version 5 replaces v4 (https://www.youtube.com/watch?v=Z0ajEvhfwhA) and "
+    "answers its comments. Rob's concern about the cold-wall reactor (v4 2:14): the closest published copy of our "
+    "cell grew sparse forests when heated from below only, so we now propose a hot-wall tube furnace with camera "
+    "slots and a robot-loaded load lock as the baseline, with the cold-wall cell, heated from both sides, as the "
+    "challenger; two small tests would decide, and the decision (DEC-301) is Rob's and Sterling's. Sterling's notes: "
+    "crates on pallets (0:53), CAM toolpaths (1:33), V-groove supports (1:58), the cooling circuit (2:15), the "
+    "gate-valve rest (2:21), the preheater's role (2:21), the site checklist (4:26) and zooms at each robot grip "
+    "and place (4:59). Every image is a render, a simulation or published data, tagged as such: nothing is "
+    "built, ordered or approved, and many numbers are agent-proposed until Rob and Brian review them."
 )
 FEEDBACK = ("To answer a question or comment on one moment, start your comment with its time, for example "
             "{ts}; YouTube turns it into a link to that moment.")
 OUTRO = ("Records: https://github.com/vertical-cloud-lab/autonomous-cnt-growth (start with docs/overview.md). "
-         "Script, cards and build scripts: media/narrated/2026-12-13-v4/. Narration: Kokoro TTS, voice af_heart.")
+         "Script, cards and build scripts: media/narrated/2026-12-16-v5/. Narration: Kokoro TTS, voice af_heart.")
 SOURCES = [  # (label, clips.json keys)
-    ("Parts kit, unboxed", ["kit_full"]), ("Threads and markings", ["kit_marks"]),
-    ("Reaction chamber build", ["reaction-chamber"]),
-    ("Other builds", ["heater-stage", "gas-panel", "imaging-mounts", "atline-indenter", "insitu-probe",
-                      "robot-fixtures", "enclosures"]),
-    ("Shop programs and harness", ["cam_FP-01", "cam_FP-26", "harness"]),
-    ("Lab and robot trips", ["lab_overview", "lab_S1_cad", "lab_S2_cad", "lab_S3_cad", "lab_S4_cad"]),
-    ("Charging spot", ["dock_cad", "dock_mujoco"]), ("Coupled heat-up", ["cht_heatup"]),
+    ("Parts kit", ["kit_full", "kit_inserts", "kit_robot_crate"]), ("Threads and markings", ["kit_marks"]),
+    ("Chamber build with the new supports, cooling and gate-valve order", ["chamber_v5"]),
+    ("Machining (FreeCAD CAM G-code on a stock model)", ["FP-07", "FP-01", "FP-26"]),
+    ("Preheater", ["preheater", "preheater_hotwall"]),
+    ("Robot trips with zooms", ["S1_cad_zoom", "S1_mujoco_zoom", "S2_cad_zoom", "S3_cad_zoom"]),
+    ("Other builds and harness", ["heater-stage", "gas-panel", "imaging-mounts", "atline-indenter", "insitu-probe",
+                                  "robot-fixtures", "enclosures", "harness"]),
 ]
+EXTRA = [("Option C loading, option B's second heater, heat-flow results, option C imaging",
+          ["DitwPIJWCU8", "8tLmiH2GeTw", "5A6dLe-ByV8", "QZWUZAPzYOc"])]
 
 
 def mmss(t):
@@ -63,9 +68,8 @@ def sources():
     for label, keys in SOURCES:
         ids = " ".join(f"https://youtu.be/{clips[k]['id']}" for k in keys if k in clips)
         lines.append(f"{label}: {ids}")
-    lines.append("Close-up of one growth run: https://youtu.be/Tlc5su6YeC0")
-    lines.append("Evaporator concept: https://youtu.be/W8GmTF9kDoo")
-    lines.append("Digital twin, autonomous against hand-run (issue 72, preliminary): https://youtu.be/GZnuMW4sE18")
+    for label, ids in EXTRA:
+        lines.append(f"{label}: " + " ".join(f"https://youtu.be/{i}" for i in ids))
     return "\n".join(lines)
 
 
@@ -95,8 +99,8 @@ def main():
     from yt_service import upload_video
 
     vid = upload_video(a.video, title, description=description, privacy="unlisted",
-                       tags=["carbon nanotubes", "CVD", "autonomous lab", "BYU", "NSF MRI", "UR12e", "MiR250",
-                             "MuJoCo"])
+                       tags=["carbon nanotubes", "CVD", "autonomous lab", "BYU", "NSF MRI", "hot-wall furnace",
+                             "UR12e", "MiR250", "MuJoCo"])
     print(f"VIDEO_ID {vid}")
 
 

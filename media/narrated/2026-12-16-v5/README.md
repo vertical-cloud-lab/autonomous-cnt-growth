@@ -1,11 +1,83 @@
 # Narrated status v5, 2026-12-16
 
-For Rob Davis and Brian Jensen. Built from v4 ([Z0ajEvhfwhA](https://www.youtube.com/watch?v=Z0ajEvhfwhA), script in
-[`../2026-12-13-v4/`](../2026-12-13-v4/)) and from the three hand-offs on issue 84:
+For Rob Davis and Brian Jensen: where the autonomous CNT forest instrument stands, built from v4
+([Z0ajEvhfwhA](https://www.youtube.com/watch?v=Z0ajEvhfwhA), script in [`../2026-12-13-v4/`](../2026-12-13-v4/)) and
+from the three hand-offs on issue 84 that acted on the comments on v4:
 
-- **Video fixes** (PR 85, `claude/v4-video-fixes`): `media/narrated/v5-handoff/V5-HANDOFF.md`, `clips.json`, MP4s on the
-  pre-release `v5-handoff-clips-2026-12-15`.
-- **Mechanical fixes** (PR 86, `claude/v4-mechanical-fixes`): `design/v4-mechanical-fixes/V5-HANDOFF.md`.
-- **Hot wall against cold wall** (PR 87, `claude/hot-vs-cold-wall`): `design/growth/options/V5-HANDOFF.md`.
+- **Video fixes** (child 3, PR 85, `claude/v4-video-fixes` at dc3d76f): `media/narrated/v5-handoff/V5-HANDOFF.md`
+  and `clips.json`, MP4s on the pre-release `v5-handoff-clips-2026-12-15`.
+- **Mechanical fixes** (child 2, PR 86, `claude/v4-mechanical-fixes` at 9891533):
+  `design/v4-mechanical-fixes/V5-HANDOFF.md`.
+- **Hot wall against cold wall** (child 1, PR 87, `claude/hot-vs-cold-wall` at 232e6a8):
+  `design/growth/options/V5-HANDOFF.md`.
 
-Work in progress (issue 84). The tools here start as copies of v4's; the work log says what changed.
+No branch is merged here: `build_video.py` reads child 1's and child 2's committed clips and figures at those
+commits with `git show`, and `fetch_clips.py` gets the uploads and release assets.
+
+**Uploads** (unlisted, on the BYU Vertical Cloud Lab channel; adding them to the "design progression" playlist is
+by hand, since the upload token can't edit playlists):
+
+| Version | Video | Length | Notes |
+|---|---|---|---|
+| first complete v5 | (uploading) | 25:52 | 113 beats, 14 chapters |
+
+Nothing shown is built, ordered or approved. Every frame carries a REAL, RENDER or SIMULATED tag (the plan
+cards say PLAN, the questions OPEN QUESTION). DEC-340, the hot-wall baseline, is agent-proposed; DEC-301 is Rob's
+and Sterling's to settle, and the video says so.
+
+## What changed from v4, comment by comment
+
+Times are v5's, from the cut's `timeline.json`.
+
+| v4 time | Comment | What v5 does | Where in v5 |
+|---|---|---|---|
+| 2:14 | **Rob:** "I'm concerned about having a cold wall reactor … Cold wall reactors are pretty tricky compared to hot wall furnaces." | Answered in the opening and in its own chapter right after the chamber build. The closest published copy of our cell (Guzmán de Villoria 2009) grew sparse forests heated from below only; cold-wall reactors that worked preheated the gas at 775 to 1,120 °C (ours: 750 °C, 0.88 s). So v5 presents option C, a hot-wall tube with camera slots and a robot-loaded load lock, as the proposed baseline (DEC-340, agent-proposed), and the cell heated from both sides (option B) as the challenger; the extended POC-301 and POC-IS-01's stage T in Rob's tube furnace decide, with the rule set before the tests. DEC-301 is Rob's and Sterling's call. The coupled model's comparison follows each of ping J's figures (15 mm coupon: A 12.1 K, B 33.6 K, C 1.9 K; windows; the gas's history), C's camera path follows the side viewport, its cycle time the cool-down, and questions 12 to 16 ask Rob what the study asks | 0:26 (opening card), 5:29 to 8:04 (chapter), 12:25, 13:14, 13:44, 14:40, 15:37, 25:07 to 25:40 |
+| 0:53 | "Funny to see a MiR 250 coming out of a cardboard box. Would be a crate on a pallet." | Child 3's kit: the robot comes assembled on a pallet inside stacked pallet collars (Enabled Robotics' unboxing video), the MTI furnace in a crate on a pallet; the robot kit's summary board now plays (v4 held a still to avoid flicker) | 1:03, 1:18 |
+| 1:33 | "You should be showing the machining with OpenCAM or similar software, similar to the custom LPBF machining visualizations." | Child 3's CAM clips: ping E's FreeCAD 1.0.2 CAM G-code cut on a voxel model of the stock, setup by setup, as in digital-alloy-lab's LPBF chapter: the cell stand where the stands first appear, then the stage post and the purge spacer. The clip still cuts the stand's first, round cradle, and the narration says so; the V-groove is the next shot | 1:59, 8:05, 8:19 |
+| 1:58 | "Is this going to be fairly stable resting on it? … so that we don't overconstrain the system, potentially cracking a quartz tube" | Child 2's supports: a V-groove in each stand and four jack screws 0.15 mm off the bottom flange hold the cross once in each of its 6 directions; the roll chart shows why (the gate valve's 13.5 N m against 3.8 N m of friction on round cradles); the quartz tube is centered by feeler gauge and sees 2.1 MPa against 6.8 allowed; a spring hold-down keeps the inlet stand seated against the bellows' 77 N | 2:12 to 2:51, 4:20, 4:54 |
+| 2:15 | "For the cooling water and copper coils, it doesn't look like these are actually connected to each other or connected to a source or sink." | Child 2's circuit: one copper tube with no joints on the cross, a flow switch under the deck on the heater's hardware interlock, hoses to a 400 W chiller on the floor; the load chart (235 W designed, 628 W hand upper bound) | 3:24, 3:50 |
+| 2:21 | "That pneumatic gate valve being added would certainly tip it over if not supported by hand by someone." | Child 2's order: a rest carries the 5 kg valve while its four clamps go on, then slides out | 4:05 |
+| 2:21 | (Sterling's request) the preheater's role where the tube furnace first appears | Child 3's overlay: the MTI furnace preheats the gas so it reaches the catalyst partly broken down, as in a hot-wall furnace, while the coupon keeps its own heater; acetylene at the catalyst 29 to 576 ppm in ping J's model | 4:35 |
+| 4:26 | "Would be great if we could get the dimensions of the potential installation locations." | Child 2's site plan and checklist: the plan assumes a 6.0 × 4.65 m room, the chiller's gap is 97 mm short, 48 items per room for Facilities (`design/lab-layout/site-requirements.md`, a draft for Sterling to send); question 11 now points to it | 10:02, 25:01 |
+| 4:59 | "These kinds of pick and place workflows could really use a step where it zooms in and then zooms back out for the cross module transfer." | Child 3's zooms: every grip and place in S1 (CAD and MuJoCo), S2 and S3 zooms in, holds 0.5 s past the event and zooms back out on one camera path; each span plays out in full | 10:22 to 11:27 |
+
+Also changed: the opening now says this is the fifth update; the parts list and request read child 2's roll-up
+(the chiller and supports add about $3.4k: $304k to $475k), and option C's parts are given (+$12k to +$43k,
+mostly quote placeholders, about twice the bench length); the forests-a-year chapter says the tube's shorter runs
+haven't been through the operations model yet. The other v4 lines are unchanged.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [`script.md`](script.md) | the narration, by chapter and scene, with each scene's sources |
+| [`factcheck.md`](factcheck.md) | the new numbers recounted from the hand-offs' records, and the outside claims checked again (three lines corrected) |
+| [`clips.json`](clips.json) | the uploads and release assets v5 cuts from (MP4s not committed) |
+| [`fetch_clips.py`](fetch_clips.py) | downloads the clips (through the lab Pi when YouTube refuses the runner) and reads the release assets |
+| [`build_video.py`](build_video.py) | the cut: shots, timing, 50 fps encode, chapters, contact sheet; `br:` sources read hand-off files at pinned commits |
+| [`cards.py`](cards.py) | v4's cards plus Rob's comment, the evidence, the preheats, the two tests, the decision rule and questions 12 to 16, with a layout check |
+| [`narrate.py`](narrate.py) | Kokoro `af_heart` narration, one WAV per beat |
+| [`check_flicker.py`](check_flicker.py), [`check_frames.py`](check_frames.py), [`check_narration.py`](check_narration.py) | v4's checks, unchanged: flicker and cadence, every frame at 1080p, the Whisper round trip |
+| [`upload.py`](upload.py) | unlisted upload with chapters and the numbered questions |
+| [`twin_numbers.json`](twin_numbers.json) | v4's digital-twin numbers, unchanged |
+| [`out/`](out/) | per cut: chapters, timeline, flicker, frame and narration reports, by-eye sheets |
+| [`worklog.md`](worklog.md) | what this run did, when, and what it found |
+
+## Rebuild
+
+```bash
+python3.12 -m venv /tmp/v5venv && /tmp/v5venv/bin/pip install -r ../2026-12-12-v3/requirements.txt opencv-python-headless yt-dlp
+gh release download v5-handoff-clips-2026-12-15 -R vertical-cloud-lab/autonomous-cnt-growth -D work/release
+python fetch_clips.py --raw work/raw --release work/release --out work/clips --proxy socks5://127.0.0.1:1080
+python narrate.py script.md --out work/audio
+python cards.py --out work/cards
+python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4 --plan-only
+python cards.py --out work/cards --timeline work/timeline.json   # the opening card's answer time, the closing card's example
+python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4
+python check_flicker.py work/video.mp4 --timeline work/timeline.json --out work/flicker.json
+python check_frames.py work/video.mp4 --timeline work/timeline.json --out work/frames
+python check_narration.py --audio work/audio --out work/narration_check.md
+```
+
+`build_video.py` needs the hand-off commits (232e6a8, 9891533) in the clone: `git fetch origin claude/hot-vs-cold-wall
+claude/v4-mechanical-fixes`.
