@@ -21,19 +21,21 @@ def x_sat_ppm(t_C: float, p_abs_kPa: float) -> float:
 
 
 def carrier_sccm(ppm: float, q_main_sccm: float, t_C: float, p_abs_kPa: float) -> float:
-    """Argon through the saturator for `ppm` in the total flow (process gas plus the carrier itself)."""
+    """Dry argon (what MFC-W meters) through the saturator for `ppm` in the total flow, the wet side stream included."""
     if ppm <= 0:
         return 0.0
     xs = x_sat_ppm(t_C, p_abs_kPa)
     if ppm >= xs:
         raise ValueError(f"{ppm} ppm is not reachable from a saturator at {t_C} C ({xs:.0f} ppm)")
-    return ppm * q_main_sccm / (xs - ppm)
+    return ppm * (1 - xs * 1e-6) * q_main_sccm / (xs - ppm)
 
 
 def delivered_ppm(q_carrier_sccm: float, q_main_sccm: float, t_C: float, p_abs_kPa: float) -> float:
     if q_carrier_sccm <= 0:
         return 0.0
-    return q_carrier_sccm * x_sat_ppm(t_C, p_abs_kPa) / (q_main_sccm + q_carrier_sccm)
+    xs = x_sat_ppm(t_C, p_abs_kPa)
+    # the MFC meters dry argon; the saturator adds its water, so the wet side stream is q / (1 - x_sat)
+    return q_carrier_sccm * xs / ((1 - xs * 1e-6) * q_main_sccm + q_carrier_sccm)
 
 
 def check(set_ppm: float, reading: dict, lim: dict) -> str | None:

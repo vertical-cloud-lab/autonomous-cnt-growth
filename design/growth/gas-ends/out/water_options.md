@@ -33,15 +33,15 @@ A 150 mL stainless saturator held at 10.0 C by a thermoelectric cooler saturates
 
 | Target | Process flow (sccm) | Argon through the saturator (sccm) | MFC-W, % of full scale |
 |---|---|---|---|
-| 10 ppm | 1000 | 0.71 | 1.4 |
-| 50 ppm | 1000 | 3.56 | 7.1 |
-| 100 ppm | 1000 | 7.14 | 14.3 |
-| 100 ppm | 1700 | 12.15 | 24.3 |
-| 200 ppm | 1000 | 14.39 | 28.8 |
-| 200 ppm | 1700 | 24.47 | 48.9 |
-| 300 ppm | 1700 | 36.96 | 73.9 |
+| 10 ppm | 1000 | 0.70 | 1.4 |
+| 50 ppm | 1000 | 3.51 | 7.0 |
+| 100 ppm | 1000 | 7.04 | 14.1 |
+| 100 ppm | 1700 | 11.97 | 23.9 |
+| 200 ppm | 1000 | 14.19 | 28.4 |
+| 200 ppm | 1700 | 24.12 | 48.2 |
+| 300 ppm | 1700 | 36.44 | 72.9 |
 
-Full scale reaches 403 ppm at 1,700 sccm and 671 ppm at 1,000 sccm. Raising the saturator to 15 C gives 559 ppm at 1,700 sccm, still 5 C below the room, so no line downstream can condense. That covers AIST's ratio for recipe A without new parts.
+Full scale reaches 408 ppm at 1,700 sccm and 680 ppm at 1,000 sccm. Raising the saturator to 15 C gives 570 ppm at 1,700 sccm, still 5 C below the room, so no line downstream can condense. AIST's ratio for recipe A (583 ppm) is then within reach up to 1,661 sccm, so only the window's top falls short, by 2%.
 
 ## W4. Accuracy of the delivered water
 
@@ -49,11 +49,11 @@ Relative uncertainty of the computed water (root sum of squares of the terms, ea
 
 | Target | MFC-W | Process MFCs | Saturator temperature | Saturator pressure | Saturation | Total |
 |---|---|---|---|---|---|---|
-| 10 ppm in 1000 sccm | 7.5 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **7.8 %** |
+| 10 ppm in 1000 sccm | 7.6 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **7.9 %** |
 | 50 ppm in 1000 sccm | 1.9 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.7 %** |
 | 100 ppm in 1000 sccm | 1.2 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.2 %** |
 | 100 ppm in 1700 sccm | 0.9 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.1 %** |
-| 200 ppm in 1000 sccm | 0.8 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.1 %** |
+| 200 ppm in 1000 sccm | 0.9 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.1 %** |
 | 200 ppm in 1700 sccm | 0.7 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.0 %** |
 | 300 ppm in 1700 sccm | 0.6 % | 0.8 % | 1.3 % | 0.3 % | 1.0 % | **2.0 %** |
 

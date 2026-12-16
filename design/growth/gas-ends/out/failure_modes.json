@@ -263,7 +263,7 @@
    "purge": true
   },
   "p_peak_kPa": 1.2915562772293114,
-  "sequence": "a warm saturator gives up to 1.9 times the water; MFC-W stuck open gives up to about 670 ppm; a dry one gives none. F25 closes VW1 and VW2 and ends growth when the saturator is 1 C off or the hygrometer disagrees by a factor of two",
+  "sequence": "a warm saturator gives up to 1.9 times the water; MFC-W stuck open gives up to about 680 ppm; a dry one gives none. F25 closes VW1 and VW2 and ends growth when the saturator is 1 C off or the hygrometer disagrees by a factor of two",
   "barriers": "F25; 2 um filter, check valve CV-W, saturator below the mixing tee, fill limit (REQ-378)",
   "detected_by": "F25 (the saturator's temperature at once; the hygrometer after the walls settle)",
   "checks": {

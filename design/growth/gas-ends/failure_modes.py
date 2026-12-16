@@ -213,7 +213,7 @@ def main() -> None:
     rows.append(case(
         "11. Water line fails", "the saturator's cooler stops, MFC-W sticks open, the saturator runs dry, or it is "
         "overfilled", stop, {"flammable": False, "purge": True}, p_win,
-        "a warm saturator gives up to 1.9 times the water; MFC-W stuck open gives up to about 670 ppm; a dry one gives "
+        "a warm saturator gives up to 1.9 times the water; MFC-W stuck open gives up to about 680 ppm; a dry one gives "
         "none. F25 closes VW1 and VW2 and ends growth when the saturator is 1 C off or the hygrometer disagrees "
         "by a factor of two",
         "F25; 2 um filter, check valve CV-W, saturator below the mixing tee, fill limit (REQ-378)",

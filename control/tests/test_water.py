@@ -9,7 +9,7 @@ LIM = {"saturator_tolerance_C": 1.0, "hygrometer_factor": 2.0, "hygrometer_offse
 def test_saturator_numbers_match_the_design_note():
     assert W.e_water_kPa(10.0) == pytest.approx(1.228, abs=0.002)        # Buck 1996 at 10 C
     assert W.x_sat_ppm(10.0, 87.1) == pytest.approx(14097, rel=0.002)    # water_options.md W3
-    assert W.carrier_sccm(200, 1700, 10.0, 87.1) == pytest.approx(24.47, abs=0.02)
+    assert W.carrier_sccm(200, 1700, 10.0, 87.1) == pytest.approx(24.12, abs=0.02)    # dry argon, water_options.md W3
 
 
 @pytest.mark.parametrize("ppm,q", [(10, 1000), (100, 1700), (300, 1700)])
