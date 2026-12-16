@@ -12,6 +12,8 @@ does each give the catalyst before it arrives, and do their windows, flanges and
 
 All numbers are simulated. Cases ran on the coarse mesh on the GitHub runner (C also on the medium mesh).
 
+**Option C across the settings:** [`sweep-c/`](sweep-c/README.md) (issue 84, a sub-branch of this PR) runs the same model for C over flow, mixture, water, preheat and growth-furnace set point (886 1D cases and 12 3D cases) and carries each case to a predicted growth rate, catalyst lifetime and forest height, with the operating window and the ORC brief for the full grid.
+
 ## Results
 
 Every case: BYU recipe A (500 sccm H₂ + 700 sccm C₂H₄, 1200 sccm, 1 atm), 15 mm coupon on the quartz carrier, coarse

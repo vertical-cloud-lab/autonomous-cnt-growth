@@ -1,0 +1,38 @@
+{
+ "title": "In option C the coupon rides a quartz sled mid-tube, 12 K below the 750 °C furnace",
+ "tag": "SIMULATED  |  OpenFOAM v2412, coarse mesh, section through the coupon",
+ "size": "full",
+ "name": "sweepc_closeup",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/viz/c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750_section.npz",
+   "what": "3D section"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/3d/c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750_coupon.npz",
+   "what": "coupon map"
+  }
+ ],
+ "numbers": {
+  "case": "c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750",
+  "coupon_center_C": 737.7,
+  "gas_just_above_coupon_C": 737.1,
+  "gas_gray_scale_C": [
+   700.0,
+   750.0
+  ],
+  "offset_K": 12.299999999999955,
+  "spread_K": 1.9
+ },
+ "notes": "y = 0 section of 3D case c3_00 (recipe A at 1,200 sccm, preheat 750 C, growth furnace 750 C): gas gray by temperature with its streamlines, quartz parts flat gray, the coupon blue; right, the coupon's top face, darker is cooler.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "a422d77",
+ "checks": "pass"
+}

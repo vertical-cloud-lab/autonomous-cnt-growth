@@ -83,8 +83,9 @@ def main() -> int:
     cmd += ["-filter_complex", ";".join(chain), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-crf", "18",
             "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
-    # contact sheet: the middle frame of each hold, for checking by eye
-    sheet = Image.new("RGB", (2 * 960, 2 * 540), "white")
+    # contact sheet: every figure at half size, two across, for checking by eye
+    rows = (len(paths) + 1) // 2
+    sheet = Image.new("RGB", (2 * 960, rows * 540), "white")
     for i, p in enumerate(paths):
         sheet.paste(Image.open(p).convert("RGB").resize((960, 540)), ((i % 2) * 960, (i // 2) * 540))
     sheet.save(out.with_name("sweepc_results_sheet.png"))

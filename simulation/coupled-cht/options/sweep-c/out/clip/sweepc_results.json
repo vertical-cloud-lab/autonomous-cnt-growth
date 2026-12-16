@@ -1,0 +1,20 @@
+{
+ "figures": [
+  "sweepc_closeup.png",
+  "sweepc_height_map.png",
+  "sweepc_preheat.png",
+  "sweepc_operating_window.png",
+  "sweepc_literature.png"
+ ],
+ "hold_s": 5.0,
+ "fade_s": 0.5,
+ "fps": 24,
+ "duration_s": 23.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "frame_checks": "see check() and check_flicker.py; run by clip.py before upload",
+ "source": "options/sweep-c/figures.py",
+ "note": "each figure's own JSON lists its sources and numbers"
+}

@@ -37,6 +37,9 @@ LIM = dict(tar_life_loss=0.20,       # tar may take at most 20 % of the catalyst
            window_frac=0.5,          # window tension at most half of fused quartz's 7 MPa design tension
            seal_C=150.0,             # O-ring couplings below 150 C (FKM's 204 C less a margin)
            rate_min=10.0)            # um/min, at least 10 um/min so a 1 Hz camera at 20 um rms resolves the rate
+# full scales of the growth BOM's mass flow controllers (design/growth/bom.csv G24 to G27), sccm: reported beside the
+# window, not part of it (a larger controller is a cheap change)
+MFC_SCCM = dict(C2H4=1000.0, H2=1000.0, AR=2000.0, HE=1000.0)
 
 
 def load() -> pd.DataFrame:
@@ -54,6 +57,17 @@ def load() -> pd.DataFrame:
     df["ok_seal"] = (df.seal_inlet_C <= LIM["seal_C"]) & (df.seal_outlet_C <= LIM["seal_C"])
     df["ok_rate"] = df.v0_M2_p50 >= LIM["rate_min"]
     df["in_window"] = df[["ok_tar", "ok_crack", "ok_unif", "ok_window", "ok_seal", "ok_rate"]].all(axis=1)
+    # the same limits with the twin's own law in place of the species link (it charges all conversion to tar)
+    df["in_window_M1"] = (df.ok_crack & df.ok_unif & df.ok_window & df.ok_seal
+                          & (1.0 - df.L_pah_M1_nominal <= LIM["tar_life_loss"]) & (df.v0_M1_p50 >= LIM["rate_min"]))
+    # each gas's flow against the BOM's controllers
+    mix = [C.mixture(r, d, i, w) for r, d, i, w in zip(df.r, df.dil, df.inert, df.water_ppm)]
+    ok = np.ones(len(df), bool)
+    for gname, cap in MFC_SCCM.items():
+        f = np.array([m.get(gname, 0.0) for m in mix]) * df.Q_sccm.values
+        df[f"{gname.lower()}_sccm"] = f
+        ok &= f <= cap + 1e-6
+    df["ok_mfc"] = ok
     return df.copy()
 
 
@@ -166,6 +180,11 @@ def window(df):
     best = w2.sort_values("H_term_M2_p50", ascending=False).head(15)
     planeA = sel(df, r=1.4, dil=0.0, water_ppm=0.0)
     out = dict(limits=LIM, n_cases=int(len(df)), n_in_window=int(len(w)), fails_by_limit=fails,
+               n_in_window_twin_law=int(df.in_window_M1.sum()),
+               n_in_window_both_links=int((df.in_window & df.in_window_M1).sum()),
+               n_in_window_within_bom_mfcs=int((df.in_window & df.ok_mfc).sum()),
+               n_both_links_within_bom_mfcs=int((df.in_window & df.in_window_M1 & df.ok_mfc).sum()),
+               mfc_full_scale_sccm=MFC_SCCM,
                ranges_in_window={k: [float(w[k].min()), float(w[k].max())] for k in
                                  ("Tf_C", "Q_sccm", "preheat", "r", "dil", "water_ppm")} if len(w) else {},
                recipeA_plane=dict(
@@ -337,6 +356,11 @@ def summary(df, k, w, s, t, p, rt):
           f"{w['n_in_window']} of {w['n_cases']} cases pass every limit. Cases failing each limit: "
           + ", ".join(f"{kk[3:]} {v}" for kk, v in w["fails_by_limit"].items()) + ".", "",
           "Limits: " + "; ".join(f"{kk} {v}" for kk, v in w["limits"].items()) + ".", "",
+          f"Judged with the twin's own law in place of the species link, {w['n_in_window_twin_law']} cases pass "
+          f"({w['n_in_window_both_links']} on both links). Within the growth BOM's mass flow controllers "
+          f"(full scale, sccm: " + ", ".join(f"{kk} {v:,.0f}" for kk, v in w["mfc_full_scale_sccm"].items())
+          + f"): {w['n_in_window_within_bom_mfcs']} of the window's cases, {w['n_both_links_within_bom_mfcs']} of "
+          f"those passing on both links.", "",
           "Best ten within the window, by median terminal height:", "",
           "| Furnace, °C | Flow, sccm | Preheat, °C | C₂H₄:H₂ | Dilution | Water, ppm | Coupon, °C | Rate, µm/min "
           "| Lifetime, min | Terminal height, µm | Twin's own law, µm |", "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -360,6 +384,20 @@ def summary(df, k, w, s, t, p, rt):
     for _, r in t.iterrows():
         L.append(f"| {r.case} | {r.twin_median_um:.0f} | {r.M4_no_stop_um:.0f} µm (x{r.ratio_M4_no_stop:.2f}) | "
                  f"{r.M1_one_lifetime_um:.0f} µm (x{r.ratio_M1_one_lifetime:.2f}) |")
+    st = df[(df.plane == "Tf_Q_preoff") & np.isclose(df.Q_sccm, 1500.0) & np.isclose(df.Tf_C, 750.0)]
+    if len(st):
+        r = st.iloc[0]
+        L += ["", "## Starting recipe: recipe A's ratio at 1,500 sccm, growth furnace 750 °C, preheat off, dry", "",
+              f"Within the window on {'both links' if r.in_window and r.in_window_M1 else 'the species link only'}; "
+              f"C₂H₄ {r.c2h4_sccm:,.0f} and H₂ {r.h2_sccm:,.0f} sccm "
+              f"({'within' if r.ok_mfc else 'beyond'} the BOM's 1 slm controllers). Coupon {r.T_coupon_C:.1f} °C "
+              f"(spread {r.coupon_spread_K:.1f} K); {r.time_above_700C_before_coupon_s:.2f} s above 700 °C before "
+              f"the coupon; {100 * r.cshare_C2H4:.0f} % of the carbon still ethylene; {r.x_C2H2_ppm:,.0f} ppm C₂H₂; "
+              f"{100 * r.cshare_tar:.2f} % of the carbon in tar. Species link: "
+              f"{fmt_band(r.v0_M2_p50, r.v0_M2_p16, r.v0_M2_p84)} µm/min, lifetime "
+              f"{fmt_band(r.tau_M2_p50, r.tau_M2_p16, r.tau_M2_p84, 1)} min, terminal height "
+              f"{fmt_band(r.H_term_M2_p50, r.H_term_M2_p16, r.H_term_M2_p84)} µm. Twin's own law: "
+              f"{fmt_band(r.H_term_M1_p50, r.H_term_M1_p16, r.H_term_M1_p84)} µm."]
     L += ["", "## POC-301's preheat series, predicted in option C (recipe A, 1,200 sccm, furnace 750 °C)", "",
           "| Preheat, °C | Ethylene left, % | C₂H₂, ppm | C₆H₆, ppm | Rate, µm/min (species / twin's law) "
           "| Terminal height, µm, species link | Terminal height, µm, twin's law |", "|---|---|---|---|---|---|---|"]

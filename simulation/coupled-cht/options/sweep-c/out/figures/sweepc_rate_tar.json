@@ -1,0 +1,45 @@
+{
+ "title": "Growth rate climbs 5 times from 700 to 800 °C; tar builds where the gas lingers hot",
+ "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "sweepc_rate_tar",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/cases_runner_1d.csv",
+   "what": "1D cases"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/growth/cases_runner_1d_growth.csv",
+   "what": "growth predictions"
+  }
+ ],
+ "numbers": {
+  "rate_um_min_1200sccm": {
+   "700.0": 12.947,
+   "712.5": 16.8,
+   "725.0": 20.929,
+   "737.5": 25.392,
+   "750.0": 31.175,
+   "762.5": 36.884,
+   "775.0": 43.905,
+   "787.5": 52.558,
+   "800.0": 61.673
+  },
+  "tar_pct_pre750_corners": {
+   "300 sccm, 800 C": 26.399299999999997,
+   "2000 sccm, 700 C": 0.603446
+  },
+  "tar_pct_preoff_max": 19.6832
+ },
+ "notes": "Left: median initial growth rate (species link), recipe A mixture, preheat off. Right: carbon in tar (benzene, naphthalene, cyclopentadiene and kin) at the coupon with the 750 C preheat; without the preheat the tar share stays at or under the number in tar_pct_preoff_max.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "a422d77",
+ "checks": "pass"
+}

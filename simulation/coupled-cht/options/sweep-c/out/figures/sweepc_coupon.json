@@ -1,0 +1,54 @@
+{
+ "title": "In 5 runs the coupon sits 12 to 14 K below the furnace and stays uniform within 2.5 K",
+ "tag": "SIMULATED  |  OpenFOAM v2412 coarse mesh, CalculiX",
+ "size": "full",
+ "name": "sweepc_coupon",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/c3d_table.csv",
+   "what": "3D cases"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/3d/c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750_coupon.npz",
+   "what": "coupon map"
+  }
+ ],
+ "numbers": {
+  "recipe A, preheat 750": {
+   "offset_K": 12.299999999999955,
+   "spread_K": 1.9,
+   "coupon_C": 737.7
+  },
+  "700 °C": {
+   "offset_K": 12.299999999999955,
+   "spread_K": 1.6,
+   "coupon_C": 687.7
+  },
+  "800 °C": {
+   "offset_K": 12.600000000000023,
+   "spread_K": 2.3,
+   "coupon_C": 787.4
+  },
+  "300 sccm": {
+   "offset_K": 12.299999999999955,
+   "spread_K": 2.0,
+   "coupon_C": 737.7
+  },
+  "2,000 sccm": {
+   "offset_K": 13.700000000000045,
+   "spread_K": 2.5,
+   "coupon_C": 736.3
+  }
+ },
+ "notes": "Gray bar: coupon center below the growth furnace set point; blue: the spread across the 15 mm top face. Map: recipe A's coupon (c3_00), darker is cooler.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "a422d77",
+ "checks": "pass"
+}

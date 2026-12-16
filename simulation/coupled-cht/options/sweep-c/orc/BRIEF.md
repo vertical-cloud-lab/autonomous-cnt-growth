@@ -12,7 +12,7 @@ upper bounds per core.
 | List | Cases | Per case on the runner | Core-hours of work | Allocated (cores x limit used) | Kept data, raw (zstd) |
 |---|---|---|---|---|---|
 | `base_3d` (5 mixture classes, 3,000 iterations from a uniform start) | 5 | 13.7 min on 3 cores (c3_00), plus 71 s of CalculiX | 3.5 | 6 | 0.7 GB (0.2) |
-| `grid_3d` (300 cases, 2,000 iterations from the class's field, 1,000 more if the coupon still moves 0.05 K per 200) | 300 | 11.2 to 13.3 min on 3 cores (c3_01, c3_02) | 180 to 200 | 300 | 39 GB (9) |
+| `grid_3d` (300 cases, 2,000 iterations from the class's field, then up to two more blocks of 1,000 while the coupon still moves 0.05 K per 200; the runner's 2,000 sccm cases needed both) | 300 | TODO-ORC-percase | TODO-ORC-grid | TODO-ORC-gridalloc | 39 GB (9) |
 | `mesh_3d` (the runner's 12 cases on `c_medium`, 487,465 cells, 3,000 iterations) | 12 | about 2.3 times a coarse case | 20 | 30 | 3.6 GB (0.8) |
 | `grid_1d` (10,800 cases in 8 chunks of 1,350, 8 workers each) | 10,800 | 4.4 s on one core | 13 | 16 | 4 MB |
 | **Total** | | | **about 240** | **about 360** | **about 43 GB (10)** |
@@ -43,7 +43,7 @@ first; this sweep reuses its setup, image, provenance tools and packing.
    if the m8 nodes are slow.
 4. **Watch:** `squeue --me`, and each case's JSON as it lands. A case that fails: read `run3d.err` and the solver
    log, fix it in the repo on the thread's branch, resubmit that row alone (`--array=<row>`). List every case whose
-   coupon probe still moved more than 0.05 K over its last 200 iterations after the extra 1,000.
+   coupon probe still moved more than 0.05 K over its last 200 iterations after the two extra blocks of 1,000.
 5. **Pack and bring back:** `bash orc/pack.sh` (bundles of at most 5 GB, sha256 in `MANIFEST.csv`), then on the
    runner fetch with run 11's `pack.py` into `simulation/coupled-cht/options/sweep-c/orc/results/sweepc1/`
    (check the runner's free disk first). Copy back into the repo only the per-case JSON summaries, the gas1d CSVs,
@@ -55,6 +55,9 @@ first; this sweep reuses its setup, image, provenance tools and packing.
    options/sweep-c/growth.py out/cases_grid_1d.csv`, and `analysis.py` and `figures.py` on the grid. The mesh list
    answers whether the coarse-mesh coupon offset, spread and window tension hold on the medium mesh: report each
    of the 12 cases' change (the runner's one comparison, at recipe A, agreed within 0.1 K).
+   Before packing, run `python options/sweep-c/chem3d.py "orc_*" chem3d_orc.csv` on ORC (each case's final gas field, written by
+   `run3d.py`'s post-processing; about 7 s per case) and bring back `out/chem3d_orc.csv`: it says where along the
+   grid the 1D chemistry departs from the 3D gas.
 7. **Archive:** per CLAUDE.md's ORC provenance rules: scrub, encrypt each bundle to both keys for the Actions
    artifact, a Zenodo dataset record for the campaign (about 10 GB compressed, under its 50 GB), plain copies to
    the Box and OneDrive request folders, and the DOI in `MANIFEST.csv` and this folder's results README.

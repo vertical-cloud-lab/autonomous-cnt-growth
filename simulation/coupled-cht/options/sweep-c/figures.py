@@ -230,8 +230,8 @@ def preheat(df, name="sweepc_preheat"):
     ax2.set_ylim(0, ymax)
     ax2.text(xs[-1] + 18, rows[-1][1].H_term_M2_p50, "species\nlink", fontsize=S.TEXT, color=S.INK,
              ha="left", va="center")
-    ax2.text(xs[-1] + 18, max(rows[-1][1].H_term_M1_p50, 0.20 * ymax), "twin's\nlaw", fontsize=S.TEXT,
-             color=S.DARK, ha="left", va="center")
+    ax2.text(xs[-1] + 18, max(rows[-1][1].H_term_M1_p50, 0.03 * ymax), "twin's law", fontsize=S.TEXT,
+             color=S.DARK, ha="left", va="bottom")          # beside its own line's end, on one line
     ax2.set_xticks([300, 500, 750])
     ax2.set_xticklabels(["off", "500", "750"])
     ax2.set_xlim(280, 760)

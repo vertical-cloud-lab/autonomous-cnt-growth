@@ -1,0 +1,119 @@
+{
+ "title": "A 750 °C preheat holds the gas above 700 °C 4 times longer, cutting predicted height 42 %",
+ "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "sweepc_preheat",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/1d/histories.json",
+   "what": "gas along the tube"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/growth/cases_runner_1d_growth.csv",
+   "what": "growth predictions"
+  }
+ ],
+ "numbers": {
+  "time_above_700_s": {
+   "off": 1.34909,
+   "on": 5.36603
+  },
+  "H_M2": {
+   "off": [
+    270.52,
+    349.68,
+    465.36
+   ],
+   "400": [
+    260.35,
+    347.44,
+    454.97
+   ],
+   "500": [
+    256.7,
+    347.01,
+    451.23
+   ],
+   "600": [
+    271.19,
+    342.0,
+    452.99
+   ],
+   "650": [
+    256.71,
+    338.77,
+    453.32
+   ],
+   "700": [
+    235.16,
+    309.76,
+    401.93
+   ],
+   "725": [
+    204.72,
+    266.01,
+    356.57
+   ],
+   "750": [
+    150.77,
+    204.45,
+    276.7
+   ]
+  },
+  "H_M1": {
+   "off": [
+    220.24,
+    293.67,
+    394.04
+   ],
+   "400": [
+    220.78,
+    291.58,
+    390.94
+   ],
+   "500": [
+    217.47,
+    288.8,
+    392.08
+   ],
+   "600": [
+    232.98,
+    294.33,
+    396.76
+   ],
+   "650": [
+    189.08,
+    266.19,
+    361.27
+   ],
+   "700": [
+    46.619,
+    86.454,
+    152.84
+   ],
+   "725": [
+    16.771,
+    33.45,
+    66.196
+   ],
+   "750": [
+    7.1983,
+    14.278,
+    28.284
+   ]
+  },
+  "drop_M2": 0.41532258064516137,
+  "time_ratio": 3.977518178920606
+ },
+ "notes": "Recipe A, 1,200 sccm, growth furnace 750 C. Height is the terminal forest height. Bands: 16 to 84 % over the twin's constants, the coupon temperature (6 K) and the hidden field. Species link: CRECK's alkyne and tar shares matched on Meshot 2009's preheat series; twin's law: its own first-order conversion over the computed history.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "ea9c31e",
+ "checks": "pass"
+}

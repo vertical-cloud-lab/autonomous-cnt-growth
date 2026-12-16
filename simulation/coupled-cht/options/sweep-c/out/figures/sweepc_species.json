@@ -1,0 +1,72 @@
+{
+ "title": "A 750 °C preheat breaks down 36 % of the ethylene, 71 % of it into ethane and methane",
+ "tag": "SIMULATED  |  1D tube model, Cantera 3.2 CRECK C1-C3",
+ "size": "full",
+ "name": "sweepc_species",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/1d/runner_1d.csv",
+   "what": "1D cases"
+  }
+ ],
+ "numbers": {
+  "preheat off": {
+   "C2H4": 0.910833,
+   "saturated": 0.0629163,
+   "active": 0.0202587,
+   "tar": 0.00204595,
+   "C2H2_ppm": 455.568,
+   "C6H6_ppm": 35.8558
+  },
+  "preheat 600 °C": {
+   "C2H4": 0.902284,
+   "saturated": 0.0690476,
+   "active": 0.0222024,
+   "tar": 0.00240326,
+   "C2H2_ppm": 471.138,
+   "C6H6_ppm": 44.9474
+  },
+  "preheat 700 °C": {
+   "C2H4": 0.804683,
+   "saturated": 0.141752,
+   "active": 0.0402841,
+   "tar": 0.00840625,
+   "C2H2_ppm": 596.303,
+   "C6H6_ppm": 312.661
+  },
+  "preheat 750 °C": {
+   "C2H4": 0.63531,
+   "saturated": 0.257164,
+   "active": 0.0637378,
+   "tar": 0.0382769,
+   "C2H2_ppm": 951.662,
+   "C6H6_ppm": 2907.12
+  },
+  "300 sccm, off": {
+   "C2H4": 0.553268,
+   "saturated": 0.306361,
+   "active": 0.0655185,
+   "tar": 0.0699945,
+   "C2H2_ppm": 1478.05,
+   "C6H6_ppm": 6844.68
+  },
+  "300 sccm, 750 °C": {
+   "C2H4": 0.356377,
+   "saturated": 0.394678,
+   "active": 0.0470918,
+   "tar": 0.199025,
+   "C2H2_ppm": 1571.85,
+   "C6H6_ppm": 28048.7
+  }
+ },
+ "notes": "Carbon shares at the coupon's position from the 1D plug-flow march (each 5 mm ring a constant-pressure reactor, CRECK C1-C3 HT, 114 species); recipe A at 1,200 sccm unless named; growth furnace 750 C. Dark gray: C2H2 and the dienes and alkynes that speed growth; blue: tar (benzene, naphthalene, cyclopentadiene and kin).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "a422d77",
+ "checks": "pass"
+}
