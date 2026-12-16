@@ -169,6 +169,22 @@ It also found that **losing instrument air stops the purge** (row 3): V6 is norm
 SF1 with air. The tube is still held by the two one-way barriers, but the safety task should add a check valve
 and a small air reservoir on V6's actuator.
 
+## Design-for-X gas-safety items
+
+The design-for-x skill's gas items (section 1), checked for the gas ends:
+
+| Item | How the gas ends meet it |
+|---|---|
+| LFL values from the supplier's SDS | 4.0 % (hydrogen) and 2.7 % (ethylene) are typical values; check them against the supplier's SDS when the gas is ordered |
+| Check valves and flashback arrestors where backflow or flame could travel | CV-E1 and the bubbler's float on the outlet; FA-1 between them and the oil; CV-W on the water line |
+| Inert purge after growth | the cool-down purge is 587 times the contraction (REQ-374); the restart purges first |
+| Exhaust to an EHS-approved lab exhaust, burn-off or dilution as EHS requires | dilution in the enclosure's 150 cfm collar (1.6 % of the LFL); EHS asked to confirm |
+| Keep the quartz tube near atmospheric with a bubbler or relief | 1.15 to 1.29 kPa in growth; two 0.5 psig reliefs; PS-1 at 4.5 kPa |
+| Metal tubing in flammable service, no plastic | 316 stainless lines and Swagelok fittings throughout; the glass bubbler has 1/2 in. compression fittings. PT-1's brass barbs are the exception (RISK-375): prefer a stainless, threaded transmitter |
+| Leak test in assembly and start-up | the rate-of-rise check through G39 covers the tube and cross up to CV-E1 (REQ-306); F23 checks the back pressure in every run |
+| Elastomer seals kept cool | the cross is about 0.5 m of path past the heated zone's end (0.3 m along the tube, 0.19 m down; `out/cad/points.json`) and the gas carries about 45 W of sensible heat at the window's top (agent estimate: 1.27 mmol/s, mean cp 49 J/(mol K), 725 K), so the FKM seals in CV-E1 and the KF joints sit near room temperature; the hygrometer needs the gas under 70 °C |
+| Hazards in the risk register with BYU's matrix level | RISK-371 (II), RISK-372, 373 and 375 (I); RISK-374 and 376 are project risks. RISK-371 is level II, so it needs a person's review before anything is built |
+
 ## Records
 
 - **Requirements:** REQ-371 (tube pressure window and its sensing), REQ-372 (passive relief), REQ-373 (air-gap
