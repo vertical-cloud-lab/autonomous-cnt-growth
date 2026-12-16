@@ -28,6 +28,7 @@ limits? Which of those settings should the twin's first campaigns and Rob's tube
 | The 3D results carried to every 1D case: linear fits on the furnace's radiation, the gas's shortfall at the coupon and the gas conductivity, with leave-one-out errors | [`coupon.py`](coupon.py) | all | runner |
 | Growth: the twin's calibrated growth truth (PR 76) fed with each case's coupon temperature and its gas at the catalyst, two ways, with uncertainty | [`growth.py`](growth.py), [`twin_cov.py`](twin_cov.py) | all, 400 draws each | runner |
 | The chemistry along each 3D case's own growth-zone gas, against the 1D history, and the growth each gives | [`chem3d.py`](chem3d.py) | the 12 3D cases | runner, 7 s per case |
+| The agent-proposed furnace wall profile bracketed: each furnace's flat zone ending 50 mm sooner or later, through the 1D model, CRECK and growth | [`profile_check.py`](profile_check.py) | 6 settings x 3 profiles | runner, 1 min |
 | Window, ranking, termination forms, POC predictions, summary tables | [`analysis.py`](analysis.py) | all | runner |
 | Figures and clip | [`figures.py`](figures.py), [`clip.py`](clip.py) | 9 figures, one 23 s clip | runner |
 | The full grid: 300 3D cases, 10,800 1D cases, a medium-mesh check | [`orc/`](orc/BRIEF.md) | TODO-ORC core-hours | ORC, ready to post |
@@ -179,7 +180,8 @@ at most 3.5 MPa (half the design tension); seals under 150 °C.
   2,000 sccm corner needs a 2 slm ethylene controller.
 - **Recommended operating window for option C:** preheat off (a 600 °C preheat costs 2 % or less, 650 °C 3 to 9 %);
   growth furnace 725 to 775 °C; 1,000 to 1,700 sccm at recipe A's ratio; C₂H₄:H₂ 1 to 4 within the controllers;
-  water 0 to 300 ppm, with dry and BYU-like (about 10 ppm) runs as baselines; dilution optional.
+  water 0 to 300 ppm, with dry and BYU-like (about 10 ppm) runs as baselines; dilution optional. Its low-flow edge
+  and preheat limit rest on the agent-proposed furnace profile (Limits); its high-flow part does not.
 - **Starting recipe:** recipe A's ratio at 1,500 sccm (875 sccm C₂H₄, 625 sccm H₂), 750 °C, preheat off, dry. It
   passes on both links and fits the controllers. TODO-start
 - The tallest predicted settings inside the limits (2.7 to 4.2 mm) all combine a high ratio with 100 to 300 ppm of
@@ -244,13 +246,24 @@ Each PNG has a JSON beside it with the numbers it shows and its sources (`figure
   cells, recipe A) agreed within 0.1 K at the coupon; the ORC brief reruns all 12 runner cases on the medium mesh.
 - **The furnace wall profile is agent-proposed.** Both furnaces are boundary conditions: flat at the set point over
   the heated length, a cos² fall to room temperature over the 120 mm vestibule. No measured profile of this furnace
-  family was found; a thermocouple traverse would replace it, and it sets the coupon's offset from the set point
-  (TODO3D-offset here) and the gas's time above 700 °C.
+  family was found; a thermocouple traverse would replace it. It sets the coupon's offset from the set point
+  (TODO3D-offset here) and the gas's time above 700 °C. With each furnace's flat zone ending 50 mm sooner or later
+  ([`profile_check.py`](profile_check.py), `out/profile_check.csv`; coupon temperature held), the time above
+  700 °C at recipe A without preheat is 0.6 or 2.1 s instead of 1.3 s. The height at 1,500 and 2,000 sccm without
+  preheat moves 5 % or less, but at 300 sccm, or with the 750 °C preheat, it moves 1.5 to 1.7 times either way
+  (species link; more on the twin's law). So the window's low-flow edge and its preheat limit rest on this profile,
+  and the starting recipe does not. The traverse is the first measurement to make on the furnaces.
 - **Gray, opaque quartz.** As in PR 87: the real coupon sees part of the furnace wall through the tube, which pulls it
   toward the set point, so the offset and the window's cold spot are upper bounds.
 - **The chemistry mechanism.** CRECK C1-C3 HT, gas phase only (no surface reactions, no soot), one way (no reaction
-  heat fed back), plug flow on the 1D model's mean gas temperature. Its split of converted ethylene between ethane,
-  methane and tar is what separates the two growth links; no measurement in this tube checks it yet.
+  heat fed back), plug flow on the 1D model's mean gas temperature. The repo's gas-chemistry run
+  ([`simulation/gas-chemistry/README.md` at f041611](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/f041611/simulation/gas-chemistry/README.md),
+  items 1 and 6) found CRECK the closest of five mechanisms on four published data sets, but below 800 °C the
+  mechanisms differ 10 to 100 times on methane, acetylene and the aromatics, and CRECK underpredicts benzene 2.5 to
+  17 times against Nessim's 710 to 770 °C data. So the ppm of minor species and the tar shares here are uncertain
+  by that much, and the tar is probably low. The species link maps CRECK's shares onto Meshot's series computed
+  with the same mechanism, which cancels part of a common bias. CRECK's split of converted ethylene between
+  ethane, methane and tar is also what separates the two growth links; no measurement in this tube checks it yet.
 - **The growth link.** The twin is calibrated on literature data, with BYU's hot-wall history as its anchor. At BYU's
   recipe it predicts 234 µm at 5.5 min and about 610 µm by 50 min, against 224 to 633 µm and 1,300 µm measured; so
   absolute heights here lean low, and the comparisons between settings are firmer than the absolute numbers. The
@@ -275,14 +288,16 @@ Each PNG has a JSON beside it with the numbers it shows and its sources (`figure
 ## Files
 
 - `common.py` (paths, limits, mixtures, species groups), `design.py` (the case lists in `doe/`), `run1d.py`,
-  `run3d.py`, `chem3d.py`, `coupon.py`, `twin_cov.py`, `growth.py`, `analysis.py`, `figures.py`, `clip.py`.
-- `out/1d/`: the 1D results (one row per case, 61 columns) and along-tube histories of 12 featured cases.
+  `run3d.py`, `chem3d.py`, `coupon.py`, `twin_cov.py`, `growth.py`, `profile_check.py`, `analysis.py`, `figures.py`,
+  `clip.py`.
+- `out/1d/`: the 1D results (one row per case, 61 columns), along-tube histories of 12 featured cases, and the wall
+  profile bracket's 1D rows (`profile_check_1d.csv`).
 - `out/3d/`: each 3D case's summary JSON, coupon and window maps, gas profile and window-stress summary (the
   3 MB stress fields are left out; `run3d.py` remakes them).
 - `out/growth/`: the twin's covariance and draw widths, the calibration series, the growth predictions.
 - `out/cases_*.csv`, `out/c3d_table.csv`, `out/coupon_fits.json`, `out/chem3d.csv`, `out/key_cases.csv` (and
   `.md`, `_short.md`), `out/window.json`, `out/sensitivity.json`, `out/termination.csv`, `out/poc_predictions.csv`,
-  `out/rob_tube_predictions.csv`, `out/summary.md`.
+  `out/rob_tube_predictions.csv`, `out/profile_check.csv`, `out/summary.md`.
 - [`worklog.md`](worklog.md): what ran when, and what was found and fixed along the way.
 - `out/figures/`, `out/clip/`, `out/viz/` (the 3D section the close-ups are cut from).
 - `orc/`: the ORC brief, specs, Slurm scripts and submit script.
@@ -298,5 +313,6 @@ python options/sweep-c/coupon.py out/1d/runner_1d.csv && python options/sweep-c/
 TWIN_ROOT=... python options/sweep-c/twin_cov.py && python options/sweep-c/twin_cov.py scales
 TWIN_ROOT=... python options/sweep-c/growth.py out/cases_runner_1d.csv && python options/sweep-c/growth.py out/cases_byu_1d.csv
 CHT_RUNS=<scratch> TWIN_ROOT=... python options/sweep-c/chem3d.py
+TWIN_ROOT=... python options/sweep-c/profile_check.py
 TWIN_ROOT=... python options/sweep-c/analysis.py && python options/sweep-c/figures.py && python options/sweep-c/clip.py
 ```
