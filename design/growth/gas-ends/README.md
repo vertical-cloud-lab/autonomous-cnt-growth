@@ -23,9 +23,9 @@ questions for vendors and BYU EHS are drafts in [`outreach/gas-ends/`](../../../
 - **Water:** argon from a 50 sccm mass flow controller bubbles through water in a 150 mL stainless saturator,
   held at 10 °C by a thermoelectric cold plate, and joins the process gas 150 mm before the tube. It sets 10
   to 408 ppm at 1,700 sccm, to about 2 % above 50 ppm. The Vaisala hygrometer at the exhaust checks it.
-- **Cost:** exhaust lines GE01 to GE18 total 2,963 to 4,595 USD; water lines GW01 to GW16 total 4,787 to
-  6,017 USD. Two lines are still to source: a hydrogen-listed pressure switch (GE18) and the saturator's cold
-  block (GW16).
+- **Cost:** exhaust lines GE01 to GE19 total 2,993 to 4,715 USD; water lines GW01 to GW16 total 4,787 to
+  6,017 USD. Three lines are still to source: a hydrogen-listed pressure switch (GE18), the bubbler's clamp
+  and base (GE19) and the saturator's cold block (GW16).
 - **Safety check:** 11 failure scenarios, 44 checks, 2 residual risks for EHS: a cracked tube, and a
   regulator failing open (about 2 s above 25 % of the LFL). The check also found that losing instrument air
   stops the purge.
@@ -47,11 +47,14 @@ questions for vendors and BYU EHS are drafts in [`outreach/gas-ends/`](../../../
 
 ![The exhaust end in the CAD model](out/cad/gas_ends_exhaust.png)
 
-The CAD model ([`cad/model_ends.py`](cad/model_ends.py)) adds these parts to option C's model, and
-[`out/cad/checks.md`](out/cad/checks.md) records its fit checks. The cross's bottom face is only 49 mm above
-the deck, so the main outlet leaves through the rear port (+Y) and the pump valve takes the bottom port, through
-a cutout in the deck plate. The clip of both ends is linked from
-[`out/cad/README.md`](out/cad/README.md).
+The CAD model ([`cad/model_ends.py`](cad/model_ends.py)) adds 56 parts to option C's model, each named with its
+BOM line; [`out/cad/checks.md`](out/cad/checks.md) records its 17 checks (no interference, clearances to the
+furnace shells, the wet side below the mixing tee, the open ends in the collar), all passing. The short clip of
+both ends (21 s) is on YouTube, unlisted:
+[youtube.com/watch?v=1rGPJ8oXWwk](https://www.youtube.com/watch?v=1rGPJ8oXWwk); how it was made is in
+[`out/cad/README.md`](out/cad/README.md). The cross's bottom face is only 49 mm above the deck, so the main
+outlet leaves through the rear port (+Y) and the pump valve takes the bottom port, through a cutout in the deck
+plate.
 
 ## The exhaust end, part by part
 
@@ -199,7 +202,7 @@ The design-for-x skill's gas items (section 1), checked for the gas ends:
   option C), DEC-372 (the pressure and water faults).
 - **Interfaces:** IF-24 (exhaust to the collar) and IF-25 (water line and hygrometer) in
   [`docs/interfaces.md`](../../../docs/interfaces.md).
-- **BOM:** GE01 to GE18 and GW01 to GW16 in [`../bom.csv`](../bom.csv); SF25 in
+- **BOM:** GE01 to GE19 and GW01 to GW16 in [`../bom.csv`](../bom.csv); SF25 in
   [`design/safety/bom.csv`](../../safety/bom.csv) now points here.
 
 ## Open questions
