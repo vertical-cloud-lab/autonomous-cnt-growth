@@ -58,7 +58,7 @@ def layout(title: str, tag: str = TAG, main=(0.13, 0.50, 0.80, 0.26), side=(0.13
 
 # ------------------------------------------------------------------ the physical thing: a to-scale side view
 def side_view(ax, g: dict, x0=-830.0, x1=470.0, labels=True, trace=False, emph_pre=False, hot_outlet=False,
-              ylim=(-70.0, 112.0)):
+              ylim=(-70.0, 112.0), insert=False):
     """Furnace bodies (light), heated zones (darker), the tube's wall to scale (quartz gray, bore white), the sled and
     coupon (emphasis), seen from the side; x and z in mm."""
     pre, grow = T1.furnaces(g)
@@ -83,8 +83,15 @@ def side_view(ax, g: dict, x0=-830.0, x1=470.0, labels=True, trace=False, emph_p
     xs = np.arange(-800.0, T1.X_OUT + 0.1, 2.5)
     Ro, Ri, _, _ = T1.bores(g, xs)
     Ro, Ri = Ro * 1e3, Ri * 1e3
-    ax.fill_between(xs, -Ro, Ro, color=QUARTZ, lw=0, zorder=3)
-    ax.fill_between(xs, -Ri, Ri, color="white", lw=0, zorder=4)
+    if insert:
+        # the narrow section drawn as what it would be: an insert (emphasis) inside today's 2 in. tube
+        narrow = Ro < 24.0
+        ax.fill_between(xs, -25.0, 25.0, color=QUARTZ, lw=0, zorder=3)
+        ax.fill_between(xs, -22.0, 22.0, color="white", lw=0, zorder=4)
+        ax.fill_between(xs, -Ro, Ro, where=narrow, color=S.EMPH, lw=0, zorder=5)
+    else:
+        ax.fill_between(xs, -Ro, Ro, color=QUARTZ, lw=0, zorder=3)
+        ax.fill_between(xs, -Ri, Ri, color="white", lw=0, zorder=4)
     # the KF50 coupling and tee past the tube's end
     ax.add_patch(plt.Rectangle((T1.X_OUT, -33), 150, 66, color=QUARTZ, lw=0, zorder=3))
     ax.add_patch(plt.Rectangle((T1.X_OUT, -24), 150, 48, color="white", lw=0, zorder=4))
@@ -370,78 +377,124 @@ def fig_window():
     ax.set_yticklabels(["600", "800", "1,000 °C"])
     ax.text(0.0, 1.04, "hottest preheat inside PR 89's limits, 1,500 sccm", transform=ax.transAxes, ha="left",
             va="bottom", fontsize=S.TEXT, color=S.GRAY)
-    side_view(ax2, T1.geometry(pre_od=10.0, pre_id=8.0, pre_heated=200.0), emph_pre=True)
+    ax.text(0.5, -0.34, "growth furnace set point", transform=ax.transAxes, ha="center", va="top",
+            fontsize=S.TEXT, color=S.GRAY)
+    side_view(ax2, T1.geometry(pre_od=10.0, pre_id=8.0, pre_heated=200.0), insert=True)
     save(fig, "geomc_window", [src("out/window_table.csv", "PR 89's limits on the species link; bars: flat zones "
                                                            "50 mm shorter or longer")], nums)
     return nums
 
 
 # ------------------------------------------------------------------ 7. downstream: where the tar lands
-OUTLET_CASE = "preheat off, 1,500 sccm (PR 89's starting recipe)"
+OUTLET_CASE = "2 in. preheat, 200 mm, 700 C (the window's edge)"
+
+
+def exhaust_parts(ax, y_label=-50.0):
+    """The parts past the tube's end, drawn straight (the exhaust branch leaves the tee sideways), named below."""
+    for a, b, ro, ri in ((590.0, 720.0, 21.0, 17.4), (720.0, 1330.0, 16.0, 12.7)):
+        ax.add_patch(plt.Rectangle((a, -ro), b - a, 2 * ro, color=QUARTZ, lw=0, zorder=3))
+        ax.add_patch(plt.Rectangle((a, -ri), b - a, 2 * ri, color="white", lw=0, zorder=4))
+    for xc, lab in ((330.0, "outlet end"), (515.0, "tee"), (655.0, "cross"), (1000.0, "bellows")):
+        ax.text(xc, y_label, lab, ha="center", va="top", fontsize=S.TEXT, color=S.DARK)
 
 
 def fig_outlet():
     D = json.loads((OUT / "downstream.json").read_text())
     c = D["cases"][OUTLET_CASE]
     v = c["variants"]["as drawn (no heating, no trap)"]
-    prof = c["downstream_profile"]
     burn = D["meta"]["burnout"]
+    reach = float(burn["wall_above_400C_to_x_mm"])
     fig, ax, ax2 = layout("Tar condenses past the growth furnace, where the 800 °C burn-out never reaches",
                           tag=TAG_D)
-    x = np.asarray(prof["x_mm"])
-    ax.plot(x, prof["wall_C"], color=S.GRAY, lw=S.LW)
-    ax.plot(burn["x_mm"], burn["wall_C"], color=S.LIGHT, lw=S.LW, ls=(0, (4, 3)))
-    nums = dict(case=OUTLET_CASE)
-    for sp, lab, yy in (("naphthalene", "light tar", 560.0), ("tar as pyrene", "heavy tar", 700.0)):
+    nums = dict(case=OUTLET_CASE, burnout_wall_above_400C_to_x_mm=reach)
+    for sp, lab, col, lx in (("tar as pyrene", "heavy tar", S.EMPH, None), ("naphthalene", "light tar", S.GRAY, None)):
         e = v["species"][sp]["creck"]
-        x10, x50, x90 = e["deposit_x_mm_10_50_90"]
-        ax.plot([x10, min(x90, 1000)], [yy, yy], color=S.EMPH, lw=18, solid_capstyle="butt")
-        ax.text(min(x90, 1000) + 10, yy, lab, color=S.EMPH, fontsize=S.TEXT, va="center")
-        nums[sp] = dict(x10_50_90_mm=[round(a) for a in (x10, x50, x90)], dew_C=round(e["dew_point_C"], 1),
-                        mg_per_run=round(e["mg_per_run_entering"], 2))
-    ax.set_xlim(-60, 1300)
-    ax.set_ylim(0, 820)
-    ax.set_yticks([0, 400, 800])
-    ax.set_yticklabels(["0", "400", "800 °C"])
-    ax.text(330, 330, "wall during the burn-out", fontsize=S.TEXT, color=S.GRAY, ha="left")
-    ax.text(150, 80, "wall during growth", fontsize=S.TEXT, color=S.DARK, ha="left")
-    side_view(ax2, T1.geometry(), x0=-60, x1=1300, labels=False, ylim=(-70, 70))
-    save(fig, "geomc_outlet", [src("out/downstream.json", "wall condensation of CRECK's lumped tar; burn-out wall")],
-         nums)
+        pr = e["deposit_profile"]
+        m = np.asarray(pr["mg_per_run_per_bin"])
+        xb = pr["x_from_mm"] + pr["bin_mm"] * (np.arange(len(m)) + 0.5)
+        # mg a run per cm of path (the bins are 10 mm)
+        ax.plot(np.concatenate([[-200.0], xb]), np.concatenate([[0.0], m]), color=col, lw=S.LW,
+                drawstyle="steps-mid")
+        k = int(np.argmax(m))
+        ax.text(xb[k] + 30, m[k], lab, color=S.DARK if col == S.GRAY else S.EMPH, fontsize=S.TEXT, va="center")
+        nums[lab] = dict(peak_mg_per_cm_per_run=round(float(m[k]), 3), peak_x_mm=float(xb[k]),
+                         mg_per_run_to_x590=round(float(m[xb <= 590].sum()), 2),
+                         mg_per_run_entering=round(e["mg_per_run_entering"], 2), dew_C=round(e["dew_point_C"], 1))
+    ax.axvline(reach, color=S.DARK, lw=S.LW_REF, ls=(0, (6, 4)), zorder=1)
+    ax.text(reach - 14, 0.62, "burn-out" + chr(10) + "above 400\u00a0°C", ha="right", va="center",
+            fontsize=S.TEXT, color=S.DARK)
+    ax.set_xlim(-200, 1300)
+    ax.set_ylim(0, 0.85)
+    ax.set_xticks([0, 400, 800, 1200])
+    ax.set_xticklabels(["0", "400", "800", "1,200 mm"])
+    ax.set_yticks([0, 0.4, 0.8])
+    ax.set_yticklabels(["0", "0.4", "0.8 mg"])
+    ax.text(0.0, 1.06, "tar on the wall per cm of path, one 10\u00a0min run", transform=ax.transAxes, ha="left",
+            va="bottom", fontsize=S.TEXT, color=S.GRAY)
+    side_view(ax2, T1.geometry(), x0=-200, x1=1300, labels=False, ylim=(-95, 70))
+    exhaust_parts(ax2)
+    ax2.text(10.0, 64.0, "growth furnace", ha="center", va="bottom", fontsize=S.TEXT, color=S.DARK)
+    save(fig, "geomc_outlet", [src("out/downstream.json", "wall condensation of CRECK's lumped tar (2 in. preheat at "
+                                                          "700 C, 1,300 sccm, the window's edge); burn-out wall at "
+                                                          "800 C in air")],
+         nums, notes="x runs along the gas path; past the tee the exhaust branch is drawn straight. Heavy tar: CRECK's "
+                     "lump with pyrene's vapor pressure; light: with naphthalene's.")
     return nums
 
 
 def fig_outlet_options():
     D = json.loads((OUT / "downstream.json").read_text())
-    case = "2 in. preheat, 200 mm, 700 C (the window's edge)"
-    c = D["cases"][case]["variants"]
-    labels = [("as drawn (no heating, no trap)", "as drawn"),
-              ("outlet end and tee held at 150 C", "outlet at 150 °C"),
-              ("outlet at 150 C, then a 10 C water-cooled trap", "and a 10 °C trap")]
-    fig, ax = S.frame(nb("A 150 °C outlet and a 10 °C trap put the tar in one part off the sled's path"), tag=TAG_D,
-                      rect=(0.30, 0.22, 0.64, 0.50))
-    nums = dict(case=case)
-    groups = [("sled path", S.GRAY), ("trap", S.EMPH), ("exhaust parts", S.LIGHT), ("passes", "white")]
-    for i, (key, lab) in enumerate(labels):
-        e = c[key]["species"]["naphthalene"]["creck"]
-        dep = e["mg_per_run_deposited"]
-        parts = {"sled path": dep.get("quartz tube", 0.0) + dep.get("KF50 coupling and tee", 0.0),
-                 "trap": sum(v for k, v in dep.items() if k.startswith("trap")),
-                 "exhaust parts": sum(v for k, v in dep.items() if k in ("KF40 cross and reducer", "KF25 bellows",
-                                                                          "line to the bubbler (assumed)")),
-                 "passes": e["mg_per_run_passing"]}
-        left = 0.0
-        for k, col in groups:
-            w = parts[k]
-            ax.barh(i, w, left=left, color=col, height=0.6, edgecolor=S.GRAY if k == "passes" else col, lw=2)
-            left += w
-        nums[lab] = {k: round(v, 2) for k, v in parts.items()}
-    ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels([nb(lab) for _, lab in labels])
+    c = D["cases"][OUTLET_CASE]["variants"]
+    opts = [("as drawn (no heating, no trap)", "as drawn"),
+            ("outlet end and tee held at 150 C", "outlet at 150 °C"),
+            ("outlet at 150 C, then a 10 C water-cooled trap", "and a 10 °C trap")]
+    fig, ax = S.frame(nb("A 150 °C outlet and a 10 °C trap move the tar off the sled's path into one part"),
+                      tag=TAG_D, rect=(0.30, 0.16, 0.56, 0.58))
+    nums = dict(case=OUTLET_CASE)
+    groups = [("sled's path", S.DARK, "white"), ("exhaust parts", S.LIGHT, S.DARK), ("trap", S.EMPH, "white"),
+              ("leaves as vapor", "white", S.GRAY)]
+    named = set()
+    h = 0.62
+    yt = []
+    for i, (key, lab) in enumerate(opts):
+        y0 = 2.0 * i
+        yt.append(y0 + 0.37)
+        for j, (sp, bound) in enumerate((("tar as pyrene", "heavy"), ("naphthalene", "light"))):
+            y = y0 + 0.74 * j
+            e = c[key]["species"][sp]["creck"]
+            dep = e["mg_per_run_deposited"]
+            parts = {"sled's path": dep.get("quartz tube", 0.0) + dep.get("KF50 coupling and tee", 0.0),
+                     "exhaust parts": sum(v for k, v in dep.items() if k in ("KF40 cross and reducer", "KF25 bellows",
+                                                                              "line to the bubbler (assumed)")),
+                     "trap": sum(v for k, v in dep.items() if k.startswith("trap")),
+                     "leaves as vapor": e["mg_per_run_passing"]}
+            left = 0.0
+            for k, col, tcol in groups:
+                w = parts[k]
+                if w <= 0.005:
+                    continue
+                ax.barh(y, w, left=left, color=col, height=h, edgecolor=S.GRAY if k == "leaves as vapor" else col,
+                        lw=2)
+                if k not in named and w > 4.0:
+                    ax.text(left + 0.2, y, k, ha="left", va="center", fontsize=S.TEXT, color=tcol)
+                    named.add(k)
+                left += w
+            ax.text(left + 0.15, y, bound, ha="left", va="center", fontsize=S.TEXT, color=S.GRAY)
+            nums[f"{lab}, {bound} tar"] = {k: round(v, 2) for k, v in parts.items()}
+    ax.set_yticks(yt)
+    ax.set_yticklabels([nb(lab) for _, lab in opts])
     ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
     ax.invert_yaxis()
-    ax.set_xlabel("Light tar per 10 min run, mg", fontsize=S.TEXT, color=S.DARK)
-    save(fig, "geomc_outlet_options", [src("out/downstream.json", "CRECK lumped tar as naphthalene")], nums)
+    ax.set_xlim(0, 10)
+    ax.set_xticks([0, 5, 10])
+    ax.set_xticklabels(["0", "5", "10 mg"])
+    ax.text(0.0, 1.03, nb("one 10 min run's tar, 2 in. preheat at 700 °C"),
+            transform=ax.transAxes, ha="left", va="bottom", fontsize=S.TEXT, color=S.GRAY)
+    save(fig, "geomc_outlet_options", [src("out/downstream.json", "CRECK's lumped tar with pyrene's (heavy) and "
+                                                                  "naphthalene's (light) vapor pressure, 1,300 sccm")],
+         nums, notes="Sled's path: the tube's outlet end and the KF50 tee. Exhaust parts: the KF40 cross, the KF25 "
+                     "bellows and 2 m of line (assumed), all at 25 C. Trap: a 10 C water-cooled coil after the tee.")
     return nums
 
 

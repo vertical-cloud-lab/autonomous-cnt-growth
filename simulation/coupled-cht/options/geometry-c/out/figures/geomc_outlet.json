@@ -1,0 +1,40 @@
+{
+ "title": "Tar condenses past the growth furnace, where the 800 °C burn-out never reaches",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, wall condensation",
+ "size": "full",
+ "name": "geomc_outlet",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/downstream.json",
+   "what": "wall condensation of CRECK's lumped tar (2 in. preheat at 700 C, 1,300 sccm, the window's edge); burn-out wall at 800 C in air"
+  }
+ ],
+ "numbers": {
+  "case": "2 in. preheat, 200 mm, 700 C (the window's edge)",
+  "burnout_wall_above_400C_to_x_mm": 167.50000000000082,
+  "heavy tar": {
+   "peak_mg_per_cm_per_run": 0.779,
+   "peak_x_mm": 265.0,
+   "mg_per_run_to_x590": 8.08,
+   "mg_per_run_entering": 9.74,
+   "dew_C": 127.8
+  },
+  "light tar": {
+   "peak_mg_per_cm_per_run": 0.248,
+   "peak_x_mm": 445.0,
+   "mg_per_run_to_x590": 1.31,
+   "mg_per_run_entering": 9.74,
+   "dew_C": 27.4
+  }
+ },
+ "notes": "x runs along the gas path; past the tee the exhaust branch is drawn straight. Heavy tar: CRECK's lump with pyrene's vapor pressure; light: with naphthalene's.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

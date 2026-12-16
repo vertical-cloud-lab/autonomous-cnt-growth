@@ -96,7 +96,12 @@ def main():
     L.append(f"- **Trap load.** At the starting recipe the tar is {rows[0]['tar_mg_per_run']:.1f} mg a run, "
              f"{rows[0]['tar_g_per_day'][0]:.2f} to {rows[0]['tar_g_per_day'][1]:.2f} g a day; at the window's "
              f"preheat edges {rows[2]['tar_mg_per_run']:.0f} to {rows[3]['tar_mg_per_run']:.0f} mg a run. Sized to "
-             f"the window's edge, a trap element sees up to {rows[3]['tar_g_per_day'][1]:.1f} g a day.")
+             f"the window's edge, a trap element sees up to {rows[3]['tar_g_per_day'][1]:.1f} g a day. Per hour "
+             f"of growth gas (six 10 min runs) that is {6e-3 * rows[0]['tar_mg_per_run']:.3f} g/h at the starting "
+             f"recipe and {6e-3 * rows[2]['tar_mg_per_run']:.3f} to {6e-3 * rows[3]['tar_mg_per_run']:.2f} g/h at "
+             f"the preheat edges ({6e-3 * rows[4]['tar_mg_per_run']:.2f} g/h at PR 87's setting), if the trap caught "
+             f"all of CRECK's lump. The gas-ends run's sizing (S7 in `design/growth/gas-ends/out/sizing.md` on "
+             f"`claude/gas-ends`: 0.033 to 0.33 g/h, 30 % of a tar that includes benzene) covers all of these.")
     L.append(f"- **Put the trap right after the tee, cool (10 to 25 C), with a coalescing element.** With the "
              f"outlet end and tee held at 150 C, a 10 C trap catches {100 * rows[2]['trap10_caught_frac_light']:.0f} "
              f"to {100 * rows[3]['trap10_caught_frac_light']:.0f} % of the light tar at the window's preheat edges; "

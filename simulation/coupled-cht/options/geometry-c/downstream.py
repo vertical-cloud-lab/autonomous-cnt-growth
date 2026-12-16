@@ -295,6 +295,14 @@ def condense(case_name: str, hist: dict, comp_abf: np.ndarray, comp_creck: np.nd
                 x10, x50, x90 = (float(np.interp(q, cw, xs_)) for q in (0.1, 0.5, 0.9))
             else:
                 x10 = x50 = x90 = float("nan")
+            prof = None
+            if mech == "creck" and sp in ("naphthalene", "tar as pyrene") and len(ws_):
+                # mg a run per 10 mm of path, for the figure (x measured along the path, the tee's branch unrolled)
+                edges = np.arange(0.0, 1400.0 + 1e-9, 10.0)
+                idx = np.digitize(xs_, edges) - 1
+                ok = (idx >= 0) & (idx < len(edges) - 1)
+                mg_bin = np.bincount(idx[ok], weights=ws_[ok] * to_mg, minlength=len(edges) - 1)
+                prof = dict(bin_mm=10.0, x_from_mm=0.0, mg_per_run_per_bin=[float(f"{v:.4g}") for v in mg_bin])
             marks = (220.0, 300.0, 350.0, 400.0, float(x[-1] * 1e3))
             cdf = ({f"{m_:.0f}": float(ws_[xs_ <= m_ + 1e-6].sum() / ws_.sum()) for m_ in marks}
                    if len(ws_) and ws_.sum() > 0 else {})
@@ -306,6 +314,8 @@ def condense(case_name: str, hist: dict, comp_abf: np.ndarray, comp_creck: np.nd
                 deposit_fraction_at_or_before_x_mm=cdf,
                 peak_deposit_mg_per_cm2_per_run=peak * to_mg,
                 max_core_supersaturation=S_max)
+            if prof is not None:
+                out[sp][mech]["deposit_profile"] = prof
     return dict(case=case_name, freeze_x_mm=float(x[i0] * 1e3), Q_sccm=Q_sccm, variant=variant, species=out,
                 path=path, soot=thermophoresis(hist, Q_sccm, variant))
 
