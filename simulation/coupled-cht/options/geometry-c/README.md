@@ -4,7 +4,7 @@
 PR 89's `claude/option-c-sweep`. Every number here is simulated and unmeasured, and every proposal is
 agent-proposed and not yet accepted.
 
-**In plain words.** A narrower preheat tube makes cleaner gas, and it lets the preheat run 100 to 150 K hotter
+**In plain words.** A narrower preheat tube makes cleaner gas, and it lets the preheat run 100 to 200 K hotter
 inside PR 89's limits. Still, no preheat tube, length or temperature grows taller forests than leaving the preheat off,
 and today's 280 mm gap between the furnaces is already the right arrangement. The real change this study asks for is
 downstream: tar condenses in the tube's outlet end and the exhaust tee, where the sled passes and where the 800 °C
@@ -154,8 +154,9 @@ over the wall-profile bracket; [`out/window_table.csv`](out/window_table.csv)):
 | 10 mm, 50 mm | 1,000 | 1,000 | 1,000 | 950 | 950 |
 | 16 mm, 100 mm | 900 | 900 | 850 | 850 | 850 |
 
-**How the window moves:** its preheat edge rises 100 to 150 K with a 10 mm, 200 mm insert (at 1,300 sccm: 800 to
-900 °C against today's 650 to 700 °C), and 150 to 250 K with a 10 mm tube heated over 50 mm. The growth-side edges
+**How the window moves:** its preheat edge rises 100 to 150 K at 1,500 sccm with a 10 mm, 200 mm insert, and 100 to
+200 K across all four flows (at 1,300 sccm: 800 to 900 °C against today's 650 to 700 °C). A 10 mm tube heated over
+50 mm gains 200 K or more (it reaches the grid's 1,000 °C top at 1,500 to 1,700 sccm). The growth-side edges
 do not move: with the preheat off, the species link passes at growth 700 to 800 °C at every flow but
 800 °C at 1,000 sccm, and the twin's own law passes only at 750 °C with 1,500 to 1,700 sccm and 775 °C with
 1,700 sccm, as in PR 89. The tallest forests stay at the preheat off. So the narrow tube buys a wider and cleaner
@@ -289,7 +290,7 @@ The clip ([`out/clip/`](out/clip/), unlisted at https://www.youtube.com/watch?v=
 
   Species diffuse about as fast as heat, so the truth lies between, and in the 2 in. tube buoyancy (Richardson number
   8 to 9) stirs the gas further toward plug flow. So the window's preheat edges may sit up to about 25 K lower than
-  the 1D model says, for today's tube and the insert alike; the insert's 100 to 150 K gain stands. A 3D buoyant check
+  the 1D model says, for today's tube and the insert alike; the insert's 100 to 200 K gain stands. A 3D buoyant check
   of the 2 in. preheat is listed in PR 89's ORC brief (step 6b), not run.
 - **CRECK lumps all tar heavier than benzene into one species** (C10H8). The tar mass is an upper bound and its
   volatility unknown, hence the light and heavy brackets. ABF makes far less.

@@ -22,6 +22,11 @@ The numbers behind each change are in [`README.md`](README.md); the parts are in
 Set point 150 °C during growth (at least 10 K above the heavy tar's dew point at every setting in the window; 115 °C
 would do at the starting recipe). Off during transfers only if the deposit check (REQ-380) shows it can be.
 
+Power (hand estimate): through 6 mm of wrap (k about 0.05 W/m/K) and natural convection outside (about
+10 W/m²/K), the 0.37 m of tube end and tee lose about 120 W/m at 150 °C, so about 45 W, plus 20 to 40 W from the
+bare KF50 clamps and the tee's branch: about 100 W against 840 W of tape (two tapes at 3.5 A on one 25 A SSR), so the
+controller runs at 10 to 15 % duty. The gas arrives hotter than 150 °C (about 330 °C at x = 220 mm) and adds heat.
+
 ## 2. The trap position: hand to the gas-ends run
 
 The trap goes on the tee's exhaust branch, right after the tee and before the KF40 cross (G22), cooled (10 to 25 °C),

@@ -19,7 +19,7 @@ ffmpeg from Ubuntu. The twin is PR 76's `claude/twin-truth` at 787867a, checked 
   after the coupon refit; no new ORC jobs). Nothing in `../transient-c/` (the transient run's) or in the CAD.
 - **Found:**
   - A narrow preheat tube makes cleaner gas at equal acetylene (10 mm against 2 in., both 200 mm heated: 7 times less
-    benzene, 4.6 times less methane) and moves the preheat's edge inside PR 89's limits up 100 to 150 K. But no
+    benzene, 4.6 times less methane) and moves the preheat's edge inside PR 89's limits up 100 to 200 K. But no
     preheat grows taller forests than the preheat off (best 4 %, inside the spread): the height lost follows one
     cracking extent, each 50 K hotter costing the same in about a third of the time.
   - Today's 280 mm gap does no harm. Closing or heating it, or one two-zone furnace, keeps the gas hot for longer and
