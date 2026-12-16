@@ -172,8 +172,11 @@ def main() -> int:
         (srx, sry) == (rp["room_x"], rp["room_y"]),
         f"safety {srx / 1000:g} x {sry / 1000:g} m; robotics {rp['room_x'] / 1000:g} x {rp['room_y'] / 1000:g} m",
         "same room", "design/safety/cad/model.py PARAMS room; design/robotics/cad/model.py PARAMS room_x, room_y")
-    xs = max(b.xmax for b in bb.values()) - min(b.xmin for b in bb.values())
-    ys = max(b.ymax for b in bb.values()) - min(b.ymin for b in bb.values())
+    # the chiller and its hoses stand on the floor beside the enclosure, not on the bench (growth groups/water.py,
+    # fitted at step 95 as site plumbing; issue 84), so they don't count toward the bench's footprint
+    on_bench = [b for k, b in bb.items() if k not in ("chiller", "water_hoses")]
+    xs = max(b.xmax for b in on_bench) - min(b.xmin for b in on_bench)
+    ys = max(b.ymax for b in on_bench) - min(b.ymin for b in on_bench)
     enc_r = (1800.0, 5000.0 - rob.FACE_Y)
     enc_s = saf.PARAMS["enclosure"][0][:2]
     fits = xs <= min(enc_r[0], enc_s[0]) and ys <= min(enc_r[1], enc_s[1])
