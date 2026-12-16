@@ -460,6 +460,43 @@
   result_note: null
   evidence: null
 
+# ----- issue 84 tube-section study (agent-proposed DEC-380): the growth tube where the camera looks through it -----
+
+- id: REQ-380
+  statement: >-
+    The side view (camera and backlight) crosses the growth tube's wall only through flat, polished
+    fused-quartz windows whose thickness varies by 2 um or less over the camera field (16 x 12 mm), with
+    faces parallel to the tube's axis within 0.5 degree, so the wall adds no more than 2 um per mm of
+    height to the scale error and 1 um to the front-to-back error of a forest's height.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed (issue 84, tube-section study): simulated frames (design/growth/options/tube-section/imaging/frames.py, f/8): through a round 3 mm wall a 3 mm forest's height changes by 39 um between front-tall and back-tall tops and its scale by -7.8 um/mm with a 0.5 deg backlight; a polished flat gives 0.1 um and -1.6 um/mm; a flat whose thickness bows 10 um gives -9.4 um/mm"
+  standard: null
+  verification: inspection
+  verified_by: "Incoming inspection of GC03's windows (thickness map by micrometer or interferometer), then POC-IS-01 with a step gauge imaged through the hot window"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-381
+  statement: >-
+    The window section holds one atmosphere outside-in (the load lock pumped to 10 Torr with the inner gate
+    open) at the growth temperature with the slots' cold spots, at or below fused quartz's design tension of
+    6.8 MPa (1,000 psi) at every corner and joint, from heat-up through cool-down.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03]
+  enabling: safety
+  subsystem: growth
+  source: "agent-proposed (issue 84, tube-section study): 6.8 MPa is Momentive's design tensile stress for fused quartz; CalculiX on each section (design/growth/options/tube-section/stress/ts_stress.py) with the CHT temperature field mapped in"
+  standard: null
+  verification: analysis
+  verified_by: "CalculiX (tube-section/stress), then a vacuum hold of the delivered tube at room temperature and at 750 C before first use"
+  result: null
+  result_note: null
+  evidence: null
+
 # ===== in-situ characterization (issue 20, PR 35); from design/in-situ/options.md section 8 =====
 
 - id: REQ-401

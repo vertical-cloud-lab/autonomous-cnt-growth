@@ -1,0 +1,254 @@
+{
+ "fnum": "f/8",
+ "na": 0.031,
+ "backlight_half_angle_deg": null,
+ "frames_per_case": 8,
+ "rays_per_bundle": 301,
+ "assumptions": "the backlight fills the lens NA (its divergence is not on the vendor's\npage; a narrower backlight shrinks the depth-of-field edge width for every section alike); rays are traced at x = 0\nand shifted across the field (the walls are prisms along x; the cold spot's x gradient is ignored); the forest top's\nroughness varies along x only (3 um rms per column, as in the in-situ height code); x drift of the rays across the\nforest's depth is ignored, so the reference columns sit 0.35 mm or more outside the forest.",
+ "walls": {
+  "S1_round": {
+   "name": "1 round, with the slot's cold spot",
+   "focus_plane_mm": 0.4807,
+   "lit_rays_per_pixel": 301,
+   "background_min_max": [
+    1.0,
+    1.0
+   ],
+   "cases": {
+    "h0.05": {
+     "h_mm": 0.05,
+     "top": "flat",
+     "mean_meas_mm": 0.03577,
+     "bias_vs_tallest_um": -14.23,
+     "sd_um": 1.04
+    },
+    "h1": {
+     "h_mm": 1.0,
+     "top": "flat",
+     "mean_meas_mm": 0.98174,
+     "bias_vs_tallest_um": -18.26,
+     "sd_um": 0.9
+    },
+    "h3": {
+     "h_mm": 3.0,
+     "top": "flat",
+     "mean_meas_mm": 2.97664,
+     "bias_vs_tallest_um": -23.36,
+     "sd_um": 1.01
+    },
+    "h6": {
+     "h_mm": 6.0,
+     "top": "flat",
+     "mean_meas_mm": 5.97236,
+     "bias_vs_tallest_um": -27.64,
+     "sd_um": 0.92
+    },
+    "h3_front": {
+     "h_mm": 3.0,
+     "top": "front",
+     "mean_meas_mm": 3.008,
+     "bias_vs_tallest_um": -52.0,
+     "sd_um": 1.06
+    },
+    "h3_back": {
+     "h_mm": 3.0,
+     "top": "back",
+     "mean_meas_mm": 3.00901,
+     "bias_vs_tallest_um": -50.99,
+     "sd_um": 0.7
+    }
+   },
+   "front_minus_back_um": -1.01,
+   "bias_slope_um_per_mm": -2.17,
+   "bias_offset_um": -15.41,
+   "bias_nonlinear_um": 1.43,
+   "sd_h3_um": 1.01,
+   "edge_forest_10_90_um": 165.6,
+   "edge_ref_10_90_um": 234.6,
+   "seconds": 58.4
+  },
+  "flat_polished": {
+   "name": "flat polished plate, with the slot's cold spot (PR 87's case)",
+   "focus_plane_mm": 0.9878,
+   "lit_rays_per_pixel": 301,
+   "background_min_max": [
+    1.0,
+    1.0
+   ],
+   "cases": {
+    "h0.05": {
+     "h_mm": 0.05,
+     "top": "flat",
+     "mean_meas_mm": 0.03688,
+     "bias_vs_tallest_um": -13.12,
+     "sd_um": 0.57
+    },
+    "h1": {
+     "h_mm": 1.0,
+     "top": "flat",
+     "mean_meas_mm": 0.98607,
+     "bias_vs_tallest_um": -13.93,
+     "sd_um": 1.11
+    },
+    "h3": {
+     "h_mm": 3.0,
+     "top": "flat",
+     "mean_meas_mm": 2.98331,
+     "bias_vs_tallest_um": -16.69,
+     "sd_um": 0.71
+    },
+    "h6": {
+     "h_mm": 6.0,
+     "top": "flat",
+     "mean_meas_mm": 5.97788,
+     "bias_vs_tallest_um": -22.12,
+     "sd_um": 0.76
+    },
+    "h3_front": {
+     "h_mm": 3.0,
+     "top": "front",
+     "mean_meas_mm": 3.015,
+     "bias_vs_tallest_um": -45.0,
+     "sd_um": 0.84
+    },
+    "h3_back": {
+     "h_mm": 3.0,
+     "top": "back",
+     "mean_meas_mm": 3.015,
+     "bias_vs_tallest_um": -45.0,
+     "sd_um": 0.96
+    }
+   },
+   "front_minus_back_um": 0.0,
+   "bias_slope_um_per_mm": -1.54,
+   "bias_offset_um": -12.6,
+   "bias_nonlinear_um": 0.52,
+   "sd_h3_um": 0.71,
+   "edge_forest_10_90_um": 144.9,
+   "edge_ref_10_90_um": 172.5,
+   "seconds": 53.3
+  },
+  "flat_drawn_10um": {
+   "name": "flat as drawn, thickness bow 10 um over the field",
+   "focus_plane_mm": 1.0834,
+   "lit_rays_per_pixel": 301,
+   "background_min_max": [
+    1.0,
+    1.0
+   ],
+   "cases": {
+    "h0.05": {
+     "h_mm": 0.05,
+     "top": "flat",
+     "mean_meas_mm": 0.03655,
+     "bias_vs_tallest_um": -13.45,
+     "sd_um": 0.88
+    },
+    "h1": {
+     "h_mm": 1.0,
+     "top": "flat",
+     "mean_meas_mm": 0.97771,
+     "bias_vs_tallest_um": -22.29,
+     "sd_um": 0.87
+    },
+    "h3": {
+     "h_mm": 3.0,
+     "top": "flat",
+     "mean_meas_mm": 2.95962,
+     "bias_vs_tallest_um": -40.38,
+     "sd_um": 0.53
+    },
+    "h6": {
+     "h_mm": 6.0,
+     "top": "flat",
+     "mean_meas_mm": 5.9318,
+     "bias_vs_tallest_um": -68.2,
+     "sd_um": 1.26
+    },
+    "h3_front": {
+     "h_mm": 3.0,
+     "top": "front",
+     "mean_meas_mm": 2.99075,
+     "bias_vs_tallest_um": -69.25,
+     "sd_um": 0.7
+    },
+    "h3_back": {
+     "h_mm": 3.0,
+     "top": "back",
+     "mean_meas_mm": 2.99069,
+     "bias_vs_tallest_um": -69.31,
+     "sd_um": 1.09
+    }
+   },
+   "front_minus_back_um": 0.06,
+   "bias_slope_um_per_mm": -9.19,
+   "bias_offset_um": -12.99,
+   "bias_nonlinear_um": 0.18,
+   "sd_h3_um": 0.53,
+   "edge_forest_10_90_um": 144.9,
+   "edge_ref_10_90_um": 165.6,
+   "seconds": 51.3
+  },
+  "S2_dflat_polished": {
+   "name": "S2 flat window inset in the round wall (polished)",
+   "focus_plane_mm": 0.9827,
+   "lit_rays_per_pixel": 301,
+   "background_min_max": [
+    1.0,
+    1.0
+   ],
+   "cases": {
+    "h0.05": {
+     "h_mm": 0.05,
+     "top": "flat",
+     "mean_meas_mm": 0.03685,
+     "bias_vs_tallest_um": -13.15,
+     "sd_um": 0.65
+    },
+    "h1": {
+     "h_mm": 1.0,
+     "top": "flat",
+     "mean_meas_mm": 0.98666,
+     "bias_vs_tallest_um": -13.34,
+     "sd_um": 0.74
+    },
+    "h3": {
+     "h_mm": 3.0,
+     "top": "flat",
+     "mean_meas_mm": 2.98439,
+     "bias_vs_tallest_um": -15.61,
+     "sd_um": 0.81
+    },
+    "h6": {
+     "h_mm": 6.0,
+     "top": "flat",
+     "mean_meas_mm": 5.97966,
+     "bias_vs_tallest_um": -20.34,
+     "sd_um": 0.59
+    },
+    "h3_front": {
+     "h_mm": 3.0,
+     "top": "front",
+     "mean_meas_mm": 3.01558,
+     "bias_vs_tallest_um": -44.42,
+     "sd_um": 0.9
+    },
+    "h3_back": {
+     "h_mm": 3.0,
+     "top": "back",
+     "mean_meas_mm": 3.01516,
+     "bias_vs_tallest_um": -44.84,
+     "sd_um": 0.81
+    }
+   },
+   "front_minus_back_um": 0.42,
+   "bias_slope_um_per_mm": -1.25,
+   "bias_offset_um": -12.46,
+   "bias_nonlinear_um": 0.62,
+   "sd_h3_um": 0.81,
+   "edge_forest_10_90_um": 144.9,
+   "edge_ref_10_90_um": 172.5,
+   "seconds": 51.7
+  }
+ }
+}

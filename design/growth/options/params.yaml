@@ -32,6 +32,14 @@ option_c:
     wall: 3.0
     length: 70.0            # centered on x = 0
     material: fused quartz, optically polished flats (GE 214 class)
+  window_flats:             # issue 84 tube-section study (tube-section/README.md): the CAD's window, replacing the
+                            # square section above (which the PR 87/89 heat-flow scripts still mesh). A polished flat
+                            # fused-quartz plate is set into each side of the round tube at the growth zone, inset so
+                            # the tube's outside stays inside its 50 mm OD and its floor stays round for the sled
+    y_out: 22.5             # outer face, mm from the axis (camera side +y, backlight side -y)
+    y_in: 19.5              # inner face: 3.0 mm plate; it meets the round wall along chords at |z| = 10.2 to 10.9 mm
+    length: 40.0            # along x, centered on x = 0 (the 24 mm slots and the 14.2 mm wide field fit inside)
+    material: fused quartz, both faces optically polished; thickness varies 2 um or less over the camera field
   growth_furnace:           # zone 2: split tube furnace for the 2 in. tube, with a pair of viewing slots
     heated_length: 200.0    # same family as the preheater (MTI OTF-1200X-S, 200 mm heated zone)
     body_length: 440.0
