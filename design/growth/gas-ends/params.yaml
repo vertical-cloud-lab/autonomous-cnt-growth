@@ -1,0 +1,80 @@
+# Inputs for the gas ends of option C (design/growth/gas-ends/). Every number has a source or says agent-proposed.
+# Units: kPa gauge for pressures unless named, sccm and slpm at 0 C and 1 atm (the repo's convention), mm, degC.
+
+site:
+  p_atm_kPa: 85.6                      # BYU campus, about 1,400 m: US standard atmosphere at 1,400 m (Provo's mean is close).
+                                       #   Gauge pressures don't change; standard-air dilution and valve flows do.
+  room_C: 20.0
+
+flows:
+  window_sccm: [1000, 1700]            # DEC-341 (PR 89, agent-proposed): 1,000 to 1,700 sccm at recipe A's ratio
+  recipe_ratio_c2h4_h2: 1.4            # BYU recipe A, 700:500 (design/growth/analysis/sizing.py S1)
+  mfc_full_scale_sccm: {h2: 1000, c2h4: 1000, ar: 2000, he: 1000, o2mix: 100}   # growth BOM G24 to G28
+  water_carrier_full_scale_sccm: 50    # the water line's MFC, chosen in water_options.py
+  purge_sccm: 1000                     # REQ-921's flow-limited purge through G89; safety_calcs.py purges at 1 slpm
+  rfo_release_slpm: {h2: 48.8, c2h4: 25.9}   # design/safety/README.md: 0.004 in. (H2) and 0.006 in. (C2H4) orifices
+                                             # in the cylinder valves, full-cylinder release (safety_calcs.py)
+
+gas:                                   # 20 C, 1 atm
+  lfl_vol_pct: {h2: 4.0, c2h4: 2.7}    # typical SDS values (design-for-x skill section 1); check the supplier's SDS
+  viscosity_uPa_s: {h2: 8.8, c2h4: 10.2, ar: 22.4, he: 19.6, air: 18.2}   # CRC Handbook, 20 C, rounded
+  molar_mass: {h2: 2.016, c2h4: 28.05, ar: 39.95, he: 4.003, air: 28.96, h2o: 18.015}
+
+tube:                                  # option C (design/growth/options/cad/model_c.py)
+  od_mm: 50.0
+  id_mm: 44.0
+  length_mm: 1010.0                    # x_in = -710 to x_out = +300
+  hot_length_mm: 400.0                 # two 200 mm heated zones (MTI OTF-1200X-S, GC01)
+  hot_C: 750.0                         # growth furnace set point at the window's center (DEC-341)
+  tee_cross_volume_L: 0.45             # KF50 tee (QF50-200-T) and KF40 6-way (QF40-150-6X) with the reducer, estimate
+
+pressure:
+  # The pressure ladder, kPa gauge at the exhaust cross. Agent-proposed; the quartz limit is the maker's.
+  quartz_tube_limit: 20.7              # MTI OTF-1200X-S page, "Pressure < 3 psig"; MTI's quartz-tube warning, "<0.2 bars / 3 psi
+                                       #   / 0.02 MPa" (sources.md); 3 psi = 20.7 kPa
+  ps1_trip: 4.5                        # hardware switch PS-1 (Dwyer 1950-20-2F, set range 1.0 to 5.0 kPa) in the safety chain:
+                                       #   stops flammable gas, heat and the purge (agent-proposed set point)
+  relief_crack: 3.45                   # relief valve RV-1, Generant VRVI-250SS set at 0.5 psig (+-10 %); reseats at 50 % of set
+  relief_cv_assumed: 0.3               # RV-1's flow coefficient: not published on a page the runner could read; agent-assumed
+                                       #   for a 1/4 in. poppet, to confirm with Generant (a 1/2 in. body if it is lower)
+  envelope_max: 2.5                    # software OVERPRESSURE (F10), control/envelope.yaml
+  envelope_min: -1.0                   # software UNDERPRESSURE (new F23), control/envelope.yaml
+  check_valve_crack: 0.70              # CV-E1, Kurt J. Lesker CV0150SVQF (growth G112): "7 mbar cracking pressure"
+  check_valve_cv_assumed: 5.0          # CV-E1 open, agent-assumed and low for a 1.5 in. bore; its flow term is under 0.05 kPa
+  arrestor_dp_kPa_at_75slpm_air: 0.5   # WITT 85-10 without non-return valve: chart only; agent-assumed, quadratic in flow
+  trap_dp_kPa_at_100slpm: 0.1          # Lesker PFI843KF40B, clean 5 um element rated 55 cfm; agent-assumed, linear
+  bubbler_dynamic_kPa_at_20slpm: 0.2   # oil blown up the dip tube at high flow; agent-assumed, quadratic
+  trap_change_rise_kPa: 0.3            # change the trap element when the cross reads this much above its clean value
+
+bubbler:
+  oil: silicone oil, 50 cSt           # Xiameter PMX-200 50 cSt class (low vapor pressure); mineral oil also works
+  oil_density_kg_m3: 960
+  oil_surface_tension_N_m: 0.0208
+  model: Chemglass CG-4522-A-01        # oil bubbler with a ball-float check valve, two 1/2 in. compression fittings, 150 mm tall
+  immersion_mm: 25.0                   # dip-tube outlet below the oil surface: not stated by Chemglass; agent-assumed (lab
+                                       #   bubblers run 10 to 30 mm); measure on the delivered bubbler
+  dip_tube_id_mm: 7.0                  # agent-assumed
+  oil_charge_mL: 40.0                  # agent-assumed (Ace and Aldrich bubblers of this size hold about 40 mL)
+  bubbles_per_s_note: 1 to 5 bubbles per second is the usual visual target in tube-furnace SOPs (sources.md)
+
+lines:                                 # equivalent lengths, agent-proposed from the CAD routing
+  kf25_id_mm: 22.1                     # KF25 tube (1 in. OD x 0.065 wall equivalent bore, Lesker QF25 nipples)
+  kf25_len_m: 0.6
+  hose_id_mm: 10.2                     # 1/2 in. OD stainless flexible hose (bore)
+  hose_len_m: 2.5                      # bubbler to the enclosure's exhaust collar
+  relief_line_len_m: 2.5
+
+dilution:
+  enclosure_branch_cfm: 150            # REQ-931; design/lab-layout/site-requirements.md (PR 86): the reactor vent joins it
+  fume_hood_cfm: [286, 476]            # PR 86's site requirements: 4 ft hood at 60 to 100 fpm, 18 in. sash
+  target_pct_lfl: 25.0                 # NFPA 45 and the repo's REQ-908
+
+trap:                                  # tar and soot trap ahead of the flashback arrestor
+  window_tar_carbon_share: [0.0, 0.0171]   # PR 89's 1D sweep (inputs/option_c_sweep_1d.csv), trailing edge, in the window
+  condensable_share_of_tar: 0.3        # agent-proposed: benzene (most of the model's tar) stays vapor at 20 C; heavier
+                                       #   aromatics and soot condense; the CRECK C1-C3 mechanism stops at naphthalene
+  capacity_g: 50.0                     # stainless-wool foreline trap element, agent-proposed
+  flammable_hours_per_year: 2000       # agent-proposed: about 8 h a day of growth gas on 250 days
+
+cooldown:
+  furnace_rate_C_per_min: 10.0         # initial natural cooling of an MTI OTF-1200X-S from 750 C, agent-proposed
