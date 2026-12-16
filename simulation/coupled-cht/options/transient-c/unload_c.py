@@ -108,7 +108,7 @@ def main(src: str, gas: str, t_end=1500.0, level="coarse", stroke_C=None):
                 fh.write("*AMPLITUDE, NAME=AHF\n")
                 for t_, v_ in amp:
                     fh.write(f"{t_:.3f}, {v_:.5f}\n")
-            fh.write(f"*STEP, INC=100000\n*HEAT TRANSFER, DELTMX=8\n1.0, {t_end}, 0.05, 30.0\n")
+            fh.write(f"*STEP, INC=100000\n*HEAT TRANSFER, DIRECT\n4.0, {t_end}\n")   # fixed 4 s increments, as csolid.py
             fh.write("*FILM, FILM AMPLITUDE=AHF\n" if amp else "*FILM\n")
             for e, f in faces:
                 fh.write(f"{e}, F{f}, {T_LL}, {h0:.5g}\n")

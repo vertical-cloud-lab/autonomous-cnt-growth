@@ -171,6 +171,18 @@ def build(name: str, spec: dict):
     txt = cd.read_text()
     txt = re.sub(r"probeLocations\s+\([^;]*\);", f"probeLocations {PROBES};", txt)
     cd.write_text(txt)
+    # the gas's enthalpy under-relaxation sets how far n_sub SIMPLE iterations carry it per window. Ping J's 0.5 moves
+    # each cell about one local convection-diffusion time (a few ms) per iteration, so 12 iterations advance the gas
+    # about 0.05 s per 4 s window while it needs 1 to 2 s to settle after the walls change: the gas then lags the
+    # solids by tens of windows (the first load run: 22 K low 4 mm above the coupon at 373 s, with the solids within
+    # 7 K). 0.95 moves it about 19 times further per iteration, so 12 iterations cover the gas's own settling time.
+    h_relax = spec.get("h_relax", 0.5 if steady else 0.95)
+    fv = run / "fluid" / "system" / "fvSolution"
+    fvt = fv.read_text()
+    fvt, nrep = re.subn(r"(equations\s*\{[^}]*?\bh\s+)[0-9.]+;", rf"\g<1>{h_relax};", fvt)
+    if nrep != 1:
+        raise SystemExit("could not set the enthalpy relaxation in fvSolution")
+    fv.write_text(fvt)
     F.write_precice(run, spec["window"], spec["t_end"], spec["max_it"], spec["tol_T"], spec["tol_q"],
                     spec["map_T"], spec["map_q"], spec["explicit"])
     if spec["mode"] == "heatup" or spec["fluid_init"] == "prerun":
@@ -182,6 +194,7 @@ def build(name: str, spec: dict):
             sp = json.loads((GAS_SRC / "spec.json").read_text())
             scale = (point["Tf_C"] + 273.15 - K.T_ROOM_K) / (sp["T_growth_C"] + 273.15 - K.T_ROOM_K)
         finfo["init"] = map_fluid_init(run / "fluid", src, scale)
+    finfo["h_relax"] = h_relax
     info = dict(name=name, spec=spec, point={k: v for k, v in point.items()}, gas_sccm=gas, ends=ends, solid=sinfo,
                 fluid=finfo, init=init_info)
     (run / "run.json").write_text(json.dumps(info, indent=1, default=str) + "\n")
