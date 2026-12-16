@@ -103,7 +103,8 @@ def write_case(case: Path, spec: dict, regions: list[str]):
     fits = P.gas_fits(spec["gas"], spec["P"])
     half = bool(info["geometry"].get("half_model"))
     mdot = P.mass_flow(spec["gas"], spec["sccm"]) / (2.0 if half else 1.0)
-    g1 = np.loadtxt(HERE / "out" / f"c_gas1d_{spec['preheat']}.csv", delimiter=",", skiprows=1)
+    g1_csv = spec.get("gas1d_csv") or HERE / "out" / f"c_gas1d_{spec['preheat']}.csv"   # sweep-c passes its own
+    g1 = np.loadtxt(g1_csv, delimiter=",", skiprows=1)
     T_in = float(np.interp(-250.0, g1[:, 0], g1[:, 4])) + 273.15
     T_back = float(np.interp(250.0, g1[:, 0], g1[:, 4])) + 273.15
     spec.update(T_inlet=round(T_in, 2), T_backflow=round(T_back, 2), mdot_kg_s=mdot, half_model=half)
