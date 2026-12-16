@@ -6,4 +6,4 @@
 | `transient_c_sheet.jpg` | Simulation (contact sheet) | the first, middle and last animation frames and the figures | `clip_tc.py` |
 | `flicker.json` | check | `media/narrated/2026-12-13-v4/check_flicker.py` on the clip: 0 A-B-A events | v4's script |
 
-Each figure's own JSON in `../figures/` and the forks' `out/figures/` lists its inputs and numbers. `transient_c.json` records the frame checks (pass) and the upload: https://www.youtube.com/watch?v=AWIqF3vjSi0 (unlisted, a preliminary cut).
+Each figure's own JSON in `../figures/` and the forks' `out/figures/` lists its inputs and numbers. `transient_c.json` records the frame checks (pass) and the upload: https://www.youtube.com/watch?v=Iwy8y_ToRPw (unlisted, a preliminary cut; it replaces AWIqF3vjSi0).

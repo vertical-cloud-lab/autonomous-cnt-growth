@@ -347,7 +347,8 @@ number it shows and the style checks (all pass); [`out/figures/SOURCES.md`](out/
 The clip, [`out/clip/transient_c.mp4`](out/clip/transient_c.mp4) (42 s, silent), animates the cold load from the
 two-way run and then holds six figures (the switch, the whole run, the cycle, the link test, the backlight and the
 profile). It passes `media/narrated/2026-12-13-v4/check_flicker.py` (0 A-B-A events) and the montage frame checks
-in `clip_tc.py`, and is on YouTube as a preliminary, unlisted cut: https://www.youtube.com/watch?v=AWIqF3vjSi0.
+in `clip_tc.py`, and is on YouTube as a preliminary, unlisted cut: https://www.youtube.com/watch?v=Iwy8y_ToRPw
+(it replaces AWIqF3vjSi0, whose heat-up and cool-down still did not yet name the center point).
 The figure and clip folders each have a `MANIFEST.json` (provenance skill).
 
 ## Files and rerun
