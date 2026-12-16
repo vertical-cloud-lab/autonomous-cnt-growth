@@ -70,11 +70,12 @@ def recipe(df, **kw):
 
 
 # ------------------------------------------------------------------ the close-up: y = 0 section at the coupon
-def closeup(ax, case=REF, xlim=(-48.0, 48.0), zlim=(-27.0, 31.0), vmin=700.0, vmax=750.0, labels=True):
+def closeup(ax, case=REF, xlim=(-48.0, 48.0), zlim=(-27.0, 31.0), vmin=700.0, vmax=750.0, labels=True,
+            far_mm=2.2):
     """The tube, sled, carrier and coupon cut through the middle (y = 0) from a converged 3D case: gas gray by
     temperature, quartz parts flat gray, the coupon in the emphasis color. Returns the numbers shown."""
     z = np.load(C.OUT / "viz" / f"{case}_section.npz")
-    sm = F.sample_section(z, h=0.2, xlim=xlim, zlim=zlim, far_mm=2.2)
+    sm = F.sample_section(z, h=0.2, xlim=xlim, zlim=zlim, far_mm=far_mm)
     gi, ci = sm["regs"].index("gas"), sm["regs"].index("coupon")
     gas = (sm["reg"] == gi) & ~sm["far"]
     cpn = (sm["reg"] == ci) & ~sm["far"]
@@ -339,8 +340,11 @@ def coupon(name="sweepc_coupon"):
         s.set_visible(False)
     ax2.text(0, 8.5, "15 mm coupon", fontsize=S.TEXT, color=S.INK, ha="center", va="bottom")
     ax2.text(0, -8.5, f"center {ct['center_C']:.0f} °C", fontsize=S.TEXT, color=S.DARK, ha="center", va="top")
-    ax2.text(0, -12.5, f"corners {ct['range_K']:.1f} K cooler", fontsize=S.TEXT, color=S.EMPH, ha="center",
+    ax2.text(0, -12.5, f"side edges {ct['range_K']:.1f} K cooler", fontsize=S.TEXT, color=S.EMPH, ha="center",
              va="top")
+    ax2.annotate("", xy=(-8.6, 0.0), xytext=(-13.0, 0.0), annotation_clip=False,
+                 arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=3, mutation_scale=30))
+    ax2.text(-10.8, 0.8, "gas", fontsize=S.TEXT, color=S.INK, ha="center", va="bottom")
     nums = {r.label: dict(offset_K=float(r.offset), spread_K=float(r.spread_K), coupon_C=float(r.coupon_C))
             for _, r in D.iterrows()}
     S.save(fig, name, out=OUT, numbers=nums,
@@ -540,8 +544,95 @@ def literature(df, name="sweepc_literature"):
                     dict(commit="file", path="research/edison/2026-12-15-cold-vs-hot-wall/", what="de Villoria")])
 
 
-FIGS = dict(height=height, preheat=preheat, species=species, coupon=coupon, window=window,
-            window_map=window_map, literature=literature)
+# ------------------------------------------------------------------ 8: rate and soot risk over furnace and flow
+def rate_tar(df, name="sweepc_rate_tar"):
+    d0 = df[df.plane == "Tf_Q_preoff"]
+    d1 = df[df.plane == "Tf_Q_pre750"]
+    rate = d0.pivot_table(index="Q_sccm", columns="Tf_C", values="v0_M2_p50")
+    tar = d1.pivot_table(index="Q_sccm", columns="Tf_C", values="cshare_tar") * 100
+    tar0 = d0.pivot_table(index="Q_sccm", columns="Tf_C", values="cshare_tar") * 100
+    r_lo = float(rate.loc[1200.0, 700.0])
+    r_hi = float(rate.loc[1200.0, 800.0])
+    title = (f"Growth rate climbs {r_hi / r_lo:.0f} times from 700 to 800 °C; tar builds where the gas "
+             f"lingers hot")
+    fig, ax = frame(title, tag=TAG_G, rect=(0.12, 0.21, 0.34, 0.50))
+    ax2 = fig.add_axes((0.60, 0.21, 0.34, 0.50))
+    S.style_axes(ax2)
+    for a_, piv, lv, fmt, cmap, lab in ((ax, rate, [10, 20, 30, 45, 60, 75], "{:.0f} µm/min", F.CMAP,
+                                         "rate, preheat off"),
+                                        (ax2, tar, [0.5, 1, 2, 5, 10, 20], "{:g} %", GRAYS,
+                                         "tar, preheat 750 °C")):
+        X, Y = np.meshgrid(piv.columns.values, piv.index.values)
+        Z = piv.values
+        a_.contourf(X, Y, Z, levels=[0] + [v for v in lv if v < np.nanmax(Z)] + [np.nanmax(Z) + 1e-6], cmap=cmap,
+                    zorder=1)
+        cs = a_.contour(X, Y, Z, levels=[v for v in lv if np.nanmin(Z) < v < np.nanmax(Z)], colors=[S.INK],
+                        linewidths=2.5, zorder=2)
+        a_.clabel(cs, fmt=lambda v, f=fmt: f.format(v), fontsize=S.TEXT, inline=True, inline_spacing=10)
+        a_.set_yscale("log")
+        a_.set_yticks([300, 1000, 2000])
+        a_.set_yticklabels(["300", "1,000", "2,000"])
+        a_.minorticks_off()
+        a_.set_xticks([700, 750, 800])
+        a_.set_xlabel("growth furnace, °C", fontsize=S.TEXT, color=S.DARK)
+        a_.text(750, 2150, lab, fontsize=S.TEXT, color=S.INK, ha="center", va="bottom")
+    ax.set_ylabel("total flow, sccm", fontsize=S.TEXT, color=S.DARK)
+    ax2.set_yticklabels([])
+    nums = dict(rate_um_min_1200sccm={f"{t:.1f}": float(rate.loc[1200.0, t]) for t in rate.columns},
+                tar_pct_pre750_corners={"300 sccm, 800 C": float(tar.loc[300.0, 800.0]),
+                                        "2000 sccm, 700 C": float(tar.loc[2000.0, 700.0])},
+                tar_pct_preoff_max=float(np.nanmax(tar0.values)))
+    S.save(fig, name, out=OUT, numbers=nums,
+           notes="Left: median initial growth rate (species link), recipe A mixture, preheat off. Right: carbon in "
+                 "tar (benzene, naphthalene, cyclopentadiene and kin) at the coupon with the 750 C preheat; without "
+                 "the preheat the tar share stays at or under the number in tar_pct_preoff_max.",
+           sources=[SRC("out/cases_runner_1d.csv", "1D cases"), SRC("out/growth/cases_runner_1d_growth.csv",
+                                                                   "growth predictions")])
+
+
+# ------------------------------------------------------------------ 0: the close-up on its own (the clip's first frame)
+def closeup_fig(name="sweepc_closeup"):
+    js = json.loads((C.OUT / "3d" / f"{REF}.json").read_text())
+    ct = js["coupon_top"]
+    sc = js["sweep_case"]
+    off = sc["Tf_C"] - ct["center_C"]
+    title = (f"In option C the coupon rides a quartz sled mid-tube, {off:.0f} K below the "
+             f"{sc['Tf_C']:.0f} °C furnace")
+    fig, ax = frame(title, tag="SIMULATED  |  OpenFOAM v2412, coarse mesh, section through the coupon",
+                    rect=(0.03, 0.25, 0.58, 0.50))
+    nums = closeup(ax, xlim=(-60.0, 60.0), far_mm=3.0)
+    z = np.load(C.OUT / "viz" / f"{REF}_section.npz")
+    sm = F.sample_section(z, h=0.5, xlim=(-60.0, 60.0), zlim=(-27.0, 31.0), far_mm=3.0)
+    ax.streamplot(sm["X"], sm["Z"], np.nan_to_num(sm["U"], nan=0.0), np.nan_to_num(sm["W"], nan=0.0),
+                  color=S.GRAY, linewidth=1.4, density=0.9, arrowsize=1.4, zorder=4, broken_streamlines=True)
+    scale_bar(fig, (0.14, 0.17, 0.22, 0.022), 700, 750)
+    zc = np.load(C.OUT / "3d" / f"{REF}_coupon.npz")
+    T = zc["T"] - 273.15 if np.nanmax(zc["T"]) > 673 else zc["T"]
+    ax2 = fig.add_axes((0.70, 0.30, 0.22, 0.22 * 16 / 9))
+    ax2.pcolormesh(zc["gx"] * 1e3, zc["gy"] * 1e3, T - ct["center_C"], cmap=GRAYS.reversed(), shading="auto",
+                   vmin=-2.0, vmax=0.0)
+    ax2.set_aspect("equal")
+    ax2.set_xticks([])
+    ax2.set_yticks([])
+    for sp in ax2.spines.values():
+        sp.set_visible(False)
+    ax2.text(0, 8.5, "coupon, from above", fontsize=S.TEXT, color=S.INK, ha="center", va="bottom")
+    ax2.text(0, -8.5, f"15 mm, {ct['center_C']:.0f} °C", fontsize=S.TEXT, color=S.DARK, ha="center", va="top")
+    ax2.text(0, -12.5, f"side edges {ct['range_K']:.1f} K cooler", fontsize=S.TEXT, color=S.EMPH, ha="center",
+             va="top")
+    ax2.annotate("", xy=(-8.6, 0.0), xytext=(-13.0, 0.0), annotation_clip=False,
+                 arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=3, mutation_scale=30))
+    ax2.text(-10.8, 0.8, "gas", fontsize=S.TEXT, color=S.INK, ha="center", va="bottom")
+    nums.update(offset_K=float(off), spread_K=float(ct["range_K"]), case=REF)
+    S.save(fig, name, out=OUT, numbers=nums,
+           notes="y = 0 section of 3D case c3_00 (recipe A at 1,200 sccm, preheat 750 C, growth furnace 750 C): gas "
+                 "gray by temperature with its streamlines, quartz parts flat gray, the coupon blue; right, the "
+                 "coupon's top face, darker is cooler.",
+           sources=[SRC(f"out/viz/{REF}_section.npz", "3D section"), SRC(f"out/3d/{REF}_coupon.npz", "coupon map")])
+
+
+FIGS = dict(closeup=lambda df: closeup_fig(), height=height, preheat=preheat, species=species, coupon=coupon,
+            window=window, window_map=window_map, literature=literature, rate_tar=rate_tar)
 
 
 def main(names):

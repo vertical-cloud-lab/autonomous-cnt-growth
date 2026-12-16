@@ -1,0 +1,4 @@
+name,Q_sccm,r,dil,inert,Tp_C,Tf_C,gas_C_at_coupon,coupon_C,coupon_min_C,coupon_max_C,spread_K,sq13_range_K,zone5_mm,window_out_min_C,window_out_max_C,window_in_min_C,window_in_max_C,window_tension_MPa,slot_W,tube_in_W,t700_zone_s,conv_K,iterations,minutes
+c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750,1200,1.4,0,Ar,750,750,741.6,737.7,735.8,737.8,1.9,1.66,14,615.2,747,639.7,744.7,2.85,21.8,134.8,1.59,0.017,3000,13.7
+c3_01_Tf700_Q1200_r1.4_d0.00none_w0_p750,1200,1.4,0,Ar,750,700,691.6,687.7,686.2,687.9,1.6,1.43,14,577.7,697,598.5,694.8,2.56,18.36,117.3,0,0.012,2000,11.2
+c3_02_Tf800_Q1200_r1.4_d0.00none_w0_p750,1200,1.4,0,Ar,750,800,791.7,787.4,785.3,787.5,2.3,1.95,14,652.2,797.1,680.8,794.5,3.16,25.67,154.4,2.04,0.004,2000,13.3
