@@ -1,0 +1,105 @@
+{
+ "mesh": {
+  "nodes": 61006,
+  "elements": 35172,
+  "type": "C3D10",
+  "half_model": true,
+  "x_extent_mm": 60.0
+ },
+ "faces": {
+  "OUTER": 7044,
+  "INNER": 6634,
+  "SYM": 388,
+  "END": 236
+ },
+ "cases": {
+  "vacuum": {
+   "ccx_seconds": 33.8,
+   "max_displacement_um": 0.54,
+   "max_principal_MPa": 0.0,
+   "at_mm": [
+    41.7,
+    13.4,
+    -21.1
+   ],
+   "camera_field_max_MPa": 0.0,
+   "camera_field_at_mm": [
+    1.0,
+    21.2,
+    -7.5
+   ],
+   "slot_area_max_MPa": 0.0,
+   "slot_area_at_mm": [
+    1.0,
+    21.2,
+    -7.5
+   ],
+   "margin_design": 5090.42
+  },
+  "overpressure": {
+   "ccx_seconds": 33.3,
+   "max_displacement_um": 0.48,
+   "max_principal_MPa": 0.79,
+   "at_mm": [
+    -22.9,
+    20.3,
+    8.5
+   ],
+   "camera_field_max_MPa": 0.79,
+   "camera_field_at_mm": [
+    -5.4,
+    22.0,
+    -0.6
+   ],
+   "slot_area_max_MPa": 0.79,
+   "slot_area_at_mm": [
+    -10.7,
+    19.9,
+    -9.4
+   ],
+   "allowable_gauge_kPa_at_design": 861.9
+  },
+  "thermal": {
+   "ccx_seconds": 33.9,
+   "max_displacement_um": 47.55,
+   "max_principal_MPa": 2.45,
+   "at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
+   "camera_field_max_MPa": 2.45,
+   "camera_field_at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
+   "slot_area_max_MPa": 2.45,
+   "slot_area_at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ]
+  },
+  "thermal+vacuum": {
+   "max_principal_MPa": 2.44,
+   "at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
+   "camera_field_max_MPa": 2.44,
+   "camera_field_at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ],
+   "slot_area_max_MPa": 2.44,
+   "slot_area_at_mm": [
+    -0.3,
+    21.8,
+    -3.1
+   ]
+  }
+ }
+}

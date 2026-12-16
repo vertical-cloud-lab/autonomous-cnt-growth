@@ -7,3 +7,4 @@ stress/out/*.npz
 *.sta
 *.cvg
 __pycache__/
+imaging/out/still_*.npz
