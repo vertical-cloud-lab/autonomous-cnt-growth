@@ -174,6 +174,10 @@ pushed as `claude/v4-video-fixes`.
   digest for the uploaded asset. The table is in [`V5-HANDOFF.md`](V5-HANDOFF.md), "Release assets".
 - **check_all.py.** A full run on a clean checkout of 809b7f7 (CAD checks included) started at 22:58. Under this
   load its first CAD model check (growth) alone ran past 40 minutes. A run without the CAD checks on the working tree
-  (23:24): everything passes except three manifests that were already stale on `claude/video-v3`
+  (23:32): everything passes except three manifests that were already stale on `claude/video-v3`
   (`design/integrated/out`, `operations/out`, `proposal/strategy/out`: their sources changed there after the outputs
   were made; this branch changes none of those sources).
+- **00:45, hand-over.** Everything above is committed; the hand-off is [`V5-HANDOFF.md`](V5-HANDOFF.md). Every clip is
+  on the lab channel as unlisted (never with a notification) and on the pre-release `v5-handoff-clips-2026-12-15`
+  (16 MP4s, sha256 listed). `fab/machining/` has its own provenance manifest. Jobs left on the runner at hand-over:
+  only the full `check_all.py` run (CAD checks) on a clean checkout of 809b7f7.
