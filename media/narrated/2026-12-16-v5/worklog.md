@@ -44,4 +44,33 @@ Rob's cold-wall comment on v4 (2:14) and Sterling's seven notes, from the three 
 - **Lint of the narration** (cringe-filter, tutorial context): no errors; warnings on one "X is what" cleft
   (`supports_roll`), one "worse, not better" (`hf_coupons`), "in today's cell" twice, one 43-word sentence
   (`poc_tests`), and question lines that repeat earlier lines word for word. For the final.
+- **01:38 to 01:47, the Whisper round trip** (`small.en`, int8, beam 5) on all 113 beats: 227 of 3,822 words in
+  differing spans, nearly all number formats ("$50000" for "50 thousand dollars") and possessives. No word needed a
+  spoken form. Two flagged words were checked again with `medium.en`, which heard them right: "acetylene"
+  (small.en: "a settling") and "Noda's" ("notice"). Report: `out/complete/narration_check.md`.
+- **01:40 to 01:55, a second look at the sources, for the final.** Crossref's author lists for the three papers
+  behind the scatter line (Oliver 2013 in Rev. Sci. Instrum. and in ACS Nano, Li 2016) show all three are from A.
+  John Hart's group, and Li 2016's abstract (Semantic Scholar) compares the transfer arm with a sample left in the
+  furnace throughout. The complete cut's "another group's spread" at 6:38 was wrong. The final splits the line:
+  `c_loading` keeps the loading, and a new REAL card, `c_scatter`, shows both comparisons (CV 15 % in 26 automated
+  runs against 31 % in the group's separate 70-run manual study; standard deviation 0.04 mm with the arm against
+  0.17 mm left in the furnace), which also replaces the loading clip's 11 s hold. `factcheck.md` has the row.
+- **Child 3's hot-wall preheater overlay** (gmJlwYDGlGQ) had been fetched and listed in the description's sources
+  but not cut in. Its hand-off offers it "where v5 presents option C", so the final plays it as `c_gas` right after
+  option C's overview, 0 to 17.96 s (its picture changes at 6.0, 9.0, 12.5 and 15.4 s and fades to the option C
+  still at 18.0 s; the narration follows those changes). RISK-349 has the model at 750, 850 and 950 °C only, so the
+  over-cracking limit is now said as "850 degrees and above" (the complete cut's `hf_gas` said "above 750"), and
+  `hf_gas` now says how to read its curves instead of repeating the numbers.
+- **Lines a listener could mishear,** from the round trip: "Ours runs at 750" came back as "Hours runs", and the
+  first rewording, "fed in directly", came back as "fed indirectly", the opposite meaning; the final says "Our
+  preheater runs at 750" and "fed straight in". Six lines that read their figure's title aloud were reworded
+  (`cw_evidence`, `cw_preheat`, `preheater`, `poc_tests`, `poc_rule`, `chem_preheat`). Lint: 12 findings down to 3
+  (the length, a real "71 minutes in the model", and the opening's "This is").
+- **01:55 to 02:10, the final.** 20 beats voiced again: 2 new, 17 reworded, and 1 only renamed by the new beats
+  (Kokoro gave it the same length to the sample); each new or reworded one checked with Whisper. Cards against the planned
+  timeline: Rob's card points to 5:27, the chapter's start as the chapter list gives it. Build 115 beats, 26:13.
+  Flicker check: 64 events, all small, none failing. Frame checks: 78,681 frames at 1920 x 1080, audio and video
+  both 1,573.62 s, no black, blank or frozen frames. By-eye sheets: every frame whole. The description gives the
+  final's own times for each v4 note, and a line saying the final replaces the complete cut and why; trimmed to
+  4,772 characters. Uploaded unlisted at 02:10 UTC: `b2hv5sJhPR4`. Outputs in `out/final/`.
 
