@@ -227,6 +227,9 @@ For the build and the safety task:
 9. Option C's deck plate needs the cutout for G39's pump line that the CAD model adds. G39 then sits at the
    cross's low point, so anything that condenses before the trap collects on its seat: look at it at the
    first leak checks.
+10. The new GE and GW lines have no assembly steps yet: `design/growth/build/steps.json` covers G112 but none
+    of them. Write them with the assembly-instructions skill, replayed on [`cad/model_ends.py`](cad/model_ends.py),
+    before the first build.
 
 ## Files
 

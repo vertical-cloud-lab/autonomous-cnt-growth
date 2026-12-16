@@ -61,6 +61,11 @@ release notes).
   - EHS rules on dilution and the two residuals.
   - The safety task adds an air reservoir to V6.
   - Commissioning measures the wall settling time for water.
+- **Checks:** a full `check_all.py` run (09:49 to 10:42 UTC, while the CAD commits landed): 55 of 59 checks pass.
+  The four failures also fail on `claude/hot-vs-cold-wall`, and none comes from this work: growth assembly step 3
+  (the DAQ screws hit the DAQ) and three stale manifests (`design/integrated/out`, `operations/out`,
+  `proposal/strategy/out`; this work's BOM lines keep the first one stale). A rerun without CAD on the final tree:
+  49 pass and the same three manifests fail. The gas ends have no assembly steps yet (README open item 10).
 - **Time:** agent about 5.5 h (research, sizing, controls, records, CAD and media); person hands-on 0 h.
 
 ## 2026-12-15: agent run, issue 84 child 1, hot wall versus cold wall (two attempts; [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629553315))
