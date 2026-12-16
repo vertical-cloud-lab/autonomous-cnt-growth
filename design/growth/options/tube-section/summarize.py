@@ -34,7 +34,8 @@ def cht_table(tag="Tf750_Q1500_r1.4_poff") -> list[str]:
         c, w, g = d["coupon_top"], d["window"], d["gas"]
         conv = max(abs(v) for v in d["convergence"]["coupon_change_last_200_it_K"])
         fo, fi = w["camera_field_outer_C"], w["camera_field_inner_C"]
-        L.append(f"| {NAMES[s]} | {c['center_C']:.1f} | {c['range_K']:.2f} | {d['slot_loss_W']:.1f} | "
+        loss = "no slot" if d["slot_loss_W"] is None else f"{d['slot_loss_W']:.1f}"
+        L.append(f"| {NAMES[s]} | {c['center_C']:.1f} | {c['range_K']:.2f} | {loss} | "
                  f"{fo[0]:.0f} to {fo[1]:.0f} | {fi[0]:.0f} to {fi[1]:.0f} | {g['cross_section_mm2_at_coupon']:.0f} | "
                  f"{g['mean_axial_speed_mm_s_at_coupon']:.0f} | {g['residence_s_growth_zone']:.1f} | "
                  f"{g['volume_above_700C_L'] * 1e3:.0f} | {conv:.2f} |")

@@ -99,9 +99,11 @@ def far_dir(w: O.Wall, p: np.ndarray, d: np.ndarray) -> np.ndarray:
 
 
 def trace_rows(w: O.Wall, yf: float, zsub: np.ndarray, na: float, n_rays: int, theta_b: float | None,
-               chunk: int = 60000):
+               chunk: int = 60000, tilt: float = 0.0):
     """Per sub-row and ray: z where the ray crosses y = +-6.5 (forest faces) and y = +-7.5 (coupon faces), and
-    whether the backlight lights it (its direction behind the far wall within theta_b of the axis; None: all lit)."""
+    whether the backlight lights it (its direction behind the far wall within theta_b of the backlight's axis;
+    None: all lit). `tilt` (rad) turns the backlight's axis up in the vertical plane: a pointing error, or the
+    deviation (n - 1) x wedge of a far window whose faces are not parallel."""
     ux, uz = O.pupil(na, n_rays)
     k = len(ux)
     ZI = np.repeat(zsub, k)
@@ -116,7 +118,7 @@ def trace_rows(w: O.Wall, yf: float, zsub: np.ndarray, na: float, n_rays: int, t
             out[a:b, j] = O.at_depth(p, d, y)[1]
         if theta_b is not None:
             dd = far_dir(w, p, d)
-            lit[a:b] = np.hypot(dd[:, 0], dd[:, 2]) <= math.sin(theta_b)
+            lit[a:b] = np.hypot(dd[:, 0], dd[:, 2] - math.sin(tilt)) <= math.sin(theta_b)
     return out.reshape(len(zsub), k, 4), lit.reshape(len(zsub), k)
 
 
@@ -208,13 +210,14 @@ CASES = [  # (name, height h in mm, top shape)
 ]
 
 
-def run_wall(key: str, w: O.Wall, na: float, theta_b, n_rays: int, n_frames: int, tag: str) -> dict:
+def run_wall(key: str, w: O.Wall, na: float, theta_b, n_rays: int, n_frames: int, tag: str,
+             tilt: float = 0.0) -> dict:
     x, z, zsub = grids()
     kern = lsf(na, O.PX_UM / SUB)
     t0 = time.time()
     yf, _ = O.best_focus(w, Z_AXIS, 0.0, na, guess=1.0)
     need = band_rows(zsub)
-    tr, lit = trace_rows(w, yf, zsub[need], na, n_rays, theta_b)
+    tr, lit = trace_rows(w, yf, zsub[need], na, n_rays, theta_b, tilt=tilt)
     # reference: lit rays of an unobstructed pixel on the axis of a flat-walled section (so a round wall's
     # vignetting, if any, shows as a darker background)
     if theta_b is None:
@@ -279,22 +282,28 @@ def main() -> int:
     ap.add_argument("--round-window", type=Path, default=None)
     ap.add_argument("--dflat-window", type=Path, default=None)
     ap.add_argument("--only", default=None, help="comma-separated wall keys")
+    ap.add_argument("--backlight-tilt-mrad", type=float, default=0.0,
+                    help="backlight axis tilted up by this much (a pointing error or a far-window wedge)")
     a = ap.parse_args()
     na = O.NA[a.fnum]
     theta_b = None if a.backlight_deg is None else math.radians(a.backlight_deg)
     n_rays = a.rays or (300 if theta_b is None else 1200)
     tag = f"{a.fnum.replace('/', '')}_" + ("fill" if theta_b is None else f"bl{a.backlight_deg:g}deg")
+    tilt = a.backlight_tilt_mrad / 1000
+    if tilt:
+        tag += f"_tilt{a.backlight_tilt_mrad:g}mrad"
     walls = side_walls(a.round_window, a.dflat_window)
     if a.only:
         walls = {k: v for k, v in walls.items() if k in a.only.split(",")}
     OUT.mkdir(exist_ok=True)
     path = OUT / f"frames_{tag}.json"
     res = json.loads(path.read_text()) if path.exists() else {}
-    res.update(fnum=a.fnum, na=na, backlight_half_angle_deg=a.backlight_deg, frames_per_case=a.frames,
+    res.update(fnum=a.fnum, na=na, backlight_half_angle_deg=a.backlight_deg, backlight_tilt_mrad=a.backlight_tilt_mrad,
+               frames_per_case=a.frames,
                rays_per_bundle=n_rays + 1, assumptions=__doc__.split("Assumptions, stated where they matter: ")[1].strip())
     res.setdefault("walls", {})
     for key, w in walls.items():
-        r = run_wall(key, w, na, theta_b, n_rays, a.frames, tag)
+        r = run_wall(key, w, na, theta_b, n_rays, a.frames, tag, tilt=tilt)
         res["walls"][key] = r
         print(key, json.dumps({k: v for k, v in r.items() if k != "cases"}), flush=True)
         for cname, cv in r["cases"].items():

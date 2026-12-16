@@ -69,7 +69,10 @@ def window(case: Path, t: str):
     _, bf = read_field(case / t / "tube" / "T", n_cells(mesh))
     po, pi, out = [], [], {}
     for p in ("slot", "flat_out", "tube_to_gas"):
-        c, n, a = patch_geom(mesh, p)
+        try:
+            c, n, a = patch_geom(mesh, p)
+        except KeyError:   # the slot-free tube (the end-on view's gas field) has no slot and no flat
+            continue
         v = bf[p]
         v = np.full(len(a), v) if np.isscalar(v) else v
         sel = (c[:, 1] > 0.010) & (np.abs(c[:, 0]) < 0.035) & (np.abs(c[:, 2]) < 0.022)
@@ -85,7 +88,10 @@ def window(case: Path, t: str):
             out["slot_face"] = dict(min_C=round(float(v.min() - 273.15), 1), max_C=round(float(v.max() - 273.15), 1),
                                     mean_C=round(float(np.average(v, weights=a) - 273.15), 1),
                                     area_mm2=round(float(a.sum() * 1e6), 1))
-    po, pi = np.vstack(po), np.vstack(pi)
+    po = np.vstack(po) if po else np.empty((0, 3))
+    pi = np.vstack(pi) if pi else np.empty((0, 3))
+    if not len(po):   # no window: nothing in the side camera's field
+        return out, po, pi
     io = np.argmin(np.hypot(po[:, 0], po[:, 1] + 4e-3))
     ii = np.argmin(np.hypot(pi[:, 0], pi[:, 1] + 4e-3))
     infield = lambda q: (np.abs(q[:, 0]) < 7.1e-3) & (q[:, 1] > -9.3e-3) & (q[:, 1] < 1.3e-3)   # noqa: E731

@@ -39,9 +39,12 @@ borosilicate).
 
 ## Polished plates for a glassblower
 
-Esco Optics: 50.8 mm square G1 fused-quartz windows (60-40 scratch-dig, 2 waves per inch or better, +/-0.125 mm)
-at 27.72 USD (3.18 mm) and 30.03 USD (4.76 mm); S1-UV fused silica 79.70 USD. GM Quartz: 2 x 2 x 1/8 in.
-plate 13.31 USD. Robson: 50 mm polished disc, 3 mm, GBP 97.41. A NASA patent (US 4,614,428) fused
+Esco Optics: 50.8 mm square G1 fused-quartz windows (60-40 scratch-dig, 2 waves per inch or better, parallel
+within 10 arcmin, +/-0.125 mm) at 27.72 USD (3.18 mm) and 30.03 USD (4.76 mm); S1-UV fused silica 79.70 USD.
+TGP: 2 x 2 x 1/8 in. ground and polished plate 25.50 USD (flat within 0.00011 in. per inch, parallel within
+0.005 in.), from the shop that would also fuse it in. Edmund Optics #47-231: 50 x 50 x 4 mm Corning 7980, 1 wave,
+parallel within 5 arcmin, 135.00 USD, 20+ in stock. GM Quartz: 2 x 2 x 1/8 in. plate 13.31 USD (no flatness
+stated). Robson: 50 mm polished disc, 3 mm, GBP 97.41. One 2 in. plate yields both 40 x 22 mm windows. A NASA patent (US 4,614,428) fused
 polished silica windows to a tube by heating the tube wall, not the window, then re-polished and annealed.
 
 ## Sealing rectangular glass
@@ -63,9 +66,14 @@ to the section, with the existing O-ring compression flanges (inference).
   7-10 MPa at 4 mm and 4-6 MPa at 5 mm (clamped to simply supported long plate), against 0.7 MPa in
   the round 50 x 44 tube. Staying near 1,000 psi takes 4-5 mm walls at 50 mm, 4 mm at 40 mm.
 
-## Blocked or unreadable (please try another way)
+## Blocked or unreadable
 
-Cloudflare 403 on every technicalglass.com page (read through Wayback instead); 429 on mtixtl.com HTML
+**Second pass through the lab Pi's browser (2026-12-16, BYU network, no sign-ins):** TGP's live rectangular and
+square tubing pages match the Wayback prices; TGP's polished plates, Edmund #47-231 and one Alibaba listing were
+read (rows updated in `vendors.csv`). Made-in-China showed a Cloudflare "Verify you are human" check through the
+Pi too; the pass stopped there and did not solve it.
+
+First pass, from the runner: Cloudflare 403 on every technicalglass.com page (read through Wayback instead); 429 on mtixtl.com HTML
 (public product data worked); Momentive property pages now 404 (Wayback); allenscientificglass.com
 does not resolve; no website found for H. Baumbach & Co. Full URLs:
 

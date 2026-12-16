@@ -6,7 +6,7 @@
 | 3 rectangular, sharp corners | pending | | | | | | | | | |
 | 4 rounded rectangle (R12) | 734.5 | 2.27 | 21.6 | 613 to 640 | 637 to 663 | 1654 | 55 | 13.3 | 296 | 0.14 |
 | 5 square section fused in (PR 87) | 737.0 | 2.12 | 21.8 | 615 to 645 | 639 to 666 | 1745 | 53 | 11.2 | 280 | 0.08 |
-| round tube, no slots (end-on view's gas) | pending | | | | | | | | | |
+| round tube, no slots (end-on view's gas) | 752.1 | 1.86 | no slot | 741 to 746 | 739 to 746 | 1325 | 70 | 10.9 | 258 | 0.06 |
 <!-- /table:cht -->
 
 <!-- table:corners -->
@@ -57,10 +57,10 @@
 <!-- /table:chief -->
 
 <!-- table:endon -->
-Gas field: `ts_round_slots_Tf750_Q1500_r1.4_poff`.
+Gas field: `ts_round_noslot_Tf750_Q1500_r1.4_poff`.
 
 | Camera at | Edge shift at the coupon top, µm | Height error at 1 / 3 / 6 mm, µm | Shift range over the field, µm | Share from 100 to 250 mm from the coupon, µm |
 |---|---|---|---|---|
-| downstream end (+x) | -41 | -0.9 / -4.0 / -3.5 | 7 | -41 |
-| upstream end (-x) | -138 | -0.4 / 6.0 / 14.6 | 45 | -136 |
+| downstream end (+x) | -43 | -1.1 / -3.4 / -1.6 | 10 | -43 |
+| upstream end (-x) | -130 | -5.0 / -0.8 / 7.8 | 46 | -128 |
 <!-- /table:endon -->

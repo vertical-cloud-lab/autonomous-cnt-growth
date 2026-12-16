@@ -29,7 +29,7 @@ FADE = 0.6
 
 def end_card():
     fig = F.frame("Proposed: keep the tube round and fuse a polished flat window into each side",
-                  "SIMULATED and RENDER", "agent-proposed (DEC-380), not decided")
+                  "SIMULATED and RENDER", "agent-proposed (DEC-390), not decided")
     fig.text(0.035, 0.55, "Next: a glassblower's quote and a check of the windows' flatness", fontsize=F.TEXT,
              color=F.DARK, ha="left", va="center")
     fig.text(0.035, 0.40, "Issue 84 tube-section study, PR 92", fontsize=F.TEXT, color=F.GRAY, ha="left",
