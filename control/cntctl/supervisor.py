@@ -17,6 +17,7 @@ from typing import Callable
 import yaml
 
 from . import __version__, analysis
+from . import water as waterlib
 from .devices.base import DeviceError
 from .envelope import TUBE_STATION, Envelope
 from .faults import TABLE, Code, Fault
@@ -258,10 +259,15 @@ class Supervisor:
         for g in GASES:
             proc[f"{g}_sccm"] = {"dtype": "number", "source": dev(f"mfc-{g}")}
             proc[f"{g}_sp_sccm"] = {"dtype": "number", "source": "supervisor"}
-        for k in ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "supply_ok", "purge_supply_ok", "endcap_closed",
-                  "cooling_ok", "doors_closed", "watchdog_ok",
+        for k in ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "supply_ok", "purge_supply_ok", "tube_pressure_ok",
+                  "endcap_closed", "cooling_ok", "doors_closed", "watchdog_ok",
                   "latched_next", "heater_enable", "flammable_enable", "purge_open"):
             proc[k] = {"dtype": "boolean", "source": dev("io-node")}
+        if getattr(self.inst, "water", None) is not None:
+            proc["water_sp_ppm"] = {"dtype": "number", "source": "supervisor", "units": "[ppm]"}
+            proc["water_computed_ppm"] = {"dtype": "number", "source": dev("water-line"), "units": "[ppm]"}
+            proc["water_hygro_ppm"] = {"dtype": "number", "source": dev("water-line"), "units": "[ppm]"}
+            proc["saturator_T_C"] = {"dtype": "number", "source": dev("water-line")}
         r.declare("process", proc)
         r.declare("insitu", {"height_um": {"dtype": "number", "source": dev("height-sensor")}})
         r.declare("states", {k: {"dtype": "string", "source": "supervisor"} for k in ("from_state", "to_state", "reason")})
@@ -305,6 +311,9 @@ class Supervisor:
         self._purged_since_flam = 0.0
         self._dev_timer = {g: 0.0 for g in GASES}
         self._tc_timer = 0.0
+        self._water_sp = 0.0          # water line (issue 84): set point, time since set, time out of tolerance
+        self._water_since = 0.0
+        self._water_timer = 0.0
         self._req = (False, False, False)
         self._last = {}
 
@@ -334,7 +343,8 @@ class Supervisor:
         flows = {g: self._call(i.mfcs[g].read_flow_sccm, f"mfc-{g}") for g in GASES}
         ins = self._call(i.io.read_inputs, "io-node")
         outs = self._call(i.io.read_outputs, "io-node")
-        return {"T": T, "Tm": Tm, "p": p, "flows": flows, "in": ins, "out": outs}
+        wl = self._call(i.water.read, "water-line") if getattr(i, "water", None) is not None else None
+        return {"T": T, "Tm": Tm, "p": p, "flows": flows, "in": ins, "out": outs, "water": wl}
 
     def _tick(self) -> dict:
         self.inst.io.heartbeat()
@@ -359,7 +369,7 @@ class Supervisor:
         t = self._now()
         ins, outs = s["in"], s["out"]
         for key, code in (("estop_ok", Code.ESTOP), ("exhaust_ok", Code.EXHAUST_LOST), ("gas_ok", Code.GAS_ALARM),
-                          ("overtemp_ok", Code.OVERTEMP_TRIP)):
+                          ("overtemp_ok", Code.OVERTEMP_TRIP), ("tube_pressure_ok", Code.TUBE_PRESSURE_TRIP)):
             if not ins[key]:
                 raise Fault(code, f"{key} is false", t)
         if self.state in TUBE_CLOSED_STATES and not ins["endcap_closed"]:
@@ -379,6 +389,21 @@ class Supervisor:
         lo, hi = self.env.lim("tube.pressure_kPa_gauge")
         if s["p"].value > hi:
             raise Fault(Code.OVERPRESSURE, f"{s['p'].value:.2f} kPa gauge > {hi}", t)
+        if self.state in TUBE_CLOSED_STATES and s["p"].value < lo:
+            raise Fault(Code.UNDERPRESSURE, f"{s['p'].value:.2f} kPa gauge < {lo}", t)
+        if s.get("water") is not None:
+            self._water_since += TICK_S
+            lim = {k: float(self.env.v(f"water.{k}"))
+                   for k in ("saturator_tolerance_C", "hygrometer_factor", "hygrometer_offset_ppm")}
+            problem = waterlib.check(self._water_sp, s["water"], lim)
+            if problem and problem.startswith("hygrometer") and self._water_since < float(self.env.v("water.settle_s")):
+                problem = None            # the walls are still taking up water
+            if problem:
+                self._water_timer += TICK_S
+                if self._water_timer >= float(self.env.v("water.deviation_for_s")):
+                    raise Fault(Code.WATER_DEVIATION, problem, t)
+            else:
+                self._water_timer = 0.0
         for g in GASES:
             sp = self._sp[g]
             fs = float(self.env.lim(f"gases.{g}_sccm")[1])
@@ -416,6 +441,13 @@ class Supervisor:
             d[k] = bool(v)
         for k, v in s["out"].items():
             d[k] = bool(v)
+        if s.get("water") is not None:
+            wr = s["water"]
+            # sigmas: the computed water's 2 % (water_options.md W4), the hygrometer's +-2 to 3 C frost point
+            # (about 30 %), the saturator thermistor's 0.2 C
+            d.update(water_sp_ppm=self._water_sp, water_computed_ppm=wr["computed_ppm"],
+                     water_computed_ppm_sigma=0.02 * wr["computed_ppm"], water_hygro_ppm=wr["hygro_ppm"],
+                     water_hygro_ppm_sigma=0.3 * wr["hygro_ppm"], saturator_T_C=wr["t_sat_C"], saturator_T_C_sigma=0.2)
         self.rec.event("process", d)
 
     def _wait(self, seconds: float, until: Callable[[dict], bool] | None = None) -> bool:
@@ -447,6 +479,19 @@ class Supervisor:
             if val != self._sp[g]:
                 self._since_set[g] = 0.0
             self._sp[g] = val
+
+    def _set_water(self, st: dict, origin: str = "recipe") -> None:
+        """The step's water_ppm (0 when absent: VW1 and VW2 closed). Issue 84's water line."""
+        wl = getattr(self.inst, "water", None)
+        if wl is None:
+            return
+        ppm = float(st.get("water_ppm", 0.0))
+        self._command("water-line", "set_water_ppm", "water.ppm", ppm, "ppm", origin,
+                      lambda: wl.set_water_ppm(ppm))
+        if ppm != self._water_sp:
+            self._water_since = 0.0
+            self._water_timer = 0.0
+        self._water_sp = ppm
 
     # ---------------------------------------------------------------------------------------------
     # the recipe
@@ -487,6 +532,7 @@ class Supervisor:
         self._enter("purge", idx)
         self._request(False, False, True)
         self._set_gases(st["gases"])
+        self._set_water(st)
         target = float(st["until"]["tube_volumes"])
         flow = sum(st["gases"].values()) / 1000.0
         limit = 3.0 * target * float(self.env.v("tube.volume_L")) / max(flow, 1e-6) * 60.0 + 120.0
@@ -499,6 +545,7 @@ class Supervisor:
         sp, ramp = float(st["setpoint_C"]), float(st["ramp_C_per_min"])
         self._request(True, False, True)
         self._set_gases(st["gases"])
+        self._set_water(st)
         self._command("furnace", "set_ramp_C_per_min", "furnace.ramp_C_per_min", ramp, "Cel/min", "recipe",
                       lambda: self.inst.furnace.set_ramp_C_per_min(ramp))
         self._command("furnace", "set_setpoint_C", "furnace.setpoint_C", sp, "Cel", "recipe",
@@ -527,6 +574,7 @@ class Supervisor:
             raise Fault(Code.FLAMMABLE_PRECONDITION, f"cannot start {kind}: {missing} not met", self._now())
         self._request(True, flam, True)
         self._set_gases(st["gases"])
+        self._set_water(st)
         dur = float(st["duration_min"]) * 60.0
         t0 = self._now()
         adjustable = st.get("adjustable", {})
@@ -587,6 +635,7 @@ class Supervisor:
     def _step_cool(self, st, idx, nxt) -> None:
         self._enter("cool", idx)
         self._set_gases(st["gases"])
+        self._set_water(st)
         sp = float(st["setpoint_C"])
         self._command("furnace", "set_setpoint_C", "furnace.setpoint_C", sp, "Cel", "recipe",
                       lambda: self.inst.furnace.set_setpoint_C(sp))
@@ -639,6 +688,8 @@ class Supervisor:
                  ("hydrogen setpoint 0", lambda: self.inst.mfcs["h2"].set_flow_sccm(0.0)),
                  ("ethylene setpoint 0", lambda: self.inst.mfcs["c2h4"].set_flow_sccm(0.0)),
                  ("argon purge 1000 sccm", lambda: self.inst.mfcs["ar"].set_flow_sccm(1000.0)),
+                 ("water line closed", lambda: self.inst.water.set_water_ppm(0.0)
+                  if getattr(self.inst, "water", None) is not None else None),
                  ("furnace setpoint to ambient", lambda: self.inst.furnace.set_setpoint_C(25.0)),
                  ("robot stop where it is", self.inst.robot.stop),
                  ("indenter retract", self.inst.indenter.retract)]
@@ -651,6 +702,7 @@ class Supervisor:
                     self.rec.event("faults", {"code": "SS", "name": "SAFE_STOP_STEP", "message": f"{name}: {e}",
                                               "detected_by": "safe stop", "hardware_action": "-"})
         self._sp = {"ar": 1000.0, "h2": 0.0, "c2h4": 0.0}
+        self._water_sp = 0.0
         if self.state != S.SAFE_STOP:
             self.go(S.SAFE_STOP, f"{fault.code.value} {fault.code.name}")
         # keep recording for 30 s so the record shows what the hardware did after the stop

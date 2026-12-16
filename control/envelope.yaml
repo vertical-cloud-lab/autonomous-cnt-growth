@@ -36,7 +36,7 @@ furnace:
 
 tube:
   volume_L: {value: 1.66, source: "placeholder: 46 mm bore x 1.0 m quartz tube; measure the real tube (POC-A03)", approver: null}
-  pressure_kPa_gauge: {min: -2, max: 5, source: "placeholder: quartz tube near atmospheric; relief and bubbler set the hardware limit", approver: null}
+  pressure_kPa_gauge: {min: -1.0, max: 2.5, source: "design/growth/gas-ends/out/sizing.md S1 (issue 84, agent-proposed): at the exhaust cross the tube sits at 0.95 kPa while gas leaves through the 7 mbar check valve and 25 mm of oil, 1.00 kPa with every MFC at full scale; 2.5 means the outlet is restricted. Below the passive relief RV-1 (3.45 kPa, 0.5 psig), the pressure switch PS-1 in the safety chain (4.5 kPa) and the quartz tube's 20.7 kPa (MTI, 3 psig). -1.0: the tube is drawn below the room (F23)", approver: null}
 
 purge:
   min_tube_volumes: {value: 5, source: "well-mixed estimate: e^-5 leaves 0.7 % of the starting gas; dead ends purge more slowly; confirm with an exhaust O2 reading (POC-A03)", approver: null}
@@ -50,6 +50,19 @@ gases:
   flammable_steps: {value: [reduce, grow], source: "instrument-control skill: flammable gas only in the steps that need it, with every flammable_requires condition true", approver: null}
 
 flammable_requires: [purge_done, exhaust_ok, chain_closed, furnace_in_band, no_gas_alarm]
+
+water:
+  # The water line (issue 84; design/growth/gas-ends/water_options.md): argon through a saturator held at a set
+  # temperature, metered by MFC-W (50 sccm) and mixed in at the tube inlet; the hygrometer (G44) checks it at the
+  # exhaust cross. Water is a step's water_ppm, 0 when absent.
+  ppm: {min: 0, max: 300, source: "DEC-341's window, 0 to 300 ppm (PR 89); the line reaches 400 ppm at 1,700 sccm (water_options.md W3)", approver: null}
+  water_steps: {value: [reduce, grow], source: "agent-proposed: water only while the catalyst is reduced or grows", approver: null}
+  saturator_C: {min: 5, max: 15, source: "water_options.md W3: at least 5 C below the room, so no line downstream condenses", approver: null}
+  saturator_tolerance_C: {value: 1.0, source: "agent-proposed: 1 C is about 7 % in water", approver: null}
+  settle_s: {value: 600, source: "agent-proposed: 5 to 15 min for the walls to settle after a change (water_options.md W5); measure at commissioning", approver: null}
+  hygrometer_factor: {value: 2.0, source: "agent-proposed: the hygrometer reads within -25 to +38 % (water_options.md W4); twice that before F25", approver: null}
+  hygrometer_offset_ppm: {value: 20, source: "agent-proposed: room for the dry baseline's own uncertainty", approver: null}
+  deviation_for_s: {value: 60, source: "agent-proposed", approver: null}
 
 steps:
   grow_duration_min: {min: 0.5, max: 60, source: "placeholder", approver: null}

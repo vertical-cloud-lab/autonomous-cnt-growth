@@ -26,6 +26,7 @@ tube:                                  # option C (design/growth/options/cad/mod
   length_mm: 1010.0                    # x_in = -710 to x_out = +300
   hot_length_mm: 400.0                 # two 200 mm heated zones (MTI OTF-1200X-S, GC01)
   hot_C: 750.0                         # growth furnace set point at the window's center (DEC-341)
+  gas_volume_L: 1.99                    # inlet to the cross: sizing.py S4
   tee_cross_volume_L: 0.45             # KF50 tee (QF50-200-T) and KF40 6-way (QF40-150-6X) with the reducer, estimate
 
 pressure:
@@ -78,3 +79,75 @@ trap:                                  # tar and soot trap ahead of the flashbac
 
 cooldown:
   furnace_rate_C_per_min: 10.0         # initial natural cooling of an MTI OTF-1200X-S from 750 C, agent-proposed
+
+water:                                 # water addition (water_options.py); agent-proposed unless a source is named
+  required_ppm: [10, 200]              # issue 84: "a controlled 0 to 200 ppm"; 0 is the saturator closed
+  window_ppm_max: 300                  # DEC-341 (PR 89): water 0 to 300 ppm in the operating window
+  saturator_C: 10.0                    # held by a thermoelectric cold plate; at least 5 C below the room, so no line condenses
+  saturator_gauge_kPa: 1.5             # the tube's 0.95 kPa plus the side stream's fittings
+  cost_usd: [4000, 5100]               # sum of BOM lines GW01 to GW14 (updated from the BOM)
+  accuracy:
+    mfc_rdg_pct: 0.5                   # Alicat MC series: +-0.5 % of reading
+    mfc_fs_pct: 0.1                    #   plus +-0.1 % of full scale (growth BOM G24 to G28 spec, "within about 1 %")
+    process_mfc_pct: 0.8               # the H2 and C2H4 MFCs together, from the same spec
+    saturator_T_K: 0.2                 # uncalibrated thermistor; the controller holds tighter than this
+    saturator_p_kPa: 0.3               # from PT-1 plus the side stream's drop
+    saturation_pct: 1.0                # Kamphorst et al. 2026 (JVST A 44, 043411): near-complete saturation in a stainless
+                                       #   water bubbler across flows and fill levels
+  response:
+    wall_settle_min: [5, 15]           # 90 % at the coupon after a step: agent-proposed, to be measured at commissioning
+  options:
+    saturator:
+      name: "(a) Saturator on a split argon line at 10 C, metered by a 50 sccm MFC"
+      how: "argon bubbles through water at a set temperature and leaves saturated; the MFC sets how much joins the process gas"
+      range: "yes: 0.7 to 25 sccm of argon (1.4 to 49 % of full scale), and up to 400 ppm at 1,700 sccm"
+      accuracy: "about 2 % above 50 ppm, 8 % at 10 ppm (W4)"
+      response: "seconds to the mixing tee; 5 to 15 min with the walls (W5)"
+      cost: "4,000 to 5,100"
+      upkeep: "top up the water once a year or so; sweep the saturator with argon after a refill (dissolved O2)"
+      verdict: "chosen"
+    permeation:
+      name: "(b) Permeation tubes in an oven"
+      how: "water diffuses out through a polymer wall at a rate set by the oven's temperature"
+      range: "no: about 30,000 ng/min per device against the 273,000 needed, so 9 or 10 devices"
+      accuracy: "about 2 % per device once settled"
+      response: "1 to 2 h after an oven temperature change"
+      cost: "3,000 to 6,000 for the oven plus 500 to 1,000 a device (estimates; no public prices)"
+      upkeep: "devices run down; weigh them"
+      verdict: "rejected"
+    vapor_delivery:
+      name: "(c) Commercial vapor delivery (Bronkhorst liquid MFC and evaporator, LI-COR LI-610)"
+      how: "meter liquid water and evaporate it, or a dew-point generator"
+      range: "no: the smallest liquid MFC starts at 5 mg/h (61 ppm at 1,700 sccm); the LI-610 bottoms out near 6,000 ppm"
+      accuracy: "about 1 % of reading, in range"
+      response: "about a minute"
+      cost: "10,000 to 20,000 (estimate; quote only)"
+      upkeep: "degassed water supply"
+      verdict: "rejected"
+    cylinders:
+      name: "(d) Pre-blended moisture cylinders"
+      how: "a certified ppm of water in argon or helium, diluted by an MFC"
+      range: "no: blends found only to 100 ppm; about 170 ppm condenses at full cylinder pressure"
+      accuracy: "+-10 % certified, and it drifts as the cylinder empties"
+      response: "fast to the tee; the same walls"
+      cost: "300 to 800 a cylinder plus a moisture-service regulator (estimates)"
+      upkeep: "cylinder changes"
+      verdict: "rejected"
+    o2_hot_zone:
+      name: "(e) DEC-303: 1 % O2 in argon, burned with the hydrogen in the hot zone"
+      how: "O2 + 2 H2 -> 2 H2O in the preheat and growth zones"
+      range: "the flow, yes; the water, no: only 7 to 50 % of the oxygen reaches the coupon as water"
+      accuracy: "depends on the recipe and the temperatures (o2_water.md)"
+      response: "fast"
+      cost: "0 (G28 and G62 are in the BOM)"
+      upkeep: "a cylinder"
+      verdict: "rejected for option C"
+    o2_deoxo:
+      name: "(f) The same O2 into the hydrogen line, through a room-temperature deoxo catalyst (Matheson 64-1008)"
+      how: "a palladium catalyst turns O2 + 2 H2 into water before the gas meets the ethylene"
+      range: "on paper: 0.5 to 17 sccm of the 1 % mix on G28"
+      accuracy: "unknown: no published conversion at ppm levels"
+      response: "unknown; slow if the alumina support holds water"
+      cost: "about 900 (plus G28 and G62)"
+      upkeep: "catalyst life"
+      verdict: "bench test only"

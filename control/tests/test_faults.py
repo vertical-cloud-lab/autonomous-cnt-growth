@@ -15,6 +15,7 @@ INJECTED = {
     Code.DEVICE_COMM_LOST: ("comm_lost", "GROW", 30), Code.HEIGHT_SIGNAL_LOST: ("height_lost", "GROW", 30),
     Code.ROBOT_STOP: ("robot_stop", "SAFE_TO_OPEN", 0), Code.INDENTER_OVERLOAD: ("indenter_overload", "MEASURE", 0),
     Code.STEP_TIMEOUT: ("heater_weak", "HEAT", 0), Code.TOO_HOT_TO_OPEN: ("reheat", "SAFE_TO_OPEN", 0),
+    Code.UNDERPRESSURE: ("underpressure", "PURGE", 30), Code.TUBE_PRESSURE_TRIP: ("outlets_blocked", "PURGE", 30),
 }
 
 
@@ -22,7 +23,9 @@ def assert_safe(sup, res, code):
     assert res.exit_code in (1, 3) and res.final_state == "STOPPED", (res.status, res.fault)
     assert res.fault["code"] == code.value, res.fault
     w = sup.inst.world
-    assert not w.outputs["flammable_enable"] and not w.outputs["heater_enable"] and w.outputs["purge_open"]
+    assert not w.outputs["flammable_enable"] and not w.outputs["heater_enable"]
+    # PS-1 (F24) is the one trip that stops the purge: both outlets are blocked (design/growth/gas-ends)
+    assert w.outputs["purge_open"] is (code is not Code.TUBE_PRESSURE_TRIP)
     assert w.flow["h2"] < 1.0 and w.flow["c2h4"] < 1.0
     faults = streams(read_documents(res.run_dir))["faults"][1]
     assert faults[0]["data"]["code"] == code.value
@@ -50,6 +53,11 @@ def test_fault(make_sup, recipe, env, code, monkeypatch):
         sup = make_sup()
         monkeypatch.setattr(sup.inst.balance, "read_mass_mg", lambda: 1 / 0)
         res = sup.submit(recipe, attended_by=PERSON)
+    elif code is Code.WATER_DEVIATION:
+        # the saturator's cooler fails during growth with 100 ppm of water asked for
+        sup = make_sup(fault_plan=[("cooler_failed", "GROW", 0)])
+        wet = edited(recipe, lambda r: (step(r, "reduce").update(water_ppm=100), step(r, "grow").update(water_ppm=100)))
+        res = sup.submit(wet, attended_by=PERSON)
     elif code is Code.OPERATOR_STOP:
         sup = make_sup()
         sup.inst.world.at(3600.0, lambda w: sup.stop_now("person:sim-operator"))
