@@ -35,7 +35,7 @@ release notes).
     mesh, 757k nodes) overran the runner's memory and was stopped; a 1 mm corner mesh agrees with the slice.
   - Maxima are now taken within the fine mesh (|x| <= 40 mm): the rounded rectangle's 4.35 MPa vacuum peak sat
     in the coarse mesh at x = 44 mm; the fine mesh and the slice give 3.8 MPa. No other section's peak moved.
-  - The section barely moves the coupon (734.5 to 737.6 C at 750 C); the slots cost about 14.5 K against the
+  - The section barely moves the coupon (733.1 to 737.6 C at 750 C); the slots cost about 14.5 K against the
     slot-free tube (752.1 C).
   - Across PR 89's operating window the inset windows hold the coupon 12.3 to 14.5 K below the furnace with 2.5
     to 2.9 K across it, and vacuum plus heat stays at 4.71 to 4.77 MPa (margin 1.43).

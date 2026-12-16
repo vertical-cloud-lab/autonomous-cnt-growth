@@ -238,8 +238,8 @@ mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints and 3.95 MPa mid-win
 
 **The rectangle's corners** ([`stress/corner_slice.py`](stress/corner_slice.py)). A 3D model of the fully
 rectangular tube needs 0.5 mm elements along its whole corner to resolve the 0.5 mm inside radius: 757k nodes,
-more than the runner's 16 GB could solve. Away from its ends a long section is in plane strain, so a 0.3 mm slice
-of one quarter, held axially on both faces, gives the stress of an infinitely long section; a real one, stiffened
+more than the runner's 16 GB could solve. Away from its ends a long section is in plane strain. A 0.3 mm slice of
+one quarter, held axially on both faces, gives the stress of an infinitely long section, and a real one, stiffened
 by its ends, carries less. The peak settles by 0.4 mm corner elements and stays put down to 0.05 mm. The rounded
 rectangle, solved both ways, checks the slice: 3.76 MPa at the corner against 3.83 MPa at mid-length in 3D, and
 3.49 MPa mid-flat in both.
@@ -257,8 +257,8 @@ The tight inside radius is not where a rectangle fails: it sits in compression (
 strength over 1.1 GPa in [TGP's property table](https://web.archive.org/web/20191213004822/https://www.technicalglass.com/technical_properties.html)). The largest tension is on the outside, just onto the flat from where the
 3.5 mm outer radius begins: 7.83 MPa at a 3 mm wall, a 0.87 margin. A clamped beam with the 47 mm centerline span
 gives the same number at that point (8.7 MPa of bending less the wall's 0.8 MPa of hoop compression). The
-clamped-plate check's 10.9 MPa is higher because it puts the corner's moment on a 3 mm section, where the glass
-at the corner is several times thicker. A 4 mm wall halves the peak (3.55 MPa, margin 1.92). Pressure inside
+clamped-plate check's 10.9 MPa is higher because it applies the moment at the corner's center to a 3 mm section,
+but the glass there is several times thicker. A 4 mm wall halves the peak (3.55 MPa, margin 1.92). Pressure inside
 turns the tight radius into the weak spot: 27.4 MPa at 1 bar, so a 3 mm rectangle tolerates 25 kPa of
 overpressure at the design stress. The 0.5 psig reliefs (3.4 kPa) stay well inside that.
 The 3D model with 1 mm corner elements (285k nodes) agrees at mid-length: 7.78 MPa under vacuum where the flat
