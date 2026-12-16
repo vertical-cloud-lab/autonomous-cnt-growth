@@ -1,0 +1,5907 @@
+{
+ "meta": {
+  "method": "Downstream of option C's growth zone: where the tars, PAHs and water condense or deposit as the exhaust cools,",
+  "growth_step_s": 600.0,
+  "freeze_C": 450.0,
+  "vapor_pressure_sources": "(solid below the melting point, the relevant phase at these dew points), Clausius-Clapeyron through\none anchor, each with its source:\n- water: ice, Murphy and Koop 2005 (Q. J. R. Meteorol. Soc. 131, 1539), and liquid above 0 C (Buck 1981);\n- benzene: solid below its triple point (278.7 K, 4.79 kPa; NIST WebBook) with a sublimation enthalpy of 44.4 kJ/mol;\n  liquid above it (NIST WebBook's Antoine fit);\n- naphthalene: 10.5 Pa at 298.15 K and 72.5 kJ/mol (NIST WebBook phase-change data: Ambrose et al. 1975, de Kruif\n  et al. 1981; the literature's 298 K values run 10.4 to 11 Pa);\n- acenaphthylene (A2R5): no checked value here; fluorene's curve (6.61e-2 Pa, 87.1 kJ/mol) stands in, which puts its\n  dew point too high if anything (acenaphthylene is the more volatile);\n- phenanthrene: 1.97e-2 Pa at 298.15 K, 94.9 kJ/mol; pyrene: 5.37e-4 Pa, 97.8 kJ/mol (Fu and Suuberg 2012, Environ.\n  Toxicol. Chem. 31, 486, doi:10.1002/etc.1709, Table 4's literature values for the parent PAHs).",
+  "path_as_modeled": [
+   {
+    "part": "KF50 coupling and tee",
+    "D": 0.0475,
+    "L": 0.15,
+    "T_C": 25.0
+   },
+   {
+    "part": "KF40 cross and reducer",
+    "D": 0.0348,
+    "L": 0.13,
+    "T_C": 25.0
+   },
+   {
+    "part": "KF25 bellows",
+    "D": 0.0254,
+    "L": 0.61,
+    "T_C": 25.0
+   },
+   {
+    "part": "line to the bubbler (assumed)",
+    "D": 0.01,
+    "L": 2.0,
+    "T_C": 25.0
+   }
+  ],
+  "water_frost_point_C": {
+   "10 ppm": -60.48271957627139,
+   "50 ppm": -47.94284745488284,
+   "100 ppm": -42.0773340982513,
+   "200 ppm": -35.899131897821974,
+   "300 ppm": -32.12979926836363
+  }
+ },
+ "cases": {
+  "preheat off": {
+   "history": "pre_off_Q1300",
+   "Q_sccm": 1300.0,
+   "ppm": {
+    "coupon": {
+     "abf": {
+      "A1": 0.0038061631640124165,
+      "A2": 3.862354603467097e-12,
+      "A2R5": 1.4506121588100212e-19,
+      "A3": 1.2615102643526905e-20,
+      "A4": 1.8931732137742807e-28,
+      "P2": 6.46075900854782e-15,
+      "A1C2H": 1.0925945891975612e-09,
+      "A1C2H3": 3.624711717832407e-06,
+      "C2H2": 20.249612131190208,
+      "C2H4": 574358.2168632316,
+      "CH4": 41.08136931472312
+     },
+     "creck": {
+      "C6H6": 19.06693271922446,
+      "C10H8": 0.07029722234521033,
+      "C5H6": 283.05635057536983,
+      "C2H2": 385.2796674203543,
+      "C2H4": 559458.6448650094,
+      "CH4": 1841.2850701032826,
+      "C2H6": 28000.49050941813
+     }
+    },
+    "outlet": {
+     "abf": {
+      "A1": 126.43509006228065,
+      "A2": 0.004390616249756011,
+      "A2R5": 4.931012593757704e-07,
+      "A3": 4.5485827363135996e-07,
+      "A4": 1.9552604091925073e-11,
+      "P2": 0.0003404137212442542,
+      "A1C2H": 0.02360241417721094,
+      "A1C2H3": 5.222940299979931,
+      "C2H2": 1039.993736545863,
+      "C2H4": 419414.80376365234,
+      "CH4": 8213.631941785769
+     },
+     "creck": {
+      "C6H6": 1064.4890078017036,
+      "C10H8": 53.5290109679418,
+      "C5H6": 3751.955642210116,
+      "C2H2": 791.6278468176779,
+      "C2H4": 479494.5789752532,
+      "CH4": 23367.63235879634,
+      "C2H6": 109754.23326184392
+     }
+    }
+   },
+   "variants": {
+    "as drawn (no heating, no trap)": {
+     "case": "preheat off",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {},
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.0578000090119151e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.105254794861706e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.105254794861706e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.38268970595939e-24
+       },
+       "creck": {
+        "ppm_entering": 7.812163798434019e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 8.162631331918413e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 8.162631331918413e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.4982157153615317e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 126.35230750875017,
+        "dew_point_C": -60.27589415078165,
+        "mg_per_run_entering": 5.724194608112818,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 5.724194608112818,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0010099426908981907
+       },
+       "creck": {
+        "ppm_entering": 1064.143212623967,
+        "dew_point_C": -40.51521726102021,
+        "mg_per_run_entering": 48.20935177254379,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 48.20935177254379,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.008505769944755995
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.004388390071405626,
+        "dew_point_C": -51.362462918556844,
+        "mg_per_run_entering": 0.00032622420612854084,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00032622420612854084,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.234796418906333e-05
+       },
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 18.404183936246,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.9750203105893216,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.51600713436117
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 4.92821316423978e-07,
+        "dew_point_C": -60.3659126061591,
+        "mg_per_run_entering": 4.3501093724837705e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3501093724837705e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 7.55448107211168e-07
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 4.54636911014758e-07,
+        "dew_point_C": -50.43332953343901,
+        "mg_per_run_entering": 4.6996993297236773e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.6996993297236773e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.3383799496735525e-06
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.954270137873352e-11,
+        "dew_point_C": -73.3444026057029,
+        "mg_per_run_entering": 2.292438539179326e-12,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.292438539179326e-12,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.6874566428307505e-09
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 76.26753160985209,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 2.214007855051175,
+         "KF50 coupling and tee": 0.8749198871769369,
+         "KF40 cross and reducer": 0.37103069780619835,
+         "KF25 bellows": 0.4563693960785811,
+         "line to the bubbler (assumed)": 0.04421564107209254
+        },
+        "mg_per_run_passing": 0.014476833404338281,
+        "deposit_x_mm_10_50_90": [
+         315.8266888610125,
+         413.03852859121565,
+         774.0663540145255
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.018280353774070307,
+        "max_core_supersaturation": 63.634890067243525
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 115.91841461120134,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 2.6480738154278556,
+         "KF50 coupling and tee": 0.6387796347992576,
+         "KF40 cross and reducer": 0.2841790296726191,
+         "KF25 bellows": 0.36512158245819,
+         "line to the bubbler (assumed)": 0.0384466565139873
+        },
+        "mg_per_run_passing": 0.00041959171741105876,
+        "deposit_x_mm_10_50_90": [
+         271.662310107785,
+         357.3907882250257,
+         721.302251565536
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.02494480308209323,
+        "max_core_supersaturation": 1791.277784675234
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet end and tee held at 150 C": {
+     "case": "preheat off",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.0578000090119151e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.105254794861706e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.105254794861706e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.38268970595939e-24
+       },
+       "creck": {
+        "ppm_entering": 7.812163798434019e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 8.162631331918413e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 8.162631331918413e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.4982157153615317e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 126.35230750875017,
+        "dew_point_C": -60.27589415078165,
+        "mg_per_run_entering": 5.724194608112818,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 5.724194608112818,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0010099426908981907
+       },
+       "creck": {
+        "ppm_entering": 1064.143212623967,
+        "dew_point_C": -40.51521726102021,
+        "mg_per_run_entering": 48.20935177254379,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 48.20935177254379,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.008505769944755995
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.004388390071405626,
+        "dew_point_C": -51.362462918556844,
+        "mg_per_run_entering": 0.00032622420612854084,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00032622420612854084,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.234796418906333e-05
+       },
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 18.404183936246,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.9750203105893216,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.51600713436117
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 4.92821316423978e-07,
+        "dew_point_C": -60.3659126061591,
+        "mg_per_run_entering": 4.3501093724837705e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3501093724837705e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 7.55448107211168e-07
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 4.54636911014758e-07,
+        "dew_point_C": -50.43332953343901,
+        "mg_per_run_entering": 4.6996993297236773e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.6996993297236773e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.3383799496735525e-06
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.954270137873352e-11,
+        "dew_point_C": -73.3444026057029,
+        "mg_per_run_entering": 2.292438539179326e-12,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.292438539179326e-12,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.6874566428307505e-09
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 76.26753160985209,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 2.439332985058158,
+         "KF25 bellows": 1.4076847689585845,
+         "line to the bubbler (assumed)": 0.11349172776109218
+        },
+        "mg_per_run_passing": 0.014510828811485967,
+        "deposit_x_mm_10_50_90": [
+         594.386054000137,
+         668.777708352618,
+         1018.1402755294781
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.05369835351467272,
+        "max_core_supersaturation": 71.44262333735873
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 115.91841461120134,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 2.4203038902617444,
+         "KF25 bellows": 1.430495767789845,
+         "line to the bubbler (assumed)": 0.1237490220307435
+        },
+        "mg_per_run_passing": 0.0004716305069869502,
+        "deposit_x_mm_10_50_90": [
+         594.5041389532912,
+         670.9753356798027,
+         1030.5967021283236
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.05301148481093331,
+        "max_core_supersaturation": 2645.3985060108657
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a 10 C water-cooled trap": {
+     "case": "preheat off",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: water-cooled coil at 10 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": 10.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.0578000090119151e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.105254794861706e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.105254794861706e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 8.72913614715946e-24
+       },
+       "creck": {
+        "ppm_entering": 7.812163798434019e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 8.162631331918413e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 8.162631331918413e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 6.446723465633173e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 126.35230750875017,
+        "dew_point_C": -60.27589415078165,
+        "mg_per_run_entering": 5.724194608112818,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 5.724194608112818,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0021132705276787436
+       },
+       "creck": {
+        "ppm_entering": 1064.143212623967,
+        "dew_point_C": -40.51521726102021,
+        "mg_per_run_entering": 48.20935177254379,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 48.20935177254379,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0177980326027039
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.004388390071405626,
+        "dew_point_C": -51.362462918556844,
+        "mg_per_run_entering": 0.00032622420612854084,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00032622420612854084,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00019938737296655896
+       },
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 18.404183936246,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 2.3186972674826043,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.6563230431067166,
+        "deposit_x_mm_10_50_90": [
+         596.7180136470796,
+         686.3559751703546,
+         1003.2578143879156
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.08108153932269582,
+        "max_core_supersaturation": 1.3112853818829142
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 4.92821316423978e-07,
+        "dew_point_C": -60.3659126061591,
+        "mg_per_run_entering": 4.3501093724837705e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3501093724837705e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.859268136120717e-06
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 4.54636911014758e-07,
+        "dew_point_C": -50.43332953343901,
+        "mg_per_run_entering": 4.6996993297236773e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.6996993297236773e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.7769381467573067e-05
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.954270137873352e-11,
+        "dew_point_C": -73.3444026057029,
+        "mg_per_run_entering": 2.292438539179326e-12,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.292438539179326e-12,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.981252491780015e-08
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 76.26753160985209,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 3.9253941206406893,
+         "KF40 cross and reducer": 0.013966206230777444,
+         "KF25 bellows": 0.019125929689242382,
+         "line to the bubbler (assumed)": 0.0020797636503285246
+        },
+        "mg_per_run_passing": 0.014454290378282874,
+        "deposit_x_mm_10_50_90": [
+         594.5202282083286,
+         671.2433863897984,
+         1027.9497521860264
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.18343259133747294,
+        "max_core_supersaturation": 534.0088569663131
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 115.91841461120134,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 3.9218285598674876,
+         "KF40 cross and reducer": 0.02042018855982337,
+         "KF25 bellows": 0.02898990745632501,
+         "line to the bubbler (assumed)": 0.0033852615682358035
+        },
+        "mg_per_run_passing": 0.00039639313744942113,
+        "deposit_x_mm_10_50_90": [
+         594.6718952751179,
+         674.1768852863105,
+         1047.8571925481656
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.1803234701299189,
+        "max_core_supersaturation": 21206.591727704083
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a -40 C cold trap": {
+     "case": "preheat off",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: cold coil at -40 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": -40.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.0578000090119151e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.105254794861706e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.105254794861706e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 8.344693077202163e-22
+       },
+       "creck": {
+        "ppm_entering": 7.812163798434019e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 8.162631331918413e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 8.162631331918413e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 6.162800965340832e-23
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 126.35230750875017,
+        "dew_point_C": -60.27589415078165,
+        "mg_per_run_entering": 5.724194608112818,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 5.724194608112818,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.11286340598113005
+       },
+       "creck": {
+        "ppm_entering": 1064.143212623967,
+        "dew_point_C": -40.51521726102021,
+        "mg_per_run_entering": 48.20935177254379,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 48.20935177254379,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.9505392485224331
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.004388390071405626,
+        "dew_point_C": -51.362462918556844,
+        "mg_per_run_entering": 0.00032622420612854084,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00032622420612854084,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.14718921491925477
+       },
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 18.404183936246,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 3.9216166471209313,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.05340366346839131,
+        "deposit_x_mm_10_50_90": [
+         594.4826594600166,
+         670.9667691293797,
+         1015.6641801486185
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.182655537133453,
+        "max_core_supersaturation": 431.4685429547187
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 4.92821316423978e-07,
+        "dew_point_C": -60.3659126061591,
+        "mg_per_run_entering": 4.3501093724837705e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3501093724837705e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.013562538290271473
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 4.54636911014758e-07,
+        "dew_point_C": -50.43332953343901,
+        "mg_per_run_entering": 4.6996993297236773e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.6996993297236773e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.10092966966899045
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.954270137873352e-11,
+        "dew_point_C": -73.3444026057029,
+        "mg_per_run_entering": 2.292438539179326e-12,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.292438539179326e-12,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0002205324153153425
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 76.26753160985209,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 3.8957929847642423,
+         "KF40 cross and reducer": 0.026046284918532083,
+         "KF25 bellows": 0.03492930858982386,
+         "line to the bubbler (assumed)": 0.0037964474333239667
+        },
+        "mg_per_run_passing": 0.014455284883398693,
+        "deposit_x_mm_10_50_90": [
+         595.1325393462605,
+         683.6588828042636,
+         1095.1487895476591
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.16923708899254689,
+        "max_core_supersaturation": 3036906.2371037877
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 53.47224190271312,
+        "dew_point_C": 115.91841461120134,
+        "mg_per_run_entering": 3.9750203105893216,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 3.8880248291160093,
+         "KF40 cross and reducer": 0.03369170964988291,
+         "KF25 bellows": 0.04737446419941879,
+         "line to the bubbler (assumed)": 0.00553138146624194
+        },
+        "mg_per_run_passing": 0.00039792615776699456,
+        "deposit_x_mm_10_50_90": [
+         595.3024426563725,
+         687.1556146002115,
+         1119.3774869940878
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.1662365508564862,
+        "max_core_supersaturation": 157405407.3917504
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    }
+   },
+   "downstream_profile": {
+    "x_mm": [
+     -7.499999999999341,
+     -2.499999999999336,
+     2.5000000000006684,
+     7.500000000000673,
+     12.500000000000677,
+     17.500000000000682,
+     22.500000000000686,
+     27.50000000000069,
+     32.500000000000696,
+     37.500000000000696,
+     42.5000000000007,
+     47.50000000000071,
+     52.50000000000071,
+     57.50000000000072,
+     62.500000000000725,
+     67.50000000000072,
+     72.50000000000072,
+     77.50000000000074,
+     82.50000000000074,
+     87.50000000000074,
+     92.50000000000075,
+     97.50000000000075,
+     102.50000000000075,
+     107.50000000000077,
+     112.50000000000077,
+     117.50000000000077,
+     122.50000000000078,
+     127.50000000000078,
+     132.5000000000008,
+     137.5000000000008,
+     142.5000000000008,
+     147.5000000000008,
+     152.5000000000008,
+     157.5000000000008,
+     162.50000000000082,
+     167.50000000000082,
+     172.50000000000082,
+     177.50000000000082,
+     182.50000000000082,
+     187.50000000000082,
+     192.50000000000082,
+     197.50000000000085,
+     202.5000000000008,
+     207.5000000000008,
+     212.5000000000009,
+     217.5000000000009,
+     222.5000000000008,
+     227.50000000000082,
+     232.50000000000094,
+     237.50000000000094,
+     242.50000000000082,
+     247.50000000000082,
+     252.50000000000094,
+     257.50000000000097,
+     262.50000000000085,
+     267.50000000000085,
+     272.50000000000097,
+     277.50000000000097,
+     282.50000000000085,
+     287.50000000000085,
+     292.50000000000097,
+     297.50000000000097,
+     302.50000000000085,
+     307.5000000000009,
+     312.500000000001,
+     317.500000000001,
+     322.5000000000009,
+     327.5000000000009,
+     332.500000000001,
+     337.500000000001,
+     342.5000000000009,
+     347.5000000000009,
+     352.500000000001,
+     357.500000000001,
+     362.5000000000009,
+     367.5000000000009,
+     372.5000000000011,
+     377.5000000000011,
+     382.50000000000097,
+     387.50000000000097,
+     392.5000000000011,
+     397.5000000000011,
+     402.50000000000097,
+     407.50000000000097,
+     412.5000000000011,
+     417.5000000000011,
+     422.50000000000097,
+     427.50000000000097,
+     432.5000000000011,
+     437.50000000000114
+    ],
+    "gas_C": [
+     737.8126060912856,
+     739.1051571727816,
+     740.1966712094103,
+     741.1117233685571,
+     741.8708341311518,
+     742.4909607502182,
+     742.9859026224666,
+     743.3666282404416,
+     743.641529731556,
+     743.8166091949792,
+     743.895599105958,
+     743.8800169257171,
+     743.7691516324634,
+     743.5599769023289,
+     743.2469812689949,
+     742.8218970485797,
+     742.2732885358979,
+     741.5858894854267,
+     740.7394325674721,
+     739.7061716240178,
+     738.4447480059763,
+     736.8837159202948,
+     734.8756534113355,
+     732.1129562427797,
+     728.1648608671027,
+     722.6152770613909,
+     715.1326329223403,
+     705.4944950393742,
+     693.5928184501851,
+     679.4298510666173,
+     663.1074822731667,
+     644.8118992306344,
+     624.794674938273,
+     603.351991660104,
+     580.8033708884723,
+     557.4725866629851,
+     533.6721527616384,
+     509.6898895618797,
+     485.7802841288949,
+     462.1615058941412,
+     439.01421060975247,
+     416.4823448978193,
+     394.6758754377222,
+     373.67335145648883,
+     353.5227691889671,
+     334.2390252164374,
+     315.7958618016529,
+     298.2226099501039,
+     281.58877173936264,
+     265.9037834855077,
+     251.1463925278307,
+     237.28081003494253,
+     224.2634612841277,
+     212.04840317204048,
+     200.5895156548679,
+     189.84163312555552,
+     179.76165012624244,
+     170.30820987714134,
+     161.44244574652203,
+     153.12748082171578,
+     145.32848445677195,
+     138.01303252294036,
+     131.15054039944084,
+     124.71216804099038,
+     118.67098672660916,
+     113.00184331271191,
+     107.68111993091895,
+     102.68658425114813,
+     97.99744205948167,
+     93.59431856857805,
+     89.45906120232769,
+     85.57466789205779,
+     81.92521524773105,
+     78.4957505455659,
+     75.27228607862452,
+     72.24177891490933,
+     69.39202031009143,
+     66.71158968235244,
+     64.18981545559626,
+     61.816745049052656,
+     59.583127302821765,
+     57.48041215684384,
+     55.50077463500679,
+     53.6371612500194,
+     51.88341087532069,
+     50.23444467338129,
+     48.68652787359582,
+     47.23768170775713,
+     45.888285225946106,
+     44.64193368322492
+    ],
+    "wall_C": [
+     745.0097177287224,
+     745.1974984421832,
+     745.3228747837742,
+     745.3878183028231,
+     745.3931134348036,
+     745.3383532854891,
+     745.2219010928053,
+     745.0408144645196,
+     744.7907277122627,
+     744.4656855258163,
+     744.0579187246311,
+     743.5575496859457,
+     742.9522107733796,
+     742.226552035227,
+     741.3615991406584,
+     740.3338813591971,
+     739.1141277619657,
+     737.6649637254952,
+     735.9359491482758,
+     733.8510921411136,
+     731.2746919221805,
+     727.9148363477049,
+     723.048971383396,
+     715.2575264672844,
+     703.8872804744099,
+     688.8100994856405,
+     670.1575424508761,
+     648.2207370064374,
+     623.4050113118611,
+     596.2009662037918,
+     567.1585404548484,
+     536.859602983357,
+     505.88821348880424,
+     474.79907410776957,
+     444.0948922202375,
+     414.2045264822839,
+     385.46849123073184,
+     358.13456638475157,
+     332.3630608214687,
+     308.23897808877496,
+     285.78716325803566,
+     264.986065269542,
+     245.77573186558618,
+     228.0559716914222,
+     211.67041478150213,
+     196.37094027044367,
+     181.75419643458497,
+     169.10405608660233,
+     157.90227693976277,
+     147.8328177398147,
+     138.69315461937646,
+     130.3458621590816,
+     122.69181104122356,
+     115.65509916548086,
+     109.174578189974,
+     103.1988339112612,
+     97.68339302323886,
+     92.58889934257996,
+     87.88006382385208,
+     83.52500894349379,
+     79.49465925379093,
+     75.76250843430142,
+     72.30435505532654,
+     69.09801011704536,
+     66.12312517934475,
+     63.361088615611436,
+     60.79486874211614,
+     58.408859121693524,
+     56.18869587735588,
+     54.12123365018118,
+     52.19443382960378,
+     50.39726569703561,
+     48.71961925758137,
+     47.152226178864396,
+     45.68654342360537,
+     44.31476388630756,
+     43.02977437266725,
+     41.82513546609175,
+     40.69508971228072,
+     39.63460839463386,
+     38.639492538936395,
+     37.70655131902083,
+     36.833891498281616,
+     36.02136573904937,
+     35.27122572104105,
+     34.58913095138479,
+     33.98556914448494,
+     33.47785589052506,
+     33.09290429573713,
+     32.87101109795793
+    ]
+   }
+  },
+  "2 in. preheat, 200 mm, 750 C (PR 87's setting)": {
+   "history": "pre_D50_L200_T750_Q1300",
+   "Q_sccm": 1300.0,
+   "ppm": {
+    "coupon": {
+     "abf": {
+      "A1": 288.39296313267835,
+      "A2": 0.027834779709463325,
+      "A2R5": 7.160957561621052e-06,
+      "A3": 7.614333235533628e-06,
+      "A4": 7.224142160119669e-10,
+      "P2": 0.0032959769197231895,
+      "A1C2H": 0.1651651993188701,
+      "A1C2H3": 18.856536389219198,
+      "C2H2": 1497.186924593126,
+      "C2H4": 405477.6471781882,
+      "CH4": 13061.942821266359
+     },
+     "creck": {
+      "C6H6": 2201.9251835854134,
+      "C10H8": 163.47567714246762,
+      "C5H6": 5503.548871290364,
+      "C2H2": 874.7922796641775,
+      "C2H4": 449630.00536773104,
+      "CH4": 38653.90521654903,
+      "C2H6": 137449.58472650003
+     }
+    },
+    "outlet": {
+     "abf": {
+      "A1": 847.6853996187444,
+      "A2": 0.37844265799119975,
+      "A2R5": 0.0003399597133169438,
+      "A3": 0.00036308793076314164,
+      "A4": 1.2878634884366778e-07,
+      "P2": 0.05377034582626568,
+      "A1C2H": 0.7488078168635223,
+      "A1C2H3": 99.82773195258568,
+      "C2H2": 2542.8526754296854,
+      "C2H4": 392720.21844649577,
+      "CH4": 25582.71318062274
+     },
+     "creck": {
+      "C6H6": 5465.484355126841,
+      "C10H8": 697.1957588061078,
+      "C5H6": 8244.371798388058,
+      "C2H2": 1053.040474794876,
+      "C2H4": 401160.7500139132,
+      "CH4": 76681.29033097904,
+      "C2H6": 168357.45154357987
+     }
+    }
+   },
+   "variants": {
+    "as drawn (no heating, no trap)": {
+     "case": "2 in. preheat, 200 mm, 750 C (PR 87's setting)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {},
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 2.724254635781478e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 2.8464695339095927e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.8464695339095927e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 8.711767852486708e-24
+       },
+       "creck": {
+        "ppm_entering": 3.717073553056589e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 3.883828069926927e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.883828069926927e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.1886657531761076e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 847.3447352030748,
+        "dew_point_C": -42.801336663113716,
+        "mg_per_run_entering": 38.387634227624424,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 38.387634227624424,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.006772884792231787
+       },
+       "creck": {
+        "ppm_entering": 5464.497925937684,
+        "dew_point_C": -22.661701408670524,
+        "mg_per_run_entering": 247.5605723427724,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 247.5605723427724,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.04367810804996098
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.37830759047940504,
+        "dew_point_C": -23.006798911969213,
+        "mg_per_run_entering": 0.028122635264511742,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.028122635264511742,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.003650668248126176
+       },
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 45.783726815174305,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 11.439716509176602,
+         "KF50 coupling and tee": 18.120948679142383,
+         "KF40 cross and reducer": 6.705558629621674,
+         "KF25 bellows": 7.292464848693975,
+         "line to the bubbler (assumed)": 0.5449347686214052
+        },
+        "mg_per_run_passing": 7.703563855283492,
+        "deposit_x_mm_10_50_90": [
+         395.6122841965175,
+         506.18919609932004,
+         844.2684422516813
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.1333559424166019,
+        "max_core_supersaturation": 2.9820229413092307
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00033983419847786404,
+        "dew_point_C": -27.791832854757672,
+        "mg_per_run_entering": 2.999699653042726e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.999699653042726e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0005209334366228234
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.00036296316335215765,
+        "dew_point_C": -17.03732809302653,
+        "mg_per_run_entering": 3.752044090993633e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.752044090993633e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0018668651028759535
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.2874154076135562e-07,
+        "dew_point_C": -38.261089157307765,
+        "mg_per_run_entering": 1.5101907556947177e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.5101907556947177e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.429187452075225e-05
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 106.07461419535275,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 32.851862448166756,
+         "KF50 coupling and tee": 9.120148293976186,
+         "KF40 cross and reducer": 4.050987840792936,
+         "KF25 bellows": 5.215222510498893,
+         "line to the bubbler (assumed)": 0.5541325035205805
+        },
+        "mg_per_run_passing": 0.014833693584188032,
+        "deposit_x_mm_10_50_90": [
+         282.24058969713775,
+         374.57424999609657,
+         744.4920342479395
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.2660021863323195,
+        "max_core_supersaturation": 700.5490675916732
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 152.0261716373924,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 36.018462858395914,
+         "KF50 coupling and tee": 7.365399278833583,
+         "KF40 cross and reducer": 3.383075240964005,
+         "KF25 bellows": 4.520425590006872,
+         "line to the bubbler (assumed)": 0.5189920095057685
+        },
+        "mg_per_run_passing": 0.0008323128333867716,
+        "deposit_x_mm_10_50_90": [
+         249.48464458845476,
+         335.3463149565109,
+         710.3989272026773
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.320389890828676,
+        "max_core_supersaturation": 21748.05781082152
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet end and tee held at 150 C": {
+     "case": "2 in. preheat, 200 mm, 750 C (PR 87's setting)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 2.724254635781478e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 2.8464695339095927e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.8464695339095927e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 8.711767852486708e-24
+       },
+       "creck": {
+        "ppm_entering": 3.717073553056589e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 3.883828069926927e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.883828069926927e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.1886657531761076e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 847.3447352030748,
+        "dew_point_C": -42.801336663113716,
+        "mg_per_run_entering": 38.387634227624424,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 38.387634227624424,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.006772884792231787
+       },
+       "creck": {
+        "ppm_entering": 5464.497925937684,
+        "dew_point_C": -22.661701408670524,
+        "mg_per_run_entering": 247.5605723427724,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 247.5605723427724,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.04367810804996098
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.37830759047940504,
+        "dew_point_C": -23.006798911969213,
+        "mg_per_run_entering": 0.028122635264511742,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.028122635264511742,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.003650668248126176
+       },
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 45.783726815174305,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 27.600050194482236,
+         "KF25 bellows": 15.513201909079468,
+         "line to the bubbler (assumed)": 0.9902659617931473
+        },
+        "mg_per_run_passing": 7.7036692251846715,
+        "deposit_x_mm_10_50_90": [
+         594.4453653891323,
+         667.041973168933,
+         988.6592591621257
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.5925276230729319,
+        "max_core_supersaturation": 2.348073910198247
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00033983419847786404,
+        "dew_point_C": -27.791832854757672,
+        "mg_per_run_entering": 2.999699653042726e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.999699653042726e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0005209334366228234
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.00036296316335215765,
+        "dew_point_C": -17.03732809302653,
+        "mg_per_run_entering": 3.752044090993633e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.752044090993633e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0018668651028759535
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.2874154076135562e-07,
+        "dew_point_C": -38.261089157307765,
+        "mg_per_run_entering": 1.5101907556947177e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.5101907556947177e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.429187452075225e-05
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 106.07461419535275,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 31.481433886025492,
+         "KF25 bellows": 18.677442648638614,
+         "line to the bubbler (assumed)": 1.6328006405427633
+        },
+        "mg_per_run_passing": 0.015510115332661924,
+        "deposit_x_mm_10_50_90": [
+         594.5240262822813,
+         671.3311570851035,
+         1032.5315320699683
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.6888906033959646,
+        "max_core_supersaturation": 948.67463206833
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 152.0261716373924,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 5.132062110831733,
+         "KF50 coupling and tee": 0.8318830559652458,
+         "KF40 cross and reducer": 18.41167687864919,
+         "KF25 bellows": 24.621525236179778,
+         "line to the bubbler (assumed)": 2.8072834393912807
+        },
+        "mg_per_run_passing": 0.0027565695223521285,
+        "deposit_x_mm_10_50_90": [
+         441.40290117964287,
+         732.2134072021532,
+         1159.9890887917636
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.16649366413506228,
+        "max_core_supersaturation": 48816.11854027102
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a 10 C water-cooled trap": {
+     "case": "2 in. preheat, 200 mm, 750 C (PR 87's setting)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: water-cooled coil at 10 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": 10.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 2.724254635781478e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 2.8464695339095927e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.8464695339095927e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.248098828953495e-23
+       },
+       "creck": {
+        "ppm_entering": 3.717073553056589e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 3.883828069926927e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.883828069926927e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.0673889995468165e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 847.3447352030748,
+        "dew_point_C": -42.801336663113716,
+        "mg_per_run_entering": 38.387634227624424,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 38.387634227624424,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.014172029708000385
+       },
+       "creck": {
+        "ppm_entering": 5464.497925937684,
+        "dew_point_C": -22.661701408670524,
+        "mg_per_run_entering": 247.5605723427724,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 247.5605723427724,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.09139494674164149
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.37830759047940504,
+        "dew_point_C": -23.006798911969213,
+        "mg_per_run_entering": 0.028122635264511742,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.028122635264511742,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.017188480379283333
+       },
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 45.783726815174305,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 49.747568476924826,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.0596188136147484,
+        "deposit_x_mm_10_50_90": [
+         594.18080138583,
+         664.4077454872252,
+         980.8796686911063
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 2.4161565188135445,
+        "max_core_supersaturation": 8.526873447767116
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00033983419847786404,
+        "dew_point_C": -27.791832854757672,
+        "mg_per_run_entering": 2.999699653042726e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.999699653042726e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0033507996452145
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.00036296316335215765,
+        "dew_point_C": -17.03732809302653,
+        "mg_per_run_entering": 3.752044090993633e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.752044090993633e-05,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.014186333647846215
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.2874154076135562e-07,
+        "dew_point_C": -38.261089157307765,
+        "mg_per_run_entering": 1.5101907556947177e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.5101907556947177e-08,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00019639610295025804
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 106.07461419535275,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 51.10155520314556,
+         "KF40 cross and reducer": 0.2665054070370951,
+         "KF25 bellows": 0.3798163207276276,
+         "line to the bubbler (assumed)": 0.04482424377890593
+        },
+        "mg_per_run_passing": 0.014486115850342995,
+        "deposit_x_mm_10_50_90": [
+         594.6906592868946,
+         674.5190739092403,
+         1049.5227569812532
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 2.343807699294728,
+        "max_core_supersaturation": 7144.46681201965
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 152.0261716373924,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 5.132062110831733,
+         "KF50 coupling and tee": 0.8318830559652458,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 44.59185614852181,
+         "KF40 cross and reducer": 0.46677730287298874,
+         "KF25 bellows": 0.6943680213569954,
+         "line to the bubbler (assumed)": 0.08976391297576877
+        },
+        "mg_per_run_passing": 0.0004767380150081913,
+        "deposit_x_mm_10_50_90": [
+         441.4212926229828,
+         737.3569864331295,
+         1181.2956630658127
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.5612373694662748,
+        "max_core_supersaturation": 391481.4815559866
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a -40 C cold trap": {
+     "case": "2 in. preheat, 200 mm, 750 C (PR 87's setting)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: cold coil at -40 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": -40.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 2.724254635781478e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 2.8464695339095927e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.8464695339095927e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.1490894881894e-21
+       },
+       "creck": {
+        "ppm_entering": 3.717073553056589e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 3.883828069926927e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.883828069926927e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 2.9322970014545705e-23
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 847.3447352030748,
+        "dew_point_C": -42.801336663113716,
+        "mg_per_run_entering": 38.387634227624424,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 38.387634227624424,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.7568853687027037
+       },
+       "creck": {
+        "ppm_entering": 5464.497925937684,
+        "dew_point_C": -22.661701408670524,
+        "mg_per_run_entering": 247.5605723427724,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 195.5148547465497,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 52.04571759622281,
+        "deposit_x_mm_10_50_90": [
+         595.1740519251179,
+         673.1755432391477,
+         976.5075969373023
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 8.2742875347356,
+        "max_core_supersaturation": 1.8286394626554423
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.37830759047940504,
+        "dew_point_C": -23.006798911969213,
+        "mg_per_run_entering": 0.028122635264511742,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.02551737290767319,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0026052623568385753,
+        "deposit_x_mm_10_50_90": [
+         595.0840009982527,
+         678.6611259817192,
+         1033.9596495630701
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.001095570664621615,
+        "max_core_supersaturation": 3.840829739332597
+       },
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 45.783726815174305,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 51.051356941256586,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.7558303492828785,
+        "deposit_x_mm_10_50_90": [
+         594.6174258248844,
+         673.3785512830892,
+         1026.698038981197
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 2.334191747316907,
+        "max_core_supersaturation": 5781.024704553797
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00033983419847786404,
+        "dew_point_C": -27.791832854757672,
+        "mg_per_run_entering": 2.999699653042726e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 2.6225481618951403e-05,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.771514911475835e-06,
+        "deposit_x_mm_10_50_90": [
+         595.7176884667961,
+         688.2739196289851,
+         1068.2436434172557
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 1.039619499487117e-06,
+        "max_core_supersaturation": 3.138327263938256
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.00036296316335215765,
+        "dew_point_C": -17.03732809302653,
+        "mg_per_run_entering": 3.752044090993633e-05,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 3.61666499299326e-05,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.3537909800037616e-06,
+        "deposit_x_mm_10_50_90": [
+         595.3120561970437,
+         685.572082011932,
+         1076.4063333827203
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 1.5096638399226653e-06,
+        "max_core_supersaturation": 22.287605887101332
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 1.2874154076135562e-07,
+        "dew_point_C": -38.261089157307765,
+        "mg_per_run_entering": 1.5101907556947177e-08,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 4.516913209140065e-09,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.058499434780711e-08,
+        "deposit_x_mm_10_50_90": [
+         647.0007144243815,
+         790.3824567138532,
+         1189.0520918968634
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 4.852988139854056e-11,
+        "max_core_supersaturation": 1.1428039534276488
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 106.07461419535275,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 50.65748702514518,
+         "KF40 cross and reducer": 0.4404350200150901,
+         "KF25 bellows": 0.6214300810879657,
+         "line to the bubbler (assumed)": 0.07332804441607098
+        },
+        "mg_per_run_passing": 0.014507119875287824,
+        "deposit_x_mm_10_50_90": [
+         595.3225470152926,
+         687.5375750118119,
+         1121.224369419991
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 2.160744066709229,
+        "max_core_supersaturation": 40695185.979334675
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 696.9137852501158,
+        "dew_point_C": 152.0261716373924,
+        "mg_per_run_entering": 51.80718729053954,
+        "mg_per_run_deposited": {
+         "quartz tube": 5.132062110831733,
+         "KF50 coupling and tee": 0.8318830559652458,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 43.88295410347761,
+         "KF40 cross and reducer": 0.7355884368287037,
+         "KF25 bellows": 1.0840530006075422,
+         "line to the bubbler (assumed)": 0.1401234129529951
+        },
+        "mg_per_run_passing": 0.0005231698757161892,
+        "deposit_x_mm_10_50_90": [
+         441.4209180562957,
+         758.0223692146865,
+         1268.0549815981694
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.5019662980856888,
+        "max_core_supersaturation": 2889512457.4793267
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    }
+   },
+   "downstream_profile": {
+    "x_mm": [
+     -7.499999999999341,
+     -2.499999999999336,
+     2.5000000000006684,
+     7.500000000000673,
+     12.500000000000677,
+     17.500000000000682,
+     22.500000000000686,
+     27.50000000000069,
+     32.500000000000696,
+     37.500000000000696,
+     42.5000000000007,
+     47.50000000000071,
+     52.50000000000071,
+     57.50000000000072,
+     62.500000000000725,
+     67.50000000000072,
+     72.50000000000072,
+     77.50000000000074,
+     82.50000000000074,
+     87.50000000000074,
+     92.50000000000075,
+     97.50000000000075,
+     102.50000000000075,
+     107.50000000000077,
+     112.50000000000077,
+     117.50000000000077,
+     122.50000000000078,
+     127.50000000000078,
+     132.5000000000008,
+     137.5000000000008,
+     142.5000000000008,
+     147.5000000000008,
+     152.5000000000008,
+     157.5000000000008,
+     162.50000000000082,
+     167.50000000000082,
+     172.50000000000082,
+     177.50000000000082,
+     182.50000000000082,
+     187.50000000000082,
+     192.50000000000082,
+     197.50000000000085,
+     202.5000000000008,
+     207.5000000000008,
+     212.5000000000009,
+     217.5000000000009,
+     222.5000000000008,
+     227.50000000000082,
+     232.50000000000094,
+     237.50000000000094,
+     242.50000000000082,
+     247.50000000000082,
+     252.50000000000094,
+     257.50000000000097,
+     262.50000000000085,
+     267.50000000000085,
+     272.50000000000097,
+     277.50000000000097,
+     282.50000000000085,
+     287.50000000000085,
+     292.50000000000097,
+     297.50000000000097,
+     302.50000000000085,
+     307.5000000000009,
+     312.500000000001,
+     317.500000000001,
+     322.5000000000009,
+     327.5000000000009,
+     332.500000000001,
+     337.500000000001,
+     342.5000000000009,
+     347.5000000000009,
+     352.500000000001,
+     357.500000000001,
+     362.5000000000009,
+     367.5000000000009,
+     372.5000000000011,
+     377.5000000000011,
+     382.50000000000097,
+     387.50000000000097,
+     392.5000000000011,
+     397.5000000000011,
+     402.50000000000097,
+     407.50000000000097,
+     412.5000000000011,
+     417.5000000000011,
+     422.50000000000097,
+     427.50000000000097,
+     432.5000000000011,
+     437.50000000000114
+    ],
+    "gas_C": [
+     738.4608821557389,
+     739.670229586017,
+     740.6906140664428,
+     741.544767970238,
+     742.2516561046633,
+     742.8269224549039,
+     743.2832576413313,
+     743.6306937918147,
+     743.876831982916,
+     744.0270057173966,
+     744.0843820646575,
+     744.0500000499331,
+     743.922743535832,
+     743.6992429237324,
+     743.3736956643819,
+     742.9375870798882,
+     742.3792717701971,
+     741.6833063949224,
+     740.8292724081472,
+     739.7892949008823,
+     738.5219085522327,
+     736.9555808514067,
+     734.9428239355448,
+     732.1759896353973,
+     728.2242947736826,
+     722.671633381295,
+     715.1864114258036,
+     705.5461801780424,
+     693.6428870055856,
+     679.4787667298802,
+     663.1556892040669,
+     644.8598294471327,
+     624.8427483064748,
+     603.4006101737517,
+     580.8529230356952,
+     557.5234377467751,
+     533.7246339083678,
+     509.7443154631537,
+     485.8369340489079,
+     462.22060497240034,
+     439.07594227551056,
+     416.54684774849716,
+     394.7432396451419,
+     373.7436139282893,
+     353.59590617536867,
+     334.3149401085567,
+     315.8743642730093,
+     298.30349123685596,
+     281.67187212250633,
+     265.98894588424275,
+     251.23346917094625,
+     237.3696588592736,
+     224.35394139444884,
+     212.1403769543674,
+     200.68284651063038,
+     189.93618854070826,
+     179.85729976197206,
+     170.40482844773106,
+     161.53990433671828,
+     153.22566367710044,
+     145.42728129317595,
+     138.11233184497263,
+     131.25024171607072,
+     124.81217614560683,
+     118.77120672268586,
+     113.10218579531329,
+     107.78150382812566,
+     102.78693282967487,
+     98.09767943755901,
+     93.69437304780092,
+     89.55886482827407,
+     85.67415601687424,
+     82.02432804466014,
+     78.59443040951169,
+     75.37047531755468,
+     72.33942150755297,
+     69.48906136771592,
+     66.80797490385885,
+     64.28549058231403,
+     61.911655338948435,
+     59.67721706385316,
+     57.57362440974572,
+     55.59305102221441,
+     53.72844324437068,
+     51.973639899130546,
+     50.32356352433817,
+     48.7744857501026,
+     47.32444091814318,
+     45.97383187141952,
+     44.72629403797134
+    ],
+    "wall_C": [
+     745.1948471565393,
+     745.367238834862,
+     745.4788433133779,
+     745.5314427810658,
+     745.5256557292342,
+     745.4609298388024,
+     745.3355009032975,
+     745.1463148373615,
+     744.8889080559688,
+     744.557239438524,
+     744.1434645883701,
+     743.6376399635573,
+     743.027340182466,
+     742.2971647577577,
+     741.4280952191539,
+     740.3966224398615,
+     739.173442394315,
+     737.7211525698242,
+     735.9892906791896,
+     733.9018504318918,
+     731.3231293006569,
+     727.9612360312839,
+     723.0936760455128,
+     715.3009756355091,
+     703.929963573574,
+     688.8525191709741,
+     670.2002004049036,
+     648.2641309855221,
+     623.4496360934836,
+     596.2473143157732,
+     567.2070995772407,
+     536.9108498402311,
+     505.94260544956353,
+     474.85704170136387,
+     444.15682005215376,
+     414.2707391287664,
+     385.53924253290074,
+     358.2100305074622,
+     332.4433236462411,
+     308.32403363275466,
+     285.8769100730261,
+     265.0803018317131,
+     245.8741485692933,
+     228.1581358277748,
+     211.7757423546076,
+     196.47864377278256,
+     181.86318957736165,
+     169.2144547186835,
+     158.0139958045841,
+     147.9456830799876,
+     138.80695947950716,
+     130.46039335865458,
+     122.80686135945479,
+     115.77047384274726,
+     109.29009623607988,
+     103.31433008360364,
+     97.79871611233318,
+     92.7039134936768,
+     87.99464573408511,
+     83.63904720031945,
+     79.60805566108206,
+     75.87517456452184,
+     72.41621145098281,
+     69.20898797295803,
+     66.23316263650531,
+     63.47013002375974,
+     60.902863817765535,
+     58.51576478737377,
+     56.29447254250283,
+     54.22584452565616,
+     52.297844151509594,
+     50.49944187535965,
+     48.820527953537464,
+     47.251835765855674,
+     45.78482051614208,
+     44.411672524612754,
+     43.1252751621239,
+     41.91918474236638,
+     40.78763883997027,
+     39.72560337128624,
+     38.72887417909101,
+     37.79425645085888,
+     36.91985584103554,
+     36.10552947008864,
+     35.353544677854245,
+     34.66959122881241,
+     34.064212571146925,
+     33.554818724275265,
+     33.16847432027407,
+     32.94570980864711
+    ]
+   }
+  },
+  "10 mm preheat, 100 mm, 850 C": {
+   "history": "pre_D10_L100_T850_Q1300",
+   "Q_sccm": 1300.0,
+   "ppm": {
+    "coupon": {
+     "abf": {
+      "A1": 0.8845873778503313,
+      "A2": 1.654410366370484e-07,
+      "A2R5": 2.3148555844431045e-13,
+      "A3": 1.0782761654402721e-13,
+      "A4": 5.998125819485098e-20,
+      "P2": 2.1481030306003802e-09,
+      "A1C2H": 8.325164990040906e-06,
+      "A1C2H3": 0.005052388974990443,
+      "C2H2": 122.97146481176134,
+      "C2H4": 535155.9740603286,
+      "CH4": 668.0266273707923
+     },
+     "creck": {
+      "C6H6": 105.95214802922605,
+      "C10H8": 1.3646970005465582,
+      "C5H6": 918.5333463880614,
+      "C2H2": 594.2317010890113,
+      "C2H4": 539981.0236335007,
+      "CH4": 4901.288821433409,
+      "C2H6": 46179.7579426494
+     }
+    },
+    "outlet": {
+     "abf": {
+      "A1": 229.89245951542114,
+      "A2": 0.017181180893424984,
+      "A2R5": 3.643308416745295e-06,
+      "A3": 3.516705118604603e-06,
+      "A4": 2.882801216924072e-10,
+      "P2": 0.0016046689439076977,
+      "A1C2H": 0.06926780251480215,
+      "A1C2H3": 12.818259423720548,
+      "C2H2": 1419.6960820235165,
+      "C2H4": 407730.8041290275,
+      "CH4": 11720.825717218899
+     },
+     "creck": {
+      "C6H6": 1631.304173811166,
+      "C10H8": 107.78654187423497,
+      "C5H6": 4783.665847394713,
+      "C2H2": 870.8961393960014,
+      "C2H4": 464649.0516532474,
+      "CH4": 30612.031964266658,
+      "C2H6": 120119.80464774783
+     }
+    }
+   },
+   "variants": {
+    "as drawn (no heating, no trap)": {
+     "case": "10 mm preheat, 100 mm, 850 C",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {},
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.6099533972320032e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.682178764071575e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.682178764071575e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.148395478818437e-24
+       },
+       "creck": {
+        "ppm_entering": 4.196763555834165e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 4.3850378176110654e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3850378176110654e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.3420635997088412e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 229.76331477562596,
+        "dew_point_C": -55.07763213509196,
+        "mg_per_run_entering": 10.409069319843528,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 10.409069319843528,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0018365139898858902
+       },
+       "creck": {
+        "ppm_entering": 1630.8520336295398,
+        "dew_point_C": -36.10648961146677,
+        "mg_per_run_entering": 73.88321275324193,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 73.88321275324193,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.013035512558300853
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.017173388749307433,
+        "dew_point_C": -43.38892560646417,
+        "mg_per_run_entering": 0.0012766356272165115,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0012766356272165115,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00016572320143081297
+       },
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 25.393062276391106,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.1392490012043718,
+         "KF40 cross and reducer": 0.07897561269343693,
+         "KF25 bellows": 0.0789756388245767,
+         "line to the bubbler (assumed)": 0.005208061455992
+        },
+        "mg_per_run_passing": 7.703422277518064,
+        "deposit_x_mm_10_50_90": [
+         487.22170418564843,
+         602.0347100342365,
+         933.8847927588907
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.000824343365119749,
+        "max_core_supersaturation": 1.0095106797726348
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 3.6415116722605005e-06,
+        "dew_point_C": -51.355653638902425,
+        "mg_per_run_entering": 3.2143443328415893e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.2143443328415893e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.582090320601893e-06
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 3.515177492673003e-06,
+        "dew_point_C": -41.17508716828212,
+        "mg_per_run_entering": 3.633729885525903e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.633729885525903e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.8079967484521903e-05
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 2.881511525133888e-10,
+        "dew_point_C": -63.77412623310789,
+        "mg_per_run_entering": 3.3801304862052846e-11,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.3801304862052846e-11,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.437041997843244e-08
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 83.9208917978874,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 4.719603439229703,
+         "KF50 coupling and tee": 1.625057077065252,
+         "KF40 cross and reducer": 0.697146586991983,
+         "KF25 bellows": 0.8646357721588411,
+         "line to the bubbler (assumed)": 0.08488759723940635
+        },
+        "mg_per_run_passing": 0.014500119011257313,
+        "deposit_x_mm_10_50_90": [
+         304.64729880026164,
+         398.58409606149735,
+         759.3281299772455
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.039751702509754995,
+        "max_core_supersaturation": 119.44002716128131
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 125.14217734578722,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 5.473131560640053,
+         "KF50 coupling and tee": 1.2134934812072564,
+         "KF40 cross and reducer": 0.5427871490592397,
+         "KF25 bellows": 0.7012966511764088,
+         "line to the bubbler (assumed)": 0.07467653175158466
+        },
+        "mg_per_run_passing": 0.00044521786190337195,
+        "deposit_x_mm_10_50_90": [
+         264.503818620975,
+         346.88906527909677,
+         709.736285317131
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.05752826865700577,
+        "max_core_supersaturation": 3435.590836369231
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet end and tee held at 150 C": {
+     "case": "10 mm preheat, 100 mm, 850 C",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.6099533972320032e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.682178764071575e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.682178764071575e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.148395478818437e-24
+       },
+       "creck": {
+        "ppm_entering": 4.196763555834165e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 4.3850378176110654e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3850378176110654e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.3420635997088412e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 229.76331477562596,
+        "dew_point_C": -55.07763213509196,
+        "mg_per_run_entering": 10.409069319843528,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 10.409069319843528,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0018365139898858902
+       },
+       "creck": {
+        "ppm_entering": 1630.8520336295398,
+        "dew_point_C": -36.10648961146677,
+        "mg_per_run_entering": 73.88321275324193,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 73.88321275324193,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.013035512558300853
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.017173388749307433,
+        "dew_point_C": -43.38892560646417,
+        "mg_per_run_entering": 0.0012766356272165115,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0012766356272165115,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00016572320143081297
+       },
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 25.393062276391106,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.034785824210358564,
+         "KF25 bellows": 0.25326997725822403,
+         "line to the bubbler (assumed)": 0.01435080446807819
+        },
+        "mg_per_run_passing": 7.703423985759777,
+        "deposit_x_mm_10_50_90": [
+         713.678554768368,
+         829.6658172657475,
+         1162.7014348148637
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0015176425929816198,
+        "max_core_supersaturation": 1.0097369521658448
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 3.6415116722605005e-06,
+        "dew_point_C": -51.355653638902425,
+        "mg_per_run_entering": 3.2143443328415893e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.2143443328415893e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.582090320601893e-06
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 3.515177492673003e-06,
+        "dew_point_C": -41.17508716828212,
+        "mg_per_run_entering": 3.633729885525903e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.633729885525903e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.8079967484521903e-05
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 2.881511525133888e-10,
+        "dew_point_C": -63.77412623310789,
+        "mg_per_run_entering": 3.3801304862052846e-11,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.3801304862052846e-11,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 5.437041997843244e-08
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 83.9208917978874,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 4.914972045100538,
+         "KF25 bellows": 2.844655222050236,
+         "line to the bubbler (assumed)": 0.23162884591919303
+        },
+        "mg_per_run_passing": 0.014574478626477443,
+        "deposit_x_mm_10_50_90": [
+         594.398897211117,
+         669.0406820033469,
+         1019.7952016278978
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.10815523797761488,
+        "max_core_supersaturation": 143.7309735973348
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 125.14217734578722,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 4.866798364552723,
+         "KF25 bellows": 2.8863527504831312,
+         "line to the bubbler (assumed)": 0.2521226764850717
+        },
+        "mg_per_run_passing": 0.0005568001755181619,
+        "deposit_x_mm_10_50_90": [
+         594.5219146738273,
+         671.2968677897022,
+         1032.3707546556125
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.10651072571284266,
+        "max_core_supersaturation": 5344.664025853828
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a 10 C water-cooled trap": {
+     "case": "10 mm preheat, 100 mm, 850 C",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: water-cooled coil at 10 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": 10.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.6099533972320032e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.682178764071575e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.682178764071575e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.3285594890613916e-23
+       },
+       "creck": {
+        "ppm_entering": 4.196763555834165e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 4.3850378176110654e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3850378176110654e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.4632369204206377e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 229.76331477562596,
+        "dew_point_C": -55.07763213509196,
+        "mg_per_run_entering": 10.409069319843528,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 10.409069319843528,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00384284269144415
+       },
+       "creck": {
+        "ppm_entering": 1630.8520336295398,
+        "dew_point_C": -36.10648961146677,
+        "mg_per_run_entering": 73.88321275324193,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 73.88321275324193,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.027276364046106377
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.017173388749307433,
+        "dew_point_C": -43.38892560646417,
+        "mg_per_run_entering": 0.0012766356272165115,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0012766356272165115,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0007802763227383505
+       },
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 25.393062276391106,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 6.319314080030504,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.686516511665942,
+        "deposit_x_mm_10_50_90": [
+         594.795654906314,
+         670.4206303952344,
+         983.1101215029173
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.28136144886584036,
+        "max_core_supersaturation": 1.8732119183541356
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 3.6415116722605005e-06,
+        "dew_point_C": -51.355653638902425,
+        "mg_per_run_entering": 3.2143443328415893e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.2143443328415893e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.5905674220276433e-05
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 3.515177492673003e-06,
+        "dew_point_C": -41.17508716828212,
+        "mg_per_run_entering": 3.633729885525903e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.633729885525903e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.00013738992211194666
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 2.881511525133888e-10,
+        "dew_point_C": -63.77412623310789,
+        "mg_per_run_entering": 3.3801304862052846e-11,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.3801304862052846e-11,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.3957655842536087e-07
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 83.9208917978874,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 7.906327374491881,
+         "KF40 cross and reducer": 0.0335707062206125,
+         "KF25 bellows": 0.046381396323556215,
+         "line to the bubbler (assumed)": 0.005094988885553234
+        },
+        "mg_per_run_passing": 0.014456125774848597,
+        "deposit_x_mm_10_50_90": [
+         594.5493182213045,
+         671.8396923897504,
+         1033.2314110639363
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.3686536232251869,
+        "max_core_supersaturation": 1078.4361690183757
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 125.14217734578722,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 7.897164685744891,
+         "KF40 cross and reducer": 0.041749023383412645,
+         "KF25 bellows": 0.05950133530331369,
+         "line to the bubbler (assumed)": 0.007016414404527605
+        },
+        "mg_per_run_passing": 0.0003991328602963078,
+        "deposit_x_mm_10_50_90": [
+         594.6905319342867,
+         674.5263337235021,
+         1049.8275420587772
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.36228275821535116,
+        "max_core_supersaturation": 42851.432418034
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a -40 C cold trap": {
+     "case": "10 mm preheat, 100 mm, 850 C",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: cold coil at -40 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": -40.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.6099533972320032e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.682178764071575e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.682178764071575e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.270047915867306e-21
+       },
+       "creck": {
+        "ppm_entering": 4.196763555834165e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 4.3850378176110654e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 4.3850378176110654e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.310711239616676e-23
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 229.76331477562596,
+        "dew_point_C": -55.07763213509196,
+        "mg_per_run_entering": 10.409069319843528,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 10.409069319843528,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.2052346394488744
+       },
+       "creck": {
+        "ppm_entering": 1630.8520336295398,
+        "dew_point_C": -36.10648961146677,
+        "mg_per_run_entering": 73.88321275324193,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 22.94799449670077,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 50.93521825654116,
+        "deposit_x_mm_10_50_90": [
+         640.6465071024828,
+         752.2026375711035,
+         1057.6829629550607
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.3009513111801692,
+        "max_core_supersaturation": 1.1119000104619599
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 0.017173388749307433,
+        "dew_point_C": -43.38892560646417,
+        "mg_per_run_entering": 0.0012766356272165115,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0012766356272165115,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.5760056800748515
+       },
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 25.393062276391106,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 7.898950299581204,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.10688029211523693,
+        "deposit_x_mm_10_50_90": [
+         594.497818597878,
+         671.2418871274182,
+         1016.9764120440936
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.3671361883103721,
+        "max_core_supersaturation": 871.4017670518396
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 3.6415116722605005e-06,
+        "dew_point_C": -51.355653638902425,
+        "mg_per_run_entering": 3.2143443328415893e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.2143443328415893e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.10021510807989188
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 3.515177492673003e-06,
+        "dew_point_C": -41.17508716828212,
+        "mg_per_run_entering": 3.633729885525903e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.633729885525903e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.7803715329040664
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 2.881511525133888e-10,
+        "dew_point_C": -63.77412623310789,
+        "mg_per_run_entering": 3.3801304862052846e-11,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 3.3801304862052846e-11,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0032516829893757225
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 83.9208917978874,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 7.844144202334279,
+         "KF40 cross and reducer": 0.05863438116878549,
+         "KF25 bellows": 0.07982715415389272,
+         "line to the bubbler (assumed)": 0.008766537408133504
+        },
+        "mg_per_run_passing": 0.014458316631354053,
+        "deposit_x_mm_10_50_90": [
+         595.1668002703367,
+         684.4238275905143,
+         1101.857802723849
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.3400006606764552,
+        "max_core_supersaturation": 6137297.402064019
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 107.69497425985888,
+        "dew_point_C": 125.14217734578722,
+        "mg_per_run_entering": 8.005830591696444,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 7.82835663811455,
+         "KF40 cross and reducer": 0.06867857427230735,
+         "KF25 bellows": 0.09696078705633719,
+         "line to the bubbler (assumed)": 0.011432213261866001
+        },
+        "mg_per_run_passing": 0.00040237899138077744,
+        "deposit_x_mm_10_50_90": [
+         595.3227570810114,
+         687.5541350859982,
+         1121.6584657236015
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.33397238517731315,
+        "max_core_supersaturation": 318094917.81169206
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    }
+   },
+   "downstream_profile": {
+    "x_mm": [
+     -7.499999999999341,
+     -2.499999999999336,
+     2.5000000000006684,
+     7.500000000000673,
+     12.500000000000677,
+     17.500000000000682,
+     22.500000000000686,
+     27.50000000000069,
+     32.500000000000696,
+     37.500000000000696,
+     42.5000000000007,
+     47.50000000000071,
+     52.50000000000071,
+     57.50000000000072,
+     62.500000000000725,
+     67.50000000000072,
+     72.50000000000072,
+     77.50000000000074,
+     82.50000000000074,
+     87.50000000000074,
+     92.50000000000075,
+     97.50000000000075,
+     102.50000000000075,
+     107.50000000000077,
+     112.50000000000077,
+     117.50000000000077,
+     122.50000000000078,
+     127.50000000000078,
+     132.5000000000008,
+     137.5000000000008,
+     142.5000000000008,
+     147.5000000000008,
+     152.5000000000008,
+     157.5000000000008,
+     162.50000000000082,
+     167.50000000000082,
+     172.50000000000082,
+     177.50000000000082,
+     182.50000000000082,
+     187.50000000000082,
+     192.50000000000082,
+     197.50000000000085,
+     202.5000000000008,
+     207.5000000000008,
+     212.5000000000009,
+     217.5000000000009,
+     222.5000000000008,
+     227.50000000000082,
+     232.50000000000094,
+     237.50000000000094,
+     242.50000000000082,
+     247.50000000000082,
+     252.50000000000094,
+     257.50000000000097,
+     262.50000000000085,
+     267.50000000000085,
+     272.50000000000097,
+     277.50000000000097,
+     282.50000000000085,
+     287.50000000000085,
+     292.50000000000097,
+     297.50000000000097,
+     302.50000000000085,
+     307.5000000000009,
+     312.500000000001,
+     317.500000000001,
+     322.5000000000009,
+     327.5000000000009,
+     332.500000000001,
+     337.500000000001,
+     342.5000000000009,
+     347.5000000000009,
+     352.500000000001,
+     357.500000000001,
+     362.5000000000009,
+     367.5000000000009,
+     372.5000000000011,
+     377.5000000000011,
+     382.50000000000097,
+     387.50000000000097,
+     392.5000000000011,
+     397.5000000000011,
+     402.50000000000097,
+     407.50000000000097,
+     412.5000000000011,
+     417.5000000000011,
+     422.50000000000097,
+     427.50000000000097,
+     432.5000000000011,
+     437.50000000000114
+    ],
+    "gas_C": [
+     739.1286799785693,
+     740.2404910687812,
+     741.1758780730542,
+     741.9560741276583,
+     742.5986838292656,
+     743.1181255610683,
+     743.5259915698491,
+     743.8313336433539,
+     744.0408803635609,
+     744.1591899754892,
+     744.1887408799261,
+     744.1299595724474,
+     743.9811833974304,
+     743.7385524806813,
+     743.3958207828915,
+     742.9440676125531,
+     742.3712694469872,
+     741.6616214766101,
+     740.7943450818257,
+     739.7411765028179,
+     738.4601591570311,
+     736.8789692058775,
+     734.8484722620705,
+     732.0575779680114,
+     728.0712180421754,
+     722.4702783273557,
+     714.9220665727552,
+     705.204766471462,
+     693.2122844274433,
+     678.9497437063307,
+     662.5224374923088,
+     644.1200879500885,
+     623.9976633358953,
+     602.4544082558509,
+     579.8123678548692,
+     556.3973155197071,
+     532.5232106619275,
+     508.47857264042716,
+     484.5182020637727,
+     460.8602574565938,
+     437.68489857280304,
+     415.1353268805577,
+     393.3206002864189,
+     372.3182595613356,
+     352.17522729257416,
+     332.90525919229924,
+     314.4808426307983,
+     296.9307093020285,
+     280.3241721886742,
+     264.67017556115695,
+     249.94672665015344,
+     236.1172838459043,
+     223.1376379808499,
+     210.96127940015776,
+     199.5416358164939,
+     188.8331560366188,
+     178.79243200520432,
+     169.37785651610005,
+     160.55040139347466,
+     152.27299635087957,
+     144.51069235552973,
+     137.23099664914866,
+     130.4032314527302,
+     123.99851120888889,
+     117.98989313597741,
+     112.35219869633261,
+     107.06178745239885,
+     102.09643049960493,
+     97.4353539771181,
+     93.05919321304373,
+     88.94981152452294,
+     85.09022722984793,
+     81.46453572572534,
+     78.05781316590787,
+     74.85610690888268,
+     71.8464023511782,
+     69.01652028017531,
+     66.35507039703015,
+     63.85141179995799,
+     61.495622687874345,
+     59.278482561189435,
+     57.191471728767226,
+     55.22679488293477,
+     53.37742724143516,
+     51.63723742651746,
+     50.00117608736059,
+     48.465536045788326,
+     47.02836592166534,
+     45.690072158721534,
+     44.454277718285766
+    ],
+    "wall_C": [
+     745.1733155052185,
+     745.3440828425436,
+     745.4543158263813,
+     745.5057935645445,
+     745.4991255517295,
+     745.4337466938873,
+     745.3078778692625,
+     745.1184491780348,
+     744.8609812544396,
+     744.5294179296003,
+     744.1159010168734,
+     743.6104748467782,
+     743.0007039001288,
+     742.2711798383734,
+     741.4028789526318,
+     740.3722899591239,
+     739.1501106214756,
+     737.6989460165564,
+     735.9683516121912,
+     733.8823586281304,
+     731.3053418550794,
+     727.9455629884351,
+     723.0807949279002,
+     715.2918756460659,
+     703.9256348421437,
+     688.8537200014024,
+     670.2073686012551,
+     648.2773638247081,
+     623.4686913207726,
+     596.2716079870122,
+     567.2357007294036,
+     536.9424773543222,
+     505.97563109329394,
+     474.88951054730603,
+     444.1864905812416,
+     414.2951826641023,
+     385.55594825719857,
+     358.2165280319456,
+     332.4373401078228,
+     308.3036070054801,
+     285.8404848963305,
+     265.0268018863758,
+     245.80302779065914,
+     228.06941242775838,
+     211.67002303476818,
+     196.35714598308556,
+     181.72777108931842,
+     169.06558564680847,
+     157.8525697905265,
+     147.77289098068593,
+     138.62416603569358,
+     130.26903152989286,
+     122.60835874766889,
+     115.5662046811147,
+     109.08135124296604,
+     103.10229680055261,
+     97.5844760775932,
+     92.48843106245255,
+     87.7787826182385,
+     83.42356300048078,
+     79.3936060861081,
+     75.66233110754985,
+     72.20546659413606,
+     69.00075120289443,
+     66.0277829918436,
+     63.26790122289725,
+     60.70403002509772,
+     58.320514943814146,
+     56.102960703078395,
+     54.038193620846414,
+     52.114149977255465,
+     50.319777100513306,
+     48.64494603368189,
+     47.08036575469015,
+     45.61748091539579,
+     44.24847330580502,
+     42.966219751244864,
+     41.764271776170744,
+     40.63686347872164,
+     39.57895787983125,
+     38.58634735492166,
+     37.65583126555043,
+     36.78550434251616,
+     35.9752030383375,
+     35.227155855471096,
+     34.54699265503973,
+     33.9451587013009,
+     33.43890899285725,
+     33.0550706101464,
+     32.83381897427472
+    ]
+   }
+  },
+  "10 mm preheat, 100 mm, 950 C (past the window)": {
+   "history": "pre_D10_L100_T950_Q1300",
+   "Q_sccm": 1300.0,
+   "ppm": {
+    "coupon": {
+     "abf": {
+      "A1": 706.0074001614859,
+      "A2": 0.49120282673052,
+      "A2R5": 0.0007461113466577533,
+      "A3": 0.0005137881299909678,
+      "A4": 3.605109678535213e-07,
+      "P2": 0.02179214029224238,
+      "A1C2H": 0.6936073151268523,
+      "A1C2H3": 55.04023671854656,
+      "C2H2": 9263.864257836698,
+      "C2H4": 430701.14682941104,
+      "CH4": 11500.60727483222
+     },
+     "creck": {
+      "C6H6": 2593.8315557887418,
+      "C10H8": 138.48325405317735,
+      "C5H6": 6107.908858242852,
+      "C2H2": 3552.0955475462424,
+      "C2H4": 457743.4583946529,
+      "CH4": 25179.564067782732,
+      "C2H6": 55238.24516789271
+     }
+    },
+    "outlet": {
+     "abf": {
+      "A1": 1606.1717548251318,
+      "A2": 2.2148353467410486,
+      "A2R5": 0.007844701580399002,
+      "A3": 0.003976284650833874,
+      "A4": 5.772082950095284e-06,
+      "P2": 0.21553795879844725,
+      "A1C2H": 1.8372524903719427,
+      "A1C2H3": 209.34471246194488,
+      "C2H2": 7246.132113391172,
+      "C2H4": 383041.95746132534,
+      "CH4": 22050.82521636901
+     },
+     "creck": {
+      "C6H6": 7459.890590016947,
+      "C10H8": 1114.1350129492898,
+      "C5H6": 10839.835197288878,
+      "C2H2": 1675.5334673775426,
+      "C2H4": 394547.5388281455,
+      "CH4": 62870.80884812743,
+      "C2H6": 114861.58984941119
+     }
+    }
+   },
+   "variants": {
+    "as drawn (no heating, no trap)": {
+     "case": "10 mm preheat, 100 mm, 950 C (past the window)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {},
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.1343984596918536e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.1852895879905709e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.1852895879905709e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.627640347290446e-24
+       },
+       "creck": {
+        "ppm_entering": 5.799834532383627e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 6.060025403392956e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.060025403392956e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.8547022501245694e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 1605.5941286671964,
+        "dew_point_C": -36.27061444684966,
+        "mg_per_run_entering": 72.73894268609132,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 72.73894268609132,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.012833624385404974
+       },
+       "creck": {
+        "ppm_entering": 7458.491037800051,
+        "dew_point_C": -18.952475502641164,
+        "mg_per_run_entering": 337.8953263696921,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 337.8953263696921,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.05961623224201244
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 2.214189473937864,
+        "dew_point_C": -9.65053570505404,
+        "mg_per_run_entering": 0.16459844990994324,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.16459844990994324,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.021366928423499902
+       },
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 51.34619122931554,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 27.268321339168214,
+         "KF50 coupling and tee": 27.2283593765639,
+         "KF40 cross and reducer": 9.913300716275897,
+         "KF25 bellows": 10.057062908292956,
+         "line to the bubbler (assumed)": 0.6099298164534329
+        },
+        "mg_per_run_passing": 7.70350424273329,
+        "deposit_x_mm_10_50_90": [
+         372.71829799080683,
+         477.553948386869,
+         789.477387352979
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.2464096512781398,
+        "max_core_supersaturation": 3.922181828703648
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00784239985040042,
+        "dew_point_C": -8.322593902910285,
+        "mg_per_run_entering": 0.0006922447539311091,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0006922447539311091,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.012021651510465975
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.003975178061378783,
+        "dew_point_C": -2.5014088746003154,
+        "mg_per_run_entering": 0.00041092443701711874,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00041092443701711874,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.02044593487660879
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 5.770462854730281e-06,
+        "dew_point_C": -18.958718829720112,
+        "mg_per_run_entering": 6.768988166334927e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.768988166334927e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0010888121950754705
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 112.0730465850346,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 55.223492849877864,
+         "KF50 coupling and tee": 13.84679976368277,
+         "KF40 cross and reducer": 5.940767230181575,
+         "KF25 bellows": 7.1287293618737815,
+         "line to the bubbler (assumed)": 0.6259933680601811
+        },
+        "mg_per_run_passing": 0.014695825811554097,
+        "deposit_x_mm_10_50_90": [
+         276.0408734070998,
+         360.94372791403373,
+         702.3710159566687
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.4565141149109823,
+        "max_core_supersaturation": 992.9491424896008
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 159.35297201791627,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 60.734970765252605,
+         "KF50 coupling and tee": 10.775597554828682,
+         "KF40 cross and reducer": 4.768432913972896,
+         "KF25 bellows": 5.93577820038408,
+         "line to the bubbler (assumed)": 0.565030955422017
+        },
+        "mg_per_run_passing": 0.0006680096274473936,
+        "deposit_x_mm_10_50_90": [
+         243.496956677451,
+         317.78364310016326,
+         659.8338771526502
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.6666677343502669,
+        "max_core_supersaturation": 29545.360642280222
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet end and tee held at 150 C": {
+     "case": "10 mm preheat, 100 mm, 950 C (past the window)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.1343984596918536e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.1852895879905709e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.1852895879905709e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 3.627640347290446e-24
+       },
+       "creck": {
+        "ppm_entering": 5.799834532383627e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 6.060025403392956e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.060025403392956e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 1.8547022501245694e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 1605.5941286671964,
+        "dew_point_C": -36.27061444684966,
+        "mg_per_run_entering": 72.73894268609132,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 72.73894268609132,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.012833624385404974
+       },
+       "creck": {
+        "ppm_entering": 7458.491037800051,
+        "dew_point_C": -18.952475502641164,
+        "mg_per_run_entering": 337.8953263696921,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 337.8953263696921,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.05961623224201244
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 2.214189473937864,
+        "dew_point_C": -9.65053570505404,
+        "mg_per_run_entering": 0.16459844990994324,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.16459844990994324,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.021366928423499902
+       },
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 51.34619122931554,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 48.88313245175321,
+         "KF25 bellows": 24.91186409649555,
+         "line to the bubbler (assumed)": 1.2818941395751264
+        },
+        "mg_per_run_passing": 7.7035877116638725,
+        "deposit_x_mm_10_50_90": [
+         593.923119614153,
+         659.3647627528817,
+         955.662613267313
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 1.0878792570634925,
+        "max_core_supersaturation": 3.183899855621408
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00784239985040042,
+        "dew_point_C": -8.322593902910285,
+        "mg_per_run_entering": 0.0006922447539311091,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0006922447539311091,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.012021651510465975
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.003975178061378783,
+        "dew_point_C": -2.5014088746003154,
+        "mg_per_run_entering": 0.00041092443701711874,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00041092443701711874,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.02044593487660879
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 5.770462854730281e-06,
+        "dew_point_C": -18.958718829720112,
+        "mg_per_run_entering": 6.768988166334927e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.768988166334927e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.0010888121950754705
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 112.0730465850346,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "KF40 cross and reducer": 51.91532804080896,
+         "KF25 bellows": 28.773420229598386,
+         "line to the bubbler (assumed)": 2.076518951667761
+        },
+        "mg_per_run_passing": 0.015211177412612183,
+        "deposit_x_mm_10_50_90": [
+         594.1869203764008,
+         665.2866163820211,
+         999.4044929817261
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 1.1543455487628953,
+        "max_core_supersaturation": 1423.0162487791729
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 159.35297201791627,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 29.576960763481843,
+         "KF50 coupling and tee": 4.576040585798709,
+         "KF40 cross and reducer": 20.451517317997887,
+         "KF25 bellows": 25.724864372289886,
+         "line to the bubbler (assumed)": 2.4495133941760288
+        },
+        "mg_per_run_passing": 0.0015819657433923686,
+        "deposit_x_mm_10_50_90": [
+         256.1396059739666,
+         625.6280657138423,
+         1018.9808955963326
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.3186568769758748,
+        "max_core_supersaturation": 49496.64776983714
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a 10 C water-cooled trap": {
+     "case": "10 mm preheat, 100 mm, 950 C (past the window)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: water-cooled coil at 10 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": 10.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.1343984596918536e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.1852895879905709e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.1852895879905709e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 9.361238906613239e-24
+       },
+       "creck": {
+        "ppm_entering": 5.799834532383627e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 6.060025403392956e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.060025403392956e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.7861169250191735e-25
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 1605.5941286671964,
+        "dew_point_C": -36.27061444684966,
+        "mg_per_run_entering": 72.73894268609132,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 72.73894268609132,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.026853919951493114
+       },
+       "creck": {
+        "ppm_entering": 7458.491037800051,
+        "dew_point_C": -18.952475502641164,
+        "mg_per_run_entering": 337.8953263696921,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 337.8953263696921,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.1247449263247318
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 2.214189473937864,
+        "dew_point_C": -9.65053570505404,
+        "mg_per_run_entering": 0.16459844990994324,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.16459844990994324,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.10060213774872316
+       },
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 51.34619122931554,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 80.65477566203042,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.125702737457287,
+        "deposit_x_mm_10_50_90": [
+         593.8365184942015,
+         658.792976166507,
+         955.0059313576655
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 4.121097100334307,
+        "max_core_supersaturation": 12.42790543402072
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00784239985040042,
+        "dew_point_C": -8.322593902910285,
+        "mg_per_run_entering": 0.0006922447539311091,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.0006922447539311091,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.077326857491253
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.003975178061378783,
+        "dew_point_C": -2.5014088746003154,
+        "mg_per_run_entering": 0.00041092443701711874,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.00041092443701711874,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.15536894093465775
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 5.770462854730281e-06,
+        "dew_point_C": -18.958718829720112,
+        "mg_per_run_entering": 6.768988166334927e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.768988166334927e-07,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 0.008802880641214369
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 112.0730465850346,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 81.93919938681823,
+         "KF40 cross and reducer": 0.3374194830561934,
+         "KF25 bellows": 0.44599569824443175,
+         "line to the bubbler (assumed)": 0.04339270079129294
+        },
+        "mg_per_run_passing": 0.014471130577571444,
+        "deposit_x_mm_10_50_90": [
+         594.3467360725843,
+         668.2307488376064,
+         1015.2886598750808
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 3.9273089705460293,
+        "max_core_supersaturation": 10705.925619883034
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 159.35297201791627,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 29.576960763481843,
+         "KF50 coupling and tee": 4.576040585798709,
+         "trap: water-cooled coil at 10 C (10 mm bore, 1 m)": 47.600260922441464,
+         "KF40 cross and reducer": 0.4057375081720387,
+         "KF25 bellows": 0.5609273787663146,
+         "line to the bubbler (assumed)": 0.06012537346827743
+        },
+        "mg_per_run_passing": 0.0004258673590932429,
+        "deposit_x_mm_10_50_90": [
+         256.14006827175064,
+         626.9551581830882,
+         1034.9307521696887
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.6297027604235199,
+        "max_core_supersaturation": 396682.89897766913
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    },
+    "outlet at 150 C, then a -40 C cold trap": {
+     "case": "10 mm preheat, 100 mm, 950 C (past the window)",
+     "freeze_x_mm": 192.50000000000082,
+     "Q_sccm": 1300.0,
+     "variant": {
+      "outlet_trace_C": 150.0,
+      "outlet_trace_from_mm": 220.0,
+      "parts_C": {
+       "KF50 coupling and tee": 150.0
+      },
+      "trap": {
+       "part": "trap: cold coil at -40 C (10 mm bore, 1 m)",
+       "D": 0.01,
+       "L": 1.0,
+       "T_C": -40.0
+      }
+     },
+     "species": {
+      "water": {
+       "abf": {
+        "ppm_entering": 1.1343984596918536e-19,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 1.1852895879905709e-21,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.1852895879905709e-21,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 8.948957168398719e-22
+       },
+       "creck": {
+        "ppm_entering": 5.799834532383627e-21,
+        "dew_point_C": -153.14999999999998,
+        "mg_per_run_entering": 6.060025403392956e-23,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 6.060025403392956e-23,
+        "deposit_x_mm_10_50_90": [
+         NaN,
+         NaN,
+         NaN
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.0,
+        "max_core_supersaturation": 4.575329803268563e-23
+       }
+      },
+      "benzene": {
+       "abf": {
+        "ppm_entering": 1605.5941286671964,
+        "dew_point_C": -36.27061444684966,
+        "mg_per_run_entering": 72.73894268609132,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 21.853230864900244,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 50.88571182119111,
+        "deposit_x_mm_10_50_90": [
+         640.7894139106061,
+         748.3739041790019,
+         1042.1588234006817
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.29684680263470825,
+        "max_core_supersaturation": 1.099440055971928
+       },
+       "creck": {
+        "ppm_entering": 7458.491037800051,
+        "dew_point_C": -18.952475502641164,
+        "mg_per_run_entering": 337.8953263696921,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 285.8598925646527,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 52.03543380503937,
+        "deposit_x_mm_10_50_90": [
+         594.3398190751481,
+         663.1800479487295,
+         945.5131381067473
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 13.56070332692227,
+        "max_core_supersaturation": 2.1173004039571723
+       }
+      },
+      "naphthalene": {
+       "abf": {
+        "ppm_entering": 2.214189473937864,
+        "dew_point_C": -9.65053570505404,
+        "mg_per_run_entering": 0.16459844990994324,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.16060536068947537,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.003993089220467728,
+        "deposit_x_mm_10_50_90": [
+         594.3670437875742,
+         668.53915585846,
+         1002.0135933548851
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.00760124594204392,
+        "max_core_supersaturation": 17.831226016722233
+       },
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 51.34619122931554,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 81.8774450348056,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 0.9030333646822523,
+        "deposit_x_mm_10_50_90": [
+         594.2985239460702,
+         667.7103561852828,
+         1000.8225673737455
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 3.913211883602774,
+        "max_core_supersaturation": 8618.457903562383
+       }
+      },
+      "acenaphthylene": {
+       "abf": {
+        "ppm_entering": 0.00784239985040042,
+        "dew_point_C": -8.322593902910285,
+        "mg_per_run_entering": 0.0006922447539311091,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.0006783214337784152,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 1.392332015269399e-05,
+        "deposit_x_mm_10_50_90": [
+         594.7174873625901,
+         675.0383713075472,
+         1033.1714262658998
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 3.059557559393506e-05,
+        "max_core_supersaturation": 53.2421154017533
+       }
+      },
+      "phenanthrene": {
+       "abf": {
+        "ppm_entering": 0.003975178061378783,
+        "dew_point_C": -2.5014088746003154,
+        "mg_per_run_entering": 0.00041092443701711874,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 0.00040283949326718697,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 8.084943749932079e-06,
+        "deposit_x_mm_10_50_90": [
+         594.9164997790027,
+         678.7484708284744,
+         1050.0303242987252
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 1.7695589396560724e-05,
+        "max_core_supersaturation": 222.3330061793818
+       }
+      },
+      "pyrene": {
+       "abf": {
+        "ppm_entering": 5.770462854730281e-06,
+        "dew_point_C": -18.958718829720112,
+        "mg_per_run_entering": 6.768988166334927e-07,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 6.525014696700299e-07,
+         "KF40 cross and reducer": 0.0,
+         "KF25 bellows": 0.0,
+         "line to the bubbler (assumed)": 0.0
+        },
+        "mg_per_run_passing": 2.439734696346281e-08,
+        "deposit_x_mm_10_50_90": [
+         595.1484497786073,
+         682.4375209644987,
+         1063.0601678034996
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 2.7807482338084787e-08,
+        "max_core_supersaturation": 17.47322074720883
+       }
+      },
+      "tar as phenanthrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 112.0730465850346,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 0.0,
+         "KF50 coupling and tee": 0.0,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 81.3570896815902,
+         "KF40 cross and reducer": 0.5784174774373129,
+         "KF25 bellows": 0.7568603641751941,
+         "line to the bubbler (assumed)": 0.07362717257111452
+        },
+        "mg_per_run_passing": 0.014483703713885335,
+        "deposit_x_mm_10_50_90": [
+         594.9493082087755,
+         680.3018722524419,
+         1081.6633390345066
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 3.6217017409682173,
+        "max_core_supersaturation": 60887460.71838507
+       }
+      },
+      "tar as pyrene": {
+       "creck": {
+        "ppm_entering": 1113.5685908340622,
+        "dew_point_C": 159.35297201791627,
+        "mg_per_run_entering": 82.78047839948773,
+        "mg_per_run_deposited": {
+         "quartz tube": 29.576960763481843,
+         "KF50 coupling and tee": 4.576040585798709,
+         "trap: cold coil at -40 C (10 mm bore, 1 m)": 46.95988723929711,
+         "KF40 cross and reducer": 0.662590123355244,
+         "KF25 bellows": 0.9073123370016445,
+         "line to the bubbler (assumed)": 0.09724179547721624
+        },
+        "mg_per_run_passing": 0.0004455550759521015,
+        "deposit_x_mm_10_50_90": [
+         256.14006039907474,
+         632.1859096597417,
+         1099.920909110591
+        ],
+        "peak_deposit_mg_per_cm2_per_run": 0.5621553956237765,
+        "max_core_supersaturation": 2925292520.9265914
+       }
+      }
+     },
+     "path": [
+      {
+       "part": "KF50 coupling and tee",
+       "D": 0.0475,
+       "L": 0.15,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF40 cross and reducer",
+       "D": 0.0348,
+       "L": 0.13,
+       "T_C": 25.0
+      },
+      {
+       "part": "KF25 bellows",
+       "D": 0.0254,
+       "L": 0.61,
+       "T_C": 25.0
+      },
+      {
+       "part": "line to the bubbler (assumed)",
+       "D": 0.01,
+       "L": 2.0,
+       "T_C": 25.0
+      }
+     ]
+    }
+   },
+   "downstream_profile": {
+    "x_mm": [
+     -7.499999999999341,
+     -2.499999999999336,
+     2.5000000000006684,
+     7.500000000000673,
+     12.500000000000677,
+     17.500000000000682,
+     22.500000000000686,
+     27.50000000000069,
+     32.500000000000696,
+     37.500000000000696,
+     42.5000000000007,
+     47.50000000000071,
+     52.50000000000071,
+     57.50000000000072,
+     62.500000000000725,
+     67.50000000000072,
+     72.50000000000072,
+     77.50000000000074,
+     82.50000000000074,
+     87.50000000000074,
+     92.50000000000075,
+     97.50000000000075,
+     102.50000000000075,
+     107.50000000000077,
+     112.50000000000077,
+     117.50000000000077,
+     122.50000000000078,
+     127.50000000000078,
+     132.5000000000008,
+     137.5000000000008,
+     142.5000000000008,
+     147.5000000000008,
+     152.5000000000008,
+     157.5000000000008,
+     162.50000000000082,
+     167.50000000000082,
+     172.50000000000082,
+     177.50000000000082,
+     182.50000000000082,
+     187.50000000000082,
+     192.50000000000082,
+     197.50000000000085,
+     202.5000000000008,
+     207.5000000000008,
+     212.5000000000009,
+     217.5000000000009,
+     222.5000000000008,
+     227.50000000000082,
+     232.50000000000094,
+     237.50000000000094,
+     242.50000000000082,
+     247.50000000000082,
+     252.50000000000094,
+     257.50000000000097,
+     262.50000000000085,
+     267.50000000000085,
+     272.50000000000097,
+     277.50000000000097,
+     282.50000000000085,
+     287.50000000000085,
+     292.50000000000097,
+     297.50000000000097,
+     302.50000000000085,
+     307.5000000000009,
+     312.500000000001,
+     317.500000000001,
+     322.5000000000009,
+     327.5000000000009,
+     332.500000000001,
+     337.500000000001,
+     342.5000000000009,
+     347.5000000000009,
+     352.500000000001,
+     357.500000000001,
+     362.5000000000009,
+     367.5000000000009,
+     372.5000000000011,
+     377.5000000000011,
+     382.50000000000097,
+     387.50000000000097,
+     392.5000000000011,
+     397.5000000000011,
+     402.50000000000097,
+     407.50000000000097,
+     412.5000000000011,
+     417.5000000000011,
+     422.50000000000097,
+     427.50000000000097,
+     432.5000000000011,
+     437.50000000000114
+    ],
+    "gas_C": [
+     739.1629156528205,
+     740.2701511429601,
+     741.2016385370981,
+     741.9785059726381,
+     742.618269801655,
+     743.1352742177978,
+     743.5410490653321,
+     743.8445936133704,
+     744.0525922137864,
+     744.1695658336436,
+     744.1979614290295,
+     744.1381789475618,
+     743.9885332986609,
+     743.7451456303314,
+     743.4017538338288,
+     742.9494235974955,
+     742.3761198441874,
+     741.6660279978003,
+     740.7983611044522,
+     739.7448483038066,
+     738.4635270850829,
+     736.8820687141153,
+     734.8513349307873,
+     732.0602325321041,
+     728.0736914744779,
+     722.4725960756034,
+     714.9242523863055,
+     705.2068427559483,
+     693.2142726112701,
+     678.9516640901311,
+     662.5243090587921,
+     644.1219287053108,
+     623.9994903633207,
+     602.4562375536549,
+     579.8142145424363,
+     556.3991935401804,
+     532.525132440834,
+     508.4805497615066,
+     484.5202446467398,
+     460.86237354897014,
+     437.6870946337492,
+     415.13760771311786,
+     393.3229689507576,
+     372.3207172426189,
+     352.17777307916344,
+     332.9078896882628,
+     314.48355127330785,
+     296.9334889406231,
+     280.3270173826419,
+     264.67308101238893,
+     249.94968741365585,
+     236.12029520892145,
+     223.1406953052059,
+     210.96437819279492,
+     199.54477164988282,
+     188.83632464941115,
+     178.79562923546013,
+     169.38107839413453,
+     160.55364385850692,
+     152.27625578931196,
+     144.51396535093124,
+     137.23427976559464,
+     130.4065216225781,
+     124.00180554794741,
+     117.99318878309748,
+     112.35549297615057,
+     107.06507796256045,
+     102.09971498272603,
+     97.43863020917303,
+     93.06245910684356,
+     88.95306511429794,
+     85.09346665604096,
+     81.46775928085407,
+     78.06101921207477,
+     74.85929380455173,
+     71.84956850498327,
+     69.01966413300443,
+     66.35819040396086,
+     63.85450641223662,
+     61.49869033555859,
+     59.28152163771682,
+     57.19448057969055,
+     55.22977183129342,
+     53.380370567187015,
+     51.64014537404296,
+     50.00404696977,
+     48.46836837317608,
+     47.03115861637161,
+     45.692824898083586,
+     44.45699146019524
+    ],
+    "wall_C": [
+     745.18269555387,
+     745.3525774933528,
+     745.4620244577745,
+     745.5128034044178,
+     745.5055132399983,
+     745.4395796411388,
+     745.3132154380503,
+     745.1233437099895,
+     744.8654789634963,
+     744.5335596791256,
+     744.1197229962492,
+     743.6140091610524,
+     743.0039790846689,
+     742.2742213090828,
+     741.4057094013433,
+     740.3749297035985,
+     739.1525779208691,
+     737.7012573683048,
+     735.9705220538505,
+     733.8844021086819,
+     731.3072717808191,
+     727.9473931364304,
+     723.0825409442461,
+     715.2935564436319,
+     703.9272707053248,
+     688.8553311589997,
+     670.2089747128293,
+     648.2789839109308,
+     623.4703438438607,
+     596.2733109220034,
+     567.237471512274,
+     536.9443327046291,
+     505.97758676253534,
+     474.8915811028555,
+     444.18868878204125,
+     414.29751902146324,
+     385.55843072866924,
+     358.21916177381615,
+     332.4401272290279,
+     308.30654650620124,
+     285.84357259306444,
+     265.0300302965801,
+     245.8063858961233,
+     228.07288519521347,
+     211.6735904877903,
+     196.3607814610607,
+     181.73143805799828,
+     169.06928822254633,
+     157.85630538928808,
+     147.77665411155556,
+     138.62795015979498,
+     130.27282994865294,
+     122.61216500678995,
+     115.57001277177943,
+     109.08515564180385,
+     103.10609252185338,
+     97.5882586138369,
+     92.49219641708271,
+     87.78252721151472,
+     83.42728364270113,
+     79.39730001369941,
+     75.66599586991839,
+     72.20910002469373,
+     69.00435146913043,
+     66.03134847524257,
+     63.27143049352924,
+     60.70752181329158,
+     58.32396819726341,
+     56.10637446769323,
+     54.04156701829095,
+     52.11748217979516,
+     50.323067303625976,
+     48.64819342652106,
+     47.08356956617763,
+     45.62064030395669,
+     44.2515873333856,
+     42.96928735589745,
+     41.76729174544403,
+     40.63983442727482,
+     39.58187823673859,
+     38.58921536942012,
+     37.658645045035314,
+     36.78826194411323,
+     35.97790269607714,
+     35.22979624184268,
+     34.54957339921566,
+     33.94768120333646,
+     33.44137766106326,
+     33.057494687373605,
+     32.8362151670147
+    ]
+   }
+  }
+ }
+}

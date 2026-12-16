@@ -78,6 +78,18 @@ def gap_cases(narrow: list[tuple[str, float, float]]) -> list[dict]:
                     geo.update(pre_od=od, pre_id=id_)
                 cases.append(dict(name=f"gap_multizone-w{w:.0f}_{tag}_T{T:.0f}_Q{Q:.0f}_s0", group="multizone-w",
                                   geo=geo, Q_sccm=Q, Tp_C=T, **BASE))
+    # the narrow preheat tube carried on through the gap (Sterling: "different tube diameters to speed up or slow
+    # down gas after exiting"): its reducer at the growth body's start (-220 mm) or at the growth zone's start
+    # (-100 mm), today's bodies; and a narrow inlet tube with the preheat off
+    for xr in (-220.0, -100.0):
+        for tag, b, L, T in [(f"D{b}L{L:.0f}", b, L, T) for b, L, T in narrow] + [("D10L100", "10", 100.0, None)]:
+            od, id_ = BORES[b]
+            for Q in FLOWS:
+                for sk, s in SHIFTS.items():
+                    geo = dict(pre_heated=L, shift=s, pre_od=od, pre_id=id_, reducer_x=xr)
+                    tt = "off" if T is None else f"{T:.0f}"
+                    cases.append(dict(name=f"gap_narrowto{-xr:.0f}_{tag}_T{tt}_Q{Q:.0f}_s{sk}", group=f"narrowto{-xr:.0f}",
+                                      geo=geo, Q_sccm=Q, Tp_C=T, **BASE))
     # references: preheat off at each flow and shift (today's layout)
     for Q in FLOWS:
         for sk, s in SHIFTS.items():

@@ -2,11 +2,13 @@
 """"How hot" against "how long": an idealized preheat map.
 
 The gas (recipe A's ratio, 1,300 sccm, dry) is held at a preheat temperature T for a time tau in an ideal isothermal
-zone (any bore and length that give that tau), then follows today's option C tube from the preheat zone's end to
-the coupon: the preheater's vestibule, the gap, the growth furnace's vestibule and half the growth zone at 750 C
-(tube1d.solve at that preheat set point; its rings downstream of x = -380 mm). CRECK C1-C3 HT gives the gas at the
-catalyst; PR 89's coupon fits and its two growth links (run_geom.growth_columns) give the growth. Real geometries
-from preheat.csv sit on this map at their own (T, tau).
+zone (any bore and length that give that tau), cooled at once (an ideal quench), then follows today's option C tube
+from the preheat furnace body's end (x = -260 mm) to the coupon: the bare gap, the growth furnace's vestibule and
+half the growth zone at 750 C (tube1d.solve with the preheat off: below 500 K nothing reacts, so the gas's colder
+entry into this tail changes nothing). CRECK C1-C3 HT gives the gas at the catalyst; PR 89's coupon fits and its two
+growth links (run_geom.growth_columns) give the growth. A real preheat adds the time its gas spends cooling in the
+preheat furnace's unheated end (120 mm of 2 in. tube holds the gas 1 to 2 s; a 10 mm tube about 0.06 s), so it sits
+on this map at a longer effective time than its heated zone alone gives.
 
     python map_ttau.py --workers 4          # -> out/map_ttau.csv and out/map_ttau_growth.csv
 """
@@ -37,16 +39,18 @@ _TAIL = {}
 
 
 def tail(Tp: float):
-    """Today's tube downstream of the preheat zone at this preheat set point: gas temperature and ring times."""
+    """Today's tube downstream of the preheat furnace's body (x > -260 mm), preheat off: gas temperature and ring
+    times (the same for every preheat point)."""
+    Tp = None
     if Tp not in _TAIL:
         X = C.mixture(BASE["r"], BASE["dil"], BASE["inert"], BASE["water_ppm"])
         g = T1.geometry()
-        r = T1.solve(g, Tp, BASE["Tf_C"], gas=X, sccm=Q)
+        r = T1.solve(g, None, BASE["Tf_C"], gas=X, sccm=Q)
         x, Tg = r["x_mm"], r["Tg"]
         t = 0.5 * (r["t_edge"][:-1] + r["t_edge"][1:])
         dt = np.diff(np.concatenate([[0.0], 0.5 * (t[1:] + t[:-1]), [t[-1] + 0.5 * (t[-1] - t[-2])]]))
         pre, grow = r["furnaces"]
-        m = (x > pre["b"]) & (x < 7.5)
+        m = (x > pre["body_b"]) & (x < 7.5)
         _TAIL[Tp] = dict(x=x[m], Tg=Tg[m], dt=dt[m], r=r, i_c=int(np.where(x[m] < 0)[0][-1]),
                          gas_C_at_coupon=float(np.interp(0.0, r["edges_mm"], r["Tg_edge"]) - 273.15),
                          seal_in=float(r["Tw"][0] - 273.15), seal_out=float(r["Tw"][-1] - 273.15),

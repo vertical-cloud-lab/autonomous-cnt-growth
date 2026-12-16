@@ -69,6 +69,7 @@ TODAY = dict(
     trace_C=None,                        # heat tracing of the bare gap and the bodies' facing ends (C), or None
     shift=0.0,                           # wall-profile bracket: flat zones +-shift mm each side, body ends fixed
     reducer_loss=True,
+    reducer_x=None,                      # where the narrow preheat tube ends (mm); None: the preheat body's end
 )
 
 
@@ -155,6 +156,8 @@ def bores(g: dict, xc_mm):
     (multizone: at the start of the transition, inside the body)."""
     pre, grow = furnaces(g)
     x_red = pre["body_b"] if g["layout"] != "multizone" else pre["b"]
+    if g.get("reducer_x") is not None:
+        x_red = float(g["reducer_x"])
     narrow = (g["pre_id"] != g["grow_id"]) or (g["pre_od"] != g["grow_od"])
     up = (np.asarray(xc_mm) < x_red) if narrow else np.zeros(len(xc_mm), bool)
     Ro = np.where(up, g["pre_od"], g["grow_od"]) / 2e3

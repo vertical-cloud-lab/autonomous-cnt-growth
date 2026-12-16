@@ -63,6 +63,13 @@ SPECIES = {
                            vp=("cc", 1.97e-2, 94.9e3, 372.4)),
     "pyrene":         dict(creck=None, abf="A4", M=202.25, C=16, H=10, ring=4,
                            vp=("cc", 5.37e-4, 97.8e3, 424.2)),
+    # CRECK's C10H8 is a lumped sink for all molecular growth past benzene (ten irreversible routes, one way back):
+    # the tar beyond benzene. Its mass is counted at naphthalene's molar mass; where it condenses is bracketed by
+    # giving it naphthalene's (above), phenanthrene's or pyrene's volatility.
+    "tar as phenanthrene": dict(creck="C10H8", abf=None, M=128.17, C=14, H=10, ring=3,
+                                vp=("cc", 1.97e-2, 94.9e3, 372.4)),
+    "tar as pyrene":       dict(creck="C10H8", abf=None, M=128.17, C=16, H=10, ring=4,
+                                vp=("cc", 5.37e-4, 97.8e3, 424.2)),
 }
 # Fuller, Schettler and Giddings diffusion volumes (C 15.9, H 2.31, aromatic ring -18.3; H2 6.12, C2H4 41.04,
 # CH4 25.14, C2H6 45.66, Ar 16.2, He 2.67, H2O 13.1)
@@ -228,6 +235,7 @@ def condense(case_name: str, hist: dict, comp_abf: np.ndarray, comp_creck: np.nd
             n_i = y0 * mdot_mol                         # mol/s of the species entering the frozen section
             dep = {}
             dep_x = []
+            peak = 0.0
             S_max = 0.0
             sink_start = None
             for sgm in seg:
@@ -257,6 +265,8 @@ def condense(case_name: str, hist: dict, comp_abf: np.ndarray, comp_creck: np.nd
                 dep[sgm["part"]] = dep.get(sgm["part"], 0.0) + dm
                 if dm > 0:
                     dep_x.append((sgm["x_mm"], dm))
+                    area = math.pi * D_ * sgm["L"] * 1e4            # cm2
+                    peak = max(peak, dm / area)
             M = SPECIES[sp]["M"]
             to_mg = M * 1e3 * GROW_S
             total_in = y0 * mdot_mol
@@ -272,6 +282,7 @@ def condense(case_name: str, hist: dict, comp_abf: np.ndarray, comp_creck: np.nd
                 mg_per_run_entering=total_in * to_mg,
                 mg_per_run_deposited={k: v * to_mg for k, v in dep.items()},
                 mg_per_run_passing=n_i * to_mg, deposit_x_mm_10_50_90=[x10, x50, x90],
+                peak_deposit_mg_per_cm2_per_run=peak * to_mg,
                 max_core_supersaturation=S_max)
     return dict(case=case_name, freeze_x_mm=float(x[i0] * 1e3), Q_sccm=Q_sccm, variant=variant, species=out,
                 path=PATH)
@@ -314,5 +325,55 @@ def run(cases: dict, variants: dict) -> dict:
     return res
 
 
+# the cases (along-tube histories kept by run_geom.py --hist, all at 1,300 sccm, recipe A's ratio, dry, 750 C)
+CASES = {
+    "preheat off": "pre_off_Q1300",
+    "2 in. preheat, 200 mm, 750 C (PR 87's setting)": "pre_D50_L200_T750_Q1300",
+    "10 mm preheat, 100 mm, 850 C": "pre_D10_L100_T850_Q1300",
+    "10 mm preheat, 100 mm, 950 C (past the window)": "pre_D10_L100_T950_Q1300",
+}
+TRAP_WATER = dict(part="trap: water-cooled coil at 10 C (10 mm bore, 1 m)", D=0.010, L=1.0, T_C=10.0)
+TRAP_COLD = dict(part="trap: cold coil at -40 C (10 mm bore, 1 m)", D=0.010, L=1.0, T_C=-40.0)
+HOT = {"KF50 coupling and tee": 150.0}
+VARIANTS = {
+    "as drawn (no heating, no trap)": {},
+    "outlet end and tee held at 150 C": dict(outlet_trace_C=150.0, outlet_trace_from_mm=220.0, parts_C=HOT),
+    "outlet at 150 C, then a 10 C water-cooled trap": dict(outlet_trace_C=150.0, outlet_trace_from_mm=220.0,
+                                                          parts_C=HOT, trap=TRAP_WATER),
+    "outlet at 150 C, then a -40 C cold trap": dict(outlet_trace_C=150.0, outlet_trace_from_mm=220.0, parts_C=HOT,
+                                                    trap=TRAP_COLD),
+}
+
+
+def main():
+    import common as CC
+    X = CC.mixture(1.4, 0.0, "Ar", 0.0)
+    cases = {k: (v, 1300.0, X) for k, v in CASES.items()}
+    res = run(cases, VARIANTS)
+    meta = dict(method=__doc__.split("\n")[0], growth_step_s=GROW_S, freeze_C=FREEZE_C,
+                vapor_pressure_sources=__doc__.split("Vapor pressures")[1].split("python downstream.py")[0].strip(),
+                path_as_modeled=PATH)
+    # water: its frost point at the window's water levels (it never condenses at room temperature)
+    water = {f"{w} ppm": dew_point_C("water", w * 1e-6 * P_ATM) for w in (10, 50, 100, 200, 300)}
+    meta["water_frost_point_C"] = water
+    (OUT / "downstream.json").write_text(json.dumps(dict(meta=meta, cases=res), indent=1, default=float) + "\n")
+    print(json.dumps(water))
+    for lab, r in res.items():
+        print("==", lab, "freeze at", r["variants"]["as drawn (no heating, no trap)"]["freeze_x_mm"])
+        print("  ppm at the outlet", {k: round(v, 3) for k, v in r["ppm"]["outlet"]["abf"].items()})
+        print("  creck outlet", {k: round(v, 2) for k, v in r["ppm"]["outlet"]["creck"].items()})
+        for vn, v in r["variants"].items():
+            print("  --", vn)
+            for sp, d in v["species"].items():
+                for mech, e in d.items():
+                    if e["mg_per_run_entering"] < 1e-4:
+                        continue
+                    dep = {k: round(x, 3) for k, x in e["mg_per_run_deposited"].items() if x > 1e-4}
+                    print(f"    {sp:14s} {mech:5s} {e['ppm_entering']:10.3f} ppm dew {e['dew_point_C']:7.1f} C "
+                          f"in {e['mg_per_run_entering']:9.3f} mg/run, pass {e['mg_per_run_passing']:9.3f}, "
+                          f"x10/50/90 {[round(a) if a == a else None for a in e['deposit_x_mm_10_50_90']]}, "
+                          f"Smax {e['max_core_supersaturation']:.3g}; {dep}")
+
+
 if __name__ == "__main__":
-    pass
+    main()
