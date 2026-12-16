@@ -1,0 +1,33 @@
+{
+ "title": "A cold load stresses the sled most, 2.7 MPa after 32 s; the window stays under 3.1 MPa",
+ "tag": "SIMULATED  |  preCICE temperatures; CalculiX 2.20 static stress",
+ "size": "full",
+ "name": "tc_stress",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/tc_load_center.json",
+   "what": "CalculiX static stress at chosen times"
+  }
+ ],
+ "numbers": {
+  "window_peak_MPa": 3.08,
+  "window_peak_at_s": 100.0,
+  "window_start_MPa": 2.96,
+  "sled_peak_MPa": 2.74,
+  "sled_peak_at_s": 32.0,
+  "carrier_peak_MPa": 2.15,
+  "carrier_peak_at_s": 32.0,
+  "coupon_peak_MPa": 0.45,
+  "coupon_peak_at_s": 72.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "49e2015",
+ "checks": "pass"
+}

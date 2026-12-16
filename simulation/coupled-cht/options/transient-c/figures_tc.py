@@ -195,49 +195,109 @@ def fig_coupling(run="tc_load_center"):
            numbers=nums, out=OUT)
 
 
-def fig_stress(runs=("tc_load_center", "tc_load_high775")):
-    """Peak tension in the window flat (behind the camera's slot) and in the carrier after a cold load."""
-    rows = []
-    for r in runs:
-        f = HERE / "out" / "stress" / f"{r}.json"
-        if f.exists():
-            for x in json.loads(f.read_text())["rows"]:
-                rows.append(dict(run=r, **x))
-    d = pd.DataFrame(rows)
-    if d.empty:
+def fig_switch(run="tc_switch_center", chem="chem/out/cat_center_argon_w0.csv"):
+    """After the valves switch from the pre-growth gas to the growth gas: the gas at the catalyst (transient chemistry)
+    and the coupon's temperature (two-way), on one time axis."""
+    d = pd.read_csv(CO / f"{run}.csv")
+    g = pd.read_csv(HERE / chem)
+    fin = g.iloc[-1]
+    t_g = g["t_s"].to_numpy()
+    share = {sp: g[f"X_{sp}"].to_numpy() / float(fin[f"X_{sp}"]) for sp in ("C2H4", "C6H6")}
+    def first_within(t, y, tol):
+        bad = np.abs(y - 1.0) > tol
+        idx = np.where(bad)[0]
+        return float(t[idx[-1] + 1]) if len(idx) and idx[-1] + 1 < len(t) else float(t[0])
+    t1 = first_within(t_g, share["C2H4"], 0.01)
+    t5 = first_within(t_g, share["C2H4"], 0.05)
+    tb5 = first_within(t_g, share["C6H6"], 0.05)
+    tt = np.concatenate([[0.0], d["t_s"].to_numpy()])
+    T0 = float(d["coupon_center_C"].iloc[0])
+    dT = np.concatenate([[0.0], d["coupon_center_C"].to_numpy() - T0])
+    T_end = float(d["coupon_center_C"].iloc[-1])
+    ok = np.abs(d["coupon_center_C"].to_numpy() - T_end) <= 1.0
+    bad = np.where(~ok)[0]
+    tT1 = float(d["t_s"].iloc[bad[-1] + 1]) if len(bad) else float(d["t_s"].iloc[0])
+    title = (f"After the switch, the catalyst sees steady gas within {t1:.0f}\u00a0s and the coupon cools "
+             f"{abs(dT[-1]):.1f}\u00a0K")
+    fig, ax = S.frame(title, "SIMULATED  |  Cantera 3.2 CRECK; preCICE: OpenFOAM v2412, CalculiX 2.20",
+                      rect=(0.12, 0.555, 0.62, 0.215))
+    ax.text(0.0, 1.06, "Gas at the catalyst, % of steady (1D, no layering)", transform=ax.transAxes, ha="left",
+            va="bottom", fontsize=S.pt(48), color=S.DARK)
+    ax.plot(t_g, 100 * share["C2H4"], color=S.EMPH, lw=S.LW, zorder=3)
+    ax.plot(t_g, 100 * share["C6H6"], color=S.GRAY, lw=S.LW * 0.7, zorder=2)
+    ax.set_xlim(0, 240)
+    ax.set_ylim(0, 115)
+    ax.set_yticks([0, 50, 100])
+    ax.set_xticklabels([])
+    S.end_label(ax, 240, 100, "ethylene", color=S.EMPH, va="bottom")
+    ax.text(48, 35, "benzene", color=S.GRAY, fontsize=S.pt(48), ha="left", va="center")
+    ax.plot([t1], [99.0], "o", color=S.DARK, ms=12, zorder=4)
+    ax.text(t1 + 6, 88, f"within 1 % at {t1:.0f} s", ha="left", va="top", fontsize=S.pt(48), color=S.DARK)
+    ax2 = fig.add_axes((0.12, 0.225, 0.62, 0.215))
+    ax2.text(0.0, 1.06, "Coupon center, change since the switch (K)", transform=ax2.transAxes, ha="left",
+             va="bottom", fontsize=S.pt(48), color=S.DARK)
+    S.style_axes(ax2) if hasattr(S, "style_axes") else None
+    for sp in ("top", "right"):
+        ax2.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax2.spines[sp].set_color(S.GRAY)
+    ax2.tick_params(labelsize=S.pt(48), colors=S.GRAY, labelcolor=S.DARK)
+    ax2.plot(tt, dT, color=S.EMPH, lw=S.LW)
+    ax2.axhline(0.0, color=S.LIGHT, lw=S.LW_REF)
+    ax2.set_xlim(0, 240)
+    ax2.set_ylim(min(-2.5, float(dT.min()) - 0.5), 0.5)
+    ax2.set_xlabel("Seconds after the valves switch to the growth gas", fontsize=S.pt(48), color=S.DARK)
+    S.end_label(ax2, 240, float(dT[-1]), f"{T_end:.1f} °C", color=S.EMPH)
+    S.save(fig, "tc_switch", [SRC(f"out/coupled/{run}.csv", "two-way switch at the center"),
+                              SRC(chem, "transient chemistry at the catalyst, center, dry")],
+           numbers=dict(C2H4_within_1pct_s=t1, C2H4_within_5pct_s=t5, C6H6_within_5pct_s=tb5,
+                        coupon_change_K=round(float(dT[-1]), 2), coupon_start_C=round(T0, 2),
+                        coupon_end_C=round(T_end, 2), coupon_within_1K_of_end_s=tT1), out=OUT)
+
+
+def fig_stress(run="tc_load_center"):
+    """Peak tension in each quartz part after a cold load at the center: the window flat (behind the camera's slot)
+    against its limit, and the cold sled, carrier and coupon."""
+    f = HERE / "out" / "stress" / f"{run}.json"
+    if not f.exists():
         return
-    win = d[d.part == "TUBE"].copy()
-    car = d[d.part == "CARRIER"].copy()
-    wmax = float(win.window_flat_max_principal_MPa.max())
-    title = (f"Loading a cold carrier raises the window's peak tension to {wmax:.1f} MPa, "
-             f"{'below' if wmax < 3.5 else 'above'} the 3.5 MPa limit")
-    fig, ax = S.frame(title, TAG2 + "; CalculiX static stress", rect=(0.12, 0.20, 0.62, 0.56))
+    d = pd.DataFrame(json.loads(f.read_text())["rows"])
+    d = d[d.t_s <= 300.0]
+    parts = {}
+    for part in ("TUBE", "SLED", "CARRIER", "COUPON"):
+        g = d[d.part == part].sort_values("t_s")
+        key = "window_flat_max_principal_MPa" if part == "TUBE" else "max_principal_MPa"
+        parts[part] = (g.t_s.to_numpy(), g[key].to_numpy())
+    tw, yw = parts["TUBE"]
+    ts, ys = parts["SLED"]
+    i_s = int(np.argmax(ys))
+    title = (f"A cold load stresses the sled most, {ys[i_s]:.1f}\u00a0MPa after {ts[i_s]:.0f}\u00a0s; the window "
+             f"stays under {np.ceil(yw.max() * 10) / 10:.1f}\u00a0MPa")
+    fig, ax = S.frame(title, "SIMULATED  |  preCICE temperatures; CalculiX 2.20 static stress",
+                      rect=(0.12, 0.20, 0.62, 0.56))
     ax.axhline(3.5, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
-    ax.text(0.2, 3.6, "limit 3.5 MPa (half the 7 MPa design tension)", ha="left", va="bottom", fontsize=S.pt(48),
+    ax.text(298, 3.58, "limit 3.5 MPa, half the 7 MPa design tension", ha="right", va="bottom", fontsize=S.pt(48),
             color=S.DARK)
-    nums = {}
-    for r in runs:
-        w = win[win.run == r].sort_values("t_s")
-        c = car[car.run == r].sort_values("t_s")
-        if w.empty:
-            continue
-        col = S.EMPH if r.endswith("center") else S.GRAY
-        ax.plot(w.t_s / 60.0, w.window_flat_max_principal_MPa, color=col, lw=S.LW, marker="o", ms=10)
-        ax.plot(c.t_s / 60.0, c.max_principal_MPa, color=col, lw=S.LW * 0.6, ls=(0, (1, 1.5)))
-        lab = "1,500 sccm, 750 °C" if r.endswith("center") else "1,700 sccm, 775 °C"
-        S.end_label(ax, float(w.t_s.iloc[-1]) / 60.0, float(w.window_flat_max_principal_MPa.iloc[-1]),
-                    f"window, {lab}", color=col)
-        S.end_label(ax, float(c.t_s.iloc[-1]) / 60.0, float(c.max_principal_MPa.iloc[-1]), "carrier", color=col)
-        nums[r] = dict(window_max_MPa=round(float(w.window_flat_max_principal_MPa.max()), 2),
-                       window_t_at_max_s=float(w.t_s.iloc[int(np.argmax(w.window_flat_max_principal_MPa.values))]),
-                       window_steady_MPa=round(float(w.window_flat_max_principal_MPa.iloc[0]), 2),
-                       carrier_max_MPa=round(float(c.max_principal_MPa.max()), 2))
-    ax.set_xlim(0, 8.2)
-    ax.set_ylim(0, 4.5)
-    ax.set_xlabel("Minutes after the carrier arrives", fontsize=S.pt(48), color=S.DARK)
+    ax.plot(tw, yw, color=S.EMPH, lw=S.LW, marker="o", ms=12, zorder=3)
+    S.end_label(ax, float(tw[-1]), float(yw[-1]) - 0.32, "window flat", color=S.EMPH, ha="right", dx_px=0)
+    nums = dict(window_peak_MPa=round(float(yw.max()), 2), window_peak_at_s=float(tw[int(np.argmax(yw))]),
+                window_start_MPa=round(float(yw[0]), 2))
+    for part in ("SLED", "CARRIER", "COUPON"):
+        t, y = parts[part]
+        k = int(np.argmax(y))
+        nums[f"{part.lower()}_peak_MPa"] = round(float(y[k]), 2)
+        nums[f"{part.lower()}_peak_at_s"] = float(t[k])
+    t, y = parts["SLED"]
+    ax.plot(t, y, color=S.GRAY, lw=S.LW * 0.8, marker="o", ms=10, zorder=2)
+    ax.text(80, 1.75, "quartz sled", ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
+    ax.text(298, 1.22, f"at their peaks: carrier {nums['carrier_peak_MPa']:.1f} MPa, coupon "
+                       f"{nums['coupon_peak_MPa']:.1f} MPa", ha="right", va="bottom", fontsize=S.pt(48), color=S.GRAY)
+    ax.set_xlim(0, 300)
+    ax.set_ylim(0, 4.2)
+    ax.set_xlabel("Seconds after the cold carrier arrives (center point)", fontsize=S.pt(48), color=S.DARK)
     ax.set_ylabel("Peak tension (MPa)", fontsize=S.pt(48), color=S.DARK)
-    S.save(fig, "tc_stress", [SRC(f"out/stress/{r}.json", "stress at chosen times") for r in runs], numbers=nums,
-           out=OUT)
+    S.save(fig, "tc_stress", [SRC(f"out/stress/{run}.json", "CalculiX static stress at chosen times")],
+           numbers=nums, out=OUT)
 
 
 def fig_unload():
@@ -281,6 +341,8 @@ def main(which):
         fig_load()
     if not which or "coupling" in which:
         fig_coupling()
+    if not which or "switch" in which:
+        fig_switch()
     if not which or "stress" in which:
         fig_stress()
     if not which or "unload" in which:

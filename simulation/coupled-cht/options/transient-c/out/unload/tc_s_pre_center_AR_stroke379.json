@@ -1,0 +1,17 @@
+{
+ "src": "tc_s_pre_center",
+ "gas": "AR",
+ "stroke_C": 379.0,
+ "h_start_W_m2K": 8.33,
+ "T_start_mean_C": 379.0,
+ "time_carrier_below_60C_min": 8.133333333333333,
+ "time_carrier_below_50C_min": 9.533333333333333,
+ "time_sled_below_60C_min": 8.133333333333333,
+ "h_end_ratio": 0.068,
+ "ccx": {
+  "seconds": 269.6,
+  "log": "/home/runner/work/cht-runs/unload_tc_s_pre_center_AR_stroke379/job.log",
+  "warnings": 0
+ },
+ "note": "film coefficient follows the mean temperature of a first pass (h ~ dT^1/4)"
+}

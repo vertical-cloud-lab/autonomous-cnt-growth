@@ -1,0 +1,76 @@
+{
+ "name": "tc_switch_center",
+ "mode": "switch",
+ "point": "center",
+ "gas": {
+  "C2H4": 875.0,
+  "H2": 625.0
+ },
+ "windows": 60,
+ "final": {
+  "t_s": 240.0,
+  "coupon_center_C": 726.5015000000001,
+  "coupon_top_mean_C": 726.1950682926829,
+  "coupon_top_min_C": 725.215,
+  "coupon_top_max_C": 727.0600000000001,
+  "coupon_spread_K": 1.8450000000000273,
+  "carrier_mean_C": 725.0591032182103,
+  "carrier_min_C": 708.5550000000001,
+  "sled_mean_C": 729.5181456333974,
+  "sled_min_C": 708.803,
+  "window_out_min_C": 609.172,
+  "window_out_max_C": 703.024,
+  "window_in_min_C": 637.644,
+  "window_in_mean_C": 670.5544725274725,
+  "window_dT_through_K": 21.35347252747249,
+  "tube_bottom_x0_min_C": 731.35,
+  "tube_flat_mean_C": 732.040765337551
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 728.097,
+  "coupon_top_mean_C": 727.8216585365853,
+  "coupon_top_min_C": 726.91,
+  "coupon_top_max_C": 728.53,
+  "coupon_spread_K": 1.6200000000000045,
+  "carrier_mean_C": 727.0748791208791,
+  "carrier_min_C": 712.87,
+  "sled_mean_C": 731.725776631478,
+  "sled_min_C": 715.94,
+  "window_out_min_C": 607.4250000000001,
+  "window_out_max_C": 703.368,
+  "window_in_min_C": 634.5880000000001,
+  "window_in_mean_C": 669.2287527472528,
+  "window_dT_through_K": 20.65856287383508,
+  "tube_bottom_x0_min_C": 731.97,
+  "tube_flat_mean_C": 733.6408161158746
+ },
+ "time_within_2K_of_run_end_s": 4.0,
+ "time_within_5K_of_run_end_s": 4.0,
+ "time_within_1K_of_run_end_s": 64.0,
+ "coupon_change_last_60s_K": -0.14639999999985776,
+ "ref": {
+  "name": "tc_load_center",
+  "coupon_center_C": 728.045
+ },
+ "time_within_2K_of_ref_s": 4.0,
+ "time_within_5K_of_ref_s": 4.0,
+ "steady_openfoam": {
+  "src": "options/transient-c/out/steady3d/tc_center_ss.json",
+  "coupon_center_C": 737.3,
+  "coupon_range_K": 1.9
+ },
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0484187646,
+  "gas_to_carrier": 0.702456131,
+  "gas_to_tube": 10.8554549,
+  "gas_to_sled": 0.328366031
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 411.0,
+  "tail": [
+   "fluid=0 solid=0"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "point": "center",
+ "water_ppm": 50.0,
+ "style": "argon",
+ "t_gas_on_s": 510.0,
+ "coupon_sources": {
+  "load": "tc_load_center.csv",
+  "switch": "tc_switch_center.csv"
+ },
+ "chem_source": "cat_center_argon_w50.csv",
+ "coupon_at_gas_on_C": 728.04,
+ "coupon_at_reduce_start_C": 702.14,
+ "catalyst": {
+  "series": "/home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/out/full_run/center_w50.csv",
+  "H_final_um": 787.4563574241878,
+  "t_growth_start_s": 525.5,
+  "t_stop_s": NaN,
+  "reactor_offsets": {
+   "lv": 0.2952141715023954,
+   "lt": -0.006518772453220459
+  },
+  "H_final_um_p16_50_84": [
+   593.9549032562584,
+   834.3171303363622,
+   1193.7811931608048
+  ]
+ }
+}

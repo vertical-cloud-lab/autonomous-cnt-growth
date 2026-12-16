@@ -5,8 +5,9 @@ Post this as the comment that starts the ORC session on issue 84 (or on this PR)
 grid ([`../../sweep-c/orc/BRIEF.md`](../../sweep-c/orc/BRIEF.md)), the twin's remaining jobs and the `cht1` fetch
 ([`../../../orc/BRIEF.md`](../../../orc/BRIEF.md)): the lists are independent, so submit them side by side.
 
-It runs about **SIZE_WORK core-hours of CPU work (about SIZE_ALLOC allocated)**, no GPUs: 34 jobs of 8 cores, about
-WALL hours of wall time if ORC runs 20 or more at once.
+It runs about **140 core-hours of CPU work (about 240 allocated)**, no GPUs: 34 jobs of 8 cores, about 5 to 6 hours
+of wall time if ORC runs 20 or more at once, and keeps about 16 GB raw (4.5 GB compressed). With PR 89's steady grid
+(230 core-hours of work, 340 allocated) the shared session comes to about 370 core-hours of work and 580 allocated.
 
 ## What runs, and why each case
 
@@ -25,17 +26,21 @@ steady window (`../cases.py`):
 ## Size, from the runner's own timings
 
 The runner's coupled runs used 2 OpenFOAM ranks and CalculiX on 1 thread, sharing 4 vCPUs with other work, so these
-are upper bounds per core. One explicit 4 s window with 12 gas iterations took 8 to 13 s of wall time (about 0.5
-core-minutes); one steady pseudo-window with 40 gas iterations took 43 s. Implicit coupling averages about 2.5
-iterations per window (ping J: 2.2), so an ORC window costs about 2.5 times an explicit one.
+are upper bounds per core. One explicit window with 12 gas iterations took 6.5 to 13 s of wall time (0.2 to 0.5
+core-minutes; the 4 s load at the center: 120 windows in 778 s); one steady pseudo-window with 40 gas iterations took
+43 to 50 s. Implicit coupling averages about 2.5 iterations per window (ping J: 2.2), so an ORC window costs about 2.5
+times an explicit one: about 50 core-seconds (0.014 core-hours), and 0.07 core-hours for a steady pseudo-window. The
+allocation assumes 60 % parallel efficiency on 6 OpenFOAM ranks of the coarse mesh; the medium mesh costs about 3
+times the coarse. Read every size as plus or minus 50 %. Kept data: CalculiX writes 0.67 MB per window and the gas
+14 MB per written time (runner's `tc_load_center`: 80 MB and 12 times); both are text and compress about 3.5 times.
 
 | List | Windows | Core-hours of work | Allocated (8 cores x wall) | Kept data, raw (zstd) |
 |---|---|---|---|---|
-| `prep` | (2 OpenFOAM steady cases, 2,000 and 3,000 iterations) | PREP_W | PREP_A | 1.5 GB (0.4) |
-| `steady` | 6 x 40 | STEADY_W | STEADY_A | 2 GB (0.5) |
-| `transient` | 4 x (330 + 300 + 300 + 150 + 270) | TRANS_W | TRANS_A | TRANS_D |
-| `checks` | 600 + 150 + 150 + 300 (medium) + 150 + 560 | CHECK_W | CHECK_A | CHECK_D |
-| **Total** | | **about SIZE_WORK** | **about SIZE_ALLOC** | **about TOTAL_D** |
+| `prep` | (2 OpenFOAM steady cases, 2,000 and 3,000 iterations) | 3 | 10 | 1.5 GB (0.4) |
+| `steady` | 6 x 40 (one on the medium mesh) | 22 | 37 | 2 GB (0.5) |
+| `transient` | 4 x (330 + 300 + 300 + 150 + 270) = 5,400, plus the post-steps | 79 | 140 | 9 GB (2.5) |
+| `checks` | 600 + 150 + 150 + 300 (medium) + 150 + 560 | 32 | 53 | 4 GB (1.1) |
+| **Total** | 34 jobs | **about 140** | **about 240** | **about 16 GB (4.5)** |
 
 Kept per coupled case: CalculiX's `.frd` (every window), the deck, the view factors' hash (the 0.2 GB file itself is
 rebuilt from the mesh and the seed), the gas's written time folders (12 per run), `postProcessing/` (probes, wall
@@ -75,7 +80,7 @@ packing.
    temperature and peak tension during the load, the switch's coupon step, and the cool-down's time to 300 °C. Then
    `python options/transient-c/full_run.py <point>` at the four points with the ORC coupon histories.
 7. **Archive:** per CLAUDE.md's ORC provenance rules: scrub, encrypt each bundle to both keys for the Actions
-   artifact, a Zenodo dataset record for the campaign (TOTAL_DZ compressed, under its 50 GB), plain copies to the
+   artifact, a Zenodo dataset record for the campaign (about 4.5 GB compressed, under its 50 GB), plain copies to the
    Box and OneDrive request folders, and the DOI in `MANIFEST.csv` and this folder's results README.
 8. **Report** in the thread: the job table, the runner-against-ORC table, whether implicit coupling or the medium
    mesh moves any answer by more than 2 K or 0.3 MPa, and the data table (what, size, sha256, where each copy lives).

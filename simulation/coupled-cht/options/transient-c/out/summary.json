@@ -1,0 +1,361 @@
+{
+ "load": {
+  "center": {
+   "run": "tc_load_center",
+   "ref": "tc_s_pre_center",
+   "coupon_steady_C": 728.3,
+   "set_point_minus_coupon_K": null,
+   "t_within_5K_s": 312.0,
+   "t_within_3K_s": 340.0,
+   "t_within_2K_s": 364.0,
+   "recipe_ready_s": 400.0,
+   "coupon_at_210s_C": 702.1,
+   "coupon_spread_peak_K": 9.5,
+   "coupon_spread_peak_at_s": 68.0,
+   "window_out_min_C": 544.3,
+   "window_out_min_at_s": 60.0,
+   "window_out_steady_C": 608.2,
+   "window_dip_K": 63.9,
+   "tau_fit_s": 60.4
+  },
+  "high775": {
+   "run": "tc_load_high775",
+   "ref": "tc_s_pre_high775",
+   "coupon_steady_C": 752.6,
+   "set_point_minus_coupon_K": null,
+   "t_within_5K_s": 296.0,
+   "t_within_3K_s": 324.0,
+   "t_within_2K_s": 348.0,
+   "recipe_ready_s": 384.0,
+   "coupon_at_210s_C": 730.2,
+   "coupon_spread_peak_K": 10.6,
+   "coupon_spread_peak_at_s": 68.0,
+   "window_out_min_C": 560.7,
+   "window_out_min_at_s": 56.0,
+   "window_out_steady_C": 626.4,
+   "window_dip_K": 65.7,
+   "tau_fit_s": 57.2
+  }
+ },
+ "load_variants": {
+  "tc_load_center_ow_frozen": {
+   "run": "tc_load_center_ow_frozen",
+   "ref": "tc_s_pre_center",
+   "coupon_steady_C": 728.3,
+   "set_point_minus_coupon_K": null,
+   "t_within_5K_s": 240.0,
+   "t_within_3K_s": 260.0,
+   "t_within_2K_s": 276.0,
+   "recipe_ready_s": 320.0,
+   "coupon_at_210s_C": 718.9,
+   "coupon_spread_peak_K": 9.2,
+   "coupon_spread_peak_at_s": 60.0,
+   "window_out_min_C": 561.6,
+   "window_out_min_at_s": 52.0,
+   "window_out_steady_C": 608.2,
+   "window_dip_K": 46.6,
+   "tau_fit_s": 46.9
+  },
+  "tc_load_center_ow_radiation": {
+   "run": "tc_load_center_ow_radiation",
+   "ref": "tc_s_pre_center",
+   "coupon_steady_C": 728.3,
+   "set_point_minus_coupon_K": null,
+   "t_within_5K_s": 320.0,
+   "t_within_3K_s": 344.0,
+   "t_within_2K_s": 364.0,
+   "recipe_ready_s": 404.0,
+   "coupon_at_210s_C": 695.0,
+   "coupon_spread_peak_K": 8.4,
+   "coupon_spread_peak_at_s": 76.0,
+   "window_out_min_C": 548.3,
+   "window_out_min_at_s": 68.0,
+   "window_out_steady_C": 608.2,
+   "window_dip_K": 59.9,
+   "tau_fit_s": 62.3
+  },
+  "tc_load_center_h05": {
+   "run": "tc_load_center_h05",
+   "ref": "tc_s_pre_center",
+   "coupon_steady_C": 728.3,
+   "set_point_minus_coupon_K": null,
+   "t_within_5K_s": 412.0,
+   "t_within_3K_s": 468.0,
+   "t_within_2K_s": null,
+   "recipe_ready_s": 528.0,
+   "coupon_at_210s_C": 690.6,
+   "coupon_spread_peak_K": 9.2,
+   "coupon_spread_peak_at_s": 60.0,
+   "window_out_min_C": 560.6,
+   "window_out_min_at_s": 68.0,
+   "window_out_steady_C": 608.2,
+   "window_dip_K": 47.6,
+   "tau_fit_s": 85.0
+  }
+ },
+ "steady": {
+  "center": {
+   "two_way_coupon_C": 728.26,
+   "two_way_spread_K": 1.67,
+   "two_way_window_out_min_C": 608.2,
+   "openfoam_coupon_C": 737.3
+  },
+  "high775": {
+   "two_way_coupon_C": 752.56,
+   "two_way_spread_K": 1.8,
+   "two_way_window_out_min_C": 626.4,
+   "openfoam_coupon_C": 761.3
+  }
+ },
+ "switch_center": {
+  "start_C": 728.1,
+  "end_C": 726.5,
+  "change_K": -1.6,
+  "within_1K_of_end_s": 64.0,
+  "drift_last_60s_K": -0.15
+ },
+ "stress": {
+  "tc_load_center": {
+   "run": "tc_load_center",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    52.0,
+    72.0,
+    100.0,
+    148.0,
+    200.0,
+    300.0,
+    480.0
+   ],
+   "TUBE": {
+    "peak_MPa": 3.08,
+    "at_s": 100.0,
+    "first_MPa": 2.96,
+    "last_MPa": 2.96
+   },
+   "SLED": {
+    "peak_MPa": 2.74,
+    "at_s": 32.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.2
+   },
+   "CARRIER": {
+    "peak_MPa": 2.15,
+    "at_s": 32.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.25
+   },
+   "COUPON": {
+    "peak_MPa": 0.45,
+    "at_s": 72.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.16
+   }
+  },
+  "tc_load_high775": {
+   "run": "tc_load_high775",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    52.0,
+    72.0,
+    100.0,
+    148.0,
+    200.0,
+    300.0,
+    480.0
+   ],
+   "TUBE": {
+    "peak_MPa": 3.25,
+    "at_s": 100.0,
+    "first_MPa": 3.12,
+    "last_MPa": 3.12
+   },
+   "SLED": {
+    "peak_MPa": 2.86,
+    "at_s": 32.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.22
+   },
+   "CARRIER": {
+    "peak_MPa": 2.24,
+    "at_s": 32.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.27
+   },
+   "COUPON": {
+    "peak_MPa": 0.5,
+    "at_s": 72.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.18
+   }
+  }
+ },
+ "unload": {
+  "tc_s_pre_center_AR": {
+   "gas": "AR",
+   "start": "hot zone, mean 730 C",
+   "carrier_below_60C_min": 9.2,
+   "carrier_below_50C_min": 10.6
+  },
+  "tc_s_pre_center_AR_stroke379": {
+   "gas": "AR",
+   "start": "stroke end, mean 379 C",
+   "carrier_below_60C_min": 8.1,
+   "carrier_below_50C_min": 9.5
+  },
+  "tc_s_pre_center_HE": {
+   "gas": "HE",
+   "start": "hot zone, mean 730 C",
+   "carrier_below_60C_min": 5.6,
+   "carrier_below_50C_min": 6.4
+  }
+ },
+ "tube1d": {
+  "center": {
+   "ramp_min": 36.4,
+   "x0_within_2K_min": 38.0,
+   "seal_max_C": 29.2,
+   "cool_x0_below_300C_min": 46.0,
+   "cool_x0_below_100C_min": 106.0
+  },
+  "low": {
+   "ramp_min": 36.4,
+   "x0_within_2K_min": 38.0,
+   "seal_max_C": 32.2,
+   "cool_x0_below_300C_min": 46.0,
+   "cool_x0_below_100C_min": 106.0
+  },
+  "high725": {
+   "ramp_min": 35.1,
+   "x0_within_2K_min": 37.0,
+   "seal_max_C": 29.8,
+   "cool_x0_below_300C_min": 44.0,
+   "cool_x0_below_100C_min": 104.0
+  },
+  "high775": {
+   "ramp_min": 37.7,
+   "x0_within_2K_min": 39.0,
+   "seal_max_C": 30.7,
+   "cool_x0_below_300C_min": 47.0,
+   "cool_x0_below_100C_min": 108.0
+  }
+ },
+ "full_run": {
+  "center_w0_argon": {
+   "point": "center",
+   "water_ppm": 0.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv",
+    "switch": "tc_switch_center.csv"
+   },
+   "coupon_at_reduce_start_C": 702.14,
+   "coupon_at_gas_on_C": 728.04,
+   "height_10min_um": 378,
+   "height_p16_50_84_um": [
+    247,
+    349,
+    538
+   ],
+   "growth_start_after_gas_on_s": 15.5,
+   "example_instant_um": 407
+  },
+  "center_w100_argon": {
+   "point": "center",
+   "water_ppm": 100.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv",
+    "switch": "tc_switch_center.csv"
+   },
+   "coupon_at_reduce_start_C": 702.14,
+   "coupon_at_gas_on_C": 728.04,
+   "height_10min_um": 857,
+   "height_p16_50_84_um": [
+    645,
+    903,
+    1319
+   ],
+   "growth_start_after_gas_on_s": 15.5,
+   "example_instant_um": null
+  },
+  "center_w200_argon": {
+   "point": "center",
+   "water_ppm": 200.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv",
+    "switch": "tc_switch_center.csv"
+   },
+   "coupon_at_reduce_start_C": 702.14,
+   "coupon_at_gas_on_C": 728.04,
+   "height_10min_um": 876,
+   "height_p16_50_84_um": [
+    667,
+    951,
+    1369
+   ],
+   "growth_start_after_gas_on_s": 15.5,
+   "example_instant_um": null
+  },
+  "center_w50_argon": {
+   "point": "center",
+   "water_ppm": 50.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv",
+    "switch": "tc_switch_center.csv"
+   },
+   "coupon_at_reduce_start_C": 702.14,
+   "coupon_at_gas_on_C": 728.04,
+   "height_10min_um": 787,
+   "height_p16_50_84_um": [
+    594,
+    834,
+    1194
+   ],
+   "growth_start_after_gas_on_s": 15.5,
+   "example_instant_um": null
+  },
+  "high725_w0_argon": {
+   "point": "high725",
+   "water_ppm": 0.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv (scaled)",
+    "switch": "tc_switch_center.csv (shifted)"
+   },
+   "coupon_at_reduce_start_C": 678.37,
+   "coupon_at_gas_on_C": 703.37,
+   "height_10min_um": 242,
+   "height_p16_50_84_um": [
+    157,
+    235,
+    338
+   ],
+   "growth_start_after_gas_on_s": 13.0,
+   "example_instant_um": null
+  },
+  "low_w0_argon": {
+   "point": "low",
+   "water_ppm": 0.0,
+   "coupon_sources": {
+    "load": "tc_load_center.csv (scaled)",
+    "switch": "tc_switch_center.csv (shifted)"
+   },
+   "coupon_at_reduce_start_C": 702.14,
+   "coupon_at_gas_on_C": 728.04,
+   "height_10min_um": 378,
+   "height_p16_50_84_um": [
+    226,
+    340,
+    540
+   ],
+   "growth_start_after_gas_on_s": 15.0,
+   "example_instant_um": null
+  }
+ }
+}
