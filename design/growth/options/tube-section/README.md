@@ -10,7 +10,7 @@ measured.
 
 **Use flat, polished windows where the camera and backlight cross the wall, but keep the tube round.** The
 proposed section (2 below, agent-proposed DEC-390) is a round 50/44 mm fused-quartz tube with a 3 mm polished
-plate set into each side over 40 mm at the growth zone. Each plate is inset 2.5 mm, so the tube stays inside its
+plate set into each side at the growth zone. Each plate is inset 2.5 mm, so the tube stays inside its
 50 mm OD and its floor stays round.
 
 - **Imaging.** A round wall is a weak cylindrical lens. Through it, an in-focus edge blurs to 23.4 µm, against
@@ -35,16 +35,15 @@ RISK-390 and RISK-391. A quote request for a glassblower is drafted for Sterling
 ([`outreach/growth/quartz-window-tube-rfq.txt`](../../../../outreach/growth/quartz-window-tube-rfq.txt), not sent).
 
 **A finding that matters whichever section is chosen.** The camera looks through the full 13 mm depth of the
-catalyst square. At f/8 that depth blurs the forest's top edge to 145 to 235 µm (10–90 %) when the backlight
-fills the lens's acceptance. Heights still come out to about 1 µm (1σ), because the edge finder locates the
-middle of a wide, stable edge. That wide edge also averages out most of the round wall's lens error: only
--2.2 µm per mm of height and 1 µm between front-tall and back-tall forests. Sharpening the edge takes a
-narrower (telecentric) backlight, about 0.5°. With that backlight the round wall's error comes back in full:
-39 µm between front-tall and back-tall 3 mm forests, against the 20 µm target. Flat windows keep both options
-open. The narrow backlight must then be aimed well: tilting it 1 mrad (0.06°) puts 10 µm between front-tall and
-back-tall forests even through the flat windows, so it is aligned through the far window to about 0.5 mrad
-(REQ-392). That alignment also takes out a stock window's wedge. The backlight's divergence (C3) is not published,
-so measuring it is part of POC-IS-01 (RISK-391).
+catalyst square. At f/8 that depth blurs the forest's top edge to 145 to 235 µm (10 to 90 %) when the backlight
+fills the lens's acceptance. Heights still come out to about 1 µm (1σ), because the edge finder locates the middle
+of a wide, stable edge. That wide edge also averages out most of the round wall's lens error: only -2.2 µm per mm
+of height and 1 µm between front-tall and back-tall forests. Sharpening the edge takes a narrower (telecentric)
+backlight, about 0.5°. With that backlight the round wall's error comes back in full (the 39 µm above, against the
+20 µm target). Flat windows keep both options open. The narrow backlight must then be aimed well. Tilted 1 mrad
+(0.06°), it puts 10 µm between front-tall and back-tall forests even through the flat windows, so REQ-392 asks for
+0.5 mrad, set through the far window. That alignment also takes out a stock window's wedge. The backlight's
+divergence (C3) is not published, so measuring it is part of POC-IS-01 (RISK-391).
 
 ![front-tall vs back-tall](out/fig_imaging_front_back.png)
 
@@ -66,9 +65,9 @@ acts as a lens on the height axis. A flat wall does not.
 
 | | Imaging (f/8, 3 mm forest) | Coupon at 750 °C, 1,500 sccm | Stress, vacuum plus heat | Sealing | Load lock and sled | Fouling | Sourcing | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 1 round | in-focus edge 23.4 µm; 39 µm front vs back with a 0.5° backlight, 1 µm with a flooding one | 737.6 °C, 2.5 K spread | 2.4 MPa (slot cold spot); vacuum only compresses | KF50 couplings as today; no joints in the hot zone | round floor | curved wall, burns out evenly | stock (MTI, 179 USD for 1,000 mm) | fails the 20 µm target for in-focus detail and with a sharp backlight |
-| 2 inset windows | 11.2 µm; 0.1 µm front vs back; -1.0 µm/mm scale | 736.4 °C, 2.7 K spread | 4.7 MPa (margin 1.44); the window joints carry 4.0 MPa under vacuum | KF50 couplings as today; two fused quartz-to-quartz window joints, annealed | round floor; bore ±19.5 mm wide at the windows, sled ±14.6 mm | flats at the cold spot; slot plug during bakes | custom glassblowing (RFQ drafted); polished blanks 27.72 USD | **proposed** |
-| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | as 4 (pending) | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4–6 weeks, no price) | fails vacuum at 3 mm |
+| 1 round | in-focus edge 23.4 µm; 39 µm front vs back with a 0.5° backlight, 1 µm with a flooding one | 737.6 °C, 2.5 K spread | 2.4 MPa (slot cold spot); vacuum only compresses | KF50 couplings as today; no joints in the hot zone | round floor | curved wall, burns out evenly | stock (MTI, 179 USD for 1,000 mm) | fails the 20 µm target with a sharp (0.5°) backlight; reads the mean height with a flooding one, but with a 166 µm edge |
+| 2 inset windows | 11.2 µm; 0.1 µm front vs back; -1.0 µm/mm scale | 736.4 °C, 2.7 K spread | 4.7 MPa (margin 1.44); the window joints carry 4.0 MPa under vacuum | KF50 couplings as today; two fused quartz-to-quartz window joints, annealed | round floor; bore ±19.5 mm wide at the windows, sled ±14.6 mm | flats at the cold spot; slot plug during bakes | custom glassblowing (RFQ drafted); polished blanks 25.50 to 135.00 USD | **proposed** |
+| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | 733.1 °C, 2.3 K | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4 to 6 weeks, no price) | fails vacuum at 3 mm |
 | 4 rounded rectangle | as 3 | 734.5 °C, 2.3 K | 4.6 MPa (margin 1.49) | transitions to round ends, custom | flat floor: 0.37 mm step | corners R9 inside | custom only (TGP, SCHOTT), no price | works, but costs more and fits worse than 2 |
 | 5 square (PR 87) | 11.2 µm if polished | 737.0 °C, 2.1 K | 7.8 MPa at the corners (margin 0.87) | closing end walls: sharp inside corners, 4 seams | 0.37 mm step at the end walls | dead corners | custom glassblowing | fails vacuum at 3 mm; 5 mm walls would pass but push the corners further out |
 | 6 end-on | gas moves the edge 43 to 130 µm, the height up to 8 µm | no slots: no cold spot | round tube only | end viewport at room temperature (O-ring) | the transfer arm holds the downstream axis | cold end window collects tar | stock viewport; long-WD lens not in the BOM | baseline only |
@@ -83,9 +82,9 @@ slot's cold spot is 25 K colder at the outer face than the inner. Lens and camer
 lens (0.5X, object NA 0.031 at f/8) and Alvium 1800 U-319m (6.9 µm per pixel at the coupon, 14.2 x 10.65 mm
 field).
 
-**What hot quartz costs.** The index rises 0.0094 from room temperature to 744 °C. Through a 3 mm flat that
-moves the focus 0.96 mm, which is fixed and is set once. The cold spot under the slot makes a weak index
-gradient that changes the height scale by -1.3 to -1.6 µm per mm. That error is linear and is removed by
+**What hot quartz costs.** The index rises 0.0094 from room temperature to 744 °C. A 3 mm flat moves the focus
+0.96 mm, and heating it adds 13 µm of that, which is fixed and set once. The cold spot under the slot makes a weak
+index gradient that changes the height scale by -1.3 to -1.6 µm per mm. That error is linear and is removed by
 calibrating against a step gauge at temperature. Glow through the 470/10 filter at 750 °C is about 1e-7 of the
 backlight.
 
@@ -93,7 +92,7 @@ backlight.
 of the coupon lands in the image (the chief ray):
 
 <!-- table:chief -->
-| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10–90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |
+| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10-90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |
 |---|---|---|---|---|---|
 | round wall, 744 °C | 0.47 | 23.8 | 142 | -14 / -39 / -69 | 0.6 |
 | round wall with the slot cold spot | 0.48 | 23.4 | 143 | -16 / -44 / -77 | 1.4 |
@@ -114,7 +113,7 @@ far wall to a backlight of given divergence. Diffraction, the pixel, shot and re
 forest height against the bare coupon border in the same frame:
 
 <!-- table:frames -->
-| Wall | Backlight | Edge width 10–90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |
+| Wall | Backlight | Edge width 10-90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |
 |---|---|---|---|---|---|---|
 | 1 round wall (slot cold spot) | fills the lens | 166 / 235 | 1.0 | -2.2 | -1.0 | -15.4 |
 | 1 round wall (slot cold spot) | 0.5° half-angle | 69 / 83 | 0.8 | -7.8 | 39.3 | -14.8 |
@@ -128,12 +127,18 @@ forest height against the bare coupon border in the same frame:
 
 ![frames](out/fig_frames.png)
 
+**A growing forest** ([`anim_growth.py`](anim_growth.py), the clip's moving part; `out/anim_growth.json`). Through
+the round wall the gap between front-tall and back-tall readings grows with the forest: 6 µm at 0.3 mm, about 20
+µm at 1 mm, and about 39 µm from 2.3 mm on, where it levels off. Through the inset windows it stays within about 1
+µm. The level is what a fixed tilt of about 3 mrad in the line of sight would give (13 mm deep times 3 mrad): the
+round far wall bends the backlight like the tilt below, by an amount set by the edge's height in the tube.
+
 **Aiming the narrow backlight** (`frames.py --backlight-tilt-mrad`, section 2, 0.5° backlight). Tilting the
 backlight's axis up in the vertical plane, as a pointing error or a wedge in the far window would, adds a
 front-vs-back error that grows by about 10 µm per mrad. The tilt moves which edge of the forest's top casts the
 silhouette:
 
-| Backlight tilt, mrad | Front − back, µm | Scale, µm/mm | Edge 10–90 %, µm |
+| Backlight tilt, mrad | Front − back, µm | Scale, µm/mm | Edge 10-90 %, µm |
 |---|---|---|---|
 | 0 | -0.1 | -1.0 | 41 |
 | 0.5 | 4.9 | -1.0 | 48 |
@@ -171,18 +176,18 @@ recipe A's ratio (875 C₂H₄, 625 H₂), preheat off, 3,000 iterations.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 round tube (slots only) | 737.6 | 2.46 | 22.1 | 610 to 640 | 634 to 673 | 1323 | 69 | 10.9 | 253 | 0.10 |
 | 2 round tube, inset polished windows | 736.4 | 2.73 | 21.9 | 615 to 641 | 639 to 662 | 1251 | 73 | 10.8 | 251 | 0.10 |
-| 3 rectangular, sharp corners | pending | | | | | | | | | |
+| 3 rectangular, sharp corners | 733.1 | 2.28 | 21.5 | 612 to 639 | 636 to 663 | 1732 | 53 | 13.9 | 307 | 0.14 |
 | 4 rounded rectangle (R12) | 734.5 | 2.27 | 21.6 | 613 to 640 | 637 to 663 | 1654 | 55 | 13.3 | 296 | 0.14 |
 | 5 square section fused in (PR 87) | 737.0 | 2.12 | 21.8 | 615 to 645 | 639 to 666 | 1745 | 53 | 11.2 | 280 | 0.08 |
 | round tube, no slots (end-on view's gas) | 752.1 | 1.86 | no slot | 741 to 746 | 739 to 746 | 1325 | 70 | 10.9 | 258 | 0.06 |
 <!-- /table:cht -->
 
-The section barely changes the coupon. It sits 12 to 16 K below the furnace and stays within 2.8 K across
-14 mm in every slotted case. The slots cost that, not the section's shape: without them (the end-on case) the
-coupon sits at 752.1 °C, 2 K above the set point, with 1.9 K across it. PR 89's operating window was found with
-the slots in place, so it already includes this offset. The window under the slot runs 25 K cooler on its outer face than its inner face and about
-100 K below the tube elsewhere in every flat-windowed case. The larger rectangular bores slow the gas by 20 % and
-add 17 to 43 mL above 700 °C.
+The section barely changes the coupon. It sits 12 to 17 K below the furnace and stays within 2.8 K across 14 mm in
+every slotted case. The slots cost that, not the section's shape: without them (the end-on case) the coupon sits
+at 752.1 °C, 2 K above the set point, with 1.9 K across it. PR 89's operating window was found with the slots in
+place, so it already includes this offset. The window under the slot runs 25 K cooler on its outer face than its
+inner face and about 100 K below the tube elsewhere in every flat-windowed case. The larger bores (3 to 5) slow
+the gas by 20 to 23 % and add 27 to 54 mL above 700 °C.
 
 The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1,000 to 1,700 sccm):
 
@@ -213,12 +218,13 @@ strength. Maxima within 15 mm of the model's cut ends are end effects of the sup
 | 5 square section fused in (PR 87) | 7.79 (corners) | 4.49 | 5.97 | 2.86 | 7.77 (corners) | 0.87 | 6.2 |
 <!-- /table:stress -->
 
-Hand checks ([`stress/hand_checks.py`](stress/hand_checks.py)). A flat clamped at its edges under 1 atm carries
-q b²/(2 t²): 10.9 MPa for 44 mm flats at 3 mm (sections 3 and 5), 3.8 MPa for the rounded rectangle's 26 mm
-flats and 2.7 MPa for the inset windows. PR 87's square section with 5 mm walls would carry 3.2 MPa. The FEA differs where the edges are held differently:
-the square section's flats are 70 mm long between closing walls, which carry part of the load (7.8 MPa, not
-10.9), while the inset windows' edges turn with the round wall, closer to a simply supported plate (Roark's
-coefficient for a 40 x 21.8 mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints and 3.95 MPa mid-window).
+Hand checks ([`stress/hand_checks.py`](stress/hand_checks.py)). A flat clamped at its edges under 1 atm carries q
+b²/(2 t²): 10.9 MPa for 44 mm flats at 3 mm (sections 3 and 5), 3.8 MPa for the rounded rectangle's 26 mm flats
+and 2.7 MPa for the inset windows. PR 87's square section with 5 mm walls would carry 3.2 MPa. The FEA differs
+where the edges are held differently: the square section's flats are 70 mm long between closing walls, which carry
+part of the load (7.8 MPa, not 10.9), while the inset windows' edges turn with the round wall, closer to a simply
+supported plate (Roark's coefficient for a 40 x 21.8 mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints
+and 3.95 MPa mid-window).
 
 **Vacuum is a real case for option C.** The load lock is pumped to 10 Torr between transfers. A pump-purge or a
 leak check with the inner gate open puts nearly a full atmosphere on the window flats. The gas-ends work caps
@@ -272,6 +278,11 @@ and curved walls collect alike. Corners (3 and 5) and end walls (5) trap deposit
 harder to see and burn out. Proposed: an insulating plug in each slot, closed during the air bake so the window
 reaches furnace temperature and burns clean. It also cuts the slot's 22 W loss while the furnace idles. Track
 transmission with the backlight before every insert (RISK-341, REQ-341).
+
+The `transient-c/` run (issue 84, on PR 87's square section) puts each window's carbon at 0.64 to 6.4 nm per run,
+enough to halve the backlight within 1 to 18 runs, and proposes an 850 °C dry-air bake when it does (DEC-343,
+36.5 min). Section 2's windows sit at the same cold spot (outer face 615 to 641 °C against 615 to 645 °C), so
+those numbers and that bake carry over unchanged.
 
 ## Sourcing
 

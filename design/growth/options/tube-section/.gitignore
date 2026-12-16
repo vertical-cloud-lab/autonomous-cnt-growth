@@ -8,3 +8,5 @@ stress/out/*.npz
 *.cvg
 __pycache__/
 imaging/out/still_*.npz
+out/anim/
+out/anim_growth.npz

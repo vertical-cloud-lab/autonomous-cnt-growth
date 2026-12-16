@@ -88,7 +88,7 @@ def frames_table() -> list[str]:
     nar = load(IM / "frames_f8_bl0.5deg.json") or {"walls": {}}
     rows = [("S1_round", "1 round wall (slot cold spot)"), ("S2_dflat_polished", "2 inset polished windows"),
             ("flat_drawn_10um", "3, 4 flats as drawn, 10 µm thickness bow"), ("flat_polished", "5 polished square flats (and 3, 4 if polished)")]
-    L = ["| Wall | Backlight | Edge width 10–90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | "
+    L = ["| Wall | Backlight | Edge width 10-90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | "
          "Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |",
          "|---|---|---|---|---|---|---|"]
     for k, lab in rows:
@@ -111,7 +111,7 @@ def chief_table() -> list[str]:
             ("flat_drawn_2um@f/8", "flat as drawn, 2 µm bow"), ("flat_drawn_10um@f/8", "flat as drawn, 10 µm bow"),
             ("flat_drawn_25um@f/8", "flat as drawn, 25 µm bow"), ("round@f/10", "round wall, f/10"),
             ("flat_polished@f/10", "flat polished, f/10")]
-    L = ["| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10–90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | "
+    L = ["| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10-90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | "
          "Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |", "|---|---|---|---|---|---|"]
     for k, lab in rows:
         v = r.get(k)

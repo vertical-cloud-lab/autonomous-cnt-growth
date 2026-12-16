@@ -32,8 +32,9 @@ Could you quote the following, or suggest a better way to make it:
    50 mm OD everywhere. The two windows' faces should be parallel to each other and to the tube's axis
    within 0.5 degree.
 3. **Optical quality** over the central 16 x 12 mm of each window: both faces polished, and a thickness
-   variation of 2 micrometers or less across that area (the camera resolves about 7 micrometers, so the
-   wall must not act as a lens). Outside that area, fire-polished is fine. If you fuse in pre-polished
+   variation of 2 micrometers or less across that area apart from a uniform wedge (a wedge up to 10 arcmin
+   is fine, since we align the light through it; a bow is not, since the camera resolves about 7
+   micrometers and a bowed wall acts as a lens). Outside that area, fire-polished is fine. If you fuse in pre-polished
    plates, we can supply polished fused-quartz windows (for example 50.8 mm square, 3.18 mm thick), or
    you can source them.
 4. **Service:** 700 to 800 C in hydrogen and ethylene at 1 atm, with air bakes at 850 C between runs. The

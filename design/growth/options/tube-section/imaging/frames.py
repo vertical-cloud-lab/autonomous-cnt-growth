@@ -142,9 +142,12 @@ def transmission(tr: np.ndarray, lit: np.ndarray, top0: float, slope: float, rou
     return T
 
 
-def band_rows(zsub: np.ndarray) -> np.ndarray:
-    """Sub-rows near any edge the cases put in the frame (coupon top, forest tops); the rest are filled."""
+def band_rows(zsub: np.ndarray, span: tuple[float, float] | None = None) -> np.ndarray:
+    """Sub-rows near any edge the cases put in the frame (coupon top, forest tops); the rest are filled. `span`
+    (min and max forest height, mm) adds every row a forest top in that range could reach (anim_growth.py)."""
     need = (zsub >= Z_COUPON - 0.35) & (zsub <= Z_COUPON + 0.45)
+    if span is not None:
+        need |= (zsub >= Z_COUPON + span[0] - 0.35) & (zsub <= Z_COUPON + 1.02 * span[1] + 0.45)
     for _, h, shape in CASES:
         lo = Z_COUPON + h
         hi = lo + (0.02 * h if shape != "flat" else 0.0)

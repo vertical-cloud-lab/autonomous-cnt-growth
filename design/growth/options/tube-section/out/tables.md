@@ -3,7 +3,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 round tube (slots only) | 737.6 | 2.46 | 22.1 | 610 to 640 | 634 to 673 | 1323 | 69 | 10.9 | 253 | 0.10 |
 | 2 round tube, inset polished windows | 736.4 | 2.73 | 21.9 | 615 to 641 | 639 to 662 | 1251 | 73 | 10.8 | 251 | 0.10 |
-| 3 rectangular, sharp corners | pending | | | | | | | | | |
+| 3 rectangular, sharp corners | 733.1 | 2.28 | 21.5 | 612 to 639 | 636 to 663 | 1732 | 53 | 13.9 | 307 | 0.14 |
 | 4 rounded rectangle (R12) | 734.5 | 2.27 | 21.6 | 613 to 640 | 637 to 663 | 1654 | 55 | 13.3 | 296 | 0.14 |
 | 5 square section fused in (PR 87) | 737.0 | 2.12 | 21.8 | 615 to 645 | 639 to 666 | 1745 | 53 | 11.2 | 280 | 0.08 |
 | round tube, no slots (end-on view's gas) | 752.1 | 1.86 | no slot | 741 to 746 | 739 to 746 | 1325 | 70 | 10.9 | 258 | 0.06 |
@@ -30,7 +30,7 @@
 <!-- /table:stress -->
 
 <!-- table:frames -->
-| Wall | Backlight | Edge width 10–90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |
+| Wall | Backlight | Edge width 10-90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |
 |---|---|---|---|---|---|---|
 | 1 round wall (slot cold spot) | fills the lens | 166 / 235 | 1.0 | -2.2 | -1.0 | -15.4 |
 | 1 round wall (slot cold spot) | 0.5° half-angle | 69 / 83 | 0.8 | -7.8 | 39.3 | -14.8 |
@@ -43,7 +43,7 @@
 <!-- /table:frames -->
 
 <!-- table:chief -->
-| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10–90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |
+| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10-90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |
 |---|---|---|---|---|---|
 | round wall, 744 °C | 0.47 | 23.8 | 142 | -14 / -39 / -69 | 0.6 |
 | round wall with the slot cold spot | 0.48 | 23.4 | 143 | -16 / -44 / -77 | 1.4 |
