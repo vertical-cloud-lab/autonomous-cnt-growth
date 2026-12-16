@@ -6,7 +6,7 @@ ends, each part named and labeled with its line in [`design/growth/bom.csv`](../
 [`../../cad/render_ends.py`](../../cad/render_ends.py) makes the stills and the clip from it.
 
 **Clip (preliminary, unlisted):** [youtube.com/watch?v=1rGPJ8oXWwk](https://www.youtube.com/watch?v=1rGPJ8oXWwk) (21 s, 1920 x 1080, 30 fps): the overview, then the exhaust
-end with its labels, then the water end.
+end with its labels, then the water end. The clip's RENDER tag reads e8634af because it was rendered before the model was committed (98c7a25, the same geometry); the stills were re-rendered after that commit and carry it.
 
 ## Files
 
