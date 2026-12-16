@@ -61,7 +61,7 @@ def intro(timeline):
     start = {r["key"]: r["start"] for r in rows}
     keys = ["cw_evidence", "kit_growth", "kit_robot", "rc_machine", "cam_post", "rc_stands", "rc_coil", "rc_gate",
             "preheater", "site", "s1_cad"]
-    return INTRO.format(**{k: mmss(start[k] + 0.5) for k in keys})
+    return INTRO.format(**{k: mmss(start[k]) for k in keys})  # rounded down, as the chapter list and the cards
 
 
 def questions(timeline):

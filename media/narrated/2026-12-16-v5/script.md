@@ -37,7 +37,7 @@ DEC-301 is Rob's and Sterling's to settle.
 
 - **Source:** `media/parts-kit/` (ping G): full cut YX33mS3i3WU, `out/full/steps.json`; child 3 on issue 84 (`claude/v4-video-fixes` at dc3d76f): `kit-inserts.mp4`, `robotics-robot.mp4`, `media/narrated/v5-handoff/packaging.md`
 
-[kit_open] It starts with the parts. Here is every part we'd buy, 309 lines from 34 vendors, each out of its packaging with its part number and price.
+[kit_open] It starts with the parts. Here is every part on last week's list, 309 lines from 34 vendors, each out of its packaging with its part number and price.
 [kit_growth] The growth module is 125 lines, 50 to 60 thousand dollars: an MTI tube furnace, in a crate on a pallet, Lesker vacuum parts, a HeatWave heater, Alicat flow controllers and Swagelok valves.
 [kit_robot] The robot cell is the biggest kit. The MiR250 base and UR12e arm arrive assembled, on a pallet inside stacked pallet collars, as the integrator's unboxing video shows. Their price is a placeholder until a distributor quotes it.
 [kit_total] These bought parts come to 264 to 383 thousand dollars; machined parts, wiring, tools and services make up the rest.
@@ -57,7 +57,7 @@ DEC-301 is Rob's and Sterling's to settle.
 [rc_machine] Now the reaction chamber, the cold-wall cell as drawn. Its two stands are machined from aluminum bar: here FreeCAD's shop program cuts a computer model of the bar, the top face first, then the outline.
 [rc_stands] That program still cuts the first design's round cradle. The stands now have a V-groove instead, and are screwed to the deck from below.
 [rc_supports] Is the cross stable on them, without forcing the quartz? On round cradles only friction kept it from rolling. Now it sits in the two V-grooves, and four jack screws stop just short of its bottom flange, so it's held once in every direction and never twice.
-[supports_roll] Each bar is the twist on the cross at one build step; the red line is what friction on the old cradles could resist. Once the five kilogram gate valve hangs off the front, it wins by three and a half times.
+[supports_roll] Each bar is the twist on the cross at one build step; the red line is the most that friction on the old cradles could resist. Once the five kilogram gate valve hangs off the front, the twist is three and a half times that.
 [rc_stage] The heater stage, built on the bench first, rises into the bottom port on a flange that carries its power and thermocouple pins.
 [rc_gaskets] Each ConFlat port seals with a new copper gasket, used once. The bolts are drawn up evenly, a little at a time, until the flanges meet.
 [rc_inlet] Adapters on the side ports take the gas inlet and the exhaust.
@@ -65,7 +65,7 @@ DEC-301 is Rob's and Sterling's to settle.
 [cooling_load] At 950 degrees the heat-flow model puts 235 watts into the water, well inside the chiller's 400. A rough hand estimate goes as high as 628, so the first heater test measures the real load.
 [rc_gate] The gate valve weighs about 5 kilograms and hangs to one side, so in the old order someone had to hold it. Now a rest carries it while its four clamps go on, and slides out after. The robot loads every run through this valve.
 [rc_furnace] The tube furnace sits on shims, and its quartz tube is centered in the coupling with a feeler gauge before the coupling is tightened. Nothing bends the quartz: it sees about a third of the stress it's allowed.
-[preheater] This furnace is the preheater. It heats the gas on its way in, so the gas reaches the catalyst partly broken down, as it would in a hot-wall furnace, while the coupon has its own heater. In the model, acetylene at the catalyst rises from 29 to 576 parts per million.
+[preheater] This furnace is the preheater. It heats the gas on its way in, so the gas reaches the catalyst partly broken down, as it would in a hot-wall furnace. In the model, acetylene at the catalyst rises from 29 to 576 parts per million.
 [rc_holddown] With the cell pumped down, the exhaust bellows pulls hard enough to lift the inlet stand off its groove. A spring hold-down keeps it seated.
 [rc_gauges] A pressure gauge and a hygrometer go on the exhaust side.
 [rc_leak] A dry scroll pump goes on the shelf below. Last comes the leak check: pump down to 1 torr, close the valve, and watch for 10 minutes. The cell passes if the pressure rises less than 4 millitorr a minute.
@@ -74,15 +74,17 @@ DEC-301 is Rob's and Sterling's to settle.
 
 ### 5. What the papers say, and what we propose
 
-- **Source:** `research/edison/2026-12-15-cold-vs-hot-wall/README.md` (sections 1 to 6; five Edison tasks and manual searches, claims checked in full text where tagged); Guzmán de Villoria et al., Nanotechnology 20, 405611 (2009), doi:10.1088/0957-4484/20/40/405611; Hart, van Laake and Slocum, Small 3, 772 (2007); Meshot et al., ACS Nano 3, 2477 (2009); Oliver et al., Rev. Sci. Instrum. 84, 115105 (2013); Li et al., J. Phys. Chem. C 120, 11277 (2016); BYU senior thesis 1769 (2025); child 1 on issue 84 (`claude/hot-vs-cold-wall` at 232e6a8): DEC-340, `design/growth/options/` (`bom-delta.md`, `cycle-time.md`, `twin-ops-cost.md`), the clips DitwPIJWCU8 and 8tLmiH2GeTw, POC-301's extension and POC-IS-01's stage T; see `factcheck.md`
+- **Source:** `research/edison/2026-12-15-cold-vs-hot-wall/README.md` (sections 1 to 6; five Edison tasks and manual searches, claims checked in full text where tagged); Guzmán de Villoria et al., Nanotechnology 20, 405611 (2009), doi:10.1088/0957-4484/20/40/405611; Hart, van Laake and Slocum, Small 3, 772 (2007); Meshot et al., ACS Nano 3, 2477 (2009); Oliver et al., Rev. Sci. Instrum. 84, 115105 (2013), and the same group's manual study, Oliver et al., ACS Nano 7, 3565 (2013); Li et al., J. Phys. Chem. C 120, 11277 (2016), also Hart's group; BYU senior thesis 1769 (2025); child 1 on issue 84 (`claude/hot-vs-cold-wall` at 232e6a8): DEC-340, `design/growth/options/` (`bom-delta.md`, `cycle-time.md`, `twin-ops-cost.md`), the clips DitwPIJWCU8 and 8tLmiH2GeTw, RISK-349; child 3's hot-wall preheater overlay (`preheater_hotwall.mp4`, gmJlwYDGlGQ, 0 to 17.96 s, before its closing still); POC-301's extension and POC-IS-01's stage T; see `factcheck.md`
 
-[cw_evidence] Here's why we changed course. The closest published copy of our cell had a cold-wall chamber, a small tube furnace preheating the gas, and the same kind of catalyst. Heated only from below, it grew sparse, poorly aligned forests, at every preheat and heater setting tried. A second heater above the sample fixed that, but it still grew under a millimeter where their tube furnace, tuned over years, grew one to three.
-[cw_preheat] Is a furnace upstream usual? Yes. The cold-wall reactors that grew millimeter forests broke the gas down first, with a preheater at 775 to 1,120 degrees, or fed acetylene directly. Ours runs at 750, and holds the gas 0.88 seconds, short of the 1 second we asked for.
-[c_overview] So we propose option C: a hot-wall tube, the kind of furnace BYU's recipe already runs in, with a camera looking through slots in the growth furnace and a load lock for the robot. Today's MTI furnace still preheats the gas. It adds 12 to 43 thousand dollars in parts, mostly waiting on quotes, and needs about twice the bench length.
-[c_loading] The robot sets the carrier on a quartz sled outside the load lock, and two magnetic arms draw it in and push it into the hot zone. Tube furnaces scatter from run to run, BYU's included. Automation helps: Robofurnace's forest heights scattered half as much as the same group's manual runs, and loading with a magnetic transfer arm cut another group's spread by three quarters.
+[cw_evidence] Here's why we changed course. This study built a cold-wall chamber much like ours: a small tube furnace preheating the gas, and the same kind of catalyst. Heated only from below, it grew sparse, poorly aligned forests, at every preheat and heater setting tried. A second heater above the sample fixed that, but it still grew under a millimeter where their tube furnace, tuned over years, grew one to three.
+[cw_preheat] Is a furnace upstream usual? Yes. In the cold-wall work that succeeded, the gas was broken down first, by a preheater at 775 to 1,120 degrees, or acetylene was fed straight in. Our preheater runs at 750, and holds the gas 0.88 seconds, short of the 1 second we asked for.
+[c_overview] So we propose option C: a hot-wall tube, the kind of furnace BYU's recipe already runs in, with a camera looking through slots in the growth furnace and a load lock for the robot. It adds 12 to 43 thousand dollars in parts, mostly waiting on quotes, and needs about twice the bench length.
+[c_gas] A transfer arm sets the coupon in the growth furnace, which stays hot all day, and today's furnace still preheats the gas. The wider tube holds the gas in the preheater 4.2 seconds, against 0.88 today. The growth furnace alone already gives the catalyst acetylene, and the preheater doubles it. At 850 degrees and above, the feed would crack into tar and soot.
+[c_loading] The robot sets the carrier on a quartz sled outside the load lock, and two magnetic arms draw it in and push it into the hot zone.
+[c_scatter] Tube furnaces scatter from run to run, BYU's included. In one group, an automated furnace scattered half as much as their manual runs. A magnetic arm that keeps the sample out of the hot zone while the gas changes over cut the scatter by three quarters.
 [b_reveal] The cold-wall cell stays as the challenger, with a second heater eight millimeters above the coupon, the fix that published cell needed.
-[poc_tests] Two tests decide between them, before anything for the cell is ordered. The extended POC-301 grows forests in the cell's own heating layout, from below only and then from both sides, next to tube-furnace growths, and sweeps the preheat from off to 950 degrees, with thermocouples on a dummy coupon to check the heater's reading. POC-IS-01 puts a camera on the end of Rob's tube furnace, with no change to the furnace, to measure height noise, glow, and how fast the tube clouds over.
-[poc_rule] The rule is written before any data. If the cell heated from below matches the tube furnace's forests, it stays. If only the one heated from both sides does, the two are compared on cost and imaging. If neither does, we build the tube. Either way, the decision is Rob's and Sterling's; our record only proposes.
+[poc_tests] First, the extended POC-301. It grows forests in the cell's own heating layout, from below only and then from both sides, next to tube-furnace growths. It also sweeps the preheat from off to 950 degrees, with thermocouples on a dummy coupon to check the heater's reading. Second, POC-IS-01 puts a camera on the end of Rob's tube furnace, with no change to the furnace, to measure height noise, glow, and how fast the tube clouds over.
+[poc_rule] If the cell heated from below matches the tube furnace's forests, it stays. If only the one heated from both sides does, the two are compared on cost and imaging. If neither does, we build the tube. Either way, the decision is Rob's and Sterling's; our record only proposes.
 
 ## Shop programs, wiring and custom pieces
 
@@ -143,9 +145,9 @@ DEC-301 is Rob's and Sterling's to settle.
 
 - **Source:** `media/figures-v3/growth_closeup/` (ping C); `simulation/coupled-cht/` (ping J): `out/figures/coupon_sizes.png`, `out/uniform_zone.csv`; child 1: `simulation/coupled-cht/options/` (`heatflow_results.mp4`, 5A6dLe-ByV8; `options_summary.csv`)
 
-[c1] Now one run, close up, in today's cell. A silicon coupon coated with alumina and iron rides on a quartz carrier onto the HeatWave heater.
+[c1] Now one run, close up, in the cell as drawn. A silicon coupon coated with alumina and iron rides on a quartz carrier onto the HeatWave heater.
 [coupon_sizes] A 3D model solves the gas and the solids together. The heater's hot zone is smaller than a 20 millimeter coupon, so its corners run 60 degrees colder than its center; a 15 millimeter coupon spans 12 degrees, a 10 millimeter one 7.5.
-[hf_coupons] Run on the other two layouts, the model shows why the tube appeals: the whole coupon is within 2 degrees of its center. A top heater makes the cell worse, not better: 34 degrees across, against 12 today.
+[hf_coupons] Run on the other two layouts, the model shows why the tube appeals: the whole coupon is within 2 degrees of its center. With a top heater, the cell's coupon spans 34 degrees, against 12 today.
 
 ### 13. Heat-up
 
@@ -161,9 +163,9 @@ DEC-301 is Rob's and Sterling's to settle.
 - **Source:** `closeup_3_gas`; ping J: `out/figures/chem_preheat.png`, `out/figures/inlet_seals.png`, RISK-312; child 1: RISK-349
 
 [c3] Then the carbon gas goes on: Alicat flow controllers meter ethylene and hydrogen through the preheating tube furnace.
-[chem_preheat] This is the chemistry behind the preheater: it raises the acetylene at the catalyst twentyfold and leaves the coupon's temperature alone.
-[hf_gas] Each curve follows the gas on its way to the coupon. The tube's wider bore keeps it hot about four seconds, and above 750 degrees that cracks too much of the ethylene into tar and soot, so its preheat stops there.
-[inlet_seals] The preheater also heats the inlet. In today's cell the coupling that grips the quartz tube settles near 300 degrees, past its O-ring's 204. The fix proposed is a water-cooled adapter, with a thermocouple there in the first heater test.
+[chem_preheat] The preheater's job is chemistry: it raises the acetylene at the catalyst twentyfold and leaves the coupon's temperature alone.
+[hf_gas] In the hot-wall tube, each curve follows the gas on its way to the coupon: hot in the preheater, cooler in the gap between the furnaces, then hot again around the coupon. The blue curve, at 750 degrees, is the hottest preheat the model found usable.
+[inlet_seals] The preheater also heats the inlet. In the cell as drawn, the coupling that grips the quartz tube settles near 300 degrees, past its O-ring's 204. The fix proposed is a water-cooled adapter, with a thermocouple there in the first heater test.
 
 ### 15. Growth and height imaging
 
@@ -292,14 +294,14 @@ DEC-301 is Rob's and Sterling's to settle.
 [q2] We'd match the first recipes to what your group grows now.
 [q3] Fifteen millimeters keeps the catalyst within ten degrees on this heater, and fits the robot, the camera and the indenter.
 [q4] With no lithography, a wedge or stripes would let the loop vary the iron on every coupon.
-[q5] The evaporator adds 137 to 181 thousand dollars in parts and saves about 190 hours of hand work a year.
-[q6] About 5,700 tested forests a year with unattended runs; about 1,400 without.
+[q5] The evaporator's parts cost 137 to 181 thousand dollars; it saves about 190 hours of hand work a year.
+[q6] Run unattended, the cell tests about 5,700 forests a year; run only while someone is present, about 1,400.
 [q7] The plan gives 15 weeks from the go-ahead, mostly student time.
 [q8] The thickness stations are sized to that number, so it sets what they cost.
 [q9] The proposal has to name the team, and someone has to keep the checks and training current.
 [q10] This sets who reviews the proposal.
 [q11] The checklist for Facilities lists what we need to know about each room.
-[q12] Rob, the last five are about your concern. Your answers decide whether the cold-wall cell stays as the challenger.
+[q12] Rob, the last five are about your concern. Your answers decide whether the cell stays in the running.
 [q13] This tells us which failure to test for first, and how to read the coupon's temperature.
 [q14] That spread is the yardstick the instrument has to beat.
 [q15] If a probe has to touch the growing forest, a tube furnace can't do that, and we'd need a cold window over a hot zone.

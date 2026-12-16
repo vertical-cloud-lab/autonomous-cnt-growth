@@ -409,6 +409,35 @@ def cw_evidence(out):
     c.save(out / "cw_evidence.png")
 
 
+def c_scatter(out):
+    """Run-to-run spread in forest height in Hart's group (Michigan, MIT): Robofurnace against the group's manual
+    runs (Oliver et al., Rev. Sci. Instrum. 84, 115105, 2013, and ACS Nano 7, 3565, 2013) and a magnetic transfer
+    arm against a sample left in the furnace (Li et al., J. Phys. Chem. C 120, 11277, 2016); see factcheck.md."""
+    c = Card("One group's automated runs and transfer arm showed 2 to 4 times less spread in forest height",
+             "REAL: published data, Oliver et al. 2013 (two papers), Li et al. 2016")
+    x0 = 860
+    y = c.top + 10
+    groups = [("Robofurnace (Oliver 2013): spread as % of mean height", 31.0,
+               [("automated, 26 runs", 15.0, "15 %", True), ("by hand, 70 runs", 31.0, "31 %", False)]),
+              ("Transfer arm that keeps the sample out while the gas changes (Li 2016)", 0.17,
+               [("with the arm", 0.04, "0.04 mm", True), ("left in the furnace", 0.17, "0.17 mm", False)])]
+    for head, vmax, rows in groups:
+        c.text((M, y), head, TEXT_PX, DARK, bold=True)
+        y += 80
+        scale = 700 / vmax
+        for label, v, txt, emph in rows:
+            col = EMPH if emph else GRAY
+            c.text((x0 - 24, y), label, TEXT_PX, INK if emph else DARK, bold=emph, anchor="ra")
+            c.d.rectangle((x0, y + 4, x0 + v * scale, y + 54), fill=col)
+            c.pic((x0, y + 4, x0 + v * scale, y + 54))
+            c.text((x0 + v * scale + 18, y), txt, TEXT_PX, col, bold=emph)
+            y += 90
+        y += 30
+    c.para((M, y), "The manual runs are a separate 70-run study by the same group. With the arm, the forests also "
+           "grew 21 % taller: 1.02 mm against 0.85.", TEXT_PX, GRAY, W - 2 * M, step=64)
+    c.save(out / "c_scatter.png")
+
+
 def cw_preheat(out):
     """Preheats of the cold-wall reactors that grew millimeter forests, against ours (cold/hot-wall study, sec. 2)."""
     c = Card("Cold-wall reactors that grew millimeter forests preheated the gas hotter than our 750 \u00b0C",
@@ -590,6 +619,7 @@ def main():
     nums["answer_time"] = answer_ts
     cw_evidence(out)
     cw_preheat(out)
+    c_scatter(out)
     poc_tests(out)
     poc_rule(out)
     question_cards(out)

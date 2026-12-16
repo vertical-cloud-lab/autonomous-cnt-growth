@@ -123,7 +123,10 @@ SHOTS = {
     "cw_evidence": card("cw_evidence"),
     "cw_preheat": card("cw_preheat"),
     "c_overview": brs(C1, f"{OPT}/cad/img/c_overview.png"),
+    # child 3's hot-wall preheater overlay, up to its fade (18.00 s) into the same option C still shown just before
+    "c_gas": dl("preheater_hotwall", (0.0, 17.96), **BUILD),
     "c_loading": br(C1, f"{OPT}/cad/clips/c_loading.mp4", (0.0, None)),
+    "c_scatter": card("c_scatter"),                                  # v5 final: replaces c_loading's 11 s hold
     "b_reveal": br(C1, f"{OPT}/cad/clips/b_reveal.mp4", (0.0, None)),
     "poc_tests": card("poc_tests"),
     "poc_rule": card("poc_rule"),
