@@ -17,8 +17,10 @@ Those findings chose the cases here.
 1. **Over time, the steady window still holds.** No transient takes the coupon, the window or the seals past a limit.
    Loading a cold carrier raises the window flat's peak tension from 2.96 to 3.08 MPa (limit 3.5 MPa, half the
    7 MPa design tension); the cold carrier and sled themselves peak at 2.2 and 2.7 MPa about 30 s after they arrive.
-   The end seals stay at 22 to 32 °C through the whole cycle (FKM is rated to 204 °C). At 1,700 sccm and 775 °C, the
-   corner with the least margin, the window flat reaches 3.25 MPa during a load (3.12 MPa at steady).
+   The end seals stay at 22 to 33 °C through the whole cycle (FKM is rated to 204 °C). At 1,700 sccm and 775 °C, the
+   corner with the least margin, the window flat reaches 3.25 MPa during a load (3.12 MPa at steady). Heating from
+   cold and cooling down are gentler than a load: the window's tension rises to its steady 2.96 MPa without overshoot,
+   and falls to 0.5 MPa in the first hour of the cool-down.
 2. **What the time-dependent picture adds is two delays, and together they cost about 5 %.** After a cold carrier
    arrives, the coupon comes within 2 K of its steady temperature in 6.1 min at the center and 5.8 min at the
    775 °C corner (time constant about 60 s), not the 2 to 5 min PR 87's cycle estimate assumed. After the valves
@@ -27,34 +29,40 @@ Those findings chose the cases here.
    the 10-minute forest at every point and water level (323 against 340 µm at the center, dry); the coupon's slower
    heat-up costs under 1 %, because the Fe is fully reduced before the gas comes on either way. The twin should start
    its growth clock at the valve switch plus 40 s; its 60 s heat-up lag already matches the two-way run.
-3. **The coupon's absolute temperature matters more than any delay.** The two-way model puts the coupon 22 to 24 K
+3. **The run's other times are close to PR 87's estimate, before bakes.** From a cold start the coupon settles 40 min
+   after the furnace ramp begins (4 min after it ends). After a run, the carrier cools in the load lock to the robot's
+   60 °C in 8.1 min in argon or 4.7 min in helium, against PR 87's lumped 17.2 and 7.4 min. With the longer heat step
+   (6.7 min to the recipe's ready signal) and this shorter cool, PR 87's 32.4 to 52.7 min per run becomes 34.4 to
+   45.3 min; the bakes (item 6) add 4.6 to 36.5 min per run on average.
+4. **The coupon's absolute temperature matters more than any delay.** The two-way model puts the coupon 22 to 24 K
    below the furnace set point, 10.6 to 11.2 K cooler than PR 89's model; carried through the catalyst model, that
-   alone changes the 10-minute forest by 17 % at every point (338 against 407 µm at the center, dry). Both sit inside
-   the unmeasured furnace profile's own spread (6 to 21 K below the set point, item 7), so a coupon thermocouple and a
-   furnace traverse (POC-301) are worth more than any refinement of the transients.
-4. **Two-way coupling matters only in the first minutes after a cold load.** Holding the gas at its steady state (a
+   alone changes the 10-minute forest by 17 % at every point (338 against 407 µm at the center, dry). The two models
+   differ by as much as the unmeasured furnace profile's own spread (the coupon 5.5 to 21 K below the set point,
+   item 8), so a coupon thermocouple and a furnace traverse (POC-301) are worth more than any refinement of the
+   transients.
+5. **Two-way coupling matters only in the first minutes after a cold load.** Holding the gas at its steady state (a
    one-way model) overstates the coupon's heating by up to 72 K at 1 min and says it settles 1.5 min early; with the
    gas left out (radiation only) the coupon settles at the same 6.1 min as the two-way run. At steady and through the
    gas switch, the gas moves the coupon by 1 to 2 K: switching to the growth gas cools it 1.6 K, within 1 K of its new
    value 64 s after the switch.
-5. **Deposition: the window flats, not the tube, set the maintenance.** The hottest tube wall gains 2.7 to 27 nm of
+6. **Deposition: the window flats, not the tube, set the maintenance.** The hottest tube wall gains 2.7 to 27 nm of
    carbon per run at the center (BYU's measured coating rate to Li 2008's), 0.27 to 2.7 µm over 100 runs; each window
    flat gains 0.64 to 6.4 nm per run. That hardly touches the heat transfer (coupon +0.3 K at half the backlight) or
    the chemistry (the walls take under 0.03 % of the carbon fed), but the backlight falls 10 % within 1 to 3 runs and
    half within 1 to 18. Proposed bake (DEC-343): at 850 °C in dry air when the backlight falls to half, ended on the
    camera; 36.5 min per bake, every 1 to 8 runs, so 4.6 to 36.5 min per run, not the 2 min PR 87 allowed.
-6. **Which growth link holds: neither, as written.** A new catalyst model (Fe reduction, carbon uptake, ripening,
+7. **Which growth link holds: neither, as written.** A new catalyst model (Fe reduction, carbon uptake, ripening,
    layer growth and water and H₂ etching; 27 constants fitted on 278 observations from 46 literature conditions) was
    tested with PR 89's two links on Hart 2006's held-out tube-furnace runs. The twin's law gets the rate gain from hot
    gas only at 720 °C and stops growth within about 5 min at 780 to 800 °C, which Hart's forests did not do; the
    species links keep growth going, as measured, but miss the 2.3- to 3.1-fold rate gain. On lifetime the evidence
    sides with the species link, so the window's preheat and low-flow edges are probably drawn too tightly. Measuring
    the gas at the coupon during POC-301's preheat sweep, with heights at 2, 5 and 10 min, would decide it.
-7. **The furnace profile:** with it unmeasured, the coupon may sit 6 to 21 K below the set point (5 to 95 %) and the
+8. **The furnace profile:** with it unmeasured, the coupon may sit 5.5 to 21 K below the set point (5 to 95 %) and the
    gas spends 0.4 to 1.3 s above 700 °C before the coupon at the center. A 36 in. Type K traverse in Rob's tube
    furnace (39 positions, gas off and 1,000 sccm argon, about 3.5 h, $60 to $270) measures it; the twin carries
    [`profile/out/profile_prior.json`](profile/out/profile_prior.json) until then.
-8. **ORC:** the full transient set is 34 jobs, about 140 core-hours of work (about 240 allocated), 5 to 6 h of wall
+9. **ORC:** the full transient set is 34 jobs, about 140 core-hours of work (about 240 allocated), 5 to 6 h of wall
    time and about 16 GB raw (4.5 GB compressed); [`orc/BRIEF.md`](orc/BRIEF.md) is ready to post.
 
 ## Which cases, and why
@@ -84,10 +92,10 @@ within 2 K). ORC reruns everything with implicit coupling ([`orc/BRIEF.md`](orc/
 **Steady starts.** In the pre-growth gas the two-way model puts the coupon center at 728.3 °C at the center point
 (1.7 K across the coupon) and 752.6 °C at 1,700 sccm and 775 °C (1.8 K): 22 to 23 K below the set point, against
 PR 89's 12.7 and 13.7 K at the same points. After the switch to the growth gas the center's coupon sits at 726.5 °C, 10.8 K below PR 89's
-737.3 °C in the same gas. The gas is not the cause (it moves the coupon 1 to 2 K in either model); the two models
+3D model (737.3 °C) and 10.6 K below its 1D model (737.1 °C) in the same gas. The gas is not the cause (it moves the coupon 1 to 2 K in either model); the two models
 carry the furnace's light to the parts differently (here, radiation and film bands on the tube's outside and
-ray-traced view factors between the quartz parts). Both differences sit inside the furnace profile's own spread
-(6 to 21 K, part 5), and part 4's optics add that both models treat the quartz as opaque, which may make the coupon
+ray-traced view factors between the quartz parts). The difference is about as large as the furnace profile's own spread
+(the coupon 5.5 to 21 K below the set point, part 5), and part 4's optics add that both models treat the quartz as opaque, which may make the coupon
 up to 2 K warm. A coupon thermocouple settles it (POC-301); until then the twin should carry the coupon's offset
 from the set point as 12 to 23 K.
 
@@ -100,32 +108,47 @@ from the set point as 12 to 23 K.
 | same, one-way: radiation only | within 2 K at 6.1 min; up to 39 K cooler at 1 min | dips 60 K | |
 | **Cold carrier, 1,700 sccm and 775 °C** | within 5 K at 4.9 min, 3 K at 5.4 min, 2 K at **5.8 min**; spread peaks at 10.6 K at 68 s | dips **66 K** (626 to 561 °C) at 56 s | window flat 3.12 to **3.25 MPa** at 100 s; sled 2.9 MPa and carrier 2.2 MPa at 32 s; coupon 0.5 MPa |
 | **Gas switch, center** (pre-growth to growth gas, same total flow) | cools **1.6 K** (728.1 to 726.5 °C), within 1 K of its new value at 64 s | +1.8 K | |
-| HEATUP_ROW |
-| COOL_ROW |
-| **Unload into the load lock** (CalculiX, radiation and natural convection) | UNLOAD_SENTENCE | | |
-| **Whole tube, 1D** ([`tube1d_t.py`](tube1d_t.py), all four points, heat-up at 20 °C/min, run, cool-down) | x = 0 within 2 K of steady 37 to 39 min after the 36.4 min ramp starts; cools to 300 °C in 44 to 47 min and 100 °C in 104 to 108 min | | end seals 22 to 32 °C at every point and phase |
+| **Heat-up from cold, center** (both furnaces ramp at 20 °C/min to 750 °C, reached at 36.4 min; pre-growth gas on) | within 5 K of steady at 39.3 min, 2 K at **40.3 min**, 4 min after the ramp ends; spread never above its steady 1.7 K | rises with the furnace without overshoot, to 608 to 704 °C; the difference through the wall grows steadily to its steady 21 K | window flat tension rises steadily to its steady 2.96 MPa, with no overshoot; sled, carrier and coupon stay at 0.26 MPa or less |
+| **Furnace cool-down, center** (both furnaces off and closed; channel time constant 45 min, an agent estimate; argon purge 1,000 sccm) | 726 to 237 °C in 60 min, below 300 °C at 47.5 min; spread falls from 1.7 to 0.4 K | outer face 605 to 204 °C; the difference through the wall falls from 20 to 2 K | window flat tension falls from 2.9 to 0.5 MPa; sled, carrier and coupon peak at 0.26, 0.30 and 0.18 MPa at 5 min |
+| **Unload into the load lock** (CalculiX, radiation and natural convection) | from 379 °C (arriving after the faster, 58 s stroke out at 15 mm/s; 305 °C after the 87 s stroke at 10 mm/s, [`out/transfer.json`](out/transfer.json)) to the robot's 60 °C (REQ-705) in **8.1 min in argon and 4.7 min in helium**; arriving at 730 °C (no cooling on the stroke), 9.2 and 5.6 min. PR 87's lumped estimate was 17.2 and 7.4 min | | |
+| **Whole tube, 1D** ([`tube1d_t.py`](tube1d_t.py), all four points, heat-up at 20 °C/min, run, cool-down) | x = 0 within 2 K of steady 37 to 39 min after the 36.4 min ramp starts; cools to 300 °C in 44 to 47 min and 100 °C in 104 to 108 min | | end seals 22 to 33 °C at every point and phase |
 
-CHECKS_SENTENCE
+**Checks.** Doubling the gas iterations in each coupling window (12 to 24,
+[`out/coupled/tc_load_center_n24.csv`](out/coupled/tc_load_center_n24.csv)) moves the coupon by at most 4.1 K, at
+12 s, when it is heating at about 7 K/s; by 1.2 K or less after 40 s; and by 0.3 K at 2 min. The window flat's lowest
+temperature moves 0.3 K. Shorter coupling windows (1 s instead of 4 s, with 6 gas iterations each, first minute only,
+[`out/coupled/tc_load_center_w1.csv`](out/coupled/tc_load_center_w1.csv)) put the coupon 1 to 6 K warmer, about
+1 s ahead at 1 min, and the window flat's dip 1.2 K deeper. So the 4 s runs' settle times may be a few seconds late,
+well inside the furnace profile's uncertainty. The heat-up's CalculiX process was killed after its last step (exit
+137); its results run to 3,000 s and end within 0.1 K of the steady run.
 
 ![The coupon after a cold load](out/figures/tc_load.png)
 ![One-way against two-way](out/figures/tc_coupling.png)
 ![The gas switch](out/figures/tc_switch.png)
-EXTRA_FIGURES
+![Stress during a cold load](out/figures/tc_stress.png)
+![One whole run through the catalyst model](out/figures/tc_full_run_center_w0.png)
+![The carrier in the load lock](out/figures/tc_unload.png)
+![Heat-up and cool-down](out/figures/tc_cycle.png)
 
 **What this changes:**
 
 - **The heat step.** The recipe's rule (coupon within 3 °C for 60 s before reducing) is met 6.7 min after a cold
-  carrier arrives at the center, against PR 87's 2 to 5 min. The carrier actually arrives at 290 to 335 °C after the
-  1 to 2 min stroke ([`out/transfer.json`](out/transfer.json)); shifting the cold curve to that start saves about
+  carrier arrives at the center, against PR 87's 2 to 5 min. The carrier actually arrives at 210 to 335 °C after the
+  58 to 87 s stroke at 15 or 10 mm/s ([`out/transfer.json`](out/transfer.json)); shifting the cold curve to that start saves about
   40 s (an estimate; ORC's `loadwarm` runs check it). With the recipe's own 3.5 min heat and 5 min reduce, the coupon
   is 26 K cold when the reduce step starts and within 1 K of steady well before the gas switch at 8.5 min; the
   catalyst model says the Fe is fully reduced before the gas comes on either way, so the recipe can stay as written.
 - **The twin's timing** (DEC-342, agent-proposed): model the coupon after a load as a first-order lag (time constant
   about 60 s at the center) and start the growth clock at the valve switch plus 40 s.
-- **Where one-way modeling is enough:** for the steady window, the switch, the heat-up and the cool-down the gas
-  moves the coupon by 2 K or less, so PR 89's steady model and a solids-only transient are adequate there. For
-  anything in the first 3 minutes after a load (thermal shock, the first reduction), use the two-way model or the
-  radiation-only one, never a gas field frozen at steady.
+- **Cycle time** (PR 87's [`cycle-time.md`](../../../../design/growth/options/cycle-time.md)): with the 6.7 min heat
+  step and the load-lock cool of 4.7 min (helium) to 8.1 min (argon) in place of PR 87's 2 to 5 and 7.4 to 17.2 min,
+  option C's run from place to pick becomes 34.4 to 45.3 min instead of 32.4 to 52.7 min. REQ-310's 45 min is met
+  except in argon at the slow end. The bakes add 4.6 to 36.5 min per run on average (DEC-343, RISK-352).
+- **Where one-way modeling is enough:** at steady and through the gas switch the gas moves the coupon by 2 K or
+  less, so PR 89's steady model is adequate there. The heat-up and cool-down take 40 to 60 min against the parts'
+  1 min time constant, so a solids-only transient is probably enough for them too, though only two-way runs were
+  made. For anything in the first 3 minutes after a load (thermal shock, the first reduction), use the two-way model
+  or the radiation-only one, never a gas field frozen at steady.
 
 ## 2. Time-dependent gas chemistry ([`chem/`](chem/NOTES.md))
 
@@ -284,7 +307,8 @@ plus or minus 50 %. Nothing was submitted.
 ## Where the model is uncertain
 
 - **Mesh and coupling:** all two-way runs used PR 87's coarse mesh and explicit coupling with 4 s windows
-  (WINDOW_CHECK); ORC reruns them implicitly with shorter windows and one medium-mesh load.
+  (1 s windows move the coupon by up to 6 K, about 1 s, in the first minute after a load; doubling the gas
+  iterations, by up to 4 K at 12 s); ORC reruns them implicitly with shorter windows and one medium-mesh load.
 - **The furnace wall profile** is agent-proposed (part 5), and the coupon's absolute temperature moves with it more
   than with anything modeled here.
 - **The switch's gas properties** change everywhere in the gas domain at once in the two-way run (one gas, not a

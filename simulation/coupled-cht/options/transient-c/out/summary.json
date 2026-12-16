@@ -93,6 +93,24 @@
    "tau_fit_s": 85.0
   }
  },
+ "load_checks": {
+  "tc_load_center_w1": {
+   "t_end_s": 60.0,
+   "max_abs_diff_from_4s_explicit_K": 22.5,
+   "t_of_max_diff_s": 1.0,
+   "max_abs_diff_after_40s_K": 5.66,
+   "window_out_min_diff_K": -1.23,
+   "at_end_diff_K": 5.5
+  },
+  "tc_load_center_n24": {
+   "t_end_s": 120.0,
+   "max_abs_diff_from_4s_explicit_K": 4.1,
+   "t_of_max_diff_s": 12.0,
+   "max_abs_diff_after_40s_K": 1.23,
+   "window_out_min_diff_K": -0.28,
+   "at_end_diff_K": 0.3
+  }
+ },
  "steady": {
   "center": {
    "two_way_coupon_C": 728.26,
@@ -113,6 +131,17 @@
   "change_K": -1.6,
   "within_1K_of_end_s": 64.0,
   "drift_last_60s_K": -0.15
+ },
+ "tc_heatup_center": {
+  "t_end_s": 3000.0,
+  "coupon_end_C": 728.4,
+  "window_out_min_C": 22.2,
+  "window_out_max_C": 703.6,
+  "window_dT_through_max_K": 21.2,
+  "coupon_spread_max_K": 1.7,
+  "coupon_steady_C": 728.3,
+  "t_within_2K_s": 2420.0,
+  "t_within_5K_s": 2360.0
  },
  "tc_cool_center": {
   "t_end_s": 3600.0,
@@ -245,6 +274,45 @@
     "first_MPa": 0.17,
     "last_MPa": 0.02
    }
+  },
+  "tc_heatup_center": {
+   "run": "tc_heatup_center",
+   "times_s": [
+    20.0,
+    300.0,
+    600.0,
+    900.0,
+    1200.0,
+    1500.0,
+    1800.0,
+    2100.0,
+    2400.0,
+    3000.0
+   ],
+   "TUBE": {
+    "peak_MPa": 2.96,
+    "at_s": 2400.0,
+    "first_MPa": 0.0,
+    "last_MPa": 2.96
+   },
+   "SLED": {
+    "peak_MPa": 0.25,
+    "at_s": 900.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.21
+   },
+   "CARRIER": {
+    "peak_MPa": 0.26,
+    "at_s": 3000.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.26
+   },
+   "COUPON": {
+    "peak_MPa": 0.16,
+    "at_s": 3000.0,
+    "first_MPa": 0.0,
+    "last_MPa": 0.16
+   }
   }
  },
  "unload": {
@@ -265,6 +333,12 @@
    "start": "hot zone, mean 730 C",
    "carrier_below_60C_min": 5.6,
    "carrier_below_50C_min": 6.4
+  },
+  "tc_s_pre_center_HE_stroke379": {
+   "gas": "HE",
+   "start": "stroke end, mean 379 C",
+   "carrier_below_60C_min": 4.7,
+   "carrier_below_50C_min": 5.6
   }
  },
  "tube1d": {

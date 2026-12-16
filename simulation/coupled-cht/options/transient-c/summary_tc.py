@@ -102,6 +102,10 @@ def main():
             yb = np.interp(tt, b["t_s"], b["coupon_center_C"])
             S.setdefault("load_checks", {})[k] = dict(
                 t_end_s=float(tt[-1]), max_abs_diff_from_4s_explicit_K=round(float(np.max(np.abs(d["coupon_center_C"] - yb))), 1),
+                t_of_max_diff_s=float(tt[int(np.argmax(np.abs(d["coupon_center_C"] - yb)))]),
+                max_abs_diff_after_40s_K=round(float(np.max(np.abs((d["coupon_center_C"] - yb)[tt >= 40.0]))), 2)
+                if (tt >= 40.0).any() else None,
+                window_out_min_diff_K=round(float(d["window_out_min_C"].min() - b["window_out_min_C"][b["t_s"] <= tt[-1]].min()), 2),
                 at_end_diff_K=round(float(d["coupon_center_C"].iloc[-1] - yb[-1]), 1))
     steady = {}
     for p in ("center", "high775"):

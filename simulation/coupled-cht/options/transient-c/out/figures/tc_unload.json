@@ -1,0 +1,46 @@
+{
+ "title": "The carrier cools to the robot's 60 °C in 8 minutes in argon and 5 in helium",
+ "tag": "SIMULATED  |  CalculiX 2.20: radiation and natural convection in the load lock",
+ "size": "full",
+ "name": "tc_unload",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/unload/tc_s_pre_center_AR.json",
+   "what": "time to 60 C"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/unload/tc_s_pre_center_AR_stroke379.json",
+   "what": "time to 60 C"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/unload/tc_s_pre_center_HE.json",
+   "what": "time to 60 C"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/unload/tc_s_pre_center_HE_stroke379.json",
+   "what": "time to 60 C"
+  }
+ ],
+ "numbers": {
+  "argon_from_stroke_min": 8.13,
+  "helium_from_stroke_min": 4.73,
+  "argon_from_hot_zone_min": 9.2,
+  "helium_from_hot_zone_min": 5.6,
+  "start_after_stroke_C": 379.0,
+  "pr87_argon_min": 17.2,
+  "pr87_helium_min": 7.4
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "646fde4",
+ "checks": "pass"
+}

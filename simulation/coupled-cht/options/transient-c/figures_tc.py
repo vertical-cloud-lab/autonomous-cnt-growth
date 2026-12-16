@@ -369,39 +369,115 @@ def fig_stress(run="tc_load_center"):
 
 
 def fig_unload():
-    rows = {}
-    for f in sorted((HERE / "out" / "unload").glob("*.csv")):
-        rows[f.stem] = pd.read_csv(f)
-    if not rows:
+    """The carrier in the load lock after the faster stroke out (15 mm/s, 58 s: 379 C on arrival, out/transfer.json;
+    305 C after the 87 s stroke at 10 mm/s), in argon and in
+    helium, against the robot's 60 C pick limit; the hot-start bound and PR 87's lumped estimate in a note."""
+    U = HERE / "out" / "unload"
+    names = {"argon": "tc_s_pre_center_AR", "helium": "tc_s_pre_center_HE"}
+    if not all((U / f"{v}_stroke379.csv").exists() and (U / f"{v}.json").exists() for v in names.values()):
         return
-    js = {k: json.loads((HERE / "out" / "unload" / f"{k}.json").read_text()) for k in rows}
-    he = [k for k in rows if "_HE" in k and "stroke" in k]
-    ar = [k for k in rows if "_AR" in k and "stroke" in k]
-    t60 = {k: js[k]["time_carrier_below_60C_min"] for k in rows}
-    title = ("In the load lock the carrier cools below the robot's 60 °C limit in "
-             f"{t60[ar[0]]:.0f} minutes in argon and {t60[he[0]]:.0f} in helium" if ar and he else
-             "The carrier cools in the load lock before the robot may pick it")
+    d = {g: pd.read_csv(U / f"{v}_stroke379.csv") for g, v in names.items()}
+    js = {g: json.loads((U / f"{v}_stroke379.json").read_text()) for g, v in names.items()}
+    hot = {g: json.loads((U / f"{v}.json").read_text()) for g, v in names.items()}
+    t60 = {g: js[g]["time_carrier_below_60C_min"] for g in names}
+    title = (f"The carrier cools to the robot's 60\u00a0°C in {t60['argon']:.0f} minutes in argon and "
+             f"{t60['helium']:.0f} in helium")
     fig, ax = S.frame(title, "SIMULATED  |  CalculiX 2.20: radiation and natural convection in the load lock",
                       rect=(0.12, 0.20, 0.62, 0.56))
     ax.axhline(60, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
-    ax.text(0.3, 64, "robot may pick at 60 °C (REQ-705)", ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
-    for k, d in rows.items():
-        hot = "stroke" not in k
-        col = S.EMPH if "_HE" in k else S.GRAY
-        y = np.maximum(d.coupon_max_C, d.carrier_max_C)
-        ax.plot(d.t_s / 60.0, y, color=col, lw=S.LW * (0.6 if hot else 1.0), ls=(0, (2, 1.5)) if hot else "-")
-        if not hot:
-            i = int(len(d) * 0.55)
-            S.end_label(ax, float(d.t_s.iloc[i]) / 60.0, float(y.iloc[i]) + 25,
-                        "helium" if "_HE" in k else "argon", color=col)
-    ax.set_xlim(0, 40)
-    ax.set_ylim(0, 800)
-    ax.set_xlabel("Minutes in the load lock", fontsize=S.pt(48), color=S.DARK)
+    ax.text(12.25, 60, "robot may pick\n(REQ-705)", ha="left", va="center", fontsize=S.pt(48), color=S.DARK,
+            linespacing=1.2, clip_on=False)
+    for g, col in (("argon", S.GRAY), ("helium", S.EMPH)):
+        x = d[g].t_s.to_numpy() / 60.0
+        y = np.maximum(d[g].coupon_max_C, d[g].carrier_max_C).to_numpy()
+        ax.plot(x, y, color=col, lw=S.LW)
+        ax.plot([t60[g]], [60], "o", color=col, ms=14, zorder=4)
+        if g == "argon":
+            k = int(np.searchsorted(x, 2.0))
+            ax.text(x[k] + 0.25, y[k] + 40, f"argon: {t60[g]:.1f} min", ha="left", va="center",
+                    fontsize=S.pt(48), color=S.DARK)
+        else:
+            ax.text(0.3, 112, f"helium:\n{t60[g]:.1f} min", ha="left", va="center", fontsize=S.pt(48),
+                    color=S.EMPH, linespacing=1.2)
+    ax.text(11.8, 395, f"Arriving at {hot['argon']['T_start_mean_C']:.0f} °C instead (no cooling on the stroke):\n"
+                       f"{hot['argon']['time_carrier_below_60C_min']:.1f} min in argon, "
+                       f"{hot['helium']['time_carrier_below_60C_min']:.1f} in helium.\n"
+                       "PR 87's lumped estimate: 17.2 and 7.4 min.",
+            ha="right", va="top", fontsize=S.pt(48), color=S.DARK, linespacing=1.3)
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 400)
+    ax.set_xlabel("Minutes in the load lock, after a 58 s stroke out (arriving at 379 °C)", fontsize=S.pt(48),
+                  color=S.DARK)
     ax.set_ylabel("Carrier, hottest point (°C)", fontsize=S.pt(48), color=S.DARK)
-    ax.text(39, 700, "dashed: from the run's end,\nsolid: after the stroke out", ha="right", va="top",
-            fontsize=S.pt(48), color=S.DARK)
-    S.save(fig, "tc_unload", [SRC(f"out/unload/{k}.json", "time to 60 C") for k in rows],
-           numbers={k: round(v, 1) for k, v in t60.items()}, out=OUT)
+    nums = {f"{g}_from_stroke_min": round(t60[g], 2) for g in names}
+    nums.update({f"{g}_from_hot_zone_min": round(hot[g]["time_carrier_below_60C_min"], 2) for g in names})
+    nums.update(start_after_stroke_C=379.0, pr87_argon_min=17.2, pr87_helium_min=7.4)
+    S.save(fig, "tc_unload", [SRC(f"out/unload/{v}{s}.json", "time to 60 C") for v in names.values()
+                              for s in ("", "_stroke379")], numbers=nums, out=OUT)
+
+
+def fig_cycle(point="center"):
+    """The day's ends at the center: heat-up from cold with the gas on (two-way) and the cool-down with the furnaces
+    off (two-way), with the end seals from the 1D whole-tube model (tube1d_t.py)."""
+    CO = HERE / "out" / "coupled"
+    fh, fc, ft = CO / f"tc_heatup_{point}.csv", CO / f"tc_cool_{point}.csv", HERE / "out" / "tube1d" / f"{point}.csv"
+    if not (fh.exists() and fc.exists() and ft.exists()):
+        return
+    h, c, t1 = pd.read_csv(fh), pd.read_csv(fc), pd.read_csv(ft)
+    ref = json.loads((CO / f"tc_s_pre_{point}.json").read_text())["final"]["coupon_center_C"]
+    th, yh = h.t_s.to_numpy() / 60.0, h.coupon_center_C.to_numpy()
+    ok = np.abs(yh - ref) <= 2.0
+    i2 = next(i for i in range(len(yh)) if ok[i:].all())
+    t2 = float(th[i2])
+    tc, yc = np.r_[0.0, c.t_s.to_numpy()] / 60.0, np.r_[float(c.coupon_center_C.iloc[0]), c.coupon_center_C.to_numpy()]
+    i3 = int(np.argmax(yc <= 300.0))
+    t3 = float(tc[i3])
+    seal = t1[["inlet_coupling", "outlet_coupling"]].max(axis=1)
+    seal_max = float(seal.max())
+    title = (f"From cold, the coupon settles {t2:.0f} minutes after the ramp starts; the seals stay below "
+             f"{np.ceil(seal_max / 5) * 5:.0f}\u00a0°C")
+    fig, ax = S.frame(title, "SIMULATED  |  preCICE (OpenFOAM v2412, CalculiX 2.20); seals: 1D tube model",
+                      rect=(0.10, 0.22, 0.36, 0.52))
+    ramp = np.minimum(22.0 + 20.0 * np.linspace(0, 50, 201), 750.0)
+    ax.plot(np.linspace(0, 50, 201), ramp, color=S.DARK, lw=S.LW_REF, ls=(0, (6, 4)))
+    ax.text(17, 470, "furnace", ha="right", va="center", fontsize=S.pt(48), color=S.DARK)
+    ax.plot(th, yh, color=S.EMPH, lw=S.LW, zorder=3)
+    ax.text(31, 450, "coupon", ha="left", va="top", fontsize=S.pt(48), color=S.EMPH)
+    ax.plot([t2], [yh[i2]], "o", color=S.EMPH, ms=14, zorder=4)
+    ax.text(t2, 775, f"{t2:.1f} min", ha="center", va="bottom", fontsize=S.pt(48), color=S.EMPH)
+    hh = t1[t1.phase == "heatup"]
+    ax.plot(hh.t_s / 60.0, hh[["inlet_coupling", "outlet_coupling"]].max(axis=1), color=S.GRAY, lw=S.LW * 0.7)
+    ax.text(49, 70, "end seals (1D)", ha="right", va="bottom", fontsize=S.pt(48), color=S.DARK)
+    ax.set_xlim(0, 50)
+    ax.set_ylim(0, 860)
+    ax.set_yticks([0, 200, 400, 600, 800])
+    ax.text(0.0, 1.05, "Heat-up from cold", transform=ax.transAxes, ha="left", va="bottom", fontsize=S.pt(48),
+            color=S.DARK)
+    ax.set_xlabel("Minutes after the ramp starts", fontsize=S.pt(48), color=S.DARK)
+    ax.set_ylabel("°C", fontsize=S.pt(48), color=S.DARK)
+    ax2 = fig.add_axes((0.56, 0.22, 0.36, 0.52))
+    S.style_axes(ax2)
+    ax2.plot(tc, yc, color=S.EMPH, lw=S.LW, zorder=3)
+    ax2.text(25, 520, "coupon", ha="left", va="bottom", fontsize=S.pt(48), color=S.EMPH)
+    ax2.plot([t3], [300.0], "o", color=S.EMPH, ms=14, zorder=4)
+    ax2.text(t3 - 1.5, 250, f"below 300 °C\nat {t3:.1f} min", ha="right", va="top", fontsize=S.pt(48),
+             color=S.EMPH, linespacing=1.2)
+    cc = t1[(t1.phase == "cool") & (t1.t_s <= 3600.0)]
+    ax2.plot(np.r_[0.0, cc.t_s / 60.0], np.r_[float(seal[t1.phase == "cool"].iloc[0]),
+                                              cc[["inlet_coupling", "outlet_coupling"]].max(axis=1)],
+             color=S.GRAY, lw=S.LW * 0.7)
+    ax2.set_xlim(0, 60)
+    ax2.set_ylim(0, 860)
+    ax2.set_yticks([0, 200, 400, 600, 800])
+    ax2.text(0.0, 1.05, "Cool-down, furnaces off", transform=ax2.transAxes, ha="left", va="bottom",
+             fontsize=S.pt(48), color=S.DARK)
+    ax2.set_xlabel("Minutes after switch-off", fontsize=S.pt(48), color=S.DARK)
+    S.save(fig, "tc_cycle", [SRC(f"out/coupled/tc_heatup_{point}.csv", "two-way heat-up"),
+                             SRC(f"out/coupled/tc_cool_{point}.csv", "two-way cool-down"),
+                             SRC(f"out/tube1d/{point}.csv", "1D whole tube: end seals")],
+           numbers=dict(within_2K_min=round(t2, 2), coupon_steady_C=round(ref, 2), below_300C_min=round(t3, 2),
+                        seal_max_C=round(seal_max, 1), ramp_C_per_min=20.0, ramp_end_min=36.4,
+                        tau_cool_min=45.0), out=OUT)
 
 
 def main(which):
@@ -417,6 +493,8 @@ def main(which):
         fig_stress()
     if not which or "unload" in which:
         fig_unload()
+    if not which or "cycle" in which:
+        fig_cycle()
 
 
 if __name__ == "__main__":
