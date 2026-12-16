@@ -12,6 +12,11 @@ slots), so it is held at each case's value: this bracket is the gas's time at te
 chemistry and the predicted height, not the coupon's temperature.
 
     TWIN_ROOT=... python options/sweep-c/profile_check.py          # writes out/profile_check.csv
+    CHT_RUNS=<scratch> CHT_NP=1 python options/sweep-c/profile_check.py 3d -50   # the coupon's side, in 3D
+
+The `3d` mode reruns `c3_00` (recipe A, 750 C preheat, 1,200 sccm) with the shifted profile in both its 1D inlet
+history and the 3D case's outside boundary (`c_case.channel_T` reads `c_gas1d.channel`), starting from `c3_00`'s
+field, and writes `out/3d/wp_<shift>_....json` (kept out of the coupon fits, which read `c3_*` only).
 """
 from __future__ import annotations
 
@@ -79,5 +84,22 @@ def main() -> int:
     return 0
 
 
+def run3d_variant(shift_mm: float) -> int:
+    import json
+    import run3d as R3
+    G1.furnace_profile = shifted(shift_mm)
+    base = "c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750"
+    c = R3.row_case(dict(name=f"wp_{shift_mm:+.0f}mm_Tf750_Q1200_r1.4_d0.00none_w0_p750", Q_sccm=1200.0, r=1.4,
+                         dil=0.0, inert="Ar", water_ppm=0.0, Tp_C="750", Tf_C=750.0, iters=2000, init_from=base))
+    s = R3.run_case(c)
+    G1.furnace_profile = _BASE
+    ref = json.loads((R3.OUT3 / f"{base}.json").read_text())
+    for k in ("center_C", "range_K", "offset_from_setpoint_K"):
+        print(k, "modeled", ref["coupon_top"][k], "shifted", s["coupon_top"][k])
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["3d"]:
+        raise SystemExit(run3d_variant(float(sys.argv[2]) if len(sys.argv) > 2 else -50.0))
     raise SystemExit(main())

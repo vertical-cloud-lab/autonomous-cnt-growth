@@ -179,7 +179,22 @@ def window(df):
     w2 = w.assign(agree=np.abs(np.log(w.H_term_M2_p50 / w.H_term_M1_p50)))
     best = w2.sort_values("H_term_M2_p50", ascending=False).head(15)
     planeA = sel(df, r=1.4, dil=0.0, water_ppm=0.0)
-    out = dict(limits=LIM, n_cases=int(len(df)), n_in_window=int(len(w)), fails_by_limit=fails,
+    # how often the two chemistry links agree (species link over the twin's own law), and where the gas stays hot
+    ratio = df.H_term_M2_p50 / df.H_term_M1_p50.clip(lower=1e-6)
+    agree = (ratio >= 0.5) & (ratio <= 2.0)
+    hot = (df.Tp_num.fillna(0.0) >= 700.0) | (df.Q_sccm <= 500.0)
+    links = dict(median_species_over_twin_law=float(np.median(ratio)), within_2x=float(agree.mean()),
+                 within_2x_in_window=float(agree[df.in_window].mean()) if df.in_window.any() else None,
+                 median_ratio_preheat_700_plus_or_500_sccm_or_less=float(np.median(ratio[hot])),
+                 n_preheat_700_plus_or_500_sccm_or_less=int(hot.sum()))
+    # the share of the Sobol settings inside the window, by total flow
+    sob = df[df.plane == "sobol"]
+    edges = (300.0, 500.0, 800.0, 1200.0, 1600.0, 2000.0)
+    flow_pass = {f"{lo:.0f} to {hi:.0f}": float(sob[(sob.Q_sccm >= lo) & ((sob.Q_sccm < hi) | (hi == edges[-1]))
+                                                    & (sob.Q_sccm <= edges[-1])].in_window.mean())
+                 for lo, hi in zip(edges[:-1], edges[1:])}
+    out = dict(limits=LIM, n_cases=int(len(df)), n_in_window=int(len(w)), fails_by_limit=fails, links=links,
+               sobol_in_window_by_flow_sccm=flow_pass,
                n_in_window_twin_law=int(df.in_window_M1.sum()),
                n_in_window_both_links=int((df.in_window & df.in_window_M1).sum()),
                n_in_window_within_bom_mfcs=int((df.in_window & df.ok_mfc).sum()),
@@ -361,6 +376,13 @@ def summary(df, k, w, s, t, p, rt):
           f"(full scale, sccm: " + ", ".join(f"{kk} {v:,.0f}" for kk, v in w["mfc_full_scale_sccm"].items())
           + f"): {w['n_in_window_within_bom_mfcs']} of the window's cases, {w['n_both_links_within_bom_mfcs']} of "
           f"those passing on both links.", "",
+          f"The two links' terminal heights agree within 2 times in {100 * w['links']['within_2x']:.0f} % of the cases "
+          f"({100 * w['links']['within_2x_in_window']:.0f} % inside the window); the species link over the twin's law "
+          f"has a median of {w['links']['median_species_over_twin_law']:.2f}, and "
+          f"{w['links']['median_ratio_preheat_700_plus_or_500_sccm_or_less']:.1f} where the preheat is 700 °C or more "
+          f"or the flow 500 sccm or less ({w['links']['n_preheat_700_plus_or_500_sccm_or_less']} cases). Sobol "
+          "settings inside the window, by total flow: " + "; ".join(f"{kk} sccm {100 * v:.0f} %" for kk, v in
+                                                            w["sobol_in_window_by_flow_sccm"].items()) + ".", "",
           "Best ten within the window, by median terminal height:", "",
           "| Furnace, °C | Flow, sccm | Preheat, °C | C₂H₄:H₂ | Dilution | Water, ppm | Coupon, °C | Rate, µm/min "
           "| Lifetime, min | Terminal height, µm | Twin's own law, µm |", "|---|---|---|---|---|---|---|---|---|---|---|"]

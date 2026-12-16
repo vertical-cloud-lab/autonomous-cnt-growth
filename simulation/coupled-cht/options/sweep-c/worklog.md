@@ -64,3 +64,14 @@ twin is PR 76's `claude/twin-truth` at 787867a, checked out beside the repo as `
 | 04:41 | `c3_05` (2,000 sccm, preheat 750 °C) finished after 4,000 iterations | |
 | 04:43 | Commit de12d4b: results README, `chem3d.py`, records | |
 | 04:45 | ORC brief: the 3D chemistry check moved before packing, with `TWIN_ROOT` named | |
+| 04:47 | Commit 25c32e1: README status line and checks, `SOURCES.md` for figures and clip | |
+| 04:50 | Chemistry mechanism: the repo's gas-chemistry run (f041611) already compares five mechanisms; cited in Limits rather than rerun (a Norinaga-Deutschmann download was tried, its converter is not in this folder, and the files were deleted) | CRECK underpredicts benzene 2.5 to 17 times at 710 to 770 °C, so the tar here is probably low |
+| 04:51 to 04:58 | `profile_check.py`: each furnace's flat zone 50 mm shorter or longer, 1D model and CRECK at six settings, growth at the case's coupon temperature (first try stopped at the growth step, `growth.predict` returns a pair; fixed, the 1D rows now cached) | at 1,500 and 2,000 sccm without preheat the height moves 5 % or less; at 300 sccm or with the 750 °C preheat 1.5 to 1.7 times |
+| 04:58 | `c3_11` (C₂H₄:H₂ 4, 2,000 sccm) finished after 4,000 iterations on one core | 731.9 °C, 18 K below the set point |
+| 04:59 | Commit 1663b48; GitHub token re-minted | |
+| 05:00 | `profile_check.py 3d -50`: recipe A with the 750 °C preheat and both flat zones 50 mm shorter, in 3D, on the free core | see below |
+| 05:03 | Close-up and coupon figures: the coupon map's gray scale now runs the same way as the gas scale (darker is hotter; it ran the other way, unlabeled); the tube label raised off the tube | both pass |
+| 05:30 | Last 3D case finished (`c3_06` to `c3_10` settled at 2,000 iterations) | offsets 10.7 to 18.1 K, spreads 1.5 to 2.8 K, window tension 2.6 to 3.2 MPa |
+| 05:31 | Final pass (`coupon.py` on 12 cases, growth, `chem3d.py`, `profile_check.py`, `analysis.py`, figures, clip) | offset leave-one-out 0.48 K rms (1.2 K at most); 518 of 886 in the window, unchanged; all nine figures and the clip pass |
+| 05:33 | `analysis.py` now writes how often the links agree and the Sobol pass rate by flow, which the README had quoted from hand calculations | 90 % at 1,600 to 2,000 sccm (was 92 %); median 3.2 times where the gas stays hot (was 3.4) |
+| 05:35 | GitHub token re-minted | |

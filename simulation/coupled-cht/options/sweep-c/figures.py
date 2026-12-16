@@ -108,7 +108,7 @@ def closeup(ax, case=REF, xlim=(-48.0, 48.0), zlim=(-27.0, 31.0), vmin=700.0, vm
                     va="bottom", arrowprops=dict(arrowstyle="-", color=S.EMPH, lw=3), **lab)
         ax.annotate("quartz sled", xy=(-33.0, -8.6), xytext=(-24.0, -17.0), color=S.INK, ha="center", va="center",
                     arrowprops=dict(arrowstyle="-", color=S.INK, lw=2.5), **lab)
-        ax.text(0.0, 26.0, "2 in. quartz tube", color=S.INK, ha="center", va="bottom", **lab)
+        ax.text(0.0, 27.0, "2 in. quartz tube", color=S.INK, ha="center", va="bottom", **lab)
         ax.annotate("", xy=(-30, 0.5), xytext=(-46, 0.5), arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=3,
                                                                            mutation_scale=30), zorder=6)
         ax.text(-46, 3.0, "gas", color=S.INK, ha="left", va="bottom", **lab)
@@ -335,7 +335,8 @@ def coupon(name="sweepc_coupon"):
     T = z["T"] - 273.15 if np.nanmax(z["T"]) > 673 else z["T"]
     ax2 = fig.add_axes((0.72, 0.33, 0.22, 0.22 * 16 / 9))
     ct = json.loads((C.OUT / "3d" / f"{REF}.json").read_text())["coupon_top"]
-    ax2.pcolormesh(z["gx"] * 1e3, z["gy"] * 1e3, T - ct["center_C"], cmap=GRAYS.reversed(), shading="auto",
+    # darker is hotter, as in the close-up's gas scale
+    ax2.pcolormesh(z["gx"] * 1e3, z["gy"] * 1e3, T - ct["center_C"], cmap=GRAYS, shading="auto",
                    vmin=-2.0, vmax=0.0)
     ax2.set_aspect("equal")
     ax2.set_xticks([])
@@ -353,7 +354,7 @@ def coupon(name="sweepc_coupon"):
             for _, r in D.iterrows()}
     S.save(fig, name, out=OUT, numbers=nums,
            notes="Gray bar: coupon center below the growth furnace set point; blue: the spread across the 15 mm "
-                 "top face. Map: recipe A's coupon (c3_00), darker is cooler.",
+                 "top face. Map: recipe A's coupon (c3_00) over a 2 K span, darker is hotter (as in the close-up).",
            sources=[SRC("out/c3d_table.csv", "3D cases"), SRC(f"out/3d/{REF}_coupon.npz", "coupon map")])
 
 
@@ -629,7 +630,8 @@ def closeup_fig(name="sweepc_closeup"):
     zc = np.load(C.OUT / "3d" / f"{REF}_coupon.npz")
     T = zc["T"] - 273.15 if np.nanmax(zc["T"]) > 673 else zc["T"]
     ax2 = fig.add_axes((0.70, 0.30, 0.22, 0.22 * 16 / 9))
-    ax2.pcolormesh(zc["gx"] * 1e3, zc["gy"] * 1e3, T - ct["center_C"], cmap=GRAYS.reversed(), shading="auto",
+    # same direction as the gas's scale (darker is hotter), over a 2 K span
+    ax2.pcolormesh(zc["gx"] * 1e3, zc["gy"] * 1e3, T - ct["center_C"], cmap=GRAYS, shading="auto",
                    vmin=-2.0, vmax=0.0)
     ax2.set_aspect("equal")
     ax2.set_xticks([])
@@ -647,7 +649,7 @@ def closeup_fig(name="sweepc_closeup"):
     S.save(fig, name, out=OUT, numbers=nums,
            notes="y = 0 section of 3D case c3_00 (recipe A at 1,200 sccm, preheat 750 C, growth furnace 750 C): gas "
                  "gray by temperature with its streamlines, quartz parts flat gray, the coupon blue; right, the "
-                 "coupon's top face, darker is cooler.",
+                 "coupon's top face over a 2 K span, darker is hotter as in the gas's scale.",
            sources=[SRC(f"out/viz/{REF}_section.npz", "3D section"), SRC(f"out/3d/{REF}_coupon.npz", "coupon map")])
 
 

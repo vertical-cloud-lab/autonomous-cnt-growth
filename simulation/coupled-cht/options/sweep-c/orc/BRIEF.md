@@ -1,8 +1,8 @@
 # Brief for an approval-gated ORC session: the option C sweep's full grid (ready to post)
 
 Post this as the comment that starts the ORC session on issue 84 (or on PR 89), with the ORC handle at the start
-(CLAUDE.md, "BYU supercomputer"; the handle is named in words only). It runs about **240 core-hours of CPU work
-(about 360 allocated)**, no GPUs, in about 3 to 5 hours of wall time if ORC runs 20 or more array tasks at once.
+(CLAUDE.md, "BYU supercomputer"; the handle is named in words only). It runs about **230 core-hours of CPU work
+(about 340 allocated)**, no GPUs, in about 3 to 5 hours of wall time if ORC runs 20 or more array tasks at once.
 
 ## Size, from the runner's own timings
 
@@ -12,10 +12,10 @@ upper bounds per core.
 | List | Cases | Per case on the runner | Core-hours of work | Allocated (cores x limit used) | Kept data, raw (zstd) |
 |---|---|---|---|---|---|
 | `base_3d` (5 mixture classes, 3,000 iterations from a uniform start) | 5 | 13.7 min on 3 cores (c3_00), plus 71 s of CalculiX | 3.5 | 6 | 0.7 GB (0.2) |
-| `grid_3d` (300 cases, 2,000 iterations from the class's field, then up to two more blocks of 1,000 while the coupon still moves 0.05 K per 200; the runner's 2,000 sccm cases needed both) | 300 | TODO-ORC-percase | TODO-ORC-grid | TODO-ORC-gridalloc | 39 GB (9) |
+| `grid_3d` (300 cases, 2,000 iterations from the class's field, then up to two more blocks of 1,000 while the coupon still moves 0.05 K per 200; the runner's 2,000 sccm cases needed both) | 300 | 8.7 to 21.2 min on 3 cores (10 of the 11 cases started from `c3_00`'s field; `c3_11` took 42 min on one), plus 71 s of CalculiX: 26 to 64 core-minutes, mean 37 | 190 | 290 | 39 GB (9) |
 | `mesh_3d` (the runner's 12 cases on `c_medium`, 487,465 cells, 3,000 iterations) | 12 | about 2.3 times a coarse case | 20 | 30 | 3.6 GB (0.8) |
 | `grid_1d` (10,800 cases in 8 chunks of 1,350, 8 workers each) | 10,800 | 4.4 s on one core | 13 | 16 | 4 MB |
-| **Total** | | | **about 240** | **about 360** | **about 43 GB (10)** |
+| **Total** | | | **about 230** | **about 340** | **about 43 GB (10)** |
 
 Kept per 3D case: the final time folder (84 MB), the split mesh in `constant/` (22 MB), `postProcessing/` (9 MB), the
 CalculiX window folder (12 MB), logs, `PROVENANCE.json`. Dropped (recorded in each `PROVENANCE.json`): intermediate

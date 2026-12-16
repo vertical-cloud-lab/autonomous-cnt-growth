@@ -1,5 +1,5 @@
 {
- "title": "In 5 runs the coupon sits 12 to 14 K below the furnace and stays uniform within 2.5 K",
+ "title": "In 12 runs the coupon sits 11 to 18 K below the furnace and stays uniform within 2.8 K",
  "tag": "SIMULATED  |  OpenFOAM v2412 coarse mesh, CalculiX",
  "size": "full",
  "name": "sweepc_coupon",
@@ -39,16 +39,51 @@
    "coupon_C": 737.7
   },
   "2,000 sccm": {
-   "offset_K": 13.700000000000045,
-   "spread_K": 2.5,
-   "coupon_C": 736.3
+   "offset_K": 14.899999999999977,
+   "spread_K": 2.3,
+   "coupon_C": 735.1
+  },
+  "2,000 sccm, preheat": {
+   "offset_K": 14.0,
+   "spread_K": 2.1,
+   "coupon_C": 736.0
+  },
+  "60 % Ar": {
+   "offset_K": 11.100000000000023,
+   "spread_K": 1.9,
+   "coupon_C": 738.9
+  },
+  "60 % He": {
+   "offset_K": 12.600000000000023,
+   "spread_K": 2.0,
+   "coupon_C": 737.4
+  },
+  "800 °C, 2,000, He": {
+   "offset_K": 12.899999999999977,
+   "spread_K": 2.3,
+   "coupon_C": 787.1
+  },
+  "700 °C, 300, Ar, preheat": {
+   "offset_K": 10.700000000000045,
+   "spread_K": 1.5,
+   "coupon_C": 689.3
+  },
+  "20 % C₂H₄": {
+   "offset_K": 13.200000000000045,
+   "spread_K": 2.0,
+   "coupon_C": 736.8
+  },
+  "80 % C₂H₄": {
+   "offset_K": 18.100000000000023,
+   "spread_K": 2.8,
+   "coupon_C": 731.9
   }
  },
- "notes": "Gray bar: coupon center below the growth furnace set point; blue: the spread across the 15 mm top face. Map: recipe A's coupon (c3_00), darker is cooler.",
+ "notes": "Gray bar: coupon center below the growth furnace set point; blue: the spread across the 15 mm top face. Map: recipe A's coupon (c3_00) over a 2 K span, darker is hotter (as in the close-up).",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "a422d77",
+ "built_at_commit": "1663b48",
  "checks": "pass"
 }

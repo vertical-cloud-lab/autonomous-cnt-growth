@@ -1,5 +1,5 @@
 {
- "title": "Without preheat, the tallest forests grow at high flow: 519 µm at 2,000 sccm, 800 °C",
+ "title": "Without preheat, the tallest forests grow at high flow: 518 µm at 2,000 sccm, 800 °C",
  "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
  "size": "full",
  "name": "sweepc_height_map",
@@ -33,14 +33,14 @@
   "best": {
    "Q": 2000.0,
    "Tf": 800.0,
-   "H_um": 519.37,
-   "H_p16": 397.0,
-   "H_p84": 700.74
+   "H_um": 517.63,
+   "H_p16": 395.46,
+   "H_p84": 698.14
   },
   "recipeA": {
-   "H_um": 349.68,
-   "H_p16": 270.52,
-   "H_p84": 465.36
+   "H_um": 349.76,
+   "H_p16": 270.57,
+   "H_p84": 465.42
   },
   "contours_um": [
    100.0,
@@ -55,6 +55,6 @@
   1920,
   1080
  ],
- "built_at_commit": "a422d77",
+ "built_at_commit": "1663b48",
  "checks": "pass"
 }

@@ -28,11 +28,11 @@
   "offset_K": 12.299999999999955,
   "spread_K": 1.9
  },
- "notes": "y = 0 section of 3D case c3_00 (recipe A at 1,200 sccm, preheat 750 C, growth furnace 750 C): gas gray by temperature with its streamlines, quartz parts flat gray, the coupon blue; right, the coupon's top face, darker is cooler.",
+ "notes": "y = 0 section of 3D case c3_00 (recipe A at 1,200 sccm, preheat 750 C, growth furnace 750 C): gas gray by temperature with its streamlines, quartz parts flat gray, the coupon blue; right, the coupon's top face over a 2 K span, darker is hotter as in the gas's scale.",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "a422d77",
+ "built_at_commit": "1663b48",
  "checks": "pass"
 }
