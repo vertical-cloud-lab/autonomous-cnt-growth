@@ -52,7 +52,7 @@ cross. Its ports:
 The cross's bottom face is 49 mm above the deck, too little for the trap, check valve and bubbler straight
 down, so in the model the main outlet takes the rear port (+y) and the pump valve the bottom one, through a
 cutout in the deck plate (the model replaces option C's deck with a cut copy). The parts list in flow order in
-[`../../README.md`](../../README.md) puts the main outlet on -Z and G39 on +Y; one of the two needs to change.
+[`../../README.md`](../../README.md) now shows the same layout.
 
 The collar is a stand-in: a 150 mm duct whose bottom face is at z = 480 mm, 780 mm above the deck, until the
 enclosure (PR 86) sets it. Both lines end inside it, 77 mm apart and at least 25 mm from its wall, as an
