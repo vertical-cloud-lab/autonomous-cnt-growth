@@ -339,6 +339,47 @@ def predict(df: pd.DataFrame, Tc: np.ndarray, n_draws=400, seed=84, spread_lo=No
     return out, meta
 
 
+def height_curves(df: pd.DataFrame, Tc: np.ndarray, times_min: np.ndarray, n_draws=400, seed=84):
+    """Forest height against growth time for a few cases (species link, M2), and for the twin's own BYU hot-wall
+    baseline (its calibration anchor: BYU's recipe at 750 C in BYU's 1 in. tube), from the same draws as predict():
+    H(t) = v0 * int_0^min(t, t_c) exp(-(s / (R_v tau))^k) ds. Returns {"cases": [n_case, 3, n_t] (16/50/84 %),
+    "byu_tube": [3, n_t]}."""
+    cal = calibration_series()
+    Ps, _ = load_draws(n_draws, seed)
+    I = case_inputs(df)
+    rng = np.random.default_rng(seed + 1)
+    n, t = len(df), np.asarray(times_min, float)
+    Hc = np.empty((len(Ps), n, len(t)))
+    Hb = np.empty((len(Ps), len(t)))
+    Q = BYU["H2"] + BYU["C2H4"]
+    xc, xh = BYU["C2H4"] / Q, BYU["H2"] / Q
+    for j, P in enumerate(Ps):
+        if j == 0:
+            dT, lv, lt, ln = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+        else:
+            dT = np.full(n, rng.normal(0.0, SIG_T))
+            lv = rng.normal(0, G.HIDDEN["field_lv"], n)
+            lt = rng.normal(0, G.HIDDEN["field_lt"], n)
+            ln = rng.normal(0, G.HIDDEN["field_ln"], n)
+        lv_a, lt_a, _ = byu_anchor(P, cal)
+        a_b, a_t = species_map(P, cal, I["f_act"].values, I["f_tar"].values)
+        st = kin(P, Tc + dT, I.xc_in.values, I.xh_in.values, df.water_ppm.values, I.p_c2h4_cat.values, a_b, a_t,
+                 lv + lv_a, lt + lt_a, ln)
+        tt = np.minimum(t[None, :], st["t_c"][:, None])
+        Hc[j] = st["v0"][:, None] * ph.weib_int(tt, (P["R_v"] * st["tau"])[:, None], st["k"][:, None])
+        t_hw = P["_t_hw"] * 1000.0 / Q
+        kp0 = P["k_p1173"] * math.exp(P["E_p"] / (KB * 1173.0))
+        p_in = ph.P_ATM_KPA * xc
+        a_cal = 1.0 - math.exp(-kp0 * (p_in / 8.0) ** P["n_p"] * math.exp(-P["E_p"] / (KB * (BYU["T"] + 273.15)))
+                               * t_hw)
+        rb = kin(P, BYU["T"], xc, xh, 10.0, p_in, a_cal, a_cal)
+        tb = np.minimum(t, float(np.squeeze(rb["t_c"])))
+        Hb[j] = float(np.squeeze(rb["v0"])) * ph.weib_int(tb, P["R_v"] * float(np.squeeze(rb["tau"])),
+                                                          float(np.squeeze(rb["k"])))
+    q = lambda a: np.nanpercentile(a[1:], [16, 50, 84], axis=0)  # noqa: E731
+    return dict(cases=np.moveaxis(q(Hc), 0, 1), byu_tube=q(Hb), best_cases=Hc[0], best_byu_tube=Hb[0])
+
+
 def self_check():
     """kin() must reproduce the truth's kinetics() when given the truth's own conversion and inlet ethylene."""
     P = G.load_params()

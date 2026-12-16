@@ -42,7 +42,7 @@ LIM = dict(tar_life_loss=0.20,       # tar may take at most 20 % of the catalyst
 def load() -> pd.DataFrame:
     c = pd.read_csv(OUT / "cases_runner_1d.csv")
     g = pd.read_csv(OUT / "growth" / "cases_runner_1d_growth.csv")
-    df = c.merge(g.drop(columns=["T_coupon_C"]), on="name", how="left")
+    df = c.merge(g.drop(columns=["T_coupon_C"]), on="name", how="left").copy()
     df["Tp_num"] = pd.to_numeric(df.Tp_C, errors="coerce")
     df["preheat"] = df.Tp_num.fillna(0.0)
     df["x_c2h4_in"] = [C.mixture(r, d, i, w)["C2H4"] for r, d, i, w in zip(df.r, df.dil, df.inert, df.water_ppm)]
@@ -54,7 +54,7 @@ def load() -> pd.DataFrame:
     df["ok_seal"] = (df.seal_inlet_C <= LIM["seal_C"]) & (df.seal_outlet_C <= LIM["seal_C"])
     df["ok_rate"] = df.v0_M2_p50 >= LIM["rate_min"]
     df["in_window"] = df[["ok_tar", "ok_crack", "ok_unif", "ok_window", "ok_seal", "ok_rate"]].all(axis=1)
-    return df
+    return df.copy()
 
 
 def sel(df, **kw):
@@ -158,6 +158,8 @@ def window(df):
 
 def sensitivity(df):
     s = df[df.plane == "sobol"].copy()
+    if len(s) < 60:
+        return {}
     X = pd.DataFrame(dict(Tf=s.Tf_C, logQ=np.log(s.Q_sccm), logr=np.log(s.r), dil=s.dil,
                           He=(s.inert == "He").astype(float) * (s.dil > 0), water=np.log1p(s.water_ppm),
                           preheat=s.preheat))

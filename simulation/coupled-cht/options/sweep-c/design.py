@@ -151,7 +151,18 @@ def grid_3d():
     return rows
 
 
+def byu_1d():
+    """BYU's own hot-wall recipe (311 sccm H2, 338 sccm C2H4; Kane, Fagergren, Sypherd) run through option C, for the
+    comparison with BYU's growth history: the growth furnace 700 to 800 C, preheat off and at 750 C, dry and with
+    the 10 ppm water the twin assumes for BYU's runs."""
+    rows = []
+    for tf, tp, w in itertools.product([700, 725, 750, 775, 800], [None, 750.0], [0.0, 10.0]):
+        rows.append(case(Q=649.0, r=round(338.0 / 311.0, 4), Tf_C=tf, Tp_C=tp, water_ppm=w, plane="byu"))
+    return rows
+
+
 if __name__ == "__main__":
+    write(C.DOE / "byu_1d.csv", byu_1d(), COLS + ["plane"])
     c3d_runner()
     r1 = dedupe(planes() + sobol_1d())
     write(C.DOE / "runner_1d.csv", r1, COLS + ["plane"])
