@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-16T09:29:50Z",
+  "git_commit": "ac3ceeaa4062812bea23c08d2fcb19cfde2e761a",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/geometry-c/clip.py",
+    "simulation/coupled-cht/options/geometry-c/out/figures"
+  ],
+  "command": "cd simulation/coupled-cht && python options/geometry-c/clip.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 621,
+      "sha256": "f752817143634f0844e4a34cbb7e387b625c225e832809343091dc50e783855d"
+    },
+    {
+      "path": "geomc_results.json",
+      "bytes": 499,
+      "sha256": "e757c29c58a19da2add524d688788ef4935eb62189c3ac2484fa9fd423e59e5c"
+    },
+    {
+      "path": "geomc_results.mp4",
+      "bytes": 1916694,
+      "sha256": "fd6784b0c04b779a08a3d16a83e50ec3e7f7d5ea0dcb91e209b4eb6f7e5a2b4b"
+    },
+    {
+      "path": "geomc_results_sheet.png",
+      "bytes": 597367,
+      "sha256": "d794be580d6486a27c77c4230ccfce75661732688735a95e30acddf405611424"
+    }
+  ]
+}
