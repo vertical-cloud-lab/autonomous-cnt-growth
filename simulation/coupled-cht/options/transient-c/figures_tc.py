@@ -125,8 +125,8 @@ def fig_load(run="tc_load_center", ref="tc_s_pre_center"):
         if f.exists():
             ow[m] = pd.read_csv(f)
     t_min = d["t_s"] / 60.0
-    title = (f"A cold carrier loaded into the hot zone comes within 2\u00a0K of its steady temperature after "
-             f"{t2 / 60:.1f}\u00a0minutes" if t2 else "A cold carrier loaded into the hot zone heats up over several minutes")
+    title = (f"At the center, a cold carrier comes within 2\u00a0K of its steady temperature {t2 / 60:.1f}\u00a0minutes "
+             "after loading" if t2 else "A cold carrier loaded into the hot zone heats up over several minutes")
     fig, ax = S.frame(title, TAG2, rect=(0.12, 0.20, 0.40, 0.52))
     ax.axhspan(T_ref - 2, T_ref + 2, color=S.FAINT, zorder=0)
     nums = dict(T_ref_C=round(T_ref, 1), t_within_2K_s=t2)
@@ -143,6 +143,20 @@ def fig_load(run="tc_load_center", ref="tc_s_pre_center"):
             fontsize=S.pt(48), color=S.DARK)
     if t2:
         ax.axvline(t2 / 60.0, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
+    others = {}
+    for p in ("high775", "low", "high725"):          # the window's corners, from their own two-way loads
+        f = CO / f"tc_load_{p}.json"
+        if f.exists() and run == "tc_load_center":
+            t2p = json.loads(f.read_text()).get("time_within_2K_of_ref_s")
+            if t2p:
+                others[p] = t2p
+    if others:
+        lo, hi = min(others.values()) / 60.0, max(others.values()) / 60.0
+        x_note = (t2 / 60.0 - 0.2) if t2 else float(t_min.max()) * 0.98      # left of the settle line
+        n_words = {2: "two", 3: "three"}.get(len(others), str(len(others)))
+        ax.text(x_note, 40, f"Other {n_words} points:\nwithin 2\u00a0K at\n{lo:.1f} to {hi:.1f} min",
+                ha="right", va="bottom", fontsize=S.pt(48), color=S.DARK, linespacing=1.25)
+        nums.update(others_within_2K_s=others)
     sec = Section(axis=0, y0=0.3)
     picks = frd_temps(run, [60.0])
     tt, temps = picks[0]
@@ -150,7 +164,9 @@ def fig_load(run="tc_load_center", ref="tc_s_pre_center"):
     scale_bar(fig, (0.57, 0.13, 0.20, 0.03))
     nums.update(section_time_s=tt)
     S.save(fig, "tc_load", [SRC(f"out/coupled/{run}.csv", "two-way load at the center"),
-                            SRC(f"out/coupled/{run}.json", "settle times")], numbers=nums, out=OUT)
+                            SRC(f"out/coupled/{run}.json", "settle times")]
+           + [SRC(f"out/coupled/tc_load_{p}.json", "settle time at a corner") for p in others],
+           numbers=nums, out=OUT)
 
 
 def fig_coupling(run="tc_load_center"):
@@ -434,7 +450,7 @@ def fig_cycle(point="center"):
     t3 = float(tc[i3])
     seal = t1[["inlet_coupling", "outlet_coupling"]].max(axis=1)
     seal_max = float(seal.max())
-    title = (f"From cold, the coupon settles {t2:.0f} minutes after the ramp starts; the seals stay below "
+    title = (f"From cold at the center, the coupon settles {t2:.0f} minutes after the ramp starts; seals stay below "
              f"{np.ceil(seal_max / 5) * 5:.0f}\u00a0°C")
     fig, ax = S.frame(title, "SIMULATED  |  preCICE (OpenFOAM v2412, CalculiX 2.20); seals: 1D tube model",
                       rect=(0.10, 0.22, 0.36, 0.52))
@@ -469,7 +485,7 @@ def fig_cycle(point="center"):
     ax2.set_xlim(0, 60)
     ax2.set_ylim(0, 860)
     ax2.set_yticks([0, 200, 400, 600, 800])
-    ax2.text(0.0, 1.05, "Cool-down, furnaces off", transform=ax2.transAxes, ha="left", va="bottom",
+    ax2.text(0.0, 1.05, "Cool-down, furnace off", transform=ax2.transAxes, ha="left", va="bottom",
              fontsize=S.pt(48), color=S.DARK)
     ax2.set_xlabel("Minutes after switch-off", fontsize=S.pt(48), color=S.DARK)
     S.save(fig, "tc_cycle", [SRC(f"out/coupled/tc_heatup_{point}.csv", "two-way heat-up"),

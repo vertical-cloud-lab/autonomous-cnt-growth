@@ -6,16 +6,16 @@
  "t_gas_on_s": 510.0,
  "t_gas_off_s": 1110.0,
  "coupon_sources": {
-  "load": "tc_load_center.csv (scaled)",
+  "load": "tc_load_high725.csv",
   "switch": "tc_switch_center.csv (shifted)"
  },
  "chem_source": "cat_high725_argon_w0.csv",
- "coupon_growth_C": 701.88,
- "coupon_at_gas_on_C": 701.74,
- "coupon_at_reduce_start_C": 681.35,
+ "coupon_growth_C": 701.85,
+ "coupon_at_gas_on_C": 701.72,
+ "coupon_at_reduce_start_C": 681.32,
  "catalyst": {
   "series": "/home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/out/full_run/high725_w0_lag60.csv",
-  "H_final_um": 214.3133722517651,
+  "H_final_um": 214.20953800105437,
   "t_growth_start_s": 510.0,
   "t_stop_s": NaN,
   "reactor_offsets": {
@@ -23,10 +23,10 @@
    "lt": -0.006518772453220459
   },
   "H_final_um_p16_50_84": [
-   138.1279422203792,
-   208.9162798700072,
-   300.54287888567814
+   138.05503641946518,
+   208.81195608001462,
+   300.39450877772543
   ],
-  "H_end_of_growth_um": 214.313
+  "H_end_of_growth_um": 214.21
  }
 }

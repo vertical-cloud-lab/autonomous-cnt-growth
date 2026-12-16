@@ -1,6 +1,6 @@
 {
  "series": "/home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/out/full_run/high725_w0_instant_gas.csv",
- "H_final_um": 215.57683156846144,
+ "H_final_um": 215.51631552733724,
  "t_growth_start_s": 510.0,
  "t_stop_s": NaN,
  "reactor_offsets": {
@@ -8,8 +8,8 @@
   "lt": -0.006518772453220459
  },
  "H_final_um_p16_50_84": [
-  139.09295672525894,
-  210.39567710062533,
-  302.40023116926744
+  139.0534907712944,
+  210.3423222332486,
+  302.3160345125299
  ]
 }

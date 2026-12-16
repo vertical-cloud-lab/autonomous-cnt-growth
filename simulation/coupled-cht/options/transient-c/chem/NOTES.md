@@ -32,7 +32,7 @@ points of `../cases.py`. Script: `transient_chem.py`; figures and tables: `figur
 - **Mixing at the inlet adds about 8 s.** If the 1/4 in. jet mixes the first 88 mm of the tube (two diameters),
   ethylene is within 5 % at 58 s instead of 50 s.
 - **Layering is the largest unknown.** The model mixes the two gases only by dispersion. But argon (with the same H2)
-  is 34 % denser than the growth gas, so in the horizontal tube the growth gas can run along the top of the cold
+  is 40 % denser (a 34 % density contrast) than the growth gas, so in the horizontal tube the growth gas can run along the top of the cold
   inlet as a thin layer 7 to 11 times faster than the mean flow, and reach the hot zone in 3 to 4 s instead of about
   31 s. Then the first ethylene could reach the catalyst at about 10 s, and the last of the argon would have to be
   swept out from under the layer, so "within 5 %" could come later than 50 s; this model cannot say how much. Switching

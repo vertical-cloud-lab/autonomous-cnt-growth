@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+T_LOAD_C = 22.0          # the cold carrier's start temperature in every load run (T_load 295.15 K)
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 CO = OUT / "coupled"
@@ -99,7 +100,11 @@ def main():
         b = pd.read_csv(CO / "tc_load_center.csv")
         if d is not None:
             tt = d["t_s"].to_numpy()
-            yb = np.interp(tt, b["t_s"], b["coupon_center_C"])
+            # Both runs start from the cold carrier (22 C) at t = 0; the 4 s run writes its first row at t = 4 s.
+            tb, cb = b["t_s"].to_numpy(), b["coupon_center_C"].to_numpy()
+            if tb[0] > 0:
+                tb, cb = np.r_[0.0, tb], np.r_[T_LOAD_C, cb]
+            yb = np.interp(tt, tb, cb)
             S.setdefault("load_checks", {})[k] = dict(
                 t_end_s=float(tt[-1]), max_abs_diff_from_4s_explicit_K=round(float(np.max(np.abs(d["coupon_center_C"] - yb))), 1),
                 t_of_max_diff_s=float(tt[int(np.argmax(np.abs(d["coupon_center_C"] - yb)))]),
@@ -107,15 +112,24 @@ def main():
                 if (tt >= 40.0).any() else None,
                 window_out_min_diff_K=round(float(d["window_out_min_C"].min() - b["window_out_min_C"][b["t_s"] <= tt[-1]].min()), 2),
                 at_end_diff_K=round(float(d["coupon_center_C"].iloc[-1] - yb[-1]), 1))
+            m = b.merge(d, on="t_s", suffixes=("_b", "_d"))        # the times both runs wrote (the 4 s window ends)
+            dm = (m["coupon_center_C_d"] - m["coupon_center_C_b"]).to_numpy()
+            S["load_checks"][k].update(at_shared_times=dict(
+                t_first_s=float(m["t_s"].iloc[0]), first_diff_K=round(float(dm[0]), 2),
+                later_min_K=round(float(dm[1:].min()), 2) if len(dm) > 1 else None,
+                later_max_K=round(float(dm[1:].max()), 2) if len(dm) > 1 else None))
     steady = {}
-    for p in ("center", "high775"):
+    ex = pd.read_csv(HERE / "kinetics" / "out" / "examples.csv")
+    ex = ex[ex.ppm == 0].set_index("point")["T_coupon_C"].to_dict()     # PR 89's 1D coupon temperature, dry
+    for p in ("center", "high775", "low", "high725"):
         js = jload(CO / f"tc_s_pre_{p}.json")
         of = jload(OUT / "steady3d" / f"tc_{p}_ss.json")
         if js:
             steady[p] = dict(two_way_coupon_C=round(js["final"]["coupon_center_C"], 2),
                              two_way_spread_K=round(js["final"]["coupon_spread_K"], 2),
                              two_way_window_out_min_C=round(js["final"]["window_out_min_C"], 1),
-                             openfoam_coupon_C=(of or {}).get("coupon_top", {}).get("center_C") if of else None)
+                             openfoam_coupon_C=(of or {}).get("coupon_top", {}).get("center_C") if of else None,
+                             pr89_1d_coupon_C=ex.get(p))
     S["steady"] = steady
     sw = jload(CO / "tc_switch_center.json")
     if sw:
@@ -145,7 +159,8 @@ def main():
                 below = np.where(y <= lim)[0]
                 r[f"t_coupon_below_{lim:.0f}C_s"] = float(t[below[0]]) if len(below) else None
         S[k] = r
-    S["stress"] = {k: v for k in ("tc_load_center", "tc_load_high775", "tc_cool_center", "tc_heatup_center")
+    S["stress"] = {k: v for k in ("tc_load_center", "tc_load_high775", "tc_load_low", "tc_load_high725",
+                                         "tc_cool_center", "tc_heatup_center")
                    if (v := stress_row(k))}
     un = {}
     for f in sorted((OUT / "unload").glob("*.json")):

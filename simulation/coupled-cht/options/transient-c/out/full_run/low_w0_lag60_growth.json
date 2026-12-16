@@ -1,6 +1,6 @@
 {
  "series": "/home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/out/full_run/low_w0_lag60.csv",
- "H_final_um": 336.7363357203169,
+ "H_final_um": 336.99906739432015,
  "t_growth_start_s": 510.0,
  "t_stop_s": NaN,
  "reactor_offsets": {
@@ -8,8 +8,8 @@
   "lt": -0.006518772453220459
  },
  "H_final_um_p16_50_84": [
-  208.70276756289172,
-  313.7290562793801,
-  489.58597907103194
+  208.85793759383532,
+  313.98404272424193,
+  489.96369194377087
  ]
 }
