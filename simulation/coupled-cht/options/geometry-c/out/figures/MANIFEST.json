@@ -1,0 +1,110 @@
+{
+  "generated_utc": "2026-12-16T09:29:45Z",
+  "git_commit": "afe827d4f72d9a2e201dab1ea3d60ed630854329",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/geometry-c/figures.py",
+    "simulation/coupled-cht/options/geometry-c/tube1d.py",
+    "simulation/coupled-cht/options/geometry-c/analysis.py",
+    "simulation/coupled-cht/options/geometry-c/downstream.py",
+    "simulation/coupled-cht/options/geometry-c/out/window_table.csv",
+    "simulation/coupled-cht/options/geometry-c/out/preheat_growth.csv",
+    "simulation/coupled-cht/options/geometry-c/out/preheat_equal_acetylene.csv",
+    "simulation/coupled-cht/options/geometry-c/out/gap_growth.csv",
+    "simulation/coupled-cht/options/geometry-c/out/gap_histories.json",
+    "simulation/coupled-cht/options/geometry-c/out/map_ttau_growth.csv",
+    "simulation/coupled-cht/options/geometry-c/out/downstream.json"
+  ],
+  "command": "cd simulation/coupled-cht/options/geometry-c && TWIN_ROOT=<claude/twin-truth checkout> python figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "cantera": "3.2.0"
+  },
+  "files": [
+    {
+      "path": "geomc_frontier.json",
+      "bytes": 1764,
+      "sha256": "5fc85dd726c98d2efd61a66a2e01330c7dccecb136ddab49912f23bbf25ef206"
+    },
+    {
+      "path": "geomc_frontier.png",
+      "bytes": 157706,
+      "sha256": "021f97547f116f93b46fbf33069481673114c7b8eb367daba9abf4e14af76109"
+    },
+    {
+      "path": "geomc_gap_height.json",
+      "bytes": 2232,
+      "sha256": "f2cbf6207d0e6b909136429626cc0698152874e824dae7c49bbeced6d4f694f2"
+    },
+    {
+      "path": "geomc_gap_height.png",
+      "bytes": 150590,
+      "sha256": "267fd5f0c4b9f08bb7459325e9e36dc93ea88e0f10b6ccd14ee8b4655810f035"
+    },
+    {
+      "path": "geomc_gap_history.json",
+      "bytes": 864,
+      "sha256": "f4c7f159ff890985ff9fc821fe2b50632380b0a9425eef5ad30f41eb1d1d2874"
+    },
+    {
+      "path": "geomc_gap_history.png",
+      "bytes": 143438,
+      "sha256": "bc6c0846c41429aca63e3dac720fa3c2e0ca366358a09ba2af5d060ab48e1cf3"
+    },
+    {
+      "path": "geomc_height.json",
+      "bytes": 1124,
+      "sha256": "563cfcbdd26845ead8fa268980e0b874710547420902a768191948dc6d130ef4"
+    },
+    {
+      "path": "geomc_height.png",
+      "bytes": 133255,
+      "sha256": "a91c191b4cf7d03b8097675b04ae9584438ad73f1f50cbc1c7f3407d2ca1daaa"
+    },
+    {
+      "path": "geomc_map.json",
+      "bytes": 1541,
+      "sha256": "ecbb692adbab3206120fc2a390c0fb3dbce65801b2d8a9360e5ad7b20c386b54"
+    },
+    {
+      "path": "geomc_map.png",
+      "bytes": 153526,
+      "sha256": "8bfe7e7dbb7eb11612a7cfe005a4112ee9f9f9b5731a00723672a8b1d7c977c8"
+    },
+    {
+      "path": "geomc_outlet.json",
+      "bytes": 1220,
+      "sha256": "5d8728aee8e41966576592f1413f42395367c2597a06e8ba9c53176a433a078f"
+    },
+    {
+      "path": "geomc_outlet.png",
+      "bytes": 131546,
+      "sha256": "62be3f6590559101a0dbbcfacdf7caa3ad1de49466d5282410a7be2d77018861"
+    },
+    {
+      "path": "geomc_outlet_options.json",
+      "bytes": 1615,
+      "sha256": "25ab98b6090a84cc8f477343202b67e85750e66ec6b7f8b912d9c33329851213"
+    },
+    {
+      "path": "geomc_outlet_options.png",
+      "bytes": 135164,
+      "sha256": "04bfa2855cc4b8431b58a3318784b185e7cea018bb46226a2429d4dbb27932b2"
+    },
+    {
+      "path": "geomc_window.json",
+      "bytes": 1302,
+      "sha256": "16735f56de99494106af73a6f122eed50f92f29bb951a6e4882952f98db5002e"
+    },
+    {
+      "path": "geomc_window.png",
+      "bytes": 133217,
+      "sha256": "e8d2663051d1883b1866d7a5eb0bd6d9185ba14902b18811b17b4b0a18dacaad"
+    }
+  ]
+}
