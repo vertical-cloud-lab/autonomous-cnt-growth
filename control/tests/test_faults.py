@@ -65,6 +65,14 @@ def test_fault(make_sup, recipe, env, code, monkeypatch):
     assert_safe(sup, res, code)
 
 
+def test_a_cracked_tube_is_seen_by_the_lost_back_pressure(make_sup, recipe):
+    """Issue 84: the bubbler holds the tube at 0.95 kPa while gas flows; a crack drops it to about 0 (F23)."""
+    sup = make_sup(fault_plan=[("tube_cracked", "GROW", 30)])
+    res = sup.submit(recipe, attended_by=PERSON)
+    assert_safe(sup, res, Code.UNDERPRESSURE)
+    assert "crack" in res.fault["message"]
+
+
 def test_every_code_has_a_table_row():
     assert set(TABLE) == set(Code)
 

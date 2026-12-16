@@ -36,7 +36,8 @@ furnace:
 
 tube:
   volume_L: {value: 1.66, source: "placeholder: 46 mm bore x 1.0 m quartz tube; measure the real tube (POC-A03)", approver: null}
-  pressure_kPa_gauge: {min: -1.0, max: 2.5, source: "design/growth/gas-ends/out/sizing.md S1 (issue 84, agent-proposed): at the exhaust cross the tube sits at 0.95 kPa while gas leaves through the 7 mbar check valve and 25 mm of oil, 1.00 kPa with every MFC at full scale; 2.5 means the outlet is restricted. Below the passive relief RV-1 (3.45 kPa, 0.5 psig), the pressure switch PS-1 in the safety chain (4.5 kPa) and the quartz tube's 20.7 kPa (MTI, 3 psig). -1.0: the tube is drawn below the room (F23)", approver: null}
+  pressure_kPa_gauge: {min: -1.0, max: 2.5, source: "design/growth/gas-ends/out/sizing.md S1 (issue 84, agent-proposed): at the exhaust cross the tube sits at 1.15 to 1.42 kPa while gas leaves through the flashback arrestor, the 7 mbar check valve and 25 mm of oil (1,000 to 1,700 sccm, or the argon purge); 2.5 means the outlet is restricted. Below the passive relief RV-1 (3.45 kPa, 0.5 psig), the pressure switch PS-1 in the safety chain (4.5 kPa) and the quartz tube's 20.7 kPa (MTI, 3 psig). -1.0: the tube is drawn below the room (F23)", approver: null}
+  flowing_min_kPa_gauge: {value: 0.5, for_s: 10, source: "design/growth/gas-ends/out/sizing.md S2 (issue 84, agent-proposed): whenever gas leaves through the bubbler the check valve (0.70) and the oil (0.24) alone hold the tube above 0.94 kPa; below 0.5 kPa for 10 s with gas flowing, it is leaving somewhere else (a cracked tube or an open joint): F23", approver: null}
 
 purge:
   min_tube_volumes: {value: 5, source: "well-mixed estimate: e^-5 leaves 0.7 % of the starting gas; dead ends purge more slowly; confirm with an exhaust O2 reading (POC-A03)", approver: null}

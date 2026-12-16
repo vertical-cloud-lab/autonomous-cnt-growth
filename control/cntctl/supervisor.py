@@ -311,6 +311,7 @@ class Supervisor:
         self._purged_since_flam = 0.0
         self._dev_timer = {g: 0.0 for g in GASES}
         self._tc_timer = 0.0
+        self._lowp_timer = 0.0        # tube pressure low while gas flows (F23's leak check)
         self._water_sp = 0.0          # water line (issue 84): set point, time since set, time out of tolerance
         self._water_since = 0.0
         self._water_timer = 0.0
@@ -391,6 +392,17 @@ class Supervisor:
             raise Fault(Code.OVERPRESSURE, f"{s['p'].value:.2f} kPa gauge > {hi}", t)
         if self.state in TUBE_CLOSED_STATES and s["p"].value < lo:
             raise Fault(Code.UNDERPRESSURE, f"{s['p'].value:.2f} kPa gauge < {lo}", t)
+        # the bubbler's back pressure (at least 0.94 kPa) doubles as a leak check: gas flowing but no back pressure means it is
+        # leaving through a crack or an open joint (design/growth/gas-ends/out/failure_modes.md)
+        flowing = outs.get("purge_open", False) or sum(f.value for f in s["flows"].values()) > 200.0
+        pmin = float(self.env.v("tube.flowing_min_kPa_gauge"))
+        if self.state in TUBE_CLOSED_STATES and flowing and s["p"].value < pmin:
+            self._lowp_timer += TICK_S
+            if self._lowp_timer >= float(self.env.data["tube"]["flowing_min_kPa_gauge"]["for_s"]):
+                raise Fault(Code.UNDERPRESSURE, f"{s['p'].value:.2f} kPa gauge with gas flowing (< {pmin}): "
+                                                "no back pressure from the bubbler, so a crack or an open joint", t)
+        else:
+            self._lowp_timer = 0.0
         if s.get("water") is not None:
             self._water_since += TICK_S
             lim = {k: float(self.env.v(f"water.{k}"))

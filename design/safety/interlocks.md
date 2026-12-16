@@ -95,7 +95,7 @@ Notes on the matrix:
 6. **Response time.** From any trip input to the flammable valves closed in 1 s or less (REQ-903).
    SF1's response time and the valves' closing time are both datasheet values to confirm on the
    bench (POC-902).
-7. **Tube pressure switch (issue 84).** PS-1 trips only when the bubbler path and the relief RV-1 are
+7. **Tube pressure switch (issue 84).** PS-1 trips only when the bubbler path and the relief RV-1 (two valves) are
    both blocked: with one outlet blocked, the purge vents through the other below PS-1's set
    (design/growth/gas-ends/out/sizing.md S2 to S4). It is the second exception to purge-on-failure,
    through the same V6 as the O2 row, because feeding a tube whose outlets are both blocked takes it

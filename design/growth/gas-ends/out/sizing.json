@@ -9,15 +9,15 @@
    "dp": {
     "KF25/KF40 runs": 2.0866379725572397e-05,
     "particle trap (clean)": 0.001,
-    "flashback arrestor": 4.475397799617307e-05,
+    "flashback arrestor": 0.19867399267399272,
     "check valve CV-E1 (7 mbar)": 0.7000162756999241,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 0.0005000000000000001,
     "1/2 in. hose to the collar": 0.0019160386810123263,
-    "total": 0.9508236490243724
+    "total": 1.149452887720369
    },
-   "p_with_relief": 0.9508236490243727
+   "p_with_relief": 1.1494528877203691
   },
   "window, 1700 sccm (recipe A's ratio)": {
    "slpm": 1.7000000000000002,
@@ -28,15 +28,15 @@
    "dp": {
     "KF25/KF40 runs": 3.547284553347308e-05,
     "particle trap (clean)": 0.0017000000000000003,
-    "flashback arrestor": 0.00012933899640894014,
+    "flashback arrestor": 0.33774578754578755,
     "check valve CV-E1 (7 mbar)": 0.700047036794555,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 0.0014450000000000003,
     "1/2 in. hose to the collar": 0.0032572657577209533,
-    "total": 0.9539398286799327
+    "total": 1.2915562772293112
    },
-   "p_with_relief": 0.9539398286799328
+   "p_with_relief": 1.2915562772293114
   },
   "every MFC at full scale, plus the purge": {
    "slpm": 6.1,
@@ -49,15 +49,15 @@
    "dp": {
     "KF25/KF40 runs": 0.0002344267243207114,
     "particle trap (clean)": 0.0060999999999999995,
-    "flashback arrestor": 0.002506054704598448,
+    "flashback arrestor": 2.232035164835165,
     "check valve CV-E1 (7 mbar)": 0.7009113903529782,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 0.018605,
     "1/2 in. hose to the collar": 0.021526047046437256,
-    "total": 0.997208633114049
+    "total": 3.226737743244615
    },
-   "p_with_relief": 0.9972086331140491
+   "p_with_relief": 3.2267377432446156
   },
   "purge only (safe state)": {
    "slpm": 1.0,
@@ -67,15 +67,15 @@
    "dp": {
     "KF25/KF40 runs": 4.860383769700054e-05,
     "particle trap (clean)": 0.001,
-    "flashback arrestor": 0.00010393381316361661,
+    "flashback arrestor": 0.46276923076923077,
     "check valve CV-E1 (7 mbar)": 0.700037797670255,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 0.0005000000000000001,
     "1/2 in. hose to the collar": 0.004463008643467186,
-    "total": 0.9534790582502971
+    "total": 1.4161443552063642
    },
-   "p_with_relief": 0.9534790582502972
+   "p_with_relief": 1.4161443552063644
   },
   "H2 regulator and MFC failed open (orifice-limited)": {
    "slpm": 48.8,
@@ -85,15 +85,15 @@
    "dp": {
     "KF25/KF40 runs": 0.000931805002705353,
     "particle trap (clean)": 0.048799999999999996,
-    "flashback arrestor": 0.012490224637823573,
+    "flashback arrestor": 8.871947252747255,
     "check valve CV-E1 (7 mbar)": 0.7045426352084584,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 1.19072,
     "1/2 in. hose to the collar": 0.08556225142189945,
-    "total": 2.2903726305566012
+    "total": 11.149829658666032
    },
-   "p_with_relief": 2.2903726305566017
+   "p_with_relief": 4.016915819263585
   },
   "C2H4 regulator and MFC failed open (orifice-limited)": {
    "slpm": 25.9,
@@ -103,15 +103,15 @@
    "dp": {
     "KF25/KF40 runs": 0.001162004789195257,
     "particle trap (clean)": 0.0259,
-    "flashback arrestor": 0.04895222893347713,
+    "flashback arrestor": 5.457784615384615,
     "check valve CV-E1 (7 mbar)": 0.7178072470882568,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 0.33540499999999995,
     "1/2 in. hose to the collar": 0.19055009096117748,
-    "total": 1.567102286057821
+    "total": 6.975934672508958
    },
-   "p_with_relief": 1.5671022860578212
+   "p_with_relief": 4.317415883727013
   },
   "both failed open at once": {
    "slpm": 74.69999999999999,
@@ -122,27 +122,28 @@
    "dp": {
     "KF25/KF40 runs": 0.003600774412605749,
     "particle trap (clean)": 0.07469999999999999,
-    "flashback arrestor": 0.16030580224893715,
+    "flashback arrestor": 14.329731868131871,
     "check valve CV-E1 (7 mbar)": 0.7583496967150949,
     "bubbler: oil head": 0.23544,
     "bubbler: bubble formation": 0.011885714285714284,
     "bubbler: dynamic": 2.790044999999999,
     "1/2 in. hose to the collar": 0.5904690739939906,
-    "total": 4.624796061656342
+    "total": 18.794222127539275
    },
-   "p_with_relief": 3.7357824260499073
+   "p_with_relief": 8.26394481499021
   }
  },
  "ladder": {
   "quartz_tube_limit": 20.7,
   "ps1_trip": 4.5,
   "relief_crack": 3.45,
-  "relief_cv_assumed": 0.3,
+  "relief_count": 2,
+  "relief_rated_slpm_n2": 3.44,
   "envelope_max": 2.5,
   "envelope_min": -1.0,
   "check_valve_crack": 0.7,
   "check_valve_cv_assumed": 5.0,
-  "arrestor_dp_kPa_at_75slpm_air": 0.5,
+  "arrestor_dp_kPa_per_slpm_air": 0.376,
   "trap_dp_kPa_at_100slpm": 0.1,
   "bubbler_dynamic_kPa_at_20slpm": 0.2,
   "trap_change_rise_kPa": 0.3
@@ -150,71 +151,71 @@
  "relief": {
   "window, 1000 sccm (recipe A's ratio)": {
    "cv_needed": 0.007750791273859242,
-   "at_ps1_slpm": 15.248754707708207,
-   "at_half_rating_slpm": 38.70572557047137,
+   "at_ps1_slpm": 15.295780234077915,
+   "at_half_rating_slpm": 38.82508988272913,
    "ok": true
   },
   "window, 1700 sccm (recipe A's ratio)": {
    "cv_needed": 0.013176345165560708,
-   "at_ps1_slpm": 15.248754707708207,
-   "at_half_rating_slpm": 38.70572557047138,
+   "at_ps1_slpm": 15.295780234077915,
+   "at_half_rating_slpm": 38.82508988272914,
    "ok": true
   },
   "every MFC at full scale, plus the purge": {
    "cv_needed": 0.05799966606731827,
-   "at_ps1_slpm": 12.430390206214787,
-   "at_half_rating_slpm": 31.551905796767528,
+   "at_ps1_slpm": 12.468724198310065,
+   "at_half_rating_slpm": 31.649208495020673,
    "ok": true
   },
   "purge only (safe state)": {
    "cv_needed": 0.011811597798602502,
-   "at_ps1_slpm": 10.006259689921757,
-   "at_half_rating_slpm": 25.398765274203182,
+   "at_ps1_slpm": 10.037117923130314,
+   "at_half_rating_slpm": 25.477092346089012,
    "ok": true
   },
   "H2 regulator and MFC failed open (orifice-limited)": {
    "cv_needed": 0.12948377256670607,
-   "at_ps1_slpm": 44.543557343481346,
-   "at_half_rating_slpm": 113.06436096042785,
+   "at_ps1_slpm": 44.680924903692514,
+   "at_half_rating_slpm": 113.4130393403831,
    "ok": true
   },
   "C2H4 regulator and MFC failed open (orifice-limited)": {
    "cv_needed": 0.2563400444358106,
-   "at_ps1_slpm": 11.941633244675502,
-   "at_half_rating_slpm": 30.311300043273825,
+   "at_ps1_slpm": 11.978459962647495,
+   "at_half_rating_slpm": 30.40477684625266,
    "ok": true
   },
   "both failed open at once": {
    "cv_needed": 0.4638791370510433,
-   "at_ps1_slpm": 19.032515023369456,
-   "at_half_rating_slpm": 48.30999760511777,
+   "at_ps1_slpm": 19.091209261310137,
+   "at_half_rating_slpm": 48.45898046370828,
    "ok": false
   }
  },
  "blocked": {
   "window top, 1,700 sccm": {
    "kPa_per_s": 1.55160594283609,
-   "t_F10_s": 0.9964257861078529,
-   "t_PS1_s": 2.2854128573640486,
-   "t_limit_s": 12.726208134539235
+   "t_F10_s": 0.7788341674960622,
+   "t_PS1_s": 2.067821238752258,
+   "t_limit_s": 12.508616515927443
   },
   "purge alone": {
    "kPa_per_s": 0.9127093781388764,
-   "t_F10_s": 1.69392383638335,
-   "t_PS1_s": 3.885201857518883,
-   "t_limit_s": 21.6345538287167
+   "t_F10_s": 1.3240180847433058,
+   "t_PS1_s": 3.5152961058788383,
+   "t_limit_s": 21.264648077076654
   },
   "every MFC at full scale with the purge": {
    "kPa_per_s": 5.567527206647146,
-   "t_F10_s": 0.2776924321939918,
-   "t_PS1_s": 0.6369183372981776,
-   "t_limit_s": 3.5466481686420823
+   "t_F10_s": 0.2170521450398862,
+   "t_PS1_s": 0.576278050144072,
+   "t_limit_s": 3.4860078814879762
   },
   "H2 orifice-limited release": {
    "kPa_per_s": 44.540217653177166,
-   "t_F10_s": 0.034711554024248976,
-   "t_PS1_s": 0.0796147921622722,
-   "t_limit_s": 0.4433310210802603
+   "t_F10_s": 0.027131518129985776,
+   "t_PS1_s": 0.072034756268009,
+   "t_limit_s": 0.43575098518599703
   }
  },
  "suckback": {

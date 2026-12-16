@@ -146,6 +146,7 @@ class SimWorld:
         self.comm_lost: set[str] = set()
         self.pressure_offset_kPa = 0.0
         self.ps1_trip_kPa = 4.5               # pressure switch PS-1 on the exhaust cross (issue 84)
+        self.tube_cracked = False
         # water line (issue 84): saturator, MFC-W and the hygrometer at the cross
         self.site_p_kPa = 85.6                # BYU, about 1,400 m (design/growth/gas-ends/params.yaml)
         self.water_sp_ppm = 0.0
@@ -259,10 +260,13 @@ class SimWorld:
             s.temperature_C = AMBIENT_C
 
     def pressure_kPa_gauge(self) -> float:
-        """Exhaust cross: the check valve's 7 mbar plus 25 mm of oil while gas leaves through the bubbler, nothing
-        when nothing flows (design/growth/gas-ends/out/sizing.md S2)."""
+        """Exhaust cross: the check valve's 7 mbar and 25 mm of oil while gas leaves through the bubbler, plus the
+        flashback arrestor's drop, linear in flow; nothing when nothing flows, or through a crack
+        (design/growth/gas-ends/out/sizing.md S2)."""
         q = (sum(self.flow.values()) + (self.purge_bypass_sccm if self.outputs["purge_open"] else 0.0)) / 1000.0
-        return (0.947 + 0.008 * q if q > 0.01 else 0.0) + self.pressure_offset_kPa
+        if self.tube_cracked:
+            return 0.02 * q + self.pressure_offset_kPa
+        return (0.947 + 0.25 * q if q > 0.01 else 0.0) + self.pressure_offset_kPa
 
     def noise(self, sigma: float) -> float:
         return self.rng.gauss(0.0, sigma)
@@ -521,6 +525,8 @@ FAULTS: dict[str, tuple[str, Callable[[SimWorld], None]]] = {
                         lambda w: setattr(w, "pressure_offset_kPa", 5.0)),
     "underpressure": ("the tube is drawn below the room (pump valve opened, or no inflow while it cools)",
                       lambda w: setattr(w, "pressure_offset_kPa", -3.0)),
+    "tube_cracked": ("the quartz tube cracks: the gas leaves through the crack, not the bubbler",
+                     lambda w: setattr(w, "tube_cracked", True)),
     "cooler_failed": ("the saturator's cooler stops: the saturator warms toward the room",
                       lambda w: setattr(w, "cooler_failed", True)),
     "saturator_dry": ("the saturator has run dry: no water reaches the tube", lambda w: setattr(w, "saturator_dry", True)),

@@ -116,7 +116,7 @@ def path_dp(slpm: float, x: dict) -> dict:
     d["particle trap (clean)"] = pr["trap_dp_kPa_at_100slpm"] * slpm / 100.0
     # flashback arrestor without non-return valve: WITT gives a chart only; agent-assumed 0.5 kPa at 75 slpm air,
     # quadratic (turbulent through the sintered element)
-    d["flashback arrestor"] = pr["arrestor_dp_kPa_at_75slpm_air"] * (slpm / 75.0) ** 2 * props(x)[0] / 1.2
+    d["flashback arrestor"] = pr["arrestor_dp_kPa_per_slpm_air"] * slpm * props(x)[1] / (P["gas"]["viscosity_uPa_s"]["air"] * 1e-6)
     d["check valve CV-E1 (7 mbar)"] = ((pr["check_valve_crack"] + dp_valve_kPa(slpm, x, pr["check_valve_cv_assumed"]))
                                        if slpm > 0 else 0.0)
     head = bub["oil_density_kg_m3"] * G0 * bub["immersion_mm"] / 1000 / 1000
@@ -128,6 +128,13 @@ def path_dp(slpm: float, x: dict) -> dict:
     d["1/2 in. hose to the collar"] = dp_pipe_kPa(slpm, x, ln["hose_id_mm"], ln["hose_len_m"])
     d["total"] = sum(d.values())
     return d
+
+
+def relief_cv() -> float:
+    """One RV-1's effective flow coefficient, fitted to Generant's rated point (N2 at 110 % of set)."""
+    pr = P["pressure"]
+    over = 0.10 * pr["relief_crack"]
+    return cv_needed(pr["relief_rated_slpm_n2"], {"n2": 1.0}, over, P_ATM_KPA + 1.1 * pr["relief_crack"])
 
 
 def relief_flow(dp_over_crack_kPa: float, x: dict, cv: float, p_kPa_g: float) -> float:
@@ -156,7 +163,7 @@ def cross_pressure(Q: float, x: dict, main_open: bool = True, relief_open: bool 
     def out(pk):
         q = main_flow_at(pk, x) if main_open else 0.0
         if relief_open and pk > pr["relief_crack"]:
-            q += relief_flow(pk - pr["relief_crack"], x, pr["relief_cv_assumed"], pk)
+            q += relief_flow(pk - pr["relief_crack"], x, relief_cv() * pr["relief_count"], pk)
         return q
     lo, hi = 0.0, 200.0
     for _ in range(60):
@@ -186,7 +193,8 @@ def main() -> None:
           "| Level | kPa gauge | What happens |", "|---|---|---|"]
     w = path_dp(P["flows"]["window_sccm"][1] / 1000, mixture(C[list(C)[1]]))["total"]
     w0 = path_dp(P["flows"]["window_sccm"][0] / 1000, mixture(C[list(C)[0]]))["total"]
-    L += [f"| Normal flow, 1,000 to 1,700 sccm | {w0:.2f} to {w:.2f} | the check valve's 0.70 and the oil's head set it |",
+    L += [f"| Normal flow, 1,000 to 1,700 sccm | {w0:.2f} to {w:.2f} | the check valve's 0.70, the oil's 0.24 and the "
+          "arrestor's sintered element set it |",
           f"| Software limit, F10 OVERPRESSURE | {pr['envelope_max']:.2f} | the supervisor stops flammable gas and heat; "
           "the purge stays on and leaves through RV-1 if the main outlet is blocked |",
           f"| Relief RV-1 opens | {pr['relief_crack']:.2f} (+-10 %) | passive, no power; reseats at about "
@@ -213,23 +221,28 @@ def main() -> None:
                  f"| {d['bubbler: bubble formation']:.3f} | {d['bubbler: dynamic']:.3f} | {d['1/2 in. hose to the collar']:.3f} "
                  f"| {d['total']:.2f} | **{pc:.2f}** | {vs} |")
     fsq = res["cases"]["every MFC at full scale, plus the purge"]
-    L += ["", f"Reading: at 1,000 to 1,700 sccm the tube sits {w0:.2f} kPa above the room, set almost entirely by the "
-          "check valve's 7 mbar and 25 mm of oil; the trap, arrestor and lines add less than 0.01 kPa clean. Every "
-          f"MFC at full scale with the purge ({fsq['slpm']:.1f} slpm) gives {fsq['p_with_relief']:.2f} kPa, under the "
-          "software limit, so F10 means a restriction, not a recipe. A regulator and MFC failing open together is "
-          "caught by the flow and gas-detector checks, not by pressure: the relief caps the tube well under its "
-          "rating even then. The bubbler's dynamic term, the arrestor's and the trap's drops are agent-assumed "
-          "(params.yaml); above roughly 10 slpm the bubbler throws its oil, so in those failures the check valve "
-          "CV-E1, not the oil, is the barrier until a person refills it.", ""]
+    pur = res["cases"]["purge only (safe state)"]
+    L += ["", f"Reading: at 1,000 to 1,700 sccm the tube sits {w0:.2f} to {w:.2f} kPa above the room: the check valve's "
+          "7 mbar, 25 mm of oil and the flashback arrestor's sintered element, whose drop is linear in flow (WITT's "
+          "chart). The trap and the lines add less than 0.01 kPa clean. The argon purge alone gives "
+          f"{pur['p_with_relief']:.2f} kPa (argon is more viscous). Every MFC at full scale with the purge "
+          f"({fsq['slpm']:.1f} slpm) would give {fsq['p_with_relief']:.2f} kPa, above F10: no recipe can ask for it "
+          "(the window tops out at 1,700 sccm), so F10 still means a restriction. In the orifice-limited failures "
+          "the arrestor chokes the main outlet and RV-1 carries the rest, holding the tube under PS-1 for one gas "
+          "and well under the tube's rating for both. The drops of the bubbler at high flow and of the trap are "
+          "agent-assumed (params.yaml); above roughly 10 slpm the bubbler throws its oil, so in those failures the "
+          "check valve CV-E1, not the oil, is the barrier until a person refills it.", ""]
 
     # S3 relief sizing
-    rv_cv = pr["relief_cv_assumed"]
+    rv_cv = relief_cv() * pr["relief_count"]
     p_allow = pr["quartz_tube_limit"] / 2
     L += ["## S3. Relief RV-1 with the main outlet blocked", "",
           f"NFPA 45 (2024) 10.2.4.1 asks for an uninterruptible, adequately sized relief where a part (here the quartz "
           f"tube, rated 3 psig) is not rated for the pressure that can develop. RV-1 branches off the cross with no "
           f"valve in its path. Sized here for the bubbler path blocked, at half the tube's rating "
-          f"({p_allow:.1f} kPa), with its flow coefficient assumed at Cv {rv_cv} until Generant's figure is read.", "",
+          f"({p_allow:.1f} kPa). RV-1 is {pr['relief_count']} Generant VRVI-250SS-V-.5 valves in parallel, each "
+          f"fitted to the data sheet's {pr['relief_rated_slpm_n2']} slpm of nitrogen at 110 % of set (an effective Cv "
+          f"of {relief_cv():.3f} each), scaled with the square root of the pressure above the set.", "",
           "| Case | Flow (slpm) | Cv needed at half the tube's rating | RV-1 flow at PS-1 (slpm) | RV-1 flow at half the rating (slpm) | Passes |",
           "|---|---|---|---|---|---|"]
     res["relief"] = {}
@@ -243,10 +256,14 @@ def main() -> None:
         res["relief"][name] = {"cv_needed": need, "at_ps1_slpm": at_ps1, "at_half_rating_slpm": at_half, "ok": ok}
         L.append(f"| {name} | {Q:.2f} | {need:.3f} | {at_ps1:.1f} | {at_half:.1f} | {'yes' if ok else '**no**'} |")
     worst = max(res["relief"].values(), key=lambda r: r["cv_needed"])
-    L += ["", f"Reading: the largest need is Cv {worst['cv_needed']:.2f} (both orifice-limited releases at once). "
-          f"A single 1/4 in. RV-1 at Cv {rv_cv} passes every single failure below half the tube's rating; if "
-          "Generant's Cv is lower, fit the 1/2 in. body or two valves in parallel. In every flammable failure PS-1 "
-          "trips first (S4), so the flow stops within the valves' 1 s.", ""]
+    one = relief_flow(pr["ps1_trip"] - pr["relief_crack"], mixture(C["every MFC at full scale, plus the purge"]),
+                      relief_cv(), pr["ps1_trip"])
+    L += ["", f"Reading: the largest need is a total Cv of {worst['cv_needed']:.2f} (both orifice-limited releases at "
+          f"once, a double failure on top of the blocked outlet). Two valves pass every single failure below half the "
+          f"tube's rating. One valve alone passes {one:.1f} slpm at PS-1's pressure with every MFC at full scale "
+          f"({C and sum(C['every MFC at full scale, plus the purge'].values()):.1f} slpm in): too close, hence two "
+          "(about 56 USD each). In every flammable failure PS-1 trips first (S4), so the flow stops within the "
+          "valves' 1 s.", ""]
 
     # S4 blocked outlet: rise time with every outlet blocked
     V = tube_volume_L()

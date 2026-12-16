@@ -39,7 +39,7 @@ class Code(str, Enum):
 
 
 SAFE_STOP_ACTION = "safe stop (flammable requests off, heater request off, inert purge on, water line closed, robot and indenter stopped where they are)"
-# The gas ends' pressure ladder, kPa gauge at the exhaust cross (design/growth/gas-ends/out/sizing.md S1): normal 0.95,
+# The gas ends' pressure ladder, kPa gauge at the exhaust cross (design/growth/gas-ends/out/sizing.md S1): normal 1.2 to 1.4,
 # F10 at 2.5, relief RV-1 opens at 3.45, pressure switch PS-1 trips at 4.5, the quartz tube's rating is 20.7 (3 psig).
 
 TABLE: dict[Code, tuple[str, str, str]] = {
@@ -63,7 +63,7 @@ TABLE: dict[Code, tuple[str, str, str]] = {
                          SAFE_STOP_ACTION, "-"),
     Code.OVERPRESSURE: ("tube pressure at the exhaust cross (PT-1) above the envelope maximum, 2.5 kPa gauge: the "
                         "outlet through the trap, arrestor, check valve and bubbler is restricted or blocked "
-                        "(normal is 0.95)", SAFE_STOP_ACTION + "; the purge leaves through the relief if the "
+                        "(normal is 1.2 to 1.4)", SAFE_STOP_ACTION + "; the purge leaves through the relief if the "
                         "outlet is blocked",
                         "relief valve RV-1 (0.5 psig) on its own line to the exhaust collar, with no valve in its "
                         "path; then pressure switch PS-1 at 4.5 kPa (F24)"),
@@ -85,9 +85,10 @@ TABLE: dict[Code, tuple[str, str, str]] = {
     Code.INTERNAL_ERROR: ("any unexpected exception in the supervisor", SAFE_STOP_ACTION,
                           "I/O node watchdog if the supervisor dies"),
     Code.OPERATOR_STOP: ("a person stops the run (command or Ctrl-C)", SAFE_STOP_ACTION, "-"),
-    Code.UNDERPRESSURE: ("tube pressure below the envelope minimum, -1.0 kPa gauge, while the tube is closed: the "
+    Code.UNDERPRESSURE: ("tube pressure below the envelope minimum, -1.0 kPa gauge, while the tube is closed (the "
                          "inflow stopped while the tube cooled, the pump valve opened, or the exhaust duct sucks "
-                         "on the outlet", SAFE_STOP_ACTION + " (the purge refills the tube)",
+                         "on the outlet); or below 0.5 kPa for 10 s while gas flows (no back pressure from the "
+                         "bubbler: a cracked tube or an open joint)", SAFE_STOP_ACTION + " (the purge refills the tube)",
                          "check valve CV-E1 (7 mbar) and the bubbler's float check keep air and oil out of the tube"),
     Code.TUBE_PRESSURE_TRIP: ("I/O node input tube_pressure_ok false: pressure switch PS-1 at 4.5 kPa gauge, so the "
                               "main outlet and the relief are both blocked",

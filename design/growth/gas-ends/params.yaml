@@ -17,8 +17,8 @@ flows:
 
 gas:                                   # 20 C, 1 atm
   lfl_vol_pct: {h2: 4.0, c2h4: 2.7}    # typical SDS values (design-for-x skill section 1); check the supplier's SDS
-  viscosity_uPa_s: {h2: 8.8, c2h4: 10.2, ar: 22.4, he: 19.6, air: 18.2}   # CRC Handbook, 20 C, rounded
-  molar_mass: {h2: 2.016, c2h4: 28.05, ar: 39.95, he: 4.003, air: 28.96, h2o: 18.015}
+  viscosity_uPa_s: {h2: 8.8, c2h4: 10.2, ar: 22.4, he: 19.6, air: 18.2, n2: 17.6}   # CRC Handbook, 20 C, rounded
+  molar_mass: {h2: 2.016, c2h4: 28.05, ar: 39.95, he: 4.003, air: 28.96, h2o: 18.015, n2: 28.01}
 
 tube:                                  # option C (design/growth/options/cad/model_c.py)
   od_mm: 50.0
@@ -36,13 +36,18 @@ pressure:
   ps1_trip: 4.5                        # hardware switch PS-1 (Dwyer 1950-20-2F, set range 1.0 to 5.0 kPa) in the safety chain:
                                        #   stops flammable gas, heat and the purge (agent-proposed set point)
   relief_crack: 3.45                   # relief valve RV-1, Generant VRVI-250SS set at 0.5 psig (+-10 %); reseats at 50 % of set
-  relief_cv_assumed: 0.3               # RV-1's flow coefficient: not published on a page the runner could read; agent-assumed
-                                       #   for a 1/4 in. poppet, to confirm with Generant (a 1/2 in. body if it is lower)
+  relief_count: 2                      # RV-1a and RV-1b in parallel on the cross's relief port (one is marginal at full scale)
+  relief_rated_slpm_n2: 3.44           # Generant data sheet SA.SL.VRV001.G.4514, VRVI-250 with the 0.5 to 2.5 psig spring:
+                                       #   "7.7 SCFH N2" at 110 % accumulation, zero back pressure (= 3.44 slpm at 0 C). No Cv
+                                       #   is published; sizing.py fits one to this point and scales it with the square root
+                                       #   of the pressure above the set (agent model; Generant offers flow curves on request)
   envelope_max: 2.5                    # software OVERPRESSURE (F10), control/envelope.yaml
   envelope_min: -1.0                   # software UNDERPRESSURE (new F23), control/envelope.yaml
   check_valve_crack: 0.70              # CV-E1, Kurt J. Lesker CV0150SVQF (growth G112): "7 mbar cracking pressure"
   check_valve_cv_assumed: 5.0          # CV-E1 open, agent-assumed and low for a 1.5 in. bore; its flow term is under 0.05 kPa
-  arrestor_dp_kPa_at_75slpm_air: 0.5   # WITT 85-10 without non-return valve: chart only; agent-assumed, quadratic in flow
+  arrestor_dp_kPa_per_slpm_air: 0.376  # WITT 85-10 ES without NV (143-149), data sheet chart, air: about 0.8 Nm3/h at 50 mbar,
+                                       #   1.7 at 0.1 bar, 15 at 1.0 bar, so linear (viscous) in flow; extrapolated below
+                                       #   13 slpm and scaled by viscosity for other gases (agent model)
   trap_dp_kPa_at_100slpm: 0.1          # Lesker PFI843KF40B, clean 5 um element rated 55 cfm; agent-assumed, linear
   bubbler_dynamic_kPa_at_20slpm: 0.2   # oil blown up the dip tube at high flow; agent-assumed, quadratic
   trap_change_rise_kPa: 0.3            # change the trap element when the cross reads this much above its clean value
@@ -61,9 +66,10 @@ bubbler:
 lines:                                 # equivalent lengths, agent-proposed from the CAD routing
   kf25_id_mm: 22.1                     # KF25 tube (1 in. OD x 0.065 wall equivalent bore, Lesker QF25 nipples)
   kf25_len_m: 0.6
-  hose_id_mm: 10.2                     # 1/2 in. OD stainless flexible hose (bore)
+  hose_id_mm: 10.2                     # 1/2 in. x 0.049 in. wall stainless tube (Swagelok rates 0.035 wall not for gas)
   hose_len_m: 2.5                      # bubbler to the enclosure's exhaust collar
   relief_line_len_m: 2.5
+  relief_line_id_mm: 7.75              # 3/8 in. x 0.035 in. wall: the 1/4 in. line would add 1.7 kPa at 12 slpm
 
 dilution:
   enclosure_branch_cfm: 150            # REQ-931; design/lab-layout/site-requirements.md (PR 86): the reactor vent joins it
