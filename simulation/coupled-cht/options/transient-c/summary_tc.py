@@ -160,16 +160,31 @@ def main():
                                cool_x0_below_100C_min=v["cool_time_x0_below_100C_min"])
                        for p, v in t1["points"].items()}
     fr = {}
+    exf = HERE / "kinetics" / "out" / "examples.csv"
+    ex = pd.read_csv(exf) if exf.exists() else None
     for f in sorted((OUT / "full_run").glob("*_argon.json")):
         js = jload(f)
         c = js["catalyst"]
-        ex = js.get("example_assumed_heatup") or {}
-        fr[f.stem] = dict(point=js["point"], water_ppm=js["water_ppm"], coupon_sources=js["coupon_sources"],
-                          coupon_at_reduce_start_C=js["coupon_at_reduce_start_C"],
-                          coupon_at_gas_on_C=js["coupon_at_gas_on_C"],
-                          height_10min_um=round(c["H_final_um"]), height_p16_50_84_um=[round(x) for x in c["H_final_um_p16_50_84"]],
-                          growth_start_after_gas_on_s=round(c["t_growth_start_s"] - js["t_gas_on_s"], 1),
-                          example_instant_um=round(ex["H_final_um"]) if ex.get("H_final_um") else None)
+        key = f"{js['point']}_w{js['water_ppm']:g}"
+        row = fr.setdefault(key, dict(point=js["point"], water_ppm=js["water_ppm"],
+                                      coupon_sources=js["coupon_sources"], coupon_growth_C=js["coupon_growth_C"],
+                                      coupon_at_reduce_start_C=js["coupon_at_reduce_start_C"]))
+        row[js.get("variant", "transient")] = dict(
+            height_um=round(c["H_final_um"]), height_p16_50_84_um=[round(x) for x in c["H_final_um_p16_50_84"]])
+        if ex is not None:
+            m = ex[(ex.point == js["point"]) & (ex.ppm == js["water_ppm"])]
+            if len(m):
+                row["example"] = dict(height_um=round(float(m.H_end_of_growth_um.iloc[0])),
+                                      coupon_C=float(m.T_coupon_C.iloc[0]),
+                                      note="kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step")
+    for row in fr.values():
+        tr, ig, lg, exr = (row.get(k, {}).get("height_um") for k in ("transient", "instant_gas", "lag60", "example"))
+        if tr and ig:
+            row["gas_delay_cost_pct"] = round(100.0 * (ig - tr) / ig, 1)
+        if lg and exr:
+            row["coupon_level_cost_pct"] = round(100.0 * (exr - lg) / exr, 1)
+        if ig and lg:
+            row["coupon_shape_effect_pct"] = round(100.0 * (ig - lg) / lg, 1)
     S["full_run"] = fr
     (OUT / "summary.json").write_text(json.dumps(S, indent=1, default=str) + "\n")
     print(json.dumps(S, indent=1, default=str))

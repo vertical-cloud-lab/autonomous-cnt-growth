@@ -255,6 +255,74 @@ def fig_switch(run="tc_switch_center", chem="chem/out/cat_center_argon_w0.csv"):
                         coupon_end_C=round(T_end, 2), coupon_within_1K_of_end_s=tT1), out=OUT)
 
 
+def fig_full_run(point="center", water=0):
+    """One whole run at a point: the coupon (two-way), ethylene at the catalyst (transient chemistry) and the forest
+    (catalyst model), against the same run with the gas as a step and with PR 89's coupon temperature."""
+    FR = HERE / "out" / "full_run"
+    tag = f"{point}_w{water:g}"
+    tr = pd.read_csv(FR / f"{tag}.csv", comment="#")
+    trg = pd.read_csv(FR / f"{tag}_growth.csv")
+    ig = pd.read_csv(FR / f"{tag}_instant_gas.csv", comment="#")
+    igg = pd.read_csv(FR / f"{tag}_instant_gas_growth.csv")
+    ex = pd.read_csv(HERE / "kinetics" / "series" / f"{point}_{water:g}ppm.csv", comment="#")
+    exg = pd.read_csv(HERE / "kinetics" / "series" / f"{point}_{water:g}ppm_growth.csv")
+    t0_ex = float(ex[ex.T_C > ex.T_C.iloc[0] + 1].t_s.min()) - 5.0      # the example's arrival in the hot zone
+    m = lambda t: np.asarray(t) / 60.0
+    H_tr, H_ig, H_ex = (float(g.height_um.iloc[-1]) for g in (trg, igg, exg))
+    H_lag = float(pd.read_csv(FR / f"{tag}_lag60_growth.csv").height_um.iloc[-1])
+    title = (f"In one whole run, the gas's delay costs {100 * (H_ig - H_tr) / H_ig:.0f}\u00a0% of the forest; the "
+             f"coupon's level, {100 * (H_ex - H_lag) / H_ex:.0f}\u00a0%")
+    fig, ax1 = S.frame(title, "SIMULATED  |  preCICE two-way coupon, Cantera CRECK gas, fitted catalyst model",
+                       rect=(0.12, 0.62, 0.50, 0.145))
+    steps = [(0.0, "heat"), (3.5, "reduce"), (8.5, "grow"), (18.5, "")]
+    axes = [ax1, fig.add_axes((0.12, 0.42, 0.50, 0.135)), fig.add_axes((0.12, 0.17, 0.50, 0.185))]
+    heads = ["Coupon center (°C)", "Ethylene at the catalyst (% of steady)", "Forest height (µm)"]
+    for ax, h in zip(axes, heads):
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(S.GRAY)
+        ax.tick_params(labelsize=S.pt(48), colors=S.GRAY, labelcolor=S.DARK)
+        ax.text(0.0, 1.05, h, transform=ax.transAxes, ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
+        for x, _ in steps[1:]:
+            ax.axvline(x, color=S.LIGHT, lw=S.LW_REF * 0.8, zorder=0)
+        ax.set_xlim(0, 20)
+    for ax in axes[:2]:
+        ax.set_xticklabels([])
+    for (x, name), x2 in zip(steps, [3.5, 8.5, 18.5, 20.0]):
+        ax1.text((x + x2) / 2 + (0.35 if name == "heat" else 0.0), 160, name, ha="center", va="center",
+                 fontsize=S.pt(48), color=S.GRAY)
+    ax1.plot(m(ex.t_s - t0_ex), ex.T_C, color=S.LIGHT, lw=S.LW * 0.7)
+    ax1.plot(m(tr.t_s), tr.T_C, color=S.EMPH, lw=S.LW)
+    ax1.set_ylim(0, 800)
+    ax1.set_yticks([0, 400, 800])
+    xs = float(tr.X_C2H4.max())
+    axes[1].plot(m(ig.t_s), 100 * ig.X_C2H4 / xs, color=S.GRAY, lw=S.LW * 0.7)
+    axes[1].plot(m(tr.t_s), 100 * tr.X_C2H4 / xs, color=S.EMPH, lw=S.LW)
+    axes[1].set_ylim(0, 120)
+    axes[1].set_yticks([0, 100])
+    a3 = axes[2]
+    a3.plot(m(exg.t_s - t0_ex), exg.height_um, color=S.LIGHT, lw=S.LW * 0.7)
+    a3.plot(m(igg.t_s), igg.height_um, color=S.GRAY, lw=S.LW * 0.7)
+    a3.plot(m(trg.t_s), trg.height_um, color=S.EMPH, lw=S.LW)
+    top = max(H_ex, H_tr) * 1.1
+    a3.set_ylim(0, top)
+    a3.set_yticks([200, 400] if top > 400 else [100, 200])
+    a3.set_xlabel("Minutes after the carrier arrives in the hot zone", fontsize=S.pt(48), color=S.DARK)
+    for H, ylab, txt, col in ((H_ex, H_ex + 0.06 * top, f"{H_ex:.0f} µm, PR 89's coupon", S.GRAY),
+                              (H_ig, H_ex - 0.33 * top, f"{H_ig:.0f} µm, gas as a step", S.GRAY),
+                              (H_tr, H_ex - 0.66 * top, f"{H_tr:.0f} µm, whole run", S.EMPH)):
+        a3.annotate(txt, xy=(20.0, H), xytext=(21.0, ylab), textcoords="data", ha="left", va="center",
+                    fontsize=S.pt(48), color=col, annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color=col, lw=2.5, shrinkA=4, shrinkB=0, relpos=(0.0, 0.5)))
+    S.save(fig, f"tc_full_run_{tag}", [SRC(f"out/full_run/{tag}_growth.csv", "whole run, transient"),
+                                        SRC(f"out/full_run/{tag}_instant_gas_growth.csv", "gas as a step"),
+                                        SRC(f"kinetics/series/{point}_{water:g}ppm_growth.csv", "kinetics example")],
+           numbers=dict(H_whole_run_um=round(H_tr), H_gas_step_um=round(H_ig), H_example_um=round(H_ex), H_lag60_um=round(H_lag),
+                        coupon_growth_C=round(float(tr.T_C[(tr.t_s > 600) & (tr.t_s < 1100)].mean()), 1),
+                        example_coupon_C=round(float(ex.T_C.max()), 1)), out=OUT)
+
+
 def fig_stress(run="tc_load_center"):
     """Peak tension in each quartz part after a cold load at the center: the window flat (behind the camera's slot)
     against its limit, and the cold sled, carrier and coupon."""
@@ -343,6 +411,8 @@ def main(which):
         fig_coupling()
     if not which or "switch" in which:
         fig_switch()
+    if not which or "full" in which:
+        fig_full_run()
     if not which or "stress" in which:
         fig_stress()
     if not which or "unload" in which:

@@ -114,6 +114,17 @@
   "within_1K_of_end_s": 64.0,
   "drift_last_60s_K": -0.15
  },
+ "tc_cool_center": {
+  "t_end_s": 3600.0,
+  "coupon_end_C": 237.3,
+  "window_out_min_C": 204.2,
+  "window_out_max_C": 699.9,
+  "window_dT_through_max_K": 20.4,
+  "coupon_spread_max_K": 1.7,
+  "t_coupon_below_300C_s": 2850.0,
+  "t_coupon_below_100C_s": null,
+  "t_coupon_below_60C_s": null
+ },
  "stress": {
   "tc_load_center": {
    "run": "tc_load_center",
@@ -196,6 +207,44 @@
     "first_MPa": 0.0,
     "last_MPa": 0.18
    }
+  },
+  "tc_cool_center": {
+   "run": "tc_cool_center",
+   "times_s": [
+    0.0,
+    120.0,
+    300.0,
+    600.0,
+    900.0,
+    1200.0,
+    1800.0,
+    2700.0,
+    3600.0
+   ],
+   "TUBE": {
+    "peak_MPa": 2.92,
+    "at_s": 0.0,
+    "first_MPa": 2.92,
+    "last_MPa": 0.48
+   },
+   "SLED": {
+    "peak_MPa": 0.26,
+    "at_s": 300.0,
+    "first_MPa": 0.23,
+    "last_MPa": 0.1
+   },
+   "CARRIER": {
+    "peak_MPa": 0.3,
+    "at_s": 300.0,
+    "first_MPa": 0.28,
+    "last_MPa": 0.09
+   },
+   "COUPON": {
+    "peak_MPa": 0.18,
+    "at_s": 300.0,
+    "first_MPa": 0.17,
+    "last_MPa": 0.02
+   }
   }
  },
  "unload": {
@@ -249,113 +298,279 @@
   }
  },
  "full_run": {
-  "center_w0_argon": {
+  "center_w0": {
    "point": "center",
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_center.csv",
     "switch": "tc_switch_center.csv"
    },
+   "coupon_growth_C": 726.5,
    "coupon_at_reduce_start_C": 702.14,
-   "coupon_at_gas_on_C": 728.04,
-   "height_10min_um": 378,
-   "height_p16_50_84_um": [
-    247,
-    349,
-    538
-   ],
-   "growth_start_after_gas_on_s": 15.5,
-   "example_instant_um": 407
+   "transient": {
+    "height_um": 323,
+    "height_p16_50_84_um": [
+     209,
+     322,
+     465
+    ]
+   },
+   "example": {
+    "height_um": 407,
+    "coupon_C": 737.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 340,
+    "height_p16_50_84_um": [
+     220,
+     332,
+     488
+    ]
+   },
+   "lag60": {
+    "height_um": 338,
+    "height_p16_50_84_um": [
+     219,
+     330,
+     483
+    ]
+   },
+   "gas_delay_cost_pct": 5.0,
+   "coupon_level_cost_pct": 17.0,
+   "coupon_shape_effect_pct": 0.6
   },
-  "center_w100_argon": {
+  "center_w100": {
    "point": "center",
    "water_ppm": 100.0,
    "coupon_sources": {
     "load": "tc_load_center.csv",
     "switch": "tc_switch_center.csv"
    },
+   "coupon_growth_C": 726.5,
    "coupon_at_reduce_start_C": 702.14,
-   "coupon_at_gas_on_C": 728.04,
-   "height_10min_um": 857,
-   "height_p16_50_84_um": [
-    645,
-    903,
-    1319
-   ],
-   "growth_start_after_gas_on_s": 15.5,
-   "example_instant_um": null
+   "transient": {
+    "height_um": 732,
+    "height_p16_50_84_um": [
+     551,
+     793,
+     1122
+    ]
+   },
+   "example": {
+    "height_um": 922,
+    "coupon_C": 737.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 771,
+    "height_p16_50_84_um": [
+     584,
+     832,
+     1184
+    ]
+   },
+   "lag60": {
+    "height_um": 767,
+    "height_p16_50_84_um": [
+     581,
+     827,
+     1179
+    ]
+   },
+   "gas_delay_cost_pct": 5.1,
+   "coupon_level_cost_pct": 16.8,
+   "coupon_shape_effect_pct": 0.5
   },
-  "center_w200_argon": {
+  "center_w200": {
    "point": "center",
    "water_ppm": 200.0,
    "coupon_sources": {
     "load": "tc_load_center.csv",
     "switch": "tc_switch_center.csv"
    },
+   "coupon_growth_C": 726.5,
    "coupon_at_reduce_start_C": 702.14,
-   "coupon_at_gas_on_C": 728.04,
-   "height_10min_um": 876,
-   "height_p16_50_84_um": [
-    667,
-    951,
-    1369
-   ],
-   "growth_start_after_gas_on_s": 15.5,
-   "example_instant_um": null
+   "transient": {
+    "height_um": 748,
+    "height_p16_50_84_um": [
+     569,
+     837,
+     1165
+    ]
+   },
+   "example": {
+    "height_um": 942,
+    "coupon_C": 737.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 788,
+    "height_p16_50_84_um": [
+     602,
+     879,
+     1225
+    ]
+   },
+   "gas_delay_cost_pct": 5.1
   },
-  "center_w50_argon": {
+  "center_w50": {
    "point": "center",
    "water_ppm": 50.0,
    "coupon_sources": {
     "load": "tc_load_center.csv",
     "switch": "tc_switch_center.csv"
    },
+   "coupon_growth_C": 726.5,
    "coupon_at_reduce_start_C": 702.14,
-   "coupon_at_gas_on_C": 728.04,
-   "height_10min_um": 787,
-   "height_p16_50_84_um": [
-    594,
-    834,
-    1194
-   ],
-   "growth_start_after_gas_on_s": 15.5,
-   "example_instant_um": null
+   "transient": {
+    "height_um": 672,
+    "height_p16_50_84_um": [
+     515,
+     729,
+     1022
+    ]
+   },
+   "example": {
+    "height_um": 848,
+    "coupon_C": 737.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 709,
+    "height_p16_50_84_um": [
+     547,
+     769,
+     1084
+    ]
+   },
+   "gas_delay_cost_pct": 5.2
   },
-  "high725_w0_argon": {
+  "high725_w0": {
    "point": "high725",
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_center.csv (scaled)",
     "switch": "tc_switch_center.csv (shifted)"
    },
+   "coupon_growth_C": 701.88,
    "coupon_at_reduce_start_C": 678.37,
-   "coupon_at_gas_on_C": 703.37,
-   "height_10min_um": 242,
-   "height_p16_50_84_um": [
-    157,
-    235,
-    338
-   ],
-   "growth_start_after_gas_on_s": 13.0,
-   "example_instant_um": null
+   "transient": {
+    "height_um": 206,
+    "height_p16_50_84_um": [
+     133,
+     203,
+     290
+    ]
+   },
+   "example": {
+    "height_um": 260,
+    "coupon_C": 712.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 216,
+    "height_p16_50_84_um": [
+     139,
+     210,
+     302
+    ]
+   },
+   "lag60": {
+    "height_um": 214,
+    "height_p16_50_84_um": [
+     138,
+     209,
+     301
+    ]
+   },
+   "gas_delay_cost_pct": 4.6,
+   "coupon_level_cost_pct": 17.7,
+   "coupon_shape_effect_pct": 0.9
   },
-  "low_w0_argon": {
+  "high775_w0": {
+   "point": "high775",
+   "water_ppm": 0.0,
+   "coupon_sources": {
+    "load": "tc_load_high775.csv",
+    "switch": "tc_switch_center.csv (shifted)"
+   },
+   "coupon_growth_C": 750.89,
+   "coupon_at_reduce_start_C": 730.16,
+   "transient": {
+    "height_um": 495,
+    "height_p16_50_84_um": [
+     313,
+     478,
+     728
+    ]
+   },
+   "example": {
+    "height_um": 616,
+    "coupon_C": 762.1,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 517,
+    "height_p16_50_84_um": [
+     328,
+     479,
+     752
+    ]
+   },
+   "lag60": {
+    "height_um": 514,
+    "height_p16_50_84_um": [
+     326,
+     477,
+     748
+    ]
+   },
+   "gas_delay_cost_pct": 4.3,
+   "coupon_level_cost_pct": 16.6,
+   "coupon_shape_effect_pct": 0.6
+  },
+  "low_w0": {
    "point": "low",
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_center.csv (scaled)",
     "switch": "tc_switch_center.csv (shifted)"
    },
+   "coupon_growth_C": 726.5,
    "coupon_at_reduce_start_C": 702.14,
-   "coupon_at_gas_on_C": 728.04,
-   "height_10min_um": 378,
-   "height_p16_50_84_um": [
-    226,
-    340,
-    540
-   ],
-   "growth_start_after_gas_on_s": 15.0,
-   "example_instant_um": null
+   "transient": {
+    "height_um": 324,
+    "height_p16_50_84_um": [
+     200,
+     313,
+     471
+    ]
+   },
+   "example": {
+    "height_um": 408,
+    "coupon_C": 737.8,
+    "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
+   },
+   "instant_gas": {
+    "height_um": 339,
+    "height_p16_50_84_um": [
+     210,
+     316,
+     492
+    ]
+   },
+   "lag60": {
+    "height_um": 337,
+    "height_p16_50_84_um": [
+     209,
+     314,
+     490
+    ]
+   },
+   "gas_delay_cost_pct": 4.4,
+   "coupon_level_cost_pct": 17.4,
+   "coupon_shape_effect_pct": 0.6
   }
  }
 }

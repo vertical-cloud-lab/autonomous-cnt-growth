@@ -1,0 +1,32 @@
+{
+ "point": "high775",
+ "water_ppm": 0.0,
+ "style": "argon",
+ "variant": "transient",
+ "t_gas_on_s": 510.0,
+ "t_gas_off_s": 1110.0,
+ "coupon_sources": {
+  "load": "tc_load_high775.csv",
+  "switch": "tc_switch_center.csv (shifted)"
+ },
+ "chem_source": "cat_high775_argon_w0.csv",
+ "coupon_growth_C": 750.89,
+ "coupon_at_gas_on_C": 752.49,
+ "coupon_at_reduce_start_C": 730.16,
+ "catalyst": {
+  "series": "/home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/out/full_run/high775_w0.csv",
+  "H_final_um": 494.9012927890869,
+  "t_growth_start_s": 523.0,
+  "t_stop_s": NaN,
+  "reactor_offsets": {
+   "lv": 0.2952141715023954,
+   "lt": -0.006518772453220459
+  },
+  "H_final_um_p16_50_84": [
+   312.5226730056932,
+   478.2074311987561,
+   728.1847160201
+  ],
+  "H_end_of_growth_um": 491.165
+ }
+}

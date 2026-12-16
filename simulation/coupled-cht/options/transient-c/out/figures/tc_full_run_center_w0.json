@@ -1,0 +1,40 @@
+{
+ "title": "In one whole run, the gas's delay costs 5 % of the forest; the coupon's level, 17 %",
+ "tag": "SIMULATED  |  preCICE two-way coupon, Cantera CRECK gas, fitted catalyst model",
+ "size": "full",
+ "name": "tc_full_run_center_w0",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/full_run/center_w0_growth.csv",
+   "what": "whole run, transient"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/full_run/center_w0_instant_gas_growth.csv",
+   "what": "gas as a step"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/series/center_0ppm_growth.csv",
+   "what": "kinetics example"
+  }
+ ],
+ "numbers": {
+  "H_whole_run_um": 323,
+  "H_gas_step_um": 340,
+  "H_example_um": 407,
+  "H_lag60_um": 338,
+  "coupon_growth_C": 726.7,
+  "example_coupon_C": 737.1
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "c9bc650",
+ "checks": "pass"
+}
