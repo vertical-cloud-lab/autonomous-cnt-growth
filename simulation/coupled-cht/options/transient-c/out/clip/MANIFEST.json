@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-16T09:57:15Z",
-  "git_commit": "612a46a1b86408c55a610bf0e0f9409d23f2c255",
+  "generated_utc": "2026-12-16T10:33:51Z",
+  "git_commit": "eddd851b4e0f44e8e8791ac4f4b113b2faa42b1a",
   "git_dirty": false,
   "sources": [
     "simulation/coupled-cht/options/transient-c/clip_tc.py",
@@ -25,28 +25,28 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 1089,
-      "sha256": "293370f19cd1d50fa5c668a89d70f6444da4f16c8681cc8518f392f1e28ac8b6"
+      "bytes": 1114,
+      "sha256": "a59ae4d0f8f8638d471c2018380dbee6c3c980c4c560ff7d74f54047d66f301c"
     },
     {
       "path": "flicker.json",
-      "bytes": 189,
-      "sha256": "b7154831ac24f9c8fad6f220130325a4886cbafd0736a2ae0244dc6add7456fb"
+      "bytes": 198,
+      "sha256": "90c719686b457eba58a6253c6c476a0d4ef8c84ab714ea39315e1255aa9463e2"
     },
     {
       "path": "transient_c.json",
-      "bytes": 476,
-      "sha256": "352d6ae3257a7e1151b57cf81a82a33bd83b200ba6ab8248ad375ddc11b333a5"
+      "bytes": 625,
+      "sha256": "4f34a2f74fe4c63552201376f214113819bfb6a6efa580c3d6da0ca1b4f81c4c"
     },
     {
       "path": "transient_c.mp4",
-      "bytes": 2483225,
-      "sha256": "dff20d894c13fd10310a174a3941915e33990fa35a478fa18635df96b82e1955"
+      "bytes": 2488431,
+      "sha256": "4aa2eeb53394e1986c2fa02ee62ff59705c91956ba8b778b485d966d63bf7d0f"
     },
     {
       "path": "transient_c_sheet.jpg",
-      "bytes": 586864,
-      "sha256": "1efacbea4424c9f6c5ea718a32cb143d8bb8576b865659dd0647faa0994fa038"
+      "bytes": 588362,
+      "sha256": "2c1b940adb3ff3e8c490f765743440031504437d3078459e39f742ce04c9f488"
     }
   ]
 }
