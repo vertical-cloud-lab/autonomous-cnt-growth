@@ -148,7 +148,8 @@ def fig_frontier():
     ax.set_yscale("log")
     ax.set_xlim(350, 14000)
     ax.set_ylim(15, 1.5e5)
-    ax.axvline(1000.0, color=S.DARK, lw=S.LW_REF, ls=(0, (6, 4)), zorder=1)
+    # the equal-acetylene line stops above the note at the bottom
+    ax.plot([1000.0, 1000.0], [60.0, 1.5e5], color=S.DARK, lw=S.LW_REF, ls=(0, (6, 4)), zorder=1)
     ax.plot([1000, 1000], [b10, b50], "o", color=S.INK, ms=16, zorder=4)
     ax.text(900, b50, f"{b50:,.0f} ppm", ha="right", va="center", fontsize=S.TEXT, color=S.DARK)
     ax.text(1100, b10 * 0.85, f"{b10:,.0f} ppm", ha="left", va="top", fontsize=S.TEXT, color=S.EMPH)
