@@ -358,8 +358,9 @@ def fig_full_run(point="center", water=0):
 
 
 def fig_stress(run="tc_load_center"):
-    """Peak tension in each quartz part after a cold load at the center: the window flat (behind the camera's slot)
-    against its limit, and the cold sled, carrier and coupon."""
+    """Peak tension in each quartz part: left, after a cold load at the center (the window flat behind the camera's
+    slot against its limit, and the cold sled); right, the carrier while it cools in the load lock after the unload
+    (unload_c.py), after the 58 s stroke out in helium and argon, and straight from the hot zone in helium."""
     f = HERE / "out" / "stress" / f"{run}.json"
     if not f.exists():
         return
@@ -371,15 +372,19 @@ def fig_stress(run="tc_load_center"):
         key = "window_flat_max_principal_MPa" if part == "TUBE" else "max_principal_MPa"
         parts[part] = (g.t_s.to_numpy(), g[key].to_numpy())
     tw, yw = parts["TUBE"]
-    ts, ys = parts["SLED"]
-    i_s = int(np.argmax(ys))
-    title = (f"A cold load stresses the sled most, {ys[i_s]:.1f}\u00a0MPa after {ts[i_s]:.0f}\u00a0s; the window "
-             f"stays under {np.ceil(yw.max() * 10) / 10:.1f}\u00a0MPa")
-    fig, ax = S.frame(title, "SIMULATED  |  preCICE temperatures; CalculiX 2.20 static stress",
-                      rect=(0.12, 0.20, 0.62, 0.56))
+    un = {}
+    for tag in ("HE_stroke379", "AR_stroke379", "HE", "AR"):
+        fu = HERE / "out" / "stress" / f"unload_tc_s_pre_center_{tag}.json"
+        if fu.exists():
+            du = pd.DataFrame(json.loads(fu.read_text())["rows"])
+            un[tag] = {pt: du[du.part == pt].sort_values("t_s") for pt in ("SLED", "CARRIER", "COUPON")}
+    title = "The quartz stays under its 3.5\u00a0MPa limit when a cold carrier is loaded and when it is unloaded"
+    fig, ax = S.frame(title, "SIMULATED  |  preCICE and CalculiX 2.20 temperatures; CalculiX 2.20 static stress",
+                      rect=(0.10, 0.20, 0.40, 0.50))
+    ax.text(0.0, 1.05, "Cold load into the hot zone (center)", transform=ax.transAxes, ha="left", va="bottom",
+            fontsize=S.pt(48), color=S.DARK)
     ax.axhline(3.5, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
-    ax.text(298, 3.58, "limit 3.5 MPa, half the 7 MPa design tension", ha="right", va="bottom", fontsize=S.pt(48),
-            color=S.DARK)
+    ax.text(298, 3.58, "limit 3.5 MPa", ha="right", va="bottom", fontsize=S.pt(48), color=S.DARK)
     ax.plot(tw, yw, color=S.EMPH, lw=S.LW, marker="o", ms=12, zorder=3)
     S.end_label(ax, float(tw[-1]), float(yw[-1]) - 0.32, "window flat", color=S.EMPH, ha="right", dx_px=0)
     nums = dict(window_peak_MPa=round(float(yw.max()), 2), window_peak_at_s=float(tw[int(np.argmax(yw))]),
@@ -391,15 +396,43 @@ def fig_stress(run="tc_load_center"):
         nums[f"{part.lower()}_peak_at_s"] = float(t[k])
     t, y = parts["SLED"]
     ax.plot(t, y, color=S.GRAY, lw=S.LW * 0.8, marker="o", ms=10, zorder=2)
-    ax.text(80, 1.75, "quartz sled", ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
-    ax.text(298, 1.22, f"at their peaks: carrier {nums['carrier_peak_MPa']:.1f} MPa, coupon "
-                       f"{nums['coupon_peak_MPa']:.1f} MPa", ha="right", va="bottom", fontsize=S.pt(48), color=S.GRAY)
+    ax.text(75, 1.75, "cold sled", ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
     ax.set_xlim(0, 300)
     ax.set_ylim(0, 4.2)
-    ax.set_xlabel("Seconds after the cold carrier arrives (center point)", fontsize=S.pt(48), color=S.DARK)
+    ax.set_xlabel("Seconds after the carrier arrives", fontsize=S.pt(48), color=S.DARK)
     ax.set_ylabel("Peak tension (MPa)", fontsize=S.pt(48), color=S.DARK)
-    S.save(fig, "tc_stress", [SRC(f"out/stress/{run}.json", "CalculiX static stress at chosen times")],
-           numbers=nums, out=OUT)
+    srcs = [SRC(f"out/stress/{run}.json", "CalculiX static stress at chosen times, cold load")]
+    if un:
+        # the unload: each case's highest tension in the carrier or the sled while they cool in the load lock
+        ax2 = fig.add_axes((0.62, 0.20, 0.34, 0.50))
+        S.style_axes(ax2)
+        ax2.spines["left"].set_visible(False)
+        ax2.text(0.0, 1.05, "Unload, cooling in the load lock", transform=ax2.transAxes, ha="left", va="bottom",
+                 fontsize=S.pt(48), color=S.DARK)
+        rows = [("HE_stroke379", "helium, after the stroke", S.EMPH), ("AR_stroke379", "argon, after the stroke", S.DARK),
+                ("HE", "helium, from hot zone", S.DARK), ("AR", "argon, from hot zone", S.DARK)]
+        rows = [r for r in rows if r[0] in un]
+        for i, (tag, lab, col) in enumerate(rows):
+            g = un[tag]
+            pk = {pt: float(g[pt].max_principal_MPa.max()) for pt in ("SLED", "CARRIER", "COUPON")}
+            top = max(pk["SLED"], pk["CARRIER"])
+            yrow = len(rows) - 1 - i
+            ax2.plot([top], [yrow], "o", color=S.EMPH if col == S.EMPH else S.GRAY, ms=16, zorder=3)
+            ax2.text(0.0, yrow + 0.16, lab, ha="left", va="bottom", fontsize=S.pt(48), color=col)
+            ax2.text(top - 0.14, yrow, f"{top:.1f}", ha="right", va="center", fontsize=S.pt(48), color=col)
+            for pt in ("SLED", "CARRIER", "COUPON"):
+                nums[f"unload_{tag}_{pt.lower()}_peak_MPa"] = round(pk[pt], 2)
+                kk = int(np.argmax(g[pt].max_principal_MPa.to_numpy()))
+                nums[f"unload_{tag}_{pt.lower()}_peak_at_s"] = float(g[pt].t_s.iloc[kk])
+            srcs.append(SRC(f"out/stress/unload_tc_s_pre_center_{tag}.json",
+                            "CalculiX static stress, load-lock cool-down"))
+        ax2.axvline(3.5, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
+        ax2.set_xlim(0, 4.2)
+        ax2.set_ylim(-0.45, len(rows) - 0.25)
+        ax2.set_yticks([])
+        ax2.set_xticks([0, 1, 2, 3, 4])
+        ax2.set_xlabel("Peak tension, carrier or sled (MPa)", fontsize=S.pt(48), color=S.DARK)
+    S.save(fig, "tc_stress", srcs, numbers=nums, out=OUT)
 
 
 def fig_unload():

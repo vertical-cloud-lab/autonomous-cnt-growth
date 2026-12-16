@@ -100,22 +100,38 @@ def solve_part(work: Path, part: str, nodes: dict, elems: dict, temps: dict) -> 
     return out
 
 
+def read_initial(inp: Path) -> dict:
+    """Node temperatures of the *INITIAL CONDITIONS, TYPE=TEMPERATURE block in a CalculiX deck or include."""
+    init, on = {}, False
+    for line in inp.read_text().splitlines():
+        if line.upper().startswith("*INITIAL CONDITIONS") and "TEMPERATURE" in line.upper():
+            on = True
+            continue
+        if on:
+            if line.startswith("*"):
+                break
+            n, v = line.split(",")[:2]
+            init[int(n)] = float(v)
+    return init
+
+
 def main(name: str, times: list[float], parts: list[str]):
     run = RUNS / name
-    info = json.loads((run / "run.json").read_text())
+    if name.startswith("unload_"):             # unload_c.py's load-lock cool-down: one CalculiX job, the same node ids
+        info = dict(spec=dict(mode="unload", point="center", level="coarse"))
+        frd, init_inp = run / "job.frd", run / "job.inp"
+    else:
+        info = json.loads((run / "run.json").read_text())
+        frd, init_inp = run / "solid" / "solid.frd", run / "solid" / "init.inp"
     nodes, elems = load_model(info["spec"].get("level", "coarse"))
-    res = ccx.read_frd(run / "solid" / "solid.frd", fields=("NDTEMP",))["NDTEMP"]
+    res = ccx.read_frd(frd, fields=("NDTEMP",))["NDTEMP"]
     tt = np.array([t for t, _ in res])
     if info["spec"]["mode"] == "steady":       # each window is a steady solve at step time 1: count windows instead
         tt = np.arange(1, len(res) + 1) * float(info["spec"]["window"])
     out = dict(name=name, mode=info["spec"]["mode"], point=info["spec"]["point"], limit_MPa=dict(design=7.0, pr89=3.5),
                rows=[])
-    # t = 0: the initial condition (the include written by coupled.py), if any
-    init = {}
-    if (run / "solid" / "init.inp").exists():
-        for line in (run / "solid" / "init.inp").read_text().splitlines()[1:]:
-            n, v = line.split(",")
-            init[int(n)] = float(v)
+    # t = 0: the initial condition (the include written by coupled.py, or the unload deck's own block), if any
+    init = read_initial(init_inp) if init_inp.exists() else {}
     for t in times:
         if t <= 0 and init:
             temps, t_act = init, 0.0

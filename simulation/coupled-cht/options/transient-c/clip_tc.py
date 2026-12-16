@@ -167,7 +167,8 @@ def check(path: Path, n_stills: int) -> list[str]:
 
 
 def main():
-    stills = [p for p in (HERE / "out" / "figures" / "tc_switch.png",
+    stills = [p for p in (HERE / "out" / "figures" / "tc_stress.png",
+                          HERE / "out" / "figures" / "tc_switch.png",
                           HERE / "out" / "figures" / "tc_full_run_center_w0.png",
                           HERE / "out" / "figures" / "tc_cycle.png",
                           HERE / "kinetics" / "out" / "figures" / "kinetics_link_test.png",

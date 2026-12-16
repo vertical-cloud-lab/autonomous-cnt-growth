@@ -265,6 +265,19 @@
   "t_coupon_below_100C_s": null,
   "t_coupon_below_60C_s": null
  },
+ "tc_heatup_low": {
+  "t_end_s": 3000.0,
+  "coupon_end_C": 728.4,
+  "window_out_min_C": 22.2,
+  "window_out_max_C": 703.6,
+  "window_dT_through_max_K": 21.2,
+  "coupon_spread_max_K": 1.7,
+  "coupon_steady_C": 728.4,
+  "t_within_2K_s": 2420.0,
+  "t_within_5K_s": 2360.0,
+  "ramp_end_s": 2184.0,
+  "t_within_2K_after_ramp_end_s": 236.0
+ },
  "stress": {
   "tc_load_center": {
    "run": "tc_load_center",
@@ -504,6 +517,134 @@
     "peak_MPa": 0.18,
     "at_s": 300.0,
     "first_MPa": 0.17,
+    "last_MPa": 0.02
+   }
+  },
+  "unload_tc_s_pre_center_HE_stroke379": {
+   "run": "unload_tc_s_pre_center_HE_stroke379",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    60.0,
+    120.0,
+    240.0,
+    480.0
+   ],
+   "SLED": {
+    "peak_MPa": 1.37,
+    "at_s": 32.0,
+    "first_MPa": 0.1,
+    "last_MPa": 0.06
+   },
+   "CARRIER": {
+    "peak_MPa": 1.37,
+    "at_s": 16.0,
+    "first_MPa": 0.13,
+    "last_MPa": 0.06
+   },
+   "COUPON": {
+    "peak_MPa": 0.24,
+    "at_s": 32.0,
+    "first_MPa": 0.08,
+    "last_MPa": 0.01
+   }
+  },
+  "unload_tc_s_pre_center_AR_stroke379": {
+   "run": "unload_tc_s_pre_center_AR_stroke379",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    60.0,
+    120.0,
+    240.0,
+    480.0
+   ],
+   "SLED": {
+    "peak_MPa": 1.0,
+    "at_s": 32.0,
+    "first_MPa": 0.1,
+    "last_MPa": 0.14
+   },
+   "CARRIER": {
+    "peak_MPa": 0.99,
+    "at_s": 32.0,
+    "first_MPa": 0.13,
+    "last_MPa": 0.13
+   },
+   "COUPON": {
+    "peak_MPa": 0.2,
+    "at_s": 32.0,
+    "first_MPa": 0.08,
+    "last_MPa": 0.01
+   }
+  },
+  "unload_tc_s_pre_center_HE": {
+   "run": "unload_tc_s_pre_center_HE",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    60.0,
+    120.0,
+    240.0,
+    480.0
+   ],
+   "SLED": {
+    "peak_MPa": 2.96,
+    "at_s": 16.0,
+    "first_MPa": 0.21,
+    "last_MPa": 0.08
+   },
+   "CARRIER": {
+    "peak_MPa": 3.16,
+    "at_s": 16.0,
+    "first_MPa": 0.25,
+    "last_MPa": 0.08
+   },
+   "COUPON": {
+    "peak_MPa": 1.06,
+    "at_s": 16.0,
+    "first_MPa": 0.16,
+    "last_MPa": 0.01
+   }
+  },
+  "unload_tc_s_pre_center_AR": {
+   "run": "unload_tc_s_pre_center_AR",
+   "times_s": [
+    0.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    60.0,
+    120.0,
+    240.0,
+    480.0
+   ],
+   "SLED": {
+    "peak_MPa": 2.48,
+    "at_s": 16.0,
+    "first_MPa": 0.21,
+    "last_MPa": 0.18
+   },
+   "CARRIER": {
+    "peak_MPa": 2.66,
+    "at_s": 16.0,
+    "first_MPa": 0.25,
+    "last_MPa": 0.17
+   },
+   "COUPON": {
+    "peak_MPa": 1.06,
+    "at_s": 32.0,
+    "first_MPa": 0.16,
     "last_MPa": 0.02
    }
   }

@@ -177,6 +177,7 @@ def main():
         S[k] = r
     S["stress"] = {k: v for k in [f"tc_{m}_{p}" for m in ("load", "heatup", "cool")
                                   for p in ("center", "high775", "low", "high725")]
+                   + [f"unload_tc_s_pre_center_{c}" for c in ("HE_stroke379", "AR_stroke379", "HE", "AR")]
                    if (v := stress_row(k))}
     un = {}
     for f in sorted((OUT / "unload").glob("*.json")):

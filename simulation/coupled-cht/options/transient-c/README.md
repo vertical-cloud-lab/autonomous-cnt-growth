@@ -16,7 +16,10 @@ Those findings chose the cases here.
 
 1. **Over time, the steady window still holds.** No transient takes the coupon, the window or the seals past a limit.
    Loading a cold carrier raises the window flat's peak tension from 2.96 to 3.08 MPa (limit 3.5 MPa, half the
-   7 MPa design tension); the cold carrier and sled themselves peak at 2.2 and 2.7 MPa about 30 s after they arrive.
+   7 MPa design tension); the cold carrier and sled themselves peak at 2.2 and 2.7 MPa about 30 s after they arrive. On the way out, the
+   58 s stroke cools them to about 380 °C, and in the load lock they then peak at 1.0 MPa in argon and 1.4 MPa in
+   helium. A carrier dropped straight from the hot zone into helium, which bounds the stroke's own cooling (not
+   modeled for stress), reaches 3.2 MPa: the most any quartz part sees in a cycle, and still under the limit.
    The end seals stay below 40 °C through the whole cycle (22 to 33 °C in the transient 1D tube, up to
    39 °C in PR 89's steady 1D model; FKM is rated to 204 °C). At 1,700 sccm and 775 °C, the
    corner with the least margin, the window flat reaches 3.25 MPa during a load (3.12 MPa at steady); the other two corners peak at 3.08 MPa
@@ -120,7 +123,7 @@ from the set point as 12 to 25 K.
 | **Gas switch, corners** | cools **0.7 K** at 1,000 sccm with the 650 °C preheat (728.2 to 727.5 °C; the preheated gas is closer to the coupon's temperature), **2.0 K** at 1,700 sccm and 725 °C (703.5 to 701.5 °C, within 1 K at 84 s) and **2.1 K** at 1,700 sccm and 775 °C (752.5 to 750.5 °C, within 1 K at 76 s) | +0.8 to 1.6 K | |
 | **Heat-up from cold, center** (the growth furnace ramps at 20 °C/min to 750 °C, reached at 36.4 min; preheat off; pre-growth gas on) | within 5 K of steady at 39.3 min, 2 K at **40.3 min**, 4 min after the ramp ends; spread never above its steady 1.7 K | rises with the furnace without overshoot, to 608 to 704 °C; the difference through the wall grows steadily to its steady 21 K | window flat tension rises steadily to its steady 2.96 MPa, with no overshoot; sled, carrier and coupon stay at 0.26 MPa or less |
 | **Furnace cool-down, center** (the growth furnace off and closed; channel time constant 45 min, an agent estimate; argon purge 1,000 sccm) | 726 to 237 °C in 60 min, below 300 °C at 47.5 min; spread falls from 1.7 to 0.4 K | outer face 605 to 204 °C; the difference through the wall falls from 20 to 2 K | window flat tension falls from 2.9 to 0.5 MPa; sled, carrier and coupon peak at 0.26, 0.30 and 0.18 MPa at 5 min |
-| **Unload into the load lock** (CalculiX, radiation and natural convection) | from 379 °C (arriving after the faster, 58 s stroke out at 15 mm/s; 305 °C after the 87 s stroke at 10 mm/s, [`out/transfer.json`](out/transfer.json)) to the robot's 60 °C (REQ-705) in **8.1 min in argon and 4.7 min in helium**; arriving at 730 °C (no cooling on the stroke), 9.2 and 5.6 min. PR 87's lumped estimate was 17.2 and 7.4 min | | |
+| **Unload into the load lock** (CalculiX, radiation and natural convection) | from 379 °C (arriving after the faster, 58 s stroke out at 15 mm/s; 305 °C after the 87 s stroke at 10 mm/s, [`out/transfer.json`](out/transfer.json)) to the robot's 60 °C (REQ-705) in **8.1 min in argon and 4.7 min in helium**; arriving at 730 °C (no cooling on the stroke), 9.2 and 5.6 min. PR 87's lumped estimate was 17.2 and 7.4 min | | carrier and sled peak at 1.0 MPa in argon and 1.4 MPa in helium, 16 to 32 s into the load lock, after the 58 s stroke; straight from the hot zone (no cooling on the stroke; a bound on the stroke itself, which was not modeled for stress) 2.7 MPa in argon and 3.2 MPa in helium, the highest tension any quartz part sees in a cycle, still under 3.5 MPa; coupon 0.2 to 1.1 MPa |
 | **Whole tube, 1D** ([`tube1d_t.py`](tube1d_t.py), all four points, heat-up at 20 °C/min, run, cool-down) | x = 0 within 2 K of steady 37 to 39 min after the ramp starts (the ramps take 35.1 to 37.7 min); cools to 300 °C in 44 to 47 min and 100 °C in 104 to 108 min | | end seals 22 to 33 °C at every point and phase (PR 89's steady 1D model gives up to 39 °C at the outlet) |
 
 **Checks.** Doubling the gas iterations in each coupling window (12 to 24,
@@ -143,7 +146,7 @@ well inside the furnace profile's uncertainty. The heat-up's CalculiX process wa
 **What this changes:**
 
 - **The heat step.** The recipe's rule (coupon within 3 °C for 60 s before reducing) is met 6.7 min after a cold
-  carrier arrives at the center, against PR 87's 2 to 5 min. The carrier actually arrives at 210 to 335 °C after the
+  carrier arrives at the center (6.4 to 6.9 min at the four points), against PR 87's 2 to 5 min. The carrier actually arrives at 210 to 335 °C after the
   58 to 87 s stroke at 15 or 10 mm/s ([`out/transfer.json`](out/transfer.json)); shifting the cold curve to that start saves about 25 to
   45 s (an estimate; ORC's `loadwarm` runs check it). With the recipe's own 3.5 min heat and 5 min reduce, the coupon
   is 26 K cold when the reduce step starts and within 1 K of steady well before the gas switch at 8.5 min; the
@@ -347,11 +350,12 @@ plus or minus 50 %. Nothing was submitted.
 
 Every figure follows the Doumont frame (`.claude/skills/doumont-figures/SKILL.md`): its JSON lists its inputs, every
 number it shows and the style checks (all pass); [`out/figures/SOURCES.md`](out/figures/SOURCES.md) tags each one.
-The clip, [`out/clip/transient_c.mp4`](out/clip/transient_c.mp4) (42 s, silent), animates the cold load from the
-two-way run and then holds six figures (the switch, the whole run, the cycle, the link test, the backlight and the
-profile). It passes `media/narrated/2026-12-13-v4/check_flicker.py` (0 A-B-A events) and the montage frame checks
-in `clip_tc.py`, and is on YouTube as a preliminary, unlisted cut: https://www.youtube.com/watch?v=Iwy8y_ToRPw
-(it replaces AWIqF3vjSi0, whose heat-up and cool-down still did not yet name the center point).
+The clip, [`out/clip/transient_c.mp4`](out/clip/transient_c.mp4) (46.5 s, silent), animates the cold load from the
+two-way run and then holds seven figures (the stress in a load and an unload, the switch, the whole run, the cycle,
+the link test, the backlight and the profile). It passes `media/narrated/2026-12-13-v4/check_flicker.py` (0 A-B-A
+events) and the montage frame checks in `clip_tc.py`, and is on YouTube as a preliminary, unlisted cut:
+https://www.youtube.com/watch?v=gx0KFKlokAk (it replaces AWIqF3vjSi0 and Iwy8y_ToRPw, earlier cuts without the
+stress still and the corners' switches).
 The figure and clip folders each have a `MANIFEST.json` (provenance skill).
 
 ## Files and rerun
@@ -386,6 +390,7 @@ python options/transient-c/oneway_c.py tc_load_center --mode radiation
 python options/transient-c/oneway_c.py tc_load_center --mode frozen --gas-from tc_s_pre_center
 python options/transient-c/stress_c.py <name> --times <runner_runs.json: stress_times_s> --parts TUBE SLED CARRIER COUPON
 python options/transient-c/unload_c.py tc_s_pre_center --gas AR|HE --t-end 2400 [--stroke-C 379]
+python options/transient-c/stress_c.py unload_tc_s_pre_center_<AR|HE>[_stroke379] --times 0 4 8 16 32 60 120 240 480 --parts SLED CARRIER COUPON
 python options/transient-c/transfer.py; python options/transient-c/tube1d_t.py
 for w in 0 50 100 200; do python options/transient-c/full_run.py center --water $w --draws 100; done
 for w in 0 50 100 200; do python options/transient-c/full_run.py center --water $w --draws 100 --variant instant_gas; done
