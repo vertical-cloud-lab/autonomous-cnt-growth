@@ -1,0 +1,9 @@
+# Large generated files: meshes and CalculiX work folders are rebuilt by the scripts
+cht/out/mesh/*/cell.msh
+stress/out/ccx/
+stress/out/*.npz
+*.frd
+*.dat
+*.sta
+*.cvg
+__pycache__/

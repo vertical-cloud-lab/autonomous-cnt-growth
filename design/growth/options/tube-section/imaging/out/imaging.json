@@ -1,0 +1,516 @@
+{
+ "source_window_field": "simulation/coupled-cht/options/out/c_pre750_window.npz",
+ "window_field_C": {
+  "outer_min_C": 615.2431827922884,
+  "outer_max_C": 741.4799946443421,
+  "inner_min_C": 639.8059337586643,
+  "inner_max_C": 739.8933243514412
+ },
+ "n_fused_silica_470nm": {
+  "at_20C": 1.46415,
+  "at_615C": 1.47164,
+  "at_744C": 1.47352,
+  "dndT_per_K_700C": 1.460000000000003e-05
+ },
+ "na": {
+  "f/6": 0.041,
+  "f/8": 0.031,
+  "f/10": 0.025
+ },
+ "results": {
+  "round@f/8": {
+   "name": "1 round, through its curved wall (uniform 744 C)",
+   "focus_plane_mm": 0.4686,
+   "focus_shift_mm": 0.4686,
+   "rms_spot_center_um": 10.843,
+   "edge_10_90_um": 23.81,
+   "edge_10_90_worst_um": 302.04,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 302.04,
+    "z-9.0_y+0.0": 29.2,
+    "z-9.0_y+6.5": 248.15,
+    "z-4.0_y-6.5": 295.88,
+    "z-4.0_y+0.0": 23.81,
+    "z-4.0_y+6.5": 253.89,
+    "z+1.0_y-6.5": 294.69,
+    "z+1.0_y+0.0": 22.8,
+    "z+1.0_y+6.5": 254.99
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 141.79,
+   "smear_forest_top_um": {
+    "1mm": 114.84,
+    "3mm": 64.99,
+    "6mm": 4.57
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -13.55,
+    "3mm": -38.56,
+    "6mm": -68.84
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 19.74,
+    "3mm": 59.28,
+    "6mm": 7.32
+   },
+   "scale_at_center_depth": 0.999722,
+   "distortion_after_line_um": 0.615
+  },
+  "round_hot@f/8": {
+   "name": "1 round, with the slot's cold spot",
+   "focus_plane_mm": -3.0,
+   "focus_shift_mm": -3.0,
+   "rms_spot_center_um": 414.806,
+   "edge_10_90_um": 97.19,
+   "edge_10_90_worst_um": 2328.11,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 226.64,
+    "z-9.0_y+0.0": 90.41,
+    "z-9.0_y+6.5": 405.18,
+    "z-4.0_y-6.5": 331.74,
+    "z-4.0_y+0.0": 97.19,
+    "z-4.0_y+6.5": 139.04,
+    "z+1.0_y-6.5": 1902.43,
+    "z+1.0_y+0.0": 2078.97,
+    "z+1.0_y+6.5": 2328.11
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 361.72,
+   "smear_forest_top_um": {
+    "1mm": 1020.27,
+    "3mm": 2369.82,
+    "6mm": 195.77
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -1000.0,
+    "3mm": -3000.0,
+    "6mm": -10473.63
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 84.47
+   },
+   "scale_at_center_depth": -0.549184,
+   "distortion_after_line_um": 1282.366
+  },
+  "flat_polished@f/8": {
+   "name": "flat polished plate (uniform 744 C)",
+   "focus_plane_mm": 0.9606,
+   "focus_shift_mm": 0.9606,
+   "rms_spot_center_um": 0.003,
+   "edge_10_90_um": 11.2,
+   "edge_10_90_worst_um": 274.65,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 274.65,
+    "z-9.0_y+0.0": 11.2,
+    "z-9.0_y+6.5": 274.65,
+    "z-4.0_y-6.5": 274.65,
+    "z-4.0_y+0.0": 11.2,
+    "z-4.0_y+6.5": 274.65,
+    "z+1.0_y-6.5": 274.65,
+    "z+1.0_y+0.0": 11.2,
+    "z+1.0_y+6.5": 274.65
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 0.0,
+   "smear_forest_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "height_bias_flat_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "scale_at_center_depth": 1.0,
+   "distortion_after_line_um": 0.0
+  },
+  "flat_polished_hot@f/8": {
+   "name": "flat polished plate, with the slot's cold spot (PR 87's case)",
+   "focus_plane_mm": 0.9878,
+   "focus_shift_mm": 0.9878,
+   "rms_spot_center_um": 0.422,
+   "edge_10_90_um": 11.23,
+   "edge_10_90_worst_um": 275.01,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 274.6,
+    "z-9.0_y+0.0": 11.6,
+    "z-9.0_y+6.5": 274.74,
+    "z-4.0_y-6.5": 273.76,
+    "z-4.0_y+0.0": 11.23,
+    "z-4.0_y+6.5": 274.64,
+    "z+1.0_y-6.5": 275.01,
+    "z+1.0_y+0.0": 11.28,
+    "z+1.0_y+6.5": 273.92
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 1.34,
+   "smear_forest_top_um": {
+    "1mm": 1.11,
+    "3mm": 0.79,
+    "6mm": 3.61
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -0.54,
+    "3mm": -4.07,
+    "6mm": -7.71
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 1.1,
+    "3mm": 0.82,
+    "6mm": 3.9
+   },
+   "scale_at_center_depth": 0.998697,
+   "distortion_after_line_um": 1.693
+  },
+  "flat_drawn_2um@f/8": {
+   "name": "flat as drawn, thickness bow 2 um over the field",
+   "focus_plane_mm": 1.007,
+   "focus_shift_mm": 1.007,
+   "rms_spot_center_um": 0.706,
+   "edge_10_90_um": 11.27,
+   "edge_10_90_worst_um": 275.15,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 273.32,
+    "z-9.0_y+0.0": 11.69,
+    "z-9.0_y+6.5": 275.15,
+    "z-4.0_y-6.5": 272.51,
+    "z-4.0_y+0.0": 11.27,
+    "z-4.0_y+6.5": 275.02,
+    "z+1.0_y-6.5": 273.73,
+    "z+1.0_y+0.0": 11.28,
+    "z+1.0_y+6.5": 274.32
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 2.88,
+   "smear_forest_top_um": {
+    "1mm": 1.79,
+    "3mm": 1.82,
+    "6mm": 7.16
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -2.55,
+    "3mm": -9.09,
+    "6mm": -16.2
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 1.77,
+    "3mm": 1.9,
+    "6mm": 7.61
+   },
+   "scale_at_center_depth": 0.997105,
+   "distortion_after_line_um": 1.694
+  },
+  "flat_drawn_10um@f/8": {
+   "name": "flat as drawn, thickness bow 10 um over the field",
+   "focus_plane_mm": 1.0835,
+   "focus_shift_mm": 1.0835,
+   "rms_spot_center_um": 2.295,
+   "edge_10_90_um": 12.04,
+   "edge_10_90_worst_um": 276.74,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 268.22,
+    "z-9.0_y+0.0": 12.37,
+    "z-9.0_y+6.5": 276.74,
+    "z-4.0_y-6.5": 267.56,
+    "z-4.0_y+0.0": 12.04,
+    "z-4.0_y+6.5": 276.49,
+    "z+1.0_y-6.5": 268.62,
+    "z+1.0_y+0.0": 11.87,
+    "z+1.0_y+6.5": 275.92
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 8.93,
+   "smear_forest_top_um": {
+    "1mm": 4.49,
+    "3mm": 5.87,
+    "6mm": 21.15
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -10.53,
+    "3mm": -29.0,
+    "6mm": -49.9
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 4.39,
+    "3mm": 6.16,
+    "6mm": 22.19
+   },
+   "scale_at_center_depth": 0.990788,
+   "distortion_after_line_um": 1.593
+  },
+  "flat_drawn_25um@f/8": {
+   "name": "flat as drawn, thickness bow 25 um over the field",
+   "focus_plane_mm": 1.2268,
+   "focus_shift_mm": 1.2268,
+   "rms_spot_center_um": 5.379,
+   "edge_10_90_um": 15.27,
+   "edge_10_90_worst_um": 279.69,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 258.77,
+    "z-9.0_y+0.0": 15.81,
+    "z-9.0_y+6.5": 279.69,
+    "z-4.0_y-6.5": 258.41,
+    "z-4.0_y+0.0": 15.27,
+    "z-4.0_y+6.5": 279.17,
+    "z+1.0_y-6.5": 259.14,
+    "z+1.0_y+0.0": 14.95,
+    "z+1.0_y+6.5": 278.87
+   },
+   "diffraction_edge_um": 9.75,
+   "smear_coupon_top_um": 19.87,
+   "smear_forest_top_um": {
+    "1mm": 9.35,
+    "3mm": 13.18,
+    "6mm": 46.44
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -25.14,
+    "3mm": -65.58,
+    "6mm": -112.02
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 9.14,
+    "3mm": 13.85,
+    "6mm": 48.19
+   },
+   "scale_at_center_depth": 0.97915,
+   "distortion_after_line_um": 1.605
+  },
+  "round@f/6": {
+   "name": "1 round, through its curved wall (uniform 744 C)",
+   "focus_plane_mm": 0.4687,
+   "focus_shift_mm": 0.4687,
+   "rms_spot_center_um": 14.346,
+   "edge_10_90_um": 29.29,
+   "edge_10_90_worst_um": 399.42,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 399.42,
+    "z-9.0_y+0.0": 36.85,
+    "z-9.0_y+6.5": 328.09,
+    "z-4.0_y-6.5": 391.26,
+    "z-4.0_y+0.0": 29.29,
+    "z-4.0_y+6.5": 335.67,
+    "z+1.0_y-6.5": 389.67,
+    "z+1.0_y+0.0": 27.85,
+    "z+1.0_y+6.5": 337.13
+   },
+   "diffraction_edge_um": 7.37,
+   "smear_coupon_top_um": 141.79,
+   "smear_forest_top_um": {
+    "1mm": 114.84,
+    "3mm": 64.99,
+    "6mm": 4.57
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -13.55,
+    "3mm": -38.56,
+    "6mm": -68.84
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 19.74,
+    "3mm": 59.28,
+    "6mm": 7.32
+   },
+   "scale_at_center_depth": 0.999722,
+   "distortion_after_line_um": 0.615
+  },
+  "flat_polished@f/6": {
+   "name": "flat polished plate (uniform 744 C)",
+   "focus_plane_mm": 0.9608,
+   "focus_shift_mm": 0.9608,
+   "rms_spot_center_um": 0.006,
+   "edge_10_90_um": 9.21,
+   "edge_10_90_worst_um": 363.16,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 363.16,
+    "z-9.0_y+0.0": 9.21,
+    "z-9.0_y+6.5": 363.16,
+    "z-4.0_y-6.5": 363.16,
+    "z-4.0_y+0.0": 9.21,
+    "z-4.0_y+6.5": 363.16,
+    "z+1.0_y-6.5": 363.16,
+    "z+1.0_y+0.0": 9.21,
+    "z+1.0_y+6.5": 363.16
+   },
+   "diffraction_edge_um": 7.37,
+   "smear_coupon_top_um": 0.0,
+   "smear_forest_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "height_bias_flat_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "scale_at_center_depth": 1.0,
+   "distortion_after_line_um": 0.0
+  },
+  "flat_polished_hot@f/6": {
+   "name": "flat polished plate, with the slot's cold spot (PR 87's case)",
+   "focus_plane_mm": 0.9858,
+   "focus_shift_mm": 0.9858,
+   "rms_spot_center_um": 0.505,
+   "edge_10_90_um": 9.26,
+   "edge_10_90_worst_um": 363.38,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 362.02,
+    "z-9.0_y+0.0": 9.78,
+    "z-9.0_y+6.5": 363.38,
+    "z-4.0_y-6.5": 361.9,
+    "z-4.0_y+0.0": 9.26,
+    "z-4.0_y+6.5": 363.19,
+    "z+1.0_y-6.5": 363.09,
+    "z+1.0_y+0.0": 9.3,
+    "z+1.0_y+6.5": 362.58
+   },
+   "diffraction_edge_um": 7.37,
+   "smear_coupon_top_um": 1.34,
+   "smear_forest_top_um": {
+    "1mm": 1.11,
+    "3mm": 0.79,
+    "6mm": 3.61
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -0.54,
+    "3mm": -4.07,
+    "6mm": -7.71
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 1.1,
+    "3mm": 0.82,
+    "6mm": 3.9
+   },
+   "scale_at_center_depth": 0.998697,
+   "distortion_after_line_um": 1.693
+  },
+  "round@f/10": {
+   "name": "1 round, through its curved wall (uniform 744 C)",
+   "focus_plane_mm": 0.4686,
+   "focus_shift_mm": 0.4686,
+   "rms_spot_center_um": 8.743,
+   "edge_10_90_um": 21.53,
+   "edge_10_90_worst_um": 243.75,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 243.75,
+    "z-9.0_y+0.0": 25.48,
+    "z-9.0_y+6.5": 200.34,
+    "z-4.0_y-6.5": 238.78,
+    "z-4.0_y+0.0": 21.53,
+    "z-4.0_y+6.5": 204.96,
+    "z+1.0_y-6.5": 237.82,
+    "z+1.0_y+0.0": 20.81,
+    "z+1.0_y+6.5": 205.85
+   },
+   "diffraction_edge_um": 12.08,
+   "smear_coupon_top_um": 141.79,
+   "smear_forest_top_um": {
+    "1mm": 114.84,
+    "3mm": 64.99,
+    "6mm": 4.57
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -13.55,
+    "3mm": -38.56,
+    "6mm": -68.84
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 19.74,
+    "3mm": 59.28,
+    "6mm": 7.32
+   },
+   "scale_at_center_depth": 0.999722,
+   "distortion_after_line_um": 0.615
+  },
+  "flat_polished@f/10": {
+   "name": "flat polished plate (uniform 744 C)",
+   "focus_plane_mm": 0.9604,
+   "focus_shift_mm": 0.9604,
+   "rms_spot_center_um": 0.001,
+   "edge_10_90_um": 13.28,
+   "edge_10_90_worst_um": 221.68,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 221.68,
+    "z-9.0_y+0.0": 13.28,
+    "z-9.0_y+6.5": 221.68,
+    "z-4.0_y-6.5": 221.68,
+    "z-4.0_y+0.0": 13.28,
+    "z-4.0_y+6.5": 221.68,
+    "z+1.0_y-6.5": 221.68,
+    "z+1.0_y+0.0": 13.28,
+    "z+1.0_y+6.5": 221.68
+   },
+   "diffraction_edge_um": 12.08,
+   "smear_coupon_top_um": 0.0,
+   "smear_forest_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "height_bias_flat_top_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 0.0,
+    "3mm": 0.0,
+    "6mm": 0.0
+   },
+   "scale_at_center_depth": 1.0,
+   "distortion_after_line_um": 0.0
+  },
+  "flat_polished_hot@f/10": {
+   "name": "flat polished plate, with the slot's cold spot (PR 87's case)",
+   "focus_plane_mm": 0.9888,
+   "focus_shift_mm": 0.9888,
+   "rms_spot_center_um": 0.359,
+   "edge_10_90_um": 13.3,
+   "edge_10_90_worst_um": 221.93,
+   "edge_10_90_all_um": {
+    "z-9.0_y-6.5": 221.61,
+    "z-9.0_y+0.0": 13.53,
+    "z-9.0_y+6.5": 221.93,
+    "z-4.0_y-6.5": 221.13,
+    "z-4.0_y+0.0": 13.3,
+    "z-4.0_y+6.5": 221.57,
+    "z+1.0_y-6.5": 221.79,
+    "z+1.0_y+0.0": 13.33,
+    "z+1.0_y+6.5": 221.22
+   },
+   "diffraction_edge_um": 12.08,
+   "smear_coupon_top_um": 1.34,
+   "smear_forest_top_um": {
+    "1mm": 1.11,
+    "3mm": 0.79,
+    "6mm": 3.61
+   },
+   "height_bias_flat_top_um": {
+    "1mm": -0.54,
+    "3mm": -4.07,
+    "6mm": -7.71
+   },
+   "bias_change_front_vs_back_um": {
+    "1mm": 1.1,
+    "3mm": 0.82,
+    "6mm": 3.9
+   },
+   "scale_at_center_depth": 0.998697,
+   "distortion_after_line_um": 1.693
+  }
+ }
+}
