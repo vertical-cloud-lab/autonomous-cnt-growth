@@ -61,9 +61,9 @@ Whisper round trip found:
   C" and which the complete cut fetched but did not use. It now plays in Rob's chapter right after option C's
   overview (`c_gas`, up to its fade into the same still). The over-cracking limit is said as the model found it, at
   850 °C and above; the complete cut said "above 750".
-- **Heard wrong:** Whisper found no mispronounced words, but two lines could be misheard: "Ours runs at 750" (heard as
-  "Hours") is now "Our preheater runs at 750", and "fed in directly" (heard as "fed indirectly", the opposite) is now
-  "fed straight in".
+- **Heard wrong:** Whisper found no mispronounced words, but "Ours runs at 750" came back as "Hours runs", so the
+  final says "Our preheater runs at 750". The round trip also caught one of the final's own rewordings before it
+  went in: "fed in directly" came back as "fed indirectly", the opposite, so the final says "fed straight in".
 - **Doumont:** six lines no longer read their figure's title aloud (`cw_evidence`, `cw_preheat`, `preheater`,
   `poc_tests`, `poc_rule`, `chem_preheat`); `poc_tests` is split into a first and a second test.
 - **Lint** (cringe-filter, tutorial context, 12 findings down to 3, none an error): the "X is what" cleft and "worse,
