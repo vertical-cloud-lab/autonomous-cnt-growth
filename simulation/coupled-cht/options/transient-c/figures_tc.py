@@ -29,6 +29,8 @@ for p in (str(HERE), str(ROOT / "precice"), str(REPO / "media" / "figures-v3")):
     if p not in sys.path:
         sys.path.insert(0, p)
 import style as S  # noqa: E402
+
+S.HERE = HERE           # save() prints paths relative to HERE and reads the commit from it
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
@@ -89,7 +91,7 @@ def xsection(fig, rect, sec, temps, vmin=0.0, vmax=750.0, labels=True, when=None
         ax.text(0.0, 28.5, when, ha="center", va="bottom", fontsize=S.pt(48), color=S.INK)
     if labels:
         kw = dict(textcoords="axes fraction", fontsize=S.pt(48), va="center", ha="left")
-        ax.annotate("window flat", xy=(25.0, -4.0), xytext=(1.06, 0.66), color=S.INK,
+        ax.annotate("window flat", xy=(25.0, 12.0), xytext=(1.06, 0.72), color=S.INK,
                     arrowprops=dict(arrowstyle="-", color=S.INK, lw=2.5), **kw)
         ax.annotate("Si coupon", xy=(4.0, -5.9), xytext=(1.06, 0.50), color=S.EMPH,
                     arrowprops=dict(arrowstyle="-", color=S.EMPH, lw=3), **kw)
@@ -123,25 +125,21 @@ def fig_load(run="tc_load_center", ref="tc_s_pre_center"):
         if f.exists():
             ow[m] = pd.read_csv(f)
     t_min = d["t_s"] / 60.0
-    title = (f"A cold carrier loaded into the hot zone comes within 2 K of its steady temperature after "
-             f"{t2 / 60:.1f} minutes" if t2 else "A cold carrier loaded into the hot zone heats up over several minutes")
+    title = (f"A cold carrier loaded into the hot zone comes within 2\u00a0K of its steady temperature after "
+             f"{t2 / 60:.1f}\u00a0minutes" if t2 else "A cold carrier loaded into the hot zone heats up over several minutes")
     fig, ax = S.frame(title, TAG2, rect=(0.12, 0.20, 0.40, 0.52))
     ax.axhspan(T_ref - 2, T_ref + 2, color=S.FAINT, zorder=0)
     nums = dict(T_ref_C=round(T_ref, 1), t_within_2K_s=t2)
-    for m, g in ow.items():
-        ax.plot(g["t_s"] / 60.0, g["coupon_center_C"], color=S.LIGHT if m == "radiation" else S.GRAY, lw=S.LW * 0.7,
-                zorder=2)
-        lab = "radiation only" if m == "radiation" else "gas frozen (one-way)"
-        y_end = float(g["coupon_center_C"].iloc[-1])
-        nums[f"oneway_{m}_end_C"] = round(y_end, 1)
     ax.plot(t_min, d["coupon_center_C"], color=S.EMPH, lw=S.LW, zorder=3)
     ax.set_xlim(0, float(t_min.max()) * 1.02)
     ax.set_ylim(0, T_ref + 40)
     ax.set_xlabel("Minutes after the carrier arrives", fontsize=S.pt(48), color=S.DARK)
     ax.set_ylabel("Coupon center (°C)", fontsize=S.pt(48), color=S.DARK)
     i_lab = int(len(d) * 0.30)
-    S.end_label(ax, float(t_min.iloc[i_lab]), float(d["coupon_center_C"].iloc[i_lab]) - 60, "two-way", color=S.EMPH)
-    ax.text(float(t_min.max()) * 0.98, T_ref + 6, f"steady {T_ref:.0f} °C ± 2 K", ha="right", va="bottom",
+    S.end_label(ax, float(t_min.iloc[i_lab]), float(d["coupon_center_C"].iloc[i_lab]) - 70, "coupon center",
+                color=S.EMPH)
+    x_st = (t2 / 60.0 - 0.15) if t2 else float(t_min.max()) * 0.98
+    ax.text(x_st, T_ref + 6, f"steady {T_ref:.0f} °C ± 2 K", ha="right", va="bottom",
             fontsize=S.pt(48), color=S.DARK)
     if t2:
         ax.axvline(t2 / 60.0, color=S.DARK, lw=S.LW_REF, ls=(0, (2, 2)))
@@ -153,6 +151,48 @@ def fig_load(run="tc_load_center", ref="tc_s_pre_center"):
     nums.update(section_time_s=tt)
     S.save(fig, "tc_load", [SRC(f"out/coupled/{run}.csv", "two-way load at the center"),
                             SRC(f"out/coupled/{run}.json", "settle times")], numbers=nums, out=OUT)
+
+
+def fig_coupling(run="tc_load_center"):
+    """Where two-way coupling changes the answer: the one-way runs minus the two-way run, against time."""
+    d = pd.read_csv(CO / f"{run}.csv")
+    ow = {m: pd.read_csv(CO / f"{run}_ow_{m}.csv") for m in ("frozen", "radiation")}
+    t = d["t_s"].to_numpy()
+    diffs, nums = {}, {}
+    for m, g in ow.items():
+        y = np.interp(t, g["t_s"].to_numpy(), g["coupon_center_C"].to_numpy()) - d["coupon_center_C"].to_numpy()
+        ok = t <= float(g["t_s"].max())
+        diffs[m] = (t[ok] / 60.0, y[ok])
+        i = int(np.argmax(np.abs(y[ok])))
+        nums[f"{m}_minus_twoway_peak_K"] = round(float(y[ok][i]), 1)
+        nums[f"{m}_minus_twoway_peak_at_s"] = round(float(t[ok][i]), 0)
+        wmin = float(g["window_out_min_C"].min())
+        nums[f"{m}_window_min_C"] = round(wmin, 1)
+    nums["twoway_window_min_C"] = round(float(d["window_out_min_C"].min()), 1)
+    fz = nums["frozen_minus_twoway_peak_K"]
+    title = (f"Holding the gas at its steady state would overstate the coupon's early heating by up to "
+             f"{fz:.0f}\u00a0K")
+    fig, ax = S.frame(title, TAG2, rect=(0.12, 0.20, 0.62, 0.56))
+    ax.axhline(0.0, color=S.EMPH, lw=S.LW, zorder=3)
+    xf, yf = diffs["frozen"]
+    xr, yr = diffs["radiation"]
+    ax.plot(xf, yf, color=S.GRAY, lw=S.LW, zorder=2)
+    ax.plot(xr, yr, color=S.LIGHT, lw=S.LW, zorder=2)
+    ax.set_xlim(0, 8.0)
+    ax.set_ylim(min(-60.0, float(yr.min()) - 22), max(80.0, float(yf.max()) + 15))
+    ax.set_xlabel("Minutes after the carrier arrives", fontsize=S.pt(48), color=S.DARK)
+    ax.set_ylabel("One-way minus two-way (K)", fontsize=S.pt(48), color=S.DARK)
+    i = int(np.argmax(yf))
+    ax.text(xf[i] + 0.25, yf[i] + 4, "gas held at steady (frozen gas field)", ha="left", va="bottom",
+            fontsize=S.pt(48), color=S.GRAY)
+    j = int(np.argmin(yr))
+    ax.text(xr[j] + 0.9, yr[j] - 8, "no gas (radiation only)", ha="left", va="center", fontsize=S.pt(48),
+            color=S.GRAY)
+    ax.text(0.35, 2.5, "two-way (preCICE)", ha="left", va="bottom", fontsize=S.pt(48), color=S.EMPH)
+    S.save(fig, "tc_coupling", [SRC(f"out/coupled/{run}.csv", "two-way load at the center"),
+                                SRC(f"out/coupled/{run}_ow_frozen.csv", "one-way, gas frozen at steady"),
+                                SRC(f"out/coupled/{run}_ow_radiation.csv", "one-way, radiation only")],
+           numbers=nums, out=OUT)
 
 
 def fig_stress(runs=("tc_load_center", "tc_load_high775")):
@@ -239,6 +279,8 @@ def fig_unload():
 def main(which):
     if not which or "load" in which:
         fig_load()
+    if not which or "coupling" in which:
+        fig_coupling()
     if not which or "stress" in which:
         fig_stress()
     if not which or "unload" in which:

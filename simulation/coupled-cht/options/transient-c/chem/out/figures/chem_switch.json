@@ -1,0 +1,54 @@
+{
+ "title": "Growth gas reaches the catalyst at full strength 43 to 50 s after the valves switch",
+ "tag": "SIMULATED  |  Cantera 3.2 CRECK, tanks in series, PR 89's 1D tube",
+ "size": "full",
+ "name": "chem_switch",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/cat_center_argon_w0.csv",
+   "what": "species at the catalyst against time, center, argon purge"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/cat_<point>_<argon|byu>_w0.json",
+   "what": "settle times at the four points, both switch styles"
+  }
+ ],
+ "numbers": {
+  "first_trace_s": 27.0,
+  "ethylene_within_5pct_s": 49.7,
+  "benzene_within_5pct_s": 52.9,
+  "within_5pct_by_point": {
+   "center": {
+    "argon": 49.7,
+    "h2_first": 48.9
+   },
+   "low": {
+    "argon": 44.4,
+    "h2_first": 46.6
+   },
+   "high725": {
+    "argon": 44.6,
+    "h2_first": 43.4
+   },
+   "high775": {
+    "argon": 44.3,
+    "h2_first": 43.2
+   }
+  },
+  "range_s": [
+   43.2,
+   49.7
+  ]
+ },
+ "notes": "Normalized by each species' steady value at the catalyst. The H2-first switch keeps the H2 flow and adds the C2H4; the argon switch replaces argon with C2H4 at the same total. Layering (stratification) in the cold inlet is not modeled: see NOTES.md.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

@@ -1,0 +1,8 @@
+dataset,conditions,observations,fitted,rms_log,bias_log,rms_factor
+meshot2008,4,48,H,0.1827,-0.08521,1.201
+bedewy2009,1,12,H,0.06508,-0.04382,1.067
+meshot2009,26,73,Hterm+tc+vmax,0.7151,0.06395,2.044
+plata2009,5,53,H+Hterm,0.2734,-0.02232,1.314
+hart2006,5,60,H,0.288,-0.01039,1.334
+li2016,4,28,H+Havg20,0.1403,0.009628,1.151
+byu,1,4,H,0.09993,0.006362,1.105
