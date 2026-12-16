@@ -90,3 +90,19 @@ assembly check still running on the runner. The retry started at 22:10, picked t
   the vendor cache, which now has the T7 (it mounts through floor keyholes, left for Sterling as before), not from
   this branch. The old report's one failure, the limit controllers against the controls box, passes on both.
   `check_assembly.txt` updated to this run.
+- **00:14, `check_all.py` done** (started 22:40, vendor CAD on): 53 of 59 checks pass. Two failures were this
+  branch's, now fixed:
+  - IF-09 measured the bench over every growth part, so the chiller and hoses beside the enclosure made it 2250 mm,
+    against the robotics enclosure's 1800 mm. It now leaves them out: 1470 × 642 mm as before, `interfaces.json`
+    unchanged, 0 unexpected failures in 14.
+  - The growth renders (`design/growth/cad/img`) were stale after the model changed. Re-rendered at ab5b7db; their
+    manifest check passes.
+
+  The other four fail on the base too:
+  - the growth assembly replay, step 3's DAQ screws (above);
+  - the stale manifests of `design/integrated/out`, `operations/out` and `proposal/strategy/out`, whose sources (the
+    robotics, in-situ and safety models, `tools/bom-consumables.csv`, `design/mechanical/bom.csv`) changed before
+    this branch.
+
+  Also passing: all six CAD model checks, control tests (83), every BOM check, the safety calculations and the memo
+  quotes. Commit 0315cd9.

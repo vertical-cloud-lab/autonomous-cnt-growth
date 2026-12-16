@@ -38,6 +38,10 @@ release notes).
   engine unchanged) because the first render failed v4's flicker check there; the three that still judder are a 0.6 s
   dissolve in the cut clips and skipped in the v5 shot list, rather than a third 45-minute render; the 4:26 shot is
   the lab plan with the items to confirm, then the open-item count.
+- **Checked:** `check_all.py` (vendor CAD on): 53 of 59 pass. The two failures from this branch are fixed: IF-09
+  no longer counts the floor chiller in the bench footprint, and the growth renders are re-rendered. The other four
+  fail on `claude/video-v3` too: step 3's DAQ screws against the T7's vendor model, and three manifests whose
+  sources changed before this branch.
 - **Unsure / blocked:** 15 McMaster lines have no part number (McMaster returned 403 to the runner and the lab Pi);
   the O-ring stiffness behind the quartz tube's offset limit is an estimate (plus or minus 50 %); nothing is measured.
 - **Next:** Sterling: McMaster part numbers from a browser; send the Facilities checklist if he agrees; v5 re-cut
