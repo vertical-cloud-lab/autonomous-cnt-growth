@@ -466,8 +466,9 @@
 - id: REQ-380
   statement: >-
     Keep the tar that leaves option C's growth zone out of the sled's transfer path: hold the tube's outlet end
-    (from the growth furnace's body to the outlet seal) and the exhaust tee at 130 to 150 C during growth, with
-    the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
+    (from the growth furnace's body to the outlet seal) and the exhaust tee during growth at least 10 K above the
+    heavy tar's dew point for the recipe in use (115 C at the starting recipe; 150 C covers every setting in the
+    window), with the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
   traces_to: [SQ-31, SQ-01]
   enabling: maintenance
   subsystem: growth
