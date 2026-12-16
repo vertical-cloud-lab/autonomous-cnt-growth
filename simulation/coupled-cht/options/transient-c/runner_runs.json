@@ -1,5 +1,5 @@
 {
- "note": "The exact specs of the two-way runs made on the runner (copied from each run's run.json), in the order they ran, with the stress times and the unload cases. coupled.py fills any key a spec leaves out from its defaults, so these full specs rerun the same cases. The corner runs ran last, two at a time: the steady starts and cold loads (tc_s_pre_low, tc_s_pre_high725, tc_load_low, tc_load_high725), then the gas switches at all three corners and the heat-up and cool-down at the 1,000 sccm corner with the 650 C preheat and at 1,700 sccm and 775 C.",
+ "note": "The exact specs of the two-way runs made on the runner (copied from each run's run.json), in the order they ran, with the stress times and the unload cases. coupled.py fills any key a spec leaves out from its defaults, so these full specs rerun the same cases. The corner runs ran last, two at a time: the steady starts and cold loads (tc_s_pre_low, tc_s_pre_high725, tc_load_low, tc_load_high725), then the gas switches at all three corners and the heat-up and cool-down at the 1,000 sccm corner with the 650 C preheat and at 1,700 sccm and 775 C. tc_load_center_h05 ran before coupled.py read h_relax from the spec (its fvSolution held ping J's 0.5), so its spec here carries \"h_relax\": 0.5 to rerun it; every other transient used 0.95 and every steady start 0.5.",
  "coupled": {
   "tc_s_pre_center": {
    "spec": {
@@ -129,7 +129,8 @@
     "map_q": "nearest-neighbor",
     "ccx_threads": 1,
     "write_every": null,
-    "fluid_init": "steady"
+    "fluid_init": "steady",
+    "h_relax": 0.5
    },
    "seconds": 1124.5,
    "exit": "fluid=0 solid=0"

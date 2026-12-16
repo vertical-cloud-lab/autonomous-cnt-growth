@@ -19,21 +19,24 @@ Those findings chose the cases here.
    7 MPa design tension); the cold carrier and sled themselves peak at 2.2 and 2.7 MPa about 30 s after they arrive. On the way out, the
    58 s stroke cools them to about 380 °C, and in the load lock they then peak at 1.0 MPa in argon and 1.4 MPa in
    helium. A carrier dropped straight from the hot zone into helium, which bounds the stroke's own cooling (not
-   modeled for stress), reaches 3.2 MPa: the most any quartz part sees in a cycle, and still under the limit.
+   modeled for stress), reaches 3.2 MPa: the most the carrier, sled or coupon see in a cycle, and still under the
+   limit.
    The end seals stay below 40 °C through the whole cycle (22 to 33 °C in the transient 1D tube, up to
-   39 °C in PR 89's steady 1D model; FKM is rated to 204 °C). At 1,700 sccm and 775 °C, the
+   39 °C in PR 89's steady 1D model at the four points, [`deposition/out/deposition.json`](deposition/out/deposition.json);
+   FKM is rated to 204 °C). At 1,700 sccm and 775 °C, the
    corner with the least margin, the window flat reaches 3.25 MPa during a load (3.12 MPa at steady); the other two corners peak at 3.08 MPa
    (1,000 sccm with the 650 °C preheat) and 2.92 MPa (1,700 sccm at 725 °C). Heating from
    cold and cooling down are gentler than a load, at the center and at the two corners run: the window's tension
    rises to its steady value (2.96 MPa, or 3.12 MPa at 775 °C) without passing it by more than 0.01 MPa, and falls
    to 0.5 MPa in the first hour of the cool-down.
-2. **What the time-dependent picture adds is two delays, and together they cost about 5 %.** After a cold carrier
+2. **What the time-dependent picture adds is two delays, and together they cost 4 to 5 %, nearly all of it the gas's.** After a cold carrier
    arrives, the coupon comes within 2 K of its steady temperature in 5.8 to 6.4 min at the four points (6.1 min at
    the center; time constant 57 to 64 s); PR 87's cycle estimate assumed 2 to 5 min. After the valves
    switch to the growth gas, the gas reaches the catalyst at full strength 43 to 50 s later (within 1 % at 47 to
    55 s) at all four points. Built into whole runs through the new catalyst model, the gas's delay costs 4 to 5 % of
-   the 10-minute forest at every point and water level (323 against 340 µm at the center, dry); the coupon's slower
-   heat-up costs under 1 %, because the Fe is fully reduced before the gas comes on either way. The twin should start
+   the 10-minute forest at every point and water level (323 against 340 µm at the center, dry); the coupon's two-way
+   heat-up changes it by under 1 % (slightly up, against a plain 60 s lag), because the Fe is fully reduced before the
+   gas comes on either way. The twin should start
    its growth clock at the valve switch plus 40 s; its 60 s heat-up lag already matches the two-way run.
 3. **The run's other times are close to PR 87's estimate, before bakes.** From a cold start the coupon settles 40 to 41 min
    after the furnace ramp begins (3.7 to 3.9 min after it ends) at the three points run. After a run, the carrier cools in the load lock to the robot's
@@ -74,9 +77,9 @@ Those findings chose the cases here.
 
 | Point | Setting | Why it was picked (from PR 89) | What ran here |
 |---|---|---|---|
-| **center** | 1,500 sccm at recipe A's ratio (875 C₂H₄, 625 H₂), 750 °C, preheat off, dry | PR 89's starting recipe; its height moves 5 % or less with the furnace profile on the species link (up to 20 % on the twin's own law), so the transients are not swamped by that unknown | two-way: steady, heat-up, cold load, gas switch, cool-down; unload; one-way comparisons; window-size check; chemistry; kinetics |
+| **center** | 1,500 sccm at recipe A's ratio (875 C₂H₄, 625 H₂), 750 °C, preheat off, dry | PR 89's starting recipe; its height moves 5 % or less with the furnace profile on the species link (up to 20 % on the twin's own law), so the transients are not swamped by that unknown | two-way: steady, heat-up, cold load, gas switch, cool-down; unload; one-way comparisons; window-size, iteration and relaxation checks; chemistry, kinetics, deposition, profile spread, 1D tube |
 | **low** | 1,000 sccm, preheat 650 °C, 750 °C | the window edge that rests on the wall profile, and where the two growth links disagree most; the gas stays hot longest | two-way: steady, heat-up, cold load, gas switch, cool-down; chemistry, kinetics, deposition, profile spread, 1D tube; the warm-carrier load and the implicit reruns on ORC |
-| **high725, high775** | 1,700 sccm at 725 and 775 °C | fast gas cools the coupon most; 775 °C gives the hottest window and seals and the most breakdown inside the growth zone; 1,700 sccm is the 1 slm controllers' cap | two-way: steady, cold load and gas switch at both, heat-up and cool-down at 775 °C; chemistry, kinetics, deposition, 1D tube at both; the heat-up and cool-down at 725 °C, the warm-carrier loads and the implicit reruns on ORC |
+| **high725, high775** | 1,700 sccm at 725 and 775 °C | fast gas cools the coupon most; 775 °C gives the hottest window and seals and the most breakdown inside the growth zone; 1,700 sccm is the 1 slm controllers' cap | two-way: steady, cold load and gas switch at both, heat-up and cool-down at 775 °C; chemistry, kinetics, deposition, profile spread, 1D tube at both; the heat-up and cool-down at 725 °C, the warm-carrier loads and the implicit reruns on ORC |
 | **water** | 0, 50, 100, 200 ppm at the center | water moves height most in PR 89 (about 7 times at 100 ppm in the twin's links); only how fast it reaches the catalyst is new here | chemistry (fed as water and made from O₂), kinetics, whole runs |
 
 The points are defined once in [`cases.py`](cases.py), with the recipe's timing (arrival, 3.5 min heat, 5 min
@@ -125,10 +128,10 @@ from the set point as 12 to 25 K.
 | **Gas switch, corners** | cools **0.7 K** at 1,000 sccm with the 650 °C preheat (728.2 to 727.5 °C; the preheated gas is closer to the coupon's temperature), **2.0 K** at 1,700 sccm and 725 °C (703.5 to 701.5 °C, within 1 K at 84 s) and **2.1 K** at 1,700 sccm and 775 °C (752.5 to 750.5 °C, within 1 K at 76 s) | +0.8 to 1.6 K | |
 | **Heat-up from cold, center** (the growth furnace ramps at 20 °C/min to 750 °C, reached at 36.4 min; preheat off; pre-growth gas on) | within 5 K of steady at 39.3 min, 2 K at **40.3 min**, 4 min after the ramp ends; spread never above its steady 1.7 K | rises with the furnace without overshoot, to 608 to 704 °C; the difference through the wall grows steadily to its steady 21 K | window flat tension rises steadily to its steady 2.96 MPa, with no overshoot; sled, carrier and coupon stay at 0.26 MPa or less |
 | **Furnace cool-down, center** (the growth furnace off and closed; channel time constant 45 min, an agent estimate; argon purge 1,000 sccm) | 726 to 237 °C in 60 min, below 300 °C at 47.5 min; spread falls from 1.7 to 0.4 K | outer face 605 to 204 °C; the difference through the wall falls from 20 to 2 K | window flat tension falls from 2.9 to 0.5 MPa; sled, carrier and coupon peak at 0.26, 0.30 and 0.18 MPa at 5 min |
-| **Heat-up from cold, corners** (the same ramp; at 775 °C it ends at 37.7 min) | at 1,000 sccm with the 650 °C preheat, the center's times (its coupon within 0.3 K of the center's throughout: the preheat changes the gas, not the coupon); at 1,700 sccm and 775 °C, within 5 K at 40.3 min and 2 K at **41.3 min**, 3.7 min after the ramp ends; spread at most 1.8 K | as at the center; at 775 °C it rises to 627 to 727 °C and the difference through the wall to its steady 23 K | window flat tension rises to its steady 2.96 MPa (3.12 MPa at 775 °C, passing it by 0.01 MPa at 40 min); sled, carrier and coupon stay at 0.28 MPa or less |
+| **Heat-up from cold, corners** (the same ramp; at 775 °C it ends at 37.7 min) | at 1,000 sccm with the 650 °C preheat, the center's times (its coupon within 0.3 K of the center's throughout: the preheat changes the gas, not the coupon); at 1,700 sccm and 775 °C, within 5 K at 40.3 min and 2 K at **41.3 min**, 3.7 min after the ramp ends; spread at most 1.8 K | as at the center; at 775 °C it rises to 626 to 727 °C and the difference through the wall to its steady 23 K | window flat tension rises to its steady 2.96 MPa (3.12 MPa at 775 °C, passing it by 0.01 MPa at 40 min); sled, carrier and coupon stay at 0.28 MPa or less |
 | **Furnace cool-down, corners** (as at the center, from each corner's growth gas) | at 1,000 sccm with the 650 °C preheat, 727 to 238 °C in 60 min, below 300 °C at 47.5 min, as at the center; at 1,700 sccm and 775 °C, 750 to 244 °C, below 300 °C at 49 min; spread falls from 1.6 to 1.8 K to 0.3 to 0.4 K | outer face 605 to 205 °C (623 to 210 °C at 775 °C); the difference through the wall falls from 20.5 K (22.1 K at 775 °C) to about 2 K | window flat tension falls from 2.92 to 0.48 MPa, as at the center (3.08 to 0.50 MPa at 775 °C); sled, carrier and coupon peak at 0.32 MPa or less at 5 min |
-| **Unload into the load lock** (CalculiX, radiation and natural convection) | from 379 °C (arriving after the faster, 58 s stroke out at 15 mm/s; 305 °C after the 87 s stroke at 10 mm/s, [`out/transfer.json`](out/transfer.json)) to the robot's 60 °C (REQ-705) in **8.1 min in argon and 4.7 min in helium**; arriving at 730 °C (no cooling on the stroke), 9.2 and 5.6 min. PR 87's lumped estimate was 17.2 and 7.4 min | | carrier and sled peak at 1.0 MPa in argon and 1.4 MPa in helium, 16 to 32 s into the load lock, after the 58 s stroke; straight from the hot zone (no cooling on the stroke; a bound on the stroke itself, which was not modeled for stress) 2.7 MPa in argon and 3.2 MPa in helium, the highest tension any quartz part sees in a cycle, still under 3.5 MPa; coupon 0.2 to 1.1 MPa |
-| **Whole tube, 1D** ([`tube1d_t.py`](tube1d_t.py), all four points, heat-up at 20 °C/min, run, cool-down) | x = 0 within 2 K of steady 37 to 39 min after the ramp starts (the ramps take 35.1 to 37.7 min); cools to 300 °C in 44 to 47 min and 100 °C in 104 to 108 min | | end seals 22 to 33 °C at every point and phase (PR 89's steady 1D model gives up to 39 °C at the outlet) |
+| **Unload into the load lock** (CalculiX, radiation and natural convection) | from 379 °C (arriving after the faster, 58 s stroke out at 15 mm/s; 305 °C after the 87 s stroke at 10 mm/s, [`out/transfer.json`](out/transfer.json)) to the robot's 60 °C (REQ-705) in **8.1 min in argon and 4.7 min in helium**; arriving at 730 °C (no cooling on the stroke), 9.2 and 5.6 min. PR 87's lumped estimate was 17.2 and 7.4 min | | carrier and sled peak at 1.0 MPa in argon and 1.4 MPa in helium, 16 to 32 s into the load lock, after the 58 s stroke; straight from the hot zone (no cooling on the stroke; a bound on the stroke itself, which was not modeled for stress) 2.7 MPa in argon and 3.2 MPa in helium, the highest tension the carrier and sled see in a cycle (only the window flat's 3.25 MPa in a load at 775 °C is higher), still under 3.5 MPa; coupon 0.2 to 1.1 MPa |
+| **Whole tube, 1D** ([`tube1d_t.py`](tube1d_t.py), all four points, heat-up at 20 °C/min, run, cool-down) | x = 0 within 2 K of steady 37 to 39 min after the ramp starts (the ramps take 35.1 to 37.7 min); cools to 300 °C in 44 to 47 min and 100 °C in 104 to 108 min | | end seals 22 to 33 °C at every point and phase (PR 89's steady 1D model gives 30 to 39 °C at the outlet, [`deposition/out/deposition.json`](deposition/out/deposition.json)) |
 
 **Checks.** Doubling the gas iterations in each coupling window (12 to 24,
 [`out/coupled/tc_load_center_n24.csv`](out/coupled/tc_load_center_n24.csv)) moves the coupon by at most 4.1 K, at
@@ -168,8 +171,8 @@ well inside the furnace profile's uncertainty. In all three heat-ups CalculiX wa
   or the radiation-only one, never a gas field frozen at steady.
 - **The preheat changes the gas, not the coupon.** At 1,000 sccm with the 650 °C preheat the gas takes 0.4 W from
   the tube in the growth zone instead of 5.7 W at the center, yet the coupon loads within one 4 s window of the
-  center's times and settles 0.1 K away: the gas gives the coupon about 0.02 W at every point, so the furnace's light
-  sets its temperature. The preheat's effect on growth is all chemistry (parts 2 and 3).
+  center's times and settles 0.1 K away: the coupon and the gas exchange about 0.02 W at steady at every point (the
+  coupon warms the gas slightly), so the furnace's light sets its temperature. The preheat's effect on growth is all chemistry (parts 2 and 3).
 
 ## 2. Time-dependent gas chemistry ([`chem/`](chem/NOTES.md))
 
@@ -192,7 +195,8 @@ is set by the cold inlet, not by the reactions. Results ([`chem/NOTES.md`](chem/
   target at the center, with 20 ppm of O₂ left at the catalyst and the tar raised 25 to 62 %.
 - **Layering is the largest unknown** (RISK-350): the argon purge is 40 % denser than the growth gas (a 34 % density
   contrast), so in the
-  horizontal tube the growth gas could run along the top of the cold inlet 7 to 11 times faster than the mean flow.
+  horizontal tube the growth gas could run along the top of the cold inlet 7 to 11 times faster than the mean flow
+  at the center.
   A purge of 2 parts argon to 1 part helium in place of the ethylene matches the growth gas's molar mass within
   0.5 % (DEC-344, agent-proposed).
 
@@ -334,8 +338,8 @@ plus or minus 50 %. Nothing was submitted.
 - **The furnace wall profile** is agent-proposed (part 5), and the coupon's absolute temperature moves with it more
   than with anything modeled here.
 - **The inlet gas** enters the 3D zone at its steady temperature in every run, even while the furnaces heat or cool;
-  that puts at most about 4 W into the gas (the preheated corner's cool-down), and the gas gives the coupon about
-  0.02 W.
+  that puts at most about 4 W into the gas (the preheated corner's cool-down), while the coupon and the gas exchange
+  about 0.02 W at steady and 0.4 W at most during a heat-up.
 - **The switch's gas properties** change everywhere in the gas domain at once in the two-way run (one gas, not a
   front), so its 0.7 to 2.1 K step arrives up to about 50 s early; the size is the point.
 - **Chemistry:** CRECK, the closest of five mechanisms in the repo's gas-chemistry run, but mechanisms differ 10 to

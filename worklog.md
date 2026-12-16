@@ -4,6 +4,74 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-16: agent run, issue 84, option C over time ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49747820753))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
+  C over time, aimed where PR 89's steady sweep says it matters. preCICE two-way transients (OpenFOAM gas, CalculiX
+  solids) of the heat-up, the gas switch, the cool-down and a cold carrier loaded through the load lock, at the
+  window's center and corners; time-dependent gas chemistry with water at 0 to 200 ppm; a literature-based Fe catalyst
+  model to decide which chemistry-to-growth link holds; deposition over 100 or more runs and a bake schedule; the
+  furnace wall profile's measurement and bounds; the full transient set as ORC jobs; figures and an unlisted clip.
+  Branch `claude/option-c-transient`, [PR 93](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/93),
+  stacked on PR 89.
+- **Changed:**
+  - [`simulation/coupled-cht/options/transient-c/`](simulation/coupled-cht/options/transient-c/README.md) (new):
+    option C's CalculiX solid model and preCICE driver; 21 two-way runs on the runner (steady starts, cold loads and
+    gas switches at all four points, heat-up and cool-down at the center and at two corners, three coupling checks)
+    and two one-way comparisons; thermal stress and the load-lock cool-down in CalculiX; a 1D whole-tube transient for the seals; transient CRECK chemistry
+    (`chem/`), a fitted catalyst model (`kinetics/`), deposition and bakes (`deposition/`), the profile family, prior
+    and traverse fit (`profile/`); whole runs through the catalyst model (`full_run.py`); 15 figures, a 46.5 s clip
+    (unlisted, gx0KFKlokAk), the ORC brief and job lists (`orc/`); `runner_runs.json` with every run's exact spec; six
+    provenance manifests.
+  - DEC-342 to DEC-344 and RISK-350 to RISK-353, all agent-proposed.
+- **Checked:** `check_all.py` (11:30 UTC tree, 88dc9a1): 56 checks pass, including the six new manifests. Three fail,
+  the same stale manifests as on the base branch (`design/integrated/out`, `operations/out`, `proposal/strategy/out`),
+  in folders this branch does not touch; eight were skipped (the CAD and interface checks without a CadQuery
+  environment, the control tests without pytest). `trace_check.py`: 0 errors after the new records. The figures pass
+  the Doumont checks; the clip passes `check_flicker.py` (0 A-B-A events) and the montage frame checks. Coupling
+  checks: 1 s windows put the coupon 14 K warmer at the end of the first 4 s window and 1 to 6 K warmer after it
+  (about 1 s ahead at 1 min); doubling the gas iterations moves it 4.1 K at most, at 12 s. Numbers: an independent
+  recheck of about 480 numbers against the outputs found 9 problems, all fixed: two overstated claims (the unload's
+  3.2 MPa is the most for the carrier and sled, not for every quartz part; the coupon's heat-up changes the forest by
+  under 1 % rather than costing it), a reversed heat-flow direction (the coupon warms the gas slightly, not the
+  reverse), one rounding slip, three risk rows (RISK-350, 351, 353), a run spec missing its 0.5 relaxation, and runs
+  left out of the case table.
+- **Found** (all simulated, agent-run, unmeasured):
+  - No transient takes the coupon, the window or the seals past a limit: a cold load raises the window flat's peak
+    tension to 2.92 to 3.25 MPa at the four points (3.08 at the center; limit 3.5); the unload peaks at 1.0 to 1.4 MPa
+    after the stroke (3.2 MPa as a bound); heat-up and cool-down never pass the steady tension by more than 0.01 MPa; the end seals
+    stay below 40 °C (22 to 33 °C in the transient 1D tube, up to 39 °C in PR 89's steady model).
+  - From cold, the coupon settles 40 to 41 min after the furnace ramp starts (center and two corners); after switch-off
+    it falls below 300 °C in 47.5 to 49 min. The 650 °C preheat changes the gas, not the coupon (0.3 K at most).
+  - After a cold load the coupon is within 2 K of steady in 5.8 to 6.4 min; the catalyst sees steady gas 43 to 50 s after
+    the valve switch (within 1 % at 47 to 55 s). Through the catalyst model the gas's delay costs 4 to 5 % of the
+    10-minute forest; the two-way coupon's heat-up shape changes it by under 1 %; its lower level (22.5 to 24.5 K below the set point
+    while growing, 10 to 12 K under PR 89's models), 16 to 18 %.
+  - The carrier cools to 60 °C in the load lock in 8.1 min in argon and 4.7 min in helium (PR 87: 17.2 and 7.4);
+    with the 6.7 min heat step at the center (6.4 to 6.9 min at the four points), option C's run is 34.4 to 45.3 min
+    before bakes.
+  - Deposition: 2.7 to 27 nm of carbon per run on the hottest wall and 0.64 to 6.4 nm on each window flat at the
+    center; the backlight falls 10 % in 1 to 3 runs, so DEC-343 bakes at half the light: 36.5 min per bake, 4.6 to
+    36.5 min per run averaged.
+  - Neither growth link matches Hart 2006's held-out tube-furnace runs; on lifetime the evidence sides with the
+    species link. Water made from O₂ (DEC-303) gives 21 of 100 ppm with ethylene present (RISK-351).
+- **Decided (working):** the gas's enthalpy relaxation at 0.95 for transients (0.5 lagged the gas by about 100 s);
+  explicit coupling on the runner (4 s windows for the loads and switches, 1 s for the steady starts, 20 and 30 s for
+  the heat-up and cool-down), with ORC rerunning everything implicitly; the inlet gas held at its steady 1D temperature
+  in every run (at most about 4 W of bias, in the preheated corner's cool-down); the catalyst model fitted
+  on seven of the twin's literature sources (Futaba 2005's data was not reached; Nessim 2009 lies outside the model's
+  range).
+- **Unsure / blocked:** coarse mesh and explicit coupling; the unmeasured furnace wall profile and the coupon's
+  offset (12 to 25 K); layering at the switch (not modeled); CRECK's minor species; the catalyst model's water law;
+  deposition rates bracketed tenfold. In the three heat-ups CalculiX was killed after its last step (exit 137); their
+  results are complete.
+- **Next:** the ORC session ([`orc/BRIEF.md`](simulation/coupled-cht/options/transient-c/orc/BRIEF.md): 34 jobs, about
+  140 core-hours of work, 240 allocated), shared with PR 89's grid; POC-301's traverse, coupon thermocouple, gas at the
+  coupon and heights at 2, 5 and 10 min; ORC also runs what the runner did not (the heat-up and cool-down at 1,700 sccm
+  and 725 °C, the warm-carrier loads, the unload at the corners); Sterling and Rob to review DEC-342 to DEC-344.
+- **Time:** agent about 4.1 h (07:54 to 12:00 UTC) on simulation, analysis, figures and records; person
+  hands-on 0 h.
+
 ## 2026-12-16: agent run, issue 84, option C across the settings ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49706293694))
 
 - **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
