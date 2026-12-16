@@ -13,7 +13,13 @@ twin is PR 76's `claude/twin-truth` at 787867a, checked out beside the repo as `
   for a precomputed 1D gas history; defaults unchanged and PR 87's outputs byte-identical); `../README.md` (a pointer
   here); `requirements/risks.csv` (RISK-349's cause, controls and evidence); `decisions/decisions.csv` (DEC-341,
   agent-proposed).
-- **Found:** FOUND_PLACEHOLDER
+- **Found:** in option C the gas chemistry, not the heat transfer, bounds the operating window. The coupon stays
+  uniform and the window and seals stay inside their limits in every case; tar and over-cracked ethylene (slow flow,
+  or a preheat of 700 °C or more) and slow growth (lean mixtures, 700 °C) rule settings out. Flow is the main lever
+  on the window, a preheat costs height in both growth links, and water carries the height through the twin's water
+  law. Fixed along the way: draws from the twin's linearized covariance fit its calibration badly (now measured
+  widths); the coupon fits' leave-one-out was unstable with too few cases per fit (now at least three spare); the
+  1D history overstates tar at low flow (the window's low-flow edge is conservative).
 - **Decided (working, for Sterling and Rob):** DEC-341, the starting window and the campaign order; RISK-349's
   control now keeps the preheat off (at most 650 °C) and the flow at 1,000 sccm or more until POC-301 says
   otherwise.
@@ -52,3 +58,9 @@ twin is PR 76's `claude/twin-truth` at 787867a, checked out beside the repo as `
 | 04:18 to 04:21 | Figures on the full set: contour labels placed by hand (two overlaps), window labels kept clear of recipe A's dot, the close-up's gaps filled | all nine pass |
 | 04:22 | GitHub token re-minted | |
 | 04:25 | `c3_04` (2,000 sccm, preheat off) finished after 4,000 iterations (two 1,000-iteration extensions to settle) | 735.1 °C, 2.3 K |
+| 04:26 | Commit ea9c31e: all 886 1D cases, `c3_04`, the serial path, figure fixes | |
+| 04:29 | `chem3d.py`: CRECK along each 3D case's own growth-zone gas against the 1D history, first 5 cases | within 2 % in height at 1,200 and 2,000 sccm; at 300 sccm the 1D history overstates the hot time (8.6 against 7.3 s) and the tar, so its height is 30 % low |
+| 04:30 to 04:40 | The twin's own law judged beside the species link; the BOM's 1 slm controllers as a limit; starting recipe; README results, RISK-349, DEC-341 | 67 pass on the twin's law (all inside the species link's window); 476 of 518 fit the controllers |
+| 04:41 | `c3_05` (2,000 sccm, preheat 750 °C) finished after 4,000 iterations | |
+| 04:43 | Commit de12d4b: results README, `chem3d.py`, records | |
+| 04:45 | ORC brief: the 3D chemistry check moved before packing, with `TWIN_ROOT` named | |

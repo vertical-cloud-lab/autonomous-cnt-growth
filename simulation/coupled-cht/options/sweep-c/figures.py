@@ -685,6 +685,29 @@ def readme_table():
             t = json.loads(js.read_text()).get("title", "").replace("\u00a0", " ")
             rows.append(f"| [`sweepc_{k}`](out/figures/sweepc_{k}.png) | {t} |")
     A.splice_readme({"figures": "\n".join(rows)})
+    sources_md()
+
+
+def sources_md():
+    """out/figures/SOURCES.md (provenance skill, media): each file, its tag, what it shows, what made it."""
+    rows = ["# Sources of the figures", "",
+            "Every figure here is **Simulation** (one also plots published, **Real** heights): made by",
+            "[`figures.py`](../../figures.py) from this folder's model outputs, never a photo. Each PNG's JSON lists its",
+            "input files and every number it shows; `MANIFEST.json` holds the hashes and versions.", "",
+            "| File | Tag | What it shows | Made by (HEAD when run) |", "|---|---|---|---|"]
+    for k in ORDER:
+        js = OUT / f"sweepc_{k}.json"
+        if js.exists():
+            m = json.loads(js.read_text())
+            t = m.get("title", "").replace("\u00a0", " ")
+            parts = [s.strip() for s in m.get("tag", "").split("|")]
+            if parts[0] == "SIMULATED":
+                tag = "Simulation (" + "; ".join(parts[1:]) + ")"
+            else:   # a mixed figure: model lines beside published data
+                tag = "; ".join(parts).replace("SIMULATED:", "Simulation:").replace("REAL:", "Real:")
+            rows.append(f"| `sweepc_{k}.png` | {tag} | {t} | `figures.py` at "
+                        f"{m.get('built_at_commit', '?')} |")
+    (OUT / "SOURCES.md").write_text("\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":

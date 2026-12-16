@@ -95,6 +95,15 @@ def main() -> int:
         frame_checks="see check() and check_flicker.py; run by clip.py before upload",
         source="options/sweep-c/figures.py", note="each figure's own JSON lists its sources and numbers"),
         indent=1) + "\n")
+    # SOURCES.md (provenance skill, media): what each file is and what made it
+    lines = ["# Sources of the clip", "",
+             "| File | Tag | What it shows | Made by |", "|---|---|---|---|",
+             f"| `{out.name}` | Simulation (silent montage, {dur:.0f} s at {FPS} fps) | the figures "
+             + ", ".join(f"`{f}`" for f in FIGS) + f", {HOLD:.0f} s each with {FADE} s fades | `clip.py` (ffmpeg) |",
+             f"| `{out.stem}_sheet.png` | Simulation (contact sheet) | the same figures at half size | `clip.py` |", "",
+             "Each figure's own JSON in `../figures/` lists its inputs and numbers. The upload (unlisted) is linked",
+             "from the folder's README."]
+    (out.parent / "SOURCES.md").write_text("\n".join(lines) + "\n")
     fails = check(out, len(paths))
     print(out, f"{dur:.1f} s", "frame checks:", "pass" if not fails else fails)
     return 1 if fails else 0
