@@ -38,17 +38,19 @@ questions for vendors and BYU EHS are drafts in [`outreach/gas-ends/`](../../../
  Ar ──► MFC-W GW01 ──► saturator GW03 (10 °C: cold plate GW08, controller GW09) ──► 2 um filter GW11 ──► check valve CV-W GW12 ──► VW1, VW2 GW02
 
  KF40 cross G22
-   -Z  screen GE02 ──► trap GE03 ──► check valve CV-E1 G112 (7 mbar) ──► adapter GE04 ──► arrestor FA-1 GE05 ──► bubbler GE07 ──► 1/2 in. line GE09 ──► open end in the exhaust collar
+   +Y  screen GE02 ──► trap GE03 ──► check valve CV-E1 G112 (7 mbar) ──► adapter GE04 ──► arrestor FA-1 GE05 ──► bubbler GE07 ──► 1/2 in. line GE09 ──► open end in the exhaust collar
    +X  tee GE12 ──► reliefs RV-1a and RV-1b GE10 (0.5 psig) ──► tee GE15 ──► 3/8 in. line GE16 ──► open end in the exhaust collar
    -Y  tee GE12 ──► pressure transmitter PT-1 GE17 and pressure switch PS-1 GE18
    -X  hygrometer G44 (Vaisala DMT153)
-   +Y  pump valve G39 (leak checks only)
+   -Z  pump valve G39 (leak checks only), through a cutout in the deck
 ```
 
 ![The exhaust end in the CAD model](out/cad/gas_ends_exhaust.png)
 
 The CAD model ([`cad/model_ends.py`](cad/model_ends.py)) adds these parts to option C's model, and
-[`out/cad/checks.md`](out/cad/checks.md) records its fit checks. The clip of both ends is linked from
+[`out/cad/checks.md`](out/cad/checks.md) records its fit checks. The cross's bottom face is only 49 mm above
+the deck, so the main outlet leaves through the rear port (+Y) and the pump valve takes the bottom port, through
+a cutout in the deck plate. The clip of both ends is linked from
 [`out/cad/README.md`](out/cad/README.md).
 
 ## The exhaust end, part by part
@@ -219,6 +221,9 @@ For the build and the safety task:
 6. V6 should keep the purge on through an instrument-air outage (row 3).
 7. The supervisor should refuse to open the pump valve G39 while the tube is hot or holds flammable gas (row 9).
 8. Where the exhaust collar sits in PR 86's layout, and so how long the lines are.
+9. Option C's deck plate needs the cutout for G39's pump line that the CAD model adds. G39 then sits at the
+   cross's low point, so anything that condenses before the trap collects on its seat: look at it at the
+   first leak checks.
 
 ## Files
 
