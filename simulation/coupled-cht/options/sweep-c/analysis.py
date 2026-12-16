@@ -70,16 +70,16 @@ def sel(df, **kw):
 
 
 KEY = [  # label, settings (recipe A unless changed)
-    ("Recipe A, as PR 87 (preheat 750 C)", dict(Tp_C=750.0)),
+    ("Recipe A, as PR 87 (preheat 750 °C)", dict(Tp_C=750.0)),
     ("Recipe A, preheat off", dict(Tp_C=None)),
-    ("Growth furnace 700 C", dict(Tf_C=700.0, Tp_C=None)),
-    ("Growth furnace 800 C", dict(Tf_C=800.0, Tp_C=None)),
+    ("Growth furnace 700 °C", dict(Tf_C=700.0, Tp_C=None)),
+    ("Growth furnace 800 °C", dict(Tf_C=800.0, Tp_C=None)),
     ("300 sccm", dict(Q_sccm=300.0, Tp_C=None)),
     ("2,000 sccm", dict(Q_sccm=2000.0, Tp_C=None)),
-    ("300 sccm, preheat 750 C", dict(Q_sccm=300.0, Tp_C=750.0)),
-    ("2,000 sccm, preheat 750 C", dict(Q_sccm=2000.0, Tp_C=750.0)),
-    ("C2H4:H2 4 (80 % C2H4)", dict(r=4.0, Tp_C=None)),
-    ("C2H4:H2 0.25 (20 % C2H4)", dict(r=0.25, Tp_C=None)),
+    ("300 sccm, preheat 750 °C", dict(Q_sccm=300.0, Tp_C=750.0)),
+    ("2,000 sccm, preheat 750 °C", dict(Q_sccm=2000.0, Tp_C=750.0)),
+    ("C₂H₄:H₂ 4 (80 % C₂H₄)", dict(r=4.0, Tp_C=None)),
+    ("C₂H₄:H₂ 0.25 (20 % C₂H₄)", dict(r=0.25, Tp_C=None)),
     ("60 % Ar", dict(dil=0.6, inert="Ar", Tp_C=None)),
     ("60 % He", dict(dil=0.6, inert="He", Tp_C=None)),
     ("Water 100 ppm", dict(water_ppm=100.0, Tp_C=None)),
@@ -132,6 +132,30 @@ def key_md(k):
                  f"{fmt_band(r.tau, r.tau_lo, r.tau_hi, 1)} | {fmt_band(r.H, r.H_lo, r.H_hi)} | "
                  f"{fmt_band(r.H_M1, r.H_M1_lo, r.H_M1_hi)} |")
     (OUT / "key_cases.md").write_text("\n".join(L) + "\n")
+    # the short table for the README and the issue report
+    L = ["| Case | Coupon, °C (spread, K) | Gas above 700 °C before the coupon, s | Ethylene left, % | C₂H₂, ppm | "
+         "Tar, % of carbon | Initial rate, µm/min | Catalyst lifetime, min | Terminal height, µm | Twin's own law, µm "
+         "| Within limits |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for _, r in k.iterrows():
+        L.append(f"| {r.case} | {r.coupon_C:.1f} ({r.spread_K:.1f}) | {r.t700_s:.1f} | {100 * r.c2h4_left:.0f} | "
+                 f"{r.C2H2_ppm:,.0f} | {100 * r.tar_share:.1f} | {fmt_band(r.v0, r.v0_lo, r.v0_hi)} | "
+                 f"{fmt_band(r.tau, r.tau_lo, r.tau_hi, 1)} | {fmt_band(r.H, r.H_lo, r.H_hi)} | {r.H_M1:,.0f} | "
+                 f"{'yes' if r.in_window else 'no'} |")
+    (OUT / "key_cases_short.md").write_text("\n".join(L) + "\n")
+
+
+def splice_readme(blocks: dict):
+    """Replace each generated block of README.md (between <!-- name:start --> and <!-- name:end -->)."""
+    rd = Path(__file__).resolve().parent / "README.md"
+    if not rd.exists():
+        return
+    t = rd.read_text()
+    for name, body in blocks.items():
+        a, b = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+        if a in t and b in t:
+            t = t[:t.index(a) + len(a)] + "\n" + body.rstrip() + "\n" + t[t.index(b):]
+    rd.write_text(t)
 
 
 def window(df):
@@ -389,6 +413,7 @@ def main():
     print(rt[["flow_sccm", "residence_s", "H55_M2_p50", "H55_M1_p50", "H_M2_p16", "H_M2_p50", "H_M2_p84",
               "H_M1_p16", "H_M1_p50", "H_M1_p84"]].round(1).to_string())
     summary(df, k, w, s, t, p, rt)
+    splice_readme({"key-cases": (OUT / "key_cases_short.md").read_text()})
 
 
 if __name__ == "__main__":

@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 FIG = C.OUT / "figures"
-FIGS = ["sweepc_height_map.png", "sweepc_preheat.png", "sweepc_operating_window.png", "sweepc_literature.png"]
+FIGS = ["sweepc_closeup.png", "sweepc_height_map.png", "sweepc_preheat.png", "sweepc_operating_window.png",
+        "sweepc_literature.png"]
 HOLD, FADE, FPS = 5.0, 0.5, 24
 
 

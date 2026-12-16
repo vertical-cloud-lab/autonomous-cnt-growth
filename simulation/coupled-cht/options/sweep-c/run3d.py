@@ -118,6 +118,8 @@ def solve(case: Path, spec: dict, start_iter: int, end_iter: int) -> int:
     s = ctrl.read_text()
     s = re.sub(r"endTime\s+[0-9.]+;", f"endTime {end_iter};", s, count=1)
     ctrl.write_text(s)
+    if CC.NP == 1:   # OpenFOAM refuses -parallel on one process: run serial in the case folder
+        return docker(case, "chtMultiRegionSimpleFoam", f"log.solve_{start_iter}", check=False)
     rc = docker(case, f"mpirun --oversubscribe -np {CC.NP} chtMultiRegionSimpleFoam -parallel",
                 f"log.solve_{start_iter}", check=False)
     wi = int(spec["writeInterval"])
@@ -164,7 +166,8 @@ def run_case(c: dict, fresh: bool = True) -> dict:
         map_init(case, src, k, regions)
         spec["init_from"] = dict(case=c["init_from"], T_scale=round(k, 5))
     (case / "spec.json").write_text(json.dumps(spec, indent=1))
-    docker(case, "decomposePar -allRegions -force", "log.decompose")
+    if CC.NP > 1:
+        docker(case, "decomposePar -allRegions -force", "log.decompose")
     t1 = time.time()
     rc = solve(case, spec, 0, int(spec["iters"]))
     s = post(name)

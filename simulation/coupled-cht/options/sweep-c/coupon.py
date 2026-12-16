@@ -109,7 +109,7 @@ def fit(D: pd.DataFrame):
     for key, (expr, feats) in TARGETS.items():
         y = D.eval(expr).values.astype(float)
         ok = np.isfinite(y)
-        feats = feats[:max(0, int(ok.sum()) - 2)]       # with few 3D cases yet, fit fewer drivers (n >= drivers + 2)
+        feats = feats[:max(0, int(ok.sum()) - 3)]   # with few 3D cases yet, fit fewer drivers (n >= drivers + 3, so each leave-one-out fit has a spare point)
         A = np.column_stack([np.ones(len(D))] + [X3[f].values for f in feats])[ok]
         yy = y[ok]
         beta, *_ = np.linalg.lstsq(A, yy, rcond=None)

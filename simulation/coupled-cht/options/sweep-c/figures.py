@@ -71,7 +71,7 @@ def recipe(df, **kw):
 
 # ------------------------------------------------------------------ the close-up: y = 0 section at the coupon
 def closeup(ax, case=REF, xlim=(-48.0, 48.0), zlim=(-27.0, 31.0), vmin=700.0, vmax=750.0, labels=True,
-            far_mm=2.2):
+            far_mm=3.0):
     """The tube, sled, carrier and coupon cut through the middle (y = 0) from a converged 3D case: gas gray by
     temperature, quartz parts flat gray, the coupon in the emphasis color. Returns the numbers shown."""
     z = np.load(C.OUT / "viz" / f"{case}_section.npz")
@@ -144,11 +144,15 @@ def height(df, name="sweepc_height_map"):
     ax.contourf(X, Y, H, levels=lv, cmap=F.CMAP, zorder=1)
     cs = ax.contour(X, Y, H, levels=[v for v in (100, 200, 300, 400, 500) if v < np.nanmax(H)], colors=[S.INK],
                     linewidths=2.5, zorder=2)
-    ax.clabel(cs, fmt=lambda v: f"{v:.0f} µm", fontsize=S.TEXT, inline=True, inline_spacing=12)
+    # labels placed by hand along a diagonal (auto placement crowds 100 and 200 µm at low flow)
+    spots = {100.0: (778.0, 335.0), 200.0: (742.0, 380.0), 300.0: (735.0, 860.0), 400.0: (772.0, 1550.0)}
+    lab = [v for v in cs.levels if v in spots]
+    ax.clabel(cs, levels=lab, fmt=lambda v: f"{v:.0f} µm", fontsize=S.TEXT, inline=True, inline_spacing=12,
+              manual=[spots[v] for v in lab])
     if np.nanmin(win.values) < 0.5 < np.nanmax(win.values):
         ax.contour(X, Y, win.values.astype(float), levels=[0.5], colors=["white"], linewidths=6,
                    linestyles=[(0, (5, 3))], zorder=3)
-        ax.text(703, 1750, "within limits", fontsize=S.TEXT, color=S.INK, ha="left", va="center", zorder=6)
+        ax.text(720, 1750, "within limits", fontsize=S.TEXT, color=S.INK, ha="left", va="center", zorder=6)
     ax.plot([750], [1200], "o", ms=18, mfc="white", mec=S.INK, mew=4, zorder=5)
     ax.text(745, 1200, "recipe A", fontsize=S.TEXT, color="white", ha="right", va="center", zorder=6)
     ax.set_yscale("log")
@@ -313,7 +317,7 @@ def coupon(name="sweepc_coupon"):
     D["offset"] = D.Tf_C - D.coupon_C
     D["label"] = [LAB3.get(n[:5], n[:5]) for n in D.name]
     title = (f"In {len(D)} runs the coupon sits {D.offset.min():.0f} to {D.offset.max():.0f} K below the "
-             f"furnace, even to {D.spread_K.max():.1f} K")
+             f"furnace and stays uniform within {D.spread_K.max():.1f} K")
     fig, ax = frame(title, tag=TAG_3, rect=(0.37, 0.22, 0.28, 0.52))
     y = np.arange(len(D))
     ax.barh(y, D.offset, color=S.LIGHT, height=0.6, zorder=2)
@@ -396,8 +400,8 @@ def window_map(df, name="sweepc_operating_window"):
     w = json.loads((C.OUT / "window.json").read_text())
     d0 = df[(df.plane == "Tf_Q_preoff") & df.in_window]
     q_lo = d0.groupby("Tf_C").Q_sccm.min()
-    title = (f"Without preheat, the window runs from {q_lo.iloc[0]:,.0f} sccm at {q_lo.index[0]:.0f} °C to "
-             f"{q_lo.iloc[-1]:,.0f} sccm at {q_lo.index[-1]:.0f} °C")
+    title = (f"Without preheat, the minimum flow rises from {q_lo.iloc[0]:,.0f} sccm at {q_lo.index[0]:.0f} °C to "
+             f"{q_lo.iloc[-1]:,.0f} at {q_lo.index[-1]:.0f} °C")
     fig, ax = frame(title, tag=TAG_G, rect=(0.13, 0.22, 0.35, 0.48))
     axes = [ax, fig.add_axes((0.58, 0.22, 0.35, 0.48))]
     nums = {}
@@ -432,15 +436,27 @@ def window_map(df, name="sweepc_operating_window"):
             if abs(r1[2] - r2[2]) < 2.6:                 # too close to label apart: one label for both
                 n = r1[0] + r2[0]
                 regs = {"both": (n, (r1[1] * r1[0] + r2[1] * r2[0]) / n, (r1[2] * r1[0] + r2[2] * r2[0]) / n)}
+        ia = int(np.searchsorted(Qs, 1200.0))
         for k, (n, tx, qy) in regs.items():
             txt = "over-cracked\nor tar" if k == "both" else LIMIT_WORDS[k]
-            a_.text(min(max(tx, Ts[0] + 3.2 * dT), Ts[-1] - 3.2 * dT), qy, txt, fontsize=S.TEXT, color=S.DARK,
-                    ha="center", va="center")
+            tx = min(max(tx, Ts[0] + 3.2 * dT), Ts[-1] - 3.2 * dT)
+            if abs(qy - ia) < 1.3 and abs(tx - 750.0) < 4 * dT:     # keep clear of recipe A's dot
+                qy = ia - 1.6 if qy <= ia else ia + 1.6
+            a_.text(tx, qy, txt, fontsize=S.TEXT, color=S.DARK, ha="center", va="center")
         if grid.sum() >= 3:
-            ii, jj = np.nonzero(grid > 0.5)
-            a_.text(Ts[0] + dT * max(jj.mean(), 3.0), ii.mean(), "within\nlimits", fontsize=S.TEXT, color=S.EMPH,
-                    ha="center", va="center")
-        ia = int(np.searchsorted(Qs, 1200.0))
+            # the label goes in the highest block of the window two cells tall and three wide that keeps clear of
+            # recipe A's dot (2.5 cells), centered on that block
+            best, key = None, None
+            for i in range(len(Qs) - 1):
+                for j in range(len(Ts) - 2):
+                    if grid[i:i + 2, j:j + 3].min() > 0.5:
+                        dd = np.hypot((Ts[j + 1] - 750.0) / dT, i + 0.5 - ia)
+                        if dd >= 2.5 and (key is None or (i, dd) > key):
+                            best, key = (Ts[j + 1], i + 0.5), (i, dd)
+            if best is None:
+                ii, jj = np.nonzero(grid > 0.5)
+                best = (Ts[0] + dT * max(jj.mean(), 1.6), ii.mean())
+            a_.text(best[0], best[1], "within\nlimits", fontsize=S.TEXT, color=S.EMPH, ha="center", va="center")
         a_.plot([750], [ia], "o", ms=18, mfc="white", mec=S.INK, mew=4, zorder=5)
         nums[lab] = dict(in_window=int(grid.sum()), cases=int(grid.size),
                          failing={k: int(v[0]) for k, v in regs.items()},
@@ -558,17 +574,21 @@ def rate_tar(df, name="sweepc_rate_tar"):
     fig, ax = frame(title, tag=TAG_G, rect=(0.12, 0.21, 0.34, 0.50))
     ax2 = fig.add_axes((0.60, 0.21, 0.34, 0.50))
     S.style_axes(ax2)
-    for a_, piv, lv, fmt, cmap, lab in ((ax, rate, [10, 20, 30, 45, 60, 75], "{:.0f} µm/min", F.CMAP,
-                                         "rate, preheat off"),
-                                        (ax2, tar, [0.5, 1, 2, 5, 10, 20], "{:g} %", GRAYS,
-                                         "tar, preheat 750 °C")):
+    # labels placed by hand (auto placement crowds the steep rate contours); numbers only, the unit in the title
+    for a_, piv, lv, cmap, lab, spots in (
+            (ax, rate, [15, 20, 30, 45, 60], F.CMAP, "growth rate, µm/min, preheat off",
+             {15.0: (712.0, 1300.0), 20.0: (725.0, 1300.0), 30.0: (748.0, 1300.0), 45.0: (774.0, 1300.0)}),
+            (ax2, tar, [2, 5, 10, 20], GRAYS, "carbon in tar, %, preheat 750 °C",
+             {2.0: (740.0, 1500.0), 5.0: (740.0, 950.0), 10.0: (740.0, 580.0), 20.0: (780.0, 340.0)})):
         X, Y = np.meshgrid(piv.columns.values, piv.index.values)
         Z = piv.values
         a_.contourf(X, Y, Z, levels=[0] + [v for v in lv if v < np.nanmax(Z)] + [np.nanmax(Z) + 1e-6], cmap=cmap,
                     zorder=1)
         cs = a_.contour(X, Y, Z, levels=[v for v in lv if np.nanmin(Z) < v < np.nanmax(Z)], colors=[S.INK],
                         linewidths=2.5, zorder=2)
-        a_.clabel(cs, fmt=lambda v, f=fmt: f.format(v), fontsize=S.TEXT, inline=True, inline_spacing=10)
+        keep = [v for v in cs.levels if v in spots]
+        a_.clabel(cs, levels=keep, fmt=lambda v: f"{v:g}", fontsize=S.TEXT, inline=True, inline_spacing=10,
+                  manual=[spots[v] for v in keep])
         a_.set_yscale("log")
         a_.set_yticks([300, 1000, 2000])
         a_.set_yticklabels(["300", "1,000", "2,000"])
@@ -639,12 +659,32 @@ def main(names):
     if os.environ.get("SWEEPC_FIG_LAX"):
         _save = S.save
         S.save = lambda *a, **k: _save(*a, **dict(k, strict=False))
+    if names == ["readme"]:
+        readme_table()
+        return
     df = cases()
     for n in names or FIGS:
         if n == "coupon":
             FIGS[n]()
         else:
             FIGS[n](df)
+    readme_table()
+
+
+# the README's figure table, from each figure's own title (so the two cannot drift)
+ORDER = ["closeup", "height_map", "rate_tar", "preheat", "species", "operating_window", "coupon", "window",
+         "literature"]
+
+
+def readme_table():
+    import analysis as A
+    rows = ["| Figure | Its message |", "|---|---|"]
+    for k in ORDER:
+        js = OUT / f"sweepc_{k}.json"
+        if js.exists():
+            t = json.loads(js.read_text()).get("title", "").replace("\u00a0", " ")
+            rows.append(f"| [`sweepc_{k}`](out/figures/sweepc_{k}.png) | {t} |")
+    A.splice_readme({"figures": "\n".join(rows)})
 
 
 if __name__ == "__main__":
