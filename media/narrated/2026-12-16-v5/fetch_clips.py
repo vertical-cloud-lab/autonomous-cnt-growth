@@ -1,7 +1,11 @@
-"""Fetch the clips v4 cuts from (the lab's own unlisted uploads; their MP4s were never committed) and
-re-encode each once so build_video.py can cut it anywhere without stale frames.
+"""Fetch the clips v5 cuts from (the lab's own unlisted uploads, whose MP4s were never committed, and the
+release assets of issue 84's child 3) and re-encode each once so build_video.py can cut it anywhere without
+stale frames.
 
-    python fetch_clips.py --raw work/raw --out work/clips --proxy socks5://127.0.0.1:1080
+    gh release download v5-handoff-clips-2026-12-15 -R vertical-cloud-lab/autonomous-cnt-growth -D work/release
+    python fetch_clips.py --raw work/raw --release work/release --out work/clips --proxy socks5://127.0.0.1:1080
+
+A clips.json entry with `release` is read from --release (the asset's file name); the others come from YouTube.
 
 YouTube asks GitHub runners to sign in, so on a runner pass the lab Pi's SOCKS tunnel (blocked-site-search
 skill): one clip at a time, rate-capped, a pause between clips, no sign-in.
@@ -34,6 +38,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="work/raw")
     ap.add_argument("--out", default="work/clips")
+    ap.add_argument("--release", default="work/release", help="the downloaded release assets")
     ap.add_argument("--proxy", default="", help="e.g. socks5://127.0.0.1:1080 (the lab Pi's tunnel)")
     ap.add_argument("--pause", type=float, default=6.0, help="seconds between downloads")
     ap.add_argument("--only", nargs="*", default=None)
@@ -48,6 +53,11 @@ def main():
         if a.only and name not in a.only:
             continue
         src = raw / f"{name}.mp4"
+        if "release" in v:
+            src = Path(a.release) / v["release"].split("/", 1)[1]
+            if not src.exists():
+                print(f"{name:18s} {v['release']}  MISSING (download the release first)")
+                continue
         if not src.exists():
             cmd = ["yt-dlp", "-q", "--no-warnings", "--limit-rate", "4M",
                    "-f", "137/270/bestvideo[height<=1080][vcodec^=avc1]/bestvideo[height<=1080]",

@@ -1,11 +1,15 @@
-"""Text cards for the v4 video, in the house style of media/figures-v3/style.py and the doumont-figures skill.
+"""Text cards for the v5 video, in the house style of media/figures-v3/style.py and the doumont-figures skill.
 
     python cards.py --out work/cards [--timeline work/timeline.json]
 
-Cards: why the project simulates atoms (the MLIP context Sterling asked for at 9:11 of v3), the parts list
-by module and the request against NSF's $1.4M line (from bom/cost.md, read when the card is made), the
-evaporator's throughput, one card per open question for Rob and Brian (numbered, no dates or deadlines), and
-the closing card on commenting with a timestamp. Same rules as the figures: 1920 x 1080, a one-message title
+v4's cards (media/narrated/2026-12-13-v4/cards.py): why the project simulates atoms, the parts list by module
+and the request against NSF's $1.4M line, the evaporator's throughput, one card per open question (numbered, no
+dates or deadlines), and the closing card on commenting with a timestamp. v5 adds, for Rob's cold-wall comment
+on v4 (2:14): his comment with the time of the chapter that answers it, the closest published copy of the cell
+(Guzman de Villoria et al. 2009), the preheats that worked in other cold-wall reactors against ours, the two
+tests that decide between the hot-wall tube and the cell, and the decision rule set before them; and questions
+12 to 16 from the cold- versus hot-wall study (section 6). The cost cards read bom/cost.md as child 2 rolled it
+up (`COST_COMMIT`: today's cell with the chiller and the new supports). Same rules as the figures: 1920 x 1080, a one-message title
 of at most 19 words at 64 px, every other text at least 48 px, gray plus one blue, nothing within 40 px of
 the edge, and a tag at the bottom left. `check()` measures every text box and refuses a card that breaks a
 rule. Numbers that come from a record are read from it here, so a changed record changes the card.
@@ -13,12 +17,14 @@ rule. Numbers that come from a record are read from it here, so a changed record
 import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+COST_COMMIT = "9891533"  # claude/v4-mechanical-fixes: bom/cost.md with child 2's lines (child 1's are qty 0)
 W, H = 1920, 1080
 M = 40  # margin every text keeps from the edge
 TITLE_PX, TEXT_PX, TAG_PX = 64, 48, 48
@@ -110,7 +116,8 @@ def money(s):
 
 def cost_md():
     """Module rows and scenario rows of bom/cost.md, as numbers."""
-    text = (REPO / "bom/cost.md").read_text()
+    text = subprocess.run(["git", "-C", str(REPO), "show", f"{COST_COMMIT}:bom/cost.md"], capture_output=True,
+                          text=True, check=True).stdout
     mods = {}
     for m in re.finditer(r"^\| (\S+) \| \[`[^`]+`\]\([^)]+\) \| (\d+) \| \$([\d,]+)(?: to \$([\d,]+))? \|", text, re.M):
         lo = money(m.group(3))
@@ -153,7 +160,7 @@ def cost_parts(out, cm):
     rob = mods["robotics"]
     share = round(100 * rob[2] / hi)
     c = Card(f"The parts list comes to {k(lo)} to {k(hi)}; the robot cell is {share} % of the high end",
-             f"REAL list prices and estimates: bom/cost.md, {cm['lines']} lines from {cm['vendors']} vendors")
+             f"REAL list prices and estimates: bom/cost.md at {COST_COMMIT}, {cm['lines']} lines, {cm['vendors']} vendors")
     names = {"robotics": "robot cell", "metrology": "catalyst thickness", "growth": "growth module",
              "safety": "gas and safety", "mechanical": "custom indenter", "fab": "shop time"}
     rows = sorted(((names[n], v[1], v[2], n == "robotics") for n, v in mods.items() if n in names),
@@ -175,7 +182,7 @@ def cost_request(out, cm):
              ("Science case + catalyst evaporator", "+ catalyst evaporator", False),
              ("Commercial indenter route", "Buy a nanoindenter instead", False)]
     c = Card("Every scenario but buying a commercial nanoindenter stays under NSF's $1.4 million line",
-             "From bom/cost.md and bom/budget.yaml; personnel at placeholder rates")
+             f"From bom/cost.md at {COST_COMMIT} and bom/budget.yaml; personnel at placeholder rates")
     x0, x1 = 860, 1700
     vmax = 1800000
     scale = (x1 - x0) / vmax
@@ -339,6 +346,141 @@ def twin_cards(out):
         y += 80
     c3.save(out / "twin_3.png")
 
+def chapter_time(timeline, key, fallback="4:30"):
+    """m:ss where the beat `key` starts, so a card can point to a later chapter."""
+    if not timeline or not Path(timeline).exists():
+        return fallback
+    rows = json.loads(Path(timeline).read_text())
+    t = int(next(r["start"] for r in rows if r["key"] == key) + 0.5)
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def rob_comment(out, answer_ts):
+    """Rob's comment on v4 at 2:14, quoted, and where v5 answers it in full."""
+    c = Card("Rob's comment on v4 moved the proposed reactor to a hot-wall tube, with the cell as challenger",
+             "REAL: Rob's YouTube comment on v4 at 2:14; DEC-340 is agent-proposed")
+    x0, y0, x1 = M, c.top + 20, W - M
+    quote = ("\u201cWe've had a lot of problems with them in the past. \u2026 Cold wall reactors are pretty tricky "
+             "compared to hot wall furnaces.\u201d")
+    y = c.para((x0 + 50, y0 + 40), quote, TEXT_PX, DARK, x1 - x0 - 100, step=70)
+    c.d.rounded_rectangle((x0, y0, x1, y + 30), radius=24, outline=LIGHT, width=4)
+    c.text((M, y + 90), "Rob Davis", TEXT_PX, GRAY, bold=True)
+    c.text((M, y + 190), f"The evidence, and the test that decides it: {answer_ts}", TEXT_PX, EMPH, bold=True)
+    c.save(out / "rob_comment.png")
+
+
+def axis_ticks(c, x0, scale, ya, ticks, fmt, label):
+    c.d.line((x0, ya, x0 + max(ticks) * scale, ya), fill=LIGHT, width=3)
+    for v in ticks:
+        c.d.line((x0 + v * scale, ya, x0 + v * scale, ya + 14), fill=LIGHT, width=3)
+        c.text((x0 + v * scale, ya + 22), fmt(v), TEXT_PX, GRAY, anchor="ma")
+    c.text((x0 - 60, ya + 22), label, TEXT_PX, GRAY, anchor="ra")
+
+
+def cw_evidence(out):
+    """Guzman de Villoria et al. 2009: the closest published copy of today's cell (verified in full text)."""
+    c = Card("In the closest published copy of our cell, heat from below alone grew sparse forests",
+             "REAL: published data, Guzm\u00e1n de Villoria et al., Nanotechnology 20, 405611 (2009)")
+    c.text((M, c.top + 10), "Cold-wall chamber, 1 in. tube-furnace preheater, ethylene and hydrogen, Fe on Al\u2082O\u2083",
+           TEXT_PX, GRAY)
+    x0, x1 = 820, 1640
+    vmax = 3.0
+    scale = (x1 - x0) / vmax
+    y = c.top + 130
+    step = 110
+    # their tube furnace: a range; the cell heated both ways: one value; heated from below only: no forest to measure
+    c.text((x0 - 24, y + 4), "their tube furnace", TEXT_PX, DARK, anchor="ra")
+    c.d.rectangle((x0, y + 8, x0 + 1.0 * scale, y + step - 40), fill=GRAY)
+    c.d.rectangle((x0 + 1.0 * scale, y + 8, x0 + 3.0 * scale, y + step - 40), fill=LIGHT)
+    c.pic((x0, y + 8, x0 + 3.0 * scale, y + step - 40))
+    c.text((x0 + 3.0 * scale + 18, y + 4), "1 to 3", TEXT_PX, DARK)
+    y += step
+    c.text((x0 - 24, y + 4), "cell, heated above too", TEXT_PX, DARK, anchor="ra")
+    c.d.rectangle((x0, y + 8, x0 + 0.9 * scale, y + step - 40), fill=GRAY)
+    c.pic((x0, y + 8, x0 + 0.9 * scale, y + step - 40))
+    c.text((x0 + 0.9 * scale + 18, y + 4), "0.9 in 30 min", TEXT_PX, DARK)
+    y += step
+    c.text((x0 - 24, y + 4), "cell, heated from below", TEXT_PX, INK, bold=True, anchor="ra")
+    c.text((x0 + 18, y + 4), "sparse, unaligned, at every setting", TEXT_PX, EMPH, bold=True)
+    y += step
+    axis_ticks(c, x0, scale, y - 10, [0, 1, 2, 3], lambda v: f"{v:g}", "forest height, mm")
+    c.text((M, y + 110), "The fix also needed the heater 75 \u00b0C hotter and 65 % more ethylene.", TEXT_PX, GRAY)
+    c.save(out / "cw_evidence.png")
+
+
+def cw_preheat(out):
+    """Preheats of the cold-wall reactors that grew millimeter forests, against ours (cold/hot-wall study, sec. 2)."""
+    c = Card("Cold-wall reactors that grew millimeter forests preheated the gas hotter than our 750 \u00b0C",
+             "REAL: published conditions (cold- vs hot-wall study); ours: design values")
+    x0, x1 = 820, 1600
+    t0, t1 = 600, 1200
+    scale = (x1 - x0) / (t1 - t0)
+    y = c.top + 60
+    step = 120
+    rows = [("Meshot 2009", 900, 1120, "nearly 4 mm", False), ("Guzm\u00e1n de Villoria 2009", 775, 820, "with a top heater", False),
+            ("our preheater", 750, 750, "for 0.88 s", True)]
+    for label, lo, hi, note, emph in rows:
+        col = EMPH if emph else GRAY
+        c.text((x0 - 24, y + 4), label, TEXT_PX, INK if emph else DARK, bold=emph, anchor="ra")
+        xa, xb = x0 + (lo - t0) * scale, x0 + (hi - t0) * scale
+        c.d.rectangle((xa, y + 8, max(xb, xa + 10), y + step - 50), fill=col)
+        c.pic((xa, y + 8, max(xb, xa + 10), y + step - 50))
+        c.text((max(xb, xa + 10) + 18, y + 4), note, TEXT_PX, col, bold=emph)
+        y += step
+    ya = y - 20
+    c.d.line((x0, ya, x1, ya), fill=LIGHT, width=3)
+    for v in (600, 800, 1000, 1200):
+        xv = x0 + (v - t0) * scale
+        c.d.line((xv, ya, xv, ya + 14), fill=LIGHT, width=3)
+        c.text((xv, ya + 22), f"{v:,}", TEXT_PX, GRAY, anchor="ma")
+    c.text((x0 - 80, ya + 22), "preheat, \u00b0C", TEXT_PX, GRAY, anchor="ra")
+    c.text((M, y + 110), "Others fed acetylene directly. Our target holds the gas 1 s or more (REQ-302).", TEXT_PX,
+           GRAY)
+    c.save(out / "cw_preheat.png")
+
+
+def poc_tests(out):
+    """The two tests that decide between options B and C (POC-301's extension and POC-IS-01's stage T)."""
+    c = Card("Two small tests decide between the tube and the cell before the cell's parts are ordered",
+             "PLAN, not yet run: POC-301 (design/growth/poc) and POC-IS-01 (design/in-situ/poc)")
+    y = c.top + 10
+    blocks = [("POC-301, extended", ["The cell's heaters: from below only, then from both sides",
+                                      "next to tube-furnace growths of BYU's recipe;",
+                                      "preheat off, 750, 850 and 950 \u00b0C;",
+                                      "thermocouples on a dummy coupon against the heater's"]),
+              ("POC-IS-01, stage T", ["A camera looking in through the end of Rob's tube furnace:",
+                                       "height noise, glow, and how fast the tube clouds over"])]
+    for head, lines in blocks:
+        c.text((M, y), head, TEXT_PX, EMPH, bold=True)
+        y += 74
+        for line in lines:
+            c.text((M + 40, y), line, TEXT_PX, DARK)
+            y += 66
+        y += 40
+    c.save(out / "poc_tests.png")
+
+
+def poc_rule(out):
+    """POC-301's decision rule, written before any data (agent-proposed limits)."""
+    c = Card("The rule is set before the tests: the cold-wall cell stays only if it matches the tube",
+             "PLAN: POC-301's decision rule; its limits are agent-proposed until Rob sets them")
+    xa, xb = M, 1000
+    y = c.top + 10
+    c.text((xa, y), "Matches the tube furnace's forests", TEXT_PX, GRAY)
+    c.text((xb, y), "Then", TEXT_PX, GRAY)
+    y += 80
+    c.d.line((M, y - 12, W - M, y - 12), fill=LIGHT, width=3)
+    rows = [("the cell, heated from below", "today's cell stays"),
+            ("only the cell heated both ways", "compare B and C on cost and imaging"),
+            ("neither cell layout", "build the hot-wall tube, option C"),
+            ("not even two tube zones", "re-tune the recipe first")]
+    for a_, b_ in rows:
+        c.text((xa, y), a_, TEXT_PX, DARK)
+        c.text((xb, y), b_, TEXT_PX, INK)
+        y += 84
+    c.text((M, y + 40), "DEC-340 only proposes; DEC-301 is Rob's and Sterling's call.", TEXT_PX, EMPH, bold=True)
+    c.save(out / "poc_rule.png")
+
 
 QUESTIONS = [
     # key, question (the card's title, after its number), for whom, the numbers behind it
@@ -374,8 +516,25 @@ QUESTIONS = [
      ["The managing unit sets who reviews the proposal.",
       "The strategy note lists the program officers by name."]),
     ("q11", "Can we have your lab's floor plan, with its exhaust, power and doors?", "For Rob",
-     ["The cell fits in 27.9 m² with two benches and the fume hood.",
-      "Next come the exhaust, the power circuits and the door widths."]),
+     ["The plan assumes a 6.0 x 4.65 m room; the cell needs 27.9 m².",
+      "The site checklist asks 48 things about each room."]),
+    # 12 to 16: the cold- versus hot-wall study's questions for Rob (section 6), grouped
+    ("q12", "In your group's cold-wall reactors, what heated the sample, and was the gas preheated?", "For Rob",
+     ["Which systems, and when? Heated from below only, or both sides?",
+      "If the gas was preheated: at what temperature and flow?"]),
+    ("q13", "What went wrong in them, and how was the sample's temperature measured?", "For Rob",
+     ["Short or sparse forests, uneven growth, scatter, soot, fogged windows?",
+      "How far was the sample from the setpoint?"]),
+    ("q14", "Did the tube-furnace recipe carry over, and how much do your heights vary now?", "For Rob",
+     ["What had to change: temperature, ethylene, hydrogen, water?",
+      "Run to run, between people, and what you do between runs."]),
+    ("q15", "Would a tube furnace with camera slots and a robot-loaded load lock give the imaging you want?",
+     "For Rob",
+     ["Beyond height, which matters most: Raman, mass, or a probe?",
+      "A probe on the growing forest needs a cold window (option D)."]),
+    ("q16", "Can the first camera test and POC-301's reference runs use your tube furnace?", "For Rob",
+     ["Its heated length and tube diameter; could it take a slot?",
+      "The camera test looks in through the tube's end: no change to the furnace."]),
 ]
 
 
@@ -425,6 +584,13 @@ def main():
     nums = dict(cost_parts=cost_parts(out, cm), cost_request=cost_request(out, cm), evaporator=evap_cost(out))
     mlip_why(out)
     twin_cards(out)
+    answer_ts = chapter_time(a.timeline, "cw_evidence")
+    rob_comment(out, answer_ts)
+    nums["answer_time"] = answer_ts
+    cw_evidence(out)
+    cw_preheat(out)
+    poc_tests(out)
+    poc_rule(out)
     question_cards(out)
     ts = example_time(a.timeline)
     feedback_card(out, ts)

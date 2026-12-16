@@ -1,4 +1,4 @@
-"""Synthesize the narration of script.md (v4; same as v3 with more spoken forms) with Kokoro TTS, one WAV per beat.
+"""Synthesize the narration of script.md (v5; v4's spoken forms plus the new names) with Kokoro TTS, one WAV per beat.
 
 Usage (Python 3.12 venv with kokoro 0.9.4, torch CPU, soundfile):
     python narrate.py script.md --out work/audio [--voice af_heart] [--speed 1.0] [--only 3 12]
@@ -60,6 +60,9 @@ SPOKEN = [
     (r"\b2:35\b", "two thirty-five"),
     (r"\b30-run\b", "thirty run"),
     (r"\b48 volt\b", "forty-eight volt"),
+    (r"\bPOC-IS-01\b", "P O C I S oh one"),
+    (r"\bPOC-301\b", "P O C three oh one"),
+    (r"\bRobofurnace\b", "Robo furnace"),
 ]
 
 

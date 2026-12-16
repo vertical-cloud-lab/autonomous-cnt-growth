@@ -1,33 +1,28 @@
-"""Build narrated status v4: script.md beats + Kokoro narration + the clips, figures and cards they name.
+"""Build narrated status v5: script.md beats + Kokoro narration + the clips, figures and cards they name.
 
     python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4
 
-Every shot is a whole 1920 x 1080 frame that already carries its own title, tool names and REAL, RENDER or
-SIMULATED tag, so nothing is drawn over it, cropped or zoomed (a source of another shape would be letterboxed,
-never cropped; all of v4's are 1920 x 1080):
+Same cut as v4 (media/narrated/2026-12-13-v4/build_video.py): every shot is a whole 1920 x 1080 frame that
+already carries its own title, tool names and REAL, RENDER or SIMULATED tag, so nothing is drawn over it, cropped
+or zoomed (a source of another shape is letterboxed on white, never cropped):
 
 - `clip`: one or more segments of an MP4, played at their own speed (1x). If they end before the narration
-  does, the last frame holds; `min=True` makes the beat at least as long as its segments (a build step plays
-  out in full, with a pause in the narration), `min=False` cuts them at the beat's end. Only the opening
-  overview may slow down (to 0.7x), because its camera moves slowly and evenly.
-- `still`: a figure from the runs on PR 70 or a card from cards.py, held for the beat; `mind` sets a
-  shortest time on screen (each open question stays up at least 6 s).
+  does, the last frame holds; `min=True` makes the beat at least as long as its segments (a build step, a zoom
+  or a machining caption plays out in full, with a pause in the narration), `min=False` cuts them at the beat's
+  end.
+- `still`: a figure or a card held for the beat; `mind` sets a shortest time on screen (each open question stays
+  up at least 6 s).
 
-Why 50 frames a second (Sterling's flicker comment at 4:49 of v3): v3 resampled everything to 25 fps, so ping
-A's 15 fps robot clips played with an uneven 2-2-1 frame cadence, and ping A's renders themselves alternated
-between two camera framings from frame to frame (check_flicker.py finds both). v4 uses ping F's re-rendered
-robot clips, cuts only their steady-camera spans, and outputs 50 fps: the 25 fps build, kit and close-up clips
-then show each frame exactly twice, the 15 fps robot clips 3-3-4 times (20 ms of unevenness instead of 40),
-and no clip is sped up. check_flicker.py runs on the finished video and must report no flicker event.
+Output at 50 fps, as v4: 25 fps clips show each frame twice, 24 fps clips (child 1's) 2-2-2-...-3, 15 fps robot
+clips 3-3-4 times; check_flicker.py runs on the finished video and must report no flicker event.
 
-Each beat lasts as long as its narration plus short pauses (or its clip, see `min`); its frames are cut from
-the running time, so picture and narration stay within one frame of each other over the whole video. Writes
-the video, work/chapters.txt (YouTube chapters from the script's `##` lines), work/timeline.json and
-work/contact_sheet.jpg (one frame from the middle of every beat).
-
-Sources: `dl:` clips are the lab's own unlisted uploads (pings B, E, F, G and J; their MP4s were not
-committed), fetched once by fetch_clips.py; `repo:` files are read from this repository at the commit this
-file is committed with; `card:` stills come from cards.py.
+What v5 adds to v4's sources (issue 84's three hand-offs):
+- `dl:` clips also come from the release `v5-handoff-clips-2026-12-15` (child 3: crates, machining, zooms,
+  preheater) and from child 2's unlisted uploads (the re-rendered chamber clip and its cooling cut); fetch_clips.py
+  gets them all.
+- `br:<commit>:<path>` reads a file committed on a hand-off branch at that commit (child 1's option clips and
+  stills at 232e6a8, child 2's analysis stills at 9891533) with `git show`, so the cut doesn't need the branches
+  merged and records exactly which version it used.
 """
 import argparse
 import concurrent.futures as cf
@@ -63,6 +58,16 @@ def rclip(path, *segs, min=True, **kw):
     return dict(kind="clip", src=f"repo:{path}", segs=list(segs), smin=1.0, smax=1.0, min=min, **kw)
 
 
+def br(commit, path, *segs, min=True, **kw):
+    """Segments of a clip committed on a hand-off branch, at a pinned commit."""
+    return dict(kind="clip", src=f"br:{commit}:{path}", segs=list(segs), smin=1.0, smax=1.0, min=min, **kw)
+
+
+def brs(commit, path, **kw):
+    """A still committed on a hand-off branch, at a pinned commit."""
+    return dict(kind="still", src=f"br:{commit}:{path}", **kw)
+
+
 def closeup(phase):
     # ping C's growth close-up: each phase plays in full at 1x so its plot finishes drawing, then holds
     return rclip(f"{CLOSE}/closeup_{phase}.mp4", (0, None))
@@ -76,38 +81,58 @@ def card(name, **kw):
     return dict(kind="still", src=f"card:{name}", **kw)
 
 
-ROBOT = dict(min=False)  # ping F's robot clips print their own playback speed: always 1x, cut at the beat's end
+ROBOT = dict(min=False)  # robot clips at 1x, cut at the beat's end
+ZOOM = dict(min=True)    # child 3's zoom clips: each grip or place zooms in and back out in full
 BUILD = dict(min=True)   # ping B's build clips: every chosen step plays out
+CH = "chamber_v5"        # child 2's re-render of ping B's chamber clip (fE42N5_IY8g), times from its step list
+C1 = "232e6a8"           # child 1 (claude/hot-vs-cold-wall): option C and B clips and stills
+C2 = "9891533"           # child 2 (claude/v4-mechanical-fixes): support and cooling figures
+OPT = "design/growth/options"
+HF = f"{OPT}/cad/clips/heatflow_results.mp4"  # child 1's three heat-flow figures, 6.5 + 6.0 + 6.5 s, 0.5 s fades
 
 SHOTS = {
-    # 1: ping F's lab layout, the whole cell (slow, even camera move; may slow to 0.7x)
-    # ping F's overview at 1x: its still opening frame holds while the first line starts, its still end holds after
+    # 1: ping F's lab overview at 1x (still opening and end held), then Rob's comment and what changed
     "lab_overview": dl("lab_overview", (0.0, 1.8, 3.6), (1.8, None), min=False),
-    # 2-3: ping G's parts kit, unboxed (segment times from its box titles, read by step_titles.py)
+    "rob_comment": card("rob_comment", mind=8.0),
+    # 2-3: ping G's parts kit; child 3's crates replace the MTI furnace's carton (0:36.7) and the robot kit (0:52)
     "kit_open": dl("kit_full", (0.0, 17.0), min=False),
-    "kit_growth": dl("kit_full", (55.5, 60.0), (124.5, 129.5), (170.0, 176.0)),
-    # the MC250 box holds while its line is spoken; the summary board is one held frame, because its
-    # translucent MiR250 cover is drawn in a different depth order every frame (an A-B-A flicker in ping G's render)
-    "kit_robot": dl("kit_full", (314.12, 316.0, 2.0), (316.0, 319.6), (365.60, 365.64, 4.0)),
+    "kit_growth": dl("kit_inserts", (0.0, 4.2), extra=[("dl:kit_full", 124.5, 129.5), ("dl:kit_full", 170.0, 176.0)]),
+    # the MC250 in its collar crate, then the robot kit's summary board, now playing (depth peeling fixed its flicker)
+    "kit_robot": dl("kit_robot_crate", (0.0, 7.0), (10.6, 17.8)),
     "kit_total": dl("kit_full", (513.5, 519.5)),
     "marks": dl("kit_marks", (0.0, None), min=False),
-    # 4: ping B's reaction chamber, the steps v3 chose (re-read with step_titles.py; same upload)
-    "rc_stands": dl("reaction-chamber", (3.62, 15.80), **BUILD),
-    "rc_stage": dl("reaction-chamber", (16.0, 22.5), (26.62, 30.3), **BUILD),
-    "rc_gaskets": dl("reaction-chamber", (30.5, 43.0), **BUILD),
-    "rc_inlet": dl("reaction-chamber", (68.25, 72.3), (79.88, 84.04), **BUILD),
-    "rc_coil": dl("reaction-chamber", (90.75, 95.3), **BUILD),
-    "rc_gate": dl("reaction-chamber", (111.75, 118.8), **BUILD),
-    "rc_furnace": dl("reaction-chamber", (127.25, 133.92), **BUILD),
-    "rc_gauges": dl("reaction-chamber", (141.88, 144.92), (148.12, 151.67), **BUILD),
-    "rc_leak": dl("reaction-chamber", (164.0, 180.0), **BUILD),
-    # 5: ping E's shop programs and harness drawings
-    # the cell stand plays through its first sentence and cuts before its 8.0 s view change; the stage post
-    # starts as "This heater-stage post..." is spoken and ends before its 6.0 s change (no 0.1 s caption flash)
-    "cam_post": dl("cam_FP-07", (0.0, 7.95), extra=[("dl:cam_FP-01", 0.0, 5.95)], min=False),
-    "cam_spacer": dl("cam_FP-26", (0.0, None), min=False),
+    # 4: the chamber. 1:33: child 3's CAM clip of the cell stand (setup A). 1:58, 2:15, 2:21: child 2's re-render
+    # (V-groove supports, the cooling circuit, the gate-valve rest), cut at its step times; its three judder moves
+    # (124.16-126.64, 131.24-134.08, 203.96-207.76 s) are left out; 2:15 uses child 2's cut with dissolves
+    "rc_machine": dl("FP-07", (0.0, 11.72), **BUILD),
+    "rc_stands": dl(CH, (3.52, 12.64), **BUILD),                     # steps 1-3
+    "rc_supports": dl(CH, (12.64, 27.68), **BUILD),                  # steps 4-7
+    "supports_roll": brs(C2, "design/growth/analysis/out/supports_roll.png"),
+    "rc_stage": dl(CH, (27.68, 38.72), **BUILD),                     # steps 8-9
+    "rc_gaskets": dl(CH, (42.6, 56.24), **BUILD),                    # steps 11-13
+    "rc_inlet": dl(CH, (83.64, 87.88), (95.24, 99.68), **BUILD),     # steps 19, 21
+    "rc_coil": dl("v5_2m15_cooling", (0.0, None), **BUILD),          # steps 23-26, dissolves for the two moves
+    "cooling_load": brs(C2, "design/growth/analysis/out/cooling_load.png"),
+    "rc_gate": dl(CH, (154.92, 169.6), **BUILD),                     # steps 31-34: the valve rest
+    "rc_furnace": dl(CH, (173.88, 188.88), **BUILD),                 # steps 36-39: shims, furnace, tube, centering
+    "preheater": dl("preheater", (0.0, None), **BUILD),              # child 3's overlay: what the preheater does
+    "rc_holddown": dl(CH, (192.4, 203.04), **BUILD),                 # steps 41-43
+    "rc_gauges": dl(CH, (207.76, 213.96), (217.0, 220.76), **BUILD), # steps 44 (after the move), 45, 47
+    "rc_leak": dl(CH, (232.8, 244.8), **BUILD),                      # steps 51-52
+    # 5: Rob's concern (child 1's option clips; cards from the cold- versus hot-wall study)
+    "cw_evidence": card("cw_evidence"),
+    "cw_preheat": card("cw_preheat"),
+    "c_overview": brs(C1, f"{OPT}/cad/img/c_overview.png"),
+    "c_loading": br(C1, f"{OPT}/cad/clips/c_loading.mp4", (0.0, None)),
+    "b_reveal": br(C1, f"{OPT}/cad/clips/b_reveal.mp4", (0.0, None)),
+    "poc_tests": card("poc_tests"),
+    "poc_rule": card("poc_rule"),
+    # 6: shop programs (child 3's CAM clips replace ping E's: every span starts at a caption change and every
+    # caption lasts 2.48 s or more, so no caption flashes) and the harness
+    "cam_post": dl("FP-07", (11.72, 18.72), extra=[("dl:FP-01", 0.0, 2.48), ("dl:FP-01", 25.04, 28.5)], **BUILD),
+    "cam_spacer": dl("FP-26", (0.0, 4.96), (30.0, 37.0), **BUILD),
     "harness": dl("harness", (0.0, None), min=False),
-    # 6: short cuts of the other custom pieces (ping B)
+    # 7: short cuts of the other custom pieces (ping B)
     "b_heater": dl("heater-stage", (32.25, 38.55), **BUILD),
     "b_gas": dl("gas-panel", (22.25, 29.04), **BUILD),
     "b_imaging": dl("imaging-mounts", (74.5, 77.3), (101.12, 105.54), **BUILD),
@@ -115,53 +140,61 @@ SHOTS = {
     "b_probe": dl("insitu-probe", (38.0, 43.92), **BUILD),
     "b_fixtures": dl("robot-fixtures", (27.88, 32.17), **BUILD),
     "b_enclosures": dl("enclosures", (6.5, 12.8), **BUILD),
-    # 7-10: ping F's lab plan and its four robot trips, steady-camera spans only (check_flicker.py)
+    # 8-11: ping F's lab plan; 4:26: child 2's site plan and checklist; 4:59: child 3's zooms at every grip and place
     "floor_area": still("design/lab-layout/out/floor_area_before_after.png"),
-    "s1_cad": dl("lab_S1_cad", (13.7, 21.4), (31.7, 38.8), **ROBOT),
-    "s1_mujoco": dl("lab_S1_mujoco", (13.7, 21.4), (31.7, 38.0), **ROBOT),
-    "s2_tray": dl("lab_S2_cad", (2.0, 15.0), **ROBOT),
-    "s2_seat": dl("lab_S2_cad", (50.8, 61.8), (62.7, 66.9), **ROBOT),
-    "s3_cad": dl("lab_S3_cad", (51.4, 60.2), **ROBOT),
+    "site": dl("v5_4m26_site", (0.0, None), **BUILD),
+    "s1_cad": dl("S1_cad_zoom", (13.7, 21.4), (31.7, 38.8), **ZOOM),
+    "s1_mujoco": dl("S1_mujoco_zoom", (13.7, 21.4), **ZOOM),
+    "s2_tray": dl("S2_cad_zoom", (3.5, 13.5), **ZOOM),
+    "s2_seat": dl("S2_cad_zoom", (50.8, 61.8), (62.7, 66.9), **ZOOM),
+    "s3_cad": dl("S3_cad_zoom", (51.4, 60.2), **ZOOM),
     "dock_cad": dl("dock_cad", (0.0, None), **ROBOT),
     "checks": dl("lab_S4_mujoco", (0.0, 18.9), **ROBOT),
-    # 11-15: ping C's close-up of one run, each phase followed by its figure (pings C and J)
+    # 12-16: ping C's close-up of one run, each phase followed by its figure (pings C and J), and after each of
+    # ping J's figures, child 1's same result for options B and C (spans of its heat-flow clip, fades skipped)
     "c1": closeup("1_coupon"), "coupon_sizes": still(f"{CHT}/coupon_sizes.png"),
+    "hf_coupons": br(C1, HF, (0.0, 6.5)),
     "c2": closeup("2_heatup"),
     "cht_heatup": dl("cht_heatup", (0.0, 6.0), (17.0, 24.0)),
     "viewport_stress": still(f"{CHT}/viewport_stress.png"),
+    "hf_window": br(C1, HF, (13.5, 20.0)),
     "c3": closeup("3_gas"), "chem_preheat": still(f"{CHT}/chem_preheat.png"),
+    "hf_gas": br(C1, HF, (7.0, 13.0)),
     "inlet_seals": still(f"{CHT}/inlet_seals.png"),
     "c4": closeup("4_growth"),
-    "c5": closeup("5_imaging"), "insitu_height_error": still(f"{FIG}/insitu_height_error.png"),
+    "c5": closeup("5_imaging"),
+    "c_imaging": br(C1, f"{OPT}/cad/clips/c_imaging.mp4", (0.0, None)),
+    "insitu_height_error": still(f"{FIG}/insitu_height_error.png"),
     "c6": closeup("6_termination"), "termination_discrimination": still(f"{FIG}/termination_discrimination.png"),
     "c7": closeup("7_cooldown"),
+    "cycle_time": brs(C1, f"{OPT}/img/cycle_time.png"),
     "c9": closeup("9_indent"), "indent_lu2012": still(f"{FIG}/indent_lu2012.png"),
-    # 16-18: ping I's coupons and evaporator, ping F-metrology's thickness station
+    # 17-19: ping I's coupons and evaporator, ping F-metrology's thickness station
     "evap_load": rclip("design/substrate/cad/out/clip/evaporator_concept.mp4", (0.0, 20.0), min=False),
     "evap_dep": rclip("design/substrate/cad/out/clip/evaporator_concept.mp4", (20.0, 37.0), min=False),
     "evap_cost": card("evap_cost"),
     "coupon_count": still("design/substrate/figs/out/coupon_count.png"),
     "metro_price": still("metrology/figures/precision_vs_price.png"),
     "metro_station": still("metrology/figures/station.png"),
-    # 19-21: ping H's operations model
+    # 20-22: ping H's operations model
     **{f"fpy_{i}": still(f"{OPS}/cards/forests_per_year_{i}.png") for i in range(1, 10)},
     "typical_week": rclip(f"{OPS}/typical_week.mp4", (0.0, 9.0), (17.0, None)),
     "hotel_footprint": still(f"{OPS}/hotel_footprint.png"),
     "cost_breakdown": still(f"{OPS}/cost_breakdown.png"),
-    # 22-23: models
+    # 23-24: models
     "mlip_why": card("mlip_why"),
     "mlip_ranking": still(f"{FIG}/mlip_ranking.png"), "md_activation": still(f"{FIG}/md_activation.png"),
     "gpu_hours": still(f"{FIG}/gpu_hours.png"),
     "closed_loop_vs_grid": still(f"{FIG}/closed_loop_vs_grid.png"),
-    # 24: the digital twin's year against a hand-run furnace (issue 72, preliminary; cards from twin_numbers.json)
+    # 25: the digital twin (issue 72, preliminary; cards from twin_numbers.json)
     "twin_1": card("twin_1"), "twin_3": card("twin_3"), "twin_2": card("twin_2"),
-    # 25-27: cost and the proposal (cards from bom/cost.md; ping K's strategy figures)
+    # 26-28: cost (cards from child 2's bom/cost.md) and ping K's strategy figures
     "cost_parts": card("cost_parts"), "cost_request": card("cost_request"),
     "indenter_cost": still(f"{STRAT}/indenter_cost.png"),
     "divisions_card": still(f"{STRAT}/divisions_card.png"),
     "setup_gantt": still(f"{STRAT}/setup_gantt.png"),
-    # 28-29: the open questions, each at least 6 s on screen, and how to comment
-    **{f"q{i}": card(f"q{i}", mind=6.0) for i in range(1, 12)},
+    # 29-30: the open questions, each at least 6 s on screen, and how to comment
+    **{f"q{i}": card(f"q{i}", mind=6.0) for i in range(1, 17)},
     "feedback": card("feedback", mind=8.0),
 }
 
@@ -174,6 +207,15 @@ def resolve(src, a):
         return REPO / rest
     if kind == "card":
         return Path(a.cards) / f"{rest}.png"
+    if kind == "br":
+        commit, path = rest.split(":", 1)
+        out = Path(a.work) / "br" / commit / path
+        if not out.exists():
+            out.parent.mkdir(parents=True, exist_ok=True)
+            data = subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{path}"], capture_output=True,
+                                  check=True).stdout
+            out.write_bytes(data)
+        return out
     raise ValueError(src)
 
 
