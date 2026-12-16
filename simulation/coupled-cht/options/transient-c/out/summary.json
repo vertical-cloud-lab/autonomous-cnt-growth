@@ -189,12 +189,57 @@
    "pr89_1d_coupon_C": 712.1
   }
  },
+ "switch": {
+  "center": {
+   "start_C": 728.1,
+   "end_C": 726.5,
+   "change_K": -1.6,
+   "within_1K_of_end_s": 64.0,
+   "drift_last_60s_K": -0.15,
+   "window_out_start_C": 607.4,
+   "window_out_end_C": 609.2,
+   "window_out_max_C": 609.7
+  },
+  "high775": {
+   "start_C": 752.54,
+   "end_C": 750.49,
+   "change_K": -2.05,
+   "within_1K_of_end_s": 76.0,
+   "drift_last_60s_K": -0.15,
+   "window_out_start_C": 625.7,
+   "window_out_end_C": 627.3,
+   "window_out_max_C": 627.9
+  },
+  "low": {
+   "start_C": 728.2,
+   "end_C": 727.51,
+   "change_K": -0.69,
+   "within_1K_of_end_s": 4.0,
+   "drift_last_60s_K": -0.07,
+   "window_out_start_C": 607.5,
+   "window_out_end_C": 609.7,
+   "window_out_max_C": 609.9
+  },
+  "high725": {
+   "start_C": 703.51,
+   "end_C": 701.51,
+   "change_K": -2.0,
+   "within_1K_of_end_s": 84.0,
+   "drift_last_60s_K": -0.2,
+   "window_out_start_C": 589.0,
+   "window_out_end_C": 590.5,
+   "window_out_max_C": 591.1
+  }
+ },
  "switch_center": {
   "start_C": 728.1,
   "end_C": 726.5,
   "change_K": -1.6,
   "within_1K_of_end_s": 64.0,
-  "drift_last_60s_K": -0.15
+  "drift_last_60s_K": -0.15,
+  "window_out_start_C": 607.4,
+  "window_out_end_C": 609.2,
+  "window_out_max_C": 609.7
  },
  "tc_heatup_center": {
   "t_end_s": 3000.0,
@@ -205,7 +250,9 @@
   "coupon_spread_max_K": 1.7,
   "coupon_steady_C": 728.3,
   "t_within_2K_s": 2420.0,
-  "t_within_5K_s": 2360.0
+  "t_within_5K_s": 2360.0,
+  "ramp_end_s": 2184.0,
+  "t_within_2K_after_ramp_end_s": 236.0
  },
  "tc_cool_center": {
   "t_end_s": 3600.0,
@@ -383,44 +430,6 @@
     "last_MPa": 0.14
    }
   },
-  "tc_cool_center": {
-   "run": "tc_cool_center",
-   "times_s": [
-    0.0,
-    120.0,
-    300.0,
-    600.0,
-    900.0,
-    1200.0,
-    1800.0,
-    2700.0,
-    3600.0
-   ],
-   "TUBE": {
-    "peak_MPa": 2.92,
-    "at_s": 0.0,
-    "first_MPa": 2.92,
-    "last_MPa": 0.48
-   },
-   "SLED": {
-    "peak_MPa": 0.26,
-    "at_s": 300.0,
-    "first_MPa": 0.23,
-    "last_MPa": 0.1
-   },
-   "CARRIER": {
-    "peak_MPa": 0.3,
-    "at_s": 300.0,
-    "first_MPa": 0.28,
-    "last_MPa": 0.09
-   },
-   "COUPON": {
-    "peak_MPa": 0.18,
-    "at_s": 300.0,
-    "first_MPa": 0.17,
-    "last_MPa": 0.02
-   }
-  },
   "tc_heatup_center": {
    "run": "tc_heatup_center",
    "times_s": [
@@ -458,6 +467,44 @@
     "at_s": 3000.0,
     "first_MPa": 0.0,
     "last_MPa": 0.16
+   }
+  },
+  "tc_cool_center": {
+   "run": "tc_cool_center",
+   "times_s": [
+    0.0,
+    120.0,
+    300.0,
+    600.0,
+    900.0,
+    1200.0,
+    1800.0,
+    2700.0,
+    3600.0
+   ],
+   "TUBE": {
+    "peak_MPa": 2.92,
+    "at_s": 0.0,
+    "first_MPa": 2.92,
+    "last_MPa": 0.48
+   },
+   "SLED": {
+    "peak_MPa": 0.26,
+    "at_s": 300.0,
+    "first_MPa": 0.23,
+    "last_MPa": 0.1
+   },
+   "CARRIER": {
+    "peak_MPa": 0.3,
+    "at_s": 300.0,
+    "first_MPa": 0.28,
+    "last_MPa": 0.09
+   },
+   "COUPON": {
+    "peak_MPa": 0.18,
+    "at_s": 300.0,
+    "first_MPa": 0.17,
+    "last_MPa": 0.02
    }
   }
  },
@@ -671,16 +718,16 @@
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_high725.csv",
-    "switch": "tc_switch_center.csv (shifted)"
+    "switch": "tc_switch_high725.csv"
    },
-   "coupon_growth_C": 701.85,
+   "coupon_growth_C": 701.51,
    "coupon_at_reduce_start_C": 673.86,
    "transient": {
-    "height_um": 206,
+    "height_um": 205,
     "height_p16_50_84_um": [
-     133,
-     203,
-     290
+     132,
+     201,
+     288
     ]
    },
    "example": {
@@ -689,40 +736,40 @@
     "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
    },
    "instant_gas": {
-    "height_um": 216,
-    "height_p16_50_84_um": [
-     139,
-     210,
-     302
-    ]
-   },
-   "lag60": {
     "height_um": 214,
     "height_p16_50_84_um": [
      138,
      209,
-     300
+     301
     ]
    },
-   "gas_delay_cost_pct": 4.6,
-   "coupon_level_cost_pct": 17.7,
-   "coupon_shape_effect_pct": 0.9
+   "lag60": {
+    "height_um": 213,
+    "height_p16_50_84_um": [
+     137,
+     207,
+     298
+    ]
+   },
+   "gas_delay_cost_pct": 4.2,
+   "coupon_level_cost_pct": 18.1,
+   "coupon_shape_effect_pct": 0.5
   },
   "high775_w0": {
    "point": "high775",
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_high775.csv",
-    "switch": "tc_switch_center.csv (shifted)"
+    "switch": "tc_switch_high775.csv"
    },
-   "coupon_growth_C": 750.89,
+   "coupon_growth_C": 750.49,
    "coupon_at_reduce_start_C": 730.16,
    "transient": {
-    "height_um": 495,
+    "height_um": 492,
     "height_p16_50_84_um": [
-     313,
-     478,
-     728
+     311,
+     475,
+     724
     ]
    },
    "example": {
@@ -731,14 +778,6 @@
     "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
    },
    "instant_gas": {
-    "height_um": 517,
-    "height_p16_50_84_um": [
-     328,
-     479,
-     752
-    ]
-   },
-   "lag60": {
     "height_um": 514,
     "height_p16_50_84_um": [
      326,
@@ -746,25 +785,33 @@
      748
     ]
    },
+   "lag60": {
+    "height_um": 510,
+    "height_p16_50_84_um": [
+     324,
+     474,
+     743
+    ]
+   },
    "gas_delay_cost_pct": 4.3,
-   "coupon_level_cost_pct": 16.6,
-   "coupon_shape_effect_pct": 0.6
+   "coupon_level_cost_pct": 17.2,
+   "coupon_shape_effect_pct": 0.8
   },
   "low_w0": {
    "point": "low",
    "water_ppm": 0.0,
    "coupon_sources": {
     "load": "tc_load_low.csv",
-    "switch": "tc_switch_center.csv (shifted)"
+    "switch": "tc_switch_low.csv"
    },
-   "coupon_growth_C": 726.55,
+   "coupon_growth_C": 727.51,
    "coupon_at_reduce_start_C": 702.06,
    "transient": {
-    "height_um": 324,
+    "height_um": 329,
     "height_p16_50_84_um": [
-     201,
-     313,
-     472
+     203,
+     317,
+     479
     ]
    },
    "example": {
@@ -773,24 +820,24 @@
     "note": "kinetics/examples.py: PR 89's 1D coupon temperature, 60 s lag, gas as a step"
    },
    "instant_gas": {
-    "height_um": 339,
+    "height_um": 344,
     "height_p16_50_84_um": [
-     210,
-     316,
-     493
+     213,
+     320,
+     500
     ]
    },
    "lag60": {
-    "height_um": 337,
+    "height_um": 343,
     "height_p16_50_84_um": [
-     209,
-     314,
-     490
+     212,
+     319,
+     498
     ]
    },
    "gas_delay_cost_pct": 4.4,
-   "coupon_level_cost_pct": 17.4,
-   "coupon_shape_effect_pct": 0.6
+   "coupon_level_cost_pct": 15.9,
+   "coupon_shape_effect_pct": 0.3
   }
  }
 }

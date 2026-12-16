@@ -233,7 +233,15 @@ def fig_switch(run="tc_switch_center", chem="chem/out/cat_center_argon_w0.csv"):
     ok = np.abs(d["coupon_center_C"].to_numpy() - T_end) <= 1.0
     bad = np.where(~ok)[0]
     tT1 = float(d["t_s"].iloc[bad[-1] + 1]) if len(bad) else float(d["t_s"].iloc[0])
-    title = (f"After the switch, the catalyst sees steady gas within {t1:.0f}\u00a0s and the coupon cools "
+    corners = {}
+    if run == "tc_switch_center":                     # the corners' own two-way switches, drawn as context
+        for p in ("high775", "low", "high725"):
+            f = CO / f"tc_switch_{p}.csv"
+            if f.exists():
+                dc = pd.read_csv(f)
+                corners[p] = (np.concatenate([[0.0], dc["t_s"].to_numpy()]),
+                              np.concatenate([[0.0], dc["coupon_center_C"].to_numpy() - float(dc["coupon_center_C"].iloc[0])]))
+    title = (f"At the center the catalyst sees steady gas {t1:.0f}\u00a0s after the switch; the coupon cools "
              f"{abs(dT[-1]):.1f}\u00a0K")
     fig, ax = S.frame(title, "SIMULATED  |  Cantera 3.2 CRECK; preCICE: OpenFOAM v2412, CalculiX 2.20",
                       rect=(0.12, 0.555, 0.62, 0.215))
@@ -250,25 +258,35 @@ def fig_switch(run="tc_switch_center", chem="chem/out/cat_center_argon_w0.csv"):
     ax.plot([t1], [99.0], "o", color=S.DARK, ms=12, zorder=4)
     ax.text(t1 + 6, 88, f"within 1 % at {t1:.0f} s", ha="left", va="top", fontsize=S.pt(48), color=S.DARK)
     ax2 = fig.add_axes((0.12, 0.225, 0.62, 0.215))
-    ax2.text(0.0, 1.06, "Coupon center, change since the switch (K)", transform=ax2.transAxes, ha="left",
-             va="bottom", fontsize=S.pt(48), color=S.DARK)
+    ax2.text(0.0, 1.06, "Coupon center, change since the switch (K)" + ("; gray: the corners" if corners else ""),
+             transform=ax2.transAxes, ha="left", va="bottom", fontsize=S.pt(48), color=S.DARK)
     S.style_axes(ax2) if hasattr(S, "style_axes") else None
     for sp in ("top", "right"):
         ax2.spines[sp].set_visible(False)
     for sp in ("left", "bottom"):
         ax2.spines[sp].set_color(S.GRAY)
     ax2.tick_params(labelsize=S.pt(48), colors=S.GRAY, labelcolor=S.DARK)
-    ax2.plot(tt, dT, color=S.EMPH, lw=S.LW)
+    for tc, yc in corners.values():
+        ax2.plot(tc, yc, color=S.GRAY, lw=S.LW * 0.6, zorder=2)
+    ax2.plot(tt, dT, color=S.EMPH, lw=S.LW, zorder=3)
     ax2.axhline(0.0, color=S.LIGHT, lw=S.LW_REF)
     ax2.set_xlim(0, 240)
-    ax2.set_ylim(min(-2.5, float(dT.min()) - 0.5), 0.5)
+    lo = min([float(dT.min())] + [float(yc.min()) for _, yc in corners.values()])
+    ax2.set_ylim(min(-2.5, lo - 0.5), 0.5)
     ax2.set_xlabel("Seconds after the valves switch to the growth gas", fontsize=S.pt(48), color=S.DARK)
     S.end_label(ax2, 240, float(dT[-1]), f"{T_end:.1f} °C", color=S.EMPH)
+    if "low" in corners:
+        S.end_label(ax2, 240, float(corners["low"][1][-1]), "1,000\u00a0sccm, preheat", color=S.GRAY)
+    hi = [float(corners[p][1][-1]) for p in ("high725", "high775") if p in corners]
+    if hi:
+        S.end_label(ax2, 240, min(hi) - 0.12, "1,700\u00a0sccm", color=S.GRAY, va="top")
     S.save(fig, "tc_switch", [SRC(f"out/coupled/{run}.csv", "two-way switch at the center"),
-                              SRC(chem, "transient chemistry at the catalyst, center, dry")],
+                              SRC(chem, "transient chemistry at the catalyst, center, dry")]
+           + [SRC(f"out/coupled/tc_switch_{p}.csv", "two-way switch at a corner (gray)") for p in corners],
            numbers=dict(C2H4_within_1pct_s=t1, C2H4_within_5pct_s=t5, C6H6_within_5pct_s=tb5,
                         coupon_change_K=round(float(dT[-1]), 2), coupon_start_C=round(T0, 2),
-                        coupon_end_C=round(T_end, 2), coupon_within_1K_of_end_s=tT1), out=OUT)
+                        coupon_end_C=round(T_end, 2), coupon_within_1K_of_end_s=tT1,
+                        corners_change_K={p: round(float(yc[-1]), 2) for p, (_, yc) in corners.items()}), out=OUT)
 
 
 def fig_full_run(point="center", water=0):

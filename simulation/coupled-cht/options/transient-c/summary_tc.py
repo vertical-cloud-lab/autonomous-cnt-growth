@@ -8,6 +8,7 @@ deposition/, profile/ outputs). Re-run it after any run lands; the README quotes
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,8 @@ T_LOAD_C = 22.0          # the cold carrier's start temperature in every load ru
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 CO = OUT / "coupled"
+sys.path.insert(0, str(HERE))
+import cases as K  # noqa: E402
 
 
 def jload(p: Path):
@@ -131,14 +134,23 @@ def main():
                              openfoam_coupon_C=(of or {}).get("coupon_top", {}).get("center_C") if of else None,
                              pr89_1d_coupon_C=ex.get(p))
     S["steady"] = steady
-    sw = jload(CO / "tc_switch_center.json")
-    if sw:
-        S["switch_center"] = dict(start_C=round(sw["first"]["coupon_center_C"], 2),
-                                  end_C=round(sw["final"]["coupon_center_C"], 2),
-                                  change_K=round(sw["final"]["coupon_center_C"] - sw["first"]["coupon_center_C"], 2),
-                                  within_1K_of_end_s=sw["time_within_1K_of_run_end_s"],
-                                  drift_last_60s_K=round(sw["coupon_change_last_60s_K"], 2))
-    for k in ("tc_heatup_center", "tc_cool_center"):
+    for p in ("center", "high775", "low", "high725"):
+        sw = jload(CO / f"tc_switch_{p}.json")
+        if not sw:
+            continue
+        dsw = pd.read_csv(CO / f"tc_switch_{p}.csv")
+        row = dict(start_C=round(sw["first"]["coupon_center_C"], 2),
+                   end_C=round(sw["final"]["coupon_center_C"], 2),
+                   change_K=round(sw["final"]["coupon_center_C"] - sw["first"]["coupon_center_C"], 2),
+                   within_1K_of_end_s=sw["time_within_1K_of_run_end_s"],
+                   drift_last_60s_K=round(sw["coupon_change_last_60s_K"], 2),
+                   window_out_start_C=round(float(dsw["window_out_min_C"].iloc[0]), 1),
+                   window_out_end_C=round(float(dsw["window_out_min_C"].iloc[-1]), 1),
+                   window_out_max_C=round(float(dsw["window_out_min_C"].max()), 1))
+        S.setdefault("switch", {})[p] = row
+        if p == "center":
+            S["switch_center"] = row
+    for k in [f"tc_{m}_{p}" for p in ("center", "high775", "low", "high725") for m in ("heatup", "cool")]:
         f = CO / f"{k}.csv"
         if not f.exists():
             continue
@@ -151,16 +163,20 @@ def main():
                  window_dT_through_max_K=round(float(d["window_dT_through_K"].max()), 1),
                  coupon_spread_max_K=round(float(d["coupon_spread_K"].max()), 1))
         if "heatup" in k:
-            ref = jload(CO / "tc_s_pre_center.json")["final"]["coupon_center_C"]
-            r.update(coupon_steady_C=round(ref, 1), t_within_2K_s=first_settled(t, y, ref, 2.0),
-                     t_within_5K_s=first_settled(t, y, ref, 5.0))
+            pt = k.split("_", 2)[2]
+            ref = jload(CO / f"tc_s_pre_{pt}.json")["final"]["coupon_center_C"]
+            ramp_end_s = (K.POINTS[pt]["Tf_C"] - (K.T_ROOM_K - 273.15)) / 20.0 * 60.0     # 20 C/min from the room
+            t2 = first_settled(t, y, ref, 2.0)
+            r.update(coupon_steady_C=round(ref, 1), t_within_2K_s=t2, t_within_5K_s=first_settled(t, y, ref, 5.0),
+                     ramp_end_s=round(ramp_end_s, 1),
+                     t_within_2K_after_ramp_end_s=round(t2 - ramp_end_s, 1) if t2 is not None else None)
         else:
             for lim in (300.0, 100.0, 60.0):
                 below = np.where(y <= lim)[0]
                 r[f"t_coupon_below_{lim:.0f}C_s"] = float(t[below[0]]) if len(below) else None
         S[k] = r
-    S["stress"] = {k: v for k in ("tc_load_center", "tc_load_high775", "tc_load_low", "tc_load_high725",
-                                         "tc_cool_center", "tc_heatup_center")
+    S["stress"] = {k: v for k in [f"tc_{m}_{p}" for m in ("load", "heatup", "cool")
+                                  for p in ("center", "high775", "low", "high725")]
                    if (v := stress_row(k))}
     un = {}
     for f in sorted((OUT / "unload").glob("*.json")):

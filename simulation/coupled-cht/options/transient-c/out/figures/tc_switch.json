@@ -1,5 +1,5 @@
 {
- "title": "After the switch, the catalyst sees steady gas within 55 s and the coupon cools 1.6 K",
+ "title": "At the center the catalyst sees steady gas 55 s after the switch; the coupon cools 1.6 K",
  "tag": "SIMULATED  |  Cantera 3.2 CRECK; preCICE: OpenFOAM v2412, CalculiX 2.20",
  "size": "full",
  "name": "tc_switch",
@@ -15,6 +15,21 @@
    "commit": "file",
    "path": "simulation/coupled-cht/options/transient-c/chem/out/cat_center_argon_w0.csv",
    "what": "transient chemistry at the catalyst, center, dry"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_switch_high775.csv",
+   "what": "two-way switch at a corner (gray)"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_switch_low.csv",
+   "what": "two-way switch at a corner (gray)"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_switch_high725.csv",
+   "what": "two-way switch at a corner (gray)"
   }
  ],
  "numbers": {
@@ -24,13 +39,18 @@
   "coupon_change_K": -1.6,
   "coupon_start_C": 728.1,
   "coupon_end_C": 726.5,
-  "coupon_within_1K_of_end_s": 64.0
+  "coupon_within_1K_of_end_s": 64.0,
+  "corners_change_K": {
+   "high775": -2.05,
+   "low": -0.69,
+   "high725": -2.0
+  }
  },
  "notes": "",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "27efb3a",
+ "built_at_commit": "67c7733",
  "checks": "pass"
 }
