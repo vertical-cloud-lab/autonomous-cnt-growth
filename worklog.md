@@ -37,6 +37,8 @@ release notes).
     in the coarse mesh at x = 44 mm; the fine mesh and the slice give 3.8 MPa. No other section's peak moved.
   - The section barely moves the coupon (734.5 to 737.6 C at 750 C); the slots cost about 14.5 K against the
     slot-free tube (752.1 C).
+  - Across PR 89's operating window the inset windows hold the coupon 12.3 to 14.5 K below the furnace with 2.5
+    to 2.9 K across it, and vacuum plus heat stays at 4.71 to 4.77 MPa (margin 1.43).
   - No US or European stock list has rectangular or square fused quartz near 50 mm; 50 x 50 mm is made to order
     in China; polished 2 in. plates cost 25.50 to 135.00 USD.
 - **Decided (working):** vacuum (load lock pumped with the inner gate open) is a design case, and the 0.5 psig

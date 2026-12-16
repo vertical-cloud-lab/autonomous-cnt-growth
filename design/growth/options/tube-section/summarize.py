@@ -44,16 +44,24 @@ def cht_table(tag="Tf750_Q1500_r1.4_poff") -> list[str]:
 
 def corner_table(section="dflat") -> list[str]:
     L = ["| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | "
-         "Inner face, °C | Slot loss, W |", "|---|---|---|---|---|---|---|---|"]
+         "Inner face, °C | Slot loss, W | Thermal stress, MPa | Vacuum plus heat, MPa (margin on 6.8) |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for tf, q in ((725, 1700), (775, 1700), (725, 1000), (775, 1000), (750, 1500)):
         d = load(CHT / f"ts_{section}_Tf{tf}_Q{q}_r1.4_poff.json")
         if not d:
-            L.append(f"| {tf} | {q:,} | pending | | | | | |")
+            L.append(f"| {tf} | {q:,} | pending | | | | | | | |")
             continue
         c, w = d["coupon_top"], d["window"]
         fo, fi = w["camera_field_outer_C"], w["camera_field_inner_C"]
+        st = load(ST / "corners" / f"{section}_Tf{tf}_Q{q}.json") if (tf, q) != (750, 1500) else load(ST / f"{section}.json")
+        if st and "thermal+vacuum" in st["cases"]:
+            th, tv = st["cases"]["thermal"], st["cases"]["thermal+vacuum"]
+            g = tv.get("fine_mesh_max_MPa", tv["max_principal_MPa"])
+            stx = f"{th.get('fine_mesh_max_MPa', th['max_principal_MPa']):.2f} | {g:.2f} ({6.8 / g:.2f})"
+        else:
+            stx = "pending | pending"
         L.append(f"| {tf} | {q:,} | {c['center_C']:.1f} | {c['offset_from_setpoint_K']:.1f} | {c['range_K']:.2f} | "
-                 f"{fo[0]:.0f} to {fo[1]:.0f} | {fi[0]:.0f} to {fi[1]:.0f} | {d['slot_loss_W']:.1f} |")
+                 f"{fo[0]:.0f} to {fo[1]:.0f} | {fi[0]:.0f} to {fi[1]:.0f} | {d['slot_loss_W']:.1f} | {stx} |")
     return L
 
 

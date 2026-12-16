@@ -10,3 +10,5 @@ __pycache__/
 imaging/out/still_*.npz
 out/anim/
 out/anim_growth.npz
+stress/out/corners/ccx/
+stress/out/corners/*.npz

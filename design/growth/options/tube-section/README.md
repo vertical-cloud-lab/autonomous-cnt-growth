@@ -4,7 +4,8 @@ Issue 84 (Sterling's question of 2026-12-16): for in-situ imaging in option C's 
 ([`../README.md`](../README.md), PR 87), should the growth section be a rectangular or rounded-rectangle quartz
 tube instead of a round one? Branch `claude/option-c-tube-section` (PR 92, stacked on PR 87). Everything here is
 agent-proposed, and every number is simulated or a hand calculation unless a source says otherwise. Nothing was
-measured.
+measured. A 45 s clip compares the image through each section
+([YouTube, unlisted](https://www.youtube.com/watch?v=vN6aUrlIpys); `out/tube_section_clip.mp4`).
 
 ## Answer
 
@@ -190,17 +191,23 @@ place, so it already includes this offset. The window under the slot runs 25 K c
 inner face and about 100 K below the tube elsewhere in every flat-windowed case. The larger bores (3 to 5) slow
 the gas by 20 to 23 % and add 27 to 54 mL above 700 °C.
 
-The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1,000 to 1,700 sccm):
+The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1,000 to 1,700 sccm), with the
+stress of each corner's own temperatures ([`stress/run_corner_cases.py`](stress/run_corner_cases.py)):
 
 <!-- table:corners -->
-| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
-|---|---|---|---|---|---|---|---|
-| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
-| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 |
-| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 |
-| 775 | 1,000 | pending | | | | | |
-| 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 |
+| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W | Thermal stress, MPa | Vacuum plus heat, MPa (margin on 6.8) |
+|---|---|---|---|---|---|---|---|---|---|
+| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 | 2.60 | 4.71 (1.44) |
+| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 | 2.86 | 4.77 (1.43) |
+| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 | 2.61 | 4.71 (1.44) |
+| 775 | 1,000 | 761.5 | 13.5 | 2.83 | 633 to 661 | 660 to 684 | 23.8 | 2.89 | 4.77 (1.43) |
+| 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 | 2.76 | 4.73 (1.44) |
 <!-- /table:corners -->
+
+Across the window the coupon sits 12.3 to 14.5 K below the furnace, with 2.5 to 2.9 K across it. More flow cools
+it a little (1.0 to 1.6 K from 1,000 to 1,700 sccm), and the offset moves by 2.2 K over the whole window. The
+hotter furnace steepens the window's gradients, but vacuum plus heat stays between 4.71 and 4.77 MPa, a 1.43
+margin at the hot corners.
 
 ## Stress
 
@@ -382,6 +389,10 @@ Next steps, if DEC-390 is accepted:
   straight-ray integral and no turbulence. The time-varying part is not modeled.
 - Drawn flats were modeled with a quadratic thickness bow of 2, 10 or 25 µm. No vendor publishes the real
   figure.
+- The stress models are linear elastic, with the CHT's steady temperatures. The fused joints are modeled as one
+  piece of glass, with no residual stress from fusing or annealing. The 3D meshes coarsen past |x| = 40 mm, and
+  the rectangle's 0.5 mm radii are resolved only in the plane-strain slice, which leaves out the stiffening from
+  the tube's ends (so it errs high).
 
 ## Files
 
@@ -391,10 +402,10 @@ Next steps, if DEC-390 is accepted:
 | [`imaging/frames.py`](imaging/frames.py), [`imaging/run_frames.sh`](imaging/run_frames.sh), [`imaging/run_frames_s2.sh`](imaging/run_frames_s2.sh), [`imaging/run_tilt.sh`](imaging/run_tilt.sh) | simulated frames and heights (`out/frames_f8_fill.json`, `out/frames_f8_bl0.5deg.json`, `out/frames_f8_bl0.5deg_tilt*.json`) |
 | [`imaging/endon.py`](imaging/endon.py) | end-on gas shift (`out/endon.json`; the slotted tube's in `out/endon_round_slots.json`) |
 | [`cht/ts_mesh.py`](cht/ts_mesh.py), [`cht/ts_case.py`](cht/ts_case.py), [`cht/queue1.sh`](cht/queue1.sh), [`cht/queue2.sh`](cht/queue2.sh) | meshes and CHT cases (`cht/out/`) |
-| [`stress/ts_stress.py`](stress/ts_stress.py), [`stress/hand_checks.py`](stress/hand_checks.py) | CalculiX and hand checks (`stress/out/`) |
+| [`stress/ts_stress.py`](stress/ts_stress.py), [`stress/run_corner_cases.py`](stress/run_corner_cases.py), [`stress/corner_slice.py`](stress/corner_slice.py), [`stress/hand_checks.py`](stress/hand_checks.py) | CalculiX in 3D (center case and the operating window's corners), the rectangle's corners in a plane-strain slice, and hand checks (`stress/out/`) |
 | [`sourcing/`](sourcing/) | vendors, sizes, tolerances, prices and lead times |
 | [`figures.py`](figures.py), [`summarize.py`](summarize.py) | figures (`out/`) and the tables in this file |
-| [`render_section.py`](render_section.py), [`clip.py`](clip.py) | the CAD render of the window flats and the comparison clip (`out/`) |
+| [`render_section.py`](render_section.py), [`clip.py`](clip.py) | the CAD render of the window flats and the comparison clip (`out/tube_section_clip.mp4`, [YouTube, unlisted](https://www.youtube.com/watch?v=vN6aUrlIpys)) |
 
 Rerun: `bash cht/queue1.sh`, `bash stress/queue_stress.sh`, `bash imaging/run_frames.sh`,
 `python imaging/analyze.py --round-window cht/out/ts_round_slots_Tf750_Q1500_r1.4_poff_window.npz`,

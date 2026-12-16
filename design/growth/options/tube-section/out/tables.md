@@ -10,13 +10,13 @@
 <!-- /table:cht -->
 
 <!-- table:corners -->
-| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
-|---|---|---|---|---|---|---|---|
-| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 |
-| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 |
-| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 |
-| 775 | 1,000 | pending | | | | | |
-| 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 |
+| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W | Thermal stress, MPa | Vacuum plus heat, MPa (margin on 6.8) |
+|---|---|---|---|---|---|---|---|---|---|
+| 725 | 1,700 | 711.1 | 13.9 | 2.78 | 596 to 621 | 618 to 640 | 20.1 | 2.60 | 4.71 (1.44) |
+| 775 | 1,700 | 760.5 | 14.5 | 2.92 | 633 to 660 | 659 to 683 | 23.7 | 2.86 | 4.77 (1.43) |
+| 725 | 1,000 | 712.7 | 12.3 | 2.47 | 597 to 622 | 619 to 641 | 20.1 | 2.61 | 4.71 (1.44) |
+| 775 | 1,000 | 761.5 | 13.5 | 2.83 | 633 to 661 | 660 to 684 | 23.8 | 2.89 | 4.77 (1.43) |
+| 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 | 2.76 | 4.73 (1.44) |
 <!-- /table:corners -->
 
 <!-- table:stress -->
