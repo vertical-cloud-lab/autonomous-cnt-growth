@@ -38,6 +38,13 @@ release notes).
   - added a twelfth question card for Rob (bf10cd0) and a summary in `docs/overview.md` (9fc0c37);
   - restored the CRLF line endings that edits from both runs had stripped from this file and from two rows of
     `decisions/decisions.csv` (23e5afb).
+  - made the growth BOM check pass again (fe9b805). The first attempt had put the option lines' part names in
+    `cad_part`, which `bom_check.py` matches against the growth cell's own model. They are now in each line's
+    notes.
+- **Checked:** `check_all.py` on fe9b805: 54 checks pass. Four fail, and each fails the same way on `claude/video-v3`:
+  - the growth assembly's step 3, where the DAQ screws hit the DAQ (re-run on the base, same three failures);
+  - three stale provenance manifests (`design/integrated/out`, `operations/out`, `proposal/strategy/out`).
+  The control tests were skipped, because the CAD venv has no pytest.
 - **Found:** all simulated on the coarse mesh, unmeasured
   ([`simulation/coupled-cht/options/`](simulation/coupled-cht/options/README.md)):
   - Spread across a 15 mm coupon: 1.9 K in C (737.7 C at a 750 C furnace), 12.1 K in today's cell and 33.6 K in B
