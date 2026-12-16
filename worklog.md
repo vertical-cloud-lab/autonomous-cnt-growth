@@ -26,7 +26,8 @@ release notes).
   - The failure-modes check (37ec486) and the outreach drafts (41ca1f0).
   - The dry-carrier fix in `control/cntctl/water.py` (18a4558).
   - Figures (f8fab3d), and the README and sources (e8634af).
-  - CAD and the clip by a forked agent.
+  - CAD of both ends by a forked agent (98c7a25): 56 parts, 17 checks pass, three stills, a 21 s clip uploaded
+    unlisted (https://www.youtube.com/watch?v=1rGPJ8oXWwk); GE19 (bubbler clamp, to source) from its BOM gaps.
 - **Found:**
   - At 1,000 to 1,700 sccm the tube sits at 1.15 to 1.29 kPa gauge. The arrestor and the check valve's 0.70 kPa
     crack set most of it (sizing S2).
@@ -37,6 +38,8 @@ release notes).
   - Instrument-air loss stops the purge (V6 is normally closed).
   - MTI cautions against more than 200 sccm through its quartz tubes.
   - The first water model treated the MFC's flow as wet; fixed (+1.4 %).
+  - The cross's bottom face is 49 mm above the deck, so the main outlet takes the rear port and the pump valve
+    the bottom one, through a cutout in option C's deck plate (CAD).
 - **Decided (working):**
   - Dilution, not burn-off.
   - Open ends with an air gap at the collar.
