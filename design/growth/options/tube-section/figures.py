@@ -103,20 +103,20 @@ def stress():
     keys = [k for k, _ in SECTIONS if k in res]
     worst = max(keys, key=lambda k: res[k]["tv"] or res[k]["vac"])
     n_over = sum((res[k]["tv"] or res[k]["vac"]) > 6.8 for k in keys)
-    title = ("Under vacuum at 750 °C, the 44 mm flats pass fused quartz's 6.8 MPa design tension" if n_over else
-             "Every section stays under fused quartz's 6.8 MPa design tension")
+    title = ("Under vacuum at 750 °C, walls with 44 mm flats exceed fused quartz's 6.8 MPa design tension"
+             if n_over else "Every section stays under fused quartz's 6.8 MPa design tension")
     fig = frame(title, "SIMULATED", "CalculiX with the CHT temperatures")
     ax = fig.add_axes([0.40, 0.19, 0.52, 0.52])
     y = np.arange(len(keys))[::-1]
     for yi, k in zip(y, keys):
         v = res[k]["tv"] if res[k]["tv"] is not None else res[k]["vac"]
         over = v > 6.8
-        ax.barh(yi, v, height=0.6, color=ACCENT if over else LIGHT)
-        ax.text(v + 0.25, yi, f"{v:.1f} MPa", va="center", ha="left", fontsize=TEXT, color=ACCENT if over else DARK)
+        ax.barh(yi, v, height=0.6, color=ACCENT if over else LIGHT, zorder=1)
+        ax.text(v - 0.2, yi, f"{v:.1f} MPa", va="center", ha="right", fontsize=TEXT, color="white" if over else DARK)
         ax.text(-0.015, yi, res[k]["label"], transform=ax.get_yaxis_transform(), ha="right", va="center",
                 fontsize=TEXT, color=DARK)
-    ax.axvline(6.8, color=DARK, lw=2, ls=(0, (6, 4)))
-    ax.text(6.95, y.max() + 0.55, "6.8 MPa design limit", fontsize=TEXT, color=DARK, va="bottom")
+    ax.axvline(6.8, color=DARK, lw=2, ls=(0, (6, 4)), zorder=0.5)
+    ax.text(6.65, y.max() + 0.55, "6.8 MPa design limit", fontsize=TEXT, color=DARK, va="bottom", ha="right")
     vmax = max((res[k]["tv"] or res[k]["vac"]) for k in keys)
     ax.set_xlim(0, max(10, vmax * 1.3))
     ax.set_ylim(-0.6, len(keys) - 0.1)
@@ -192,12 +192,12 @@ def plot_frames():
     d = np.load(OUT / "frames_crops.npz")
     x, z = d["x"], d["z"]
     fr = json.loads((HERE / "imaging" / "out" / "frames_f8_bl0.5deg.json").read_text())["walls"]
-    panels = [("S1_round", "1  round tube"), ("S2_dflat_polished", "2  inset polished windows"),
-              ("flat_drawn_10um", "3, 4  flats as drawn"), ("endon", "6  end-on, through 250 mm of hot gas")]
+    panels = [("S1_round", "1  round"), ("S2_dflat_polished", "2  inset windows"),
+              ("flat_drawn_10um", "3, 4  drawn flats"), ("endon", "6  end-on")]
     fig = frame("The round wall moves the forest's edge with its shape; flat windows do not",
-                "SIMULATED", "3 mm forest, f/8, 0.5° backlight; color: tall side front, gray: tall side back")
+                "SIMULATED", "3 mm forest, f/8, 0.5° backlight, in-situ edge finder")
     for i, (k, lab) in enumerate(panels):
-        ax = fig.add_axes([0.04 + (i % 2) * 0.48, 0.12 + (1 - i // 2) * 0.37, 0.44, 0.27])
+        ax = fig.add_axes([0.04 + (i % 2) * 0.48, 0.11 + (1 - i // 2) * 0.355, 0.44, 0.25])
         img = d[f"crop_{k}_front"].astype(float)
         ax.imshow(img, cmap="gray", extent=[x[0], x[-1], z[-1], z[0]], aspect="auto", vmin=0, vmax=img.max())
         ef, eb = d[f"edge_{k}_front"], d[f"edge_{k}_back"]
@@ -206,15 +206,89 @@ def plot_frames():
         ax.plot(x[m], eb[m], color=LIGHT, lw=3, ls=(0, (4, 3)))
         if k in fr:
             v = fr[k]["front_minus_back_um"]
-            txt = f"{lab}: {abs(v):.0f} µm apart" if abs(v) >= 1 else f"{lab}: under 1 µm apart"
+            txt = f"{lab}: {abs(v):.0f} µm apart" if abs(v) >= 1 else f"{lab}: under 1 µm"
         else:
-            txt = f"{lab}: edge moved {abs(float(d['shift_top'])) * 1e3:.0f} µm by the gas"
+            txt = f"{lab}: gas moves it {abs(float(d['shift_top'])) * 1e3:.0f} µm"
         ax.set_title(txt, fontsize=TEXT, color=DARK, loc="left")
+        if i == 0:
+            ax.text(x[4], float(np.nanmedian(ef[m])) + 0.035, "tall side front", color=ACCENT, fontsize=TEXT,
+                    va="bottom", ha="left")
+            ax.text(x[4], float(np.nanmedian(eb[m])) - 0.04, "tall side back", color=LIGHT, fontsize=TEXT,
+                    va="top", ha="left")
+        if k == "endon":   # where the edge would be without the hot gas's shift
+            st = float(d["shift_top"])
+            ax.plot(x[m], ef[m] + st, color="white", lw=3, ls=(0, (1, 2)))
+            ax.text(x[4], float(np.nanmedian(ef[m])) + st - 0.03, "without the gas", color="white", fontsize=TEXT,
+                    va="top", ha="left")
+        if i == 3:
+            x0 = x[0] + 1.90
+            y0 = z[-1] + 0.08
+            ax.plot([x0, x0 + 0.5], [y0, y0], color="white", lw=6)
+            ax.text(x0 + 0.25, y0 + 0.03, "0.5 mm", color="white", fontsize=TEXT, ha="center", va="bottom")
         ax.set_xticks([])
         ax.set_yticks([])
         for s in ax.spines.values():
             s.set_visible(False)
     fig.savefig(OUT / "fig_frames.png")
+    plt.close(fig)
+
+
+def _rounded_square(half: float, r: float, n: int = 24):
+    """Outline (y, z) of a square of half-width `half` with corner radius r."""
+    c = half - r
+    pts = []
+    for cy, cz, a0 in ((c, c, 0), (-c, c, 90), (-c, -c, 180), (c, -c, 270)):
+        t = np.radians(np.linspace(a0, a0 + 90, n))
+        pts.append(np.column_stack([cy + r * np.cos(t), cz + r * np.sin(t)]))
+    P = np.vstack(pts)
+    return np.vstack([P, P[:1]])
+
+
+def _circle(R: float, ycut: float | None = None, n: int = 361):
+    t = np.radians(np.linspace(0, 360, n))
+    y, z = R * np.cos(t), R * np.sin(t)
+    if ycut is not None:
+        y = np.clip(y, -ycut, ycut)
+    return np.column_stack([y, z])
+
+
+def sections():
+    """The six cross-sections at the coupon (geometry of cht/ts_mesh.py and ../cad/model_c.py), with the coupon,
+    the sled's outline and the camera's light path."""
+    from matplotlib.patches import Polygon, Rectangle
+    shapes = [("1  round", _circle(25), _circle(22), False),
+              ("2  inset windows", _circle(25, 22.5), _circle(22, 19.5), True),
+              ("3  rectangle", _rounded_square(25, 3.5), _rounded_square(22, 0.5), False),
+              ("4  rounded rectangle", _rounded_square(25, 12), _rounded_square(22, 9), False),
+              ("5  square (PR 87)", _rounded_square(25, 0.01), _rounded_square(22, 0.01), False),
+              ("6  end-on (along the axis)", _circle(25), _circle(22), False)]
+    fig = frame("Sections 2 to 5 give the camera flat glass; the round tube does not", "RENDER",
+                "sections at the coupon, from the CAD and meshes")
+    for i, (lab, outer, inner, emph) in enumerate(shapes):
+        ax = fig.add_axes([0.03 + (i % 3) * 0.325, 0.10 + (1 - i // 3) * 0.345, 0.29, 0.25])
+        if i < 5:
+            ax.add_patch(Rectangle((-55, -9.33), 110, 10.66, color="#F2C49B", alpha=0.6, lw=0, zorder=0))
+        ax.add_patch(Polygon(outer, closed=True, facecolor=ACCENT if emph else "#CFD8DC", edgecolor=DARK, lw=2,
+                             zorder=1))
+        ax.add_patch(Polygon(inner, closed=True, facecolor="white", edgecolor=DARK, lw=2, zorder=2))
+        if i < 5:
+            ax.add_patch(Rectangle((-55, -9.33), 110, 10.66, color="#F2C49B", alpha=0.35, lw=0, zorder=3))
+        ax.add_patch(Rectangle((-7.5, -6.3), 15, 0.5, color=DARK, zorder=4))            # coupon
+        ax.add_patch(Polygon([(-14.6, -6.3), (14.6, -6.3), (14.6, -14), (4, -21.6), (-4, -21.6), (-14.6, -14)],
+                             closed=True, facecolor="#9E9E9E", edgecolor="none", zorder=4))   # sled (outline)
+        if i == 5:
+            ax.plot([0], [-4], marker="o", ms=26, mfc="none", mec=ACCENT, mew=4, zorder=5)
+            ax.plot([0], [-4], marker="x", ms=18, mec=ACCENT, mew=4, zorder=5)
+        ax.set_xlim(-55, 55)
+        ax.set_ylim(-29, 29)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(lab, fontsize=TEXT, color=ACCENT if emph else DARK, loc="center")
+        if i == 0:
+            ax.text(-55, 2.2, "light\npath", fontsize=TEXT, color="#B5651D", ha="left", va="bottom", linespacing=1.0)
+            ax.text(0, -12.5, "sled", fontsize=TEXT, color="white", ha="center", va="center", zorder=6)
+
+    fig.savefig(OUT / "fig_sections.png")
     plt.close(fig)
 
 
@@ -229,3 +303,5 @@ if __name__ == "__main__":
         frames()
     if what == "plot_frames":
         plot_frames()
+    if what in ("sections", "all"):
+        sections()

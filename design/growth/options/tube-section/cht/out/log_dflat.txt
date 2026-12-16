@@ -1,0 +1,61 @@
+{
+ "coupon_top": {
+  "center_C": 736.4,
+  "min_C": 734.0,
+  "max_C": 736.7,
+  "range_K": 2.73,
+  "offset_from_setpoint_K": 13.6
+ },
+ "window": {
+  "slot_face": {
+   "min_C": 614.7,
+   "max_C": 690.2,
+   "mean_C": 641.9,
+   "area_mm2": 774.6
+  },
+  "slot_center": {
+   "outer_C": 615.6,
+   "inner_C": 638.9,
+   "through_thickness_K": 23.4
+  },
+  "camera_field_outer_C": [
+   614.7,
+   640.8
+  ],
+  "camera_field_inner_C": [
+   638.9,
+   661.9
+  ],
+  "near_window_outer_C": [
+   614.7,
+   743.1
+  ]
+ },
+ "gas": {
+  "volume_L": 0.7333,
+  "volume_above_700C_L": 0.2512,
+  "time_above_700C_s_upstream_of_coupon": 0.959,
+  "residence_s_growth_zone": 10.849,
+  "mean_C_at_coupon_x": 720.5,
+  "cross_section_mm2_at_coupon": 1251.4,
+  "mean_axial_speed_mm_s_at_coupon": 72.78,
+  "max_speed_mm_s_at_coupon": 183.81,
+  "just_above_coupon_C": 735.5
+ },
+ "slot_loss_W": 21.88,
+ "convergence": {
+  "iteration": 3000.0,
+  "coupon_change_last_200_it_K": [
+   -0.093,
+   -0.083,
+   -0.096,
+   -0.086
+  ]
+ },
+ "timing_s": {
+  "setup_s": 2.3,
+  "solve_s": 700.8,
+  "returncode": 0,
+  "total": 705.3
+ }
+}

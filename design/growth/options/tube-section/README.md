@@ -2,25 +2,308 @@
 
 Issue 84 (Sterling's question of 2026-12-16): for in-situ imaging in option C's hot-wall tube
 ([`../README.md`](../README.md), PR 87), should the growth section be a rectangular or rounded-rectangle quartz
-tube instead of a round one? Work in progress on branch `claude/option-c-tube-section`; everything here is
-agent-proposed and simulated unless a source says otherwise.
+tube instead of a round one? Branch `claude/option-c-tube-section` (PR 92, stacked on PR 87). Everything here is
+agent-proposed, and every number is simulated or a hand calculation unless a source says otherwise. Nothing was
+measured.
 
-## The six sections compared
+## Answer
 
-| | Section | What it is |
-|---|---|---|
-| 1 | Round, external imaging | the 50 x 44 mm round tube, imaged through its curved wall at the furnace slots |
-| 2 | Round with inset flat windows | flat polished plates fused into the round wall at the two slots only |
-| 3 | Fully rectangular | rectangular fused-quartz tubing (sharp corners) through the growth furnace, round ends fused on |
-| 4 | Rounded rectangle | rounded-rectangle tubing or a section with large corner radii, round ends fused on |
-| 5 | Square section fused in (PR 87 as drawn) | 50 x 50 mm, 3 mm wall, 70 mm long, closed at each end by a wall with the round bore through it |
-| 6 | End-on | camera along the tube's axis through an end window (Robofurnace's way) |
+**Use flat, polished windows where the camera and backlight cross the wall, but keep the tube round.** The
+proposed section (2 below, agent-proposed DEC-380) is a round 50/44 mm fused-quartz tube with a 3 mm polished
+plate set into each side over 40 mm at the growth zone. Each plate is inset 2.5 mm, so the tube stays inside its
+50 mm OD and its floor stays round.
+
+- **Imaging.** A round wall is a weak cylindrical lens. Through it, an in-focus edge blurs to 23.8 µm, against
+  11.2 µm through a polished flat, and the measured forest height depends on the forest's shape (below). Any
+  polished flat removes that.
+- **Why not fully rectangular or rounded-rectangle tubing.** It brings no imaging gain over an inset window, and
+  nobody in the US or Europe stocks it near 50 mm. A rectangle's 44 mm flats exceed fused quartz's 6.8 MPa design
+  tension under vacuum (10.9 MPa by hand). The rounded rectangle passes vacuum with a 1.49 margin but needs
+  rectangle-to-round transitions, and its flat floor puts a 0.37 mm step in the sled's path.
+- **Why not PR 87's square section.** It has the same 44 mm flats and closing end walls, and its corners stand
+  outside the tube.
+- **The end-on view needs no window in the hot zone,** but hot gas moves its image by 41 to 138 µm, and that shift
+  changes with flow and temperature. It also needs a working distance over 750 mm past the load lock or the
+  preheater.
+
+The CAD in [`../cad/model_c.py`](../cad/model_c.py) now has the window flats, and all 17 model checks and the robot
+hand-off check pass. The growth BOM is changed (GC03, new GC30), with requirements REQ-380 and REQ-381 and risks
+RISK-380 and RISK-381. A quote request for a glassblower is drafted for Sterling
+([`outreach/growth/quartz-window-tube-rfq.txt`](../../../../outreach/growth/quartz-window-tube-rfq.txt), not sent).
+
+**A finding that matters whichever section is chosen.** The camera looks through the full 13 mm depth of the
+catalyst square. At f/8 that depth blurs the forest's top edge to 145 to 235 µm (10–90 %) when the backlight
+fills the lens's acceptance. Heights still come out to about 1 µm (1σ), because the edge finder locates the
+middle of a wide, stable edge. That wide edge also averages out most of the round wall's lens error: only
+-2.2 µm per mm of height and 1 µm between front-tall and back-tall forests. Sharpening the edge takes a
+narrower (telecentric) backlight, about 0.5°. With that backlight the round wall's error comes back in full:
+39 µm between front-tall and back-tall 3 mm forests, against the 20 µm target. Flat windows keep both options
+open. The backlight's divergence (C3) is not published, so measuring it is part of POC-IS-01 (RISK-381).
+
+![front-tall vs back-tall](out/fig_imaging_front_back.png)
+
+## The six sections
+
+| | Section | What it is | Simulated as |
+|---|---|---|---|
+| 1 | Round, external imaging | the 50 x 44 mm round tube, imaged through its curved wall at the furnace's slots | `round_slots` |
+| 2 | Round with inset windows | a polished 3 mm flat plate in each side over x = ±20 mm, faces 19.5 and 22.5 mm from the axis | `dflat` |
+| 3 | Fully rectangular | 50 x 50 mm tubing, 3 mm wall, sharp corners (3.5 mm outer radius), through the growth furnace | `rect` |
+| 4 | Rounded rectangle | 50 x 50 mm tubing, 3 mm wall, 12 mm outer corner radius (26 mm flats) | `rrect` |
+| 5 | Square section fused in (PR 87) | 50 x 50 x 3 mm, 70 mm long, closed at each end by a wall with the round bore through it | `sq_fused` |
+| 6 | End-on | the camera along the tube's axis through a window at one end (Robofurnace's way) | `round_noslot` gas field |
 
 The camera looks along y and measures height along z. A round tube's wall curves in exactly that plane, so it
-acts as a lens on the height axis, while a flat wall does not.
+acts as a lens on the height axis. A flat wall does not.
 
-## Plan
+## Comparison
 
-Imaging (ray trace), heat flow (the coupled model at PR 89's operating window), stress (CalculiX), sealing,
-the load lock and robot, fouling, sourcing, then a recommendation with CAD, BOM delta, risks, requirements and a
-proposed decision. Results follow as they land.
+| | Imaging (f/8, 3 mm forest) | Coupon at 750 °C, 1,500 sccm | Stress, vacuum plus heat | Sealing | Load lock and sled | Fouling | Sourcing | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1 round | in-focus edge 23.4 µm; 39 µm front vs back with a 0.5° backlight, 1 µm with a flooding one | 737.6 °C, 2.5 K spread | 2.4 MPa (slot cold spot); vacuum only compresses | KF50 couplings as today; no joints in the hot zone | round floor | curved wall, burns out evenly | stock (MTI, 179 USD for 1,000 mm) | fails the 20 µm target for in-focus detail and with a sharp backlight |
+| 2 inset windows | 11.2 µm; 0.1 µm front vs back; -1.0 µm/mm scale | 736.4 °C, 2.7 K spread | 4.7 MPa (margin 1.44); the window joints carry 4.0 MPa under vacuum | KF50 couplings as today; two fused quartz-to-quartz window joints, annealed | round floor; bore ±19.5 mm wide at the windows, sled ±14.6 mm | flats at the cold spot; slot plug during bakes | custom glassblowing (RFQ drafted); polished blanks 27.72 USD | **proposed** |
+| 3 rectangular | as 5 if polished; as drawn, -9.4 µm/mm per 10 µm of thickness bow | as 4 (pending) | 44 mm flats: 10.9 MPa by hand, over 6.8 MPa | rectangle-to-round transitions, or custom flanges | flat floor: 0.37 mm step | dead corners | made to order in China only (TOQUARTZ 50 x 50, ±0.5 mm, 4–6 weeks, no price) | fails vacuum at 3 mm |
+| 4 rounded rectangle | as 3 | 734.5 °C, 2.3 K | 4.6 MPa (margin 1.49) | transitions to round ends, custom | flat floor: 0.37 mm step | corners R9 inside | custom only (TGP, SCHOTT), no price | works, but costs more and fits worse than 2 |
+| 5 square (PR 87) | 11.2 µm if polished | 737.0 °C, 2.1 K | 7.8 MPa at the corners (margin 0.87) | closing end walls: sharp inside corners, 4 seams | 0.37 mm step at the end walls | dead corners | custom glassblowing | fails vacuum at 3 mm; 5 mm walls would pass but push the corners further out |
+| 6 end-on | gas moves the edge 41 to 138 µm, the height 4 to 15 µm | no slots: no cold spot | round tube only | end viewport at room temperature (O-ring) | the transfer arm holds the downstream axis | cold end window collects tar | stock viewport; long-WD lens not in the BOM | baseline only |
+
+## Imaging
+
+**Model.** [`imaging/optics.py`](imaging/optics.py) traces rays backward from the camera through the camera-side
+wall into the gas. It uses fused silica's index at 470 nm (Malitson's Sellmeier, n = 1.46415 at 20 °C) with its
+rise with temperature from Waxler and Cleek (1973, Table 7; extrapolated above 650 °C at 1.46e-5 per K), giving
+n = 1.4735 at 744 °C. Inside the glass the rays bend through the temperature field from the CHT runs, where the
+slot's cold spot is 25 K colder at the outer face than the inner. Lens and camera: Edmund 62-932 bi-telecentric
+lens (0.5X, object NA 0.031 at f/8) and Alvium 1800 U-319m (6.9 µm per pixel at the coupon, 14.2 x 10.65 mm
+field).
+
+**What hot quartz costs.** The index rises 0.0094 from room temperature to 744 °C. Through a 3 mm flat that
+moves the focus 0.96 mm, which is fixed and is set once. The cold spot under the slot makes a weak index
+gradient that changes the height scale by -1.3 to -1.6 µm per mm. That error is linear and is removed by
+calibrating against a step gauge at temperature. Glow through the 470/10 filter at 750 °C is about 1e-7 of the
+backlight.
+
+**Thin-ray analysis** ([`imaging/analyze.py`](imaging/analyze.py)): blur at the focus plane, and where each depth
+of the coupon lands in the image (the chief ray):
+
+<!-- table:chief -->
+| Wall (f/8 unless noted) | Focus moves, mm | Edge of an in-focus object, 10–90 %, µm | Chief-ray smear of the coupon top over 13 mm of depth, µm | Thin-ray height bias at 1 / 3 / 6 mm, µm | Distortion after a line fit, µm |
+|---|---|---|---|---|---|
+| round wall, 744 °C | 0.47 | 23.8 | 142 | -14 / -39 / -69 | 0.6 |
+| round wall with the slot cold spot | 0.48 | 23.4 | 143 | -16 / -44 / -77 | 1.4 |
+| flat polished, 744 °C | 0.96 | 11.2 | 0 | 0 / 0 / 0 | 0.0 |
+| flat polished with the cold spot | 0.99 | 11.2 | 1 | -1 / -4 / -8 | 1.7 |
+| flat as drawn, 2 µm bow | 1.01 | 11.3 | 3 | -3 / -9 / -16 | 1.7 |
+| flat as drawn, 10 µm bow | 1.08 | 12.0 | 9 | -11 / -29 / -50 | 1.6 |
+| flat as drawn, 25 µm bow | 1.23 | 15.3 | 20 | -25 / -66 / -112 | 1.6 |
+| round wall, f/10 | 0.47 | 21.5 | 142 | -14 / -39 / -69 | 0.6 |
+| flat polished, f/10 | 0.96 | 13.3 | 0 | 0 / 0 / 0 | 0.0 |
+<!-- /table:chief -->
+
+**Simulated frames** ([`imaging/frames.py`](imaging/frames.py)). Each pixel's bundle of 300 or 1,200 rays is traced
+through the near wall, past a 13 mm square forest with a rough top (3 µm) and the 15 mm coupon, then through the
+far wall to a backlight of given divergence. Diffraction, the pixel, shot and read noise, 1 µm of shimmer and
+1 µm of vibration are added. The in-situ height code's edge finder
+([`design/in-situ/analysis/height_from_image.py`](../../../in-situ/analysis/height_from_image.py)) then reads the
+forest height against the bare coupon border in the same frame:
+
+<!-- table:frames -->
+| Wall | Backlight | Edge width 10–90 %, forest / coupon, µm | Height noise (1σ, 8 frames), µm | Scale error, µm per mm of height | Front-tall minus back-tall, µm | Offset at zero height, µm |
+|---|---|---|---|---|---|---|
+| 1 round wall (slot cold spot) | fills the lens | 166 / 235 | 1.0 | -2.2 | -1.0 | -15.4 |
+| 1 round wall (slot cold spot) | 0.5° half-angle | 69 / 83 | 0.8 | -7.8 | 39.3 | -14.8 |
+| 2 inset polished windows | fills the lens | 145 / 172 | 0.9 | -1.1 | 0.4 | -12.6 |
+| 2 inset polished windows | 0.5° half-angle | 41 / 48 | 0.7 | -1.0 | -0.1 | -3.7 |
+| 3, 4 flats as drawn, 10 µm thickness bow | fills the lens | 145 / 166 | 0.5 | -9.2 | 0.1 | -13.0 |
+| 3, 4 flats as drawn, 10 µm thickness bow | 0.5° half-angle | 41 / 48 | 0.9 | -9.4 | 0.3 | -3.2 |
+| 5 polished square flats (and 3, 4 if polished) | fills the lens | 145 / 172 | 0.7 | -1.5 | 0.0 | -12.6 |
+| 5 polished square flats (and 3, 4 if polished) | 0.5° half-angle | 48 / 48 | 1.2 | -1.6 | 0.1 | -3.2 |
+<!-- /table:frames -->
+
+![frames](out/fig_frames.png)
+
+**End-on** ([`imaging/endon.py`](imaging/endon.py)): the index gradient of the hot gas integrated along the axis,
+from the CHT gas field. The shift is static in this steady model. Any change in flow or temperature moves it, so
+a fixed calibration drifts:
+
+<!-- table:endon -->
+Gas field: `ts_round_slots_Tf750_Q1500_r1.4_poff`.
+
+| Camera at | Edge shift at the coupon top, µm | Height error at 1 / 3 / 6 mm, µm | Shift range over the field, µm | Share from 100 to 250 mm from the coupon, µm |
+|---|---|---|---|---|
+| downstream end (+x) | -41 | -0.9 / -4.0 / -3.5 | 7 | -41 |
+| upstream end (-x) | -138 | -0.4 / 6.0 / 14.6 | 45 | -136 |
+<!-- /table:endon -->
+
+## Heat transfer and gas flow
+
+The coupled model ([`simulation/coupled-cht/options/`](../../../../simulation/coupled-cht/options/), OpenFOAM v2412 and
+fvDOM radiation, coarse meshes) on each section's mesh ([`cht/ts_mesh.py`](cht/ts_mesh.py),
+[`cht/ts_case.py`](cht/ts_case.py)). All cases use PR 89's window center: growth furnace 750 °C, 1,500 sccm at
+recipe A's ratio (875 C₂H₄, 625 H₂), preheat off, 3,000 iterations.
+
+<!-- table:cht -->
+| Section | Coupon center, °C | Spread over the coupon, K | Slot loss, W | Camera field, outer face, °C | Inner face, °C | Gas cross-section at the coupon, mm² | Mean gas speed, mm/s | Gas residence in the growth zone, s | Gas above 700 °C, mL | Last 200 iterations, K |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 round tube (slots only) | 737.6 | 2.46 | 22.1 | 610 to 640 | 634 to 673 | 1323 | 69 | 10.9 | 253 | 0.10 |
+| 2 round tube, inset polished windows | 736.4 | 2.73 | 21.9 | 615 to 641 | 639 to 662 | 1251 | 73 | 10.8 | 251 | 0.10 |
+| 3 rectangular, sharp corners | pending | | | | | | | | | |
+| 4 rounded rectangle (R12) | 734.5 | 2.27 | 21.6 | 613 to 640 | 637 to 663 | 1654 | 55 | 13.3 | 296 | 0.14 |
+| 5 square section fused in (PR 87) | 737.0 | 2.12 | 21.8 | 615 to 645 | 639 to 666 | 1745 | 53 | 11.2 | 280 | 0.08 |
+| round tube, no slots (end-on view's gas) | pending | | | | | | | | | |
+<!-- /table:cht -->
+
+The section barely changes the coupon. It sits 12 to 16 K below the furnace and stays within 2.5 K across
+14 mm in every case. The window under the slot runs 25 K cooler on its outer face than its inner face and about
+100 K below the tube elsewhere in every flat-windowed case. The larger rectangular bores slow the gas by 20 % and
+add 17 to 43 mL above 700 °C.
+
+The proposed section at the operating window's corners (PR 89: 725 to 775 °C, 1,000 to 1,700 sccm):
+
+<!-- table:corners -->
+| Furnace, °C | Flow, sccm | Coupon center, °C | Below set point, K | Spread, K | Camera field outer face, °C | Inner face, °C | Slot loss, W |
+|---|---|---|---|---|---|---|---|
+| 725 | 1,700 | pending | | | | | |
+| 775 | 1,700 | pending | | | | | |
+| 725 | 1,000 | pending | | | | | |
+| 775 | 1,000 | pending | | | | | |
+| 750 | 1,500 | 736.4 | 13.6 | 2.73 | 615 to 641 | 639 to 662 | 21.9 |
+<!-- /table:corners -->
+
+## Stress
+
+CalculiX ([`stress/ts_stress.py`](stress/ts_stress.py)) uses a half model (y ≥ 0) with C3D10 elements and the CHT
+tube temperatures mapped in. Load cases: 1 atm outside (vacuum inside), 1 bar inside, the steady thermal field,
+and the two together. Allowables: 6.8 MPa design tension (GE and Momentive: 1,000 psi) and 48 MPa short-term
+strength. Maxima within 15 mm of the model's cut ends are end effects of the supports.
+
+<!-- table:stress -->
+| Section | Vacuum: largest tension, MPa (where) | Vacuum, camera field, MPa | 1 bar inside, camera field, MPa | Thermal (slot cold spot), MPa | Vacuum plus heat, MPa (where) | Margin on 6.8 MPa | Margin on 48 MPa |
+|---|---|---|---|---|---|---|---|
+| 1 round tube (slots only) | compressive only | 0.00 | 0.79 | 2.45 | 2.44 (camera field) | 2.79 | 19.7 |
+| 2 round tube, inset polished windows | 4.01 (window joints) | 3.95 | 4.82 | 2.76 | 4.73 (camera field) | 1.44 | 10.1 |
+| 3 rectangular, sharp corners | pending | | | | | | |
+| 4 rounded rectangle (R12) | 4.35 (corners) | 3.49 | 5.01 | 2.73 | 4.57 (camera field) | 1.49 | 10.5 |
+| 5 square section fused in (PR 87) | 7.79 (corners) | 4.49 | 5.97 | 2.86 | 7.77 (corners) | 0.87 | 6.2 |
+<!-- /table:stress -->
+
+Hand checks ([`stress/hand_checks.py`](stress/hand_checks.py)). A flat clamped at its edges under 1 atm carries
+q b²/(2 t²): 10.9 MPa for 44 mm flats at 3 mm (sections 3 and 5), 3.8 MPa for the rounded rectangle's 26 mm
+flats and 2.7 MPa for the inset windows. PR 87's square section with 5 mm walls would carry 3.2 MPa. The FEA differs where the edges are held differently:
+the square section's flats are 70 mm long between closing walls, which carry part of the load (7.8 MPa, not
+10.9), while the inset windows' edges turn with the round wall, closer to a simply supported plate (Roark's
+coefficient for a 40 x 21.8 mm plate gives 3.1 MPa; the FEA gives 4.0 MPa at the joints and 3.95 MPa mid-window).
+
+**Vacuum is a real case for option C.** The load lock is pumped to 10 Torr between transfers. A pump-purge or a
+leak check with the inner gate open puts nearly a full atmosphere on the window flats. The gas-ends work caps
+overpressure at its 0.5 psig reliefs (3.4 kPa), so 1 bar inside never happens; it is tabulated as a bound.
+
+**Heat-up and cool-down.** A 3 mm wall ramped at the MTI furnace's maximum of 10 K/min lags 1.2 K through its
+thickness, which adds at most 0.06 MPa. Opened to cool at about 100 K/min, it lags 12 K and adds at most
+0.57 MPa. Neither changes the table. Loading a cold carrier, the gas switch and full transients are the
+`transient-c/` run's two-way cases (issue 84). Their results had not landed when this was written.
+
+## Sealing and connections
+
+- **1 and 2:** the tube's ends stay round, so the KF50 O-ring compression couplings (GC04, MTI FL50KF50) seal
+  as in PR 87. The O-rings sit 105 and 115 mm from the furnace end caps (model checks 6). Section 2's windows
+  are fused quartz to quartz. That is the same material, so it needs no graded seal and has no expansion
+  mismatch. The joints run at 615 to 745 °C, far below fused quartz's 1,120 °C strain point. A NASA patent
+  (US 4,614,428) fused polished silica windows to a tube by heating the tube wall rather than the window, then
+  re-polished and annealed. Ask for an anneal (cooling at up to 100 °C per hour through the strain point) and a
+  helium leak check or a vacuum hold before first use (REQ-381).
+- **3 and 4:** no stock O-ring coupling, flange or viewport fits rectangular glass. The section needs round ends
+  fused on through rectangle-to-round transitions. Glassblowers shape these over graphite mandrels, and the
+  shape is the custom part. The transitions must sit inside the split furnace's body: its insulation ends have
+  52 mm holes, and the section's diagonal is 61 mm (rounded) or 71 mm (sharp).
+- **5:** each end of the square section needs a closing wall with the round bore through it. Those are sharp
+  inside corners at fused joints in the hot zone, plus four seams to anneal.
+- **6:** a room-temperature viewport on a KF flange at the tube's end, sealed by O-ring. It keeps the tube plain
+  but needs a purge to keep tar off the cold glass.
+- **Bake:** air at 800 to 850 °C (REQ-341; Robofurnace baked 30 min at 850 °C, In 2011 10 min) is far below the
+  strain point. Devitrification grows above about 1,000 °C and where skin oils touched the glass, so handle the
+  tube with gloves.
+
+## The load lock, the sled and the robot
+
+The window flats narrow the bore to ±19.5 mm (y) over |z| ≤ 10.2 mm. The sled is ±14.6 mm wide, and the round
+floor where its runners ride is unchanged (runners touch at z = -21.6 mm, the flats end at z = -10.2 mm). The
+model's transfer check is unchanged: 1.56 mm from the sled body to the tube, against 1.5 mm, set by the round
+bore elsewhere. All 17 checks pass ([`../cad/out/report_c.md`](../cad/out/report_c.md)), as does the hand-off
+replay against ping A's mobile-manipulator model ([`../cad/out/robot_check_c.md`](../cad/out/robot_check_c.md)).
+Rectangular and rounded-rectangle sections would add the 0.37 mm floor step at their transitions, which PR 87's
+check 3 limited to 1.0 mm. Their glassblown transitions are irregular where the runners would cross them.
+
+## Fouling and cleaning
+
+Pyrolytic carbon from ethylene grows about 70 times slower on the window's 615 °C cold spot than on the 744 °C
+wall (activation energy about 250 kJ/mol). Soot carried by thermophoresis moves toward the coldest glass,
+though, and burn-off is also slower there. This holds for every flat-windowed section (1 too, at its slot). Flat
+and curved walls collect alike. Corners (3 and 5) and end walls (5) trap deposits in slow gas, and they are
+harder to see and burn out. Proposed: an insulating plug in each slot, closed during the air bake so the window
+reaches furnace temperature and burns clean. It also cuts the slot's 22 W loss while the furnace idles. Track
+transmission with the backlight before every insert (RISK-341, REQ-341).
+
+## Sourcing
+
+From [`sourcing/README.md`](sourcing/README.md) and [`sourcing/vendors.csv`](sourcing/vendors.csv) (47 rows, 32 vendors,
+public pages read 2026-12-16; no sign-ins, no contact):
+
+- No US or European stock list has rectangular or square fused quartz near 40 to 60 mm. The largest stocked sizes
+  are F&D's 25 mm ID square (256.09 USD per foot) and TGP's 14 mm square.
+- Only Chinese makers list 50 x 50 mm square quartz with 3 to 6 mm walls (TOQUARTZ and ATCERA AT-QTZ-FG004, up to
+  1,000 mm long, ±0.5 mm standard). It is made to order in 4 to 6 weeks, with no price shown.
+- Rounded-rectangle quartz is custom only (TGP, SCHOTT).
+- A windowed or shaped tube is custom everywhere. The nearest priced anchor is MTI's TQ25FB shaped tube at
+  998.00 USD, so GC03's 1,000 to 3,000 USD placeholder stands.
+- Polished 50.8 mm square fused-quartz windows cost 27.72 USD (Esco Q620125, 3.18 mm) or 79.70 USD (S1-UV fused
+  silica). They are now GC30.
+- Shops that do this work: Technical Glass Products (Ohio), Precision Glassblowing (Colorado; rectangular
+  fused-silica cells on CF flanges, 1 to 6 weeks), GM Quartz (California; CMP polishing) and Robson Scientific
+  (UK).
+
+## Recommendation, records and changes
+
+- **Decision (agent-proposed):** DEC-380 in [`decisions/decisions.csv`](../../../../decisions/decisions.csv). Pending
+  Sterling and Rob.
+- **CAD:** [`../cad/model_c.py`](../cad/model_c.py) and [`../params.yaml`](../params.yaml) (`option_c.window_flats`; the
+  square section's block stays because PR 87's heat-flow scripts still mesh it). Focus shift 0.98 mm (ray trace)
+  instead of 2.5 mm. STEP: [`../cad/out/option_c_revA.step.gz`](../cad/out/option_c_revA.step.gz).
+- **BOM delta:** GC03 respecified (two polished window flats instead of the square section; price placeholder
+  unchanged at 1,000 to 3,000 USD each, qty 2). New GC30: polished window blanks (Esco Q620125, 27.72 USD, qty 6,
+  only if the glassblower wants them supplied). Roll-up regenerated.
+- **Requirements:** REQ-380 (window thickness varies 2 µm or less over the field) and REQ-381 (vacuum at
+  temperature within 6.8 MPa).
+- **Risks:** RISK-380 (a one-off glass part: distortion from fusing, lead time) and RISK-381 (depth of field
+  across the 13 mm forest and the backlight's unknown divergence).
+- **Outreach:** [`outreach/growth/quartz-window-tube-rfq.txt`](../../../../outreach/growth/quartz-window-tube-rfq.txt),
+  a budgetary quote request for Sterling to send to two or three shops.
+
+## Limits
+
+- The CHT meshes are coarse (190,000 to 450,000 cells), and the rectangular sections are modeled through the
+  whole domain without their transitions.
+- The forest is a square block with a rough top. Real tops are rounder at the edges. Rays are traced at x = 0 and
+  shifted across the field.
+- The end-on estimate uses the round tube's gas field from the slotted case, a straight-ray integral and no
+  turbulence. The time-varying part is not modeled.
+- Drawn flats were modeled with a quadratic thickness bow of 2, 10 or 25 µm. No vendor publishes the real
+  figure.
+
+## Files
+
+| Path | What |
+|---|---|
+| [`imaging/optics.py`](imaging/optics.py), [`imaging/analyze.py`](imaging/analyze.py) | ray tracer and thin-ray table (`out/imaging.json`) |
+| [`imaging/frames.py`](imaging/frames.py), [`imaging/run_frames.sh`](imaging/run_frames.sh) | simulated frames and heights (`out/frames_f8_fill.json`, `out/frames_f8_bl0.5deg.json`) |
+| [`imaging/endon.py`](imaging/endon.py) | end-on gas shift (`out/endon.json`) |
+| [`cht/ts_mesh.py`](cht/ts_mesh.py), [`cht/ts_case.py`](cht/ts_case.py), [`cht/queue1.sh`](cht/queue1.sh), [`cht/queue2.sh`](cht/queue2.sh) | meshes and CHT cases (`cht/out/`) |
+| [`stress/ts_stress.py`](stress/ts_stress.py), [`stress/hand_checks.py`](stress/hand_checks.py) | CalculiX and hand checks (`stress/out/`) |
+| [`sourcing/`](sourcing/) | vendors, sizes, tolerances, prices and lead times |
+| [`figures.py`](figures.py), [`summarize.py`](summarize.py) | figures (`out/`) and the tables in this file |
+
+Rerun: `bash cht/queue1.sh`, `bash stress/queue_stress.sh`, `bash imaging/run_frames.sh`,
+`python imaging/analyze.py --round-window cht/out/ts_round_slots_Tf750_Q1500_r1.4_poff_window.npz`,
+`python imaging/endon.py --case <the round_noslot run>`, `python figures.py all`, then `python summarize.py`. Use
+CadQuery's Python 3.12 venv (cad-and-visualization skill) and the `cnt-cht:2412-ob` solver image
+(`simulation/coupled-cht/docker/`).

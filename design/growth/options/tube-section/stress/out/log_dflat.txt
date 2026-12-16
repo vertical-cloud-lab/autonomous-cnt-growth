@@ -1,0 +1,129 @@
+{
+ "mesh": {
+  "nodes": 67161,
+  "elements": 38856,
+  "type": "C3D10",
+  "half_model": true,
+  "x_extent_mm": 60.0
+ },
+ "faces": {
+  "OUTER": 12880,
+  "INNER": 2132,
+  "SYM": 388,
+  "END": 236
+ },
+ "cases": {
+  "vacuum": {
+   "ccx_seconds": 40.4,
+   "max_displacement_um": 5.83,
+   "max_principal_MPa": 4.01,
+   "at_mm": [
+    -20.0,
+    19.5,
+    -0.0
+   ],
+   "camera_field_max_MPa": 3.95,
+   "camera_field_at_mm": [
+    -0.3,
+    19.5,
+    -0.2
+   ],
+   "slot_area_max_MPa": 3.95,
+   "slot_area_at_mm": [
+    -0.3,
+    19.5,
+    -0.2
+   ],
+   "window_joints_max_MPa": 4.01,
+   "window_joints_at_mm": [
+    -20.0,
+    19.5,
+    -0.0
+   ],
+   "margin_design": 1.69
+  },
+  "overpressure": {
+   "ccx_seconds": 39.7,
+   "max_displacement_um": 5.8,
+   "max_principal_MPa": 4.82,
+   "at_mm": [
+    0.3,
+    22.5,
+    -0.1
+   ],
+   "camera_field_max_MPa": 4.82,
+   "camera_field_at_mm": [
+    0.3,
+    22.5,
+    -0.1
+   ],
+   "slot_area_max_MPa": 4.82,
+   "slot_area_at_mm": [
+    0.3,
+    22.5,
+    -0.1
+   ],
+   "window_joints_max_MPa": 4.29,
+   "window_joints_at_mm": [
+    20.0,
+    22.7,
+    9.7
+   ],
+   "allowable_gauge_kPa_at_design": 141.2
+  },
+  "thermal": {
+   "ccx_seconds": 40.9,
+   "max_displacement_um": 47.38,
+   "max_principal_MPa": 2.76,
+   "at_mm": [
+    19.7,
+    22.5,
+    -1.2
+   ],
+   "camera_field_max_MPa": 2.55,
+   "camera_field_at_mm": [
+    -0.3,
+    19.5,
+    -2.8
+   ],
+   "slot_area_max_MPa": 2.55,
+   "slot_area_at_mm": [
+    -0.3,
+    19.5,
+    -2.8
+   ],
+   "window_joints_max_MPa": 2.76,
+   "window_joints_at_mm": [
+    19.7,
+    22.5,
+    -1.2
+   ]
+  },
+  "thermal+vacuum": {
+   "max_principal_MPa": 4.73,
+   "at_mm": [
+    -0.8,
+    19.5,
+    -1.1
+   ],
+   "camera_field_max_MPa": 4.73,
+   "camera_field_at_mm": [
+    -0.8,
+    19.5,
+    -1.1
+   ],
+   "slot_area_max_MPa": 4.73,
+   "slot_area_at_mm": [
+    -0.8,
+    19.5,
+    -1.1
+   ],
+   "window_joints_max_MPa": 3.68,
+   "window_joints_at_mm": [
+    -20.0,
+    19.5,
+    5.3
+   ]
+  }
+ }
+}
