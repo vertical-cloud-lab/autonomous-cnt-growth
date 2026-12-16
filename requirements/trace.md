@@ -1,10 +1,10 @@
 # Trace summary
 
-21 science questions, 99 requirements; 0 errors, 2 warnings.
+21 science questions, 100 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
-| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 19 |
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 20 |
 | SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 21 |
 | SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-341, REQ-401 | 0 of 10 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
@@ -12,7 +12,7 @@
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
 | SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
 | SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710, REQ-251, REQ-201 | 0 of 8 |
-| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-344 | 0 of 10 |
+| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-344, REQ-380 | 0 of 11 |
 | SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344 | 0 of 9 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
 | SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312 | 0 of 6 |
@@ -49,6 +49,7 @@
 - REQ-342: Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
 - REQ-343: Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the hot zone, so that REQ-310's run time holds.
 - REQ-344: Calibrate the substrate's top-surface temperature against the controlling thermocouple on a dummy coupon (center and one corner) from 550 to 950 C, with the offset repeatable within 10 K over three runs, before REQ-301 is claimed.
+- REQ-380: Keep the tar that leaves option C's growth zone out of the sled's transfer path: hold the tube's outlet end (from the growth furnace's body to the outlet seal) and the exhaust tee during growth at least 10 K above the heavy tar's dew point for the recipe in use (115 C at the starting recipe; 150 C covers every setting in the window), with the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
 - REQ-401: Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster, at substrate temperatures up to 900 C.
 - REQ-402: Follow at least 3 substrates at once in the same run (a catalyst or substrate library across the field of view).
 - REQ-403: Cover forest heights from 0 to 6 mm on each substrate without moving the camera.
@@ -138,6 +139,7 @@
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 - RISK-345 (level II): Option C holds hydrogen and ethylene at growth temperature in about 0.6 L of heated tube inside two MTI furnaces whose maker does not rate them or their flanges for flammable gas (RISK-311, with about 9 times the preheater's 66 cm3)
 - RISK-346 (level II): An air burn-out of option C's tube (REQ-341) brings air into a tube that also carries hydrogen and ethylene
+- RISK-382 (level II): Benzene and PAHs from option C's growth step leave in the exhaust and collect in the trap, the bubbler oil and the outlet end
 
 ## BOM cost by science question
 

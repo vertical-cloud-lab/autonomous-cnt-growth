@@ -470,7 +470,7 @@
     heavy tar's dew point for the recipe in use (115 C at the starting recipe; 150 C covers every setting in the
     window), with the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
   traces_to: [SQ-31, SQ-01]
-  enabling: maintenance
+  enabling: operation
   subsystem: growth
   source: "agent-proposed (issue 84, geometry run; simulation/coupled-cht/options/geometry-c/downstream.py, DEC-382)"
   standard: null
