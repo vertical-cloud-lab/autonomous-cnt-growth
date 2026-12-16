@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""The case lists (doe/*.csv) of the geometry study, with why each was picked.
+
+- preheat.csv: the preheat tube's bore (10, 16, 25 and 50 mm OD fused quartz) x its heated length (50, 100, 200 and
+  400 mm) x set point (650 to 1,000 C) x flow (1,000, 1,300 and 1,700 sccm, PR 89's window at recipe A's ratio),
+  growth furnace 750 C, dry, today's gap; plus preheat off at each flow. Narrower and shorter separate "how hot"
+  from "how long": residence scales with bore squared times length, while the gas's heating length (laminar,
+  Nu 3.66) does not depend on the bore.
+- gap.csv: today's gap (heated zones 280 mm apart), the bodies butted (240 mm), custom bodies with 60 mm inner
+  vestibules (120 mm), one multi-zone furnace (zones adjacent, 40 mm transition), and today's bodies with the gap
+  heat-traced at 300, 450 and 600 C; each with the 2 in. preheat at 650, 700 and 750 C and two narrow preheats
+  chosen from preheat.csv; 1,000, 1,300 and 1,700 sccm; each furnace's flat zone as modeled and 50 mm shorter or
+  longer on each side (PR 89's bracket). The multi-zone furnace also with a 20 and an 80 mm transition.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import run_geom as RG  # noqa: E402
+
+BORES = {"10": (10.0, 8.0), "16": (16.0, 13.0), "25": (25.0, 22.0), "50": (50.0, 44.0)}   # OD, ID (mm)
+LENGTHS = (50.0, 100.0, 200.0, 400.0)
+SETPOINTS = (650.0, 700.0, 750.0, 800.0, 850.0, 900.0, 950.0, 1000.0)
+FLOWS = (1000.0, 1300.0, 1700.0)
+BASE = dict(r=1.4, dil=0.0, inert="Ar", water_ppm=0.0, Tf_C=750.0)
+
+LAYOUTS = {
+    "today": dict(),
+    "butted": dict(body_gap=0.0),
+    "short": dict(body_gap=0.0, pre_vest_dn=60.0, grow_vest_up=60.0),
+    "multizone": dict(layout="multizone", transition=40.0),
+    "traced300": dict(trace_C=300.0),
+    "traced450": dict(trace_C=450.0),
+    "traced600": dict(trace_C=600.0),
+}
+SHIFTS = {"m50": -50.0, "0": 0.0, "p50": 50.0}
+
+
+def preheat_cases() -> list[dict]:
+    cases = []
+    for Q in FLOWS:
+        cases.append(dict(name=f"pre_off_Q{Q:.0f}", group="off", geo={}, Q_sccm=Q, Tp_C=None, **BASE))
+        for b, (od, id_) in BORES.items():
+            for L in LENGTHS:
+                for T in SETPOINTS:
+                    geo = dict(pre_heated=L)
+                    if b != "50":
+                        geo.update(pre_od=od, pre_id=id_)
+                    cases.append(dict(name=f"pre_D{b}_L{L:.0f}_T{T:.0f}_Q{Q:.0f}", group=f"D{b}", geo=geo, Q_sccm=Q,
+                                      Tp_C=T, **BASE))
+    return cases
+
+
+def gap_cases(narrow: list[tuple[str, float, float]]) -> list[dict]:
+    """narrow: (bore key, heated length, set point) of the narrow preheats carried into the gap study."""
+    pre = [("D50", "50", 200.0, T) for T in (650.0, 700.0, 750.0)] + [(f"D{b}L{L:.0f}", b, L, T) for b, L, T in narrow]
+    cases = []
+    for lay, lg in LAYOUTS.items():
+        for tag, b, L, T in pre:
+            for Q in FLOWS:
+                for sk, s in SHIFTS.items():
+                    geo = dict(lg, pre_heated=L, shift=s)
+                    if b != "50":
+                        od, id_ = BORES[b]
+                        geo.update(pre_od=od, pre_id=id_)
+                    cases.append(dict(name=f"gap_{lay}_{tag}_T{T:.0f}_Q{Q:.0f}_s{sk}", group=lay, geo=geo, Q_sccm=Q,
+                                      Tp_C=T, **BASE))
+    # the multi-zone furnace's transition width, at the modeled profile
+    for w in (20.0, 80.0):
+        for tag, b, L, T in pre:
+            for Q in FLOWS:
+                geo = dict(layout="multizone", transition=w, pre_heated=L)
+                if b != "50":
+                    od, id_ = BORES[b]
+                    geo.update(pre_od=od, pre_id=id_)
+                cases.append(dict(name=f"gap_multizone-w{w:.0f}_{tag}_T{T:.0f}_Q{Q:.0f}_s0", group="multizone-w",
+                                  geo=geo, Q_sccm=Q, Tp_C=T, **BASE))
+    # references: preheat off at each flow and shift (today's layout)
+    for Q in FLOWS:
+        for sk, s in SHIFTS.items():
+            cases.append(dict(name=f"gap_off_Q{Q:.0f}_s{sk}", group="off", geo=dict(shift=s), Q_sccm=Q, Tp_C=None,
+                              **BASE))
+    return cases
+
+
+if __name__ == "__main__":
+    which = sys.argv[1] if len(sys.argv) > 1 else "preheat"
+    if which == "preheat":
+        c = preheat_cases()
+        RG.write_design(HERE / "doe" / "preheat.csv", c)
+    elif which == "gap":
+        narrow = [tuple(x.split(":")) for x in sys.argv[2].split(",")]
+        narrow = [(b, float(L), float(T)) for b, L, T in narrow]
+        c = gap_cases(narrow)
+        RG.write_design(HERE / "doe" / "gap.csv", c)
+    print(which, len(c), "cases")
