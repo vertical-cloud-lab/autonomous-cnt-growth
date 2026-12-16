@@ -222,7 +222,7 @@ bound and is bracketed as light (naphthalene's vapor pressure) and heavy (pyrene
 | During growth | 200 sccm of argon from the load-lock side | keeps tar vapor out of the dead leg to the inner gate |
 | Weekly | look at the trap element and the outlet end through the tube | soot and tar build-up |
 | After the first 20 runs | weigh the outlet deposit and the trap element (REQ-380) | checks these numbers |
-| When the exhaust's pressure at a set flow rises 0.3 kPa, or every six months | change the trap element (the gas-ends run's rule) | 50 g element: years at the starting recipe, about 50 days at the 10 mm edge |
+| When the exhaust's pressure at a set flow rises 0.3 kPa, or every six months | change the trap element (the gas-ends run's rule) | a 50 g element lasts years at the starting recipe and 50 to 80 days at the 10 mm edge |
 | On a schedule set by color | change the bubbler oil | benzene and light aromatics dissolve in it |
 
 Handle trap elements, bubbler oil and outlet-end wipes as PAH-contaminated waste (RISK-382).
