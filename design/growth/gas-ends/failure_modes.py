@@ -88,7 +88,9 @@ def main() -> None:
     lim = P["pressure"]
     a_crack = {q: crack_area_mm2(q / 1000, x_win, 0.5, P["tube"]["hot_C"]) for q in (1000, 1700)}
     h2 = dil["H2 regulator and MFC failed open (orifice-limited)"]
+    et = dil["C2H4 regulator and MFC failed open (orifice-limited)"]
     p_h2 = c["H2 regulator and MFC failed open (orifice-limited)"]["p_with_relief"]
+    p_et = c["C2H4 regulator and MFC failed open (orifice-limited)"]["p_with_relief"]
     rows = []
 
     o = chain(watchdog_ok=False, heat_req=False, flam_req=False)
@@ -198,17 +200,19 @@ def main() -> None:
         "open item: the supervisor should refuse to open G39 while the tube holds flammable gas or is hot"))
 
     rows.append(case(
-        "10. Hydrogen regulator and MFC fail open", "the cylinder orifice limits the release to "
-        f"{h2['flam_slpm']:.1f} slpm (design/safety)", stop, {"flammable": False, "purge": True}, p_h2,
-        f"the arrestor chokes the main outlet and the reliefs carry the rest, so the tube holds {p_h2:.2f} kPa, under "
-        "PS-1. The cross passes F10's 2.5 kPa within about a second and F10 closes the flammable valves (F09 after "
-        f"10 s and the detectors back it up). Until then the collar's 150 cfm carries {h2['pct_lfl_enclosure']:.0f} % "
+        "10. A regulator and its MFC fail open", "the cylinder orifices limit the release to "
+        f"{h2['flam_slpm']:.1f} slpm of hydrogen or {et['flam_slpm']:.1f} slpm of ethylene (design/safety)", stop,
+        {"flammable": False, "purge": True}, max(p_h2, p_et),
+        f"the arrestor chokes the main outlet and the reliefs carry the rest, so the tube holds {p_h2:.2f} kPa "
+        f"(hydrogen) or {p_et:.2f} kPa (ethylene), under PS-1. The cross passes F10's 2.5 kPa within about a second "
+        "and F10 closes the flammable valves (F09 after 10 s and the detectors back it up). Until then the collar's "
+        f"150 cfm carries {h2['pct_lfl_enclosure']:.0f} % (hydrogen) or {et['pct_lfl_enclosure']:.0f} % (ethylene) "
         "of the LFL",
         "cylinder orifices; F10; F09; gas detectors", "F10 within a second; F09 at 10 s",
-        {"P": True, "A": True, "L": h2["pct_lfl_enclosure"] < 25, "D": True},
+        {"P": True, "A": True, "L": max(h2["pct_lfl_enclosure"], et["pct_lfl_enclosure"]) < 25, "D": True},
         f"about 2 s above 25 % of the LFL in the exhaust (well mixed; {h2['pct_lfl_hood']:.0f} % if it went to the "
-        "hood's flow): excess-flow valves do not suit flows this small (design/safety), so the orifice, F10 and the "
-        "detectors are the controls (RISK-372)"))
+        "hood's flow): excess-flow valves do not suit flows this small (design/safety), so the orifices, F10 and "
+        "the detectors are the controls (RISK-372)"))
 
     rows.append(case(
         "11. Water line fails", "the saturator's cooler stops, MFC-W sticks open, the saturator runs dry, or it is "

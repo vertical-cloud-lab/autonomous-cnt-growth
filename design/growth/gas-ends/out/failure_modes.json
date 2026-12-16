@@ -225,8 +225,8 @@
   "residual": "open item: the supervisor should refuse to open G39 while the tube holds flammable gas or is hot"
  },
  {
-  "scenario": "10. Hydrogen regulator and MFC fail open",
-  "event": "the cylinder orifice limits the release to 48.8 slpm (design/safety)",
+  "scenario": "10. A regulator and its MFC fail open",
+  "event": "the cylinder orifices limit the release to 48.8 slpm of hydrogen or 25.9 slpm of ethylene (design/safety)",
   "chain": {
    "latched_next": true,
    "heater_enable": false,
@@ -237,8 +237,8 @@
    "flammable": false,
    "purge": true
   },
-  "p_peak_kPa": 4.016915819263585,
-  "sequence": "the arrestor chokes the main outlet and the reliefs carry the rest, so the tube holds 4.02 kPa, under PS-1. The cross passes F10's 2.5 kPa within about a second and F10 closes the flammable valves (F09 after 10 s and the detectors back it up). Until then the collar's 150 cfm carries 36 % of the LFL",
+  "p_peak_kPa": 4.317415883727013,
+  "sequence": "the arrestor chokes the main outlet and the reliefs carry the rest, so the tube holds 4.02 kPa (hydrogen) or 4.32 kPa (ethylene), under PS-1. The cross passes F10's 2.5 kPa within about a second and F10 closes the flammable valves (F09 after 10 s and the detectors back it up). Until then the collar's 150 cfm carries 36 % (hydrogen) or 29 % (ethylene) of the LFL",
   "barriers": "cylinder orifices; F10; F09; gas detectors",
   "detected_by": "F10 within a second; F09 at 10 s",
   "checks": {
@@ -247,7 +247,7 @@
    "L": false,
    "D": true
   },
-  "residual": "about 2 s above 25 % of the LFL in the exhaust (well mixed; 19 % if it went to the hood's flow): excess-flow valves do not suit flows this small (design/safety), so the orifice, F10 and the detectors are the controls (RISK-372)"
+  "residual": "about 2 s above 25 % of the LFL in the exhaust (well mixed; 19 % if it went to the hood's flow): excess-flow valves do not suit flows this small (design/safety), so the orifices, F10 and the detectors are the controls (RISK-372)"
  },
  {
   "scenario": "11. Water line fails",

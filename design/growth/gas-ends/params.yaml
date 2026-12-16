@@ -90,7 +90,7 @@ water:                                 # water addition (water_options.py); agen
   required_ppm: [10, 200]              # issue 84: "a controlled 0 to 200 ppm"; 0 is the saturator closed
   window_ppm_max: 300                  # DEC-341 (PR 89): water 0 to 300 ppm in the operating window
   saturator_C: 10.0                    # held by a thermoelectric cold plate; at least 5 C below the room, so no line condenses
-  saturator_gauge_kPa: 1.5             # the tube's 0.95 kPa plus the side stream's fittings
+  saturator_gauge_kPa: 1.5             # the tube's 1.15 to 1.29 kPa plus the side stream's fittings
   cost_usd: [4800, 6000]               # sum of BOM lines GW01 to GW16 (design/growth/bom.csv, 2026-12-16)
   accuracy:
     mfc_rdg_pct: 0.5                   # Alicat MC series: +-0.5 % of reading
@@ -106,7 +106,7 @@ water:                                 # water addition (water_options.py); agen
     saturator:
       name: "(a) Saturator on a split argon line at 10 C, metered by a 50 sccm MFC"
       how: "argon bubbles through water at a set temperature and leaves saturated; the MFC sets how much joins the process gas"
-      range: "yes: 0.7 to 25 sccm of argon (1.4 to 49 % of full scale), and up to 400 ppm at 1,700 sccm"
+      range: "yes: 0.7 to 24 sccm of argon (1.4 to 48 % of full scale), and up to 408 ppm at 1,700 sccm"
       accuracy: "about 2 % above 50 ppm, 8 % at 10 ppm (W4)"
       response: "seconds to the mixing tee; 5 to 15 min with the walls (W5)"
       cost: "4,800 to 6,000"
