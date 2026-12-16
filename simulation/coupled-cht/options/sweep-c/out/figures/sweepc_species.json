@@ -1,5 +1,5 @@
 {
- "title": "A 750 °C preheat breaks down 36 % of the ethylene, 71 % of it into ethane and methane",
+ "title": "A 750 °C preheat breaks down 36 % of the ethylene, 71 % of it into alkanes",
  "tag": "SIMULATED  |  1D tube model, Cantera 3.2 CRECK C1-C3",
  "size": "full",
  "name": "sweepc_species",
@@ -62,11 +62,11 @@
    "C6H6_ppm": 28048.7
   }
  },
- "notes": "Carbon shares at the coupon's position from the 1D plug-flow march (each 5 mm ring a constant-pressure reactor, CRECK C1-C3 HT, 114 species); recipe A at 1,200 sccm unless named; growth furnace 750 C. Dark gray: C2H2 and the dienes and alkynes that speed growth; blue: tar (benzene, naphthalene, cyclopentadiene and kin).",
+ "notes": "Carbon shares at the coupon's position from the 1D plug-flow march (each 5 mm ring a constant-pressure reactor, CRECK C1-C3 HT, 114 species); recipe A at 1,200 sccm unless named; growth furnace 750 C. Gray: alkanes (methane, ethane, propane, butanes; with the 750 C preheat, ethane takes 59 % of the converted carbon and methane 9 %); dark gray: C2H2 and the dienes and alkynes that speed growth; blue: tar (benzene, naphthalene, cyclopentadiene and kin).",
  "size_px": [
   1920,
   1080
  ],
- "built_at_commit": "1663b48",
+ "built_at_commit": "9f43ffa",
  "checks": "pass"
 }

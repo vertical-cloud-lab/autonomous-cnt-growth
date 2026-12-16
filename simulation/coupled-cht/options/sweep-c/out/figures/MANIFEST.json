@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-16T05:40:50Z",
-  "git_commit": "b9276686cf05e778fbdb8c10c89e647c959116fe",
+  "generated_utc": "2026-12-16T05:59:09Z",
+  "git_commit": "9f43ffa1193ec859fa9b238a51852881522c9ba7",
   "git_dirty": false,
   "sources": [
     "simulation/coupled-cht/options/sweep-c/figures.py",
@@ -30,8 +30,8 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 2200,
-      "sha256": "ac9be76d3b4db34615dcdc4acff1f2c1acbfef303a4bec75feaddfeb3c5fb70a"
+      "bytes": 2189,
+      "sha256": "bd0e69634bbe1871460e22a70b393813850f8f6e22c0cb4f1463f8e86781f932"
     },
     {
       "path": "sweepc_closeup.json",
@@ -105,13 +105,13 @@
     },
     {
       "path": "sweepc_species.json",
-      "bytes": 1824,
-      "sha256": "763ad55cdc5fd62bb34dbaa995ccb47d060255e30968618b8f72e5e5bcd4b110"
+      "bytes": 1947,
+      "sha256": "82e8a58fd1ff6f0beaf3f407992d6a7bbb6278cfde8b2459ed2f3a9ad94951ca"
     },
     {
       "path": "sweepc_species.png",
-      "bytes": 159608,
-      "sha256": "48ee4da88dcedb5a9a4837c7dc91ed4ed57fe3f21a2f9cc7508a7c0bdb90bf8a"
+      "bytes": 158980,
+      "sha256": "479a070a6ae8dbc8157f49ea0a67f59915b316d2d52b3d6eca279c1f661ac194"
     },
     {
       "path": "sweepc_window.json",
