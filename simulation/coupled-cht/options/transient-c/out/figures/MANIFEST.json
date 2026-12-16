@@ -1,0 +1,101 @@
+{
+  "generated_utc": "2026-12-16T09:57:10Z",
+  "git_commit": "304e4d4ceb9b57227d930b3e78e24f38363d3386",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/transient-c/figures_tc.py",
+    "media/figures-v3/style.py",
+    "simulation/coupled-cht/options/transient-c/out/coupled",
+    "simulation/coupled-cht/options/transient-c/out/stress",
+    "simulation/coupled-cht/options/transient-c/out/unload",
+    "simulation/coupled-cht/options/transient-c/out/full_run",
+    "simulation/coupled-cht/options/transient-c/out/tube1d",
+    "simulation/coupled-cht/options/transient-c/chem/out/cat_center_argon_w0.csv"
+  ],
+  "command": "cd simulation/coupled-cht && CHT_RUNS=<folder of the two-way runs> python options/transient-c/figures_tc.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 2034,
+      "sha256": "525acf7f6828cc4f4f6103ad7b14eba1c9bca6f2a4682baf49c24467c95a53c6"
+    },
+    {
+      "path": "tc_coupling.json",
+      "bytes": 1149,
+      "sha256": "3e2826124c037ea18a6ce217e1fdfdb71ad02d95d673c8a306239928912bbbe1"
+    },
+    {
+      "path": "tc_coupling.png",
+      "bytes": 163333,
+      "sha256": "2968a7b4db5796366f0b4fed095d9ce41982d7a98d3d1202bb797e7c1bc09df7"
+    },
+    {
+      "path": "tc_cycle.json",
+      "bytes": 1018,
+      "sha256": "767689960da857f88e53afb8c7fe99f7d60d024b1045c787be29068d45df78da"
+    },
+    {
+      "path": "tc_cycle.png",
+      "bytes": 201230,
+      "sha256": "4d4d9639143ac26ba485e6ae9c9958597ba51c05ab66da78d258f640a464b0b3"
+    },
+    {
+      "path": "tc_full_run_center_w0.json",
+      "bytes": 1026,
+      "sha256": "53cd9cdfa6cf3acd2cd321086dbbde176935ade7486998a309f169a24c1fd75f"
+    },
+    {
+      "path": "tc_full_run_center_w0.png",
+      "bytes": 187227,
+      "sha256": "29e19b2a15cb29e87308590c06c0f465e59154016ac5b193aa303796a27c1118"
+    },
+    {
+      "path": "tc_load.json",
+      "bytes": 768,
+      "sha256": "febf9d1ccf98d47f368a9dff0ae4e3b3abc29198b9c8d5eb968e474c44fea03f"
+    },
+    {
+      "path": "tc_load.png",
+      "bytes": 198898,
+      "sha256": "f35379a9853cd6376a3921d1976ae3ed43d6cdc584394a2f462695f54fc3e415"
+    },
+    {
+      "path": "tc_stress.json",
+      "bytes": 799,
+      "sha256": "4577c3e9a6720027c032ac3b504b8000b884e9d1fecc06b2d4c8e6bf9b6007c8"
+    },
+    {
+      "path": "tc_stress.png",
+      "bytes": 164652,
+      "sha256": "242d624674da6e73257227666347278a4c701b0dd296297fd27bc03428a88b2d"
+    },
+    {
+      "path": "tc_switch.json",
+      "bytes": 941,
+      "sha256": "41b4b19bde96a76b6d9b0a61573f5f994dc7cae880fcf1dd1888347db10e21ac"
+    },
+    {
+      "path": "tc_switch.png",
+      "bytes": 157859,
+      "sha256": "520cbc7a0d6c7b02b32f94341b51ff58eb1fcdb7e1bdf07a711eebf91eb7cf7c"
+    },
+    {
+      "path": "tc_unload.json",
+      "bytes": 1219,
+      "sha256": "8e4b645a734199dafd28429bfb474b209784f548d4edf491ef1a19db7595c3d7"
+    },
+    {
+      "path": "tc_unload.png",
+      "bytes": 207678,
+      "sha256": "dfc8be03e65b175daa5d2efb1e8cf96b0fa3cb22cf68931aa9337452e863400a"
+    }
+  ]
+}
