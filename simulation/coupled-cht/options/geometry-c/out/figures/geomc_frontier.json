@@ -1,0 +1,112 @@
+{
+ "title": "At equal acetylene, a 10 mm preheat tube makes 5 times less benzene than a 2 in. one",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_frontier",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/preheat_growth.csv",
+   "what": "preheat sweep, gas at the catalyst (CRECK)"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/preheat_equal_acetylene.csv",
+   "what": "log-log interpolation at 1,000 ppm C2H2"
+  }
+ ],
+ "numbers": {
+  "D50": {
+   "Tp_C": [
+    650.0,
+    700.0,
+    750.0,
+    800.0,
+    850.0,
+    900.0
+   ],
+   "C2H2_ppm": [
+    407.0,
+    444.0,
+    598.0,
+    1145.0,
+    2481.0,
+    4752.0
+   ],
+   "C6H6_ppm": [
+    27.0,
+    53.0,
+    342.0,
+    2788.0,
+    12450.0,
+    36282.0
+   ]
+  },
+  "D10": {
+   "Tp_C": [
+    650.0,
+    700.0,
+    750.0,
+    800.0,
+    850.0,
+    900.0,
+    950.0,
+    1000.0
+   ],
+   "C2H2_ppm": [
+    417.0,
+    419.0,
+    426.0,
+    458.0,
+    594.0,
+    1197.0,
+    3552.0,
+    10108.0
+   ],
+   "C6H6_ppm": [
+    25.0,
+    26.0,
+    28.0,
+    38.0,
+    106.0,
+    516.0,
+    2594.0,
+    10436.0
+   ]
+  },
+  "at_1000ppm_C2H2": {
+   "D10": {
+    "Tp_C": 887.0,
+    "C6H6_ppm": 343.0,
+    "CH4_ppm": 8842.0
+   },
+   "D16": {
+    "Tp_C": 851.0,
+    "C6H6_ppm": 482.0,
+    "CH4_ppm": 11772.0
+   },
+   "D25": {
+    "Tp_C": 815.0,
+    "C6H6_ppm": 663.0,
+    "CH4_ppm": 15931.0
+   },
+   "D50": {
+    "Tp_C": 790.0,
+    "C6H6_ppm": 1803.0,
+    "CH4_ppm": 33810.0
+   }
+  },
+  "ratio": 5.25,
+  "heated_mm": 100.0,
+  "Q_sccm": 1300.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "54fa6e5",
+ "checks": "pass"
+}

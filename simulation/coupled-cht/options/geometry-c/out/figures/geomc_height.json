@@ -1,0 +1,73 @@
+{
+ "title": "No preheat tube grows taller forests than no preheat; a narrow one fails hotter",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_height",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/preheat_growth.csv",
+   "what": "species link, 400 draws, median"
+  }
+ ],
+ "numbers": {
+  "preheat_off_um": 352.0,
+  "heated_mm": 100.0,
+  "Q_sccm": 1300.0,
+  "D50": {
+   "Tp_C": [
+    650.0,
+    700.0,
+    750.0,
+    800.0,
+    850.0,
+    900.0,
+    950.0,
+    1000.0
+   ],
+   "height_um": [
+    355.0,
+    338.0,
+    308.0,
+    203.0,
+    70.0,
+    8.0,
+    4.0,
+    2.0
+   ],
+   "hottest_in_window_C": 750.0
+  },
+  "D10": {
+   "Tp_C": [
+    650.0,
+    700.0,
+    750.0,
+    800.0,
+    850.0,
+    900.0,
+    950.0,
+    1000.0
+   ],
+   "height_um": [
+    350.0,
+    353.0,
+    349.0,
+    345.0,
+    329.0,
+    295.0,
+    226.0,
+    126.0
+   ],
+   "hottest_in_window_C": 900.0
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "54fa6e5",
+ "checks": "pass"
+}

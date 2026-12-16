@@ -211,7 +211,7 @@
   verification: test
   verified_by: POC-301
   result: not verified
-  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it. Options (issue 84, DEC-340 proposed): option C's 2 in. preheat furnace and 50/44 mm tube heat 304 cm3, which gives 4.1 s at 750 C and 3.3 s at 1000 C at 1200 sccm, meeting the 1 s. The coupled 1D model (simulation/coupled-cht/options/) gives 4.2 s at 750 C and 3.5 to 3.8 s at 850 and 950 C, but over that time the gas-phase chemistry over-cracks the feed at 850 and 950 C (RISK-349), so option C meets the residence and not the upper range: its useful preheat is off to 750 C unless the preheat section is narrowed."
+  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it. Options (issue 84, DEC-340 proposed): option C's 2 in. preheat furnace and 50/44 mm tube heat 304 cm3, which gives 4.1 s at 750 C and 3.3 s at 1000 C at 1200 sccm, meeting the 1 s. The coupled 1D model (simulation/coupled-cht/options/) gives 4.2 s at 750 C and 3.5 to 3.8 s at 850 and 950 C, but over that time the gas-phase chemistry over-cracks the feed at 850 and 950 C (RISK-349), so option C meets the residence and not the upper range: its useful preheat is off to 750 C unless the preheat section is narrowed. Narrowed (geometry run, issue 84, DEC-380 proposed): a 10 mm insert in today's 200 mm zone passes PR 89's limits to 850 C at 1300 sccm, but with 0.13 s in the heated zone; no geometry holds the gas 1 s above about 700 C without over-cracking it (the 'how hot against how long' map), so the 1 s residence and the 1000 C top cannot both hold. Proposed revision, not applied: state the range as off to 1000 C at the residence that keeps the gas inside the window."
   evidence: "cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration); cad/library/mti/TQ25D1000/part.yaml"
 
 - id: REQ-303
@@ -462,6 +462,22 @@
 
 # ===== in-situ characterization (issue 20, PR 35); from design/in-situ/options.md section 8 =====
 
+
+- id: REQ-380
+  statement: >-
+    Keep the tar that leaves option C's growth zone out of the sled's transfer path: hold the tube's outlet end
+    (from the growth furnace's body to the outlet seal) and the exhaust tee at 130 to 150 C during growth, with
+    the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
+  traces_to: [SQ-31, SQ-01]
+  enabling: maintenance
+  subsystem: growth
+  source: "agent-proposed (issue 84, geometry run; simulation/coupled-cht/options/geometry-c/downstream.py, DEC-382)"
+  standard: null
+  verification: test
+  verified_by: "outlet-end and seal thermocouples; weigh the outlet deposit after the first 20 runs"
+  result: null
+  result_note: null
+  evidence: "simulation/coupled-cht/options/geometry-c/README.md (result 4)"
 - id: REQ-401
   statement: >-
     Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster,

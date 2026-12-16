@@ -105,3 +105,34 @@
 | gap heat-traced at 600 C | D50 | 750 | 616 | 6.56 | 1,173 | 5,233 | 5.61 | 155 (115 to 214); profile 117 to 217 | 8 (profile 6 to 17) | no |
 | off | off | off | 25 | 1.15 | 385 | 19 | 0.13 | 347 (270 to 481); profile 330 to 371 | 267 (profile 239 to 288) | yes |
 
+## The operating window on PR 89's axes (recipe A's ratio, dry)
+
+Hottest preheat set point, C, that passes all of PR 89's limits: species link (lowest to highest over the wall-profile bracket, where run); twin's own law. Preheat off: passes on each link.
+
+| Preheat tube | sccm | growth 700 C | growth 725 C | growth 750 C | growth 775 C | growth 800 C |
+|---|---|---|---|---|---|---|
+| 2 in., 200 mm (today) | 1,000 | 700; none | 700 (700 to 750); none | 700 (650 to 750); none | 650 (650 to 700); none | none; none |
+| 2 in., 200 mm (today) | 1,300 | 700; none | 700; 600 | 700; none | 700; none | 650; none |
+| 2 in., 200 mm (today) | 1,500 | 750; none | 750 (700 to 750); none | 750 (700 to 750); none | 700 (700 to 750); none | 700; none |
+| 2 in., 200 mm (today) | 1,700 | 750; none | 750 (700 to 800); none | 750 (700 to 750); 600 | 750 (700 to 750); none | 700; none |
+| 10 mm, 200 mm (fits today's furnace) | 1,000 | 850; none | 850 (800 to 900); none | 800 (750 to 850); none | 800 (800 to 850); none | none; none |
+| 10 mm, 200 mm (fits today's furnace) | 1,300 | 900; none | 850; 750 | 850; none | 850; none | 800; none |
+| 10 mm, 200 mm (fits today's furnace) | 1,500 | 900; none | 900 (850 to 950); none | 850 (850 to 900); 750 | 850 (800 to 900); none | 850; none |
+| 10 mm, 200 mm (fits today's furnace) | 1,700 | 900; none | 900 (850 to 950); none | 900 (850 to 950); 800 | 900 (850 to 950); none | 850; none |
+| 10 mm, 100 mm | 1,000 | 900; none | 850 (850 to 950); none | 850 (800 to 950); none | 800 (800 to 950); none | none; none |
+| 10 mm, 100 mm | 1,300 | 900; none | 900; none | 900; none | 900; none | 850; none |
+| 10 mm, 100 mm | 1,500 | 950; none | 950 (900 to 1000); 900 | 900 (850 to 1000); 800 | 900 (850 to 1000); none | 900; none |
+| 10 mm, 100 mm | 1,700 | 950; none | 950 (900 to 1000); 950 | 950 (900 to 1000); 900 | 950 (850 to 1000); none | 900; none |
+| 10 mm, 50 mm | 1,000 | 950; none | 900; none | 900; none | 850; none | none; none |
+| 10 mm, 50 mm | 1,300 | 950; none | 950; 900 | 950; none | 950; none | 900; none |
+| 10 mm, 50 mm | 1,500 | 1000; none | 1000; none | 1000; 850 | 950; none | 950; none |
+| 10 mm, 50 mm | 1,700 | 1000; none | 1000; none | 1000; 950 | 1000; none | 1000; none |
+| 16 mm, 100 mm | 1,000 | 850; none | 850; none | 800; none | 750; none | none; none |
+| 16 mm, 100 mm | 1,300 | 850; none | 850; 750 | 850; none | 850; none | 800; none |
+| 16 mm, 100 mm | 1,500 | 900; none | 900; none | 850; 700 | 850; none | 850; none |
+| 16 mm, 100 mm | 1,700 | 900; none | 900; none | 900; 800 | 900; none | 850; none |
+| preheat off | 1,000 | yes; no | yes; no | yes; no | yes; no | no; no |
+| preheat off | 1,300 | yes; no | yes; no | yes; no | yes; no | yes; no |
+| preheat off | 1,500 | yes; no | yes; no | yes; yes | yes; no | yes; no |
+| preheat off | 1,700 | yes; no | yes; no | yes; yes | yes; yes | yes; no |
+

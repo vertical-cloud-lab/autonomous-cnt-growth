@@ -11,6 +11,10 @@
   heat-traced at 300, 450 and 600 C; each with the 2 in. preheat at 650, 700 and 750 C and two narrow preheats
   chosen from preheat.csv; 1,000, 1,300 and 1,700 sccm; each furnace's flat zone as modeled and 50 mm shorter or
   longer on each side (PR 89's bracket). The multi-zone furnace also with a 20 and an 80 mm transition.
+- window.csv: the operating window on PR 89's axes for today's preheat (2 in., 200 mm) and four narrow ones (10 mm
+  at 200 mm, which fits today's preheat furnace, 10 mm at 50 and 100 mm, 16 mm at 100 mm): preheat off and 600 to 1,000 C x growth furnace 700 to 800 C x 1,000, 1,300,
+  1,500 and 1,700 sccm at recipe A's ratio, dry; plus the wall-profile bracket (flat zones 50 mm shorter or longer)
+  for today's and the 10 mm preheats at 200 and 100 mm, at 725, 750 and 775 C and 1,000, 1,500 and 1,700 sccm.
 """
 from __future__ import annotations
 
@@ -98,6 +102,45 @@ def gap_cases(narrow: list[tuple[str, float, float]]) -> list[dict]:
     return cases
 
 
+WIN_GEOMS = {"D50L200": ("50", 200.0), "D10L200": ("10", 200.0), "D10L100": ("10", 100.0), "D10L50": ("10", 50.0),
+             "D16L100": ("16", 100.0)}
+WIN_TP = (600.0, 650.0, 700.0, 750.0, 800.0, 850.0, 900.0, 950.0, 1000.0)
+WIN_TF = (700.0, 725.0, 750.0, 775.0, 800.0)
+WIN_Q = (1000.0, 1300.0, 1500.0, 1700.0)
+
+
+def window_cases() -> list[dict]:
+    base = {k: v for k, v in BASE.items() if k != "Tf_C"}
+    cases = []
+
+    def add(tag, b, L, Tp, Tf, Q, sk):
+        geo = dict(shift=SHIFTS[sk])
+        if b is not None:
+            geo["pre_heated"] = L
+            if b != "50":
+                od, id_ = BORES[b]
+                geo.update(pre_od=od, pre_id=id_)
+        tt = "off" if Tp is None else f"{Tp:.0f}"
+        cases.append(dict(name=f"win_{tag}_T{tt}_F{Tf:.0f}_Q{Q:.0f}_s{sk}", group=tag, geo=geo, Q_sccm=Q, Tp_C=Tp,
+                          Tf_C=Tf, **base))
+
+    for Tf in WIN_TF:
+        for Q in WIN_Q:
+            add("off", None, None, None, Tf, Q, "0")
+            for tag, (b, L) in WIN_GEOMS.items():
+                for Tp in WIN_TP:
+                    add(tag, b, L, Tp, Tf, Q, "0")
+    for sk in ("m50", "p50"):
+        for Tf in (725.0, 750.0, 775.0):
+            for Q in (1000.0, 1500.0, 1700.0):
+                add("off", None, None, None, Tf, Q, sk)
+                for tag in ("D50L200", "D10L200", "D10L100"):
+                    b, L = WIN_GEOMS[tag]
+                    for Tp in WIN_TP:
+                        add(tag, b, L, Tp, Tf, Q, sk)
+    return cases
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "preheat"
     if which == "preheat":
@@ -108,4 +151,7 @@ if __name__ == "__main__":
         narrow = [(b, float(L), float(T)) for b, L, T in narrow]
         c = gap_cases(narrow)
         RG.write_design(HERE / "doe" / "gap.csv", c)
+    elif which == "window":
+        c = window_cases()
+        RG.write_design(HERE / "doe" / "window.csv", c)
     print(which, len(c), "cases")

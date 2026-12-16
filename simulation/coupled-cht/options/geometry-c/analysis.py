@@ -132,6 +132,40 @@ def gap_tables(d: pd.DataFrame) -> dict:
     return dict(table=G, multizone_w=W)
 
 
+WIN_NAME = {"D50L200": "2 in., 200 mm (today)", "D10L200": "10 mm, 200 mm (fits today's furnace)",
+            "D10L100": "10 mm, 100 mm", "D10L50": "10 mm, 50 mm", "D16L100": "16 mm, 100 mm"}
+
+
+def window_tables(d: pd.DataFrame) -> pd.DataFrame:
+    """The hottest preheat set point inside PR 89's limits, by preheat tube, growth set point and flow: on the
+    species link and on the twin's own law, at the modeled wall profile and (where run) the lowest over the profile
+    bracket; and whether the preheat-off setting itself passes."""
+    d = d.copy()
+    d["shift"] = d.name.str.extract(r"_s(m50|0|p50)$")[0]
+    rows = []
+
+    def hottest(q, col):
+        w = q[q[col].astype(bool) & q.Tp.notna()]
+        return float(w.Tp.max()) if len(w) else float("nan")
+
+    for (g, Tf, Q), q in d.groupby(["group", "Tf_C", "Q_sccm"]):
+        q0 = q[q["shift"] == "0"]
+        r = dict(geometry=g, Tf_C=Tf, Q_sccm=Q)
+        if g == "off":
+            r.update(off_in_window=bool(q0.in_window.astype(bool).any()),
+                     off_in_window_M1=bool(q0.in_window_M1.astype(bool).any()),
+                     off_in_window_all_profiles=bool(q.groupby("shift").in_window.apply(
+                         lambda s_: s_.astype(bool).any()).all()) if q["shift"].nunique() > 1 else None)
+        else:
+            r.update(hottest_M2=hottest(q0, "in_window"), hottest_M1=hottest(q0, "in_window_M1"))
+            if q["shift"].nunique() > 1:
+                per = [hottest(q[q["shift"] == sk], "in_window") for sk in ("m50", "0", "p50")]
+                r.update(hottest_M2_profile_low=float(np.nanmin(per)) if np.isfinite(per).any() else float("nan"),
+                         hottest_M2_profile_high=float(np.nanmax(per)) if np.isfinite(per).any() else float("nan"))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
 def md_table(df: pd.DataFrame, cols: list[tuple[str, str, str]]) -> str:
     """cols: (column, header, format)"""
     out = ["| " + " | ".join(h for _, h, _ in cols) + " |", "|" + "---|" * len(cols)]
@@ -214,6 +248,41 @@ def main():
                             ("H_M2_s", "Height, species link, um (16-84 %; wall profile)", ""),
                             ("H_M1_s", "Height, twin's own law, um", ""),
                             ("in_window_all_profiles", "In the window at every profile", "bool")]), ""]
+    if (OUT / "window_growth.csv").exists():
+        d = load("window")
+        W = window_tables(d)
+        W.to_csv(OUT / "window_table.csv", index=False, float_format="%.5g")
+        res["window"] = W.to_dict(orient="records")
+        Tfs = sorted(W.Tf_C.unique())
+        hdr = "| Preheat tube | sccm | " + " | ".join(f"growth {t:.0f} C" for t in Tfs) + " |"
+        out = [hdr, "|---|---|" + "---|" * len(Tfs)]
+        for g in ["D50L200", "D10L200", "D10L100", "D10L50", "D16L100"]:
+            for Q in sorted(W.Q_sccm.unique()):
+                cells = []
+                for Tf in Tfs:
+                    r = W[(W.geometry == g) & (W.Tf_C == Tf) & (W.Q_sccm == Q)]
+                    if not len(r):
+                        cells.append("")
+                        continue
+                    r = r.iloc[0]
+                    a = "none" if not np.isfinite(r.hottest_M2) else f"{r.hottest_M2:.0f}"
+                    b = "none" if not np.isfinite(r.hottest_M1) else f"{r.hottest_M1:.0f}"
+                    c = ""
+                    if "hottest_M2_profile_low" in r and np.isfinite(r.get("hottest_M2_profile_low", np.nan)):
+                        c = f" ({r.hottest_M2_profile_low:.0f} to {r.hottest_M2_profile_high:.0f})"
+                    cells.append(f"{a}{c}; {b}")
+                out.append(f"| {WIN_NAME.get(g, g)} | {Q:,.0f} | " + " | ".join(cells) + " |")
+        offrow = []
+        for Q in sorted(W.Q_sccm.unique()):
+            cells = []
+            for Tf in Tfs:
+                r = W[(W.geometry == "off") & (W.Tf_C == Tf) & (W.Q_sccm == Q)].iloc[0]
+                cells.append(("yes" if r.off_in_window else "no") + "; " + ("yes" if r.off_in_window_M1 else "no"))
+            offrow.append(f"| preheat off | {Q:,.0f} | " + " | ".join(cells) + " |")
+        lines += ["## The operating window on PR 89's axes (recipe A's ratio, dry)", "",
+                  "Hottest preheat set point, C, that passes all of PR 89's limits: species link (lowest to highest "
+                  "over the wall-profile bracket, where run); twin's own law. Preheat off: passes on each link.", "",
+                  *out, *offrow, ""]
     if (OUT / "map_ttau_growth.csv").exists():
         m = pd.read_csv(OUT / "map_ttau_growth.csv")
         off = m.H_term_M2_p50.max()
