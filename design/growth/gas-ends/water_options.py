@@ -200,7 +200,7 @@ def main() -> None:
 
     # W6 cost
     L += ["## W6. Parts and cost of the chosen design", "",
-          "The parts are BOM lines GW01 to GW14 in [`design/growth/bom.csv`](../../bom.csv): "
+          "The parts are BOM lines GW01 to GW16 in [`design/growth/bom.csv`](../../bom.csv): "
           f"{W['cost_usd'][0]:,} to {W['cost_usd'][1]:,} USD. The MFC is about 40 % of it; the saturator, its head "
           "and the cooler are about a third. The hygrometer (G44) and the argon supply are already in the BOM.", ""]
 

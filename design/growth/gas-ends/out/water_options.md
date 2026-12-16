@@ -18,7 +18,7 @@ Recipe A's ethylene share is 58%. AIST's rule of thumb (water about 1/1000 of th
 
 | Option | How it makes water | Covers 10 to 200 ppm at 1,000 to 1,700 sccm? | Set-point accuracy | Time to a new set point | Parts cost (USD) | Upkeep | Verdict |
 |---|---|---|---|---|---|---|---|
-| (a) Saturator on a split argon line at 10 C, metered by a 50 sccm MFC | argon bubbles through water at a set temperature and leaves saturated; the MFC sets how much joins the process gas | yes: 0.7 to 25 sccm of argon (1.4 to 49 % of full scale), and up to 400 ppm at 1,700 sccm | about 2 % above 50 ppm, 8 % at 10 ppm (W4) | seconds to the mixing tee; 5 to 15 min with the walls (W5) | 4,000 to 5,100 | top up the water once a year or so; sweep the saturator with argon after a refill (dissolved O2) | **chosen** |
+| (a) Saturator on a split argon line at 10 C, metered by a 50 sccm MFC | argon bubbles through water at a set temperature and leaves saturated; the MFC sets how much joins the process gas | yes: 0.7 to 25 sccm of argon (1.4 to 49 % of full scale), and up to 400 ppm at 1,700 sccm | about 2 % above 50 ppm, 8 % at 10 ppm (W4) | seconds to the mixing tee; 5 to 15 min with the walls (W5) | 4,800 to 6,000 | top up the water once a year or so; sweep the saturator with argon after a refill (dissolved O2) | **chosen** |
 | (b) Permeation tubes in an oven | water diffuses out through a polymer wall at a rate set by the oven's temperature | no: about 30,000 ng/min per device against the 273,000 needed, so 9 or 10 devices | about 2 % per device once settled | 1 to 2 h after an oven temperature change | 3,000 to 6,000 for the oven plus 500 to 1,000 a device (estimates; no public prices) | devices run down; weigh them | **rejected** |
 | (c) Commercial vapor delivery (Bronkhorst liquid MFC and evaporator, LI-COR LI-610) | meter liquid water and evaporate it, or a dew-point generator | no: the smallest liquid MFC starts at 5 mg/h (61 ppm at 1,700 sccm); the LI-610 bottoms out near 6,000 ppm | about 1 % of reading, in range | about a minute | 10,000 to 20,000 (estimate; quote only) | degassed water supply | **rejected** |
 | (d) Pre-blended moisture cylinders | a certified ppm of water in argon or helium, diluted by an MFC | no: blends found only to 100 ppm; about 170 ppm condenses at full cylinder pressure | +-10 % certified, and it drifts as the cylinder empties | fast to the tee; the same walls | 300 to 800 a cylinder plus a moisture-service regulator (estimates) | cylinder changes | **rejected** |
@@ -82,5 +82,5 @@ For the twin's campaigns this means water is a slow variable. Set it when the re
 
 ## W6. Parts and cost of the chosen design
 
-The parts are BOM lines GW01 to GW14 in [`design/growth/bom.csv`](../../bom.csv): 4,000 to 5,100 USD. The MFC is about 40 % of it; the saturator, its head and the cooler are about a third. The hygrometer (G44) and the argon supply are already in the BOM.
+The parts are BOM lines GW01 to GW16 in [`design/growth/bom.csv`](../../bom.csv): 4,800 to 6,000 USD. The MFC is about 40 % of it; the saturator, its head and the cooler are about a third. The hygrometer (G44) and the argon supply are already in the BOM.
 

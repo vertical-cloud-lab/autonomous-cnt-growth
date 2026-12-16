@@ -91,7 +91,7 @@ water:                                 # water addition (water_options.py); agen
   window_ppm_max: 300                  # DEC-341 (PR 89): water 0 to 300 ppm in the operating window
   saturator_C: 10.0                    # held by a thermoelectric cold plate; at least 5 C below the room, so no line condenses
   saturator_gauge_kPa: 1.5             # the tube's 0.95 kPa plus the side stream's fittings
-  cost_usd: [4000, 5100]               # sum of BOM lines GW01 to GW14 (updated from the BOM)
+  cost_usd: [4800, 6000]               # sum of BOM lines GW01 to GW16 (design/growth/bom.csv, 2026-12-16)
   accuracy:
     mfc_rdg_pct: 0.5                   # Alicat MC series: +-0.5 % of reading
     mfc_fs_pct: 0.1                    #   plus +-0.1 % of full scale (growth BOM G24 to G28 spec, "within about 1 %")
@@ -109,7 +109,7 @@ water:                                 # water addition (water_options.py); agen
       range: "yes: 0.7 to 25 sccm of argon (1.4 to 49 % of full scale), and up to 400 ppm at 1,700 sccm"
       accuracy: "about 2 % above 50 ppm, 8 % at 10 ppm (W4)"
       response: "seconds to the mixing tee; 5 to 15 min with the walls (W5)"
-      cost: "4,000 to 5,100"
+      cost: "4,800 to 6,000"
       upkeep: "top up the water once a year or so; sweep the saturator with argon after a refill (dissolved O2)"
       verdict: "chosen"
     permeation:

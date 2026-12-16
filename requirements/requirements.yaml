@@ -1545,3 +1545,123 @@
   result_note: null
   evidence: null
   pass_fail: true
+
+- id: REQ-371
+  statement: >-
+    Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S1 to S4: the window runs at 1.15 to 1.29 kPa, the purge at 1.42"
+  standard: "MTI OTF-1200X-S page, 'Pressure < 3 psig'"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; control/tests/test_faults.py (F10, F23, F24)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-372
+  statement: >-
+    Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S3: two Generant VRVI-250SS-V-.5 (0.5 psig) fitted to the data sheet's 3.44 slpm N2 at 110 % of set"
+  standard: "NFPA 45 (2024) 10.2.4.1, A.10.2.4.1 and A.10.2.4.2"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; flow test of the installed pair at commissioning"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-373
+  statement: >-
+    Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S6: 1.6 % of the LFL at the window's top in 150 cfm; REQ-908 counted sea-level liters"
+  standard: "NFPA 45 (2024) 7.4.1 (no recirculation); A.9.5.3(2) (25 % of the LFL)"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-374
+  statement: >-
+    Keep air and bubbler oil out of the hot tube with two passive one-way barriers on the outlet (a spring check valve and the bubbler's float check) and an inert purge during every cool-down of at least 100 times the tube's thermal contraction; catch soot and tars ahead of them in a trap without copper, changed when the cross reads 0.3 kPa above its clean value.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S5 and S7 (purge 587 times the contraction at 10 K/min)"
+  standard: "NFPA 55 (2023) via NFPA 1 (2024), backflow prevention"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; start-up self-test of the cross pressure"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-375
+  statement: >-
+    Put a hydrogen-rated flashback arrestor (stainless, without a built-in check valve) on the main outlet between the tube and the oil bubbler.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); NASA NSS 1740.16: use only hydrogen-rated flame arrestors; design/growth/gas-ends/README.md"
+  standard: "NASA NSS 1740.16; ISO 5175-1"
+  verification: inspection
+  verified_by: "assembly check against the BOM (GE05)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/README.md
+
+- id: REQ-376
+  statement: >-
+    Add water at the tube inlet, set per recipe step from 0 (line closed) and from 10 to 300 ppm by volume at 1,000 to 1,700 sccm, from a saturator on a split inert-gas line (no flammable gas in the liquid vessel), and reach at least 400 ppm at 1,700 sccm without new hardware.
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03, SQ-02, SQ-08]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84; DEC-341's window, water 0 to 300 ppm); design/growth/gas-ends/out/water_options.md W3. REQ-305 asks for up to 2,000 ppm: a 200 sccm MFC in parallel would add it (open question for Rob)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_water.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-377
+  statement: >-
+    Know the delivered water within 3 % of the set point above 50 ppm (8 % at 10 ppm) from the saturator's temperature, held within 0.2 C, its pressure and the carrier flow; check it at the exhaust cross with the hygrometer, and stop growth if the two disagree by more than a factor of two (plus 20 ppm) after the walls settle, or the saturator is more than 1 C off (F25).
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/water_options.md W4 (root sum of squares)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_faults.py (F25)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-378
+  statement: >-
+    Close the water line (two normally closed valves) whenever water_ppm is 0, on F25 and on any safe stop, and keep liquid water out of the tube: the saturator below the mixing tee, filled to 60 % at most, a 2 um droplet filter and a check valve after it, and the saturator at least 5 C below the room.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: gas handling
+  source: "agent-proposed (issue 84): liquid water on hot quartz cracks it; design/growth/gas-ends/out/failure_modes.md"
+  standard: null
+  verification: inspection
+  verified_by: "assembly check; control/tests (safe stop closes the water line)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/failure_modes.md
