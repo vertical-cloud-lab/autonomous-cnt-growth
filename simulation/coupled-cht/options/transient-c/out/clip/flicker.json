@@ -1,0 +1,15 @@
+{
+ "video": "transient_c.mp4",
+ "fps": 24.0,
+ "frames": 1008,
+ "moving": 74,
+ "holds": {
+  "1": 68,
+  "97": 5,
+  "110": 1
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}
