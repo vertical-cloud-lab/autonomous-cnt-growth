@@ -1,0 +1,72 @@
+{
+ "name": "tc_heatup_high775",
+ "mode": "heatup",
+ "point": "high775",
+ "gas": {
+  "AR": 991.6666666666667,
+  "H2": 708.3333333333333
+ },
+ "windows": 150,
+ "final": {
+  "t_s": 3000.0,
+  "coupon_center_C": 752.691,
+  "coupon_top_mean_C": 752.369512195122,
+  "coupon_top_min_C": 751.37,
+  "coupon_top_max_C": 753.16,
+  "coupon_spread_K": 1.7899999999999636,
+  "carrier_mean_C": 751.3100117739405,
+  "carrier_min_C": 734.78,
+  "sled_mean_C": 756.3048272552784,
+  "sled_min_C": 738.8100000000001,
+  "window_out_min_C": 626.477,
+  "window_out_max_C": 726.98,
+  "window_in_min_C": 656.769,
+  "window_in_mean_C": 692.1913956043957,
+  "window_dT_through_K": 22.890439908193116,
+  "tube_bottom_x0_min_C": 756.9499999999999,
+  "tube_flat_mean_C": 758.1393621077166
+ },
+ "first": {
+  "t_s": 20.0,
+  "coupon_center_C": 22.00400000000002,
+  "coupon_top_mean_C": 22.004000000000016,
+  "coupon_top_min_C": 22.00400000000002,
+  "coupon_top_max_C": 22.00400000000002,
+  "coupon_spread_K": 0.0,
+  "carrier_mean_C": 22.004937990580867,
+  "carrier_min_C": 22.003000000000043,
+  "sled_mean_C": 22.005690499040327,
+  "sled_min_C": 22.003000000000043,
+  "window_out_min_C": 22.180000000000007,
+  "window_out_max_C": 22.262,
+  "window_in_min_C": 22.144000000000005,
+  "window_in_mean_C": 22.170620879120907,
+  "window_dT_through_K": -0.04173988037278775,
+  "tube_bottom_x0_min_C": 22.206000000000017,
+  "tube_flat_mean_C": 22.262118288520792
+ },
+ "time_within_2K_of_run_end_s": 2480.0,
+ "time_within_5K_of_run_end_s": 2420.0,
+ "time_within_1K_of_run_end_s": 2540.0,
+ "coupon_change_last_60s_K": 0.002000000000066393,
+ "ref": {
+  "name": "tc_s_pre_high775",
+  "coupon_center_C": 752.5649999999999
+ },
+ "time_within_2K_of_ref_s": 2480.0,
+ "time_within_5K_of_ref_s": 2420.0,
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0138668253,
+  "gas_to_carrier": 0.384099396,
+  "gas_to_tube": 5.97338138,
+  "gas_to_sled": -0.464554535
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 898.8,
+  "tail": [
+   "bash: line 1:   492 Killed                  ( cd solid && export OMP_NUM_THREADS=1 CCX_NPROC_EQUATION_SOLVER=1 && exec ccx_preCICE -i solid -precice-participant Solid ) > solid/log.ccx 2>&1",
+   "fluid=0 solid=137"
+  ]
+ }
+}
