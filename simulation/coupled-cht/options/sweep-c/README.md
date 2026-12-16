@@ -8,10 +8,10 @@ tune and carries each case through to a predicted growth rate, catalyst lifetime
 **Status (2026-12-16):** first sweep, run on the runner by an agent (issue 84, PR 89); not yet reviewed by a person.
 The full grid is written as ORC jobs and has not run. Every result here is simulated.
 
-**In two sentences:** In option C the heat transfer is not the limit: across 886 settings the coupon sits 11 to 18 K
-below the growth furnace and stays uniform within 3 K, and the window and seals stay well inside their limits, so
-ethylene breakdown sets the operating window: preheat off (or at most 650 °C), growth furnace 725 to 775 °C, and
-1,000 to 1,700 sccm at recipe A's ratio. There the model predicts 21 to 46 µm/min and dry terminal heights of 310 to
+**In two sentences:** In option C the heat transfer is not the limit: across 886 settings the coupon sits 11 to 16 K
+below the growth furnace and stays uniform within 3 K, the window's tension stays under its 3.5 MPa limit (3.2 MPa at
+most) and the seals under 50 °C, so ethylene breakdown sets the operating window: preheat off (or at most 650 °C),
+growth furnace 725 to 775 °C, and 1,000 to 1,700 sccm at recipe A's ratio. There the model predicts 21 to 46 µm/min and dry terminal heights of 310 to
 410 µm (230 to 560 µm with uncertainty), and about seven times taller with 100 ppm of water, but the absolute heights
 probably run low against BYU's own forests, and the window's low-flow and preheat edges depend on the unmeasured
 furnace profile and on which chemistry-to-growth link holds.
@@ -30,11 +30,11 @@ limits? Which of those settings should the twin's first campaigns and Rob's tube
 | Step | Script | Cases | Where |
 |---|---|---|---|
 | 1D tube model (PR 87's `c_gas1d.py`: ring-to-ring radiation, Hausen convection, axial conduction) and CRECK C1-C3 plug flow along the whole tube (`c_chem1d.py`'s march, 114 species) | [`run1d.py`](run1d.py) | 886: furnace x flow with preheat off and 750 °C, preheat x flow, C₂H₄:H₂ x Ar or He dilution with preheat off and 750 °C, furnace x preheat, water, and 512 scrambled Sobol points; plus 20 at BYU's published recipe | runner, 4.0 s per case |
-| 3D growth zone (PR 87's `c_case.py`: OpenFOAM v2412 `chtMultiRegionSimpleFoam`, fvDOM radiation, coarse mesh of 213,810 cells) with `c_post.py` and the CalculiX window stress | [`run3d.py`](run3d.py) | 12 (`doe/c3d_runner.csv`): recipe A at 700, 750 and 800 °C, 300 and 2,000 sccm, 60 % Ar or He, C₂H₄:H₂ 0.25 and 4, and three corners | runner, 9 to 21 min per case on 3 cores (2,000 to 4,000 iterations) |
+| 3D growth zone (PR 87's `c_case.py`: OpenFOAM v2412 `chtMultiRegionSimpleFoam`, fvDOM radiation, coarse mesh of 213,810 cells) with `c_post.py` and the CalculiX window stress | [`run3d.py`](run3d.py) | 12 (`doe/c3d_runner.csv`): recipe A at 700, 750 and 800 °C, 300 and 2,000 sccm, 60 % Ar or He, C₂H₄:H₂ 0.25 and 4, and three corners | runner, 9 to 21 min per case on 3 cores (2,000 to 4,000 iterations); `c3_11`, run alone on one core, 42 min |
 | The 3D results carried to every 1D case: linear fits on the furnace's radiation, the gas's shortfall at the coupon and the gas conductivity, with leave-one-out errors | [`coupon.py`](coupon.py) | all | runner |
 | Growth: the twin's calibrated growth truth (PR 76) fed with each case's coupon temperature and its gas at the catalyst, two ways, with uncertainty | [`growth.py`](growth.py), [`twin_cov.py`](twin_cov.py) | all, 400 draws each | runner |
-| The chemistry along each 3D case's own growth-zone gas, against the 1D history, and the growth each gives | [`chem3d.py`](chem3d.py) | the 12 3D cases | runner, 7 s per case |
-| The agent-proposed furnace wall profile bracketed: each furnace's flat zone ending 50 mm sooner or later, through the 1D model, CRECK and growth | [`profile_check.py`](profile_check.py) | 6 settings x 3 profiles | runner, 1 min |
+| The chemistry along each 3D case's own growth-zone gas, against the 1D history, and the growth each gives | [`chem3d.py`](chem3d.py) | the 12 3D cases | runner, under 10 s per case |
+| The agent-proposed furnace wall profile bracketed: each furnace's flat zone ending 50 mm sooner or later, through the 1D model, CRECK and growth, and one 3D case with both flat zones shorter | [`profile_check.py`](profile_check.py) | 6 settings x 3 profiles; 1 in 3D | runner |
 | Window, ranking, termination forms, POC predictions, summary tables | [`analysis.py`](analysis.py) | all | runner |
 | Figures and clip | [`figures.py`](figures.py), [`clip.py`](clip.py) | 9 figures, one 23 s clip | runner |
 | The full grid: 300 3D cases, 10,800 1D cases, a medium-mesh check | [`orc/`](orc/BRIEF.md) | about 230 core-hours (340 allocated) | ORC, ready to post |
@@ -47,8 +47,8 @@ preheat off and at 750 °C), and 3D case `c3_00` gives back PR 87's `c_pre750` (
 
 The twin's growth truth (`twin/truth_growth.py` on PR 76's branch) carries the repo's kinetics and termination
 models: run 5's stretched-exponential catalyst death, run 9's collective stop (growth ends when the live fraction of
-catalyst falls to f_c), and their calibration on run 10's 92 literature datasets, with BYU's hot-wall history as the
-absolute anchor. It links the gas's history to growth through one number, the ethylene conversion before the
+catalyst falls to f_c), and their calibration on run 10's literature index (92 datasets, of which the twin fits 27 and
+uses 4 more as priors or noise), with BYU's hot-wall history as the absolute anchor. It links the gas's history to growth through one number, the ethylene conversion before the
 catalyst: some conversion speeds growth (alkynes and dienes feed the catalyst faster), more of it makes tar that
 shortens the catalyst's life. Two links give that conversion here:
 
@@ -67,7 +67,8 @@ the twin's water law, and a flow series in Rob's tube furnace settles it (result
 **Uncertainty.** 400 draws of the twin's 39 fitted constants, the twin's hidden run-to-run field (6 % on rate, 8 %
 on lifetime) and ±6 K on the coupon temperature, shared by all cases in a draw. The twin's linearized covariance is
 far too wide along a few poorly constrained directions (a one-sigma step along them raises the calibration's cost 5
-to 75 times more than a quadratic would), which put the median height 30 % below the best fit; `twin_cov.py scales`
+to 75 times more than a quadratic would), which in a first trial put the median height 30 % below the best fit
+(`worklog.md`, 03:40); `twin_cov.py scales`
 measures the width along each direction from the calibration's own cost and `growth.py` draws with those widths
 (median cost rise 38, against 40 expected for 39 constants). Bands are 16 to 84 %. One run's own scatter adds 10 %
 on rate and 13 % on lifetime.
@@ -100,8 +101,9 @@ furnace 750 °C, preheat off unless named. Heights are terminal heights from the
 ### 1. Heat transfer: the coupon, the window, the seals and the furnaces
 
 - **The coupon** sits 11 to 18 K below the growth furnace's set point in the 12 3D cases, and its top face stays
-  uniform within 1.5 to 2.8 K over 15 mm; its ±5 K zone covers the whole sampled face (14 mm) in every case, and the
-  fits put the spread under 3 K in all 886 settings. Fast, ethylene-rich gas cools it most: 18 K below at 80 %
+  uniform within 1.5 to 2.8 K over 15 mm; its ±5 K zone covers the whole sampled face (14 mm) in every case. Over the
+  886 settings, which stop short of that 18 K corner (80 % ethylene at 2,000 sccm), the fits put the offset at 11 to
+  16 K and the spread under 3 K. Fast, ethylene-rich gas cools it most: 18 K below at 80 %
   ethylene and 2,000 sccm, 15 K at recipe A's ratio and 2,000 sccm, 13 K at 20 % ethylene, against 12 K at 300 to
   1,200 sccm. Argon dilution warms it by about 1 K, as does the 750 °C preheat at 2,000 sccm, and the set point
   moves it one for one. The offset comes from the agent-proposed wall profile and gray quartz (see Limits), so it is
@@ -118,8 +120,9 @@ furnace 750 °C, preheat off unless named. Heights are terminal heights from the
 - **Time at temperature sets the breakdown.** Without preheat the gas spends 0.3 s (2,000 sccm) to 8.6 s (300 sccm)
   above 700 °C before it reaches the coupon; a 750 °C preheat raises that to 2.4 s and 27 s.
 - At recipe A without preheat, 91 % of the carbon is still ethylene at the catalyst (456 ppm C₂H₂, 36 ppm benzene,
-  0.2 % of the carbon in tar). With the 750 °C preheat, 64 % is left; of the 36 % converted, 71 % went to ethane and
-  methane, which do not feed or poison the catalyst, and 3.8 % of the carbon is tar (2,900 ppm benzene).
+  0.2 % of the carbon in tar). With the 750 °C preheat, 64 % is left; of the 36 % converted, 71 % went to alkanes (59 % to
+  ethane, 9 % to methane), which the species link counts as neither feeding nor poisoning the catalyst, and 3.8 % of
+  the carbon is tar (2,900 ppm benzene).
 - At 300 sccm with the 750 °C preheat only 36 % of the ethylene is left and a fifth of the carbon is tar: the
   over-cracking RISK-349 names, here at 750 °C rather than 850 °C because the gas lingers.
 - A hotter growth furnace converts more inside the growth zone itself: 76 % left and 2,066 ppm C₂H₂ at 800 °C.
@@ -154,7 +157,7 @@ furnace 750 °C, preheat off unless named. Heights are terminal heights from the
 **Against BYU's history and the literature** ([`sweepc_literature`](out/figures/sweepc_literature.png)). BYU's
 published recipe (311/338 sccm H₂/C₂H₄, the one in BYU's growth history; 750 °C, 10 ppm water assumed) run through
 option C grows 174 µm in 5.5 min (149 to 205) and stops at 460 µm (389 to 561). BYU measured 224 to 633 µm at
-5.5 min (four runs), 1,000 µm at 30 min and 1,300 µm at 50 min. The twin itself predicts 234 µm at 5.5 min in BYU's
+5.5 min (four runs), 1,000 µm at 30 min and 1,300 µm at 50 min. The twin itself predicts 235 µm at 5.5 min in BYU's
 own 1 in. tube, so option C at BYU's flow grows about a quarter less than BYU's tube: its wider tube keeps the gas
 above 700 °C for 3.6 s instead of about 1.5 s. Recipe A's higher flow (1,200 sccm) recovers that. Both predictions
 sit at the low end of BYU's history, and neither reaches BYU's millimeter forests at 30 to 50 min. The in-situ curves
@@ -176,8 +179,8 @@ Limits (`analysis.py`): tar takes at most 20 % of the catalyst's life (species l
 still ethylene at the catalyst; median initial rate at least 10 µm/min; coupon spread at most 5 K; window tension
 at most 3.5 MPa (half the design tension); seals under 150 °C.
 
-- **518 of 886 settings pass every limit** on the species link. The rest fail on tar (268), slow growth (110) or
-  over-cracked ethylene (59). None fails on coupon uniformity, window stress or seal temperature: in option C the gas
+- **518 of 886 settings pass every limit** on the species link. The other 368 fail on tar (268), slow growth (110) or
+  over-cracked ethylene (59); some fail more than one. None fails on coupon uniformity, window stress or seal temperature: in option C the gas
   chemistry, not the heat transfer, bounds the window.
 - **On the twin's own law only 67 pass** (all of them inside the species link's window too), because that law charges
   all converted ethylene to the catalyst's life. Without preheat it needs 1,500 sccm or more at recipe A's ratio.
@@ -197,9 +200,10 @@ at most 3.5 MPa (half the design tension); seals under 150 °C.
   passes on both links and fits the controllers. Predicted: coupon 737.1 °C (spread 2.0 K), 0.84 s above 700 °C
   before the coupon, 96 % of the carbon still ethylene and 0.05 % in tar; 31 µm/min (26 to 38), a 5.9 min lifetime
   (4.5 to 7.4) and a 364 µm terminal height (275 to 486); the twin's own law gives 248 µm (188 to 341). Moving the
-  furnaces' flat zones 50 mm either way changes its height by 5 % or less.
-- The tallest predicted settings inside the limits (2.7 to 4.2 mm) all combine a high ratio with 100 to 300 ppm of
-  water, so they rest on the twin's water law.
+  furnaces' flat zones 50 mm either way changes its height by 5 % or less on the species link (20 % on the twin's
+  own law).
+- The tallest predicted settings inside the limits (2.7 to 4.2 mm) all have 100 to 300 ppm of water (at C₂H₄:H₂ 1.4
+  to 3.9), so they rest on the twin's water law.
 
 ### 5. What the twin's campaigns should explore first
 
@@ -222,22 +226,23 @@ Ranked by how much each setting moves the predicted height (standardized effects
 
 - **A flow series at BYU's ratio** (750 °C, 5.5 min, 1 in. tube, preheat off): 200, 325, 649, 1,000 and 1,500 sccm.
   The species link predicts 192, 214, 235, 244 and 251 µm; the twin's own law 83, 275, 235, 150 and 115 µm. Their
-  bands do not overlap at 200 or 1,500 sccm, so five runs pick the link. No new hardware; this is the cheapest
+  bands do not overlap at 200, 1,000 or 1,500 sccm, so five runs pick the link. No new hardware; this is the cheapest
   check here (`out/rob_tube_predictions.csv`).
 - **POC-301's preheat sweep** (off, 600, 650, 700, 725, 750 °C; option C's predictions in `out/poc_predictions.csv`):
   the species link predicts a gentle fall (350 to 204 µm), the twin's own law a cliff above 650 °C (294 to 14 µm), with
-  benzene at the outlet rising from 36 to 2,900 ppm. Its coupon thermocouples check the 11 to 18 K offset, the
+  benzene at the catalyst rising from 36 to 2,900 ppm. Its coupon thermocouples check the 11 to 18 K offset, the
   number the agent-proposed wall profile sets.
 - **POC-IS-01, stage T** (in-situ height in Rob's tube): a growth curve rather than one end height separates the
   rate from the lifetime (the two move in opposite directions with temperature), and T-c and T-e's fouling count
   should scale with the predicted tar: 0.2 % of the carbon without preheat, 3.8 % with the 750 °C preheat.
 - **A water series,** if a bubbler or humidified hydrogen line can be added: 0, 10, 50, 100 and 300 ppm at BYU's
-  recipe. The twin predicts about 7 times the dry height at 100 ppm; one series checks its largest lever.
+  recipe. In option C at recipe A the twin predicts about 7 times the dry height at 100 ppm; one series checks its
+  largest lever.
 
 ## Figures
 
 Each PNG has a JSON beside it with the numbers it shows and its sources (`figures.py`; Doumont style, checked by
-`viz/style.py`). The clip [`out/clip/sweepc_results.mp4`](out/clip/sweepc_results.mp4) holds five of them for
+[`media/figures-v3/style.py`](../../../../media/figures-v3/style.py), loaded through `../../viz/figures.py`). The clip [`out/clip/sweepc_results.mp4`](out/clip/sweepc_results.mp4) holds five of them for
 5 s each; it is on the lab's YouTube channel, unlisted, as a preliminary cut:
 https://www.youtube.com/watch?v=LFsrYccUxKg.
 
@@ -248,7 +253,7 @@ https://www.youtube.com/watch?v=LFsrYccUxKg.
 | [`sweepc_height_map`](out/figures/sweepc_height_map.png) | Without preheat, the tallest forests grow at high flow: 518 µm at 2,000 sccm, 800 °C |
 | [`sweepc_rate_tar`](out/figures/sweepc_rate_tar.png) | Growth rate climbs 5 times from 700 to 800 °C; tar builds where the gas lingers hot |
 | [`sweepc_preheat`](out/figures/sweepc_preheat.png) | A 750 °C preheat holds the gas above 700 °C 4 times longer, cutting predicted height 42 % |
-| [`sweepc_species`](out/figures/sweepc_species.png) | A 750 °C preheat breaks down 36 % of the ethylene, 71 % of it into ethane and methane |
+| [`sweepc_species`](out/figures/sweepc_species.png) | A 750 °C preheat breaks down 36 % of the ethylene, 71 % of it into alkanes |
 | [`sweepc_operating_window`](out/figures/sweepc_operating_window.png) | Without preheat, the minimum flow rises from 300 sccm at 700 °C to 1,200 at 800 °C |
 | [`sweepc_coupon`](out/figures/sweepc_coupon.png) | In 12 runs the coupon sits 11 to 18 K below the furnace and stays uniform within 2.8 K |
 | [`sweepc_window`](out/figures/sweepc_window.png) | The window's peak tension stays at 3.2 MPa or less, under half of fused quartz's 7 MPa |
@@ -262,13 +267,14 @@ https://www.youtube.com/watch?v=LFsrYccUxKg.
 - **The furnace wall profile is agent-proposed.** Both furnaces are boundary conditions: flat at the set point over
   the heated length, a cos² fall to room temperature over the 120 mm vestibule. No measured profile of this furnace
   family was found; a thermocouple traverse would replace it. It sets the coupon's offset from the set point
-  (11 to 18 K here) and the gas's time above 700 °C. In 3D, both flat zones 50 mm shorter put recipe A's coupon
-  (750 °C preheat) 17.4 K below the set point instead of 12.3 K, with a 2.4 K spread and 2.9 MPa in the window
-  ([`profile_check.py`](profile_check.py) `3d -50`, `out/3d/wp_-50mm_*`). On the gas side, with each furnace's
+  (11 to 18 K in the 3D cases) and the gas's time above 700 °C. In 3D, both flat zones 50 mm shorter put recipe A's
+  coupon (750 °C preheat) 17.4 K below the set point instead of 12.3 K, with a 2.4 K spread and 2.9 MPa in the
+  window ([`profile_check.py`](profile_check.py) `3d -50`, `out/3d/wp_-50mm_*`). On the gas side, with each furnace's
   flat zone ending 50 mm sooner or later (`out/profile_check.csv`; coupon temperature held), the time above
-  700 °C at recipe A without preheat is 0.6 or 2.1 s instead of 1.3 s. The height at 1,500 and 2,000 sccm without
-  preheat moves 5 % or less, but at 300 sccm, or with the 750 °C preheat, it moves 1.5 to 1.7 times either way
-  (species link; more on the twin's law). So the window's low-flow edge and its preheat limit rest on this profile,
+  700 °C at recipe A without preheat is 0.6 or 2.1 s instead of 1.3 s. On the species link the height at 1,500 and
+  2,000 sccm without preheat moves 5 % or less, at 800 °C and 1,200 sccm 1.25 to 1.35 times, and at 300 sccm or with
+  the 750 °C preheat 1.5 to 1.7 times either way; the twin's own law moves up to 20 % at 1,500 sccm and up to 6.7
+  times at 300 sccm or with the preheat. So the window's low-flow edge and its preheat limit rest on this profile,
   and the starting recipe does not. The traverse is the first measurement to make on the furnaces.
 - **Gray, opaque quartz.** As in PR 87: the real coupon sees part of the furnace wall through the tube, which pulls it
   toward the set point, so the offset and the window's cold spot are upper bounds.
@@ -282,7 +288,8 @@ https://www.youtube.com/watch?v=LFsrYccUxKg.
   with the same mechanism, which cancels part of a common bias. CRECK's split of converted ethylene between
   ethane, methane and tar is also what separates the two growth links; no measurement in this tube checks it yet.
 - **The growth link.** The twin is calibrated on literature data, with BYU's hot-wall history as its anchor. At BYU's
-  recipe it predicts 234 µm at 5.5 min and about 610 µm by 50 min, against 224 to 633 µm and 1,300 µm measured; so
+  recipe it predicts 235 µm at 5.5 min and about 610 µm at 60 min, against 224 to 633 µm at 5.5 min and 1,300 µm at
+  50 min measured; so
   absolute heights here lean low, and the comparisons between settings are firmer than the absolute numbers. The
   catalyst is the twin's BYU baseline (3 nm Fe on 30 nm Al₂O₃).
 - **Twelve 3D cases.** The coupon, window and slot numbers for the other cases come from linear fits on 12 3D cases
@@ -298,7 +305,7 @@ https://www.youtube.com/watch?v=LFsrYccUxKg.
   the twin's stored standard errors (ratio 1.000).
 - **Convergence:** each 3D case's coupon probe moves less than 0.05 K over its last 200 iterations (`run3d.py`
   adds up to two blocks of 1,000 iterations until it does; the JSON records the iterations run).
-- **Figures:** every figure's JSON says `"checks": "pass"` (`viz/style.py`: one full-sentence title of 5 to 19 words,
+- **Figures:** every figure's JSON says `"checks": "pass"` (`media/figures-v3/style.py`: one full-sentence title of 5 to 19 words,
   type sizes, no overlaps, nothing at the frame's edge); `clip.py` refuses a figure that does not.
 - **Clip:** `clip.py`'s frame checks and `media/narrated/2026-12-13-v4/check_flicker.py` (no A-B-A frames).
 - **Provenance:** `python .claude/skills/provenance/scripts/manifest.py check` on `out/figures` and `out/clip`.
@@ -320,7 +327,8 @@ https://www.youtube.com/watch?v=LFsrYccUxKg.
 - `out/figures/`, `out/clip/`, `out/viz/` (the 3D section the close-ups are cut from).
 - `orc/`: the ORC brief, specs, Slurm scripts and submit script.
 
-To rerun on the runner (Python 3.12 with Cantera 3.2, the OpenFOAM image from `../../cht/`, CalculiX's `ccx`, and a
+To rerun on the runner (Python 3.12 with Cantera 3.2, PR 87's OpenFOAM image `cnt-cht:2412-ob` built from
+`../../docker/Dockerfile`, CalculiX's `ccx`, and a
 checkout of PR 76's `claude/twin-truth` as `TWIN_ROOT`):
 
 ```

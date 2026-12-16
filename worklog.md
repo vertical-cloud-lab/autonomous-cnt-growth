@@ -26,17 +26,19 @@ release notes).
   not touch; the CAD checks and the control tests were skipped (no CadQuery or pytest in this run's environment). The
   sweep's own checks: `c3_00` reproduces PR 87's `c_pre750` and `run1d.py` its `c_chem1d` at recipe A; all 12 3D cases
   settled (coupon probe under 0.05 K per 200 iterations); the nine figures pass the Doumont checks; the clip passes its
-  frame checks and `check_flicker.py` (0 A-B-A events).
+  frame checks and `check_flicker.py` (0 A-B-A events). A second agent checked about 240 of the README's numbers
+  against `out/`; its 13 small mismatches are fixed (the sweep's `worklog.md`, 05:52).
 - **Found:** all simulated (agent-run, unmeasured):
-  - The coupon sits 11 to 18 K below the growth furnace and stays uniform within 2.8 K; the window peaks at 2.6 to
-    3.2 MPa against 7, and the seals stay at 46 °C or cooler. So the gas chemistry, not the heat transfer, bounds the
-    window: 518 of 886 settings pass, and the rest fail on tar (268), slow growth (110) or over-cracking (59).
+  - The coupon sits 11 to 18 K below the growth furnace in the 12 3D cases (11 to 16 K over the 886 settings) and
+    stays uniform within 2.8 K; the window peaks at 2.6 to 3.2 MPa against 7, and the seals stay at 46 °C or cooler.
+    So the gas chemistry, not the heat transfer, bounds the window: 518 of 886 settings pass, and the rest fail on tar
+    (268), slow growth (110) or over-cracking (59), some on more than one.
   - Window: preheat off (at most 650 °C), 725 to 775 °C, 1,000 to 1,700 sccm at recipe A's ratio, C₂H₄:H₂ 1 to 4.
     There, dry, 21 to 46 µm/min and 310 to 410 µm terminal height (230 to 560 µm with uncertainty); 100 ppm of water
     gives about 7 times that, through the twin's water law.
   - A 750 °C preheat cuts the height 42 % (species link) to 95 % (the twin's own law); the two links agree within
     2 times in 63 % of the settings.
-  - The agent-proposed furnace profile: flat zones 50 mm shorter or longer move the height 1.5 to 1.7 times at
+  - The agent-proposed furnace profile: flat zones 50 mm shorter or longer move the species link's height 1.5 to 1.7 times at
     300 sccm or with the preheat, 5 % or less at 1,500 sccm and above; in 3D the shorter flat zone puts recipe A's
     coupon 17 K below the set point instead of 12 K.
   - At BYU's recipe, option C grows 174 µm in 5.5 min against BYU's measured 224 to 633 µm, so absolute heights

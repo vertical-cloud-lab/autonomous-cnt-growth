@@ -45,7 +45,7 @@ first; this sweep reuses its setup, image, provenance tools and packing.
    log, fix it in the repo on the thread's branch, resubmit that row alone (`--array=<row>`). List every case whose
    coupon probe still moved more than 0.05 K over its last 200 iterations after the two extra blocks of 1,000.
 5. **Pack and bring back:** first, on ORC, run `python options/sweep-c/chem3d.py "orc_*" chem3d_orc.csv` with the
-   jobs' `CHT_RUNS` and with `TWIN_ROOT` set to a worktree of `origin/claude/twin-truth` (about 7 s per case, on
+   jobs' `CHT_RUNS` and with `TWIN_ROOT` set to a worktree of `origin/claude/twin-truth` (under 10 s per case, on
    each case's final gas field). It says where along the grid the 1D chemistry departs from the 3D gas; bring back
    `out/chem3d_orc.csv`. Then `bash orc/pack.sh` (bundles of at most 5 GB, sha256 in `MANIFEST.csv`), and on the
    runner fetch with run 11's `pack.py` into `simulation/coupled-cht/options/sweep-c/orc/results/sweepc1/` (check

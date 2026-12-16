@@ -261,11 +261,13 @@ def species(df, name="sweepc_species"):
     on = dict(rows)["preheat 750 °C"]
     gone = 1 - on.cshare_C2H4
     sat_share = on.cshare_saturated / gone
+    c_tot = 2 * on.x_C2H4_ppm / on.cshare_C2H4          # all carbon, ppm of C atoms
+    eth, meth = 2 * on.x_C2H6_ppm / c_tot / gone, on.x_CH4_ppm / c_tot / gone
     title = (f"A 750 °C preheat breaks down {100 * gone:.0f} % of the ethylene, {100 * sat_share:.0f} % of it "
-             f"into ethane and methane")
+             f"into alkanes")
     fig, ax = frame(title, tag="SIMULATED  |  1D tube model, Cantera 3.2 CRECK C1-C3",
                     rect=(0.24, 0.22, 0.46, 0.50))
-    parts = [("ethylene", "cshare_C2H4", S.LIGHT), ("ethane, methane", "cshare_saturated", S.GRAY),
+    parts = [("ethylene", "cshare_C2H4", S.LIGHT), ("alkanes", "cshare_saturated", S.GRAY),
              ("C₂H₂ and unsaturates", "cshare_active", S.DARK), ("tar", "cshare_tar", S.EMPH)]
     for i, (lab, r) in enumerate(rows):
         x0 = 0.0
@@ -300,8 +302,9 @@ def species(df, name="sweepc_species"):
     S.save(fig, name, out=OUT, numbers=nums,
            notes="Carbon shares at the coupon's position from the 1D plug-flow march (each 5 mm ring a constant-"
                  "pressure reactor, CRECK C1-C3 HT, 114 species); recipe A at 1,200 sccm unless named; growth "
-                 "furnace 750 C. Dark gray: C2H2 and the dienes and alkynes that speed growth; blue: tar (benzene, "
-                 "naphthalene, cyclopentadiene and kin).",
+                 "furnace 750 C. Gray: alkanes (methane, ethane, propane, butanes; with the 750 C preheat, ethane takes "
+                 f"{100 * eth:.0f} % of the converted carbon and methane {100 * meth:.0f} %); dark gray: C2H2 and the "
+                 "dienes and alkynes that speed growth; blue: tar (benzene, naphthalene, cyclopentadiene and kin).",
            sources=[SRC("out/1d/runner_1d.csv", "1D cases")])
 
 
