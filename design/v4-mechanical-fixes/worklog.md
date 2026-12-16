@@ -82,3 +82,11 @@ assembly check still running on the runner. The retry started at 22:10, picked t
 - **23:29, uploads (unlisted, no notify):** full chamber clip fE42N5_IY8g (254.0 s, superseding AOsjXiKSUSM),
   1:58 _LMD7ZcmKVo (39.0 s), 2:15 W5evawAcsYU (25.2 s), 2:21 Azjds4okdg4 (14.7 s); 4:26 was R8Ag-6mCAMs (14.0 s).
   The first try failed: YouTube refuses titles over 100 characters (the chamber's was 103).
+- **23:45, growth assembly replay re-run** (vendor CAD on, `check_assembly.py` with the BOM and the model), because
+  `steps.json` changed on this branch and the committed `check_assembly.txt` predated it. The new parts insert
+  cleanly (the locator at step 6, the chiller at step 11, the hold-down at step 15). Three failures remain, all in
+  step 3: the DAQ's two M4 screws from above hit the LabJack T7's vendor model, and so do the hex key's two
+  positions. The base, `claude/video-v3` at 81bb6a0, gives the same three in a separate worktree (00:09). So they come from
+  the vendor cache, which now has the T7 (it mounts through floor keyholes, left for Sterling as before), not from
+  this branch. The old report's one failure, the limit controllers against the controls box, passes on both.
+  `check_assembly.txt` updated to this run.
