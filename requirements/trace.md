@@ -1,12 +1,12 @@
 # Trace summary
 
-21 science questions, 99 requirements; 0 errors, 2 warnings.
+21 science questions, 102 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
-| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 19 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 21 |
-| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-341, REQ-401 | 0 of 10 |
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 22 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 24 |
+| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401 | 0 of 13 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
@@ -45,6 +45,9 @@
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
 - REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
 - REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+- REQ-390: The side view (camera and backlight) crosses the growth tube's wall only through flat, polished fused-quartz windows whose thickness, apart from a uniform wedge of 10 arcmin or less, varies by 2 um or less over the camera field (16 x 12 mm), with faces parallel to the tube's axis within 0.5 degree, so the wall adds no more than 2 um per mm of height to the scale error and 1 um to the front-to-back error of a forest's height.
+- REQ-391: The window section holds one atmosphere outside-in (the load lock pumped to 10 Torr with the inner gate open) at the growth temperature with the slots' cold spots, at or below fused quartz's design tension of 6.8 MPa (1,000 psi) at every corner and joint, from heat-up through cool-down.
+- REQ-392: When the side view uses a backlight narrower than the lens's acceptance, the backlight's axis is aimed parallel to the coupon's top, through the far window at the growth temperature, within 0.5 mrad (0.03 degree) in the vertical plane, so the aim adds less than 5 um to the front-to-back error of a forest's height.
 - REQ-341: Keep the side view's optical path through any hot window at 80 % or more of its clean backlight transmission between cleanings, and restore it to 95 % or more with an automated cleaning step (for a hot-wall tube, an air burn-out with no sample inside) that needs no manual step.
 - REQ-342: Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
 - REQ-343: Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the hot zone, so that REQ-310's run time holds.
@@ -155,13 +158,14 @@
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 48 | 9,669 | 14,277 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 47 | 9,669 | 14,277 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 35 | 5,563 | 8,001 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 25 | 11,224 | 12,713 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 23 | 5,360 | 6,271 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 24 | 5,360 | 6,271 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 50 | 10,168 | 11,307 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 4 | 210 | 245 | 0 |
