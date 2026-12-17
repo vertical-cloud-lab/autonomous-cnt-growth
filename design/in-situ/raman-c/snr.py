@@ -163,7 +163,7 @@ def evaluate(pname: str, lam0: float, T_C: float, beta_g532: float, kcase: str, 
     A_las = laser_area_m2(place)
     A_bg = A_las * place["bg_area_factor"]
     ex = excitation_T(place, film_nm, film, lam0)
-    P_cap = PAR["laser"]["power_mW"] * ex
+    P_cap = PAR["laser"]["power_mW"] * PAR["laser"]["sm_fiber_coupling"] * ex
     P_heat = heating_limit_mW(place, kcase, limit_K) / PAR["heating"]["absorptance"]
     P = min(P_cap, P_heat)
     nphot = P * 1e-3 / (H * C / (lam0 * 1e-9))
@@ -191,7 +191,7 @@ def evaluate(pname: str, lam0: float, T_C: float, beta_g532: float, kcase: str, 
             for t_mm, d_mm in ((WB["flat_thickness_mm"], WB["flat_distance_mm"]),
                                (WB["cover_thickness_mm"], WB["cover_distance_mm"])):
                 conf = min(1.0, w_strip_mm / (2 * ap["na_z"] * (d_mm + t_mm / 2)))
-                n_at_glass = nphot / max(ex, 1e-12) * PAR["system"]["head_T"] * PAR["system"]["dichroic_T"]
+                n_at_glass = nphot / max(ex, 1e-12) * PAR["system"]["head_T"] * PAR["system"]["dichroic_T"]  # at the cover
                 win += n_at_glass * dens * t_mm * conf * omega * eta
         res[name] = dict(lam_nm=lam_s, pos=b["pos"], fwhm=b["fwhm"], rel=b["rel"], signal_e_s=sig, eta=eta,
                          glow_e_s_cm1=glow, film_glow_e_s_cm1=glow_film, window_e_s_cm1=win)

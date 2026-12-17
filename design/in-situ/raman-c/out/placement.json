@@ -1,18 +1,18 @@
 {
  "backlight_side_1in": {
-  "na_x": 0.05945945945945946,
-  "na_z": 0.044203413940256064,
-  "axis_tilt_up_deg": 0.8741070203098253,
+  "na_x": 0.05789473684210526,
+  "na_z": 0.043421052631578964,
+  "axis_tilt_up_deg": 0.8292810192682957,
   "limits": {
    "up_slot": 0.07568093385214007,
    "down_slot": 0.048832684824902724,
    "down_carrier": 0.02894736842105267,
    "x_slot": 0.0933852140077821,
-   "optic": 0.05945945945945946
+   "optic": 0.05789473684210526
   },
-  "omega_sr": 0.008257082840439288,
+  "omega_sr": 0.007897493997597612,
   "spot_z": -5.725,
-  "working_distance_mm": 185.0,
+  "working_distance_mm": 190.0,
   "label": "backlight-side flat, 1 in. optics behind a dichroic (proposed)",
   "changes": "a dichroic and hot mirror in the 60 mm gap in front of the backlight; no change to the tube, the furnace or the camera path"
  },
@@ -25,28 +25,28 @@
    "down_slot": 0.048832684824902724,
    "down_carrier": 0.02894736842105267,
    "x_slot": 0.0933852140077821,
-   "optic": 0.12162162162162163
+   "optic": 0.11842105263157894
   },
   "omega_sr": 0.015347836845713676,
   "spot_z": -5.725,
-  "working_distance_mm": 185.0,
+  "working_distance_mm": 190.0,
   "label": "backlight-side flat, 2 in. optics behind a dichroic",
   "changes": "as above with 2 in. optics; the slot then limits the aperture along x"
  },
  "camera_side_coaxial": {
-  "na_x": 0.05945945945945946,
-  "na_z": 0.044203413940256064,
-  "axis_tilt_up_deg": 0.8741070203098253,
+  "na_x": 0.05789473684210526,
+  "na_z": 0.043421052631578964,
+  "axis_tilt_up_deg": 0.8292810192682957,
   "limits": {
    "up_slot": 0.07568093385214007,
    "down_slot": 0.048832684824902724,
    "down_carrier": 0.02894736842105267,
    "x_slot": 0.0933852140077821,
-   "optic": 0.05945945945945946
+   "optic": 0.05789473684210526
   },
-  "omega_sr": 0.008257082840439288,
+  "omega_sr": 0.007897493997597612,
   "spot_z": -5.725,
-  "working_distance_mm": 185.0,
+  "working_distance_mm": 190.0,
   "label": "camera-side flat, coaxial with the camera through a dichroic",
   "changes": "a tilted dichroic in the telecentric lens's 46.5 mm gap (adds astigmatism and offset to the height images)"
  },

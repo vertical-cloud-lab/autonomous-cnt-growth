@@ -8,17 +8,22 @@ forest:
   emissivity: 0.98                 # VACNT forests absorb 98 to 99 % in the visible (Mizuno et al. 2009, PNAS 106, 6044)
   absorptance: 0.98
   # G band photons per incident photon per steradian from an optically thick forest at 532 nm, room temperature: low,
-  # mid, high. beta = S / (alpha_in + alpha_out): graphite's absorption (alpha about 3.3e5 cm-1 at 532 nm) and a G-band
-  # Raman efficiency 50 to 230 times diamond's (README, "The Raman yield"). Literature check in literature/constants.md.
-  beta_g532_per_sr: [3.0e-11, 1.0e-10, 3.0e-10]
-  raman_intensity_at_T: 0.7        # band area near 735 C relative to room temperature, before the Bose factor (assumed)
+  # mid, high. beta = sigma_G / (sigma_abs,532 + sigma_abs,580) per carbon atom (literature/constants.md, item 4):
+  # low = nanographite (Cancado 2007, 3.4e-12 to 5.0e-12); mid = graphene's absolute G efficiency (Klar et al. 2013,
+  # scaled to 2.33 eV) over graphite's absorption, 3.3e-11; high = graphite (Wada and Solin 1981) and black carbons
+  # (Le et al. 2017), 1.0e-10 to 1.5e-10. A forest that absorbs less per atom than graphite could sit 2 to 4 times higher.
+  beta_g532_per_sr: [5.0e-12, 3.0e-11, 1.0e-10]
+  raman_intensity_at_T: 0.7        # band area near 735 C relative to room temperature, before the Bose factor (assumed;
+                                   # no source gives it, 0.5 to 1.0; measure it in the first heated blank run)
 
 heating:
   # (k_ax along the tubes, k_tr across them), W/m/K, for a MWCNT forest near 1000 K in H2/C2H4 at 1 atm
+  # (literature/constants.md, item 7): low = 1 to 3 vol % as-grown forest (Ivanov et al. 2006 scaled); mid = Ivanov's
+  # as-grown arrays plus 0.01 to 0.03 from H2 in the pores; high = annealed-quality forests (Ivanov, Yang et al. 2002)
   conductivity_cases:
-    low: [1.0, 0.10]
-    mid: [3.0, 0.25]
-    high: [10.0, 0.50]
+    low: [1.0, 0.04]
+    mid: [3.0, 0.10]
+    high: [10.0, 0.30]
   spot_radius_um: [50, 100, 150, 250, 400]   # 1/e intensity radius of a Gaussian spot
   side_height_mm: 0.30             # round spot on the side wall: center above the coupon top
   top_forest_height_mm: 1.0        # top view: forest height (the coupon is this far below the spot)
@@ -36,7 +41,7 @@ placements_common:
   line_mm: 2.0
   optic_1in_clear_mm: 22.0         # 1 in. achromat, clear aperture (Thorlabs AC254 series: 90 % of 25.4 mm)
   optic_2in_clear_mm: 45.0         # 2 in. achromat (AC508 series)
-  side_optic_distance_mm: 185.0    # forest face to the objective: 158.5 mm to the dichroic at y = -165, then 26.5 mm
+  side_optic_distance_mm: 190.0    # forest face to the objective: 165 mm to the dichroic at y = -171.5, then 25 mm
   top_distance_mm: 160.0           # forest top to a lens just outside the lid (lid insulation about 100 mm, agent est.)
 
 bands:                             # MWCNT forest at 532 nm; temperature and laser-energy coefficients (literature/)
@@ -46,7 +51,9 @@ bands:                             # MWCNT forest at 532 nm; temperature and las
   2D: {pos_cm1_rt: 2690.0, dpos_dT: -0.060, dpos_dEL: 100.0, fwhm_rt: 70.0, dfwhm_dT: 0.030, area_rel_g_532: 0.6}
 
 laser:
-  power_mW: 50.0                   # C22a, WP-532-SOL-50
+  power_mW: 100.0                  # C22a respecified: the 100 mW model (the BOM's alternative, WP-532-SOL-100) ...
+  sm_fiber_coupling: 0.60          # ... into a single-mode fiber (core <= 25 um also works): a 105 um core cannot make
+                                   # the 60 um line at 190 mm (etendue 0.023 mm rad against 0.0026; README)
   compare_nm: [457, 532, 633, 785]
 
 system:                            # transmissions (agent estimates unless noted)

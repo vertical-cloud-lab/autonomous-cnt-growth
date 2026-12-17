@@ -1,0 +1,221 @@
+% References behind design/in-situ/raman-c/literature/precedents.md (issue 84, 2026-12-17).
+% Every DOI was checked against Crossref (api.crossref.org/works/<doi>) on 2026-12-17, except
+% lipookthan2010thesis (DataCite DOI, checked at api.datacite.org and doi.org). Theses and vendor pages
+% carry a stable URL instead. note = how it was read: full text (open copy; where), abstract-only,
+% title only, or vendor page. Row numbers (R1 to R28) refer to the precedent table.
+
+% ---- A. ARES (AFRL) ----
+@article{nikolaev2014wallselective,
+  title = {Discovery of Wall-Selective Carbon Nanotube Growth Conditions via Automated Experimentation},
+  author = {Nikolaev, Pavel and Hooper, Daylond and Perea-L{\'o}pez, Nestor and Terrones, Mauricio and Maruyama, Benji},
+  journal = {ACS Nano}, year = {2014}, volume = {8}, number = {10}, pages = {10214--10222},
+  doi = {10.1021/nn503347a},
+  note = {R1. abstract-only (OpenAlex): over 100 experiments a day with automated control and in situ Raman; linear regression maps SWCNT vs MWCNT selectivity in water-assisted CVD}
+}
+@article{nikolaev2016autonomy,
+  title = {Autonomy in materials research: a case study in carbon nanotube growth},
+  author = {Nikolaev, Pavel and Hooper, Daylond and Webber, Frederick and Rao, Rahul and Decker, Kevin and Krein, Michael and Poleski, Jason and Barto, Rick and Maruyama, Benji},
+  journal = {npj Computational Materials}, year = {2016}, volume = {2}, pages = {16031},
+  doi = {10.1038/npjcompumats.2016.31},
+  note = {R2. full text (open access, nature.com PDF), Methods: cold-wall chamber on a two-axis stage over an inverted Raman microscope; 532 nm Verdi V6 at 0-2 W heats 10 um Si pillars and excites Raman through a 50x extra-long working distance objective, about 5 um spot; spectra every 5 s, about 300 s per run; T from Si Stokes/anti-Stokes shift, 10-20 C accuracy; G area normalized by laser power, Bose factor and a Si reference (200 mW, 30 s) and fit to a growth curve}
+}
+@article{rao2012chirality,
+  title = {In situ evidence for chirality-dependent growth rates of individual carbon nanotubes},
+  author = {Rao, Rahul and Liptak, David and Cherukuri, Tonya and Yakobson, Boris I. and Maruyama, Benji},
+  journal = {Nature Materials}, year = {2012}, volume = {11}, number = {3}, pages = {213--216},
+  doi = {10.1038/nmat3231},
+  note = {R3. abstract-only (publisher preview): first in situ Raman growth rates of individual SWCNTs, scaling with chiral angle; setup details not read}
+}
+@article{rao2013phase,
+  title = {Revealing the Impact of Catalyst Phase Transition on Carbon Nanotube Growth by in Situ Raman Spectroscopy},
+  author = {Rao, Rahul and Pierce, Neal and Liptak, David and Hooper, Daylond and Sargent, Gordon and Semiatin, S. Lee and Curtarolo, Stefano and Harutyunyan, Avetik R. and Maruyama, Benji},
+  journal = {ACS Nano}, year = {2013}, volume = {7}, number = {2}, pages = {1100--1107},
+  doi = {10.1021/nn304064u},
+  note = {R4. abstract-only (OpenAlex): Fe and Ni catalyst lifetimes of individual SWNTs by in situ Raman, 500-1400 C; Fe lifetime rises sharply near 1100 C}
+}
+@article{chang2020bayesian,
+  title = {Efficient Closed-loop Maximization of Carbon Nanotube Growth Rate using Bayesian Optimization},
+  author = {Chang, Jorge and Nikolaev, Pavel and Carpena-N{\'u}{\~n}ez, Jennifer and Rao, Rahul and Decker, Kevin and Islam, Ahmad E. and Kim, Jiseob and Pitt, Mark A. and Myung, Jay I. and Maruyama, Benji},
+  journal = {Scientific Reports}, year = {2020}, volume = {10}, pages = {9040},
+  doi = {10.1038/s41598-020-64397-3},
+  note = {R5. full text (open access), ARES description and Results: 532 nm CW laser at 1-2 W heats the pillar to 800-1000 C and excites Raman; spectra every ~5 s for ~5 min; integrated G intensity gives an S-shaped curve, sigmoid fit gives the maximum growth rate; about 100 experiments (about 8 h) to converge; 1 to about 750 Torr}
+}
+@article{rao2021diameter,
+  title = {Advanced machine learning decision policies for diameter control of carbon nanotubes},
+  author = {Rao, Rahul and Carpena-N{\'u}{\~n}ez, Jennifer and Nikolaev, Pavel and Susner, Michael A. and Reyes, Kristofer G. and Maruyama, Benji},
+  journal = {npj Computational Materials}, year = {2021}, volume = {7}, pages = {157},
+  doi = {10.1038/s41524-021-00629-y},
+  note = {R6. full text (open access), Results and Methods: 6 W 532 nm Verdi; pillars up to 1200 C; growth 500-900 C, 2-50 Torr; in situ spectra every 3 s; RBM fits on room-temperature pre/post scans at 0.2 mW, 30 s}
+}
+
+% ---- B. In-situ Raman during CNT growth ----
+@article{chiashi2004coldwall,
+  title = {Cold wall CVD generation of single-walled carbon nanotubes and in situ Raman scattering measurements of the growth stage},
+  author = {Chiashi, Shohei and Murakami, Yoichi and Miyauchi, Yuhei and Maruyama, Shigeo},
+  journal = {Chemical Physics Letters}, year = {2004}, volume = {386}, number = {1-3}, pages = {89--94},
+  doi = {10.1016/j.cplett.2003.12.126},
+  note = {R7. full text (author version, photon.t.u-tokyo.ac.jp/~maruyama/papers/03/cpl_chiashi.pdf): Joule-heated Si plate, 850 C from the Si peak shift; 488 nm, about 2 mW, 2 um spot through a top quartz window; a spectrum every second; G band rose nearly linearly after a fast initial rise}
+}
+@article{kaminska2007imaging,
+  title = {Real-time in situ Raman imaging of carbon nanotube growth},
+  author = {Kaminska, K. and Lefebvre, J. and Austing, D. G. and Finnie, P.},
+  journal = {Nanotechnology}, year = {2007}, volume = {18}, number = {16}, pages = {165707},
+  doi = {10.1088/0957-4484/18/16/165707},
+  note = {R8. abstract-only (OpenAlex): global Raman imaging during growth; individual nanotubes detected even at 875 C; distinct nucleation and growth phases}
+}
+@article{dittmer2008local,
+  title = {In situ Raman studies of single-walled carbon nanotubes grown by local catalyst heating},
+  author = {Dittmer, S. and Olofsson, N. and Ek Weis, J. and Nerushev, O. A. and Gromov, A. V. and Campbell, E. E. B.},
+  journal = {Chemical Physics Letters}, year = {2008}, volume = {457}, number = {1-3}, pages = {206--210},
+  doi = {10.1016/j.cplett.2008.04.008},
+  note = {R9. not read (no abstract available to the run); setup taken from ekweis2011thesis}
+}
+@phdthesis{ekweis2011thesis,
+  title = {Carbon nanotubes: in situ studies of growth and electromechanical properties},
+  author = {Ek Weis, Johan}, school = {University of Edinburgh}, year = {2011},
+  url = {https://era.ed.ac.uk/handle/1842/5786},
+  note = {R9. full text (Edinburgh ERA, open), chapter 6: micro-heater under a microscope; 514 nm chosen because the blackbody is weaker at shorter wavelengths; about 3 um spot below 1 mW/um2; 630-670 C from blackbody fits; no blackbody effect seen since only the small heater is hot; amorphous carbon deposited at the laser spot at 630 C, 30 sccm C2H4}
+}
+@article{picher2009selfdeactivation,
+  title = {Self-Deactivation of Single-Walled Carbon Nanotube Growth Studied by in Situ Raman Measurements},
+  author = {Picher, Matthieu and Anglaret, Eric and Arenal, Raul and Jourdain, Vincent},
+  journal = {Nano Letters}, year = {2009}, volume = {9}, number = {2}, pages = {542--547},
+  doi = {10.1021/nl802661z},
+  note = {R10. abstract-only (OpenAlex): kinetics limited by precursor mass transport or by catalytic decomposition depending on pressure and T; initial rate and lifetime inversely correlated; activation energy of defect healing. Setup (laser, cell) not read}
+}
+@article{picher2010activation,
+  title = {High temperature activation and deactivation of single-walled carbon nanotube growth investigated by in situ Raman measurements},
+  author = {Picher, Matthieu and Anglaret, Eric and Jourdain, Vincent},
+  journal = {Diamond and Related Materials}, year = {2010}, volume = {19}, number = {5-6}, pages = {581--585},
+  doi = {10.1016/j.diamond.2009.12.003},
+  note = {R11. title only (no abstract or open copy found)}
+}
+@article{picher2011diameter,
+  title = {Processes Controlling the Diameter Distribution of Single-Walled Carbon Nanotubes during Catalytic Chemical Vapor Deposition},
+  author = {Picher, Matthieu and Anglaret, Eric and Arenal, Raul and Jourdain, Vincent},
+  journal = {ACS Nano}, year = {2011}, volume = {5}, number = {3}, pages = {2118--2125},
+  doi = {10.1021/nn1033086},
+  note = {R12. abstract-only (OpenAlex): RBMs at two laser wavelengths track the diameter distribution; three processes identified (nucleation threshold, encapsulation, coarsening)}
+}
+@article{picher2012defect,
+  title = {Influence of the growth conditions on the defect density of single-walled carbon nanotubes},
+  author = {Picher, Matthieu and Navas, Hugo and Arenal, Raul and Quesnel, Etienne and Anglaret, Eric and Jourdain, Vincent},
+  journal = {Carbon}, year = {2012}, volume = {50}, number = {7}, pages = {2407--2416},
+  doi = {10.1016/j.carbon.2012.01.055},
+  note = {R13. title only; an open author copy exists on HAL (hal-00802066) but HAL answered with a bot check}
+}
+@article{navas2017diameter,
+  title = {Unveiling the Evolutions of Nanotube Diameter Distribution during the Growth of Single-Walled Carbon Nanotubes},
+  author = {Navas, Hugo and Picher, Matthieu and Andrieux-Ledier, Amandine and Fossard, Fr{\'e}d{\'e}ric and Michel, Thierry and Kozawa, Akinari and Maruyama, Takahiro and Anglaret, Eric and Loiseau, Annick and Jourdain, Vincent},
+  journal = {ACS Nano}, year = {2017}, volume = {11}, number = {3}, pages = {3081--3088},
+  doi = {10.1021/acsnano.7b00077},
+  note = {R14. abstract-only (OpenAlex): in situ and ex situ Raman show the diameter distribution evolving during growth; Ostwald ripening of catalyst particles}
+}
+@article{finnie2009dynamics,
+  title = {The dynamics of the nucleation, growth and termination of single-walled carbon nanotubes from in situ Raman spectroscopy during chemical vapor deposition},
+  author = {Finnie, Paul and Li-Pook-Than, Andrew and Lefebvre, Jacques},
+  journal = {Nano Research}, year = {2009}, volume = {2}, number = {10}, pages = {783--792},
+  doi = {10.1007/s12274-009-9076-x},
+  note = {R15. full text (open access, Springer), Experimental and Results: Linkam CCR1000 mini hot-wall reactor viewed from the end of the heater; 532 nm, about 0.3 W defocused to about 100 um (about 30 uW/um2) because 12 mW/um2 can ignite forests in air; 20x objective NA 0.60; 15 s spectra; faint blackbody tail at 725 C, appreciable under D and G at 875 C; RBMs weak at temperature}
+}
+@article{lipookthan2010phases,
+  title = {Phases of Carbon Nanotube Growth and Population Evolution from in Situ Raman Spectroscopy during Chemical Vapor Deposition},
+  author = {Li-Pook-Than, Andrew and Lefebvre, Jacques and Finnie, Paul},
+  journal = {The Journal of Physical Chemistry C}, year = {2010}, volume = {114}, number = {25}, pages = {11018--11025},
+  doi = {10.1021/jp912056x},
+  note = {R16. not read directly (an NRC accepted manuscript exists); its figures are reproduced in lipookthan2010thesis}
+}
+@mastersthesis{lipookthan2010thesis,
+  title = {In situ Raman spectroscopy of carbon nanotube growth by chemical vapor deposition},
+  author = {Li-Pook-Than, Andrew}, school = {University of Ottawa}, year = {2010},
+  doi = {10.20381/ruor-19300},
+  note = {R16. full text (uO Research, open): Linkam CCR1000 (about 80 cm3, lid and window); 20x LWD objective NA 0.6, defocused, about 30 uW/um2; 5 s (Co) and 0.7 s (Co/alumina) per spectrum; 700-875 C; blackbody rises steeply with T and above 875 C hides the G baseline}
+}
+@article{bock2012optical,
+  title = {Optical feedback mechanisms in laser induced growth of carbon nanotube forests},
+  author = {Bock, M. C. D. and Denk, R. and Wirth, C. T. and Goldberg-Oppenheimer, P. and Hofmann, S. and Baumberg, J. J.},
+  journal = {Applied Physics Letters}, year = {2012}, volume = {100}, number = {1}, pages = {013112},
+  doi = {10.1063/1.3670328},
+  note = {R17. full text (author copy, np.phy.cam.ac.uk): laser-induced CVD of MWCNT forests on fused silica; 532 nm CW, 1 um spot, 50x LWD objective; growth at 70-180 mW, Raman at 10 mW, spectra every 2 s; at 170 mW and above the center is saturated by blackbody (above 700 C); optimum about 750 C}
+}
+@article{labbaye2014insitu,
+  title = {In situ Raman spectroscopy for growth monitoring of vertically aligned multiwall carbon nanotubes in plasma reactor},
+  author = {Labbaye, T. and Canizar{\`e}s, A. and Gaillard, M. and Lecas, T. and Kovacevic, E. and Boulmer-Leborgne, Ch. and Strunskus, T. and Raimboux, N. and Simon, P. and Guimbreti{\`e}re, G. and Ammar, M. R.},
+  journal = {Applied Physics Letters}, year = {2014}, volume = {105}, number = {21}, pages = {213109},
+  doi = {10.1063/1.4902915},
+  note = {R18. abstract-only (OpenAlex, OSTI record 22392073): portable, highly sensitive Raman on a PECVD reactor despite a huge working distance, fast growth, high temperature and plasma; "alternating" method; NEXAFS ex situ check. Laser, power and T not read (HAL copy behind a bot check)}
+}
+@article{reinholdlopez2015insitu,
+  title = {In Situ Raman Monitoring of the Formation and Growth of Carbon Nanotubes via Chemical Vapor Deposition},
+  author = {Reinhold-L{\'o}pez, Karla and Braeuer, Andreas and Romann, Bettina and Popovska-Leipertz, Nadejda and Leipertz, Alfred},
+  journal = {Procedia Engineering}, year = {2015}, volume = {102}, pages = {190--200},
+  doi = {10.1016/j.proeng.2015.01.126},
+  note = {R19. abstract-only (OpenAlex): cold-wall CCVD reactor, Fe nanoparticles and acetylene; Raman of the solid (D, G, D/G) and of the gas phase (composition, temperature) vs time; open PDF returned 403}
+}
+@phdthesis{dee2020thesis,
+  title = {In situ monitoring and control of carbon nanotube synthesis},
+  author = {Dee, Nicholas T.}, school = {Massachusetts Institute of Technology}, year = {2020},
+  url = {https://hdl.handle.net/1721.1/125479},
+  note = {R20. full text (MIT DSpace, open), chapter 5: cold-wall CVD, Si heater in a flat rectangular borosilicate tube; B&W Tek custom 532 nm probe (NA 0.22, about 100 um spot, 10 mm working distance, rated to 80 C) 2 mm above the tube, with fans, thermocouple, steel radiation shield and black PLA cap; laser up to 495 mW; above 600 C the glow saturates the detector; temperature limit 650 C with the large-hole shield, peaks to 675 C with a small hole at lower SNR; G/D and Si-peak loss tracked}
+}
+@article{geohegan2003insitu,
+  title = {In situ growth rate measurements and length control during chemical vapor deposition of vertically aligned multiwall carbon nanotubes},
+  author = {Geohegan, D. B. and Puretzky, A. A. and Ivanov, I. N. and Jesse, S. and Eres, G. and Howe, J. Y.},
+  journal = {Applied Physics Letters}, year = {2003}, volume = {83}, number = {9}, pages = {1851--1853},
+  doi = {10.1063/1.1605793},
+  note = {R21. abstract-only, plus the ORNL page web.ornl.gov/~geohegandb/insitucvd.html (HeNe reflectivity, substrate vertical in a tube furnace, beam through the front window); not Raman}
+}
+
+% ---- C. High-temperature Raman beyond CNTs ----
+@article{simon2003pulsed,
+  title = {High temperatures and Raman scattering through pulsed spectroscopy and CCD detection},
+  author = {Simon, P. and Moulin, B. and Buixaderas, E. and Raimboux, N. and Herault, E. and Chazallon, B. and Cattey, H. and Magneron, N. and Oswalt, J. and Hocrelle, D.},
+  journal = {Journal of Raman Spectroscopy}, year = {2003}, volume = {34}, number = {7-8}, pages = {497--504},
+  doi = {10.1002/jrs.1020},
+  note = {R22. abstract-only (OpenAlex): pulsed excitation with a Pockels-cell gate or an ICCD removes thermal emission; ICCD spectra in the 2000 C range on alumina and zirconia}
+}
+@article{osipov2019hightemperature,
+  title = {High-temperature Raman spectroscopy},
+  author = {Osipov, Armenak A.},
+  journal = {Pure and Applied Chemistry}, year = {2019}, volume = {91}, number = {11}, pages = {1749--1756},
+  doi = {10.1515/pac-2019-0115},
+  note = {R23. abstract-only (OpenAlex): methods for recording Raman spectra of melts at high temperature, with emphasis on time-resolved filtering of thermal radiation}
+}
+@article{montagnac2013graphite,
+  title = {Anharmonicity of graphite from UV Raman spectroscopy to 2700K},
+  author = {Montagnac, G. and Caracas, R. and Bobocioiu, E. and Vittoz, F. and Reynard, B.},
+  journal = {Carbon}, year = {2013}, volume = {54}, pages = {68--75},
+  doi = {10.1016/j.carbon.2012.11.004},
+  note = {R24. bibliographic record only (no abstract or open copy found); cited only for what the title states}
+}
+@article{zhang2023remote,
+  title = {In Situ High-Temperature Raman Spectroscopy via a Remote Fiber-Optic Raman Probe},
+  author = {Zhang, Bohong and Tekle, Hanok and O'Malley, Ronald J. and Smith, Jeffrey D. and Gerald, Rex E. and Huang, Jie},
+  journal = {IEEE Transactions on Instrumentation and Measurement}, year = {2023}, volume = {72}, pages = {1--8},
+  doi = {10.1109/TIM.2023.3244238},
+  note = {R25. abstract-only (OpenAlex): portable fiber-optic Raman probe with a custom external telescope that extends the working distance; glass and slag up to 1400 C}
+}
+@article{zhang2023moldflux,
+  title = {In Situ and Real-Time Mold Flux Analysis Using a High-Temperature Fiber-Optic Raman Sensor for Steel Manufacturing Applications},
+  author = {Zhang, Bohong and Tekle, Hanok and O'Malley, Ronald J. and Sander, Todd and Smith, Jeffrey D. and Gerald, Rex E. and Huang, Jie},
+  journal = {Journal of Lightwave Technology}, year = {2023}, volume = {41}, number = {13}, pages = {4419--4429},
+  doi = {10.1109/JLT.2023.3239428},
+  note = {R25. abstract-only (OpenAlex): portable fiber-optic Raman sensor on molten mold flux at 1400 C}
+}
+
+% ---- D. Commercial heated cells ----
+@misc{linkam_ccr1000,
+  title = {CCR1000 catalyst cell reactor: specifications}, author = {{Linkam Scientific Instruments}},
+  url = {https://linkamscientific.squarespace.com/ccr1000-specifications},
+  note = {R26. vendor page read 2026-12-17: ambient to 1000 C; up to 200 C/min; 5 bar max; 1/16 in. gas connectors; sample 5.9 mm diameter, 6 mm internal height; quartz window (thickness not given); objective working distance at least 8.0 mm; water-cooled}
+}
+@misc{linkam_ts_brochure,
+  title = {TS1500, TS1200 and TS1000 Systems (brochure)}, author = {{Linkam Scientific Instruments}},
+  url = {https://spegroup.ru/upload/wikifiles/370365.pdf},
+  note = {R27. distributor-hosted copy of the Linkam brochure, read 2026-12-17: TS1000 to 1000 C, 17x3 mm cup, objective WD 7.1 mm; TS1200 to 1200 C, 10x5 mm, 8.6 mm; TS1500 to 1500 C, 7x3 or 7x6 mm, 6.1 mm (9 mm for the 6 mm cup); 1.7 mm light aperture; large quartz lid window, water-cooled; inert-gas purge; hydrogen cannot be used; filter or polarizer advised above 800 C because of heater glow}
+}
+@misc{specac_raman_chamber,
+  title = {Raman Microscope Reaction Chamber (Harrick), product datasheet}, author = {{Specac}},
+  url = {https://specac.com/wp-content/uploads/2026/05/Raman-Microscope-Reaction-Chamber_.pdf},
+  note = {R28. vendor datasheet read 2026-12-17: HRHVC-MRA-XXX; 180 degree backscatter; flat 13 mm x 2 mm SiO2 window (Al2O3 option); 8 mm optical aperture; ambient to 910 C under vacuum; 1e-6 torr to 25.8 ktorr as printed; 316 stainless steel; gas over or through the bed}
+}
