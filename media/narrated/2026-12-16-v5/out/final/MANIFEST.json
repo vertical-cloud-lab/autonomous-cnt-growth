@@ -1,0 +1,102 @@
+{
+  "generated_utc": "2026-12-16T02:14:19Z",
+  "git_commit": "25aa2ae53e31721bb8759fae051a2c85c9186719",
+  "git_dirty": false,
+  "sources": [
+    "media/narrated/2026-12-16-v5/script.md",
+    "media/narrated/2026-12-16-v5/narrate.py",
+    "media/narrated/2026-12-16-v5/cards.py",
+    "media/narrated/2026-12-16-v5/build_video.py",
+    "media/narrated/2026-12-16-v5/check_flicker.py",
+    "media/narrated/2026-12-16-v5/check_frames.py",
+    "media/narrated/2026-12-16-v5/check_narration.py",
+    "media/narrated/2026-12-16-v5/fetch_clips.py",
+    "media/narrated/2026-12-16-v5/clips.json",
+    "media/narrated/2026-12-16-v5/upload.py",
+    "media/narrated/2026-12-16-v5/step_titles.py",
+    "media/narrated/2026-12-16-v5/twin_numbers.json"
+  ],
+  "command": "python fetch_clips.py --raw work/raw --release work/release --out work/clips --proxy socks5://127.0.0.1:1080; python narrate.py script.md --out work/audio; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4 --plan-only; python cards.py --out work/cards --timeline work/timeline.json; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4; python check_flicker.py work/video.mp4 --timeline work/timeline.json --out work/flicker.json; python check_frames.py work/video.mp4 --timeline work/timeline.json --out work/frames; python check_narration.py --audio work/audio --out work/narration_check.md (in media/narrated/2026-12-16-v5, at this commit; uploaded MP4 b2hv5sJhPR4, sha256 a63f1f7f9d8aa85629084d25ab56dcf8673270e56b49d49406643a69adde1090)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0+cpu",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "cringe-filter": "0.2.0",
+    "yt-dlp": "2026.12.12",
+    "opencv-python-headless": "5.1.0.95"
+  },
+  "files": [
+    {
+      "path": "beats_1.jpg",
+      "bytes": 1055616,
+      "sha256": "f94d3259a2de758a4bd29a69bbb86c8df785f4ac33fcc9e9ded78c6e130fa3ea"
+    },
+    {
+      "path": "beats_2.jpg",
+      "bytes": 1155379,
+      "sha256": "e738499de553082fa852e70646b893a505ba514478f6ecf126d4db2b9c1cd865"
+    },
+    {
+      "path": "beats_3.jpg",
+      "bytes": 1239464,
+      "sha256": "418e2bb0e1ce160f46ef8f891683e07b4bc4e20770e005117ad11c2df4e5aa07"
+    },
+    {
+      "path": "beats_4.jpg",
+      "bytes": 1132598,
+      "sha256": "803faba0b8d25f6dcded6257b116ca7b215956f3a70e3449f2b857b9ff6258bd"
+    },
+    {
+      "path": "beats_5.jpg",
+      "bytes": 657429,
+      "sha256": "5d20df1e412b8db587366fa9465936a63b61b2112eaa0fcd405041431a4be5d7"
+    },
+    {
+      "path": "chapters.txt",
+      "bytes": 457,
+      "sha256": "0a9f95d38485ff8574a15c15d2f49d808f977e0af08ae54932c4d3f63064b5d3"
+    },
+    {
+      "path": "contact_sheet.jpg",
+      "bytes": 1632197,
+      "sha256": "12666f40b7cbdd2c7143461844b5c6683800827efb7acafa3efe79d170f252c6"
+    },
+    {
+      "path": "flicker.json",
+      "bytes": 5918,
+      "sha256": "d27969c3831c8003a10e97c5310333b04ec16980399733cbb39a9119f7a5d2b9"
+    },
+    {
+      "path": "flicker.txt",
+      "bytes": 6257,
+      "sha256": "28213e5a54f8d71dcaa0983203e8427f235d23d840a87ba21b651b117cd8ecd8"
+    },
+    {
+      "path": "frames.json",
+      "bytes": 183,
+      "sha256": "f623d8439b765522b1a0f9b097e73b86ac2ed0d361cb36a3f2876795d0fc9aae"
+    },
+    {
+      "path": "narration_check.md",
+      "bytes": 8159,
+      "sha256": "557e6967719843fce143a804fe42c1120f149ad81ed661767e8e64c8c1f86ea3"
+    },
+    {
+      "path": "timeline.json",
+      "bytes": 55400,
+      "sha256": "7284d83ced426d5a829597712be28541198975f2abfef47cfae7623d62c3d670"
+    },
+    {
+      "path": "upload.txt",
+      "bytes": 4885,
+      "sha256": "0a8f209f5581f82597cb211887ef46a7886057a35479b11d5337beaccd5777cd"
+    }
+  ]
+}
