@@ -51,13 +51,19 @@
    "detail": "front-most part beside the lid at y = -150.6 mm; snout top at z = 3.5 (latch from 4.0)"
   },
   {
+   "name": "X-VSR20A stays inside its 55 to 75 mm height range over z +-6 mm",
+   "ok": true,
+   "detail": "55.7 to 67.7 mm (nominal 61.7); X-LSM025A 21 mm below it on the plate"
+  },
+  {
    "name": "head, stages and dichroic at least 8 mm from the furnace (front face, latch, fittings, base)",
    "ok": true,
-   "detail": "head 9.0 mm, stage_z 15.7 mm, stage_x 8.4 mm, dichroic 10.4 mm"
+   "detail": "head 9.0 mm, stage_z 8.0 mm, stage_x 33.1 mm, dichroic 10.4 mm"
   }
  ],
  "xcm": 71.0,
- "seconds": 139.9,
+ "vsr_height_mm": 61.7,
+ "seconds": 130.1,
  "Y_D": -171.5,
  "Z_D": -3.337,
  "spot": [

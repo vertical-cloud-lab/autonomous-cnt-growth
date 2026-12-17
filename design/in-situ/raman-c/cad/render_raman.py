@@ -75,13 +75,13 @@ def tag():
 OVERVIEW_CAM = [(1250.0, -1650.0, 900.0), (180.0, -120.0, -120.0), (0, 0, 1)]
 OVERVIEW_LABELS = [
     ("Raman head on\ntwo stages", (120.0, MR.Y_D, MR.Z_D + 20), (1180, 260)),
-    ("Dichroic box, behind\nthe backlight", (30.0, -165.0, 26.0), (300, 270)),
-    ("Backlight, 470 nm", (-60.0, -214.0, 40.0), (60, 470)),
-    ("Growth furnace", (-120.0, -100.0, -60.0), (60, 640)),
+    ("Dichroic box, behind\nthe backlight", (0.0, -172.0, 20.0), (60, 250)),
+    ("Backlight, 470 nm\n(drawn see-through)", (-30.0, -214.1, -30.0), (60, 450)),
+    ("Growth furnace", (-60.0, -185.2, -200.0), (60, 660)),
     ("Spectrometer (C22)", (470.0, -200.0, -240.0), (1180, 880)),
     ("Laser (C22a)", (700.0, -200.0, -206.0), (1480, 700)),
 ]
-CLIP_OVERVIEW_CAM = [(980.0, -1180.0, 640.0), (150.0, -110.0, -90.0), (0, 0, 1)]
+CLIP_OVERVIEW_CAM = [(1090.0, -1320.0, 760.0), (175.0, -115.0, -105.0), (0, 0, 1)]
 SECTION_CAM = [(-1050.0, -60.0, 330.0), (0.0, 0.0, -20.0), (0, 0, 1)]
 SECTION_LABELS = [
     ("Collection cone\nNA 0.058 x 0.043", (0.0, -95.0, -3.0), (560, 300)),
@@ -94,7 +94,7 @@ SECTION_LABELS = [
 CLOSE_CAM = [(-2.2, -13.0, -3.9), (0.0, -6.5, -5.70), (0, 0, 1)]
 CLOSE_LABELS = [
     ("Forest's side face", (-0.6, -6.5, -4.9), (120, 330)),
-    ("Laser line, 2 mm long,\n60 um tall", (-0.5, -6.52, -5.72), (560, 700)),
+    ("Laser line, 2 mm long,\n60 µm tall", (-0.5, -6.52, -5.72), (560, 700)),
     ("Coupon top", (0.4, -6.9, -5.8), (1220, 800)),
 ]
 
@@ -117,7 +117,7 @@ def stills():
                  or k in ("platform_preheat", "shims_preheat", "deck"))
     RO.frame(Pfull, OVERVIEW_CAM, OUT / "raman_overview.png",
              "The Raman head shares the backlight's window flat, through a dichroic in a 47 mm gap",
-             OVERVIEW_LABELS, tag(), hide=hide, opacity={"tube": 0.45})
+             OVERVIEW_LABELS, tag(), hide=hide, opacity={"tube": 0.45, "backlight": 0.35})
     P, hide2, cut = parts(section=True)
     RO.frame(P, SECTION_CAM, OUT / "raman_section.png",
              "The Raman light leaves the slot the camera's backlight already uses",
@@ -126,7 +126,7 @@ def stills():
     P3, hide3, cut3 = parts(with_cone=False, section=True)
     line_strip(P3)
     frame_band(P3, CLOSE_CAM, OUT / "raman_closeup.png",
-               "The laser line sits 75 um above the coupon, on the newest nanotubes",
+               "The laser line sits 75 µm above the coupon, on the newest nanotubes",
                CLOSE_LABELS, tag(), hide=hide3 + ("camera_field", "backlight_field", "tube", "forest"),
                subtitle="Root growth: the forest's base is the material made in the last minutes")
 
@@ -171,8 +171,8 @@ def clip(fps: int = 30):
          None, False),
         (SECTION_CAM, SECTION_CAM, 3.0, "The collection cone leaves through the slot the backlight already uses",
          "Teal: Raman collection cone, NA 0.058 x 0.043; orange: camera and backlight paths", True),
-        (SECTION_CAM, CLOSE_CAM, 3.5, "The laser line sits 75 um above the coupon, on the newest nanotubes", None, False),
-        (CLOSE_CAM, CLOSE_CAM, 3.0, "The laser line sits 75 um above the coupon, on the newest nanotubes",
+        (SECTION_CAM, CLOSE_CAM, 3.5, "The laser line sits 75 µm above the coupon, on the newest nanotubes", None, False),
+        (CLOSE_CAM, CLOSE_CAM, 3.0, "The laser line sits 75 µm above the coupon, on the newest nanotubes",
          "Middle case: G/D to +-10 % in 27 s at 750 C (model, not measured)", False),
     ]
     pl.camera_position = CLIP_OVERVIEW_CAM

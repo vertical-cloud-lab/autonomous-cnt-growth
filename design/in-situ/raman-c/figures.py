@@ -83,18 +83,18 @@ def fig_wavelength(snr: dict):
         ax.set_xlim(-0.4, 3.8)
         ax.axhline(1.0, color=LIGHT, lw=2, ls="--")
         ax.text(3.75, 1.25, "glow = signal", color=GRAY, ha="right", fontsize=20)
-        ax.text(0.12, 0.012, "fights the camera's\n470 nm backlight", color=GRAY, ha="left", va="bottom", fontsize=19)
-        ax.set_ylim(0.01, 3e7)
+        ax.text(0.12, 0.0016, "fights the camera's\n470 nm backlight", color=GRAY, ha="left", va="bottom", fontsize=19)
+        ax.set_ylim(1e-3, 3e7)
         ax.set_ylabel("glow / G signal, under the G band")
-        ax.text(2.2, 0.03, "bars: spread of the\npublished constants", color=GRAY, fontsize=18, ha="left")
+        ax.text(2.2, 0.004, "bars: spread of the\npublished constants", color=GRAY, fontsize=18, ha="left")
     compose("At 532 nm the forest's own glow is 44 times its G band; at 633 nm, 3,700 times",
             "raman_section.png", plot, "fig_wavelength.png")
 
 
 def fig_time(val: dict):
-    rows = [("In situ, 1 in. optics\nG/D to +-10 %", val["insitu_1in"], "t_gd10_s", True),
-            ("In situ, 2 in. optics\nG/D to +-10 %", val["insitu_2in"], "t_gd10_s", False),
-            ("After growth (at-line)\nG/D to +-5 %, one point", val["atline"], "t_gd5_s", False)]
+    rows = [("In situ, 1 in. optics\nG/D to \u00b110 %", val["insitu_1in"], "t_gd10_s", True),
+            ("In situ, 2 in. optics\nG/D to \u00b110 %", val["insitu_2in"], "t_gd10_s", False),
+            ("After growth (at-line)\nG/D to \u00b15 %, one point", val["atline"], "t_gd5_s", False)]
     def plot(ax):
         for k, (lab, d, key, emph) in enumerate(rows):
             y = len(rows) - 1 - k
@@ -110,11 +110,11 @@ def fig_time(val: dict):
         ax.set_ylim(-0.7, len(rows) - 0.3)
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
-        for x, t, yy in ((60, "POC gate,\n60 s", -0.62), (600, "a 10 min\ngrowth", -0.62)):
+        for x, t, yy, ha, f in ((60, "POC gate:\n60 s", -0.62, "right", 1 / 1.15), (600, "a 10 min\ngrowth", -0.62, "left", 1.15)):
             ax.axvline(x, color=LIGHT, lw=2, ls="--")
-            ax.text(x * 1.15, yy, t, color=GRAY, fontsize=19, va="bottom")
-        ax.set_xlabel("seconds per reading at 750 C (bar: published spread)")
-    compose("In situ, G/D to +-10 % takes 27 s in the middle case; after growth, 0.3 s",
+            ax.text(x * f, yy, t, color=GRAY, fontsize=19, va="bottom", ha=ha)
+        ax.set_xlabel("seconds per reading at 750 \u00b0C (bar: published spread)")
+    compose("In situ, G/D to \u00b110 % takes 27 s in the middle case; after growth, \u00b15 % takes 0.3 s",
             "raman_closeup.png", plot, "fig_time.png", left_frac=0.42)
 
 
@@ -129,17 +129,20 @@ def fig_fouling(snr: dict):
             ax.plot(x, y, "-o", color=EMPH if emph else LIGHT, lw=5, ms=10)
             ends[key] = (x[-1], y[-1])
         n = lambda k: ends[k][0]  # noqa: E731
-        ax.text(ends["soot-like|mid"][0] + 0.5, ends["soot-like|mid"][1], f"soot, middle rate: bake after {n('soot-like|mid')} runs",
+        ax.text(ends["soot-like|mid"][0] + 0.5, ends["soot-like|mid"][1], f"soot, middle: {n('soot-like|mid')} runs",
                 color=EMPH, va="center", fontsize=20)
-        ax.text(ends["soot-like|low"][0] + 0.5, ends["soot-like|low"][1], f"soot, low rate:\n{n('soot-like|low')} runs",
+        ax.text(ends["soot-like|low"][0] + 0.5, ends["soot-like|low"][1], f"soot, low:\n{n('soot-like|low')} runs",
                 color=GRAY, va="center", fontsize=20)
-        for k, txt, ty in (("soot-like|high", f"soot, high rate: {n('soot-like|high')} run", 112.0),
-                           ("graphite-like|mid", f"graphite-like film, middle rate: {n('graphite-like|mid')} runs", 117.5)):
-            ax.annotate(txt, xy=ends[k], xytext=(9.0, ty), color=GRAY, fontsize=19, va="center",
-                        arrowprops=dict(arrowstyle="-", color=LIGHT, lw=1.5))
-        ax.set_xlim(-0.5, 24)
+        for k, txt in (("soot-like|high", f"soot, high:\n{n('soot-like|high')} run"),
+                       ("graphite-like|mid", f"graphite-like film,\nmiddle: {n('graphite-like|mid')} runs")):
+            ax.text(ends[k][0] - 0.35, ends[k][1], txt, color=GRAY, fontsize=19, va="center", ha="right")
+        ax.set_xlim(-9.5, 24)
+        ax.text(9.0, 108.0, "low, middle, high: deposition rates\nfrom the transient run (0.6, 2, 6 nm\nper run); bake when the backlight\nthrough both flats falls to half",
+                color=GRAY, fontsize=17, va="bottom", ha="left")
+        ax.spines["bottom"].set_bounds(0, 20)
+        ax.set_xticks([0, 5, 10, 15, 20])
         ax.set_xlabel("runs since the flats were last baked")
-        ax.set_ylabel("seconds for G/D to +-5 %")
+        ax.set_ylabel("seconds for G/D to \u00b15 %")
     compose("Carbon on the flats adds about 7 % per run to each in-situ reading, until the bake",
             "raman_overview.png", plot, "fig_fouling.png", left_frac=0.42)
 

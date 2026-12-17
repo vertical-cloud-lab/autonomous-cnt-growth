@@ -67,6 +67,12 @@ ALLOW_WHY = {("raman_head", "backlight"): "the stages move the head in x and z, 
              ("raman_snout", "furnace_growth_lid"): "fits under the lid's latch",
              ("raman_snout", "furnace_growth_chamber_body"): "fits over the catch below the slot"}                  # +- travel used by the checks (stages give 25 and 20 mm)
 PLATE_Z = (-118.0, -112.0)
+# Zaber X-LSM025A: 163.4 x 45.0 x 21.0 mm with its knob; controller box beside the motor end (75 mm wide there)
+LSM = dict(L=163.4, W=45.0, H=21.0, ctrl_l=40.0, ctrl_w=30.0, x0=15.0, y1=-196.0)  # y1: +y face, clear of the box riser
+# Zaber X-VSR20A: 91.5 x 73.0 mm footprint, 55 to 75 mm tall over its 20 mm travel
+VSR = dict(X=91.5, Y=73.0, H=(55.0, 75.0), x0=86.0, y1=-166.4)  # x0: clears the backlight (x <= 77.2) at -5 mm; y1: 8 mm
+# in front of the chamber's front protrusion (y -158.4 from x = 165); the adapter cantilevers the head onto the axis
+ADAPTER_T = 5.0
 FIBER_R = dict(excitation=50.0, collection=75.0)   # bend radius used in the routing (minimums 25 and 50 mm)
 
 
@@ -150,17 +156,24 @@ def build_raman(dx: float = 0.0, dz: float = 0.0, fibers: bool = True) -> dict:
     R["raman_head"] = part(head, AL, "#2f3640", "C43; C44; C45; C46; C47; C48; C49; C50; C51")
     R["raman_sma"] = part(cyl(5.0, (X_COLL_END + hx, yc, zc), (1, 0, 0), 25.0), "stainless", "#a9b6c2", "C52")
     R["raman_fc"] = part(cyl(5.0, (xcm, yc, zc + CAGE / 2 + 90.0), (0, 0, 1), 22.0), "stainless", "#a9b6c2", "C53")
-    # stages (Zaber X-LSM025A along x, X-VSR20A vertical; envelopes) and the head's adapter plate
+    # stages (catalog envelopes, Zaber drawings): the X-LSM025A focus stage lies on the plate, below the backlight's
+    # bottom edge (z -58.9), motor end and its controller box toward -x; the X-VSR20A vertical stage rides on its
+    # carriage, far enough along +x that it clears the backlight at the -x end of travel; the head's adapter on top
     sx0 = 40.0 + hx
-    ys = Y_D - 4.5
-    R["raman_stage_x"] = part(B(40.0, 155.0, ys - 25, ys + 25, PLATE_Z[1], PLATE_Z[1] + 31.0), AL, "#5b6670", "C54",
-                              fidelity="envelope (catalog)")
-    R["raman_stage_z"] = part(B(sx0 + 45, sx0 + 105, ys - 25, ys + 25, PLATE_Z[1] + 31.0, Z_D - CAGE / 2 - 6.0 + hz),
-                              AL, "#6b7680", "C55", fidelity="envelope (catalog)")
-    R["raman_adapter"] = part(B(sx0 + 10, X_COLL_END + hx, yc - CAGE / 2, yc + CAGE / 2,
-                                Z_D - CAGE / 2 - 6.0 + hz, Z_D - CAGE / 2 + hz), AL, AL_C, "C56")
-    # bracket: horizontal plate behind the backlight's post line and a riser to the deck in front of the base
-    plate_ = B(-35.0, 165.0, -194.0, -150.0, *PLATE_Z).fuse(B(40.0, 175.0, -245.0, -194.0, *PLATE_Z))
+    xl0, yl0, yl1 = LSM["x0"], LSM["y1"] - LSM["W"], LSM["y1"]
+    zl1 = PLATE_Z[1] + LSM["H"]
+    lsm = B(xl0, xl0 + LSM["L"], yl0, yl1, PLATE_Z[1], zl1).fuse(
+        B(xl0, xl0 + LSM["ctrl_l"], yl0 - LSM["ctrl_w"], yl0, PLATE_Z[1], zl1))
+    R["raman_stage_x"] = part(lsm, AL, "#5b6670", "C54", fidelity="envelope (catalog drawing)")
+    vx0 = VSR["x0"] + hx
+    z_ad = Z_D - CAGE / 2 - ADAPTER_T + hz                           # adapter plate's underside = the VSR's top
+    R["raman_stage_z"] = part(B(vx0, vx0 + VSR["X"], VSR["y1"] - VSR["Y"], VSR["y1"], zl1, z_ad),
+                              AL, "#6b7680", "C55", fidelity="envelope (catalog drawing)")
+    R["raman_adapter"] = part(B(sx0 + 10, X_COLL_END + hx, yc - CAGE / 2, yc + CAGE / 2, z_ad, z_ad + ADAPTER_T),
+                              AL, AL_C, "C56")
+    info_stage = dict(vsr_height_mm=round(z_ad - zl1, 1))
+    # bracket: horizontal plate under the stages and the box riser, and a riser to the deck in front of the base
+    plate_ = B(-35.0, 165.0, -197.0, -150.0, *PLATE_Z).fuse(B(10.0, 185.0, -275.0, -194.0, *PLATE_Z))
     riser = B(125.0, 175.0, -245.0, -230.0, -300.0, PLATE_Z[0])
     R["raman_bracket"] = part(plate_.fuse(riser), AL, "#8a949e", "C57")
     R["raman_box_riser"] = part(B(-25.0, 25.0, -190.0, -153.0, PLATE_Z[1], BOX["z"][0]), AL, "#8a949e", "C57")
@@ -177,13 +190,13 @@ def build_raman(dx: float = 0.0, dz: float = 0.0, fibers: bool = True) -> dict:
     # up off the connector, along +x in front of the lid, down past the furnace's +x end, along the deck to the laser
     exc = [(xcm, yc, zt), (xcm, yc, zt + 60.0), (290.0, yc, zt + 60.0), (290.0, yc, -230.0), (620.0, yc, -230.0)]
     if not fibers:
-        return R, dict(exc=exc, xcm=xcm)
+        return R, dict(exc=exc, xcm=xcm, **info_stage)
     R["raman_fiber_exc"] = part(sweep_path(exc, FIBER_R["excitation"], 2.5), "armored fiber", "#e3b23c", "C59")
     xs = X_COLL_END + 25.0 + hx
     # along +x past the furnace's +x end (base to x 199, chamber to 228), down to the deck, into the spectrometer's -x face
     col = [(xs, yc, zc), (270.0, yc, zc), (270.0, yc, -270.0), (350.0, yc, -270.0)]
     R["raman_fiber_col"] = part(sweep_path(col, FIBER_R["collection"], 2.5), "armored fiber bundle", "#d1495b", "C60")
-    return R, dict(exc=exc, col=col, xcm=xcm)
+    return R, dict(exc=exc, col=col, xcm=xcm, **info_stage)
 
 
 def cones() -> dict:
@@ -340,6 +353,12 @@ def check(quick: bool = False) -> tuple[list, dict]:
     res.append(("parts beside the lid stay in front of its latch (y < -148) and the snout stays under it, so the lid's "
                 "upward swing misses them", ymax_front < -148.0 and sn_top < 4.0,
                 f"front-most part beside the lid at y = {ymax_front:.1f} mm; snout top at z = {sn_top:.1f} (latch from 4.0)"))
+    # 6b. the vertical stage's height stays inside its catalog range (55 to 75 mm) over the z travel
+    hz_t = STAGE_TRAVEL["z"]
+    h_lo, h_hi = info["vsr_height_mm"] - hz_t, info["vsr_height_mm"] + hz_t
+    res.append((f"X-VSR20A stays inside its {VSR['H'][0]:.0f} to {VSR['H'][1]:.0f} mm height range over z +-{hz_t:.0f} mm",
+                VSR["H"][0] <= h_lo and h_hi <= VSR["H"][1],
+                f"{h_lo:.1f} to {h_hi:.1f} mm (nominal {info['vsr_height_mm']:.1f}); X-LSM025A 21 mm below it on the plate"))
     # 7. standoff from the furnace shell (the in-situ 15 mm rule for optics and electronics)
     shell = [k for k in fixed if k.startswith("furnace_growth")]
     dmin = {}
