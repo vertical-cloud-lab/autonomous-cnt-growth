@@ -314,13 +314,15 @@ In `design/in-situ/bom.csv`, rolled up into `bom/`:
 
 ### Clip
 
-[`cad/out/raman_c_clip.mp4`](cad/out/raman_c_clip.mp4) (15 s, unlisted on the lab's
-channel): the overview, a flight down to the section, and the line on the forest's base.
+[`cad/out/raman_c_clip.mp4`](cad/out/raman_c_clip.mp4), 15 s, also unlisted on the lab's channel
+([YouTube](https://www.youtube.com/watch?v=DMh7qKkBpVY)): the overview, a flight down to the section,
+and the line on the forest's base.
 
 ## 7. Open items
 
-- **Quotes** for the spectrometer, laser, fiber switch and custom bundle. Draft the requests under
-  `outreach/` for Sterling to send; no agent sends them.
+- **Quotes** for the laser, fiber switch and custom bundle: drafts go under `outreach/vendors/` for
+  Sterling to send. The Wasatch draft (No. 34) already covers the spectrometer; before sending it, add a
+  single-mode fiber option to its laser question.
 - **Shutter bodies** (SH1/M) are not drawn yet. Check the furnace lid's swing (y < -148) when they are
   placed in the excitation arm.
 - **Mechanical checks:** check the X-VSR20A's 16 mm offset on the X-LSM025A's carriage against Zaber's

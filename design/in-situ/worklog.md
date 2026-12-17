@@ -3,6 +3,37 @@
 Newest at the top. Rounds follow the autonomous-prototyping loop: change the source, run the checks,
 look at the result, write the round here.
 
+## 2026-12-17: agent run for issue 84 ([Actions run 49981638482](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49981638482))
+
+In-situ Raman for option C, in [`raman-c/`](raman-c/README.md). This was a retry run: it picked up the
+first attempt's drafts.
+
+- **Placement and S/N:**
+  - `placement.py` compared six ways in; the backlight-side flat behind a short-pass dichroic won.
+  - `snr.py`, `heating*.py`: glow/G 44 at 532 nm. G/D to ±10 % in 27 s (middle case), and the line
+    capped at 27 mW by heating.
+  - The literature check cut the middle β fivefold (to 2e-11 sr⁻¹); the numbers above use it.
+- **Laser:** a single-mode line needs a single-mode fiber, so C22a was respecified to a 100 mW
+  single-frequency laser (DEC-423). `laser_safety.py` gives OD and NOHD; the plan is a Class 1
+  enclosure.
+- **CAD:** `cad/model_raman.py` passes 12 checks. Round 2 replaced the guessed stage envelopes with
+  Zaber's drawings: the X-LSM025A on the plate below the backlight and the X-VSR20A on its carriage.
+  The X-VSR20A first hit a protrusion on the chamber's front (y -158.4 from x = 165); its +y face now
+  sits 8 mm in front of it.
+- **BOM:**
+  - C22, C22a and C22b to quantity 1, and C40 to C71 added.
+  - The optics lookup caught that an f = -100 mm cylindrical lens makes a 4.2 mm line (now f = -200 mm).
+  - BK5 fabric is not a laser barrier (now LPCM1B).
+  - The BLP01 edge sits on Si 520 cm⁻¹ (now the LP03 RazorEdge).
+  - The OSW12 fiber switch is rated for only 30 mW (a high-power switch, quote).
+- **Value and records:** `value.py` recommends both, staged, behind a POC gate. Records: REQ-420 to
+  REQ-423, RISK-420 to RISK-424, RISK-915, DEC-420 to DEC-423, IF-07, overview question 10. In
+  `control/`: `cntctl/raman.py`, 11 tests, IO-44 to IO-50.
+- **Checks:** `check_all.py` hit its 40 min limit after 17 passing checks; the rest were run one by one
+  and pass. Two manifests were already stale on the base branch (`operations/out`,
+  `proposal/strategy/out`).
+- **Clip:** unlisted on YouTube, https://www.youtube.com/watch?v=DMh7qKkBpVY.
+
 ## 2026-12-09: agent run for issue 20 ([Actions run 48254343576](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254343576))
 
 ### Round 4 (08:36-08:45 UTC): focus shift and filter aperture
