@@ -118,7 +118,7 @@ def main() -> int:
     side1 = side_path(pc["optic_1in_clear_mm"], pc["side_optic_distance_mm"])
     side2 = side_path(pc["optic_2in_clear_mm"], pc["side_optic_distance_mm"])
     out["backlight_side_1in"] = dict(side1, label="backlight-side flat, 1 in. optics behind a dichroic (proposed)",
-                                     changes="a dichroic and hot mirror in the 60 mm gap in front of the backlight; "
+                                     changes="a short-pass dichroic in the 60 mm gap in front of the backlight (the head's FESH0650 cuts the red and infrared glow); "
                                              "no change to the tube, the furnace or the camera path")
     out["backlight_side_2in"] = dict(side2, label="backlight-side flat, 2 in. optics behind a dichroic",
                                      changes="as above with 2 in. optics; the slot then limits the aperture along x")

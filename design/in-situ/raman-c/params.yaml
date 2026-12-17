@@ -61,7 +61,7 @@ laser:
 system:                            # transmissions (agent estimates unless noted)
   window_T: 0.93                   # 3 mm fused quartz flat, two uncoated faces (Fresnel 3.5 % each)
   slot_cover_T: 0.93               # 1 mm fused silica cover on the furnace shell (PR 87), uncoated
-  dichroic_T: 0.95                 # short-pass dichroic in reflection at 532 to 650 nm and hot mirror in transmission
+  dichroic_T: 0.95                 # short-pass dichroic (DMSP505R) in reflection at 532 to 650 nm
   head_T: 0.75                     # laser-line, dichroic and long-pass filters, achromats, cylindrical lens
   fiber_slit_T: [0.25, 0.35, 0.45] # line imaged on a 1 x 19 linear bundle, bundle to a 25 um slit (low, mid, high)
   spectrometer_T: 0.55             # grating and mirrors, f/1.3
