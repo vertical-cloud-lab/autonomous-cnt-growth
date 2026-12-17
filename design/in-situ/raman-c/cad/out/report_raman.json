@@ -1,0 +1,68 @@
+{
+ "checks": [
+  {
+   "name": "new parts clear option C and each other (interference above 1 mm3)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "new parts at least 3 mm from option C's parts, or at a listed static clearance",
+   "ok": true,
+   "detail": "all >= 3 mm except, by design: snout to furnace_growth_chamber_body 2.06 mm (fits over the catch below the slot); snout to furnace_growth_lid 0.5 mm (fits under the lid's latch); head to backlight 2.55 mm (the stages move the head in x and z, never toward the backlight); adapter to backlight 2.55 mm (as the head); bracket to furnace_growth_base 2.4 mm (plate passes over the base's top); camera_shield to furnace_growth_chamber_body 1.0 mm (butts on the rear face with a ceramic-felt gasket); camera_shield to furnace_growth_lid 1.0 mm (as against the body)"
+  },
+  {
+   "name": "collection cone (NA 0.058 x 0.043) from the forest's base reaches the objective",
+   "ok": true,
+   "detail": "clear (quartz tube and flats are transparent at 532 to 650 nm)"
+  },
+  {
+   "name": "the line lands on the forest 75 um above the coupon top, inside the slot's height",
+   "ok": true,
+   "detail": "line center at z = -5.725 mm; coupon top -5.8; slot -12 to 4"
+  },
+  {
+   "name": "backlight path crossed only by the short-pass dichroic (passes 470 nm)",
+   "ok": true,
+   "detail": "crossed by raman_dichroic"
+  },
+  {
+   "name": "camera path clear of every new part (the shield surrounds it)",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "name": "camera shield covers the gap from the furnace's rear face to the lens",
+   "ok": true,
+   "detail": "shield y 136.0 to 188.0 mm; lens front at 181.5; camera path y 7.5 to 180.5"
+  },
+  {
+   "name": "head clears everything at the ends of its travel (x +-5, z +-6 mm)",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "name": "fiber bend radii at or above the minimum (single-mode 25 mm, bundle 50 mm)",
+   "ok": true,
+   "detail": "routed at 50 and 75 mm; runs about 1.03 m and 0.44 m (1.5 m and 2 m fibers)"
+  },
+  {
+   "name": "parts beside the lid stay in front of its latch (y < -148) and the snout stays under it, so the lid's upward swing misses them",
+   "ok": true,
+   "detail": "front-most part beside the lid at y = -150.6 mm; snout top at z = 3.5 (latch from 4.0)"
+  },
+  {
+   "name": "head, stages and dichroic at least 8 mm from the furnace (front face, latch, fittings, base)",
+   "ok": true,
+   "detail": "head 9.0 mm, stage_z 15.7 mm, stage_x 8.4 mm, dichroic 10.4 mm"
+  }
+ ],
+ "xcm": 71.0,
+ "seconds": 139.9,
+ "Y_D": -171.5,
+ "Z_D": -3.337,
+ "spot": [
+  0.0,
+  -6.5,
+  -5.725
+ ]
+}

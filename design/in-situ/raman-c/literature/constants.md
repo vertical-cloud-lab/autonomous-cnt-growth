@@ -12,7 +12,30 @@ Conditions we care about: multiwall CNT forest, vertically aligned, millimeters 
 
 ## What to change in params.yaml
 
-PENDING
+Old → new, with the source; details and ranges are in the numbered sections.
+
+| Key | Old | New | Source and reason |
+|---|---|---|---|
+| `forest.beta_g532_per_sr` | [3.0e-11, 1.0e-10, 3.0e-10] | **[3.0e-12, 2.0e-11, 1.5e-10]** | Item 4. Mid: graphene G efficiency (Klar et al. 2013) over an absorption between free graphene (Nair et al. 2008) and bulk graphite (Djurišić and Li 1999): 1.3 to 2.6e-11. Low: nanographite G cross-section (Cançado et al. 2007, via Le et al. 2017): 1.7 to 5e-12. High: HOPG (Wada and Solin 1981) and diesel soot at 532 nm (Le et al. 2017): 1.0 to 1.5e-10. The "50 to 230 times diamond" route is the least direct. |
+| `forest` comment on alpha | about 3.3e5 cm⁻¹ | 3.44e5 cm⁻¹ at 532 nm, 3.31e5 at 580 nm (k = 1.46 at 532 nm) | Djurišić and Li 1999 (refractiveindex.info data) |
+| `forest.raman_intensity_at_T` | 0.7 (assumed) | keep 0.7, range 0.5 to 1.0, still an assumption | Item 2: no measured value found; measure it in a heated blank run |
+| `forest.emissivity`, `forest.absorptance`, `heating.absorptance` | 0.98 | keep 0.98 | Item 8: Mizuno et al. 2009, Yang et al. 2008, Bock et al. 2012 (above 98 % at growth temperature); no side-face or 500 to 750 °C value exists |
+| `heating.conductivity_cases.low` | [1.0, 0.10] | **[1.0, 0.04]** | Item 7: Ivanov et al. 2006 scaled to 1 to 3 vol % (extrapolated) |
+| `heating.conductivity_cases.mid` | [3.0, 0.25] | **[3.0, 0.10]** | Item 7: Ivanov et al. 2006 as grown (axial 3.0 to 6.4, transverse 0.08 to 0.14) plus H2 in the gaps (at most 0.034, computed) |
+| `heating.conductivity_cases.high` | [10.0, 0.50] | **[10.0, 0.30]** | Item 7: annealed forests (Ivanov 10 to 15, Yang et al. 2002 about 15); measured anisotropy is 21 to 72 (up to 110 in Marconnet et al. 2013); keep [10, 0.5] only as a bound. k varies about ±20 % from 300 to 830 K (Huang et al. 2011) |
+| `bands.G.dpos_dT` | -0.025 | keep -0.025 for the position (range -0.014 to -0.036) | Item 1: Huang et al. 1998, Ek Weis 2011, Rosenburg et al. 2018, Al Aiti et al. 2025 |
+| new: `bands.G.dpos_dT_local_735` (for the thermometer) | none (snr.py's docstring assumes ±0.25 cm⁻¹ ≈ ±10 K) | **[-0.024, -0.030, -0.035]** cm⁻¹/K, so ±0.25 cm⁻¹ is ±7 to ±10 K | Item 1: Chiashi et al. 2008 fit (local slope -0.035 at 735 °C, mean -0.030 from 20 °C); Rosenburg et al. 2018 (linear -0.024 to 1000 °C). Calibrate in place |
+| `bands.D.dpos_dT` | -0.020 | -0.018 (range -0.007 to -0.036) | Item 1: Huang et al. 1998 (-0.019, via Ek Weis 2011), Al Aiti et al. 2025 (-0.0177), Rosenburg et al. 2018 (-0.015) |
+| `bands.2D.dpos_dT` | -0.060 | -0.040 (range -0.034 to -0.060) | Item 1: graphene -0.034 (Calizo et al. 2007, to 370 K); about twice the D slope (our inference); no MWCNT value at high temperature found |
+| `bands.G.dfwhm_dT` | 0.020 | **0.005** (range 0 to 0.015) | Item 1: constant to 1000 °C for nanocrystalline carbon (Rosenburg et al. 2018); graphite's G width has a minimum near 700 K (Liu et al. 2019) and falls to 523 K (Giura et al. 2012) |
+| `bands.D.dfwhm_dT`, `bands.2D.dfwhm_dT` | 0.020, 0.030 | keep, flagged as assumptions | Item 1: not found |
+| `bands.2D.area_lambda_exp` | absent (2D scales like G, as E_L⁴) | **4.0** | Item 5: Cançado et al. 2007, the G′ (2D) cross-section does not depend on E_L, like D's, while G's goes as E_L⁴ |
+| `bands.D.dpos_dEL`; `bands.2D.dpos_dEL`; `bands.D.area_lambda_exp` | 50; 100; 4.0 | keep (D range 35 to 50) | Item 5: Narula et al. 2010 (35 graphite, 41 graphene); Ferrante et al. 2018 citing Vidano et al. 1981 (2D about 100); Cançado et al. 2006 and 2007 |
+| `window_background.raman_density_per_mm_sr_cm1` | [2e-14, 1e-13, 5e-13] | keep, flagged | Item 6: silica's level at 1300 to 1650 cm⁻¹ was not found; the 440 cm⁻¹ peak is 1.7e-11 per mm sr cm⁻¹ at 295 K and about 3e-11 at 938 K (computed from Stolen and Ippen's gain), so the placeholder assumes 1e-3 to 3e-2 of that peak |
+| `window_background.fluor_density_per_mm_sr_cm1` and its comment | [1e-14, 1e-13, 3e-12]; "natural GE 214 is up to 30 times higher" | keep the numbers, flagged; drop or flag "30 times" (no source found) | Item 6: no absolute level found; the NBOHC band (642 nm) is weakly excited at 532 nm, weakens with temperature and is at most about 1 % of its peak under D and G (Cannas et al. 2006, Johansson et al. 2026); it matters at 2D |
+| `gas_raman.sigma_nu3_cm2_sr` | 5.0e-31 | **1.0e-30** (approximate), times a Bose factor about 1.17 at 1000 K if snr.py does not apply one | Item 9: about 2.8 × N2 (Schrötter and Klöckner via Singh and Muller 2023) with N2 = 3.6 to 3.8e-31 at 532 nm (Hyatt et al. 1973, scaled) |
+| `gas_raman.sigma_nu2_cm2_sr` | 8.0e-31 | keep, flagged: not found | Item 9: read Magnotti et al. 2015 through the blocked-site-search skill |
+| new: H2 rotational lines | none | S(4) 1246 cm⁻¹: 0.8e-31; S(5) 1447: 1.2e-31; S(6) 1637: 1.7e-32 cm²/sr per H2 molecule at 1008 K | Item 9, computed from Carlson and Fenner 1972 and Oklopčić et al. 2016; 10 or more times below ethylene's ν3 per volume at 58 % C2H4 |
 
 ## 1. Band positions and widths against temperature
 
@@ -22,8 +45,8 @@ PENDING
 | G+ local slope from that fit | −0.0156 at 20 °C; −0.0298 at 300 °C; −0.0350 at 700 °C; −0.0352 at 735 °C; −0.0354 at 775 °C | | cm⁻¹/K | as above | Chiashi et al. 2008 | eq. (1) | computed |
 | G+ shift 20 → 735 °C from that fit | −21.2 (mean slope −0.0296) | −20.8 at 725 °C to −22.6 at 775 °C | cm⁻¹ | as above | Chiashi et al. 2008 | eq. (1) | computed |
 | G slope, SWCNT (laser heating) | −0.038 | | cm⁻¹/K | SWCNT, T set by laser power | Li et al. 2000, APL 76, 2053 | abstract | abstract |
-| G slope, MWCNT (laser heating, linear) | −0.025 to −0.028 | to about 550 °C | cm⁻¹/K | MWCNT powder, T set by laser power; shifts "linear in the temperature" | Huang et al. 1998, JAP 84, 4022 | abstract (linearity); value via Ek Weis 2011 thesis p. 95 (−0.025, with D −0.019) and Zdrojek et al. 2012 PRL ref. 11 (−0.028) | abstract + secondary (full text not read) |
-| G slope, MWCNT (laser heating, T from the blackbody) | −0.014 ± 0.001 (CVD tubes, mean); −0.013 to −0.018 per spot | 1 to 10 mW/µm² at 785 nm | cm⁻¹/K | MWCNT, CVD on quartz and in Ar or N2, and locally heated growth | Ek Weis 2011, PhD thesis, Univ. Edinburgh | Table 3, p. 109 | full text |
+| G slope, MWCNT (laser heating, linear) | −0.025 to −0.028 | to about 550 °C | cm⁻¹/K | MWCNT, T set by laser power; shifts "linear in the temperature" | Huang et al. 1998, JAP 84, 4022 | abstract (linearity); value via Ek Weis 2011 thesis p. 95 (−0.025, with D −0.019) and Zdrojek et al. 2012 PRL ref. 11 (−0.028) | abstract + secondary (full text not read) |
+| G slope, MWCNT (laser heating, T from the blackbody) | −0.014 ± 0.001 (CVD tubes, mean); −0.013 to −0.018 per spot | | cm⁻¹/K | MWCNT, CVD tubes on quartz, in Ar or N2, and locally heated growth; heated by the 785 nm Raman laser (power densities not extracted) | Ek Weis 2011, PhD thesis, Univ. Edinburgh | Table 3, p. 109 | full text |
 | D slope, MWCNT (same) | −0.007 to −0.036 (spread over spots) | | cm⁻¹/K | as above | Ek Weis 2011 | Table 3, p. 109 | full text |
 | G slope, HOPG (heated stage) | −0.0143 (−3.3 cm⁻¹ from 293 to 523 K) | 293 to 523 K | cm⁻¹/K | HOPG, oven, 514.5 nm; FWHM about 13 cm⁻¹ at RT and decreasing with T | Giura et al. 2012, PRB 86, 121404(R) | Fig. 2, p. 3 | full text (arXiv 1207.6364) |
 | G slope, bulk graphite; single-layer graphene | −0.011; −0.016 | 80 to 370 K | cm⁻¹/K | heated/cooled stage, 488 nm | Calizo et al. 2007, Nano Lett. 7, 2645 | abstract | abstract (arXiv 0708.1223) |
@@ -55,7 +78,7 @@ furnace temperatures before the C2H4 is let in), not taken from a table. A ±0.2
 | G area vs laser power, MWCNT (laser heating) | sublinear, power-law exponent 0.82; G area per mW falls as the tubes heat ("hotter and therefore yield a lower Stokes Raman signal") | 785 nm | | MWCNT on Si or quartz, in air, Ar, N2 | Ek Weis 2011 thesis | p. 99, Fig. 7.4, Fig. C.1 | full text |
 | Raman intensity vs laser heating, DWCNT | superlinear (exponent 1.8) at 647 nm; sublinear (0.85) at 338 nm | | | DWCNT, laser heated | Puech et al. 2009, PRB 79, 085418 (exponents as quoted by Ek Weis 2011, p. 99) | abstract + secondary | abstract + secondary |
 | SWCNT G and RBM at high T | RBM integrated intensities of assigned tubes fall with T (resonance shifts); G "decreases intensity" with anharmonicity (stated qualitatively) | 4 to 1000 K | | SWCNT bundles, vacuum | Chiashi et al. 2008 | p. 2011-2012, Fig. 3 | full text |
-| In-situ forest spectra above 600 °C | D and G "difficult to separate visually from the background" above 600 °C; apparent G/D falls with T, attributed to baseline separation, not to the tubes; limit set at 650 °C | RT to 820 °C (heater) | | pre-grown forest in He, cold-wall Si heater, 532 nm probe (NA 0.22, about 100 µm spot, 495 mW laser at 60-80 %), 1.5 to 10 s | Dee 2020, PhD thesis, MIT (also row R20 in precedents.md) | ch. 5.3.2, pp. 163-168, Table 5.2 | full text |
+| In-situ forest spectra above 600 °C | D and G "difficult to separate visually from the background" above 600 °C; apparent G/D falls with T, attributed to baseline separation, not to the tubes; limit set at 650 °C (peaks discernible to 675 °C with a smaller shield hole, at lower signal-to-noise) | | | pre-grown forest in He, cold-wall Si heater, 532 nm probe (NA 0.22, about 100 µm spot, 495 mW laser at 60-80 %), 1.5 to 10 s | Dee 2020, PhD thesis, MIT (also row R20 in precedents.md) | ch. 5.3.2, pp. 163-168, Table 5.2 | full text |
 
 Reading: no source gives the forest's (or graphite's) G area at 700 to 800 °C relative to room temperature
 in the visible. For graphite-like carbon the G band is resonant at every visible wavelength (Cançado et al.
@@ -69,7 +92,7 @@ heated blank run (the same forest in Ar at 20, 400, 600 and 735 °C).
 | Quantity | Value | Range | Units | Material and conditions | Source | Where | How read |
 |---|---|---|---|---|---|---|---|
 | AS/S vs G-shift temperatures agree | T(ΔG) ≈ T(aS/S) | 450 to 1200 K | K | suspended multilayer graphene flakes, laser heated; G split into surface and bulk components with different slopes | Alaferdov et al. 2020, JPCM 32, 385704 | abstract | abstract |
-| AS/S needs a calibration factor | 0.68 ± 0.06 (ratio of measured to Bose-predicted AS/S, set by a 598 K stage at zero laser power) | | | suspended graphene; optical phonons out of equilibrium in a sub-µm spot | Sullivan et al. 2017, Nano Lett. 17, 2049 | as quoted in search results of arXiv 1701.03011; abstract read | abstract + secondary |
+| AS/S needs a calibration factor | 0.68 ± 0.06 (calibration coefficient in their eq. (1), fixed by a 598 K stage extrapolated to zero laser power) | | | suspended graphene; optical phonons out of equilibrium in a sub-µm spot | Sullivan et al. 2017, Nano Lett. 17, 2049 | text excerpt shown by a web search of arXiv 1701.03011; abstract read | abstract + search excerpt |
 | AS/S anomalies | AS/S "anomalies observed for single and double wall carbon nanotubes, not present in graphite" | | | DWCNT and SWCNT, laser heating vs thermostat | Puech et al. 2009 | abstract | abstract |
 | AS/S not a phonon thermometer under pulsed or resonant excitation | stated for graphene (resonant excitation profile; correlated Stokes/anti-Stokes pairs) | | | graphene, ps pulses at 783 nm | Ferrante et al. 2018, Nat. Commun. 9, 308; Parra-Murillo et al. 2016, PRB 93, 125141 | text | full text (secondary summary) / abstract |
 | AS/S for SWCNTs | resonance factor ratio R_AS/R_S changes with T for RBMs, so AS/S needs a resonance correction | 300 to 1000 K | | SWCNT bundles | Chiashi et al. 2008 | eq. (4), Fig. 3(b) | full text |
@@ -102,18 +125,22 @@ with the forest in inert gas.
 | sp² vs sp³ visible cross-section | "50 to 230 times" (graphite vs diamond) | | | 514.5 and 633 nm | Wada and Solin 1981; Sails et al. 1996, Diam. Relat. Mater. 5, 589 (as used in params.yaml) | | not re-read in this pass |
 | G cross-section vs laser energy | β_G ∝ E_L⁴; the D, D′ and G′ (2D) cross-sections do not depend on E_L | visible | | nanographites | Cançado et al. 2007 | abstract | abstract |
 | Graphite optical constants, ordinary ray | 532 nm: n = 2.69, k = 1.46, α = 3.44 × 10⁵ cm⁻¹ (1/α = 29 nm), normal reflectance 0.32; 580 nm: α = 3.31 × 10⁵; 457 nm: 3.62 × 10⁵; 633 nm: 3.17 × 10⁵; 785 nm: 2.80 × 10⁵ cm⁻¹ | | | Lorentz-Drude fit to several datasets | Djurišić and Li 1999, JAP 85, 7404 (tabulated by refractiveindex.info, Djurisic-o) | data file | computed (α = 4πk/λ, interpolated) |
-| Absorption per C atom, graphite at 532 nm | 3.0 × 10⁻¹⁸ (α / 1.133 × 10²³ atoms cm⁻³) | | cm² | | from Djurišić and Li 1999 | | computed |
-| β, G photons per incident photon per sr, optically thick graphite-like absorber at 532 nm: β = σ_G / (σ_abs,532 + σ_abs,580) | nanographite: 3.4 to 5.0 × 10⁻¹²; graphene (Klar, scaled to 2.33 eV): 3.3 × 10⁻¹¹; black carbons: 4.5 × 10⁻¹¹ to 1.5 × 10⁻¹⁰; graphite (Wada): 1.0 × 10⁻¹⁰; 50 to 230 × diamond: 6.5 × 10⁻¹¹ to 7.1 × 10⁻¹⁰ | 3 × 10⁻¹² to 7 × 10⁻¹⁰ | sr⁻¹ | | from the rows above | | computed |
-| Forest absorption depth at 532 nm | see item 8 | | | | | | |
+| Absorption per C atom, graphite at 532 nm | 3.0 × 10⁻¹⁸ (α / 1.133 × 10²³ atoms cm⁻³), i.e. 1.15 % per 0.335 nm layer | | cm² | | from Djurišić and Li 1999 | | computed |
+| Absorption of a free-standing graphene layer | πα = 2.3 % per layer (6.0 × 10⁻¹⁸ cm² per atom at 3.82 × 10¹⁵ atoms cm⁻²) | | | visible | Nair et al. 2008, Science 320, 1308 | abstract | abstract (per-atom value computed) |
+| Graphene G efficiency per layer at 532 nm | 5.9 × 10⁻¹³ sr⁻¹ (Klar's value × (2.33/2.41)⁴ × 0.335 nm); 1.5 × 10⁻²⁸ cm² sr⁻¹ per atom | | | thickness 0.335 nm assumed (Klar's definition not read) | from Klar et al. 2013 | | computed |
+| β, G photons per incident photon per sr, optically thick absorber at 532 nm: β = σ_G / (σ_abs,in + σ_abs,out) | with graphite's bulk absorption (1.15 %/layer): nanographite 3.4 to 5.0 × 10⁻¹²; graphene (Klar) 2.6 × 10⁻¹¹; black carbons 4.5 × 10⁻¹¹ to 1.5 × 10⁻¹⁰; HOPG (Wada) 1.0 × 10⁻¹⁰; 50 to 230 × diamond 6.5 × 10⁻¹¹ to 7.1 × 10⁻¹⁰. With free-standing graphene's absorption (2.3 %/layer, walls in gas, light along the tubes): all of these halve, e.g. graphene (Klar) 1.3 × 10⁻¹¹ | 2 × 10⁻¹² to 7 × 10⁻¹⁰ | sr⁻¹ | | from the rows above | | computed |
+| Forest absorption per atom | 0.26 to 0.6 times graphite's (see item 8) | | | | | | |
 
 Reading: published absolute G-band cross-sections of sp² carbon at 514 to 532 nm span a factor of 35 per
-atom (nanographite 2 × 10⁻²⁹, graphene 2.3 × 10⁻²⁸, black carbon 2.7 to 8.8 × 10⁻²⁸, HOPG 7 × 10⁻²⁸ cm² sr⁻¹
-atom⁻¹). The one modern absolute measurement on an sp² sheet, Klar 2013, sits in the middle and gives
-β ≈ 3 × 10⁻¹¹ sr⁻¹ for a graphite-like absorber, a third of the current mid value. β = σ_G/σ_abs holds only
-if the forest absorbs per atom like graphite's ordinary ray; if the forest absorbs less per atom (light
-polarized across the tubes, depolarization), β rises in proportion, and the Raman of tubes is itself
-strongest for light polarized along them (Zdrojek et al. 2012 use that antenna effect to switch heating):
-for the side view, polarize the laser along the tubes.
+atom (nanographite 2 × 10⁻²⁹, graphene 1.5 to 2.3 × 10⁻²⁸, black carbon 2.7 to 8.8 × 10⁻²⁸, HOPG
+7 × 10⁻²⁸ cm² sr⁻¹ atom⁻¹; Le et al.'s Table 1 lists diamond at 27 × 10⁻³⁰ "at 514.5 nm", which matches
+Aggarwal's total cross-section per atom at 785 nm, not a 514.5 nm differential value). The one modern
+absolute measurement on an sp² sheet, Klar 2013, sits in the middle and gives β = 1.3 to 2.6 × 10⁻¹¹ sr⁻¹,
+depending on whether a tube wall in gas absorbs like free graphene (2.3 % per layer) or like bulk graphite
+(1.15 %): a fifth to a quarter of the current mid value. β = σ_G/σ_abs holds only if the Raman and the
+absorption per atom change together; light polarized across the tubes is absorbed about 5 times less
+(Murakami 2005) and its Raman is suppressed too (the antenna effect Zdrojek et al. 2012 use to switch
+heating), so for the side view, polarize the laser along the tubes.
 
 ## 5. Laser-wavelength dependence: I(D)/I(G), D and 2D dispersion
 
@@ -136,17 +163,17 @@ Cançado's λ⁴ law was fitted to nanographite with La ≥ 20 nm; for forests w
 
 | Quantity | Value | Range | Units | Conditions | Source | Where | How read |
 |---|---|---|---|---|---|---|---|
-| Main band (Si-O-Si bending of bridging oxygens); D1 and D2 ring breathing | 440; 492, 605 | | cm⁻¹ | amorphous silica | Perriot et al. 2006, J. Am. Ceram. Soc. 89, 596 | sec. II.A | full text (second agent, arXiv cond-mat/0409726) |
+| Main band (bridging-oxygen Si-O-Si motion); D1 and D2 ring breathing | 440; 492, 605 | | cm⁻¹ | amorphous silica | Perriot et al. 2006, J. Am. Ceram. Soc. 89, 596 | sec. II.A | full text (second agent, arXiv cond-mat/0409726) |
 | Bands of a silica fiber under 532 nm | 613, 809, 1056, 1186, and a weak 1612 "usually not reported for fused-silica glass" (no level relative to 440 given; filters hid below 600 cm⁻¹) | | cm⁻¹ | standard optical fibers | Johansson et al. 2026, arXiv 2602.07536 (no DOI) | sec. 4.3, Fig. 6 | full text (second agent) |
 | Silica Raman at 1300 to 1700 and 2550 to 2800 cm⁻¹, relative to the 440 peak | not found | | | | | | not found |
 | Relative peak Raman cross-sections SiO2 : GeO2 : B2O3 : P2O5 | 1 : 9.2 : 4.7 : 5.7 | | | vitreous oxides, 514.5 nm | Galeener et al. 1978, APL 32, 34 | abstract | abstract |
 | Raman gain at the 440 cm⁻¹ peak | about 1 × 10⁻¹³ near 1 µm pump (gain ∝ 1/λ_pump: 1.9 × 10⁻¹³ at 532 nm) | 1.0 to 1.2 × 10⁻¹³ at 1 µm | m/W | fused silica fiber; Stolen and Ippen compared fused quartz with benzene | Stolen and Ippen 1973, APL 22, 276 (no number in the abstract); value from a secondary source (US patent 4523315) | abstract | abstract + secondary |
-| Spontaneous Raman efficiency at the 440 peak | 1.7 × 10⁻¹⁰ cm⁻¹ sr⁻¹ per cm⁻¹ (= 1.7 × 10⁻¹¹ per mm per sr per cm⁻¹); treat as ±2x | 1.7 to 2.0 × 10⁻¹⁰ | cm⁻¹ sr⁻¹ (cm⁻¹)⁻¹ | 532 nm, 295 K, parallel polarization: S = g·n²·h·c²·(1 + n̄)/λs³ with λs = 544.8 nm, n = 1.46 (formula derived by the second agent; published treatments differ by up to 2x) | from the gain row | | computed; cross-checked by us against benzene's 992 cm⁻¹ band (peak efficiency and gain ratio give 3 × 10⁻¹⁰, within 2x) |
+| Spontaneous Raman efficiency at the 440 peak | 1.7 × 10⁻¹⁰ cm⁻¹ sr⁻¹ per cm⁻¹ (= 1.7 × 10⁻¹¹ per mm per sr per cm⁻¹); treat as ±2x | 1.7 to 2.0 × 10⁻¹⁰ | cm⁻¹ sr⁻¹ (cm⁻¹)⁻¹ | 532 nm, 295 K, parallel polarization: S = g·n²·h·c²·(1 + n̄)/λs³ with λs = 544.8 nm, n = 1.46 (formula derived by the second agent; published treatments differ by up to 2x) | from the gain row | | computed (the second agent's formula; not checked against an independent absolute value) |
 | Bose factor (1 + n̄), window at 938 K vs 295 K | 1.80 at 440; 1.39 at 800; 1.24 at 1060; 1.19 at 1200 cm⁻¹ | | | | | | computed |
 | Absolute silica cross-sections | exist in Hellwarth et al. 1975 (PRB 11, 964) and Heiman, Hellwarth, Hamilton 1979 (J. Non-Cryst. Solids 34, 63) | | | | | | numbers not read (paywalled) |
 | NBOHC emission | 1.93 ± 0.01 eV (642 nm); FWHM 0.115 ± 0.05 eV; excitation band 2.01 ± 0.03 eV, FWHM 0.44 eV; lifetime about 14 µs | | eV | gamma- and beta-irradiated synthetic silica, excited at 2.3 and 4.8 eV | Cannas, Vaccaro, Boizot 2006, J. Non-Cryst. Solids 352, 203 | sec. 3 | full text (second agent, arXiv cond-mat/0503699); abstract checked |
 | NBOHC band as a Raman shift from 532 nm | peak at 3230; half maximum at 2770 and 3700 | | cm⁻¹ | | | | computed |
-| NBOHC tail under the bands | D and G (2.13 to 2.16 eV): 2 × 10⁻⁴ of its peak or less (FWHM 0.115 eV), about 2 % at FWHM 0.165 eV; 2D (2.00 eV): about 0.36 | | | Gaussian band | | | computed |
+| NBOHC tail under the bands | D and G (2.14 to 2.16 eV): 1.3 × 10⁻⁴ of its peak or less (FWHM 0.115 eV), 0.4 to 1.3 % at FWHM 0.165 eV; 2D (2.00 eV): 0.34 (FWHM 0.115 eV) to 0.59 (FWHM 0.165 eV) | | | Gaussian band | | | computed |
 | Excitation by 532 nm vs longer wavelengths | NBOHC emission 40 times stronger under 594 nm and 160 times stronger under 636 nm than under 532 nm | | | silica fibers | Johansson et al. 2026 | sec. 4.3, Fig. 6a | full text (second agent; laser powers per wavelength not given there) |
 | Temperature dependence | NBOHC emission weakens as temperature rises (lifetime nearly constant); fiber emission rises on cooling to 77 K; no data at 600 to 700 °C | | | | Cannas and Gelardi 2004, PRB 69, 153201 (as summarized by Cannas et al. 2006); Johansson et al. 2026, Fig. 4c | | secondary |
 | Natural fused quartz (GE 214) vs synthetic (Suprasil, Corning 7980), high- vs low-OH, at 532 nm | not found as a number; emission differs between nominally identical fibers, and a sharp peak near 645 nm appears only in a high-OH fiber | | | | Johansson et al. 2026, sec. 4.4 | | full text (second agent) |
@@ -253,7 +280,7 @@ short-pass in `detector.shortpass_nm`.
 |---|---|---|---|---|---|---|---|
 | Rise at 0.7 mW (authors' estimate) | 200 to 300 K (290 to 430 K/mW) | | K | VA-SWCNT film on Si, 488 nm, 40x objective, about 4 µm spot (assumed), 20 to 30 Torr | Ishikawa et al. 2013 | sec. 3.2, Fig. 4b | text (second agent); K/mW computed |
 | Laser CVD hot spot | above 700 °C at 70 mW or more; Raman at the center "saturated by black body radiation" | | | 532 nm, 1 µm spot, MWCNT forest on Fe/Al2O3 on fused silica | Bock et al. 2012 | p. 013112-2 | full text (second agent) |
-| MWCNT G shift under laser heating | G shifts linearly down with power density; laser alone heated MWCNTs to several hundred °C (T from their glow) | 1 to 10 mW/µm² | | MWCNT on Si or quartz, 785 nm | Ek Weis 2011 thesis | ch. 7, Fig. 7.8, Table 3 | full text |
+| MWCNT G shift under laser heating | G shifts linearly down with power density; the Raman laser alone heated MWCNTs enough to glow (T from their blackbody spectrum) | | | MWCNT on Si or quartz, 785 nm | Ek Weis 2011 thesis | ch. 7, Fig. 7.8, Table 3 | full text |
 | Polarization switches heating | G and 2D downshift (up to 24 cm⁻¹) depends on the angle between polarization and tube axis | | | isolated MWCNTs | Zdrojek et al. 2012, PRL 108, 225501 | text p. 3 (arXiv 1207.5664) | full text |
 | Oxygen | irreversible rise in Raman efficiency and film k when O2 is present | up to about 1.4 MW/cm² | | SWCNT and MWCNT films, vacuum vs gas | Mialichi et al. 2013, JAP 114, 024904 | abstract | abstract |
 | "Enough to ignite nanotube forests in ambient air" | 12 mW/µm² | | | as stated in Finnie et al. 2009 (row R15 in precedents.md) | Finnie, Li-Pook-Than, Lefebvre 2009 | | secondary (precedents.md) |
@@ -267,4 +294,85 @@ why the model must cap the power (line focus, or a spot of several hundred micro
 
 ## Sources
 
-PENDING
+All DOIs checked against Crossref on 2026-12-17 (title, journal, year; volume and pages where cited).
+"Second agent" in the tables means a parallel literature agent in this run read the full text; its claims
+for Ivanov 2006, Mizuno 2009 and Cannas 2006 were spot-checked against the abstracts (Huang 2011 against its title only), and its
+arithmetic for the H2 lines, the S(5) cross-section and the top-face K/mW was rechecked.
+
+Temperature and laser-energy dependence (items 1, 2, 3, 5)
+- Al Aiti, M. et al. 2025. Characterization of highly-oriented carbon and graphite fibers by high-temperature Raman spectroscopy. *Phys. Status Solidi RRL* 19, 2500107. https://doi.org/10.1002/pssr.202500107
+- Alaferdov, A. V. et al. 2020. Raman spectra of multilayer graphene under high temperatures. *J. Phys.: Condens. Matter* 32, 385704. https://doi.org/10.1088/1361-648X/ab95ce
+- Bonini, N. et al. 2007. Phonon anharmonicities in graphite and graphene. *Phys. Rev. Lett.* 99, 176802. https://doi.org/10.1103/PhysRevLett.99.176802
+- Calizo, I. et al. 2007. Temperature dependence of the Raman spectra of graphene and graphene multilayers. *Nano Lett.* 7, 2645. https://doi.org/10.1021/nl071033g
+- Cançado, L. G. et al. 2006. General equation for the determination of the crystallite size La of nanographite by Raman spectroscopy. *Appl. Phys. Lett.* 88, 163106. https://doi.org/10.1063/1.2196057
+- Cançado, L. G., Jorio, A., Pimenta, M. A. 2007. Measuring the absolute Raman cross section of nanographites as a function of laser energy and crystallite size. *Phys. Rev. B* 76, 064304. https://doi.org/10.1103/PhysRevB.76.064304
+- Chiashi, S. et al. 2008. Temperature dependence of Raman scattering from single-walled carbon nanotubes: undefined radial breathing mode peaks at high temperatures. *Jpn. J. Appl. Phys.* 47, 2010. https://doi.org/10.1143/JJAP.47.2010
+- Dee, N. T. 2020. *In situ monitoring and control of carbon nanotube synthesis.* PhD thesis, MIT. https://dspace.mit.edu/handle/1721.1/125479
+- Ek Weis, J. 2011. *Carbon nanotubes: in situ studies of growth and electromechanical properties.* PhD thesis, University of Edinburgh. https://era.ed.ac.uk/handle/1842/5786
+- Everall, N. J., Lumsdon, J., Christopher, D. J. 1991. The effect of laser-induced heating upon the vibrational Raman spectra of graphites and carbon fibres. *Carbon* 29, 133. https://doi.org/10.1016/0008-6223(91)90064-P
+- Ferrante, C. et al. 2018. Raman spectroscopy of graphene under ultrafast laser excitation. *Nat. Commun.* 9, 308. https://doi.org/10.1038/s41467-017-02508-x
+- Giura, P. et al. 2012. Temperature evolution of infrared- and Raman-active phonons in graphite. *Phys. Rev. B* 86, 121404(R). https://doi.org/10.1103/PhysRevB.86.121404
+- Huang, F. et al. 1998. Temperature dependence of the Raman spectra of carbon nanotubes. *J. Appl. Phys.* 84, 4022. https://doi.org/10.1063/1.368585
+- Li, H. D. et al. 2000. Temperature dependence of the Raman spectra of single-wall carbon nanotubes. *Appl. Phys. Lett.* 76, 2053. https://doi.org/10.1063/1.126252
+- Lin, J. et al. 2011. Anharmonic phonon effects in Raman spectra of unsupported vertical graphene sheets. *Phys. Rev. B* 83, 125430. https://doi.org/10.1103/PhysRevB.83.125430
+- Liu, H.-N., Cong, X., Lin, M.-L., Tan, P.-H. 2019. The intrinsic temperature-dependent Raman spectra of graphite in the temperature range from 4K to 1000K. *Carbon* 152, 451. https://doi.org/10.1016/j.carbon.2019.05.016
+- Matthews, M. J. et al. 1999. Origin of dispersive effects of the Raman D band in carbon materials. *Phys. Rev. B* 59, R6585. https://doi.org/10.1103/PhysRevB.59.R6585
+- Montagnac, G. et al. 2013. Anharmonicity of graphite from UV Raman spectroscopy to 2700 K. *Carbon* 54, 68. https://doi.org/10.1016/j.carbon.2012.11.004
+- Narula, R., Panknin, R., Reich, S. 2010. Absolute Raman matrix elements of graphene and graphite. *Phys. Rev. B* 82, 045418. https://doi.org/10.1103/PhysRevB.82.045418
+- Parra-Murillo, C. A. et al. 2016. Stokes–anti-Stokes correlation in the inelastic scattering of light by matter and generalization of the Bose-Einstein population function. *Phys. Rev. B* 93, 125141. https://doi.org/10.1103/PhysRevB.93.125141
+- Puech, P. et al. 2009. Raman G and D band in strongly photoexcited carbon nanotubes. *Phys. Rev. B* 79, 085418. https://doi.org/10.1103/PhysRevB.79.085418
+- Rosenburg, F. et al. 2018. High-temperature Raman spectroscopy of nano-crystalline carbon in silicon oxycarbide. *Materials* 11, 93. https://doi.org/10.3390/ma11010093
+- Sullivan, S. et al. 2017. Optical generation and detection of local nonequilibrium phonons in suspended graphene. *Nano Lett.* 17, 2049. https://doi.org/10.1021/acs.nanolett.7b00110
+- Zdrojek, M. et al. 2012. Laser heating control with polarized light in isolated multiwalled carbon nanotubes. *Phys. Rev. Lett.* 108, 225501. https://doi.org/10.1103/PhysRevLett.108.225501
+
+Raman yield and optical constants (items 4, 8)
+- Aggarwal, R. L. et al. 2012. Measurement of the absolute Raman cross section of the optical phonons in type Ia natural diamond. *Solid State Commun.* 152, 204. https://doi.org/10.1016/j.ssc.2011.11.005
+- Djurišić, A. B., Li, E. H. 1999. Optical properties of graphite. *J. Appl. Phys.* 85, 7404. https://doi.org/10.1063/1.369370
+- Klar, P. et al. 2013. Raman scattering efficiency of graphene. *Phys. Rev. B* 87, 205435. https://doi.org/10.1103/PhysRevB.87.205435
+- Le, K. C., Lefumeux, C., Pino, T. 2017. Differential Raman backscattering cross sections of black carbon nanoparticles. *Sci. Rep.* 7, 17124. https://doi.org/10.1038/s41598-017-17300-6
+- Nair, R. R. et al. 2008. Fine structure constant defines visual transparency of graphene. *Science* 320, 1308. https://doi.org/10.1126/science.1156965
+- Sails, S. R. et al. 1996. Monitoring the quality of diamond films using Raman spectra excited at 514.5 nm and 633 nm. *Diam. Relat. Mater.* 5, 589. https://doi.org/10.1016/0925-9635(96)90031-X
+- Wada, N., Solin, S. A. 1981. Raman efficiency measurements of graphite. *Physica B+C* 105, 353. https://doi.org/10.1016/0378-4363(81)90274-6
+
+Forest heat transport, emissivity, absorption, laser heating (items 7, 8, 10)
+- Assael, M. J. et al. 2011. Correlation of the thermal conductivity of normal and parahydrogen from the triple point to 1000 K and up to 100 MPa. *J. Phys. Chem. Ref. Data* 40, 033101. https://doi.org/10.1063/1.3606499
+- Bock, M. C. D. et al. 2012. Optical feedback mechanisms in laser induced growth of carbon nanotube forests. *Appl. Phys. Lett.* 100, 013112. https://doi.org/10.1063/1.3670328
+- Borca-Tasciuc, T. et al. 2005. Anisotropic thermal diffusivity of aligned multiwall carbon nanotube arrays. *J. Appl. Phys.* 98, 054309. https://doi.org/10.1063/1.2034079
+- Einarsson, E. et al. 2008. Growth dynamics of vertically aligned single-walled carbon nanotubes from in situ measurements. *Carbon* 46, 923. https://doi.org/10.1016/j.carbon.2008.02.021
+- Finnie, P., Li-Pook-Than, A., Lefebvre, J. 2009. The dynamics of the nucleation, growth and termination of single-walled carbon nanotubes from in situ Raman spectroscopy during chemical vapor deposition. *Nano Res.* 2, 783. https://doi.org/10.1007/s12274-009-9076-x
+- Huang, X., Wang, J., Eres, G., Wang, X. 2011. Thermophysical properties of multi-wall carbon nanotube bundles at elevated temperatures up to 830 K. *Carbon* 49, 1680. https://doi.org/10.1016/j.carbon.2010.12.053
+- Ishikawa et al. 2013 (Crossref lists S. Maruyama). Heat conduction characteristics of vertically aligned single-walled carbon nanotubes measured by Raman spectroscopy. *Trans. JSME B* 79, 185. https://doi.org/10.1299/kikaib.79.185
+- Ivanov, I. N. et al. 2006. Fast and highly anisotropic thermal transport through vertically aligned carbon nanotube arrays. *Appl. Phys. Lett.* 89, 223110. https://doi.org/10.1063/1.2397008
+- Marconnet, A. M., Panzer, M. A., Goodson, K. E. 2013. Thermal conduction phenomena in carbon nanotubes and related nanostructured materials. *Rev. Mod. Phys.* 85, 1295. https://doi.org/10.1103/RevModPhys.85.1295
+- Mialichi, J. R. et al. 2013. Laser irradiation of carbon nanotube films: effects and heat dissipation probed by Raman spectroscopy. *J. Appl. Phys.* 114, 024904. https://doi.org/10.1063/1.4813485
+- Mizuno, K. et al. 2009. A black body absorber from vertically aligned single-walled carbon nanotubes. *PNAS* 106, 6044. https://doi.org/10.1073/pnas.0900155106
+- Murakami, Y. et al. 2005. Polarization dependent optical absorption properties of single-walled carbon nanotubes and methodology for the evaluation of their morphology. *Carbon* 43, 2664. https://doi.org/10.1016/j.carbon.2005.05.036
+- Murakami, Y. et al. 2005. Polarization dependence of the optical absorption of single-walled carbon nanotubes. *Phys. Rev. Lett.* 94, 087402. https://doi.org/10.1103/PhysRevLett.94.087402
+- Westover, T. et al. 2022. Visible and short-wavelength infrared light collimation through carbon nanotube, parallel-hole collimators. *Opt. Express* 30, 22679. https://doi.org/10.1364/OE.458656
+- Yang, D. J. et al. 2002. Thermal conductivity of multiwalled carbon nanotubes. *Phys. Rev. B* 66, 165440. https://doi.org/10.1103/PhysRevB.66.165440
+- Yang, Z.-P. et al. 2008. Experimental observation of an extremely dark material made by a low-density nanotube array. *Nano Lett.* 8, 446. https://doi.org/10.1021/nl072369t
+
+Silica and gases (items 6, 9)
+- Cannas, M., Gelardi, F. M. 2004. Vacuum ultraviolet excitation of the 1.9-eV emission band related to nonbridging oxygen hole centers in silica. *Phys. Rev. B* 69, 153201. https://doi.org/10.1103/PhysRevB.69.153201
+- Cannas, M., Vaccaro, L., Boizot, B. 2006. Spectroscopic parameters related to non-bridging oxygen hole centers in amorphous-SiO2. *J. Non-Cryst. Solids* 352, 203. https://doi.org/10.1016/j.jnoncrysol.2005.12.001
+- Carlson, R. W., Fenner, W. R. 1972. Absolute Raman scattering cross-section of molecular hydrogen. *Astrophys. J.* 178, 551. https://doi.org/10.1086/151815
+- Fenner, W. R. et al. 1973. Raman cross section of some simple gases. *J. Opt. Soc. Am.* 63, 73. https://doi.org/10.1364/JOSA.63.000073
+- Galeener, F. L. et al. 1978. The relative Raman cross sections of vitreous SiO2, GeO2, B2O3, and P2O5. *Appl. Phys. Lett.* 32, 34. https://doi.org/10.1063/1.89823
+- Heiman, D., Hellwarth, R. W., Hamilton, D. S. 1979. Raman scattering and nonlinear refractive index measurements of optical glasses. *J. Non-Cryst. Solids* 34, 63. https://doi.org/10.1016/0022-3093(79)90007-3
+- Hellwarth, R. et al. 1975. Origin and frequency dependence of nonlinear optical susceptibilities of glasses. *Phys. Rev. B* 11, 964. https://doi.org/10.1103/PhysRevB.11.964
+- Hyatt, H. A., Cherlow, J. M., Fenner, W. R., Porto, S. P. S. 1973. Cross section for the Raman effect in molecular nitrogen gas. *J. Opt. Soc. Am.* 63, 1604. https://doi.org/10.1364/JOSA.63.001604
+- Johansson, S. et al. 2026. Characterization of autofluorescence in optical fibers for NV-based sensing applications. arXiv:2602.07536 (no DOI).
+- Kerr, L. T., Byrne, H. J., Hennelly, B. M. 2015. Optimal choice of sample substrate and laser wavelength for Raman spectroscopic analysis of biological specimen. *Anal. Methods* 7, 5041. https://doi.org/10.1039/C5AY00327J
+- Magnotti, G., KC, U., Varghese, P. L., Barlow, R. S. 2015. Raman spectra of methane, ethylene, ethane, dimethyl ether, formaldehyde and propane for combustion applications. *J. Quant. Spectrosc. Radiat. Transf.* 163, 80. https://doi.org/10.1016/j.jqsrt.2015.04.018 (not read: blocked)
+- Oklopčić, A., Hirata, C. M., Heng, K. 2016. Raman scattering by molecular hydrogen and nitrogen in exoplanetary atmospheres. *Astrophys. J.* 832, 30. https://doi.org/10.3847/0004-637X/832/1/30
+- Perriot, A. et al. 2006. Raman microspectroscopic characterization of amorphous silica plastic behavior. *J. Am. Ceram. Soc.* 89, 596. https://doi.org/10.1111/j.1551-2916.2005.00747.x
+- Roueff, E. et al. 2019. The full infrared spectrum of molecular hydrogen. *Astron. Astrophys.* 630, A58. https://doi.org/10.1051/0004-6361/201936249
+- Schrötter, H. W., Klöckner, H. W. 1979. Raman scattering cross sections in gases and liquids. In *Raman Spectroscopy of Gases and Liquids* (Topics in Current Physics 11), Springer. Read only as tabulated by Singh and Muller 2023; DOI not checked.
+- Singh, J., Muller, A. 2023. Ambient hydrocarbon detection with an ultra-low-loss cavity Raman analyzer. *Anal. Chem.* 95, 3703. https://doi.org/10.1021/acs.analchem.2c04707
+- Stolen, R. H., Ippen, E. P. 1973. Raman gain in glass optical waveguides. *Appl. Phys. Lett.* 22, 276. https://doi.org/10.1063/1.1654637
+
+Worth a blocked-site-search retry (behind bot checks or paywalls in this run): Magnotti et al. 2015
+(ethylene ν2 and ν3 relative to N2 at 300 to 900 K), Klar et al. 2013's open copy on FU Berlin's repository
+(the definition of the per-length efficiency), Montagnac et al. 2013 and Liu et al. 2019 (graphite's G
+position and width to 1000 K and beyond, as numbers), Huang et al. 1998 (MWCNT D, G, 2D slopes), Stolen and
+Ippen 1973 (the peak gain), Antunes et al. 2006 (MWCNT D and 2D dispersion; https://doi.org/10.1016/j.carbon.2006.03.003).

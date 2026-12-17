@@ -1,7 +1,7 @@
 """Laser safety numbers for the in-situ and at-line Raman laser (issue 84, RISK-915, REQ-915). Agent-computed.
 
-Question: what eyewear and what enclosure does a 50 mW, 532 nm continuous laser (C22a) need, and how far is each
-beam the head can make hazardous (nominal ocular hazard distance, NOHD)?
+Question: what eyewear and what enclosure does the 100 mW, 532 nm continuous laser (C22a, single-mode fiber output,
+params.yaml) need, and how far is each beam the head can make hazardous (nominal ocular hazard distance, NOHD)?
 
 Method: ANSI Z136.1-2014 intrabeam maximum permissible exposure (MPE) for visible continuous light, the same formula
 as design/safety/safety_calcs.py (which used 100 mW as a placeholder):
@@ -12,8 +12,10 @@ as design/safety/safety_calcs.py (which used 100 mW as a placeholder):
 - NOHD = (sqrt(4 P / (pi MPE)) - a) / phi for a beam of exit diameter a and full divergence phi;
 - alignment at reduced power: the power at which the beam is Class 2 (1 mW).
 
-Beams considered: the delivery fiber's bare end (disconnected; 105 um core, NA 0.22), the collimated beam inside the
-head, the focused line beyond its focus (the only beam that leaves the head), and the at-line probe's spot.
+Beams considered, each at the most power it can carry: the laser's own output with its fiber disconnected (100 mW);
+the single-mode delivery fiber's bare end (60 mW after coupling, NA 0.12); the collimated beam inside the head (2 mm,
+f = 11 mm collimator); the focused line beyond its focus (the only beam that leaves the head; at most the 37 mW the
+head delivers); and the at-line probe beyond its focus (the laser through the probe's 105 um fiber at full power).
 
 Run:  python design/in-situ/raman-c/laser_safety.py     (writes out/laser_safety.json)
 """
@@ -23,8 +25,14 @@ import json
 import math
 from pathlib import Path
 
+import yaml
+
 HERE = Path(__file__).resolve().parent
-P_MW = 50.0
+PAR = yaml.safe_load((HERE / "params.yaml").read_text())
+P_MW = PAR["laser"]["power_mW"]                                  # at the laser
+P_FIBER = P_MW * PAR["laser"]["sm_fiber_coupling"]               # out of the single-mode delivery fiber
+P_HEAD = json.loads((HERE / "out" / "snr.json").read_text())["placements"]["backlight_side_1in"]["high"]["P_cap_mW"]
+P_PROBE = P_MW * 0.8 * PAR["atline"]["probe_T"]                  # full power into the probe's 105 um fiber (coupling 0.8)
 PUPIL_CM = 0.7
 
 
@@ -43,24 +51,28 @@ def nohd_m(P_mw: float, a_cm: float, phi_rad: float, t_s: float = 0.25) -> float
 
 
 def main() -> int:
+    lam_cm = 532e-7
     beams = {
-        "fiber_end": dict(what="delivery fiber's bare end (105 um core, NA 0.22), disconnected with the laser on",
-                          a_cm=0.0105, phi=2 * 0.22),
-        "collimated_in_head": dict(what="collimated beam inside the head (6 mm, 105 um core over a 35 mm collimator)",
-                                   a_cm=0.6, phi=0.0105 / 3.5),
-        "line_beyond_focus": dict(what="the focused line beyond its focus (6 mm beam on the 185 mm objective: 0.032 rad "
-                                       "across the line; the line's 2 mm length spreads it further)",
-                                  a_cm=0.0, phi=0.6 / 18.5),
+        "laser_output": dict(what="the laser's own output with its fiber disconnected (collimated, about 1 mm, 1 mrad)",
+                             P=P_MW, a_cm=0.1, phi=1.0e-3),
+        "fiber_end": dict(what="single-mode delivery fiber's bare end (NA 0.12), disconnected with the laser on",
+                          P=P_FIBER, a_cm=0.00035, phi=2 * 0.12),
+        "collimated_in_head": dict(what="collimated beam inside the head (2 mm from the f = 11 mm collimator)",
+                                   P=P_FIBER, a_cm=0.2, phi=4 * lam_cm / (math.pi * 0.2)),
+        "line_beyond_focus": dict(what="the line beyond its focus (30 um half-width waist: 11 mrad across; 2 mm over 190 mm "
+                                       "along; geometric mean of the two)",
+                                  P=P_HEAD, a_cm=0.0, phi=math.sqrt(2 * lam_cm / (math.pi * 0.003) * 0.2 / 19.0)),
         "atline_spot": dict(what="at-line probe beyond its 47 mm focus (NA 0.20 objective, filled to about NA 0.05)",
-                            a_cm=0.0, phi=2 * 0.05),
+                            P=P_PROBE, a_cm=0.0, phi=2 * 0.05),
     }
-    out = dict(power_mW=P_MW, wavelength_nm=532, standard="ANSI Z136.1-2014 (as REQ-915 requires)",
+    out = dict(power_mW=P_MW, power_after_fiber_mW=round(P_FIBER, 1), power_after_head_max_mW=round(P_HEAD, 1),
+               wavelength_nm=532, standard="ANSI Z136.1-2014 (as REQ-915 requires)",
                mpe_mw_cm2={"0.25 s": round(mpe_mw_cm2(0.25), 3), "10 s": round(mpe_mw_cm2(10.0), 3)},
                od_needed={"0.25 s": round(od_needed(P_MW, 0.25), 2), "10 s": round(od_needed(P_MW, 10.0), 2)},
                class_2_power_mW=1.0, alignment_attenuation_OD=round(math.log10(P_MW / 1.0), 2), beams={})
     for k, b in beams.items():
-        out["beams"][k] = dict(what=b["what"], nohd_m_0p25s=round(nohd_m(P_MW, b["a_cm"], b["phi"]), 2),
-                               nohd_m_10s=round(nohd_m(P_MW, b["a_cm"], b["phi"], 10.0), 2))
+        out["beams"][k] = dict(what=b["what"], power_mW=round(b["P"], 1), nohd_m_0p25s=round(nohd_m(b["P"], b["a_cm"], b["phi"]), 2),
+                               nohd_m_10s=round(nohd_m(b["P"], b["a_cm"], b["phi"], 10.0), 2))
     out["proposal"] = [
         "Class 1 in operation: the beam lives in the head, a closed dichroic box on the furnace's front face and the "
         "growth zone; a tube closes the camera side's gap between the shell and the lens (a beam that crosses an empty "
@@ -68,8 +80,9 @@ def main() -> int:
         "laser emission enabled only when every cover switch is closed, the furnace lid is shut, and the transfer arm "
         "reports the sled at the growth position; a fail-closed shutter in the head; the laser's own interlock loop "
         "through the hard-wired safety chain",
-        "eyewear: OD 3 or more at 532 nm (above the OD 2.1 the 10 s exposure needs) for service with covers off; align "
-        "at 1 mW or less (Class 2 level), which takes OD 1.7 of attenuation in the beam",
+        f"eyewear: OD 3 or more at 532 nm (above the OD {od_needed(P_MW, 10.0):.1f} a 10 s exposure to the full "
+        f"{P_MW:.0f} mW needs) for service with covers off; align at 1 mW or less (Class 2 level), which takes OD "
+        f"{math.log10(P_MW):.1f} of attenuation in the beam",
         "register with BYU's Laser Safety Officer before first light (REQ-915)",
     ]
     (HERE / "out").mkdir(exist_ok=True)
