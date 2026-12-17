@@ -57,7 +57,7 @@
   "id": "IF-07",
   "check": "tools that need the vertical port above the substrate vs ports",
   "ok": false,
-  "value": "1 top port; claimed by in-situ C20 (option), in-situ C22 (option), mechanical in-situ probe (22 lines, baseline)",
+  "value": "1 top port; claimed by in-situ C20 (option), in-situ C22 (baseline), mechanical in-situ probe (22 lines, baseline)",
   "limit": "<= 1 claimant",
   "source": "growth build() (top_blank); design/in-situ/bom.csv C20, C22; design/mechanical/bom.csv",
   "status": "open"
