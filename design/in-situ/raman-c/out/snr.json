@@ -1,0 +1,603 @@
+{
+ "doc": "Signal-to-noise of in-situ Raman on a growing CNT forest in option C (issue 84). Agent-built; nothing measured.",
+ "placements": {
+  "side_coaxial_line": {
+   "label": "side window, coaxial with the camera (dichroic), line focus 75 um above the coupon",
+   "rows": [
+    {
+     "k_case": "low",
+     "beta_case": "low",
+     "P_mW": 18.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 1244,
+     "G_glow_e_s_in_W": 79617,
+     "glow_to_signal": 64.0,
+     "t_gd5_s": 81.5,
+     "t_pos_s": 1287.9
+    },
+    {
+     "k_case": "low",
+     "beta_case": "mid",
+     "P_mW": 18.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 4146,
+     "G_glow_e_s_in_W": 79717,
+     "glow_to_signal": 19.2,
+     "t_gd5_s": 7.5,
+     "t_pos_s": 118.6
+    },
+    {
+     "k_case": "low",
+     "beta_case": "high",
+     "P_mW": 18.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 12438,
+     "G_glow_e_s_in_W": 80002,
+     "glow_to_signal": 6.4,
+     "t_gd5_s": 0.9,
+     "t_pos_s": 13.9
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 2192,
+     "G_glow_e_s_in_W": 79650,
+     "glow_to_signal": 36.3,
+     "t_gd5_s": 26.4,
+     "t_pos_s": 418.1
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 7308,
+     "G_glow_e_s_in_W": 79826,
+     "glow_to_signal": 10.9,
+     "t_gd5_s": 2.5,
+     "t_pos_s": 39.1
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 21925,
+     "G_glow_e_s_in_W": 80328,
+     "glow_to_signal": 3.7,
+     "t_gd5_s": 0.3,
+     "t_pos_s": 4.7
+    },
+    {
+     "k_case": "high",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 2192,
+     "G_glow_e_s_in_W": 79650,
+     "glow_to_signal": 36.3,
+     "t_gd5_s": 26.4,
+     "t_pos_s": 418.1
+    },
+    {
+     "k_case": "high",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 7308,
+     "G_glow_e_s_in_W": 79826,
+     "glow_to_signal": 10.9,
+     "t_gd5_s": 2.5,
+     "t_pos_s": 39.1
+    },
+    {
+     "k_case": "high",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 21925,
+     "G_glow_e_s_in_W": 80328,
+     "glow_to_signal": 3.7,
+     "t_gd5_s": 0.3,
+     "t_pos_s": 4.7
+    }
+   ]
+  },
+  "side_coaxial_round": {
+   "label": "side window, coaxial with the camera, round spot (as C22b's probe would give)",
+   "rows": [
+    {
+     "k_case": "low",
+     "beta_case": "low",
+     "P_mW": 5.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 407,
+     "G_glow_e_s_in_W": 785951,
+     "glow_to_signal": 1930.1,
+     "t_gd5_s": 7230.3,
+     "t_pos_s": Infinity
+    },
+    {
+     "k_case": "low",
+     "beta_case": "mid",
+     "P_mW": 5.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 1357,
+     "G_glow_e_s_in_W": 785984,
+     "glow_to_signal": 579.0,
+     "t_gd5_s": 655.7,
+     "t_pos_s": 10364.0
+    },
+    {
+     "k_case": "low",
+     "beta_case": "high",
+     "P_mW": 5.4,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 4072,
+     "G_glow_e_s_in_W": 786077,
+     "glow_to_signal": 193.0,
+     "t_gd5_s": 72.3,
+     "t_pos_s": 1159.5
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "low",
+     "P_mW": 13.1,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 986,
+     "G_glow_e_s_in_W": 785971,
+     "glow_to_signal": 797.2,
+     "t_gd5_s": 1231.2,
+     "t_pos_s": 19755.5
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "mid",
+     "P_mW": 13.1,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 3286,
+     "G_glow_e_s_in_W": 786050,
+     "glow_to_signal": 239.2,
+     "t_gd5_s": 111.7,
+     "t_pos_s": 1764.9
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "high",
+     "P_mW": 13.1,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 9859,
+     "G_glow_e_s_in_W": 786276,
+     "glow_to_signal": 79.7,
+     "t_gd5_s": 12.5,
+     "t_pos_s": 197.5
+    },
+    {
+     "k_case": "high",
+     "beta_case": "low",
+     "P_mW": 31.2,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 2359,
+     "G_glow_e_s_in_W": 786018,
+     "glow_to_signal": 333.2,
+     "t_gd5_s": 216.1,
+     "t_pos_s": 3415.0
+    },
+    {
+     "k_case": "high",
+     "beta_case": "mid",
+     "P_mW": 31.2,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 7862,
+     "G_glow_e_s_in_W": 786207,
+     "glow_to_signal": 100.0,
+     "t_gd5_s": 19.6,
+     "t_pos_s": 309.7
+    },
+    {
+     "k_case": "high",
+     "beta_case": "high",
+     "P_mW": 31.2,
+     "omega_sr": 0.01047,
+     "G_signal_e_s": 23587,
+     "G_glow_e_s_in_W": 786748,
+     "glow_to_signal": 33.4,
+     "t_gd5_s": 2.2,
+     "t_pos_s": 34.6
+    }
+   ]
+  },
+  "top_third_window": {
+   "label": "third window and slot on top, round spot on the forest's top",
+   "rows": [
+    {
+     "k_case": "low",
+     "beta_case": "low",
+     "P_mW": 15.6,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 2024,
+     "G_glow_e_s_in_W": 279922,
+     "glow_to_signal": 138.3,
+     "t_gd5_s": 105.2,
+     "t_pos_s": 1662.1
+    },
+    {
+     "k_case": "low",
+     "beta_case": "mid",
+     "P_mW": 15.6,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 6748,
+     "G_glow_e_s_in_W": 280085,
+     "glow_to_signal": 41.5,
+     "t_gd5_s": 9.5,
+     "t_pos_s": 153.0
+    },
+    {
+     "k_case": "low",
+     "beta_case": "high",
+     "P_mW": 15.6,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 20244,
+     "G_glow_e_s_in_W": 280548,
+     "glow_to_signal": 13.9,
+     "t_gd5_s": 1.1,
+     "t_pos_s": 17.4
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 4209,
+     "G_glow_e_s_in_W": 279997,
+     "glow_to_signal": 66.5,
+     "t_gd5_s": 24.5,
+     "t_pos_s": 387.8
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 14030,
+     "G_glow_e_s_in_W": 280335,
+     "glow_to_signal": 20.0,
+     "t_gd5_s": 2.3,
+     "t_pos_s": 35.7
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 42090,
+     "G_glow_e_s_in_W": 281299,
+     "glow_to_signal": 6.7,
+     "t_gd5_s": 0.3,
+     "t_pos_s": 4.2
+    },
+    {
+     "k_case": "high",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 4209,
+     "G_glow_e_s_in_W": 279997,
+     "glow_to_signal": 66.5,
+     "t_gd5_s": 24.5,
+     "t_pos_s": 387.8
+    },
+    {
+     "k_case": "high",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 14030,
+     "G_glow_e_s_in_W": 280335,
+     "glow_to_signal": 20.0,
+     "t_gd5_s": 2.3,
+     "t_pos_s": 35.7
+    },
+    {
+     "k_case": "high",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.02011,
+     "G_signal_e_s": 42090,
+     "G_glow_e_s_in_W": 281299,
+     "glow_to_signal": 6.7,
+     "t_gd5_s": 0.3,
+     "t_pos_s": 4.2
+    }
+   ]
+  },
+  "end_on_line": {
+   "label": "end-on along the tube's axis from the inlet, line focus on the forest's upstream face",
+   "rows": [
+    {
+     "k_case": "low",
+     "beta_case": "low",
+     "P_mW": 18.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 140,
+     "G_glow_e_s_in_W": 9740,
+     "glow_to_signal": 69.6,
+     "t_gd5_s": 954.1,
+     "t_pos_s": 14634.5
+    },
+    {
+     "k_case": "low",
+     "beta_case": "mid",
+     "P_mW": 18.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 466,
+     "G_glow_e_s_in_W": 9752,
+     "glow_to_signal": 20.9,
+     "t_gd5_s": 87.8,
+     "t_pos_s": 1327.1
+    },
+    {
+     "k_case": "low",
+     "beta_case": "high",
+     "P_mW": 18.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 1399,
+     "G_glow_e_s_in_W": 9784,
+     "glow_to_signal": 7.0,
+     "t_gd5_s": 10.4,
+     "t_pos_s": 155.3
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 247,
+     "G_glow_e_s_in_W": 9744,
+     "glow_to_signal": 39.5,
+     "t_gd5_s": 309.7,
+     "t_pos_s": 4750.3
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 822,
+     "G_glow_e_s_in_W": 9764,
+     "glow_to_signal": 11.9,
+     "t_gd5_s": 28.9,
+     "t_pos_s": 437.3
+    },
+    {
+     "k_case": "mid",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 2466,
+     "G_glow_e_s_in_W": 9820,
+     "glow_to_signal": 4.0,
+     "t_gd5_s": 3.5,
+     "t_pos_s": 52.0
+    },
+    {
+     "k_case": "high",
+     "beta_case": "low",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 247,
+     "G_glow_e_s_in_W": 9744,
+     "glow_to_signal": 39.5,
+     "t_gd5_s": 309.7,
+     "t_pos_s": 4750.3
+    },
+    {
+     "k_case": "high",
+     "beta_case": "mid",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 822,
+     "G_glow_e_s_in_W": 9764,
+     "glow_to_signal": 11.9,
+     "t_gd5_s": 28.9,
+     "t_pos_s": 437.3
+    },
+    {
+     "k_case": "high",
+     "beta_case": "high",
+     "P_mW": 32.4,
+     "omega_sr": 0.00118,
+     "G_signal_e_s": 2466,
+     "G_glow_e_s_in_W": 9820,
+     "glow_to_signal": 4.0,
+     "t_gd5_s": 3.5,
+     "t_pos_s": 52.0
+    }
+   ]
+  }
+ },
+ "wavelengths": {
+  "457": {
+   "G_nm": 492.2,
+   "glow_to_signal": 0.244,
+   "t_gd5_s": 0.56,
+   "t_pos_s": 2.66,
+   "D_to_G_area": 0.545
+  },
+  "532": {
+   "G_nm": 580.3,
+   "glow_to_signal": 10.923,
+   "t_gd5_s": 2.51,
+   "t_pos_s": 39.07,
+   "D_to_G_area": 1.0
+  },
+  "633": {
+   "G_nm": 702.6,
+   "glow_to_signal": 890.64,
+   "t_gd5_s": 219.32,
+   "t_pos_s": 5437.06,
+   "D_to_G_area": 2.004
+  },
+  "785": {
+   "G_nm": 894.9,
+   "glow_to_signal": 82011.75,
+   "t_gd5_s": Infinity,
+   "t_pos_s": Infinity,
+   "D_to_G_area": 4.741
+  }
+ },
+ "fouling": {
+  "low": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "t_gd5_s": 2.5,
+    "film_glow_frac": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 0.64,
+    "backlight": 0.941,
+    "t_gd5_s": 2.7,
+    "film_glow_frac": 0.0039
+   },
+   {
+    "runs": 2,
+    "film_nm": 1.28,
+    "backlight": 0.886,
+    "t_gd5_s": 2.9,
+    "film_glow_frac": 0.0077
+   },
+   {
+    "runs": 3,
+    "film_nm": 1.92,
+    "backlight": 0.833,
+    "t_gd5_s": 3.1,
+    "film_glow_frac": 0.0114
+   },
+   {
+    "runs": 4,
+    "film_nm": 2.56,
+    "backlight": 0.784,
+    "t_gd5_s": 3.4,
+    "film_glow_frac": 0.0151
+   },
+   {
+    "runs": 5,
+    "film_nm": 3.2,
+    "backlight": 0.738,
+    "t_gd5_s": 3.7,
+    "film_glow_frac": 0.0186
+   },
+   {
+    "runs": 6,
+    "film_nm": 3.84,
+    "backlight": 0.694,
+    "t_gd5_s": 4.0,
+    "film_glow_frac": 0.0221
+   },
+   {
+    "runs": 7,
+    "film_nm": 4.48,
+    "backlight": 0.653,
+    "t_gd5_s": 4.4,
+    "film_glow_frac": 0.0254
+   },
+   {
+    "runs": 8,
+    "film_nm": 5.12,
+    "backlight": 0.615,
+    "t_gd5_s": 4.8,
+    "film_glow_frac": 0.0287
+   },
+   {
+    "runs": 9,
+    "film_nm": 5.76,
+    "backlight": 0.579,
+    "t_gd5_s": 5.2,
+    "film_glow_frac": 0.0319
+   },
+   {
+    "runs": 10,
+    "film_nm": 6.4,
+    "backlight": 0.544,
+    "t_gd5_s": 5.6,
+    "film_glow_frac": 0.035
+   },
+   {
+    "runs": 11,
+    "film_nm": 7.04,
+    "backlight": 0.512,
+    "t_gd5_s": 6.0,
+    "film_glow_frac": 0.0381
+   }
+  ],
+  "mid": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "t_gd5_s": 2.5,
+    "film_glow_frac": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 2.0,
+    "backlight": 0.827,
+    "t_gd5_s": 3.2,
+    "film_glow_frac": 0.0119
+   },
+   {
+    "runs": 2,
+    "film_nm": 4.0,
+    "backlight": 0.684,
+    "t_gd5_s": 4.2,
+    "film_glow_frac": 0.0229
+   },
+   {
+    "runs": 3,
+    "film_nm": 6.0,
+    "backlight": 0.566,
+    "t_gd5_s": 5.3,
+    "film_glow_frac": 0.0331
+   }
+  ],
+  "high": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "t_gd5_s": 2.5,
+    "film_glow_frac": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 6.4,
+    "backlight": 0.544,
+    "t_gd5_s": 5.6,
+    "film_glow_frac": 0.035
+   }
+  ]
+ },
+ "notes": [],
+ "temperatures": {
+  "725.0": {
+   "t_gd5_s": 1.4,
+   "t_pos_s": 21.8,
+   "glow_to_signal": 5.9
+  },
+  "750.0": {
+   "t_gd5_s": 2.5,
+   "t_pos_s": 39.1,
+   "glow_to_signal": 10.9
+  },
+  "775.0": {
+   "t_gd5_s": 4.3,
+   "t_pos_s": 69.1,
+   "glow_to_signal": 19.7
+  }
+ }
+}

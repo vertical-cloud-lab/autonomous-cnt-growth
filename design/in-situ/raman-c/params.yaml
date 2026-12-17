@@ -1,0 +1,111 @@
+# In-situ Raman for option C (issue 84): every number used by heating.py, snr.py, placement.py and figures.py.
+# Agent-proposed unless a source is named; sources are listed in README.md (section "Sources") and literature/.
+# Units: lengths in mm unless named, temperatures in C, powers in mW.
+
+forest:
+  T_C: [725.0, 750.0, 775.0]       # growth furnace set points of PR 89's window; the coupon runs 11 to 24 K below
+  coupon_offset_K: 14.0            # PR 92's proposed section at 750 C, 1,500 sccm: 736.4 C (13.6 K below)
+  emissivity: 0.97                 # VACNT forests are near-black in the visible (to be sourced: literature/)
+  absorptance: 0.97
+  # G band photons per incident photon per steradian, optically thick forest, 532 nm, room temperature: low, mid, high.
+  # Estimate: beta = S/(2 alpha) with graphite's absorption (alpha about 3.3e5 cm-1 at 532 nm) and an sp2 Raman
+  # efficiency 50 to 230 times diamond's (README, "The Raman yield"); to be replaced by literature/ values.
+  beta_g532_per_sr: [3.0e-11, 1.0e-10, 3.0e-10]
+  raman_intensity_at_T: 0.7        # band area at 735 C relative to room temperature, before the Bose factor (assumed)
+
+heating:
+  # (k_ax along the tubes, k_tr across them), W/m/K, for a MWCNT forest at about 1000 K in H2/C2H4 at 1 atm
+  conductivity_cases:
+    low: [1.0, 0.10]
+    mid: [3.0, 0.25]
+    high: [10.0, 0.50]
+  spot_radius_um: [50, 100, 150, 250, 400]   # 1/e intensity radius of the Gaussian spot
+  side_height_mm: 0.30             # side view: spot center above the coupon top
+  top_forest_height_mm: 1.0        # top view: forest height (the coupon is this far below the spot)
+  limits_K: [10, 20]               # proposed: the Raman-weighted spot no more than this above the forest around it
+  limit_used_K: 20
+  absorptance: 0.97
+
+line_focus:                        # side view: a thin line along the forest's face, close to the coupon
+  length_mm: [1.0, 2.0, 3.0]       # along the face (across the tubes); the face is 13 mm wide (catalyst square)
+  half_width_um: [20, 30, 50]      # 1/e half-width up the forest
+  height_factor: 2.5               # line center this many half-widths above the coupon top (1e-3 of the light below)
+
+bands:                             # MWCNT forest at 532 nm; temperature and laser-energy coefficients
+  _note: "positions cm-1; widths FWHM cm-1; areas relative to G at 532 nm; area_lambda_exp: I(D)/I(G) ~ lambda^4"
+  D:  {pos_cm1_rt: 1345.0, dpos_dT: -0.020, dpos_dEL: 50.0, fwhm_rt: 45.0, dfwhm_dT: 0.020, area_rel_g_532: 1.0, area_lambda_exp: 4.0}
+  G:  {pos_cm1_rt: 1582.0, dpos_dT: -0.025, fwhm_rt: 30.0, dfwhm_dT: 0.020, area_rel_g_532: 1.0}
+  2D: {pos_cm1_rt: 2690.0, dpos_dT: -0.060, dpos_dEL: 100.0, fwhm_rt: 70.0, dfwhm_dT: 0.030, area_rel_g_532: 0.6}
+
+laser:
+  power_mW: 50.0                   # C22a, WP-532-SOL-50
+  compare_nm: [457, 532, 633, 785]
+
+system:                            # transmissions (agent estimates unless noted)
+  window_T: 0.93                   # 3 mm fused quartz flat, two uncoated faces (Fresnel 3.5 % each)
+  slot_cover_T: 0.93               # 1 mm fused silica cover on the furnace shell (PR 87), uncoated
+  head_T: 0.75                     # dichroic, laser-line and long-pass filters, achromat, cylindrical lens
+  fiber_slit_T: 0.45               # coupling into the collection fibers and through a 25 um slit
+  spectrometer_T: 0.55             # grating and mirrors, f/1.3
+  extra_baseline_frac_of_G: 0.10   # silica Raman and fluorescence, gas and film Raman: 10 % of G spread over 200 cm-1
+
+detector:                          # WP-532X-F13-C-IC: TEC -15 C, 270-4250 cm-1, 11 cm-1 with a 25 um slit (maker's page);
+  range_cm1: [270, 4250]           # the detector itself is not published: assumed back-thinned CCD, 1024 columns
+  pixels: 1024
+  resolution_cm1: 11.0
+  read_noise_e: 15.0
+  dark_e_s_per_column: 50.0
+  frame_s: 2.0                     # sub-exposures summed (cosmic rays, saturation by glow)
+  qe_curve: [[450, 0.55], [500, 0.75], [550, 0.85], [600, 0.88], [700, 0.80], [800, 0.55], [900, 0.25], [1000, 0.06]]
+
+fouling:                           # transient-c (PR 93): each flat gains 0.64 to 6.4 nm per run; a 50 % backlight drop
+  nm_per_run: [0.64, 2.0, 6.4]     # through both flats needs 4.9 to 11 nm per flat (soot-like to graphite-like film)
+  alpha470_per_nm: [0.0707, 0.0475, 0.0315]   # per-flat film absorption at 470 nm giving those half points
+  bake_trigger_backlight: 0.5      # DEC-343: bake when the backlight through both flats falls to half
+  window_inner_C: 665.0            # the flats' inner faces at the slot (transient-c, 750 C furnace)
+
+recommended_placement: side_coaxial_line
+
+placements:
+  side_coaxial_line:
+    label: "side window, coaxial with the camera (dichroic), line focus 75 um above the coupon"
+    spot: line
+    line_mm: 2.0
+    line_w_um: 30
+    laser_area_mm2: 0.1063         # L x sqrt(pi) x w = 2.0 x 1.7725 x 0.030
+    bg_area_factor: 2.0            # collected strip about twice the line's width (fiber cores vs the line)
+    na_x: 0.0635                   # 1 in. achromat about 200 mm from the forest
+    na_z: 0.0525                   # carrier below (0.029) and slot above (0.076): mean half-angle
+    spot_in_field: 0.85
+    heating_view: side
+  side_coaxial_round:
+    label: "side window, coaxial with the camera, round spot (as C22b's probe would give)"
+    spot: round
+    spot_a_um: 150
+    laser_area_mm2: 0.0707         # pi a^2
+    bg_area_factor: 30.0           # 600 um collection fiber imaged at 3.7x: a 2.2 mm field around a 0.4 mm spot
+    na_x: 0.0635
+    na_z: 0.0525
+    spot_in_field: 0.95
+    heating_view: side
+  top_third_window:
+    label: "third window and slot on top, round spot on the forest's top"
+    spot: round
+    spot_a_um: 250
+    laser_area_mm2: 0.1963
+    bg_area_factor: 2.0
+    na_x: 0.080
+    na_z: 0.080
+    spot_in_field: 0.85
+    heating_view: top
+  end_on_line:
+    label: "end-on along the tube's axis from the inlet, line focus on the forest's upstream face"
+    spot: line
+    line_mm: 2.0
+    line_w_um: 30
+    laser_area_mm2: 0.1063
+    bg_area_factor: 2.0
+    na_x: 0.025                    # 40 mm viewport about 800 mm from the coupon
+    na_z: 0.015                    # the carrier clips the lower half of the cone
+    spot_in_field: 0.85
+    heating_view: side
