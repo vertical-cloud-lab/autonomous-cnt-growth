@@ -1,0 +1,1142 @@
+#!/usr/bin/env python3
+"""Policies for the CNT twin: what to grow, and whether to indent it, next (twin child 4, issue 72).
+
+The CNT counterpart of byu-vcl's ``vertical-lab/twin/policies.py`` (branch claude/twin-round6) and of its round-2
+and round-3 policies (``twin/opt/policies2.py``, ``policies3.py``). Every policy is a named arm: ``make(name, seed)``.
+
+The call, as ``twin/INTERFACES.md`` v0.2 section 3 fixes it (child 1; ``surrogates.entry`` is the one adapter):
+
+    pol = make("qlognei", seed=3, seed_record=sr)     # sr: twin.seeding.SeedRecord (child 5), optional
+    batch = pol.propose(history, budget, rng)         # history: list[Result]; budget: dict(n=..., ...) or an int
+    pol.observe(result)                               # optional; a no-op here (propose reads the history)
+    pol.catalyst_lots(history, budget, rng)           # optional (GP arms): the films worth a new cleanroom lot
+    u_best = pol.recommend(history)                   # the recipe the policy would report as its best (unit cube)
+
+``batch`` is a list of ``Request`` dicts: ``recipe`` (ten physical values in NAMES order), ``fidelity`` ("insitu"
+or "indent"; the multi-fidelity arm picks, the others indent every run unless the facility cannot), ``tag`` (why,
+in a few words) and ``priority`` (the acquisition value), plus fields the facility may ignore: ``u`` (unit design),
+``x`` (named recipe), ``indent`` (per stripe), ``why``, ``policy``, ``decision``. ``budget["fidelities"]`` limits
+the fidelities, and ``budget["approved_box"]`` (physical lo, hi) the recipes: candidates are drawn inside it. On the
+cleanroom coupon route (``budget["coupon_route"]``), Fe and Al2O3 come from the lots in the hotel
+(``budget["catalyst_lots"]``): candidates take a lot's film and every request is snapped to the nearest lot (log
+distance), as the facility would, so a policy scores what will actually grow. The model learns from
+``recipe_nominal`` with the measured film (``film_measured``), never from ``recipe_actual``.
+
+Seeds. With a SeedRecord, a policy draws its choices from the record's ``policy`` stream, its candidate sets and
+Sobol scrambles from the ``design`` stream, and every torch seed from ``fit_seed`` (in order); without one, from
+streams derived from (seed, crc32(name)) and per-fit seeds derived from (seed, name, decision, purpose). An ``rng``
+passed to ``propose`` (the facility's policy stream) is adopted on the first call and kept: no stream switches
+mid-replay. Every seed used is in ``seed_log``.
+
+Ported from byu-vcl (what fits CNT growth):
+
+  random       a random recipe each time; the pre-registered random baseline
+  sobol        a scrambled Sobol design in order (policies2.Sobol)
+  grid         a 3-level full factorial over the ten inputs in random order (the campaign run's grid)
+  heuristic    a grower without a model (policies2.Heuristic): reference recipes first (BYU's hot-wall recipe,
+               Oliver et al. 2013's standard, a water-assisted recipe), then one or two inputs up or down from one
+               of the two best measured stripes
+  tiered       the funnel (policies.Tiered): screen 256 Sobol recipes with the cheap physics node (the kinetic
+               model at an expert's starting parameters), keep those it calls forests, rank them by a grower's rule
+               of thumb, grow the 24 best in order; screen the next 256 when the list runs out (no stopping rule)
+  tiered_mis   the funnel with a mis-specified rule of thumb (each weight off by a lognormal factor, sigma 0.4,
+               drawn per seed from its own stream; policies.TieredMis)
+  cost_aware   expected improvement per instrument-minute from one GP (policies.CostAware's EI per dollar; cost
+               per fidelity a placeholder until child 3's econ API), batches spread by policies2.GPBO's distance
+               penalty
+
+Added for CNT growth:
+
+  qnipv, qnipv_cost        dataset building: the integrated posterior variance over a fixed Sobol reference set of
+                           256 recipes (per seed), reduced greedily and exactly from the joint posterior covariance
+                           (surrogates.greedy_ipv); the cost-aware form divides by the run's cell minutes.
+                           ``qnipv_botorch`` is the same criterion through BoTorch's qNegIntegratedPosteriorVariance
+                           (fantasy models; slower), kept to validate the fast form
+  qlognei, ucb             optimization: qLogNoisyExpectedImprovement and qUpperConfidenceBound (beta = 4, i.e. 2 sd,
+                           as the campaign run's BETA_SQRT). Above 512 tested stripes both score candidates on one
+                           joint posterior per decision (surrogates.tabulate), and qLogNEI's noisy baseline is the
+                           64 tested stripes with the highest posterior mean (GPArm._greedy_table)
+  pigp_*                   the same acquisitions on the physics-informed GP (kinetic-model mean, surrogates.PIGP)
+  hybrid_ucb               the hybrid mechanistic plus residual-ML model (kinetic model + MLP ensemble), UCB
+  mf_qnipv                 multi-fidelity, cost-aware dataset building: each candidate run is either grown only
+                           (cheap: in-situ height) or grown and indented (dear: plus the modulus), scored by the
+                           exact reduction of the height and modulus models' integrated variance per minute, on a
+                           two-output (multi-task) GP
+  nipv_then_lognei         qNIPV first, then qLogNEI (switch rule in NIPVThenOpt; no stopping rule)
+  conventional             the manual lab as Rob's group runs a hot-wall furnace today: one factor at a time
+                           around the group's recipe, a week planned at a time by a person (Conventional)
+  sparse_*                 the campaign run's long-horizon arms (simulation/campaign/engine.py: inducing-point GP,
+                           exact greedy batches) behind this interface, for the 1-, 2-, 5- and 10-year grids
+
+Every GP arm starts from the same seven-recipe Sobol design (the campaign run's common first batch; DAL #275's
+lesson that a policy's lead must not be only a warm start). Every BoTorch fit and every acquisition runs inside
+``torch.random.fork_rng`` with a seed derived from (policy seed, decision, purpose) and logged in ``seed_log``.
+"""
+from __future__ import annotations
+
+import math
+import warnings
+import zlib
+
+import numpy as np
+import torch
+from scipy.stats import norm, qmc
+
+try:
+    from twin import surrogates as S
+except ImportError:   # run from inside twin/
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from twin import surrogates as S
+
+warnings.filterwarnings("ignore", message=".*balance properties of Sobol.*")
+D, NAMES, I_TG, I_FE = S.D, S.NAMES, S.I_TG, S.I_FE
+PURPOSE = dict(fit=1, acq=2, sampler=3, cand=4, kin=5, nn=6, ref=7, init=8, fit_E=9)
+INTERFACES = "0.2"           # twin/INTERFACES.md version this module implements
+
+
+def _check_interfaces():
+    """Soft check against the package's INTERFACES_VERSION (child 1's twin/__init__.py) when it is present."""
+    try:
+        import twin
+        v = getattr(twin, "INTERFACES_VERSION", None)
+    except Exception:
+        v = None
+    if v is not None and v.split(".")[:2] != INTERFACES.split(".")[:2]:
+        warnings.warn(f"twin.policies implements INTERFACES {INTERFACES}, the package is at {v}")
+    return v
+
+
+def common_designs(name):
+    """Child 5's common seed designs (twin/seeding.py, e.g. "cnt7"), unit cube, or None if not available."""
+    try:
+        from twin import seeding
+        return np.asarray(seeding.designs_unit(name), float)
+    except Exception:
+        return None
+
+# ------------------------------------------------------------------ cost per fidelity
+INDENT_MIN_PER_STRIPE = 15.0   # min of indenter time per indentation with its recovery hold (operations model: 10-15)
+# Child 3's marginal consumables (claude/twin-econ at 839fc36, twin/econ_out/lines.csv, read 2026-12-12 23:30 UTC):
+# the autonomous lab's consumables, cleanroom-coupon route, $50,185 a year (mid; $33,779 to $77,016) over 5,736 runs;
+# indenter punches $67.74 a year for 5,645 tests. Running costs (electricity, cooling, service) are per hour of cell
+# time and are carried by the minutes cost.
+ECON_SNAPSHOT = dict(grow_usd=(50185.4 - 67.74) / 5736.34, indent_usd=67.74 / 5645.11,
+                     source="child 3 twin/econ_out/lines.csv at 839fc36 (autonomous, cleanroom route, mid prices)")
+COST_SOURCE = ("minutes (default): cell minutes of a run (55.3 min + growth time, operations model) plus 15 indenter "
+               "minutes per indented stripe; dollars: child 3's marginal consumables, $8.74 a run and $0.012 a test "
+               "(twin/econ_out/lines.csv when present, else ECON_SNAPSHOT)")
+
+
+def econ_costs():
+    """Marginal consumable cost of a grown run and of an indentation test, from child 3's twin/econ_out/lines.csv and
+    summary.json when they are present, else the dated snapshot above."""
+    import csv
+    import json
+    from pathlib import Path
+    d = Path(__file__).resolve().parent / "econ_out"
+    try:
+        rows = list(csv.DictReader(open(d / "lines.csv")))
+        act = json.loads((d / "summary.json").read_text())["arms"]["autonomous"]["activity"]
+        seen, tot, tips = set(), 0.0, 0.0
+        for r in rows:
+            if r["arm"] != "autonomous" or r["category"] != "consumables" or (r["sub"], r["item"]) in seen:
+                continue
+            seen.add((r["sub"], r["item"]))
+            tot += float(r["mid"])
+            tips += float(r["mid"]) if r["sub"] == "indenter_tips" else 0.0
+        return dict(grow_usd=(tot - tips) / act["runs"], indent_usd=tips / act["tested"], source=str(d / "lines.csv"))
+    except Exception:
+        return dict(ECON_SNAPSHOT)
+
+
+def run_cost(U_runs, n_indent=0, unit="minutes"):
+    """Cost of each run at a fidelity: instrument minutes (cell plus indenter) or marginal consumable dollars."""
+    n_indent = np.asarray(n_indent, float)
+    if unit == "dollars":
+        c = econ_costs()
+        return np.full(len(U_runs), c["grow_usd"]) + c["indent_usd"] * (n_indent > 0)
+    return S.cycle_min(U_runs) + INDENT_MIN_PER_STRIPE * n_indent
+
+
+# ------------------------------------------------------------------ reference recipes (what growers start from)
+def _unit(rec):
+    return S.to_unit(np.array([[rec[n] for n in NAMES]]))[0]
+
+
+def _h2_share(x_c2h4, x_h2):
+    return x_h2 / min(0.6, 1.0 - x_c2h4)
+
+
+REF_RECIPES = [
+    ("BYU hot-wall recipe: 750 C, H2/C2H4 400/700 sccm, 3 nm Fe on 30 nm Al2O3, 5 min (Song 2011, Moulton 2010)",
+     dict(T_s=750.0, Fe=3.0, AlOx=30.0, x_C2H4=700 / 1100, s_H2=_h2_share(700 / 1100, 400 / 1100), f_He=0.0,
+          water=10.0, Q=1100.0, T_p=25.0, t_g=5.0)),
+    ("Oliver et al. 2013 standard: 775 C, He/H2/C2H4 400/100/100 sccm, 10 min, about 12 ppm water",
+     dict(T_s=775.0, Fe=1.0, AlOx=10.0, x_C2H4=100 / 600, s_H2=_h2_share(100 / 600, 100 / 600), f_He=1.0,
+          water=12.0, Q=600.0, T_p=25.0, t_g=10.0)),
+    ("water-assisted recipe: 750 C, 10 % C2H4 in He/H2, 1 nm Fe on 10 nm Al2O3, water at 1:1000 of C2H4, 10 min "
+     "(the Hata 2004 / Futaba 2005 ratio; flows assumed)",
+     dict(T_s=750.0, Fe=1.0, AlOx=10.0, x_C2H4=0.10, s_H2=0.4, f_He=1.0, water=100.0, Q=1000.0, T_p=25.0,
+          t_g=10.0)),
+]
+
+
+# ------------------------------------------------------------------ base
+class Policy:
+    name = "base"
+    family = "heuristic"        # heuristic | gp | conventional | sparse
+    human_decisions = False     # True: a person decides, inside the facility's decision window (review)
+    cadence = "batch"           # "batch": whenever slots free up; "weekly": a week's runs at a time
+    insitu = True               # learns from in-situ readings as well as final heights
+
+    def __init__(self, seed=0, name=None, fast=False, seed_record=None, seeding=None, **kw):
+        self.name = name or self.name
+        self.seed = int(seed)
+        self.sid = zlib.crc32(self.name.encode())
+        self.sr = seed_record
+        if seed_record is not None:
+            self.rng = seed_record.rng("policy")
+            try:
+                self.drng = seed_record.rng("design")
+            except KeyError:              # a SeedRecord without child 5's design stream
+                self.drng = self.rng
+        else:
+            self.rng = np.random.default_rng([self.seed, 5, self.sid])
+            self.drng = np.random.default_rng([self.seed, 8, self.sid])
+        self._rng_adopted = seed_record is not None
+        self.data = S.Data(insitu=self.insitu)
+        self.k = 0
+        self.seed_log = []
+        self.fast = fast
+        self.kw = kw
+        self.seeding = seeding
+        self.seed_queue = None
+        if seeding:
+            U = common_designs(seeding)
+            if U is None:
+                raise ValueError(f"seed design set {seeding!r} needs twin/seeding.py (child 5)")
+            self.seed_queue = [(u, f"common seed design {seeding} #{i + 1}") for i, u in enumerate(U)]
+        self.box = None
+        self.lots = None            # (Fe, AlOx) of the cleanroom lots in the hotel, when the route has lots
+        self.fidelities = ("insitu", "indent")
+        self.interfaces_pkg = _check_interfaces()
+        self.proposed = []          # unit designs of every run this policy asked for, in order
+        # an optional decision window (child 5's sizing, issue 72): plan about a day's runs at once and serve the
+        # facility's asks from that plan until the window closes, instead of deciding at every ask
+        self.window_h = kw.get("window_h")
+        self.plan_runs = int(kw.get("plan_runs", 16))
+        self._plan, self._plan_t, self._plan_ctx = [], None, None
+
+    # seeds
+    def tseed(self, purpose):
+        """The torch seed of this decision's ``purpose`` (a fit, an acquisition, a sampler), logged."""
+        if self.sr is not None:
+            s = int(self.sr.fit_seed(f"{self.name}:{purpose}:{self.k}"))
+        else:
+            s = S.derive_seed(self.seed, self.sid, self.k, PURPOSE[purpose])
+        self.seed_log.append((self.k, purpose, s))
+        return s
+
+    def describe(self):
+        return dict(name=self.name, family=self.family, seed=self.seed, human_decisions=self.human_decisions,
+                    cadence=self.cadence, insitu=self.insitu, decisions=self.k, seeding=self.seeding,
+                    interfaces=INTERFACES, interfaces_pkg=self.interfaces_pkg,
+                    streams="SeedRecord policy/design/torch" if self.sr is not None else
+                    f"default_rng([seed, 5 | 8, crc32(name)={self.sid}]); torch derive_seed(seed, crc32(name), "
+                    "decision, purpose) under fork_rng")
+
+    # the call
+    def propose(self, history, budget, rng=None):
+        if isinstance(budget, dict):
+            n = int(budget.get("n", budget.get("runs", 0)))
+            if budget.get("fidelities"):
+                self.fidelities = tuple(budget["fidelities"])
+            box = budget.get("approved_box")
+            self.box = None if box is None else (S.to_unit(np.asarray(box[0], float)[None])[0],
+                                                 S.to_unit(np.asarray(box[1], float)[None])[0])
+            lots = budget.get("catalyst_lots")
+            if budget.get("coupon_route", "cleanroom") == "cleanroom" and lots:
+                lots = [(float(l["Fe"]), float(l["AlOx"])) for l in lots if l.get("n_hotel", 1) > 0]
+                self.lots = lots or None
+            else:
+                self.lots = None
+        else:
+            n = int(budget)
+        if rng is not None and not self._rng_adopted:
+            self.rng, self._rng_adopted = rng, True
+        self.data.sync(history)
+        if n <= 0:
+            return []
+        t_now = budget.get("t_now_h") if isinstance(budget, dict) else None
+        windowed = bool(self.window_h) and t_now is not None
+        if windowed:
+            ctx = (None if self.box is None else (tuple(np.round(self.box[0], 9)), tuple(np.round(self.box[1], 9))),
+                   None if self.lots is None else tuple(self.lots), self.fidelities)
+            if (self._plan and len(self._plan) >= n and ctx == self._plan_ctx
+                    and float(t_now) < self._plan_t + float(self.window_h)):
+                out, self._plan = self._plan[:n], self._plan[n:]
+                self.proposed += [r["u"].copy() for r in out]
+                return [dict(r, why=r["why"] + f" (planned at {self._plan_t:.1f} h)") for r in out]
+            n_ask, n = n, max(n, self.plan_runs)
+        U, info = [], []
+        while self.seed_queue and len(U) < n:
+            u, why = self.seed_queue.pop(0)
+            U.append(u)
+            info.append(dict(why=why))
+        if len(U) < n:
+            self._n_pre = len(U)          # rows of this call taken before _propose (common seed designs)
+            U2, info2 = self._propose(n - len(U))
+            if len(U2):
+                U = list(U) + list(np.atleast_2d(U2))
+                info += list(info2)
+        if not len(U):
+            return []
+        U = self.snap(self.in_box(np.clip(np.atleast_2d(np.array(U)), 0.0, 1.0)))[:n]
+        out = []
+        can_indent = "indent" in self.fidelities
+        for u, inf in zip(U, info):
+            ind = [bool(b) and can_indent for b in inf.get("indent", [True] * S.N_STRIPES)]
+            x = S.from_unit(u[None])[0]
+            why = inf.get("why", "")
+            out.append(dict(recipe=[float(v) for v in x], fidelity="indent" if any(ind) else "insitu",
+                            tag=why[:60], priority=inf.get("acq"), u=u, x=S.as_recipe(u), indent=ind, why=why,
+                            policy=self.name, decision=self.k))
+        self.k += 1
+        if windowed:
+            out, self._plan = out[:n_ask], out[n_ask:]
+            self._plan_t, self._plan_ctx = float(t_now), ctx
+        self.proposed += [r["u"].copy() for r in out]
+        return out
+
+    def inflight(self):
+        """Unit designs this policy proposed whose results have not landed (matched to the history's recipes to
+        1e-6 of the range). Asynchronous BO treats them as pending points (byu-vcl round 3's kriging believer)."""
+        landed = {}
+        for u in self.data.get("Uall"):
+            key = tuple(np.round(u, 6))
+            landed[key] = landed.get(key, 0) + 1
+        out = []
+        for u in self.proposed:
+            key = tuple(np.round(S.to_unit(S.from_unit(u[None]))[0], 6))
+            if landed.get(key, 0) > 0:
+                landed[key] -= 1
+            else:
+                out.append(u)
+        return np.array(out).reshape(-1, D)
+
+    def observe(self, result):
+        """INTERFACES.md's optional hook. The policies read everything from the history at the next propose."""
+        return None
+
+    def in_box(self, U):
+        if self.box is None:
+            return U
+        return np.clip(U, self.box[0], self.box[1])
+
+    def _lot_units(self):
+        x = S.from_unit(np.full((1, D), 0.5))[0]
+        out = []
+        for fe, al in self.lots:
+            x2 = x.copy()
+            x2[I_FE], x2[S.I_AL] = fe, al
+            u = S.to_unit(np.clip(x2, *S.VL.lows_highs())[None])[0]
+            out.append((u[I_FE], u[S.I_AL]))
+        return np.array(out)
+
+    def snap(self, U):
+        """Fe and Al2O3 of each row to the nearest cleanroom lot in the hotel (log distance = unit-cube distance,
+        both inputs being log-scaled), as the facility does when the run starts. No lots: unchanged."""
+        if not self.lots:
+            return U
+        L_ = self._lot_units()
+        U = np.array(U, float).copy()
+        d = (U[:, None, I_FE] - L_[None, :, 0]) ** 2 + (U[:, None, S.I_AL] - L_[None, :, 1]) ** 2
+        j = np.argmin(d, axis=1)
+        U[:, I_FE], U[:, S.I_AL] = L_[j, 0], L_[j, 1]
+        return U
+
+    def sobol(self, n, lots=True):
+        """n scrambled Sobol points from the design stream, inside the approved box if there is one, each given the
+        film of a lot in the hotel when the route has lots (``lots=False``: any film)."""
+        U = qmc.Sobol(D, scramble=True, seed=int(self.drng.integers(1 << 30))).random(n)
+        if self.box is not None:
+            U = self.box[0] + U * (self.box[1] - self.box[0])
+        if lots and self.lots:
+            L_ = self._lot_units()
+            j = self.drng.integers(len(L_), size=n)
+            U[:, I_FE], U[:, S.I_AL] = L_[j, 0], L_[j, 1]
+        return U
+
+    def recommend(self, history):
+        self.data.sync(history)
+        u, _ = self.data.best_observed()
+        return u
+
+    def _propose(self, n):
+        raise NotImplementedError
+
+
+def _info(n, why, acq=None, indent=None):
+    return [dict(why=why, acq=None if acq is None else float(acq[i]) if np.ndim(acq) else float(acq),
+                 indent=indent[i] if indent is not None else [True] * S.N_STRIPES) for i in range(n)]
+
+
+# ------------------------------------------------------------------ ported baselines
+class Random(Policy):
+    name = "random"
+
+    def _propose(self, n):
+        return self.rng.random((n, D)), _info(n, "random recipe")
+
+
+class Sobol(Policy):
+    name = "sobol"
+
+    def _propose(self, n):
+        if not hasattr(self, "sob"):
+            self.sob = qmc.Sobol(D, scramble=True, seed=int(self.drng.integers(1 << 30)))
+        U = self.sob.random(n)
+        if self.box is not None:
+            U = self.box[0] + U * (self.box[1] - self.box[0])
+        return U, _info(n, "next point of a scrambled Sobol design")
+
+
+class Grid(Policy):
+    name = "grid"
+
+    def _propose(self, n):
+        if not hasattr(self, "it"):
+            self.it = S.ENG.grid_order(np.random.default_rng(int(self.drng.integers(1 << 30))))
+        return np.array([next(self.it) for _ in range(n)]), _info(n, "next recipe of a 3-level factorial (random order)")
+
+
+class Heuristic(Policy):
+    """A grower without a model: the reference recipes first, then one or two inputs moved up or down (0.1 to 0.3 of
+    their range) from one of the two best measured stripes."""
+    name = "heuristic"
+
+    def _propose(self, n):
+        if not hasattr(self, "queue"):
+            self.queue = [(_unit(r), f"reference recipe: {lab}") for lab, r in REF_RECIPES]
+        U, info = [], []
+        while len(U) < n and self.queue:
+            u, why = self.queue.pop(0)
+            U.append(u)
+            info.append(dict(why=why))
+        Ue, ye = self.data.get("Uend"), self.data.get("yend")
+        order = np.argsort(-ye) if len(ye) else []
+        while len(U) < n:
+            if len(order):
+                parent = Ue[order[min(int(self.rng.integers(0, 2)), len(order) - 1)]]
+            else:
+                parent = _unit(REF_RECIPES[int(self.rng.integers(len(REF_RECIPES)))][1])
+            child = parent.copy()
+            for j in self.rng.choice(D, size=int(self.rng.integers(1, 3)), replace=False):
+                child[j] = float(np.clip(child[j] + self.rng.choice([-1, 1]) * self.rng.uniform(0.1, 0.3), 0, 1))
+            U.append(child)
+            info.append(dict(why="one or two inputs moved from a best measured stripe"))
+        return np.array(U), info
+
+
+class Tiered(Policy):
+    """Screen with the cheap physics node, rank by a grower's rule of thumb, grow the shortlist in order."""
+    name = "tiered"
+    N_SCREEN = 256
+    KEEP = 24
+    H_PASS = 50.0     # um: the screen calls a recipe a forest if the kinetic model predicts at least this
+
+    def screen(self, U):
+        return np.exp(S.CS.mech_predict(S.CS.MECH_X0, U)) - 1.0
+
+    def weights(self):
+        return dict(T=1.0, Fe=1.0, water=1.0, h2=1.0, t=1.0)
+
+    def proxy(self, U):
+        """A grower's rule of thumb (higher is better): near 750 C, Fe near 1.5 nm, water near 1:1000 of the
+        C2H4, some H2, the longest growth time. Gaussian penalties in the inputs' natural scales."""
+        X = S.from_unit(U)
+        w = self.weights()
+        xc = X[:, 3]
+        ratio = X[:, 6] / (xc * 1e6) * 1e3
+        return -(w["T"] * ((X[:, 0] - 750.0) / 50.0) ** 2 + w["Fe"] * (np.log(X[:, 1] / 1.5) / 0.7) ** 2
+                 + w["water"] * (np.log(ratio / 1.0) / 1.2) ** 2 + w["h2"] * ((X[:, 4] - 0.4) / 0.3) ** 2
+                 - w["t"] * np.log(X[:, I_TG]))
+
+    def _shortlist(self):
+        k = getattr(self, "n_screens", 0)
+        U = self.sobol(self.N_SCREEN)
+        self.n_screens = k + 1
+        ok = self.screen(U) >= self.H_PASS
+        cand = U[ok] if ok.sum() >= self.KEEP else U
+        order = np.argsort(-self.proxy(cand))
+        return list(cand[order[:self.KEEP]])
+
+    def _propose(self, n):
+        if not hasattr(self, "short"):
+            self.short = []
+        U = []
+        while len(U) < n:
+            if not self.short:
+                self.short = self._shortlist()
+            U.append(self.short.pop(0))
+        return np.array(U), _info(n, f"shortlist of screen {self.n_screens}: passes the physics screen, ranked by "
+                                     "the rule of thumb")
+
+
+class TieredMis(Tiered):
+    name = "tiered_mis"
+    SIGMA = 0.4
+
+    def weights(self):
+        if not hasattr(self, "_w"):
+            r = np.random.default_rng(91_000 + self.seed)
+            self._w = {k: float(np.exp(r.normal(0.0, self.SIGMA))) for k in ("T", "Fe", "water", "h2", "t")}
+        return self._w
+
+
+# ------------------------------------------------------------------ GP arms
+def _sampler(n, seed):
+    from botorch.sampling.normal import SobolQMCNormalSampler
+    return SobolQMCNormalSampler(sample_shape=torch.Size([n]), seed=seed)
+
+
+def data_key(*arrays):
+    """A cheap fingerprint of append-only data (length and last rows of each array): equal keys mean nothing new
+    has landed, so a policy can keep its fitted model instead of refitting (child 1's facility often asks again
+    before the next result lands)."""
+    out = []
+    for A in arrays:
+        A = np.asarray(A)
+        out += [A.shape, A[-8:].tobytes()]
+    return tuple(out)
+
+
+def greedy_runs(acqf, Xs, B, chunk=128, pending=None):
+    """Pick B candidate runs one at a time; each run is the q-batch of its three stripes, and the picked runs'
+    stripes (and the stripes of runs still in flight, ``pending``) are pending points for the next pick
+    (sequential greedy, as BoTorch's optimize_acqf_discrete)."""
+    C = Xs.shape[0]
+    avail = torch.ones(C, dtype=torch.bool)
+    picked, vals = [], []
+    for _ in range(min(B, C)):
+        acqf.set_X_pending(pending)
+        with torch.no_grad():
+            v = torch.cat([acqf(Xs[i:i + chunk]) for i in range(0, C, chunk)])
+        v = torch.where(avail, v, torch.full_like(v, -float("inf")))
+        j = int(torch.argmax(v))
+        picked.append(j)
+        vals.append(float(v[j]))
+        avail[j] = False
+        pending = Xs[j] if pending is None else torch.cat([pending, Xs[j]])
+    acqf.set_X_pending(None)
+    return picked, vals
+
+
+class GPArm(Policy):
+    """One GP (or PI-GP) of ln(H + 1) over recipe and time; a BoTorch acquisition over discrete candidate runs."""
+    family = "gp"
+    N_INIT = 7
+    REFIT_GROW = 1.2      # refit hyperparameters when the readings have grown by 20 % (else condition only)
+    TABULATE_ABOVE = 512  # tested stripes; above this, qLogNEI and UCB score on one joint posterior per decision
+    BASELINE_MAX = 64     # ... and qLogNEI's noisy baseline is the tested stripes with the highest posterior means
+
+    def __init__(self, seed=0, name=None, acq="qlognei", surrogate="gp", fast=False, **kw):
+        super().__init__(seed, name, fast, **kw)
+        self.acq = acq
+        self.surrogate = surrogate
+        self.n_cand, self.n_local, self.n_ref, self.n_mc = (128, 64, 128, 32) if fast else (512, 256, 256, 128)
+        gp_kw = dict(n_fit_max=300 if fast else 600, n_cond_max=1500 if fast else 4000)
+        self.sur = S.PIGP(**gp_kw) if surrogate == "pigp" else S.ExactGP(**gp_kw)
+        self._fit_n = 0
+        self.ref = qmc.Sobol(D, scramble=True, seed=S.derive_seed(self.seed, 4242)).random(self.n_ref)
+        self.init = qmc.Sobol(D, scramble=True, seed=99_000 + self.seed).random(8)[:self.N_INIT]
+
+    # the model
+    def fit(self):
+        U, y = self.data.height()
+        key = data_key(U, y)
+        if key == getattr(self, "_fit_key", None):
+            return self.sur                       # nothing new since the last fit: same data, same model
+        refit = len(y) >= self.REFIT_GROW * self._fit_n or self._fit_n == 0
+        if refit:
+            self._fit_n = len(y)
+        self.sur.fit(U, y, self.tseed("fit"), refit=refit)
+        self._fit_key = key
+        return self.sur
+
+    def predict(self, U, mean_only=False):
+        return self.sur.predict(U, mean_only=mean_only)
+
+    def recommend(self, history):
+        self.data.sync(history)
+        Ue = self.data.get("Uend")
+        if len(Ue) < 2 * S.N_STRIPES:
+            return super().recommend(history)
+        self.fit()
+        mu, _ = self.predict(Ue, mean_only=True)
+        return Ue[int(np.argmax(mu))]
+
+    def candidates(self, local=True):
+        Uc = self.sobol(self.n_cand)
+        if local and self.n_local:
+            Ue = self.data.get("Uend")
+            mu, _ = self.predict(Ue, mean_only=True)
+            top = Ue[np.argsort(-mu)[:10]]
+            Uc = np.vstack([Uc, self.snap(self.in_box(S.ENG.local_candidates(top, self.n_local, self.drng)))])
+        return Uc
+
+    def catalyst_lots(self, history, budget, rng=None, k=2):
+        """INTERFACES v0.2's optional hook: the k films (Fe, Al2O3) most worth a new cleanroom lot, from the current
+        model over candidates with any film: the highest UCB (mean + 2 sd) for the optimizing arms, the highest
+        posterior sd for the dataset-building arms. Films within 0.05 of the range of a lot in the hotel are
+        skipped. None before the model exists (the facility then picks)."""
+        if isinstance(budget, dict) and budget.get("catalyst_lots") is not None:
+            lots = [(float(l["Fe"]), float(l["AlOx"])) for l in budget["catalyst_lots"] if l.get("n_hotel", 1) > 0]
+            self.lots = lots or None
+        Uc = self.sobol(256, lots=False)
+        Xs = S.stripes_unit(Uc).reshape(-1, D)
+        try:
+            mu, sd = self.predict(Xs)
+        except Exception:          # no model yet: the facility picks
+            return None
+        mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
+        score = sd.max(1) if self.acq.startswith("qnipv") else (mu + 2.0 * sd).max(1)
+        have = self._lot_units() if self.lots else np.empty((0, 2))
+        out, taken = [], []
+        for i in np.argsort(-score):
+            f = np.array([Uc[i, I_FE], Uc[i, S.I_AL]])
+            if len(have) and np.min(np.abs(have - f).max(1)) < 0.05:
+                continue
+            if any(np.abs(f - t).max() < 0.05 for t in taken):
+                continue
+            taken.append(f)
+            x = S.from_unit(Uc[i][None])[0]
+            out.append((float(x[I_FE]), float(x[S.I_AL])))
+            if len(out) == k:
+                break
+        return out
+
+    def _first(self, n):
+        """Before the model has two runs of data: the common initial design (the campaign run's seven Sobol
+        recipes, the same for every GP arm; or child 5's seed designs via make(..., seeding=...)), then
+        space-filling while the first results come back."""
+        if len(self.data.get("yend")) >= 2 * S.N_STRIPES:
+            return None
+        given = getattr(self, "_init_given", 0)
+        if self.seeding:
+            given = self.N_INIT
+        U = list(self.init[given:given + n]) if given < self.N_INIT else []
+        self._init_given = given + len(U)
+        why = ["common initial design (seven Sobol recipes, the same for every GP arm)"] * len(U)
+        if len(U) < n:
+            U += list(self.sobol(n - len(U)))
+            why += ["space-filling while the first results come back"] * (n - len(why))
+        return np.array(U), [dict(why=w) for w in why]
+
+    def _acqf(self, kind, model, objective="auto", X_baseline=None):
+        """The BoTorch acquisition on ``model`` (the GP, or its table from ``_greedy_table`` with the table's
+        objective and baseline rows)."""
+        from botorch.acquisition.active_learning import qNegIntegratedPosteriorVariance
+        from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+        from botorch.acquisition.monte_carlo import qUpperConfidenceBound
+        obj = (self.sur.objective() if self.surrogate == "pigp" and kind != "qnipv" else None) \
+            if objective == "auto" else objective
+        if kind in ("qnipv", "qnipv_botorch"):
+            return qNegIntegratedPosteriorVariance(model, mc_points=torch.as_tensor(self.ref))
+        if kind == "ucb":
+            return qUpperConfidenceBound(model, beta=4.0, sampler=_sampler(self.n_mc, self.tseed("sampler")),
+                                         objective=obj)
+        Xb = torch.as_tensor(self.data.get("Uend")) if X_baseline is None else X_baseline
+        return qLogNoisyExpectedImprovement(model, X_baseline=Xb, sampler=_sampler(self.n_mc, self.tseed("sampler")),
+                                            objective=obj, prune_baseline=True, cache_root=False)
+
+    def _greedy_table(self, kind, Xs, n, Xp=None):
+        """``greedy_runs`` on one joint posterior per decision (``S.tabulate``) over the candidate stripes, the
+        pending stripes and, for qLogNEI, the noisy baseline capped to the ``BASELINE_MAX`` tested stripes with the
+        highest posterior mean (BoTorch then prunes it as before). Used above ``TABULATE_ABOVE`` tested stripes,
+        where scoring every batch of candidates against the whole conditioning set made one decision take tens of
+        CPU-minutes (child 5, issue 72). The table gives the same posterior up to round-off; the cap drops tested
+        stripes whose mean is below the top 64, which almost never win the incumbent draw. Same seeds drawn, in the
+        same order, as the direct path."""
+        C, q = Xs.shape[0], Xs.shape[1]
+        parts = [Xs.reshape(-1, D)] + ([Xp] if Xp is not None and len(Xp) else [])
+        nb = 0
+        if kind == "qlognei":
+            Ue = self.data.get("Uend")
+            mu, _ = self.predict(Ue, mean_only=True)
+            top = np.argsort(-mu, kind="stable")[:self.BASELINE_MAX]
+            parts.append(torch.as_tensor(Ue[np.sort(top)]))
+            nb = len(top)
+        table, rows = S.tabulate(self.sur.model, torch.cat(parts))
+        obj = None
+        if self.surrogate == "pigp":
+            obj = S.tabulated_objective(self.sur.objective(), torch.cat(parts))
+        npend = len(rows) - C * q - nb
+        acqf = self._acqf(kind, table, objective=obj, X_baseline=rows[len(rows) - nb:] if nb else None)
+        return greedy_runs(acqf, rows[:C * q].reshape(C, q, 1), n,
+                           pending=rows[C * q:C * q + npend] if npend else None)
+
+    def _propose(self, n, kind=None, extra_pending=None):
+        first = self._first(n)
+        if first is not None:
+            return first
+        kind = kind or self.acq
+        self.fit()
+        Uc = self.candidates(local=kind in ("qlognei", "ucb"))
+        Xs = torch.as_tensor(S.stripes_unit(Uc))
+        Up = self.inflight() if extra_pending is None else np.vstack([self.inflight(), extra_pending])
+        Xp = torch.as_tensor(S.stripes_unit(Up).reshape(-1, D)) if len(Up) else None
+        with torch.random.fork_rng():
+            torch.manual_seed(self.tseed("acq"))
+            if kind in ("qnipv", "qnipv_cost"):
+                idx, vals = self._ipv_cost(Uc, Xs, n, unit=kind == "qnipv", Xp=Xp)
+            elif kind in ("qlognei", "ucb") and len(self.data.get("Uend")) > self.TABULATE_ABOVE:
+                idx, vals = self._greedy_table(kind, Xs, n, Xp)
+            else:
+                acqf = self._acqf(kind, self.sur.model)
+                idx, vals = greedy_runs(acqf, Xs, n, pending=Xp)
+        why = {"qnipv": "qNIPV: most integrated variance removed", "qnipv_cost": "qNIPV per cell minute",
+               "qnipv_botorch": "qNIPV (BoTorch qNegIntegratedPosteriorVariance)",
+               "qlognei": "qLogNEI: highest log expected improvement", "ucb": "UCB, 2 sd"}[kind]
+        if self.surrogate == "pigp":
+            why += " (physics-informed GP)"
+        return Uc[idx], _info(len(idx), why, np.array(vals))
+
+    def _ipv_cost(self, Uc, Xs, n, unit=False, Xp=None):
+        """qNIPV as the exact greedy reduction of the mean posterior variance over the reference set (what BoTorch's
+        qNegIntegratedPosteriorVariance estimates by fantasies; the tests check that both pick the same runs), per
+        cell minute unless ``unit``."""
+        model = self.sur.model
+        C = len(Uc)
+        npend = 0 if Xp is None else len(Xp)
+        P = torch.cat([torch.as_tensor(self.ref), Xs.reshape(-1, D)] + ([Xp] if npend else []))
+        with torch.no_grad():
+            Sig = model.posterior(P).distribution.covariance_matrix
+        noise = torch.full((C * S.N_STRIPES + npend,), float(model.likelihood.noise.reshape(-1)[0]))
+        groups = [np.arange(S.N_STRIPES) + S.N_STRIPES * c for c in range(C)]
+        cost = np.ones(C) if unit else run_cost(Uc)
+        pre = np.arange(C * S.N_STRIPES, C * S.N_STRIPES + npend) if npend else None
+        return S.greedy_ipv(Sig, noise, len(self.ref), groups, cost, n, pre=pre)
+
+
+class NIPVThenOpt(GPArm):
+    """qNIPV first, then qLogNEI. Switch rule (no truth used): at the first decision where the model's mean
+    posterior variance over the reference set has fallen to ``SWITCH_FRAC`` of its prior variance (the GP explains
+    that share of the variance over the recipe space), or at ``SWITCH_MAX_RUNS`` runs at the latest (the campaign
+    run's HYBRID_SWITCH_RUNS). It never switches back. After the switch one run in ``KEEP_NIPV_EVERY`` stays on
+    qNIPV so the dataset keeps improving; there is no stopping rule."""
+    SWITCH_FRAC = 0.10
+    SWITCH_MAX_RUNS = 2000
+    KEEP_NIPV_EVERY = 8
+
+    def __init__(self, seed=0, name=None, surrogate="gp", fast=False, **kw):
+        super().__init__(seed, name, acq="qnipv", surrogate=surrogate, fast=fast, **kw)
+        self.switched_at = None
+        self.ipv_trace = []
+
+    def rel_ipv(self):
+        model = self.sur.model
+        with torch.no_grad():
+            v = model.posterior(torch.as_tensor(self.ref)).variance.mean().item()
+        prior = float(model.covar_module.outputscale.detach()) if hasattr(model.covar_module, "outputscale") else 1.0
+        return v / prior
+
+    def _propose(self, n, kind=None, extra_pending=None):
+        first = self._first(n)
+        if first is not None:
+            return first
+        self.fit()
+        r = self.rel_ipv()
+        self.ipv_trace.append((self.data.n_runs, r))
+        if self.switched_at is None and (r <= self.SWITCH_FRAC or self.data.n_runs >= self.SWITCH_MAX_RUNS):
+            self.switched_at = self.data.n_runs
+        if self.switched_at is None:
+            return super()._propose(n, "qnipv")
+        n_keep = n // self.KEEP_NIPV_EVERY
+        Ua, ia = super()._propose(n - n_keep, "qlognei")
+        if n_keep:
+            Ub, ib = super()._propose(n_keep, "qnipv", extra_pending=Ua)
+            return np.vstack([Ua, Ub]), ia + ib
+        return Ua, ia
+
+    def describe(self):
+        d = super().describe()
+        d.update(switch_rule=f"posterior variance over the reference set <= {self.SWITCH_FRAC} of the prior, or "
+                             f"{self.SWITCH_MAX_RUNS} runs", switched_at_runs=self.switched_at)
+        return d
+
+
+class CostAware(GPArm):
+    """EI per instrument minute from one GP (byu-vcl CostAware / policies2.GPBO), distance-penalized batches."""
+    name = "cost_aware"
+
+    def _propose(self, n, kind=None, extra_pending=None):
+        first = self._first(n)
+        if first is not None:
+            return first
+        self.fit()
+        Uc = self.candidates(local=True)
+        Xs = S.stripes_unit(Uc)
+        mu, sd = self.predict(Xs.reshape(-1, D))
+        mu, sd = mu.reshape(-1, S.N_STRIPES), sd.reshape(-1, S.N_STRIPES)
+        best = float(np.max(self.predict(self.data.get("Uend"), mean_only=True)[0]))
+        z = (mu - best) / np.maximum(sd, 1e-9)
+        ei = np.maximum((mu - best) * norm.cdf(z) + sd * norm.pdf(z), 1e-12).max(1)
+        score = ei / run_cost(Uc, S.N_STRIPES)
+        idx, vals = _spread_greedy(Uc, score, n)
+        return Uc[idx], _info(len(idx), "EI per instrument minute (placeholder cost)", np.array(vals))
+
+
+def _spread_greedy(Uc, score, n, ls=0.15):
+    """byu-vcl policies2.GPBO's batch rule: each pick damps the scores of candidates within ``ls`` of it."""
+    score = np.array(score, float)
+    picked, vals = [], []
+    for _ in range(min(n, len(Uc))):
+        if picked:
+            dmin = np.min(np.linalg.norm(Uc[:, None, :] - Uc[picked][None, :, :], axis=2), axis=1)
+            s2 = score * (1 - np.exp(-(dmin / ls) ** 2))
+        else:
+            s2 = score.copy()
+        s2[picked] = -np.inf
+        j = int(np.argmax(s2))
+        picked.append(j)
+        vals.append(float(s2[j]))
+    return picked, vals
+
+
+class HybridArm(GPArm):
+    """Kinetic model plus a residual MLP ensemble; UCB (mean + 2 sd, a run's value its best stripe), batches spread
+    by the distance penalty."""
+    name = "hybrid_ucb"
+
+    def __init__(self, seed=0, name=None, fast=False, **kw):
+        super().__init__(seed, name, acq="ucb", surrogate="gp", fast=fast, **kw)
+        self.sur = S.HybridNN(n_members=3 if fast else 5, n_max=1500 if fast else 6000)
+
+    def fit(self):
+        U, y = self.data.height()
+        key = data_key(U, y)
+        if key == getattr(self, "_fit_key", None):
+            return self.sur
+        self.sur.fit(U, y, self.tseed("nn"))
+        self._fit_key = key
+        return self.sur
+
+    def _propose(self, n, kind=None, extra_pending=None):
+        first = self._first(n)
+        if first is not None:
+            return first
+        self.fit()
+        Uc = self.candidates(local=True)
+        Xs = S.stripes_unit(Uc)
+        mu, sd = self.predict(Xs.reshape(-1, D))
+        ucb = (mu + 2.0 * sd).reshape(-1, S.N_STRIPES).max(1)
+        idx, vals = _spread_greedy(Uc, ucb - ucb.min() + 1e-9, n)
+        return Uc[idx], _info(len(idx), "UCB on kinetic model + residual MLP ensemble", np.array(vals))
+
+
+class MFQNIPV(GPArm):
+    """Multi-fidelity, cost-aware dataset building on a two-output GP (height of every stripe; modulus of indented
+    stripes). Options: each candidate run grown only (three height readings, cost = cell minutes) or grown and
+    indented (plus three modulus readings, cost + 3 x 15 indenter minutes). Score: exact reduction of the
+    integrated variance of both outputs (equal weight, each standardized) over the reference set, per minute."""
+    name = "mf_qnipv"
+    insitu = False
+
+    def __init__(self, seed=0, name=None, fast=False, w_mod=1.0, cost_unit="minutes", **kw):
+        super().__init__(seed, name, acq="qnipv", surrogate="gp", fast=fast, **kw)
+        self.two = S.TwoOutput(n_fit_max=400 if fast else 700)
+        self.w_mod = w_mod
+        self.cost_unit = cost_unit
+        self.n_cand = 64 if fast else 192
+
+    def fit(self):
+        Ue, ye = self.data.get("Uend"), self.data.get("yend")
+        UE, yE = self.data.get("UE"), self.data.get("yE")
+        key = data_key(Ue, ye, UE, yE)
+        if key == getattr(self, "_fit_key", None):
+            return self.two
+        self.two.fit(Ue, ye, UE, yE, self.tseed("fit"))
+        self._fit_key = key
+        return self.two
+
+    def predict(self, U, mean_only=False):
+        return self.two.predict(U, 0)
+
+    def recommend(self, history):
+        self.data.sync(history)
+        Ue = self.data.get("Uend")
+        if len(Ue) < 2 * S.N_STRIPES or len(self.data.get("yE")) < 2:
+            return Policy.recommend(self, history)
+        self.fit()
+        mu, _ = self.predict(Ue)
+        return Ue[int(np.argmax(mu))]
+
+    def _propose(self, n, kind=None, extra_pending=None):
+        first = self._first(n)
+        if first is not None:
+            return first
+        if len(self.data.get("yE")) < 2:     # nothing indented yet: grow and indent the next runs
+            Uc = self.sobol(n)
+            return Uc, _info(n, "space-filling until the modulus model has data")
+        self.fit()
+        Uc = self.sobol(self.n_cand)
+        C, k = len(Uc), S.N_STRIPES
+        Xs = S.stripes_unit(Uc).reshape(-1, D)
+        nr = len(self.ref) // 2
+        ref = self.ref[:nr]
+        pts = np.vstack([np.column_stack([ref, np.zeros(nr)]), np.column_stack([ref, np.ones(nr)]),
+                         np.column_stack([Xs, np.zeros(len(Xs))]), np.column_stack([Xs, np.ones(len(Xs))])])
+        with torch.random.fork_rng():
+            torch.manual_seed(self.tseed("acq"))
+            Sig, nv = self.two.joint_cov(pts)
+        n_ref = 2 * nr
+        noise = nv[n_ref:]
+        w = np.concatenate([np.full(nr, 1.0), np.full(nr, self.w_mod)])
+        groups, cost, run_of, indent = [], [], [], []
+        base_cost = run_cost(Uc, 0, self.cost_unit)
+        ind_cost = run_cost(Uc, k, self.cost_unit) - base_cost
+        can_indent = "indent" in self.fidelities
+        for c in range(C):
+            h = np.arange(k) + k * c                     # height readings of run c
+            e = h + C * k                                # its modulus readings
+            groups.append(h)
+            cost.append(base_cost[c])
+            run_of.append(c)
+            indent.append([False] * k)
+            if can_indent:
+                groups.append(np.concatenate([h, e]))
+                cost.append(base_cost[c] + ind_cost[c])
+                run_of.append(c)
+                indent.append([True] * k)
+        idx, gains = S.greedy_ipv(Sig, noise, n_ref, groups, np.array(cost), n, weights=w, run_of=np.array(run_of))
+        runs = [run_of[i] for i in idx]
+        info = [dict(why="multi-fidelity qNIPV per minute: " + ("grow and indent" if indent[i][0] else "grow only"),
+                     acq=g / cost[i], indent=indent[i]) for i, g in zip(idx, gains)]
+        return Uc[runs], info
+
+
+# ------------------------------------------------------------------ the conventional manual lab
+class Conventional(Policy):
+    """How a CNT growth group runs a hot-wall tube furnace today, as a policy.
+
+    One factor at a time around the group's recipe (BYU's hot-wall recipe), in the order a grower would sweep them:
+    temperature, C2H4 fraction, H2 share, Fe thickness, growth time, water, total flow. A person plans one factor's
+    sweep at a time, in the weekly decision window, from the results already back: LEVELS settings across the
+    current span, REPS runs each, the middle replicate of each level sent for indentation (the tested forests are
+    cooled, removed and mounted by hand). When a sweep's results are in, the level with the tallest mean final
+    height becomes the new baseline. After all factors, the spans halve and the order repeats (no stopping rule).
+    Held fixed, as a hot-wall furnace and a wafer stock fix them: Al2O3 (30 nm), the He share (no He line) and the
+    preheat (no separate preheater). The lab has no in-situ camera: final heights only.
+
+    In child 1's facility (a budget with a clock, ``t_now_h``) the furnace does not sit idle while a sweep's results
+    are out: free slots grow replicates of the current baseline, as a grower makes forests at the best-known recipe
+    for other uses. They are grow-only, so they never hold up the sweep's indentations in the shared weekly session,
+    and at most a day's fill runs (RUNS_PER_DAY) are out at once, so the next sweep is not held up behind them.
+    The pace is the facility's (child 3's CONV: 3 runs a staffed day). The policy loop has no clock and compares
+    policies at equal runs, so it never fills.
+
+    The numbers marked *assumption* need Rob's group to confirm (docs/overview.md open question 12 asks for the
+    runs-per-year number). Hajilounezhad et al. 2021 quote five runs a day for a manual furnace
+    (science/questions.md, "almost a 100 years at five runs a day"); child 3 and child 1 use three."""
+    name = "conventional"
+    family = "conventional"
+    human_decisions = True
+    cadence = "weekly"
+    insitu = False
+    RUNS_PER_DAY = 3           # child 3's CONV (twin/econ.py), as child 1's facility; Hajilounezhad et al. 2021 quote 5
+    DAYS_PER_WEEK = 5
+    LEVELS = 5                 # assumption
+    REPS = 2                   # assumption: duplicate runs per level (Oliver 2013: 15 % height scatter at one recipe)
+    INDENT_PER_LEVEL = 1       # assumption: one forest per level goes to the nanoindenter
+    FACTORS = ["T_s", "x_C2H4", "s_H2", "Fe", "t_g", "water", "Q"]
+    SPAN0 = 0.5                # first sweep spans half the range (unit cube), centered on the baseline
+
+    def __init__(self, seed=0, name=None, fast=False, **kw):
+        super().__init__(seed, name, fast, **kw)
+        self.base = _unit(REF_RECIPES[0][1])
+        self.factor_i = 0
+        self.round = 0
+        self.pending = []          # (unit design, indent flags, why) not yet proposed
+        self.sweep = None          # dict(factor, levels, runs (indices into history))
+        self.history_runs = 0
+        self.fill_idle = kw.get("fill_idle", "auto")   # "auto": fill free slots only when the budget has a clock
+        self._fill = False
+        self.n_fill = 0
+        self._fill_landed = 0
+
+    def weekly_budget(self):
+        return self.RUNS_PER_DAY * self.DAYS_PER_WEEK
+
+    def _close_sweep(self):
+        """Adopt the best level of the finished sweep (mean final height over replicates and stripes)."""
+        sw = self.sweep
+        j = NAMES.index(sw["factor"])
+        runs = self.data.get("runs")
+        yrun = self.data.get("yrun")
+        best, best_v = None, -np.inf
+        for lv in sw["levels"]:
+            m = np.isclose(runs[:, j], lv) & np.all(np.isclose(np.delete(runs, j, 1), np.delete(sw["base"], j)), 1)
+            m &= np.isfinite(yrun)
+            if m.any():
+                v = float(yrun[m].mean())
+                if v > best_v:
+                    best, best_v = lv, v
+        if best is not None:
+            self.base = sw["base"].copy()
+            self.base[j] = best
+        self.sweep = None
+        self.factor_i += 1
+        if self.factor_i == len(self.FACTORS):
+            self.factor_i, self.round = 0, self.round + 1
+
+    def _plan_sweep(self, offset=0):
+        f = self.FACTORS[self.factor_i]
+        j = NAMES.index(f)
+        span = self.SPAN0 / 2 ** self.round
+        c = float(np.clip(self.base[j], span / 2, 1 - span / 2))
+        levels = np.linspace(c - span / 2, c + span / 2, self.LEVELS)
+        self.sweep = dict(factor=f, levels=levels, base=self.base.copy(), planned=0)
+        for lv in levels:
+            for r in range(self.REPS):
+                u = self.base.copy()
+                u[j] = lv
+                ind = [r == self.REPS // 2 and self.INDENT_PER_LEVEL > 0] * S.N_STRIPES
+                self.pending.append((u, ind, f"one factor at a time: {f} at level {lv:.2f} of the unit range, "
+                                             f"round {self.round + 1}, replicate {r + 1}"))
+        self.sweep["n_runs"] = len(levels) * self.REPS
+        # the sweep's runs land after every run proposed before them (one furnace, first in, first out), fill runs
+        # still out included; without fill this equals the runs landed so far
+        self.sweep["start"] = len(self.proposed) + offset
+
+    def _propose(self, n):
+        U, info = [], []
+        while len(U) < n:
+            if not self.pending:
+                if self.sweep is not None:
+                    done = self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]
+                    if not done:          # the next sweep waits for this one's results (the person decides weekly)
+                        out_fill = self.n_fill - self._fill_landed                  # fill runs not yet back
+                        cap = len(U) + max(0, self.RUNS_PER_DAY - out_fill)          # at most a day's runs out
+                        while self._fill and len(U) < min(n, cap):
+                            self.n_fill += 1
+                            U.append(self.base.copy())
+                            info.append(dict(why="baseline replicate while the sweep's results are out",
+                                             indent=[False] * S.N_STRIPES))
+                        break
+                    self._close_sweep()
+                self._plan_sweep(offset=getattr(self, "_n_pre", 0) + len(U))
+            u, ind, why = self.pending.pop(0)
+            U.append(u)
+            info.append(dict(why=why, indent=ind))
+        if not U:
+            return np.empty((0, D)), []
+        return np.array(U), info
+
+    def propose(self, history, budget, rng=None):
+        # a sweep closes only on results: sync first so that a finished sweep is adopted before planning the next
+        self.data.sync(history)
+        has_clock = isinstance(budget, dict) and budget.get("t_now_h") is not None
+        self._fill = has_clock if self.fill_idle == "auto" else bool(self.fill_idle)
+        if self._fill:                     # fill runs back, from the requests the facility returns with results
+            self._fill_landed = sum(1 for h in history if isinstance(h, dict) and
+                                    str((h.get("request") or {}).get("why", "")).startswith("baseline replicate"))
+        if self.sweep is not None and not self.pending and self.data.n_runs >= self.sweep["start"] + self.sweep["n_runs"]:
+            self._close_sweep()
+        return super().propose(history, budget, rng)
+
+
+# ------------------------------------------------------------------ the campaign run's long-horizon arms
+class SparseArm(Policy):
+    """simulation/campaign/engine.py's policies (inducing-point GP refitted on a doubling schedule, exact greedy
+    batches: qnipv, qnipv_cost, ucb, ei, hybrid) behind this interface, for multi-year campaigns. Each hyperparameter
+    fit runs inside fork_rng (the engine seeds torch globally; the wrapper keeps that from leaking)."""
+    family = "sparse"
+
+    def __init__(self, seed=0, name=None, kind="qnipv", fast=False, **kw):
+        super().__init__(seed, name, fast, **kw)
+        self.kind = kind
+        self.model = S.ENG.Model(self.seed, m=128 if fast else S.ENG.M_IND)
+        self.ref = qmc.Sobol(D, scramble=True, seed=4242 + self.seed).random(1024)
+        self.init = qmc.Sobol(D, scramble=True, seed=99_000 + self.seed).random(8)[:7]
+
+    def _update(self):
+        with torch.random.fork_rng():
+            torch.manual_seed(self.tseed("fit"))
+            self.model.update(*self.data.height(), Uend=self.data.get("Uend"))
+
+    def recommend(self, history):
+        self.data.sync(history)
+        if len(self.data.get("Uend")) < 2 * S.N_STRIPES:
+            return super().recommend(history)
+        self._update()
+        mu = self.model.mean_end()
+        return self.data.get("Uend")[int(torch.argmax(mu))]
+
+    def _propose(self, n):
+        if self.data.n_runs < 7 and len(self.data.get("yend")) < 2 * S.N_STRIPES:
+            return self.init[self.data.n_runs:self.data.n_runs + n], _info(min(n, 7 - self.data.n_runs),
+                                                                             "common initial design")
+        self._update()
+        kind = self.kind
+        if kind == "hybrid":
+            kind = "qnipv" if self.data.n_runs < S.ENG.HYBRID_SWITCH_RUNS else "ei"
+        Uc = self.sobol(S.ENG.n_candidates(n))
+        best = None
+        if kind in ("ucb", "ei"):
+            mu = self.model.mean_end()
+            order = torch.argsort(mu, descending=True)[:10].numpy()
+            best = float(mu[order[0]])
+            top = self.data.get("Uend")[order]
+            Uc = np.vstack([Uc, self.in_box(S.ENG.local_candidates(top, S.ENG.N_LOCAL, self.drng))])
+        cost = S.cycle_min(Uc) if kind == "qnipv_cost" else None
+        with torch.random.fork_rng():
+            torch.manual_seed(self.tseed("acq"))
+            idx = S.ENG.greedy_batch(self.model.gp, Uc, n, kind, Uref=self.ref, cost=cost, best=best)
+        return Uc[idx], _info(len(idx), f"campaign engine {kind} (sparse GP)")
+
+
+# ------------------------------------------------------------------ the arms
+POLICIES = {
+    "random": (Random, {}),
+    "sobol": (Sobol, {}),
+    "grid": (Grid, {}),
+    "heuristic": (Heuristic, {}),
+    "tiered": (Tiered, {}),
+    "tiered_mis": (TieredMis, {}),
+    "cost_aware": (CostAware, {}),
+    "qnipv": (GPArm, dict(acq="qnipv")),
+    "qnipv_cost": (GPArm, dict(acq="qnipv_cost")),
+    "qnipv_botorch": (GPArm, dict(acq="qnipv_botorch")),
+    "qlognei": (GPArm, dict(acq="qlognei")),
+    "ucb": (GPArm, dict(acq="ucb")),
+    "pigp_qnipv": (GPArm, dict(acq="qnipv", surrogate="pigp")),
+    "pigp_qlognei": (GPArm, dict(acq="qlognei", surrogate="pigp")),
+    "pigp_ucb": (GPArm, dict(acq="ucb", surrogate="pigp")),
+    "hybrid_ucb": (HybridArm, {}),
+    "mf_qnipv": (MFQNIPV, {}),
+    "mf_qnipv_usd": (MFQNIPV, dict(cost_unit="dollars")),
+    "nipv_then_lognei": (NIPVThenOpt, {}),
+    "pigp_nipv_then_lognei": (NIPVThenOpt, dict(surrogate="pigp")),
+    "conventional": (Conventional, {}),
+    "sparse_qnipv": (SparseArm, dict(kind="qnipv")),
+    "sparse_qnipv_cost": (SparseArm, dict(kind="qnipv_cost")),
+    "sparse_ucb": (SparseArm, dict(kind="ucb")),
+    "sparse_ei": (SparseArm, dict(kind="ei")),
+    "sparse_hybrid": (SparseArm, dict(kind="hybrid")),
+}
+
+
+def make(name, seed=0, seed_record=None, seeding=None, **kw):
+    """A policy by name (the arms above). ``seed_record``: child 5's twin.seeding.SeedRecord (streams and fit seeds);
+    ``seeding``: a common seed-design set (e.g. "cnt7", twin/seeding.py) every arm starts from, as byu-vcl's
+    policies2.make(..., seeding=...) does (DAL #275); None keeps each arm's own start."""
+    cls, base = POLICIES[name]
+    return cls(seed=seed, name=name, seed_record=seed_record, seeding=seeding, **{**base, **kw})
+
+
+if __name__ == "__main__":
+    for k, (c, b) in POLICIES.items():
+        print(f"{k:24s} {c.__name__:14s} {b}")
