@@ -74,3 +74,12 @@ steering:
   # recipe declares in its grow step, and only keys listed here.
   allowed_keys: {value: [c2h4_sccm, h2_sccm, end_step_early], source: "agent-proposed", approver: null}
   max_latency_s: {value: 10, source: "REQ-104 (agent-proposed number): act within 10 s of the measurement that prompts the command", approver: null}
+
+raman:
+  # In-situ Raman on option C's backlight-side flat and the at-line probe (design/in-situ/raman-c, issue 84).
+  # Agent-proposed; the laser's interlock loop is modeled in cntctl/raman.py (laser_chain).
+  laser_mW_at_forest: {max: 37, source: "design/in-situ/raman-c/out/snr.json: the most the 100 mW single-mode laser delivers through the head; the 20 K heating limit is lower for poorly conducting forests (11 mW low, 27 mW mid case), set per forest after the POC", approver: null}
+  laser_mW_atline: {max: 10, source: "design/in-situ/raman-c/params.yaml (atline): 10 mW on a 100 um spot at room temperature in air", approver: null}
+  exposure_s: {min: 0.1, max: 10, source: "frames of 2 s or less keep the detector below full well under the forest's glow at 750 C (snr.py); longer exposures are summed frames", approver: null}
+  steps: {value: [stabilize, grow, hold], source: "agent-proposed: the in-situ laser runs only while the furnace is hot and closed", approver: null}
+  requires: {value: [laser_cover_ok, lid_closed, shield_on, doors_closed, sled_at_growth], source: "cntctl/raman.py laser_chain (in-situ shutter)", approver: null}

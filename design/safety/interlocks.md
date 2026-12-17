@@ -37,7 +37,7 @@ so the software model, its tests and this wiring describe one thing. Inputs read
 | `doors_closed` *(new)* | enclosure door switches (SF20) | trip while flammable gas flows; permissive otherwise | none yet |
 | `cooling_ok` *(new)* | water flow or fan switch on each cooled seal, window or sensor (growth task's hardware) | latching trip (heat only) | none yet |
 | `o2_room_ok` *(new)* | room O2 monitor at 19.5 % (SF16) | alarm and trip | none yet |
-| `laser_cover_ok` *(new)* | cover switch on the laser enclosure, if a Class 3B laser is kept | laser only | none yet |
+| `laser_cover_ok` *(new)* | cover switch on the laser enclosure, if a Class 3B laser is kept | laser only: modeled with the rest of the laser loop (lid, camera shield, sled position, at-line lid) in `control/cntctl/raman.py` (issue 84) | none: the laser drops and growth goes on, so it is not a safe-stop fault |
 | `robot_clear` *(new)* | the robot's safety-rated "outside the reactor zone" output | permissive for the end cap and the laser | F15 ROBOT_STOP (related) |
 | `reset` | reset button at the instrument (blue, beside the stack light) | person only | — |
 
