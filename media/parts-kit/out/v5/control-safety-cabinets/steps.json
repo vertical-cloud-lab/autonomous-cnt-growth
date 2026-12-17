@@ -1,0 +1,54 @@
+{
+ "slug": "control-safety",
+ "title": "Control and safety",
+ "frames": 210,
+ "seconds": 8.4,
+ "only": [
+  "SF22",
+  "SF28"
+ ],
+ "large_unpacked": [],
+ "render_seconds": 56,
+ "lines": 59,
+ "vendors": 15,
+ "subtotal_low_usd": 27143.82,
+ "subtotal_high_usd": 32955.15,
+ "summary_low_usd": 27143.82,
+ "summary_high_usd": 32955.15,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "Matheson (online store)",
+   "id": "SF22",
+   "pn": "1179F",
+   "seconds": 4.2,
+   "source": "library: cad/library/matheson/1179F",
+   "packaging": [
+    {
+     "kind": "carton-pallet",
+     "basis": "assumed",
+     "what": "Matheson 1179F"
+    }
+   ]
+  },
+  {
+   "kind": "part",
+   "box": "Labconco or distributor (quote)",
+   "id": "SF28",
+   "pn": "3887320",
+   "seconds": 4.2,
+   "source": "library: cad/library/labconco/3887320",
+   "packaging": [
+    {
+     "kind": "carton-pallet",
+     "basis": "maker states",
+     "what": "Labconco XPert Nano 3887320"
+    }
+   ]
+  }
+ ],
+ "quick": false
+}

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12 22:51 UTC",
+ "built": "2026-12-15 19:52 UTC",
  "kits": {
   "growth": {
    "title": "Growth module",
@@ -1654,7 +1654,7 @@
      "basis": "estimate",
      "status": "candidate",
      "source": "library: cad/library/swagelok/SS-400-1-2",
-     "size_mm": 32.779197692871094,
+     "size_mm": 32.76599884033203,
      "small": true
     },
     {
@@ -5194,9 +5194,9 @@
  },
  "excluded": {
   "growth": {
-   "lines": 16,
-   "low_usd": 3158.0,
-   "high_usd": 8030.0,
+   "lines": 15,
+   "low_usd": 1858.0,
+   "high_usd": 5690.0,
    "items": [
     {
      "id": "G3",
@@ -5269,11 +5269,6 @@
      "why": "service"
     },
     {
-     "id": "X2",
-     "item": "Machine shop hours",
-     "why": "service"
-    },
-    {
      "id": "X3",
      "item": "Freight",
      "why": "service"
@@ -5303,9 +5298,9 @@
    ]
   },
   "mechanical": {
-   "lines": 5,
-   "low_usd": 3360.0,
-   "high_usd": 11100.0,
+   "lines": 4,
+   "low_usd": 1360.0,
+   "high_usd": 7100.0,
    "items": [
     {
      "id": "M30",
@@ -5321,11 +5316,6 @@
      "id": "M37",
      "item": "Reed excitation",
      "why": "drawn part, no catalog number"
-    },
-    {
-     "id": "XM1",
-     "item": "Machining in a BYU shop",
-     "why": "service"
     },
     {
      "id": "M94",
@@ -5434,6 +5424,28 @@
      "id": "MTR15",
      "item": "RBS of calibration coupons (send-out service)",
      "why": "service"
+    }
+   ]
+  },
+  "fab": {
+   "lines": 3,
+   "low_usd": 3284.0,
+   "high_usd": 13860.0,
+   "items": [
+    {
+     "id": "FB1",
+     "item": "BYU machine shop hours, growth pieces",
+     "why": "made in the BYU shop"
+    },
+    {
+     "id": "FB2",
+     "item": "BYU machine shop hours, mechanical pieces",
+     "why": "made in the BYU shop"
+    },
+    {
+     "id": "FB3",
+     "item": "BYU shop hand work on the laser-cut plates and panels",
+     "why": "made in the BYU shop"
     }
    ]
   }

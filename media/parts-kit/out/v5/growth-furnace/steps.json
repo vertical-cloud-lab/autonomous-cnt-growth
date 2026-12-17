@@ -1,0 +1,38 @@
+{
+ "slug": "growth",
+ "title": "Growth module",
+ "frames": 105,
+ "seconds": 4.2,
+ "only": [
+  "G1"
+ ],
+ "large_unpacked": [],
+ "render_seconds": 40,
+ "lines": 125,
+ "vendors": 12,
+ "subtotal_low_usd": 49804.04,
+ "subtotal_high_usd": 60375.53,
+ "summary_low_usd": 49804.04,
+ "summary_high_usd": 60375.53,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "MTI Corporation",
+   "id": "G1",
+   "pn": "OTF1200XS25V110",
+   "seconds": 4.2,
+   "source": "library: cad/library/mti/OTF-1200X-S",
+   "packaging": [
+    {
+     "kind": "crate",
+     "basis": "size from the maker",
+     "what": "MTI OTF-1200X-S"
+    }
+   ]
+  }
+ ],
+ "quick": false
+}

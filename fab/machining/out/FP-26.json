@@ -1,0 +1,396 @@
+{
+ "pid": "FP-26",
+ "name": "Purge spacer, 2.75 in. CF double knife edge",
+ "clip": "/tmp/cnt-fab/machining/FP-26.mp4",
+ "frames": 2196,
+ "seconds": 87.84,
+ "fps": 25,
+ "time_lapse": 660.0,
+ "machine_min": 175.01,
+ "voxel_mm": 0.456,
+ "grid": [
+  290,
+  290,
+  60
+ ],
+ "ops": [
+  {
+   "setup": "FP-26_A1",
+   "op": "Face to Z0 (1.5 mm off)",
+   "tool": 1,
+   "machine_s": 173.1,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A1",
+   "op": "Center drill",
+   "tool": 6,
+   "machine_s": 4.6,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A1",
+   "op": "Drill 13.00 mm, 27.4 mm deep (through)",
+   "tool": 20,
+   "machine_s": 37.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A1",
+   "op": "Bore 48.26 x 0.5, 41.85 x 0.2, 41.67 x 0.2, 38.00 x 24.2",
+   "tool": 4,
+   "machine_s": 419.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A1",
+   "op": "Rough outside to 0.4 mm over size",
+   "tool": 1,
+   "machine_s": 721.8,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A1",
+   "op": "Finish outside",
+   "tool": 2,
+   "machine_s": 28.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A2",
+   "op": "Face to Z0 (1.5 mm off)",
+   "tool": 1,
+   "machine_s": 173.1,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A2",
+   "op": "Bore 48.26 x 0.5, 41.85 x 0.2, 41.67 x 0.2",
+   "tool": 4,
+   "machine_s": 52.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A2",
+   "op": "Rough outside to 0.4 mm over size",
+   "tool": 1,
+   "machine_s": 174.1,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_A2",
+   "op": "Finish outside",
+   "tool": 2,
+   "machine_s": 116.8,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "lathe",
+   "op": "turned piece",
+   "volume_mm3": 144222.7,
+   "left_on_section": [
+    [
+     65.76,
+     65.87,
+     -23.48,
+     -15.15
+    ],
+    [
+     19.03,
+     64.98,
+     -25.37,
+     -0.04
+    ],
+    [
+     6.53,
+     18.09,
+     -25.37,
+     -25.04
+    ]
+   ]
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Outside, adaptive, z 25.40 to 0.00",
+   "tool": 2,
+   "machine_s": 8465.7,
+   "frames": 321,
+   "shown_s": 12.84
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -20.8 20.8, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 7.6 28.4, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 28.4 7.6, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -28.4 -7.6, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -7.6 -28.4, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_B",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 20.8 -20.8, z 25.40 to 0.78",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -7.6 -28.4, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 9.0,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -28.4 -7.6, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 20.8 -20.8, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at -20.8 20.8, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 28.4 7.6, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_C",
+   "op": "Drill \u00d85.41 for 1/4-28 tap at 7.6 28.4, z 0.00 to -24.62",
+   "tool": 20,
+   "machine_s": 8.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_D",
+   "op": "Face top 65.00 to z 64.93",
+   "tool": 1,
+   "machine_s": 0.5,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_D",
+   "op": "Drill \u00d84.57 at 0.0 5.2, z 64.93 to 33.48",
+   "tool": 21,
+   "machine_s": 12.7,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-26_D",
+   "op": "Drill \u00d81.60 for M2 tap at 0.0 5.2, z 34.92 to 20.00",
+   "tool": 22,
+   "machine_s": 20.7,
+   "frames": 62,
+   "shown_s": 2.48
+  }
+ ],
+ "captions": [
+  {
+   "caption": "Setup A1: face the end, 1.5 mm off, T1 CNMG 432 80 deg carbide insert",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 0.0
+  },
+  {
+   "caption": "Setup A1: center drill, T6 #3 center drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 2.48
+  },
+  {
+   "caption": "Setup A1: drill \u00d813.00 mm, 27.4 mm deep, through, T20 13.00 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 4.96
+  },
+  {
+   "caption": "Setup A1: bore 4 diameters, \u00d838.00 to \u00d848.26 mm, T4",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 7.44
+  },
+  {
+   "caption": "Setup A1: rough the outside to 0.4 mm over size, T1",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 9.92
+  },
+  {
+   "caption": "Setup A1: finish the outside, T2 VNMG 331 35 deg carbide insert",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 12.4
+  },
+  {
+   "caption": "Setup A2: turned end for end, soft jaws bored to the A1 diameter",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 14.88
+  },
+  {
+   "caption": "Setup A2: face the end, 1.5 mm off, T1 CNMG 432 80 deg carbide insert",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 17.48
+  },
+  {
+   "caption": "Setup A2: bore 3 diameters, \u00d841.67 to \u00d848.26 mm, T4",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 19.96
+  },
+  {
+   "caption": "Setup A2: rough the outside to 0.4 mm over size, T1",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 22.44
+  },
+  {
+   "caption": "Setup A2: finish the outside, T2 VNMG 331 35 deg carbide insert",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 24.92
+  },
+  {
+   "caption": "Off the lathe after 31.7 min; the mill does the rest",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 27.4
+  },
+  {
+   "caption": "Setup B: outline, T2 1/2 in. 3-flute carbide end mill",
+   "frames": 321,
+   "seconds": 12.84,
+   "start_s": 30.0
+  },
+  {
+   "caption": "Setup B: drill \u00d85.41 for 1/4-28 tap, T20 5.41 mm drill",
+   "frames": 372,
+   "seconds": 14.88,
+   "start_s": 42.84
+  },
+  {
+   "caption": "Setup C: turned over, bottom face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 57.72
+  },
+  {
+   "caption": "Setup C: drill \u00d85.41 for 1/4-28 tap, T20 5.41 mm drill",
+   "frames": 372,
+   "seconds": 14.88,
+   "start_s": 60.32
+  },
+  {
+   "caption": "Setup D: on its end, +X face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 75.2
+  },
+  {
+   "caption": "Setup D: face the top, 0.1 mm off, T1 2.5 in. indexable face mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 77.8
+  },
+  {
+   "caption": "Setup D: drill \u00d84.57, T21 4.57 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 80.28
+  },
+  {
+   "caption": "Setup D: drill \u00d81.60 for M2 tap, T22 1.60 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 82.76
+  },
+  {
+   "caption": "Done: 2 lathe and 3 mill setups, 175.0 min of machine time",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 85.24
+  }
+ ],
+ "min_caption_s": 2.5,
+ "short_captions": [],
+ "render_s": 5379.9,
+ "quick": false,
+ "setup_ends": [
+  370,
+  371,
+  683,
+  684,
+  1441,
+  1442,
+  1878,
+  1879,
+  2129,
+  2130
+ ],
+ "setup_ends_note": "applied after rendering (fix_ends), the same rule as Writer.end_setup()"
+}

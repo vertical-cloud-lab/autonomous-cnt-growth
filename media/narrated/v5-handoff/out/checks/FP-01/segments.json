@@ -1,0 +1,20 @@
+[
+ {
+  "clip_key": "cam_post_FP-01",
+  "t0": 0.0,
+  "t1": 2.48,
+  "rc": 0,
+  "summary": "62 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 8}",
+  "events": [
+   "0:00.76-0:00.76     1 pictures, up to   3 blocks  small"
+  ]
+ },
+ {
+  "clip_key": "cam_post_FP-01",
+  "t0": 25.04,
+  "t1": 28.5,
+  "rc": 0,
+  "summary": "87 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 2, 2: 1}",
+  "events": []
+ }
+]

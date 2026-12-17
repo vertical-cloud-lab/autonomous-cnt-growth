@@ -1,0 +1,24 @@
+[
+ {
+  "clip_key": "pingA_S3_cad_zoom",
+  "t0": 20.3,
+  "t1": 25.6,
+  "rc": 0,
+  "summary": "79 frames at 15 fps; 14 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 54}",
+  "events": [
+   "0:20.97-0:21.63     7 pictures, up to   4 blocks  small",
+   "0:24.17-0:24.83     7 pictures, up to   4 blocks  small"
+  ]
+ },
+ {
+  "clip_key": "pingA_S3_cad_zoom",
+  "t0": 45.4,
+  "t1": 50.7,
+  "rc": 0,
+  "summary": "80 frames at 15 fps; 23 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55}",
+  "events": [
+   "0:46.20-0:47.00    12 pictures, up to   4 blocks  small",
+   "0:49.13-0:49.93    11 pictures, up to   4 blocks  small"
+  ]
+ }
+]
