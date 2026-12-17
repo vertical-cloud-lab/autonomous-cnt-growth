@@ -3,7 +3,9 @@
 
 Order and wording follow the growth module's assembly instructions (design/growth/build/ASSEMBLY.md and
 steps.json, steps 6 to 15 and 18); every part is the growth model's own (design/growth/cad/model.py, cached
-by meshcache.py). Torques and tightening rules are the ones those instructions give with a source; where they
+by meshcache.py). Re-cut for the v4 notes (issue 84): the stands are V-grooved and a locator stops the cross rolling
+(1:58), the cooling coil is one tube connected to the chiller (2:15), and the gate valve goes on over a rest, after the
+locator is set (2:21); supports.py and cooling.py in design/growth/analysis/ hold the numbers. Torques and tightening rules are the ones those instructions give with a source; where they
 give none, the clip says how the joint is made instead of inventing a number.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python design/build-animations/clips/reaction_chamber.py [--quick]
@@ -30,8 +32,44 @@ def r_xy(c):
     return math.hypot(c[0], c[1])
 
 
+class slow_moves:
+    """Slow the camera's moves for a step or a few. On a long move at the engine's default time (at most 2.2 s), the
+    frame posts near the camera shift by more than their own width per frame, which shows as judder and fails
+    check_flicker.py (A-B-A blocks at 0:57, 1:52, 1:57, 2:01 and 3:11 of the first full render). Inside this block,
+    each move takes `factor` times the default, up to `cap` seconds; the engine itself is unchanged."""
+
+    def __init__(self, c: E.Clip, factor: float = 2.5, cap: float = 5.5):
+        self.c, self.factor, self.cap = c, factor, cap
+
+    def __enter__(self):
+        c, orig = self.c, self.c.move_cam
+        self.orig = orig
+
+        def move_cam(shot, seconds=None):
+            if seconds is None and c.cam is not None:
+                (u0, c0, d0), (u1, c1, d1) = c.cam, shot
+                big = E.angle_deg(u0, u1) + np.linalg.norm(c1 - c0) / max(d0, d1) * 60 + abs(math.log(d1 / d0)) * 40
+                if big >= 2:
+                    seconds = min(self.cap, self.factor * min(2.2, 0.7 + big / 60))
+            return orig(shot, seconds)
+
+        c.move_cam = move_cam
+        return c
+
+    def __exit__(self, *exc):
+        self.c.move_cam = self.orig
+        return False
+
+
 def main(quick: bool) -> dict:
     c = E.Clip("reaction-chamber", "Reaction chamber: the full build", quick=quick)
+    # the first frame of every step, so a re-cut can take one step out of the video (issue 84: V5-HANDOFF.md)
+    starts, begin0 = [], c.begin
+
+    def begin(title, line1="", line2="", tag="RENDER"):
+        starts.append(dict(step=c.n_step + 1, title=title, frame=c.nframes))
+        begin0(title, line1, line2, tag)
+    c.begin = begin
     g = c.load("growth")
     # ---------------------------------------------------------------- items
     c.parts("growth", ["deck", "cell_stand", "cell_stand_screws", "cell_cross", "inlet_adapter", "exhaust_adapter",
@@ -41,12 +79,14 @@ def main(quick: bool) -> dict:
                        "furnace_shims", "furnace", "furnace_chamber", "furnace_lid", "preheat_tube", "inlet_cap",
                        "exhaust_cross", "pressure_gauge", "exhaust_blank", "hygrometer_flange", "hygrometer",
                        "vent_reducer", "vent_valve", "vent_reducer_2", "vent_check_valve", "pump_valve",
-                       "pump_valve_solenoid", "drop_reducer", "exhaust_line", "pump_reducer", "pump"] + STAGE)
+                       "pump_valve_solenoid", "drop_reducer", "exhaust_line", "pump_reducer", "pump", "cell_locator",
+                       "cell_holddown", "cell_holddown_brackets", "cell_holddown_hw", "water_fittings", "flow_switch",
+                       "water_hoses", "chiller", "shelf", "frame"] + STAGE)
     # stand stock: 4 x 4 in. 6061 bar (G60), one blank per stand, 3 mm over on the cut length
     sb = []
     for k, s in enumerate(g["cell_stand"]["solids"]):
         xc = float(s[0][:, 0].mean())
-        sb.append(c.box(f"stand_stock{k}", (xc - 50.8, xc + 50.8, -50.8, 50.8, -300.0, -37.0)))
+        sb.append(c.box(f"stand_stock{k}", (xc - 50.8, xc + 50.8, -50.8, 50.8, -300.0, -27.0)))
     stand_screws = c.fasteners("growth", "cell_stand_screws", (0, 0, 1), "stand", tol=3)
     c.hide(["cell_stand_screws"])
     j_stage = c.fasteners("growth", "hw_stage", (0, 0, -1), "cfz")
@@ -62,14 +102,40 @@ def main(quick: bool) -> dict:
     kf_ex = c.clusters("growth", "hw_exhaust_kf", "kfex", radius=30)
     kf_vent = c.clusters("growth", "hw_vent_kf", "kfvent", radius=30)
     kf_drop = c.clusters("growth", "hw_drop_kf", "kfdrop", radius=30)
-    arms = {"-x": lambda q: q[0] < -20, "+x": lambda q: q[0] > 20, "-y": lambda q: q[1] < -20,
-            "+y": lambda q: q[1] > 20, "+z": lambda q: q[2] > 20}
-    coil_turns = [c.part("growth", "cooling_coil", name=f"coil{a}", where=f) for a, f in arms.items()]
-    c.hide(["cooling_coil"])
+    # the coil is one tube: its solids come in flow order (groups/water.py), so they are shown one after another
+    coil_segs = c.solids("growth", "cooling_coil", "coilseg")
+    c.hide(["cooling_coil"] + coil_segs)
+    # locator: the posts' M6 screws come up through the deck, the M8 jack screws in along X (stands) and Y (posts)
+    loc_items = c.solids("growth", "cell_locator_screws", "loc")
+    def loc_dir(n):
+        q = c.center([n])
+        if abs(q[2] + 95.25) > 12:
+            return (0, 0, 1)                                   # post screw, up through the deck
+        return (-np.sign(q[0]), 0, 0) if abs(q[0]) > abs(q[1]) else (0, -np.sign(q[1]), 0)
+    jack = [n for n in loc_items if abs(c.center([n])[2] + 95.25) <= 12]
+    post_scr = [n for n in loc_items if n not in jack]
+    # valve rest (assembly fixture G60l): 2 x 2 in. bar under the gate valve's body while its claws go on
+    g_gv = c.bounds(["gate_valve"])
+    yc = 0.5 * (g_gv[:, 1].min() + g_gv[:, 1].max())
+    rest = c.box("valve_rest", (-25.4, 25.4, yc - 25.4, yc + 25.4, -300.0, float(g_gv[:, 2].min())), color="#c9b38a")
+    c.items[rest].shown = False
+    for n in ("shelf", "frame", "chiller", "water_fittings", "flow_switch", "water_hoses", "cell_locator",
+              "cell_holddown", "cell_holddown_brackets", "cell_holddown_hw"):
+        c.items[n].shown = False
+    # the chiller stands on the floor beside the growth enclosure (groups/water.py): the floor, and the room its air
+    # needs in front and behind (Laird NRC400 manual, section 9, fig. 6: 0.4 m each)
+    g_ch = c.bounds(["chiller"])
+    zf = -1022.7
+    x0c, x1c = float(g_ch[:, 0].min()), float(g_ch[:, 0].max())
+    floor = c.box("floor", (-2150.0, 520.0, -760.0, 470.0, zf - 4.0, zf), color="#e4e6e8")
+    air = [c.box("air_front", (x0c, x1c, -624.0, -224.0, zf, zf + 410.0), color="#8fb8d8", opacity=0.22),
+           c.box("air_back", (x0c, x1c, 50.0, 450.0, zf, zf + 410.0), color="#8fb8d8", opacity=0.22)]
+    for n in [floor] + air:
+        c.items[n].shown = False
 
     # ---------------------------------------------------------------- opening card
     c.card("Reaction chamber: the full build",
-           ["A cold-wall growth cell: a 4.5 in. CF six-way cross on two machined stands, built port by port: "
+           ["A cold-wall growth cell: a 4.5 in. CF six-way cross on two V-grooved stands, built port by port: "
             "heater stage, viewport, top port, gas inlet, exhaust and gate valve.",
             "Every part is from the growth model (design/growth/cad/model.py). Order and tools follow the "
             "growth module's assembly instructions."])
@@ -78,22 +144,39 @@ def main(quick: bool) -> dict:
 
     # ---------------------------------------------------------------- stands, from bar stock
     c.stock("cell_stand", sb, "Machine the two cell stands from 6061 bar",
-            "4 x 4 in. bar: saw, mill to 2 x 4 in., bore the cradle, tap M6",
+            "4 x 4 in. bar: saw, mill to 2 x 4 in., mill a 90 deg V, drill M8, tap M6",
             "Stock: McMaster 9008K68 (BOM G60)", prefer=(235, 28))
     for b in sb:
         c.items[b].shown = False
     c.items["cell_stand"].shown = False
     c.fit(["cell_stand"], (0, 0, -1), 140, "Set the stands either side of the stage hole",
-          "2 cell stands on the 1/2 in. deck plate", "Cradle bottoms level within 0.1 mm (straightedge)",
+          "2 cell stands on the 1/2 in. deck plate", "V-grooves level within 0.1 mm (straightedge)",
           focus=["cell_stand"], prefer=(235, 28))
     c.fasten(stand_screws["heads"], stand_screws["nuts"], (0, 0, 1), "Screw the stands down from under the deck",
              "8 M6 x 25 button heads into the stands · 4 mm hex key", "Snug; no torque given",
              focus=["cell_stand"] + stand_screws["heads"], prefer=(235, -5), spread=80, star=False, thread=20)
 
-    # ---------------------------------------------------------------- the cross
-    c.fit(["cell_cross"], (0, 0, -1), 220, "Lower the 4.5 in. CF six-way cross onto the cradles",
-          "Lesker C6-0450 cross: front arm to the robot, left arm to the tube", "Clean gloves for every vacuum part "
-          "from here on", focus=["cell_cross", "cell_stand"], prefer=(235, 25))
+    c.fit(["cell_locator"] + post_scr, {**{n: (0, 0, -1) for n in ["cell_locator"]}, **{n: (0, 0, 1) for n in post_scr}},
+          120, "Screw the two locator posts down beside the stage hole",
+          "2 posts from 1 x 2 in. 6061 bar · 4 M6 x 20 up through the deck",
+          "They carry the jack screws that stop the cross rolling", focus=["cell_locator", "cell_stand"],
+          prefer=(235, 28))
+    c.fit(jack, {n: loc_dir(n) for n in jack}, 60, "Thread in the four M8 jack screws, backed off",
+          "2 through the stands (along the cross), 2 through the posts (across it)",
+          "Each with a thin M8 jam nut", focus=["cell_locator", "cell_stand"] + jack, prefer=(235, 28))
+
+    # ---------------------------------------------------------------- the cross, then the locator
+    c.fit(["cell_cross"], (0, 0, -1), 220, "Lower the 4.5 in. CF six-way cross into the V-grooves",
+          "Lesker C6-0450 cross: front arm to the robot, left arm to the tube", "Each V holds its flange on two lines; "
+          "clean gloves from here on", focus=["cell_cross", "cell_stand"], prefer=(235, 25))
+    for n in jack:
+        c.items[n].state = "active"
+    c.look(jack + ["cell_locator"], "Set the locator: each jack screw 0.15 mm off the bottom flange",
+           "Feeler gauge: 0.15 mm slides, 0.20 does not · jam nuts · 13 mm wrench",
+           "Now the cross cannot roll or slide, and nothing holds it twice", prefer=(225, 14), seconds=2.6,
+           margin=1.3)
+    for n in jack:
+        c.items[n].state = "fitted"
 
     # ---------------------------------------------------------------- heater stage into the bottom port
     gz = j_stage["gaskets"]
@@ -131,9 +214,10 @@ def main(quick: bool) -> dict:
              "8 bolt sets, 5/16-24 x 2 in. · 1/2 in. combination wrench",
              "Star pattern, small steps, until the flanges meet",
              focus=["viewport_flange"] + j_vp["heads"], prefer=(60, 22), spread=60)
-    c.fit(j_top["gaskets"] + ["top_reducer"], (0, 0, -1), 140, "Fit the reducer on the top port",
-          "Lesker RF450X275, 4.5 to 2.75 in. CF, new gasket", "Zero length: the top stack stays short",
-          focus=["cell_cross", "top_reducer"], prefer=(225, 30), spread=60)
+    with slow_moves(c):
+        c.fit(j_top["gaskets"] + ["top_reducer"], (0, 0, -1), 140, "Fit the reducer on the top port",
+              "Lesker RF450X275, 4.5 to 2.75 in. CF, new gasket", "Zero length: the top stack stays short",
+              focus=["cell_cross", "top_reducer"], prefer=(225, 30), spread=60)
     c.fasten(j_top["heads"], j_top["nuts"], (0, 0, 1), "Bolt the reducer to the top port",
              "8 bolt sets, 5/16-24 x 2 in. · 1/2 in. combination wrench",
              "Star pattern, small steps, until the flanges meet",
@@ -168,16 +252,34 @@ def main(quick: bool) -> dict:
              "Star pattern, small steps, until the flanges meet",
              focus=["exhaust_adapter"] + j_ex["heads"], prefer=(330, 22), spread=60)
 
-    # ---------------------------------------------------------------- cooling coil, wound in place
-    for k, (a, t) in enumerate(zip(arms, coil_turns)):
-        if k == 0:
-            c.fit([t], (0, 0, -1), 0.0, "Wind the cooling coil: two turns on each arm",
-                  "1/4 in. soft copper tube, wound by hand, then clamped", "Water in at the bottom arm, out at the "
-                  "top", focus=["cell_cross"] + coil_turns, prefer=(235, 25), spread=60, seconds=0.5, hold=0.1)
-        else:
-            c.items[t].shown, c.items[t].state, c.items[t].fade = True, "active", 1.0
-            c.shoot(c.nf(0.5))
-            c.items[t].state = "fitted"
+    # ---------------------------------------------------------------- cooling coil: one tube, bent in place
+    c.fit([coil_segs[0]], (0, 0, -1), 0.0, "Bend the cooling coil from one copper tube",
+          "1/4 in. soft copper, 3.6 m: 2 turns per side arm, 2.5 on top",
+          "One tube, no joints on the cross; each turn pulled tight",
+          focus=["cell_cross"] + coil_segs, prefer=(235, 25), spread=60, seconds=0.4, hold=0.05)
+    for t in coil_segs[1:]:
+        c.items[t].shown, c.items[t].state, c.items[t].fade = True, "active", 1.0
+        c.shoot(c.nf(0.16))
+        c.items[t].state = "fitted"
+    c.shoot(c.nf(0.8), key=f"{c.n_step:02d}")              # the step's still shows the whole coil
+    c.show(["shelf", "frame", floor])
+    with slow_moves(c):
+        c.fit(["chiller"], (0, 1, 0), 300, "Set the chiller on the floor beside the growth enclosure",
+              "Laird NRC400 recirculating chiller: 400 W at 20 C, 1 L/min",
+              "Its air needs 0.4 m clear in front and behind, so not on the shelf",
+              focus=["chiller", "frame"], prefer=(215, 16), spread=40, margin=1.08)
+        c.show(air, state="fitted")
+        c.shoot(c.nf(1.2), key=f"{c.n_step:02d}")
+        c.fit(["water_fittings", "flow_switch"], (0, 0, 1), 120, "Under the deck: adapters and the flow switch",
+              "1/4 in. compression adapters · flow switch on the return, arrow down",
+              "Below 0.57 L/min it opens, and the heater is cut",
+              focus=["water_fittings", "flow_switch"], prefer=(215, -8), spread=40, margin=1.6)
+        c.hide(air)
+        c.fit(["water_hoses"], (0, 0, 1), 150, "Hoses to the chiller: supply out, return in",
+              "3/8 in. ID PVC hose on brass barbs, clamped",
+              "Run it: the flow switch closes; stop it: the switch opens", focus=["water_hoses", "chiller", "flow_switch"],
+              prefer=(215, 16), spread=40)
+    c.hide(["frame", floor])
 
     # ---------------------------------------------------------------- first carrier, then the gate valve
     cut_left = ("cell_cross", E.direction(200, 0), (0, 0, 0))
@@ -196,13 +298,20 @@ def main(quick: bool) -> dict:
     c.fit(["gate_ring"], (0, 1, 0), 80, "Set the ISO63 centering ring on the nipple",
           "Lesker QF63-SAVR centering ring with its O-ring", "Clean and dry: no grease on the O-ring",
           focus=["gate_adapter", "gate_ring"], prefer=(250, 22), spread=60, seconds=1.2)
-    c.fit(["gate_valve", "gate_valve_gate"], (0, 1, 0), 180, "Offer up the 2.5 in. gate valve",
+    c.fit([rest], (0, 0, -1), 120, "Stand the valve rest on the deck",
+          "2 x 2 in. 6061 bar, 235 mm: it carries the valve's 5 kg while the claws go on",
+          "The locator is already set, so the valve cannot roll the cross", focus=[rest, "gate_adapter"],
+          prefer=(250, 18), spread=60)
+    c.fit(["gate_valve", "gate_valve_gate"], (0, 1, 0), 180, "Offer up the 2.5 in. gate valve onto the rest",
           "Lesker AGV0250PVIF pneumatic gate valve, 60 mm bore",
           "Sealing side toward the cell, per the valve manual",
-          focus=["gate_adapter", "gate_valve"], prefer=(250, 18), spread=60)
+          focus=["gate_adapter", "gate_valve", rest], prefer=(250, 18), spread=60)
     c.fit(["gate_claws"], (0, 1, 0), 70, "Pull the valve on with four claw clamps",
           "4 claw clamps, M8 into the valve's tapped face · 13 mm wrench", "Tighten evenly, opposite pairs",
           focus=["gate_valve", "gate_claws"], prefer=(270, 20), spread=25)
+    take_out(c, rest, (1, 0, 0), 170, "Slide the rest out", "By hand, once all four claws are tight",
+             "The V-grooves and the locator now carry the valve", focus=["gate_valve", rest],
+             prefer=(240, 16))
 
     # ---------------------------------------------------------------- preheater and gas inlet
     kf_in = [n for n in ["hw_inlet_kf"]]
@@ -221,9 +330,25 @@ def main(quick: bool) -> dict:
           "25 mm fused quartz tube, 750 mm, cleaned with isopropanol",
           "Its end stops 10 mm short of the carrier", focus=["preheat_tube", "cell_cross", "furnace"],
           prefer=(235, 25), spread=50, seconds=2.2)
+    c.look(["tube_seal", "preheat_tube", "inlet_adapter"], "Center the tube in the coupling before tightening it",
+           "Feeler gauge at 12, 3, 6 and 9 o'clock: within 0.05 mm",
+           "Shim the furnace's feet with 0.001 in. shim stock to get there", prefer=(200, 15), seconds=2.4,
+           margin=1.3)
     c.fit(["inlet_cap"], (1, 0, 0), 120, "Fit the inlet coupling and tee upstream",
           "Lesker QF25XVC100 coupling and tee, thermocouple through it",
           "O-ring couplings: hand tight only", focus=["inlet_cap", "preheat_tube"], prefer=(215, 22), spread=60)
+
+    # ---------------------------------------------------------------- spring hold-down on the inlet stand
+    c.fit(["cell_holddown_brackets"], (0, 0, 1), 80, "Screw the hold-down brackets to the inlet stand",
+          "2 angle brackets, 1-1/2 in. 6061 · 2 M6 x 16 each · 4 mm hex key",
+          "One on each side of stand A", focus=["cell_holddown_brackets", "cell_stand"], prefer=(215, 28), spread=40)
+    c.fit(["cell_holddown"], (0, 0, -1), 120, "Lay the hold-down bar across the inlet flange pair",
+          "1/2 x 1 in. 6061 bar, 152 mm", "It presses the flanges into the V-groove",
+          focus=["cell_holddown", "inlet_adapter"], prefer=(215, 28), spread=40)
+    c.fit(["cell_holddown_hw"], (0, 0, -1), 90, "Rods, springs and nuts: 100 N on each side",
+          "2 M6 rods · die springs compressed to 18 mm · nut and jam nut",
+          "The pumped bellows pulls 77 N; without this it lifts the inlet stand",
+          focus=["cell_holddown", "cell_holddown_hw", "cell_holddown_brackets"], prefer=(215, 28), spread=40)
 
     # ---------------------------------------------------------------- exhaust
     by = lambda items, f: [n for n, q in items if f(q)]  # noqa: E731
@@ -231,9 +356,10 @@ def main(quick: bool) -> dict:
     k_gauge = by(kf_ex, lambda q: q[0] >= 170 and q[2] > 30)
     k_blank = by(kf_ex, lambda q: q[0] >= 170 and q[2] < -30)
     k_hyg = by(kf_ex, lambda q: q[0] >= 170 and abs(q[2]) <= 30)
-    c.fit(k_main + ["exhaust_cross"], (1, 0, 0), 140, "Clamp the KF40 six-way cross to the exhaust adapter",
-          "Lesker QF40-150-6X cross · KF40 centering ring and clamp", "KF clamps: wing nut hand tight",
-          focus=["exhaust_adapter", "exhaust_cross"], prefer=(300, 22), spread=60)
+    with slow_moves(c):
+        c.fit(k_main + ["exhaust_cross"], (1, 0, 0), 140, "Clamp the KF40 six-way cross to the exhaust adapter",
+              "Lesker QF40-150-6X cross · KF40 centering ring and clamp", "KF clamps: wing nut hand tight",
+              focus=["exhaust_adapter", "exhaust_cross"], prefer=(300, 22), spread=60)
     c.fit(k_gauge + ["pressure_gauge"], (0, 0, -1), 120, "Fit the convection gauge on top",
           "Lesker KJL275808 gauge, 1e-4 to 1000 Torr · KF40 clamp", "It reads the leak check at the end",
           focus=["exhaust_cross", "pressure_gauge"], prefer=(300, 25), spread=60)
@@ -272,8 +398,30 @@ def main(quick: bool) -> dict:
             "Cross, heater stage, viewport, top port, gate valve, preheater, exhaust",
             "Next: gas panel and lines, then the electrical check",
             names=["cell_cross", "gate_valve", "furnace_chamber", "exhaust_cross", "pump_valve", "top_blank",
-                   "viewport_flange", "cell_stand"], seconds=7.0, degrees=100, el=24, az0=215)
-    return c.close(dict(source="design/growth/cad/model.py", instructions="design/growth/build/ASSEMBLY.md"))
+                   "viewport_flange", "cell_stand", "cell_locator", "cell_holddown"], seconds=7.0, degrees=100, el=24,
+            az0=215)
+    return c.close(dict(source="design/growth/cad/model.py", instructions="design/growth/build/ASSEMBLY.md",
+                        step_starts=starts))
+
+
+def take_out(c: E.Clip, name: str, along, dist: float, title: str, line1: str, line2: str, focus, prefer):
+    """Slide a temporary fixture out along `along` and hide it (the reverse of fit; the rest leaves toward the open
+    front, where nothing stands)."""
+    c.begin(title, line1, line2)
+    it = c.items[name]
+    it.state = "active"
+    shot = c.frame(c.bounds(focus), E.direction(*prefer), 1.2)
+    c.move_cam(shot)
+    d = E.unit(along)
+    n = c.nf(1.4)
+    for k in range(n + 1):
+        x = E.smootherstep(k / n)
+        it.M = E.T(d * dist * x)
+        it.fade = max(0.0, 1.0 - 0.9 * x)
+        c.shoot(key=f"{c.n_step:02d}" if k == n else None)
+    it.shown = False
+    c.shoot(c.nf(0.5))
+    c._record("look", title, [name], dict(part=1.0, mate=1.0, ghosts=[], mates=[]))
 
 
 def leak(c: E.Clip, vac: list[str]):

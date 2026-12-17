@@ -11,11 +11,11 @@ with their stock, process, BOM line and CAD source, are listed in [`custom_parts
 
 ## Clips
 
-Nine clips, 236 steps and 16.4 min in all, each 1920 x 1080 at 25 fps. The reaction chamber is the centerpiece. 232 of the 236 steps meet issue 41's visibility targets; the four that don't are listed below.
+Nine clips, 248 steps and 17.5 min in all, each 1920 x 1080 at 25 fps. The reaction chamber is the centerpiece. 244 of the 248 steps meet issue 41's visibility targets; the four that don't are listed below.
 
 | Clip | Video | Length | Steps | Steps meeting the visibility targets | Tools and torques on screen |
 |---|---|---|---|---|---|
-| Reaction chamber: the full build | [`AOsjXiKSUSM`](https://youtu.be/AOsjXiKSUSM) | 185.1 s | 40 | 40 of 40 | 4 mm hex key; 1/2 in. socket; 1/2 in. combination wrench; 7/16 in. wrench; 13 mm wrench; straightedge; KF clamps hand tight; torque: 25 N m on the hygrometer's hex |
+| Reaction chamber: the full build | [`fE42N5_IY8g`](https://youtu.be/fE42N5_IY8g) | 254.0 s | 52 | 52 of 52 | 4 mm hex key; 1/2 in. socket; 1/2 in. combination wrench; 7/16 in. wrench; 13 mm wrench; feeler gauges (0.15 and 0.20 mm); straightedge; KF clamps hand tight; torque: 25 N m on the hygrometer's hex |
 | Heater stage: from stock to a wired stage | [`m5BAo7h129o`](https://youtu.be/m5BAo7h129o) | 71.2 s | 18 | 16 of 18 | 3/32 in. hex key; 0.050 in. hex key; Accu-Glass T-1 (100190) and T-3 (101080) crimp tools |
 | Bench and frame: from cut rails to a level deck | [`ZMWURkECLnk`](https://youtu.be/ZMWURkECLnk) | 74.7 s | 17 | 17 of 17 | 4 mm hex key, ball end; straightedge |
 | Gas panel: plate, valves, MFCs and tubing | [`JxT8Hp-TClY`](https://youtu.be/JxT8Hp-TClY) | 88.9 s | 19 | 19 of 19 | 4 mm hex key; 9/64 in. hex key; tube cutter, deburring tool, MS-HTB-4 bender; back-up wrench; MS-IG-468 gap gauge; torque: 2.5 N m into the valve bodies |
@@ -25,7 +25,7 @@ Nine clips, 236 steps and 16.4 min in all, each 1920 x 1080 at 25 fps. The react
 | Robot fixtures, carriers and racks | [`jUmavhdoDDs`](https://youtu.be/jUmavhdoDDs) | 74.7 s | 17 | 17 of 17 | 2 mm hex key; 2.5 mm hex key; 3 mm hex key; 5 mm hex key |
 | Enclosures: controls box and safety panel | [`ZFN3FHg6gRA`](https://youtu.be/ZFN3FHg6gRA) | 97.9 s | 24 | 24 of 24 | drill and M6 tap; 4 mm hex key; 5 mm hex key |
 
-All videos are unlisted. The upload token can't edit playlists, so Sterling adds them to the playlist by hand. It can't delete videos either: an earlier gas-panel upload, `s7vYOc2CIeI`, is superseded by `JxT8Hp-TClY` and stays on the channel until someone removes it.
+All videos are unlisted. The upload token can't edit playlists, so Sterling adds them to the playlist by hand. It can't delete videos either: an earlier gas-panel upload, `s7vYOc2CIeI`, is superseded by `JxT8Hp-TClY`, and the first reaction-chamber upload, `AOsjXiKSUSM` (40 steps), by `fE42N5_IY8g` (issue 84: the V-groove supports, the cooling circuit and the gate-valve rest); both stay on the channel until someone removes them. Three long camera moves in the new chamber clip (steps 25, 26 and 44) still fail the v4 flicker check: the frame posts judder. The v5 cuts dissolve or skip them; see `design/v4-mechanical-fixes/V5-HANDOFF.md`.
 Contact sheets (one frame per step) and step lists are in `out/<clip>/`. The MP4s aren't committed.
 
 **How the frames were checked.** Every clip's contact sheet, and the full-size key frame of any step that looked doubtful, was checked by eye before upload. The rule: the step's moving part and the assembly it attaches to are whole in the view, and nothing important is hidden behind another part. In close-ups, large context (the bench, the deck, the breadboard, the chamber) may run past the frame's edge. The engine also records, for each step, the share of the moving part inside the view (`in_frame` in `steps.json`). It is 1.0 for every step of every uploaded clip.

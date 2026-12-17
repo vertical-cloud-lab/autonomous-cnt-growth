@@ -460,6 +460,8 @@ class SimSafetyIO(_Dev):
 FAULTS: dict[str, tuple[str, Callable[[SimWorld], None]]] = {
     "estop": ("E-stop pressed", lambda w: w.inputs.__setitem__("estop_ok", False)),
     "exhaust_lost": ("exhaust flow switch opens", lambda w: w.inputs.__setitem__("exhaust_ok", False)),
+    "cooling_lost": ("cell cooling-water flow switch opens (chiller stopped or a hose kinked)",
+                     lambda w: w.inputs.__setitem__("cooling_ok", False)),
     "gas_alarm": ("gas detector alarm relay opens", lambda w: w.inputs.__setitem__("gas_ok", False)),
     "overtemp": ("independent over-temperature relay trips", lambda w: w.inputs.__setitem__("overtemp_ok", False)),
     "endcap_open": ("tube end-cap clamp opens", lambda w: w.inputs.__setitem__("endcap_closed", False)),

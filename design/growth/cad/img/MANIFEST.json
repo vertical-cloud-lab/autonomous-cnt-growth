@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T03:58:07Z",
-  "git_commit": "b3c5479f2232b4c17c0f8f2b1054dabf97b52a99",
+  "generated_utc": "2026-12-16T00:22:11Z",
+  "git_commit": "ab5b7db1b79f83ebca555e1a1674af8a63f778c6",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -8,7 +8,7 @@
     "cad/library",
     "design/growth/cad/render.py"
   ],
-  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; files made at 33d3472 (main merged into issue 48's branch at c979de3: issue 48's library, and SS-400-3's arms and thread relief from Swagelok's STEP (issue 50)), kept: re-run at 635bb55 (main, with issue 48's gates (PR 57), merged into PR 62, whose only library change is MKS's G45 and G46, which no model places), the three stills differed only in their caption's commit (pixel comparison) and load-grow.gif by that caption and its palette (99 % of the other pixels within 5 levels); python is the CadQuery venv's",
+  "command": "cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand; files made at ab5b7db on claude/v4-mechanical-fixes (issue 84, child 2: V-groove stands, locator, hold-down, one-tube coil, flow switch and hoses in the growth model); python is the CadQuery venv's",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -20,36 +20,33 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 1420,
-      "sha256": "e231d272db21f1fce2983da9c043ca9b80253c3e13523ad6a2329a938c847a28"
+      "bytes": 1818,
+      "sha256": "2f8c6c847f03ff76dbe9e1a94fa6d09186c95bb34979e3c733807d3405d1cd1a"
     },
     {
       "path": "cutaway.png",
-      "bytes": 843309,
-      "sha256": "ce170819c7fe00722f6d8586492e46122260e530ef0f0d1c2e169bd6ff26d0dd"
+      "bytes": 876275,
+      "sha256": "23966929bcea809997e73fa96af34f22e3d0f36d27d868435cb16a502d5719fb"
     },
     {
       "path": "exploded.png",
-      "bytes": 726895,
-      "sha256": "13d1ba387fb94dde4e84565b74b9af7cf15cb8c841b5c93779556161706681a8"
+      "bytes": 764522,
+      "sha256": "0d3ae8fbb6ae652b1d4b9240197f871d2c91f884d1bd3e4e366607367ca697aa"
     },
     {
       "path": "load-grow.gif",
-      "bytes": 1619310,
-      "sha256": "cb8dee3d95a5751c51d81f81133229d16c8786f7116836ed8d89f5bb07cc43a5"
+      "bytes": 1563127,
+      "sha256": "5872f33c3c4f6daf04372b353ba8736f9a67146a52cb78b39d95fbccc26f34f6"
     },
     {
       "path": "load-grow.mp4",
-      "bytes": 247948,
-      "sha256": "70c03b68ac86b1821d5dbbfc4876b8c487ef015c551ecfe8f760c8153074dbcf"
+      "bytes": 261674,
+      "sha256": "a752dbd22172126d8c9ab205239bb7bd640c0ce269269d1a05f1dbb950d68adb"
     },
     {
       "path": "overview.png",
-      "bytes": 593044,
-      "sha256": "7a29ce5fd9955ca13d7bb10d9a05684e500d60b54479d3c0de04689ef9ebc1c1"
+      "bytes": 632974,
+      "sha256": "b937a6bd80e7cc80b5098036d505dfb9fbb8a54cc38fe7b280f5a898ddb2c105"
     }
-  ],
-  "rewritten": [
-    "manifest rewritten at b3c5479 (PR 70, ping G): since 635bb55, cad/library changed only by ping G's threads=True and markings=True options (off by default), their shared helpers (standards/threads.py, knurls.py, fit_thread.py, markings.py, logos.py, swagelok/_swagelok.py and _dp.py, alicat/_mc.py), documentation and fidelity_queue.py. The default build('drawing') of all 53 parts that changed or import a changed helper has the same volume, face and solid counts and box at a2e9768 and here, and parts() is unchanged where it existed (7592T663 gained one; its build() is unchanged), so these outputs stand"
   ]
 }

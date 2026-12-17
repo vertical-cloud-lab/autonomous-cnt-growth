@@ -35,7 +35,7 @@ so the software model, its tests and this wiring describe one thing. Inputs read
 | `supply_ok` *(new)* | low-pressure switches on hydrogen and ethylene delivery (SF17) | latching trip | none yet |
 | `purge_supply_ok` *(new)* | low-pressure switch on the inert purge supply (SF17) | latching trip | none yet |
 | `doors_closed` *(new)* | enclosure door switches (SF20) | trip while flammable gas flows; permissive otherwise | none yet |
-| `cooling_ok` *(new)* | water flow or fan switch on each cooled seal, window or sensor (growth task's hardware) | latching trip (heat only) | none yet |
+| `cooling_ok` *(new)* | water flow switch on the cell coil's return, under the deck (growth G51, Gems FS-380, 0.15 gpm; issue 84) | latching trip (heat only) | F22 COOLING_LOST |
 | `o2_room_ok` *(new)* | room O2 monitor at 19.5 % (SF16) | alarm and trip | none yet |
 | `laser_cover_ok` *(new)* | cover switch on the laser enclosure, if a Class 3B laser is kept | laser only | none yet |
 | `robot_clear` *(new)* | the robot's safety-rated "outside the reactor zone" output | permissive for the end cap and the laser | F15 ROBOT_STOP (related) |

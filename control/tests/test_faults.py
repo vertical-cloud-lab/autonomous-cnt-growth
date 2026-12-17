@@ -15,6 +15,7 @@ INJECTED = {
     Code.DEVICE_COMM_LOST: ("comm_lost", "GROW", 30), Code.HEIGHT_SIGNAL_LOST: ("height_lost", "GROW", 30),
     Code.ROBOT_STOP: ("robot_stop", "SAFE_TO_OPEN", 0), Code.INDENTER_OVERLOAD: ("indenter_overload", "MEASURE", 0),
     Code.STEP_TIMEOUT: ("heater_weak", "HEAT", 0), Code.TOO_HOT_TO_OPEN: ("reheat", "SAFE_TO_OPEN", 0),
+    Code.COOLING_LOST: ("cooling_lost", "GROW", 30),
 }
 
 

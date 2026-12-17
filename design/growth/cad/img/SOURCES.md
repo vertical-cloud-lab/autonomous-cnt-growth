@@ -11,5 +11,7 @@ without a drawing yet are envelopes from vendor-listed dimensions.
 | `exploded.png` | Render | exploded view along each part's assembly direction | `cad/render.py`, PR 40 integration pass (2026-12-11; commit in `MANIFEST.json`) |
 | `load-grow.gif`, `load-grow.mp4` | Render (animation) | robot fork loads the carrier through the gate valve, gate closes, forest grows (x5) | `cad/render.py`, PR 40 integration pass (2026-12-11; commit in `MANIFEST.json`); the unlisted upload [youtu.be/irP3TIo13ns](https://www.youtube.com/watch?v=irP3TIo13ns) shows the earlier model (ab146f1) |
 
+Re-rendered 2026-12-16 at ab5b7db on `claude/v4-mechanical-fixes` (issue 84, child 2), the same command: the V-groove stands, locator, hold-down, one-tube coil, flow switch and hoses now show. The hoses run out of the frame to the chiller, which stands on the floor beside the enclosure (step 11 of `build/ASSEMBLY.md` shows it). The unlisted upload of `load-grow.mp4` is from the earlier render.
+
 Regenerate: `cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all` (environment in
 `cad/requirements.txt`); hashes in `MANIFEST.json`.
