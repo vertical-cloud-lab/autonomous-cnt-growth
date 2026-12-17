@@ -1,0 +1,166 @@
+{
+ "bundle": "prod1_campaign_02.tar.zst",
+ "campaign": "prod1",
+ "job": "campaign",
+ "created_utc": "2026-12-14T17:30:14Z",
+ "files": [
+  {
+   "path": "check/j1b/check_j1b.json",
+   "bytes": 7738,
+   "sha256": "2919d585b7f2af216dd16909c3cfe780ae5dfacfef0d5a67d571797b4ff4ad7a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1b/check_j1b.md",
+   "bytes": 796,
+   "sha256": "0cadc3fef6816bd89781f94925f1bb868f4a04e459b510f2dada83e51770503c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1c/check_j1c.json",
+   "bytes": 4934,
+   "sha256": "87d42c3a25f34cfe71e70b6fb2d79fb6d980be2d0601bb2fb59f54497e8aed9b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "check/j1c/check_j1c.md",
+   "bytes": 508,
+   "sha256": "82d1084ae27dad0208138fd441a14dce9befb793e4a8b28fd6a4da5d5023680f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_0.out",
+   "bytes": 326,
+   "sha256": "67613f9189aab07df9568a0c135ae054f177adcae8aa86d4dbdb6745cdcc4cdd",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_1.out",
+   "bytes": 326,
+   "sha256": "f801869b9aa11ed7e36e1b556b0c4d550d34c2513f491501d07c0b0700a8f723",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_2.out",
+   "bytes": 326,
+   "sha256": "787fe3b92fa08902280c5ab9d1a884d13f9dfe5fe716282b98945aa5ab0f01de",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_3.out",
+   "bytes": 326,
+   "sha256": "71e9500ed544459ec8fcc0d3439b9c2e31d2cb4b4c413437b780cffc7336bd3f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_4.out",
+   "bytes": 326,
+   "sha256": "049fb03d1f821a10b4375f0be8da3c129abc0419eab4aae8831f015a64dc09f2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_5.out",
+   "bytes": 326,
+   "sha256": "6f567f9c8c14354c923e0ebf838dd2a1dd7ce0ab1df631c1abeb612842a1a379",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_6.out",
+   "bytes": 326,
+   "sha256": "d9b6d71e3509cc8af71af58b380ad190bbb5a0865d032c84b6017ba3548c92d0",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1b_16307106_7.out",
+   "bytes": 326,
+   "sha256": "729f569c5582397b8f2e27894bea718e4978c060db0bcf11e8388b27a53899f3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c-2_16307108_0.out",
+   "bytes": 178,
+   "sha256": "a1671c4b31d9afde6b27c243b4bcb278672c70526dc4d8dc55239adf71a6c0d1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c-2_16307108_1.out",
+   "bytes": 178,
+   "sha256": "27dacf48ee7e8a38a84b6809d798dfa0ac69455950c210e308255ee88b1b09b9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c-2_16307108_2.out",
+   "bytes": 178,
+   "sha256": "3fe83f4a4588b668edef5dfd99f1b8b107387203dc53625b80a9a65fd1824b00",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c-2_16307108_3.out",
+   "bytes": 178,
+   "sha256": "f51506a41a9072139c35ee0077ec78378fad7f83a8cde199f7de83c4f6c31bd7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c_16307107_0.out",
+   "bytes": 328,
+   "sha256": "e5987806fc3efccafa0f04210a15a97f36e2c543e2f4cfecc77c8d181edced27",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c_16307107_1.out",
+   "bytes": 328,
+   "sha256": "b4d1238ce48f4ca8dff6cde3ef271244ed15bffc1be372fd813e5761403847b2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c_16307107_2.out",
+   "bytes": 328,
+   "sha256": "ed1411bc511fd022419b7e154762a303a5c72e9a8e33738bb4c59e660f58fb91",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j1c_16307107_3.out",
+   "bytes": 328,
+   "sha256": "84faa1323808a3ed21835a472f6e514ea2c23a21c141f7c733661062353b3742",
+   "scrubbed": "no"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_0.out",
+   "bytes": 183665,
+   "sha256": "6df21a5a9ec9de5b8c8d809e7cdd0cb5e57c2c3c0a7853ac094eef9a81c2247f",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_1.out",
+   "bytes": 183476,
+   "sha256": "4dc747453a2c18bcbd18e0a4be33235e6b080b7252223fbb48761133d87844fd",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_2.out",
+   "bytes": 184591,
+   "sha256": "fdf7f7347de7190e48aa115a95919df1ece268073068310fa229f1df3dcbba47",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_3.out",
+   "bytes": 184633,
+   "sha256": "b53edbb185730b7a143f5f11e15799b728c2d2d54d12a716d65989c322f13c96",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_4.out",
+   "bytes": 185082,
+   "sha256": "389c391280c3cad22974a810b43be5804ddec8b3308f4b72183fd0982881e015",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "logs/mlip-j2-grace-2l-omat_16307112_5.out",
+   "bytes": 184846,
+   "sha256": "7a6acb161eaa13330c1b89a91ec3fad360b2467099c17b014e5058ce1a65e845",
+   "scrubbed": "yes"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a"
+}
