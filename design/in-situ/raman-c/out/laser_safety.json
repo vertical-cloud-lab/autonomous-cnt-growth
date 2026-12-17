@@ -1,0 +1,43 @@
+{
+ "power_mW": 50.0,
+ "wavelength_nm": 532,
+ "standard": "ANSI Z136.1-2014 (as REQ-915 requires)",
+ "mpe_mw_cm2": {
+  "0.25 s": 2.546,
+  "10 s": 1.012
+ },
+ "od_needed": {
+  "0.25 s": 1.71,
+  "10 s": 2.11
+ },
+ "class_2_power_mW": 1.0,
+ "alignment_attenuation_OD": 1.7,
+ "beams": {
+  "fiber_end": {
+   "what": "delivery fiber's bare end (105 um core, NA 0.22), disconnected with the laser on",
+   "nohd_m_0p25s": 0.11,
+   "nohd_m_10s": 0.18
+  },
+  "collimated_in_head": {
+   "what": "collimated beam inside the head (6 mm, 105 um core over a 35 mm collimator)",
+   "nohd_m_0p25s": 14.67,
+   "nohd_m_10s": 24.44
+  },
+  "line_beyond_focus": {
+   "what": "the focused line beyond its focus (6 mm beam on the 185 mm objective: 0.032 rad across the line; the line's 2 mm length spreads it further)",
+   "nohd_m_0p25s": 1.54,
+   "nohd_m_10s": 2.45
+  },
+  "atline_spot": {
+   "what": "at-line probe beyond its 47 mm focus (NA 0.20 objective, filled to about NA 0.05)",
+   "nohd_m_0p25s": 0.5,
+   "nohd_m_10s": 0.79
+  }
+ },
+ "proposal": [
+  "Class 1 in operation: the beam lives in the head, a closed dichroic box on the furnace's front face and the growth zone; a tube closes the camera side's gap between the shell and the lens (a beam that crosses an empty tube would otherwise leave through the camera's slot)",
+  "laser emission enabled only when every cover switch is closed, the furnace lid is shut, and the transfer arm reports the sled at the growth position; a fail-closed shutter in the head; the laser's own interlock loop through the hard-wired safety chain",
+  "eyewear: OD 3 or more at 532 nm (above the OD 2.1 the 10 s exposure needs) for service with covers off; align at 1 mW or less (Class 2 level), which takes OD 1.7 of attenuation in the beam",
+  "register with BYU's Laser Safety Officer before first light (REQ-915)"
+ ]
+}

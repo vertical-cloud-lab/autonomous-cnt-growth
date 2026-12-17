@@ -1,0 +1,81 @@
+{
+ "backlight_side_1in": {
+  "na_x": 0.05945945945945946,
+  "na_z": 0.044203413940256064,
+  "axis_tilt_up_deg": 0.8741070203098253,
+  "limits": {
+   "up_slot": 0.07568093385214007,
+   "down_slot": 0.048832684824902724,
+   "down_carrier": 0.02894736842105267,
+   "x_slot": 0.0933852140077821,
+   "optic": 0.05945945945945946
+  },
+  "omega_sr": 0.008257082840439288,
+  "spot_z": -5.725,
+  "working_distance_mm": 185.0,
+  "label": "backlight-side flat, 1 in. optics behind a dichroic (proposed)",
+  "changes": "a dichroic and hot mirror in the 60 mm gap in front of the backlight; no change to the tube, the furnace or the camera path"
+ },
+ "backlight_side_2in": {
+  "na_x": 0.0933852140077821,
+  "na_z": 0.05231415113659637,
+  "axis_tilt_up_deg": 1.338818030399895,
+  "limits": {
+   "up_slot": 0.07568093385214007,
+   "down_slot": 0.048832684824902724,
+   "down_carrier": 0.02894736842105267,
+   "x_slot": 0.0933852140077821,
+   "optic": 0.12162162162162163
+  },
+  "omega_sr": 0.015347836845713676,
+  "spot_z": -5.725,
+  "working_distance_mm": 185.0,
+  "label": "backlight-side flat, 2 in. optics behind a dichroic",
+  "changes": "as above with 2 in. optics; the slot then limits the aperture along x"
+ },
+ "camera_side_coaxial": {
+  "na_x": 0.05945945945945946,
+  "na_z": 0.044203413940256064,
+  "axis_tilt_up_deg": 0.8741070203098253,
+  "limits": {
+   "up_slot": 0.07568093385214007,
+   "down_slot": 0.048832684824902724,
+   "down_carrier": 0.02894736842105267,
+   "x_slot": 0.0933852140077821,
+   "optic": 0.05945945945945946
+  },
+  "omega_sr": 0.008257082840439288,
+  "spot_z": -5.725,
+  "working_distance_mm": 185.0,
+  "label": "camera-side flat, coaxial with the camera through a dichroic",
+  "changes": "a tilted dichroic in the telecentric lens's 46.5 mm gap (adds astigmatism and offset to the height images)"
+ },
+ "beside_camera": {
+  "na_x": 0.01906614785992218,
+  "na_z": 0.05231415113659637,
+  "omega_sr": 0.003133516689333209,
+  "off_axis_deg": 4.250354958326854,
+  "spot_z": -5.725,
+  "note": "the head would sit beside the telecentric lens at this angle; collides with the lens body within 300 mm of the forest (lens and camera along y from 181.5 to 400 mm)",
+  "label": "camera-side slot, beside the camera's bundle"
+ },
+ "end_on": {
+  "na_x": 0.028228652081863093,
+  "na_z": 0.022985293782867042,
+  "omega_sr": 0.0020384031076600773,
+  "distance_mm": 708.5,
+  "spot_z": -5.725,
+  "downstream_blocked_by": "sled post to z = +4 at x = 24 to 30 (model_c.py sled_solids)",
+  "schlieren_um": "43 to 130 (tube-section study, end-on image motion through the hot gas)",
+  "label": "end-on from an inlet viewport"
+ },
+ "top_third_window": {
+  "na_x": 0.05,
+  "na_z": 0.05,
+  "omega_sr": 0.007853981633974483,
+  "distance_mm": 160.0,
+  "sees": "the forest's top: the first material grown, then the crust; optically thick after a few um",
+  "label": "third window and slot on top (through the furnace lid)",
+  "changes": "a third fused flat on the tube's top, a slot through the lid's insulation over the coupon"
+ }
+}

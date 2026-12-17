@@ -10,7 +10,7 @@
    "mean_K_per_W": 2241.1,
    "peak_K_per_W": 2679.9,
    "P_max_mW_at_10K": 4.6,
-   "P_max_mW_at_20K": 9.2
+   "P_max_mW_at_20K": 9.1
   },
   {
    "view": "side",
@@ -21,8 +21,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 2158.2,
    "peak_K_per_W": 2600.2,
-   "P_max_mW_at_10K": 4.8,
-   "P_max_mW_at_20K": 9.6
+   "P_max_mW_at_10K": 4.7,
+   "P_max_mW_at_20K": 9.5
   },
   {
    "view": "side",
@@ -34,7 +34,7 @@
    "mean_K_per_W": 2005.7,
    "peak_K_per_W": 2450.3,
    "P_max_mW_at_10K": 5.1,
-   "P_max_mW_at_20K": 10.3
+   "P_max_mW_at_20K": 10.2
   },
   {
    "view": "side",
@@ -45,8 +45,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 1149.4,
    "peak_K_per_W": 1363.6,
-   "P_max_mW_at_10K": 9.0,
-   "P_max_mW_at_20K": 17.9
+   "P_max_mW_at_10K": 8.9,
+   "P_max_mW_at_20K": 17.8
   },
   {
    "view": "side",
@@ -57,8 +57,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 1120.3,
    "peak_K_per_W": 1334.5,
-   "P_max_mW_at_10K": 9.2,
-   "P_max_mW_at_20K": 18.4
+   "P_max_mW_at_10K": 9.1,
+   "P_max_mW_at_20K": 18.2
   },
   {
    "view": "side",
@@ -69,8 +69,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 1065.4,
    "peak_K_per_W": 1278.8,
-   "P_max_mW_at_10K": 9.7,
-   "P_max_mW_at_20K": 19.4
+   "P_max_mW_at_10K": 9.6,
+   "P_max_mW_at_20K": 19.2
   },
   {
    "view": "side",
@@ -81,8 +81,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 772.8,
    "peak_K_per_W": 914.4,
-   "P_max_mW_at_10K": 13.3,
-   "P_max_mW_at_20K": 26.7
+   "P_max_mW_at_10K": 13.2,
+   "P_max_mW_at_20K": 26.4
   },
   {
    "view": "side",
@@ -93,8 +93,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 756.5,
    "peak_K_per_W": 897.5,
-   "P_max_mW_at_10K": 13.6,
-   "P_max_mW_at_20K": 27.3
+   "P_max_mW_at_10K": 13.5,
+   "P_max_mW_at_20K": 27.0
   },
   {
    "view": "side",
@@ -105,8 +105,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 725.3,
    "peak_K_per_W": 865.0,
-   "P_max_mW_at_10K": 14.2,
-   "P_max_mW_at_20K": 28.4
+   "P_max_mW_at_10K": 14.1,
+   "P_max_mW_at_20K": 28.1
   },
   {
    "view": "top",
@@ -116,7 +116,7 @@
    "mean_K_per_W": 2834.9,
    "peak_K_per_W": 4357.9,
    "P_max_mW_at_10K": 3.6,
-   "P_max_mW_at_20K": 7.3
+   "P_max_mW_at_20K": 7.2
   },
   {
    "view": "top",
@@ -125,8 +125,8 @@
    "a_um": 250,
    "mean_K_per_W": 1318.7,
    "peak_K_per_W": 2135.8,
-   "P_max_mW_at_10K": 7.8,
-   "P_max_mW_at_20K": 15.6
+   "P_max_mW_at_10K": 7.7,
+   "P_max_mW_at_20K": 15.5
   },
   {
    "view": "top",
@@ -135,8 +135,8 @@
    "a_um": 400,
    "mean_K_per_W": 581.6,
    "peak_K_per_W": 1000.7,
-   "P_max_mW_at_10K": 17.7,
-   "P_max_mW_at_20K": 35.5
+   "P_max_mW_at_10K": 17.5,
+   "P_max_mW_at_20K": 35.1
   },
   {
    "view": "side",
@@ -147,8 +147,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 846.7,
    "peak_K_per_W": 1014.3,
-   "P_max_mW_at_10K": 12.2,
-   "P_max_mW_at_20K": 24.4
+   "P_max_mW_at_10K": 12.1,
+   "P_max_mW_at_20K": 24.1
   },
   {
    "view": "side",
@@ -159,8 +159,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 822.1,
    "peak_K_per_W": 991.9,
-   "P_max_mW_at_10K": 12.5,
-   "P_max_mW_at_20K": 25.1
+   "P_max_mW_at_10K": 12.4,
+   "P_max_mW_at_20K": 24.8
   },
   {
    "view": "side",
@@ -171,8 +171,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 776.3,
    "peak_K_per_W": 949.3,
-   "P_max_mW_at_10K": 13.3,
-   "P_max_mW_at_20K": 26.6
+   "P_max_mW_at_10K": 13.1,
+   "P_max_mW_at_20K": 26.3
   },
   {
    "view": "side",
@@ -183,8 +183,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 434.0,
    "peak_K_per_W": 516.1,
-   "P_max_mW_at_10K": 23.8,
-   "P_max_mW_at_20K": 47.5
+   "P_max_mW_at_10K": 23.5,
+   "P_max_mW_at_20K": 47.0
   },
   {
    "view": "side",
@@ -195,8 +195,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 426.5,
    "peak_K_per_W": 509.0,
-   "P_max_mW_at_10K": 24.2,
-   "P_max_mW_at_20K": 48.3
+   "P_max_mW_at_10K": 23.9,
+   "P_max_mW_at_20K": 47.9
   },
   {
    "view": "side",
@@ -207,8 +207,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 412.0,
    "peak_K_per_W": 495.3,
-   "P_max_mW_at_10K": 25.0,
-   "P_max_mW_at_20K": 50.0
+   "P_max_mW_at_10K": 24.8,
+   "P_max_mW_at_20K": 49.5
   },
   {
    "view": "side",
@@ -219,8 +219,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 291.8,
    "peak_K_per_W": 346.1,
-   "P_max_mW_at_10K": 35.3,
-   "P_max_mW_at_20K": 70.7
+   "P_max_mW_at_10K": 35.0,
+   "P_max_mW_at_20K": 69.9
   },
   {
    "view": "side",
@@ -231,8 +231,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 287.9,
    "peak_K_per_W": 342.3,
-   "P_max_mW_at_10K": 35.8,
-   "P_max_mW_at_20K": 71.6
+   "P_max_mW_at_10K": 35.4,
+   "P_max_mW_at_20K": 70.9
   },
   {
    "view": "side",
@@ -243,8 +243,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 280.3,
    "peak_K_per_W": 335.0,
-   "P_max_mW_at_10K": 36.8,
-   "P_max_mW_at_20K": 73.5
+   "P_max_mW_at_10K": 36.4,
+   "P_max_mW_at_20K": 72.8
   },
   {
    "view": "top",
@@ -253,8 +253,8 @@
    "a_um": 150,
    "mean_K_per_W": 1075.5,
    "peak_K_per_W": 1666.5,
-   "P_max_mW_at_10K": 9.6,
-   "P_max_mW_at_20K": 19.2
+   "P_max_mW_at_10K": 9.5,
+   "P_max_mW_at_20K": 19.0
   },
   {
    "view": "top",
@@ -263,8 +263,8 @@
    "a_um": 250,
    "mean_K_per_W": 512.1,
    "peak_K_per_W": 838.6,
-   "P_max_mW_at_10K": 20.1,
-   "P_max_mW_at_20K": 40.3
+   "P_max_mW_at_10K": 19.9,
+   "P_max_mW_at_20K": 39.9
   },
   {
    "view": "top",
@@ -273,8 +273,8 @@
    "a_um": 400,
    "mean_K_per_W": 234.1,
    "peak_K_per_W": 407.7,
-   "P_max_mW_at_10K": 44.0,
-   "P_max_mW_at_20K": 88.1
+   "P_max_mW_at_10K": 43.6,
+   "P_max_mW_at_20K": 87.2
   },
   {
    "view": "side",
@@ -285,8 +285,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 351.5,
    "peak_K_per_W": 424.0,
-   "P_max_mW_at_10K": 29.3,
-   "P_max_mW_at_20K": 58.7
+   "P_max_mW_at_10K": 29.0,
+   "P_max_mW_at_20K": 58.1
   },
   {
    "view": "side",
@@ -297,8 +297,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 342.6,
    "peak_K_per_W": 415.9,
-   "P_max_mW_at_10K": 30.1,
-   "P_max_mW_at_20K": 60.2
+   "P_max_mW_at_10K": 29.8,
+   "P_max_mW_at_20K": 59.6
   },
   {
    "view": "side",
@@ -309,8 +309,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 325.9,
    "peak_K_per_W": 400.3,
-   "P_max_mW_at_10K": 31.6,
-   "P_max_mW_at_20K": 63.3
+   "P_max_mW_at_10K": 31.3,
+   "P_max_mW_at_20K": 62.6
   },
   {
    "view": "side",
@@ -321,8 +321,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 180.1,
    "peak_K_per_W": 215.7,
-   "P_max_mW_at_10K": 57.3,
-   "P_max_mW_at_20K": 114.5
+   "P_max_mW_at_10K": 56.7,
+   "P_max_mW_at_20K": 113.3
   },
   {
    "view": "side",
@@ -333,8 +333,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 177.5,
    "peak_K_per_W": 213.4,
-   "P_max_mW_at_10K": 58.1,
-   "P_max_mW_at_20K": 116.2
+   "P_max_mW_at_10K": 57.5,
+   "P_max_mW_at_20K": 115.0
   },
   {
    "view": "side",
@@ -345,8 +345,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 172.6,
    "peak_K_per_W": 208.8,
-   "P_max_mW_at_10K": 59.7,
-   "P_max_mW_at_20K": 119.5
+   "P_max_mW_at_10K": 59.1,
+   "P_max_mW_at_20K": 118.3
   },
   {
    "view": "side",
@@ -357,8 +357,8 @@
    "h_um": 50.0,
    "mean_K_per_W": 121.0,
    "peak_K_per_W": 144.6,
-   "P_max_mW_at_10K": 85.2,
-   "P_max_mW_at_20K": 170.4
+   "P_max_mW_at_10K": 84.3,
+   "P_max_mW_at_20K": 168.6
   },
   {
    "view": "side",
@@ -369,8 +369,8 @@
    "h_um": 75.0,
    "mean_K_per_W": 119.8,
    "peak_K_per_W": 143.5,
-   "P_max_mW_at_10K": 86.1,
-   "P_max_mW_at_20K": 172.2
+   "P_max_mW_at_10K": 85.2,
+   "P_max_mW_at_20K": 170.4
   },
   {
    "view": "side",
@@ -381,8 +381,8 @@
    "h_um": 125.0,
    "mean_K_per_W": 117.3,
    "peak_K_per_W": 141.2,
-   "P_max_mW_at_10K": 87.9,
-   "P_max_mW_at_20K": 175.7
+   "P_max_mW_at_10K": 87.0,
+   "P_max_mW_at_20K": 173.9
   },
   {
    "view": "top",
@@ -391,8 +391,8 @@
    "a_um": 150,
    "mean_K_per_W": 389.5,
    "peak_K_per_W": 619.2,
-   "P_max_mW_at_10K": 26.5,
-   "P_max_mW_at_20K": 52.9
+   "P_max_mW_at_10K": 26.2,
+   "P_max_mW_at_20K": 52.4
   },
   {
    "view": "top",
@@ -401,8 +401,8 @@
    "a_um": 250,
    "mean_K_per_W": 179.6,
    "peak_K_per_W": 304.0,
-   "P_max_mW_at_10K": 57.4,
-   "P_max_mW_at_20K": 114.8
+   "P_max_mW_at_10K": 56.8,
+   "P_max_mW_at_20K": 113.6
   },
   {
    "view": "top",
@@ -411,8 +411,8 @@
    "a_um": 400,
    "mean_K_per_W": 80.2,
    "peak_K_per_W": 144.4,
-   "P_max_mW_at_10K": 128.6,
-   "P_max_mW_at_20K": 257.2
+   "P_max_mW_at_10K": 127.3,
+   "P_max_mW_at_20K": 254.6
   }
  ],
  "check": {
