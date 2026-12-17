@@ -1,0 +1,33 @@
+name: YouTube feedback sync
+
+# Adds new comments on the CNT instrument videos to the feedback log (issue 95) as
+# `open` and lists them there. No Claude run, no commits; about 30 s a run, and
+# a comment only when something is new. Read-only on YouTube.
+on:
+  schedule:  # every 90 minutes: 00:23, 01:53, 03:23, 04:53, ... UTC
+    - cron: "23 0-21/3 * * *"
+    - cron: "53 1-22/3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: yt-feedback
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client pyyaml
+      - run: python scripts/yt_feedback.py sync --write --notify
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
