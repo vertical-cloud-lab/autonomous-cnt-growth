@@ -1,22 +1,22 @@
 # Trace summary
 
-21 science questions, 99 requirements; 0 errors, 2 warnings.
+21 science questions, 107 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
 | SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 0 of 19 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 21 |
-| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-341, REQ-401 | 0 of 10 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-376 | 0 of 22 |
+| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-341, REQ-401, REQ-376, REQ-377 | 0 of 12 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
 | SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710, REQ-251, REQ-201 | 0 of 8 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710, REQ-251, REQ-201, REQ-376 | 0 of 9 |
 | SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-344 | 0 of 10 |
-| SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344 | 0 of 9 |
+| SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-376, REQ-377 | 0 of 11 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
 | SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312 | 0 of 6 |
-| SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
+| SQ-35 | proposed | REQ-303, REQ-305, REQ-376, REQ-377 | 0 of 4 |
 | SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
 | SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
 | SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-202 | 0 of 9 |
@@ -111,6 +111,14 @@
 - REQ-201: Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down, with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the requested thickness (whichever is larger), checked against witness pieces.
 - REQ-202: Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
 - REQ-203: Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for putting bare coupons into deposition carriers.
+- REQ-371: Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
+- REQ-372: Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
+- REQ-373: Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
+- REQ-374: Keep air and bubbler oil out of the hot tube with two passive one-way barriers on the outlet (a spring check valve and the bubbler's float check) and an inert purge during every cool-down of at least 100 times the tube's thermal contraction; catch soot and tars ahead of them in a trap without copper, changed when the cross reads 0.3 kPa above its clean value.
+- REQ-375: Put a hydrogen-rated flashback arrestor (stainless, without a built-in check valve) on the main outlet between the tube and the oil bubbler.
+- REQ-376: Add water at the tube inlet, set per recipe step from 0 (line closed) and from 10 to 300 ppm by volume at 1,000 to 1,700 sccm, from a saturator on a split inert-gas line (no flammable gas in the liquid vessel), and reach at least 400 ppm at 1,700 sccm without new hardware.
+- REQ-377: Know the delivered water within 3 % of the set point above 50 ppm (8 % at 10 ppm) from the saturator's temperature, held within 0.2 C, its pressure and the carrier flow; check it at the exhaust cross with the hygrometer, and stop growth if the two disagree by more than a factor of two (plus 20 ppm) after the walls settle, or the saturator is more than 1 C off (F25).
+- REQ-378: Close the water line (two normally closed valves) whenever water_ppm is 0, on F25 and on any safe stop, and keep liquid water out of the tube: the saturator below the mixing tee, filled to 60 % at most, a 2 um droplet filter and a check valve after it, and the saturator at least 5 C below the room.
 
 ## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
 
@@ -138,6 +146,7 @@
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 - RISK-345 (level II): Option C holds hydrogen and ethylene at growth temperature in about 0.6 L of heated tube inside two MTI furnaces whose maker does not rate them or their flanges for flammable gas (RISK-311, with about 9 times the preheater's 66 cm3)
 - RISK-346 (level II): An air burn-out of option C's tube (REQ-341) brings air into a tube that also carries hydrogen and ethylene
+- RISK-371 (level II): Air or bubbler oil is drawn into the hot tube on cool-down or after a power or air loss
 
 ## BOM cost by science question
 
@@ -151,7 +160,7 @@
 | enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 123 | 49,323 | 74,311 | 0 |
+| enabling: safety | 145 | 53,306 | 80,786 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
@@ -175,13 +184,14 @@
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 + SQ-53 | 7 | 4,477 | 13,265 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 3 | 55 | 165 | 0 |
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
-| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 4 | 3,052 | 4,160 | 0 |
+| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 13 | 5,720 | 7,168 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 9 | 10,983 | 15,207 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 4 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 38 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 2 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-72 | 11 | 0 | 0 | 0 |
+| shared: SQ-03 + SQ-32 + SQ-35 | 4 | 1,129 | 1,249 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
 | shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 3 | 3,825 | 8,060 | 0 |

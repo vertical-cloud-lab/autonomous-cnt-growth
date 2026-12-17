@@ -124,6 +124,13 @@ class Envelope:
                     out.append(Violation(f"{w}.gases", "purge-flow", "a purge or cool step needs inert flow"))
             else:
                 flam = 0.0
+            if "water_ppm" in st:                  # issue 84: the water line
+                wv = float(st["water_ppm"])
+                self._range(f"{w}.water_ppm", "water.ppm", wv, out, "water")
+                water_kinds = set(self.v("water.water_steps"))
+                if wv > 0 and kind not in water_kinds:
+                    out.append(Violation(f"{w}.water_ppm", "water-step",
+                                         f"water in a {kind!r} step; allowed only in {sorted(water_kinds)}"))
 
             if kind in ROBOT_KINDS:
                 frm, to = st["from"], st["to"]

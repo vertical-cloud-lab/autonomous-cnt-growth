@@ -44,6 +44,8 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-22 | Thermocouple plug and jack inside the KF50 tee | **open** (not scripted): mated length 47.65 mm, 180 C limit | mechanical (in-situ probe) |
 | IF-23 | Mass flow controller cable (Alicat DB9M) | **open** (not scripted): pinout recorded, about 60 mm for the hood and bend | growth with control |
 | IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line | in-situ with growth |
+| IF-24 | Process exhaust to the growth enclosure's exhaust collar | **open** (not scripted): two open ends with an air gap, never sealed to the duct | growth with lab layout and safety |
+| IF-25 | Water line into the process gas, and its check at the exhaust cross | **open** (not scripted): mixing tee 150 mm before the inlet cap; hygrometer on the cross | growth with control |
 
 ## 2. Fixed at integration
 
@@ -355,6 +357,26 @@ Each Alicat MC (G24 to G28) takes a DB9M cable: pin 1 analog current, 2 analog o
 pin 7 (manual DOC-MANUAL-MPL p. 60; reconstruction run 18, PR 40). The hood and the cable's bend need about
 60 mm behind each controller, which the gas panel has. Control's IO-25 carries the same pinout. **Owner:**
 growth, with control.
+
+### IF-24 Process exhaust to the growth enclosure's exhaust collar (not scripted)
+
+Issue 84's gas ends (design/growth/gas-ends/README.md). Three lines leave the instrument: the bubbler's 1/2 in.
+outlet (GE09), the reliefs' 3/8 in. line (GE16) and the pump's exhaust. Each ends **open, with an air gap,
+inside the growth enclosure's exhaust collar**: never clamped or sealed to the duct, so duct suction cannot pull
+the tube below the room (F23) and a stopped fan cannot block the outlet (REQ-373). The collar's branch must
+draw at least 150 cfm (REQ-931; PR 86's site requirements). At the window's top that holds the exhaust at 1.6 %
+of the LFL counted in standard liters at 85.6 kPa (out/sizing.md S6). **Owner:** growth (the lines), with the
+lab layout (the collar's place) and safety (the flow switch, REQ-909). **Open:** the collar's position in PR 86's
+layout, and the line lengths (2.5 m assumed).
+
+### IF-25 Water line into the process gas, and its check at the exhaust cross (not scripted)
+
+MFC-W (GW01) takes argon from the line ahead of the Ar MFC G26; the saturator's outlet joins the process line
+at a 1/4 in. union tee (GW13) 150 mm upstream of the inlet cap's 1/4 in. stub (GC05). The saturator sits lower
+than the tee so liquid cannot drain toward the tube (REQ-378). The hygrometer G44 sits on the exhaust cross's
+-X port and reads the water that left the tube (F25, REQ-377). Control reads MFC-W (IO-46), the TC-720 (IO-47),
+the water valves (IO-48) and the hygrometer (IO-49); water is a recipe step's `water_ppm`. **Owner:** growth
+(plumbing) with control (cntctl/water.py, envelope `water`).
 
 ### Placement used by the animation (agent-proposed)
 

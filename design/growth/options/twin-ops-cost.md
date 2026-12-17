@@ -17,6 +17,7 @@ number comes from, so that an issue 72 run can make the change. Nothing below is
 | Preheat range the optimizer may use | off to 1000 C (REQ-302) | same | off to 750 C: 850 and 950 C over-crack the feed in the 2 in. tube (RISK-349) | coupled model's chemistry, unmeasured |
 | Preheat residence at 1200 sccm | 0.88 s at 750 C | 0.88 s | 4.1 s at 750 C (4.2 s in the coupled 1D model) | REQ-302 note |
 | Window cleaning | manual viewport cleaning (operations' maintenance list) | the same, more often if the hotter gas makes more tar | an automated air burn-out, about 20 min of furnace time every N runs; N from POC-IS-01 stage T | [`imaging-and-fouling.md`](imaging-and-fouling.md) |
+| Water as a tuned variable (issue 84's gas ends) | DEC-303's O2 line, not built | same as A | 0 to 300 ppm per run (envelope), set from a 10 C saturator at about 2 % above 50 ppm; a slow variable: the walls take 5 to 15 min (estimate) to settle, so set it at the start of the reduce step, batch runs by water level, and fit on the logged delivered water and its sigma, not the set point | [`../gas-ends/out/water_options.md`](../gas-ends/out/water_options.md) W3 to W5; DEC-371 |
 | Chiller and cooling-water faults | yes (IF-13) | yes | none | `model_c.py` (no cooled cell) |
 | New failure modes | | top heater (a second G11) | sled jams or chips, arm coupling slips, door or inner gate fails to seal, burn-out interlock trips | RISK-344, RISK-346; probabilities unknown, to be added to `operations/data/failure_modes.csv` as assumptions |
 

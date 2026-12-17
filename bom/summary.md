@@ -1,8 +1,8 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-15. 613 lines, 41 vendors.
+Checked 2026-12-16. 648 lines, 46 vendors.
 
-**Total (qty > 0, priced lines): $304,206 to $478,050.** Unpriced lines: M92, R12, MTR18, MTR19.
+**Total (qty > 0, priced lines): $311,986 to $488,782.** Unpriced lines: M92, R12, MTR18, MTR19.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
@@ -20,9 +20,9 @@ Checked 2026-12-15. 613 lines, 41 vendors.
 | electronics: wiring | 2,368 | 2,607 |
 | fab | 3,284 | 13,860 |
 | growth: controls | 4,354 | 4,354 |
-| growth: exhaust and vacuum | 10,902 | 11,819 |
+| growth: exhaust and vacuum | 13,895 | 16,534 |
 | growth: frame | 2,767 | 2,767 |
-| growth: gas handling | 17,340 | 24,309 |
+| growth: gas handling | 22,127 | 30,326 |
 | growth: preheater | 4,020 | 4,170 |
 | growth: reaction cell | 11,139 | 15,057 |
 | growth: samples | 690 | 2,240 |
@@ -52,15 +52,15 @@ Checked 2026-12-15. 613 lines, 41 vendors.
 | DigiKey | 75 |
 | McMaster-Carr | 72 |
 | AutomationDirect | 62 |
-| Kurt J. Lesker | 56 |
+| Kurt J. Lesker | 60 |
 | Thorlabs | 35 |
+| Swagelok | 32 |
 | Accu-Glass Products | 19 |
-| Swagelok | 14 |
 | BYU shop | 11 |
 | Edmund Optics | 9 |
 | Zoro | 8 |
+| Alicat Scientific | 7 |
 | BYU machine shop | 6 |
-| Alicat Scientific | 6 |
 | HeatWave Labs | 5 |
 | Zaber Technologies | 5 |
 | Airgas | 5 |
@@ -68,19 +68,24 @@ Checked 2026-12-15. 613 lines, 41 vendors.
 | Swagelok (authorized sales and service center) | 5 |
 | Agilent | 3 |
 | Vaisala | 3 |
+| TE Technology | 3 |
 | MiR / Universal Robots authorized distributor (to quote) | 3 |
 | TRC Electronics | 3 |
 | MTI Corporation | 2 |
 | Thermo Fisher Scientific | 2 |
+| Kele | 2 |
 | Transducer Techniques | 2 |
 | Omega Engineering | 2 |
 | Labconco or distributor (quote) | 2 |
 | Uline | 2 |
+| WITT Gas Controls (US) | 1 |
+| Chemglass | 1 |
+| Sigma-Aldrich | 1 |
+| Generant (via Global Test Supply) | 1 |
 | Automation Distribution (Robotiq distributor) | 1 |
 | quartz fabricator (to quote) | 1 |
 | Waveshare | 1 |
 | Wolf Automation | 1 |
-| Kele | 1 |
 | Matheson (online store) | 1 |
 | Airgas (gas supplier fits the valve and RFO) | 1 |
 | laboratory-equipment.com (Labconco reseller) | 1 |
@@ -91,11 +96,11 @@ Checked 2026-12-15. 613 lines, 41 vendors.
 | Macurco | 1 |
 | MiR distributor | 1 |
 
-Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF11 24 VDC power supply for the safety circuit (TRC Electronics, up to 119 d); SF27 Hydrogen generator (option C) (, up to 112 d); MC15 Spare heater thermocouple (G11a) (HeatWave Labs, up to 98 d); GC23 Stepper controller for the transfer arms (option C) (Kurt J. Lesker, up to 98 d); GC22 Transfer arm, magnetically coupled linear-rotary, 18 in. stroke (option C, y arm) (Kurt J. Lesker, up to 98 d); GC13 Motor drive for a transfer arm (option C) (Kurt J. Lesker, up to 98 d); GC12 Transfer arm, magnetically coupled linear-rotary, 36 in. stroke (option C, x arm) (Kurt J. Lesker, up to 98 d); GB19 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (option B: top stage) (DigiKey, up to 98 d); GB04 Fish-spine beads, 101471-01 (option B: top stage) (HeatWave Labs, up to 98 d); GB03 Inline power connection, 101470-03 (option B: top stage) (HeatWave Labs, up to 98 d); GB02 Heater thermocouple, Type K, 101689-01 (option B: top stage) (HeatWave Labs, up to 98 d); GB01 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (option B: top stage) (HeatWave Labs, up to 98 d); G84 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (DigiKey, up to 98 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); EL55 Heat-shrink wire marker cartridge, 0.125 in., white, 7 ft (DigiKey, up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); SF21 Handheld combustible gas leak detector (DigiKey, up to 84 d); GC17 Quartz sled with alumina post (option C) (to-source (custom quartz shop), up to 84 d); GC03 Custom fused-quartz tube, 50/44 mm with a fused-in 50 mm square window section (option C) (to-source (custom quartz shop), up to 84 d); E803 Emergency stop (Wolf Automation, up to 81 d); TL9 Wire-marker printer (tools.csv TL-35) (DigiKey, up to 70 d); TL11 Crimper for insulated ring and fork terminals, 26-10 AWG (tools.csv TL-30) (DigiKey, up to 70 d); SB17 E-beam power supply, solid state, 6 kW, 0 to -10 kV, 50 A filament option (Telemark ST-6) (Telemark, up to 70 d); R15 Overview camera: Raspberry Pi Camera Module 3 Wide (DigiKey, up to 70 d); LL4 OPTION (tidy room): hood base cabinet, 48 in., Labconco Protector standard storage (Labconco distributor (to quote), up to 70 d); LL3 OPTION (tidy room): bench-top fume hood, 4 ft, Labconco Protector XStream (Fisher Scientific, up to 70 d); GC02 Viewing-slot modification of the growth furnace (option C) (MTI Corporation, up to 70 d); XS2 Qualified-person review of furnace and gas train (, up to 60 d); XS1 Field evaluation of the finished instrument (, up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d); R17 Camera computer: Raspberry Pi 5, 4 GB (one per camera unit) (DigiKey, up to 60 d); R14 OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) (Automation Distribution (Robotiq distributor), up to 60 d); C23 Dew point sensor for the growth-gas feed (, up to 60 d)
+Long lead (over 56 days): M90 Commercial nanoindenter for at-line tests (fallback) (KLA, up to 180 d); SF20 Enclosure door safety switch (DigiKey, up to 161 d); M91 Commercial DMA for foil bending and cyclic tests (option) (TA Instruments, up to 150 d); R1 Mobile cobot: UR12e-1300 arm on a MiR250 base (MiR MC250 package) (MiR / Universal Robots authorized distributor (to quote), up to 120 d); C22a Raman laser, 532 nm, 50 mW, fiber-coupled (Wasatch Photonics, up to 120 d); C22 Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) (Wasatch Photonics, up to 120 d); C20 Hang-down recording microbalance head (OPT-2 option) (CI Precision, up to 120 d); SF11 24 VDC power supply for the safety circuit (TRC Electronics, up to 119 d); SF27 Hydrogen generator (option C) (, up to 112 d); MC15 Spare heater thermocouple (G11a) (HeatWave Labs, up to 98 d); GC23 Stepper controller for the transfer arms (option C) (Kurt J. Lesker, up to 98 d); GC22 Transfer arm, magnetically coupled linear-rotary, 18 in. stroke (option C, y arm) (Kurt J. Lesker, up to 98 d); GC13 Motor drive for a transfer arm (option C) (Kurt J. Lesker, up to 98 d); GC12 Transfer arm, magnetically coupled linear-rotary, 36 in. stroke (option C, x arm) (Kurt J. Lesker, up to 98 d); GB19 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (option B: top stage) (DigiKey, up to 98 d); GB04 Fish-spine beads, 101471-01 (option B: top stage) (HeatWave Labs, up to 98 d); GB03 Inline power connection, 101470-03 (option B: top stage) (HeatWave Labs, up to 98 d); GB02 Heater thermocouple, Type K, 101689-01 (option B: top stage) (HeatWave Labs, up to 98 d); GB01 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (option B: top stage) (HeatWave Labs, up to 98 d); G84 Heater power supply, programmable DC, 20 V 10 A (TDK-Lambda Z20-10-U) (DigiKey, up to 98 d); G11c Fish-spine beads, 101471-01 (HeatWave Labs, up to 98 d); G11b Inline power connection, 101470-03 (HeatWave Labs, up to 98 d); G11a Heater thermocouple, Type K, 101689-01 (HeatWave Labs, up to 98 d); G11 Substrate heater, 1 in. button, 1.00 in. stem (102746-01) (HeatWave Labs, up to 98 d); XR1 Integration, commissioning and training by the distributor or integrator (MiR / Universal Robots authorized distributor (to quote), up to 90 d); R1b OPTION (build-up): MiR250 autonomous mobile robot (MiR authorized distributor, up to 90 d); R11 MiR Charge 48V automatic charging station (MiR / Universal Robots authorized distributor (to quote), up to 90 d); EL55 Heat-shrink wire marker cartridge, 0.125 in., white, 7 ft (DigiKey, up to 90 d); C22b Raman probe, 532 nm, with long-working-distance lens barrel (Ocean Optics, up to 90 d); SF21 Handheld combustible gas leak detector (DigiKey, up to 84 d); GC17 Quartz sled with alumina post (option C) (to-source (custom quartz shop), up to 84 d); GC03 Custom fused-quartz tube, 50/44 mm with a fused-in 50 mm square window section (option C) (to-source (custom quartz shop), up to 84 d); E803 Emergency stop (Wolf Automation, up to 81 d); GE10 Relief valves RV-1a and RV-1b, 0.5 psig, in-line (Generant (via Global Test Supply), up to 77 d); TL9 Wire-marker printer (tools.csv TL-35) (DigiKey, up to 70 d); TL11 Crimper for insulated ring and fork terminals, 26-10 AWG (tools.csv TL-30) (DigiKey, up to 70 d); SB17 E-beam power supply, solid state, 6 kW, 0 to -10 kV, 50 A filament option (Telemark ST-6) (Telemark, up to 70 d); R15 Overview camera: Raspberry Pi Camera Module 3 Wide (DigiKey, up to 70 d); LL4 OPTION (tidy room): hood base cabinet, 48 in., Labconco Protector standard storage (Labconco distributor (to quote), up to 70 d); LL3 OPTION (tidy room): bench-top fume hood, 4 ft, Labconco Protector XStream (Fisher Scientific, up to 70 d); GC02 Viewing-slot modification of the growth furnace (option C) (MTI Corporation, up to 70 d); XS2 Qualified-person review of furnace and gas train (, up to 60 d); XS1 Field evaluation of the finished instrument (, up to 60 d); R1a OPTION (build-up or fixed arm): UR12e-1300 arm with CB7 controller and TP7 pendant (Universal Robots authorized distributor, up to 60 d); R17 Camera computer: Raspberry Pi 5, 4 GB (one per camera unit) (DigiKey, up to 60 d); R14 OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) (Automation Distribution (Robotiq distributor), up to 60 d); C23 Dew point sensor for the growth-gas feed (, up to 60 d)
 
-Price basis: fetched 385, estimate 163, search-snippet 34, quote-placeholder 17, agent-sourced 7, (none) 4
+Price basis: fetched 401, estimate 179, search-snippet 37, quote-placeholder 17, agent-sourced 7, (none) 4
 
-Status: candidate 508, to-source 77, quote-draft 25
+Status: candidate 539, to-source 80, quote-draft 26
 
 ## Errors
 
@@ -159,45 +164,46 @@ none
 - line 188 (GB15): link does not contain the part number 111307; check it is the exact part
 - line 189 (GB16): link does not contain the part number 111301; check it is the exact part
 - line 190 (GB17): link does not contain the part number 111321; check it is the exact part
-- line 195 (C1): link does not contain the part number 62-932; check it is the exact part
-- line 197 (C3): link does not contain the part number 73-830; check it is the exact part
-- line 198 (C4): link does not contain the part number 66-855; check it is the exact part
-- line 200 (C6): link does not contain the part number 65-205; check it is the exact part
-- line 203 (C9): link does not contain the part number 63-442; check it is the exact part
-- line 206 (C12): link does not contain the part number MC-500SCCM-D-DB9M kit; check it is the exact part
-- line 222 (C22): link does not contain the part number WP-532X-F13-C-IC; check it is the exact part
-- line 223 (C22a): link does not contain the part number WP-532-SOL-50; check it is the exact part
-- line 224 (C22b): link does not contain the part number ORP-532-B; ORP-LWD-47; check it is the exact part
-- line 244 (M09): link does not contain the part number 63-729; check it is the exact part
-- line 260 (M23b): link does not contain the part number 100330; check it is the exact part
-- line 261 (M23c): link does not contain the part number 101040; check it is the exact part
-- line 303 (R1): price is a placeholder, not a received quote
-- line 335 (R13): link does not contain the part number WM1-P-01-01-UR2; check it is the exact part
-- line 336 (R14): link does not contain the part number SOL-SDS-ES-D1F3-P; check it is the exact part
-- line 340 (R16a): link does not contain the part number SC0123; check it is the exact part
-- line 350 (E803): link does not contain the part number XW1E-BV402M-R; check it is the exact part
-- line 382 (SF4): link does not contain the part number XW1E-BV402M-R; check it is the exact part
-- line 400 (SF22): link does not contain the part number 1179F; check it is the exact part
-- line 406 (SF28): link does not contain the part number 3887320; check it is the exact part
-- line 414 (SF34): link does not contain the part number 3924401; check it is the exact part
-- line 420 (MTR1): link does not contain the part number FS-8; check it is the exact part
-- line 420 (MTR1): price is a placeholder, not a received quote
-- line 430 (MTR11): link does not contain the part number SC0123; check it is the exact part
-- line 437 (MTR18): link does not contain the part number FS-RT300; check it is the exact part
-- line 443 (SB01): no lead time
-- line 444 (SB02): link does not contain the part number FN-CA13D080; check it is the exact part
-- line 458 (SB16): link does not contain the part number 244-28 (assembly 244-9928-1); check it is the exact part
-- line 459 (SB17): link does not contain the part number 107-9961-1; check it is the exact part
-- line 460 (SB18): link does not contain the part number Digital Sweep (chassis 135-0600-1); check it is the exact part
-- line 460 (SB18): no lead time
-- line 461 (SB19): link does not contain the part number 275-0703-3; check it is the exact part
-- line 462 (SB20): link does not contain the part number 275-0212-2; check it is the exact part
-- line 463 (SB21): link does not contain the part number 271-0831-3; check it is the exact part
-- line 464 (SB22): link does not contain the part number indexer per quote (Model 396/398/399/391 family); check it is the exact part
-- line 464 (SB22): no lead time
-- line 465 (SB23): link does not contain the part number 102110.31; check it is the exact part
-- line 473 (SB32): no lead time
-- line 496 (SB55): link does not contain the part number W100S-1; check it is the exact part
-- line 497 (SB56): link does not contain the part number 54351; 54359; 54361; check it is the exact part
-- line 599 (MC15): link does not contain the part number 101689-01; check it is the exact part
-- 41 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Film Sense, Gaertner Scientific, Kele, Labconco or distributor (quote), MTI Corporation, Macurco, Matheson (online store), MiR distributor, Omega Engineering, Thermo Fisher Scientific, Transducer Techniques, Uline, Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)
+- line 199 (GE05): link does not contain the part number 143-149; check it is the exact part
+- line 230 (C1): link does not contain the part number 62-932; check it is the exact part
+- line 232 (C3): link does not contain the part number 73-830; check it is the exact part
+- line 233 (C4): link does not contain the part number 66-855; check it is the exact part
+- line 235 (C6): link does not contain the part number 65-205; check it is the exact part
+- line 238 (C9): link does not contain the part number 63-442; check it is the exact part
+- line 241 (C12): link does not contain the part number MC-500SCCM-D-DB9M kit; check it is the exact part
+- line 257 (C22): link does not contain the part number WP-532X-F13-C-IC; check it is the exact part
+- line 258 (C22a): link does not contain the part number WP-532-SOL-50; check it is the exact part
+- line 259 (C22b): link does not contain the part number ORP-532-B; ORP-LWD-47; check it is the exact part
+- line 279 (M09): link does not contain the part number 63-729; check it is the exact part
+- line 295 (M23b): link does not contain the part number 100330; check it is the exact part
+- line 296 (M23c): link does not contain the part number 101040; check it is the exact part
+- line 338 (R1): price is a placeholder, not a received quote
+- line 370 (R13): link does not contain the part number WM1-P-01-01-UR2; check it is the exact part
+- line 371 (R14): link does not contain the part number SOL-SDS-ES-D1F3-P; check it is the exact part
+- line 375 (R16a): link does not contain the part number SC0123; check it is the exact part
+- line 385 (E803): link does not contain the part number XW1E-BV402M-R; check it is the exact part
+- line 417 (SF4): link does not contain the part number XW1E-BV402M-R; check it is the exact part
+- line 435 (SF22): link does not contain the part number 1179F; check it is the exact part
+- line 441 (SF28): link does not contain the part number 3887320; check it is the exact part
+- line 449 (SF34): link does not contain the part number 3924401; check it is the exact part
+- line 455 (MTR1): link does not contain the part number FS-8; check it is the exact part
+- line 455 (MTR1): price is a placeholder, not a received quote
+- line 465 (MTR11): link does not contain the part number SC0123; check it is the exact part
+- line 472 (MTR18): link does not contain the part number FS-RT300; check it is the exact part
+- line 478 (SB01): no lead time
+- line 479 (SB02): link does not contain the part number FN-CA13D080; check it is the exact part
+- line 493 (SB16): link does not contain the part number 244-28 (assembly 244-9928-1); check it is the exact part
+- line 494 (SB17): link does not contain the part number 107-9961-1; check it is the exact part
+- line 495 (SB18): link does not contain the part number Digital Sweep (chassis 135-0600-1); check it is the exact part
+- line 495 (SB18): no lead time
+- line 496 (SB19): link does not contain the part number 275-0703-3; check it is the exact part
+- line 497 (SB20): link does not contain the part number 275-0212-2; check it is the exact part
+- line 498 (SB21): link does not contain the part number 271-0831-3; check it is the exact part
+- line 499 (SB22): link does not contain the part number indexer per quote (Model 396/398/399/391 family); check it is the exact part
+- line 499 (SB22): no lead time
+- line 500 (SB23): link does not contain the part number 102110.31; check it is the exact part
+- line 508 (SB32): no lead time
+- line 531 (SB55): link does not contain the part number W100S-1; check it is the exact part
+- line 532 (SB56): link does not contain the part number 54351; 54359; 54361; check it is the exact part
+- line 634 (MC15): link does not contain the part number 101689-01; check it is the exact part
+- 46 vendors; with 1-2 lines (consolidation candidates): ADI Global Distribution, Airgas (gas supplier fits the valve and RFO), Automation Distribution (Robotiq distributor), Chemglass, Film Sense, Gaertner Scientific, Generant (via Global Test Supply), Kele, Labconco or distributor (quote), MTI Corporation, Macurco, Matheson (online store), MiR distributor, Omega Engineering, Sigma-Aldrich, Thermo Fisher Scientific, Transducer Techniques, Uline, WITT Gas Controls (US), Waveshare, Wolf Automation, laboratory-equipment.com (Labconco reseller), quartz fabricator (to quote), send-out lab (University at Albany ion beam lab or Measurlabs)

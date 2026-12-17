@@ -34,6 +34,7 @@ so the software model, its tests and this wiring describe one thing. Inputs read
 | `watchdog_ok` | I/O node heartbeat from the supervisor | permissive | F06 WATCHDOG |
 | `supply_ok` *(new)* | low-pressure switches on hydrogen and ethylene delivery (SF17) | latching trip | none yet |
 | `purge_supply_ok` *(new)* | low-pressure switch on the inert purge supply (SF17) | latching trip | none yet |
+| `tube_pressure_ok` *(new, issue 84)* | pressure switch PS-1 on the exhaust cross, 4.5 kPa gauge (Dwyer 1950-20-2F, gas ends GE15): both tube outlets blocked | latching trip; also closes the purge stop valve V6 while tripped (note 7) | F24 TUBE_PRESSURE_TRIP |
 | `doors_closed` *(new)* | enclosure door switches (SF20) | trip while flammable gas flows; permissive otherwise | none yet |
 | `cooling_ok` *(new)* | water flow or fan switch on each cooled seal, window or sensor (growth task's hardware) | latching trip (heat only) | none yet |
 | `o2_room_ok` *(new)* | room O2 monitor at 19.5 % (SF16) | alarm and trip | none yet |
@@ -58,6 +59,7 @@ needs it, but losing it does not latch a trip). Blank: no effect.
 | `overtemp_ok` | X close | X open | opens | | | red | yes |
 | `supply_ok` | X close | X open | opens | | | red | yes |
 | `purge_supply_ok` | X close | X open | (lost) | | | red | yes |
+| `tube_pressure_ok` (PS-1, 4.5 kPa) | X close | X open | X close through V6 while tripped (note 7) | | | red | yes |
 | `doors_closed` | X close if open while flammable gas flows | P | | X close | P | yellow | yes, while flammable gas flows |
 | `cooling_ok` | | X open | | | | red | yes |
 | `o2_room_ok` | X close | X open | X close (stop adding inert gas) | | protective stop | horn at the door | yes |
@@ -93,6 +95,13 @@ Notes on the matrix:
 6. **Response time.** From any trip input to the flammable valves closed in 1 s or less (REQ-903).
    SF1's response time and the valves' closing time are both datasheet values to confirm on the
    bench (POC-902).
+7. **Tube pressure switch (issue 84).** PS-1 trips only when the bubbler path and the relief RV-1 (two valves) are
+   both blocked: with one outlet blocked, the purge vents through the other below PS-1's set
+   (design/growth/gas-ends/out/sizing.md S2 to S4). It is the second exception to purge-on-failure,
+   through the same V6 as the O2 row, because feeding a tube whose outlets are both blocked takes it
+   toward its 3 psig rating. It is not latched for the purge: when the pressure falls below the
+   switch's reset the purge opens again, so a still-blocked tube is held near 4.5 kPa while it cools.
+   The chain itself stays latched until a person resets it. EHS to confirm.
 
 ## Not in the hardwired chain (software only, by design)
 

@@ -1,0 +1,36 @@
+To: WITT Gas Controls (US), sales and technical support (address from the website)
+Subject: 85-10 ES without non-return valve (143-149) on a tube-furnace exhaust: pressure drop and fit
+
+Hello,
+
+We're preparing a National Science Foundation instrumentation proposal at Brigham Young University.
+The automated instrument it describes grows carbon nanotubes in a quartz tube furnace at 750 C, in
+hydrogen and ethylene with argon, near atmospheric pressure (0.86 bar absolute at BYU's altitude).
+The tube's exhaust leaves through a particle trap, a check valve and an oil bubbler to the lab
+exhaust. We'd like a flashback arrestor between the trap and the bubbler, so that a flame at the
+exhaust's open end cannot travel back to the oil or the tube. Total flow is 1 to 1.7 slpm in normal
+use, up to about 6 slpm in a fault, and the pressure available for the whole exhaust path is a few
+mbar. We picked the 85-10 ES without non-return valve, order no. 143-149 (1/4 in. NPT female), from
+your data sheet's note that models without the non-return valve suit low working pressures.
+
+Could you tell us:
+
+1. Is 143-149 the right model for this use (end of line, exhaust side, hydrogen and ethylene mixed
+   with argon, a few mbar above atmosphere), or is there a better one (for example the RF85-10N/H-ES,
+   143-077)? Does the "without NV" version keep the temperature cut-off?
+2. Its pressure drop at 1, 2, 6 and 50 slpm of hydrogen, ethylene and argon near atmospheric
+   pressure. We read about 50 mbar at 0.8 Nm3/h of air from the data sheet's chart and scaled it;
+   a measured number at low flow would replace our estimate.
+3. Any orientation, mounting or upstream filter requirements, and how often it should be inspected
+   or replaced when the gas carries traces of soot and tar (the trap removes most).
+4. A budgetary price for one, the lead time, and the US distributor that would supply it.
+5. Whether a STEP model or dimensioned drawing is available.
+
+This is an early technical inquiry for a grant proposal, not a purchase order, and makes no
+commitment to buy. A reply by December 22 would let us use it in the proposal; anything by
+January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

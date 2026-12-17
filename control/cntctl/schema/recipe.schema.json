@@ -68,6 +68,7 @@
         {"if": {"properties": {"kind": {"enum": ["reduce", "grow"]}}},
          "then": {"required": ["duration_min", "gases"], "additionalProperties": false,
                   "properties": {"kind": true, "duration_min": {"type": "number"}, "gases": {"$ref": "#/$defs/gases"},
+                                 "water_ppm": {"type": "number", "minimum": 0},
                                  "adjustable": {"type": "object", "additionalProperties": false,
                                                 "properties": {"c2h4_sccm": {"$ref": "#/$defs/range"},
                                                                "h2_sccm": {"$ref": "#/$defs/range"},
