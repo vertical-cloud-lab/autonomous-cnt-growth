@@ -1,0 +1,197 @@
+# The CNT twin's grid in compute slices on plain GitHub-hosted runners. No Claude, no secrets beyond GITHUB_TOKEN.
+# Everything it runs is simulated. Ported from byu-vcl's vertical-lab/ci/twin-slices.yml (round 6).
+#
+# To install: move this file to .github/workflows/twin-slices.yml (the Claude app can't write there).
+#
+# A plan (twin/out/bench/plans/<plan>.json, made by `python -m twin.bench plan EXPERIMENT ... --name NAME`) lists
+# jobs, each a list of run ids sized by longest-processing-time first to fit about 5.2 hours on 4 workers. Each
+# dispatch is one wave: every job that still has runs without a row gets one runner, which
+#   1. checks out the branch and checks that its code is the code the plan was made for (twin_slices.py check-tree),
+#   2. installs the pinned packages (Python 3.14.4, torch 2.15.0 CPU, twin/requirements.txt),
+#   3. reruns the committed GP rows (python -m twin.gpcheck: the kernel probe and three short GP campaigns) and
+#      stops on any difference before it makes a row (exit 1 accepted only under byu-vcl's rule: torch's BLAS or math
+#      probe groups alone differ and every run matches),
+#   4. runs its slice, `python -m twin.bench ids <its run ids> --slice <plan>-<job> --workers 4 --hours 5.2`: runs
+#      not started by 5.2 hours are left for the next wave (rows are atomic),
+#   5. uploads its rows, GP check and manifest (`rows-<plan>-<job>`).
+# A last job downloads every job's rows, merges them into twin/out/bench/runs/<experiment>.slice-<plan>-<job>.jsonl
+# (one row per run id), commits them to the branch in one push, and lists the runs left
+# (twin/out/bench/slices/<plan>/status.md and the run's summary). Dispatch again until nothing is left.
+#
+# Runs longer than a job's hours are not in a GitHub plan (the plan's `too_long`); twin/orc/ runs them on ORC.
+
+name: CNT twin slices
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to run and to commit the rows to (its code must be the plan's)"
+        required: true
+        default: claude/twin-repro
+      plan:
+        description: "Plan file, relative to the repository's root"
+        required: true
+        default: twin/out/bench/plans/full-gh.json
+      max_parallel:
+        description: "Most jobs at once (empty: all of them)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: twin-slices-${{ inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.14.4"
+  # The portable pin (twin/repro.py): AVX2 kernels everywhere, numpy capped at AVX2, MKL's CPU-independent branch,
+  # OpenBLAS's blocking fixed, one thread. GitHub's runners are AMD EPYC 7763, 9V45 or 9V74, or Intel Xeon.
+  TWIN_PIN: portable
+  PYTHONHASHSEED: "0"
+  PIP_TIMEOUT: "600"
+  PIP_RETRIES: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      name: ${{ steps.plan.outputs.name }}
+    env:
+      PLAN: ${{ inputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: The jobs with runs left
+        id: plan
+        run: |
+          python twin/ci/twin_slices.py check-tree "$PLAN"
+          name=$(python -c 'import json, sys, pathlib; p = pathlib.Path(sys.argv[1]); print(json.loads(p.read_text()).get("name") or p.stem)' "$PLAN")
+          jobs=$(python twin/ci/twin_slices.py jobs "$PLAN")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "Plan \`$name\`: jobs with runs left: $jobs" >> "$GITHUB_STEP_SUMMARY"
+
+  slice:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    # 6 h is a hosted job's limit: set-up and the GP check (about 5 min), 5.2 h of runs, a last run's finish, uploads
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max_parallel != '' && fromJSON(inputs.max_parallel) || 256 }}
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      PLAN: ${{ inputs.plan }}
+      NAME: ${{ needs.plan.outputs.name }}
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: twin/requirements.txt
+      - name: The pinned environment
+        run: |
+          python twin/ci/twin_slices.py check-tree "$PLAN"
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          grep -v '^torch==' twin/requirements.txt > "$RUNNER_TEMP/req.txt"
+          pip install -r "$RUNNER_TEMP/req.txt"
+          nproc
+          grep -m1 "model name" /proc/cpuinfo
+      - name: Rerun the committed GP rows (stop on any difference)
+        run: |
+          mkdir -p "twin/out/bench/slices/$NAME/job-$JOB"
+          python twin/ci/twin_slices.py done-ids > "$RUNNER_TEMP/done_before.txt"
+          set +e
+          TWIN_WORKERS=3 python -m twin.gpcheck --out "twin/out/bench/slices/$NAME/job-$JOB/gpcheck.json"
+          rc=$?
+          set -e
+          if [ "$rc" -eq 1 ] && python -m twin.gpcheck accept "twin/out/bench/slices/$NAME/job-$JOB/gpcheck.json"; then
+            rc=0
+          fi
+          exit "$rc"
+      - name: The slice (python -m twin.bench ids ... --hours 5.2)
+        id: slice
+        timeout-minutes: 335
+        run: |
+          python twin/ci/twin_slices.py ids "$PLAN" "$JOB" > "$RUNNER_TEMP/ids.txt"
+          set +e
+          python -m twin.bench ids "$RUNNER_TEMP/ids.txt" --slice "$NAME-$JOB" --workers 4 --hours 5.2 2>&1 \
+            | grep -v -E "FutureWarning|warnings.warn" | tee "twin/out/bench/slices/$NAME/job-$JOB/ids.log"
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: What became of each run
+        if: always()
+        run: |
+          python twin/ci/twin_slices.py manifest "$PLAN" "$JOB" "twin/out/bench/slices/$NAME/job-$JOB/ids.log" \
+            "$RUNNER_TEMP/stage" "$RUNNER_TEMP/done_before.txt"
+      - name: Upload rows, the GP check and the manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rows-${{ needs.plan.outputs.name }}-${{ matrix.job }}
+          path: ${{ runner.temp }}/stage/
+          if-no-files-found: warn
+          retention-days: 90
+          overwrite: true
+      - name: Fail if a run raised
+        if: steps.slice.outputs.exit != '' && steps.slice.outputs.exit != '0'
+        run: |
+          echo "twin.bench ids exited ${{ steps.slice.outputs.exit }}: a run raised (runs/*.slice-$NAME-$JOB.errors.jsonl)"
+          exit 1
+
+  fold:
+    needs: [plan, slice]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAN: ${{ inputs.plan }}
+      NAME: ${{ needs.plan.outputs.name }}
+      BRANCH: ${{ inputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: rows-${{ needs.plan.outputs.name }}-*
+          path: ${{ runner.temp }}/rows
+      - name: Fold the rows in, commit them in one push, list the runs left
+        run: |
+          python twin/ci/twin_slices.py fold "$RUNNER_TEMP/rows" "$PLAN" "workflow run $GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+          git add -f twin/out/bench/runs/*.slice-"$NAME"-*.jsonl twin/out/bench/slices/"$NAME"
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -q -m "CNT twin slices ($NAME): rows of workflow run $GITHUB_RUN_ID" \
+            -m "Made by twin/ci/twin-slices.yml, run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Everything is simulated."
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep $((i * 10))
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "could not push to $BRANCH"
+          exit 1

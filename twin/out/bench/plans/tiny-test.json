@@ -1,0 +1,36 @@
+{
+ "name": "tiny-test",
+ "experiments": [
+  "tiny"
+ ],
+ "n_runs": 4,
+ "est_core_h": 4.0,
+ "workers": 2,
+ "hours": 0.2,
+ "code_tree": "23abed28147f3207",
+ "commit": "d54db55f998f17fbc14a0555f55b8b39bffbd824",
+ "made_utc": "2026-12-12T23:05:58Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 2.0,
+   "est_wall_h": 1.0,
+   "max_row_h": 1.0,
+   "runs": [
+    "c70_sobol_s0_60r",
+    "c70_sobol_s1_60r"
+   ]
+  },
+  {
+   "job": 1,
+   "est_core_h": 2.0,
+   "est_wall_h": 1.0,
+   "max_row_h": 1.0,
+   "runs": [
+    "c70_qnipv_s0_60r",
+    "c70_qnipv_s1_60r"
+   ]
+  }
+ ]
+}

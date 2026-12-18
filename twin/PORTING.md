@@ -163,6 +163,33 @@ long-horizon sparse-GP arms (`simulation/campaign/engine.py`) behind the same in
 - *Powder reuse, process-setting carry-over and the downstream-step bookkeeping* (`Base.advance`): no counterpart;
   the facility (child 1) owns what happens to a coupon after growth.
 
+## Reproducibility, benchmarks and scale-out (child 5: `twin/seeding.py`, `twin/repro.py`, `twin/bench.py`, `twin/gpcheck.py`, `twin/sizing.py`, `twin/ci/`, `twin/orc/`)
+
+**Ported:**
+
+| byu-vcl | Here | Change |
+|---|---|---|
+| `vertical-lab/twin/seeding.py` | `twin/seeding.py` | the streams of INTERFACES section 6 (`np.random.default_rng([master, stream])`, ids 1 to 8); a seed record built once per row that refuses to reseed (no seed switches mid-replay); per-fit torch seeds drawn in order from the torch stream, each fit inside `torch.random.fork_rng`; DAL 275's common seed designs become `cnt7` (two baselines, three literature recipes, two IMSE picks) instead of alloys |
+| `vertical-lab/twin/repro.py` | `twin/repro.py` | round 6's portable pin as the default (AVX2 kernels, MKL CBWR COMPATIBLE, one thread, `PYTHONHASHSEED=0`, applied by re-exec); the environment fingerprint and lock; a code-tree hash over `twin/` and `simulation/campaign/` code (outputs, docs, tests and tooling excluded, so committing rows or a plan doesn't change it); rows hashed over their stable fields; `row RUN_ID` reruns a row and compares it bit for bit |
+| `bench6.py` | `twin/bench.py` | two engines: the campaign run's (`simulation/campaign/`, wrapped without editing it: fits in `fork_rng`, checkpoint times, a hash of every fit's hyperparameters, a jitter retry only when a factorization fails) and the twin's (child 1's facility, child 4's policies, child 2's truth with its oracle's true maxima, and one exact-GP scorer for every arm's dataset); rows are atomic JSON lines with seeds, environment, code, CPU seconds, peak memory and per-decision cost; experiments; plans packed longest first |
+| `gpcheck6.py` | `twin/gpcheck.py` | the same acceptance rule (only `torch_blas` and `torch_math` may differ, every short GP campaign must match); probes of numpy, scipy, torch, a GP fit and the virtual lab |
+| `vertical-lab/ci/twin_slices.py`, `.github/workflows/twin-slices.yml` | `twin/ci/` | standard library only; `check-tree`, `manifest` and an idempotent `fold`. The workflow is written to `twin/ci/twin-slices.yml` for Sterling to move to `.github/workflows/` (the App can't edit workflows) |
+| `hpc/byu_rc/orc.sh` (its twin path), `twin_orc.py`, `twin_slices.sbatch` | `twin/orc/` | CLAUDE.md's layout (a session folder `~/cnt_hpc/runs/<thread>-<run id>` with its own worktree, one worktree per job), `PROVENANCE.json` per job, `MANIFEST.csv`, a scrub of home paths, the username, the numeric user id and host names, then pack, fetch and fold over the open connection |
+
+**Left out, and why:**
+
+- *Checkpoints inside a row and resuming from them:* a twin row is seconds to an hour at one year, and atomic rows
+  with an idempotent fold keep the bookkeeping simple: a job that hits its limit is submitted again and only its
+  unfinished rows rerun. Worth adding if the decade rows of the exact-GP arms are kept (`twin/out/bench/sizing.md`).
+- *Per-row event logs:* rows carry the per-decision cost curve and every seed; child 1's `twin/records.py` writes
+  the event logs when a case asks for them.
+- *The pin comparison rounds (AVX-512 against AVX2, rounds 2 to 5) and their tables:* only round 6's conclusion,
+  the portable pin, is kept; the other pins stay selectable (`TWIN_PIN`).
+- *The alloy rounds' experiments and CALPHAD seeding:* no counterpart in CNT growth; the literature recipes and
+  IMSE picks of `cnt7` take the place of DAL 275's Thermo-Calc candidates.
+- *The GPU job of byu-vcl's ORC path:* no arm here benefits (small dense algebra, one thread a row, and the
+  bit-for-bit replay holds under the CPU pin); see `twin/sizing.py`.
+
 ## Comparison and presentation (child 6: `twin/report/`)
 
 **Ported, with the rules kept:**
