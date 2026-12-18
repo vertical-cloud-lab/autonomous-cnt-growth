@@ -1,0 +1,10 @@
+list,job_id,tasks,time,mem,submitted_utc
+prep,16501812,2,8:00:00,32G,2026-12-18T04:10:36Z
+steady,16501813,6,4:00:00,24G,2026-12-18T04:10:36Z
+transient,16501814,20,12:00:00,24G,2026-12-18T04:10:36Z
+checks,16501815,6,16:00:00,32G,2026-12-18T04:10:36Z
+prep-rerun,16502532,1,8:00:00,32G,2026-12-18T04:33:09Z
+steady,16502533,6,4:00:00,24G,2026-12-18T04:33:09Z
+transient,16502534,20,12:00:00,24G,2026-12-18T04:33:09Z
+checks,16502535,6,16:00:00,32G,2026-12-18T04:33:09Z
+transient (dependency cleared at 06:13:41Z: its start states; steady rows 0-3; had finished OK; the medium steady row 4 feeds only a check),16502534,20,12:00:00,24G,2026-12-18T04:33:09Z
