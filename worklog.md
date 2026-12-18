@@ -136,6 +136,71 @@ release notes).
 - **Time:** agent about 5 h, 22:38 to about 03:40 UTC. Runner CPU: about 5 CPU-hours of stand-in campaigns, 2.5 of
   twin-engine rows, 1 of furnace ceilings and 1 of diagnostics and what-ifs. Person hands-on 0 h.
 
+## 2026-12-12: Twin child 1 of 6, the facility and discrete-event engine, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035371921))
+
+- **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72) (a hand-off from
+  the super-Claude workflow, approved by Sterling). The brief:
+  - `twin/INTERFACES.md`, which the five sibling runs pin to;
+  - a discrete-event CNT lab (`twin/facility.py`, `twin/campaign.py`) with stations, the robot, BYU's staffed
+    calendar, faults and maintenance, a ready day between days 60 and 100, decision windows and per-event
+    consumption records;
+  - a smoke test, a throughput report with a figure, and a `twin/PORTING.md` section.
+- **Changed:** branch `claude/twin-facility`, draft PR 75 into `claude/video-v3`. All in `twin/`:
+  - `INTERFACES.md` v0.2: recipe space, truth and policy calls, fidelities, events, ledger keys, seed record;
+  - `facility.py`, `campaign.py`, `calendar.py`, `stubs.py`, `records.py`, `throughput.py`;
+  - `battery.py`, `figures/make_figures.py` and `tests/test_smoke.py` (6 tests);
+  - `FACILITY.md`, the `PORTING.md` section, and the results in `out/` and `figures/out/`, each with a
+    `MANIFEST.json`.
+  - Every row was rerun from one clean commit, 6b2c45d. The last push is 9565100.
+- **Found:**
+  - **Throughput.** One unattended cell tests about 5,440 forests per operating year (16 seeds, P5 to P95 5,000 to
+    5,710). From day 0 that is 4,262 by year 1, 9,657 by year 2, 25,972 by year 5 and 53,336 by year 10.
+  - **Conventional lab:** 368 tested a year, with child 3's `CONV` values (3 runs a workday, half the forests
+    tested). That makes the cell about 15 times the conventional lab.
+  - **Bottleneck.** The growth cell is busy 74 %, the indenter 16 % and the robot 8 %. Faults waiting for a person
+    cost about 1,100 h a year, the largest loss.
+  - **Agreement with the operations model** (PR 70's `operations/out/summary.json`), twin against ops:
+    - its own case: 5,773 against 5,661;
+    - 24-pocket hotel: 4,412 against 4,576;
+    - weeknights only: 3,513 against 3,685;
+    - staffed hours only: 1,389 against 1,434;
+    - the cell-hour budget also agrees.
+  - **Two cells** need about 144 pockets: with 72 they empty the hotel on weekends and test 10,086 a year; with 144
+    they test 11,039.
+  - **In-line film measurement** costs the cell about 1.6 min a run, about 2 %.
+  - **The approved envelope:** a policy that ignores it falls to about 1,000 a year.
+  - **Gas follows the recipes.** The operations model's hydrogen is the midpoint of a base and a high estimate, so
+    it is about 3 times the twin's for the same recipe.
+  - **Charging never holds the robot up:** the MiR250's lowest charge over a year of its events is 86 % with two
+    cells.
+  - **Reproducible.** The clean rerun matched 204 of 208 earlier rows bit for bit; the other 4 differ only in the year
+    one part is booked. Three `PYTHONHASHSEED` values agree.
+  - **Bugs found and fixed:**
+    - a starved cell waited on a stale event;
+    - forests waiting for the indenter held hotel pockets;
+    - on the evaporator route, cells ignored coated coupons whenever no uncoated request was queued, and batches
+      were about 2 coupons, each with a witness.
+- **Decided (working):**
+  - The conventional lab takes child 3's `CONV` mid values, so the twin has one conventional lab.
+  - The evaporator coats full batches of 7 when the coated stock falls to 2 a cell.
+  - A grow-only request maps between `insitu` and `final`.
+  - `twin/seeding.py` and `twin/requirements.txt` are left to child 5.
+  - No `decisions.csv` rows: these are modeling choices, not instrument decisions.
+- **Unsure / blocked:**
+  - The stub truth's cyclic retention is a placeholder until child 2.
+  - The conventional furnace timing, the weekly indenter session, the 6 min cyclic block, the SEM's 10 min and the
+    `envelope` case's limits are assumptions.
+  - After merging `claude/video-v3`, `check_all.py` fails 11 checks: the trace check and 10 stale manifests outside
+    `twin/`. They are the same 11 that fail on `claude/video-v3` at bbc5de9, so none come from this work. The four
+    `twin/` manifests pass.
+- **Next:**
+  - Rerun the grid with child 2's truth and child 4's policies.
+  - Child 3 regenerates its fixtures from this branch.
+  - Measure coupon films between runs or once a lot.
+  - Optionally, keep asking for in-envelope work while requests wait for a sign-off.
+- **Time:** agent about 1.4 h, 22:38 to 00:00 UTC (reading 0.3, interfaces 0.2, engine and tests 0.5, runs,
+  figures and checks 0.4, docs and provenance 0.2); person hands-on 0.
+
 ## 2026-12-12: twin child 3, supply and economics with costs by category, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035374162))
 
 - **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), twin child 3 of 6, handed off by an approved super-Claude run. Port byu-vcl's

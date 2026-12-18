@@ -1,0 +1,32 @@
+{
+  "generated_utc": "2026-12-12T23:55:54Z",
+  "git_commit": "233874ae1d83f881c87edf73f28ee25c27f35eff",
+  "git_dirty": false,
+  "sources": [
+    "twin/__init__.py",
+    "twin/facility.py",
+    "twin/campaign.py",
+    "twin/stubs.py",
+    "twin/recipe.py",
+    "twin/calendar.py",
+    "simulation/campaign/virtual_lab.py",
+    "operations/model",
+    "operations/data",
+    "twin/battery.py"
+  ],
+  "command": "python -m twin.battery",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "simpy": "4.1.2"
+  },
+  "files": [
+    {
+      "path": "battery.json",
+      "bytes": 744,
+      "sha256": "c7045bd9f1eaa1097a1ff22ca18a592f3338a5097a5a0c4a721f0ce8355c0aa7"
+    }
+  ]
+}

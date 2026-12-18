@@ -1,0 +1,37 @@
+{
+ "title": "Faults left until someone arrives cost the cell 1,100 h a year, against 6,200 h growing",
+ "tag": "SIMULATED, twin facility, proposed case, 16 seeds",
+ "size": "full",
+ "name": "cell_hours",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "twin/out/throughput/summary.json",
+   "what": "16 seeds per case, 5 years, stub policy (random recipes, indentation on every forest)"
+  },
+  {
+   "commit": "file",
+   "path": "twin/facility.py",
+   "what": "the engine; inputs from operations/ on claude/video-v3"
+  }
+ ],
+ "numbers": {
+  "Hotel empty": 34,
+  "Runs lost to faults": 47,
+  "Gas cylinder changes": 58,
+  "Repairs": 85,
+  "Self-tests and leak tests": 143,
+  "Robot transfers": 205,
+  "Planned maintenance": 365,
+  "Waiting for a part": 462,
+  "Fault, waiting for a person": 1106,
+  "Growing (runs)": 6246
+ },
+ "notes": "Mean over 16 seeds of where the proposed cell's hours go, per operating year (after the ready day). Fault calls follow the operations model: a person answers in 10 to 45 min in staffed hours, else on the next morning's round.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "233874a",
+ "checks": "pass"
+}

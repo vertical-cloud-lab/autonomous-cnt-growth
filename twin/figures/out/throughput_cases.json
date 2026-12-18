@@ -1,0 +1,79 @@
+{
+ "title": "One unattended cell tests about 5,400 forests a year, 15 times the conventional lab",
+ "tag": "SIMULATED, twin facility, 16 seeds",
+ "size": "full",
+ "name": "throughput_cases",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "twin/out/throughput/summary.json",
+   "what": "16 seeds per case, 5 years, stub policy (random recipes, indentation on every forest)"
+  },
+  {
+   "commit": "file",
+   "path": "twin/facility.py",
+   "what": "the engine; inputs from operations/ on claude/video-v3"
+  }
+ ],
+ "numbers": {
+  "Conventional lab": {
+   "mean": 368,
+   "p5": 358,
+   "p95": 376
+  },
+  "Most requests signed off": {
+   "mean": 1044,
+   "p5": 992,
+   "p95": 1082
+  },
+  "Staffed hours only": {
+   "mean": 1389,
+   "p5": 1345,
+   "p95": 1441
+  },
+  "Weeknights only": {
+   "mean": 3513,
+   "p5": 3356,
+   "p95": 3639
+  },
+  "24-pocket hotel": {
+   "mean": 4412,
+   "p5": 4167,
+   "p95": 4630
+  },
+  "Proposed": {
+   "mean": 5443,
+   "p5": 5001,
+   "p95": 5713
+  },
+  "Evaporator coupons": {
+   "mean": 5546,
+   "p5": 5195,
+   "p95": 5825
+  },
+  "Two cells, 72 pockets": {
+   "mean": 10086,
+   "p5": 9832,
+   "p95": 10281
+  },
+  "Two cells, 144 pockets": {
+   "mean": 11039,
+   "p5": 10678,
+   "p95": 11334
+  },
+  "ratio_proposed_to_conventional": 14.8,
+  "operations_model": {
+   "mean": 5661,
+   "p5": 4989,
+   "p95": 6110,
+   "src": "operations/out/summary.json on claude/video-v3, 'hotel 72, unattended' (200 simulated years)"
+  }
+ },
+ "notes": "Per operating year: from the ready day (day 60 to 100) to the end of 5 years; dot the mean of 16 seeds, bar P5 to P95. Band: the operations model's P5 to P95 for the same cell and its fixed recipe. Stub policy: random recipes over the whole box, every forest indented. Conventional lab: a person runs a hot-wall furnace in staffed hours (3 runs a workday) and half the forests are indented on a shared instrument (child 3's CONV values; twin/facility.py CONVENTIONAL). 'Most requests signed off': about 70 % of the stub's requests fall outside an illustrative approved envelope and wait for the 8:30 review. The evaporator case with a benchtop SEM on every forest matches the evaporator case and is in summary.json.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "233874a",
+ "checks": "pass"
+}

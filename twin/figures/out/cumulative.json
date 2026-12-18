@@ -1,0 +1,66 @@
+{
+ "title": "In ten years the cell tests about 53,000 forests, the conventional lab about 3,600",
+ "tag": "SIMULATED, twin facility, 16 seeds a lab",
+ "size": "full",
+ "name": "cumulative",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "twin/out/throughput/rows_decade.jsonl",
+   "what": "16 seeds a lab, 10 years, stub policy"
+  }
+ ],
+ "numbers": {
+  "proposed": {
+   "1 y": {
+    "mean": 4262,
+    "p5": 3777,
+    "p95": 4802
+   },
+   "2 y": {
+    "mean": 9657,
+    "p5": 8620,
+    "p95": 10518
+   },
+   "5 y": {
+    "mean": 25972,
+    "p5": 23842,
+    "p95": 27453
+   },
+   "10 y": {
+    "mean": 53336,
+    "p5": 51017,
+    "p95": 54930
+   }
+  },
+  "conventional": {
+   "1 y": {
+    "mean": 282,
+    "p5": 264,
+    "p95": 307
+   },
+   "2 y": {
+    "mean": 655,
+    "p5": 626,
+    "p95": 681
+   },
+   "5 y": {
+    "mean": 1755,
+    "p5": 1713,
+    "p95": 1784
+   },
+   "10 y": {
+    "mean": 3624,
+    "p5": 3566,
+    "p95": 3672
+   }
+  }
+ },
+ "notes": "Cumulative forests tested from day 0 at years 1, 2, 5 and 10; line the mean of 16 seeds, band P5 to P95. Year 1 loses the days before the facility is ready. Conventional lab: child 3's CONV values (3 runs a workday, half the forests indented).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "233874a",
+ "checks": "pass"
+}

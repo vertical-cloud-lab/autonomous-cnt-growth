@@ -1,0 +1,64 @@
+{
+  "generated_utc": "2026-12-12T23:55:54Z",
+  "git_commit": "233874ae1d83f881c87edf73f28ee25c27f35eff",
+  "git_dirty": false,
+  "sources": [
+    "twin/figures/make_figures.py",
+    "twin/out/throughput",
+    "media/figures-v3/style.py"
+  ],
+  "command": "python twin/figures/make_figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 1194,
+      "sha256": "a02e67a32fd5cb5ce6a446830eaa7f5dcfc70322ea674d62994455a49228c40d"
+    },
+    {
+      "path": "cell_hours.json",
+      "bytes": 1149,
+      "sha256": "ba845baef5d1f2c7a355176f70a366b2ac039345fb45b3167d8477e38d1745e5"
+    },
+    {
+      "path": "cell_hours.png",
+      "bytes": 179961,
+      "sha256": "95d32a4611a85107f796af9b88f75a44f0947afdc0fb825c23a39348f76111a8"
+    },
+    {
+      "path": "cumulative.json",
+      "bytes": 1289,
+      "sha256": "31d3a6345db833a059eb602460c565365a61966e1a4b2a62efdf2f2fca8f70e6"
+    },
+    {
+      "path": "cumulative.png",
+      "bytes": 144805,
+      "sha256": "441610eec22f4365cf46b8602d00c3f2f1d7880558ec4a0b045a51917a986907"
+    },
+    {
+      "path": "throughput_cases.json",
+      "bytes": 2265,
+      "sha256": "73283b6c5556304f718129c27c3d71eec8b1b9b07418b4bc433fa8633c41f1a2"
+    },
+    {
+      "path": "throughput_cases.png",
+      "bytes": 181631,
+      "sha256": "9bf259e360acd926c8ce8118bd294f2e7b4b1bbc032716fceee68111dc464c99"
+    },
+    {
+      "path": "utilization.json",
+      "bytes": 1441,
+      "sha256": "1fa143c765d5a21f44b7c5bd958c0809f5006ce0afed34c17fab925cfa92f957"
+    },
+    {
+      "path": "utilization.png",
+      "bytes": 122607,
+      "sha256": "2322be93eb31f2ec95007dc4dfb6d6e498d7176e7aa62019f7d0efe600a88f90"
+    }
+  ]
+}
