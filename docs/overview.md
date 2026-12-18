@@ -210,8 +210,11 @@ foundation model, no "fully autonomous", no cost share) and the seven requiremen
 ## 7. Interfaces still open
 
 The subsystems were designed in parallel against placeholders for each other.
-[`docs/interfaces.md`](interfaces.md) lists 18 items (IF-01 to IF-17, and IF-11b): 3 pass, 2 were
-fixed at integration, and 13 need a decision before design freeze. In short:
+[`docs/interfaces.md`](interfaces.md) lists 26 items (IF-01 to IF-25, and IF-11b): 3 pass, 5 were
+fixed at integration, IF-13 has a proposal, and 17 need a decision before design freeze. They are written
+against today's cell; option C would close IF-04 with its flat windows and has no top port at the growth
+zone, so IF-07's tools would need other routes ([`design/growth/options/`](../design/growth/options/README.md)).
+In short:
 
 1. **One sample carrier** (IF-01): four formats today (growth 44 x 32 x 1.6 mm quartz, robotics
    60 x 30 x 3 mm, mechanical a 25.4 mm disc, in-situ several coupons). Everything else hangs on it.
@@ -224,10 +227,13 @@ fixed at integration, and 13 need a decision before design freeze. In short:
 6. **Interlocks and data** (IF-10, IF-11): six safety inputs missing from the control I/O list, seven
    run-record keys missing from the data format.
 7. **Purge volume, cooling water, gas set** (IF-12, IF-13, IF-14): the purge calculation assumed a
-   smaller volume than the module has, no BOM has a chiller, and burning the O2 mix with H2 needs its
-   own line in the hazard review.
+   smaller volume than the module has, the cell's cooling water now has a proposed chiller and coil
+   (G57, G50; PR 86), and burning the O2 mix with H2 needs its own line in the hazard review.
 8. **Robot's place at the mechanical station** (IF-17, found by the animation's replay): the robot's
    top-down place hits the at-line station's parked punch.
+9. **Not scripted yet** (IF-18 to IF-25): loading the commercial nanoindenter, the furnace lid's sweep,
+   the camera mount, the TMA option, the thermocouple plug, the mass flow controller cable, and option
+   C's exhaust ends and water line (IF-24, IF-25).
 
 ## 7a. Conflicts that need Rob's or Sterling's decision
 
@@ -559,7 +565,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 
 ### Budget and proposal
 
-33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $723,097 to $1,029,612 at baseline and $735,097 to $1,074,612 with in-situ mass (the science case); only the commercial indenter route ($935,097 to $1,564,612) can cross the line. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:91`](../bom/cost.md), [`bom/cost.md:94`](../bom/cost.md)
+33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $835,599 to $1,232,650 at baseline and $847,599 to $1,277,650 with in-situ mass (the science case; roll-up of 2026-12-18); only the commercial indenter route ($1,047,599 to $1,767,650) and the catalyst evaporator ($984,323 to $1,459,024) can cross the line. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:216`](../bom/cost.md), [`bom/cost.md:217`](../bom/cost.md)
 34. Go or no-go for the January window on Fri Dec 18 (its conditions are in section 5), with Oct 18 to Nov 19, 2027 as the fallback? **Rob.** Sources: [`proposal/timeline.md:131`](../proposal/timeline.md), [`decisions/decisions.csv:13`](../decisions/decisions.csv)
 35. Which managing unit or units in Research.gov: Materials Research (MPS), Civil, Mechanical and Manufacturing Innovation (ENG), or both? **Rob.** Source: [`proposal/solicitation.md:324`](../proposal/solicitation.md)
 36. What cost target should each subsystem get from the MRI budget (none is set; baseline parts total $246,472 to $367,625)? **Rob and Sterling.** Sources: [`design/growth/dfx-review.md:119`](../design/growth/dfx-review.md), [`design/mechanical/dfx-review.md:109`](../design/mechanical/dfx-review.md), [`bom/cost.md:7`](../bom/cost.md)
