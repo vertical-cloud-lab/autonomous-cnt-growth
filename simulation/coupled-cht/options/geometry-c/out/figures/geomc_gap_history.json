@@ -1,0 +1,39 @@
+{
+ "title": "In one two-zone furnace the gas never cools, and the height falls from 295 to 42 µm",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_gap_history",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/gap_histories.json",
+   "what": "gas temperature along the tube"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/gap_growth.csv",
+   "what": "species link, median"
+  }
+ ],
+ "numbers": {
+  "today": {
+   "height_um": 295.0,
+   "t_above_700C_s": 1.34,
+   "gap_min_C": 221.0
+  },
+  "one furnace": {
+   "height_um": 42.0,
+   "t_above_700C_s": 2.56,
+   "gap_min_C": 827.0
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

@@ -1,0 +1,241 @@
+{
+ "runs_per_day": [
+  27,
+  44
+ ],
+ "cases": {
+  "preheat off, 1,500 sccm (PR 89's starting recipe)": {
+   "case": "preheat off, 1,500 sccm (PR 89's starting recipe)",
+   "Q_sccm": 1500.0,
+   "tar_mg_per_run": 1.83211281959651,
+   "tar_ppm": 21.359611422698663,
+   "dew_light_C": 9.724741395479782,
+   "dew_heavy_C": 104.45686361315927,
+   "sled_path_mg_light": 0.0,
+   "sled_path_mg_heavy": 1.4210818868849686,
+   "sled_path_mg_heavy_hot_outlet": 0.0,
+   "trap10_caught_mg_light": 0.0,
+   "trap10_caught_frac_light": 0.0,
+   "trap10_core_supersaturation": 0.9704781743611636,
+   "benzene_mg_per_run": 31.692824544273094,
+   "benzene_ppm": 606.2919849082245,
+   "benzene_dew_C": -46.08011272569206,
+   "cold_trap_benzene_caught_mg": 0.0,
+   "abf_naphthalene_ppm": 0.0004960680766736988,
+   "abf_pyrene_ppm": 2.772063854206109e-13,
+   "purge_150C_min_per_run": 0.5023719350760697,
+   "graded_cooler_core_supersaturation": 0.2061202502290374,
+   "tar_g_per_day": [
+    0.04946704612910577,
+    0.08061296406224644
+   ]
+  },
+  "preheat off": {
+   "case": "preheat off",
+   "Q_sccm": 1300.0,
+   "tar_mg_per_run": 3.9750203105893216,
+   "tar_ppm": 53.47224190271312,
+   "dew_light_C": 18.404183936246,
+   "dew_heavy_C": 115.91841461120134,
+   "sled_path_mg_light": 0.0,
+   "sled_path_mg_heavy": 3.286853450227113,
+   "sled_path_mg_heavy_hot_outlet": 0.0,
+   "trap10_caught_mg_light": 2.3186972674826043,
+   "trap10_caught_frac_light": 0.5833170867846064,
+   "trap10_core_supersaturation": 1.3112853818829142,
+   "benzene_mg_per_run": 48.20935177254379,
+   "benzene_ppm": 1064.143212623967,
+   "benzene_dew_C": -40.51521726102021,
+   "cold_trap_benzene_caught_mg": 0.0,
+   "abf_naphthalene_ppm": 0.004390616249756011,
+   "abf_pyrene_ppm": 1.9552604091925073e-11,
+   "purge_150C_min_per_run": 1.1619477690490831,
+   "graded_cooler_core_supersaturation": 0.51600713436117,
+   "tar_g_per_day": [
+    0.10732554838591168,
+    0.17490089366593015
+   ]
+  },
+  "2 in. preheat, 200 mm, 700 C (the window's edge)": {
+   "case": "2 in. preheat, 200 mm, 700 C (the window's edge)",
+   "Q_sccm": 1300.0,
+   "tar_mg_per_run": 9.744483307208187,
+   "tar_ppm": 131.0834481101647,
+   "dew_light_C": 27.41549372551583,
+   "dew_heavy_C": 127.81044979275578,
+   "sled_path_mg_light": 1.3063166945979856,
+   "sled_path_mg_heavy": 8.07996708193459,
+   "sled_path_mg_heavy_hot_outlet": 0.0,
+   "trap10_caught_mg_light": 8.041750015823714,
+   "trap10_caught_frac_light": 0.8252618186410225,
+   "trap10_core_supersaturation": 2.1372541808655816,
+   "benzene_mg_per_run": 85.24515192311651,
+   "benzene_ppm": 1881.648404153533,
+   "benzene_dew_C": -34.59171397961518,
+   "cold_trap_benzene_caught_mg": 34.211261628407236,
+   "abf_naphthalene_ppm": 0.0363990534447571,
+   "abf_pyrene_ppm": 1.2965460037790685e-09,
+   "purge_150C_min_per_run": 2.8563791684095947,
+   "graded_cooler_core_supersaturation": 1.0639298817205067,
+   "tar_g_per_day": [
+    0.263101049294621,
+    0.4287572655171602
+   ]
+  },
+  "10 mm preheat, 100 mm, 900 C (the window's edge)": {
+   "case": "10 mm preheat, 100 mm, 900 C (the window's edge)",
+   "Q_sccm": 1300.0,
+   "tar_mg_per_run": 23.399968542707857,
+   "tar_ppm": 314.7779585171595,
+   "dew_light_C": 36.77410265477056,
+   "dew_heavy_C": 140.15244841031756,
+   "sled_path_mg_light": 9.930311805410335,
+   "sled_path_mg_heavy": 19.805113831785206,
+   "sled_path_mg_heavy_hot_outlet": 0.0,
+   "trap10_caught_mg_light": 21.607001699556353,
+   "trap10_caught_frac_light": 0.92337738232942,
+   "trap10_core_supersaturation": 4.095866224545289,
+   "benzene_mg_per_run": 143.10113762974683,
+   "benzene_ppm": 3158.7254075917663,
+   "benzene_dew_C": -28.940321786652362,
+   "cold_trap_benzene_caught_mg": 91.79804850148099,
+   "abf_naphthalene_ppm": 0.0439020866683576,
+   "abf_pyrene_ppm": 1.8938900358107435e-09,
+   "purge_150C_min_per_run": 7.0013793377419535,
+   "graded_cooler_core_supersaturation": 1.8427344525636107,
+   "tar_g_per_day": [
+    0.6317991506531122,
+    1.0295986158791457
+   ]
+  },
+  "2 in. preheat, 200 mm, 750 C (PR 87's setting)": {
+   "case": "2 in. preheat, 200 mm, 750 C (PR 87's setting)",
+   "Q_sccm": 1300.0,
+   "tar_mg_per_run": 51.80718729053954,
+   "tar_ppm": 696.9137852501158,
+   "dew_light_C": 45.783726815174305,
+   "dew_heavy_C": 152.23802432590833,
+   "sled_path_mg_light": 29.560665188318985,
+   "sled_path_mg_heavy": 43.3838621372295,
+   "sled_path_mg_heavy_hot_outlet": 5.963945166796979,
+   "trap10_caught_mg_light": 49.747568476924826,
+   "trap10_caught_frac_light": 0.9602445351440491,
+   "trap10_core_supersaturation": 8.526873447767116,
+   "benzene_mg_per_run": 247.5605723427724,
+   "benzene_ppm": 5464.497925937684,
+   "benzene_dew_C": -22.661701408670524,
+   "cold_trap_benzene_caught_mg": 195.5148547465497,
+   "abf_naphthalene_ppm": 0.37844265799119975,
+   "abf_pyrene_ppm": 1.2878634884366778e-07,
+   "purge_150C_min_per_run": 15.336790211806864,
+   "graded_cooler_core_supersaturation": 2.949121245941977,
+   "tar_g_per_day": [
+    1.3987940568445674,
+    2.2795162407837397
+   ]
+  }
+ },
+ "water_frost_point_C": {
+  "10 ppm": -60.48271957627139,
+  "50 ppm": -47.94284745488284,
+  "100 ppm": -42.0773340982513,
+  "200 ppm": -35.899131897821974,
+  "300 ppm": -32.12979926836363
+ },
+ "dead_leg_mg_per_run": {
+  "naphthalene, 0.0 sccm argon bleed": 0.19196390363516533,
+  "naphthalene, 50.0 sccm argon bleed": 0.0804974647043686,
+  "naphthalene, 200.0 sccm argon bleed": 0.002474230250300176,
+  "naphthalene, 500.0 sccm argon bleed": 5.86976351101144e-07
+ },
+ "burnout": {
+  "Tf_C": 800.0,
+  "sccm": 1000.0,
+  "wall_C_at": {
+   "150": 546.1916329774357,
+   "200": 248.84565378765154,
+   "220": 177.4102399494618,
+   "250": 114.05569858950562,
+   "300": 65.59470364979855,
+   "350": 44.861070076795826,
+   "400": 34.832649601536815,
+   "438": 31.275458196533673
+  },
+  "wall_above_400C_to_x_mm": 167.50000000000082,
+  "wall_above_150C_to_x_mm": 227.50000000000082
+ },
+ "soot_preheat_off_1500": {
+  "as_drawn": {
+   "peak_x_mm": 52.50000000000071,
+   "peak_gas_C": 742.7342466243421,
+   "small particles (free molecular, Pr K 0.38)": {
+    "fraction_deposited_by_part": {
+     "quartz tube": 0.3549845038437427,
+     "KF50 coupling and tee": 0.02040297616260578,
+     "KF40 cross and reducer": 0.000794927335582396,
+     "KF25 bellows": 5.06192779482495e-05,
+     "line to the bubbler (assumed)": 9.213374507766048e-11
+    },
+    "fraction_passing": 0.6237669732879871,
+    "fraction_deposited_at_or_before_x_mm": {
+     "100": 0.002087629846817207,
+     "168": 0.06872711306093271,
+     "220": 0.16814403859728078,
+     "438": 0.3549845038437427
+    }
+   },
+   "micron flakes (Pr K 0.1)": {
+    "fraction_deposited_by_part": {
+     "quartz tube": 0.10764491885379168,
+     "KF50 coupling and tee": 0.0074190743811949345,
+     "KF40 cross and reducer": 0.0002926661957088905,
+     "KF25 bellows": 1.8645706965414455e-05,
+     "line to the bubbler (assumed)": 3.3938629684371335e-11
+    },
+    "fraction_passing": 0.8846246948284004,
+    "fraction_deposited_at_or_before_x_mm": {
+     "100": 0.0005426610136332055,
+     "168": 0.018324298768123914,
+     "220": 0.046691903837448145,
+     "438": 0.10764491885379168
+    }
+   }
+  },
+  "outlet_150C": {
+   "peak_x_mm": 52.50000000000071,
+   "peak_gas_C": 742.7342466243421,
+   "small particles (free molecular, Pr K 0.38)": {
+    "fraction_deposited_by_part": {
+     "quartz tube": 0.29276057959191293,
+     "KF50 coupling and tee": 0.0,
+     "KF40 cross and reducer": 0.0775152789558341,
+     "KF25 bellows": 0.005957157239280808,
+     "line to the bubbler (assumed)": 1.0924985027749301e-08
+    },
+    "fraction_passing": 0.6237669732879871,
+    "fraction_deposited_at_or_before_x_mm": {
+     "100": 0.002087629846817207,
+     "168": 0.06872711306093271,
+     "220": 0.16814403859728078,
+     "438": 0.29276057959191293
+    }
+   },
+   "micron flakes (Pr K 0.1)": {
+    "fraction_deposited_by_part": {
+     "quartz tube": 0.08604175904181333,
+     "KF50 coupling and tee": 0.0,
+     "KF40 cross and reducer": 0.027146860229890435,
+     "KF25 bellows": 0.002186681875536056,
+     "line to the bubbler (assumed)": 4.0243597343447846e-09
+    },
+    "fraction_passing": 0.8846246948284004,
+    "fraction_deposited_at_or_before_x_mm": {
+     "100": 0.0005426610136332055,
+     "168": 0.018324298768123914,
+     "220": 0.046691903837448145,
+     "438": 0.08604175904181333
+    }
+   }
+  }
+ }
+}

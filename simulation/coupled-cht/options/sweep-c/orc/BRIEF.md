@@ -58,6 +58,14 @@ first; this sweep reuses its setup, image, provenance tools and packing.
    options/sweep-c/growth.py out/cases_grid_1d.csv`, and `analysis.py` and `figures.py` on the grid. The mesh list
    answers whether the coarse-mesh coupon offset, spread and window tension hold on the medium mesh: report each
    of the 12 cases' change (the runner's one comparison, at recipe A, agreed within 0.1 K).
+6b. **The geometry study (PR 90, `options/geometry-c/`), on the runner side of this session, a few minutes:** its
+   preheat, gap and window grids (2,219 1D cases) used the 12-case coupon fits. With the refit `out/coupon_fits.json`,
+   rerun only the growth step, `TWIN_ROOT=<twin checkout> python options/geometry-c/run_geom.py
+   options/geometry-c/doe/<preheat|gap|window>.csv --growth-only`, then `python options/geometry-c/analysis.py`,
+   and report how the hottest in-window preheat for the 2 in. and 10 mm tubes (`out/window_table.csv`) moved. No new
+   ORC jobs: its 1D runs take 1.3 s each on the runner. One check it leaves open for a later session needs a case
+   script first: buoyant 3D flow in the 2 in. preheat (Richardson number about 9 at 1,300 sccm) against the 1D plug
+   flow, which sets the 2 in. tube's over-cracking edge.
 7. **Archive:** per CLAUDE.md's ORC provenance rules: scrub, encrypt each bundle to both keys for the Actions
    artifact, a Zenodo dataset record for the campaign (about 10 GB compressed, under its 50 GB), plain copies to
    the Box and OneDrive request folders, and the DOI in `MANIFEST.csv` and this folder's results README.

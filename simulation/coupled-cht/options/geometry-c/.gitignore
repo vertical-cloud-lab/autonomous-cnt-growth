@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# clip frames (clip.py); the MP4 and its contact sheet are committed
+out/clip/frames/
+out/old/
