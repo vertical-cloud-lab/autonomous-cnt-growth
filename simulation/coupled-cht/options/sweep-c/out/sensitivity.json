@@ -1,0 +1,158 @@
+{
+ "log_H_term_M2": {
+  "r2": 0.9084381453220398,
+  "standardized_coefficients": {
+   "Tf": 0.018086197248731183,
+   "logQ": 0.2605110376421925,
+   "logr": 0.4046918383583925,
+   "dil": -0.05152458121793376,
+   "He": -0.02840402297956278,
+   "water": 0.8082879616980512,
+   "preheat": -0.17186038470826712,
+   "Tf^2": -0.03513273826774762,
+   "preheat^2": -0.13558027832197078
+  },
+  "ranking": [
+   "water",
+   "logr",
+   "logQ",
+   "preheat",
+   "preheat^2",
+   "dil",
+   "Tf^2",
+   "He",
+   "Tf"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ },
+ "log_v0_M2": {
+  "r2": 0.9502471323109117,
+  "standardized_coefficients": {
+   "Tf": 0.423528700849766,
+   "logQ": 0.08958891954788355,
+   "logr": 0.520831507466758,
+   "dil": -0.13295431325696852,
+   "He": -0.014471485058851808,
+   "water": 0.3792784396431889,
+   "preheat": -0.07118947956149262,
+   "Tf^2": -0.016092835685369636,
+   "preheat^2": -0.054791257645316366
+  },
+  "ranking": [
+   "logr",
+   "Tf",
+   "water",
+   "dil",
+   "logQ",
+   "preheat",
+   "preheat^2",
+   "Tf^2",
+   "He"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ },
+ "log_tau_M2": {
+  "r2": 0.8756523770006294,
+  "standardized_coefficients": {
+   "Tf": -0.26721144808280833,
+   "logQ": 0.1680128284737758,
+   "logr": -0.1141725807204325,
+   "dil": 0.08174536869872157,
+   "He": -0.015976771603112925,
+   "water": 0.4245878160659902,
+   "preheat": -0.09960430391286611,
+   "Tf^2": -0.040308913160711064,
+   "preheat^2": -0.07936873275002379
+  },
+  "ranking": [
+   "water",
+   "Tf",
+   "logQ",
+   "logr",
+   "preheat",
+   "dil",
+   "preheat^2",
+   "Tf^2",
+   "He"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ },
+ "log_M1_over_M2": {
+  "r2": 0.551737679883783,
+  "standardized_coefficients": {
+   "Tf": 0.3241488399480714,
+   "logQ": 0.4745330937433611,
+   "logr": -0.4963111371944649,
+   "dil": 0.27408930700372797,
+   "He": -0.015506145311821295,
+   "water": -0.03681653954711097,
+   "preheat": -0.4301138996769152,
+   "Tf^2": -0.0874304822635785,
+   "preheat^2": -0.31283215003756754
+  },
+  "ranking": [
+   "logr",
+   "logQ",
+   "preheat",
+   "Tf",
+   "preheat^2",
+   "dil",
+   "Tf^2",
+   "water",
+   "He"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ },
+ "tar_share": {
+  "r2": 0.6175384495119314,
+  "standardized_coefficients": {
+   "Tf": 0.013017476912433733,
+   "logQ": -0.016079885965865532,
+   "logr": 0.005223581531631515,
+   "dil": -0.0037803418708550517,
+   "He": 0.0016754896739645945,
+   "water": -0.0009176059939212627,
+   "preheat": 0.009291433071252457,
+   "Tf^2": 0.00433121264758147,
+   "preheat^2": 0.007443710833590831
+  },
+  "ranking": [
+   "logQ",
+   "Tf",
+   "preheat",
+   "preheat^2",
+   "logr",
+   "Tf^2",
+   "dil",
+   "He",
+   "water"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ },
+ "coupon_spread_K": {
+  "r2": 0.8722388087716808,
+  "standardized_coefficients": {
+   "Tf": 0.1843227814564486,
+   "logQ": 0.04823638575587884,
+   "logr": 0.03257133269361333,
+   "dil": -0.0012273863361360808,
+   "He": -0.025116797531252198,
+   "water": 0.0012174865917646922,
+   "preheat": -0.002236138607329838,
+   "Tf^2": 0.015184728464847485,
+   "preheat^2": -0.00036365684643492087
+  },
+  "ranking": [
+   "Tf",
+   "logQ",
+   "logr",
+   "He",
+   "Tf^2",
+   "preheat",
+   "dil",
+   "water",
+   "preheat^2"
+  ],
+  "note": "change of the response for one standard deviation of each setting over the Sobol design"
+ }
+}

@@ -1,0 +1,127 @@
+{
+  "generated_utc": "2026-12-16T05:59:09Z",
+  "git_commit": "9f43ffa1193ec859fa9b238a51852881522c9ba7",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/sweep-c/figures.py",
+    "simulation/coupled-cht/options/sweep-c/analysis.py",
+    "simulation/coupled-cht/options/sweep-c/common.py",
+    "simulation/coupled-cht/options/sweep-c/growth.py",
+    "simulation/coupled-cht/options/sweep-c/coupon.py",
+    "simulation/coupled-cht/options/sweep-c/out/cases_runner_1d.csv",
+    "simulation/coupled-cht/options/sweep-c/out/cases_byu_1d.csv",
+    "simulation/coupled-cht/options/sweep-c/out/c3d_table.csv",
+    "simulation/coupled-cht/options/sweep-c/out/growth",
+    "simulation/coupled-cht/options/sweep-c/out/3d",
+    "simulation/coupled-cht/options/sweep-c/out/viz",
+    "simulation/coupled-cht/options/sweep-c/out/1d"
+  ],
+  "command": "cd simulation/coupled-cht && TWIN_ROOT=<claude/twin-truth checkout> python options/sweep-c/figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "cantera": "3.2.0",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 2189,
+      "sha256": "bd0e69634bbe1871460e22a70b393813850f8f6e22c0cb4f1463f8e86781f932"
+    },
+    {
+      "path": "sweepc_closeup.json",
+      "bytes": 1208,
+      "sha256": "f9d1394ef33755b6f072e20e27ed447f0ba23bb903efdfdde38e7eee3825581a"
+    },
+    {
+      "path": "sweepc_closeup.png",
+      "bytes": 244314,
+      "sha256": "66586d797cc3211c2975eee653095f06edccce25431cab4f29d44b3ae626170c"
+    },
+    {
+      "path": "sweepc_coupon.json",
+      "bytes": 2060,
+      "sha256": "977ff0c5ab7046ad3a7527337c46c4373de64c43d6f52fb64979b128c5386575"
+    },
+    {
+      "path": "sweepc_coupon.png",
+      "bytes": 192699,
+      "sha256": "2798346cb828f98654b84ffc428d9d432d7845f97b317d2404cbc71c43b0a019"
+    },
+    {
+      "path": "sweepc_height_map.json",
+      "bytes": 1575,
+      "sha256": "4489ae43474f4a788bbccb9cffa56bc46a5e4850cb861f96eea46eee5594c7ac"
+    },
+    {
+      "path": "sweepc_height_map.png",
+      "bytes": 251205,
+      "sha256": "711fab17bca0bb617d42b16d7c4cf9e40dafceb23350794ca51ded23587f7bc4"
+    },
+    {
+      "path": "sweepc_literature.json",
+      "bytes": 2602,
+      "sha256": "90afe4cddb417b2c2782f422ac31420b1b9e8029550275c1abdded212c166bbd"
+    },
+    {
+      "path": "sweepc_literature.png",
+      "bytes": 302267,
+      "sha256": "0f7402b12a28260683eab4a64a88dde1606f81dc339ff2c1c8237b9a23499a74"
+    },
+    {
+      "path": "sweepc_operating_window.json",
+      "bytes": 1638,
+      "sha256": "ebeaf77ad9baa9fc9c16ba39358a09def2f2a46001da48b67bd794320e7231fc"
+    },
+    {
+      "path": "sweepc_operating_window.png",
+      "bytes": 148861,
+      "sha256": "cdaf93fbaff08358f58050eb840dcd2dbbb5a38c9a4567dbae5815a8566b93bf"
+    },
+    {
+      "path": "sweepc_preheat.json",
+      "bytes": 2019,
+      "sha256": "09c906d48df35b23c3bc9e8dadd3452763ea9053689387dd68f08fcec67f6e89"
+    },
+    {
+      "path": "sweepc_preheat.png",
+      "bytes": 207542,
+      "sha256": "57a83129955fc79d1944e622bf3cb4d5597ba0f17b17cece42ff09ec27a557f7"
+    },
+    {
+      "path": "sweepc_rate_tar.json",
+      "bytes": 1291,
+      "sha256": "12e44d08a98e32f5be896019783dcaf582d5f440e6b1f0964a85a2f2926bc8c6"
+    },
+    {
+      "path": "sweepc_rate_tar.png",
+      "bytes": 192366,
+      "sha256": "f35f73b1751d3335d50c605331aaafdd15a9c5763d025bb5ef9c6fc2ea20b3ae"
+    },
+    {
+      "path": "sweepc_species.json",
+      "bytes": 1947,
+      "sha256": "82e8a58fd1ff6f0beaf3f407992d6a7bbb6278cfde8b2459ed2f3a9ad94951ca"
+    },
+    {
+      "path": "sweepc_species.png",
+      "bytes": 158980,
+      "sha256": "479a070a6ae8dbc8157f49ea0a67f59915b316d2d52b3d6eca279c1f661ac194"
+    },
+    {
+      "path": "sweepc_window.json",
+      "bytes": 1037,
+      "sha256": "001ad05ca1b98331f35a1a1b5636f89d19488533c87b7c0be0e9321e09fa873a"
+    },
+    {
+      "path": "sweepc_window.png",
+      "bytes": 161394,
+      "sha256": "816df5d2bee680e4f2f3eb67777ee78d50ff726b2674469f0fcb8894dea81194"
+    }
+  ]
+}

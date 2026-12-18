@@ -1,0 +1,44 @@
+{
+ "title": "The window's peak tension stays at 3.2 MPa or less, under half of fused quartz's 7 MPa",
+ "tag": "SIMULATED  |  OpenFOAM v2412 coarse mesh, CalculiX",
+ "size": "full",
+ "name": "sweepc_window",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/c3d_table.csv",
+   "what": "3D cases"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/cases_runner_1d.csv",
+   "what": "1D cases"
+  }
+ ],
+ "numbers": {
+  "tension_MPa": {
+   "c3_00": 2.85,
+   "c3_01": 2.56,
+   "c3_02": 3.16,
+   "c3_03": 2.86,
+   "c3_04": 2.86,
+   "c3_05": 2.85,
+   "c3_06": 2.94,
+   "c3_07": 2.81,
+   "c3_08": 3.11,
+   "c3_09": 2.65,
+   "c3_10": 2.77,
+   "c3_11": 2.9
+  },
+  "seal_max_C": 45.94
+ },
+ "notes": "CalculiX static thermal stress of the window section from each 3D case's tube temperatures; seals: the KF50 couplings' wall temperature in the 1D model.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1663b48",
+ "checks": "pass"
+}

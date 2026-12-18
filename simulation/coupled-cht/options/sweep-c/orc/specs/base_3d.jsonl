@@ -1,0 +1,5 @@
+{"Q_sccm": 1200.0, "r": 1.4, "dil": 0.0, "inert": "Ar", "water_ppm": 0.0, "Tp_C": "750.0", "Tf_C": 750.0, "name": "orc_base_A_Tf750_Q1200_r1.4_d0.00none_w0_p750", "iters": 3000, "init_from": ""}
+{"Q_sccm": 1200.0, "r": 0.25, "dil": 0.0, "inert": "Ar", "water_ppm": 0.0, "Tp_C": "750.0", "Tf_C": 750.0, "name": "orc_base_H2rich_Tf750_Q1200_r0.25_d0.00none_w0_p750", "iters": 3000, "init_from": ""}
+{"Q_sccm": 1200.0, "r": 4.0, "dil": 0.0, "inert": "Ar", "water_ppm": 0.0, "Tp_C": "750.0", "Tf_C": 750.0, "name": "orc_base_C2H4rich_Tf750_Q1200_r4_d0.00none_w0_p750", "iters": 3000, "init_from": ""}
+{"Q_sccm": 1200.0, "r": 1.4, "dil": 0.6, "inert": "Ar", "water_ppm": 0.0, "Tp_C": "750.0", "Tf_C": 750.0, "name": "orc_base_Ar60_Tf750_Q1200_r1.4_d0.60Ar_w0_p750", "iters": 3000, "init_from": ""}
+{"Q_sccm": 1200.0, "r": 1.4, "dil": 0.6, "inert": "He", "water_ppm": 0.0, "Tp_C": "750.0", "Tf_C": 750.0, "name": "orc_base_He60_Tf750_Q1200_r1.4_d0.60He_w0_p750", "iters": 3000, "init_from": ""}

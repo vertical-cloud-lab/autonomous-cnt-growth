@@ -4,6 +4,59 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-16: agent run, issue 84, option C across the settings ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49706293694))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
+  C's heat transfer, ethylene breakdown and predicted growth across the settings the instrument will tune (flow,
+  C₂H₄:H₂ with Ar or He, water, preheat, growth-furnace set point); the full grid as ORC jobs with a brief; growth
+  rate and height with uncertainty against BYU's history and the literature; response surfaces, the operating window,
+  the twin's first campaigns and the tests in Rob's tube furnace; Doumont figures and an unlisted clip. Branch
+  `claude/option-c-sweep`, [PR 89](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/89), stacked on
+  PR 87.
+- **Changed:**
+  - [`simulation/coupled-cht/options/sweep-c/`](simulation/coupled-cht/options/sweep-c/README.md) (new): 886 1D cases
+    and 20 at BYU's recipe, 12 3D cases, growth with 400 draws through two chemistry-to-growth links, the 1D-versus-3D
+    chemistry check, the window, ranking and POC predictions, nine figures, a 23 s clip, and the ORC brief and jobs.
+    Its own `worklog.md` has the timeline.
+  - `c_gas1d.py` and `c_case.py` in PR 87's folder: additive hooks (another mixture and flow; a precomputed 1D
+    history), defaults unchanged, PR 87's outputs byte-identical.
+  - RISK-349 (cause, controls, evidence) and DEC-341 (agent-proposed); a pointer in the options README.
+- **Checked:** `check_all.py` on the final tree: 48 checks pass. Three fail, the same stale manifests as on
+  the base branch (`design/integrated/out`, `operations/out`, `proposal/strategy/out`), whose sources this branch does
+  not touch; the CAD checks and the control tests were skipped (no CadQuery or pytest in this run's environment). The
+  sweep's own checks: `c3_00` reproduces PR 87's `c_pre750` and `run1d.py` its `c_chem1d` at recipe A; all 12 3D cases
+  settled (coupon probe under 0.05 K per 200 iterations); the nine figures pass the Doumont checks; the clip passes its
+  frame checks and `check_flicker.py` (0 A-B-A events). A second agent checked about 240 of the README's numbers
+  against `out/`; its 13 small mismatches are fixed (the sweep's `worklog.md`, 05:52).
+- **Found:** all simulated (agent-run, unmeasured):
+  - The coupon sits 11 to 18 K below the growth furnace in the 12 3D cases (11 to 16 K over the 886 settings) and
+    stays uniform within 2.8 K; the window peaks at 2.6 to 3.2 MPa against 7, and the seals stay at 46 °C or cooler.
+    So the gas chemistry, not the heat transfer, bounds the window: 518 of 886 settings pass, and the rest fail on tar
+    (268), slow growth (110) or over-cracking (59), some on more than one.
+  - Window: preheat off (at most 650 °C), 725 to 775 °C, 1,000 to 1,700 sccm at recipe A's ratio, C₂H₄:H₂ 1 to 4.
+    There, dry, 21 to 46 µm/min and 310 to 410 µm terminal height (230 to 560 µm with uncertainty); 100 ppm of water
+    gives about 7 times that, through the twin's water law.
+  - A 750 °C preheat cuts the height 42 % (species link) to 95 % (the twin's own law); the two links agree within
+    2 times in 63 % of the settings.
+  - The agent-proposed furnace profile: flat zones 50 mm shorter or longer move the species link's height 1.5 to 1.7 times at
+    300 sccm or with the preheat, 5 % or less at 1,500 sccm and above; in 3D the shorter flat zone puts recipe A's
+    coupon 17 K below the set point instead of 12 K.
+  - At BYU's recipe, option C grows 174 µm in 5.5 min against BYU's measured 224 to 633 µm, so absolute heights
+    run low.
+  - Unlisted clip: https://www.youtube.com/watch?v=LFsrYccUxKg.
+- **Decided (working):** DEC-341 proposes the operating window, the starting recipe and the campaign order for
+  Sterling and Rob; RISK-349's control keeps the preheat off (at most 650 °C) and the flow at 1,000 sccm or more until
+  POC-301 measures otherwise.
+- **Unsure / blocked:**
+  - which chemistry-to-growth link holds where the gas stays hot (a five-run flow series in Rob's tube decides);
+  - the twin's water law, the largest lever on height, with some constants assumed;
+  - the agent-proposed furnace wall profile behind the coupon's offset; the coarse mesh; CRECK's split of converted
+    ethylene between ethane, methane and tar;
+  - the ORC grid is written but not run (Sterling starts the ORC session).
+- **Next:** Sterling reviews PR 89 and DEC-341; an ORC session runs `sweep-c/orc/BRIEF.md`; Rob's tube runs the flow
+  series and POC-301's preheat sweep with coupon thermocouples.
+- **Time:** agent about 4.5 h; person hands-on 0 h.
+
 ## 2026-12-16: agent run, issue 84, the gas train's ends for option C ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749257980))
 
 - **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling's

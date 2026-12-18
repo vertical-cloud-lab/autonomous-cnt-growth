@@ -118,13 +118,16 @@ def ring_view_factors(edges, R):
     return F, f_in, f_out, A
 
 
-def gas_tables():
-    p = P.gas_props(GAS)
-    mdot = P.mass_flow(GAS, SCCM)
+def gas_tables(gas=None, sccm=None):
+    """Gas properties and mass flow (kg/s); BYU recipe A at params.yaml's flow unless a mixture (sccm by species,
+    or mole fractions with sccm) is given (options/sweep-c/ passes its cases' mixtures)."""
+    gas = GAS if gas is None else gas
+    p = P.gas_props(gas)
+    mdot = P.mass_flow(gas, SCCM if sccm is None else sccm)
     return p, mdot
 
 
-def solve(t_pre_C, t_growth_C=None, tube=None, n_outer=30, verbose=False):
+def solve(t_pre_C, t_growth_C=None, tube=None, n_outer=30, verbose=False, gas=None, sccm=None):
     """Steady wall and gas temperatures along the tube. Returns a dict of arrays (x in mm, temperatures in K)."""
     t_growth_C = OC["growth_furnace"]["setpoint"] if t_growth_C is None else t_growth_C
     tube = tube or OC["tube"]
@@ -138,7 +141,7 @@ def solve(t_pre_C, t_growth_C=None, tube=None, n_outer=30, verbose=False):
     Awall = math.pi * (Ro ** 2 - Ri ** 2)
     Tch, inside = channel(xc * 1e3, None if t_pre_C is None else t_pre_C + 273.15, t_growth_C + 273.15)
     eps_eff = 1.0 / (1.0 / EPS_Q + (Ro / 0.030) * (1.0 / EPS_CH - 1.0))      # concentric cylinders, bore 60 mm
-    p, mdot = gas_tables()
+    p, mdot = gas_tables(gas, sccm)
     cp = lambda T: np.interp(T, p["T"], p["cp"])             # noqa: E731
     kg = lambda T: np.interp(T, p["T"], p["k"])              # noqa: E731
     mu = lambda T: np.interp(T, p["T"], p["mu"])             # noqa: E731

@@ -1,0 +1,112 @@
+{
+ "title": "At BYU's recipe, option C should grow 174 µm in 5.5 min; BYU measured 224 to 633 µm",
+ "tag": "SIMULATED: blue, dashed  |  REAL: published heights, gray",
+ "size": "full",
+ "name": "sweepc_literature",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "787867a",
+   "path": "twin/data/literature/growth__byu_baseline_growth.csv",
+   "what": "BYU runs (PR 76 branch)"
+  },
+  {
+   "commit": "787867a",
+   "path": "twin/data/literature/",
+   "what": "Hart, Meshot, Bedewy, Plata"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/cases_byu_1d.csv",
+   "what": "option C at BYU's recipe"
+  },
+  {
+   "commit": "file",
+   "path": "research/edison/2026-12-15-cold-vs-hot-wall/",
+   "what": "de Villoria"
+  }
+ ],
+ "numbers": {
+  "option_c_byu_recipe": {
+   "case": "Tf750_Q649_r1.09_d0.00none_w10_poff",
+   "coupon_C": 737.752,
+   "H_5p5min": [
+    149.45864706280167,
+    174.40956776495693,
+    205.244490637176
+   ],
+   "H_60min": [
+    399.39868201580435,
+    469.1827989280454,
+    561.0255290032202
+   ]
+  },
+  "twin_byu_tube": {
+   "H_5p5min": [
+    214.1980303581027,
+    234.5030632434754,
+    259.33642008307396
+   ],
+   "H_60min": [
+    547.4484575222627,
+    612.3754657987415,
+    692.9022006954392
+   ]
+  },
+  "byu_5p5min_um": [
+   224.0,
+   300.0,
+   425.0,
+   633.0
+  ],
+  "byu_same_recipe": [
+   {
+    "src": "Kane2018",
+    "t_min": 50.0,
+    "H_um": 1300.0
+   },
+   {
+    "src": "Sypherd2019",
+    "t_min": 5.5,
+    "H_um": 300.0
+   },
+   {
+    "src": "Sypherd2019",
+    "t_min": 5.5,
+    "H_um": 425.0
+   },
+   {
+    "src": "Fagergren2018",
+    "t_min": 5.5,
+    "H_um": 224.0
+   },
+   {
+    "src": "Fagergren2018",
+    "t_min": 5.5,
+    "H_um": 633.0
+   },
+   {
+    "src": "Olsen2024",
+    "t_min": 30.0,
+    "H_um": 1000.0
+   },
+   {
+    "src": "Syme2019",
+    "t_min": 3.0,
+    "H_um": 190.0
+   }
+  ],
+  "de_villoria_30min_um": [
+   1000,
+   3000
+  ]
+ },
+ "notes": "Option C at BYU's recipe (311/338 sccm H2/C2H4, 649 sccm, growth furnace 750 C so the coupon is at 738 C, preheat off, 10 ppm water), species link, 16 to 84 % band; twin: its calibrated BYU baseline in BYU's 1 in. tube at 750 C. Dark dots: BYU runs at that recipe (Kane 2018, Sypherd 2019, Fagergren 2018, Syme 2019, Olsen 2024); gray: BYU runs at other recipes near 750 C. Gray lines: in-situ height records from cold-wall or decoupled reactors at their own conditions. de Villoria 2009 (DOI 10.1088/0957-4484/20/40/405611) through the Edison synthesis of 2026-12-15.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1663b48",
+ "checks": "pass"
+}
