@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T22:17:00Z",
-  "git_commit": "bba22816b2f4ac8b6384bc1aba39ce2c98219b4d",
+  "generated_utc": "2026-12-18T09:42:28Z",
+  "git_commit": "0e4868253e0098e10b7c7f30c9dd5afbef81bb29",
   "git_dirty": false,
   "sources": [
     "operations/figures/make_figures.py",
@@ -13,7 +13,7 @@
   ],
   "command": "python operations/figures/make_figures.py && python operations/figures/cards_and_clips.py",
   "python": "3.14.4",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "matplotlib": "3.11.2",
     "numpy": "2.5.5",
@@ -68,7 +68,7 @@
     {
       "path": "cost_breakdown.json",
       "bytes": 841,
-      "sha256": "e66064390817d8c30df79c661b858127bf4480e0a3da0d322f91600e589e1bb7"
+      "sha256": "b3640aa3d4db116a12147b4692ac44e594afaf1ca19e7708a8c78a425b67ef39"
     },
     {
       "path": "cost_breakdown.png",
@@ -93,7 +93,7 @@
     {
       "path": "hotel_footprint.json",
       "bytes": 941,
-      "sha256": "fd89bfbfdecab1ed27f35096a2b9801dbf7e158045094deee94b22a289d8691f"
+      "sha256": "016da05ed86c0cee4658ef8a995c3c0e559955a0d4954d5eae767740b03f78ad"
     },
     {
       "path": "hotel_footprint.png",
@@ -103,7 +103,7 @@
     {
       "path": "hotel_sweep.json",
       "bytes": 1274,
-      "sha256": "aae24d3a6a0efae04f1cbb97638cec5d8504885499c0e59d6aa7dee9b4933b4c"
+      "sha256": "2ad6816e20335049f3246eb562a10658e79add400c4d42369c9053f43a673fb4"
     },
     {
       "path": "hotel_sweep.png",
@@ -113,7 +113,7 @@
     {
       "path": "losses_by_cause.json",
       "bytes": 940,
-      "sha256": "452dcf2eaa86d7b0fc85bc1f6094b5d33edf42de3451e1ea793198a1d66ef0c0"
+      "sha256": "5483ceea87d2d9ea4da2100096a68447f5f1ba44c1f0ebe1e3ca2af928c46a04"
     },
     {
       "path": "losses_by_cause.png",
@@ -123,7 +123,7 @@
     {
       "path": "typical_week.json",
       "bytes": 762,
-      "sha256": "b7aa8773ebabba94096962f873deaa1912bb15577b1ed754d7d3787bcefe14d5"
+      "sha256": "5b33c87b456f4f99ef796417473c78f1542d2bd7ab284507bc9bc0d747890611"
     },
     {
       "path": "typical_week.mp4",
