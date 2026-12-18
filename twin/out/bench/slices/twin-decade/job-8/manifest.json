@@ -1,0 +1,14 @@
+{
+ "plan": "twin-decade",
+ "job": 8,
+ "slice": "twin-decade-8",
+ "runs": {
+  "twin_proposed+sparse_qnipv-w24_s0_10y": "row",
+  "twin_proposed+sparse_qnipv-w24_s10_10y": "row",
+  "twin_proposed+sparse_qnipv-w24_s11_10y": "row",
+  "twin_proposed+sparse_qnipv-w24_s12_10y": "row"
+ },
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}

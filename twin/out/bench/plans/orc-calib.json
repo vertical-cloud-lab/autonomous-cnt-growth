@@ -1,0 +1,27 @@
+{
+ "name": "orc-calib",
+ "experiments": [
+  "calib_gp",
+  "calib_asis"
+ ],
+ "n_runs": 2,
+ "est_core_h": 0.75,
+ "workers": 4,
+ "hours": 5.2,
+ "code_tree": "622b4eb1e1499b99",
+ "commit": "c7ad70aeb0cf4b5cfa84779d3b72acb104af9122",
+ "made_utc": "2026-12-14T17:41:22Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 0.75,
+   "est_wall_h": 0.19,
+   "max_row_h": 0.4,
+   "runs": [
+    "twin_proposed+qnipv-w24_s0_200d",
+    "twin_proposed+qnipv_s0_105d"
+   ]
+  }
+ ]
+}

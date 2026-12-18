@@ -1,0 +1,28 @@
+{
+ "plan": "twin-window-1y",
+ "job": 0,
+ "slice": "twin-window-1y-0",
+ "runs": {
+  "twin_proposed+sparse_qnipv-w24_s0_1y": "row",
+  "twin_proposed+sparse_qnipv-w24_s8_1y": "row",
+  "twin_proposed+sparse_qnipv-w24_s5_1y": "row",
+  "twin_proposed+sparse_qnipv-w24_s2_1y": "row",
+  "twin_proposed+sparse_qnipv-w24_s10_1y": "row",
+  "twin_proposed+sparse_qnipv-w24_s7_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s0_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s8_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s5_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s2_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s10_1y": "row",
+  "twin_proposed+sparse_hybrid-w24_s7_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s0_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s8_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s5_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s2_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s10_1y": "row",
+  "twin_proposed+sparse_ucb-w24_s7_1y": "row"
+ },
+ "errors": [],
+ "n_rows": 18,
+ "n_waiting": 0
+}

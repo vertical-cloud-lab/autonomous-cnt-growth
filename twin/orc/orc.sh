@@ -86,7 +86,8 @@ setup() {  # the pinned environment of twin-slices.yml
 }
 
 hours_for() {  # TIME PLAN -> twin.bench --hours: the limit less the plan's longest row on ORC (its runner hours times
-    # ORC_FACTOR, 1.5 until the smoke job measures it, with 20 % to spare) and 15 min: a row started later can't finish
+    # ORC_FACTOR, the measured one committed with the plan or 1.5 before any is, with 20 % to spare) and 15 min: a row
+    # started later can't finish
     python3 - "$1" "$2" <<'PY'
 import json, os, sys
 t, plan = sys.argv[1], json.load(open(sys.argv[2]))
@@ -156,9 +157,14 @@ print(T.code_tree(sys.argv[1]))' "$commit" "$TOP/twin/ci" "$REPO")"
         echo "$name: nothing to submit (queued: ${queued:-none}); bash orc.sh status $plan_rel"
         return 0
     fi
+    if [ -z "${ORC_FACTOR:-}" ]; then  # ORC's factor as committed with the plan (twin/out/bench/orc_factor.json)
+        ORC_FACTOR="$(git -C "$REPO" show "$commit:twin/out/bench/orc_factor.json" 2>/dev/null |
+            python3 -c 'import json, sys; print(json.load(sys.stdin)["factor"])' 2>/dev/null)" || true
+        export ORC_FACTOR="${ORC_FACTOR:-1.5}"
+    fi
     hours="${HOURS:-$(hours_for "$TIME" "$d/$file")}"
     cd "$RUN_DIR"
-    echo "$name: submitting jobs $todo (TIME=$TIME, --hours $hours, CPUS=$CPUS, MEM=$MEM, QOS=${QOS:-none, ORC chooses}${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT})"
+    echo "$name: submitting jobs $todo (TIME=$TIME, --hours $hours at ORC_FACTOR=$ORC_FACTOR, CPUS=$CPUS, MEM=$MEM, QOS=${QOS:-none, ORC chooses}${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT})"
     sbatch --job-name="cnt-twin-$name" --array="$todo${THROTTLE:+%$THROTTLE}" --time="$TIME" --cpus-per-task="$CPUS" \
         --mem="$MEM" ${QOS:+--qos="$QOS"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} \
         --export="ALL,PLAN_FILE=$d/$file,PLAN_NAME=$name,PLAN_DIR=$d,TWIN_HOURS=$hours,TWIN_ENV=$TWIN_ENV,ORC_HERE=$HERE,CONSTRAINT=${CONSTRAINT:-}" \
@@ -203,7 +209,7 @@ packed_path() {
 
 fetch() {  # PLAN, on the runner
     local plan="$1" remote tmp name stamp
-    [ -n "${ORC_RUN_DIR:-}" ] || die "set ORC_RUN_DIR to the session folder as ORC sees it (~/cnt_hpc/runs/<thread>-<run id>)"
+    [ -n "${ORC_RUN_DIR:-}" ] || die "set ORC_RUN_DIR to the session folder as ORC sees it ('\$HOME/cnt_hpc/runs/<thread>-<run id>' in single quotes: ORC's shell expands it, and a ~ there is not)"
     ssh -O check orc 2>/dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
     [ -f "$TOP/$plan" ] || die "usage: orc.sh fetch twin/out/bench/plans/<plan>.json (on the plan's branch)"
     remote="$(ssh orc "bash -lc \"RUN_DIR=$ORC_RUN_DIR bash $ORC_RUN_DIR/repo/twin/orc/orc.sh pack $plan\"" \

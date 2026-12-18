@@ -1,0 +1,36 @@
+plan orc-calib, job 0: array job 16377305 on partition m12, 4 CPUs, --hours 23.03 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 82.6}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+2 of 2 runs to make (slice orc-calib-0)
+~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/policies.py:717: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  noise = torch.full((C * S.N_STRIPES + npend,), float(model.likelihood.noise.reshape(-1)[0]))
+~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/policies.py:717: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  noise = torch.full((C * S.N_STRIPES + npend,), float(model.likelihood.noise.reshape(-1)[0]))
+twin_proposed+qnipv_s0_105d: row in 496 s (1/2, 511 s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/bench.py", line 901, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/bench.py", line 871, in main
+    r = run_ids(ids, a.workers, a.slice, a.hours)
+  File "~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/bench.py", line 724, in run_ids
+    return _run(todo, workers, lambda c: RUNS / f"{experiment_of(run_id(c))}{suffix}.jsonl", stop_at=stop_at)
+  File "~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib/jobs/job-0/twin/bench.py", line 695, in _run
+    r = f.result()
+  File "~/.conda/envs/cnt-twin/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "~/.conda/envs/cnt-twin/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+twin.bench ids exited 1: a run raised (runs/*.slice-orc-calib-0.errors.jsonl); the next submit retries it
+PROVENANCE.json: 4 inputs, 4 outputs
+{"plan": "orc-calib", "job": 0, "n_rows": 1, "n_waiting": 1}
+[2026-12-14T12:41:38.316] error: Detected 1 oom_kill event in StepId=16377305.batch. Some of the step tasks have been OOM Killed.

@@ -1,0 +1,18 @@
+{
+ "plan": "orc-smoke",
+ "job": 0,
+ "slice": "orc-smoke-0",
+ "runs": {
+  "twin_proposed+qnipv-w24_s1_120d": "no row",
+  "twin_proposed+sparse_qnipv-w24_s1_120d": "row",
+  "c70_qnipv_s0_60r": "row",
+  "c70_qnipv_s1_60r": "row",
+  "c70_sobol_s0_60r": "row",
+  "c70_sobol_s1_60r": "row",
+  "twin_proposed+sobol_s1_120d": "row",
+  "twin_conventional+conventional_s1_120d": "row"
+ },
+ "errors": [],
+ "n_rows": 7,
+ "n_waiting": 1
+}

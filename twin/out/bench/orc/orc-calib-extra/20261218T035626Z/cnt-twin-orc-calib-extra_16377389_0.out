@@ -1,0 +1,22 @@
+plan orc-calib-extra, job 0: array job 16377389 on partition m12, 4 CPUs, --hours 23.49 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 82.6}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+3 of 3 runs to make (slice orc-calib-extra-0)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+twin_proposed+sparse_ucb-w24_s0_120d: row in 31 s (1/3, 45 s)
+twin_proposed+sparse_hybrid-w24_s0_120d: row in 36 s (2/3, 46 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/linear_operator/utils/cholesky.py:41: NumericalWarning: A not p.d., added jitter of 1.0e-08 to the diagonal
+twin_proposed+ucb-w24_s0_120d: row in 56305 s (3/3, 56314 s)
+{"done": 3, "failed": 0, "not_started": []}
+PROVENANCE.json: 4 inputs, 4 outputs
+{"plan": "orc-calib-extra", "job": 0, "n_rows": 3, "n_waiting": 0}

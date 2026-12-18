@@ -1,0 +1,170 @@
+plan twin-decade, job 12: array job 16381165 on partition m12, 4 CPUs, --hours 9.38 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 91.5}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+112 of 112 runs to make (slice twin-decade-12)
+twin_proposed+heuristic_s6_10y: row in 743 s (1/112, 769 s)
+twin_proposed+heuristic_s2_10y: row in 806 s (2/112, 823 s)
+twin_proposed+heuristic_s4_10y: row in 834 s (3/112, 851 s)
+twin_proposed+heuristic_s0_10y: row in 880 s (4/112, 897 s)
+twin_proposed+heuristic_s10_10y: row in 669 s (5/112, 1506 s)
+twin_proposed+heuristic_s8_10y: row in 774 s (6/112, 1555 s)
+twin_proposed+heuristic_s12_10y: row in 714 s (7/112, 1581 s)
+twin_proposed+heuristic_s14_10y: row in 838 s (8/112, 1750 s)
+twin_proposed+heuristic_s5_10y: row in 841 s (9/112, 2437 s)
+twin_proposed+heuristic_s1_10y: row in 922 s (10/112, 2442 s)
+twin_proposed+heuristic_s3_10y: row in 1034 s (11/112, 2601 s)
+twin_proposed+heuristic_s7_10y: row in 884 s (12/112, 2650 s)
+twin_proposed+heuristic_s11_10y: row in 782 s (13/112, 3235 s)
+twin_proposed+heuristic_s15_10y: row in 833 s (14/112, 3497 s)
+twin_proposed+heuristic_s9_10y: row in 1055 s (15/112, 3506 s)
+twin_proposed+heuristic_s13_10y: row in 912 s (16/112, 3526 s)
+twin_proposed+conventional_s0_10y: row in 1020 s (17/112, 4268 s)
+twin_proposed+conventional_s4_10y: row in 982 s (18/112, 4500 s)
+twin_proposed+conventional_s6_10y: row in 1002 s (19/112, 4539 s)
+twin_proposed+conventional_s2_10y: row in 1110 s (20/112, 4621 s)
+twin_proposed+conventional_s8_10y: row in 1091 s (21/112, 5373 s)
+twin_proposed+conventional_s10_10y: row in 1013 s (22/112, 5525 s)
+twin_proposed+conventional_s12_10y: row in 1087 s (23/112, 5637 s)
+twin_proposed+conventional_s14_10y: row in 1114 s (24/112, 5748 s)
+twin_proposed+conventional_s1_10y: row in 1023 s (25/112, 6411 s)
+twin_proposed+conventional_s5_10y: row in 998 s (26/112, 6648 s)
+twin_proposed+conventional_s3_10y: row in 1124 s (27/112, 6666 s)
+twin_proposed+conventional_s7_10y: row in 965 s (28/112, 6727 s)
+twin_proposed+conventional_s9_10y: row in 1106 s (29/112, 7530 s)
+twin_proposed+conventional_s15_10y: row in 977 s (30/112, 7721 s)
+twin_proposed+conventional_s11_10y: row in 1060 s (31/112, 7722 s)
+twin_proposed+conventional_s13_10y: row in 1114 s (32/112, 7791 s)
+twin_proposed+tiered_s0_10y: row in 412 s (33/112, 7964 s)
+twin_proposed+tiered_s4_10y: row in 410 s (34/112, 8148 s)
+twin_proposed+tiered_s2_10y: row in 423 s (35/112, 8161 s)
+twin_proposed+tiered_s6_10y: row in 404 s (36/112, 8208 s)
+twin_proposed+tiered_s8_10y: row in 418 s (37/112, 8397 s)
+twin_proposed+tiered_s10_10y: row in 389 s (38/112, 8551 s)
+twin_proposed+tiered_s12_10y: row in 399 s (39/112, 8572 s)
+twin_proposed+tiered_s14_10y: row in 417 s (40/112, 8640 s)
+twin_proposed+tiered_s1_10y: row in 402 s (41/112, 8813 s)
+twin_proposed+tiered_s3_10y: row in 409 s (42/112, 8974 s)
+twin_proposed+tiered_s5_10y: row in 393 s (43/112, 8977 s)
+twin_proposed+tiered_s7_10y: row in 411 s (44/112, 9065 s)
+twin_proposed+tiered_s9_10y: row in 427 s (45/112, 9255 s)
+twin_proposed+tiered_s11_10y: row in 409 s (46/112, 9396 s)
+twin_proposed+tiered_s13_10y: row in 420 s (47/112, 9409 s)
+twin_proposed+tiered_s15_10y: row in 412 s (48/112, 9491 s)
+twin_proposed+sobol_s0_10y: row in 448 s (49/112, 9717 s)
+twin_proposed+sobol_s2_10y: row in 452 s (50/112, 9861 s)
+twin_proposed+sobol_s4_10y: row in 446 s (51/112, 9867 s)
+twin_proposed+sobol_s6_10y: row in 439 s (52/112, 9945 s)
+twin_proposed+sobol_s8_10y: row in 452 s (53/112, 10182 s)
+twin_proposed+sobol_s10_10y: row in 420 s (54/112, 10294 s)
+twin_proposed+sobol_s12_10y: row in 435 s (55/112, 10313 s)
+twin_proposed+sobol_s14_10y: row in 448 s (56/112, 10406 s)
+twin_proposed+sobol_s1_10y: row in 434 s (57/112, 10630 s)
+twin_proposed+sobol_s3_10y: row in 439 s (58/112, 10747 s)
+twin_proposed+sobol_s5_10y: row in 426 s (59/112, 10750 s)
+twin_proposed+sobol_s7_10y: row in 438 s (60/112, 10858 s)
+twin_proposed+sobol_s9_10y: row in 440 s (61/112, 11083 s)
+twin_proposed+sobol_s11_10y: row in 428 s (62/112, 11188 s)
+twin_proposed+sobol_s13_10y: row in 434 s (63/112, 11195 s)
+twin_proposed+sobol_s15_10y: row in 424 s (64/112, 11295 s)
+twin_proposed+random_s0_10y: row in 440 s (65/112, 11536 s)
+twin_proposed+random_s2_10y: row in 453 s (66/112, 11653 s)
+twin_proposed+random_s4_10y: row in 450 s (67/112, 11655 s)
+twin_proposed+random_s6_10y: row in 436 s (68/112, 11746 s)
+twin_proposed+random_s8_10y: row in 441 s (69/112, 11991 s)
+twin_proposed+random_s10_10y: row in 420 s (70/112, 12087 s)
+twin_proposed+random_s12_10y: row in 436 s (71/112, 12103 s)
+twin_proposed+random_s14_10y: row in 436 s (72/112, 12197 s)
+twin_proposed+random_s1_10y: row in 435 s (73/112, 12440 s)
+twin_proposed+random_s3_10y: row in 435 s (74/112, 12535 s)
+twin_proposed+random_s5_10y: row in 428 s (75/112, 12542 s)
+twin_proposed+random_s7_10y: row in 426 s (76/112, 12641 s)
+twin_proposed+random_s9_10y: row in 439 s (77/112, 12892 s)
+twin_proposed+random_s11_10y: row in 427 s (78/112, 12974 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_proposed+random_s13_10y: row in 450 s (79/112, 13002 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s0_10y: row in 110 s (80/112, 13056 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s2_10y: row in 113 s (81/112, 13105 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_proposed+random_s15_10y: row in 466 s (82/112, 13122 s)
+twin_conventional+conventional_s4_10y: row in 116 s (83/112, 13130 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s6_10y: row in 113 s (84/112, 13181 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s8_10y: row in 116 s (85/112, 13233 s)
+twin_conventional+conventional_s10_10y: row in 105 s (86/112, 13240 s)
+twin_conventional+conventional_s12_10y: row in 104 s (87/112, 13245 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s14_10y: row in 101 s (88/112, 13294 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s1_10y: row in 102 s (89/112, 13346 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s5_10y: row in 99 s (90/112, 13356 s)
+twin_conventional+conventional_s3_10y: row in 111 s (91/112, 13361 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s7_10y: row in 109 s (92/112, 13418 s)
+twin_conventional+conventional_s13_10y: row in 105 s (93/112, 13477 s)
+twin_conventional+conventional_s11_10y: row in 108 s (94/112, 13478 s)
+twin_conventional+conventional_s9_10y: row in 116 s (95/112, 13478 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+conventional_s15_10y: row in 112 s (96/112, 13542 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s0_10y: row in 152 s (97/112, 13640 s)
+twin_conventional+heuristic_s2_10y: row in 154 s (98/112, 13643 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s4_10y: row in 172 s (99/112, 13660 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s6_10y: row in 171 s (100/112, 13725 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s8_10y: row in 150 s (101/112, 13805 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s10_10y: row in 152 s (102/112, 13807 s)
+twin_conventional+heuristic_s12_10y: row in 146 s (103/112, 13819 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s14_10y: row in 153 s (104/112, 13890 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s3_10y: row in 140 s (105/112, 13961 s)
+twin_conventional+heuristic_s1_10y: row in 141 s (106/112, 13962 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s5_10y: row in 151 s (107/112, 13979 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s7_10y: row in 150 s (108/112, 14051 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s9_10y: row in 141 s (109/112, 14113 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s13_10y: row in 131 s (110/112, 14119 s)
+twin_conventional+heuristic_s11_10y: row in 150 s (111/112, 14123 s)
+~/.conda/envs/cnt-twin/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:299: GPInputWarning: The input matches the stored training data. Did you forget to call model.train()?
+twin_conventional+heuristic_s15_10y: row in 147 s (112/112, 14209 s)
+{"done": 112, "failed": 0, "not_started": []}
+PROVENANCE.json: 4 inputs, 4 outputs
+{"plan": "twin-decade", "job": 12, "n_rows": 112, "n_waiting": 0}

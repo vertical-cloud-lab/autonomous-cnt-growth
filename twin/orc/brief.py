@@ -7,7 +7,8 @@
 
 Run ``python -m twin.bench size`` first (it writes sizing.json), and cut the plans only once the code is committed:
 a plan is fixed to the code tree it was cut for, and an ORC job refuses to run on any other (orc.sh submit).
-Everything here is simulated, and the hours are estimates from rows measured on the runner (twin/sizing.py).
+Everything here is simulated, and the hours are estimates from rows measured on the runner and on ORC, with ORC's
+measured factor (twin/out/bench/orc_factor.json; twin/sizing.py).
 """
 from __future__ import annotations
 
@@ -38,15 +39,41 @@ def _n(v, nd=0) -> str:
     return f"{v:,.{nd}f}"
 
 
+def _long_rows_apart(p: dict, workers: int) -> dict:
+    """Give the plan's long rows (over half a job's packing budget) jobs of their own, one row a worker, and pack the
+    rest by LPT as before. A job starts its rows longest first (twin/bench.py _run), so a short row behind long ones
+    starts only when a long row ends, and a fifth long row in a four-worker job runs after another long row and can
+    pass TIME; with the long rows apart, every long row starts at the job's start."""
+    from twin import bench as B
+    tm = B.timings()
+    est = {r: B.est_seconds(B.parse_id(r), tm) or 3600.0 for j in p["jobs"] for r in j["runs"]}
+    lim = p["hours"] * 3600.0 / 2.0
+    longs = sorted((r for r in est if est[r] > lim), key=lambda r: (-est[r], r))
+    if not longs:
+        return p
+    shorts = [(r, est[r]) for r in est if est[r] <= lim]
+    groups = [longs[i:i + workers] for i in range(0, len(longs), workers)]
+    n_short = math.ceil(sum(s for _, s in shorts) / (workers * p["hours"] * 3600.0 * 0.85)) if shorts else 0
+    groups += [b[1] for b in B._lpt(shorts, max(1, n_short))] if shorts else []
+    p["jobs"] = [dict(job=i, est_core_h=round(sum(est[r] for r in g) / 3600.0, 2),
+                      est_wall_h=round(max(max(est[r] for r in g), sum(est[r] for r in g) / workers) / 3600.0, 2),
+                      max_row_h=round(max(est[r] for r in g) / 3600.0, 3), runs=g)
+                 for i, g in enumerate(groups) if g]
+    p["long_rows_apart"] = dict(rows=len(longs), over_runner_h=round(lim / 3600.0, 3))
+    (B.PLANS / f"{p['name']}.json").write_text(json.dumps(p, indent=1) + "\n")
+    return p
+
+
 def cmd_plans() -> int:
     from twin import bench as B
     from twin import sizing as S
     t = S.table()
     for order, tier, name, exps, what in ((0, 0, S.SMOKE_PLAN[0], S.SMOKE_PLAN[1], "smoke"),) + S.ORC_PLANS:
         d = t["plans"][name]
-        hours = 1.0 / S.ORC_FACTOR if name == S.SMOKE_PLAN[0] else d["time_h"] / S.ORC_FACTOR
-        p = B.plan(list(exps), name, workers=S.JOB_CPUS, hours=round(hours, 3))
-        print(f"{name}: {p['n_runs']} runs in {len(p['jobs'])} jobs, {p['est_core_h']} runner core-h, "
+        hours = 1.0 / S.ORC_FACTOR if name == S.SMOKE_PLAN[0] else d["pack_h"] / S.ORC_FACTOR
+        p = _long_rows_apart(B.plan(list(exps), name, workers=S.JOB_CPUS, hours=round(hours, 3)), S.JOB_CPUS)
+        print(f"{name}: {p['n_runs']} runs in {len(p['jobs'])} jobs "
+              f"({(p.get('long_rows_apart') or {}).get('rows', 0)} long rows apart), {p['est_core_h']} runner core-h, "
               f"too long: {len(p['too_long'])}; code tree {p['code_tree']}")
     return 0
 
@@ -184,7 +211,7 @@ def cmd_render() -> int:
     dc = _dc()
     plans = {n: json.loads((B.PLANS / f"{n}.json").read_text()) for n in t["plans"] if (B.PLANS / f"{n}.json").exists()}
     t1, t2 = t["tiers"]["1"], t["tiers"]["2"]
-    long_name, long_d = max(((n, d) for n, d in t["plans"].items() if d["order"]), key=lambda kv: kv[1]["time_h"])
+    long_name, long_d = max(((n, d) for n, d in t["plans"].items() if d["tier"] == 1), key=lambda kv: kv[1]["time_h"])
     vals = dict(TOTAL_ORC_H=_n(t1["orc_core_h"]), TOTAL_RUNNER_H=_n(t1["runner_core_h"]),
                 TIER2_ORC_H=_n(t2["orc_core_h"]), WALL_25=_n(t1["wall_h_25"], 0 if t1["wall_h_25"] >= 10 else 1),
                 LONGEST_H=_n(t1["longest_row_orc_h"], 1), LONG_PLAN=f"`{long_name}`",
@@ -275,17 +302,28 @@ def cmd_render() -> int:
            "(Sobol for grid, qNIPV for the GP arms)" if c70_short else "")
         + ". The rows made on the AMD runner record wall seconds only, with three to six rows sharing four cores, so "
         "they overstate the work by up to about 1.5 times (kept as margin).",
-        f"- **ORC:** the runner's core-hours times {S.ORC_FACTOR}, a planning factor (m8's older Xeons and m12's Zen 3 "
-        "are slower per core). The smoke job's GP check measures it. `TIME` covers a plan's longest row on ORC with a "
+        _orc_note(S) + " `TIME` covers a plan's longest row on ORC with a "
         "fifth to spare plus half an hour, so short plans get short jobs, which Slurm starts sooner and spreads "
-        "over more nodes. `MEM` covers four rows at their measured peak with a "
-        "quarter to spare. With a measured factor above 2, cut the decade plans again before submitting them "
-        f"(`python twin/orc/brief.py plans` with `ORC_FACTOR` set in `twin/sizing.py`).",
+        "over more nodes; a row whose horizon is more than three times the longest its arm was measured to (or "
+        "whose arm has no row) gets twice its estimate instead, since a row is atomic and one cut off at `TIME` is "
+        "lost whole. Jobs are still packed to the fifth-more budget, so the wider limit is slack, not room for more "
+        "rows. `MEM` covers four rows at their peak taken to the row's horizon (below) with a "
+        "quarter to spare. If a later session measures a factor above 2, cut the decade plans again before "
+        "submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).",
+        "- **Memory:** an exact-GP daily-plan row keeps what each of its fits leaves behind: 6.3 GB at day 120 "
+        "after 50 fits on the runner, and ORC's first calibration copy of the 200-day row passed 27 GB and was killed "
+        "at its 32 GB, while one plan alone stays near 4 GB at any data size. So `MEM` takes each row's peak to its "
+        f"horizon: about {_n(t['plans']['twin-window-1y']['peak_row_mb'] / 1024, 0)} GB "
+        f"a row at a year, and {_n(t['plans']['twin-gp-decade']['peak_row_mb'] / 1024, 0)} GB at ten years. Tier 2's "
+        "exact-GP decade therefore needs more than an m12 node's 512 GB a row, and can't run until child 4's exact-GP "
+        "code frees what a fit leaves; the sparse arms grow far less.",
         "- **What is least certain:** decade rows past the largest measured size (they end near "
         f"{_n(max((v.get('stripes_end') or 0) for v in t['arms'].values()))} stripes), and calibrations made on rows "
         f"of {_horizon(min(tw_h)) if tw_h else '?'} to {_horizon(max(tw_h)) if tw_h else '?'}. Rows record their CPU "
         "seconds at every plan, so the first fetched decade rows resize the rest (`python -m twin.bench size`).",
     ]
+    vals.update(_orc_vals(S))
+    vals["SMOKE_MEM"] = f"{max(32, t['plans'][S.SMOKE_PLAN[0]]['mem_gb'])}G"
     vals["ROWS_TABLE"] = _rows_table(t)
     vals["HOURS_NOTES"] = "\n".join(notes)
     vals["DATA_MB"] = _n(_data_mb(t), 0)
@@ -317,6 +355,46 @@ def cmd_render() -> int:
     print(f"wrote {BRIEF.relative_to(ROOT)}: tier 1 {vals['TOTAL_ORC_H']} ORC core-h, tier 2 {vals['TIER2_ORC_H']}, "
           f"wall {vals['WALL_25']} h with 25 jobs, longest row {vals['LONGEST_H']} h; no placeholder left")
     return 0
+
+
+def _orc_note(S) -> str:
+    """The ORC factor's basis: measured (twin/out/bench/orc_factor.json) or the planning factor."""
+    o = S.ORC
+    if not o:
+        return (f"- **ORC:** the runner's core-hours times {S.ORC_FACTOR}, a planning factor (m8's older Xeons and "
+                "m12's Zen 3 are slower per core). The smoke job's GP check measures it.")
+    g = [m for m in o["measured"] if m["kind"] == "gpcheck"]
+    rows = [m for m in o["measured"] if m["kind"] == "row"]
+    parts = []
+    if g:
+        lo, hi = min(m["orc_s"] for m in g), max(m["orc_s"] for m in g)
+        parts.append(f"the GP check took {lo:.0f} to {hi:.0f} s in {len(g)} jobs, against {g[0]['runner_s']:.0f} s on "
+                     f"the runner ({min(m['ratio'] for m in g):.2f} to {max(m['ratio'] for m in g):.2f})")
+    for m in rows:
+        parts.append(f"{m['arm']} seed {m['seed']} took {m['orc_cpu_s']:,.0f} CPU-s to day {m['day']:.0f} against "
+                     f"{m['runner_cpu_s']:,.0f} on the runner ({m['ratio']:.2f}; {m['orc_results']} and "
+                     f"{m['runner_results']} results by then)")
+    return (f"- **ORC:** an ORC core takes {S.ORC_FACTOR:.2f} times the runner's time. This was measured on "
+            f"{_cpu_short(o['machines'][0]['cpu'])} nodes ({o['machines'][0].get('where', 'm12')}) in the ORC session "
+            f"of {o['session']['date']}: {'; '.join(parts)}. The sizes take the largest ratio (the safe side). Rows "
+            "made on ORC count at the seconds they took there.")
+
+
+def _orc_vals(S) -> dict:
+    """The template's words for the factor: measured or planning."""
+    o = S.ORC
+    f = f"{S.ORC_FACTOR:.2f}" if o else f"{S.ORC_FACTOR:g}"
+    if o:
+        speed = (f"ORC's cores take {f} times the runner's time, as measured in the ORC session of "
+                 f"{o['session']['date']}")
+        basis = ("Every number is an estimate from rows measured on the runner and on ORC "
+                 "(\"The rows the sizes rest on\").")
+        who = "The runner and the first ORC session made the smoke rows and the rows that size the grid"
+    else:
+        speed = f"ORC's cores are taken as {f} times slower until the smoke job measures it"
+        basis = "Every number is an estimate from rows measured on the runner."
+        who = "The runner made the smoke rows and one seed of each arm that sizes the grid"
+    return dict(ORC_FACTOR=f, ORC_SPEED=speed, SIZE_BASIS=basis, WHO_MEASURED=who)
 
 
 def _row_h(t: dict, arm: str, horizon: str) -> float:

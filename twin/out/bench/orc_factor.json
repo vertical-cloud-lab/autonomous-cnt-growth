@@ -1,0 +1,114 @@
+{
+ "factor": 1.73,
+ "rule": "the largest measured ratio (the safe side)",
+ "machines": [
+  {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "glibc": "glibc-2.34",
+   "where": "m12 (zen3)"
+  }
+ ],
+ "runner": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "gpcheck_s": 130.0
+ },
+ "session": {
+  "date": "2026-12-18",
+  "thread": "issue 84",
+  "run": "49981721876"
+ },
+ "measured": [
+  {
+   "kind": "gpcheck",
+   "job": "16376705",
+   "plan": "orc-smoke",
+   "orc_s": 95.3,
+   "runner_s": 130.0,
+   "ratio": 0.733
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16377300",
+   "plan": "orc-smoke",
+   "orc_s": 94.5,
+   "runner_s": 130.0,
+   "ratio": 0.727
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16377305",
+   "plan": "orc-calib",
+   "orc_s": 82.6,
+   "runner_s": 130.0,
+   "ratio": 0.635
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16377389",
+   "plan": "orc-calib-extra",
+   "orc_s": 82.6,
+   "runner_s": 130.0,
+   "ratio": 0.635
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16380806",
+   "plan": "c70-decade",
+   "orc_s": 101.9,
+   "runner_s": 130.0,
+   "ratio": 0.784
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16381165",
+   "plan": "twin-decade",
+   "orc_s": 81.7,
+   "runner_s": 130.0,
+   "ratio": 0.628
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16381908",
+   "plan": "c70-decade",
+   "orc_s": 99.1,
+   "runner_s": 130.0,
+   "ratio": 0.762
+  },
+  {
+   "kind": "gpcheck",
+   "job": "16382906",
+   "plan": "twin-window-1y",
+   "orc_s": 81.2,
+   "runner_s": 130.0,
+   "ratio": 0.625
+  },
+  {
+   "kind": "row",
+   "arm": "proposed+qnipv-w24",
+   "seed": 0,
+   "day": 120.0,
+   "orc_row": "twin_proposed+qnipv-w24_s0_200d",
+   "runner_row": "twin_proposed+qnipv-w24_s0_120d",
+   "runner_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "orc_cpu_s": 611.4,
+   "runner_cpu_s": 352.7,
+   "orc_results": 401,
+   "runner_results": 402,
+   "ratio": 1.734
+  },
+  {
+   "kind": "row",
+   "arm": "proposed+sparse_qnipv-w24",
+   "seed": 0,
+   "day": 120.0,
+   "orc_row": "twin_proposed+sparse_qnipv-w24_s0_1y",
+   "runner_row": "twin_proposed+sparse_qnipv-w24_s0_120d",
+   "runner_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "orc_cpu_s": 27.6,
+   "runner_cpu_s": 20.8,
+   "orc_results": 378,
+   "runner_results": 401,
+   "ratio": 1.33
+  }
+ ]
+}

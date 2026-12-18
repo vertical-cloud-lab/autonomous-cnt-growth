@@ -1,0 +1,9 @@
+plan orc-smoke, job 0: array job 16376705 on partition m12, 4 CPUs, --hours 0.57 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 95.3}
+Stopped: probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r
+GP check exit 1 on this node: no rows made here (twin/out/bench/slices/orc-smoke/job-0/gpcheck.json)
+PROVENANCE.json: 4 inputs, 2 outputs
+{"plan": "orc-smoke", "job": 0, "n_rows": 0, "n_waiting": 8}

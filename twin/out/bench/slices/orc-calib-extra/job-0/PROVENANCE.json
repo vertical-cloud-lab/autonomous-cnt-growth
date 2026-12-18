@@ -1,0 +1,67 @@
+{
+ "job_id": "16377389",
+ "array_task": "0",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "4",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-14T18:05:08Z",
+ "end_utc": "2026-12-15T09:45:54Z",
+ "commit": "6a7b64835e7e1e1e39c66cc14559257f5feded4e",
+ "command": "python -m twin.bench ids <job 0 of orc-calib-extra> --slice orc-calib-extra-0 --workers 4 --hours 23.49",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/orc-calib-extra/job-0/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 5024,
+   "sha256": "16b6a60f5da9e91554ab08b5f0d52ba42b94bdc7f0058c7f362a5052ed0c91b6"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/orc-calib-extra/job-0/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/orc-calib-extra/job-0/gpcheck.json",
+   "bytes": 3199,
+   "sha256": "f3e89b6e2bd395e82bd16a36578d749c5e72e1face2bad9411699aa2a74a5e90"
+  },
+  {
+   "path": "twin/out/bench/slices/orc-calib-extra/job-0/ids.log",
+   "bytes": 1826,
+   "sha256": "39e2d6955a2fc3ff13c9f3fb1edf4012db54c4ce26b5e35a18bac07f121770b7"
+  },
+  {
+   "path": "twin/out/bench/runs/smoke_model.slice-orc-calib-extra-0.jsonl",
+   "bytes": 28933,
+   "sha256": "820b758ebc89117c6d14dd92fa364049341ebf3ad08d9783cbcc3916ea8fc37a"
+  }
+ ],
+ "dropped": "nothing: rows are complete records (no checkpoints, no intermediate files)"
+}

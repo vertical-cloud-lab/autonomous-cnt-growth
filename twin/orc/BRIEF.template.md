@@ -7,13 +7,11 @@ comment with the ORC handle (the usual Claude handle with `-orc` added; named in
 run in the `byu-rc` environment, then give it the verification code when it asks.
 
 **Size:** tier 1 is about {{TOTAL_ORC_H}} ORC core-hours of CPU work, no GPUs ({{TOTAL_RUNNER_H}} on the runner's
-cores; ORC's cores are taken as 1.5 times slower until the smoke job measures it). Tier 2, which Sterling may add,
+cores; {{ORC_SPEED}}). Tier 2, which Sterling may add,
 is {{TIER2_ORC_H}} more. The table under "Expected hours" breaks it down. With 25 four-core jobs at once, tier 1 takes
-about {{WALL_25}} hours of wall time, set by its longest single row ({{LONGEST_H}} hours on ORC). Every number is an
-estimate from rows measured on the runner.
+about {{WALL_25}} hours of wall time, set by its longest single row ({{LONGEST_H}} hours on ORC). {{SIZE_BASIS}}
 
-**Why ORC:** {{WHY_ORC}}. The runner made the smoke rows and one seed of each arm that sizes the grid; the grid is
-this brief.
+**Why ORC:** {{WHY_ORC}}. {{WHO_MEASURED}}; the grid is this brief.
 
 **Sharing the session.** Two other briefs are waiting for ORC. They live on other threads, and each commits its
 results to its own branch:
@@ -51,13 +49,15 @@ the plan's commit.
    job may ask for with no QOS set: plan {{LONG_PLAN}} needs {{LONG_TIME}}. Rows are atomic, so a row longer than the
    limit never finishes and only burns its hours. If the limit is shorter than a plan's `TIME`, cut that plan again on
    the runner for the limit: `python -m twin.bench plan <its experiments> --name <plan> --workers 4 --hours <limit in
-   hours / 1.5>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
+   hours / {{ORC_FACTOR}}>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
    the rows left out. Also report the CPU models and features per partition (`sinfo -o "%P %f"`).
 1. **Setup** (login node; compute nodes have no internet): `bash $RUN_DIR/repo/twin/orc/orc.sh setup`. It builds
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the
    versions. Then `conda activate cnt-twin && cd $RUN_DIR/repo && python -m twin.repro env`: the pin must read
    `portable` with no problems. Report the versions and the CPU.
-2. **Smoke test** (about 15 minutes): `TIME=01:00:00 bash twin/orc/orc.sh submit twin/out/bench/plans/orc-smoke.json`.
+2. **Smoke test** (about 15 minutes): `TIME=01:00:00 MEM={{SMOKE_MEM}} bash twin/orc/orc.sh submit
+   twin/out/bench/plans/orc-smoke.json` (the 16 GB default is too little: on 2026-12-14 the exact-GP row's four
+   worker processes went past it).
    Each task first runs the GP determinism check against the runner's reference (`twin/out/checks/gpcheck.json`,
    made on an {{REF_CPU}}). Read the verdict at the top of each task's log in `$RUN_DIR/logs/`:
    - **"match", or "Accepted"** (byu-vcl's rule): ORC computes what the runner computed. Go on.
@@ -72,14 +72,26 @@ the plan's commit.
 
    Report the check's seconds: ORC's factor is those seconds over the runner's {{GPCHECK_S}} s. Then fetch the smoke
    plan (step 5) and rerun its rows (step 6).
-3. **Submit, in this order** (`orc.sh submit` is safe to repeat; it submits only jobs with runs left):
+3. **Submit, in this order** (`orc.sh submit` is safe to repeat; it submits only jobs with runs left).
+   **Files first:** each job is a worktree of about 3,900 files, made at submit, and home has a 2M-file limit
+   that every session on the account shares (1.82M were used on 2026-12-14, when 21 coupled-cht cases writing at
+   once ran it out). Put the grid's plans in ORC's autodelete scratch (20 TiB, its own 2M-file limit) through a
+   link, so every path stays under the run folder: `AD=/nobackup/autodelete/usr/$USER/cnt_hpc/runs/<thread>-<run
+   id>; mkdir -p $AD/twin && ln -s $AD/twin <run folder>/twin-ad && ln -s <run folder>/twin/repo $AD/twin/repo`,
+   then `RUN_DIR=<run folder>/twin-ad` for the grid's submits and `ORC_RUN_DIR='$HOME/cnt_hpc/runs/<thread>-<run
+   id>/twin-ad'` for their fetches (single quotes: ORC's shell expands `$HOME`; a `~` there is not expanded).
+   The autodelete space purges files left unread for a while, so fetch within days. Check the limits with
+   `orcquota` (it prints the username: read the numbers only).
+
 
    | Order | Plan | What | Rows | ORC core-hours | Settings |
    |---|---|---|---|---|---|
 {{PLAN_TABLE}}
 
-   Put each plan's settings in front of its submit, e.g. `TIME=... MEM=... bash twin/orc/orc.sh submit
-   twin/out/bench/plans/<plan>.json`, with `TWIN_CROSS_CPU=1` if step 2 needed it. Tier 1 is orders 1 to 3; submit
+   Put each plan's settings in front of its submit, e.g. `ORC_FACTOR={{ORC_FACTOR}} TIME=... MEM=... bash
+   twin/orc/orc.sh submit twin/out/bench/plans/<plan>.json`, with `TWIN_CROSS_CPU=1` if step 2 needed it.
+   `ORC_FACTOR` sets when a job stops starting rows (`TIME` less the longest row and a quarter hour); without it an
+   older `orc.sh` assumes 1.5, which for the decade plans leaves a quarter hour. Tier 1 is orders 1 to 3; submit
    tier 2 (order 4 on) only if Sterling's comment asks for it. Set no QOS (ORC chooses). Keep one plan on one CPU
    model where you can (`CONSTRAINT`: `zen3` asks for m12's AMD nodes; `sinfo -o "%P %f"` lists the features), so
    its rows can be rerun on a node like the one that made them. If ORC's factor from step 2 is above 2, say so
@@ -90,7 +102,7 @@ the plan's commit.
    was cancelled or hit its limit is fixed by running `submit` again: rows are atomic, so only unfinished rows
    rerun. Read a failed task's log in `$RUN_DIR/logs/`. Don't cancel jobs you didn't submit in this session.
 5. **Bring back** (on the runner, in this repo's checkout, per plan, as plans finish):
-   `ORC_RUN_DIR=~/cnt_hpc/runs/<thread>-<run id> bash twin/orc/orc.sh fetch twin/out/bench/plans/<plan>.json`
+   `ORC_RUN_DIR='$HOME/cnt_hpc/runs/<thread>-<run id>' bash twin/orc/orc.sh fetch twin/out/bench/plans/<plan>.json`
    (add `/twin` to `ORC_RUN_DIR` if the twin has its own subfolder).
    It packs on ORC (rows, each job's `PROVENANCE.json`, environment lock, GP check and manifest, the plan's
    `MANIFEST.csv`, scrubbed logs), copies the tarball over the open connection, folds the rows into
