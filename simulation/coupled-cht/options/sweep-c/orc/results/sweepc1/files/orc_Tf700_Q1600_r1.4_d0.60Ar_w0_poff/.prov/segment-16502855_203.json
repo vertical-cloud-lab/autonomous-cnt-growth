@@ -1,0 +1,74 @@
+{
+ "segment": "16502855_203",
+ "start_utc": "2026-12-18T04:42:22Z",
+ "start_epoch": 1797568942.8216245,
+ "job": "sweepc",
+ "campaign": "sweepc1",
+ "slurm": {
+  "job_id": "16502855",
+  "array_job_id": "16502530",
+  "array_task_id": "203",
+  "job_name": "sweepC-grid",
+  "partition": "m9",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m9-13-1"
+ },
+ "node": {
+  "node": "m9-13-1",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+  "cores": 28,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "357af4a6193476b40d90da72217776e742ec1408",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-18T04:42:24Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/sweep-c/run3d.py ~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/orc/specs/grid_3d.jsonl --row 203"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "sweepc1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "24576"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16502855_203.sh",
+  "bytes": 2686,
+  "sha256": "1bfe2424b45078c4b1c530632893da7c88ee52353e40cf6ed06c54877c75ee2a"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/c_case.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/c_gas1d.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/out/mesh/c_coarse/cell.msh",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/common.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/orc/specs/grid_3d.jsonl",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/run3d.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/props.py",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-18T04:54:36Z",
+ "elapsed_s": 733.9,
+ "exit_code": 0,
+ "state": "finished",
+ "dropped": [
+  "time folder 1500: intermediate field, superseded by 3000",
+  "time folder 2000: intermediate field, superseded by 3000",
+  "time folder 2500: intermediate field, superseded by 3000",
+  "processor* folders: decomposed copies of the reconstructed fields"
+ ]
+}

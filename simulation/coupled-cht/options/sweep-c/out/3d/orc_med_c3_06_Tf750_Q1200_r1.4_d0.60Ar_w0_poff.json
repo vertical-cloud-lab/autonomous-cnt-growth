@@ -1,0 +1,459 @@
+{
+ "name": "orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff",
+ "time": "3000",
+ "spec": {
+  "name": "orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff",
+  "mesh": "c_medium",
+  "preheat": "off",
+  "T_growth_C": 750.0,
+  "gas": {
+   "C2H4": 279.99999999999994,
+   "H2": 200.00000000000003,
+   "AR": 720.0
+  },
+  "sccm": 1200.0,
+  "P": 101325.0,
+  "iters": 3000,
+  "writeInterval": 500,
+  "nPhi": 2,
+  "nTheta": 3,
+  "solverFreq": 10,
+  "T_room": 295.15,
+  "h_air": 6.0,
+  "h_slot": 3.0,
+  "T_slot": 300.0,
+  "eps_channel": 0.85,
+  "init_T": 1000.0,
+  "gas1d_csv": "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/out/3d/gas1d/orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff.csv",
+  "sweep_case": {
+   "Q_sccm": 1200.0,
+   "r": 1.4,
+   "dil": 0.6,
+   "inert": "Ar",
+   "water_ppm": 0.0,
+   "Tp_C": null,
+   "Tf_C": 750.0,
+   "iters": 3000,
+   "init_from": "",
+   "mesh": "c_medium"
+  },
+  "T_inlet": 319.79,
+  "T_backflow": 513.9,
+  "mdot_kg_s": 2.752920072630757e-05,
+  "half_model": false,
+  "eps_eff": 0.6755
+ },
+ "patch_bc": {
+  "slot": {
+   "Ta_K": 300.0,
+   "h_W_m2K": 3.0,
+   "emissivity": 0.75
+  },
+  "flat_out": {
+   "Ta_K": 1023.15,
+   "h_W_m2K": 15.41,
+   "emissivity": 0.6755
+  },
+  "tpm00": {
+   "Ta_K": 1020.04,
+   "h_W_m2K": 15.372,
+   "emissivity": 0.6755
+  },
+  "tpm01": {
+   "Ta_K": 995.44,
+   "h_W_m2K": 15.071,
+   "emissivity": 0.6755
+  },
+  "tpm02": {
+   "Ta_K": 947.93,
+   "h_W_m2K": 14.486,
+   "emissivity": 0.6755
+  },
+  "tpm03": {
+   "Ta_K": 880.74,
+   "h_W_m2K": 13.648,
+   "emissivity": 0.6755
+  },
+  "tpm04": {
+   "Ta_K": 798.45,
+   "h_W_m2K": 12.606,
+   "emissivity": 0.6755
+  },
+  "tpm05": {
+   "Ta_K": 706.66,
+   "h_W_m2K": 11.419,
+   "emissivity": 0.6755
+  },
+  "tpm06": {
+   "Ta_K": 611.64,
+   "h_W_m2K": 10.158,
+   "emissivity": 0.6755
+  },
+  "tpm07": {
+   "Ta_K": 519.85,
+   "h_W_m2K": 8.905,
+   "emissivity": 0.6755
+  },
+  "tpm08": {
+   "Ta_K": 437.56,
+   "h_W_m2K": 7.745,
+   "emissivity": 0.6755
+  },
+  "tpm09": {
+   "Ta_K": 370.37,
+   "h_W_m2K": 6.766,
+   "emissivity": 0.6755
+  },
+  "tpm10": {
+   "Ta_K": 322.86,
+   "h_W_m2K": 6.054,
+   "emissivity": 0.6755
+  },
+  "tpm11": {
+   "Ta_K": 298.26,
+   "h_W_m2K": 5.678,
+   "emissivity": 0.6755
+  },
+  "room_out": {
+   "Ta_K": 295.15,
+   "h_W_m2K": 6.0,
+   "emissivity": 0.75
+  },
+  "tpp00": {
+   "Ta_K": 1020.04,
+   "h_W_m2K": 15.372,
+   "emissivity": 0.6755
+  },
+  "tpp01": {
+   "Ta_K": 995.44,
+   "h_W_m2K": 15.071,
+   "emissivity": 0.6755
+  },
+  "tpp02": {
+   "Ta_K": 947.93,
+   "h_W_m2K": 14.486,
+   "emissivity": 0.6755
+  },
+  "tpp03": {
+   "Ta_K": 880.74,
+   "h_W_m2K": 13.648,
+   "emissivity": 0.6755
+  },
+  "tpp04": {
+   "Ta_K": 798.45,
+   "h_W_m2K": 12.606,
+   "emissivity": 0.6755
+  },
+  "tpp05": {
+   "Ta_K": 706.66,
+   "h_W_m2K": 11.419,
+   "emissivity": 0.6755
+  },
+  "tpp06": {
+   "Ta_K": 611.64,
+   "h_W_m2K": 10.158,
+   "emissivity": 0.6755
+  },
+  "tpp07": {
+   "Ta_K": 519.85,
+   "h_W_m2K": 8.905,
+   "emissivity": 0.6755
+  },
+  "tpp08": {
+   "Ta_K": 437.56,
+   "h_W_m2K": 7.745,
+   "emissivity": 0.6755
+  },
+  "tpp09": {
+   "Ta_K": 370.37,
+   "h_W_m2K": 6.766,
+   "emissivity": 0.6755
+  },
+  "tpp10": {
+   "Ta_K": 322.86,
+   "h_W_m2K": 6.054,
+   "emissivity": 0.6755
+  },
+  "tpp11": {
+   "Ta_K": 298.26,
+   "h_W_m2K": 5.678,
+   "emissivity": 0.6755
+  }
+ },
+ "coupon_top": {
+  "center_C": 739.0,
+  "min_C": 737.2,
+  "max_C": 739.0,
+  "mean_C": 738.3,
+  "range_K": 1.8,
+  "offset_from_setpoint_K": 11.0
+ },
+ "squares": {
+  "1mm": {
+   "range_K": 0.01,
+   "dev_K": 0.01,
+   "mean_C": 739.0
+  },
+  "2mm": {
+   "range_K": 0.04,
+   "dev_K": 0.02,
+   "mean_C": 739.0
+  },
+  "3mm": {
+   "range_K": 0.1,
+   "dev_K": 0.06,
+   "mean_C": 738.9
+  },
+  "4mm": {
+   "range_K": 0.18,
+   "dev_K": 0.11,
+   "mean_C": 738.9
+  },
+  "5mm": {
+   "range_K": 0.28,
+   "dev_K": 0.17,
+   "mean_C": 738.9
+  },
+  "6mm": {
+   "range_K": 0.39,
+   "dev_K": 0.25,
+   "mean_C": 738.8
+  },
+  "7mm": {
+   "range_K": 0.52,
+   "dev_K": 0.33,
+   "mean_C": 738.8
+  },
+  "8mm": {
+   "range_K": 0.67,
+   "dev_K": 0.41,
+   "mean_C": 738.7
+  },
+  "9mm": {
+   "range_K": 0.83,
+   "dev_K": 0.52,
+   "mean_C": 738.7
+  },
+  "10mm": {
+   "range_K": 1.01,
+   "dev_K": 0.63,
+   "mean_C": 738.6
+  },
+  "11mm": {
+   "range_K": 1.18,
+   "dev_K": 0.73,
+   "mean_C": 738.6
+  },
+  "12mm": {
+   "range_K": 1.36,
+   "dev_K": 0.84,
+   "mean_C": 738.5
+  },
+  "13mm": {
+   "range_K": 1.55,
+   "dev_K": 0.96,
+   "mean_C": 738.4
+  },
+  "14mm": {
+   "range_K": 1.73,
+   "dev_K": 1.06,
+   "mean_C": 738.3
+  }
+ },
+ "uniform_zone_coupon": {
+  "square_pm5K_mm": 14.0,
+  "circle_pm5K_mm": 14.0,
+  "square_pm10K_mm": 14.0,
+  "circle_pm10K_mm": 14.0,
+  "square_pm20K_mm": 14.0,
+  "circle_pm20K_mm": 14.0
+ },
+ "window": {
+  "slot_face": {
+   "min_C": 612.4,
+   "max_C": 693.8,
+   "mean_C": 641.1
+  },
+  "outer_face": {
+   "min_C": 612.4,
+   "max_C": 747.2
+  },
+  "inner_face": {
+   "min_C": 634.0,
+   "max_C": 744.8
+  },
+  "slot_center": {
+   "outer_C": 613.3,
+   "inner_C": 634.6,
+   "through_thickness_K": 21.4
+  }
+ },
+ "gas": {
+  "volume_L_full": 0.7655,
+  "volume_above_700C_L_full": 0.2728,
+  "mean_C_at_coupon_x": 725.1,
+  "mean_C_at_x_m100": 610.0,
+  "mean_C_at_x_p250": 240.2,
+  "time_above_700C_s_whole_zone": 3.72,
+  "time_above_700C_s_upstream_of_coupon": 1.39,
+  "residence_s_growth_zone": 14.02,
+  "just_above_coupon_C": 738.3
+ },
+ "parts": {
+  "tube": {
+   "min_C": 96.4,
+   "max_C": 747.2,
+   "mean_C": 691.0
+  },
+  "sled": {
+   "min_C": 721.3,
+   "max_C": 744.3,
+   "mean_C": 736.3
+  },
+  "carrier": {
+   "min_C": 722.1,
+   "max_C": 740.6,
+   "mean_C": 735.9
+  },
+  "coupon": {
+   "min_C": 737.1,
+   "max_C": 739.0,
+   "mean_C": 738.2
+  }
+ },
+ "outside_heat_W_full_tube": {
+  "slot": 21.64,
+  "flat_out": -81.33,
+  "tpm00": -10.18,
+  "tpm01": -9.8,
+  "tpm02": -7.35,
+  "tpm03": -3.94,
+  "tpm04": -0.41,
+  "tpm05": 2.45,
+  "tpm06": 4.23,
+  "tpm07": 5.02,
+  "tpm08": 5.11,
+  "tpm09": 4.8,
+  "tpm10": 4.3,
+  "tpm11": 3.72,
+  "room_out": 21.76,
+  "tube_cut": -0.0,
+  "tpp00": -7.82,
+  "tpp01": -7.21,
+  "tpp02": -4.64,
+  "tpp03": -1.19,
+  "tpp04": 2.22,
+  "tpp05": 4.91,
+  "tpp06": 6.51,
+  "tpp07": 7.1,
+  "tpp08": 7.01,
+  "tpp09": 6.53,
+  "tpp10": 5.9,
+  "tpp11": 5.21
+ },
+ "outside_total_W": -15.45,
+ "convergence": {
+  "iteration": 3000.0,
+  "coupon_probe_C": [
+   738.96,
+   738.98,
+   738.91,
+   737.19
+  ],
+  "coupon_change_last_200_it_K": [
+   -0.0,
+   0.005,
+   -0.013,
+   -0.001
+  ],
+  "tube_probe_C": [
+   621.11,
+   621.11,
+   733.28,
+   740.98,
+   291.19
+  ],
+  "tube_change_last_200_it_K": [
+   -0.003,
+   -0.003,
+   0.002,
+   -0.006,
+   0.002
+  ]
+ },
+ "window_stress": {
+  "case": "orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff",
+  "time": "3000",
+  "method": "CalculiX static thermal stress, one-way map of the OpenFOAM tube field",
+  "material": {
+   "E_GPa": 72.7,
+   "nu": 0.17,
+   "cte_per_K": 5.5e-07,
+   "source": "GE 214 class fused quartz, room temperature"
+  },
+  "mesh": {
+   "nodes": 89382,
+   "elements": 50651,
+   "type": "C3D10"
+  },
+  "ccx": {
+   "seconds": 49.6,
+   "log": "sweep-c/out/3d/window_ccx/orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff/job.log",
+   "warnings": 0
+  },
+  "window_flat": {
+   "max_principal_MPa": 2.95,
+   "at_mm": [
+    0.7,
+    25.0,
+    -3.0
+   ],
+   "T_there_C": 612.9,
+   "over_slot_max_MPa": 2.95,
+   "over_slot_min_MPa": 0.98
+  },
+  "whole_part_incl_sharp_edges": {
+   "max_principal_MPa": 2.95,
+   "at_mm": [
+    0.7,
+    25.0,
+    -3.0
+   ],
+   "note": "the same point as the window flat's peak"
+  },
+  "temperatures_C": {
+   "window_max": 744.3,
+   "window_min": 612.6,
+   "slot_center_outer": 613.0,
+   "slot_center_inner": 634.9
+  },
+  "analytic": {
+   "alpha_E_MPa_per_K": 0.04,
+   "plate_held_flat_face_difference_MPa": 0.53,
+   "cold_spot_in_large_plate_MPa": 2.62,
+   "fully_restrained_MPa": 6.32,
+   "dT_through_thickness_K": 21.8,
+   "dT_inplane_K": 131.3
+  },
+  "allowable_MPa": 7.0
+ },
+ "timing": {
+  "setup_s": 31.8,
+  "solve_and_post_s": 1098.5,
+  "iterations": 3000,
+  "returncode": 0
+ },
+ "sweep_case": {
+  "name": "orc_med_c3_06_Tf750_Q1200_r1.4_d0.60Ar_w0_poff",
+  "Q_sccm": 1200.0,
+  "r": 1.4,
+  "dil": 0.6,
+  "inert": "Ar",
+  "water_ppm": 0.0,
+  "Tp_C": null,
+  "Tf_C": 750.0,
+  "iters": 3000,
+  "init_from": "",
+  "mesh": "c_medium"
+ }
+}

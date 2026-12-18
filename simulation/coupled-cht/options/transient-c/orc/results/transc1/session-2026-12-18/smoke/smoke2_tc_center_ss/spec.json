@@ -1,0 +1,178 @@
+{
+ "name": "smoke2_tc_center_ss",
+ "mesh": "c_coarse",
+ "preheat": "off",
+ "T_growth_C": 750.0,
+ "gas": {
+  "C2H4": 875.0,
+  "H2": 625.0
+ },
+ "sccm": 1500.0,
+ "P": 101325.0,
+ "iters": 500,
+ "writeInterval": 500,
+ "nPhi": 2,
+ "nTheta": 3,
+ "solverFreq": 10,
+ "T_room": 295.15,
+ "h_air": 6.0,
+ "h_slot": 3.0,
+ "T_slot": 300.0,
+ "eps_channel": 0.85,
+ "init_T": 1000.0,
+ "gas1d_csv": "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/out/steady3d/gas1d/smoke2_tc_center_ss.csv",
+ "sweep_case": {
+  "Q_sccm": 1500.0,
+  "r": 1.4,
+  "dil": 0.0,
+  "inert": "Ar",
+  "water_ppm": 0.0,
+  "Tp_C": null,
+  "Tf_C": 750.0,
+  "iters": 500,
+  "init_from": "",
+  "mesh": "c_coarse"
+ },
+ "T_inlet": 317.21,
+ "T_backflow": 526.57,
+ "mdot_kg_s": 1.9189855347909074e-05,
+ "half_model": false,
+ "patch_bc": {
+  "slot": {
+   "Ta_K": 300.0,
+   "h_W_m2K": 3.0,
+   "emissivity": 0.75
+  },
+  "flat_out": {
+   "Ta_K": 1023.15,
+   "h_W_m2K": 15.41,
+   "emissivity": 0.6755
+  },
+  "tpm00": {
+   "Ta_K": 1020.04,
+   "h_W_m2K": 15.372,
+   "emissivity": 0.6755
+  },
+  "tpm01": {
+   "Ta_K": 995.44,
+   "h_W_m2K": 15.071,
+   "emissivity": 0.6755
+  },
+  "tpm02": {
+   "Ta_K": 947.93,
+   "h_W_m2K": 14.486,
+   "emissivity": 0.6755
+  },
+  "tpm03": {
+   "Ta_K": 880.74,
+   "h_W_m2K": 13.648,
+   "emissivity": 0.6755
+  },
+  "tpm04": {
+   "Ta_K": 798.45,
+   "h_W_m2K": 12.606,
+   "emissivity": 0.6755
+  },
+  "tpm05": {
+   "Ta_K": 706.66,
+   "h_W_m2K": 11.419,
+   "emissivity": 0.6755
+  },
+  "tpm06": {
+   "Ta_K": 611.64,
+   "h_W_m2K": 10.158,
+   "emissivity": 0.6755
+  },
+  "tpm07": {
+   "Ta_K": 519.85,
+   "h_W_m2K": 8.905,
+   "emissivity": 0.6755
+  },
+  "tpm08": {
+   "Ta_K": 437.56,
+   "h_W_m2K": 7.745,
+   "emissivity": 0.6755
+  },
+  "tpm09": {
+   "Ta_K": 370.37,
+   "h_W_m2K": 6.766,
+   "emissivity": 0.6755
+  },
+  "tpm10": {
+   "Ta_K": 322.86,
+   "h_W_m2K": 6.054,
+   "emissivity": 0.6755
+  },
+  "tpm11": {
+   "Ta_K": 298.26,
+   "h_W_m2K": 5.678,
+   "emissivity": 0.6755
+  },
+  "room_out": {
+   "Ta_K": 295.15,
+   "h_W_m2K": 6.0,
+   "emissivity": 0.75
+  },
+  "tpp00": {
+   "Ta_K": 1020.04,
+   "h_W_m2K": 15.372,
+   "emissivity": 0.6755
+  },
+  "tpp01": {
+   "Ta_K": 995.44,
+   "h_W_m2K": 15.071,
+   "emissivity": 0.6755
+  },
+  "tpp02": {
+   "Ta_K": 947.93,
+   "h_W_m2K": 14.486,
+   "emissivity": 0.6755
+  },
+  "tpp03": {
+   "Ta_K": 880.74,
+   "h_W_m2K": 13.648,
+   "emissivity": 0.6755
+  },
+  "tpp04": {
+   "Ta_K": 798.45,
+   "h_W_m2K": 12.606,
+   "emissivity": 0.6755
+  },
+  "tpp05": {
+   "Ta_K": 706.66,
+   "h_W_m2K": 11.419,
+   "emissivity": 0.6755
+  },
+  "tpp06": {
+   "Ta_K": 611.64,
+   "h_W_m2K": 10.158,
+   "emissivity": 0.6755
+  },
+  "tpp07": {
+   "Ta_K": 519.85,
+   "h_W_m2K": 8.905,
+   "emissivity": 0.6755
+  },
+  "tpp08": {
+   "Ta_K": 437.56,
+   "h_W_m2K": 7.745,
+   "emissivity": 0.6755
+  },
+  "tpp09": {
+   "Ta_K": 370.37,
+   "h_W_m2K": 6.766,
+   "emissivity": 0.6755
+  },
+  "tpp10": {
+   "Ta_K": 322.86,
+   "h_W_m2K": 6.054,
+   "emissivity": 0.6755
+  },
+  "tpp11": {
+   "Ta_K": 298.26,
+   "h_W_m2K": 5.678,
+   "emissivity": 0.6755
+  }
+ },
+ "eps_eff": 0.6755
+}

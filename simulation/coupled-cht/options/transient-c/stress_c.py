@@ -34,6 +34,7 @@ for p in (str(HERE), str(ROOT), str(ROOT / "precice"), str(OPT)):
 import ccx  # noqa: E402
 import csolid as S  # noqa: E402
 import c_mesh as CM  # noqa: E402
+from post_c import window_blocks  # noqa: E402
 
 RUNS = Path(os.environ.get("CHT_RUNS", "/home/runner/work/cht-runs"))
 OUT = HERE / "out" / "stress"
@@ -125,6 +126,9 @@ def main(name: str, times: list[float], parts: list[str]):
         frd, init_inp = run / "solid" / "solid.frd", run / "solid" / "init.inp"
     nodes, elems = load_model(info["spec"].get("level", "coarse"))
     res = ccx.read_frd(frd, fields=("NDTEMP",))["NDTEMP"]
+    if not name.startswith("unload_"):         # one block per coupling window, not per implicit iteration (post_c.py)
+        keep, _ = window_blocks(run / "solid", [t for t, _ in res], info["spec"]["mode"])
+        res = [res[i] for i in keep]
     tt = np.array([t for t, _ in res])
     if info["spec"]["mode"] == "steady":       # each window is a steady solve at step time 1: count windows instead
         tt = np.arange(1, len(res) + 1) * float(info["spec"]["window"])

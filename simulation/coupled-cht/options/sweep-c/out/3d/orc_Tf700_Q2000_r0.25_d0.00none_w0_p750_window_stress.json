@@ -1,0 +1,56 @@
+{
+ "case": "orc_Tf700_Q2000_r0.25_d0.00none_w0_p750",
+ "time": "2000",
+ "method": "CalculiX static thermal stress, one-way map of the OpenFOAM tube field",
+ "material": {
+  "E_GPa": 72.7,
+  "nu": 0.17,
+  "cte_per_K": 5.5e-07,
+  "source": "GE 214 class fused quartz, room temperature"
+ },
+ "mesh": {
+  "nodes": 89382,
+  "elements": 50651,
+  "type": "C3D10"
+ },
+ "ccx": {
+  "seconds": 52.8,
+  "log": "sweep-c/out/3d/window_ccx/orc_Tf700_Q2000_r0.25_d0.00none_w0_p750/job.log",
+  "warnings": 0
+ },
+ "window_flat": {
+  "max_principal_MPa": 2.48,
+  "at_mm": [
+   -0.8,
+   25.0,
+   -3.8
+  ],
+  "T_there_C": 581.4,
+  "over_slot_max_MPa": 2.48,
+  "over_slot_min_MPa": 0.85
+ },
+ "whole_part_incl_sharp_edges": {
+  "max_principal_MPa": 2.48,
+  "at_mm": [
+   -0.8,
+   25.0,
+   -3.8
+  ],
+  "note": "the same point as the window flat's peak"
+ },
+ "temperatures_C": {
+  "window_max": 694.4,
+  "window_min": 581.4,
+  "slot_center_outer": 581.5,
+  "slot_center_inner": 603.5
+ },
+ "analytic": {
+  "alpha_E_MPa_per_K": 0.04,
+  "plate_held_flat_face_difference_MPa": 0.53,
+  "cold_spot_in_large_plate_MPa": 2.26,
+  "fully_restrained_MPa": 5.44,
+  "dT_through_thickness_K": 22.0,
+  "dT_inplane_K": 112.9
+ },
+ "allowable_MPa": 7.0
+}

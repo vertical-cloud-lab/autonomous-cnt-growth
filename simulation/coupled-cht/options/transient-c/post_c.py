@@ -86,16 +86,46 @@ def settle_time(t, v, target, tol):
     return float(t[i]) if i < len(t) else None
 
 
+def window_blocks(sd: Path, times: list, mode: str) -> tuple[list[int], dict | None]:
+    """The .frd blocks that close a coupling window, and preCICE's iteration counts per window.
+
+    With implicit coupling the CalculiX adapter writes a block at every coupling iteration, the repeated ones included
+    (ORC's 3-window steady smoke: 10 blocks for windows of 5, 3 and 2 iterations), so a window's state is its last
+    block. Steady mode stamps every block with the same step time, so preCICE's iteration log (the cumulative count at
+    the end of each window) says which block closes each window; blocks past the log's last window (a run that stopped
+    mid-window) are dropped. Transient modes repeat a window's time on each of its iterations: the last block of each
+    run of equal times is the window's. Explicit coupling writes no log and one block a window, all kept."""
+    n = len(times)
+    log = sd / "precice-Solid-iterations.log"
+    win = []
+    if log.exists():
+        for line in log.read_text().splitlines():
+            f = line.split()
+            if len(f) >= 4 and all(x.isdigit() for x in f[:4]):
+                win.append(tuple(int(x) for x in f[:4]))
+    coupling = None
+    if win:
+        bad = [w[0] for w in win if w[3] == 0]       # windows that reached max_it without converging
+        coupling = dict(windows=len(win), iterations=win[-1][1], max_per_window=max(w[2] for w in win),
+                        not_converged=len(bad), not_converged_first=bad[:20])
+    if mode == "steady":
+        if win and n >= win[-1][1]:
+            return [w[1] - 1 for w in win], coupling
+        return list(range(n)), coupling
+    return [i for i in range(n) if i == n - 1 or times[i + 1] != times[i]], coupling
+
+
 def main(name: str, ref: str | None = None, steady_json: str | None = None):
     run = RUNS / name
     sd = run / "solid"
     info = json.loads((run / "run.json").read_text())
     g = node_groups(sd)
     res = ccx.read_frd(sd / "solid.frd", fields=("NDTEMP",))["NDTEMP"]
+    keep, coupling = window_blocks(sd, [t for t, _ in res], info["spec"]["mode"])
     rows = []
     t_prev = None
     k = 0
-    for t, vals in res:
+    for t, vals in (res[i] for i in keep):
         # steady mode repeats the step time each increment: number the windows instead
         k += 1
         tt = t if info["spec"]["mode"] != "steady" else float(k)
@@ -122,7 +152,7 @@ def main(name: str, ref: str | None = None, steady_json: str | None = None):
     t = np.array([r["t_s"] for r in rows])
     cc = np.array([r["coupon_center_C"] for r in rows])
     summ = dict(name=name, mode=info["spec"]["mode"], point=info["spec"]["point"], gas=info["gas_sccm"],
-                windows=len(rows), final=rows[-1], first=rows[0])
+                windows=len(rows), frd_blocks=len(res), coupling=coupling, final=rows[-1], first=rows[0])
     if info["spec"]["mode"] != "steady":
         fin = cc[-1]
         summ["time_within_2K_of_run_end_s"] = settle_time(t, cc, fin, 2.0)
@@ -151,7 +181,7 @@ def main(name: str, ref: str | None = None, steady_json: str | None = None):
     lc = run / "solid" / "log.ccx"
     summ["launch"] = info.get("launch")
     (OUT / f"{name}.json").write_text(json.dumps(summ, indent=1) + "\n")
-    print(json.dumps({kk: summ[kk] for kk in summ if kk not in ("first",)}, indent=None)[:1500])
+    print(json.dumps({kk: summ[kk] for kk in summ if kk not in ("first",)}, indent=None)[:4000])
     return summ
 
 
