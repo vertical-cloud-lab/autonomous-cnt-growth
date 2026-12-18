@@ -1,0 +1,13 @@
+{
+ "plan": "orc-calib-extra",
+ "job": 0,
+ "slice": "orc-calib-extra-0",
+ "runs": {
+  "twin_proposed+ucb-w24_s0_120d": "row",
+  "twin_proposed+sparse_hybrid-w24_s0_120d": "row",
+  "twin_proposed+sparse_ucb-w24_s0_120d": "row"
+ },
+ "errors": [],
+ "n_rows": 3,
+ "n_waiting": 0
+}

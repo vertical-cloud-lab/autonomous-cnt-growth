@@ -1,0 +1,7 @@
+plan twin-window-1y-ucb, job 0: array job 16383401 on partition m12, 1 CPUs, --hours 45.77 (restart 0)
+model name	: AMD EPYC 7763 64-Core Processor
+python 3.14.4
+the code at HEAD is the plan's (622b4eb1e1499b99)
+{"match": false, "cpu": "AMD EPYC 7763 64-Core Processor", "reference_cpu": "Intel(R) Xeon(R) 6975P-C", "probe_differs": ["torch_math", "gp_fit"], "runs_differ": ["c70_ei_s0_400r", "c70_qnipv_s0_400r", "c70_ucb_s0_400r"], "versions_differ": {}, "secs": 289.8}
+Accepted: cross-CPU (AMD EPYC 7763 64-Core Processor; the reference is Intel(R) Xeon(R) 6975P-C): only torch's arithmetic differs (probe groups that differ: gp_fit, torch_math; runs that differ: c70_ei_s0_400r, c70_qnipv_s0_400r, c70_ucb_s0_400r). Rows made here replay bit for bit on this CPU model, not on the reference's
+[2026-12-16T14:27:47.020] error: *** JOB 16383402 ON m12-1-5 CANCELLED AT 2026-12-16T14:27:47 DUE TO TIME LIMIT ***

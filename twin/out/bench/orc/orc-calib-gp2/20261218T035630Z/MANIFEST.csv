@@ -1,0 +1,7 @@
+file,bytes,sha256,copies
+rows-orc-calib-gp2-0/runs/calib_gp.slice-orc-calib-gp2-0.jsonl,10780,53fd84ee2a48235fee30f48bd3c5f1f0137ea67602c2af1ddcba5ad519f9f54e,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-calib-gp2-0/slices/orc-calib-gp2/job-0/PROVENANCE.json,2156,b2d9de473a924b4ce169725399c724ae3f6850932f95d1276be31a1a046fbcab,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-calib-gp2-0/slices/orc-calib-gp2/job-0/env-lock.txt,2886,a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-calib-gp2-0/slices/orc-calib-gp2/job-0/gpcheck.json,3201,0805102b2bfeacd45125f3678f00b9e5e0b9c70306fa43c302c147869c0562c2,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-calib-gp2-0/slices/orc-calib-gp2/job-0/ids.log,595,ad8a804cd2c40691e9a2c70c8ecf986e6148aeb4f8232436bf24893754584818,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-calib-gp2-0/slices/orc-calib-gp2/job-0/manifest.json,173,c9f9e32e1c79dcfb912b4ff3076970c3602f74a5c298b52b4e283ed02ba8c1b4,"ORC $RUN_DIR/twin/orc-calib-gp2/stage (working space, not an archive); repo twin/out/bench after fetch"

@@ -1,0 +1,67 @@
+{
+ "job_id": "16379750",
+ "array_task": "0",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "2",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-14T19:21:54Z",
+ "end_utc": "2026-12-14T23:09:52Z",
+ "commit": "431fb612996dbdbb15831b9ed482c33e3396a638",
+ "command": "python -m twin.bench ids <job 0 of orc-calib-gp2> --slice orc-calib-gp2-0 --workers 2 --hours 11.03",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/orc-calib-gp2/job-0/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 5024,
+   "sha256": "16b6a60f5da9e91554ab08b5f0d52ba42b94bdc7f0058c7f362a5052ed0c91b6"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/orc-calib-gp2/job-0/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/orc-calib-gp2/job-0/gpcheck.json",
+   "bytes": 3201,
+   "sha256": "0805102b2bfeacd45125f3678f00b9e5e0b9c70306fa43c302c147869c0562c2"
+  },
+  {
+   "path": "twin/out/bench/slices/orc-calib-gp2/job-0/ids.log",
+   "bytes": 595,
+   "sha256": "ad8a804cd2c40691e9a2c70c8ecf986e6148aeb4f8232436bf24893754584818"
+  },
+  {
+   "path": "twin/out/bench/runs/calib_gp.slice-orc-calib-gp2-0.jsonl",
+   "bytes": 10780,
+   "sha256": "53fd84ee2a48235fee30f48bd3c5f1f0137ea67602c2af1ddcba5ad519f9f54e"
+  }
+ ],
+ "dropped": "nothing: rows are complete records (no checkpoints, no intermediate files)"
+}

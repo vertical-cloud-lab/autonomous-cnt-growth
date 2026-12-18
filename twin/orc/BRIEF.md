@@ -7,12 +7,12 @@ another run is still pushing to PR 77, post it on issue 72 instead (CLAUDE.md, "
 comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on purpose). Approve the
 run in the `byu-rc` environment, then give it the verification code when it asks.
 
-**Size:** tier 1 is about 63 ORC core-hours of CPU work, no GPUs (48 on the runner's
-cores; ORC's cores take 1.33 times the runner's time, as measured in the ORC session of 2026-12-14). Tier 2, which Sterling may add,
-is 1,700 more. The table under "Expected hours" breaks it down. With 25 four-core jobs at once, tier 1 takes
-about 3.0 hours of wall time, set by its longest single row (3.0 hours on ORC). Every number is an estimate from rows measured on the runner and on ORC ("The rows the sizes rest on").
+**Size:** tier 1 is about 2,800 ORC core-hours of CPU work, no GPUs (1,600 on the runner's
+cores; ORC's cores take 1.73 times the runner's time, as measured in the ORC session of 2026-12-18). Tier 2, which Sterling may add,
+is 100,000 more. The table under "Expected hours" breaks it down. With 25 four-core jobs at once, tier 1 takes
+about 220 hours of wall time, set by its longest single row (224.1 hours on ORC). Every number is an estimate from rows measured on the runner and on ORC ("The rows the sizes rest on").
 
-**Why ORC:** the twin's model-based arms ask the policy 5,200 times a simulated year (after almost every result). With child 4's daily plan, the asks become 630 plans a year, and a plan costs 3 to 28 CPU-s for a sparse GP and 9 to 39 for an exact GP. Measured inside the facility, many plans are cheaper than that (nothing new has landed). A one-year row of an exact-GP arm takes 1.0 to 2.3 runner-hours, and a decade row of a sparse GP 0.4 to 0.5 runner-hours. The grid's 139 tier-1 rows are far more than the runner's two cores can do. The runner and the first ORC session made the smoke rows and the rows that size the grid; the grid is this brief.
+**Why ORC:** the twin's model-based arms ask the policy 5,200 times a simulated year (after almost every result). With child 4's daily plan, the asks become 630 plans a year, and a plan costs 3 to 28 CPU-s for a sparse GP and 9 to 39 for an exact GP. Measured inside the facility, many plans are cheaper than that (nothing new has landed). A one-year row of an exact-GP arm takes 5.3 to 129.5 runner-hours, and a decade row of a sparse GP 0.3 to 0.4 runner-hours. The grid's 27 tier-1 rows are far more than the runner's two cores can do. The runner and the first ORC session made the smoke rows and the rows that size the grid; the grid is this brief.
 
 **Sharing the session.** Two other briefs are waiting for ORC. They live on other threads, and each commits its
 results to its own branch:
@@ -47,16 +47,16 @@ the plan's commit.
 0. **Check:** `ssh -O check orc`, and `git -C ~/autonomous-cnt-growth rev-parse --short HEAD` (the MLIP's waiting
    tasks run from that clone; report the hash, and report it again at the end: it must not change). Then the time
    limits: `sinfo -h -o "%P %l"` and `sacctmgr -nP show qos format=name,maxwall`. Report the longest `--time` a CPU
-   job may ask for with no QOS set: plan `twin-window-1y` needs `--time=09:00:00` (its longest row is about 3 hours on ORC). Rows are atomic, so a row longer than the
+   job may ask for with no QOS set: plan `twin-window-1y` needs `--time=20-19:00:00` (its longest row is about 220 hours on ORC). Rows are atomic, so a row longer than the
    limit never finishes and only burns its hours. If the limit is shorter than a plan's `TIME`, cut that plan again on
    the runner for the limit: `python -m twin.bench plan <its experiments> --name <plan> --workers 4 --hours <limit in
-   hours / 1.33>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
+   hours / 1.73>` leaves out the rows that can't finish (it lists them as too long). Commit it, submit that, and list
    the rows left out. Also report the CPU models and features per partition (`sinfo -o "%P %f"`).
 1. **Setup** (login node; compute nodes have no internet): `bash $RUN_DIR/repo/twin/orc/orc.sh setup`. It builds
    the conda environment `cnt-twin` (Python 3.14.4, torch 2.15.0 CPU, `twin/requirements.txt`) once and prints the
    versions. Then `conda activate cnt-twin && cd $RUN_DIR/repo && python -m twin.repro env`: the pin must read
    `portable` with no problems. Report the versions and the CPU.
-2. **Smoke test** (about 15 minutes): `TIME=01:00:00 MEM=32G bash twin/orc/orc.sh submit
+2. **Smoke test** (about 15 minutes): `TIME=01:00:00 MEM=368G bash twin/orc/orc.sh submit
    twin/out/bench/plans/orc-smoke.json` (the 16 GB default is too little: on 2026-12-14 the exact-GP row's four
    worker processes went past it).
    Each task first runs the GP determinism check against the runner's reference (`twin/out/checks/gpcheck.json`,
@@ -87,13 +87,13 @@ the plan's commit.
 
    | Order | Plan | What | Rows | ORC core-hours | Settings |
    |---|---|---|---|---|---|
-   | 1 | `twin-window-1y.json` | the model-based arms with child 4's daily plan (three sparse GPs, qNIPV and UCB), one year, 12 seeds | 24 in 2 jobs | 52 | `TIME=09:00:00 MEM=280G` |
-   | 2 | `twin-decade.json` | the cheap arms and the sparse-GP arms with the daily plan, ten years (reports at 1, 2, 5 and 10), 16 seeds | 112 in 13 jobs | 11 | `TIME=02:00:00 MEM=16G` |
+   | 1 | `twin-window-1y.json` | the model-based arms with child 4's daily plan (three sparse GPs, qNIPV and UCB), one year, 12 seeds | 24 in 2 jobs | 2,800 | `TIME=20-19:00:00 MEM=904G` |
+   | 2 | `twin-decade.json` | the cheap arms and the sparse-GP arms with the daily plan, ten years (reports at 1, 2, 5 and 10), 16 seeds | 0 in 13 jobs | 0 | `TIME=02:00:00 MEM=16G` |
    | 3 | `c70-decade.json` | the campaign engine's seven arms, ten years, 16 seeds | 3 in 4 jobs | 0 | `TIME=02:00:00 MEM=16G` |
-   | 4 | `twin-gp-decade.json` | the exact-GP qNIPV and UCB with the daily plan, ten years, 16 seeds | 32 in 5 jobs | 1,600 | `TIME=7-18:00:00 MEM=3536G` |
+   | 4 | `twin-gp-decade.json` | the exact-GP qNIPV and UCB with the daily plan, ten years, 16 seeds | 32 in 5 jobs | 100,000 | `TIME=569-19:00:00 MEM=11688G` |
    | 5 | `twin-gp-asis-1y.json` | qNIPV as written (a decision at every ask: what the daily plan costs in quality), one year, 12 seeds | 12 in 3 jobs | 60 | `TIME=13:00:00 MEM=584G` |
 
-   Put each plan's settings in front of its submit, e.g. `ORC_FACTOR=1.33 TIME=... MEM=... bash
+   Put each plan's settings in front of its submit, e.g. `ORC_FACTOR=1.73 TIME=... MEM=... bash
    twin/orc/orc.sh submit twin/out/bench/plans/<plan>.json`, with `TWIN_CROSS_CPU=1` if step 2 needed it.
    `ORC_FACTOR` sets when a job stops starting rows (`TIME` less the longest row and a quarter hour); without it an
    older `orc.sh` assumes 1.5, which for the decade plans leaves a quarter hour. Tier 1 is orders 1 to 3; submit
@@ -141,37 +141,30 @@ numeric user id; ask before deleting anything you didn't make.
 
 | Plan | Tier | Arm | Rows | Runner core-h a row | ORC core-h, all its rows | Peak a row (GB) | Basis |
 |---|---|---|---|---|---|---|---|
-| orc-smoke | smoke | proposed+qnipv-w24 | 1 | 0.10 | 0.1 | 706.2 | measured in the facility to 120 days, then the plan-cost model x 0.55 |
-| **orc-smoke** | | **all** | **1** | longest 0.10 | **0.1** | 6.2 | `TIME=02:00:00 MEM=32G`, 0.1 h of wall with 25 jobs |
-| twin-window-1y | 1 | proposed+ucb-w24 | 12 | 2.27 | 36.2 | 4.2 | the plan-cost model alone (no row in the facility yet) |
-| twin-window-1y | 1 | proposed+qnipv-w24 | 12 | 1.00 | 16.0 | 706.2 | measured in the facility to 120 days, then the plan-cost model x 0.55 |
-| **twin-window-1y** | | **all** | **24** | longest 2.27 | **52.2** | 54.8 | `TIME=09:00:00 MEM=280G`, 3 h of wall with 25 jobs |
-| twin-decade | 1 | proposed+heuristic | 16 | 0.11 | 2.4 | 1.2 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | proposed+conventional | 16 | 0.10 | 2.2 | 1.2 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | proposed+tiered | 16 | 0.08 | 1.8 | 1.2 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | proposed+sobol | 16 | 0.08 | 1.7 | 1.2 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | proposed+random | 16 | 0.07 | 1.6 | 1.2 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | conventional+conventional | 16 | 0.02 | 0.4 | 0.6 | 1 row to 1 year, its own power law past it |
-| twin-decade | 1 | conventional+heuristic | 16 | 0.02 | 0.4 | 0.5 | 1 row to 1 year, its own power law past it |
-| **twin-decade** | | **all** | **112** | longest 0.11 | **10.6** | 1.2 | `TIME=02:00:00 MEM=16G`, 0.2 h of wall with 25 jobs |
-| c70-decade | 1 | grid | 3 | 0.08 | 0.3 |  | campaign-engine rows to 10 years |
-| **c70-decade** | | **all** | **3** | longest 0.08 | **0.3** | 1.6 | `TIME=02:00:00 MEM=16G`, 0.1 h of wall with 25 jobs |
-| twin-gp-decade | 2 | proposed+ucb-w24 | 16 | 62.49 | 1,329.7 | 4.2 | the plan-cost model alone (no row in the facility yet) |
-| twin-gp-decade | 2 | proposed+qnipv-w24 | 16 | 13.22 | 281.2 | 706.2 | measured in the facility to 120 days, then the plan-cost model x 0.55 |
-| **twin-gp-decade** | | **all** | **32** | longest 62.49 | **1,611.0** | 706.2 | `TIME=7-18:00:00 MEM=3536G`, 83.1 h of wall with 25 jobs |
-| twin-gp-asis-1y | 2 | proposed+qnipv | 12 | 3.77 | 60.2 | 1493.9 | measured in the facility to 105 days, then the plan-cost model x 0.29 |
-| **twin-gp-asis-1y** | | **all** | **12** | longest 3.77 | **60.2** | 115.5 | `TIME=13:00:00 MEM=584G`, 5 h of wall with 25 jobs |
+| orc-smoke | smoke | proposed+qnipv-w24 | 1 | 0.10 | 0.2 | 2337.0 | measured in the facility to 200 days, then the plan-cost model x 2.96 |
+| **orc-smoke** | | **all** | **1** | longest 0.10 | **0.2** | 72.0 | `TIME=02:00:00 MEM=368G`, 0.2 h of wall with 25 jobs |
+| twin-window-1y | 1 | proposed+ucb-w24 | 12 | 129.52 | 2,688.8 | 1695.5 | measured in the facility to 120 days, then the plan-cost model x 57.03 (the factor from day 108 on, past the switch to one tabulated posterior) |
+| twin-window-1y | 1 | proposed+qnipv-w24 | 12 | 5.34 | 110.8 | 2337.0 | measured in the facility to 200 days, then the plan-cost model x 2.96 |
+| **twin-window-1y** | | **all** | **24** | longest 129.52 | **2,799.6** | 180.4 | `TIME=20-19:00:00 MEM=904G`, 224.1 h of wall with 25 jobs |
+| **twin-decade** | | **all** | **0** | longest 0.00 | **0.0** | 0.0 | `TIME=02:00:00 MEM=16G`, 0 h of wall with 25 jobs |
+| c70-decade | 1 | grid | 3 | 0.06 | 0.3 |  | campaign-engine rows to 10 years |
+| **c70-decade** | | **all** | **3** | longest 0.06 | **0.3** | 1.6 | `TIME=02:00:00 MEM=16G`, 0.1 h of wall with 25 jobs |
+| twin-gp-decade | 2 | proposed+ucb-w24 | 16 | 3560.17 | 98,545.5 | 1695.5 | measured in the facility to 120 days, then the plan-cost model x 57.03 (the factor from day 108 on, past the switch to one tabulated posterior) |
+| twin-gp-decade | 2 | proposed+qnipv-w24 | 16 | 70.79 | 1,959.5 | 2337.0 | measured in the facility to 200 days, then the plan-cost model x 2.96 |
+| **twin-gp-decade** | | **all** | **32** | longest 3560.17 | **100,505.0** | 2337.0 | `TIME=569-19:00:00 MEM=11688G`, 6159.1 h of wall with 25 jobs |
+| twin-gp-asis-1y | 2 | proposed+qnipv | 12 | 2.90 | 60.2 | 1493.9 | measured in the facility to 105 days, then the plan-cost model x 0.22 |
+| **twin-gp-asis-1y** | | **all** | **12** | longest 2.90 | **60.2** | 115.5 | `TIME=13:00:00 MEM=584G`, 5 h of wall with 25 jobs |
 
 How the hours are estimated (`twin/sizing.py` `twin_estimate`; measured rows in `twin/out/bench/runs/`, plan costs in
 `twin/out/bench/decision_cost*.json`):
 
 - **Where measured:** this runner (Intel(R) Xeon(R) 6975P-C: two physical cores, four hardware threads), one thread a row under the portable pin (`twin/repro.py`), so CPU seconds are the work. The plan costs were measured two at a time, and the calibration rows ran in two lanes, each pinned to its own physical core. The 120-day `tiny_twin` rows shared the cores with up to three other jobs, so theirs may read high (on the safe side). The rows are listed under "The rows the sizes rest on".
 - **The plan-cost model** (`twin/decision_cost.py`, `decision_cost.json`). It uses a ten-year history of the autonomous cell on child 2's truth: 55,000 results and 52,000 asks of the policy over 10 years, ready on day 90.83. With child 4's daily plan (24 h window, 16 runs) the asks become 6,300 plans. A plan was timed at 860 to 87,000 tested stripes: 3.1 to 28.5 CPU-s for the sparse GPs and 8.6 to 39.0 for exact-GP qNIPV and UCB at steady state, with a refit at every 20 % of growth. Past the largest size, the cost follows the last measured segment's power. qNIPV as written (a plan at every ask) has its own plan costs (`decision_cost_asis.json`).
-- **Calibrated in the facility.** Each model-based arm's policy seconds are measured inside child 1's facility up to its longest committed row and follow the model beyond it, scaled by the measured over the modeled seconds (qnipv 0.29, qnipv-w24 0.55). The factor is below 1 because the facility often asks for a plan with nothing new to learn (a catalyst lot changed, a window closed), and child 4's policies answer those without a refit.
-- **Cheap arms and the manual lab:** one-year rows (seed 0), extrapolated with their own cost-a-day power law. The scoring adds one exact-GP fit per report year (37 CPU-s, the median over the one-year rows). **Campaign engine:** ten-year rows of sobol, grid, qnipv, qnipv_cost, ucb, ei and hybrid (seed 0). The rows made on the AMD runner record wall seconds only, with three to six rows sharing four cores, so they overstate the work by up to about 1.5 times (kept as margin).
-- **ORC:** an ORC core takes 1.33 times the runner's time. This was measured on AMD EPYC 7763 64-Core Processor nodes (m12 (zen3)) in the ORC session of 2026-12-14: the GP check took 81 to 102 s in 7 jobs, against 130 s on the runner (0.62 to 0.78); proposed+sparse_qnipv-w24 seed 0 took 28 CPU-s to day 120 against 21 on the runner (1.33; 378 and 401 results by then). The sizes take the largest ratio (the safe side). Rows made on ORC count at the seconds they took there. `TIME` covers a plan's longest row on ORC with a fifth to spare plus half an hour, so short plans get short jobs, which Slurm starts sooner and spreads over more nodes; a row whose horizon is more than three times the longest its arm was measured to (or whose arm has no row) gets twice its estimate instead, since a row is atomic and one cut off at `TIME` is lost whole. Jobs are still packed to the fifth-more budget, so the wider limit is slack, not room for more rows. `MEM` covers four rows at their peak taken to the row's horizon (below) with a quarter to spare. If a later session measures a factor above 2, cut the decade plans again before submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).
-- **Memory:** an exact-GP daily-plan row keeps what each of its fits leaves behind: 6.3 GB at day 120 after 50 fits on the runner, and ORC's first calibration copy of the 200-day row passed 27 GB and was killed at its 32 GB, while one plan alone stays near 4 GB at any data size. So `MEM` takes each row's peak to its horizon: about 55 GB a row at a year, and 710 GB at ten years. Tier 2's exact-GP decade therefore needs more than an m12 node's 512 GB a row, and can't run until child 4's exact-GP code frees what a fit leaves; the sparse arms grow far less.
-- **What is least certain:** decade rows past the largest measured size (they end near 160,000 stripes), and calibrations made on rows of 105 days to 1 year. Rows record their CPU seconds at every plan, so the first fetched decade rows resize the rest (`python -m twin.bench size`).
+- **Calibrated in the facility.** Each model-based arm's policy seconds are measured inside child 1's facility up to its longest committed row and follow the model beyond it, scaled by the measured over the modeled seconds (qnipv 0.22, qnipv-w24 2.96, ucb-w24 57.03). A factor below 1 means the facility often asks for a plan with nothing new to learn (a catalyst lot changed, a window closed), which child 4's policies answer without a refit; above 1, the arm's plans cost more inside the facility than on the replayed history. Exact-GP ucb-w24 takes the factor only from the part of the row past 512 tested stripes, where child 4's code switches to one tabulated posterior a plan: below it, every candidate is scored jointly with every pending run, a fixed cost the plan-cost model doesn't describe (DEC-677).
+- **Cheap arms and the manual lab:** one-year rows (seed 0), extrapolated with their own cost-a-day power law. The scoring adds one exact-GP fit per report year (31 CPU-s, the median over the one-year rows). **Campaign engine:** ten-year rows of sobol, grid, qnipv, qnipv_cost, ucb, ei and hybrid (seed 0). The rows made on the AMD runner record wall seconds only, with three to six rows sharing four cores, so they overstate the work by up to about 1.5 times (kept as margin).
+- **ORC:** an ORC core takes 1.73 times the runner's time. This was measured on AMD EPYC 7763 64-Core Processor nodes (m12 (zen3)) in the ORC session of 2026-12-18: the GP check took 81 to 102 s in 8 jobs, against 130 s on the runner (0.62 to 0.78); proposed+qnipv-w24 seed 0 took 611 CPU-s to day 120 against 353 on the runner (1.73; 401 and 402 results by then); proposed+sparse_qnipv-w24 seed 0 took 28 CPU-s to day 120 against 21 on the runner (1.33; 378 and 401 results by then). The sizes take the largest ratio (the safe side). Rows made on ORC count at the seconds they took there. `TIME` covers a plan's longest row on ORC with a fifth to spare plus half an hour, so short plans get short jobs, which Slurm starts sooner and spreads over more nodes; a row whose horizon is more than three times the longest its arm was measured to (or whose arm has no row) gets twice its estimate instead, since a row is atomic and one cut off at `TIME` is lost whole. Jobs are still packed to the fifth-more budget, so the wider limit is slack, not room for more rows. `MEM` covers four rows at their peak taken to the row's horizon (below) with a quarter to spare. If a later session measures a factor above 2, cut the decade plans again before submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).
+- **Memory:** an exact-GP daily-plan row keeps what each of its fits leaves behind: 6.3 GB at day 120 after 50 fits on the runner, and ORC's first calibration copy of the 200-day row passed 27 GB and was killed at its 32 GB, while one plan alone stays near 4 GB at any data size. So `MEM` takes each row's peak to its horizon: about 180 GB a row at a year, and 2,300 GB at ten years. Tier 2's exact-GP decade therefore needs more than an m12 node's 512 GB a row, and can't run until child 4's exact-GP code frees what a fit leaves; the sparse arms grow far less.
+- **What is least certain:** decade rows past the largest measured size (they end near 160,000 stripes), and calibrations made on rows of 105 days to 200 days. Rows record their CPU seconds at every plan, so the first fetched decade rows resize the rest (`python -m twin.bench size`).
 
 ### The rows the sizes rest on
 
@@ -181,15 +174,8 @@ rows; for the campaign engine, every row of the arm, averaged at each checkpoint
 
 | Arm | Rows the sizing uses | Horizon | Seconds a row | Peak a row (GB) | Made on | At commit |
 |---|---|---|---|---|---|---|
-| twin:proposed+qnipv-w24 | seed 0 | 120 days | 353 CPU | 6.2 | Intel Xeon 6975P-C | cd99929 |
-| twin:proposed+ucb-w24 | none (the plan-cost model alone) | | | | | |
-| twin:proposed+random | seed 0 | 1 year | 30 CPU (8 simulation) | 1.2 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:proposed+sobol | seed 0 | 1 year | 30 CPU (9 simulation) | 1.2 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:proposed+heuristic | seed 0 | 1 year | 29 CPU (8 simulation) | 1.2 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:proposed+tiered | seed 0 | 1 year | 30 CPU (8 simulation) | 1.2 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:proposed+conventional | seed 0 | 1 year | 20 CPU (10 simulation) | 1.2 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:conventional+conventional | seed 0 | 1 year | 12 CPU (1 simulation) | 0.6 | Intel Xeon 6975P-C | 3e989d2 |
-| twin:conventional+heuristic | seed 0 | 1 year | 16 CPU (1 simulation) | 0.5 | Intel Xeon 6975P-C | 3e989d2 |
+| twin:proposed+qnipv-w24 | seed 0 | 200 days | 13,366 CPU | 72.0 | AMD EPYC 7763 64-Core Processor | 431fb61 |
+| twin:proposed+ucb-w24 | seed 0 | 120 days | 55,846 CPU | 14.3 | AMD EPYC 7763 64-Core Processor | 6a7b648 |
 | c70:grid | seeds 0 to 15 (13) | 10 years | 369 CPU | 1.6 | AMD EPYC 7763 64-Core Processor | 27da30b |
 | c70:grid | seed 0 | 1 year | 150 CPU | 1.0 | Intel Xeon 6975P-C | a9a0c14 |
 | twin:proposed+qnipv | seed 0 | 105 days | 488 CPU | 6.3 | AMD EPYC 7763 64-Core Processor | 6a7b648 |
@@ -209,7 +195,7 @@ arithmetic differs, and step 6 reruns ORC's rows on ORC's own CPU model.
 
 - **Rows:** one JSON line per run (seeds, environment, code tree and commit, CPU seconds, peak memory, the cost of
   every decision, the reports at 1, 2, 5 and 10 years, the best-so-far curve). By the measured sizes of the committed
-  rows, the plans bring back about 6 MB. That goes in the repo (`twin/out/bench/runs/`), under CLAUDE.md's
+  rows, the plans bring back about 2 MB. That goes in the repo (`twin/out/bench/runs/`), under CLAUDE.md's
   50 MB a campaign, with no Zenodo record needed.
 - **Provenance per job:** `PROVENANCE.json` (job id, array task, partition, node type and CPU, start and end UTC,
   commit, command line, pin, the environment lock's sha256, and every input and output with size and sha256) and

@@ -1,32 +1,32 @@
 {
- "orc_factor": 1.33,
+ "orc_factor": 1.73,
  "orc_factor_measured": true,
  "job_cpus": 4,
  "jobs_at_once": 25,
  "arms": {
   "twin:proposed+random": {
    "1y": {
-    "cpu_h": 0.0124,
+    "cpu_h": 0.0107,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0255,
-    "extrapolated": true
+    "cpu_h": 0.0219,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0454,
-    "extrapolated": true
+    "cpu_h": 0.0379,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0742,
-    "extrapolated": true
+    "cpu_h": 0.065,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.16,
-   "maxrss_mb": 1198.0,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 0.18,
+   "maxrss_mb": 2507.6,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -34,27 +34,27 @@
   },
   "twin:proposed+sobol": {
    "1y": {
-    "cpu_h": 0.0126,
+    "cpu_h": 0.0107,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.026,
-    "extrapolated": true
+    "cpu_h": 0.022,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0476,
-    "extrapolated": true
+    "cpu_h": 0.0382,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0802,
-    "extrapolated": true
+    "cpu_h": 0.0654,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.2,
-   "maxrss_mb": 1200.0,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 0.28,
+   "maxrss_mb": 2508.4,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -62,27 +62,27 @@
   },
   "twin:proposed+heuristic": {
    "1y": {
-    "cpu_h": 0.0124,
+    "cpu_h": 0.0106,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0265,
-    "extrapolated": true
+    "cpu_h": 0.0225,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0557,
-    "extrapolated": true
+    "cpu_h": 0.0507,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1134,
-    "extrapolated": true
+    "cpu_h": 0.1332,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.5,
-   "maxrss_mb": 1190.1,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 1.02,
+   "maxrss_mb": 2426.7,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -90,27 +90,27 @@
   },
   "twin:proposed+tiered": {
    "1y": {
-    "cpu_h": 0.0124,
+    "cpu_h": 0.0105,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0256,
-    "extrapolated": true
+    "cpu_h": 0.0215,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0481,
-    "extrapolated": true
+    "cpu_h": 0.0371,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0844,
-    "extrapolated": true
+    "cpu_h": 0.0621,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.3,
-   "maxrss_mb": 1198.4,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 0.21,
+   "maxrss_mb": 2508.5,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -118,27 +118,27 @@
   },
   "twin:proposed+conventional": {
    "1y": {
-    "cpu_h": 0.0129,
+    "cpu_h": 0.0109,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0273,
-    "extrapolated": true
+    "cpu_h": 0.0237,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0551,
-    "extrapolated": true
+    "cpu_h": 0.059,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1041,
-    "extrapolated": true
+    "cpu_h": 0.171,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.35,
-   "maxrss_mb": 1198.9,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 1.09,
+   "maxrss_mb": 2555.6,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -146,27 +146,27 @@
   },
   "twin:proposed+qnipv": {
    "1y": {
-    "cpu_h": 3.7718,
+    "cpu_h": 2.8998,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 9.1784,
+    "cpu_h": 7.0562,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 25.3276,
+    "cpu_h": 19.4684,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 52.2289,
+    "cpu_h": 40.1512,
     "extrapolated": true
    },
    "measured_to_years": 0.287,
    "exponent": 0.0,
    "maxrss_mb": 1529756.465419901,
    "n_rows": 1,
-   "calib": 0.288,
-   "source": "rows to 105 d, then decision_cost x 0.29",
+   "calib": 0.221,
+   "source": "rows to 105 d, then decision_cost x 0.22",
    "stripes_end": 158596,
    "cost_per_decision_end_s": 12.7,
    "measured_to_stripes": 28989,
@@ -322,23 +322,23 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0089,
-    "extrapolated": true
+    "cpu_h": 0.0088,
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0144,
-    "extrapolated": true
+    "cpu_h": 0.0138,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0215,
-    "extrapolated": true
+    "cpu_h": 0.0203,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.38,
-   "maxrss_mb": 621.0,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 0.52,
+   "maxrss_mb": 1894.0,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -351,22 +351,22 @@
    },
    "2y": {
     "cpu_h": 0.0089,
-    "extrapolated": true
+    "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0142,
-    "extrapolated": true
+    "cpu_h": 0.0138,
+    "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0206,
-    "extrapolated": true
+    "cpu_h": 0.0199,
+    "extrapolated": false
    },
-   "measured_to_years": 1.0,
-   "exponent": 0.23,
-   "maxrss_mb": 551.3,
-   "n_rows": 1,
+   "measured_to_years": 10.0,
+   "exponent": 0.18,
+   "maxrss_mb": 1709.1,
+   "n_rows": 16,
    "calib": null,
-   "source": "rows (own power law)",
+   "source": "rows",
    "stripes_end": null,
    "cost_per_decision_end_s": null,
    "measured_to_stripes": null,
@@ -390,19 +390,19 @@
   },
   "twin:proposed+sparse_qnipv-w24": {
    "1y": {
-    "cpu_h": 0.0405,
+    "cpu_h": 0.032,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0833,
+    "cpu_h": 0.0658,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.2118,
+    "cpu_h": 0.1655,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.4965,
+    "cpu_h": 0.3852,
     "extrapolated": false
    },
    "measured_to_years": 10.0,
@@ -418,19 +418,19 @@
   },
   "twin:proposed+sparse_ucb-w24": {
    "1y": {
-    "cpu_h": 0.0376,
+    "cpu_h": 0.0298,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0752,
+    "cpu_h": 0.0596,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1882,
+    "cpu_h": 0.1474,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.438,
+    "cpu_h": 0.3403,
     "extrapolated": false
    },
    "measured_to_years": 10.0,
@@ -446,19 +446,19 @@
   },
   "twin:proposed+sparse_hybrid-w24": {
    "1y": {
-    "cpu_h": 0.0418,
+    "cpu_h": 0.033,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0813,
+    "cpu_h": 0.0643,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.2069,
+    "cpu_h": 0.1617,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.4705,
+    "cpu_h": 0.3653,
     "extrapolated": false
    },
    "measured_to_years": 10.0,
@@ -474,27 +474,27 @@
   },
   "twin:proposed+qnipv-w24": {
    "1y": {
-    "cpu_h": 1.0029,
+    "cpu_h": 5.3392,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 2.3015,
+    "cpu_h": 12.2657,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 6.2674,
+    "cpu_h": 33.514,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 13.2162,
+    "cpu_h": 70.7905,
     "extrapolated": true
    },
-   "measured_to_years": 0.329,
+   "measured_to_years": 0.548,
    "exponent": 0.06,
-   "maxrss_mb": 723198.0081933492,
+   "maxrss_mb": 2393103.6102592293,
    "n_rows": 1,
-   "calib": 0.551,
-   "source": "rows to 120 d, then decision_cost x 0.55",
+   "calib": 2.964,
+   "source": "rows to 200 d, then decision_cost x 2.96",
    "stripes_end": 158899,
    "cost_per_decision_end_s": 14.21,
    "measured_to_stripes": 87123,
@@ -502,27 +502,27 @@
   },
   "twin:proposed+ucb-w24": {
    "1y": {
-    "cpu_h": 2.2693,
+    "cpu_h": 129.5168,
     "extrapolated": true
    },
    "2y": {
-    "cpu_h": 6.1108,
+    "cpu_h": 347.8268,
     "extrapolated": true
    },
    "5y": {
-    "cpu_h": 22.3105,
+    "cpu_h": 1270.5099,
     "extrapolated": true
    },
    "10y": {
-    "cpu_h": 62.4878,
+    "cpu_h": 3560.1704,
     "extrapolated": true
    },
-   "measured_to_years": 0.0,
+   "measured_to_years": 0.329,
    "exponent": 0.46,
-   "maxrss_mb": 4348.1,
-   "n_rows": 0,
-   "calib": null,
-   "source": "decision_cost only (no row: uncalibrated)",
+   "maxrss_mb": 1736155.51546109,
+   "n_rows": 1,
+   "calib": 57.026,
+   "source": "rows to 120 d, then decision_cost x 57.03 (calibrated from day 108, past the switch to one tabulated posterior)",
    "stripes_end": 158899,
    "cost_per_decision_end_s": 51.42,
    "measured_to_stripes": 87123,
@@ -530,19 +530,19 @@
   },
   "c70:sobol": {
    "1y": {
-    "cpu_h": 0.025,
+    "cpu_h": 0.0197,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0322,
+    "cpu_h": 0.0254,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0487,
+    "cpu_h": 0.0384,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.079,
+    "cpu_h": 0.0624,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -553,15 +553,15 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0334,
+    "cpu_h": 0.0257,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.0495,
+    "cpu_h": 0.0381,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.0767,
+    "cpu_h": 0.059,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -572,34 +572,34 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0817,
+    "cpu_h": 0.0643,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1107,
+    "cpu_h": 0.0871,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1626,
+    "cpu_h": 0.128,
     "extrapolated": false
    },
    "measured_to_years": 10.0
   },
   "c70:qnipv_cost": {
    "1y": {
-    "cpu_h": 0.0571,
+    "cpu_h": 0.0449,
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0966,
+    "cpu_h": 0.0758,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1339,
+    "cpu_h": 0.105,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1997,
+    "cpu_h": 0.1567,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -610,15 +610,15 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.076,
+    "cpu_h": 0.0584,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1122,
+    "cpu_h": 0.0863,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1687,
+    "cpu_h": 0.1297,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -629,15 +629,15 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0758,
+    "cpu_h": 0.0582,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1121,
+    "cpu_h": 0.0862,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1698,
+    "cpu_h": 0.1305,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -648,15 +648,15 @@
     "extrapolated": false
    },
    "2y": {
-    "cpu_h": 0.0695,
+    "cpu_h": 0.0534,
     "extrapolated": false
    },
    "5y": {
-    "cpu_h": 0.1022,
+    "cpu_h": 0.0786,
     "extrapolated": false
    },
    "10y": {
-    "cpu_h": 0.1564,
+    "cpu_h": 0.1203,
     "extrapolated": false
    },
    "measured_to_years": 10.0
@@ -671,22 +671,22 @@
     1.0
    ],
    "rows": 60,
-   "runner_core_h": 40.7,
-   "orc_core_h": 54.1,
+   "runner_core_h": 1619.4,
+   "orc_core_h": 2801.6,
    "gpu_h": 0,
-   "longest_row_orc_h": 3.02,
+   "longest_row_orc_h": 224.06,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+sparse_qnipv-w24": 0.49,
-    "proposed+sparse_ucb-w24": 0.45,
-    "proposed+sparse_hybrid-w24": 0.5,
-    "proposed+qnipv-w24": 12.03,
-    "proposed+ucb-w24": 27.23
+    "proposed+sparse_qnipv-w24": 0.38,
+    "proposed+sparse_ucb-w24": 0.36,
+    "proposed+sparse_hybrid-w24": 0.4,
+    "proposed+qnipv-w24": 64.07,
+    "proposed+ucb-w24": 1554.2
    },
    "wall_h_with_jobs": {
-    "10": 3.0,
-    "25": 3.0,
-    "50": 3.0
+    "10": 224.1,
+    "25": 224.1,
+    "50": 224.1
    }
   },
   "initial_twin_gp_orc": {
@@ -697,13 +697,13 @@
     1.0
    ],
    "rows": 12,
-   "runner_core_h": 45.3,
+   "runner_core_h": 34.8,
    "orc_core_h": 60.2,
    "gpu_h": 0,
    "longest_row_orc_h": 5.02,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 45.26
+    "proposed+qnipv": 34.8
    },
    "wall_h_with_jobs": {
     "10": 5.0,
@@ -719,19 +719,19 @@
     10.0
    ],
    "rows": 112,
-   "runner_core_h": 16.2,
-   "orc_core_h": 21.6,
+   "runner_core_h": 12.6,
+   "orc_core_h": 21.8,
    "gpu_h": 0,
    "longest_row_orc_h": 0.27,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "sobol": 1.26,
-    "grid": 1.23,
-    "qnipv": 2.6,
-    "qnipv_cost": 3.19,
-    "ucb": 2.7,
-    "ei": 2.72,
-    "hybrid": 2.5
+    "sobol": 1.0,
+    "grid": 0.94,
+    "qnipv": 2.05,
+    "qnipv_cost": 2.51,
+    "ucb": 2.07,
+    "ei": 2.09,
+    "hybrid": 1.92
    },
    "wall_h_with_jobs": {
     "10": 0.5,
@@ -747,25 +747,25 @@
     10.0
    ],
    "rows": 160,
-   "runner_core_h": 30.5,
-   "orc_core_h": 40.5,
+   "runner_core_h": 26.0,
+   "orc_core_h": 45.1,
    "gpu_h": 0,
-   "longest_row_orc_h": 0.66,
+   "longest_row_orc_h": 0.67,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+random": 1.19,
-    "proposed+sobol": 1.28,
-    "proposed+heuristic": 1.81,
-    "proposed+tiered": 1.35,
-    "proposed+conventional": 1.67,
-    "conventional+conventional": 0.34,
-    "conventional+heuristic": 0.33,
-    "proposed+sparse_qnipv-w24": 7.94,
-    "proposed+sparse_ucb-w24": 7.01,
-    "proposed+sparse_hybrid-w24": 7.53
+    "proposed+random": 1.04,
+    "proposed+sobol": 1.05,
+    "proposed+heuristic": 2.13,
+    "proposed+tiered": 0.99,
+    "proposed+conventional": 2.74,
+    "conventional+conventional": 0.32,
+    "conventional+heuristic": 0.32,
+    "proposed+sparse_qnipv-w24": 6.16,
+    "proposed+sparse_ucb-w24": 5.44,
+    "proposed+sparse_hybrid-w24": 5.84
    },
    "wall_h_with_jobs": {
-    "10": 1.0,
+    "10": 1.1,
     "25": 0.7,
     "50": 0.7
    }
@@ -778,19 +778,19 @@
     10.0
    ],
    "rows": 32,
-   "runner_core_h": 1211.3,
-   "orc_core_h": 1611.0,
+   "runner_core_h": 58095.4,
+   "orc_core_h": 100505.0,
    "gpu_h": 0,
-   "longest_row_orc_h": 83.11,
+   "longest_row_orc_h": 6159.09,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv-w24": 211.46,
-    "proposed+ucb-w24": 999.81
+    "proposed+qnipv-w24": 1132.65,
+    "proposed+ucb-w24": 56962.73
    },
    "wall_h_with_jobs": {
-    "10": 83.1,
-    "25": 83.1,
-    "50": 83.1
+    "10": 6159.1,
+    "25": 6159.1,
+    "50": 6159.1
    }
   },
   "full_c70_5y": {
@@ -801,19 +801,19 @@
     5.0
    ],
    "rows": 112,
-   "runner_core_h": 10.7,
-   "orc_core_h": 14.2,
+   "runner_core_h": 8.3,
+   "orc_core_h": 14.4,
    "gpu_h": 0,
    "longest_row_orc_h": 0.18,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "sobol": 0.78,
-    "grid": 0.79,
-    "qnipv": 1.77,
-    "qnipv_cost": 2.14,
-    "ucb": 1.8,
-    "ei": 1.79,
-    "hybrid": 1.64
+    "sobol": 0.61,
+    "grid": 0.61,
+    "qnipv": 1.39,
+    "qnipv_cost": 1.68,
+    "ucb": 1.38,
+    "ei": 1.38,
+    "hybrid": 1.26
    },
    "wall_h_with_jobs": {
     "10": 0.4,
@@ -829,22 +829,22 @@
     5.0
    ],
    "rows": 160,
-   "runner_core_h": 14.2,
-   "orc_core_h": 18.9,
+   "runner_core_h": 11.6,
+   "orc_core_h": 20.1,
    "gpu_h": 0,
-   "longest_row_orc_h": 0.28,
+   "longest_row_orc_h": 0.29,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+random": 0.73,
-    "proposed+sobol": 0.76,
-    "proposed+heuristic": 0.89,
-    "proposed+tiered": 0.77,
-    "proposed+conventional": 0.88,
-    "conventional+conventional": 0.23,
-    "conventional+heuristic": 0.23,
-    "proposed+sparse_qnipv-w24": 3.39,
-    "proposed+sparse_ucb-w24": 3.01,
-    "proposed+sparse_hybrid-w24": 3.31
+    "proposed+random": 0.61,
+    "proposed+sobol": 0.61,
+    "proposed+heuristic": 0.81,
+    "proposed+tiered": 0.59,
+    "proposed+conventional": 0.94,
+    "conventional+conventional": 0.22,
+    "conventional+heuristic": 0.22,
+    "proposed+sparse_qnipv-w24": 2.65,
+    "proposed+sparse_ucb-w24": 2.36,
+    "proposed+sparse_hybrid-w24": 2.59
    },
    "wall_h_with_jobs": {
     "10": 0.5,
@@ -860,19 +860,19 @@
     5.0
    ],
    "rows": 32,
-   "runner_core_h": 457.2,
-   "orc_core_h": 608.1,
+   "runner_core_h": 20864.4,
+   "orc_core_h": 36095.4,
    "gpu_h": 0,
-   "longest_row_orc_h": 29.67,
+   "longest_row_orc_h": 2197.98,
    "arms_without_rows": [],
    "by_arm_runner_core_h": {
-    "proposed+qnipv-w24": 100.28,
-    "proposed+ucb-w24": 356.97
+    "proposed+qnipv-w24": 536.22,
+    "proposed+ucb-w24": 20328.16
    },
    "wall_h_with_jobs": {
-    "10": 29.7,
-    "25": 29.7,
-    "50": 29.7
+    "10": 2198.0,
+    "25": 2198.0,
+    "50": 2198.0
    }
   },
   "sparse_1y_as_written": {
@@ -931,7 +931,7 @@
     1.0
    ],
    "rows": 96,
-   "runner_core_h": 45.3,
+   "runner_core_h": 34.8,
    "orc_core_h": 60.2,
    "gpu_h": 0,
    "longest_row_orc_h": 5.02,
@@ -945,7 +945,7 @@
     "conventional+nipv_then_lognei"
    ],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 45.26
+    "proposed+qnipv": 34.8
    },
    "wall_h_with_jobs": {
     "10": 5.0,
@@ -961,7 +961,7 @@
     10.0
    ],
    "rows": 128,
-   "runner_core_h": 835.7,
+   "runner_core_h": 642.4,
    "orc_core_h": 1111.4,
    "gpu_h": 0,
    "longest_row_orc_h": 69.46,
@@ -975,7 +975,7 @@
     "conventional+nipv_then_lognei"
    ],
    "by_arm_runner_core_h": {
-    "proposed+qnipv": 835.66
+    "proposed+qnipv": 642.42
    },
    "wall_h_with_jobs": {
     "10": 69.5,
@@ -990,7 +990,7 @@
    "rows": 84,
    "rows_made": 38,
    "years": 1.0,
-   "runner_core_h": 4.5,
+   "runner_core_h": 4.29,
    "rows_without_estimate": 0
   },
   "initial_twin": {
@@ -998,7 +998,7 @@
    "rows": 84,
    "rows_made": 7,
    "years": 1.0,
-   "runner_core_h": 0.86,
+   "runner_core_h": 0.75,
    "rows_without_estimate": 0
   },
   "initial_twin_window": {
@@ -1006,7 +1006,7 @@
    "rows": 60,
    "rows_made": 36,
    "years": 1.0,
-   "runner_core_h": 40.71,
+   "runner_core_h": 1619.41,
    "rows_without_estimate": 0
   },
   "initial_twin_gp": {
@@ -1014,7 +1014,7 @@
    "rows": 12,
    "rows_made": 0,
    "years": 1.0,
-   "runner_core_h": 45.26,
+   "runner_core_h": 34.8,
    "rows_without_estimate": 0
   },
   "tiny_twin": {
@@ -1022,15 +1022,15 @@
    "rows": 4,
    "rows_made": 4,
    "years": 0.3285,
-   "runner_core_h": 0.11,
+   "runner_core_h": 0.1,
    "rows_without_estimate": 0
   },
   "smoke_model": {
    "engine": "twin",
    "rows": 3,
-   "rows_made": 2,
+   "rows_made": 3,
    "years": 0.3285,
-   "runner_core_h": 0.16,
+   "runner_core_h": 8.98,
    "rows_without_estimate": 0
   },
   "smoke_orc": {
@@ -1038,15 +1038,15 @@
    "rows": 4,
    "rows_made": 3,
    "years": 0.3285,
-   "runner_core_h": 0.11,
+   "runner_core_h": 0.1,
    "rows_without_estimate": 0
   },
   "calib_gp": {
    "engine": "twin",
    "rows": 1,
-   "rows_made": 0,
+   "rows_made": 1,
    "years": 0.5476,
-   "runner_core_h": 0.4,
+   "runner_core_h": 2.15,
    "rows_without_estimate": 0
   },
   "calib_asis": {
@@ -1054,7 +1054,7 @@
    "rows": 1,
    "rows_made": 1,
    "years": 0.2875,
-   "runner_core_h": 0.1,
+   "runner_core_h": 0.08,
    "rows_without_estimate": 0
   },
   "full": {
@@ -1062,15 +1062,15 @@
    "rows": 112,
    "rows_made": 109,
    "years": 10.0,
-   "runner_core_h": 16.2,
+   "runner_core_h": 12.58,
    "rows_without_estimate": 0
   },
   "full_twin": {
    "engine": "twin",
    "rows": 160,
-   "rows_made": 48,
+   "rows_made": 160,
    "years": 10.0,
-   "runner_core_h": 30.46,
+   "runner_core_h": 26.04,
    "rows_without_estimate": 0
   },
   "full_twin_gp": {
@@ -1078,7 +1078,7 @@
    "rows": 32,
    "rows_made": 0,
    "years": 10.0,
-   "runner_core_h": 1211.27,
+   "runner_core_h": 58095.37,
    "rows_without_estimate": 0
   },
   "gpcheck": {
@@ -1102,7 +1102,7 @@
    "rows": 4,
    "rows_made": 4,
    "years": 0.0102,
-   "runner_core_h": 0.02,
+   "runner_core_h": 0.01,
    "rows_without_estimate": 0
   },
   "scaling": {
@@ -1110,7 +1110,7 @@
    "rows": 7,
    "rows_made": 7,
    "years": 10.0,
-   "runner_core_h": 1.01,
+   "runner_core_h": 0.79,
    "rows_without_estimate": 0
   }
  },
@@ -1126,11 +1126,11 @@
    "rows": 1,
    "rows_without_estimate": 0,
    "runner_core_h": 0.1,
-   "orc_core_h": 0.1,
+   "orc_core_h": 0.2,
    "longest_row_runner_h": 0.1,
-   "longest_row_orc_h": 0.13,
-   "peak_row_mb": 6320,
-   "wall_h_25": 0.1,
+   "longest_row_orc_h": 0.17,
+   "peak_row_mb": 73740,
+   "wall_h_25": 0.2,
    "by_arm": {
     "proposed+qnipv-w24": {
      "rows": 1,
@@ -1141,8 +1141,8 @@
    "time_h": 2,
    "time": "02:00:00",
    "pack_h": 1,
-   "mem_gb": 32,
-   "hours_runner": 0.75
+   "mem_gb": 368,
+   "hours_runner": 0.58
   },
   "twin-window-1y": {
    "order": 1,
@@ -1153,29 +1153,29 @@
    "what": "the model-based arms with child 4's daily plan (three sparse GPs, qNIPV and UCB), one year, 12 seeds",
    "rows": 24,
    "rows_without_estimate": 0,
-   "runner_core_h": 39.27,
-   "orc_core_h": 52.2,
-   "longest_row_runner_h": 2.27,
-   "longest_row_orc_h": 3.02,
-   "peak_row_mb": 56090,
-   "wall_h_25": 3.0,
+   "runner_core_h": 1618.27,
+   "orc_core_h": 2799.6,
+   "longest_row_runner_h": 129.52,
+   "longest_row_orc_h": 224.06,
+   "peak_row_mb": 184753,
+   "wall_h_25": 224.1,
    "by_arm": {
     "proposed+qnipv-w24": {
      "rows": 12,
-     "runner_core_h": 12.036,
-     "row_runner_h": 1.003
+     "runner_core_h": 64.068,
+     "row_runner_h": 5.339
     },
     "proposed+ucb-w24": {
      "rows": 12,
-     "runner_core_h": 27.228,
-     "row_runner_h": 2.269
+     "runner_core_h": 1554.204,
+     "row_runner_h": 129.517
     }
    },
-   "time_h": 9,
-   "time": "09:00:00",
-   "pack_h": 5,
-   "mem_gb": 280,
-   "hours_runner": 3.76
+   "time_h": 499,
+   "time": "20-19:00:00",
+   "pack_h": 270,
+   "mem_gb": 904,
+   "hours_runner": 156.07
   },
   "twin-decade": {
    "order": 2,
@@ -1184,56 +1184,20 @@
     "full_twin"
    ],
    "what": "the cheap arms and the sparse-GP arms with the daily plan, ten years (reports at 1, 2, 5 and 10), 16 seeds",
-   "rows": 112,
+   "rows": 0,
    "rows_without_estimate": 0,
-   "runner_core_h": 7.98,
-   "orc_core_h": 10.6,
-   "longest_row_runner_h": 0.11,
-   "longest_row_orc_h": 0.15,
-   "peak_row_mb": 1200,
-   "wall_h_25": 0.2,
-   "by_arm": {
-    "proposed+random": {
-     "rows": 16,
-     "runner_core_h": 1.184,
-     "row_runner_h": 0.074
-    },
-    "proposed+sobol": {
-     "rows": 16,
-     "runner_core_h": 1.28,
-     "row_runner_h": 0.08
-    },
-    "proposed+heuristic": {
-     "rows": 16,
-     "runner_core_h": 1.808,
-     "row_runner_h": 0.113
-    },
-    "proposed+tiered": {
-     "rows": 16,
-     "runner_core_h": 1.344,
-     "row_runner_h": 0.084
-    },
-    "proposed+conventional": {
-     "rows": 16,
-     "runner_core_h": 1.664,
-     "row_runner_h": 0.104
-    },
-    "conventional+conventional": {
-     "rows": 16,
-     "runner_core_h": 0.336,
-     "row_runner_h": 0.021
-    },
-    "conventional+heuristic": {
-     "rows": 16,
-     "runner_core_h": 0.336,
-     "row_runner_h": 0.021
-    }
-   },
+   "runner_core_h": 0.0,
+   "orc_core_h": 0.0,
+   "longest_row_runner_h": 0.0,
+   "longest_row_orc_h": 0.0,
+   "peak_row_mb": 0,
+   "wall_h_25": 0.0,
+   "by_arm": {},
    "time_h": 2,
    "time": "02:00:00",
    "pack_h": 1,
    "mem_gb": 16,
-   "hours_runner": 0.75
+   "hours_runner": 0.58
   },
   "c70-decade": {
    "order": 3,
@@ -1244,24 +1208,24 @@
    "what": "the campaign engine's seven arms, ten years, 16 seeds",
    "rows": 3,
    "rows_without_estimate": 0,
-   "runner_core_h": 0.23,
+   "runner_core_h": 0.18,
    "orc_core_h": 0.3,
-   "longest_row_runner_h": 0.08,
+   "longest_row_runner_h": 0.06,
    "longest_row_orc_h": 0.1,
    "peak_row_mb": 1644,
    "wall_h_25": 0.1,
    "by_arm": {
     "grid": {
      "rows": 3,
-     "runner_core_h": 0.231,
-     "row_runner_h": 0.077
+     "runner_core_h": 0.177,
+     "row_runner_h": 0.059
     }
    },
    "time_h": 2,
    "time": "02:00:00",
    "pack_h": 1,
    "mem_gb": 16,
-   "hours_runner": 0.75
+   "hours_runner": 0.58
   },
   "twin-gp-decade": {
    "order": 4,
@@ -1272,29 +1236,29 @@
    "what": "the exact-GP qNIPV and UCB with the daily plan, ten years, 16 seeds",
    "rows": 32,
    "rows_without_estimate": 0,
-   "runner_core_h": 1211.27,
-   "orc_core_h": 1611.0,
-   "longest_row_runner_h": 62.49,
-   "longest_row_orc_h": 83.11,
-   "peak_row_mb": 723198,
-   "wall_h_25": 83.1,
+   "runner_core_h": 58095.37,
+   "orc_core_h": 100505.0,
+   "longest_row_runner_h": 3560.17,
+   "longest_row_orc_h": 6159.09,
+   "peak_row_mb": 2393104,
+   "wall_h_25": 6159.1,
    "by_arm": {
     "proposed+qnipv-w24": {
      "rows": 16,
-     "runner_core_h": 211.456,
-     "row_runner_h": 13.216
+     "runner_core_h": 1132.64,
+     "row_runner_h": 70.79
     },
     "proposed+ucb-w24": {
      "rows": 16,
-     "runner_core_h": 999.808,
-     "row_runner_h": 62.488
+     "runner_core_h": 56962.72,
+     "row_runner_h": 3560.17
     }
    },
-   "time_h": 186,
-   "time": "7-18:00:00",
-   "pack_h": 101,
-   "mem_gb": 3536,
-   "hours_runner": 75.94
+   "time_h": 13675,
+   "time": "569-19:00:00",
+   "pack_h": 7392,
+   "mem_gb": 11688,
+   "hours_runner": 4272.83
   },
   "twin-gp-asis-1y": {
    "order": 5,
@@ -1305,24 +1269,24 @@
    "what": "qNIPV as written (a decision at every ask: what the daily plan costs in quality), one year, 12 seeds",
    "rows": 12,
    "rows_without_estimate": 0,
-   "runner_core_h": 45.26,
+   "runner_core_h": 34.8,
    "orc_core_h": 60.2,
-   "longest_row_runner_h": 3.77,
+   "longest_row_runner_h": 2.9,
    "longest_row_orc_h": 5.02,
    "peak_row_mb": 118234,
    "wall_h_25": 5.0,
    "by_arm": {
     "proposed+qnipv": {
      "rows": 12,
-     "runner_core_h": 45.264,
-     "row_runner_h": 3.772
+     "runner_core_h": 34.8,
+     "row_runner_h": 2.9
     }
    },
    "time_h": 13,
    "time": "13:00:00",
    "pack_h": 7,
    "mem_gb": 584,
-   "hours_runner": 5.26
+   "hours_runner": 4.05
   }
  },
  "tiers": {
@@ -1332,11 +1296,11 @@
     "twin-decade",
     "c70-decade"
    ],
-   "rows": 139,
-   "orc_core_h": 63.1,
-   "runner_core_h": 47.5,
-   "longest_row_orc_h": 3.02,
-   "wall_h_25": 3.0
+   "rows": 27,
+   "orc_core_h": 2799.9,
+   "runner_core_h": 1618.5,
+   "longest_row_orc_h": 224.06,
+   "wall_h_25": 224.1
   },
   "2": {
    "plans": [
@@ -1344,10 +1308,10 @@
     "twin-gp-asis-1y"
    ],
    "rows": 44,
-   "orc_core_h": 1671.2,
-   "runner_core_h": 1256.5,
-   "longest_row_orc_h": 83.11,
-   "wall_h_25": 83.1
+   "orc_core_h": 100565.2,
+   "runner_core_h": 58130.2,
+   "longest_row_orc_h": 6159.09,
+   "wall_h_25": 6159.1
   }
  }
 }
