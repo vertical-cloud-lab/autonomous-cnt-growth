@@ -65,7 +65,8 @@ Priced for running the instrument, not building it: 30 lines in [`tools/bom-cons
 | G46 | growth | Downstream pressure control valve (option) | $826 | option, as G45. With the IDP-3 (about 1 L/s) 0.1-3 slm needs only 0.002-0.15 L/s of conductance, so a 1.5 in. |
 | GC01 | growth | Tube furnace, 2 in. tube, 120 V (option C: preheat and growth furnaces) | $3,498 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2: replaces G1 (the 1 in. ver |
 | GC02 | growth | Viewing-slot modification of the growth furnace (option C) | $500 to $2,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: agent's placeholder for a |
-| GC03 | growth | Custom fused-quartz tube, 50/44 mm with a fused-in 50 mm square window section (option C) | $1,000 to $3,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2 (one in use, one spare: hot |
+| GC03 | growth | Custom fused-quartz tube, 50/44 mm with two polished flat windows fused in (option C) | $1,000 to $3,000 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2 (one in use, one spare: hot |
+| GC30 | growth | Polished fused-quartz window blank, 50.8 mm square, 3.18 mm (option C, for the tube windows) | $28 | option C (issue 84 tube-section study, agent-proposed DEC-390), qty 6: two windows per tube for two tubes, plu |
 | GC04 | growth | KF50 sealing flange for a 50 mm OD tube (option C) | $339 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 2. Store lists it as availabl |
 | GC05 | growth | Gas inlet cap, KF50 to 1/4 in. tube (option C) | $60 to $150 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: replaces G15 and G36. Not |
 | GC06 | growth | KF50 tee (option C exhaust) | $226 | option C (DEC-340, agent-proposed; hot-wall tube, load lock, transfer arms), qty 1: the exhaust leaves through |

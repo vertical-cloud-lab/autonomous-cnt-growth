@@ -1,0 +1,58 @@
+{
+ "flats_vacuum": {
+  "rect (44 mm flats, sharp corners)": {
+   "span_mm": 44.0,
+   "wall_mm": 3.0,
+   "clamped_edge_MPa": 10.9,
+   "simply_supported_mid_MPa": 16.35,
+   "margin_on_design_clamped": 0.62
+  },
+  "sq_fused (PR 87's 44 mm flats)": {
+   "span_mm": 44.0,
+   "wall_mm": 3.0,
+   "clamped_edge_MPa": 10.9,
+   "simply_supported_mid_MPa": 16.35,
+   "margin_on_design_clamped": 0.62
+  },
+  "sq_fused with 5 mm walls": {
+   "span_mm": 40.0,
+   "wall_mm": 5.0,
+   "clamped_edge_MPa": 3.24,
+   "simply_supported_mid_MPa": 4.86,
+   "margin_on_design_clamped": 2.1
+  },
+  "rrect (26 mm flats between R12 corners)": {
+   "span_mm": 26.0,
+   "wall_mm": 3.0,
+   "clamped_edge_MPa": 3.81,
+   "simply_supported_mid_MPa": 5.71,
+   "margin_on_design_clamped": 1.79
+  },
+  "dflat (inset window, 20.4 to 21.8 mm between its chords)": {
+   "span_mm": 21.8,
+   "wall_mm": 3.0,
+   "clamped_edge_MPa": 2.68,
+   "simply_supported_mid_MPa": 4.01,
+   "margin_on_design_clamped": 2.54
+  }
+ },
+ "ramps": {
+  "MTI furnace maximum ramp, 10 K/min": {
+   "through_wall_K": 1.18,
+   "stress_bound_MPa": 0.057
+  },
+  "furnace opened to cool, about 100 K/min": {
+   "through_wall_K": 11.79,
+   "stress_bound_MPa": 0.568
+  }
+ },
+ "inputs": {
+  "P_atm_MPa": 0.101325,
+  "E_MPa": 72700.0,
+  "nu": 0.17,
+  "cte_per_K": 5.5e-07,
+  "alpha_m2_s": 6.363636363636363e-07,
+  "design_MPa": 6.8,
+  "strength_MPa": 48.0
+ }
+}

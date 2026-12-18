@@ -4,6 +4,54 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-16: agent run, issue 84 tube-section study ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749484116))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84) (Sterling's
+  question, posted through Claude Code on 2026-12-16): for in-situ imaging in option C's hot-wall tube, should the
+  growth section be rectangular or rounded-rectangle quartz instead of round? Compare six sections on imaging,
+  heat flow, stress, sealing, the load lock and robot, fouling and sourcing; recommend one with CAD, a BOM delta,
+  risks, requirements, a proposed decision and a short clip. Branch `claude/option-c-tube-section`,
+  [PR 92](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/92) against PR 87's
+  `claude/hot-vs-cold-wall`.
+- **Changed:**
+  - `design/growth/options/tube-section/` (new): ray tracer, simulated frames and end-on schlieren; CHT meshes
+    and cases for six sections; CalculiX and hand checks; sourcing (49 rows, 33 vendors); figures and the clip.
+  - `design/growth/options/cad/model_c.py` and `params.yaml`: two polished window flats replace the square
+    section; focus shift 0.98 mm from the ray trace. All 17 model checks and the robot hand-off check pass.
+  - `design/growth/bom.csv`: GC03 respecified and GC30 (window blanks) added; roll-up regenerated.
+  - REQ-390 to REQ-392, RISK-390 and RISK-391, DEC-390 (agent-proposed), IF-04's option C paragraph, and a
+    quote request for a glassblower (`outreach/growth/quartz-window-tube-rfq.txt`, draft, not sent).
+- **Found (simulated):**
+  - With a 0.5 deg backlight a 3 mm forest reads 39.3 um taller through the round wall when its tall side faces
+    the camera; 0.1 um through the inset windows. In-focus edge 23.4 um against 11.2 um. With a backlight that
+    fills the lens's acceptance the round wall's error is 1 um, but the 13 mm deep forest's edge is 166 um wide.
+  - A narrow backlight tilted 0.5, 1 and 2 mrad adds 4.9, 10.4 and 19.8 um front vs back, even through flat
+    windows (REQ-392).
+  - Vacuum plus heat: 4.73 MPa in the inset windows (margin 1.44 on 6.8 MPa), 4.57 MPa in the rounded
+    rectangle, 7.77 MPa at the square section's corners and 8.23 MPa at the fully rectangular tube's (both fail).
+  - A rectangle fails on the outside, where a flat meets the corner radius; its 0.5 mm inside radius sits at -28 MPa
+    in compression. A converged plane-strain slice (`stress/corner_slice.py`) gives 7.83, 3.55 and 1.78 MPa under
+    vacuum for 3, 4 and 5 mm walls, so 4 mm walls would pass. The rectangle's first 3D model (0.5 mm corner
+    mesh, 757k nodes) overran the runner's memory and was stopped; a 1 mm corner mesh agrees with the slice.
+  - Maxima are now taken within the fine mesh (|x| <= 40 mm): the rounded rectangle's 4.35 MPa vacuum peak sat
+    in the coarse mesh at x = 44 mm; the fine mesh and the slice give 3.8 MPa. No other section's peak moved.
+  - The section barely moves the coupon (733.1 to 737.6 C at 750 C); the slots cost about 14.5 K against the
+    slot-free tube (752.1 C).
+  - Across PR 89's operating window the inset windows hold the coupon 12.3 to 14.5 K below the furnace with 2.5
+    to 2.9 K across it, and vacuum plus heat stays at 4.71 to 4.77 MPa (margin 1.43).
+  - No US or European stock list has rectangular or square fused quartz near 50 mm; 50 x 50 mm is made to order
+    in China; polished 2 in. plates cost 25.50 to 135.00 USD.
+- **Decided (working):** vacuum (load lock pumped with the inner gate open) is a design case, and the 0.5 psig
+  reliefs bound overpressure; the end-on estimate uses the slot-free tube's gas; ids moved from the 380s to the
+  390s because the geometry run on this issue uses the 380s.
+- **Unsure / blocked:** the backlight's divergence is unpublished (RISK-391); how much fusing bends a polished
+  window (RISK-390); drawn flats' real bow; coarse CHT meshes. Made-in-China showed a captcha through the lab Pi,
+  and the pass stopped there. No vendor was contacted.
+- **Next:** Sterling decides whether to send the quote request; POC-IS-01 measures the backlight's divergence and sets
+  its aim; Sterling and Rob accept or reject DEC-390.
+- **Time:** agent about 6 h (imaging 1.5 h, heat flow and stress 2 h, sourcing 0.5 h, CAD, BOM and records 1 h,
+  write-up and clip 1 h).
+
 ## 2026-12-16: agent run, issue 84, option C across the settings ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49706293694))
 
 - **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option

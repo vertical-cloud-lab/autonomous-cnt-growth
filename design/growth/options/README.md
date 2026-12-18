@@ -52,7 +52,10 @@ Run them in the CAD venv (cad-and-visualization skill): `model_c.py` takes about
 - **Option C, valves and load lock.** The sled does not pass a 2.5 in. gate valve or the 4.5 in. cross, so C uses
   4 in. gate valves (Lesker AGV0400PVIF) and a 6 in. six-way cross (C6-0600).
 - **Option C, sled and tube.** The sled's foot narrows in steps to clear the round tube by 1.56 mm, and its
-  runners sit at +-3 mm so the step onto the square section's flat floor is 0.37 mm.
+  runners sit at +-3 mm so the step onto the square section's flat floor is 0.37 mm. The tube-section study
+  ([`tube-section/`](tube-section/README.md), issue 84, DEC-390 proposed) replaced the square section in the CAD
+  with a polished flat window fused into each side of the round tube: the floor stays round (no step), the tube
+  stays inside its 50 mm OD, and under vacuum the windows carry 4.7 MPa where the square's corners reach 7.8.
 - **Option C, layout.** The preheat furnace moved 30 mm upstream, because its terminal box hit the growth
   furnace's base.
 - **Option C, robot hand-off.** Ping A's planner found two clashes. As the robot lowered the carrier, its corner
@@ -89,7 +92,8 @@ a 15 mm coupon.
   heating cavity instead (85 mm wide, 35 mm deep in each half, from MTI's module photo in
   `cad/library/mti/OTF-1200X-S/`), which takes the square section with 17.5 mm to spare at the sides and 10 mm
   top and bottom, and its interference checks pass. MTI's quote for the slotted furnace should confirm the 2 in.
-  module's cavity; if it is smaller, the square section needs corner radii of 13 mm or more.
+  module's cavity; if it is smaller, the square section needs corner radii of 13 mm or more. (The inset windows
+  of the tube-section study keep the round tube's 50 mm outline, so the cavity question goes away with them.)
 
 ![Coupon temperature in A, B and C](../../../simulation/coupled-cht/options/out/figures/options_coupons.png)
 

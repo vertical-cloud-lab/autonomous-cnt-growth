@@ -1,0 +1,8 @@
+S2_dflat_polished {"name": "S2 flat window inset in the round wall (polished)", "focus_plane_mm": 0.982, "lit_rays_per_pixel": 96, "background_min_max": [1.0, 1.0104], "front_minus_back_um": -0.08, "bias_slope_um_per_mm": -0.97, "bias_offset_um": -3.69, "bias_nonlinear_um": 0.37, "sd_h3_um": 0.71, "edge_forest_10_90_um": 41.4, "edge_ref_10_90_um": 48.3, "seconds": 85.6}
+    h0.05 {'h_mm': 0.05, 'top': 'flat', 'mean_meas_mm': 0.04597, 'bias_vs_tallest_um': -4.03, 'sd_um': 0.75}
+    h1 {'h_mm': 1.0, 'top': 'flat', 'mean_meas_mm': 0.99545, 'bias_vs_tallest_um': -4.55, 'sd_um': 0.88}
+    h3 {'h_mm': 3.0, 'top': 'flat', 'mean_meas_mm': 2.99376, 'bias_vs_tallest_um': -6.24, 'sd_um': 0.71}
+    h6 {'h_mm': 6.0, 'top': 'flat', 'mean_meas_mm': 5.99026, 'bias_vs_tallest_um': -9.74, 'sd_um': 0.83}
+    h3_front {'h_mm': 3.0, 'top': 'front', 'mean_meas_mm': 3.03187, 'bias_vs_tallest_um': -28.13, 'sd_um': 0.88}
+    h3_back {'h_mm': 3.0, 'top': 'back', 'mean_meas_mm': 3.03195, 'bias_vs_tallest_um': -28.05, 'sd_um': 0.83}
+done

@@ -1,0 +1,29 @@
+S1_round {"name": "1 round, with the slot's cold spot", "focus_plane_mm": 0.4807, "lit_rays_per_pixel": 92, "background_min_max": [0.9583, 1.0521], "front_minus_back_um": 39.31, "bias_slope_um_per_mm": -7.77, "bias_offset_um": -14.79, "bias_nonlinear_um": 7.42, "sd_h3_um": 0.78, "edge_forest_10_90_um": 69.0, "edge_ref_10_90_um": 82.8, "seconds": 81.6}
+    h0.05 {'h_mm': 0.05, 'top': 'flat', 'mean_meas_mm': 0.03852, 'bias_vs_tallest_um': -11.48, 'sd_um': 0.93}
+    h1 {'h_mm': 1.0, 'top': 'flat', 'mean_meas_mm': 0.97749, 'bias_vs_tallest_um': -22.51, 'sd_um': 0.83}
+    h3 {'h_mm': 3.0, 'top': 'flat', 'mean_meas_mm': 2.95449, 'bias_vs_tallest_um': -45.51, 'sd_um': 0.78}
+    h6 {'h_mm': 6.0, 'top': 'flat', 'mean_meas_mm': 5.94227, 'bias_vs_tallest_um': -57.73, 'sd_um': 0.95}
+    h3_front {'h_mm': 3.0, 'top': 'front', 'mean_meas_mm': 3.01317, 'bias_vs_tallest_um': -46.83, 'sd_um': 0.91}
+    h3_back {'h_mm': 3.0, 'top': 'back', 'mean_meas_mm': 2.97386, 'bias_vs_tallest_um': -86.14, 'sd_um': 0.94}
+flat_polished {"name": "flat polished plate, with the slot's cold spot (PR 87's case)", "focus_plane_mm": 0.9878, "lit_rays_per_pixel": 96, "background_min_max": [1.0, 1.0208], "front_minus_back_um": 0.06, "bias_slope_um_per_mm": -1.63, "bias_offset_um": -3.19, "bias_nonlinear_um": 0.38, "sd_h3_um": 1.24, "edge_forest_10_90_um": 48.3, "edge_ref_10_90_um": 48.3, "seconds": 78.4}
+    h0.05 {'h_mm': 0.05, 'top': 'flat', 'mean_meas_mm': 0.04635, 'bias_vs_tallest_um': -3.65, 'sd_um': 0.99}
+    h1 {'h_mm': 1.0, 'top': 'flat', 'mean_meas_mm': 0.99547, 'bias_vs_tallest_um': -4.53, 'sd_um': 0.76}
+    h3 {'h_mm': 3.0, 'top': 'flat', 'mean_meas_mm': 2.99221, 'bias_vs_tallest_um': -7.79, 'sd_um': 1.24}
+    h6 {'h_mm': 6.0, 'top': 'flat', 'mean_meas_mm': 5.98687, 'bias_vs_tallest_um': -13.13, 'sd_um': 0.51}
+    h3_front {'h_mm': 3.0, 'top': 'front', 'mean_meas_mm': 3.03033, 'bias_vs_tallest_um': -29.67, 'sd_um': 1.18}
+    h3_back {'h_mm': 3.0, 'top': 'back', 'mean_meas_mm': 3.03027, 'bias_vs_tallest_um': -29.73, 'sd_um': 0.71}
+flat_drawn_10um {"name": "flat as drawn, thickness bow 10 um over the field", "focus_plane_mm": 1.0834, "lit_rays_per_pixel": 95, "background_min_max": [0.9896, 1.0312], "front_minus_back_um": 0.28, "bias_slope_um_per_mm": -9.4, "bias_offset_um": -3.22, "bias_nonlinear_um": 0.36, "sd_h3_um": 0.87, "edge_forest_10_90_um": 41.4, "edge_ref_10_90_um": 48.3, "seconds": 78.5}
+    h0.05 {'h_mm': 0.05, 'top': 'flat', 'mean_meas_mm': 0.04595, 'bias_vs_tallest_um': -4.05, 'sd_um': 0.59}
+    h1 {'h_mm': 1.0, 'top': 'flat', 'mean_meas_mm': 0.98764, 'bias_vs_tallest_um': -12.36, 'sd_um': 0.84}
+    h3 {'h_mm': 3.0, 'top': 'flat', 'mean_meas_mm': 2.96886, 'bias_vs_tallest_um': -31.14, 'sd_um': 0.87}
+    h6 {'h_mm': 6.0, 'top': 'flat', 'mean_meas_mm': 5.94017, 'bias_vs_tallest_um': -59.83, 'sd_um': 0.59}
+    h3_front {'h_mm': 3.0, 'top': 'front', 'mean_meas_mm': 3.00752, 'bias_vs_tallest_um': -52.48, 'sd_um': 0.94}
+    h3_back {'h_mm': 3.0, 'top': 'back', 'mean_meas_mm': 3.00724, 'bias_vs_tallest_um': -52.76, 'sd_um': 1.08}
+S2_dflat_polished {"name": "S2 flat window inset in the round wall (polished)", "focus_plane_mm": 0.9827, "lit_rays_per_pixel": 96, "background_min_max": [1.0, 1.0208], "front_minus_back_um": -0.24, "bias_slope_um_per_mm": -1.32, "bias_offset_um": -3.36, "bias_nonlinear_um": 0.63, "sd_h3_um": 0.79, "edge_forest_10_90_um": 48.3, "edge_ref_10_90_um": 48.3, "seconds": 83.0}
+    h0.05 {'h_mm': 0.05, 'top': 'flat', 'mean_meas_mm': 0.04594, 'bias_vs_tallest_um': -4.06, 'sd_um': 0.53}
+    h1 {'h_mm': 1.0, 'top': 'flat', 'mean_meas_mm': 0.99581, 'bias_vs_tallest_um': -4.19, 'sd_um': 0.87}
+    h3 {'h_mm': 3.0, 'top': 'flat', 'mean_meas_mm': 2.99314, 'bias_vs_tallest_um': -6.86, 'sd_um': 0.79}
+    h6 {'h_mm': 6.0, 'top': 'flat', 'mean_meas_mm': 5.98844, 'bias_vs_tallest_um': -11.56, 'sd_um': 0.78}
+    h3_front {'h_mm': 3.0, 'top': 'front', 'mean_meas_mm': 3.03076, 'bias_vs_tallest_um': -29.24, 'sd_um': 0.86}
+    h3_back {'h_mm': 3.0, 'top': 'back', 'mean_meas_mm': 3.031, 'bias_vs_tallest_um': -29.0, 'sd_um': 1.01}
+done

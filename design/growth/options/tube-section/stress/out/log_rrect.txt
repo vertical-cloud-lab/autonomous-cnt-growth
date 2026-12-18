@@ -1,0 +1,129 @@
+{
+ "mesh": {
+  "nodes": 159113,
+  "elements": 93618,
+  "type": "C3D10",
+  "half_model": true,
+  "x_extent_mm": 110.0
+ },
+ "faces": {
+  "OUTER": 18184,
+  "INNER": 15912,
+  "SYM": 708,
+  "END": 292
+ },
+ "cases": {
+  "vacuum": {
+   "ccx_seconds": 106.4,
+   "max_displacement_um": 8.07,
+   "max_principal_MPa": 4.35,
+   "at_mm": [
+    44.3,
+    20.9,
+    22.0
+   ],
+   "camera_field_max_MPa": 3.49,
+   "camera_field_at_mm": [
+    -0.9,
+    22.0,
+    0.0
+   ],
+   "slot_area_max_MPa": 3.49,
+   "slot_area_at_mm": [
+    10.4,
+    22.0,
+    0.0
+   ],
+   "corners_max_MPa": 4.35,
+   "corners_at_mm": [
+    44.3,
+    20.9,
+    22.0
+   ],
+   "margin_design": 1.56
+  },
+  "overpressure": {
+   "ccx_seconds": 102.6,
+   "max_displacement_um": 7.91,
+   "max_principal_MPa": 6.85,
+   "at_mm": [
+    103.1,
+    19.6,
+    19.1
+   ],
+   "camera_field_max_MPa": 5.01,
+   "camera_field_at_mm": [
+    6.1,
+    25.0,
+    -0.2
+   ],
+   "slot_area_max_MPa": 5.01,
+   "slot_area_at_mm": [
+    8.1,
+    25.0,
+    -0.2
+   ],
+   "corners_max_MPa": 6.85,
+   "corners_at_mm": [
+    103.1,
+    19.6,
+    19.1
+   ],
+   "allowable_gauge_kPa_at_design": 99.3
+  },
+  "thermal": {
+   "ccx_seconds": 100.3,
+   "max_displacement_um": 85.26,
+   "max_principal_MPa": 2.73,
+   "at_mm": [
+    0.1,
+    22.0,
+    -3.3
+   ],
+   "camera_field_max_MPa": 2.73,
+   "camera_field_at_mm": [
+    0.1,
+    22.0,
+    -3.3
+   ],
+   "slot_area_max_MPa": 2.73,
+   "slot_area_at_mm": [
+    0.1,
+    22.0,
+    -3.3
+   ],
+   "corners_max_MPa": 1.16,
+   "corners_at_mm": [
+    2.8,
+    21.7,
+    -15.1
+   ]
+  },
+  "thermal+vacuum": {
+   "max_principal_MPa": 4.57,
+   "at_mm": [
+    -3.6,
+    22.0,
+    -0.3
+   ],
+   "camera_field_max_MPa": 4.57,
+   "camera_field_at_mm": [
+    -3.6,
+    22.0,
+    -0.3
+   ],
+   "slot_area_max_MPa": 4.57,
+   "slot_area_at_mm": [
+    -3.6,
+    22.0,
+    -0.3
+   ],
+   "corners_max_MPa": 4.27,
+   "corners_at_mm": [
+    44.3,
+    20.9,
+    22.0
+   ]
+  }
+ }
+}

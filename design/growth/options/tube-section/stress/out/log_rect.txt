@@ -1,0 +1,130 @@
+{
+ "mesh": {
+  "nodes": 284706,
+  "elements": 159947,
+  "type": "C3D10",
+  "half_model": true,
+  "x_extent_mm": 110.0,
+  "h_corner_mm": 1.0
+ },
+ "faces": {
+  "OUTER": 22136,
+  "INNER": 47298,
+  "SYM": 708,
+  "END": 398
+ },
+ "cases": {
+  "vacuum": {
+   "ccx_seconds": 191.2,
+   "max_displacement_um": 15.58,
+   "max_principal_MPa": 9.0,
+   "at_mm": [
+    -71.4,
+    22.5,
+    23.2
+   ],
+   "camera_field_max_MPa": 5.12,
+   "camera_field_at_mm": [
+    5.0,
+    22.0,
+    -0.1
+   ],
+   "slot_area_max_MPa": 5.12,
+   "slot_area_at_mm": [
+    5.0,
+    22.0,
+    -0.1
+   ],
+   "corners_max_MPa": 9.0,
+   "corners_at_mm": [
+    -71.4,
+    22.5,
+    23.2
+   ],
+   "margin_design": 0.76
+  },
+  "overpressure": {
+   "ccx_seconds": 176.3,
+   "max_displacement_um": 15.32,
+   "max_principal_MPa": 30.8,
+   "at_mm": [
+    108.2,
+    21.8,
+    21.9
+   ],
+   "camera_field_max_MPa": 6.62,
+   "camera_field_at_mm": [
+    -2.5,
+    25.0,
+    -0.2
+   ],
+   "slot_area_max_MPa": 6.62,
+   "slot_area_at_mm": [
+    -2.5,
+    25.0,
+    -0.2
+   ],
+   "corners_max_MPa": 30.8,
+   "corners_at_mm": [
+    108.2,
+    21.8,
+    21.9
+   ],
+   "allowable_gauge_kPa_at_design": 22.1
+  },
+  "thermal": {
+   "ccx_seconds": 196.5,
+   "max_displacement_um": 85.31,
+   "max_principal_MPa": 2.99,
+   "at_mm": [
+    -0.7,
+    25.0,
+    -3.2
+   ],
+   "camera_field_max_MPa": 2.99,
+   "camera_field_at_mm": [
+    -0.7,
+    25.0,
+    -3.2
+   ],
+   "slot_area_max_MPa": 2.99,
+   "slot_area_at_mm": [
+    -0.7,
+    25.0,
+    -3.2
+   ],
+   "corners_max_MPa": 1.05,
+   "corners_at_mm": [
+    10.6,
+    25.0,
+    -15.0
+   ]
+  },
+  "thermal+vacuum": {
+   "max_principal_MPa": 8.89,
+   "at_mm": [
+    -71.4,
+    22.5,
+    23.2
+   ],
+   "camera_field_max_MPa": 6.2,
+   "camera_field_at_mm": [
+    1.4,
+    22.0,
+    -0.2
+   ],
+   "slot_area_max_MPa": 6.2,
+   "slot_area_at_mm": [
+    1.4,
+    22.0,
+    -0.2
+   ],
+   "corners_max_MPa": 8.89,
+   "corners_at_mm": [
+    -71.4,
+    22.5,
+    23.2
+   ]
+  }
+ }
+}

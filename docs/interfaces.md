@@ -164,9 +164,13 @@ front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off t
 15 mm needed). IF-04, the missing backlight window, is still open.
 
 **Options B and C (issue 84):** option C closes IF-04. The growth furnace has a 24 x 16 mm slot on each side, and
-the coupon sits in a flat-walled square quartz section, so the backlight shines through the front slot and the
-camera looks through the rear one. `model_c.py` checks both lines of sight, and the lens front sits 48 mm outside
-the furnace. Option B leaves IF-04 open, and its top heater's glow sits at the top of the camera's field
+the coupon sits in the round tube between two polished flat windows fused into its sides, so the backlight shines
+through the front slot and window and the camera looks through the rear ones. `model_c.py` checks both lines of
+sight, and the lens front sits 46.5 mm outside the furnace. The tube-section study
+(`design/growth/options/tube-section/`, DEC-390 proposed) replaced the square section of the first model: under
+vacuum in the load lock its 44 mm flats reach 7.8 MPa against 6.8 MPa allowed, the inset windows 4.7 MPa
+(REQ-391). The windows' bow is held to 2 um over the camera field (REQ-390), and a backlight narrower than the
+lens's acceptance is aimed through the far window within 0.5 mrad (REQ-392). Option B leaves IF-04 open, and its top heater's glow sits at the top of the camera's field
 (`design/growth/options/imaging-and-fouling.md`). In the coupled heat-flow model, C's window flat peaks at 2.9 MPa
 against fused quartz's 7, while B's second heater, in the viewport's view, raises the glass from A's 7.9 MPa to
 14.1 to 15.4 MPa against 4 to 6 MPa allowed (RISK-348), so B needs a shield or a sapphire window first.

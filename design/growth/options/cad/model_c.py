@@ -66,6 +66,9 @@ class Params:
     sq_outer: float = PC["square_section"]["outer"]
     sq_wall: float = PC["square_section"]["wall"]
     sq_len: float = PC["square_section"]["length"]
+    win_y_out: float = PC["window_flats"]["y_out"]     # polished window flats (tube-section study, issue 84)
+    win_y_in: float = PC["window_flats"]["y_in"]
+    win_len: float = PC["window_flats"]["length"]
     # ---- furnaces (cad/library/mti/OTF-1200X-S: chamber 330 mm long, end caps at x = +-165, axis 282.5 above feet)
     x_growth: float = PC["growth_furnace"]["x_center"]
     x_preheat: float = -420.0      # 70 mm between the two bodies (agent-proposed; was -480 in params.yaml); at -390 the
@@ -120,7 +123,8 @@ class Params:
     carrier_top_z: float = PC["sled"]["carrier_top_z"]
     relief: float = 16.0           # finger relief: the sled body narrows to 20 mm over x = +-8 mm under the notches
     # ---- optics (cad/library/edmund-optics: 62-932 object plane 347.86 mm from its C-mount flange, front 174.86)
-    focus_shift: float = 2.5       # through the 3 mm quartz flat (in-situ README: 2.5 mm through the tube wall)
+    focus_shift: float = 0.98      # through the 3 mm window flat at 744 C, ray-traced (tube-section/imaging/frames.py:
+                                   # t(1 - 1/n) with n = 1.4735 at 470 nm); PR 87 used 2.5 mm from the in-situ README
     standoff: float = 15.0         # lens, camera and backlight at least 15 mm from hot parts (in-situ rule)
     # ---- bench and robot interface (design/robotics/cad/model.py: tray seat 1050 + 3 + pads above the floor)
     deck_top: float = -300.0
@@ -316,18 +320,20 @@ def build_static(p: Params = P0) -> dict:
         P[f"shims_{tag}"] = part(cq.Compound.makeCompound(shims), "aluminum 6061", "#c4ccd4", "GC16", 2, "drawn")
     assert abs((D["floor_plane_z"] - p.shim_t - p.platform_t) - p.deck_top) < 0.5, "furnace stack must land on the deck"
 
-    # ------------------------------------------------------------- quartz tube with the square window section
+    # ------------------------------------------------------------- quartz tube with two polished window flats
+    # (issue 84, tube-section/README.md: replaces PR 87's 50 x 50 mm square section, whose 44 mm flats exceed fused
+    # quartz's design tension under vacuum and whose corners stand outside the tube). Over |x| <= win_len / 2 each
+    # side's round wall gives way to a flat plate between |y| = win_y_in and win_y_out; the plate meets the round wall
+    # along chords at |z| = 10.2 to 10.9 mm, so the tube stays inside its 50 mm OD and its floor stays round.
     ro, ri = p.tube_od / 2, p.tube_id / 2
-    a, b = -p.sq_len / 2, p.sq_len / 2
-    tube = tube_x(ro, ri, p.x_in, a).fuse(tube_x(ro, ri, b, p.x_out))
-    so, si = p.sq_outer / 2, p.sq_outer / 2 - p.sq_wall
-    sq = box(a, b, -so, so, -so, so).cut(box(a - 1, b + 1, -si, si, -si, si))
-    # each end of the square section is closed by a wall with the round bore through it: the square bore's corners
-    # lie 31.1 mm from the axis, outside the round tube's 25 mm OD, so an open end would leak (found by the heat-flow
-    # model, simulation/coupled-cht/options/README.md; the glassblower's transition replaces this flat wall)
-    for x0 in (a, b - p.sq_wall):
-        sq = sq.fuse(box(x0, x0 + p.sq_wall, -so, so, -so, so).cut(cyl(ri, (x0 - 1, 0, 0), (1, 0, 0), p.sq_wall + 2)))
-    tube = tube.fuse(sq).clean()
+    tube = tube_x(ro, ri, p.x_in, p.x_out)
+    h = p.win_len / 2
+    for s in (1, -1):
+        y_cut = (p.win_y_out, ro + 1) if s > 0 else (-ro - 1, -p.win_y_out)
+        tube = tube.cut(box(-h, h, y_cut[0], y_cut[1], -ro - 1, ro + 1))
+        y_add = (p.win_y_in, ri + 1) if s > 0 else (-ri - 1, -p.win_y_in)
+        tube = tube.fuse(box(-h, h, y_add[0], y_add[1], -ri - 1, ri + 1).intersect(cyl(ri + 0.5, (-h, 0, 0), (1, 0, 0), 2 * h)))
+    tube = tube.clean()
     P["tube"] = part(tube, QUARTZ, QUARTZ_C, "GC03", 4, "drawn (custom glass)", explode=(0, 0, 160), opacity=0.35,
                      hot=True)
 
@@ -605,9 +611,15 @@ def check(p: Params = P0, quick: bool = False) -> list[tuple[str, bool, str]]:
     R.append(("transfer clearance inside the quartz tube and over the shelf (limit 1.5 mm)", worst_t[0] >= p.clearance_tube,
               f"{worst_t[0]:.2f} mm, {worst_t[1]}"))
     R.append(("transfer clearance to everything else (limit 3.0 mm)", worst[0] >= p.clearance, f"{worst[0]:.2f} mm, {worst[1]}"))
-    # 3. runner step into the square section's flat floor
-    step = (p.tube_id / 2) - math.sqrt((p.tube_id / 2) ** 2 - (p.runner_y + p.runner_w / 2) ** 2)  # outer runner edge
-    R.append(("runner step at the square section (limit 1.0 mm)", step <= 1.0, f"{step:.2f} mm (runners at +-{p.runner_y} mm)"))
+    # 3. the window flats leave the floor round: their chords stay above the runners' contact (no runner step), and
+    #    the tube stays inside its 50 mm OD (the square section's corners did not; check 2 covers the sled's sides)
+    z_chord = math.sqrt((p.tube_id / 2) ** 2 - p.win_y_in ** 2)                 # inner chord half-height
+    z_runner = -math.sqrt((p.tube_id / 2) ** 2 - (p.runner_y + p.runner_w / 2) ** 2)  # outer runner edge's contact
+    tb = solid(build(p, "run"), "tube").BoundingBox()
+    r_env = max(abs(tb.ymin), abs(tb.ymax), abs(tb.zmin), abs(tb.zmax))
+    ok3 = (-z_chord > z_runner + 1.0) and r_env <= p.tube_od / 2 + 1e-3
+    R.append(("window flats leave the floor round (no runner step) and the tube inside its 50 mm OD", ok3,
+              f"flats' chords at z = +-{z_chord:.1f} mm, runners touch at z = {z_runner:.1f} mm; tube envelope +-{r_env:.2f} mm"))
     # 4. camera line of sight: the telecentric field through the slots must miss every opaque part
     Pe = build(p, "run", envelopes=True)
     for fname, label in (("camera_field", "camera"), ("backlight_field", "backlight")):
@@ -625,7 +637,7 @@ def check(p: Params = P0, quick: bool = False) -> list[tuple[str, bool, str]]:
     y_flange = p.coupon / 2 + 347.86 + p.focus_shift
     y_lens_front = y_flange - 174.86
     stand = y_lens_front - 135.0
-    R.append(("lens front 15 mm or more outside the furnace (WD 173 mm + 2.5 mm through the flat)", stand >= p.standoff,
+    R.append((f"lens front 15 mm or more outside the furnace (WD 173 mm + {p.focus_shift} mm through the window flat)", stand >= p.standoff,
               f"lens front at y = {y_lens_front:.1f} mm, {stand:.1f} mm outside the chamber's rear face"))
     # 6. O-rings 100 mm or more from the furnace end caps
     o_out = xs["cpl0"] + 15.0
