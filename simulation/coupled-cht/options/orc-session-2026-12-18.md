@@ -67,7 +67,7 @@ deleted, to `work/failed-attempts/<job>/` outside the campaign folders. The fail
 | D | prep, row 1 | 16502532 | 1 | finished |
 | D | steady | 16502533 | 6 | rows 0 to 3 (coarse) finished 05:36 to 05:37 and row 5 (BYU recipe) at 05:48; row 4 (medium) running |
 | D | transient | 16502534 | 20 | dependency cleared at 06:13 (see D below); all 20 running |
-| D | checks | 16502535 | 6 | waits on steady |
+| D | checks | 16502535 | 6 | tasks 0 to 2, 4 and 5 released at 06:36 and running; task 3 waits on the medium steady case (see D below) |
 
 ## C's results
 
@@ -127,14 +127,23 @@ a window, and none unconverged (`post.json` in each `<name>.meta/`):
 | `orc_tc_s_pre_high725` | 703.9 | 1.5 |
 | `orc_tc_s_pre_high775` | 752.7 | 1.7 |
 
-The medium-mesh start state (`orc_tc_s_pre_center_medium`, row 4) spent most of its first hour building view factors;
-at 06:06 UTC it was in window 1 of 40, at iteration 4. Its limit is 4 h (08:53 UTC).
+**The medium-mesh start state (`orc_tc_s_pre_center_medium`, row 4) can't finish in its 4 h limit.** It was in window 1
+of 40 at iteration 4 at 06:06 UTC and at iteration 5 at 06:24, about 18 min per coupling iteration. The fluid side
+had used 58 s of CPU in 88 min, so the time goes to CalculiX on the medium solid mesh. The view factors are read
+precomputed (`*VIEWFACTOR, READ`), so it is the radiation solve itself. The coarse cases took about 50 s per
+iteration. At this pace the case's 51 or so iterations need about 16 h, and the limit ends it at 08:53 UTC. The session
+left it running, so the record shows the later windows' pace too.
 
 **Transient list released early.** The transient list (16502534) waited on all six steady tasks, but its 20 cases start
 only from the 4 coarse start states (or from cold); only one check starts from the medium one. So at 06:13 UTC the
 session cleared the list's dependency (a targeted `afterok` on rows 0 to 3 was refused, because those finished
-tasks had aged out of Slurm's job table). All 20 started at once. The checks list (16502535) still waits on all six
-steady tasks, as it should.
+tasks had aged out of Slurm's job table). All 20 started at once.
+
+**Checks list released except the medium check.** ORC's Slurm runs with `kill_invalid_depend`, so when row 4 times out
+it would cancel the whole checks list (16502535), which waited on all six steady tasks. Only check 3
+(`orc_tc_load_center_medium`) starts from the medium state. The others start from rows 0 and 5, which finished, or
+from cold. So at 06:36 UTC the session cleared the dependency of tasks 0 to 2, 4 and 5, and they run. Task 3 still
+waits on row 4, and Slurm will cancel it when row 4 ends.
 
 D's case folders sit beside their `.meta` provenance folders, and `pack.py` counts only folders with a
 `PROVENANCE.json` as runs. A pack before the last list ends would therefore snapshot running case folders into the
@@ -143,10 +152,12 @@ campaign bundle, so D is left whole for a later fetch session.
 Expected ends:
 
 - transients: a 300-window load case at 12 gas iterations a window should take 2 to 4 h, so about 08:15 to 10:15 UTC.
-- checks: they start when the medium steady case finishes. The longest (1 s windows, and the medium mesh) could take
-  most of their 16 h limit, so expect the end between 12:00 and 23:59 UTC on 2026-12-18.
-- If the medium steady case hits its 4 h limit, the checks list never starts (its dependency can't be met). A later
-  session then reruns row 4 with a longer limit (`--array=4`, `--time=12:00:00`) and resubmits the checks after it.
+- checks 0 to 2, 4 and 5: running since 06:36. The longest (1 s windows) could take most of its 16 h limit, so
+  expect the end between 10:00 and 22:40 UTC on 2026-12-18.
+- the medium case: a later session decides whether it is worth about 16 h on 8 cores (about 130 core-hours, more
+  than half of D's 240 allocated). If so, it moves the timed-out folder (and its `.meta`) aside, reruns steady row 4
+  with `--time=20:00:00`, and resubmits check 3 (`--array=3`) with `--dependency=afterok:` on the rerun. Otherwise it
+  needs a cheaper solid model for the medium mesh, or the medium check is dropped.
 
 ## What a later fetch session needs
 
@@ -157,6 +168,12 @@ Expected ends:
      faster) or apply `C-sweep/parallel_scan.py` to D's copy;
    - give the fetch its own artifact slots, since a fetch writes its campaign's `MANIFEST.csv.age` into every slot that
      holds bundles;
-   - report any window with 8 iterations and no convergence (`post.json` → `coupling.not_converged`).
-2. **C's analysis** (the brief's step 6) on the runner, from the files above.
+   - report any window with 8 iterations and no convergence (`post.json` → `coupling.not_converged`);
+   - the medium steady case (row 4) is killed at its time limit before `prov end`, so its `.meta/PROVENANCE.json`
+     stays unwritten and `pack.py` skips it as not finished. Close its record first (`provenance.py end <case>.meta
+     --exit 124 --state failed`, through `lib.sh`'s `prov`), or move the case folder and its `.meta` to
+     `work/failed-attempts/16502533/` as this session did for the file-limit failures; then decide on its rerun
+     (D, above).
+2. **C's analysis** (the brief's step 6) on the runner, from the files above. C is fetched whole (this session), so
+   nothing of C is left to fetch.
 3. Fetch within days: the group scratch is autodelete too.
