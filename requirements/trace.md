@@ -1,22 +1,22 @@
 # Trace summary
 
-21 science questions, 106 requirements; 0 errors, 2 warnings.
+21 science questions, 118 requirements; 0 errors, 2 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
-| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 26 |
-| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203 | 0 of 25 |
-| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420 | 0 of 14 |
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-380, REQ-401, REQ-403, REQ-404, REQ-405, REQ-420, REQ-421, REQ-422, REQ-423, REQ-501, REQ-502, REQ-503, REQ-504, REQ-251 | 1 of 27 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-402, REQ-403, REQ-404, REQ-421, REQ-701, REQ-710, REQ-251, REQ-201, REQ-202, REQ-203, REQ-376 | 0 of 26 |
+| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-390, REQ-391, REQ-392, REQ-341, REQ-401, REQ-420, REQ-376, REQ-377 | 0 of 16 |
 | SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710, REQ-251, REQ-201, REQ-202 | 0 of 24 |
 | SQ-05 | proposed | REQ-501, REQ-502, REQ-503, REQ-515 | 0 of 4 |
 | SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
-| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
-| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201 | 1 of 11 |
-| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-341, REQ-344, REQ-421 | 0 of 11 |
-| SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-420 | 0 of 10 |
+| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-407, REQ-507, REQ-508 | 0 of 9 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-420, REQ-421, REQ-423, REQ-708, REQ-710, REQ-251, REQ-201, REQ-376 | 1 of 12 |
+| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-314, REQ-341, REQ-344, REQ-380, REQ-421 | 0 of 13 |
+| SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-344, REQ-420, REQ-376, REQ-377 | 0 of 12 |
 | SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
-| SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312 | 0 of 6 |
-| SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
+| SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-314, REQ-407 | 0 of 8 |
+| SQ-35 | proposed | REQ-303, REQ-305, REQ-376, REQ-377 | 0 of 4 |
 | SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
 | SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
 | SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512, REQ-514, REQ-202 | 0 of 9 |
@@ -45,6 +45,7 @@
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
 - REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
 - REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+- REQ-314: Sample the gas between the preheater and the substrate, or at the cell exhaust, at least once per recipe step, and report methane, ethane, acetylene, propene, propyne, 1-butene, n-butane, 1,3-butadiene, vinylacetylene and benzene from 10 ppm, plus H2O, and CO and CO2 whenever O2 or water is dosed. During infiltration, also report naphthalene and heavier PAH where the method reaches them, with the preheater on and off (SQ-34).
 - REQ-390: The side view (camera and backlight) crosses the growth tube's wall only through flat, polished fused-quartz windows whose thickness, apart from a uniform wedge of 10 arcmin or less, varies by 2 um or less over the camera field (16 x 12 mm), with faces parallel to the tube's axis within 0.5 degree, so the wall adds no more than 2 um per mm of height to the scale error and 1 um to the front-to-back error of a forest's height.
 - REQ-391: The window section holds one atmosphere outside-in (the load lock pumped to 10 Torr with the inner gate open) at the growth temperature with the slots' cold spots, at or below fused quartz's design tension of 6.8 MPa (1,000 psi) at every corner and joint, from heat-up through cool-down.
 - REQ-392: When the side view uses a backlight narrower than the lens's acceptance, the backlight's axis is aimed parallel to the coupon's top, through the far window at the growth temperature, within 0.5 mrad (0.03 degree) in the vertical plane, so the aim adds less than 5 um to the front-to-back error of a forest's height.
@@ -52,12 +53,14 @@
 - REQ-342: Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
 - REQ-343: Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the hot zone, so that REQ-310's run time holds.
 - REQ-344: Calibrate the substrate's top-surface temperature against the controlling thermocouple on a dummy coupon (center and one corner) from 550 to 950 C, with the offset repeatable within 10 K over three runs, before REQ-301 is claimed.
+- REQ-380: Keep the tar that leaves option C's growth zone out of the sled's transfer path: hold the tube's outlet end (from the growth furnace's body to the outlet seal) and the exhaust tee during growth at least 10 K above the heavy tar's dew point for the recipe in use (115 C at the starting recipe; 150 C covers every setting in the window), with the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
 - REQ-401: Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster, at substrate temperatures up to 900 C.
 - REQ-402: Follow at least 3 substrates at once in the same run (a catalyst or substrate library across the field of view).
 - REQ-403: Cover forest heights from 0 to 6 mm on each substrate without moving the camera.
 - REQ-404: Measure the mass deposited on a growing forest in situ with noise of 10 ug or less (1 sigma, 10 s average) at 750 C in the growth flow.
 - REQ-405: Resolve 0.5 um of height or better over the first 5 um of growth (incubation and onset).
 - REQ-406: Record every height frame's edge trace on the recipe log's time base, in open formats, with full frames at least every 10 s and at events, keeping failed runs.
+- REQ-407: Measure the mass deposited on a forest in situ during carbon infiltration (substrate 800 to 900 C, REQ-312 gas, 30 to 120 min) over 0 to 60 mg on a 1 cm2 chip, and 0 to 200 mg for forests up to 1 mm tall, with noise of 100 ug or less (1 sigma, 10 s average) and drift of 100 ug or less over 30 min, with the hanging carrier and chip inside the balance's capacity.
 - REQ-420: Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma) in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
 - REQ-421: Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
 - REQ-422: Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um multimode fiber has about 9 times the etendue the line allows).
@@ -114,14 +117,24 @@
 - REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
+- REQ-951: The loaded growth bench has its first frame mode at 12 Hz or higher, deflects 0.25 mm or less at the gate face under a 150 N hand-off push in any horizontal direction, keeps the cell within 0.5 mm of the furnace bore's axis (the quartz tube's radial clearance) under a 500 N robot collision at the gate, and is anchored to the floor for ASCE 7-22 chapter 13 forces at SDS = 1.05 g.
 - REQ-251: Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma) or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in 3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the calibration they rest on) written to the run record.
 - REQ-201: Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down, with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the requested thickness (whichever is larger), checked against witness pieces.
 - REQ-202: Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
 - REQ-203: Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for putting bare coupons into deposition carriers.
+- REQ-371: Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
+- REQ-372: Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
+- REQ-373: Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
+- REQ-374: Keep air and bubbler oil out of the hot tube with two passive one-way barriers on the outlet (a spring check valve and the bubbler's float check) and an inert purge during every cool-down of at least 100 times the tube's thermal contraction; catch soot and tars ahead of them in a trap without copper, changed when the cross reads 0.3 kPa above its clean value.
+- REQ-375: Put a hydrogen-rated flashback arrestor (stainless, without a built-in check valve) on the main outlet between the tube and the oil bubbler.
+- REQ-376: Add water at the tube inlet, set per recipe step from 0 (line closed) and from 10 to 300 ppm by volume at 1,000 to 1,700 sccm, from a saturator on a split inert-gas line (no flammable gas in the liquid vessel), and reach at least 400 ppm at 1,700 sccm without new hardware.
+- REQ-377: Know the delivered water within 3 % of the set point above 50 ppm (8 % at 10 ppm) from the saturator's temperature, held within 0.2 C, its pressure and the carrier flow; check it at the exhaust cross with the hygrometer, and stop growth if the two disagree by more than a factor of two (plus 20 ppm) after the walls settle, or the saturator is more than 1 C off (F25).
+- REQ-378: Close the water line (two normally closed valves) whenever water_ppm is 0, on F25 and on any safe stop, and keep liquid water out of the tube: the saturator below the mixing tee, filled to 60 % at most, a 2 um droplet filter and a check valve after it, and the saturator at least 5 C below the room.
 
 ## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
 
 - RISK-311 (level II): Hydrogen and ethylene flow through the MTI tube furnace and its FL25 flanges, which the maker does not rate for flammable gas
+- RISK-313 (level II): The side viewport's glass cracks from radiant heating and thermal shock, letting air into the hot cell while it holds hydrogen or ethylene (a cause of RISK-903)
 - RISK-501 (level II): Hydrogen or ethylene leaks out through the in-situ probe's bellows, flange seal or electrical feedthrough
 - RISK-502 (level II): Air enters the hot tube through a failed probe bellows while hydrogen flows
 - RISK-503 (level II): A spark or hot surface in the probe's load cell or wiring inside the gas envelope ignites a flammable mixture during a purge transition
@@ -141,10 +154,14 @@
 - RISK-920 (level II): A fault during an unattended run goes unnoticed
 - RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
 - RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
+- RISK-926 (level II): The growth bench tips or walks in an earthquake or under a push at the gate
 - RISK-201 (level II): E-beam source: 10 kV supply on the gun, its cable and feedthrough
 - RISK-984 (level II): The foreline convection gauge (G43, KJL275808) sees hydrogen and ethylene, which its maker says it must not measure
 - RISK-345 (level II): Option C holds hydrogen and ethylene at growth temperature in about 0.6 L of heated tube inside two MTI furnaces whose maker does not rate them or their flanges for flammable gas (RISK-311, with about 9 times the preheater's 66 cm3)
 - RISK-346 (level II): An air burn-out of option C's tube (REQ-341) brings air into a tube that also carries hydrogen and ethylene
+- RISK-382 (level II): Benzene and PAHs from option C's growth step leave in the exhaust and collect in the trap, the bubbler oil and the outlet end
+- RISK-371 (level II): Air or bubbler oil is drawn into the hot tube on cool-down or after a power or air loss
+- RISK-322 (level II): Cooling water stops while the stage heater is on, and the cross's seals overheat
 
 ## BOM cost by science question
 
@@ -155,17 +172,17 @@
 | enabling: facility, operation | 3 | 160 | 240 | 0 |
 | enabling: operation | 10 | 697 | 749 | 0 |
 | enabling: operation, regulatory | 1 | 43 | 43 | 0 |
-| enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
+| enabling: operation, safety | 7 | 4,285 | 4,285 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 62 | 10,368 | 19,883 | 0 |
-| enabling: safety | 123 | 49,323 | 74,311 | 0 |
+| enabling: safety | 152 | 53,426 | 81,138 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-06 + SQ-31 + SQ-32 + SQ-33 + SQ-71 + SQ-72 | 3 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 + SQ-53 | 1 | 16 | 30 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 47 | 9,669 | 14,277 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 35 | 5,563 | 8,001 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 45 | 5,644 | 8,222 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 25 | 11,224 | 12,713 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 5 | 852 | 852 | 0 |
@@ -178,7 +195,7 @@
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-08 + SQ-31 | 5 | 6,705 | 12,005 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-31 | 12 | 1,204 | 1,332 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-31 | 13 | 1,214 | 1,362 | 0 |
 | shared: SQ-01 + SQ-03 + SQ-08 + SQ-32 | 26 | 10,270 | 11,905 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
@@ -186,13 +203,14 @@
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 + SQ-53 | 7 | 4,477 | 13,265 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 3 | 55 | 165 | 0 |
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
-| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 4 | 3,052 | 4,160 | 0 |
+| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 13 | 5,720 | 7,168 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 9 | 111,814 | 172,229 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 9 | 10,983 | 15,207 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-53 + SQ-72 | 4 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-08 + SQ-72 | 38 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-04 + SQ-53 + SQ-72 | 2 | 0 | 0 | 0 |
 | shared: SQ-02 + SQ-72 | 11 | 0 | 0 | 0 |
+| shared: SQ-03 + SQ-32 + SQ-35 | 4 | 1,129 | 1,249 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
 | shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 3 | 3,825 | 8,060 | 0 |
