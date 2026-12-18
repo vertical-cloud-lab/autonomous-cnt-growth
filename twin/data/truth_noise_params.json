@@ -1,0 +1,53 @@
+{
+ "note": "Run-to-run scatter sized by twin/calibrate_truth.py (calibrate_noise) on Oliver 2013's standard recipe in this cell (twin.calibrate_truth.oliver2013_recipe).",
+ "noise": {
+  "run_lv": 0.10232803328520217,
+  "run_lt": 0.1279100416065027,
+  "run_ln": 0.20984021041094725
+ },
+ "target": {
+  "cv_H": 0.15,
+  "cv_rho": 0.23
+ },
+ "achieved": {
+  "cv_H": 0.14999999983078816,
+  "cv_rho": 0.22999999996985182,
+  "H_mean": 126.8964938336669,
+  "rho_mean": 0.022172465038540905,
+  "stripe_cv_median": 0.10421571389459419
+ },
+ "uniform_film_stripe_cv_median": 0.05571135481403565,
+ "defaults": {
+  "dT": 2.5,
+  "dW": 0.15,
+  "dW_abs": 2.0,
+  "dQ": 0.01,
+  "dTp": 5.0,
+  "run_lv": 0.08,
+  "run_lt": 0.1,
+  "run_ln": 0.2,
+  "str_lv": 0.04,
+  "str_lt": 0.03,
+  "str_ln": 0.05,
+  "lt_cliff": 0.25,
+  "cam_um": 0.9,
+  "cam_rel": 0.016,
+  "cam_scale": 0.01,
+  "cam_edge": 0.05,
+  "opt_um": 2.0,
+  "opt_rel": 0.02,
+  "bal_mg": 0.02,
+  "area_cm2": 1.6900000000000002,
+  "E_inst": 0.05,
+  "E_local": 0.1,
+  "F_noise_N": 5e-05,
+  "z_noise_um": 0.1,
+  "E_strain": 0.02,
+  "R_meas": 0.03,
+  "R_depth_um": 1.0,
+  "cyc_meas": 0.03,
+  "sem_S": 0.05,
+  "sem_d": 0.08,
+  "t_term_min": 0.2
+ }
+}

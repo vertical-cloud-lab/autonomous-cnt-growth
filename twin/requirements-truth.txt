@@ -1,0 +1,8 @@
+# The truth models' environment (twin child 2), as run on 2026-12-12 with Python 3.14.4.
+# truth.py, truth_growth.py, truth_mech.py, physics.py, noise.py and oracle.py need numpy and scipy only;
+# calibrate_truth.py, calibration_report.py and truth_figures.py add pandas and matplotlib.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+pytest==9.2.0

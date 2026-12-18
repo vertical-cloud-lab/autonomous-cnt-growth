@@ -136,6 +136,43 @@ release notes).
 - **Time:** agent about 5 h, 22:38 to about 03:40 UTC. Runner CPU: about 5 CPU-hours of stand-in campaigns, 2.5 of
   twin-engine rows, 1 of furnace ceilings and 1 of diagnostics and what-ifs. Person hands-on 0 h.
 
+## 2026-12-12: twin child 2, the truth models, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035372922))
+
+- **Asked for:** the twin's truth models (super-Claude hand-off on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), approved by Sterling):
+  - growth and property truths with hidden effects, calibrated on Run 10's datasets;
+  - the coupled heat-flow hook, heteroscedastic noise per output and fidelity;
+  - an oracle with the hidden-truth check, figures against the literature, tests and porting notes.
+  - Draft [PR 76](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/76) into `claude/video-v3`.
+- **Changed (on `claude/twin-truth`; 3354452, b63dcd2, d3d8537 and 04f09cc):**
+  - the truth: `twin/truth.py` (the INTERFACES v0.2 truth call), `truth_growth.py`, `truth_mech.py`, `physics.py` and `noise.py`;
+  - the fits and outputs: `calibrate_truth.py`, `oracle.py`, `calibration_report.py` and `truth_figures.py`;
+  - `twin/tests/test_truth.py`, `twin/TRUTH.md` and the truth section of `twin/PORTING.md`;
+  - `twin/data/` (calibrated constants, plus copies of 34 Run 10 files with their sha256) and `twin/out/truth/` (figures, report, oracle, manifest);
+  - DEC-651 to DEC-654.
+- **Found:**
+  - **Growth fit:** reduced chi-square 2.0 over 560 residuals from 27 datasets.
+    - In-situ curves fit to log RMSE 0.07 to 0.28, and BYU's heights to 0.51.
+    - Terminal heights in Meshot 2009 and Plata 2009 scatter about 2x.
+    - Density falls 1.7x from 3 to 20 min, against 2.9x to 5.1x in Li 2016.
+    - Two constants sit at their bounds (p_sat, p_c).
+  - **Property fit:** moduli from 1.9 to 895 MPa are matched within a factor of 2.1.
+  - **Run-to-run scatter:** sized to Oliver 2013 (15 % height CV, 23 % density CV).
+  - **True height maximum:** 10.8 +/- 0.6 mm over 16 seeds, at the hot, carbon-rich, fast-flow corner. That is 3x Meshot 2009's tallest forest, so it is an extrapolation. The campaign run's virtual lab puts its 2.5 mm maximum at the same corner.
+  - **Screen check:** the kinetic model at an expert's starting constants ranks recipes at Spearman 0.74 against the truth.
+  - **The modulus field:** the punch's column-equivalent reading grows with forest height, so `E_MPa` reports the axial modulus inverted with run 6's layer model (DEC-652).
+  - **Engines:** the truth runs inside child 1's engine (one year of `run_one` with `truth=Truth(1)` in 12 s; no warnings). Child 4's `policies.py` and `surrogates.py` pass the static hidden-truth scan.
+- **Decided (working):**
+  - The oracle file lives in `twin/out/truth/oracle.json`, so one manifest covers every truth output.
+  - `twin/PORTING.md` carries child 1's header plus this section only.
+  - Decision ids 651 to 654 were chosen to avoid child 3's 631 to 637.
+- **Unsure / blocked:**
+  - The `perf` objective is a placeholder for Rob (DEC-653).
+  - The cell has no data of its own yet.
+  - The cyclic forms, the camera's edge effect, the shear-ratio error and the tar fault size are assumed.
+  - Child 1's `twin/__init__.py` and child 4's policies are not on this branch, so 2 tests skip until they merge.
+- **Next:** merge with the siblings in `claude/video-v3`; run the 2 skipped tests; Rob picks the performance target; replace the carried-over cell constants once the cell grows its first forests.
+- **Time:** agent 1.1 h on modules, calibration, oracle, tests, figures and records; person hands-on 0 h.
+
 ## 2026-12-12: Twin child 1 of 6, the facility and discrete-event engine, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035371921))
 
 - **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72) (a hand-off from
