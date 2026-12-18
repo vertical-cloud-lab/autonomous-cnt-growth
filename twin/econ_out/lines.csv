@@ -1,0 +1,350 @@
+arm,category,sub,item,qty,unit,low,mid,high,keys,role,task,hours
+autonomous,consumables,gas_C2H4,"ethylene: 7,859 standard L, 2.9 cylinders (Ethylene, quarter-size cylinder (108 ft3))",2.8553,cylinder,910.71,1327.78,1815.94,gas_c2h4_cyl,,,0.0
+autonomous,consumables,gas_H2,"hydrogen: 41,130 standard L, 25.5 cylinders (Hydrogen, UHP, small cylinder (60 ft3))",25.4821,cylinder,1299.59,1672.65,2578.02,gas_h2_cyl,,,0.0
+autonomous,consumables,gas_Ar,"argon (growth step): 22,945 standard L, 2.5 cylinders (Argon, UHP, size 300)",2.5386,cylinder,193.31,204.84,291.93,gas_ar_cyl,,,0.0
+autonomous,consumables,gas_purge,"argon used as purge (backfills, window purge, cool): 340,303 standard L, 37.6 cylinders (Argon, UHP, size 300)",37.6494,cylinder,2867.01,3037.93,4329.69,gas_ar_cyl,,,0.0
+autonomous,consumables,substrates_bought,"Si wafers with 100 nm oxide: 478 (12 coupons of 20 mm a wafer, operations/data/params.yaml)",478.0287,wafer,11377.08,12725.12,22696.8,wafer_100_oxide,,,0.0
+autonomous,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 120 batches of four wafers, 3 h of evaporator time each",358.5215,evaporator h,10755.64,27964.68,43065.6,iml_evaporator_hour,,,0.0
+autonomous,consumables,catalyst_sources,Fe and Al2O3 sources for the cleanroom batches,119.5072,batch,597.54,1493.84,2390.14,cleanroom_sources_per_batch,,,0.0
+autonomous,consumables,quartz_wear,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
+autonomous,consumables,indenter_tips,"indenter punches: 2.3 for 5,645 tests",2.258,each,33.87,67.74,101.61,indenter_tip,,,0.0
+autonomous,consumables,lab_supplies,"gloves, wipes, IPA, archive boxes: 5,653 forests",5652.5336,forest,2826.27,5652.53,8478.8,lab_supplies_per_forest,,,0.0
+autonomous,consumables,waste,CNT waste bags and sealed containers,1.0,year,100.0,200.0,300.0,waste_year,,,0.0
+autonomous,running,spares,UR12e joint or controller hardware failure (F04): 0.2,0.1998,event,799.08,1298.5,1797.93,,,,0.0
+autonomous,running,spares,substrate heater failure (F08): 0.7,0.7095,event,1419.05,2483.34,3547.63,,,,0.0
+autonomous,running,spares,thermocouple open or out of calibration (F09): 1.3,1.2762,event,51.05,280.77,510.49,,,,0.0
+autonomous,running,spares,mass flow controller failure (any of six) (F10): 0.0,0.0449,event,82.62,82.62,82.62,,,,0.0
+autonomous,running,spares,scroll pump failure (F11): 0.3,0.313,event,313.02,738.41,1163.8,,,,0.0
+autonomous,running,spares,in-situ camera or backlight failure (F12): 0.2,0.1952,event,119.06,124.91,130.77,,,,0.0
+autonomous,running,spares,"indenter stage, load cell or laser sensor failure (F13): 0.4",0.4458,event,332.09,777.19,1222.29,,,,0.0
+autonomous,running,spares,load cell overloaded by a punch crash (F14): 2.9,2.8671,event,2136.02,2136.02,2136.02,,,,0.0
+autonomous,running,spares,gas supply fault (regulator creep or low-pressure trip not from an empty cylinder) (F15): 2.1,2.1021,event,0.0,210.21,420.43,,,,0.0
+autonomous,consumables,quartz,carriers broken at a transfer (F16): 8.5,8.5173,event,340.69,681.38,1022.07,quartz_carrier,,,0.0
+autonomous,running,spares,wrist camera failure (F17): 0.1,0.1446,event,52.06,52.06,52.06,,,,0.0
+autonomous,running,spares,heater power supply failure (F18): 0.1,0.0763,event,76.26,95.32,114.39,,,,0.0
+autonomous,running,spares,supervisor computer hardware failure (F19): 0.1,0.0848,event,14.83,14.83,14.83,,,,0.0
+autonomous,consumables,orings_gaskets,"KF and ISO centering rings, the yearly set (MT-02): 1.0",0.9923,task,280.02,280.02,280.02,,,,0.0
+autonomous,consumables,filters,"inline gas filters, 7 um, the set of five (MT-03): 1.0",0.9973,task,747.95,1022.2,1296.45,filter_inline,,,0.0
+autonomous,running,maintenance_parts,Scroll pump tip seals (MT-05): 0.4,0.4388,task,131.64,164.55,197.46,,,,0.0
+autonomous,running,calibration,"MFC recalibration, six units a visit (MT-07): 1.0",0.9923,task,1488.42,1934.95,2381.48,cal_mfc,,,0.0
+autonomous,running,calibration,hygrometer calibration (MT-08): 0.5,0.4887,task,146.6,219.9,293.2,,,,0.0
+autonomous,running,maintenance_parts,Thermocouple replacement (MT-12): 2.3,2.2588,task,176.19,539.86,903.52,,,,0.0
+autonomous,consumables,quartz,"preheat tube swaps: one tube in ten retired, and the coupling O-ring (MT-13): 90.2",90.153,task,982.67,1343.28,1703.89,quartz_preheat_tube,,,0.0
+autonomous,consumables,orings_gaskets,"4.5 in. CF copper gasket, one a viewport swap (MT-15): 21.9",21.8601,task,128.76,128.76,128.76,cf_gasket_450_pack,,,0.0
+autonomous,consumables,orings_gaskets,"2.75 in. CF annealed gaskets, two a window swap (MT-16): 3.9",3.9143,task,34.6,34.6,34.6,cf_gasket_275_pack,,,0.0
+autonomous,consumables,orings_gaskets,"4.5 in. CF copper gasket, one a heater service (MT-19): 2.0",1.9796,task,11.66,11.66,11.66,cf_gasket_450_pack,,,0.0
+autonomous,running,maintenance_parts,"Combustible gas detector sensors, end of life (MT-22): 0.2",0.1845,task,92.25,197.41,302.57,,,,0.0
+autonomous,running,maintenance_parts,"Fire extinguishers, annual maintenance (MT-38): 1.0",0.9823,task,39.29,68.76,98.23,,,,0.0
+autonomous,running,maintenance_parts,"Fire extinguishers, hydrostatic test (MT-39): 0.2",0.1546,task,15.46,23.19,30.92,,,,0.0
+autonomous,running,maintenance_parts,"Mobile base, MiR250: yearly wheel replacement (MT-51): 1.0",0.9973,task,797.81,1396.17,1994.54,,,,0.0
+autonomous,running,maintenance_parts,In-situ probe service (MT-55): 3.9,3.9292,task,133.79,133.79,133.79,,,,0.0
+autonomous,running,calibration,torque screwdriver and wrench calibration (MT-56): 1.0,0.9973,task,79.78,119.67,159.56,,,,0.0
+autonomous,running,calibration,thermocouple calibrator certificate (MT-57): 1.0,0.9923,task,148.84,223.26,297.68,,,,0.0
+autonomous,running,electricity,"electricity: 9,150 kWh",9150.221,kWh,430.06,782.34,967.18,elec_kwh,,,0.0
+autonomous,running,cooling_water,cooling water if once-through: 77 kgal (0.75 L/min while running),77.1559,kgal,560.15,560.15,678.2,water_sewer_kgal;cooling_water_lpm,,,0.0
+autonomous,running,exhaust_hvac,make-up air for the enclosure's 750 cfm exhaust,750.0,cfm-year,1650.0,2325.0,3000.0,makeup_air_cfm_year,,,0.0
+autonomous,running,cylinder_rental,cylinder rental: 7 cylinders on site,2555.0,cylinder-day,503.34,689.85,1277.5,cyl_rent_day,,,0.0
+autonomous,running,gas_fees,order fees: 69 cylinders,68.5254,cylinder,890.83,1096.41,1370.51,chem_stores_fee,,,0.0
+autonomous,running,maintenance_parts,"maintenance supplies, yearly (ping E's list, tools/bom-consumables.csv)",1.0,year,792.61,1030.54,1268.46,,,,0.0
+autonomous,running,service_contracts,robot care plan: MiR Care for the MiR250 (published); none (low) or the same again for the UR12e (high; UR's is quote-only),1.0,year,0.0,4499.0,8998.0,svc_robot_care_year,,,0.0
+autonomous,running,calibration,indenter load cells: an outside certificate a year,2.0,each,300.0,494.0,520.0,cal_loadcell,,,0.0
+autonomous,running,software,software (control stack is open source; BYU Box and ORC carry no charge),1.0,year,0.0,0.0,500.0,software_year,,,0.0
+autonomous,labor,undergrad,"coupon making (catalyst film, dicing, cleaning): 302.1 h",302.1098,h,4108.69,4743.12,5775.36,,undergrad,substrate_prep,302.11
+autonomous,labor,undergrad,"carrier prep (unbox forest to archive, clean carrier, load coupon): 193.2 h",193.2291,h,2627.92,3033.7,3693.91,,undergrad,loading,193.23
+autonomous,labor,gra,data review and next campaign (review): 82.8 h,82.7732,h,3045.42,3160.27,3975.98,,gra,data_review,82.77
+autonomous,labor,gra,data review and next campaign (decide): 41.4 h,41.3866,h,1522.71,1580.13,1987.99,,gra,decisions,41.39
+autonomous,labor,undergrad,restock the hotel (swap carriers): 86.7 h,86.7216,h,1179.41,1361.53,1657.84,,undergrad,loading,86.72
+autonomous,labor,undergrad,maintenance: Quartz preheat tube (MT-13): 67.6 h,67.6148,h,919.56,1061.55,1292.57,,undergrad,maintenance,67.61
+autonomous,labor,staff,gas cylinder change (hydrogen): 43.0 h,43.0383,h,1529.41,1967.85,2918.86,,staff,stocking,43.04
+autonomous,labor,undergrad,"morning check (alarms, log, gauges): 41.4 h",41.3866,h,562.86,649.77,791.18,,undergrad,maintenance,41.39
+autonomous,labor,undergrad,maintenance: Cell viewport (MT-15): 32.8 h,32.7902,h,445.95,514.81,626.84,,undergrad,maintenance,32.79
+autonomous,labor,staff,gas cylinder change (argon): 29.6 h,29.6039,h,1052.01,1353.58,2007.73,,staff,stocking,29.6
+autonomous,labor,undergrad,"maintenance: Sample carriers, cleaning (MT-14): 24.4 h",24.3707,h,331.44,382.62,465.89,,undergrad,maintenance,24.37
+autonomous,labor,undergrad,"maintenance: spares, gas and supplies inventory and reorders: 16.1 h",16.1275,h,219.33,253.2,308.31,,undergrad,stocking,16.13
+autonomous,labor,undergrad,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44): 12.0 h",12.0457,h,163.82,189.12,230.28,,undergrad,maintenance,12.05
+autonomous,labor,staff,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip): 11.8 h,11.7762,h,418.48,538.44,798.66,,staff,maintenance,11.78
+autonomous,labor,gra,maintenance: software update and data backup check: 11.6 h,11.6281,h,427.83,443.96,558.55,,gra,maintenance,11.63
+autonomous,labor,undergrad,"maintenance: Load cells, at-line and in-situ (MT-53): 11.3 h",11.319,h,153.94,177.71,216.38,,undergrad,maintenance,11.32
+autonomous,labor,staff,"maintenance: Combustible gas detectors, bump test (MT-20): 11.3 h",11.314,h,402.05,517.31,767.32,,staff,maintenance,11.31
+autonomous,labor,undergrad,"maintenance: Robot arm and control box, UR12e: monthly (MT-41): 8.5 h",8.4892,h,115.45,133.28,162.29,,undergrad,maintenance,8.49
+autonomous,labor,undergrad,maintenance: In-situ probe service (MT-55): 7.9 h,7.8585,h,106.88,123.38,150.23,,undergrad,maintenance,7.86
+autonomous,labor,undergrad,maintenance: In-situ viewports (MT-16): 7.8 h,7.8286,h,106.47,122.91,149.66,,undergrad,maintenance,7.83
+autonomous,labor,staff,"maintenance: Thermocouples, drift check (MT-11): 7.8 h",7.7887,h,276.78,356.12,528.23,,staff,maintenance,7.79
+autonomous,labor,staff,repair: failed pick or place (carrier dropped or misplaced): 7.8 h,7.7633,h,275.88,354.96,526.51,,staff,maintenance,7.76
+autonomous,labor,staff,"maintenance: Mass flow controllers, recalibration (MT-07): 6.9 h",6.946,h,246.83,317.59,471.08,,staff,maintenance,6.95
+autonomous,labor,staff,repair: control software hang or device driver crash: 6.3 h,6.3481,h,225.59,290.25,430.53,,staff,maintenance,6.35
+autonomous,labor,staff,maintenance: Substrate heater (MT-19): 5.9 h,5.9387,h,211.04,271.54,402.76,,staff,maintenance,5.94
+autonomous,labor,undergrad,maintenance: Robot and station cameras (MT-18): 5.7 h,5.6769,h,77.21,89.13,108.52,,undergrad,maintenance,5.68
+autonomous,labor,staff,maintenance: E-stops and door switches by hand (MT-33): 5.7 h,5.6645,h,201.29,259.0,384.16,,staff,maintenance,5.66
+autonomous,labor,undergrad,maintenance: In-situ optics outside the vacuum (MT-17): 5.7 h,5.652,h,76.87,88.74,108.05,,undergrad,maintenance,5.65
+autonomous,labor,undergrad,"maintenance: Mobile base, MiR250: monthly (MT-48): 5.6 h",5.6395,h,76.7,88.54,107.81,,undergrad,maintenance,5.64
+autonomous,labor,undergrad,"maintenance: Mobile base, MiR250: weekly (MT-47): 4.8 h",4.8363,h,65.77,75.93,92.45,,undergrad,maintenance,4.84
+autonomous,labor,undergrad,maintenance: CNT waste out to EHS pickup and the pickup request: 3.9 h,3.8877,h,52.87,61.04,74.32,,undergrad,stocking,3.89
+autonomous,labor,staff,repair: substrate heater failure: 3.4 h,3.4032,h,120.93,155.6,230.8,,staff,maintenance,3.4
+autonomous,labor,staff,maintenance: Thermocouple replacement (MT-12): 3.4 h,3.3882,h,120.4,154.92,229.79,,staff,maintenance,3.39
+autonomous,labor,staff,repair: UR12e protective stop or fault that needs a reset: 3.3 h,3.3009,h,117.3,150.93,223.87,,staff,maintenance,3.3
+autonomous,labor,staff,repair: carrier broken at a transfer: 3.2 h,3.2127,h,114.17,146.89,217.88,,staff,maintenance,3.21
+autonomous,labor,staff,gas cylinder change (ethylene): 3.1 h,3.1227,h,110.97,142.78,211.78,,staff,stocking,3.12
+autonomous,labor,staff,maintenance: Safety controller checkout (MT-27): 3.0 h,2.9694,h,105.52,135.77,201.38,,staff,maintenance,2.97
+autonomous,labor,undergrad,"maintenance: Mobile base, MiR250: every 6 months (MT-50): 3.0 h",2.9619,h,40.28,46.5,56.62,,undergrad,maintenance,2.96
+autonomous,labor,undergrad,"maintenance: Robot arm and control box, UR12e: every 6 months (MT-42): 2.9 h",2.9469,h,40.08,46.27,56.34,,undergrad,maintenance,2.95
+autonomous,labor,undergrad,maintenance: Indenter punch tips (MT-54): 2.8 h,2.8335,h,38.54,44.49,54.17,,undergrad,maintenance,2.83
+autonomous,labor,staff,"maintenance: Room O2 monitor, bump test (MT-23): 2.8 h",2.8322,h,100.65,129.5,192.08,,staff,maintenance,2.83
+autonomous,labor,undergrad,maintenance: Scroll pump routine check (MT-06): 2.8 h,2.8297,h,38.48,44.43,54.1,,undergrad,maintenance,2.83
+autonomous,labor,undergrad,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45): 2.8 h",2.8135,h,38.26,44.17,53.79,,undergrad,maintenance,2.81
+autonomous,labor,staff,repair: MiR250 docking or navigation fault: 2.6 h,2.6443,h,93.97,120.9,179.33,,staff,maintenance,2.64
+autonomous,labor,undergrad,"maintenance: Inline gas filters, 7 um (MT-03): 2.5 h",2.4932,h,33.91,39.14,47.66,,undergrad,maintenance,2.49
+autonomous,labor,undergrad,"maintenance: KF and ISO joints, FKM centering rings (MT-02): 2.5 h",2.4807,h,33.74,38.95,47.42,,undergrad,maintenance,2.48
+autonomous,labor,undergrad,"maintenance: Fire extinguishers, monthly inspection (MT-37): 2.3 h",2.2728,h,30.91,35.68,43.45,,undergrad,maintenance,2.27
+autonomous,labor,staff,repair: load cell overloaded by a punch crash: 2.1 h,2.1317,h,75.75,97.47,144.57,,staff,maintenance,2.13
+autonomous,labor,staff,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder): 2.1 h,2.1164,h,75.21,96.77,143.53,,staff,maintenance,2.12
+autonomous,labor,undergrad,"maintenance: Mobile base, MiR250: yearly wheel replacement (MT-51): 2.0 h",1.9945,h,27.13,31.31,38.13,,undergrad,maintenance,1.99
+autonomous,labor,staff,"maintenance: Flammable gas valves, closing time (MT-34): 2.0 h",1.9945,h,70.88,91.2,135.27,,staff,maintenance,1.99
+autonomous,labor,staff,maintenance: Exhaust flow switches (MT-28): 2.0 h,1.9746,h,70.17,90.28,133.92,,staff,maintenance,1.97
+autonomous,labor,undergrad,maintenance: Gas fittings broken outside the scheduled tasks (MT-04): 2.0 h,1.9746,h,26.85,31.0,37.75,,undergrad,maintenance,1.97
+autonomous,labor,staff,repair: thermocouple open or out of calibration: 1.8 h,1.8394,h,65.37,84.11,124.75,,staff,maintenance,1.84
+autonomous,labor,staff,"maintenance: Combustible gas detectors, calibration (MT-21): 1.5 h",1.4884,h,52.89,68.06,100.94,,staff,maintenance,1.49
+autonomous,labor,staff,maintenance: Over-temperature limits (MT-29): 1.5 h,1.4772,h,52.49,67.54,100.18,,staff,maintenance,1.48
+autonomous,labor,staff,repair: utility power outage: 1.4 h,1.414,h,50.25,64.65,95.9,,staff,maintenance,1.41
+autonomous,labor,staff,repair: UR12e joint or controller hardware failure: 1.2 h,1.1806,h,41.95,53.98,80.07,,staff,maintenance,1.18
+autonomous,labor,undergrad,"maintenance: Charging station, MiR Charge 48V (MT-52): 1.1 h",1.1264,h,15.32,17.68,21.53,,undergrad,maintenance,1.13
+autonomous,labor,undergrad,maintenance: Control and safety enclosures (MT-58): 1.0 h,0.9923,h,13.5,15.58,18.97,,undergrad,maintenance,0.99
+autonomous,labor,undergrad,maintenance: Gate valve (MT-10): 1.0 h,0.9923,h,13.5,15.58,18.97,,undergrad,maintenance,0.99
+autonomous,labor,undergrad,maintenance: Cooling water flow switch (MT-30): 1.0 h,0.9898,h,13.46,15.54,18.92,,undergrad,maintenance,0.99
+autonomous,labor,undergrad,"maintenance: Mobile base, MiR250: quarterly (MT-49): 1.0 h",0.9823,h,13.36,15.42,18.78,,undergrad,maintenance,0.98
+autonomous,labor,undergrad,maintenance: UPS battery test (MT-25): 1.0 h,0.9823,h,13.36,15.42,18.78,,undergrad,maintenance,0.98
+autonomous,labor,undergrad,maintenance: Scroll pump tip seals (MT-05): 0.9 h,0.8776,h,11.94,13.78,16.78,,undergrad,maintenance,0.88
+autonomous,labor,staff,"repair: indenter stage, load cell or laser sensor failure: 0.8 h",0.8477,h,30.12,38.76,57.49,,staff,maintenance,0.85
+autonomous,labor,staff,maintenance: Face velocity of the gas cabinet and the nanomaterial enclosure (MT-36): 0.5 h,0.4961,h,17.63,22.69,33.65,,staff,maintenance,0.5
+autonomous,labor,undergrad,maintenance: Convection gauge (MT-09): 0.5 h,0.4961,h,6.75,7.79,9.48,,undergrad,maintenance,0.5
+autonomous,labor,undergrad,"maintenance: Robot control box, UR12e: yearly (MT-43): 0.5 h",0.4936,h,6.71,7.75,9.44,,undergrad,maintenance,0.49
+autonomous,labor,staff,repair: scroll pump failure: 0.5 h,0.4921,h,17.49,22.5,33.37,,staff,maintenance,0.49
+autonomous,labor,staff,maintenance: Exhausted gas cabinet (MT-35): 0.5 h,0.4912,h,17.45,22.46,33.31,,staff,maintenance,0.49
+autonomous,labor,staff,maintenance: Hygrometer (MT-08): 0.5 h,0.4887,h,17.37,22.34,33.14,,staff,maintenance,0.49
+autonomous,labor,staff,"maintenance: Room O2 monitor, sensor replacement (MT-24): 0.4 h",0.3852,h,13.69,17.61,26.12,,staff,maintenance,0.39
+autonomous,labor,staff,"maintenance: Combustible gas detector sensors, end of life (MT-22): 0.3 h",0.2767,h,9.83,12.65,18.77,,staff,maintenance,0.28
+autonomous,labor,undergrad,"maintenance: Torque screwdriver and torque wrench (tools.csv TL-03, TL-04) (MT-56): 0.2 h",0.2493,h,3.39,3.91,4.77,,undergrad,maintenance,0.25
+autonomous,labor,undergrad,maintenance: Thermocouple calibrator (tools.csv TL-37) (MT-57): 0.2 h,0.2481,h,3.37,3.89,4.74,,undergrad,maintenance,0.25
+autonomous,labor,undergrad,"maintenance: Fire extinguishers, annual maintenance (MT-38): 0.2 h",0.2456,h,3.34,3.86,4.69,,undergrad,maintenance,0.25
+autonomous,labor,staff,repair: in-situ camera or backlight failure: 0.1 h,0.1484,h,5.28,6.79,10.07,,staff,maintenance,0.15
+autonomous,labor,undergrad,maintenance: UPS battery replacement (MT-26): 0.1 h,0.1296,h,1.76,2.04,2.48,,undergrad,maintenance,0.13
+autonomous,labor,staff,repair: supervisor computer hardware failure: 0.1 h,0.1265,h,4.5,5.78,8.58,,staff,maintenance,0.13
+autonomous,labor,staff,repair: wrist camera failure: 0.1 h,0.1147,h,4.08,5.24,7.78,,staff,maintenance,0.11
+autonomous,labor,staff,repair: heater power supply failure: 0.1 h,0.0589,h,2.09,2.69,3.99,,staff,maintenance,0.06
+autonomous,labor,staff,repair: mass flow controller failure (any of six): 0.1 h,0.0515,h,1.83,2.35,3.49,,staff,maintenance,0.05
+autonomous,labor,undergrad,"maintenance: Fire extinguishers, hydrostatic test (MT-39): 0.0 h",0.0386,h,0.53,0.61,0.74,,undergrad,maintenance,0.04
+autonomous,labor,undergrad,training (H21): 16.0 h,15.9563,h,217.01,250.51,305.03,,undergrad,training,15.96
+autonomous,labor,gra,training (H21): 16.0 h,15.9563,h,587.07,609.21,766.45,,gra,training,15.96
+autonomous,labor,gra,outside users' first campaigns (H22): 47.9 h,47.8689,h,1761.21,1827.62,2299.36,,gra,decisions,47.87
+autonomous,labor,staff,EHS walk-through (H23): 8.0 h,7.9781,h,283.51,364.79,541.08,,staff,maintenance,7.98
+autonomous,labor,pi,PI oversight of the campaigns: 50 h (opportunity cost),50.0,h,2330.86,3107.81,3884.76,,pi,decisions,50.0
+autonomous,labor,shop,machine shop: 20 h,20.0,h,1000.0,1400.0,1800.0,,shop,maintenance,20.0
+autonomous,capital,instrument,"consumables module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,584.45,779.88,975.31,,,,0.0
+autonomous,capital,instrument,"control module parts (bom/bom.csv, 'Baseline'), 5 years",1,module,488.45,496.45,504.45,,,,0.0
+autonomous,capital,instrument,"electronics module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,883.39,918.85,954.32,,,,0.0
+autonomous,capital,instrument,"fab module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,469.14,1224.57,1980.0,,,,0.0
+autonomous,capital,instrument,"growth module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,7566.01,8669.11,9772.22,,,,0.0
+autonomous,capital,instrument,"in-situ module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,1158.29,1231.22,1304.15,,,,0.0
+autonomous,capital,instrument,"lab-layout module parts (bom/bom.csv, 'Baseline'), 10 years",1,module,204.0,206.0,208.0,,,,0.0
+autonomous,capital,instrument,"mechanical module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,3229.89,3868.32,4506.75,,,,0.0
+autonomous,capital,instrument,"metrology module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,5163.11,8047.75,10932.39,,,,0.0
+autonomous,capital,instrument,"robotics module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,19390.65,25220.11,31049.56,,,,0.0
+autonomous,capital,instrument,"safety module parts (bom/bom.csv, 'Baseline'), 10 years",1,module,2974.16,3714.73,4455.29,,,,0.0
+autonomous,capital,instrument,"tools module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,598.2,653.91,709.62,,,,0.0
+autonomous,capital,spares_kit,"spares kit on the shelf (operations/model/costs.py spares_kit), 5 years",1,kit,1204.9,1538.52,1872.14,,,,0.0
+autonomous_evaporator,consumables,gas_C2H4,"ethylene: 7,859 standard L, 2.9 cylinders (Ethylene, quarter-size cylinder (108 ft3))",2.8553,cylinder,910.71,1327.78,1815.94,gas_c2h4_cyl,,,0.0
+autonomous_evaporator,consumables,gas_H2,"hydrogen: 41,130 standard L, 25.5 cylinders (Hydrogen, UHP, small cylinder (60 ft3))",25.4821,cylinder,1299.59,1672.65,2578.02,gas_h2_cyl,,,0.0
+autonomous_evaporator,consumables,gas_Ar,"argon (growth step): 22,945 standard L, 2.5 cylinders (Argon, UHP, size 300)",2.5386,cylinder,193.31,204.84,291.93,gas_ar_cyl,,,0.0
+autonomous_evaporator,consumables,gas_purge,"argon used as purge (backfills, window purge, cool): 340,303 standard L, 37.6 cylinders (Argon, UHP, size 300)",37.6494,cylinder,2867.01,3037.93,4329.69,gas_ar_cyl,,,0.0
+autonomous_evaporator,consumables,substrates_bought,"bare Si wafers: 273 (21 coupons of 15 mm a wafer, design/substrate/throughput.py)",273.1592,wafer,4056.41,6282.66,9243.71,wafer_100_bare,,,0.0
+autonomous_evaporator,consumables,substrates_made,"coupons cut for the autonomous evaporator: 5,736 (hand scribe, or a shared dicing saw)",5736.344,coupon,0.0,7141.75,14283.5,coupon_cutting,,,0.0
+autonomous_evaporator,consumables,catalyst_sources,"Iron pellets, 99.95 %, 100 g (BOM SB26): 0.82 for 819 batches (a bottle refills the 7 cc pocket for about 1,000 batches of 0.5-5 nm (assumed))",0.8195,bottle,68.02,68.02,68.02,evap_fe_charge,,,0.0
+autonomous_evaporator,consumables,catalyst_sources,"Aluminum oxide, 99.99 %, sapphire pieces (BOM SB27): 1.64 for 819 batches (about 500 batches of 5-20 nm a bottle (assumed))",1.639,bottle,204.87,204.87,204.87,evap_al2o3_charge,,,0.0
+autonomous_evaporator,consumables,catalyst_sources,"Crucible liners, FABMATE graphite, 7 cc, set of 2 (BOM SB24): 4.10 for 819 batches (about 100 heat cycles a liner (assumed))",4.0974,set,1089.91,1089.91,1089.91,evap_liner_fe,,,0.0
+autonomous_evaporator,consumables,catalyst_sources,"Crucible liners, tungsten, 7 cc, set of 2 (BOM SB25): 2.05 for 819 batches (about 200 heat cycles a liner (assumed))",2.0487,set,901.43,901.43,901.43,evap_liner_al2o3,,,0.0
+autonomous_evaporator,consumables,catalyst_sources,"QCM crystal, 6 MHz, gold (BOM SB31, packs of 10): 8.19 for 819 batches (about 1 um of mostly Al2O3 a crystal, 100 batches at about 10 nm (assumed))",8.1948,each,45.07,45.07,45.07,qcm_crystal,,,0.0
+autonomous_evaporator,consumables,quartz_wear,quartz carriers retired by wear: 7.3,7.2801,each,291.21,582.41,873.62,quartz_carrier,,,0.0
+autonomous_evaporator,consumables,indenter_tips,"indenter punches: 2.3 for 5,645 tests",2.258,each,33.87,67.74,101.61,indenter_tip,,,0.0
+autonomous_evaporator,consumables,lab_supplies,"gloves, wipes, IPA, archive boxes: 5,653 forests",5652.5336,forest,2826.27,5652.53,8478.8,lab_supplies_per_forest,,,0.0
+autonomous_evaporator,consumables,waste,CNT waste bags and sealed containers,1.0,year,100.0,200.0,300.0,waste_year,,,0.0
+autonomous_evaporator,running,spares,UR12e joint or controller hardware failure (F04): 0.2,0.1998,event,799.08,1298.5,1797.93,,,,0.0
+autonomous_evaporator,running,spares,substrate heater failure (F08): 0.7,0.7095,event,1419.05,2483.34,3547.63,,,,0.0
+autonomous_evaporator,running,spares,thermocouple open or out of calibration (F09): 1.3,1.2762,event,51.05,280.77,510.49,,,,0.0
+autonomous_evaporator,running,spares,mass flow controller failure (any of six) (F10): 0.0,0.0449,event,82.62,82.62,82.62,,,,0.0
+autonomous_evaporator,running,spares,scroll pump failure (F11): 0.3,0.313,event,313.02,738.41,1163.8,,,,0.0
+autonomous_evaporator,running,spares,in-situ camera or backlight failure (F12): 0.2,0.1952,event,119.06,124.91,130.77,,,,0.0
+autonomous_evaporator,running,spares,"indenter stage, load cell or laser sensor failure (F13): 0.4",0.4458,event,332.09,777.19,1222.29,,,,0.0
+autonomous_evaporator,running,spares,load cell overloaded by a punch crash (F14): 2.9,2.8671,event,2136.02,2136.02,2136.02,,,,0.0
+autonomous_evaporator,running,spares,gas supply fault (regulator creep or low-pressure trip not from an empty cylinder) (F15): 2.1,2.1021,event,0.0,210.21,420.43,,,,0.0
+autonomous_evaporator,consumables,quartz,carriers broken at a transfer (F16): 8.5,8.5173,event,340.69,681.38,1022.07,quartz_carrier,,,0.0
+autonomous_evaporator,running,spares,wrist camera failure (F17): 0.1,0.1446,event,52.06,52.06,52.06,,,,0.0
+autonomous_evaporator,running,spares,heater power supply failure (F18): 0.1,0.0763,event,76.26,95.32,114.39,,,,0.0
+autonomous_evaporator,running,spares,supervisor computer hardware failure (F19): 0.1,0.0848,event,14.83,14.83,14.83,,,,0.0
+autonomous_evaporator,consumables,orings_gaskets,"KF and ISO centering rings, the yearly set (MT-02): 1.0",0.9923,task,280.02,280.02,280.02,,,,0.0
+autonomous_evaporator,consumables,filters,"inline gas filters, 7 um, the set of five (MT-03): 1.0",0.9973,task,747.95,1022.2,1296.45,filter_inline,,,0.0
+autonomous_evaporator,running,maintenance_parts,Scroll pump tip seals (MT-05): 0.4,0.4388,task,131.64,164.55,197.46,,,,0.0
+autonomous_evaporator,running,calibration,"MFC recalibration, six units a visit (MT-07): 1.0",0.9923,task,1488.42,1934.95,2381.48,cal_mfc,,,0.0
+autonomous_evaporator,running,calibration,hygrometer calibration (MT-08): 0.5,0.4887,task,146.6,219.9,293.2,,,,0.0
+autonomous_evaporator,running,maintenance_parts,Thermocouple replacement (MT-12): 2.3,2.2588,task,176.19,539.86,903.52,,,,0.0
+autonomous_evaporator,consumables,quartz,"preheat tube swaps: one tube in ten retired, and the coupling O-ring (MT-13): 90.2",90.153,task,982.67,1343.28,1703.89,quartz_preheat_tube,,,0.0
+autonomous_evaporator,consumables,orings_gaskets,"4.5 in. CF copper gasket, one a viewport swap (MT-15): 21.9",21.8601,task,128.76,128.76,128.76,cf_gasket_450_pack,,,0.0
+autonomous_evaporator,consumables,orings_gaskets,"2.75 in. CF annealed gaskets, two a window swap (MT-16): 3.9",3.9143,task,34.6,34.6,34.6,cf_gasket_275_pack,,,0.0
+autonomous_evaporator,consumables,orings_gaskets,"4.5 in. CF copper gasket, one a heater service (MT-19): 2.0",1.9796,task,11.66,11.66,11.66,cf_gasket_450_pack,,,0.0
+autonomous_evaporator,running,maintenance_parts,"Combustible gas detector sensors, end of life (MT-22): 0.2",0.1845,task,92.25,197.41,302.57,,,,0.0
+autonomous_evaporator,running,maintenance_parts,"Fire extinguishers, annual maintenance (MT-38): 1.0",0.9823,task,39.29,68.76,98.23,,,,0.0
+autonomous_evaporator,running,maintenance_parts,"Fire extinguishers, hydrostatic test (MT-39): 0.2",0.1546,task,15.46,23.19,30.92,,,,0.0
+autonomous_evaporator,running,maintenance_parts,"Mobile base, MiR250: yearly wheel replacement (MT-51): 1.0",0.9973,task,797.81,1396.17,1994.54,,,,0.0
+autonomous_evaporator,running,maintenance_parts,In-situ probe service (MT-55): 3.9,3.9292,task,133.79,133.79,133.79,,,,0.0
+autonomous_evaporator,running,calibration,torque screwdriver and wrench calibration (MT-56): 1.0,0.9973,task,79.78,119.67,159.56,,,,0.0
+autonomous_evaporator,running,calibration,thermocouple calibrator certificate (MT-57): 1.0,0.9923,task,148.84,223.26,297.68,,,,0.0
+autonomous_evaporator,running,electricity,"electricity: 9,150 kWh",9150.221,kWh,430.06,782.34,967.18,elec_kwh,,,0.0
+autonomous_evaporator,running,cooling_water,cooling water if once-through: 77 kgal (0.75 L/min while running),77.1559,kgal,560.15,560.15,678.2,water_sewer_kgal;cooling_water_lpm,,,0.0
+autonomous_evaporator,running,exhaust_hvac,make-up air for the enclosure's 750 cfm exhaust,750.0,cfm-year,1650.0,2325.0,3000.0,makeup_air_cfm_year,,,0.0
+autonomous_evaporator,running,cylinder_rental,cylinder rental: 7 cylinders on site,2555.0,cylinder-day,503.34,689.85,1277.5,cyl_rent_day,,,0.0
+autonomous_evaporator,running,gas_fees,order fees: 69 cylinders,68.5254,cylinder,890.83,1096.41,1370.51,chem_stores_fee,,,0.0
+autonomous_evaporator,running,maintenance_parts,"maintenance supplies, yearly (ping E's list, tools/bom-consumables.csv)",1.0,year,792.61,1030.54,1268.46,,,,0.0
+autonomous_evaporator,running,service_contracts,robot care plan: MiR Care for the MiR250 (published); none (low) or the same again for the UR12e (high; UR's is quote-only),1.0,year,0.0,4499.0,8998.0,svc_robot_care_year,,,0.0
+autonomous_evaporator,running,calibration,indenter load cells: an outside certificate a year,2.0,each,300.0,494.0,520.0,cal_loadcell,,,0.0
+autonomous_evaporator,running,software,software (control stack is open source; BYU Box and ORC carry no charge),1.0,year,0.0,0.0,500.0,software_year,,,0.0
+autonomous_evaporator,labor,undergrad,"carrier prep (unbox forest to archive, clean carrier, load coupon): 193.2 h",193.2291,h,2627.92,3033.7,3693.91,,undergrad,loading,193.23
+autonomous_evaporator,labor,gra,data review and next campaign (review): 82.8 h,82.7732,h,3045.42,3160.27,3975.98,,gra,data_review,82.77
+autonomous_evaporator,labor,gra,data review and next campaign (decide): 41.4 h,41.3866,h,1522.71,1580.13,1987.99,,gra,decisions,41.39
+autonomous_evaporator,labor,undergrad,"coupon prep (cut bare wafers, fill deposition carriers): 116.9 h",116.8735,h,1589.48,1834.91,2234.24,,undergrad,substrate_prep,116.87
+autonomous_evaporator,labor,undergrad,restock the hotel (swap carriers): 86.7 h,86.7216,h,1179.41,1361.53,1657.84,,undergrad,loading,86.72
+autonomous_evaporator,labor,undergrad,maintenance: Quartz preheat tube (MT-13): 67.6 h,67.6148,h,919.56,1061.55,1292.57,,undergrad,maintenance,67.61
+autonomous_evaporator,labor,staff,gas cylinder change (hydrogen): 43.0 h,43.0383,h,1529.41,1967.85,2918.86,,staff,stocking,43.04
+autonomous_evaporator,labor,undergrad,"morning check (alarms, log, gauges): 41.4 h",41.3866,h,562.86,649.77,791.18,,undergrad,maintenance,41.39
+autonomous_evaporator,labor,undergrad,maintenance: Cell viewport (MT-15): 32.8 h,32.7902,h,445.95,514.81,626.84,,undergrad,maintenance,32.79
+autonomous_evaporator,labor,staff,gas cylinder change (argon): 29.6 h,29.6039,h,1052.01,1353.58,2007.73,,staff,stocking,29.6
+autonomous_evaporator,labor,undergrad,"maintenance: Sample carriers, cleaning (MT-14): 24.4 h",24.3707,h,331.44,382.62,465.89,,undergrad,maintenance,24.37
+autonomous_evaporator,labor,undergrad,"maintenance: spares, gas and supplies inventory and reorders: 16.1 h",16.1275,h,219.33,253.2,308.31,,undergrad,stocking,16.13
+autonomous_evaporator,labor,undergrad,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44): 12.0 h",12.0457,h,163.82,189.12,230.28,,undergrad,maintenance,12.05
+autonomous_evaporator,labor,staff,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip): 11.8 h,11.7762,h,418.48,538.44,798.66,,staff,maintenance,11.78
+autonomous_evaporator,labor,gra,maintenance: software update and data backup check: 11.6 h,11.6281,h,427.83,443.96,558.55,,gra,maintenance,11.63
+autonomous_evaporator,labor,undergrad,"maintenance: Load cells, at-line and in-situ (MT-53): 11.3 h",11.319,h,153.94,177.71,216.38,,undergrad,maintenance,11.32
+autonomous_evaporator,labor,staff,"maintenance: Combustible gas detectors, bump test (MT-20): 11.3 h",11.314,h,402.05,517.31,767.32,,staff,maintenance,11.31
+autonomous_evaporator,labor,undergrad,"maintenance: Robot arm and control box, UR12e: monthly (MT-41): 8.5 h",8.4892,h,115.45,133.28,162.29,,undergrad,maintenance,8.49
+autonomous_evaporator,labor,undergrad,maintenance: In-situ probe service (MT-55): 7.9 h,7.8585,h,106.88,123.38,150.23,,undergrad,maintenance,7.86
+autonomous_evaporator,labor,undergrad,maintenance: In-situ viewports (MT-16): 7.8 h,7.8286,h,106.47,122.91,149.66,,undergrad,maintenance,7.83
+autonomous_evaporator,labor,staff,"maintenance: Thermocouples, drift check (MT-11): 7.8 h",7.7887,h,276.78,356.12,528.23,,staff,maintenance,7.79
+autonomous_evaporator,labor,staff,repair: failed pick or place (carrier dropped or misplaced): 7.8 h,7.7633,h,275.88,354.96,526.51,,staff,maintenance,7.76
+autonomous_evaporator,labor,staff,"maintenance: Mass flow controllers, recalibration (MT-07): 6.9 h",6.946,h,246.83,317.59,471.08,,staff,maintenance,6.95
+autonomous_evaporator,labor,staff,repair: control software hang or device driver crash: 6.3 h,6.3481,h,225.59,290.25,430.53,,staff,maintenance,6.35
+autonomous_evaporator,labor,staff,maintenance: Substrate heater (MT-19): 5.9 h,5.9387,h,211.04,271.54,402.76,,staff,maintenance,5.94
+autonomous_evaporator,labor,undergrad,maintenance: Robot and station cameras (MT-18): 5.7 h,5.6769,h,77.21,89.13,108.52,,undergrad,maintenance,5.68
+autonomous_evaporator,labor,staff,maintenance: E-stops and door switches by hand (MT-33): 5.7 h,5.6645,h,201.29,259.0,384.16,,staff,maintenance,5.66
+autonomous_evaporator,labor,undergrad,maintenance: In-situ optics outside the vacuum (MT-17): 5.7 h,5.652,h,76.87,88.74,108.05,,undergrad,maintenance,5.65
+autonomous_evaporator,labor,undergrad,"maintenance: Mobile base, MiR250: monthly (MT-48): 5.6 h",5.6395,h,76.7,88.54,107.81,,undergrad,maintenance,5.64
+autonomous_evaporator,labor,undergrad,"maintenance: Mobile base, MiR250: weekly (MT-47): 4.8 h",4.8363,h,65.77,75.93,92.45,,undergrad,maintenance,4.84
+autonomous_evaporator,labor,undergrad,maintenance: CNT waste out to EHS pickup and the pickup request: 3.9 h,3.8877,h,52.87,61.04,74.32,,undergrad,stocking,3.89
+autonomous_evaporator,labor,staff,repair: substrate heater failure: 3.4 h,3.4032,h,120.93,155.6,230.8,,staff,maintenance,3.4
+autonomous_evaporator,labor,staff,maintenance: Thermocouple replacement (MT-12): 3.4 h,3.3882,h,120.4,154.92,229.79,,staff,maintenance,3.39
+autonomous_evaporator,labor,staff,repair: UR12e protective stop or fault that needs a reset: 3.3 h,3.3009,h,117.3,150.93,223.87,,staff,maintenance,3.3
+autonomous_evaporator,labor,staff,repair: carrier broken at a transfer: 3.2 h,3.2127,h,114.17,146.89,217.88,,staff,maintenance,3.21
+autonomous_evaporator,labor,staff,gas cylinder change (ethylene): 3.1 h,3.1227,h,110.97,142.78,211.78,,staff,stocking,3.12
+autonomous_evaporator,labor,staff,maintenance: Safety controller checkout (MT-27): 3.0 h,2.9694,h,105.52,135.77,201.38,,staff,maintenance,2.97
+autonomous_evaporator,labor,undergrad,"maintenance: Mobile base, MiR250: every 6 months (MT-50): 3.0 h",2.9619,h,40.28,46.5,56.62,,undergrad,maintenance,2.96
+autonomous_evaporator,labor,undergrad,"maintenance: Robot arm and control box, UR12e: every 6 months (MT-42): 2.9 h",2.9469,h,40.08,46.27,56.34,,undergrad,maintenance,2.95
+autonomous_evaporator,labor,undergrad,maintenance: Indenter punch tips (MT-54): 2.8 h,2.8335,h,38.54,44.49,54.17,,undergrad,maintenance,2.83
+autonomous_evaporator,labor,staff,"maintenance: Room O2 monitor, bump test (MT-23): 2.8 h",2.8322,h,100.65,129.5,192.08,,staff,maintenance,2.83
+autonomous_evaporator,labor,undergrad,maintenance: Scroll pump routine check (MT-06): 2.8 h,2.8297,h,38.48,44.43,54.1,,undergrad,maintenance,2.83
+autonomous_evaporator,labor,undergrad,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45): 2.8 h",2.8135,h,38.26,44.17,53.79,,undergrad,maintenance,2.81
+autonomous_evaporator,labor,staff,repair: MiR250 docking or navigation fault: 2.6 h,2.6443,h,93.97,120.9,179.33,,staff,maintenance,2.64
+autonomous_evaporator,labor,undergrad,"maintenance: Inline gas filters, 7 um (MT-03): 2.5 h",2.4932,h,33.91,39.14,47.66,,undergrad,maintenance,2.49
+autonomous_evaporator,labor,undergrad,"maintenance: KF and ISO joints, FKM centering rings (MT-02): 2.5 h",2.4807,h,33.74,38.95,47.42,,undergrad,maintenance,2.48
+autonomous_evaporator,labor,undergrad,"maintenance: Fire extinguishers, monthly inspection (MT-37): 2.3 h",2.2728,h,30.91,35.68,43.45,,undergrad,maintenance,2.27
+autonomous_evaporator,labor,staff,repair: load cell overloaded by a punch crash: 2.1 h,2.1317,h,75.75,97.47,144.57,,staff,maintenance,2.13
+autonomous_evaporator,labor,staff,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder): 2.1 h,2.1164,h,75.21,96.77,143.53,,staff,maintenance,2.12
+autonomous_evaporator,labor,undergrad,"maintenance: Mobile base, MiR250: yearly wheel replacement (MT-51): 2.0 h",1.9945,h,27.13,31.31,38.13,,undergrad,maintenance,1.99
+autonomous_evaporator,labor,staff,"maintenance: Flammable gas valves, closing time (MT-34): 2.0 h",1.9945,h,70.88,91.2,135.27,,staff,maintenance,1.99
+autonomous_evaporator,labor,staff,maintenance: Exhaust flow switches (MT-28): 2.0 h,1.9746,h,70.17,90.28,133.92,,staff,maintenance,1.97
+autonomous_evaporator,labor,undergrad,maintenance: Gas fittings broken outside the scheduled tasks (MT-04): 2.0 h,1.9746,h,26.85,31.0,37.75,,undergrad,maintenance,1.97
+autonomous_evaporator,labor,staff,repair: thermocouple open or out of calibration: 1.8 h,1.8394,h,65.37,84.11,124.75,,staff,maintenance,1.84
+autonomous_evaporator,labor,staff,"maintenance: Combustible gas detectors, calibration (MT-21): 1.5 h",1.4884,h,52.89,68.06,100.94,,staff,maintenance,1.49
+autonomous_evaporator,labor,staff,maintenance: Over-temperature limits (MT-29): 1.5 h,1.4772,h,52.49,67.54,100.18,,staff,maintenance,1.48
+autonomous_evaporator,labor,staff,repair: utility power outage: 1.4 h,1.414,h,50.25,64.65,95.9,,staff,maintenance,1.41
+autonomous_evaporator,labor,staff,repair: UR12e joint or controller hardware failure: 1.2 h,1.1806,h,41.95,53.98,80.07,,staff,maintenance,1.18
+autonomous_evaporator,labor,undergrad,"maintenance: Charging station, MiR Charge 48V (MT-52): 1.1 h",1.1264,h,15.32,17.68,21.53,,undergrad,maintenance,1.13
+autonomous_evaporator,labor,undergrad,maintenance: Control and safety enclosures (MT-58): 1.0 h,0.9923,h,13.5,15.58,18.97,,undergrad,maintenance,0.99
+autonomous_evaporator,labor,undergrad,maintenance: Gate valve (MT-10): 1.0 h,0.9923,h,13.5,15.58,18.97,,undergrad,maintenance,0.99
+autonomous_evaporator,labor,undergrad,maintenance: Cooling water flow switch (MT-30): 1.0 h,0.9898,h,13.46,15.54,18.92,,undergrad,maintenance,0.99
+autonomous_evaporator,labor,undergrad,"maintenance: Mobile base, MiR250: quarterly (MT-49): 1.0 h",0.9823,h,13.36,15.42,18.78,,undergrad,maintenance,0.98
+autonomous_evaporator,labor,undergrad,maintenance: UPS battery test (MT-25): 1.0 h,0.9823,h,13.36,15.42,18.78,,undergrad,maintenance,0.98
+autonomous_evaporator,labor,undergrad,maintenance: Scroll pump tip seals (MT-05): 0.9 h,0.8776,h,11.94,13.78,16.78,,undergrad,maintenance,0.88
+autonomous_evaporator,labor,staff,"repair: indenter stage, load cell or laser sensor failure: 0.8 h",0.8477,h,30.12,38.76,57.49,,staff,maintenance,0.85
+autonomous_evaporator,labor,staff,maintenance: Face velocity of the gas cabinet and the nanomaterial enclosure (MT-36): 0.5 h,0.4961,h,17.63,22.69,33.65,,staff,maintenance,0.5
+autonomous_evaporator,labor,undergrad,maintenance: Convection gauge (MT-09): 0.5 h,0.4961,h,6.75,7.79,9.48,,undergrad,maintenance,0.5
+autonomous_evaporator,labor,undergrad,"maintenance: Robot control box, UR12e: yearly (MT-43): 0.5 h",0.4936,h,6.71,7.75,9.44,,undergrad,maintenance,0.49
+autonomous_evaporator,labor,staff,repair: scroll pump failure: 0.5 h,0.4921,h,17.49,22.5,33.37,,staff,maintenance,0.49
+autonomous_evaporator,labor,staff,maintenance: Exhausted gas cabinet (MT-35): 0.5 h,0.4912,h,17.45,22.46,33.31,,staff,maintenance,0.49
+autonomous_evaporator,labor,staff,maintenance: Hygrometer (MT-08): 0.5 h,0.4887,h,17.37,22.34,33.14,,staff,maintenance,0.49
+autonomous_evaporator,labor,staff,"maintenance: Room O2 monitor, sensor replacement (MT-24): 0.4 h",0.3852,h,13.69,17.61,26.12,,staff,maintenance,0.39
+autonomous_evaporator,labor,staff,"maintenance: Combustible gas detector sensors, end of life (MT-22): 0.3 h",0.2767,h,9.83,12.65,18.77,,staff,maintenance,0.28
+autonomous_evaporator,labor,undergrad,"maintenance: Torque screwdriver and torque wrench (tools.csv TL-03, TL-04) (MT-56): 0.2 h",0.2493,h,3.39,3.91,4.77,,undergrad,maintenance,0.25
+autonomous_evaporator,labor,undergrad,maintenance: Thermocouple calibrator (tools.csv TL-37) (MT-57): 0.2 h,0.2481,h,3.37,3.89,4.74,,undergrad,maintenance,0.25
+autonomous_evaporator,labor,undergrad,"maintenance: Fire extinguishers, annual maintenance (MT-38): 0.2 h",0.2456,h,3.34,3.86,4.69,,undergrad,maintenance,0.25
+autonomous_evaporator,labor,staff,repair: in-situ camera or backlight failure: 0.1 h,0.1484,h,5.28,6.79,10.07,,staff,maintenance,0.15
+autonomous_evaporator,labor,undergrad,maintenance: UPS battery replacement (MT-26): 0.1 h,0.1296,h,1.76,2.04,2.48,,undergrad,maintenance,0.13
+autonomous_evaporator,labor,staff,repair: supervisor computer hardware failure: 0.1 h,0.1265,h,4.5,5.78,8.58,,staff,maintenance,0.13
+autonomous_evaporator,labor,staff,repair: wrist camera failure: 0.1 h,0.1147,h,4.08,5.24,7.78,,staff,maintenance,0.11
+autonomous_evaporator,labor,staff,repair: heater power supply failure: 0.1 h,0.0589,h,2.09,2.69,3.99,,staff,maintenance,0.06
+autonomous_evaporator,labor,staff,repair: mass flow controller failure (any of six): 0.1 h,0.0515,h,1.83,2.35,3.49,,staff,maintenance,0.05
+autonomous_evaporator,labor,undergrad,"maintenance: Fire extinguishers, hydrostatic test (MT-39): 0.0 h",0.0386,h,0.53,0.61,0.74,,undergrad,maintenance,0.04
+autonomous_evaporator,labor,undergrad,training (H21): 16.0 h,15.9563,h,217.01,250.51,305.03,,undergrad,training,15.96
+autonomous_evaporator,labor,gra,training (H21): 16.0 h,15.9563,h,587.07,609.21,766.45,,gra,training,15.96
+autonomous_evaporator,labor,gra,outside users' first campaigns (H22): 47.9 h,47.8689,h,1761.21,1827.62,2299.36,,gra,decisions,47.87
+autonomous_evaporator,labor,staff,EHS walk-through (H23): 8.0 h,7.9781,h,283.51,364.79,541.08,,staff,maintenance,7.98
+autonomous_evaporator,labor,pi,PI oversight of the campaigns: 50 h (opportunity cost),50.0,h,2330.86,3107.81,3884.76,,pi,decisions,50.0
+autonomous_evaporator,labor,shop,machine shop: 20 h,20.0,h,1000.0,1400.0,1800.0,,shop,maintenance,20.0
+autonomous_evaporator,capital,instrument,"consumables module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,584.45,779.88,975.31,,,,0.0
+autonomous_evaporator,capital,instrument,"control module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 5 years",1,module,488.45,496.45,504.45,,,,0.0
+autonomous_evaporator,capital,instrument,"electronics module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,883.39,918.85,954.32,,,,0.0
+autonomous_evaporator,capital,instrument,"fab module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,469.14,1224.57,1980.0,,,,0.0
+autonomous_evaporator,capital,instrument,"growth module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,7566.01,8669.11,9772.22,,,,0.0
+autonomous_evaporator,capital,instrument,"in-situ module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,2872.57,5302.65,7732.72,,,,0.0
+autonomous_evaporator,capital,instrument,"lab-layout module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 10 years",1,module,204.0,206.0,208.0,,,,0.0
+autonomous_evaporator,capital,instrument,"mechanical module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,3229.89,3868.32,4506.75,,,,0.0
+autonomous_evaporator,capital,instrument,"metrology module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,5163.11,8047.75,10932.39,,,,0.0
+autonomous_evaporator,capital,instrument,"robotics module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,19390.65,25220.11,31049.56,,,,0.0
+autonomous_evaporator,capital,instrument,"safety module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 10 years",1,module,2974.16,3714.73,4455.29,,,,0.0
+autonomous_evaporator,capital,evaporator,"substrate module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 10 years",1,module,13672.44,15904.94,18137.44,,,,0.0
+autonomous_evaporator,capital,instrument,"tools module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,598.2,653.91,709.62,,,,0.0
+autonomous_evaporator,capital,spares_kit,"spares kit on the shelf (operations/model/costs.py spares_kit), 5 years",1,kit,1204.9,1538.52,1872.14,,,,0.0
+conventional,consumables,gas_H2,"hydrogen: 9,405 standard L, 5.8 cylinders (Hydrogen, UHP, small cylinder (60 ft3))",5.8269,cylinder,297.17,382.48,589.51,gas_h2_cyl,,,0.0
+conventional,consumables,gas_C2H4,"ethylene: 1,622 standard L, 0.6 cylinders (Ethylene, quarter-size cylinder (108 ft3))",0.5891,cylinder,187.91,273.97,374.7,gas_c2h4_cyl,,,0.0
+conventional,consumables,gas_purge,"argon used as purge (backfills, window purge, cool): 16,864 standard L, 1.9 cylinders (Argon, UHP, size 300)",1.8658,cylinder,142.08,150.55,214.56,gas_ar_cyl,,,0.0
+conventional,consumables,substrates_bought,"Si wafers with 100 nm oxide: 54 (12 coupons of 20 mm a wafer, operations/data/params.yaml)",54.0519,wafer,1286.44,1438.86,2566.38,wafer_100_oxide,,,0.0
+conventional,consumables,substrates_made,"catalyst films made in BYU's cleanroom: 14 batches of four wafers, 3 h of evaporator time each",40.5389,evaporator h,1216.17,3162.04,4869.54,iml_evaporator_hour,,,0.0
+conventional,consumables,catalyst_sources,Fe and Al2O3 sources for the cleanroom batches,13.513,batch,67.56,168.91,270.26,cleanroom_sources_per_batch,,,0.0
+conventional,consumables,indenter_tips,indenter punches: 0.1 for 315 tests,0.1258,each,1.89,3.77,5.66,indenter_tip,,,0.0
+conventional,consumables,orings_gaskets,tube-end O-rings and fittings for the furnace,1.0,year,50.0,100.0,200.0,conv_orings_year,,,0.0
+conventional,consumables,lab_supplies,"gloves, wipes, IPA, archive boxes: 629 forests",629.1643,forest,314.58,629.16,943.75,lab_supplies_per_forest,,,0.0
+conventional,consumables,waste,CNT waste bags and sealed containers,1.0,year,100.0,200.0,300.0,waste_year,,,0.0
+conventional,running,electricity,electricity: 973 kWh,972.9344,kWh,45.73,83.19,102.84,elec_kwh,,,0.0
+conventional,running,exhaust_hvac,make-up air for the furnace's share of a fume hood (250 cfm),250.0,cfm-year,550.0,775.0,1000.0,makeup_air_cfm_year,,,0.0
+conventional,running,cylinder_rental,cylinder rental: 4 cylinders on site,1460.0,cylinder-day,287.62,394.2,730.0,cyl_rent_day,,,0.0
+conventional,running,gas_fees,order fees: 8 cylinders,8.2819,cylinder,107.66,132.51,165.64,chem_stores_fee,,,0.0
+conventional,running,maintenance_parts,"furnace upkeep: element, thermocouple and tube replacements",1.0,year,250.0,500.0,1000.0,conv_maint_year,,,0.0
+conventional,running,calibration,MFC recalibration: 3 units,3.0,unit,750.0,975.0,1200.0,cal_mfc,,,0.0
+conventional,running,software,software (control stack is open source; BYU Box and ORC carry no charge),1.0,year,0.0,0.0,500.0,software_year,,,0.0
+conventional,running,core_facility_fees,SEM at BYU's Electron Microscopy Facility: 157 h,157.2911,h,4718.73,4718.73,12583.29,emf_sem_hour,,,0.0
+conventional,running,core_facility_fees,shared indenter time: 236 h,235.9366,h,0.0,11796.83,18167.12,indenter_recharge_hour,,,0.0
+conventional,labor,undergrad,"grow a forest by hand (load, purge, ramp, gas switch, cool, unload): 306.5 h",306.5253,h,4168.74,4812.45,5859.77,,undergrad,hands_on,306.53
+conventional,labor,undergrad,measure height (SEM cross section or optical): 99.1 h,99.1098,h,1347.89,1556.02,1894.66,,undergrad,hands_on,99.11
+conventional,labor,undergrad,make catalyst coupons in BYU's cleanroom (H05): 16.0 h,15.9649,h,217.12,250.65,305.2,,undergrad,substrate_prep,15.96
+conventional,labor,gra,grow a forest by hand (GRA's share): 342.1 h,342.0976,h,12586.56,13061.22,16432.53,,gra,hands_on,342.1
+conventional,labor,gra,measure height (GRA's share): 110.6 h,110.6116,h,4069.66,4223.13,5313.18,,gra,hands_on,110.61
+conventional,labor,gra,make catalyst coupons (GRA's share): 17.8 h,17.8176,h,655.55,680.27,855.86,,gra,substrate_prep,17.82
+conventional,labor,undergrad,furnace and gas-line upkeep: 49.6 h,49.6,h,674.56,778.72,948.19,,undergrad,maintenance,49.6
+conventional,labor,undergrad,supplies and gas orders: 24.8 h,24.8,h,337.28,389.36,474.1,,undergrad,stocking,24.8
+conventional,labor,gra,mechanical test by hand: 314.6 h,314.5821,h,11574.2,12010.69,15110.83,,gra,hands_on,314.58
+conventional,labor,gra,log and review each run: 157.3 h,157.2911,h,5787.1,6005.34,7555.42,,gra,data_review,157.29
+conventional,labor,gra,plan the next recipes: 49.6 h,49.6,h,1824.9,1893.72,2382.52,,gra,decisions,49.6
+conventional,labor,gra,training (H21): 16.0 h,16.0,h,588.68,610.88,768.55,,gra,training,16.0
+conventional,labor,undergrad,training (H21): 16.0 h,16.0,h,217.6,251.2,305.87,,undergrad,training,16.0
+conventional,labor,staff,gas cylinder changes (H06): 8.3 h,8.2819,h,294.3,378.67,561.68,,staff,stocking,8.28
+conventional,labor,pi,PI oversight of the campaigns: 50 h (opportunity cost),50.0,h,2330.86,3107.81,3884.76,,pi,decisions,50.0
+conventional,labor,shop,machine shop: 8 h,8.0,h,400.0,560.0,720.0,,shop,maintenance,8.0
+conventional,capital,conventional_equipment,"1 in. tube furnace (BOM G1 equivalent), 7 years",1,each,485.14,485.14,485.14,conv_furnace,,,0.0
+conventional,capital,conventional_equipment,"three MFCs, regulators and a manual gas panel, 7 years",1,each,928.57,1071.43,1357.14,conv_gas_panel,,,0.0
+conventional,capital,conventional_equipment,"a share of a fume hood (exhaust for the furnace), 7 years",1,each,357.14,714.29,1428.57,conv_hood_share,,,0.0
