@@ -1,0 +1,197 @@
+{
+ "point": "center",
+ "style": "argon",
+ "water_ppm": 0.0,
+ "mix_L_m": 0.0,
+ "why": "PR 89's starting recipe; least sensitive to the wall profile",
+ "settings": {
+  "Q_sccm": 1500.0,
+  "Tf_C": 750.0,
+  "Tp_C": null,
+  "growth_sccm": {
+   "C2H4": 875.0,
+   "H2": 625.0
+  },
+  "pregrowth_sccm": {
+   "AR": 875.0,
+   "H2": 625.0
+  }
+ },
+ "transport": {
+  "n_tanks": 48,
+  "tank_len_mm_min_max": [
+   5.0,
+   20.000000000000227
+  ],
+  "tube_tau_s": 38.08970157840825,
+  "tube_sigma_s": 5.410093287208099,
+  "line": {
+   "tau": 1.2154881497439536,
+   "var": 0.00855705145485102,
+   "u": 1.6454294518801407,
+   "Dm": 3.103017028038752e-05,
+   "Deff": 0.009530198618473127,
+   "Q_m3_s": 2.701354567087681e-05
+  },
+  "Dm_cold_m2_s": 3.104961643148774e-05,
+  "Dm_coupon_m2_s": 0.0002684182608158444,
+  "Deff_cold_m2_s": 0.0001333854248527018,
+  "Deff_coupon_m2_s": 0.0004065857093601391,
+  "u_cold_m_s": 0.0177516967374857,
+  "u_coupon_m_s": 0.060646652723576666,
+  "radial_mixing_time_cold_s": 15.587954236663952,
+  "mean_arrival_s": 39.305189728159114,
+  "first_arrival_1pct_s": 26.950000000000003,
+  "chain_vs_invgauss_max_abs": 0.027374563942354727,
+  "chain_vs_gauss_max_abs": 0.03181961277635087
+ },
+ "steady_ppm": {
+  "C2H4": 569840.9867013237,
+  "C2H2": 268.44435973814035,
+  "CH4": 746.3839689171294,
+  "ACT_other": 2619.000145085603,
+  "TAR": 108.84560274444463,
+  "H2": 409217.95248736616,
+  "H2O": 5.276585688012443e-21,
+  "C2H6": 16170.6598821026,
+  "C6H6": 5.051563796215152
+ },
+ "settle_s": {
+  "C2H4": {
+   "5pct_s": 49.650000000000006,
+   "1pct_s": 54.650000000000006
+  },
+  "C2H2": {
+   "5pct_s": 49.5,
+   "1pct_s": 54.5
+  },
+  "C6H6": {
+   "5pct_s": 52.85,
+   "1pct_s": 57.35
+  }
+ },
+ "delivered": {
+  "first_60s": {
+   "C2H4": {
+    "integral_ppm_s": 11778611.964893224,
+    "steady_equivalent_s": 20.669997841111527
+   },
+   "C2H2": {
+    "integral_ppm_s": 5606.879241854559,
+    "steady_equivalent_s": 20.886560057823182
+   },
+   "CH4": {
+    "integral_ppm_s": 12954.15831836555,
+    "steady_equivalent_s": 17.355890343089406
+   },
+   "ACT_other": {
+    "integral_ppm_s": 47173.168542804844,
+    "steady_equivalent_s": 18.011899934913128
+   },
+   "TAR": {
+    "integral_ppm_s": 1857.2627891218376,
+    "steady_equivalent_s": 17.06327809569349
+   },
+   "C6H6": {
+    "integral_ppm_s": 80.55706445996408,
+    "steady_equivalent_s": 15.946955776411432
+   }
+  },
+  "first_120s": {
+   "C2H4": {
+    "integral_ppm_s": 45967381.27912431,
+    "steady_equivalent_s": 80.66703229828859
+   },
+   "C2H2": {
+    "integral_ppm_s": 21712.781095000868,
+    "steady_equivalent_s": 80.8837299326425
+   },
+   "CH4": {
+    "integral_ppm_s": 57732.8517267813,
+    "steady_equivalent_s": 77.3500693088859
+   },
+   "ACT_other": {
+    "integral_ppm_s": 204299.48912956147,
+    "steady_equivalent_s": 78.00667346770379
+   },
+   "TAR": {
+    "integral_ppm_s": 8387.33228121001,
+    "steady_equivalent_s": 77.0571531576005
+   },
+   "C6H6": {
+    "integral_ppm_s": 383.61045739653355,
+    "steady_equivalent_s": 75.93895135679588
+   }
+  },
+  "first_180s": {
+   "C2H4": {
+    "integral_ppm_s": 80157840.48120238,
+    "steady_equivalent_s": 140.66703229828622
+   },
+   "C2H2": {
+    "integral_ppm_s": 37819.44267928869,
+    "steady_equivalent_s": 140.88372993264025
+   },
+   "CH4": {
+    "integral_ppm_s": 102515.88986180563,
+    "steady_equivalent_s": 137.35006930888127
+   },
+   "ACT_other": {
+    "integral_ppm_s": 361439.4978346868,
+    "steady_equivalent_s": 138.0066734676996
+   },
+   "TAR": {
+    "integral_ppm_s": 14918.068445876159,
+    "steady_equivalent_s": 137.05715315759562
+   },
+   "C6H6": {
+    "integral_ppm_s": 686.7042851694106,
+    "steady_equivalent_s": 135.93895135678952
+   }
+  },
+  "first_300s": {
+   "C2H4": {
+    "integral_ppm_s": 148538758.88535854,
+    "steady_equivalent_s": 260.6670322982815
+   },
+   "C2H2": {
+    "integral_ppm_s": 70032.76584786431,
+    "steady_equivalent_s": 260.88372993263573
+   },
+   "CH4": {
+    "integral_ppm_s": 192081.96613185425,
+    "steady_equivalent_s": 257.35006930887204
+   },
+   "ACT_other": {
+    "integral_ppm_s": 675719.5152449374,
+    "steady_equivalent_s": 258.0066734676913
+   },
+   "TAR": {
+    "integral_ppm_s": 27979.540775208457,
+    "steady_equivalent_s": 257.0571531575859
+   },
+   "C6H6": {
+    "integral_ppm_s": 1292.8919407151645,
+    "steady_equivalent_s": 255.9389513567768
+   }
+  }
+ },
+ "lost_seconds": {
+  "C2H4": 39.332967701718474,
+  "C2H2": 39.11627006736427,
+  "CH4": 42.64993069112796,
+  "ACT_other": 41.993326532308686,
+  "TAR": 42.9428468424141,
+  "H2": -0.7049061319155498,
+  "H2O": 22.06550824889365,
+  "C2H6": 39.277287585358636,
+  "C6H6": 44.06104864322319
+ },
+ "seconds": 10.7,
+ "files": [
+  "out/cat_center_argon_w0.csv",
+  "out/cat_center_argon_w0_species.csv"
+ ],
+ "T_C_note": "T_C is the coupon's steady temperature from PR 89's 3D fits (../sweep-c/coupon.py) at the growth gas; the coupon's own transient after the switch comes from the two-way runs",
+ "T_coupon_C": 737.0886116996612
+}

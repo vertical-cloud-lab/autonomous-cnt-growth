@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-12-16T09:57:11Z",
+  "git_commit": "304e4d4ceb9b57227d930b3e78e24f38363d3386",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/transient-c/profile/analyze.py",
+    "simulation/coupled-cht/options/transient-c/profile/family.py",
+    "simulation/coupled-cht/options/transient-c/profile/figures.py",
+    "simulation/coupled-cht/options/transient-c/profile/fit_traverse.py",
+    "simulation/coupled-cht/options/transient-c/profile/prior.py",
+    "simulation/coupled-cht/options/transient-c/profile/sensitivity.py",
+    "simulation/coupled-cht/options/transient-c/profile/out/fit_traverse_demo.json",
+    "simulation/coupled-cht/options/transient-c/profile/out/prior_inputs.json",
+    "simulation/coupled-cht/options/transient-c/profile/out/profile_prior.json",
+    "simulation/coupled-cht/options/transient-c/profile/out/runs.csv",
+    "simulation/coupled-cht/options/transient-c/profile/out/spread_runs.csv"
+  ],
+  "command": "cd simulation/coupled-cht/options && TWIN_ROOT=<twin-truth checkout> python transient-c/profile/figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "cantera": "3.2.0"
+  },
+  "files": [
+    {
+      "path": "profile_family.json",
+      "bytes": 1337,
+      "sha256": "5636f2e600c01e3b98580c84dd38ed431c276752278272711e03d9dae95d02f0"
+    },
+    {
+      "path": "profile_family.png",
+      "bytes": 289287,
+      "sha256": "c0d6ed7fe881f187bf7dd2a0de30d329374aad372add0e1eb3c0fd8387f6521c"
+    },
+    {
+      "path": "profile_spread.json",
+      "bytes": 2261,
+      "sha256": "7a9f1e14447cda62651869ed940fa1d9a93655e6e99a65444dfa9401a966de43"
+    },
+    {
+      "path": "profile_spread.png",
+      "bytes": 143736,
+      "sha256": "28ed6acf41e01743a7ac91782b66262b1b6e042cc132a312ccd8d1611de11f7f"
+    }
+  ]
+}

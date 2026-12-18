@@ -1,0 +1,89 @@
+{
+ "name": "tc_s_pre_center",
+ "mode": "steady",
+ "point": "center",
+ "limit_MPa": {
+  "design": 7.0,
+  "pr89": 3.5
+ },
+ "rows": [
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 2.96,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 5.2,
+   "p99_MPa": 2.103,
+   "p999_MPa": 2.759,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 2.96,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 30.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.208,
+   "at_mm": [
+    2.9,
+    -15.0,
+    -10.6
+   ],
+   "ccx_s": 0.8,
+   "p99_MPa": 0.18,
+   "p999_MPa": 0.2,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 30.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.254,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -6.0
+   ],
+   "ccx_s": 0.8,
+   "p99_MPa": 0.236,
+   "p999_MPa": 0.251,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 30.0
+  },
+  {
+   "part": "COUPON",
+   "max_principal_MPa": 0.16,
+   "at_mm": [
+    7.5,
+    0.0,
+    -5.8
+   ],
+   "ccx_s": 0.3,
+   "p99_MPa": 0.155,
+   "p999_MPa": 0.16,
+   "supports": [
+    24761,
+    848,
+    815
+   ],
+   "t_s": 30.0
+  }
+ ]
+}

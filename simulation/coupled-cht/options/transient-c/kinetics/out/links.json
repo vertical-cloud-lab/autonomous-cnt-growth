@@ -1,0 +1,35 @@
+{
+ "score": {
+  "M3": {
+   "rms_log_slope_1_4": 1.7980595509798303,
+   "mean_log_slope_1_4": -1.7008786597966858,
+   "rms_log_H5": 1.9203581249514634,
+   "rms_log_decay_ratio": 0.2656920542018478,
+   "mean_log_decay_ratio": 0.22202882535583512
+  },
+  "M2": {
+   "rms_log_slope_1_4": 1.9078516741592706,
+   "mean_log_slope_1_4": -1.866986089134684,
+   "rms_log_H5": 1.9492749138501118,
+   "rms_log_decay_ratio": 0.1226934874522219,
+   "mean_log_decay_ratio": 0.07363683131714807
+  },
+  "M1": {
+   "rms_log_slope_1_4": 0.3241352414055742,
+   "mean_log_slope_1_4": 0.10380068840571956,
+   "rms_log_H5": 0.31420920417164605,
+   "rms_log_decay_ratio": 0.23008106564500933,
+   "mean_log_decay_ratio": -0.11089845199673132
+  }
+ },
+ "twin_commit": "787867a",
+ "n_draws": 100,
+ "T_coupon": {
+  "center": 737.1,
+  "low": 737.8,
+  "high725": 712.1,
+  "high775": 762.1
+ },
+ "hart_T_C": 810.0,
+ "water_ppm_assumed": 10.0
+}

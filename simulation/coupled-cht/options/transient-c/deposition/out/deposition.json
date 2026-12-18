@@ -1,0 +1,822 @@
+{
+ "points": {
+  "center": {
+   "Q_sccm": 1500.0,
+   "Tf_C": 750.0,
+   "Tp_C": null,
+   "why": "PR 89's starting recipe; least sensitive to the wall profile",
+   "wall_peak_nm_per_run_high": 26.67021889805816,
+   "wall_peak_nm_per_run_low": 2.6670218898058162,
+   "wall_peak_x_mm": -7.5,
+   "wall_peak_wall_C": 744.53,
+   "wall_nm_per_run_at_coupon_high": 26.632228996378334,
+   "hot_length_mm_above_half_peak": 215.0,
+   "mass_per_run_mg_high": 1.3250440947203563,
+   "mass_per_run_mg_low": 0.13250440947203565,
+   "mass_100_runs_mg_high": 132.50440947203563,
+   "mass_100_runs_mg_low": 13.250440947203563,
+   "wall_peak_100_runs_nm_high": 2667.021889805816,
+   "wall_peak_100_runs_nm_low": 266.7021889805816,
+   "route_share": {
+    "C2H4": 0.996780508357219,
+    "C2H2": 3.0993914020519054e-05,
+    "C6H6": 1.033780049725965e-06,
+    "C10H8": 0.0031874639487111055
+   },
+   "flats_slot_mean_nm_per_run_high": 6.393387229956104,
+   "flats_slot_mean_nm_per_run_low": 0.6393387229956105,
+   "flats_slot_max_nm_per_run_high": 12.688734266320207,
+   "flats_whole_mean_nm_per_run_high": 17.007929568473802,
+   "flats_slot_inner_C_mean": 665.080338701923,
+   "flats_vs_wall_peak": 0.23972008832749409,
+   "carbon_fed_per_run_g": 9.377732667083071,
+   "carbon_deposited_share_of_feed_high": 0.0001412968509298004,
+   "optics": {
+    "soot-like 1.95+0.79i": {
+     "per_flat_nm_at_10pct_drop": 1.56,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 3,
+     "per_flat_nm_at_50pct_drop": 11.0,
+     "runs_to_50pct_drop_high": 2,
+     "runs_to_50pct_drop_mid": 6,
+     "runs_to_50pct_drop_low": 18
+    },
+    "graphite-like 2.62+1.32i": {
+     "per_flat_nm_at_10pct_drop": 0.7000000000000001,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 2,
+     "per_flat_nm_at_50pct_drop": 4.87,
+     "runs_to_50pct_drop_high": 1,
+     "runs_to_50pct_drop_mid": 3,
+     "runs_to_50pct_drop_low": 8
+    }
+   }
+  },
+  "low": {
+   "Q_sccm": 1000.0,
+   "Tf_C": 750.0,
+   "Tp_C": 650.0,
+   "why": "low-flow edge with the 650 C preheat; profile- and link-sensitive",
+   "wall_peak_nm_per_run_high": 25.33456965007015,
+   "wall_peak_nm_per_run_low": 2.5334569650070153,
+   "wall_peak_x_mm": -27.5,
+   "wall_peak_wall_C": 744.478,
+   "wall_nm_per_run_at_coupon_high": 24.920790452840468,
+   "hot_length_mm_above_half_peak": 225.0,
+   "mass_per_run_mg_high": 1.5604460100658948,
+   "mass_per_run_mg_low": 0.15604460100658948,
+   "mass_100_runs_mg_high": 156.0446010065895,
+   "mass_100_runs_mg_low": 15.604460100658947,
+   "wall_peak_100_runs_nm_high": 2533.4569650070152,
+   "wall_peak_100_runs_nm_low": 253.3456965007015,
+   "route_share": {
+    "C2H4": 0.9406694597365173,
+    "C2H2": 8.144947639746919e-05,
+    "C6H6": 4.142070445185003e-05,
+    "C10H8": 0.05920767008263374
+   },
+   "flats_slot_mean_nm_per_run_high": 5.8654472884845195,
+   "flats_slot_mean_nm_per_run_low": 0.586544728848452,
+   "flats_slot_max_nm_per_run_high": 11.660012967150402,
+   "flats_whole_mean_nm_per_run_high": 15.651201512757401,
+   "flats_slot_inner_C_mean": 665.080338701923,
+   "flats_vs_wall_peak": 0.23151951540918628,
+   "carbon_fed_per_run_g": 6.2518217780553815,
+   "carbon_deposited_share_of_feed_high": 0.0002495986074880191,
+   "optics": {
+    "soot-like 1.95+0.79i": {
+     "per_flat_nm_at_10pct_drop": 1.56,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 3,
+     "per_flat_nm_at_50pct_drop": 11.0,
+     "runs_to_50pct_drop_high": 2,
+     "runs_to_50pct_drop_mid": 7,
+     "runs_to_50pct_drop_low": 20
+    },
+    "graphite-like 2.62+1.32i": {
+     "per_flat_nm_at_10pct_drop": 0.7000000000000001,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 2,
+     "per_flat_nm_at_50pct_drop": 4.87,
+     "runs_to_50pct_drop_high": 1,
+     "runs_to_50pct_drop_mid": 3,
+     "runs_to_50pct_drop_low": 9
+    }
+   }
+  },
+  "high725": {
+   "Q_sccm": 1700.0,
+   "Tf_C": 725.0,
+   "Tp_C": null,
+   "why": "high-flow corner, cool end; most gas cooling of the coupon",
+   "wall_peak_nm_per_run_high": 17.53294660873027,
+   "wall_peak_nm_per_run_low": 1.753294660873027,
+   "wall_peak_x_mm": 12.5,
+   "wall_peak_wall_C": 719.718,
+   "wall_nm_per_run_at_coupon_high": 17.469540042478474,
+   "hot_length_mm_above_half_peak": 215.0,
+   "mass_per_run_mg_high": 0.8701008994905294,
+   "mass_per_run_mg_low": 0.08701008994905295,
+   "mass_100_runs_mg_high": 87.01008994905294,
+   "mass_100_runs_mg_low": 8.701008994905294,
+   "wall_peak_100_runs_nm_high": 1753.2946608730272,
+   "wall_peak_100_runs_nm_low": 175.3294660873027,
+   "route_share": {
+    "C2H4": 0.9999787452333112,
+    "C2H2": 4.541891127930744e-06,
+    "C6H6": 3.959803939219859e-09,
+    "C10H8": 1.6708915756839422e-05
+   },
+   "flats_slot_mean_nm_per_run_high": 4.286080757764787,
+   "flats_slot_mean_nm_per_run_low": 0.42860807577647875,
+   "flats_slot_max_nm_per_run_high": 8.7571571193551,
+   "flats_whole_mean_nm_per_run_high": 11.936498352153722,
+   "flats_slot_inner_C_mean": 644.380338701923,
+   "flats_vs_wall_peak": 0.24445866706915065,
+   "carbon_fed_per_run_g": 10.62809702269415,
+   "carbon_deposited_share_of_feed_high": 8.186798611572751e-05,
+   "optics": {
+    "soot-like 1.95+0.79i": {
+     "per_flat_nm_at_10pct_drop": 1.56,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 2,
+     "runs_to_10pct_drop_low": 4,
+     "per_flat_nm_at_50pct_drop": 11.0,
+     "runs_to_50pct_drop_high": 3,
+     "runs_to_50pct_drop_mid": 9,
+     "runs_to_50pct_drop_low": 27
+    },
+    "graphite-like 2.62+1.32i": {
+     "per_flat_nm_at_10pct_drop": 0.7000000000000001,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 2,
+     "per_flat_nm_at_50pct_drop": 4.87,
+     "runs_to_50pct_drop_high": 2,
+     "runs_to_50pct_drop_mid": 4,
+     "runs_to_50pct_drop_low": 12
+    }
+   }
+  },
+  "high775": {
+   "Q_sccm": 1700.0,
+   "Tf_C": 775.0,
+   "Tp_C": null,
+   "why": "high-flow corner, hot end; hottest window, seals and growth-zone breakdown",
+   "wall_peak_nm_per_run_high": 39.59168408305072,
+   "wall_peak_nm_per_run_low": 3.9591684083050724,
+   "wall_peak_x_mm": -12.5,
+   "wall_peak_wall_C": 768.5749999999999,
+   "wall_nm_per_run_at_coupon_high": 39.39177652039221,
+   "hot_length_mm_above_half_peak": 215.0,
+   "mass_per_run_mg_high": 1.98393448599816,
+   "mass_per_run_mg_low": 0.198393448599816,
+   "mass_100_runs_mg_high": 198.393448599816,
+   "mass_100_runs_mg_low": 19.8393448599816,
+   "wall_peak_100_runs_nm_high": 3959.1684083050723,
+   "wall_peak_100_runs_nm_low": 395.9168408305072,
+   "route_share": {
+    "C2H4": 0.979935888889068,
+    "C2H2": 8.758003168314528e-05,
+    "C6H6": 7.294007678356234e-06,
+    "C10H8": 0.019969237071570393
+   },
+   "flats_slot_mean_nm_per_run_high": 9.414127891747812,
+   "flats_slot_mean_nm_per_run_low": 0.9414127891747812,
+   "flats_slot_max_nm_per_run_high": 18.182480254504807,
+   "flats_whole_mean_nm_per_run_high": 23.999565074465664,
+   "flats_slot_inner_C_mean": 685.630338701923,
+   "flats_vs_wall_peak": 0.23778043570968022,
+   "carbon_fed_per_run_g": 10.62809702269415,
+   "carbon_deposited_share_of_feed_high": 0.0001866688346711429,
+   "optics": {
+    "soot-like 1.95+0.79i": {
+     "per_flat_nm_at_10pct_drop": 1.56,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 2,
+     "per_flat_nm_at_50pct_drop": 11.0,
+     "runs_to_50pct_drop_high": 2,
+     "runs_to_50pct_drop_mid": 4,
+     "runs_to_50pct_drop_low": 13
+    },
+    "graphite-like 2.62+1.32i": {
+     "per_flat_nm_at_10pct_drop": 0.7000000000000001,
+     "runs_to_10pct_drop_high": 1,
+     "runs_to_10pct_drop_mid": 1,
+     "runs_to_10pct_drop_low": 1,
+     "per_flat_nm_at_50pct_drop": 4.87,
+     "runs_to_50pct_drop_high": 1,
+     "runs_to_50pct_drop_mid": 2,
+     "runs_to_50pct_drop_low": 6
+    }
+   }
+  }
+ },
+ "emissivity": {
+  "center": {
+   "0.75": {
+    "gas_C_at_coupon": 735.4035255705624,
+    "wall_C_at_coupon": 744.8495604385107,
+    "time_above_700C_before_coupon_s": 0.8351620253227585,
+    "seal_outlet_C": 35.428707455922904,
+    "seal_inlet_C": 22.12178401528348,
+    "coupon_change_K_gas_side": 0.0
+   },
+   "0.85": {
+    "gas_C_at_coupon": 735.444621737866,
+    "wall_C_at_coupon": 744.9420241338747,
+    "time_above_700C_before_coupon_s": 0.8351851008365704,
+    "seal_outlet_C": 35.309911579156505,
+    "seal_inlet_C": 22.123335399006862,
+    "coupon_change_K_gas_side": 0.0034042055068713986
+   },
+   "0.95": {
+    "gas_C_at_coupon": 735.4812697388917,
+    "wall_C_at_coupon": 745.0204337027,
+    "time_above_700C_before_coupon_s": 0.8352019134475356,
+    "seal_outlet_C": 35.21169556375878,
+    "seal_inlet_C": 22.124757933030992,
+    "coupon_change_K_gas_side": 0.006439946674307913
+   }
+  },
+  "low": {
+   "0.75": {
+    "gas_C_at_coupon": 743.7548492305895,
+    "wall_C_at_coupon": 745.7575642003751,
+    "time_above_700C_before_coupon_s": 1.8609506973814072,
+    "seal_outlet_C": 29.737333534122968,
+    "seal_inlet_C": 31.108753934170863,
+    "coupon_change_K_gas_side": 0.0
+   },
+   "0.85": {
+    "gas_C_at_coupon": 743.8220283796404,
+    "wall_C_at_coupon": 745.8540096230445,
+    "time_above_700C_before_coupon_s": 1.8611234146354136,
+    "seal_outlet_C": 29.629271910971283,
+    "seal_inlet_C": 30.89494662145063,
+    "coupon_change_K_gas_side": 0.005564792148536302
+   },
+   "0.95": {
+    "gas_C_at_coupon": 743.880628301063,
+    "wall_C_at_coupon": 745.9357962677695,
+    "time_above_700C_before_coupon_s": 1.8612605290806088,
+    "seal_outlet_C": 29.54322827005825,
+    "seal_inlet_C": 30.718403728504825,
+    "coupon_change_K_gas_side": 0.010418923039503725
+   }
+  },
+  "high725": {
+   "0.75": {
+    "gas_C_at_coupon": 704.3657230205932,
+    "wall_C_at_coupon": 719.352004952464,
+    "time_above_700C_before_coupon_s": 0.15033912711013658,
+    "seal_outlet_C": 37.639017545477316,
+    "seal_inlet_C": 22.107097873469286,
+    "coupon_change_K_gas_side": 0.0
+   },
+   "0.85": {
+    "gas_C_at_coupon": 704.3990453137916,
+    "wall_C_at_coupon": 719.4391800282143,
+    "time_above_700C_before_coupon_s": 0.15033533856018072,
+    "seal_outlet_C": 37.52206667058937,
+    "seal_inlet_C": 22.10849034403094,
+    "coupon_change_K_gas_side": 0.0027602557963448144
+   },
+   "0.95": {
+    "gas_C_at_coupon": 704.4289146993034,
+    "wall_C_at_coupon": 719.5131334047825,
+    "time_above_700C_before_coupon_s": 0.1503318377054006,
+    "seal_outlet_C": 37.423748422386836,
+    "seal_inlet_C": 22.10976697227437,
+    "coupon_change_K_gas_side": 0.005234489607368486
+   }
+  },
+  "high775": {
+   "0.75": {
+    "gas_C_at_coupon": 755.0182173446066,
+    "wall_C_at_coupon": 769.3068722653089,
+    "time_above_700C_before_coupon_s": 0.8003126392254146,
+    "seal_outlet_C": 38.874798896182085,
+    "seal_inlet_C": 22.129605474961636,
+    "coupon_change_K_gas_side": 0.0
+   },
+   "0.85": {
+    "gas_C_at_coupon": 755.0563291944137,
+    "wall_C_at_coupon": 769.4010963732932,
+    "time_above_700C_before_coupon_s": 0.800339698970832,
+    "seal_outlet_C": 38.741944704124194,
+    "seal_inlet_C": 22.131298049949805,
+    "coupon_change_K_gas_side": 0.0031569992411198786
+   },
+   "0.95": {
+    "gas_C_at_coupon": 755.0903398416748,
+    "wall_C_at_coupon": 769.4809993819605,
+    "time_above_700C_before_coupon_s": 0.8003605190835655,
+    "seal_outlet_C": 38.630913237598406,
+    "seal_inlet_C": 22.13284964703911,
+    "coupon_change_K_gas_side": 0.005974274921428913
+   }
+  }
+ },
+ "oxidation": {
+  "750C": {
+   "rate_g_cm2_s": 4.6175639931413566e-08,
+   "nm_per_min_smith": 15.391879977137854,
+   "nm_per_min_10x_slower": 1.5391879977137854,
+   "nm_per_min_100x_slower": 0.15391879977137854,
+   "nm_removed_10min_smith": 153.91879977137853,
+   "nm_removed_10min_100x_slower": 1.5391879977137854
+  },
+  "800C": {
+   "rate_g_cm2_s": 1.2312895420090577e-07,
+   "nm_per_min_smith": 41.04298473363525,
+   "nm_per_min_10x_slower": 4.104298473363525,
+   "nm_per_min_100x_slower": 0.4104298473363525,
+   "nm_removed_10min_smith": 410.4298473363525,
+   "nm_removed_10min_100x_slower": 4.104298473363525
+  },
+  "850C": {
+   "rate_g_cm2_s": 3.008729296573672e-07,
+   "nm_per_min_smith": 100.29097655245573,
+   "nm_per_min_10x_slower": 10.029097655245574,
+   "nm_per_min_100x_slower": 1.0029097655245574,
+   "nm_removed_10min_smith": 1002.9097655245573,
+   "nm_removed_10min_100x_slower": 10.029097655245574
+  }
+ },
+ "bake_clear": {
+  "750C": {
+   "flats_slot_C": 665.080338701923,
+   "flats_nm_per_min_smith": 2.289999631776309,
+   "wall_nm_per_min_smith": 13.88020861912315,
+   "flats_film_nm": 11.0,
+   "minutes_flats": {
+    "1x_slower": 4.803494222166101,
+    "10x_slower": 48.03494222166102,
+    "100x_slower": 480.34942221661015
+   },
+   "minutes_wall_30nm": {
+    "1x_slower": 2.1613507997760326,
+    "10x_slower": 21.613507997760323,
+    "100x_slower": 216.13507997760325
+   }
+  },
+  "800C": {
+   "flats_slot_C": 706.1803387019231,
+   "flats_nm_per_min_smith": 6.001123399820695,
+   "wall_nm_per_min_smith": 37.36273665639375,
+   "flats_film_nm": 11.0,
+   "minutes_flats": {
+    "1x_slower": 1.83299013653488,
+    "10x_slower": 18.3299013653488,
+    "100x_slower": 183.299013653488
+   },
+   "minutes_wall_30nm": {
+    "1x_slower": 0.8029390426053336,
+    "10x_slower": 8.029390426053336,
+    "100x_slower": 80.29390426053335
+   }
+  },
+  "850C": {
+   "flats_slot_C": 747.4803387019233,
+   "flats_nm_per_min_smith": 14.612424197703369,
+   "wall_nm_per_min_smith": 92.04944362529618,
+   "flats_film_nm": 11.0,
+   "minutes_flats": {
+    "1x_slower": 0.7527840590426377,
+    "10x_slower": 7.5278405904263765,
+    "100x_slower": 75.27840590426376
+   },
+   "minutes_wall_30nm": {
+    "1x_slower": 0.3259118015109401,
+    "10x_slower": 3.2591180151094012,
+    "100x_slower": 32.59118015109401
+   }
+  }
+ },
+ "catalyst_upper_bound": {
+  "area_cm2": 1.0,
+  "forest_density_g_cm3": 0.022,
+  "height_um": 450.0,
+  "mg_per_incident_per_run": 0.99,
+  "vs_pyrolytic_mg_per_run_center": {
+   "high": 1.3250440947203563,
+   "low": 0.13250440947203565
+  },
+  "note": "iron is not removed by an air bake; on a flat it regrows a forest in the camera's view every run until the tube is cleaned wet or swapped"
+ },
+ "bake": {
+  "center": {
+   "bake_total_min": 40.42,
+   "ramp_min": 2.5,
+   "cool_min": 5.0,
+   "purge_min_each": 11.459999999999999,
+   "runs_between_bakes_high": 1,
+   "runs_between_bakes_low": 2,
+   "minutes_per_run_high": 40.42,
+   "minutes_per_run_low": 20.21,
+   "wall_peak_nm_at_bake_high": 26.67021889805816,
+   "wall_peak_nm_at_bake_low": 5.3340437796116325,
+   "air_min_needed_at_800C_10x_slower": 6.498118757966833
+  },
+  "low": {
+   "bake_total_min": 40.42,
+   "ramp_min": 2.5,
+   "cool_min": 5.0,
+   "purge_min_each": 11.459999999999999,
+   "runs_between_bakes_high": 1,
+   "runs_between_bakes_low": 2,
+   "minutes_per_run_high": 40.42,
+   "minutes_per_run_low": 20.21,
+   "wall_peak_nm_at_bake_high": 25.33456965007015,
+   "wall_peak_nm_at_bake_low": 5.066913930014031,
+   "air_min_needed_at_800C_10x_slower": 6.172691828941998
+  },
+  "high725": {
+   "bake_total_min": 44.17,
+   "ramp_min": 3.75,
+   "cool_min": 7.5,
+   "purge_min_each": 11.459999999999999,
+   "runs_between_bakes_high": 1,
+   "runs_between_bakes_low": 2,
+   "minutes_per_run_high": 44.17,
+   "minutes_per_run_low": 22.085,
+   "wall_peak_nm_at_bake_high": 17.53294660873027,
+   "wall_peak_nm_at_bake_low": 3.506589321746054,
+   "air_min_needed_at_800C_10x_slower": 4.271849799062444
+  },
+  "high775": {
+   "bake_total_min": 36.67,
+   "ramp_min": 1.25,
+   "cool_min": 2.5,
+   "purge_min_each": 11.459999999999999,
+   "runs_between_bakes_high": 1,
+   "runs_between_bakes_low": 1,
+   "minutes_per_run_high": 36.67,
+   "minutes_per_run_low": 36.67,
+   "wall_peak_nm_at_bake_high": 39.59168408305072,
+   "wall_peak_nm_at_bake_low": 3.9591684083050724,
+   "air_min_needed_at_800C_10x_slower": 9.646394953972445
+  }
+ },
+ "bake_steps": {
+  "argon_purge_before_air_min": 11.459999999999999,
+  "ramp_to_bake_min": null,
+  "dry_air_min": 10.0,
+  "argon_purge_after_air_min": 11.459999999999999,
+  "cool_back_min": null
+ },
+ "bake_variants": {
+  "PR 87: 800 C, 10 min air, argon 1 slm": {
+   "center": {
+    "bake_C": 800.0,
+    "total_min": 40.42,
+    "purge_min_each": 11.459999999999999,
+    "ramp_min": 2.5,
+    "cool_min": 5.0,
+    "air_min": 10.0
+   },
+   "low": {
+    "bake_C": 800.0,
+    "total_min": 40.42,
+    "purge_min_each": 11.459999999999999,
+    "ramp_min": 2.5,
+    "cool_min": 5.0,
+    "air_min": 10.0
+   },
+   "high725": {
+    "bake_C": 800.0,
+    "total_min": 44.17,
+    "purge_min_each": 11.459999999999999,
+    "ramp_min": 3.75,
+    "cool_min": 7.5,
+    "air_min": 10.0
+   },
+   "high775": {
+    "bake_C": 800.0,
+    "total_min": 36.67,
+    "purge_min_each": 11.459999999999999,
+    "ramp_min": 1.25,
+    "cool_min": 2.5,
+    "air_min": 10.0
+   }
+  },
+  "proposed: 850 C, 10 min air, argon 2 slm": {
+   "center": {
+    "bake_C": 850.0,
+    "total_min": 36.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 5.0,
+    "cool_min": 10.0,
+    "air_min": 10.0
+   },
+   "low": {
+    "bake_C": 850.0,
+    "total_min": 36.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 5.0,
+    "cool_min": 10.0,
+    "air_min": 10.0
+   },
+   "high725": {
+    "bake_C": 850.0,
+    "total_min": 40.21,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 6.25,
+    "cool_min": 12.5,
+    "air_min": 10.0
+   },
+   "high775": {
+    "bake_C": 850.0,
+    "total_min": 32.71,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 3.75,
+    "cool_min": 7.5,
+    "air_min": 10.0
+   }
+  },
+  "fast: set point, 5 min air, argon 2 slm": {
+   "center": {
+    "bake_C": 750.0,
+    "total_min": 16.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 0.0,
+    "cool_min": 0.0,
+    "air_min": 5.0
+   },
+   "low": {
+    "bake_C": 750.0,
+    "total_min": 16.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 0.0,
+    "cool_min": 0.0,
+    "air_min": 5.0
+   },
+   "high725": {
+    "bake_C": 725.0,
+    "total_min": 16.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 0.0,
+    "cool_min": 0.0,
+    "air_min": 5.0
+   },
+   "high775": {
+    "bake_C": 775.0,
+    "total_min": 16.46,
+    "purge_min_each": 5.7299999999999995,
+    "ramp_min": 0.0,
+    "cool_min": 0.0,
+    "air_min": 5.0
+   }
+  }
+ },
+ "bake_plan": {
+  "center": {
+   "10pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|mid": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|low": {
+    "runs_between_bakes": 2,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 20.21,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 18.23,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 8.23
+   },
+   "50pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "50pct_drop|mid": {
+    "runs_between_bakes": 3,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 13.473333333333334,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 12.153333333333334,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 5.486666666666667
+   },
+   "50pct_drop|low": {
+    "runs_between_bakes": 8,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 5.0525,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 4.5575,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 2.0575
+   }
+  },
+  "low": {
+   "10pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|mid": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|low": {
+    "runs_between_bakes": 2,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 20.21,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 18.23,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 8.23
+   },
+   "50pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 40.42,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 36.46,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "50pct_drop|mid": {
+    "runs_between_bakes": 3,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 13.473333333333334,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 12.153333333333334,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 5.486666666666667
+   },
+   "50pct_drop|low": {
+    "runs_between_bakes": 9,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 4.4911111111111115,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 4.051111111111111,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 1.828888888888889
+   }
+  },
+  "high725": {
+   "10pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 44.17,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 40.21,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|mid": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 44.17,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 40.21,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|low": {
+    "runs_between_bakes": 2,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 22.085,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 20.105,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 8.23
+   },
+   "50pct_drop|high": {
+    "runs_between_bakes": 2,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 22.085,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 20.105,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 8.23
+   },
+   "50pct_drop|mid": {
+    "runs_between_bakes": 4,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 11.0425,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 10.0525,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 4.115
+   },
+   "50pct_drop|low": {
+    "runs_between_bakes": 12,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 3.6808333333333336,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 3.3508333333333336,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 1.3716666666666668
+   }
+  },
+  "high775": {
+   "10pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 36.67,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 32.71,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|mid": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 36.67,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 32.71,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "10pct_drop|low": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 36.67,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 32.71,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "50pct_drop|high": {
+    "runs_between_bakes": 1,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 36.67,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 32.71,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 16.46
+   },
+   "50pct_drop|mid": {
+    "runs_between_bakes": 2,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 18.335,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 16.355,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 8.23
+   },
+   "50pct_drop|low": {
+    "runs_between_bakes": 6,
+    "min_per_run[PR 87: 800 C, 10 min air, argon 1 slm]": 6.111666666666667,
+    "min_per_run[proposed: 850 C, 10 min air, argon 2 slm]": 5.451666666666667,
+    "min_per_run[fast: set point, 5 min air, argon 2 slm]": 2.7433333333333336
+   }
+  }
+ },
+ "coupon_drift": {
+  "max_K_if_flats_opaque": 2.172157117885557,
+  "band_fraction": 0.390140700547461,
+  "note": "coupon warmer = max_K x band_blocked_share; at the bake triggers below",
+  "at_triggers": {
+   "soot-like 1.95+0.79i": {
+    "at_10pct_drop": {
+     "per_flat_nm": 1.56,
+     "band_blocked_share": 0.019887453824178225,
+     "coupon_warmer_K": 0.04319867438080908
+    },
+    "at_50pct_drop": {
+     "per_flat_nm": 11.0,
+     "band_blocked_share": 0.13023292172155387,
+     "coupon_warmer_K": 0.28288636790050586
+    }
+   },
+   "graphite-like 2.62+1.32i": {
+    "at_10pct_drop": {
+     "per_flat_nm": 0.7000000000000001,
+     "band_blocked_share": 0.02003327038940672,
+     "coupon_warmer_K": 0.04351541087087578
+    },
+    "at_50pct_drop": {
+     "per_flat_nm": 4.87,
+     "band_blocked_share": 0.12958520033626186,
+     "coupon_warmer_K": 0.2814794152830371
+    }
+   }
+  },
+  "tube_wall_darkening_1D": "gas at the coupon +0.1 K or less and wall +0.2 K or less for inner emissivity 0.75 to 0.95 (emissivity block)"
+ },
+ "constants": {
+  "routes": {
+   "C2H4": {
+    "A_m_s": 72.4,
+    "Ea_kJ_mol": 155.0,
+    "K_inhibition": 1.104,
+    "carbon_atoms": 2
+   },
+   "C2H2": {
+    "A_m_s": 13.5,
+    "Ea_kJ_mol": 126.0,
+    "K_inhibition": 3.269,
+    "carbon_atoms": 2
+   },
+   "C6H6": {
+    "A_m_s": 471000.0,
+    "Ea_kJ_mol": 217.0,
+    "K_inhibition": 0.5887,
+    "carbon_atoms": 6
+   },
+   "C10H8": {
+    "A_m_s": 70000000.0,
+    "Ea_kJ_mol": 230.0,
+    "K_inhibition": null,
+    "carbon_atoms": 10
+   }
+  },
+  "rho_pyc_kg_m3": 1800.0,
+  "run_growth_min": 10.0,
+  "low_factor": 0.1,
+  "lambda_nm": 460.0,
+  "n_quartz": 1.465,
+  "films": {
+   "soot-like 1.95+0.79i": [
+    1.95,
+    0.79
+   ],
+   "graphite-like 2.62+1.32i": [
+    2.62,
+    1.32
+   ]
+  },
+  "triggers": [
+   0.9,
+   0.5
+  ],
+  "tube_volume_L": 1.91,
+  "purge_volumes": 6,
+  "argon_slm": 1.0,
+  "bake_C": 800.0,
+  "air_min": 10.0,
+  "cool_C_per_min": 10.0,
+  "smith": {
+   "A_g_cm2_s": 305.0,
+   "E_kcal_mol": 42.8,
+   "o2_air": 0.21
+  }
+ }
+}

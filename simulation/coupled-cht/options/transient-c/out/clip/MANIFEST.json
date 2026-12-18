@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-16T11:25:20Z",
+  "git_commit": "a76e917c3c110f1d0e7cc5a6fe15f5f8d1cd9afb",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/transient-c/clip_tc.py",
+    "simulation/coupled-cht/options/transient-c/figures_tc.py",
+    "simulation/coupled-cht/options/transient-c/section_c.py",
+    "simulation/coupled-cht/options/transient-c/out/figures",
+    "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center.csv",
+    "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center.json",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/figures",
+    "simulation/coupled-cht/options/transient-c/deposition/out/figures",
+    "simulation/coupled-cht/options/transient-c/profile/out/figures"
+  ],
+  "command": "cd simulation/coupled-cht && CHT_RUNS=<folder of the two-way runs> python options/transient-c/clip_tc.py; python media/narrated/2026-12-13-v4/check_flicker.py <clip> --out flicker.json",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 1149,
+      "sha256": "3373be796191dcb2517d65158b03eeb3e27dcd92842a269579d6fb0dc6f9c5e4"
+    },
+    {
+      "path": "flicker.json",
+      "bytes": 198,
+      "sha256": "6f88b616c00168793bb9fe0f9b53b4fc940431cda5208a62797ae396552ba9fb"
+    },
+    {
+      "path": "transient_c.json",
+      "bytes": 637,
+      "sha256": "27ae33f20fe9c577a8d324b2a313193c627769da0431525b7a7941ec22fa446b"
+    },
+    {
+      "path": "transient_c.mp4",
+      "bytes": 2985546,
+      "sha256": "e2c85828087f1b290b265510648e4f375e24023add4a6bcb6173bdf6d20a4037"
+    },
+    {
+      "path": "transient_c_sheet.jpg",
+      "bytes": 668400,
+      "sha256": "ad39f27120c8842e383d0ac5edfabd6efbaf210cbc8e77c1f7c62ec0c59ff425"
+    }
+  ]
+}

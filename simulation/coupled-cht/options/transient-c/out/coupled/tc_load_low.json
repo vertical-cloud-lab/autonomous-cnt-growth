@@ -1,0 +1,71 @@
+{
+ "name": "tc_load_low",
+ "mode": "load",
+ "point": "low",
+ "gas": {
+  "AR": 583.3333333333334,
+  "H2": 416.66666666666663
+ },
+ "windows": 120,
+ "final": {
+  "t_s": 480.0,
+  "coupon_center_C": 728.141,
+  "coupon_top_mean_C": 727.8545365853658,
+  "coupon_top_min_C": 726.9200000000001,
+  "coupon_top_max_C": 728.62,
+  "coupon_spread_K": 1.6999999999999318,
+  "carrier_mean_C": 726.9611204866562,
+  "carrier_min_C": 711.2620000000001,
+  "sled_mean_C": 731.9950316698657,
+  "sled_min_C": 715.044,
+  "window_out_min_C": 608.164,
+  "window_out_max_C": 703.5120000000001,
+  "window_in_min_C": 636.1800000000001,
+  "window_in_mean_C": 670.1232692307693,
+  "window_dT_through_K": 21.184167964946596,
+  "tube_bottom_x0_min_C": 731.95,
+  "tube_flat_mean_C": 733.7846351452594
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 58.84180000000002,
+  "coupon_top_mean_C": 58.97612195121954,
+  "coupon_top_min_C": 58.813000000000045,
+  "coupon_top_max_C": 59.73400000000004,
+  "coupon_spread_K": 0.9209999999999923,
+  "carrier_mean_C": 73.20427629513345,
+  "carrier_min_C": 42.801000000000045,
+  "sled_mean_C": 73.16913075815741,
+  "sled_min_C": 36.899,
+  "window_out_min_C": 601.984,
+  "window_out_max_C": 699.014,
+  "window_in_min_C": 621.962,
+  "window_in_mean_C": 656.1043186813188,
+  "window_dT_through_K": 13.08776171929344,
+  "tube_bottom_x0_min_C": 704.1700000000001,
+  "tube_flat_mean_C": 726.5405831182885
+ },
+ "time_within_2K_of_run_end_s": 360.0,
+ "time_within_5K_of_run_end_s": 308.0,
+ "time_within_1K_of_run_end_s": 392.0,
+ "coupon_change_last_60s_K": 0.5149999999999864,
+ "ref": {
+  "name": "tc_s_pre_low",
+  "coupon_center_C": 728.3720000000001
+ },
+ "time_within_2K_of_ref_s": 364.0,
+ "time_within_5K_of_ref_s": 312.0,
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0149415013,
+  "gas_to_carrier": 0.355016763,
+  "gas_to_tube": 0.355985459,
+  "gas_to_sled": -0.631711829
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 633.6,
+  "tail": [
+   "fluid=0 solid=0"
+  ]
+ }
+}

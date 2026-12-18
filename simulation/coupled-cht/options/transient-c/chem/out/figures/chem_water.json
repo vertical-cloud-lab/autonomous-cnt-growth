@@ -1,0 +1,71 @@
+{
+ "title": "Fed as water, 100 ppm reaches the catalyst in about a minute; made from O₂, only 21 ppm does",
+ "tag": "SIMULATED  |  Cantera 3.2 CRECK, tanks in series, PR 89's 1D tube",
+ "size": "full",
+ "name": "chem_water",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/water_center_argon_w100.csv",
+   "what": "water at the catalyst, fed as water: low, central, high wall capacity"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/cat_center_argon_w100_o2.csv",
+   "what": "water at the catalyst, made from O2 (DEC-303)"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/water_center.json",
+   "what": "wall inventory, lag and times to within 10 %"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/o2_water_center.json",
+   "what": "O2 conversion at the four points"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/chem/out/o2_recipe_a.json",
+   "what": "O2 conversion at PR 89's recipe A with the preheat at 750 C"
+  }
+ ],
+ "numbers": {
+  "set_ppm": 100,
+  "water_from_o2_ppm_center": 20.7,
+  "gas_within_10pct_s": 47.1,
+  "water_within_10pct_s": [
+   49.7,
+   54.8,
+   73.1
+  ],
+  "wall_inventory_umol": [
+   0.28,
+   0.86,
+   2.9
+  ],
+  "water_lag_s": [
+   2.5,
+   7.7,
+   26.0
+  ],
+  "from_o2_ppm_by_point": {
+   "center": 20.7,
+   "low flow": 37.9,
+   "high, 725 °C": 8.4,
+   "high, 775 °C": 23.1,
+   "preheat 750 °C": 39.7
+  },
+  "o2_left_ppm_center": 19.9,
+  "co_ppm_center": 20.6
+ },
+ "notes": "Wall capacity: Freundlich 1/n 0.3, 0.45, 0.6 with cold quartz at 0.5, 1, 2 times the steel per area; calibrated on US 5,479,727 Example 3 (7.5 min breakthrough, 12 m of 1/4 in. EP 316L, 950 ppb, 500 sccm). Made from O2: 1 % O2 in Ar at half the water target in the growth gas, CRECK gas-phase chemistry only (no wall catalysis). 'preheat 750 C' is PR 89's recipe A (1,200 sccm) with the preheat at 750 C, today's DEC-303 setting.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

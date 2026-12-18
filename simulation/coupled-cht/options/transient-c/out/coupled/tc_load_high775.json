@@ -1,0 +1,71 @@
+{
+ "name": "tc_load_high775",
+ "mode": "load",
+ "point": "high775",
+ "gas": {
+  "AR": 991.6666666666667,
+  "H2": 708.3333333333333
+ },
+ "windows": 120,
+ "final": {
+  "t_s": 480.0,
+  "coupon_center_C": 752.486,
+  "coupon_top_mean_C": 752.1652195121951,
+  "coupon_top_min_C": 751.16,
+  "coupon_top_max_C": 752.9499999999999,
+  "coupon_spread_K": 1.7899999999999636,
+  "carrier_mean_C": 751.1342229199372,
+  "carrier_min_C": 734.62,
+  "sled_mean_C": 756.1676127639155,
+  "sled_min_C": 738.64,
+  "window_out_min_C": 626.3720000000001,
+  "window_out_max_C": 726.91,
+  "window_in_min_C": 656.6560000000001,
+  "window_in_mean_C": 692.0915109890111,
+  "window_dT_through_K": 22.882080609264335,
+  "tube_bottom_x0_min_C": 756.87,
+  "tube_flat_mean_C": 758.0833507866478
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 62.35860000000001,
+  "coupon_top_mean_C": 62.506697560975624,
+  "coupon_top_min_C": 62.32400000000001,
+  "coupon_top_max_C": 63.346000000000004,
+  "coupon_spread_K": 1.0219999999999914,
+  "carrier_mean_C": 77.99951687598117,
+  "carrier_min_C": 44.80400000000003,
+  "sled_mean_C": 77.92975695777353,
+  "sled_min_C": 38.33000000000004,
+  "window_out_min_C": 619.587,
+  "window_out_max_C": 721.979,
+  "window_in_min_C": 641.0880000000001,
+  "window_in_mean_C": 676.7844945054944,
+  "window_dT_through_K": 14.0693299485323,
+  "tube_bottom_x0_min_C": 725.7520000000001,
+  "tube_flat_mean_C": 750.195568217764
+ },
+ "time_within_2K_of_run_end_s": 344.0,
+ "time_within_5K_of_run_end_s": 296.0,
+ "time_within_1K_of_run_end_s": 380.0,
+ "coupon_change_last_60s_K": 0.37600000000009004,
+ "ref": {
+  "name": "tc_s_pre_high775",
+  "coupon_center_C": 752.5649999999999
+ },
+ "time_within_2K_of_ref_s": 348.0,
+ "time_within_5K_of_ref_s": 296.0,
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0136844295,
+  "gas_to_carrier": 0.383645669,
+  "gas_to_tube": 5.98668502,
+  "gas_to_sled": -0.473026219
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 794.9,
+  "tail": [
+   "fluid=0 solid=0"
+  ]
+ }
+}

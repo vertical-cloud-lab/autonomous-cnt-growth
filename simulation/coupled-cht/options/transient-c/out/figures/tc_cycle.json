@@ -1,0 +1,41 @@
+{
+ "title": "From cold at the center, the coupon settles 40 minutes after the ramp starts; seals stay below 30 °C",
+ "tag": "SIMULATED  |  preCICE (OpenFOAM v2412, CalculiX 2.20); seals: 1D tube model",
+ "size": "full",
+ "name": "tc_cycle",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_heatup_center.csv",
+   "what": "two-way heat-up"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_cool_center.csv",
+   "what": "two-way cool-down"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/tube1d/center.csv",
+   "what": "1D whole tube: end seals"
+  }
+ ],
+ "numbers": {
+  "within_2K_min": 40.33,
+  "coupon_steady_C": 728.26,
+  "below_300C_min": 47.5,
+  "seal_max_C": 29.2,
+  "ramp_C_per_min": 20.0,
+  "ramp_end_min": 36.4,
+  "tau_cool_min": 45.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64f23f9",
+ "checks": "pass"
+}

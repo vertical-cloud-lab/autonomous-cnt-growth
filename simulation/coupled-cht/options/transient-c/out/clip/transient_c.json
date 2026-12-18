@@ -1,0 +1,29 @@
+{
+ "animation": {
+  "run": "tc_load_center",
+  "seconds": 10.0,
+  "frames": 240,
+  "simulated_s": 480.0
+ },
+ "stills": [
+  "tc_stress.png",
+  "tc_switch.png",
+  "tc_full_run_center_w0.png",
+  "tc_cycle.png",
+  "kinetics_link_test.png",
+  "flats_transmission.png",
+  "profile_spread.png"
+ ],
+ "hold_s": 5.0,
+ "fade_s": 0.5,
+ "fps": 24,
+ "duration_s": 46.5,
+ "size": [
+  1920,
+  1080
+ ],
+ "frame_checks": "pass",
+ "youtube": "https://www.youtube.com/watch?v=gx0KFKlokAk",
+ "privacy": "unlisted",
+ "replaces": "AWIqF3vjSi0 and Iwy8y_ToRPw (earlier preliminary cuts without the stress still and the corners' switches; still up, unlisted)"
+}

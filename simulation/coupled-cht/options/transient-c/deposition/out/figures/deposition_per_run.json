@@ -1,0 +1,41 @@
+{
+ "title": "Each run coats the hot tube with up to 27 nm of carbon, its flats up to 6 nm",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, Li 2008 kinetics (upper bound)",
+ "size": "full",
+ "name": "deposition_per_run",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/out/deposition_center.csv",
+   "what": "carbon per run along the tube, center point"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/out/deposition.json",
+   "what": "peaks, flats, the other points"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/deposition.py",
+   "what": "Li 2008 Table 1 kinetics with Li 2007's hydrogen inhibition"
+  }
+ ],
+ "numbers": {
+  "high775_wall_peak_nm_per_run": 39.59,
+  "center_wall_peak_nm_per_run": 26.67,
+  "low_wall_peak_nm_per_run": 25.33,
+  "high725_wall_peak_nm_per_run": 17.53,
+  "center_flats_nm_per_run": 6.39,
+  "center_flats_over_wall_peak": 0.24,
+  "low_factor": 0.1
+ },
+ "notes": "Upper bound: Li 2008's constants as published. BYU's own coating rates on nanotubes (Fagergren 2018) are one tenth of Li 2008 at 800 and 900 C. Flats: the inner face over the slot, from PR 89's 3D map.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

@@ -1,0 +1,46 @@
+{
+ "center": {
+  "Q_sccm": 1500.0,
+  "Tf_C": 750.0,
+  "Tp_C": null,
+  "wall_C_at_coupon": 744.8495604385107,
+  "gas_C_at_coupon": 735.3430655100144,
+  "x_C2H4_ppm_before_coupon": 569840.9866982538,
+  "x_C2H4_ppm_at_outlet": 498391.9753087581,
+  "seconds": 161.2,
+  "csv": "along_center.csv"
+ },
+ "low": {
+  "Q_sccm": 1000.0,
+  "Tf_C": 750.0,
+  "Tp_C": 650.0,
+  "wall_C_at_coupon": 745.7575642003751,
+  "gas_C_at_coupon": 743.7268333272074,
+  "x_C2H4_ppm_before_coupon": 523611.21456104,
+  "x_C2H4_ppm_at_outlet": 436706.1167265159,
+  "seconds": 169.3,
+  "csv": "along_low.csv"
+ },
+ "high725": {
+  "Q_sccm": 1700.0,
+  "Tf_C": 725.0,
+  "Tp_C": null,
+  "wall_C_at_coupon": 719.352004952464,
+  "gas_C_at_coupon": 704.2928999217696,
+  "x_C2H4_ppm_before_coupon": 581179.0477220683,
+  "x_C2H4_ppm_at_outlet": 550417.7173400985,
+  "seconds": 61.9,
+  "csv": "along_high725.csv"
+ },
+ "high775": {
+  "Q_sccm": 1700.0,
+  "Tf_C": 775.0,
+  "Tp_C": null,
+  "wall_C_at_coupon": 769.3068722653089,
+  "gas_C_at_coupon": 754.944264389342,
+  "x_C2H4_ppm_before_coupon": 563359.9829013465,
+  "x_C2H4_ppm_at_outlet": 469233.5452729311,
+  "seconds": 20.5,
+  "csv": "along_high775.csv"
+ }
+}

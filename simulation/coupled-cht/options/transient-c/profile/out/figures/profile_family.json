@@ -1,0 +1,39 @@
+{
+ "title": "A probe on the axis would find the model's ±2 °C zone 70 mm long; MTI states 60 mm",
+ "tag": "SIMULATED  |  1D tube model, gas off, 600 °C; MTI OTF-1200X-S page",
+ "size": "full",
+ "name": "profile_family",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/out/prior_inputs.json",
+   "what": "2 K zones at 600 C and the prior weights"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/family.py",
+   "what": "the profile family"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/prior.py",
+   "what": "how the weights are set"
+  }
+ ],
+ "numbers": {
+  "modeled_zone_2K_mm_600C": 70.00000000000006,
+  "spec_zone_mm": 60,
+  "best_a_mm": 100.0,
+  "best_shape": "cos2",
+  "best_zone_2K_mm": 70.00000000000006
+ },
+ "notes": "Lines: what a bead on the tube's axis reads (the radiative mean of the bore it sees, from the 1D model's wall at 600 C with 50 sccm, gas practically off) for each profile; line width grows with the prior weight from MTI's spec (60 mm within +/-2 C at 600 C). The wall itself reads 10 to 30 mm longer zones (prior_inputs.json, zone_2K_mm_wall).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

@@ -1,0 +1,106 @@
+{
+ "title": "With the furnace unmeasured, the coupon may sit 6 to 21 K below the set point",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "profile_spread",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/out/profile_prior.json",
+   "what": "percentiles over the prior, per point"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/out/spread_runs.csv",
+   "what": "every profile run with its coupon and growth"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/profile/analyze.py",
+   "what": "coupon temperature and growth for each run; Monte Carlo over the prior"
+  }
+ ],
+ "numbers": {
+  "center_offset_p05_p50_p95": [
+   5.5,
+   13.3,
+   21.0
+  ],
+  "low_offset_p05_p50_p95": [
+   4.9,
+   12.5,
+   20.1
+  ],
+  "high725_offset_p05_p50_p95": [
+   5.9,
+   13.7,
+   21.6
+  ],
+  "high775_offset_p05_p50_p95": [
+   5.9,
+   13.8,
+   21.7
+  ],
+  "center_offset_modeled": 12.9,
+  "low_offset_modeled": 12.2,
+  "high725_offset_modeled": 13.4,
+  "high775_offset_modeled": 13.4,
+  "center_H_species_p05_p50_p95": [
+   366,
+   381,
+   399
+  ],
+  "low_H_species_p05_p50_p95": [
+   305,
+   340,
+   362
+  ],
+  "high725_H_species_p05_p50_p95": [
+   328,
+   337,
+   350
+  ],
+  "high775_H_species_p05_p50_p95": [
+   428,
+   450,
+   473
+  ],
+  "center_H_species_modeled": 383,
+  "low_H_species_modeled": 339,
+  "high725_H_species_modeled": 338,
+  "high775_H_species_modeled": 452,
+  "center_H_twin_law_p05_p50_p95": [
+   234,
+   257,
+   311
+  ],
+  "low_H_twin_law_p05_p50_p95": [
+   53,
+   172,
+   304
+  ],
+  "high725_H_twin_law_p05_p50_p95": [
+   205,
+   211,
+   220
+  ],
+  "high775_H_twin_law_p05_p50_p95": [
+   279,
+   315,
+   394
+  ],
+  "center_H_twin_law_modeled": 257,
+  "low_H_twin_law_modeled": 162,
+  "high725_H_twin_law_modeled": 210,
+  "high775_H_twin_law_modeled": 317
+ },
+ "notes": "Coupon: PR 89's 3D-fitted offset at the channel's temperature plus the profile's radiative term (alpha from PR 89's one 3D check). Height: the species link at best-fit constants.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

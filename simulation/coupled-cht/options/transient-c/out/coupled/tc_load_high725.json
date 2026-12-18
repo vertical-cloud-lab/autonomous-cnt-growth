@@ -1,0 +1,71 @@
+{
+ "name": "tc_load_high725",
+ "mode": "load",
+ "point": "high725",
+ "gas": {
+  "AR": 991.6666666666667,
+  "H2": 708.3333333333333
+ },
+ "windows": 120,
+ "final": {
+  "t_s": 480.0,
+  "coupon_center_C": 703.4491999999999,
+  "coupon_top_mean_C": 703.1884195121952,
+  "coupon_top_min_C": 702.335,
+  "coupon_top_max_C": 703.8670000000001,
+  "coupon_spread_K": 1.532000000000039,
+  "carrier_mean_C": 702.3499870486656,
+  "carrier_min_C": 687.629,
+  "sled_mean_C": 707.0543860364683,
+  "sled_min_C": 691.142,
+  "window_out_min_C": 589.633,
+  "window_out_max_C": 679.924,
+  "window_in_min_C": 615.484,
+  "window_in_mean_C": 647.9053406593406,
+  "window_dT_through_K": 19.535625469467163,
+  "tube_bottom_x0_min_C": 706.923,
+  "tube_flat_mean_C": 708.9595664696578
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 55.493600000000015,
+  "coupon_top_mean_C": 55.61505853658538,
+  "coupon_top_min_C": 55.464,
+  "coupon_top_max_C": 56.30400000000003,
+  "coupon_spread_K": 0.8400000000000318,
+  "carrier_mean_C": 68.62791248037679,
+  "carrier_min_C": 40.900000000000034,
+  "sled_mean_C": 68.59999184261038,
+  "sled_min_C": 35.54200000000003,
+  "window_out_min_C": 584.027,
+  "window_out_max_C": 675.844,
+  "window_in_min_C": 602.534,
+  "window_in_mean_C": 635.1212582417583,
+  "window_dT_through_K": 12.122878494922816,
+  "tube_bottom_x0_min_C": 682.395,
+  "tube_flat_mean_C": 702.3843419628737
+ },
+ "time_within_2K_of_run_end_s": 372.0,
+ "time_within_5K_of_run_end_s": 320.0,
+ "time_within_1K_of_run_end_s": 404.0,
+ "coupon_change_last_60s_K": 0.6758999999998423,
+ "ref": {
+  "name": "tc_s_pre_high725",
+  "coupon_center_C": 703.8133
+ },
+ "time_within_2K_of_ref_s": 384.0,
+ "time_within_5K_of_ref_s": 324.0,
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0117786225,
+  "gas_to_carrier": 0.350989806,
+  "gas_to_tube": 5.70026174,
+  "gas_to_sled": -0.411125111
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 634.1,
+  "tail": [
+   "fluid=0 solid=0"
+  ]
+ }
+}
