@@ -72,7 +72,9 @@ set +e
 TWIN_WORKERS="$WORKERS" python -m twin.gpcheck --out "$OUTD/gpcheck.json" 2>&1 | grep -v -E "FutureWarning|warnings.warn"
 rc=${PIPESTATUS[0]}
 set -e
-if [ "$rc" -eq 1 ] && python -m twin.gpcheck accept "$OUTD/gpcheck.json"; then
+# TWIN_CROSS_CPU=1 (exported by the session after the smoke job, twin/orc/BRIEF.md step 2): also accept a node of
+# another CPU model whose only differences are torch's arithmetic; its rows then replay on that CPU model only
+if [ "$rc" -eq 1 ] && python -m twin.gpcheck accept "$OUTD/gpcheck.json" ${TWIN_CROSS_CPU:+--cross-cpu}; then
     rc=0
 fi
 if [ "$rc" -ne 0 ]; then

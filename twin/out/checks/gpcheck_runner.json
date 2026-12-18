@@ -1,0 +1,86 @@
+{
+ "pin": "portable",
+ "problems": [],
+ "env": {
+  "python": "3.14.4",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cpu_vendor": "GenuineIntel",
+  "glibc": "glibc-2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "torch_cpu": "AVX2"
+ },
+ "probe": {
+  "numpy_math": "c12cfd92b28a33fd88c7535b0e817bc96d991ce2c2da7c2bcfcab27ed572a029",
+  "numpy_blas": "50a4dadbb41950650d700f01d8a4d79ff544e663d226d376c4ad6357fb27d2dd",
+  "scipy": "8d80a375ef8c8f73d292d5bd15def4a8031a7ec391a6489b4eb9a7384bf2c619",
+  "torch_math": "aa1315523800c60463355c4b5bb0532ed0c4bbb3c7c9e26ad6d443c21d30ec76",
+  "torch_blas": "c0f21e68aa83acc96d29466a6b76f8b7ab6e5f3f4aa70316db1807d339832533",
+  "gp_fit": "2e683246da6a2bacddafc2a8f70b4ed13093a06381bb4ab1ac932225ef76adc5",
+  "virtual_lab": "f7c5fd469dd9d6b97f47fff5bcc6abadbc4f4955126d173a1b41862921d0769d"
+ },
+ "runs": {
+  "c70_ei_s0_400r": {
+   "run_id": "c70_ei_s0_400r",
+   "identical": true,
+   "ref_sha256": "e5e11d27a7f8aa15f8c4dc043f96d6090949aa5f140bcfe096cf93d5fa4322de",
+   "got_sha256": "e5e11d27a7f8aa15f8c4dc043f96d6090949aa5f140bcfe096cf93d5fa4322de",
+   "first_diff": null,
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "torch_rng_used": false,
+   "secs": 120.57,
+   "exit": 0
+  },
+  "c70_qnipv_s0_400r": {
+   "run_id": "c70_qnipv_s0_400r",
+   "identical": true,
+   "ref_sha256": "749c534a0d9815a03addd38cf849725559f1e49a986cdc70b9ce1f66ac86bd1a",
+   "got_sha256": "749c534a0d9815a03addd38cf849725559f1e49a986cdc70b9ce1f66ac86bd1a",
+   "first_diff": null,
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "torch_rng_used": false,
+   "secs": 107.7,
+   "exit": 0
+  },
+  "c70_ucb_s0_400r": {
+   "run_id": "c70_ucb_s0_400r",
+   "identical": true,
+   "ref_sha256": "c7ea407c70efaa19a00cb843bb82accccacd81c9032f47dc5a3a062edde84b92",
+   "got_sha256": "c7ea407c70efaa19a00cb843bb82accccacd81c9032f47dc5a3a062edde84b92",
+   "first_diff": null,
+   "ref_pin": "portable",
+   "ref_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "got_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "torch_rng_used": false,
+   "secs": 107.73,
+   "exit": 0
+  }
+ },
+ "secs": 130.0,
+ "comparison": {
+  "match": true,
+  "probe": {
+   "numpy_math": true,
+   "numpy_blas": true,
+   "scipy": true,
+   "torch_math": true,
+   "torch_blas": true,
+   "gp_fit": true,
+   "virtual_lab": true
+  },
+  "runs": {
+   "c70_ei_s0_400r": true,
+   "c70_qnipv_s0_400r": true,
+   "c70_ucb_s0_400r": true
+  },
+  "versions_differ": {}
+ },
+ "reference_cpu": "Intel(R) Xeon(R) 6975P-C"
+}

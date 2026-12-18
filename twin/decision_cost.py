@@ -10,7 +10,9 @@ are then two plans (the second one window later), and ``decisions_a_year`` count
 would make (``count_decisions``, the policy's rule replayed on the facility's budgets). Results are keyed
 ``<arm>-w<H>``.
 
-A one-year history of the autonomous cell (``proposed+sobol``, seed 0, child 2's truth) is made once. Each arm is
+A one-year history of the autonomous cell (``proposed+sobol``, seed 0, child 2's truth) is made once
+(``--history-years 10``: a ten-year one, so the sizes reach a decade's data, about 50,000 results, and the decade
+rows' decisions are measured rather than extrapolated past the first year's data). Each arm is
 then handed the first k results and asked for a batch twice: the first call syncs the data and fits the
 hyperparameters (as at a refit, every 20 % of growth for child 4's GP arms); the second, three results later, only
 conditions (the steady state between refits). The CPU seconds of both calls and the arm's peak memory (each arm in
@@ -45,6 +47,11 @@ DEST = OUT / "decision_cost.json"
 SIZES = (300, 1000, 2500)
 
 
+def hist_path(years: float = 1.0) -> Path:
+    """The pickled history of a ``years``-long Sobol campaign (seed 0): the one-year file keeps its old name."""
+    return OUT / "tmp" / f"history_proposed_sobol_s0_{years:g}y.pkl"
+
+
 def make_history(seed: int = 0, years: float = 1.0) -> dict:
     """The facility's history of a one-year Sobol campaign in the autonomous cell, with the budget of every decision."""
     from twin import campaign as TC
@@ -63,8 +70,9 @@ def make_history(seed: int = 0, years: float = 1.0) -> dict:
     s, f = TC.run_one(case="proposed", policy=pol, seed=seed, years=years, truth=T.Truth(seed=seed), score=False)
     d = dict(history=list(f.history), budgets=budgets, ready_day=s.get("ready_day"), years=years, seed=seed,
              n_decisions=len(budgets), n_results=len(f.history), cpu_s=round(time.process_time() - t0, 2))
-    HIST.parent.mkdir(parents=True, exist_ok=True)
-    HIST.write_bytes(pickle.dumps(d))
+    hp = hist_path(years)
+    hp.parent.mkdir(parents=True, exist_ok=True)
+    hp.write_bytes(pickle.dumps(d))
     return d
 
 
@@ -101,13 +109,14 @@ def count_decisions(budgets: list, window_h: float | None = None, plan_runs: int
     return dict(decisions=dec, asks=len(asks), why=why)
 
 
-def measure(arm: str, sizes=SIZES, seed: int = 0, window_h: float | None = None, plan_runs: int = 16) -> dict:
+def measure(arm: str, sizes=SIZES, seed: int = 0, window_h: float | None = None, plan_runs: int = 16,
+            history_years: float = 1.0) -> dict:
     """CPU seconds of a refit decision and a steady decision of ``arm`` at each size k (results in the history);
     with ``window_h``, of a plan of ``plan_runs`` runs and the next window's plan."""
     from twin import policies as P
     from twin import surrogates as S
     from twin.seeding import SeedRecord
-    d = pickle.loads(HIST.read_bytes())
+    d = pickle.loads(hist_path(history_years).read_bytes())
     hist, budgets = d["history"], d["budgets"]
     out = []
     for k in sizes:
@@ -161,15 +170,19 @@ def main(argv=None) -> int:
     ap.add_argument("--plan-runs", type=int, default=16)
     ap.add_argument("--timeout-min", type=float, default=None, help="stop an arm after this many wall minutes")
     ap.add_argument("--part", default=None, help="write decision_cost_<part>.json (parallel runs; sizing merges them)")
+    ap.add_argument("--history-years", type=float, default=1.0,
+                    help="length of the Sobol history the sizes are cut from (10: a decade's data)")
     a = ap.parse_args(argv)
     sizes = tuple(int(x) for x in a.sizes.split(","))
+    hy = float(a.history_years)
     if a.one:                                           # child process: one arm, its result on stdout's last line
-        print("RESULT " + json.dumps(measure(a.one, sizes, window_h=a.window, plan_runs=a.plan_runs)))
+        print("RESULT " + json.dumps(measure(a.one, sizes, window_h=a.window, plan_runs=a.plan_runs,
+                                             history_years=hy)))
         return 0
-    if not HIST.exists():
-        d = make_history()
+    if not hist_path(hy).exists():
+        d = make_history(years=hy)
         print(f"history: {d['n_results']} results, {d['n_decisions']} decisions, {d['cpu_s']} CPU-s", flush=True)
-    d = pickle.loads(HIST.read_bytes())
+    d = pickle.loads(hist_path(hy).read_bytes())
     arms = a.arms.split(",") if a.arms else [x.split("+")[1] for x in B.TWIN_EXACT_GP + B.TWIN_SPARSE]
     global DEST
     if a.part:
@@ -190,6 +203,7 @@ def main(argv=None) -> int:
         while todo and len(procs) < a.workers:
             arm = todo.pop(0)
             extra = ["--window", str(a.window), "--plan-runs", str(a.plan_runs)] if a.window else []
+            extra += ["--history-years", f"{hy:g}"]
             p = subprocess.Popen([sys.executable, "-m", "twin.decision_cost", "--one", arm, "--sizes", a.sizes] + extra,
                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
                                  cwd=str(HERE.parent))
@@ -210,7 +224,7 @@ def main(argv=None) -> int:
                     if not part:
                         res["arms"][key]["error"] = "no size finished"
                     if a.window and part:
-                        hist_d = pickle.loads(HIST.read_bytes())
+                        hist_d = pickle.loads(hist_path(hy).read_bytes())
                         res["arms"][key]["decisions_a_year"] = count_decisions(hist_d["budgets"], a.window,
                                                                                a.plan_runs)
                     DEST.write_text(json.dumps(res, indent=1) + "\n")
