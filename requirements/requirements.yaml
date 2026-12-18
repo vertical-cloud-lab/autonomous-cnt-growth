@@ -901,6 +901,79 @@
     (simulation/integration/xcheck-forest-growth-md/README.md, item 9).
   evidence: null
 
+# ===== option C Raman (issue 84; agent-proposed) =====
+
+- id: REQ-420
+  statement: >-
+    Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm
+    long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma)
+    in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
+  traces_to: [SQ-01, SQ-03, SQ-32, SQ-08]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-420): design/in-situ/raman-c/value.py's POC gate. snr.py gives 27 s in
+    the middle case at 750 C and 0.3 s to 3 h across the published constants (literature/constants.md).
+  standard: null
+  verification: test
+  verified_by: heated-forest POC (design/in-situ/raman-c/README.md, "Proof of concept")
+  result: null
+  result_note: "Model only; cntctl/raman.py's full-spectrum fit gives 5.4 % at 107 s on simulated spectra, against the model's 5 %"
+  evidence: design/in-situ/raman-c/out/value.md
+
+- id: REQ-421
+  statement: >-
+    Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the
+    forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
+  traces_to: [SQ-01, SQ-02, SQ-08, SQ-31]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-420); serves REQ-311's G/D comparison for every forest. snr.py: 0.3 s
+    per point (middle case), a 50-point scan in about 1.3 min.
+  standard: null
+  verification: test
+  verified_by: at-line station commissioning on a forest of known G/D
+  result: null
+  result_note: null
+  evidence: design/in-situ/raman-c/out/value.md
+
+- id: REQ-422
+  statement: >-
+    Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a
+    single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um
+    multimode fiber has about 9 times the etendue the line allows).
+  pass_fail: true
+  traces_to: [SQ-01]
+  enabling: null
+  subsystem: in-situ
+  source: "agent-proposed (issue 84, DEC-423): design/in-situ/raman-c/README.md, 'The laser'"
+  standard: null
+  verification: inspection
+  verified_by: laser data sheet and the head's line-width check at first light
+  result: null
+  result_note: null
+  evidence: design/in-situ/raman-c/params.yaml
+
+- id: REQ-423
+  statement: >-
+    Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused
+    silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the
+    backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
+  pass_fail: true
+  traces_to: [SQ-01, SQ-08]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-421); PR 92's flats; window fouling from
+    simulation/coupled-cht/options/transient-c (5 runs to the trigger for soot at the middle rate)
+  standard: null
+  verification: analysis
+  verified_by: design/in-situ/raman-c/cad/model_raman.py checks
+  result: pass
+  result_note: "model_raman.py: every check passes on option C's model (2026-12-17)"
+  evidence: design/in-situ/raman-c/cad/out/report_raman.md
+
 # ===== mechanical testing (issue 21, PR 29); moved from requirements/requirements.yaml =====
 
 - id: REQ-501

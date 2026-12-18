@@ -26,7 +26,7 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-04 | Window opposite the side viewport (shadow imaging) | **open** | growth and in-situ |
 | IF-05 | Lens working distance through the viewport | fixed in the integration pass (Edmund 62-932, 173 mm) | in-situ |
 | IF-06 | Camera field inside the viewport aperture | pass | in-situ |
-| IF-07 | The cell's single top port | **open**: up to three claimants; the probe now hangs from a KF40 port; infiltration adds up to 155 mg to the balance's load (PR 42) | growth, in-situ, mechanical |
+| IF-07 | The cell's single top port | **open**: up to three claimants; the probe now hangs from a KF40 port; infiltration adds up to 155 mg to the balance's load (PR 42); option C's Raman goes through the backlight-side flat instead (issue 84) | growth, in-situ, mechanical |
 | IF-08 | One room for the layouts | **open**: 7 x 6 m vs 7 x 5 m; the bench needs a slab on grade (PR 42) | facility (safety task) |
 | IF-09 | Growth bench inside both growth enclosures | pass | |
 | IF-10 | Interlock inputs: safety matrix vs control I/O list | fixed in the integration pass | control |
@@ -206,6 +206,15 @@ rated to 80 C, so the hang-down needs a standoff from a 900 C chip.
 the cross's +z port, and option C's growth zone is inside a closed furnace. The probe, the hang-down balance and a
 top-down Raman would work at-line or in a separate station. SQ-05 (growth under load) would need option D, a
 vertical tube with a cold top window. REQ-308's note records this.
+
+**Option C's Raman (issue 84, agent-proposed, DEC-420 to DEC-423):** Raman needs no top port in option C. The
+in-situ head looks through the backlight-side window flat of PR 92 (the flat the 470 nm backlight already uses),
+through a 45° short-pass dichroic in a closed box between the furnace's front face and the backlight, with a line
+focus 75 µm above the coupon. It assumes: the flats stay polished fused silica, 3 mm thick, at |y| 19.5 to 22.5 mm;
+the slot stays 24 × 16 mm at z = −4; the backlight's face stays at y = −195 (the head is 2.55 mm from its housing);
+the lid's latch stays at y ≥ −148 and z ≥ 4 and the catch at z ≤ −12 (the snout fits between them); and a light
+shield closes the camera side's gap from the furnace's rear face to the lens. The at-line probe (C22b) shares the
+spectrometer and laser through a fiber switch. Model and checks: `design/in-situ/raman-c/cad/model_raman.py`.
 
 ### IF-08 The room
 
