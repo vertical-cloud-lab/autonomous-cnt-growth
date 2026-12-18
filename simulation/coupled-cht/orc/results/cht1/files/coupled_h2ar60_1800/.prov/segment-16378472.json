@@ -1,0 +1,64 @@
+{
+ "segment": "16378472",
+ "start_utc": "2026-12-14T18:50:03Z",
+ "start_epoch": 1797274203.8930206,
+ "job": "coupled",
+ "campaign": "cht1",
+ "slurm": {
+  "job_id": "16378472",
+  "job_name": "cht-coupled",
+  "partition": "m12",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m12-2-14"
+ },
+ "node": {
+  "node": "m12-2-14",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 128,
+  "mem_gb": 503.2,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m12,amd,zen3,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "4d12ec2f14938ef3ebf6962055b61bc5c3ad7288",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-14T18:50:04Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python precice/run_coupled.py coupled_h2ar60_1800 --spec '{\"t_end\":1800,\"window\":10,\"n_sub\":10,\"nproc\":6,\"ccx_threads\":2,\"max_it\":8,\"tol_T\":1e-3,\"tol_q\":2e-2,\"rays\":4000,\"solid_level\":\"medium\",\"src\":\"base_h2ar60\"}'"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "cht1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_DEPENDENCY": "afterok:16378467"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-bc1b8f739d9f.txt",
+  "sha256": "bc1b8f739d9f53150598418d5e5a4977b75cb8423fbcf29961dfa9cebe9bd767"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16378472.sh",
+  "bytes": 1539,
+  "sha256": "ab763493825505319f36bbf73ce59300369a9f7a2446b3c2e6c158e01cef8919"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/precice/run_coupled.py",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-14T19:54:59Z",
+ "elapsed_s": 3895.9,
+ "exit_code": 0,
+ "state": "finished",
+ "dropped": [
+  "fluid/processor*: decomposed copies of the reconstructed gas fields"
+ ]
+}

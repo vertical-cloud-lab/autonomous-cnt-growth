@@ -1,0 +1,77 @@
+{
+ "segment": "16378838_22",
+ "start_utc": "2026-12-14T18:49:57Z",
+ "start_epoch": 1797274197.3030584,
+ "job": "sweep",
+ "campaign": "cht1",
+ "slurm": {
+  "job_id": "16378838",
+  "array_job_id": "16378470",
+  "array_task_id": "22",
+  "job_name": "cht-sweep",
+  "partition": "m12",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m12-1-27"
+ },
+ "node": {
+  "node": "m12-1-27",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 128,
+  "mem_gb": 503.2,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m12,amd,zen3,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "4d12ec2f14938ef3ebf6962055b61bc5c3ad7288",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-14T18:49:58Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python cht/case.py ~/cnt_hpc/runs/72-49308360949/cht/work/campaigns/cht1/orc023/orc_spec.json --mesh-from base_byua"
+  },
+  {
+   "utc": "2026-12-14T19:10:53Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python cht/post.py orc023"
+  },
+  {
+   "utc": "2026-12-14T19:10:59Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python chem/loop.py orc023"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "cht1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_DEPENDENCY": "afterok:16378467"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-bc1b8f739d9f.txt",
+  "sha256": "bc1b8f739d9f53150598418d5e5a4977b75cb8423fbcf29961dfa9cebe9bd767"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16378838_22.sh",
+  "bytes": 3442,
+  "sha256": "1011dc16b0b8decf20215df11d2ec2a535772016a2c6b0b1b73dbaec909c22cc"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/cht/case.py",
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/orc/specs/sweep.jsonl",
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/props.py",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-14T19:12:53Z",
+ "elapsed_s": 1376.5,
+ "exit_code": 0,
+ "state": "finished",
+ "dropped": [
+  "time folder 4500: intermediate field, superseded by 5000",
+  "processor* folders: decomposed copies of the reconstructed fields"
+ ]
+}
