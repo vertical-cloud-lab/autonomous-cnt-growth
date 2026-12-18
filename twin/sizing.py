@@ -10,18 +10,20 @@ and the scoring's CPU seconds (one exact-GP fit per report year).
 **The model.**
 
 * *Campaign engine* (``campaign70``): the arm's cumulative seconds against years, from its rows' checkpoints, averaged
-  over seeds; inside the measured range it is interpolated, beyond it extrapolated linearly at the slope of the last
-  measured year. Seven ten-year rows (``scaling``) measure every arm to ten years, so nothing is extrapolated there.
-  These rows record wall seconds only (made before ``cpu_s`` existed), with three to six rows sharing four cores, so
-  they overstate the work by up to about 1.5 times; that is kept as margin.
+  over seeds; inside the measured range it is interpolated; past it, the arm's last measured point is scaled by the
+  ten-year curve of a measured arm of its kind (``C70_REF``: Sobol for the model-free arms, qNIPV for the GP arms).
+  Ten-year rows (``scaling``, seed 0) measure sobol, qnipv and qnipv_cost; grid, ucb, ei and hybrid have one-year
+  rows. The rows made on the AMD runner record wall seconds only (made before ``cpu_s`` existed), with three to six
+  rows sharing four cores, so they overstate the work by up to about 1.5 times; that is kept as margin.
 * *Twin*: per arm, the simulation's cumulative CPU seconds against the simulated day, from every row of the arm
   (seeds averaged at the same day). Beyond the measured day the cost per day is extrapolated as a power of the
   simulated day, fitted to the last half of the measured operating period (after the facility is ready): exponent 0
   is a constant cost a day (exact GP at its caps of 600 fitted and 4,000 conditioned points), 1 a cost a day growing
   with the data (the parts that touch every tested stripe: the recommendation, local candidates, qLogNEI's
   baseline). Exponents are clipped to [0, 2]. The scoring adds one exact-GP fit per report year (measured).
-* *ORC*: the runner's core (AMD EPYC 9V45 under the AVX2 pin) against an ORC core is a planning factor,
-  ``ORC_FACTOR`` = 1.5 (m8's older Xeons and m12's zen3 are slower per core); the smoke job's GP check (112 s here)
+* *ORC*: the runner's core (an Intel Xeon 6975P-C under the portable pin since 2026-12-13; the first rows were made
+  on an AMD EPYC 9V45) against an ORC core is a planning factor, ``ORC_FACTOR`` = 1.5 (m8's older Xeons and m12's
+  zen3 are slower per core); the smoke job's GP check (130 s on the Intel runner, twin/out/checks/gpcheck_runner.json)
   measures it, and ``orc.sh submit`` should be sized with the measured ratio.
 * *GPU*: none. The models are small dense algebra (at most 4,000 conditioned points and 600 fitted, 256 to 1,280
   candidates, 128 Monte Carlo samples), one thread a row; and the replay is bit for bit only under the CPU pin. A

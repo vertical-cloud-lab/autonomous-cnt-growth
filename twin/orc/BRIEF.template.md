@@ -129,6 +129,14 @@ How the hours are estimated (`twin/sizing.py` `twin_estimate`; measured rows in 
 
 {{HOURS_NOTES}}
 
+### The rows the sizes rest on
+
+Every arm the plans run, with the committed rows `twin/sizing.py` takes it from (for the twin, the arm's longest
+rows; for the campaign engine, every row of the arm, averaged at each checkpoint). The rows are in
+`twin/out/bench/runs/`, and each records its seeds, environment, CPU model and code tree.
+
+{{ROWS_TABLE}}
+
 ## Cross-CPU: what replays bit for bit, and where
 
 Under the portable pin, a row replays bit for bit on a machine with the same CPU model as the one that made it

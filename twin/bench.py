@@ -100,6 +100,13 @@ EXPERIMENTS = {
     "smoke_orc": dict(engine="twin", arms=("proposed+sobol", "proposed+qnipv-w24", "proposed+sparse_qnipv-w24",
                                            "conventional+conventional"),
                       seeds=[1], years=120 / 365.25),
+    # calibration rows for the ORC sizing (twin/sizing.py; seed 0, on the runner): exact-GP qNIPV with the daily plan
+    # to 200 days (tiny_twin's row stops at 120), and qNIPV as written, a decision at every ask, to 105 days (the
+    # tier-2 plan twin-gp-asis-1y). With smoke_model's exact-GP UCB to 120 days and the seed-0 one-year rows of the
+    # cheap arms (initial_twin) and of the sparse-GP arms with the daily plan (initial_twin_window), every arm the
+    # ORC plans run has a row measured inside the facility
+    "calib_gp": dict(engine="twin", arms=("proposed+qnipv-w24",), seeds=[0], years=200 / 365.25),
+    "calib_asis": dict(engine="twin", arms=("proposed+qnipv",), seeds=[0], years=105 / 365.25),
     # the full grid: every arm, 16 seeds, ten years; the 1, 2 and 5-year reports come from the same rows
     "full": dict(engine="campaign70", arms=C70_ARMS, seeds=list(range(16)), years=10.0),
     # the twin's decade: the cheap arms and the sparse-GP arms with the window; the exact-GP arms' decade (with the
