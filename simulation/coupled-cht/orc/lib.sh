@@ -10,6 +10,11 @@ export WORK="$RUN_DIR/work"
 export CAMPAIGN=${CAMPAIGN:-cht1}
 export SHARED="$HOME/cnt_hpc/shared"
 export CHT_RUNNER=apptainer
+# Apptainer is a module on ORC, not on the PATH of a login shell or a job (found 2026-12-14, apptainer 1.4.5);
+# env_lock records its version and the module list
+if ! command -v apptainer > /dev/null 2>&1; then
+    set +u; module load apptainer > /dev/null 2>&1 || true; set -u
+fi
 export CHT_SIF=${CHT_SIF:-$SHARED/cht.sif}
 export CHT_RUNS="$WORK/campaigns/$CAMPAIGN"     # one folder per case: run 11's pack.py treats each as a run
 export PY=${PY:-$SHARED/venv-cht/bin/python}
