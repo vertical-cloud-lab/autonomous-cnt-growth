@@ -56,6 +56,8 @@ fit, and every open question for Rob and Brian.
 | `design/` | One folder per subsystem (`growth`, `in-situ`, `mechanical`, `robotics`, `safety`) with its CAD model, checks, BOM and review; `integrated/` holds the interface check and the animated assembly |
 | `control/` | Instrument control (`cntctl`): recipes, operating envelope, supervisor, simulated devices, interlock check |
 | `simulation/` | Growth-kinetics model, reactor hand calculations, supercomputer job scripts |
+| `twin/` | The lab's digital twin (issue 72): facility, truth models, policies, economics and the autonomous-versus-conventional comparison; start at [`twin/INTERFACES.md`](twin/INTERFACES.md) |
+| `media/` | The narrated status videos (scripts, sources, fact-checks) and their figures and clips |
 | `bom/` | `rollup.py` rolls the subsystem BOMs into `bom.csv` and `cost.md` (per module, per driving question, MRI scenarios) |
 | `facility/`, `vendors/` | Facility requirements; vendor landscape and quote drafts |
 | `docs/overview.md`, `docs/interfaces.md` | The instrument at a glance; the interfaces between subsystems |
