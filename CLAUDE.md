@@ -11,8 +11,9 @@ internal Kuali routing deadline comes earlier; see the debrief's [`actions.md`](
 Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
 it is the founding discussion, with every uncertain word flagged.
 For where the design stands, read [`docs/overview.md`](docs/overview.md) (the integrated concept
-after the issue 9 kickoff, with the open questions for Rob and Brian) and
-[`docs/interfaces.md`](docs/interfaces.md) (what each subsystem assumes about the others, IF-01 to IF-17).
+as of the 2026-12-18 integration, with the open questions for Rob and Brian; option C, a hot-wall tube, is
+the proposed reactor baseline, DEC-340 and DEC-390, while DEC-301's cold-wall cell stays open) and
+[`docs/interfaces.md`](docs/interfaces.md) (what each subsystem assumes about the others, IF-01 to IF-25).
 
 **National priorities.** The FY2028 R&D priorities memo (OSTP/OMB M-26-16, in
 [`reference/policy/`](reference/policy/README.md)) is linked from NSF's MRI page. Its "Integration of AI

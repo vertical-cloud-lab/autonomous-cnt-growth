@@ -2,12 +2,36 @@
 # The instrument at a glance
 
 Where the autonomous CNT growth instrument stands after the kickoff's ten tasks were merged (issue 9,
-2026-12-09), the eleven fidelity runs were integrated (PR 38, 2026-12-10) and the 18 reconstruction runs
-were integrated (PR 40, 2026-12-11), and the ten analyses of the simulation wave were integrated (PR 42,
-2026-12-11; [section 3a](#3a-analyses)). Everything here is a concept: nothing is built, ordered or approved, most numbers are
-agent-proposed, and every image is a render, not a photo. The records behind it are
+2026-12-09), the eleven fidelity runs were integrated (PR 38, 2026-12-10), the 18 reconstruction runs
+were integrated (PR 40, 2026-12-11), the ten analyses of the simulation wave were integrated (PR 42,
+2026-12-11; [section 3a](#3a-analyses)), and the open pull requests were merged into one on 2026-12-18:
+the narrated-status decisions and the v4 fixes (PR 70), the digital twin (issue 72), the coupled heat-flow
+results from ORC (PR 83, PR 100) and issue 84's reactor options (PR 87 to PR 101). Everything here is a
+concept: nothing is built, ordered or approved, most numbers are agent-proposed, and every image is a
+render, not a photo. The records behind it are
 [`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
 [`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
+
+**The design as of 2026-12-18.** Each item is a proposal unless a person's decision is named:
+
+- **Reactor: option C is the proposed baseline** (DEC-340, agent-proposed). One 50 mm quartz tube runs
+  through two MTI OTF-1200X-S furnaces (preheat and growth). The camera images the forest through a
+  polished flat window fused into each side of the round tube at the growth zone (DEC-390, which replaces
+  DEC-340's square window section). The robot loads the tube through a load lock with magnetic transfer
+  arms. First runs start with the preheat off (DEC-341). Option B, today's cell heated from both sides, is
+  the challenger, and POC-301's stage C decides between them. DEC-301's cold-wall hybrid stays open for
+  Rob and Sterling. Until they decide, the BOM keeps the cell's lines and carries option C's and option B's
+  reactor parts at qty 0; the gas train's ends and the water line that issue 84 designed for option C (GE
+  and GW lines) are already in it. The animated assembly, most renders and the growth model in section 3
+  still show the cell. Details are in the [last section](#added-by-issue-84s-child-1-hot-wall-versus-cold-wall-2026-12-15)
+  and [`design/growth/options/`](../design/growth/options/README.md).
+- **Robot: a mobile base** (DEC-711, Sterling, 2026-12-12): a UR12e-1300 on a MiR250 with an
+  auto-charging parking spot.
+- **At-line testing: the custom indenter**, loaded by the robot (DEC-524, Sterling, 2026-12-12). The KLA
+  G200X stays at qty 0 as a priced comparison.
+- **Raman: at-line after growth for every forest** (DEC-420, agent-proposed). The spectrometer, laser
+  and probe (C22, C22a, C22b) are in the baseline. The in-situ head is drawn into option C, and its optics
+  are bought only if a heated-forest test reads G/D to ±10 % in 60 s or less.
 
 **Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=UNrAEQ3AlH4), or
 [`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
@@ -66,16 +90,17 @@ merges or drops each one ([`requirements/questions.yaml`](../requirements/questi
 
 | Subsystem | Concept | Render | Parts, low to high |
 |---|---|---|---|
-| **Growth** ([`design/growth/`](../design/growth/README.md)) | Hybrid reactor: a tube furnace preheats the gas in a 1 in. quartz tube that ends 10 mm upstream of the substrate, which sits on its own heater in a water-cooled 4.5 in. CF six-way cross (the cold-wall cell). Five mass flow controllers (C2H4, H2, Ar, He, 1 % O2 in Ar, the last burned with H2 to make water), a run/vent valve, a dry pump for purges and leak checks, a side viewport, a top port, and a gate valve for robot loading | ![growth](../design/growth/cad/img/overview.png) | $38,131 to $56,239 |
-| **In-situ characterization** ([`design/in-situ/`](../design/in-situ/options.md)) | Side-view telecentric shadow imaging (forest height in a 14 x 11 mm field at up to 53 frames per second); in-situ mass (C20) is the distinctive option, decided by POC-IS-02; Raman (C22) is an option | ![in-situ](../design/in-situ/cad/out/coldwall_closeup.png) | $4,821 to $5,766 |
-| **Mechanical testing** ([`design/mechanical/`](../design/mechanical/README.md)) | An in-situ probe through a port, loading the forest in the growth gas, and a custom at-line indentation station (1 N load cell, piezo, laser displacement sensor, camera) with a four-point bend fixture for forests on foil | ![mechanical](../design/mechanical/cad/out/atline_station.png) | $18,574 to $27,636 |
-| **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $128,330 to $211,347 |
-| **Control and data** ([`control/`](../control/README.md)) | `cntctl`: recipes as data, an operating envelope a person approves, a supervisor with fault codes, simulated devices so the whole workflow runs on the runner, one run record per run, an exhaustively checked interlock chain | ![control](../control/viz/out/baseline-still.png) | $1,035 to $2,475 |
-| **Safety and facility** ([`design/safety/`](../design/safety/README.md), [`facility/`](../facility/requirements.md)) | Exhausted gas cabinet with restrictive flow orifices, flammable inventory under 200 cu ft, gas detection, a hard-wired safety controller that trips everything, ventilated enclosure | ![safety](../design/safety/out/cad/safety_layout_still.png) | $23,526 to $51,330 |
+| **Growth** ([`design/growth/`](../design/growth/README.md)) | **Proposed baseline: option C** (DEC-340, DEC-390): a hot-wall 50 mm quartz tube through two MTI furnaces, flat windows fused into its sides, a load lock and magnetic transfer arms ([`design/growth/options/`](../design/growth/options/README.md)). **Modeled and priced here: today's cell** (DEC-301, open), a hybrid reactor: a tube furnace preheats the gas in a 1 in. quartz tube that ends 10 mm upstream of the substrate, which sits on its own heater in a water-cooled 4.5 in. CF six-way cross (the cold-wall cell). Five mass flow controllers (C2H4, H2, Ar, He, 1 % O2 in Ar, the last burned with H2 to make water), a run/vent valve, a dry pump for purges and leak checks, a side viewport, a top port, and a gate valve for robot loading | ![growth](../design/growth/cad/img/overview.png) | $62,876 to $80,624 |
+| **In-situ characterization** ([`design/in-situ/`](../design/in-situ/options.md)) | Side-view telecentric shadow imaging (forest height in a 14 x 11 mm field at up to 53 frames per second); in-situ mass (C20) is the distinctive option, decided by POC-IS-02; Raman after growth at a station beside option C's load lock (C22, C22a, C22b; DEC-420, agent-proposed), with an in-situ head designed in | ![in-situ](../design/in-situ/cad/out/coldwall_closeup.png) | $55,753 to $94,009 |
+| **Mechanical testing** ([`design/mechanical/`](../design/mechanical/README.md)) | An in-situ probe through a port, loading the forest in the growth gas, and a custom at-line indentation station (1 N load cell, piezo, laser displacement sensor, camera) with a four-point bend fixture for forests on foil | ![mechanical](../design/mechanical/cad/out/atline_station.png) | $20,589 to $27,492 |
+| **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $135,735 to $217,347 |
+| **Control and data** ([`control/`](../control/README.md)) | `cntctl`: recipes as data, an operating envelope a person approves, a supervisor with fault codes, simulated devices so the whole workflow runs on the runner, one run record per run, an exhaustively checked interlock chain | ![control](../control/viz/out/baseline-still.png) | $2,442 to $2,522 |
+| **Safety and facility** ([`design/safety/`](../design/safety/README.md), [`facility/`](../facility/requirements.md)) | Exhausted gas cabinet with restrictive flow orifices, flammable inventory under 200 cu ft, gas detection, a hard-wired safety controller that trips everything, ventilated enclosure | ![safety](../design/safety/out/cad/safety_layout_still.png) | $29,742 to $44,553 |
 | **Simulation** ([`simulation/`](../simulation/plan.md)) | A growth-kinetics model with catalyst termination fitted to 25 published height curves, used to size the in-situ sensor and to test the closed loop; since PR 42, ten analyses (heat, flow, gas chemistry, structure, power, forest mechanics, infiltration, reactive MD, mesoscale, and a library of published data to check them against), summarized in [section 3a](#3a-analyses) | ![simulation](../simulation/growth-kinetics/out/closed_loop.png) | none (compute) |
 
-The robotics line is 58 % of the parts total (high end), almost all of it the MC250 package (a quote
-placeholder). NSF 27-500 excludes general-purpose equipment (II.A.2), so the arm, the base and the
+Parts are from the roll-up of 2026-12-18 ([`bom/cost.md`](../bom/cost.md)), which also has the metrology,
+electronics, fab, tools, lab-layout and substrate BOMs. The robotics line is 38 % of the parts total (high
+end), almost all of it the MC250 package (a quote placeholder). NSF 27-500 excludes general-purpose equipment (II.A.2), so the arm, the base and the
 computers need a reason tied to a measurement, such as moving a forest between growth, in-situ and
 test stations without a person touching it ([`proposal/solicitation.md`](../proposal/solicitation.md)).
 The vendor survey and the quote drafts are in [`vendors/`](../vendors/) and
@@ -124,26 +149,32 @@ and BYU's current recipe (649 sccm) already meets REQ-302's 1 s. They are folded
 
 ## 4. Cost and the MRI request
 
-From [`bom/cost.md`](../bom/cost.md) (generated by [`bom/rollup.py`](../bom/rollup.py) from the six
+From [`bom/cost.md`](../bom/cost.md) (generated by [`bom/rollup.py`](../bom/rollup.py) from the 13
 subsystem BOMs, after removing parts two BOMs both counted):
 
-- **Baseline parts: $246,472 to $367,625** (319 lines with qty > 0, 33 vendors; 2026-12-10, after the
-  fidelity runs replaced generic lines with exact part numbers). By price basis, 48 % of the high total
-  is quote placeholders, 25 % estimates, 23 % fetched list prices and 5 % search snippets.
+- **Baseline parts: $358,974 to $570,662** (522 lines with qty > 0, 51 vendors; rolled up on 2026-12-18,
+  after the integration). By price basis, 41 % of the high total is quote placeholders, 31 % estimates,
+  22 % fetched list prices, 4 % search snippets and 2 % agent-sourced prices.
 - **MRI request** (parts, plus development personnel at placeholder rates, other direct costs, and
   indirect costs at 51.5 % on personnel less tuition; parts treated as fabricated equipment):
 
 | Scenario | Parts | Request |
 |---|---|---|
-| Baseline | $246,472 to $367,625 | $723,097 to $1,029,612 |
-| Science case: adds in-situ mass (C20) | $258,472 to $412,625 | $735,097 to $1,074,612 |
-| Science case plus in-situ Raman (C22) | $273,472 to $447,625 | $750,097 to $1,109,612 |
-| Commercial indenter route (adds C20, C22 and M90) | $458,472 to $902,625 | $935,097 to $1,564,612 |
+| Baseline | $358,974 to $570,662 | $835,599 to $1,232,650 |
+| Science case: adds in-situ mass (C20) | $370,974 to $615,662 | $847,599 to $1,277,650 |
+| Science case plus in-situ Raman (C22) | $385,974 to $650,662 | $862,599 to $1,312,650 |
+| Commercial indenter route (adds C20, C22 and M90) | $570,974 to $1,105,662 | $1,047,599 to $1,767,650 |
+| Science case plus the catalyst evaporator (SB lines) | $507,698 to $797,036 | $984,323 to $1,459,024 |
+
+Since PR 94, C22 (the spectrometer) is in the baseline for the at-line Raman station, but
+[`bom/budget.yaml`](../bom/budget.yaml) still adds it in the two scenarios that name it, so those count it
+twice ($15,000 to $35,000). What the Raman scenario should add is for Rob.
 
 NSF 27-500 allows $100,000 to $4,000,000; above $1.4 million the proposal must also show regional or
-national impact and concrete plans for outside users. Every scenario but the commercial indenter stays
-under that line. The personnel rates are placeholders, not BYU's; SPO sets the rates and the base, and
-Rob decides the request. Voluntary committed cost sharing is prohibited.
+national impact and concrete plans for outside users. The baseline, science-case and Raman scenarios stay
+under that line at the high end; the commercial indenter route and the catalyst evaporator straddle it.
+The personnel rates are placeholders, not BYU's; SPO sets the rates and the base, and Rob decides the
+request. Voluntary committed cost sharing is prohibited.
 
 ## 5. Schedule
 
@@ -509,7 +540,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 
 ### Design choices
 
-17. Hot-wall tube or cold-wall stage (DEC-301 proposes a hybrid, but the in-situ probe was drawn for a hot-wall tube's end cap), and would you trade some temperature uniformity for a viewing slot? **Rob.** Sources: [`design/mechanical/README.md:292`](../design/mechanical/README.md), [`decisions/decisions.csv:14`](../decisions/decisions.csv), [`design/in-situ/options.md:365`](../design/in-situ/options.md)
+17. Hot-wall tube or cold-wall stage (DEC-301 proposes a hybrid, but the in-situ probe was drawn for a hot-wall tube's end cap), and would you trade some temperature uniformity for a viewing slot? **Rob.** *Updated by issue 84: DEC-340 proposes option C, a hot-wall tube, as the baseline, with flat windows fused into the tube instead of a slot (DEC-390); see the last section.* Sources: [`design/mechanical/README.md:292`](../design/mechanical/README.md), [`decisions/decisions.csv:14`](../decisions/decisions.csv), [`design/in-situ/options.md:365`](../design/in-situ/options.md)
 18. Would you accept a used or demonstration commercial CVD core, or should the hot zone be custom from the start? **Rob.** Source: [`vendors/landscape.md:437`](../vendors/landscape.md)
 19. Does low-pressure growth matter for any question, or can the two option lines (G45 at $1,200 to $2,500) stay at qty 0 and the probe stay near-atmospheric only? **Rob.** Sources: [`design/growth/README.md:248`](../design/growth/README.md), [`bom/cost.md:52`](../bom/cost.md), [`design/mechanical/README.md:300`](../design/mechanical/README.md)
 20. What substrate size and how many per run (growth assumes 20 x 20 mm coupons, robotics 25 mm squares on a 60 x 30 mm carrier), and can a quartz carrier go into the hot zone (this decides interface IF-01)? **Rob.** Sources: [`design/growth/README.md:247`](../design/growth/README.md), [`design/robotics/README.md:243`](../design/robotics/README.md), [`docs/interfaces.md:82`](../docs/interfaces.md)
@@ -730,7 +761,8 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   pretty tricky compared to hot wall furnaces") and the cold- versus hot-wall study lead to a proposal, worked up
   to the depth of today's cell in [`design/growth/options/`](../design/growth/options/README.md):
   - **Option C, proposed baseline:** a hot-wall tube through two MTI furnaces (preheat and growth). The camera
-    looks through two slots, and the robot loads through a load lock with magnetic transfer arms.
+    looks through two slots (the tube-section study below replaces the square window section with flat windows
+    fused into the round tube, DEC-390), and the robot loads through a load lock with magnetic transfer arms.
   - **Option B, challenger:** today's cell heated from both sides.
 
   The coupled heat-flow model ([`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md);
@@ -740,3 +772,30 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   its decision rule. This updates question 17. **Rob and Sterling:** DEC-301 or DEC-340. **Rob:** the five
   questions about his group's cold-wall systems in
   [`outreach/rob-cold-wall-reply.md`](../outreach/rob-cold-wall-reply.md) (a draft for Sterling to send).
+
+### Added by issue 84's later runs on option C (2026-12-16 to 2026-12-18)
+
+All simulated or designed by agents; every decision below is agent-proposed and waits for Rob and Sterling.
+
+- **The gas train's ends** ([`design/growth/gas-ends/`](../design/growth/gas-ends/README.md); DEC-370 to
+  DEC-372): a trap, a check valve, a flashback arrestor and an oil bubbler on the exhaust, two 0.5 psig
+  reliefs, a pressure transmitter and a hard-wired pressure switch (F10, F23, F24), and a saturator water line
+  checked by the hygrometer (F25). These lines are in the baseline BOM.
+- **The operating window** ([`simulation/coupled-cht/options/sweep-c/`](../simulation/coupled-cht/options/sweep-c/README.md);
+  DEC-341): ethylene breakdown, not heat transfer, sets it: preheat off or at most 650 C, growth furnace 725 to
+  775 C, 1,000 to 1,700 sccm at recipe A's ratio.
+- **The preheat geometry** ([`simulation/coupled-cht/options/geometry-c/`](../simulation/coupled-cht/options/geometry-c/README.md);
+  DEC-380): no bore, length or set point predicts a taller forest than the preheat off; a 10 mm quartz insert is
+  offered as a qty-0 experiment kit.
+- **The tube section** ([`design/growth/options/tube-section/`](../design/growth/options/tube-section/README.md);
+  DEC-390): flat windows fused into the round tube, for an undistorted side view.
+- **Over time** ([`simulation/coupled-cht/options/transient-c/`](../simulation/coupled-cht/options/transient-c/README.md)):
+  heat-up, a cold carrier's load, the gas switch, the cool-down and the unload.
+- **Raman** ([`design/in-situ/raman-c/`](../design/in-situ/raman-c/README.md); DEC-420): at-line after growth for
+  every forest, with the in-situ head designed in and its optics bought only if a heated-forest test passes.
+- **On ORC** ([`simulation/coupled-cht/options/orc-session-2026-12-18.md`](../simulation/coupled-cht/options/orc-session-2026-12-18.md)):
+  the steady grid came back whole. The transients (part D) were still running when that session ended. A later
+  session fetches them into
+  [`simulation/coupled-cht/options/transient-c/orc/results/transc1/`](../simulation/coupled-cht/options/transient-c/orc/results/transc1/README.md),
+  following that note's "What a later fetch session needs" and the brief's steps 4 to 8
+  ([`transient-c/orc/BRIEF.md`](../simulation/coupled-cht/options/transient-c/orc/BRIEF.md)).
