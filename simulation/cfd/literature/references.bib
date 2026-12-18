@@ -1,0 +1,831 @@
+% References for simulation run 2 (reactor CFD), manual literature pass of 2026-12-11.
+% Metadata from Crossref (api.crossref.org/works/<doi>/transform/application/x-bibtex), checked by hand.
+% `access` says how the text was read: oa, byu-network or abstract-only (see sources.md).
+% Entries without a DOI (vendor page, MIT thesis) say so in `note`; every journal article has its DOI.
+
+% ---------------------------------------------------------------------------------------------
+% Item 1: MTI furnace profile
+% ---------------------------------------------------------------------------------------------
+
+@misc{MTI_OTF1200XS,
+  author = {{MTI Corporation}},
+  title  = {{OTF-1200X-S} compact split tube furnace: product page and "{OTF-1200X-S} Temp. Distribution" chart},
+  year   = {2024},
+  url    = {https://mtixtl.com/products/otf-1200x-s},
+  note   = {No DOI (vendor page). Chart image: https://cdn.shopify.com/s/files/1/0638/4664/6008/files/Temp._Distribution_OTF-1200X-S.jpg?v=1706135241 (version stamp 1706135241 = 2024-01-24 UTC). Fetched 2026-12-11; digitized in mti_profile_digitized.csv},
+  access = {oa}
+}
+
+% ---------------------------------------------------------------------------------------------
+% Item 2: decoupled preheat of the precursor gas
+% ---------------------------------------------------------------------------------------------
+
+@article{Meshot2009,
+  author  = {Meshot, Eric R. and Plata, Desir{\'e}e L. and Tawfick, Sameh and Zhang, Yongyi and Verploegen, Eric A. and Hart, A. John},
+  title   = {Engineering Vertically Aligned Carbon Nanotube Growth by Decoupled Thermal Treatment of Precursor and Catalyst},
+  journal = {ACS Nano},
+  volume  = {3},
+  number  = {9},
+  pages   = {2477--2486},
+  year    = {2009},
+  doi     = {10.1021/nn900446a},
+  access  = {abstract-only as published (ACS showed a Cloudflare checkbox through the BYU route); the same work is read in full in MeshotThesis2012 Ch. 5}
+}
+
+@phdthesis{PlataThesis2009,
+  author = {Plata, Desir{\'e}e L.},
+  title  = {Carbon nanotube synthesis and detection: limiting the environmental impact of novel technologies},
+  school = {Massachusetts Institute of Technology and Woods Hole Oceanographic Institution},
+  year   = {2009},
+  doi    = {10.1575/1912/2970},
+  note   = {Also MIT DSpace hdl 1721.1/53118 (read there, PDF via the DSpace server API; the WHOI copy showed a captcha)},
+  access = {oa}
+}
+
+@article{Plata2009EST,
+  author  = {Plata, Desir{\'e}e L. and Hart, A. John and Reddy, Christopher M. and Gschwend, Philip M.},
+  title   = {Early Evaluation of Potential Environmental Impacts of Carbon Nanotube Synthesis by Chemical Vapor Deposition},
+  journal = {Environmental Science \& Technology},
+  volume  = {43},
+  number  = {21},
+  pages   = {8367--8373},
+  year    = {2009},
+  doi     = {10.1021/es901626p},
+  access  = {abstract-only (published version); thesis Ch. 4 version read in full (PlataThesis2009)}
+}
+
+@article{Plata2010,
+  author  = {Plata, Desir{\'e}e L. and Meshot, Eric R. and Reddy, Christopher M. and Hart, A. John and Gschwend, Philip M.},
+  title   = {Multiple Alkynes React with Ethylene To Enhance Carbon Nanotube Synthesis, Suggesting a Polymerization-like Formation Mechanism},
+  journal = {ACS Nano},
+  volume  = {4},
+  number  = {12},
+  pages   = {7185--7192},
+  year    = {2010},
+  doi     = {10.1021/nn101842g},
+  access  = {abstract-only (thesis Ch. 5 pre-publication version is oa in PlataThesis2009)}
+}
+
+@article{vanLaake2007,
+  author  = {van Laake, Lucas and Hart, Anastasios John and Slocum, Alexander H.},
+  title   = {Suspended heated silicon platform for rapid thermal control of surface reactions with application to carbon nanotube synthesis},
+  journal = {Review of Scientific Instruments},
+  volume  = {78},
+  number  = {8},
+  pages   = {083901},
+  year    = {2007},
+  doi     = {10.1063/1.2760936},
+  access  = {abstract-only}
+}
+
+@phdthesis{NessimThesis2009,
+  author = {Nessim, Gilbert Daniel},
+  title  = {Carbon nanotube synthesis for integrated circuit interconnects},
+  school = {Massachusetts Institute of Technology, Department of Materials Science and Engineering},
+  year   = {2009},
+  url    = {https://dspace.mit.edu/handle/1721.1/53249},
+  note   = {No DOI found (OpenAlex, Crossref); MIT DSpace hdl 1721.1/53249, PDF read via the DSpace server API. Chapters 8 and 9 are the work published as Nessim2009 and Nessim2011},
+  access = {oa}
+}
+
+@article{Nessim2008,
+  author  = {Nessim, Gilbert D. and Hart, A. John and Kim, Jin S. and Acquaviva, Donatello and Oh, Jihun and Morgan, Caitlin D. and Seita, Matteo and Leib, Jeffrey S. and Thompson, Carl V.},
+  title   = {Tuning of Vertically-Aligned Carbon Nanotube Diameter and Areal Density through Catalyst Pre-Treatment},
+  journal = {Nano Letters},
+  volume  = {8},
+  number  = {11},
+  pages   = {3587--3593},
+  year    = {2008},
+  doi     = {10.1021/nl801437c},
+  access  = {abstract-only (setup verified in NessimThesis2009 Ch. 5-6)}
+}
+
+@article{Nessim2009,
+  author  = {Nessim, Gilbert D. and Seita, Matteo and O'Brien, Kevin P. and Hart, A. John and Bonaparte, Ryan K. and Mitchell, Robert R. and Thompson, Carl V.},
+  title   = {Low Temperature Synthesis of Vertically Aligned Carbon Nanotubes with Electrical Contact to Metallic Substrates Enabled by Thermal Decomposition of the Carbon Feedstock},
+  journal = {Nano Letters},
+  volume  = {9},
+  number  = {10},
+  pages   = {3398--3405},
+  year    = {2009},
+  doi     = {10.1021/nl900675d},
+  access  = {abstract-only (same experiments read in full in NessimThesis2009 Ch. 8)}
+}
+
+@article{Nessim2011,
+  author  = {Nessim, Gilbert D. and Seita, Matteo and Plata, Desir{\'e}e L. and O'Brien, Kevin P. and Hart, A. John and Meshot, Eric R. and Reddy, Christopher M. and Gschwend, Philip M. and Thompson, Carl V.},
+  title   = {Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature},
+  journal = {Carbon},
+  volume  = {49},
+  number  = {3},
+  pages   = {804--810},
+  year    = {2011},
+  doi     = {10.1016/j.carbon.2010.10.018},
+  access  = {abstract-only (no abstract in OpenAlex or Semantic Scholar; same GC/MS work read in NessimThesis2009 Ch. 9)}
+}
+
+@article{Lee2019JPCC,
+  author  = {Lee, Jaegeun and Abdulhafez, Moataz and Bedewy, Mostafa},
+  title   = {Decoupling Catalyst Dewetting, Gas Decomposition, and Surface Reactions in Carbon Nanotube Forest Growth Reveals Dependence of Density on Nucleation Temperature},
+  journal = {The Journal of Physical Chemistry C},
+  volume  = {123},
+  number  = {47},
+  pages   = {28726--28738},
+  year    = {2019},
+  doi     = {10.1021/acs.jpcc.9b07894},
+  note    = {Accepted manuscript read at NSF PAR https://par.nsf.gov/servlets/purl/10188081},
+  access  = {oa}
+}
+
+@article{NajafTomaraei2025,
+  author  = {Najaf Tomaraei, Golnaz and Abdulhafez, Moataz and Ghosh, Soumalya and Lee, Jaegeun and Bedewy, Mostafa},
+  title   = {Improving Geometric Uniformity in Dynamic Chemical Vapor Deposition of Carbon Nanotube Forests},
+  journal = {Industrial \& Engineering Chemistry Research},
+  volume  = {64},
+  number  = {23},
+  pages   = {11327--11339},
+  year    = {2025},
+  doi     = {10.1021/acs.iecr.4c03787},
+  note    = {CC-BY 4.0; read via Europe PMC full-text XML (PMC12164265)},
+  access  = {oa}
+}
+
+@article{Oliver2013,
+  author  = {Oliver, C. Ryan and Westrick, William and Koehler, Jeremy and Brieland-Shoultz, Anna and Anagnostopoulos-Politis, Ilias and Cruz-Gonzalez, Tizoc and Hart, A. John},
+  title   = {Robofurnace: A semi-automated laboratory chemical vapor deposition system for high-throughput nanomaterial synthesis and process discovery},
+  journal = {Review of Scientific Instruments},
+  volume  = {84},
+  number  = {11},
+  pages   = {115105},
+  year    = {2013},
+  doi     = {10.1063/1.4826275},
+  note    = {PMC3838427},
+  access  = {oa}
+}
+
+@article{SugimeNoda2012,
+  author  = {Sugime, Hisashi and Noda, Suguru},
+  title   = {Cold-gas chemical vapor deposition to identify the key precursor for rapidly growing vertically-aligned single-wall and few-wall carbon nanotubes from pyrolyzed ethanol},
+  journal = {Carbon},
+  volume  = {50},
+  number  = {8},
+  pages   = {2953--2960},
+  year    = {2012},
+  doi     = {10.1016/j.carbon.2012.02.065},
+  access  = {abstract-only (metadata only; no abstract in OpenAlex or Semantic Scholar)}
+}
+
+@article{LeeCJ2001,
+  author  = {Lee, Cheol Jin and Son, Kwon Hee and Park, Jeunghee and Yoo, Jae Eun and Huh, Yoon and Lee, Jeong Yong},
+  title   = {Low temperature growth of vertically aligned carbon nanotubes by thermal chemical vapor deposition},
+  journal = {Chemical Physics Letters},
+  volume  = {338},
+  number  = {2-3},
+  pages   = {113--117},
+  year    = {2001},
+  doi     = {10.1016/s0009-2614(00)01378-6},
+  access  = {abstract-only (metadata only; cited as a preheater precedent in Lee2019JPCC Table)}
+}
+
+@phdthesis{MeshotThesis2012,
+  author = {Meshot, Eric R.},
+  title  = {Dynamics and Limiting Mechanisms of Self-Aligned Carbon Nanotube Growth},
+  school = {University of Michigan},
+  year   = {2012},
+  url    = {https://hdl.handle.net/2027.42/91427},
+  note   = {No DOI found (OpenAlex W164859205). Ch. 5 reprints the Meshot2009 work with permission. PDF downloaded from Deep Blue through the BYU route (sources.md)},
+  access = {oa}
+}
+
+@phdthesis{LiThesis2016,
+  author = {Li, Jinjing},
+  title  = {Repeatable High-Yield Carbon Nanotube Growth by Moisture-Controlled Decoupled Chemical Vapor Deposition},
+  school = {University of Michigan},
+  year   = {2016},
+  url    = {https://hdl.handle.net/2027.42/120663},
+  note   = {No DOI found (OpenAlex W2606737008). PDF downloaded from Deep Blue through the BYU route},
+  access = {oa}
+}
+
+% ---------------------------------------------------------------------------------------------
+% Item 4: small tube furnace profiles (vendor literature, no DOIs)
+% ---------------------------------------------------------------------------------------------
+
+@misc{ThermoMiniMite,
+  author = {{Thermo Fisher Scientific}},
+  title  = {Thermo Scientific {Lindberg/Blue M} Mini-Mite Tube Furnaces (catalog page 26: "Model TF55035A Uniformity Profile, No Load")},
+  url    = {https://www.globalindustrial.com/site/images/mcqueen_labs/lindberg-mini-mite.pdf},
+  note   = {No DOI (vendor catalog). Fetched 2026-12-11; chart read by eye after rendering the vector page},
+  access = {oa}
+}
+
+@misc{CarboliteFHA,
+  author = {{Carbolite Gero}},
+  title  = {Universal Tube Furnaces {FHA}, {FHC}: Horizontal and Vertical Tube Furnaces (catalog p. 59, "Uniform length ± 5 °C")},
+  url    = {https://mmrc.caltech.edu/Carbolite%203%20Zone%20Furnace/Manuals/Carbolite%20Brochure.pdf},
+  note   = {No DOI (vendor brochure, copy hosted by Caltech MMRC). Fetched 2026-12-11},
+  access = {oa}
+}
+
+% ---------------------------------------------------------------------------------------------
+% Item 3: CFD of CNT CVD reactors and horizontal mixed-convection benchmarks (helper thread).
+% DOIs checked on Crossref (theses on DataCite). Entries without `access` are metadata-only or
+% abstract-only as listed in sources.md and survey-reactor.md Section 4.
+% ---------------------------------------------------------------------------------------------
+
+% refs.bib for item 3 (CNT CVD reactor CFD and horizontal-tube mixed convection).
+% Article entries generated from Crossref /works/<doi> on 2026-12-11 (every DOI resolved on Crossref);
+% thesis entries at the end: DataCite DOIs where they exist, otherwise no DOI exists and the OA URL is given.
+
+@article{Endo2004,
+  author = {Endo, Hajime and Kuwana, Kazunori and Saito, Kozo and Qian, Dali and Andrews, Rodney and Grulke, Eric A.},
+  title = {{CFD prediction of carbon nanotube production rate in a CVD reactor}},
+  journal = {Chemical Physics Letters},
+  volume = {387},
+  number = {4-6},
+  pages = {307--311},
+  year = {2004},
+  doi = {10.1016/j.cplett.2004.01.124}
+}
+
+@article{Kuwana2005,
+  author = {Kuwana, Kazunori and Saito, Kozo},
+  title = {{Modeling CVD synthesis of carbon nanotubes: Nanoparticle formation from ferrocene}},
+  journal = {Carbon},
+  volume = {43},
+  number = {10},
+  pages = {2088--2095},
+  year = {2005},
+  doi = {10.1016/j.carbon.2005.03.016}
+}
+
+@article{Kuwana2006,
+  author = {Kuwana, Kazunori and Li, Tianxiang and Saito, Kozo},
+  title = {{Gas-phase reactions during CVD synthesis of carbon nanotubes: Insights via numerical experiments}},
+  journal = {Chemical Engineering Science},
+  volume = {61},
+  number = {20},
+  pages = {6718--6726},
+  year = {2006},
+  doi = {10.1016/j.ces.2006.07.006}
+}
+
+@article{Kuwana2005deact,
+  author = {Kuwana, Kazunori and Endo, Hajime and Saito, Kozo and Qian, Dali and Andrews, Rodney and Grulke, Eric A.},
+  title = {{Catalyst deactivation in CVD synthesis of carbon nanotubes}},
+  journal = {Carbon},
+  volume = {43},
+  number = {2},
+  pages = {253--260},
+  year = {2005},
+  doi = {10.1016/j.carbon.2004.09.008}
+}
+
+@article{Grujicic2002,
+  author = {Grujicic, M and Cao, G and Gersten, Bonnie},
+  title = {{Optimization of the chemical vapor deposition process for carbon nanotubes fabrication}},
+  journal = {Applied Surface Science},
+  volume = {191},
+  number = {1-4},
+  pages = {223--239},
+  year = {2002},
+  doi = {10.1016/s0169-4332(02)00210-6}
+}
+
+@article{Grujicic2003,
+  author = {Grujicic, M. and Cao, G. and Gersten, B.},
+  title = {{Reactor length-scale modeling of chemical vapor deposition of carbon nanotubes}},
+  journal = {Journal of Materials Science},
+  volume = {38},
+  number = {8},
+  pages = {1819--1830},
+  year = {2003},
+  doi = {10.1023/a:1023252432202}
+}
+
+@article{Lysaght2008,
+  author = {Lysaght, Andrew C and Chiu, Wilson K S},
+  title = {{Modeling of the carbon nanotube chemical vapor deposition process using methane and acetylene precursor gases}},
+  journal = {Nanotechnology},
+  volume = {19},
+  number = {16},
+  pages = {165607},
+  year = {2008},
+  doi = {10.1088/0957-4484/19/16/165607}
+}
+
+@article{Lysaght2009,
+  author = {Lysaght, Andrew C and Chiu, Wilson K S},
+  title = {{The role of surface species in chemical vapor deposited carbon nanotubes}},
+  journal = {Nanotechnology},
+  volume = {20},
+  number = {11},
+  pages = {115605},
+  year = {2009},
+  doi = {10.1088/0957-4484/20/11/115605}
+}
+
+@article{Lysaght2010,
+  pages = {084501},
+  author = {Lysaght, Andrew C. and Chiu, Wilson K. S.},
+  title = {{Impact of Thermodiffusion on Carbon Nanotube Growth by Chemical Vapor Deposition}},
+  journal = {Journal of Heat Transfer},
+  volume = {132},
+  number = {8},
+  year = {2010},
+  doi = {10.1115/1.4001099}
+}
+
+@article{Moffat1986,
+  author = {Moffat, Harry and Jensen, Klavs F.},
+  title = {{Complex flow phenomena in MOCVD reactors}},
+  journal = {Journal of Crystal Growth},
+  volume = {77},
+  number = {1-3},
+  pages = {108--119},
+  year = {1986},
+  doi = {10.1016/0022-0248(86)90290-3}
+}
+
+@article{Moffat1988,
+  author = {Moffat, H. K. and Jensen, K. F.},
+  title = {{Three‐Dimensional Flow Effects in Silicon CVD in Horizontal Reactors}},
+  journal = {Journal of The Electrochemical Society},
+  volume = {135},
+  number = {2},
+  pages = {459--471},
+  year = {1988},
+  doi = {10.1149/1.2095638}
+}
+
+@article{Visser1989,
+  author = {Visser, E.P. and Kleijn, C.R. and Govers, C.A.M. and Hoogendoorn, C.J. and Giling, L.J.},
+  title = {{Return flows in horizontal MOCVD reactors studied with the use of TiO2 particle injection and numerical calculations}},
+  journal = {Journal of Crystal Growth},
+  volume = {94},
+  number = {4},
+  pages = {929--946},
+  year = {1989},
+  doi = {10.1016/0022-0248(89)90127-9}
+}
+
+@article{Einset1993,
+  author = {Einset, Erik O. and Jensen, Klavs F. and Kleijn, Chris R.},
+  title = {{On the origin of return flows in horizontal chemical vapor deposition reactors}},
+  journal = {Journal of Crystal Growth},
+  volume = {132},
+  number = {3-4},
+  pages = {483--490},
+  year = {1993},
+  doi = {10.1016/0022-0248(93)90076-9}
+}
+
+@article{Ingle1994,
+  author = {Ingle, N. K. and Mountziaris, T. J.},
+  title = {{The onset of transverse recirculations during flow of gases in horizontal ducts with differentially heated lower walls}},
+  journal = {Journal of Fluid Mechanics},
+  volume = {277},
+  pages = {249--269},
+  year = {1994},
+  doi = {10.1017/s0022112094002752}
+}
+
+@article{Mori1967,
+  author = {Mori, Yasuo and Futagami, Kozo},
+  title = {{Forced convective heat transfer in uniformly heated horizontal tubes (2nd report, theoretical study)}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {10},
+  number = {12},
+  pages = {1801--1813},
+  year = {1967},
+  doi = {10.1016/0017-9310(67)90051-8}
+}
+
+@article{Mori1966,
+  author = {Mori, Yasuo and Futagami, Kozo and Tokuda, Shinobu and Nakamura, Masakuni},
+  title = {{Forced convective heat transfer in uniformly heated horizontal tubes 1st report—Experimental study on the effect of buoyancy}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {9},
+  number = {5},
+  pages = {453--463},
+  year = {1966},
+  doi = {10.1016/0017-9310(66)90101-3}
+}
+
+@article{Jensen1991,
+  author = {Jensen, Klavs F. and Einset, Erik O. and Fotiadis, Dimitrios I.},
+  title = {{Flow Phenomena in Chemical Vapor Deposition of Thin Films}},
+  journal = {Annual Review of Fluid Mechanics},
+  volume = {23},
+  number = {1},
+  pages = {197--232},
+  year = {1991},
+  doi = {10.1146/annurev.fl.23.010191.001213}
+}
+
+@article{Metais1964,
+  author = {Metais, B. and Eckert, E. R. G.},
+  title = {{Forced, Mixed, and Free Convection Regimes}},
+  journal = {Journal of Heat Transfer},
+  volume = {86},
+  number = {2},
+  pages = {295--296},
+  year = {1964},
+  doi = {10.1115/1.3687128}
+}
+
+@inproceedings{Raji2013,
+  author = {Raji, K. and Sobhan, C. B.},
+  title = {{A Computational Model for Predicting the Temperature Distribution Inside a CVD Reactor for Carbon Nanotube Synthesis}},
+  booktitle = {Proceedings of the ASME 2013 International Mechanical Engineering Congress and Exposition (IMECE2013), Volume 10: Micro- and Nano-Systems Engineering and Packaging},
+  pages = {V010T11A020},
+  year = {2013},
+  doi = {10.1115/imece2013-64256}
+}
+
+@article{Chen2026,
+  author = {Chen, Pengfei and Sugime, Hisashi and Noda, Suguru},
+  title = {{Gas-phase reactions and residence-time-dependent conversion of C3 hydrocarbons for synthesis of vertically aligned carbon nanotubes}},
+  journal = {Carbon},
+  volume = {263},
+  pages = {122412},
+  year = {2027},
+  note = {Published online 2026},
+  doi = {10.1016/j.carbon.2026.122412}
+}
+
+@article{Gommes2004,
+  author = {Gommes, C. and Blacher, S. and Bossuot, Ch. and Marchot, P. and B.Nagy, J. and Pirard, J.-P.},
+  title = {{Influence of the operating conditions on the production rate of multi-walled carbon nanotubes in a CVD reactor}},
+  journal = {Carbon},
+  volume = {42},
+  number = {8-9},
+  pages = {1473--1482},
+  year = {2004},
+  doi = {10.1016/j.carbon.2004.01.063}
+}
+
+@article{Youn2013,
+  author = {Youn, Seul Ki and Frouzakis, Christos E. and Gopi, Baskar Pagadala and Robertson, John and Teo, Kenneth B.K. and Park, Hyung Gyu},
+  title = {{Temperature gradient chemical vapor deposition of vertically aligned carbon nanotubes}},
+  journal = {Carbon},
+  volume = {54},
+  pages = {343--352},
+  year = {2013},
+  doi = {10.1016/j.carbon.2012.11.046}
+}
+
+@article{Yang2018,
+  author = {Yang, Ning and Youn, Seul Ki and Frouzakis, Christos E. and Park, Hyung Gyu},
+  title = {{An effect of gas-phase reactions on the vertically aligned CNT growth by temperature gradient chemical vapor deposition}},
+  journal = {Carbon},
+  volume = {130},
+  pages = {607--613},
+  year = {2018},
+  doi = {10.1016/j.carbon.2018.01.072}
+}
+
+@article{Yasuda2011,
+  author = {Yasuda, Satoshi and Futaba, Don N. and Yamada, Takeo and Yumura, Motoo and Hata, Kenji},
+  title = {{Gas Dwell Time Control for Rapid and Long Lifetime Growth of Single-Walled Carbon Nanotube Forests}},
+  journal = {Nano Letters},
+  volume = {11},
+  number = {9},
+  pages = {3617--3623},
+  year = {2011},
+  doi = {10.1021/nl201416c}
+}
+
+@article{Yasuda2009,
+  author = {Yasuda, Satoshi and Futaba, Don N. and Yamada, Takeo and Satou, Junichi and Shibuya, Akiyoshi and Takai, Hirokazu and Arakawa, Kouhei and Yumura, Motoo and Hata, Kenji},
+  title = {{Improved and Large Area Single-Walled Carbon Nanotube Forest Growth by Controlling the Gas Flow Direction}},
+  journal = {ACS Nano},
+  volume = {3},
+  number = {12},
+  pages = {4164--4170},
+  year = {2009},
+  doi = {10.1021/nn9007302}
+}
+
+@article{Matsumoto2015,
+  author = {Matsumoto, Naoyuki and Oshima, Azusa and Sakurai, Shunsuke and Yamada, Takeo and Yumura, Motoo and Hata, Kenji and Futaba, Don},
+  title = {{The Application of Gas Dwell Time Control for Rapid Single Wall Carbon Nanotube Forest Synthesis to Acetylene Feedstock}},
+  journal = {Nanomaterials},
+  volume = {5},
+  number = {3},
+  pages = {1200--1210},
+  year = {2015},
+  doi = {10.3390/nano5031200}
+}
+
+@article{Aurenzi2025,
+  author = {Aurenzi, Julia and Abdulhafez, Moataz and Najaf Tomaraei, Golnaz and Sammak, Shervin and Bedewy, Mostafa},
+  title = {{Modeling Extreme Rapid Thermal Processing in Chemical Vapor Deposition Reactors for Catalytic Growth of Carbon Nanotubes}},
+  journal = {Industrial \& Engineering Chemistry Research},
+  volume = {64},
+  number = {51},
+  pages = {24621--24637},
+  year = {2025},
+  doi = {10.1021/acs.iecr.5c04214}
+}
+
+@article{Liu2023,
+  author = {Liu, Yuanjia and Inoue, Taiki and Wang, Mengyue and Arifuku, Michiharu and Kiyoyanagi, Noriko and Kobayashi, Yoshihiro},
+  title = {{Gas flow–directed growth of aligned carbon nanotubes from nonmetallic seeds}},
+  journal = {Carbon},
+  volume = {214},
+  pages = {118309},
+  year = {2023},
+  doi = {10.1016/j.carbon.2023.118309}
+}
+
+@article{Ouazzani1990,
+  author = {Ouazzani, Jalil and Rosenberger, Franz},
+  title = {{Three-dimensional modelling of horizontal chemical vapor deposition}},
+  journal = {Journal of Crystal Growth},
+  volume = {100},
+  number = {3},
+  pages = {545--576},
+  year = {1990},
+  doi = {10.1016/0022-0248(90)90256-k}
+}
+
+@article{Chiu1987a,
+  author = {Chiu, Kuan-Cheng and Rosenberger, Franz},
+  title = {{Mixed convection between horizontal plates—I. Entrance effects}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {30},
+  number = {8},
+  pages = {1645--1654},
+  year = {1987},
+  doi = {10.1016/0017-9310(87)90310-3}
+}
+
+@article{Chiu1987b,
+  author = {Chiu, Kuan-Cheng and Ouazzani, Jalil and Rosenberger, Franz},
+  title = {{Mixed convection between horizontal plates—II. Fully developed flow}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {30},
+  number = {8},
+  pages = {1655--1662},
+  year = {1987},
+  doi = {10.1016/0017-9310(87)90311-5}
+}
+
+@article{Depew1971,
+  author = {Depew, C. A. and August, S. E.},
+  title = {{Heat Transfer Due to Combined Free and Forced Convection in a Horizontal and Isothermal Tube}},
+  journal = {Journal of Heat Transfer},
+  volume = {93},
+  number = {4},
+  pages = {380--384},
+  year = {1971},
+  doi = {10.1115/1.3449834}
+}
+
+@article{Yousef1981,
+  author = {Yousef, W. W. and Tarasuk, J. D.},
+  title = {{An Interferometric Study of Combined Free and Forced Convection in a Horizontal Isothermal Tube}},
+  journal = {Journal of Heat Transfer},
+  volume = {103},
+  number = {2},
+  pages = {249--256},
+  year = {1981},
+  doi = {10.1115/1.3244449}
+}
+
+@article{Kamotani1976,
+  author = {Kamotani, Y. and Ostrach, S.},
+  title = {{Effect of Thermal Instability on Thermally Developing Laminar Channel Flow}},
+  journal = {Journal of Heat Transfer},
+  volume = {98},
+  number = {1},
+  pages = {62--66},
+  year = {1976},
+  doi = {10.1115/1.3450471}
+}
+
+@article{Choudhury1988,
+  author = {Choudhury, D. and Patankar, S. V.},
+  title = {{Combined Forced and Free Laminar Convection in the Entrance Region of an Inclined Isothermal Tube}},
+  journal = {Journal of Heat Transfer},
+  volume = {110},
+  number = {4a},
+  pages = {901--909},
+  year = {1988},
+  doi = {10.1115/1.3250591}
+}
+
+@article{Giling1982,
+  author = {Giling, L. J.},
+  title = {{Gas Flow Patterns in Horizontal Epitaxial Reactor Cells Observed by Interference Holography}},
+  journal = {Journal of The Electrochemical Society},
+  volume = {129},
+  number = {3},
+  pages = {634--644},
+  year = {1982},
+  doi = {10.1149/1.2123939}
+}
+
+@article{VandeVen1986,
+  author = {Van de Ven, J. and Rutten, G.M.J. and Raaijmakers, M.J. and Giling, L.J.},
+  title = {{Gas phase depletion and flow dynamics in horizontal MOCVD reactors}},
+  journal = {Journal of Crystal Growth},
+  volume = {76},
+  number = {2},
+  pages = {352--372},
+  year = {1986},
+  doi = {10.1016/0022-0248(86)90381-7}
+}
+
+@article{Oliver1962,
+  author = {Oliver, D.R.},
+  title = {{The effect of natural convection on viscous-flow heat transfer in horizontal tubes}},
+  journal = {Chemical Engineering Science},
+  volume = {17},
+  number = {5},
+  pages = {335--350},
+  year = {1962},
+  doi = {10.1016/0009-2509(62)80035-9}
+}
+
+@article{Nicolas2002,
+  author = {Nicolas, Xavier},
+  title = {{Revue bibliographique sur les écoulements de Poiseuille–Rayleigh–Bénard : écoulements de convection mixte en conduites rectangulaires horizontales chauffées par le bas}},
+  journal = {International Journal of Thermal Sciences},
+  volume = {41},
+  number = {10},
+  pages = {961--1016},
+  year = {2002},
+  doi = {10.1016/s1290-0729(02)01374-1}
+}
+
+@article{ChangLin1996,
+  author = {Chang, M. Y. and Lin, T. F.},
+  title = {{Vortex flow pattern selection and temporal-spatial structures of transverse and mixed vortex rolls in mixed convection of air in a horizontal flat duct}},
+  journal = {Physical Review E},
+  volume = {54},
+  number = {5},
+  pages = {5146--5160},
+  year = {1996},
+  doi = {10.1103/physreve.54.5146},
+  access = {byu-network (APS PDF through the BYU route, read pp. 5146-5149)}
+}
+
+@inproceedings{Lin2002,
+  author = {Lin, Tsing Fa},
+  title = {{Buoyancy driven vortex flow and thermal structures in a very low Reynolds number mixed convective gas flow through a horizontal channel}},
+  booktitle = {Proceedings of the 12th International Heat Transfer Conference (IHTC-12)},
+  year = {2002},
+  doi = {10.1615/ihtc12.3240}
+}
+
+@article{HuangLin1994,
+  author = {Huang, C.C and Lin, T.F},
+  title = {{Buoyancy induced flow transition in mixed convective flow of air through a bottom heated horizontal rectangular duct}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {37},
+  number = {8},
+  pages = {1235--1255},
+  year = {1994},
+  doi = {10.1016/0017-9310(94)90209-7}
+}
+
+@article{YuChangLin1997,
+  author = {Yu, C.H. and Chang, M.Y. and Lin, T.F.},
+  title = {{Structures of moving transverse and mixed rolls in mixed convection of air in a horizontal plane channel}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {40},
+  number = {2},
+  pages = {333--346},
+  year = {1997},
+  doi = {10.1016/0017-9310(96)00099-3}
+}
+
+@article{ChangYuLin1997,
+  author = {Chang, M.Y. and Yu, C.H. and Lin, T.F.},
+  title = {{Flow visualization and numerical simulation of transverse and mixed vortex roll formation in mixed convection of air in a horizontal flat duct}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {40},
+  number = {8},
+  pages = {1907--1922},
+  year = {1997},
+  doi = {10.1016/s0017-9310(96)00187-1}
+}
+
+@phdthesis{Kuvshinov2021,
+  author = {Kuvshinov, Maxim},
+  title = {{Development and Application of Gas-phase Raman Spectroscopy Techniques for Analysis of Carbon Nanotube Synthesis Processes}},
+  school = {University of Cambridge, Department of Engineering},
+  year = {2021},
+  doi = {10.17863/CAM.73878},
+  note = {DataCite DOI; open access in Apollo}
+}
+
+@mastersthesis{Lagana1996,
+  author = {Lagana, Anthony},
+  title = {{Mixed convection heat transfer in vertical, horizontal, and inclined pipes}},
+  school = {McGill University},
+  year = {1996},
+  doi = {10.82308/22660},
+  note = {DataCite DOI; degree type per repository record not checked}
+}
+
+@phdthesis{Barozzi1993,
+  author = {Barozzi, Giovanni Sebastiano},
+  title = {{Combined convection and other effects in heat transfer in horizontal flows}},
+  school = {City University London},
+  year = {1993},
+  url = {https://openaccess.city.ac.uk/id/eprint/16971/},
+  note = {No DOI assigned; open access at City Research Online}
+}
+
+@mastersthesis{Troville2017,
+  author = {Troville, Jonathan},
+  title = {{Multiscale Modeling of Carbon Nanotube Synthesis in a Catalytic Chemical Vapor Deposition Reactor}},
+  school = {Wright State University},
+  year = {2017},
+  url = {https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=wright1495839218743389&disposition=inline},
+  note = {No DOI assigned; OhioLINK ETD accession wright1495839218743389}
+}
+
+@phdthesis{Elatar2013,
+  author = {Elatar, Ahmed},
+  title = {{Channel Flow Behaviour During Mixed Convection at Low Reynolds Numbers}},
+  school = {Western University},
+  year = {2013},
+  url = {https://uwo.scholaris.ca/bitstreams/04961477-55f0-4de1-8033-43aa82c3925e/download},
+  note = {No DOI assigned; open access at Scholarship@Western}
+}
+
+@mastersthesis{Hofmann2009,
+  author = {Hofmann, Mario},
+  title = {{Synthesis and fluid interaction of ultra long carbon nanotubes}},
+  school = {Massachusetts Institute of Technology},
+  year = {2009},
+  url = {http://hdl.handle.net/1721.1/46606},
+  note = {No DOI assigned; DSpace@MIT handle; degree type not checked}
+}
+
+@phdthesis{Wasel2006,
+  author = {Wasel, Wahed},
+  title = {{Heat Transfer and Chemical Processes in Chemical Vapor Deposition Reactor for Synthesis of Carbon Nanotubes}},
+  school = {University of Kentucky},
+  year = {2006},
+  url = {https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1389&context=gradschool_diss},
+  note = {No DOI found; listed as open access in UKnowledge but returned HTTP 403 to the runner; not read}
+}
+
+@article{Nicolas2011,
+  author = {Nicolas, Xavier and Medale, Marc and Glockner, Stéphane and Gounand, Stéphane},
+  title = {{Benchmark Solution for a Three-Dimensional Mixed-Convection Flow, Part 1: Reference Solutions}},
+  journal = {Numerical Heat Transfer, Part B: Fundamentals},
+  volume = {60},
+  number = {5},
+  pages = {325--345},
+  year = {2011},
+  doi = {10.1080/10407790.2011.616758}
+}
+
+@article{Nicolas2011b,
+  author = {Nicolas, Xavier and Gounand, Stéphane and Medale, Marc and Glockner, Stéphane},
+  title = {{Benchmark Solution for a Three-Dimensional Mixed-Convection Flow, Part 2: Analysis of Richardson Extrapolation in the Presence of a Singularity}},
+  journal = {Numerical Heat Transfer, Part B: Fundamentals},
+  volume = {60},
+  number = {5},
+  pages = {346--369},
+  year = {2011},
+  doi = {10.1080/10407790.2011.616761}
+}
+
+@article{Ouazzani1990exp,
+  author = {Ouazzani, M.T. and Platten, J.K. and Mojtabi, A.},
+  title = {{Etude expérimentale de la convection mixte entre deux plans horizontaux à températures différentes—II}},
+  journal = {International Journal of Heat and Mass Transfer},
+  volume = {33},
+  number = {7},
+  pages = {1417--1427},
+  year = {1990},
+  doi = {10.1016/0017-9310(90)90039-w}
+}
+
+@article{Akiyama1971,
+  author = {Akiyama, M. and Hwang, G. J. and Cheng, K. C.},
+  title = {{Experiments on the Onset of Longitudinal Vortices in Laminar Forced Convection Between Horizontal Plates}},
+  journal = {Journal of Heat Transfer},
+  volume = {93},
+  number = {4},
+  pages = {335--341},
+  year = {1971},
+  doi = {10.1115/1.3449828}
+}
+
+@article{Bammou2013,
+  author = {Bammou, Lahcen and El Omari, Kamal and Blancher, Serge and Le Guer, Yves and Benhamou, Brahim and Mediouni, Touria},
+  title = {{A numerical study of the longitudinal thermoconvective rolls in a mixed convection flow in a horizontal channel with a free surface}},
+  journal = {International Journal of Heat and Fluid Flow},
+  volume = {42},
+  pages = {265--277},
+  year = {2013},
+  doi = {10.1016/j.ijheatfluidflow.2013.01.017}
+}

@@ -1,0 +1,15 @@
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-11 06:22:36.146 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+=== 2026-12-11T10:42:44Z bench_dataset.py --model mattersim-5m   (threads 1)
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-11 10:43:05.510 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m929[0m - [1mThe pre-trained model is not found locally, attempting to download it from the server.[0m
+[32m2026-12-11 10:43:05.511 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m22[0m - [1mDownloading file from https://raw.githubusercontent.com/microsoft/mattersim/main/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+mattersim-v1.0.0-5M.pth:   0%|          | 0.00/87.0M [00:00<?, ?B/s]mattersim-v1.0.0-5M.pth:   9%|▉         | 8.07M/87.0M [00:00<00:00, 84.6MB/s]mattersim-v1.0.0-5M.pth:  53%|█████▎    | 45.8M/87.0M [00:00<00:00, 268MB/s] mattersim-v1.0.0-5M.pth:  90%|█████████ | 78.5M/87.0M [00:00<00:00, 302MB/s]mattersim-v1.0.0-5M.pth: 100%|██████████| 87.0M/87.0M [00:00<00:00, 286MB/s]
+[32m2026-12-11 10:43:06.014 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m44[0m - [1mFile downloaded to /home/runner/.local/mattersim/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+[32m2026-12-11 10:43:06.017 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m

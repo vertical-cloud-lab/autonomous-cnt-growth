@@ -1,0 +1,17 @@
+# dataset: furnace_setpoint_offsets
+# title: Steady-state difference between a tube furnace's control thermocouple and a thermocouple inside the tube at the sample position, for two quartz tube sizes
+# serves: Run 2 (reactor CFD: wall vs controller temperature boundary condition); Run 3 (gas chemistry: preheat temperature actually reached); Run 1 (thermal FEA: furnace calibration)
+# source: multiple (per row)
+# doi: per row
+# location: per row
+# access: per row
+# extraction: per row
+# uncertainty: the source rounds to "approximately" 35 and 70 C; no repeat count or scatter given
+# verified: Run 10 main thread, 2026-12-11: thesis pp. 234 and 236 read in the PDF text layer
+# conditions: Lindberg single-zone horizontal atmospheric-pressure tube furnace with about 50 mm diameter heating coils, 0.75 m GE fused quartz tubes; thermocouple sealed in a two-bore alumina pipe at the center of the furnace, at the control thermocouple's position; steady state
+# use: the MTI OTF-1200X-S (G1) runs a 25 x 20.5 mm tube, close to the 22 x 26 mm case, so expect the gas-side temperature to differ from the controller by tens of C until POC-301 measures it; Run 2 and Run 3 should carry this as a +0 to +35 C uncertainty on the preheat wall temperature (agent-derived; MTI's own chart gives the in-zone shape, not the offset)
+# units: source_key=-; doi=-; location=-; access=-; extraction=-; tube_id_mm=mm; tube_od_mm=mm; setpoint_C=C; inside_minus_control_C=C; note=-
+source_key,doi,location,access,extraction,tube_id_mm,tube_od_mm,setpoint_C,inside_minus_control_C,note
+Hart2006thesis,http://hdl.handle.net/1721.1/38257,"Sec. 6.1.2, thesis p. 234",oa (MIT DSpace),text-transcribed,22,26,,35,"""approximately 35 C for the 22 x 26 mm tube"": inside the tube reads higher than the control thermocouple (it sees more uniform radiation)"
+Hart2006thesis,http://hdl.handle.net/1721.1/38257,"Sec. 6.1.2, thesis p. 234",oa (MIT DSpace),text-transcribed,42,45,,70,"""70 C for the 42 x 45 mm tube"""
+Hart2006thesis,http://hdl.handle.net/1721.1/38257,"Sec. 6.1.2, thesis p. 236",oa (MIT DSpace),text-transcribed,22,26,750,35,"""a temperature of 750 C on the furnace controller is more exactly 785 C at the sample"""

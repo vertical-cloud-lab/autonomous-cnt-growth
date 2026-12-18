@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/runner/work/wt9/simulation/mesoscale/mesocnt/forest.py", line 316, in <module>
+    }
+    ^^
+  File "/home/runner/work/wt9/simulation/mesoscale/mesocnt/forest.py", line 247, in main
+    m = re.search(r"Total wall time: (\d+):(\d+):(\d+)", text)  # only a run that finished writes it
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt9/simulation/mesoscale/mesocnt/mesolib.py", line 72, in run_lammps
+    raise RuntimeError(f"LAMMPS failed in {workdir} (rc {p.returncode}):\n{tail}")
+RuntimeError: LAMMPS failed in /tmp/run9/damping/h1000_damp150_t64 (rc -15):
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 285.88     | 285.88     | 285.88     |   0.0 | 20.85
+Bond    | 577.21     | 577.21     | 577.21     |   0.0 | 42.10
+Neigh   | 0.19727    | 0.19727    | 0.19727    |   0.0 |  0.01
+Comm    | 10.493     | 10.493     | 10.493     |   0.0 |  0.77
+Output  | 0.018057   | 0.018057   | 0.018057   |   0.0 |  0.00
+Modify  | 478.96     | 478.96     | 478.96     |   0.0 | 34.93
+Other   |            | 18.34      |            |       |  1.34
+
+Nlocal:            816 ave         816 max         816 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            286 ave         286 max         286 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         4776 ave        4776 max        4776 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 4776
+Ave neighs/atom = 5.8529412
+Ave special neighs/atom = 1.9607843
+Neighbor list builds = 394
+Dangerous builds = 0

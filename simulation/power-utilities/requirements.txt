@@ -1,0 +1,7 @@
+# Run 5 (power, heat and utilities) environment, Python 3.12 (tested 3.12.16 on the GitHub runner, 2026-12-11).
+# Install: PIP_TIMEOUT=600 PIP_RETRIES=2 pip install -r simulation/power-utilities/requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+cantera==3.2.0
+matplotlib==3.11.2
+imageio-ffmpeg==0.8.2

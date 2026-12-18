@@ -1,0 +1,186 @@
+{
+ "forest_H_m": 0.0003,
+ "temperatures_C": [
+  850.0,
+  900.0
+ ],
+ "results": {
+  "1e-3 (central)": {
+   "fit": {
+    "k900_m_s": 1.1984512972646543e-06,
+    "Ea_kJ_mol": 244.14101496010542,
+    "xM900": 7.313147685004792e-05,
+    "xM900_sd_log": 0.18574211791120973,
+    "EM_kJ_mol": 388.566504811807,
+    "EM_sd_kJ_mol": 33.31008844939725,
+    "gamma_M_fixed": 0.001,
+    "rms_kg_m3": 91.97984692279638
+   },
+   "cases": {
+    "850 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.8642607927474795,
+     "t_seal_min": 40.12047106243078,
+     "x_precursor_at_forest": 1.162016200452447e-05
+    },
+    "850 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.9064992784884932,
+     "t_seal_min": 46.65905246731083,
+     "x_precursor_at_forest": 1.162016200452447e-05
+    },
+    "850 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.9883122231755583,
+     "t_seal_min": 56.81613746580008,
+     "x_precursor_at_forest": 3.8733873348414893e-07
+    },
+    "900 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.7556848643671976,
+     "t_seal_min": 12.501477353108111,
+     "x_precursor_at_forest": 6.845349681050773e-05
+    },
+    "900 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.8049063033943635,
+     "t_seal_min": 14.590071510455667,
+     "x_precursor_at_forest": 6.845349681050773e-05
+    },
+    "900 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.9667083812900339,
+     "t_seal_min": 20.236425006820888,
+     "x_precursor_at_forest": 2.2817832270169243e-06
+    },
+    "850 C | off minus on": {
+     "fill_at_seal": 0.08181294468706513
+    },
+    "900 C | off minus on": {
+     "fill_at_seal": 0.16180207789567036
+    }
+   }
+  },
+  "2.5e-5": {
+   "fit": {
+    "k900_m_s": 8.803440796787313e-07,
+    "Ea_kJ_mol": 211.8308499131055,
+    "xM900": 0.0006909330849139884,
+    "xM900_sd_log": 0.17986763466194658,
+    "EM_kJ_mol": 402.75862360389596,
+    "EM_sd_kJ_mol": 43.777462899524586,
+    "gamma_M_fixed": 2.5e-05,
+    "rms_kg_m3": 96.96309476183322
+   },
+   "cases": {
+    "850 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.834862809573999,
+     "t_seal_min": 44.139220496643496,
+     "x_precursor_at_forest": 0.00010289953641153369
+    },
+    "850 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.8722411047214053,
+     "t_seal_min": 50.094108591735385,
+     "x_precursor_at_forest": 0.00010289953641153369
+    },
+    "850 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.9860997536103372,
+     "t_seal_min": 64.94283382458165,
+     "x_precursor_at_forest": 3.429984547051123e-06
+    },
+    "900 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.6691583462783071,
+     "t_seal_min": 14.164518432348801,
+     "x_precursor_at_forest": 0.0006467363679994243
+    },
+    "900 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.7047444243767023,
+     "t_seal_min": 16.02693855760968,
+     "x_precursor_at_forest": 0.0006467363679994243
+    },
+    "900 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.9664028007713313,
+     "t_seal_min": 26.204078493077635,
+     "x_precursor_at_forest": 2.155787893331414e-05
+    },
+    "850 C | off minus on": {
+     "fill_at_seal": 0.11385864888893193
+    },
+    "900 C | off minus on": {
+     "fill_at_seal": 0.2616583763946291
+    }
+   }
+  },
+  "5e-6": {
+   "fit": {
+    "k900_m_s": 3.8424408922246e-07,
+    "Ea_kJ_mol": 133.83644042930723,
+    "xM900": 0.004953916212965603,
+    "xM900_sd_log": 0.9700356629838395,
+    "EM_kJ_mol": 523.6934444576463,
+    "EM_sd_kJ_mol": 231.71256273897214,
+    "gamma_M_fixed": 5e-06,
+    "rms_kg_m3": 157.85168215306834
+   },
+   "cases": {
+    "850 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.7127843024354696,
+     "t_seal_min": 54.66375373115516,
+     "x_precursor_at_forest": 0.000424834107793695
+    },
+    "850 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.7330995975296578,
+     "t_seal_min": 58.571232225108,
+     "x_precursor_at_forest": 0.000424834107793695
+    },
+    "850 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.9762671313414338,
+     "t_seal_min": 96.54478613465383,
+     "x_precursor_at_forest": 1.41611369264565e-05
+    },
+    "900 C | hot-wall furnace (BYU-like)": {
+     "fill_at_seal": 0.3434379771995615,
+     "t_seal_min": 11.845210616910409,
+     "x_precursor_at_forest": 0.004637030486600124
+    },
+    "900 C | cold-wall, preheater on": {
+     "fill_at_seal": 0.3427112409945609,
+     "t_seal_min": 12.317851729220363,
+     "x_precursor_at_forest": 0.004637030486600124
+    },
+    "900 C | cold-wall, preheater off": {
+     "fill_at_seal": 0.920053597157943,
+     "t_seal_min": 48.51732427293724,
+     "x_precursor_at_forest": 0.0001545676828866708
+    },
+    "850 C | off minus on": {
+     "fill_at_seal": 0.24316753381177603
+    },
+    "900 C | off minus on": {
+     "fill_at_seal": 0.5773423561633821
+    }
+   }
+  }
+ },
+ "cpu_s": 1.4,
+ "norinaga_PAH_vs_gamma2.5e-5_fit": [
+  {
+   "residence_s": 1.0,
+   "x900": 0.0016868,
+   "E_kJ_mol": 321.34,
+   "level_ratio": 2.4413362695028322,
+   "level_z": 4.962235382212476,
+   "E_z": -1.7587974873223315
+  },
+  {
+   "residence_s": 1.5,
+   "x900": 0.0029651,
+   "E_kJ_mol": 291.34,
+   "level_ratio": 4.2914430713201615,
+   "level_z": 8.098305508801177,
+   "E_z": -2.40993507381818
+  },
+  {
+   "residence_s": 3.0,
+   "x900": 0.0067718,
+   "E_kJ_mol": 233.52,
+   "level_ratio": 9.80094910470671,
+   "level_z": 12.689771746295495,
+   "E_z": -3.568005529092988
+  }
+ ]
+}

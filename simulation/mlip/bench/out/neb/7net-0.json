@@ -1,0 +1,14 @@
+{
+ "model": "7net-0",
+ "desc": "SevenNet-0 (11Jul2024, MPtrj)",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -3.017690658569336,
+   "seconds": 32.4
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -1.7251358032226562,
+   "seconds": 27.8
+  }
+ }
+}

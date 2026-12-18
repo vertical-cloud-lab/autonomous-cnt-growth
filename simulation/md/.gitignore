@@ -1,0 +1,8 @@
+# third-party ReaxFF parameter files are fetched by ffields/fetch_ffields.sh, never committed
+ffields/files/
+# large trajectories go up as release assets, not into the tree
+**/*.lammpstrj
+**/traj*.xyz
+**/*.mp4
+**/frames/
+**/__pycache__/

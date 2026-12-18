@@ -1,0 +1,159 @@
+{
+  "generated_utc": "2026-12-11T09:32:47Z",
+  "git_commit": "144e69dd13d63e28be7bf8e747a5252cd5bb3a16",
+  "git_dirty": false,
+  "sources": [
+    "simulation/md/bench/drag_c_bcc.py",
+    "simulation/md/bench/extra_checks.py",
+    "simulation/md/bench/h_sites.py",
+    "simulation/md/bench/lmp_reax.py",
+    "simulation/md/bench/migration_path.py",
+    "simulation/md/bench/neb_c_bcc.py",
+    "simulation/md/bench/published_tests.py",
+    "simulation/md/bench/screen_ffields.py",
+    "simulation/md/bench/validation_table.py",
+    "simulation/md/ffields/fetch_ffields.sh",
+    "simulation/md/literature/reference_values.csv"
+  ],
+  "command": "cd simulation/md/bench && FF=../ffields/files/ffield.reax.2016X5.CHFe A0=2.8498479315785246 && python screen_ffields.py --ffield $FF --label islam2016 --out out/islam2016.json && python extra_checks.py --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_extra.json && python migration_path.py --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_migration.json && python drag_c_bcc.py --ffield $FF --a0 $A0 --out out/islam2016_drag.json && python published_tests.py --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_zou2012_tests.json && python h_sites.py --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_h_sites.json && python validation_table.py (the other screened sets run the same scripts with their file names; simulation/md/README.md section 6)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "lammps": "2025.7.22.4.0",
+    "ase": "3.30.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    {
+      "path": "aryanpour2010_full.json",
+      "bytes": 4043,
+      "sha256": "ba734fcca5f215cbdc571ec4b3d656be9b6d0fe386c3df38bef2f3c26cb058de"
+    },
+    {
+      "path": "aryanpour2010_full.stdout",
+      "bytes": 3660,
+      "sha256": "e21f9fdd7c7654d7dd240c382ec5e1641e99492cb60eb4e853a6437812738542"
+    },
+    {
+      "path": "aryanpour2010_lammps.json",
+      "bytes": 4031,
+      "sha256": "7ebbb6e1d3240e45c58a29c5dc290c255b44d2473c47ee1c971eccf8f865dccb"
+    },
+    {
+      "path": "aryanpour2010_lammps.stdout",
+      "bytes": 3660,
+      "sha256": "e3c5626669d924b123154ebc82cc01a864ec7936ae000b4b498118d140ad6297"
+    },
+    {
+      "path": "islam2016.json",
+      "bytes": 3999,
+      "sha256": "7c287d800487c2e1eb6aaa55757c149f554a6bbae437c3a51a0d716aa29fd4db"
+    },
+    {
+      "path": "islam2016.stdout",
+      "bytes": 3643,
+      "sha256": "8a12f758573d590869fe002d25adfe53f976ec2b86d766a4c5ef76fe3c918514"
+    },
+    {
+      "path": "islam2016_drag.json",
+      "bytes": 2558,
+      "sha256": "91a985603f2bab2ddb0f81985badbe42b8c25e72e4b51c3177795795b8f78a9a"
+    },
+    {
+      "path": "islam2016_extra.json",
+      "bytes": 4182,
+      "sha256": "302e9017a63fcb4e9460b5567e331bc55a8e807c2eb957ee41f4473e78bae651"
+    },
+    {
+      "path": "islam2016_extra.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "islam2016_h_sites.json",
+      "bytes": 2689,
+      "sha256": "2f8e2b53664e036101368d1d69ceceb44884063cee4328c188955e4fc9632295"
+    },
+    {
+      "path": "islam2016_migration.json",
+      "bytes": 3303,
+      "sha256": "25d1133df2425eab6fe9da94e1016273702024ed16cf4031b649f2ec6d153234"
+    },
+    {
+      "path": "islam2016_migration.stdout",
+      "bytes": 386,
+      "sha256": "59ccbc523c190666398a5c79850c8a2790d9291918a701dd88bd18c1fae2b561"
+    },
+    {
+      "path": "islam2016_neb_not_converged.json",
+      "bytes": 1191,
+      "sha256": "c94650dd395e85499821be3ecdf9e2f3ddb27a3742a14073364633497c3c06ec"
+    },
+    {
+      "path": "islam2016_zou2012_tests.json",
+      "bytes": 2579,
+      "sha256": "d2389da66d00eee6ca2563ff7cfa07fe3a4e301baeecd96c493ebcc9c120552e"
+    },
+    {
+      "path": "islam2016_zou2012_tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "jongejan2021_CFe.stdout",
+      "bytes": 1093,
+      "sha256": "7b2e97fc0dad140ee127e9fca99d7ad2bae37e7d1bbc71ed157213bb51ee39f5"
+    },
+    {
+      "path": "lu2018_COFe.stdout",
+      "bytes": 1067,
+      "sha256": "a64a13cac8f19f8dcfb9376dcf3a3c6fcf14cdf2c5890e9bf14f364ba926a0fb"
+    },
+    {
+      "path": "petucci2018.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shabnam2019.json",
+      "bytes": 4054,
+      "sha256": "f84ac0d146d3bce9aa96f1ff8a050b650aa721c51144664e74f4e7af09336029"
+    },
+    {
+      "path": "shabnam2019.stdout",
+      "bytes": 3633,
+      "sha256": "725f2821b2cb3c99ff5d52c8e4e80b3636053cc17790ade89dc809f5e6c2b199"
+    },
+    {
+      "path": "shin2015.json",
+      "bytes": 4021,
+      "sha256": "86c4de03909100624ad4422d87a2625970dc2f2419189f6f9c4c03b0cd668b42"
+    },
+    {
+      "path": "shin2015.stdout",
+      "bytes": 3636,
+      "sha256": "589d5e0f362c01ec43e24cc0f0c3168d4976b48f3b9e20e1da07937f0cbd1ab6"
+    },
+    {
+      "path": "shin2015_extra.json",
+      "bytes": 5262,
+      "sha256": "2aaaf23eb7bc5aee088d0d7c5b78c26e9698fe45020a171f7b37722d34ae3351"
+    },
+    {
+      "path": "shin2015_extra.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validation_table.csv",
+      "bytes": 2104,
+      "sha256": "05e67428c7017b2ea4038e9c3da85a0477c0626d932e3b7eec2e7444d1a64a2e"
+    },
+    {
+      "path": "validation_table.md",
+      "bytes": 5085,
+      "sha256": "a9450d8b1b80e8e10f1a283ca96499b4dc4822ad384aa36bc6f9df9e5bf8fdf0"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "generated_utc": "2026-12-11T10:11:24Z",
+  "git_commit": "d2ee1333f1022b19b1a55670a7e9be75af0c1a65",
+  "git_dirty": false,
+  "sources": [
+    "simulation/cfd/tube/tube_cht.py",
+    "simulation/cfd/tube/exposure.py",
+    "simulation/cfd/tube/run_matrix.py",
+    "simulation/cfd/tube/summarize.py",
+    "simulation/cfd/tube/tube3d.py",
+    "simulation/cfd/tube/compare3d.py",
+    "simulation/cfd/tube/quartz_stress.py",
+    "simulation/cfd/geometry.py",
+    "simulation/cfd/scripts/foamcase.py"
+  ],
+  "command": "python simulation/cfd/tube/run_matrix.py --workers 2; python simulation/cfd/tube/summarize.py; python simulation/cfd/tube/tube3d.py --q 1200 --tset 750 --g 1; python simulation/cfd/tube/tube3d.py --q 1200 --tset 750 --g 0; python simulation/cfd/tube/compare3d.py; python simulation/cfd/tube/quartz_stress.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "cantera": "3.2.0",
+    "gmsh": "4.15.2",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "exposure_byuA-1050sccm-750C-medium.json",
+      "bytes": 1433,
+      "sha256": "b3f79514c4470a10c7c6579952beb26583f0bc4b55f8d6c4ac3629cfd19f7060"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-1000C-medium.json",
+      "bytes": 1424,
+      "sha256": "7c0d16d6179b7240101059d0f8f56bacf6624b9f92fd10b04a06686a9afd6da7"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-600C-medium.json",
+      "bytes": 1328,
+      "sha256": "b0ab630d8719f5e89035dc01570f128bd63f5297b4779a25af5ee4af9808d894"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-coarse.json",
+      "bytes": 1419,
+      "sha256": "8f3179777b6fabf04ef2fd053e118f1f5e8901809bcf12ef30a9549aecfd8378"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-fine.json",
+      "bytes": 1419,
+      "sha256": "6d119e307806d44d12f95930c139268f7b5b57d981122e6ef1cc806d41573192"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-medium-gauss085.json",
+      "bytes": 1426,
+      "sha256": "0c6a4f0a60d668bb41cb923f9260440e243ec799763b6d14f3e1bcd4f1f7cf0e"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-medium-gcap03.json",
+      "bytes": 1421,
+      "sha256": "57990a89afc27cc48986896ab9d9c32887e0e556b98ed0ec62c955424eedf99a"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-medium-gcap07.json",
+      "bytes": 1419,
+      "sha256": "c291326ee01900a2745e4b4b61650c43b8a2b0e7959ba35d34d7b512a21c2f2b"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-750C-medium.json",
+      "bytes": 1418,
+      "sha256": "c5680911357aff3bae059b4d56f8cf08ad6c44a38963319d96b46628fc8e8714"
+    },
+    {
+      "path": "exposure_byuA-1200sccm-900C-medium.json",
+      "bytes": 1421,
+      "sha256": "10db1e6f89b757175915e46690a755fd430f0398594a7a6b240865861b4c9669"
+    },
+    {
+      "path": "exposure_byuA-200sccm-1000C-medium.json",
+      "bytes": 1387,
+      "sha256": "fbb389d0fda005606be5910b2bf29be0ed52ff99de155004c0c5cbce5c87d4fc"
+    },
+    {
+      "path": "exposure_byuA-200sccm-750C-medium.json",
+      "bytes": 1381,
+      "sha256": "edd24cb16b287a52894e1d86777fb51a74e9d34f7c808d9d47c19eaeaeb571bc"
+    },
+    {
+      "path": "exposure_byuA-600sccm-1000C-medium.json",
+      "bytes": 1419,
+      "sha256": "203710815bf87bd0882bfe49b486f068b60b575eaf39f7742687d2da6d0f8280"
+    },
+    {
+      "path": "exposure_byuA-600sccm-750C-medium.json",
+      "bytes": 1410,
+      "sha256": "5e1b22e5126e788fd60d63133337ad5182188eeb3d7efe089df5862c41467f6b"
+    },
+    {
+      "path": "exposure_byuA-850sccm-1000C-medium.json",
+      "bytes": 1437,
+      "sha256": "979bf09f11b9126d78aa4b03ab34194c82a987f16bc5d4a327f21182f8ea6e42"
+    },
+    {
+      "path": "exposure_byuB-322sccm-750C-medium.json",
+      "bytes": 1413,
+      "sha256": "d9e33c70309e3989e0e8908b307f5f628c881676ada60a56fb46f3d5c40c386d"
+    },
+    {
+      "path": "exposure_infil-389.4sccm-900C-medium.json",
+      "bytes": 1423,
+      "sha256": "2d0857e05966be4ede206b0266dbf86c1f883ca668c2f0032c196b86209c3378"
+    },
+    {
+      "path": "exposure_mit-598sccm-650C-medium.json",
+      "bytes": 1430,
+      "sha256": "301f96b97998301dc251415b6e38062c27b05ef32ff9bc87857562c7be341e0b"
+    },
+    {
+      "path": "profile_byuA-1050sccm-750C-medium.csv",
+      "bytes": 74321,
+      "sha256": "7724c4429b8a04ed70c5db64781d38f9856c0cf0edc5825e3d590ee8bbfba931"
+    },
+    {
+      "path": "profile_byuA-1200sccm-1000C-medium.csv",
+      "bytes": 74278,
+      "sha256": "ae9adc3fc76278cd46c8b5dd5b8fb3506ab0a1998517d5e3a9d201fa02c5ed5f"
+    },
+    {
+      "path": "profile_byuA-1200sccm-600C-medium.csv",
+      "bytes": 74382,
+      "sha256": "aac82c771f49af8e01ca15933d9aa1293e4705e7bad3d0aebc08b9cdaf2f3bcb"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-3d-g0.csv",
+      "bytes": 17843,
+      "sha256": "22d07b2d52355bbfcc69e698d621ef7378f2acb3b1930f2ce76dabe65f60419d"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-3d-g1.csv",
+      "bytes": 17456,
+      "sha256": "3fe4739da7943641b7ee04657ec1be482ba3f8879a90fd434aeb5492849fc284"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-coarse.csv",
+      "bytes": 37457,
+      "sha256": "57609095eaa4c46deb84d6e2160c08e44dc7334834f9ef8328d14199bbd2aaa3"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-fine.csv",
+      "bytes": 148461,
+      "sha256": "9c68e547fc127eaa8f2567a72831006964255c418cfe3551b9a501d89865c0a2"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-medium-gauss085.csv",
+      "bytes": 74320,
+      "sha256": "9162ea2bd232e60b7eb3779703b7027889c87d4c5689b1c33bcbbfb869cccc26"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-medium-gcap03.csv",
+      "bytes": 74359,
+      "sha256": "e0b2fcd2eacd37be7ee6eb734ddd3c341b2c7b263c4ba482d4bf88ae8794b745"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-medium-gcap07.csv",
+      "bytes": 74408,
+      "sha256": "505834617b4ac217612765746ef7b2564245860f0373d29fb07d5aedd5f36177"
+    },
+    {
+      "path": "profile_byuA-1200sccm-750C-medium.csv",
+      "bytes": 74347,
+      "sha256": "fcbe027d2ab53ec8261bf7e5358a7f5d4859203aebc03419988fab6b3007803b"
+    },
+    {
+      "path": "profile_byuA-1200sccm-900C-medium.csv",
+      "bytes": 74342,
+      "sha256": "fc9636f84a1a748fee92280e134f0403b1645a739c1b1e89f632ab38807d7f32"
+    },
+    {
+      "path": "profile_byuA-200sccm-1000C-medium.csv",
+      "bytes": 75162,
+      "sha256": "e0d2d140ba94ea6c021b4d4df1ebe16106e55d63ee4330ba21ea66afacd06bd5"
+    },
+    {
+      "path": "profile_byuA-200sccm-750C-medium.csv",
+      "bytes": 75156,
+      "sha256": "5b6b312f33864a4ba671ba76cebe100fce5df7da1e03a068bc2b44405d859fdb"
+    },
+    {
+      "path": "profile_byuA-600sccm-1000C-medium.csv",
+      "bytes": 74666,
+      "sha256": "5f2b924859628f75ba9c37006ec3afad6613a4307fcd9d381c75ebac607c3521"
+    },
+    {
+      "path": "profile_byuA-600sccm-750C-medium.csv",
+      "bytes": 74683,
+      "sha256": "9df568965b079b789abc36a32b3d244093ab6487922b3389a678bd41f8c2eb21"
+    },
+    {
+      "path": "profile_byuA-850sccm-1000C-medium.csv",
+      "bytes": 74578,
+      "sha256": "5b4aeb624cadef9f6e468b6afaf078ce983c7ad259a7c9503cc58d1e677b2854"
+    },
+    {
+      "path": "profile_byuB-322sccm-750C-medium.csv",
+      "bytes": 74949,
+      "sha256": "1c8fcdb09a1ca0a6ba2e12ab6a40eec8ea5f13f7a88adfd50186d9e6976ccc0f"
+    },
+    {
+      "path": "profile_infil-389.4sccm-900C-medium.csv",
+      "bytes": 75042,
+      "sha256": "5f537b1f65e2780fa4b4d47e3268a91f5071379e028ae1a88f4ba019d5f1d6e6"
+    },
+    {
+      "path": "profile_mit-598sccm-650C-medium.csv",
+      "bytes": 74706,
+      "sha256": "e418a116b80133e706f8b1fb6bee73ae36c3ccc3b51b20f628bd0518c7adb745"
+    },
+    {
+      "path": "quartz_stress.json",
+      "bytes": 3214,
+      "sha256": "0ae44fe869aaff7f2225177fecf98daedb79588d3e16274879bb77f4c43b1530"
+    },
+    {
+      "path": "run_byuA-1050sccm-750C-medium.json",
+      "bytes": 671,
+      "sha256": "e181837eeea874a51a2727dba5e3cf2ba9c9547195a91424a6ef1ab1beee3d2e"
+    },
+    {
+      "path": "run_byuA-1200sccm-1000C-medium.json",
+      "bytes": 668,
+      "sha256": "8f0098da5866bc386b13deddd12eaa90a846910a41574f118b135a62c9150c52"
+    },
+    {
+      "path": "run_byuA-1200sccm-600C-medium.json",
+      "bytes": 669,
+      "sha256": "5b6c770914a495a6d9f22bf01d6cf6c2a8da13b066217cb33107262f423dc4e7"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-3d-g0.json",
+      "bytes": 398,
+      "sha256": "c7645e3cba617afe8c50cfebd1b63deb4f21dafd1077b1d57ee329553cfdeb06"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-3d-g1.json",
+      "bytes": 398,
+      "sha256": "562f419b3e5047b29ca7d7df3a3337b9dd0aedbec99b69f49e33aa93f064aec6"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-coarse.json",
+      "bytes": 665,
+      "sha256": "ceaf1a53e64e5fa96523c7d99f14fbce550e7e4736d9a863f75174f06febba36"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-fine.json",
+      "bytes": 665,
+      "sha256": "2082e134955c124a7f6d8851b6e9515f5b4e69cdada8112e2b4c5746cfb07318"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-medium-gauss085.json",
+      "bytes": 678,
+      "sha256": "060c9e4c6a10fef72a4db1aa7faf4a8c8b5875a08382000bb72e1c1514ec9e1c"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-medium-gcap03.json",
+      "bytes": 675,
+      "sha256": "6905c83a4c0f966b835adddb8e2c872d7eb00324dd8cf16058ffe8f6b70df454"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-medium-gcap07.json",
+      "bytes": 677,
+      "sha256": "bb7ec8b9392bbcd788743d1e38b49a66429e0240f26057adb37bb264361b265f"
+    },
+    {
+      "path": "run_byuA-1200sccm-750C-medium.json",
+      "bytes": 668,
+      "sha256": "b74b7886a347d4e290e443072faa956fc71f258c91bf3d36e8ca310f601cac96"
+    },
+    {
+      "path": "run_byuA-1200sccm-900C-medium.json",
+      "bytes": 669,
+      "sha256": "861ea2938a4c7171f71c844057656692f7dd24d97e595a2e58069334e1c48c3d"
+    },
+    {
+      "path": "run_byuA-200sccm-1000C-medium.json",
+      "bytes": 670,
+      "sha256": "38eea1507e5ee3f05ad6bd281a0a576a2abea83edf21a89e8b191a86fe472568"
+    },
+    {
+      "path": "run_byuA-200sccm-750C-medium.json",
+      "bytes": 667,
+      "sha256": "6760ce9537bb4d7e5eab2b52041a87aaa39a70cdd65c6750d91e88857bc9bca3"
+    },
+    {
+      "path": "run_byuA-600sccm-1000C-medium.json",
+      "bytes": 668,
+      "sha256": "50501a3394e511c03af0605dc52ea2cdf7e99ecdeea9eb9a3935eddd0167f685"
+    },
+    {
+      "path": "run_byuA-600sccm-750C-medium.json",
+      "bytes": 667,
+      "sha256": "60cf8b9b0bd60d641fce336c5523d6b256dbc838da90017842ef14b5e1d1ba04"
+    },
+    {
+      "path": "run_byuA-850sccm-1000C-medium.json",
+      "bytes": 668,
+      "sha256": "8e9e22bad71df36911c52cf74ceac3819874ba10956d5883c52aa954537ebd2f"
+    },
+    {
+      "path": "run_byuB-322sccm-750C-medium.json",
+      "bytes": 669,
+      "sha256": "dec8fedab696320cf09461d68e587acfe9c38443c65d3bacb097e0bb812f6a74"
+    },
+    {
+      "path": "run_infil-389.4sccm-900C-medium.json",
+      "bytes": 669,
+      "sha256": "ce3bac99fe4a2897f26e37ef1b5f24de841c911880df0299249f7a73d3a68cfd"
+    },
+    {
+      "path": "run_mit-598sccm-650C-medium.json",
+      "bytes": 696,
+      "sha256": "0a4121adda3de029f0bd529ef0b4736c9dea9cd58ae1b07a49ba8d71516c2003"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 21227,
+      "sha256": "78a5531dae595eec5a5a18582020ff282fd5cecfe54aa033a12d9095baea45ef"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 1994,
+      "sha256": "124ff8a4ff751a357e32e61f2f267716a933f23305624323af487d0da04bf9fa"
+    },
+    {
+      "path": "tube3d_compare_byuA-1200sccm-750C.json",
+      "bytes": 1407,
+      "sha256": "d9e5d7d3985e6dc07b28474bbd38ddd13c52c43a84cd0de814ba65e794cc666f"
+    }
+  ]
+}

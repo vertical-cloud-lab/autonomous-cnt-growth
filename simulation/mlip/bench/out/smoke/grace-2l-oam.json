@@ -1,0 +1,11 @@
+{
+ "model": "grace-2l-oam",
+ "desc": "GRACE-2L-OAM (OMat24 then sAlex + MPtrj)",
+ "load_s": 3.4,
+ "fe54_s": 5.269,
+ "fe54_step_s": 0.266,
+ "e_fe_bcc_per_atom": -8.44607058480611,
+ "fmax_fe_bcc": 2.8429811258783155e-15,
+ "e_c2h4": -31.331538418528286,
+ "ok": true
+}

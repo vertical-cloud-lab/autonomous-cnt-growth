@@ -1,0 +1,204 @@
+{
+ "field": {
+  "kind": "npz",
+  "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_sapphire_sw_T.npz",
+  "case": "h2ar60_950_bare_sapphire_sw",
+  "level": "coarse",
+  "expected_mesh_hash": "72bb4f7991a2",
+  "mesh_hash": "72bb4f7991a2"
+ },
+ "material": "sapphire",
+ "thermal_model_window_C": {
+  "max": 41.8,
+  "min": 40.29,
+  "center_vac": 41.78,
+  "center_air": 41.72,
+  "rim": 40.45,
+  "dT_max_min": 1.5
+ },
+ "command": "python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_sapphire_sw_T.npz --analytic-only sapphire",
+ "note": "free thin disc and restrained-plate bending only (the formulas of the Kodial runs); the Kodial sleeve FE put its peak at 1.24-1.32 times the free disc's rim hoop (seal corner)",
+ "cases": {
+  "low": {
+   "alpha_E_MPa_per_K": 1.675,
+   "free_disc_mid_plane": {
+    "T_center_C": 41.74,
+    "T_rim_C": 40.46,
+    "T_area_mean_C": 41.06,
+    "hoop_rim_MPa": 1.015,
+    "radial_hoop_center_MPa": -0.57
+   },
+   "free_disc_thickness_mean": {
+    "T_center_C": 41.75,
+    "T_rim_C": 40.45,
+    "T_area_mean_C": 41.06,
+    "hoop_rim_MPa": 1.034,
+    "radial_hoop_center_MPa": -0.571
+   },
+   "restrained_plate_bending": {
+    "dT_vac_minus_air_center_K": 0.07,
+    "dT_vac_minus_air_rim_K": -0.16,
+    "sigma_center_MPa": 0.076,
+    "sigma_rim_MPa": -0.183,
+    "note": "alpha E dT_z / (2 (1 - nu)), each face of a plate held flat; a free plate bends to the linear part of T(z) with no stress"
+   },
+   "formulas": {
+    "hoop_rim": "sigma_theta(b) = alpha E (T_mean - T(b)), T_mean area-weighted (free thin disc, plane stress; Timoshenko and Goodier sec. 152, as validation V4)",
+    "center": "sigma_r(0) = sigma_theta(0) = alpha E (T_mean - T(0)) / 2"
+   },
+   "profile_C": {
+    "vac": [
+     41.79,
+     41.76,
+     41.7,
+     41.58,
+     41.43,
+     41.23,
+     41.0,
+     40.73,
+     40.35
+    ],
+    "mid": [
+     41.74,
+     41.72,
+     41.65,
+     41.54,
+     41.39,
+     41.2,
+     40.97,
+     40.71,
+     40.46
+    ],
+    "air": [
+     41.72,
+     41.7,
+     41.63,
+     41.52,
+     41.36,
+     41.17,
+     40.94,
+     40.69,
+     40.51
+    ],
+    "thickness_mean": [
+     41.75,
+     41.72,
+     41.66,
+     41.54,
+     41.39,
+     41.2,
+     40.97,
+     40.71,
+     40.45
+    ]
+   },
+   "profile_r_mm": [
+    0.0,
+    3.97,
+    7.93,
+    11.9,
+    15.87,
+    19.84,
+    23.8,
+    27.77,
+    31.74
+   ]
+  },
+  "high": {
+   "alpha_E_MPa_per_K": 3.619,
+   "free_disc_mid_plane": {
+    "T_center_C": 41.74,
+    "T_rim_C": 40.46,
+    "T_area_mean_C": 41.06,
+    "hoop_rim_MPa": 2.193,
+    "radial_hoop_center_MPa": -1.231
+   },
+   "free_disc_thickness_mean": {
+    "T_center_C": 41.75,
+    "T_rim_C": 40.45,
+    "T_area_mean_C": 41.06,
+    "hoop_rim_MPa": 2.233,
+    "radial_hoop_center_MPa": -1.233
+   },
+   "restrained_plate_bending": {
+    "dT_vac_minus_air_center_K": 0.07,
+    "dT_vac_minus_air_rim_K": -0.16,
+    "sigma_center_MPa": 0.165,
+    "sigma_rim_MPa": -0.396,
+    "note": "alpha E dT_z / (2 (1 - nu)), each face of a plate held flat; a free plate bends to the linear part of T(z) with no stress"
+   },
+   "formulas": {
+    "hoop_rim": "sigma_theta(b) = alpha E (T_mean - T(b)), T_mean area-weighted (free thin disc, plane stress; Timoshenko and Goodier sec. 152, as validation V4)",
+    "center": "sigma_r(0) = sigma_theta(0) = alpha E (T_mean - T(0)) / 2"
+   },
+   "profile_C": {
+    "vac": [
+     41.79,
+     41.76,
+     41.7,
+     41.58,
+     41.43,
+     41.23,
+     41.0,
+     40.73,
+     40.35
+    ],
+    "mid": [
+     41.74,
+     41.72,
+     41.65,
+     41.54,
+     41.39,
+     41.2,
+     40.97,
+     40.71,
+     40.46
+    ],
+    "air": [
+     41.72,
+     41.7,
+     41.63,
+     41.52,
+     41.36,
+     41.17,
+     40.94,
+     40.69,
+     40.51
+    ],
+    "thickness_mean": [
+     41.75,
+     41.72,
+     41.66,
+     41.54,
+     41.39,
+     41.2,
+     40.97,
+     40.71,
+     40.45
+    ]
+   },
+   "profile_r_mm": [
+    0.0,
+    3.97,
+    7.93,
+    11.9,
+    15.87,
+    19.84,
+    23.8,
+    27.77,
+    31.74
+   ]
+  }
+ },
+ "strength_MPa": {
+  "apparent_elastic_limit": 300.0,
+  "flexural_3pt": 690.0
+ },
+ "sources": {
+  "E": "335 GPa, Poisson 0.25: Crystran, Sapphire (Al2O3) data page (crystran_sapphire); 470 GPa, Poisson 0.18-0.29: Kyocera single-crystal sapphire catalog p. 4 (kyocera_sapphire). Sapphire is anisotropic",
+  "cte": "low: 5.0e-6/K perpendicular to the c axis (Crystran; 5.6e-6 parallel; it notes that makers disagree). high: 7.7e-6/K parallel to the c axis, mean 40-400 C (Kyocera; 7.0e-6 perpendicular), an upper bound for a window at 20-60 C",
+  "strength": "apparent elastic limit 300 MPa (Crystran); flexural strength 690 MPa (Kyocera). No maker gives a long-term design allowable"
+ },
+ "worst_rim_hoop_MPa": 2.233,
+ "fraction_of_lower_strength": 0.0074
+}

@@ -1,0 +1,21 @@
+{
+ "model": "grace-2l-omat",
+ "pass": true,
+ "structures": {
+  "fe54_c_oct": {
+   "dE_per_atom_eV": 0.0,
+   "max_dF_eV_A": 0.0,
+   "pass": true
+  },
+  "fe55_c20": {
+   "dE_per_atom_eV": -8.881784197001252e-16,
+   "max_dF_eV_A": 0.0,
+   "pass": true
+  },
+  "fe55_c2h4x8_h2x6": {
+   "dE_per_atom_eV": 8.881784197001252e-16,
+   "max_dF_eV_A": 0.0,
+   "pass": true
+  }
+ }
+}

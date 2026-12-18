@@ -1,0 +1,60 @@
+{
+ "model": "7net-omni-mpa",
+ "T_K": 1073.0,
+ "nFe": 55,
+ "n_c2h4": 30,
+ "n_h2": 20,
+ "box_A": 25.0,
+ "dt_fs": 0.75,
+ "H_mass": 2.014,
+ "t_ps": [
+  0.0,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "census": [
+  {
+   "CH_bonds": 120,
+   "CC_bonds": 30,
+   "C_on_Fe": 0,
+   "C_bare": 0,
+   "C_dissolved": 0,
+   "H2_left": 20,
+   "H_on_Fe": 0,
+   "C2H4_intact_gas": 30
+  },
+  {
+   "CH_bonds": 120,
+   "CC_bonds": 30,
+   "C_on_Fe": 0,
+   "C_bare": 0,
+   "C_dissolved": 0,
+   "H2_left": 20,
+   "H_on_Fe": 0,
+   "C2H4_intact_gas": 30
+  },
+  {
+   "CH_bonds": 120,
+   "CC_bonds": 30,
+   "C_on_Fe": 0,
+   "C_bare": 0,
+   "C_dissolved": 0,
+   "H2_left": 20,
+   "H_on_Fe": 0,
+   "C2H4_intact_gas": 30
+  },
+  {
+   "CH_bonds": 119,
+   "CC_bonds": 30,
+   "C_on_Fe": 0,
+   "C_bare": 0,
+   "C_dissolved": 0,
+   "H2_left": 19,
+   "H_on_Fe": 0,
+   "C2H4_intact_gas": 29
+  }
+ ],
+ "s_per_step": 0.10402500958072212,
+ "s_per_step_last_block": 0.10067502896588548
+}

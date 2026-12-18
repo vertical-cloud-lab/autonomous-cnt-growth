@@ -1,0 +1,92 @@
+# Plata et al. 2010, ACS Nano 4, 7185-7192, doi:10.1021/nn101842g. Supporting Information file nn101842g_si_001.pdf,
+# Table S1 (a) and (b), "VOC content of test gas reaction effluents" (SI pages S5-S6). Read on screen in the publisher's
+# embedded figshare viewer through BYU's network (2026-12-11); typed from the printed table, not digitized. Values are
+# exactly as printed (mantissa(exponent) notation in the *_printed columns); *_atm columns are the same numbers converted.
+# Units: partial pressure, atm, "at room temperature (20 C)"; sd = one standard deviation as printed (italics in the table).
+# Blank cell in the table = not reported (below detection, about 0.1 ppmv = 1e-7 atm, per the Methods; the table does not say).
+# Conditions (main-text Methods and SI Figure S4): gases premixed and passed through a resistively heated quartz preheater
+# tube, 4 mm i.d. x 300 mm, operated "on" at 1000 C or "off" at room temperature (21 C); cooled to room temperature;
+# then into a cold-wall quartz reactor tube (4.8 x 22.9 cm) with a resistively heated Si platform at 725 C (IR-controlled)
+# holding Fe (1 nm)/Al2O3 (10 nm) on Si. Feed C2H4/H2/He = 120/310/174 sccm (total 604 sccm, about 1 atm) for the
+# preheater on/off cases; in the test-gas cases the preheater was off and the test gas was added after the preheater,
+# replacing part of the He so the total stayed 604 sccm. Main text gives test-gas partial pressures of 9.8e-3 atm
+# (methane, acetylene, propyne) and 3.0e-3 atm (vinylacetylene = but-1-en-3-yne); the SI does not restate them.
+# Sampling: stainless steel canister downstream of the reactor tube, flushed for the whole growth and sealed just after
+# growth ended; GC-FID-TCD calibrated with standard mixtures. So these are reactor EFFLUENT values (preheater plus the
+# cold-wall reactor with the hot platform), not the gas leaving the preheater alone.
+# Not in the table: ethylene, acetylene, hydrogen, helium (H2 and He were measured by a separate GC-TCD but not tabulated).
+# The SI captions say the entries match "the CNT growth rate curves that appear in Figure 2a"; in the published article
+# the test-gas growth comparison is Figure 3, so the SI numbering appears to be from an earlier draft (not confirmed).
+# Caution: the +but-1-en-3-yne effluent shows only 4.3e-5 atm but-1-en-3-yne, far below the 3.0e-3 atm the main text says
+# was delivered; do not use that cell as a check on delivered concentration.
+case,species,partial_pressure_printed,sd_printed,partial_pressure_atm,sd_atm
+preheater_on,methane,3.7(-3),1(-4),0.0037,0.0001
+preheater_on,ethane,1.7(-2),1(-3),0.017,0.001
+preheater_on,propylene,7.1(-4),2(-5),0.00071,2e-05
+preheater_on,propane,3.2(-5),1(-6),3.2e-05,1e-06
+preheater_on,propyne,1.7(-4),1(-5),0.00017,1e-05
+preheater_on,"1,3-butadiene",3.6(-3),1(-4),0.0036,0.0001
+preheater_on,but-1-en-3-yne,2.7(-4),1(-5),0.00027,1e-05
+preheater_on,"1,2-butadiene",1.2(-4),1(-5),0.00012,1e-05
+preheater_on,"1,3-butadiyne",3.0(-5),1(-6),3e-05,1e-06
+preheater_on,cyclopentadiene,1.4(-5),1(-6),1.4e-05,1e-06
+preheater_on,pentene,1.2(-5),1(-6),1.2e-05,1e-06
+preheater_on,pentane,1.7(-4),1(-5),0.00017,1e-05
+preheater_on,benzene,3.1(-4),1(-5),0.00031,1e-05
+preheater_off,methane,6.7(-5),6(-6),6.7e-05,6e-06
+preheater_off,ethane,8.8(-3),8(-4),0.0088,0.0008
+preheater_off,propylene,2.0(-5),2(-6),2e-05,2e-06
+preheater_off,propane,2.0(-6),8(-7),2e-06,8e-07
+preheater_off,propyne,4.4(-7),5(-8),4.4e-07,5e-08
+preheater_off,"1,3-butadiene",8.4(-5),8(-6),8.4e-05,8e-06
+preheater_off,but-1-en-3-yne,1.1(-5),1(-6),1.1e-05,1e-06
+preheater_off,"1,2-butadiene",1.3(-6),1(-7),1.3e-06,1e-07
++methane,methane,1.2(-2),1(-3),0.012,0.001
++methane,ethane,7.8(-3),3(-4),0.0078,0.0003
++methane,propylene,3.7(-5),2(-6),3.7e-05,2e-06
++methane,propane,3.9(-6),2(-7),3.9e-06,2e-07
++methane,propyne,4.8(-5),2(-6),4.8e-05,2e-06
++methane,"1,3-butadiene",7.9(-5),3(-6),7.9e-05,3e-06
++methane,but-1-en-3-yne,1.1(-5),1(-6),1.1e-05,1e-06
++methane,"1,2-butadiene",1.5(-6),1(-7),1.5e-06,1e-07
++ethane,methane,9.1(-5),8(-6),9.1e-05,8e-06
++ethane,ethane,2.1(-2),2(-3),0.021,0.002
++ethane,propylene,4.8(-5),4(-6),4.8e-05,4e-06
++ethane,propane,5.3(-6),4(-7),5.3e-06,4e-07
++ethane,propyne,4.8(-5),4(-6),4.8e-05,4e-06
++ethane,"1,3-butadiene",2.2(-4),2(-5),0.00022,2e-05
++ethane,but-1-en-3-yne,2.5(-5),2(-6),2.5e-05,2e-06
+"+1,3-butadiene",methane,4.0(-4),1(-5),0.0004,1e-05
+"+1,3-butadiene",ethane,9.3(-3),1(-4),0.0093,0.0001
+"+1,3-butadiene",propylene,2.8(-4),1(-5),0.00028,1e-05
+"+1,3-butadiene",propane,1.5(-5),2(-6),1.5e-05,2e-06
+"+1,3-butadiene",propyne,1.0(-4),1(-5),0.0001,1e-05
+"+1,3-butadiene","1,3-butadiene",1.0(-2),1(-3),0.01,0.001
+"+1,3-butadiene",but-1-en-3-yne,6.4(-4),1(-5),0.00064,1e-05
+"+1,3-butadiene","1,2-butadiene",2.8(-4),4(-5),0.00028,4e-05
+"+1,3-butadiene",cyclopentadiene,1.2(-5),1(-6),1.2e-05,1e-06
+"+1,3-butadiene",benzene,1.0(-4),5(-5),0.0001,5e-05
++but-1-en-3-yne,methane,1.0(-4),1(-5),0.0001,1e-05
++but-1-en-3-yne,ethane,8.5(-3),5(-4),0.0085,0.0005
++but-1-en-3-yne,propylene,5.8(-5),4(-6),5.8e-05,4e-06
++but-1-en-3-yne,propane,4.2(-6),1(-6),4.2e-06,1e-06
++but-1-en-3-yne,propyne,8.9(-6),2(-6),8.9e-06,2e-06
++but-1-en-3-yne,"1,3-butadiene",5.2(-4),3.3(-5),0.00052,3.3e-05
++but-1-en-3-yne,but-1-en-3-yne,4.3(-5),3(-6),4.3e-05,3e-06
++but-1-en-3-yne,"1,2-butadiene",1.1(-5),1(-6),1.1e-05,1e-06
++but-1-en-3-yne,"1,3-butadiyne",2.4(-6),4(-7),2.4e-06,4e-07
++but-1-en-3-yne,pentene,3.2(-6),4(-7),3.2e-06,4e-07
++but-1-en-3-yne,pentane,2.5(-6),1(-7),2.5e-06,1e-07
++propyne,methane,3.3(-4),1(-5),0.00033,1e-05
++propyne,ethane,6.1(-3),1(-4),0.0061,0.0001
++propyne,propylene,1.3(-3),1(-4),0.0013,0.0001
++propyne,propane,1.3(-4),1(-5),0.00013,1e-05
++propyne,propyne,8.5(-3),1(-4),0.0085,0.0001
++propyne,"1,3-butadiene",1.5(-4),1(-5),0.00015,1e-05
++propyne,but-1-en-3-yne,2.2(-5),1(-6),2.2e-05,1e-06
++propyne,"1,2-butadiene",2.2(-6),1(-7),2.2e-06,1e-07
++propyne,"1,3-butadiyne",1.5(-6),1(-7),1.5e-06,1e-07
++propyne,cyclopentadiene,7.0(-6),2(-6),7e-06,2e-06
++propyne,pentene,6.5(-6),1(-7),6.5e-06,1e-07
++propyne,pentane,3.7(-5),1(-6),3.7e-05,1e-06
++propyne,hexene,3.5(-4),1(-5),0.00035,1e-05

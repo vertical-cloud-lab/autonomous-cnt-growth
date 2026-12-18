@@ -1,0 +1,18 @@
+# dataset: Viteri2025_c2h4_pyrolysis_1atm_light_gases
+# title: Ethylene conversion and outlet C2H2, CH4 and H2 from pyrolysis of 3 % ethylene in argon at 1 atm in a quartz flow reactor (about 3 s), 1275-1475 K, no additive (the 0 ppm NH3 baseline)
+# serves: Run 3 (1 atm plug-flow validation at and above the preheater's 1000 C limit); Run 7 (C2H2 and CH4 as pyrolytic carbon precursors); Run 2 (long-residence limit)
+# source: F. Viteri, M. Soler, P. Starace, M. Abian, M. U. Alzueta, "Pyrolysis of ethylene - ammonia mixture: Formation of soot, gases and PAH", Proc. Combust. Inst. 41, 105900 (2025)
+# doi: 10.1016/j.proci.2025.105900
+# location: Fig. 1a (C2H4 conversion) and Fig. 3a-c (C2H2, CH4, H2), 0 ppm NH3 points, pp. 2-4; conditions Section 2, p. 2
+# access: oa (CC BY-NC 4.0; publisher PDF deposited in the University of Zaragoza repository Zaguan, record 164094)
+# extraction: digitized-raster (Fig. 3: 593 x 1523 px image; y axes calibrated on 11-15 tick marks per panel by least squares, max residual 0.66 px = 14 ppm C2H2, 22 ppm CH4, 165 ppm H2; Fig. 1a: 598 x 820 px, broken axis calibrated on the 87.5-100 % ticks of the upper segment, 13.6 px per %; isolated markers by bounding-box center, overlapping circle/cross pairs read on 8x crops)
+# uncertainty: reading +/-1.5 px = +/-33 ppm (C2H2), +/-76 ppm (CH4), +/-540 ppm (H2), +/-0.2 % (conversion) for isolated markers, double that where the 1375 K circle and 1475 K cross overlap; source states GC uncertainty +/-5 % or a minimum of 10 ppm (p. 2) and no error bars on these points
+# verified: Run 10 (gas-chemistry helper A), 2026-12-11: full text read (7 pp.); the text says C2H4 conversion is nearly 100 % under all conditions (p. 2), consistent with 92.9-97.8 % here; the residence-time formula tr = 4168/T matches agent-derived 4171/T from the stated 45 mm i.d., 160 mm isothermal zone and 1000 mL(STP)/min; the text's H2 ranges (40000-80000 ppm at 1275 K, 70000-110000 ppm at 1475 K, p. 3) span the NH3 cases and do not match Fig. 3c exactly (36000-52000 and 50000-92000 ppm read here): the figure values are reported
+# conditions: 30000 ppm C2H4 in Ar, no NH3; 1 atm; vertical quartz tube 45 mm i.d. x 800 mm in an electric furnace, air-cooled inlet and outlet confine a quasi-isothermal zone of 160 mm; total flow 1000 mL(STP)/min; residence time in the isothermal zone tr(s) = 4168/T(K) (2.83-3.27 s); 3 h runs with soot collected on a quartz fiber filter, PAH on XAD-2 resin; outlet gas by GC (Agilent 6890N) and micro-GC (Agilent 990), TCD and FID; outlet concentrations in ppm by volume
+# notes: These conditions (dilute, about 3 s) are far beyond the instrument's 1 s preheat; they bound the long-residence limit. Benzene and toluene were measured but are not plotted for these cases. Soot mass, PAH and the elemental analysis are in Fig. 2 and Table 2 (not extracted). agent-derived: inlet carbon 60000 ppm C; C2H2 + CH4 + unconverted C2H4 hold about 28 % of it at 1275 K, consistent with heavy soot and PAH formation (the paper's carbon balance closes near 92 % including soot, p. 3).
+# use: Run 3: isothermal 1 atm plug flow at 1275, 1375 and 1475 K for tr = 4168/T s with 3 % C2H4 in Ar; compare conversion and outlet C2H2, CH4, H2. A mechanism without soot/PAH growth will overpredict C2H2 and H2 balance closure; say so when comparing.
+# units: T_K=K; residence_time_s=s; C2H4_conversion_pct=%; C2H4_conversion_unc_pct=%; C2H2_ppm=ppm; C2H2_unc_ppm=ppm; CH4_ppm=ppm; CH4_unc_ppm=ppm; H2_ppm=ppm; H2_unc_ppm=ppm
+T_K,residence_time_s,C2H4_conversion_pct,C2H4_conversion_unc_pct,C2H2_ppm,C2H2_unc_ppm,CH4_ppm,CH4_unc_ppm,H2_ppm,H2_unc_ppm
+1275,3.27,92.9,0.2,4891,33,2883,76,36180,540
+1375,3.03,97.1,0.4,3217,66,1222,152,46858,1080
+1475,2.83,97.8,0.4,2885,66,655,152,50477,1080

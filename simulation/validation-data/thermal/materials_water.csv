@@ -1,0 +1,35 @@
+# dataset: materials_water
+# title: Liquid water properties at 101.325 kPa and 300 kPa, 15 to 60 C (cooling-coil water side)
+# serves: Run 1 (thermal FEA, copper cooling coil convection); Run 5 (power, heat and utilities budget)
+# source: IAPWS-95 equation of state (Wagner and Pruss, J. Phys. Chem. Ref. Data 31, 387-535, 2002), IAPWS 2008 viscosity (Huber et al., J. Phys. Chem. Ref. Data 38, 101-125, 2009) and IAPWS 2011 thermal conductivity (Huber et al., J. Phys. Chem. Ref. Data 41, 033102, 2012), evaluated with CoolProp 8.1.0 (PropsSI, fluid "Water")
+# doi: 10.1063/1.1461829
+# location: not applicable (computed from the formulations; script compute_water_coolprop.py in this folder)
+# access: oa (CoolProp open-source implementation; NIST Chemistry WebBook fluid page used for the cross-check)
+# extraction: computed (IAPWS-95 density and cp, IAPWS 2008 viscosity, IAPWS 2011 conductivity, via CoolProp 8.1.0 PropsSI; nu = mu/density; Pr from CoolProp)
+# uncertainty: the formulations' own uncertainties are stated in the IAPWS releases and the papers cited (not re-read in this run); values are printed to 4-5 significant figures; the agreement with NIST's independent implementation (verified) is to every printed digit
+# verified: Run 10 fork A, 2026-12-11: every 101.325 kPa row compared with the NIST Chemistry WebBook isobar for water (webbook.nist.gov fluid.cgi, ID C7732185, 0.101325 MPa, 15-60 C step 5 C, fetched 2026-12-11): density, cp, viscosity and conductivity agree to all printed digits (e.g. 20 C: 998.21 kg/m3, 4.1841 J/g/K, 0.0010016 Pa s, 0.59801 W/m/K; 60 C: 983.20 kg/m3, 4.1850 J/g/K, 0.00046604 Pa s, 0.65100 W/m/K)
+# conditions: liquid water, pure; 101.325 kPa (open drain) and 300 kPa (about 29 psig, typical building cold-water supply)
+# notes: the 300 kPa rows differ from the 101.325 kPa rows by less than 0.02 % in density, cp and conductivity and less than 0.01 % in viscosity, so either set serves the coil; lab tap or chiller water with additives (glycol) would need its own values. Script: for each p and T, PropsSI(D|C|L|V|Prandtl, "T", T+273.15, "P", p, "Water").
+# use: water-side heat transfer coefficient of the 1/4 in. copper coil (Dittus-Boelter or Gnielinski with these k, mu, Pr) and the water temperature rise budget (Run 5)
+# units: p_kPa=kPa; T_C=C; density_kg_m3=kg/m3; cp_J_kgK=J/(kg K); k_W_mK=W/(m K); mu_Pa_s=Pa s; nu_m2_s=m2/s; Pr=-
+p_kPa,T_C,density_kg_m3,cp_J_kgK,k_W_mK,mu_Pa_s,nu_m2_s,Pr
+101.325,15,999.103,4188.5,0.5888,1.1376e-03,1.1386e-06,8.092
+101.325,20,998.207,4184.1,0.5980,1.0016e-03,1.0034e-06,7.008
+101.325,25,997.048,4181.3,0.6065,8.9002e-04,8.9266e-07,6.136
+101.325,30,995.649,4179.8,0.6144,7.9722e-04,8.0071e-07,5.424
+101.325,35,994.033,4179.3,0.6217,7.1913e-04,7.2344e-07,4.834
+101.325,40,992.216,4179.4,0.6285,6.5273e-04,6.5785e-07,4.341
+101.325,45,990.213,4180.1,0.6348,5.9577e-04,6.0166e-07,3.923
+101.325,50,988.035,4181.3,0.6406,5.4652e-04,5.5313e-07,3.567
+101.325,55,985.693,4183.0,0.6460,5.0362e-04,5.1093e-07,3.261
+101.325,60,983.196,4185.0,0.6510,4.6604e-04,4.7400e-07,2.996
+300.000,15,999.195,4187.8,0.5889,1.1375e-03,1.1384e-06,8.088
+300.000,20,998.298,4183.4,0.5981,1.0015e-03,1.0032e-06,7.005
+300.000,25,997.137,4180.7,0.6066,8.8999e-04,8.9255e-07,6.134
+300.000,30,995.738,4179.3,0.6145,7.9722e-04,8.0063e-07,5.422
+300.000,35,994.121,4178.7,0.6218,7.1914e-04,7.2339e-07,4.833
+300.000,40,992.304,4178.9,0.6286,6.5275e-04,6.5782e-07,4.340
+300.000,45,990.300,4179.7,0.6349,5.9580e-04,6.0164e-07,3.922
+300.000,50,988.122,4180.9,0.6407,5.4656e-04,5.5313e-07,3.566
+300.000,55,985.780,4182.5,0.6461,5.0367e-04,5.1093e-07,3.260
+300.000,60,983.283,4184.5,0.6511,4.6608e-04,4.7401e-07,2.995

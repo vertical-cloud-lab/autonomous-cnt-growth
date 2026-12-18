@@ -1,0 +1,60 @@
+=== 2026-12-11T11:00:01Z bench_dataset.py --model orb-v3-c-inf-omat   (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+W1211 11:18:59.225000 7012 torch/_dynamo/convert_frame.py:2061] [15/256] torch._dynamo hit config.accumulated_recompile_limit (256)
+W1211 11:18:59.225000 7012 torch/_dynamo/convert_frame.py:2061] [15/256]    function: 'torch_dynamo_resume_in_forward_at_205' (/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/forcefield/models/conservative_regressor.py:205)
+W1211 11:18:59.225000 7012 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
+W1211 11:18:59.225000 7012 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1211 11:18:59.225000 7012 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 2.30 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 0.56 ms  (cached)
+{
+ "model": "orb-v3-c-inf-omat",
+ "desc": "ORB v3 conservative, inf neighbors, OMat24",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 46.77050270797849,
+ "e_rmse_meV_atom_bs_sd": 3.902751032453391,
+ "f_rmse_eV_A": 0.264312255987859,
+ "f_rmse_bs_sd": 0.005470569641715323,
+ "f_mae_eV_A": 0.1903592562656516,
+ "f_rmse_Fe": 0.2453016376382386,
+ "f_rmse_C": 0.2723807052939281,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.462980257470326,
+  "C": 1.1285159571841754
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 47.75071299146243,
+   "f_rmse": 0.27663300719143946
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 53.40366180115445,
+   "f_rmse": 0.2225719067172086
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 33.024823558054855,
+   "f_rmse": 0.18842133400373154
+  }
+ },
+ "seconds": 1296.1,
+ "s_per_atom_eval": 0.0475732561119501
+}
+exit 0

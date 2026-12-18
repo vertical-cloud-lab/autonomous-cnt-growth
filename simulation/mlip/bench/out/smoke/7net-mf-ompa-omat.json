@@ -1,0 +1,11 @@
+{
+ "model": "7net-mf-ompa-omat",
+ "desc": "SevenNet-MF-ompa, omat24 head",
+ "load_s": 2.3,
+ "fe54_s": 3.502,
+ "fe54_step_s": 4.042,
+ "e_fe_bcc_per_atom": -8.26763124819155,
+ "fmax_fe_bcc": 4.3888576328754425e-07,
+ "e_c2h4": -31.582275390625,
+ "ok": true
+}

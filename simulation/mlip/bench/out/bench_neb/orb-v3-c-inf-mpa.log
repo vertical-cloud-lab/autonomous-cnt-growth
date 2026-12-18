@@ -1,0 +1,55 @@
+=== 2026-12-11T11:06:38Z bench_neb.py --model orb-v3-c-inf-mpa  --reactions c2h2_ccd,c2h4_ads  (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 6.00 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 1.12 ms  (cached)
+orb-v3-c-inf-mpa c2h2_ccd {'error': 'RuntimeError: Did not converge'}
+orb-v3-c-inf-mpa c2h4_ads {'E_ads_initial': -1.022606372833252, 'seconds': 59.9}
+exit 0
+=== 2026-12-11T11:34:08Z bench_neb.py --model orb-v3-c-inf-mpa  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256] torch._dynamo hit config.accumulated_recompile_limit (256)
+W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256]    function: 'torch_dynamo_resume_in_forward_at_205' (/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/forcefield/models/conservative_regressor.py:205)
+W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
+W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+=== 2026-12-11T11:50:54Z bench_neb.py --model orb-v3-c-inf-mpa  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+W1211 12:00:27.192000 11218 torch/_dynamo/convert_frame.py:2061] [15/256] torch._dynamo hit config.accumulated_recompile_limit (256)
+W1211 12:00:27.192000 11218 torch/_dynamo/convert_frame.py:2061] [15/256]    function: 'torch_dynamo_resume_in_forward_at_205' (/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/forcefield/models/conservative_regressor.py:205)
+W1211 12:00:27.192000 11218 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
+W1211 12:00:27.192000 11218 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1211 12:00:27.192000 11218 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 6.62 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 0.67 ms  (cached)
+orb-v3-c-inf-mpa c2h2_ccd {'E_ads_initial': -2.4128315448760986, 'Ea': 0.6757640838623047, 'd_TS_A': 1.7644393349448149, 'max_at_end': False, 'dE_end_constrained': -0.7811336517333984, 'dE_end_released': -0.7864799499511719, 'd_CC_end_released_A': 2.9956258134615807, 'points_converged': 16, 'points': 16, 'method': 'drag', 'Ea_coarse': 0.5654125213623047, 'fine': [[1.744, 0.6207], [1.764, 0.6758], [1.784, 0.4288]], 'Ea_fine': 0.6757640838623047, 'd_TS_fine_A': 1.7644393349448149, 'seconds': 1199.6}
+exit 0

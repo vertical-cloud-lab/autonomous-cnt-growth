@@ -1,0 +1,21 @@
+# dataset: cebeci2014_modulus_vs_volume_fraction
+# title: Axial indentation modulus of as-grown (1 vol. %) and mechanically densified (10 and 20 vol. %) aligned MWCNT arrays, Berkovich and spherical tips
+# serves: Run 6 (forest mechanics: modulus against density for the homogenized model); Run 9 (mesoscale: modulus against density for mesocnt forests)
+# source: H. Cebeci, I. Y. Stein, B. L. Wardle, "Effect of nanofiber proximity on the mechanical behavior of high volume fraction aligned carbon nanotube arrays", Appl. Phys. Lett. 104, 023117 (2014)
+# doi: 10.1063/1.4862273
+# location: Table I (author manuscript p. 3, PDF p. 4); growth and densification, author manuscript p. 2 (PDF p. 3); test method, author manuscript p. 3 (PDF p. 4)
+# access: oa (MIT Open Access Articles, author manuscript, http://hdl.handle.net/1721.1/86881)
+# extraction: table-transcribed (Table I); density_g_cm3 computed as Vf x 1.7 g/cm3, the intrinsic CNT density the paper uses (Table I footnote and p. 2)
+# uncertainty: modulus_sd_MPa is the +/- the table gives (the paper does not say whether it is a standard deviation or an error of the mean; 25 indentations per condition, Fig. 2 caption); the Berkovich value at 1 vol. % is likely an underestimate because the tip radius (80 nm) is close to the inter-CNT spacing (about 80 nm), and the authors take the spherical value as more accurate there (p. 4)
+# verified: Run 10 main thread, 2026-12-11: Table I re-read in the author manuscript (PDF p. 4) and against the text (Eb 1.7 +/- 0.2, 150 +/- 11, 982 +/- 108 MPa; Es 8.9 +/- 0.7, 71.5 +/- 5.4 MPa, PDF p. 4); 816 +/- 64 MPa from Table I only
+# conditions: ethylene thermal CVD on 1 x 1 cm Si; arrays about 1 mm tall, MWCNT outer diameter about 8 nm (3-7 walls, inner diameter about 5 nm), as-grown Vf about 1 %, spacing about 80 nm (p. 2); delaminated with a razor blade and densified biaxially to 10 and 20 vol. %; indented on the side that faced the catalyst (avoiding the about 1 um entangled initiation region), so along the CNT axis; densified arrays laser-ablated (Nd:YAG 1064 and 816 nm) for a smooth surface; Hysitron Turboindenter, trapezoidal load with 5 s hold, depth 3 um at 1 vol. % and 1 um at 10 and 20 vol. %, Oliver-Pharr unloading slope; room temperature
+# notes: The 10 and 20 vol. % arrays are mechanically densified, not grown at that density; they represent forests compacted after growth, not a forest grown dense. The paper's Eq. 1 fits E(Vf) with E1% about 4 MPa and a minimum inter-CNT spacing of 4-6 nm; it reports that E scales far faster than Vf^2 above 10 vol. %. Specific moduli are the table's ranges (agent check: 0.10 = 1.7/(0.01 x 1700) and 0.52 = 8.9/17, in MPa m3/kg).
+# use: Calibrate or check the axial modulus against density of a homogenized forest model (Run 6) and the mesocnt forests' modulus against density (Run 9). Use the spherical value at 1 vol. % as the as-grown modulus (about 9 MPa); compare indentation moduli with compression moduli only with care (indentation samples a few um, at depths of 1-3 um).
+# units: vf_percent=%; spacing_nm=nm; density_g_cm3=g/cm3; indenter=-; modulus_MPa=MPa; modulus_sd_MPa=MPa; specific_modulus_low_MPa_m3_per_kg=MPa m3/kg; specific_modulus_high_MPa_m3_per_kg=MPa m3/kg; state=-
+vf_percent,spacing_nm,density_g_cm3,indenter,modulus_MPa,modulus_sd_MPa,specific_modulus_low_MPa_m3_per_kg,specific_modulus_high_MPa_m3_per_kg,state
+1,78.0,0.017,Berkovich,1.7,0.2,0.10,0.52,as-grown
+1,78.0,0.017,spherical,8.9,0.7,0.10,0.52,as-grown
+10,18.5,0.17,Berkovich,150,11,0.42,0.88,densified
+10,18.5,0.17,spherical,71.5,5.4,0.42,0.88,densified
+20,10.3,0.34,Berkovich,982,108,2.4,2.9,densified
+20,10.3,0.34,spherical,816,64,2.4,2.9,densified

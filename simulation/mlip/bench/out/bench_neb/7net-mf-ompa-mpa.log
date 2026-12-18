@@ -1,0 +1,10 @@
+=== 2026-12-11T12:05:56Z bench_neb.py --model 7net-mf-ompa-mpa  --reactions c2h2_ads,c2h4_ads  (threads 1)
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.
+  util.warn_no_tp_accelerator('SevenNetCalculator')
+7net-mf-ompa-mpa c2h2_ads {'E_ads_initial': -2.0591888427734375, 'seconds': 156.1}
+7net-mf-ompa-mpa c2h4_ads {'E_ads_initial': -0.5076618194580078, 'seconds': 102.3}
+exit 0

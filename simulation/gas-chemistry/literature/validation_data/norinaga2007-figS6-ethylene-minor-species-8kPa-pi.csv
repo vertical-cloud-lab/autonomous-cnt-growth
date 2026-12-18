@@ -1,0 +1,63 @@
+# Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res. 46, 3547-3557, doi:10.1021/ie061207p, Supporting Information
+# (50 pages), Figure S6: "Comparison of model predictions (lines) with experimental mole fraction profiles (symbols)
+# of minor species during ethylene pyrolysis in a flow reactor at 900 C and 8 kPa". Only the experimental SYMBOLS
+# were digitized. Read on screen in the publisher's embedded figshare viewer through BYU's network (2026-12-11);
+# the SI was not downloaded; screenshots kept on the runner only.
+# Same experiment as norinaga2007-fig1-ethylene-900C-8kPa-pi.csv (pure ethylene, 8 kPa, 900 C, 4 cm isothermal
+# zone, effective residence time; stated uncertainty +/-9% gases, +/-28% major and +/-32% minor condensing products).
+# Three log panels: (1) 1e-1 to 1e-4, ticks at 553.5/650/748/844 px; (2) 1e-2 to 1e-5, ticks 516.5/613/710.5/807;
+# (3) 1e-2 to 1e-7, decade ticks 838.5/897/955/1012/1070.5 (panel 3 is half the resolution of the others).
+# x: 0 to 1 s over 406.5 px; the four marker columns sit at 0.233, 0.474, 0.715, 0.954 s (Fig. 1 of the paper gives
+# 0.235, 0.475, 0.712, 0.952 for the same experiment). Marker centers from color masks; overlaps by class maps.
+# reading_rel_uncertainty = reading only, from the stated pixel uncertainty.
+# Why it matters for Run 3: vinylacetylene and propyne (and allene, propylene) are the species Plata et al. 2010 tie
+# to faster CNT growth; this is the only measured time series of them from pure ethylene that we have.
+time_s,species,mole_fraction,reading_rel_uncertainty,marker,panel,notes
+0.233,C4H4 (vinylacetylene),0.00128,0.05,red diamond,1,
+0.474,C4H4 (vinylacetylene),0.00172,0.05,red diamond,1,
+0.715,C4H4 (vinylacetylene),0.00166,0.05,red diamond,1,on the model line
+0.954,C4H4 (vinylacetylene),0.00156,0.05,red diamond,1,on the model line
+0.233,C3H6 (propylene),0.00249,0.07,magenta square,1,top half hidden by the propyne triangle; center from the bottom edge
+0.474,C3H6 (propylene),0.00495,0.05,magenta square,1,
+0.715,C3H6 (propylene),0.00472,0.05,magenta square,1,
+0.954,C3H6 (propylene),0.00461,0.05,magenta square,1,
+0.233,HCCCH3 (propyne),0.00287,0.05,black triangle,1,
+0.474,HCCCH3 (propyne),0.00308,0.05,black triangle,1,
+0.715,HCCCH3 (propyne),0.0028,0.05,black triangle,1,
+0.954,HCCCH3 (propyne),0.0024,0.05,black triangle,1,
+0.233,H2CCCH2 (allene),0.00062,0.07,yellow-green cross,1,touches the model line
+0.474,H2CCCH2 (allene),0.000698,0.05,yellow-green cross,1,
+0.715,H2CCCH2 (allene),0.000635,0.05,yellow-green cross,1,
+0.954,H2CCCH2 (allene),0.000612,0.05,yellow-green cross,1,
+0.233,toluene,7.12e-05,0.05,red diamond,2,on the model line
+0.474,toluene,0.000191,0.05,red diamond,2,
+0.715,toluene,0.000449,0.05,red diamond,2,
+0.954,toluene,0.000619,0.05,red diamond,2,
+0.233,phenylacetylene,0.00021,0.05,magenta square,2,
+0.474,phenylacetylene,0.000488,0.05,magenta square,2,
+0.715,phenylacetylene,0.00113,0.05,magenta square,2,
+0.954,phenylacetylene,0.00162,0.05,magenta square,2,
+0.233,xylenes+ethylbenzene,3.29e-05,0.05,black triangle,2,
+0.474,xylenes+ethylbenzene,0.000137,0.05,black triangle,2,
+0.715,xylenes+ethylbenzene,0.000189,0.05,black triangle,2,
+0.954,xylenes+ethylbenzene,0.0002,0.05,black triangle,2,
+0.233,styrene,0.000358,0.05,yellow-green cross,2,
+0.474,styrene,0.00108,0.05,yellow-green cross,2,
+0.715,styrene,0.003,0.05,yellow-green cross,2,
+0.954,styrene,0.00461,0.05,yellow-green cross,2,
+0.233,naphthalene,0.000159,0.13,red diamond,3,lower half hidden by the indene square; center from the apex
+0.474,naphthalene,0.000429,0.13,red diamond,3,lower half hidden by the indene square
+0.715,naphthalene,0.00095,0.13,red diamond,3,lower half hidden by the indene square
+0.954,naphthalene,0.00125,0.27,red diamond,3,TENTATIVE: hidden behind the indene square; assumed at the same height
+0.233,indene,0.000141,0.08,magenta square,3,
+0.474,indene,0.000366,0.08,magenta square,3,
+0.715,indene,0.000778,0.08,magenta square,3,
+0.954,indene,0.00125,0.08,magenta square,3,
+0.233,biphenyl,1.45e-06,0.08,black triangle,3,
+0.474,biphenyl,2e-06,0.08,black triangle,3,
+0.715,biphenyl,5.09e-06,0.08,black triangle,3,
+0.954,biphenyl,1.64e-05,0.08,black triangle,3,
+0.233,acenaphthylene,1.13e-05,0.08,yellow-green cross,3,
+0.474,acenaphthylene,1.2e-05,0.08,yellow-green cross,3,
+0.715,acenaphthylene,6.75e-05,0.08,yellow-green cross,3,
+0.954,acenaphthylene,0.000146,0.08,yellow-green cross,3,on the model line

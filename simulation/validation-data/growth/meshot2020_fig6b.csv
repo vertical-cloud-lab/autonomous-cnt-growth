@@ -1,0 +1,112 @@
+# dataset: meshot2020_fig6b
+# title: SWCNT forest height vs growth time to abrupt self-termination (C2H2/H2/H2O, 800 C, 80 mbar, Fe and Fe/Mo on Al2O3, 4 in. wafer center)
+# serves: Run 9 (population and collective termination models: height curve with late acceleration and abrupt stop); Run 2 and Run 3 (gas-phase-limited supply regime, for contrast with C2H4 at 1 atm)
+# source: E. R. Meshot, S. J. Park, S. F. Buchsbaum, M. L. Jue, T. R. Kuykendall, E. Schaible, L. B. B. Aji, S. O. Kucheyev, K. J. J. Wu, F. Fornasiero, Carbon 159, 236-246 (2020)
+# doi: 10.1016/j.carbon.2019.12.023
+# access: oa (accepted manuscript, OSTI 1642502, https://www.osti.gov/servlets/purl/1642502)
+# extraction: digitized-raster (embedded 1032x1084 px figure image, PDF p. 22; axes calibrated by least squares on the tick marks, max residual 3 (main) and 0.62 (inset) in axis units; line pixels picked by color mask, column-mean row; resampled on a regular time grid by linear interpolation; script digitize_meshot2020.py)
+# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; terminal heights 1.7 mm (Fe) and 0.8 mm (Fe/Mo) and abrupt self-termination at 210 min (PDF p. 21, page numbered 19) match the digitized plateaus (1674 and 768 um); growth recipe from Methods (PDF p. 30)
+# conditions: AIXTRON Black Magic Pro 6 in. cold-wall low-pressure CVD with wafer-scale local heater and showerhead; 4 in. Si wafer, center; catalyst Fe/Al2O3 (Fe only) or Fe/Mo/Al2O3 (5.5/0.5/400 Angstrom for the serial runs; Fe-only thickness not stated with the figure); anneal in H2/Ar 700/200 sccm at 80 mbar, ramp 200-300 C/min to 800 C, hold 2 min; growth C2H2/H2/Ar = 4/700/(400-x) sccm at 80 mbar, 800 C, with x = 80 sccm (Fe) or 20 sccm (Fe/Mo) Ar through a water bubbler giving about 170-1500 ppmv H2O; height from cross-sectional SEM of witness marks made by switching C2H2 on 10 min / off 1 min (Fig. 6 caption, p. 20); SWCNT forests (mean diameter about 2 nm)
+# location: Fig. 6b (main panel), manuscript PDF p. 22 (figure page numbered 20); text on PDF p. 21 (page numbered 19)
+# uncertainty: reading +/-0.5 % of the axis span (about +/-10 um, +/-1.3 min); the plotted line joins witness-mark measurements roughly every 10 min, so values between marks are the source's straight-line interpolation; no error bars given
+# use: validation of height kinetics to termination; acetylene SWCNT system at low pressure, not the instrument's C2H4 MWCNT chemistry, so compare shapes (near-linear growth, late rate rise, abrupt stop) rather than absolute rates
+# units: curve=-; time_min=min; height_um=um
+curve,time_min,height_um
+Fe,5.0,57
+Fe,10.0,108
+Fe,15.0,167
+Fe,20.0,218
+Fe,25.0,267
+Fe,30.0,313
+Fe,35.0,362
+Fe,40.0,410
+Fe,45.0,450
+Fe,50.0,484
+Fe,55.0,520
+Fe,60.0,553
+Fe,65.0,590
+Fe,70.0,622
+Fe,75.0,656
+Fe,80.0,687
+Fe,85.0,715
+Fe,90.0,752
+Fe,95.0,776
+Fe,100.0,810
+Fe,105.0,839
+Fe,110.0,872
+Fe,115.0,906
+Fe,120.0,942
+Fe,125.0,973
+Fe,130.0,1006
+Fe,135.0,1043
+Fe,140.0,1083
+Fe,145.0,1123
+Fe,150.0,1157
+Fe,155.0,1195
+Fe,160.0,1229
+Fe,165.0,1272
+Fe,170.0,1309
+Fe,175.0,1357
+Fe,180.0,1397
+Fe,185.0,1442
+Fe,190.0,1488
+Fe,195.0,1542
+Fe,200.0,1584
+Fe,205.0,1629
+Fe,210.0,1671
+Fe,215.0,1674
+Fe,220.0,1674
+Fe,225.0,1674
+Fe,230.0,1674
+Fe,235.0,1674
+Fe,240.0,1674
+Fe,245.0,1674
+Fe/Mo,5.0,25
+Fe/Mo,10.0,41
+Fe/Mo,15.0,53
+Fe/Mo,20.0,66
+Fe/Mo,25.0,80
+Fe/Mo,30.0,95
+Fe/Mo,35.0,109
+Fe/Mo,40.0,124
+Fe/Mo,45.0,135
+Fe/Mo,50.0,147
+Fe/Mo,55.0,159
+Fe/Mo,60.0,168
+Fe/Mo,65.0,183
+Fe/Mo,70.0,197
+Fe/Mo,75.0,212
+Fe/Mo,80.0,225
+Fe/Mo,85.0,238
+Fe/Mo,90.0,253
+Fe/Mo,95.0,264
+Fe/Mo,100.0,279
+Fe/Mo,105.0,296
+Fe/Mo,110.0,312
+Fe/Mo,115.0,328
+Fe/Mo,120.0,345
+Fe/Mo,125.0,360
+Fe/Mo,130.0,377
+Fe/Mo,135.0,394
+Fe/Mo,140.0,410
+Fe/Mo,145.0,429
+Fe/Mo,150.0,445
+Fe/Mo,155.0,468
+Fe/Mo,160.0,486
+Fe/Mo,165.0,508
+Fe/Mo,170.0,528
+Fe/Mo,175.0,556
+Fe/Mo,180.0,585
+Fe/Mo,185.0,618
+Fe/Mo,190.0,652
+Fe/Mo,195.0,699
+Fe/Mo,200.0,729
+Fe/Mo,205.0,755
+Fe/Mo,210.0,768
+Fe/Mo,215.0,768
+Fe/Mo,220.0,768
+Fe/Mo,225.0,768
+Fe/Mo,230.0,768
+Fe/Mo,235.0,768
+Fe/Mo,240.0,768
+Fe/Mo,245.0,768

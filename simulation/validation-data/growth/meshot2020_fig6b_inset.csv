@@ -1,0 +1,57 @@
+# dataset: meshot2020_fig6b_inset
+# title: SWCNT forest growth rate vs growth time to abrupt self-termination (inset of Fig. 6b; C2H2/H2/H2O, 800 C, 80 mbar, Fe and Fe/Mo on Al2O3)
+# serves: Run 9 (population and collective termination models: rate decay, late acceleration, abrupt stop)
+# source: E. R. Meshot, S. J. Park, S. F. Buchsbaum, M. L. Jue, T. R. Kuykendall, E. Schaible, L. B. B. Aji, S. O. Kucheyev, K. J. J. Wu, F. Fornasiero, Carbon 159, 236-246 (2020)
+# doi: 10.1016/j.carbon.2019.12.023
+# access: oa (accepted manuscript, OSTI 1642502, https://www.osti.gov/servlets/purl/1642502)
+# extraction: digitized-raster (embedded 1032x1084 px figure image, PDF p. 22; axes calibrated by least squares on the tick marks, max residual 3 (main) and 0.62 (inset) in axis units; line pixels picked by color mask, column-mean row; resampled on a regular time grid by linear interpolation; script digitize_meshot2020.py)
+# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; terminal heights 1.7 mm (Fe) and 0.8 mm (Fe/Mo) and abrupt self-termination at 210 min (PDF p. 21, page numbered 19) match the digitized plateaus (1674 and 768 um); growth recipe from Methods (PDF p. 30)
+# conditions: AIXTRON Black Magic Pro 6 in. cold-wall low-pressure CVD with wafer-scale local heater and showerhead; 4 in. Si wafer, center; catalyst Fe/Al2O3 (Fe only) or Fe/Mo/Al2O3 (5.5/0.5/400 Angstrom for the serial runs; Fe-only thickness not stated with the figure); anneal in H2/Ar 700/200 sccm at 80 mbar, ramp 200-300 C/min to 800 C, hold 2 min; growth C2H2/H2/Ar = 4/700/(400-x) sccm at 80 mbar, 800 C, with x = 80 sccm (Fe) or 20 sccm (Fe/Mo) Ar through a water bubbler giving about 170-1500 ppmv H2O; height from cross-sectional SEM of witness marks made by switching C2H2 on 10 min / off 1 min (Fig. 6 caption, p. 20); SWCNT forests (mean diameter about 2 nm)
+# location: Fig. 6b inset, manuscript PDF p. 22 (figure page numbered 20)
+# uncertainty: reading +/-0.3 um/min and +/-3 min (small inset, about 2 min per pixel); values are the source's segment slopes between witness marks; the inset top frame (about 11 um/min) clips the Fe curve before 20 min, and the Fe curve after 210 min is hidden under the Fe/Mo curve at zero
+# use: shape of the rate history (initial decline, mid plateau, rise before termination, drop to zero at about 210-220 min)
+# units: curve=-; time_min=min; rate_um_per_min=um/min
+curve,time_min,rate_um_per_min
+Fe,20.0,10.80
+Fe,30.0,9.98
+Fe,40.0,8.84
+Fe,50.0,7.85
+Fe,60.0,7.01
+Fe,70.0,6.60
+Fe,80.0,6.47
+Fe,90.0,6.39
+Fe,100.0,6.37
+Fe,110.0,6.55
+Fe,120.0,6.66
+Fe,130.0,6.86
+Fe,140.0,7.25
+Fe,150.0,7.59
+Fe,160.0,7.83
+Fe,170.0,7.95
+Fe,180.0,8.52
+Fe,190.0,9.02
+Fe,200.0,9.51
+Fe,210.0,7.95
+Fe/Mo,20.0,2.79
+Fe/Mo,30.0,2.68
+Fe/Mo,40.0,2.58
+Fe/Mo,50.0,2.57
+Fe/Mo,60.0,2.48
+Fe/Mo,70.0,2.63
+Fe/Mo,80.0,2.58
+Fe/Mo,90.0,2.72
+Fe/Mo,100.0,2.77
+Fe/Mo,110.0,2.95
+Fe/Mo,120.0,3.25
+Fe/Mo,130.0,3.36
+Fe/Mo,140.0,3.45
+Fe/Mo,150.0,3.75
+Fe/Mo,160.0,3.78
+Fe/Mo,170.0,4.25
+Fe/Mo,180.0,5.16
+Fe/Mo,190.0,6.93
+Fe/Mo,200.0,7.81
+Fe/Mo,210.0,3.56
+Fe/Mo,220.0,0.19
+Fe/Mo,230.0,0.00
+Fe/Mo,240.0,0.00

@@ -1,0 +1,22 @@
+quantity,unit,reference,reference_source,Islam 2016 (C/H/Fe),Shin 2015 (C/H/O/Fe/S/Cr),Aryanpour 2010 (LAMMPS Fe_O_C_H)
+bcc Fe lattice constant,Å,"2.855 (expt, 0 K); 2.83-2.85 (DFT)",Dragoni 2018; Xu 2017,2.85,2.841,2.837
+bcc Fe cohesive energy,eV/atom,4.28 (expt),Kittel via Lee 2014,4.345,4.427,4.485
+bcc Fe bulk modulus,GPa,170 (expt); 182-200 (DFT),Dragoni 2018,147.229,163.399,167.167
+fcc minus bcc energy,eV/atom,"0.158 (DFT, Zou 2012 training)",Zou 2012 p. 393,0.111,0.137,0.145
+Fe vacancy formation,eV,2.0-2.2 (DFT); 1.6-2.2 (expt),Dragoni 2018,2.505,2.773,2.88
+Fe(100) surface energy,J/m²,2.54 (DFT PBE),Dragoni 2018,2.324,2.569,2.671
+Fe(110) surface energy,J/m²,2.50 (DFT PBE),Dragoni 2018,2.19,2.424,2.525
+graphite cohesive energy,eV/atom,7.37 (expt),Brewer via Shin 2014,7.497,8.641,8.641
+diamond minus graphite,eV/atom,0.02 (expt),Hepburn 2013,0.028,0.047,0.047
+C2H4 + H2 -> C2H6,eV,"-1.41 (expt, 298 K enthalpies)",NIST WebBook,-1.412,-1.223,-1.223
+C2H4 -> C2H2 + H2,eV,"+1.81 (expt, 298 K enthalpies)",NIST WebBook,1.923,1.954,1.954
+2 CH4 -> C2H4 + 2 H2,eV,"+2.10 (expt, 298 K enthalpies)",NIST WebBook,1.648,1.659,1.659
+"C in bcc Fe, solution energy vs graphite (relaxed site)",eV,0.58-0.74 (DFT); 0.60-0.78 (expt),Hepburn 2013; Jiang & Carter 2003; Domain 2004,0.615,1.337,8.623
+"C in bcc Fe, migration barrier",eV,0.86 (DFT); 0.87 (expt),Jiang & Carter 2003; Wert 1950,0.394,0.036,0.0
+Fe3C formation vs bcc Fe + graphite,eV/atom,+0.01 (DFT); +0.05 (expt),Lee 2014 (quoted),-0.116,-0.036,-0.205
+"H in bcc Fe, tetrahedral, vs ½ H2",eV,"0.22-0.24 (DFT, no ZPE)",Kholtobina 2020; Hayward 2019,0.453,0.34,2.931
+C on Fe(110) vs C atom,eV,-7.60 (PW91); -6.99 (RPBE),Xu 2017 Table 1,-7.671,-8.028,-7.59
+C on Fe(100) hollow vs C atom,eV,-7.1 (RPBE),Chaudhary 2023,-8.011,-8.443,-8.241
+H on Fe(110) vs H atom,eV,-3.02 (PW91); -2.88 (expt),Xu 2017; Kurz & Hudson (quoted),-2.855,-2.937,-2.797
+"C2H4 on Fe55 (flat, best site)",eV,-1.72 (C09-vdW-DF),Orbán & Höltzl 2024,-2.121,-1.258,
+"C2H2 on Fe55 (flat, best site)",eV,-3.58 (C09-vdW-DF),Orbán & Höltzl 2024,,-2.746,

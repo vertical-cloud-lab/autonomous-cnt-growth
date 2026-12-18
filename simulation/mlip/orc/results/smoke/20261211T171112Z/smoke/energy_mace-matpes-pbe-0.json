@@ -1,0 +1,21 @@
+{
+ "model": "mace-matpes-pbe-0",
+ "pass": true,
+ "structures": {
+  "fe54_c_oct": {
+   "dE_per_atom_eV": 0.0,
+   "max_dF_eV_A": 1.0013580322265625e-05,
+   "pass": true
+  },
+  "fe55_c20": {
+   "dE_per_atom_eV": 0.0,
+   "max_dF_eV_A": 3.0040740966796875e-05,
+   "pass": true
+  },
+  "fe55_c2h4x8_h2x6": {
+   "dE_per_atom_eV": 0.0,
+   "max_dF_eV_A": 3.0003488063812256e-05,
+   "pass": true
+  }
+ }
+}

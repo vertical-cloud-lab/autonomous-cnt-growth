@@ -1,0 +1,500 @@
+{
+ "bare": {
+  "25 um": 24.144994999999998,
+  "50 um": 193.01104999999998
+ },
+ "rows": [
+  {
+   "foil_um": 25.0,
+   "layer": "bare",
+   "h_mm": 0,
+   "E_x_MPa": 0,
+   "G_MPa": 0,
+   "k_N_per_m": 24.144994999999998,
+   "k_beam_N_per_m": 24.12500000000001,
+   "increase_FE": 0.0,
+   "increase_beam": 0.0
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 24.145485,
+   "k_beam_N_per_m": 24.125272997893873,
+   "increase_FE": 2.0294060943282233e-05,
+   "increase_beam": 1.1315974875136803e-05
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 24.169855,
+   "k_beam_N_per_m": 24.15227895468346,
+   "increase_FE": 0.001029612969478677,
+   "increase_beam": 0.0011307338728892002
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 24.388019999999997,
+   "k_beam_N_per_m": 24.395909970520385,
+   "increase_FE": 0.010065232980996708,
+   "increase_beam": 0.01122942882986
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 24.167734999999997,
+   "k_beam_N_per_m": 24.150826534219494,
+   "increase_FE": 0.0009418100935618678,
+   "increase_beam": 0.0010705299158335624
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 25.557144999999995,
+   "k_beam_N_per_m": 26.53704087035189,
+   "increase_FE": 0.05848624114438605,
+   "increase_beam": 0.099980968719249
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 33.320695,
+   "k_beam_N_per_m": 39.19503766366937,
+   "increase_FE": 0.38002492856179937,
+   "increase_beam": 0.6246647736236
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 24.288624999999996,
+   "k_beam_N_per_m": 24.323198180999743,
+   "increase_FE": 0.005948644843372319,
+   "increase_beam": 0.00821546864247602
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 28.888484999999996,
+   "k_beam_N_per_m": 36.97518715512306,
+   "increase_FE": 0.19645852069963143,
+   "increase_beam": 0.5326502447719397
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 40.659445,
+   "k_beam_N_per_m": 54.743910216188354,
+   "increase_FE": 0.683969907635102,
+   "increase_beam": 1.2691776255414853
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.05,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 35.49859,
+   "k_beam_N_per_m": 36.12577531400219,
+   "increase_FE": 0.4702256099038331,
+   "increase_beam": 0.49744146379283616
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.05,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 46.04984499999999,
+   "k_beam_N_per_m": 47.39432125893374,
+   "increase_FE": 0.9072211445891787,
+   "increase_beam": 0.9645314511475118
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.1,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 48.69309,
+   "k_beam_N_per_m": 50.857205111330224,
+   "increase_FE": 1.016694971359489,
+   "increase_beam": 1.1080706781898528
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.1,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 54.539199999999994,
+   "k_beam_N_per_m": 56.8963601972639,
+   "increase_FE": 1.258820099155125,
+   "increase_beam": 1.3583983501456531
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.5,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 56.627649999999996,
+   "k_beam_N_per_m": 60.149785079489696,
+   "increase_FE": 1.3453162860460317,
+   "increase_beam": 1.4932553400824733
+  },
+  {
+   "foil_um": 25.0,
+   "layer": "infiltrated",
+   "h_mm": 0.5,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 57.528299999999994,
+   "k_beam_N_per_m": 60.251822447384825,
+   "increase_FE": 1.382618012552912,
+   "increase_beam": 1.49748486828538
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "bare",
+   "h_mm": 0,
+   "E_x_MPa": 0,
+   "G_MPa": 0,
+   "k_N_per_m": 193.01104999999998,
+   "k_beam_N_per_m": 193.00000000000009,
+   "increase_FE": 0.0,
+   "increase_beam": 0.0
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 193.01135,
+   "k_beam_N_per_m": 193.0003719994885,
+   "increase_FE": 1.5543151545838185e-06,
+   "increase_beam": 1.9274584892592372e-06
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 193.0444,
+   "k_beam_N_per_m": 193.03719488484907,
+   "increase_FE": 0.00017278803467468684,
+   "increase_beam": 0.00019271961061662068
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.1,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 193.344,
+   "k_beam_N_per_m": 193.37148911753698,
+   "increase_FE": 0.0017250307689637978,
+   "increase_beam": 0.0019248140805021574
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 193.03439999999998,
+   "k_beam_N_per_m": 193.02777732324458,
+   "increase_FE": 0.00012097752952477947,
+   "increase_beam": 0.00014392395463458385
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 194.606,
+   "k_beam_N_per_m": 195.75148537413355,
+   "increase_FE": 0.008263516518872915,
+   "increase_beam": 0.014256400902245892
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 0.5,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 207.45109999999997,
+   "k_beam_N_per_m": 218.33828317466921,
+   "increase_FE": 0.07481462848888687,
+   "increase_beam": 0.13128644131952916
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 0.01,
+   "G_MPa": 0.01,
+   "k_N_per_m": 193.16029999999998,
+   "k_beam_N_per_m": 193.20661227375595,
+   "increase_FE": 0.0007732717893611518,
+   "increase_beam": 0.0010705299158335624
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 1.0,
+   "G_MPa": 0.1,
+   "k_N_per_m": 198.97494999999998,
+   "k_beam_N_per_m": 212.29632696281513,
+   "increase_FE": 0.030899267166309974,
+   "increase_beam": 0.099980968719249
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "as-grown",
+   "h_mm": 1.0,
+   "E_x_MPa": 10.0,
+   "G_MPa": 1.0,
+   "k_N_per_m": 235.81709999999998,
+   "k_beam_N_per_m": 313.56030130935494,
+   "increase_FE": 0.22178030739690802,
+   "increase_beam": 0.6246647736236
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.05,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 219.39884999999998,
+   "k_beam_N_per_m": 220.68724459942257,
+   "increase_FE": 0.13671652477928076,
+   "increase_beam": 0.14345722590374343
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.05,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 271.4996,
+   "k_beam_N_per_m": 275.8065207002143,
+   "increase_FE": 0.4066531423978057,
+   "increase_beam": 0.42904933005292323
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.1,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 281.36634999999995,
+   "k_beam_N_per_m": 289.0062025120175,
+   "increase_FE": 0.4577732725665187,
+   "increase_beam": 0.49744146379283616
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.1,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 364.05789999999996,
+   "k_beam_N_per_m": 379.15457007146995,
+   "increase_FE": 0.8862023702788,
+   "increase_beam": 0.9645314511475118
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.5,
+   "E_x_MPa": 4000.0,
+   "G_MPa": 1538.4615384615386,
+   "k_N_per_m": 433.33209999999997,
+   "k_beam_N_per_m": 474.03934131966156,
+   "increase_FE": 1.2451154998638678,
+   "increase_beam": 1.4561623902573126
+  },
+  {
+   "foil_um": 50.0,
+   "layer": "infiltrated",
+   "h_mm": 0.5,
+   "E_x_MPa": 16000.0,
+   "G_MPa": 6153.846153846154,
+   "k_N_per_m": 448.74289999999996,
+   "k_beam_N_per_m": 479.6042370511101,
+   "increase_FE": 1.3249596331401752,
+   "increase_beam": 1.4849960468969425
+  }
+ ],
+ "mesh": {
+  "as-grown 1 MPa, 0.5 mm, 25 um": {
+   "k_coarse": 25.557144999999995,
+   "k_fine": 25.548394999999996,
+   "change": 0.0003424872677911528,
+   "increase_coarse": 0.05848624114438605,
+   "increase_fine": 0.05848266610210717
+  },
+  "infiltrated 4 GPa, 0.1 mm, 25 um": {
+   "k_coarse": 48.691554999999994,
+   "k_fine": 48.65637999999999,
+   "change": 0.000722926777536726,
+   "increase_coarse": 1.0166313971073508,
+   "increase_fine": 1.0158579364878788
+  }
+ },
+ "budget": {
+  "25 um": {
+   "k_bare_N_per_m": 24.144994999999998,
+   "elastic_limit_deflection_mm": 1.8566493955094985,
+   "force_at_100um_mN": 2.4144995,
+   "smallest_increase_resolved_at_100um_3x_noise": 0.062124676356321476
+  },
+  "50 um": {
+   "k_bare_N_per_m": 193.01104999999998,
+   "elastic_limit_deflection_mm": 0.9283246977547492,
+   "force_at_100um_mN": 19.301105,
+   "smallest_increase_resolved_at_100um_3x_noise": 0.007771575772475204
+  }
+ },
+ "curl": [
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.05,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 180.09336232784506,
+   "radius_mm": 5.5526754960551115,
+   "midspan_rise_over_15mm_um": 5065.125815470642
+  },
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.05,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 261.990976537491,
+   "radius_mm": 3.816925350697716,
+   "midspan_rise_over_15mm_um": 7368.496215116934
+  },
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.1,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 160.3204513260468,
+   "radius_mm": 6.237507390534229,
+   "midspan_rise_over_15mm_um": 4509.012693545065
+  },
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.1,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 168.41882907012683,
+   "radius_mm": 5.937578390261913,
+   "midspan_rise_over_15mm_um": 4736.7795675973175
+  },
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.5,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 37.50270300575966,
+   "radius_mm": 26.664744667775548,
+   "midspan_rise_over_15mm_um": 1054.7635220369905
+  },
+  {
+   "foil_um": 25.0,
+   "layer_mm": 0.5,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 29.718878284330614,
+   "radius_mm": 33.64864549841551,
+   "midspan_rise_over_15mm_um": 835.8434517467985
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.05,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 54.26627004763588,
+   "radius_mm": 18.42765310978961,
+   "midspan_rise_over_15mm_um": 1526.238845089759
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.05,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 129.2464371973197,
+   "radius_mm": 7.737157183476605,
+   "midspan_rise_over_15mm_um": 3635.0560461746163
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.1,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 90.04668116392253,
+   "radius_mm": 11.105350992110223,
+   "midspan_rise_over_15mm_um": 2532.562907735321
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.1,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 130.9954882687455,
+   "radius_mm": 7.633850701395432,
+   "midspan_rise_over_15mm_um": 3684.248107558467
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.5,
+   "E_layer_GPa": 4.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 37.96463128772329,
+   "radius_mm": 26.340305860506863,
+   "midspan_rise_over_15mm_um": 1067.7552549672175
+  },
+  {
+   "foil_um": 50.0,
+   "layer_mm": 0.5,
+   "E_layer_GPa": 16.0,
+   "mismatch_strain": 0.014079999999999999,
+   "curvature_1_per_m": 33.908657841872255,
+   "radius_mm": 29.490993263824958,
+   "midspan_rise_over_15mm_um": 953.6810018026572
+  }
+ ]
+}

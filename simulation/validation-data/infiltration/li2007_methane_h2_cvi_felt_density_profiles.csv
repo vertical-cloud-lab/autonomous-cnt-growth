@@ -1,0 +1,27 @@
+# dataset: li2007_methane_h2_cvi_felt_density_profiles
+# title: Bulk density of a carbon-fiber felt at 5 and 15 mm from its center after 120 h of methane CVI at 1368 K with 0, 4 and 10 kPa of added hydrogen, measured points and the authors' simulation (hydrogen-inhibition CVI benchmark)
+# serves: Run 7 (carbon infiltration: the one measured case here in which added H2 changes both the amount and the spatial distribution of deposited carbon, to check the solver's hydrogen-inhibition term; the sim rows let Run 7 check its implementation of the same model against the authors' own result)
+# source: A. Li, O. Deutschmann, "Transient modeling of chemical vapor infiltration of methane using multi-step reaction and deposition models", Chemical Engineering Science 62, 4976-4982 (2007)
+# doi: 10.1016/j.ces.2007.01.069
+# location: Fig. 7, p. 4980; conditions in sec. 3, p. 4979
+# access: oa (authors' copy, publisher layout, formerly on the KIT ITCP Deutschmann group website, Internet Archive snapshot 2016-08-09)
+# extraction: vector-extracted (PyMuPDF drawing paths; x and y calibrated on the frame edges (0 and 20 mm; 1.9 and 1.3 g/cm3), the middle ticks then fall at 10.000 mm and 1.6000 g/cm3; open markers = "Exp", filled = "Sim" per the legend; legend markers excluded; script digitize_li2007_fig7.py)
+# uncertainty: marker centers to about +/-0.05 mm and +/-0.003 g/cm3 (the paths are exact; a marker is 5.5 pt, about 0.02 g/cm3, wide); the source shows no error bars and gives no experimental uncertainty
+# verified: Run 10 (infiltration helper 2), 2026-12-11: every visible point checked by eye against the page rendered at 300 dpi (10 kPa exp 1.55 and 1.35, sim 1.74 and 1.60; 4 kPa exp 1.85 and 1.75, sim 1.87 and 1.82; 0 kPa exp 1.84 at 5 mm, sim 1.86 and 1.88); the exp point for 0 kPa at 15 mm is hidden under the sim marker in the figure (see notes)
+# conditions: 20 kPa CH4 with 0, 4 or 10 kPa added H2; 1368 K (1095 C); 120 h; carbon-fiber felt with initial fiber volume fraction 0.071; residence time 0.1 s; experiments of Zhang and Huettinger, Carbon 40, 2529 (2002) (all p. 4979)
+# notes: The exp row for 0 kPa at 15 mm (1.879) is agent inference from the drawing paths: the stroke path holding the open diamonds has two identical outlines at that spot but only one fill, and the open triangles follow the same pattern (outline of the fill-only filled marker at 15 mm, then the open markers at 5 and 15 mm), so the measured point coincides with the simulated one there. Agent-derived: added H2 lowers the density at 15 mm from 1.879 to 1.750 (4 kPa) and 1.352 g/cm3 (10 kPa), and turns the profile from slightly denser at 15 mm than at 5 mm (0 kPa, +0.04 g/cm3) to denser at 5 mm (4 kPa, +0.10; 10 kPa, +0.20); the paper's text reads this as hydrogen avoiding premature surface crusting (inside-outside densification, p. 4979) and says the model overpredicts the 10 kPa case (p. 4980). Li2008 (same group, same felt and temperature) gives 22.5 kPa CH4 and an inlet velocity of 0.45 m/s for its time series, where Li2007 gives 20 kPa and 0.1 s residence time for these 120 h runs; both cite Zhang and Huettinger 2002.
+# use: Run 7: run the felt with the Li2008 kinetics and the H2 inhibition constants (pyc_deposition_rate_ethylene_compiled.csv) at 0, 4 and 10 kPa added H2 and compare the 5 and 15 mm densities; first reproduce the sim rows, then compare with the exp rows. Methane and mm-scale felt pores, not ethylene in a CNT forest; it tests the inhibition term, which matters for the BYU C2H4/H2 recipe.
+# units: curve=-; h2_added=kPa; distance_from_center=mm; bulk_density=g/cm3
+curve,h2_added,distance_from_center,bulk_density
+exp,0,5.00,1.840
+exp,0,15.00,1.879
+exp,4,5.00,1.849
+exp,4,15.00,1.750
+exp,10,4.97,1.550
+exp,10,14.97,1.352
+sim,0,5.00,1.861
+sim,0,15.00,1.879
+sim,4,5.00,1.870
+sim,4,15.00,1.819
+sim,10,4.97,1.742
+sim,10,14.97,1.601

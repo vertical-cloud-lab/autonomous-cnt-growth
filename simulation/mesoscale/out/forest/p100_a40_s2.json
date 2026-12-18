@@ -1,0 +1,1 @@
+{"skipped": "p100_a40_s2", "reason": "Skipped by run 9 at 06:30 UTC: the damping test showed the sweep protocol (10 ps Langevin damping, 6 ns loading) is rate-dominated, so a 300 K, a 10 x 10 or a second p100 seed at this protocol adds little; the CPU went to a critical-damping rate series (damping_test.py). The size and temperature checks move to the supercomputer plan."}

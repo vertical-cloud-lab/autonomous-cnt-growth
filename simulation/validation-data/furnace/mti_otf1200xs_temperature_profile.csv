@@ -1,0 +1,93 @@
+# dataset: mti_otf1200xs_temperature_profile
+# title: Temperature along the 20 cm heated zone of the MTI OTF-1200X-S tube furnace (preheater G1) at two set points near 600 C and 445 C, the maker's chart
+# serves: Run 2 (reactor CFD: wall or gas temperature boundary condition of the preheat tube); Run 3 (gas chemistry: temperature profile for plug-flow runs); Run 1 (thermal FEA: furnace end losses)
+# source: MTI Corporation, product page "1200C Compact Split Tube Furnace (8 in. heating zone) w/ Vacuum Flanges, OTF-1200X-S", image "OTF-1200X-S Temp. Distribution" (Temp._Distribution_OTF-1200X-S.jpg, shopify CDN version 1706135241)
+# doi: https://mtixtl.com/products/otf-1200x-s?variant=44631001071864
+# location: product page, SPECIFICATIONS, "Temperature distribution" image; uniform zone stated as 2.3 in. (60 mm, +/-2 C) at 600 C in the same table
+# access: vendor-page (fetched from the runner, 2026-12-11)
+# extraction: digitized-raster (curves picked by color from the 1403 x 768 px image, temperature axis fitted to the nine gridlines 600 to 200 C, residual under 0.9 C; position axis from the curve ends at the 1 and 20 cm ticks) plus text-transcribed (the ten labeled points); script digitize_mti_profile.py
+# uncertainty: digitized curve +/-1.5 C (line width about 3 px at 0.90 C/px) and +/-0.1 cm; against the maker's labeled points the digitized curve differs by -1.1 to +1.3 C. The chart gives no set points, measurement method, tube, flow or atmosphere; the curves are read as the maker's measured profile at about 600 and 445 C
+# verified: Run 10 main thread, 2026-12-11: chart read from the maker's page image; the ten labeled values transcribed exactly; uniform-zone statement checked on the same page
+# conditions: single-zone split tube furnace, 200 mm heated length; positions 1 to 20 cm measured along the heated zone (origin not stated; read as one end of the zone); no data outside the heated zone
+# use: as a shape factor for the preheat zone: T(x)/T(9 cm) is 0.965 at 1 cm, 0.994 to 1.000 from 6 to 15 cm and 0.963 at 20 cm at about 600 C (0.946 and 0.947 at the ends at about 445 C). For REQ-302, the whole 200 mm is within 3.5 to 5.4 % of the center temperature (the profile, not the gas, which lags the wall at the inlet). Scaling this shape to 750 to 1000 C is an assumption (not in the source): radiation flattens profiles at higher temperature, end losses grow
+# units: curve=-; kind=-; position_cm=cm; temperature_C=C
+curve,kind,position_cm,temperature_C
+setpoint_about_600C,labeled,6,593.5
+setpoint_about_600C,labeled,7,595.3
+setpoint_about_600C,labeled,9,596.3
+setpoint_about_600C,labeled,13,596.1
+setpoint_about_600C,labeled,15,593.5
+setpoint_about_445C,labeled,6,443.0
+setpoint_about_445C,labeled,7,444.8
+setpoint_about_445C,labeled,9,446.1
+setpoint_about_445C,labeled,13,445.9
+setpoint_about_445C,labeled,15,443.0
+setpoint_about_600C,digitized,1.0,575.2
+setpoint_about_600C,digitized,1.5,576.1
+setpoint_about_600C,digitized,2.0,580.2
+setpoint_about_600C,digitized,2.5,582.0
+setpoint_about_600C,digitized,3.0,583.8
+setpoint_about_600C,digitized,3.5,585.6
+setpoint_about_600C,digitized,4.0,587.3
+setpoint_about_600C,digitized,4.5,589.1
+setpoint_about_600C,digitized,5.0,590.9
+setpoint_about_600C,digitized,6.0,592.7
+setpoint_about_600C,digitized,7.0,594.5
+setpoint_about_600C,digitized,7.5,594.5
+setpoint_about_600C,digitized,8.0,594.5
+setpoint_about_600C,digitized,9.0,596.3
+setpoint_about_600C,digitized,9.5,596.3
+setpoint_about_600C,digitized,10.0,596.3
+setpoint_about_600C,digitized,10.5,596.3
+setpoint_about_600C,digitized,11.0,596.3
+setpoint_about_600C,digitized,11.5,596.3
+setpoint_about_600C,digitized,12.0,596.3
+setpoint_about_600C,digitized,13.0,595.0
+setpoint_about_600C,digitized,13.5,594.5
+setpoint_about_600C,digitized,14.0,594.5
+setpoint_about_600C,digitized,15.0,592.7
+setpoint_about_600C,digitized,16.0,590.9
+setpoint_about_600C,digitized,16.5,589.1
+setpoint_about_600C,digitized,17.0,587.3
+setpoint_about_600C,digitized,17.5,585.6
+setpoint_about_600C,digitized,18.0,583.8
+setpoint_about_600C,digitized,18.5,582.0
+setpoint_about_600C,digitized,19.0,580.6
+setpoint_about_600C,digitized,19.5,576.1
+setpoint_about_600C,digitized,20.0,574.3
+setpoint_about_445C,digitized,1.0,421.8
+setpoint_about_445C,digitized,1.5,426.3
+setpoint_about_445C,digitized,2.0,429.5
+setpoint_about_445C,digitized,2.5,430.8
+setpoint_about_445C,digitized,3.0,434.4
+setpoint_about_445C,digitized,3.5,436.6
+setpoint_about_445C,digitized,4.0,438.0
+setpoint_about_445C,digitized,5.0,440.2
+setpoint_about_445C,digitized,5.5,442.0
+setpoint_about_445C,digitized,6.0,444.3
+setpoint_about_445C,digitized,6.5,444.3
+setpoint_about_445C,digitized,7.0,444.3
+setpoint_about_445C,digitized,8.0,445.6
+setpoint_about_445C,digitized,8.5,445.2
+setpoint_about_445C,digitized,9.0,445.6
+setpoint_about_445C,digitized,9.5,445.6
+setpoint_about_445C,digitized,10.0,445.6
+setpoint_about_445C,digitized,10.5,445.6
+setpoint_about_445C,digitized,11.0,445.6
+setpoint_about_445C,digitized,11.5,445.6
+setpoint_about_445C,digitized,12.0,445.6
+setpoint_about_445C,digitized,12.5,445.6
+setpoint_about_445C,digitized,13.0,446.1
+setpoint_about_445C,digitized,14.0,444.3
+setpoint_about_445C,digitized,14.5,444.3
+setpoint_about_445C,digitized,15.0,444.3
+setpoint_about_445C,digitized,15.5,442.0
+setpoint_about_445C,digitized,16.0,440.2
+setpoint_about_445C,digitized,16.5,438.0
+setpoint_about_445C,digitized,17.0,438.0
+setpoint_about_445C,digitized,17.5,436.6
+setpoint_about_445C,digitized,18.0,434.4
+setpoint_about_445C,digitized,18.5,430.8
+setpoint_about_445C,digitized,19.0,429.0
+setpoint_about_445C,digitized,19.5,425.4
+setpoint_about_445C,digitized,20.0,422.3

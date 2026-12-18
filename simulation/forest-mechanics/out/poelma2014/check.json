@@ -1,0 +1,63 @@
+{
+ "source": "simulation/validation-data/forest-mechanics/poelma2014_fig2b_pillar_force_displacement.csv",
+ "pillars": [
+  {
+   "curve": "D60um",
+   "diameter_um": 59.99999999999999,
+   "peak_force_mN": 2.3366,
+   "peak_disp_um": 4.512,
+   "peak_stress_MPa": 0.8264032000633837,
+   "peak_strain": 0.04511999999999999,
+   "loading_modulus_MPa": 27.582016844633483
+  },
+  {
+   "curve": "D80um",
+   "diameter_um": 80.0,
+   "peak_force_mN": 4.3542,
+   "peak_disp_um": 4.024,
+   "peak_stress_MPa": 0.8662405665134135,
+   "peak_strain": 0.04024,
+   "loading_modulus_MPa": 23.962694371701733
+  },
+  {
+   "curve": "D100um_a",
+   "diameter_um": 99.99999999999999,
+   "peak_force_mN": 7.0924,
+   "peak_disp_um": 4.329,
+   "peak_stress_MPa": 0.9030324147079669,
+   "peak_strain": 0.043289999999999995,
+   "loading_modulus_MPa": 19.135282858679986
+  },
+  {
+   "curve": "D100um_b",
+   "diameter_um": 99.99999999999999,
+   "peak_force_mN": 6.9483,
+   "peak_disp_um": 4.024,
+   "peak_stress_MPa": 0.8846850328683333,
+   "peak_strain": 0.04024,
+   "loading_modulus_MPa": 21.948556744181264
+  },
+  {
+   "curve": "D100um_c",
+   "diameter_um": 99.99999999999999,
+   "peak_force_mN": 7.332600000000001,
+   "peak_disp_um": 4.39,
+   "peak_stress_MPa": 0.9336156285725058,
+   "peak_strain": 0.043899999999999995,
+   "loading_modulus_MPa": 22.912323599533632
+  },
+  {
+   "curve": "D150um",
+   "diameter_um": 150.0,
+   "peak_force_mN": 15.066800000000002,
+   "peak_disp_um": 13.658,
+   "peak_stress_MPa": 0.8526064698940337,
+   "peak_strain": 0.13657999999999998,
+   "loading_modulus_MPa": 25.245722574495087
+  }
+ ],
+ "peak_stress_MPa_mean": 0.8777638854366061,
+ "peak_stress_cv": 0.04326009493057316,
+ "peak_force_vs_area_exponent": 1.0237368645319602,
+ "class_L_peak_MPa": 0.4712093256669659
+}

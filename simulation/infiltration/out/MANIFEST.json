@@ -1,0 +1,263 @@
+{
+  "generated_utc": "2026-12-11T09:04:09Z",
+  "git_commit": "93a20061473b74edab0302443f163e0c04b9ba2b",
+  "git_dirty": false,
+  "sources": [
+    "simulation/infiltration/cvi_model.py",
+    "simulation/infiltration/cvi_2d.py",
+    "simulation/infiltration/gas_props.py",
+    "simulation/infiltration/params.py",
+    "simulation/infiltration/validate.py",
+    "simulation/infiltration/validate_published.py",
+    "simulation/infiltration/calibrate_byu.py",
+    "simulation/infiltration/run_cases.py",
+    "simulation/infiltration/signals.py",
+    "simulation/infiltration/uncertainty.py",
+    "simulation/infiltration/diffusivity_check.py",
+    "simulation/infiltration/kinetics_check.py",
+    "simulation/infiltration/balance_inference.py",
+    "simulation/infiltration/precursor_chem.py",
+    "simulation/infiltration/alt_precursor.py",
+    "simulation/infiltration/map_tortuosity.py",
+    "simulation/infiltration/thiele_history.py",
+    "simulation/infiltration/stano_check.py",
+    "simulation/infiltration/preheat_residence.py",
+    "simulation/infiltration/fig_validation.py",
+    "simulation/infiltration/animate.py",
+    "simulation/infiltration/run_all.sh",
+    "simulation/infiltration/requirements.txt"
+  ],
+  "command": "cd simulation/infiltration && ANIMATE=1 bash run_all.sh  # Python 3.12 venv from requirements.txt; precursor_chem.py fetches the mechanisms into /tmp/cnt-mech-cache",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "cantera": "3.2.0",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "alt_precursor.json",
+      "bytes": 5437,
+      "sha256": "6a90fcdd43a208de17e5f853d5e3e90e9c5db8f25cb4efb87252be69ea67f6fc"
+    },
+    {
+      "path": "alt_precursor.md",
+      "bytes": 1937,
+      "sha256": "d64512dad1c80de53f22dacdd75c6b468bd114535605db18469898328b045722"
+    },
+    {
+      "path": "balance_inference.json",
+      "bytes": 61459,
+      "sha256": "cdf0b6538c41ecbd811d7dd704f419694566c1c430a97ea14c2c35388029d85b"
+    },
+    {
+      "path": "balance_inference.md",
+      "bytes": 4405,
+      "sha256": "de90c4035ae7ebe76070878d77e8cd688d43f8319404dd9352344ee1be351ecc"
+    },
+    {
+      "path": "calibrate_byu.json",
+      "bytes": 23863,
+      "sha256": "cdf64d5ec22bd918e83e478e28cf382876685b6f1de4328a8e944128d467a970"
+    },
+    {
+      "path": "calibrate_byu.md",
+      "bytes": 1807,
+      "sha256": "8407d2242910c8fcf2bdd2b4ad5e5f8b938858cf12892e7a162b5df0bc77b079"
+    },
+    {
+      "path": "calibrate_byu_gamma2.5e-5.json",
+      "bytes": 23855,
+      "sha256": "ce40111a04d41dcdc45746acbe781a1c6a17d030d40dabf82757486f2768e878"
+    },
+    {
+      "path": "calibrate_byu_gamma2.5e-5.md",
+      "bytes": 1832,
+      "sha256": "fdb5775231413dc39daa6e228287cd345c06a61019875364276932bc62e2d6e5"
+    },
+    {
+      "path": "calibrate_byu_gamma5e-6.json",
+      "bytes": 23829,
+      "sha256": "6693c3ffefd0ca55d36e5e3af333dbc0383c2eaecc422311a7086c3860ce2fdf"
+    },
+    {
+      "path": "calibrate_byu_gamma5e-6.md",
+      "bytes": 1824,
+      "sha256": "644a2c339d332ad12b177ad24c6c0e3b68ef99cc413a74c472edbfde3f845f06"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 6165,
+      "sha256": "cc5f31d53d7bd99c78d7d3b4aefc51e60d56ae3d7eb5d7ba2adbc54ce21d8f7e"
+    },
+    {
+      "path": "diffusivity_check.json",
+      "bytes": 7555,
+      "sha256": "5dbabf113a5bc02826abefbff77a97fe53c3ec56cd9b7f26865d1846b24a57d1"
+    },
+    {
+      "path": "diffusivity_check.md",
+      "bytes": 2306,
+      "sha256": "4f011d041ef0e73c84e8ade72068e3e0399ae28b4ed3dd99e7da9fb31aa7d6cb"
+    },
+    {
+      "path": "fig_fill_map.png",
+      "bytes": 120629,
+      "sha256": "470ee0e13ae25bc6beaee87c3f56ee04f6d32ece9128713e85dc0dc221a89c6a"
+    },
+    {
+      "path": "fig_kinetics_check.png",
+      "bytes": 115039,
+      "sha256": "b9f46f421f772762de663d7d075d3bef4159139c065f434901685baa7dfd8330"
+    },
+    {
+      "path": "fig_map_tortuosity.png",
+      "bytes": 124775,
+      "sha256": "4c96c526743c23cbffb1548c80335075f16168aebfda997cc9820c787cc2fb91"
+    },
+    {
+      "path": "fig_mass_rate.png",
+      "bytes": 109666,
+      "sha256": "5fb38816fa2aa82e5fc6e7478da80de20e1e322c0bd08e5d6847a67ab34c4c5e"
+    },
+    {
+      "path": "fig_precursor_chem.png",
+      "bytes": 235872,
+      "sha256": "e6338409aaad17868586103633d45b08d0a5bb00599396c6efc78e87e3c4a2f2"
+    },
+    {
+      "path": "fig_profiles.png",
+      "bytes": 146551,
+      "sha256": "ed4076fc6012db95c6cb9bc3d2048bd9092a2ae871820d94ae2ac8fa13657908"
+    },
+    {
+      "path": "fig_reed.png",
+      "bytes": 79115,
+      "sha256": "937ce1a4063281017f0d5f75ddf1d21a718572f8044cafd9f14db359760d467e"
+    },
+    {
+      "path": "fig_validation.png",
+      "bytes": 223344,
+      "sha256": "acf3297c30f97b478cadb32fdb5d81f238ca25ac454a724e3eeb1a70352e66b3"
+    },
+    {
+      "path": "gas_props_check.json",
+      "bytes": 9746,
+      "sha256": "e50bb8670c9408349c5d28afabd2e15aa51785c885afd322def83bf9d91cbba0"
+    },
+    {
+      "path": "infiltration_animation.mp4",
+      "bytes": 1024369,
+      "sha256": "5a6717f7d32fcfc1dc32b4b3883df3c91ec5ac7b3d54d8823c0e2abef56b03ab"
+    },
+    {
+      "path": "kinetics_check.json",
+      "bytes": 5454,
+      "sha256": "aa00913db2a33cd8037449f30444220896f6eaf93b6165666cfbd7feaf1ed46b"
+    },
+    {
+      "path": "kinetics_check.md",
+      "bytes": 1847,
+      "sha256": "1030afbc8897f4a714f5cd2c909ad17eb8d5c3a875c00467a7d79e0c01187f17"
+    },
+    {
+      "path": "map_tortuosity.json",
+      "bytes": 30125,
+      "sha256": "8c1d9cdcab8f5a45ecb6a7b681ca8229fdb431923a1d634212ffca23da89fefc"
+    },
+    {
+      "path": "map_tortuosity.md",
+      "bytes": 1582,
+      "sha256": "3704addde8164cbb51d0642660cac5e092388c5f9010ff02f8eb46aaf182b03f"
+    },
+    {
+      "path": "maps.json",
+      "bytes": 54915,
+      "sha256": "f06282a41c159ed97dd8d8ef0de485c498bef3325b3e07194ae3255b0899c4bf"
+    },
+    {
+      "path": "precursor_chem.json",
+      "bytes": 284545,
+      "sha256": "0affb3ae4b65318ae0412397112c17063e8b5e6277ba5581cf9e3d33133c3d02"
+    },
+    {
+      "path": "precursor_chem.md",
+      "bytes": 26865,
+      "sha256": "57cf227546c8c3198879663ed9e4799cf210ae349e012ce13721e1aeaef94556"
+    },
+    {
+      "path": "preheat_residence.json",
+      "bytes": 3553,
+      "sha256": "5c60e9f150eccd82fcc972a37d3b2d980e07f0b767075205be9fbf414eb7ee04"
+    },
+    {
+      "path": "preheat_residence.md",
+      "bytes": 871,
+      "sha256": "636d76ecb11fe81ce856e486a65dd21ba49c621a7d6eed41472e15b8c1add8d5"
+    },
+    {
+      "path": "run_all_times.txt",
+      "bytes": 363,
+      "sha256": "b98270b7210d3842caa4a94f1b185561e57d058fbcc35f33b8cf13aee891e606"
+    },
+    {
+      "path": "signals.json",
+      "bytes": 23225,
+      "sha256": "0bd1f03ec8d2beba925d4632fad82d467290afa6681fe4722113013b5161692a"
+    },
+    {
+      "path": "stano_check.json",
+      "bytes": 6308,
+      "sha256": "e746ce1a99edd74a2512d57e1f068d63d25355ab388aa6d7e84f52e9ecad34ec"
+    },
+    {
+      "path": "stano_check.md",
+      "bytes": 3604,
+      "sha256": "c1e870b2ef4290ab7979a33bc44da36b3426fca715113bf008759fcb358d80dd"
+    },
+    {
+      "path": "thiele_history.json",
+      "bytes": 2925,
+      "sha256": "9edbc5f717f8bad961b3d274fae85c801c9459370997ad92e826d4e582d1308b"
+    },
+    {
+      "path": "thiele_history.md",
+      "bytes": 1405,
+      "sha256": "42cb43b1215127cda5f1e681a36e21956e4f8f2ed676e02212fce4d36986282e"
+    },
+    {
+      "path": "uncertainty.json",
+      "bytes": 17765,
+      "sha256": "97dc05a25789416116943e11dde236989476fa42fb4a6349fa3b6540df73d657"
+    },
+    {
+      "path": "uncertainty.md",
+      "bytes": 1755,
+      "sha256": "fbab97daed51005dfd2862a5bc989b223cb78f846df5d863b11eaef02afa79f1"
+    },
+    {
+      "path": "validate.json",
+      "bytes": 6202,
+      "sha256": "867c625d6667a78dfb2e22acf90138f3defed8f3da98f73c3fe94a653e5c842d"
+    },
+    {
+      "path": "validate.md",
+      "bytes": 1873,
+      "sha256": "e7e7c8770e75cc01230f0fb6e5196104ff64836c057322c90183dbc6b77474e4"
+    },
+    {
+      "path": "validate_published.json",
+      "bytes": 17537,
+      "sha256": "76c434c83c0de6629cc3cfc26db4d4f7a9fe88f6d1a6c893dc2c52ea3e894fa0"
+    },
+    {
+      "path": "validate_published.md",
+      "bytes": 3194,
+      "sha256": "6151a28fcf10ad6d35e65aa8eabb7b8cacf4f69ef084f1fcce6fc2b8888b7924"
+    }
+  ]
+}

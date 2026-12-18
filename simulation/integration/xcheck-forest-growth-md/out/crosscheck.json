@@ -1,0 +1,562 @@
+{
+ "run6_classes": {
+  "S": {
+   "label": "soft fixed-catalyst forest (Hutchens 2011, 0.11 g/cm3)",
+   "rho": 0.11,
+   "E": 10.0,
+   "onset": 0.17707375774684755,
+   "s30": 0.17257833966585184
+  },
+  "L": {
+   "label": "LPCVD forest (Lu 2012, 215 um, uniaxial)",
+   "rho": null,
+   "E": 6.8,
+   "onset": 0.4712093256669659,
+   "s30": null
+  },
+  "M": {
+   "label": "medium floating-catalyst forest (Raney 2012, 50 % H2, 0.125 g/cm3)",
+   "rho": 0.125,
+   "E": 11.0,
+   "onset": 1.1339648558743425,
+   "s30": 1.7093066762669122
+  },
+  "D": {
+   "label": "dense floating-catalyst forest (Raney 2012, 0 % H2, 0.23 g/cm3)",
+   "rho": 0.23,
+   "E": 37.0,
+   "onset": 2.0234183915983004,
+   "s30": 3.9647316695913744
+  }
+ },
+ "run6_force_basis": "F = c_f sigma A (1 +/- spread), c_f = (1.15, 1.41), spread = 0.3 (reproduced to 1e-6 for all 20 class and punch pairs)",
+ "published_density_exponents": {
+  "Yaglioglu 2012 E, fixed catalyst (2 forests)": 2.205337677647884,
+  "Yaglioglu 2012 yield, fixed catalyst (2 forests)": 2.732465535318385,
+  "Yaglioglu 2012 yield, all three (fixed and floating)": 1.8577413998349481,
+  "Cebeci 2014 E, Berkovich (as grown and densified)": 2.0782160286610933,
+  "Cebeci 2014 E, spherical (as grown and densified)": 1.3567471335390668,
+  "Brieland-Shoultz 2014 E, ALD-coated (8 points)": 2.62037408220192,
+  "Brieland-Shoultz 2014 strength, ALD-coated (5 points)": 2.875563391936197,
+  "Misra 2011 stress at 50 % strain (6 forests)": 1.7726885994094845,
+  "Misra 2011 modulus (6 forests)": 1.520785371933001
+ },
+ "run9_exponents": {
+  "exponent_E_initial_MPa_vs_nA_amp10": 1.022141204372543,
+  "exponent_peak_stress_MPa_vs_nA_amp10": 1.022000289668984,
+  "exponent_mean_1_2pct_MPa_vs_nA_amp10": 1.001085160723995,
+  "exponent_stress_10pct_MPa_vs_nA_amp10": 1.233541873257026,
+  "exponent_plateau_stress_MPa_vs_nA_amp10": 1.2059398458178288,
+  "exponent_E_initial_MPa_vs_nA_amp40": 0.9295188454629949,
+  "exponent_peak_stress_MPa_vs_nA_amp40": 0.9830342563514787,
+  "exponent_mean_1_2pct_MPa_vs_nA_amp40": 1.0428739351841867,
+  "exponent_stress_10pct_MPa_vs_nA_amp40": 1.1652875636600937,
+  "exponent_plateau_stress_MPa_vs_nA_amp40": 1.1537287417232995
+ },
+ "run6_exponents_M_to_D": {
+  "E": 1.989326220274077,
+  "onset": 0.9496569954396625
+ },
+ "byu_like_onset_mN": {
+  "0.1": [
+   0.18967365646048376,
+   0.23255639618198443
+  ],
+  "0.25": [
+   1.1854603528780234,
+   1.4534774761374025
+  ],
+  "0.5": [
+   4.741841411512094,
+   5.81390990454961
+  ],
+  "1.0": [
+   18.967365646048375,
+   23.25563961819844
+  ],
+  "2.0": [
+   75.8694625841935,
+   93.02255847279376
+  ]
+ },
+ "coverage": {
+  "c_f=1 (Run 9)": [
+   20,
+   [
+    "misra2011_blue_0.5",
+    "misra2011_blue_3e-3"
+   ]
+  ],
+  "c_f=1.15": [
+   20,
+   [
+    "misra2011_blue_0.5",
+    "misra2011_blue_3e-3"
+   ]
+  ],
+  "c_f=1.41": [
+   18,
+   [
+    "misra2011_red_0.5",
+    "misra2011_blue_0.5",
+    "misra2011_red_3e-3",
+    "misra2011_blue_3e-3"
+   ]
+  ],
+  "c_f=1.41*1.3": [
+   17,
+   [
+    "misra2011_green_0.5",
+    "misra2011_red_0.5",
+    "misra2011_blue_0.5",
+    "misra2011_red_3e-3",
+    "misra2011_blue_3e-3"
+   ]
+  ]
+ },
+ "run9_working_punches_cf1": {
+  "li2015_E-CNT": [
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "li2015_EH-CNT": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "li2015_X-CNT": [
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "misra2011_green_0.5": [
+   0.25
+  ],
+  "misra2011_red_0.5": [
+   0.25
+  ],
+  "misra2011_blue_0.5": [],
+  "misra2011_green_3e-3": [
+   0.25
+  ],
+  "misra2011_red_3e-3": [
+   0.25
+  ],
+  "misra2011_blue_3e-3": [],
+  "poelma2014_uncoated": [
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "abadi2012_LPCVD_70um": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "abadi2013_Al-coated_edge": [
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "gheitaghy2020_pristine_D150": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "gheitaghy2020_pristine_D80": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "gheitaghy2020_pristine_D30-50": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "cao2010thesis_as-grown": [
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "tong2008": [
+   1.0,
+   2.0
+  ],
+  "tong2005_40um": [
+   1.0,
+   2.0
+  ],
+  "tong2005_500um": [
+   1.0,
+   2.0
+  ],
+  "su2017_bare_VACNT": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "cebeci2014_Vf1_Berkovich": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "cebeci2014_Vf1_spherical": [
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ]
+ },
+ "bhowmick_750C_over_25C": {
+  "E": 0.234375,
+  "sigma_A": 0.2301470588235294,
+  "sigma_f cycle 2": 0.4351464435146444,
+  "sigma_f cycle 100": 0.18385650224215244
+ },
+ "smallest_punch_750C_at_kd_low": {
+  "kd": 0.18385650224215244,
+  "S": 0.25,
+  "L": 0.25,
+  "M": 0.1,
+  "D": 0.1,
+  "Yaglioglu fixed (BYU-like)": 1.0
+ },
+ "in_situ_tip_1mm": {
+  "byu_like_750C_mN": [
+   3.487273504430418,
+   4.365283417068486
+  ],
+  "byu_like_750C_0.5mm_mN": [
+   0.8718183761076045,
+   1.3380542647970795
+  ],
+  "run9_dense_750C_N": [
+   0.1536435157146258,
+   0.5196765972700579
+  ],
+  "run9_dense_25C_N": [
+   0.667588438887831,
+   2.2580197197676637
+  ],
+  "bom_lines_for_small_tips": []
+ },
+ "densities_kg_m3": {
+  "run7": 4.062910575884649,
+  "run7_nA_per_um2": 51.320023927966744,
+  "kane_counts_run7_wall_rule": 17.96127059873625,
+  "cited_byu": 9.0,
+  "noyce_counts": [
+   5.541769440932395,
+   12.033556500310343
+  ],
+  "li2016": [
+   12.3,
+   71.5
+  ],
+  "bedewy2009": [
+   2.4,
+   25.0
+  ],
+  "run9_discrimination": 30.0
+ },
+ "run9_threshold_ug": {
+  "from_dAIC_table": {
+   "M2->M1s": 368.7434244823618,
+   "M3->M1s": 361.19833441400175
+  },
+  "README": 390,
+  "M2_final_mass_ug_cm2": 1575.0,
+  "M2_final_height_um": 902.979603244452
+ },
+ "req404_margin_byu": {
+  "300 um, Run 7 density": [
+   121.88731727653948,
+   1.5845351245950132
+  ],
+  "300 um, cited 9 kg/m3": [
+   270.00000000000006,
+   3.5100000000000007
+  ],
+  "1.3 mm (Kane), Run 7 density": [
+   528.1783748650045,
+   6.866318873245058
+  ],
+  "1.3 mm, cited 9 kg/m3": [
+   1170.0000000000002,
+   15.210000000000003
+  ],
+  "1.3 mm, Kane 2018 tube density": [
+   2334.9651778357124,
+   30.354547311864263
+  ]
+ },
+ "req404_margin_byu_long_growths": {
+  "sources": [
+   "Kane2018",
+   "Olsen2024",
+   "Roberts2023"
+  ],
+  "margin": [
+   5.281783748650044,
+   30.354547311864263
+  ]
+ },
+ "growth_mass_per_10s_ug": {
+  "byu_sypherd_rates": {
+   "4.06 kg/m3": [
+    3.693555068986045,
+    5.232536347730231
+   ],
+   "9 kg/m3": [
+    8.181818181818183,
+    11.590909090909093
+   ],
+   "18 kg/m3": [
+    16.328427817032956,
+    23.13193940746335
+   ]
+  },
+  "bedewy2011_peak": 134.97742034953714
+ },
+ "deposition": {
+  "run7_Ea": 244.14101496010542,
+  "run7_Ea_sd": 21.325939503945563,
+  "run7_k900": 1.1984512972646543e-06,
+  "li2008_k900_inhib": 4.953096804787475e-06,
+  "norinaga_15kPa_carried": [
+   3.0782691442835347e-06,
+   2.0674302168579997e-06,
+   1.7217222354069255e-06,
+   1.7360152429367882e-06
+  ],
+  "norinaga_all_carried": [
+   1.5498870922862808e-06,
+   3.1427079661141774e-06
+  ]
+ },
+ "growth_kinetics_Ea": {
+  "E_b_fixed_P": -1.207360895952686,
+  "E_b_se": 0.20822328062468742,
+  "E_d": 0.8290892138905823,
+  "E_c": 2.6389400465551045,
+  "Ea_at_optimum_P_numeric": 2.2433735410798863,
+  "Ea_at_optimum_P_linear": 2.2779033814431937,
+  "se_no_corr": 0.394203169024045,
+  "einarsson_reported": 1.5
+ },
+ "pressures": {
+  "run8_bar": [
+   108.0,
+   77.0
+  ],
+  "run8_ideal_check_bar": 108.02359301741583,
+  "recipes_kPa": {
+   "Run 3 'BYU growth A' 700/500 sccm C2H4/H2 at 101.3 kPa": 59.10625,
+   "BYU 2018-2024 338/311 at Provo's 86 kPa (Run 7 basis)": 44.806000000000004,
+   "REQ-312 infiltration 190 C2H4 / 200 Ar at 86 kPa": 41.939907550077045,
+   "Bedewy 2011 120/610 sccm at 101.3 kPa": 19.932786885245903
+  }
+ },
+ "byu_recipes_run10": {
+  "per_source": [
+   {
+    "source_key": "Fagergren2018",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2018
+   },
+   {
+    "source_key": "Fazio2012",
+    "H2_sccm": 214.0,
+    "C2H4_sccm": 146.0,
+    "Ar_sccm": 230.0,
+    "total": 590.0,
+    "ratio": 1.466,
+    "year": 2012
+   },
+   {
+    "source_key": "JensenDS2012",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 1002.0,
+    "Ar_sccm": null,
+    "total": 1402.0,
+    "ratio": 0.399,
+    "year": 2012
+   },
+   {
+    "source_key": "Kane2018",
+    "H2_sccm": 312.0,
+    "C2H4_sccm": 337.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.926,
+    "year": 2018
+   },
+   {
+    "source_key": "Lund2019",
+    "H2_sccm": 230.0,
+    "C2H4_sccm": 250.0,
+    "Ar_sccm": null,
+    "total": 480.0,
+    "ratio": 0.92,
+    "year": 2019
+   },
+   {
+    "source_key": "Moulton2010",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 600.0,
+    "Ar_sccm": null,
+    "total": 1000.0,
+    "ratio": 0.667,
+    "year": 2010
+   },
+   {
+    "source_key": "Olsen2024",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2024
+   },
+   {
+    "source_key": "Roberts2023",
+    "H2_sccm": 262.0,
+    "C2H4_sccm": 238.0,
+    "Ar_sccm": null,
+    "total": 500.0,
+    "ratio": 1.101,
+    "year": 2023
+   },
+   {
+    "source_key": "Robison2015",
+    "H2_sccm": 276.0,
+    "C2H4_sccm": 242.0,
+    "Ar_sccm": null,
+    "total": 518.0,
+    "ratio": 1.14,
+    "year": 2015
+   },
+   {
+    "source_key": "Song2011thesis",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 700.0,
+    "Ar_sccm": null,
+    "total": 1100.0,
+    "ratio": 0.571,
+    "year": 2011
+   },
+   {
+    "source_key": "Stevens2018",
+    "H2_sccm": 373.6,
+    "C2H4_sccm": 204.0,
+    "Ar_sccm": null,
+    "total": 577.6,
+    "ratio": 1.831,
+    "year": 2018
+   },
+   {
+    "source_key": "Syme2019",
+    "H2_sccm": 310.0,
+    "C2H4_sccm": 340.0,
+    "Ar_sccm": null,
+    "total": 650.0,
+    "ratio": 0.912,
+    "year": 2019
+   },
+   {
+    "source_key": "Sypherd2019",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2019
+   },
+   {
+    "source_key": "Tanner2013",
+    "H2_sccm": 232.0,
+    "C2H4_sccm": 246.8,
+    "Ar_sccm": 249.5,
+    "total": 728.3,
+    "ratio": 0.94,
+    "year": 2013
+   }
+  ],
+  "since_2013_total_sccm": [
+   480.0,
+   728.3
+  ],
+  "req302_residence_750C_s_since_2013": [
+   1.449951942880681,
+   2.2
+  ]
+ },
+ "digitizations": {
+  "li2016_fig8": {
+   "height_um": {
+    "n9": 21,
+    "n10": 24,
+    "n_both": 21,
+    "max_abs": 3.8099999999999454,
+    "max_rel": 0.049069373942470365,
+    "only10": [
+     "40 ppm 10 min",
+     "120 ppm 3 min",
+     "120 ppm 5 min"
+    ]
+   },
+   "avg_density_ug_per_mm3": {
+    "n9": 22,
+    "n10": 24,
+    "n_both": 22,
+    "max_abs": 0.14000000000000057,
+    "max_rel": 0.0053763440860215275,
+    "only10": [
+     "120 ppm 5 min",
+     "120 ppm 20 min"
+    ]
+   }
+  },
+  "li2016_fig3a": [
+   [
+    "main",
+    0.38000000000010914,
+    0.031399999999997874
+   ],
+   [
+    "inset",
+    0.06999999999999995,
+    0.0018000000000000238
+   ]
+  ],
+  "meshot2020_fig6b": [
+   [
+    "Fe",
+    49,
+    5.300000000000011,
+    0.03277674706246142,
+    1676.4,
+    1674.0
+   ],
+   [
+    "Fe/Mo",
+    49,
+    5.25,
+    0.025844930417495065,
+    768.4,
+    768.0
+   ]
+  ]
+ }
+}

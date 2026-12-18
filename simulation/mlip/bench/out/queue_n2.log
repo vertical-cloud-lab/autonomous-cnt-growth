@@ -1,0 +1,6 @@
+11:06:38 start bench_neb.py orb-v3-c-inf-mpa  --reactions c2h2_ccd,c2h4_ads 
+11:09:55 end   bench_neb.py orb-v3-c-inf-mpa exit exit 0
+11:09:55 start bench_neb.py grace-2l-omat  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd
+11:11:28 end   bench_neb.py grace-2l-omat exit exit 0
+11:11:28 start bench_neb.py 7net-mf-ompa-omat  --reactions c2h2_ccd,c2h4_ads 
+11:24:06 stopped n2: the symmetric drag left both CH on bridge sites; one-sided drag plus NEB from the drag path in n3

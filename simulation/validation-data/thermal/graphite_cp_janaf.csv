@@ -1,0 +1,31 @@
+# dataset: graphite_cp_janaf
+# title: Heat capacity of graphite (carbon reference state, NIST-JANAF table C-002) at 298.15-1500 K in J/(mol K) and J/(kg K), as the specific heat of a CNT forest, with Run 1's assumed forest cp alongside
+# serves: Run 1 (thermal FEA of the reaction cell: CNT forest on the Si coupon); Run 5 (heat budget)
+# source: M. W. Chase Jr., NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys. Chem. Ref. Data Monograph 9 (1998); table "Carbon (C), C1(ref)" (graphite reference state), NIST web edition
+# doi: https://janaf.nist.gov/tables/C-002.txt
+# location: Carbon (C) C1(ref) table, Cp column, rows 298.15-1500 K (tab-separated text; same values on the HTML page C-002.html)
+# access: oa (NIST-JANAF web table, fetched 2026-12-11; C-002.txt sha256 d929a499d9e8...a3bf)
+# extraction: table-transcribed (read by build_graphite_cp_janaf.py from the tab-separated table; J/(kg K) = J/(mol K) x 1000/12.011)
+# uncertainty: transcription exact (machine-read and checked against the HTML table at 300, 800, 1000 and 1500 K); the web table states no uncertainty for Cp; the conversion uses M = 12.011 g/mol
+# verified: Run 10 forest-properties helper, 2026-12-11: C-002.txt first line reads "Carbon (C) C1(ref)"; Cp 8.581, 19.827 and 23.904 J/(mol K) at 300, 800 and 1500 K match C-002.html; C-001 on the same site is niobium carbide, not graphite (checked and rejected)
+# conditions: graphite, standard-state pressure 0.1 MPa (pressure has no practical effect on a solid's Cp); Run 1 rows: 300, 800 and 1200 K
+# notes: Agent-derived: (1) for a CNT forest the specific heat per unit mass above room temperature follows graphite's closely, because both are set by the same in-plane and out-of-plane carbon phonons once T is well above the CNT-specific low-temperature regime (below about 100 K); no open measurement of CNT or forest cp above 400 K was found on this run (see needs-full-text.md); (2) the open measurements that exist are room-temperature values used as inputs by the conductivity papers: 700 J/(kg K) (Pei 2018; Lin 2011 thesis; Vasquez 2014 thesis), 713 J/(kg K) (Gu 2011 thesis), and 1254 J/(kg K) at 25 C by DSC on a dense forest (Park 2026), the last well above graphite's 714 and probably raised by adsorbed water or amorphous carbon (see forest_thermal_conductivity_compiled.csv); (3) a forest adsorbs water and hydrocarbons at room temperature, which adds apparent heat capacity below about 400 K but not at growth temperature
+# use: Run 1 takes cp(T) for the forest from this table: 714 J/(kg K) at 300 K, 1651 at 800 K, 1895 at 1200 K (graphite). Run 1's 700/1300/1600 J/(kg K) is 2 % low at 300 K, 21 % low at 800 K and 16 % low at 1200 K (run1_over_janaf column); replace it with these values (range: graphite -5 % to +5 % above 400 K; 700-1250 J/(kg K) at room temperature for real forests). The forest's thermal mass (20 kg/m3 x 1 mm) is tiny next to the coupon's, so this mostly matters for the forest's thermal diffusivity, not for the cell's transient
+# units: T_K=K; T_C=C; cp_J_molK=J/(mol K); cp_J_kgK=J/(kg K); run1_cp_J_kgK=J/(kg K); run1_over_janaf=-
+T_K,T_C,cp_J_molK,cp_J_kgK,run1_cp_J_kgK,run1_over_janaf
+298.15,25.00,8.517,709.1,,
+300,26.85,8.581,714.4,700,0.980
+350,76.85,10.241,852.6,,
+400,126.85,11.817,983.8,,
+450,176.85,13.289,1106.4,,
+500,226.85,14.623,1217.5,,
+600,326.85,16.844,1402.4,,
+700,426.85,18.537,1543.3,,
+800,526.85,19.827,1650.7,1300,0.788
+900,626.85,20.824,1733.7,,
+1000,726.85,21.610,1799.2,,
+1100,826.85,22.244,1852.0,,
+1200,926.85,22.766,1895.4,1600,0.844
+1300,1026.85,23.204,1931.9,,
+1400,1126.85,23.578,1963.0,,
+1500,1226.85,23.904,1990.2,,

@@ -1,0 +1,30 @@
+job 16309679 task 0 on m13l-2-1: grace-2l-omat T=1100 k=1 per ps
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797050720.454224 2299789 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797050723.898493 2299789 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
+~/cnt_hpc/mlip/campaigns/prod1/j1x/grace-2l-omat_T1100_k1/md_src/csupply.py:97: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
+~/.conda/envs/mlip-grace/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from ~/.cache/grace/GRACE-2L-OMAT
+Model license: Academic Software License
+csupply_grace-2l-omat_T1100_k1_s11 t=4.0 ps {'nC': 4, 'dissolved': 4, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=8.0 ps {'nC': 8, 'dissolved': 8, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 40, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=12.0 ps {'nC': 12, 'dissolved': 11, 'surface_mono': 1, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=16.0 ps {'nC': 16, 'dissolved': 13, 'surface_mono': 1, 'in_CC_bonds': 2, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=20.0 ps {'nC': 20, 'dissolved': 16, 'surface_mono': 2, 'in_CC_bonds': 2, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 41, 'fe_surface_coverage_by_network': 0.0} 0.014 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=24.0 ps {'nC': 24, 'dissolved': 20, 'surface_mono': 0, 'in_CC_bonds': 4, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 48, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=28.0 ps {'nC': 28, 'dissolved': 19, 'surface_mono': 1, 'in_CC_bonds': 8, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=32.0 ps {'nC': 32, 'dissolved': 18, 'surface_mono': 1, 'in_CC_bonds': 13, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 46, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=36.0 ps {'nC': 36, 'dissolved': 18, 'surface_mono': 0, 'in_CC_bonds': 18, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=40.0 ps {'nC': 40, 'dissolved': 19, 'surface_mono': 3, 'in_CC_bonds': 18, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=44.0 ps {'nC': 44, 'dissolved': 20, 'surface_mono': 3, 'in_CC_bonds': 21, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 47, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=48.0 ps {'nC': 48, 'dissolved': 17, 'surface_mono': 2, 'in_CC_bonds': 29, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 52, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=52.0 ps {'nC': 52, 'dissolved': 20, 'surface_mono': 1, 'in_CC_bonds': 31, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 49, 'fe_surface_coverage_by_network': 0.0} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=56.0 ps {'nC': 56, 'dissolved': 17, 'surface_mono': 0, 'in_CC_bonds': 39, 'networked_ge5': 5, 'largest_C_cluster': 5, 'fe_surface_atoms': 50, 'fe_surface_coverage_by_network': 0.12} 0.013 s/step
+csupply_grace-2l-omat_T1100_k1_s11 t=60.0 ps {'nC': 60, 'dissolved': 16, 'surface_mono': 1, 'in_CC_bonds': 43, 'networked_ge5': 5, 'largest_C_cluster': 5, 'fe_surface_atoms': 53, 'fe_surface_coverage_by_network': 0.09433962264150944} 0.013 s/step

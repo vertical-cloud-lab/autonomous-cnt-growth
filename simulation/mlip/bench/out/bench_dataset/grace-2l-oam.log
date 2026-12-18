@@ -1,0 +1,51 @@
+=== 2026-12-11T10:49:35Z bench_dataset.py --model grace-2l-oam   (threads 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986177.803694    5999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986180.791499    5999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
+E0000 00:00:1796986185.570357    5999 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from /home/runner/.cache/grace/GRACE-2L-OAM
+Model license: Academic Software License
+{
+ "model": "grace-2l-oam",
+ "desc": "GRACE-2L-OAM (OMat24 then sAlex + MPtrj)",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 68.29175272376375,
+ "e_rmse_meV_atom_bs_sd": 4.021263357608532,
+ "f_rmse_eV_A": 0.41963129783726627,
+ "f_rmse_bs_sd": 0.009310811798845351,
+ "f_mae_eV_A": 0.3090154731226179,
+ "f_rmse_Fe": 0.42475219162099476,
+ "f_rmse_C": 0.41732209171881895,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.64828224707701,
+  "C": 1.1674379938014594
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 71.86062451397575,
+   "f_rmse": 0.43805860701842053
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 65.09953252179545,
+   "f_rmse": 0.3163180102842075
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 52.4916863908447,
+   "f_rmse": 0.3275047889217494
+  }
+ },
+ "seconds": 282.3,
+ "s_per_atom_eval": 0.010360195081503943
+}
+exit 0

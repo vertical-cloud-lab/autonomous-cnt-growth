@@ -1,0 +1,11 @@
+{
+ "model": "grace-2l-omat",
+ "desc": "GRACE-2L-OMAT",
+ "load_s": 15.4,
+ "fe54_s": 4.89,
+ "fe54_step_s": 0.287,
+ "e_fe_bcc_per_atom": -8.267592281878764,
+ "fmax_fe_bcc": 1.9227020406349785e-15,
+ "e_c2h4": -31.403973242389537,
+ "ok": true
+}

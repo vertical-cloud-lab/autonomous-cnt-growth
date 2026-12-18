@@ -1,0 +1,14 @@
+{
+ "faces": 11114,
+ "rays_per_face": 2000,
+ "missed_rays": 4,
+ "self_hits": 0,
+ "missed_fraction": 1.7995321216483714e-07,
+ "trace_s": 10.3,
+ "scaling_iterations": 263,
+ "closure_error": 9.845324555612933e-11,
+ "scale_min": 0.9607483495786527,
+ "scale_max": 1.0423449013530544,
+ "raw_row_sum_min": 0.9989999532699585,
+ "total_s": 18.1
+}

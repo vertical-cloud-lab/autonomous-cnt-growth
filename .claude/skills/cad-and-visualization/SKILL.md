@@ -20,6 +20,8 @@ sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg gifsicle   # 
     libigl python-fcl shapely pycollada scipy
 ```
 
+- `python-fcl` and `scipy` are for the robotics model and the integrated animation's motion checks; without
+  `python-fcl`, `check_all.py` fails the robotics model with "No FCL Available" (2026-12-11, PR 42).
 - The runner's default Python (3.14) has no `cadquery-ocp` wheel; use 3.12.
 - The checks need the second line: `libigl` for the fidelity gates' exact surface distances
   (`cad/library/fidelity_gates.py`), `python-fcl` for the robotics model's motion check (trimesh's collision manager),

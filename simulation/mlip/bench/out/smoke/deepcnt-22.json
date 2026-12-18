@@ -1,0 +1,10 @@
+{
+ "model": "deepcnt-22",
+ "desc": "DeepCNT-22 (Hedman et al. 2024), DeePMD, Fe-C only",
+ "load_s": 9.1,
+ "fe54_s": 0.168,
+ "fe54_step_s": 0.023,
+ "e_fe_bcc_per_atom": -5.90378475189209,
+ "fmax_fe_bcc": 8.873209487055898e-08,
+ "ok": true
+}

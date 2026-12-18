@@ -1,0 +1,11 @@
+{
+ "model": "orb-v3-c-inf-omat",
+ "desc": "ORB v3 conservative, inf neighbors, OMat24",
+ "load_s": 9.8,
+ "fe54_s": 53.964,
+ "fe54_step_s": 0.586,
+ "e_fe_bcc_per_atom": -8.272868946746543,
+ "fmax_fe_bcc": 2.528540790081024e-07,
+ "e_c2h4": -31.92323923110962,
+ "ok": true
+}

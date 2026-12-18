@@ -1,0 +1,70 @@
+{
+ "segment": "16307105",
+ "start_utc": "2026-12-12T05:24:49Z",
+ "start_epoch": 1797053089.0133293,
+ "job": "check-j1a",
+ "campaign": "prod1",
+ "slurm": {
+  "job_id": "16307105",
+  "job_name": "mlip-j1check",
+  "partition": "m8",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m8-20-1"
+ },
+ "node": {
+  "node": "m8-20-1",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+  "cores": 24,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+  "gres": "(null)"
+ },
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-12T05:24:50Z",
+   "argv": "python3 -I ~/autonomous-cnt-growth/simulation/mlip/orc/check_j1.py --campaign-dir ~/cnt_hpc/mlip/campaigns/prod1 --set j1a --runs ~/autonomous-cnt-growth/simulation/mlip/orc/j1_runs.csv --out-dir ~/cnt_hpc/mlip/campaigns/prod1/check/j1a"
+  }
+ ],
+ "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j1check --time=01:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%j.out --dependency=afterany:16307095 --kill-on-invalid-dep=yes j1check.sbatch | SET=j1a J1CHECK_ARGS=",
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "SET": "j1a",
+  "CAMPAIGN": "prod1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "4096",
+  "SLURM_JOB_DEPENDENCY": "afterany:16307095"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-744e7a4d5b9b.txt",
+  "sha256": "744e7a4d5b9bc38f424758b726c8fcbf2ca702062aaee538b55e2adc9ddb2483"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16307105.sh",
+  "bytes": 1530,
+  "sha256": "1cd5d659c1df978a778ecc6d0f7c1a4fb474999ac445ba27e1047aa0c306903f"
+ },
+ "inputs_declared": [
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1100_k1_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1100_k2_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1100_k4_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1300_k1_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1300_k2_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/md/out/csupply_deepcnt-22_T1300_k4_s11.json",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/check_j1.py",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/j1_runs.csv",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/j1check.sbatch",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/lib.sh"
+ ],
+ "end_utc": "2026-12-12T05:24:51Z",
+ "elapsed_s": 2.1,
+ "exit_code": 0,
+ "state": "pass"
+}

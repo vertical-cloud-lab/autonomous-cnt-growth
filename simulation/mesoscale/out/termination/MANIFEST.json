@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-12-11T10:12:22Z",
+  "git_commit": "996522e2bb068037e5de1b091971d361e0c5f236",
+  "git_dirty": false,
+  "sources": [
+    "simulation/mesoscale/termination",
+    "simulation/mesoscale/data/growth_curves",
+    "simulation/growth-kinetics/data/einarsson2008_fig3.csv"
+  ],
+  "command": "cd simulation/mesoscale/termination && python models.py && python fit_published.py --boot 60 --out ../out/termination && python discriminate.py --mc 8 --out ../out/termination && python plot_termination.py --out ../out/termination",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2"
+  },
+  "files": [
+    {
+      "path": "discrimination.json",
+      "bytes": 24247,
+      "sha256": "42a2b0871b2b2a56aeb27cf8ba1df738e6adce6220d4ca6edfe7b526156d205a"
+    },
+    {
+      "path": "discrimination.png",
+      "bytes": 234800,
+      "sha256": "edbd7f4c504b2cfc0168eb6a2645ceef402ed0ca947b97062b78665a6737ec15"
+    },
+    {
+      "path": "published_fits.json",
+      "bytes": 140523,
+      "sha256": "662ddc5a03d8caad8edc8fb7419af0a4eb8761e4386b12392c191b7babdb60d7"
+    },
+    {
+      "path": "published_fits.png",
+      "bytes": 475514,
+      "sha256": "b38c15b7978ce888a1b53c416279df8cdbbb68a4cd58cd70f8cf30931181cdbc"
+    }
+  ]
+}

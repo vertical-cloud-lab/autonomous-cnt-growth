@@ -1,0 +1,216 @@
+{
+ "script": "cam_bracket.py",
+ "rows": [
+  {
+   "bench": "as designed bench",
+   "bracket": "rigid",
+   "k": [],
+   "first_camera_mode_hz": 68.7,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 0.26892138080291994,
+     "image_x": 1.1854059030969935
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 0.8571628631824919,
+     "image_x": 3.4613010979975973
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.033607434970857324,
+     "image_x": 0.14817544666377278
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.10714186880840268,
+     "image_x": 0.4326622649283637
+    }
+   }
+  },
+  {
+   "bench": "as designed bench",
+   "bracket": "soft: 1e6 N/m, 3e3 N m/rad",
+   "k": [
+    1000000.0,
+    3000.0
+   ],
+   "first_camera_mode_hz": 27.4,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 5.256975937902962,
+     "image_x": 10.015576150537232
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 18.389997943602854,
+     "image_x": 22.23406191671084
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.6571189449914929,
+     "image_x": 1.2519462103804218
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 2.298747049947298,
+     "image_x": 2.779256381217663
+    }
+   }
+  },
+  {
+   "bench": "as designed bench",
+   "bracket": "nominal: 3e6 N/m, 1e4 N m/rad",
+   "k": [
+    3000000.0,
+    10000.0
+   ],
+   "first_camera_mode_hz": 44.3,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 0.4896861809271606,
+     "image_x": 1.422372162088688
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 1.1881220447769132,
+     "image_x": 2.806692424239719
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.04674709303567292,
+     "image_x": 0.17779541646863875
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.10870986997091495,
+     "image_x": 0.35083446508102745
+    }
+   }
+  },
+  {
+   "bench": "as designed bench",
+   "bracket": "stiff: 1e7 N/m, 3e4 N m/rad",
+   "k": [
+    10000000.0,
+    30000.0
+   ],
+   "first_camera_mode_hz": 56.9,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 0.2882948808429192,
+     "image_x": 1.0958881410837695
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 0.6015191358993551,
+     "image_x": 2.1434314627259092
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.026641774485890765,
+     "image_x": 0.1369854254913806
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.0751836910753867,
+     "image_x": 0.2679278026473426
+    }
+   }
+  },
+  {
+   "bench": "recommended bench",
+   "bracket": "rigid",
+   "k": [],
+   "first_camera_mode_hz": 69.3,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 0.5822923603397029,
+     "image_x": 1.0363406471766963
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 1.1394257575764037,
+     "image_x": 2.1093349217913695
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.0726198459626605,
+     "image_x": 0.1293887088083949
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.14234309305595583,
+     "image_x": 0.26359129691572336
+    }
+   }
+  },
+  {
+   "bench": "recommended bench",
+   "bracket": "soft: 1e6 N/m, 3e3 N m/rad",
+   "k": [
+    1000000.0,
+    3000.0
+   ],
+   "first_camera_mode_hz": 28.5,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 12.228908414141856,
+     "image_x": 14.595714643418175
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 24.178667886573407,
+     "image_x": 29.801755202707763
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 1.528331878538003,
+     "image_x": 1.8242130744894989
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 3.022191016212909,
+     "image_x": 3.7250963447537693
+    }
+   }
+  },
+  {
+   "bench": "recommended bench",
+   "bracket": "nominal: 3e6 N/m, 1e4 N m/rad",
+   "k": [
+    3000000.0,
+    10000.0
+   ],
+   "first_camera_mode_hz": 44.1,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 1.779649865598153,
+     "image_x": 2.440359711406833
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 5.687182460514307,
+     "image_x": 6.170269806537141
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.22212202112963061,
+     "image_x": 0.30474549309943877
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.7108977544551353,
+     "image_x": 0.7712837257885873
+    }
+   }
+  },
+  {
+   "bench": "recommended bench",
+   "bracket": "stiff: 1e7 N/m, 3e4 N m/rad",
+   "k": [
+    10000000.0,
+    30000.0
+   ],
+   "first_camera_mode_hz": 55.1,
+   "image_um": {
+    "A: upper floor, VC-A envelope | 0.02": {
+     "image_z": 0.9394429499709332,
+     "image_x": 1.3812219689157663
+    },
+    "A: upper floor, VC-A envelope | 0.005": {
+     "image_z": 1.8638828379985288,
+     "image_x": 2.7885097461651585
+    },
+    "C: slab on grade, VC-D | 0.02": {
+     "image_z": 0.11720075751894497,
+     "image_x": 0.17243421118672755
+    },
+    "C: slab on grade, VC-D | 0.005": {
+     "image_z": 0.2328696973206697,
+     "image_x": 0.3484555191646118
+    }
+   }
+  }
+ ],
+ "run_s": 116.2
+}

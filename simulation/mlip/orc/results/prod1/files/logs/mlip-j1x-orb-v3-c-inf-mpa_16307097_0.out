@@ -1,0 +1,38 @@
+job 16309280 task 0 on m13l-2-1: orb-v3-c-inf-mpa T=1100 k=1 per ps
+~/.conda/envs/mlip-orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+~/.conda/envs/mlip-orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+~/.conda/envs/mlip-orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+Connection error occurred while trying to fetch ETag for https://orbitalmaterials-public-models.s3.us-west-1.amazonaws.com/forcefields/orb-v3/orb-v3-conservative-inf-mpa-20250404.ckpt. Will attempt to use latest cached version of resource
+~/cnt_hpc/mlip/campaigns/prod1/j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/csupply.py:97: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
+~/.conda/envs/mlip-orb/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+~/.conda/envs/mlip-orb/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA L40S" (44 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     ~/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 05f8bf1 load on device 'cuda:0' took 13.98 ms  (cached)
+Module nvalchemiops.neighbors.naive 99cc0b0 load on device 'cuda:0' took 10.84 ms  (cached)
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=4.0 ps {'nC': 4, 'dissolved': 4, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.010 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=8.0 ps {'nC': 8, 'dissolved': 8, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.010 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=12.0 ps {'nC': 12, 'dissolved': 10, 'surface_mono': 0, 'in_CC_bonds': 2, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 41, 'fe_surface_coverage_by_network': 0.0} 0.011 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=16.0 ps {'nC': 16, 'dissolved': 13, 'surface_mono': 0, 'in_CC_bonds': 3, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 41, 'fe_surface_coverage_by_network': 0.0} 0.011 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=20.0 ps {'nC': 20, 'dissolved': 13, 'surface_mono': 2, 'in_CC_bonds': 5, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 40, 'fe_surface_coverage_by_network': 0.0} 0.011 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=24.0 ps {'nC': 24, 'dissolved': 18, 'surface_mono': 2, 'in_CC_bonds': 4, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 45, 'fe_surface_coverage_by_network': 0.0} 0.011 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=28.0 ps {'nC': 28, 'dissolved': 20, 'surface_mono': 0, 'in_CC_bonds': 8, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.011 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=32.0 ps {'nC': 32, 'dissolved': 13, 'surface_mono': 1, 'in_CC_bonds': 18, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=36.0 ps {'nC': 36, 'dissolved': 11, 'surface_mono': 1, 'in_CC_bonds': 24, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.0} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=40.0 ps {'nC': 40, 'dissolved': 10, 'surface_mono': 0, 'in_CC_bonds': 30, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.0} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=44.0 ps {'nC': 44, 'dissolved': 8, 'surface_mono': 1, 'in_CC_bonds': 35, 'networked_ge5': 5, 'largest_C_cluster': 5, 'fe_surface_atoms': 45, 'fe_surface_coverage_by_network': 0.17777777777777778} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=48.0 ps {'nC': 48, 'dissolved': 11, 'surface_mono': 0, 'in_CC_bonds': 37, 'networked_ge5': 5, 'largest_C_cluster': 5, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.11627906976744186} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=52.0 ps {'nC': 52, 'dissolved': 10, 'surface_mono': 0, 'in_CC_bonds': 42, 'networked_ge5': 10, 'largest_C_cluster': 5, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.2727272727272727} 0.012 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=56.0 ps {'nC': 56, 'dissolved': 11, 'surface_mono': 0, 'in_CC_bonds': 45, 'networked_ge5': 21, 'largest_C_cluster': 6, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.47619047619047616} 0.013 s/step
+csupply_orb-v3-c-inf-mpa_T1100_k1_s11 t=60.0 ps {'nC': 60, 'dissolved': 11, 'surface_mono': 0, 'in_CC_bonds': 49, 'networked_ge5': 28, 'largest_C_cluster': 7, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.5581395348837209} 0.013 s/step

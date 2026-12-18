@@ -1,0 +1,62 @@
+# dataset: zou2012_reaxff_fech_fig5_h_paths
+# title: QM against ReaxFF (Fe/C/H, Zou 2012) energy along three H diffusion paths: Fe(100) hollow to subsurface tetrahedral (5b), Fe(110) three-fold to subsurface tetrahedral (5c), tetrahedral to tetrahedral in bulk FeH (5d)
+# serves: Run 8 (ReaxFF force-field choice and validation)
+# source: C. Zou, A. C. T. van Duin, D. C. Sorescu, Top. Catal. 55, 391-401 (2012)
+# doi: 10.1007/s11244-012-9796-0
+# location: Fig. 5b-d, p. 396
+# access: oa (OSTI 1081572, https://www.osti.gov/servlets/purl/1081572, the published PDF)
+# extraction: vector-extracted (digitize_zou2012.py: marker centers of the QM diamonds and ReaxFF squares from the PDF drawing paths; x axes calibrated on the tick marks, max residual 0.004 angstrom; y axes calibrated on panel b's ticks and panels c-d's gridlines (0.2 to 1.2 eV, same spacing as panel b), max residual 0.003 eV; legend markers excluded)
+# uncertainty: about +/-0.005 eV and +/-0.01 angstrom from the extraction (marker centers); panels c and d carry no tick labels of their own, so their y scale is taken from panel b's labels and their own gridlines (agent judgment); the source gives no error bars; QM data from the paper's own CI-NEB calculations (Sect. 2.1)
+# verified: Run 10 (md-mesoscale helper), 2026-12-11: full text read; points checked against a 200 dpi render of Fig. 5; the text states no barrier values for these paths, so no value could be cross-checked in the text
+# conditions: 0 K minimum-energy paths; distance measured from the starting site as printed on each x axis
+# notes: agent-derived barrier read-off from these points: 5b QM 0.349 eV vs ReaxFF 0.305 eV (end-point plateau); 5c QM 0.949 vs ReaxFF 0.987 eV; 5d QM 0.076 vs ReaxFF 0.057 eV.
+# use: H uptake into Fe and Fe-carbide under the H2-rich growth gas; a secondary check for Run 8 (the primary carbon chemistry is not covered by this paper).
+# units: curve=-; series=-; distance=angstrom; energy=eV
+curve,series,distance,energy
+Fig. 5b,QM,0.006,-0.002
+Fig. 5b,QM,0.206,0.002
+Fig. 5b,QM,0.605,0.024
+Fig. 5b,QM,0.804,0.058
+Fig. 5b,QM,1.004,0.098
+Fig. 5b,QM,1.203,0.248
+Fig. 5b,QM,1.403,0.349
+Fig. 5b,QM,1.602,0.336
+Fig. 5b,QM,1.702,0.336
+Fig. 5b,ReaxFF,0.006,-0.002
+Fig. 5b,ReaxFF,0.206,0.020
+Fig. 5b,ReaxFF,0.605,0.013
+Fig. 5b,ReaxFF,0.804,0.052
+Fig. 5b,ReaxFF,1.004,0.132
+Fig. 5b,ReaxFF,1.203,0.202
+Fig. 5b,ReaxFF,1.403,0.253
+Fig. 5b,ReaxFF,1.602,0.305
+Fig. 5b,ReaxFF,1.702,0.305
+Fig. 5c,QM,0.001,-0.003
+Fig. 5c,QM,0.301,0.073
+Fig. 5c,QM,0.702,0.298
+Fig. 5c,QM,1.002,0.598
+Fig. 5c,QM,1.302,0.749
+Fig. 5c,QM,1.703,0.799
+Fig. 5c,QM,2.003,0.899
+Fig. 5c,QM,2.404,0.949
+Fig. 5c,QM,2.604,0.936
+Fig. 5c,QM,2.654,0.929
+Fig. 5c,ReaxFF,0.001,-0.003
+Fig. 5c,ReaxFF,0.301,0.099
+Fig. 5c,ReaxFF,0.702,0.422
+Fig. 5c,ReaxFF,1.002,0.565
+Fig. 5c,ReaxFF,1.302,0.683
+Fig. 5c,ReaxFF,1.703,0.645
+Fig. 5c,ReaxFF,2.003,0.909
+Fig. 5c,ReaxFF,2.404,0.964
+Fig. 5c,ReaxFF,2.604,0.987
+Fig. 5c,ReaxFF,2.654,0.959
+Fig. 5d,QM,0.000,-0.004
+Fig. 5d,QM,0.264,0.037
+Fig. 5d,QM,0.525,0.076
+Fig. 5d,QM,0.778,0.037
+Fig. 5d,QM,1.046,-0.004
+Fig. 5d,ReaxFF,0.000,-0.004
+Fig. 5d,ReaxFF,0.525,0.057
+Fig. 5d,ReaxFF,0.778,0.011
+Fig. 5d,ReaxFF,1.046,-0.002

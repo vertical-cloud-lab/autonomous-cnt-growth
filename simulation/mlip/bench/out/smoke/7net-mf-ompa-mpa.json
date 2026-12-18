@@ -1,0 +1,11 @@
+{
+ "model": "7net-mf-ompa-mpa",
+ "desc": "SevenNet-MF-ompa, mpa head",
+ "load_s": 4.3,
+ "fe54_s": 5.233,
+ "fe54_step_s": 4.427,
+ "e_fe_bcc_per_atom": -8.456390380859375,
+ "fmax_fe_bcc": 4.0860427930056176e-07,
+ "e_c2h4": -31.56766128540039,
+ "ok": true
+}

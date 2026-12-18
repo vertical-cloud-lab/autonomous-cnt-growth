@@ -1,0 +1,143 @@
+{
+ "C1_linear_quasistatic": {
+  "stress_Pa": 202281.07299635402,
+  "exact_Pa": 202027.07317519467,
+  "rel_error": 0.0012572563526627167
+ },
+ "C2_chain_vs_2d_pillar": {
+  "n_el": 20,
+  "transits": 100,
+  "max_abs_diff_Pa": 17663.090645710705,
+  "rms_diff_over_plateau": 0.014909417154050083,
+  "plateau_2d_Pa": 185627.2469090795,
+  "plateau_chain_Pa": 183989.03989607247,
+  "peak_2d_Pa": 517203.81599511625,
+  "peak_chain_Pa": 526174.1429368238,
+  "runtime_2d_s": 0.30649709701538086
+ },
+ "C3_transits": {
+  "S (30 folds)": [
+   {
+    "transits": 1000,
+    "stress_at_0.3_Pa": 184870.51649614904,
+    "max_stress_below_0.1_Pa": 198998.34217081105,
+    "dissipated_fraction": 0.8786685278146001,
+    "final_strain": 0.7993042219839083,
+    "max_KE_over_W": 6.172134272613314e-08
+   },
+   {
+    "transits": 2000,
+    "stress_at_0.3_Pa": 176708.74706623875,
+    "max_stress_below_0.1_Pa": 184724.9659581855,
+    "dissipated_fraction": 0.8757918327402857,
+    "final_strain": 0.7992734393665308,
+    "max_KE_over_W": 1.4614589833574161e-08
+   },
+   {
+    "transits": 4000,
+    "stress_at_0.3_Pa": 172578.33966585185,
+    "max_stress_below_0.1_Pa": 177073.75774684755,
+    "dissipated_fraction": 0.8761298015871358,
+    "final_strain": 0.7992785888927805,
+    "max_KE_over_W": 3.6675470946353037e-09
+   },
+   {
+    "transits": 8000,
+    "stress_at_0.3_Pa": 170505.12543034973,
+    "max_stress_below_0.1_Pa": 173784.94024022095,
+    "dissipated_fraction": 0.8754401420398673,
+    "final_strain": 0.7992800317979566,
+    "max_KE_over_W": 9.376742192240975e-10
+   }
+  ],
+  "M (100 folds)": [
+   {
+    "transits": 500,
+    "stress_at_0.3_Pa": 1732267.9745179499,
+    "max_stress_below_0.1_Pa": 1141702.202732598,
+    "dissipated_fraction": 0.6106327268166355,
+    "final_strain": 0.09984969283202527,
+    "max_KE_over_W": 4.731431100797751e-08
+   },
+   {
+    "transits": 1000,
+    "stress_at_0.3_Pa": 1716991.791577271,
+    "max_stress_below_0.1_Pa": 1132409.78839183,
+    "dissipated_fraction": 0.6043881374234148,
+    "final_strain": 0.09979769928985338,
+    "max_KE_over_W": 7.974199451212171e-09
+   },
+   {
+    "transits": 2000,
+    "stress_at_0.3_Pa": 1709306.6762669121,
+    "max_stress_below_0.1_Pa": 1127730.8533405645,
+    "dissipated_fraction": 0.6011467954006493,
+    "final_strain": 0.09979761379023344,
+    "max_KE_over_W": 2.261020482589249e-09
+   },
+   {
+    "transits": 4000,
+    "stress_at_0.3_Pa": 1705469.0314530788,
+    "max_stress_below_0.1_Pa": 1125389.7359899604,
+    "dissipated_fraction": 0.5988288015114824,
+    "final_strain": 0.09979761378841812,
+    "max_KE_over_W": 5.006496609958262e-10
+   }
+  ]
+ },
+ "C4_fold_count": {
+  "S (4000 transits)": [
+   {
+    "n_folds": 15,
+    "stress_at_0.3_Pa": 172334.4524249516,
+    "max_stress_below_0.1_Pa": 185859.32654372414,
+    "dissipated_fraction": 0.8741881324700448,
+    "final_strain": 0.7988997840725973,
+    "max_KE_over_W": 4.004131409351654e-09
+   },
+   {
+    "n_folds": 30,
+    "stress_at_0.3_Pa": 172578.33966585185,
+    "max_stress_below_0.1_Pa": 177073.75774684755,
+    "dissipated_fraction": 0.8761298015871358,
+    "final_strain": 0.7992785888927805,
+    "max_KE_over_W": 3.6675470946353037e-09
+   },
+   {
+    "n_folds": 60,
+    "failed": "chain1d: non-finite state (unstable time step or inverted element)"
+   },
+   {
+    "n_folds": 120,
+    "failed": "chain1d: non-finite state (unstable time step or inverted element)"
+   }
+  ],
+  "M (2000 transits)": [
+   {
+    "n_folds": 50,
+    "stress_at_0.3_Pa": 1705582.7384542325,
+    "max_stress_below_0.1_Pa": 1125900.4645585532,
+    "dissipated_fraction": 0.6004961709746489,
+    "final_strain": 0.09979761379076935,
+    "max_KE_over_W": 1.9806192804693227e-09
+   },
+   {
+    "n_folds": 100,
+    "stress_at_0.3_Pa": 1709306.6762669121,
+    "max_stress_below_0.1_Pa": 1127730.8533405645,
+    "dissipated_fraction": 0.6011467954006493,
+    "final_strain": 0.09979761379023344,
+    "max_KE_over_W": 2.261020482589249e-09
+   },
+   {
+    "n_folds": 200,
+    "stress_at_0.3_Pa": 1717393.3220523328,
+    "max_stress_below_0.1_Pa": 1128649.460685924,
+    "dissipated_fraction": 0.601780906961641,
+    "final_strain": 0.09979761378761709,
+    "max_KE_over_W": 2.0135423234841725e-09
+   }
+  ]
+ },
+ "runtime_s": 1539.5840752124786
+}

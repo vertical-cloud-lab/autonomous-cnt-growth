@@ -1,0 +1,301 @@
+{
+ "written_utc": "2026-12-11T09:19:15Z",
+ "commit": "70f54e4",
+ "folder_differs_from_commit": [],
+ "inputs_differ_from_commit": [],
+ "inputs_sha256": {
+  "design/growth/cad/model.py": "34f60a4a4d06ea4fdf54b14156e1f8398d4157dabf6004da4c58a7278b181236",
+  "design/growth/cad/groups/frame.py": "8c0663f0ea0304684b2879aaacc396753adce22c1e8ea8947f55814f6b67451d",
+  "design/growth/cad/groups/cell.py": "410e4e4e5a7fa85494cf05733db36d2514f35e44e22eb057bd127c4c119ca419",
+  "design/growth/cad/groups/gas.py": "6ecdf8a51159c2db8a821befd38b51e1e50b0bb5d8794d211f45aa3a62ad971d",
+  "design/growth/cad/groups/controls.py": "296502f052976918dd10f9d7783009b04482d263d19de372e34a3cdb13af492f",
+  "design/growth/cad/groups/exhaust.py": "fee55ee343fff9435fa949a885fcb9bc5535c3affa8d50c3df1da5d9ac616e0f",
+  "cad/library/mcmaster-carr/5537T902/build.py": "58a277a5a9e0aefe6e56a8abe902d365e59897d300b0e1df4b32dda5118861dc"
+ },
+ "scripts_sha256": {
+  "animate_modes.py": "2c0a743e9b1d7654a3bdab374d558616772a8ff8cf727db3663ec6ac6a7fee11",
+  "bench_model.py": "8269a9dafdedd278e2c93f2be945414aff03a574946f688fb169a6b531e67f1b",
+  "bolt_loads.py": "2b6ab8fb3a314c7a548ae221a6075ba1bc164934d9410c76b2986efcffb72c2e",
+  "cam_bracket.py": "7eb77d5aa2993c47d5995c5a4a961761a60a213d9863b14f19db0f22dd4917ea",
+  "checks.py": "be30eb7963d041d541c348cbd53d8cf8e6589a2149f868b6b1adee77ce3c9e06",
+  "crosscheck_opensees.py": "e378a45118519f1e7d2263b9ddd4cc44789c209d66caeca32de3747bbfa8ed2e",
+  "fe/core.py": "3d0eec71c0a22a8c8b9b2f9c52183801907a56a63bcaab51590e0a73b73f66b9",
+  "fe/validate.py": "d8a1d395fdfb014e0ad7b8635d6ab534d125ee377ab1a46aaf679f555175cc40",
+  "fig_spectrum.py": "44f6ddfe6ef21ff6413bc548be135732cb764a39b5f56878219a61687b7c6e41",
+  "geometry.py": "2979d71610b5cfb892e24e38d12bef85e6a37b036e7d0d5da10bdab7b56fe981",
+  "handcalc.py": "c29daae6732d7baf1658b360ad8492e91528620a8854c4d1cda6dcdc612fee32",
+  "literature/edison/edison_submit.py": "f388ad5e63b6007daa818ce0bec331f910b6b6ecde43492d1b9f7a533a7654b0",
+  "modes.py": "6665b7b79581ad372337826d86a17c474d47b89aec963782c69a8e183e81609e",
+  "plots.py": "c12d42a7c8b28668c546b9e1ea0c90ca310108212988fe2e199d739c9279b894",
+  "probe_vibration.py": "48084be5d8e6cb15c8755bc0ea0c3d0ec3d2764b336faa46460c916e21d59087",
+  "provenance.py": "5bafadf36ea1f7e972a39d5f02533e54f6c507a9df05baba7bff04d635c3318a",
+  "render_meshes.py": "1931c41e8600f7583287f5f50d5bbf80a44a01097e8474cea5589b359ae6b684",
+  "sections.py": "cd600e56ebb37dd36868fe8494200cb5686ad4dc0cdedc822f829e5c9c7ec0cb",
+  "statics.py": "7d2e677823f91d4ed748e3c3968a63d5237c273e737c3b4213cbd8d701129836",
+  "study.py": "9f3451d48d696e5ccb09558cec0cf3456a012c54997c29d0c85c2561cbe8bbbd",
+  "study_recommended.py": "8ad485c49c472ec97b0983a4d8fa2fa99b9c16be87321e0674fe80ab3653f0d0",
+  "vib.py": "642c39e3f244f3a34f13cd844cb3101dba1c8d32b048445c2c1c51790e1de07c",
+  "vib_convergence.py": "3d68ef791a263840d4854d3ac3d7bb558fdf19d111a6f8621ee6f3841d57f5c2"
+ },
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "pyvista": "0.49.3",
+  "vtk": "9.6.2",
+  "imageio": "2.38.2",
+  "imageio-ffmpeg": "0.8.2",
+  "sectionproperties": "3.10.2",
+  "cadquery": "2.8.0",
+  "cadquery-ocp": "7.9.3.1.1",
+  "gmsh": "4.15.2",
+  "meshio": "5.3.5",
+  "pyyaml": "6.0.4",
+  "openseespy": "3.8.0.0",
+  "trimesh": "5.2.4"
+ },
+ "outputs": {
+  "bolt_loads.json": {
+   "sha256": "242ed93d7871d85bfc55836510788664aa5bea046a0f1f221209b7730f7d3aad",
+   "bytes": 12849,
+   "made_by": "bolt_loads.py"
+  },
+  "bolt_loads.md": {
+   "sha256": "8985de09f533cfd866b9ca3a243200c08717bdf1c388d4a0ac750bad8c5ac098",
+   "bytes": 3112,
+   "made_by": "bolt_loads.py"
+  },
+  "cam_bracket.json": {
+   "sha256": "1d96da2ae7d0649a3423560570c79b85c47cef0d23b12bd6abdc6aed798f1d60",
+   "bytes": 5307,
+   "made_by": "cam_bracket.py"
+  },
+  "cam_bracket.md": {
+   "sha256": "a570d0f875ac3bb7ef55f2902bd2737a13753d5d5a99bc8aacd6dd8dc048bbd8",
+   "bytes": 1351,
+   "made_by": "cam_bracket.py"
+  },
+  "checks.json": {
+   "sha256": "7f9bdd6d8cccfd016a2c3a7c652225bb9af3c729985c92b7f17106a4b7cdd311",
+   "bytes": 9316,
+   "made_by": "checks.py"
+  },
+  "checks.md": {
+   "sha256": "059c61f4356c3835da0dacfbc2fd649436dd17aa6413fac0f48dadfdf74f7cd6",
+   "bytes": 4848,
+   "made_by": "checks.py"
+  },
+  "crosscheck_opensees.json": {
+   "sha256": "aa1be15b579f010d9613f7d2272a427735df350f85760a1e02bc52a435c34cdc",
+   "bytes": 2231,
+   "made_by": "crosscheck_opensees.py"
+  },
+  "crosscheck_opensees.md": {
+   "sha256": "fa02b7e14f9e599e1170cfa8661d23bfd791782fcd8acc6ce300ea0a8df49434",
+   "bytes": 1618,
+   "made_by": "crosscheck_opensees.py"
+  },
+  "fig_image_motion.png": {
+   "sha256": "48fb766f7a664b27da9ced5bd4effbc7601c7b7fae7ced5c0a734b9489f63073",
+   "bytes": 127441,
+   "made_by": "plots.py"
+  },
+  "fig_image_spectrum.json": {
+   "sha256": "48d9f9fea523361fbccf3eb13f3e1c167dc5f8e56734191e6baec0d59ae55435",
+   "bytes": 1410,
+   "made_by": "fig_spectrum.py"
+  },
+  "fig_image_spectrum.png": {
+   "sha256": "e0f2682477c73dc72065364e9d0ce3a2b7080af05fe5b60d641cca2258943581",
+   "bytes": 141531,
+   "made_by": "fig_spectrum.py"
+  },
+  "fig_joint_sweep.png": {
+   "sha256": "196dfb67bd6e700164d2dceca0598ec7f3a31d0ed7089446cc31af3fb16a4ac5",
+   "bytes": 99308,
+   "made_by": "plots.py"
+  },
+  "fig_options.png": {
+   "sha256": "2e80c1af085f23134bbdecfec7394410faf084dd24b7f05837636d2cc09a5ad9",
+   "bytes": 131022,
+   "made_by": "plots.py"
+  },
+  "geometry.json": {
+   "sha256": "437df48c89366313f97e9fd761d8b4c9885bb7825476df4e7814280af0805c58",
+   "bytes": 53620,
+   "made_by": "geometry.py"
+  },
+  "handcalc.json": {
+   "sha256": "c75a6405fc501dddf2ad2a92de3b2095654114ecb9b286c630095ac172fc2195",
+   "bytes": 860,
+   "made_by": "handcalc.py"
+  },
+  "handcalc.md": {
+   "sha256": "5919f3837eb0bdc4f4160bd83b16ac0b2147450b19ebe032bf053a29cf692210",
+   "bytes": 715,
+   "made_by": "handcalc.py"
+  },
+  "masses.md": {
+   "sha256": "f775ed048c1d834714f239ce7f7faf6ea0a90317a2ecc26aee30eabcdb267227",
+   "bytes": 15266,
+   "made_by": "geometry.py"
+  },
+  "mode_stills/README.md": {
+   "sha256": "3ab4615f612bf5b05982a3c3e6e6df2d73b60db2092b7ee9584938a0f33682f3",
+   "bytes": 1309,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode1.png": {
+   "sha256": "c87a541355049bc84d22f2c84a9cd914bb4f231db7cc6d401d6887559f41d443",
+   "bytes": 107352,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode2.png": {
+   "sha256": "eed728ceedfffe29544b5598d22b12808d5b896d67362bee93faaecaed825d65",
+   "bytes": 103901,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode3.png": {
+   "sha256": "bbcfa1d74a90e4697f601a9c10bc682add683bd7cf5308fe3e3e634016db18c1",
+   "bytes": 108285,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode4.png": {
+   "sha256": "6394a359ea17055f14bc0d1f2b3f4bf979d507e257ad312fbb8b02a0ae3fcc18",
+   "bytes": 107863,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode7.png": {
+   "sha256": "9c6014c4bd8bf6ac1888d1ae5c707c2f806efecaede803a4aacc283d7603585d",
+   "bytes": 109594,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/designed_mode8.png": {
+   "sha256": "e2af9c5285eab4652a4c7c7e3d3ac5c97b929fd3cf64b69bee0557654d0d6f8a",
+   "bytes": 106362,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/recommended_mode1.png": {
+   "sha256": "84d2a3fcb8649f9103a6086a96bcdc9a1cb1d747ea16334aedb5ea8193c98ff2",
+   "bytes": 118207,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/recommended_mode5.png": {
+   "sha256": "707a20c6391a064ede42584cd91611282fd1a2c924635f963af2571332fd28c3",
+   "bytes": 120158,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/recommended_mode8.png": {
+   "sha256": "df597c16d031a2bc13f828f1f521b96eb696cc8375a86bf6dcfdadb4cb759201",
+   "bytes": 120719,
+   "made_by": "animate_modes.py"
+  },
+  "mode_stills/recommended_mode9.png": {
+   "sha256": "69f70f67cf7e49c815d7a0849a03315c0e954e64b30c7396b2452bfef3a0d597",
+   "bytes": 119054,
+   "made_by": "animate_modes.py"
+  },
+  "modes.json": {
+   "sha256": "3cc459baa23b840cf2443e67220321d1256914b389da6b8a7cc5187b07ecdf9e",
+   "bytes": 13162,
+   "made_by": "modes.py"
+  },
+  "modes.md": {
+   "sha256": "cfe29313b0e75b458af3e7ea2ac37fb0ab97523e5d7f189634b13a58f0a21779",
+   "bytes": 2920,
+   "made_by": "modes.py"
+  },
+  "probe_vibration.json": {
+   "sha256": "ce84cdd97d2b31378746785cda9ff67db9f87a2545c714696f42c03fbd9f286a",
+   "bytes": 6622,
+   "made_by": "probe_vibration.py"
+  },
+  "probe_vibration.md": {
+   "sha256": "abc3863d93ff59d5622387caafb3c5b6519e9401418550480f07d9bac6388c9f",
+   "bytes": 2046,
+   "made_by": "probe_vibration.py"
+  },
+  "section_5537T902.json": {
+   "sha256": "cdbbe1a593ab2f0df08391ea49cb5b8c0748db455665487e87d0e4be5f821714",
+   "bytes": 1483,
+   "made_by": "sections.py"
+  },
+  "statics.json": {
+   "sha256": "4d37bb65df218428568103b93d9434a8263021c29dca5a74302ca984115c7834",
+   "bytes": 26465,
+   "made_by": "statics.py"
+  },
+  "statics.md": {
+   "sha256": "daf9cd30d38e7f3108de65d61ede50e059bbcbdff6672c05d0238a738061a744",
+   "bytes": 3090,
+   "made_by": "statics.py"
+  },
+  "statics_recommended.json": {
+   "sha256": "4002cfbb4ed8e540c83cfdf018912128408a58ac7af93985843ea0528a5d7510",
+   "bytes": 27307,
+   "made_by": "statics.py --recommended"
+  },
+  "statics_recommended.md": {
+   "sha256": "847eddd0682f3e95c7a3a3a919d2996cfc5039fd982291634d3687ab6564025a",
+   "bytes": 3151,
+   "made_by": "statics.py --recommended"
+  },
+  "study.json": {
+   "sha256": "f35c37a6f5066feabe4b1f2b99f3b83d363a677481b3a6b699cc67bed96e8437",
+   "bytes": 67976,
+   "made_by": "study.py"
+  },
+  "study.md": {
+   "sha256": "13ef0ffb61bf3e359931e33f57209cd551fd2df402d29dc32ef8319ad7f5135a",
+   "bytes": 8239,
+   "made_by": "study.py"
+  },
+  "study_recommended.json": {
+   "sha256": "949d08aaca079e080ae7068ffc91c9e89e35ed0e0cbf8a8a0c68d58dc4ce0305",
+   "bytes": 24354,
+   "made_by": "study_recommended.py"
+  },
+  "study_recommended.md": {
+   "sha256": "bb84b9c8f08962b358eeeb048d7fcce5dab2a41a4659a8057accf6e951845552",
+   "bytes": 3000,
+   "made_by": "study_recommended.py"
+  },
+  "validation.json": {
+   "sha256": "e2bb372723952f84e26a2ee4603d8aabd9120e597c10e7a39d24ef50a1355e9e",
+   "bytes": 11357,
+   "made_by": "fe/validate.py"
+  },
+  "validation.md": {
+   "sha256": "d8703722c7836e27a2b42d5b01a9440ccc92c14a48e53fda784bdb91bfee9ed3",
+   "bytes": 5517,
+   "made_by": "fe/validate.py"
+  },
+  "vib.json": {
+   "sha256": "60aac604415099cc0b19d504489fbb63a9148bae7b9a64a060210d21bafaa400",
+   "bytes": 182640,
+   "made_by": "vib.py"
+  },
+  "vib.md": {
+   "sha256": "c4d47708751a8dc8086247bb2c551978d13f32db049f5e17e296399dee28dda2",
+   "bytes": 12455,
+   "made_by": "vib.py"
+  },
+  "vib_convergence.json": {
+   "sha256": "204aa03dd050a5511e90018e126e5aa29f30ba73233415f7b6f57aa8981ef611",
+   "bytes": 2901,
+   "made_by": "vib_convergence.py"
+  },
+  "vib_convergence.md": {
+   "sha256": "974cc0ad94f832fadb768d2f1eaaf7a6cfec6c6787a5a5625dae4092b1c00029",
+   "bytes": 1072,
+   "made_by": "vib_convergence.py"
+  },
+  "videos.md": {
+   "sha256": "660793eace1f0a0868c04751125e69e54b27320cca79c11e3bad425312b6a9de",
+   "bytes": 1328,
+   "made_by": "by hand (animate_modes.py run record)"
+  }
+ },
+ "note": "Simulation, not measured. Outputs were made by the scripts named in made_by during the 2026-12-11 session; rerun steps and run times are in README.md."
+}

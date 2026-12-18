@@ -1,0 +1,11 @@
+{
+ "model": "mace-omat-0-m",
+ "desc": "MACE-OMAT-0 medium (OMat24), ASL (academic)",
+ "load_s": 0.6,
+ "fe54_s": 1.915,
+ "fe54_step_s": 1.231,
+ "e_fe_bcc_per_atom": -8.300264337731596,
+ "fmax_fe_bcc": 1.3042952135000618e-15,
+ "e_c2h4": -30.585840280096765,
+ "ok": true
+}
