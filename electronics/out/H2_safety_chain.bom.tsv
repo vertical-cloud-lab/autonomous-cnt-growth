@@ -1,0 +1,62 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, AI P1-08ADL-1, E809: 8 x 4-20 mA inputs (P1-10RTB), 4 pins	1		AI
+2	Connector, DI P1-16ND3, E806: 16 DC inputs (P2-RTB), 11 pins	1		DI
+3	Connector, DO P1-08TD2, E807: 8 DC sourcing outputs (P1-10RTB), 4 pins	1		DO
+4	Connector, DO2 P1-08TD2, proposed (second E807): second 8-point output module (design, 1 pins	1		DO2
+5	Connector, E815 HW1B-M1F10-S, E815: chain reset pushbutton, blue, 1 NO, 2 pins	1		E815
+6	Connector, F4 WMZS1C04, E825: branch protector F4, 1-pole 4 A C (retired part; repla, 2 pins	1		F4
+7	Connector, FU4 DN-F10L24, EL (fuse_tb): fuse terminal, 3 A time-lag (PS2 output: XS2so, 2 pins	1		FU4
+8	Connector, FU5 DN-F10L24, EL (fuse_tb): fuse terminal, 1 A time-lag (sensor branch on, 2 pins	1		FU5
+9	Connector, G16 AGV0250PVIF, G16: pneumatic gate valve: 24 V solenoid and position switch, 4 pins	1		G16
+10	Connector, G51 flow switch (G51, part not chosen), G51: cooling water flow switch, NO, closes on flow, 2 pins	1		G51
+11	Connector, K1 CWBS12-33-30C03, G85: heater safety contactor K1, 4 pins	1		K1
+12	Connector, K2 CWBS12-33-30C03, G85: heater safety contactor K2, 4 pins	1		K2
+13	Connector, K3 CWBS12-33-30C03, G85: heater safety contactor K3, 4 pins	1		K3
+14	Connector, K4 CWBS12-33-30C03, G85: heater safety contactor K4, 4 pins	1		K4
+15	Connector, KM1 CWBS9-33-30C03, SF10: flammable-valve power contactor 1, 6 pins	1		KM1
+16	Connector, KM2 CWBS9-33-30C03, SF10: flammable-valve power contactor 2, 6 pins	1		KM2
+17	Connector, PS1 SDR-240-24, E811: 24 V 10 A control supply, 2 pins	1		PS1
+18	Connector, PS2 SDR-120-24, SF11: 24 V 5 A safety-output supply (mains only), 4 pins	1		PS2
+19	Connector, PS3 DRC-100B, SF12: 27.6 V UPS supply with battery charger, 6 pins	1		PS3
+20	Connector, SC XS26-2, SF1: safety controller base, 29 pins	1		SC
+21	Connector, SF13.1 GD-6, SF13: gas detector 1, 7 pins	1		SF13_1
+22	Connector, SF13.2 GD-6, SF13: gas detector 2, 7 pins	1		SF13_2
+23	Connector, SF13.3 GD-6, SF13: gas detector 3, 7 pins	1		SF13_3
+24	Connector, SF16 OX-6, SF16: room oxygen monitor, 6 pins	1		SF16
+25	Connector, SF17.1 PSD25-0P-0145H, SF17: low-pressure switch, H2 delivery, 4 pins	1		SF17_1
+26	Connector, SF17.2 PSD25-0P-0145H, SF17: low-pressure switch, C2H4 delivery, 4 pins	1		SF17_2
+27	Connector, SF17.3 PSD25-0P-0145H, SF17: low-pressure switch, inert purge supply, 4 pins	1		SF17_3
+28	Connector, SF19.1 ADPS-08-2-N, SF19: exhaust flow (dP) switch 1, 2 pins	1		SF19_1
+29	Connector, SF19.2 ADPS-08-2-N, SF19: exhaust flow (dP) switch 2, 2 pins	1		SF19_2
+30	Connector, SF19.3 ADPS-08-2-N, SF19: exhaust flow (dP) switch 3, 2 pins	1		SF19_3
+31	Connector, SF20.1 SI-RFDT-HP8, SF20: RFID door switch 1, 6 pins	1		SF20_1
+32	Connector, SF20.2 SI-RFDT-HP8, SF20: RFID door switch 2, 6 pins	1		SF20_2
+33	Connector, SF4.1 XW1E-BV402M-R, SF4: E-stop 1 (instrument front), 4 pins	1		SF4_1
+34	Connector, SF4.2 XW1E-BV402M-R, SF4: E-stop 2 (gas cabinet), 4 pins	1		SF4_2
+35	Connector, SF4.3 XW1E-BV402M-R, SF4: E-stop 3 (room exit), 4 pins	1		SF4_3
+36	Connector, SF6 TL50GYRAQ, SF6: tower light green/yellow/red + audible, 5 pins	1		SF6
+37	Connector, SI XS16SI, SF2: safety input expansion, 12 pins	1		SI
+38	Connector, SI2 XS16SI, proposed (second SF2): second safety input expansion (design, 1 pins	1		SI2
+39	Connector, SO XS2SO, SF3: safety output expansion (powered from PS2), 6 pins	1		SO
+40	Connector, TL1 E5CC-QX2ASM-800, G83: stage-heater limit controller, 2 pins	1		TL1
+41	Connector, TL2 E5CC-QX2ASM-800, G83: furnace limit controller, 2 pins	1		TL2
+42	Connector, X1 DN-T12-A, E822: field terminal strip, 121 pins	1		X1
+43	Connector, X2 DN-T12-A, G80e: growth enclosure terminal strip, 13 pins	1		X2
+44	Wire, 16 AWG, BU	0.3	m	W_B_PS2-FU4_16_8
+45	Wire, 16 AWG, WHBU	0.4	m	W_B_PS2-X1_16_12
+46	Wire, 18 AWG, BU	5.9	m	W_B_DO-SI_18_42, W_B_FU4-X1_18_9, W_B_KM1-KM2_18_14, W_B_KM2-X1_18_15, W_B_SO-KM1_18_59, W_B_SO-KM2_18_60, W_B_SO-X1_18_45, W_B_X1-KM1_18_13, W_B_X1-PS1_18_68, W_B_X1-PS3_18_66, W_B_X1-SO_18_10
+47	Wire, 18 AWG, GY	332.4	m	W_H2-ESTOP1_19, W_H2-ESTOP2_21, W_H2-ESTOP3_22, W_H2-EXH1_24, W_H2-EXH2_25, W_H2-EXH3_26, W_H2-FLOW_58, W_H2-GATE_43, W_H2-GD1_27, W_H2-GD2_31, W_H2-GD3_33, W_H2-O2_35, W_H2-P1P2_44, W_H2-RESET_23
+48	Wire, 18 AWG, OG	35.9	m	W_B_F4-X1_18_2, W_B_FU5-X1_18_6, W_B_K1-K2_18_50, W_B_K1-K3_18_47, W_B_K2-K3_18_51, W_B_K2-K4_18_49, W_B_K3-K4_18_52, W_B_K4-X2_18_53, W_B_KM1-KM2_18_14, W_B_KM2-SI2_18_61, W_B_PS2-SC_18_17, W_B_PS3-F4_18_1, W_B_SC-DI_18_63, W_B_SC-X1_18_18, W_B_SF13_1-SF13_1_18_30, W_B_SF13_2-SF13_2_18_32, W_B_SF13_3-SF13_3_18_34, W_B_TL1-X2_18_55, W_B_TL2-X2_18_57, W_B_X1-FU5_18_5, W_B_X1-KM1_18_13, W_B_X1-PS2_18_16, W_B_X1-SC_18_7, W_B_X1-SI_18_36, W_B_X1-X1_18_20, W_B_X2-K1_18_46, W_B_X2-K2_18_48, W_B_X2-TL1_18_54, W_B_X2-TL2_18_56
+49	Wire, 18 AWG, WHBU	3	m	W_B_K1-K2_18_50, W_B_K2-K3_18_51, W_B_K3-K4_18_52, W_B_KM1-KM2_18_14, W_B_PS2-SO_18_11, W_B_PS3-X1_18_3, W_B_X1-KM1_18_13, W_B_X1-SC_18_7, W_B_X2-K1_18_46
+50	Wire, 20 AWG, BU	4.1	m	W_B_DO2-X1_20_64, W_B_PS1-DI_20_69, W_B_PS3-DI_20_67, W_B_X1-AI_20_28
+51	Wire, 20 AWG, OG	1.8	m	W_B_X1-DI_20_29
+52	Wire, 20 AWG, WHBU	0.8	m	W_B_DI-DI_20_65, W_B_X1-DI_20_29
+53	Wire, 22 AWG, BK	10.6	m	W_H2-PSD1_37, W_H2-PSD2_38, W_H2-PSD3_39, W_H2-STACK_62
+54	Wire, 22 AWG, BN	19.8	m	W_H2-DOOR1_40, W_H2-DOOR2_41, W_H2-PSD1_37, W_H2-PSD2_38, W_H2-PSD3_39, W_H2-STACK_62
+55	Wire, 22 AWG, BU	10.6	m	W_H2-PSD1_37, W_H2-PSD2_38, W_H2-PSD3_39, W_H2-STACK_62
+56	Wire, 22 AWG, GN	9.2	m	W_H2-DOOR1_40, W_H2-DOOR2_41
+57	Wire, 22 AWG, GY	13.8	m	W_H2-DOOR1_40, W_H2-DOOR2_41, W_H2-STACK_62
+58	Wire, 22 AWG, PK	9.2	m	W_H2-DOOR1_40, W_H2-DOOR2_41
+59	Wire, 22 AWG, WH	19.8	m	W_H2-DOOR1_40, W_H2-DOOR2_41, W_H2-PSD1_37, W_H2-PSD2_38, W_H2-PSD3_39, W_H2-STACK_62
+60	Wire, 22 AWG, YE	9.2	m	W_H2-DOOR1_40, W_H2-DOOR2_41
+61	Wire, jumper (DN-24J2Y), GY	0	m	W_jumpers_4

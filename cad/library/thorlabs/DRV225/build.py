@@ -43,13 +43,28 @@ W_HOUSING_TOP = 21.74                # STEP: the connector housing's top width (
 # its dia 3.8 head (0.1 mm top chamfer) ending 0.4 mm below the cover top
 SCREW_XY, SCREW_CB_D, SCREW_CB_Z = (-79.0, -4.4), 4.4, 19.8
 SCREW_HEAD_D, SCREW_TOP, SCREW_HEX, SCREW_HEX_Z = 3.8, 21.8, 1.5, 20.8
+# the motor maker's name raised on the damper's back face (markings=True), measured on Thorlabs' STEP: "LinEng", 0.2 mm
+# proud of the damper back, reading along +y with its letters' tops toward -z, baseline at z -12.1, an oblique leaning
+# 0.169 mm per mm of height (9.6 deg); each letter's box (u along +y, v up from the baseline toward -z), the font
+# (Liberation Sans, regular weight, the nearest to the file's 0.26 mm strokes) sheared and fitted to them
+MARK_TEXT, MARK_PROUD, MARK_BASE_Z, MARK_SLANT = "LinEng", 0.2, -12.1, 0.169
+MARK_BOXES = [(-4.773, -3.377, 0.0, 2.5), (-3.182, -2.497, 0.0, 2.5), (-2.533, -1.091, 0.0, 1.851),
+              (-0.098, 1.785, 0.0, 2.5), (1.785, 3.227, 0.0, 1.851), (3.376, 4.921, -0.714, 1.851)]
 
 
 def _box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 
-def own(extension: float = 18.0):
+def marking():
+    """The raised lettering on the damper's back face, as one solid (sunk 0.05 into the face for a clean union)."""
+    sys.path.insert(0, str(HERE.parents[1] / "standards"))
+    import markings as M
+    faces = M.boxed_text(MARK_TEXT, MARK_BOXES, "Liberation Sans", "regular", slant=MARK_SLANT, flat=True)
+    return M.raised(faces, (-L_ALL, 0.0, MARK_BASE_Z), (-1.0, 0.0, 0.0), (0.0, 1.0, 0.0), MARK_PROUD, sink=0.05)
+
+
+def own(extension: float = 18.0, markings: bool = False):
     if not EXT_MIN <= extension <= EXT_MAX:
         raise ValueError(f"extension {extension} outside {EXT_MIN}..{EXT_MAX} mm")
     e = extension - EXT_MIN
@@ -88,10 +103,13 @@ def own(extension: float = 18.0):
     head = cq.Workplane("XZ").polyline([(0, SCREW_CB_Z - 0.01), (r, SCREW_CB_Z - 0.01), (r, SCREW_TOP - 0.1),
                                         (r - 0.1, SCREW_TOP), (0, SCREW_TOP)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
     head = head.cut(cq.Workplane("XY").polygon(6, SCREW_HEX / 0.8660254).extrude(1.0).translate((0, 0, SCREW_HEX_Z)))
-    return part.union(head.translate((sx, sy, 0)))
+    part = part.union(head.translate((sx, sy, 0)))
+    if markings:
+        part = part.union(cq.Workplane("XY").newObject([marking()]))
+    return part
 
 
-def vendor(extension: float = 18.0):
+def vendor(extension: float = 18.0, markings: bool = False):
     """The maker's STEP in this frame, its tip group (plunger, nut, ball) moved from fully retracted to `extension`."""
     if not STEP.exists():
         return None

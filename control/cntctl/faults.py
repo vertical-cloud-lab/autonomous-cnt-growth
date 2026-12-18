@@ -32,6 +32,7 @@ class Code(str, Enum):
     CHAIN_OPEN = "F19"
     INTERNAL_ERROR = "F20"
     OPERATOR_STOP = "F21"
+    COOLING_LOST = "F22"
 
 
 SAFE_STOP_ACTION = "safe stop (flammable requests off, heater request off, inert purge on, robot and indenter stopped where they are)"
@@ -75,6 +76,10 @@ TABLE: dict[Code, tuple[str, str, str]] = {
     Code.INTERNAL_ERROR: ("any unexpected exception in the supervisor", SAFE_STOP_ACTION,
                           "I/O node watchdog if the supervisor dies"),
     Code.OPERATOR_STOP: ("a person stops the run (command or Ctrl-C)", SAFE_STOP_ACTION, "-"),
+    Code.COOLING_LOST: ("I/O node input cooling_ok false (the cell coil's flow switch, growth G51, below 0.57 L/min)",
+                        SAFE_STOP_ACTION,
+                        "flow switch opens a safety-controller input: latching trip of the heater contactor only "
+                        "(flammable valves and purge follow the supervisor's safe stop)"),
 }
 
 

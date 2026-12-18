@@ -1,0 +1,309 @@
+{
+ "_note": "The clips v5 can cut from in place of v4's (issue 84, child 3), in v4's clips.json form plus what each replaces. id: the unlisted YouTube upload. file: the MP4 (a release asset of the same name; the repo commits contact sheets, not MP4s). segments: the spans (s) the v5 cut should use, each checked on its own with v4's check_flicker.py (check_clips.py; results in checks.json). replaces: the v4 beat (build_video.py key) and its time in the v4 cut.",
+ "kit_robot_crate": {
+  "id": "RLeaGVdaUSM",
+  "file": "robotics-robot.mp4",
+  "run": "child 3, parts kit (ping G's renderer)",
+  "tag": "RENDER",
+  "replaces": "kit_robot",
+  "v4_time": "0:52.23 to 1:03.75",
+  "segments": [
+   [
+    0.0,
+    7.0
+   ],
+   [
+    10.6,
+    17.8
+   ]
+  ],
+  "what": "0 to 7.0 s: the MC250 in Enabled Robotics' collar crate on a EUR pallet, lid then collars lifted; 7.0 to 10.6 s: the MiR Charge 48V and Hand-E boxes; 10.6 to 17.8 s: the robot kit's summary board, now playing (v4 held it as a still)"
+ },
+ "kit_inserts": {
+  "id": "WDysWWhOxXA",
+  "file": "kit-inserts.mp4",
+  "run": "child 3, parts kit (ping G's renderer)",
+  "tag": "RENDER",
+  "replaces": "kit_growth (its first span, kit_full 55.5 to 60.0: the MTI quartz tube's carton)",
+  "v4_time": "about 0:36.7 to 0:41.2",
+  "segments": [
+   [
+    0.0,
+    4.2
+   ]
+  ],
+  "what": "0 to 4.2 s: the MTI OTF-1200X-S furnace in a plywood crate on a pallet (box 1 of the growth kit; the script names the MTI furnace there). 4.2 to 12.6 s: the Matheson and Labconco cabinets, for the control and safety kit if v5 shows it"
+ },
+ "preheater": {
+  "id": "S_SbeP9MX_o",
+  "file": "preheater.mp4",
+  "run": "child 3, preheater overlay (ping J's numbers)",
+  "tag": "SIMULATED",
+  "replaces": "rc_furnace (follows it, or plays over it)",
+  "v4_time": "2:21.89 to 2:28.56",
+  "segments": [
+   [
+    0.0,
+    10.4
+   ]
+  ],
+  "what": "the tube furnace preheats the gas (acetylene at the catalyst 29 ppm with it off, 576 ppm at 750 C) while the coupon keeps its own heater (779 C)",
+  "superseded": [
+   "o5g_DOdeqBw"
+  ],
+  "note": "rev 2: every text 48 px or more (o5g_DOdeqBw had a 40 px tag)"
+ },
+ "preheater_hotwall": {
+  "id": "gmJlwYDGlGQ",
+  "file": "preheater_hotwall.mp4",
+  "run": "child 3, hot-wall version of the preheater overlay (option C from child 1's DEC-340)",
+  "tag": "RENDER, then SIMULATED for the two charts (9.0 to 18.0 s), then RENDER",
+  "replaces": "rc_furnace (the hot-wall version: use it where v5 presents option C, DEC-340, as the baseline)",
+  "v4_time": "2:21.89 to 2:28.56",
+  "segments": [
+   [
+    0.0,
+    21.52
+   ]
+  ],
+  "what": "option C: a transfer arm sets the coupon in the growth furnace (hot all day), the gate closes, the preheater (today's MTI furnace) breaks the gas down. Two charts from the coupled heat-flow model: time in the preheater at 750 C and 1,200 sccm, 0.88 s today against 4.2 s in option C's 2 in. tube (REQ-302 asks 1 s); acetylene at the catalyst with the preheater off and at 750 C, 29 to 576 ppm today against 456 to 952 ppm in option C (its growth furnace already heats the gas on the way to the coupon). Caption: at 850 C and above the 2 in. tube over-cracks the feed (RISK-349). Ends on child 1's CadQuery still (18.0 s on)",
+  "superseded_ids": [
+   "ZB5DSwBeJZI"
+  ]
+ },
+ "S1_cad_zoom": {
+  "id": "zTOQF2PAaxU",
+  "file": "S1_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s1_cad (lab_S1_cad, same spans)",
+  "v4_time": "4:47.24 to 5:03.69",
+  "segments": [
+   [
+    13.7,
+    21.4
+   ],
+   [
+    31.7,
+    38.8
+   ]
+  ],
+  "what": "the zoom in to the Hand-E at the hotel grip (13.8 to 19.0 s) and at the place on the growth tray (31.8 to 37.0 s), and back out"
+ },
+ "S1_mujoco_zoom": {
+  "id": "KGzggkm5WYY",
+  "file": "S1_mujoco_zoom.mp4",
+  "run": "child 3, lab layout's MuJoCo run with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "SIMULATED",
+  "replaces": "s1_mujoco (lab_S1_mujoco, same spans)",
+  "v4_time": "5:03.69 to 5:14.91",
+  "segments": [
+   [
+    13.7,
+    21.4
+   ],
+   [
+    31.7,
+    38.0
+   ]
+  ],
+  "what": "the same grip at the hotel (13.8 to 19.0 s) and place on the growth tray (31.8 to 37.0 s) as S1_cad_zoom, in MuJoCo's physics, zooming in and back out"
+ },
+ "S2_cad_zoom": {
+  "id": "p6gw5QlqUb0",
+  "file": "S2_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s2_tray and s2_seat (lab_S2_cad, same spans)",
+  "v4_time": "5:14.91 to 5:30.19",
+  "segments": [
+   [
+    2.0,
+    15.0
+   ],
+   [
+    50.8,
+    61.8
+   ],
+   [
+    62.7,
+    66.9
+   ]
+  ],
+  "what": "zooms at the growth tray grip (6.7 to 11.9 s) and the place at the indenter (53.9 to 59.1 s); the clip also zooms at the pod (18.3 to 23.5 s) and the indenter grip (41.7 to 46.9 s)"
+ },
+ "S3_cad_zoom": {
+  "id": "ApkIm6rVs98",
+  "file": "S3_cad_zoom.mp4",
+  "run": "child 3, lab layout with the grip/place zoom (ping A's renderer, ping F's layout)",
+  "tag": "RENDER",
+  "replaces": "s3_cad (lab_S3_cad, same span)",
+  "v4_time": "5:30.19 to 5:35.26",
+  "segments": [
+   [
+    51.4,
+    60.2
+   ]
+  ],
+  "what": "the zoom at the place in the sample hotel (53.3 to 58.5 s); the clip also zooms at the indenter grip (8.7 to 13.9 s), the pod (20.5 to 25.7 s) and the pod grip (42.7 to 47.9 s)"
+ },
+ "rc_stands_FP-07": {
+  "id": "boOaenDjSWg",
+  "file": "FP-07.mp4",
+  "run": "child 3, machining clips (FreeCAD CAM G-code cut on a voxel model; fab/machining_clips.py)",
+  "tag": "SIMULATED",
+  "replaces": "rc_stands (reaction-chamber build clip 3.62 to 15.80)",
+  "v4_time": "1:27.22 to 1:39.40",
+  "segments": [
+   [
+    0.0,
+    11.72
+   ]
+  ],
+  "what": "the cell stand (FP-07, two per instrument) from 4 x 4 in. 6061 bar, setup A: face 25.4 mm off with a 2.5 in. face mill, then the outline with a 1/2 in. end mill (11.72 s; the beat is 12.18 s, so hold the last frame 0.46 s). The whole clip: 3 setups, 19.1 min of machine time at 70x, 36.3 s"
+ },
+ "cam_post_FP-07": {
+  "id": "boOaenDjSWg",
+  "file": "FP-07.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "cam_post, its first part (cam_FP-07 0 to 7.95)",
+  "v4_time": "2:51.15 to 2:59.10",
+  "segments": [
+   [
+    11.72,
+    18.72
+   ]
+  ],
+  "what": "the cell stand turned over and clamped again (setup B), then faced (7.0 s), for \"tried first by cutting a computer model of the stock\""
+ },
+ "cam_post_FP-01": {
+  "id": "OZpruFlTx6w",
+  "file": "FP-01.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "cam_post, its second part (cam_FP-01 0 to 5.95)",
+  "v4_time": "2:59.10 to 3:05.03",
+  "segments": [
+   [
+    0.0,
+    2.48
+   ],
+   [
+    25.04,
+    28.5
+   ]
+  ],
+  "what": "the heater-stage post (FP-01) from 1/4 in. 304 rod, for \"two lathe operations and one mill setup\": the lathe facing the end in setup A1 (2.48 s), then the mill drilling the first of its two 0.99 mm holes in setup B (3.46 s), 5.94 s for the 5.93 s beat. The whole clip: 2 lathe and 1 mill setup, 1.3 min of machine time at 10x, 32.6 s"
+ },
+ "cam_spacer_FP-26": {
+  "id": "at4CcjQcM9U",
+  "file": "FP-26.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "cam_spacer (cam_FP-26, where v4's 0.1 s caption flashed at 3:07)",
+  "v4_time": "3:05.03 to 3:17.03",
+  "segments": [
+   [
+    0.0,
+    4.96
+   ],
+   [
+    30.0,
+    37.0
+   ]
+  ],
+  "what": "the purge spacer (FP-26) from 5-1/4 in. 304L bar, for \"would need a five-and-a-quarter-inch bar\": the lathe facing and center-drilling the bar (4.96 s), then the mill cutting the outline around the port boss, about 2.4 h of the 2.9 h (7.0 s), 11.96 s for the 12.0 s beat. Every caption lasts at least 2.48 s and both spans start at a caption change, so no caption can flash. The groove too narrow for the 3 mm blade is not in the program (ping E's fab/README.md), so it is not shown. The whole clip: 2 lathe and 3 mill setups, 175 min of machine time at 660x, 87.8 s"
+ },
+ "machining_FP-02": {
+  "id": "yLlblYHDZOc",
+  "file": "FP-02.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "not in v4 (a chamber part v4 does not show): the heater stage plate",
+  "v4_time": "",
+  "segments": [
+   [
+    0.0,
+    36.8
+   ]
+  ],
+  "what": "the heater stage plate (FP-02) from 0.120 in. 304 sheet in one setup: the outline with a 1/2 in. end mill, then three sizes of holes. 5.2 min of machine time at 20x, 36.8 s"
+ },
+ "pingA_S1_cad_zoom": {
+  "id": "ZMrYm-LUOiU",
+  "file": "pingA_S1_cad_zoom.mp4",
+  "run": "child 3, ping A's own cell layout with the grip/place zoom (ping A's renderer; the release asset is design/robotics/cell/out/clips/S1_cad_zoom.mp4 renamed)",
+  "tag": "RENDER",
+  "replaces": "not in v4 (v4 cut only the lab layout's clips); ping A's S1 for a v5 that shows ping A's layout",
+  "v4_time": "",
+  "segments": [
+   [
+    16.4,
+    21.7
+   ],
+   [
+    35.5,
+    40.9
+   ]
+  ],
+  "what": "S1 in ping A's layout: the zoom in to the Hand-E at the grip (16.5 to 21.7 s) and at the place (35.6 to 40.8 s), and back out; 686 frames, 45.7 s"
+ },
+ "pingA_S2_cad_zoom": {
+  "id": "5pgoudNq1T8",
+  "file": "pingA_S2_cad_zoom.mp4",
+  "run": "child 3, ping A's own cell layout with the grip/place zoom (ping A's renderer; the release asset is design/robotics/cell/out/clips/S2_cad_zoom.mp4 renamed)",
+  "tag": "RENDER",
+  "replaces": "not in v4 (v4 cut only the lab layout's clips); ping A's S2 for a v5 that shows ping A's layout",
+  "v4_time": "",
+  "segments": [
+   [
+    5.7,
+    11.1
+   ],
+   [
+    41.9,
+    47.2
+   ]
+  ],
+  "what": "S2 in ping A's layout, the two zooms that pass check_flicker: the grips at 5.8 to 11.0 s and 41.9 to 47.1 s, each in and back out. The clip's two places, at 17.3 to 22.5 s and 55.7 to 60.9 s, fail it on fast motion in the zoom-in and zoom-out (12, 11, 8 and 8 blocks at 17.8, 21.0, 56.6 and 59.3 s), like the lab layout's S2 and S3 zooms that v5 does not cut; use them only after a slower zoom. 1030 frames, 68.7 s"
+ },
+ "pingA_S3_cad_zoom": {
+  "id": "HnM4OtwebHA",
+  "file": "pingA_S3_cad_zoom.mp4",
+  "run": "child 3, ping A's own cell layout with the grip/place zoom (ping A's renderer; the release asset is design/robotics/cell/out/clips/S3_cad_zoom.mp4 renamed)",
+  "tag": "RENDER",
+  "replaces": "not in v4 (v4 cut only the lab layout's clips); ping A's S3 for a v5 that shows ping A's layout",
+  "v4_time": "",
+  "segments": [
+   [
+    20.3,
+    25.6
+   ],
+   [
+    45.4,
+    50.7
+   ]
+  ],
+  "what": "S3 in ping A's layout, the two zooms that pass check_flicker: the place at 20.3 to 25.5 s and the grip at 45.5 to 50.7 s, each in and back out. The clip's other two zooms, the grip at 8.6 to 13.8 s and the place at 56.2 to 61.4 s, fail it on fast motion in the zoom-in and zoom-out (8, 8 and 5 blocks at 9.5, 12.2 and 60.0 s), like the lab layout's S2 and S3 zooms that v5 does not cut; use them only after a slower zoom. 992 frames, 66.1 s"
+ },
+ "machining_FP-03": {
+  "id": "m3z8Qmh1oDo",
+  "file": "FP-03.mp4",
+  "run": "child 3, machining clips",
+  "tag": "SIMULATED",
+  "replaces": "not in v4 (a chamber part v4 does not show): the stem clamp's +x half",
+  "v4_time": "",
+  "segments": [
+   [
+    0.0,
+    4.2
+   ],
+   [
+    11.8,
+    42.04
+   ]
+  ],
+  "what": "the stem clamp's +x half (FP-03) from 1/2 x 1 in. 304 bar in four vise setups: face, outline and drill; turned over, face and step floor; on each side, face and drill. 22.4 min of machine time at 80x, 42.0 s. The listed spans skip most of setup A's outline (4.2 to 11.8 s), where check_flicker fails at 4.2, 7.4 and 10.5 s (9, 9 and 8 blocks), about every 3.1 s: at 80x the end mill goes around the small outline in about two frames there, so it seems to hop between two sides of the part on alternate frames (temporal aliasing). FP-04, the -x half, is its mirror and was not rendered"
+ }
+}

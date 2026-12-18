@@ -1,0 +1,495 @@
+{
+ "slug": "mechanical",
+ "title": "Custom at-line indenter",
+ "frames": 2253,
+ "seconds": 90.1,
+ "render_seconds": 825,
+ "lines": 58,
+ "vendors": 9,
+ "subtotal_low_usd": 19229.23,
+ "subtotal_high_usd": 20392.23,
+ "summary_low_usd": 19229.23,
+ "summary_high_usd": 20392.23,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [
+  "Machinable ceramic for the hot small parts",
+  "Overload cartridge spring for the in-situ load cell"
+ ],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M01",
+   "pn": "MTS25/M-Z8",
+   "seconds": 1.9,
+   "source": "library: cad/library/thorlabs/MTS25_M-Z8"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M01b",
+   "pn": "KDC101",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M01c",
+   "pn": "KPS201",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M06",
+   "pn": "PAS005",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/PAS005"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M07",
+   "pn": "KPC101",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M08",
+   "pn": "CS165MU/M",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/CS165MU_M"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M10",
+   "pn": "M530L4",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/M530L4"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M10b",
+   "pn": "UPLED",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M10c",
+   "pn": "SM2F32-A",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/SM2F32-A"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M11",
+   "pn": "MB3060/M",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/MB3060_M"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M21",
+   "pn": "DRV225",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/DRV225"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M21b",
+   "pn": "KST201",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "M62",
+   "pn": "SM1A10Z",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M16",
+   "pn": "KB25/M",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/KB25_M"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M17",
+   "pn": "AV4/M",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/AV4_M"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M54",
+   "pn": "SH4MS06",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH4MS06"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M55",
+   "pn": "SH4MS10",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH4MS10"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M56",
+   "pn": "SH4MS16",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH4MS16"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M57",
+   "pn": "SH4MS30",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH4MS30"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M58",
+   "pn": "SH4MS40",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH4MS40"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M60",
+   "pn": "SH6MS16",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH6MS16"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "M61",
+   "pn": "SH6MS20",
+   "seconds": 2.6,
+   "source": "library: cad/library/thorlabs/SH6MS20"
+  },
+  {
+   "kind": "part",
+   "box": "Transducer Techniques",
+   "id": "M02",
+   "pn": "GSO-100",
+   "seconds": 1.9,
+   "source": "library: cad/library/transducer-techniques/GSO-100"
+  },
+  {
+   "kind": "part",
+   "box": "Transducer Techniques",
+   "id": "M03",
+   "pn": "GSO-1K",
+   "seconds": 1.7,
+   "source": "library: cad/library/transducer-techniques/GSO-1K"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "M04",
+   "pn": "2173-T7-PRO-ND",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "DigiKey",
+   "id": "M05",
+   "pn": "1110-1751-ND",
+   "seconds": 1.7,
+   "source": "library: cad/library/panasonic/HL-G103-S-J"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "M09",
+   "pn": "63-729",
+   "seconds": 1.9,
+   "source": "library: cad/library/edmund-optics/63-729"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M12",
+   "pn": "",
+   "seconds": 1.9,
+   "source": "model: mechanical (atline_column)"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M14",
+   "pn": "85175A578",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M24",
+   "pn": "1357T137",
+   "seconds": 1.7,
+   "source": "model: mechanical (probe_pushrod)"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M29",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "model: mechanical (probe_spider)"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M33",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M34",
+   "pn": "",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "M41",
+   "pn": "9502K42",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M13",
+   "pn": "8788A457",
+   "seconds": 0.55,
+   "source": "model: mechanical (atline_punch)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M15",
+   "pn": "98380A105",
+   "seconds": 0.55,
+   "source": "model: mechanical (bend_rollers)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M25",
+   "pn": "8446K22",
+   "seconds": 0.55,
+   "source": "model: mechanical (probe_tip)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M31",
+   "pn": "",
+   "seconds": 0.55,
+   "source": "model: mechanical (probe_substrate_post)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M40",
+   "pn": "2316K303",
+   "seconds": 0.55,
+   "source": "model: mechanical (reed_active)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M42",
+   "pn": "",
+   "seconds": 0.55,
+   "source": "model: mechanical (probe_overload_cartridge)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M43",
+   "pn": "1986K22",
+   "seconds": 0.55,
+   "source": "model: mechanical (probe_return_spring)"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M50",
+   "pn": "92196A146",
+   "seconds": 0.55,
+   "source": "library: cad/library/mcmaster-carr/92196A146"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M51",
+   "pn": "92196A148",
+   "seconds": 0.87,
+   "source": "library: cad/library/mcmaster-carr/92196A148"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M52",
+   "pn": "92196A151",
+   "seconds": 0.87,
+   "source": "library: cad/library/mcmaster-carr/92196A151"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "M53",
+   "pn": "91292A113",
+   "seconds": 0.87,
+   "source": "library: cad/library/mcmaster-carr/91292A113"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "M20",
+   "pn": "112056",
+   "seconds": 1.9,
+   "source": "library: cad/library/accu-glass/112056"
+  },
+  {
+   "kind": "part",
+   "box": "Accu-Glass Products",
+   "id": "M23c",
+   "pn": "101040",
+   "seconds": 1.7,
+   "source": "library: cad/library/accu-glass/101040"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "M23",
+   "pn": "100201",
+   "seconds": 1.3,
+   "source": "library: cad/library/accu-glass/100201"
+  },
+  {
+   "kind": "bag",
+   "box": "Accu-Glass Products",
+   "id": "M23b",
+   "pn": "100330",
+   "seconds": 1.3,
+   "source": "library: cad/library/accu-glass/100330"
+  },
+  {
+   "kind": "part",
+   "box": "Omega Engineering",
+   "id": "M26",
+   "pn": "KMQIN-062U-24",
+   "seconds": 1.9,
+   "source": "library: cad/library/omega/KMQIN-062U-24"
+  },
+  {
+   "kind": "bag",
+   "box": "Omega Engineering",
+   "id": "M26b",
+   "pn": "SMPW-K-F",
+   "seconds": 2.6,
+   "source": "model: mechanical (probe_tc_jack)"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "M27",
+   "pn": "QF50-200-T",
+   "seconds": 1.9,
+   "source": "library: cad/library/kurt-j-lesker/QF50-200-T"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "M27b",
+   "pn": "QF50XQF40",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF50XQF40"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "M28",
+   "pn": "QF40-150-C",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-C"
+  },
+  {
+   "kind": "part",
+   "box": "Kurt J. Lesker",
+   "id": "M28c",
+   "pn": "QF50-200-C",
+   "seconds": 1.7,
+   "source": "library: cad/library/kurt-j-lesker/QF50-200-C"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "M28b",
+   "pn": "QF40-150-SRV",
+   "seconds": 1.3,
+   "source": "library: cad/library/kurt-j-lesker/QF40-150-SRV"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "M28d",
+   "pn": "QF50-200-SRV",
+   "seconds": 1.3,
+   "source": "library: cad/library/kurt-j-lesker/QF50-200-SRV"
+  },
+  {
+   "kind": "part",
+   "box": "Zaber Technologies",
+   "id": "M93",
+   "pn": "X-LSM150A",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "table",
+   "items": 38,
+   "seconds": 7.2,
+   "table_mm": [
+    1960,
+    672
+   ]
+  }
+ ],
+ "quick": false
+}

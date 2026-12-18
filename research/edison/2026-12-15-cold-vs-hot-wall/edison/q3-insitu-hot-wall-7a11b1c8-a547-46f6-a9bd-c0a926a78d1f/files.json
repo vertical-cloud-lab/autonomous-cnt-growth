@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32437493,
+      "data_storage_id": "483b9aa2-6095-468a-b74d-a46d0c24adc5",
+      "operation": "create",
+      "actor_id": "7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:38:12.740778Z",
+      "data_storage": {
+        "name": "pqa:docs:7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "3d0aeaaad6c4",
+        "parent_id": null,
+        "dataset_id": "b8ef2fb3-8207-4d33-ae7c-6f02ab3c87c1",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "483b9aa2-6095-468a-b74d-a46d0c24adc5",
+        "path": "3d0aeaaad6c4",
+        "created_at": "2026-12-15T04:38:12.636839Z",
+        "modified_at": "2026-12-15T04:38:16.286204Z",
+        "tags": null,
+        "file_path": "/tmp/tmpykfckiw1.pkl",
+        "metadata": {
+          "size": 110746598
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32437473,
+      "data_storage_id": "ad190589-3f3b-4569-8557-79d13a46d8fe",
+      "operation": "create",
+      "actor_id": "7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:37:10.628042Z",
+      "data_storage": {
+        "name": "Hot-Wall CNT Growth Metrology",
+        "description": "Comparison of real-time CNT-forest metrology in hot-wall or furnace-coupled reactors, including access geometry, performance, and fouling controls. NR means not reported in the cited original text.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "706563ea7b31",
+        "parent_id": null,
+        "dataset_id": "379becbb-3657-4a2c-af60-79817a699d59",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "ad190589-3f3b-4569-8557-79d13a46d8fe",
+        "path": "706563ea7b31",
+        "created_at": "2026-12-15T04:37:10.574327Z",
+        "modified_at": "2026-12-15T04:37:10.574327Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+          "artifact_id": "54edd90a-77de-4d5b-94aa-c9f0e8cec103",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Hot-Wall CNT Growth Metrology",
+          "artifact_caption": "Comparison of real-time CNT-forest metrology in hot-wall or furnace-coupled reactors, including access geometry, performance, and fouling controls. NR means not reported in the cited original text."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

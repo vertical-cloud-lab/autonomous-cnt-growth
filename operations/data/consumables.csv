@@ -1,0 +1,20 @@
+id,item,category,route,driver,qty_per_driver,usd_low,usd_high,source
+K01,"Silicon wafers, 100 mm, prime, 500 um, with 100 nm thermal oxide (12 coupons of 20 x 20 mm each)",consumables bought,cleanroom,wafers,1,26.62,47.48,"University Wafer: ID 1066 at $26.62 (order site) and $47.48 (web store), 2026; BOM G31 range $20 to $60"
+K02,"Hydrogen, UHP, small cylinder (60 ft3, safety option B)",consumables bought,all,cyl_hydrogen,1,60,100,"no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+K03,"Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",consumables bought,all,cyl_ethylene,1,300,640,"UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+K04,"Argon, UHP, size 300 (336 ft3)",consumables bought,all,cyl_argon,1,54.18,79.86,UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300
+K05,"Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",consumables bought,all,year,2555,0.22,0.50,$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)
+K06,BYU Chemistry Stores order fee per cylinder,consumables bought,all,cylinders,1,12,20,chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'
+K08,"Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",consumables bought,all,year,1,365,365,"RKI 81-F004RK-LV at Transcat, $365"
+K09,"Quartz carriers worn out (chipped notches), 5 % of the set a year",consumables bought,all,hotel_carriers,0.05,40,120,assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)
+K10,"Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",consumables bought,all,forests,1,0.50,1.50,assumption
+K11,CNT waste bags and sealed containers,consumables bought,all,year,1,100,300,assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)
+K12,"Indenter punches: tungsten carbide rod cut and lapped, two a year",consumables bought,all,year,2,15,55,BOM M13 and M13b ($15 to $55)
+K20,Catalyst films: BYU cleanroom evaporator time,consumables made in-house,cleanroom,evap_hours,1,30,80,assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands
+K21,"Evaporation sources: Fe and Al2O3 pellets, crucible wear",consumables made in-house,cleanroom,batches,1,5,20,assumption
+K22,"Scribing: diamond scribe tips, tape, solvents",consumables made in-house,cleanroom,coupons,1,0.05,0.20,assumption
+K40,"Silicon wafers, 100 mm, prime, bare (21 coupons of 15 x 15 mm each)",consumables bought,evaporator,wafers,1,23,23,"design/substrate/throughput.py: RVM W100S-1, $23 a wafer in a lot of 25"
+K41,Cutting coupons: hand scribe (one-time kit) or a shared dicing saw,consumables made in-house,evaporator,coupons,1,0,2.49,"design/substrate/throughput.py: Utah Nanofab saw at $104.72 an hour, 20 to 30 min a wafer of 21 coupons"
+K42,"In-cell evaporator: Al2O3 and Fe charge, liners, QCM crystals, filaments",consumables made in-house,evaporator,coupons,1,0.10,0.40,design/substrate/throughput.py (an assumption there); the evaporator's own upkeep is not counted
+K30,Electricity,utilities,all,kwh,1,0.05,0.106,"Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+K31,Make-up air: conditioning and moving 750 cfm,utilities,all,year,1,1650,3000,"simulation/power-utilities README (run 5, claude/simulation-wave)"

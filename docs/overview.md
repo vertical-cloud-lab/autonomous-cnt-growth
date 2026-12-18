@@ -244,7 +244,8 @@ gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses))
    also assume 1 atm; at 88 kPa their times shrink 13 % (0.66 s within 25 K becomes 0.58 s; [`xcheck-thermal-flow-power`](../simulation/integration/xcheck-thermal-flow-power/README.md), item 6).
    The number is still **Rob's**. Records: [`decisions/decisions.csv:136`](../decisions/decisions.csv),
    [`simulation/cfd/README.md`](../simulation/cfd/README.md), [`simulation/gas-chemistry/README.md`](../simulation/gas-chemistry/README.md)
-2. **Robot loading of the commercial nanoindenter (KLA G200X, M90).** The G200X is the fallback at-line
+2. **Robot loading of the commercial nanoindenter (KLA G200X, M90).** *Closed on 2026-12-12: Sterling chose the custom
+   at-line indenter (DEC-524), so the G200X is a qty-0 comparison and none of the options below is pursued.* The G200X was the fallback at-line
    indenter (qty 0, $185,000 to $455,000 from NSF award totals; DEC-519 proposes the model). As sold, its
    lid lifts by hand and the tray lock and thumb screws are manual. At the test position the tray sits
    22 mm under the head, so nothing can be placed from above, and the Hand-E gripper's 50 mm stroke cannot
@@ -473,7 +474,7 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 | Fri Dec 11 | 48 (co-PIs and senior personnel), 49 (instrument manager) |
 | Mon Dec 14 | 53 (research security training and SciENcv, each senior person) |
 | Wed Dec 16 | 1 (science questions accepted, gate G0), 30 (concept and bought-versus-built split) |
-| Fri Dec 18 | 34 (go or no-go), 33 and 35 (request size, managing unit), 29 (mobile base or fixed arm, which moves the budget) |
+| Fri Dec 18 | 34 (go or no-go), 33 and 35 (request size, managing unit); 29's base-or-arm half was decided on 2026-12-12 (mobile base, DEC-711) |
 | Wed Dec 23 (first full draft) | 44 (Instrument Location line), 45 (BYU's commitment to the building work, before routing) |
 
 ### Science scope
@@ -511,10 +512,10 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 23. Which stainless foil (304 or 316L, 25 or 50 um), and should a reference foil run beside each sample? **Rob.** Sources: [`design/mechanical/README.md:300`](../design/mechanical/README.md), [`design/mechanical/literature/review.md:293`](../design/mechanical/literature/review.md), [`design/growth/README.md:245`](../design/growth/README.md)
 24. Do you accept four-point bending (with three-point kept as a setting) instead of your three-point version, so the rollers touch only bare foil (DEC-505)? **Rob.** Sources: [`decisions/decisions.csv:35`](../decisions/decisions.csv), [`design/mechanical/specimen-prep.md:16`](../design/mechanical/specimen-prep.md)
 25. Should the in-situ probe stay below about 8.7 kPa over the contact so it does not disturb growth, or perturb growth on purpose? **Rob.** Sources: [`design/mechanical/README.md:294`](../design/mechanical/README.md), [`design/mechanical/literature/review.md:286`](../design/mechanical/literature/review.md)
-26. Should the at-line station be custom (about $12k) or a commercial indenter ($185k to $455k in the mechanical design; $110k to $520k in public records)? **Rob.** Sources: [`design/mechanical/README.md:302`](../design/mechanical/README.md), [`vendors/landscape.md:432`](../vendors/landscape.md), [`decisions/decisions.csv:32`](../decisions/decisions.csv)
+26. **Decided by Sterling on 2026-12-12 (DEC-524): the at-line station is the custom indenter**, loaded by the robot. The KLA G200X (M90) stays at qty 0 as a priced comparison only, not a fallback route, so section 7a's item 2 is closed. Was: custom (about $12k) or a commercial indenter ($185k to $455k in the mechanical design; $110k to $520k in public records)? Sources: [`design/mechanical/README.md:302`](../design/mechanical/README.md), [`vendors/landscape.md:432`](../vendors/landscape.md), [`decisions/decisions.csv`](../decisions/decisions.csv) (DEC-524)
 27. Do you approve the mechanical module's other proposed decisions, DEC-501 to DEC-504, DEC-506 to DEC-509, DEC-511 and DEC-512 (in-situ probe plus at-line station, a probe for near-atmospheric growth only, foil reeds measured before and after growth, the force path, tips, load cell and vendors)? **Rob and Sterling.** Sources: [`decisions/decisions.csv:31`](../decisions/decisions.csv), [`decisions/decisions.csv:42`](../decisions/decisions.csv)
 28. Do you approve side-view imaging (OPT-1) as the first in-situ channel (DEC-401), and a proof-of-concept test before committing to in-situ mass (DEC-402)? **Rob and Sterling** (DEC-402: Rob). Sources: [`decisions/decisions.csv:25`](../decisions/decisions.csv), [`decisions/decisions.csv:26`](../decisions/decisions.csv), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:35`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
-29. Mobile base or fixed arm (DEC-701), decided before the budget is set (RISK-709), and should the robot also carry samples to outside instruments such as an SEM or a Raman? The base costs about $30,000 to $60,000 more per the robotics design, and an estimated $95k to $155k more per the vendor survey. **Rob and Sterling.** Sources: [`design/robotics/README.md:240`](../design/robotics/README.md), [`vendors/landscape.md:435`](../vendors/landscape.md), [`design/robotics/README.md:251`](../design/robotics/README.md)
+29. **Decided by Sterling on 2026-12-12 (DEC-711): a mobile base**, a UR12e-1300 on a MiR250 with an auto-charging parking spot (MiR Charge 48V); the fixed arm is no longer the fallback. The robot cell built on that decision, with its consumables, collision checks and MuJoCo runs, is [`design/robotics/cell/`](../design/robotics/cell/README.md); its four sequences pass an exact collision check of every 10 ms sample and a MuJoCo run, and four agent-proposed decisions there wait for Sterling (DEC-712 to DEC-715: hub transfers, the at-line dock 250 mm back, a load shuttle under the at-line seat for IF-17, the exit door swinging out). Still open: should the robot also carry samples to outside instruments such as an SEM or a Raman? That changes the route and the battery budget. **Rob and Sterling.** Sources: [`design/robotics/README.md:251`](../design/robotics/README.md), [`decisions/decisions.csv`](../decisions/decisions.csv) (DEC-711)
 30. Do you approve the concept and the bought-versus-built split per subsystem, which carries the development case (due Wed Dec 16)? **Rob and Sterling.** Source: [`proposal/timeline.md:129`](../proposal/timeline.md)
 31. Which options close the 13 open interfaces (of 18), in particular IF-07? IF-07 is the cell's single top port, claimed by the probe, the balance and the Raman probe, and it decides whether SQ-05 and SQ-01 and SQ-02 can run in one cell. **Rob and Sterling.** Also IF-17, found by the animation: the at-line station's parked punch sits over its seat, where the robot places from above. Sources: [`docs/interfaces.md:16`](../docs/interfaces.md), [`docs/interfaces.md:120`](../docs/interfaces.md), [`docs/interfaces.md:172`](../docs/interfaces.md)
 32. Does your group already use a data format or an electronic lab notebook that runs should land in? **Rob.** Sources: [`design/autonomy.md:316`](../design/autonomy.md), [`control/data-format.md:182`](../control/data-format.md)
@@ -658,3 +659,61 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
 6. Facilities: which room has 600 cfm of exhaust to spare, plus fan status as a dry contact, sprinkler and paging paths, and where spare cylinders live. [`facility/requirements.md:112`](../facility/requirements.md), [`outreach/byu-ehs-safety-prereview.txt:48`](../outreach/byu-ehs-safety-prereview.txt)
 7. Research Development and SPO: is there still an internal MRI step, does the ten-business-day rule give January 14 or January 7 (DEC-181), and is a complex-proposal notice due Friday, December 18 (DEC-182)? [`proposal/timeline.md:154`](../proposal/timeline.md), [`proposal/timeline.md:156`](../proposal/timeline.md), [`proposal/timeline.md:158`](../proposal/timeline.md)
 8. SPO: who signs the operations and maintenance letter (awards 2214708 and 2407868), which equipment threshold applies ($10,000 or $5,000), and what are the current indirect and fringe rates? [`proposal/timeline.md:160`](../proposal/timeline.md), [`proposal/timeline.md:162`](../proposal/timeline.md), [`proposal/timeline.md:165`](../proposal/timeline.md)
+
+### Added by the proposal-strategy run (2026-12-12)
+
+- **Question 35 (managing unit):** select Materials Research first and CMMI second, with CBET as the
+  third choice (DEC-184, agent-proposed; [`proposal/strategy/divisions.md`](../proposal/strategy/divisions.md)).
+  The MRI program managers on recent awards are Krystle Wilson and Beth Masimore (Materials Research),
+  Lesley Sneed (CMMI) and Fangyu Cao (CBET). A draft note to Krystle Wilson is in `outreach/nsf/`,
+  unsent. **Rob and Sterling.**
+- **Question 7 (which test first):** Sterling decided to set up all three tests in parallel
+  (DEC-525). The plan validates all three by week 12 or 13 after the go-ahead, with the KDC101's lead
+  time on the critical path ([`proposal/strategy/setup-plan.md`](../proposal/strategy/setup-plan.md)).
+  The question now only decides which result is reported first. **Rob and Brian:** check the
+  durations, owners and pass criteria.
+- **Question 26 (commercial price):** in 11 public purchases since 2016, a commercial nanoindenter cost
+  $114,800 to $600,678 (median $295,000). A nanoindenter plus a DMA cost $235,520 to $733,978. The
+  custom at-line station's parts and shop time come to $16,810 to $19,808
+  ([`proposal/strategy/commercial-indenters.md`](../proposal/strategy/commercial-indenters.md)).
+
+### Added by the operations run (ping H, 2026-12-12)
+
+- **Forests a year:** a one-year simulation of the cell on BYU's staffed calendar gives 5,854 tested
+  forests a year (5,174 to 6,332 in 9 years of 10), in place of v3's 4,000 to 5,600. It needs a 72-pocket
+  sample hotel (DEC-960, agent-proposed: three copies of today's 24-pocket plate; the layout run places
+  it) and BYU's approval for unattended nights and weekends (RISK-953). Weeknights only: 3,856. Attended
+  hours only: 1,560 ([`operations/README.md`](../operations/README.md)).
+- **What limits it:** faults that wait overnight or over a weekend for a person, 1,140 h a year
+  (RISK-960). People work 21 h a week, all between 8 am and 5 pm on weekdays; making coupons is the
+  biggest job. A tested forest costs $12 to $24 to run, by category in `operations/out/costs.md`.
+- **For Sterling and Rob:** the spare heater (DEC-962), the MiR250's 20,000 h design life (RISK-962),
+  Type K probes above 920 °C (RISK-964), and whether the catalyst films stay in BYU's cleanroom
+  (DEC-304) or move to the substrate run's in-cell evaporator (about 190 person-hours a year less).
+- **Maintenance (DEC-965):** the model reads ping E's maintenance schedule
+  ([`tools/maintenance.csv`](../tools/maintenance.csv)), with the growth design's quartz tube swap every 50
+  runs, the viewport swap every 250 runs and the safety-chain checks. With it the proposed case gives 5,661
+  tested forests a year (4,989 to 6,110 in 9 years of 10), 24.5 person-hours a week and $13 to $25 a tested
+  forest; the numbers above are from the run before the schedule was read in. The 72-pocket hotel runs along the west bench,
+  1,330 x 334 mm (DEC-964). New for Sterling: loaner MFCs for the yearly recalibration (RISK-965; two weeks
+  without them costs about 210 forests a year).
+
+### Added by the substrate run (ping I on PR 70, 2026-12-12)
+
+- **Catalyst supply (DEC-202, agent-proposed):** no vendor sells Si with Al2O3 and a chosen Fe thickness off
+  the shelf (17 checked; all quote custom work). The cheapest bought route, self-run e-beam at a shared
+  nanofab, is about $2.80 to $4.00 a 15 mm coupon and fixes each wafer's Fe weeks ahead. The proposal: keep
+  DEC-304 (cleanroom coupons) for phase 1, and add a robot-loaded e-beam catalyst library evaporator as a
+  budget option so the loop can choose each coupon's Al2O3 and Fe thickness or lay down a wedge
+  ([`design/substrate/README.md`](../design/substrate/README.md)). Its parts are $136,724 to $181,374 (55
+  option lines, SB01 to SB56); the scenario "Science case + catalyst evaporator" in
+  [`bom/cost.md`](../bom/cost.md) puts the request at $915,109 to $1,340,418, under the $1.4M line at the
+  high end. **Sterling:** accept, change, or move it into the baseline.
+- **Coupon format (DEC-201, IF-01):** one 15 x 15 mm coupon a run (13 mm catalyst square) on the 44 x 32 x
+  1.6 mm growth carrier with the robot's V-notches, at every station. The thermal FE model gives 7.1 K across
+  the catalyst square against 39.6 K for a 20 mm coupon. **Rob:** is 15 mm acceptable (growth question 8,
+  robotics question 3)? Growth, robotics and mechanical would each re-run their models.
+- **Catalyst process questions for Rob** (eight, drafted in
+  [`outreach/substrate/rob-questions-2026-12-12.md`](../outreach/substrate/rob-questions-2026-12-12.md)):
+  which tool makes today's sputtered Al2O3, whether JIM still makes the Fe, how large the Fe spread is,
+  whether blanket coupons would do, and whether a thickness wedge is useful.

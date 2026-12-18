@@ -1,0 +1,170 @@
+{
+ "_note": "Clips v5 cuts from. `id`: the lab's own unlisted YouTube upload, fetched by fetch_clips.py (through the lab Pi's tunnel when YouTube refuses the runner). `release`: an asset of the pre-release v5-handoff-clips-2026-12-15 (child 3 on issue 84), fetched from GitHub. Clips committed on a hand-off branch are read by build_video.py at a pinned commit (`br:` sources).",
+ "lab_overview": {
+  "id": "NcJe108tX54",
+  "run": "ping F, lab layout",
+  "tag": "RENDER"
+ },
+ "kit_full": {
+  "id": "YX33mS3i3WU",
+  "run": "ping G, parts kit",
+  "tag": "RENDER"
+ },
+ "kit_marks": {
+  "id": "c7hM7PXaPX8",
+  "run": "ping G, threads and marks",
+  "tag": "RENDER"
+ },
+ "heater-stage": {
+  "id": "m5BAo7h129o",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "gas-panel": {
+  "id": "JxT8Hp-TClY",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "imaging-mounts": {
+  "id": "T_M5ktzHBHs",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "atline-indenter": {
+  "id": "HEkVQgnQnOQ",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "insitu-probe": {
+  "id": "IWeFVGq8k2Q",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "robot-fixtures": {
+  "id": "jUmavhdoDDs",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "enclosures": {
+  "id": "ZFN3FHg6gRA",
+  "run": "ping B, build animations",
+  "tag": "RENDER"
+ },
+ "harness": {
+  "id": "DQHplrCvWH8",
+  "run": "ping E, electronics",
+  "tag": "RENDER"
+ },
+ "dock_cad": {
+  "id": "Swgyo0bvYxo",
+  "run": "ping G, docking fix",
+  "tag": "RENDER"
+ },
+ "lab_S4_mujoco": {
+  "id": "KZIfSn59Rrc",
+  "run": "ping F, lab layout",
+  "tag": "SIMULATED"
+ },
+ "cht_heatup": {
+  "id": "OHe7TkZMkos",
+  "run": "ping J, coupled model",
+  "tag": "SIMULATED"
+ },
+ "chamber_v5": {
+  "id": "fE42N5_IY8g",
+  "run": "child 2 on issue 84: ping B's chamber clip re-rendered with the V-groove supports, the cooling circuit and the gate-valve order (52 steps, 254.0 s)",
+  "tag": "RENDER"
+ },
+ "v5_1m58_supports": {
+  "id": "_LMD7ZcmKVo",
+  "run": "child 2 on issue 84: chamber steps 1 to 7, 39 and 41 to 43",
+  "tag": "RENDER"
+ },
+ "v5_2m15_cooling": {
+  "id": "W5evawAcsYU",
+  "run": "child 2 on issue 84: chamber steps 23 to 26, two camera moves replaced by 0.6 s dissolves",
+  "tag": "RENDER"
+ },
+ "v5_2m21_gate": {
+  "id": "Azjds4okdg4",
+  "run": "child 2 on issue 84: chamber steps 31 to 34",
+  "tag": "RENDER"
+ },
+ "v5_4m26_site": {
+  "id": "R8Ag-6mCAMs",
+  "run": "child 2 on issue 84: the lab plan's assumed room and the site checklist",
+  "tag": "RENDER, then REAL"
+ },
+ "kit_robot_crate": {
+  "id": "RLeaGVdaUSM",
+  "release": "v5-handoff-clips-2026-12-15/robotics-robot.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER"
+ },
+ "kit_inserts": {
+  "id": "WDysWWhOxXA",
+  "release": "v5-handoff-clips-2026-12-15/kit-inserts.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER"
+ },
+ "preheater": {
+  "id": "S_SbeP9MX_o",
+  "release": "v5-handoff-clips-2026-12-15/preheater.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ },
+ "preheater_hotwall": {
+  "id": "gmJlwYDGlGQ",
+  "release": "v5-handoff-clips-2026-12-15/preheater_hotwall.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER and SIMULATED"
+ },
+ "S1_cad_zoom": {
+  "id": "zTOQF2PAaxU",
+  "release": "v5-handoff-clips-2026-12-15/S1_cad_zoom.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER"
+ },
+ "S1_mujoco_zoom": {
+  "id": "KGzggkm5WYY",
+  "release": "v5-handoff-clips-2026-12-15/S1_mujoco_zoom.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ },
+ "S2_cad_zoom": {
+  "id": "p6gw5QlqUb0",
+  "release": "v5-handoff-clips-2026-12-15/S2_cad_zoom.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER"
+ },
+ "S3_cad_zoom": {
+  "id": "ApkIm6rVs98",
+  "release": "v5-handoff-clips-2026-12-15/S3_cad_zoom.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "RENDER"
+ },
+ "FP-07": {
+  "id": "boOaenDjSWg",
+  "release": "v5-handoff-clips-2026-12-15/FP-07.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ },
+ "FP-01": {
+  "id": "OZpruFlTx6w",
+  "release": "v5-handoff-clips-2026-12-15/FP-01.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ },
+ "FP-26": {
+  "id": "at4CcjQcM9U",
+  "release": "v5-handoff-clips-2026-12-15/FP-26.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ },
+ "FP-02": {
+  "id": "yLlblYHDZOc",
+  "release": "v5-handoff-clips-2026-12-15/FP-02.mp4",
+  "run": "child 3 on issue 84",
+  "tag": "SIMULATED"
+ }
+}

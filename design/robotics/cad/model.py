@@ -436,17 +436,31 @@ def static_boxes() -> list[Box]:
         Box("gas_cabinet", (6300, 4400, 0), (6900, 5000, 2000), "#c0392b", "safety", keepout="gas"),
         # MiR Charge 48V on the east wall (cad/library/mobile-industrial-robots/mir-charge-48v): wall unit
         # 237 x 622 x 287, charging plate on the floor in front of it (the robot drives over it)
-        Box("charger", (P["room_x"] - CHG.K["depth"], CHARGER_Y - CHG.K["width"] / 2, 0),
-            (P["room_x"], CHARGER_Y + CHG.K["width"] / 2, CHG.K["height"]), "#4a4a4a", "robotics"),
+        # The plate is K["plate_y"] = 192 mm right of the unit's center (MiR's Fig. 4.1: V recess left, plate right),
+        # so the unit's center is at CHARGER_UNIT_Y, north of the docking line (PR 70, ping G; it was drawn centered)
+        Box("charger", (P["room_x"] - CHG.K["depth"], CHARGER_UNIT_Y - CHG.K["width"] / 2, 0),
+            (P["room_x"], CHARGER_UNIT_Y + CHG.K["width"] / 2, CHG.K["height"]), "#4a4a4a", "robotics"),
         Box("charging_plate", (P["room_x"] - CHG.K["plate_total"], CHARGER_Y - CHG.K["plate_w"] / 2, 0),
             (P["room_x"] - CHG.K["depth"], CHARGER_Y + CHG.K["plate_w"] / 2, CHG.K["plate_t"]), "#4a4a4a", "robotics",
             collide=False),
     ]
 
 
-CHARGER_Y = 1110.0
-# docked: the robot's front 13 mm from the wall unit's face, its charging contacts over the plate
-CHARGER_DOCK = (P["room_x"] - CHG.K["depth"] - 13.0 - P["mir_length"] / 2, CHARGER_Y, 0.0)
+CHARGER_Y = 1110.0          # the docking line: the MiR250's centerline and the charging plate's
+CHARGER_UNIT_Y = CHARGER_Y + CHG.K["plate_y"]   # the wall unit's center: the plate sits 192 mm right of it (world -y)
+
+
+def charger_dock_x() -> float:
+    """Docked MiR250 center x, as MiR defines docking: the robot drives onto the plate until the pads under its front
+    sit on the plate's contacts (MiRCharge 48V operating guide v1.3 pp. 17 to 19). The pads' center goes to the center
+    of the short (CAN) strips, the binding pair. The bumper's gap to the face (about 13 mm) follows from that; it used
+    to be the input (PR 70, ping G; design/robotics/cell/dock.py checks it against MiR's numbers)."""
+    cp = MIR.F["charge_pads"]
+    short = min(c[1] for c in CHG.K["contacts"])
+    return P["room_x"] - CHG.K["contacts_front_x"] + short / 2 - (cp["x0"] + cp["x1"]) / 2
+
+
+CHARGER_DOCK = (charger_dock_x(), CHARGER_Y, 0.0)
 CHARGER_ENTRY = (CHARGER_DOCK[0] - LANE_DX, CHARGER_DOCK[1], 0.0)
 # arm folded forward over the load deck for driving: the tower (and the arm base) is at the robot's rear, so with the
 # base joint at 0 the elbow would stand 450 mm behind the robot; at pi it is at x 354, inside the deck's 390 front edge
@@ -1308,7 +1322,7 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     static.append((pv_mesh(cars), COLORS["carrier"], 1.0))
     lid = parts_tm["hotel_lid"].copy().apply_translation((HOTEL_REF[0], HOTEL_REF[1], P["bench_h"]))
     static.append((pv_mesh(lid), "#d6eaf8", 0.45))
-    chg = parts_tm["charger"].copy().apply_transform(tf((P["room_x"], CHARGER_Y, 0), rpy(0, 0, math.pi)))
+    chg = parts_tm["charger"].copy().apply_transform(tf((P["room_x"], CHARGER_UNIT_Y, 0), rpy(0, 0, math.pi)))
     static.append((pv_mesh(chg), COLORS["charger"], 1.0))
     for m in vl_meshes(sts, parts_tm).values():
         static.append((pv_mesh(m), COLORS["vl_markers"], 1.0))

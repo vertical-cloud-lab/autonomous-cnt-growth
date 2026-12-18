@@ -1,0 +1,126 @@
+[
+ {
+  "name": "doe01",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.2,
+   "HE": 0.3,
+   "AR": 0.24975,
+   "H2": 0.24975,
+   "H2O": 0.0005
+  },
+  "sccm": 600.0,
+  "T_set_C": 850.0,
+  "T_inlet": 315.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe02",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.58,
+   "HE": 0.3,
+   "H2": 0.12
+  },
+  "sccm": 600.0,
+  "T_set_C": 850.0,
+  "T_inlet": 1000.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe03",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.2,
+   "AR": 0.4,
+   "H2": 0.4
+  },
+  "sccm": 1200.0,
+  "T_set_C": 850.0,
+  "T_inlet": 1000.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe04",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.58,
+   "H2": 0.4195,
+   "H2O": 0.0005
+  },
+  "sccm": 1200.0,
+  "T_set_C": 850.0,
+  "T_inlet": 315.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe05",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.2,
+   "H2": 0.7995,
+   "H2O": 0.0005
+  },
+  "sccm": 600.0,
+  "T_set_C": 950.0,
+  "T_inlet": 1000.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe06",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.58,
+   "AR": 0.21,
+   "H2": 0.21
+  },
+  "sccm": 600.0,
+  "T_set_C": 950.0,
+  "T_inlet": 315.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe07",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.2,
+   "HE": 0.3,
+   "H2": 0.5
+  },
+  "sccm": 1200.0,
+  "T_set_C": 950.0,
+  "T_inlet": 315.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ },
+ {
+  "name": "doe08",
+  "mesh": "coarse_bare",
+  "gas": {
+   "C2H4": 0.58,
+   "HE": 0.3,
+   "AR": 0.05975,
+   "H2": 0.05975,
+   "H2O": 0.0005
+  },
+  "sccm": 1200.0,
+  "T_set_C": 950.0,
+  "T_inlet": 1000.0,
+  "iters": 1000,
+  "writeInterval": 500,
+  "init_from": "byua_950_coarse_bare"
+ }
+]

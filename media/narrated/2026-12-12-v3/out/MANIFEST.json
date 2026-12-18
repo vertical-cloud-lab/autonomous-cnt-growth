@@ -1,0 +1,125 @@
+{
+  "generated_utc": "2026-12-12T15:26:06Z",
+  "git_commit": "814d8a31e6d35dcb9ff5a75ff927f710f07b4256",
+  "git_dirty": false,
+  "sources": [
+    "media/narrated/2026-12-12-v3/script.md",
+    "media/narrated/2026-12-12-v3/narrate.py",
+    "media/narrated/2026-12-12-v3/cards.py",
+    "media/narrated/2026-12-12-v3/build_video.py",
+    "media/narrated/2026-12-12-v3/check_narration.py",
+    "media/narrated/2026-12-12-v3/step_titles.py",
+    "media/narrated/2026-12-12-v3/fetch_clips.py"
+  ],
+  "command": "python narrate.py script.md --out work/audio; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --plan-only; python cards.py --out work/cards --timeline work/timeline.json --clips work/clips; python build_video.py --audio work/audio --cards work/cards --clips work/clips --work work --out work/video.mp4; python check_narration.py --audio work/audio --out work/narration_check.md (in media/narrated/2026-12-12-v3; uploaded MP4 sha256 b0106cbc347bfb8f6fa4e8350493c7286ec0bbd8388f3e0424861a78c2dcd39b)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0+cpu",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "cringe-filter": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "cards/feedback.png",
+      "bytes": 72449,
+      "sha256": "7d2105eb0f12e9ae46d34305e263f94a60cca6179e3f21dd3d8332e2fbd55557"
+    },
+    {
+      "path": "cards/forests_per_year.json",
+      "bytes": 514,
+      "sha256": "62d9ec2aad13407d463d3fc62a30c19b57a434f418cef35d50277b61f72fce6e"
+    },
+    {
+      "path": "cards/forests_per_year.png",
+      "bytes": 129050,
+      "sha256": "1d083ef1aec255d9e079e9ad9e31bf18e06c79cff30d2e07f07ce71828231602"
+    },
+    {
+      "path": "cards/forests_per_year_1.png",
+      "bytes": 62803,
+      "sha256": "8d26dfe9ed00f2e50bc1f0c1b2bab7fdfc9192b3b29160564d4abe5cd0521a4c"
+    },
+    {
+      "path": "cards/forests_per_year_2.png",
+      "bytes": 75150,
+      "sha256": "979c0435323e1ee805e75e31026d47b13aed90320334b722d56bb9724c06bf5b"
+    },
+    {
+      "path": "cards/forests_per_year_3.png",
+      "bytes": 85010,
+      "sha256": "f7ec46124eb962fd72edb6d5a8a51a0ad76effcaec97b2b38bb3c5c56eba40f1"
+    },
+    {
+      "path": "cards/forests_per_year_4.png",
+      "bytes": 102689,
+      "sha256": "e2ee1a9885cc0654d9708176ec631dce933dbbffc63a91f833f32b02a2370ab8"
+    },
+    {
+      "path": "cards/forests_per_year_5.png",
+      "bytes": 116561,
+      "sha256": "0e0d09264ff8a3e893d2b756c66684012f7f78ff830a7a937c7bb8e43e67e5e4"
+    },
+    {
+      "path": "cards/forests_per_year_6.png",
+      "bytes": 129050,
+      "sha256": "1d083ef1aec255d9e079e9ad9e31bf18e06c79cff30d2e07f07ce71828231602"
+    },
+    {
+      "path": "cards/q1.png",
+      "bytes": 96483,
+      "sha256": "3ec739ab77013d709719d2d7e1e86098779038ae8371226e52ca12727161d34f"
+    },
+    {
+      "path": "cards/q2.png",
+      "bytes": 98740,
+      "sha256": "00accc919ef4f7ae109ffa1f4bae7fbe27d3a3b55f9bd77f0324687265288807"
+    },
+    {
+      "path": "cards/q3.png",
+      "bytes": 313067,
+      "sha256": "947d2a192dc2db960e37995d1649431a0c941e432abf10998a514318b3240428"
+    },
+    {
+      "path": "cards/q4.png",
+      "bytes": 89645,
+      "sha256": "7e64cc23566fc486f38a4ba21280db1bc1139f93f905d5030c0d6db9fdca63b4"
+    },
+    {
+      "path": "cards/q5.png",
+      "bytes": 52477,
+      "sha256": "fbe02c69f72751549afaab7045a8ea86ff30c75dd1a3de176cf1c2b463837595"
+    },
+    {
+      "path": "cards/q6.png",
+      "bytes": 107433,
+      "sha256": "9e923653ede93cb9c499af5127c9f6350403e133a9269ea35a495e1300f40811"
+    },
+    {
+      "path": "chapters.txt",
+      "bytes": 238,
+      "sha256": "007195e11e72f1f1bac6e7b231375f7c53fabfeb2fee8f153ddab6427d75b3c0"
+    },
+    {
+      "path": "contact_sheet.jpg",
+      "bytes": 940971,
+      "sha256": "abf69362c9bd2571ae5969376165a13bd941f50cb51b8715a0126763bdb9ac1f"
+    },
+    {
+      "path": "narration_check.md",
+      "bytes": 4257,
+      "sha256": "42d252ea3772ef460745b1c96c3212d54275e37733d1cb934dedc36a39cdc37a"
+    },
+    {
+      "path": "timeline.json",
+      "bytes": 28859,
+      "sha256": "bf0e1e2df67c98fd74e2b014c14a1f3abff20f58d80f2cb6f859188879841b78"
+    }
+  ]
+}

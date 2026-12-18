@@ -78,6 +78,11 @@ cell_stand_screws
 furnace_riser
 furnace_riser_screws
 furnace_shims
+cell_locator
+cell_locator_screws
+cell_holddown
+cell_holddown_brackets
+cell_holddown_hw
 controls_hangers
 controls_hanger_screws
 controls_box
@@ -129,3 +134,7 @@ gas_spacers_hv
 gas_spacers_deck
 screws_m5x8
 screws_m5x16_deck
+water_fittings
+flow_switch
+water_hoses
+chiller

@@ -1,0 +1,176 @@
+[
+ {
+  "clip": "growth",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 4304,
+  "seconds": 172.2,
+  "edge_frames": 0,
+  "shortened": 1,
+  "lines": 125,
+  "left_out": 16,
+  "cost_md_lines": 141,
+  "subtotal": [
+   49804.04,
+   60375.53
+  ],
+  "left_out_usd": [
+   3158.0,
+   8030.0
+  ],
+  "cost_md_usd": [
+   52962.0,
+   68406.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "in-situ",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 1108,
+  "seconds": 44.3,
+  "edge_frames": 0,
+  "shortened": 0,
+  "lines": 24,
+  "left_out": 3,
+  "cost_md_lines": 27,
+  "subtotal": [
+   7508.02,
+   7579.02
+  ],
+  "left_out_usd": [
+   600.0,
+   1550.0
+  ],
+  "cost_md_usd": [
+   8108.0,
+   9129.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "mechanical",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 2253,
+  "seconds": 90.1,
+  "edge_frames": 0,
+  "shortened": 2,
+  "lines": 58,
+  "left_out": 5,
+  "cost_md_lines": 63,
+  "subtotal": [
+   19229.23,
+   20392.23
+  ],
+  "left_out_usd": [
+   3360.0,
+   11100.0
+  ],
+  "cost_md_usd": [
+   22589.0,
+   31492.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "robotics",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 1383,
+  "seconds": 55.3,
+  "edge_frames": 0,
+  "shortened": 1,
+  "lines": 30,
+  "left_out": 8,
+  "cost_md_lines": 38,
+  "subtotal": [
+   126299.55,
+   192671.93
+  ],
+  "left_out_usd": [
+   9435.0,
+   24675.0
+  ],
+  "cost_md_usd": [
+   135735.0,
+   217347.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "control-safety",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 2840,
+  "seconds": 113.6,
+  "edge_frames": 0,
+  "shortened": 0,
+  "lines": 59,
+  "left_out": 3,
+  "cost_md_lines": 62,
+  "subtotal": [
+   27143.82,
+   32955.15
+  ],
+  "left_out_usd": [
+   5040.0,
+   14120.0
+  ],
+  "cost_md_usd": [
+   32184.0,
+   47075.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "metrology",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 850,
+  "seconds": 34.0,
+  "edge_frames": 0,
+  "shortened": 0,
+  "lines": 13,
+  "left_out": 4,
+  "cost_md_lines": 17,
+  "subtotal": [
+   34431.76,
+   69506.76
+  ],
+  "left_out_usd": [
+   3750.0,
+   9100.0
+  ],
+  "cost_md_usd": [
+   38182.0,
+   78607.0
+  ],
+  "ok": true,
+  "problem": ""
+ },
+ {
+  "clip": "full",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25.0,
+  "frames": 12988,
+  "seconds": 519.5,
+  "edge_frames": 0,
+  "shortened": 0,
+  "ok": true,
+  "problem": ""
+ }
+]

@@ -1,0 +1,163 @@
+{
+ "pid": "FP-43",
+ "name": "Probe spider",
+ "mat": "304",
+ "qty": 1,
+ "stock": "304 round bar 1-1/2 in. (M29)",
+ "stock_d_mm": 38.099999999999994,
+ "length_mm": 65.0,
+ "max_d_mm": 34.7,
+ "first_end": "z min",
+ "blank": "parted from the bar",
+ "setups": [
+  {
+   "setup": "FP-43_A1",
+   "machine": "lathe",
+   "gcode": "gcode/FP-43_A1.ngc",
+   "total_min": 11.72,
+   "holding": "3-jaw chuck on the bar"
+  },
+  {
+   "setup": "FP-43_A2",
+   "machine": "lathe",
+   "gcode": "gcode/FP-43_A2.ngc",
+   "total_min": 0.91,
+   "holding": "soft jaws bored to the A1 diameter, 26 mm of grip"
+  }
+ ],
+ "ops": [
+  {
+   "setup": "FP-43_A1",
+   "label": "Face to Z0 (1.0 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 90.0,
+   "rpm": null,
+   "cut_min": 0.29,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Center drill",
+   "tool": 6,
+   "tool_name": "#3 center drill, 60 deg (6.35 mm body)",
+   "vc_m_min": null,
+   "rpm": 1580,
+   "cut_min": 0.07,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Drill 10.50 mm, 67.0 mm deep (through)",
+   "tool": 20,
+   "tool_name": "10.50 mm drill (jobber), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 450,
+   "cut_min": 1.33,
+   "rapid_min": 0.1,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Bore 29.70 x 55.0",
+   "tool": 4,
+   "tool_name": "16 mm carbide-shank boring bar, CCMT 0.4 mm nose (bores from 20 mm, 64 mm deep)",
+   "vc_m_min": 72,
+   "rpm": null,
+   "cut_min": 6.69,
+   "rapid_min": 0.14,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Rough outside to 0.4 mm over size",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 90.0,
+   "rpm": null,
+   "cut_min": 0.88,
+   "rapid_min": 0.03,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Finish outside",
+   "tool": 2,
+   "tool_name": "VNMG 331 35 deg carbide insert, 0.4 mm nose, MVJNR holder (finish profile)",
+   "vc_m_min": 103,
+   "rpm": null,
+   "cut_min": 0.9,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A1",
+   "label": "Part off at 65.5 mm (0.5 mm left for A2 to face)",
+   "tool": 3,
+   "tool_name": "3 mm grooving and parting blade, carbide insert",
+   "vc_m_min": 54,
+   "rpm": null,
+   "cut_min": 0.53,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A2",
+   "label": "Face to Z0 (0.5 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 90.0,
+   "rpm": null,
+   "cut_min": 0.18,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-43_A2",
+   "label": "Bore 14.00 x 64.8",
+   "tool": 5,
+   "tool_name": "small carbide boring bar, 0.2 mm nose (bores from 5 mm, 24 mm deep)",
+   "vc_m_min": 72,
+   "rpm": null,
+   "cut_min": 0.5,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  }
+ ],
+ "tools": {
+  "T1": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+  "T2": "VNMG 331 35 deg carbide insert, 0.4 mm nose, MVJNR holder (finish profile)",
+  "T3": "3 mm grooving and parting blade, carbide insert",
+  "T4": "16 mm carbide-shank boring bar, CCMT 0.4 mm nose (bores from 20 mm, 64 mm deep)",
+  "T5": "small carbide boring bar, 0.2 mm nose (bores from 5 mm, 24 mm deep)",
+  "T6": "#3 center drill, 60 deg (6.35 mm body)",
+  "T20": "10.50 mm drill (jobber), HSS-Co, 118 deg"
+ },
+ "threads": [],
+ "check": {
+  "gouge_outside_mm": 0.0,
+  "gouge_inside_mm": 0.0,
+  "left_outside_mm": 0.0,
+  "left_inside_mm": 0.051,
+  "left_on_ends_mm": 0.0,
+  "rapid_hits": []
+ },
+ "notes": [
+  "the 14.00 mm bore 55.1 mm in is past the small boring bar's 24 mm reach from this end",
+  "the 14.00 mm bore runs 64.9 mm in, past the small boring bar's 24 mm reach: bored to 24 mm"
+ ],
+ "cut_data": {
+  "f_r": 0.2,
+  "f_f": 0.08,
+  "b_r": 0.12,
+  "b_f": 0.06,
+  "f_p": 0.04,
+  "vc_dr": 15.0,
+  "f_dr": 0.012,
+  "vc": 90.0,
+  "doc": 0.8,
+  "rpm_max": 3000
+ }
+}

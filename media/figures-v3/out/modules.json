@@ -1,0 +1,64 @@
+{
+ "title": "The robot cell is $133k to $214k, more than half of the $246k to $368k in parts",
+ "tag": "REAL, BOM prices and estimates, bom/cost.md (2026-12-10)",
+ "size": "full",
+ "name": "modules",
+ "replaces": "PR 65 charts.py `modules`",
+ "scene": "14",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "bom/bom.csv",
+   "what": "every line with qty > 0, not dropped: qty x unit_low_usd and unit_high_usd, summed by module (bom/rollup.py's rule)"
+  },
+  {
+   "commit": "604c598",
+   "path": "bom/cost.md",
+   "what": "section 1 table, checked against the recount"
+  }
+ ],
+ "numbers": {
+  "parts_usd": {
+   "robotics": [
+    133431.0,
+    214465.0
+   ],
+   "growth": [
+    52962.0,
+    68406.0
+   ],
+   "safety": [
+    29742.0,
+    44553.0
+   ],
+   "mechanical": [
+    19787.0,
+    28550.0
+   ],
+   "in-situ": [
+    8108.0,
+    9129.0
+   ],
+   "control": [
+    2442.0,
+    2522.0
+   ]
+  },
+  "total_usd": [
+   246472.0,
+   367625.0
+  ],
+  "lines": 319,
+  "robot_share_pct": [
+   54.1,
+   58.3
+  ]
+ },
+ "notes": "bom/cost.md last changed 2026-12-10 (a9711b2) and is unchanged at main 604c598. Price basis of the high total: 48 % quote placeholders, 25 % estimates, 23 % fetched list prices, 5 % search snippets (cost.md). Dark part of each bar is the low total, light part the range up to the high total. Data: data/modules.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

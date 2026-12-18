@@ -1,0 +1,38 @@
+{
+ "title": "At 1200 sccm the gas spends 0.66 s near 750 °C; 1 s needs about 840 sccm or less",
+ "tag": "SIMULATED, CFD of the preheat tube (run 2)",
+ "size": "full",
+ "name": "preheat_residence",
+ "replaces": "PR 65 charts.py `residence`",
+ "scene": "9",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/cfd/tube/out/summary.md",
+   "what": "18-case CFD summary; rows byuA, medium mesh, chart 0.5"
+  }
+ ],
+ "numbers": {
+  "within_25K_s_750C": {
+   "200 sccm": 4.63,
+   "600 sccm": 1.48,
+   "1050 sccm": 0.78,
+   "1200 sccm": 0.66
+  },
+  "within_25K_s_1000C": {
+   "200 sccm": 3.32,
+   "600 sccm": 1.08,
+   "850 sccm": 0.74,
+   "1200 sccm": 0.49
+  },
+  "flow_for_1s_at_750C_sccm": 841,
+  "heated_zone_s_1200sccm_750C": 0.9
+ },
+ "notes": "Requirement REQ-302: at least 1 s residence at 1200 sccm (requirements.yaml on SIM). Curves join the table's points with 1/t linear in flow (plug flow), as the CFD README interpolates; no new CFD.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "745d7c6",
+ "checks": "pass"
+}

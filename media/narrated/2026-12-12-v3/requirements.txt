@@ -1,0 +1,17 @@
+# The environment that built narrated status v3 (2026-12-12), Python 3.12.16 on the GitHub runner.
+# apt: ffmpeg 8.0.1, espeak-ng 1.52.0, tesseract-ocr 5.5.0, fonts-liberation. Torch from the CPU index:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
+kokoro==0.9.4
+misaki==0.9.4
+soundfile==0.14.0
+numpy==2.5.5
+pillow==13.0.0
+matplotlib==3.11.2
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+cringe-filter==0.2.0
+google-api-python-client==2.204.1
+google-auth==2.63.5
+google-auth-oauthlib==1.5.0
+google-auth-httplib2==0.4.4
+# fetch_clips.py also needs yt-dlp (any recent release)

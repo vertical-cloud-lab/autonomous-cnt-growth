@@ -1,0 +1,310 @@
+{
+ "checks": [
+  {
+   "name": "no interference (5 configurations, every pair)",
+   "pass": true,
+   "detail": "largest overlap 0.0000 mm3"
+  },
+  {
+   "name": "moving stack clears everything fixed over the full travel",
+   "pass": true,
+   "detail": "closest 13.5 mm (nest_pins to cover at carriage -22.3 mm, Z 20 mm); limit 5.0 mm"
+  },
+  {
+   "name": "both beams clear at every measurement point",
+   "pass": true,
+   "detail": "15 points x 2 beams, 2 mm clearance radius"
+  },
+  {
+   "name": "nothing fixed in the robot's corridor at the load position",
+   "pass": true,
+   "detail": "100 x 150 x 250 mm corridor; closest fixed part 5.8 mm away"
+  },
+  {
+   "name": "stage travel covers the load position and every point",
+   "pass": true,
+   "detail": "carriage -85.8 to 7.0 mm used of -85.8 to 15.8 mm (8.8 mm spare)"
+  },
+  {
+   "name": "Z travel covers the carrier stack's height spread",
+   "pass": true,
+   "detail": "needs 9.85 to 10.15 mm of 0 to 20 mm"
+  },
+  {
+   "name": "thickness change inside the spot is below the Fe target",
+   "pass": true,
+   "detail": "0.115 nm/mm x 0.25 mm (short axis along the wedge) = 0.029 nm; target 0.05 nm"
+  },
+  {
+   "name": "enough points along the wedge",
+   "pass": true,
+   "detail": "13 wedge points at 1.0 mm plus 2 bare-ledge points; REQ-251 asks for 5"
+  },
+  {
+   "name": "time per coupon including robot place and pick",
+   "pass": true,
+   "detail": "65 s = place 15 + align 5 + 15 points 22.5 + travel 7.1 + pick 15; limit 180 s"
+  },
+  {
+   "name": "station stays on its 300 x 600 mm breadboard",
+   "pass": true,
+   "detail": "x -150 to 150 mm, y -300 to 300 mm, height 207 mm"
+  }
+ ],
+ "all_pass": true,
+ "measurement_point": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 92.5
+ },
+ "carriage_range": [
+  -85.8,
+  15.799999999999997
+ ],
+ "scan": [
+  [
+   "ledge -x",
+   7.0
+  ],
+  [
+   "wedge 1",
+   6.0
+  ],
+  [
+   "wedge 2",
+   5.0
+  ],
+  [
+   "wedge 3",
+   4.0
+  ],
+  [
+   "wedge 4",
+   3.0
+  ],
+  [
+   "wedge 5",
+   2.0
+  ],
+  [
+   "wedge 6",
+   1.0
+  ],
+  [
+   "wedge 7",
+   0.0
+  ],
+  [
+   "wedge 8",
+   -1.0
+  ],
+  [
+   "wedge 9",
+   -2.0
+  ],
+  [
+   "wedge 10",
+   -3.0
+  ],
+  [
+   "wedge 11",
+   -4.0
+  ],
+  [
+   "wedge 12",
+   -5.0
+  ],
+  [
+   "wedge 13",
+   -6.0
+  ],
+  [
+   "ledge +x",
+   -7.0
+  ]
+ ],
+ "parameters": {
+  "plate": {
+   "value": [
+    300.0,
+    600.0,
+    12.7
+   ],
+   "source": "Thorlabs MB3060/M, 600 x 300 x 12.7 mm (BOM MTR6), turned so its 600 mm runs along the plane of incidence: the FS-8 arms span about 400 mm (its ex-situ base is 180 x 400 mm)"
+  },
+  "xs_len": {
+   "value": 230.0,
+   "source": "estimate: X-LSM100A body (101.6 mm travel plus motor and end blocks)"
+  },
+  "xs_w": {
+   "value": 35.0,
+   "source": "estimate: X-LSM body width"
+  },
+  "xs_h": {
+   "value": 21.4,
+   "source": "LSM family profile, Edmund X-LSM100A listing (mechanical BOM M93 note)"
+  },
+  "xs_travel": {
+   "value": 101.6,
+   "source": "Zaber X-LSM100A specification page, read 2026-12-12"
+  },
+  "xs_x0": {
+   "value": -35.0,
+   "source": "agent-proposed: stage body center, so the body ends at the plate edge and the far end of travel passes the window under the spot"
+  },
+  "carriage": {
+   "value": [
+    50.0,
+    35.0
+   ],
+   "source": "estimate: X-LSM carriage top"
+  },
+  "adapter_t": {
+   "value": 6.0,
+   "source": "agent-proposed: 6061 adapter plate, X carriage to Z stage"
+  },
+  "zs": {
+   "value": [
+    60.0,
+    60.0,
+    45.0
+   ],
+   "source": "estimate: X-VSR20A body at the bottom of its travel"
+  },
+  "zs_travel": {
+   "value": 20.0,
+   "source": "Zaber X-VSR20A specification page, read 2026-12-12"
+  },
+  "z_nominal": {
+   "value": 10.0,
+   "source": "agent-proposed: middle of the Z travel at the nominal carrier stack"
+  },
+  "stack_tol": {
+   "value": 0.15,
+   "source": "agent-proposed: quartz plate +/-0.1 mm plus coupon +/-0.025 mm plus nest, rounded up"
+  },
+  "nest": {
+   "value": [
+    64.0,
+    48.0,
+    8.0
+   ],
+   "source": "agent-proposed: 6061 nest plate under a 44 x 32 mm carrier, 10 mm a side for pins and fingers"
+  },
+  "pin": {
+   "value": [
+    3.0,
+    2.0
+   ],
+   "source": "agent-proposed: locating pin diameter and height above the nest top (carrier is 1.6 mm)"
+  },
+  "carrier": {
+   "value": [
+    44.0,
+    32.0,
+    1.6
+   ],
+   "source": "growth carrier, design/growth/cad/model.py carrier_wx, carrier_wy, carrier_t (IF-01 open)"
+  },
+  "coupon": {
+   "value": [
+    15.0,
+    0.5
+   ],
+   "source": "design/substrate/cad/model.py: coupon 15 mm, 0.5 mm Si"
+  },
+  "window": {
+   "value": 13.0,
+   "source": "design/substrate/cad/model.py: 13.0 mm catalyst window, 1.0 mm bare ledge"
+  },
+  "aoi": {
+   "value": 65.0,
+   "source": "Film Sense FS-8 ex-situ: 65 deg angle of incidence (metrology/research/optical.md)"
+  },
+  "wd": {
+   "value": 70.0,
+   "source": "estimate: head face to the measurement point (ask Film Sense, quote question 2)"
+  },
+  "head": {
+   "value": [
+    45.0,
+    110.0
+   ],
+   "source": "estimate: head body diameter and length"
+  },
+  "beam_r": {
+   "value": 2.0,
+   "source": "agent-proposed: clearance radius around the beam axis"
+  },
+  "spot": {
+   "value": [
+    0.25,
+    0.55
+   ],
+   "source": "Film Sense focused option: 0.25 x 0.55 mm"
+  },
+  "wedge_slope": {
+   "value": 0.115,
+   "source": "nm per mm: a 0.5 to 2 nm Fe wedge across the 13 mm window (metrology/analysis)"
+  },
+  "fe_target": {
+   "value": 0.05,
+   "source": "REQ-251: Fe to 0.05 nm (1 sigma)"
+  },
+  "points_min": {
+   "value": 5,
+   "source": "REQ-251: at least 5 points along a wedge"
+  },
+  "pitch": {
+   "value": 1.0,
+   "source": "agent-proposed: point spacing along the wedge, mm"
+  },
+  "post": {
+   "value": [
+    30.0,
+    30.0
+   ],
+   "source": "agent-proposed: 6061 head posts, x by y"
+  },
+  "cover_t": {
+   "value": 2.0,
+   "source": "agent-proposed: black ABS cover wall"
+  },
+  "corridor": {
+   "value": [
+    100.0,
+    150.0,
+    250.0
+   ],
+   "source": "estimate: Hand-E and wrist envelope above the load position, x by y by z, until the cell model checks it"
+  },
+  "min_clear": {
+   "value": 5.0,
+   "source": "agent-proposed: moving stack against anything fixed"
+  },
+  "t_point": {
+   "value": 1.0,
+   "source": "Film Sense: about 1 s per point"
+  },
+  "t_move": {
+   "value": 0.5,
+   "source": "agent-proposed: 1 mm step and settle on the X-LSM100A (26 mm/s maximum)"
+  },
+  "t_align": {
+   "value": 5.0,
+   "source": "agent-proposed: height set from the FS-8's alignment reading"
+  },
+  "xs_speed": {
+   "value": 26.0,
+   "source": "Zaber X-LSM100A: 26 mm/s maximum"
+  },
+  "t_robot": {
+   "value": 15.0,
+   "source": "estimate: one robot place or pick at a docked station (the cell's S2 sequence moves a carrier in 136 s with drives)"
+  },
+  "t_limit": {
+   "value": 180.0,
+   "source": "REQ-251: 3 minutes per coupon including robot handling"
+  }
+ }
+}

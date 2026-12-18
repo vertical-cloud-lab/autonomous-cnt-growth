@@ -1,0 +1,18 @@
+[
+ {
+  "clip_key": "kit_robot_crate",
+  "t0": 0.0,
+  "t1": 7.0,
+  "rc": 0,
+  "summary": "175 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 27}",
+  "events": []
+ },
+ {
+  "clip_key": "kit_robot_crate",
+  "t0": 10.6,
+  "t1": 17.8,
+  "rc": 0,
+  "summary": "180 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {2: 1, 5: 1, 11: 1}",
+  "events": []
+ }
+]

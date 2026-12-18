@@ -228,6 +228,27 @@ reconstruction:
   - 1.393
   source: S1 front view; proud height guessed
   confidence: high (outline), low (height)
+- feature: 'Alicat Scientific mark printed on the face plate, drawn only with build(markings=True): red ALICAT wordmark
+    with its swept block (12 traced pieces) over the logo key, white underline and SCIENTIFIC (cap 1.85) below;
+    ink 0.02 proud of the logo key (parts() ''logo (red print)'' #e2231a and ''logo (white print)'' #f2f2f2)'
+  value_mm:
+    red_bottom_left_xz:
+    - 39.64
+    - 33.04
+    red_extent:
+    - 42.89
+    - 9.58
+    underline_x:
+    - 39.2
+    - 63.4
+    scientific_x:
+    - 64.8
+    - 79.35
+    scientific_z0: 30.6
+  source: S7 (nearly frontal) rectified onto the face plate by a homography from the six keys' corners (rms 0.13
+    mm, max 0.37); the red outline traced at 0.025 mm and simplified to 0.035 mm (../standards/logos.py alicat());
+    S5, Alicat's current image, shows the same mark; SCIENTIFIC set in Liberation Sans, fitted to the photo's width
+  confidence: high (presence, colors, position +-0.3), medium (outline +-0.15; SCIENTIFIC's letter shapes)
 - feature: top cap seam (rounded rectangle r 0.45)
   value_mm:
   - 32.46
@@ -1054,7 +1075,8 @@ fidelity:
         - - 59.305
           - 15.73
           - 105.3
-not_faithful: Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed
-  logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; valve
-  can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can.
+not_faithful: Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; the
+  printed logo only with build(markings=True); the back label and display content left out; display recess, logo-key
+  height and DB-9 orientation guessed; valve can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN)
+  shows a taller can.
 render: 'render.png: python ../_render.py still render.png --label "Alicat MC-1SLPM-D-DB9M (reconstruction)"'

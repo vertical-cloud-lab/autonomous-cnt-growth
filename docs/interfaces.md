@@ -33,11 +33,11 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing, plus 4 from the simulation wave | control |
 | IF-11b | In-situ height stream in the run record | pass | |
 | IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation; the simulation wave's cross-check found six volumes in the records, two of which should move (PR 42) | safety, control |
-| IF-13 | Cooling water for the cell | **open**: sized by the simulation wave (up to about 220 W with the stage's convection; about 250 W at 20 C, or 0.5 to 1 L/min of process water), no chiller in any BOM (not scripted) | growth and facility |
+| IF-13 | Cooling water for the cell | **proposed** (agent, issue 84): chiller G57 on the floor beside the growth enclosure, one continuous coil G50, flow switch G51 into `cooling_ok` (F22); building water stays the Facilities alternative (checked by `design/growth/analysis/cooling.py` and `groups/water.py`); the simulation wave sized the load at up to about 220 W with the stage's convection (PR 42) | growth and facility |
 | IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open**: the O2 mix makes CO with ethylene present (PR 42) | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
-| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
+| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat; fix proposed and checked in the robot cell (DEC-714: load shuttle), not yet in the mechanical model | mechanical with robotics |
 | IF-18 | Loading the at-line nanoindenter (KLA G200X) | **open** (not scripted): tray slides out horizontally, manual lid and lock, no API | mechanical with robotics |
 | IF-19 | The furnace lid's sweep | **open** (not scripted): 573.9 mm high during the swing; 442.7 to 500.5 mm deep at rest, up to 110.5 mm behind the base | robotics with growth |
 | IF-21 | Robot loading and gas at the NETZSCH TMA (option M92) | **open** (not scripted): hoist motorized, swivel by hand, 33 deg loading corridor | mechanical with robotics and safety |
@@ -108,6 +108,15 @@ kinematic adapter that takes the same carrier, and in-situ sets its substrate ro
 even the drawn 21.3 mm element field of the 1 in. button heater, and a unit like the 2000-style one would leave
 18.3 mm. The hot-zone and uniformity assumptions behind the coupon size have to allow for cooler corners, or
 the coupon shrinks to about 15 x 15 mm (21.2 mm across; agent-proposed).
+
+**Substrate run (ping I, PR 70; DEC-201, agent-proposed):** the thermal FE model, rerun with the coupon resized,
+gives 7.1 K across a 15 mm coupon's 13 mm catalyst square and 39.6 K across a 20 mm coupon's 18 mm square
+(quartz carrier, heater at 950 C, medium mesh). Proposed format: one 15 x 15 x 0.5 mm coupon a run in a 15.6 mm
+pocket 0.3 mm deep, centered on the 44 x 32 x 1.6 mm growth carrier with the robot's two 90 degree V-notches
+(3 mm deep, centered on the 44 mm sides); the at-line seat takes the same carrier (3 pads, 3 edge pins, a spring
+pusher, on an XY stage); REQ-402's three substrates become three 4 mm stripes or a wedge on the one coupon. The
+catalyst evaporator's deposition carriers share the outline and notches
+([`design/substrate/README.md`](../design/substrate/README.md) section 6).
 
 ### IF-02 and IF-03 Transfer into the cell, and its height
 
@@ -226,11 +235,27 @@ right for its own use if labeled, except two, which should move to the cell's 2.
 
 Source: [`simulation/integration/xcheck-thermal-flow-power/`](../simulation/integration/xcheck-thermal-flow-power/README.md), item 7 and table F.
 
-### IF-13 Cooling water (not scripted)
+### IF-13 Cooling water (proposed, issue 84)
 
-The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips on `cooling_ok`, but
-no BOM has a chiller and the facility file assumed one came with "the growth task's furnace package".
-**Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
+The cell is water-cooled and the safety matrix trips the heater on `cooling_ok`. Sterling's note on the v4 video
+(2:15) was that the coil was not connected to anything; the growth model now draws the whole circuit
+(`design/growth/cad/groups/water.py`, sized in `design/growth/analysis/cooling.py`):
+
+- **Coil (G50):** one 1/4 in. soft copper tube, 3.56 m, up through the deck behind the cross, two turns on each side
+  arm (inlet arm first, next to the quartz tube's O-ring coupling, RISK-312), two and a half on the top arm, back down
+  through the deck.
+- **Chiller (G57):** Laird NRC400, 400 W at 20 C, on the floor beside the growth enclosure (its air needs 0.4 m clear
+  front and back and 0.25 m at the sides, manual fig. 6; the lab plan's gap beside the hood leaves 201 mm a side, an open
+  item); its pump gives 1 L/min at 0.88 bar against a
+  circuit drop of 0.22 to 0.33 bar. Design load 235 W at 950 C (coupled heat-flow model, scaled); the S5 hand bound
+  (628 W) would only run the loop warmer. Change trigger: POC-302 measures more than 300 W into the water.
+- **Flow switch (G51):** Gems FS-380, 0.15 gpm (0.57 L/min), on the return under the deck, into the safety
+  controller as `cooling_ok` (IO-32); fault F22 COOLING_LOST in `control/faults.csv`, tested in
+  `control/tests/test_faults.py`.
+- **Facility:** one 120 V circuit for the chiller and about 0.4 kW of heat into the room, or building process water
+  instead (`design/lab-layout/site-requirements.md`).
+
+**Owner:** growth (agent-proposed; Rob and Sterling confirm the chiller against building water).
 
 **Sized by the simulation wave (PR 42; simulation, two independent models):**
 
@@ -280,6 +305,16 @@ z-stage's travel sets how far); (b) a side-entry place: the robot slides the car
 under the parked punch, which needs finger clearance at the seat; (c) a hand-off pad beside the
 station and a short move by the station's own stage. The carrier format (IF-01) decides the seat.
 **Owner:** mechanical, with robotics re-planning the place.
+
+**Proposed fix, checked in the robot cell (PR 70, DEC-714, DEC-713; agent-proposed, not accepted):** option (c)
+with the seat itself moving: the specimen seat rides a Zaber X-LSM150A (152.4 mm travel) between the test
+position under the punch (y = 470 mm) and a load position 130 mm toward the robot (y = 600 mm). The station
+moves 130 mm along -y, its base plate grows to 600 x 450 mm, and the seat's top stays at 956.0 mm. The robot
+docks 250 mm farther from the enclosure's front than before, so its upper arm cannot reach the front's posts.
+[`design/robotics/cell/`](../design/robotics/cell/README.md) checks the place exactly (python-fcl, 1.5 mm, every
+sample) and in MuJoCo; planting the fault (no shuttle) makes that check fail. IF-17 stays open until the
+mechanical model adopts the shuttle: `check_interfaces.py` still checks the mechanical model's `transfer`
+configuration, which has the seat under the punch.
 
 ### IF-18 Loading the at-line nanoindenter (not scripted)
 

@@ -1,0 +1,192 @@
+{
+ "pid": "FP-03",
+ "name": "Stem clamp half, +x",
+ "clip": "/tmp/cnt-fab/machining/FP-03.mp4",
+ "frames": 1051,
+ "seconds": 42.04,
+ "fps": 25,
+ "time_lapse": 80.0,
+ "machine_min": 22.36,
+ "voxel_mm": 0.2,
+ "grid": [
+  130,
+  137,
+  73
+ ],
+ "ops": [
+  {
+   "setup": "FP-03_A",
+   "op": "Face top 8.00 to z 7.00",
+   "tool": 3,
+   "machine_s": 49.1,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_A",
+   "op": "Outside, adaptive, z 7.00 to 0.00",
+   "tool": 3,
+   "machine_s": 746.2,
+   "frames": 233,
+   "shown_s": 9.32
+  },
+  {
+   "setup": "FP-03_A",
+   "op": "Drill \u00d82.95 at 3.5 5.5, z 7.00 to 2.16",
+   "tool": 20,
+   "machine_s": 3.6,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_A",
+   "op": "Drill \u00d82.95 at 17.5 5.5, z 7.00 to -1.38",
+   "tool": 20,
+   "machine_s": 5.5,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_B",
+   "op": "Face top 4.70 to z 0.00",
+   "tool": 3,
+   "machine_s": 188.0,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_B",
+   "op": "Step floor at z -3.04 from 0.00, 5 x 5 mm",
+   "tool": 4,
+   "machine_s": 60.0,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_C",
+   "op": "Face top 16.70 to z 8.00",
+   "tool": 3,
+   "machine_s": 141.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_C",
+   "op": "Drill \u00d86.40 at 10.5 -7.0, z 8.00 to -2.42",
+   "tool": 21,
+   "machine_s": 3.1,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_D",
+   "op": "Face top 8.70 to z 0.00",
+   "tool": 3,
+   "machine_s": 141.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-03_D",
+   "op": "Drill \u00d82.85 for 6-32 tap at -17.0 -3.0, z 0.00 to -4.36",
+   "tool": 22,
+   "machine_s": 3.6,
+   "frames": 62,
+   "shown_s": 2.48
+  }
+ ],
+ "captions": [
+  {
+   "caption": "Setup A: face the top, 1.0 mm off, T3 1/4 in. 3-flute carbide end mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 0.0
+  },
+  {
+   "caption": "Setup A: outline, T3 1/4 in. 3-flute carbide end mill",
+   "frames": 233,
+   "seconds": 9.32,
+   "start_s": 2.48
+  },
+  {
+   "caption": "Setup A: drill \u00d82.95, T20 2.95 mm drill",
+   "frames": 124,
+   "seconds": 4.96,
+   "start_s": 11.8
+  },
+  {
+   "caption": "Setup B: turned over, bottom face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 16.76
+  },
+  {
+   "caption": "Setup B: face the top, 4.7 mm off, T3 1/4 in. 3-flute carbide end mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 19.36
+  },
+  {
+   "caption": "Setup B: step floor at z -3.04 from 0.00, T4 1/8 in. 2-flute carbide end mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 21.84
+  },
+  {
+   "caption": "Setup C: on its side, +Y face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 24.32
+  },
+  {
+   "caption": "Setup C: face the top, 8.7 mm off, T3 1/4 in. 3-flute carbide end mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 26.92
+  },
+  {
+   "caption": "Setup C: drill \u00d86.40, T21 6.40 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 29.4
+  },
+  {
+   "caption": "Setup D: on its side, -Y face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 31.88
+  },
+  {
+   "caption": "Setup D: face the top, 8.7 mm off, T3 1/4 in. 3-flute carbide end mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 34.48
+  },
+  {
+   "caption": "Setup D: drill \u00d82.85 for 6-32 tap, T22 2.85 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 36.96
+  },
+  {
+   "caption": "Done: 4 setups, 22.4 min of machine time",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 39.44
+  }
+ ],
+ "min_caption_s": 2.5,
+ "short_captions": [],
+ "render_s": 1859.3,
+ "quick": false,
+ "setup_ends": [
+  417,
+  418,
+  606,
+  607,
+  795,
+  796,
+  984,
+  985
+ ]
+}

@@ -1,0 +1,3 @@
+build/
+# clips are on YouTube (README); MP4s stay out of the tree, contact sheets and stills are committed
+out/clips/*.mp4

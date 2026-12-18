@@ -1,0 +1,34 @@
+{
+ "title": "A typical week: the cell grows 115 forests; people work 23 h, all between 8 am and 5 pm",
+ "tag": "SIMULATED week, operations model, 72-pocket hotel",
+ "size": "full",
+ "name": "typical_week",
+ "sources": [
+  {
+   "path": "operations/out/year_states_design.csv",
+   "what": "cell states, one simulated year"
+  },
+  {
+   "path": "operations/out/year_people_design.csv",
+   "what": "people's tasks"
+  },
+  {
+   "path": "operations/out/year_hotel_design.csv",
+   "what": "fresh coupons in the hotel"
+  }
+ ],
+ "numbers": {
+  "week_starting": "2028-03-20",
+  "runs": 115,
+  "person_hours": 22.6,
+  "growth_hours": 130.9,
+  "all_in_staffed_hours": true
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "d434f52",
+ "checks": "pass"
+}

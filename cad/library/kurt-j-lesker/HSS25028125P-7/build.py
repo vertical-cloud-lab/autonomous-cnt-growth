@@ -18,7 +18,9 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "standards"))
 import libcad  # noqa: E402
+import threads as TH  # noqa: E402
 
 _s = importlib.util.spec_from_file_location("lesker_cf", HERE.parent / "_cf.py")
 CF = importlib.util.module_from_spec(_s)
@@ -47,10 +49,38 @@ def engagement(engage: float) -> dict:
                 to_thread_end=round(FULL_THREAD - engage, 3), ok=MIN_ENGAGE <= engage <= FULL_THREAD)
 
 
-def reconstruction(engage: float = 9.0, grip: float = 12.7) -> cq.Workplane:
-    """One stud screwed `engage` mm into the tapped flange, through a `grip` mm flange, washer and nut."""
-    stud = CF.set_screw(THREAD, LEN).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, LEN - engage))
-    parts = [stud, CF.washer(THREAD, grip), CF.hex_nut(THREAD, grip + WASHER_T)]
+# Threads (cad/library/standards/THREADS.md). threads=True: the real 1/4-28 UNF right-hand thread on the set screw, ASME
+# B1.1 basic profile (crest flat P/8 at the major diameter, root flat P/4 at the basic minor), over its whole length (a
+# set screw is threaded end to end), running out through the 45 degree end chamfers; the nut gets the mating internal
+# thread (the basic internal profile, bore filled to the basic minor) on the same helix, wherever it sits. Lesker has
+# no model of this part, so nothing fixes the phase: the crest's middle crosses the screw's local +X at z = 0 of the
+# screw (its socket end) before it is turned into the part frame.
+THREAD_FORM = TH.unified_basic(0.25, 28)
+NUT_FORM = TH.unified_basic(0.25, 28, external=False)
+PHASE = 0.0
+
+
+def _place(shape, engage: float):
+    """From the screw's own frame (socket end at z = 0, cup toward +z) to the part frame, as reconstruction() turns it."""
+    return shape.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, LEN - engage))
+
+
+def reconstruction(engage: float = 9.0, grip: float = 12.7, threads: bool = False) -> cq.Workplane:
+    """One stud screwed `engage` mm into the tapped flange, through a `grip` mm flange, washer and nut. threads: see
+    THREAD_FORM above (the default draws the stud at the major diameter and the nut bored to it)."""
+    screw = CF.set_screw(THREAD, LEN)
+    if threads:
+        screw = TH.cut(screw, TH.external_cutter(THREAD_FORM, 0.0, LEN, PHASE, "right", limit=False))
+    stud = screw.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, LEN - engage))
+    z_nut = grip + WASHER_T
+    nut = CF.hex_nut(THREAD, z_nut)
+    if threads:
+        nut = nut.union(cq.Workplane("XY").newObject([TH.annulus(NUT_FORM.minor / 2, NUT_FORM.major / 2 + 0.05, z_nut,
+                                                                 z_nut + NUT_H)]))
+        zl0 = round(LEN - engage - (z_nut + NUT_H), 6)          # the nut's span in the screw's own frame
+        cutter = TH.internal_cutter(NUT_FORM, zl0 - 1.0, round(zl0 + NUT_H + 1.0, 6), PHASE, "right")
+        nut = TH.cut(nut, _place(cutter, engage))
+    parts = [stud, CF.washer(THREAD, grip), nut]
     return CF._wp([p.val() for p in parts])
 
 

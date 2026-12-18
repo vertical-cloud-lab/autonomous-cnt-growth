@@ -1,0 +1,13 @@
+{
+ "video": "preheater.mp4",
+ "fps": 25.0,
+ "frames": 260,
+ "moving": 15,
+ "holds": {
+  "1": 15
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}

@@ -1,0 +1,130 @@
+{
+ "pid": "FP-02",
+ "name": "Stage plate",
+ "clip": "/tmp/cnt-fab/machining/FP-02.mp4",
+ "frames": 920,
+ "seconds": 36.8,
+ "fps": 25,
+ "time_lapse": 20.0,
+ "machine_min": 5.2,
+ "voxel_mm": 0.2,
+ "grid": [
+  330,
+  330,
+  25
+ ],
+ "ops": [
+  {
+   "setup": "FP-02_A",
+   "op": "Outside, adaptive, z 3.05 to -0.30",
+   "tool": 2,
+   "machine_s": 287.5,
+   "frames": 359,
+   "shown_s": 14.36
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d87.00 at 27.0 27.0, z 3.05 to -2.60",
+   "tool": 20,
+   "machine_s": 2.0,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.20 at 17.4 23.1, z 3.05 to -1.46",
+   "tool": 21,
+   "machine_s": 3.2,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.20 at 36.6 23.1, z 3.05 to -1.46",
+   "tool": 21,
+   "machine_s": 3.2,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.17 at 10.7 10.7, z 3.05 to -1.45",
+   "tool": 22,
+   "machine_s": 3.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.17 at 23.0 20.5, z 3.05 to -1.45",
+   "tool": 22,
+   "machine_s": 3.2,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.17 at 43.3 10.7, z 3.05 to -1.45",
+   "tool": 22,
+   "machine_s": 3.3,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.17 at 31.0 20.5, z 3.05 to -1.45",
+   "tool": 22,
+   "machine_s": 3.2,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-02_A",
+   "op": "Drill \u00d83.17 at 27.0 50.0, z 3.05 to -1.45",
+   "tool": 22,
+   "machine_s": 3.3,
+   "frames": 62,
+   "shown_s": 2.48
+  }
+ ],
+ "captions": [
+  {
+   "caption": "Setup A: outline, T2 1/2 in. 3-flute carbide end mill",
+   "frames": 359,
+   "seconds": 14.36,
+   "start_s": 0.0
+  },
+  {
+   "caption": "Setup A: drill \u00d87.00, T20 7.00 mm drill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 14.36
+  },
+  {
+   "caption": "Setup A: drill \u00d83.20, T21 3.20 mm drill",
+   "frames": 124,
+   "seconds": 4.96,
+   "start_s": 16.84
+  },
+  {
+   "caption": "Setup A: drill \u00d83.17, T22 3.17 mm drill",
+   "frames": 310,
+   "seconds": 12.4,
+   "start_s": 21.8
+  },
+  {
+   "caption": "Done: 1 setup, 5.2 min of machine time",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 34.2
+  }
+ ],
+ "min_caption_s": 2.5,
+ "short_captions": [],
+ "render_s": 1114.8,
+ "quick": false,
+ "setup_ends": [
+  853,
+  854
+ ]
+}

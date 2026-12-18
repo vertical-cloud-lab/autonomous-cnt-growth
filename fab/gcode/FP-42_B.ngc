@@ -1,0 +1,36 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 23:16:27.254077)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC2_Job_FP_42_B)
+(machine units: mm/min)
+(TC2_Job_FP_42_B) 
+M5
+M6 T2 
+G43 H2 
+M3 S7600 
+(finish operation: TC2_Job_FP_42_B)
+(begin operation: Face top 6.00 to z 0.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 6.00 to z 0.00) 
+G0 Z11.000 
+G0 X25.150 Y-4.825 
+G0 Z9.000 
+G1 X25.150 Y-4.825 Z0.000 F868.680 
+G1 X25.150 Y-11.175 Z0.000 F1737.360 
+G1 X4.850 Y-11.175 Z0.000 F1737.360 
+G1 X4.850 Y-4.825 Z0.000 F1737.360 
+G1 X25.150 Y-4.825 Z0.000 F1737.360 
+G0 Z11.000 
+G0 Z11.000 
+(finish operation: Face top 6.00 to z 0.00)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

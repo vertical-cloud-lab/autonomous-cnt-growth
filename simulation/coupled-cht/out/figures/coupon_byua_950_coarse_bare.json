@@ -1,0 +1,40 @@
+{
+ "title": "The coupon's middle 8 mm stays within 5 K; its corners run 60 K below the center",
+ "tag": "SIMULATED, 3D heat and gas flow model (OpenFOAM CHT)",
+ "size": "full",
+ "name": "coupon_byua_950_coarse_bare",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_coarse_bare.json",
+   "what": "coupon field summary"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_coarse_bare_coupon.npz",
+   "what": "map"
+  }
+ ],
+ "numbers": {
+  "center_C": 778.6,
+  "min_C": 719.8,
+  "max_C": 779.5,
+  "range_K": 59.7,
+  "square_pm5K_mm": 8.0,
+  "circle_pm5K_mm": 12.0,
+  "square_pm10K_mm": 12.0,
+  "circle_pm10K_mm": 18.0,
+  "square_pm20K_mm": 15.0,
+  "circle_pm20K_mm": 19.0,
+  "heater_W": 130.18
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "d6f2d93",
+ "checks": "pass"
+}

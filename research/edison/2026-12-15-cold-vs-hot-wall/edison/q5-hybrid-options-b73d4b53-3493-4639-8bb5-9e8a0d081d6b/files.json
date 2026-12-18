@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32437432,
+      "data_storage_id": "c9aeec20-08ef-46d8-91e9-9bbb1848d99c",
+      "operation": "create",
+      "actor_id": "b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:34:52.474118Z",
+      "data_storage": {
+        "name": "pqa:docs:b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "1730ab271433",
+        "parent_id": null,
+        "dataset_id": "fe0d78a5-3860-4c27-859d-dc4bd9bfdcf6",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "c9aeec20-08ef-46d8-91e9-9bbb1848d99c",
+        "path": "1730ab271433",
+        "created_at": "2026-12-15T04:34:52.359191Z",
+        "modified_at": "2026-12-15T04:34:56.012928Z",
+        "tags": null,
+        "file_path": "/tmp/tmp2_j3t4lk.pkl",
+        "metadata": {
+          "size": 108713237
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32437424,
+      "data_storage_id": "f03d8831-e9c5-40f7-a9e3-9ab6e5446383",
+      "operation": "create",
+      "actor_id": "b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:34:01.173190Z",
+      "data_storage": {
+        "name": "CNT Reactor Evidence Comparison",
+        "description": "Comparison of directly evidenced hot-wall, moving-furnace, lamp-heated, and cold-wall CNT growth systems. It separates measured performance from unreported temperature-uniformity, fouling, and complete-cycle data.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "c8510a5fa505",
+        "parent_id": null,
+        "dataset_id": "b06969a4-5002-462e-a48a-5db2ea01319e",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "f03d8831-e9c5-40f7-a9e3-9ab6e5446383",
+        "path": "c8510a5fa505",
+        "created_at": "2026-12-15T04:34:01.098144Z",
+        "modified_at": "2026-12-15T04:34:01.098144Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "b73d4b53-3493-4639-8bb5-9e8a0d081d6b",
+          "artifact_id": "80f32a58-048e-484d-a76b-60859c31e7f5",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "CNT Reactor Evidence Comparison",
+          "artifact_caption": "Comparison of directly evidenced hot-wall, moving-furnace, lamp-heated, and cold-wall CNT growth systems. It separates measured performance from unreported temperature-uniformity, fouling, and complete-cycle data."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

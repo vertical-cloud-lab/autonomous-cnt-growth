@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `d873f3f` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before the
 | hw_top | stainless 304 | 93.4 | 747 | G63; G64; G65; G66; G110 | 9 |
 | hw_ports | stainless 304 | 70.4 | 563 | G63; G64 | 10 |
 | hw_gate | stainless 304 | 35.2 | 282 | G63; G64 | 13 |
-| cooling_coil | copper | 69.5 | 623 | G50 | 11 |
+| cooling_coil | copper | 112.8 | 1010 | G50 | 11 |
 | heater_body | alumina | 3.9 | not modeled | G11 | 6 |
 | heater_element | Pt/Rh | 0.0 | not modeled | G11 | 6 |
 | heater_leads | Pt/Rh (assumed) | 0.1 | not modeled | G11 | 6 |
@@ -74,16 +74,21 @@ Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before the
 | frame_top | aluminum 6061 | 1952.0 | 5270 | G70 | 3 |
 | shelf | aluminum 6061 | 5560.1 | 15012 | G72 | 1 |
 | shelf_screws | stainless 18-8 | 11.4 | not modeled | G70e | 1 |
-| deck | aluminum 6061 | 10921.7 | 29489 | G71 | 3 |
+| deck | aluminum 6061 | 10916.8 | 29475 | G71 | 3 |
 | deck_screws | stainless 18-8 | 20.8 | not modeled | G70f | 3 |
 | gas_panel_posts | aluminum 6061 | 376.9 | 1018 | G70 | 4 |
 | gas_panel | aluminum 6061 | 2798.1 | 7555 | G73 | 4 |
 | gas_panel_screws | stainless 18-8 | 4.7 | not modeled | G70e | 4 |
-| cell_stand | aluminum 6061 | 2581.9 | 6971 | G60 | 5 |
+| cell_stand | aluminum 6061 | 2512.2 | 6783 | G60 | 5 |
 | cell_stand_screws | stainless 18-8 | 7.1 | not modeled | G60a | 5 |
 | furnace_riser | aluminum 6061 | 1619.8 | 4373 | G61 | 5 |
 | furnace_riser_screws | stainless 18-8 | 3.0 | not modeled | G70i | 5 |
 | furnace_shims | aluminum 6061 | 15.4 | 42 | G61a | 5 |
+| cell_locator | aluminum 6061 | 558.3 | 1507 | G60c | 5 |
+| cell_locator_screws | stainless 304 | 21.6 | 173 | G60d; G60b | 7 |
+| cell_holddown | aluminum 6061 | 48.3 | 130 | G60e | 15 |
+| cell_holddown_brackets | aluminum 6061 | 25.3 | 68 | G60f | 15 |
+| cell_holddown_hw | stainless 304 | 19.9 | 159 | G60g; G60h; G60i; G60j | 15 |
 | controls_hangers | aluminum 6061 | 430.8 | 1163 | G70b | 3 |
 | controls_hanger_screws | stainless 18-8 | 3.5 | not modeled | G70h | 3 |
 | controls_box | steel, ANSI 61 gray | 1094.6 | not modeled | G80 | 3 |
@@ -135,10 +140,14 @@ Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before the
 | gas_spacers_deck | aluminum 6061 | 13.4 | 36 | G93b | 17 |
 | screws_m5x8 | 18-8 SS | 1.6 | not modeled | G59 | 17 |
 | screws_m5x16_deck | 18-8 SS | 1.0 | not modeled | G58 | 17 |
+| water_fittings | brass | 19.1 | 163 | G50a; G50d | 11 |
+| flow_switch | brass | 50.5 | 429 | G51 | 11 |
+| water_hoses | PVC, clear | 567.7 | 710 | G50e | 95 |
+| chiller | envelope | 45299.9 | 25000 | G57 | 95 |
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, run configuration (all pairs) | pass | 8911 pairs; no overlap |
+| interference, run configuration (all pairs) | pass | 10153 pairs; no overlap |
 | robot load path: no collision (41 positions, gate open) | pass | clear |
 | robot load path: minimum clearance in transit | pass | 3.7 mm (fork_envelope to heater_body at t=0.80); limit 3.0 mm |
 | gate valve: open gate clears the bore | pass | gate/carrier overlap 0.000 mm3 |
@@ -152,10 +161,10 @@ Built by `design/growth/cad/model.py` at commit `33d3472` (the commit before the
 | side camera sees the forest's side face | pass | clear |
 | top port reaches the forest top (probe or laser, 8 mm) | pass | clear |
 | frame: every slot screw passes its nut and stops 0.5 mm short of the slot floor | pass | 71 joints; window 5.0 to 8.5 mm below the face |
-| frame: tapped joints engage at least one diameter and stop 0.5 mm short of the thread bottom | pass | 22 joints, min engagement 7.0 mm |
+| frame: tapped joints engage at least one diameter and stop 0.5 mm short of the thread bottom | pass | 30 joints, min engagement 7.0 mm |
 | frame: furnace feet on shims that can set the tube axis +-4.5 mm | pass | shim 4.80 mm under each foot (range 0 to 9 mm) |
 | frame: furnace platform fits the left deck plate's offcut (349 x 610 mm, G71) | pass | 338.0 x 378.0 mm |
-| frame: no overlap inside the frame's multi-solid parts (rails, brackets, nuts, screws, feet) | pass | 475 touching or near pairs tested |
+| frame: no overlap inside the frame's multi-solid parts (rails, brackets, nuts, screws, feet) | pass | 499 touching or near pairs tested |
 | frame: rail lengths are McMaster cut steps (0.25 cm) | pass | 27 rails |
 | Params agree with the library parts (cross, adapters, nipple, pump, stage frame) | pass | 9 numbers agree |
 | exhaust bellows: route as long as the hose, no bend tighter than MH-QF-B24's single static bend | pass | tightest centerline radius 104.1 mm, limit 81.0 (Leybold DN25 rule; 121.0 for repeated flexing); 609.6 mm along the route for the 609.6 mm hose (neither stretched nor compressed), bow 34.4 mm, drop 545.4, offset 162.1 |

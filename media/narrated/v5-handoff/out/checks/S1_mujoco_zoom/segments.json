@@ -1,0 +1,26 @@
+[
+ {
+  "clip_key": "S1_mujoco_zoom",
+  "t0": 13.7,
+  "t1": 21.4,
+  "rc": 0,
+  "summary": "115 frames at 15 fps; 12 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 105}",
+  "events": [
+   "0:14.83-0:15.30     7 pictures, up to   2 blocks  small",
+   "0:17.50-0:17.90     5 pictures, up to   2 blocks  small"
+  ]
+ },
+ {
+  "clip_key": "S1_mujoco_zoom",
+  "t0": 31.7,
+  "t1": 38.0,
+  "rc": 0,
+  "summary": "94 frames at 15 fps; 9 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 83}",
+  "events": [
+   "0:32.23-0:32.23     1 pictures, up to   2 blocks  small",
+   "0:32.77-0:33.37     4 pictures, up to   2 blocks  small",
+   "0:35.70-0:35.97     3 pictures, up to   1 blocks  small",
+   "0:36.50-0:36.50     1 pictures, up to   2 blocks  small"
+  ]
+ }
+]

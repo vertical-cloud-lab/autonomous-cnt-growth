@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15",
+  "client": "edison-client 0.19.0",
+  "endpoint": "https://api.platform.edisonscientific.com",
+  "jobs": {
+    "q1-cold-vs-hot": "job-futurehouse-paperqa3",
+    "q2-cold-wall-success": "job-futurehouse-paperqa3",
+    "q3-insitu-hot-wall": "job-futurehouse-paperqa3",
+    "q4-autonomous-precedents": "job-futurehouse-paperqa3-precedent",
+    "q5-hybrid-options": "job-futurehouse-paperqa3"
+  },
+  "tasks": {
+    "q1-cold-vs-hot": "c6b11c78-60d4-479d-a105-7b7e2f6fe7c0",
+    "q2-cold-wall-success": "cbf6201b-d333-40e8-9d33-5d23252e2eb0",
+    "q3-insitu-hot-wall": "7a11b1c8-a547-46f6-a9bd-c0a926a78d1f",
+    "q4-autonomous-precedents": "c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+    "q5-hybrid-options": "b73d4b53-3493-4639-8bb5-9e8a0d081d6b"
+  },
+  "submitted_at": {
+    "q1-cold-vs-hot": "2026-12-15T04:25:18Z",
+    "q2-cold-wall-success": "2026-12-15T04:25:19Z",
+    "q3-insitu-hot-wall": "2026-12-15T04:25:19Z",
+    "q4-autonomous-precedents": "2026-12-15T04:25:20Z",
+    "q5-hybrid-options": "2026-12-15T04:25:21Z"
+  },
+  "errors": {}
+}

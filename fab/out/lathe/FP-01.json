@@ -1,0 +1,162 @@
+{
+ "pid": "FP-01",
+ "name": "Stage post",
+ "mat": "304",
+ "qty": 3,
+ "stock": "G12k Accu-Glass 111309 rod, 0.250 in.",
+ "stock_d_mm": 6.35,
+ "length_mm": 64.8,
+ "max_d_mm": 6.35,
+ "first_end": "z max",
+ "blank": "sawn",
+ "setups": [
+  {
+   "setup": "FP-01_A1",
+   "machine": "lathe",
+   "gcode": "gcode/FP-01_A1.ngc",
+   "total_min": 2.7,
+   "holding": "3-jaw chuck or collet on the blank, 56 mm out"
+  },
+  {
+   "setup": "FP-01_A2",
+   "machine": "lathe",
+   "gcode": "gcode/FP-01_A2.ngc",
+   "total_min": 2.7,
+   "holding": "soft jaws bored to the A1 diameter, 26 mm of grip"
+  }
+ ],
+ "ops": [
+  {
+   "setup": "FP-01_A1",
+   "label": "Face to Z0 (1.5 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 90.0,
+   "rpm": null,
+   "cut_min": 0.03,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A1",
+   "label": "Center drill",
+   "tool": 6,
+   "tool_name": "#3 center drill, 60 deg (6.35 mm body)",
+   "vc_m_min": null,
+   "rpm": 1580,
+   "cut_min": 0.07,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A1",
+   "label": "Drill 2.26 mm, 10.1 mm deep",
+   "tool": 20,
+   "tool_name": "2.26 mm drill (stub), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 2110,
+   "cut_min": 0.26,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A1",
+   "label": "Tap 4-40, 7.6 mm deep, by hand with the tailstock tap holder",
+   "tool": 20,
+   "tool_name": "2.26 mm drill (stub), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 50,
+   "cut_min": 0.0,
+   "rapid_min": 0.0,
+   "manual_min": 2.0
+  },
+  {
+   "setup": "FP-01_A2",
+   "label": "Face to Z0 (1.5 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 90.0,
+   "rpm": null,
+   "cut_min": 0.03,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A2",
+   "label": "Center drill",
+   "tool": 6,
+   "tool_name": "#3 center drill, 60 deg (6.35 mm body)",
+   "vc_m_min": null,
+   "rpm": 1580,
+   "cut_min": 0.07,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A2",
+   "label": "Drill 2.26 mm, 10.1 mm deep",
+   "tool": 20,
+   "tool_name": "2.26 mm drill (stub), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 2110,
+   "cut_min": 0.26,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-01_A2",
+   "label": "Tap 4-40, 7.6 mm deep, by hand with the tailstock tap holder",
+   "tool": 20,
+   "tool_name": "2.26 mm drill (stub), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 50,
+   "cut_min": 0.0,
+   "rapid_min": 0.0,
+   "manual_min": 2.0
+  }
+ ],
+ "tools": {
+  "T1": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+  "T6": "#3 center drill, 60 deg (6.35 mm body)",
+  "T20": "2.26 mm drill (stub), HSS-Co, 118 deg"
+ },
+ "threads": [
+  {
+   "name": "4-40",
+   "major": 2.845,
+   "tap": 2.26,
+   "depth": 7.601550000000014,
+   "drill_depth": 10.09385000000001,
+   "kind": "tap"
+  },
+  {
+   "name": "4-40",
+   "major": 2.845,
+   "tap": 2.26,
+   "depth": 7.60155,
+   "drill_depth": 10.09385,
+   "kind": "tap"
+  }
+ ],
+ "check": {
+  "gouge_outside_mm": 0.0,
+  "gouge_inside_mm": 0.0,
+  "left_outside_mm": 0.0,
+  "left_inside_mm": 0.292,
+  "left_on_ends_mm": 0.0,
+  "rapid_hits": []
+ },
+ "notes": [],
+ "cut_data": {
+  "f_r": 0.2,
+  "f_f": 0.08,
+  "b_r": 0.12,
+  "b_f": 0.06,
+  "f_p": 0.04,
+  "vc_dr": 15.0,
+  "f_dr": 0.012,
+  "vc": 90.0,
+  "doc": 0.8,
+  "rpm_max": 3000
+ }
+}

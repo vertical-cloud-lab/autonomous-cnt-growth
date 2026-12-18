@@ -1,0 +1,344 @@
+{
+ "pid": "FP-07",
+ "name": "Cell stand",
+ "process": "mill",
+ "mat": "6061",
+ "frame": [
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   -0.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  260.0,
+  0.0,
+  101.6,
+  0.0,
+  50.8
+ ],
+ "volume": 1290951.28,
+ "setups": [
+  {
+   "setup": "FP-07_A",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    0.0,
+    -25.4,
+    263.0,
+    101.6,
+    101.6
+   ],
+   "gcode": "gcode/FP-07_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 76.20 to z 50.80",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:05:29",
+     "commands": 71,
+     "cut_min": 5.11,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Outside, adaptive, z 50.80 to 0.00",
+     "tool": 8,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
+     "rpm": 6000,
+     "feed_mm_min": 1143.0,
+     "kind": "outline",
+     "safe_z": 79.2,
+     "freecad_cycle_time": "00:15:00",
+     "commands": 3077,
+     "cut_min": 8.27,
+     "rapid_min": 0.28
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 0,
+   "cut_min": 13.38,
+   "rapid_min": 0.29,
+   "total_min": 13.68
+  },
+  {
+   "setup": "FP-07_B",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -1.5,
+    -101.6,
+    -76.2,
+    263.0,
+    101.6,
+    101.6
+   ],
+   "gcode": "gcode/FP-07_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 25.40 to z -0.00",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:05:24",
+     "commands": 71,
+     "cut_min": 5.11,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 5.11,
+   "rapid_min": 0.01,
+   "total_min": 5.13
+  },
+  {
+   "setup": "FP-07_C",
+   "up": "-X",
+   "rotation": [
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "stock_box_setup": [
+    -101.6,
+    -25.4,
+    -261.5,
+    101.6,
+    101.6,
+    263.0
+   ],
+   "gcode": "gcode/FP-07_C.ngc",
+   "ops": [
+    {
+     "label": "Face top 1.50 to z 0.00",
+     "tool": 1,
+     "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+     "rpm": 3000,
+     "feed_mm_min": 1219.2,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:12",
+     "commands": 11,
+     "cut_min": 0.13,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -85.8 12.7, z 0.00 to -16.50",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1012.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 15.0,
+     "freecad_cycle_time": "00:00:06",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -85.8 38.1, z 0.00 to -16.50",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1012.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 15.0,
+     "freecad_cycle_time": "00:00:07",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -15.8 12.7, z 0.00 to -16.50",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1012.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 15.0,
+     "freecad_cycle_time": "00:00:02",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Drill \u00d85.00 for M6 tap at -15.8 38.1, z 0.00 to -16.50",
+     "tool": 20,
+     "tool_name": "5.00 mm drill, jobber (53 mm flutes)",
+     "rpm": 8100,
+     "feed_mm_min": 1012.5,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M6",
+     "tap_depth": 15.0,
+     "freecad_cycle_time": "00:00:04",
+     "commands": 9,
+     "cut_min": 0.02,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 4,
+   "cut_min": 0.21,
+   "rapid_min": 0.02,
+   "total_min": 0.23
+  }
+ ],
+ "holes": [
+  {
+   "d": 6.0,
+   "axis": "X",
+   "line": [
+    85.8,
+    12.7
+   ],
+   "depth": 15.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "X",
+   "line": [
+    85.8,
+    38.1
+   ],
+   "depth": 15.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "X",
+   "line": [
+    15.8,
+    12.7
+   ],
+   "depth": 15.0,
+   "thread": "M6"
+  },
+  {
+   "d": 6.0,
+   "axis": "X",
+   "line": [
+    15.8,
+    38.1
+   ],
+   "depth": 15.0,
+   "thread": "M6"
+  }
+ ],
+ "notes": [],
+ "stock_part": [
+  -1.5,
+  261.5,
+  0.0,
+  101.6,
+  -25.4,
+  76.2
+ ],
+ "plate": false,
+ "stock": "G60 McMaster 9008K68, 4 x 4 in. x 1 ft",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T1": {
+   "name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+   "shape": "endmill",
+   "d": 63.5,
+   "flutes": 4,
+   "rpm": 3000,
+   "ipt": 0.004,
+   "length": 60.0,
+   "edge": 8.0
+  },
+  "T8": {
+   "name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 2 in. flutes (long)",
+   "shape": "endmill",
+   "d": 12.7,
+   "flutes": 3,
+   "rpm": 6000,
+   "ipt": 0.0025,
+   "length": 70.0,
+   "edge": 50.8
+  },
+  "T20": {
+   "name": "5.00 mm drill, jobber (53 mm flutes)",
+   "shape": "drill",
+   "d": 5.0,
+   "rpm": 8100,
+   "mm_rev": 0.125,
+   "length": 59.0,
+   "edge": 53.0,
+   "angle": 118.0
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+  "room": {
+    "L_m": 6.0,
+    "W_m": 4.65,
+    "H_m": 3.0,
+    "area_m2": 27.9,
+    "volume_m3": 83.7
+  },
+  "safety_calcs_lab_room": {
+    "room": {
+      "volume_m3": 83.7,
+      "ventilation_slpm": 8370.0,
+      "rfo_release_pct_LFL": {
+        "hydrogen": 14.5,
+        "ethylene": 11.4
+      },
+      "whole_cylinder_no_ventilation_pct_LFL": {
+        "hydrogen_size300": 221.0,
+        "ethylene_size300": 543.0,
+        "hydrogen_small": 51.0
+      }
+    },
+    "inert": {
+      "room_m3": 83.7,
+      "cylinders": {
+        "argon_size300": {
+          "released_m3": 9.51,
+          "o2_pct_displacement": 18.65,
+          "o2_pct_mixed_no_outflow": 18.77
+        },
+        "helium_size300": {
+          "released_m3": 8.24,
+          "o2_pct_displacement": 18.94,
+          "o2_pct_mixed_no_outflow": 19.03
+        }
+      },
+      "min_o2_pct": 18.65,
+      "osha_limit_pct": 19.5,
+      "o2_monitor_fitted": true
+    },
+    "margins": [
+      {
+        "margin": "growth runs above both autoignition temperatures, so a leak in the hot zone is a fire, not a cloud",
+        "passed": true
+      },
+      {
+        "margin": "cabinet exhaust keeps a full RFO release below 25 % LFL",
+        "passed": true
+      },
+      {
+        "margin": "process exhaust stays below 25 % LFL with both MFCs failed open",
+        "passed": true
+      },
+      {
+        "margin": "baseline inventory stays under the base MAQ (no sprinkler or cabinet credit)",
+        "passed": true
+      },
+      {
+        "margin": "purge time is under 30 min at the purge flow",
+        "passed": true
+      },
+      {
+        "margin": "a whole inert cylinder in the unventilated room keeps O2 at or above 19.5 %, or an O2 monitor is fitted",
+        "passed": true
+      }
+    ]
+  },
+  "safety_calcs_candidate_room": {
+    "volume_m3": 126.0,
+    "min_o2_pct": 19.38,
+    "rfo_release_pct_LFL": {
+      "hydrogen": 9.7,
+      "ethylene": 7.6
+    }
+  },
+  "gas_lines": {
+    "n": 5,
+    "gases": [
+      "H2",
+      "C2H4",
+      "Ar",
+      "He",
+      "O2 mix"
+    ],
+    "horizontal_m": 2.09,
+    "drops_m": 1.1,
+    "per_line_m_with_1m_allowance": 4.2,
+    "total_m": 21.0,
+    "growth_bom_G33_m": 18.3
+  },
+  "exhaust_cfm": {
+    "gas_cabinet_1179F": 450,
+    "growth_enclosure": 150,
+    "hepa_or_snorkel": 150,
+    "req_931_total": 750,
+    "fume_hood_60fpm": 286,
+    "fume_hood_100fpm": 476,
+    "with_hood_low": 1036,
+    "with_hood_high": 1226,
+    "if_hood_replaces_hepa_low": 886,
+    "if_hood_replaces_hepa_high": 1076
+  }
+}

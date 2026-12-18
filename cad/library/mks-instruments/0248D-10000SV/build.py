@@ -113,15 +113,33 @@ def _datums(a_over: str = A_OVER) -> dict:
 DATUMS = _datums()
 
 
-def _fitting(sign: int, a_over: str) -> list:
+def _fitting(sign: int, a_over: str, threads: bool = False) -> list:
     """SS-400-1-2ST on the +x (sign 1) or -x face: [body solid, nut-and-ferrules solid] in the part frame.
-    Built along +z from the block face (z = 0), then turned onto the x axis at the port height."""
+    Built along +z from the block face (z = 0), then turned onto the x axis at the port height.
+    threads=True: the stub's and the SS-402-1 nut's 7/16-20 UNF threads as right-hand helices, as the other Swagelok
+    parts draw them (swagelok/_swagelok.py: the rings' profile on the class 2A and 2B diameters, the nut's root flats
+    on the stub's helix, crests at the shared phase from the tube stop), with the shared joint's 45 deg end chamfer.
+    The default keeps the plain stub at the nominal 7/16 in."""
     e = _ends(a_over)
     s, h, L = e["stop"] - e["face"], e["hex_top"] - e["face"], e["end"] - e["face"]
     hexb = S.hex_prism(FIT["body_hex"], 0.0, h)                  # bears on the block face (3-902 O-ring inside)
-    thread = S.zcyl(S.THREAD_D, h - 0.01, L - h + 0.01)          # 7/16-20 male tube-fitting end
+    if threads:
+        TH = S.threads_module()
+        ext, _ = S.thread_forms(S.PITCH, (S.EXT_MAJOR_R, S.EXT_MINOR_R), (S.INT_MINOR_R, S.INT_MAJOR_R))
+        big, r_end = 12.0, S.EXT_MINOR_R - 0.1
+        thread = S.zcyl(2 * S.EXT_MAJOR_R, h - 0.01, L - h + 0.01)
+        thread = thread.cut(TH.external_cutter(ext, round(h, 6), round(L, 6), round((s + S.EXT_PHASE) % S.PITCH, 6),
+                                               "right", limit=False))
+        thread = thread.intersect(S.revolve([(h - 1.0, 0.0), (h - 1.0, big), (L - (big - r_end), big), (L, r_end),
+                                             (L, 0.0)]))
+    else:
+        thread = S.zcyl(S.THREAD_D, h - 0.01, L - h + 0.01)          # 7/16-20 male tube-fitting end
     body = S.fuse([hexb, thread]).cut(S.port_bore(s))
-    nut = S.nut_and_ferrules(s)
+    if threads:
+        n = S.nut(s)
+        nut = cq.Compound.makeCompound([S.nut_helix(n, s)] + S.ferrules(s, 0.0, n))
+    else:
+        nut = S.nut_and_ferrules(s)
     out = []
     for shp in (body, nut):
         q = S._rot_to(shp, (sign, 0, 0)).translate(cq.Vector(sign * e["face"], 0, PORT_Z))
@@ -160,9 +178,11 @@ def _cad_end(sign: int) -> cq.Shape:
     return S._rot_to(out, (sign, 0, 0)).translate(cq.Vector(sign * face, 0, PORT_Z))
 
 
-def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True, outline: str = "catalog") -> cq.Workplane:
+def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True, outline: str = "catalog",
+                   threads: bool = False) -> cq.Workplane:
     """The valve; outline="cad" draws MKS's 248A file's coil, coil nut, shaft, screw heads and simplified fittings
-    and leaves out what the file does not draw (orifice, marks, lead grommet), for the fidelity checks only."""
+    and leaves out what the file does not draw (orifice, marks, lead grommet), for the fidelity checks only.
+    threads=True: the two Swagelok ends' 7/16-20 threads as helices (_fitting; outline "catalog" only)."""
     if outline not in ("catalog", "cad"):
         raise ValueError(outline)
     cad = outline == "cad"
@@ -252,7 +272,7 @@ def reconstruction(a_over: str = A_OVER, nuts: bool = True, text: bool = True, o
     # Swagelok ends: body hex and thread stub fused to the block; nuts with ferrules kept as separate solids
     solids = [body.val()]
     for sign in (-1, 1):
-        fb, fn = _fitting(sign, a_over)
+        fb, fn = _fitting(sign, a_over, threads)
         solids[0] = solids[0].fuse(fb).clean()
         if nuts:
             solids.append(fn)

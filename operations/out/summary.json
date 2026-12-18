@@ -1,0 +1,457 @@
+{
+ "design_pockets": 72,
+ "calendar": {
+  "staffed_days": 249,
+  "staffed_hours": 2241.0,
+  "year_hours": 8784
+ },
+ "scenarios": {
+  "base: hotel 24, unattended": {
+   "forests_mean": 4576,
+   "p5": 4101,
+   "p50": 4634,
+   "p95": 4886,
+   "runs_started": 4650,
+   "runs_aborted": 67.5,
+   "untested_backlog": 5.7,
+   "growth_h": 5223,
+   "waiting_person_h": 857,
+   "waiting_part_h": 371,
+   "hotel_empty_h": 1634,
+   "policy_h": 0,
+   "faults_total": 119.0,
+   "faults_needing_person": 67.4,
+   "person_fault_rate_pct": 1.45,
+   "person_h_year": 1146,
+   "person_h_week": 21.9,
+   "cost_year": [
+    63764,
+    119483
+   ],
+   "cost_per_forest": [
+    13.93,
+    26.11
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     18552,
+     35569
+    ],
+    "consumables made in-house": [
+     9617,
+     26619
+    ],
+    "labor": [
+     23556,
+     32713
+    ],
+    "maintenance parts and service": [
+     9967,
+     20688
+    ],
+    "utilities": [
+     2071,
+     3893
+    ]
+   },
+   "cylinders": {
+    "argon": 32.0,
+    "hydrogen": 25.8,
+    "ethylene": 2.0
+   }
+  },
+  "hotel 72, unattended": {
+   "forests_mean": 5661,
+   "p5": 4989,
+   "p50": 5726,
+   "p95": 6110,
+   "runs_started": 5752,
+   "runs_aborted": 83.5,
+   "untested_backlog": 7.4,
+   "growth_h": 6461,
+   "waiting_person_h": 1150,
+   "waiting_part_h": 375,
+   "hotel_empty_h": 47,
+   "policy_h": 0,
+   "faults_total": 132.8,
+   "faults_needing_person": 75.1,
+   "person_fault_rate_pct": 1.31,
+   "person_h_year": 1280,
+   "person_h_week": 24.5,
+   "cost_year": [
+    73559,
+    139277
+   ],
+   "cost_per_forest": [
+    13.0,
+    24.6
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     22969,
+     44182
+    ],
+    "consumables made in-house": [
+     11802,
+     32669
+    ],
+    "labor": [
+     25932,
+     36189
+    ],
+    "maintenance parts and service": [
+     10747,
+     22265
+    ],
+    "utilities": [
+     2109,
+     3973
+    ]
+   },
+   "cylinders": {
+    "argon": 39.6,
+    "hydrogen": 34.5,
+    "ethylene": 2.5
+   }
+  },
+  "hotel 72, weeknights only": {
+   "forests_mean": 3685,
+   "p5": 3291,
+   "p50": 3734,
+   "p95": 3916,
+   "runs_started": 3743,
+   "runs_aborted": 54.4,
+   "untested_backlog": 4.1,
+   "growth_h": 4205,
+   "waiting_person_h": 263,
+   "waiting_part_h": 355,
+   "hotel_empty_h": 0,
+   "policy_h": 3357,
+   "faults_total": 107.1,
+   "faults_needing_person": 61.0,
+   "person_fault_rate_pct": 1.63,
+   "person_h_year": 1034,
+   "person_h_week": 19.8,
+   "cost_year": [
+    56633,
+    105153
+   ],
+   "cost_per_forest": [
+    15.37,
+    28.54
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     15605,
+     30085
+    ],
+    "consumables made in-house": [
+     7815,
+     21631
+    ],
+    "labor": [
+     21766,
+     30131
+    ],
+    "maintenance parts and service": [
+     9406,
+     19478
+    ],
+    "utilities": [
+     2041,
+     3828
+    ]
+   },
+   "cylinders": {
+    "argon": 25.7,
+    "hydrogen": 23.6,
+    "ethylene": 1.5
+   }
+  },
+  "hotel 72, unattended, in-cell evaporator": {
+   "forests_mean": 5661,
+   "p5": 4989,
+   "p50": 5726,
+   "p95": 6110,
+   "runs_started": 5752,
+   "runs_aborted": 83.5,
+   "untested_backlog": 7.4,
+   "growth_h": 6461,
+   "waiting_person_h": 1150,
+   "waiting_part_h": 375,
+   "hotel_empty_h": 47,
+   "policy_h": 0,
+   "faults_total": 132.8,
+   "faults_needing_person": 75.1,
+   "person_fault_rate_pct": 1.31,
+   "person_h_year": 1094,
+   "person_h_week": 20.9,
+   "cost_year": [
+    53318,
+    103350
+   ],
+   "cost_per_forest": [
+    9.42,
+    18.26
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     16471,
+     27573
+    ],
+    "consumables made in-house": [
+     585,
+     16901
+    ],
+    "labor": [
+     23406,
+     32638
+    ],
+    "maintenance parts and service": [
+     10747,
+     22265
+    ],
+    "utilities": [
+     2109,
+     3973
+    ]
+   },
+   "cylinders": {
+    "argon": 39.6,
+    "hydrogen": 34.5,
+    "ethylene": 2.5
+   }
+  },
+  "attended hours only": {
+   "forests_mean": 1434,
+   "p5": 1300,
+   "p50": 1460,
+   "p95": 1507,
+   "runs_started": 1457,
+   "runs_aborted": 21.3,
+   "untested_backlog": 1.7,
+   "growth_h": 1637,
+   "waiting_person_h": 27,
+   "waiting_part_h": 323,
+   "hotel_empty_h": 0,
+   "policy_h": 6411,
+   "faults_total": 78.8,
+   "faults_needing_person": 44.7,
+   "person_fault_rate_pct": 3.07,
+   "person_h_year": 735,
+   "person_h_week": 14.1,
+   "cost_year": [
+    36168,
+    63860
+   ],
+   "cost_per_forest": [
+    25.22,
+    44.52
+   ],
+   "cost_by_cat": {
+    "consumables bought": [
+     6775,
+     12982
+    ],
+    "consumables made in-house": [
+     3216,
+     8901
+    ],
+    "labor": [
+     16695,
+     22757
+    ],
+    "maintenance parts and service": [
+     7519,
+     15556
+    ],
+    "utilities": [
+     1963,
+     3664
+    ]
+   },
+   "cylinders": {
+    "hydrogen": 10.3,
+    "argon": 9.7
+   }
+  }
+ },
+ "sens_base": 5661,
+ "sensitivities": {
+  "cycle: pick at 100 C (51.8 min)": {
+   "mean": 6875,
+   "p5": 6068,
+   "p95": 7383,
+   "delta": 1214
+  },
+  "cycle: pick at 50 C (71.4 min)": {
+   "mean": 5235,
+   "p5": 4676,
+   "p95": 5661,
+   "delta": -426
+  },
+  "faults twice as often": {
+   "mean": 4613,
+   "p5": 3646,
+   "p95": 5322,
+   "delta": -1048
+  },
+  "faults half as often": {
+   "mean": 6289,
+   "p5": 5760,
+   "p95": 6621,
+   "delta": 628
+  },
+  "maintenance twice as often": {
+   "mean": 5424,
+   "p5": 4777,
+   "p95": 5885,
+   "delta": -237
+  },
+  "maintenance half as often": {
+   "mean": 5836,
+   "p5": 5170,
+   "p95": 6294,
+   "delta": 175
+  },
+  "people respond in 5 to 15 min": {
+   "mean": 5673,
+   "p5": 4998,
+   "p95": 6128,
+   "delta": 13
+  },
+  "one coupon batch a make day": {
+   "mean": 4873,
+   "p5": 4583,
+   "p95": 4973,
+   "delta": -787
+  },
+  "BYU 2009's highest H2 and C2H4 flows": {
+   "mean": 5635,
+   "p5": 4995,
+   "p95": 6069,
+   "delta": -26
+  },
+  "hydrogen generator (no H2 cylinders)": {
+   "mean": 5710,
+   "p5": 5058,
+   "p95": 6200,
+   "delta": 49
+  },
+  "liquid argon dewar": {
+   "mean": 5693,
+   "p5": 5055,
+   "p95": 6127,
+   "delta": 32
+  },
+  "no faults at all": {
+   "mean": 7032,
+   "p5": 6987,
+   "p95": 7047,
+   "delta": 1372
+  },
+  "+10 min a run (REQ-306 leak check)": {
+   "mean": 5026,
+   "p5": 4458,
+   "p95": 5439,
+   "delta": -635
+  },
+  "faults 3 times as often (A-Lab-like)": {
+   "mean": 3851,
+   "p5": 2972,
+   "p95": 4643,
+   "delta": -1810
+  },
+  "on-call person resets faults remotely": {
+   "mean": 5949,
+   "p5": 5250,
+   "p95": 6384,
+   "delta": 288
+  },
+  "heater lasts 2,000 h hot": {
+   "mean": 5395,
+   "p5": 4273,
+   "p95": 6075,
+   "delta": -266
+  },
+  "heater lasts 10,000 h hot": {
+   "mean": 5705,
+   "p5": 5064,
+   "p95": 6135,
+   "delta": 45
+  },
+  "no spare heater on the shelf": {
+   "mean": 5027,
+   "p5": 3716,
+   "p95": 6053,
+   "delta": -633
+  },
+  "MFCs away 2 weeks a year (no loaners)": {
+   "mean": 5451,
+   "p5": 4836,
+   "p95": 5912,
+   "delta": -209
+  },
+  "quartz tube swapped every 100 runs, not 50": {
+   "mean": 5727,
+   "p5": 5057,
+   "p95": 6200,
+   "delta": 66
+  }
+ },
+ "hotel_sweep": {
+  "12": 3575,
+  "24": 4576,
+  "36": 4999,
+  "48": 5361,
+  "60": 5614,
+  "72": 5661,
+  "96": 5695,
+  "120": 5697,
+  "144": 5697,
+  "192": 5697,
+  "240": 5697,
+  "288": 5697
+ },
+ "hotel_sweep_weeknights": {
+  "12": 3170,
+  "24": 3689,
+  "36": 3689,
+  "48": 3689,
+  "60": 3689,
+  "72": 3689,
+  "96": 3689,
+  "120": 3689,
+  "144": 3689,
+  "192": 3689,
+  "240": 3689,
+  "288": 3689
+ },
+ "hotel": {
+  "weekend": {
+   "pockets": 61,
+   "carriers": 124
+  },
+  "three-day weekend": {
+   "pockets": 83,
+   "carriers": 168
+  },
+  "four-day break": {
+   "pockets": 105,
+   "carriers": 212
+  },
+  "design": {
+   "pockets": 72,
+   "plates": 3,
+   "carriers": 146,
+   "carriers_cost_usd": [
+    5840,
+    17520
+   ]
+  }
+ },
+ "spares_kit": [
+  6025,
+  9361
+ ]
+}

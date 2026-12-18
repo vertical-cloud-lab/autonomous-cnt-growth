@@ -1,0 +1,2 @@
+{"name": "rays_byua_3x4", "mesh": "coarse_bare", "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0, "nPhi": 3, "nTheta": 4, "iters": 1500, "writeInterval": 500, "init_from": "base_byua"}
+{"name": "rays_byua_4x6", "mesh": "coarse_bare", "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0, "nPhi": 4, "nTheta": 6, "iters": 1500, "writeInterval": 500, "init_from": "base_byua"}

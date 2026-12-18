@@ -1,0 +1,27 @@
+{
+ "title": "Gas reaches the stage under 100 °C and heats near the coupon: 600 °C at 5 mm above it",
+ "tag": "SIMULATED, 3D heat and gas flow model, section through the gas path",
+ "size": "full",
+ "name": "section_byua_950_coarse_bare",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/viz/byua_950_coarse_bare_section.npz",
+   "what": "y = 0 section, cell centers within 1.5 mm"
+  }
+ ],
+ "numbers": {
+  "case": "byua_950_coarse_bare",
+  "time": "3000",
+  "vmax_C": 1000.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "fdc9db9",
+ "checks": "pass"
+}

@@ -1,0 +1,81 @@
+{
+ "title": "The safety relay cuts gas and heat at the alarm; the control software follows within 1 s",
+ "tag": "SIMULATED, gas alarm injected into a run on simulated devices",
+ "size": "full",
+ "name": "gas_alarm",
+ "replaces": "09c3963:control/viz/out/gas-alarm-still.png",
+ "scene": "8",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "control/examples/runs/cnt01-20261209t080000z-002/documents.jsonl.gz",
+   "what": "the run's record: process stream at 1 s, states, the F03 fault event"
+  },
+  {
+   "commit": "604c598",
+   "path": "control/cntctl/supervisor.py",
+   "what": "TICK_S (the supervisor's scan) and safe_stop's 30 s of recording before STOPPED"
+  },
+  {
+   "commit": "604c598",
+   "path": "control/cntctl/devices/sim.py",
+   "what": "the world applies the injected alarm and the chain in the same physics step"
+  },
+  {
+   "commit": "604c598",
+   "path": "control/faults.csv",
+   "what": "F03 row: detected_by and the hardware action"
+  }
+ ],
+ "numbers": {
+  "trip_s_since_run_start": 3406.0,
+  "trip_min_since_run_start": 56.77,
+  "trip_s_into_growth": 120.0,
+  "supervisor_scan_s": 1.0,
+  "safe_stop_at_s": 0.0,
+  "stopped_at_s": 30.0,
+  "h2_setpoint_sccm": 200.0,
+  "c2h4_setpoint_sccm": 100.0,
+  "c2h4_below_1_sccm_at_s": 3.0,
+  "h2_below_2_sccm_at_s": 4.0,
+  "flow_readings_after": {
+   "+1 s": {
+    "h2": 25.7,
+    "c2h4": 13.8,
+    "ar": 844.0
+   },
+   "+2 s": {
+    "h2": 4.8,
+    "c2h4": 3.0,
+    "ar": 962.2
+   },
+   "+3 s": {
+    "h2": 3.3,
+    "c2h4": 0.3,
+    "ar": 989.5
+   },
+   "+4 s": {
+    "h2": 1.2,
+    "c2h4": 0.0,
+    "ar": 1001.8
+   },
+   "+5 s": {
+    "h2": 1.2,
+    "c2h4": 0.0,
+    "ar": 999.9
+   }
+  },
+  "furnace_before_C": 750.42,
+  "furnace_at_end_C": 725.85,
+  "furnace_rate_C_per_s": -0.79,
+  "detected_by": "I/O node input gas_ok false",
+  "hardware_action": "gas detector relay opens the safety relay: flammable valves close, heaters drop"
+ },
+ "notes": "Lines join the logged 1 s readings; the trip's own second was not logged (the fault ends that scan before it is recorded), so each line holds its last reading before the trip until 0 s and then joins the first reading after it. The log's resolution is the 1 s scan: the alarm, the relay's outputs (latched_next, heater_enable, flammable_enable false, purge_open true) and the supervisor's SAFE_STOP all carry t = 3406 s. In the simulation the chain is evaluated inside the physics step that applies the alarm, before the supervisor reads its inputs; on hardware the relay acts in milliseconds and the supervisor reads the I/O node once a second. The flows are mass flow controller readings; their decay is the simulated controller's 1 s response, and after 4 s they show only reading noise (0 to 2.3 sccm). Argon (not drawn) rises from 400 to 1000 sccm as the safe stop asks.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1bbf053",
+ "checks": "pass"
+}

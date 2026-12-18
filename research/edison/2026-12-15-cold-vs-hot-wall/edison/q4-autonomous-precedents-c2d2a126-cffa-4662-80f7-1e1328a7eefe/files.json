@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32437430,
+      "data_storage_id": "df69a22a-3990-49d4-a13b-b24a3b2bd263",
+      "operation": "create",
+      "actor_id": "c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:34:40.601021Z",
+      "data_storage": {
+        "name": "pqa:docs:c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "33f5ed2951f3",
+        "parent_id": null,
+        "dataset_id": "be6892ed-f71a-420f-811b-5e873756aadb",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "df69a22a-3990-49d4-a13b-b24a3b2bd263",
+        "path": "33f5ed2951f3",
+        "created_at": "2026-12-15T04:34:40.514974Z",
+        "modified_at": "2026-12-15T04:34:43.825263Z",
+        "tags": null,
+        "file_path": "/tmp/tmpypzzu0_g.pkl",
+        "metadata": {
+          "size": 102664458
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32437425,
+      "data_storage_id": "7a4db5cb-17f8-4875-98fd-24411d79c9ba",
+      "operation": "create",
+      "actor_id": "c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-15T04:34:08.101376Z",
+      "data_storage": {
+        "name": "Automated CNT Growth Systems",
+        "description": "Comparison of autonomous, combinatorial, and robot-loaded CNT CVD platforms, separating independent reactor runs from parallel library positions. Reported variability is distinguished from target-hitting accuracy, and undocumented reactor classifications are left unspecified.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "[redacted]",
+        "group_id": null,
+        "created_by": null,
+        "label": "14d86fa9d52b",
+        "parent_id": null,
+        "dataset_id": "6a7b7566-d391-4adf-b2d3-5ae777151481",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "7a4db5cb-17f8-4875-98fd-24411d79c9ba",
+        "path": "14d86fa9d52b",
+        "created_at": "2026-12-15T04:34:08.062340Z",
+        "modified_at": "2026-12-15T04:34:08.062340Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "c2d2a126-cffa-4662-80f7-1e1328a7eefe",
+          "artifact_id": "d6ef5377-4b4e-4660-82f5-d32f80980748",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Automated CNT Growth Systems",
+          "artifact_caption": "Comparison of autonomous, combinatorial, and robot-loaded CNT CVD platforms, separating independent reactor runs from parallel library positions. Reported variability is distinguished from target-hitting accuracy, and undocumented reactor classifications are left unspecified."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

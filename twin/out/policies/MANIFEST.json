@@ -1,0 +1,106 @@
+{
+  "generated_utc": "2026-12-13T02:52:35Z",
+  "git_commit": "cf998d518efc5ac34a51651eef68d73740f55324",
+  "git_dirty": false,
+  "sources": [
+    "twin/policies.py",
+    "twin/surrogates.py",
+    "twin/policy_loop.py",
+    "twin/figures/policies_regret.py",
+    "simulation/campaign"
+  ],
+  "command": "python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>; python twin/figures/policies_regret.py <rows folder of: PYTHONPATH=<claude/twin-truth at 787867a> python twin/policy_loop.py --arms random,sobol,conventional,qnipv,qlognei,ucb,pigp_qlognei,nipv_then_lognei --seeds 0-11 --runs 140 --batch 7 --lab truth2 --workers 4 (rows at d4d8875)>",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "botorch": "0.18.1",
+    "gpytorch": "1.15.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 5149,
+      "sha256": "25b33b3c6fd3f74020fd343233e7baa78cd938f1ceafdff8b8f1d9d61cf63f4b"
+    },
+    {
+      "path": "env-freeze.txt",
+      "bytes": 829,
+      "sha256": "296a63557a2a1014de3b630dc2aa769b26b67151e1344ca32d194d350e3340d5"
+    },
+    {
+      "path": "prelim_truth2_140.csv",
+      "bytes": 108460,
+      "sha256": "f26a5a648508d166c9736e68ca705e38398de288f06956c8450f2d9d7e26a946"
+    },
+    {
+      "path": "prelim_truth2_140.json",
+      "bytes": 227324,
+      "sha256": "7aed043322f7d5867fb30e92f09d62cc1a07d6e7466180edabded9f27fd4970c"
+    },
+    {
+      "path": "prelim_truth2_140_curves.png",
+      "bytes": 438515,
+      "sha256": "ae4d94acf40023477222723f9d562bef9794d49aaf8525f0e028d2d5a0d8f7f3"
+    },
+    {
+      "path": "prelim_truth2_140_dots.png",
+      "bytes": 210391,
+      "sha256": "d3088d50e2e9f7bb850e1ce0c7edc1e511fe83b0d9c4784cc0ecfbf8891378ee"
+    },
+    {
+      "path": "prelim_truth2_140_summary.json",
+      "bytes": 5344,
+      "sha256": "955933d8c77272af28b976eeea1ed1e5b8b1365f6c5d5f3a529865cb19886e01"
+    },
+    {
+      "path": "prelim_truth2_140_tradeoff.png",
+      "bytes": 193699,
+      "sha256": "dfd6b5e05610b4f7fb58c94815b66bf421752b9ab9b3c8212da934c25831fa95"
+    },
+    {
+      "path": "prelim_virtual_140.csv",
+      "bytes": 235997,
+      "sha256": "ec9bb6d45dcaf704c746079a9e30fd22f3d7b4b0f5466dfc7197649ea6e87718"
+    },
+    {
+      "path": "prelim_virtual_140.json",
+      "bytes": 489966,
+      "sha256": "8bc9399c13f1f2bf545a3b7784afd4799482022c9faa50d0b82d0237be0095f1"
+    },
+    {
+      "path": "prelim_virtual_140_curves.png",
+      "bytes": 415645,
+      "sha256": "8e056a033b3c9f912f2cb4132454e2990255168166b5acfc6d26053b4df7675a"
+    },
+    {
+      "path": "prelim_virtual_140_dots.png",
+      "bytes": 285628,
+      "sha256": "0a0fa20d1e7201a2c79a43fb759e0b67122259863825292b1f9ef578ff62e941"
+    },
+    {
+      "path": "prelim_virtual_140_summary.json",
+      "bytes": 11329,
+      "sha256": "02b81a92bb4c77adcb5c10116d7471660da7e70764da06b1fae4686ee053f7ec"
+    },
+    {
+      "path": "prelim_virtual_140_tradeoff.png",
+      "bytes": 237890,
+      "sha256": "48a14de142681c4c05cba4ff8d9032c6ac188f5b05e89d4746dcce8ded960b0c"
+    },
+    {
+      "path": "rows_truth2_140.jsonl",
+      "bytes": 831769,
+      "sha256": "7b2546c15f77f78652ac88a750d869130bfce12ffc3e61adebb963a385c1c519"
+    },
+    {
+      "path": "rows_virtual_140.jsonl",
+      "bytes": 1733786,
+      "sha256": "4bdbb0abe73b6ce87f747479e06d89db1132560d511ccc85c5af1d9b836e5190"
+    }
+  ]
+}

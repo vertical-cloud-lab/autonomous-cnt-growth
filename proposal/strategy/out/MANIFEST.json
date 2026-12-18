@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-12T21:22:42Z",
+  "git_commit": "1d01e8fb37f68996ecbe8bdbbce58bfbf63408b0",
+  "git_dirty": false,
+  "sources": [
+    "proposal/strategy/fetch_nsf_awards.py",
+    "proposal/strategy/costs.py",
+    "proposal/strategy/schedule.py",
+    "proposal/strategy/figures.py",
+    "proposal/strategy/data",
+    "design/mechanical/bom.csv",
+    "media/figures-v3/style.py",
+    "media/narrated/2026-12-12-v3/cards.py"
+  ],
+  "command": "python proposal/strategy/fetch_nsf_awards.py --offline && python proposal/strategy/costs.py && python proposal/strategy/schedule.py && python proposal/strategy/figures.py",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "divisions_card.json",
+      "bytes": 937,
+      "sha256": "1ab7fa55be00b46ed817841505ffb04ab12783f6dd35a746fa6c0419a6d44e4e"
+    },
+    {
+      "path": "divisions_card.png",
+      "bytes": 150581,
+      "sha256": "719831bff715d056b6a24d7aee7ea222bcc73c8cea9607e6ce0c56d0a1682c96"
+    },
+    {
+      "path": "indenter_cost.json",
+      "bytes": 1339,
+      "sha256": "77e58bc32a28572d007e1efd77bd20ea93c184c3c99e7c82b21d47e59ef267ed"
+    },
+    {
+      "path": "indenter_cost.png",
+      "bytes": 178418,
+      "sha256": "4a760ffaf707d60a9e0dbeb22dfee48b9380e003f8c2941db22ae08e865a26b2"
+    },
+    {
+      "path": "indenter_costs.json",
+      "bytes": 2554,
+      "sha256": "d62e6118dbab24d4f54395a2dfab4489d6e356062708cebce1bdd2b9ad951f8b"
+    },
+    {
+      "path": "schedule.json",
+      "bytes": 9606,
+      "sha256": "4ddab77db648d5ba2ce02702c8e0b29f06f163ffb3052026c4107e0f24198258"
+    },
+    {
+      "path": "setup_gantt.json",
+      "bytes": 914,
+      "sha256": "3b9a4576e47658f9406b209b4f2dea804a92463113d60f953c1a04398b02a0c2"
+    },
+    {
+      "path": "setup_gantt.png",
+      "bytes": 146751,
+      "sha256": "b7d2302f066c1dd0d03cd4f1b5820bb68ceb44cc030a3f2f1e580bc012ae3b84"
+    },
+    {
+      "path": "unit_stats.json",
+      "bytes": 7086,
+      "sha256": "623dfd66aa6d9e67a9a4194ecd7a5a7784a0b2e7afee1aed3440739882ddad78"
+    }
+  ]
+}

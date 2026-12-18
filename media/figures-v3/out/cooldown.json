@@ -1,0 +1,52 @@
+{
+ "title": "A 45 min run leaves 17 min to cool, so the robot must pick at 129 °C",
+ "tag": "SIMULATED, thermal FEA run 1 in Ar, tail extrapolated, not validated",
+ "size": "full",
+ "name": "cooldown",
+ "replaces": "PR 65 charts.py `cooldown`",
+ "scene": "10",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+   "what": "run 1 cool-down, heater off in Ar from the 950 C set point: history[].substrate.center every 60 s to 30 min"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json",
+   "what": "the starting state (init_from): substrate center at t = 0"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/integration/xcheck-thermal-flow-power/out/crosscheck.json",
+   "what": "hand_calculations run1_cooldown_extrapolation and req310_cycle_corrected, checked against the recount"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/integration/README.md",
+   "what": "row T1"
+  },
+  {
+   "commit": "299882d",
+   "path": "requirements/requirements.yaml",
+   "what": "REQ-310: a standard run in 45 min or less"
+  }
+ ],
+ "numbers": {
+  "start_C": 778.6,
+  "at_30min_C": 77.8,
+  "tau_min": 19.87,
+  "t_to_50C_min": 43.51,
+  "cooling_allowed_for_45min_run_min": 17.16,
+  "substrate_then_C": 129.2,
+  "run5_cycle_min": 41.92,
+  "run5_cool_step_min": 14.08
+ },
+ "notes": "Simulated to 30 min; the dotted tail is the cross-check's fit T = 22 C + A exp(-t/tau) over 18 to 30 min (0.5 C below the simulated 77.8 C at 30 min). The allowed cooling is 45 min less run 5's 41.9 min cycle without its 14.1 min cool step. Run 1 leaves out natural convection in Ar, so its tail is slow by an amount no run computed. Data: data/cooldown.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

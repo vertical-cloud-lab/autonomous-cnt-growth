@@ -1,0 +1,2081 @@
+t0_min,t1_min,task,skill
+3362.6,3407.6,maintenance: Quartz preheat tube (MT-13),operator
+3390.0,3400.0,"morning check (alarms, log, gauges)",operator
+3390.0,3420.0,data review and next campaign,researcher
+3390.0,3419.5,restock the hotel (swap carriers),operator
+3390.0,3488.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+3452.6,3512.6,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+3870.0,3877.25,restock the hotel (swap carriers),operator
+3870.0,3880.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+4830.0,4840.0,"morning check (alarms, log, gauges)",operator
+4830.0,4860.0,data review and next campaign,researcher
+4830.0,4980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+4830.0,4980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+4830.0,4842.0,restock the hotel (swap carriers),operator
+4830.0,4858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+4849.83,5029.83,maintenance: Substrate heater (MT-19),technician
+5089.83,5179.83,"maintenance: Combustible gas detector sensors, end of life (MT-22)",technician
+5179.83,5239.83,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+5179.83,5239.83,maintenance: software update and data backup check,researcher
+5239.83,5259.83,"maintenance: spares, gas and supplies inventory and reorders",operator
+5310.0,5315.5,restock the hotel (swap carriers),operator
+5310.0,5312.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+6244.19,6259.19,maintenance: Scroll pump routine check (MT-06),operator
+6264.19,6294.19,"maintenance: Sample carriers, cleaning (MT-14)",operator
+6270.0,6280.0,"morning check (alarms, log, gauges)",operator
+6270.0,6300.0,data review and next campaign,researcher
+6270.0,6282.0,restock the hotel (swap carriers),operator
+6270.0,6298.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+6750.0,6758.0,restock the hotel (swap carriers),operator
+6750.0,6762.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+7710.0,7720.0,"morning check (alarms, log, gauges)",operator
+7710.0,7740.0,data review and next campaign,researcher
+7710.0,7860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+7710.0,7860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+7710.0,7722.0,restock the hotel (swap carriers),operator
+7710.0,7738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+7746.47,7791.47,maintenance: Quartz preheat tube (MT-13),operator
+7836.47,7851.47,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+8007.42,8013.42,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+8190.0,8197.5,restock the hotel (swap carriers),operator
+8190.0,8200.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+9150.0,9160.0,"morning check (alarms, log, gauges)",operator
+9150.0,9180.0,data review and next campaign,researcher
+9150.0,9162.0,restock the hotel (swap carriers),operator
+9150.0,9178.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+9630.0,9638.5,restock the hotel (swap carriers),operator
+9630.0,9644.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+13470.0,13480.0,"morning check (alarms, log, gauges)",operator
+13470.0,13500.0,data review and next campaign,researcher
+13470.0,13503.0,restock the hotel (swap carriers),operator
+13470.0,13582.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+13503.05,13548.05,maintenance: Quartz preheat tube (MT-13),operator
+13593.05,13683.05,maintenance: Cell viewport (MT-15),operator
+13728.05,13758.05,maintenance: In-situ optics outside the vacuum (MT-17),operator
+13758.05,13764.05,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+13950.0,13956.5,restock the hotel (swap carriers),operator
+13950.0,13956.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+14910.0,14920.0,"morning check (alarms, log, gauges)",operator
+14910.0,14940.0,data review and next campaign,researcher
+14910.0,15060.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+14910.0,15060.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+14910.0,14922.0,restock the hotel (swap carriers),operator
+14910.0,14938.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+14976.4,15051.4,gas cylinder change (hydrogen),trained operator (gas)
+15332.33,15352.33,"maintenance: spares, gas and supplies inventory and reorders",operator
+15390.0,15397.5,restock the hotel (swap carriers),operator
+15390.0,15400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+16350.0,16360.0,"morning check (alarms, log, gauges)",operator
+16350.0,16380.0,data review and next campaign,researcher
+16350.0,16362.0,restock the hotel (swap carriers),operator
+16350.0,16378.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+16373.66,16403.66,"maintenance: Sample carriers, cleaning (MT-14)",operator
+16830.0,16838.5,restock the hotel (swap carriers),operator
+16830.0,16844.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+17770.08,17815.08,maintenance: Quartz preheat tube (MT-13),operator
+17790.0,17800.0,"morning check (alarms, log, gauges)",operator
+17790.0,17820.0,data review and next campaign,researcher
+17790.0,17940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+17790.0,17940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+17790.0,17801.75,restock the hotel (swap carriers),operator
+17790.0,17818.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+17860.08,17890.08,maintenance: E-stops and door switches by hand (MT-33),technician
+17985.43,18000.43,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+18140.39,18146.39,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+18270.0,18277.25,restock the hotel (swap carriers),operator
+18270.0,18280.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+19230.0,19240.0,"morning check (alarms, log, gauges)",operator
+19230.0,19260.0,data review and next campaign,researcher
+19230.0,19242.0,restock the hotel (swap carriers),operator
+19230.0,19258.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+19257.91,19302.91,gas cylinder change (argon),trained operator (gas)
+19710.0,19718.0,restock the hotel (swap carriers),operator
+19710.0,19722.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+24990.0,25000.0,"morning check (alarms, log, gauges)",operator
+24990.0,25020.0,data review and next campaign,researcher
+24990.0,25140.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+24990.0,25030.25,restock the hotel (swap carriers),operator
+24990.0,25132.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+24990.0,25035.0,maintenance: Quartz preheat tube (MT-13),operator
+25445.42,25465.42,"maintenance: spares, gas and supplies inventory and reorders",operator
+25470.0,25477.75,restock the hotel (swap carriers),operator
+25470.0,25482.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+26402.79,26422.79,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+26430.0,26440.0,"morning check (alarms, log, gauges)",operator
+26430.0,26460.0,data review and next campaign,researcher
+26430.0,26442.0,restock the hotel (swap carriers),operator
+26430.0,26458.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+26470.03,26500.03,"maintenance: Sample carriers, cleaning (MT-14)",operator
+26910.0,26918.5,restock the hotel (swap carriers),operator
+26910.0,26924.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+27870.0,27880.0,"morning check (alarms, log, gauges)",operator
+27870.0,27900.0,data review and next campaign,researcher
+27870.0,28020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+27870.0,28020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+27870.0,27882.0,restock the hotel (swap carriers),operator
+27870.0,27898.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+28136.51,28151.51,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+28285.12,28291.12,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+28350.0,28358.0,restock the hotel (swap carriers),operator
+28350.0,28362.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+29282.17,29327.17,maintenance: Quartz preheat tube (MT-13),operator
+29310.0,29320.0,"morning check (alarms, log, gauges)",operator
+29310.0,29340.0,data review and next campaign,researcher
+29310.0,29321.75,restock the hotel (swap carriers),operator
+29310.0,29338.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+29372.17,29417.17,gas cylinder change (argon),trained operator (gas)
+29417.17,29492.17,gas cylinder change (hydrogen),trained operator (gas)
+29790.0,29797.25,restock the hotel (swap carriers),operator
+29790.0,29800.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+33615.43,33660.43,maintenance: Quartz preheat tube (MT-13),operator
+33630.0,33640.0,"morning check (alarms, log, gauges)",operator
+33630.0,33660.0,data review and next campaign,researcher
+33630.0,33662.25,restock the hotel (swap carriers),operator
+33630.0,33740.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+33705.43,33795.43,maintenance: Cell viewport (MT-15),operator
+33840.43,33852.43,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+34064.87,34094.87,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+34110.0,34116.75,restock the hotel (swap carriers),operator
+34110.0,34118.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+35070.0,35080.0,"morning check (alarms, log, gauges)",operator
+35070.0,35100.0,data review and next campaign,researcher
+35070.0,35220.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+35070.0,35220.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+35070.0,35081.5,restock the hotel (swap carriers),operator
+35070.0,35096.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+35548.04,35568.04,"maintenance: spares, gas and supplies inventory and reorders",operator
+35550.0,35559.0,restock the hotel (swap carriers),operator
+35550.0,35566.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+36510.0,36520.0,"morning check (alarms, log, gauges)",operator
+36510.0,36540.0,data review and next campaign,researcher
+36510.0,36521.5,restock the hotel (swap carriers),operator
+36510.0,36536.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+36588.13,36618.13,"maintenance: Sample carriers, cleaning (MT-14)",operator
+36990.0,36998.5,restock the hotel (swap carriers),operator
+36990.0,37004.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+37950.0,37960.0,"morning check (alarms, log, gauges)",operator
+37950.0,37980.0,data review and next campaign,researcher
+37950.0,37962.0,restock the hotel (swap carriers),operator
+37950.0,37978.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+37979.34,38024.34,maintenance: Quartz preheat tube (MT-13),operator
+38069.34,38099.34,maintenance: Robot and station cameras (MT-18),operator
+38099.34,38114.34,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+38264.87,38279.87,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+38417.13,38423.13,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+38430.0,38437.5,restock the hotel (swap carriers),operator
+38430.0,38440.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+39390.0,39400.0,"morning check (alarms, log, gauges)",operator
+39390.0,39420.0,data review and next campaign,researcher
+39390.0,39401.5,restock the hotel (swap carriers),operator
+39390.0,39416.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+39418.83,39463.83,gas cylinder change (argon),trained operator (gas)
+39463.83,39538.83,gas cylinder change (hydrogen),trained operator (gas)
+39870.0,39877.5,restock the hotel (swap carriers),operator
+39870.0,39880.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+43695.44,43760.94,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+43710.0,43720.0,"morning check (alarms, log, gauges)",operator
+43710.0,43740.0,data review and next campaign,researcher
+43710.0,43719.75,restock the hotel (swap carriers),operator
+43710.0,43730.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+43760.94,43805.94,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+43805.94,43820.94,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+43820.94,43835.94,"maintenance: Mobile base, MiR250: quarterly (MT-49)",operator
+43835.94,43850.94,maintenance: Indenter punch tips (MT-54),operator
+43835.94,43955.94,maintenance: In-situ probe service (MT-55),technician
+44190.0,44196.25,restock the hotel (swap carriers),operator
+44190.0,44196.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+45150.0,45160.0,"morning check (alarms, log, gauges)",operator
+45150.0,45180.0,data review and next campaign,researcher
+45150.0,45300.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+45150.0,45161.5,restock the hotel (swap carriers),operator
+45150.0,45176.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+45290.21,45335.21,maintenance: Quartz preheat tube (MT-13),operator
+45630.0,45638.0,restock the hotel (swap carriers),operator
+45630.0,45642.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+46579.51,46599.51,"maintenance: spares, gas and supplies inventory and reorders",operator
+46590.0,46600.0,"morning check (alarms, log, gauges)",operator
+46590.0,46620.0,data review and next campaign,researcher
+46590.0,46602.0,restock the hotel (swap carriers),operator
+46590.0,46618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+46718.24,46748.24,"maintenance: Sample carriers, cleaning (MT-14)",operator
+47070.0,47078.5,restock the hotel (swap carriers),operator
+47070.0,47084.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+48030.0,48040.0,"morning check (alarms, log, gauges)",operator
+48030.0,48060.0,data review and next campaign,researcher
+48030.0,48180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+48030.0,48041.5,restock the hotel (swap carriers),operator
+48030.0,48056.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+48038.52,48098.52,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+48374.38,48389.38,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+48457.23,48517.23,maintenance: software update and data backup check,researcher
+48510.0,48517.75,restock the hotel (swap carriers),operator
+48510.0,48522.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+48517.23,48523.23,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+49470.0,49480.0,"morning check (alarms, log, gauges)",operator
+49470.0,49500.0,data review and next campaign,researcher
+49470.0,49481.75,restock the hotel (swap carriers),operator
+49470.0,49498.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+49505.82,49550.82,gas cylinder change (argon),trained operator (gas)
+49550.82,49595.82,maintenance: Quartz preheat tube (MT-13),operator
+49640.82,49700.82,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+49950.0,49957.5,restock the hotel (swap carriers),operator
+49950.0,49960.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+53790.0,53800.0,"morning check (alarms, log, gauges)",operator
+53790.0,53820.0,data review and next campaign,researcher
+53790.0,53822.5,restock the hotel (swap carriers),operator
+53790.0,53900.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+53799.94,53814.94,maintenance: Scroll pump routine check (MT-06),operator
+53819.94,53939.94,"maintenance: Thermocouples, drift check (MT-11)",technician
+53939.94,53984.94,maintenance: Quartz preheat tube (MT-13),operator
+54270.0,54277.0,restock the hotel (swap carriers),operator
+54270.0,54278.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+55230.0,55240.0,"morning check (alarms, log, gauges)",operator
+55230.0,55260.0,data review and next campaign,researcher
+55230.0,55380.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+55230.0,55380.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+55230.0,55241.5,restock the hotel (swap carriers),operator
+55230.0,55256.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+55557.17,55594.81,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+55710.0,55718.5,restock the hotel (swap carriers),operator
+55710.0,55724.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+56650.01,56700.91,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+56670.0,56680.0,"morning check (alarms, log, gauges)",operator
+56670.0,56700.0,data review and next campaign,researcher
+56670.0,56681.75,restock the hotel (swap carriers),operator
+56670.0,56698.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+56700.91,56790.91,maintenance: Cell viewport (MT-15),operator
+56835.91,56865.91,"maintenance: Sample carriers, cleaning (MT-14)",operator
+56835.91,56855.91,"maintenance: spares, gas and supplies inventory and reorders",operator
+57150.0,57157.25,restock the hotel (swap carriers),operator
+57150.0,57160.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+58106.19,58151.19,maintenance: Quartz preheat tube (MT-13),operator
+58110.0,58120.0,"morning check (alarms, log, gauges)",operator
+58110.0,58140.0,data review and next campaign,researcher
+58110.0,58260.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+58110.0,58121.75,restock the hotel (swap carriers),operator
+58110.0,58138.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+58196.19,58271.19,gas cylinder change (hydrogen),trained operator (gas)
+58271.19,58301.19,maintenance: In-situ optics outside the vacuum (MT-17),operator
+58301.19,58307.19,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+58528.37,58543.37,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+58590.0,58596.75,restock the hotel (swap carriers),operator
+58590.0,58598.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+58613.62,58619.62,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+59549.85,59586.36,repair: failed pick or place (carrier dropped or misplaced),operator
+59550.0,59560.0,"morning check (alarms, log, gauges)",operator
+59550.0,59580.0,data review and next campaign,researcher
+59550.0,59556.25,restock the hotel (swap carriers),operator
+59550.0,59556.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+60030.0,60038.25,restock the hotel (swap carriers),operator
+60030.0,60044.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+63870.0,63880.0,"morning check (alarms, log, gauges)",operator
+63870.0,63900.0,data review and next campaign,researcher
+63870.0,63902.5,restock the hotel (swap carriers),operator
+63870.0,63980.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+63884.76,63929.76,maintenance: Quartz preheat tube (MT-13),operator
+63974.76,64004.76,maintenance: E-stops and door switches by hand (MT-33),technician
+64004.76,64094.76,"maintenance: Robot arm and control box, UR12e: every 6 months (MT-42)",technician
+64350.0,64357.0,restock the hotel (swap carriers),operator
+64350.0,64358.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+65305.55,65324.99,repair: failed pick or place (carrier dropped or misplaced),operator
+65310.0,65320.0,"morning check (alarms, log, gauges)",operator
+65310.0,65340.0,data review and next campaign,researcher
+65310.0,65460.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+65310.0,65460.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+65310.0,65319.25,restock the hotel (swap carriers),operator
+65310.0,65328.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+65790.0,65798.25,restock the hotel (swap carriers),operator
+65790.0,65804.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+66750.0,66760.0,"morning check (alarms, log, gauges)",operator
+66750.0,66780.0,data review and next campaign,researcher
+66750.0,66762.0,restock the hotel (swap carriers),operator
+66750.0,66778.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+66802.34,66847.34,gas cylinder change (argon),trained operator (gas)
+66931.22,66961.22,"maintenance: Sample carriers, cleaning (MT-14)",operator
+66931.22,66951.22,"maintenance: spares, gas and supplies inventory and reorders",operator
+67230.0,67238.0,restock the hotel (swap carriers),operator
+67230.0,67242.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+68190.0,68200.0,"morning check (alarms, log, gauges)",operator
+68190.0,68220.0,data review and next campaign,researcher
+68190.0,68340.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+68190.0,68201.5,restock the hotel (swap carriers),operator
+68190.0,68216.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+68190.58,68235.58,maintenance: Quartz preheat tube (MT-13),operator
+68649.69,68664.69,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+68670.0,68678.0,restock the hotel (swap carriers),operator
+68670.0,68682.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+69630.0,69640.0,"morning check (alarms, log, gauges)",operator
+69630.0,69660.0,data review and next campaign,researcher
+69630.0,69641.5,restock the hotel (swap carriers),operator
+69630.0,69656.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+69639.97,69684.97,gas cylinder change (argon),trained operator (gas)
+69684.97,69759.97,gas cylinder change (hydrogen),trained operator (gas)
+69759.97,69819.97,maintenance: Exhaust flow switches (MT-28),technician
+69819.97,69825.97,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+69825.97,69845.97,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+70110.0,70117.0,restock the hotel (swap carriers),operator
+70110.0,70118.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+75390.0,75400.0,"morning check (alarms, log, gauges)",operator
+75390.0,75420.0,data review and next campaign,researcher
+75390.0,75430.25,restock the hotel (swap carriers),operator
+75390.0,75532.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+75390.0,75435.0,maintenance: Quartz preheat tube (MT-13),operator
+75480.0,75495.0,"maintenance: Torque screwdriver and torque wrench (tools.csv TL-03, TL-04) (MT-56)",operator
+75870.0,75877.75,restock the hotel (swap carriers),operator
+75870.0,75882.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+76813.9,76903.9,maintenance: Cell viewport (MT-15),operator
+76830.0,76840.0,"morning check (alarms, log, gauges)",operator
+76830.0,76860.0,data review and next campaign,researcher
+76830.0,76841.75,restock the hotel (swap carriers),operator
+76830.0,76858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+76963.9,77023.9,maintenance: Control and safety enclosures (MT-58),technician
+77023.9,77053.9,"maintenance: Sample carriers, cleaning (MT-14)",operator
+77023.9,77043.9,"maintenance: spares, gas and supplies inventory and reorders",operator
+77310.0,77317.25,restock the hotel (swap carriers),operator
+77310.0,77320.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+78270.0,78280.0,"morning check (alarms, log, gauges)",operator
+78270.0,78300.0,data review and next campaign,researcher
+78270.0,78420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+78270.0,78420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+78270.0,78281.5,restock the hotel (swap carriers),operator
+78270.0,78296.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+78290.5,78302.5,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+78290.5,78320.5,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+78750.0,78758.5,restock the hotel (swap carriers),operator
+78750.0,78764.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+79710.0,79720.0,"morning check (alarms, log, gauges)",operator
+79710.0,79740.0,data review and next campaign,researcher
+79710.0,79721.5,restock the hotel (swap carriers),operator
+79710.0,79736.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+79724.16,79799.16,gas cylinder change (hydrogen),trained operator (gas)
+79799.16,79844.16,maintenance: Quartz preheat tube (MT-13),operator
+79889.16,79904.16,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+79919.16,79925.16,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+80190.0,80197.0,restock the hotel (swap carriers),operator
+80190.0,80198.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+84025.37,84070.37,repair: load cell overloaded by a punch crash,operator
+84027.44,84047.14,repair: MiR250 docking or navigation fault,operator
+84030.0,84040.0,"morning check (alarms, log, gauges)",operator
+84030.0,84060.0,data review and next campaign,researcher
+84030.0,84061.25,restock the hotel (swap carriers),operator
+84030.0,84136.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+84047.14,84092.14,maintenance: Quartz preheat tube (MT-13),operator
+84137.14,84167.14,maintenance: Robot and station cameras (MT-18),operator
+84167.14,84182.14,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+84510.0,84517.25,restock the hotel (swap carriers),operator
+84510.0,84520.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+85470.0,85480.0,"morning check (alarms, log, gauges)",operator
+85470.0,85500.0,data review and next campaign,researcher
+85470.0,85620.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+85470.0,85620.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+85470.0,85482.0,restock the hotel (swap carriers),operator
+85470.0,85498.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+85950.0,85958.5,restock the hotel (swap carriers),operator
+85950.0,85964.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+86880.62,86914.31,repair: failed pick or place (carrier dropped or misplaced),operator
+86910.0,86920.0,"morning check (alarms, log, gauges)",operator
+86910.0,86940.0,data review and next campaign,researcher
+86910.0,86915.25,restock the hotel (swap carriers),operator
+86910.0,86912.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+87127.78,87157.78,"maintenance: Sample carriers, cleaning (MT-14)",operator
+87127.78,87147.78,"maintenance: spares, gas and supplies inventory and reorders",operator
+87390.0,87398.25,restock the hotel (swap carriers),operator
+87390.0,87404.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+87404.55,88338.38,repair: UR12e protective stop or fault that needs a reset,operator
+88348.38,88363.38,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+88350.0,88360.0,"morning check (alarms, log, gauges)",operator
+88350.0,88380.0,data review and next campaign,researcher
+88350.0,88500.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+88350.0,88355.25,restock the hotel (swap carriers),operator
+88350.0,88352.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+88363.38,88408.38,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+88408.38,88423.38,maintenance: Indenter punch tips (MT-54),operator
+88830.0,88838.25,restock the hotel (swap carriers),operator
+88830.0,88844.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+89790.0,89800.0,"morning check (alarms, log, gauges)",operator
+89790.0,89820.0,data review and next campaign,researcher
+89790.0,89801.5,restock the hotel (swap carriers),operator
+89790.0,89816.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+89800.32,89845.32,gas cylinder change (argon),trained operator (gas)
+89845.32,89890.32,maintenance: Quartz preheat tube (MT-13),operator
+90027.93,90042.93,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+90042.93,90048.93,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+90270.0,90277.5,restock the hotel (swap carriers),operator
+90270.0,90280.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+94100.94,94111.34,repair: MiR250 docking or navigation fault,operator
+94110.0,94120.0,"morning check (alarms, log, gauges)",operator
+94110.0,94140.0,data review and next campaign,researcher
+94110.0,94118.75,restock the hotel (swap carriers),operator
+94110.0,94126.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+94121.34,94181.34,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+94181.34,94241.34,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+94181.34,94241.34,maintenance: software update and data backup check,researcher
+94590.0,94597.25,restock the hotel (swap carriers),operator
+94590.0,94600.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+95534.88,95556.23,repair: UR12e protective stop or fault that needs a reset,operator
+95550.0,95560.0,"morning check (alarms, log, gauges)",operator
+95550.0,95580.0,data review and next campaign,researcher
+95550.0,95700.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+95550.0,95559.25,restock the hotel (swap carriers),operator
+95550.0,95568.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+96030.0,96038.25,restock the hotel (swap carriers),operator
+96030.0,96044.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+96990.0,97000.0,"morning check (alarms, log, gauges)",operator
+96990.0,97020.0,data review and next campaign,researcher
+96990.0,97002.0,restock the hotel (swap carriers),operator
+96990.0,97018.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+97214.92,97244.92,"maintenance: Sample carriers, cleaning (MT-14)",operator
+97214.92,97234.92,"maintenance: spares, gas and supplies inventory and reorders",operator
+97291.56,97336.56,maintenance: Quartz preheat tube (MT-13),operator
+97408.12,97435.39,repair: control software hang or device driver crash,researcher
+97470.0,97477.5,restock the hotel (swap carriers),operator
+97470.0,97480.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+98422.08,98437.08,maintenance: Scroll pump routine check (MT-06),operator
+98430.0,98440.0,"morning check (alarms, log, gauges)",operator
+98430.0,98460.0,data review and next campaign,researcher
+98430.0,98441.75,restock the hotel (swap carriers),operator
+98430.0,98458.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+98910.0,98918.25,restock the hotel (swap carriers),operator
+98910.0,98924.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+99868.69,99911.72,repair: control software hang or device driver crash,researcher
+99870.0,99880.0,"morning check (alarms, log, gauges)",operator
+99870.0,99900.0,data review and next campaign,researcher
+99870.0,99879.75,restock the hotel (swap carriers),operator
+99870.0,99890.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+99911.72,99956.72,gas cylinder change (argon),trained operator (gas)
+99956.72,100031.72,gas cylinder change (hydrogen),trained operator (gas)
+100183.42,100198.42,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+100198.42,100204.42,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+100350.0,100356.75,restock the hotel (swap carriers),operator
+100350.0,100358.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+104178.95,104203.21,repair: failed pick or place (carrier dropped or misplaced),operator
+104190.0,104200.0,"morning check (alarms, log, gauges)",operator
+104190.0,104220.0,data review and next campaign,researcher
+104190.0,104220.25,restock the hotel (swap carriers),operator
+104190.0,104292.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+104203.21,104248.21,maintenance: Quartz preheat tube (MT-13),operator
+104293.21,104383.21,maintenance: Cell viewport (MT-15),operator
+104428.21,104458.21,maintenance: In-situ optics outside the vacuum (MT-17),operator
+104458.21,104464.21,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+104670.0,104676.25,restock the hotel (swap carriers),operator
+104670.0,104676.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+105630.0,105640.0,"morning check (alarms, log, gauges)",operator
+105630.0,105660.0,data review and next campaign,researcher
+105630.0,105780.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+105630.0,105780.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+105630.0,105642.0,restock the hotel (swap carriers),operator
+105630.0,105658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+106110.0,106118.5,restock the hotel (swap carriers),operator
+106110.0,106124.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+107070.0,107080.0,"morning check (alarms, log, gauges)",operator
+107070.0,107100.0,data review and next campaign,researcher
+107070.0,107082.0,restock the hotel (swap carriers),operator
+107070.0,107098.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+107298.82,107328.82,"maintenance: Sample carriers, cleaning (MT-14)",operator
+107298.82,107318.82,"maintenance: spares, gas and supplies inventory and reorders",operator
+107550.0,107558.5,restock the hotel (swap carriers),operator
+107550.0,107564.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+108510.0,108520.0,"morning check (alarms, log, gauges)",operator
+108510.0,108540.0,data review and next campaign,researcher
+108510.0,108660.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+108510.0,108522.0,restock the hotel (swap carriers),operator
+108510.0,108538.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+108539.45,108584.45,maintenance: Quartz preheat tube (MT-13),operator
+108629.45,108659.45,maintenance: E-stops and door switches by hand (MT-33),technician
+108990.0,108997.5,restock the hotel (swap carriers),operator
+108990.0,109000.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+109950.0,109960.0,"morning check (alarms, log, gauges)",operator
+109950.0,109980.0,data review and next campaign,researcher
+109950.0,109962.0,restock the hotel (swap carriers),operator
+109950.0,109978.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+109987.4,110062.4,gas cylinder change (hydrogen),trained operator (gas)
+110279.84,110294.84,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+110294.84,110300.84,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+110430.0,110437.5,restock the hotel (swap carriers),operator
+110430.0,110440.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+114245.11,114290.11,maintenance: Quartz preheat tube (MT-13),operator
+114270.0,114280.0,"morning check (alarms, log, gauges)",operator
+114270.0,114300.0,data review and next campaign,researcher
+114270.0,114302.75,restock the hotel (swap carriers),operator
+114270.0,114382.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+114335.11,114355.11,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+114750.0,114758.25,restock the hotel (swap carriers),operator
+114750.0,114764.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+115710.0,115720.0,"morning check (alarms, log, gauges)",operator
+115710.0,115740.0,data review and next campaign,researcher
+115710.0,115860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+115710.0,115860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+115710.0,115722.0,restock the hotel (swap carriers),operator
+115710.0,115738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+115771.0,115816.0,gas cylinder change (argon),trained operator (gas)
+116190.0,116198.0,restock the hotel (swap carriers),operator
+116190.0,116202.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+117150.0,117160.0,"morning check (alarms, log, gauges)",operator
+117150.0,117180.0,data review and next campaign,researcher
+117150.0,117161.5,restock the hotel (swap carriers),operator
+117150.0,117176.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+117427.2,117457.2,"maintenance: Sample carriers, cleaning (MT-14)",operator
+117427.2,117447.2,"maintenance: spares, gas and supplies inventory and reorders",operator
+117630.0,117639.0,restock the hotel (swap carriers),operator
+117630.0,117646.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+118590.0,118600.0,"morning check (alarms, log, gauges)",operator
+118590.0,118620.0,data review and next campaign,researcher
+118590.0,118740.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+118590.0,118601.5,restock the hotel (swap carriers),operator
+118590.0,118616.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+118615.32,118660.32,maintenance: Quartz preheat tube (MT-13),operator
+119070.0,119078.0,restock the hotel (swap carriers),operator
+119070.0,119082.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+120030.0,120040.0,"morning check (alarms, log, gauges)",operator
+120030.0,120060.0,data review and next campaign,researcher
+120030.0,120041.5,restock the hotel (swap carriers),operator
+120030.0,120056.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+120040.76,120115.76,gas cylinder change (hydrogen),trained operator (gas)
+120404.45,120419.45,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+120419.45,120425.45,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+120510.0,120518.0,restock the hotel (swap carriers),operator
+120510.0,120522.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+124346.72,124368.52,repair: failed pick or place (carrier dropped or misplaced),operator
+124350.0,124360.0,"morning check (alarms, log, gauges)",operator
+124350.0,124380.0,data review and next campaign,researcher
+124350.0,124367.75,restock the hotel (swap carriers),operator
+124350.0,124402.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+124368.52,124413.52,maintenance: Quartz preheat tube (MT-13),operator
+124458.52,124578.52,maintenance: In-situ viewports (MT-16),operator
+124623.52,124713.52,"maintenance: Combustible gas detectors, calibration (MT-21)",technician
+124713.52,124725.52,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+124713.52,124743.52,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+124743.52,124758.52,maintenance: Thermocouple calibrator (tools.csv TL-37) (MT-57),operator
+124830.0,124835.25,restock the hotel (swap carriers),operator
+124830.0,124832.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+125790.0,125800.0,"morning check (alarms, log, gauges)",operator
+125790.0,125820.0,data review and next campaign,researcher
+125790.0,125940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+125790.0,125802.0,restock the hotel (swap carriers),operator
+125790.0,125818.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+125809.31,125899.31,maintenance: Cell viewport (MT-15),operator
+126270.0,126277.5,restock the hotel (swap carriers),operator
+126270.0,126280.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+127230.0,127240.0,"morning check (alarms, log, gauges)",operator
+127230.0,127260.0,data review and next campaign,researcher
+127230.0,127242.0,restock the hotel (swap carriers),operator
+127230.0,127258.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+127292.75,127337.75,gas cylinder change (argon),trained operator (gas)
+127554.39,127584.39,"maintenance: Sample carriers, cleaning (MT-14)",operator
+127554.39,127574.39,"maintenance: spares, gas and supplies inventory and reorders",operator
+127710.0,127718.25,restock the hotel (swap carriers),operator
+127710.0,127724.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+128670.0,128680.0,"morning check (alarms, log, gauges)",operator
+128670.0,128700.0,data review and next campaign,researcher
+128670.0,128820.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+128670.0,128681.75,restock the hotel (swap carriers),operator
+128670.0,128698.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+128683.66,128728.66,maintenance: Quartz preheat tube (MT-13),operator
+128773.66,128803.66,maintenance: Robot and station cameras (MT-18),operator
+128803.66,128818.66,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+129150.0,129157.5,restock the hotel (swap carriers),operator
+129150.0,129160.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+130110.0,130120.0,"morning check (alarms, log, gauges)",operator
+130110.0,130140.0,data review and next campaign,researcher
+130110.0,130122.0,restock the hotel (swap carriers),operator
+130110.0,130138.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+130363.19,134563.19,"maintenance: Mass flow controllers, recalibration (MT-07)",technician
+130590.0,130596.75,restock the hotel (swap carriers),operator
+130590.0,130598.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+134430.0,134440.0,"morning check (alarms, log, gauges)",operator
+134430.0,134460.0,data review and next campaign,researcher
+134563.19,134578.19,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+134578.19,134623.19,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+134623.19,134638.19,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+134638.19,134644.19,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+134644.19,134659.19,maintenance: Indenter punch tips (MT-54),operator
+134910.0,134916.75,restock the hotel (swap carriers),operator
+134910.0,134918.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+135870.0,135880.0,"morning check (alarms, log, gauges)",operator
+135870.0,135900.0,data review and next campaign,researcher
+135870.0,136020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+135870.0,135882.0,restock the hotel (swap carriers),operator
+135870.0,135898.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+136350.0,136358.5,restock the hotel (swap carriers),operator
+136350.0,136364.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+137306.78,137351.78,maintenance: Quartz preheat tube (MT-13),operator
+137310.0,137320.0,"morning check (alarms, log, gauges)",operator
+137310.0,137340.0,data review and next campaign,researcher
+137310.0,137321.75,restock the hotel (swap carriers),operator
+137310.0,137338.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+137478.22,137538.22,maintenance: software update and data backup check,researcher
+137681.32,137711.32,"maintenance: Sample carriers, cleaning (MT-14)",operator
+137681.32,137701.32,"maintenance: spares, gas and supplies inventory and reorders",operator
+137790.0,137797.25,restock the hotel (swap carriers),operator
+137790.0,137800.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+138723.92,138783.92,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+138750.0,138760.0,"morning check (alarms, log, gauges)",operator
+138750.0,138780.0,data review and next campaign,researcher
+138750.0,138900.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+138750.0,138761.75,restock the hotel (swap carriers),operator
+138750.0,138778.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+138783.92,138843.92,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+139230.0,139238.25,restock the hotel (swap carriers),operator
+139230.0,139244.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+140190.0,140200.0,"morning check (alarms, log, gauges)",operator
+140190.0,140220.0,data review and next campaign,researcher
+140190.0,140202.0,restock the hotel (swap carriers),operator
+140190.0,140218.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+140245.92,140290.92,gas cylinder change (argon),trained operator (gas)
+140290.92,140365.92,gas cylinder change (hydrogen),trained operator (gas)
+140670.0,140677.5,restock the hotel (swap carriers),operator
+140670.0,140680.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+144494.21,144509.21,maintenance: Scroll pump routine check (MT-06),operator
+144510.0,144520.0,"morning check (alarms, log, gauges)",operator
+144510.0,144540.0,data review and next campaign,researcher
+144510.0,144542.75,restock the hotel (swap carriers),operator
+144510.0,144622.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+144514.21,144559.21,maintenance: Quartz preheat tube (MT-13),operator
+144604.21,144619.21,"maintenance: Fire extinguishers, annual maintenance (MT-38)",operator
+144755.08,144770.08,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+144770.08,144776.08,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+144990.0,144997.75,restock the hotel (swap carriers),operator
+144990.0,145002.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+145950.0,145960.0,"morning check (alarms, log, gauges)",operator
+145950.0,145980.0,data review and next campaign,researcher
+145950.0,146100.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+145950.0,146100.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+145950.0,145961.5,restock the hotel (swap carriers),operator
+145950.0,145976.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+146430.0,146438.5,restock the hotel (swap carriers),operator
+146430.0,146444.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+147390.0,147400.0,"morning check (alarms, log, gauges)",operator
+147390.0,147420.0,data review and next campaign,researcher
+147390.0,147402.0,restock the hotel (swap carriers),operator
+147390.0,147418.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+147761.7,147791.7,"maintenance: Sample carriers, cleaning (MT-14)",operator
+147761.7,147781.7,"maintenance: spares, gas and supplies inventory and reorders",operator
+147870.0,147878.5,restock the hotel (swap carriers),operator
+147870.0,147884.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+148807.61,148852.61,maintenance: Quartz preheat tube (MT-13),operator
+148830.0,148840.0,"morning check (alarms, log, gauges)",operator
+148830.0,148860.0,data review and next campaign,researcher
+148830.0,148980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+148830.0,148841.75,restock the hotel (swap carriers),operator
+148830.0,148858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+148897.61,148987.61,maintenance: Cell viewport (MT-15),operator
+149032.61,149062.61,maintenance: In-situ optics outside the vacuum (MT-17),operator
+149062.61,149092.61,maintenance: Cooling water flow switch (MT-30),technician
+149092.61,149098.61,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+149310.0,149316.25,restock the hotel (swap carriers),operator
+149310.0,149316.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+150270.0,150280.0,"morning check (alarms, log, gauges)",operator
+150270.0,150300.0,data review and next campaign,researcher
+150270.0,150282.0,restock the hotel (swap carriers),operator
+150270.0,150298.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+150306.93,150351.93,gas cylinder change (argon),trained operator (gas)
+150351.93,150426.93,gas cylinder change (hydrogen),trained operator (gas)
+150750.0,150757.5,restock the hotel (swap carriers),operator
+150750.0,150760.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+154568.63,154604.3,repair: failed pick or place (carrier dropped or misplaced),operator
+154590.0,154600.0,"morning check (alarms, log, gauges)",operator
+154590.0,154620.0,data review and next campaign,researcher
+154590.0,154600.25,restock the hotel (swap carriers),operator
+154590.0,154612.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+154604.3,154634.3,maintenance: E-stops and door switches by hand (MT-33),technician
+154852.49,154867.49,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+154867.49,154873.49,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+155070.0,155077.75,restock the hotel (swap carriers),operator
+155070.0,155082.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+156030.0,156040.0,"morning check (alarms, log, gauges)",operator
+156030.0,156060.0,data review and next campaign,researcher
+156030.0,156180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+156030.0,156042.0,restock the hotel (swap carriers),operator
+156030.0,156058.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+156046.93,156091.93,maintenance: Quartz preheat tube (MT-13),operator
+156510.0,156518.0,restock the hotel (swap carriers),operator
+156510.0,156522.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+157470.0,157480.0,"morning check (alarms, log, gauges)",operator
+157470.0,157500.0,data review and next campaign,researcher
+157470.0,157482.0,restock the hotel (swap carriers),operator
+157470.0,157498.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+157536.76,157556.76,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+157880.19,157910.19,"maintenance: Sample carriers, cleaning (MT-14)",operator
+157880.19,157900.19,"maintenance: spares, gas and supplies inventory and reorders",operator
+157950.0,157958.0,restock the hotel (swap carriers),operator
+157950.0,157962.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+158910.0,158920.0,"morning check (alarms, log, gauges)",operator
+158910.0,158940.0,data review and next campaign,researcher
+158910.0,159060.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+158910.0,158922.0,restock the hotel (swap carriers),operator
+158910.0,158938.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+158929.23,159019.23,maintenance: Thermocouple replacement (MT-12),technician
+159390.0,159397.5,restock the hotel (swap carriers),operator
+159390.0,159400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+160339.84,160384.84,maintenance: Quartz preheat tube (MT-13),operator
+160350.0,160360.0,"morning check (alarms, log, gauges)",operator
+160350.0,160380.0,data review and next campaign,researcher
+160350.0,160361.75,restock the hotel (swap carriers),operator
+160350.0,160378.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+160830.0,160837.75,restock the hotel (swap carriers),operator
+160830.0,160842.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+164660.84,164712.05,repair: control software hang or device driver crash,researcher
+164670.0,164680.0,"morning check (alarms, log, gauges)",operator
+164670.0,164700.0,data review and next campaign,researcher
+164670.0,164683.25,restock the hotel (swap carriers),operator
+164670.0,164704.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+165000.53,165015.53,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+165015.53,165021.53,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+165150.0,165157.75,restock the hotel (swap carriers),operator
+165150.0,165162.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+166110.0,166120.0,"morning check (alarms, log, gauges)",operator
+166110.0,166140.0,data review and next campaign,researcher
+166110.0,166260.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+166110.0,166122.0,restock the hotel (swap carriers),operator
+166110.0,166138.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+166590.0,166598.5,restock the hotel (swap carriers),operator
+166590.0,166604.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+167550.0,167560.0,"morning check (alarms, log, gauges)",operator
+167550.0,167580.0,data review and next campaign,researcher
+167550.0,167562.0,restock the hotel (swap carriers),operator
+167550.0,167578.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+167568.56,167613.56,maintenance: Quartz preheat tube (MT-13),operator
+167964.79,167994.79,"maintenance: Sample carriers, cleaning (MT-14)",operator
+167964.79,167984.79,"maintenance: spares, gas and supplies inventory and reorders",operator
+168030.0,168037.5,restock the hotel (swap carriers),operator
+168030.0,168040.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+168990.0,169000.0,"morning check (alarms, log, gauges)",operator
+168990.0,169020.0,data review and next campaign,researcher
+168990.0,169140.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+168990.0,169002.0,restock the hotel (swap carriers),operator
+168990.0,169018.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+168995.07,169040.07,gas cylinder change (argon),trained operator (gas)
+169040.07,169052.07,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+169040.07,169070.07,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+169470.0,169478.0,restock the hotel (swap carriers),operator
+169470.0,169482.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+170430.0,170440.0,"morning check (alarms, log, gauges)",operator
+170430.0,170460.0,data review and next campaign,researcher
+170430.0,170442.0,restock the hotel (swap carriers),operator
+170430.0,170458.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+170478.19,170553.19,gas cylinder change (ethylene),trained operator (gas)
+170553.19,170628.19,gas cylinder change (hydrogen),trained operator (gas)
+170910.0,170917.0,restock the hotel (swap carriers),operator
+170910.0,170918.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+174720.0,174788.91,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+174750.0,174760.0,"morning check (alarms, log, gauges)",operator
+174750.0,174780.0,data review and next campaign,researcher
+174750.0,174755.75,restock the hotel (swap carriers),operator
+174750.0,174754.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+174788.91,174805.94,repair: control software hang or device driver crash,researcher
+174805.94,174835.94,maintenance: Robot and station cameras (MT-18),operator
+174835.94,174850.94,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+175136.42,175151.42,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+175151.42,175157.42,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+175230.0,175237.75,restock the hotel (swap carriers),operator
+175230.0,175242.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+176172.1,176253.03,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+176190.0,176200.0,"morning check (alarms, log, gauges)",operator
+176190.0,176220.0,data review and next campaign,researcher
+176190.0,176340.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+176190.0,176197.75,restock the hotel (swap carriers),operator
+176190.0,176202.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+176253.03,176298.03,maintenance: Quartz preheat tube (MT-13),operator
+176343.03,176358.03,"maintenance: Mobile base, MiR250: quarterly (MT-49)",operator
+176358.03,176478.03,maintenance: In-situ probe service (MT-55),technician
+176670.0,176675.75,restock the hotel (swap carriers),operator
+176670.0,176674.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+177630.0,177640.0,"morning check (alarms, log, gauges)",operator
+177630.0,177660.0,data review and next campaign,researcher
+177630.0,177642.0,restock the hotel (swap carriers),operator
+177630.0,177658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+177902.74,177941.48,repair: failed pick or place (carrier dropped or misplaced),operator
+178085.64,178115.64,"maintenance: Sample carriers, cleaning (MT-14)",operator
+178085.64,178105.64,"maintenance: spares, gas and supplies inventory and reorders",operator
+178110.0,178118.5,restock the hotel (swap carriers),operator
+178110.0,178124.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+179055.37,179145.37,maintenance: Cell viewport (MT-15),operator
+179070.0,179080.0,"morning check (alarms, log, gauges)",operator
+179070.0,179100.0,data review and next campaign,researcher
+179070.0,179081.75,restock the hotel (swap carriers),operator
+179070.0,179098.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+179190.37,179205.37,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+179205.37,179250.37,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+179250.37,179265.37,maintenance: Indenter punch tips (MT-54),operator
+179550.0,179557.25,restock the hotel (swap carriers),operator
+179550.0,179560.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+180510.0,180520.0,"morning check (alarms, log, gauges)",operator
+180510.0,180540.0,data review and next campaign,researcher
+180510.0,180522.0,restock the hotel (swap carriers),operator
+180510.0,180538.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+180547.29,180592.29,gas cylinder change (argon),trained operator (gas)
+180592.29,180637.29,maintenance: Quartz preheat tube (MT-13),operator
+180763.65,180823.65,maintenance: software update and data backup check,researcher
+180990.0,180997.0,restock the hotel (swap carriers),operator
+180990.0,180998.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+184811.78,184961.78,"maintenance: KF and ISO joints, FKM centering rings (MT-02)",technician
+184830.0,184840.0,"morning check (alarms, log, gauges)",operator
+184830.0,184860.0,data review and next campaign,researcher
+184830.0,184862.75,restock the hotel (swap carriers),operator
+184830.0,184942.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+185021.78,185066.78,maintenance: Quartz preheat tube (MT-13),operator
+185111.78,185171.78,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+185171.78,185231.78,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+185253.48,185268.48,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+185268.48,185274.48,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+185310.0,185315.75,restock the hotel (swap carriers),operator
+185310.0,185314.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+186258.53,186378.53,"maintenance: Thermocouples, drift check (MT-11)",technician
+186270.0,186280.0,"morning check (alarms, log, gauges)",operator
+186270.0,186300.0,data review and next campaign,researcher
+186270.0,186420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+186270.0,186420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+186270.0,186281.75,restock the hotel (swap carriers),operator
+186270.0,186298.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+186750.0,186757.75,restock the hotel (swap carriers),operator
+186750.0,186762.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+187710.0,187720.0,"morning check (alarms, log, gauges)",operator
+187710.0,187740.0,data review and next campaign,researcher
+187710.0,187722.0,restock the hotel (swap carriers),operator
+187710.0,187738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+188119.37,188131.57,repair: MiR250 docking or navigation fault,operator
+188190.0,188198.0,restock the hotel (swap carriers),operator
+188190.0,188202.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+188202.81,188232.81,"maintenance: Sample carriers, cleaning (MT-14)",operator
+188202.81,188222.81,"maintenance: spares, gas and supplies inventory and reorders",operator
+189150.0,189160.0,"morning check (alarms, log, gauges)",operator
+189150.0,189180.0,data review and next campaign,researcher
+189150.0,189300.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+189150.0,189162.0,restock the hotel (swap carriers),operator
+189150.0,189178.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+189184.2,189199.2,maintenance: Scroll pump routine check (MT-06),operator
+189204.2,189249.2,maintenance: Quartz preheat tube (MT-13),operator
+189630.0,189637.5,restock the hotel (swap carriers),operator
+189630.0,189640.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+190590.0,190600.0,"morning check (alarms, log, gauges)",operator
+190590.0,190620.0,data review and next campaign,researcher
+190590.0,190602.0,restock the hotel (swap carriers),operator
+190590.0,190618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+190623.55,190698.55,gas cylinder change (hydrogen),trained operator (gas)
+191070.0,191078.0,restock the hotel (swap carriers),operator
+191070.0,191082.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+194910.0,194920.0,"morning check (alarms, log, gauges)",operator
+194910.0,194940.0,data review and next campaign,researcher
+194910.0,194942.5,restock the hotel (swap carriers),operator
+194910.0,195020.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+194917.02,194962.02,gas cylinder change (argon),trained operator (gas)
+194962.02,195007.02,maintenance: Quartz preheat tube (MT-13),operator
+195052.02,195082.02,maintenance: In-situ optics outside the vacuum (MT-17),operator
+195082.02,195088.02,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+195371.03,195386.03,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+195386.03,195392.03,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+195390.0,195397.25,restock the hotel (swap carriers),operator
+195390.0,195400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+196350.0,196360.0,"morning check (alarms, log, gauges)",operator
+196350.0,196380.0,data review and next campaign,researcher
+196350.0,196500.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+196350.0,196500.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+196350.0,196361.75,restock the hotel (swap carriers),operator
+196350.0,196378.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+196830.0,196838.5,restock the hotel (swap carriers),operator
+196830.0,196844.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+197763.3,197853.3,maintenance: Cell viewport (MT-15),operator
+197790.0,197800.0,"morning check (alarms, log, gauges)",operator
+197790.0,197820.0,data review and next campaign,researcher
+197790.0,197802.25,restock the hotel (swap carriers),operator
+197790.0,197820.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+198270.0,198277.75,restock the hotel (swap carriers),operator
+198270.0,198282.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+199230.0,199240.0,"morning check (alarms, log, gauges)",operator
+199230.0,199260.0,data review and next campaign,researcher
+199230.0,199380.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+199230.0,199241.5,restock the hotel (swap carriers),operator
+199230.0,199256.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+199261.71,199306.71,maintenance: Quartz preheat tube (MT-13),operator
+199351.71,199381.71,"maintenance: Sample carriers, cleaning (MT-14)",operator
+199351.71,199396.71,maintenance: Over-temperature limits (MT-29),technician
+199396.71,199426.71,maintenance: E-stops and door switches by hand (MT-33),technician
+199426.71,199446.71,"maintenance: spares, gas and supplies inventory and reorders",operator
+199710.0,199717.0,restock the hotel (swap carriers),operator
+199710.0,199718.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+200670.0,200680.0,"morning check (alarms, log, gauges)",operator
+200670.0,200700.0,data review and next campaign,researcher
+200670.0,200682.0,restock the hotel (swap carriers),operator
+200670.0,200698.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+200686.18,200761.18,gas cylinder change (hydrogen),trained operator (gas)
+200761.18,200781.18,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+201150.0,201158.0,restock the hotel (swap carriers),operator
+201150.0,201162.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+204977.92,205022.92,maintenance: Quartz preheat tube (MT-13),operator
+204990.0,205000.0,"morning check (alarms, log, gauges)",operator
+204990.0,205020.0,data review and next campaign,researcher
+204990.0,205022.75,restock the hotel (swap carriers),operator
+204990.0,205102.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+205470.0,205477.75,restock the hotel (swap carriers),operator
+205470.0,205482.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+206404.93,206419.93,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+206419.93,206425.93,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+206430.0,206440.0,"morning check (alarms, log, gauges)",operator
+206430.0,206460.0,data review and next campaign,researcher
+206430.0,206580.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+206430.0,206580.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+206430.0,206442.0,restock the hotel (swap carriers),operator
+206430.0,206458.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+206496.39,206541.39,gas cylinder change (argon),trained operator (gas)
+206910.0,206918.0,restock the hotel (swap carriers),operator
+206910.0,206922.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+207854.75,207898.97,repair: control software hang or device driver crash,researcher
+207870.0,207880.0,"morning check (alarms, log, gauges)",operator
+207870.0,207900.0,data review and next campaign,researcher
+207870.0,207880.25,restock the hotel (swap carriers),operator
+207870.0,207892.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+208350.0,208358.25,restock the hotel (swap carriers),operator
+208350.0,208364.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+209283.57,209328.57,maintenance: Quartz preheat tube (MT-13),operator
+209310.0,209320.0,"morning check (alarms, log, gauges)",operator
+209310.0,209340.0,data review and next campaign,researcher
+209310.0,209460.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+209310.0,209321.75,restock the hotel (swap carriers),operator
+209310.0,209338.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+209468.75,209498.75,"maintenance: Sample carriers, cleaning (MT-14)",operator
+209538.82,209558.82,"maintenance: spares, gas and supplies inventory and reorders",operator
+209790.0,209797.75,restock the hotel (swap carriers),operator
+209790.0,209802.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+210750.0,210760.0,"morning check (alarms, log, gauges)",operator
+210750.0,210780.0,data review and next campaign,researcher
+210750.0,210762.0,restock the hotel (swap carriers),operator
+210750.0,210778.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+210787.89,210832.89,gas cylinder change (argon),trained operator (gas)
+210832.89,210907.89,gas cylinder change (hydrogen),trained operator (gas)
+211230.0,211237.5,restock the hotel (swap carriers),operator
+211230.0,211240.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+216481.91,216505.65,repair: MiR250 docking or navigation fault,operator
+216505.65,216550.65,maintenance: Quartz preheat tube (MT-13),operator
+216510.0,216520.0,"morning check (alarms, log, gauges)",operator
+216510.0,216540.0,data review and next campaign,researcher
+216510.0,216529.25,restock the hotel (swap carriers),operator
+216510.0,216568.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+216595.65,216625.65,maintenance: Face velocity of the gas cabinet and the nanomaterial enclosure (MT-36),technician
+216595.65,216607.65,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+216595.65,216610.65,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+216610.65,216616.65,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+216616.65,216646.65,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+216646.65,216736.65,"maintenance: Mobile base, MiR250: every 6 months (MT-50)",technician
+216990.0,216996.75,restock the hotel (swap carriers),operator
+216990.0,216998.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+217950.0,217960.0,"morning check (alarms, log, gauges)",operator
+217950.0,217980.0,data review and next campaign,researcher
+217950.0,217962.0,restock the hotel (swap carriers),operator
+217950.0,217978.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+218430.0,218438.5,restock the hotel (swap carriers),operator
+218430.0,218444.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+219390.0,219400.0,"morning check (alarms, log, gauges)",operator
+219390.0,219420.0,data review and next campaign,researcher
+219390.0,219540.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+219390.0,219401.5,restock the hotel (swap carriers),operator
+219390.0,219416.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+219393.78,219423.78,maintenance: Robot and station cameras (MT-18),operator
+219423.78,219438.78,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+219575.67,219605.67,"maintenance: Sample carriers, cleaning (MT-14)",operator
+219644.22,219664.22,"maintenance: spares, gas and supplies inventory and reorders",operator
+219744.96,219789.96,repair: load cell overloaded by a punch crash,operator
+219793.43,219883.43,maintenance: Cell viewport (MT-15),operator
+219870.0,219877.75,restock the hotel (swap carriers),operator
+219870.0,219882.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+220830.0,220840.0,"morning check (alarms, log, gauges)",operator
+220830.0,220860.0,data review and next campaign,researcher
+220830.0,220841.25,restock the hotel (swap carriers),operator
+220830.0,220856.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+220840.66,220885.66,maintenance: Quartz preheat tube (MT-13),operator
+221310.0,221318.0,restock the hotel (swap carriers),operator
+221310.0,221322.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+225134.12,225179.12,repair: load cell overloaded by a punch crash,operator
+225150.0,225160.0,"morning check (alarms, log, gauges)",operator
+225150.0,225180.0,data review and next campaign,researcher
+225150.0,225182.5,restock the hotel (swap carriers),operator
+225150.0,225260.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+225173.04,225218.04,maintenance: Quartz preheat tube (MT-13),operator
+225263.04,225278.04,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+225278.04,225323.04,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+225323.04,225338.04,maintenance: Indenter punch tips (MT-54),operator
+225323.04,225383.04,maintenance: software update and data backup check,researcher
+225630.0,225637.0,restock the hotel (swap carriers),operator
+225630.0,225638.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+226590.0,226600.0,"morning check (alarms, log, gauges)",operator
+226590.0,226620.0,data review and next campaign,researcher
+226590.0,226740.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+226590.0,226740.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+226590.0,226602.0,restock the hotel (swap carriers),operator
+226590.0,226618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+226718.4,226733.4,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+226733.4,226739.4,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+226808.51,226898.51,maintenance: Safety controller checkout (MT-27),technician
+227070.0,227077.5,restock the hotel (swap carriers),operator
+227070.0,227080.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+228030.0,228040.0,"morning check (alarms, log, gauges)",operator
+228030.0,228060.0,data review and next campaign,researcher
+228030.0,228042.0,restock the hotel (swap carriers),operator
+228030.0,228058.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+228077.51,228152.51,gas cylinder change (hydrogen),trained operator (gas)
+228510.0,228518.0,restock the hotel (swap carriers),operator
+228510.0,228522.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+229470.0,229480.0,"morning check (alarms, log, gauges)",operator
+229470.0,229500.0,data review and next campaign,researcher
+229470.0,229620.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+229470.0,229481.5,restock the hotel (swap carriers),operator
+229470.0,229496.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+229482.32,229527.32,maintenance: Quartz preheat tube (MT-13),operator
+229572.32,229632.32,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+229632.32,229692.32,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+229718.44,229748.44,"maintenance: Sample carriers, cleaning (MT-14)",operator
+229786.07,229806.07,"maintenance: spares, gas and supplies inventory and reorders",operator
+229950.0,229957.5,restock the hotel (swap carriers),operator
+229950.0,229960.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+230910.0,230920.0,"morning check (alarms, log, gauges)",operator
+230910.0,230940.0,data review and next campaign,researcher
+230910.0,230921.5,restock the hotel (swap carriers),operator
+230910.0,230936.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+230912.73,230957.73,gas cylinder change (argon),trained operator (gas)
+231390.0,231398.5,restock the hotel (swap carriers),operator
+231390.0,231404.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+254928.24,255048.24,"repair: indenter stage, load cell or laser sensor failure",technician
+235212.03,235245.93,repair: utility power outage,operator
+235230.0,235240.0,"morning check (alarms, log, gauges)",operator
+235230.0,235260.0,data review and next campaign,researcher
+235230.0,235257.75,restock the hotel (swap carriers),operator
+235230.0,235322.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+235245.93,235260.93,maintenance: Scroll pump routine check (MT-06),operator
+235265.93,235310.93,maintenance: Quartz preheat tube (MT-13),operator
+235710.0,235717.25,restock the hotel (swap carriers),operator
+235710.0,235720.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+236670.0,236680.0,"morning check (alarms, log, gauges)",operator
+236670.0,236700.0,data review and next campaign,researcher
+236670.0,236820.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+236670.0,236820.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+236670.0,236682.0,restock the hotel (swap carriers),operator
+236670.0,236698.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+236844.7,236859.7,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+236859.7,236865.7,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+237150.0,237158.5,restock the hotel (swap carriers),operator
+237150.0,237164.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+238109.15,238185.16,repair: thermocouple open or out of calibration,technician
+238110.0,238120.0,"morning check (alarms, log, gauges)",operator
+238110.0,238140.0,data review and next campaign,researcher
+238110.0,238117.75,restock the hotel (swap carriers),operator
+238110.0,238122.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+238590.0,238596.75,restock the hotel (swap carriers),operator
+238590.0,238598.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+239550.0,239560.0,"morning check (alarms, log, gauges)",operator
+239550.0,239580.0,data review and next campaign,researcher
+239550.0,239700.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+239550.0,239561.5,restock the hotel (swap carriers),operator
+239550.0,239576.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+239570.28,239600.28,maintenance: In-situ optics outside the vacuum (MT-17),operator
+239600.28,239606.28,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+239741.54,239786.54,maintenance: Quartz preheat tube (MT-13),operator
+239831.54,239861.54,"maintenance: Sample carriers, cleaning (MT-14)",operator
+239831.54,239921.54,maintenance: Cell viewport (MT-15),operator
+239966.54,239986.54,"maintenance: spares, gas and supplies inventory and reorders",operator
+240030.0,240036.5,restock the hotel (swap carriers),operator
+240030.0,240036.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+240990.0,241000.0,"morning check (alarms, log, gauges)",operator
+240990.0,241020.0,data review and next campaign,researcher
+240990.0,241002.0,restock the hotel (swap carriers),operator
+240990.0,241018.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+241035.28,241080.28,gas cylinder change (argon),trained operator (gas)
+241080.28,241155.28,gas cylinder change (hydrogen),trained operator (gas)
+241470.0,241477.5,restock the hotel (swap carriers),operator
+241470.0,241480.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+246724.1,246770.85,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder),trained operator (gas)
+246750.0,246760.0,"morning check (alarms, log, gauges)",operator
+246750.0,246780.0,data review and next campaign,researcher
+246750.0,246769.25,restock the hotel (swap carriers),operator
+246750.0,246808.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+246785.85,246815.85,maintenance: E-stops and door switches by hand (MT-33),technician
+246815.85,246835.85,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+246966.53,247011.53,maintenance: Quartz preheat tube (MT-13),operator
+247056.53,247071.53,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+247071.53,247077.53,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+247230.0,247237.25,restock the hotel (swap carriers),operator
+247230.0,247240.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+248175.25,248209.6,repair: utility power outage,operator
+248190.0,248200.0,"morning check (alarms, log, gauges)",operator
+248190.0,248220.0,data review and next campaign,researcher
+248190.0,248199.25,restock the hotel (swap carriers),operator
+248190.0,248208.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+248209.6,248269.6,maintenance: Gas fittings broken outside the scheduled tasks (MT-04),trained operator (gas)
+248670.0,248677.25,restock the hotel (swap carriers),operator
+248670.0,248680.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+249630.0,249640.0,"morning check (alarms, log, gauges)",operator
+249630.0,249660.0,data review and next campaign,researcher
+249630.0,249780.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+249630.0,249642.0,restock the hotel (swap carriers),operator
+249630.0,249658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+249939.93,249969.93,"maintenance: Sample carriers, cleaning (MT-14)",operator
+250077.78,250097.78,"maintenance: spares, gas and supplies inventory and reorders",operator
+250110.0,250118.5,restock the hotel (swap carriers),operator
+250110.0,250124.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+251054.05,251099.05,maintenance: Quartz preheat tube (MT-13),operator
+251070.0,251080.0,"morning check (alarms, log, gauges)",operator
+251070.0,251100.0,data review and next campaign,researcher
+251070.0,251081.75,restock the hotel (swap carriers),operator
+251070.0,251098.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+251550.0,251557.75,restock the hotel (swap carriers),operator
+251550.0,251562.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+255386.09,255414.69,repair: control software hang or device driver crash,researcher
+255390.0,255400.0,"morning check (alarms, log, gauges)",operator
+255390.0,255420.0,data review and next campaign,researcher
+255390.0,255403.25,restock the hotel (swap carriers),operator
+255390.0,255424.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+255414.69,255444.69,maintenance: Exhausted gas cabinet (MT-35),operator
+255870.0,255878.25,restock the hotel (swap carriers),operator
+255870.0,255884.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+256804.0,256924.0,maintenance: In-situ viewports (MT-16),operator
+256830.0,256840.0,"morning check (alarms, log, gauges)",operator
+256830.0,256860.0,data review and next campaign,researcher
+256830.0,256980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+256830.0,256980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+256830.0,256841.75,restock the hotel (swap carriers),operator
+256830.0,256858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+257199.84,257214.84,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+257214.84,257220.84,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+257310.0,257317.25,restock the hotel (swap carriers),operator
+257310.0,257320.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+258249.33,258294.33,maintenance: Quartz preheat tube (MT-13),operator
+258270.0,258280.0,"morning check (alarms, log, gauges)",operator
+258270.0,258300.0,data review and next campaign,researcher
+258270.0,258281.75,restock the hotel (swap carriers),operator
+258270.0,258298.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+258750.0,258757.75,restock the hotel (swap carriers),operator
+258750.0,258762.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+259710.0,259720.0,"morning check (alarms, log, gauges)",operator
+259710.0,259740.0,data review and next campaign,researcher
+259710.0,259860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+259710.0,259722.0,restock the hotel (swap carriers),operator
+259710.0,259738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+259738.08,259783.08,gas cylinder change (argon),trained operator (gas)
+260082.4,260112.4,"maintenance: Sample carriers, cleaning (MT-14)",operator
+260190.0,260198.0,restock the hotel (swap carriers),operator
+260190.0,260202.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+261121.65,261157.05,repair: failed pick or place (carrier dropped or misplaced),operator
+261150.0,261160.0,"morning check (alarms, log, gauges)",operator
+261150.0,261180.0,data review and next campaign,researcher
+261150.0,261159.75,restock the hotel (swap carriers),operator
+261150.0,261170.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+261157.05,261232.05,gas cylinder change (hydrogen),trained operator (gas)
+261232.05,261244.05,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+261232.05,261262.05,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+261262.05,261282.05,"maintenance: spares, gas and supplies inventory and reorders",operator
+261630.0,261637.25,restock the hotel (swap carriers),operator
+261630.0,261640.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+265466.38,265493.1,repair: carrier broken at a transfer,operator
+265470.0,265480.0,"morning check (alarms, log, gauges)",operator
+265470.0,265500.0,data review and next campaign,researcher
+265470.0,265498.75,restock the hotel (swap carriers),operator
+265470.0,265566.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+265493.1,265538.1,maintenance: Quartz preheat tube (MT-13),operator
+265583.1,265613.1,maintenance: Robot and station cameras (MT-18),operator
+265613.1,265628.1,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+265847.55,265937.55,maintenance: Cell viewport (MT-15),operator
+265950.0,265956.5,restock the hotel (swap carriers),operator
+265950.0,265956.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+268349.39,268382.55,repair: failed pick or place (carrier dropped or misplaced),operator
+268350.0,268360.0,"morning check (alarms, log, gauges)",operator
+268350.0,268380.0,data review and next campaign,researcher
+268350.0,268355.5,restock the hotel (swap carriers),operator
+268350.0,268352.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+268392.55,268572.55,maintenance: Substrate heater (MT-19),technician
+268632.55,268647.55,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+268647.55,268653.55,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+268653.55,268713.55,maintenance: software update and data backup check,researcher
+268830.0,268835.75,restock the hotel (swap carriers),operator
+268830.0,268834.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+269785.99,269800.99,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+269790.0,269800.0,"morning check (alarms, log, gauges)",operator
+269790.0,269820.0,data review and next campaign,researcher
+269790.0,269940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+269790.0,269801.75,restock the hotel (swap carriers),operator
+269790.0,269818.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+269800.99,269845.99,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+269845.99,269860.99,maintenance: Indenter punch tips (MT-54),operator
+270187.23,270217.23,"maintenance: Sample carriers, cleaning (MT-14)",operator
+270270.0,270278.25,restock the hotel (swap carriers),operator
+270270.0,270284.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+271230.0,271240.0,"morning check (alarms, log, gauges)",operator
+271230.0,271260.0,data review and next campaign,researcher
+271230.0,271241.5,restock the hotel (swap carriers),operator
+271230.0,271256.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+271239.15,271284.15,gas cylinder change (argon),trained operator (gas)
+271364.83,271384.83,"maintenance: spares, gas and supplies inventory and reorders",operator
+271710.0,271718.0,restock the hotel (swap carriers),operator
+271710.0,271722.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+275550.0,275560.0,"morning check (alarms, log, gauges)",operator
+275550.0,275580.0,data review and next campaign,researcher
+275550.0,275583.0,restock the hotel (swap carriers),operator
+275550.0,275662.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+275565.1,275610.1,maintenance: Quartz preheat tube (MT-13),operator
+275655.1,275715.1,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+275715.1,275775.1,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+276030.0,276037.5,restock the hotel (swap carriers),operator
+276030.0,276040.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+276990.0,277000.0,"morning check (alarms, log, gauges)",operator
+276990.0,277020.0,data review and next campaign,researcher
+276990.0,277140.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+276990.0,277140.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+276990.0,277002.0,restock the hotel (swap carriers),operator
+276990.0,277018.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+277470.0,277478.0,restock the hotel (swap carriers),operator
+277470.0,277482.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+278430.0,278440.0,"morning check (alarms, log, gauges)",operator
+278430.0,278460.0,data review and next campaign,researcher
+278430.0,278442.5,restock the hotel (swap carriers),operator
+278430.0,278460.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+278472.4,278547.4,gas cylinder change (hydrogen),trained operator (gas)
+278760.9,278775.9,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+278775.9,278781.9,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+278910.0,278917.5,restock the hotel (swap carriers),operator
+278910.0,278920.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+279841.88,279886.53,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+279870.0,279880.0,"morning check (alarms, log, gauges)",operator
+279870.0,279900.0,data review and next campaign,researcher
+279870.0,280020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+279870.0,279881.25,restock the hotel (swap carriers),operator
+279870.0,279896.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+279886.53,279901.53,maintenance: Scroll pump routine check (MT-06),operator
+279906.53,279951.53,maintenance: Quartz preheat tube (MT-13),operator
+280283.07,280313.07,"maintenance: Sample carriers, cleaning (MT-14)",operator
+280350.0,280357.25,restock the hotel (swap carriers),operator
+280350.0,280360.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+281299.64,281328.12,repair: carrier broken at a transfer,operator
+281310.0,281320.0,"morning check (alarms, log, gauges)",operator
+281310.0,281340.0,data review and next campaign,researcher
+281310.0,281321.75,restock the hotel (swap carriers),operator
+281310.0,281338.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+281328.12,281373.12,gas cylinder change (argon),trained operator (gas)
+281454.42,281474.42,"maintenance: spares, gas and supplies inventory and reorders",operator
+281631.91,281716.71,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+281790.0,281797.75,restock the hotel (swap carriers),operator
+281790.0,281802.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+285603.67,285648.67,maintenance: Quartz preheat tube (MT-13),operator
+285630.0,285640.0,"morning check (alarms, log, gauges)",operator
+285630.0,285660.0,data review and next campaign,researcher
+285630.0,285662.75,restock the hotel (swap carriers),operator
+285630.0,285742.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+285693.67,285723.67,maintenance: In-situ optics outside the vacuum (MT-17),operator
+285723.67,285729.67,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+286110.0,286117.75,restock the hotel (swap carriers),operator
+286110.0,286122.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+287070.0,287080.0,"morning check (alarms, log, gauges)",operator
+287070.0,287100.0,data review and next campaign,researcher
+287070.0,287220.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+287070.0,287220.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+287070.0,287081.5,restock the hotel (swap carriers),operator
+287070.0,287096.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+287072.54,287162.54,maintenance: Cell viewport (MT-15),operator
+287550.0,287557.5,restock the hotel (swap carriers),operator
+287550.0,287560.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+288502.34,288521.81,repair: UR12e protective stop or fault that needs a reset,operator
+288510.0,288520.0,"morning check (alarms, log, gauges)",operator
+288510.0,288540.0,data review and next campaign,researcher
+288510.0,288515.75,restock the hotel (swap carriers),operator
+288510.0,288514.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+288521.81,288554.67,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+288584.08,288657.5,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder),trained operator (gas)
+288879.44,288894.44,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+288894.44,288900.44,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+288990.0,288997.25,restock the hotel (swap carriers),operator
+288990.0,289000.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+289950.0,289960.0,"morning check (alarms, log, gauges)",operator
+289950.0,289980.0,data review and next campaign,researcher
+289950.0,290100.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+289950.0,289961.5,restock the hotel (swap carriers),operator
+289950.0,289976.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+290023.1,290043.1,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+290369.51,290399.51,"maintenance: Sample carriers, cleaning (MT-14)",operator
+290430.0,290438.5,restock the hotel (swap carriers),operator
+290430.0,290444.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+291390.0,291400.0,"morning check (alarms, log, gauges)",operator
+291390.0,291420.0,data review and next campaign,researcher
+291390.0,291402.0,restock the hotel (swap carriers),operator
+291390.0,291418.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+291410.71,291455.71,gas cylinder change (argon),trained operator (gas)
+291455.71,291530.71,gas cylinder change (hydrogen),trained operator (gas)
+291530.71,291575.71,maintenance: Quartz preheat tube (MT-13),operator
+291620.71,291650.71,maintenance: E-stops and door switches by hand (MT-33),technician
+291650.71,291670.71,"maintenance: spares, gas and supplies inventory and reorders",operator
+291870.0,291876.5,restock the hotel (swap carriers),operator
+291870.0,291876.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+297150.0,297160.0,"morning check (alarms, log, gauges)",operator
+297150.0,297180.0,data review and next campaign,researcher
+297150.0,297300.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+297150.0,297190.25,restock the hotel (swap carriers),operator
+297150.0,297292.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+297150.0,297195.0,maintenance: Quartz preheat tube (MT-13),operator
+297630.0,297637.75,restock the hotel (swap carriers),operator
+297630.0,297642.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+298590.0,298600.0,"morning check (alarms, log, gauges)",operator
+298590.0,298620.0,data review and next campaign,researcher
+298590.0,298602.0,restock the hotel (swap carriers),operator
+298590.0,298618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+298990.33,299005.33,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+299005.33,299011.33,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+299070.0,299078.0,restock the hotel (swap carriers),operator
+299070.0,299082.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+300030.0,300040.0,"morning check (alarms, log, gauges)",operator
+300030.0,300060.0,data review and next campaign,researcher
+300030.0,300180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+300030.0,300180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+300030.0,300042.0,restock the hotel (swap carriers),operator
+300030.0,300058.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+300481.83,300511.83,"maintenance: Sample carriers, cleaning (MT-14)",operator
+300510.0,300518.5,restock the hotel (swap carriers),operator
+300510.0,300524.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+300525.42,301441.93,repair: control software hang or device driver crash,researcher
+301470.0,301480.0,"morning check (alarms, log, gauges)",operator
+301470.0,301500.0,data review and next campaign,researcher
+301470.0,301475.5,restock the hotel (swap carriers),operator
+301470.0,301472.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+301657.04,301702.04,maintenance: Quartz preheat tube (MT-13),operator
+301747.04,301767.04,"maintenance: spares, gas and supplies inventory and reorders",operator
+301950.0,301957.5,restock the hotel (swap carriers),operator
+301950.0,301960.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+305790.0,305800.0,"morning check (alarms, log, gauges)",operator
+305790.0,305820.0,data review and next campaign,researcher
+305790.0,305823.0,restock the hotel (swap carriers),operator
+305790.0,305902.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+305807.27,305852.27,maintenance: Quartz preheat tube (MT-13),operator
+305897.27,305909.27,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+305897.27,305927.27,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+305927.27,306047.27,"maintenance: Mobile base, MiR250: yearly wheel replacement (MT-51)",technician
+306270.0,306276.5,restock the hotel (swap carriers),operator
+306270.0,306276.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+307230.0,307240.0,"morning check (alarms, log, gauges)",operator
+307230.0,307260.0,data review and next campaign,researcher
+307230.0,307380.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+307230.0,307242.0,restock the hotel (swap carriers),operator
+307230.0,307258.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+307264.98,307309.98,gas cylinder change (argon),trained operator (gas)
+307309.98,307384.98,gas cylinder change (hydrogen),trained operator (gas)
+307710.0,307717.5,restock the hotel (swap carriers),operator
+307710.0,307720.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+308649.52,308668.98,repair: failed pick or place (carrier dropped or misplaced),operator
+308668.98,308758.98,maintenance: Cell viewport (MT-15),operator
+308670.0,308680.0,"morning check (alarms, log, gauges)",operator
+308670.0,308700.0,data review and next campaign,researcher
+308670.0,308677.25,restock the hotel (swap carriers),operator
+308670.0,308680.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+308803.98,308818.98,"maintenance: Mobile base, MiR250: quarterly (MT-49)",operator
+308818.98,308938.98,maintenance: In-situ probe service (MT-55),technician
+308998.98,309058.98,maintenance: UPS battery test (MT-25),technician
+309150.0,309155.25,restock the hotel (swap carriers),operator
+309150.0,309152.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+309153.28,309168.28,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+309168.28,309174.28,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+310110.0,310120.0,"morning check (alarms, log, gauges)",operator
+310110.0,310140.0,data review and next campaign,researcher
+310110.0,310260.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+310110.0,310122.0,restock the hotel (swap carriers),operator
+310110.0,310138.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+310137.95,310167.95,maintenance: Robot and station cameras (MT-18),operator
+310167.95,310182.95,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+310590.0,310598.0,restock the hotel (swap carriers),operator
+310590.0,310602.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+310606.77,310636.77,"maintenance: Sample carriers, cleaning (MT-14)",operator
+311550.0,311560.0,"morning check (alarms, log, gauges)",operator
+311550.0,311580.0,data review and next campaign,researcher
+311550.0,311562.0,restock the hotel (swap carriers),operator
+311550.0,311578.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+311577.4,311622.4,maintenance: Quartz preheat tube (MT-13),operator
+311887.87,311907.87,"maintenance: spares, gas and supplies inventory and reorders",operator
+311956.32,312016.32,maintenance: software update and data backup check,researcher
+312030.0,312037.5,restock the hotel (swap carriers),operator
+312030.0,312040.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+315870.0,315880.0,"morning check (alarms, log, gauges)",operator
+315870.0,315900.0,data review and next campaign,researcher
+315870.0,315902.5,restock the hotel (swap carriers),operator
+315870.0,315980.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+315893.07,315953.07,maintenance: Gate valve (MT-10),technician
+316013.07,316058.07,maintenance: Quartz preheat tube (MT-13),operator
+316103.07,316118.07,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+316118.07,316163.07,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+316163.07,316178.07,maintenance: Indenter punch tips (MT-54),operator
+316350.0,316356.5,restock the hotel (swap carriers),operator
+316350.0,316356.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+317310.0,317320.0,"morning check (alarms, log, gauges)",operator
+317310.0,317340.0,data review and next campaign,researcher
+317310.0,317460.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+317310.0,317460.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+317310.0,317322.0,restock the hotel (swap carriers),operator
+317310.0,317338.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+317790.0,317798.5,restock the hotel (swap carriers),operator
+317790.0,317804.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+318750.0,318760.0,"morning check (alarms, log, gauges)",operator
+318750.0,318780.0,data review and next campaign,researcher
+318750.0,318762.0,restock the hotel (swap carriers),operator
+318750.0,318778.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+318779.67,318824.67,gas cylinder change (argon),trained operator (gas)
+318824.67,318944.67,"maintenance: Thermocouples, drift check (MT-11)",technician
+319230.0,319237.5,restock the hotel (swap carriers),operator
+319230.0,319240.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+320168.02,320213.02,maintenance: Quartz preheat tube (MT-13),operator
+320190.0,320200.0,"morning check (alarms, log, gauges)",operator
+320190.0,320220.0,data review and next campaign,researcher
+320190.0,320340.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+320190.0,320201.75,restock the hotel (swap carriers),operator
+320190.0,320218.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+320258.02,320318.02,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+320318.02,320333.02,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+320333.02,320339.02,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+320339.02,320399.02,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+320670.0,320677.25,restock the hotel (swap carriers),operator
+320670.0,320680.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+320694.84,320724.84,"maintenance: Sample carriers, cleaning (MT-14)",operator
+321630.0,321640.0,"morning check (alarms, log, gauges)",operator
+321630.0,321660.0,data review and next campaign,researcher
+321630.0,321642.0,restock the hotel (swap carriers),operator
+321630.0,321658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+321673.23,321748.23,gas cylinder change (hydrogen),trained operator (gas)
+321969.97,321989.97,"maintenance: spares, gas and supplies inventory and reorders",operator
+322110.0,322118.0,restock the hotel (swap carriers),operator
+322110.0,322122.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+325925.28,325953.25,repair: carrier broken at a transfer,operator
+325950.0,325960.0,"morning check (alarms, log, gauges)",operator
+325950.0,325980.0,data review and next campaign,researcher
+325950.0,325974.75,restock the hotel (swap carriers),operator
+325950.0,326030.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+325953.25,325968.25,maintenance: Scroll pump routine check (MT-06),operator
+325973.25,326018.25,maintenance: Quartz preheat tube (MT-13),operator
+326430.0,326437.75,restock the hotel (swap carriers),operator
+326430.0,326442.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+327390.0,327400.0,"morning check (alarms, log, gauges)",operator
+327390.0,327420.0,data review and next campaign,researcher
+327390.0,327540.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+327390.0,327401.5,restock the hotel (swap carriers),operator
+327390.0,327416.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+327393.06,327483.06,"maintenance: Robot arm and control box, UR12e: every 6 months (MT-42)",technician
+327870.0,327875.25,restock the hotel (swap carriers),operator
+327870.0,327872.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+328830.0,328840.0,"morning check (alarms, log, gauges)",operator
+328830.0,328860.0,data review and next campaign,researcher
+330270.0,330280.0,"morning check (alarms, log, gauges)",operator
+330270.0,330300.0,data review and next campaign,researcher
+330270.0,330420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+331710.0,331720.0,"morning check (alarms, log, gauges)",operator
+331710.0,331740.0,data review and next campaign,researcher
+336030.0,336040.0,"morning check (alarms, log, gauges)",operator
+336030.0,336060.0,data review and next campaign,researcher
+337470.0,337480.0,"morning check (alarms, log, gauges)",operator
+337470.0,337500.0,data review and next campaign,researcher
+338910.0,338920.0,"morning check (alarms, log, gauges)",operator
+338910.0,338940.0,data review and next campaign,researcher
+340350.0,340360.0,"morning check (alarms, log, gauges)",operator
+340350.0,340380.0,data review and next campaign,researcher
+341790.0,341800.0,"morning check (alarms, log, gauges)",operator
+341790.0,341820.0,data review and next campaign,researcher
+346110.0,346120.0,"morning check (alarms, log, gauges)",operator
+346110.0,346140.0,data review and next campaign,researcher
+347550.0,347560.0,"morning check (alarms, log, gauges)",operator
+347550.0,347580.0,data review and next campaign,researcher
+348990.0,349000.0,"morning check (alarms, log, gauges)",operator
+348990.0,349020.0,data review and next campaign,researcher
+350430.0,350440.0,"morning check (alarms, log, gauges)",operator
+350430.0,350460.0,data review and next campaign,researcher
+351870.0,351880.0,"morning check (alarms, log, gauges)",operator
+351870.0,351900.0,data review and next campaign,researcher
+357630.0,357640.0,"morning check (alarms, log, gauges)",operator
+357630.0,357660.0,data review and next campaign,researcher
+359055.11,359131.85,repair: scroll pump failure,technician
+359070.0,359080.0,"morning check (alarms, log, gauges)",operator
+359070.0,359100.0,data review and next campaign,researcher
+359161.85,359206.85,gas cylinder change (argon),trained operator (gas)
+359216.85,359275.49,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder),trained operator (gas)
+359290.49,359320.49,"maintenance: Sample carriers, cleaning (MT-14)",operator
+359290.49,359320.49,maintenance: In-situ optics outside the vacuum (MT-17),operator
+359320.49,359350.49,maintenance: Robot and station cameras (MT-18),operator
+359350.49,359410.49,maintenance: Exhaust flow switches (MT-28),technician
+359410.49,359440.49,maintenance: E-stops and door switches by hand (MT-33),technician
+359440.49,359452.49,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+359440.49,359455.49,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+359455.49,359470.49,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+359470.49,359476.49,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+359476.49,359506.49,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+359506.49,359512.49,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+359512.49,359572.49,maintenance: software update and data backup check,researcher
+359572.49,359592.49,"maintenance: spares, gas and supplies inventory and reorders",operator
+359572.49,359592.49,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+360494.87,360509.87,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+360509.87,360554.87,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+360510.0,360520.0,"morning check (alarms, log, gauges)",operator
+360510.0,360540.0,data review and next campaign,researcher
+360510.0,360521.5,restock the hotel (swap carriers),operator
+360510.0,360536.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+360554.87,360569.87,maintenance: Indenter punch tips (MT-54),operator
+360764.67,360854.67,maintenance: Cell viewport (MT-15),operator
+360990.0,360997.25,restock the hotel (swap carriers),operator
+360990.0,361000.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+361950.0,361960.0,"morning check (alarms, log, gauges)",operator
+361950.0,361980.0,data review and next campaign,researcher
+361950.0,361961.5,restock the hotel (swap carriers),operator
+361950.0,361976.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+361969.06,362014.06,maintenance: Quartz preheat tube (MT-13),operator
+362430.0,362438.0,restock the hotel (swap carriers),operator
+362430.0,362442.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+366270.0,366280.0,"morning check (alarms, log, gauges)",operator
+366270.0,366300.0,data review and next campaign,researcher
+366270.0,366302.5,restock the hotel (swap carriers),operator
+366270.0,366380.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+366305.56,366350.56,maintenance: Quartz preheat tube (MT-13),operator
+366395.56,366455.56,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+366455.56,366515.56,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+366750.0,366757.5,restock the hotel (swap carriers),operator
+366750.0,366760.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+367710.0,367720.0,"morning check (alarms, log, gauges)",operator
+367710.0,367740.0,data review and next campaign,researcher
+367710.0,367860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+367710.0,367860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+367710.0,367721.5,restock the hotel (swap carriers),operator
+367710.0,367736.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+368190.0,368198.5,restock the hotel (swap carriers),operator
+368190.0,368204.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+369150.0,369160.0,"morning check (alarms, log, gauges)",operator
+369150.0,369180.0,data review and next campaign,researcher
+369150.0,369162.0,restock the hotel (swap carriers),operator
+369150.0,369178.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+369193.37,369268.37,gas cylinder change (hydrogen),trained operator (gas)
+369417.43,369447.43,"maintenance: Sample carriers, cleaning (MT-14)",operator
+369554.09,369569.09,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+369569.09,369575.09,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+369630.0,369637.5,restock the hotel (swap carriers),operator
+369630.0,369640.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+370590.0,370600.0,"morning check (alarms, log, gauges)",operator
+370590.0,370620.0,data review and next campaign,researcher
+370590.0,370740.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+370590.0,370602.0,restock the hotel (swap carriers),operator
+370590.0,370618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+370638.06,370658.32,repair: failed pick or place (carrier dropped or misplaced),operator
+370658.32,370673.32,maintenance: Scroll pump routine check (MT-06),operator
+370678.32,370723.32,maintenance: Quartz preheat tube (MT-13),operator
+370768.32,370788.32,"maintenance: spares, gas and supplies inventory and reorders",operator
+371070.0,371077.5,restock the hotel (swap carriers),operator
+371070.0,371080.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+372030.0,372040.0,"morning check (alarms, log, gauges)",operator
+372030.0,372060.0,data review and next campaign,researcher
+372030.0,372041.5,restock the hotel (swap carriers),operator
+372030.0,372056.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+372037.57,372082.57,gas cylinder change (argon),trained operator (gas)
+372082.57,372157.57,gas cylinder change (ethylene),trained operator (gas)
+372510.0,372517.5,restock the hotel (swap carriers),operator
+372510.0,372520.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+376333.83,376364.88,repair: failed pick or place (carrier dropped or misplaced),operator
+376350.0,376360.0,"morning check (alarms, log, gauges)",operator
+376350.0,376380.0,data review and next campaign,researcher
+376350.0,376367.25,restock the hotel (swap carriers),operator
+376350.0,376400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+376576.55,376621.55,maintenance: Quartz preheat tube (MT-13),operator
+376830.0,376837.75,restock the hotel (swap carriers),operator
+376830.0,376842.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+377790.0,377800.0,"morning check (alarms, log, gauges)",operator
+377790.0,377820.0,data review and next campaign,researcher
+377790.0,377940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+377790.0,377802.0,restock the hotel (swap carriers),operator
+377790.0,377818.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+378270.0,378278.5,restock the hotel (swap carriers),operator
+378270.0,378284.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+379230.0,379240.0,"morning check (alarms, log, gauges)",operator
+379230.0,379260.0,data review and next campaign,researcher
+379230.0,379242.0,restock the hotel (swap carriers),operator
+379230.0,379258.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+379516.02,379546.02,"maintenance: Sample carriers, cleaning (MT-14)",operator
+379656.95,379671.95,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+379671.95,379677.95,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+379710.0,379718.0,restock the hotel (swap carriers),operator
+379710.0,379722.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+380657.92,380668.1,repair: MiR250 docking or navigation fault,operator
+380668.1,380713.1,maintenance: Quartz preheat tube (MT-13),operator
+380670.0,380680.0,"morning check (alarms, log, gauges)",operator
+380670.0,380700.0,data review and next campaign,researcher
+380670.0,380820.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+380670.0,380678.75,restock the hotel (swap carriers),operator
+380670.0,380686.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+380854.42,380874.42,"maintenance: spares, gas and supplies inventory and reorders",operator
+381150.0,381157.75,restock the hotel (swap carriers),operator
+381150.0,381162.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+382089.29,382179.29,maintenance: Cell viewport (MT-15),operator
+382110.0,382120.0,"morning check (alarms, log, gauges)",operator
+382110.0,382140.0,data review and next campaign,researcher
+382110.0,382121.75,restock the hotel (swap carriers),operator
+382110.0,382138.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+382224.29,382269.29,gas cylinder change (argon),trained operator (gas)
+382269.29,382344.29,gas cylinder change (hydrogen),trained operator (gas)
+382590.0,382596.75,restock the hotel (swap carriers),operator
+382590.0,382598.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+386430.0,386440.0,"morning check (alarms, log, gauges)",operator
+386430.0,386460.0,data review and next campaign,researcher
+386430.0,386462.5,restock the hotel (swap carriers),operator
+386430.0,386540.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+386438.31,386483.31,maintenance: Quartz preheat tube (MT-13),operator
+386910.0,386918.0,restock the hotel (swap carriers),operator
+386910.0,386922.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+387870.0,387880.0,"morning check (alarms, log, gauges)",operator
+387870.0,387900.0,data review and next campaign,researcher
+387870.0,388020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+387870.0,388020.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+387870.0,387882.0,restock the hotel (swap carriers),operator
+387870.0,387898.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+388350.0,388358.5,restock the hotel (swap carriers),operator
+388350.0,388364.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+389310.0,389320.0,"morning check (alarms, log, gauges)",operator
+389310.0,389340.0,data review and next campaign,researcher
+389310.0,389321.5,restock the hotel (swap carriers),operator
+389310.0,389336.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+389324.29,389354.29,maintenance: Convection gauge (MT-09),technician
+389354.29,389474.29,maintenance: In-situ viewports (MT-16),operator
+389604.28,389634.28,"maintenance: Sample carriers, cleaning (MT-14)",operator
+389752.28,389767.28,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+389767.28,389773.28,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+389790.0,389797.0,restock the hotel (swap carriers),operator
+389790.0,389798.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+390750.0,390760.0,"morning check (alarms, log, gauges)",operator
+390750.0,390780.0,data review and next campaign,researcher
+390750.0,390761.5,restock the hotel (swap carriers),operator
+390750.0,390776.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+390756.49,390801.49,maintenance: Quartz preheat tube (MT-13),operator
+391002.23,391022.23,"maintenance: spares, gas and supplies inventory and reorders",operator
+391230.0,391238.0,restock the hotel (swap carriers),operator
+391230.0,391242.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+392190.0,392200.0,"morning check (alarms, log, gauges)",operator
+392190.0,392220.0,data review and next campaign,researcher
+392190.0,392202.0,restock the hotel (swap carriers),operator
+392190.0,392218.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+392253.26,392328.26,gas cylinder change (hydrogen),trained operator (gas)
+392670.0,392677.5,restock the hotel (swap carriers),operator
+392670.0,392680.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+396485.82,396509.36,repair: control software hang or device driver crash,researcher
+396509.36,396554.36,maintenance: Quartz preheat tube (MT-13),operator
+396510.0,396520.0,"morning check (alarms, log, gauges)",operator
+396510.0,396540.0,data review and next campaign,researcher
+396510.0,396527.75,restock the hotel (swap carriers),operator
+396510.0,396562.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+396990.0,396997.75,restock the hotel (swap carriers),operator
+396990.0,397002.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+397950.0,397960.0,"morning check (alarms, log, gauges)",operator
+397950.0,397980.0,data review and next campaign,researcher
+397950.0,398100.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+397950.0,398100.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+397950.0,397962.0,restock the hotel (swap carriers),operator
+397950.0,397978.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+398076.53,398196.53,"maintenance: Flammable gas valves, closing time (MT-34)",trained operator (gas)
+398430.0,398437.5,restock the hotel (swap carriers),operator
+398430.0,398440.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+399390.0,399400.0,"morning check (alarms, log, gauges)",operator
+399390.0,399420.0,data review and next campaign,researcher
+399390.0,399402.0,restock the hotel (swap carriers),operator
+399390.0,399418.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+399444.76,399489.76,gas cylinder change (argon),trained operator (gas)
+399703.87,399733.87,"maintenance: Sample carriers, cleaning (MT-14)",operator
+399870.0,399878.0,restock the hotel (swap carriers),operator
+399870.0,399882.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+400813.3,400858.3,maintenance: Quartz preheat tube (MT-13),operator
+400830.0,400840.0,"morning check (alarms, log, gauges)",operator
+400830.0,400860.0,data review and next campaign,researcher
+400830.0,400980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+400830.0,400841.75,restock the hotel (swap carriers),operator
+400830.0,400858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+400903.3,400918.3,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+400918.3,400924.3,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+401140.09,401160.09,"maintenance: spares, gas and supplies inventory and reorders",operator
+401310.0,401317.75,restock the hotel (swap carriers),operator
+401310.0,401322.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+402270.0,402280.0,"morning check (alarms, log, gauges)",operator
+402270.0,402300.0,data review and next campaign,researcher
+402270.0,402281.5,restock the hotel (swap carriers),operator
+402270.0,402296.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+402750.0,402758.5,restock the hotel (swap carriers),operator
+402750.0,402764.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+406590.0,406600.0,"morning check (alarms, log, gauges)",operator
+406590.0,406620.0,data review and next campaign,researcher
+406590.0,406623.0,restock the hotel (swap carriers),operator
+406590.0,406702.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+406625.94,406670.94,maintenance: Quartz preheat tube (MT-13),operator
+406715.94,406805.94,maintenance: Cell viewport (MT-15),operator
+406850.94,406880.94,maintenance: In-situ optics outside the vacuum (MT-17),operator
+406880.94,406910.94,maintenance: Robot and station cameras (MT-18),operator
+406910.94,406925.94,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+406925.94,406955.94,maintenance: E-stops and door switches by hand (MT-33),technician
+406955.94,406967.94,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+406955.94,407000.94,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+407000.94,407015.94,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+407015.94,407045.94,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+407045.94,407051.94,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+407051.94,407066.94,maintenance: Indenter punch tips (MT-54),operator
+407051.94,407071.94,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+407070.0,407075.5,restock the hotel (swap carriers),operator
+407070.0,407072.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+408030.0,408040.0,"morning check (alarms, log, gauges)",operator
+408030.0,408060.0,data review and next campaign,researcher
+408030.0,408180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+408030.0,408180.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+408030.0,408041.5,restock the hotel (swap carriers),operator
+408030.0,408056.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+408050.18,408140.18,maintenance: Thermocouple replacement (MT-12),technician
+408200.18,408260.18,maintenance: software update and data backup check,researcher
+408510.0,408517.0,restock the hotel (swap carriers),operator
+408510.0,408518.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+409470.0,409480.0,"morning check (alarms, log, gauges)",operator
+409470.0,409500.0,data review and next campaign,researcher
+409470.0,409482.0,restock the hotel (swap carriers),operator
+409470.0,409498.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+409539.08,409614.08,gas cylinder change (hydrogen),trained operator (gas)
+409829.55,409859.55,"maintenance: Sample carriers, cleaning (MT-14)",operator
+409950.0,409957.5,restock the hotel (swap carriers),operator
+409950.0,409960.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+410888.29,410947.4,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+410910.0,410920.0,"morning check (alarms, log, gauges)",operator
+410910.0,410940.0,data review and next campaign,researcher
+410910.0,410916.75,restock the hotel (swap carriers),operator
+410910.0,410918.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+410947.4,410992.4,gas cylinder change (argon),trained operator (gas)
+410992.4,411052.4,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+411052.4,411067.4,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+411067.4,411073.4,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+411073.4,411133.4,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+411225.41,411245.41,"maintenance: spares, gas and supplies inventory and reorders",operator
+411390.0,411397.25,restock the hotel (swap carriers),operator
+411390.0,411400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+412339.58,412384.58,maintenance: Quartz preheat tube (MT-13),operator
+412350.0,412360.0,"morning check (alarms, log, gauges)",operator
+412350.0,412380.0,data review and next campaign,researcher
+412350.0,412361.75,restock the hotel (swap carriers),operator
+412350.0,412378.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+412429.58,412459.58,maintenance: Cooling water flow switch (MT-30),technician
+412830.0,412837.75,restock the hotel (swap carriers),operator
+412830.0,412842.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+416644.34,416656.66,repair: MiR250 docking or navigation fault,operator
+416656.66,416671.66,maintenance: Scroll pump routine check (MT-06),operator
+416670.0,416680.0,"morning check (alarms, log, gauges)",operator
+416670.0,416700.0,data review and next campaign,researcher
+416670.0,416688.25,restock the hotel (swap carriers),operator
+416670.0,416724.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+417150.0,417158.25,restock the hotel (swap carriers),operator
+417150.0,417164.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+418105.21,418138.79,repair: failed pick or place (carrier dropped or misplaced),operator
+418110.0,418120.0,"morning check (alarms, log, gauges)",operator
+418110.0,418140.0,data review and next campaign,researcher
+418110.0,418260.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+418110.0,418260.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+418110.0,418119.25,restock the hotel (swap carriers),operator
+418110.0,418128.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+418361.53,418406.53,maintenance: Quartz preheat tube (MT-13),operator
+418590.0,418597.25,restock the hotel (swap carriers),operator
+418590.0,418600.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+419550.0,419560.0,"morning check (alarms, log, gauges)",operator
+419550.0,419580.0,data review and next campaign,researcher
+419550.0,419562.0,restock the hotel (swap carriers),operator
+419550.0,419578.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+419932.38,419962.38,"maintenance: Sample carriers, cleaning (MT-14)",operator
+420030.0,420038.5,restock the hotel (swap carriers),operator
+420030.0,420044.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+420990.0,421000.0,"morning check (alarms, log, gauges)",operator
+420990.0,421020.0,data review and next campaign,researcher
+420990.0,421002.0,restock the hotel (swap carriers),operator
+420990.0,421018.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+421185.03,421200.03,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+421200.03,421206.03,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+421340.56,421360.56,"maintenance: spares, gas and supplies inventory and reorders",operator
+421470.0,421478.0,restock the hotel (swap carriers),operator
+421470.0,421482.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+422430.0,422440.0,"morning check (alarms, log, gauges)",operator
+422430.0,422460.0,data review and next campaign,researcher
+422430.0,422442.0,restock the hotel (swap carriers),operator
+422430.0,422458.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+422458.14,422503.14,gas cylinder change (argon),trained operator (gas)
+422503.14,422578.14,gas cylinder change (hydrogen),trained operator (gas)
+422578.14,422623.14,maintenance: Quartz preheat tube (MT-13),operator
+422910.0,422917.0,restock the hotel (swap carriers),operator
+422910.0,422918.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+426747.69,426792.69,maintenance: Quartz preheat tube (MT-13),operator
+426750.0,426760.0,"morning check (alarms, log, gauges)",operator
+426750.0,426780.0,data review and next campaign,researcher
+426750.0,426782.75,restock the hotel (swap carriers),operator
+426750.0,426862.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+427230.0,427237.75,restock the hotel (swap carriers),operator
+427230.0,427242.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+428190.0,428200.0,"morning check (alarms, log, gauges)",operator
+428190.0,428220.0,data review and next campaign,researcher
+428190.0,428340.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+428190.0,428340.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+428190.0,428202.0,restock the hotel (swap carriers),operator
+428190.0,428218.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+428670.0,428678.0,restock the hotel (swap carriers),operator
+428670.0,428682.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+429630.0,429640.0,"morning check (alarms, log, gauges)",operator
+429630.0,429660.0,data review and next campaign,researcher
+429630.0,429642.0,restock the hotel (swap carriers),operator
+429630.0,429658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+429656.22,429746.22,maintenance: Cell viewport (MT-15),operator
+430078.52,430108.52,"maintenance: Sample carriers, cleaning (MT-14)",operator
+430110.0,430117.5,restock the hotel (swap carriers),operator
+430110.0,430120.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+431065.83,431110.83,maintenance: Quartz preheat tube (MT-13),operator
+431070.0,431080.0,"morning check (alarms, log, gauges)",operator
+431070.0,431100.0,data review and next campaign,researcher
+431070.0,431220.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+431070.0,431081.75,restock the hotel (swap carriers),operator
+431070.0,431098.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+431306.99,431321.99,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+431321.99,431327.99,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+431467.29,431487.29,"maintenance: spares, gas and supplies inventory and reorders",operator
+431550.0,431557.75,restock the hotel (swap carriers),operator
+431550.0,431562.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+432510.0,432520.0,"morning check (alarms, log, gauges)",operator
+432510.0,432540.0,data review and next campaign,researcher
+432510.0,432521.5,restock the hotel (swap carriers),operator
+432510.0,432536.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+432514.25,432559.25,gas cylinder change (argon),trained operator (gas)
+432559.25,432634.25,gas cylinder change (hydrogen),trained operator (gas)
+432990.0,432997.75,restock the hotel (swap carriers),operator
+432990.0,433002.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+436817.22,436898.3,repair: utility power outage,operator
+436830.0,436840.0,"morning check (alarms, log, gauges)",operator
+436830.0,436860.0,data review and next campaign,researcher
+436830.0,436850.0,restock the hotel (swap carriers),operator
+436830.0,436890.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+436898.3,436943.3,maintenance: Quartz preheat tube (MT-13),operator
+436988.3,437018.3,maintenance: UPS battery replacement (MT-26),technician
+437310.0,437316.75,restock the hotel (swap carriers),operator
+437310.0,437318.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+438270.0,438280.0,"morning check (alarms, log, gauges)",operator
+438270.0,438300.0,data review and next campaign,researcher
+438270.0,438420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+438270.0,438420.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+438270.0,438282.0,restock the hotel (swap carriers),operator
+438270.0,438298.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+438498.06,438510.57,repair: MiR250 docking or navigation fault,operator
+438750.0,438758.5,restock the hotel (swap carriers),operator
+438750.0,438764.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+439710.0,439720.0,"morning check (alarms, log, gauges)",operator
+439710.0,439740.0,data review and next campaign,researcher
+439710.0,439722.0,restock the hotel (swap carriers),operator
+439710.0,439738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+440185.84,440215.84,"maintenance: Sample carriers, cleaning (MT-14)",operator
+440190.0,440198.5,restock the hotel (swap carriers),operator
+440190.0,440204.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+441150.0,441160.0,"morning check (alarms, log, gauges)",operator
+441150.0,441180.0,data review and next campaign,researcher
+441150.0,441300.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+441150.0,441161.5,restock the hotel (swap carriers),operator
+441150.0,441176.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+441164.3,441209.3,maintenance: Quartz preheat tube (MT-13),operator
+441254.3,441269.3,"maintenance: Mobile base, MiR250: quarterly (MT-49)",operator
+441269.3,441389.3,maintenance: In-situ probe service (MT-55),technician
+441449.3,441464.3,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+441464.3,441470.3,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+441561.13,441581.13,"maintenance: spares, gas and supplies inventory and reorders",operator
+441630.0,441636.0,restock the hotel (swap carriers),operator
+441630.0,441634.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+442590.0,442600.0,"morning check (alarms, log, gauges)",operator
+442590.0,442620.0,data review and next campaign,researcher
+442590.0,442602.0,restock the hotel (swap carriers),operator
+442590.0,442618.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+442606.03,442651.03,gas cylinder change (argon),trained operator (gas)
+443070.0,443078.0,restock the hotel (swap carriers),operator
+443070.0,443082.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+446907.9,446982.61,repair: utility power outage,operator
+446910.0,446920.0,"morning check (alarms, log, gauges)",operator
+446910.0,446940.0,data review and next campaign,researcher
+446910.0,446920.75,restock the hotel (swap carriers),operator
+446910.0,446934.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+447224.54,447254.35,repair: failed pick or place (carrier dropped or misplaced),operator
+447390.0,447397.25,restock the hotel (swap carriers),operator
+447390.0,447400.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+448350.0,448360.0,"morning check (alarms, log, gauges)",operator
+448350.0,448380.0,data review and next campaign,researcher
+448350.0,448500.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+448350.0,448362.0,restock the hotel (swap carriers),operator
+448350.0,448378.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+448359.86,448404.86,maintenance: Quartz preheat tube (MT-13),operator
+448830.0,448838.0,restock the hotel (swap carriers),operator
+448830.0,448842.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+449790.0,449800.0,"morning check (alarms, log, gauges)",operator
+449790.0,449820.0,data review and next campaign,researcher
+449790.0,449801.5,restock the hotel (swap carriers),operator
+449790.0,449816.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+450270.0,450277.25,restock the hotel (swap carriers),operator
+450270.0,450280.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+451230.0,451240.0,"morning check (alarms, log, gauges)",operator
+451230.0,451260.0,data review and next campaign,researcher
+452670.0,452680.0,"morning check (alarms, log, gauges)",operator
+452670.0,452700.0,data review and next campaign,researcher
+456990.0,457000.0,"morning check (alarms, log, gauges)",operator
+456990.0,457020.0,data review and next campaign,researcher
+458430.0,458440.0,"morning check (alarms, log, gauges)",operator
+458430.0,458460.0,data review and next campaign,researcher
+459870.0,459880.0,"morning check (alarms, log, gauges)",operator
+459870.0,459900.0,data review and next campaign,researcher
+461310.0,461320.0,"morning check (alarms, log, gauges)",operator
+461310.0,461340.0,data review and next campaign,researcher
+462750.0,462760.0,"morning check (alarms, log, gauges)",operator
+462750.0,462780.0,data review and next campaign,researcher
+467070.0,467080.0,"morning check (alarms, log, gauges)",operator
+467070.0,467100.0,data review and next campaign,researcher
+468510.0,468520.0,"morning check (alarms, log, gauges)",operator
+468510.0,468540.0,data review and next campaign,researcher
+469950.0,469960.0,"morning check (alarms, log, gauges)",operator
+469950.0,469980.0,data review and next campaign,researcher
+477150.0,477160.0,"morning check (alarms, log, gauges)",operator
+477150.0,477180.0,data review and next campaign,researcher
+478590.0,478600.0,"morning check (alarms, log, gauges)",operator
+478590.0,478620.0,data review and next campaign,researcher
+480030.0,480040.0,"morning check (alarms, log, gauges)",operator
+480030.0,480060.0,data review and next campaign,researcher
+481470.0,481480.0,"morning check (alarms, log, gauges)",operator
+481470.0,481500.0,data review and next campaign,researcher
+482910.0,482920.0,"morning check (alarms, log, gauges)",operator
+482910.0,482940.0,data review and next campaign,researcher
+487230.0,487240.0,"morning check (alarms, log, gauges)",operator
+487230.0,487260.0,data review and next campaign,researcher
+488670.0,488680.0,"morning check (alarms, log, gauges)",operator
+488670.0,488700.0,data review and next campaign,researcher
+490110.0,490120.0,"morning check (alarms, log, gauges)",operator
+490110.0,490140.0,data review and next campaign,researcher
+490583.03,491827.15,repair: UR12e joint or controller hardware failure,technician (vendor service)
+491550.0,491560.0,"morning check (alarms, log, gauges)",operator
+491550.0,491580.0,data review and next campaign,researcher
+491827.15,491879.0,repair: control software hang or device driver crash,researcher
+491879.0,491953.7,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+491953.7,492028.7,gas cylinder change (hydrogen),trained operator (gas)
+492028.7,492043.7,maintenance: Scroll pump routine check (MT-06),operator
+492048.7,492078.7,"maintenance: Sample carriers, cleaning (MT-14)",operator
+492048.7,492060.7,"maintenance: Fire extinguishers, monthly inspection (MT-37)",operator
+492048.7,492054.7,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+492054.7,492114.7,"maintenance: Load cells, at-line and in-situ (MT-53)",operator
+492054.7,492069.7,maintenance: Indenter punch tips (MT-54),operator
+492054.7,492074.7,"maintenance: spares, gas and supplies inventory and reorders",operator
+492054.7,492074.7,maintenance: CNT waste out to EHS pickup and the pickup request,operator
+492977.36,492995.81,repair: UR12e protective stop or fault that needs a reset,operator
+492990.0,493000.0,"morning check (alarms, log, gauges)",operator
+492990.0,493020.0,data review and next campaign,researcher
+492990.0,492995.5,restock the hotel (swap carriers),operator
+492990.0,492992.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+492995.81,493145.81,"maintenance: Inline gas filters, 7 um (MT-03)",technician
+493205.81,493325.81,"maintenance: Thermocouples, drift check (MT-11)",technician
+493325.81,493355.81,maintenance: In-situ optics outside the vacuum (MT-17),operator
+493355.81,493385.81,maintenance: Robot and station cameras (MT-18),operator
+493385.81,493445.81,"maintenance: Combustible gas detectors, bump test (MT-20)",trained operator (gas)
+493445.81,493460.81,"maintenance: Room O2 monitor, bump test (MT-23)",trained operator (gas)
+493460.81,493490.81,maintenance: E-stops and door switches by hand (MT-33),technician
+493490.81,493496.81,"maintenance: Charging station, MiR Charge 48V (MT-52)",operator
+497295.87,497375.34,repair: gas supply fault (regulator creep or low-pressure trip not from an empty cylinder),trained operator (gas)
+497310.0,497320.0,"morning check (alarms, log, gauges)",operator
+497310.0,497340.0,data review and next campaign,researcher
+497310.0,497342.5,restock the hotel (swap carriers),operator
+497310.0,497420.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+497390.34,497435.34,maintenance: Quartz preheat tube (MT-13),operator
+497480.34,497570.34,maintenance: Cell viewport (MT-15),operator
+497615.34,497705.34,maintenance: Safety controller checkout (MT-27),technician
+497705.34,497750.34,maintenance: Over-temperature limits (MT-29),technician
+497750.34,497795.34,"maintenance: Robot arm and control box, UR12e: monthly (MT-41)",operator
+497795.34,497810.34,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+498725.42,498755.42,"maintenance: Robot control box, UR12e: yearly (MT-43)",technician
+498750.0,498760.0,"morning check (alarms, log, gauges)",operator
+498750.0,498780.0,data review and next campaign,researcher
+498750.0,498900.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+498750.0,498900.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+498750.0,498761.5,restock the hotel (swap carriers),operator
+498750.0,498776.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+498755.42,498770.42,"maintenance: Gripper, Robotiq Hand-E: periodic inspection (MT-45)",operator
+498770.42,498800.42,"maintenance: Mobile base, MiR250: monthly (MT-48)",operator
+498800.42,498890.42,"maintenance: Mobile base, MiR250: every 6 months (MT-50)",technician
+498890.42,498950.42,maintenance: software update and data backup check,researcher
+499230.0,499237.25,restock the hotel (swap carriers),operator
+499230.0,499240.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+500183.52,500265.59,repair: interlock trip needing a manual reset (nuisance gas alarm or exhaust blip),trained operator (gas)
+500190.0,500200.0,"morning check (alarms, log, gauges)",operator
+500190.0,500220.0,data review and next campaign,researcher
+500190.0,500197.25,restock the hotel (swap carriers),operator
+500190.0,500200.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+500670.0,500677.75,restock the hotel (swap carriers),operator
+500670.0,500682.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+501630.0,501640.0,"morning check (alarms, log, gauges)",operator
+501630.0,501660.0,data review and next campaign,researcher
+501630.0,501642.0,restock the hotel (swap carriers),operator
+501630.0,501658.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+501672.91,501692.67,repair: MiR250 docking or navigation fault,operator
+502110.0,502118.5,restock the hotel (swap carriers),operator
+502110.0,502124.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+503070.0,503080.0,"morning check (alarms, log, gauges)",operator
+503070.0,503100.0,data review and next campaign,researcher
+503070.0,503081.5,restock the hotel (swap carriers),operator
+503070.0,503096.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+503088.41,503133.41,gas cylinder change (argon),trained operator (gas)
+503133.41,503178.41,maintenance: Quartz preheat tube (MT-13),operator
+503223.41,503253.41,"maintenance: Sample carriers, cleaning (MT-14)",operator
+503223.41,503229.41,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+503229.41,503249.41,"maintenance: spares, gas and supplies inventory and reorders",operator
+503550.0,503557.5,restock the hotel (swap carriers),operator
+503550.0,503560.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+507371.92,507390.54,repair: MiR250 docking or navigation fault,operator
+507390.0,507400.0,"morning check (alarms, log, gauges)",operator
+507390.0,507420.0,data review and next campaign,researcher
+507390.0,507396.25,restock the hotel (swap carriers),operator
+507390.0,507396.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+507870.0,507878.25,restock the hotel (swap carriers),operator
+507870.0,507884.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+508830.0,508840.0,"morning check (alarms, log, gauges)",operator
+508830.0,508860.0,data review and next campaign,researcher
+508830.0,508980.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+508830.0,508842.0,restock the hotel (swap carriers),operator
+508830.0,508858.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+508859.24,508874.24,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+509310.0,509318.5,restock the hotel (swap carriers),operator
+509310.0,509324.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+510270.0,510280.0,"morning check (alarms, log, gauges)",operator
+510270.0,510300.0,data review and next campaign,researcher
+510270.0,510281.5,restock the hotel (swap carriers),operator
+510270.0,510296.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+510424.51,510469.51,maintenance: Quartz preheat tube (MT-13),operator
+510750.0,510758.0,restock the hotel (swap carriers),operator
+510750.0,510762.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+511694.66,511754.66,maintenance: Gas fittings broken outside the scheduled tasks (MT-04),trained operator (gas)
+511710.0,511720.0,"morning check (alarms, log, gauges)",operator
+511710.0,511740.0,data review and next campaign,researcher
+511710.0,511860.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+511710.0,511721.75,restock the hotel (swap carriers),operator
+511710.0,511738.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+512190.0,512197.75,restock the hotel (swap carriers),operator
+512190.0,512202.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+513150.0,513160.0,"morning check (alarms, log, gauges)",operator
+513150.0,513180.0,data review and next campaign,researcher
+513150.0,513162.0,restock the hotel (swap carriers),operator
+513150.0,513178.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+513184.42,513229.42,gas cylinder change (argon),trained operator (gas)
+513229.42,513304.42,gas cylinder change (hydrogen),trained operator (gas)
+513304.42,513334.42,"maintenance: Sample carriers, cleaning (MT-14)",operator
+513314.42,513320.42,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+513320.42,513340.42,"maintenance: spares, gas and supplies inventory and reorders",operator
+513630.0,513637.5,restock the hotel (swap carriers),operator
+513630.0,513640.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+520350.0,520360.0,"morning check (alarms, log, gauges)",operator
+520350.0,520380.0,data review and next campaign,researcher
+520350.0,520390.25,restock the hotel (swap carriers),operator
+520350.0,520492.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+520350.0,520395.0,maintenance: Quartz preheat tube (MT-13),operator
+520440.0,520455.0,"maintenance: Gripper, Robotiq Hand-E: cleaning (MT-44)",operator
+520830.0,520837.75,restock the hotel (swap carriers),operator
+520830.0,520842.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+521790.0,521800.0,"morning check (alarms, log, gauges)",operator
+521790.0,521820.0,data review and next campaign,researcher
+521790.0,521940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+521790.0,521940.0,"coupon making (catalyst film, dicing, cleaning)",operator (cleanroom trained)
+521790.0,521801.5,restock the hotel (swap carriers),operator
+521790.0,521816.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+521792.42,521912.42,maintenance: In-situ viewports (MT-16),operator
+522270.0,522277.5,restock the hotel (swap carriers),operator
+522270.0,522280.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+523225.81,523315.81,maintenance: Cell viewport (MT-15),operator
+523230.0,523240.0,"morning check (alarms, log, gauges)",operator
+523230.0,523260.0,data review and next campaign,researcher
+523230.0,523241.75,restock the hotel (swap carriers),operator
+523230.0,523258.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator
+523360.81,523405.81,gas cylinder change (argon),trained operator (gas)
+523405.81,523480.81,gas cylinder change (hydrogen),trained operator (gas)
+523490.81,523520.81,"maintenance: Sample carriers, cleaning (MT-14)",operator
+523490.81,523496.81,"maintenance: Mobile base, MiR250: weekly (MT-47)",operator
+523496.81,523516.81,"maintenance: spares, gas and supplies inventory and reorders",operator
+523710.0,523716.25,restock the hotel (swap carriers),operator
+523710.0,523716.0,"carrier prep (unbox forest to archive, clean carrier, load coupon)",operator

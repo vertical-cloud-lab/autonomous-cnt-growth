@@ -1,0 +1,75 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:47:01.009887)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC1_Job_FP_26_D)
+(machine units: mm/min)
+(TC1_Job_FP_26_D) 
+M5
+M6 T1 
+G43 H1 
+M3 S900 
+(finish operation: TC1_Job_FP_26_D)
+(begin operation: Face top 65.00 to z 64.93)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 65.00 to z 64.93) 
+G0 Z70.003 
+(finish operation: Face top 65.00 to z 64.93)
+(Coolant Off:Flood)
+M9
+(begin operation: TC21_Job_FP_26_D)
+(machine units: mm/min)
+(TC21_Job_FP_26_D) 
+M5
+M6 T21 
+G43 H21 
+M3 S2430 
+(finish operation: TC21_Job_FP_26_D)
+(begin operation: Drill Ø4.57 at 0.0 5.2, z 64.93 to 33.48)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø4.57 at 0.0 5.2, z 64.93 to 33.48) 
+(Begin Drilling) 
+G0 Z70.003 
+G90 
+G98 
+G0 X-0.000 Y5.168 
+G83 X-0.000 Y5.168 Z33.479 F193.914 Q2.286 R66.925 
+G80 
+G0 Z70.003 
+(finish operation: Drill Ø4.57 at 0.0 5.2, z 64.93 to 33.48)
+(Coolant Off:Flood)
+M9
+(begin operation: TC22_Job_FP_26_D)
+(machine units: mm/min)
+(TC22_Job_FP_26_D) 
+M5
+M6 T22 
+G43 H22 
+M3 S2430 
+(finish operation: TC22_Job_FP_26_D)
+(begin operation: Drill Ø1.60 for M2 tap at 0.0 5.2, z 34.92 to 20.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø1.60 for M2 tap at 0.0 5.2, z 34.92 to 20.00) 
+(Begin Drilling) 
+G0 Z70.003 
+G90 
+G98 
+G0 X-0.000 Y5.168 
+G83 X-0.000 Y5.168 Z19.996 F68.040 Q0.800 R36.925 
+G80 
+G0 Z70.003 
+(finish operation: Drill Ø1.60 for M2 tap at 0.0 5.2, z 34.92 to 20.00)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

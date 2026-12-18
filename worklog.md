@@ -4,6 +4,50 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-15: v4 mechanical fixes, issue 84 child 2 (agent runs: first attempt and retry, [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629556688))
+
+- **Asked for:** the super-Claude hand-off on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84)
+  (child 2 of 3): act on Sterling's v4 video notes at 1:58 (quartz and cross supports), 2:15 (cooling water), 2:21
+  (gate-valve build order) and 4:26 (installation sites) for today's cold-wall cell; branch
+  `claude/v4-mechanical-fixes`, [PR 86](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/86) into
+  `claude/video-v3`. The first attempt ran out of its allowance at 22:10 UTC; the retry finished in the same job.
+- **Changed:** see [`design/v4-mechanical-fixes/README.md`](design/v4-mechanical-fixes/README.md) (index) and its
+  [`worklog.md`](design/v4-mechanical-fixes/worklog.md) (minute by minute). In short:
+  - supports: V-groove stands, an M8 jack-screw locator and a spring hold-down (`groups/frame.py`), checked by
+    `design/growth/analysis/supports.py` (degrees of freedom, roll and lift-off at every build step, Hertz contact on
+    the steel and the fused quartz, thermal growth, the quartz tube's 0.13 mm alignment budget);
+  - cooling: one continuous 1/4 in. copper coil, compression adapters, a Gems FS-380 flow switch on the heater
+    interlock (fault F22), hoses and a Laird NRC400 chiller on the floor (`groups/water.py`,
+    `design/growth/analysis/cooling.py`);
+  - build order: locator set before the gate valve, a valve rest while its claws go on, the hold-down after the tube
+    (`design/growth/build/`, its 19 step pictures re-rendered), and ping B's chamber clip re-rendered in that order;
+  - clips (unlisted): chamber `fE42N5_IY8g` (supersedes `AOsjXiKSUSM`), 1:58 `_LMD7ZcmKVo`, 2:15 `W5evawAcsYU`,
+    2:21 `Azjds4okdg4`, 4:26 `R8Ag-6mCAMs`, with `design/v4-mechanical-fixes/V5-HANDOFF.md`;
+  - sites: `design/lab-layout/site-requirements.md` and a Facilities cover note in `outreach/` (drafts, not sent);
+  - records: DEC-360 to DEC-364 (agent-proposed), RISK-320 to RISK-322, IF-13, BOM G50 to G51, G57, G57a, G60 to G60l.
+- **Found:**
+  - the round cradles held 4 of the cross's 6 degrees of freedom; with the 5 kg valve on, the roll moment is 13.5 N m
+    against 3.8 N m of friction (3.5 times over), which is Sterling's 2:21 note;
+  - the pumped exhaust bellows pulls 77 N and would lift the inlet stand off its V without the 200 N hold-down;
+  - the quartz never touches anything hard by design; on the coupling's steel bore edge it would see 10.8 MPa of
+    surface tension, 1.6 times Momentive's 6.8 MPa design stress, so the alignment budget matters;
+  - design cooling load 235 W at 950 C (the coupled model scaled), against the chiller's 400 W; the hand upper bound
+    (628 W) would exceed it, with POC-302 as the trigger;
+  - the chiller does not fit the lab plan's gap between the hood and the growth enclosure (816 mm against 913 mm).
+- **Decided (working):** the chamber clip's five longest camera moves are 2.5 times slower (a block in the clip script,
+  engine unchanged) because the first render failed v4's flicker check there; the three that still judder are a 0.6 s
+  dissolve in the cut clips and skipped in the v5 shot list, rather than a third 45-minute render; the 4:26 shot is
+  the lab plan with the items to confirm, then the open-item count.
+- **Checked:** `check_all.py` (vendor CAD on): 53 of 59 pass. The two failures from this branch are fixed: IF-09
+  no longer counts the floor chiller in the bench footprint, and the growth renders are re-rendered. The other four
+  fail on `claude/video-v3` too: step 3's DAQ screws against the T7's vendor model, and three manifests whose
+  sources changed before this branch.
+- **Unsure / blocked:** 15 McMaster lines have no part number (McMaster returned 403 to the runner and the lab Pi);
+  the O-ring stiffness behind the quartz tube's offset limit is an estimate (plus or minus 50 %); nothing is measured.
+- **Next:** Sterling: McMaster part numbers from a browser; send the Facilities checklist if he agrees; v5 re-cut
+  from `design/v4-mechanical-fixes/V5-HANDOFF.md`.
+- **Time:** agent about 5.5 h (first attempt 2.5 h, retry 3 h); person 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved

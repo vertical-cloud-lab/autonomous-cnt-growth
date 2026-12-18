@@ -1,0 +1,15 @@
+{
+ "video": "kit-inserts.mp4",
+ "fps": 25.0,
+ "frames": 315,
+ "moving": 39,
+ "holds": {
+  "1": 37,
+  "12": 1,
+  "15": 1
+ },
+ "thresh": 6.0,
+ "min_blocks": 5,
+ "events": [],
+ "fails": []
+}

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T03:15:44Z",
-  "git_commit": "1046344a17b7533820a50526cdf32ee4ba823e39",
+  "generated_utc": "2026-12-13T00:38:59Z",
+  "git_commit": "81eac7ac2236b09f7a61de7ec86a37454aa36008",
   "git_dirty": false,
   "sources": [
     "design/robotics/cad",
@@ -10,14 +10,14 @@
     "cad/library/enabled-robotics",
     "cad/library/intel-realsense"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/robo_out --render --animate at 1c3a152, then checks.md, ik.json, parts.txt, parts/*.step, the four stills and sample_path.mp4/gif copied here (parts/camera_bracket_revB.stl identical, kept); fidelity.md (design/robotics/cad/fidelity.py at 6efb383) and ur7e-reach.md (rev A) not re-run; README.md written by hand",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -n 161 -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/robo_out --render --animate, started at a2e9768 (PR 70, ping G: the MiR250 docks with its pads on the charger's contacts, DEC-716; the stills name 902ca84, whose robotics sources are the same), then gifsicle -O3 --lossy=80 --colors 128 on sample_path.gif, and checks.md, ik.json, parts.txt, parts/*.step, the four stills and sample_path.mp4/gif copied here (parts/camera_bracket_revB.stl identical, kept). Since a2e9768 the sources changed only in cad/library/mobile-industrial-robots: markings=True options (off by default) and comments; the MiR250's and the charger's build('drawing') and parts() are unchanged (volume, faces, box). fidelity.md (design/robotics/cad/fidelity.py at 6efb383) and ur7e-reach.md (rev A) not re-run; README.md written by hand",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
     "pyvista": "0.49.3",
-    "trimesh": "5.2.4",
+    "trimesh": "5.2.5",
     "python-fcl": "0.7.0.11",
     "scipy": "1.18.1",
     "numpy": "2.5.5"
@@ -30,18 +30,18 @@
     },
     {
       "path": "cell_overview.png",
-      "bytes": 192352,
-      "sha256": "f54b4ca32d360ff5a940601d38118c0fc0d035fca7a49a82c5c5f8a22c66547e"
+      "bytes": 194197,
+      "sha256": "aa582435bf1acd74e6a943439ef61632d5db354eafd304cd9af7c426145e3422"
     },
     {
       "path": "cell_top.png",
-      "bytes": 89786,
-      "sha256": "31820b2744859ea787e4f961ec9dd88d0460f52d3ce858ba85c70020e3df7a5c"
+      "bytes": 90417,
+      "sha256": "64a4a5d13f844984a2f4ce3d1a79149a280196c7617d9f6f9c38dda3a5d31974"
     },
     {
       "path": "checks.md",
       "bytes": 25115,
-      "sha256": "daee27eee4fc43cfa0831a98647bcc9624b079f51fc8c51399dff68595bbf04e"
+      "sha256": "6e9d9f4e922c439988a042285160f7c8590750864b66968ddb9902f5b8f154c1"
     },
     {
       "path": "fidelity.md",
@@ -50,23 +50,23 @@
     },
     {
       "path": "growth_handoff.png",
-      "bytes": 151081,
-      "sha256": "01fcc15dbc81788cad151fa1be81dcbeda531235eeb43c5c8723b036ac72a9da"
+      "bytes": 151787,
+      "sha256": "d2a9c724c4804021cc773dda8f3c6af235e5e8b879214a9b89649c7ad6370b54"
     },
     {
       "path": "ik.json",
-      "bytes": 33778,
-      "sha256": "ad44bbf6eed2726811e119c2d98a052f3133acfaf1401dc986bcf05440a863f8"
+      "bytes": 33712,
+      "sha256": "16969e25b9234a5e9a23e0a5276d7c079a066e8c0bd479349502625b52bcb3b2"
     },
     {
       "path": "mechanical_handoff.png",
-      "bytes": 144435,
-      "sha256": "87cbb3cffafe516c2f60efe83c005183c26f40a932c1e2b8d6795b03c46c0d5c"
+      "bytes": 145107,
+      "sha256": "d7597e7c208a67d76c715fac76e41ba8eb67816f77248fe8f163db07f2a88750"
     },
     {
       "path": "parts/camera_bracket_revB.step",
       "bytes": 57059,
-      "sha256": "98314d1cb50d2fd853358a6f966baab234c8ae0aa515e3f0b6b5ac96f603dc67"
+      "sha256": "f537dbb2d1d4c61fd8f0064bfb9cc964c9d509aa96f773892e62423d718b467b"
     },
     {
       "path": "parts/camera_bracket_revB.stl",
@@ -76,32 +76,32 @@
     {
       "path": "parts/carrier_revB.step",
       "bytes": 95997,
-      "sha256": "b7aad9a1fb32a7cceb4b51e518ef6aa5cd8b6cae823aa77b031d50fb2a450bea"
+      "sha256": "2fbac9e38cfa53e3fb94eeab8a06bae095aa3841c2cb14a3f10c2077132cf042"
     },
     {
       "path": "parts/fiducials_revB.step",
       "bytes": 75342,
-      "sha256": "b544f121202e944055f4226304d7935f6c1ff6d1e77becd3b159b6fa44ea45a0"
+      "sha256": "7c31895a63ad0fb0f70f7b3e3dfbd22eb43e4e97cbe0114545580f63063f47e3"
     },
     {
       "path": "parts/fingers_revB.step",
       "bytes": 115485,
-      "sha256": "8f69c8e7800797f5820dca710a646c24bcd073f6c3bd0db70504c848730e7b20"
+      "sha256": "6321b55b8cb9098b2a67284c9fbbd21b4f308adf94ff238d6d259d8d70e3a37c"
     },
     {
       "path": "parts/hotel_rack_revB.step",
       "bytes": 1516109,
-      "sha256": "2e4daf930d2fb05c3bc1fea27f8d6966a361e0df92f83084280c768bec4bebc4"
+      "sha256": "82244b832ce5e6740b4194fd8c79ab2e3b8c08dec1de40614034bc490b40dcfd"
     },
     {
       "path": "parts/transport_pod_revB.step",
       "bytes": 418162,
-      "sha256": "3b4a1a3b72862348c8e0dcd8add0a663f49cff5cb538cb8b2d1230869cbfb5e7"
+      "sha256": "525eb8f1c0e30e315652d018b621c8d5557d5943eb2191f6e2b3b496efc9befb"
     },
     {
       "path": "parts/vl_markers_revB.step",
       "bytes": 79298,
-      "sha256": "1eda1b9ba52d0821c0c0247d4f42e26918b80b25170efb3a9da4d2eb6f59db04"
+      "sha256": "c38ed32cf6c9062c153251d794108710d15bcf9de5bddfb997d0530a9b0c792d"
     },
     {
       "path": "parts.txt",
@@ -110,19 +110,18 @@
     },
     {
       "path": "sample_path.gif",
-      "bytes": 3110129,
-      "sha256": "69caa28f8efde01ca95e2947927b21c93da234dcca68176a047b2c64f08ca50a"
+      "bytes": 3129049,
+      "sha256": "9c603a6a6f375540e7bc2d7afee225fd39c3001719d5070786b4908332a7abc0"
     },
     {
       "path": "sample_path.mp4",
-      "bytes": 4115865,
-      "sha256": "1337c1f78fff41eba351ea3171328184776342df9d41bcd7a47d0945323ff709"
+      "bytes": 4121522,
+      "sha256": "2e475cf8d4016b674073c4264075248d9afacfe51265a07552717f4ba63bb9e5"
     },
     {
       "path": "ur7e-reach.md",
       "bytes": 13023,
       "sha256": "72997172aca712979772206669274d2d5f0edbf72e8991a884f8969f55f5c53b"
     }
-  ],
-  "rewritten": "manifest rewritten at 1046344 (issue 48): robotiq/hnd-grp build.py gained the fidelity check's variant without the kit's M5 screws (c39c8ce); build('drawing') is unchanged (same box and volume), so the robotics outputs stand; earlier: manifest rewritten at d4f79a8 (issue 48): since b1c7731 the sources changed in issue 48's dimension checks of the robot parts and in the fidelity reader: MiR250 signal lights flush with the bumpers (its box was 803 x 583, the spec 800 x 580) and its top-module M8 taps 33 mm deep; MiR Charge 48V side lights flush (624 to 622 wide); UR12e base pin and slot at the drawing's FG8 midpoints (8.019 and 8.015 mm) and a build('drawing') for the library checks; RealSense D405 M2 locking-screw holes and 58 g; checks added to the ER-FLEX top module's part.yaml; design/robotics/cad/fidelity.py reads the new fidelity mapping, and fidelity.md was regenerated with it at 3d8ab0f (rehashed here). No robot part's box moved more than 1.5 mm, so the stills, the sample-path animation, checks.md, ik.json, parts.txt and the custom parts' STEP files stand; the robotics model's checks pass on this branch"
+  ]
 }

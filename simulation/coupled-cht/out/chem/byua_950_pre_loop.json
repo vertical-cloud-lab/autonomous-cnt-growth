@@ -1,0 +1,44 @@
+{
+ "case": "byua_950_pre",
+ "iterations": [
+  {
+   "iteration": 0,
+   "heat_from_chemistry_in_energy_eq": "no",
+   "heater_W": 130.28,
+   "coupon_center_C": 778.6,
+   "coupon_range_K": 60.5,
+   "zone5_mm": 8.0,
+   "chemical_heat_W": 0.02,
+   "tube_residence_s": 0.881,
+   "cell_residence_s": 92.3,
+   "volume_above_700C_mL": 2.7,
+   "c2h2_ppm": 576.15,
+   "c4h4_ppm": 47.59,
+   "ch4_ppm": 2875.3,
+   "c2h6_ppm": 33961.11,
+   "alkyne_C_ppm": 1342.7
+  },
+  {
+   "iteration": 1,
+   "heat_from_chemistry_in_energy_eq": "yes",
+   "heater_W": 130.19,
+   "coupon_center_C": 778.5,
+   "coupon_range_K": 61.5,
+   "zone5_mm": 8.0,
+   "chemical_heat_W": 0.02,
+   "tube_residence_s": 0.881,
+   "cell_residence_s": 92.1,
+   "volume_above_700C_mL": 2.7,
+   "c2h2_ppm": 576.08,
+   "c4h4_ppm": 47.59,
+   "ch4_ppm": 2875.73,
+   "c2h6_ppm": 33961.69,
+   "alkyne_C_ppm": 1342.5
+  }
+ ],
+ "change_first_to_last": {
+  "heater_W": -0.09,
+  "coupon_center_C": -0.1,
+  "coupon_range_K": 1.0
+ }
+}

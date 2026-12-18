@@ -1,0 +1,6 @@
+# rendered video and the tessellated kit (rebuilt by kit_data.py / kit_render.py)
+cache/
+out/**/*.mp4
+out/**/keys/
+out/full/concat.txt
+__pycache__/

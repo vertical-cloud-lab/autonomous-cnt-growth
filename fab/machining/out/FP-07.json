@@ -1,0 +1,145 @@
+{
+ "pid": "FP-07",
+ "name": "Cell stand",
+ "clip": "/tmp/cnt-fab/machining/FP-07.mp4",
+ "frames": 908,
+ "seconds": 36.32,
+ "fps": 25,
+ "time_lapse": 70.0,
+ "machine_min": 19.06,
+ "voxel_mm": 0.829,
+ "grid": [
+  320,
+  125,
+  125
+ ],
+ "ops": [
+  {
+   "setup": "FP-07_A",
+   "op": "Face top 76.20 to z 50.80",
+   "tool": 1,
+   "machine_s": 308.0,
+   "frames": 110,
+   "shown_s": 4.4
+  },
+  {
+   "setup": "FP-07_A",
+   "op": "Outside, adaptive, z 50.80 to 0.00",
+   "tool": 8,
+   "machine_s": 513.1,
+   "frames": 183,
+   "shown_s": 7.32
+  },
+  {
+   "setup": "FP-07_B",
+   "op": "Face top 25.40 to z -0.00",
+   "tool": 1,
+   "machine_s": 308.1,
+   "frames": 110,
+   "shown_s": 4.4
+  },
+  {
+   "setup": "FP-07_C",
+   "op": "Face top 1.50 to z 0.00",
+   "tool": 1,
+   "machine_s": 8.8,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-07_C",
+   "op": "Drill \u00d85.00 for M6 tap at -85.8 12.7, z 0.00 to -16.50",
+   "tool": 20,
+   "machine_s": 1.5,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-07_C",
+   "op": "Drill \u00d85.00 for M6 tap at -85.8 38.1, z 0.00 to -16.50",
+   "tool": 20,
+   "machine_s": 1.4,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-07_C",
+   "op": "Drill \u00d85.00 for M6 tap at -15.8 12.7, z 0.00 to -16.50",
+   "tool": 20,
+   "machine_s": 1.5,
+   "frames": 62,
+   "shown_s": 2.48
+  },
+  {
+   "setup": "FP-07_C",
+   "op": "Drill \u00d85.00 for M6 tap at -15.8 38.1, z 0.00 to -16.50",
+   "tool": 20,
+   "machine_s": 1.4,
+   "frames": 62,
+   "shown_s": 2.48
+  }
+ ],
+ "captions": [
+  {
+   "caption": "Setup A: face the top, 25.4 mm off, T1 2.5 in. indexable face mill",
+   "frames": 110,
+   "seconds": 4.4,
+   "start_s": 0.0
+  },
+  {
+   "caption": "Setup A: outline, T8 1/2 in. 3-flute carbide end mill",
+   "frames": 183,
+   "seconds": 7.32,
+   "start_s": 4.4
+  },
+  {
+   "caption": "Setup B: turned over, bottom face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 11.72
+  },
+  {
+   "caption": "Setup B: face the top, 25.4 mm off, T1 2.5 in. indexable face mill",
+   "frames": 110,
+   "seconds": 4.4,
+   "start_s": 14.32
+  },
+  {
+   "caption": "Setup C: on its end, -X face up, clamped again",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 18.72
+  },
+  {
+   "caption": "Setup C: face the top, 1.5 mm off, T1 2.5 in. indexable face mill",
+   "frames": 62,
+   "seconds": 2.48,
+   "start_s": 21.32
+  },
+  {
+   "caption": "Setup C: drill \u00d85.00 for M6 tap, T20 5.00 mm drill",
+   "frames": 248,
+   "seconds": 9.92,
+   "start_s": 23.8
+  },
+  {
+   "caption": "Done: 3 setups, 19.1 min of machine time",
+   "frames": 65,
+   "seconds": 2.6,
+   "start_s": 33.72
+  }
+ ],
+ "min_caption_s": 2.5,
+ "short_captions": [],
+ "render_s": 2867.4,
+ "quick": false,
+ "setup_ends": [
+  291,
+  292,
+  466,
+  467,
+  841,
+  842
+ ],
+ "setup_ends_note": "applied after rendering (fix_ends), the same rule as Writer.end_setup()"
+}

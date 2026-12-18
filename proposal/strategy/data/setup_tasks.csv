@@ -1,0 +1,24 @@
+id,lane,task,owner,weeks,effort_pw,after,basis
+S1,parts,"Requisition the at-line parts (BOM M01 to M17, M62, M93, M94) and send them through BYU purchasing",Sterling,2,0.5,,estimate (BYU purchasing time not known)
+S2,parts,"Wait for the longest lead time: the KDC101 servo controller, 14 to 42 days (BOM M01b)",vendor,6,0,S1,BOM lead_time_days_high of M01b (42 d); KPC101 and SM2F32-A 35 d
+S3,machining,"Shop drawings of the custom parts: column, crosshead, arm, mounts, bend fixture, seat block",student in Brian's group,2,1.5,,estimate from design/mechanical/cad/model.py (parts modeled)
+S4,machining,"Machine the custom parts (BOM XM1, 40 h of BYU shop time)",BYU shop,3,1,S3,BOM XM1 (40 h); queue time is an estimate
+S5,frame,"Assemble the frame on the breadboard: Z stage, 1 N and 10 N load cells, laser sensor, camera",student in Brian's group,1,1,S2;S4,estimate
+S6,software,"Drivers and logging on simulated devices first: Thorlabs K-Cubes, LabJack T7 bridge, laser sensor, camera (REQ-511)",software student with Sterling,4,3,,estimate (instrument-control skill: simulated devices first)
+S7,frame,"Calibrate force with dead weights (M33) and displacement with gauge blocks (M34); measure frame compliance",student in Brian's group,1,1,S5;S6,estimate; POC-501 plan
+S8,safety,"Safety review of the station with BYU EHS (nanotube exposure: ventilated enclosure, wet wipe; pinch points)",Sterling,3,0.5,,POC-501 hazard table; EHS time is an estimate
+P1,flat punch,"Cut and lap the carbide flat punches (M13; 0.1 to 2 mm) and mount the 1 mm ruby ball (M14)",BYU shop,2,0.5,S1,estimate
+P2,forests,"Grow reference forests in Rob's tube furnace: 0.2 to 2 mm tall, two conditions, some infiltrated",student in Rob's group,3,1.5,,POC-501 plan (forests Rob's group already grows)
+P3,flat punch,"Write the flat-punch method: strain to 80 %, rates, preload, 3 spots 3 diameters apart, data format",Brian Jensen,2,0.5,,POC-501 plan
+P4,flat punch,"Validate: PDMS reference against the flat-punch solution, then POC-501's criteria on Rob's forests",student in Brian's group,2,1.5,S7;P1;P2;P3;S8,POC-501 pass criteria (agent-proposed)
+C1,cyclic,"Fit the PAS005 piezo and KPC101 driver into the load train under preload",software student with Sterling,1,0.5,S5,estimate
+C2,cyclic,"Cyclic code: 0.1 to 15 um at 0.1 to 100 Hz on a static preload, 1 kHz logging, unattended stop rules",software student with Sterling,3,2,S6,REQ-506; estimate
+C3,cyclic,"Calibrate amplitude against the laser sensor and the load train's phase lag up to 100 Hz",software student with Sterling,1,1,C1;C2;S7,estimate
+C4,cyclic,"Validate: loss tangent of a reference elastomer, 100 cycles at 1 Hz on forests, then one 10^4-cycle run",software student with Sterling,2,1.5,C3;P2;S8,POC-501 step 5; REQ-506
+B1,bending,"Cut 25 and 50 um stainless strips 3 to 5 mm wide (M40, M41), coat the barrier, measure each bare strip",student in Rob's group,2,1,,DEC-507 (paired bare then coated); POC-503
+B2,bending,"Grow forests on the foil strips in Rob's furnace (SQ-33: growth on foil is still uncertain)",student in Rob's group,3,1.5,B1,estimate; POC-503
+B3,bending,"Align the four-point and three-point bend fixture (2 mm rollers, 10 to 20 mm spans; M15)",student in Brian's group,1,0.5,S4,DEC-505; estimate
+B4,bending,"Calibrate: one bare strip re-seated 5 times, under 1 % variation (POC-503); compare with beam theory",student in Rob's group,1,0.5,B3;S7;B1,POC-503 pass criteria (agent-proposed)
+B5,bending,"Validate: paired bare-then-coated stiffness at least 3 times the scatter on infiltrated forests (POC-503)",student in Rob's group,1,0.5,B4;B2;S8,POC-503 pass criteria (agent-proposed)
+I1,integration,"Run all three tests from one recipe file on the load shuttle (M93), ready for robot loading (REQ-510, REQ-511)",Sterling,2,1,P4;C4;B5,estimate
+R1,review,"Rob and Brian review the three validations and accept or change the pass criteria",Rob Davis and Brian Jensen,1,0.4,P4;C4;B5,the POC pass criteria are agent-proposed until accepted

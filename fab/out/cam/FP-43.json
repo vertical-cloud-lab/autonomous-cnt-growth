@@ -1,0 +1,252 @@
+{
+ "pid": "FP-43",
+ "name": "Probe spider",
+ "process": "lathe+mill",
+ "mat": "304",
+ "frame": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   -0.0,
+   -0.0
+  ]
+ ],
+ "bbox": [
+  -17.35,
+  17.35,
+  -17.345,
+  17.345,
+  0.0,
+  65.0
+ ],
+ "volume": 21418.51,
+ "setups": [
+  {
+   "setup": "FP-43_B",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -17.35,
+    -17.345,
+    0.125,
+    34.7,
+    34.689,
+    64.75
+   ],
+   "gcode": "gcode/FP-43_B.ngc",
+   "ops": [
+    {
+     "label": "Drill \u00d83.30 for M4 tap at 5.5 9.5, z 65.00 to 54.01",
+     "tool": 20,
+     "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 141.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M4",
+     "tap_depth": 10.0,
+     "freecad_cycle_time": "00:00:41",
+     "commands": 9,
+     "cut_min": 0.1,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Drill \u00d83.30 for M4 tap at 5.5 -9.5, z 65.00 to 54.01",
+     "tool": 20,
+     "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 141.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M4",
+     "tap_depth": 10.0,
+     "freecad_cycle_time": "00:00:41",
+     "commands": 9,
+     "cut_min": 0.1,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d83.30 for M4 tap at -11.0 0.0, z 65.00 to 54.01",
+     "tool": 20,
+     "tool_name": "3.30 mm drill, jobber (38 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 141.2,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M4",
+     "tap_depth": 10.0,
+     "freecad_cycle_time": "00:00:41",
+     "commands": 9,
+     "cut_min": 0.1,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill \u00d81.60 for M2 tap at 12.8 0.0, z 65.00 to 54.52",
+     "tool": 21,
+     "tool_name": "1.60 mm drill, jobber (22 mm flutes)",
+     "rpm": 2430,
+     "feed_mm_min": 68.0,
+     "kind": "drill",
+     "holes": 1,
+     "thread": "M2",
+     "tap_depth": 10.0,
+     "freecad_cycle_time": "00:01:26",
+     "commands": 9,
+     "cut_min": 0.24,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 4,
+   "cut_min": 0.53,
+   "rapid_min": 0.02,
+   "total_min": 0.55
+  }
+ ],
+ "holes": [
+  {
+   "d": 4.0,
+   "axis": "Z",
+   "line": [
+    5.5,
+    9.53
+   ],
+   "depth": 10.0,
+   "thread": "M4"
+  },
+  {
+   "d": 2.0,
+   "axis": "Z",
+   "line": [
+    12.8,
+    0.0
+   ],
+   "depth": 10.0,
+   "thread": "M2"
+  },
+  {
+   "d": 4.0,
+   "axis": "Z",
+   "line": [
+    5.5,
+    -9.53
+   ],
+   "depth": 10.0,
+   "thread": "M4"
+  },
+  {
+   "d": 14.0,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 10.0,
+   "thread": null
+  },
+  {
+   "d": 4.0,
+   "axis": "Z",
+   "line": [
+    -11.0,
+    -0.0
+   ],
+   "depth": 10.0,
+   "thread": "M4"
+  },
+  {
+   "d": 29.7,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 55.0,
+   "thread": null
+  }
+ ],
+ "notes": [],
+ "silhouette_vs_disc": [
+  945.7,
+  945.7
+ ],
+ "stock_part": [
+  -17.35,
+  17.35,
+  -17.345,
+  17.345,
+  0.125,
+  64.875
+ ],
+ "plate": false,
+ "stock": "304 round bar 1-1/2 in. (M29)",
+ "lathe_holes": [
+  {
+   "d": 14.0,
+   "depth": 10.0,
+   "z": [
+    55.0,
+    65.0
+   ],
+   "thread": null
+  },
+  {
+   "d": 29.7,
+   "depth": 55.0,
+   "z": [
+    0.0,
+    55.0
+   ],
+   "thread": null
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T20": {
+   "name": "3.30 mm drill, jobber (38 mm flutes)",
+   "shape": "drill",
+   "d": 3.3,
+   "rpm": 8100,
+   "mm_rev": 0.083,
+   "length": 43.7,
+   "edge": 37.7,
+   "angle": 118.0
+  },
+  "T21": {
+   "name": "1.60 mm drill, jobber (22 mm flutes)",
+   "shape": "drill",
+   "d": 1.6,
+   "rpm": 8100,
+   "mm_rev": 0.04,
+   "length": 28.4,
+   "edge": 22.4,
+   "angle": 118.0
+  }
+ }
+}

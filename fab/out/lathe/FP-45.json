@@ -1,0 +1,148 @@
+{
+ "pid": "FP-45",
+ "name": "Probe heat shield",
+ "mat": "ceramic",
+ "qty": 1,
+ "stock": "machinable ceramic rod 2 in. (M31)",
+ "stock_d_mm": 50.8,
+ "length_mm": 3.0,
+ "max_d_mm": 42.8,
+ "first_end": "z max",
+ "blank": "parted from the bar",
+ "setups": [
+  {
+   "setup": "FP-45_A1",
+   "machine": "lathe",
+   "gcode": "gcode/FP-45_A1.ngc",
+   "total_min": 20.64,
+   "holding": "3-jaw chuck on the bar"
+  },
+  {
+   "setup": "FP-45_A2",
+   "machine": "lathe",
+   "gcode": "gcode/FP-45_A2.ngc",
+   "total_min": 2.36,
+   "holding": "soft jaws bored to the A1 diameter, 2 mm of grip"
+  }
+ ],
+ "ops": [
+  {
+   "setup": "FP-45_A1",
+   "label": "Face to Z0 (1.0 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 25.0,
+   "rpm": null,
+   "cut_min": 5.45,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Center drill",
+   "tool": 6,
+   "tool_name": "#3 center drill, 60 deg (6.35 mm body)",
+   "vc_m_min": null,
+   "rpm": 2120,
+   "cut_min": 0.05,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Drill 10.90 mm, 5.0 mm deep (through)",
+   "tool": 20,
+   "tool_name": "10.90 mm drill (jobber), HSS-Co, 118 deg",
+   "vc_m_min": null,
+   "rpm": 580,
+   "cut_min": 0.33,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Bore 14.50 x 2.8",
+   "tool": 5,
+   "tool_name": "small carbide boring bar, 0.2 mm nose (bores from 5 mm, 24 mm deep)",
+   "vc_m_min": 20,
+   "rpm": null,
+   "cut_min": 1.48,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Rough outside to 0.4 mm over size",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 25.0,
+   "rpm": null,
+   "cut_min": 5.13,
+   "rapid_min": 0.02,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Finish outside",
+   "tool": 2,
+   "tool_name": "VNMG 331 35 deg carbide insert, 0.4 mm nose, MVJNR holder (finish profile)",
+   "vc_m_min": 28,
+   "rpm": null,
+   "cut_min": 0.48,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A1",
+   "label": "Part off at 3.5 mm (0.5 mm left for A2 to face)",
+   "tool": 3,
+   "tool_name": "3 mm grooving and parting blade, carbide insert",
+   "vc_m_min": 15,
+   "rpm": null,
+   "cut_min": 6.92,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  },
+  {
+   "setup": "FP-45_A2",
+   "label": "Face to Z0 (0.5 mm off)",
+   "tool": 1,
+   "tool_name": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+   "vc_m_min": 25.0,
+   "rpm": null,
+   "cut_min": 2.25,
+   "rapid_min": 0.01,
+   "manual_min": 0.0
+  }
+ ],
+ "tools": {
+  "T1": "CNMG 432 80 deg carbide insert, 0.8 mm nose, MCLNR right-hand holder (rough and face)",
+  "T2": "VNMG 331 35 deg carbide insert, 0.4 mm nose, MVJNR holder (finish profile)",
+  "T3": "3 mm grooving and parting blade, carbide insert",
+  "T5": "small carbide boring bar, 0.2 mm nose (bores from 5 mm, 24 mm deep)",
+  "T6": "#3 center drill, 60 deg (6.35 mm body)",
+  "T20": "10.90 mm drill (jobber), HSS-Co, 118 deg"
+ },
+ "threads": [],
+ "check": {
+  "gouge_outside_mm": 0.0,
+  "gouge_inside_mm": 0.0,
+  "left_outside_mm": 0.0,
+  "left_inside_mm": 0.0,
+  "left_on_ends_mm": 0.0,
+  "rapid_hits": []
+ },
+ "notes": [],
+ "cut_data": {
+  "f_r": 0.08,
+  "f_f": 0.05,
+  "b_r": 0.05,
+  "b_f": 0.04,
+  "f_p": 0.02,
+  "vc_dr": 20.0,
+  "f_dr": 0.005,
+  "vc": 25.0,
+  "doc": 0.3,
+  "rpm_max": 3000
+ }
+}

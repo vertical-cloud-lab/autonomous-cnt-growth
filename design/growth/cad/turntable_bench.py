@@ -24,6 +24,8 @@ MINE = {"frame", "frame_top", "shelf", "shelf_screws", "deck", "deck_screws", "g
         "cell_stand", "cell_stand_screws", "furnace_riser", "furnace_riser_screws", "furnace_riser_screws_low",
         "controls_hangers", "controls_hanger_screws", "controls_box", "controls_subpanel", "controls_din", "contactors",
         "breakers", "psu_24v", "terminal_blocks", "limit_controllers", "limit_controller_adapters", "heater_supply", "daq", "daq_screws"}
+# on the floor beside the growth enclosure, not on the bench (DEC-361): left out so the bench fills the frame
+OFF_BENCH = {"chiller", "water_hoses"}
 
 
 def mesh(shape, tol=0.4, ang=0.3) -> pv.PolyData:
@@ -44,6 +46,8 @@ def main() -> int:
     pl = pv.Plotter(off_screen=True, window_size=(1280, 720))
     pl.set_background("white")
     for name, p in parts.items():
+        if name in OFF_BENCH:
+            continue
         m = mesh(p["shape"])
         if m.n_points == 0:
             continue

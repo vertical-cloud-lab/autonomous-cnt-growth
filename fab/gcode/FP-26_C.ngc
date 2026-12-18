@@ -1,0 +1,114 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:47:01.009887)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC20_Job_FP_26_C)
+(machine units: mm/min)
+(TC20_Job_FP_26_C) 
+M5
+M6 T20 
+G43 H20 
+M3 S2430 
+(finish operation: TC20_Job_FP_26_C)
+(begin operation: Drill Ø5.41 for 1/4-28 tap at -7.6 -28.4, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at -7.6 -28.4, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X-7.599 Y-28.360 
+G83 X-7.599 Y-28.360 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at -7.6 -28.4, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.41 for 1/4-28 tap at -28.4 -7.6, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at -28.4 -7.6, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X-28.360 Y-7.599 
+G83 X-28.360 Y-7.599 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at -28.4 -7.6, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.41 for 1/4-28 tap at 20.8 -20.8, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at 20.8 -20.8, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X20.761 Y-20.761 
+G83 X20.761 Y-20.761 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at 20.8 -20.8, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.41 for 1/4-28 tap at -20.8 20.8, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at -20.8 20.8, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X-20.761 Y20.761 
+G83 X-20.761 Y20.761 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at -20.8 20.8, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.41 for 1/4-28 tap at 28.4 7.6, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at 28.4 7.6, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X28.360 Y7.599 
+G83 X28.360 Y7.599 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at 28.4 7.6, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin operation: Drill Ø5.41 for 1/4-28 tap at 7.6 28.4, z 0.00 to -24.62)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Drill Ø5.41 for 1/4-28 tap at 7.6 28.4, z 0.00 to -24.62) 
+(Begin Drilling) 
+G0 Z4.875 
+G90 
+G98 
+G0 X7.599 Y28.360 
+G83 X7.599 Y28.360 Z-24.623 F229.635 Q2.705 R2.000 
+G80 
+G0 Z4.875 
+(finish operation: Drill Ø5.41 for 1/4-28 tap at 7.6 28.4, z 0.00 to -24.62)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2
