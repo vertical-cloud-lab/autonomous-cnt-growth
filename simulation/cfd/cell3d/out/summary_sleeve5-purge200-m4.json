@@ -1,0 +1,388 @@
+{
+ "name": "sleeve5-purge200-m4",
+ "q_sccm": 1200.0,
+ "purge_sccm": 200.0,
+ "T_sub_K": 1023.15,
+ "T_in_K": 315.0,
+ "mesh_base_mm": 4.0,
+ "mesh_level": 2,
+ "flow_iterations": 532,
+ "p_rgh_initial_residual_last": 0.0002360361868,
+ "cells": 178263,
+ "outlet_mass_flow_kg_s": 1.9649458271e-05,
+ "inlet_mass_flow_kg_s": 1.7910531657718372e-05,
+ "outlet_T_massavg": 308.8900440760655,
+ "outlet_s_massavg": 0.8664390276411199,
+ "outlet_hz_massavg": 0.6683600198984845,
+ "window_s_areaavg": 9.3604469201e-08,
+ "window_hz_areaavg": -1.8107500877e-13,
+ "window_T_areaavg": 323.15,
+ "window3mm_s_areaavg": -5.8472043037e-07,
+ "window3mm_hz_areaavg": -1.1534670489e-12,
+ "window3mm_T_areaavg": 312.45416366,
+ "window_exposure_ratio_hz": -2.7092435720123267e-13,
+ "heat_to_gas_W": {
+  "walls": -104.49355798,
+  "sleeve": -1.7524514929,
+  "stage_flange": -0.056506499998,
+  "gate": -0.16377467747,
+  "flange_in": -0.66478452033,
+  "heater": 66.704933934,
+  "tube_wall": -1.3581926745,
+  "top_blank": -0.28082856366,
+  "carrier": 38.012857054,
+  "substrate": 5.2509365276
+ },
+ "heat_flux_field": "wallHeatFluxMean (time mean of the transient run)",
+ "coupon_top_faces": 423,
+ "coupon_top_q_W_m2": {
+  "mean": 12669.172040472815,
+  "min": 8279.988396,
+  "max": 57885.56948,
+  "p05": 8858.721395,
+  "p95": 20084.255515999997,
+  "std": 4706.999687697551
+ },
+ "coupon_top_q_of_mean_T_W_m2": 12671.269426432624,
+ "coupon_top_h_W_m2K": 17.890520427131005,
+ "coupon_top_age_s": {
+  "mean": 48.917700889007094,
+  "min": 45.68711838
+ },
+ "gas_1mm_above_coupon": {
+  "T": {
+   "mean": 955.0850013157562,
+   "min": 892.106812,
+   "max": 1003.190778
+  },
+  "s": {
+   "mean": 0.8901734050081933,
+   "min": 0.8805770504,
+   "max": 0.8960732769
+  },
+  "hz": {
+   "mean": 0.9455530669100841,
+   "min": 0.9022814585,
+   "max": 0.9857649667
+  },
+  "age": {
+   "mean": 48.933171838088235,
+   "min": 45.506099,
+   "max": 55.59344148
+  },
+  "speed_m_s": {
+   "mean": 0.0778114840569025,
+   "max": 0.19115952381271406
+  }
+ },
+ "tracer_time": "12",
+ "tracer_outer_initial_residuals": {
+  "s": [
+   1.0,
+   0.494,
+   0.232,
+   0.0766,
+   0.0361,
+   0.0156,
+   0.00755,
+   0.00349,
+   0.00172,
+   0.000836,
+   0.000415,
+   0.000208
+  ],
+  "hz": [
+   1.0,
+   0.159,
+   0.0743,
+   0.0381,
+   0.0199,
+   0.0106,
+   0.00561,
+   0.00296,
+   0.00158,
+   0.000843,
+   0.000454,
+   0.000245
+  ]
+ },
+ "yarm_exchange_kg_s": 2.353984450992041e-05,
+ "yarm_net_kg_s": -1.3729701315904425e-06,
+ "yarm_vy_rms_mean_flow_m_s": 0.03207061026617518,
+ "yarm_hz_mean": 0.6053986125430939,
+ "yarm_s_mean": 0.8372564015005525,
+ "yarm_T_mean_K": 334.93508994585636,
+ "ywin_exchange_kg_s": 0.0,
+ "ywin_net_kg_s": -2.2910142274868273e-06,
+ "ywin_vy_rms_mean_flow_m_s": 0.048919827723816985,
+ "ywin_hz_mean": 8.866804012668834e-13,
+ "ywin_s_mean": 4.0004086207350645e-07,
+ "ywin_T_mean_K": 308.6327362571429,
+ "sleeve_mouth_Uy_mm_s": {
+  "t_s": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1.0,
+   1.2,
+   1.4
+  ],
+  "max_into_bore": [
+   5.77,
+   -21.53,
+   -25.02,
+   -8.09,
+   0.45,
+   -6.78,
+   2.49,
+   0.96
+  ],
+  "min": [
+   -61.53,
+   -85.15,
+   -92.09,
+   -92.05,
+   -105.39,
+   -103.24,
+   -105.33,
+   -102.37
+  ],
+  "note": "x = 0 plane, faces within 4 mm of the bore's mouth and 0.5 mm of its wall; positive = toward the window"
+ },
+ "sleeve_inflow_by_depth": [
+  {
+   "depth_mm": [
+    0,
+    4
+   ],
+   "frames_max_Uy_mm_s": 2.66,
+   "frames_with_inflow": 4,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -0.87,
+   "mean_flow_s_max": 0.465,
+   "mean_flow_hz_max": 0.339
+  },
+  {
+   "depth_mm": [
+    4,
+    8
+   ],
+   "frames_max_Uy_mm_s": -4.03,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -4.7,
+   "mean_flow_s_max": 0.00768,
+   "mean_flow_hz_max": 0.00559
+  },
+  {
+   "depth_mm": [
+    8,
+    12
+   ],
+   "frames_max_Uy_mm_s": -6.33,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -6.51,
+   "mean_flow_s_max": 2.97e-05,
+   "mean_flow_hz_max": 2.16e-05
+  },
+  {
+   "depth_mm": [
+    12,
+    16
+   ],
+   "frames_max_Uy_mm_s": -6.87,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -7.33,
+   "mean_flow_s_max": 8.05e-08,
+   "mean_flow_hz_max": 4.74e-08
+  },
+  {
+   "depth_mm": [
+    16,
+    20
+   ],
+   "frames_max_Uy_mm_s": -7.34,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -7.87,
+   "mean_flow_s_max": 1.96e-07,
+   "mean_flow_hz_max": 4.88e-11
+  },
+  {
+   "depth_mm": [
+    20,
+    25
+   ],
+   "frames_max_Uy_mm_s": -8.14,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -8.4,
+   "mean_flow_s_max": 1.35e-06,
+   "mean_flow_hz_max": 1.75e-10
+  },
+  {
+   "depth_mm": [
+    25,
+    30
+   ],
+   "frames_max_Uy_mm_s": -6.88,
+   "frames_with_inflow": 0,
+   "frames": 7,
+   "mean_flow_max_Uy_mm_s": -6.9,
+   "mean_flow_s_max": 1.08e-06,
+   "mean_flow_hz_max": 5.96e-12
+  }
+ ],
+ "average_from_s": 0.5,
+ "coupon_q_history_W_m2": {
+  "mean": 11962.58421025,
+  "std": 643.3933984079188,
+  "min": 10781.144342,
+  "max": 13044.115519,
+  "t_end_s": 1.494497,
+  "note": "area average over the whole coupon patch (top and sides)",
+  "se_batch": 227.23649358967893,
+  "batches": 6,
+  "batch_s": 0.16276666666666662,
+  "first_half": 12189.948105166668,
+  "second_half": 11735.220315333332
+ },
+ "outlet_T_history_K": {
+  "mean": 309.22504140869796,
+  "std": 1.4266283317079278,
+  "se_batch": 0.3514085239797515,
+  "batches": 6,
+  "batch_s": 0.16276666666666662,
+  "first_half": 309.41919314991,
+  "second_half": 309.0308896674858
+ },
+ "probe_T_K": {
+  "mean": [
+   955.3,
+   815.6,
+   704.1,
+   539.9,
+   503.4,
+   541.3,
+   920.1,
+   959.8,
+   340.0,
+   343.7,
+   316.3,
+   311.6,
+   467.8
+  ],
+  "std": [
+   11.8,
+   37.0,
+   56.4,
+   65.3,
+   36.1,
+   48.9,
+   13.9,
+   7.7,
+   26.7,
+   8.2,
+   0.0,
+   0.6,
+   21.9
+  ],
+  "se_batch": [
+   3.8,
+   12.7,
+   20.4,
+   23.9,
+   10.4,
+   16.5,
+   5.5,
+   2.5,
+   11.3,
+   3.3,
+   0.0,
+   0.3,
+   4.5
+  ]
+ },
+ "probe_speed_m_s": {
+  "mean": [
+   0.08,
+   0.2153,
+   0.2855,
+   0.301,
+   0.2546,
+   0.4407,
+   0.1102,
+   0.0415,
+   0.1346,
+   0.0881,
+   0.0774,
+   0.0736,
+   0.1926
+  ],
+  "vy_std": [
+   0.0195,
+   0.0327,
+   0.0325,
+   0.032,
+   0.084,
+   0.1087,
+   0.0169,
+   0.0234,
+   0.0378,
+   0.0329,
+   0.0,
+   0.0114,
+   0.1062
+  ]
+ },
+ "probe_locations_m": "(0 0.004 -0.0085) (0 0.004 -0.007) (0 0.004 -0.004) (0 0.004 0.0) (0 0.004 0.01) (0 0.004 0.03) (-0.009 0.004 -0.0085) (0.009 0.004 -0.0085) (0 0.03 0) (0 0.06 0) (0 0.1 0) (0.06 0 0) (0 0 0.08)",
+ "mean_residence_V_over_Q_s": 71.18724061788507,
+ "cell_gas_volume_L": 1.8434667636878257,
+ "hot_exposure": {
+  "fields_time": "1000",
+  "gas_volume_cm3": 1834.4814865931642,
+  "gas_mass_mg": 1132.4299377741404,
+  "hold_up_over_throughput_s": 63.22704202284975,
+  "T_massavg_K": 339.6525798399129,
+  "age_massavg_s": 58.059086811261984,
+  "above_100C": {
+   "volume_cm3": 353.2793272325048,
+   "mass_mg": 162.01150389479807,
+   "mean_time_s": 9.04559992918919
+  },
+  "above_200C": {
+   "volume_cm3": 105.614461240891,
+   "mass_mg": 38.70094621673638,
+   "mean_time_s": 2.1607927088003875
+  },
+  "above_300C": {
+   "volume_cm3": 42.829786604031305,
+   "mass_mg": 12.65727091755455,
+   "mean_time_s": 0.7066943159166367
+  },
+  "above_400C": {
+   "volume_cm3": 23.7105196677911,
+   "mass_mg": 6.131292436238015,
+   "mean_time_s": 0.3423288908118924
+  },
+  "above_500C": {
+   "volume_cm3": 14.520693070161899,
+   "mass_mg": 3.4460184583699665,
+   "mean_time_s": 0.19240179600614693
+  },
+  "above_600C": {
+   "volume_cm3": 7.824494696595501,
+   "mass_mg": 1.7352986467408273,
+   "mean_time_s": 0.09688705393583429
+  },
+  "above_700C": {
+   "volume_cm3": 2.3009067556431,
+   "mass_mg": 0.48018957425131453,
+   "mean_time_s": 0.026810458976206965
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "title": "A 20 mm coupon spans 60 K on this heater; 15 mm, 12 K; 10 mm, 7.5 K",
+ "tag": "SIMULATED, 3D heat and gas flow model, BYU recipe A, heater at 950 °C",
+ "size": "full",
+ "name": "coupon_sizes",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_coarse_bare.json",
+   "what": "coupon summary"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_sub15.json",
+   "what": "coupon summary"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_sub10.json",
+   "what": "coupon summary"
+  }
+ ],
+ "numbers": {
+  "byua_950_coarse_bare": {
+   "range_K": 59.7,
+   "min_C": 719.8,
+   "max_C": 779.5,
+   "center_C": 778.6
+  },
+  "byua_950_sub15": {
+   "range_K": 12.1,
+   "min_C": 771.1,
+   "max_C": 783.2,
+   "center_C": 780.5
+  },
+  "byua_950_sub10": {
+   "range_K": 7.5,
+   "min_C": 771.3,
+   "max_C": 778.8,
+   "center_C": 778.1
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "9bbed10",
+ "checks": "pass"
+}

@@ -1,0 +1,146 @@
+{
+ "heatup": {
+  "t_end_s": 1800.0,
+  "dt_s": 20,
+  "heater_power_peak_W": 143.89,
+  "heater_power_peak_t_s": 540.0,
+  "heater_power_end_W": 124.44,
+  "steady_heater_W": 124.03,
+  "substrate_end_C": 778.5,
+  "substrate_steady_C": 778.6,
+  "substrate_within_5C_of_steady_t_s": 600.0,
+  "substrate_rate_max_C_per_min": 92.1,
+  "glass_center_vac_rate_max_C_per_min": 8.0,
+  "glass_rate_max_t_s": 540.0,
+  "glass_minutes_above_3C_per_min": 8.0,
+  "glass_dT_peak_K": 50.6,
+  "glass_dT_peak_t_s": 1200.0,
+  "glass_through_thickness_peak_K": 3.299999999999997,
+  "glass_max_end_C": 83.0,
+  "glass_max_steady_C": 90.0,
+  "peek_end_C": 79.1,
+  "peek_steady_C": 109.9,
+  "flange_end_C": 40.7,
+  "flange_steady_C": 74.4
+ },
+ "heatup_dt10": {
+  "t_end_s": 720.0,
+  "dt_s": 10,
+  "heater_power_peak_W": 143.83,
+  "heater_power_peak_t_s": 540.0,
+  "heater_power_end_W": 126.98,
+  "steady_heater_W": 124.03,
+  "substrate_end_C": 778.0,
+  "substrate_steady_C": 778.6,
+  "substrate_within_5C_of_steady_t_s": 600.0,
+  "substrate_rate_max_C_per_min": 92.3,
+  "glass_center_vac_rate_max_C_per_min": 8.100000000000001,
+  "glass_rate_max_t_s": 540.0,
+  "glass_minutes_above_3C_per_min": 8.0,
+  "glass_dT_peak_K": 44.0,
+  "glass_dT_peak_t_s": 720.0,
+  "glass_through_thickness_peak_K": 3.0999999999999943,
+  "glass_max_end_C": 70.4,
+  "glass_max_steady_C": 90.0,
+  "peek_end_C": 50.9,
+  "peek_steady_C": 109.9,
+  "flange_end_C": 27.2,
+  "flange_steady_C": 74.4
+ },
+ "cooldown": {
+  "t_end_s": 1800.0,
+  "dt_s": 30,
+  "substrate_start_C": 611.9,
+  "substrate_end_C": 77.8,
+  "glass_center_vac_cooling_rate_max_C_per_min": 7.549999999999998,
+  "glass_minutes_cooling_faster_than_3C_per_min": 7.0,
+  "peek_max_C": 111.4,
+  "peek_end_C": 61.3,
+  "substrate_below_600C_t_s": 120.0,
+  "substrate_below_400C_t_s": 240.0,
+  "substrate_below_300C_t_s": 360.0,
+  "substrate_below_200C_t_s": 600.0,
+  "substrate_below_150C_t_s": 900.0,
+  "substrate_below_100C_t_s": 1440.0
+ },
+ "cooldown_dt15": {
+  "t_end_s": 600.0,
+  "dt_s": 15,
+  "substrate_start_C": 602.8,
+  "substrate_end_C": 190.9,
+  "glass_center_vac_cooling_rate_max_C_per_min": 7.800000000000003,
+  "glass_minutes_cooling_faster_than_3C_per_min": 7.0,
+  "peek_max_C": 111.6,
+  "peek_end_C": 90.8,
+  "substrate_below_600C_t_s": 120.0,
+  "substrate_below_400C_t_s": 240.0,
+  "substrate_below_300C_t_s": 360.0,
+  "substrate_below_200C_t_s": 600.0,
+  "substrate_below_150C_t_s": null,
+  "substrate_below_100C_t_s": null
+ },
+ "dt_check_heatup": {
+  "times_compared": 12,
+  "t_max_s": 720.0,
+  "diffs": {
+   "substrate.center": {
+    "max_abs_diff": 0.6,
+    "at_t_s": 600.0,
+    "value_fine_dt": 777.1
+   },
+   "glass.center_vac": {
+    "max_abs_diff": 0.3,
+    "at_t_s": 540.0,
+    "value_fine_dt": 51.3
+   },
+   "glass.dT_max_min": {
+    "max_abs_diff": 0.2,
+    "at_t_s": 660.0,
+    "value_fine_dt": 40.2
+   },
+   "seals.connector_peek": {
+    "max_abs_diff": 0.2,
+    "at_t_s": 480.0,
+    "value_fine_dt": 34.3
+   },
+   "energy_W.heater": {
+    "max_abs_diff": 0.71,
+    "at_t_s": 600.0,
+    "value_fine_dt": 129.42
+   }
+  }
+ },
+ "dt_check_cooldown": {
+  "times_compared": 10,
+  "t_max_s": 600.0,
+  "diffs": {
+   "substrate.center": {
+    "max_abs_diff": 10.9,
+    "at_t_s": 120.0,
+    "value_fine_dt": 488.2
+   },
+   "glass.center_vac": {
+    "max_abs_diff": 0.6,
+    "at_t_s": 300.0,
+    "value_fine_dt": 57.0
+   },
+   "glass.dT_max_min": {
+    "max_abs_diff": 0.5,
+    "at_t_s": 300.0,
+    "value_fine_dt": 14.3
+   },
+   "seals.connector_peek": {
+    "max_abs_diff": 0.2,
+    "at_t_s": 240.0,
+    "value_fine_dt": 106.4
+   }
+  }
+ },
+ "ratings": {
+  "lesker_ramp_C_per_min": [
+   2.0,
+   3.0
+  ],
+  "accuglass_ramp_C_per_min": 10.0
+ }
+}

@@ -1,0 +1,112 @@
+%
+(FP-41 Specimen carrier disc, op A1: lathe, first end (304 304 round bar 1-1/8 in. (M29)))
+(posted by fab/lathe.py: nose-center paths, LinuxCNC tool orientation 9)
+G18 G7 G21 G90 G40 G80 G95
+G54
+(begin operation: Face to Z0 (1.0 mm off))
+M5
+M9
+G0 X52.575 Z50.000
+T1 M6
+G43
+G96 D3000 S90 M3
+M8
+G0 X32.575 Z2.000
+G0 X32.575 Z1.000
+G1 X-1.600 Z1.000 F0.200
+G0 X-1.600 Z2.000
+G0 X32.575 Z1.800
+G0 X32.575 Z0.800
+G1 X-1.600 Z0.800 F0.080
+G0 X-1.600 Z1.800
+(begin operation: Center drill)
+M5
+M9
+G0 X52.575 Z50.000
+T6 M6
+G43
+G97 S1580 M3
+M8
+G0 X0.000 Z3.000
+G1 X0.000 Z-2.500 F0.050
+G0 X0.000 Z3.000
+(begin operation: Drill 3.30 mm, 4.4 mm deep)
+M5
+M9
+G0 X52.575 Z50.000
+T20 M6
+G43
+G97 S1440 M3
+M8
+G0 X0.000 Z2.000
+G1 X0.000 Z-3.300 F0.040
+G0 X0.000 Z2.000
+G0 X0.000 Z-2.800
+G1 X0.000 Z-5.366 F0.040
+G0 X0.000 Z2.000
+(begin operation: Tap M4, 2.3 mm deep, by hand with the tailstock tap holder)
+G97 S50 M3
+M8
+M5
+M9
+(tap M4 to 2.3 mm full thread with the tailstock tap holder, spindle off)
+M0
+(begin operation: Rough outside to 0.4 mm over size)
+M5
+M9
+G0 X52.575 Z50.000
+T1 M6
+G43
+G96 D3000 S90 M3
+M8
+G0 X29.575 Z1.800
+G0 X28.575 Z1.800
+G1 X28.575 Z-4.700 F0.200
+G1 X29.575 Z-4.200 F0.200
+G0 X29.575 Z1.800
+G0 X28.400 Z1.800
+G0 X27.400 Z1.800
+G1 X27.400 Z-4.700 F0.200
+G1 X28.400 Z-4.200 F0.200
+G0 X28.400 Z1.800
+(begin operation: Finish outside)
+M5
+M9
+G0 X52.575 Z50.000
+T2 M6
+G43
+G96 D3000 S103 M3
+M8
+G0 X25.200 Z1.400
+G1 X26.200 Z0.200 F0.080
+G1 X26.200 Z-4.875 F0.080
+G1 X27.200 Z-4.875 F0.080
+G0 X27.200 Z1.400
+(begin operation: Part off at 5.5 mm (0.5 mm left for A2 to face))
+M5
+M9
+G0 X52.575 Z50.000
+T3 M6
+G43
+G96 D3000 S54 M3
+M8
+G0 X30.575 Z-5.500
+G1 X22.575 Z-5.500 F0.040
+G0 X23.075 Z-5.500
+G0 X22.675 Z-5.500
+G1 X16.575 Z-5.500 F0.040
+G0 X17.075 Z-5.500
+G0 X16.675 Z-5.500
+G1 X10.575 Z-5.500 F0.040
+G0 X11.075 Z-5.500
+G0 X10.675 Z-5.500
+G1 X4.575 Z-5.500 F0.040
+G0 X5.075 Z-5.500
+G0 X4.675 Z-5.500
+G1 X-0.400 Z-5.500 F0.040
+G0 X30.575 Z-5.500
+M5
+M9
+G0 X52.575 Z50.000
+M2
+%

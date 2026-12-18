@@ -1,0 +1,922 @@
+{
+ "bundle": "prod1_j1x_01.tar.zst",
+ "campaign": "prod1",
+ "job": "j1x",
+ "created_utc": "2026-12-12T05:52:06Z",
+ "files": [
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/PROVENANCE.json",
+   "bytes": 7528,
+   "sha256": "0b6bd1b7f25f6eb9dc4d4b52b695b18810455a1467643b8dd3038743c23ff5c1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/slurm_script-16310499_2.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/.prov/segment-16310499_2.json",
+   "bytes": 2936,
+   "sha256": "95748b2e4584276406ebdac8df8bbf14c93bd98049a75370b93bf79822cf8cba",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/out/csupply_grace-2l-omat_T1100_k0.1_s11.extxyz",
+   "bytes": 8235500,
+   "sha256": "6e2780b414d3c8360bf9762c127fe29b60d6d6d1dc441fb3e603321ac4620749",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/out/csupply_grace-2l-omat_T1100_k0.1_s11.json",
+   "bytes": 133603,
+   "sha256": "3a79a85713b7574524aec0242db1cf2f71a681748eb4cf5228728c454e9ad65f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k0.1/md_src/out/csupply_grace-2l-omat_T1100_k0.1_s11_final.extxyz",
+   "bytes": 18328,
+   "sha256": "d7f769cf4c8a312f950d426b3a4e153eeadd25a67bbed32b7ce7f5afd8e813f2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/PROVENANCE.json",
+   "bytes": 7510,
+   "sha256": "f72455ef08b365e47be974921c96de23f07f329827e5912716c8c1c9321f7784",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/slurm_script-16309679_0.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/.prov/segment-16309679_0.json",
+   "bytes": 2930,
+   "sha256": "5fd8bc0f23f6cce6d9924057ec1499d6807e9fe742a8b2b5114c18548ce9e0bb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/out/csupply_grace-2l-omat_T1100_k1_s11.extxyz",
+   "bytes": 823537,
+   "sha256": "41320f135ade7adb361a3fe93189cee47e607d0d857677c8e170fecd16cdecd3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/out/csupply_grace-2l-omat_T1100_k1_s11.json",
+   "bytes": 13571,
+   "sha256": "ab461f91819f7ee13baf0fca9a99989973b54906e13ca29333507ad1824ddcd4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1100_k1/md_src/out/csupply_grace-2l-omat_T1100_k1_s11_final.extxyz",
+   "bytes": 18327,
+   "sha256": "25a08a2eb6517e4dbe57e9d64ed959e39cfb3481607e318d18d531a834dee675",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/PROVENANCE.json",
+   "bytes": 7528,
+   "sha256": "f80ceb558ef6d916ed5b007c14251086a98b422bafdafcf5804a34b88935489c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/slurm_script-16307104_3.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/.prov/segment-16307104_3.json",
+   "bytes": 2937,
+   "sha256": "50421a32a5accd5bce850170df16352a6d4f04196433c7560a54992a52f784a6",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/out/csupply_grace-2l-omat_T1300_k0.1_s11.extxyz",
+   "bytes": 8235234,
+   "sha256": "dc68d2810b6e2fe4bb45d5b7386e862703cf34c4ce39e6efc5446b92917b65e2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/out/csupply_grace-2l-omat_T1300_k0.1_s11.json",
+   "bytes": 133834,
+   "sha256": "6de00ea948bfdcbede093a57edf0cd944c44306e315f620ddee01093d1a71e0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k0.1/md_src/out/csupply_grace-2l-omat_T1300_k0.1_s11_final.extxyz",
+   "bytes": 18321,
+   "sha256": "0f964128b1792ae711640a2dbeb51b8e25aa0c44f1e76b8e2e9977e190631479",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/PROVENANCE.json",
+   "bytes": 7510,
+   "sha256": "b611f4fbc975b2419d3e9c26447ac801025d41a6120bad7b8441c6d70cab86c7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/slurm_script-16310476_1.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/.prov/segment-16310476_1.json",
+   "bytes": 2929,
+   "sha256": "aacf92c382469341093c04af0f209f84bfaf9882190746bca126ed60577a1eea",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/out/csupply_grace-2l-omat_T1300_k1_s11.extxyz",
+   "bytes": 823539,
+   "sha256": "5e91bac4437cdbbd22ea4994c67978b9eb049afc0a8d48f7df3ab0980e230a63",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/out/csupply_grace-2l-omat_T1300_k1_s11.json",
+   "bytes": 13719,
+   "sha256": "a78b073b4a0d91d03671e9816b16454134579fa9bb684a7bf3a08577f27ce614",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/grace-2l-omat_T1300_k1/md_src/out/csupply_grace-2l-omat_T1300_k1_s11_final.extxyz",
+   "bytes": 18328,
+   "sha256": "6dd1067a500decc6513adf428ca03f890c8fc22316937463e3a3ac7efef217e8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/PROVENANCE.json",
+   "bytes": 7546,
+   "sha256": "e25dbbfd62a15a3e6258fdaa1b77d8751128899d181010b745c6fa84b9e5d34a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/env_lock-9aecef3fa2f6.txt",
+   "bytes": 4654,
+   "sha256": "9aecef3fa2f62412013c2ed3bc56c096a11508aa62817e6bdd2f4ae1fcb4d6b7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/slurm_script-16310020_2.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/.prov/segment-16310020_2.json",
+   "bytes": 2942,
+   "sha256": "30cda5fbc59855d7f89e19d2ce5b609b88a63ae249eef4e30cb054776c55e33b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k0.1_s11.extxyz",
+   "bytes": 8235396,
+   "sha256": "6198cc6bf0670e9f171e8dbc4f5f0287607ed1347e39954e3a6045687521f9b6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k0.1_s11.json",
+   "bytes": 136839,
+   "sha256": "2ced5f178008962a5dffb7e7c81a39f7077cb6a05954fa50397db940e025396d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k0.1_s11_final.extxyz",
+   "bytes": 18324,
+   "sha256": "091c1ec5532dc66fd0a6bd021c1ae99a0adb112730dac228422db4c1aca8a9d3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/PROVENANCE.json",
+   "bytes": 7533,
+   "sha256": "0c7e08e5c2d2a49dc35151d0b51ef59ef32241b27a75853f154e6381eb9c07dc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/env_lock-9aecef3fa2f6.txt",
+   "bytes": 4654,
+   "sha256": "9aecef3fa2f62412013c2ed3bc56c096a11508aa62817e6bdd2f4ae1fcb4d6b7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/slurm_script-16309280_0.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/.prov/segment-16309280_0.json",
+   "bytes": 2940,
+   "sha256": "e67f797cef7d42584994ef3cd59e3914838d379123710297900696605005f6eb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k1_s11.extxyz",
+   "bytes": 823554,
+   "sha256": "6f3012cefae01e8baedcca0fecba61f857892aec90570d9166e05bf665893640",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k1_s11.json",
+   "bytes": 13757,
+   "sha256": "3004ef4b471f21e78a485c942a2cc9a1dcce4cf7f697c62a5c62c2b8b586b481",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1100_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1100_k1_s11_final.extxyz",
+   "bytes": 18326,
+   "sha256": "4cc4ec1a0ec535174ce6f5ae6781c290c02dcbc5806aa5008b3c3416454d74e3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/PROVENANCE.json",
+   "bytes": 7546,
+   "sha256": "394f765b71fc861c52a8a6e400c94e562ff2a7c92c396d285ddbf612877d0658",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/env_lock-9aecef3fa2f6.txt",
+   "bytes": 4654,
+   "sha256": "9aecef3fa2f62412013c2ed3bc56c096a11508aa62817e6bdd2f4ae1fcb4d6b7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/slurm_script-16307097_3.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/.prov/segment-16307097_3.json",
+   "bytes": 2943,
+   "sha256": "b4c481f904e17783e015b4b8a7f2aa208cb5de53e0ccf65a9ad043431f521a61",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k0.1_s11.extxyz",
+   "bytes": 8235299,
+   "sha256": "e99874004d6d0292a69bf0e3bfd945bad17319ff92fdd38516b0acdaee9e2ac9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k0.1_s11.json",
+   "bytes": 135527,
+   "sha256": "24a2aebe16316d121933cb2887be2eff389e950f1e7aff4f84f1506e8c622c13",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k0.1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k0.1_s11_final.extxyz",
+   "bytes": 18323,
+   "sha256": "2c62a5e14fd20ca63a653258b8082834d48c0afc070dd64b1bbe8c41aef0fdc2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/PROVENANCE.json",
+   "bytes": 7533,
+   "sha256": "1fea2ac1362d8998c8f591b28e4f32a9cf84243028be05cd43992299c86ec731",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/env_lock-9aecef3fa2f6.txt",
+   "bytes": 4654,
+   "sha256": "9aecef3fa2f62412013c2ed3bc56c096a11508aa62817e6bdd2f4ae1fcb4d6b7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/slurm_script-16309719_1.sh",
+   "bytes": 2877,
+   "sha256": "4b6bbf3e77c556335d745a60dcde42f6d888ce13bb0e7027a08e3f0f8b2c5814",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/.prov/segment-16309719_1.json",
+   "bytes": 2941,
+   "sha256": "ce5ac72cf619819560380bcea3a17a7e16664a613b1a9aa44d4d6f06b5b24a79",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k1_s11.extxyz",
+   "bytes": 823538,
+   "sha256": "63e6ccf4a8440e14b12f0765ecf05cc989157836172d6363e2f25e1075e0e7e8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k1_s11.json",
+   "bytes": 13598,
+   "sha256": "907dd5cec92cb734ff1be969287fdedcd5290eac63c81c899bcb690bc873bd00",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j1x/orb-v3-c-inf-mpa_T1300_k1/md_src/out/csupply_orb-v3-c-inf-mpa_T1300_k1_s11_final.extxyz",
+   "bytes": 18328,
+   "sha256": "4fe40938dc16af7d8a0708797416b3d376e83f2cac64275f026060d77a814a8c",
+   "scrubbed": "no"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a"
+}

@@ -1,0 +1,27 @@
+# dataset: zheng2013_propane_pyc_on_cnt_vs_temperature
+# title: Mean MWCNT diameter after 10 min of pyrolytic carbon CVD from propane at 800-1000 C and 20 kPa, with 20 ml/min H2 and without H2 (CVD of carbon on CNT aggregates against temperature)
+# serves: Run 7 (carbon infiltration: temperature dependence of carbon deposition on CNT walls, including the onset near 900 C with H2 and the slower rise without H2; a check on the activation energy and on whether deposition on pristine CNT walls needs nucleation)
+# source: G.-B. Zheng, H. Sano, Y. Uchiyama, "A layer-by-layer deposition mechanism for producing a pyrolytic carbon coating on carbon nanotubes", Carbon 57, 267-273 (2013)
+# doi: 10.1016/j.carbon.2013.01.073
+# location: Fig. 3 (20 ml/min H2) and Fig. 7 (no H2) of the accepted manuscript (manuscript pp. 9 and 13); conditions in sec. 2.2 (manuscript p. 6); text values on manuscript pp. 8-9 and 13
+# access: oa (authors' accepted manuscript, Nagasaki University repository NAOSITE, record 6496, open since 2020-12-21; publisher version not read)
+# extraction: digitized-raster (figure images read from the PDF unchanged; axes calibrated on the frame edges, Fig. 3: 750-1050 C and 15-45 nm, Fig. 7: 780-960 C and 14-28 nm; open-circle centers by a Hough transform for radii 9-13 px; script digitize_zheng2013.py)
+# uncertainty: about +/-1.5 C and +/-0.25 nm from calibration (the detected tick marks land within 1.0 C and 0.18 nm of their labels) plus marker centering; the source gives no spread (mean of 100 CNTs per point; Fig. 4 of the paper shows the 940 C distribution is much broader)
+# verified: Run 10 (infiltration helper 2), 2026-12-11: points checked by eye against the figure images; for Fig. 7 the flood-filled circle interiors give the same centers within 0.3 C and 0.01 nm; the text gives a coating of about 3 nm at 900 C and about 10 nm at 940 C with H2, and (D - 15 nm)/2 from these points gives 3.2 and 10.9 nm
+# conditions: MWCNTs grown on Co/MgO from C2H2 at 700 C and acid-purified, mean diameter about 15 nm; 10 mg of CNT powder in a ceramic boat in a 12 mm i.d. quartz tube with a short hot zone; 20 kPa total; C3H8 20 ml/min, Ar 50 ml/min, H2 20 or 0 ml/min (10 ml/min gave no significant difference from 20); 10 min at each temperature
+# notes: With H2 no PyC formed at 800 C (manuscript p. 8), so the 800 C points are the starting diameter. TEM layer counts without H2 (manuscript p. 13): 1-2 layers of curved carbon fragments at 800-840 C, 2-3 layers at 870 C, 8-12 layers at 900 C. The authors could not deposit PyC on these CNTs from methane up to 1000 C, although carbon formed on the alumina boat (manuscript p. 15), and they attribute the H2 effect to suppressed nucleation by PAHs below 900 C. The 940 C diameter without H2 (26.4 nm) is below the with-H2 value (36.8 nm); the authors suggest that TEM sampling favored thin, easily dispersed CNTs. Agent-derived: mean radial deposition rate over 10 min with H2 is 0.32 nm/min at 900 C and 1.09 nm/min at 940 C (from (D - 15 nm)/2), an apparent activation energy of 340-400 kJ/mol over that interval (starting diameter 15 or 16.1 nm, digitized or nominal temperatures), above the 155 kJ/mol (Li2008, C2H4) and 280 kJ/mol (Lacroix2009) fits; above 940 C the authors see diffusion limits in the aggregates.
+# use: Run 7: compare the solver's temperature dependence of carbon deposition on CNTs with a precursor that is not ethylene; the onset near 900 C with H2 and the high apparent activation energy are a warning that deposition on pristine CNT walls can be nucleation-limited, which the BYU ethylene data at 900 C (byu_short_infiltration_diameter.csv) can test. Propane at about 4.4 kPa partial pressure and 20 kPa total, CNT powder rather than a forest.
+# units: h2_flow=ml/min; temperature=C; diameter=nm
+h2_flow,temperature,diameter
+20,801.7,16.08
+20,899.7,21.43
+20,920.1,24.81
+20,941.9,36.80
+20,981.5,39.01
+20,1001.3,39.77
+0,801.2,15.11
+0,841.0,16.72
+0,870.6,17.77
+0,901.0,21.96
+0,920.2,23.10
+0,940.5,26.36

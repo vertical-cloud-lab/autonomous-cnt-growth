@@ -1,0 +1,22 @@
+=== 2026-12-11T11:00:23Z bench_static.py --model chgnet-0.3  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes (threads 1)
+/home/runner/mlenv/chgnet/lib/python3.12/site-packages/nvidia_smi.py:810: SyntaxWarning: invalid escape sequence '\A'
+  mem = 'N\A'
+/home/runner/mlenv/chgnet/lib/python3.12/site-packages/nvidia_smi.py:831: SyntaxWarning: invalid escape sequence '\A'
+  maxMemoryUsage = 'N\A'
+/home/runner/mlenv/chgnet/lib/python3.12/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+[chgnet-0.3] fe_bulk done in 1.5 s
+[chgnet-0.3] carbon_refs done in 5.5 s
+[chgnet-0.3] h2 done in 0.3 s
+[chgnet-0.3] fe3c done in 19.9 s
+[chgnet-0.3] c_in_bcc done in 37.2 s
+[chgnet-0.3] c_in_fcc done in 6.7 s
+[chgnet-0.3] h_in_bcc done in 10.4 s
+[chgnet-0.3] surfaces done in 4.6 s
+[chgnet-0.3] adsorption_atoms done in 54.4 s
+[chgnet-0.3] nanotubes done in 216.2 s
+[chgnet-0.3] all done in 371 s
+exit 0

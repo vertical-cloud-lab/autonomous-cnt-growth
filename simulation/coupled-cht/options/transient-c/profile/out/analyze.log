@@ -1,0 +1,13 @@
+center coupon_offset_K 12.9 [5.53, 13.3, 21] | coupon_C 737 [729, 737, 744] | time_above_700C_s 0.835 [0.402, 0.789, 1.28] | ethylene_left_pct 96 [91.5, 96.2, 98.9] | tar_pct 0.0463 [0.00588, 0.0423, 0.194] | C2H2_ppm 268 [120, 259, 465] | v0_species_um_min 31.5 [27.8, 31.3, 35.2] | H_species_um 383 [366, 381, 399] | H_twin_law_um 257 [234, 257, 311]
+   zone-only prior: coupon_offset_K [6.76, 16.2, 32.3] | H_species_um [350, 378, 398] | H_twin_law_um [219, 243, 299]
+   wall-read prior: coupon_offset_K [7.03, 15.1, 23.4] | H_species_um [365, 382, 400] | H_twin_law_um [229, 245, 280]
+low coupon_offset_K 12.2 [4.94, 12.5, 20.1] | coupon_C 738 [730, 738, 745] | time_above_700C_s 1.86 [1.19, 1.85, 2.65] | ethylene_left_pct 83.3 [76.1, 83.7, 90.8] | tar_pct 0.666 [0.203, 0.641, 1.49] | C2H2_ppm 664 [393, 652, 990] | v0_species_um_min 29.9 [26.8, 29.8, 33] | H_species_um 339 [305, 340, 362] | H_twin_law_um 162 [53.5, 172, 304]
+   zone-only prior: coupon_offset_K [6.03, 15, 28.9] | H_species_um [316, 351, 374] | H_twin_law_um [74.3, 234, 314]
+   wall-read prior: coupon_offset_K [6.14, 14, 21.9] | H_species_um [326, 352, 371] | H_twin_law_um [101, 276, 316]
+high725 coupon_offset_K 13.4 [5.93, 13.7, 21.6] | coupon_C 712 [703, 711, 719] | time_above_700C_s 0.15 [0, 0.106, 0.536] | ethylene_left_pct 99.3 [98.1, 99.4, 99.9] | tar_pct 0.00265 [0.000414, 0.00241, 0.0131] | C2H2_ppm 79.2 [29.6, 75.3, 153] | v0_species_um_min 20.8 [18, 20.6, 23.6] | H_species_um 338 [328, 337, 350] | H_twin_law_um 210 [205, 211, 220]
+   zone-only prior: coupon_offset_K [7.24, 16.9, 33.5] | H_species_um [313, 334, 348] | H_twin_law_um [196, 208, 218]
+   wall-read prior: coupon_offset_K [7.55, 15.7, 24.2] | H_species_um [326, 335, 348] | H_twin_law_um [204, 209, 217]
+high775 coupon_offset_K 13.4 [5.93, 13.8, 21.7] | coupon_C 762 [753, 761, 769] | time_above_700C_s 0.8 [0.434, 0.79, 1.21] | ethylene_left_pct 94.2 [88.4, 94.6, 98.4] | tar_pct 0.0932 [0.00957, 0.0831, 0.376] | C2H2_ppm 395 [160, 378, 732] | v0_species_um_min 46.3 [41.1, 46, 51.2] | H_species_um 452 [428, 450, 473] | H_twin_law_um 317 [279, 315, 394]
+   zone-only prior: coupon_offset_K [7.25, 16.9, 34.2] | H_species_um [406, 447, 472] | H_twin_law_um [254, 292, 380]
+   wall-read prior: coupon_offset_K [7.59, 15.8, 24.4] | H_species_um [430, 452, 475] | H_twin_law_um [271, 295, 352]
+wrote out/profile_prior.json and out/spread_runs.csv

@@ -1,0 +1,1311 @@
+{
+ "parts": {
+  "cell_cross": {
+   "m": 6.4779,
+   "c": [
+    -0.56,
+    -0.56,
+    -0.56
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "inlet_adapter": {
+   "m": 1.2504,
+   "c": [
+    -115.89,
+    0.0,
+    0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_inlet_kf": {
+   "m": 0.0999,
+   "c": [
+    -156.4,
+    2.49,
+    1.01
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "tube_seal": {
+   "m": 0.2566,
+   "c": [
+    -184.34,
+    0.0,
+    -0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "gate_adapter": {
+   "m": 1.4664,
+   "c": [
+    -0.0,
+    -143.43,
+    0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "gate_ring": {
+   "m": 0.0394,
+   "c": [
+    -0.0,
+    -216.33,
+    -0.0
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gate_valve": {
+   "m": 4.8,
+   "c": [
+    1.64,
+    -248.04,
+    153.1
+   ],
+   "src": "Lesker AGV0250PVIF: 5.00 kg (cad/library/kurt-j-lesker/AGV0250PVIF/part.yaml), less the gate"
+  },
+  "gate_valve_gate": {
+   "m": 0.2,
+   "c": [
+    0.0,
+    -254.83,
+    31.91
+   ],
+   "src": "the gate and its carrier, part of the 5.00 kg (estimate)"
+  },
+  "gate_claws": {
+   "m": 0.0897,
+   "c": [
+    -0.0,
+    -203.49,
+    0.0
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "viewport_flange": {
+   "m": 0.7793,
+   "c": [
+    0.0,
+    113.39,
+    0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "viewport_glass": {
+   "m": 0.03,
+   "c": [
+    0.0,
+    111.39,
+    -0.0
+   ],
+   "src": "Kodial disc, 11.5 cm3 at 2.23 g/cm3"
+  },
+  "top_reducer": {
+   "m": 1.1047,
+   "c": [
+    0.0,
+    0.0,
+    113.62
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "top_nipple": {
+   "m": 0.6281,
+   "c": [
+    -0.0,
+    0.0,
+    186.24
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "top_blank": {
+   "m": 0.3301,
+   "c": [
+    -0.0,
+    -0.0,
+    253.88
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_stage": {
+   "m": 0.2816,
+   "c": [
+    -0.0,
+    -0.0,
+    -106.54
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_top": {
+   "m": 0.747,
+   "c": [
+    -0.0,
+    40.67,
+    88.98
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_ports": {
+   "m": 0.5632,
+   "c": [
+    0.67,
+    -0.0,
+    -0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_gate": {
+   "m": 0.2816,
+   "c": [
+    -0.0,
+    -106.54,
+    -0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "cooling_coil": {
+   "m": 1.0102,
+   "c": [
+    0.37,
+    17.41,
+    -23.51
+   ],
+   "src": "model volume x 8.96 g/cm3"
+  },
+  "heater_body": {
+   "m": 0.01,
+   "c": [
+    -0.0,
+    0.0,
+    -18.92
+   ],
+   "src": "alumina button, 3.9 cm3"
+  },
+  "heater_element": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -0.0,
+    -13.47
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_leads": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -3.86,
+    -34.77
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_tc": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -0.0,
+    -33.05
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_tc_wires": {
+   "m": 0.0,
+   "c": [
+    0.0,
+    -0.0,
+    -33.52
+   ],
+   "src": "envelope, not counted"
+  },
+  "stage_clamp_px": {
+   "m": 0.0071,
+   "c": [
+    3.7,
+    -0.15,
+    -34.14
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "stage_clamp_mx": {
+   "m": 0.0071,
+   "c": [
+    -3.7,
+    0.47,
+    -34.14
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "stage_screws": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -3.02,
+    -37.24
+   ],
+   "src": "envelope, not counted"
+  },
+  "stage_plate": {
+   "m": 0.0536,
+   "c": [
+    -0.0,
+    0.11,
+    -39.75
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "stage_shield_lower": {
+   "m": 0.003,
+   "c": [
+    -0.0,
+    0.14,
+    -38.1
+   ],
+   "src": "model volume x 10.2 g/cm3"
+  },
+  "stage_shield_upper": {
+   "m": 0.0031,
+   "c": [
+    -0.0,
+    0.05,
+    -29.85
+   ],
+   "src": "model volume x 10.2 g/cm3"
+  },
+  "stage_posts": {
+   "m": 0.0463,
+   "c": [
+    0.0,
+    -3.18,
+    -73.67
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "stage_post_studs": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -3.18,
+    -104.8
+   ],
+   "src": "envelope, not counted"
+  },
+  "stage_flange": {
+   "m": 1.2436,
+   "c": [
+    -0.0,
+    0.0,
+    -113.92
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "stage_feedthrough_pins": {
+   "m": 0.0,
+   "c": [
+    0.0,
+    0.0,
+    -112.96
+   ],
+   "src": "envelope, not counted"
+  },
+  "stage_connector": {
+   "m": 0.012,
+   "c": [
+    0.0,
+    0.0,
+    -100.78
+   ],
+   "src": "PEEK, 8.5 cm3"
+  },
+  "stage_contacts": {
+   "m": 0.0,
+   "c": [
+    0.18,
+    0.0,
+    -104.41
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_inline_connectors": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -3.86,
+    -51.72
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_power_wires": {
+   "m": 0.0,
+   "c": [
+    -0.0,
+    -1.36,
+    -76.21
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_tc_extension": {
+   "m": 0.0,
+   "c": [
+    1.84,
+    0.06,
+    -77.28
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_beads": {
+   "m": 0.0,
+   "c": [
+    1.08,
+    -0.48,
+    -74.53
+   ],
+   "src": "envelope, not counted"
+  },
+  "carrier": {
+   "m": 0.005,
+   "c": [
+    -0.0,
+    0.0,
+    -11.2
+   ],
+   "src": "model volume x 2.2 g/cm3"
+  },
+  "substrate": {
+   "m": 0.0005,
+   "c": [
+    0.0,
+    4.0,
+    -10.15
+   ],
+   "src": "model volume x 2.33 g/cm3"
+  },
+  "preheat_tube": {
+   "m": 0.2653,
+   "c": [
+    -407.0,
+    -0.0,
+    0.0
+   ],
+   "src": "model volume x 2.2 g/cm3"
+  },
+  "furnace": {
+   "m": 0.0,
+   "c": [
+    -473.47,
+    16.28,
+    -190.78
+   ],
+   "src": "envelope, not counted"
+  },
+  "furnace_chamber": {
+   "m": 0.0,
+   "c": [
+    -469.36,
+    -2.81,
+    -48.76
+   ],
+   "src": "envelope, not counted"
+  },
+  "furnace_lid": {
+   "m": 0.0,
+   "c": [
+    -473.83,
+    0.28,
+    50.82
+   ],
+   "src": "envelope, not counted"
+  },
+  "inlet_cap": {
+   "m": 0.851,
+   "c": [
+    -806.66,
+    0.0,
+    0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "exhaust_adapter": {
+   "m": 1.2504,
+   "c": [
+    115.89,
+    -0.0,
+    0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "exhaust_cross": {
+   "m": 0.6276,
+   "c": [
+    223.39,
+    -0.0,
+    -0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "pressure_gauge": {
+   "m": 0.136,
+   "c": [
+    223.39,
+    -25.77,
+    112.57
+   ],
+   "src": "Lesker KJL275808: 136 g (library part.yaml)"
+  },
+  "exhaust_blank": {
+   "m": 0.0787,
+   "c": [
+    223.39,
+    0.0,
+    -71.4
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hygrometer_flange": {
+   "m": 0.1,
+   "c": [
+    223.39,
+    -77.16,
+    0.0
+   ],
+   "src": "NW40 flange, 316: estimate"
+  },
+  "hygrometer": {
+   "m": 0.3,
+   "c": [
+    223.39,
+    -126.42,
+    0.0
+   ],
+   "src": "Vaisala DMT153 with cable gland: estimate"
+  },
+  "vent_reducer": {
+   "m": 0.1175,
+   "c": [
+    223.39,
+    84.65,
+    -0.0
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "vent_valve": {
+   "m": 0.5,
+   "c": [
+    223.4,
+    184.94,
+    2.87
+   ],
+   "src": "KF25 solenoid vent valve: estimate (the model draws a solid stainless envelope, 5.9 kg)"
+  },
+  "vent_reducer_2": {
+   "m": 0.1175,
+   "c": [
+    223.39,
+    186.18,
+    -101.53
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "vent_check_valve": {
+   "m": 0.75,
+   "c": [
+    223.39,
+    186.17,
+    -162.92
+   ],
+   "src": "Lesker CV0150SVQF: 0.75 kg (library part.yaml)"
+  },
+  "pump_valve": {
+   "m": 1.3,
+   "c": [
+    357.2,
+    -0.04,
+    49.45
+   ],
+   "src": "Lesker C41411000: 1.45 kg with its solenoid (library part.yaml)"
+  },
+  "pump_valve_solenoid": {
+   "m": 0.15,
+   "c": [
+    326.86,
+    119.41,
+    -290.46
+   ],
+   "src": "part of C41411000's 1.45 kg (estimate)"
+  },
+  "drop_reducer": {
+   "m": 0.1175,
+   "c": [
+    357.35,
+    -0.0,
+    -84.63
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "pump": {
+   "m": 0.0,
+   "c": [
+    175.02,
+    11.72,
+    -806.74
+   ],
+   "src": "envelope, not counted"
+  },
+  "pump_reducer": {
+   "m": 0.0676,
+   "c": [
+    206.75,
+    60.0,
+    -683.06
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "exhaust_line": {
+   "m": 0.16,
+   "c": [
+    304.52,
+    32.83,
+    -396.86
+   ],
+   "src": "half of the bellows' 0.33 kg rests on the exhaust; the pump carries the rest"
+  },
+  "hw_exhaust_kf": {
+   "m": 1.184,
+   "c": [
+    205.15,
+    -17.37,
+    -0.37
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_vent_kf": {
+   "m": 1.0064,
+   "c": [
+    225.96,
+    136.92,
+    -49.27
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "hw_drop_kf": {
+   "m": 1.18,
+   "c": [
+    291.99,
+    20.66,
+    -257.65
+   ],
+   "src": "model volume x 8.0 g/cm3, the 1 of 1 solids above the deck"
+  },
+  "frame": {
+   "m": 7.9996,
+   "c": [
+    -301.8,
+    -0.01,
+    -816.57
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "frame_top": {
+   "m": 5.2704,
+   "c": [
+    -248.9,
+    0.36,
+    -330.67
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "shelf": {
+   "m": 15.0123,
+   "c": [
+    -315.02,
+    0.01,
+    -896.83
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "shelf_screws": {
+   "m": 0.0,
+   "c": [
+    -273.41,
+    0.0,
+    -897.03
+   ],
+   "src": "envelope, not counted"
+  },
+  "deck": {
+   "m": 29.4753,
+   "c": [
+    -324.01,
+    -0.07,
+    -306.35
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "deck_screws": {
+   "m": 0.0,
+   "c": [
+    -148.39,
+    0.0,
+    -307.16
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_panel_posts": {
+   "m": 1.0177,
+   "c": [
+    -655.0,
+    283.62,
+    -43.6
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gas_panel": {
+   "m": 7.555,
+   "c": [
+    -654.58,
+    303.18,
+    -31.61
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gas_panel_screws": {
+   "m": 0.0,
+   "c": [
+    -655.0,
+    302.97,
+    -109.23
+   ],
+   "src": "envelope, not counted"
+  },
+  "cell_stand": {
+   "m": 6.7831,
+   "c": [
+    0.07,
+    -0.0,
+    -177.43
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_stand_screws": {
+   "m": 0.0,
+   "c": [
+    0.0,
+    -0.0,
+    -303.11
+   ],
+   "src": "envelope, not counted"
+  },
+  "furnace_riser": {
+   "m": 4.3733,
+   "c": [
+    -473.64,
+    10.0,
+    -293.65
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "furnace_riser_screws": {
+   "m": 0.0,
+   "c": [
+    -473.64,
+    10.0,
+    -298.46
+   ],
+   "src": "envelope, not counted"
+  },
+  "furnace_shims": {
+   "m": 0.0417,
+   "c": [
+    -473.64,
+    10.0,
+    -284.9
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_locator": {
+   "m": 1.5075,
+   "c": [
+    -0.0,
+    -0.0,
+    -191.13
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_locator_screws": {
+   "m": 0.1729,
+   "c": [
+    -0.0,
+    -0.0,
+    -124.21
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "cell_holddown": {
+   "m": 0.1304,
+   "c": [
+    -104.78,
+    0.0,
+    63.5
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_holddown_brackets": {
+   "m": 0.0683,
+   "c": [
+    -104.78,
+    0.0,
+    -98.37
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "cell_holddown_hw": {
+   "m": 0.1593,
+   "c": [
+    -104.78,
+    0.0,
+    -57.83
+   ],
+   "src": "model volume x 8.0 g/cm3"
+  },
+  "controls_hangers": {
+   "m": 1.1632,
+   "c": [
+    -683.63,
+    284.91,
+    -622.81
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "controls_hanger_screws": {
+   "m": 0.0,
+   "c": [
+    -830.0,
+    268.07,
+    -620.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "controls_box": {
+   "m": 0.0,
+   "c": [
+    -830.6,
+    161.38,
+    -619.19
+   ],
+   "src": "envelope, not counted"
+  },
+  "controls_subpanel": {
+   "m": 0.0,
+   "c": [
+    -829.95,
+    248.62,
+    -619.94
+   ],
+   "src": "envelope, not counted"
+  },
+  "controls_din": {
+   "m": 0.0,
+   "c": [
+    -830.0,
+    244.5,
+    -628.33
+   ],
+   "src": "envelope, not counted"
+  },
+  "contactors": {
+   "m": 0.0,
+   "c": [
+    -830.0,
+    182.37,
+    -523.09
+   ],
+   "src": "envelope, not counted"
+  },
+  "breakers": {
+   "m": 0.0,
+   "c": [
+    -882.5,
+    215.08,
+    -624.97
+   ],
+   "src": "envelope, not counted"
+  },
+  "psu_24v": {
+   "m": 0.0,
+   "c": [
+    -794.6,
+    218.35,
+    -622.27
+   ],
+   "src": "envelope, not counted"
+  },
+  "terminal_blocks": {
+   "m": 0.0,
+   "c": [
+    -829.36,
+    224.73,
+    -692.82
+   ],
+   "src": "envelope, not counted"
+  },
+  "limit_controllers": {
+   "m": 0.0,
+   "c": [
+    -829.99,
+    66.95,
+    -735.02
+   ],
+   "src": "envelope, not counted"
+  },
+  "limit_controller_adapters": {
+   "m": 0.0,
+   "c": [
+    -830.0,
+    53.35,
+    -735.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "heater_supply": {
+   "m": 0.0,
+   "c": [
+    -95.0,
+    -93.99,
+    -845.61
+   ],
+   "src": "envelope, not counted"
+  },
+  "daq": {
+   "m": 0.0,
+   "c": [
+    94.02,
+    -230.68,
+    -877.76
+   ],
+   "src": "envelope, not counted"
+  },
+  "daq_screws": {
+   "m": 0.0,
+   "c": [
+    94.0,
+    -231.0,
+    -892.95
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_manual_valves": {
+   "m": 0.0,
+   "c": [
+    -837.03,
+    247.98,
+    246.43
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_filters": {
+   "m": 0.0,
+   "c": [
+    -837.0,
+    280.0,
+    176.33
+   ],
+   "src": "envelope, not counted"
+  },
+  "mfc_c2h4": {
+   "m": 0.544,
+   "c": [
+    -956.97,
+    241.4,
+    58.5
+   ],
+   "src": "model's stated mass"
+  },
+  "gas_mfc_connectors": {
+   "m": 0.0,
+   "c": [
+    -837.0,
+    280.0,
+    53.51
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_valves_sw": {
+   "m": 0.0,
+   "c": [
+    -927.0,
+    241.52,
+    -47.73
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_check_valves": {
+   "m": 0.0,
+   "c": [
+    -807.17,
+    280.0,
+    -126.15
+   ],
+   "src": "envelope, not counted"
+  },
+  "mfc_h2": {
+   "m": 0.544,
+   "c": [
+    -896.97,
+    241.4,
+    58.5
+   ],
+   "src": "model's stated mass"
+  },
+  "mfc_o2mix": {
+   "m": 0.544,
+   "c": [
+    -836.97,
+    241.4,
+    58.5
+   ],
+   "src": "model's stated mass"
+  },
+  "gas_valves": {
+   "m": 0.0,
+   "c": [
+    -747.5,
+    244.9,
+    -29.47
+   ],
+   "src": "envelope, not counted"
+  },
+  "mfc_he": {
+   "m": 0.544,
+   "c": [
+    -776.97,
+    241.4,
+    58.5
+   ],
+   "src": "model's stated mass"
+  },
+  "gas_tees": {
+   "m": 0.0,
+   "c": [
+    -815.48,
+    280.0,
+    -85.42
+   ],
+   "src": "envelope, not counted"
+  },
+  "mfc_ar": {
+   "m": 0.544,
+   "c": [
+    -716.97,
+    241.4,
+    -6.87
+   ],
+   "src": "model's stated mass"
+  },
+  "gas_cross": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    280.0,
+    -188.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_metering_valve": {
+   "m": 0.0,
+   "c": [
+    -658.0,
+    266.67,
+    56.86
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_valves_no": {
+   "m": 0.0,
+   "c": [
+    -658.0,
+    244.9,
+    -85.82
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_tees_deck": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    140.31,
+    -280.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_valves_deck": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    140.31,
+    -244.9
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_valves_no_deck": {
+   "m": 0.0,
+   "c": [
+    -846.69,
+    245.1,
+    -280.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_bulkhead": {
+   "m": 0.0,
+   "c": [
+    -917.83,
+    210.0,
+    -280.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_kf_adapter": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    -0.0,
+    -65.14
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_kf_ring": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    -0.0,
+    -52.01
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_kf_clamp": {
+   "m": 0.0,
+   "c": [
+    -775.1,
+    3.15,
+    -52.01
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_lines": {
+   "m": 0.0,
+   "c": [
+    -799.31,
+    238.91,
+    -35.2
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_spacers": {
+   "m": 0.075,
+   "c": [
+    -801.4,
+    295.59,
+    -47.79
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gas_brackets": {
+   "m": 0.0,
+   "c": [
+    -666.7,
+    277.09,
+    56.86
+   ],
+   "src": "envelope, not counted"
+  },
+  "screws_m5x20": {
+   "m": 0.0,
+   "c": [
+    -819.2,
+    302.38,
+    99.3
+   ],
+   "src": "envelope, not counted"
+  },
+  "screws_m5x18": {
+   "m": 0.0,
+   "c": [
+    -846.69,
+    189.28,
+    -280.0
+   ],
+   "src": "envelope, not counted"
+  },
+  "screws_832": {
+   "m": 0.0,
+   "c": [
+    -837.0,
+    300.71,
+    38.11
+   ],
+   "src": "envelope, not counted"
+  },
+  "screws_m5x16": {
+   "m": 0.0,
+   "c": [
+    -654.0,
+    302.95,
+    56.86
+   ],
+   "src": "envelope, not counted"
+  },
+  "nuts_m5": {
+   "m": 0.0,
+   "c": [
+    -654.0,
+    294.32,
+    56.86
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_brackets_deck": {
+   "m": 0.1237,
+   "c": [
+    -876.53,
+    195.25,
+    -286.12
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "screws_m5x12_deck": {
+   "m": 0.0,
+   "c": [
+    -889.11,
+    189.56,
+    -294.2
+   ],
+   "src": "envelope, not counted"
+  },
+  "gas_spacers_mfc": {
+   "m": 0.2381,
+   "c": [
+    -837.0,
+    294.45,
+    38.31
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gas_spacers_hv": {
+   "m": 0.075,
+   "c": [
+    -837.0,
+    295.59,
+    246.39
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "gas_spacers_deck": {
+   "m": 0.0363,
+   "c": [
+    -777.0,
+    140.31,
+    -295.46
+   ],
+   "src": "model volume x 2.7 g/cm3"
+  },
+  "screws_m5x8": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    140.31,
+    -295.54
+   ],
+   "src": "envelope, not counted"
+  },
+  "screws_m5x16_deck": {
+   "m": 0.0,
+   "c": [
+    -777.0,
+    140.31,
+    -293.16
+   ],
+   "src": "envelope, not counted"
+  },
+  "water_fittings": {
+   "m": 0.1627,
+   "c": [
+    -0.0,
+    76.0,
+    -378.57
+   ],
+   "src": "model volume x 8.5 g/cm3"
+  },
+  "flow_switch": {
+   "m": 0.4293,
+   "c": [
+    58.0,
+    76.0,
+    -403.0
+   ],
+   "src": "model volume x 8.5 g/cm3"
+  },
+  "water_hoses": {
+   "m": 0.7096,
+   "c": [
+    -831.84,
+    3.87,
+    -624.2
+   ],
+   "src": "model volume x 1.25 g/cm3"
+  },
+  "chiller": {
+   "m": 25.0,
+   "c": [
+    -1623.96,
+    -86.94,
+    -812.82
+   ],
+   "src": "model's stated mass"
+  }
+ },
+ "geo": {
+  "cross_c2f": 104.775,
+  "cf45_od": 114.3,
+  "cf45_t": 17.272,
+  "x_seal0": -208.63600000000002,
+  "seal_bore": 25.781,
+  "tube_od": 25.0,
+  "tube_id": 20.5,
+  "tube_len": 750.0,
+  "x_tube_start": -782.0,
+  "x_furnace_cellside_liner_end": -344.43600000000004,
+  "x_furnace_upstream_liner_end": -602.836,
+  "x_furnace_cellside_cap": -308.636,
+  "furnace_heated": [
+   -573.636,
+   -373.636
+  ],
+  "liner_channel_d": 25.0,
+  "endcap_bore_d": 50.0,
+  "bellows_top": [
+   357.35400000000004,
+   0.0,
+   -116.05
+  ],
+  "bellows": {
+   "length": 609.6,
+   "rated": 609.6,
+   "bow_mm": 34.4,
+   "min_bend_r": 104.1,
+   "limit": 81.0,
+   "limit_repeated": 121.0,
+   "drop": 545.4,
+   "offset": 162.1,
+   "detail": "envelope"
+  },
+  "z_platen": -12.0,
+  "carrier": [
+   44.0,
+   32.0,
+   1.6
+  ],
+  "sub": [
+   20.0,
+   0.5
+  ]
+ },
+ "commit": "a7dbd27"
+}

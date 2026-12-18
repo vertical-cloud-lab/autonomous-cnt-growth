@@ -1,0 +1,27 @@
+{
+ "name": "orc-calib-extra",
+ "experiments": [
+  "smoke_model"
+ ],
+ "n_runs": 3,
+ "est_core_h": 0.24,
+ "workers": 4,
+ "hours": 5.2,
+ "code_tree": "622b4eb1e1499b99",
+ "commit": "c7ad70aeb0cf4b5cfa84779d3b72acb104af9122",
+ "made_utc": "2026-12-14T17:42:46Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 0.24,
+   "est_wall_h": 0.06,
+   "max_row_h": 0.143,
+   "runs": [
+    "twin_proposed+ucb-w24_s0_120d",
+    "twin_proposed+sparse_hybrid-w24_s0_120d",
+    "twin_proposed+sparse_ucb-w24_s0_120d"
+   ]
+  }
+ ]
+}

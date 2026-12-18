@@ -1,0 +1,1164 @@
+[
+ {
+  "i": 0,
+  "role": "user",
+  "text": "Use the tools to answer the question: Context: we are designing an autonomous instrument that grows vertically aligned carbon nanotube (CNT) forests on 15 mm silicon coupons (Fe about 1 nm on Al2O3 about 10 nm; ethylene, hydrogen and argon near 1 atm; about 750 C at the substrate), measures forest height in situ by imaging, and loads samples with a robot. The current concept is a cold-wall cell (a 1 in. resistive button heater under the coupon, a tube furnace upstream as a gas preheater, and purged windows), while the PI's group grows its forests in a hot-wall quartz tube furnace and reports that cold-wall reactors gave them many problems. Question: what made cold-wall CVD growth of vertically aligned CNT forests work where it did? Cover decoupled gas preheating (for example Meshot, Plata, Hart et al. 2009 ACS Nano; Nessim et al. 2009 Nano Letters; Plata et al. on alkynes formed by thermal treatment of ethylene), substrate heater designs (resistive button or stage heaters, Joule-heated suspended silicon platforms such as van Laake, Hart and Slocum, laser heating, induction, Joule-heated metal foils, commercial cold-wall systems such as the Aixtron Black Magic), how the substrate temperature and its uniformity were measured (pyrometer, thermocouple on the substrate, resistance thermometry, Raman), the forest heights and growth rates reached, and which recipe changes (temperature, precursor partial pressure, acetylene addition, water, hydrogen, flow) were needed relative to a hot-wall tube furnace baseline. Give numbers with DOIs.\n\nStart by making a plan, and update the plan as you go. Your answer will be returned to the user when all plan objectives are completed. Be thorough and ensure your evidence matches the user's question."
+ },
+ {
+  "i": 1,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_C9F5GTSSddljFOrFCONuKHMe",
+    "name": "create_plan",
+    "arguments": "{\"plan_json\": \"{\\\"objectives\\\":[{\\\"id\\\":1,\\\"objective\\\":\\\"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\\\",\\\"rationale\\\":\\\"Core mechanism and recipe changes require primary-source evidence.\\\",\\\"status\\\":\\\"in-progress\\\"},{\\\"id\\\":2,\\\"objective\\\":\\\"Survey heater architectures and temperature metrology, forest heights and rates with verified numerical values and DOIs.\\\",\\\"rationale\\\":\\\"Device design depends on actual temperature control and attainable performance.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":3,\\\"objective\\\":\\\"Synthesize actionable engineering implications, limitations and a source-backed comparative artifact; inspect a relevant figure if useful.\\\",\\\"rationale\\\":\\\"Separate demonstrated findings from extrapolations to the proposed instrument.\\\",\\\"status\\\":\\\"pending\\\"},{\\\"id\\\":4,\\\"objective\\\":\\\"Call answer tool with a complete, cited response.\\\",\\\"rationale\\\":\\\"Required submission step.\\\",\\\"status\\\":\\\"pending\\\"}]}\"}"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "role": "tool",
+  "tool_call_id": "call_C9F5GTSSddljFOrFCONuKHMe",
+  "chars": 1398,
+  "sha256": "741200c2a5f82bd8b1748d56b118a0a12b42d4fd16303f13af0f8ad2b2487ae2",
+  "cites": [],
+  "text": "Plan registered and formatted correctly, with some modifications:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"in-progress\",\n      \"result\": null,\n      \"evaluation\": null\n    },\n    {\n      \"id\": 2,\n      \"objective\": \"Survey heater architectures and temperature metrology, forest heights and rates with verified nume"
+ },
+ {
+  "i": 3,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_pA1BsqJwVeTJ3xL8J2QYxGDb",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Meshot Plata Hart 2009 ACS Nano cold wall carbon nanotube growth gas preheating substrate heater\"}"
+   },
+   {
+    "id": "call_VcW1PiYYE5QpdzHUk9GA7xTJ",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Nessim 2009 Nano Letters cold wall carbon nanotube gas preheating ethylene forest\"}"
+   },
+   {
+    "id": "call_k4tJGeHps7l8SkOABxoywlvt",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Plata ethylene thermal treatment alkynes carbon nanotube growth cold wall acetylene hot wall\"}"
+   },
+   {
+    "id": "call_FI3FDmUsZiXym9NPEpGPFsya",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"van Laake Hart Slocum suspended silicon platform Joule heating carbon nanotube forest growth 2007 2010\"}"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "role": "tool",
+  "tool_call_id": "call_pA1BsqJwVeTJ3xL8J2QYxGDb",
+  "chars": 17979,
+  "sha256": "579d30407d5c2c933f5ec06797d9c1fcd3dda5925c50a6144a418cfaa78d268a",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Improved resource use in carbon nanotube synthesis via mechanistic understanding\nValid Text Names:\n'plata2009improvedresourceuse pages 1-4', 'plata2009improvedresourceuse pages 4-5', 'plata2009improvedresourceuse pages 5-8', 'plata2009improvedresourceuse pages 8-8'\n\nBibTex:\n@article{plata2009improvedresourceuse,\n    author = \"Plata, DL\",\n    title = \"Improved resource use in carbon nanotube synthesis via mechanistic understanding\",\n    year = \"2009\",\n    journal = \"Unknown journal\"\n}\n\n\nRelevant Snippet:\n… CNT growth, we delivered each chemical along with typical feedsto"
+ },
+ {
+  "i": 5,
+  "role": "tool",
+  "tool_call_id": "call_VcW1PiYYE5QpdzHUk9GA7xTJ",
+  "chars": 6069,
+  "sha256": "922d5f05701adc8d33e5cea9db72bf34ee0f637e8f478fd633547188dc137ce6",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Acetylene: A Key Growth Precursor for Single-Walled Carbon Nanotube Forests\nValid Text Names:\n'zhong2009acetyleneakey pages 1-2', 'zhong2009acetyleneakey pages 2-3', 'zhong2009acetyleneakey pages 3-5', 'zhong2009acetyleneakey pages 5-5'\n\nBibTex:\n@article{zhong2009acetyleneakey,\n    author = \"Zhong, G. and Hofmann, S. and Yan, F. and Telg, H. and Warner, J. H. and Eder, D. and Thomsen, C. and Milne, W. I. and Robertson, J.\",\n    title = \"Acetylene: A Key Growth Precursor for Single-Walled Carbon Nanotube Forests\",\n    year = \"2009\",\n    journal = \"Journal of Physical Che"
+ },
+ {
+  "i": 6,
+  "role": "tool",
+  "tool_call_id": "call_k4tJGeHps7l8SkOABxoywlvt",
+  "chars": 22458,
+  "sha256": "fc6ed57c9ee14a73f4f34b0aa8364024f3ec2e2955768726de276e93732eab9c",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Oxygen-functionalized alkyne precursors in carbon nanotube growth\nValid Text Names:\n'johnson2021oxygenfunctionalizedalkyneprecursors pages 1-5', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 5-8', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 8-11', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 11-14', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 14-17', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 17-20', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 20-24', 'johnson2021oxygenfunctionalizedalkyneprecursors pages 2"
+ },
+ {
+  "i": 7,
+  "role": "tool",
+  "tool_call_id": "call_FI3FDmUsZiXym9NPEpGPFsya",
+  "chars": 695,
+  "sha256": "3e2c1ec240c0ba24672431c2bce8f061de749dec06dd8cb0a1a183db68d8348e",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nBrian D. Sosnowchik, Liwei Lin, and Ongi Englander. Localized heating induced chemical vapor deposition for one-dimensional nanostructure synthesis. Journal of Applied Physics, 107:051101, Mar 2010. URL: https://doi.org/10.1063/1.3304835, doi:10.1063/1.3304835.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=7 | Relevant Papers=0 | Clinical Trial Count=0 | Rel"
+ },
+ {
+  "i": 8,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_K2PM0lXhEvqQZYVbzl7Dl4H6",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"van Laake\\\" \\\"Hart\\\" \\\"Slocum\\\" carbon nanotube silicon microreactor Joule heated\"}"
+   },
+   {
+    "id": "call_uHqRxput3fnysMpGmaddSefO",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Nessim\\\" \\\"2009\\\" \\\"Nano Letters\\\" cold wall reactor carbon nanotubes preheat\"}"
+   },
+   {
+    "id": "call_aeozpV5lZpYijElKwDSxVkRg",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold wall chemical vapor deposition carbon nanotube forest laser induction heating metal foil Black Magic Aixtron temperature pyrometer growth\"}"
+   },
+   {
+    "id": "call_QFBMHUZLxqr2lwUGjSVf1jIn",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Extract primary quantitative measurements for cold-wall CNT forest growth with independent gas preheat and substrate heater: Meshot Plata Tawfick Zhang Verploegen Hart ACS Nano 2009; Nessim 2009 Nano Letters; Plata ethylene-derived alkynes. Give gas preheat temp, substrate actual temp thermometry, concentrations, height rates and comparison with hot wall, DOI. Include whether thesis reproduces original studies.\"}"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "role": "tool",
+  "tool_call_id": "call_K2PM0lXhEvqQZYVbzl7Dl4H6",
+  "chars": 622,
+  "sha256": "0fcd88e72efe5a46a7bc9c2fc61f45c062f984444735a4b2b3daf6f426fc6234",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nOngi Englander. Sensing with locally self-assembled one-dimensional nanostructures. SPIE Proceedings, 7679:767919, Apr 2010. URL: https://doi.org/10.1117/12.849890, doi:10.1117/12.849890.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: []\n\nStatus: Paper Count=25 | Relevant Papers=0 | Clinical Trial Count=0 | Relevant Clinical Trials=0 | Current Evidence=0 | Current Cost=$0.0000 | Dis"
+ },
+ {
+  "i": 10,
+  "role": "tool",
+  "tool_call_id": "call_uHqRxput3fnysMpGmaddSefO",
+  "chars": 6221,
+  "sha256": "fc76ae609ad5be9d7e5c5fb07e2ea14b382fe2d657eb448c95c914ca424199d7",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Reliable Growth of Vertically Aligned Carbon Nanotube Arrays by Chemical Vapor Deposition and In-situ Measurement of Fundamental Growth Kinetics in Oxygen …\nValid Text Names:\n'in2011reliablegrowthofc pages 1-6', 'in2011reliablegrowthofc pages 6-9', 'in2011reliablegrowthofc pages 9-11', 'in2011reliablegrowthofc pages 11-16', 'in2011reliablegrowthofc pages 16-19', 'in2011reliablegrowthofc pages 19-21', 'in2011reliablegrowthofc pages 21-24', 'in2011reliablegrowthofc pages 24-26', 'in2011reliablegrowthofc pages 26-28', 'in2011reliablegrowthofc pages 28-31', 'in2011reliableg"
+ },
+ {
+  "i": 11,
+  "role": "tool",
+  "tool_call_id": "call_aeozpV5lZpYijElKwDSxVkRg",
+  "chars": 13824,
+  "sha256": "36f435e3f3dbc9d0a0381f72476e6c8ac8182d5215ef1531be86198e73e450d2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Chemical vapor deposition of graphene on copper\nValid Text Names:\n'kemal2013chemicalvapordeposition pages 1-6'\n\nBibTex:\n@article{kemal2013chemicalvapordeposition,\n    author = \"Celebi, Kemal\",\n    title = \"Chemical vapor deposition of graphene on copper\",\n    year = \"2013\",\n    journal = \"ArXiv\",\n    doi = \"10.3929/ethz-a-010050109\",\n    url = \"https://doi.org/10.3929/ethz-a-010050109\",\n    publisher = \"ETH Zurich\"\n}\n\n\nRelevant Snippet:\n… The cold-wall, vertical-flow CVD system by Aixtron, AG. All … reactions involved in carbon nanotube growth often employing … by an in"
+ },
+ {
+  "i": 12,
+  "role": "tool",
+  "tool_call_id": "call_QFBMHUZLxqr2lwUGjSVf1jIn",
+  "chars": 5218,
+  "sha256": "ad5d8a47b2724fc1372991d198f0273ff54a8c54db2a3d7356fb7d9dc7ba0144",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000000\n\nFrom text 'nessim2011precursorgaschemistry pages 1-3'.\n\nGilbert D. Nessim, Matteo Seita, Desirée L. Plata, Kevin P. O’Brien, A. John Hart, Eric R. Meshot, Christopher M. Reddy, Philip M. Gschwend, and Carl V. Thompson. Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature. Carbon, 49:804-810, Mar 2011. URL: https://doi.org/10.1016/j.carbon.2010.10.018, doi:10.1016/j.carbon.2010.10.018. This article has 94 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt establishes "
+ },
+ {
+  "i": 13,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_gcGyAp4krRruoCG8pCebTdTa",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"nessim2011precursorgaschemistry pages 1-3\", \"nessim2011precursorgaschemistry pages 3-4\", \"nessim2011precursorgaschemistry pages 4-6\", \"plata2009improvedresourceuse pages 1-4\", \"plata2009improvedresourceuse pages 4-5\", \"plata2009improvedresourceuse pages 5-8\"]}"
+   },
+   {
+    "id": "call_Am768dKo7wZw5vWJXWUMtiTZ",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Gilbert Nessim 2009 Nano Letters \\\"cold\\\" \\\"gas\\\" \\\"nanotube\\\" growth 2009\"}"
+   },
+   {
+    "id": "call_NQ6SeiKGE9laaZvrimn0JGJR",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"van Laake Hart Slocum carbon nanotube suspended silicon microheater CVD forests DOI\"}"
+   },
+   {
+    "id": "call_aI0d89UmqBV29ZZ9hJWV7qzk",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"Aixtron Black Magic cold wall carbon nanotube forest growth acetylene water ethylene height pyrometer\"}"
+   },
+   {
+    "id": "call_3Nj48E7HJhMpTSMpWKzFzshC",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"cold-wall carbon nanotube forests laser heated substrate induction foil resistive heating temperature Raman thermometry growth rate\"}"
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "role": "tool",
+  "tool_call_id": "call_gcGyAp4krRruoCG8pCebTdTa",
+  "chars": 54843,
+  "sha256": "5d43f68c6df41118dbe36dd2370b4d7a7821aed2ad2032f4621f068c571dfdd2",
+  "cites": [
+   {
+    "doc": "nessim2011precursorgaschemistry",
+    "pages": "1-3",
+    "context_id": "pqac-00000003"
+   },
+   {
+    "doc": "nessim2011precursorgaschemistry",
+    "pages": "3-4",
+    "context_id": "pqac-00000004"
+   },
+   {
+    "doc": "nessim2011precursorgaschemistry",
+    "pages": "4-6",
+    "context_id": "pqac-00000005"
+   },
+   {
+    "doc": "plata2009improvedresourceuse",
+    "pages": "1-4",
+    "context_id": "pqac-00000006"
+   },
+   {
+    "doc": "plata2009improvedresourceuse",
+    "pages": "4-5",
+    "context_id": "pqac-00000007"
+   },
+   {
+    "doc": "plata2009improvedresourceuse",
+    "pages": "5-8",
+    "context_id": "pqac-00000008"
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "role": "tool",
+  "tool_call_id": "call_Am768dKo7wZw5vWJXWUMtiTZ",
+  "chars": 2876,
+  "sha256": "05b0502f18f4fdee4859b8441cc0272c5f9bc16f603f0cf4a066a8bd1eb8105f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Application of metallocenes for the synthesis of multiwalled carbon nanotubes.\nValid Text Names:\n'ngidi2016applicationofmetallocenesa pages 1-7', 'ngidi2016applicationofmetallocenesa pages 7-13', 'ngidi2016applicationofmetallocenesa pages 13-17', 'ngidi2016applicationofmetallocenesa pages 17-23', 'ngidi2016applicationofmetallocenesa pages 23-27', 'ngidi2016applicationofmetallocenesa pages 27-33', 'ngidi2016applicationofmetallocenesa pages 33-37', 'ngidi2016applicationofmetallocenesa pages 37-42', 'ngidi2016applicationofmetallocenesa pages 42-46', 'ngidi2016applicationof"
+ },
+ {
+  "i": 16,
+  "role": "tool",
+  "tool_call_id": "call_NQ6SeiKGE9laaZvrimn0JGJR",
+  "chars": 1715,
+  "sha256": "c866f0e2856adb9e7f313daab60169690be3202d7f6051a6add4467f0d24358b",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Desktop growth of carbon-nanotube monoliths with in situ optical imaging.\nValid Text Names:\n'hart2007desktopgrowthof pages 1-2', 'hart2007desktopgrowthof pages 2-3', 'hart2007desktopgrowthof pages 3-4', 'hart2007desktopgrowthof pages 4-6', 'hart2007desktopgrowthof pages 6-6'\n\nBibTex:\n@article{hart2007desktopgrowthof,\n    author = \"Hart, Anastasios John and van Laake, Lucas and Slocum, Alexander H.\",\n    title = \"Desktop growth of carbon-nanotube monoliths with in situ optical imaging.\",\n    year = \"2007\",\n    journal = \"Small\",\n    volume = \"3 5\",\n    pages = \"772-7\",\n "
+ },
+ {
+  "i": 17,
+  "role": "tool",
+  "tool_call_id": "call_aI0d89UmqBV29ZZ9hJWV7qzk",
+  "chars": 6918,
+  "sha256": "8951ff9ce42863acc4ec16383d504239c7ca284f16962afc67b965a6f9342b8e",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Optimisation de la synthèse de nanotubes de carbone par dépôt chimique en phase vapeur assisté par micro-ondes : expérience et modélisation\nValid Text Names:\n'andalouci2023optimisationdela pages 1-6', 'andalouci2023optimisationdela pages 6-9', 'andalouci2023optimisationdela pages 9-14', 'andalouci2023optimisationdela pages 14-17', 'andalouci2023optimisationdela pages 17-21', 'andalouci2023optimisationdela pages 21-24', 'andalouci2023optimisationdela pages 24-29', 'andalouci2023optimisationdela pages 29-32', 'andalouci2023optimisationdela pages 32-35', 'andalouci2023opti"
+ },
+ {
+  "i": 18,
+  "role": "tool",
+  "tool_call_id": "call_3Nj48E7HJhMpTSMpWKzFzshC",
+  "chars": 6157,
+  "sha256": "d0ab6d23765d08d30f8d08520b2649c1e32911ca31a2535dd846788cdaaf2e48",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Laser-assisted growth of carbon nanotubes\nValid Text Names:\n'burgt2014laserassistedgrowthof pages 1-7', 'burgt2014laserassistedgrowthof pages 7-12', 'burgt2014laserassistedgrowthof pages 12-14', 'burgt2014laserassistedgrowthof pages 14-16', 'burgt2014laserassistedgrowthof pages 16-19', 'burgt2014laserassistedgrowthof pages 19-21', 'burgt2014laserassistedgrowthof pages 21-25', 'burgt2014laserassistedgrowthof pages 25-27', 'burgt2014laserassistedgrowthof pages 27-30', 'burgt2014laserassistedgrowthof pages 30-33', 'burgt2014laserassistedgrowthof pages 33-35', 'burgt2014las"
+ },
+ {
+  "i": 19,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ejejEB59u841yiQwLtsfYgxW",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\\\",\\\"rationale\\\":\\\"Core mechanism and recipe changes require primary-source evidence.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Located Nessim 2011 Carbon direct hot/cold comparison, Hart 2007 silicon platform, Plata award report, Bedewy 2019 decoupled reactor; original Meshot 2009/Nessim Nano Lett 2009/Plata 2010 papers indexed but full text unavailable. Pursuing references and overlapping author thesis.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "role": "tool",
+  "tool_call_id": "call_ejejEB59u841yiQwLtsfYgxW",
+  "chars": 1624,
+  "sha256": "042f528a02a18a79548265935ff02b680d1c44376eb7bf45ad3d3c5efd4d40f8",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"in-progress\",\n      \"result\": \"Located Nessim 2011 Carbon direct hot/cold comparison, Hart 2007 silicon platform, Plata award report, Bedewy 2019 decoupled reactor; original Meshot 2009/Nessim Nano Lett 2009/Plata 2010 papers indexed but full text unavailable"
+ },
+ {
+  "i": 21,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_D4L9i84K9lebwubF2F7OepCa",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Nessim\\\" \\\"2009\\\" \\\"Nano Letters\\\" \\\"growth\\\" \\\"conductive\\\" preheating catalyst copper tantalum\"}"
+   },
+   {
+    "id": "call_xNV1IrfbreHFMjtHIazf5bNk",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Meshot\\\" \\\"Engineering Vertically Aligned\\\" 2009 preheat 20 times forest rate temperature\"}"
+   },
+   {
+    "id": "call_szR1NHz7lyW2JcKJBPLqozQo",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find in Hart van Laake Slocum 2007 Desktop growth monoliths Small and van Laake suspended heated silicon platform 2007 device: MEMS silicon heater dimensions, thermal uniformity measurement via resistance or IR or Raman, heating rate, gas chemistry, CNT forest height rate time, DOI; specifically actual vs heater setpoint.\"}"
+   },
+   {
+    "id": "call_JmAU2i7oo0puLhZMttGOjpGg",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find cold-wall Fe/Al2O3 CNT growth primary studies using independent preheater plus button stage (Nessim 2011; Plata report), quantitatively preheater 860\\u20131040C, 525C substrate and comparisons; distinguish pyrolysis temperature/time and inert cooling.\"}"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "role": "tool",
+  "tool_call_id": "call_D4L9i84K9lebwubF2F7OepCa",
+  "chars": 3698,
+  "sha256": "a4b649ad09979c98f1d973cd9355d93db28dba77bf72590d32f1d4332acad57c",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Sustainable synthesis of graphene-based materials and applications\nValid Text Names:\n'zafar2023sustainablesynthesisof pages 1-9', 'zafar2023sustainablesynthesisof pages 9-13', 'zafar2023sustainablesynthesisof pages 13-18', 'zafar2023sustainablesynthesisof pages 18-23', 'zafar2023sustainablesynthesisof pages 23-28', 'zafar2023sustainablesynthesisof pages 28-33', 'zafar2023sustainablesynthesisof pages 33-39', 'zafar2023sustainablesynthesisof pages 39-43', 'zafar2023sustainablesynthesisof pages 43-47', 'zafar2023sustainablesynthesisof pages 47-53', 'zafar2023sustainablesyn"
+ },
+ {
+  "i": 23,
+  "role": "tool",
+  "tool_call_id": "call_xNV1IrfbreHFMjtHIazf5bNk",
+  "chars": 2653,
+  "sha256": "d7079feb30e59a30823fc237d45a83ee6744f71835db9416af628e7e1fbca1d7",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nLev Rovinsky, Barun Kumar Barick, Elnatan Lieberman, Efrat Shawat Avraham, Gilbert Daniel Nessim, Tamar Segal-Peretz, and Noa Lachman. Alumina thin-film deposition on rough topographies comprising vertically aligned carbon nanotubes: implications for membranes, sensors, and electrodes. ACS Applied Nano Materials, 4:322-330, Dec 2020. URL: https://doi.org/10.1021/acsanm.0c02681, doi:10.1021/acsanm.0c02681.\nEti Teblum, Mala"
+ },
+ {
+  "i": 24,
+  "role": "tool",
+  "tool_call_id": "call_szR1NHz7lyW2JcKJBPLqozQo",
+  "chars": 6850,
+  "sha256": "d73845827d9147d32a73dd7329b5768235ee8edd3502d1cb151b1d7e43300347",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000009\n\nFrom text 'hart2007desktopgrowthof pages 1-2'.\n\nAnastasios John Hart, Lucas van Laake, and Alexander H. Slocum. Desktop growth of carbon-nanotube monoliths with in situ optical imaging. Small, 3 5:772-7, May 2007. URL: https://doi.org/10.1002/smll.200600716, doi:10.1002/smll.200600716. This article has 102 citations and is from a highest quality peer-reviewed journal.\n\nThe excerpt describes a custom desktop CNT-growth reactor using a catalyst-coated silicon substrate on a suspended, resistively heated silicon platform. It states that the pl"
+ },
+ {
+  "i": 25,
+  "role": "tool",
+  "tool_call_id": "call_JmAU2i7oo0puLhZMttGOjpGg",
+  "chars": 9459,
+  "sha256": "6efc5631abcd1fc3d8eb63f7d65f6a650238d3736a9eadbcae9e27f2c7678a0b",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000013\n\nFrom text 'nessim2011precursorgaschemistry pages 3-4'.\n\nGilbert D. Nessim, Matteo Seita, Desirée L. Plata, Kevin P. O’Brien, A. John Hart, Eric R. Meshot, Christopher M. Reddy, Philip M. Gschwend, and Carl V. Thompson. Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature. Carbon, 49:804-810, Mar 2011. URL: https://doi.org/10.1016/j.carbon.2010.10.018, doi:10.1016/j.carbon.2010.10.018. This article has 94 citations and is from a domain leading peer-reviewed journal.\n\nThe excerpt identifies N"
+ },
+ {
+  "i": 26,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_WDGVcKU6fGhVOlUOKw6ZH89r",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"hart2007desktopgrowthof pages 1-2\", \"hart2007desktopgrowthof pages 2-3\", \"hart2007desktopgrowthof pages 3-4\", \"hart2007desktopgrowthof pages 4-6\", \"lee2019multizonerapidthermal pages 1-4\", \"lee2019multizonerapidthermal pages 4-8\", \"lee2019decouplingcatalystdewetting pages 1-5\", \"lee2019decouplingcatalystdewetting pages 5-8\"]}"
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "role": "tool",
+  "tool_call_id": "call_WDGVcKU6fGhVOlUOKw6ZH89r",
+  "chars": 73249,
+  "sha256": "c380c545850e7100da008502789c70949e4567fa7e7319643b150eaaa9fedc0b",
+  "cites": [
+   {
+    "doc": "lee2019multizonerapidthermal",
+    "pages": "1-4",
+    "context_id": "pqac-00000018"
+   },
+   {
+    "doc": "lee2019multizonerapidthermal",
+    "pages": "4-8",
+    "context_id": "pqac-00000019"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "1-5",
+    "context_id": "pqac-00000020"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "5-8",
+    "context_id": "pqac-00000021"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "1-2",
+    "context_id": "pqac-00000022"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "2-3",
+    "context_id": "pqac-00000023"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "3-4",
+    "context_id": "pqac-00000024"
+   },
+   {
+    "doc": "hart2007desktopgrowthof",
+    "pages": "4-6",
+    "context_id": "pqac-00000025"
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_orWcm1NsgxngQ2BvgmRBzG4x",
+    "name": "view_images",
+    "arguments": "{\"text_name\": \"hart2007desktopgrowthof pages 1-2\", \"query\": \"Find Figure 1 containing the schematic of suspended electrically heated silicon platform in quartz reactor, upstream heated gas delivery pipe and optical imaging geometry, crop only schematic panels relevant to heater and gas preheater.\"}"
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "role": "tool",
+  "tool_call_id": "call_orWcm1NsgxngQ2BvgmRBzG4x",
+  "chars": 1514,
+  "sha256": "35360d3ba6a08f8912ea5ac7878c45c89feefce06818e0c94bbc02479c63f42a",
+  "cites": [],
+  "text": "Retrieved 2 image(s) from hart2007desktopgrowthof.\n## Context ID: pqac-00000026\n\nThe requested schematics from Figure 1 are found on page 2. Panel (a) shows the schematic of the suspended electrically heated silicon platform within the quartz reactor and the upstream heated gas delivery pipe (gas preheater). Panel (d) displays the schematic for the optical imaging geometry, which also includes a detail of the heater and substrate assembly.\n## Context ID: pqac-00000027\n\nThe requested schematics from Figure 1 are found on page 2. Panel (a) shows the schematic of the suspended electrically heated"
+ },
+ {
+  "i": 30,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_SA7BSFCrqhMejkhTxSFnOKa0",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 1, \"updated_plan_objective_json\": \"{\\\"id\\\":1,\\\"objective\\\":\\\"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\\\",\\\"rationale\\\":\\\"Core mechanism and recipe changes require primary-source evidence.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730\\u2013770 C hot wall with 900\\u20131000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min vs preheat 1.5 mm/15 min; Plata author award report documents alkyne doping; Meshot 2009 DOI 10.1021/nn900446a, Plata 2010 DOI 10.1021/nn101842g and Nessim 2009 still unobtainable, will explicitly label indirect sourcing.\\\",\\\"evaluation\\\":\\\"Independent apparatus methods and hot/cold comparisons verified from primary full text, original unobtainable articles handled cautiously.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "role": "tool",
+  "tool_call_id": "call_SA7BSFCrqhMejkhTxSFnOKa0",
+  "chars": 1929,
+  "sha256": "0c6b782a39825f2bad0b2ddf551c5e38f7da658aac6cc10abd190e61d6fbe894",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 32,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_MRHnCrA78eM1xivr92292eRW",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Survey heater architectures and temperature metrology, forest heights and rates with verified numerical values and DOIs.\\\",\\\"rationale\\\":\\\"Device design depends on actual temperature control and attainable performance.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "role": "tool",
+  "tool_call_id": "call_MRHnCrA78eM1xivr92292eRW",
+  "chars": 1933,
+  "sha256": "4160e9824757876edd8bbc30d0645232b4654cea5295c5296e9a072943e72645",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 34,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ksRTjDpR5Ka9nOEdguIJfBr7",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Low-temperature\\\" \\\"carbon nanotube\\\" \\\"thermal decomposition\\\" \\\"Nessim\\\" 2009 Nano Lett\"}"
+   },
+   {
+    "id": "call_5SuXVk04ESYLp46s3lbgZJrx",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"induction\\\" \\\"carbon nanotube forests\\\" cold wall growth temperature pyrometer\"}"
+   },
+   {
+    "id": "call_EpjRo2BbPAPDEUGHYuf135C3",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Joule heating\\\" \\\"metal foil\\\" \\\"carbon nanotube\\\" vertically aligned forests\"}"
+   },
+   {
+    "id": "call_OKpw408Kl5dL3pk7wzUlSOda",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Black Magic\\\" \\\"carbon nanotube\\\" forests cold wall CVD 2014 growth\"}"
+   },
+   {
+    "id": "call_4DRNan5R7kZWDXmoHfPKu8AR",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"laser\\\" \\\"cold-wall\\\" \\\"carbon nanotube\\\" \\\"vertically aligned\\\" forest grow 2014\"}"
+   },
+   {
+    "id": "call_aUu6fnJajJYlPzeZAUbc4TKm",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"For specific cold-wall CNT forest growth systems compare resistive platform or button heater, suspended silicon Joule heating, laser heated, induction heated, Joule metal foil, Black Magic CVD: extract actual substrate thermometry (thermocouple touching chip, pyrometer emissivity, four-terminal resistance, Raman thermometry), uniformity spatial mapping, recipes and height per time. Include DOI and distinguish actual forest from isolated nanotubes.\"}"
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "role": "tool",
+  "tool_call_id": "call_ksRTjDpR5Ka9nOEdguIJfBr7",
+  "chars": 1387,
+  "sha256": "ba771771df1e1bf43a6ed86e8ea2ac06e2b129a8d5baedd1377a5abecaeafd75",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nG. D. Nessim, M. Seita, K. O’Brien, A. Hart, Ryan K Bonaparte, R. Mitchell, Changdeuck Bae, Hyunjun Yoo, Sihyeong Kim, K. Lee, Jiyoung Kim, M. Sung, Hyunjung Shin, D. Shi, J. Lian, W. Wang, Guokui Liu, P. He, Z. Dong, Lu Wang, R. Ewing, L. Biró, and Z. Horváth. Low temperature synthesis of vertically aligned carbon nanotubes with electrical contact to metallic substrates enabled by thermal decomposition of the carbon feed"
+ },
+ {
+  "i": 36,
+  "role": "tool",
+  "tool_call_id": "call_5SuXVk04ESYLp46s3lbgZJrx",
+  "chars": 1806,
+  "sha256": "b979d170cb639ecd41e42f8690bd8c007bb5bd2fdd82b354618c08a6716ba385",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nNing Yang, Seul Ki Youn, Christos E. Frouzakis, and Hyung Gyu Park. An effect of gas-phase reactions on the vertically aligned cnt growth by temperature gradient chemical vapor deposition. Carbon, 130:607-613, Apr 2018. URL: https://doi.org/10.1016/j.carbon.2018.01.072, doi:10.1016/j.carbon.2018.01.072.\nLuzhao Sun, Guowen Yuan, Libo Gao, Jieun Yang, Manish Chhowalla, Meysam Heydari Gharahcheshmeh, Karen K. Gleason, Yong S"
+ },
+ {
+  "i": 37,
+  "role": "tool",
+  "tool_call_id": "call_EpjRo2BbPAPDEUGHYuf135C3",
+  "chars": 30817,
+  "sha256": "e3d2ee4a5c93c72670e7ec7dacfd5fff8e8d8e0df6d5ca9ccb7ea72d46a78fd1",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. HIGH-TEMPERATURE THERMAL PHOTONICS\nValid Text Names:\n'wang2020hightemperaturethermalphotonics pages 1-4', 'wang2020hightemperaturethermalphotonics pages 4-7', 'wang2020hightemperaturethermalphotonics pages 7-10', 'wang2020hightemperaturethermalphotonics pages 10-14', 'wang2020hightemperaturethermalphotonics pages 14-17', 'wang2020hightemperaturethermalphotonics pages 17-21', 'wang2020hightemperaturethermalphotonics pages 21-24', 'wang2020hightemperaturethermalphotonics pages 24-28', 'wang2020hightemperaturethermalphotonics pages 28-31', 'wang2020hightemperaturethermalph"
+ },
+ {
+  "i": 38,
+  "role": "tool",
+  "tool_call_id": "call_OKpw408Kl5dL3pk7wzUlSOda",
+  "chars": 18353,
+  "sha256": "96ec6194a97f66cfb643812ca102ad887b24cee9480cc5992c25ac1105d78573",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Growth and Performance of High-Quality SWCNT Forests on Inconel Foils as Lithium-Ion Battery Anodes.\nValid Text Names:\n'moyervanderburgh2022growthandperformance pages 1-7', 'moyervanderburgh2022growthandperformance pages 7-11', 'moyervanderburgh2022growthandperformance pages 11-15', 'moyervanderburgh2022growthandperformance pages 15-19', 'moyervanderburgh2022growthandperformance pages 19-25', 'moyervanderburgh2022growthandperformance pages 25-31', 'moyervanderburgh2022growthandperformance pages 31-34', 'moyervanderburgh2022growthandperformance pages 34-37'\n\nBibTex:\n@art"
+ },
+ {
+  "i": 39,
+  "role": "tool",
+  "tool_call_id": "call_4DRNan5R7kZWDXmoHfPKu8AR",
+  "chars": 11037,
+  "sha256": "480b8387ccc6da13ede13cf465d03955d5bdfad75d771f3b93bd54b400a105b2",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Overview of microfabricated bolometers with vertically aligned carbon nanotube absorbers\nValid Text Names:\n'tomlin2020overviewofmicrofabricated pages 1-2', 'tomlin2020overviewofmicrofabricated pages 2-3', 'tomlin2020overviewofmicrofabricated pages 3-4', 'tomlin2020overviewofmicrofabricated pages 4-5', 'tomlin2020overviewofmicrofabricated pages 5-7', 'tomlin2020overviewofmicrofabricated pages 7-8', 'tomlin2020overviewofmicrofabricated pages 8-9', 'tomlin2020overviewofmicrofabricated pages 9-10', 'tomlin2020overviewofmicrofabricated pages 10-11', 'tomlin2020overviewofmicr"
+ },
+ {
+  "i": 40,
+  "role": "tool",
+  "tool_call_id": "call_aUu6fnJajJYlPzeZAUbc4TKm",
+  "chars": 11719,
+  "sha256": "2af60218e4d2394468e35a9aafa147e8d952cf74b755da40af1a3fa4e330f0be",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000028\n\nFrom text 'fan2015laserinducedthermoelectricenergy pages 33-36'.\n\nHarrison Daniel Earl Fan. Laser-induced thermoelectric energy generation using carbon nanotube forests. ArXiv, Jan 2015. URL: https://doi.org/10.14288/1.0167189, doi:10.14288/1.0167189. This article has 2 citations.\n\nThis excerpt documents a cold-wall, resistively heated silicon substrate platform in a CVD system, rather than a button heater, suspended-silicon Joule heater, laser-heated system, induction-heated system, metal-foil heater, or Black Magic CVD tool. The Zone 2 su"
+ },
+ {
+  "i": 41,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_ETBlubdPKLdKzWBmaQ5AlMZV",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"From Michaelis Weatherup Bayer Bock Sugime Hofmann 2014 co-catalytic absorption layers controlled laser-induced CVD aligned forests DOI 10.1021/am405460r: laser wavelength power, substrate temperatures measurement via Raman/pyrometry, forest heights and duration, gas recipe, absorber layer and contrast with stage heated.\"}"
+   },
+   {
+    "id": "call_vR1FlTfxGkE9wwU3tvJA9nb3",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"From Moyer-Vanderburgh Ma Park et al 2022 Inconel foils Black Magic graphite stage 6 inch DOI 10.1021/acsami.2c18396 and Yang et al 2017 Black Magic Pro DOI 10.1038/srep46725: reactor gas inlet heater stage, pyrometer/thermocouple, growth temp gas acetylene water flow pressure, forest height and time, wafer sizes; from other Black Magic papers cross-check.\"}"
+   },
+   {
+    "id": "call_aMb6EZE0ZoqC8uSmIMC7y9Xg",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find actual examples of induction heating of catalyst-coated substrate producing vertically aligned CNT forests (not simple CNT powder): DOI growth time height rate substrate thermometry; examples electrical Joule heating of metal foil growth vertically aligned CNT forest: metal material, thermometry, gas recipe, forest height time DOI.\"}"
+   },
+   {
+    "id": "call_YIUxNT06g9r29BJ8a9yb1dPs",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"From Vinten 2013 dissertation compact cold wall solid-state button under coupon pyrometer and visual ports: report actual CNT growth temperatures flows heights and time, substrate-vs-heater calibrations, measured spatial gradients, water and acetylene roles, hotwall comparisons, DOI 10.20381/ruor-3006.\"}"
+   }
+  ]
+ },
+ {
+  "i": 42,
+  "role": "tool",
+  "tool_call_id": "call_ETBlubdPKLdKzWBmaQ5AlMZV",
+  "chars": 5957,
+  "sha256": "4dd30e9cf6a805069aa8868f875afa919f2379e522922dddc8193c2bffc84ef1",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000034\n\nFrom text 'michaelis2014cocatalyticabsorptionlayers pages 1-4'.\n\nF. Benjamin Michaelis, Robert S. Weatherup, Bernhard C. Bayer, Maximilian C. D. Bock, Hisashi Sugime, Sabina Caneva, John Robertson, Jeremy J. Baumberg, and Stephan Hofmann. Co-catalytic absorption layers for controlled laser-induced chemical vapor deposition of carbon nanotubes. ACS applied materials & interfaces, 6 6:4025-32, Mar 2014. URL: https://doi.org/10.1021/am405460r, doi:10.1021/am405460r. This article has 16 citations and is from a domain leading peer-reviewed journ"
+ },
+ {
+  "i": 43,
+  "role": "tool",
+  "tool_call_id": "call_vR1FlTfxGkE9wwU3tvJA9nb3",
+  "chars": 4193,
+  "sha256": "e70c8870366b8e76a4b45ff14a98228fd75896ef6e814928a7fd154d00db3f70",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000037\n\nFrom text 'vollebregt2017carbonnanotubesas pages 75-78'.\n\nS Vollebregt, CIM Beenakker, and R Ishihara. Carbon nanotubes as vertical interconnects in 3d integrated circuits. ArXiv, pages 195-213, Jan 2017. URL: https://doi.org/10.1007/978-3-319-29746-0\\_7, doi:10.1007/978-3-319-29746-0\\_7. This article has 9 citations.\n\nThe excerpt provides limited but relevant cross-check information for the AIXTRON BlackMagic II 2-inch R&D reactor discussed in relation to Black Magic CNT growth. The reactor supported pulsed DC-PECVD, HF-PECVD, and thermal "
+ },
+ {
+  "i": 44,
+  "role": "tool",
+  "tool_call_id": "call_aMb6EZE0ZoqC8uSmIMC7y9Xg",
+  "chars": 2329,
+  "sha256": "7d5704932d4f9d515102cadbe9c320a04362025c46438da65c61a0b3610a71fa",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000039\n\nFrom text 'fan2015laserinducedthermoelectricenergy pages 33-36'.\n\nHarrison Daniel Earl Fan. Laser-induced thermoelectric energy generation using carbon nanotube forests. ArXiv, Jan 2015. URL: https://doi.org/10.14288/1.0167189, doi:10.14288/1.0167189. This article has 2 citations.\n\nThe excerpt documents electrically heated CVD growth of vertically aligned CNT forests, but not induction heating and not clearly growth on a metal foil. The substrate is a 500 μm-thick silicon Zone 2 heater, with catalyst chips placed at its center; the catalyst"
+ },
+ {
+  "i": 45,
+  "role": "tool",
+  "tool_call_id": "call_YIUxNT06g9r29BJ8a9yb1dPs",
+  "chars": 4202,
+  "sha256": "b42dea57eb8eb5b3de31b4a7b584b1b9ed1c1a8768dea9fe78699caaf5203159",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000040\n\nFrom text 'vinten2013chemicalvapourdeposition pages 44-48'.\n\nPhillip A. Vinten. Chemical vapour deposition growth of carbon nanotube forests: kinetics, morphology, composition, and their mechanisms. ArXiv, May 2013. URL: https://doi.org/10.20381/ruor-3006, doi:10.20381/ruor-3006. This article has 0 citations.\n\nThe excerpt describes the compact CVD reactor and measurement arrangement relevant to the requested dissertation details. The growth substrate rests directly on a solid-state Joule heater inside a sealed stainless-steel chamber approx"
+ },
+ {
+  "i": 46,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_lEF2mMr9dR1foZ1MywWYc2Ew",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"moyervanderburgh2022growthandperformance pages 1-7\", \"moyervanderburgh2022growthandperformance pages 7-11\", \"ning2017aforestof pages 8-9\", \"michaelis2014cocatalyticabsorptionlayers pages 3-4\", \"michaelis2014cocatalyticabsorptionlayers pages 4-7\", \"michaelis2014cocatalyticabsorptionlayers pages 7-10\"]}"
+   },
+   {
+    "id": "call_51MDoaBC37BeJQ9QoGJmJ7B5",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"induction heating\\\" \\\"vertically aligned carbon nanotubes\\\" cold-wall growth 2010 2015\"}"
+   },
+   {
+    "id": "call_7DERYrt3tA6rWozpDCaPdZRk",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"resistively heated foil\\\" \\\"carbon nanotube\\\" \\\"forest\\\" chemical vapor deposition\"}"
+   },
+   {
+    "id": "call_8EPp8DWFn5VmboLKozl389qH",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Joule heating\\\" \\\"metal foil\\\" \\\"vertically aligned carbon nanotubes\\\" growth\"}"
+   },
+   {
+    "id": "call_wXnzMdp7EYyG73K3di989FvL",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"temperature\\\" \\\"Raman\\\" \\\"resistance\\\" \\\"carbon nanotube\\\" \\\"Joule\\\" reactor forests substrate\"}"
+   }
+  ]
+ },
+ {
+  "i": 47,
+  "role": "tool",
+  "tool_call_id": "call_lEF2mMr9dR1foZ1MywWYc2Ew",
+  "chars": 37378,
+  "sha256": "e6e5dff230115f8136ed7ce5d140bcceb6759e28df4f1583abff838ae6ee7657",
+  "cites": [
+   {
+    "doc": "moyervanderburgh2022growthandperformance",
+    "pages": "1-7",
+    "context_id": "pqac-00000042"
+   },
+   {
+    "doc": "moyervanderburgh2022growthandperformance",
+    "pages": "7-11",
+    "context_id": "pqac-00000043"
+   },
+   {
+    "doc": "michaelis2014cocatalyticabsorptionlayers",
+    "pages": "4-7",
+    "context_id": "pqac-00000044"
+   },
+   {
+    "doc": "michaelis2014cocatalyticabsorptionlayers",
+    "pages": "7-10",
+    "context_id": "pqac-00000045"
+   }
+  ]
+ },
+ {
+  "i": 48,
+  "role": "tool",
+  "tool_call_id": "call_51MDoaBC37BeJQ9QoGJmJ7B5",
+  "chars": 17898,
+  "sha256": "c2cebb5e56477bb869c37e0f9d7c344b6a6ad0ebec6991545bf042a89b135a3f",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Electrochemical and Adsorption Properties of Catalytically Formed Carbon Nanofibers\nValid Text Names:\n'olenic2010electrochemicalandadsorption pages 1-3', 'olenic2010electrochemicalandadsorption pages 3-5', 'olenic2010electrochemicalandadsorption pages 5-8', 'olenic2010electrochemicalandadsorption pages 8-11', 'olenic2010electrochemicalandadsorption pages 11-13', 'olenic2010electrochemicalandadsorption pages 13-14', 'olenic2010electrochemicalandadsorption pages 14-16', 'olenic2010electrochemicalandadsorption pages 16-19', 'olenic2010electrochemicalandadsorption pages 19-"
+ },
+ {
+  "i": 49,
+  "role": "tool",
+  "tool_call_id": "call_7DERYrt3tA6rWozpDCaPdZRk",
+  "chars": 1042,
+  "sha256": "3f6b1254f4a19f9a4670b5b54f1ca17934f990fdcd992fad8825b7886dad57cb",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 50,
+  "role": "tool",
+  "tool_call_id": "call_8EPp8DWFn5VmboLKozl389qH",
+  "chars": 1360,
+  "sha256": "18a9a7a43393de277b3259e5949b6651f03f5596cf795a3578392048c24f7fb0",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nJohn H. Taphouse and Baratunde A. Cola. Nanostructured thermal interfaces. Annual Review of Heat Transfer, 18:47-99, Jan 2015. URL: https://doi.org/10.1615/annualrevheattransfer.2015011512, doi:10.1615/annualrevheattransfer.2015011512.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-000000"
+ },
+ {
+  "i": 51,
+  "role": "tool",
+  "tool_call_id": "call_wXnzMdp7EYyG73K3di989FvL",
+  "chars": 28157,
+  "sha256": "d36abbea1570367d47575b1f97ad9dc633261bca0e0767c77c0fecf64def884c",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. ADVANCED SINGLE-WALLED CARBON NANOTUBE MEMBRANES FOR OPTOELECTROMECHANICAL APPLICATIONS.\nValid Text Names:\n'benavides2024advancedsinglewalledcarbon pages 1-8', 'benavides2024advancedsinglewalledcarbon pages 8-14', 'benavides2024advancedsinglewalledcarbon pages 14-20', 'benavides2024advancedsinglewalledcarbon pages 20-27', 'benavides2024advancedsinglewalledcarbon pages 27-33', 'benavides2024advancedsinglewalledcarbon pages 33-40', 'benavides2024advancedsinglewalledcarbon pages 40-48', 'benavides2024advancedsinglewalledcarbon pages 48-57', 'benavides2024advancedsinglewall"
+ },
+ {
+  "i": 52,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_l13BebaJGr2AtqqveC4TanHy",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Moyer-Vanderburgh 2022 ACS AMI DOI 10.1021/acsami.2c18396 identify exact forest heights and growth durations at 80 mbar vs 790 mbar, in Black Magic top 700 bottom 800C, 4 sccm C2H2, 100\\u2013200 ppm water; what thermometry if any?\"}"
+   },
+   {
+    "id": "call_lmxZEugKx31rfqWPSMelOFRo",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Yang Ning 2017 Scientific Reports DOI 10.1038/srep46725 Black Magic Pro dual heater acetylene 5 sccm 700C low pressure 8 mbar: forest heights in \\u00b5m versus minutes growth; gas inlet/top heater temperature measured or setpoint? water addition?\"}"
+   },
+   {
+    "id": "call_55nPhkst5FL35Nas3UWDFSLw",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Lee 2019 J Phys Chem C DOI 10.1021/acs.jpcc.9b07894 and Tomaraei 2025 DOI 10.1021/acs.iecr.4c03787: independent gas preheat and IR substrate heater temperatures, holder vs actual thermometry, water ppm, forest heights vs temperature and time, density-uniformity tradeoff.\"}"
+   },
+   {
+    "id": "call_r4uwy7jUcJua2Yj8hRacj4AV",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"Find published resistance-thermometry based substrate temperature in Joule heated suspended silicon CNT forest reactors, van Laake Hart Slocum 2007 Rev Sci Instrum doi 10.1063/1.2760936; other laser CVD Raman calibrated temperature and independent thermocouple substrate stage. Separate Raman temperature versus Raman CNT structural quality.\"}"
+   }
+  ]
+ },
+ {
+  "i": 53,
+  "role": "tool",
+  "tool_call_id": "call_l13BebaJGr2AtqqveC4TanHy",
+  "chars": 995,
+  "sha256": "289a2cf6164d1ba73715a12a7e2ed8f30eb79cb380a1c63dd1bfdcc01d39d13b",
+  "cites": [],
+  "text": "No relevant evidence found for your question.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023, pqac-00000024, pqac-00000025, pqac-00000026, pqac-00000027, pqac-00000028, pqac-00000029, pqac-00000030, p"
+ },
+ {
+  "i": 54,
+  "role": "tool",
+  "tool_call_id": "call_lmxZEugKx31rfqWPSMelOFRo",
+  "chars": 4189,
+  "sha256": "cfe1959afad876a627594f90377bffc926d2adb64a3bc29398ff2b58ff20c236",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000046\n\nFrom text 'ning2017aforestof pages 8-9'.\n\nNing Yang, Meng Li, Jörg Patscheider, Seul Ki Youn, and Hyung Gyu Park. A forest of sub-1.5-nm-wide single-walled carbon nanotubes over an engineered alumina support. Scientific Reports, Apr 2017. URL: https://doi.org/10.1038/srep46725, doi:10.1038/srep46725. This article has 33 citations and is from a peer-reviewed journal.\n\nThe excerpt specifies the Black Magic Pro cold-wall vertical CVD reactor and says it used dual heaters at the gas inlet and sample stage, primarily to enable rapid heating and "
+ },
+ {
+  "i": 55,
+  "role": "tool",
+  "tool_call_id": "call_55nPhkst5FL35Nas3UWDFSLw",
+  "chars": 14244,
+  "sha256": "86afd359456fb5100cf8b9790d6cab6757966f973497322334e6de1987d2084a",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000048\n\nFrom text 'tomaraei2025improvinggeometricuniformity pages 7-9'.\n\nGolnaz Najaf Tomaraei, Moataz Abdulhafez, Soumalya Ghosh, Jaegeun Lee, and Mostafa Bedewy. Improving geometric uniformity in dynamic chemical vapor deposition of carbon nanotube forests. Industrial & Engineering Chemistry Research, 64:11327-11339, May 2025. URL: https://doi.org/10.1021/acs.iecr.4c03787, doi:10.1021/acs.iecr.4c03787. This article has 7 citations and is from a peer-reviewed journal.\n\nTomaraei et al. (2025) provide evidence that the nominal annealing temperature "
+ },
+ {
+  "i": 56,
+  "role": "tool",
+  "tool_call_id": "call_r4uwy7jUcJua2Yj8hRacj4AV",
+  "chars": 7634,
+  "sha256": "7548d7d73ca89be3526b807115b0bcd8f53f6caf04fb8df0eb0f53dc52ba33d0",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000055\n\nFrom text 'burgt2014laserassistedgrowthof pages 25-27'.\n\nYB Yoeri Van De Burgt. Laser-assisted growth of carbon nanotubes. Unknown, Jan 2014. URL: https://doi.org/10.6100/ir772901, doi:10.6100/ir772901. This article has 1 citations.\n\nThe excerpt supports distinguishing Raman thermometry from Raman measurements of CNT structural quality. In laser-assisted CVD, in situ Raman spectroscopy is described as a temperature diagnostic: the substrate temperature in the laser spot is obtained from the Raman shift of the silicon substrate, with spatial"
+ },
+ {
+  "i": 57,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_RLUIWBPa7sJKUka9SGavTkx1",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Closed-Loop Control of Laser Assisted Chemical Vapor Deposition Growth of Carbon Nanotubes\\\"\"}"
+   }
+  ]
+ },
+ {
+  "i": 58,
+  "role": "tool",
+  "tool_call_id": "call_RLUIWBPa7sJKUka9SGavTkx1",
+  "chars": 1618,
+  "sha256": "a2f381bd4859585983bdba0540c282bfa099e64320f4ba675047b1f839c17fe2",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nUnobtainable Papers:\nYoeri van de Burgt, Yves Bellouard, Rajesh Mandamparambil, Miro Haluska, and Andreas Dietzel. Closed-loop control of laser assisted chemical vapor deposition growth of carbon nanotubes. Journal of Applied Physics, 112:034904, Aug 2012. URL: https://doi.org/10.1063/1.4745874, doi:10.1063/1.4745874.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-000"
+ },
+ {
+  "i": 59,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_vjeHBuHIjKAx64Mih8bTBlOz",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"burgt2014laserassistedgrowthof pages 102-104\", \"burgt2014laserassistedgrowthof pages 88-92\", \"burgt2014laserassistedgrowthof pages 25-27\", \"moyervanderburgh2022growthandperformance pages 11-15\", \"moyervanderburgh2022growthandperformance pages 15-19\", \"tomaraei2025improvinggeometricuniformity pages 4-6\", \"tomaraei2025improvinggeometricuniformity pages 7-9\"]}"
+   }
+  ]
+ },
+ {
+  "i": 60,
+  "role": "tool",
+  "tool_call_id": "call_vjeHBuHIjKAx64Mih8bTBlOz",
+  "chars": 55751,
+  "sha256": "01a4d579562da47e7f70537caf1b6ea4dd8df838120eb694cc983e2aaf5271e7",
+  "cites": [
+   {
+    "doc": "tomaraei2025improvinggeometricuniformity",
+    "pages": "4-6",
+    "context_id": "pqac-00000059"
+   },
+   {
+    "doc": "tomaraei2025improvinggeometricuniformity",
+    "pages": "7-9",
+    "context_id": "pqac-00000060"
+   },
+   {
+    "doc": "burgt2014laserassistedgrowthof",
+    "pages": "25-27",
+    "context_id": "pqac-00000061"
+   },
+   {
+    "doc": "burgt2014laserassistedgrowthof",
+    "pages": "102-104",
+    "context_id": "pqac-00000062"
+   },
+   {
+    "doc": "moyervanderburgh2022growthandperformance",
+    "pages": "11-15",
+    "context_id": "pqac-00000063"
+   },
+   {
+    "doc": "moyervanderburgh2022growthandperformance",
+    "pages": "15-19",
+    "context_id": "pqac-00000064"
+   }
+  ]
+ },
+ {
+  "i": 61,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_Ys60dBngsG9P1DXthK6Pb7ZR",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 2, \"updated_plan_objective_json\": \"{\\\"id\\\":2,\\\"objective\\\":\\\"Survey heater architectures and temperature metrology, forest heights and rates with verified numerical values and DOIs.\\\",\\\"rationale\\\":\\\"Device design depends on actual temperature control and attainable performance.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Verified Joule silicon platform 0.1 vs 1.5 mm/15 min and 3 mm/15 min with CO (K thermocouple underside, <10 C contact), compact stage two-color pyrometer, IR feedback stage 0.5 mm/15 min, laser Fe/Ta CNT pillars 4 mW 60 s, laser microchannel ~100 \\u00b5m/150 s, Aixtron graphite 6-inch stage and recipe, RTP holder thermometry and uniformity. No verified quantitative induction-heated forest or Joule metal-foil forest: mark as unproven rather than mislabel metal foil on graphite stage.\\\",\\\"evaluation\\\":\\\"Extracted numerical methods from readable primary texts; clearly distinguish unavailable platform resistance calibration and unclear laser actual temperature.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 62,
+  "role": "tool",
+  "tool_call_id": "call_Ys60dBngsG9P1DXthK6Pb7ZR",
+  "chars": 2567,
+  "sha256": "dadf5115f21247b6ca84d67d2e36528936a0bf87a6a1913431a955055d5d6032",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 63,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_tCYSXAk6EAQ3TnMCclPTTDTW",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Synthesize actionable engineering implications, limitations and a source-backed comparative artifact; inspect a relevant figure if useful.\\\",\\\"rationale\\\":\\\"Separate demonstrated findings from extrapolations to the proposed instrument.\\\",\\\"status\\\":\\\"in-progress\\\",\\\"result\\\":\\\"Inspected Hart 2007 Figure 1 platform/preheater schematics; compiling design comparisons and evidence-qualified recommendations.\\\",\\\"evaluation\\\":null}\"}"
+   }
+  ]
+ },
+ {
+  "i": 64,
+  "role": "tool",
+  "tool_call_id": "call_tCYSXAk6EAQ3TnMCclPTTDTW",
+  "chars": 2697,
+  "sha256": "603a94cb3b91f26382b078568c145d73f22ef21f597e1a046427c7e78ba01fa6",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 65,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_E9MUPl0J7cnKaBPESa4soRRo",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"resistance thermometry\\\" \\\"carbon nanotube\\\" \\\"suspended\\\" \\\"silicon\\\" platform\"}"
+   },
+   {
+    "id": "call_kO2uR9uCPOlRGybpkvJZ8tD9",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"Joule heated\\\" \\\"stainless steel foil\\\" \\\"vertically aligned\\\" carbon nanotube growth\"}"
+   },
+   {
+    "id": "call_ziQiHGI47nWnnikefei7brR9",
+    "name": "paper_search",
+    "arguments": "{\"query\": \"\\\"induction heating\\\" \\\"carbon nanotube forests\\\" grown height temperature\"}"
+   },
+   {
+    "id": "call_TURwL1TAurTXIMcT2Q49EJpG",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"What detailed cold wall reactor issues oxygen/moisture management and controlled water dosing, catalyst pretreatment, feedstock decoupling, gas boundary layer and sample holder unevenness are supported in studies on Fe 1nm / Al2O3 10nm silicon? Cite specific DOI numbers 116 ppm water, 1700 sccm total, 825 C preheater, anneal temperatures, and measured vs proposed statements.\"}"
+   }
+  ]
+ },
+ {
+  "i": 66,
+  "role": "tool",
+  "tool_call_id": "call_E9MUPl0J7cnKaBPESa4soRRo",
+  "chars": 26330,
+  "sha256": "56eb73219ba4f9aa646be637d58bdb17aed5814d2fc1a68eb826648d3e8b42d3",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Nanoscale thermal transport\nValid Text Names:\n'cahill2003nanoscalethermaltransport pages 1-2', 'cahill2003nanoscalethermaltransport pages 2-3', 'cahill2003nanoscalethermaltransport pages 3-5', 'cahill2003nanoscalethermaltransport pages 5-6', 'cahill2003nanoscalethermaltransport pages 6-7', 'cahill2003nanoscalethermaltransport pages 7-8', 'cahill2003nanoscalethermaltransport pages 8-9', 'cahill2003nanoscalethermaltransport pages 9-10', 'cahill2003nanoscalethermaltransport pages 10-11', 'cahill2003nanoscalethermaltransport pages 11-13', 'cahill2003nanoscalethermaltranspor"
+ },
+ {
+  "i": 67,
+  "role": "tool",
+  "tool_call_id": "call_kO2uR9uCPOlRGybpkvJZ8tD9",
+  "chars": 1387,
+  "sha256": "0b416dff6344b9b0a95e5a638162d03bd5f1d0745f5d4a11e5f491b7237f70a4",
+  "cites": [],
+  "text": "Search retrieved no additional papers. This may be because nothing matched the search query, or because all found papers have been previously retrieved.\n\nArtifact IDs that may be injected into the answer: []\n\nContext IDs that may be cited: [pqac-00000000, pqac-00000001, pqac-00000002, pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000006, pqac-00000007, pqac-00000008, pqac-00000009, pqac-00000010, pqac-00000011, pqac-00000012, pqac-00000013, pqac-00000014, pqac-00000015, pqac-00000016, pqac-00000017, pqac-00000018, pqac-00000019, pqac-00000020, pqac-00000021, pqac-00000022, pqac-00000023,"
+ },
+ {
+  "i": 68,
+  "role": "tool",
+  "tool_call_id": "call_ziQiHGI47nWnnikefei7brR9",
+  "chars": 14660,
+  "sha256": "edc0ef6c6123b0875b747d2508f761c27843d2517bca660a627846dd59bd7074",
+  "cites": [],
+  "text": "Retrieved Papers:\n## 1. Creation of Superhydrophobic Coatings Based on MWCNTs Xerogel\nValid Text Names:\n'eseev2019creationofsuperhydrophobic pages 1-3', 'eseev2019creationofsuperhydrophobic pages 3-5', 'eseev2019creationofsuperhydrophobic pages 5-8', 'eseev2019creationofsuperhydrophobic pages 8-11', 'eseev2019creationofsuperhydrophobic pages 11-12', 'eseev2019creationofsuperhydrophobic pages 12-13'\n\nBibTex:\n@article{eseev2019creationofsuperhydrophobic,\n    author = \"Eseev, Marat and Goshev, Andrey and Kapustin, Sergey and Tsykareva, Yuliana\",\n    title = \"Creation of Superhydrophobic Coatings "
+ },
+ {
+  "i": 69,
+  "role": "tool",
+  "tool_call_id": "call_TURwL1TAurTXIMcT2Q49EJpG",
+  "chars": 11021,
+  "sha256": "d08246f1ddba5b6a3a10cc7de8762b46848d39ee767ed5d74946813fd577549f",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000065\n\nFrom text 'aurenzi2025modelingextremerapid pages 2-3'.\n\nJulia Aurenzi, Moataz Abdulhafez, Golnaz Najaf Tomaraei, Shervin Sammak, and Mostafa Bedewy. Modeling extreme rapid thermal processing in chemical vapor deposition reactors for catalytic growth of carbon nanotubes. Industrial &amp; Engineering Chemistry Research, 64(51):24621-24637, Dec 2025. URL: https://doi.org/10.1021/acs.iecr.5c04214, doi:10.1021/acs.iecr.5c04214. This article has 2 citations and is from a peer-reviewed journal.\n\nThe excerpt supports discussion of a custom multizon"
+ },
+ {
+  "i": 70,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_oyDer93eDs6jeQ4PB44S6dlN",
+    "name": "gather_evidence",
+    "arguments": "{\"question\": \"From primary Lee Abdulhafez Bedewy 2019 JPCC DOI 10.1021/acs.jpcc.9b07894 provide exact total flow 1700 sccm and constituent water 116 ppm, ethylene 370 hydrogen 490 helium 640+200, and 2019 multizone manuscript cleaning 1000C air bake 25min; independent preheater setpoint 825C and substrate 700C. From Hart 2007 quantify preheat rate and recipe. Confirm use original snippets rather than thesis mistaken acetylene.\"}"
+   }
+  ]
+ },
+ {
+  "i": 71,
+  "role": "tool",
+  "tool_call_id": "call_oyDer93eDs6jeQ4PB44S6dlN",
+  "chars": 7211,
+  "sha256": "0aa514666a85db4d20bccddac541af90373d89375e5bd1b4c3cf690732482db8",
+  "cites": [],
+  "text": "Most relevant evidence (with ids):\n\n## pqac-00000071\n\nFrom text 'in2011reliablegrowthofa pages 26-28'.\n\nJB In. Reliable growth of vertically aligned carbon nanotube arrays by chemical vapor deposition and in-situ measurement of fundamental growth kinetics in oxygen …. Unknown journal, 2011.\n\nThis excerpt provides thesis-method details that may help compare or verify the requested CVD recipes, but it does not contain the cited Lee Abdulhafez Bedewy 2019 JPCC manuscript, Hart 2007, or the requested 1700 sccm formulation with 116 ppm water. It explicitly identifies ethylene, rather than acetylene"
+ },
+ {
+  "i": 72,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_oWzxzUrv6bhYFOjbUHiTW80D",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"lee2019decouplingcatalystdewetting pages 6-7\", \"lee2019decouplingcatalystdewetting pages 8-11\", \"tomaraei2025improvinggeometricuniformity pages 2-4\", \"aurenzi2025modelingextremerapid pages 1-2\", \"aurenzi2025modelingextremerapid pages 2-3\"]}"
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "role": "tool",
+  "tool_call_id": "call_oWzxzUrv6bhYFOjbUHiTW80D",
+  "chars": 37772,
+  "sha256": "c2424b293e0b0914ebbfb5cb02c1f03973f65e783ea22f6e1e3fec26efabff51",
+  "cites": [
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "8-11",
+    "context_id": "pqac-00000075"
+   },
+   {
+    "doc": "aurenzi2025modelingextremerapid",
+    "pages": "1-2",
+    "context_id": "pqac-00000076"
+   },
+   {
+    "doc": "aurenzi2025modelingextremerapid",
+    "pages": "2-3",
+    "context_id": "pqac-00000077"
+   },
+   {
+    "doc": "tomaraei2025improvinggeometricuniformity",
+    "pages": "2-4",
+    "context_id": "pqac-00000078"
+   }
+  ]
+ },
+ {
+  "i": 74,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_HJxLCxJCx3qqo9Emqk7GgfR8",
+    "name": "read_text",
+    "arguments": "{\"text_name_list\": [\"lee2019decouplingcatalystdewetting pages 11-15\", \"lee2019decouplingcatalystdewetting pages 15-18\", \"lee2019multizonerapidthermal pages 10-15\", \"vinten2013chemicalvapourdeposition pages 44-48\", \"vinten2013chemicalvapourdeposition pages 48-52\"]}"
+   }
+  ]
+ },
+ {
+  "i": 75,
+  "role": "tool",
+  "tool_call_id": "call_HJxLCxJCx3qqo9Emqk7GgfR8",
+  "chars": 46932,
+  "sha256": "c44c41f06a7bdd8a9859dd7f4dc7b2b132d79b1c08edeba98e972cf0b2805d00",
+  "cites": [
+   {
+    "doc": "lee2019multizonerapidthermal",
+    "pages": "10-15",
+    "context_id": "pqac-00000079"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "11-15",
+    "context_id": "pqac-00000080"
+   },
+   {
+    "doc": "lee2019decouplingcatalystdewetting",
+    "pages": "15-18",
+    "context_id": "pqac-00000081"
+   },
+   {
+    "doc": "vinten2013chemicalvapourdeposition",
+    "pages": "44-48",
+    "context_id": "pqac-00000082"
+   },
+   {
+    "doc": "vinten2013chemicalvapourdeposition",
+    "pages": "48-52",
+    "context_id": "pqac-00000083"
+   }
+  ]
+ },
+ {
+  "i": 76,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_DfH9iZ26DoAqgR6h9UuFcXEq",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Create concise Markdown comparison table of directly source-supported vertically aligned CNT forest reactor demonstrations. Columns: system plus DOI, heater and independent precursor preparation, substrate temperature measurement or status, actual forest height/time or rate, key recipe and caveat. Include Hart van Laake Slocum Small 2007 10.1002/smll.200600716: 810 C, K-thermocouple center underside, no preheat 0.1 mm/15min 7 \\u00b5m/min, preheated ~1000 C 0.1s 1.5mm/15min 100\\u00b5m/min, CO up to 3mm/15min. Nessim Carbon 2011 DOI 10.1016/j.carbon.2010.10.018: 1/10 nm Fe/alumina 525C, quartz 4mm preheater 25/900/1000C 30min 120/310/180 sccm C2H4/H2/He, morphology not quantified forest height. Vinten thesis 10.20381/ruor-3006 button-stage 2-color pyrometer, no claimed specific rate. Fan thesis 10.14288/1.0167189 850C upstream, ~750\\u2013760C IR feedback substrate, 0.5mm/15min. Michaelis laser 10.1021/am405460r 532nm 4mW 60s micro-pillars on polyimide, not 15mm coupons, no validated temp. Moyer-Vanderburgh 10.1021/acsami.2c18396 Black Magic 6-inch graphite stage 700C upper/800C lower setpoint, 4 sccm acetylene 100\\u2013200ppm water, SWCNT arrays 100cm2, height/time not verified. Lee 2019 JPCC 10.1021/acs.jpcc.9b07894 gas preheater 825C, substrate 620\\u2013720C via IR, 10.4s residence, height depends preheater and nucleation temperature; do not invent height. Cite source IDs in entries if possible, but otherwise leave references for main answer. Avoid mixing Fe/Ta low-temperature hot-wall conditions with Fe/Al2O3 cold-wall. No unverified induction or self-heated foil claims.\"}"
+   }
+  ]
+ },
+ {
+  "i": 77,
+  "role": "tool",
+  "tool_call_id": "call_DfH9iZ26DoAqgR6h9UuFcXEq",
+  "chars": 89,
+  "sha256": "50ce43d34f64611b27420e49c202656cb4b5bae7c688c6757d6e45f3e156175c",
+  "cites": [],
+  "text": "Encountered exception during tool call: ConnectionRefusedError(111, 'Connection refused')"
+ },
+ {
+  "i": 78,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_S1f7t5GVIEB5uum0NR9y2yxI",
+    "name": "create_artifact",
+    "arguments": "{\"artifact_type\": \"table\", \"description\": \"Table summarizing verified CNT forest cold-wall demonstrations, columns: reference DOI, heating/gas chemistry, temperature metrology, measured forest height/rate, transferability. Include Hart 2007 Small 10.1002/smll.200600716 810 C K thermocouple underside and gas preheat ~1000 C, 0.1 vs 1.5 mm in 15 min; Nessim 2011 Carbon 10.1016/j.carbon.2010.10.018 525 C substrate 25/900/1000 C gas preheater Fe/Al2O3, structure rather than height; Fan 2015 thesis 10.14288/1.0167189 IR thermometry feedback ~750\\u2013760 C 0.5mm/15 min; Michaelis 2014 10.1021/am405460r 532nm focused laser 4mW 60s micrometer pillars no quantified substrate temperature; Lee 2019 10.1021/acs.jpcc.9b07894 825C preheater IR lamp holder 620\\u2013720 C 116ppm water; Moyer-Vanderburgh 2022 10.1021/acsami.2c18396 Black Magic 6-inch graphite 700/800 C top/bottom 4sccm acetylene 100-200ppm H2O 100cm2 SWCNT. Do not claim unverified heights or temperature uniformity.\"}"
+   }
+  ]
+ },
+ {
+  "i": 79,
+  "role": "tool",
+  "tool_call_id": "call_S1f7t5GVIEB5uum0NR9y2yxI",
+  "chars": 8344,
+  "sha256": "47ea5ed724a84e04330d4bec94cc7717fd668db569fce463f447ccb4f82b6815",
+  "cites": [],
+  "text": "### Artifact (ID artifact-00)\n\n| Reference / DOI | Heating and gas chemistry | Temperature metrology | Measured forest height or rate | Transferability and limits |\n|---|---|---|---|---|\n| Hart, van Laake & Slocum, *Small* (2007), **10.1002/smll.200600716** | Suspended, Joule-heated Si platform at 810 °C; optional upstream heated Al₂O₃ pipe brought C₂H₄/H₂/Ar toward 1000 °C during an approximately 0.1 s residence. Catalyst: 1 nm Fe/10 nm Al₂O₃ on Si. | A 75 µm-junction K-type thermocouple was bonded beneath the platform center. The estimated platform-to-catalyst temperature drop was <10 °C; sp"
+ },
+ {
+  "i": 80,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_KeBAz6r8BYP3RiBFfX5XP5Qz",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 3, \"updated_plan_objective_json\": \"{\\\"id\\\":3,\\\"objective\\\":\\\"Synthesize actionable engineering implications, limitations and a source-backed comparative artifact; inspect a relevant figure if useful.\\\",\\\"rationale\\\":\\\"Separate demonstrated findings from extrapolations to the proposed instrument.\\\",\\\"status\\\":\\\"completed\\\",\\\"result\\\":\\\"Inspected Hart Figure 1 heater/preheater optical access and generated comparative artifact artifact-00. Recommendations include independent preheater pyrolysis calibration, mapping true 15-mm chip temperatures under gas flow, controlled moisture vs oxygen, staged catalyst treatment and pressure/precursor DOE; explicitly reject unverified induction/self-heated-foil performance.\\\",\\\"evaluation\\\":\\\"All proposed actions tied to evidence; artifact records quantitative demonstrations with limitations and DOIs.\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 81,
+  "role": "tool",
+  "tool_call_id": "call_KeBAz6r8BYP3RiBFfX5XP5Qz",
+  "chars": 3054,
+  "sha256": "ceebd877809fe5e540a8f90770139bfe6d0366e8c7b746741e93e3acb2e60c00",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 82,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_sfnHw4hYTA7dmyLlSEiRbhpt",
+    "name": "update_plan",
+    "arguments": "{\"plan_objective_id\": 4, \"updated_plan_objective_json\": \"{\\\"id\\\":4,\\\"objective\\\":\\\"Call answer tool with a complete, cited response.\\\",\\\"rationale\\\":\\\"Required submission step.\\\",\\\"status\\\":\\\"in-progress\\\"}\"}"
+   }
+  ]
+ },
+ {
+  "i": 83,
+  "role": "tool",
+  "tool_call_id": "call_sfnHw4hYTA7dmyLlSEiRbhpt",
+  "chars": 3058,
+  "sha256": "fccdb38f5420f4cbf8afcdd4c8c15f1ef342168b32e4be1f946b351486605fec",
+  "cites": [],
+  "text": "Updated plan:\n{\n  \"objectives\": [\n    {\n      \"id\": 1,\n      \"objective\": \"Locate primary studies on cold-wall CNT forest growth, gas preheating and ethylene pyrolysis; extract quantitative comparisons with hot-wall growth and DOIs.\",\n      \"rationale\": \"Core mechanism and recipe changes require primary-source evidence.\",\n      \"status\": \"completed\",\n      \"result\": \"Nessim 2011 Carbon DOI 10.1016/j.carbon.2010.10.018 directly compares gas preheat 730–770 C hot wall with 900–1000 C cold wall at 475 vs 525 C substrate; Hart 2007 Small DOI 10.1002/smll.200600716 reports no-preheat 0.1 mm/15 min "
+ },
+ {
+  "i": 84,
+  "role": "assistant",
+  "text": "",
+  "tool_calls": [
+   {
+    "id": "call_x1j8SJ7vH8c6OFzGOVannUeC",
+    "name": "answer",
+    "arguments": "{\"answer\": \"# What made cold-wall CNT-forest CVD work?\\n\\n**The successful systems did not merely replace a hot tube with a hot coupon.** They supplied an appropriately *reacted* carbon feedstock to an independently heated, activated Fe catalyst; controlled the catalyst\\u2019s thermal history; and checked forest growth rather than assuming that a heater setting was the catalyst temperature. The most direct comparison for Fe/Al\\u2082O\\u2083/Si is striking: at a measured silicon-platform temperature of about 810 \\u00b0C, Hart, van Laake and Slocum obtained only **~0.1 mm in 15 min (~7 \\u00b5m min\\u207b\\u00b9)** from unpreheated C\\u2082H\\u2084/H\\u2082/Ar, versus **1.5 mm in 15 min (~100 \\u00b5m min\\u207b\\u00b9)** after upstream gas treatment. With pretreated C\\u2082H\\u2084/H\\u2082/CO they reported **~3 mm in 15 min**, with some regions approaching 4 mm after 45 min. These are outcomes of *different gas chemistries at essentially the same platform temperature*, not evidence that a cold-wall heater alone reproduces a hot-wall recipe (DOI: **10.1002/smll.200600716**). (pqac-00000022, pqac-00000024, pqac-00000025)\\n\\nThe following comparison distinguishes measured growth from demonstrations that established only CNT structure or coverage. In particular, temperatures called *preheater*, *stage* and *substrate* temperatures are not interchangeable. (pqac-00000004, pqac-00000076)\\n\\n<artifact id=\\\"artifact-00\\\"/>\\n\\n## 1. Reproduce feedstock chemistry, not just a temperature setpoint\\n\\nA hot-wall ethylene furnace heats the incoming C\\u2082H\\u2084/H\\u2082 along its path; its working recipe therefore includes **gas-phase residence time and pyrolysis products** that can disappear when only a coupon is heated. In the suspended-platform experiment, the separate heated Al\\u2082O\\u2083 delivery pipe was calculated to heat gas toward **1000 \\u00b0C during ~0.1 s** before it cooled and reached the **810 \\u00b0C** catalyst. That treatment produced the approximately **15-fold** difference in 15-min height above. The authors attributed the improvement to chemical species formed upstream, rather than to the arrival of hot gas or the persistence of short-lived radicals (DOI: **10.1002/smll.200600716**). The paper\\u2019s reactor schematic shows the separately heated pipe, suspended silicon platform and optical views (Figure 1). (pqac-00000022, pqac-00000024, pqac-00000025, pqac-00000026)\\n\\n**Preheater setpoint is not portable across geometries.** Nessim and colleagues compared a three-zone hot-wall experiment with a cold-wall, resistively heated platform. In the hot-wall experiment, at **475 \\u00b0C** in the growth zone, changing precursor-zone temperature from **730\\u2013750 \\u00b0C to 770 \\u00b0C** changed predominantly noncrystalline nanofibers into crystalline multiwall CNTs; treatment above approximately **790 \\u00b0C** caused excessive decomposition. In their cold-wall SabreTube experiment, **1 nm Fe/10 nm Al\\u2082O\\u2083** on oxidized silicon was held at **525 \\u00b0C**, while a separate **4-mm-ID quartz gas preheater** was tested at **25, 900 and 1000 \\u00b0C**. Continuous, crystalline walls were observed at **1000 \\u00b0C**, versus discontinuous walls without preheating. The cold-wall precursor tube\\u2019s shorter hot residence time motivated its higher setpoint; the samples also differed between the hot-wall Fe/Ta and cold-wall Fe/Al\\u2082O\\u2083 comparisons, so this is **not** an equal-temperature, equal-catalyst height comparison. The cold-wall growth mixture was C\\u2082H\\u2084/H\\u2082/He **120/310/180 sccm for 30 min** at atmospheric pressure, after a two-minute catalyst anneal; the study did **not** establish a corresponding millimetre-forest height (DOI: **10.1016/j.carbon.2010.10.018**). (pqac-00000004, pqac-00000005)\\n\\nA later multizone implementation placed a resistive gas-preheater coil directly beside an IR-heated growth section. Its calculated hot-preheater residence was **10.4 s**, versus approximately **1 s** near the heated substrate; with catalyst formation and growth held at **620 \\u00b0C**, forest height was very small below **750 \\u00b0C** preheater temperature and rose sharply above **800 \\u00b0C**. The investigators then used **825 \\u00b0C** preheating. This is stronger evidence for a tunable gas-reaction zone than the assumption that any upstream tube furnace, at any flow or connecting-tube length, supplies the same composition (Lee *et al.*, DOI: **10.1021/acs.jpcc.9b07894**). (pqac-00000075, pqac-00000080)\\n\\nThe chemistry offers a second route: **deliver a small amount of the useful product instead of making it in a preheater.** In author-reported cold-wall experiments associated with Plata *et al.* (ACS Nano 2010, DOI: **10.1021/nn101842g**), growth kinetics were correlated with products of C\\u2082H\\u2084/H\\u2082 thermal treatment, but direct-addition tests distinguished correlation from causation. Against *unpreheated* ethylene/hydrogen, added **acetylene or methylacetylene at 9.8 \\u00d7 10\\u207b\\u00b3 atm**, and **vinylacetylene at 3.0 \\u00d7 10\\u207b\\u00b3 atm**, accelerated CNT growth; benzene and methane did not reproduce that effect at their tested concentrations. The reported base mixture was approximately **18.7% C\\u2082H\\u2084, 51.3% H\\u2082, balance He**. These details come from the authors\\u2019 accessible award report rather than a retrieved full text of the ACS Nano article; the report also describes in-situ laser-displacement measurement of forest height. The mechanistic result warrants a controlled *trace-alkyne* experiment, **not** replacing an atmospheric ethylene recipe wholesale with acetylene (DOI of associated paper: **10.1021/nn101842g**). (pqac-00000006, pqac-00000007)\\n\\nThe originally requested Meshot *et al.* ACS Nano 2009 paper (**10.1021/nn900446a**) and Nessim *et al.* Nano Letters 2009 paper (**10.1021/nl900675d**) were identifiable but their full texts were unavailable in this search. Their precursor/catalyst-decoupling and low-temperature conductive-substrate results are consistent with the accessible, overlapping-author Nessim 2011 study; I have **not** assigned either inaccessible paper a forest height, rate or thermometry method without direct verification. The 2011 study\\u2019s **475 \\u00b0C hot-wall** and **525 \\u00b0C cold-wall** experiments chiefly establish a *crystallinity* effect, not a demonstrated millimetre forest at those temperatures. (pqac-00000003, pqac-00000004, pqac-00000005, pqac-00000017)\\n\\n## 2. Which heaters actually demonstrated forests\\u2014and how was temperature known?\\n\\n* **Resistive stage/button beneath a separate coupon.** Nessim\\u2019s atmospheric SabreTube kept the chamber walls below **70 \\u00b0C** even when a silicon substrate was at **800 \\u00b0C**; its low-temperature experiments used the **525 \\u00b0C** platform and a separate gas preheater. A compact, different cold-wall apparatus documented by Vinten placed chips directly on a removable solid-state Joule heater, used a **two-colour IR pyrometer through a top window** for optical temperature measurement and a side window for forest imaging; its principal catalyst experiments used Co and dilute acetylene, so its growth rates cannot be substituted for Fe/ethylene. A two-zone silicon-heater dissertation reported IR-thermometer feedback, a maximum-height setpoint near **760 \\u00b0C**, about **500 \\u00b5m in 15 min**, and **>1 mm after >30 min** with an **~850 \\u00b0C** upstream zone (DOIs: **10.1016/j.carbon.2010.10.018; 10.20381/ruor-3006; 10.14288/1.0167189**). (pqac-00000004, pqac-00000082, pqac-00000083, pqac-00000001, pqac-00000012)\\n\\n* **Suspended, Joule-heated silicon.** Hart, van Laake and Slocum used a highly doped silicon platform clamped between current-carrying supports, with an approximately **1 cm\\u00b2 Fe/Al\\u2082O\\u2083-coated silicon coupon** placed at its centre. It reached **810 \\u00b0C within 5 s**. Crucially, a **75-\\u00b5m-junction K-type thermocouple was bonded beneath the platform centre**; they estimated a **<10 \\u00b0C platform-to-catalyst drop** from contact quality. Their optical images resolved film-height evolution and emerging cracks, but a centre thermocouple and estimated contact drop are **not a measured temperature map of the coupon**. Related instrument-design work by van Laake, Hart and Slocum has DOI **10.1063/1.2760936**; the directly verified growth and thermocouple numbers here are from the *Small* paper, DOI **10.1002/smll.200600716**, not an unverified claim of resistance-thermometry precision. (pqac-00000022, pqac-00000024, pqac-00000025)\\n\\n* **Rapid IR heating with a separately heated precursor.** Lee and colleagues used adjacent resistive preheater/IR-substrate zones, optical video and separate catalyst-formation and growth steps. In one Fe/Al\\u2082O\\u2083/Si study the total flow was **1700 sccm**, comprising, during growth, **370 C\\u2082H\\u2084, 490 H\\u2082, 640 He and 200 sccm He through a water bubbler**; calculated delivered water was **~116 ppm**. Forest height responded strongly to preheater temperature, but **maximum height and maximum density/alignment were not at the same growth temperature**: forest density declined as nucleation/growth temperature increased, while catalyst-formation temperature also changed height and CNT diameters. This is an important counterexample to optimizing solely on the camera-derived height curve (DOI: **10.1021/acs.jpcc.9b07894**). (pqac-00000021, pqac-00000075, pqac-00000080, pqac-00000081)\\n\\n* **Laser-heated spots.** Michaelis *et al.* grew vertically aligned CNT *micropillars* using a **532-nm**, focused laser, Fe/Ta absorption/catalyst layers and **0.1\\u20131 mbar C\\u2082H\\u2082**; on polyimide, **4 mW for 60 s** produced approximately **3-\\u00b5m-wide** forest spots (DOI: **10.1021/am405460r**). In-situ Raman in that report tracked CNT G-band emergence and quality; it **did not establish a calibrated, uniform catalyst-surface temperature**. Separately, laser-growth literature describes using the *temperature-dependent silicon Raman shift* for local substrate thermometry\\u2014a different measurement from a CNT D/G quality ratio. A laser-heated microchannel demonstration produced a roughly **100-\\u00b5m-high aligned structure in 150 s**, with **0.97 \\u00b5m s\\u207b\\u00b9** inferred from optical interference; its **~900 \\u00b0C** spot temperature was *modeled*, not independently measured across the coupon. Such localized results do not demonstrate 15-mm-uniform forest growth (DOI of the accessible dissertation: **10.6100/ir772901**). (pqac-00000044, pqac-00000045, pqac-00000055, pqac-00000062)\\n\\n* **Commercial cold-wall systems.** AIXTRON Black Magic/Black Magic Pro demonstrations used independently heated gas-inlet and graphite substrate-stage zones, commonly with **low-pressure acetylene**, rather than simply copying an atmospheric ethylene hot-wall recipe. One Black Magic Pro procedure annealed at **8 mbar** in Ar/H\\u2082, stabilized its stage at **700 \\u00b0C** and introduced **5 sccm C\\u2082H\\u2082** (DOI: **10.1038/srep46725**). In a six-inch graphite-stage system, Moyer-Vanderburgh *et al.* reported **700 \\u00b0C top/800 \\u00b0C bottom heater settings**, an **80-mbar** H\\u2082/Ar anneal, then **4 sccm C\\u2082H\\u2082 plus 100\\u2013200 ppm water**; at elevated pressures, growth omitted H\\u2082 and replaced it with Ar. They obtained aligned SWCNT forests on Inconel foil up to **100 cm\\u00b2**, including operation up to **790 mbar**, with measured **mass** growth of about **0.04\\u20130.06 mg cm\\u207b\\u00b2 min\\u207b\\u00b9** across the pressure scan. This is **not** a height-growth rate, and foil *resting on a graphite stage* is **not** Joule heating of the foil (DOI: **10.1021/acsami.2c18396**). (pqac-00000029, pqac-00000043, pqac-00000063)\\n\\n**Induction and self-Joule-heated metal foil:** These are conceivable ways to localize heating, but the retrieved evidence did not verify an induction-heated **Fe/Al\\u2082O\\u2083/Si forest** or a **self-Joule-heated foil forest** with defensible substrate thermometry, height and time. They should not be given inferred performance figures. An induction furnace used to grow CNTs *on carbon fibres*, for example, is a different substrate and morphology from a silicon-coupon forest; a Black Magic metal-foil result uses its graphite heater (DOIs: **10.3390/polym12061432; 10.1021/acsami.2c18396**). (pqac-00000042, pqac-00000043, pqac-00000063)\\n\\n## 3. Thermal uniformity is a process variable, not a heater specification\\n\\nA button\\u2019s thermocouple, a pyrometer looking at a growing black forest, and the **Fe catalyst surface before nucleation** can report different temperatures. Pyrometry depends on emissivity and on which surface is visible; an embedded or nearby thermocouple can lag rapid heating, and a quartz-mounted thermocouple need not share the coupon\\u2019s radiative or contact boundary conditions. IR-heated-reactor modeling explicitly distinguishes the catalyst-coated chip from a thermocouple that does **not** touch it (DOI: **10.1021/acs.iecr.5c04214**). (pqac-00000076, pqac-00000077)\\n\\nThe consequence has been observed in the **same nominal 1 nm Fe/10 nm Al\\u2082O\\u2083/Si materials family**: changing a silicon chip holder changed forest topography and run-to-run height/density. In Tomaraei *et al.*, a holder made from two silicon-wafer pieces and a **2-inch holder with a 10 \\u00d7 10 mm, 50-\\u00b5m-deep recess** produced different forest geometries under otherwise identical programmed conditions. At **825 \\u00b0C** preheating and **700 \\u00b0C** growth, altering catalyst-formation temperature changed forests from central gaps to approximately uniform coverage to central humps. Alumina annealed on the recessed holder at a nominal **700 \\u00b0C** developed characteristics resembling alumina annealed on the other holder at **900 \\u00b0C**; this is *indirect evidence* of a holder-dependent chip thermal history, **not a measured 200 \\u00b0C catalyst-temperature difference** (DOI: **10.1021/acs.iecr.4c03787**). (pqac-00000059, pqac-00000060, pqac-00000078)\\n\\n## 4. Implications for the proposed 15-mm, ~750 \\u00b0C autonomous cell\\n\\n1. **Commission the heater as a coupon assembly.** With a sacrificial, identically mounted 15-mm coupon, measure the centre and edge under actual purge, H\\u2082 and growth flows; calibrate stage sensor and optical reading against a contact sensor where feasible, including ramp and steady-state operation. Fix coupon flatness, clamping, support material and window condition before treating \\u201c750 \\u00b0C\\u201d as a transferable catalyst temperature. Record *pre-nucleation* temperature separately from later apparent forest temperature. These are engineering recommendations motivated by the measured centre-only platform calibration and holder-dependent forest results, not temperature-uniformity specifications already established for your button (DOIs: **10.1002/smll.200600716; 10.1021/acs.iecr.4c03787; 10.1021/acs.iecr.5c04214**). (pqac-00000025, pqac-00000060, pqac-00000076)\\n\\n2. **Commission the preheater as a chemical reactor.** Log C\\u2082H\\u2084/H\\u2082 partial pressures, total flow, heated-path volume and residence time, preheater wall temperature, connecting-tube length and gas composition at delivery where measurable. Run *preheater off/on* with identical coupon temperature and catalyst treatment; then sweep preheater setpoint and flow together. The literature spans **~0.1 s** through a hot pipe and **10.4 s** through a heated coil, and a short-residence cold-wall device required **900\\u20131000 \\u00b0C** for the crystallinity outcome that another furnace reached at lower preheater settings. Thus a furnace dial reading alone is not a recipe (DOIs: **10.1002/smll.200600716; 10.1016/j.carbon.2010.10.018; 10.1021/acs.jpcc.9b07894**). (pqac-00000024, pqac-00000004, pqac-00000075)\\n\\n3. **Keep catalyst preparation separate from growth.** Preserve a defined inert purge and H\\u2082 reduction/dewetting interval; only then introduce ethylene. Test formation temperature/time independently of growth temperature/time. In the decoupled IR study, increasing catalyst-formation temperature could increase height while also broadening CNT diameter distribution; raising growth/nucleation temperature decreased active-CNT density. Neither apparent early rate nor final height alone validates a uniform forest (DOI: **10.1021/acs.jpcc.9b07894**). (pqac-00000004, pqac-00000080, pqac-00000081)\\n\\n4. **Treat gas additives as separate, pressure-specific experiments.** A trace acetylene or other alkyne in otherwise unpreheated C\\u2082H\\u2084/H\\u2082 has direct mechanistic support; controlled water at **~116 ppm** has a Fe/Al\\u2082O\\u2083/ethylene/IR-heater precedent; **100\\u2013200 ppm water plus 4 sccm acetylene** has a *different*, predominantly low-pressure Black Magic SWCNT precedent. H\\u2082 can be required for catalyst pretreatment yet omitted during the high-pressure Black Magic growth step. Do **not** assume these three additive regimes are interchangeable with the PI\\u2019s atmospheric ethylene recipe, or combine all promoters in a first run (DOIs: **10.1021/nn101842g; 10.1021/acs.jpcc.9b07894; 10.1021/acsami.2c18396**). (pqac-00000007, pqac-00000021, pqac-00000043)\\n\\n5. **Design the robot for reproducibility as well as throughput.** Make the coupon seat and preheater-to-substrate geometry repeatable; monitor background moisture, use controlled purging and establish an inter-run wall-cleaning protocol. One decoupled-recipe study air-baked its reactor at **1000 \\u00b0C for 25 min** before loading and vacuum-baked before catalyst formation; those are demonstrated controls of reactor state, **not** a prescription to expose the proposed cell\\u2019s windows or robot hardware to that bake. Retain the camera\\u2019s height\\u2013time data, but also assess within-coupon topography and postgrowth CNT alignment/structure (DOIs: **10.1021/acs.jpcc.9b07894; 10.1115/1.4044104; 10.1021/acs.iecr.4c03787**). (pqac-00000021, pqac-00000019, pqac-00000078)\\n\\n**Bottom line:** The one-inch button plus upstream tube furnace is a plausible architecture, but **~750 \\u00b0C at a nominal substrate position and a copied hot-wall gas flow do not constitute a validated forest-growth process**. The closest coupon-scale success relied on a separately activated precursor, a characterised hot platform, a controlled Fe/Al\\u2082O\\u2083 pretreatment and direct optical observation; its measured preheat-on/off rate difference is the key commissioning control for the proposed instrument (DOI: **10.1002/smll.200600716**). (pqac-00000022, pqac-00000024, pqac-00000025)\"}"
+   }
+  ]
+ }
+]

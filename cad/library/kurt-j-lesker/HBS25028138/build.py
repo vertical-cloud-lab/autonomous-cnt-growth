@@ -18,7 +18,9 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "standards"))
 import libcad  # noqa: E402
+import threads as TH  # noqa: E402
 
 _s = importlib.util.spec_from_file_location("lesker_cf", HERE.parent / "_cf.py")
 CF = importlib.util.module_from_spec(_s)
@@ -46,17 +48,53 @@ def hexagon(af: float, z0: float, z1: float) -> cq.Workplane:
 
 
 HEAD_TURN = 5.89                        # head clocked as on Lesker's VacuCAD STEP (cosmetic; issue 48)
+# Threads (cad/library/standards/THREADS.md). threads=True: the real 1/4-28 UNF right-hand thread, ASME B1.1 basic
+# profile (crest flat P/8 at the major diameter, root flat P/4 at the basic minor), from the end of the plain shank to the
+# point, its groove running out along a 45 degree cone where the shank ends; the nut gets the mating internal thread
+# (the basic internal profile on the same helix). Lesker's model draws no helix, so nothing fixes the phase: the crest's
+# middle crosses +X at z = 0 of the bolt. thread_mark=True: the 60 degree V-groove ring, 0.025 mm wide and 0.022 deep,
+# with which Lesker's model marks where the thread starts (0.01 mm short of the plain shank's end); the fidelity check
+# compares the file with it (part.yaml build_kwargs).
+THREAD_FORM = TH.unified_basic(0.25, 28)
+NUT_FORM = TH.unified_basic(0.25, 28, external=False)
+PHASE = 0.0
+MARK_Z, MARK_W = PLAIN - 0.01, 0.025
 
 
-def bolt(length: float = LEN) -> cq.Workplane:
-    return CF.hex_bolt(THREAD, length, PLAIN).rotate((0, 0, 0), (0, 0, 1), HEAD_TURN)
+def _bolt_local(length: float, threads: bool, thread_mark: bool) -> cq.Workplane:
+    """The bolt in its own frame (head bearing face at z = 0, shank toward +z), with the options."""
+    b = CF.hex_bolt(THREAD, length, PLAIN)
+    if threads:
+        b = TH.cut(b, TH.external_cutter(THREAD_FORM, PLAIN, length, PHASE, "right",
+                                         runout=(PLAIN + THREAD_FORM.major / 2, 45.0, -1), limit=False))
+    if thread_mark:
+        b = TH.cut(b, TH.mark_ring(THREAD_FORM.major / 2, MARK_Z, MARK_W))
+    return b
+
+
+def _nut_thread(n: cq.Workplane, z0_local: float, place) -> cq.Workplane:
+    """The nut (final frame) with its bore filled to the minor diameter and the internal thread cut on the bolt's
+    helix: z0_local is the nut's lower face in the bolt's own frame, place() moves a shape from that frame to ours."""
+    zl0, zl1 = z0_local, z0_local + NUT_H
+    fill = place(TH.annulus(NUT_FORM.minor / 2, NUT_FORM.major / 2 + 0.05, zl0, zl1))
+    n = n.union(cq.Workplane("XY").newObject([fill]))
+    return TH.cut(n, place(TH.internal_cutter(NUT_FORM, zl0 - 1.0, zl1 + 1.0, PHASE, "right")))
+
+
+def _place(shape):
+    return shape.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), HEAD_TURN)
+
+
+def bolt(length: float = LEN, threads: bool = False, thread_mark: bool = False) -> cq.Workplane:
+    return _bolt_local(length, threads, thread_mark).rotate((0, 0, 0), (0, 0, 1), HEAD_TURN)
 
 
 NUT_TURN = 5.43                         # nut clocked from the head as on Lesker's VacuCAD STEP (cosmetic; issue 48)
 
 
-def nut(z: float) -> cq.Workplane:
-    return CF.hex_nut(THREAD, z, turn=NUT_TURN)
+def nut(z: float, threads: bool = False) -> cq.Workplane:
+    n = CF.hex_nut(THREAD, z, turn=NUT_TURN)
+    return _nut_thread(n, z, _place) if threads else n
 
 
 def washer(z: float) -> cq.Workplane:
@@ -68,11 +106,12 @@ def protrusion(grip: float = GRIP, washers: int = 2) -> float:
     return CF.through_bolt(LEN, grip, WASHER_T, NUT_H, washers)
 
 
-def reconstruction(grip: float = GRIP, washers: bool = True) -> cq.Workplane:
+def reconstruction(grip: float = GRIP, washers: bool = True, threads: bool = False,
+                   thread_mark: bool = False) -> cq.Workplane:
     """The set made up on a joint `grip` mm thick (flanges not drawn): bolt with its head bearing face at z = 0,
-    washer from 0 to WASHER_T, the flanges, washer, nut."""
+    washer from 0 to WASHER_T, the flanges, washer, nut. threads, thread_mark: see THREAD_FORM above."""
     wt = WASHER_T if washers else 0.0
-    parts = [bolt(), nut(2 * wt + grip)]
+    parts = [bolt(threads=threads, thread_mark=thread_mark), nut(2 * wt + grip, threads)]
     if washers:
         parts += [washer(0.0), washer(wt + grip)]
     return CF._wp([p.val() for p in parts])

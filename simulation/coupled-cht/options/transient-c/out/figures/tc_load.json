@@ -1,0 +1,52 @@
+{
+ "title": "At the center, a cold carrier comes within 2 K of its steady temperature 6.1 minutes after loading",
+ "tag": "SIMULATED  |  preCICE: OpenFOAM v2412 gas, CalculiX 2.20 solids",
+ "size": "full",
+ "name": "tc_load",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center.csv",
+   "what": "two-way load at the center"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center.json",
+   "what": "settle times"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_high775.json",
+   "what": "settle time at a corner"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_low.json",
+   "what": "settle time at a corner"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_high725.json",
+   "what": "settle time at a corner"
+  }
+ ],
+ "numbers": {
+  "T_ref_C": 728.3,
+  "t_within_2K_s": 364.0,
+  "others_within_2K_s": {
+   "high775": 348.0,
+   "low": 364.0,
+   "high725": 384.0
+  },
+  "section_time_s": 60.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64f23f9",
+ "checks": "pass"
+}

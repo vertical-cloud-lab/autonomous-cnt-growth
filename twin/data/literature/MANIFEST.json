@@ -1,0 +1,324 @@
+{
+ "note": "Copies of the Run 10 literature datasets the truth calibration reads (PR 42, branch claude/simulation-wave at f041611). Each file keeps its own header: source, figure, page, conditions and extraction. Not measurements on this instrument. run10_INDEX.csv is Run 10's index of all 92 datasets (twin/calibration_report.py reads it).",
+ "command": "git show f041611:<source> > twin/data/literature/<file> (each entry's source)",
+ "git_commit": "",
+ "git_dirty": false,
+ "sources": [],
+ "files": [
+  {
+   "file": "growth__meshot2008_fig2_insitu_height.csv",
+   "source": "simulation/validation-data/growth/meshot2008_fig2_insitu_height.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "79cc338193d4d4205478ae8b4a38121e9afd7a061f770d62b1c1c50f866cf3db",
+   "bytes": 11376,
+   "path": "growth__meshot2008_fig2_insitu_height.csv"
+  },
+  {
+   "file": "growth__bedewy2009_fig2b_insitu_height.csv",
+   "source": "simulation/validation-data/growth/bedewy2009_fig2b_insitu_height.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "353a1eb12d4925d6d93f4cc844cf928d55af43d86c8ef2a8f01c17e9f320e35e",
+   "bytes": 9915,
+   "path": "growth__bedewy2009_fig2b_insitu_height.csv"
+  },
+  {
+   "file": "growth__bedewy2009_fig2c_hermans_vs_depth.csv",
+   "source": "simulation/validation-data/growth/bedewy2009_fig2c_hermans_vs_depth.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "73ec051a61f48509b53f74697645534f893b9cf489e6c08167ebcd577b6017c7",
+   "bytes": 4073,
+   "path": "growth__bedewy2009_fig2c_hermans_vs_depth.csv"
+  },
+  {
+   "file": "growth__bedewy2009_fig3_mass_density_kinetics.csv",
+   "source": "simulation/validation-data/growth/bedewy2009_fig3_mass_density_kinetics.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "3d49273b64da5efde8d0316f9bc441510d8d604b538f52a05af84afb5b7e0555",
+   "bytes": 3849,
+   "path": "growth__bedewy2009_fig3_mass_density_kinetics.csv"
+  },
+  {
+   "file": "growth__bedewy2009_fig4_hermans_vs_depth_time.csv",
+   "source": "simulation/validation-data/growth/bedewy2009_fig4_hermans_vs_depth_time.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "8ea98eb10cbf3bf64115ddb9fac2c4e12c9a31a2e506f18ce6d14f0ab1aa43f1",
+   "bytes": 6170,
+   "path": "growth__bedewy2009_fig4_hermans_vs_depth_time.csv"
+  },
+  {
+   "file": "growth__byu_baseline_growth.csv",
+   "source": "simulation/validation-data/growth/byu_baseline_growth.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "1f0e2a8157a8dfa0d84d08f0805381bfd336ad9dcf08a8053184e7eb0e8e421f",
+   "bytes": 23408,
+   "path": "growth__byu_baseline_growth.csv"
+  },
+  {
+   "file": "growth__byu_forest_density.csv",
+   "source": "simulation/validation-data/growth/byu_forest_density.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "31de19c036780e531bd0f00ce914e15ea92453b3ccd8c76dd8b7cdf6ba6efe14",
+   "bytes": 6509,
+   "path": "growth__byu_forest_density.csv"
+  },
+  {
+   "file": "growth__gravimetric_bedewy2011_fig6_areal_mass_kinetics.csv",
+   "source": "simulation/validation-data/growth/gravimetric_bedewy2011_fig6_areal_mass_kinetics.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "708ec08fcd9ba4b0ea1f8068d4a0af24c89571e33249beda12ff3b4f2c148202",
+   "bytes": 10494,
+   "path": "growth__gravimetric_bedewy2011_fig6_areal_mass_kinetics.csv"
+  },
+  {
+   "file": "growth__growth_kinetics_vs_T_compiled.csv",
+   "source": "simulation/validation-data/growth/growth_kinetics_vs_T_compiled.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "a4ad386cce14b563e9dc4e6777facd377a3596ed41c3046f1671fde52f81a064",
+   "bytes": 17171,
+   "path": "growth__growth_kinetics_vs_T_compiled.csv"
+  },
+  {
+   "file": "growth__hart2006_insitu_kinetics.csv",
+   "source": "simulation/validation-data/growth/hart2006_insitu_kinetics.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "67e3672b67ec8423810ec04bf3712846f05202de8cb0cef67365c2e83f54eb88",
+   "bytes": 144673,
+   "path": "growth__hart2006_insitu_kinetics.csv"
+  },
+  {
+   "file": "growth__li2016_fig3a.csv",
+   "source": "simulation/validation-data/growth/li2016_fig3a.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "2fb90af5dc6d9888b8608bf8ca78fb18855eaf407a3256fa4ef0adacfb97829e",
+   "bytes": 2900,
+   "path": "growth__li2016_fig3a.csv"
+  },
+  {
+   "file": "growth__li2016_fig8.csv",
+   "source": "simulation/validation-data/growth/li2016_fig8.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "eedf26543b7caed0ced657b026a85175e61134ac90cb833ff3f95686cc28f047",
+   "bytes": 4157,
+   "path": "growth__li2016_fig8.csv"
+  },
+  {
+   "file": "growth__li2016_fig8c.csv",
+   "source": "simulation/validation-data/growth/li2016_fig8c.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "5487cc379df78eaefefbe27dfe6c4d589d5a35594a89a3f246eadffe3747a8a4",
+   "bytes": 1812,
+   "path": "growth__li2016_fig8c.csv"
+  },
+  {
+   "file": "growth__meshot2008_fig5_hermans_vs_height.csv",
+   "source": "simulation/validation-data/growth/meshot2008_fig5_hermans_vs_height.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "f07809e2870b4bb7879f2cc43155ae62a4d6c5e01d099eae20ac95e6916dd000",
+   "bytes": 2734,
+   "path": "growth__meshot2008_fig5_hermans_vs_height.csv"
+  },
+  {
+   "file": "growth__meshot2020_fig2_serial_wafer_runs.csv",
+   "source": "simulation/validation-data/growth/meshot2020_fig2_serial_wafer_runs.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "ee1b901c554d1eee77e74b5245343af551fade6784a8daf50314abd78be8ce4c",
+   "bytes": 4621,
+   "path": "growth__meshot2020_fig2_serial_wafer_runs.csv"
+  },
+  {
+   "file": "growth__meshot2020_fig6b.csv",
+   "source": "simulation/validation-data/growth/meshot2020_fig6b.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "bb04916c04158178c58d762a9e98560bcaa4449e4a34734a196296480e0d6ad7",
+   "bytes": 4013,
+   "path": "growth__meshot2020_fig6b.csv"
+  },
+  {
+   "file": "growth__plata2009_preheat_kinetics.csv",
+   "source": "simulation/validation-data/growth/plata2009_preheat_kinetics.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "3dbdd9262e5bfd7c1c8f901a8055b279743ecf7af19028302635010170726122",
+   "bytes": 9655,
+   "path": "growth__plata2009_preheat_kinetics.csv"
+  },
+  {
+   "file": "growth__plata2009_preheat_summary.csv",
+   "source": "simulation/validation-data/growth/plata2009_preheat_summary.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "8924429b07e5f9cf47b39658bc11dae6622efe4331bbc84f72287728332e9a32",
+   "bytes": 3480,
+   "path": "growth__plata2009_preheat_summary.csv"
+  },
+  {
+   "file": "growth__run_to_run_variation.csv",
+   "source": "simulation/validation-data/growth/run_to_run_variation.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "7726df54d38da4fbad04551be7af8eee75102958f22aafd8d72a3028dfa27741",
+   "bytes": 12846,
+   "path": "growth__run_to_run_variation.csv"
+  },
+  {
+   "file": "gas-chemistry__Meshot2009_growth_vs_preheat.csv",
+   "source": "simulation/validation-data/gas-chemistry/Meshot2009_growth_vs_preheat.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "253fc64068588346132e38914bfa2575e8701cc11da8f47f0e9e94ac1ff4edf9",
+   "bytes": 6141,
+   "path": "gas-chemistry__Meshot2009_growth_vs_preheat.csv"
+  },
+  {
+   "file": "gas-chemistry__Nessim2009thesis_height_vs_preheat.csv",
+   "source": "simulation/validation-data/gas-chemistry/Nessim2009thesis_height_vs_preheat.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "247873096275fc9d3658d81acaf3c206914e86d4e3059e16dfad0a6fe7fa01f7",
+   "bytes": 4864,
+   "path": "gas-chemistry__Nessim2009thesis_height_vs_preheat.csv"
+  },
+  {
+   "file": "gas-chemistry__Nessim2009thesis_height_vs_time.csv",
+   "source": "simulation/validation-data/gas-chemistry/Nessim2009thesis_height_vs_time.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "06adfa4ae1d208991e12f31af0f73487de2957917227a09e97749cbc1d13b75e",
+   "bytes": 2643,
+   "path": "gas-chemistry__Nessim2009thesis_height_vs_time.csv"
+  },
+  {
+   "file": "gas-chemistry__Norinaga2007_c2h4_pyrolysis_1173K_vs_time_pressure.csv",
+   "source": "simulation/validation-data/gas-chemistry/Norinaga2007_c2h4_pyrolysis_1173K_vs_time_pressure.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "85f9901d100838d02488c16d8ff16c29e652bca6cfa7f821c745a13640f65df8",
+   "bytes": 10023,
+   "path": "gas-chemistry__Norinaga2007_c2h4_pyrolysis_1173K_vs_time_pressure.csv"
+  },
+  {
+   "file": "gas-chemistry__Norinaga2008_c2h4_pyrolysis_8kPa_major.csv",
+   "source": "simulation/validation-data/gas-chemistry/Norinaga2008_c2h4_pyrolysis_8kPa_major.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "e1d49297c645d53528a97106f37b52ab0b3079452ea9f73f32a5197099b9e511",
+   "bytes": 5864,
+   "path": "gas-chemistry__Norinaga2008_c2h4_pyrolysis_8kPa_major.csv"
+  },
+  {
+   "file": "forest-mechanics__brieland2014_ald_modulus_strength_vs_density.csv",
+   "source": "simulation/validation-data/forest-mechanics/brieland2014_ald_modulus_strength_vs_density.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "4eab1e05524f807779ec65ab8a0a9556b2b963b74660faaec650bf2e68c2e9f8",
+   "bytes": 5219,
+   "path": "forest-mechanics__brieland2014_ald_modulus_strength_vs_density.csv"
+  },
+  {
+   "file": "forest-mechanics__cebeci2014_modulus_vs_volume_fraction.csv",
+   "source": "simulation/validation-data/forest-mechanics/cebeci2014_modulus_vs_volume_fraction.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "a954daca9db549b2028fa454fc11a87dd13f2481f4f95af221a2055a822d9b4f",
+   "bytes": 3703,
+   "path": "forest-mechanics__cebeci2014_modulus_vs_volume_fraction.csv"
+  },
+  {
+   "file": "forest-mechanics__forest_mechanics_compiled.csv",
+   "source": "simulation/validation-data/forest-mechanics/forest_mechanics_compiled.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "1d310b81c5d62bc711ba1fcbbc9159e8a0b422d685b5ece1bcb78e64242f637c",
+   "bytes": 14472,
+   "path": "forest-mechanics__forest_mechanics_compiled.csv"
+  },
+  {
+   "file": "forest-mechanics__forest_waviness_vs_volume_fraction.csv",
+   "source": "simulation/validation-data/forest-mechanics/forest_waviness_vs_volume_fraction.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "40830902148693cbb6ab278236f1956f0152ab549c049b50f560bd2fda62c959",
+   "bytes": 5676,
+   "path": "forest-mechanics__forest_waviness_vs_volume_fraction.csv"
+  },
+  {
+   "file": "forest-mechanics__pathak2013si_figS9_micropillar_cycles.csv",
+   "source": "simulation/validation-data/forest-mechanics/pathak2013si_figS9_micropillar_cycles.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "4b9c52f172c166c7a974bcf0c0774512ba58980aeb34733173c5182006c5a4bc",
+   "bytes": 223930,
+   "path": "forest-mechanics__pathak2013si_figS9_micropillar_cycles.csv"
+  },
+  {
+   "file": "forest-mechanics__forest_mechanics_density_gradient.csv",
+   "source": "simulation/validation-data/forest-mechanics/forest_mechanics_density_gradient.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "373cb7b51b2812b2c7a37847ab42b6d6e7af5f68a9a1fffd01b9dc6168eed8c7",
+   "bytes": 13548,
+   "path": "forest-mechanics__forest_mechanics_density_gradient.csv"
+  },
+  {
+   "file": "forest-mechanics__yaglioglu2012_fixed_vs_floating_catalyst.csv",
+   "source": "simulation/validation-data/forest-mechanics/yaglioglu2012_fixed_vs_floating_catalyst.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "ab659438718bf87f7803a86532fcf1536c7715d99614e7b95906f38cf1bc442c",
+   "bytes": 4642,
+   "path": "forest-mechanics__yaglioglu2012_fixed_vs_floating_catalyst.csv"
+  },
+  {
+   "file": "forest-mechanics__forest_mechanics_anisotropy.csv",
+   "source": "simulation/validation-data/forest-mechanics/forest_mechanics_anisotropy.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "50e6b5ace5faa4c430d10c5b22cccdb8a28cac23543e4764ebeb05367d62a09e",
+   "bytes": 14180,
+   "path": "forest-mechanics__forest_mechanics_anisotropy.csv"
+  },
+  {
+   "file": "md-mesoscale__wittmaack2018phd_vacnt_mesoscopic_compression_summary.csv",
+   "source": "simulation/validation-data/md-mesoscale/wittmaack2018phd_vacnt_mesoscopic_compression_summary.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "3ce4a0861cc7694a484063697a21084c997cce18fb7925110f0ee67350088a75",
+   "bytes": 6808,
+   "path": "md-mesoscale__wittmaack2018phd_vacnt_mesoscopic_compression_summary.csv"
+  },
+  {
+   "file": "infiltration__fagergren2018_diameter_vs_density.csv",
+   "source": "simulation/validation-data/infiltration/fagergren2018_diameter_vs_density.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "e7f1004fc66a1863c647fb0a7dd460db372e8bb967e642ebfe1b72fc2e9f3191",
+   "bytes": 4716,
+   "path": "infiltration__fagergren2018_diameter_vs_density.csv"
+  },
+  {
+   "file": "run10_INDEX.csv",
+   "path": "run10_INDEX.csv",
+   "source": "simulation/validation-data/INDEX.csv",
+   "branch": "claude/simulation-wave",
+   "commit": "f041611",
+   "sha256": "449f62817a9348d38d5dcda2038820513031e290f03d6879113d231022c4fc5a",
+   "bytes": 43008
+  }
+ ]
+}

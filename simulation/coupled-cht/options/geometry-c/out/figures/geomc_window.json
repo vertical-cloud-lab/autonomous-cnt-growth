@@ -1,0 +1,85 @@
+{
+ "title": "A 10 mm quartz insert would raise the window's preheat limit by 100 to 150 K",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_window",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/window_table.csv",
+   "what": "PR 89's limits on the species link; bars: flat zones 50 mm shorter or longer"
+  }
+ ],
+ "numbers": {
+  "Q_sccm": 1500.0,
+  "2 in. (today) profile bracket": {
+   "725": [
+    700.0,
+    750.0
+   ],
+   "750": [
+    700.0,
+    750.0
+   ],
+   "775": [
+    700.0,
+    750.0
+   ]
+  },
+  "2 in. (today)": {
+   "growth_C": [
+    700.0,
+    725.0,
+    750.0,
+    775.0,
+    800.0
+   ],
+   "hottest_preheat_in_window_C": [
+    750.0,
+    750.0,
+    750.0,
+    700.0,
+    700.0
+   ]
+  },
+  "10 mm insert profile bracket": {
+   "725": [
+    850.0,
+    950.0
+   ],
+   "750": [
+    850.0,
+    900.0
+   ],
+   "775": [
+    800.0,
+    900.0
+   ]
+  },
+  "10 mm insert": {
+   "growth_C": [
+    700.0,
+    725.0,
+    750.0,
+    775.0,
+    800.0
+   ],
+   "hottest_preheat_in_window_C": [
+    900.0,
+    900.0,
+    850.0,
+    850.0,
+    850.0
+   ]
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

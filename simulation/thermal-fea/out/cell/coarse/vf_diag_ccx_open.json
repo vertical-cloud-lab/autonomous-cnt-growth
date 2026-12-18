@@ -1,0 +1,209 @@
+{
+ "faces": 7796,
+ "area_mm2": 215719.0,
+ "area_weighted_deficit": 0.1103,
+ "deficit_percentiles": {
+  "5": 0.0,
+  "25": 0.0016,
+  "50": 0.0324,
+  "75": 0.1161,
+  "95": 0.1936,
+  "99": 0.2208
+ },
+ "faces_sum_above_1": 0,
+ "parts": {
+  "BUTTON": {
+   "faces": 265,
+   "area_mm2": 1407.0,
+   "mean_deficit": 0.001,
+   "max_deficit": 0.042
+  },
+  "CARRIER": {
+   "faces": 447,
+   "area_mm2": 2416.0,
+   "mean_deficit": 0.0018,
+   "max_deficit": 0.0358
+  },
+  "CLAMP": {
+   "faces": 88,
+   "area_mm2": 577.0,
+   "mean_deficit": 0.0,
+   "max_deficit": 0.0
+  },
+  "CONNECTOR": {
+   "faces": 82,
+   "area_mm2": 1451.0,
+   "mean_deficit": 0.0034,
+   "max_deficit": 0.0131
+  },
+  "CROSS": {
+   "faces": 1331,
+   "area_mm2": 88700.0,
+   "mean_deficit": 0.1497,
+   "max_deficit": 0.2875
+  },
+  "EX_ADAPTER": {
+   "faces": 210,
+   "area_mm2": 7102.0,
+   "mean_deficit": 0.1019,
+   "max_deficit": 0.2231
+  },
+  "EX_CAP": {
+   "faces": 18,
+   "area_mm2": 1083.0,
+   "mean_deficit": 0.0015,
+   "max_deficit": 0.0022
+  },
+  "EX_KFRING": {
+   "faces": 52,
+   "area_mm2": 539.0,
+   "mean_deficit": 0.0293,
+   "max_deficit": 0.1966
+  },
+  "EX_TEE": {
+   "faces": 384,
+   "area_mm2": 15391.0,
+   "mean_deficit": 0.1283,
+   "max_deficit": 0.2425
+  },
+  "FOREST": {
+   "faces": 74,
+   "area_mm2": 320.0,
+   "mean_deficit": 0.0039,
+   "max_deficit": 0.006
+  },
+  "GV_BODY": {
+   "faces": 50,
+   "area_mm2": 5203.0,
+   "mean_deficit": 0.1595,
+   "max_deficit": 0.2186
+  },
+  "GV_GATE": {
+   "faces": 28,
+   "area_mm2": 3212.0,
+   "mean_deficit": 0.0013,
+   "max_deficit": 0.0023
+  },
+  "GV_ISORING": {
+   "faces": 48,
+   "area_mm2": 1226.0,
+   "mean_deficit": 0.017,
+   "max_deficit": 0.0375
+  },
+  "GV_NIPPLE": {
+   "faces": 208,
+   "area_mm2": 20555.0,
+   "mean_deficit": 0.1382,
+   "max_deficit": 0.2361
+  },
+  "IN_ADAPTER": {
+   "faces": 212,
+   "area_mm2": 7102.0,
+   "mean_deficit": 0.0933,
+   "max_deficit": 0.1973
+  },
+  "IN_COUPLING": {
+   "faces": 24,
+   "area_mm2": 394.0,
+   "mean_deficit": 0.0045,
+   "max_deficit": 0.0947
+  },
+  "IN_KFRING": {
+   "faces": 26,
+   "area_mm2": 317.0,
+   "mean_deficit": 0.0084,
+   "max_deficit": 0.1314
+  },
+  "PLATE": {
+   "faces": 640,
+   "area_mm2": 4707.0,
+   "mean_deficit": 0.0056,
+   "max_deficit": 0.1284
+  },
+  "POSTS": {
+   "faces": 452,
+   "area_mm2": 4376.0,
+   "mean_deficit": 0.0102,
+   "max_deficit": 0.0846
+  },
+  "QUARTZ_TUBE": {
+   "faces": 1518,
+   "area_mm2": 20684.0,
+   "mean_deficit": 0.06,
+   "max_deficit": 0.2912
+  },
+  "SHIELD_UP": {
+   "faces": 266,
+   "area_mm2": 2283.0,
+   "mean_deficit": 0.0023,
+   "max_deficit": 0.0163
+  },
+  "SI": {
+   "faces": 76,
+   "area_mm2": 184.0,
+   "mean_deficit": 0.0,
+   "max_deficit": 0.0
+  },
+  "STAGE_FLANGE": {
+   "faces": 80,
+   "area_mm2": 2475.0,
+   "mean_deficit": 0.0097,
+   "max_deficit": 0.281
+  },
+  "STEM": {
+   "faces": 330,
+   "area_mm2": 355.0,
+   "mean_deficit": 0.0117,
+   "max_deficit": 0.0957
+  },
+  "TOP_BLANK": {
+   "faces": 18,
+   "area_mm2": 908.0,
+   "mean_deficit": 0.0008,
+   "max_deficit": 0.0018
+  },
+  "TOP_NIPPLE": {
+   "faces": 422,
+   "area_mm2": 13857.0,
+   "mean_deficit": 0.1213,
+   "max_deficit": 0.2388
+  },
+  "TOP_REDUCER": {
+   "faces": 74,
+   "area_mm2": 3671.0,
+   "mean_deficit": 0.0908,
+   "max_deficit": 0.2304
+  },
+  "TUBE_PLUG": {
+   "faces": 14,
+   "area_mm2": 315.0,
+   "mean_deficit": 0.0008,
+   "max_deficit": 0.0016
+  },
+  "VP_FLANGE": {
+   "faces": 50,
+   "area_mm2": 1064.0,
+   "mean_deficit": 0.029,
+   "max_deficit": 0.1626
+  },
+  "VP_GLASS": {
+   "faces": 226,
+   "area_mm2": 3147.0,
+   "mean_deficit": 0.0065,
+   "max_deficit": 0.0138
+  },
+  "VP_KOVAR": {
+   "faces": 83,
+   "area_mm2": 697.0,
+   "mean_deficit": 0.001,
+   "max_deficit": 0.042
+  }
+ },
+ "deficit_by_distance_to_opening_mm": {
+  "0-20": 0.0921,
+  "20-40": 0.1183,
+  "40-60": 0.1205,
+  "60-80": 0.1393,
+  "80-100": 0.0961
+ }
+}

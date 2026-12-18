@@ -1,0 +1,26 @@
+{
+ "title": "The robot sets each coupon down in the open; the stage scans its wedge under the 65° beams",
+ "tag": "RENDER, concept sketch from envelopes; cover not shown",
+ "size": "full",
+ "name": "station",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "metrology/cad/station.py",
+   "what": "build() and the checks"
+  }
+ ],
+ "numbers": {
+  "aoi_deg": 65.0,
+  "travel_mm": 101.6
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "b186e42",
+ "checks": "pass"
+}

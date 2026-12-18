@@ -1,0 +1,7 @@
+skill,role,usd_per_h_low,usd_per_h_high,fringe_low,fringe_high,source
+operator,undergraduate research assistant,13.60,17.75,0.0,0.077,"BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+operator (cleanroom trained),undergraduate research assistant trained for the cleanroom evaporator,13.60,17.75,0.0,0.077,same as operator
+trained operator (gas),staff technician trained for flammable-gas cylinders and resets,29.03,45.67,0.485,0.485,"same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+technician,staff instrument technician or lab manager,29.03,45.67,0.485,0.485,"low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+technician (vendor service),vendor field service engineer,150,250,0.0,0.0,"assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+researcher,graduate research assistant,28.20,30.85,0.0,0.0,"BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"

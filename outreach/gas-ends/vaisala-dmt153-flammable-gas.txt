@@ -1,0 +1,35 @@
+To: Vaisala, technical sales and application support for the DMT153 (address from the website)
+Subject: DMT153 in a hydrogen, ethylene and argon exhaust at 10 to 400 ppmv water
+
+Hello,
+
+We're preparing a National Science Foundation instrumentation proposal at Brigham Young University.
+The automated instrument it describes grows carbon nanotubes in a quartz tube furnace. The growth gas
+is hydrogen and ethylene with argon, near atmospheric pressure (86 to 90 kPa absolute at our
+altitude), at 1.0 to 1.7 L/min, and we add 0 to 400 ppmv of water from a saturator. We plan to use a
+DMT153 (DMT153A2AA1A1A0A0N) on a KF40 port of the tube's exhaust fitting, after the gas has cooled
+below 40 C and passed a particle trap, to check the water we add. That puts it between about -62 C
+and -31 C frost point.
+
+Your data sheet lists air, nitrogen, argon, helium, oxygen and vacuum, and asks users to consult
+Vaisala if other chemicals are present. Could you tell us:
+
+1. Does the DRYCAP 180U sensor read correctly in hydrogen and ethylene mixed with argon? Is there a
+   known offset, drift or damage from hydrogen, ethylene, or traces of hydrocarbons and soot
+   downstream of a 750 C furnace?
+2. The DMT153 is not Ex-certified. The transmitter would sit inside a ventilated instrument
+   enclosure, with the process gas only on the sensor side. Is that an installation Vaisala supports,
+   or would you recommend a sampling cell or a remote-probe model for flammable process gas?
+3. Can the ppmv output take a live pressure value over Modbus, or only a fixed setting?
+4. The accuracy you would expect in this gas between -62 C and -31 C frost point, the response
+   from dry to wet and back at our flows, and how often it should be recalibrated.
+5. A budgetary price for the model above, with a calibration certificate, and the lead time.
+
+This is an early technical inquiry for a grant proposal, not a purchase order, and makes no
+commitment to buy. A reply by December 22 would let us use it in the proposal; anything by
+January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

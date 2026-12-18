@@ -4,6 +4,711 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-18: agent run, integration of the open PRs into one PR to main ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/50246075952))
+
+- **Asked for:** Sterling, on PR 70: one integration branch from `main`, `claude/integrate-2026-12-18`, and one
+  PR into `main` listing every source PR, merged in this order with merges only: PR 42 (with the MLIP fetch, PR 82);
+  PR 70 (with PRs 78, 85, 86 and 88); the twin stack (PRs 73 to 77, 80, 81, 99); the coupled model on ORC (PRs 83,
+  100); the option C stack (PRs 87, with PR 91's gas ends, then 89, 90, 92, 93, 94, 101); then PR 46 and PR 65 if
+  still useful. PR 79 left out (another session's).
+- **Merged:** all 21 source PRs; every head is an ancestor of the branch. PR 65 is kept as the record of the v2
+  video (`media/narrated/2026-12-12/`, with a superseded note); PR 46's visibility-planned animation is kept
+  (`design/integrated/visibility.py` is cited by `design/build-animations/`). PR 79 was already on `main`
+  (2026-12-17). PR 98 (the claude-orc seat retry) was not in the request and stays separate.
+- **Conflicts, by hand:**
+  - Records (`decisions.csv`, `risks.csv`, `requirements.yaml`, `questions.yaml`, work logs, `twin/PORTING.md`):
+    every row, requirement and entry from both sides kept; this log's CRLF endings kept.
+  - Colliding ids renumbered, the holder on `main` or PR 70 keeping the number, with every reference updated:
+    the simulation wave's DEC-524 (load-cell ranges) to DEC-526, its DEC-987 (branch circuits) to DEC-998 and its
+    RISK-312 (substrate temperature) to RISK-316; PR 46's DEC-986 (filming rules) to DEC-999; the Raman's
+    IO-44 to IO-50 to IO-50 to IO-56 (the gas ends keep IO-44 to IO-49).
+  - Control code: both features kept. F22 `COOLING_LOST` (PR 86) and F23 to F25 (the gas ends); the supervisor
+    checks `cooling_ok` and `tube_pressure_ok`; `faults.csv` regenerated.
+  - Twin policies (PR 77 and PR 70 both added them): PR 78's final version kept, since PR 77 carries only its
+    earlier commits.
+  - Documents: both sides' text kept in `docs/interfaces.md` (IF-07, IF-08, IF-12 to IF-14, IF-20, IF-24, IF-25),
+    `docs/overview.md`, the POC-301 README (exit-gas sampling step 6, the DEC-340 extension step 7) and the
+    cad-and-visualization skill.
+  - Generated files rebuilt with their scripts, never merged by hand: `bom/bom.csv`, `bom/cost.md`,
+    `bom/summary.md`, the growth and mechanical BOM summaries, `requirements/trace.md`, `control/faults.csv`,
+    `operations/out` (identical but for its run time).
+- **Coherence:** the overview's intro, section 3 and section 4, the README's "Where it stands" and CLAUDE.md now
+  tell one story: option C as the proposed baseline (DEC-340, with DEC-390's fused flat windows and DEC-341's
+  starting window), DEC-301's cold-wall cell still open and still what the BOM draws, the mobile base (DEC-711),
+  the custom indenter (DEC-524) and at-line Raman (DEC-420). A new last section of the overview summarizes issue
+  84's later runs. One slip fixed: IO-44 and IO-45 named PS-1 and PT-1 as GE15 and GE14 (they are GE18 and GE17).
+- **Checked:** `check_all.py` with the CAD environment (07:37 to 09:40 UTC, alongside the render): 95 pass, 7 fail,
+  1 skipped. Every CAD model check passes. Interfaces: 14 checks, 6 pass, 8 open as documented, 0 unexpected.
+  The roll-up is current, trace has 0 errors, and the memo quotes pass. The failures are the growth assembly's
+  step 3 (left on `main` on purpose by issue 48) and six stale manifests. Two of those were fixed afterwards by
+  regenerating (`design/integrated/out`, `operations/figures/out`); the other four are listed below. A re-run
+  of the non-CAD checks on the final tree gives 92 pass and those 4 fail.
+  - Control tests: 104 passed; `python -m cntctl interlocks` OK.
+  - `check_datasets.py`: 92 of 92.
+  - MLIP tests: the uploader 0 failed (27 checks) and the fetch copies 0 failed (51 checks, with age 1.2.1).
+  - Coupled model: `tube1d.py check` returns PR 87's model to 1e-13 K, and the `cht1` and `sweepc1` result
+    manifests pass.
+  - Twin tests: 135 of 136. `qnipv_botorch` misses its 60 s limit under load: 70.5 s here, and 75.5 s on
+    PR 70's own tree back to back.
+  - The animation re-render (7,497 frames): insertion sweeps clear; the robot still stops at frame 970 (IF-17).
+  - No file over 50 MB, nothing from `vendor-cache/`, no ORC bundles.
+- **Unsure / for Sterling:**
+  - Option C's transients (part D) were still running on ORC; the fetch lands in
+    `simulation/coupled-cht/options/transient-c/orc/results/transc1/`, following
+    `simulation/coupled-cht/options/orc-session-2026-12-18.md` and that folder's brief, steps 4 to 8.
+  - Stale manifests left for follow-ups:
+    - `simulation/power-utilities/out`: the power budget predates the hardware PRs 70 and 86 to 94 added; its
+      inventory scan lists 81 powered-looking BOM lines and 54 options with no row. The budget needs those
+      device rows before it can be regenerated.
+    - `proposal/strategy/out`: stale on `main`. Regenerating it moves the custom indenter's cost from $16,810
+      to $19,808 to $14,810 to $15,808, which four documents quote.
+    - `simulation/coupled-cht/options/sweep-c/out/figures`: C's analysis of the ORC grid (the brief's step 6).
+    - `twin/econ_out`: stale on PR 99's head.
+  - `bom/budget.yaml` adds C22 in two scenarios although PR 94 put it in the baseline, so those scenarios
+    count it twice ($15,000 to $35,000): for Rob.
+  - The committed animation is the re-render, not yet uploaded; growth step 3's H80 is the one move below
+    the visibility target and has no reason in JUSTIFY.
+
+## 2026-12-16: agent run, issue 84, option C over time ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49747820753))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
+  C over time, aimed where PR 89's steady sweep says it matters. preCICE two-way transients (OpenFOAM gas, CalculiX
+  solids) of the heat-up, the gas switch, the cool-down and a cold carrier loaded through the load lock, at the
+  window's center and corners; time-dependent gas chemistry with water at 0 to 200 ppm; a literature-based Fe catalyst
+  model to decide which chemistry-to-growth link holds; deposition over 100 or more runs and a bake schedule; the
+  furnace wall profile's measurement and bounds; the full transient set as ORC jobs; figures and an unlisted clip.
+  Branch `claude/option-c-transient`, [PR 93](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/93),
+  stacked on PR 89.
+- **Changed:**
+  - [`simulation/coupled-cht/options/transient-c/`](simulation/coupled-cht/options/transient-c/README.md) (new):
+    option C's CalculiX solid model and preCICE driver; 21 two-way runs on the runner (steady starts, cold loads and
+    gas switches at all four points, heat-up and cool-down at the center and at two corners, three coupling checks)
+    and two one-way comparisons; thermal stress and the load-lock cool-down in CalculiX; a 1D whole-tube transient for the seals; transient CRECK chemistry
+    (`chem/`), a fitted catalyst model (`kinetics/`), deposition and bakes (`deposition/`), the profile family, prior
+    and traverse fit (`profile/`); whole runs through the catalyst model (`full_run.py`); 15 figures, a 46.5 s clip
+    (unlisted, gx0KFKlokAk), the ORC brief and job lists (`orc/`); `runner_runs.json` with every run's exact spec; six
+    provenance manifests.
+  - DEC-342 to DEC-344 and RISK-350 to RISK-353, all agent-proposed.
+- **Checked:** `check_all.py` (11:30 UTC tree, 88dc9a1): 56 checks pass, including the six new manifests. Three fail,
+  the same stale manifests as on the base branch (`design/integrated/out`, `operations/out`, `proposal/strategy/out`),
+  in folders this branch does not touch; eight were skipped (the CAD and interface checks without a CadQuery
+  environment, the control tests without pytest). `trace_check.py`: 0 errors after the new records. The figures pass
+  the Doumont checks; the clip passes `check_flicker.py` (0 A-B-A events) and the montage frame checks. Coupling
+  checks: 1 s windows put the coupon 14 K warmer at the end of the first 4 s window and 1 to 6 K warmer after it
+  (about 1 s ahead at 1 min); doubling the gas iterations moves it 4.1 K at most, at 12 s. Numbers: an independent
+  recheck of about 480 numbers against the outputs found 9 problems, all fixed: two overstated claims (the unload's
+  3.2 MPa is the most for the carrier and sled, not for every quartz part; the coupon's heat-up changes the forest by
+  under 1 % rather than costing it), a reversed heat-flow direction (the coupon warms the gas slightly, not the
+  reverse), one rounding slip, three risk rows (RISK-350, 351, 353), a run spec missing its 0.5 relaxation, and runs
+  left out of the case table.
+- **Found** (all simulated, agent-run, unmeasured):
+  - No transient takes the coupon, the window or the seals past a limit: a cold load raises the window flat's peak
+    tension to 2.92 to 3.25 MPa at the four points (3.08 at the center; limit 3.5); the unload peaks at 1.0 to 1.4 MPa
+    after the stroke (3.2 MPa as a bound); heat-up and cool-down never pass the steady tension by more than 0.01 MPa; the end seals
+    stay below 40 °C (22 to 33 °C in the transient 1D tube, up to 39 °C in PR 89's steady model).
+  - From cold, the coupon settles 40 to 41 min after the furnace ramp starts (center and two corners); after switch-off
+    it falls below 300 °C in 47.5 to 49 min. The 650 °C preheat changes the gas, not the coupon (0.3 K at most).
+  - After a cold load the coupon is within 2 K of steady in 5.8 to 6.4 min; the catalyst sees steady gas 43 to 50 s after
+    the valve switch (within 1 % at 47 to 55 s). Through the catalyst model the gas's delay costs 4 to 5 % of the
+    10-minute forest; the two-way coupon's heat-up shape changes it by under 1 %; its lower level (22.5 to 24.5 K below the set point
+    while growing, 10 to 12 K under PR 89's models), 16 to 18 %.
+  - The carrier cools to 60 °C in the load lock in 8.1 min in argon and 4.7 min in helium (PR 87: 17.2 and 7.4);
+    with the 6.7 min heat step at the center (6.4 to 6.9 min at the four points), option C's run is 34.4 to 45.3 min
+    before bakes.
+  - Deposition: 2.7 to 27 nm of carbon per run on the hottest wall and 0.64 to 6.4 nm on each window flat at the
+    center; the backlight falls 10 % in 1 to 3 runs, so DEC-343 bakes at half the light: 36.5 min per bake, 4.6 to
+    36.5 min per run averaged.
+  - Neither growth link matches Hart 2006's held-out tube-furnace runs; on lifetime the evidence sides with the
+    species link. Water made from O₂ (DEC-303) gives 21 of 100 ppm with ethylene present (RISK-351).
+- **Decided (working):** the gas's enthalpy relaxation at 0.95 for transients (0.5 lagged the gas by about 100 s);
+  explicit coupling on the runner (4 s windows for the loads and switches, 1 s for the steady starts, 20 and 30 s for
+  the heat-up and cool-down), with ORC rerunning everything implicitly; the inlet gas held at its steady 1D temperature
+  in every run (at most about 4 W of bias, in the preheated corner's cool-down); the catalyst model fitted
+  on seven of the twin's literature sources (Futaba 2005's data was not reached; Nessim 2009 lies outside the model's
+  range).
+- **Unsure / blocked:** coarse mesh and explicit coupling; the unmeasured furnace wall profile and the coupon's
+  offset (12 to 25 K); layering at the switch (not modeled); CRECK's minor species; the catalyst model's water law;
+  deposition rates bracketed tenfold. In the three heat-ups CalculiX was killed after its last step (exit 137); their
+  results are complete.
+- **Next:** the ORC session ([`orc/BRIEF.md`](simulation/coupled-cht/options/transient-c/orc/BRIEF.md): 34 jobs, about
+  140 core-hours of work, 240 allocated), shared with PR 89's grid; POC-301's traverse, coupon thermocouple, gas at the
+  coupon and heights at 2, 5 and 10 min; ORC also runs what the runner did not (the heat-up and cool-down at 1,700 sccm
+  and 725 °C, the warm-carrier loads, the unload at the corners); Sterling and Rob to review DEC-342 to DEC-344.
+- **Time:** agent about 4.1 h (07:54 to 12:00 UTC) on simulation, analysis, figures and records; person
+  hands-on 0 h.
+
+## 2026-12-16: agent run, issue 84 tube-section study ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749484116))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84) (Sterling's
+  question, posted through Claude Code on 2026-12-16): for in-situ imaging in option C's hot-wall tube, should the
+  growth section be rectangular or rounded-rectangle quartz instead of round? Compare six sections on imaging,
+  heat flow, stress, sealing, the load lock and robot, fouling and sourcing; recommend one with CAD, a BOM delta,
+  risks, requirements, a proposed decision and a short clip. Branch `claude/option-c-tube-section`,
+  [PR 92](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/92) against PR 87's
+  `claude/hot-vs-cold-wall`.
+- **Changed:**
+  - `design/growth/options/tube-section/` (new): ray tracer, simulated frames and end-on schlieren; CHT meshes
+    and cases for six sections; CalculiX and hand checks; sourcing (49 rows, 33 vendors); figures and the clip.
+  - `design/growth/options/cad/model_c.py` and `params.yaml`: two polished window flats replace the square
+    section; focus shift 0.98 mm from the ray trace. All 17 model checks and the robot hand-off check pass.
+  - `design/growth/bom.csv`: GC03 respecified and GC30 (window blanks) added; roll-up regenerated.
+  - REQ-390 to REQ-392, RISK-390 and RISK-391, DEC-390 (agent-proposed), IF-04's option C paragraph, and a
+    quote request for a glassblower (`outreach/growth/quartz-window-tube-rfq.txt`, draft, not sent).
+- **Found (simulated):**
+  - With a 0.5 deg backlight a 3 mm forest reads 39.3 um taller through the round wall when its tall side faces
+    the camera; 0.1 um through the inset windows. In-focus edge 23.4 um against 11.2 um. With a backlight that
+    fills the lens's acceptance the round wall's error is 1 um, but the 13 mm deep forest's edge is 166 um wide.
+  - A narrow backlight tilted 0.5, 1 and 2 mrad adds 4.9, 10.4 and 19.8 um front vs back, even through flat
+    windows (REQ-392).
+  - Vacuum plus heat: 4.73 MPa in the inset windows (margin 1.44 on 6.8 MPa), 4.57 MPa in the rounded
+    rectangle, 7.77 MPa at the square section's corners and 8.23 MPa at the fully rectangular tube's (both fail).
+  - A rectangle fails on the outside, where a flat meets the corner radius; its 0.5 mm inside radius sits at -28 MPa
+    in compression. A converged plane-strain slice (`stress/corner_slice.py`) gives 7.83, 3.55 and 1.78 MPa under
+    vacuum for 3, 4 and 5 mm walls, so 4 mm walls would pass. The rectangle's first 3D model (0.5 mm corner
+    mesh, 757k nodes) overran the runner's memory and was stopped; a 1 mm corner mesh agrees with the slice.
+  - Maxima are now taken within the fine mesh (|x| <= 40 mm): the rounded rectangle's 4.35 MPa vacuum peak sat
+    in the coarse mesh at x = 44 mm; the fine mesh and the slice give 3.8 MPa. No other section's peak moved.
+  - The section barely moves the coupon (733.1 to 737.6 C at 750 C); the slots cost about 14.5 K against the
+    slot-free tube (752.1 C).
+  - Across PR 89's operating window the inset windows hold the coupon 12.3 to 14.5 K below the furnace with 2.5
+    to 2.9 K across it, and vacuum plus heat stays at 4.71 to 4.77 MPa (margin 1.43).
+  - No US or European stock list has rectangular or square fused quartz near 50 mm; 50 x 50 mm is made to order
+    in China; polished 2 in. plates cost 25.50 to 135.00 USD.
+- **Decided (working):** vacuum (load lock pumped with the inner gate open) is a design case, and the 0.5 psig
+  reliefs bound overpressure; the end-on estimate uses the slot-free tube's gas; ids moved from the 380s to the
+  390s because the geometry run on this issue uses the 380s.
+- **Unsure / blocked:** the backlight's divergence is unpublished (RISK-391); how much fusing bends a polished
+  window (RISK-390); drawn flats' real bow; coarse CHT meshes. Made-in-China showed a captcha through the lab Pi,
+  and the pass stopped there. No vendor was contacted.
+- **Next:** Sterling decides whether to send the quote request; POC-IS-01 measures the backlight's divergence and sets
+  its aim; Sterling and Rob accept or reject DEC-390.
+- **Time:** agent about 6 h (imaging 1.5 h, heat flow and stress 2 h, sourcing 0.5 h, CAD, BOM and records 1 h,
+  write-up and clip 1 h).
+
+## 2026-12-16: agent run, issue 84, option C across the settings ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49706293694))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
+  C's heat transfer, ethylene breakdown and predicted growth across the settings the instrument will tune (flow,
+  C₂H₄:H₂ with Ar or He, water, preheat, growth-furnace set point); the full grid as ORC jobs with a brief; growth
+  rate and height with uncertainty against BYU's history and the literature; response surfaces, the operating window,
+  the twin's first campaigns and the tests in Rob's tube furnace; Doumont figures and an unlisted clip. Branch
+  `claude/option-c-sweep`, [PR 89](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/89), stacked on
+  PR 87.
+- **Changed:**
+  - [`simulation/coupled-cht/options/sweep-c/`](simulation/coupled-cht/options/sweep-c/README.md) (new): 886 1D cases
+    and 20 at BYU's recipe, 12 3D cases, growth with 400 draws through two chemistry-to-growth links, the 1D-versus-3D
+    chemistry check, the window, ranking and POC predictions, nine figures, a 23 s clip, and the ORC brief and jobs.
+    Its own `worklog.md` has the timeline.
+  - `c_gas1d.py` and `c_case.py` in PR 87's folder: additive hooks (another mixture and flow; a precomputed 1D
+    history), defaults unchanged, PR 87's outputs byte-identical.
+  - RISK-349 (cause, controls, evidence) and DEC-341 (agent-proposed); a pointer in the options README.
+- **Checked:** `check_all.py` on the final tree: 48 checks pass. Three fail, the same stale manifests as on
+  the base branch (`design/integrated/out`, `operations/out`, `proposal/strategy/out`), whose sources this branch does
+  not touch; the CAD checks and the control tests were skipped (no CadQuery or pytest in this run's environment). The
+  sweep's own checks: `c3_00` reproduces PR 87's `c_pre750` and `run1d.py` its `c_chem1d` at recipe A; all 12 3D cases
+  settled (coupon probe under 0.05 K per 200 iterations); the nine figures pass the Doumont checks; the clip passes its
+  frame checks and `check_flicker.py` (0 A-B-A events). A second agent checked about 240 of the README's numbers
+  against `out/`; its 13 small mismatches are fixed (the sweep's `worklog.md`, 05:52).
+- **Found:** all simulated (agent-run, unmeasured):
+  - The coupon sits 11 to 18 K below the growth furnace in the 12 3D cases (11 to 16 K over the 886 settings) and
+    stays uniform within 2.8 K; the window peaks at 2.6 to 3.2 MPa against 7, and the seals stay at 46 °C or cooler.
+    So the gas chemistry, not the heat transfer, bounds the window: 518 of 886 settings pass, and the rest fail on tar
+    (268), slow growth (110) or over-cracking (59), some on more than one.
+  - Window: preheat off (at most 650 °C), 725 to 775 °C, 1,000 to 1,700 sccm at recipe A's ratio, C₂H₄:H₂ 1 to 4.
+    There, dry, 21 to 46 µm/min and 310 to 410 µm terminal height (230 to 560 µm with uncertainty); 100 ppm of water
+    gives about 7 times that, through the twin's water law.
+  - A 750 °C preheat cuts the height 42 % (species link) to 95 % (the twin's own law); the two links agree within
+    2 times in 63 % of the settings.
+  - The agent-proposed furnace profile: flat zones 50 mm shorter or longer move the species link's height 1.5 to 1.7 times at
+    300 sccm or with the preheat, 5 % or less at 1,500 sccm and above; in 3D the shorter flat zone puts recipe A's
+    coupon 17 K below the set point instead of 12 K.
+  - At BYU's recipe, option C grows 174 µm in 5.5 min against BYU's measured 224 to 633 µm, so absolute heights
+    run low.
+  - Unlisted clip: https://www.youtube.com/watch?v=LFsrYccUxKg.
+- **Decided (working):** DEC-341 proposes the operating window, the starting recipe and the campaign order for
+  Sterling and Rob; RISK-349's control keeps the preheat off (at most 650 °C) and the flow at 1,000 sccm or more until
+  POC-301 measures otherwise.
+- **Unsure / blocked:**
+  - which chemistry-to-growth link holds where the gas stays hot (a five-run flow series in Rob's tube decides);
+  - the twin's water law, the largest lever on height, with some constants assumed;
+  - the agent-proposed furnace wall profile behind the coupon's offset; the coarse mesh; CRECK's split of converted
+    ethylene between ethane, methane and tar;
+  - the ORC grid is written but not run (Sterling starts the ORC session).
+- **Next:** Sterling reviews PR 89 and DEC-341; an ORC session runs `sweep-c/orc/BRIEF.md`; Rob's tube runs the flow
+  series and POC-301's preheat sweep with coupon thermocouples.
+- **Time:** agent about 4.5 h; person hands-on 0 h.
+
+## 2026-12-16: agent run, issue 84, the gas train's ends for option C ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749257980))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling's
+  request of 2026-12-16 08:03 UTC ("Btw, did you already account for bubblers or similar at the end? Use a separate
+  ping"). The ask:
+  - design the exhaust end (bubbler and check valve, relief, flashback arrestor, trap, dilution below the LFL,
+    routing);
+  - design controlled water addition (0 to 200 ppm), comparing a bubbler, a permeation tube, vapor delivery and
+    cylinders;
+  - records, interlocks, a failure-modes check, BOM, CAD and an unlisted clip.
+
+  Branch `claude/gas-ends`, [PR 91](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/91) against
+  `claude/hot-vs-cold-wall` (PR 87).
+- **Changed:** all in `design/growth/gas-ends/` unless named.
+  - The Cantera check of DEC-303's O2 line (f02cbdb).
+  - Exhaust sizing (eea9b50, then 985860b with the relief and arrestor fitted to data sheets).
+  - Water options and design (3f78f8e), and the controls: F10, F23, F24, F25, the envelope, the interlock
+    model's P10, the simulator and tests.
+  - BOM GE01 to GE18 and GW01 to GW16; REQ-371 to 378, RISK-371 to 376, DEC-370 to 372 and IF-24/25 (f1c0f5b).
+  - The failure-modes check (37ec486) and the outreach drafts (41ca1f0).
+  - The dry-carrier fix in `control/cntctl/water.py` (18a4558).
+  - Figures (f8fab3d), and the README and sources (e8634af).
+  - CAD of both ends by a forked agent (98c7a25): 56 parts, 17 checks pass, three stills, a 21 s clip uploaded
+    unlisted (https://www.youtube.com/watch?v=1rGPJ8oXWwk); GE19 (bubbler clamp, to source) from its BOM gaps.
+- **Found:**
+  - At 1,000 to 1,700 sccm the tube sits at 1.15 to 1.29 kPa gauge. The arrestor and the check valve's 0.70 kPa
+    crack set most of it (sizing S2).
+  - One relief at 0.5 psig is marginal at full scale (6.2 slpm at 4.5 kPa against 6.1 in), so the design has two.
+  - Dilution gives 1.6 % of the LFL at the window's top. A failed-open regulator gives 29 to 36 % for about 2 s.
+  - DEC-303's dilute O2 makes only 7 to 50 % water in option C.
+  - The Dwyer 1950 is not listed for hydrogen (Group B).
+  - Instrument-air loss stops the purge (V6 is normally closed).
+  - MTI cautions against more than 200 sccm through its quartz tubes.
+  - The first water model treated the MFC's flow as wet; fixed (+1.4 %).
+  - The cross's bottom face is 49 mm above the deck, so the main outlet takes the rear port and the pump valve
+    the bottom one, through a cutout in option C's deck plate (CAD).
+- **Decided (working):**
+  - Dilution, not burn-off.
+  - Open ends with an air gap at the collar.
+  - The saturator at 10 °C on argon, with a 50 sccm MFC.
+  - Water as a slow variable for the twin, set at the start of the reduce step.
+  - The failure-check criteria (P, A, L, D) are agent-proposed.
+- **Unsure / blocked:**
+  - How Hata 2004 delivered its water: the full text was blocked.
+  - The arrestor's low-flow pressure drop, read from a chart.
+  - The reliefs' flow near set, from one rated point.
+  - A Group B pressure switch.
+  - The DMT153 in hydrogen and ethylene.
+  - REQ-305's 2,000 ppm.
+  - The envelope's gas limits, below the window (PR 87 and PR 89).
+  - The collar's place in PR 86's layout.
+- **Next:**
+  - Sterling sends the drafts in `outreach/gas-ends/`.
+  - Rob answers the README's questions 1 to 3.
+  - EHS rules on dilution and the two residuals.
+  - The safety task adds an air reservoir to V6.
+  - Commissioning measures the wall settling time for water.
+- **Checks:** a full `check_all.py` run (09:49 to 10:42 UTC, while the CAD commits landed): 55 of 59 checks pass.
+  The four failures also fail on `claude/hot-vs-cold-wall`, and none comes from this work: growth assembly step 3
+  (the DAQ screws hit the DAQ) and three stale manifests (`design/integrated/out`, `operations/out`,
+  `proposal/strategy/out`; this work's BOM lines keep the first one stale). A rerun without CAD on the final tree:
+  49 pass and the same three manifests fail. The gas ends have no assembly steps yet (README open item 10).
+- **Time:** agent about 5.5 h (research, sizing, controls, records, CAD and media); person hands-on 0 h.
+
+## 2026-12-15: agent run, issue 84 child 1, hot wall versus cold wall (two attempts; [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629553315))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), child 1 of 3
+  (a super-Claude plan approved by Sterling). Rob's v4 comment at 2:14: "Cold wall reactors are pretty tricky compared
+  to hot wall furnaces." The ask:
+  - develop option C (hot-wall tube, the Edison synthesis's proposed baseline) and option B (today's cell heated from
+    both sides) to the depth of today's cell, including the coupled heat-flow model;
+  - write the extended POC-301 and POC-IS-01;
+  - record C as the agent-proposed baseline;
+  - draft a reply to Rob;
+  - hand clips over for v5.
+  Branch `claude/hot-vs-cold-wall`, [PR 87](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/87)
+  against `claude/video-v3`.
+- **Changed:** the first attempt (19:39 to 22:10 UTC) stopped when its allowance ran out. It committed:
+  - the shared parameters (a928571);
+  - option C's model, STEP and overview still, with DEC-340 (a1bfdd2);
+  - option B's model and still (99e664a, fc03c7f);
+  - BOM lines GC01-GC29 and GB01-GB21 at qty 0, the BOM delta, the robot hand-off in ping A's planner, cycle time,
+    the imaging and fouling plan, POC-301's extension, POC-IS-01's stage T, REQ-341-344, RISK-341-347 and the
+    interface notes (c99de20, fbe14eb);
+  - the draft reply to Rob (bc4606b);
+  - the clip scripts (2498460).
+
+  The retry (22:11 UTC on) committed what the first attempt left uncommitted: the heat-flow runs (6faf342) and the
+  loading clip (b8fa6cb). It then:
+  - put the results into DEC-340, the new RISK-348 and RISK-349, REQ-302, IF-04, IF-13, POC-301 and the twin
+    inputs (9743339);
+  - closed option C's tube at the square section's ends and re-ran its 17 checks (9743339, 88bd290);
+  - rendered, checked and uploaded (unlisted) the clips, and wrote `design/growth/options/V5-HANDOFF.md`
+    (855082b, 88bd290, febfa04, cd3d5d5). The C clips were re-rendered on the closed tube; all four pass v4's
+    `check_frames.py` and `check_flicker.py` on every span v5 uses (`clips-checks.json`);
+  - added a twelfth question card for Rob (bf10cd0) and a summary in `docs/overview.md` (9fc0c37);
+  - restored the CRLF line endings that edits from both runs had stripped from this file and from two rows of
+    `decisions/decisions.csv` (23e5afb).
+  - made the growth BOM check pass again (fe9b805). The first attempt had put the option lines' part names in
+    `cad_part`, which `bom_check.py` matches against the growth cell's own model. They are now in each line's
+    notes.
+- **Checked:** `check_all.py` on fe9b805: 54 checks pass. Four fail, and each fails the same way on `claude/video-v3`:
+  - the growth assembly's step 3, where the DAQ screws hit the DAQ (re-run on the base, same three failures);
+  - three stale provenance manifests (`design/integrated/out`, `operations/out`, `proposal/strategy/out`).
+  The control tests were skipped, because the CAD venv has no pytest.
+- **Found:** all simulated on the coarse mesh, unmeasured
+  ([`simulation/coupled-cht/options/`](simulation/coupled-cht/options/README.md)):
+  - Spread across a 15 mm coupon: 1.9 K in C (737.7 C at a 750 C furnace), 12.1 K in today's cell and 33.6 K in B
+    (865.0 C with both heaters at 950 C).
+  - Windows: B's viewport glass scales to 14.1-15.4 MPa against 4-6 allowed, and its top PEEK connector reads
+    160-181 C. C's window flat peaks at 2.9 MPa against fused quartz's 7.
+  - C's 2 in. preheat tube holds the gas 3.5-4.2 s, so 850 and 950 C over-crack the feed (benzene 3.6 and 11 %).
+    C's useful preheat is off to 750 C.
+  - The heat-flow mesher found that C's square section, as drawn, left its corners open where it met the round
+    tube. The CAD now closes each end with a wall. params.yaml's 60 mm furnace "bore" was a stand-in that the
+    square section would not fit; the CAD's MTI cavity (85 x 70 mm) takes it.
+- **Decided (working):** C's tube gets flat end walls at the square section (a glassblower's transition replaces
+  them). The renders keep `c_loading` framed close on the transfer path, with the whole-module still played
+  before it in v5. Clips are committed beside the scripts (each under 1 MB) as well as uploaded unlisted.
+- **Unsure / blocked:**
+  - DEC-301 against DEC-340 is Rob's and Sterling's (POC-301's decision rule).
+  - The 2 in. module's heating cavity needs MTI's confirmation.
+  - The B and C mesh checks are packaged for ORC and not run.
+  - The draft to Rob is not sent (Sterling sends it).
+- **Next:** Sterling reviews PR 87 and the draft reply. v5 cuts the clips in where `V5-HANDOFF.md` says. An ORC
+  session runs `simulation/coupled-cht/options/orc/`. POC-301's stage C and POC-IS-01's stage T run in Rob's lab.
+- **Time:** agent about 2.5 h (first attempt) plus about 3 h (retry) on CAD, the heat-flow model, records, clips
+  and the hand-off; person hands-on 0 h.
+
+## 2026-12-15: v4 mechanical fixes, issue 84 child 2 (agent runs: first attempt and retry, [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629556688))
+
+- **Asked for:** the super-Claude hand-off on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84)
+  (child 2 of 3): act on Sterling's v4 video notes at 1:58 (quartz and cross supports), 2:15 (cooling water), 2:21
+  (gate-valve build order) and 4:26 (installation sites) for today's cold-wall cell; branch
+  `claude/v4-mechanical-fixes`, [PR 86](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/86) into
+  `claude/video-v3`. The first attempt ran out of its allowance at 22:10 UTC; the retry finished in the same job.
+- **Changed:** see [`design/v4-mechanical-fixes/README.md`](design/v4-mechanical-fixes/README.md) (index) and its
+  [`worklog.md`](design/v4-mechanical-fixes/worklog.md) (minute by minute). In short:
+  - supports: V-groove stands, an M8 jack-screw locator and a spring hold-down (`groups/frame.py`), checked by
+    `design/growth/analysis/supports.py` (degrees of freedom, roll and lift-off at every build step, Hertz contact on
+    the steel and the fused quartz, thermal growth, the quartz tube's 0.13 mm alignment budget);
+  - cooling: one continuous 1/4 in. copper coil, compression adapters, a Gems FS-380 flow switch on the heater
+    interlock (fault F22), hoses and a Laird NRC400 chiller on the floor (`groups/water.py`,
+    `design/growth/analysis/cooling.py`);
+  - build order: locator set before the gate valve, a valve rest while its claws go on, the hold-down after the tube
+    (`design/growth/build/`, its 19 step pictures re-rendered), and ping B's chamber clip re-rendered in that order;
+  - clips (unlisted): chamber `fE42N5_IY8g` (supersedes `AOsjXiKSUSM`), 1:58 `_LMD7ZcmKVo`, 2:15 `W5evawAcsYU`,
+    2:21 `Azjds4okdg4`, 4:26 `R8Ag-6mCAMs`, with `design/v4-mechanical-fixes/V5-HANDOFF.md`;
+  - sites: `design/lab-layout/site-requirements.md` and a Facilities cover note in `outreach/` (drafts, not sent);
+  - records: DEC-360 to DEC-364 (agent-proposed), RISK-320 to RISK-322, IF-13, BOM G50 to G51, G57, G57a, G60 to G60l.
+- **Found:**
+  - the round cradles held 4 of the cross's 6 degrees of freedom; with the 5 kg valve on, the roll moment is 13.5 N m
+    against 3.8 N m of friction (3.5 times over), which is Sterling's 2:21 note;
+  - the pumped exhaust bellows pulls 77 N and would lift the inlet stand off its V without the 200 N hold-down;
+  - the quartz never touches anything hard by design; on the coupling's steel bore edge it would see 10.8 MPa of
+    surface tension, 1.6 times Momentive's 6.8 MPa design stress, so the alignment budget matters;
+  - design cooling load 235 W at 950 C (the coupled model scaled), against the chiller's 400 W; the hand upper bound
+    (628 W) would exceed it, with POC-302 as the trigger;
+  - the chiller does not fit the lab plan's gap between the hood and the growth enclosure (816 mm against 913 mm).
+- **Decided (working):** the chamber clip's five longest camera moves are 2.5 times slower (a block in the clip script,
+  engine unchanged) because the first render failed v4's flicker check there; the three that still judder are a 0.6 s
+  dissolve in the cut clips and skipped in the v5 shot list, rather than a third 45-minute render; the 4:26 shot is
+  the lab plan with the items to confirm, then the open-item count.
+- **Checked:** `check_all.py` (vendor CAD on): 53 of 59 pass. The two failures from this branch are fixed: IF-09
+  no longer counts the floor chiller in the bench footprint, and the growth renders are re-rendered. The other four
+  fail on `claude/video-v3` too: step 3's DAQ screws against the T7's vendor model, and three manifests whose
+  sources changed before this branch.
+- **Unsure / blocked:** 15 McMaster lines have no part number (McMaster returned 403 to the runner and the lab Pi);
+  the O-ring stiffness behind the quartz tube's offset limit is an estimate (plus or minus 50 %); nothing is measured.
+- **Next:** Sterling: McMaster part numbers from a browser; send the Facilities checklist if he agrees; v5 re-cut
+  from `design/v4-mechanical-fixes/V5-HANDOFF.md`.
+- **Time:** agent about 5.5 h (first attempt 2.5 h, retry 3 h); person 0 h.
+
+## 2026-12-13: twin child 6 of 6, the autonomous lab against the conventional lab, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035378968))
+
+- **Asked for:** vcl-bot's hand-off on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), approved by Sterling: compare the autonomous lab
+  with the conventional lab (forests grown and tested a year, dataset quality over time, time to the optimum, cost by
+  category from child 3's API), with Doumont figures, a short README, a side-by-side campaign animation uploaded
+  unlisted, sentences for the proposal and a `twin/PORTING.md` section. Branch `claude/twin-compare`, draft
+  [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
+- **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
+  `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
+  80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
+  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `diag_sweeps.py` (with `out/twin/diag_sweeps/`), `tests/test_report.py`, the child 6 section of
+  `twin/PORTING.md`, and DEC-681 to DEC-689. Commits from dc0acde to fc584af and the work-log commit after it.
+- **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
+  - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
+    (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
+  - after a year the cell's model misses held-out furnace recipes by 51 %, the furnaces' by 155 to 179 %;
+  - on this truth the tallest forest needs water control but neither He nor a separate preheat
+    (`furnace_ceiling.py`). A furnace with a bubbler and sweeps gets within 5 % of the maximum in 14 of 16 seeds
+    (median day 588), the cell's optimizer in 6 of 16 (it levels off at 86 to 88 %). Child 5's initial grid on the
+    same engine shows the plateau is the policy's: log EI reaches 96 % in a year, with a 157 % model error;
+  - a stand-in bug: the sweeps took the schedule's four repeats after 11,708 runs and stopped growing forests
+    (fixed in fe67d06, arm rerun);
+  - the first video's counters showed forests of 50 µm or more beside coupons tested from 20 µm, so tested ran above
+    grown in year one. Re-cut and re-uploaded unlisted (youtu.be/GZnuMW4sE18); the first upload can't be deleted with
+    the upload token and is no longer linked;
+  - by hand, child 1's own summary (08cf708, a stub that indents half and picks each recipe at once) grows 742 times
+    and tests 371 a year; the stand-in grows about 506 times and tests 254, because the furnace waits while a person
+    plans each sweep, and child 4's policy on child 1's engine gives about the same (one format-test row: about 490
+    and 245 per operating year);
+  - on child 2's truth the stand-in's furnace finding doesn't hold: the furnace compared here (no He line) gets within
+    5 % of the tallest forest on none of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
+    bubbler a furnace reaches a median 85 %, with an He line 86 %; the rest is the separate preheat, which child
+    2's optimum sets 15 to 163 °C below the substrate;
+  - the integrated twin's first year (child 5's engine at db56787 with its pin, run here because its rows hadn't
+    landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
+    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest,
+    with the furnace's calendar-driven costs counted from its own ready day like the cell's (DEC-687; $274 before);
+  - like with like on the twin (DEC-688): run by the cell's sparse-GP policy, the hand-run lab tests all its forests
+    (386 a year) and its model misses by 70 % (coverage 89 %), against 528 % with child 4's sweeps and 64 % in the
+    cell; its best recipe reaches 25 % of the maximum. Child 1's hand-run facility accepts the whole recipe box, and
+    at 386 runs a year the policy never switches from qNIPV to EI, so both favor its map. Seeds 4, 6 and 13 failed
+    at a fit like the cell's seed 1;
+  - where the hours go in that year (child 1's facility states, `hours.png`): the cell grows forests 56 % of the
+    year, the hand-run furnace 10 %, and the furnace stands closed outside people's hours 62 %. The cell's largest
+    loss after its ready day is waiting for a person after a fault (887 h); child 1's furnace logs no faults;
+  - a what-if on that wait (`whatif_remote_reset.py`: child 1's `remote_reset` switched on as a case at run time,
+    the Sobol cell through child 5's bench, 12 seeds, paired with the comparison's Sobol rows; seed 0's baseline
+    rerun by the same path matches the CLI row exactly): an on-call person who resets faults remotely cuts the
+    wait from 906 to 583 h and adds 5.5 % to the tested forests (2 to 8 % by seed) for 25 more person hours a
+    year; the rest of the wait is faults a person must clear in the lab, and being on call isn't priced;
+  - child 4's own 140-run grid on child 2's truth (d42b1c6, 8 policies, 12 seeds) agrees with the twin's
+    like-with-like arm: its sweeps leave the worst map (ln H error 1.95, coverage 65 %), qNIPV alone among the
+    best (0.68, 84 %) with a lower recommended recipe than the sweeps;
+  - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
+    inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
+    never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
+    `Conventional._close_sweep` matches runs to its baseline exactly (81 sweeps, none adopted; the arm is left out).
+  - child 4's sweeps with that bug fixed (`diag_sweeps.py`: each planned run tagged with its sweep and level and
+    found by the tag, both sweep arms, 12 seeds; DEC-689): the cell with sweeps tests 1,743 forests, misses
+    held-out recipes by 1,381 % (coverage 22 %) and reaches 38 % of the maximum. The bug also hits the furnace:
+    fixed, its sweeps reach 37 % rather than 30 %, with about the same model error (530 %). The table keeps
+    child 4's code; the README gives the fixed figure beside each 30 %;
+  - why seed 1 fails (`twin/report/diag_sparse.py`, under child 5's pin): the first fit, on 7 recipes, sets
+    lengthscales below 1e-4 for T_s, x_C2H4 and f_He and 141 for Fe, so each run's three Fe stripes act as one
+    inducing point. Child 5's jitter retry (in `twin/bench.py`, for campaign-engine rows only) gets the row through
+    the year, but refits start from the last fit, nine inputs keep those lengthscales through all 11 fits, and the
+    best recipe stays the one from day 70 (34 % of the maximum, against a median 65 %). Seeds 0 and 2 don't fail
+    and their lengthscales move, but in seed 0 water's stays at 100 to 200 from the third fit on;
+- **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
+  is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
+  table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-689 (DEC-685: in child 5's
+  decade grid the sparse-GP qNIPV-then-EI arm takes the autonomous lab's column, since the exact-GP arm runs on ORC
+  for one year only).
+- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681), and which truth holds for the preheat; child 3's 510 tested a year by hand comes from
+  child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
+  about 245, close to the 254 here); child 5's own twin-engine rows haven't landed and the ORC grid hasn't run, so every number is preliminary, and
+  the twin covers one year only; the sweep
+  class breaks ties toward the lowest level. `check_all.py` (03:30 UTC): 49 pass and 3 fail, stale manifests in
+  `design/integrated/out`, `operations/out` and `proposal/strategy/out`, the same 3 as on `claude/video-v3` at
+  64f055d; none is in this branch's files.
+- **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
+  and drop this run's twin rows; child 4 to match a sweep's runs by what it asked for (as `diag_sweeps.py` does with a
+  tag), child 5 or PR 70 to add jitter to the sparse GP's inducing points; operations to weigh a person on call for
+  remote resets (about 5 % more tested forests in the what-if, against an on-call cost the twin doesn't price); ask
+  Rob whether the group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
+- **Time:** agent about 5 h, 22:38 to about 03:40 UTC. Runner CPU: about 5 CPU-hours of stand-in campaigns, 2.5 of
+  twin-engine rows, 1 of furnace ceilings and 1 of diagnostics and what-ifs. Person hands-on 0 h.
+
+## 2026-12-12: Narrated status video for Rob and Brian, issue 63 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48923131999))
+
+- **Asked for:** [issue 63](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/63): a narrated video (Kokoro, voice `af_heart`) of where the instrument
+  stands, for Rob Davis and Brian Jensen, 4 to 6 minutes, with every claim on screen as a real render, plot or clip
+  from the repo, ending on the decisions only they can make; uploaded unlisted with chapters; the scripts in
+  `media/narrated/2026-12-12/`; a PR; and Sterling's Outlook email draft.
+- **Changed:** `media/narrated/2026-12-12/`: script, narration, Whisper check, charts, builder, 1080p re-film driver,
+  sources table, upload script, README and chapters. Also `outreach/2026-12-12-narrated-status-rob-brian.txt`
+  ([PR 65](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/65)). No MP4 or audio is committed.
+- **Found:**
+  - First cut [7Iej98dSxaM](https://www.youtube.com/watch?v=7Iej98dSxaM) (6:07, unlisted) went up at 03:52 UTC.
+    The revised cut [kiKcnP2ZDz8](https://www.youtube.com/watch?v=kiKcnP2ZDz8) (6:00, unlisted, the issue's exact
+    title) went up at 05:03 UTC.
+  - The first cut's preheat sentence compared two different numbers: the time near the set point at the top flow
+    (0.5 to 0.7 s) and the time in the whole heated zone at today's flow (1.6 s). The revised cut keeps them apart
+    (PR 42's `simulation/cfd/README.md`).
+  - Whisper round trip on the first narration: four phrases were misheard ("mass during" as "mastering", "at-line"
+    as "outline", "bought" as "bot") or dropped ("chemistry"). They were reworded. In the revised narration only
+    spelling differs (34 of 920 words: numbers and hyphens).
+  - Re-filming PR 46's assembly at 1080p with no text on the frame (steps A8 and A15, and part B) met issue 41's
+    visibility targets in every move: 15 of 15, 15 of 15 and 10 of 10. Part C can't be filmed alone, because the
+    script returns after part A when part B isn't playing, so it wasn't used. The stills the script writes
+    (`still_cell.png` and others) keep their overlays even with the frame text off, so the video uses frames from
+    the clean MP4 instead.
+- **Decided (working):**
+  - Narration at speed 1.08 keeps the length near 6 minutes.
+  - PRs 42 and 46 aren't merged, so their visuals come from their branches at pinned commits. `SOURCES.md` gives
+    each shot's commit and its on-screen tag.
+  - The robot's sample path is split between scenes 1 and 7 so no footage repeats.
+- **Unsure / blocked:**
+  - PRs 42 and 46 are still open. If either changes, the numbers in scenes 9 to 12 and the footage in scenes 1, 3,
+    4 and 7 may need a re-check.
+  - The first cut's title ends in "(first cut)", and it still has the preheat sentence fixed above. The upload token
+    can't edit or delete videos, so Sterling may want to remove it in Studio.
+  - The upload token can't add to the "design progression" playlist either; Sterling can add the video by hand.
+  - The ORC MLIP production round was queued at 03:14 UTC (PR 42's thread). The video says only that the
+    jobs were queued.
+  - The email draft is about 180 words, over cringe-filter's 170-word email budget.
+- **Next:** Sterling watches the revised cut, sends the email from `outreach/`, and adds the video to the playlist if
+  he wants it there.
+- **Time:** agent about 2 h (reading 0.2, script and narration 0.5, charts and builder 0.6, 1080p re-film 0.5,
+  mostly waiting on renders, checks and uploads 0.2); person hands-on 0.
+
+## 2026-12-12: twin child 2, the truth models, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035372922))
+
+- **Asked for:** the twin's truth models (super-Claude hand-off on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), approved by Sterling):
+  - growth and property truths with hidden effects, calibrated on Run 10's datasets;
+  - the coupled heat-flow hook, heteroscedastic noise per output and fidelity;
+  - an oracle with the hidden-truth check, figures against the literature, tests and porting notes.
+  - Draft [PR 76](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/76) into `claude/video-v3`.
+- **Changed (on `claude/twin-truth`; 3354452, b63dcd2, d3d8537 and 04f09cc):**
+  - the truth: `twin/truth.py` (the INTERFACES v0.2 truth call), `truth_growth.py`, `truth_mech.py`, `physics.py` and `noise.py`;
+  - the fits and outputs: `calibrate_truth.py`, `oracle.py`, `calibration_report.py` and `truth_figures.py`;
+  - `twin/tests/test_truth.py`, `twin/TRUTH.md` and the truth section of `twin/PORTING.md`;
+  - `twin/data/` (calibrated constants, plus copies of 34 Run 10 files with their sha256) and `twin/out/truth/` (figures, report, oracle, manifest);
+  - DEC-651 to DEC-654.
+- **Found:**
+  - **Growth fit:** reduced chi-square 2.0 over 560 residuals from 27 datasets.
+    - In-situ curves fit to log RMSE 0.07 to 0.28, and BYU's heights to 0.51.
+    - Terminal heights in Meshot 2009 and Plata 2009 scatter about 2x.
+    - Density falls 1.7x from 3 to 20 min, against 2.9x to 5.1x in Li 2016.
+    - Two constants sit at their bounds (p_sat, p_c).
+  - **Property fit:** moduli from 1.9 to 895 MPa are matched within a factor of 2.1.
+  - **Run-to-run scatter:** sized to Oliver 2013 (15 % height CV, 23 % density CV).
+  - **True height maximum:** 10.8 +/- 0.6 mm over 16 seeds, at the hot, carbon-rich, fast-flow corner. That is 3x Meshot 2009's tallest forest, so it is an extrapolation. The campaign run's virtual lab puts its 2.5 mm maximum at the same corner.
+  - **Screen check:** the kinetic model at an expert's starting constants ranks recipes at Spearman 0.74 against the truth.
+  - **The modulus field:** the punch's column-equivalent reading grows with forest height, so `E_MPa` reports the axial modulus inverted with run 6's layer model (DEC-652).
+  - **Engines:** the truth runs inside child 1's engine (one year of `run_one` with `truth=Truth(1)` in 12 s; no warnings). Child 4's `policies.py` and `surrogates.py` pass the static hidden-truth scan.
+- **Decided (working):**
+  - The oracle file lives in `twin/out/truth/oracle.json`, so one manifest covers every truth output.
+  - `twin/PORTING.md` carries child 1's header plus this section only.
+  - Decision ids 651 to 654 were chosen to avoid child 3's 631 to 637.
+- **Unsure / blocked:**
+  - The `perf` objective is a placeholder for Rob (DEC-653).
+  - The cell has no data of its own yet.
+  - The cyclic forms, the camera's edge effect, the shear-ratio error and the tar fault size are assumed.
+  - Child 1's `twin/__init__.py` and child 4's policies are not on this branch, so 2 tests skip until they merge.
+- **Next:** merge with the siblings in `claude/video-v3`; run the 2 skipped tests; Rob picks the performance target; replace the carried-over cell constants once the cell grows its first forests.
+- **Time:** agent 1.1 h on modules, calibration, oracle, tests, figures and records; person hands-on 0 h.
+
+## 2026-12-12: Twin child 1 of 6, the facility and discrete-event engine, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035371921))
+
+- **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72) (a hand-off from
+  the super-Claude workflow, approved by Sterling). The brief:
+  - `twin/INTERFACES.md`, which the five sibling runs pin to;
+  - a discrete-event CNT lab (`twin/facility.py`, `twin/campaign.py`) with stations, the robot, BYU's staffed
+    calendar, faults and maintenance, a ready day between days 60 and 100, decision windows and per-event
+    consumption records;
+  - a smoke test, a throughput report with a figure, and a `twin/PORTING.md` section.
+- **Changed:** branch `claude/twin-facility`, draft PR 75 into `claude/video-v3`. All in `twin/`:
+  - `INTERFACES.md` v0.2: recipe space, truth and policy calls, fidelities, events, ledger keys, seed record;
+  - `facility.py`, `campaign.py`, `calendar.py`, `stubs.py`, `records.py`, `throughput.py`;
+  - `battery.py`, `figures/make_figures.py` and `tests/test_smoke.py` (6 tests);
+  - `FACILITY.md`, the `PORTING.md` section, and the results in `out/` and `figures/out/`, each with a
+    `MANIFEST.json`.
+  - Every row was rerun from one clean commit, 6b2c45d. The last push is 9565100.
+- **Found:**
+  - **Throughput.** One unattended cell tests about 5,440 forests per operating year (16 seeds, P5 to P95 5,000 to
+    5,710). From day 0 that is 4,262 by year 1, 9,657 by year 2, 25,972 by year 5 and 53,336 by year 10.
+  - **Conventional lab:** 368 tested a year, with child 3's `CONV` values (3 runs a workday, half the forests
+    tested). That makes the cell about 15 times the conventional lab.
+  - **Bottleneck.** The growth cell is busy 74 %, the indenter 16 % and the robot 8 %. Faults waiting for a person
+    cost about 1,100 h a year, the largest loss.
+  - **Agreement with the operations model** (PR 70's `operations/out/summary.json`), twin against ops:
+    - its own case: 5,773 against 5,661;
+    - 24-pocket hotel: 4,412 against 4,576;
+    - weeknights only: 3,513 against 3,685;
+    - staffed hours only: 1,389 against 1,434;
+    - the cell-hour budget also agrees.
+  - **Two cells** need about 144 pockets: with 72 they empty the hotel on weekends and test 10,086 a year; with 144
+    they test 11,039.
+  - **In-line film measurement** costs the cell about 1.6 min a run, about 2 %.
+  - **The approved envelope:** a policy that ignores it falls to about 1,000 a year.
+  - **Gas follows the recipes.** The operations model's hydrogen is the midpoint of a base and a high estimate, so
+    it is about 3 times the twin's for the same recipe.
+  - **Charging never holds the robot up:** the MiR250's lowest charge over a year of its events is 86 % with two
+    cells.
+  - **Reproducible.** The clean rerun matched 204 of 208 earlier rows bit for bit; the other 4 differ only in the year
+    one part is booked. Three `PYTHONHASHSEED` values agree.
+  - **Bugs found and fixed:**
+    - a starved cell waited on a stale event;
+    - forests waiting for the indenter held hotel pockets;
+    - on the evaporator route, cells ignored coated coupons whenever no uncoated request was queued, and batches
+      were about 2 coupons, each with a witness.
+- **Decided (working):**
+  - The conventional lab takes child 3's `CONV` mid values, so the twin has one conventional lab.
+  - The evaporator coats full batches of 7 when the coated stock falls to 2 a cell.
+  - A grow-only request maps between `insitu` and `final`.
+  - `twin/seeding.py` and `twin/requirements.txt` are left to child 5.
+  - No `decisions.csv` rows: these are modeling choices, not instrument decisions.
+- **Unsure / blocked:**
+  - The stub truth's cyclic retention is a placeholder until child 2.
+  - The conventional furnace timing, the weekly indenter session, the 6 min cyclic block, the SEM's 10 min and the
+    `envelope` case's limits are assumptions.
+  - After merging `claude/video-v3`, `check_all.py` fails 11 checks: the trace check and 10 stale manifests outside
+    `twin/`. They are the same 11 that fail on `claude/video-v3` at bbc5de9, so none come from this work. The four
+    `twin/` manifests pass.
+- **Next:**
+  - Rerun the grid with child 2's truth and child 4's policies.
+  - Child 3 regenerates its fixtures from this branch.
+  - Measure coupon films between runs or once a lot.
+  - Optionally, keep asking for in-envelope work while requests wait for a sign-off.
+- **Time:** agent about 1.4 h, 22:38 to 00:00 UTC (reading 0.3, interfaces 0.2, engine and tests 0.5, runs,
+  figures and checks 0.4, docs and provenance 0.2); person hands-on 0.
+
+## 2026-12-12: twin child 3, supply and economics with costs by category, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035374162))
+
+- **Asked for:** [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), twin child 3 of 6, handed off by an approved super-Claude run. Port byu-vcl's
+  `vertical-lab/twin/supply.py` and `econ.py` (round 6) for the CNT lab as `twin/supply.py` and `twin/econ.py`, with
+  every price in `twin/prices.csv` (source URL, UTC read time, estimate flag). Keep four categories apart
+  (consumables, running costs, labor, capital), per year and per tested forest. Also: substrates bought against made,
+  a reorder point for every stocked item, byu-vcl's used-equipment rule, cost per forest and per dataset, a figure by
+  year (autonomous against conventional), an API for children 4 and 6, and a `twin/PORTING.md` section. Branch
+  `claude/twin-econ` off `claude/video-v3`, [PR 74](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/74).
+- **Changed** (commits bec1b54, 839fc36, 7a967d0, 04ccab3, c6260c5, 8c23c72, c3bf590, cb826ca and 604db1a, with merges of the base):
+  - `twin/supply.py`: byu-vcl's market (drift, volatility and shocks; helium shocks matched to USGS), office delay,
+    reorder rule and used-equipment rule, for gases, wafers, evaporator charges, liners and crystals, carriers and
+    indenter tips.
+  - `twin/econ.py`: the four categories per year and per tested forest; labor by role and task; parts per maintenance
+    task and failure mode from `operations/`; capital from `bom/bom.csv`; F&A reported apart. It reads child 1's
+    INTERFACES v0.2 ledger windows and per-event records, and has `run_cost` (the facility's fidelity names) and `cell_minute_cost` for child 4.
+  - `twin/econ_campaign.py`: runs child 1's engine over seeds and years and costs each year.
+  - `twin/econ_figures.py`: the two figures, and the helpers child 6 can use.
+  - `twin/prices.csv` (54 prices, 26 estimates), `twin/ECON.md`, a `twin/PORTING.md` section, `twin/tests/test_econ.py`
+    (28 pass, 1 skipped until child 1's engine is on this branch) and three fixtures from child 1's engine at 9b86364.
+  - `twin/econ_out/`: `costs.md`, `facility_cost_by_year.md` and `.csv`, both figures, `reorder_points.csv`,
+    `used_trade.csv`, the campaign's runs and `MANIFEST.json`.
+  - Decisions DEC-631 to DEC-637 (agent-proposed).
+  - `twin/tests/make_fixtures.py`, which rebuilds the fixtures (from child 1's `08cf708`, unchanged in content), and
+    `outreach/twin/rate-requests-2026-12-12.md`: drafts, not sent, asking for BYU's cleanroom evaporator rate, a shared
+    nanoindenter's rate and a robot service plan.
+- **Found:**
+  - A steady year (the operations model's): $31 a tested forest ($21 to $43) in the autonomous lab with cleanroom
+    coupons, $29 ($21 to $39) with the in-cell evaporator, and $250 ($188 to $357) by hand. Labor is $161 of the $250
+    by hand; capital is $10 of the $31.
+  - Child 1's engine at 2efb9c4, and again at 6b2c45d with the same results, 16 seeds over 10 years: $35, $31, $31 and $31 a tested forest in years 1, 2, 5 and 10
+    in the autonomous lab, and $213, $201, $206 and $204 by hand. Over ten years that is $31.07 against $204.98: 11
+    times as many forests for 1.7 times the cost.
+  - The per-event records and the ledger windows give the same year within 0.01 %.
+  - Making substrates beats buying them: $8.18 a coupon from the cleanroom and $5.84 from the in-cell evaporator, with
+    labor and capital, against $10.50 bought coated.
+  - With DEC-201's one 15 mm format (21 coupons a wafer), cleanroom coupons cost $4.67 each with labor, less than
+    the evaporator's $5.84, so the format decides which made route is cheaper (bears on DEC-202).
+  - Used equipment: 20 of 34 lines pass byu-vcl's rule, with an expected saving of $41,303.
+  - BYU publishes no rate for its cleanroom's evaporator or a shared nanoindenter; both now come from the University of
+    Utah's published rate sheets ($78 and $50 an hour on campus), replacing unsourced $55 and $25. They are the largest
+    price in the autonomous lab's cost per tested forest and the third-largest number by hand (`econ.sensitivity`).
+  - Reorder points: over 16 seeds and 5 years, no day short in either lab.
+  - BYU's federal rate agreement gives a staff fringe of 48.5 %; byu-vcl had assumed 35 %.
+  - A first pass counted filters, gaskets, rings and calibrations twice (about $4,500 a year); fixed (DEC-632).
+- **Decided (working):**
+  - When the engine gives no hours by role and task, they are fit from the ledger's marginals; the fit is within 1 %
+    of the event record.
+  - Years 3 to 5 and 6 to 10 are even shares of the engine's 2-to-5- and 5-to-10-year windows.
+  - The figure shows the cleanroom-coupon arm against the conventional lab; the in-cell evaporator variant (within
+    0.4 % over ten years) is in its footnote and the table.
+- **Unsure / blocked:**
+  - 26 of the 54 prices are estimates, and four of those have no source at all: the conventional lab's hood share,
+    O-rings and maintenance, and software.
+  - Gas cylinder sizes are stand-ins, from other universities' published contract prices.
+  - Child 1's per-event records count `tested` once per core-facility session; a `tested_n` field is asked for.
+  - Is it intended that the conventional case waits for the ready day? Asked of child 1.
+  - `check_all.py`: the same 11 failures as on the base branch, none from this work: the trace check and 10 stale CAD
+    and proposal manifests. The new `twin/econ_out` manifest passes.
+- **Next:** child 4 calls `run_cost`, and child 6 uses `cost_by_year` and the figure helpers. When child 1's engine
+  changes, rerun the campaign (`python -m twin.econ_campaign --engine <checkout> --seeds 16 --years 10`).
+- **Time:** agent about 1.5 h of work (22:38 to 00:05 UTC), then hourly checks of PR 70 and the siblings to 03:55 UTC
+  (four merges of the base, the fixtures rebuilt), on porting, sourcing prices, the campaign (9 minutes of CPU),
+  figures and the records; person hands-on 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved
@@ -74,6 +779,95 @@ release notes).
   - **Growth files:** main's are kept where the rebuild changed only the caption's commit.
   - **`design/integrated/out`:** stale, as on main; its video waits for PR 46.
 - **Time:** agent about 2.2 h; person 0 h.
+
+## 2026-12-11: assembly animation re-filmed so every step is visible, issue 41 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48713483915))
+
+- **Asked for:** Sterling's issue 41: re-render the animated assembly so every step is visible. Plan the camera
+  per step from visibility (depth-buffer scoring of candidate views, eased camera paths, zoom in on small parts
+  and fasteners, then pull back), use transparency deliberately (occluders at 10 to 30 % or ghosted, fitted
+  parts muted, the active part and its mates in full color, section cuts where the action is inside, a
+  legend), measure every frame (at least 70 % of the part and 90 % of its mating features visible while the
+  joint is made), keep text readable, add establishing shots, keep the robot path stopping before the IF-17
+  clash, write the rules into the cad-and-visualization skill, render with reconstructions only, upload
+  unlisted and list the video ID for the playlist.
+- **State:** done; the filming rules and the targets' application are agent-proposed (DEC-999) and wait for
+  Sterling. Commits d0ceed1 (visibility engine), 2784e5e and 3a5ef69 (planned shots, ghosting, section cuts,
+  per-frame metric, skill rules), f6ccd33 (each part's final approach framed), 7cad4e3 (robot path in planned
+  segments, DEC-999), 0beb960 (pinned stills, links), 4a87ace (outputs), and the records' commit.
+- **How each step is filmed:** `design/integrated/visibility.py` (new) scores 37 to 49 candidate views per
+  shot with a depth-only pass at twice the movie's field of view (the frame edge and the text boxes count as
+  hiding); `animate_assembly.py` plans a view per step and a close view for each fastener or small part,
+  checks it with its ghosts and cuts applied, and replans from the next best if it falls short. Transparency
+  language: fitting now (full color, orange outline), what it fits to (full color), already fitted (muted),
+  see-through (15 %, gray edges: anything in front, walls, enclosures, qty-0 options), section cut (red
+  outline). The robot path is filmed in segments: close at each station, a follow view while driving, with the
+  closed pod and the arm's links see-through where they hide the gripper and carrier.
+- **Result (full render at 7cad4e3, 4757 s, 7123 frames):** 126 of 127 moves meet both targets in every joint
+  frame; 1 is below target with a reason: A3 B106, the E5CC's mounting adapter, whose inner faces (about 30 %
+  of its surface) lie against the controller's body once it slides on, so it stays at 68 % while its joint stays
+  at 100 %. Over all 1600 joint frames the part is on target in 1593 (the other 7 are B106; median 100 %) and
+  the mates in all 1332 frames that have mates (lowest 91 %). Robot path (no joint): gripper and carrier at
+  74 % or more in all 329 frames, median 100 % (0 % at the lowest before the path was filmed in segments).
+  Table: `design/integrated/out/visibility.md`; every frame: `visibility_frames.csv`; planned shots:
+  `camera_plan.json`. The motion check is unchanged: the path stops before the IF-17 clash (frame 970).
+- **Video:** [UNrAEQ3AlH4](https://www.youtube.com/watch?v=UNrAEQ3AlH4) (unlisted, 4 min 57 s), uploaded from
+  the committed MP4 (the render re-encoded at CRF 25, 21.7 MB; the render's own file is 90 MB); GIF under
+  5 MB. Stills: `still_section.png` (step 8, the cross cut open as the stage rises in), `still_ghost.png`
+  (step 15, G12 behind the see-through exhaust cross) and a new `still_cell.png` (the robot arriving at the
+  growth module, carrier in hand; the overview's caption follows it).
+- **Also fixed:** the money box's id column no longer overlaps its text (noted in the PR 40 entry); tags sit
+  above the part and its joint; the module total moves above the key when they would overlap.
+- **Open:**
+  - Sterling adds the new video to "Autonomous CNT growth instrument: design progression" (overview
+    question 89, updated); the upload token can't edit playlists.
+  - DEC-999 (how the animation films each step) is proposed (DEC-986 on PR 46, renumbered to DEC-999 at
+    the 2026-12-18 integration, since main's Lesker VacuCAD decision holds DEC-986).
+
+## 2026-12-11: integration pass of the simulation wave, runs 1 to 10, PR 42 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48764330663))
+
+- **Asked for:** Sterling's "Integration pass for the simulation wave (runs 1 to 10)" comment on PR 42: finish run 10's
+  loose ends, cross-validate the analyses against each other and against run 10's data, fold the results into the
+  records (requirements, overview section 7a above all the preheat residence, interfaces, risks, decisions as
+  proposed, an "Analyses" section with one figure per analysis), test Edison once, a results reel (unlisted), and the
+  PR description with a summary table and merge readiness. Leave `simulation/mlip/` (run 11) alone.
+- **Changed:** `requirements/` (notes on 21 requirements, new REQ-314, REQ-407, REQ-951; 11 new risks including
+  RISK-315, 6 updated; SQ-01, SQ-07, SQ-31), `decisions/decisions.csv` (18 proposed rows), `docs/interfaces.md`
+  (IF-07, 08, 11, 12, 13, 14, 20), `docs/overview.md` (section 3a, 7a item 1 bounded and items 8 to 17, questions 91
+  to 98, links re-pointed), `simulation/plan.md`, `simulation/orc/HANDOFF-orc.md`, `simulation/worklog.md` (the ten
+  runs' entries merged), `facility/requirements.md`, POC-301's predictions, four vendor drafts (nothing sent), and
+  `simulation/integration/` (hand-off status, the Edison test, two cross-check reports, the reel), `simulation/WAVE.md`
+  (status line), `design/growth/README.md` (runs a day), and the cad-and-visualization skill's install line (python-fcl).
+  Run 10's loose ends in `simulation/validation-data/`: the three thermal sets re-read in full, the five held-back
+  sets' references checked (4 fixes), a fifth blind re-check (83 rows; 3 wrong values fixed, among them the Bedewy
+  2011 digitizer, which had read the fit line instead of the markers).
+- **Found:**
+  - The preheat residence (overview 7a item 1) is bounded: 0.90 s mean and 0.66 s within 25 K of the set point at
+    1200 sccm (CFD), and the chemistry needs a treatment, not 1 s (768 to 809 C reproduces BYU's 750 C hot-wall
+    treatment). BYU's current recipe (649 sccm) already gets 1.63 s; which recipe REQ-311 reproduces is Rob's call
+    before the proposed restatement (DEC-330).
+  - The cross-checks moved design numbers: REQ-310's cycle is 51.8 to 71.4 min (run 5's stage cools three times too
+    fast), the stage needs about 208 W and 16.5 A for a 750 C substrate once its convective loss is counted, the
+    stage's thermal growth (7.7 to 8.8 um during a growth) means reading the height against the coupon, the chiller
+    needs about 250 W, and REQ-404's 10 ug has a margin of only 1.6 to 3.5 on a 300 um BYU forest (4 to 9 kg/m3).
+  - A check of the two summary tables against the runs' files: DEC-957 had the unbraced bench's 0.27 um for the
+    braced bench (0.58 um, which misses REQ-405's 0.5 um on an upper floor); fixed, with run 8's interval and four
+    wordings. The "about 41 runs a day" of sizing S8 is 20 to 28 with the REQ-310 cross-check.
+  - Edison refuses the repository's key exactly as it refuses a made-up key (403), so the key is not accepted.
+  - `check_all.py`: 60 of 60 pass, 0 skipped, with the CadQuery environment (Python 3.12, CadQuery 2.8.0), and
+    60 of 60 again on the state with `main` merged in (9f219d9); the robotics checks failed with "No FCL Available"
+    until python-fcl was installed. `check_datasets.py`: 92 of 92.
+- **Decided (working):** results that miss a requirement are `not verified` with a note, never `fail`; run 7's
+  DEC-410 and 411 became DEC-411 and 412; the reel's MP4 stays out of git (the script remakes it); `main` merged into the branch
+  (PR 47 landed during the pass), keeping both sides of two append-only conflicts, and the wave's branch-circuit
+  decision renumbered from DEC-986 (taken by PR 47) to DEC-987 (and to DEC-998 at the 2026-12-18 integration, since main's SS-400-3 decision holds DEC-987).
+- **Unsure / blocked:** none of the 18 decisions is accepted; the design-file hand-offs (bench members, BOM lines,
+  the envelope's cell volume, POC plans beyond POC-301) are left for each subsystem's next round; the runs' own
+  results that the cross-checks say should move stay until their owners rerun them; the reel is not in the playlist
+  (the token cannot edit playlists).
+- **Next:** Rob's answers on the recipe (REQ-302, REQ-311), REQ-404's basis and the 7a items; Sterling's on the pick
+  temperature, the playlist, the Edison key, the vendor drafts and the ORC rounds; run 11's results.
+- **Time:** agent about 3.5 h of the 6 h plan (10:31 to about 14:05 UTC), with three helper agents (run 10's checker
+  used three forks of itself) and a final table checker; person hands-on 0 h.
 
 ## 2026-12-11: main merged into issue 48's branch, SS-400-3 at the tight gates, PR 57 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48873545390))
 
@@ -231,6 +1025,7 @@ release notes).
 - **For Sterling:** open any eBay listing by hand before relying on it; the seller questions in the report; whether
   BYU purchasing and the MRI budget allow used items; whether MiR or Enabled Robotics will commission a customer's
   UR arm on a new MiR250.
+
 ## 2026-12-11: TraceParts vendor CAD signed in, SS-400-3 compared at the tight gates, issue 50 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48812118006))
 
 - **Asked for:** [issue 50](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/50): download vendor CAD

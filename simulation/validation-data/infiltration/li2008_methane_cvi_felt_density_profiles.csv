@@ -1,0 +1,43 @@
+# dataset: li2008_methane_cvi_felt_density_profiles
+# title: Measured bulk density across a carbon-fiber felt (initial fiber volume fraction 0.071) in four layers after 30 h and 90 h of methane CVI at 1368 K, experimental points (classical CVI benchmark with a spatial profile)
+# serves: Run 7 (carbon infiltration: classical CVI case to check whether the solver reproduces a measured density distribution, here denser in the middle than at the edges after 30 h and nearly flat after 90 h; companion to li2008_methane_cvi_felt_density_vs_time.csv, which gives the whole-felt density against time for the same felt)
+# source: A. Li, K. Norinaga, W. Zhang, O. Deutschmann, "Modeling and simulation of materials synthesis: Chemical vapor deposition and infiltration of pyrolytic carbon", Composites Science and Technology 68, 1097-1104 (2008)
+# doi: 10.1016/j.compscitech.2007.07.007
+# location: Fig. 7 (left column, "Experimental results of the carbon felt (Vf = 0.071)"), p. 1102; CVI conditions p. 1099 (sec. 2.1.3)
+# access: oa (authors' copy, publisher layout, formerly on the KIT ITCP Deutschmann group website, Internet Archive snapshot 2016-08-09)
+# extraction: vector-extracted (PyMuPDF drawing paths: open squares, circles, triangles and diamonds; per panel, x calibrated on 5 tick marks -20 to 20 mm, max residual 0.06 mm; y on the frame bottom and 2 tick marks 0.75/0.85/0.95 g/cm3 (30 h, max residual 0.0004) and on the frame bottom and 3 tick marks 1.72-1.84 g/cm3 (90 h, max residual below 0.0001); legend markers excluded; script digitize_li2008_fig7.py)
+# uncertainty: marker centers to about +/-0.1 mm in depth and +/-0.003 g/cm3 (30 h panel, where the 0.75 calibration point is the frame bottom) or +/-0.002 g/cm3 (90 h panel); the source shows no error bars and gives no experimental uncertainty or piece sizes
+# verified: Run 10 (infiltration helper 2), 2026-12-11: all 28 points checked by eye against the page rendered at 300 dpi; agent check: the mean of the twelve 30 h pieces is 0.887 g/cm3 and of the sixteen 90 h pieces 1.770 g/cm3, 2.3 % and 0.8 % below the whole-felt densities that Fig. 4 shows at 30 h and 90 h (0.907 and 1.784 g/cm3)
+# conditions: carbon-fiber felt, initial fiber volume fraction 0.071; isothermal, isobaric CVI at 1368 K (1095 C) with methane at 22.5 kPa at the inlet, inlet flow velocity 0.45 m/s (p. 1099); the felt was cut into four layers from bottom (layer 1) to top (layer 4) (Fig. 7 caption) and each layer into pieces along the axis the figure labels "Depth [mm]" (-20 to 20 mm)
+# notes: The 30 h panel has no layer 2 points (no circles among its drawing paths), so that time has 12 points and 90 h has 16. The smooth curves drawn through the experimental points and the computed panels (right column) are not extracted. Agent inference: the pieces are about 10 mm wide and centered at -15, -5, 5 and 15 mm (the extracted depths fall within 0.2 mm of these), so the felt is about 40 mm across. Agent-derived: at 30 h the middle pieces (|depth| 5 mm) are 0.09 to 0.12 g/cm3 denser than the edge pieces (|depth| 15 mm) in every layer, the center-to-boundary densification the paper describes on p. 1101 ("the densification from the center to the boundary was achieved"); at 90 h all pieces lie within 1.736-1.804 g/cm3.
+# use: Run 7: a spatial check of the CVI solver on a classical case (methane, mm-scale pores): run the felt with the Li2008 kinetics and compare the 30 h dome and the flat 90 h profile. The pore scale (felt, tens of um) and chemistry (methane, about 100 h) differ from ethylene CVI of a CNT forest (nm-scale pores, minutes), so it tests the solver's coupling of gas-phase chemistry, hydrogen inhibition and diffusion, not CNT-forest parameters.
+# units: time=h; layer=-; depth=mm; bulk_density=g/cm3
+time,layer,depth,bulk_density
+30,1,-15.1,0.762
+30,1,-5.1,0.919
+30,1,4.9,0.906
+30,1,14.9,0.815
+30,3,-15.1,0.816
+30,3,-5.0,0.934
+30,3,4.9,0.935
+30,3,15.0,0.816
+30,4,-15.1,0.858
+30,4,-5.0,0.972
+30,4,4.9,0.987
+30,4,15.0,0.918
+90,1,-15.0,1.754
+90,1,-5.1,1.788
+90,1,4.9,1.776
+90,1,14.8,1.748
+90,2,-15.0,1.774
+90,2,-5.1,1.778
+90,2,4.9,1.778
+90,2,14.8,1.772
+90,3,-14.9,1.797
+90,3,-5.0,1.764
+90,3,5.0,1.770
+90,3,14.9,1.804
+90,4,-14.9,1.763
+90,4,-5.0,1.740
+90,4,5.0,1.736
+90,4,14.9,1.779

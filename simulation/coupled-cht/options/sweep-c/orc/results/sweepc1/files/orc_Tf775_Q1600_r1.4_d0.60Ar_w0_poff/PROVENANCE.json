@@ -1,0 +1,1184 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "sweepc1",
+ "job": "sweepc",
+ "run": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff",
+ "state": "finished",
+ "written_utc": "2026-12-18T04:58:42Z",
+ "commit": "357af4a6193476b40d90da72217776e742ec1408",
+ "env_lock_sha256": [
+  "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16502974_233",
+   "start_utc": "2026-12-18T04:46:34Z",
+   "job": "sweepc",
+   "campaign": "sweepc1",
+   "slurm": {
+    "job_id": "16502974",
+    "array_job_id": "16502530",
+    "array_task_id": "233",
+    "job_name": "sweepC-grid",
+    "partition": "m9",
+    "qos": "normal",
+    "cluster": "fsl",
+    "nodelist": "m9-15-2"
+   },
+   "node": {
+    "node": "m9-15-2",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+    "cores": 28,
+    "mem_gb": 125.7,
+    "gpus": [
+     "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+    ],
+    "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+    "gres": "(null)"
+   },
+   "commit": "357af4a6193476b40d90da72217776e742ec1408",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-18T04:46:35Z",
+     "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/sweep-c/run3d.py ~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/orc/specs/grid_3d.jsonl --row 233"
+    }
+   ],
+   "submit_command": null,
+   "settings": {
+    "OMP_NUM_THREADS": "1",
+    "CAMPAIGN": "sweepc1",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURM_MEM_PER_NODE": "24576"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-123c55d2284e.txt",
+    "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16502974_233.sh",
+    "bytes": 2686,
+    "sha256": "1bfe2424b45078c4b1c530632893da7c88ee52353e40cf6ed06c54877c75ee2a"
+   },
+   "end_utc": "2026-12-18T04:58:37Z",
+   "elapsed_s": 722.7,
+   "exit_code": 0,
+   "state": "finished",
+   "dropped": [
+    "time folder 1500: intermediate field, superseded by 3000",
+    "time folder 2000: intermediate field, superseded by 3000",
+    "time folder 2500: intermediate field, superseded by 3000",
+    "processor* folders: decomposed copies of the reconstructed fields"
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/coupled-cht/options/c_case.py",
+   "bytes": 20006,
+   "sha256": "6b3097ecb4b17d65241810b3e3dabc3c075c00cc7261da96b6de907fb2089119"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/c_gas1d.py",
+   "bytes": 14130,
+   "sha256": "602f5ea3d73cb7a87ff2f026544d2c43e5bf01a687756fd3f01cb1c5237cd26f"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/out/mesh/c_coarse/cell.msh",
+   "bytes": 11151336,
+   "sha256": "6d475e4ef5efb0cd312757fb153dc39e3cc3b7524045d9b4672cc11f761ab4ec"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/common.py",
+   "bytes": 3792,
+   "sha256": "10b5965391b1c53f60a329b006335a6f5b7f8d2221726e27e78a717361170eb2"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/orc/specs/grid_3d.jsonl",
+   "bytes": 72840,
+   "sha256": "5e94f4dcdd249d01b5915e3da4d86a724413c8a38958c14f975d4ec42611c889"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/run3d.py",
+   "bytes": 10660,
+   "sha256": "a9c94bfc2aa1bba6d384a2a3ff19bd6f412f95c6f8237725711723cd6bc45f3e"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/props.py",
+   "bytes": 6693,
+   "sha256": "e72df8ec41a0c7cfb7563009d55103e9ddff2cc0cbf64d6f6d78a60b61ed4bdb"
+  },
+  {
+   "path": "~/cnt_hpc/shared/cht.sif",
+   "bytes": 787275776,
+   "sha256": "ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "0/carrier/T",
+   "bytes": 87485,
+   "sha256": "fce277632d315a40f7856b0f8e05ca4c3d3dfa5334293a3a46f9a5122af6c025"
+  },
+  {
+   "path": "0/carrier/p",
+   "bytes": 310,
+   "sha256": "c53c5c6e941ae8bbdb1570cfa3bb22077a1bd2f484c0fb50341d731eb4b4b4c8"
+  },
+  {
+   "path": "0/coupon/T",
+   "bytes": 28531,
+   "sha256": "5eb6387161abe3b87e8f0d3cf5b635d55a803be63f86e5a7ff260eeafa3c7faa"
+  },
+  {
+   "path": "0/coupon/p",
+   "bytes": 310,
+   "sha256": "c53c5c6e941ae8bbdb1570cfa3bb22077a1bd2f484c0fb50341d731eb4b4b4c8"
+  },
+  {
+   "path": "0/gas/IDefault",
+   "bytes": 722,
+   "sha256": "6ce31fb2b2a6dcd28f1bff288217c6ba2929a7994ba924932fffbd041c1a60fb"
+  },
+  {
+   "path": "0/gas/T",
+   "bytes": 1281692,
+   "sha256": "b1b33ee0b6a8306036bc64088908557a92fc8b1ff9e6acda4fd18ee01bf491cf"
+  },
+  {
+   "path": "0/gas/U",
+   "bytes": 5376381,
+   "sha256": "d98b8c60e697014bd947b00d8622bb3514796e0b989634ccdc4cbb7f5dc26237"
+  },
+  {
+   "path": "0/gas/p",
+   "bytes": 1270241,
+   "sha256": "0be12cb6b1a0f3e12f2dd99f5431db440c104e955df565a403968142cf1c5e59"
+  },
+  {
+   "path": "0/gas/p_rgh",
+   "bytes": 1297882,
+   "sha256": "ece5224660c21ea960b505afcf57d62c3e891d9058d686d80645d42b6ce0c30a"
+  },
+  {
+   "path": "0/sled/T",
+   "bytes": 190378,
+   "sha256": "f38c16748ac389c28928f39645fbde890b77a94e0af10824220f99fd3755e7f9"
+  },
+  {
+   "path": "0/sled/p",
+   "bytes": 310,
+   "sha256": "c53c5c6e941ae8bbdb1570cfa3bb22077a1bd2f484c0fb50341d731eb4b4b4c8"
+  },
+  {
+   "path": "0/tube/T",
+   "bytes": 529560,
+   "sha256": "13ced1945661781bd1afaa91d677bc7ffe03a9655d37ff18a21a25248cef4fc9"
+  },
+  {
+   "path": "0/tube/p",
+   "bytes": 310,
+   "sha256": "c53c5c6e941ae8bbdb1570cfa3bb22077a1bd2f484c0fb50341d731eb4b4b4c8"
+  },
+  {
+   "path": "3000/carrier/T",
+   "bytes": 305519,
+   "sha256": "b214d63c94af5fb6fcf887981e1c96233c35f3ae0e97e2d668760753982ddcb6"
+  },
+  {
+   "path": "3000/carrier/p",
+   "bytes": 1317,
+   "sha256": "0abda736c7dca1b13b9591ccba80e18c33610150c0cc26fc0c92fbc7811191b0"
+  },
+  {
+   "path": "3000/carrier/wallHeatFlux",
+   "bytes": 63231,
+   "sha256": "b71de57e302617cefa5af040b604cfcaa2a3386c2fec610fa75b244db2902b77"
+  },
+  {
+   "path": "3000/coupon/T",
+   "bytes": 103925,
+   "sha256": "8fa821b120b401f14b4fd32954fb86045c186e6e7c3d18fab5a47660535258f9"
+  },
+  {
+   "path": "3000/coupon/p",
+   "bytes": 1207,
+   "sha256": "78aa8337d15331b419d7ac46ed8d70edd18454a1f79e619c8d10e034c7d7213d"
+  },
+  {
+   "path": "3000/coupon/wallHeatFlux",
+   "bytes": 22062,
+   "sha256": "a2f7f06c04a70308e7fbc571452c6147c45fdea204d173cb7fc257a0900aca50"
+  },
+  {
+   "path": "3000/gas/C",
+   "bytes": 5921849,
+   "sha256": "0bed15a03c4f08a1fef90f872ba86c49d576e4c87c75834c2812102955053bf5"
+  },
+  {
+   "path": "3000/gas/Cx",
+   "bytes": 1848767,
+   "sha256": "cd9bfb8e61be17ed9aabe08c64c230d3df5c18dbe03f28f45bd00804104adc02"
+  },
+  {
+   "path": "3000/gas/Cy",
+   "bytes": 1870226,
+   "sha256": "929d97aa23f079d8d64600f5cae483b9ffd28d2e0667b286f0ad112320328bc4"
+  },
+  {
+   "path": "3000/gas/Cz",
+   "bytes": 1892578,
+   "sha256": "d1fda4a96638c124e3ef4f51007cc60472e027a9d2de6d899665006356565fbe"
+  },
+  {
+   "path": "3000/gas/G",
+   "bytes": 1547194,
+   "sha256": "98701cf921f3022546ccc2004c8c08569af41678b2f38438e7e7ffd402d150d6"
+  },
+  {
+   "path": "3000/gas/ILambda_0_0",
+   "bytes": 1764312,
+   "sha256": "e007b2ea0445fd3c779485b1948b31a9aa9433204cdcce434a7c67993853d41f"
+  },
+  {
+   "path": "3000/gas/ILambda_10_0",
+   "bytes": 1765321,
+   "sha256": "c29cf18fe41e3e70d12eaa7d0754fae3ab2aa602a35a90e4a82d04feed6cfee2"
+  },
+  {
+   "path": "3000/gas/ILambda_11_0",
+   "bytes": 1765398,
+   "sha256": "8efbb1633310d3d993657e3e2f42ddcc3dec8a9edd5cdf9cbc753d4a3fc1222a"
+  },
+  {
+   "path": "3000/gas/ILambda_12_0",
+   "bytes": 1764424,
+   "sha256": "bdb376fbb32c4bb4299af492d08662777dae0e5c5385de05d9ab88723d7b7e50"
+  },
+  {
+   "path": "3000/gas/ILambda_13_0",
+   "bytes": 1764509,
+   "sha256": "8ae455b9214ff6b059f90a2aeeb7793685da825ca3cac7fe76216d591b1f93a5"
+  },
+  {
+   "path": "3000/gas/ILambda_14_0",
+   "bytes": 1766170,
+   "sha256": "ef763af256118068f10c534c362bad81584fba42839502ff37ca22446a11a377"
+  },
+  {
+   "path": "3000/gas/ILambda_15_0",
+   "bytes": 1766474,
+   "sha256": "b9f19f9a6fcab661b6d71b2fd91d69689ca4fa67e9d5f705b902f908774e5fac"
+  },
+  {
+   "path": "3000/gas/ILambda_16_0",
+   "bytes": 1750194,
+   "sha256": "a73786eddcd92aee15fdf418a84a4c8346ab8da41d80f71a5b28f2bb56429c3d"
+  },
+  {
+   "path": "3000/gas/ILambda_17_0",
+   "bytes": 1750233,
+   "sha256": "706705b07acab3720e5c9be6ec814e8e201743c6938533f45918ba13cafd3b67"
+  },
+  {
+   "path": "3000/gas/ILambda_18_0",
+   "bytes": 1754858,
+   "sha256": "11bde626e640c69bbada0ab957815d15b0340707456fe515dedd4c3a118abc2b"
+  },
+  {
+   "path": "3000/gas/ILambda_19_0",
+   "bytes": 1754902,
+   "sha256": "e91849f1decfa40cf86b90a57fccc8f11560732a8c0cb58c4917313b11c43aeb"
+  },
+  {
+   "path": "3000/gas/ILambda_1_0",
+   "bytes": 1764156,
+   "sha256": "12d415014cffba996602023962d0296a67d8580e7b3ec2739e11a0f1c5c2d05f"
+  },
+  {
+   "path": "3000/gas/ILambda_20_0",
+   "bytes": 1756264,
+   "sha256": "7ab1bc75b3b79d26883c5b453d7cff8ce817c1b0248b83645aef93fbccf30f09"
+  },
+  {
+   "path": "3000/gas/ILambda_21_0",
+   "bytes": 1756881,
+   "sha256": "cd391a89e40ff93709681d900cafdaf3b8f1d8bfd1a771ca4d9caba8358ee453"
+  },
+  {
+   "path": "3000/gas/ILambda_22_0",
+   "bytes": 1756222,
+   "sha256": "a23e45390b94ce444bbee382a6e823931049075008aa79606940fae2cd76d177"
+  },
+  {
+   "path": "3000/gas/ILambda_23_0",
+   "bytes": 1756422,
+   "sha256": "15eeb069c7c23944634624589d4c5626af89fcd1f0e0e8ffb7c5bf74859cf57f"
+  },
+  {
+   "path": "3000/gas/ILambda_2_0",
+   "bytes": 1764690,
+   "sha256": "9fe45d42dbc14202d1054fad89d7e2d485651da2fe18547cd15cbfac6e8b4b44"
+  },
+  {
+   "path": "3000/gas/ILambda_3_0",
+   "bytes": 1764451,
+   "sha256": "02dbafb75b1fa877535a7a3f7704068be6ed760802fa85eeb16c201952789b94"
+  },
+  {
+   "path": "3000/gas/ILambda_4_0",
+   "bytes": 1763870,
+   "sha256": "f859b127b650aa521821be06ea48099a9b221099d7aec1bc8e039ef9cbdcc078"
+  },
+  {
+   "path": "3000/gas/ILambda_5_0",
+   "bytes": 1763842,
+   "sha256": "de1d965d9a48346ada5898864a12ee4ea4334b87614a428e25a958bea230173e"
+  },
+  {
+   "path": "3000/gas/ILambda_6_0",
+   "bytes": 1765878,
+   "sha256": "e42bfd845fa9dbad260a9cb9c64a3bcf83697db58c0e79defc108d7b75de85d1"
+  },
+  {
+   "path": "3000/gas/ILambda_7_0",
+   "bytes": 1766027,
+   "sha256": "05e3b6eaec84276b9a718a521c1d972a8fd7e1fa073658e7d8653236d4111242"
+  },
+  {
+   "path": "3000/gas/ILambda_8_0",
+   "bytes": 1764548,
+   "sha256": "669f039f8cedd9014c7ab9ff9234c274f351c17d651c6beefd50e3d69f942520"
+  },
+  {
+   "path": "3000/gas/ILambda_9_0",
+   "bytes": 1764575,
+   "sha256": "a537af8e1bd778ed59edfa50631e27825137a004aafe8d09c0b091e9e1771bd4"
+  },
+  {
+   "path": "3000/gas/T",
+   "bytes": 2377782,
+   "sha256": "0ec6861c8f323bd9c13289c76f01721d6d6135bff25b2f54f1b713a7447b4c1f"
+  },
+  {
+   "path": "3000/gas/U",
+   "bytes": 5335901,
+   "sha256": "3e4125cb71db5572301f5e9e487972ce632f0953298ce001d3c3e1580897bdde"
+  },
+  {
+   "path": "3000/gas/V",
+   "bytes": 1802370,
+   "sha256": "4906b0153317090fa2a4dc053d9bd3693c70f33f0971732b9e4223d41724cc06"
+  },
+  {
+   "path": "3000/gas/p",
+   "bytes": 1533312,
+   "sha256": "7adc0e9fe3832f42a30d91ed84888ded1dd5d3038339b65f2aecaacd4f9d6828"
+  },
+  {
+   "path": "3000/gas/p_rgh",
+   "bytes": 1880937,
+   "sha256": "1deba8787d3621cfc329ae1638b70da429fb54712223aeba499db2f0b4b570b2"
+  },
+  {
+   "path": "3000/gas/phi",
+   "bytes": 3631917,
+   "sha256": "eeb870d067d3a6167d116d0ebb85212174dba6c3cb7c3c4c8fafbf4978b15c4a"
+  },
+  {
+   "path": "3000/gas/qin",
+   "bytes": 265684,
+   "sha256": "ad59d40942735816b25d7eb4c4218fe9ea624d48ac1c4e24492083245ee70e0a"
+  },
+  {
+   "path": "3000/gas/qr",
+   "bytes": 280450,
+   "sha256": "3eb8278715b9d441464bcc1e5568826838abfe9e8482b3b56e0271afc3f4f0a7"
+  },
+  {
+   "path": "3000/gas/rho",
+   "bytes": 1704700,
+   "sha256": "27412da11814293f2e626dac82beec1c20ceed96602c2127c043a09f5d352e88"
+  },
+  {
+   "path": "3000/gas/wallHeatFlux",
+   "bytes": 275400,
+   "sha256": "6b33c0fb83803b6323511123786d77644f4fb43b90dad210cd74a710e05a26cd"
+  },
+  {
+   "path": "3000/sled/T",
+   "bytes": 583663,
+   "sha256": "22161108a0e8decafd78f60eb39b0f9f98199511fd1d3d3f81921ad01cb307c2"
+  },
+  {
+   "path": "3000/sled/p",
+   "bytes": 1201,
+   "sha256": "79a0af987dc94c9833ca4cedf83cd6cb04d475e7c1476e590f61501e60556a0a"
+  },
+  {
+   "path": "3000/sled/wallHeatFlux",
+   "bytes": 103815,
+   "sha256": "b32df8154cc89d9166d88936823ae28e27d03144263f4f4f959b0c24222ae25b"
+  },
+  {
+   "path": "3000/tube/C",
+   "bytes": 3048432,
+   "sha256": "c65af833a8c8a1d1b6451a169139eedd74128ebf5782db16e139fed41dd4fa81"
+  },
+  {
+   "path": "3000/tube/Cx",
+   "bytes": 977779,
+   "sha256": "3b15ff2889a7c5c4af5a84cb49079b64e524aa8af6df242aeb92abaa5ad9124a"
+  },
+  {
+   "path": "3000/tube/Cy",
+   "bytes": 949654,
+   "sha256": "a69cf6cb0d2199af779d18e625b3bb52c64f29348edf8dd425efe205aa11664d"
+  },
+  {
+   "path": "3000/tube/Cz",
+   "bytes": 959142,
+   "sha256": "f869869c730c8026bb15c32dac95845e1a0e41e5e92fcf7115cdc3ddcd9d71df"
+  },
+  {
+   "path": "3000/tube/T",
+   "bytes": 1538684,
+   "sha256": "1ff513ef829b5f19146b9db8a439a6b4cb72e3427dd8f66721b1440ac298630c"
+  },
+  {
+   "path": "3000/tube/V",
+   "bytes": 732915,
+   "sha256": "dca0daf3815698fd4646d42d8c9f5b9061c2fc7f827ebff5e5b4cf00e6a2c6d4"
+  },
+  {
+   "path": "3000/tube/p",
+   "bytes": 3845,
+   "sha256": "4b0eed28d9a0f3fb04dd4bdb5730a09557ed3b430650957d8e5223b34d6f62fc"
+  },
+  {
+   "path": "3000/tube/wallHeatFlux",
+   "bytes": 330280,
+   "sha256": "584fe54ac6a8aa3e61af568ea4c53fad130560977b5d1fd73db64022ed050859"
+  },
+  {
+   "path": "3000/uniform/functionObjects/functionObjectProperties",
+   "bytes": 8866,
+   "sha256": "956b7bd93257b3eb5cb136b0374d1436440508912fea094f2535746ea00112f5"
+  },
+  {
+   "path": "3000/uniform/time",
+   "bytes": 1014,
+   "sha256": "493521166da387dbdb5cb7f6d041bbbf4abbb139e0db83062ba3b1cee90856b2"
+  },
+  {
+   "path": "constant/carrier/polyMesh/boundary",
+   "bytes": 1759,
+   "sha256": "fbadd3c171495f9357577545c29cfbf9bae28525c97ef2f6e3adcefcba60c5a7"
+  },
+  {
+   "path": "constant/carrier/polyMesh/boundaryRegionAddressing",
+   "bytes": 941,
+   "sha256": "2a036d329ee9e13ca3b46b43e69ffe0ab86e9cb436169af44c9b02badde6edb6"
+  },
+  {
+   "path": "constant/carrier/polyMesh/cellRegionAddressing",
+   "bytes": 52926,
+   "sha256": "2da1f7ac41cb5960d1f1ec155517af0b55dfe4da25a2583c4c87d13a8bb2043d"
+  },
+  {
+   "path": "constant/carrier/polyMesh/cellZones",
+   "bytes": 43609,
+   "sha256": "b04e1464fc5959c122354c8a1de3bb29cdbad93a685c39405d9299b7ba7ba11f"
+  },
+  {
+   "path": "constant/carrier/polyMesh/faceRegionAddressing",
+   "bytes": 145484,
+   "sha256": "af3b7c42807cf57d1d2263853e13ffdb6acf00bd03e246150006c03f6f993ffd"
+  },
+  {
+   "path": "constant/carrier/polyMesh/faceZones",
+   "bytes": 926,
+   "sha256": "b227832b9bb075636ea07457f3df608cba6e19a036808d606806fd81e7277c52"
+  },
+  {
+   "path": "constant/carrier/polyMesh/faces",
+   "bytes": 347704,
+   "sha256": "5c4fbd136e61af227c4411dfafd0635786e1b59f97b7d278c5270d16ada67857"
+  },
+  {
+   "path": "constant/carrier/polyMesh/neighbour",
+   "bytes": 71794,
+   "sha256": "cad99394a9eaac799a433091886af99bdae7acfdb868ca9cbbc74bc13885e7cf"
+  },
+  {
+   "path": "constant/carrier/polyMesh/owner",
+   "bytes": 99068,
+   "sha256": "6b1a1e3de722d132aa02ba9871e84ea1022cb9b7ab1ed6b85f3974b74011e0af"
+  },
+  {
+   "path": "constant/carrier/polyMesh/pointRegionAddressing",
+   "bytes": 17395,
+   "sha256": "75cfa8dd726e24b5268e561ae64c9b009b8dacfff9efbc2887f5364677e138c4"
+  },
+  {
+   "path": "constant/carrier/polyMesh/pointZones",
+   "bytes": 927,
+   "sha256": "00a65c720d14e08c6a8cfe151a182f1cc5c7df07a0d03704681ed2c5f8aef8c6"
+  },
+  {
+   "path": "constant/carrier/polyMesh/points",
+   "bytes": 91391,
+   "sha256": "58217bc849447a647bb103ab10e36181c04e03ea088c8e0f86923c9b774c873f"
+  },
+  {
+   "path": "constant/carrier/thermophysicalProperties",
+   "bytes": 647,
+   "sha256": "66f5b1e8180de8086ce9c3a2094ba827fa7da71c6a99d6a4e8742b27b466c181"
+  },
+  {
+   "path": "constant/coupon/polyMesh/boundary",
+   "bytes": 1479,
+   "sha256": "b0d97d2b2ec191cb1f6883d19a474968de306149be50f5e63e8960136426ea7f"
+  },
+  {
+   "path": "constant/coupon/polyMesh/boundaryRegionAddressing",
+   "bytes": 940,
+   "sha256": "300c3ec0d48e006c5ca578069023f85ea20a2f676c3c09b038698ed9d37321f5"
+  },
+  {
+   "path": "constant/coupon/polyMesh/cellRegionAddressing",
+   "bytes": 17681,
+   "sha256": "8da1093b50085462c4351c245132e4e932e3a01b3bcae3c462cc447921336971"
+  },
+  {
+   "path": "constant/coupon/polyMesh/cellZones",
+   "bytes": 14238,
+   "sha256": "f6cbc96d6f4db075566a369fdac0bff44e71af538ac551ba90655fe12b4cd091"
+  },
+  {
+   "path": "constant/coupon/polyMesh/faceRegionAddressing",
+   "bytes": 47969,
+   "sha256": "2a302c2479841bac3764742790a745cec1e589234cf2268171c60e5e9723bb4c"
+  },
+  {
+   "path": "constant/coupon/polyMesh/faceZones",
+   "bytes": 925,
+   "sha256": "655ee57bb2fc593c78bb5783feec8331baea7a7fd8ac1a538b50e9603a2c0eea"
+  },
+  {
+   "path": "constant/coupon/polyMesh/faces",
+   "bytes": 97743,
+   "sha256": "01641216de6e0fb264f0cda6f34d41aab34019c129b6894a1e793f49b5974107"
+  },
+  {
+   "path": "constant/coupon/polyMesh/neighbour",
+   "bytes": 22195,
+   "sha256": "ace1120b46baf1ceb5ba9851b092dfd431f53753033b74778d5ebfcb59ebb7bb"
+  },
+  {
+   "path": "constant/coupon/polyMesh/owner",
+   "bytes": 31179,
+   "sha256": "430c2c290fff9e49fc1f858cd42fd24ea2995a849ebf89827723cf726df594ac"
+  },
+  {
+   "path": "constant/coupon/polyMesh/pointRegionAddressing",
+   "bytes": 6333,
+   "sha256": "5c86c416223758cb36b0dff8c8e2075c5da07f9b5e22e4524e60d7caf4949a24"
+  },
+  {
+   "path": "constant/coupon/polyMesh/pointZones",
+   "bytes": 926,
+   "sha256": "dec2e8bd97c73fedcbab1953819b3a530869a82173d8b0ba25e5b3e0d0e01ac1"
+  },
+  {
+   "path": "constant/coupon/polyMesh/points",
+   "bytes": 33122,
+   "sha256": "3cdd17baa12f294b6c1e3334ecc17b7da76a699395ca4f1689b4977100050209"
+  },
+  {
+   "path": "constant/coupon/thermophysicalProperties",
+   "bytes": 665,
+   "sha256": "cee98b6d683cfea53afe85f33c38eb501bcb3a7a000997a23e4df647289b554a"
+  },
+  {
+   "path": "constant/g",
+   "bytes": 172,
+   "sha256": "3b61122f92cb567ea5bcc58eb90b62244bf4eacb57ee77ea3ffd23706d1b377e"
+  },
+  {
+   "path": "constant/gas/boundaryRadiationProperties",
+   "bytes": 1139,
+   "sha256": "7895400648105b476604088d9ac5c99ee91b77613c5301e9f08516653cace170"
+  },
+  {
+   "path": "constant/gas/fvOptions",
+   "bytes": 217,
+   "sha256": "6ab62f356ef13626cc2c03aab2c84f120cfe1bc4026e7677464e44a3c3964100"
+  },
+  {
+   "path": "constant/gas/g",
+   "bytes": 172,
+   "sha256": "3b61122f92cb567ea5bcc58eb90b62244bf4eacb57ee77ea3ffd23706d1b377e"
+  },
+  {
+   "path": "constant/gas/hRef",
+   "bytes": 164,
+   "sha256": "c5d02f7422f00938cd9ed2e52481ebd4025d4e03f58fcdb175f009452af9fdc4"
+  },
+  {
+   "path": "constant/gas/polyMesh/boundary",
+   "bytes": 2304,
+   "sha256": "3dc4ef1892a81e73aae6a02db5161903b7f9d19e19a311bd3f730010ded021eb"
+  },
+  {
+   "path": "constant/gas/polyMesh/boundaryRegionAddressing",
+   "bytes": 952,
+   "sha256": "6ccda74bcda83b3799880705e27c5ea0c741b96e8e9f63e960ffe06976e85e22"
+  },
+  {
+   "path": "constant/gas/polyMesh/cellRegionAddressing",
+   "bytes": 893076,
+   "sha256": "9359d2a79655a6e70f8f120f84718653705c1c4637026e86159e02f8b1c1a64e"
+  },
+  {
+   "path": "constant/gas/polyMesh/cellZones",
+   "bytes": 798334,
+   "sha256": "52e061b35b62c92fd11ce4b2f92edc86637a11708a1cff0bb99dbf4afbbc3c6c"
+  },
+  {
+   "path": "constant/gas/polyMesh/faceRegionAddressing",
+   "bytes": 1922649,
+   "sha256": "c24122f85c9e91db0dd64ce5646b4f199ba902bab4f7db92a6ee448e8806108c"
+  },
+  {
+   "path": "constant/gas/polyMesh/faceZones",
+   "bytes": 922,
+   "sha256": "fb8b84f901bbe8a4834ab3d361d8893d51c666394b4916583ff039fbf9382060"
+  },
+  {
+   "path": "constant/gas/polyMesh/faces",
+   "bytes": 5520940,
+   "sha256": "30e9a2c94fef55ef38778a8a8ed5b9bfe7c874b0d074b1907439492d492f2344"
+  },
+  {
+   "path": "constant/gas/polyMesh/neighbour",
+   "bytes": 1545307,
+   "sha256": "40bc0c9c60ac2a5ecc98a81623ce843bbfc6eec2b1e80fc854ec9a00896cd7f5"
+  },
+  {
+   "path": "constant/gas/polyMesh/owner",
+   "bytes": 1644467,
+   "sha256": "cb12ab7193d7dfba03c9e78899da0ee86e3a17f1d1cdfaad8e2442afe87beb1f"
+  },
+  {
+   "path": "constant/gas/polyMesh/pointRegionAddressing",
+   "bytes": 157922,
+   "sha256": "c24326aa5a9cd0cac7c81917752a8fa154a34ed6e4ba9f6cc29720eba2cd51c0"
+  },
+  {
+   "path": "constant/gas/polyMesh/pointZones",
+   "bytes": 923,
+   "sha256": "8367bae34e90a3886f2859eca879b31d59c470dfe8d90ba6228706a588559a5d"
+  },
+  {
+   "path": "constant/gas/polyMesh/points",
+   "bytes": 891067,
+   "sha256": "3977da06a92a0944e44afce1a1ea93dc3b6cd956e4c133da7e56d2cc40573ffd"
+  },
+  {
+   "path": "constant/gas/radiationProperties",
+   "bytes": 317,
+   "sha256": "53be6c79355cc6cd001f5eb55e963a1503eef95d48e1a07d5c46037b92e05941"
+  },
+  {
+   "path": "constant/gas/thermophysicalProperties",
+   "bytes": 882,
+   "sha256": "ca6f28ce71bb5c48049de9e6f46d8d44c8e8e7b9a4b89f5a9d69f5e26a988f91"
+  },
+  {
+   "path": "constant/gas/turbulenceProperties",
+   "bytes": 148,
+   "sha256": "f9a5d6d76de0f28e1112f690f27d221361181f8bd7979de823914eefe0e0f927"
+  },
+  {
+   "path": "constant/hRef",
+   "bytes": 164,
+   "sha256": "c5d02f7422f00938cd9ed2e52481ebd4025d4e03f58fcdb175f009452af9fdc4"
+  },
+  {
+   "path": "constant/regionProperties",
+   "bytes": 186,
+   "sha256": "67e24e6305a2b5ca613aedcd26196c838301e9ca3b0c81b9ea011a911bf607a8"
+  },
+  {
+   "path": "constant/sled/polyMesh/boundary",
+   "bytes": 1473,
+   "sha256": "fa969eb79ce4d85886fe923fc14533fb236e37f3e9a7092482c6ab36ec2f98ee"
+  },
+  {
+   "path": "constant/sled/polyMesh/boundaryRegionAddressing",
+   "bytes": 938,
+   "sha256": "7336063cbdb80ebd18a49e65a558c8e0fb61beb2a5c310ddc2bdd3c693020dce"
+  },
+  {
+   "path": "constant/sled/polyMesh/cellRegionAddressing",
+   "bytes": 114790,
+   "sha256": "4b9cfea572ea10d6c4c6a74b7b9bb82b5b9a2d93f71207e2810e71cb99d674d8"
+  },
+  {
+   "path": "constant/sled/polyMesh/cellZones",
+   "bytes": 104137,
+   "sha256": "6d96aef11fd6d849df4d343d557b354e0bc525f84759ba635cbcd2f5473546d7"
+  },
+  {
+   "path": "constant/sled/polyMesh/faceRegionAddressing",
+   "bytes": 301408,
+   "sha256": "24dfb3205a58b72da62883848db722779f41e9d23fbfc2c56766d817d179830e"
+  },
+  {
+   "path": "constant/sled/polyMesh/faceZones",
+   "bytes": 923,
+   "sha256": "f7448a1d189b59ce4a718f1782ec53077ac31b821a741ce1f851fc1fc7529b15"
+  },
+  {
+   "path": "constant/sled/polyMesh/faces",
+   "bytes": 757100,
+   "sha256": "bfa8b71cc22be3de535bb7d1b7707e2f3dc8ae3d7e9b281020ff8ffe699bf8af"
+  },
+  {
+   "path": "constant/sled/polyMesh/neighbour",
+   "bytes": 182972,
+   "sha256": "7092ca1069dde2b1cf9c94f77de0815effdab937892ea768b745de9af9aed512"
+  },
+  {
+   "path": "constant/sled/polyMesh/owner",
+   "bytes": 230006,
+   "sha256": "e2e1aa4841243457b6aa3bc187d685a13e56adc360aa6e281b1f0d62d005f66f"
+  },
+  {
+   "path": "constant/sled/polyMesh/pointRegionAddressing",
+   "bytes": 30408,
+   "sha256": "4e04120f2ae4b52ba7d49ae5261e85c491d20842f94a3964e533705d41c2b976"
+  },
+  {
+   "path": "constant/sled/polyMesh/pointZones",
+   "bytes": 924,
+   "sha256": "fccac8087498ddee3dc5d660a1042196bd38fe9cbaf9e33a0d7090977bbd9850"
+  },
+  {
+   "path": "constant/sled/polyMesh/points",
+   "bytes": 171769,
+   "sha256": "b3df1760a641b20729b49245c890e61d3efc80754e72fcefb39b13cd6b4b9868"
+  },
+  {
+   "path": "constant/sled/thermophysicalProperties",
+   "bytes": 647,
+   "sha256": "66f5b1e8180de8086ce9c3a2094ba827fa7da71c6a99d6a4e8742b27b466c181"
+  },
+  {
+   "path": "constant/tube/polyMesh/boundary",
+   "bytes": 5221,
+   "sha256": "8b4a4e435660545c0919ac0097a3f9d289472ea5b7aca8f94baa9a71c0f72d23"
+  },
+  {
+   "path": "constant/tube/polyMesh/boundaryRegionAddressing",
+   "bytes": 1018,
+   "sha256": "e5aacd411443e1b0864bfe3c03c13badbcb723e9a652b70353ed86d81070797a"
+  },
+  {
+   "path": "constant/tube/polyMesh/cellRegionAddressing",
+   "bytes": 311790,
+   "sha256": "cb8a1be601efce627b309e87c620abfc3c8b7c9bf61bb2dc05633c39c554c65f"
+  },
+  {
+   "path": "constant/tube/polyMesh/cellZones",
+   "bytes": 312247,
+   "sha256": "c7675f9161a740b3cfb4d1d698a8f3ce8517e3c91b6f20cbcfb980ca71940c42"
+  },
+  {
+   "path": "constant/tube/polyMesh/faceRegionAddressing",
+   "bytes": 751928,
+   "sha256": "c6381c957698f3e041ff7d3a933775ab2f913e74ebb9bd362fef5a1e3b277c4f"
+  },
+  {
+   "path": "constant/tube/polyMesh/faceZones",
+   "bytes": 923,
+   "sha256": "4e42829389ee2f199ec6aa02b00ef1cdbc14e86154c7a03feea7d5544794e8a3"
+  },
+  {
+   "path": "constant/tube/polyMesh/faces",
+   "bytes": 2349431,
+   "sha256": "eb26bebac382ef209e3e8491f9765d4e501a38abdda99f0be83b86279a78abb9"
+  },
+  {
+   "path": "constant/tube/polyMesh/neighbour",
+   "bytes": 532354,
+   "sha256": "ef571d65fcceb8a1ea6c338445f91da4e136e3a2172580c245d218eb97f798a3"
+  },
+  {
+   "path": "constant/tube/polyMesh/owner",
+   "bytes": 713069,
+   "sha256": "1825dd836d006382c068d592225f478cf72192d46cffb1caac14c35a5904dde9"
+  },
+  {
+   "path": "constant/tube/polyMesh/pointRegionAddressing",
+   "bytes": 97008,
+   "sha256": "f0a62a9b34532a300bef8a91595496d350180dd700319d3a93284e8e6da361c7"
+  },
+  {
+   "path": "constant/tube/polyMesh/pointZones",
+   "bytes": 924,
+   "sha256": "dcc836acbebc475f355f2c09e12f27dfbacd648dfd520bad5c57d7420eab3223"
+  },
+  {
+   "path": "constant/tube/polyMesh/points",
+   "bytes": 502961,
+   "sha256": "8ecfc1b0db66f91ac78ef9ae0c1ce2dcdb4e5e51336db8e56e478cf1303b9669"
+  },
+  {
+   "path": "constant/tube/thermophysicalProperties",
+   "bytes": 647,
+   "sha256": "66f5b1e8180de8086ce9c3a2094ba827fa7da71c6a99d6a4e8742b27b466c181"
+  },
+  {
+   "path": "env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "gas1d.csv",
+   "bytes": 12337,
+   "sha256": "a9c8da8408a3501975f920cb600e5f3b39e29a67ef0dcef389ff479ae38e9630"
+  },
+  {
+   "path": "gas_fits.json",
+   "bytes": 1064,
+   "sha256": "33f84da370567189f1632cf3433fdc3953105db0fead7ee7486066bf023cd954"
+  },
+  {
+   "path": "log.cc_gas",
+   "bytes": 1575,
+   "sha256": "ff08ec4b496cb95405ae36872f3cd3ad4c211131cfe1f55b61bb951aa0e42470"
+  },
+  {
+   "path": "log.cc_tube",
+   "bytes": 1577,
+   "sha256": "3955e05812fe7b5a9088843e92f8edfc13778320dc47c759f7d2101610aa4a17"
+  },
+  {
+   "path": "log.cellData_gas",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "log.cellData_tube",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "log.cv_gas",
+   "bytes": 1380,
+   "sha256": "0bde4facbb75f343dbaa76ba68229ece078d709f3d1c8ab252b5b7ca6116a402"
+  },
+  {
+   "path": "log.cv_tube",
+   "bytes": 1382,
+   "sha256": "3a6272c885deb13cd169a28d8d93fa343d03960e59116f8bc95be5ab5a159997"
+  },
+  {
+   "path": "log.decompose",
+   "bytes": 19450,
+   "sha256": "d4c72fe979619dad2eb26a3013793f765d6d1b66419f810a33ee329234996341"
+  },
+  {
+   "path": "log.mesh",
+   "bytes": 10925,
+   "sha256": "552949d8625e5ba4a98e700770d6ad1c024b4a39def7ee4b93f68f4a3d4f80a9"
+  },
+  {
+   "path": "log.reconstruct_2000",
+   "bytes": 4729,
+   "sha256": "5d14a8f607c0912a191832fea513630179dbfd4973c80496c6892bbd1100dcef"
+  },
+  {
+   "path": "log.reconstruct_3000",
+   "bytes": 4729,
+   "sha256": "468347529425e80ccd4786380f736c1a2e6e045e9672ded23c989907e0073ffb"
+  },
+  {
+   "path": "log.solve_0",
+   "bytes": 10359606,
+   "sha256": "52d55d9b1744bd57d213dabd17de67a05ad5be36587b7e9a649243bf70c9eea0"
+  },
+  {
+   "path": "log.solve_2000",
+   "bytes": 5178736,
+   "sha256": "67baaeb41bcd21415fa6077b6ba58f13a52d30f987dbe1c2a288a1840d8c5c3f"
+  },
+  {
+   "path": "mesh_setup.json",
+   "bytes": 73,
+   "sha256": "977809dc7e4606f6c81a913adc848798ff64127baf66d4d910476ac20e236255"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff.json",
+   "bytes": 8347,
+   "sha256": "c9106de298a4517c4a9e00925b8d6542b6cbf019071e316f63e78eec7a6c2974"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff_coupon.npz",
+   "bytes": 23015,
+   "sha256": "3dd5823a83c2f9cbd3a16a875083ac706945f1557ccde5408cfc3909234bfda5"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff_gas_x.csv",
+   "bytes": 2413,
+   "sha256": "b6af821257a61b16734b07bb008e8c25ef332d508bb68e2c23b3e654dc71f131"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff_window.npz",
+   "bytes": 96695,
+   "sha256": "88d092428734933ca0e38c13e13ffa2b3755c5bd6d1dc6ca4904c1c51191102d"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff_window_stress.json",
+   "bytes": 1205,
+   "sha256": "eeec6569b34a9f775db6a1a612d1ff64e5ef2e4cc5481214e4dca1948058732e"
+  },
+  {
+   "path": "orc_Tf775_Q1600_r1.4_d0.60Ar_w0_poff_window_stress.npz",
+   "bytes": 2963026,
+   "sha256": "7602ec204ce4244b26d3c8553359bee6395302b28502bb9c83c716645e1ffc92"
+  },
+  {
+   "path": "orc_spec.json",
+   "bytes": 240,
+   "sha256": "fba6713d086378495c83495207c595f1314d10fa15de93653005233ffaa74907"
+  },
+  {
+   "path": "postProcessing/carrier/wallQ_carrier/0/wallHeatFlux.dat",
+   "bytes": 478102,
+   "sha256": "402f72a48b540226594f910809fea3bc67bd8ffbed836ad0af056cd2dbf28f36"
+  },
+  {
+   "path": "postProcessing/carrier/wallQ_carrier/2000/wallHeatFlux.dat",
+   "bytes": 239102,
+   "sha256": "8408042e97fa35e5f55edb41f63eceedae6d989097cbabb04759da7190328c96"
+  },
+  {
+   "path": "postProcessing/coupon/wallQ_coupon/0/wallHeatFlux.dat",
+   "bytes": 318102,
+   "sha256": "84ac3d663c8fef8cf96097631903b4d7deccdd0a21e40c65381557030e785412"
+  },
+  {
+   "path": "postProcessing/coupon/wallQ_coupon/2000/wallHeatFlux.dat",
+   "bytes": 159102,
+   "sha256": "11adc833f10af0203c3404e5cf2fee089dcb7f5aedd7ce31129ec7b1e7de2334"
+  },
+  {
+   "path": "postProcessing/gas/residuals/0/solverInfo.dat",
+   "bytes": 452395,
+   "sha256": "56d6301f3328fc1c0c6f1dabc849cce7a413d00d670cee4bed9ea9d2424e5d6d"
+  },
+  {
+   "path": "postProcessing/gas/residuals/2000/solverInfo.dat",
+   "bytes": 226395,
+   "sha256": "53abcd856624cd08c43f537ad1b3b1c3266e8a190614bbb636c5558ad0a0e759"
+  },
+  {
+   "path": "postProcessing/gas/wallQ_gas/0/wallHeatFlux.dat",
+   "bytes": 614101,
+   "sha256": "1768b3c21a8c6ea30697ad1b09a642f0e3152d16bd12a57124201aa34b4542c6"
+  },
+  {
+   "path": "postProcessing/gas/wallQ_gas/2000/wallHeatFlux.dat",
+   "bytes": 307102,
+   "sha256": "4ac10e47a44992b39eb250d9948c49f7f50ffb50b54faac6fb40b49d7d116ac2"
+  },
+  {
+   "path": "postProcessing/probesCoupon/coupon/0/T",
+   "bytes": 16204,
+   "sha256": "ea97f27db37f1d22c5828547e7a2ee3db0a5912755f54b650f0f41a66abdc588"
+  },
+  {
+   "path": "postProcessing/probesCoupon/coupon/2000/T",
+   "bytes": 8204,
+   "sha256": "219f9c64f1c080013a85f0ce965cf6f80a3e5c6bddc7fd81e939a8e7757061cb"
+  },
+  {
+   "path": "postProcessing/probesGas/gas/0/T",
+   "bytes": 16182,
+   "sha256": "c4e62d3fd685c7bcd63dc5f5eadbc8486e09e5dcd122b0a75bda56c93b900fb6"
+  },
+  {
+   "path": "postProcessing/probesGas/gas/0/U",
+   "bytes": 35329,
+   "sha256": "6e44fbce3bf431f58488b346d35984793f02a262f9c8844c8b66ffe44192d561"
+  },
+  {
+   "path": "postProcessing/probesGas/gas/2000/T",
+   "bytes": 8182,
+   "sha256": "e54cbf3d9445d5016a78198b9bf14850bc2d0167ee1e53fce1dfab8040915ff0"
+  },
+  {
+   "path": "postProcessing/probesGas/gas/2000/U",
+   "bytes": 17758,
+   "sha256": "358fd21adc720474b6fc60879c860e45793321f31176cb7bf075e08213a3f0aa"
+  },
+  {
+   "path": "postProcessing/probesTube/tube/0/T",
+   "bytes": 19441,
+   "sha256": "a833f7a6bcb4bcde5fe26c668abc32e573744d0c1d8836d83128644fe82d1e2e"
+  },
+  {
+   "path": "postProcessing/probesTube/tube/2000/T",
+   "bytes": 9841,
+   "sha256": "2642dc80ffffb2d42ec3c66d641218b414e3583765860eb7528e87b097814fa8"
+  },
+  {
+   "path": "postProcessing/sled/wallQ_sled/0/wallHeatFlux.dat",
+   "bytes": 310102,
+   "sha256": "6571373a37fc4675359d622d099c57ee43d7975bb5963f6330bf092d19cefc31"
+  },
+  {
+   "path": "postProcessing/sled/wallQ_sled/2000/wallHeatFlux.dat",
+   "bytes": 155102,
+   "sha256": "8c1ed89f0198421a9a9b3cf4fb0e3dfbfe22d94830e231af5e58a8cf4ff872f4"
+  },
+  {
+   "path": "postProcessing/tube/wallQ_tube/0/wallHeatFlux.dat",
+   "bytes": 4082232,
+   "sha256": "ff6e4935ca46fb9af6adce02d05ef43258d9cb7e3eeea75d46d359b46741e6c6"
+  },
+  {
+   "path": "postProcessing/tube/wallQ_tube/2000/wallHeatFlux.dat",
+   "bytes": 2041102,
+   "sha256": "74d21b395f4e09d691f4f90cd8607e98d8e7d613d6b95d534f6e3a09e2d6d967"
+  },
+  {
+   "path": "run3d.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "run3d.out",
+   "bytes": 342,
+   "sha256": "768131894d4f2b08ee23d343e31bf416e766b639d127fdb4956c8965406d84c9"
+  },
+  {
+   "path": "spec.json",
+   "bytes": 3296,
+   "sha256": "17eec8350764514f8e294baeb765f250f5ab022998fff768fcea2600a39abbc8"
+  },
+  {
+   "path": "system/carrier/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/carrier/fvSchemes",
+   "bytes": 395,
+   "sha256": "cbe49f4fbb974483bdc8c8f5e6d76225a9e385a4db5951374e3ab77a70ab6444"
+  },
+  {
+   "path": "system/carrier/fvSolution",
+   "bytes": 458,
+   "sha256": "2d3fb28410489cab0d2ea0ae26e837f0cd653abb963ad64161c93063380055bd"
+  },
+  {
+   "path": "system/controlDict",
+   "bytes": 2353,
+   "sha256": "21577fc74b16f7d4c4a5d1e1681ba3ca10fdd601194f4b6336a1034af14ca9b6"
+  },
+  {
+   "path": "system/coupon/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/coupon/fvSchemes",
+   "bytes": 395,
+   "sha256": "cbe49f4fbb974483bdc8c8f5e6d76225a9e385a4db5951374e3ab77a70ab6444"
+  },
+  {
+   "path": "system/coupon/fvSolution",
+   "bytes": 458,
+   "sha256": "2d3fb28410489cab0d2ea0ae26e837f0cd653abb963ad64161c93063380055bd"
+  },
+  {
+   "path": "system/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/fvSchemes",
+   "bytes": 113,
+   "sha256": "4c21e27cc6b8a292aa633b9e3e6b7c249ac677e8b295113cf71ad2956b82b279"
+  },
+  {
+   "path": "system/fvSolution",
+   "bytes": 114,
+   "sha256": "bc3cf13c4ee1b4b7a85a065fc56ae87ecfdcfe3c1480030dcaf423594d86ec15"
+  },
+  {
+   "path": "system/gas/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/gas/fvSchemes",
+   "bytes": 748,
+   "sha256": "7755f82dcdda4be54f91d99340045e39a0bf68d8a927a50207bdd2becfb3d3ff"
+  },
+  {
+   "path": "system/gas/fvSolution",
+   "bytes": 829,
+   "sha256": "2c59a6f495ef2cf1578e7a63efe7584e17e515bce45261d67e9be53679f5e66b"
+  },
+  {
+   "path": "system/sled/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/sled/fvSchemes",
+   "bytes": 395,
+   "sha256": "cbe49f4fbb974483bdc8c8f5e6d76225a9e385a4db5951374e3ab77a70ab6444"
+  },
+  {
+   "path": "system/sled/fvSolution",
+   "bytes": 458,
+   "sha256": "2d3fb28410489cab0d2ea0ae26e837f0cd653abb963ad64161c93063380055bd"
+  },
+  {
+   "path": "system/tube/decomposeParDict",
+   "bytes": 157,
+   "sha256": "362facc7b6033f0e9fb92b5c6203e1066bd3a4f93fbc79f640d4a5cac51d2680"
+  },
+  {
+   "path": "system/tube/fvSchemes",
+   "bytes": 395,
+   "sha256": "cbe49f4fbb974483bdc8c8f5e6d76225a9e385a4db5951374e3ab77a70ab6444"
+  },
+  {
+   "path": "system/tube/fvSolution",
+   "bytes": 458,
+   "sha256": "2d3fb28410489cab0d2ea0ae26e837f0cd653abb963ad64161c93063380055bd"
+  }
+ ],
+ "dropped": [
+  "time folder 1500: intermediate field, superseded by 3000",
+  "time folder 2000: intermediate field, superseded by 3000",
+  "time folder 2500: intermediate field, superseded by 3000",
+  "processor* folders: decomposed copies of the reconstructed fields"
+ ],
+ "bytes_total": 144474048
+}

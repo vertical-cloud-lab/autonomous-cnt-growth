@@ -1,0 +1,39 @@
+{
+ "title": "Without a bake, the backlight falls 10 % within 1 to 3 runs, half within 1 to 18",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, Li 2008 kinetics, thin-film optics",
+ "size": "full",
+ "name": "flats_transmission",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/out/transmission_curves.json",
+   "what": "backlight through both flats against runs, center point"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/out/deposition.json",
+   "what": "runs to each trigger"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/deposition/deposition.py",
+   "what": "thin absorbing film on quartz at 460 nm; Bond and Bergstrom 2006, Djurisic and Li 1999"
+  }
+ ],
+ "numbers": {
+  "runs_10pct_high": 1,
+  "runs_10pct_low": 3,
+  "runs_50pct_high": 1,
+  "runs_50pct_low": 18,
+  "backlight_after_10_runs_low_soot": 66.6
+ },
+ "notes": "Center point. The camera's backlight passes two flats, each with a film on its inner face. Film thickness from the slot footprint's temperature in PR 89's 3D map.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1cee2fe",
+ "checks": "pass"
+}

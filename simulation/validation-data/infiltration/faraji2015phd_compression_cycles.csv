@@ -1,0 +1,31 @@
+# dataset: faraji2015phd_compression_cycles
+# title: Cyclic compression of aligned CNT/pyrolytic carbon foams after 60 and 120 min of acetylene CVI (3.8 and 9.2 mg/cm3), longitudinal and transverse to the CNTs: stress at 80 % strain, peak stress at 90 % strain and loop energies for cycles 1, 10, 50 and 100, read from the curves of Fig. 6.3, NC State dissertation chapter 6
+# serves: Run 7 (property check after infiltration: strength and energy against infiltration time and density); Run 6 (forest mechanics) only as a loose bound, since these are stacked drawn sheets, not forests
+# source: S. Faraji, "Pyrolytic Carbon Coatings on Aligned Carbon Nanotube Assemblies and Fabrication of Advanced Carbon Nanotube/Carbon Composites", PhD dissertation, North Carolina State University, Raleigh (2015), advisor P. D. Bradford, chapter 6 (journal version: Faraji2015, Nanoscale 7, 17038)
+# doi: http://www.lib.ncsu.edu/resolver/1840.16/10928
+# location: Fig. 6.3C-F, p. 129 (PDF p. 144); Fig. 6.4A, p. 130 (PDF p. 145) for the printed absorbed energies; text pp. 126-127 (PDF pp. 141-142); methods p. 119 (PDF p. 134). Printed page = PDF page - 15 in the body.
+# access: oa (NC State open-access ETD, etd.pdf, downloaded 2026-12-11 through the lab browser because the repository shows a bot check to plain fetches; not committed)
+# extraction: vector-extracted (Fig. 6.3: the end points of the Bezier segments of each Excel curve, 455-1697 per curve, axes calibrated by least squares on the tick marks; cycles identified by the legend colors); absorbed_energy, dissipated_energy and energy_loss_coefficient are computed from those points (trapezoid rule over the loading branch and the loop, stress in kPa times strain as a fraction gives kJ/m3; agent-derived); absorbed_energy_fig6_4a is vector-extracted from Fig. 6.4A; faraji2015phd_figures_and_tables.py
+# uncertainty: tick-fit residuals at most 0.019 kPa and 0.02 % strain; stress at 80 % strain read by linear interpolation along the loading branch, +/-1 % of the value; the energies depend on the smoothing of the Excel curves (about +/-1 %); one sample per curve and no error bars in the source
+# verified: Run 10 (infiltration helper 3), 2026-12-11: chapter 6 read in the text layer; the panel assignment (C, D 60-C; E, F 120-C; C, E longitudinal) follows the caption and the column headings and is confirmed by the text: 60-C transverse stress at 80 % strain 2.36 kPa (text 2.4 kPa, p. 126); 120-C transverse 4.3x the 60-C value (text "more than a 3-fold increase"); longitudinal 2.9x (60-C) and 2.3x (120-C) the transverse values (text "approximately three times greater"); first-cycle loss coefficients 0.473 and 0.545 (text 0.47 and 0.54, p. 127), 0.34-0.40 for the longitudinal cycles 10 to 100 (text: approximately 0.40 and nearly constant after ten cycles)
+# conditions: arrays 760 C, 3 Torr, C2H2/Ar/Cl2 600/395/5 sccm, FeCl2, 15 min; drawn sheets wound on two glass rods (about 30 um per layer); CVI at 800 C, acetylene 600 sccm, 30 Torr, 60 min (60-C) or 120 min (120-C); densities 3.8 and 9.2 mg/cm3 (p. 121); Instron 5544, 100 N load cell, flat insulating plates; longitudinal samples 15 x 15 x 15 mm with the CNTs along the load, transverse samples 15 x 15 x 5 mm with the sheet layers stacked along the load; 100 cycles from 0 to 90 % strain at 10 mm/min (p. 119)
+# notes: Agent-derived: the absorbed energies printed in Fig. 6.4A (and quoted in the text: "about 1150 kJ/m3", and 626 kJ/m3 dissipated in the first cycle, p. 127) are 97-101 times the area under the loading curves of Fig. 6.3 (1148.6 against 11.49 kJ/m3 for 120-C longitudinal, first cycle; 6.26 kJ/m3 dissipated against the printed 626). They look like stress in kPa integrated over strain in percent and reported as kJ/m3; stress in Fig. 6.3 is in kPa as the text confirms (2.4 kPa), and the peak of 72.9 kPa at 90 % strain caps the area at 66 kJ/m3, so 1150 kJ/m3 cannot come from these curves. Use the curve-based columns, not absorbed_energy_fig6_4a, as energy per volume; the text's comparison with CNT aerogels (626 kJ/m3 "25% greater", p. 127) inherits the factor of 100. Each cycle's curve starts at zero crosshead strain, so the residual strains in the text (4.4 and 5.4 % after 100 transverse cycles, p. 126) cannot be read from the curves.
+# use: Run 7: how compressive strength and energy absorption of a highly porous aligned CNT assembly rise with infiltration time (60 to 120 min, 3.8 to 9.2 mg/cm3): stress at 80 % strain rises 4.3x (transverse) and 3.4x (longitudinal) while density rises 2.4x; drawn-sheet foams, not forests.
+# units: sample=-; cvi_time=min; bulk_density=mg/cm3; direction=-; compression_cycle=count; stress_at_80pct_strain=kPa; peak_stress=kPa; peak_strain=%; absorbed_energy=kJ/m3; dissipated_energy=kJ/m3; energy_loss_coefficient=-; absorbed_energy_fig6_4a=kJ/m3 (as printed)
+sample,cvi_time,bulk_density,direction,compression_cycle,stress_at_80pct_strain,peak_stress,peak_strain,absorbed_energy,dissipated_energy,energy_loss_coefficient,absorbed_energy_fig6_4a
+60-C,60,3.8,longitudinal,1,6.924,17.82,90.0,3.554,1.682,0.473,355.5
+60-C,60,3.8,longitudinal,10,5.720,17.56,90.0,2.506,0.981,0.391,243.5
+60-C,60,3.8,longitudinal,50,5.089,16.42,90.0,2.085,0.806,0.387,208.0
+60-C,60,3.8,longitudinal,100,4.642,14.60,90.0,1.838,0.730,0.397,183.4
+60-C,60,3.8,transverse,1,2.359,6.84,90.0,0.816,0.231,0.284,81.7
+60-C,60,3.8,transverse,10,2.137,6.62,90.0,0.706,0.178,0.252,70.1
+60-C,60,3.8,transverse,50,2.034,6.48,90.0,0.656,0.168,0.256,65.4
+60-C,60,3.8,transverse,100,1.994,6.42,90.0,0.640,0.163,0.255,64.0
+120-C,120,9.2,longitudinal,1,23.330,72.85,90.0,11.491,6.259,0.545,1148.6
+120-C,120,9.2,longitudinal,10,15.429,69.37,90.0,6.280,2.352,0.374,627.8
+120-C,120,9.2,longitudinal,50,12.121,60.00,90.1,4.714,1.688,0.358,470.8
+120-C,120,9.2,longitudinal,100,10.835,57.81,90.0,4.154,1.426,0.343,414.8
+120-C,120,9.2,transverse,1,10.201,38.75,90.0,3.560,1.028,0.289,356.8
+120-C,120,9.2,transverse,10,9.184,37.72,90.0,3.228,0.825,0.255,324.1
+120-C,120,9.2,transverse,50,8.540,36.14,90.0,3.004,0.731,0.243,300.2
+120-C,120,9.2,transverse,100,8.261,35.40,90.0,2.895,0.696,0.240,291.3

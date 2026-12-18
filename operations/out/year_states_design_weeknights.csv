@@ -1,0 +1,4379 @@
+t0_min,t1_min,state
+0,3360.0,not allowed to run (policy)
+3360.0,3420.0,planned maintenance
+3420.0,3430.0,automated self-test and leak test
+3430.0,3499.45,growth run
+3499.45,3565.17,growth run
+3565.17,3632.48,growth run
+3632.48,3701.67,growth run
+3701.67,3773.12,growth run
+3773.12,3842.9,growth run
+3842.9,3910.18,growth run
+3910.18,3925.18,automated self-test and leak test
+3925.18,3992.33,growth run
+3992.33,4063.35,growth run
+4063.35,4131.37,growth run
+4131.37,4198.11,growth run
+4198.11,4269.34,growth run
+4269.34,4335.69,growth run
+4335.69,4403.75,growth run
+4403.75,4470.12,growth run
+4470.12,4535.44,growth run
+4535.44,4606.44,growth run
+4606.44,4674.52,growth run
+4674.52,4741.22,growth run
+4741.22,4806.52,growth run
+4806.52,5046.52,planned maintenance
+5046.52,5136.52,planned maintenance
+5136.52,5196.52,planned maintenance
+5196.52,5206.52,automated self-test and leak test
+5206.52,5221.52,automated self-test and leak test
+5221.52,5287.93,growth run
+5287.93,5353.84,growth run
+5353.84,5368.84,automated self-test and leak test
+5368.84,5436.54,growth run
+5436.54,5504.29,growth run
+5504.29,5573.54,growth run
+5573.54,5638.85,growth run
+5638.85,5708.14,growth run
+5708.14,5777.97,growth run
+5777.97,5846.59,growth run
+5846.59,5917.69,growth run
+5917.69,5986.27,growth run
+5986.27,6056.55,growth run
+6056.55,6122.43,growth run
+6122.43,6192.73,growth run
+6192.73,6260.78,growth run
+6260.78,6280.78,planned maintenance
+6280.78,6370.78,planned maintenance
+6370.78,6385.78,automated self-test and leak test
+6385.78,6455.53,growth run
+6455.53,6523.15,growth run
+6523.15,6590.35,growth run
+6590.35,6658.54,growth run
+6658.54,6668.54,automated self-test and leak test
+6668.54,6735.78,growth run
+6735.78,6805.45,growth run
+6805.45,6820.45,automated self-test and leak test
+6820.45,6885.79,growth run
+6885.79,6956.22,growth run
+6956.22,7027.12,growth run
+7027.12,7094.72,growth run
+7094.72,7162.95,growth run
+7162.95,7230.76,growth run
+7230.76,7297.42,growth run
+7297.42,7367.6,growth run
+7367.6,7437.13,growth run
+7437.13,7507.38,growth run
+7507.38,7577.56,growth run
+7577.56,7648.01,growth run
+7648.01,7716.38,growth run
+7716.38,7731.38,planned maintenance
+7731.38,7800.95,growth run
+7800.95,7869.74,growth run
+7869.74,7937.12,growth run
+7937.12,8003.37,growth run
+8003.37,8009.37,planned maintenance
+8009.37,8080.68,growth run
+8080.68,8147.48,growth run
+8147.48,8157.48,automated self-test and leak test
+8157.48,8224.76,growth run
+8224.76,8239.76,automated self-test and leak test
+8239.76,8306.94,growth run
+8306.94,8372.55,growth run
+8372.55,8442.33,growth run
+8442.33,8508.8,growth run
+8508.8,8576.47,growth run
+8576.47,8644.74,growth run
+8644.74,8710.83,growth run
+8710.83,8778.01,growth run
+8778.01,8849.13,growth run
+8849.13,8915.39,growth run
+8915.39,8986.51,growth run
+8986.51,9053.54,growth run
+9053.54,9123.05,growth run
+9123.05,9192.17,growth run
+9192.17,9259.27,growth run
+9259.27,9327.35,growth run
+9327.35,9397.21,growth run
+9397.21,9468.63,growth run
+9468.63,9538.31,growth run
+9538.31,9605.23,growth run
+9605.23,9615.23,automated self-test and leak test
+9615.23,9685.19,growth run
+9685.19,13440.0,not allowed to run (policy)
+13440.0,13470.0,planned maintenance
+13470.0,13476.0,planned maintenance
+13476.0,13486.0,automated self-test and leak test
+13486.0,13555.0,growth run
+13555.0,13625.3,growth run
+13625.3,13696.5,growth run
+13696.5,13786.5,planned maintenance
+13786.5,13801.5,automated self-test and leak test
+13801.5,13872.74,growth run
+13872.74,13941.38,growth run
+13941.38,14007.19,growth run
+14007.19,14022.19,automated self-test and leak test
+14022.19,14091.94,growth run
+14091.94,14160.05,growth run
+14160.05,14231.1,growth run
+14231.1,14302.52,growth run
+14302.52,14371.65,growth run
+14371.65,14438.94,growth run
+14438.94,14509.58,growth run
+14509.58,14580.96,growth run
+14580.96,14651.91,growth run
+14651.91,14720.43,growth run
+14720.43,14791.09,growth run
+14791.09,14858.17,growth run
+14858.17,14926.11,growth run
+14926.11,14936.11,automated self-test and leak test
+14936.11,15003.41,growth run
+15003.41,15073.28,growth run
+15073.28,15144.58,growth run
+15144.58,15214.23,growth run
+15214.23,15282.45,growth run
+15282.45,15349.55,growth run
+15349.55,15415.27,growth run
+15415.27,15480.62,growth run
+15480.62,15495.62,automated self-test and leak test
+15495.62,15562.28,growth run
+15562.28,15628.56,growth run
+15628.56,15694.48,growth run
+15694.48,15760.87,growth run
+15760.87,15829.06,growth run
+15829.06,15898.35,growth run
+15898.35,15969.84,growth run
+15969.84,16040.66,growth run
+16040.66,16106.55,growth run
+16106.55,16174.0,growth run
+16174.0,16241.89,growth run
+16241.89,16307.39,growth run
+16307.39,16375.58,growth run
+16375.58,16445.37,growth run
+16445.37,16455.37,automated self-test and leak test
+16455.37,16522.34,growth run
+16522.34,16592.22,growth run
+16592.22,16659.45,growth run
+16659.45,16727.84,growth run
+16727.84,16793.19,growth run
+16793.19,16860.85,growth run
+16860.85,16875.85,automated self-test and leak test
+16875.85,16946.97,growth run
+16946.97,17015.24,growth run
+17015.24,17084.73,growth run
+17084.73,17155.41,growth run
+17155.41,17224.11,growth run
+17224.11,17291.44,growth run
+17291.44,17360.45,growth run
+17360.45,17428.85,growth run
+17428.85,17498.58,growth run
+17498.58,17566.73,growth run
+17566.73,17636.97,growth run
+17636.97,17705.2,growth run
+17705.2,17772.16,growth run
+17772.16,17862.16,planned maintenance
+17862.16,17997.16,planned maintenance
+17997.16,18027.16,planned maintenance
+18027.16,18042.16,planned maintenance
+18042.16,18052.16,automated self-test and leak test
+18052.16,18067.16,automated self-test and leak test
+18067.16,18135.12,growth run
+18135.12,18141.12,planned maintenance
+18141.12,18206.57,growth run
+18206.57,18272.73,growth run
+18272.73,18339.63,growth run
+18339.63,18354.63,automated self-test and leak test
+18354.63,18421.63,growth run
+18421.63,18489.51,growth run
+18489.51,18560.29,growth run
+18560.29,18628.54,growth run
+18628.54,18699.21,growth run
+18699.21,18743.17,growth run (aborted by a fault)
+18743.17,18746.17,automatic recovery
+18746.17,18811.99,growth run
+18811.99,18877.33,growth run
+18877.33,18942.97,growth run
+18942.97,19014.37,growth run
+19014.37,19080.56,growth run
+19080.56,19151.77,growth run
+19151.77,19222.76,growth run
+19222.76,19293.76,growth run
+19293.76,19368.76,gas cylinder change
+19368.76,19383.76,automated self-test and leak test
+19383.76,19449.41,growth run
+19449.41,19515.2,growth run
+19515.2,19525.2,automated self-test and leak test
+19525.2,19593.29,growth run
+19593.29,19663.27,growth run
+19663.27,19730.5,growth run
+19730.5,19799.73,growth run
+19799.73,24960.0,not allowed to run (policy)
+24960.0,24970.0,automated self-test and leak test
+24970.0,25037.25,growth run
+25037.25,25103.39,growth run
+25103.39,25168.75,growth run
+25168.75,25236.49,growth run
+25236.49,25306.06,growth run
+25306.06,25371.93,growth run
+25371.93,25438.98,growth run
+25438.98,25505.22,growth run
+25505.22,25520.22,automated self-test and leak test
+25520.22,25589.62,growth run
+25589.62,25658.94,growth run
+25658.94,25728.42,growth run
+25728.42,25799.44,growth run
+25799.44,25865.8,growth run
+25865.8,25935.34,growth run
+25935.34,26005.04,growth run
+26005.04,26074.14,growth run
+26074.14,26139.77,growth run
+26139.77,26208.57,growth run
+26208.57,26275.13,growth run
+26275.13,26340.53,growth run
+26340.53,26406.36,growth run
+26406.36,26477.78,growth run
+26477.78,26487.78,automated self-test and leak test
+26487.78,26557.98,growth run
+26557.98,26626.98,growth run
+26626.98,26630.98,automatic recovery
+26630.98,26702.45,growth run
+26702.45,26768.43,growth run
+26768.43,26858.43,planned maintenance
+26858.43,26873.43,automated self-test and leak test
+26873.43,26939.55,growth run
+26939.55,27008.65,growth run
+27008.65,27023.65,automated self-test and leak test
+27023.65,27091.28,growth run
+27091.28,27161.3,growth run
+27161.3,27231.36,growth run
+27231.36,27299.89,growth run
+27299.89,27369.9,growth run
+27369.9,27439.69,growth run
+27439.69,27508.72,growth run
+27508.72,27577.49,growth run
+27577.49,27643.07,growth run
+27643.07,27709.15,growth run
+27709.15,27776.92,growth run
+27776.92,27843.41,growth run
+27843.41,27911.81,growth run
+27911.81,27978.21,growth run
+27978.21,27988.21,automated self-test and leak test
+27988.21,28059.41,growth run
+28059.41,28127.22,growth run
+28127.22,28142.22,planned maintenance
+28142.22,28209.45,growth run
+28209.45,28280.47,growth run
+28280.47,28286.47,planned maintenance
+28286.47,28354.36,growth run
+28354.36,28425.44,growth run
+28425.44,28440.44,automated self-test and leak test
+28440.44,28506.08,growth run
+28506.08,28577.12,growth run
+28577.12,28643.45,growth run
+28643.45,28709.28,growth run
+28709.28,28779.08,growth run
+28779.08,28847.09,growth run
+28847.09,28915.74,growth run
+28915.74,28985.84,growth run
+28985.84,29054.41,growth run
+29054.41,29120.25,growth run
+29120.25,29186.07,growth run
+29186.07,29253.52,growth run
+29253.52,29321.94,growth run
+29321.94,29366.94,gas cylinder change
+29366.94,29381.94,automated self-test and leak test
+29381.94,29451.38,growth run
+29451.38,29461.38,automated self-test and leak test
+29461.38,29532.6,growth run
+29532.6,29598.22,growth run
+29598.22,29667.8,growth run
+29667.8,29735.49,growth run
+29735.49,29803.87,growth run
+29803.87,29874.41,growth run
+29874.41,33600.0,not allowed to run (policy)
+33600.0,33610.0,automated self-test and leak test
+33610.0,33680.09,growth run
+33680.09,33749.27,growth run
+33749.27,33820.28,growth run
+33820.28,33886.45,growth run
+33886.45,33955.4,growth run
+33955.4,34022.44,growth run
+34022.44,34052.44,planned maintenance
+34052.44,34122.75,growth run
+34122.75,34193.11,growth run
+34193.11,34208.11,automated self-test and leak test
+34208.11,34278.53,growth run
+34278.53,34348.06,growth run
+34348.06,34418.33,growth run
+34418.33,34489.1,growth run
+34489.1,34558.68,growth run
+34558.68,34626.31,growth run
+34626.31,34697.51,growth run
+34697.51,34767.28,growth run
+34767.28,34835.0,growth run
+34835.0,34903.01,growth run
+34903.01,34968.39,growth run
+34968.39,35035.28,growth run
+35035.28,35106.53,growth run
+35106.53,35196.53,planned maintenance
+35196.53,35206.53,automated self-test and leak test
+35206.53,35221.53,automated self-test and leak test
+35221.53,35288.73,growth run
+35288.73,35355.55,growth run
+35355.55,35425.89,growth run
+35425.89,35492.21,growth run
+35492.21,35559.58,growth run
+35559.58,35629.0,growth run
+35629.0,35644.0,automated self-test and leak test
+35644.0,35711.18,growth run
+35711.18,35778.73,growth run
+35778.73,35848.41,growth run
+35848.41,35916.58,growth run
+35916.58,35988.02,growth run
+35988.02,36057.4,growth run
+36057.4,36123.59,growth run
+36123.59,36193.22,growth run
+36193.22,36261.35,growth run
+36261.35,36330.38,growth run
+36330.38,36397.26,growth run
+36397.26,36462.85,growth run
+36462.85,36531.22,growth run
+36531.22,36596.56,growth run
+36596.56,36664.56,growth run
+36664.56,36674.56,automated self-test and leak test
+36674.56,36742.37,growth run
+36742.37,36810.29,growth run
+36810.29,36880.5,growth run
+36880.5,36948.05,growth run
+36948.05,37018.86,growth run
+37018.86,37089.32,growth run
+37089.32,37104.32,automated self-test and leak test
+37104.32,37169.86,growth run
+37169.86,37235.27,growth run
+37235.27,37306.74,growth run
+37306.74,37376.47,growth run
+37376.47,37442.85,growth run
+37442.85,37513.34,growth run
+37513.34,37582.12,growth run
+37582.12,37651.82,growth run
+37651.82,37721.46,growth run
+37721.46,37789.57,growth run
+37789.57,37856.01,growth run
+37856.01,37923.38,growth run
+37923.38,37938.38,planned maintenance
+37938.38,38004.08,growth run
+38004.08,38034.08,planned maintenance
+38034.08,38102.41,growth run
+38102.41,38169.78,growth run
+38169.78,38179.78,automated self-test and leak test
+38179.78,38245.42,growth run
+38245.42,38260.42,planned maintenance
+38260.42,38327.39,growth run
+38327.39,38394.75,growth run
+38394.75,38400.75,planned maintenance
+38400.75,38471.5,growth run
+38471.5,38486.5,automated self-test and leak test
+38486.5,38553.9,growth run
+38553.9,38623.36,growth run
+38623.36,38626.36,automatic recovery
+38626.36,38694.88,growth run
+38694.88,38760.88,growth run
+38760.88,38831.31,growth run
+38831.31,38901.8,growth run
+38901.8,38969.28,growth run
+38969.28,39038.73,growth run
+39038.73,39109.74,growth run
+39109.74,39180.02,growth run
+39180.02,39247.14,growth run
+39247.14,39316.17,growth run
+39316.17,39382.06,growth run
+39382.06,39472.06,planned maintenance
+39472.06,39547.06,gas cylinder change
+39547.06,39562.06,automated self-test and leak test
+39562.06,39629.54,growth run
+39629.54,39639.54,automated self-test and leak test
+39639.54,39710.48,growth run
+39710.48,39780.73,growth run
+39780.73,39846.76,growth run
+39846.76,39913.82,growth run
+39913.82,43680.0,not allowed to run (policy)
+43680.0,43695.44,waiting for a person (fault)
+43695.44,43760.94,repair by a person
+43760.94,43805.94,planned maintenance
+43805.94,43820.94,planned maintenance
+43820.94,43835.94,planned maintenance
+43835.94,44015.94,planned maintenance
+44015.94,44025.94,automated self-test and leak test
+44025.94,44040.94,automated self-test and leak test
+44040.94,44107.75,growth run
+44107.75,44174.44,growth run
+44174.44,44244.07,growth run
+44244.07,44259.07,automated self-test and leak test
+44259.07,44328.47,growth run
+44328.47,44397.01,growth run
+44397.01,44464.76,growth run
+44464.76,44534.36,growth run
+44534.36,44601.87,growth run
+44601.87,44670.32,growth run
+44670.32,44739.48,growth run
+44739.48,44807.0,growth run
+44807.0,44875.83,growth run
+44875.83,44946.37,growth run
+44946.37,45014.23,growth run
+45014.23,45082.57,growth run
+45082.57,45150.36,growth run
+45150.36,45218.26,growth run
+45218.26,45286.49,growth run
+45286.49,45355.6,growth run
+45355.6,45421.68,growth run
+45421.68,45488.58,growth run
+45488.58,45498.58,automated self-test and leak test
+45498.58,45568.69,growth run
+45568.69,45636.07,growth run
+45636.07,45703.96,growth run
+45703.96,45718.96,automated self-test and leak test
+45718.96,45785.83,growth run
+45785.83,45853.47,growth run
+45853.47,45922.38,growth run
+45922.38,45988.99,growth run
+45988.99,46057.07,growth run
+46057.07,46123.64,growth run
+46123.64,46190.01,growth run
+46190.01,46257.41,growth run
+46257.41,46325.9,growth run
+46325.9,46393.28,growth run
+46393.28,46459.28,growth run
+46459.28,46526.05,growth run
+46526.05,46593.29,growth run
+46593.29,46661.92,growth run
+46661.92,46731.67,growth run
+46731.67,46800.89,growth run
+46800.89,46867.71,growth run
+46867.71,46936.41,growth run
+46936.41,47001.99,growth run
+47001.99,47011.99,automated self-test and leak test
+47011.99,47079.48,growth run
+47079.48,47150.05,growth run
+47150.05,47165.05,automated self-test and leak test
+47165.05,47236.05,growth run
+47236.05,47306.37,growth run
+47306.37,47372.94,growth run
+47372.94,47442.38,growth run
+47442.38,47512.67,growth run
+47512.67,47580.86,growth run
+47580.86,47646.58,growth run
+47646.58,47715.05,growth run
+47715.05,47783.53,growth run
+47783.53,47851.54,growth run
+47851.54,47922.66,growth run
+47922.66,47988.6,growth run
+47988.6,48058.39,growth run
+48058.39,48148.39,planned maintenance
+48148.39,48208.39,planned maintenance
+48208.39,48223.39,automated self-test and leak test
+48223.39,48289.09,growth run
+48289.09,48355.76,growth run
+48355.76,48370.76,planned maintenance
+48370.76,48439.77,growth run
+48439.77,48499.77,planned maintenance
+48499.77,48505.77,planned maintenance
+48505.77,48515.77,automated self-test and leak test
+48515.77,48583.01,growth run
+48583.01,48598.01,automated self-test and leak test
+48598.01,48664.38,growth run
+48664.38,48731.45,growth run
+48731.45,48800.56,growth run
+48800.56,48867.41,growth run
+48867.41,48938.19,growth run
+48938.19,49006.55,growth run
+49006.55,49071.9,growth run
+49071.9,49141.96,growth run
+49141.96,49211.11,growth run
+49211.11,49278.82,growth run
+49278.82,49350.14,growth run
+49350.14,49418.21,growth run
+49418.21,49488.91,growth run
+49488.91,49533.91,gas cylinder change
+49533.91,49668.91,planned maintenance
+49668.91,49683.91,automated self-test and leak test
+49683.91,49754.0,growth run
+49754.0,49825.43,growth run
+49825.43,49893.23,growth run
+49893.23,49963.98,growth run
+49963.98,49973.98,automated self-test and leak test
+49973.98,50039.53,growth run
+50039.53,53760.0,not allowed to run (policy)
+53760.0,53780.0,planned maintenance
+53780.0,53900.0,planned maintenance
+53900.0,53910.0,automated self-test and leak test
+53910.0,53980.59,growth run
+53980.59,54020.39,growth run (aborted by a fault)
+54020.39,54030.39,automatic recovery
+54030.39,54097.23,growth run
+54097.23,54168.11,growth run
+54168.11,54239.53,growth run
+54239.53,54309.38,growth run
+54309.38,54324.38,automated self-test and leak test
+54324.38,54395.84,growth run
+54395.84,54464.26,growth run
+54464.26,54530.79,growth run
+54530.79,54599.35,growth run
+54599.35,54668.63,growth run
+54668.63,54739.9,growth run
+54739.9,54806.52,growth run
+54806.52,54877.12,growth run
+54877.12,54944.97,growth run
+54944.97,55014.83,growth run
+55014.83,55086.15,growth run
+55086.15,55150.81,growth run (aborted by a fault)
+55150.81,55153.81,automatic recovery
+55153.81,55220.29,growth run
+55220.29,55288.98,growth run
+55288.98,55356.88,growth run
+55356.88,55366.88,automated self-test and leak test
+55366.88,55435.73,growth run
+55435.73,55504.72,growth run
+55504.72,55515.22,growth run (aborted by a fault)
+55515.22,55557.17,waiting for a person (fault)
+55557.17,55594.81,repair by a person
+55594.81,55661.37,growth run
+55661.37,55729.0,growth run
+55729.0,55798.63,growth run
+55798.63,55813.63,automated self-test and leak test
+55813.63,55882.29,growth run
+55882.29,55953.09,growth run
+55953.09,56021.69,growth run
+56021.69,56090.74,growth run
+56090.74,56161.2,growth run
+56161.2,56230.18,growth run
+56230.18,56300.19,growth run
+56300.19,56367.21,growth run
+56367.21,56435.82,growth run
+56435.82,56507.27,growth run
+56507.27,56575.8,growth run
+56575.8,56583.09,growth run (aborted by a fault)
+56583.09,56650.01,waiting for a person (fault)
+56650.01,56700.91,repair by a person
+56700.91,56790.91,planned maintenance
+56790.91,56805.91,automated self-test and leak test
+56805.91,56872.2,growth run
+56872.2,56882.2,automated self-test and leak test
+56882.2,56951.72,growth run
+56951.72,57017.08,growth run
+57017.08,57087.54,growth run
+57087.54,57158.73,growth run
+57158.73,57226.5,growth run
+57226.5,57241.5,automated self-test and leak test
+57241.5,57309.53,growth run
+57309.53,57377.43,growth run
+57377.43,57448.81,growth run
+57448.81,57519.3,growth run
+57519.3,57589.91,growth run
+57589.91,57657.43,growth run
+57657.43,57723.62,growth run
+57723.62,57792.84,growth run
+57792.84,57859.18,growth run
+57859.18,57926.59,growth run
+57926.59,57996.17,growth run
+57996.17,58067.36,growth run
+58067.36,58137.6,growth run
+58137.6,58167.6,planned maintenance
+58167.6,58173.6,planned maintenance
+58173.6,58241.62,growth run
+58241.62,58312.46,growth run
+58312.46,58379.81,growth run
+58379.81,58389.81,automated self-test and leak test
+58389.81,58458.95,growth run
+58458.95,58473.95,planned maintenance
+58473.95,58539.72,growth run
+58539.72,58605.55,growth run
+58605.55,58611.55,planned maintenance
+58611.55,58682.75,growth run
+58682.75,58697.75,automated self-test and leak test
+58697.75,58767.93,growth run
+58767.93,58838.49,growth run
+58838.49,58904.36,growth run
+58904.36,58970.93,growth run
+58970.93,59037.83,growth run
+59037.83,59104.42,growth run
+59104.42,59171.85,growth run
+59171.85,59242.63,growth run
+59242.63,59308.6,growth run
+59308.6,59377.59,growth run
+59377.59,59443.04,growth run
+59443.04,59513.23,growth run
+59513.23,59581.91,growth run
+59581.91,59626.91,gas cylinder change
+59626.91,59701.91,gas cylinder change
+59701.91,59716.91,automated self-test and leak test
+59716.91,59785.38,growth run
+59785.38,59850.79,growth run
+59850.79,59860.79,automated self-test and leak test
+59860.79,59929.81,growth run
+59929.81,59998.9,growth run
+59998.9,60065.68,growth run
+60065.68,63840.0,not allowed to run (policy)
+63840.0,63870.0,planned maintenance
+63870.0,63960.0,planned maintenance
+63960.0,63970.0,automated self-test and leak test
+63970.0,64038.2,growth run
+64038.2,64105.01,growth run
+64105.01,64171.63,growth run
+64171.63,64241.65,growth run
+64241.65,64309.9,growth run
+64309.9,64375.28,growth run
+64375.28,64440.85,growth run
+64440.85,64455.85,automated self-test and leak test
+64455.85,64523.81,growth run
+64523.81,64589.3,growth run
+64589.3,64658.65,growth run
+64658.65,64724.52,growth run
+64724.52,64795.19,growth run
+64795.19,64863.06,growth run
+64863.06,64929.1,growth run
+64929.1,64998.44,growth run
+64998.44,65066.56,growth run
+65066.56,65132.56,growth run
+65132.56,65199.21,growth run
+65199.21,65266.75,growth run
+65266.75,65296.99,growth run (aborted by a fault)
+65296.99,65306.99,automatic recovery
+65306.99,65396.99,planned maintenance
+65396.99,65411.99,automated self-test and leak test
+65411.99,65421.99,automated self-test and leak test
+65421.99,65489.2,growth run
+65489.2,65559.27,growth run
+65559.27,65625.94,growth run
+65625.94,65696.1,growth run
+65696.1,65762.59,growth run
+65762.59,65832.56,growth run
+65832.56,65847.56,automated self-test and leak test
+65847.56,65917.59,growth run
+65917.59,65984.17,growth run
+65984.17,66053.16,growth run
+66053.16,66124.52,growth run
+66124.52,66191.77,growth run
+66191.77,66263.04,growth run
+66263.04,66331.3,growth run
+66331.3,66398.57,growth run
+66398.57,66469.69,growth run
+66469.69,66535.83,growth run
+66535.83,66604.08,growth run
+66604.08,66674.59,growth run
+66674.59,66743.99,growth run
+66743.99,66812.34,growth run
+66812.34,66883.52,growth run
+66883.52,66893.52,automated self-test and leak test
+66893.52,66961.11,growth run
+66961.11,67032.44,growth run
+67032.44,67100.99,growth run
+67100.99,67170.91,growth run
+67170.91,67240.99,growth run
+67240.99,67311.08,growth run
+67311.08,67326.08,automated self-test and leak test
+67326.08,67393.26,growth run
+67393.26,67460.27,growth run
+67460.27,67528.53,growth run
+67528.53,67598.58,growth run
+67598.58,67667.67,growth run
+67667.67,67735.39,growth run
+67735.39,67801.25,growth run
+67801.25,67871.3,growth run
+67871.3,67937.01,growth run
+67937.01,68003.83,growth run
+68003.83,68072.06,growth run
+68072.06,68142.47,growth run
+68142.47,68213.21,growth run
+68213.21,68278.96,growth run
+68278.96,68348.08,growth run
+68348.08,68358.08,automated self-test and leak test
+68358.08,68425.16,growth run
+68425.16,68491.97,growth run
+68491.97,68558.28,growth run
+68558.28,68573.28,planned maintenance
+68573.28,68641.39,growth run
+68641.39,68711.76,growth run
+68711.76,68726.76,automated self-test and leak test
+68726.76,68796.55,growth run
+68796.55,68865.28,growth run
+68865.28,68931.65,growth run
+68931.65,69001.71,growth run
+69001.71,69071.9,growth run
+69071.9,69137.96,growth run
+69137.96,69203.8,growth run
+69203.8,69269.8,growth run
+69269.8,69340.62,growth run
+69340.62,69411.04,growth run
+69411.04,69479.99,growth run
+69479.99,69549.37,growth run
+69549.37,69617.62,growth run
+69617.62,69707.62,planned maintenance
+69707.62,69767.62,planned maintenance
+69767.62,69773.62,planned maintenance
+69773.62,69788.62,automated self-test and leak test
+69788.62,69859.1,growth run
+69859.1,69869.1,automated self-test and leak test
+69869.1,69937.24,growth run
+69937.24,70004.12,growth run
+70004.12,70075.3,growth run
+70075.3,70144.76,growth run
+70144.76,75360.0,not allowed to run (policy)
+75360.0,75370.0,automated self-test and leak test
+75370.0,75437.46,growth run
+75437.46,75507.04,growth run
+75507.04,75576.77,growth run
+75576.77,75646.45,growth run
+75646.45,75714.57,growth run
+75714.57,75785.42,growth run
+75785.42,75851.66,growth run
+75851.66,75918.2,growth run
+75918.2,75933.2,automated self-test and leak test
+75933.2,75998.68,growth run
+75998.68,76067.17,growth run
+76067.17,76137.22,growth run
+76137.22,76203.55,growth run
+76203.55,76270.9,growth run
+76270.9,76336.78,growth run
+76336.78,76405.18,growth run
+76405.18,76475.51,growth run
+76475.51,76543.0,growth run
+76543.0,76612.55,growth run
+76612.55,76680.61,growth run
+76680.61,76746.48,growth run
+76746.48,76815.18,growth run
+76815.18,76825.18,automated self-test and leak test
+76825.18,76891.22,growth run
+76891.22,76961.58,growth run
+76961.58,77021.58,planned maintenance
+77021.58,77091.92,growth run
+77091.92,77158.82,growth run
+77158.82,77227.98,growth run
+77227.98,77296.09,growth run
+77296.09,77366.87,growth run
+77366.87,77381.87,automated self-test and leak test
+77381.87,77452.7,growth run
+77452.7,77518.15,growth run
+77518.15,77584.49,growth run
+77584.49,77650.74,growth run
+77650.74,77718.46,growth run
+77718.46,77787.99,growth run
+77787.99,77855.79,growth run
+77855.79,77924.21,growth run
+77924.21,77991.03,growth run
+77991.03,78061.74,growth run
+78061.74,78131.65,growth run
+78131.65,78199.49,growth run
+78199.49,78266.97,growth run
+78266.97,78296.97,planned maintenance
+78296.97,78306.97,automated self-test and leak test
+78306.97,78378.07,growth run
+78378.07,78444.76,growth run
+78444.76,78515.34,growth run
+78515.34,78585.6,growth run
+78585.6,78675.6,planned maintenance
+78675.6,78690.6,planned maintenance
+78690.6,78705.6,automated self-test and leak test
+78705.6,78774.21,growth run
+78774.21,78842.66,growth run
+78842.66,78857.66,automated self-test and leak test
+78857.66,78923.78,growth run
+78923.78,78993.06,growth run
+78993.06,79061.33,growth run
+79061.33,79129.24,growth run
+79129.24,79195.82,growth run
+79195.82,79261.19,growth run
+79261.19,79332.08,growth run
+79332.08,79397.84,growth run
+79397.84,79463.91,growth run
+79463.91,79529.48,growth run
+79529.48,79596.05,growth run
+79596.05,79664.23,growth run
+79664.23,79731.8,growth run
+79731.8,79776.8,gas cylinder change
+79776.8,79851.8,gas cylinder change
+79851.8,79861.8,automated self-test and leak test
+79861.8,79867.8,planned maintenance
+79867.8,79882.8,automated self-test and leak test
+79882.8,79951.78,growth run
+79951.78,80020.36,growth run
+80020.36,80089.39,growth run
+80089.39,80156.43,growth run
+80156.43,80223.24,growth run
+80223.24,84000.0,not allowed to run (policy)
+84000.0,84010.0,automatic recovery
+84010.0,84040.0,planned maintenance
+84040.0,84055.0,planned maintenance
+84055.0,84065.0,automated self-test and leak test
+84065.0,84134.26,growth run
+84134.26,84201.82,growth run
+84201.82,84271.31,growth run
+84271.31,84342.16,growth run
+84342.16,84410.84,growth run
+84410.84,84481.86,growth run
+84481.86,84550.36,growth run
+84550.36,84565.36,automated self-test and leak test
+84565.36,84633.69,growth run
+84633.69,84704.32,growth run
+84704.32,84774.72,growth run
+84774.72,84842.77,growth run
+84842.77,84872.95,growth run (aborted by a fault)
+84872.95,84882.95,automatic recovery
+84882.95,84952.79,growth run
+84952.79,85022.39,growth run
+85022.39,85092.83,growth run
+85092.83,85160.25,growth run
+85160.25,85226.3,growth run
+85226.3,85292.46,growth run
+85292.46,85358.53,growth run
+85358.53,85426.62,growth run
+85426.62,85494.09,growth run
+85494.09,85629.09,planned maintenance
+85629.09,85639.09,automated self-test and leak test
+85639.09,85654.09,automated self-test and leak test
+85654.09,85721.23,growth run
+85721.23,85791.92,growth run
+85791.92,85859.23,growth run
+85859.23,85925.07,growth run
+85925.07,85991.1,growth run
+85991.1,86006.1,automated self-test and leak test
+86006.1,86077.59,growth run
+86077.59,86144.08,growth run
+86144.08,86214.31,growth run
+86214.31,86285.12,growth run
+86285.12,86351.43,growth run
+86351.43,86421.38,growth run
+86421.38,86490.0,growth run
+86490.0,86557.05,growth run
+86557.05,86625.02,growth run
+86625.02,86692.01,growth run
+86692.01,86762.61,growth run
+86762.61,86830.7,growth run
+86830.7,86896.37,growth run
+86896.37,86986.37,planned maintenance
+86986.37,87001.37,automated self-test and leak test
+87001.37,87071.11,growth run
+87071.11,87141.5,growth run
+87141.5,87151.5,automated self-test and leak test
+87151.5,87218.55,growth run
+87218.55,87287.72,growth run
+87287.72,87354.16,growth run
+87354.16,87421.7,growth run
+87421.7,87436.7,automated self-test and leak test
+87436.7,87506.49,growth run
+87506.49,88349.85,waiting for a person (fault)
+88349.85,88383.67,repair by a person
+88383.67,88398.67,planned maintenance
+88398.67,88443.67,planned maintenance
+88443.67,88512.97,growth run
+88512.97,88582.11,growth run
+88582.11,88650.76,growth run
+88650.76,88660.76,automated self-test and leak test
+88660.76,88727.33,growth run
+88727.33,88797.71,growth run
+88797.71,88812.71,planned maintenance
+88812.71,88882.71,growth run
+88882.71,88897.71,automated self-test and leak test
+88897.71,88965.56,growth run
+88965.56,89036.42,growth run
+89036.42,89102.55,growth run
+89102.55,89169.92,growth run
+89169.92,89236.59,growth run
+89236.59,89307.44,growth run
+89307.44,89373.43,growth run
+89373.43,89439.72,growth run
+89439.72,89507.26,growth run
+89507.26,89576.63,growth run
+89576.63,89642.27,growth run
+89642.27,89710.9,growth run
+89710.9,89781.67,growth run
+89781.67,89849.48,growth run
+89849.48,89917.31,growth run
+89917.31,89987.02,growth run
+89987.02,89993.02,planned maintenance
+89993.02,90058.63,growth run
+90058.63,90124.22,growth run
+90124.22,90134.22,automated self-test and leak test
+90134.22,90201.38,growth run
+90201.38,90271.51,growth run
+90271.51,90291.78,growth run (aborted by a fault)
+90291.78,90301.78,automatic recovery
+90301.78,94080.0,not allowed to run (policy)
+94080.0,94090.0,automatic recovery
+94090.0,94150.0,planned maintenance
+94150.0,94210.0,planned maintenance
+94210.0,94220.0,automated self-test and leak test
+94220.0,94290.82,growth run
+94290.82,94359.65,growth run
+94359.65,94426.63,growth run
+94426.63,94497.42,growth run
+94497.42,94564.91,growth run
+94564.91,94633.73,growth run
+94633.73,94648.73,automated self-test and leak test
+94648.73,94714.27,growth run
+94714.27,94782.26,growth run
+94782.26,94849.79,growth run
+94849.79,94916.32,growth run
+94916.32,94986.8,growth run
+94986.8,95057.33,growth run
+95057.33,95128.07,growth run
+95128.07,95194.56,growth run
+95194.56,95545.55,waiting for a person (fault)
+95545.55,95566.9,repair by a person
+95566.9,95637.97,growth run
+95637.97,95709.12,growth run
+95709.12,95799.12,planned maintenance
+95799.12,95809.12,automated self-test and leak test
+95809.12,95824.12,automated self-test and leak test
+95824.12,95891.77,growth run
+95891.77,95958.2,growth run
+95958.2,96028.09,growth run
+96028.09,96095.9,growth run
+96095.9,96110.9,automated self-test and leak test
+96110.9,96177.04,growth run
+96177.04,96245.14,growth run
+96245.14,96313.04,growth run
+96313.04,96382.21,growth run
+96382.21,96450.55,growth run
+96450.55,96521.47,growth run
+96521.47,96588.22,growth run
+96588.22,96654.31,growth run
+96654.31,96723.45,growth run
+96723.45,96789.68,growth run
+96789.68,96860.69,growth run
+96860.69,96931.77,growth run
+96931.77,96998.81,growth run
+96998.81,97066.87,growth run
+97066.87,97137.12,growth run
+97137.12,97205.88,growth run
+97205.88,97271.74,growth run (aborted by a fault)
+97271.74,97311.34,waiting for a person (fault)
+97311.34,97347.85,repair by a person
+97347.85,97384.3,waiting for a person (fault)
+97384.3,97411.57,repair by a person
+97347.85,97357.85,automated self-test and leak test
+97421.57,97488.25,growth run
+97488.25,97556.38,growth run
+97556.38,97571.38,automated self-test and leak test
+97571.38,97637.3,growth run
+97637.3,97708.55,growth run
+97708.55,97779.92,growth run
+97779.92,97847.36,growth run
+97847.36,97916.88,growth run
+97916.88,97987.49,growth run
+97987.49,98057.69,growth run
+98057.69,98129.08,growth run
+98129.08,98199.28,growth run
+98199.28,98267.96,growth run
+98267.96,98336.36,growth run
+98336.36,98407.2,growth run
+98407.2,98427.2,planned maintenance
+98427.2,98495.3,growth run
+98495.3,98565.83,growth run
+98565.83,98631.17,growth run
+98631.17,98700.35,growth run
+98700.35,98766.19,growth run
+98766.19,98832.39,growth run
+98832.39,98898.82,growth run
+98898.82,98913.82,planned maintenance
+98913.82,98923.82,automated self-test and leak test
+98923.82,98989.71,growth run
+98989.71,99004.71,automated self-test and leak test
+99004.71,99075.38,growth run
+99075.38,99145.11,growth run
+99145.11,99211.5,growth run
+99211.5,99280.34,growth run
+99280.34,99348.85,growth run
+99348.85,99419.88,growth run
+99419.88,99485.98,growth run
+99485.98,99508.7,growth run (aborted by a fault)
+99508.7,99840.62,waiting for a person (fault)
+99840.62,99883.66,repair by a person
+99883.66,99928.66,gas cylinder change
+99928.66,100003.66,gas cylinder change
+100003.66,100093.66,planned maintenance
+100093.66,100099.66,planned maintenance
+100099.66,100114.66,automated self-test and leak test
+100114.66,100184.18,growth run
+100184.18,100250.26,growth run
+100250.26,100318.13,growth run
+100318.13,100386.87,growth run
+100386.87,104160.0,not allowed to run (policy)
+104160.0,104170.0,automatic recovery
+104170.0,104200.0,planned maintenance
+104200.0,104206.0,planned maintenance
+104206.0,104216.0,automated self-test and leak test
+104216.0,104286.48,growth run
+104286.48,104357.54,growth run
+104357.54,104427.2,growth run
+104427.2,104494.17,growth run
+104494.17,104561.15,growth run
+104561.15,104630.47,growth run
+104630.47,104700.93,growth run
+104700.93,104715.93,automated self-test and leak test
+104715.93,104781.5,growth run
+104781.5,104852.36,growth run
+104852.36,104923.48,growth run
+104923.48,104993.01,growth run
+104993.01,105062.75,growth run
+105062.75,105130.76,growth run
+105130.76,105196.81,growth run
+105196.81,105263.03,growth run
+105263.03,105333.23,growth run
+105333.23,105401.31,growth run
+105401.31,105470.69,growth run
+105470.69,105539.5,growth run
+105539.5,105608.26,growth run
+105608.26,105676.92,growth run
+105676.92,105686.92,automated self-test and leak test
+105686.92,105753.45,growth run
+105753.45,105820.3,growth run
+105820.3,105889.71,growth run
+105889.71,105958.6,growth run
+105958.6,106030.08,growth run
+106030.08,106097.92,growth run
+106097.92,106163.58,growth run
+106163.58,106178.58,automated self-test and leak test
+106178.58,106248.77,growth run
+106248.77,106320.13,growth run
+106320.13,106386.07,growth run
+106386.07,106456.16,growth run
+106456.16,106521.53,growth run
+106521.53,106592.02,growth run
+106592.02,106658.7,growth run
+106658.7,106729.21,growth run
+106729.21,106795.08,growth run
+106795.08,106861.58,growth run
+106861.58,106929.17,growth run
+106929.17,106993.0,growth run (aborted by a fault)
+106993.0,107049.46,waiting for a person (fault)
+107049.46,107068.91,repair by a person
+107068.91,107140.34,growth run
+107140.34,107150.34,automated self-test and leak test
+107150.34,107218.49,growth run
+107218.49,107288.67,growth run
+107288.67,107358.13,growth run
+107358.13,107425.93,growth run
+107425.93,107496.49,growth run
+107496.49,107586.49,planned maintenance
+107586.49,107601.49,automated self-test and leak test
+107601.49,107671.55,growth run
+107671.55,107739.1,growth run
+107739.1,107807.28,growth run
+107807.28,107874.71,growth run
+107874.71,107941.08,growth run
+107941.08,108006.91,growth run
+108006.91,108040.86,growth run (aborted by a fault)
+108040.86,108050.86,automatic recovery
+108050.86,108118.31,growth run
+108118.31,108187.26,growth run
+108187.26,108257.36,growth run
+108257.36,108324.33,growth run
+108324.33,108395.6,growth run
+108395.6,108464.17,growth run
+108464.17,108534.43,growth run
+108534.43,108564.43,planned maintenance
+108564.43,108633.8,growth run
+108633.8,108643.8,automated self-test and leak test
+108643.8,108712.68,growth run
+108712.68,108778.55,growth run
+108778.55,108847.72,growth run
+108847.72,108918.37,growth run
+108918.37,108984.6,growth run
+108984.6,109054.78,growth run
+109054.78,109069.78,automated self-test and leak test
+109069.78,109141.11,growth run
+109141.11,109207.83,growth run
+109207.83,109273.68,growth run
+109273.68,109342.69,growth run
+109342.69,109412.06,growth run
+109412.06,109481.94,growth run
+109481.94,109550.66,growth run
+109550.66,109620.96,growth run
+109620.96,109692.17,growth run
+109692.17,109758.23,growth run
+109758.23,109824.92,growth run
+109824.92,109891.53,growth run
+109891.53,109962.03,growth run
+109962.03,109977.03,planned maintenance
+109977.03,110046.75,growth run
+110046.75,110117.15,growth run
+110117.15,110127.15,automated self-test and leak test
+110127.15,110195.64,growth run
+110195.64,110201.64,planned maintenance
+110201.64,110267.21,growth run
+110267.21,110337.15,growth run
+110337.15,110403.8,growth run
+110403.8,110470.79,growth run
+110470.79,114240.0,not allowed to run (policy)
+114240.0,114250.0,automatic recovery
+114240.0,114250.0,automated self-test and leak test
+114260.0,114329.18,growth run
+114329.18,114397.66,growth run
+114397.66,114465.76,growth run
+114465.76,114533.47,growth run
+114533.47,114602.44,growth run
+114602.44,114670.63,growth run
+114670.63,114741.6,growth run
+114741.6,114808.24,growth run
+114808.24,114823.24,automated self-test and leak test
+114823.24,114894.73,growth run
+114894.73,114963.5,growth run
+114963.5,115034.3,growth run
+115034.3,115101.64,growth run
+115101.64,115167.78,growth run
+115167.78,115236.29,growth run
+115236.29,115302.26,growth run
+115302.26,115370.79,growth run
+115370.79,115437.98,growth run
+115437.98,115506.36,growth run
+115506.36,115574.17,growth run
+115574.17,115644.06,growth run
+115644.06,115710.25,growth run
+115710.25,115800.25,planned maintenance
+115800.25,115810.25,automated self-test and leak test
+115810.25,115825.25,automated self-test and leak test
+115825.25,115890.9,growth run
+115890.9,115956.92,growth run
+115956.92,116028.11,growth run
+116028.11,116098.75,growth run
+116098.75,116164.35,growth run
+116164.35,116231.09,growth run
+116231.09,116246.09,automated self-test and leak test
+116246.09,116314.05,growth run
+116314.05,116383.07,growth run
+116383.07,116449.32,growth run
+116449.32,116519.02,growth run
+116519.02,116589.38,growth run
+116589.38,116658.04,growth run
+116658.04,116718.79,growth run (aborted by a fault)
+116718.79,116728.79,automatic recovery
+116728.79,116794.57,growth run
+116794.57,116860.66,growth run
+116860.66,116929.79,growth run
+116929.79,116996.77,growth run
+116996.77,117066.44,growth run
+117066.44,117134.2,growth run
+117134.2,117269.2,planned maintenance
+117269.2,117279.2,automated self-test and leak test
+117279.2,117294.2,automated self-test and leak test
+117294.2,117359.7,growth run
+117359.7,117430.23,growth run
+117430.23,117499.61,growth run
+117499.61,117569.42,growth run
+117569.42,117640.47,growth run
+117640.47,117707.48,growth run
+117707.48,117722.48,automated self-test and leak test
+117722.48,117790.71,growth run
+117790.71,117859.2,growth run
+117859.2,117929.24,growth run
+117929.24,117998.3,growth run
+117998.3,118064.95,growth run
+118064.95,118135.38,growth run
+118135.38,118201.67,growth run
+118201.67,118273.08,growth run
+118273.08,118344.18,growth run
+118344.18,118414.78,growth run
+118414.78,118481.56,growth run
+118481.56,118550.39,growth run
+118550.39,118618.74,growth run
+118618.74,118686.77,growth run
+118686.77,118757.94,growth run
+118757.94,118767.94,automated self-test and leak test
+118767.94,118836.72,growth run
+118836.72,118906.67,growth run
+118906.67,118975.19,growth run
+118975.19,119043.62,growth run
+119043.62,119109.43,growth run
+119109.43,119124.43,automated self-test and leak test
+119124.43,119193.12,growth run
+119193.12,119258.76,growth run
+119258.76,119328.95,growth run
+119328.95,119394.88,growth run
+119394.88,119462.45,growth run
+119462.45,119528.47,growth run
+119528.47,119599.0,growth run
+119599.0,119668.83,growth run
+119668.83,119739.41,growth run
+119739.41,119805.66,growth run
+119805.66,119875.69,growth run
+119875.69,119943.18,growth run
+119943.18,120010.45,growth run
+120010.45,120100.45,planned maintenance
+120100.45,120145.45,gas cylinder change
+120145.45,120220.45,gas cylinder change
+120220.45,120235.45,planned maintenance
+120235.45,120245.45,automated self-test and leak test
+120245.45,120260.45,automated self-test and leak test
+120260.45,120329.45,growth run
+120329.45,120335.45,planned maintenance
+120335.45,120404.64,growth run
+120404.64,120471.32,growth run
+120471.32,120540.18,growth run
+120540.18,124320.0,not allowed to run (policy)
+124320.0,124485.0,planned maintenance
+124485.0,124515.0,planned maintenance
+124515.0,124525.0,automated self-test and leak test
+124525.0,124540.0,automated self-test and leak test
+124540.0,124606.76,growth run
+124606.76,124696.76,planned maintenance
+124696.76,124766.68,growth run
+124766.68,124833.38,growth run
+124833.38,124902.86,growth run
+124902.86,124917.86,automated self-test and leak test
+124917.86,124987.7,growth run
+124987.7,125053.8,growth run
+125053.8,125124.86,growth run
+125124.86,125194.83,growth run
+125194.83,125264.46,growth run
+125264.46,125331.68,growth run
+125331.68,125397.43,growth run
+125397.43,125462.95,growth run
+125462.95,125531.16,growth run
+125531.16,125598.88,growth run
+125598.88,125665.03,growth run
+125665.03,125734.25,growth run
+125734.25,125799.87,growth run
+125799.87,125866.57,growth run
+125866.57,125935.46,growth run
+125935.46,126001.75,growth run
+126001.75,126011.75,automated self-test and leak test
+126011.75,126081.61,growth run
+126081.61,126152.29,growth run
+126152.29,126223.04,growth run
+126223.04,126288.64,growth run
+126288.64,126359.39,growth run
+126359.39,126374.39,automated self-test and leak test
+126374.39,126444.73,growth run
+126444.73,126512.96,growth run
+126512.96,126583.53,growth run
+126583.53,126654.6,growth run
+126654.6,126658.6,automatic recovery
+126658.6,126727.89,growth run
+126727.89,126796.08,growth run
+126796.08,126863.51,growth run
+126863.51,126933.66,growth run
+126933.66,127002.89,growth run
+127002.89,127069.82,growth run
+127069.82,127137.95,growth run
+127137.95,127209.32,growth run
+127209.32,127275.54,growth run
+127275.54,127342.91,growth run
+127342.91,127408.88,growth run
+127408.88,127478.37,growth run
+127478.37,127488.37,automated self-test and leak test
+127488.37,127553.82,growth run
+127553.82,127619.97,growth run
+127619.97,127690.66,growth run
+127690.66,127758.81,growth run
+127758.81,127773.81,automated self-test and leak test
+127773.81,127842.12,growth run
+127842.12,127909.11,growth run
+127909.11,127979.61,growth run
+127979.61,128049.55,growth run
+128049.55,128115.97,growth run
+128115.97,128187.35,growth run
+128187.35,128258.27,growth run
+128258.27,128324.4,growth run
+128324.4,128392.07,growth run
+128392.07,128463.04,growth run
+128463.04,128531.52,growth run
+128531.52,128602.81,growth run
+128602.81,128670.98,growth run
+128670.98,128760.98,planned maintenance
+128760.98,128790.98,planned maintenance
+128790.98,128805.98,planned maintenance
+128805.98,128820.98,automated self-test and leak test
+128820.98,128891.62,growth run
+128891.62,128962.55,growth run
+128962.55,128972.55,automated self-test and leak test
+128972.55,129043.31,growth run
+129043.31,129109.63,growth run
+129109.63,129178.43,growth run
+129178.43,129249.73,growth run
+129249.73,129264.73,automated self-test and leak test
+129264.73,129330.58,growth run
+129330.58,129398.68,growth run
+129398.68,129468.98,growth run
+129468.98,129534.36,growth run
+129534.36,129604.38,growth run
+129604.38,129670.47,growth run
+129670.47,129739.69,growth run
+129739.69,129810.32,growth run
+129810.32,129840.11,growth run (aborted by a fault)
+129840.11,129850.11,automatic recovery
+129850.11,129920.09,growth run
+129920.09,129991.37,growth run
+129991.37,130062.29,growth run
+130062.29,130129.69,growth run
+130129.69,130199.05,growth run
+130199.05,130267.34,growth run
+130267.34,130336.1,growth run
+130336.1,134536.1,planned maintenance
+134536.1,134551.1,planned maintenance
+134551.1,134596.1,planned maintenance
+134596.1,134611.1,planned maintenance
+134611.1,134617.1,planned maintenance
+134617.1,134627.1,automated self-test and leak test
+134627.1,134642.1,automated self-test and leak test
+134642.1,134708.06,growth run
+134708.06,134777.77,growth run
+134777.77,134846.39,growth run
+134846.39,134917.21,growth run
+134917.21,134983.33,growth run
+134983.33,134998.33,automated self-test and leak test
+134998.33,135069.33,growth run
+135069.33,135137.44,growth run
+135137.44,135208.36,growth run
+135208.36,135277.67,growth run
+135277.67,135343.45,growth run
+135343.45,135411.79,growth run
+135411.79,135477.29,growth run
+135477.29,135547.0,growth run
+135547.0,135612.48,growth run
+135612.48,135678.3,growth run
+135678.3,135748.2,growth run
+135748.2,135818.89,growth run
+135818.89,135888.08,growth run
+135888.08,135953.47,growth run
+135953.47,136020.32,growth run
+136020.32,136090.91,growth run
+136090.91,136100.91,automated self-test and leak test
+136100.91,136170.22,growth run
+136170.22,136240.11,growth run
+136240.11,136311.41,growth run
+136311.41,136378.04,growth run
+136378.04,136447.55,growth run
+136447.55,136462.55,automated self-test and leak test
+136462.55,136531.44,growth run
+136531.44,136602.55,growth run
+136602.55,136668.37,growth run
+136668.37,136736.1,growth run
+136736.1,136805.78,growth run
+136805.78,136871.16,growth run
+136871.16,136942.64,growth run
+136942.64,137008.79,growth run
+137008.79,137075.49,growth run
+137075.49,137143.44,growth run
+137143.44,137294.88,waiting for a person (fault)
+137294.88,137314.57,repair by a person
+137314.57,137404.57,planned maintenance
+137404.57,137419.57,automated self-test and leak test
+137419.57,137479.57,planned maintenance
+137479.57,137550.97,growth run
+137550.97,137560.97,automated self-test and leak test
+137560.97,137629.59,growth run
+137629.59,137700.12,growth run
+137700.12,137769.69,growth run
+137769.69,137836.17,growth run
+137836.17,137851.17,automated self-test and leak test
+137851.17,137922.12,growth run
+137922.12,137987.52,growth run
+137987.52,138058.59,growth run
+138058.59,138127.37,growth run
+138127.37,138197.57,growth run
+138197.57,138268.6,growth run
+138268.6,138335.05,growth run
+138335.05,138403.68,growth run
+138403.68,138468.98,growth run
+138468.98,138534.48,growth run
+138534.48,138605.35,growth run
+138605.35,138675.98,growth run
+138675.98,138745.44,growth run
+138745.44,138805.44,planned maintenance
+138805.44,138876.73,growth run
+138876.73,138947.79,growth run
+138947.79,139018.0,growth run
+139018.0,139028.0,automated self-test and leak test
+139028.0,139099.29,growth run
+139099.29,139167.85,growth run
+139167.85,139234.98,growth run
+139234.98,139300.81,growth run
+139300.81,139315.81,automated self-test and leak test
+139315.81,139360.53,growth run (aborted by a fault)
+139360.53,140181.0,waiting for a person (fault)
+140181.0,140214.69,repair by a person
+140214.69,140259.69,gas cylinder change
+140259.69,140334.69,gas cylinder change
+140334.69,140349.69,automated self-test and leak test
+140349.69,140415.8,growth run
+140415.8,140486.16,growth run
+140486.16,140496.16,automated self-test and leak test
+140496.16,140563.15,growth run
+140563.15,140629.55,growth run
+140629.55,140700.9,growth run
+140700.9,144480.0,not allowed to run (policy)
+144480.0,144490.0,automatic recovery
+144490.0,144510.0,planned maintenance
+144510.0,144520.0,automated self-test and leak test
+144520.0,144590.57,growth run
+144590.57,144659.02,growth run
+144659.02,144726.36,growth run
+144726.36,144741.36,planned maintenance
+144741.36,144747.36,planned maintenance
+144747.36,144815.27,growth run
+144815.27,144881.62,growth run
+144881.62,144948.04,growth run
+144948.04,145017.67,growth run
+145017.67,145085.15,growth run
+145085.15,145100.15,automated self-test and leak test
+145100.15,145168.44,growth run
+145168.44,145238.31,growth run
+145238.31,145308.3,growth run
+145308.3,145377.46,growth run
+145377.46,145448.42,growth run
+145448.42,145514.03,growth run
+145514.03,145580.28,growth run
+145580.28,145650.11,growth run
+145650.11,145721.15,growth run
+145721.15,145786.68,growth run
+145786.68,145853.95,growth run
+145853.95,145924.29,growth run
+145924.29,146014.29,planned maintenance
+146014.29,146024.29,automated self-test and leak test
+146024.29,146039.29,automated self-test and leak test
+146039.29,146109.41,growth run
+146109.41,146176.96,growth run
+146176.96,146244.58,growth run
+146244.58,146312.74,growth run
+146312.74,146382.57,growth run
+146382.57,146451.64,growth run
+146451.64,146520.27,growth run
+146520.27,146535.27,automated self-test and leak test
+146535.27,146604.47,growth run
+146604.47,146675.46,growth run
+146675.46,146745.72,growth run
+146745.72,146811.79,growth run
+146811.79,146879.59,growth run
+146879.59,146945.66,growth run
+146945.66,147014.38,growth run
+147014.38,147388.69,waiting for a person (fault)
+147388.69,147399.09,repair by a person
+147399.09,147466.21,growth run
+147466.21,147476.21,automated self-test and leak test
+147476.21,147545.79,growth run
+147545.79,147613.94,growth run
+147613.94,147683.49,growth run
+147683.49,147753.84,growth run
+147753.84,147824.54,growth run
+147824.54,147895.21,growth run
+147895.21,147964.77,growth run
+147964.77,147979.77,automated self-test and leak test
+147979.77,148046.75,growth run
+148046.75,148112.22,growth run
+148112.22,148178.62,growth run
+148178.62,148246.1,growth run
+148246.1,148311.48,growth run
+148311.48,148379.73,growth run
+148379.73,148449.43,growth run
+148449.43,148520.05,growth run
+148520.05,148586.5,growth run
+148586.5,148656.81,growth run
+148656.81,148725.57,growth run
+148725.57,148795.07,growth run
+148795.07,148860.55,growth run
+148860.55,148890.55,planned maintenance
+148890.55,148920.55,planned maintenance
+148920.55,148926.55,planned maintenance
+148926.55,148936.55,automated self-test and leak test
+148936.55,149002.09,growth run
+149002.09,149069.52,growth run
+149069.52,149135.33,growth run
+149135.33,149205.61,growth run
+149205.61,149272.29,growth run
+149272.29,149338.81,growth run
+149338.81,149409.17,growth run
+149409.17,149424.17,automated self-test and leak test
+149424.17,149493.95,growth run
+149493.95,149559.29,growth run
+149559.29,149626.17,growth run
+149626.17,149692.96,growth run
+149692.96,149761.25,growth run
+149761.25,149827.09,growth run
+149827.09,149894.45,growth run
+149894.45,149965.16,growth run
+149965.16,150036.17,growth run
+150036.17,150102.81,growth run
+150102.81,150170.14,growth run
+150170.14,150236.58,growth run
+150236.58,150302.41,growth run
+150302.41,150392.41,planned maintenance
+150392.41,150527.41,planned maintenance
+150527.41,150537.41,automated self-test and leak test
+150537.41,150552.41,automated self-test and leak test
+150552.41,150620.35,growth run
+150620.35,150688.1,growth run
+150688.1,150754.08,growth run
+150754.08,150824.66,growth run
+150824.66,154560.0,not allowed to run (policy)
+154560.0,154590.0,planned maintenance
+154590.0,154600.0,automated self-test and leak test
+154600.0,154671.11,growth run
+154671.11,154738.21,growth run
+154738.21,154806.34,growth run
+154806.34,154876.65,growth run
+154876.65,154891.65,planned maintenance
+154891.65,154897.65,planned maintenance
+154897.65,154963.62,growth run
+154963.62,155034.59,growth run
+155034.59,155105.83,growth run
+155105.83,155120.83,automated self-test and leak test
+155120.83,155187.84,growth run
+155187.84,155257.35,growth run
+155257.35,155326.42,growth run
+155326.42,155393.07,growth run
+155393.07,155458.58,growth run
+155458.58,155525.26,growth run
+155525.26,155594.09,growth run
+155594.09,155660.43,growth run
+155660.43,155729.51,growth run
+155729.51,155799.58,growth run
+155799.58,155870.0,growth run
+155870.0,155936.09,growth run
+155936.09,156004.57,growth run
+156004.57,156071.0,growth run
+156071.0,156081.0,automated self-test and leak test
+156081.0,156148.11,growth run
+156148.11,156218.04,growth run
+156218.04,156286.96,growth run
+156286.96,156354.74,growth run
+156354.74,156425.04,growth run
+156425.04,156495.28,growth run
+156495.28,156561.95,growth run
+156561.95,156576.95,automated self-test and leak test
+156576.95,156645.55,growth run
+156645.55,156715.83,growth run
+156715.83,156787.31,growth run
+156787.31,156855.66,growth run
+156855.66,156924.05,growth run
+156924.05,156994.63,growth run
+156994.63,157064.07,growth run
+157064.07,157133.34,growth run
+157133.34,157200.8,growth run
+157200.8,157268.4,growth run
+157268.4,157335.9,growth run
+157335.9,157402.12,growth run
+157402.12,157471.63,growth run
+157471.63,157539.71,growth run
+157539.71,157549.71,automated self-test and leak test
+157549.71,157619.8,growth run
+157619.8,157689.59,growth run
+157689.59,157759.89,growth run
+157759.89,157828.1,growth run
+157828.1,157918.1,planned maintenance
+157918.1,157933.1,automated self-test and leak test
+157933.1,158003.28,growth run
+158003.28,158018.28,automated self-test and leak test
+158018.28,158088.8,growth run
+158088.8,158156.89,growth run
+158156.89,158224.03,growth run
+158224.03,158292.31,growth run
+158292.31,158363.17,growth run
+158363.17,158432.48,growth run
+158432.48,158501.23,growth run
+158501.23,158571.9,growth run
+158571.9,158641.85,growth run
+158641.85,158708.36,growth run
+158708.36,158776.69,growth run
+158776.69,158844.34,growth run
+158844.34,158910.2,growth run
+158910.2,158981.23,growth run
+158981.23,159052.6,growth run
+159052.6,159062.6,automated self-test and leak test
+159062.6,159131.75,growth run
+159131.75,159203.0,growth run
+159203.0,159268.5,growth run
+159268.5,159338.33,growth run
+159338.33,159406.76,growth run
+159406.76,159476.15,growth run
+159476.15,159491.15,automated self-test and leak test
+159491.15,159557.97,growth run
+159557.97,159626.63,growth run
+159626.63,159692.29,growth run
+159692.29,159758.86,growth run
+159758.86,159830.12,growth run
+159830.12,159900.25,growth run
+159900.25,159965.56,growth run
+159965.56,160036.17,growth run
+160036.17,160094.09,growth run (aborted by a fault)
+160094.09,160338.95,waiting for a person (fault)
+160338.95,160363.21,repair by a person
+160363.21,160408.21,gas cylinder change
+160408.21,160483.21,gas cylinder change
+160483.21,160498.21,automated self-test and leak test
+160498.21,160568.81,growth run
+160568.81,160578.81,automated self-test and leak test
+160578.81,160645.15,growth run
+160645.15,160710.58,growth run
+160710.58,160781.44,growth run
+160781.44,160850.63,growth run
+160850.63,160917.87,growth run
+160917.87,164640.0,not allowed to run (policy)
+164640.0,164650.0,automated self-test and leak test
+164650.0,164719.46,growth run
+164719.46,164784.96,growth run
+164784.96,164799.77,growth run (aborted by a fault)
+164799.77,164840.94,waiting for a person (fault)
+164840.94,164892.15,repair by a person
+164892.15,164960.42,growth run
+164960.42,165026.13,growth run
+165026.13,165041.13,planned maintenance
+165041.13,165047.13,planned maintenance
+165047.13,165116.41,growth run
+165116.41,165187.49,growth run
+165187.49,165202.49,automated self-test and leak test
+165202.49,165271.28,growth run
+165271.28,165336.8,growth run
+165336.8,165404.67,growth run
+165404.67,165470.31,growth run
+165470.31,165535.82,growth run
+165535.82,165603.89,growth run
+165603.89,165670.69,growth run
+165670.69,165737.78,growth run
+165737.78,165806.69,growth run
+165806.69,165875.24,growth run
+165875.24,165943.19,growth run
+165943.19,166011.26,growth run
+166011.26,166078.6,growth run
+166078.6,166144.2,growth run
+166144.2,166234.2,planned maintenance
+166234.2,166244.2,automated self-test and leak test
+166244.2,166259.2,automated self-test and leak test
+166259.2,166325.19,growth run
+166325.19,166392.4,growth run
+166392.4,166462.66,growth run
+166462.66,166532.0,growth run
+166532.0,166602.3,growth run
+166602.3,166672.53,growth run
+166672.53,166687.53,automated self-test and leak test
+166687.53,166753.09,growth run
+166753.09,166819.96,growth run
+166819.96,166888.77,growth run
+166888.77,166954.62,growth run
+166954.62,167025.38,growth run
+167025.38,167092.66,growth run
+167092.66,167160.53,growth run
+167160.53,167229.81,growth run
+167229.81,167290.38,growth run (aborted by a fault)
+167290.38,167293.38,automatic recovery
+167293.38,167360.53,growth run
+167360.53,167430.44,growth run
+167430.44,167500.5,growth run
+167500.5,167567.07,growth run
+167567.07,167634.08,growth run
+167634.08,167699.72,growth run
+167699.72,167709.72,automated self-test and leak test
+167709.72,167780.51,growth run
+167780.51,167847.56,growth run
+167847.56,167916.74,growth run
+167916.74,167985.55,growth run
+167985.55,168051.72,growth run
+168051.72,168117.42,growth run
+168117.42,168132.42,automated self-test and leak test
+168132.42,168199.4,growth run
+168199.4,168264.97,growth run
+168264.97,168334.52,growth run
+168334.52,168405.0,growth run
+168405.0,168470.44,growth run
+168470.44,168536.5,growth run
+168536.5,168606.46,growth run
+168606.46,168677.65,growth run
+168677.65,168746.22,growth run
+168746.22,168814.52,growth run
+168814.52,168880.17,growth run
+168880.17,168946.22,growth run
+168946.22,169014.6,growth run
+169014.6,169044.6,planned maintenance
+169044.6,169111.2,growth run
+169111.2,169177.41,growth run
+169177.41,169187.41,automated self-test and leak test
+169187.41,169256.52,growth run
+169256.52,169321.9,growth run
+169321.9,169387.63,growth run
+169387.63,169456.78,growth run
+169456.78,169524.97,growth run
+169524.97,169539.97,automated self-test and leak test
+169539.97,169609.59,growth run
+169609.59,169679.15,growth run
+169679.15,169747.21,growth run
+169747.21,169813.39,growth run
+169813.39,169880.0,growth run
+169880.0,169945.85,growth run
+169945.85,170015.83,growth run
+170015.83,170084.0,growth run
+170084.0,170155.27,growth run
+170155.27,170224.16,growth run
+170224.16,170294.14,growth run
+170294.14,170362.94,growth run
+170362.94,170431.91,growth run
+170431.91,170476.91,gas cylinder change
+170476.91,170566.91,planned maintenance
+170566.91,170581.91,automated self-test and leak test
+170581.91,170652.75,growth run
+170652.75,170662.75,automated self-test and leak test
+170662.75,170729.94,growth run
+170729.94,170799.3,growth run
+170799.3,170866.09,growth run
+170866.09,170934.79,growth run
+170934.79,170936.82,growth run (aborted by a fault)
+170936.82,174720.0,waiting for a person (fault)
+174720.0,174788.91,repair by a person
+174788.91,174805.94,repair by a person
+174805.94,174835.94,planned maintenance
+174835.94,174850.94,planned maintenance
+174850.94,174860.94,automated self-test and leak test
+174860.94,174928.22,growth run
+174928.22,174994.02,growth run
+174994.02,175063.18,growth run
+175063.18,175134.66,growth run
+175134.66,175149.66,planned maintenance
+175149.66,175155.66,planned maintenance
+175155.66,175221.98,growth run
+175221.98,175287.62,growth run
+175287.62,175302.62,automated self-test and leak test
+175302.62,175372.25,growth run
+175372.25,175437.95,growth run
+175437.95,175507.83,growth run
+175507.83,175574.27,growth run
+175574.27,175626.7,growth run (aborted by a fault)
+175626.7,176184.38,waiting for a person (fault)
+176184.38,176265.31,repair by a person
+176265.31,176280.31,planned maintenance
+176280.31,176460.31,planned maintenance
+176460.31,176470.31,automated self-test and leak test
+176470.31,176485.31,automated self-test and leak test
+176485.31,176553.86,growth run
+176553.86,176620.45,growth run
+176620.45,176690.14,growth run
+176690.14,176755.97,growth run
+176755.97,176770.97,automated self-test and leak test
+176770.97,176839.89,growth run
+176839.89,176908.45,growth run
+176908.45,176976.66,growth run
+176976.66,177045.34,growth run
+177045.34,177111.98,growth run
+177111.98,177182.43,growth run
+177182.43,177251.98,growth run
+177251.98,177322.38,growth run
+177322.38,177391.38,growth run
+177391.38,177458.44,growth run
+177458.44,177528.49,growth run
+177528.49,177594.23,growth run
+177594.23,177661.52,growth run
+177661.52,177731.99,growth run
+177731.99,177798.0,growth run
+177798.0,177866.32,growth run
+177866.32,177933.45,growth run
+177933.45,177943.45,automated self-test and leak test
+177943.45,178014.93,growth run
+178014.93,178086.14,growth run
+178086.14,178151.58,growth run
+178151.58,178166.58,automated self-test and leak test
+178166.58,178234.76,growth run
+178234.76,178305.63,growth run
+178305.63,178371.18,growth run
+178371.18,178440.32,growth run
+178440.32,178506.9,growth run
+178506.9,178576.8,growth run
+178576.8,178644.07,growth run
+178644.07,178712.46,growth run
+178712.46,178783.35,growth run
+178783.35,178852.76,growth run
+178852.76,178919.29,growth run
+178919.29,178986.16,growth run
+178986.16,179053.26,growth run
+179053.26,179143.26,planned maintenance
+179143.26,179158.26,planned maintenance
+179158.26,179203.26,planned maintenance
+179203.26,179218.26,automated self-test and leak test
+179218.26,179288.92,growth run
+179288.92,179359.53,growth run
+179359.53,179425.49,growth run
+179425.49,179435.49,automated self-test and leak test
+179435.49,179504.29,growth run
+179504.29,179573.35,growth run
+179573.35,179642.86,growth run
+179642.86,179657.86,automated self-test and leak test
+179657.86,179725.2,growth run
+179725.2,179796.33,growth run
+179796.33,179864.97,growth run
+179864.97,179934.1,growth run
+179934.1,180002.87,growth run
+180002.87,180070.3,growth run
+180070.3,180138.14,growth run
+180138.14,180205.07,growth run
+180205.07,180276.37,growth run
+180276.37,180344.59,growth run
+180344.59,180411.79,growth run
+180411.79,180478.64,growth run
+180478.64,180544.43,growth run
+180544.43,180619.43,gas cylinder change
+180619.43,180634.43,automated self-test and leak test
+180634.43,180702.58,growth run
+180702.58,180762.58,planned maintenance
+180762.58,180833.43,growth run
+180833.43,180900.2,growth run
+180900.2,180910.2,automated self-test and leak test
+180910.2,180977.61,growth run
+180977.61,181046.28,growth run
+181046.28,184800.0,not allowed to run (policy)
+184800.0,185010.0,planned maintenance
+185010.0,185070.0,planned maintenance
+185070.0,185080.0,automated self-test and leak test
+185080.0,185095.0,automated self-test and leak test
+185095.0,185161.88,growth run
+185161.88,185227.5,growth run
+185227.5,185298.89,growth run
+185298.89,185313.89,planned maintenance
+185313.89,185319.89,planned maintenance
+185319.89,185390.39,growth run
+185390.39,185405.39,automated self-test and leak test
+185405.39,185471.32,growth run
+185471.32,185539.69,growth run
+185539.69,185609.3,growth run
+185609.3,185677.56,growth run
+185677.56,185745.76,growth run
+185745.76,185812.99,growth run
+185812.99,185883.62,growth run (aborted by a fault)
+185883.62,185886.62,automatic recovery
+185886.62,185953.29,growth run
+185953.29,186022.81,growth run
+186022.81,186089.97,growth run
+186089.97,186157.74,growth run
+186157.74,186226.72,growth run
+186226.72,186294.55,growth run
+186294.55,186414.55,planned maintenance
+186414.55,186549.55,planned maintenance
+186549.55,186559.55,automated self-test and leak test
+186559.55,186574.55,automated self-test and leak test
+186574.55,186641.16,growth run
+186641.16,186707.03,growth run
+186707.03,186776.03,growth run
+186776.03,186847.18,growth run
+186847.18,186862.18,automated self-test and leak test
+186862.18,186929.45,growth run
+186929.45,186995.71,growth run
+186995.71,187066.25,growth run
+187066.25,187135.72,growth run
+187135.72,187204.37,growth run
+187204.37,187274.4,growth run
+187274.4,187343.84,growth run
+187343.84,187413.01,growth run
+187413.01,187481.73,growth run
+187481.73,187548.85,growth run
+187548.85,187616.57,growth run
+187616.57,187686.26,growth run
+187686.26,187776.26,planned maintenance
+187776.26,187791.26,automated self-test and leak test
+187791.26,187857.68,growth run
+187857.68,187924.28,growth run
+187924.28,187991.74,growth run
+187991.74,188063.15,growth run
+188063.15,188073.15,automated self-test and leak test
+188073.15,188138.98,growth run
+188138.98,188207.09,growth run
+188207.09,188276.31,growth run
+188276.31,188291.31,automated self-test and leak test
+188291.31,188360.19,growth run
+188360.19,188426.37,growth run
+188426.37,188493.25,growth run
+188493.25,188561.52,growth run
+188561.52,188628.37,growth run
+188628.37,188696.07,growth run
+188696.07,188764.38,growth run
+188764.38,188834.69,growth run
+188834.69,188905.53,growth run
+188905.53,188976.29,growth run
+188976.29,189042.2,growth run
+189042.2,189110.46,growth run
+189110.46,189178.12,growth run
+189178.12,189198.12,planned maintenance
+189198.12,189266.72,growth run
+189266.72,189334.53,growth run
+189334.53,189404.83,growth run
+189404.83,189471.8,growth run
+189471.8,189543.23,growth run
+189543.23,189553.23,automated self-test and leak test
+189553.23,189618.95,growth run
+189618.95,189689.97,growth run
+189689.97,189704.97,automated self-test and leak test
+189704.97,189773.89,growth run
+189773.89,189843.87,growth run
+189843.87,189911.84,growth run
+189911.84,189977.99,growth run
+189977.99,190044.21,growth run
+190044.21,190110.61,growth run
+190110.61,190177.32,growth run
+190177.32,190246.21,growth run
+190246.21,190316.54,growth run
+190316.54,190388.03,growth run
+190388.03,190455.1,growth run
+190455.1,190525.47,growth run
+190525.47,190595.47,growth run
+190595.47,190640.47,gas cylinder change
+190640.47,190655.47,automated self-test and leak test
+190655.47,190722.87,growth run
+190722.87,190789.42,growth run
+190789.42,190856.02,growth run
+190856.02,190923.96,growth run
+190923.96,190993.32,growth run
+190993.32,191003.32,automated self-test and leak test
+191003.32,191069.05,growth run
+191069.05,191136.56,growth run
+191136.56,194880.0,not allowed to run (policy)
+194880.0,194910.0,planned maintenance
+194910.0,194916.0,planned maintenance
+194916.0,194926.0,automated self-test and leak test
+194926.0,194991.75,growth run
+194991.75,195059.77,growth run
+195059.77,195127.55,growth run
+195127.55,195217.55,planned maintenance
+195217.55,195232.55,automated self-test and leak test
+195232.55,195278.75,growth run (aborted by a fault)
+195278.75,195322.3,waiting for a person (fault)
+195322.3,195344.11,repair by a person
+195344.11,195412.82,growth run
+195412.82,195418.82,planned maintenance
+195418.82,195489.02,growth run
+195489.02,195504.02,automated self-test and leak test
+195504.02,195571.88,growth run
+195571.88,195641.88,growth run
+195641.88,195712.01,growth run
+195712.01,195778.74,growth run
+195778.74,195844.1,growth run
+195844.1,195911.39,growth run
+195911.39,195979.04,growth run
+195979.04,196048.44,growth run
+196048.44,196119.73,growth run
+196119.73,196187.72,growth run
+196187.72,196256.27,growth run
+196256.27,196324.2,growth run
+196324.2,196339.2,planned maintenance
+196339.2,196405.9,growth run
+196405.9,196415.9,automated self-test and leak test
+196415.9,196486.17,growth run
+196486.17,196557.08,growth run
+196557.08,196628.07,growth run
+196628.07,196698.48,growth run
+196698.48,196768.2,growth run
+196768.2,196833.96,growth run
+196833.96,196901.76,growth run
+196901.76,196916.76,automated self-test and leak test
+196916.76,196936.03,growth run (aborted by a fault)
+196936.03,196946.03,automatic recovery
+196946.03,197016.88,growth run
+197016.88,197087.37,growth run
+197087.37,197154.58,growth run
+197154.58,197221.93,growth run
+197221.93,197292.08,growth run
+197292.08,197359.89,growth run
+197359.89,197429.68,growth run
+197429.68,197497.18,growth run
+197497.18,197562.92,growth run
+197562.92,197629.28,growth run
+197629.28,197700.23,growth run
+197700.23,197771.03,growth run
+197771.03,197836.52,growth run
+197836.52,197901.88,growth run
+197901.88,197911.88,automated self-test and leak test
+197911.88,197981.18,growth run
+197981.18,198047.01,growth run
+198047.01,198116.4,growth run
+198116.4,198184.39,growth run
+198184.39,198255.16,growth run
+198255.16,198323.11,growth run
+198323.11,198338.11,automated self-test and leak test
+198338.11,198408.69,growth run
+198408.69,198474.88,growth run
+198474.88,198545.85,growth run
+198545.85,198616.16,growth run
+198616.16,198684.15,growth run
+198684.15,198750.13,growth run
+198750.13,198817.98,growth run
+198817.98,198887.26,growth run
+198887.26,198954.81,growth run
+198954.81,199021.63,growth run
+199021.63,199041.88,growth run (aborted by a fault)
+199041.88,199051.88,automatic recovery
+199051.88,199119.75,growth run
+199119.75,199189.35,growth run
+199189.35,199259.13,growth run
+199259.13,199349.13,planned maintenance
+199349.13,199394.13,planned maintenance
+199394.13,199424.13,planned maintenance
+199424.13,199434.13,automated self-test and leak test
+199434.13,199449.13,automated self-test and leak test
+199449.13,199518.37,growth run
+199518.37,199585.13,growth run
+199585.13,199650.55,growth run
+199650.55,199716.33,growth run
+199716.33,199784.0,growth run
+199784.0,199799.0,automated self-test and leak test
+199799.0,199867.5,growth run
+199867.5,199936.21,growth run
+199936.21,200001.7,growth run
+200001.7,200068.81,growth run
+200068.81,200139.12,growth run
+200139.12,200206.06,growth run
+200206.06,200276.43,growth run
+200276.43,200346.41,growth run
+200346.41,200416.42,growth run
+200416.42,200483.68,growth run
+200483.68,200554.44,growth run
+200554.44,200624.88,growth run
+200624.88,200691.8,growth run
+200691.8,200766.8,gas cylinder change
+200766.8,200781.8,automated self-test and leak test
+200781.8,200851.41,growth run
+200851.41,200916.85,growth run
+200916.85,200926.85,automated self-test and leak test
+200926.85,200992.84,growth run
+200992.84,201064.25,growth run
+201064.25,201098.26,growth run (aborted by a fault)
+201098.26,201108.26,automatic recovery
+201108.26,201176.73,growth run
+201176.73,201243.57,growth run
+201243.57,204960.0,not allowed to run (policy)
+204960.0,204970.0,automated self-test and leak test
+204970.0,205040.37,growth run
+205040.37,205111.17,growth run
+205111.17,205182.34,growth run
+205182.34,205248.28,growth run
+205248.28,205315.88,growth run
+205315.88,205384.71,growth run
+205384.71,205450.79,growth run
+205450.79,205518.26,growth run
+205518.26,205533.26,automated self-test and leak test
+205533.26,205600.34,growth run
+205600.34,205669.7,growth run
+205669.7,205736.7,growth run
+205736.7,205807.05,growth run
+205807.05,205873.41,growth run
+205873.41,205942.2,growth run
+205942.2,206009.96,growth run
+206009.96,206080.87,growth run
+206080.87,206147.83,growth run
+206147.83,206217.52,growth run
+206217.52,206286.9,growth run
+206286.9,206353.2,growth run
+206353.2,206421.15,growth run
+206421.15,206436.15,planned maintenance
+206436.15,206442.15,planned maintenance
+206442.15,206452.15,automated self-test and leak test
+206452.15,206520.26,growth run
+206520.26,206586.17,growth run
+206586.17,206651.56,growth run
+206651.56,206655.56,automatic recovery
+206655.56,206724.17,growth run
+206724.17,206814.17,planned maintenance
+206814.17,206829.17,automated self-test and leak test
+206829.17,206897.9,growth run
+206897.9,206968.12,growth run
+206968.12,206983.12,automated self-test and leak test
+206983.12,207050.2,growth run
+207050.2,207119.22,growth run
+207119.22,207190.23,growth run
+207190.23,207256.32,growth run
+207256.32,207324.35,growth run
+207324.35,207390.79,growth run
+207390.79,207458.11,growth run
+207458.11,207523.9,growth run
+207523.9,207595.34,growth run
+207595.34,207634.32,growth run (aborted by a fault)
+207634.32,207852.1,waiting for a person (fault)
+207852.1,207896.32,repair by a person
+207896.32,207906.32,automated self-test and leak test
+207906.32,207972.6,growth run
+207972.6,208042.93,growth run
+208042.93,208111.49,growth run
+208111.49,208177.13,growth run
+208177.13,208245.17,growth run
+208245.17,208316.35,growth run
+208316.35,208384.49,growth run
+208384.49,208399.49,automated self-test and leak test
+208399.49,208456.49,growth run (aborted by a fault)
+208456.49,208466.49,automatic recovery
+208466.49,208535.67,growth run
+208535.67,208601.73,growth run
+208601.73,208671.76,growth run
+208671.76,208740.89,growth run
+208740.89,208807.44,growth run
+208807.44,208877.71,growth run
+208877.71,208944.19,growth run
+208944.19,209009.56,growth run
+209009.56,209077.41,growth run
+209077.41,209148.35,growth run
+209148.35,209217.81,growth run
+209217.81,209284.12,growth run
+209284.12,209353.74,growth run
+209353.74,209363.74,automated self-test and leak test
+209363.74,209429.98,growth run
+209429.98,209498.17,growth run
+209498.17,209563.58,growth run
+209563.58,209629.26,growth run
+209629.26,209696.88,growth run
+209696.88,209764.14,growth run
+209764.14,209834.69,growth run
+209834.69,209849.69,automated self-test and leak test
+209849.69,209919.91,growth run
+209919.91,209988.87,growth run
+209988.87,210059.69,growth run
+210059.69,210128.33,growth run
+210128.33,210199.54,growth run
+210199.54,210269.44,growth run
+210269.44,210337.08,growth run
+210337.08,210402.82,growth run
+210402.82,210473.92,growth run
+210473.92,210542.61,growth run
+210542.61,210613.23,growth run
+210613.23,210684.24,growth run
+210684.24,210751.24,growth run
+210751.24,210796.24,gas cylinder change
+210796.24,210886.24,planned maintenance
+210886.24,210896.24,automated self-test and leak test
+210896.24,210911.24,automated self-test and leak test
+210911.24,210981.15,growth run
+210981.15,211047.87,growth run
+211047.87,211116.63,growth run
+211116.63,211187.87,growth run
+211187.87,211259.08,growth run
+211259.08,211325.02,growth run
+211325.02,216480.0,not allowed to run (policy)
+216480.0,216510.0,planned maintenance
+216510.0,216600.0,planned maintenance
+216600.0,216615.0,planned maintenance
+216615.0,216621.0,planned maintenance
+216621.0,216631.0,automated self-test and leak test
+216631.0,216699.74,growth run
+216699.74,216766.29,growth run
+216766.29,216831.7,growth run
+216831.7,216898.2,growth run
+216898.2,216964.6,growth run
+216964.6,217030.0,growth run
+217030.0,217045.0,automated self-test and leak test
+217045.0,217115.15,growth run
+217115.15,217185.45,growth run
+217185.45,217252.77,growth run
+217252.77,217321.87,growth run
+217321.87,217390.46,growth run
+217390.46,217458.97,growth run
+217458.97,217525.57,growth run
+217525.57,217596.58,growth run
+217596.58,217667.23,growth run
+217667.23,217733.49,growth run
+217733.49,217799.18,growth run
+217799.18,217864.89,growth run
+217864.89,217930.69,growth run
+217930.69,218065.69,planned maintenance
+218065.69,218080.69,automated self-test and leak test
+218080.69,218090.69,automated self-test and leak test
+218090.69,218160.39,growth run
+218160.39,218230.32,growth run
+218230.32,218296.67,growth run
+218296.67,218365.14,growth run
+218365.14,218433.13,growth run
+218433.13,218500.08,growth run
+218500.08,218515.08,automated self-test and leak test
+218515.08,218582.24,growth run
+218582.24,218653.58,growth run
+218653.58,218724.69,growth run
+218724.69,218791.96,growth run
+218791.96,218857.59,growth run
+218857.59,218925.66,growth run
+218925.66,218992.55,growth run
+218992.55,219063.52,growth run
+219063.52,219133.38,growth run
+219133.38,219201.64,growth run
+219201.64,219273.02,growth run
+219273.02,219341.4,growth run
+219341.4,219411.4,growth run
+219411.4,219441.4,planned maintenance
+219441.4,219456.4,planned maintenance
+219456.4,219524.6,growth run
+219524.6,219590.9,growth run
+219590.9,219600.9,automated self-test and leak test
+219600.9,219670.11,growth run
+219670.11,219738.48,growth run
+219738.48,219809.74,growth run
+219809.74,219880.77,growth run
+219880.77,219950.38,growth run
+219950.38,219965.38,automated self-test and leak test
+219965.38,220031.36,growth run
+220031.36,220096.94,growth run
+220096.94,220167.17,growth run
+220167.17,220232.81,growth run
+220232.81,220303.01,growth run
+220303.01,220373.0,growth run
+220373.0,220442.58,growth run
+220442.58,220512.09,growth run
+220512.09,220577.47,growth run
+220577.47,220643.42,growth run
+220643.42,220714.28,growth run
+220714.28,220782.81,growth run
+220782.81,220853.24,growth run
+220853.24,220928.24,gas cylinder change
+220928.24,221018.24,planned maintenance
+221018.24,221033.24,automated self-test and leak test
+221033.24,221103.83,growth run
+221103.83,221113.83,automated self-test and leak test
+221113.83,221182.3,growth run
+221182.3,221250.72,growth run
+221250.72,221321.33,growth run
+221321.33,221390.52,growth run
+221390.52,225120.0,not allowed to run (policy)
+225120.0,225135.0,planned maintenance
+225135.0,225180.0,planned maintenance
+225180.0,225240.0,planned maintenance
+225240.0,225250.0,automated self-test and leak test
+225250.0,225320.42,growth run
+225320.42,225386.1,growth run
+225386.1,225453.2,growth run
+225453.2,225519.73,growth run
+225519.73,225587.95,growth run
+225587.95,225653.64,growth run
+225653.64,225723.31,growth run
+225723.31,225738.31,automated self-test and leak test
+225738.31,225806.56,growth run
+225806.56,225876.13,growth run
+225876.13,225941.77,growth run
+225941.77,226007.72,growth run
+226007.72,226075.25,growth run
+226075.25,226140.91,growth run
+226140.91,226208.14,growth run
+226208.14,226278.43,growth run
+226278.43,226346.73,growth run
+226346.73,226413.86,growth run
+226413.86,226484.11,growth run
+226484.11,226549.67,growth run
+226549.67,226616.4,growth run
+226616.4,226685.47,growth run
+226685.47,226751.88,growth run
+226751.88,226766.88,planned maintenance
+226766.88,226856.88,planned maintenance
+226856.88,226862.88,planned maintenance
+226862.88,226872.88,automated self-test and leak test
+226872.88,226941.42,growth run
+226941.42,227010.71,growth run
+227010.71,227081.01,growth run
+227081.01,227149.75,growth run
+227149.75,227164.75,automated self-test and leak test
+227164.75,227231.15,growth run
+227231.15,227297.64,growth run
+227297.64,227368.91,growth run
+227368.91,227434.7,growth run
+227434.7,227503.68,growth run
+227503.68,227573.36,growth run
+227573.36,227641.61,growth run
+227641.61,227709.63,growth run
+227709.63,227776.8,growth run
+227776.8,227842.55,growth run
+227842.55,227909.05,growth run
+227909.05,227978.95,growth run
+227978.95,228045.04,growth run
+228045.04,228114.53,growth run
+228114.53,228183.39,growth run
+228183.39,228249.87,growth run
+228249.87,228319.69,growth run
+228319.69,228329.69,automated self-test and leak test
+228329.69,228399.82,growth run
+228399.82,228470.13,growth run
+228470.13,228560.13,planned maintenance
+228560.13,228575.13,automated self-test and leak test
+228575.13,228641.12,growth run
+228641.12,228711.44,growth run
+228711.44,228778.76,growth run
+228778.76,228849.0,growth run
+228849.0,228918.73,growth run
+228918.73,228984.91,growth run
+228984.91,229056.14,growth run
+229056.14,229121.85,growth run (aborted by a fault)
+229121.85,229131.85,automatic recovery
+229131.85,229201.5,growth run
+229201.5,229269.33,growth run
+229269.33,229340.58,growth run
+229340.58,229408.19,growth run
+229408.19,229475.93,growth run
+229475.93,229535.93,planned maintenance
+229535.93,229602.81,growth run
+229602.81,229672.25,growth run
+229672.25,229741.41,growth run
+229741.41,229809.53,growth run
+229809.53,229819.53,automated self-test and leak test
+229819.53,229887.31,growth run
+229887.31,229958.27,growth run
+229958.27,230027.06,growth run
+230027.06,230042.06,automated self-test and leak test
+230042.06,230113.23,growth run
+230113.23,230180.0,growth run
+230180.0,230248.09,growth run
+230248.09,230318.87,growth run
+230318.87,230388.59,growth run
+230388.59,230459.21,growth run
+230459.21,230525.31,growth run
+230525.31,230596.38,growth run
+230596.38,230663.97,growth run
+230663.97,230729.3,growth run
+230729.3,230731.69,growth run (aborted by a fault)
+230731.69,230883.89,waiting for a person (fault)
+230883.89,230919.56,repair by a person
+230919.56,230964.56,gas cylinder change
+230964.56,230979.56,automated self-test and leak test
+230979.56,231047.96,growth run
+231047.96,231118.88,growth run
+231118.88,231187.76,growth run
+231187.76,231258.51,growth run
+231258.51,231325.25,growth run
+231325.25,231335.25,automated self-test and leak test
+231335.25,231404.76,growth run
+231404.76,231471.2,growth run
+231471.2,235200.0,not allowed to run (policy)
+235200.0,235222.92,waiting for a person (fault)
+235222.92,235256.81,repair by a person
+235256.81,235276.81,planned maintenance
+235276.81,235286.81,automated self-test and leak test
+235286.81,235353.55,growth run
+235353.55,235423.38,growth run
+235423.38,235490.59,growth run
+235490.59,235504.17,growth run (aborted by a fault)
+235504.17,235514.17,automatic recovery
+235514.17,235584.81,growth run
+235584.81,235650.73,growth run
+235650.73,235719.84,growth run
+235719.84,235790.82,growth run
+235790.82,235805.82,automated self-test and leak test
+235805.82,235875.53,growth run
+235875.53,235941.24,growth run
+235941.24,236008.94,growth run
+236008.94,236075.49,growth run
+236075.49,236144.53,growth run
+236144.53,236213.84,growth run
+236213.84,236280.99,growth run
+236280.99,236351.33,growth run
+236351.33,236418.85,growth run
+236418.85,236489.92,growth run
+236489.92,236560.03,growth run
+236560.03,236627.69,growth run
+236627.69,236696.17,growth run
+236696.17,236786.17,planned maintenance
+236786.17,236796.17,automated self-test and leak test
+236796.17,236811.17,automated self-test and leak test
+236811.17,236878.4,growth run
+236878.4,236893.4,planned maintenance
+236893.4,236960.16,growth run
+236960.16,236966.16,planned maintenance
+236966.16,237032.38,growth run
+237032.38,237101.95,growth run
+237101.95,237167.95,growth run
+237167.95,237236.08,growth run
+237236.08,237251.08,automated self-test and leak test
+237251.08,237316.81,growth run
+237316.81,237383.34,growth run
+237383.34,237452.33,growth run
+237452.33,237521.58,growth run
+237521.58,237587.38,growth run
+237587.38,237655.36,growth run
+237655.36,237721.54,growth run
+237721.54,237787.2,growth run
+237787.2,237853.45,growth run
+237853.45,237922.76,growth run
+237922.76,237988.79,growth run
+237988.79,238010.24,growth run (aborted by a fault)
+238010.24,238020.24,automatic recovery
+238020.24,238087.47,growth run
+238087.47,238237.47,planned maintenance
+238237.47,238247.47,automated self-test and leak test
+238247.47,238262.47,automated self-test and leak test
+238262.47,238331.37,growth run
+238331.37,238400.82,growth run
+238400.82,238468.92,growth run
+238468.92,238535.9,growth run
+238535.9,238605.34,growth run
+238605.34,238674.77,growth run
+238674.77,238689.77,automated self-test and leak test
+238689.77,238760.1,growth run
+238760.1,238830.41,growth run
+238830.41,238899.61,growth run
+238899.61,238965.97,growth run
+238965.97,239037.08,growth run
+239037.08,239103.01,growth run
+239103.01,239172.99,growth run
+239172.99,239241.23,growth run
+239241.23,239308.49,growth run
+239308.49,239373.82,growth run
+239373.82,239440.13,growth run
+239440.13,239508.31,growth run
+239508.31,239575.55,growth run
+239575.55,239605.55,planned maintenance
+239605.55,239611.55,planned maintenance
+239611.55,239678.44,growth run
+239678.44,239746.99,growth run
+239746.99,239756.99,automated self-test and leak test
+239756.99,239825.45,growth run
+239825.45,239894.18,growth run
+239894.18,239898.18,automatic recovery
+239898.18,239966.22,growth run
+239966.22,240032.47,growth run
+240032.47,240100.67,growth run
+240100.67,240115.67,automated self-test and leak test
+240115.67,240183.55,growth run
+240183.55,240250.92,growth run
+240250.92,240316.92,growth run
+240316.92,240385.93,growth run
+240385.93,240454.59,growth run
+240454.59,240525.34,growth run
+240525.34,240595.22,growth run
+240595.22,240660.73,growth run
+240660.73,240727.51,growth run
+240727.51,240797.17,growth run
+240797.17,240866.52,growth run
+240866.52,240933.14,growth run
+240933.14,241000.83,growth run
+241000.83,241045.83,gas cylinder change
+241045.83,241120.83,gas cylinder change
+241120.83,241195.83,gas cylinder change
+241195.83,241285.83,planned maintenance
+241285.83,241295.83,automated self-test and leak test
+241295.83,241310.83,automated self-test and leak test
+241310.83,241379.59,growth run
+241379.59,241450.04,growth run
+241450.04,241515.53,growth run
+241515.53,246720.0,not allowed to run (policy)
+246720.0,246721.91,waiting for a person (fault)
+246721.91,246768.65,repair by a person
+246768.65,246783.65,"pump-down, bake and leak test after work"
+246783.65,246813.65,planned maintenance
+246813.65,246823.65,automated self-test and leak test
+246823.65,246890.21,growth run
+246890.21,246959.21,growth run
+246959.21,247029.72,growth run
+247029.72,247044.72,planned maintenance
+247044.72,247114.17,growth run
+247114.17,247120.17,planned maintenance
+247120.17,247188.81,growth run
+247188.81,247254.45,growth run
+247254.45,247324.45,growth run
+247324.45,247339.45,automated self-test and leak test
+247339.45,247410.05,growth run
+247410.05,247476.99,growth run
+247476.99,247547.41,growth run
+247547.41,247617.06,growth run
+247617.06,247687.8,growth run
+247687.8,247759.17,growth run
+247759.17,247823.79,growth run (aborted by a fault)
+247823.79,248166.86,waiting for a person (fault)
+248166.86,248201.22,repair by a person
+248201.22,248291.22,planned maintenance
+248291.22,248301.22,automated self-test and leak test
+248301.22,248316.22,automated self-test and leak test
+248316.22,248384.92,growth run
+248384.92,248454.05,growth run
+248454.05,248520.96,growth run
+248520.96,248592.02,growth run
+248592.02,248658.88,growth run
+248658.88,248727.45,growth run
+248727.45,248742.45,automated self-test and leak test
+248742.45,248807.91,growth run
+248807.91,248874.96,growth run
+248874.96,248940.61,growth run
+248940.61,249009.18,growth run
+249009.18,249077.25,growth run
+249077.25,249145.3,growth run
+249145.3,249215.83,growth run
+249215.83,249283.86,growth run
+249283.86,249353.31,growth run
+249353.31,249419.83,growth run
+249419.83,249487.43,growth run
+249487.43,249555.66,growth run
+249555.66,249623.22,growth run
+249623.22,249690.29,growth run
+249690.29,249755.95,growth run
+249755.95,249765.95,automated self-test and leak test
+249765.95,249836.64,growth run
+249836.64,249903.82,growth run
+249903.82,249972.19,growth run
+249972.19,250038.95,growth run
+250038.95,250104.87,growth run
+250104.87,250172.0,growth run
+250172.0,250187.0,automated self-test and leak test
+250187.0,250253.3,growth run
+250253.3,250323.64,growth run
+250323.64,250391.18,growth run
+250391.18,250457.57,growth run
+250457.57,250523.36,growth run
+250523.36,250591.58,growth run
+250591.58,250661.43,growth run
+250661.43,250727.12,growth run
+250727.12,250798.21,growth run
+250798.21,250865.4,growth run
+250865.4,250931.95,growth run
+250931.95,250999.94,growth run
+250999.94,251070.43,growth run
+251070.43,251160.43,planned maintenance
+251160.43,251295.43,planned maintenance
+251295.43,251305.43,automated self-test and leak test
+251305.43,251320.43,automated self-test and leak test
+251320.43,251391.78,growth run
+251391.78,251463.18,growth run
+251463.18,251529.51,growth run
+251529.51,251597.42,growth run
+251597.42,255360.0,not allowed to run (policy)
+255360.0,255374.12,waiting for a person (fault)
+255374.12,255402.72,repair by a person
+255360.0,255370.0,automated self-test and leak test
+255412.72,255479.5,growth run
+255479.5,255546.44,growth run
+255546.44,255613.21,growth run
+255613.21,255679.66,growth run
+255679.66,255750.11,growth run
+255750.11,255818.31,growth run
+255818.31,255884.18,growth run
+255884.18,255951.57,growth run
+255951.57,255966.57,automated self-test and leak test
+255966.57,256032.88,growth run
+256032.88,256098.53,growth run
+256098.53,256169.82,growth run
+256169.82,256238.2,growth run
+256238.2,256308.77,growth run
+256308.77,256376.65,growth run
+256376.65,256447.57,growth run
+256447.57,256513.46,growth run
+256513.46,256581.87,growth run
+256581.87,256652.07,growth run
+256652.07,256718.93,growth run
+256718.93,256786.71,growth run
+256786.71,256790.71,automatic recovery
+256790.71,256859.27,growth run
+256859.27,257024.27,planned maintenance
+257024.27,257034.27,automated self-test and leak test
+257034.27,257049.27,automated self-test and leak test
+257049.27,257115.95,growth run
+257115.95,257184.2,growth run
+257184.2,257199.2,planned maintenance
+257199.2,257252.71,growth run (aborted by a fault)
+257252.71,257262.71,automatic recovery
+257262.71,257268.71,planned maintenance
+257268.71,257337.62,growth run
+257337.62,257404.19,growth run
+257404.19,257419.19,automated self-test and leak test
+257419.19,257485.19,growth run
+257485.19,257556.45,growth run
+257556.45,257624.8,growth run
+257624.8,257690.75,growth run
+257690.75,257759.65,growth run
+257759.65,257826.81,growth run
+257826.81,257896.78,growth run
+257896.78,257966.98,growth run
+257966.98,258033.41,growth run
+258033.41,258104.04,growth run
+258104.04,258174.38,growth run
+258174.38,258245.33,growth run
+258245.33,258316.67,growth run
+258316.67,258382.66,growth run
+258382.66,258453.09,growth run
+258453.09,258520.82,growth run
+258520.82,258530.82,automated self-test and leak test
+258530.82,258599.84,growth run
+258599.84,258670.06,growth run
+258670.06,258739.76,growth run
+258739.76,258807.27,growth run
+258807.27,258822.27,automated self-test and leak test
+258822.27,258891.21,growth run
+258891.21,258960.13,growth run
+258960.13,259030.52,growth run
+259030.52,259096.38,growth run
+259096.38,259166.61,growth run
+259166.61,259234.72,growth run
+259234.72,259302.78,growth run
+259302.78,259371.76,growth run
+259371.76,259438.72,growth run
+259438.72,259508.59,growth run
+259508.59,259575.33,growth run
+259575.33,259645.29,growth run
+259645.29,259711.4,growth run
+259711.4,259801.4,planned maintenance
+259801.4,259816.4,automated self-test and leak test
+259816.4,259885.15,growth run
+259885.15,259951.12,growth run
+259951.12,260016.94,growth run
+260016.94,260026.94,automated self-test and leak test
+260026.94,260097.2,growth run
+260097.2,260168.63,growth run
+260168.63,260237.73,growth run
+260237.73,260252.73,automated self-test and leak test
+260252.73,260322.84,growth run
+260322.84,260391.14,growth run
+260391.14,260456.9,growth run
+260456.9,260470.69,growth run (aborted by a fault)
+260470.69,261130.01,waiting for a person (fault)
+261130.01,261168.74,repair by a person
+261168.74,261243.74,gas cylinder change
+261243.74,261273.74,planned maintenance
+261273.74,261288.74,automated self-test and leak test
+261288.74,261355.0,growth run
+261355.0,261422.91,growth run
+261422.91,261493.06,growth run
+261493.06,261503.06,automated self-test and leak test
+261503.06,261569.27,growth run
+261569.27,261639.98,growth run
+261639.98,261709.15,growth run
+261709.15,265440.0,not allowed to run (policy)
+265440.0,265470.0,planned maintenance
+265470.0,265485.0,planned maintenance
+265485.0,265495.0,automated self-test and leak test
+265495.0,265565.18,growth run
+265565.18,265631.67,growth run
+265631.67,265699.81,growth run
+265699.81,265770.84,growth run
+265770.84,265836.33,growth run
+265836.33,265903.28,growth run
+265903.28,265974.35,growth run
+265974.35,266040.54,growth run
+266040.54,268320.0,not allowed to run (policy)
+268320.0,268330.0,automatic recovery
+268330.0,268570.0,planned maintenance
+268570.0,268585.0,planned maintenance
+268585.0,268591.0,planned maintenance
+268591.0,268651.0,planned maintenance
+268651.0,268661.0,automated self-test and leak test
+268661.0,268676.0,automated self-test and leak test
+268676.0,268743.55,growth run
+268743.55,268808.95,growth run
+268808.95,268875.97,growth run
+268875.97,268890.97,automated self-test and leak test
+268890.97,268961.25,growth run
+268961.25,269028.88,growth run
+269028.88,269095.48,growth run
+269095.48,269164.18,growth run
+269164.18,269229.95,growth run
+269229.95,269297.35,growth run
+269297.35,269364.84,growth run
+269364.84,269431.77,growth run
+269431.77,269499.46,growth run
+269499.46,269567.27,growth run
+269567.27,269632.95,growth run
+269632.95,269699.75,growth run
+269699.75,269769.58,growth run
+269769.58,269784.58,planned maintenance
+269784.58,269829.58,planned maintenance
+269829.58,269899.75,growth run
+269899.75,269965.09,growth run
+269965.09,270033.63,growth run
+270033.63,270067.35,growth run (aborted by a fault)
+270067.35,270070.35,automatic recovery
+270070.35,270140.87,growth run
+270140.87,270150.87,automated self-test and leak test
+270150.87,270217.23,growth run
+270217.23,270284.24,growth run
+270284.24,270349.55,growth run
+270349.55,270364.55,automated self-test and leak test
+270364.55,270431.88,growth run
+270431.88,270502.18,growth run
+270502.18,270572.65,growth run
+270572.65,270640.63,growth run
+270640.63,270706.97,growth run
+270706.97,270774.33,growth run
+270774.33,270845.69,growth run
+270845.69,270916.62,growth run
+270916.62,270983.44,growth run
+270983.44,271049.21,growth run
+271049.21,271116.93,growth run
+271116.93,271183.74,growth run
+271183.74,271254.97,growth run
+271254.97,271299.97,gas cylinder change
+271299.97,271389.97,planned maintenance
+271389.97,271404.97,automated self-test and leak test
+271404.97,271472.77,growth run
+271472.77,271540.21,growth run
+271540.21,271608.73,growth run
+271608.73,271618.73,automated self-test and leak test
+271618.73,271684.33,growth run
+271684.33,271753.89,growth run
+271753.89,275520.0,not allowed to run (policy)
+275520.0,275530.0,automatic recovery
+275530.0,275590.0,planned maintenance
+275590.0,275600.0,automated self-test and leak test
+275600.0,275665.37,growth run
+275665.37,275731.44,growth run
+275731.44,275801.26,growth run
+275801.26,275870.7,growth run
+275870.7,275937.77,growth run
+275937.77,276006.95,growth run
+276006.95,276076.73,growth run
+276076.73,276091.73,automated self-test and leak test
+276091.73,276157.28,growth run
+276157.28,276226.6,growth run
+276226.6,276293.88,growth run
+276293.88,276359.83,growth run
+276359.83,276426.37,growth run
+276426.37,276495.86,growth run
+276495.86,276564.14,growth run
+276564.14,276632.9,growth run
+276632.9,276701.46,growth run
+276701.46,276768.57,growth run
+276768.57,276839.77,growth run
+276839.77,276907.05,growth run
+276907.05,276973.91,growth run
+276973.91,277043.89,growth run
+277043.89,277053.89,automated self-test and leak test
+277053.89,277124.88,growth run
+277124.88,277194.86,growth run
+277194.86,277262.01,growth run
+277262.01,277328.83,growth run
+277328.83,277398.47,growth run
+277398.47,277467.4,growth run
+277467.4,277535.56,growth run
+277535.56,277550.56,automated self-test and leak test
+277550.56,277620.38,growth run
+277620.38,277689.41,growth run
+277689.41,277754.94,growth run
+277754.94,277823.19,growth run
+277823.19,277890.05,growth run
+277890.05,277956.36,growth run
+277956.36,278023.84,growth run
+278023.84,278089.23,growth run
+278089.23,278154.83,growth run
+278154.83,278221.47,growth run
+278221.47,278288.16,growth run
+278288.16,278357.59,growth run
+278357.59,278426.01,growth run
+278426.01,278494.55,growth run
+278494.55,278504.55,automated self-test and leak test
+278504.55,278571.14,growth run
+278571.14,278641.54,growth run
+278641.54,278710.95,growth run
+278710.95,278800.95,planned maintenance
+278800.95,278815.95,planned maintenance
+278815.95,278821.95,planned maintenance
+278821.95,278836.95,automated self-test and leak test
+278836.95,278906.29,growth run
+278906.29,278976.57,growth run
+278976.57,278991.57,automated self-test and leak test
+278991.57,279059.46,growth run
+279059.46,279125.53,growth run
+279125.53,279196.12,growth run
+279196.12,279266.41,growth run
+279266.41,279332.43,growth run
+279332.43,279341.83,growth run (aborted by a fault)
+279341.83,279351.83,automatic recovery
+279351.83,279419.85,growth run
+279419.85,279486.51,growth run
+279486.51,279557.52,growth run
+279557.52,279628.63,growth run
+279628.63,279699.65,growth run
+279699.65,279747.53,growth run (aborted by a fault)
+279747.53,279852.03,waiting for a person (fault)
+279852.03,279896.69,repair by a person
+279896.69,279916.69,planned maintenance
+279916.69,279983.95,growth run
+279983.95,279993.95,automated self-test and leak test
+279993.95,280059.46,growth run
+280059.46,280128.12,growth run
+280128.12,280194.7,growth run
+280194.7,280260.15,growth run
+280260.15,280328.95,growth run
+280328.95,280395.07,growth run
+280395.07,280410.07,automated self-test and leak test
+280410.07,280481.45,growth run
+280481.45,280547.27,growth run
+280547.27,280614.5,growth run
+280614.5,280679.8,growth run
+280679.8,280748.61,growth run
+280748.61,280817.92,growth run
+280817.92,280885.83,growth run
+280885.83,280951.88,growth run
+280951.88,281019.13,growth run
+281019.13,281088.93,growth run
+281088.93,281154.82,growth run
+281154.82,281220.93,growth run
+281220.93,281309.15,waiting for a person (fault)
+281309.15,281321.36,repair by a person
+281321.36,281396.36,gas cylinder change
+281396.36,281411.36,automated self-test and leak test
+281411.36,281482.59,growth run
+281482.59,281492.59,automated self-test and leak test
+281492.59,281562.77,growth run
+281562.77,281623.76,growth run (aborted by a fault)
+281623.76,281638.55,waiting for a person (fault)
+281638.55,281723.35,repair by a person
+281723.35,281793.56,growth run
+281793.56,281862.76,growth run
+281862.76,285600.0,not allowed to run (policy)
+285600.0,285610.0,automatic recovery
+285610.0,285640.0,planned maintenance
+285640.0,285646.0,planned maintenance
+285646.0,285656.0,automated self-test and leak test
+285656.0,285722.29,growth run
+285722.29,285788.12,growth run
+285788.12,285855.73,growth run
+285855.73,285925.06,growth run
+285925.06,285991.23,growth run
+285991.23,286057.22,growth run
+286057.22,286123.88,growth run
+286123.88,286195.11,growth run
+286195.11,286210.11,automated self-test and leak test
+286210.11,286278.15,growth run
+286278.15,286348.44,growth run
+286348.44,286417.24,growth run
+286417.24,286484.35,growth run
+286484.35,286554.55,growth run
+286554.55,286623.5,growth run
+286623.5,286690.85,growth run
+286690.85,286758.85,growth run
+286758.85,286824.57,growth run
+286824.57,286893.08,growth run
+286893.08,286963.6,growth run
+286963.6,287029.09,growth run
+287029.09,287096.39,growth run
+287096.39,287186.39,planned maintenance
+287186.39,287196.39,automated self-test and leak test
+287196.39,287211.39,automated self-test and leak test
+287211.39,287280.69,growth run
+287280.69,287346.64,growth run
+287346.64,287412.85,growth run
+287412.85,287479.3,growth run
+287479.3,287547.44,growth run
+287547.44,287618.49,growth run
+287618.49,287633.49,automated self-test and leak test
+287633.49,287702.13,growth run
+287702.13,288495.25,waiting for a person (fault)
+288495.25,288514.72,repair by a person
+288514.72,288547.58,repair by a person
+288547.58,288559.51,waiting for a person (fault)
+288559.51,288632.93,repair by a person
+288632.93,288647.93,"pump-down, bake and leak test after work"
+288647.93,288657.93,automated self-test and leak test
+288657.93,288728.26,growth run
+288728.26,288794.76,growth run
+288794.76,288864.87,growth run
+288864.87,288930.25,growth run
+288930.25,288945.25,planned maintenance
+288945.25,288951.25,planned maintenance
+288951.25,289020.13,growth run
+289020.13,289035.13,automated self-test and leak test
+289035.13,289102.04,growth run
+289102.04,289170.29,growth run
+289170.29,289237.93,growth run
+289237.93,289309.24,growth run
+289309.24,289377.33,growth run
+289377.33,289443.03,growth run
+289443.03,289509.57,growth run
+289509.57,289576.42,growth run
+289576.42,289645.28,growth run
+289645.28,289713.86,growth run
+289713.86,289779.49,growth run
+289779.49,289848.98,growth run
+289848.98,289916.77,growth run
+289916.77,289984.13,growth run
+289984.13,290119.13,planned maintenance
+290119.13,290129.13,automated self-test and leak test
+290129.13,290144.13,automated self-test and leak test
+290144.13,290211.88,growth run
+290211.88,290278.23,growth run
+290278.23,290347.84,growth run
+290347.84,290418.25,growth run
+290418.25,290484.93,growth run
+290484.93,290499.93,automated self-test and leak test
+290499.93,290570.05,growth run
+290570.05,290638.31,growth run
+290638.31,290704.05,growth run
+290704.05,290771.61,growth run
+290771.61,290842.6,growth run
+290842.6,290912.47,growth run
+290912.47,290981.6,growth run
+290981.6,291047.74,growth run
+291047.74,291115.46,growth run
+291115.46,291183.72,growth run
+291183.72,291250.81,growth run
+291250.81,291317.03,growth run
+291317.03,291385.93,growth run
+291385.93,291415.93,planned maintenance
+291415.93,291460.93,gas cylinder change
+291460.93,291475.93,automated self-test and leak test
+291475.93,291542.51,growth run
+291542.51,291609.58,growth run
+291609.58,291619.58,automated self-test and leak test
+291619.58,291686.48,growth run
+291686.48,291755.42,growth run
+291755.42,291825.78,growth run
+291825.78,291915.78,planned maintenance
+291915.78,297120.0,not allowed to run (policy)
+297120.0,297130.0,automated self-test and leak test
+297130.0,297145.0,automated self-test and leak test
+297145.0,297211.55,growth run
+297211.55,297277.6,growth run
+297277.6,297347.47,growth run
+297347.47,297416.52,growth run
+297416.52,297483.96,growth run
+297483.96,297552.23,growth run
+297552.23,297617.77,growth run
+297617.77,297687.43,growth run
+297687.43,297702.43,automated self-test and leak test
+297702.43,297773.29,growth run
+297773.29,297843.84,growth run
+297843.84,297914.48,growth run
+297914.48,297981.27,growth run
+297981.27,298049.18,growth run
+298049.18,298115.31,growth run
+298115.31,298182.61,growth run
+298182.61,298250.85,growth run
+298250.85,298321.22,growth run
+298321.22,298391.03,growth run
+298391.03,298461.62,growth run
+298461.62,298529.18,growth run
+298529.18,298594.79,growth run
+298594.79,298604.79,automated self-test and leak test
+298604.79,298672.37,growth run
+298672.37,298739.63,growth run
+298739.63,298808.65,growth run
+298808.65,298877.17,growth run
+298877.17,298943.19,growth run
+298943.19,299011.32,growth run
+299011.32,299078.51,growth run
+299078.51,299093.51,planned maintenance
+299093.51,299099.51,planned maintenance
+299099.51,299168.58,growth run
+299168.58,299183.58,automated self-test and leak test
+299183.58,299250.61,growth run
+299250.61,299318.51,growth run
+299318.51,299388.75,growth run
+299388.75,299454.56,growth run
+299454.56,299524.44,growth run
+299524.44,299590.64,growth run
+299590.64,299661.6,growth run
+299661.6,299730.56,growth run
+299730.56,299796.31,growth run
+299796.31,299864.62,growth run
+299864.62,299933.24,growth run
+299933.24,300001.21,growth run
+300001.21,300070.57,growth run
+300070.57,300080.57,automated self-test and leak test
+300080.57,300146.83,growth run
+300146.83,300215.81,growth run
+300215.81,300286.61,growth run
+300286.61,300321.09,growth run (aborted by a fault)
+300321.09,300361.87,waiting for a person (fault)
+300361.87,300377.33,repair by a person
+300377.33,300443.69,growth run
+300443.69,300509.72,growth run
+300509.72,300575.93,growth run
+300575.93,300590.93,automated self-test and leak test
+300590.93,300659.01,growth run
+300659.01,300726.52,growth run
+300726.52,300796.03,growth run
+300796.03,300863.09,growth run
+300863.09,300932.45,growth run
+300932.45,300998.27,growth run
+300998.27,301064.13,growth run
+301064.13,301129.91,growth run
+301129.91,301199.6,growth run
+301199.6,301269.48,growth run
+301269.48,301339.82,growth run
+301339.82,301410.49,growth run
+301410.49,301478.49,growth run
+301478.49,301553.49,gas cylinder change
+301553.49,301643.49,planned maintenance
+301643.49,301653.49,automated self-test and leak test
+301653.49,301668.49,automated self-test and leak test
+301668.49,301735.29,growth run
+301735.29,301802.85,growth run
+301802.85,301871.92,growth run
+301871.92,301942.09,growth run
+301942.09,302013.57,growth run
+302013.57,305760.0,not allowed to run (policy)
+305760.0,305789.39,waiting for a person (fault)
+305789.39,305805.9,repair by a person
+305805.9,305835.9,planned maintenance
+305835.9,305955.9,planned maintenance
+305955.9,305965.9,automated self-test and leak test
+305965.9,306036.74,growth run
+306036.74,306108.09,growth run
+306108.09,306176.51,growth run
+306176.51,306246.97,growth run
+306246.97,306317.48,growth run
+306317.48,306332.48,automated self-test and leak test
+306332.48,306402.78,growth run
+306402.78,306471.72,growth run
+306471.72,306542.39,growth run
+306542.39,306611.28,growth run
+306611.28,306681.55,growth run
+306681.55,306750.95,growth run
+306750.95,306817.41,growth run
+306817.41,306884.28,growth run
+306884.28,306951.5,growth run
+306951.5,307018.87,growth run
+307018.87,307088.5,growth run
+307088.5,307157.74,growth run
+307157.74,307228.99,growth run
+307228.99,307297.16,growth run
+307297.16,307366.24,growth run
+307366.24,307435.97,growth run
+307435.97,307445.97,automated self-test and leak test
+307445.97,307514.17,growth run
+307514.17,307580.16,growth run
+307580.16,307645.61,growth run
+307645.61,307712.32,growth run
+307712.32,307779.75,growth run
+307779.75,307794.75,automated self-test and leak test
+307794.75,307860.34,growth run
+307860.34,307926.02,growth run
+307926.02,307993.3,growth run
+307993.3,308059.99,growth run
+308059.99,308126.1,growth run
+308126.1,308195.4,growth run
+308195.4,308262.32,growth run
+308262.32,308329.91,growth run
+308329.91,308400.3,growth run
+308400.3,308466.59,growth run
+308466.59,308532.02,growth run
+308532.02,308603.29,growth run
+308603.29,308673.27,growth run
+308673.27,308688.27,planned maintenance
+308688.27,308868.27,planned maintenance
+308868.27,308928.27,planned maintenance
+308928.27,308938.27,automated self-test and leak test
+308938.27,308953.27,automated self-test and leak test
+308953.27,309024.47,growth run
+309024.47,309095.24,growth run
+309095.24,309161.8,growth run
+309161.8,309232.73,growth run
+309232.73,309247.73,automated self-test and leak test
+309247.73,309314.77,growth run
+309314.77,309381.99,growth run
+309381.99,309451.88,growth run
+309451.88,309519.87,growth run
+309519.87,309586.48,growth run
+309586.48,309652.39,growth run
+309652.39,309717.83,growth run
+309717.83,309785.97,growth run
+309785.97,309856.66,growth run
+309856.66,309924.02,growth run
+309924.02,309993.43,growth run
+309993.43,310063.66,growth run
+310063.66,310132.32,growth run
+310132.32,310222.32,planned maintenance
+310222.32,310252.32,planned maintenance
+310252.32,310267.32,planned maintenance
+310267.32,310282.32,planned maintenance
+310282.32,310288.32,planned maintenance
+310288.32,310303.32,automated self-test and leak test
+310303.32,310369.57,growth run
+310369.57,310436.88,growth run
+310436.88,310446.88,automated self-test and leak test
+310446.88,310513.39,growth run
+310513.39,310581.57,growth run
+310581.57,310646.93,growth run
+310646.93,310661.93,automated self-test and leak test
+310661.93,310727.79,growth run
+310727.79,310793.6,growth run
+310793.6,310862.04,growth run
+310862.04,310930.83,growth run
+310930.83,311001.86,growth run
+311001.86,311068.6,growth run
+311068.6,311135.77,growth run
+311135.77,311206.57,growth run
+311206.57,311275.57,growth run
+311275.57,311345.74,growth run
+311345.74,311414.61,growth run
+311414.61,311484.96,growth run
+311484.96,311556.26,growth run
+311556.26,311601.26,gas cylinder change
+311601.26,311616.26,automated self-test and leak test
+311616.26,311685.67,growth run
+311685.67,311753.98,growth run
+311753.98,311823.37,growth run
+311823.37,311892.48,growth run
+311892.48,311952.48,planned maintenance
+311952.48,311962.48,automated self-test and leak test
+311962.48,312028.9,growth run
+312028.9,312095.09,growth run
+312095.09,315840.0,not allowed to run (policy)
+315840.0,315960.0,planned maintenance
+315960.0,315975.0,planned maintenance
+315975.0,316020.0,planned maintenance
+316020.0,316030.0,automated self-test and leak test
+316030.0,316045.0,automated self-test and leak test
+316045.0,316114.71,growth run
+316114.71,316180.78,growth run
+316180.78,316247.08,growth run
+316247.08,316312.73,growth run
+316312.73,316383.09,growth run
+316383.09,316398.09,automated self-test and leak test
+316398.09,316468.47,growth run
+316468.47,316536.04,growth run
+316536.04,316601.68,growth run
+316601.68,316672.89,growth run
+316672.89,316744.07,growth run
+316744.07,316811.88,growth run
+316811.88,316881.05,growth run
+316881.05,316952.01,growth run
+316952.01,317021.76,growth run
+317021.76,317090.26,growth run
+317090.26,317159.01,growth run
+317159.01,317225.6,growth run
+317225.6,317292.46,growth run
+317292.46,317360.77,growth run
+317360.77,317428.86,growth run
+317428.86,317497.24,growth run
+317497.24,317507.24,automated self-test and leak test
+317507.24,317575.88,growth run
+317575.88,317642.14,growth run
+317642.14,317709.87,growth run
+317709.87,317775.28,growth run
+317775.28,317841.99,growth run
+317841.99,317856.99,automated self-test and leak test
+317856.99,317924.35,growth run
+317924.35,317994.91,growth run
+317994.91,318065.36,growth run
+318065.36,318133.69,growth run
+318133.69,318203.32,growth run
+318203.32,318270.74,growth run
+318270.74,318339.79,growth run
+318339.79,318408.48,growth run
+318408.48,318479.15,growth run
+318479.15,318545.4,growth run
+318545.4,318613.25,growth run
+318613.25,318681.02,growth run
+318681.02,318750.13,growth run
+318750.13,318870.13,planned maintenance
+318870.13,318960.13,planned maintenance
+318960.13,318970.13,automated self-test and leak test
+318970.13,318985.13,automated self-test and leak test
+318985.13,319052.92,growth run
+319052.92,319120.2,growth run
+319120.2,319191.51,growth run
+319191.51,319261.41,growth run
+319261.41,319276.41,automated self-test and leak test
+319276.41,319346.94,growth run
+319346.94,319414.17,growth run
+319414.17,319482.74,growth run
+319482.74,319548.97,growth run
+319548.97,319619.52,growth run
+319619.52,319686.02,growth run
+319686.02,319756.15,growth run
+319756.15,319825.81,growth run
+319825.81,319894.48,growth run
+319894.48,319960.82,growth run
+319960.82,320028.06,growth run
+320028.06,320093.53,growth run
+320093.53,320162.35,growth run
+320162.35,320222.35,planned maintenance
+320222.35,320288.9,growth run
+320288.9,320354.22,growth run
+320354.22,320369.22,planned maintenance
+320369.22,320375.22,planned maintenance
+320375.22,320446.37,growth run
+320446.37,320456.37,automated self-test and leak test
+320456.37,320526.43,growth run
+320526.43,320596.48,growth run
+320596.48,320662.75,growth run
+320662.75,320729.0,growth run
+320729.0,320744.0,automated self-test and leak test
+320744.0,320811.5,growth run
+320811.5,320881.25,growth run
+320881.25,320951.42,growth run
+320951.42,321021.5,growth run
+321021.5,321088.8,growth run
+321088.8,321158.12,growth run
+321158.12,321224.01,growth run
+321224.01,321292.72,growth run
+321292.72,321361.69,growth run
+321361.69,321429.81,growth run
+321429.81,321500.87,growth run
+321500.87,321567.86,growth run
+321567.86,321638.47,growth run
+321638.47,321713.47,gas cylinder change
+321713.47,321728.47,automated self-test and leak test
+321728.47,321794.7,growth run
+321794.7,321862.0,growth run
+321862.0,321932.57,growth run
+321932.57,321942.57,automated self-test and leak test
+321942.57,322012.19,growth run
+322012.19,322147.19,planned maintenance
+322147.19,325920.0,not allowed to run (policy)
+325920.0,325940.0,planned maintenance
+325940.0,325950.0,automated self-test and leak test
+325950.0,325965.0,automated self-test and leak test
+325965.0,326036.47,growth run
+326036.47,326103.34,growth run
+326103.34,326170.42,growth run
+326170.42,326240.55,growth run
+326240.55,326308.37,growth run
+326308.37,326377.68,growth run
+326377.68,326442.97,growth run
+326442.97,326514.36,growth run
+326514.36,326529.36,automated self-test and leak test
+326529.36,326599.76,growth run
+326599.76,326665.43,growth run
+326665.43,326733.22,growth run
+326733.22,326802.71,growth run
+326802.71,326872.39,growth run
+326872.39,326943.74,growth run
+326943.74,327013.2,growth run
+327013.2,327079.85,growth run
+327079.85,327146.29,growth run
+327146.29,327211.9,growth run
+327211.9,327281.77,growth run
+327281.77,327347.64,growth run
+327347.64,327399.41,growth run (aborted by a fault)
+327399.41,327411.6,waiting for a person (fault)
+327411.6,358288.1,waiting for a part
+358288.1,359059.64,waiting for a person (fault)
+359059.64,359136.39,repair by a person
+359136.39,359166.39,"pump-down, bake and leak test after work"
+359166.39,359176.39,automatic recovery
+359176.39,359235.02,repair by a person
+359235.02,359250.02,"pump-down, bake and leak test after work"
+359250.02,359295.02,gas cylinder change
+359295.02,359385.02,planned maintenance
+359385.02,359415.02,planned maintenance
+359415.02,359445.02,planned maintenance
+359445.02,359505.02,planned maintenance
+359505.02,359535.02,planned maintenance
+359535.02,359550.02,planned maintenance
+359550.02,359565.02,planned maintenance
+359565.02,359571.02,planned maintenance
+359571.02,359577.02,planned maintenance
+359577.02,359587.02,automated self-test and leak test
+359587.02,359602.02,automated self-test and leak test
+359602.02,359671.05,growth run
+359671.05,359674.05,automatic recovery
+359674.05,359739.38,growth run
+359739.38,359805.91,growth run
+359805.91,359872.73,growth run
+359872.73,359940.22,growth run
+359940.22,360006.98,growth run
+360006.98,360078.3,growth run
+360078.3,360144.15,growth run
+360144.15,360210.99,growth run
+360210.99,360276.86,growth run
+360276.86,360344.75,growth run
+360344.75,360412.89,growth run
+360412.89,360480.95,growth run
+360480.95,360495.95,planned maintenance
+360495.95,360540.95,planned maintenance
+360540.95,360630.95,planned maintenance
+360630.95,360660.95,planned maintenance
+360660.95,360720.95,planned maintenance
+360720.95,360788.62,growth run
+360788.62,360858.43,growth run
+360858.43,360926.49,growth run
+360926.49,360996.68,growth run
+360996.68,361007.79,waiting for a person (fault)
+361007.79,361931.53,repair by a person
+361931.53,361941.53,automated self-test and leak test
+361941.53,362010.28,growth run
+362010.28,362080.26,growth run
+362080.26,362148.18,growth run
+362148.18,362217.53,growth run
+362217.53,362284.63,growth run
+362284.63,362350.91,growth run
+362350.91,362420.58,growth run
+362420.58,362487.6,growth run
+362487.6,366240.0,not allowed to run (policy)
+366240.0,366300.0,planned maintenance
+366300.0,366310.0,automated self-test and leak test
+366310.0,366378.74,growth run
+366378.74,366447.86,growth run
+366447.86,366518.2,growth run
+366518.2,366586.79,growth run
+366586.79,366655.12,growth run
+366655.12,366722.26,growth run
+366722.26,366787.58,growth run
+366787.58,366802.58,automated self-test and leak test
+366802.58,366871.84,growth run
+366871.84,366938.24,growth run
+366938.24,367005.11,growth run
+367005.11,367074.74,growth run
+367074.74,367142.4,growth run
+367142.4,367208.34,growth run
+367208.34,367276.46,growth run
+367276.46,367342.95,growth run
+367342.95,367410.99,growth run
+367410.99,367479.35,growth run
+367479.35,367545.19,growth run
+367545.19,367615.95,growth run
+367615.95,367686.27,growth run
+367686.27,367752.29,growth run
+367752.29,367762.29,automated self-test and leak test
+367762.29,367829.14,growth run
+367829.14,367897.41,growth run
+367897.41,367967.64,growth run
+367967.64,368036.56,growth run
+368036.56,368126.56,planned maintenance
+368126.56,368141.56,automated self-test and leak test
+368141.56,368211.42,growth run
+368211.42,368281.57,growth run
+368281.57,368296.57,automated self-test and leak test
+368296.57,368363.09,growth run
+368363.09,368430.6,growth run
+368430.6,368501.06,growth run
+368501.06,368572.48,growth run
+368572.48,368637.95,growth run
+368637.95,368706.51,growth run
+368706.51,368776.76,growth run
+368776.76,368845.72,growth run
+368845.72,368913.39,growth run
+368913.39,368983.96,growth run
+368983.96,369054.13,growth run
+369054.13,369120.1,growth run
+369120.1,369188.26,growth run
+369188.26,369254.9,growth run
+369254.9,369258.9,automatic recovery
+369258.9,369268.9,automated self-test and leak test
+369268.9,369338.36,growth run
+369338.36,369407.88,growth run
+369407.88,369475.04,growth run
+369475.04,369545.53,growth run
+369545.53,369614.83,growth run
+369614.83,369686.19,growth run
+369686.19,369701.19,automated self-test and leak test
+369701.19,369767.94,growth run
+369767.94,369835.34,growth run
+369835.34,369902.43,growth run
+369902.43,369968.94,growth run
+369968.94,370038.25,growth run
+370038.25,370105.44,growth run
+370105.44,370176.33,growth run
+370176.33,370247.6,growth run
+370247.6,370313.86,growth run
+370313.86,370384.73,growth run
+370384.73,370450.18,growth run
+370450.18,370517.47,growth run
+370517.47,370588.39,growth run
+370588.39,370608.39,planned maintenance
+370608.39,370623.39,planned maintenance
+370623.39,370629.39,planned maintenance
+370629.39,370695.27,growth run
+370695.27,370762.37,growth run
+370762.37,370772.37,automated self-test and leak test
+370772.37,370841.85,growth run
+370841.85,370907.95,growth run
+370907.95,370975.43,growth run
+370975.43,371041.55,growth run
+371041.55,371110.95,growth run
+371110.95,371125.95,automated self-test and leak test
+371125.95,371193.16,growth run
+371193.16,371261.04,growth run
+371261.04,371331.3,growth run
+371331.3,371397.7,growth run
+371397.7,371467.26,growth run
+371467.26,371537.61,growth run
+371537.61,371606.13,growth run
+371606.13,371676.65,growth run
+371676.65,371742.02,growth run
+371742.02,371811.72,growth run
+371811.72,371877.64,growth run
+371877.64,371949.08,growth run
+371949.08,372017.9,growth run
+372017.9,372107.9,planned maintenance
+372107.9,372182.9,gas cylinder change
+372182.9,372197.9,automated self-test and leak test
+372197.9,372264.16,growth run
+372264.16,372274.16,automated self-test and leak test
+372274.16,372343.49,growth run
+372343.49,372410.45,growth run
+372410.45,372480.43,growth run
+372480.43,372550.98,growth run
+372550.98,376320.0,not allowed to run (policy)
+376320.0,376330.0,automated self-test and leak test
+376330.0,376399.46,growth run
+376399.46,376468.88,growth run
+376468.88,376537.93,growth run
+376537.93,376607.18,growth run
+376607.18,376674.3,growth run
+376674.3,376744.06,growth run
+376744.06,376811.72,growth run
+376811.72,376882.92,growth run
+376882.92,376897.92,automated self-test and leak test
+376897.92,376966.4,growth run
+376966.4,377032.77,growth run
+377032.77,377103.44,growth run
+377103.44,377174.18,growth run
+377174.18,377240.55,growth run
+377240.55,377311.73,growth run
+377311.73,377381.16,growth run
+377381.16,377447.31,growth run
+377447.31,377518.26,growth run
+377518.26,377564.55,growth run (aborted by a fault)
+377564.55,377574.55,automatic recovery
+377574.55,377640.58,growth run
+377640.58,377708.06,growth run
+377708.06,377778.92,growth run
+377778.92,377788.92,automated self-test and leak test
+377788.92,377859.7,growth run
+377859.7,377931.11,growth run
+377931.11,378000.53,growth run
+378000.53,378067.74,growth run
+378067.74,378136.69,growth run
+378136.69,378208.04,growth run
+378208.04,378273.8,growth run
+378273.8,378340.85,growth run
+378340.85,378355.85,automated self-test and leak test
+378355.85,378424.79,growth run
+378424.79,378490.31,growth run
+378490.31,378560.65,growth run
+378560.65,378630.91,growth run
+378630.91,378701.29,growth run
+378701.29,378766.79,growth run
+378766.79,378837.18,growth run
+378837.18,378904.86,growth run
+378904.86,378970.87,growth run
+378970.87,379037.05,growth run
+379037.05,379106.33,growth run
+379106.33,379176.28,growth run
+379176.28,379242.63,growth run
+379242.63,379252.63,automated self-test and leak test
+379252.63,379320.89,growth run
+379320.89,379390.0,growth run
+379390.0,379459.78,growth run
+379459.78,379549.78,planned maintenance
+379549.78,379564.78,automated self-test and leak test
+379564.78,379635.65,growth run
+379635.65,379702.33,growth run
+379702.33,379771.02,growth run
+379771.02,379786.02,automated self-test and leak test
+379786.02,379851.96,growth run
+379851.96,379918.35,growth run
+379918.35,379983.85,growth run
+379983.85,380050.37,growth run
+380050.37,380116.01,growth run
+380116.01,380183.02,growth run
+380183.02,380251.66,growth run
+380251.66,380317.86,growth run
+380317.86,380385.63,growth run
+380385.63,380456.21,growth run
+380456.21,380526.29,growth run
+380526.29,380592.99,growth run
+380592.99,380664.01,growth run
+380664.01,380729.77,growth run
+380729.77,380744.77,planned maintenance
+380744.77,380750.77,planned maintenance
+380750.77,380760.77,automated self-test and leak test
+380760.77,380826.87,growth run
+380826.87,380892.44,growth run
+380892.44,380963.17,growth run
+380963.17,381033.83,growth run
+381033.83,381104.67,growth run
+381104.67,381174.65,growth run
+381174.65,381245.85,growth run
+381245.85,381260.85,automated self-test and leak test
+381260.85,381331.24,growth run
+381331.24,381397.16,growth run
+381397.16,381463.09,growth run
+381463.09,381532.34,growth run
+381532.34,381600.79,growth run
+381600.79,381671.62,growth run
+381671.62,381742.74,growth run
+381742.74,381813.32,growth run
+381813.32,381880.42,growth run
+381880.42,381948.16,growth run
+381948.16,382019.43,growth run
+382019.43,382090.55,growth run
+382090.55,382158.19,growth run
+382158.19,382203.19,gas cylinder change
+382203.19,382213.19,automated self-test and leak test
+382213.19,382228.19,automated self-test and leak test
+382228.19,382294.38,growth run
+382294.38,382360.18,growth run
+382360.18,382428.36,growth run
+382428.36,382498.8,growth run
+382498.8,382566.67,growth run
+382566.67,382637.36,growth run
+382637.36,386400.0,not allowed to run (policy)
+386400.0,386410.0,automated self-test and leak test
+386410.0,386480.45,growth run
+386480.45,386550.16,growth run
+386550.16,386619.46,growth run
+386619.46,386690.13,growth run
+386690.13,386760.14,growth run
+386760.14,386827.31,growth run
+386827.31,386895.9,growth run
+386895.9,386967.35,growth run
+386967.35,386982.35,automated self-test and leak test
+386982.35,387051.65,growth run
+387051.65,387117.48,growth run
+387117.48,387188.96,growth run
+387188.96,387256.1,growth run
+387256.1,387326.99,growth run
+387326.99,387395.65,growth run
+387395.65,387464.07,growth run
+387464.07,387532.1,growth run
+387532.1,387599.94,growth run
+387599.94,387669.48,growth run
+387669.48,387738.27,growth run
+387738.27,387804.95,growth run
+387804.95,387875.07,growth run
+387875.07,387965.07,planned maintenance
+387965.07,387975.07,automated self-test and leak test
+387975.07,387990.07,automated self-test and leak test
+387990.07,388060.89,growth run
+388060.89,388131.37,growth run
+388131.37,388196.77,growth run
+388196.77,388264.65,growth run
+388264.65,388333.53,growth run
+388333.53,388404.5,growth run
+388404.5,388419.5,automated self-test and leak test
+388419.5,388486.01,growth run
+388486.01,388553.62,growth run
+388553.62,388620.33,growth run
+388620.33,388689.7,growth run
+388689.7,388761.01,growth run
+388761.01,388828.84,growth run
+388828.84,388894.87,growth run
+388894.87,388964.18,growth run
+388964.18,389033.29,growth run
+389033.29,389101.3,growth run
+389101.3,389170.96,growth run
+389170.96,389240.64,growth run
+389240.64,389306.29,growth run
+389306.29,389336.29,planned maintenance
+389336.29,389471.29,planned maintenance
+389471.29,389636.29,planned maintenance
+389636.29,389646.29,automated self-test and leak test
+389646.29,389661.29,automated self-test and leak test
+389661.29,389730.72,growth run
+389730.72,389797.77,growth run
+389797.77,389864.12,growth run
+389864.12,389879.12,automated self-test and leak test
+389879.12,389944.59,growth run
+389944.59,390013.8,growth run
+390013.8,390081.74,growth run
+390081.74,390152.57,growth run
+390152.57,390220.2,growth run
+390220.2,390286.75,growth run
+390286.75,390353.55,growth run
+390353.55,390421.87,growth run
+390421.87,390490.91,growth run
+390490.91,390561.28,growth run
+390561.28,390632.63,growth run
+390632.63,390700.03,growth run
+390700.03,390768.34,growth run
+390768.34,390838.65,growth run
+390838.65,390853.65,planned maintenance
+390853.65,390859.65,planned maintenance
+390859.65,390927.78,growth run
+390927.78,390994.73,growth run
+390994.73,391063.66,growth run
+391063.66,391133.22,growth run
+391133.22,391143.22,automated self-test and leak test
+391143.22,391209.34,growth run
+391209.34,391278.4,growth run
+391278.4,391293.4,automated self-test and leak test
+391293.4,391360.7,growth run
+391360.7,391427.88,growth run
+391427.88,391498.33,growth run
+391498.33,391568.78,growth run
+391568.78,391637.06,growth run
+391637.06,391705.46,growth run
+391705.46,391771.66,growth run
+391771.66,391840.67,growth run
+391840.67,391912.01,growth run
+391912.01,391979.92,growth run
+391979.92,392047.0,growth run
+392047.0,392112.85,growth run
+392112.85,392183.5,growth run
+392183.5,392273.5,planned maintenance
+392273.5,392348.5,gas cylinder change
+392348.5,392363.5,automated self-test and leak test
+392363.5,392429.32,growth run
+392429.32,392499.46,growth run
+392499.46,392566.91,growth run
+392566.91,392636.17,growth run
+392636.17,392646.17,automated self-test and leak test
+392646.17,392714.66,growth run
+392714.66,396480.0,not allowed to run (policy)
+396480.0,396490.0,automatic recovery
+396480.0,396490.0,automated self-test and leak test
+396500.0,396569.45,growth run
+396569.45,396638.91,growth run
+396638.91,396708.29,growth run
+396708.29,396776.16,growth run
+396776.16,396847.11,growth run
+396847.11,396913.87,growth run
+396913.87,396982.61,growth run
+396982.61,397054.03,growth run
+397054.03,397069.03,automated self-test and leak test
+397069.03,397137.6,growth run
+397137.6,397207.68,growth run
+397207.68,397211.72,growth run (aborted by a fault)
+397211.72,397922.17,waiting for a person (fault)
+397922.17,397945.71,repair by a person
+397945.71,397955.71,automated self-test and leak test
+397955.71,398021.66,growth run
+398021.66,398089.53,growth run
+398089.53,398209.53,planned maintenance
+398209.53,398278.76,growth run
+398278.76,398344.86,growth run
+398344.86,398416.04,growth run
+398416.04,398485.57,growth run
+398485.57,398500.57,automated self-test and leak test
+398500.57,398516.22,growth run (aborted by a fault)
+398516.22,399369.52,waiting for a person (fault)
+399369.52,399445.53,repair by a person
+399445.53,399625.53,"pump-down, bake and leak test after work"
+399625.53,399635.53,automated self-test and leak test
+399635.53,399703.65,growth run
+399703.65,399771.36,growth run
+399771.36,399841.03,growth run
+399841.03,399908.03,growth run
+399908.03,399923.03,automated self-test and leak test
+399923.03,399994.52,growth run
+399994.52,400065.16,growth run
+400065.16,400132.09,growth run
+400132.09,400202.32,growth run
+400202.32,400272.08,growth run
+400272.08,400338.23,growth run
+400338.23,400407.87,growth run
+400407.87,400476.34,growth run
+400476.34,400543.12,growth run
+400543.12,400610.56,growth run
+400610.56,400679.85,growth run
+400679.85,400750.53,growth run
+400750.53,400817.56,growth run
+400817.56,400888.79,growth run
+400888.79,400954.36,growth run
+400954.36,400969.36,planned maintenance
+400969.36,400975.36,planned maintenance
+400975.36,401045.37,growth run
+401045.37,401112.89,growth run
+401112.89,401122.89,automated self-test and leak test
+401122.89,401192.88,growth run
+401192.88,401262.45,growth run
+401262.45,401331.0,growth run
+401331.0,401396.87,growth run
+401396.87,401411.87,automated self-test and leak test
+401411.87,401478.62,growth run
+401478.62,401548.59,growth run
+401548.59,401617.86,growth run
+401617.86,401686.73,growth run
+401686.73,401756.79,growth run
+401756.79,401827.74,growth run
+401827.74,401896.8,growth run
+401896.8,401967.62,growth run
+401967.62,402033.27,growth run
+402033.27,402098.9,growth run
+402098.9,402164.61,growth run
+402164.61,402236.06,growth run
+402236.06,402306.01,growth run
+402306.01,402351.01,gas cylinder change
+402351.01,402441.01,planned maintenance
+402441.01,402456.01,automated self-test and leak test
+402456.01,402526.25,growth run
+402526.25,402594.57,growth run
+402594.57,402604.57,automated self-test and leak test
+402604.57,402673.9,growth run
+402673.9,402744.06,growth run
+402744.06,402810.36,growth run
+402810.36,406560.0,not allowed to run (policy)
+406560.0,406590.0,planned maintenance
+406590.0,406620.0,planned maintenance
+406620.0,406635.0,planned maintenance
+406635.0,406665.0,planned maintenance
+406665.0,406710.0,planned maintenance
+406710.0,406725.0,planned maintenance
+406725.0,406755.0,planned maintenance
+406755.0,406761.0,planned maintenance
+406761.0,406821.0,planned maintenance
+406821.0,406831.0,automated self-test and leak test
+406831.0,406902.01,growth run
+406902.01,406968.85,growth run
+406968.85,407034.29,growth run
+407034.29,407100.58,growth run
+407100.58,407115.58,automated self-test and leak test
+407115.58,407181.13,growth run
+407181.13,407246.84,growth run
+407246.84,407317.98,growth run
+407317.98,407384.16,growth run
+407384.16,407455.34,growth run
+407455.34,407525.25,growth run
+407525.25,407594.12,growth run
+407594.12,407665.48,growth run
+407665.48,407735.49,growth run
+407735.49,407806.2,growth run
+407806.2,407877.16,growth run
+407877.16,407947.65,growth run
+407947.65,408018.5,growth run
+408018.5,408084.06,growth run
+408084.06,408154.73,growth run
+408154.73,408224.74,growth run
+408224.74,408293.44,growth run
+408293.44,408303.44,automated self-test and leak test
+408303.44,408370.46,growth run
+408370.46,408438.97,growth run
+408438.97,408504.53,growth run
+408504.53,408575.15,growth run
+408575.15,408590.15,automated self-test and leak test
+408590.15,408655.5,growth run
+408655.5,408726.21,growth run
+408726.21,408791.92,growth run
+408791.92,408861.7,growth run
+408861.7,408928.57,growth run
+408928.57,408994.2,growth run
+408994.2,409064.4,growth run
+409064.4,409134.8,growth run
+409134.8,409204.47,growth run
+409204.47,409275.11,growth run
+409275.11,409341.71,growth run
+409341.71,409411.8,growth run
+409411.8,409480.84,growth run
+409480.84,409546.86,growth run
+409546.86,409614.21,growth run
+409614.21,409681.76,growth run
+409681.76,409750.94,growth run
+409750.94,409760.94,automated self-test and leak test
+409760.94,409831.25,growth run
+409831.25,409902.16,growth run
+409902.16,409971.85,growth run
+409971.85,410040.01,growth run
+410040.01,410055.01,automated self-test and leak test
+410055.01,410125.6,growth run
+410125.6,410177.91,growth run (aborted by a fault)
+410177.91,410885.28,waiting for a person (fault)
+410885.28,410944.39,repair by a person
+410944.39,411034.39,planned maintenance
+411034.39,411094.39,planned maintenance
+411094.39,411109.39,planned maintenance
+411109.39,411115.39,planned maintenance
+411115.39,411130.39,automated self-test and leak test
+411130.39,411201.15,growth run
+411201.15,411211.15,automated self-test and leak test
+411211.15,411280.81,growth run
+411280.81,411347.88,growth run
+411347.88,411417.73,growth run
+411417.73,411487.8,growth run
+411487.8,411502.8,automated self-test and leak test
+411502.8,411569.75,growth run
+411569.75,411639.87,growth run
+411639.87,411707.59,growth run
+411707.59,411778.56,growth run
+411778.56,411847.15,growth run
+411847.15,411914.58,growth run
+411914.58,411979.99,growth run
+411979.99,412047.11,growth run
+412047.11,412114.77,growth run
+412114.77,412183.04,growth run
+412183.04,412251.01,growth run
+412251.01,412320.06,growth run
+412320.06,412350.06,planned maintenance
+412350.06,412425.06,gas cylinder change
+412425.06,412440.06,automated self-test and leak test
+412440.06,412510.45,growth run
+412510.45,412579.57,growth run
+412579.57,412649.88,growth run
+412649.88,412718.13,growth run
+412718.13,412728.13,automated self-test and leak test
+412728.13,412798.87,growth run
+412798.87,412866.93,growth run
+412866.93,416640.0,not allowed to run (policy)
+416640.0,416660.0,planned maintenance
+416660.0,416670.0,automated self-test and leak test
+416670.0,416738.27,growth run
+416738.27,416808.57,growth run
+416808.57,416876.3,growth run
+416876.3,416946.58,growth run
+416946.58,417012.2,growth run
+417012.2,417081.96,growth run
+417081.96,417151.14,growth run
+417151.14,417220.37,growth run
+417220.37,417235.37,automated self-test and leak test
+417235.37,417301.44,growth run
+417301.44,417372.39,growth run
+417372.39,417439.42,growth run
+417439.42,417505.27,growth run
+417505.27,417574.51,growth run
+417574.51,417643.87,growth run
+417643.87,417712.42,growth run
+417712.42,417779.47,growth run
+417779.47,417847.78,growth run
+417847.78,417916.42,growth run
+417916.42,417983.74,growth run
+417983.74,418049.79,growth run
+418049.79,418120.24,growth run
+418120.24,418130.24,automated self-test and leak test
+418130.24,418198.69,growth run
+418198.69,418264.01,growth run
+418264.01,418332.54,growth run
+418332.54,418403.74,growth run
+418403.74,418469.88,growth run
+418469.88,418539.1,growth run
+418539.1,418629.1,planned maintenance
+418629.1,418644.1,automated self-test and leak test
+418644.1,418712.02,growth run
+418712.02,418777.89,growth run
+418777.89,418848.91,growth run
+418848.91,418851.91,automatic recovery
+418851.91,418918.92,growth run
+418918.92,418988.14,growth run
+418988.14,419055.54,growth run
+419055.54,419124.12,growth run
+419124.12,419191.62,growth run
+419191.62,419261.43,growth run
+419261.43,419332.5,growth run
+419332.5,419401.55,growth run
+419401.55,419468.57,growth run
+419468.57,419535.47,growth run
+419535.47,419602.54,growth run
+419602.54,419612.54,automated self-test and leak test
+419612.54,419682.61,growth run
+419682.61,419751.98,growth run
+419751.98,419818.39,growth run
+419818.39,419888.15,growth run
+419888.15,419959.15,growth run
+419959.15,420027.95,growth run
+420027.95,420096.6,growth run
+420096.6,420111.6,automated self-test and leak test
+420111.6,420180.15,growth run
+420180.15,420250.88,growth run
+420250.88,420316.95,growth run
+420316.95,420385.94,growth run
+420385.94,420451.29,growth run
+420451.29,420519.07,growth run
+420519.07,420590.07,growth run
+420590.07,420661.44,growth run
+420661.44,420728.55,growth run
+420728.55,420796.1,growth run
+420796.1,420862.81,growth run
+420862.81,420929.91,growth run
+420929.91,420997.18,growth run
+420997.18,421066.42,growth run
+421066.42,421076.42,automated self-test and leak test
+421076.42,421147.48,growth run
+421147.48,421215.31,growth run
+421215.31,421230.31,planned maintenance
+421230.31,421236.31,planned maintenance
+421236.31,421305.21,growth run
+421305.21,421372.52,growth run
+421372.52,421439.17,growth run
+421439.17,421506.03,growth run
+421506.03,421521.03,automated self-test and leak test
+421521.03,421588.79,growth run
+421588.79,421656.87,growth run
+421656.87,421722.78,growth run
+421722.78,421790.69,growth run
+421790.69,421859.29,growth run
+421859.29,421926.27,growth run
+421926.27,421992.6,growth run
+421992.6,422058.39,growth run
+422058.39,422126.52,growth run
+422126.52,422197.41,growth run
+422197.41,422267.56,growth run
+422267.56,422335.97,growth run
+422335.97,422405.78,growth run
+422405.78,422495.78,planned maintenance
+422495.78,422540.78,gas cylinder change
+422540.78,422675.78,planned maintenance
+422675.78,422685.78,automated self-test and leak test
+422685.78,422700.78,automated self-test and leak test
+422700.78,422770.43,growth run
+422770.43,422836.87,growth run
+422836.87,422906.43,growth run
+422906.43,422977.02,growth run
+422977.02,426720.0,not allowed to run (policy)
+426720.0,426730.0,automated self-test and leak test
+426730.0,426796.17,growth run
+426796.17,426866.22,growth run
+426866.22,426932.91,growth run
+426932.91,427000.47,growth run
+427000.47,427071.46,growth run
+427071.46,427141.16,growth run
+427141.16,427210.32,growth run
+427210.32,427279.34,growth run
+427279.34,427294.34,automated self-test and leak test
+427294.34,427324.99,growth run (aborted by a fault)
+427324.99,428186.48,waiting for a person (fault)
+428186.48,428221.87,repair by a person
+428221.87,428231.87,automated self-test and leak test
+428231.87,428301.34,growth run
+428301.34,428372.68,growth run
+428372.68,428442.49,growth run
+428442.49,428513.88,growth run
+428513.88,428580.53,growth run
+428580.53,428647.35,growth run
+428647.35,428713.21,growth run
+428713.21,428728.21,automated self-test and leak test
+428728.21,428795.39,growth run
+428795.39,428860.82,growth run
+428860.82,428928.13,growth run
+428928.13,428998.56,growth run
+428998.56,429068.63,growth run
+429068.63,429135.78,growth run
+429135.78,429205.1,growth run
+429205.1,429270.88,growth run
+429270.88,429337.74,growth run
+429337.74,429405.82,growth run
+429405.82,429471.62,growth run
+429471.62,429542.52,growth run
+429542.52,429613.67,growth run
+429613.67,429682.69,growth run
+429682.69,429692.69,automated self-test and leak test
+429692.69,429763.66,growth run
+429763.66,429833.3,growth run
+429833.3,429904.74,growth run
+429904.74,429971.85,growth run
+429971.85,430042.47,growth run
+430042.47,430112.43,growth run
+430112.43,430180.11,growth run
+430180.11,430195.11,automated self-test and leak test
+430195.11,430264.08,growth run
+430264.08,430330.77,growth run
+430330.77,430400.74,growth run
+430400.74,430467.46,growth run
+430467.46,430536.35,growth run
+430536.35,430602.9,growth run
+430602.9,430671.99,growth run
+430671.99,430738.14,growth run
+430738.14,430803.46,growth run
+430803.46,430872.63,growth run
+430872.63,430942.98,growth run
+430942.98,431011.07,growth run
+431011.07,431080.56,growth run
+431080.56,431170.56,planned maintenance
+431170.56,431180.56,automated self-test and leak test
+431180.56,431195.56,automated self-test and leak test
+431195.56,431263.79,growth run
+431263.79,431333.65,growth run
+431333.65,431348.65,planned maintenance
+431348.65,431354.65,planned maintenance
+431354.65,431426.0,growth run
+431426.0,431494.86,growth run
+431494.86,431565.69,growth run
+431565.69,431631.99,growth run
+431631.99,431646.99,automated self-test and leak test
+431646.99,431717.14,growth run
+431717.14,431743.19,growth run (aborted by a fault)
+431743.19,432495.11,waiting for a person (fault)
+432495.11,432521.83,repair by a person
+432521.83,432596.83,gas cylinder change
+432596.83,432611.83,automated self-test and leak test
+432611.83,432679.58,growth run
+432679.58,432689.58,automated self-test and leak test
+432689.58,432755.39,growth run
+432755.39,432821.69,growth run
+432821.69,432889.57,growth run
+432889.57,432955.22,growth run
+432955.22,433026.14,growth run
+433026.14,436800.0,not allowed to run (policy)
+436800.0,436814.57,waiting for a person (fault)
+436814.57,436895.65,repair by a person
+436895.65,436925.65,planned maintenance
+436925.65,436935.65,automated self-test and leak test
+436935.65,436951.98,growth run (aborted by a fault)
+436951.98,436965.78,waiting for a person (fault)
+436965.78,436998.93,repair by a person
+436998.93,437065.92,growth run
+437065.92,437132.94,growth run
+437132.94,437204.31,growth run
+437204.31,437273.79,growth run
+437273.79,437343.99,growth run
+437343.99,437358.99,automated self-test and leak test
+437358.99,437428.13,growth run
+437428.13,437499.54,growth run
+437499.54,437570.07,growth run
+437570.07,437636.5,growth run
+437636.5,437702.69,growth run
+437702.69,437771.37,growth run
+437771.37,437838.25,growth run
+437838.25,437909.38,growth run
+437909.38,437979.69,growth run
+437979.69,438046.38,growth run
+438046.38,438117.02,growth run
+438117.02,438185.56,growth run
+438185.56,438252.25,growth run
+438252.25,438322.32,growth run
+438322.32,438387.62,growth run
+438387.62,438397.62,automated self-test and leak test
+438397.62,438463.03,growth run
+438463.03,438533.57,growth run
+438533.57,438604.62,growth run
+438604.62,438671.32,growth run
+438671.32,438738.18,growth run
+438738.18,438807.02,growth run
+438807.02,438822.02,automated self-test and leak test
+438822.02,438887.39,growth run
+438887.39,438958.58,growth run
+438958.58,439026.2,growth run
+439026.2,439095.44,growth run
+439095.44,439162.5,growth run
+439162.5,439232.87,growth run
+439232.87,439303.37,growth run
+439303.37,439372.86,growth run
+439372.86,439439.54,growth run
+439439.54,439505.21,growth run
+439505.21,439571.27,growth run
+439571.27,439640.44,growth run
+439640.44,439710.17,growth run
+439710.17,439800.17,planned maintenance
+439800.17,439815.17,automated self-test and leak test
+439815.17,439883.33,growth run
+439883.33,439893.33,automated self-test and leak test
+439893.33,439959.32,growth run
+439959.32,440027.51,growth run
+440027.51,440095.7,growth run
+440095.7,440163.01,growth run
+440163.01,440231.36,growth run
+440231.36,440246.36,automated self-test and leak test
+440246.36,440311.67,growth run
+440311.67,440379.45,growth run
+440379.45,440447.05,growth run
+440447.05,440513.88,growth run
+440513.88,440579.34,growth run
+440579.34,440647.95,growth run
+440647.95,440714.27,growth run
+440714.27,440783.07,growth run
+440783.07,440849.55,growth run
+440849.55,440916.66,growth run
+440916.66,440987.96,growth run
+440987.96,441057.36,growth run
+441057.36,441122.83,growth run
+441122.83,441137.83,planned maintenance
+441137.83,441317.83,planned maintenance
+441317.83,441332.83,automated self-test and leak test
+441332.83,441402.23,growth run
+441402.23,441412.23,automated self-test and leak test
+441412.23,441479.91,growth run
+441479.91,441494.91,planned maintenance
+441494.91,441500.91,planned maintenance
+441500.91,441568.47,growth run
+441568.47,441638.7,growth run
+441638.7,441708.34,growth run
+441708.34,441723.34,automated self-test and leak test
+441723.34,441792.05,growth run
+441792.05,441863.09,growth run
+441863.09,441929.96,growth run
+441929.96,441995.94,growth run
+441995.94,442064.2,growth run
+442064.2,442134.68,growth run
+442134.68,442201.77,growth run
+442201.77,442268.43,growth run
+442268.43,442339.65,growth run
+442339.65,442410.6,growth run
+442410.6,442479.76,growth run
+442479.76,442549.85,growth run
+442549.85,442620.45,growth run
+442620.45,442665.45,gas cylinder change
+442665.45,442680.45,automated self-test and leak test
+442680.45,442749.33,growth run
+442749.33,442819.72,growth run
+442819.72,442891.07,growth run
+442891.07,442901.07,automated self-test and leak test
+442901.07,442968.8,growth run
+442968.8,443035.91,growth run
+443035.91,443101.32,growth run
+443101.32,446880.0,not allowed to run (policy)
+446880.0,446893.83,waiting for a person (fault)
+446893.83,446968.53,repair by a person
+446880.0,446890.0,automated self-test and leak test
+446978.53,447044.3,growth run
+447044.3,447115.49,growth run
+447115.49,447182.29,growth run
+447182.29,447253.65,growth run
+447253.65,447323.38,growth run
+447323.38,447389.95,growth run
+447389.95,447456.76,growth run
+447456.76,447471.76,automated self-test and leak test
+447471.76,447538.1,growth run
+447538.1,447605.17,growth run
+447605.17,447674.47,growth run
+447674.47,447743.81,growth run
+447743.81,447810.76,growth run
+447810.76,447877.44,growth run
+447877.44,447947.55,growth run
+447947.55,448018.5,growth run
+448018.5,448086.72,growth run
+448086.72,448156.02,growth run
+448156.02,448221.74,growth run
+448221.74,448291.65,growth run
+448291.65,448360.65,growth run
+448360.65,448450.65,planned maintenance
+448450.65,448460.65,automated self-test and leak test
+448460.65,448475.65,automated self-test and leak test
+448475.65,448543.66,growth run
+448543.66,448613.73,growth run
+448613.73,448679.43,growth run
+448679.43,448749.52,growth run
+448749.52,448820.12,growth run
+448820.12,448886.69,growth run
+448886.69,448901.69,automated self-test and leak test
+448901.69,448970.86,growth run
+448970.86,449038.75,growth run
+449038.75,449109.23,growth run
+449109.23,449175.84,growth run
+449175.84,449245.8,growth run
+449245.8,449314.53,growth run
+449314.53,449382.38,growth run
+449382.38,449453.11,growth run
+449453.11,449522.4,growth run
+449522.4,449592.32,growth run
+449592.32,449659.59,growth run
+449659.59,449729.71,growth run
+449729.71,449800.34,growth run
+449800.34,449870.81,growth run
+449870.81,449941.92,growth run
+449941.92,449951.92,automated self-test and leak test
+449951.92,450019.65,growth run
+450019.65,450085.77,growth run
+450085.77,450105.9,waiting for a person (fault)
+450105.9,490558.69,waiting for a part
+490558.69,490575.48,waiting for a person (fault)
+490575.48,491819.6,repair by a person
+491819.6,491871.45,repair by a person
+491871.45,491946.15,repair by a person
+491946.15,491991.15,gas cylinder change
+491991.15,492966.15,gas cylinder change
+492966.15,493176.15,planned maintenance
+493176.15,493196.15,planned maintenance
+493196.15,493316.15,planned maintenance
+493316.15,493346.15,planned maintenance
+493346.15,493376.15,planned maintenance
+493376.15,493436.15,planned maintenance
+493436.15,493451.15,planned maintenance
+493451.15,493496.15,planned maintenance
+493496.15,493506.15,automated self-test and leak test
+493506.15,497280.0,not allowed to run (policy)
+497280.0,497305.21,waiting for a person (fault)
+497305.21,497384.68,repair by a person
+497384.68,497399.68,"pump-down, bake and leak test after work"
+497399.68,497489.68,planned maintenance
+497489.68,497519.68,planned maintenance
+497519.68,497564.68,planned maintenance
+497564.68,497594.68,planned maintenance
+497594.68,497609.68,planned maintenance
+497609.68,497624.68,planned maintenance
+497624.68,497630.68,planned maintenance
+497630.68,497660.68,planned maintenance
+497660.68,497750.68,planned maintenance
+497750.68,497756.68,planned maintenance
+497756.68,497816.68,planned maintenance
+497816.68,497826.68,automated self-test and leak test
+497826.68,497841.68,automated self-test and leak test
+497841.68,497908.31,growth run
+497908.31,498737.22,waiting for a person (fault)
+498737.22,498755.67,repair by a person
+498755.67,498822.8,growth run
+498822.8,498890.55,growth run
+498890.55,498960.09,growth run
+498960.09,499029.03,growth run
+499029.03,499094.35,growth run
+499094.35,499162.05,growth run
+499162.05,499230.67,growth run
+499230.67,499300.09,growth run
+499300.09,499310.09,automated self-test and leak test
+499310.09,499325.09,automated self-test and leak test
+499325.09,499393.79,growth run
+499393.79,499459.27,growth run
+499459.27,499526.15,growth run
+499526.15,499543.07,growth run (aborted by a fault)
+499543.07,500170.6,waiting for a person (fault)
+500170.6,500252.68,repair by a person
+500252.68,500318.62,growth run
+500318.62,500385.6,growth run
+500385.6,500455.91,growth run
+500455.91,500526.76,growth run
+500526.76,500595.56,growth run
+500595.56,500665.81,growth run
+500665.81,500731.55,growth run
+500731.55,500746.55,automated self-test and leak test
+500746.55,500814.44,growth run
+500814.44,500824.44,automated self-test and leak test
+500824.44,500891.11,growth run
+500891.11,500959.33,growth run
+500959.33,501029.96,growth run
+501029.96,501095.6,growth run
+501095.6,501164.1,growth run
+501164.1,501232.96,growth run
+501232.96,501303.13,growth run
+501303.13,501374.49,growth run
+501374.49,501441.88,growth run
+501441.88,501511.71,growth run
+501511.71,501579.22,growth run
+501579.22,501646.03,growth run
+501646.03,501736.03,planned maintenance
+501736.03,501751.03,automated self-test and leak test
+501751.03,501821.57,growth run
+501821.57,501887.02,growth run
+501887.02,501952.92,growth run
+501952.92,502019.69,growth run
+502019.69,502085.66,growth run
+502085.66,502152.82,growth run
+502152.82,502167.82,automated self-test and leak test
+502167.82,502238.64,growth run
+502238.64,502307.6,growth run
+502307.6,502317.6,automated self-test and leak test
+502317.6,502389.03,growth run
+502389.03,502454.89,growth run
+502454.89,502468.93,growth run (aborted by a fault)
+502468.93,503067.9,waiting for a person (fault)
+503067.9,503096.38,repair by a person
+503096.38,503163.75,growth run
+503163.75,503234.52,growth run
+503234.52,503304.12,growth run
+503304.12,503370.42,growth run
+503370.42,503437.97,growth run
+503437.97,503504.39,growth run
+503504.39,503572.75,growth run
+503572.75,503640.24,growth run
+503640.24,507360.0,not allowed to run (policy)
+507360.0,507370.0,automated self-test and leak test
+507370.0,507440.24,growth run
+507440.24,507506.25,growth run
+507506.25,507575.48,growth run
+507575.48,507645.28,growth run
+507645.28,507780.28,planned maintenance
+507780.28,507795.28,planned maintenance
+507795.28,507801.28,planned maintenance
+507801.28,507816.28,automated self-test and leak test
+507816.28,507881.9,growth run
+507881.9,507952.49,growth run
+507952.49,507967.49,automated self-test and leak test
+507967.49,508037.51,growth run
+508037.51,508103.59,growth run
+508103.59,508172.01,growth run
+508172.01,508237.39,growth run
+508237.39,508303.74,growth run
+508303.74,508374.44,growth run
+508374.44,508445.15,growth run
+508445.15,508515.83,growth run
+508515.83,508583.45,growth run
+508583.45,508653.39,growth run
+508653.39,508719.44,growth run
+508719.44,508787.94,growth run
+508787.94,508859.06,growth run
+508859.06,508869.06,automated self-test and leak test
+508869.06,508935.29,growth run
+508935.29,509005.17,growth run
+509005.17,509074.53,growth run
+509074.53,509143.37,growth run
+509143.37,509209.45,growth run
+509209.45,509275.03,growth run
+509275.03,509344.22,growth run
+509344.22,509359.22,automated self-test and leak test
+509359.22,509430.63,growth run
+509430.63,509498.57,growth run
+509498.57,509565.9,growth run
+509565.9,509632.33,growth run
+509632.33,509699.32,growth run
+509699.32,509769.42,growth run
+509769.42,509838.75,growth run
+509838.75,509907.26,growth run
+509907.26,509973.43,growth run
+509973.43,510039.81,growth run
+510039.81,510107.7,growth run
+510107.7,510178.2,growth run
+510178.2,510246.18,growth run
+510246.18,510336.18,planned maintenance
+510336.18,510346.18,automated self-test and leak test
+510346.18,510361.18,automated self-test and leak test
+510361.18,510427.34,growth run
+510427.34,510493.65,growth run
+510493.65,510560.59,growth run
+510560.59,510631.33,growth run
+510631.33,510701.31,growth run
+510701.31,510767.95,growth run
+510767.95,510837.77,growth run
+510837.77,510852.77,automated self-test and leak test
+510852.77,510921.98,growth run
+510921.98,510993.46,growth run
+510993.46,511061.16,growth run
+511061.16,511131.98,growth run
+511131.98,511203.0,growth run
+511203.0,511270.46,growth run
+511270.46,511296.62,growth run (aborted by a fault)
+511296.62,511299.62,automatic recovery
+511299.62,511367.66,growth run
+511367.66,511438.01,growth run
+511438.01,511507.63,growth run
+511507.63,511578.12,growth run
+511578.12,511646.59,growth run
+511646.59,511713.42,growth run
+511713.42,511803.42,planned maintenance
+511803.42,511813.42,automated self-test and leak test
+511813.42,511828.42,automated self-test and leak test
+511828.42,511894.79,growth run
+511894.79,511966.14,growth run
+511966.14,512031.94,growth run
+512031.94,512100.33,growth run
+512100.33,512171.36,growth run
+512171.36,512240.62,growth run
+512240.62,512255.62,automated self-test and leak test
+512255.62,512325.15,growth run
+512325.15,512393.93,growth run
+512393.93,512463.13,growth run
+512463.13,512533.89,growth run
+512533.89,512604.62,growth run
+512604.62,512670.71,growth run
+512670.71,512737.09,growth run
+512737.09,512805.58,growth run
+512805.58,512874.42,growth run
+512874.42,512940.5,growth run
+512940.5,513011.6,growth run
+513011.6,513081.12,growth run
+513081.12,513149.6,growth run
+513149.6,513218.86,growth run
+513218.86,513263.86,gas cylinder change
+513263.86,513338.86,gas cylinder change
+513338.86,513348.86,automated self-test and leak test
+513348.86,513363.86,automated self-test and leak test
+513363.86,513429.61,growth run
+513429.61,513496.08,growth run
+513496.08,513562.53,growth run
+513562.53,513633.08,growth run
+513633.08,513703.02,growth run
+513703.02,520320.0,not allowed to run (policy)
+520320.0,520330.0,automatic recovery
+520330.0,520345.0,planned maintenance
+520345.0,520351.0,planned maintenance
+520351.0,520361.0,automated self-test and leak test
+520361.0,520432.35,growth run
+520432.35,520499.66,growth run
+520499.66,520567.77,growth run
+520567.77,520636.82,growth run
+520636.82,520707.42,growth run
+520707.42,520797.42,planned maintenance
+520797.42,520812.42,automated self-test and leak test
+520812.42,520883.65,growth run
+520883.65,520898.65,automated self-test and leak test
+520898.65,520965.36,growth run
+520965.36,521036.35,growth run
+521036.35,521103.37,growth run
+521103.37,521173.34,growth run
+521173.34,521244.09,growth run
+521244.09,521315.54,growth run
+521315.54,521381.71,growth run
+521381.71,521450.51,growth run
+521450.51,521521.62,growth run
+521521.62,521588.66,growth run
+521588.66,521654.76,growth run
+521654.76,521720.14,growth run
+521720.14,521787.49,growth run
+521787.49,521952.49,planned maintenance
+521952.49,521962.49,automated self-test and leak test
+521962.49,521977.49,automated self-test and leak test
+521977.49,522047.93,growth run
+522047.93,522115.06,growth run
+522115.06,522182.96,growth run
+522182.96,522252.3,growth run
+522252.3,522318.97,growth run
+522318.97,522333.97,automated self-test and leak test
+522333.97,522404.59,growth run
+522404.59,522476.08,growth run
+522476.08,522545.42,growth run
+522545.42,522612.28,growth run
+522612.28,522677.85,growth run
+522677.85,522746.69,growth run
+522746.69,522816.99,growth run
+522816.99,522882.85,growth run
+522882.85,522950.1,growth run
+522950.1,523018.91,growth run
+523018.91,523086.52,growth run
+523086.52,523156.27,growth run
+523156.27,523221.77,growth run
+523221.77,523290.89,growth run
+523290.89,523357.77,growth run
+523357.77,523428.3,growth run
+523428.3,523438.3,automated self-test and leak test
+523438.3,523506.78,growth run
+523506.78,523574.73,growth run
+523574.73,523644.29,growth run
+523644.29,523712.82,growth run
+523712.82,523783.73,growth run
+523783.73,527040.0,not allowed to run (policy)

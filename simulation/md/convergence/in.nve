@@ -1,0 +1,24 @@
+# NVE energy-conservation test for the time step and the QEq tolerance (run 8).
+# Reads a state with velocities (data.final from in.reaxff) and runs NVE for TIME fs.
+variable FFIELD index ffield.reax.2016X5.CHFe
+variable DATA   index data.state
+variable DT     index 0.25
+variable QTOL   index 1.0e-6
+variable TIME   index 2000
+units           real
+atom_style      charge
+boundary        p p p
+read_data       ${DATA}
+pair_style      reaxff NULL checkqeq yes safezone 3.0 mincap 400 minhbonds 150
+pair_coeff      * * ${FFIELD} C H Fe
+fix             qeq all qeq/reaxff 1 0.0 10.0 ${QTOL} reaxff
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        ${DT}
+fix             nve all nve
+variable        N equal round(${TIME}/${DT})
+variable        TH equal round(10.0/${DT})
+thermo_style    custom step time temp pe ke etotal cpu
+thermo          ${TH}
+thermo_modify   flush yes
+run             ${N}

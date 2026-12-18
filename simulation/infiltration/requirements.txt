@@ -1,0 +1,9 @@
+# Run 7 (carbon infiltration) under Python 3.12; the versions used on 2026-12-11
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.1.2
+cantera==3.2.0
+imageio-ffmpeg==0.8.2
+# only for literature/edison/edison_tasks.py
+edison-client==0.19.0

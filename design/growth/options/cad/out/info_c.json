@@ -1,0 +1,126 @@
+{
+ "checks": [
+  {
+   "name": "interference (run)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "interference (park)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "interference (handoff)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "transfer clearance inside the quartz tube and over the shelf (limit 1.5 mm)",
+   "ok": true,
+   "detail": "1.56 mm, sled body to tube at insert t = 0.62"
+  },
+  {
+   "name": "transfer clearance to everything else (limit 3.0 mm)",
+   "ok": true,
+   "detail": "3.31 mm, sled body to exhaust_tee at insert t = 0.50"
+  },
+  {
+   "name": "window flats leave the floor round (no runner step) and the tube inside its 50 mm OD",
+   "ok": true,
+   "detail": "flats' chords at z = +-10.2 mm, runners touch at z = -21.6 mm; tube envelope +-25.00 mm"
+  },
+  {
+   "name": "camera sees the forest band through the slot (coupon top to 9.6 mm above it)",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "name": "backlight sees the forest band through the slot (coupon top to 9.6 mm above it)",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "name": "lens front 15 mm or more outside the furnace (WD 173 mm + 0.98 mm through the window flat)",
+   "ok": true,
+   "detail": "lens front at y = 181.5 mm, 46.5 mm outside the chamber's rear face"
+  },
+  {
+   "name": "outlet O-ring to the growth furnace (limit 100 mm)",
+   "ok": true,
+   "detail": "115.0 mm"
+  },
+  {
+   "name": "inlet O-ring to the preheat furnace (limit 100 mm)",
+   "ok": true,
+   "detail": "105.0 mm"
+  },
+  {
+   "name": "sled corner inside the 4 in. inner gate's bore (3 mm margin)",
+   "ok": true,
+   "detail": "26.6 mm of 51.0"
+  },
+  {
+   "name": "sled corner inside the robot door's bore (3 mm margin)",
+   "ok": true,
+   "detail": "34.8 mm of 51.0"
+  },
+  {
+   "name": "x arm stroke covers the load lock to the growth zone",
+   "ok": true,
+   "detail": "needs 893 mm of 914"
+  },
+  {
+   "name": "y arm stroke covers the load lock to the hand-off",
+   "ok": true,
+   "detail": "needs 425 mm of 457"
+  },
+  {
+   "name": "x rod sag as the sled re-enters the tube (limit 1.0 mm, the bevel)",
+   "ok": true,
+   "detail": "0.69 mm"
+  },
+  {
+   "name": "y rod sag as the sled reaches the shelf (limit 1.0 mm, the shelf's bevel)",
+   "ok": true,
+   "detail": "0.11 mm (rod alone; the magnetic coupling's tilt adds to it: measure in POC-C2); at the hand-off the sled rests on the shelf, so the gripper's push goes into the shelf"
+  }
+ ],
+ "x_positions": {
+  "cpl0": 265.0,
+  "cpl1": 325.0,
+  "tee_c": 399.1,
+  "tee1": 469.2,
+  "red1": 543.2,
+  "gv0": 547.2,
+  "gv1": 615.2,
+  "ad1": 729.2,
+  "x_ll": 856.2
+ },
+ "y_positions": {
+  "ad": -241.0,
+  "gv_front": -309.0,
+  "face": -345.0,
+  "handoff": -420.0
+ },
+ "module_extent_mm": {
+  "x": [
+   -870,
+   2260
+  ],
+  "y": [
+   -495,
+   906
+  ],
+  "z": [
+   -313,
+   380
+  ]
+ },
+ "length_mm": 3130,
+ "depth_mm": 1401,
+ "carrier_seat_above_deck_mm": 292.4,
+ "robot_handoff_seat_above_floor_mm": 1059.0,
+ "tube_axis_above_floor_mm": 1066.6,
+ "deck_top_above_floor_mm": 766.6
+}

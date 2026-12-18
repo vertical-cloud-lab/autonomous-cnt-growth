@@ -1,0 +1,43 @@
+{
+ "point": "center",
+ "hot_tanks": 8,
+ "T_min_K": 773.15,
+ "hot_from_mm": -109.99999999999943,
+ "h_s": 0.1,
+ "refine": 1.0,
+ "seconds": 312.2,
+ "compare": {
+  "C2H4": {
+   "steady_chain_ppm": 567508.4506159432,
+   "steady_plugflow_ppm": 569840.9867013237,
+   "steady_ratio": 0.9959066895154681,
+   "max_abs_diff_normalized": 0.0002588139569121295,
+   "settle_5pct_chain_s": 49.7,
+   "settle_5pct_shortcut_s": 49.7
+  },
+  "C2H2": {
+   "steady_chain_ppm": 256.6910462598726,
+   "steady_plugflow_ppm": 268.44435973814035,
+   "steady_ratio": 0.9562169475651018,
+   "max_abs_diff_normalized": 0.008700012077115016,
+   "settle_5pct_chain_s": 49.7,
+   "settle_5pct_shortcut_s": 49.5
+  },
+  "C6H6": {
+   "steady_chain_ppm": 11.648352272942722,
+   "steady_plugflow_ppm": 5.051563796215152,
+   "steady_ratio": 2.305890362439878,
+   "max_abs_diff_normalized": 0.058074465093459815,
+   "settle_5pct_chain_s": 53.6,
+   "settle_5pct_shortcut_s": 52.900000000000006
+  },
+  "CH4": {
+   "steady_chain_ppm": 1084.9956327539908,
+   "steady_plugflow_ppm": 746.3839689171294,
+   "steady_ratio": 1.4536695292747601,
+   "max_abs_diff_normalized": 0.033199148183231,
+   "settle_5pct_chain_s": 52.400000000000006,
+   "settle_5pct_shortcut_s": 51.900000000000006
+  }
+ }
+}

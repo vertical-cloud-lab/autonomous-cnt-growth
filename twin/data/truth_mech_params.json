@@ -1,0 +1,162 @@
+{
+ "note": "Property-truth parameters calibrated by twin/calibrate_truth.py (calibrate_mech) on Run 10's forest-mechanics datasets and run 6's four calibrated classes. Cyclic forms are assumed.",
+ "params": {
+  "E0": 20.77085609881324,
+  "n_E": 1.372530832215893,
+  "m_d": 0.04554815979749015,
+  "w_ref": 0.17,
+  "r_t": 0.1,
+  "r_g": 0.1,
+  "sb0": 0.21476266389403684,
+  "n_sb": 1.6659983155482168,
+  "r0": -1.050768283533717,
+  "r_d": 2.195173135707721,
+  "r_S": 4.0,
+  "r_rho": -0.41528428068752066,
+  "r_e": 3.4261858989207754,
+  "e0": 1.3963268649515106,
+  "e_d": -0.554742415050032,
+  "D_inf": 0.3,
+  "p_cyc": 0.6,
+  "eta_ratio": 0.6,
+  "c_res": 0.15,
+  "c_ac": 1.5
+ },
+ "fitted": [
+  "E0",
+  "n_E",
+  "m_d",
+  "sb0",
+  "n_sb",
+  "r0",
+  "r_d",
+  "r_S",
+  "r_rho",
+  "r_e",
+  "e0",
+  "e_d"
+ ],
+ "cost": 9.19220812900334,
+ "prior": {
+  "E0": {
+   "value": 14.0,
+   "sd": 0.7,
+   "space": "log",
+   "source": "MPa, axial modulus at 0.048 g/cm^3 and the reference waviness (Brieland-Shoultz 2014)"
+  },
+  "n_E": {
+   "value": 2.0,
+   "sd": 0.8,
+   "space": "lin",
+   "source": "density exponent (Brieland-Shoultz 2014: 2.8 over coated pillars; foam bending: 2)"
+  },
+  "m_d": {
+   "value": 0.0,
+   "sd": 0.6,
+   "space": "lin",
+   "source": "tube-diameter exponent at fixed density (assumed prior)"
+  },
+  "w_ref": {
+   "value": 0.17,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "reference waviness (Stein 2015 near 2 vol. %)"
+  },
+  "r_t": {
+   "value": 0.1,
+   "sd": 1.0,
+   "space": "log",
+   "source": "transverse / axial modulus (run 6: EA_t / EA_z near 0.1)"
+  },
+  "r_g": {
+   "value": 0.1,
+   "sd": 1.0,
+   "space": "log",
+   "source": "shear / axial modulus (run 6: GA / EA_z near 0.1)"
+  },
+  "sb0": {
+   "value": 0.3,
+   "sd": 0.8,
+   "space": "log",
+   "source": "MPa, buckling stress at 0.048 g/cm^3 (run 6 class S: 0.18 MPa peak at 0.11 g/cm^3 with a 3.6x density gradient)"
+  },
+  "n_sb": {
+   "value": 2.0,
+   "sd": 0.6,
+   "space": "lin",
+   "source": "density exponent of the buckling stress (Brieland-Shoultz 2014: 2.9)"
+  },
+  "r0": {
+   "value": -0.4,
+   "sd": 1.0,
+   "space": "lin",
+   "source": "recovery logit at 9 nm, Hermans 0.45, 0.05 g/cm^3, 50 % strain"
+  },
+  "r_d": {
+   "value": 2.0,
+   "sd": 1.0,
+   "space": "lin",
+   "source": "recovery logit per ln(d_o / 9 nm)"
+  },
+  "r_S": {
+   "value": 4.0,
+   "sd": 2.0,
+   "space": "lin",
+   "source": "recovery logit per unit Hermans (better-aligned forests spring back)"
+  },
+  "r_rho": {
+   "value": 0.0,
+   "sd": 0.8,
+   "space": "lin",
+   "source": "recovery logit per ln(rho / 0.05)"
+  },
+  "r_e": {
+   "value": 3.0,
+   "sd": 1.5,
+   "space": "lin",
+   "source": "recovery logit lost per unit of imposed strain"
+  },
+  "e0": {
+   "value": 1.0,
+   "sd": 1.0,
+   "space": "lin",
+   "source": "first-cycle loss logit at 9 nm"
+  },
+  "e_d": {
+   "value": -0.8,
+   "sd": 0.8,
+   "space": "lin",
+   "source": "loss logit per ln(d_o / 9 nm) (thicker tubes return more work)"
+  },
+  "D_inf": {
+   "value": 0.3,
+   "sd": 0.5,
+   "space": "log",
+   "source": "fraction of the first-cycle peak stress lost by the plateau (Cao 2005; assumed)"
+  },
+  "p_cyc": {
+   "value": 0.6,
+   "sd": 0.5,
+   "space": "log",
+   "source": "how fast the plateau is reached, (1 - n^-p) (assumed)"
+  },
+  "eta_ratio": {
+   "value": 0.6,
+   "sd": 0.4,
+   "space": "log",
+   "source": "loss coefficient of later cycles relative to the first (Pathak 2013 order; assumed)"
+  },
+  "c_res": {
+   "value": 0.15,
+   "sd": 0.6,
+   "space": "log",
+   "source": "residual-strain growth per ln(cycle) (assumed)"
+  },
+  "c_ac": {
+   "value": 1.5,
+   "sd": 0.0,
+   "space": "lin",
+   "source": "modulus gain per unit preheat conversion x growth time / 10 min (amorphous carbon; assumed)"
+  }
+ }
+}

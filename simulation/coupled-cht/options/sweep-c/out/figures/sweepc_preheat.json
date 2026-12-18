@@ -1,0 +1,119 @@
+{
+ "title": "A 750 °C preheat holds the gas above 700 °C 4 times longer, cutting predicted height 42 %",
+ "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "sweepc_preheat",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/1d/histories.json",
+   "what": "gas along the tube"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/growth/cases_runner_1d_growth.csv",
+   "what": "growth predictions"
+  }
+ ],
+ "numbers": {
+  "time_above_700_s": {
+   "off": 1.34909,
+   "on": 5.36603
+  },
+  "H_M2": {
+   "off": [
+    270.57,
+    349.76,
+    465.42
+   ],
+   "400": [
+    260.43,
+    347.52,
+    455.08
+   ],
+   "500": [
+    256.76,
+    347.06,
+    451.35
+   ],
+   "600": [
+    271.26,
+    342.06,
+    453.1
+   ],
+   "650": [
+    256.74,
+    338.86,
+    453.45
+   ],
+   "700": [
+    235.21,
+    309.82,
+    401.99
+   ],
+   "725": [
+    204.78,
+    266.1,
+    356.66
+   ],
+   "750": [
+    150.8,
+    204.5,
+    276.79
+   ]
+  },
+  "H_M1": {
+   "off": [
+    220.3,
+    293.72,
+    394.12
+   ],
+   "400": [
+    220.86,
+    291.65,
+    391.04
+   ],
+   "500": [
+    217.53,
+    288.87,
+    392.18
+   ],
+   "600": [
+    233.05,
+    294.42,
+    396.93
+   ],
+   "650": [
+    189.23,
+    266.29,
+    361.47
+   ],
+   "700": [
+    46.735,
+    86.63,
+    153.08
+   ],
+   "725": [
+    16.821,
+    33.538,
+    66.345
+   ],
+   "750": [
+    7.2214,
+    14.32,
+    28.359
+   ]
+  },
+  "drop_M2": 0.4153133577310155,
+  "time_ratio": 3.977518178920606
+ },
+ "notes": "Recipe A, 1,200 sccm, growth furnace 750 C. Height is the terminal forest height. Bands: 16 to 84 % over the twin's constants, the coupon temperature (6 K) and the hidden field. Species link: CRECK's alkyne and tar shares matched on Meshot 2009's preheat series; twin's law: its own first-order conversion over the computed history.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1663b48",
+ "checks": "pass"
+}

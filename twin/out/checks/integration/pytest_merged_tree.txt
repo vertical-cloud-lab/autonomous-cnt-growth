@@ -1,0 +1,19 @@
+1 failed, 134 passed in 1161.39s (0:19:21)
+
+============================= slowest 15 durations =============================
+451.95s call     twin/tests/test_repro.py::test_a_twin_row_reruns_bit_for_bit_in_fresh_interpreters
+86.38s call     twin/tests/test_repro.py::test_twin_horizon_does_not_change_the_first_year
+70.69s call     twin/tests/test_repro.py::test_a_row_reruns_bit_for_bit_in_fresh_interpreters
+62.20s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[qnipv_botorch]
+58.85s call     twin/tests/test_policies.py::test_tabulated_decision_matches_direct[pigp_qlognei]
+31.13s call     twin/tests/test_policies.py::test_tabulated_decision_matches_direct[qlognei]
+23.51s call     twin/tests/test_policies.py::test_tabulated_decision_matches_direct[ucb]
+19.95s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[pigp_nipv_then_lognei]
+17.94s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[cost_aware]
+17.93s call     twin/tests/test_policies.py::test_gp_row_replays_bit_identically[pigp_qlognei]
+16.17s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[pigp_ucb]
+15.35s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[pigp_qnipv]
+15.27s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[qnipv]
+13.73s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[qnipv_cost]
+13.67s call     twin/tests/test_policies.py::test_every_arm_runs_20_decisions_under_a_minute[pigp_qlognei]
+1 failed, 134 passed in 1161.39s (0:19:21)

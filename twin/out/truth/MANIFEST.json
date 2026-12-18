@@ -1,0 +1,95 @@
+{
+  "generated_utc": "2026-12-12T23:38:56Z",
+  "git_commit": "4f5958d6459243700999dd908bdf4978d19a97ce",
+  "git_dirty": false,
+  "sources": [
+    "twin/truth.py",
+    "twin/truth_growth.py",
+    "twin/truth_mech.py",
+    "twin/physics.py",
+    "twin/noise.py",
+    "twin/calibrate_truth.py",
+    "twin/oracle.py",
+    "twin/calibration_report.py",
+    "twin/truth_figures.py",
+    "twin/data",
+    "simulation/coupled-cht/out/cht/byua_950_coarse_bare_coupon.npz",
+    "simulation/growth-kinetics/data/einarsson2008_fig3.csv"
+  ],
+  "command": "python -m twin.calibrate_truth && python -m twin.oracle --seeds 16 && python -m twin.calibration_report && python -m twin.truth_figures",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 2156,
+      "sha256": "c9e88f07c45fc630d35af593899297ea79a6115c0f8b1da310ae08ab28e9232e"
+    },
+    {
+      "path": "calibration.md",
+      "bytes": 23396,
+      "sha256": "70a6aaeaacb1408dc572e664550afa4adcaf4862f7ffa4213f7af2a690b9d849"
+    },
+    {
+      "path": "calibration_mech_points.csv",
+      "bytes": 3220,
+      "sha256": "7b968ffe6d4471fe68c008d0e0e647d81a300b2971742b054a0ba830e2563e5e"
+    },
+    {
+      "path": "calibration_per_dataset.csv",
+      "bytes": 2601,
+      "sha256": "c0e0c135e06b7c623d516fb1b71a1c2257e9a93bf7e4e8d349d6012c06a2bc0f"
+    },
+    {
+      "path": "curve_fits.csv",
+      "bytes": 8674,
+      "sha256": "2e21622c32385e839e67e44462bbc61030d27b000bd85d1d65ea720e049afd9d"
+    },
+    {
+      "path": "fig_truth_cell_slices.png",
+      "bytes": 372897,
+      "sha256": "bd32084cd3cbd366e1d6bbfe47efc3a835075816db071f503607d45101a3b69d"
+    },
+    {
+      "path": "fig_truth_density_alignment.png",
+      "bytes": 176301,
+      "sha256": "03d6e2771f77b9ca2ebdd33abb5b4f2591d868b51dd87c2156a19d0c364f37fb"
+    },
+    {
+      "path": "fig_truth_kinetics.png",
+      "bytes": 188667,
+      "sha256": "7de9bb73cc2aafa2be7b8f01b0c035c404916e43f099d1e4242898edce903b5e"
+    },
+    {
+      "path": "fig_truth_mechanics.png",
+      "bytes": 169274,
+      "sha256": "1780bbc95670a4fc4c7067ac5e87396e749da5a20021763cbe21a0bc1a6ea1c7"
+    },
+    {
+      "path": "fig_truth_meshot2009.png",
+      "bytes": 206842,
+      "sha256": "de283ef759322e8a9a887039415193524684df676f44dc37742a04ee6751d2a3"
+    },
+    {
+      "path": "fig_truth_noise.png",
+      "bytes": 169312,
+      "sha256": "955602232aebca5851166047c0c251ecce05156942d8a2fb2cfa8325ea26a52e"
+    },
+    {
+      "path": "oracle.json",
+      "bytes": 59538,
+      "sha256": "4dfc69a27d9365fdc3052e57f67073c86453644e4f1e10e385f29454846fc637"
+    },
+    {
+      "path": "oracle_run.log",
+      "bytes": 1594,
+      "sha256": "a5b59c54cf31e8d80dac19dc82e7790543ecfc69a3ee246e1187fdb7bd67e14c"
+    }
+  ]
+}

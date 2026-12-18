@@ -1,0 +1,14 @@
+{
+ "model": "chgnet-0.3",
+ "desc": "CHGNet 0.3.0 (MPtrj)",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -2.9978790283203125,
+   "seconds": 17.6
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -1.626180648803711,
+   "seconds": 17.7
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "title": "The substrate runs 63 to 171 °C below the heater thermocouple, more at higher set points",
+ "tag": "SIMULATED, thermal FEA run 1 in 60/40 H₂/Ar, not validated",
+ "size": "full",
+ "name": "offset",
+ "replaces": "PR 65 charts.py `offset`",
+ "scene": "9",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_550_bare.json",
+   "what": "steady case, 60/40 H2/Ar, coarse mesh: result.substrate.center; the heater element is held at the set point"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_750_bare.json",
+   "what": "steady case, 60/40 H2/Ar, coarse mesh: result.substrate.center; the heater element is held at the set point"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json",
+   "what": "steady case, 60/40 H2/Ar, coarse mesh: result.substrate.center; the heater element is held at the set point"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/thermal-fea/README.md",
+   "what": "row T1a: 171 K at 950 C, 112 K at 750 C, 63 K at 550 C"
+  }
+ ],
+ "numbers": {
+  "substrate_center_C": {
+   "550 C set point": 486.6,
+   "750 C set point": 638.1,
+   "950 C set point": 778.6
+  },
+  "substrate_below_thermocouple_K": {
+   "550 C set point": 63.4,
+   "750 C set point": 111.9,
+   "950 C set point": 171.4
+  }
+ },
+ "notes": "The model's heater is a layer at the thermocouple's depth held at the set point, so the thermocouple line is the set point. Coarse mesh: the fine mesh gives 775.7 C at 950 C (README section 4). Data: data/offset.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

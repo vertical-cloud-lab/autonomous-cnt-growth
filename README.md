@@ -23,20 +23,23 @@ Commercial systems can't do the in-situ characterization and automation this nee
 for a custom build. The open question to settle first is which scientific questions only this
 instrument can answer.
 
-## Where it stands (2026-12-09)
+## Where it stands (2026-12-18)
 
-The kickoff's ten tasks are merged into one concept: a hybrid growth reactor (gas preheated in a tube
-furnace, substrate on its own heater in a water-cooled cold-wall cell), side-view height imaging
-during growth, an in-situ probe and an at-line indentation station, a UR12e arm on a MiR250 base, an
-open control stack that runs end to end on simulated devices, and the gas safety and facility plan.
-Start with **[`docs/overview.md`](docs/overview.md)**: what it is, the eight driving questions, one
-render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
+The kickoff's ten tasks (2026-12-09) and the runs since are merged into one concept; the latest
+integration was on 2026-12-18. The proposed growth reactor is option C: a hot-wall 50 mm quartz tube
+through two MTI furnaces, with flat windows fused into its sides for side-view height imaging during
+growth, loaded by the robot through a load lock (DEC-340 and DEC-390, agent-proposed). The cold-wall cell
+(DEC-301) stays open for Rob and Sterling, and the BOM and most renders still show it. Around the reactor:
+an in-situ probe, a custom at-line indentation station (DEC-524), Raman after growth, a UR12e arm on a
+MiR250 mobile base (DEC-711), an open control stack that runs end to end on simulated devices, a digital
+twin of the lab, and the gas safety and facility plan. Start with
+**[`docs/overview.md`](docs/overview.md)**: what it is, the eight driving questions, one render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
 fit, and every open question for Rob and Brian.
 
-- Animated assembly, rendered from the CAD with every bought part drawn from our reconstructions (PR 40): [YouTube (unlisted)](https://www.youtube.com/watch?v=dRmWr3xqKoI) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4)
-- Baseline parts $246,472 to $367,625 ([`bom/cost.md`](bom/cost.md), 2026-12-11; unchanged by PR 40); the science-case MRI
-  request is about $0.74M to $1.07M with placeholder personnel rates
-- Interfaces between the subsystems, 13 still open (8 checked by script, 5 noted): [`docs/interfaces.md`](docs/interfaces.md)
+- Animated assembly, rendered from the CAD with every bought part drawn from our reconstructions, each step filmed from the view that shows it best and measured frame by frame (issue 41; it shows the cold-wall cell, not option C): [YouTube (unlisted)](https://www.youtube.com/watch?v=UNrAEQ3AlH4) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4); per-step visibility in [`design/integrated/out/visibility.md`](design/integrated/out/visibility.md)
+- Baseline parts $358,974 to $570,662 ([`bom/cost.md`](bom/cost.md), rolled up on 2026-12-18); the science-case MRI
+  request is about $0.85M to $1.28M with placeholder personnel rates
+- Interfaces between the subsystems, 17 still open (8 checked by script, 9 noted) and one proposed: [`docs/interfaces.md`](docs/interfaces.md)
 - Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
 
 ## Layout
@@ -53,6 +56,8 @@ fit, and every open question for Rob and Brian.
 | `design/` | One folder per subsystem (`growth`, `in-situ`, `mechanical`, `robotics`, `safety`) with its CAD model, checks, BOM and review; `integrated/` holds the interface check and the animated assembly |
 | `control/` | Instrument control (`cntctl`): recipes, operating envelope, supervisor, simulated devices, interlock check |
 | `simulation/` | Growth-kinetics model, reactor hand calculations, supercomputer job scripts |
+| `twin/` | The lab's digital twin (issue 72): facility, truth models, policies, economics and the autonomous-versus-conventional comparison; start at [`twin/INTERFACES.md`](twin/INTERFACES.md) |
+| `media/` | The narrated status videos (scripts, sources, fact-checks) and their figures and clips |
 | `bom/` | `rollup.py` rolls the subsystem BOMs into `bom.csv` and `cost.md` (per module, per driving question, MRI scenarios) |
 | `facility/`, `vendors/` | Facility requirements; vendor landscape and quote drafts |
 | `docs/overview.md`, `docs/interfaces.md` | The instrument at a glance; the interfaces between subsystems |

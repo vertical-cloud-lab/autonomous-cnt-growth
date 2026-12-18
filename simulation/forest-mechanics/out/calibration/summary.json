@@ -1,0 +1,92 @@
+{
+ "S": {
+  "cost": 0.00785482344769191,
+  "final_run": {
+   "n_el": 30,
+   "transits": 4000,
+   "points_Pa": [
+    93247.05466764545,
+    128926.01547513872,
+    246144.7974745398,
+    374840.984329222
+   ],
+   "max_strain": 0.8395625764268423,
+   "W_in_J_per_m3": 371543.31471039,
+   "W_returned_J_per_m3": 46023.14411214925,
+   "dissipated_J_per_m3": 325520.17059824074,
+   "dissipated_fraction": 0.8761298015871358,
+   "residual_strain": 0.799392278705298,
+   "recovery_fraction": 0.04784669880416542,
+   "final_strain": 0.7992785888927805,
+   "peak_Pa": 177073.75774684755,
+   "recovery_final": 0.04798211433566927
+  },
+  "label": "soft fixed-catalyst forest (Hutchens 2011, 0.11 g/cm3)"
+ },
+ "L": {
+  "cost": 0.00024290264394253772,
+  "final_run": {
+   "n_el": 100,
+   "transits": 2000,
+   "points_Pa": [
+    201997.55858858232,
+    377486.43026752194
+   ],
+   "max_strain": 0.13292710624405402,
+   "W_in_J_per_m3": 41351.90012017806,
+   "W_returned_J_per_m3": 10597.526224566138,
+   "dissipated_J_per_m3": 30754.373895611927,
+   "dissipated_fraction": 0.7437233550630732,
+   "residual_strain": 0.07957995943658705,
+   "recovery_fraction": 0.4013263232370504,
+   "final_strain": 0.07959300623450594,
+   "peak_Pa": 471209.32566696586,
+   "recovery_final": 0.40122817321868676
+  },
+  "label": "LPCVD forest (Lu 2012, 215 um, uniaxial)"
+ },
+ "M": {
+  "cost": 0.0013352668848519347,
+  "final_run": {
+   "n_el": 100,
+   "transits": 2000,
+   "points_Pa": [
+    1393837.934611735,
+    1935020.486015592,
+    5698764.465813947
+   ],
+   "max_strain": 0.7995615413176181,
+   "W_in_J_per_m3": 1740430.0681362012,
+   "W_returned_J_per_m3": 694176.1100571901,
+   "dissipated_J_per_m3": 1046253.9580790112,
+   "dissipated_fraction": 0.6011467954006493,
+   "residual_strain": 0.1199008634054345,
+   "recovery_fraction": 0.8500417326127934,
+   "final_strain": 0.09979761379023344,
+   "recovery_final": 0.8751845747535901
+  },
+  "label": "medium floating-catalyst forest (Raney 2012, 50 % H2, 0.125 g/cm3)"
+ },
+ "D": {
+  "cost": 0.031785252603975155,
+  "final_run": {
+   "n_el": 100,
+   "transits": 2000,
+   "points_Pa": [
+    2023418.3915983005,
+    10837471.622379582,
+    30278583.35829135
+   ],
+   "max_strain": 0.7995929137345943,
+   "W_in_J_per_m3": 6356245.623205584,
+   "W_returned_J_per_m3": 2744170.384202272,
+   "dissipated_J_per_m3": 3612075.2390033114,
+   "dissipated_fraction": 0.5682718153332893,
+   "residual_strain": 0.1554797223816442,
+   "recovery_fraction": 0.8055514003301285,
+   "final_strain": 0.08655788032414036,
+   "recovery_final": 0.8917475644952112
+  },
+  "label": "dense floating-catalyst forest (Raney 2012, 0 % H2, 0.23 g/cm3)"
+ }
+}

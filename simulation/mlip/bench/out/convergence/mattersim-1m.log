@@ -1,0 +1,6 @@
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-11 06:04:25.591 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m922[0m - [1mLoading the pre-trained mattersim-v1.0.0-1M.pth model[0m
+{"model": "mattersim-1m", "dtype": "model default", "n3_fmax0.02": [1.3888835906982422, 0.684356689453125], "n3_fmax0.005": [1.3890666961669922, 0.68414306640625], "n4_fmax0.02": [1.3405132293701172, 0.67578125], "c100_4layers": 0.4415569305419922, "c100_6layers": 0.3877239227294922}

@@ -1,0 +1,44 @@
+{
+ "title": "Used parts could save $16k to $22k, and $23k to $39k more if open questions allow",
+ "tag": "REAL, asking prices read 2026-12-11, used-market search (PR 54)",
+ "size": "full",
+ "name": "used",
+ "replaces": "PR 65 charts.py `used`",
+ "scene": "14",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "sourcing/2026-12-11-used-market.md",
+   "what": "Summary bullets, recounted from the 'Savings per BOM line' table (Rec. and 'Line saving vs new low / high' columns)"
+  }
+ ],
+ "numbers": {
+  "consider_usd": [
+   16468.0,
+   21561.0
+  ],
+  "check_first_usd": [
+   22857.0,
+   39183.0
+  ],
+  "both_usd": [
+   39325.0,
+   60743.0
+  ],
+  "R1_arm_usd": [
+   13137.0,
+   24170.0
+  ],
+  "bom_lines": {
+   "consider": 15,
+   "check_first": 10
+  }
+ },
+ "notes": "Asking prices on 2026-12-11; most listings will be gone before an October 2027 start, so these are evidence of used prices, not budget lines. 'If an open question allows' is the check-first rank-1 lines: the R1 arm (a used UR10e on a new MiR250, if the integrator will commission it), the SF28 enclosure (if EHS accepts it) and 8 smaller lines. Data: data/used.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

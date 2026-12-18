@@ -1,0 +1,220 @@
+{
+ "slug": "in-situ",
+ "title": "In-situ imaging",
+ "frames": 1108,
+ "seconds": 44.3,
+ "render_seconds": 405,
+ "lines": 24,
+ "vendors": 6,
+ "subtotal_low_usd": 7508.02,
+ "subtotal_high_usd": 7579.02,
+ "summary_low_usd": 7508.02,
+ "summary_high_usd": 7579.02,
+ "frames_touching_edge": 0,
+ "touching_edge": [],
+ "truncated_text": [],
+ "steps": [
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C1",
+   "pn": "62-932",
+   "seconds": 1.9,
+   "source": "library: cad/library/edmund-optics/62-932"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C2",
+   "pn": "14-871",
+   "seconds": 1.7,
+   "source": "library: cad/library/edmund-optics/14-871"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C3",
+   "pn": "73-830",
+   "seconds": 1.7,
+   "source": "library: cad/library/edmund-optics/73-830"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C4",
+   "pn": "66-855",
+   "seconds": 1.7,
+   "source": "library: cad/library/edmund-optics/66-855"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C5",
+   "pn": "19-346",
+   "seconds": 1.7,
+   "source": "library: cad/library/edmund-optics/19-346"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C6",
+   "pn": "65-205",
+   "seconds": 1.7,
+   "source": "library: cad/library/edmund-optics/65-205"
+  },
+  {
+   "kind": "part",
+   "box": "Edmund Optics",
+   "id": "C14",
+   "pn": "14-903",
+   "seconds": 1.7,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "Edmund Optics",
+   "id": "C9",
+   "pn": "63-442",
+   "seconds": 2.6,
+   "source": "library: cad/library/edmund-optics/63-442"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "C8",
+   "pn": "TR6",
+   "seconds": 1.9,
+   "source": "library: cad/library/thorlabs/TR6"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "C16",
+   "pn": "PH6",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/PH6"
+  },
+  {
+   "kind": "part",
+   "box": "Thorlabs",
+   "id": "C17",
+   "pn": "BA2",
+   "seconds": 1.7,
+   "source": "library: cad/library/thorlabs/BA2"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "C15",
+   "pn": "SM2RR",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SM2RR"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "C18",
+   "pn": "SS25S050",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SS25S050"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "C19",
+   "pn": "SH25S050",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH25S050"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "C25",
+   "pn": "SH25S075",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH25S075"
+  },
+  {
+   "kind": "bag",
+   "box": "Thorlabs",
+   "id": "C26",
+   "pn": "SH6MS10",
+   "seconds": 0.55,
+   "source": "library: cad/library/thorlabs/SH6MS10"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "C10",
+   "pn": "VPZL-275Q",
+   "seconds": 0.65,
+   "source": "library: cad/library/kurt-j-lesker/VPZL-275Q"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "C13",
+   "pn": "VZCUA38",
+   "seconds": 0.65,
+   "source": "library: cad/library/kurt-j-lesker/VZCUA38"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "C28",
+   "pn": "HBS25028138",
+   "seconds": 0.65,
+   "source": "library: cad/library/kurt-j-lesker/HBS25028138"
+  },
+  {
+   "kind": "bag",
+   "box": "Kurt J. Lesker",
+   "id": "C31",
+   "pn": "HCUU2528-175S4",
+   "seconds": 0.65,
+   "source": "library: cad/library/kurt-j-lesker/HCUU2528-175S4"
+  },
+  {
+   "kind": "part",
+   "box": "Alicat Scientific",
+   "id": "C12",
+   "pn": "MC-500SCCM-D-DB9M kit",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "part",
+   "box": "McMaster-Carr",
+   "id": "C30",
+   "pn": "5182K434",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "bag",
+   "box": "McMaster-Carr",
+   "id": "C27",
+   "pn": "91828A251",
+   "seconds": 2.6,
+   "source": "library: cad/library/mcmaster-carr/91828A251"
+  },
+  {
+   "kind": "part",
+   "box": "Swagelok",
+   "id": "C29",
+   "pn": "SS-400-6",
+   "seconds": 1.9,
+   "source": "none"
+  },
+  {
+   "kind": "table",
+   "items": 17,
+   "seconds": 7.2,
+   "table_mm": [
+    1095,
+    375
+   ]
+  }
+ ],
+ "quick": false
+}

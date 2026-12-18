@@ -1,0 +1,30 @@
+{
+ "room_mm": [
+  6000.0,
+  4650.0
+ ],
+ "blend": "blend_straight",
+ "seqs": {
+  "S1": {
+   "frames": 643,
+   "behind_wall": 0,
+   "first": null
+  },
+  "S2": {
+   "frames": 1004,
+   "behind_wall": 0,
+   "first": null
+  },
+  "S3": {
+   "frames": 952,
+   "behind_wall": 0,
+   "first": null
+  },
+  "S4": {
+   "frames": 313,
+   "behind_wall": 0,
+   "first": null
+  }
+ },
+ "ok": true
+}

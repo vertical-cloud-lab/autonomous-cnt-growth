@@ -1,0 +1,20 @@
+[
+ {
+  "clip_key": "cam_spacer_FP-26",
+  "t0": 0.0,
+  "t1": 4.96,
+  "rc": 0,
+  "summary": "124 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 4}",
+  "events": [
+   "0:02.56-0:02.56     1 pictures, up to   1 blocks  small"
+  ]
+ },
+ {
+  "clip_key": "cam_spacer_FP-26",
+  "t0": 30.0,
+  "t1": 37.0,
+  "rc": 0,
+  "summary": "175 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 174}",
+  "events": []
+ }
+]

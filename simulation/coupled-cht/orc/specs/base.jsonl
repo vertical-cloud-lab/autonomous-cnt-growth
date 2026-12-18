@@ -1,0 +1,2 @@
+{"name": "base_byua", "mesh": "coarse_bare", "gas": {"H2": 500, "C2H4": 700}, "sccm": 1200.0, "iters": 3000, "writeInterval": 1000}
+{"name": "base_h2ar60", "mesh": "coarse", "gas": {"H2": 720, "AR": 480}, "sccm": 1200.0, "iters": 3000, "writeInterval": 1000}

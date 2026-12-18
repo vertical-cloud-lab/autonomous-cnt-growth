@@ -1,0 +1,448 @@
+{
+ "set": "j1a",
+ "pass": true,
+ "why": [],
+ "settings": {
+  "set": "j1a",
+  "runs": "j1_runs.csv",
+  "runner_md_out": "simulation/mlip/md/out",
+  "nc": 20,
+  "ttol": 0.02,
+  "tskip_ps": 10.0,
+  "drift": 2.0,
+  "max_discard": 2,
+  "diss_spread": 2,
+  "soft": []
+ },
+ "runner_reference": {
+  "csupply_deepcnt-22_T1100_k1_s11": {
+   "T_K": 1100.0,
+   "k_per_ps": 1.0,
+   "dissolved": 16,
+   "networked_ge5": 0,
+   "nC": 20
+  },
+  "csupply_deepcnt-22_T1100_k2_s11": {
+   "T_K": 1100.0,
+   "k_per_ps": 2.0,
+   "dissolved": 15,
+   "networked_ge5": 0,
+   "nC": 20
+  },
+  "csupply_deepcnt-22_T1100_k4_s11": {
+   "T_K": 1100.0,
+   "k_per_ps": 4.0,
+   "dissolved": 11,
+   "networked_ge5": 0,
+   "nC": 20
+  },
+  "csupply_deepcnt-22_T1300_k1_s11": {
+   "T_K": 1300.0,
+   "k_per_ps": 1.0,
+   "dissolved": 13,
+   "networked_ge5": 0,
+   "nC": 20
+  },
+  "csupply_deepcnt-22_T1300_k2_s11": {
+   "T_K": 1300.0,
+   "k_per_ps": 2.0,
+   "dissolved": 15,
+   "networked_ge5": 0,
+   "nC": 20
+  },
+  "csupply_deepcnt-22_T1300_k4_s11": {
+   "T_K": 1300.0,
+   "k_per_ps": 4.0,
+   "dissolved": 11,
+   "networked_ge5": 0,
+   "nC": 20
+  }
+ },
+ "discarded": [],
+ "runs": [
+  {
+   "run": "T1000_k10_s101",
+   "T_K": 1000.0,
+   "k_per_ns": 10.0,
+   "seed": "101",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1001.4,
+     "set_K": 1000.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "pass": true,
+     "applies": false
+    }
+   },
+   "notes": [],
+   "drift_A": 0.201,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1100_k10_s101",
+   "T_K": 1100.0,
+   "k_per_ns": 10.0,
+   "seed": "101",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1098.5,
+     "set_K": 1100.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "applies": true,
+     "at_nC": 20,
+     "dissolved": 12,
+     "networked_ge5": 0,
+     "runner_dissolved": [
+      11,
+      15,
+      16
+     ],
+     "runner_networked_ge5": [
+      0,
+      0,
+      0
+     ],
+     "need": "networked <= 0, dissolved >= 9",
+     "pass": true
+    }
+   },
+   "notes": [],
+   "drift_A": 0.221,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1200_k10_s101",
+   "T_K": 1200.0,
+   "k_per_ns": 10.0,
+   "seed": "101",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1198.8,
+     "set_K": 1200.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "pass": true,
+     "applies": false
+    }
+   },
+   "notes": [],
+   "drift_A": 0.227,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1300_k10_s101",
+   "T_K": 1300.0,
+   "k_per_ns": 10.0,
+   "seed": "101",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1293.3,
+     "set_K": 1300.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "applies": true,
+     "at_nC": 20,
+     "dissolved": 17,
+     "networked_ge5": 0,
+     "runner_dissolved": [
+      11,
+      13,
+      15
+     ],
+     "runner_networked_ge5": [
+      0,
+      0,
+      0
+     ],
+     "need": "networked <= 0, dissolved >= 9",
+     "pass": true
+    }
+   },
+   "notes": [],
+   "drift_A": 0.222,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1000_k10_s102",
+   "T_K": 1000.0,
+   "k_per_ns": 10.0,
+   "seed": "102",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1001.8,
+     "set_K": 1000.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "pass": true,
+     "applies": false
+    }
+   },
+   "notes": [],
+   "drift_A": 0.202,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1100_k10_s102",
+   "T_K": 1100.0,
+   "k_per_ns": 10.0,
+   "seed": "102",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1100.6,
+     "set_K": 1100.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "applies": true,
+     "at_nC": 20,
+     "dissolved": 14,
+     "networked_ge5": 0,
+     "runner_dissolved": [
+      11,
+      15,
+      16
+     ],
+     "runner_networked_ge5": [
+      0,
+      0,
+      0
+     ],
+     "need": "networked <= 0, dissolved >= 9",
+     "pass": true
+    }
+   },
+   "notes": [],
+   "drift_A": 0.157,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1200_k10_s102",
+   "T_K": 1200.0,
+   "k_per_ns": 10.0,
+   "seed": "102",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1199.4,
+     "set_K": 1200.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "pass": true,
+     "applies": false
+    }
+   },
+   "notes": [],
+   "drift_A": 0.174,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  },
+  {
+   "run": "T1300_k10_s102",
+   "T_K": 1300.0,
+   "k_per_ns": 10.0,
+   "seed": "102",
+   "checks": {
+    "finished": {
+     "pass": true,
+     "state": "finished",
+     "errors": []
+    },
+    "atoms": {
+     "pass": true,
+     "final_data_atoms": 135,
+     "expected": 135,
+     "last_thermo_nC": 80
+    },
+    "temperature": {
+     "pass": true,
+     "mean_K": 1300.4,
+     "set_K": 1300.0,
+     "samples": 800,
+     "tolerance": 0.02
+    },
+    "tf32": {
+     "pass": true,
+     "NVIDIA_TF32_OVERRIDE": [
+      "0"
+     ]
+    },
+    "partition": {
+     "applies": true,
+     "at_nC": 20,
+     "dissolved": 15,
+     "networked_ge5": 0,
+     "runner_dissolved": [
+      11,
+      13,
+      15
+     ],
+     "runner_networked_ge5": [
+      0,
+      0,
+      0
+     ],
+     "need": "networked <= 0, dissolved >= 9",
+     "pass": true
+    }
+   },
+   "notes": [],
+   "drift_A": 0.167,
+   "discarded": false,
+   "pass": true,
+   "failed": []
+  }
+ ]
+}

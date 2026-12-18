@@ -1,0 +1,679 @@
+% references.bib: gas-phase chemistry run (Run 3), API and open-access literature pass, 2026-12-11.
+% Every entry has a DOI where one exists (theses without a DOI give the handle in `url` and say so).
+% `note` = access tag (oa / abstract-only / metadata-only / byu-network via the Pi pass) and what was verified, with pages.
+% Publisher PDFs and thesis scans were read in /tmp only; nothing copyrighted is committed.
+
+% ---------------------------------------------------------------------------------------------
+% A. Validation data (theses and open full text)
+% ---------------------------------------------------------------------------------------------
+
+@phdthesis{Plata2009thesis,
+  author = {Plata, Desir{\'e}e L.},
+  title  = {Carbon nanotube synthesis and detection: limiting the environmental impact of novel technologies},
+  school = {Massachusetts Institute of Technology and Woods Hole Oceanographic Institution (Joint Program)},
+  year   = {2009},
+  doi    = {10.1575/1912/2970},
+  url    = {https://hdl.handle.net/1721.1/53118},
+  note   = {access: oa (MIT DSpace REST bitstream; also on WHOAS under the DOI). Verified full text: Ch. 4 apparatus
+            p. 152-153 (4 mm ID x 300 mm quartz preheater, 75 mm heated zone, about 130 ms transit, about 30 ms to heat; outside-wall
+            thermocouple), VOC results p. 135-139 (Figs. 3-5), deposits p. 146-147 (Tables 2-3), ethyne not quantified p. 153,
+            "cannot rely on existing reaction kinetics models" p. 130-131; Ch. 5 conditions p. 176-177, 182, 185, 188, Tables S1-S2
+            p. 196-198. Digitized into validation_data/plata2009_thesis_*.csv. Rights: view only, no reproduction.}
+}
+
+@phdthesis{Nessim2009thesis,
+  author = {Nessim, Gilbert Daniel},
+  title  = {Carbon nanotube synthesis for integrated circuit interconnects},
+  school = {Massachusetts Institute of Technology},
+  year   = {2009},
+  doi    = {},
+  url    = {https://hdl.handle.net/1721.1/53249},
+  note   = {No DOI assigned (checked OpenAlex and Crossref); handle given. access: oa (MIT DSpace REST bitstream). Verified full
+            text: furnace p. 92 and 142 (22 mm ID fused silica, three-zone Lindberg Blue, atmospheric pressure); Ch. 8 p. 188-191
+            (C2H4/H2 150/400 sccm after Ar 200 sccm; preheat zones 1-2; growth zone 475 C; heights vs preheat, Fig. 8.1); Ch. 9
+            p. 200-208 (canister sampling downstream of the substrate, 24 s integral; VOCs vs preheat 710-770 C, Fig. 9.4; PAHs
+            Fig. 9.6; crystalline CNTs only at 770 C preheat); 1% O2 in Ar additions p. 249. Digitized into
+            validation_data/nessim2009_thesis_*.csv. Rights: view only, no reproduction.}
+}
+
+@mastersthesis{Bonaparte2009thesis,
+  author = {Bonaparte, Ryan K.},
+  title  = {Effects of oxygen on the growth characteristics of carbon nanotubes on conductive substrates},
+  school = {Massachusetts Institute of Technology},
+  type   = {SB thesis},
+  year   = {2009},
+  doi    = {},
+  url    = {https://hdl.handle.net/1721.1/57675},
+  note   = {No DOI assigned; handle given. access: oa (MIT DSpace REST bitstream). Verified full text: setup p. 18 (same furnace as
+            Nessim), recipes p. 20-21 (770/770/475 C, Ar/(Ar-O2)/H2/C2H4 about 400/800/250 sccm), O2 series Fig. 14 p. 25 (best at
+            5 sccm Ar/O2), about 70 ppm H2O estimated assuming complete O2 + H2 reaction p. 29. Digitized into
+            validation_data/bonaparte2009_thesis_O2_series.csv.}
+}
+
+@article{Viteri2025,
+  author  = {Viteri, Fausto and Soler, Mar{\'\i}a and Starace, Paola and Abi{\'a}n, Mar{\'\i}a and Alzueta, Mar{\'\i}a U.},
+  title   = {Pyrolysis of ethylene -- ammonia mixture: Formation of soot, gases and {PAH}},
+  journal = {Proceedings of the Combustion Institute},
+  volume  = {41},
+  pages   = {105900},
+  year    = {2025},
+  doi     = {10.1016/j.proci.2025.105900},
+  note    = {access: oa (CC BY-NC; Zaguan record 164094). Verified full text p. 2: quartz flow reactor 45 mm ID x 800 mm, 160 mm
+             reaction zone, 1 atm, 1000 mL(STP)/min, tr(s) = 4168/T; 3% C2H4 in Ar, 1275-1475 K; "C2H4 conversion is nearly 100%"
+             under all conditions, consistent with neat C2H4 (Ruiz 2007); C2H2 and CH4 highest at the lowest temperature; H2
+             40,000-80,000 ppm at 1275 K (with NH3). Figure values not digitized.}
+}
+
+@article{Viteri2016,
+  author  = {Viteri, Fausto and S{\'a}nchez, Adri{\'a}n and Millera, {\'A}ngela and Bilbao, Rafael and Alzueta, Mar{\'\i}a U.},
+  title   = {Effect of the presence of hydrogen sulfide on the formation of light gases, soot, and {PAH} during the pyrolysis of ethylene},
+  journal = {Energy \& Fuels},
+  volume  = {30},
+  number  = {11},
+  pages   = {9745--9751},
+  year    = {2016},
+  doi     = {10.1021/acs.energyfuels.6b01271},
+  note    = {access: oa (accepted manuscript, Zaguan record 62004). Verified: reactor and GC description p. 2 (species calibrated: H2,
+             CH4, C2H2, C2H4, C2H6, propadiene, C3H6, C3H8, 1,3-butadiene, butanes, benzene, toluene, xylenes; +/-5%). Its temperature
+             series includes 1% H2S, so it is not neat-ethylene validation data. Volume, issue and pages from Crossref.}
+}
+
+@article{Ruiz2007,
+  author  = {Ruiz, M. P. and Callejas, A. and Millera, A. and Alzueta, M. U. and Bilbao, R.},
+  title   = {Soot formation from {C2H2} and {C2H4} pyrolysis at different temperatures},
+  journal = {Journal of Analytical and Applied Pyrolysis},
+  volume  = {79},
+  pages   = {244--251},
+  year    = {2007},
+  doi     = {10.1016/j.jaap.2006.10.012},
+  note    = {access: metadata-only (Crossref; closed, no repository copy found by OpenAlex). Neat-ethylene light-gas data in the
+             Zaragoza flow reactor; needs the Pi route.}
+}
+
+@article{Nakashio1972,
+  author  = {Nakashio, Fumiyuki and Sakai, Wataru and Haraguchi, Toshihide},
+  title   = {Kinetic analysis of ethylene pyrolysis in a nonisothermal flow reactor},
+  journal = {Kagaku Kogaku (Chemical Engineering, Japan)},
+  volume  = {36},
+  number  = {11},
+  pages   = {1223--1230},
+  year    = {1972},
+  doi     = {10.1252/kakoronbunshu1953.36.1223},
+  note    = {access: oa (free J-STAGE PDF, scanned, Japanese text with English captions). Verified full text: apparatus p. 1223
+             (annular high-alumina reactor, 8 mm ID outer tube, 6 mm OD inner tube, about 60 cm in the furnace; Pt/Pt-Rh
+             thermocouple in 5 cm steps; two-stage GC); conditions p. 1223-1224 (H2 diluent, Tmax 850-1,150 C, 5-15 percent
+             ethylene, 1 atm, tau_e 0.006-0.7 s, conversion 4-50 percent); Eq. (1) tau_e = S L Pbar/(Ft R Tmax) p. 1224; Figs. 2-5
+             p. 1224-1225 digitized into validation_data/nakashio1972_*.csv; products p. 1225 (CH4, C2H6, C2H2, trace C3H6; no C4+;
+             soot negligible; ethane largest at 900 C, methane at 1,000 C, acetylene at 1,100 C). Our translation.}
+}
+
+@article{Haraguchi1969,
+  author  = {Haraguchi, Toshihide and Nakashio, Fumiyuki and Sakai, Wataru},
+  title   = {Pyrolysis of low molecule hydrocarbons in a nonisothermal flow reactor},
+  journal = {Kagaku Kogaku (Chemical Engineering, Japan)},
+  volume  = {33},
+  number  = {8},
+  pages   = {786--793},
+  year    = {1969},
+  doi     = {10.1252/kakoronbunshu1953.33.786},
+  note    = {access: metadata-only (Crossref). The 1972 paper cites it for the apparatus and the effective-time method. Not read.}
+}
+
+% ---------------------------------------------------------------------------------------------
+% B. CNT growth with thermal treatment of the feed (journal versions)
+% ---------------------------------------------------------------------------------------------
+
+@article{Meshot2009,
+  author  = {Meshot, Eric R. and Plata, Desir{\'e}e L. and Tawfick, Sameh and Zhang, Yongyi and Verploegen, Eric A. and Hart, A. John},
+  title   = {Engineering vertically aligned carbon nanotube growth by decoupled thermal treatment of precursor and catalyst},
+  journal = {ACS Nano},
+  volume  = {3},
+  number  = {9},
+  pages   = {2477--2486},
+  year    = {2009},
+  doi     = {10.1021/nn900446a},
+  note    = {access: oa (authors' PDF on the Hart lab publications site, read by the CNT helper pass: setup p. 2478 and 2483,
+             RGA composition "indifferent" to Ts p. 2479, lifetime highest near Tp 950 C p. 2482) and byu-network (HTML read through
+             the lab Pi; see pi-fulltext.md and validation_data/meshot2009-*-pi.csv). The SI PDF returned 403 to the runner.}
+}
+
+@article{Plata2009EST,
+  author  = {Plata, Desir{\'e}e L. and Hart, A. John and Reddy, Christopher M. and Gschwend, Philip M.},
+  title   = {Early evaluation of potential environmental impacts of carbon nanotube synthesis by chemical vapor deposition},
+  journal = {Environmental Science \& Technology},
+  volume  = {43},
+  number  = {21},
+  pages   = {8367--8373},
+  year    = {2009},
+  doi     = {10.1021/es901626p},
+  note    = {access: oa (authors' PDF on the Hart lab site, CNT helper pass: preheater p. 8368, correlations p. 8369, H2 series
+             p. 8370). Its pre-publication version is Ch. 4 of Plata2009thesis (read in full by the lead session).}
+}
+
+@article{Plata2010ACSNano,
+  author  = {Plata, Desir{\'e}e L. and Meshot, Eric R. and Reddy, Christopher M. and Hart, A. John and Gschwend, Philip M.},
+  title   = {Multiple alkynes react with ethylene to enhance carbon nanotube synthesis, suggesting a polymerization-like formation mechanism},
+  journal = {ACS Nano},
+  volume  = {4},
+  number  = {12},
+  pages   = {7185--7192},
+  year    = {2010},
+  doi     = {10.1021/nn101842g},
+  note    = {access: oa (authors' PDF on the Hart lab site, CNT helper pass; test gases at 9.8e-3 atm, acetylene and propyne
+             4.1 um/s vs 2.9 um/s preheater on, p. 7187, checked by the lead session in the downloaded text) and byu-network (Pi).
+             Pre-publication version: Ch. 5 of Plata2009thesis (conditions p. 176-177, Tables S1-S2 p. 196-198).}
+}
+
+% ---------------------------------------------------------------------------------------------
+% C. Ethylene pyrolysis kinetics and validation (Norinaga-Deutschmann)
+% ---------------------------------------------------------------------------------------------
+
+@article{Norinaga2007,
+  author  = {Norinaga, Koyo and Deutschmann, Olaf},
+  title   = {Detailed kinetic modeling of gas-phase reactions in the chemical vapor deposition of carbon from light hydrocarbons},
+  journal = {Industrial \& Engineering Chemistry Research},
+  volume  = {46},
+  number  = {11},
+  pages   = {3547--3557},
+  year    = {2007},
+  doi     = {10.1021/ie061207p},
+  note    = {access: metadata-only in this pass (Crossref). The mechanism files it describes are posted on detchem.com (see
+             mechanisms.md and sources-pi.md).}
+}
+
+@article{Norinaga2008,
+  author  = {Norinaga, Koyo and Janardhanan, Vinod M. and Deutschmann, Olaf},
+  title   = {Detailed chemical kinetic modeling of pyrolysis of ethylene, acetylene, and propylene at 1073-1373 {K} with a plug-flow reactor model},
+  journal = {International Journal of Chemical Kinetics},
+  volume  = {40},
+  number  = {4},
+  pages   = {199--208},
+  year    = {2008},
+  doi     = {10.1002/kin.20302},
+  note    = {access: byu-network (Wiley reader through the lab Pi; see pi-fulltext.md). Data in
+             validation_data/norinaga2008-*-pi.csv.}
+}
+
+@article{Norinaga2009,
+  author  = {Norinaga, Koyo and Deutschmann, Olaf and Saegusa, Naomichi and Hayashi, Jun-ichiro},
+  title   = {Analysis of pyrolysis products from light hydrocarbons and kinetic modeling for growth of polycyclic aromatic hydrocarbons with detailed chemistry},
+  journal = {Journal of Analytical and Applied Pyrolysis},
+  volume  = {86},
+  number  = {1},
+  pages   = {148--160},
+  year    = {2009},
+  doi     = {10.1016/j.jaap.2009.05.001},
+  note    = {access: metadata-only (Crossref; the Pi visit hit a captcha). Not read.}
+}
+
+% ---------------------------------------------------------------------------------------------
+% D. CNT growth: thermal treatment, in-situ gas analysis, water and H2 (CNT helper pass, 2026-12-11)
+%    Access tags as reported by the helper: oa = full text (author PDF, PMC, arXiv or repository);
+%    abstract-only; metadata-only. Lead-session spot checks are noted. Given names as initials.
+% ---------------------------------------------------------------------------------------------
+
+@article{HartSlocum2006,
+  author = {Hart, A. J. and Slocum, A. H.},
+  title = {Rapid growth and flow-mediated nucleation of millimeter-scale aligned carbon nanotube structures from a thin-film catalyst},
+  journal = {Journal of Physical Chemistry B}, volume = {110}, number = {16}, pages = {8250--8257}, year = {2006},
+  doi = {10.1021/jp055498b},
+  note = {access: oa (authors' PDF). 22 mm tube, 30 cm hot zone, 750 C, C2H4/H2/Ar 100/500/200 sccm; height linear in C2H4
+          10-75 sccm then saturating (p. 8251-8252). No gas analysis.}
+}
+
+@article{vanLaake2007,
+  author = {van Laake, L. C. and Hart, A. J. and Slocum, A. H.},
+  title = {Suspended heated silicon platform for rapid thermal control of surface reactions with application to carbon nanotube synthesis},
+  journal = {Review of Scientific Instruments}, volume = {78}, number = {8}, pages = {083901}, year = {2007},
+  doi = {10.1063/1.2760936},
+  note = {access: oa (authors' PDF). Heating only the platform gave 0.1 mm forests; heating the 75 mm delivery pipe gave 2.0 mm in
+          15 min (p. 6-7 of the PDF).}
+}
+
+@article{Nessim2008,
+  author = {Nessim, G. D. and Hart, A. J. and Kim, J. S. and Acquaviva, D. and Oh, J. and Morgan, C. D. and Seita, M. and Leib, J. S. and Thompson, C. V.},
+  title = {Tuning of vertically-aligned carbon nanotube diameter and areal density through catalyst pre-treatment},
+  journal = {Nano Letters}, volume = {8}, number = {11}, pages = {3587--3593}, year = {2008},
+  doi = {10.1021/nl801437c},
+  note = {access: oa (authors' PDF). H2 timing in pretreatment; no gas preheating or analysis.}
+}
+
+@article{Nessim2009NanoLett,
+  author = {Nessim, G. D. and Seita, M. and O'Brien, K. P. and Hart, A. J. and Bonaparte, R. K. and Mitchell, R. R. and Thompson, C. V.},
+  title = {Low temperature synthesis of vertically aligned carbon nanotubes with electrical contact to metallic substrates enabled by thermal decomposition of the carbon feedstock},
+  journal = {Nano Letters}, volume = {9}, number = {10}, pages = {3398--3405}, year = {2009},
+  doi = {10.1021/nl900675d},
+  note = {access: abstract-only (plus a skim of the authors' PDF). Preheat 770 C, substrate 500 C.}
+}
+
+@article{Nessim2011Carbon,
+  author = {Nessim, G. D. and Seita, M. and Plata, D. L. and O'Brien, K. P. and Hart, A. J. and Meshot, E. R. and Reddy, C. M. and Gschwend, P. M. and Thompson, C. V.},
+  title = {Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature},
+  journal = {Carbon}, volume = {49}, number = {3}, pages = {804--810}, year = {2011},
+  doi = {10.1016/j.carbon.2010.10.018},
+  note = {access: oa (authors' PDF). Journal version of the Nessim thesis Ch. 9: preheat 730-750 C amorphous fibers, 770 C
+          crystalline CNTs, liquid condensate above 790 C (p. 807); acetylene not quantified; cold-wall 4 mm preheater check (p. 806).}
+}
+
+@article{Nessim2012Carbon,
+  author = {Nessim, G. D. and Al-Obeidi, A. and Grisaru, H. and Polsen, E. S. and Oliver, C. R. and Zimrin, T. and Hart, A. J. and Aurbach, D. and Thompson, C. V.},
+  title = {Synthesis of tall carpets of vertically aligned carbon nanotubes by in situ generation of water vapor through preheating of added oxygen},
+  journal = {Carbon}, volume = {50}, number = {11}, pages = {4002--4009}, year = {2012},
+  doi = {10.1016/j.carbon.2012.04.043},
+  note = {access: oa (authors' PDF). Water measured downstream (MS and dew-point hygrometer) with C2H4 replaced by Ar: forms from
+          about 530 C; 1,110 ppm vs 2,231 ppmv theoretical (49.8 percent); baseline 90 ppm, 39 ppm with a Ti getter (p. 4005-4006;
+          numbers checked by the lead session in the downloaded text).}
+}
+
+@article{Oliver2013,
+  author = {Oliver, C. R. and Polsen, E. S. and Meshot, E. R. and Tawfick, S. and Park, S. J. and Bedewy, M. and Hart, A. J.},
+  title = {Statistical analysis of variation in laboratory growth of carbon nanotube forests and recommendations for improved consistency},
+  journal = {ACS Nano}, volume = {7}, number = {4}, pages = {3565--3580}, year = {2013},
+  doi = {10.1021/nn400507y},
+  note = {access: oa (authors' PDF). Hygrometers "sensitive to, and contaminated by, the hydrocarbons"; MS m/z 18 calibrated against a
+          hygrometer with heated H2 + O2 over 10-4,000 ppm (p. 3571; quote checked by the lead session).}
+}
+
+@article{Oliver2013Robofurnace,
+  author = {Oliver, C. R. and Westrick, W. J. and Koehler, J. and Brieland-Shoultz, A. and Anagnostopoulos-Politis, I. and Cruz-Gonzalez, T. and Hart, A. J.},
+  title = {Robofurnace: a semi-automated laboratory chemical vapor deposition system for high-throughput nanomaterial synthesis and process discovery},
+  journal = {Review of Scientific Instruments}, volume = {84}, number = {11}, pages = {115105}, year = {2013},
+  doi = {10.1063/1.4826275},
+  note = {access: oa (authors' PDF). Water set at 50-10,000 ppm from O2 + H2 in the hot zone; 5 ppm baseline.}
+}
+
+@article{Li2016,
+  author = {Li, J. and Bedewy, M. and Orbaek White, A. and Polsen, E. S. and Tawfick, S. and Hart, A. J.},
+  title = {Highly consistent atmospheric pressure synthesis of carbon nanotube forests by mitigation of moisture transients},
+  journal = {Journal of Physical Chemistry C}, volume = {120}, number = {20}, pages = {11277--11287}, year = {2016},
+  doi = {10.1021/acs.jpcc.6b02878},
+  note = {access: oa (author manuscript, MIT DSpace). 775 C hot wall, He/H2/C2H4 400/100/100 sccm; 80-95 ppm water in growth;
+          growth rate +30 percent from under 15 to 40 ppm.}
+}
+
+@article{Lee2019JPCC,
+  author = {Lee, J. and Abdulhafez, M. and Bedewy, M.},
+  title = {Decoupling catalyst dewetting, gas decomposition, and surface reactions in carbon nanotube forest growth reveals dependence of density on nucleation temperature},
+  journal = {Journal of Physical Chemistry C}, volume = {123}, pages = {28726--28738}, year = {2019},
+  doi = {10.1021/acs.jpcc.9b07894},
+  note = {access: abstract-only.}
+}
+
+@article{Lee2019JMSE,
+  author = {Lee, J. and Abdulhafez, M. and Bedewy, M.},
+  title = {Multizone rapid thermal processing to overcome challenges in carbon nanotube manufacturing by chemical vapor deposition},
+  journal = {Journal of Manufacturing Science and Engineering}, volume = {141}, number = {9}, pages = {091006}, year = {2019},
+  doi = {10.1115/1.4044104},
+  note = {access: oa for the conference version (MSEC2019-2847, NSF PAR); journal version not read. Preheater beside the cold-wall
+          growth zone; growth jumps above 800 C preheat.}
+}
+
+@article{Tomaraei2024,
+  author = {Tomaraei, G. N. and Abdulhafez, M. and Bedewy, M.},
+  title = {Order-of-magnitude increase in carbon nanotube yield based on modeling transient diffusion and outgassing of water from reactor walls},
+  journal = {Journal of Manufacturing Science and Engineering}, volume = {146}, number = {4}, pages = {041001}, year = {2024},
+  doi = {10.1115/1.4063965},
+  note = {access: abstract-only for the journal version; conference version MSEC2022-85633 read (NSF PAR): wall outgassing dominates
+          reactor humidity.}
+}
+
+@article{Everhart2020,
+  author = {Everhart, B. M. and Almkhelfe, H. and Li, X. and Wales, M. and Nikolaev, P. and Rao, R. and Maruyama, B. and Amama, P. B.},
+  title = {Efficient growth of carbon nanotube carpets enabled by in situ generation of water},
+  journal = {Industrial \& Engineering Chemistry Research}, volume = {59}, pages = {9095--9104}, year = {2020},
+  doi = {10.1021/acs.iecr.0c00711},
+  note = {access: oa (author manuscript, NSF PAR). Cold-wall laser-heated reactor: gas-phase reactions "extremely low or nonexistent"
+          (quote checked by the lead session); water from CO + H2 to C + H2O on surfaces; 11.8-23.6 ppm added water lowered the C2H4
+          growth rate.}
+}
+
+@article{Shibuya2020,
+  author = {Shibuya, A. and Chen, G. and Miyoshi, A. and Futaba, D. N.},
+  title = {Improving the synthetic efficiency of single-wall carbon nanotube forests using a gas-analysis-designed mixed carbon feedstock},
+  journal = {Carbon}, volume = {170}, pages = {59--65}, year = {2020},
+  doi = {10.1016/j.carbon.2020.08.001},
+  note = {access: abstract-only. Growth tied to consumption of acetylene and 1,3-butadiene; semi-empirical kinetic model.}
+}
+
+@article{Giannetto2023,
+  author = {Giannetto, M. J. and Johnson, E. P. and Watson, A. and Dimitrov, E. and Kurth, A. and Shi, W. and Fornasiero, F. and Meshot, E. R. and Plata, D. L.},
+  title = {Modifying the molecular structure of carbon nanotubes through gas-phase reactants},
+  journal = {ACS Nanoscience Au}, volume = {3}, number = {2}, pages = {182--191}, year = {2023},
+  doi = {10.1021/acsnanoscienceau.2c00052},
+  note = {access: oa (PMC). 650 C, 50 percent H2 / 20 percent C2H4 / 1 percent alkyne in Ar; acetylene grew about 30 and 15 percent
+          faster than propyne and vinylacetylene; no gas-phase mechanism.}
+}
+
+@article{Shin2025,
+  author = {Shin, S. and Jeong, H. and Kim, J. and Kim, B. J. and Lee, J. H. and Jung, S. and Lee, J.},
+  title = {Influence of ethylene thermal decomposition on carbon nanotube growth: insights from a two-zone reactor study},
+  journal = {Nanoscale}, volume = {17}, pages = {18614--18622}, year = {2025},
+  doi = {10.1039/d5nr02143j},
+  note = {access: abstract-only (RSC blocked the runner). Two zones, growth 700 C, preheat 500-900 C, micro-GC; species measured not seen.}
+}
+
+@article{Chen2026a,
+  author = {Chen, P. and Sugime, H. and Noda, S.},
+  title = {Gas-phase reactions and residence-time-dependent conversion of {C3} hydrocarbons for synthesis of vertically aligned carbon nanotubes},
+  journal = {Carbon}, volume = {263}, pages = {122412}, year = {2026},
+  doi = {10.1016/j.carbon.2026.122412},
+  note = {access: abstract-only. C3H6 or C3H8 at 800 C, residence 0.7-10.2 s, GC plus a kinetic simulation (mechanism not named);
+          10-30 percent H2 promoted decomposition and C2H2 formation.}
+}
+
+@article{Chen2026b,
+  author = {Chen, P. and Sugime, H. and Noda, S.},
+  title = {Gas-phase reactions and in situ activation of liquid alkanes for synthesis of vertically aligned carbon nanotubes from upstream to downstream of a reactor},
+  journal = {Carbon}, volume = {258}, pages = {121867}, year = {2026},
+  doi = {10.1016/j.carbon.2026.121867},
+  note = {access: abstract-only.}
+}
+
+@article{Yasuda2011,
+  author = {Yasuda, S. and Futaba, D. N. and Yamada, T. and Yumura, M. and Hata, K.},
+  title = {Gas dwell time control for rapid and long lifetime growth of single-walled carbon nanotube forests},
+  journal = {Nano Letters}, volume = {11}, number = {9}, pages = {3617--3623}, year = {2011},
+  doi = {10.1021/nl201416c},
+  note = {access: abstract-only. Longer gas dwell time (4 to 7 s) raised growth rate without loss of lifetime.}
+}
+
+@article{Hasegawa2008,
+  author = {Hasegawa, K. and Noda, S. and Sugime, H. and Kakehi, K. and Maruyama, S. and Yamaguchi, Y.},
+  title = {Growth window and possible mechanism of millimeter-thick single-walled carbon nanotube forests},
+  journal = {Journal of Nanoscience and Nanotechnology}, volume = {8}, number = {11}, pages = {6123--6128}, year = {2008},
+  doi = {10.1166/jnn.2008.sw17},
+  note = {access: oa (arXiv:0704.1903). 8.0 kPa C2H4, 27 kPa H2, 0.010 kPa H2O at 1093 K; optima in both H2O and H2.}
+}
+
+@article{HasegawaNoda2011,
+  author = {Hasegawa, K. and Noda, S.},
+  title = {Millimeter-tall single-walled carbon nanotubes rapidly grown with and without water},
+  journal = {ACS Nano}, volume = {5}, number = {2}, pages = {975--984}, year = {2011},
+  doi = {10.1021/nn102380j},
+  note = {access: abstract-only.}
+}
+
+@article{Xiang2009,
+  author = {Xiang, R. and Einarsson, E. and Okawa, J. and Miyauchi, Y. and Maruyama, S.},
+  title = {Acetylene-accelerated alcohol catalytic chemical vapor deposition growth of vertically aligned single-walled carbon nanotubes},
+  journal = {Journal of Physical Chemistry C}, volume = {113}, number = {18}, pages = {7511--7515}, year = {2009},
+  doi = {10.1021/jp810454f},
+  note = {access: oa (arXiv:0811.4229). Ethanol at 1.3 kPa and 800 C; 0.8 vol percent C2H2 raised growth from 0.15 to 1.2 um/s; the same
+          amount of C2H4 or CH4 had no effect.}
+}
+
+@article{Zhong2009,
+  author = {Zhong, G. and Hofmann, S. and Yan, F. and Telg, H. and Warner, J. H. and Eder, D. and Thomsen, C. and Milne, W. I. and Robertson, J.},
+  title = {Acetylene: a key growth precursor for single-walled carbon nanotube forests},
+  journal = {Journal of Physical Chemistry C}, volume = {113}, number = {40}, pages = {17321--17325}, year = {2009},
+  doi = {10.1021/jp905134b},
+  note = {access: abstract-only.}
+}
+
+@article{Eres2005,
+  author = {Eres, G. and Kinkhabwala, A. A. and Cui, H. and Geohegan, D. B. and Puretzky, A. A. and Lowndes, D. H.},
+  title = {Molecular beam-controlled nucleation and growth of vertically aligned single-wall carbon nanotube arrays},
+  journal = {Journal of Physical Chemistry B}, volume = {109}, number = {35}, pages = {16684--16694}, year = {2005},
+  doi = {10.1021/jp051531i},
+  note = {access: abstract-only.}
+}
+
+@article{Bogdanova2023,
+  author = {Bogdanova, A. R. and Krasnikov, D. V. and Khabushev, E. M. and {Ramirez B.}, J. A. and Matyushkin, Y. E. and Nasibulin, A. G.},
+  title = {Role of hydrogen in ethylene-based synthesis of single-walled carbon nanotubes},
+  journal = {Nanomaterials}, volume = {13}, number = {9}, pages = {1504}, year = {2023},
+  doi = {10.3390/nano13091504},
+  note = {access: oa (PMC). Aerosol CVD at 900-1000 C; 24 percent H2 suppressed ethylene self-pyrolysis (inferred from yield and
+          particle counts; no gas analysis).}
+}
+
+@article{Meysami2014,
+  author = {Meysami, S. S. and Snoek, L. C. and Grobert, N.},
+  title = {Versatile in situ gas analysis apparatus for nanomaterials reactors},
+  journal = {Analytical Chemistry}, volume = {86}, number = {17}, pages = {8850--8856}, year = {2014},
+  doi = {10.1021/ac5022858},
+  note = {access: abstract-only. Gas-cooled sampling probe mapping composition inside a reactor below 1000 C.}
+}
+
+@article{In2011,
+  author = {In, J. B. and Grigoropoulos, C. P. and Chernov, A. A. and Noy, A.},
+  title = {Growth kinetics of vertically aligned carbon nanotube arrays in clean oxygen-free conditions},
+  journal = {ACS Nano}, volume = {5}, number = {12}, pages = {9602--9610}, year = {2011},
+  doi = {10.1021/nn2028715},
+  note = {access: abstract-only (Semantic Scholar summary). Growth rate falls with H2.}
+}
+
+@article{Rokstad2014,
+  author = {Rokstad, O. A. and Lindv{\aa}g, O. A. and Holmen, A.},
+  title = {Acetylene pyrolysis in tubular reactor},
+  journal = {International Journal of Chemical Kinetics}, volume = {46}, pages = {104--115}, year = {2014},
+  doi = {10.1002/kin.20830},
+  note = {access: abstract-only. H2 lowered vinylacetylene and benzene selectivity, raised CH4 and C2H4.}
+}
+
+@article{Bustamante2004,
+  author = {Bustamante, F. and Enick, R. M. and Cugini, A. V. and Killmeyer, R. P. and Howard, B. H. and Rothenberger, K. S. and Ciocco, M. V. and Morreale, B. D. and others},
+  title = {High-temperature kinetics of the homogeneous reverse water-gas shift reaction},
+  journal = {AIChE Journal}, volume = {50}, number = {5}, pages = {1028--1041}, year = {2004},
+  doi = {10.1002/aic.10099},
+  note = {access: abstract-only (author list may be incomplete). Homogeneous RWGS slow in quartz; Inconel walls about 100 times faster.}
+}
+
+@article{Kunugi1969,
+  author = {Kunugi, T. and Sakai, T. and Soma, K. and Sasaki, Y.},
+  title = {Kinetics and mechanism of thermal reaction of ethylene},
+  journal = {Industrial \& Engineering Chemistry Fundamentals}, volume = {8}, pages = {374--383}, year = {1969},
+  doi = {10.1021/i160031a002},
+  note = {access: metadata-only (Crossref; OpenAlex: closed, no repository copy).}
+}
+
+@article{TowellMartin1961,
+  author = {Towell, G. D. and Martin, J. J.},
+  title = {Kinetic data from nonisothermal experiments: thermal decomposition of ethane, ethylene, and acetylene},
+  journal = {AIChE Journal}, volume = {7}, number = {4}, pages = {693--698}, year = {1961},
+  doi = {10.1002/aic.690070432},
+  note = {access: metadata-only. Open (submitted version) on Deep Blue, hdl 2027.42/37321, which returned 403 to the runner; Pi route.}
+}
+
+@article{Teblum2016,
+  author = {Teblum, E. and Itzhak, A. and Shawat-Avraham, E. and Muallem, M. and Yemini, R. and Nessim, G. D.},
+  title = {Differential preheating of hydrocarbon decomposition and water vapor formation shows that single ring aromatic hydrocarbons enhance vertically aligned carbon nanotubes growth},
+  journal = {Carbon}, volume = {109}, pages = {727--736}, year = {2016},
+  doi = {10.1016/j.carbon.2016.08.086},
+  note = {access: metadata-only (Crossref; OpenAlex: closed). Probably the closest analog to our preheater plus O2-to-water scheme; Pi route.}
+}
+
+@article{Teblum2014,
+  author = {Teblum, E. and Noked, M. and Grinblat, J. and Kremen, A. and Muallem, M. and Fleger, Y. and Tischler, Y. R. and Aurbach, D. and Nessim, G. D.},
+  title = {Millimeter-tall carpets of vertically aligned crystalline carbon nanotubes synthesized on copper substrates for electrical applications},
+  journal = {Journal of Physical Chemistry C}, volume = {118}, number = {33}, pages = {19345--19355}, year = {2014},
+  doi = {10.1021/jp5015719},
+  note = {access: metadata-only (forward-citation screen).}
+}
+
+@article{Yang2018,
+  author = {Yang, N. and Youn, S. K. and Frouzakis, C. E. and Park, H. G.},
+  title = {An effect of gas-phase reactions on the vertically aligned {CNT} growth by temperature gradient chemical vapor deposition},
+  journal = {Carbon}, volume = {130}, pages = {607--613}, year = {2018},
+  doi = {10.1016/j.carbon.2018.01.072},
+  note = {access: metadata-only (Crossref). OpenAlex lists a bronze accepted manuscript on ScienceDirect, which blocks the runner; Pi route.}
+}
+
+@article{SugimeNoda2012,
+  author = {Sugime, H. and Noda, S.},
+  title = {Cold-gas chemical vapor deposition to identify the key precursor for rapidly growing vertically-aligned single-wall and few-wall carbon nanotubes from pyrolyzed ethanol},
+  journal = {Carbon}, volume = {50}, number = {8}, pages = {2953--2960}, year = {2012},
+  doi = {10.1016/j.carbon.2012.02.065},
+  note = {access: metadata-only.}
+}
+
+@article{BeckerHuttinger1998,
+  author = {Becker, A. and H{\"u}ttinger, K. J.},
+  title = {Chemistry and kinetics of chemical vapor deposition of pyrocarbon -- {II} pyrocarbon deposition from ethylene, acetylene and 1,3-butadiene in the low temperature regime},
+  journal = {Carbon}, volume = {36}, number = {3}, pages = {177--199}, year = {1998},
+  doi = {10.1016/S0008-6223(97)00175-9},
+  note = {access: metadata-only (Crossref). Not read.}
+}
+
+% ---------------------------------------------------------------------------------------------
+% E. Mechanisms and their validation (mechanism helper pass, metadata Crossref-verified by the helper)
+%    file-inspected = counted in the mechanism file; verified-full-text; abstract-only; metadata-only.
+% ---------------------------------------------------------------------------------------------
+
+@article{Ranzi2012,
+  author = {Ranzi, E. and Frassoldati, A. and Grana, R. and Cuoci, A. and Faravelli, T. and Kelley, A. P. and Law, C. K.},
+  title = {Hierarchical and comparative kinetic modeling of laminar flame speeds of hydrocarbon and oxygenated fuels},
+  journal = {Progress in Energy and Combustion Science}, volume = {38}, pages = {468--501}, year = {2012},
+  doi = {10.1016/j.pecs.2012.03.004},
+  note = {access: metadata-only. Cited by the CRECK repository for C1_C3_HT; file-inspected: 114 species, 1,999 reactions.}
+}
+
+@article{Ranzi2014,
+  author = {Ranzi, E. and Frassoldati, A. and Stagni, A. and Pelucchi, M. and Cuoci, A. and Faravelli, T.},
+  title = {Reduced kinetic schemes of complex reaction systems: fossil and biomass-derived transportation fuels},
+  journal = {International Journal of Chemical Kinetics}, volume = {46}, pages = {512--542}, year = {2014},
+  doi = {10.1002/kin.20867},
+  note = {access: metadata-only.}
+}
+
+@article{Metcalfe2013,
+  author = {Metcalfe, W. K. and Burke, S. M. and Ahmed, S. S. and Curran, H. J.},
+  title = {A hierarchical and comparative kinetic modeling study of {C1-C2} hydrocarbon and oxygenated fuels},
+  journal = {International Journal of Chemical Kinetics}, volume = {45}, pages = {638--675}, year = {2013},
+  doi = {10.1002/kin.20802},
+  note = {access: abstract-only.}
+}
+
+@article{Pejpichestakul2019,
+  author = {Pejpichestakul, W. and Ranzi, E. and Pelucchi, M. and Frassoldati, A. and Cuoci, A. and Parente, A. and Faravelli, T.},
+  title = {Examination of a soot model in premixed laminar flames at fuel-rich conditions},
+  journal = {Proceedings of the Combustion Institute}, volume = {37}, pages = {1013--1021}, year = {2019},
+  doi = {10.1016/j.proci.2018.06.104},
+  note = {access: metadata-only. CRECK TOT_HT_SOOT_452_24041 (file-inspected: 452 species, 24,041 reactions).}
+}
+
+@article{Serse2023,
+  author = {Serse, F. and Ding, Z. and Bracconi, M. and Maestri, M. and Nobili, A. and Giudici, C. and Frassoldati, A. and Faravelli, T. and Cuoci, A. and Pelucchi, M.},
+  title = {A comprehensive kinetic framework for solid carbon deposition and hydrogen production from the pyrolysis of light hydrocarbons streams},
+  journal = {Carbon Trends}, volume = {11}, pages = {100263}, year = {2023},
+  doi = {10.1016/j.cartre.2023.100263},
+  note = {access: abstract-only (CC BY-NC-ND, but the repository timed out and ScienceDirect returned 403). CRECK CVI-CVD release.}
+}
+
+@article{Nagaraja2020,
+  author = {Nagaraja, S. S. and Liang, J. and Dong, S. and Panigrahy, S. and Sahu, A. B. and Kukkadapu, G. and Wagnon, S. W. and Pitz, W. J. and Curran, H. J.},
+  title = {A hierarchical single-pulse shock tube pyrolysis study of {C2-C6} 1-alkenes},
+  journal = {Combustion and Flame}, volume = {219}, pages = {456--466}, year = {2020},
+  doi = {10.1016/j.combustflame.2020.06.021},
+  note = {access: oa (CC BY; read by the mechanism helper). Fig. 1: 2 percent C2H4 at 2 bar, 1000-1950 K, NUIGMech1.0 vs AramcoMech 3.0;
+          Fig. 2: 1 percent C2H4 at 1 and 2 bar; acetylene the only major product (p. 458).}
+}
+
+@article{Zhou2018,
+  author = {Zhou, C.-W. and Li, Y. and Burke, U. and Banyon, C. and Somers, K. P. and others and Curran, H. J.},
+  title = {An experimental and chemical kinetic modeling study of 1,3-butadiene combustion: ignition delay time and laminar flame speed measurements},
+  journal = {Combustion and Flame}, volume = {197}, pages = {423--438}, year = {2018},
+  doi = {10.1016/j.combustflame.2018.08.006},
+  note = {access: metadata-only. AramcoMech 3.0 (file-inspected: 581 species, 3,037 reactions).}
+}
+
+@article{Appel2000,
+  author = {Appel, J. and Bockhorn, H. and Frenklach, M.},
+  title = {Kinetic modeling of soot formation with detailed chemistry and physics: laminar premixed flames of {C2} hydrocarbons},
+  journal = {Combustion and Flame}, volume = {121}, pages = {122--136}, year = {2000},
+  doi = {10.1016/S0010-2180(99)00135-2},
+  note = {access: metadata-only. ABF mechanism (file-inspected: 101 species, 544 reactions; Ar and N2, no He).}
+}
+
+@article{Blanquart2009,
+  author = {Blanquart, G. and Pepiot-Desjardins, P. and Pitsch, H.},
+  title = {Chemical mechanism for high temperature combustion of engine relevant fuels with emphasis on soot precursors},
+  journal = {Combustion and Flame}, volume = {156}, pages = {588--607}, year = {2009},
+  doi = {10.1016/j.combustflame.2008.12.007},
+  note = {access: metadata-only. CaltechMech; validation reports (April 2015) inspected by the helper.}
+}
+
+@article{Narayanaswamy2010,
+  author = {Narayanaswamy, K. and Blanquart, G. and Pitsch, H.},
+  title = {A consistent chemical mechanism for oxidation of substituted aromatic species},
+  journal = {Combustion and Flame}, volume = {157}, pages = {1879--1898}, year = {2010},
+  doi = {10.1016/j.combustflame.2010.07.009},
+  note = {access: metadata-only.}
+}
+
+@article{Wang2013KM2,
+  author = {Wang, Y. and Raj, A. and Chung, S. H.},
+  title = {A {PAH} growth mechanism and synergistic effect on {PAH} formation in counterflow diffusion flames},
+  journal = {Combustion and Flame}, volume = {160}, pages = {1667--1676}, year = {2013},
+  doi = {10.1016/j.combustflame.2013.03.013},
+  note = {access: abstract-only. KM2; mechanism file not located.}
+}
+
+@article{Ren2012,
+  author = {Ren, W. and Davidson, D. F. and Hanson, R. K.},
+  title = {{IR} laser absorption diagnostic for {C2H4} in shock tube kinetics studies},
+  journal = {International Journal of Chemical Kinetics}, volume = {44}, pages = {423--432}, year = {2012},
+  doi = {10.1002/kin.20599},
+  note = {access: abstract-only. Measured C2H4 + M = C2H2 + H2 + M rate, which CRECK C1_C3_HT uses (file-inspected).}
+}
+
+@article{Saggese2014,
+  author = {Saggese, C. and S{\'a}nchez, N. E. and Frassoldati, A. and Cuoci, A. and Faravelli, T. and Alzueta, M. U. and Ranzi, E.},
+  title = {Kinetic modeling study of polycyclic aromatic hydrocarbons and soot formation in acetylene pyrolysis},
+  journal = {Energy \& Fuels}, volume = {28}, pages = {1489--1501}, year = {2014},
+  doi = {10.1021/ef402048q},
+  note = {access: abstract-only. The only CRECK pyrolysis comparison located (acetylene, not ethylene).}
+}
+
+@article{Sanchez2012,
+  author = {S{\'a}nchez, N. E. and Callejas, A. and Millera, {\'A}. and Bilbao, R. and Alzueta, M. U.},
+  title = {Polycyclic aromatic hydrocarbon ({PAH}) and soot formation in the pyrolysis of acetylene and ethylene: effect of the reaction temperature},
+  journal = {Energy \& Fuels}, volume = {26}, pages = {4823--4829}, year = {2012},
+  doi = {10.1021/ef300749q},
+  note = {access: abstract-only (OpenAlex: closed; no Zaguan copy found). Neat-ethylene data in the Zaragoza reactor; Pi route.}
+}
+
+@article{Hidaka1999,
+  author = {Hidaka, Y. and Nishimori, T. and Sato, K. and Henmi, Y. and Okuda, R. and Inami, K. and Higashihara, T.},
+  title = {Shock-tube and modeling study of ethylene pyrolysis and oxidation},
+  journal = {Combustion and Flame}, volume = {117}, pages = {755--776}, year = {1999},
+  doi = {10.1016/S0010-2180(98)00128-X},
+  note = {access: metadata-only.}
+}
+
+@article{Pilla2011,
+  author = {Pilla, G. L. and Davidson, D. F. and Hanson, R. K.},
+  title = {Shock tube/laser absorption measurements of ethylene time-histories during ethylene and n-heptane pyrolysis},
+  journal = {Proceedings of the Combustion Institute}, volume = {33}, pages = {333--340}, year = {2011},
+  doi = {10.1016/j.proci.2010.06.146},
+  note = {access: metadata-only.}
+}
+
+@article{Norinaga2006,
+  author = {Norinaga, K. and Deutschmann, O. and H{\"u}ttinger, K. J.},
+  title = {Analysis of gas phase compounds in chemical vapor deposition of carbon from light hydrocarbons},
+  journal = {Carbon}, volume = {44}, pages = {1790--1800}, year = {2006},
+  doi = {10.1016/j.carbon.2005.12.050},
+  note = {access: metadata-only.}
+}
+
+@article{Lewis2013,
+  author = {Lewis, A. M. and Derby, B. and Kinloch, I. A.},
+  title = {Influence of gas phase equilibria on the chemical vapor deposition of graphene},
+  journal = {ACS Nano}, volume = {7}, pages = {3104--3117}, year = {2013},
+  doi = {10.1021/nn305223y},
+  note = {access: abstract-only. Equilibrium only, no kinetics.}
+}
+
+@mastersthesis{Soler2024TFM,
+  author = {Soler Vall{\'e}s, Mar{\'\i}a},
+  title  = {Formaci{\'o}n de holl{\'\i}n e hidrocarburos arom{\'a}ticos polic{\'\i}clicos ({PAH}) durante la pir{\'o}lisis de etileno en mezclas con amoniaco},
+  school = {Universidad de Zaragoza},
+  type   = {Trabajo Fin de M{\'a}ster},
+  year   = {2024},
+  doi    = {},
+  url    = {https://zaguan.unizar.es/record/152319},
+  note   = {No DOI (repository record only). access: oa (CC BY-NC-SA 3.0). Verified full text: Table 3.1 p. 9 (30,000 ppm C2H4, 0-100,000 ppm
+            NH3, 1,000-1,200 C, 3.27-2.83 s); Fig. 4.4 p. 14 read from the vector drawing into
+            validation_data/soler2024_tfm_ethylene_pyrolysis.csv; H2 values fail the mass balance (our check).}
+}

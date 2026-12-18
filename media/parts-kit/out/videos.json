@@ -1,0 +1,81 @@
+{
+ "full": {
+  "id": "YX33mS3i3WU",
+  "url": "https://youtu.be/YX33mS3i3WU",
+  "privacy": "unlisted",
+  "title": "Every bought part of the CNT growth instrument, unboxed: 309 BOM lines in six kits (render)",
+  "seconds": 519.5,
+  "source": "out/full/full.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "growth": {
+  "id": "hVKqXEykj4I",
+  "url": "https://youtu.be/hVKqXEykj4I",
+  "privacy": "unlisted",
+  "title": "Parts kit: growth module, 125 bought lines unboxed (render)",
+  "seconds": 172.2,
+  "source": "out/growth/growth.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "robotics": {
+  "id": "HYr1IENSUSk",
+  "url": "https://youtu.be/HYr1IENSUSk",
+  "privacy": "unlisted",
+  "title": "Parts kit: robot cell, 30 bought lines unboxed (render)",
+  "seconds": 55.3,
+  "source": "out/robotics/robotics.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "mechanical": {
+  "id": "lGm6C5zlrs4",
+  "url": "https://youtu.be/lGm6C5zlrs4",
+  "privacy": "unlisted",
+  "title": "Parts kit: custom at-line indenter, 58 bought lines unboxed (render)",
+  "seconds": 90.1,
+  "source": "out/mechanical/mechanical.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "control-safety": {
+  "id": "GCJa3qVHRcY",
+  "url": "https://youtu.be/GCJa3qVHRcY",
+  "privacy": "unlisted",
+  "title": "Parts kit: control and safety, 59 bought lines unboxed (render)",
+  "seconds": 113.6,
+  "source": "out/control-safety/control-safety.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "in-situ": {
+  "id": "hBnYxr6JruU",
+  "url": "https://youtu.be/hBnYxr6JruU",
+  "privacy": "unlisted",
+  "title": "Parts kit: in-situ imaging, 24 bought lines unboxed (render)",
+  "seconds": 44.3,
+  "source": "out/in-situ/in-situ.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "metrology": {
+  "id": "-YcIE0xGgV8",
+  "url": "https://youtu.be/-YcIE0xGgV8",
+  "privacy": "unlisted",
+  "title": "Parts kit: thickness station and lab benches, 13 bought lines unboxed (render)",
+  "seconds": 34.0,
+  "source": "out/metrology/metrology.mp4 (not committed)",
+  "bom_commit": "f7636cc",
+  "rendered_in": "local branch claude/video-v3-g-kit2 at c9c6a8f (this branch with the threads and markings helpers' commits merged)"
+ },
+ "marks_clip": {
+  "id": "c7hM7PXaPX8",
+  "url": "https://youtu.be/c7hM7PXaPX8",
+  "privacy": "unlisted",
+  "title": "Threads and makers' marks on the CNT growth instrument's library parts (render)",
+  "seconds": 34.0,
+  "source": "out/marks/marks_clip.mp4 (not committed); contact sheet out/marks/contact_sheet.jpg, steps out/marks/steps.json",
+  "rendered_in": "claude/video-v3-g-kit at 671ef50 with media/parts-kit/marks_clip.py not yet committed; the script was committed unchanged in c57ed82"
+ }
+}

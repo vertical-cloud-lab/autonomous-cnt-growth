@@ -1,0 +1,75 @@
+{
+ "title": "Of 18 machine-learned potentials, the best has a typical error 1.1 times the tolerance; the pick, 1.3",
+ "tag": "SIMULATED, benchmark of the potentials (run 11)",
+ "size": "full",
+ "name": "mlip_ranking",
+ "replaces": "299882d:simulation/mlip/results/benchmark_heatmap.png",
+ "scene": "12",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/mlip/results/benchmark_table.csv",
+   "what": "score_rms, score_sd, within_tol and per-test values, 18 potentials"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/mlip/README.md",
+   "what": "section 2: the J2 pick (GRACE-2L-OMAT, provisional) and why"
+  }
+ ],
+ "numbers": {
+  "n_potentials": 18,
+  "shown": {
+   "7net-mf-ompa-omat": {
+    "score": 1.093,
+    "sd": 0.28,
+    "tests": 16,
+    "within_tolerance": "12/16"
+   },
+   "grace-2l-omat": {
+    "score": 1.325,
+    "sd": 0.1841,
+    "tests": 20,
+    "within_tolerance": "10/20"
+   },
+   "7net-mf-ompa-mpa": {
+    "score": 1.335,
+    "sd": 0.2618,
+    "tests": 17,
+    "within_tolerance": "9/17"
+   },
+   "orb-v3-c-inf-mpa": {
+    "score": 1.374,
+    "sd": 0.2723,
+    "tests": 20,
+    "within_tolerance": "13/20"
+   },
+   "grace-2l-oam": {
+    "score": 1.39,
+    "sd": 0.1671,
+    "tests": 20,
+    "within_tolerance": "11/20"
+   },
+   "7net-omni-mpa": {
+    "score": 1.502,
+    "sd": 0.2982,
+    "tests": 18,
+    "within_tolerance": "11/18"
+   }
+  },
+  "pick": "grace-2l-omat",
+  "pick_rank": 2,
+  "pick_cc_barrier_eV": 1.319,
+  "dft_cc_barrier_eV": 1.25,
+  "no_hydrocarbon_tests": [
+   "7net-mf-ompa-omat"
+  ]
+ },
+ "notes": "Score = RMS over the tests a potential ran of error / max(tolerance, reference uncertainty) (compare.py); bars show the bootstrap SD over tests, so the order of the top five is not significant. 7net-mf-ompa-omat ran 16 of the 20 scored tests: the four C2H2/C2H4-on-Fe(100) tests were not run. DeepCNT-22, the pick for the carbon-supply runs (J1), ranks 17th (4.5) and is not shown; it was picked for its training on CNT-growth DFT and its speed (README section 2). The reference C-C barrier, 1.25 eV, is the benchmark's DFT value (Fe(100), PW91 + ZPE).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "777b1c5",
+ "checks": "pass"
+}

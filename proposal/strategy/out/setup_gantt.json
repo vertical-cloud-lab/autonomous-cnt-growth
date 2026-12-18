@@ -1,0 +1,45 @@
+{
+ "title": "Setting up all three tests in parallel takes 15 weeks; a 6-week parts lead time sets it",
+ "tag": "SIMULATED: plan, estimated durations",
+ "size": "full",
+ "name": "setup_gantt",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "proposal/strategy/data/setup_tasks.csv",
+   "what": "tasks, owners, durations, predecessors"
+  },
+  {
+   "commit": "file",
+   "path": "proposal/strategy/out/schedule.json",
+   "what": "critical path"
+  }
+ ],
+ "numbers": {
+  "weeks_total": 15.0,
+  "critical_path": [
+   "S1",
+   "S2",
+   "S5",
+   "C1",
+   "C3",
+   "C4",
+   "I1"
+  ],
+  "validated_by_week": {
+   "flat punch": 12.0,
+   "cyclic": 13.0,
+   "bending": 12.0
+  },
+  "with_14_day_lead_time": 12.0
+ },
+ "notes": "Blue bars are on the critical path (zero slack). Week 0 is the go-ahead; no dates.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "d4e8a45",
+ "checks": "pass"
+}

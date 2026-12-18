@@ -1,0 +1,1351 @@
+{
+ "meta": {
+  "script": "study_recommended.py",
+  "base": {
+   "brace": [
+    "diag_back_right",
+    "diag_front_left",
+    "diag_end_left",
+    "diag_end_right",
+    "gas_knee"
+   ],
+   "base": "anchored",
+   "stand_rail": "30x60"
+  },
+  "mesh_h_mm": 30.0,
+  "run_s": 117.0
+ },
+ "rows": [
+  {
+   "name": "R0 nominal",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60"
+   },
+   "basis": "study.R0 at h = 30",
+   "f_hz": [
+    14.203,
+    18.574,
+    20.722,
+    21.926,
+    23.376,
+    23.543,
+    25.796,
+    28.444,
+    30.17,
+    32.198
+   ],
+   "modes": [
+    {
+     "f": 14.2,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.96,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.57,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "cell": 0.0,
+      "shelf": 0.0
+     }
+    },
+    {
+     "f": 20.72,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.53,
+      "furnace": 0.15,
+      "deck": 0.11
+     }
+    },
+    {
+     "f": 21.93,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.57,
+      "cell": 0.27,
+      "furnace": 0.06
+     }
+    },
+    {
+     "f": 23.38,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.66,
+      "camera": 0.15,
+      "cell": 0.12
+     }
+    },
+    {
+     "f": 23.54,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.3,
+      "camera": 0.29,
+      "cell": 0.27
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2160.2081249107237,
+   "H2_substrate_dy_mm": 0.14979190415572913,
+   "H2_gate_dy_mm": 0.15254613646887275,
+   "C1_bore_minus_seal_mm": [
+    -0.003158141292046567,
+    -0.30745337065146894,
+    -0.006784357857407858
+   ],
+   "C1_rail_stress_MPa": 10.432694017241325,
+   "C1_joint_moment_Nm": 3.276152612520808,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.1598802395209581,
+   "uplift_g_y": 0.13010110853940796,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.8,
+   "L3_max_mm": 0.3891693242057561,
+   "sweep_overrides": {}
+  },
+  {
+   "name": "joint 0.5 kN m/rad",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_joint": 500.0
+   },
+   "basis": "findings_A 4.2: low end",
+   "f_hz": [
+    13.963,
+    18.53,
+    20.327,
+    21.705,
+    23.241,
+    23.41,
+    25.768,
+    27.532,
+    29.506,
+    31.03
+   ],
+   "modes": [
+    {
+     "f": 13.96,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.96,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.53,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.98,
+      "cell": 0.01,
+      "shelf": 0.0
+     }
+    },
+    {
+     "f": 20.33,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.52,
+      "furnace": 0.15,
+      "deck": 0.11
+     }
+    },
+    {
+     "f": 21.71,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.44,
+      "cell": 0.34,
+      "furnace": 0.08
+     }
+    },
+    {
+     "f": 23.24,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.43,
+      "pump": 0.26,
+      "cell": 0.18
+     }
+    },
+    {
+     "f": 23.41,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.7,
+      "camera": 0.14,
+      "cell": 0.1
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2080.6670760268316,
+   "H2_substrate_dy_mm": 0.1551509280193068,
+   "H2_gate_dy_mm": 0.1579945305563815,
+   "C1_bore_minus_seal_mm": [
+    0.0005206681231817722,
+    -0.31761052892076996,
+    -0.0050974611994604735
+   ],
+   "C1_rail_stress_MPa": 11.153318842106504,
+   "C1_joint_moment_Nm": 0.5818374549102205,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.1536643026004728,
+   "uplift_g_y": 0.12665935939593229,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.6,
+   "L3_max_mm": 0.4180841529508579,
+   "sweep_overrides": {
+    "k_joint": 500.0
+   }
+  },
+  {
+   "name": "joint 20 kN m/rad",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_joint": 20000.0
+   },
+   "basis": "findings_A 4.2: high end",
+   "f_hz": [
+    14.426,
+    18.629,
+    21.35,
+    22.171,
+    23.504,
+    23.938,
+    25.84,
+    29.799,
+    31.124,
+    33.443
+   ],
+   "modes": [
+    {
+     "f": 14.43,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.63,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "shelf": 0.0,
+      "cell": 0.0
+     }
+    },
+    {
+     "f": 21.35,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.52,
+      "furnace": 0.15,
+      "deck": 0.11
+     }
+    },
+    {
+     "f": 22.17,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.75,
+      "cell": 0.16,
+      "furnace": 0.03
+     }
+    },
+    {
+     "f": 23.5,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.91,
+      "cell": 0.04,
+      "camera": 0.02
+     }
+    },
+    {
+     "f": 23.94,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.5,
+      "camera": 0.25,
+      "furnace": 0.08
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2305.156210047926,
+   "H2_substrate_dy_mm": 0.14149730488073956,
+   "H2_gate_dy_mm": 0.1441173822746104,
+   "C1_bore_minus_seal_mm": [
+    -0.006110854135495943,
+    -0.29234175054153655,
+    -0.007823716350270862
+   ],
+   "C1_rail_stress_MPa": 10.386901575281989,
+   "C1_joint_moment_Nm": 10.263255660833629,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.1686562595653505,
+   "uplift_g_y": 0.13422655298416566,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.8,
+   "L3_max_mm": 0.34854357048016543,
+   "sweep_overrides": {
+    "k_joint": 20000.0
+   }
+  },
+  {
+   "name": "joint rigid",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_joint": 10000000.0,
+    "k_joint_other": 1.0
+   },
+   "basis": "bound",
+   "f_hz": [
+    14.558,
+    18.662,
+    21.948,
+    22.293,
+    23.587,
+    24.336,
+    25.888,
+    30.665,
+    31.929,
+    34.329
+   ],
+   "modes": [
+    {
+     "f": 14.56,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.66,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 1.0,
+      "shelf": 0.0,
+      "cell": 0.0
+     }
+    },
+    {
+     "f": 21.95,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.5,
+      "furnace": 0.14,
+      "deck": 0.1
+     }
+    },
+    {
+     "f": 22.29,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.83,
+      "cell": 0.11,
+      "furnace": 0.02
+     }
+    },
+    {
+     "f": 23.59,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.92,
+      "cell": 0.04,
+      "camera": 0.02
+     }
+    },
+    {
+     "f": 24.34,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.58,
+      "camera": 0.17,
+      "furnace": 0.09
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2467.8675649908623,
+   "H2_substrate_dy_mm": 0.133309092477542,
+   "H2_gate_dy_mm": 0.1357903241885888,
+   "C1_bore_minus_seal_mm": [
+    -0.008336821981415183,
+    -0.2756616929220756,
+    -0.008542736805330825
+   ],
+   "C1_rail_stress_MPa": 14.285572943831296,
+   "C1_joint_moment_Nm": 21.169798908196135,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.17201120797011207,
+   "uplift_g_y": 0.13483831604636973,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.7,
+   "L3_max_mm": 0.32390449476201466,
+   "sweep_overrides": {
+    "k_joint": 10000000.0,
+    "k_joint_other": 1.0
+   }
+  },
+  {
+   "name": "joint translation 5e6",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_joint_t": 5000000.0
+   },
+   "basis": "agent-proposed bound",
+   "f_hz": [
+    13.488,
+    18.415,
+    18.605,
+    20.607,
+    22.865,
+    23.234,
+    25.687,
+    28.138,
+    28.242,
+    30.594
+   ],
+   "modes": [
+    {
+     "f": 13.49,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.93,
+      "furnace": 0.03,
+      "cell": 0.02
+     }
+    },
+    {
+     "f": 18.42,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.49,
+      "cell": 0.24,
+      "furnace": 0.1
+     }
+    },
+    {
+     "f": 18.6,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.51,
+      "cell": 0.24,
+      "furnace": 0.09
+     }
+    },
+    {
+     "f": 20.61,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.42,
+      "furnace": 0.17,
+      "camera": 0.14
+     }
+    },
+    {
+     "f": 22.86,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.84,
+      "cell": 0.05,
+      "pump": 0.04
+     }
+    },
+    {
+     "f": 23.23,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.94,
+      "camera": 0.03,
+      "cell": 0.01
+     }
+    }
+   ],
+   "k_front_N_per_mm": 1546.840954068857,
+   "H2_substrate_dy_mm": 0.1785680703742565,
+   "H2_gate_dy_mm": 0.18136601496940574,
+   "C1_bore_minus_seal_mm": [
+    -0.00019393323700652408,
+    -0.33370838548383497,
+    -0.006658093077982236
+   ],
+   "C1_rail_stress_MPa": 11.04060769504208,
+   "C1_joint_moment_Nm": 3.6372119653031345,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.14014517029592408,
+   "uplift_g_y": 0.12949825873855283,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.8,
+   "L3_max_mm": 0.39733984643892556,
+   "sweep_overrides": {
+    "k_joint_t": 5000000.0
+   }
+  },
+  {
+   "name": "brace ends 5e6 N/m",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_brace_end": 5000000.0
+   },
+   "basis": "agent-proposed bound (nominal 2e7: two M6 screws per end in T-nuts)",
+   "f_hz": [
+    12.287,
+    16.976,
+    18.008,
+    18.755,
+    22.753,
+    23.332,
+    25.595,
+    27.687,
+    28.444,
+    30.307
+   ],
+   "modes": [
+    {
+     "f": 12.29,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.89,
+      "furnace": 0.04,
+      "cell": 0.03
+     }
+    },
+    {
+     "f": 16.98,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.44,
+      "furnace": 0.19,
+      "deck": 0.15
+     }
+    },
+    {
+     "f": 18.01,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.32,
+      "pump": 0.2,
+      "furnace": 0.18
+     }
+    },
+    {
+     "f": 18.75,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.8,
+      "cell": 0.08,
+      "furnace": 0.04
+     }
+    },
+    {
+     "f": 22.75,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.96,
+      "cell": 0.01,
+      "furnace": 0.01
+     }
+    },
+    {
+     "f": 23.33,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.99,
+      "camera": 0.0,
+      "shelf": 0.0
+     }
+    }
+   ],
+   "k_front_N_per_mm": 1230.515200452643,
+   "H2_substrate_dy_mm": 0.20218358788847907,
+   "H2_gate_dy_mm": 0.20493673571821472,
+   "C1_bore_minus_seal_mm": [
+    -0.0028803529338379714,
+    -0.3165819621574148,
+    -0.006542072515705946
+   ],
+   "C1_rail_stress_MPa": 10.646982521023558,
+   "C1_joint_moment_Nm": 3.303778439384101,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.15828303152246817,
+   "uplift_g_y": 0.11684614432479268,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.7,
+   "L3_max_mm": 0.40134059490674845,
+   "sweep_overrides": {
+    "k_brace_end": 5000000.0
+   }
+  },
+  {
+   "name": "brace ends 1e8 N/m",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_brace_end": 100000000.0
+   },
+   "basis": "agent-proposed bound",
+   "f_hz": [
+    15.015,
+    18.582,
+    22.135,
+    22.356,
+    23.598,
+    24.686,
+    25.947,
+    28.444,
+    31.149,
+    32.874
+   ],
+   "modes": [
+    {
+     "f": 15.02,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.58,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "shelf": 0.0,
+      "cell": 0.0
+     }
+    },
+    {
+     "f": 22.13,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.45,
+      "pump": 0.21,
+      "camera": 0.1
+     }
+    },
+    {
+     "f": 22.36,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.87,
+      "cell": 0.09,
+      "pump": 0.01
+     }
+    },
+    {
+     "f": 23.6,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.77,
+      "cell": 0.13,
+      "camera": 0.05
+     }
+    },
+    {
+     "f": 24.69,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.67,
+      "camera": 0.14,
+      "furnace": 0.06
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2764.846255316217,
+   "H2_substrate_dy_mm": 0.13464985490238712,
+   "H2_gate_dy_mm": 0.13740475536540137,
+   "C1_bore_minus_seal_mm": [
+    -0.0031270097304685746,
+    -0.30419472100389044,
+    -0.006861567916082029
+   ],
+   "C1_rail_stress_MPa": 10.30655298389922,
+   "C1_joint_moment_Nm": 3.278610362313117,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.16932270916334663,
+   "uplift_g_y": 0.14551235020787479,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.7,
+   "L3_max_mm": 0.3890154771800362,
+   "sweep_overrides": {
+    "k_brace_end": 100000000.0
+   }
+  },
+  {
+   "name": "anchor rotation 5e3 N m/rad",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_anchor_rot": 5000.0
+   },
+   "basis": "agent-proposed bound (nominal 2e4: base plate on two anchors)",
+   "f_hz": [
+    14.066,
+    18.461,
+    19.565,
+    21.066,
+    22.996,
+    23.405,
+    25.723,
+    28.443,
+    29.131,
+    31.333
+   ],
+   "modes": [
+    {
+     "f": 14.07,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.94,
+      "furnace": 0.02,
+      "cell": 0.02
+     }
+    },
+    {
+     "f": 18.46,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.95,
+      "cell": 0.02,
+      "furnace": 0.01
+     }
+    },
+    {
+     "f": 19.57,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.47,
+      "furnace": 0.16,
+      "deck": 0.12
+     }
+    },
+    {
+     "f": 21.07,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.41,
+      "camera": 0.21,
+      "furnace": 0.12
+     }
+    },
+    {
+     "f": 23.0,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.77,
+      "cell": 0.1,
+      "pump": 0.04
+     }
+    },
+    {
+     "f": 23.4,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.9,
+      "cell": 0.04,
+      "camera": 0.03
+     }
+    }
+   ],
+   "k_front_N_per_mm": 1871.6061112648324,
+   "H2_substrate_dy_mm": 0.16047827185324193,
+   "H2_gate_dy_mm": 0.1632321854602644,
+   "C1_bore_minus_seal_mm": [
+    -0.0033274577002751007,
+    -0.30772749033503666,
+    -0.006871907578533301
+   ],
+   "C1_rail_stress_MPa": 10.398078726949729,
+   "C1_joint_moment_Nm": 3.74148792870713,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.15371279976885294,
+   "uplift_g_y": 0.12303422756706754,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.7,
+   "L3_max_mm": 0.3904907382355208,
+   "sweep_overrides": {
+    "k_anchor_rot": 5000.0
+   }
+  },
+  {
+   "name": "anchor rotation 1e5 N m/rad",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_anchor_rot": 100000.0
+   },
+   "basis": "agent-proposed bound",
+   "f_hz": [
+    14.28,
+    18.617,
+    21.554,
+    22.233,
+    23.448,
+    24.128,
+    25.858,
+    28.445,
+    30.873,
+    32.944
+   ],
+   "modes": [
+    {
+     "f": 14.28,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.62,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 1.0,
+      "shelf": 0.0,
+      "cell": 0.0
+     }
+    },
+    {
+     "f": 21.55,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.56,
+      "furnace": 0.14,
+      "deck": 0.1
+     }
+    },
+    {
+     "f": 22.23,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.8,
+      "cell": 0.14,
+      "furnace": 0.02
+     }
+    },
+    {
+     "f": 23.45,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.95,
+      "cell": 0.03,
+      "camera": 0.01
+     }
+    },
+    {
+     "f": 24.13,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.57,
+      "camera": 0.21,
+      "furnace": 0.08
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2398.1321736500468,
+   "H2_substrate_dy_mm": 0.14291988747848663,
+   "H2_gate_dy_mm": 0.14567435918030044,
+   "C1_bore_minus_seal_mm": [
+    -0.0030394207091177013,
+    -0.30709999176193215,
+    -0.006733461352963724
+   ],
+   "C1_rail_stress_MPa": 10.4465021949553,
+   "C1_joint_moment_Nm": 3.2826975149109185,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.1634586006721662,
+   "uplift_g_y": 0.13498170808628737,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.7,
+   "L3_max_mm": 0.38868393587483213,
+   "sweep_overrides": {
+    "k_anchor_rot": 100000.0
+   }
+  },
+  {
+   "name": "bearing 2e7",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_bear": 20000000.0
+   },
+   "basis": "agent-proposed bound",
+   "f_hz": [
+    14.17,
+    18.57,
+    20.43,
+    21.837,
+    23.341,
+    23.465,
+    25.659,
+    28.395,
+    29.727,
+    31.593
+   ],
+   "modes": [
+    {
+     "f": 14.17,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.96,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.57,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "cell": 0.0,
+      "shelf": 0.0
+     }
+    },
+    {
+     "f": 20.43,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.57,
+      "furnace": 0.14,
+      "deck": 0.1
+     }
+    },
+    {
+     "f": 21.84,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.54,
+      "cell": 0.3,
+      "furnace": 0.06
+     }
+    },
+    {
+     "f": 23.34,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.49,
+      "camera": 0.24,
+      "cell": 0.17
+     }
+    },
+    {
+     "f": 23.46,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.47,
+      "camera": 0.23,
+      "cell": 0.2
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2155.483457419954,
+   "H2_substrate_dy_mm": 0.15965526510542802,
+   "H2_gate_dy_mm": 0.16274016263447358,
+   "C1_bore_minus_seal_mm": [
+    -0.0026522533808852403,
+    -0.33995547289353745,
+    -0.005883568934503702
+   ],
+   "C1_rail_stress_MPa": 10.652142014760846,
+   "C1_joint_moment_Nm": 3.8776851982484453,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.16028135288835677,
+   "uplift_g_y": 0.13037127206329885,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.6,
+   "L3_max_mm": 0.39068603506829863,
+   "sweep_overrides": {
+    "k_bear": 20000000.0
+   }
+  },
+  {
+   "name": "plates composite",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "conn": "composite"
+   },
+   "basis": "bound",
+   "f_hz": [
+    14.766,
+    18.69,
+    22.415,
+    22.859,
+    24.121,
+    25.155,
+    26.092,
+    31.408,
+    33.484,
+    35.855
+   ],
+   "modes": [
+    {
+     "f": 14.77,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "furnace": 0.01,
+      "cell": 0.01
+     }
+    },
+    {
+     "f": 18.69,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "cell": 0.0,
+      "furnace": 0.0
+     }
+    },
+    {
+     "f": 22.41,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.89,
+      "cell": 0.05,
+      "furnace": 0.02
+     }
+    },
+    {
+     "f": 22.86,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.48,
+      "cell": 0.23,
+      "camera": 0.09
+     }
+    },
+    {
+     "f": 24.12,
+     "main": "pump",
+     "dir": "Y",
+     "energy": {
+      "pump": 0.51,
+      "cell": 0.19,
+      "camera": 0.15
+     }
+    },
+    {
+     "f": 25.16,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.44,
+      "furnace": 0.17,
+      "deck": 0.12
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2900.198209953298,
+   "H2_substrate_dy_mm": 0.10836936100981248,
+   "H2_gate_dy_mm": 0.1103379137477134,
+   "C1_bore_minus_seal_mm": [
+    -0.001642878231890195,
+    -0.19555933910096848,
+    -0.0031505815617420413
+   ],
+   "C1_rail_stress_MPa": 9.091385798638544,
+   "C1_joint_moment_Nm": 2.331718185482763,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.18297937827023703,
+   "uplift_g_y": 0.13899929857376667,
+   "mass_kg": 107.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 10.2,
+   "L3_max_mm": 0.3129160980359266,
+   "sweep_overrides": {
+    "conn": "composite"
+   }
+  },
+  {
+   "name": "furnace 18 kg",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "furnace_scale": 0.5142857142857142
+   },
+   "basis": "repo part.yaml (S50-LVT manual) instead of MTI's 35 kg",
+   "f_hz": [
+    14.244,
+    18.579,
+    21.343,
+    22.112,
+    23.454,
+    23.869,
+    25.877,
+    28.444,
+    31.551,
+    33.054
+   ],
+   "modes": [
+    {
+     "f": 14.24,
+     "main": "gas panel",
+     "dir": "Y",
+     "energy": {
+      "gas panel": 0.97,
+      "cell": 0.01,
+      "deck": 0.01
+     }
+    },
+    {
+     "f": 18.58,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.99,
+      "shelf": 0.0,
+      "cell": 0.0
+     }
+    },
+    {
+     "f": 21.34,
+     "main": "cell",
+     "dir": "Y",
+     "energy": {
+      "cell": 0.57,
+      "deck": 0.1,
+      "pump": 0.08
+     }
+    },
+    {
+     "f": 22.11,
+     "main": "camera",
+     "dir": "X",
+     "energy": {
+      "camera": 0.72,
+      "cell": 0.2,
+      "deck": 0.03
+     }
+    },
+    {
+     "f": 23.45,
+     "main": "pump",
+     "dir": "X",
+     "energy": {
+      "pump": 0.89,
+      "cell": 0.06,
+      "camera": 0.03
+     }
+    },
+    {
+     "f": 23.87,
+     "main": "cell",
+     "dir": "X",
+     "energy": {
+      "cell": 0.52,
+      "camera": 0.28,
+      "deck": 0.06
+     }
+    }
+   ],
+   "k_front_N_per_mm": 2160.2081249083035,
+   "H2_substrate_dy_mm": 0.14979190415613006,
+   "H2_gate_dy_mm": 0.1525461364692925,
+   "C1_bore_minus_seal_mm": [
+    -0.00315814128931382,
+    -0.30745337064972394,
+    -0.006784357858257123
+   ],
+   "C1_rail_stress_MPa": 10.472293105644093,
+   "C1_joint_moment_Nm": 3.28431815784343,
+   "L3_deck_dy_mm": null,
+   "uplift_g_x": 0.15673060307585968,
+   "uplift_g_y": 0.12683540763529577,
+   "mass_kg": 90.7164,
+   "nn": 5615,
+   "braces": 6,
+   "run_s": 9.6,
+   "L3_max_mm": 0.3889982535475986,
+   "sweep_overrides": {
+    "furnace_scale": 0.5142857142857142
+   }
+  }
+ ]
+}

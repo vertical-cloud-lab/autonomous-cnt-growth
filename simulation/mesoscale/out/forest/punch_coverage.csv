@@ -1,0 +1,23 @@
+source_key,modulus_MPa,stress_MPa,stress_is_at_50pct_strain,smallest_signal_MPa,largest_stress_MPa,punches_within_REQ501_mm
+li2015_E-CNT,6.06,,False,0.0606,0.0606,0.25 0.5 1 2
+li2015_EH-CNT,0.59,,False,0.0059,0.0059,0.5 1 2
+li2015_X-CNT,2.89,,False,0.0289,0.0289,0.25 0.5 1 2
+misra2011_green_0.5,3.1,12.2,True,0.031,12.2,0.25
+misra2011_red_0.5,4.6,15.8,True,0.046,15.8,0.25
+misra2011_blue_0.5,6.9,29.6,True,0.069,29.6,none
+misra2011_green_3e-3,2.3,10.2,True,0.023,10.2,0.25
+misra2011_red_3e-3,4,17.6,True,0.04,17.6,0.25
+misra2011_blue_3e-3,5.6,29.4,True,0.056,29.4,none
+poelma2014_uncoated,200,0.85,False,0.85,0.85,0.1 0.25 0.5 1
+abadi2012_LPCVD_70um,,1.3,False,1.3,1.3,0.1 0.25 0.5
+abadi2013_Al-coated_edge,75,0.885,False,0.75,0.885,0.1 0.25 0.5 1
+gheitaghy2020_pristine_D150,95,2.5,False,0.95,2.5,0.1 0.25 0.5
+gheitaghy2020_pristine_D80,170,2.3,False,1.7,2.3,0.1 0.25 0.5
+gheitaghy2020_pristine_D30-50,355,2.5,False,2.5,2.5,0.1 0.25 0.5
+cao2010thesis_as-grown,13.2,,False,0.132,0.132,0.1 0.25 0.5 1 2
+tong2008,0.25,,False,0.0025,0.0025,1 2
+tong2005_40um,0.23,,False,0.0023,0.0023,1 2
+tong2005_500um,0.225,,False,0.00225,0.00225,1 2
+su2017_bare_VACNT,1.766,,False,0.01766,0.01766,0.5 1 2
+cebeci2014_Vf1_Berkovich,1.7,,False,0.017,0.017,0.5 1 2
+cebeci2014_Vf1_spherical,8.9,,False,0.089,0.089,0.25 0.5 1 2

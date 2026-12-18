@@ -1,0 +1,34 @@
+{
+ "title": "32 of 113 bought parts now match the maker's CAD within every tolerance, up from 9",
+ "tag": "REAL, check results: check_fidelity.py, PR 57 and PR 62",
+ "size": "full",
+ "name": "fidelity",
+ "replaces": "PR 65 charts.py `fidelity`",
+ "scene": "13",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "design/integrated/fidelity/vendor_vs_reconstruction.md",
+   "what": "per-part table (Status, Before columns) and its summary line; the Before column is before_issue48.json"
+  }
+ ],
+ "numbers": {
+  "parts": 113,
+  "before": {
+   "miss": 104,
+   "pass": 9
+  },
+  "after": {
+   "explained": 32,
+   "miss": 49,
+   "pass": 32
+  }
+ },
+ "notes": "Gates (issue 48): mating diameters within 0.025 mm, positions 0.05 mm, envelope 0.1 mm or 0.1 %, surface 0.1 mm on mating faces and 0.25 mm elsewhere, volume 0.5 %. 'Explained': every miss is a documented exception (thread helices, knurls, lettering, or a maker's file at odds with its drawing). 'Miss' includes envelope models of complex products that fail the surface and volume gates on purpose. Data: data/fidelity.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1bbf053",
+ "checks": "pass"
+}

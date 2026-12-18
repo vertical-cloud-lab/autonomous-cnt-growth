@@ -1,0 +1,253 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "prod1",
+ "job": "j3",
+ "run": "deepcnt-22_C6",
+ "state": "finished",
+ "written_utc": "2026-12-12T04:30:46Z",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "env_lock_sha256": [
+  "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16309375_1",
+   "start_utc": "2026-12-12T04:24:56Z",
+   "job": "j3",
+   "campaign": "prod1",
+   "slurm": {
+    "job_id": "16309375",
+    "array_job_id": "16307096",
+    "array_task_id": "1",
+    "job_name": "mlip-j3-grace-2l-omat",
+    "partition": "m13l",
+    "qos": "gpu",
+    "cluster": "fsl",
+    "nodelist": "m13l-2-1"
+   },
+   "node": {
+    "node": "m13l-2-1",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8562Y+",
+    "cores": 64,
+    "mem_gb": 503.3,
+    "gpus": [
+     "NVIDIA L40S, 46068 MiB, 580.196.11"
+    ],
+    "features": "rhel7,intel,m13,sse4.1,sse4.2,avx,avx2,avx512,fma,lovelace",
+    "gres": "gpu:l40s:4"
+   },
+   "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-12T04:24:57Z",
+     "argv": "python -I md_src/melt.py --model deepcnt-22 --nc 6 --tmin 700 --tmax 1900 --dT 50 --ps 10 --dt 1.5 --settle-ps 1.0 --relax-steps 300 --frame-ps 0.1"
+    }
+   ],
+   "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j3-grace-2l-omat --time=08:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%A_%a.out --array=0-5 --gpus=l40s:1 melt.sbatch | PICK=grace-2l-omat ENV=grace",
+   "settings": {
+    "NVIDIA_TF32_OVERRIDE": "0",
+    "OMP_NUM_THREADS": "4",
+    "TF_FORCE_GPU_ALLOW_GROWTH": "true",
+    "TF_CPP_MIN_LOG_LEVEL": "2",
+    "DEVICE": "cuda",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "PICK": "grace-2l-omat",
+    "ENV": "grace",
+    "CAMPAIGN": "prod1",
+    "FRAMEPS": "0.1",
+    "SLURM_CPUS_PER_TASK": "4",
+    "SLURM_MEM_PER_NODE": "16384",
+    "SLURM_GPUS": "l40s:1",
+    "SLURM_GPUS_ON_NODE": "1"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-f820df2f7cb7.txt",
+    "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16309375_1.sh",
+    "bytes": 2682,
+    "sha256": "a59100669e5cd86b935b83d519bb0a6789c40af8d98cb2b75976ffab68a4ca85"
+   },
+   "end_utc": "2026-12-12T04:30:46Z",
+   "elapsed_s": 349.2,
+   "exit_code": 0,
+   "state": "finished"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/mlip/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295"
+  },
+  {
+   "path": "repo:simulation/mlip/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e"
+  },
+  {
+   "path": "repo:simulation/mlip/md/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b"
+  },
+  {
+   "path": "repo:simulation/mlip/md/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f"
+  },
+  {
+   "path": "repo:simulation/mlip/md/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752"
+  },
+  {
+   "path": "repo:simulation/mlip/md/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/lib.sh",
+   "bytes": 5196,
+   "sha256": "be6b50704f781e273e522395a1f9ea53a09353392cedca40bca3a0aec8c301ad"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/melt.sbatch",
+   "bytes": 2682,
+   "sha256": "a59100669e5cd86b935b83d519bb0a6789c40af8d98cb2b75976ffab68a4ca85"
+  },
+  {
+   "path": "work:models/deepcnt-22.pb",
+   "bytes": 1206873,
+   "sha256": "20b47763648d273d212ba833dc25df39615a5fc0ede41cd3438cf4ba176ba0d8"
+  },
+  {
+   "path": "work:models/models.json",
+   "bytes": 2261,
+   "sha256": "322fb365a6d08ecfb6e0bcd097b7956a4d401dde8fb5e4dffa2029833615ce4d"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "bench/__pycache__/calculators.cpython-312.pyc",
+   "bytes": 6952,
+   "sha256": "80e5cc274d820df643b759414721c43263411614b534ab2d705d39aba07c6505"
+  },
+  {
+   "path": "bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96"
+  },
+  {
+   "path": "bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855"
+  },
+  {
+   "path": "bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288"
+  },
+  {
+   "path": "bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48"
+  },
+  {
+   "path": "bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90"
+  },
+  {
+   "path": "bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295"
+  },
+  {
+   "path": "bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e"
+  },
+  {
+   "path": "env_lock-f820df2f7cb7.txt",
+   "bytes": 4349,
+   "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+  },
+  {
+   "path": "md_src/__pycache__/md_tools.cpython-312.pyc",
+   "bytes": 10209,
+   "sha256": "1d06a3f4f31d6589805d545aeb8d545907c1fabe50d2aa49aefa29a795b9a71c"
+  },
+  {
+   "path": "md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b"
+  },
+  {
+   "path": "md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f"
+  },
+  {
+   "path": "md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752"
+  },
+  {
+   "path": "md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d"
+  },
+  {
+   "path": "md_src/out/melt_deepcnt-22_C6.extxyz",
+   "bytes": 247593,
+   "sha256": "42b011ec028fd8c443516bb3906cf85e02343c801b0f42a3b228df7f531c6aec"
+  },
+  {
+   "path": "md_src/out/melt_deepcnt-22_C6.json",
+   "bytes": 7295,
+   "sha256": "972be5afe2c52792b902d6781dd2340d7cb1daf6dfbd24ce4e8da4306dbb1c59"
+  },
+  {
+   "path": "md_src/out/melt_deepcnt-22_C6_frames.extxyz",
+   "bytes": 21046215,
+   "sha256": "cb0b8477fc797a0c92990dacca1d196e5efdf3a5f389b9face109d2013d39d48"
+  },
+  {
+   "path": "slurm_script-16309375_1.sh",
+   "bytes": 2682,
+   "sha256": "a59100669e5cd86b935b83d519bb0a6789c40af8d98cb2b75976ffab68a4ca85"
+  }
+ ],
+ "dropped": [],
+ "bytes_total": 21413282
+}

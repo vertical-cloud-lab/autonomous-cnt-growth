@@ -1,0 +1,40 @@
+# nakashio1972_fig2_temperature_profiles.csv: measured axial temperature profiles in the annular flow reactor used for the
+#   H2-diluted ethylene pyrolysis data in nakashio1972_ethylene_H2_pyrolysis.csv.
+# Source: F. Nakashio, W. Sakai, T. Haraguchi, Kagaku Kogaku 36(11), 1223-1230 (1972), doi:10.1252/kakoronbunshu1953.36.1223,
+#   Fig. 2 "Temperature profiles", p. 1224 (PDF p. 2), free J-STAGE PDF read 2026-12-11.
+# Measurement (p. 1223): 70 cm Pt/Pt-Rh thermocouple inside the inner alumina tube, moved in 5 cm steps; the authors take it
+#   as the gas temperature because the annulus is narrow (1 mm gap). Arrow in the figure: gas flows toward larger distance.
+# Runs: Run 63 (open circles, Tmax about 1,100 C) and Run 31 (open triangles, Tmax about 900 C). The figure does not give
+#   their flows or which tau_e points they belong to; we assume they represent the Tmax 1,100 C and 900 C series (our
+#   inference, not stated). The 1,000 C profile is not shown.
+# How read: 400 dpi render; x calibrated on the printed 10 cm gridlines (10.94 px per cm, 0 cm at px 1695), y on the 200 C
+#   gridlines (0.5805 px per C, 0 C at px 1116), residuals under 2 px. Marker centers from the bounding box of the open
+#   marker's interior. Reading uncertainty +-10 C and +-0.5 cm (triangles +-15 C because the interior center is not the
+#   triangle's centroid); Run 63 at 25 cm is partly covered by the Run 31 curve (+-20 C).
+distance_cm,run,marker,T_C,reading_unc_C,notes
+10,Run 63,open circle,212,10,
+15,Run 63,open circle,452,10,
+20,Run 63,open circle,730,10,
+25,Run 63,open circle,875,20,partly covered by the Run 31 curve
+30,Run 63,open circle,972,10,
+35,Run 63,open circle,1034,10,
+40,Run 63,open circle,1077,10,
+45,Run 63,open circle,1102,10,
+50,Run 63,open circle,1102,10,
+55,Run 63,open circle,1067,10,
+60,Run 63,open circle,980,10,
+65,Run 63,open circle,593,10,
+70,Run 63,open circle,290,10,
+0,Run 31,open triangle,212,15,
+5,Run 31,open triangle,357,15,
+10,Run 31,open triangle,609,15,
+15,Run 31,open triangle,823,15,
+20,Run 31,open triangle,901,15,
+25,Run 31,open triangle,909,15,
+30,Run 31,open triangle,904,15,
+35,Run 31,open triangle,902,15,
+40,Run 31,open triangle,892,15,
+45,Run 31,open triangle,853,15,
+50,Run 31,open triangle,791,15,
+55,Run 31,open triangle,713,15,
+60,Run 31,open triangle,220,15,

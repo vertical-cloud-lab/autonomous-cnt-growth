@@ -1,0 +1,17 @@
+# Li, Bedewy, White, Polsen, Tawfick, Hart, J. Phys. Chem. C 120, 11277 (2016), doi:10.1021/acs.jpcc.6b02878 (MIT DSpace hdl:1721.1/119379); Fig. 3a and inset: forest height vs time, decoupled recipe, each point a separate growth (SEM)
+# caption: quasi-linear kinetics and abrupt termination at 20-30 min; inset: nonlinear kinetics within the first minute; t = 0 when the sample reaches the growth position; text: 1.93 mm after 30 min
+# method: black squares by 4 x 4 opening, bounding-box centers, axes from major ticks (digitize_li2016_fig3a.py)
+# uncertainty: +/- 1 px (u columns); the inset times are in the source's seconds, converted to minutes here
+panel,time_min,height_um,u_t_min,u_height_um
+main,0.9728,35.27,0.0635,6.30
+main,4.9728,375.32,0.0635,6.30
+main,9.9887,1030.23,0.0635,6.30
+main,14.9728,1370.28,0.0635,6.30
+main,19.9886,1773.30,0.0635,6.30
+main,29.9886,1933.88,0.0635,6.30
+inset,0.1666,0.03,0.0042,0.21
+inset,0.2483,0.66,0.0042,0.21
+inset,0.3322,1.29,0.0042,0.21
+inset,0.4998,5.99,0.0042,0.21
+inset,0.7493,12.58,0.0042,0.21
+inset,1.0008,29.10,0.0042,0.21

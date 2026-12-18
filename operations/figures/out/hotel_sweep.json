@@ -1,0 +1,96 @@
+{
+ "title": "A 72-pocket hotel lasts a weekend and lifts the year from 4,600 to 5,700 tested forests",
+ "tag": "SIMULATED: one-year operations model, 200 years per point",
+ "size": "full",
+ "name": "hotel_sweep",
+ "sources": [
+  {
+   "path": "operations/out/results.json",
+   "what": "hotel_sweep, hotel_sweep_weeknights"
+  },
+  {
+   "path": "operations/out/hotel.json",
+   "what": "recommend.weekend.pockets"
+  }
+ ],
+ "numbers": {
+  "pockets": [
+   12,
+   24,
+   36,
+   48,
+   60,
+   72,
+   96,
+   120,
+   144,
+   192,
+   240,
+   288
+  ],
+  "forests_mean": [
+   3575.0,
+   4576.0,
+   4999.0,
+   5361.0,
+   5614.0,
+   5661.0,
+   5695.0,
+   5697.0,
+   5697.0,
+   5697.0,
+   5697.0,
+   5697.0
+  ],
+  "p5": [
+   3221.0,
+   4101.0,
+   4435.0,
+   4819.0,
+   4975.0,
+   4989.0,
+   5044.0,
+   5051.0,
+   5051.0,
+   5051.0,
+   5051.0,
+   5051.0
+  ],
+  "p95": [
+   3789.0,
+   4886.0,
+   5336.0,
+   5746.0,
+   6054.0,
+   6110.0,
+   6132.0,
+   6145.0,
+   6145.0,
+   6145.0,
+   6145.0,
+   6145.0
+  ],
+  "weeknights_mean": [
+   3170.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0,
+   3689.0
+  ],
+  "weekend_pockets": 61
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "b47be0b",
+ "checks": "pass"
+}

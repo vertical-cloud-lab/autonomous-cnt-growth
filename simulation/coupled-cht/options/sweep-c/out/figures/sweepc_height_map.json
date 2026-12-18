@@ -1,0 +1,60 @@
+{
+ "title": "Without preheat, the tallest forests grow at high flow: 518 µm at 2,000 sccm, 800 °C",
+ "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "sweepc_height_map",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/cases_runner_1d.csv",
+   "what": "1D cases with the coupon surrogate"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/growth/cases_runner_1d_growth.csv",
+   "what": "growth predictions"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/viz/c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750_section.npz",
+   "what": "3D section"
+  }
+ ],
+ "numbers": {
+  "case": "c3_00_Tf750_Q1200_r1.4_d0.00none_w0_p750",
+  "coupon_center_C": 737.7,
+  "gas_just_above_coupon_C": 737.1,
+  "gas_gray_scale_C": [
+   700.0,
+   750.0
+  ],
+  "best": {
+   "Q": 2000.0,
+   "Tf": 800.0,
+   "H_um": 517.63,
+   "H_p16": 395.46,
+   "H_p84": 698.14
+  },
+  "recipeA": {
+   "H_um": 349.76,
+   "H_p16": 270.57,
+   "H_p84": 465.42
+  },
+  "contours_um": [
+   100.0,
+   200.0,
+   300.0,
+   400.0,
+   500.0
+  ]
+ },
+ "notes": "Median terminal height (species-matched link) over 400 draws of the twin's constants, recipe A mixture, preheat off; white dashed line: the operating window's edge (analysis.py limits). Close-up: y = 0 section of 3D case c3_00 (recipe A with the 750 C preheat), gas gray by temperature.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1663b48",
+ "checks": "pass"
+}

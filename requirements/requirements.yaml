@@ -195,9 +195,29 @@
   standard: null
   verification: test
   verified_by: POC-302
-  result: null
-  result_note: null
-  evidence: null
+  result: >-
+    not verified
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Thermal FEA (run 1, simulation/thermal-fea/README.md): with the 44 x 32 x 1.6 mm
+    quartz carrier in 60/40 H2/Ar the substrate center runs 63, 112 and 171 K below the heater's
+    thermocouple at 550, 750 and 950 C set points (779 C at 950 C), most of it across the 1.35 mm
+    gas gap of the button's recess; the forest footprint spans 21 K at 950 C, and a 950 C substrate
+    needs the heater at about 1190 C, 10 K under its 1200 C rating. CFD and conduction (run 2,
+    simulation/cfd/README.md section 1.5): with the coupon 4 mm off center it spans 172 K at a 750 C
+    mean (138 to 190 K over the contact, emissivity and shield brackets) and the button must run at
+    about 924 C; a 2 in. button with a SiC carrier and the coupon centered gives 11 K (7 K over the
+    central 16 mm). So the stage as drawn does not meet 5 C. Calibrate against the coupon, not the
+    stage thermocouple, and repeat the calibration at each preheat set point (run 10 H5). Options
+    and decision: docs/overview.md section 7a, item 8 (DEC-331). Integration cross-check
+    (2026-12-11; hand calculations on the runs' outputs, not measured): run 5's button offset (105 K
+    at a 750 C substrate) leaves out the button's 1.35 mm recess; runs 1 and 2 give 159 K and 139 to
+    174 K. Run 1 needs a 1192 C set point for a 950 C substrate with the coupon centered in stagnant
+    gas, 8 K under the rating, and the off-center coupon and run 2's convection both raise it, so
+    the 950 C top end is not confirmed; POC-302's carrier thermocouples decide
+    (simulation/integration/xcheck-thermal-flow-power/README.md, item 5).
+  evidence: >-
+    simulation/thermal-fea/README.md; simulation/cfd/cell3d/out/coupon_conduction_base-m4.json
 
 - id: REQ-302
   statement: >-
@@ -211,8 +231,54 @@
   verification: test
   verified_by: POC-301
   result: not verified
-  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it."
-  evidence: "cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration); cad/library/mti/TQ25D1000/part.yaml"
+  result_note: >-
+    Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750
+    C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also
+    limits flow through this tube to "<200 SCCM" for thermal shock (TQ25D1000 page). Open for Rob
+    and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow
+    or a revised requirement. POC-301 measures it. Simulation wave (PR 42, 2026-12-11; simulation
+    and published data, not measured on this instrument): CFD (run 2, simulation/cfd/README.md
+    section 1): at 1200 sccm the gas spends 0.90 s on average in the 200 mm heated zone at a 750 C
+    set point (hand calculation 0.88 s; 0.72 s at 1000 C) but only 0.66 s within 25 K of the set
+    point (0.49 to 0.69 s over the furnace-profile brackets; 2.5 % of the gas gets 1 s), then cools
+    to 38 to 43 C before the cell, so the cell receives treated gas near room temperature (as in
+    Meshot et al. 2009). The gas-driven stress in the quartz is under 1 MPa steady and at most 2.8
+    MPa for a cold-gas step, so the gas alone does not explain MTI's <200 SCCM limit. Chemistry (run
+    3, simulation/gas-chemistry/README.md): the preheater gives the 1200 sccm feed the treatment of
+    BYU's 750 C hot-wall recipe at a setting of 768 to 809 C and Plata's published range at 744 to
+    870 C (CRECK, AramcoMech 3.0 and Norinaga-Deutschmann within about 10 C); a 10 C error moves
+    methane 1.6 to 2 times. Literature (run 10 H9): the published preheat effects used about 0.1 s
+    at 920 to 1020 C, so 0.7 to 0.9 s is more treatment, not less; above the optimum the terminal
+    height falls 0.5 to 1.2 % per C. Infiltration (run 7) does not need the 1 s. Proposed
+    restatement for Rob (DEC-330): replace the 1 s clause with 'At 1200 sccm and a setting of 850 C
+    or less, deliver to the substrate at least the gas treatment of BYU's 750 C hot-wall recipe,
+    judged by the measured gas composition (POC-301), with the setting held within 2 C' (run 3; run
+    10's height data give 5 C as the outer bound). On paper the parts as specified meet that
+    wording. Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not
+    measured): two flows are called BYU's recipe. REQ-302's 1200 sccm is Hutchison's 700/500 sccm;
+    BYU's 2018 to 2024 theses and run 7 use 338/311 sccm C2H4/H2, 649 sccm in all, at Provo's 86
+    kPa, at which the present tube gives 1.63 s mean residence at 750 C and meets the 1 s as
+    written; every BYU recipe since 2013 used 480 to 728 sccm (1.45 to 2.2 s). Which recipe REQ-311
+    reproduces decides the flow (overview section 7a, item 1;
+    simulation/integration/xcheck-forest-growth-md/README.md, item 4). Runs 2 and 3 also assume 1
+    atm; at 88 kPa their times shrink 13 % (0.66 s within 25 K becomes 0.58 s;
+    simulation/integration/xcheck-thermal-flow-power/README.md, item 6).
+    Options (issue 84, DEC-340 proposed): option C's 2 in. preheat furnace and 50/44 mm tube heat
+    304 cm3, which gives 4.1 s at 750 C and 3.3 s at 1000 C at 1200 sccm, meeting the 1 s. The
+    coupled 1D model (simulation/coupled-cht/options/) gives 4.2 s at 750 C and 3.5 to 3.8 s at 850
+    and 950 C, but over that time the gas-phase chemistry over-cracks the feed at 850 and 950 C
+    (RISK-349), so option C meets the residence and not the upper range: its useful preheat is off
+    to 750 C unless the preheat section is narrowed.
+    Narrowed (geometry run, issue 84, DEC-380 proposed): a 10 mm insert in today's 200 mm zone
+    passes PR 89's limits to 850 C at 1300 sccm, but with 0.13 s in the heated zone; no geometry
+    holds the gas 1 s above about 700 C without over-cracking it (the 'how hot against how long'
+    map), so the 1 s residence and the 1000 C top cannot both hold. Proposed revision, not applied:
+    state the range as off to 1000 C at the residence that keeps the gas inside the window.
+  evidence: >-
+    cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration);
+    cad/library/mti/TQ25D1000/part.yaml; simulation/cfd/tube/out/summary.md;
+    simulation/gas-chemistry/out/poc301/predictions.csv;
+    simulation/validation-data/synthesis/out/requirement_checks.md
 
 - id: REQ-303
   statement: >-
@@ -241,9 +307,20 @@
   standard: null
   verification: test
   verified_by: POC-304
-  result: null
-  result_note: null
-  evidence: null
+  result: >-
+    not verified
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): CFD (run 2, simulation/cfd/README.md section 1.4): a feed step reaches the cell 7.1
+    s after the mass flow controllers at 1200 sccm (5.5 to 9.0 s for single parcels), then rises at
+    the coupon 10 % at 0.2 s, 50 % at 27 s and 90 % at 134 s, because the heater's plume stirs the
+    1.9 L cell (77 s of flow) like a tank. Not met as designed. Meeting 5 s needs the feed delivered
+    onto the coupon (the tube end or a nozzle a few millimeters above it), a smaller gas volume
+    around the stage and run/vent switching at the cell. Below about 100 Torr the plume stops
+    stirring the cell (Rayleigh number scales as p squared; scaling, not simulated). Options:
+    docs/overview.md section 7a, item 11.
+  evidence: >-
+    simulation/cfd/cell3d/out/step_response_base-m4.csv
 
 - id: REQ-305
   statement: >-
@@ -260,7 +337,14 @@
   verification: test
   verified_by: POC-304
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Chemistry (run 3, simulation/gas-chemistry/README.md): when the 1 % O2 mix burns in
+    the preheater with ethylene present, above about 750 C 39 to 77 % of the dosed oxygen reaches
+    the substrate as CO and 28 to 35 % as water; water dosed as water passes within 4 %. Dose water
+    directly, or burn the O2 in H2 (and inert) before the ethylene joins, and measure the water
+    after the preheater (IF-14, RISK-925). Bonaparte's MIT 2009 optimum (34 ppm O2 with ethylene at
+    770 C) gives 22 to 26 ppm water in this model, so the 5 ppm lower end matters.
   evidence: null
 
 - id: REQ-306
@@ -276,7 +360,14 @@
   verification: test
   verified_by: POC-304
   result: null
-  result_note: null
+  result_note: >-
+    Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): the
+    leak-rate conversion uses 1.2 L, but the cell holds 2.92 L (IF-12's component sum; 4.31 L is the
+    purge's conservative bound), so 4 mTorr/min at 1 Torr means 2.4 times the leak; and runs 1 to 3
+    assume 760 Torr while the BOM vents the cell through its check valve with the pressure valve G46
+    at quantity 0, which run 5 models as 88 kPa. One of the two should move: build G46, or state
+    that the cell runs at the room's pressure
+    (simulation/integration/xcheck-thermal-flow-power/README.md, items 6 and 7).
   evidence: null
 
 - id: REQ-307
@@ -307,8 +398,25 @@
   verification: analysis
   verified_by: "cad/model.py line-of-sight checks"
   result: null
-  result_note: null
-  evidence: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Thermal FEA (run 1, simulation/thermal-fea/README.md sections 6 and 7): the Kodial
+    viewport (G17) sees the stage and carrier, reaches 90 C with 44 K across it at a 950 C set point
+    and ramps at 8.0 C/min, against Lesker's 2 to 3 C/min and no direct thermal radiation (run 10
+    H1); its rim tension is 8.3 MPa steady, 9.3 MPa in the heat-up and 13.3 MPa at a 1200 C set
+    point, against a generic long-term allowable of 4 to 6 MPa. A sapphire window in the same mount
+    passes (peak 8.2 MPa at most, under 3 % of its strength; 1.9 C/min, 3.0 C/min on a ramp to 1200
+    C); a fused-silica shield disc halves the glass's peak to 3.9 to 4.4 MPa, the allowable's low
+    edge. CFD (run 2, section 1.6): 200 sccm over the open 60 mm window leaves it at 63 % of the
+    tube gas; a purged sleeve of 10 mm bore, 15 to 30 mm long, at 100 to 200 sccm keeps the window
+    below 1e-6, with a field of about +/-62 mm at the coupon (15 mm long) and a numerical aperture
+    of about 0.05. Options: docs/overview.md section 7a, item 9 (DEC-332, DEC-333).
+    Options (issue 84, DEC-340 proposed): option C has no top port at the growth zone, and option
+    B's top heater takes today's top port. Either way the top approach is lost: top-down
+    measurements move at-line, and SQ-05's probe would need option D.
+  evidence: >-
+    simulation/thermal-fea/README.md (sections 6 and 7);
+    simulation/cfd/cell3d/out/summary_sleeve10-purge200-m4.json
 
 - id: REQ-309
   statement: >-
@@ -322,7 +430,7 @@
   verification: analysis
   verified_by: "cad/model.py load-path checks; robotics task's motion replay"
   result: null
-  result_note: null
+  result_note: "Options (issue 84, DEC-340 proposed): option C's sled rides on runners inside the 44 mm quartz tube with 1.56 mm clearance, below this requirement's 60 mm bore and 3 mm. If DEC-340 is accepted, the 60 mm bore applies to the load lock's 4 in. valves (102 mm), and the tube needs a stated exception (1.5 mm, the sled on its runners)."
   evidence: null
 
 - id: REQ-310
@@ -336,12 +444,39 @@
   standard: null
   verification: test
   verified_by: "TP-301 (planned, commissioning)"
-  result: null
-  result_note: "Integration pass, 2026-12-10: with the 4.31 L purge volume (DEC-983, IF-12), a flow purge to
-    REQ-905's 1 % O2 takes 19.7 min at 1 slpm (21.6 min for 5 volumes), and two a run would take most of
-    the 45 min. The run time therefore rests on REQ-306's pump and backfill (under 3 min) counting as the
-    purge; question 78 in docs/overview.md, for Sterling and BYU EHS. Not resolved here."
-  evidence: null
+  result: >-
+    not verified
+  result_note: >-
+    Integration pass, 2026-12-10: with the 4.31 L purge volume (DEC-983, IF-12), a flow purge to
+    REQ-905's 1 % O2 takes 19.7 min at 1 slpm (21.6 min for 5 volumes), and two a run would take
+    most of the 45 min. The run time therefore rests on REQ-306's pump and backfill (under 3 min)
+    counting as the purge; question 78 in docs/overview.md, for Sterling and BYU EHS. Not resolved
+    here. Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Power and utilities (run 5, simulation/power-utilities/README.md): with the
+    purge-out of 6 volumes of IF-12's 2.92 L at 1000 sccm Ar and cooling to 50 C for the robot, a
+    run takes 41.9 min (Monte Carlo P5 to P95 41.9 to 45.9; 10.5 % of samples over 45 min), 40.7 min
+    with the cool and purge-out at 2000 sccm, and 48.7 min with a 4.31 L cell. The stage's heat
+    capacity (20 to 35 J/K, agent-proposed) decides most of it (rank correlation +0.80). Thermal FEA
+    (run 1): heater off in Ar, the substrate is below 200 C at 10 min, 150 C at 15 min and 100 C at
+    24 min. The flow for the cool and purge-out step is DEC-329; the gripper's pick temperature is
+    still to set (overview question 91). Integration cross-check (2026-12-11; hand calculations on
+    the runs' outputs, not measured): run 5's stage cools about three times faster than run 1's,
+    because its 27 J/K lump leaves out the plate and posts (52 J/K more). With run 1's cool-down in
+    run 5's cycle a run takes 71.4 min with the robot picking at 50 C and 51.8 min at 100 C; 45 min
+    needs a pick at about 129 C (17.2 min of cooling). Run 1's simulated 100 C point alone, without
+    extrapolation, already fails 45 min; run 1 leaves out natural convection in Ar, which would have
+    to make the cool-down 2.5 times faster for a 50 C pick (1.4 times for 100 C) to save REQ-310,
+    and a heater-off cool-down in POC-302 settles it. The recipe file itself still has a 20 C/min
+    ramp and a 15 min growth (89.4 min in the cell in run 5's model); REQ-310 rests on sizing S8's
+    steps (pump-and-backfill purge, 150 C/min, 10 min growth), so the recipe should move to them. So
+    REQ-310 is not met as designed unless the robot picks hot or the stage is cooled actively (a gas
+    jet, a lighter carrier, cooled posts); RISK-315. With the cell vented at Provo's 88 kPa and the
+    pressure valve G46 built, the purge-out adds 2.1 min
+    (simulation/integration/xcheck-thermal-flow-power/README.md, items 1 and 6).
+    Options (issue 84, cycle_time.py, agent estimate): today's cell 65.3 min at the 60 C pick,
+    option B 69 to 77 min, option C 32 to 53 min (furnace kept hot, sample cooled in the load lock).
+  evidence: >-
+    simulation/power-utilities/out/run_model.json
 
 - id: REQ-311
   statement: >-
@@ -356,7 +491,16 @@
   verification: test
   verified_by: POC-301
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Literature (run 10 H14,
+    simulation/validation-data/synthesis/out/requirement_checks.md section E): published run-to-run
+    height spreads are CV 31 % in a manual furnace and 15 % in an automated one (Oliver 2013). With
+    those, two identical processes pass a 25 % height match 53 % of the time with one run on each
+    side, 79 % with 3, 90 % with 5 and about 95 % with 8. For G/D (Meshot 2020, five wafer runs) one
+    run each passes 59 % of the time with the first run's drift, and 6 runs give 95 %. State the
+    test as the means of n runs on each side (or an equivalence test) with n given, average G/D over
+    a map of spots, and discard or report the first run after a reactor change.
   evidence: null
 
 - id: REQ-312
@@ -371,7 +515,19 @@
   verification: test
   verified_by: POC-302
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Infiltration (run 7, simulation/infiltration/README.md; calibrated on BYU's
+    published beams): with the preheater off a 300 um BYU forest seals at the top after 14 min (7 to
+    26) at 900 C and 36 min (16 to 68) at 850 C, so the 30 to 120 min tail deposits only on the
+    sealed top. The fill when the top seals is 0.92 (0.78 to 0.99) with the preheater off and 0.75
+    (0.35 to 0.93) with it on, if the cap that limits BYU's infiltrations forms in the hot gas.
+    Recipes should state whether the preheater is on (DEC-411). The stage heater runs about 150 K
+    above the infiltration temperature asked for (run 1: a 742 C substrate at a 900 C set point).
+    Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): with
+    run 2's convection the cooling water takes 159 to 197 W while infiltrating at a 900 C substrate,
+    against run 5's 127 W, so the chiller needs about 250 W at 20 C (IF-13;
+    simulation/integration/xcheck-thermal-flow-power/README.md, item 4).
   evidence: null
 
 - id: REQ-313
@@ -391,8 +547,174 @@
   result_note: null
   evidence: null
 
+- id: REQ-314
+  statement: >-
+    Sample the gas between the preheater and the substrate, or at the cell exhaust, at least once
+    per recipe step, and report methane, ethane, acetylene, propene, propyne, 1-butene, n-butane,
+    1,3-butadiene, vinylacetylene and benzene from 10 ppm, plus H2O, and CO and CO2 whenever O2 or
+    water is dosed. During infiltration, also report naphthalene and heavier PAH where the method
+    reaches them, with the preheater on and off (SQ-34).
+  traces_to: [SQ-31, SQ-34]
+  enabling: null
+  subsystem: gas handling
+  source: >-
+    agent-proposed (simulation wave run 3, simulation/gas-chemistry/HANDOFF.md item 3): at a 750 C
+    preheat the kinetic mechanisms disagree 20 to 40 times on methane and up to 3,300 times on benzene,
+    and 1-butene, n-butane, propene and methane pin down the step that carries most of it. Acetylene
+    co-elutes with ethylene on common GC columns and m/z 26 is an ethylene fragment, so it needs FTIR,
+    laser absorption or a resolving column; CO cannot be separated from C2H4 at m/z 28.
+  standard: null
+  verification: test
+  verified_by: POC-301
+  result: null
+  result_note: null
+  evidence: "simulation/gas-chemistry/out/poc301/predictions.csv"
+
+# ----- issue 84 tube-section study (agent-proposed DEC-390): the growth tube where the camera looks through it -----
+
+- id: REQ-390
+  statement: >-
+    The side view (camera and backlight) crosses the growth tube's wall only through flat, polished
+    fused-quartz windows whose thickness, apart from a uniform wedge of 10 arcmin or less, varies by 2 um
+    or less over the camera field (16 x 12 mm), with faces parallel to the tube's axis within 0.5 degree,
+    so the wall adds no more than 2 um per mm of height to the scale error and 1 um to the front-to-back
+    error of a forest's height.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed (issue 84, tube-section study): simulated frames (design/growth/options/tube-section/imaging/frames.py, f/8): through a round 3 mm wall a 3 mm forest's height changes by 39 um between front-tall and back-tall tops and its scale by -7.8 um/mm with a 0.5 deg backlight; a polished flat gives 0.1 um and -1.6 um/mm; a flat whose thickness bows 10 um gives -9.4 um/mm. A uniform wedge only turns the light by (n - 1) x wedge (0.7 to 1.4 mrad for 5 to 10 arcmin), which aiming the backlight through the window takes out (REQ-392)"
+  standard: null
+  verification: inspection
+  verified_by: "Incoming inspection of GC03's windows (thickness map by micrometer or interferometer), then POC-IS-01 with a step gauge imaged through the hot window"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-391
+  statement: >-
+    The window section holds one atmosphere outside-in (the load lock pumped to 10 Torr with the inner gate
+    open) at the growth temperature with the slots' cold spots, at or below fused quartz's design tension of
+    6.8 MPa (1,000 psi) at every corner and joint, from heat-up through cool-down.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03]
+  enabling: safety
+  subsystem: growth
+  source: "agent-proposed (issue 84, tube-section study): 6.8 MPa is Momentive's design tensile stress for fused quartz; CalculiX on each section (design/growth/options/tube-section/stress/ts_stress.py) with the CHT temperature field mapped in"
+  standard: null
+  verification: analysis
+  verified_by: "CalculiX (tube-section/stress), then a vacuum hold of the delivered tube at room temperature and at 750 C before first use"
+  result: null
+  result_note: "CalculiX (simulated, 2026-12-16): the inset windows (section 2) peak at 4.73 MPa with vacuum and the slot's cold spot, margin 1.44, and at 4.71 to 4.77 MPa across PR 89's operating window; PR 87's square section reaches 7.77 MPa at its corners and fails, and so does a fully rectangular 50 mm tube with 3 mm walls (8.23 MPa where its flats meet the corners; 7.83 MPa under vacuum in a converged plane-strain slice, 3.55 MPa with 4 mm walls). The vacuum hold is still to do."
+  evidence: null
+
+- id: REQ-392
+  # in the tube-section study's block (issue 84) because it governs how the side view uses the window flats
+  statement: >-
+    When the side view uses a backlight narrower than the lens's acceptance, the backlight's axis is aimed
+    parallel to the coupon's top, through the far window at the growth temperature, within 0.5 mrad
+    (0.03 degree) in the vertical plane, so the aim adds less than 5 um to the front-to-back error of a
+    forest's height.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03]
+  enabling: null
+  subsystem: in-situ
+  source: "agent-proposed (issue 84, tube-section study): simulated frames with the backlight's axis tilted (design/growth/options/tube-section/imaging/frames.py --backlight-tilt-mrad; section 2, f/8, 0.5 deg backlight): 4.9, 10.4 and 19.8 um between front-tall and back-tall 3 mm forests at 0.5, 1 and 2 mrad; a backlight that fills the lens's acceptance is not sensitive to aim"
+  standard: null
+  verification: test
+  verified_by: "POC-IS-01: image a tilted-top step gauge at temperature, turn it 180 degrees about the vertical axis, and tilt the backlight until the two heights agree"
+  result: null
+  result_note: null
+  evidence: null
+
+# ----- issue 84, child 1 (DEC-340, agent-proposed): what options B and C need; none is accepted -----
+
+- id: REQ-341
+  statement: >-
+    Keep the side view's optical path through any hot window at 80 % or more of its clean backlight
+    transmission between cleanings, and restore it to 95 % or more with an automated cleaning step (for a
+    hot-wall tube, an air burn-out with no sample inside) that needs no manual step.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03, SQ-31]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84, DEC-340): 80 % from POC-IS-01's criterion 4; 95 % agent-proposed"
+  standard: null
+  verification: test
+  verified_by: "POC-IS-01 stage T (T-c, T-d, T-e)"
+  result: null
+  result_note: "Applies to option C's square quartz section (design/growth/options/imaging-and-fouling.md)."
+  evidence: null
+
+- id: REQ-342
+  statement: >-
+    Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's
+    hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of
+    the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): ping A's hand-off pose (design/robotics/cad/model.py); 2 mm is ping A's 1.5 mm pocket clearance plus its 0.5 mm placement error (REQ-702)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/options/robot_check_c.py (ping A's planner, growth station)"
+  result: null
+  result_note: "Option C passes at 2.0 mm (carrier to the sled's post) after two fixes: the y arm's key backs off 8 mm at the hand-off, and the seat gap grew from 0.3 to 2.0 mm."
+  evidence: "design/growth/options/cad/out/robot_check_c.md"
+
+- id: REQ-343
+  statement: >-
+    Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the
+    hot zone, so that REQ-310's run time holds.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): design/growth/options/cycle_time.py gives 7.4 min (helium fill) to 17.2 min (argon) for option C's sled in the load lock, lumped estimate"
+  standard: null
+  verification: test
+  verified_by: "commissioning test (to be planned); cycle_time.py (analysis)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-344
+  statement: >-
+    Calibrate the substrate's top-surface temperature against the controlling thermocouple on a dummy
+    coupon (center and one corner) from 550 to 950 C, with the offset repeatable within 10 K over three
+    runs, before REQ-301 is claimed.
+  pass_fail: true
+  traces_to: [SQ-31, SQ-32]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed (issue 84): makes REQ-301's 'after calibration' concrete; the coupled heat-flow model puts the coupon 171 K below the button heater's thermocouple in today's cell (ping J); Rob's question on how his group measured substrate temperature"
+  standard: null
+  verification: test
+  verified_by: "POC-301 extension (coupon thermocouples)"
+  result: null
+  result_note: null
+  evidence: null
+
 # ===== in-situ characterization (issue 20, PR 35); from design/in-situ/options.md section 8 =====
 
+
+- id: REQ-380
+  statement: >-
+    Keep the tar that leaves option C's growth zone out of the sled's transfer path: hold the tube's outlet end
+    (from the growth furnace's body to the outlet seal) and the exhaust tee during growth at least 10 K above the
+    heavy tar's dew point for the recipe in use (115 C at the starting recipe; 150 C covers every setting in the
+    window), with the outlet seal at or below 150 C, and collect the tar in a removable trap on the exhaust branch.
+  traces_to: [SQ-31, SQ-01]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84, geometry run; simulation/coupled-cht/options/geometry-c/downstream.py, DEC-382)"
+  standard: null
+  verification: test
+  verified_by: "outlet-end and seal thermocouples; weigh the outlet deposit after the first 20 runs"
+  result: null
+  result_note: null
+  evidence: "simulation/coupled-cht/options/geometry-c/README.md (result 4)"
 - id: REQ-401
   statement: >-
     Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster,
@@ -407,8 +729,32 @@
   verification: test
   verified_by: POC-IS-01
   result: not verified
-  result_note: "Basis for verification (fidelity task 4, 2026-12-10): the Edmund 62-932 bi-telecentric lens (DEC-407) has +/-2.1 mm depth of field and the substrates sit within +/-2.0 mm of focus (CAD check); its scale error of about 2e-4 at +/-2 mm defocus is removed by calibration. POC-IS-01 measures the 2 um noise at temperature."
-  evidence: "design/in-situ/cad/out/report.md (depth of field, working distance)"
+  result_note: >-
+    Basis for verification (fidelity task 4, 2026-12-10): the Edmund 62-932 bi-telecentric lens
+    (DEC-407) has +/-2.1 mm depth of field and the substrates sit within +/-2.0 mm of focus (CAD
+    check); its scale error of about 2e-4 at +/-2 mm defocus is removed by calibration. POC-IS-01
+    measures the 2 um noise at temperature. Simulation wave (PR 42, 2026-12-11; simulation and
+    published data, not measured on this instrument): Literature (run 10 H8): 1 Hz gives 24 frames
+    over the shortest published growth (about 24 s) and 16 over the fastest natural stop, with at
+    most about 20 um between frames. Termination models (run 9, simulation/mesoscale/README.md
+    section 2.3): the hardest height-separable pair needs 17 um at 1 Hz or 2 um every 15 s, margins
+    of about 8 and 15; height alone cannot separate a collective stop from a synchronous one at any
+    noise or rate, which is why REQ-404 is needed. Vibration (run 4,
+    simulation/structural/out/vib.md): floor vibration moves the camera's view of the substrate by
+    9.6 um RMS (4.9 to 20.5 over the damping bounds) on a VC-A upper floor and 1.2 um on a VC-D slab
+    with the TR6 post on the deck's edge as designed, against 0.27 and 0.034 um with a 1 in. post
+    carried by the cell stands on a bracket whose first mode is 55 Hz or more (section 7a, item 12).
+    Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): the
+    stage's thermal growth lifts the substrate 210 um on each heat-up and 7.7 to 8.8 um during a 10
+    min growth step (0.63 to 0.75 um/min, from run 1's temperatures and run 10's expansion
+    coefficients), four times the 2 um noise. Read the height against the coupon's top edge or the
+    carrier in every frame (a reference on the cell fails), or start growth after the stack settles;
+    the camera carried by the cell stands removes the stands' 56 um, not the stage's growth
+    (simulation/integration/xcheck-thermal-flow-power/README.md, item 3).
+  evidence: >-
+    design/in-situ/cad/out/report.md (depth of field, working distance);
+    simulation/structural/out/vib.md; simulation/mesoscale/out/termination/;
+    simulation/validation-data/synthesis/out/requirement_checks.md
 
 - id: REQ-402
   statement: >-
@@ -438,7 +784,9 @@
   verification: analysis
   verified_by: design/in-situ/cad/model.py field and depth-of-field checks
   result: null
-  result_note: null
+  result_note: >-
+    Literature (run 10 H13, simulation wave PR 42): the tallest published forest in the validation
+    data is 3.67 mm (Meshot 2009's table), 61 % of the 6 mm range.
   evidence: null
 
 - id: REQ-404
@@ -455,8 +803,31 @@
   verification: test
   verified_by: POC-IS-02
   result: null
-  result_note: null
-  evidence: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Termination models (run 9, simulation/mesoscale/README.md section 2.3): mass noise
+    up to about 13 % of the final areal mass per 10 s sample separates all six termination
+    hypotheses (about 390 ug on 1 cm2 for a 1 mm, 0.03 g/cm3 forest grown in 40 min; about 13 ug for
+    a 100 um, 0.01 g/cm3 forest); at 10 ug, 48 of 48 Monte Carlo runs were assigned correctly. So 10
+    ug has a margin of about 40 on millimeter forests of 0.03 g/cm3 and about 1 on thin sparse ones:
+    keep the absolute number or state it relative to the forest's areal mass (section 7a, item 15).
+    Literature (run 10 H11): on Bedewy 2011's cold-wall forest the largest 10 s gain is 133 ug
+    (signal-to-noise about 13 at 10 ug on that forest), but the last 50 to 100 s before the plateau
+    add only 4.5 to 7.7 ug per 10 s, and thermobalances show 0.1 to 1.8 mg offsets when the gas or
+    flow changes; state the conditions (constant total flow and composition, tared at full flow,
+    blank run subtracted) and measure the ethylene-switch transient in POC-IS-02. Infiltration needs
+    range more than noise (REQ-407). Integration cross-check (2026-12-11; hand calculations on the
+    runs' outputs, not measured): BYU's forests are 4 to 18 kg/m3, not 30, so with run 9's own rule
+    10 ug has a margin of 1.6 to 3.5 on a 300 um BYU forest and 6.9 to 30 on a 1.3 mm one (5.3 to 30
+    on BYU's longest growths, 1 to 1.3 mm in 15 to 50 min; the 300 um growths are stopped by time),
+    and during growth a BYU forest on 1 cm2 gains 3.7 to 23 ug per 10 s at Sypherd 2019's rates, a
+    signal-to-noise ratio of 0.4 to 2.3 per sample. A 10 ug balance still separates the hypotheses
+    on millimeter BYU forests, but growth curves have to be read from fits over many samples, a
+    larger substrate or the optical height, not sample by sample (RISK-403; overview section 7a,
+    item 15; simulation/integration/xcheck-forest-growth-md/README.md, item 1).
+  evidence: >-
+    simulation/mesoscale/README.md (section 2.3);
+    simulation/validation-data/growth/gravimetric_README.md
 
 - id: REQ-405
   statement: >-
@@ -469,8 +840,22 @@
   verification: test
   verified_by: OPT-4 proof of concept (not yet planned)
   result: null
-  result_note: null
-  evidence: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Vibration (run 4): REQ-405 needs the camera post carried by the cell stands and a
+    slab on grade (VC-D or better): 0.27 um on VC-A and 0.034 um on VC-D with the cell-carried post
+    on the bench as designed (0.58 and 0.073 um on the braced bench of DEC-957),
+    against 9.6 and 1.2 um with the deck-mounted post. Literature (run 10 H13): the requirement
+    states no frame rate; at 1 Hz the first 5 um fall in fewer than 3 frames for 17 of 33 published
+    curves, and ten frames over the first 5 um on the preheated recipes (6.6 to 11.1 um/s) need 13
+    to 22 frames/s (an upper bound). Add an onset frame rate (for example 20 frames/s from the
+    carbon-source switch until the forest is 10 um tall) or say that the onset is timed at 1 Hz.
+    Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): the
+    stage's thermal growth during a growth step (0.63 to 0.75 um/min) uses up REQ-405's 0.5 um
+    within a minute unless the height is read against the coupon or carrier in every frame
+    (simulation/integration/xcheck-thermal-flow-power/README.md, item 3).
+  evidence: >-
+    simulation/structural/out/vib.md
 
 - id: REQ-406
   statement: >-
@@ -490,6 +875,105 @@
   result_note: null
   evidence: null
 
+- id: REQ-407
+  statement: >-
+    Measure the mass deposited on a forest in situ during carbon infiltration (substrate 800 to 900 C,
+    REQ-312 gas, 30 to 120 min) over 0 to 60 mg on a 1 cm2 chip, and 0 to 200 mg for forests up to
+    1 mm tall, with noise of 100 ug or less (1 sigma, 10 s average) and drift of 100 ug or less over
+    30 min, with the hanging carrier and chip inside the balance's capacity.
+  traces_to: [SQ-07, SQ-34]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (simulation wave run 7, simulation/infiltration/HANDOFF.md H1):
+    simulation/infiltration/out/signals.json (about 50 mg when a 300 um forest seals on 1 cm2, 155 mg
+    for 1 mm) and out/balance_inference.md (a 100 ug balance still pins the forest's tortuosity to 11 %
+    from one run). Not measured.
+  standard: null
+  verification: test
+  verified_by: POC-IS-02
+  result: null
+  result_note: >-
+    Integration cross-check (2026-12-11; hand calculations on the runs' outputs, not measured): run
+    7 resolves the starting infiltration rate to 8 to 10 % in 30 s assuming white noise, but
+    thermobalances dip 0.1 to 0.8 mg on a gas switch for 0.5 to 1.2 min, the size of the
+    first-minute gain (0.44 to 0.53 mg): quote the rate after the transient, blank-subtracted
+    (simulation/integration/xcheck-forest-growth-md/README.md, item 9).
+  evidence: null
+
+# ===== option C Raman (issue 84; agent-proposed) =====
+
+- id: REQ-420
+  statement: >-
+    Option C, in situ, if the POC gate passes: read I(D)/I(G) of the forest's newest material (a line 2 mm
+    long, 75 um above the coupon on the forest's side) during growth at 725 to 775 C, to +-10 % (1 sigma)
+    in 60 s or less, with the Raman-weighted laser heating no more than 20 K above the forest around it.
+  traces_to: [SQ-01, SQ-03, SQ-32, SQ-08]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-420): design/in-situ/raman-c/value.py's POC gate. snr.py gives 27 s in
+    the middle case at 750 C and 0.3 s to 3 h across the published constants (literature/constants.md).
+  standard: null
+  verification: test
+  verified_by: heated-forest POC (design/in-situ/raman-c/README.md, "Proof of concept")
+  result: null
+  result_note: "Model only; cntctl/raman.py's full-spectrum fit gives 5.4 % at 107 s on simulated spectra, against the model's 5 %"
+  evidence: design/in-situ/raman-c/out/value.md
+
+- id: REQ-421
+  statement: >-
+    Option C, at-line: after every growth run, measure I(D)/I(G) at 10 or more heights up one side of the
+    forest at room temperature, to +-5 % per point, within 10 min of unloading and without a person.
+  traces_to: [SQ-01, SQ-02, SQ-08, SQ-31]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-420); serves REQ-311's G/D comparison for every forest. snr.py: 0.3 s
+    per point (middle case), a 50-point scan in about 1.3 min.
+  standard: null
+  verification: test
+  verified_by: at-line station commissioning on a forest of known G/D
+  result: null
+  result_note: null
+  evidence: design/in-situ/raman-c/out/value.md
+
+- id: REQ-422
+  statement: >-
+    Deliver the in-situ excitation through a single-mode fiber (or one with a core of 25 um or less) from a
+    single-frequency 532 nm laser of 100 mW or more, so the head can form a 60 um line at 190 mm (a 105 um
+    multimode fiber has about 9 times the etendue the line allows).
+  pass_fail: true
+  traces_to: [SQ-01]
+  enabling: null
+  subsystem: in-situ
+  source: "agent-proposed (issue 84, DEC-423): design/in-situ/raman-c/README.md, 'The laser'"
+  standard: null
+  verification: inspection
+  verified_by: laser data sheet and the head's line-width check at first light
+  result: null
+  result_note: null
+  evidence: design/in-situ/raman-c/params.yaml
+
+- id: REQ-423
+  statement: >-
+    Keep option C's backlight-side window flat and the slot it looks through clear for Raman: polished fused
+    silica, 3 mm, the slot 24 x 16 mm, and nothing but the short-pass dichroic (which passes 470 nm) in the
+    backlight's path; bake the flats when the backlight's transmission falls to half (the transient run's trigger).
+  pass_fail: true
+  traces_to: [SQ-01, SQ-08]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 84, DEC-421); PR 92's flats; window fouling from
+    simulation/coupled-cht/options/transient-c (5 runs to the trigger for soot at the middle rate)
+  standard: null
+  verification: analysis
+  verified_by: design/in-situ/raman-c/cad/model_raman.py checks
+  result: pass
+  result_note: "model_raman.py: every check passes on option C's model (2026-12-17)"
+  evidence: design/in-situ/raman-c/cad/out/report_raman.md
+
 # ===== mechanical testing (issue 21, PR 29); moved from requirements/requirements.yaml =====
 
 - id: REQ-501
@@ -502,7 +986,20 @@
   verification: test
   verified_by: POC-502
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Forest mechanics (run 6, simulation/forest-mechanics/): with the modulus and
+    buckling stress at about 0.23 of their room-temperature values at 750 C (Bhowmick 2018 via run
+    10: 0.234 for the modulus, 0.230 for first buckling, 0.18 to 0.44 for flow stress; run 6's 0.30
+    has no source, and its punch verdicts do not change at 0.18; a trend), buckling onset under a
+    0.25 mm punch is 1.6 to 13 mN on soft and LPCVD forests, 20 times the 1 N cell's noise or more;
+    a 0.1 mm punch resolves only the denser forests (0.25 to 0.8 mN on the softest class).
+    Literature (run 10 H10): published first-buckle, plateau and peak stresses of as-grown forests
+    are 0.225 to 1.3 MPa; at 1 N a 1 mm punch reaches 1.27 MPa and a 2 mm punch 0.32 MPa. Vibration
+    (run 4, simulation/structural/out/probe_vibration.md): floor vibration puts 0.88 mN RMS per 10 g
+    of moving mass on the load cell on a VC-A upper floor (0.11 mN on VC-D), mostly at the deck's 30
+    to 33 Hz modes; below 5 Hz, 0.070 and 0.003 mN per 10 g. Low-pass the hold force at 5 Hz or less
+    and site the bench on a slab on grade.
   evidence: null
 
 - id: REQ-502
@@ -541,7 +1038,24 @@
   verification: inspection
   verified_by: review
   result: not verified
-  result_note: "The at-line 2 mm flat punch is 1.98 mm, cut from McMaster 8446K22 alumina rod; the 2.38 mm carbide rod is dropped (DEC-518, fidelity task 5). Four in-situ spots per substrate still need a lateral move, not modeled yet."
+  result_note: >-
+    The at-line 2 mm flat punch is 1.98 mm, cut from McMaster 8446K22 alumina rod; the 2.38 mm
+    carbide rod is dropped (DEC-518, fidelity task 5). Four in-situ spots per substrate still need a
+    lateral move, not modeled yet. Simulation wave (PR 42): choose the punch per forest. Mesoscale
+    and published data (run 9, simulation/mesoscale/out/forest/punch_coverage.csv): for 20 of 22
+    measured as-grown forests at least one REQ-504 punch keeps the smallest signal at 1 mN or more
+    and the largest force at 1 N or less (1 or 2 mm for soft forests near 0.2 MPa modulus; 0.1 to
+    0.5 mm for forests that buckle at 0.85 to 2.5 MPa). In situ at 1 N use the 0.1 to 1 mm punches;
+    the 2 mm punch reaches only 0.32 MPa at 1 N and belongs at the at-line station (run 10 H10). In
+    situ at 750 C, use 0.25 mm or larger on run 6's soft class (run 6); on BYU-like forests, 1 mm
+    (integration cross-check, below). Decision: DEC-526. Integration cross-check (2026-12-11; hand
+    calculations on the runs' outputs, not measured): BYU-like forests (0.004 to 0.018 g/cm3) are 6
+    to 28 times less dense than run 6's softest class; at 750 C they give 0.87 to 1.3 mN on the 0.5
+    mm punch (marginal) and 3.5 to 4.4 mN on the 1 mm, and the softest published modulus (0.225 MPa,
+    Tong 2005, against run 10's 1.7 MPa) reaches 1 mN only on the 1 and 2 mm punches, so use 1 mm in
+    situ on soft forests. The mechanical BOM has the 1 mm in-situ tip (M25) but no line for the 0.1,
+    0.25 or 0.5 mm flat punches, the square punches, the wedge or the needle
+    (simulation/integration/xcheck-forest-growth-md/README.md, items 2, 3 and 7).
   evidence: null
 
 - id: REQ-505
@@ -554,8 +1068,27 @@
   verification: test
   verified_by: POC-501
   result: null
-  result_note: null
-  evidence: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Forest mechanics (run 6, simulation/forest-mechanics/out/sizing/tables.md): the 1 N
+    and 10 N ranges cover buckling onset for flat punches up to 1 mm on soft and LPCVD forests and
+    up to 0.5 mm on floating-catalyst forests (20 times the noise or more). Compressing a dense
+    floating-catalyst forest to 80 % strain takes 37 to 70 N on a 1.5 mm pillar, and a 2 mm punch on
+    it takes 5 to 23 N, so 10 N does not reach 80 % strain on dense forests wider than about 0.6 mm
+    (section 7a, item 14; DEC-526). The elastic loading of a 0.05 mm forest spans only 1 to 5 um and
+    the cells (stiffness assumed 7 to 200 kN/m, not on the maker's page) are softer than the
+    stiffest contacts (up to 2.3 MN/m), so the 0.2 um resolution must be measured at the punch, not
+    the stage; a 2 mm punch on a thin soft forest unloads at 280 kN/m, so the post-peak drop shows
+    as a displacement burst (RISK-525). Integration cross-check (2026-12-11; hand calculations on
+    the runs' outputs, not measured): runs 9 and 10 take F = sigma A; with the flat-punch constraint
+    factor measured on a continuous forest (1.15, Lu 2012) their forces are 15 % higher (41 % at run
+    6's 1.41), and run 9's coverage falls from 20 of 22 forests to 18 at 1.41. Yaglioglu 2012's
+    dense floating-catalyst forest (E 138 MPa, yield 10 MPa) needs 9 to 11 N at onset on the 1 mm
+    punch, so for such forests the 10 N limit moves from the 2 mm to the 1 mm punch; run 6's +/-30 %
+    class spread is too narrow to size the at-line cell
+    (simulation/integration/xcheck-forest-growth-md/README.md, items 5 and 6).
+  evidence: >-
+    simulation/forest-mechanics/out/sizing/tables.md
 
 - id: REQ-506
   statement: "At the at-line station, superpose an oscillation of 0.1 to 15 um amplitude at 0.1 to 100 Hz on a static preload, and run at least 10^4 load cycles unattended."
@@ -567,7 +1100,15 @@
   verification: test
   verified_by: POC-501
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Forest mechanics (run 6): 0.1 um amplitude gives 0.7 to 6.5 mN on a 1 mm punch or
+    1.5 mm pillar of a 1 mm forest (14 to 130 times the 1 N cell's noise); 15 um gives 0.1 to 1 N.
+    With the 1 N cell's stiffness assumed from a 50 to 150 um full-scale deflection and 20 to 100 g
+    of moving mass, the load train resonates at about 40 to 160 Hz, inside the 0.1 to 100 Hz band
+    (RISK-526). Confirm the cell's stiffness (vendor question in
+    design/mechanical/vendor-questions.md), limit the frequency to about a third of the resonance,
+    or read force through a dynamic model of the load train.
   evidence: null
 
 - id: REQ-507
@@ -580,8 +1121,22 @@
   verification: test
   verified_by: POC-503
   result: not verified
-  result_note: "Commercial option (DMA 850, M91; fidelity task 11): meets the three-point part, with spans of 10 and 20 mm, 0.01 mN force resolution (0.05 mN needed) and 0.1 nm displacement resolution (1 um needed). It has no four-point fixture, and its supports and nose touch the full width, so bare-foil contact needs bare stripes at the three contact lines. The four-point mode stays with the in-house fixture (POC-503)."
-  evidence: null
+  result_note: >-
+    Commercial option (DMA 850, M91; fidelity task 11): meets the three-point part, with spans of 10
+    and 20 mm, 0.01 mN force resolution (0.05 mN needed) and 0.1 nm displacement resolution (1 um
+    needed). It has no four-point fixture, and its supports and nose touch the full width, so
+    bare-foil contact needs bare stripes at the three contact lines. The four-point mode stays with
+    the in-house fixture (POC-503). Simulation wave (PR 42, 2026-12-11; simulation and published
+    data, not measured on this instrument): Foil bending (run 6, CalculiX,
+    simulation/forest-mechanics/out/bending/): bare 25 um 304 foil gives 24.1 N/m (50 um: 193 N/m);
+    an as-grown forest 0.1 to 1 mm tall adds 0 to 68 % (in-plane modulus 0.01 to 10 MPa), and the
+    bonded-composite formula overestimates that 1.1 to 3.2 times because the forest shears. A change
+    is resolvable (3 times the noise at 100 um deflection) from +6.2 % on 25 um foil and +0.78 % on
+    50 um foil. An infiltrated patch saturates the load-point stiffness (4 and 16 GPa differ by
+    under 2 %), so read the curvature inside the inner span. Cooling from 900 C curls an infiltrated
+    strip to a 4 to 34 mm radius (RISK-527).
+  evidence: >-
+    simulation/forest-mechanics/out/bending/
 
 - id: REQ-508
   statement: "In the hot zone, read the first resonance of a forest-carrying foil reed (about 50 to 5000 Hz) to 1e-4 relative at least every 10 s during growth and infiltration, alongside a reference reed without catalyst."
@@ -1201,7 +1756,15 @@
   verification: test
   verified_by: TP-913
   result: null
-  result_note: null
+  result_note: >-
+    Simulation wave (PR 42, 2026-12-11; simulation and published data, not measured on this
+    instrument): Thermal FEA (run 1, simulation/thermal-fea/README.md section 7): at a 950 C set
+    point the CF copper gaskets, the FKM O-rings and the stage feedthrough flange (G12, rated 250 C)
+    all stay at least 150 K below their ratings, coil or no coil, and the gate valve (28 C) is 30 K
+    below its actuator's 60 C. The PEEK stage connector (rated 250 C; glass transition from 143 C)
+    reaches 110 C at 950 C and 144 C with the heater at 1200 C (RISK-314; two coil turns on the
+    stage arm give 85 and 111 C). The probe's thermocouple plug in the KF50 tee (REQ-515) is not in
+    run 1's model. Heat to the room from the cell's outside is 21 to 88 W.
   evidence: null
 
 - id: REQ-914
@@ -1352,7 +1915,17 @@
   verification: test
   verified_by: "BYU Physical Facilities balancing report"
   result: null
-  result_note: "Raised from 600 to 750 cfm at the integration pass (2026-12-10); the room check C5 already used 750 cfm. safety_calcs.py keeps REQ-902's 300 cfm floor for the cabinet release check (14.3 % of LFL for hydrogen; about 9.5 % at the 1179F's 450 scfm)."
+  result_note: >-
+    Raised from 600 to 750 cfm at the integration pass (2026-12-10); the room check C5 already used
+    750 cfm. safety_calcs.py keeps REQ-902's 300 cfm floor for the cabinet release check (14.3 % of
+    LFL for hydrogen; about 9.5 % at the 1179F's 450 scfm). Simulation wave (PR 42, 2026-12-11;
+    simulation and published data, not measured on this instrument): Power and utilities (run 5,
+    simulation/power-utilities/): state the 750 cfm as actual cfm at the instrument. At Provo (86
+    kPa) 1 scfm is 1.18 acfm at 22 C; if the Matheson 1179F's 450 scfm is at standard conditions,
+    the cabinet needs 531 acfm and the total is about 830 acfm (question added to the unsent
+    Matheson draft). Make-up air for 750 cfm of outside air: design loads 13.4 kW heating and 8.0 kW
+    sensible cooling, about $1,650 to $3,000 a year to condition and move, the largest facility load
+    the instrument creates.
   evidence: null
 
 - id: REQ-932
@@ -1365,7 +1938,18 @@
   verification: inspection
   verified_by: "BYU Physical Facilities"
   result: null
-  result_note: "The furnace's 20 A circuit and its 20 A breaker (G80c) are to be checked against the furnace nameplate when it arrives (fidelity task 3)."
+  result_note: >-
+    The furnace's 20 A circuit and its 20 A breaker (G80c) are to be checked against the furnace
+    nameplate when it arrives (fidelity task 3). Simulation wave (PR 42, 2026-12-11; simulation and
+    published data, not measured on this instrument): Power and utilities (run 5,
+    simulation/power-utilities/facilities.md): every circuit's simulated peak and its nameplate sum
+    stay under the 16 A continuous limit (largest: the robot charger, 11.1 A); instrument mean 1.20
+    kW (1.09 to 1.39), peak 2.44 kW (2.28 to 2.65); 208/240 V is not needed. Proposed (DEC-998):
+    seven dedicated 120 V 20 A circuits (adding the cell's chiller unless building process water
+    cools it) plus a general-purpose outlet for the HEPA enclosure, with one lockable point as a
+    small panelboard at the instrument. The UPS runs the safety loads 3.6 h at end of life (1.9 h
+    with the supervisor and switch added to its bus), against the 30 min asked. The stage-heater
+    supply on circuit C2 needs 20 A at 20 V (DEC-328).
   evidence: null
 
 # ---------------------------------------------------------------- shared use (details in proposal/shared-use-plan.md)
@@ -1396,3 +1980,226 @@
   result_note: null
   evidence: null
   pass_fail: true
+
+# ===== integration: simulation wave (PR 42, 2026-12-11) =====
+- id: REQ-951
+  statement: >-
+    The loaded growth bench has its first frame mode at 12 Hz or higher, deflects 0.25 mm or less at
+    the gate face under a 150 N hand-off push in any horizontal direction, keeps the cell within
+    0.5 mm of the furnace bore's axis (the quartz tube's radial clearance) under a 500 N robot
+    collision at the gate, and is anchored to the floor for ASCE 7-22 chapter 13 forces at SDS = 1.05 g.
+  traces_to: []
+  enabling: safety
+  subsystem: integration
+  source: >-
+    agent-proposed (simulation wave run 4, simulation/structural/HANDOFF.md No. 10): the bench as
+    designed gives 4.0 Hz, 2.08 mm and 0.71 mm and tips at 0.28 g or under a 432 N push at the gate;
+    the recommended bench (four diagonals, floor anchors, gas panel knee braces, 30 x 60 rails under
+    the cell stands) gives 14.2 Hz, 0.15 mm and 0.31 mm (12.3 Hz, 0.20 mm and 0.34 mm at the worst of
+    its uncertainty sweep). Traces to REQ-703 and REQ-916.
+  standard: "ASCE 7-22 chapter 13 (nonstructural components)"
+  verification: test
+  verified_by: "push test and hammer tap test of the assembled bench (simulation/structural/HANDOFF.md No. 19)"
+  result: null
+  result_note: null
+  evidence: "simulation/structural/out/study.md; simulation/structural/out/study_recommended.md; simulation/structural/out/checks.md"
+
+# ---------------------------------------------------------------- catalyst metrology (metrology/README.md, PR 70 ping F-metrology)
+- id: REQ-251
+  statement: >-
+    Measure every catalyst coupon's Fe and Al2O3 thicknesses at-line, before growth: Fe to +/-0.05 nm (1 sigma)
+    or +/-10 %, whichever is larger, and Al2O3 to +/-0.5 nm, at 5 or more points along any thickness wedge, in
+    3 minutes or less per coupon including robot handling, loaded by the robot, with the values (and the
+    calibration they rest on) written to the run record.
+  traces_to: [SQ-08, SQ-01, SQ-02, SQ-04]
+  enabling: null
+  subsystem: metrology
+  source: >-
+    agent-proposed (PR 70 ping F-metrology, 2026-12-12). The 0.05 nm comes from Noda et al., JJAP 46, L399
+    (2007), doi:10.1143/JJAP.46.L399, where forests from 0.45, 0.50 and 0.55 nm of Fe differed; Rob to confirm.
+  standard: null
+  verification: test
+  verified_by: "TP-251: calibration coupons (0.5, 1, 2 and 4 nm Fe) measured by RBS and AFM steps, then 30 robot loads on the station"
+  result: null
+  result_note: >-
+    SIMULATED basis (metrology/analysis/out/thin_film_optics.md): spectroscopic ellipsometry gives sigma 0.001 to
+    0.011 nm on 0.5 to 2 nm of oxidized Fe on 10 nm Al2O3, but assuming the wrong iron oxide biases it by 0.14
+    to 0.85 nm, so the accuracy half of this requirement rests on the RBS calibration (DEC-251).
+  evidence: "metrology/README.md"
+
+# ===== Substrate and catalyst supply (ping I on PR 70, design/substrate/; agent-proposed) =====
+# REQ-201..203: the catalyst library evaporator (an option in bom/budget.yaml until Sterling and Rob accept it).
+
+- id: REQ-201
+  statement: >-
+    Deposit an Al2O3 barrier of 5 to 50 nm and an Fe film of 0.3 to 5 nm on each coupon in one pump-down,
+    with both thicknesses chosen per coupon by the control software, and the Fe within 10 % or 0.1 nm of the
+    requested thickness (whichever is larger), checked against witness pieces.
+  traces_to: [SQ-02, SQ-04, SQ-08, SQ-72]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (ping I, PR 70); range from design/substrate/research/literature_raw.md (Noda's libraries
+    0.2 to 3 nm Fe; BYU 2 to 7 nm Fe on 20 to 70 nm Al2O3)
+  standard: null
+  verification: test
+  verified_by: "POC-201 (crystal monitor against AFM steps and sheet resistance on witnesses)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-202
+  statement: >-
+    Without lithography, make a one-axis Fe thickness wedge across a coupon's 13 mm catalyst square (ratio up
+    to 4, linear within 10 %) or up to three stripes of different Fe thickness, with macro shadow masks only.
+  traces_to: [SQ-02, SQ-04, SQ-53]
+  enabling: null
+  subsystem: substrate
+  source: >-
+    agent-proposed (ping I, PR 70); Sterling's comment on the v3 video (10:46, flat samples or macro masks);
+    shutter stepping at BYU (Hutchison 2008) and gradient libraries (Noda 2006 to 2010) in literature_raw.md Q2
+  standard: null
+  verification: test
+  verified_by: "POC-202 (wedge profile on a witness by AFM steps or XRF line scan)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-203
+  statement: >-
+    Supply coated coupons at least as fast as the growth cell uses them (154 a week at one coupon a 65.3 min
+    run), in robot-loaded batches handled by the UR12e and Hand-E with no tool change, unattended except for
+    putting bare coupons into deposition carriers.
+  traces_to: [SQ-72, SQ-02]
+  enabling: null
+  subsystem: substrate
+  source: "agent-proposed (ping I, PR 70); demand from operations/data/params.yaml (pick_60C cycle)"
+  standard: null
+  verification: analysis
+  verified_by: "design/substrate/throughput.py"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-371
+  statement: >-
+    Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S1 to S4: the window runs at 1.15 to 1.29 kPa, the purge at 1.42"
+  standard: "MTI OTF-1200X-S page, 'Pressure < 3 psig'"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; control/tests/test_faults.py (F10, F23, F24)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-372
+  statement: >-
+    Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S3: two Generant VRVI-250SS-V-.5 (0.5 psig) fitted to the data sheet's 3.44 slpm N2 at 110 % of set"
+  standard: "NFPA 45 (2024) 10.2.4.1, A.10.2.4.1 and A.10.2.4.2"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; flow test of the installed pair at commissioning"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-373
+  statement: >-
+    Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S6: 1.6 % of the LFL at the window's top in 150 cfm; REQ-908 counted sea-level liters"
+  standard: "NFPA 45 (2024) 7.4.1 (no recirculation); A.9.5.3(2) (25 % of the LFL)"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-374
+  statement: >-
+    Keep air and bubbler oil out of the hot tube with two passive one-way barriers on the outlet (a spring check valve and the bubbler's float check) and an inert purge during every cool-down of at least 100 times the tube's thermal contraction; catch soot and tars ahead of them in a trap without copper, changed when the cross reads 0.3 kPa above its clean value.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S5 and S7 (purge 587 times the contraction at 10 K/min)"
+  standard: "NFPA 55 (2023) via NFPA 1 (2024), backflow prevention"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; start-up self-test of the cross pressure"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-375
+  statement: >-
+    Put a hydrogen-rated flashback arrestor (stainless, without a built-in check valve) on the main outlet between the tube and the oil bubbler.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); NASA NSS 1740.16: use only hydrogen-rated flame arrestors; design/growth/gas-ends/README.md"
+  standard: "NASA NSS 1740.16; ISO 5175-1"
+  verification: inspection
+  verified_by: "assembly check against the BOM (GE05)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/README.md
+
+- id: REQ-376
+  statement: >-
+    Add water at the tube inlet, set per recipe step from 0 (line closed) and from 10 to 300 ppm by volume at 1,000 to 1,700 sccm, from a saturator on a split inert-gas line (no flammable gas in the liquid vessel), and reach at least 400 ppm at 1,700 sccm without new hardware.
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03, SQ-02, SQ-08]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84; DEC-341's window, water 0 to 300 ppm); design/growth/gas-ends/out/water_options.md W3. REQ-305 asks for up to 2,000 ppm: a 200 sccm MFC in parallel would add it (open question for Rob)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_water.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-377
+  statement: >-
+    Know the delivered water within 3 % of the set point above 50 ppm (8 % at 10 ppm) from the saturator's temperature, held within 0.2 C, its pressure and the carrier flow; check it at the exhaust cross with the hygrometer, and stop growth if the two disagree by more than a factor of two (plus 20 ppm) after the walls settle, or the saturator is more than 1 C off (F25).
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/water_options.md W4 (root sum of squares)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_faults.py (F25)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-378
+  statement: >-
+    Close the water line (two normally closed valves) whenever water_ppm is 0, on F25 and on any safe stop, and keep liquid water out of the tube: the saturator below the mixing tee, filled to 60 % at most, a 2 um droplet filter and a check valve after it, and the saturator at least 5 C below the room.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: gas handling
+  source: "agent-proposed (issue 84): liquid water on hot quartz cracks it; design/growth/gas-ends/out/failure_modes.md"
+  standard: null
+  verification: inspection
+  verified_by: "assembly check; control/tests (safe stop closes the water line)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/failure_modes.md

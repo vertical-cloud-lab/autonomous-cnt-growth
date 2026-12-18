@@ -1,0 +1,162 @@
+{
+ "title": "One simulated run takes 125 min from load to indent; growth is 15 min of it",
+ "tag": "SIMULATED, control software on simulated devices",
+ "size": "full",
+ "name": "baseline_run",
+ "replaces": "09c3963:control/viz/out/baseline-contact.png and 09c3963:control/viz/out/baseline-still.png (inset plots)",
+ "scene": "2",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "control/examples/runs/cnt01-20261209t080000z-001/documents.jsonl.gz",
+   "what": "the run's record: process, insitu and states streams (simulated, seed 0)"
+  },
+  {
+   "commit": "604c598",
+   "path": "control/examples/runs/cnt01-20261209t080000z-001/summary.json",
+   "what": "final_height_um cross-check"
+  },
+  {
+   "commit": "file",
+   "path": "data/baseline_run.csv",
+   "what": "the series written for the animation"
+  }
+ ],
+ "numbers": {
+  "run_id": "cnt01-20261209t080000z-001",
+  "total_min": 125.1,
+  "phase_min": {
+   "check": 0.02,
+   "load": 0.35,
+   "purge": 9.97,
+   "heat": 39.43,
+   "reduce": 5.0,
+   "grow": 15.0,
+   "cool": 48.62,
+   "unload": 0.35,
+   "weigh": 0.17,
+   "transfer": 0.35,
+   "indent": 5.5,
+   "store": 0.35
+  },
+  "phase_start_min": {
+   "check": 0.0,
+   "load": 0.02,
+   "purge": 0.37,
+   "heat": 10.33,
+   "reduce": 49.77,
+   "grow": 54.77,
+   "cool": 69.77,
+   "unload": 118.38,
+   "weigh": 118.73,
+   "transfer": 118.9,
+   "indent": 119.25,
+   "store": 124.75
+  },
+  "furnace_setpoint_C": 750,
+  "furnace_max_C": 750.98,
+  "cool_until_below_C": 50,
+  "height_readings": 900,
+  "final_height_um": 206.12,
+  "last_height_reading_um": 206.85,
+  "state_transitions": [
+   [
+    0.0,
+    "IDLE",
+    "CHECK",
+    "envelope check"
+   ],
+   [
+    1.0,
+    "CHECK",
+    "TRANSFER",
+    "step 0: load"
+   ],
+   [
+    22.0,
+    "TRANSFER",
+    "PURGE",
+    "step 1: purge"
+   ],
+   [
+    620.0,
+    "PURGE",
+    "HEAT",
+    "step 2: heat"
+   ],
+   [
+    2899.0,
+    "HEAT",
+    "STABILIZE",
+    "within 3.0 C"
+   ],
+   [
+    2986.0,
+    "STABILIZE",
+    "REDUCE",
+    "step 3: reduce"
+   ],
+   [
+    3286.0,
+    "REDUCE",
+    "GROW",
+    "step 4: grow"
+   ],
+   [
+    4186.0,
+    "GROW",
+    "COOL_PURGE",
+    "step 5: cool"
+   ],
+   [
+    7103.0,
+    "COOL_PURGE",
+    "SAFE_TO_OPEN",
+    "below 50.0 C and 6 tube volumes purged"
+   ],
+   [
+    7103.0,
+    "SAFE_TO_OPEN",
+    "TRANSFER",
+    "step 6: unload"
+   ],
+   [
+    7124.0,
+    "TRANSFER",
+    "MEASURE",
+    "step 7: weigh"
+   ],
+   [
+    7134.0,
+    "MEASURE",
+    "TRANSFER",
+    "step 8: transfer"
+   ],
+   [
+    7155.0,
+    "TRANSFER",
+    "MEASURE",
+    "step 9: indent"
+   ],
+   [
+    7485.0,
+    "MEASURE",
+    "TRANSFER",
+    "step 10: store"
+   ],
+   [
+    7506.0,
+    "TRANSFER",
+    "DONE",
+    "all steps done"
+   ]
+  ]
+ },
+ "notes": "Phases from the supervisor's state transitions: heat includes the 1.45 min STABILIZE hold (within 3 °C for 60 s); H₂ is the recipe's 'reduce' step (Ar 400 + H₂ 200 sccm, 5 min); grow adds C₂H₄ 100 sccm for 15 min; 'weigh, indent' spans the robot's unload to the balance, the weighing, the move to the indenter, three flat-punch indents and the store move. Final height is the mean of the last 10 readings, as cntctl's summary.json reports (206.12 µm). The robot's load move (21 s at the start) is too short to label at this scale.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

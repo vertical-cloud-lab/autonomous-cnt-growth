@@ -1,0 +1,14 @@
+{
+ "model": "mace-mp-0b3-m",
+ "desc": "MACE-MP-0b3 medium (MPtrj), MIT",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -1.8422260284423828,
+   "seconds": 39.2
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -0.4516563415527344,
+   "seconds": 42.4
+  }
+ }
+}

@@ -1,0 +1,8 @@
+file,bytes,sha256,copies
+rows-orc-smoke-0/runs/smoke_orc.slice-orc-smoke-0.jsonl,25427,bbdcefd70b47d0813184c89cc8b0f821be51bea5ea1235604a95574604c819da,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/runs/tiny.slice-orc-smoke-0.jsonl,15076,f731b614c43ad4831427c7189e29625d4475e422630819fe85012c93770d7296,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/slices/orc-smoke/job-0/PROVENANCE.json,2300,c4653b95fdbbc90655996287d9ed89dba84747bf292265effbb762f2202bf9e7,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/slices/orc-smoke/job-0/env-lock.txt,2886,a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/slices/orc-smoke/job-0/gpcheck.json,3201,a3569f7d1014ad3106af4a35665e4ab3b0f73d0705844c7d5caa1faa150aa79f,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/slices/orc-smoke/job-0/ids.log,2129,34a8afa248c851054dfa950155c79ee4d514f31129372087687f4a7559b5c850,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"
+rows-orc-smoke-0/slices/orc-smoke/job-0/manifest.json,426,8975ffe3cb6af95deaa55cbdac8c246935bd889eaddffc63bb21430ad294a265,"ORC $RUN_DIR/twin/orc-smoke/stage (working space, not an archive); repo twin/out/bench after fetch"

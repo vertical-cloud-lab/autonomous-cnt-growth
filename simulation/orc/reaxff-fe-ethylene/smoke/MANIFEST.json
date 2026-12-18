@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2026-12-11T09:31:49Z",
+  "git_commit": "172af74b6cba2a6087b59712c3d4c7ab141c8bec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/orc/reaxff-fe-ethylene/run_smoke.sh",
+    "simulation/orc/reaxff-fe-ethylene/in.reaxff",
+    "simulation/orc/reaxff-fe-ethylene/build_system.py",
+    "simulation/md/ffields/fetch_ffields.sh"
+  ],
+  "command": "LMP=~/venv-md/bin/lmp PY=~/venv-md/bin/python bash simulation/orc/reaxff-fe-ethylene/run_smoke.sh > simulation/orc/reaxff-fe-ethylene/smoke/stdout.smoke (then delete the gitignored LAMMPS data and dump files)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "lammps": "2025.7.22.4.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 74,
+      "sha256": "968a3448d306729d8812d7b176a84621d9392ab2dddb9b59f3196fc8c8cbd142"
+    },
+    {
+      "path": "data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "c28612c4651a7a84fd6eb427ffe75018fd50163dda6843135ae2ba591eb56dbb"
+    },
+    {
+      "path": "log.smoke",
+      "bytes": 13119,
+      "sha256": "6116cc4c69acc0f5c338e2aebd268da5ba501558e1cbeb302432a3d05b6e5d00"
+    },
+    {
+      "path": "species.out",
+      "bytes": 5904,
+      "sha256": "d8684474b69967b74352282192a4b55649fc0fa45952b64845e284efc16ba6bd"
+    },
+    {
+      "path": "stdout.smoke",
+      "bytes": 564,
+      "sha256": "f97595aa3d97f8a5dba189c826674c93ae179818bd7d77e3cb8541bdfc6ac792"
+    }
+  ]
+}

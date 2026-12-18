@@ -1,0 +1,59 @@
+=== 2026-12-11T11:55:41Z bench_dataset.py --model mace-mpa-0-m   (threads 1)
+/home/runner/mlenv/mace/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mace/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using medium MPA-0 model as default MACE-MP model, to use previous (before 3.10) default model please specify 'medium' as model argument
+Using Materials Project MACE for MACECalculator with /home/runner/.cache/mace/macempa0mediummodel
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+{
+ "model": "mace-mpa-0-m",
+ "desc": "MACE-MPA-0 medium (MPtrj + sAlex), MIT",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 93.00765637215468,
+ "e_rmse_meV_atom_bs_sd": 7.344725446912544,
+ "f_rmse_eV_A": 0.5138743615850105,
+ "f_rmse_bs_sd": 0.011023362649120764,
+ "f_mae_eV_A": 0.3719329493938546,
+ "f_rmse_Fe": 0.4393866928787033,
+ "f_rmse_C": 0.543879127110705,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.600578109827307,
+  "C": 1.1140260224152776
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 75.95153696261784,
+   "f_rmse": 0.5402045012636024
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 160.32708080450922,
+   "f_rmse": 0.2726752471178614
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 71.02408235041278,
+   "f_rmse": 0.41075938217026803
+  }
+ },
+ "seconds": 698.8,
+ "s_per_atom_eval": 0.02564770476624252
+}
+exit 0

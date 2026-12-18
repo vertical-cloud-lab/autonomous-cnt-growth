@@ -1,0 +1,185 @@
+{
+ "pid": "FP-46",
+ "name": "Substrate post",
+ "process": "mill",
+ "mat": "ceramic",
+ "frame": [
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "bbox": [
+  0.0,
+  5.0,
+  0.0,
+  5.0,
+  0.0,
+  4.0
+ ],
+ "volume": 100.0,
+ "setups": [
+  {
+   "setup": "FP-46_A",
+   "up": "+Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -2.262,
+    -1.5,
+    -4.525,
+    9.525,
+    8.0,
+    9.525
+   ],
+   "gcode": "gcode/FP-46_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 5.00 to z 4.00",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 2025,
+     "feed_mm_min": 69.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:50",
+     "commands": 11,
+     "cut_min": 0.25,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Outside, adaptive, z 4.00 to -0.00",
+     "tool": 4,
+     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+     "rpm": 2025,
+     "feed_mm_min": 24.7,
+     "kind": "outline",
+     "safe_z": 8.0,
+     "freecad_cycle_time": "00:37:32",
+     "commands": 1858,
+     "cut_min": 30.02,
+     "rapid_min": 0.01
+    }
+   ],
+   "errors": [],
+   "tool_changes": 2,
+   "taps": 0,
+   "cut_min": 30.28,
+   "rapid_min": 0.01,
+   "total_min": 30.28
+  },
+  {
+   "setup": "FP-46_B",
+   "up": "-Z",
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -2.262,
+    -6.5,
+    -5.0,
+    9.525,
+    8.0,
+    9.525
+   ],
+   "gcode": "gcode/FP-46_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 4.52 to z 0.00",
+     "tool": 3,
+     "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+     "rpm": 2025,
+     "feed_mm_min": 69.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:01:09",
+     "commands": 16,
+     "cut_min": 0.49,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "taps": 0,
+   "cut_min": 0.49,
+   "rapid_min": 0.0,
+   "total_min": 0.5
+  }
+ ],
+ "holes": [],
+ "notes": [
+  "held on a 4.5 mm skin: the bar leaves no room for 6 mm"
+ ],
+ "stock_part": [
+  -2.262,
+  7.262,
+  -1.5,
+  6.5,
+  -4.525,
+  5.0
+ ],
+ "plate": false,
+ "stock": "machinable ceramic bar 3/8 x 3/8 in. (M31)",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {
+  "T3": {
+   "name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes",
+   "shape": "endmill",
+   "d": 6.35,
+   "flutes": 3,
+   "rpm": 8100,
+   "ipt": 0.0015,
+   "length": 38.0,
+   "edge": 25.4
+  },
+  "T4": {
+   "name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
+   "shape": "endmill",
+   "d": 3.175,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0008,
+   "length": 16.0,
+   "edge": 9.5
+  }
+ }
+}

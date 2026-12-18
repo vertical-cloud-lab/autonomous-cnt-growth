@@ -1,0 +1,52 @@
+{
+ "pid": "FP-16",
+ "name": "Furnace foot shim",
+ "process": "lathe",
+ "mat": "6061",
+ "frame": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "bbox": [
+  -16.0,
+  16.0,
+  -15.995,
+  15.995,
+  0.0,
+  4.8
+ ],
+ "volume": 3860.39,
+ "setups": [],
+ "holes": [],
+ "notes": [],
+ "silhouette_vs_disc": [
+  804.2,
+  804.2
+ ],
+ "stock_part": [
+  -16.0,
+  16.0,
+  -15.995,
+  15.995,
+  0.0,
+  4.8
+ ],
+ "plate": false,
+ "stock": "G61a: \u00d832 discs lasered from 1/4 in. plate with the shelves",
+ "lathe_holes": [],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {}
+}

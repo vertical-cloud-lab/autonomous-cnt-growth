@@ -1,0 +1,522 @@
+{
+ "slug": "heater-stage",
+ "name": "Heater stage: from stock to a wired stage",
+ "fps": 25,
+ "frames": 1781,
+ "seconds": 71.2,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 640,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Cut the stage parts from stock",
+   "active": [
+    "stage_posts",
+    "stage_plate",
+    "stage_clamp_px",
+    "stage_clamp_mx",
+    "stage_shield_lower",
+    "stage_shield_upper"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Start from the feedthrough flange",
+   "active": [
+    "stage_flange",
+    "stage_feedthrough_pins"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fit",
+   "title": "Crimp the sockets onto the wires",
+   "active": [
+    "stage_contacts"
+   ],
+   "part": 0.981,
+   "mate": 1.0,
+   "part_before_ghosts": 0.981,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "stage_flange",
+    "stage_feedthrough_pins"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 461,
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Seat the in-vacuum connector on the insert",
+   "active": [
+    "stage_connector"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.914,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "stage_flange"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "stage_flange",
+    "stage_feedthrough_pins",
+    "stage_contacts"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 931,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fasten",
+   "title": "Thread the three studs into the flange",
+   "active": [
+    "stud0",
+    "stud1",
+    "stud2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.769,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "stage_connector",
+    "stage_flange"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "stage_flange"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 387,
+   "meets_targets": true,
+   "count": 3
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Spin the posts onto the studs",
+   "active": [
+    "stage_posts"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "stage_flange",
+    "stud0",
+    "stud1",
+    "stud2"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 665,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Set the 54 mm plate on the posts",
+   "active": [
+    "stage_plate"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "stage_posts"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 336,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fasten",
+   "title": "Screw the plate to the posts",
+   "active": [
+    "post_screw0",
+    "post_screw1",
+    "post_screw2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.563,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "stage_plate"
+   ],
+   "edge_ghosts": [
+    "stage_posts"
+   ],
+   "mates": [
+    "stage_posts",
+    "stage_plate"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1174,
+   "meets_targets": true,
+   "count": 3
+  },
+  {
+   "step": 9,
+   "kind": "fit",
+   "title": "Lay the lower Mo shield on the plate",
+   "active": [
+    "stage_shield_lower"
+   ],
+   "part": 0.996,
+   "mate": 1.0,
+   "part_before_ghosts": 0.996,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "stage_posts"
+   ],
+   "mates": [
+    "stage_posts",
+    "stage_plate",
+    "post_screw0",
+    "post_screw1",
+    "post_screw2"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1200,
+   "meets_targets": true
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Bring in the HeatWave button heater",
+   "active": [
+    "heater_body",
+    "heater_element",
+    "heater_leads"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.808,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "stage_plate",
+    "stage_shield_lower"
+   ],
+   "edge_ghosts": [
+    "stage_posts"
+   ],
+   "mates": [
+    "stage_plate",
+    "stage_shield_lower"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 581,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fit",
+   "title": "Slide the upper Mo shield up the stem",
+   "active": [
+    "stage_shield_upper"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.892,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "heater_body",
+    "heater_leads"
+   ],
+   "edge_ghosts": [
+    "stage_posts",
+    "stage_plate",
+    "post_screw1"
+   ],
+   "mates": [
+    "heater_body",
+    "heater_leads"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 510,
+   "meets_targets": true
+  },
+  {
+   "step": 12,
+   "kind": "fit",
+   "title": "Close the clamp halves on the stem's groove",
+   "active": [
+    "stage_clamp_px",
+    "stage_clamp_mx"
+   ],
+   "part": 0.976,
+   "mate": 1.0,
+   "part_before_ghosts": 0.62,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "heater_body",
+    "stage_shield_upper"
+   ],
+   "edge_ghosts": [
+    "stage_posts",
+    "stage_plate",
+    "post_screw1"
+   ],
+   "mates": [
+    "stage_plate",
+    "stage_shield_lower",
+    "stage_shield_upper",
+    "heater_body",
+    "heater_leads"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1730,
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Clamp the stem: two screws across the split",
+   "active": [
+    "clamp_screw0",
+    "clamp_screw1"
+   ],
+   "part": 0.455,
+   "mate": 1.0,
+   "part_before_ghosts": 0.181,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "heater_body",
+    "stage_shield_upper"
+   ],
+   "edge_ghosts": [
+    "stage_posts",
+    "stage_plate"
+   ],
+   "mates": [
+    "stage_plate",
+    "stage_shield_lower",
+    "stage_shield_upper",
+    "stage_clamp_px",
+    "stage_clamp_mx",
+    "heater_body",
+    "heater_leads"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 2363,
+   "meets_targets": false
+  },
+  {
+   "step": 14,
+   "kind": "fasten",
+   "title": "Screw the clamp down through plate and shield",
+   "active": [
+    "mount_screw0",
+    "mount_screw1"
+   ],
+   "part": 0.696,
+   "mate": 1.0,
+   "part_before_ghosts": 0.455,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "stage_plate"
+   ],
+   "edge_ghosts": [
+    "stage_posts",
+    "heater_body",
+    "heater_element",
+    "heater_leads"
+   ],
+   "mates": [
+    "stage_plate",
+    "stage_shield_lower",
+    "stage_clamp_px",
+    "stage_clamp_mx",
+    "heater_body",
+    "heater_leads",
+    "clamp_screw1"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 2893,
+   "meets_targets": false,
+   "count": 2
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Push the thermocouple up the stem bore",
+   "active": [
+    "heater_tc",
+    "heater_tc_wires"
+   ],
+   "part": 0.879,
+   "mate": 0.991,
+   "part_before_ghosts": 0.204,
+   "mate_before_ghosts": 0.876,
+   "ghosts": [
+    "heater_body",
+    "mount_screw1",
+    "stage_clamp_mx",
+    "stage_plate",
+    "stage_shield_upper"
+   ],
+   "edge_ghosts": [
+    "stage_posts"
+   ],
+   "mates": [
+    "stage_plate",
+    "stage_shield_lower",
+    "stage_shield_upper",
+    "stage_clamp_px",
+    "stage_clamp_mx",
+    "heater_body",
+    "heater_element"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 2152,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fit",
+   "title": "Join the heater leads to the inline connectors",
+   "active": [
+    "heater_inline_connectors"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.765,
+   "mate_before_ghosts": 0.926,
+   "ghosts": [
+    "stage_posts"
+   ],
+   "edge_ghosts": [
+    "heater_body",
+    "heater_element",
+    "heater_tc"
+   ],
+   "mates": [
+    "heater_leads",
+    "mount_screw0",
+    "mount_screw1"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 908,
+   "meets_targets": true
+  },
+  {
+   "step": 17,
+   "kind": "fit",
+   "title": "Run the copper and thermocouple wires down",
+   "active": [
+    "heater_power_wires",
+    "heater_tc_extension"
+   ],
+   "part": 0.976,
+   "mate": 1.0,
+   "part_before_ghosts": 0.77,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "heater_inline_connectors",
+    "stage_connector"
+   ],
+   "edge_ghosts": [
+    "stage_posts",
+    "heater_body",
+    "heater_leads",
+    "heater_tc",
+    "heater_tc_wires",
+    "post_screw1",
+    "post_screw2",
+    "mount_screw0",
+    "mount_screw1"
+   ],
+   "mates": [
+    "stage_connector",
+    "stage_contacts",
+    "heater_leads",
+    "heater_tc",
+    "heater_tc_wires",
+    "heater_inline_connectors"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1283,
+   "meets_targets": true
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Thread ceramic beads over the copper runs",
+   "active": [
+    "heater_beads"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "stage_clamp_px",
+    "stage_clamp_mx",
+    "heater_body",
+    "heater_leads",
+    "heater_tc",
+    "heater_tc_wires",
+    "clamp_screw0",
+    "clamp_screw1"
+   ],
+   "mates": [
+    "stage_connector",
+    "heater_inline_connectors",
+    "heater_power_wires",
+    "heater_tc_extension"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 1036,
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The heater stage, ready to go into the cell"
+  }
+ ],
+ "source": "design/growth/cad/model.py (stage from cad/library/heatwave-labs/102746/stage.py)",
+ "order": "cad/library/heatwave-labs/102746/render.py build-up, upper shield before the clamp",
+ "steps_meeting_targets": "16 of 18"
+}

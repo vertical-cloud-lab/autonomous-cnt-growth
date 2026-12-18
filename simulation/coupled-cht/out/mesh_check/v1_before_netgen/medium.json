@@ -1,0 +1,113 @@
+{
+ "mesh": "medium",
+ "build_s": 29.0,
+ "exit": 1,
+ "mesh_ok": false,
+ "failed": 0,
+ "errors": [
+  "***Cells with small determinant (< 0.001) found, number of cells: 1038",
+  "***Faces with small interpolation weight (< 0.05) found, number of faces: 6",
+  "***Faces with small volume ratio (< 0.01) found, number of faces: 4"
+ ],
+ "cells": 460220,
+ "max_non_ortho": 71.9232735,
+ "max_skewness": 1.507012864,
+ "max_aspect": 420.7400552,
+ "sets": {
+  "lowVolRatioFaces": {
+   "n": 4,
+   "radius_mm": [
+    27.0,
+    27.0,
+    27.0
+   ],
+   "angle_deg": [
+    223.8,
+    270.0,
+    316.2
+   ],
+   "depth_below_coupon_mm": [
+    32.2,
+    32.2,
+    32.2
+   ],
+   "beside_posts": {
+    "post_90": 0,
+    "post_225": 2,
+    "post_315": 2
+   }
+  },
+  "lowWeightFaces": {
+   "n": 6,
+   "radius_mm": [
+    27.0,
+    27.0,
+    27.0
+   ],
+   "angle_deg": [
+    223.8,
+    270.0,
+    316.2
+   ],
+   "depth_below_coupon_mm": [
+    32.2,
+    32.2,
+    32.2
+   ],
+   "beside_posts": {
+    "post_90": 0,
+    "post_225": 3,
+    "post_315": 3
+   }
+  },
+  "nonOrthoFaces": {
+   "n": 6,
+   "radius_mm": [
+    11.5,
+    27.0,
+    112.4
+   ],
+   "angle_deg": [
+    165.8,
+    219.6,
+    358.5
+   ],
+   "depth_below_coupon_mm": [
+    -12.4,
+    1.6,
+    32.2
+   ],
+   "beside_posts": {
+    "post_90": 0,
+    "post_225": 1,
+    "post_315": 1
+   }
+  },
+  "twoInternalFacesCells": {
+   "n": 1020,
+   "radius_mm": [
+    2.0,
+    25.3,
+    236.2
+   ],
+   "angle_deg": [
+    0.7,
+    180.9,
+    359.6
+   ],
+   "depth_below_coupon_mm": [
+    -239.3,
+    -6.3,
+    91.8
+   ],
+   "beside_posts": {
+    "post_90": 21,
+    "post_225": 39,
+    "post_315": 38
+   }
+  },
+  "underdeterminedCells": {
+   "n": 1038
+  }
+ }
+}

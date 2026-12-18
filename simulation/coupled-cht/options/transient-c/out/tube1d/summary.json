@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "model": "Option C, the whole tube over time: PR 87's 1D tube model (options/c_gas1d.py: one quartz wall node and one gas node",
+  "dx_mm": 5.0,
+  "dt_s": "20 s in the ramp and the first 10 to 20 min, then 60 s",
+  "tau_cool_s": 2700.0,
+  "ramp_C_per_min": 20.0,
+  "fkm_limit_C": 204.0,
+  "note": "the couplings' own steel, clamp and O-ring are not modeled: the tube's end ring is their upper bound"
+ },
+ "points": {
+  "center": {
+   "point": "center",
+   "setting": {
+    "Q_sccm": 1500.0,
+    "Tf_C": 750.0,
+    "Tp_C": null
+   },
+   "ramp_min": 36.4,
+   "steady_C": {
+    "inlet_coupling": 22.136053873183755,
+    "outlet_coupling": 29.161717369035728,
+    "x_m250": 73.18085557554065,
+    "coupon_x0": 745.8816761124382,
+    "x_p250": 107.89943777660164
+   },
+   "heatup_max_C": {
+    "inlet_coupling": 22.111456563794775,
+    "outlet_coupling": 27.512147640034414,
+    "x_m250": 69.91005714938052,
+    "coupon_x0": 745.8792822982173,
+    "x_p250": 105.25366269403924
+   },
+   "time_outlet_coupling_within_2K_of_steady_min": 45.0,
+   "time_inlet_coupling_within_2K_of_steady_min": 1.0,
+   "time_x0_within_2K_of_steady_min": 38.0,
+   "cool_time_x0_below_100C_min": 106.0,
+   "cool_time_x0_below_300C_min": 46.0,
+   "tau_cool_min": 45.0
+  },
+  "low": {
+   "point": "low",
+   "setting": {
+    "Q_sccm": 1000.0,
+    "Tf_C": 750.0,
+    "Tp_C": 650.0
+   },
+   "ramp_min": 36.4,
+   "steady_C": {
+    "inlet_coupling": 32.18487839086441,
+    "outlet_coupling": 27.16002081503558,
+    "x_m250": 146.49519601448372,
+    "coupon_x0": 746.0399278014655,
+    "x_p250": 98.77250276677034
+   },
+   "heatup_max_C": {
+    "inlet_coupling": 30.691654395004775,
+    "outlet_coupling": 25.747101055621386,
+    "x_m250": 143.70970747382995,
+    "coupon_x0": 746.0376132674454,
+    "x_p250": 95.7217390682037
+   },
+   "time_outlet_coupling_within_2K_of_steady_min": 42.0,
+   "time_inlet_coupling_within_2K_of_steady_min": 44.0,
+   "time_x0_within_2K_of_steady_min": 38.0,
+   "cool_time_x0_below_100C_min": 106.0,
+   "cool_time_x0_below_300C_min": 46.0,
+   "tau_cool_min": 45.0
+  },
+  "high725": {
+   "point": "high725",
+   "setting": {
+    "Q_sccm": 1700.0,
+    "Tf_C": 725.0,
+    "Tp_C": null
+   },
+   "ramp_min": 35.1,
+   "steady_C": {
+    "inlet_coupling": 22.120246743015457,
+    "outlet_coupling": 29.833525464897832,
+    "x_m250": 68.77941463673511,
+    "coupon_x0": 720.925275696867,
+    "x_p250": 107.27131462846705
+   },
+   "heatup_max_C": {
+    "inlet_coupling": 22.09912891693091,
+    "outlet_coupling": 28.16418458948391,
+    "x_m250": 65.70408192802483,
+    "coupon_x0": 720.9224060217035,
+    "x_p250": 104.75794595998855
+   },
+   "time_outlet_coupling_within_2K_of_steady_min": 44.0,
+   "time_inlet_coupling_within_2K_of_steady_min": 1.0,
+   "time_x0_within_2K_of_steady_min": 37.0,
+   "cool_time_x0_below_100C_min": 104.0,
+   "cool_time_x0_below_300C_min": 44.0,
+   "tau_cool_min": 45.0
+  },
+  "high775": {
+   "point": "high775",
+   "setting": {
+    "Q_sccm": 1700.0,
+    "Tf_C": 775.0,
+    "Tp_C": null
+   },
+   "ramp_min": 37.7,
+   "steady_C": {
+    "inlet_coupling": 22.145189474142057,
+    "outlet_coupling": 30.68979751893005,
+    "x_m250": 76.37293237023465,
+    "coupon_x0": 770.7120790391328,
+    "x_p250": 115.91369319524534
+   },
+   "heatup_max_C": {
+    "inlet_coupling": 22.119893438151053,
+    "outlet_coupling": 28.935395564502585,
+    "x_m250": 73.07221702609735,
+    "coupon_x0": 770.7097190992478,
+    "x_p250": 113.40963000344334
+   },
+   "time_outlet_coupling_within_2K_of_steady_min": 46.0,
+   "time_inlet_coupling_within_2K_of_steady_min": 1.0,
+   "time_x0_within_2K_of_steady_min": 39.0,
+   "cool_time_x0_below_100C_min": 108.0,
+   "cool_time_x0_below_300C_min": 47.0,
+   "tau_cool_min": 45.0
+  }
+ }
+}

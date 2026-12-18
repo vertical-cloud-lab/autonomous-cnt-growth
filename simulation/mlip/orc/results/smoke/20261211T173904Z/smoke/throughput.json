@@ -1,0 +1,57 @@
+{
+ "lammps_deepcnt22": {
+  "1": {
+   "copies": 1,
+   "steps_per_s_each": [
+    1112.757
+   ],
+   "steps_per_s_total": 1112.757
+  },
+  "2": {
+   "copies": 2,
+   "steps_per_s_each": [
+    173.88,
+    173.88
+   ],
+   "steps_per_s_total": 347.76
+  },
+  "4": {
+   "copies": 4,
+   "steps_per_s_each": [
+    82.814,
+    82.827,
+    82.815,
+    84.162
+   ],
+   "steps_per_s_total": 332.618
+  },
+  "8": {
+   "copies": 8,
+   "steps_per_s_each": [
+    40.34,
+    40.355,
+    40.361,
+    40.347,
+    40.343,
+    40.348,
+    40.35,
+    40.343
+   ],
+   "steps_per_s_total": 322.78700000000003
+  }
+ },
+ "gas_models": {
+  "grace-2l-omat": {
+   "s_per_step": 0.030536137129131117,
+   "s_per_step_last_block": 0.013015788300593096,
+   "atoms": 275,
+   "atom_steps_per_s": 21128.18629567515
+  },
+  "orb-v3-c-inf-mpa": {
+   "s_per_step": 0.07120696285314727,
+   "s_per_step_last_block": 0.015566517535905192,
+   "atoms": 275,
+   "atom_steps_per_s": 17666.122134619673
+  }
+ }
+}

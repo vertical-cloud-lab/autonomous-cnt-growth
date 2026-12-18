@@ -1,0 +1,39 @@
+[
+ {
+  "check": "first sway mode (Hz)",
+  "hand": "3.62 to 4.03",
+  "fe": "3.96",
+  "agree": true,
+  "detail": {
+   "in-plane joints only": {
+    "k_eff": 2934.7615602674196,
+    "K_N_per_m": 80986.53427026935,
+    "f_hz": 3.6239912442939612
+   },
+   "plus X-rail joints out of plane (1.33 per leg end)": {
+    "k_eff": 3857.185272878377,
+    "K_N_per_m": 99944.81635858376,
+    "f_hz": 4.025880409111542
+   }
+  },
+  "m_eff_kg": 156.19919740664724
+ },
+ {
+  "check": "pump bounce on its feet (Hz)",
+  "hand": "27.1 (feet in series with the shelf plate; 46.2 on a rigid shelf)",
+  "fe": "27.6",
+  "agree": true
+ },
+ {
+  "check": "camera post rocking (Hz)",
+  "hand": "21.8",
+  "fe": "22.6",
+  "agree": true
+ },
+ {
+  "check": "deck under 600 lb (mm)",
+  "hand": "0.71 (simple span; continuity over the middle legs lowers it)",
+  "fe": "0.43",
+  "agree": true
+ }
+]

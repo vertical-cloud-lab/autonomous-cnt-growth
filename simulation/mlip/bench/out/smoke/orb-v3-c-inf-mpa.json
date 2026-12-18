@@ -1,0 +1,11 @@
+{
+ "model": "orb-v3-c-inf-mpa",
+ "desc": "ORB v3 conservative, inf neighbors, MPtrj + Alex",
+ "load_s": 3.4,
+ "fe54_s": 0.574,
+ "fe54_step_s": 0.58,
+ "e_fe_bcc_per_atom": -8.435373156159013,
+ "fmax_fe_bcc": 3.5460107028484344e-07,
+ "e_c2h4": -31.9776668548584,
+ "ok": true
+}

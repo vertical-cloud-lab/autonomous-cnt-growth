@@ -1,0 +1,59 @@
+{
+ "title": "At the center, 100 ppm of water grows 922 µm in the 10-minute step, against 407 µm dry",
+ "tag": "SIMULATED  |  catalyst model fitted on 7 in-situ datasets",
+ "size": "full",
+ "name": "kinetics_center_run",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/out/examples_curves.json",
+   "what": "curves"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/out/examples.csv",
+   "what": "summary"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/examples.py",
+   "what": "the series"
+  }
+ ],
+ "numbers": {
+  "H_end_0ppm": 406.6,
+  "H_end_0ppm_p16_p84": [
+   263.0,
+   608.8
+  ],
+  "vmax_0ppm": 49.03,
+  "H_end_50ppm": 848.2,
+  "H_end_50ppm_p16_p84": [
+   656.1,
+   1319.0
+  ],
+  "vmax_50ppm": 102.1,
+  "H_end_100ppm": 921.7,
+  "H_end_100ppm_p16_p84": [
+   698.1,
+   1457.0
+  ],
+  "vmax_100ppm": 110.7,
+  "H_end_200ppm": 941.7,
+  "H_end_200ppm_p16_p84": [
+   710.5,
+   1507.0
+  ],
+  "vmax_200ppm": 112.7,
+  "ymax": 1602.234327582131
+ },
+ "notes": "Option C center (1,500 sccm, recipe A's ratio, 750 C furnace, coupon 737.1 C, preheat off): catalyst.py's stepper on examples.py's series (reduced in Ar/H2 for 8.5 min, coupon heat-up assumed 60 s, CRECK gas at the catalyst from gas-on). BYU's reactor offsets. Bands: 16 to 84 % over 60 draws of the fit's Laplace covariance, for dry and 100 ppm.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "9f1a767",
+ "checks": "pass"
+}

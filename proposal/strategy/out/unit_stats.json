@@ -1,0 +1,340 @@
+{
+ "since": "2022-01-01",
+ "recent_since": "2024-07-01",
+ "request_range_usd": [
+  735097,
+  1074612
+ ],
+ "note": "keyword search for MRI; counts are lower bounds; helium recovery awards excluded; DMR awards counted under MRS (renamed in 2026)",
+ "units": {
+  "CHE": {
+   "name": "Chemistry Section",
+   "directorate": "MPS",
+   "n": 90,
+   "in_range": 9,
+   "development": 5,
+   "recent": 29,
+   "recent_dev": 1,
+   "officers_recent": {
+    "Tanya Whitmer": 18,
+    "Catherine Costello": 11
+   },
+   "latest": "2026-08-11",
+   "median_usd": 397489,
+   "max_usd": 2519046
+  },
+  "MRS": {
+   "name": "Materials Research Section",
+   "directorate": "MPS",
+   "n": 68,
+   "in_range": 15,
+   "development": 8,
+   "recent": 22,
+   "recent_dev": 4,
+   "officers_recent": {
+    "Krystle Wilson": 15,
+    "Beth Masimore": 7
+   },
+   "latest": "2026-08-11",
+   "median_usd": 549877,
+   "max_usd": 3990000
+  },
+  "CMMI": {
+   "name": "Civil, Mechanical, & Manufacturing Innovation",
+   "directorate": "ENG",
+   "n": 61,
+   "in_range": 12,
+   "development": 7,
+   "recent": 31,
+   "recent_dev": 4,
+   "officers_recent": {
+    "Lesley Sneed": 30,
+    "Kiran Solanki": 1
+   },
+   "latest": "2026-08-31",
+   "median_usd": 589262,
+   "max_usd": 3848048
+  },
+  "IIC": {
+   "name": "Infrastructure, Institutes, & Centers",
+   "directorate": "BIO",
+   "n": 58,
+   "in_range": 15,
+   "development": 0,
+   "recent": 40,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Luis Cubano": 28,
+    "Krisztina Varga": 12
+   },
+   "latest": "2026-08-07",
+   "median_usd": 595530,
+   "max_usd": 3982009
+  },
+  "GCP": {
+   "name": "GEO - Core Programs",
+   "directorate": "GEO",
+   "n": 56,
+   "in_range": 19,
+   "development": 5,
+   "recent": 32,
+   "recent_dev": 3,
+   "officers_recent": {
+    "Elisabeth Widom": 9,
+    "Andy Frassetto": 6,
+    "Luciana Astiz": 5,
+    "Kandace Binkley": 4,
+    "Sylvia Edgerton": 3,
+    "Nicholas Anderson": 2,
+    "Shikha Raizada": 1,
+    "Andreas Keiling": 1,
+    "David Wilmouth": 1
+   },
+   "latest": "2026-08-13",
+   "median_usd": 782261,
+   "max_usd": 2836466
+  },
+  "CBET": {
+   "name": "Chemical, Bioengineering, Energy, & Transport Systems",
+   "directorate": "ENG",
+   "n": 36,
+   "in_range": 6,
+   "development": 2,
+   "recent": 18,
+   "recent_dev": 1,
+   "officers_recent": {
+    "Fangyu Cao": 15,
+    "Catherine Walker": 2,
+    "Steve Zehnder": 1
+   },
+   "latest": "2026-08-17",
+   "median_usd": 581289,
+   "max_usd": 4000000
+  },
+  "ECCS": {
+   "name": "Electrical, Communications, & Computing Systems",
+   "directorate": "ENG",
+   "n": 25,
+   "in_range": 9,
+   "development": 3,
+   "recent": 11,
+   "recent_dev": 1,
+   "officers_recent": {
+    "Margaret Kim": 6,
+    "Cassie VanWynen": 2,
+    "Richard Nash": 2,
+    "Eyad Abed": 1
+   },
+   "latest": "2026-04-14",
+   "median_usd": 762500,
+   "max_usd": 1944433
+  },
+  "PHY": {
+   "name": "Physics Section",
+   "directorate": "MPS",
+   "n": 25,
+   "in_range": 5,
+   "development": 7,
+   "recent": 7,
+   "recent_dev": 2,
+   "officers_recent": {
+    "Allena K. Opper": 4,
+    "Pedro Marronetti": 1,
+    "Kathleen McCloud": 1,
+    "Camillo Mariani": 1
+   },
+   "latest": "2026-08-11",
+   "median_usd": 512507,
+   "max_usd": 3932585
+  },
+  "CST": {
+   "name": "Center Scale & Testbeds",
+   "directorate": "CISE",
+   "n": 20,
+   "in_range": 5,
+   "development": 6,
+   "recent": 11,
+   "recent_dev": 4,
+   "officers_recent": {
+    "Deepankar Medhi": 11
+   },
+   "latest": "2026-08-18",
+   "median_usd": 1157498,
+   "max_usd": 3000000
+  },
+  "DBI": {
+   "name": "Division of Biological Infrastructure",
+   "directorate": "BIO",
+   "n": 19,
+   "in_range": 3,
+   "development": 0,
+   "recent": 1,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Krisztina Varga": 1
+   },
+   "latest": "2025-08-07",
+   "median_usd": 548158,
+   "max_usd": 3982009
+  },
+  "CPIS": {
+   "name": "Cyber, Physical, & Intelligent Systems",
+   "directorate": "CISE",
+   "n": 18,
+   "in_range": 7,
+   "development": 2,
+   "recent": 9,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Andrey Kanaev": 9
+   },
+   "latest": "2026-07-29",
+   "median_usd": 909242,
+   "max_usd": 4000000
+  },
+  "AST": {
+   "name": "Astronomical Science Section",
+   "directorate": "MPS",
+   "n": 11,
+   "in_range": 3,
+   "development": 7,
+   "recent": 6,
+   "recent_dev": 4,
+   "officers_recent": {
+    "Matthew Bershady": 4,
+    "Marion Dierickx": 2
+   },
+   "latest": "2026-08-11",
+   "median_usd": 1382028,
+   "max_usd": 2725305
+  },
+  "EAR": {
+   "name": "Division Of Earth Sciences",
+   "directorate": "GEO",
+   "n": 9,
+   "in_range": 2,
+   "development": 0,
+   "recent": 0,
+   "recent_dev": 0,
+   "officers_recent": {},
+   "latest": "2023-08-16",
+   "median_usd": 466700,
+   "max_usd": 999739
+  },
+  "SCP": {
+   "name": "SBE - Core Programs",
+   "directorate": "SBE",
+   "n": 7,
+   "in_range": 2,
+   "development": 0,
+   "recent": 3,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Lee Walker": 3
+   },
+   "latest": "2024-08-20",
+   "median_usd": 413282,
+   "max_usd": 1399302
+  },
+  "CNS": {
+   "name": "Division Of Computer and Network Systems",
+   "directorate": "CISE",
+   "n": 6,
+   "in_range": 1,
+   "development": 0,
+   "recent": 0,
+   "recent_dev": 0,
+   "officers_recent": {},
+   "latest": "2022-08-24",
+   "median_usd": 467500,
+   "max_usd": 1166605
+  },
+  "OAC": {
+   "name": "Office of Advanced Cyberinfrastructure (OAC)",
+   "directorate": "CISE",
+   "n": 5,
+   "in_range": 3,
+   "development": 0,
+   "recent": 0,
+   "recent_dev": 0,
+   "officers_recent": {},
+   "latest": "2023-09-11",
+   "median_usd": 910418,
+   "max_usd": 1136612
+  },
+  "OPP": {
+   "name": "Office of Polar Programs",
+   "directorate": "GEO",
+   "n": 4,
+   "in_range": 1,
+   "development": 2,
+   "recent": 2,
+   "recent_dev": 1,
+   "officers_recent": {
+    "Marion Dierickx": 1,
+    "Frank R. Rack": 1
+   },
+   "latest": "2026-08-11",
+   "median_usd": 829661,
+   "max_usd": 3766123
+  },
+  "OIA": {
+   "name": "Office of Integrative Activities",
+   "directorate": "OD",
+   "n": 3,
+   "in_range": 1,
+   "development": 0,
+   "recent": 3,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Lindsay Martin": 3
+   },
+   "latest": "2026-08-14",
+   "median_usd": 603343,
+   "max_usd": 745287
+  },
+  "BCS": {
+   "name": "Division of Behavioral and Cognitive Sciences",
+   "directorate": "SBE",
+   "n": 2,
+   "in_range": 0,
+   "development": 0,
+   "recent": 1,
+   "recent_dev": 0,
+   "officers_recent": {
+    "John Yellen": 1
+   },
+   "latest": "2024-08-15",
+   "median_usd": 312371,
+   "max_usd": 456742
+  },
+  "OCE": {
+   "name": "Division Of Ocean Sciences",
+   "directorate": "GEO",
+   "n": 2,
+   "in_range": 1,
+   "development": 0,
+   "recent": 0,
+   "recent_dev": 0,
+   "officers_recent": {},
+   "latest": "2022-08-26",
+   "median_usd": 742607,
+   "max_usd": 840647
+  },
+  "EIT": {
+   "name": "Education Innovation & Translation Section",
+   "directorate": "EDU",
+   "n": 1,
+   "in_range": 0,
+   "development": 0,
+   "recent": 1,
+   "recent_dev": 0,
+   "officers_recent": {
+    "Margret Hjalmarson": 1
+   },
+   "latest": "2024-08-13",
+   "median_usd": 77468,
+   "max_usd": 77468
+  }
+ }
+}

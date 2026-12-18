@@ -1,0 +1,39 @@
+{
+ "seconds": 10.4,
+ "fps": 25,
+ "frames": 260,
+ "numbers": {
+  "c2h2_off": 29.366796304798026,
+  "c2h2_on": 576.0841952342761,
+  "t_tube_C": 750.0,
+  "t_in_off_C": 41.85000000000002,
+  "coupon_C": 778.5,
+  "tube_s": 0.881,
+  "feed": {
+   "C2H4": 0.5833333333333334,
+   "H2": 0.41666666666666663
+  },
+  "mechanism": "CRECK C1-C3 HT (run 3), creck.yaml"
+ },
+ "front_reaches_coupon_s": 7.08,
+ "dot_px_per_frame": 5.0,
+ "dot_diameter_px": 16.0,
+ "captions": [
+  {
+   "text": "Furnace off: the gas reaches the catalyst almost as it was fed",
+   "start_s": 0.0,
+   "end_s": 3.2
+  },
+  {
+   "text": "Furnace at 750 \u00b0C: the gas reaches the catalyst partly broken down",
+   "start_s": 3.2,
+   "end_s": 7.72
+  },
+  {
+   "text": "As in a hot-wall furnace, but the coupon keeps its own heater",
+   "start_s": 7.72,
+   "end_s": 10.4
+  }
+ ],
+ "short_captions": []
+}

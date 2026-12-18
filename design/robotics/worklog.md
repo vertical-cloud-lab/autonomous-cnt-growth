@@ -4,6 +4,55 @@ Newest at the top. One entry per session or agent run. This log records work and
 approvals are quoted in [`decisions.csv`](../../decisions/decisions.csv) once a person gives them. It is kept inside
 `design/robotics/` while other tasks run in parallel, to merge into the shared log later.
 
+## 2026-12-12: Claude, PR 70 ping A resumed: the robot cell's sequences, checks and clips ([Actions run 48961760614](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48961760614))
+
+- **Asked for:** Sterling, PR 70: pick up ping A after the first run's seat limit (decisions DEC-711 and DEC-524 and
+  the cell model were pushed in 2e7f37d and d73d377): plan the four sequences (rack to growth, growth to the
+  at-line indenter, unloading, docking to charge), collision-check every sample against the integrated cell CAD,
+  simulate each in MuJoCo, fix failures, plant faults, render 1920 x 1080 clips with tools named (unlisted
+  uploads), write `checks.md` and the consumables routing table, update the records.
+- **Changed:** `design/robotics/cell/` (plan, exact check, MuJoCo, routes, run, planted faults, report, render);
+  the at-line dock 250 mm farther from the enclosure and the open-floor drive hub at (2300, 2700) (DEC-713); hub
+  transfers and one IK branch per station (DEC-712); IF-17's load shuttle recorded (DEC-714); the exit door swings
+  out (DEC-715); the charger camera at 1.9 m; the MuJoCo model's V-notch grip and pocket walls (as drawn);
+  `docs/interfaces.md` IF-17 and `check_interfaces.py`'s known-open text; `docs/overview.md` item 29; DEC-712 to
+  DEC-715 in `decisions/decisions.csv`. Clips: 11 unlisted uploads (IDs in `design/robotics/cell/README.md`).
+- **Found:** four rounds of failures, each fixed and checked again. (1) Joint moves without hubs swept the hand
+  through the growth enclosure (54 mm deep), the extended load-lock tray, the at-line front and the west bench, and
+  the MiR250 hit the inward-swinging exit door: hub transfers (DEC-712), the tray retracting right after the pick,
+  the door swinging out (DEC-715), the hotel's open lid as an obstacle. (2) The folded upper arm swept through the
+  at-line enclosure's front posts (225 mm), and a flipped-shoulder IK solution stalled the at-line place 383 mm short
+  (MuJoCo dropped the carrier on the floor): one IK branch per station, every straight-line sample checked, the
+  at-line dock 250 mm back (DEC-713). (3) The moved VL-marker sat under the drive to the hotel: the open-floor
+  turning point moved to (2300, 2700) mm. (4) MuJoCo: passive joint damping beyond the drives' force limits (fixed);
+  the charger camera inside the side clearance (raised to 1.9 m); the carrier slipping and turning in the fingers
+  because my stand-in for the V-notch grip was flat pads between end walls (now the V-inserts and notches as drawn,
+  and the pocket walls). Final run at 083a02a: PASS. Exact check of all 41,977 samples (4,403 checked directly,
+  352,341 distance queries, the rest bounded): 0 failing pairs, 0 unresolved intervals, closest approach 2.3 mm
+  (S1 to S3, a finger in the hotel's relief and over the open pod) and 12.8 mm (S4, the base at the charger),
+  against 1.5 mm; keep-outs 22.9 mm from the growth enclosure (limit 20) and 1,723 mm from the gas cabinet (limit
+  500). MuJoCo: carrier slip at most 0.41 mm (limit 0.5), set down within 0.37 mm (limit 1), within 1.76 mm per
+  axis while resting in the pod during drives (pocket clearance 1.5 mm, limit 2.0), base tracking 0.8 mm, torques at
+  most 9 % of the limits. Charging spot: 13 mm gap, lane and 550 mm sides clear, contacts over the strips. Routes 8
+  of 8; farthest walk to an extinguisher 7.0 m (limit 9.1 m). Cycle times: S1 118.9 s, S2 135.9 s, S3 126.5 s,
+  S4 38.0 s (6.0 min of robot time for one sample's four transfers). Planted faults: 7 of 7 caught (no load shuttle: 218 failing pairs; the old 100 mm at-line gap: 28; no hubs: 112; the pod's lid left shut: 114; docking 30 mm deeper: 129; a 2 N grip: 1.2 mm slip; a cart in the charging lane: lane blocked).
+- **Not done:** the balance visits (REQ-708's 15 min per sample is not checked); lids open and close as station
+  events, not arm motions; docking is exact in the plan (POC-702 covers the wrist D405 correction); MuJoCo measures
+  convex hulls and its soft contacts let a resting carrier creep (bounded by the pocket walls); the growth tray's and
+  the seat's locating features are not drawn; IF-17 stays open until the mechanical model adopts the shuttle
+  (DEC-714); IF-01 (carrier format) is open; in the S1 and S2 CAD clips one leader line at the growth station
+  crosses the Hand-E's label. Sterling: add the clips to the playlist (the upload token cannot), and accept or
+  change DEC-712 to DEC-715.
+- **Self-check:** `check_all.py` was stopped at the 60 min background limit (its CAD model checks run one after
+  another; growth's alone took 18 to 25 min), so its steps were run with the same commands in parallel lanes. All
+  pass (trace, BOM roll-up, 7 BOMs, 5 CAD model checks, in-situ assembly, interfaces, vendors, safety calculations,
+  bibliography, 82 control tests, 18 of 19 manifests, memo quotes) except two that predate this work: the growth
+  assembly replay (a 2.5 mm hex key hits the DAQ in step 3; `design/growth/` is unchanged since #62) and
+  `design/integrated/out`'s manifest (stale since `cad/library` changed in #57 and #62 and the BOM in d73d377;
+  regenerating it is the integrated animation's 30 min run). The interface check failed on a false IF-02 pass from
+  this ping's own camera line R16, fixed in 4c4c522.
+- **Time:** agent about 3 h of wall-clock (10:11 to about 14:00 UTC); person 0 h.
+
 ## 2026-12-11: Claude, integration pass on PR 40 (robotics and safety worker), hand-offs R1 to R3
 
 - **Asked for:** the lead of the PR 40 integration pass: apply reconstruction 16's hand-offs (MiR250, MiR Charge

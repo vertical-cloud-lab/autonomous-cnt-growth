@@ -1,0 +1,132 @@
+{
+ "_note": "Clips and stills for v5 from issue 84's child 1, in v4's clips.json form plus where each goes. id: the unlisted YouTube upload (none for stills). file: the file name; path: where it is committed (v4's build_video.py reads repo-committed clips). insert_after: the v4 beat (build_video.py key) the new beat follows, and v4_time its time in the v4 cut. segments: the spans (s) v5 should use, each checked with v4's check_flicker.py (clips-checks.json).",
+ "c_overview": {
+  "id": null,
+  "file": "c_overview.png",
+  "path": "design/growth/options/cad/img/c_overview.png",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "RENDER",
+  "still": true,
+  "insert_after": "rc_leak",
+  "v4_time": "2:51.15",
+  "what": "Option C, the whole module: preheat and growth furnaces on one quartz tube, camera and backlight at the growth furnace's slots, load lock, transfer arms and the robot's hand-off shelf"
+ },
+ "c_loading": {
+  "id": "DitwPIJWCU8",
+  "file": "c_loading.mp4",
+  "path": "design/growth/options/cad/clips/c_loading.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "RENDER",
+  "insert_after": "rc_leak",
+  "v4_time": "2:51.15",
+  "segments": [
+   [
+    0.0,
+    12.375
+   ]
+  ],
+  "what": "the robot's carrier lands on the sled at the shelf, the y arm draws the sled into the load lock, the x arm pushes it through the inner gate valve into the growth furnace's center; every frame's motion replayed against the fixed parts first (cad/out/anim_c_loading_check.md)"
+ },
+ "b_reveal": {
+  "id": "8tLmiH2GeTw",
+  "file": "b_reveal.mp4",
+  "path": "design/growth/options/cad/clips/b_reveal.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "RENDER",
+  "insert_after": "rc_leak",
+  "v4_time": "2:51.15",
+  "segments": [
+   [
+    0.0,
+    6.208
+   ]
+  ],
+  "what": "option B: a cut plane removes the near half of today's cross to show the second HeatWave heater 8 mm above the coupon"
+ },
+ "heatflow_coupons": {
+  "id": "5A6dLe-ByV8",
+  "file": "heatflow_results.mp4",
+  "path": "design/growth/options/cad/clips/heatflow_results.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "SIMULATED",
+  "insert_after": "coupon_sizes",
+  "v4_time": "6:15.31 to 6:33.63",
+  "segments": [
+   [
+    0.0,
+    6.5
+   ]
+  ],
+  "what": "the 15 mm coupon's temperature in A, B and C: 12.1, 33.6 and 1.9 K across it"
+ },
+ "heatflow_gas": {
+  "id": "5A6dLe-ByV8",
+  "file": "heatflow_results.mp4",
+  "path": "design/growth/options/cad/clips/heatflow_results.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "SIMULATED",
+  "insert_after": "chem_preheat",
+  "v4_time": "7:17.51 to 7:30.83",
+  "segments": [
+   [
+    7.0,
+    13.0
+   ]
+  ],
+  "what": "option C's gas history: 4.2 s in the 750 C preheater against 0.88 s today; acetylene at the catalyst at each preheat"
+ },
+ "heatflow_windows": {
+  "id": "5A6dLe-ByV8",
+  "file": "heatflow_results.mp4",
+  "path": "design/growth/options/cad/clips/heatflow_results.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "SIMULATED",
+  "insert_after": "viewport_stress",
+  "v4_time": "6:56.99 to 7:08.91",
+  "segments": [
+   [
+    13.5,
+    20.0
+   ]
+  ],
+  "what": "option C's window flat at the slot, 615 to 747 C, peaks at 2.9 MPa; A's and B's viewports 7.9 and 14.8 MPa"
+ },
+ "c_imaging": {
+  "id": "QZWUZAPzYOc",
+  "file": "c_imaging.mp4",
+  "path": "design/growth/options/cad/clips/c_imaging.mp4",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "RENDER",
+  "insert_after": "c5",
+  "v4_time": "8:05.94 to 8:14.51",
+  "segments": [
+   [
+    0.0,
+    6.208
+   ]
+  ],
+  "what": "option C's growth furnace cut away to the coupon's plane: the camera looks across the growth zone through two slots and the square section's flat quartz walls, with the backlight opposite"
+ },
+ "cycle_time": {
+  "id": null,
+  "file": "cycle_time.png",
+  "path": "design/growth/options/img/cycle_time.png",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "SIMULATED",
+  "still": true,
+  "insert_after": "c7",
+  "v4_time": "8:50.11 to 9:04.61",
+  "what": "run time, place to pick at 60 C: A 65 min, B 69 to 77, C 32 to 53 (agent estimates, cycle-time.md)"
+ },
+ "q12_cold_wall": {
+  "id": null,
+  "file": "q12_cold_wall.png",
+  "path": "design/growth/options/img/q12_cold_wall.png",
+  "run": "issue 84 child 1 (claude/hot-vs-cold-wall), reactor options",
+  "tag": "CARD",
+  "still": true,
+  "insert_after": "q11",
+  "v4_time": "18:01.35 to 18:08.72",
+  "what": "question 12, for Rob: what heated the sample in his group's cold-wall reactors (below only or both sides, preheated gas or not), what went wrong, and how the sample's temperature was measured"
+ }
+}

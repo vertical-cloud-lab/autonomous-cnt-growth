@@ -1,0 +1,162 @@
+# In-situ Raman for option C (issue 84): every number used by placement.py, heating.py, heating_line.py, snr.py,
+# laser_safety.py, value.py and figures.py. Agent-proposed unless a source is named; sources are in README.md
+# ("Sources") and literature/. Units: lengths in mm unless named, temperatures in C, powers in mW.
+
+forest:
+  T_C: [725.0, 750.0, 775.0]       # growth furnace set points of PR 89's window
+  coupon_offset_K: 13.6            # PR 92's proposed section at 750 C, 1,500 sccm: coupon 736.4 C (tube-section README)
+  emissivity: 0.98                 # VACNT forests absorb 98 to 99 % in the visible (Mizuno et al. 2009, PNAS 106, 6044)
+  absorptance: 0.98
+  # G band photons per incident photon per steradian from an optically thick forest at 532 nm, room temperature: low,
+  # mid, high. beta = sigma_G / (sigma_abs,532 + sigma_abs,580) per carbon atom (literature/constants.md, item 4):
+  # low = nanographite (Cancado et al. 2007); mid = graphene's absolute G efficiency (Klar et al. 2013, scaled to
+  # 2.33 eV) over an absorption between free graphene's and graphite's (3.44e5 cm-1 at 532 nm, Djurisic and Li 1999),
+  # 1.3e-11 to 2.6e-11; high = graphite (Wada and Solin 1981) and soot at 532 nm (Le et al. 2017). A forest that absorbs
+  # less per atom than graphite (light polarized along the tubes) could sit 2 to 4 times higher.
+  beta_g532_per_sr: [3.0e-12, 2.0e-11, 1.5e-10]
+  raman_intensity_at_T: 0.7        # band area near 735 C relative to room temperature, before the Bose factor (assumed;
+                                   # no source gives it, 0.5 to 1.0; measure it in the first heated blank run)
+
+heating:
+  # (k_ax along the tubes, k_tr across them), W/m/K, for a MWCNT forest near 1000 K in H2/C2H4 at 1 atm
+  # (literature/constants.md, item 7): low = 1 to 3 vol % as-grown forest (Ivanov et al. 2006 scaled); mid = Ivanov's
+  # as-grown arrays plus 0.01 to 0.03 from H2 in the pores; high = annealed-quality forests (Ivanov, Yang et al. 2002)
+  conductivity_cases:
+    low: [1.0, 0.04]
+    mid: [3.0, 0.10]
+    high: [10.0, 0.30]
+  spot_radius_um: [50, 100, 150, 250, 400]   # 1/e intensity radius of a Gaussian spot
+  side_height_mm: 0.30             # round spot on the side wall: center above the coupon top
+  top_forest_height_mm: 1.0        # top view: forest height (the coupon is this far below the spot)
+  limits_K: [10, 20]               # proposed: the Raman-weighted spot no more than this above the forest around it
+  limit_used_K: 20
+  absorptance: 0.98
+
+line_focus:                        # side view: a thin line along the forest's face, close to the coupon
+  length_mm: [1.0, 2.0, 3.0]       # along the face (across the tubes); the face is 13 mm wide (catalyst square)
+  half_width_um: [20, 30, 50]      # 1/e half-width up the forest
+  height_factor: 2.5               # line center this many half-widths above the coupon top (1e-3 of the light below)
+
+placements_common:
+  line_w_um: 30                    # the proposed line's 1/e half-width: its center 75 um above the coupon
+  line_mm: 2.0
+  optic_1in_clear_mm: 22.0         # 1 in. achromat, clear aperture (Thorlabs AC254 series: 90 % of 25.4 mm)
+  optic_2in_clear_mm: 45.0         # 2 in. achromat (AC508 series)
+  side_optic_distance_mm: 190.0    # forest face to the objective: 165 mm to the dichroic at y = -171.5, then 25 mm
+  top_distance_mm: 160.0           # forest top to a lens just outside the lid (lid insulation about 100 mm, agent est.)
+
+bands:                             # MWCNT forest at 532 nm; temperature and laser-energy coefficients (literature/)
+  _note: "positions cm-1; widths FWHM cm-1; areas relative to G at 532 nm; area_lambda_exp: I(D)/I(G) ~ lambda^4"
+  D:  {pos_cm1_rt: 1345.0, dpos_dT: -0.018, dpos_dEL: 50.0, fwhm_rt: 45.0, dfwhm_dT: 0.020, area_rel_g_532: 1.0, area_lambda_exp: 4.0}
+  G:  {pos_cm1_rt: 1582.0, dpos_dT: -0.025, fwhm_rt: 30.0, dfwhm_dT: 0.005, area_rel_g_532: 1.0,
+       dpos_dT_local_735: [-0.024, -0.030, -0.035]}   # thermometer slope at 735 C (Chiashi 2008 fit; Rosenburg 2018)
+  2D: {pos_cm1_rt: 2690.0, dpos_dT: -0.040, dpos_dEL: 100.0, fwhm_rt: 70.0, dfwhm_dT: 0.030, area_rel_g_532: 0.6, area_lambda_exp: 4.0}
+
+laser:
+  power_mW: 100.0                  # C22a respecified: the 100 mW model (the BOM's alternative, WP-532-SOL-100) ...
+  sm_fiber_coupling: 0.60          # ... into a single-mode fiber (core <= 25 um also works): a 105 um core cannot make
+                                   # the 60 um line at 190 mm (etendue 0.023 mm rad against 0.0026; README)
+  compare_nm: [457, 532, 633, 785]
+
+system:                            # transmissions (agent estimates unless noted)
+  window_T: 0.93                   # 3 mm fused quartz flat, two uncoated faces (Fresnel 3.5 % each)
+  slot_cover_T: 0.93               # 1 mm fused silica cover on the furnace shell (PR 87), uncoated
+  dichroic_T: 0.95                 # short-pass dichroic (DMSP505R) in reflection at 532 to 650 nm
+  head_T: 0.75                     # laser-line, dichroic and long-pass filters, achromats, cylindrical lens
+  fiber_slit_T: [0.25, 0.35, 0.45] # line imaged on a 1 x 19 linear bundle, bundle to a 25 um slit (low, mid, high)
+  spectrometer_T: 0.55             # grating and mirrors, f/1.3
+
+window_background:                 # the silica the laser passes on its way in, seen out of focus by the collection
+  flat_thickness_mm: 3.0
+  flat_distance_mm: 13.0           # forest face (|y| = 6.5) to the flat's inner face (|y| = 19.5)
+  cover_thickness_mm: 1.0
+  cover_distance_mm: 128.5         # to the slot cover on the shell (|y| = 135)
+  # Silica's spontaneous Raman under D and G (1300 to 1650 cm-1), photons per incident photon per sr per cm-1 per mm
+  # of glass, and its fluorescence there (synthetic fused silica, Corning 7980 or Suprasil; natural GE 214 is up to
+  # 30 times higher). Literature check in literature/constants.md; the result is insensitive (README).
+  raman_density_per_mm_sr_cm1: [2.0e-14, 1.0e-13, 5.0e-13]
+  fluor_density_per_mm_sr_cm1: [1.0e-14, 1.0e-13, 3.0e-12]
+
+gas_raman:                         # ethylene in the gas between the flat and the forest (58 % C2H4, 1 atm)
+  x_c2h4: 0.58
+  sigma_nu2_cm2_sr: 8.0e-31        # C=C stretch near 1623 cm-1 at 532 nm: no source found (literature/constants.md, item 9)
+  sigma_nu3_cm2_sr: 1.0e-30        # CH2 scissor near 1342 cm-1: about 2.8 times N2 (Singh and Muller 2023, approximate)
+
+detector:                          # WP-532X-F13-C-IC: TEC -15 C, 270-4250 cm-1, 11 cm-1 with a 25 um slit (maker's page);
+  range_cm1: [270, 4250]           # the detector itself is not published: assumed back-thinned CCD, 1024 columns
+  pixels: 1024
+  resolution_cm1: 11.0
+  read_noise_e: 15.0
+  dark_e_s_per_column: 50.0
+  column_full_well_e: 300000       # binned column (horizontal register), assumed; frames keep the hottest column at half
+  frame_s: 2.0                     # longest sub-exposure; summed frames (cosmic rays, glow saturation)
+  shortpass_nm: 650                # short-pass filter in the collection path: keeps the red glow off the detector
+  qe_curve: [[450, 0.55], [500, 0.75], [550, 0.85], [600, 0.88], [700, 0.80], [800, 0.55], [900, 0.25], [1000, 0.06]]
+
+fouling:                           # transient-c (PR 93) deposition/NOTES.md: each flat gains 0.64 (low), 2.0 (mid) and
+  nm_per_run: [0.64, 2.02, 6.39]   # 6.4 (high) nm per run at the center point; bake when the backlight through both
+  bake_trigger_backlight: 0.5      # flats falls to half (DEC-343); the film's index as transient-c's two bounds:
+  films:                           # soot-like (Bond and Bergstrom 2006) and graphite-like (Djurisic and Li 1999)
+    soot-like: [1.95, 0.79]
+    graphite-like: [2.62, 1.32]
+  backlight_nm: 460.0
+  n_quartz: 1.46
+  window_inner_C: 665.0            # the flats' inner faces over the slot (transient-c, 750 C furnace)
+
+atline:                            # the at-line station: the same spectrometer and laser, C22b's probe, room temperature
+  T_C: 22.0
+  na: 0.20                         # ORP-LWD-47 barrel: NA 0.20, working distance 47 mm (C22b)
+  spot_a_um: 100
+  power_mW: 10.0                   # forest in air: kept low so the spot stays well below oxidation (README)
+  probe_T: 0.60                    # probe's filters and lenses
+  fiber_T: 0.55                    # 600 um collection fiber into the spectrometer's slit (C22's SMA input)
+  points_side_scan: 50             # 1 mm of side wall in 20 um steps
+  move_s: 0.5
+
+placements:                        # spot shapes; the apertures come from out/placement.json (placement.py)
+  backlight_side_1in:
+    label: "backlight-side flat, 1 in. optics behind a dichroic, line 75 um above the coupon (proposed)"
+    spot: line
+    line_mm: 2.0
+    line_w_um: 30
+    bg_area_factor: 2.0            # collected strip about twice the line's width (the bundle's fibers vs the line)
+    spot_in_field: 0.85
+    heating_view: side
+    windows: 1
+  backlight_side_2in:
+    label: "backlight-side flat, 2 in. optics"
+    spot: line
+    line_mm: 2.0
+    line_w_um: 30
+    bg_area_factor: 2.0
+    spot_in_field: 0.85
+    heating_view: side
+    windows: 1
+  side_round_probe:
+    label: "side flat, round spot (C22b's probe with a long barrel)"
+    aperture_from: backlight_side_1in
+    spot: round
+    spot_a_um: 150
+    bg_area_factor: 30.0           # 600 um collection fiber imaged at 3.7x: a 2.2 mm field around a 0.4 mm spot
+    spot_in_field: 0.95
+    heating_view: side
+    windows: 1
+  top_third_window:
+    label: "third window and slot on top, round spot on the forest's top"
+    spot: round
+    spot_a_um: 250
+    bg_area_factor: 2.0
+    spot_in_field: 0.85
+    heating_view: top
+    windows: 1
+  end_on:
+    label: "end-on from an inlet viewport, line on the forest's upstream face"
+    spot: line
+    line_mm: 2.0
+    line_w_um: 30
+    bg_area_factor: 2.0
+    spot_in_field: 0.85
+    heating_view: side
+    windows: 0
+
+recommended_placement: backlight_side_1in

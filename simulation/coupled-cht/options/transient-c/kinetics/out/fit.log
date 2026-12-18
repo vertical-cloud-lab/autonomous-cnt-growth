@@ -1,0 +1,40 @@
+46 conditions, 278 observations, 27 parameters
+start: cost 319.10, nfev 32, status 3, 53 s
+start: cost 319.08, nfev 31, status 2, 106 s
+   dataset  conditions  observations        fitted  rms_log  bias_log  rms_factor
+meshot2008           4            48             H 0.182750 -0.085207    1.200514
+bedewy2009           1            12             H 0.065076 -0.043822    1.067240
+meshot2009          26            73 Hterm+tc+vmax 0.715064  0.063954    2.044318
+ plata2009           5            53       H+Hterm 0.273378 -0.022322    1.314397
+  hart2006           5            60             H 0.287987 -0.010389    1.333740
+    li2016           4            28      H+Havg20 0.140261  0.009628    1.150574
+       byu           1             4             H 0.099933  0.006362    1.105097
+s2 2.43 at bound []
+v_ref     9.081  (68 %: 6.751 to 12.21); prior 40.0
+E_v       1.411  (68 %: 1.302 to 1.52); prior 1.5
+J_sat     549  (68 %: 266.1 to 1132); prior 300.0
+b_C2H2    29.08  (68 %: 24.51 to 34.5); prior 30.0
+b_act     1.896  (68 %: 0.2313 to 15.55); prior 30.0
+tau_inc0  2.213  (68 %: 1.431 to 3.422); prior 0.3
+k_cl      0.08169  (68 %: 0.03078 to 0.2168); prior 0.1
+nu_J      1.434  (68 %: 1.289 to 1.579); prior 1.0
+E_cl      -0.05343  (68 %: -0.2704 to 0.1635); prior 1.0
+k_tar     0.006643  (68 %: 0.000308 to 0.1433); prior 0.5
+eps_H2    1.467  (68 %: 0.3292 to 6.533); prior 1.0
+eps_w     0.06263  (68 %: 0.007143 to 0.5491); prior 0.3
+w_amp     1.281  (68 %: 0.7672 to 2.139); prior 1.6
+w_half    27.19  (68 %: 15.27 to 48.41); prior 20.0
+sig_m     1.482  (68 %: 1.089 to 2.017); prior 0.8
+R_v       5.73  (68 %: 2.699 to 12.17); prior 2.0
+f_c       0.1221  (68 %: 0.06927 to 0.2152); prior 0.12
+k_n       0.01499  (68 %: 0.0069 to 0.03256); prior 0.02
+t0_li     0.8607  (68 %: 0.4883 to 1.233); prior 1.0
+lv_plata  2.473  (68 %: 2.319 to 2.628); prior 0.0
+lt_plata  -1.676  (68 %: -1.913 to -1.439); prior 0.0
+lv_hart   0.07818  (68 %: -0.03765 to 0.194); prior 0.0
+lt_hart   0.3473  (68 %: -0.04928 to 0.7439); prior 0.0
+lv_li     0.7708  (68 %: 0.5543 to 0.9874); prior 0.0
+lt_li     -1.254  (68 %: -1.735 to -0.7733); prior 0.0
+lv_byu    0.2952  (68 %: -0.174 to 0.7644); prior 0.0
+lt_byu    -0.006519  (68 %: -0.7147 to 0.7017); prior 0.0
+106 s

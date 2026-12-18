@@ -1,0 +1,15 @@
+{
+ "set": "C",
+ "tag": "C_R7.5_T1073_s2",
+ "T": 1073,
+ "seed": 2,
+ "radius": 7.5,
+ "box": 40.0,
+ "n_c2h4": 46,
+ "n_h2": 33,
+ "ps": 60.0,
+ "dt_fs": 0.25,
+ "returncode": 0,
+ "wall_s": 4893.3,
+ "workdir": "/tmp/md_runs/C_R7.5_T1073_s2"
+}

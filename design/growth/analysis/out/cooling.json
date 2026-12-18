@@ -1,0 +1,158 @@
+{
+ "coil_length_m": 3.5584118780080343,
+ "heat_rows": [
+  [
+   "750 C, coupled heat-flow model",
+   164.6
+  ],
+  [
+   "950 C, the model scaled by S5's 750-to-950 ratio",
+   235.03170731707314
+  ],
+  [
+   "750 C, S5 upper bound",
+   413.0
+  ],
+  [
+   "950 C, S5 upper bound",
+   628.5
+  ]
+ ],
+ "s5_ratio_750_950": 1.584010840108401,
+ "hydraulics": {
+  "velocity_m_s": 0.9096296473009605,
+  "Re": 4384.724174070712,
+  "f": 0.03883305098029551,
+  "coil_factor": 1.1602567491262588,
+  "dp_tube_bar": 0.13705486616991833,
+  "dp_fittings_bar": 0.047068960854327206,
+  "dp_hoses_bar": 0.003704671955995351,
+  "dp_total_bar": [
+   0.21782849898024087,
+   0.3278284989802409
+  ],
+  "margin_bar": [
+   0.5521715010197591,
+   0.6621715010197591
+  ]
+ },
+ "water_rise_K": [
+  [
+   "750 C, coupled heat-flow model",
+   164.6,
+   2.3662820619718636
+  ],
+  [
+   "950 C, the model scaled by S5's 750-to-950 ratio",
+   235.03170731707314,
+   3.378805060868842
+  ],
+  [
+   "750 C, S5 upper bound",
+   413.0,
+   5.9372690862356
+  ],
+  [
+   "950 C, S5 upper bound",
+   628.5,
+   9.035287217189042
+  ]
+ ],
+ "flow_switch_trip_Lpm": 0.56775,
+ "checks": [
+  [
+   "C2 the pump moves 1 L/min through the circuit with pressure to spare",
+   true,
+   "circuit 0.22 to 0.33 bar at 1 L/min; pump 0.88 bar; margin 0.55 to 0.66 bar"
+  ],
+  [
+   "C3 the chiller covers the design load (950 C, coupled model) with a factor of 1.5",
+   true,
+   "235 W x 1.5 = 353 W against 400 W"
+  ],
+  [
+   "C3 the S5 upper bound at 950 C exceeds the chiller (stated, not hidden)",
+   true,
+   "628 W > 400 W: if POC-302 measures more than 300 W into the water, change to building water or a larger chiller (NRC1200: 1.2 kW)"
+  ]
+ ],
+ "inputs": {
+  "cht_heater_W_750": [
+   120.6,
+   "simulation/coupled-cht/README.md: heater power, run 1 (750 C set point)"
+  ],
+  "inlet_coupling_W": [
+   44.0,
+   "simulation/coupled-cht/README.md, RISK-312: heat into the inlet O-ring coupling"
+  ],
+  "s5_W": [
+   {
+    "650": 290.0,
+    "750": 369.0,
+    "900": 521.0,
+    "1000": 648.0
+   },
+   "design/growth/analysis/out/sizing.md, S5: hand estimate, platen radiation + gas loss (an upper bound: it puts every watt into the walls and none into the gas leaving the cell)"
+  ],
+  "flow_Lpm": [
+   1.0,
+   "agent-proposed; the NRC400's pump gives 1 L/min at 0.88 bar (manual rev 02, section 5)"
+  ],
+  "pump_bar_at_1Lpm": [
+   0.88,
+   "Laird NRC400-T0-00-PC2 user manual rev 02, section 5"
+  ],
+  "pump_bar_max": [
+   0.91,
+   "same: maximum available pressure"
+  ],
+  "tube_id_mm": [
+   4.83,
+   "McMaster 5174K21: 1/4 in. OD x 0.030 in. wall (0.19 in. ID)"
+  ],
+  "coil_bend_mm": [
+   70.05,
+   "groups/water.py: coil diameter on the arms"
+  ],
+  "hose_id_mm": [
+   9.53,
+   "3/8 in. ID PVC hose (G50e), to match the chiller's 3/8 in. couplings"
+  ],
+  "hose_len_m": [
+   4.5,
+   "groups/water.py: the two hoses, 2.25 and 2.23 m, barbs to the chiller on the floor"
+  ],
+  "K_fittings": [
+   {
+    "90 deg bends, R/d = 3 (8)": 2.4,
+    "compression adapters (4)": 2.0,
+    "hose barbs, entry and exit (4)": 4.0,
+    "chiller couplings (2)": 3.0
+   },
+   "loss coefficients for small fittings (Idelchik, Crane TP-410 orders of magnitude; agent-proposed)"
+  ],
+  "switch_bar": [
+   [
+    0.03,
+    0.14
+   ],
+   "piston flow switch at 0.26 gpm: 0.5 to 2 psi (agent-proposed range; confirm on Gems FS-380's pressure-drop chart before ordering)"
+  ],
+  "chiller_W": [
+   400.0,
+   "NRC400: 400 W at a 20 C set point and 20 C ambient (manual rev 02, section 5)"
+  ],
+  "rho": [
+   998.0,
+   "water, 20 C"
+  ],
+  "mu": [
+   0.001,
+   "water, 20 C"
+  ],
+  "cp": [
+   4182.0,
+   "water, 20 C"
+  ]
+ }
+}

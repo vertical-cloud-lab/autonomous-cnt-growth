@@ -1,0 +1,142 @@
+{
+ "script": "crosscheck_opensees.py",
+ "h_mm": 120.0,
+ "n_modes": 12,
+ "penalty_N_per_m": 100000000000.0,
+ "push_N": 150.0,
+ "cases": [
+  {
+   "case": "as designed",
+   "params": {},
+   "nodes": 1691,
+   "beams": 297,
+   "shells": 901,
+   "springs": 295,
+   "links": 334,
+   "f_inhouse_hz": [
+    3.7674,
+    5.5931,
+    7.108,
+    11.1682,
+    17.9586,
+    20.5809,
+    22.6326,
+    24.6383,
+    25.6768,
+    26.5809,
+    27.6542,
+    29.8208
+   ],
+   "f_opensees_hz": [
+    3.7674,
+    5.5914,
+    7.1098,
+    11.1903,
+    17.9591,
+    20.5822,
+    22.6341,
+    24.6536,
+    25.6812,
+    26.8128,
+    27.6957,
+    29.8333
+   ],
+   "rel_diff": [
+    1e-05,
+    -0.00031,
+    0.00025,
+    0.00198,
+    3e-05,
+    7e-05,
+    7e-05,
+    0.00062,
+    0.00017,
+    0.00872,
+    0.0015,
+    0.00042
+   ],
+   "max_abs_rel_diff": 0.00872,
+   "gate_push_uy_mm_inhouse": 2.29068,
+   "gate_push_uy_mm_opensees": 2.29162,
+   "gate_rel_diff": 0.00041,
+   "opensees_eigen_s": 100.2
+  },
+  {
+   "case": "recommended",
+   "params": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_pump_foot": 9376.124181034891,
+    "camera_post": "pedestal"
+   },
+   "nodes": 1808,
+   "beams": 335,
+   "shells": 947,
+   "springs": 327,
+   "links": 368,
+   "f_inhouse_hz": [
+    4.1574,
+    5.2711,
+    9.4766,
+    9.7055,
+    15.0437,
+    15.5959,
+    16.5269,
+    20.9961,
+    22.7922,
+    30.4069,
+    31.8885,
+    33.7303
+   ],
+   "f_opensees_hz": [
+    4.1574,
+    5.2711,
+    9.4766,
+    9.7057,
+    15.0723,
+    15.596,
+    16.5269,
+    21.0076,
+    22.7946,
+    30.4448,
+    31.9533,
+    33.8033
+   ],
+   "rel_diff": [
+    0.0,
+    0.0,
+    0.0,
+    2e-05,
+    0.0019,
+    1e-05,
+    0.0,
+    0.00055,
+    0.00011,
+    0.00125,
+    0.00203,
+    0.00217
+   ],
+   "max_abs_rel_diff": 0.00217,
+   "gate_push_uy_mm_inhouse": 0.15118,
+   "gate_push_uy_mm_opensees": 0.15111,
+   "gate_rel_diff": -0.00046,
+   "opensees_eigen_s": 121.5
+  }
+ ],
+ "run_s": 223.7,
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "openseespy": "3.8.0.0",
+  "scipy": "1.18.1"
+ },
+ "commit_at_run": "2e2eb64",
+ "pass_2pct": true
+}

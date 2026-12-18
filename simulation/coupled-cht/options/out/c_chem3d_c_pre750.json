@@ -1,0 +1,27 @@
+{
+ "case": "c_pre750",
+ "preheat": "750",
+ "method": "1D history to x = -250, then the 3D gas in 5 mm slices to the coupon; plug flow, CRECK",
+ "at_coupon_center_ppm": {
+  "C2H2": 888.64,
+  "CH4": 47712.16,
+  "C2H6": 149610.12,
+  "C3H6": 13958.03,
+  "C6H6": 2974.76
+ },
+ "one_d_at_coupon_center_ppm": {
+  "C2H2": 951.66,
+  "CH4": 47492.1,
+  "C2H6": 147425.34,
+  "C3H6": 13721.02,
+  "C6H6": 2907.08
+ },
+ "growth_zone_time_above_700C_before_coupon_s": {
+  "three_d": 1.51,
+  "one_d": 1.35
+ },
+ "growth_zone_time_to_coupon_s": {
+  "three_d": 7.01,
+  "one_d": 7.52
+ }
+}

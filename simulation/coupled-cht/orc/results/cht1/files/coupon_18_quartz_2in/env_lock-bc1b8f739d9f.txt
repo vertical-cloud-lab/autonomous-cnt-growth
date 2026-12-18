@@ -1,0 +1,27 @@
+# python
+cantera==3.2.0
+embreex==4.4.0.post1
+gmsh==4.13.1
+numpy==2.2.6
+ruamel.yaml==0.19.1
+scipy==1.18.1
+trimesh==5.2.5
+typing_extensions==4.16.0
+# apptainer
+apptainer version 1.4.5
+# image sha256
+ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445
+# image contents
+OpenFOAM v2412
+calculix-ccx	2.21-1
+calculix-precice3	2.20.2-1
+libopenblas0-pthread:amd64	0.3.26+ds-1ubuntu0.1
+libprecice3	3.5.0
+libpreciceAdapterFunctionObject.so
+# modules
+Currently Loaded Modules:
+  1) lmod            3) gocryptfs/2.6.1-sucwtkx
+  2) defaultenv/10   4) apptainer/1.4.5-hehrqcp
+
+ 
+

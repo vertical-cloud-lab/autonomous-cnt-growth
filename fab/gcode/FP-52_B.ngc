@@ -1,0 +1,46 @@
+(Exported by FreeCAD)
+(Post Processor: Path.Post.scripts.linuxcnc_post)
+(Output Time:2026-12-12 22:57:24.118222)
+(begin preamble)
+G17 G54 G40 G49 G80 G90
+G21
+(begin operation: TC1_Job_FP_52_B)
+(machine units: mm/min)
+(TC1_Job_FP_52_B) 
+M5
+M6 T1 
+G43 H1 
+M3 S3000 
+(finish operation: TC1_Job_FP_52_B)
+(begin operation: Face top 6.00 to z 0.00)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(Face top 6.00 to z 0.00) 
+G0 Z11.000 
+G0 X197.379 Y-25.950 
+G0 Z9.000 
+G1 X197.379 Y-25.950 Z4.000 F609.600 
+G1 X197.379 Y-64.050 Z4.000 F1219.200 
+G1 X30.250 Y-64.050 Z4.000 F1219.200 
+G1 X30.250 Y-25.950 Z4.000 F1219.200 
+G1 X197.379 Y-25.950 Z4.000 F1219.200 
+G1 X197.379 Y-25.950 Z2.000 F609.600 
+G1 X197.379 Y-64.050 Z2.000 F1219.200 
+G1 X30.250 Y-64.050 Z2.000 F1219.200 
+G1 X30.250 Y-25.950 Z2.000 F1219.200 
+G1 X197.379 Y-25.950 Z2.000 F1219.200 
+G1 X197.379 Y-25.950 Z0.000 F609.600 
+G1 X197.379 Y-64.050 Z0.000 F1219.200 
+G1 X30.250 Y-64.050 Z0.000 F1219.200 
+G1 X30.250 Y-25.950 Z0.000 F1219.200 
+G1 X197.379 Y-25.950 Z0.000 F1219.200 
+G0 Z11.000 
+G0 Z11.000 
+(finish operation: Face top 6.00 to z 0.00)
+(Coolant Off:Flood)
+M9
+(begin postamble)
+M05
+G17 G54 G90 G80 G40
+M2

@@ -41,6 +41,18 @@ F0 = dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0])
 STUD_ENGAGE = 9.0    # stud thread into the reducer's 9.5 mm blind holes (agent-proposed)
 
 
+def _water():
+    """groups/water.py, loaded by path under the key model.load_group uses, so every caller shares one module."""
+    import importlib.util
+    key = "growth_cad_group_water"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, Path(__file__).resolve().parent / "water.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key]
+
+
 def _neg(v):
     return tuple(-a for a in v)
 
@@ -311,13 +323,13 @@ def _build(p, config: str, stage_joint: bool) -> tuple[dict, dict]:
     info["bolt_protrusion_mm"] = prot
     info["bolt_grip_mm"] = grips
 
-    # water-cooling coil, two turns per arm (unchanged from the concept: wound in place, G50)
-    coil = None
-    rt = 3.175
-    ro = cross.TUBE_OD / 2
-    for a in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)]:
-        for dist in (40.0, 48.0):
-            tor = cq.Solid.makeTorus(ro + rt, rt, cq.Vector(*(dist * x for x in a)), cq.Vector(*a))
-            coil = tor if coil is None else coil.fuse(tor)
-    P["cooling_coil"] = _part(cq.Workplane("XY").newObject([coil.clean()]), "copper", "#c8794a", "G50", 11)
+    # water-cooling coil (G50): one continuous 1/4 in. copper tube from a deck pass-through, two turns on each side
+    # arm, two and a half on the top arm, back down through the deck (v4 note 2:15; groups/water.py routes and checks
+    # it; the concept's ten separate rings were not connected to anything)
+    water = _water()
+    assert abs(water.ARM_R - cross.TUBE_OD / 2) < 1e-6, "water.ARM_R must match the cross's arm tube"
+    coil, coil_info = water.coil_solids()
+    P["cooling_coil"] = _part(cq.Workplane("XY").newObject([cq.Compound.makeCompound(coil)]), "copper", "#c8794a",
+                              "G50", 11)
+    info["coil"] = coil_info
     return P, info

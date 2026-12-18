@@ -1,0 +1,48 @@
+{
+ "title": "The growth cell is the bottleneck: busy 74 % of the year, against 16 % for the indenter",
+ "tag": "SIMULATED, twin facility, proposed case, 16 seeds",
+ "size": "full",
+ "name": "utilization",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "twin/out/throughput/summary.json",
+   "what": "16 seeds per case, 5 years, stub policy (random recipes, indentation on every forest)"
+  },
+  {
+   "commit": "file",
+   "path": "twin/facility.py",
+   "what": "the engine; inputs from operations/ on claude/video-v3"
+  }
+ ],
+ "numbers": {
+  "proposed": {
+   "Growth cell": 73.8,
+   "At-line indenter": 15.5,
+   "UR12e on MiR250": 8.0,
+   "Film metrology": 1.7
+  },
+  "evaporator and SEM": {
+   "In-cell evaporator": 10.8,
+   "Growth cell": 74.5,
+   "At-line indenter": 21.9,
+   "Film metrology": 1.1,
+   "UR12e on MiR250": 15.5,
+   "Benchtop SEM": 10.4
+  },
+  "two cells": {
+   "In-cell evaporator": 20.0,
+   "Growth cell": 66.4,
+   "At-line indenter": 28.8,
+   "Film metrology": 2.1,
+   "UR12e on MiR250": 25.3
+  }
+ },
+ "notes": "Busy time per station over the operating years (ready day to year 5), mean of 16 seeds; the other cases' numbers are in the JSON. The growth cell's busy time is its runs (purge to cool), self-tests, leak tests and planned maintenance; the rest of its year goes to faults, waits for a person or a part, and an empty hotel.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "233874a",
+ "checks": "pass"
+}

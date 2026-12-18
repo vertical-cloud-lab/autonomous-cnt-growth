@@ -1,0 +1,62 @@
+{
+ "what": "byu-vcl's round-6 kernel probe (vertical-cloud-lab/byu-vcl, vertical-lab/twin/gpcheck6.py, probe(), branch claude/twin-round6) run unchanged on this runner under this repo's portable pin (twin/repro.py), against byu-vcl's committed reference (vertical-lab/out/twin6/checks/gpcheck.json, an AMD EPYC 7763 under the same pin) and its emulated Granite Rapids run (gpcheck_sde_gnr.json, Intel SDE -gnr on an EPYC 9V74)",
+ "measured_utc": "2026-12-13T05:28:56Z",
+ "cpu": "Intel(R) Xeon(R) 6975P-C",
+ "reference_cpu": "AMD EPYC 7763 64-Core Processor",
+ "probe_seconds": 16.0,
+ "groups": {
+  "gp_fit": {
+   "here": "69d9348c8ce9c6d47332e50cde0d1cf5631c1127e8654c18439e4dace2ae2985",
+   "amd_7763_reference": "69d9348c8ce9c6d47332e50cde0d1cf5631c1127e8654c18439e4dace2ae2985",
+   "same_as_amd_reference": true,
+   "same_as_emulated_gnr": true
+  },
+  "numpy_blas": {
+   "here": "e4f7b9afd421d4c5c42b61287a8ed93ee521b9db5dc7ff8d752d5ffe866a0e40",
+   "amd_7763_reference": "e4f7b9afd421d4c5c42b61287a8ed93ee521b9db5dc7ff8d752d5ffe866a0e40",
+   "same_as_amd_reference": true,
+   "same_as_emulated_gnr": true
+  },
+  "numpy_math": {
+   "here": "77f46d64266b12cd59842695e3258a9ce4bc230504d548dff5154b6dfe2fd77f",
+   "amd_7763_reference": "77f46d64266b12cd59842695e3258a9ce4bc230504d548dff5154b6dfe2fd77f",
+   "same_as_amd_reference": true,
+   "same_as_emulated_gnr": true
+  },
+  "numpy_reduce": {
+   "here": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
+   "amd_7763_reference": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
+   "same_as_amd_reference": true,
+   "same_as_emulated_gnr": true
+  },
+  "scipy": {
+   "here": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
+   "amd_7763_reference": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
+   "same_as_amd_reference": true,
+   "same_as_emulated_gnr": true
+  },
+  "torch_blas": {
+   "here": "41ade912ed02cd56d1c838047ed31c39e03ca2db6d58ef5229736b1350bb24bf",
+   "amd_7763_reference": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
+   "same_as_amd_reference": false,
+   "same_as_emulated_gnr": false
+  },
+  "torch_math": {
+   "here": "52a2ae205cfc88b95f1640354e2017c0588d0d749a49bf68b44c5596faa6e110",
+   "amd_7763_reference": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378",
+   "same_as_amd_reference": false,
+   "same_as_emulated_gnr": false
+  }
+ },
+ "mkl_settings_tried": {
+  "note": "each on top of the portable pin; torch_blas and torch_math differed from the AMD reference under every one, so no MKL setting tried here makes torch's arithmetic match across vendors",
+  "settings": [
+   "MKL_ENABLE_INSTRUCTIONS unset",
+   "MKL_CBWR=COMPATIBLE,STRICT",
+   "MKL_CBWR=AVX2",
+   "MKL_CBWR=AVX2,STRICT (MKL_ENABLE_INSTRUCTIONS unset)",
+   "MKL_CBWR=SSE4_2",
+   "ATEN_CPU_CAPABILITY=default"
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "title": "Closing or heating the gap lowers the height; today's 280 mm gap costs nothing",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_gap_height",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/gap_growth.csv",
+   "what": "species link, median; bar: each furnace's flat zone 50 mm shorter or longer"
+  }
+ ],
+ "numbers": {
+  "preheat_off_um": 347.0,
+  "2 in. tube at 700 °C | today, 280 mm gap": {
+   "height_um": 319.0,
+   "profile_low": 273.0,
+   "profile_high": 357.0
+  },
+  "2 in. tube at 700 °C | bodies butted": {
+   "height_um": 313.0,
+   "profile_low": 271.0,
+   "profile_high": 358.0
+  },
+  "2 in. tube at 700 °C | 60 mm vestibules": {
+   "height_um": 328.0,
+   "profile_low": 257.0,
+   "profile_high": 356.0
+  },
+  "2 in. tube at 700 °C | gap at 450 °C": {
+   "height_um": 291.0,
+   "profile_low": 252.0,
+   "profile_high": 329.0
+  },
+  "2 in. tube at 700 °C | one two-zone furnace": {
+   "height_um": 273.0,
+   "profile_low": 253.0,
+   "profile_high": 301.0
+  },
+  "2 in. tube at 700 °C | preheat off": {
+   "height_um": 347.0,
+   "profile_low": 330.0,
+   "profile_high": 371.0
+  },
+  "10 mm tube at 900 °C | today, 280 mm gap": {
+   "height_um": 295.0,
+   "profile_low": 209.0,
+   "profile_high": 362.0
+  },
+  "10 mm tube at 900 °C | bodies butted": {
+   "height_um": 294.0,
+   "profile_low": 211.0,
+   "profile_high": 358.0
+  },
+  "10 mm tube at 900 °C | 60 mm vestibules": {
+   "height_um": 307.0,
+   "profile_low": 162.0,
+   "profile_high": 366.0
+  },
+  "10 mm tube at 900 °C | 10 mm through the gap": {
+   "height_um": 302.0,
+   "profile_low": 215.0,
+   "profile_high": 361.0
+  },
+  "10 mm tube at 900 °C | gap at 450 °C": {
+   "height_um": 262.0,
+   "profile_low": 181.0,
+   "profile_high": 339.0
+  },
+  "10 mm tube at 900 °C | one two-zone furnace": {
+   "height_um": 42.0,
+   "profile_low": 23.0,
+   "profile_high": 143.0
+  },
+  "10 mm tube at 900 °C | preheat off": {
+   "height_um": 347.0,
+   "profile_low": 330.0,
+   "profile_high": 371.0
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

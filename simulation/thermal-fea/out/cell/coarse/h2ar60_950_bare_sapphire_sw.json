@@ -1,0 +1,240 @@
+{
+ "case": "h2ar60_950_bare_sapphire_sw",
+ "level": "coarse",
+ "mesh": {
+  "level": "coarse",
+  "seconds": 1.3,
+  "h_hot": 4.0,
+  "h_mid": 5.5,
+  "h_post": 8.0,
+  "h_glass": 6.0,
+  "h_far": 18.0,
+  "grad": 0.35,
+  "setup_s": 2.9
+ },
+ "mesh_hash": "72bb4f7991a2",
+ "nodes": 60271,
+ "view_factors": "vf_72bb4f7991a2_mc2000.vwf",
+ "radiating_faces": 7796,
+ "coil_faces": 201,
+ "inputs": {
+  "gas": "h2ar60",
+  "f_conv": 1.0,
+  "coil": "bare",
+  "soot": false,
+  "T_set_C": 950.0,
+  "part_mat": {
+   "VP_GLASS": "sapphire"
+  },
+  "glass_sw": "glass_sw_h2ar60_950_bare_sapphire_l50.json"
+ },
+ "ccx": {
+  "seconds": 105.7,
+  "log": "/tmp/wt-run1/simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_sapphire_sw.log",
+  "warnings": 0
+ },
+ "result": {
+  "CROSS": {
+   "max": 111.4,
+   "min": 29.0,
+   "mean": 51.6
+  },
+  "VP_FLANGE": {
+   "max": 39.3,
+   "min": 38.7,
+   "mean": 39.0
+  },
+  "VP_GLASS": {
+   "max": 41.8,
+   "min": 40.3,
+   "mean": 40.9
+  },
+  "VP_KOVAR": {
+   "max": 40.5,
+   "min": 39.2,
+   "mean": 39.8
+  },
+  "GV_NIPPLE": {
+   "max": 39.6,
+   "min": 25.4,
+   "mean": 33.9
+  },
+  "GV_ISORING": {
+   "max": 25.4,
+   "min": 25.4,
+   "mean": 25.4
+  },
+  "GV_BODY": {
+   "max": 25.4,
+   "min": 25.3,
+   "mean": 25.4
+  },
+  "GV_GATE": {
+   "max": 25.4,
+   "min": 25.4,
+   "mean": 25.4
+  },
+  "TOP_REDUCER": {
+   "max": 41.8,
+   "min": 40.5,
+   "mean": 41.0
+  },
+  "TOP_NIPPLE": {
+   "max": 41.4,
+   "min": 27.9,
+   "mean": 34.4
+  },
+  "TOP_BLANK": {
+   "max": 28.0,
+   "min": 27.8,
+   "mean": 27.9
+  },
+  "IN_ADAPTER": {
+   "max": 39.7,
+   "min": 32.3,
+   "mean": 36.5
+  },
+  "IN_KFRING": {
+   "max": 32.3,
+   "min": 32.3,
+   "mean": 32.3
+  },
+  "EX_ADAPTER": {
+   "max": 40.7,
+   "min": 33.5,
+   "mean": 37.8
+  },
+  "EX_KFRING": {
+   "max": 33.6,
+   "min": 33.5,
+   "mean": 33.5
+  },
+  "IN_COUPLING": {
+   "max": 32.4,
+   "min": 31.4,
+   "mean": 31.8
+  },
+  "EX_TEE": {
+   "max": 33.6,
+   "min": 26.4,
+   "mean": 29.4
+  },
+  "EX_CAP": {
+   "max": 26.5,
+   "min": 26.4,
+   "mean": 26.4
+  },
+  "QUARTZ_TUBE": {
+   "max": 249.6,
+   "min": 31.5,
+   "mean": 81.8
+  },
+  "TUBE_PLUG": {
+   "max": 31.7,
+   "min": 31.5,
+   "mean": 31.6
+  },
+  "STAGE_FLANGE": {
+   "max": 74.3,
+   "min": 68.3,
+   "mean": 69.7
+  },
+  "CONNECTOR": {
+   "max": 109.9,
+   "min": 70.4,
+   "mean": 90.3
+  },
+  "POSTS": {
+   "max": 269.6,
+   "min": 71.9,
+   "mean": 165.1
+  },
+  "PLATE": {
+   "max": 331.4,
+   "min": 255.0,
+   "mean": 285.6
+  },
+  "CLAMP": {
+   "max": 368.1,
+   "min": 306.0,
+   "mean": 341.0
+  },
+  "SHIELD_UP": {
+   "max": 380.4,
+   "min": 345.5,
+   "mean": 353.7
+  },
+  "STEM": {
+   "max": 838.2,
+   "min": 328.3,
+   "mean": 432.8
+  },
+  "BUTTON": {
+   "max": 950.0,
+   "min": 793.8,
+   "mean": 892.4
+  },
+  "ELEMENT": {
+   "max": 950.0,
+   "min": 950.0,
+   "mean": 950.0
+  },
+  "CARRIER": {
+   "max": 855.4,
+   "min": 331.6,
+   "mean": 616.8
+  },
+  "SI": {
+   "max": 788.5,
+   "min": 714.0,
+   "mean": 776.7
+  },
+  "FOREST": {
+   "max": 785.5,
+   "min": 676.2,
+   "mean": 732.2
+  },
+  "substrate": {
+   "center": 778.6,
+   "forest_area_max": 785.5,
+   "forest_area_min": 764.6,
+   "coupon_min": 717.5,
+   "forest_top_center": 683.7
+  },
+  "glass": {
+   "max": 41.8,
+   "min": 40.3,
+   "mean": 40.9,
+   "center_vac": 41.8,
+   "center_air": 41.7,
+   "rim": 40.5,
+   "dT_max_min": 1.5
+  },
+  "gasket_joint_max": {
+   "EX_ADAPTER": 40.4,
+   "TOP_REDUCER": 41.4,
+   "VP_FLANGE": 39.3,
+   "STAGE_FLANGE": 70.3,
+   "GV_NIPPLE": 39.6,
+   "IN_ADAPTER": 39.1
+  },
+  "seals": {
+   "inlet_kf_ring": 32.3,
+   "exhaust_kf_ring": 33.6,
+   "iso63_ring": 25.4,
+   "gate": 25.4,
+   "tube_oring": 31.5,
+   "feedthrough_flange": 74.3,
+   "connector_peek": 109.9
+  },
+  "energy_W": {
+   "heater": 124.04,
+   "coil": 67.87,
+   "outside_convection": 40.72,
+   "outside_radiation": 12.29,
+   "through_glass": 2.98,
+   "residual": 0.18
+  },
+  "coil_water_rise_K": 0.974
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "segment": "16505482_0",
+ "start_utc": "2026-12-18T05:59:32Z",
+ "start_epoch": 1797573572.218414,
+ "job": "sweepc-post",
+ "campaign": "sweepc1",
+ "slurm": {
+  "job_id": "16505482",
+  "array_job_id": "16505460",
+  "array_task_id": "0",
+  "job_name": "sweepC-post",
+  "partition": "m8",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m8-20-1"
+ },
+ "node": {
+  "node": "m8-20-1",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+  "cores": 24,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+  "gres": "(null)"
+ },
+ "commit": "357af4a6193476b40d90da72217776e742ec1408",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-18T05:59:37Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python ~/cnt_hpc/runs/84-49981721876/C-sweep/redo_post.py orc_Tf700_Q1600_r1.4_d0.60He_w0_poff"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "sweepc1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "8192"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16505482_0.sh",
+  "bytes": 1320,
+  "sha256": "8ebb2cd67b644226eaf5f5f1126ec081f0c9042f23acecc3756221d7007eca78"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/redo_post.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/c_post.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/c_window_stress.py",
+  "~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/run3d.py"
+ ],
+ "end_utc": "2026-12-18T06:00:32Z",
+ "elapsed_s": 60.1,
+ "exit_code": 3,
+ "state": "failed"
+}

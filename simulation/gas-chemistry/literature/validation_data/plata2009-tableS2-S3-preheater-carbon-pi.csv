@@ -1,0 +1,17 @@
+# Plata, Hart, Reddy, Gschwend 2009, Environ. Sci. Technol. 43, 8367-8373, doi:10.1021/es901626p, Supporting
+# Information Section S5, Table S2 (deposits vs preheater temperature, pH2 = 0.8 atm) and Table S3 (deposits vs
+# H2 partial pressure, preheater 920 C). Read on screen in the publisher's embedded figshare viewer through BYU's
+# network (2026-12-11); typed from the printed tables. Units: mg of solid C deposited in the quartz preheater tube
+# per g of C fed. Footnote: "Black, carbonaceous material that was not soluble in dichloromethane/methanol (90:10
+# mixture, at high pressure and temperature) was formed during the thermal pre-treatment of ethylene."
+# SI text: deposits formed in the heated zone, "not deposited significantly outside of the heated zone", none
+# visible in the reactor tube; analyzed by closed-tube combustion and vacuum-line CO2 quantification.
+# 1 mg C per g C fed = 0.1% of the feed carbon.
+table,Tp_C,pH2_atm,deposit_mgC_per_gC_fed,sd
+S2,860,0.8,0.22,0.02
+S2,920,0.8,1.9,0.2
+S2,970,0.8,4.0,0.4
+S2,1040,0.8,2.6,0.3
+S3,920,0.0,3.2,0.3
+S3,920,0.5,3.6,0.4
+S3,920,0.8,1.9,0.2

@@ -1,0 +1,197 @@
+{
+ "title": "Neither link matches Hart's pretreated gas: species links miss the rate gain; the twin's law stops growth too early",
+ "tag": "SIMULATED  |  links on Hart 2006's measured runs (thesis Ch. 7)",
+ "size": "full",
+ "name": "kinetics_link_test",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/out/links_hart.csv",
+   "what": "predictions"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/out/hart_measured.csv",
+   "what": "measured metrics"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/kinetics/links.py",
+   "what": "the test"
+  }
+ ],
+ "numbers": {
+  "measured_s14": {
+   "bx115": 75.1,
+   "bx112": 74.4,
+   "bx111": 101.2,
+   "bx110": 97.6,
+   "bx102": 96.5
+  },
+  "fresh_s14": 32.76,
+  "measured_H10": {
+   "bx115": 675.0,
+   "bx112": 731.1,
+   "bx111": 889.4,
+   "bx110": 859.5,
+   "bx102": 931.9
+  },
+  "fresh_H10": 277.8,
+  "gain": [
+   2.2924297924297923,
+   2.2710622710622714,
+   3.0891330891330893,
+   2.9792429792429793,
+   2.945665445665446
+  ],
+  "s14_M1_3s": [
+   62.66,
+   105.3,
+   150.8,
+   167.5,
+   85.65
+  ],
+  "s14_M1_1.5_to_4.5s": [
+   [
+    31.16,
+    40.28,
+    62.45,
+    66.7,
+    18.99
+   ],
+   [
+    112.9,
+    158.1,
+    150.8,
+    167.5,
+    144.4
+   ]
+  ],
+  "s14_M2_3s": [
+   20.9,
+   17.32,
+   14.93,
+   14.7,
+   15.43
+  ],
+  "s14_M2_1.5_to_4.5s": [
+   [
+    17.67,
+    14.21,
+    13.24,
+    13.99,
+    14.76
+   ],
+   [
+    24.47,
+    22.18,
+    19.36,
+    17.26,
+    16.76
+   ]
+  ],
+  "s14_M3_3s": [
+   24.84,
+   21.53,
+   19.82,
+   21.24,
+   24.69
+  ],
+  "s14_M3_1.5_to_4.5s": [
+   [
+    21.3,
+    17.83,
+    17.63,
+    20.29,
+    23.97
+   ],
+   [
+    28.32,
+    26.47,
+    24.41,
+    23.78,
+    25.85
+   ]
+  ],
+  "s14_ymax": 187.60000000000002,
+  "H10_M1_3s": [
+   615.8,
+   1012.0,
+   936.1,
+   690.2,
+   459.4
+  ],
+  "H10_M1_1.5_to_4.5s": [
+   [
+    307.7,
+    397.1,
+    613.7,
+    404.8,
+    264.9
+   ],
+   [
+    1018.0,
+    1012.0,
+    936.1,
+    989.1,
+    965.4
+   ]
+  ],
+  "H10_M2_3s": [
+   206.7,
+   171.2,
+   147.5,
+   145.1,
+   152.1
+  ],
+  "H10_M2_1.5_to_4.5s": [
+   [
+    174.6,
+    140.3,
+    130.8,
+    138.0,
+    145.3
+   ],
+   [
+    241.9,
+    219.3,
+    191.3,
+    170.5,
+    165.5
+   ]
+  ],
+  "H10_M3_3s": [
+   230.9,
+   203.5,
+   189.4,
+   201.1,
+   229.8
+  ],
+  "H10_M3_1.5_to_4.5s": [
+   [
+    201.6,
+    172.8,
+    171.2,
+    193.3,
+    223.9
+   ],
+   [
+    259.8,
+    244.5,
+    227.4,
+    222.2,
+    239.4
+   ]
+  ],
+  "H10_ymax": 1140.16
+ },
+ "notes": "Hart 2006 (MIT thesis, Ch. 7; the twin's growth__hart2006_insitu_kinetics): platform at 810 C, C2H4/H2 100/500 sccm, pretreated in a tube furnace (about 3 s) or fresh. Neither the twin nor fit.py saw these runs. Each link's rate and lifetime offsets come from the fresh run alone. Lines: 3 s residence; bands: 1.5 to 4.5 s. Gas at the catalyst: CRECK (chem_inputs.py).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "9f1a767",
+ "checks": "pass"
+}

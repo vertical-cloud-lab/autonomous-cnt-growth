@@ -1,0 +1,58 @@
+# nessim2009_thesis_effluent.csv: furnace-exit gas composition versus gas preheat temperature, C2H4/H2/Ar in a 22 mm ID tube
+# Source: Nessim GD (2009) "Carbon nanotube synthesis for integrated circuit interconnects", PhD thesis, MIT (Dept. of Materials
+#   Science and Engineering; C.V. Thompson group), hdl:1721.1/53249 (open to view; MIT reserves reproduction rights: numbers and
+#   short paraphrase only here). Read 2026-12-11 via the DSpace REST bitstream (336-page scan with OCR; page = printed page =
+#   PDF page index). Gas data: Ch. 9, Fig. 9.4 (p. 205), plot credited to D. Plata (same canister + GC-FID/GC-MS method as
+#   plata2009_thesis_effluent.csv); setup Ch. 5 p. 92, Ch. 7 p. 142, Ch. 8 pp. 188-189, Ch. 9 p. 201.
+# Apparatus: fused-silica tube, 22 mm ID, in a three-zone atmospheric-pressure furnace (Lindberg Blue); zones 1 and 2 preheat the
+#   gas, zone 3 (growth zone) set to 475 C; temperatures are the furnace's built-in thermocouples (p. 189). Zone lengths and
+#   residence time are NOT stated. OUR ESTIMATE ONLY: if the two preheat zones total about 30 cm, the hot residence time at
+#   750 C and 750 sccm is about 2-3 s (same order as our instrument's 0.7-4 s). Pressure: atmospheric (p. 92, 142).
+# Feed (pp. 188-189, 204): Ar 200 sccm during ramp; at temperature 400 sccm H2 and 150 sccm C2H4 added and the GC data show Ar
+#   still present (about 0.27-0.30 atm), so the growth feed is about C2H4/H2/Ar = 150/400/200 sccm (0.20/0.53/0.27 atm; our
+#   arithmetic). 15 min growth; Fe 2 nm / Ta 30 nm / Cu 200 nm pads (p. 188).
+# Sampling (p. 201): 300 mL stainless canister DOWNSTREAM OF THE GROWTH SUBSTRATE at the furnace outlet (so the gas also passed
+#   the 475 C growth zone), a 24 s integrated sample; GC-FID calibrated with standard gas mixtures, GC-MS identification, GC-TCD
+#   for H2. Acetylene is not in the legend (same co-elution limitation as Plata's method, see plata2009 file).
+# how_read: "plot" = digitized by us from a 300 dpi render of the scanned page: y axis calibrated on the 10^0 and 10^-6 frame
+#   lines (162.3 px per decade; ticks checked), marker center = bounding-box center of the dark region; x columns at 710, 730,
+#   750, 770 C from the axis labels. The figure is GRAYSCALE with 17 legend entries, so only series that can be told apart are
+#   given: methane (black circles joined by a solid line, arrow-labeled) and benzene (light diamonds joined by a dashed line,
+#   arrow-labeled) are certain; ethylene, ethane, H2 and Ar are certain from marker style and size of value; propylene and
+#   1,3-butadiene are assigned by gray level and are tentative; the remaining small species (C4H4, C4H2, 1,2-butadiene,
+#   cyclopentadiene, pentene, pentane, hexene/hexane, cyclohexane, propane, propyne) are not resolved and are omitted.
+#   Reading uncertainty: +/-0.03 decade for isolated markers, +/-0.08 decade for markers merged with neighbors (flagged).
+# Text checks (p. 205): methane and benzene rise from 710 to 770 C and "show a peak at 770 C" (Fig. 9.4 caption).
+preheat_T_C,growth_zone_set_C,C2H4_sccm,H2_sccm,Ar_sccm,species,value_atm,value_ppmv,plot_uncertainty_decades,identity,how_read,notes
+0 (axis value; no preheat reference),475,150,400,200,methane,3.7e-06,3.7,0.03,certain,plot,feed background; axis segment labeled 0-20 C
+710,475,150,400,200,hydrogen,0.50,500000,0.03,certain,plot,
+710,475,150,400,200,argon,0.30,300000,0.03,certain,plot,
+710,475,150,400,200,ethylene,0.157,157000,0.03,certain,plot,
+710,475,150,400,200,ethane,0.039,39000,0.03,certain,plot,
+710,475,150,400,200,methane,1.9e-03,1900,0.08,certain,plot,"marker merged with the 1,3-butadiene marker below it"
+710,475,150,400,200,"1,3-butadiene",1.5e-03,1500,0.08,tentative (gray level),plot,merged with methane marker
+710,475,150,400,200,propylene,7.9e-04,790,0.03,tentative (gray level),plot,
+710,475,150,400,200,benzene,1.2e-04,120,0.03,certain,plot,
+730,475,150,400,200,hydrogen,0.49,490000,0.03,certain,plot,
+730,475,150,400,200,argon,0.31,310000,0.03,certain,plot,
+730,475,150,400,200,ethylene,0.149,149000,0.03,certain,plot,
+730,475,150,400,200,ethane,0.050,50000,0.03,certain,plot,
+730,475,150,400,200,methane,3.6e-03,3600,0.03,certain,plot,
+730,475,150,400,200,"1,3-butadiene",2.0e-03,2000,0.05,tentative (gray level),plot,
+730,475,150,400,200,propylene,1.1e-03,1100,0.03,tentative (gray level),plot,
+730,475,150,400,200,benzene,3.3e-04,330,0.03,certain,plot,
+750,475,150,400,200,hydrogen,0.51,510000,0.03,certain,plot,
+750,475,150,400,200,argon,0.27,270000,0.05,certain,plot,error bar merged with marker
+750,475,150,400,200,ethylene,0.144,144000,0.03,certain,plot,
+750,475,150,400,200,ethane,0.068,68000,0.03,certain,plot,
+750,475,150,400,200,methane,8.8e-03,8800,0.03,certain,plot,
+750,475,150,400,200,"1,3-butadiene",2.1e-03,2100,0.08,tentative (gray level),plot,three markers merged (butadiene / propylene / benzene)
+750,475,150,400,200,propylene,1.5e-03,1500,0.08,tentative (gray level),plot,merged
+750,475,150,400,200,benzene,1.0e-03,1000,0.08,certain,plot,merged; dashed-line series
+770,475,150,400,200,hydrogen,0.46,460000,0.03,certain,plot,
+770,475,150,400,200,argon,0.29,290000,0.03,certain,plot,
+770,475,150,400,200,ethylene,0.146,146000,0.03,certain,plot,
+770,475,150,400,200,ethane,0.064,64000,0.03,certain,plot,
+770,475,150,400,200,methane,1.3e-02,13000,0.03,certain,plot,
+770,475,150,400,200,propylene,1.4e-03,1400,0.08,tentative (gray level),plot,merged with benzene
+770,475,150,400,200,benzene,1.9e-03,1900,0.08,certain,plot,merged; arrow-labeled

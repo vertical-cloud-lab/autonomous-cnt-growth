@@ -1,0 +1,54 @@
+To: BYU Risk Management and Safety (Fire Marshal; Lab, Laser and Radiation Safety program), as a follow-up to the early safety and facilities review
+Subject: CNT growth instrument: the furnace exhaust, backflow protection and water addition
+
+Hello,
+
+This follows our earlier note about the proposed carbon nanotube growth instrument (NSF MRI, due
+January 29, 2027). We have now designed the two ends of its gas train, and would value your view
+before we fix the budget. The design and its calculations are public at
+github.com/vertical-cloud-lab/autonomous-cnt-growth, in design/growth/gas-ends/.
+
+In short:
+
+- The growth tube is quartz, 50 mm across, at 725 to 775 C and near atmospheric pressure. It carries
+  1.0 to 1.7 L/min of hydrogen and ethylene. It is never pumped during growth.
+- Its exhaust passes a soot and tar trap, a check valve, a flashback arrestor and an oil bubbler
+  with a float check. It ends in an open stainless line inside the instrument enclosure's exhaust
+  collar (at least 150 cfm, non-recirculating), with an air gap so a building-exhaust fault cannot
+  block or suck on the tube.
+- We dilute rather than burn: at the top flow the exhaust is 1.6 % of the lower flammability limit
+  in 150 cfm. MTI's hydrogen furnace instead burns its exhaust at a stainless outlet tube, lit with
+  a lighter; we left that out because it adds an ignition source.
+- Two 0.5 psig relief valves on their own line, a pressure transmitter, and a hardwired pressure
+  switch at 4.5 kPa (0.65 psig) keep the tube under a third of MTI's 3 psig limit, even if both
+  outlets block. The switch opens the same safety chain as the gas detectors.
+- An argon purge during cool-down runs at about 590 times the gas's contraction, so neither air nor
+  bubbler oil is drawn back.
+- Water (0 to 400 ppm) comes from a small stainless saturator, held at 10 C, on a 50 sccm argon line.
+
+A failure-modes check (out/failure_modes.md) leaves three points we'd like you to rule on:
+
+1. A cracked tube lets air meet the hot gas at the crack. The software sees the lost back pressure
+   and stops flammable gas and heat within 10 s; the tube holds about 2 L. Is that acceptable, or do
+   you want more, for example a gas detector inside the furnace housing?
+2. If a cylinder regulator and its flow controller both fail open, the exhaust carries 36 % of the
+   lower flammability limit for about 2 s before the controls close the valves. The cylinder orifices
+   limit the flow; excess-flow valves don't work at flows this small. Is a 2 s excursion above 25 %
+   acceptable here?
+3. If the building's instrument air fails, the purge stop valve closes and the purge stops while the
+   tube is hot. Two one-way valves still keep air out, but we propose adding a small air reservoir
+   so the purge continues. Do you agree?
+
+Also:
+
+- Would you treat the inside of the ventilated instrument enclosure as an unclassified location?
+  If not, the pressure switch must be listed for hydrogen (Class I Group B), which our first choice
+  is not.
+- Is dilution in the enclosure's exhaust acceptable, without burn-off?
+
+Nothing will be bought before your review.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

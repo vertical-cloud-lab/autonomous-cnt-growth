@@ -1,0 +1,22 @@
+# dataset: byu_short_infiltration_diameter
+# title: Coated CNT diameter against carbon-infiltration time at 900 C (H2 + C2H4, 1 in. tube, BYU recipe): as-grown and short-time points
+# serves: Run 7 (carbon infiltration, CVI: early-time radial deposition rate at 900 C and the as-grown tube diameter)
+# source: multiple (per row)
+# doi: per row
+# location: per row
+# access: per row
+# extraction: per row
+# uncertainty: Roberts2026 rows: mean, SD and number of tubes as printed (SEM, about 27 tubes per microelectrode, 1 um above the base). Bowden2023 rows: nominal target diameters chosen by infiltration time (the paper gives no measured spread for them); treat as +/-20 % (agent judgment).
+# verified: Run 10 (infiltration helper), 2026-12-11: Roberts2026 Methods p. 3 and Table 1 p. 7 read in the open PDF; Bowden2023 Methods p. 8 (CICNT and control sample preparation; page corrected after the batch 4 recheck) read in the open PDF
+# conditions: 900 C infiltration in a 1 in. quartz tube furnace at about 1 atm (pressure not stated); Roberts2026: C2H4 337 + H2 310 sccm, Ar during ramp and cooldown, 40 um diameter cylindrical forest microelectrodes 294-710 um long on Si (growth recipe cited to Chen et al. 2018); Bowden2023: Ti6Al4V with 200 nm Al2O3 + 6 nm Fe, growth 1 min at 750 C with H2 331 + C2H4 338 sccm, infiltration with H2 + C2H4 (flows not stated), cooled in Ar 300 sccm
+# notes: Agent-derived rates: Roberts2026 gives +2.7 nm diameter in 15 s and +15.1 nm in 30 s (strongly nonlinear, consistent with a heat-up or induction transient at the start of infiltration); Bowden2023 gives (350 - 50) nm / (15.5 - 2) min = 22 nm/min in diameter, i.e. about 11 nm/min radial, at 900 C. The two studies differ in substrate, catalyst and forest height, and Bowden's flows are not stated.
+# use: Run 7: the intrinsic surface deposition rate at 900 C from C2H4/H2 (about 11 nm/min radial from Bowden, assuming uniform coating in a short forest) and the as-grown diameter (7.5 nm) for the coating-growth law; compare with sypherd2019_infiltration_matrix at 900 C (tube diameter 50-130 nm after 10-70 min).
+# units: source_key=-; doi=-; location=-; access=-; extraction=-; temperature=C; time=s; c2h4_flow_sccm=sccm; h2_flow_sccm=sccm; diameter=nm; diameter_sd=nm; n_tubes=-; diameter_kind=-
+source_key,doi,location,access,extraction,temperature,time,c2h4_flow_sccm,h2_flow_sccm,diameter,diameter_sd,n_tubes,diameter_kind
+Roberts2026,10.3389/fnins.2026.1864874,"Table 1, p. 7; methods p. 3",oa (Frontiers PDF; CC BY),table-transcribed,900,0,337,310,7.5,1.6,322,"measured mean (as grown: never infiltrated; the temperature and flows on this row are those of the series, noted after the batch 4 recheck)"
+Roberts2026,10.3389/fnins.2026.1864874,"Table 1, p. 7; methods p. 3",oa (Frontiers PDF; CC BY),table-transcribed,900,15,337,310,10.2,2.0,784,measured mean
+Roberts2026,10.3389/fnins.2026.1864874,"Table 1, p. 7; methods p. 3",oa (Frontiers PDF; CC BY),table-transcribed,900,30,337,310,22.6,3.3,338,measured mean
+Bowden2023,10.1038/s41598-023-46748-y,"Methods, CICNT and control sample preparation, p. 8",oa (Nature PDF; CC BY),text-transcribed,900,120,,,50,,,nominal average diameter
+Bowden2023,10.1038/s41598-023-46748-y,"Methods, CICNT and control sample preparation, p. 8",oa (Nature PDF; CC BY),text-transcribed,900,480,,,150,,,nominal average diameter
+Bowden2023,10.1038/s41598-023-46748-y,"Methods, CICNT and control sample preparation, p. 8",oa (Nature PDF; CC BY),text-transcribed,900,720,,,250,,,nominal average diameter
+Bowden2023,10.1038/s41598-023-46748-y,"Methods, CICNT and control sample preparation, p. 8",oa (Nature PDF; CC BY),text-transcribed,900,930,,,350,,,nominal average diameter

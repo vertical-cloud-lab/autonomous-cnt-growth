@@ -1,0 +1,30 @@
+# dataset: faraji2015phd_cyclic_cvi_density_diameter
+# title: Bulk density and mean CNT diameter of aligned MWCNT sheets against the number of 20 min pyrolytic carbon CVI cycles (acetylene, 30 Torr, 800 C), with graphitization at 2150 C after every cycle (cyclic) or once at the end (one-step), NC State dissertation chapter 5
+# serves: Run 7 (carbon infiltration: mass gain and coating growth against deposition time, interrupted deposition)
+# source: S. Faraji, "Pyrolytic Carbon Coatings on Aligned Carbon Nanotube Assemblies and Fabrication of Advanced Carbon Nanotube/Carbon Composites", PhD dissertation, North Carolina State University, Raleigh (2015), advisor P. D. Bradford, chapter 5 (journal version: Faraji et al., Carbon 111, 411-418, 2017, not read)
+# doi: http://www.lib.ncsu.edu/resolver/1840.16/10928
+# location: Fig. 5.3, p. 103 (PDF p. 118), density; Fig. 5.5, p. 108 (PDF p. 123), diameter; procedure pp. 96-98 and 100 (PDF pp. 111-113, 115); text pp. 103, 108-109 (PDF pp. 118, 123-124). Printed page = PDF page - 15 in the body.
+# access: oa (NC State open-access ETD, etd.pdf, downloaded 2026-12-11 through the lab browser because the repository shows a bot check to plain fetches; not committed)
+# extraction: vector-extracted (the Excel markers are small images: each point is the center of the opaque part of the marker's soft mask, mapped through its placement rectangle; the 16 x 16 black images are drop shadows and are skipped; axes calibrated by least squares on the tick marks; faraji2015phd_figures_and_tables.py)
+# uncertainty: Fig. 5.3: tick-fit residual 0.008 mg/cm3, reading +/-0.02 mg/cm3; Fig. 5.5: the tick marks are snapped to the page grid, tick-fit residual 0.34 nm, reading +/-0.4 nm; no error bars; each diameter is the mean of 100 TEM measurements (p. 101), no spread given; one sample per point
+# verified: Run 10 (infiltration helper 3), 2026-12-11: chapter 5 read in the text layer; text p. 108 gives the pristine graphitized diameter as approximately 40 nm (extracted 43.3 nm) and the cyclic coating thickness as approximately 18 nm after two cycles and 33 nm after four (extracted (76.8 - 40)/2 = 18.4 and (105.9 - 40)/2 = 33.0 with the text's 40 nm); text p. 103 says density rose "linearly and with the same rates" for both methods (the figure's own best-fit lines: one-step 2.70 + 0.763 per cycle, cyclic 2.37 + 0.705 per cycle, mg/cm3); Fig. 5.5 best-fit lines: one-step 21.8 + 29.0 nm per cycle, cyclic 48.3 + 14.5 nm per cycle
+# conditions: arrays 760 C, 3 Torr, C2H2 + Ar + Cl2 1000 sccm total, FeCl2, 15 min, about 2 mm tall, mean diameter about 40 nm; chlorine treatment 15 min at 760 C and 3 Torr; each cycle: 20 min of PyC deposition from acetylene at 800 C and 30 Torr (flow not restated in chapter 5; 600 sccm in chapters 3, 4 and 6); cyclic samples graphitized 5 h at 2150 C in Ar (99.999 %, O2/H2O trap) after each cycle; one-step samples deposited in the same 20 min cycles, in the furnace together with the cyclic samples, then graphitized 10, 15 or 20 h for 2, 3 or 4 cycles (pp. 97-98); TEM on single sheets about 20 um thick, 0.002 g/cm3; density on wound sheets (the text attributes the cycle-0 scatter to the winding, p. 103; the thick sheets were wound 10 min at 13 rpm to about 5 mm, p. 100)
+# notes: graphitization_h is the total time at 2150 C before the measurement (agent reading of pp. 97-98); whether densities were measured before or after the last graphitization is not stated, and chapter 4 found no significant change of density with heat treatment (p. 76). There is no 1-cycle point in either figure. The author's statement p. 109: "while the mass (and thus density) of AMWCNT/C composites increased with similar rates using both methods, the changes in tube diameters did not. In fact, the diameter of the nanotubes increased with a higher rate using one-step graphitization method. The much larger tube diameters of one-step graphitized samples were attributed to the increased level of structural disorder and corresponding decreased local density of the PyC coating layer." Agent-derived: density gain per 20 min cycle 0.70-0.76 mg/cm3 (the figure's best-fit slopes), 0.27-0.30 of the initial density; after 4 cycles (80 min of deposition) rho/rho0 = 2.09 (one-step) and 2.16 (cyclic), against 3.33 for the chapter 4 thick sheets after 80 min of continuous deposition; possible causes are the heat-up in vacuum before every cycle and the 5 mm against 3 mm sheet thickness (agent reasoning, not tested). The coating-density fraction defined in faraji2015phd_cnt_diameter_density_vs_cvi_time.csv is 0.12 (one-step) and 0.23 (cyclic) after 4 cycles, with D0 = 43.3 nm.
+# use: Run 7: second acetylene series at 800 C and 4 kPa with the deposition split into 20 min cycles; use the density rows as mass gain (linear in cycle number) and the one-step diameters as the envelope of a coating not annealed between cycles (measured after the final 10-20 h at 2150 C, which the author says left it disordered, p. 104); the cyclic diameters are after graphitization of each layer and describe annealed carbon, not the deposition itself.
+# units: method=-; quantity=-; cycles=count; cvi_time=min; graphitization_h=h; value=see unit column; unit=-
+method,quantity,cycles,cvi_time,graphitization_h,value,unit
+cyclic graphitization,bulk_density,0,0,,2.457,mg/cm3
+cyclic graphitization,bulk_density,2,40,10,3.538,mg/cm3
+cyclic graphitization,bulk_density,3,60,15,4.459,mg/cm3
+cyclic graphitization,bulk_density,4,80,20,5.300,mg/cm3
+one-step graphitization,bulk_density,0,0,,2.838,mg/cm3
+one-step graphitization,bulk_density,2,40,10,3.959,mg/cm3
+one-step graphitization,bulk_density,3,60,15,4.960,mg/cm3
+one-step graphitization,bulk_density,4,80,20,5.921,mg/cm3
+"pristine, graphitized",mean_cnt_diameter,0,0,,43.3,nm
+cyclic graphitization,mean_cnt_diameter,2,40,10,76.8,nm
+cyclic graphitization,mean_cnt_diameter,3,60,15,91.8,nm
+cyclic graphitization,mean_cnt_diameter,4,80,20,105.9,nm
+one-step graphitization,mean_cnt_diameter,2,40,10,78.8,nm
+one-step graphitization,mean_cnt_diameter,3,60,15,110.3,nm
+one-step graphitization,mean_cnt_diameter,4,80,20,137.1,nm

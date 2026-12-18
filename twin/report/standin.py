@@ -1,0 +1,556 @@
+"""Stand-in campaigns for the autonomous-versus-conventional comparison, on the campaign run's virtual lab.
+
+    python twin/report/standin.py --arms auto,conv --seeds 0-15 --years 5 --workers 4
+
+**What this is.** Until the twin's own campaign runner (child 1, ``twin/campaign.py``), truth (child 2) and policies
+(child 4) land, the comparison runs on PR 70's campaign-simulation code (``simulation/campaign/``: the virtual lab,
+its sparse-GP model, its greedy batch acquisition and its operations-model throughput). Every stand-in choice is a
+named parameter below, recorded in each row under ``standin``, and listed in ``twin/report/README.md``. When a
+sibling module lands, ``compare.py`` reads its rows instead and this file stays as the cross-check.
+
+**The two labs (stand-ins, to be replaced by child 1's facility and child 4's manual-lab policy).**
+
+* Autonomous: ready on a day drawn uniformly from 60 to 100 (the twin standard), then runs around the clock at the
+  operations model's rate (5,661 tested forests a year at a 65.3-minute cycle for a 10-minute growth, PR 70's ping H;
+  9 years in 10 between 4,989 and 6,110, so each seed draws its own rate). Coupons carry three Fe stripes (DEC-201),
+  the camera reads height four times a run, and the at-line indenter tests every stripe that grew (DEC-524).
+* Conventional: a hot-wall tube furnace that is there on day 0, run by a person on staffed days only (8 am to 5 pm,
+  Monday to Friday, less BYU holidays), ``RUNS_PER_STAFFED_DAY`` growths a day (child 3's ``twin/econ.py`` CONV: 2 to 4
+  a workday, Oliver et al. 2013); one uniform catalyst film a substrate; height read once, after growth, ex situ;
+  half the forests indented at a shared nanoindenter (child 3's assumed share). Its inputs are the
+  ones a tube furnace sets: no separate preheater, no helium line, water not controlled (``CONV_FIXED``).
+* Decision windows: the conventional lab plans each week's runs on the week's first staffed day from the results so
+  far (a person reviews the data: one decision a week). The autonomous lab decides as soon as a batch ends.
+
+**Policies.** ``qnipv_ei``: qNIPV (integrated posterior variance) until the switch, then log EI with local candidates
+(the campaign engine's acquisition), switching after ``SWITCH_DAYS`` days of operation in either lab (2,000
+autonomous runs is about 129 days at the operations rate). ``ofat``: one factor at a time around BYU's baseline
+recipe (Song 2011, Moulton 2010), five levels with two replicates a sweep, the tallest level kept, the span narrowed
+after each pass over the factors: a stand-in for how forests are grown by hand today.
+
+**No stopping rule, heteroscedastic noise** (the virtual lab's input scatter makes the scatter large where the
+response is steep), **seeds everywhere**: the lab's noise, the policy, the Sobol designs, torch before every fit
+(the engine seeds each hyperparameter fit with ``seed + n_obs``), the inducing points and the calendar draws all
+come from the arm and seed and are written to the row.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import platform
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from scipy.stats import qmc  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CAMP = ROOT / "simulation" / "campaign"
+sys.path.insert(0, str(CAMP))
+import campaign as C  # noqa: E402
+import engine as E  # noqa: E402
+import virtual_lab as V  # noqa: E402
+
+torch.set_num_threads(1)
+OUT = HERE / "out" / "standin"
+
+# ------------------------------------------------------------------ stand-in parameters (every one is recorded)
+DAY0 = dt.date(2027, 9, 1)            # day 0: the money arrives (stand-in; child 1's facility sets the real one)
+READY_DAYS = (60.0, 100.0)            # autonomous facility ready, uniform (the twin standard)
+AUTO_FORESTS_PER_YEAR = 5661.0        # operations model, proposed case (PR 70 ping H)
+AUTO_RATE_SD = 0.060                  # per-seed spread: 9 years in 10 between 4,989 and 6,110 (ping H)
+CYCLE_REF_MIN = 65.3                  # min a run at a 10-min growth (operations; virtual_lab.OPS)
+RUNS_PER_STAFFED_DAY = 3              # by hand: 2 to 4 a workday (Oliver et al. 2013, via child 3's twin/econ.py CONV)
+CONV_INDENT_SHARE = 0.5               # share of forests tested by hand: 0.3 to 0.8, assumed (child 3's CONV)
+CONV_FIXED = {"f_He": 0.0, "water": 10.0}   # no He line; water not set (what the gas lines carry)
+CONV_TIED = {"T_p": "T_s"}                  # hot wall: the gas is heated to the furnace temperature on its way in
+CONV_WATER_SCATTER = 0.60             # ln-sd of the water a furnace actually has, when it is not controlled
+CONV_FIXED_BUBBLER = {"f_He": 0.0}     # arm conv_w: the same furnace with a water bubbler (child 4's policy sweeps water)
+CONV_WATER_SCATTER_BUBBLER = 0.30     # ln-sd of the water a bubbler delivers: assumed, between the uncontrolled 0.60
+                                      # and the cell's 0.15
+SWITCH_DAYS = 129.0                   # qNIPV -> log EI after this many days of operation, both labs
+OFAT_LEVELS = 5
+OFAT_REPS = 2
+OFAT_SPAN0 = 0.30                     # half-width of the first sweep, unit cube
+OFAT_SHRINK = 0.6
+OFAT_ORDER = ["T_s", "Fe", "x_C2H4", "s_H2", "t_g", "Q", "AlOx", "water", "f_He", "T_p"]   # free ones only
+FOREST_UM = 50.0                      # a "forest": at least 50 um tall (the campaign's forest mask)
+INDENT_MIN_UM = 20.0                  # the punch needs a forest (virtual_lab.Lab.run)
+QUALITY_DAYS = [30, 61, 91, 122, 152, 182, 243, 304, 365, 456, 548, 639, 730, 913, 1095, 1278, 1461, 1643, 1826,
+                2191, 2557, 2922, 3287, 3652]
+YEAR = 365.25
+ANIM_SEEDS = {0, 1, 2, 3}             # seeds whose model snapshots and run lists are kept for the animation
+ANIM_DAYS = list(range(7, 731, 7)) + list(range(760, 3653, 30))
+SLICE = ("T_s", "Fe")                 # the animation's two inputs; the others at the furnace's best recipe
+SLICE_N = 41
+
+LABS = {"autonomous": dict(kind="auto"), "conventional": dict(kind="conv")}
+ARMS = {
+    "auto": dict(lab="autonomous", policy="qnipv_ei"),
+    "conv": dict(lab="conventional", policy="ofat"),
+    "auto_ofat": dict(lab="autonomous", policy="ofat"),        # like with like: the lab's effect alone
+    "conv_bo": dict(lab="conventional", policy="qnipv_ei"),    # like with like: the policy's effect alone
+    "conv_w": dict(lab="conventional", policy="ofat", water="bubbler"),   # the furnace with water set
+}
+ARM_SEED_OFFSET = {"auto": 0, "conv": 0, "auto_ofat": 0, "conv_bo": 0, "conv_w": 0}   # same seed -> same noise stream
+
+
+def standin_params() -> dict:
+    return dict(day0=DAY0.isoformat(), ready_days=READY_DAYS, auto_forests_per_year=AUTO_FORESTS_PER_YEAR,
+                auto_rate_sd=AUTO_RATE_SD, cycle_ref_min=CYCLE_REF_MIN, runs_per_staffed_day=RUNS_PER_STAFFED_DAY,
+                conv_indent_share=CONV_INDENT_SHARE, conv_fixed=CONV_FIXED, conv_tied=CONV_TIED, conv_water_scatter=CONV_WATER_SCATTER,
+                conv_fixed_bubbler=CONV_FIXED_BUBBLER, conv_water_scatter_bubbler=CONV_WATER_SCATTER_BUBBLER,
+                switch_days=SWITCH_DAYS, ofat=dict(levels=OFAT_LEVELS, reps=OFAT_REPS, span0=OFAT_SPAN0,
+                                                   shrink=OFAT_SHRINK, order=OFAT_ORDER),
+                forest_um=FOREST_UM, indent_min_um=INDENT_MIN_UM)
+
+
+# ------------------------------------------------------------------ calendar
+def byu_holidays() -> set:
+    """BYU holidays from the operations model's calendar (PR 70), repeated by month and day for later years."""
+    import csv
+    p = ROOT / "operations" / "data" / "byu_holidays.csv"
+    md = set()
+    if p.exists():
+        for r in csv.DictReader(p.open()):
+            d = dt.date.fromisoformat(r["date"])
+            md.add((d.month, d.day))
+    return md
+
+
+def staffed_days(n_days: int) -> np.ndarray:
+    """Day indices (from DAY0) that are staffed: Monday to Friday, not a BYU holiday."""
+    hol = byu_holidays()
+    out = []
+    for k in range(n_days):
+        d = DAY0 + dt.timedelta(days=k)
+        if d.weekday() < 5 and (d.month, d.day) not in hol:
+            out.append(k)
+    return np.array(out, int)
+
+
+# ------------------------------------------------------------------ policies
+class OFAT:
+    """One factor at a time around BYU's baseline: the stand-in for how forests are grown by hand."""
+
+    def __init__(self, free: list[int], rng):
+        self.c = V.to_unit(V.byu_baseline())[0].copy()
+        self.free = [i for i in (V.NAMES.index(n) for n in OFAT_ORDER) if i in free]
+        self.k = 0
+        self.span = OFAT_SPAN0
+        self.rng = rng
+        self.pending = None
+
+    def propose(self):
+        i = self.free[self.k % len(self.free)]
+        lv = np.clip(self.c[i] + self.span * np.linspace(-1, 1, OFAT_LEVELS), 0, 1)
+        lv = np.unique(np.round(lv, 6))
+        U = np.repeat(self.c[None], len(lv) * OFAT_REPS, axis=0)
+        U[:, i] = np.repeat(lv, OFAT_REPS)
+        self.pending = (i, lv)
+        return U
+
+    def update(self, U, y):
+        """y: measured ln(H + 1) of the middle stripe at the end of growth (nan for a lost run)."""
+        i, lv = self.pending
+        means = []
+        for v in lv:
+            m = np.isclose(U[:, i], v) & np.isfinite(y)
+            means.append(np.mean(y[m]) if m.any() else -np.inf)
+        self.c[i] = lv[int(np.argmax(means))]
+        self.k += 1
+        if self.k % len(self.free) == 0:
+            self.span = max(0.05, self.span * OFAT_SHRINK)
+
+
+# ------------------------------------------------------------------ the conventional lab's measurements
+class ConvDataset(E.Dataset):
+    """One uniform film a substrate (one stripe), height read once after growth (ex situ)."""
+
+    def add(self, U_runs, recs, indent_mask=None):
+        UH, yH, UE, yE, yR, Ur, yr, runs, Uend = [], [], [], [], [], [], [], [], []
+        for q, (u, rec) in enumerate(zip(U_runs, recs)):
+            self.n_runs += 1
+            self.cell_min += float(V.cycle_min(V.from_unit(u[None])[0, V.I_TG]))
+            if rec is None:
+                self.n_fault += 1
+                continue
+            runs.append(u)
+            us = V.to_unit(rec["x_stripes"])[0]
+            UH.append(us)
+            yH.append(math.log(rec["H_obs"][0, -1] + 1.0))
+            Uend.append(us)
+            if rec["indented"][0] and (indent_mask is None or indent_mask[q]):
+                UE.append(us)
+                yE.append(math.log(rec["E_obs"][0]))
+                yR.append(math.log(rec["R_obs"][0] / (1 - rec["R_obs"][0])))
+                self.n_indent += 1
+            Ur.append(us)
+            yr.append(math.log(rec["rho_obs"]))
+        for k, v in (("runs", runs), ("UH", UH), ("yH", yH), ("UE", UE), ("yE", yE), ("yR", yR),
+                     ("Urho", Ur), ("yrho", yr), ("Uend", Uend)):
+            if len(v):
+                self.blocks[k].append(np.array(v))
+        self.cache = {}
+
+
+class OneStripe:
+    """Make the virtual lab and the acquisition see one uniform stripe a coupon (the conventional lab)."""
+
+    def __enter__(self):
+        self.n = V.N_STRIPES
+        V.N_STRIPES = 1
+        return self
+
+    def __exit__(self, *a):
+        V.N_STRIPES = self.n
+
+
+# ------------------------------------------------------------------ the furnace's settable space
+def furnace_x(X, fixed=None):
+    """Physical recipes (n, 10) -> what a hot-wall tube furnace actually runs (fixed and tied inputs applied)."""
+    X = np.array(X, float, copy=True)
+    for name, val in (CONV_FIXED if fixed is None else fixed).items():
+        X[:, V.NAMES.index(name)] = val
+    for name, src in CONV_TIED.items():
+        X[:, V.NAMES.index(name)] = X[:, V.NAMES.index(src)]
+    return X
+
+
+def furnace_u(U, fixed=None):
+    return V.to_unit(furnace_x(V.from_unit(U), fixed))
+
+
+def furnace_test_set(n=2048, seed=778):
+    """Held-out recipes a tube furnace can run (the like-with-like test set for dataset quality)."""
+    U = furnace_u(qmc.Sobol(V.D, scramble=True, seed=seed).random(n))
+    return U, V.Truth().targets(V.from_unit(U))
+
+
+def furnace_max(cache=OUT / "furnace_max.json"):
+    """The tallest forest a hot-wall furnace can grow on this truth (multi-start L-BFGS-B, as the campaign's
+    true_max, over the furnace's settable inputs)."""
+    if cache.exists():
+        return json.loads(cache.read_text())
+    from scipy.optimize import minimize
+    tr = V.Truth()
+    f = lambda u: -tr.targets(V.from_unit(furnace_u(np.clip(u, 0, 1)[None])))["logH"][0]
+    U = furnace_u(qmc.Sobol(V.D, scramble=True, seed=1).random(2 ** 14))
+    vals = tr.targets(V.from_unit(U))["logH"]
+    best = None
+    for i in np.argsort(-vals)[:32]:
+        r = minimize(f, U[i], method="L-BFGS-B", bounds=[(0, 1)] * V.D)
+        if best is None or r.fun < best.fun:
+            best = r
+    x = furnace_x(V.from_unit(best.x[None]))[0]
+    out = dict(H_max_um=float(math.exp(-best.fun) - 1.0), x_star={n: float(v) for n, v in zip(V.NAMES, x)},
+               method="multi-start L-BFGS-B from the 32 best of 16,384 Sobol points, furnace inputs applied",
+               fixed=CONV_FIXED, tied=CONV_TIED)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(out, indent=1))
+    return out
+
+
+def slice_grid():
+    """The animation's slice: substrate temperature against Fe thickness, the other inputs at the tallest recipe a
+    hot-wall furnace can run on this truth (a region both labs can reach)."""
+    fm = furnace_max()
+    x0 = np.array([fm["x_star"][n] for n in V.NAMES])
+    lo, hi = V.lows_highs()
+    i, j = V.NAMES.index(SLICE[0]), V.NAMES.index(SLICE[1])
+    a = np.linspace(0, 1, SLICE_N)
+    A, Bm = np.meshgrid(a, a, indexing="xy")
+    U = np.repeat(V.to_unit(x0[None]), SLICE_N * SLICE_N, axis=0)
+    U[:, i] = A.ravel()
+    U[:, j] = Bm.ravel()
+    U = furnace_u(U)
+    return U, (i, j)
+
+
+# ------------------------------------------------------------------ one campaign
+def _quality(day, model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac):
+    """The model's error against the hidden truth on held-out recipes, on day ``day`` (data in hand by then)."""
+    r = dict(day=day, n_runs=ds.n_runs, n_obs_H=int(len(ds.get("yH"))), n_indent=ds.n_indent, rec_frac=frac)
+    if model.gp is None:
+        return r
+    r.update(C.evaluate(model, Ut, tt, forest_t))
+    f = C.evaluate(model, Uf, tf, forest_f)
+    r.update({k + "_furnace": v for k, v in f.items()})
+    return r
+
+
+def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False) -> dict:
+    spec = ARMS[arm]
+    lab, pol = spec["lab"], spec["policy"]
+    t_start = time.time()
+    s = seed + ARM_SEED_OFFSET[arm]
+    rng = np.random.default_rng(s)
+    np.random.seed(s)
+    torch.manual_seed(s)
+    cal_rng = np.random.default_rng(50_000 + s)          # facility draws: ready day, rate (shared by both labs)
+    ready = float(cal_rng.uniform(*READY_DAYS))
+    rate = AUTO_FORESTS_PER_YEAR * float(np.clip(1.0 + AUTO_RATE_SD * cal_rng.standard_normal(), 0.75, 1.25))
+    pol_rng = np.random.default_rng(70_000 + s)
+    ind_rng = np.random.default_rng(80_000 + s)
+    horizon = years * YEAR
+    truth = V.Truth()
+    Hmax = C.true_max()["H_max_um"]
+    Ut, tt = C.test_set()
+    forest_t = tt["H"] > FOREST_UM
+    Uref = qmc.Sobol(V.D, scramble=True, seed=4242 + s).random(1024)
+    conv = lab == "conventional"
+    free = list(range(V.D))
+    Uf, tf = furnace_test_set()
+    forest_f = tf["H"] > FOREST_UM
+    bubbler = spec.get("water") == "bubbler"
+    fixed = CONV_FIXED_BUBBLER if bubbler else CONV_FIXED
+    fix = (lambda U: furnace_u(U, fixed)) if conv else (lambda U: U)
+    if conv:
+        free = [i for i in range(V.D) if V.NAMES[i] not in fixed and V.NAMES[i] not in CONV_TIED]
+    noise = dict(dW=CONV_WATER_SCATTER_BUBBLER if bubbler else CONV_WATER_SCATTER) if conv else None
+    vlab = V.Lab(seed=10_000 + s, noise=noise, wedge=1.0 if conv else V.WEDGE)
+    ds = ConvDataset() if conv else E.Dataset()
+    model = E.Model(s)
+    ofat = OFAT(free, pol_rng) if pol == "ofat" else None
+    init = qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(8)[:7]
+    # calendar
+    n_days = int(math.ceil(horizon)) + 30
+    staffed = staffed_days(n_days) if conv else None
+    R = RUNS_PER_STAFFED_DAY
+    win_rng = np.random.default_rng(60_000 + s)          # decision windows (people's reviews)
+    auto_min_per_day = rate * CYCLE_REF_MIN / YEAR      # cell minutes of growing a day at the operations rate
+    day = ready                                         # autonomous: the cell's clock
+    slot = 0                                            # conventional: next free run slot (R a staffed day)
+    best_curve, quality, per_run = [], [], []
+    qdays = [d for d in QUALITY_DAYS if d <= horizon + 1e-9]
+    hits = {}
+    n_dec = 0
+    acq_s = 0.0
+    windows = []
+    frac_prev = 0.0
+    anim = seed in ANIM_SEEDS
+    if anim:
+        Us, _ = slice_grid()
+        Us_t = torch.as_tensor(Us)
+        adays = [d for d in ANIM_DAYS if d <= horizon + 1e-9]
+        snaps, snap_days, snap_n, run_days = [], [], [], []
+    cm = OneStripe() if conv else None
+    if cm:
+        cm.__enter__()
+    try:
+        while True:
+            # ---- size of the next decision and when it starts
+            if conv:
+                if slot // R >= len(staffed) or staffed[slot // R] >= horizon:
+                    break
+                start_day = float(staffed[slot // R])
+                B, rep = OFAT_LEVELS * OFAT_REPS, 1       # a week's runs at two a day, the same for both policies
+                op_days = start_day
+            else:
+                if day >= horizon:
+                    break
+                B, rep = E.schedule(ds.n_runs)
+                op_days = day - ready
+            Bd = max(1, B // rep)
+            t0 = time.time()
+            if ofat is not None:
+                Ub = fix(ofat.propose())
+                B, rep = len(Ub), 1          # the sweep carries its own replicates; the schedule's 56 x 4 is not
+                #                              for sweeps (before this fix the autonomous sweeps arm ran only the two
+                #                              lowest levels after 11,708 runs and walked into dead recipes)
+            elif ds.n_runs == 0:
+                U0 = init[:Bd] if len(init) >= Bd else qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(Bd)
+                Ub = fix(U0)
+            else:
+                kind = "qnipv" if op_days < SWITCH_DAYS else "ei"
+                Ucand = qmc.Sobol(V.D, scramble=True, seed=int(rng.integers(1 << 30))).random(E.n_candidates(Bd))
+                best = None
+                if kind == "ei":
+                    mu = model.mean_end()
+                    order = torch.argsort(mu, descending=True)[:10].numpy()
+                    best = float(mu[order[0]])
+                    per = 1 if conv else V.N_STRIPES
+                    runs_of_best = np.repeat(ds.get("runs"), per, axis=0)[order]
+                    Ucand = np.vstack([Ucand, E.local_candidates(runs_of_best, E.N_LOCAL, rng)])
+                Ucand = fix(Ucand)
+                idx = E.greedy_batch(model.gp, Ucand, Bd, kind, Uref=Uref, best=best)
+                Ub = Ucand[idx]
+            Ub = np.repeat(Ub, rep, axis=0)[:B]
+            acq_s += time.time() - t0
+            n_dec += 1
+            # ---- run the batch on the calendar
+            X = V.from_unit(Ub)
+            if conv:
+                X = furnace_x(X, fixed)
+            recs = vlab.run(X)
+            if conv:
+                q_day = [(slot + q) // R for q in range(len(Ub))]
+                days_run = np.array([float(staffed[k]) + 1.0 if k < len(staffed) else np.inf for k in q_day])
+                slot += len(Ub)
+                ind_mask = ind_rng.random(len(Ub)) < CONV_INDENT_SHARE
+                t_end = float(days_run[np.isfinite(days_run)].max()) if np.isfinite(days_run).any() else np.inf
+                # a person reviews the results and plans the next batch: a decision window of half a day to three
+                # days of calendar time; the next batch starts on the first staffed day after it
+                w = float(win_rng.uniform(0.5, 3.0))
+                windows.append(round(w, 3))
+                nxt = int(np.searchsorted(staffed, t_end - 1.0 + w, side="left"))
+                slot = max(slot, nxt * R)
+            else:
+                ind_mask = None
+                mins = V.cycle_min(X[:, V.I_TG])
+                days_run = day + np.cumsum(mins) / auto_min_per_day
+                t_end = float(days_run[-1])
+                day = t_end
+            if anim:
+                while adays and t_end > adays[0]:
+                    d_ = adays.pop(0)
+                    if model.gp is not None:
+                        mu_, var_ = model.gp.predict(Us_t)
+                        snaps.append(np.stack([mu_.numpy(), np.sqrt(np.maximum(var_.numpy(), 0))]).astype(np.float32))
+                    else:
+                        snaps.append(np.full((2, len(Us)), np.nan, np.float32))
+                    snap_days.append(d_)
+                    snap_n.append(ds.n_runs)
+                run_days.extend([float(d) if np.isfinite(d) else -1.0 for d, r in zip(days_run, recs) if r is not None])
+            # checkpoints that fall before this batch's results: the model as it stood
+            while qdays and t_end > qdays[0]:
+                quality.append(_quality(qdays.pop(0), model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac_prev))
+            # per-run counters (one coupon = one forest when any stripe is 50 um or taller)
+            for q, rec in enumerate(recs):
+                if not np.isfinite(days_run[q]) or days_run[q] > horizon:
+                    continue
+                if rec is None:
+                    per_run.append((days_run[q], 0, 0))
+                    continue
+                grown = int(float(np.max(rec["H_obs"][:, -1])) >= FOREST_UM)
+                if conv:
+                    tested = int(bool(rec["indented"][0]) and bool(ind_mask[q]))
+                else:
+                    tested = int(bool(np.any(rec["indented"])))
+                per_run.append((days_run[q], grown, tested))
+            if conv:
+                ds.add(Ub, recs, indent_mask=ind_mask)
+            else:
+                ds.add(Ub, recs)
+            if ofat is not None:
+                mid = 0 if conv else 1
+                yb = np.array([math.log(r["H_obs"][mid, -1] + 1.0) if r is not None else np.nan for r in recs])
+                ofat.update(Ub, yb)
+            model.update(*ds.arrays("H"), Uend=ds.get("Uend"))
+            frac, _ = C.recommend(model, ds, truth, Hmax)
+            frac_prev = float(frac)
+            if t_end <= horizon:
+                best_curve.append((round(t_end, 3), round(float(frac), 5)))
+                for pct in (5, 2, 1):
+                    if str(pct) not in hits and frac >= 1 - pct / 100:
+                        hits[str(pct)] = round(t_end, 3)
+            if verbose and quality:
+                q = quality[-1]
+                print(arm, seed, q["day"], f"{time.time() - t_start:.0f}s", q["n_runs"], q.get("rmse_logH"),
+                      q.get("cover90"), round(frac_prev, 3), flush=True)
+        while qdays:                                     # the horizon: the model with everything in hand
+            quality.append(_quality(qdays.pop(0), model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac_prev))
+    finally:
+        if cm:
+            cm.__exit__()
+    # daily counters
+    per_run = np.array(per_run) if per_run else np.zeros((0, 3))
+    edges = np.arange(0, int(math.ceil(horizon)) + 1)
+    cnt = lambda w: np.histogram(per_run[:, 0], bins=edges, weights=w)[0] if len(per_run) else np.zeros(len(edges) - 1)
+    runs_d = np.cumsum(cnt(np.ones(len(per_run)))).astype(int)
+    grown_d = np.cumsum(cnt(per_run[:, 1] if len(per_run) else None)).astype(int)
+    tested_d = np.cumsum(cnt(per_run[:, 2] if len(per_run) else None)).astype(int)
+    by_year = {}
+    for yv in (1, 2, 5, 10):
+        k = int(round(yv * YEAR)) - 1
+        if k < len(runs_d):
+            by_year[str(yv)] = dict(runs=int(runs_d[k]), forests=int(grown_d[k]), tested=int(tested_d[k]))
+    import botorch
+    row = dict(
+        arm=arm, lab=lab, policy=pol, seed=seed, years=years, horizon_days=horizon, ready_day=round(ready, 3),
+        water=("set by a bubbler" if bubbler else "not set") if conv else "set", conv_fixed=fixed if conv else None,
+        auto_rate_forests_per_year=round(rate, 1) if not conv else None,
+        n_runs=ds.n_runs, n_fault=ds.n_fault, n_indent=ds.n_indent, n_decisions=n_dec, H_max_um=Hmax,
+        hits=hits, decision_windows_days=windows[:200], best_curve=best_curve, quality=quality, by_year=by_year,
+        cum_week=dict(day=edges[1::7].tolist(), runs=runs_d[::7].tolist(), forests=grown_d[::7].tolist(),
+                      tested=tested_d[::7].tolist()),
+        seeds=dict(arm_seed=s, lab_noise=10_000 + s, policy=s, ofat=70_000 + s, indent_draw=80_000 + s,
+                   calendar=50_000 + s, decision_windows=60_000 + s, sobol_scramble="from the policy Generator", init_sobol=99_000 + s,
+                   reference_set=4242 + s, torch=s, botorch_fit="torch.manual_seed(seed + n_obs) before each fit",
+                   inducing=s + 9173, test_set=777),
+        standin=standin_params(),
+        furnace_max_um=furnace_max()["H_max_um"],
+        source=dict(truth="simulation/campaign/virtual_lab.py (PR 70 campaign run), stand-in for child 2",
+                    policy="simulation/campaign/engine.py acquisition; OFAT here; stand-in for child 4",
+                    facility="operations model rate and BYU calendar (PR 70 ping H), stand-in for child 1",
+                    oracle="simulation/campaign/out/truth_max.json"),
+        timing=dict(total_s=round(time.time() - t_start, 2), acquisition_s=round(acq_s, 2),
+                    hyperfit_s=round(model.fit_s, 2)),
+        versions=dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
+                      botorch=botorch.__version__),
+    )
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if anim:
+        runs_U = ds.get("runs").astype(np.float32)
+        yH = ds.get("yH")
+        per = 1 if conv else V.N_STRIPES * int(np.sum(V.INSITU_FRAC * 1.0 >= 0))
+        np.savez_compressed(out_dir / f"{arm}_y{years:g}_s{seed}_anim.npz", snaps=np.array(snaps, np.float32),
+                            snap_days=np.array(snap_days, np.float32), snap_n=np.array(snap_n, np.int32),
+                            runs_U=runs_U, run_days=np.array(run_days[:len(runs_U)], np.float32),
+                            slice_U=Us.astype(np.float32))
+        row["anim_file"] = f"{arm}_y{years:g}_s{seed}_anim.npz"
+    (out_dir / f"{arm}_y{years:g}_s{seed}.json").write_text(json.dumps(row))
+    return row
+
+
+def _one(task):
+    arm, seed, years, out_dir = task
+    p = Path(out_dir) / f"{arm}_y{years:g}_s{seed}.json"
+    if p.exists():
+        return str(p), "skip"
+    t = time.time()
+    run_arm(arm, seed, years, Path(out_dir))
+    return str(p), round(time.time() - t, 1)
+
+
+def parse_seeds(s: str):
+    out = []
+    for part in s.split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out += list(range(int(a), int(b) + 1))
+        else:
+            out.append(int(part))
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arms", default="auto,conv")
+    ap.add_argument("--seeds", default="0-11")
+    ap.add_argument("--years", type=float, default=5.0)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--out", default=str(OUT / "rows"))
+    ap.add_argument("--verbose", action="store_true")
+    a = ap.parse_args()
+    tasks = [(arm, sd, a.years, a.out) for arm in a.arms.split(",") for sd in parse_seeds(a.seeds)]
+    # longest first: autonomous arms before conventional ones
+    tasks.sort(key=lambda t: (ARMS[t[0]]["lab"] != "autonomous", t[1]))
+    if a.workers <= 1:
+        for t in tasks:
+            print(_one(t), flush=True)
+    else:
+        from multiprocessing import get_context
+        with get_context("spawn").Pool(a.workers) as pool:
+            for r in pool.imap_unordered(_one, tasks):
+                print(r, flush=True)

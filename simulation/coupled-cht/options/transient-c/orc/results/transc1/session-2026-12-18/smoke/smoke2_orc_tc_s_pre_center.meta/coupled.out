@@ -1,0 +1,2 @@
+{"ends": {"T_inlet": 324.09653254451433, "T_backflow": 453.8336707896326, "wall_m250": 346.33085740618793, "wall_p250": 381.04943663610334}, "gas": {"AR": 875.0, "H2": 625.0}, "iface": 4658, "fluid": {"mdot_kg_s": 2.6929820060010735e-05, "deltaT": 0.025, "n_sub": 40, "init": {"src": "~/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/smoke2_tc_center_ss/1500/gas", "fields": 4}, "h_relax": 0.5}}
+{"returncode": 0, "seconds": 535.8, "tail": ["fluid=0 solid=0"]}

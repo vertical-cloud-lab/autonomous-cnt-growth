@@ -1,0 +1,13 @@
+# Xiang et al., arXiv:0708.0661 (2007) = J. Phys. Chem. C 112, 4892 (2008), doi:10.1021/jp710730x; Fig. S1b (preprint p. 15)
+# MWNT array length vs reaction time, floating-catalyst CVD; squares, each a separate growth (ex situ)
+# method: vector path vertices / marker rectangles read from the PDF (digitize_xiang2007.py); axes calibrated on tick labels
+# uncertainty: marker centers exact to < 0.01 axis units; scatter of the growths not given; height only
+time_h,length_mm
+-0.0011,0.0006
+0.1662,0.33
+0.3322,0.7112
+0.4998,1.0201
+0.6659,1.2298
+0.9992,1.5105
+1.999,1.8503
+2.9992,2.001

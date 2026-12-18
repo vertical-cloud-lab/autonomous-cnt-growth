@@ -1,0 +1,1850 @@
+{
+ "base: hotel 24, unattended": {
+  "drivers": {
+   "year": 1.0,
+   "runs": 4649.61,
+   "coupons": 4739.28,
+   "wafers": 394.94,
+   "forests": 4576.48,
+   "batches": 98.735,
+   "evap_hours": 296.205,
+   "cyl_hydrogen": 25.805,
+   "cyl_ethylene": 1.985,
+   "cyl_argon": 31.98,
+   "cylinders": 59.77,
+   "restocks": 472.37,
+   "carriers_broken": 7.015,
+   "kwh": 8427.11267255798,
+   "hotel_carriers": 50
+  },
+  "lines": [
+   {
+    "id": "K01",
+    "item": "Silicon wafers, 100 mm, prime, 500 um, with 100 nm thermal oxide (12 coupons of 20 x 20 mm each)",
+    "category": "consumables bought",
+    "driver": "wafers",
+    "qty": 394.94,
+    "low": 10513.3028,
+    "high": 18751.7512,
+    "source": "University Wafer: ID 1066 at $26.62 (order site) and $47.48 (web store), 2026; BOM G31 range $20 to $60"
+   },
+   {
+    "id": "K02",
+    "item": "Hydrogen, UHP, small cylinder (60 ft3, safety option B)",
+    "category": "consumables bought",
+    "driver": "cyl_hydrogen",
+    "qty": 25.805,
+    "low": 1548.3,
+    "high": 2580.5,
+    "source": "no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+   },
+   {
+    "id": "K03",
+    "item": "Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_ethylene",
+    "qty": 1.985,
+    "low": 595.5,
+    "high": 1270.4,
+    "source": "UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+   },
+   {
+    "id": "K04",
+    "item": "Argon, UHP, size 300 (336 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_argon",
+    "qty": 31.98,
+    "low": 1732.6764,
+    "high": 2553.9228,
+    "source": "UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300"
+   },
+   {
+    "id": "K05",
+    "item": "Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2555.0,
+    "low": 562.1,
+    "high": 1277.5,
+    "source": "$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)"
+   },
+   {
+    "id": "K06",
+    "item": "BYU Chemistry Stores order fee per cylinder",
+    "category": "consumables bought",
+    "driver": "cylinders",
+    "qty": 59.77,
+    "low": 717.24,
+    "high": 1195.4,
+    "source": "chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'"
+   },
+   {
+    "id": "K08",
+    "item": "Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 365.0,
+    "high": 365.0,
+    "source": "RKI 81-F004RK-LV at Transcat, $365"
+   },
+   {
+    "id": "K09",
+    "item": "Quartz carriers worn out (chipped notches), 5 % of the set a year",
+    "category": "consumables bought",
+    "driver": "hotel_carriers",
+    "qty": 2.5,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)"
+   },
+   {
+    "id": "K10",
+    "item": "Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",
+    "category": "consumables bought",
+    "driver": "forests",
+    "qty": 4576.48,
+    "low": 2288.24,
+    "high": 6864.719999999999,
+    "source": "assumption"
+   },
+   {
+    "id": "K11",
+    "item": "CNT waste bags and sealed containers",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)"
+   },
+   {
+    "id": "K12",
+    "item": "Indenter punches: tungsten carbide rod cut and lapped, two a year",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2.0,
+    "low": 30.0,
+    "high": 110.0,
+    "source": "BOM M13 and M13b ($15 to $55)"
+   },
+   {
+    "id": "K20",
+    "item": "Catalyst films: BYU cleanroom evaporator time",
+    "category": "consumables made in-house",
+    "driver": "evap_hours",
+    "qty": 296.205,
+    "low": 8886.15,
+    "high": 23696.399999999998,
+    "source": "assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands"
+   },
+   {
+    "id": "K21",
+    "item": "Evaporation sources: Fe and Al2O3 pellets, crucible wear",
+    "category": "consumables made in-house",
+    "driver": "batches",
+    "qty": 98.735,
+    "low": 493.675,
+    "high": 1974.7,
+    "source": "assumption"
+   },
+   {
+    "id": "K22",
+    "item": "Scribing: diamond scribe tips, tape, solvents",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 4739.28,
+    "low": 236.964,
+    "high": 947.856,
+    "source": "assumption"
+   },
+   {
+    "id": "K30",
+    "item": "Electricity",
+    "category": "utilities",
+    "driver": "kwh",
+    "qty": 8427.11267255798,
+    "low": 421.355633627899,
+    "high": 893.2739432911459,
+    "source": "Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+   },
+   {
+    "id": "K31",
+    "item": "Make-up air: conditioning and moving 750 cfm",
+    "category": "utilities",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 1650.0,
+    "high": 3000.0,
+    "source": "simulation/power-utilities README (run 5, claude/simulation-wave)"
+   },
+   {
+    "id": "L:operator",
+    "item": "operator: 505 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 504.697190558608,
+    "low": 6863.8817915970685,
+    "high": 9648.17001761127,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:operator (cleanroom trained)",
+    "item": "operator (cleanroom trained): 247 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 246.8375,
+    "low": 3356.99,
+    "high": 4718.730778125,
+    "source": "same as operator"
+   },
+   {
+    "id": "L:researcher",
+    "item": "researcher: 143 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 142.62722806506952,
+    "low": 4022.08783143496,
+    "high": 4400.0499858073945,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:trained operator (gas)",
+    "item": "trained operator (gas): 91 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 90.81533433544519,
+    "low": 3915.008196300591,
+    "high": 6159.091433863175,
+    "source": "same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+   },
+   {
+    "id": "L:technician",
+    "item": "technician: 72 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 71.60292588915087,
+    "low": 3086.7699137646437,
+    "high": 4856.106853655917,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "L:technician (vendor service)",
+    "item": "technician (vendor service): 1 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 1.1837943225846244,
+    "low": 177.56914838769364,
+    "high": 295.9485806461561,
+    "source": "assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+   },
+   {
+    "id": "L:H21",
+    "item": "H21 (4 trained people x 8 h a year), operator rate: 32 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 32.0,
+    "low": 435.2,
+    "high": 611.736,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:H22",
+    "item": "H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 48.0,
+    "low": 1353.6,
+    "high": 1480.8000000000002,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:H23",
+    "item": "H23 (4 walk-throughs a year x 2 h), technician rate: 8 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 8.0,
+    "low": 344.8764,
+    "high": 542.5595999999999,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "SIM:repair",
+    "item": "parts used in repairs (simulated failures)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 5071.242158146731,
+    "high": 11031.408469986003,
+    "source": "data/failure_modes.csv parts ranges; failure counts simulated"
+   },
+   {
+    "id": "SIM:maint",
+    "item": "planned maintenance: parts per task and outside services (simulated counts)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 4103.321506905816,
+    "high": 8388.619089307183,
+    "source": "tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"
+   },
+   {
+    "id": "MC:yearly",
+    "item": "maintenance supplies, yearly (ping E's list: MC2, MC17, MC18, MC19, MC20, MC21, MC22, MC23, MC24, MC25, MC26, MC28, MC30)",
+    "category": "maintenance parts and service",
+    "driver": "year",
+    "qty": 1,
+    "low": 792.61,
+    "high": 1268.46,
+    "source": "tools/bom-consumables.csv (ping E), quantities as listed there"
+   }
+  ],
+  "totals": {
+   "consumables bought": [
+    18552.3592,
+    35569.194
+   ],
+   "consumables made in-house": [
+    9616.788999999999,
+    26618.956
+   ],
+   "labor": [
+    23555.983281484958,
+    32713.193249708915
+   ],
+   "maintenance parts and service": [
+    9967.173665052547,
+    20688.487559293186
+   ],
+   "utilities": [
+    2071.355633627899,
+    3893.2739432911458
+   ]
+  },
+  "total": [
+   63763.6607801654,
+   119483.10475229325
+  ],
+  "total_without_utilities": [
+   61692.3051465375,
+   115589.8308090021
+  ],
+  "per_forest": [
+   13.932904935707226,
+   26.108079736455366
+  ],
+  "per_forest_by_cat": {
+   "consumables bought": [
+    4.053849071775688,
+    7.772172936405274
+   ],
+   "consumables made in-house": [
+    2.101350601335524,
+    5.816469426283956
+   ],
+   "labor": [
+    5.147183704830997,
+    7.148112359216891
+   ],
+   "maintenance parts and service": [
+    2.1779126457566838,
+    4.52061137802267
+   ],
+   "utilities": [
+    0.4526089120083337,
+    0.8507136365265764
+   ]
+  }
+ },
+ "hotel 72, unattended": {
+  "drivers": {
+   "year": 1.0,
+   "runs": 5752.06,
+   "coupons": 5816.4,
+   "wafers": 484.7,
+   "forests": 5660.575,
+   "batches": 121.175,
+   "evap_hours": 363.525,
+   "cyl_hydrogen": 34.525,
+   "cyl_ethylene": 2.505,
+   "cyl_argon": 39.58,
+   "cylinders": 76.61,
+   "restocks": 471.925,
+   "carriers_broken": 8.635,
+   "kwh": 9175.290109573556,
+   "hotel_carriers": 146
+  },
+  "lines": [
+   {
+    "id": "K01",
+    "item": "Silicon wafers, 100 mm, prime, 500 um, with 100 nm thermal oxide (12 coupons of 20 x 20 mm each)",
+    "category": "consumables bought",
+    "driver": "wafers",
+    "qty": 484.7,
+    "low": 12902.714,
+    "high": 23013.555999999997,
+    "source": "University Wafer: ID 1066 at $26.62 (order site) and $47.48 (web store), 2026; BOM G31 range $20 to $60"
+   },
+   {
+    "id": "K02",
+    "item": "Hydrogen, UHP, small cylinder (60 ft3, safety option B)",
+    "category": "consumables bought",
+    "driver": "cyl_hydrogen",
+    "qty": 34.525,
+    "low": 2071.5,
+    "high": 3452.5,
+    "source": "no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+   },
+   {
+    "id": "K03",
+    "item": "Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_ethylene",
+    "qty": 2.505,
+    "low": 751.5,
+    "high": 1603.1999999999998,
+    "source": "UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+   },
+   {
+    "id": "K04",
+    "item": "Argon, UHP, size 300 (336 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_argon",
+    "qty": 39.58,
+    "low": 2144.4444,
+    "high": 3160.8588,
+    "source": "UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300"
+   },
+   {
+    "id": "K05",
+    "item": "Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2555.0,
+    "low": 562.1,
+    "high": 1277.5,
+    "source": "$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)"
+   },
+   {
+    "id": "K06",
+    "item": "BYU Chemistry Stores order fee per cylinder",
+    "category": "consumables bought",
+    "driver": "cylinders",
+    "qty": 76.61,
+    "low": 919.3199999999999,
+    "high": 1532.2,
+    "source": "chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'"
+   },
+   {
+    "id": "K08",
+    "item": "Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 365.0,
+    "high": 365.0,
+    "source": "RKI 81-F004RK-LV at Transcat, $365"
+   },
+   {
+    "id": "K09",
+    "item": "Quartz carriers worn out (chipped notches), 5 % of the set a year",
+    "category": "consumables bought",
+    "driver": "hotel_carriers",
+    "qty": 7.300000000000001,
+    "low": 292.0,
+    "high": 876.0000000000001,
+    "source": "assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)"
+   },
+   {
+    "id": "K10",
+    "item": "Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",
+    "category": "consumables bought",
+    "driver": "forests",
+    "qty": 5660.575,
+    "low": 2830.2875,
+    "high": 8490.8625,
+    "source": "assumption"
+   },
+   {
+    "id": "K11",
+    "item": "CNT waste bags and sealed containers",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)"
+   },
+   {
+    "id": "K12",
+    "item": "Indenter punches: tungsten carbide rod cut and lapped, two a year",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2.0,
+    "low": 30.0,
+    "high": 110.0,
+    "source": "BOM M13 and M13b ($15 to $55)"
+   },
+   {
+    "id": "K20",
+    "item": "Catalyst films: BYU cleanroom evaporator time",
+    "category": "consumables made in-house",
+    "driver": "evap_hours",
+    "qty": 363.525,
+    "low": 10905.75,
+    "high": 29082.0,
+    "source": "assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands"
+   },
+   {
+    "id": "K21",
+    "item": "Evaporation sources: Fe and Al2O3 pellets, crucible wear",
+    "category": "consumables made in-house",
+    "driver": "batches",
+    "qty": 121.175,
+    "low": 605.875,
+    "high": 2423.5,
+    "source": "assumption"
+   },
+   {
+    "id": "K22",
+    "item": "Scribing: diamond scribe tips, tape, solvents",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 5816.4,
+    "low": 290.82,
+    "high": 1163.28,
+    "source": "assumption"
+   },
+   {
+    "id": "K30",
+    "item": "Electricity",
+    "category": "utilities",
+    "driver": "kwh",
+    "qty": 9175.290109573556,
+    "low": 458.76450547867785,
+    "high": 972.5807516147969,
+    "source": "Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+   },
+   {
+    "id": "K31",
+    "item": "Make-up air: conditioning and moving 750 cfm",
+    "category": "utilities",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 1650.0,
+    "high": 3000.0,
+    "source": "simulation/power-utilities README (run 5, claude/simulation-wave)"
+   },
+   {
+    "id": "L:operator",
+    "item": "operator: 564 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 563.7536148313305,
+    "low": 7667.049161706095,
+    "high": 10777.136916326837,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:operator (cleanroom trained)",
+    "item": "operator (cleanroom trained): 303 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 302.9375,
+    "low": 4119.95,
+    "high": 5791.180453125,
+    "source": "same as operator"
+   },
+   {
+    "id": "L:researcher",
+    "item": "researcher: 143 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 142.65231434670903,
+    "low": 4022.7952645771948,
+    "high": 4400.823897595974,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:trained operator (gas)",
+    "item": "trained operator (gas): 108 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 108.06810899867287,
+    "low": 4658.767548283738,
+    "high": 7329.173748884543,
+    "source": "same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+   },
+   {
+    "id": "L:technician",
+    "item": "technician: 73 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 73.12736400266,
+    "low": 3152.4877548408713,
+    "high": 4959.494170292201,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "L:technician (vendor service)",
+    "item": "technician (vendor service): 1 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 1.1837943225846244,
+    "low": 177.56914838769364,
+    "high": 295.9485806461561,
+    "source": "assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+   },
+   {
+    "id": "L:H21",
+    "item": "H21 (4 trained people x 8 h a year), operator rate: 32 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 32.0,
+    "low": 435.2,
+    "high": 611.736,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:H22",
+    "item": "H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 48.0,
+    "low": 1353.6,
+    "high": 1480.8000000000002,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:H23",
+    "item": "H23 (4 walk-throughs a year x 2 h), technician rate: 8 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 8.0,
+    "low": 344.8764,
+    "high": 542.5595999999999,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "SIM:repair",
+    "item": "parts used in repairs (simulated failures)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 5751.543207441523,
+    "high": 12248.787866332394,
+    "source": "data/failure_modes.csv parts ranges; failure counts simulated"
+   },
+   {
+    "id": "SIM:maint",
+    "item": "planned maintenance: parts per task and outside services (simulated counts)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 4202.752564711388,
+    "high": 8748.194026481073,
+    "source": "tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"
+   },
+   {
+    "id": "MC:yearly",
+    "item": "maintenance supplies, yearly (ping E's list: MC2, MC17, MC18, MC19, MC20, MC21, MC22, MC23, MC24, MC25, MC26, MC28, MC30)",
+    "category": "maintenance parts and service",
+    "driver": "year",
+    "qty": 1,
+    "low": 792.61,
+    "high": 1268.46,
+    "source": "tools/bom-consumables.csv (ping E), quantities as listed there"
+   }
+  ],
+  "totals": {
+   "consumables bought": [
+    22968.865899999997,
+    44181.677299999996
+   ],
+   "consumables made in-house": [
+    11802.445,
+    32668.78
+   ],
+   "labor": [
+    25932.29527779559,
+    36188.8533668707
+   ],
+   "maintenance parts and service": [
+    10746.905772152912,
+    22265.441892813466
+   ],
+   "utilities": [
+    2108.764505478678,
+    3972.580751614797
+   ]
+  },
+  "total": [
+   73559.27645542717,
+   139277.33331129895
+  ],
+  "total_without_utilities": [
+   71450.51194994849,
+   135304.75255968416
+  ],
+  "per_forest": [
+   12.99501843106525,
+   24.60480310062122
+  ],
+  "per_forest_by_cat": {
+   "consumables bought": [
+    4.0576912946122965,
+    7.8051571262636745
+   ],
+   "consumables made in-house": [
+    2.0850258145153098,
+    5.771282952703568
+   ],
+   "labor": [
+    4.581212205084394,
+    6.3931408676451955
+   ],
+   "maintenance parts and service": [
+    1.8985537285793248,
+    3.9334240590069856
+   ],
+   "utilities": [
+    0.3725353882739259,
+    0.701798095001797
+   ]
+  }
+ },
+ "hotel 72, weeknights only": {
+  "drivers": {
+   "year": 1.0,
+   "runs": 3743.04,
+   "coupons": 3851.28,
+   "wafers": 320.94,
+   "forests": 3684.525,
+   "batches": 80.235,
+   "evap_hours": 240.70499999999998,
+   "cyl_hydrogen": 23.62,
+   "cyl_ethylene": 1.495,
+   "cyl_argon": 25.74,
+   "cylinders": 50.855,
+   "restocks": 472.595,
+   "carriers_broken": 5.655,
+   "kwh": 7811.568214515597,
+   "hotel_carriers": 146
+  },
+  "lines": [
+   {
+    "id": "K01",
+    "item": "Silicon wafers, 100 mm, prime, 500 um, with 100 nm thermal oxide (12 coupons of 20 x 20 mm each)",
+    "category": "consumables bought",
+    "driver": "wafers",
+    "qty": 320.94,
+    "low": 8543.4228,
+    "high": 15238.231199999998,
+    "source": "University Wafer: ID 1066 at $26.62 (order site) and $47.48 (web store), 2026; BOM G31 range $20 to $60"
+   },
+   {
+    "id": "K02",
+    "item": "Hydrogen, UHP, small cylinder (60 ft3, safety option B)",
+    "category": "consumables bought",
+    "driver": "cyl_hydrogen",
+    "qty": 23.62,
+    "low": 1417.2,
+    "high": 2362.0,
+    "source": "no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+   },
+   {
+    "id": "K03",
+    "item": "Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_ethylene",
+    "qty": 1.495,
+    "low": 448.50000000000006,
+    "high": 956.8000000000001,
+    "source": "UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+   },
+   {
+    "id": "K04",
+    "item": "Argon, UHP, size 300 (336 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_argon",
+    "qty": 25.74,
+    "low": 1394.5931999999998,
+    "high": 2055.5964,
+    "source": "UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300"
+   },
+   {
+    "id": "K05",
+    "item": "Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2555.0,
+    "low": 562.1,
+    "high": 1277.5,
+    "source": "$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)"
+   },
+   {
+    "id": "K06",
+    "item": "BYU Chemistry Stores order fee per cylinder",
+    "category": "consumables bought",
+    "driver": "cylinders",
+    "qty": 50.855,
+    "low": 610.26,
+    "high": 1017.0999999999999,
+    "source": "chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'"
+   },
+   {
+    "id": "K08",
+    "item": "Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 365.0,
+    "high": 365.0,
+    "source": "RKI 81-F004RK-LV at Transcat, $365"
+   },
+   {
+    "id": "K09",
+    "item": "Quartz carriers worn out (chipped notches), 5 % of the set a year",
+    "category": "consumables bought",
+    "driver": "hotel_carriers",
+    "qty": 7.300000000000001,
+    "low": 292.0,
+    "high": 876.0000000000001,
+    "source": "assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)"
+   },
+   {
+    "id": "K10",
+    "item": "Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",
+    "category": "consumables bought",
+    "driver": "forests",
+    "qty": 3684.525,
+    "low": 1842.2625,
+    "high": 5526.7875,
+    "source": "assumption"
+   },
+   {
+    "id": "K11",
+    "item": "CNT waste bags and sealed containers",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)"
+   },
+   {
+    "id": "K12",
+    "item": "Indenter punches: tungsten carbide rod cut and lapped, two a year",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2.0,
+    "low": 30.0,
+    "high": 110.0,
+    "source": "BOM M13 and M13b ($15 to $55)"
+   },
+   {
+    "id": "K20",
+    "item": "Catalyst films: BYU cleanroom evaporator time",
+    "category": "consumables made in-house",
+    "driver": "evap_hours",
+    "qty": 240.70499999999998,
+    "low": 7221.15,
+    "high": 19256.399999999998,
+    "source": "assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands"
+   },
+   {
+    "id": "K21",
+    "item": "Evaporation sources: Fe and Al2O3 pellets, crucible wear",
+    "category": "consumables made in-house",
+    "driver": "batches",
+    "qty": 80.235,
+    "low": 401.175,
+    "high": 1604.7,
+    "source": "assumption"
+   },
+   {
+    "id": "K22",
+    "item": "Scribing: diamond scribe tips, tape, solvents",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 3851.28,
+    "low": 192.56400000000002,
+    "high": 770.2560000000001,
+    "source": "assumption"
+   },
+   {
+    "id": "K30",
+    "item": "Electricity",
+    "category": "utilities",
+    "driver": "kwh",
+    "qty": 7811.568214515597,
+    "low": 390.57841072577986,
+    "high": 828.0262307386532,
+    "source": "Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+   },
+   {
+    "id": "K31",
+    "item": "Make-up air: conditioning and moving 750 cfm",
+    "category": "utilities",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 1650.0,
+    "high": 3000.0,
+    "source": "simulation/power-utilities README (run 5, claude/simulation-wave)"
+   },
+   {
+    "id": "L:operator",
+    "item": "operator: 449 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 448.9392284185375,
+    "low": 6105.57350649211,
+    "high": 8582.258994870077,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:operator (cleanroom trained)",
+    "item": "operator (cleanroom trained): 201 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 200.5875,
+    "low": 2727.99,
+    "high": 3834.581090625,
+    "source": "same as operator"
+   },
+   {
+    "id": "L:researcher",
+    "item": "researcher: 143 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 142.5361485009248,
+    "low": 4019.5193877260795,
+    "high": 4397.240181253531,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:trained operator (gas)",
+    "item": "trained operator (gas): 83 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 82.85020491274207,
+    "low": 3571.6350511961,
+    "high": 5618.896754671921,
+    "source": "same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+   },
+   {
+    "id": "L:technician",
+    "item": "technician: 70 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 70.29273296074005,
+    "low": 3030.2880862076713,
+    "high": 4767.249634760742,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "L:technician (vendor service)",
+    "item": "technician (vendor service): 1 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 1.1837943225846244,
+    "low": 177.56914838769364,
+    "high": 295.9485806461561,
+    "source": "assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+   },
+   {
+    "id": "L:H21",
+    "item": "H21 (4 trained people x 8 h a year), operator rate: 32 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 32.0,
+    "low": 435.2,
+    "high": 611.736,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:H22",
+    "item": "H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 48.0,
+    "low": 1353.6,
+    "high": 1480.8000000000002,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:H23",
+    "item": "H23 (4 walk-throughs a year x 2 h), technician rate: 8 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 8.0,
+    "low": 344.8764,
+    "high": 542.5595999999999,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "SIM:repair",
+    "item": "parts used in repairs (simulated failures)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 4541.160690581823,
+    "high": 10036.11059892571,
+    "source": "data/failure_modes.csv parts ranges; failure counts simulated"
+   },
+   {
+    "id": "SIM:maint",
+    "item": "planned maintenance: parts per task and outside services (simulated counts)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 4071.914811794018,
+    "high": 8173.007178049859,
+    "source": "tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"
+   },
+   {
+    "id": "MC:yearly",
+    "item": "maintenance supplies, yearly (ping E's list: MC2, MC17, MC18, MC19, MC20, MC21, MC22, MC23, MC24, MC25, MC26, MC28, MC30)",
+    "category": "maintenance parts and service",
+    "driver": "year",
+    "qty": 1,
+    "low": 792.61,
+    "high": 1268.46,
+    "source": "tools/bom-consumables.csv (ping E), quantities as listed there"
+   }
+  ],
+  "totals": {
+   "consumables bought": [
+    15605.338500000002,
+    30085.015099999997
+   ],
+   "consumables made in-house": [
+    7814.889,
+    21631.356
+   ],
+   "labor": [
+    21766.251580009655,
+    30131.27083682743
+   ],
+   "maintenance parts and service": [
+    9405.685502375842,
+    19477.57777697557
+   ],
+   "utilities": [
+    2040.5784107257798,
+    3828.0262307386533
+   ]
+  },
+  "total": [
+   56632.74299311128,
+   105153.24594454165
+  ],
+  "total_without_utilities": [
+   54592.1645823855,
+   101325.21971380299
+  ],
+  "per_forest": [
+   15.370432550494643,
+   28.539159306706196
+  ],
+  "per_forest_by_cat": {
+   "consumables bought": [
+    4.235373216357604,
+    8.16523570880914
+   ],
+   "consumables made in-house": [
+    2.121003114377023,
+    5.870866936715045
+   ],
+   "labor": [
+    5.907478326245488,
+    8.177789765798149
+   ],
+   "maintenance parts and service": [
+    2.552753883438392,
+    5.286319885731694
+   ],
+   "utilities": [
+    0.5538240100761372,
+    1.0389470096521678
+   ]
+  }
+ },
+ "hotel 72, unattended, in-cell evaporator": {
+  "drivers": {
+   "year": 1.0,
+   "runs": 5752.06,
+   "coupons": 5848.08,
+   "wafers": 278.48,
+   "forests": 5660.575,
+   "batches": 69.62,
+   "evap_hours": 0.0,
+   "cyl_hydrogen": 34.525,
+   "cyl_ethylene": 2.505,
+   "cyl_argon": 39.58,
+   "cylinders": 76.61,
+   "restocks": 471.925,
+   "carriers_broken": 8.635,
+   "kwh": 9175.290109573556,
+   "hotel_carriers": 146
+  },
+  "lines": [
+   {
+    "id": "K02",
+    "item": "Hydrogen, UHP, small cylinder (60 ft3, safety option B)",
+    "category": "consumables bought",
+    "driver": "cyl_hydrogen",
+    "qty": 34.525,
+    "low": 2071.5,
+    "high": 3452.5,
+    "source": "no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+   },
+   {
+    "id": "K03",
+    "item": "Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_ethylene",
+    "qty": 2.505,
+    "low": 751.5,
+    "high": 1603.1999999999998,
+    "source": "UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+   },
+   {
+    "id": "K04",
+    "item": "Argon, UHP, size 300 (336 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_argon",
+    "qty": 39.58,
+    "low": 2144.4444,
+    "high": 3160.8588,
+    "source": "UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300"
+   },
+   {
+    "id": "K05",
+    "item": "Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2555.0,
+    "low": 562.1,
+    "high": 1277.5,
+    "source": "$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)"
+   },
+   {
+    "id": "K06",
+    "item": "BYU Chemistry Stores order fee per cylinder",
+    "category": "consumables bought",
+    "driver": "cylinders",
+    "qty": 76.61,
+    "low": 919.3199999999999,
+    "high": 1532.2,
+    "source": "chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'"
+   },
+   {
+    "id": "K08",
+    "item": "Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 365.0,
+    "high": 365.0,
+    "source": "RKI 81-F004RK-LV at Transcat, $365"
+   },
+   {
+    "id": "K09",
+    "item": "Quartz carriers worn out (chipped notches), 5 % of the set a year",
+    "category": "consumables bought",
+    "driver": "hotel_carriers",
+    "qty": 7.300000000000001,
+    "low": 292.0,
+    "high": 876.0000000000001,
+    "source": "assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)"
+   },
+   {
+    "id": "K10",
+    "item": "Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",
+    "category": "consumables bought",
+    "driver": "forests",
+    "qty": 5660.575,
+    "low": 2830.2875,
+    "high": 8490.8625,
+    "source": "assumption"
+   },
+   {
+    "id": "K11",
+    "item": "CNT waste bags and sealed containers",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)"
+   },
+   {
+    "id": "K12",
+    "item": "Indenter punches: tungsten carbide rod cut and lapped, two a year",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2.0,
+    "low": 30.0,
+    "high": 110.0,
+    "source": "BOM M13 and M13b ($15 to $55)"
+   },
+   {
+    "id": "K40",
+    "item": "Silicon wafers, 100 mm, prime, bare (21 coupons of 15 x 15 mm each)",
+    "category": "consumables bought",
+    "driver": "wafers",
+    "qty": 278.48,
+    "low": 6405.040000000001,
+    "high": 6405.040000000001,
+    "source": "design/substrate/throughput.py: RVM W100S-1, $23 a wafer in a lot of 25"
+   },
+   {
+    "id": "K41",
+    "item": "Cutting coupons: hand scribe (one-time kit) or a shared dicing saw",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 5848.08,
+    "low": 0.0,
+    "high": 14561.719200000001,
+    "source": "design/substrate/throughput.py: Utah Nanofab saw at $104.72 an hour, 20 to 30 min a wafer of 21 coupons"
+   },
+   {
+    "id": "K42",
+    "item": "In-cell evaporator: Al2O3 and Fe charge, liners, QCM crystals, filaments",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 5848.08,
+    "low": 584.808,
+    "high": 2339.232,
+    "source": "design/substrate/throughput.py (an assumption there); the evaporator's own upkeep is not counted"
+   },
+   {
+    "id": "K30",
+    "item": "Electricity",
+    "category": "utilities",
+    "driver": "kwh",
+    "qty": 9175.290109573556,
+    "low": 458.76450547867785,
+    "high": 972.5807516147969,
+    "source": "Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+   },
+   {
+    "id": "K31",
+    "item": "Make-up air: conditioning and moving 750 cfm",
+    "category": "utilities",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 1650.0,
+    "high": 3000.0,
+    "source": "simulation/power-utilities README (run 5, claude/simulation-wave)"
+   },
+   {
+    "id": "L:operator",
+    "item": "operator: 681 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 680.9472814979973,
+    "low": 9260.883028372764,
+    "high": 13017.49894357684,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:researcher",
+    "item": "researcher: 143 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 142.65231434670903,
+    "low": 4022.7952645771948,
+    "high": 4400.823897595974,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:trained operator (gas)",
+    "item": "trained operator (gas): 108 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 108.06810899867287,
+    "low": 4658.767548283738,
+    "high": 7329.173748884543,
+    "source": "same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+   },
+   {
+    "id": "L:technician",
+    "item": "technician: 73 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 73.12736400266,
+    "low": 3152.4877548408713,
+    "high": 4959.494170292201,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "L:technician (vendor service)",
+    "item": "technician (vendor service): 1 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 1.1837943225846244,
+    "low": 177.56914838769364,
+    "high": 295.9485806461561,
+    "source": "assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+   },
+   {
+    "id": "L:H21",
+    "item": "H21 (4 trained people x 8 h a year), operator rate: 32 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 32.0,
+    "low": 435.2,
+    "high": 611.736,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:H22",
+    "item": "H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 48.0,
+    "low": 1353.6,
+    "high": 1480.8000000000002,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:H23",
+    "item": "H23 (4 walk-throughs a year x 2 h), technician rate: 8 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 8.0,
+    "low": 344.8764,
+    "high": 542.5595999999999,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "SIM:repair",
+    "item": "parts used in repairs (simulated failures)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 5751.543207441523,
+    "high": 12248.787866332394,
+    "source": "data/failure_modes.csv parts ranges; failure counts simulated"
+   },
+   {
+    "id": "SIM:maint",
+    "item": "planned maintenance: parts per task and outside services (simulated counts)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 4202.752564711388,
+    "high": 8748.194026481073,
+    "source": "tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"
+   },
+   {
+    "id": "MC:yearly",
+    "item": "maintenance supplies, yearly (ping E's list: MC2, MC17, MC18, MC19, MC20, MC21, MC22, MC23, MC24, MC25, MC26, MC28, MC30)",
+    "category": "maintenance parts and service",
+    "driver": "year",
+    "qty": 1,
+    "low": 792.61,
+    "high": 1268.46,
+    "source": "tools/bom-consumables.csv (ping E), quantities as listed there"
+   }
+  ],
+  "totals": {
+   "consumables bought": [
+    16471.1919,
+    27573.1613
+   ],
+   "consumables made in-house": [
+    584.808,
+    16900.951200000003
+   ],
+   "labor": [
+    23406.17914446226,
+    32638.034940995713
+   ],
+   "maintenance parts and service": [
+    10746.905772152912,
+    22265.441892813466
+   ],
+   "utilities": [
+    2108.764505478678,
+    3972.580751614797
+   ]
+  },
+  "total": [
+   53317.849322093854,
+   103350.17008542398
+  ],
+  "total_without_utilities": [
+   51209.08481661518,
+   99377.58933380918
+  ],
+  "per_forest": [
+   9.419157827975754,
+   18.25789254367692
+  ],
+  "per_forest_by_cat": {
+   "consumables bought": [
+    2.909808968170195,
+    4.871088414162872
+   ],
+   "consumables made in-house": [
+    0.10331247267282917,
+    2.985730460244764
+   ],
+   "labor": [
+    4.134947270279479,
+    5.765851515260501
+   ],
+   "maintenance parts and service": [
+    1.8985537285793248,
+    3.9334240590069856
+   ],
+   "utilities": [
+    0.3725353882739259,
+    0.701798095001797
+   ]
+  }
+ },
+ "attended hours only": {
+  "drivers": {
+   "year": 1.0,
+   "runs": 1457.36,
+   "coupons": 1584.72,
+   "wafers": 132.06,
+   "forests": 1434.335,
+   "batches": 33.015,
+   "evap_hours": 99.045,
+   "cyl_hydrogen": 10.35,
+   "cyl_ethylene": 0.0,
+   "cyl_argon": 9.67,
+   "cylinders": 20.02,
+   "restocks": 410.715,
+   "carriers_broken": 2.18,
+   "kwh": 6259.837941478238,
+   "hotel_carriers": 50
+  },
+  "lines": [
+   {
+    "id": "K01",
+    "item": "Silicon wafers, 100 mm, prime, 500 um, with 100 nm thermal oxide (12 coupons of 20 x 20 mm each)",
+    "category": "consumables bought",
+    "driver": "wafers",
+    "qty": 132.06,
+    "low": 3515.4372000000003,
+    "high": 6270.208799999999,
+    "source": "University Wafer: ID 1066 at $26.62 (order site) and $47.48 (web store), 2026; BOM G31 range $20 to $60"
+   },
+   {
+    "id": "K02",
+    "item": "Hydrogen, UHP, small cylinder (60 ft3, safety option B)",
+    "category": "consumables bought",
+    "driver": "cyl_hydrogen",
+    "qty": 10.35,
+    "low": 621.0,
+    "high": 1035.0,
+    "source": "no price for a small cylinder found; UT Arlington stockroom 2025 (Airgas resale): UHP size 200 $60.20, size 300 $65.46. Upper end assumed"
+   },
+   {
+    "id": "K03",
+    "item": "Ethylene, small cylinder (a quarter of a size 300, 108 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_ethylene",
+    "qty": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "source": "UT Arlington 2025: $465.03 (EYUHP300); Caltech-Airgas 2016: CP grade size 300 $298.41, research grade size 80 $636.00"
+   },
+   {
+    "id": "K04",
+    "item": "Argon, UHP, size 300 (336 ft3)",
+    "category": "consumables bought",
+    "driver": "cyl_argon",
+    "qty": 9.67,
+    "low": 523.9206,
+    "high": 772.2462,
+    "source": "UT Arlington 2025 (Airgas): $79.86; Caltech-Airgas 2016: UHP size 200 $54.18. Contents: airgas.com AR UHP300"
+   },
+   {
+    "id": "K05",
+    "item": "Cylinder rental, 7 cylinders on site all year (H2, C2H4, 2 Ar in use, 1 % O2 in Ar, a spare H2 and Ar)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2555.0,
+    "low": 562.1,
+    "high": 1277.5,
+    "source": "$0.22 a cylinder-day (Caltech-Airgas 2016) to $0.50 (Penn State General Stores after a year)"
+   },
+   {
+    "id": "K06",
+    "item": "BYU Chemistry Stores order fee per cylinder",
+    "category": "consumables bought",
+    "driver": "cylinders",
+    "qty": 20.02,
+    "low": 240.24,
+    "high": 400.4,
+    "source": "chem.byu.edu/fs-dashboard/chem-stores: 'a fee of $20/order or 20% gas cost (whichever sum is least)'"
+   },
+   {
+    "id": "K08",
+    "item": "Detector calibration gas kit (50 % LEL H2 in air, 34 L, regulator)",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 365.0,
+    "high": 365.0,
+    "source": "RKI 81-F004RK-LV at Transcat, $365"
+   },
+   {
+    "id": "K09",
+    "item": "Quartz carriers worn out (chipped notches), 5 % of the set a year",
+    "category": "consumables bought",
+    "driver": "hotel_carriers",
+    "qty": 2.5,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; price BOM R8. Breakage at transfers is in the simulated parts (F16)"
+   },
+   {
+    "id": "K10",
+    "item": "Lab supplies: gloves, wipes, IPA, labeled archive boxes for tested forests",
+    "category": "consumables bought",
+    "driver": "forests",
+    "qty": 1434.335,
+    "low": 717.1675,
+    "high": 2151.5025,
+    "source": "assumption"
+   },
+   {
+    "id": "K11",
+    "item": "CNT waste bags and sealed containers",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 100.0,
+    "high": 300.0,
+    "source": "assumption; BYU's ULM procedure names no charge for routine pickups (risk.byu.edu)"
+   },
+   {
+    "id": "K12",
+    "item": "Indenter punches: tungsten carbide rod cut and lapped, two a year",
+    "category": "consumables bought",
+    "driver": "year",
+    "qty": 2.0,
+    "low": 30.0,
+    "high": 110.0,
+    "source": "BOM M13 and M13b ($15 to $55)"
+   },
+   {
+    "id": "K20",
+    "item": "Catalyst films: BYU cleanroom evaporator time",
+    "category": "consumables made in-house",
+    "driver": "evap_hours",
+    "qty": 99.045,
+    "low": 2971.35,
+    "high": 7923.6,
+    "source": "assumption: internal cleanroom rates not found; placeholder until the substrate run (design/substrate/) lands"
+   },
+   {
+    "id": "K21",
+    "item": "Evaporation sources: Fe and Al2O3 pellets, crucible wear",
+    "category": "consumables made in-house",
+    "driver": "batches",
+    "qty": 33.015,
+    "low": 165.075,
+    "high": 660.3,
+    "source": "assumption"
+   },
+   {
+    "id": "K22",
+    "item": "Scribing: diamond scribe tips, tape, solvents",
+    "category": "consumables made in-house",
+    "driver": "coupons",
+    "qty": 1584.72,
+    "low": 79.236,
+    "high": 316.944,
+    "source": "assumption"
+   },
+   {
+    "id": "K30",
+    "item": "Electricity",
+    "category": "utilities",
+    "driver": "kwh",
+    "qty": 6259.837941478238,
+    "low": 312.9918970739119,
+    "high": 663.5428217966931,
+    "source": "Provo City Power FY27 general service energy charge $0.05/kWh (plus demand charges); Utah commercial average 10.57 cents (EIA Table 5.6.A, Sep 2026)"
+   },
+   {
+    "id": "K31",
+    "item": "Make-up air: conditioning and moving 750 cfm",
+    "category": "utilities",
+    "driver": "year",
+    "qty": 1.0,
+    "low": 1650.0,
+    "high": 3000.0,
+    "source": "simulation/power-utilities README (run 5, claude/simulation-wave)"
+   },
+   {
+    "id": "L:operator",
+    "item": "operator: 301 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 301.388036000229,
+    "low": 4098.877289603114,
+    "high": 5761.559737207378,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:researcher",
+    "item": "researcher: 143 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 142.59625985740763,
+    "low": 4021.214527978895,
+    "high": 4399.094616601025,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:operator (cleanroom trained)",
+    "item": "operator (cleanroom trained): 83 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 82.5375,
+    "low": 1122.51,
+    "high": 1577.8487531249998,
+    "source": "same as operator"
+   },
+   {
+    "id": "L:technician",
+    "item": "technician: 67 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 66.8650102676637,
+    "low": 2882.5205033843617,
+    "high": 4534.781653102438,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "L:trained operator (gas)",
+    "item": "trained operator (gas): 52 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 52.38736531622949,
+    "low": 2258.395744468261,
+    "high": 3552.908496378418,
+    "source": "same as technician (assumption: EHS will want staff, not students, on the hydrogen and ethylene lines)"
+   },
+   {
+    "id": "L:technician (vendor service)",
+    "item": "technician (vendor service): 1 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 1.1837943225846244,
+    "low": 177.56914838769364,
+    "high": 295.9485806461561,
+    "source": "assumption: UR and MiR service is quote-only (UR offers two on-site preventive visits a year in its plans; no price published)"
+   },
+   {
+    "id": "L:H21",
+    "item": "H21 (4 trained people x 8 h a year), operator rate: 32 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 32.0,
+    "low": 435.2,
+    "high": 611.736,
+    "source": "BYU Physics undergraduate RA wage tiers, Fall 2026: $13.60 to $17.75 an hour (physics.byu.edu/undergraduate/ras). BYU payroll benefit rates 2026: hourly students 0.0 %, students subject to FICA 7.7 % (finserve.byu.edu)"
+   },
+   {
+    "id": "L:H22",
+    "item": "H22 (2 outside campaigns a month x 2 h), researcher rate: 48 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 48.0,
+    "low": 1353.6,
+    "high": 1480.8000000000002,
+    "source": "BYU Physics PhD RA stipend 2026-27: $29,328 (year 1) to $32,084 (year 4) for 20 h a week for 52 weeks (physics.byu.edu/graduate/handbook); students carry no benefit rate"
+   },
+   {
+    "id": "L:H23",
+    "item": "H23 (4 walk-throughs a year x 2 h), technician rate: 8 h",
+    "category": "labor",
+    "driver": "person-hours",
+    "qty": 8.0,
+    "low": 344.8764,
+    "high": 542.5595999999999,
+    "source": "low: BLS median for chemical technicians, May 2025, $29.03 an hour (bls.gov/ooh); high: a BYU lab manager posting, $73,000 to $95,000 a year (builtin.com copy, closed Jun 2026) over 2,080 h. BYU regular staff benefit rate 48.5 % (finserve.byu.edu, 2026)"
+   },
+   {
+    "id": "SIM:repair",
+    "item": "parts used in repairs (simulated failures)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 2811.13016434992,
+    "high": 6934.255782139486,
+    "source": "data/failure_modes.csv parts ranges; failure counts simulated"
+   },
+   {
+    "id": "SIM:maint",
+    "item": "planned maintenance: parts per task and outside services (simulated counts)",
+    "category": "maintenance parts and service",
+    "driver": "simulation",
+    "qty": 1,
+    "low": 3915.5444381083903,
+    "high": 7353.552489203722,
+    "source": "tools/maintenance.csv service_usd (ping E) and data/maintenance_ops.csv parts; task counts simulated"
+   },
+   {
+    "id": "MC:yearly",
+    "item": "maintenance supplies, yearly (ping E's list: MC2, MC17, MC18, MC19, MC20, MC21, MC22, MC23, MC24, MC25, MC26, MC28, MC30)",
+    "category": "maintenance parts and service",
+    "driver": "year",
+    "qty": 1,
+    "low": 792.61,
+    "high": 1268.46,
+    "source": "tools/bom-consumables.csv (ping E), quantities as listed there"
+   }
+  ],
+  "totals": {
+   "consumables bought": [
+    6774.865300000001,
+    12981.8575
+   ],
+   "consumables made in-house": [
+    3215.6609999999996,
+    8900.844
+   ],
+   "labor": [
+    16694.763613822328,
+    22757.237437060416
+   ],
+   "maintenance parts and service": [
+    7519.28460245831,
+    15556.268271343208
+   ],
+   "utilities": [
+    1962.9918970739118,
+    3663.5428217966933
+   ]
+  },
+  "total": [
+   36167.56641335455,
+   63859.75003020032
+  ],
+  "total_without_utilities": [
+   34204.57451628064,
+   60196.207208403626
+  ],
+  "per_forest": [
+   25.215564295199204,
+   44.522200204415505
+  ],
+  "per_forest_by_cat": {
+   "consumables bought": [
+    4.723349357019107,
+    9.050784858488429
+   ],
+   "consumables made in-house": [
+    2.2419176831075025,
+    6.2055544904084465
+   ],
+   "labor": [
+    11.639375469344559,
+    15.866054608623799
+   ],
+   "maintenance parts and service": [
+    5.242348964822241,
+    10.845631091302385
+   ],
+   "utilities": [
+    1.3685728209057937,
+    2.5541751555924477
+   ]
+  }
+ },
+ "_spares_kit_one_time": {
+  "items": [
+   {
+    "id": "F08",
+    "part": "HeatWave 102746-01 heater",
+    "spares": 1,
+    "low": 2000.0,
+    "high": 5000.0
+   },
+   {
+    "id": "F10",
+    "part": "Alicat MC series (G24 to G28 and C12)",
+    "spares": 1,
+    "low": 1841.0,
+    "high": 1841.0
+   },
+   {
+    "id": "F14",
+    "part": "GSO-100 (M02)",
+    "spares": 1,
+    "low": 745.0,
+    "high": 745.0
+   },
+   {
+    "id": "F17",
+    "part": "Intel RealSense D405 (R4)",
+    "spares": 1,
+    "low": 360.0,
+    "high": 360.0
+   },
+   {
+    "id": "F19",
+    "part": "Raspberry Pi 5 (E814)",
+    "spares": 1,
+    "low": 175.0,
+    "high": 175.0
+   },
+   {
+    "id": "MC12 (ping E)",
+    "part": "Spare limit thermocouple (SF8)",
+    "spares": 1,
+    "low": 76.52,
+    "high": 85.2
+   },
+   {
+    "id": "MC13 (ping E)",
+    "part": "Spare in-situ probe thermocouple (M26)",
+    "spares": 1,
+    "low": 80.24,
+    "high": 80.24
+   },
+   {
+    "id": "MC14 (ping E)",
+    "part": "Spare preheater and stage thermocouples (G3 type)",
+    "spares": 2,
+    "low": 155.1,
+    "high": 158.26
+   },
+   {
+    "id": "MC15 (ping E)",
+    "part": "Spare heater thermocouple (G11a)",
+    "spares": 1,
+    "low": 100.0,
+    "high": 400.0
+   },
+   {
+    "id": "MC16 (ping E)",
+    "part": "Aluminum wire, 1.0 mm, 99.999 %, 25 m (thermocouple fixed-point check)",
+    "spares": 1,
+    "low": 221.65,
+    "high": 246.0
+   },
+   {
+    "id": "MC27 (ping E)",
+    "part": "Spare viewport, 4.5 in. CF, Kodial (G17)",
+    "spares": 1,
+    "low": 270.0,
+    "high": 270.0
+   }
+  ],
+  "low": 6024.51,
+  "high": 9360.7
+ }
+}

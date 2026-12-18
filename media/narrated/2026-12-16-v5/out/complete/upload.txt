@@ -1,0 +1,52 @@
+Autonomous CNT growth instrument: narrated status v5, 2026-12-16
+Where the autonomous carbon nanotube (CNT) forest instrument stands on December 16, 2026, narrated for Rob Davis and Brian Jensen (BYU). Version 5 replaces v4 (https://www.youtube.com/watch?v=Z0ajEvhfwhA) and answers its comments. Rob's concern about the cold-wall reactor (his comment at v4 2:14) is answered from 5:29: the closest published copy of our cell grew sparse forests when heated from below only, so we now propose a hot-wall tube furnace with camera slots and a robot-loaded load lock as the baseline, with the cold-wall cell, heated from both sides, as the challenger; two small tests would decide, and the decision (DEC-301) is Rob's and Sterling's. Sterling's notes on v4, and where v5 answers them: crates on pallets 1:03 and 1:18, CAM toolpaths 1:59 and 8:05, V-groove supports 2:12, the cooling circuit 3:24, the gate-valve rest 4:05, the preheater's role 4:35, the site checklist 10:02 and zooms at each robot grip and place 10:22. Every image is a render, a simulation or published data, tagged as such: nothing is built, ordered or approved, and many numbers are agent-proposed until Rob and Brian review them.
+
+Chapters
+0:00 What it is for
+0:52 The parts, out of their boxes
+1:58 How the cold-wall cell is built
+5:28 Rob's concern: a cold wall or a hot wall
+8:04 Shop programs, wiring and custom pieces
+9:37 The lab and the robot
+11:57 One growth run, up close
+16:21 The coupons and their catalyst
+18:06 How many forests a year
+20:05 Models and checks
+21:25 The cell against a hand-run furnace
+22:24 Cost and the proposal
+23:47 Questions for Rob and Brian
+25:40 How to comment
+
+Open questions (answer with the time of the question):
+23:48 1. Which of the 21 science questions should the instrument be built around? (for Rob)
+23:58 2. Which forests should the first recipes grow, to match what your group grows now? (for Rob)
+24:04 3. Is one 15 mm coupon per carrier right, with a 10 to 12 mm catalyst square? (for Rob and Brian)
+24:12 4. Can the catalyst be flat films, graded by a wedge or stripes, with no lithography? (for Rob)
+24:18 5. Should the request include the autonomous evaporator, or should people make coupons by hand? (for Rob)
+24:29 6. Would BYU allow unattended growth runs on nights and weekends? (for Rob, with BYU safety)
+24:37 7. Does the 15-week setup plan fit your students, and who owns each test? (for Rob and Brian)
+24:43 8. Is 0.05 nm the right iron-thickness target for your forests? (for Rob)
+24:49 9. Who joins as co-PIs and senior personnel, and who manages the instrument? (for Rob)
+24:55 10. Materials Research first and CMMI second: who talks with the program officers? (for Rob)
+25:01 11. Can we have your lab's floor plan, with its exhaust, power and doors? (for Rob)
+25:07 12. In your group's cold-wall reactors, what heated the sample, and was the gas preheated? (for Rob)
+25:14 13. What went wrong in them, and how was the sample's temperature measured? (for Rob)
+25:20 14. Did the tube-furnace recipe carry over, and how much do your heights vary now? (for Rob)
+25:26 15. Would a tube furnace with camera slots and a robot-loaded load lock give the imaging you want? (for Rob)
+25:34 16. Can the first camera test and POC-301's reference runs use your tube furnace? (for Rob)
+
+To answer a question or comment on one moment, start your comment with its time, for example 24:06; YouTube turns it into a link to that moment.
+
+Full clips this video cuts from (every step):
+Parts kit: https://youtu.be/YX33mS3i3WU https://youtu.be/WDysWWhOxXA https://youtu.be/RLeaGVdaUSM
+Threads and markings: https://youtu.be/c7hM7PXaPX8
+Chamber build with the new supports, cooling and gate-valve order: https://youtu.be/fE42N5_IY8g
+Machining (FreeCAD CAM G-code on a stock model): https://youtu.be/boOaenDjSWg https://youtu.be/OZpruFlTx6w https://youtu.be/at4CcjQcM9U
+Preheater: https://youtu.be/S_SbeP9MX_o https://youtu.be/gmJlwYDGlGQ
+Robot trips with zooms: https://youtu.be/zTOQF2PAaxU https://youtu.be/KGzggkm5WYY https://youtu.be/p6gw5QlqUb0 https://youtu.be/ApkIm6rVs98
+Other builds and harness: https://youtu.be/m5BAo7h129o https://youtu.be/JxT8Hp-TClY https://youtu.be/T_M5ktzHBHs https://youtu.be/HEkVQgnQnOQ https://youtu.be/IWeFVGq8k2Q https://youtu.be/jUmavhdoDDs https://youtu.be/ZFN3FHg6gRA https://youtu.be/DQHplrCvWH8
+Option C loading, option B's second heater, heat-flow results, option C imaging: https://youtu.be/DitwPIJWCU8 https://youtu.be/8tLmiH2GeTw https://youtu.be/5A6dLe-ByV8 https://youtu.be/QZWUZAPzYOc
+
+Records: https://github.com/vertical-cloud-lab/autonomous-cnt-growth (start with docs/overview.md). Script, cards and build scripts: media/narrated/2026-12-16-v5/. Narration: Kokoro TTS, voice af_heart.
+[4679 characters]
+VIDEO_ID ji1BwoavwBE

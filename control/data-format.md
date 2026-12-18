@@ -107,7 +107,7 @@ class, maker, model, serial, firmware, interface, calibration date, country of m
 
 | Stream | When | Keys |
 |---|---|---|
-| `process` | Every 1 s in `REDUCE` and `GROW`, every 10 s otherwise | `state`; `furnace_T_C`, `furnace_monitor_T_C` (each with `_sigma`); `furnace_sp_C`; `ar_sccm`, `h2_sccm`, `c2h4_sccm` (each with `_sigma`) and their `_sp_sccm`; `tube_p_kPa` (with `_sigma`); `tube_purged_volumes`; the safety chain's inputs (`estop_ok`, `exhaust_ok`, `gas_ok`, `overtemp_ok`, `supply_ok`, `purge_supply_ok`, `endcap_closed`, `cooling_ok`, `doors_closed`, `watchdog_ok`) and outputs (`latched_next`, `heater_enable`, `flammable_enable`, `purge_open`) |
+| `process` | Every 1 s in `REDUCE` and `GROW`, every 10 s otherwise | `state`; `furnace_T_C`, `furnace_monitor_T_C` (each with `_sigma`); `furnace_sp_C`; `ar_sccm`, `h2_sccm`, `c2h4_sccm` (each with `_sigma`) and their `_sp_sccm`; `tube_p_kPa` (with `_sigma`); `tube_purged_volumes`; the safety chain's inputs (`estop_ok`, `exhaust_ok`, `gas_ok`, `overtemp_ok`, `supply_ok`, `purge_supply_ok`, `tube_pressure_ok`, `endcap_closed`, `cooling_ok`, `doors_closed`, `watchdog_ok`) and outputs (`latched_next`, `heater_enable`, `flammable_enable`, `purge_open`); with a water line (issue 84), `water_sp_ppm`, `water_computed_ppm` and `water_hygro_ppm` (units `[ppm]`, each device value with `_sigma`) and `saturator_T_C` |
 | `insitu` | At the recipe's `height_every_s` during `grow` | `height_um`, `height_um_sigma` (later: images by reference, spectra) |
 | `states` | On every transition | `from_state`, `to_state`, `reason` |
 | `commands` | Every command sent or refused | `device`, `command`, `value`, `unit`, `origin` (`recipe`, `supervisor`, `steer:<actor>`), `accepted`, `reason` |
@@ -176,6 +176,42 @@ change needs a pull request that updates this file and the tests together, plus 
 Simulated records may be published at any time. Real records from Rob Davis's group stay out of this
 public repository until he says otherwise. Public release follows the Data Management and Sharing
 Plan. The proposed license for released data is CC BY 4.0, to be set by the plan and BYU.
+
+## Raman stream
+
+Proposed for option C's Raman (issue 84; [`design/in-situ/raman-c/`](../design/in-situ/raman-c/README.md)), not yet
+written by the supervisor. Both heads (the in-situ head on the backlight-side flat, the at-line probe) write the
+`raman` stream: one event per spectrum, on the run's time base. Spectra go to `arrays/` as HDF5 following
+[NXraman](https://manual.nexusformat.org/classes/applications/NXraman.html), one dataset per run and head; the
+event points to them. `cntctl/raman.py` lists the fields (`FIELDS`), simulates the in-situ spectra and fits them;
+`tests/test_raman.py` checks that every field below is documented here.
+
+| Field | Unit | Meaning |
+|---|---|---|
+| `t_s` | s | time on the run's time base (middle of the exposure) |
+| `head` | - | `insitu` or `atline` |
+| `exposure_s` | s | total exposure (the sum of `frames` frames) |
+| `frames` | - | frames summed; each at most 2 s in situ, so the detector stays below full well under the glow |
+| `laser_mW_set` | mW | power asked of the laser, after the head's limit (envelope `raman.laser_mW_at_forest`) |
+| `laser_mW_monitor` | mW | the head's pick-off photodiode, converted at the forest |
+| `stage_x_mm` | mm | focus stage (in situ) or probe stage (at-line) position |
+| `stage_z_mm` | mm | in situ: the line's height above the coupon top; at-line: height up the forest's side |
+| `T_set_C` | °C | growth furnace set point |
+| `T_coupon_C` | °C | coupon thermocouple, if fitted |
+| `spectrum_ref` | - | `arrays/raman_<head>.h5#/entry/data/<index>` (counts against Raman shift, dark-subtracted) |
+| `ID_IG` | - | I(D)/I(G), band areas from the fit (`fit_bands`) |
+| `ID_IG_sigma` | - | its 1-sigma error from the fit's covariance |
+| `G_pos_cm1` | cm⁻¹ | G band center |
+| `G_pos_sigma_cm1` | cm⁻¹ | its 1-sigma error |
+| `G_fwhm_cm1` | cm⁻¹ | G band width (instrument width removed) |
+| `T_forest_C` | °C | forest temperature from the G shift, through the calibration named in `calib_id` |
+| `glow_e_per_px` | e | mean glow counts per pixel under the bands (watch for saturation and fouling) |
+| `saturated` | bool | any pixel above 90 % of full well in any frame |
+| `gas_c2h4_area` | e | C2H4 line area near 1342 cm⁻¹ (on the D band) |
+| `gas_h2_q_area` | e | H2 Q-branch area near 4155 cm⁻¹ (gas reference) |
+| `calib_id` | - | wavenumber calibration (neon lamp, coupon Si line) and G-shift calibration (the hold step before growth) |
+
+At about 2 kB per in-situ spectrum every 2 s, a 20 min growth adds about 1.2 MB.
 
 ## Open questions
 

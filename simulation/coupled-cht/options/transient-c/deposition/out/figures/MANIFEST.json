@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-12-16T09:57:11Z",
+  "git_commit": "304e4d4ceb9b57227d930b3e78e24f38363d3386",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/transient-c/deposition/along_tube.py",
+    "simulation/coupled-cht/options/transient-c/deposition/deposition.py",
+    "simulation/coupled-cht/options/transient-c/deposition/figures.py",
+    "simulation/coupled-cht/options/transient-c/deposition/out/along_center.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/along_high725.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/along_high775.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/along_low.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/along_summary.json",
+    "simulation/coupled-cht/options/transient-c/deposition/out/deposition.json",
+    "simulation/coupled-cht/options/transient-c/deposition/out/deposition_center.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/deposition_high725.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/deposition_high775.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/deposition_low.csv",
+    "simulation/coupled-cht/options/transient-c/deposition/out/transmission_curves.json",
+    "simulation/coupled-cht/options/transient-c/deposition/out/twin_fouling.json"
+  ],
+  "command": "cd simulation/coupled-cht/options && python transient-c/deposition/figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "cantera": "3.2.0"
+  },
+  "files": [
+    {
+      "path": "deposition_per_run.json",
+      "bytes": 1372,
+      "sha256": "92927a63e219c417973f123649ed17a1c63eb69046248e5913bbf4487d613c78"
+    },
+    {
+      "path": "deposition_per_run.png",
+      "bytes": 187986,
+      "sha256": "5d1980bbe6f25a6424440f249e62ce050508a61ce6a3fdc6b28fdbdce03cb8e6"
+    },
+    {
+      "path": "flats_transmission.json",
+      "bytes": 1258,
+      "sha256": "40ab091e9caad6f3bf7d317283f682707b9f471c1999076f265b595b85433574"
+    },
+    {
+      "path": "flats_transmission.png",
+      "bytes": 198489,
+      "sha256": "76122c2101e69d440ec9dbfe38a562c0a3995dfc77147e2f6a951d7a90a7d87e"
+    }
+  ]
+}

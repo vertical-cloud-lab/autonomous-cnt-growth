@@ -1,0 +1,47 @@
+{
+ "plan": "c70-decade",
+ "job": 3,
+ "slice": "c70-decade-3",
+ "runs": {
+  "c70_qnipv_cost_s4_10y": "row (an earlier wave)",
+  "c70_qnipv_cost_s8_10y": "row (an earlier wave)",
+  "c70_qnipv_cost_s12_10y": "row (an earlier wave)",
+  "c70_qnipv_s1_10y": "row (an earlier wave)",
+  "c70_qnipv_s2_10y": "row (an earlier wave)",
+  "c70_qnipv_s6_10y": "row",
+  "c70_qnipv_s10_10y": "row",
+  "c70_qnipv_s14_10y": "row",
+  "c70_ucb_s4_10y": "row",
+  "c70_ucb_s8_10y": "row",
+  "c70_ucb_s12_10y": "row",
+  "c70_ei_s0_10y": "row",
+  "c70_ei_s4_10y": "row",
+  "c70_ei_s8_10y": "row",
+  "c70_ei_s12_10y": "row",
+  "c70_grid_s0_10y": "row",
+  "c70_grid_s2_10y": "no row",
+  "c70_grid_s6_10y": "row",
+  "c70_grid_s10_10y": "no row",
+  "c70_grid_s14_10y": "row",
+  "c70_hybrid_s2_10y": "row",
+  "c70_hybrid_s6_10y": "row",
+  "c70_hybrid_s10_10y": "row",
+  "c70_hybrid_s14_10y": "row",
+  "c70_sobol_s3_10y": "row",
+  "c70_sobol_s7_10y": "row",
+  "c70_sobol_s11_10y": "row",
+  "c70_sobol_s15_10y": "row"
+ },
+ "errors": [
+  [
+   "c70_grid_s2_10y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 58 is not positive-definite)."
+  ],
+  [
+   "c70_grid_s10_10y",
+   "torch._C._LinAlgError: linalg.cholesky: The factorization could not be completed because the input is not positive-definite (the leading minor of order 34 is not positive-definite)."
+  ]
+ ],
+ "n_rows": 21,
+ "n_waiting": 2
+}

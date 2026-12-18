@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from .. import interlocks
+from .. import water as waterlib
 from .base import DeviceError, DeviceInfo, IndentCurve, Reading
 
 K_B_EV = 8.617333e-5
@@ -120,7 +121,8 @@ class SimWorld:
         self.rng = random.Random(self.seed)
         self.t = 0.0
         self.inputs = {"estop_ok": True, "exhaust_ok": True, "gas_ok": True, "overtemp_ok": True, "supply_ok": True,
-                       "purge_supply_ok": True, "endcap_closed": True, "cooling_ok": True, "doors_closed": True}
+                       "purge_supply_ok": True, "tube_pressure_ok": True, "endcap_closed": True, "cooling_ok": True,
+                       "doors_closed": True}
         self.latched = False
         self.reset_pressed = False
         self.req = {"heat": False, "flam": False, "purge_close": False}
@@ -143,6 +145,17 @@ class SimWorld:
         self.mfc_stuck: set[str] = set()
         self.comm_lost: set[str] = set()
         self.pressure_offset_kPa = 0.0
+        self.ps1_trip_kPa = 4.5               # pressure switch PS-1 on the exhaust cross (issue 84)
+        self.tube_cracked = False
+        # water line (issue 84): saturator, MFC-W and the hygrometer at the cross
+        self.site_p_kPa = 85.6                # BYU, about 1,400 m (design/growth/gas-ends/params.yaml)
+        self.water_sp_ppm = 0.0
+        self.sat_T = 10.0
+        self.sat_T_set = 10.0
+        self.water_baseline_ppm = 5.0         # dry gas and walls (REQ-305 asks for under 10 ppm)
+        self.hygro_ppm = self.water_baseline_ppm
+        self.cooler_failed = False
+        self.saturator_dry = False
         self.height_lost = False
         self.robot_fault = False
         self.indenter_overshoot = False
@@ -210,6 +223,21 @@ class SimWorld:
         else:
             self.air_fraction = 1.0
 
+        # exhaust cross: PS-1 opens on high pressure (a switch, not latched; the safety relay latches)
+        self.inputs["tube_pressure_ok"] = self.pressure_kPa_gauge() < self.ps1_trip_kPa
+
+        # water line: the controller recomputes MFC-W from the measured process flow each tick
+        if self.cooler_failed:
+            self.sat_T += (22.0 - self.sat_T) * min(1.0, dt / 600.0)
+        q_main = sum(self.flow.values())
+        actual = 0.0
+        if self.water_sp_ppm > 0 and q_main > 1.0 and not self.saturator_dry:
+            p_abs = self.site_p_kPa + 1.5
+            qc = waterlib.carrier_sccm(self.water_sp_ppm, q_main, self.sat_T_set, p_abs)
+            actual = waterlib.delivered_ppm(min(qc, 50.0), q_main, self.sat_T, p_abs)
+        target = self.water_baseline_ppm + actual
+        self.hygro_ppm += (target - self.hygro_ppm) * min(1.0, dt / 300.0)    # walls: minutes
+
         # the sample: temperature follows the furnace while inside, growth while gas flows
         s = self.sample
         if s.location == "furnace-boat":
@@ -232,7 +260,13 @@ class SimWorld:
             s.temperature_C = AMBIENT_C
 
     def pressure_kPa_gauge(self) -> float:
-        return 0.4 * (sum(self.flow.values()) / 1000.0) + self.pressure_offset_kPa
+        """Exhaust cross: the check valve's 7 mbar and 25 mm of oil while gas leaves through the bubbler, plus the
+        flashback arrestor's drop, linear in flow; nothing when nothing flows, or through a crack
+        (design/growth/gas-ends/out/sizing.md S2)."""
+        q = (sum(self.flow.values()) + (self.purge_bypass_sccm if self.outputs["purge_open"] else 0.0)) / 1000.0
+        if self.tube_cracked:
+            return 0.02 * q + self.pressure_offset_kPa
+        return (0.947 + 0.25 * q if q > 0.01 else 0.0) + self.pressure_offset_kPa
 
     def noise(self, sigma: float) -> float:
         return self.rng.gauss(0.0, sigma)
@@ -428,6 +462,24 @@ class SimRobot(_Dev):
         return None
 
 
+class SimWater(_Dev):
+    """MFC-W, the saturator's cooler controller and the hygrometer, read as one line (issue 84)."""
+    role = "water-line"
+
+    def info(self) -> DeviceInfo:
+        return _info(self.role, "WaterLine", "sim-water-line", "SIM-W-1", "simulated (MFC-W, TC-720, DMT153)")
+
+    def set_water_ppm(self, ppm: float) -> None:
+        self._check_comm()
+        self.w.water_sp_ppm = float(ppm)
+
+    def read(self) -> dict:
+        self._check_comm()
+        w = self.w
+        return {"t_sat_C": w.sat_T + w.noise(0.02), "t_set_C": w.sat_T_set, "computed_ppm": w.water_sp_ppm,
+                "hygro_ppm": max(0.0, w.hygro_ppm * (1.0 + w.noise(0.02))), "baseline_ppm": w.water_baseline_ppm}
+
+
 class SimSafetyIO(_Dev):
     role = "io-node"
 
@@ -460,6 +512,8 @@ class SimSafetyIO(_Dev):
 FAULTS: dict[str, tuple[str, Callable[[SimWorld], None]]] = {
     "estop": ("E-stop pressed", lambda w: w.inputs.__setitem__("estop_ok", False)),
     "exhaust_lost": ("exhaust flow switch opens", lambda w: w.inputs.__setitem__("exhaust_ok", False)),
+    "cooling_lost": ("cell cooling-water flow switch opens (chiller stopped or a hose kinked)",
+                     lambda w: w.inputs.__setitem__("cooling_ok", False)),
     "gas_alarm": ("gas detector alarm relay opens", lambda w: w.inputs.__setitem__("gas_ok", False)),
     "overtemp": ("independent over-temperature relay trips", lambda w: w.inputs.__setitem__("overtemp_ok", False)),
     "endcap_open": ("tube end-cap clamp opens", lambda w: w.inputs.__setitem__("endcap_closed", False)),
@@ -467,7 +521,17 @@ FAULTS: dict[str, tuple[str, Callable[[SimWorld], None]]] = {
     "tc_open": ("control thermocouple reads open", lambda w: setattr(w, "tc_open", True)),
     "tc_disagree": ("control thermocouple drifts 40 C high", lambda w: setattr(w, "tc_offset_C", 40.0)),
     "mfc_stuck": ("ethylene MFC valve stuck", lambda w: w.mfc_stuck.add("c2h4")),
-    "overpressure": ("tube pressure rises 10 kPa (blocked exhaust line)", lambda w: setattr(w, "pressure_offset_kPa", 10.0)),
+    "overpressure": ("main outlet blocked (trap or bubbler): relief RV-1 holds the tube near 3.5 kPa",
+                     lambda w: setattr(w, "pressure_offset_kPa", 2.6)),
+    "outlets_blocked": ("main outlet and relief both blocked: the pressure passes PS-1's 4.5 kPa",
+                        lambda w: setattr(w, "pressure_offset_kPa", 5.0)),
+    "underpressure": ("the tube is drawn below the room (pump valve opened, or no inflow while it cools)",
+                      lambda w: setattr(w, "pressure_offset_kPa", -3.0)),
+    "tube_cracked": ("the quartz tube cracks: the gas leaves through the crack, not the bubbler",
+                     lambda w: setattr(w, "tube_cracked", True)),
+    "cooler_failed": ("the saturator's cooler stops: the saturator warms toward the room",
+                      lambda w: setattr(w, "cooler_failed", True)),
+    "saturator_dry": ("the saturator has run dry: no water reaches the tube", lambda w: setattr(w, "saturator_dry", True)),
     "comm_lost": ("hydrogen MFC stops answering", lambda w: w.comm_lost.add("mfc-h2")),
     "height_lost": ("in-situ height signal lost", lambda w: setattr(w, "height_lost", True)),
     "robot_stop": ("robot protective stop", lambda w: setattr(w, "robot_fault", True)),
@@ -490,9 +554,12 @@ class Instrument:
     robot: object
     io: object
     world: SimWorld | None = None
+    water: object | None = None      # the water line (issue 84); None on an instrument without one
 
     def devices(self) -> list:
-        return [self.furnace, *self.mfcs.values(), self.pressure, self.height, self.balance, self.indenter, self.robot, self.io]
+        extra = [self.water] if self.water is not None else []
+        return [self.furnace, *self.mfcs.values(), self.pressure, self.height, self.balance, self.indenter, self.robot,
+                self.io, *extra]
 
 
 def make_sim_instrument(seed: int = 0, truth: GrowthTruth | None = None, mfc_maker: str = "A",
@@ -508,4 +575,4 @@ def make_sim_instrument(seed: int = 0, truth: GrowthTruth | None = None, mfc_mak
         raise ValueError(f"unknown MFC maker {mfc_maker!r}")
     return Instrument(clock=clock, furnace=SimFurnace(w), mfcs=mfcs, pressure=SimPressure(w),
                       height=SimHeightSensor(w), balance=SimBalance(w), indenter=SimIndenter(w),
-                      robot=SimRobot(w), io=SimSafetyIO(w), world=w)
+                      robot=SimRobot(w), io=SimSafetyIO(w), world=w, water=SimWater(w))

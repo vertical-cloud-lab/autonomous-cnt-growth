@@ -71,8 +71,25 @@ class FrameParams:
                                        #   extension, G95; integration pass, 2026-12-10)
     stand_w: float = 50.8              # cell stand block, 2 x 4 in. 6061 bar (stock size, X)
     stand_d: float = 101.6             # (stock size, Y)
-    stand_top: float = -40.0           # block top: leaves 9.8 mm horns beside the cradle (agent-proposed)
-    cradle_clear: float = 0.5          # cradle radius over the 4.5 in. CF flange radius (agent-proposed)
+    stand_top: float = -30.0           # block top, where the V-groove's faces meet the bar's sides (y = +-50.8); was -40
+                                       #   with the round cradle (v4 note 1:58; design/growth/analysis/supports.py)
+    v_angle: float = 90.0              # V-groove included angle: as stiff up as sideways (agent-proposed). Its faces touch
+                                       #   the 4.5 in. CF flange 40.4 mm out and 40.4 mm below the axis
+    v_relief: tuple = (6.0, 3.0)       # relief slot along the V's apex, width x depth (keeps the apex clear, standard)
+    # locator on the -Z port's flange (holds the cross's slide along X and its roll; supports.py counts the constraints)
+    loc_clear: float = 0.15            # each jack screw's tip to the flange OD, set with a feeler gauge (agent-proposed:
+                                       #   more than the flange's 0.06 mm growth a side at +60 K, supports.py)
+    loc_z: float = -95.25              # jack-screw axis: mid-height of the -Z port's 19.05 mm rotatable ring
+    loc_post: tuple = (50.8, 25.4)     # roll-locator posts, 2 x 1 in. 6061 bar (G60c), x by y
+    loc_post_y0: float = 76.2          # their inner face: 1.2 mm outside the deck's 150 mm stage hole
+    loc_post_top: float = -82.0        # their top, 3.7 mm under the -Z ring's back face
+    jack_len: tuple = (80.0, 50.0)     # M8 jack screws (G60d): through a stand (X) and through a post (Y)
+    # spring hold-down over the inlet flange pair on stand A (supports.py: 200 N keeps both V faces pressed with the
+    # exhaust bellows pumped, twice its 77 N pull)
+    hold_bar: tuple = (25.4, 12.7, 152.4)  # 1 x 1/2 in. 6061 bar (G60e): x, z, y
+    hold_rod_y: float = 65.0           # its two M6 rods, 7.85 mm outside the flange OD
+    hold_bracket_z: float = -110.0     # underside of the two angle brackets on stand A's sides (G60f)
+    hold_spring: tuple = (15.2, 1.83, 25.4, 18.0)  # compression spring (G60g): OD, wire, free length, length at preload
     riser_t: float = 12.7              # furnace platform, 1/2 in. 6061, flat on the deck (the MTI furnace's tube axis
                                        #   is 282.8 mm above its feet, so there is no room for posts; model.py z_deck)
     riser_margin: float = 10.0         # platform beyond the shims under the furnace's feet (agent-proposed)
@@ -101,6 +118,18 @@ def _box(x0, x1, y0, y1, z0, z1):
 
 def _cyl(r, p0, d, h):
     return cq.Solid.makeCylinder(r, h, cq.Vector(*p0), cq.Vector(*d))
+
+
+def _water():
+    """groups/water.py, loaded by path under the key model.load_group uses, so every caller shares one module."""
+    import importlib.util
+    key = "growth_cad_group_water"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, Path(__file__).resolve().parent / "water.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key]
 
 
 def _compound(shapes):
@@ -167,6 +196,102 @@ def screw(at, axis_in, length, m8: bool = False) -> cq.Shape:
     return _place((SCREW8 if m8 else SCREW).solid(length), ex, ey, ez, at)
 
 
+def _hex_nut(af: float, t: float, bore: float, at, axis) -> cq.Shape:
+    """Hex nut, across flats af, thickness t, drawn with the bolt's major-diameter bore so the two only touch;
+    `at` is the center of its face nearest the start of `axis`."""
+    n = cq.Workplane("XY").polygon(6, af / math.cos(math.pi / 6)).extrude(t).faces(">Z").workplane() \
+        .hole(bore).val()
+    ez = tuple(axis)
+    ex = (1, 0, 0) if abs(ez[0]) < 0.9 else (0, 1, 0)
+    ey = _cross(ez, ex)
+    ex = _cross(ey, ez)
+    return _place(n, ex, ey, ez, at)
+
+
+def _shcs(d: float, length: float, at, axis) -> list:
+    """Socket head cap screw, ISO 4762 (M8: head 13 x 8, 6 mm socket), its bearing face at `at`, shank along `axis`;
+    the shank is drawn 0.02 mm under the major diameter so it only touches a tapped hole drawn at the major diameter."""
+    a = cq.Vector(*axis)
+    dk, k, s_af = {8.0: (13.0, 8.0, 6.0)}.get(d, (1.5 * d, d, 0.75 * d))
+    head = _cyl(dk / 2, tuple(cq.Vector(*at) - a * k), axis, k)
+    head = head.cut(_cyl(s_af / 2, tuple(cq.Vector(*at) - a * (k + 0.01)), axis, 0.6 * k))        # socket (drawn round)
+    shank = _cyl(d / 2 - 0.01, at, axis, length)
+    return [head, shank]
+
+
+def _holddown_taps(blk: cq.Shape, p, f) -> cq.Shape:
+    """Stand A's side faces: two M6 tapped holes each for the hold-down brackets (14 mm deep, drawn at 6.0 mm)."""
+    c = p.cross_c2f
+    for sy in (1, -1):
+        for dx in (-8.0, 8.0):
+            blk = blk.cut(_cyl(3.0, (-c + dx, sy * f.stand_d / 2, -88.0), (0, -sy, 0), 14.0))
+    return blk
+
+
+def _locator_and_holddown(p, f, R45: float, zd0: float, lay) -> tuple[list, list, list, list, list]:
+    """Roll-locator posts and the four M8 jack screws on the -Z port's flange; the spring hold-down on stand A.
+    Returns (locator posts, locator screws and nuts, hold-down bar, hold-down rods, springs, washers, nuts and bracket
+    screws, hold-down brackets). Every M8 screw tip sits loc_clear off the flange OD."""
+    c = p.cross_c2f
+    tip = R45 + f.loc_clear
+    loc, scr, hold, hw, brk = [], [], [], [], []
+    # X: through each stand from its outer face; jam nut on the outer face (DIN 439 M8: 13 AF x 5)
+    Lx, Ly = f.jack_len
+    for sx in (1, -1):
+        at = (sx * (tip + Lx), 0.0, f.loc_z)
+        scr += _shcs(8.0, Lx, at, (-sx, 0, 0))
+        scr.append(_hex_nut(13.0, 5.0, 8.0, (sx * (c + f.stand_w / 2), 0.0, f.loc_z), (sx, 0, 0)))
+    # Y: two posts on the deck, a jack screw through each
+    px, py = f.loc_post
+    for sy in (1, -1):
+        y0, y1 = sorted((sy * f.loc_post_y0, sy * (f.loc_post_y0 + py)))
+        post = _box(-px / 2, px / 2, y0, y1, p.z_deck, f.loc_post_top)
+        post = post.cut(_cyl(4.0, (0, y0 - 1, f.loc_z), (0, 1, 0), py + 2))                   # M8, tapped through
+        for x in (-12.7, 12.7):
+            post = post.cut(_cyl(3.0, (x, (y0 + y1) / 2, p.z_deck), (0, 0, 1), 15.0))          # M6, 15 deep
+            scr.append(screw((x, (y0 + y1) / 2, zd0), (0, 0, 1), 20.0))
+            lay.tapped.append(("deck to roll-locator post, M6 x 20", 6.0, 20.0, p.deck_t, 15.0))
+        loc.append(post)
+        at = (0.0, sy * (tip + Ly), f.loc_z)
+        scr += _shcs(8.0, Ly, at, (0, -sy, 0))
+        scr.append(_hex_nut(13.0, 5.0, 8.0, (0.0, sy * (f.loc_post_y0 + py), f.loc_z), (0, sy, 0)))
+    lay.screws[20.0] = lay.screws.get(20.0, 0) + 4
+    # hold-down on stand A (x = -c): bar on the flange pair's top, two rods down to brackets, springs underneath
+    bx, bz, by = f.hold_bar
+    bar = _box(-c - bx / 2, -c + bx / 2, -by / 2, by / 2, R45, R45 + bz)
+    for sy in (1, -1):
+        bar = bar.cut(_cyl(3.3, (-c, sy * f.hold_rod_y, R45 - 1), (0, 0, 1), bz + 2))
+    hold.append(bar)
+    zb = f.hold_bracket_z
+    t_a, leg = 6.35, 38.1                                           # 1-1/2 x 1-1/2 x 1/4 in. angle (G60f)
+    od, wire, free, pre = f.hold_spring
+    for sy in (1, -1):
+        y_face = sy * f.stand_d / 2
+        v = _box(-c - 15.0, -c + 15.0, *sorted((y_face, y_face + sy * t_a)), zb, zb + leg)
+        h = _box(-c - 15.0, -c + 15.0, *sorted((y_face, y_face + sy * leg)), zb, zb + t_a)
+        br = v.fuse(h).clean()
+        br = br.cut(_cyl(3.3, (-c, sy * f.hold_rod_y, zb - 1), (0, 0, 1), t_a + 2))
+        for dx in (-8.0, 8.0):
+            br = br.cut(_cyl(3.3, (-c + dx, y_face - sy * 1, -88.0), (0, sy, 0), t_a + 2))
+            hw.append(screw((-c + dx, y_face + sy * t_a, -88.0), (0, -sy, 0), 16.0))
+            lay.tapped.append(("hold-down bracket to stand A, M6 x 16", 6.0, 16.0, t_a, 14.0))
+        brk.append(br)
+        y = sy * f.hold_rod_y
+        z_top = R45 + bz + 5.0 + 1.0
+        z_bot = zb - pre - 1.6 - 10.0 - 1.0
+        hw.append(_cyl(2.99, (-c, y, z_bot), (0, 0, 1), z_top - z_bot))                       # M6 rod (G60h)
+        hw.append(_hex_nut(10.0, 5.0, 6.0, (-c, y, R45 + bz), (0, 0, 1)))                     # nut on the bar
+        spring = _cyl(od / 2, (-c, y, zb - pre), (0, 0, 1), pre).cut(
+            _cyl(od / 2 - wire, (-c, y, zb - pre - 1), (0, 0, 1), pre + 2))                    # spring at preload
+        hw.append(spring)
+        hw.append(_cyl(9.0, (-c, y, zb - pre - 1.6), (0, 0, 1), 1.6).cut(
+            _cyl(3.2, (-c, y, zb - pre - 2.6), (0, 0, 1), 3.6)))                               # washer
+        hw.append(_hex_nut(10.0, 5.0, 6.0, (-c, y, zb - pre - 1.6 - 5.0), (0, 0, 1)))          # nut and jam nut
+        hw.append(_hex_nut(10.0, 5.0, 6.0, (-c, y, zb - pre - 1.6 - 10.0), (0, 0, 1)))
+    lay.screws[16.0] = lay.screws.get(16.0, 0) + 4
+    return loc, scr, hold, hw, brk
+
+
 def cut_len(L: float) -> float:
     return round(L / FP.cut_step) * FP.cut_step
 
@@ -231,6 +356,11 @@ def build(p, P: dict, part, exhaust_info: dict | None = None) -> dict:
         "furnace_riser": ("aluminum 6061", "#9aa6b2", "G61", 5, (0, 0, 150)),
         "furnace_riser_screws": ("stainless 18-8", "#8c939a", "G70i", 5, (0, 0, 220)),
         "furnace_shims": ("aluminum 6061", "#b9c1c9", "G61a", 5, (0, 0, 190)),
+        "cell_locator": ("aluminum 6061", "#9aa6b2", "G60c", 5, (0, 0, -150)),
+        "cell_locator_screws": ("stainless 304", "#4a4f55", "G60d; G60b", 7, (0, 0, -200)),
+        "cell_holddown": ("aluminum 6061", "#9aa6b2", "G60e", 15, (0, 0, 160)),
+        "cell_holddown_brackets": ("aluminum 6061", "#9aa6b2", "G60f", 15, (0, 0, -120)),
+        "cell_holddown_hw": ("stainless 304", "#8c939a", "G60g; G60h; G60i; G60j", 15, (0, 0, 200)),
     }
     for n, (mat, col, bom, step, ex) in spec.items():
         out[n] = part(shapes[n], mat, col, bom, step, explode=ex)
@@ -368,15 +498,23 @@ def _build(p, P: dict):
         panel = panel.cut(_cyl(d / 2, (x, yp0 - 1, z), (0, 1, 0), f.plate_t_panel + 2))
     lay.screws[12.0] = lay.screws.get(12.0, 0) + len(panel_scr)
 
-    # ---------------------------------------------------------------- cell stands: saddle blocks under the +-X CF joints
+    # ---------------------------------------------------------------- cell stands: V-groove blocks under the +-X CF joints
+    # v4 note 1:58: a round cradle holds the flange up and sideways but lets the cross roll about its axis and slide along
+    # it; a 90 deg V holds the same two directions through two lines and adds no constraint (supports.py)
     c, R45 = p.cross_c2f, p.cf45_od / 2
-    r_cr = R45 + f.cradle_clear
-    zc_cr = -R45 + r_cr                               # cradle bottom touches the flange bottom
+    half = math.radians(f.v_angle / 2)
+    z_apex = -R45 / math.sin(half)                    # V faces tangent to the flange OD
+    vw, vd = f.v_relief
     stands, st_scr = [], []
     for sg in (1, -1):
         xc = sg * c
         blk = _box(xc - f.stand_w / 2, xc + f.stand_w / 2, -f.stand_d / 2, f.stand_d / 2, p.z_deck, f.stand_top)
-        blk = blk.cut(_cyl(r_cr, (xc - f.stand_w, 0, zc_cr), (1, 0, 0), 2 * f.stand_w))
+        L = 120.0
+        vee = (cq.Workplane("YZ", origin=(xc - f.stand_w, 0, 0))
+               .polyline([(0.0, z_apex), (L * math.tan(half), z_apex + L), (-L * math.tan(half), z_apex + L)]).close()
+               .extrude(2 * f.stand_w).val())
+        blk = blk.cut(vee).cut(_box(xc - f.stand_w, xc + f.stand_w, -vw / 2, vw / 2, z_apex - vd, z_apex + 1.0))
+        blk = blk.cut(_cyl(4.0, (xc - f.stand_w, 0, f.loc_z), (1, 0, 0), 2 * f.stand_w))   # M8 jack screw, tapped through
         for dx in (-12.7, 12.7):
             for dy in (-35.0, 35.0):
                 hx, hy = xc + dx, dy
@@ -387,6 +525,15 @@ def _build(p, P: dict):
                 lay.tapped.append(("deck to cell stand, M6 x 25", 6.0, 25.0, p.deck_t, 15.0))
         stands.append(blk)
     lay.screws[25.0] = lay.screws.get(25.0, 0) + len(st_scr)
+    loc, loc_scr, hold, hold_hw, hold_brk = _locator_and_holddown(p, f, R45, zd0, lay)
+    for x, y in [(x, y) for x in (-12.7, 12.7) for y in (-1, 1)]:                     # posts' M6 screws: deck holes
+        yy = y * (f.loc_post_y0 + f.loc_post[1] / 2)
+        deck = deck.cut(_cyl(f.clear_m6 / 2, (x, yy, zd0 - 1), (0, 0, 1), p.deck_t + 2))
+    stands = [_holddown_taps(b, p, f) if b.BoundingBox().center.x < 0 else b for b in stands]   # stand A (-X)
+    water = _water()                                                     # cooling coil's tails: 1/2 in. holes with
+    for sx in (-1, 1):                                                   # grommets (G50c), behind the cross
+        deck = deck.cut(_cyl(water.GROMMET_HOLE / 2, (sx * water.X_PASS, water.Y_PASS, zd0 - 1), (0, 0, 1),
+                             p.deck_t + 2))
 
     # ---------------------------------------------------------------- furnace platform on the deck, shims under the feet
     # MTI's tube axis is 282.8 mm above its feet (cad/library/mti/OTF-1200X-S), the cell's 300 mm above the deck top:
@@ -427,6 +574,11 @@ def _build(p, P: dict):
         "furnace_riser": _compound(riser),
         "furnace_riser_screws": _compound(ri_scr),
         "furnace_shims": _compound(shims),
+        "cell_locator": _compound(loc),
+        "cell_locator_screws": _compound(loc_scr),
+        "cell_holddown": _compound(hold),
+        "cell_holddown_brackets": _compound(hold_brk),
+        "cell_holddown_hw": _compound(hold_hw),
     }
     lay.tnuts = len(tn_low) + len(tn_top) + sum(1 for _, what in panel_pts if what == "post")
     return shapes, lay

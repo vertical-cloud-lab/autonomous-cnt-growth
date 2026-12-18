@@ -1,0 +1,85 @@
+{
+ "segment": "16309375_1",
+ "start_utc": "2026-12-12T04:24:56Z",
+ "start_epoch": 1797049496.8195007,
+ "job": "j3",
+ "campaign": "prod1",
+ "slurm": {
+  "job_id": "16309375",
+  "array_job_id": "16307096",
+  "array_task_id": "1",
+  "job_name": "mlip-j3-grace-2l-omat",
+  "partition": "m13l",
+  "qos": "gpu",
+  "cluster": "fsl",
+  "nodelist": "m13l-2-1"
+ },
+ "node": {
+  "node": "m13l-2-1",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8562Y+",
+  "cores": 64,
+  "mem_gb": 503.3,
+  "gpus": [
+   "NVIDIA L40S, 46068 MiB, 580.196.11"
+  ],
+  "features": "rhel7,intel,m13,sse4.1,sse4.2,avx,avx2,avx512,fma,lovelace",
+  "gres": "gpu:l40s:4"
+ },
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-12T04:24:57Z",
+   "argv": "python -I md_src/melt.py --model deepcnt-22 --nc 6 --tmin 700 --tmax 1900 --dT 50 --ps 10 --dt 1.5 --settle-ps 1.0 --relax-steps 300 --frame-ps 0.1"
+  }
+ ],
+ "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j3-grace-2l-omat --time=08:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%A_%a.out --array=0-5 --gpus=l40s:1 melt.sbatch | PICK=grace-2l-omat ENV=grace",
+ "settings": {
+  "NVIDIA_TF32_OVERRIDE": "0",
+  "OMP_NUM_THREADS": "4",
+  "TF_FORCE_GPU_ALLOW_GROWTH": "true",
+  "TF_CPP_MIN_LOG_LEVEL": "2",
+  "DEVICE": "cuda",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "PICK": "grace-2l-omat",
+  "ENV": "grace",
+  "CAMPAIGN": "prod1",
+  "FRAMEPS": "0.1",
+  "SLURM_CPUS_PER_TASK": "4",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_GPUS": "l40s:1",
+  "SLURM_GPUS_ON_NODE": "1"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-f820df2f7cb7.txt",
+  "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16309375_1.sh",
+  "bytes": 2682,
+  "sha256": "a59100669e5cd86b935b83d519bb0a6789c40af8d98cb2b75976ffab68a4ca85"
+ },
+ "inputs_declared": [
+  "~/autonomous-cnt-growth/simulation/mlip/bench/bench_dataset.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/bench_neb.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/bench_static.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/calculators.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/compare.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/convergence.py",
+  "~/autonomous-cnt-growth/simulation/mlip/bench/smoke_load.py",
+  "~/autonomous-cnt-growth/simulation/mlip/md/csupply.py",
+  "~/autonomous-cnt-growth/simulation/mlip/md/gas.py",
+  "~/autonomous-cnt-growth/simulation/mlip/md/md_tools.py",
+  "~/autonomous-cnt-growth/simulation/mlip/md/melt.py",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/lib.sh",
+  "~/autonomous-cnt-growth/simulation/mlip/orc/melt.sbatch",
+  "~/cnt_hpc/mlip/models/deepcnt-22.pb",
+  "~/cnt_hpc/mlip/models/models.json"
+ ],
+ "end_utc": "2026-12-12T04:30:46Z",
+ "elapsed_s": 349.2,
+ "exit_code": 0,
+ "state": "finished"
+}

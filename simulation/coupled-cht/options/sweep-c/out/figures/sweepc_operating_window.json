@@ -1,0 +1,65 @@
+{
+ "title": "Without preheat, the minimum flow rises from 300 sccm at 700 °C to 1,200 at 800 °C",
+ "tag": "SIMULATED  |  OpenFOAM v2412, Cantera CRECK, twin growth truth",
+ "size": "full",
+ "name": "sweepc_operating_window",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/window.json",
+   "what": "operating window"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/sweep-c/out/cases_runner_1d.csv",
+   "what": "1D cases"
+  }
+ ],
+ "numbers": {
+  "preheat off": {
+   "in_window": 49,
+   "cases": 72,
+   "failing": {
+    "both": 23
+   },
+   "recipeA_in_window": true
+  },
+  "preheat 750 °C": {
+   "in_window": 14,
+   "cases": 72,
+   "failing": {
+    "ok_crack": 27,
+    "ok_tar": 31
+   },
+   "recipeA_in_window": false
+  },
+  "limits": {
+   "tar_life_loss": 0.2,
+   "c2h4_left": 0.5,
+   "spread_K": 5.0,
+   "window_frac": 0.5,
+   "seal_C": 150.0,
+   "rate_min": 10.0
+  },
+  "min_flow_in_window_preheat_off": {
+   "700.0": 300.0,
+   "712.5": 300.0,
+   "725.0": 400.0,
+   "737.5": 550.0,
+   "750.0": 750.0,
+   "762.5": 750.0,
+   "775.0": 1000.0,
+   "787.5": 1200.0,
+   "800.0": 1200.0
+  }
+ },
+ "notes": "Limits (analysis.py): tar takes at most 20 % of catalyst life (species-matched link), at least half the carbon still ethylene at the catalyst, median initial rate at least 10 um/min, coupon spread at most 5 K, window tension at most 3.5 MPa, seals under 150 C. Region labels name the first limit each failing case breaks. Recipe A mixture, dry.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "1663b48",
+ "checks": "pass"
+}

@@ -1,0 +1,748 @@
+{
+ "slug": "enclosures",
+ "name": "Enclosures: controls box and safety panel",
+ "fps": 25,
+ "frames": 2448,
+ "seconds": 97.9,
+ "size": [
+  1920,
+  1080
+ ],
+ "quick": false,
+ "render_seconds": 2915,
+ "targets": {
+  "part": 0.7,
+  "mate": 0.9
+ },
+ "steps": [
+  {
+   "step": 1,
+   "kind": "stock",
+   "title": "Punch the controls box's door",
+   "active": [
+    "box_door"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 2,
+   "kind": "fit",
+   "title": "Screw three DIN rails to the subpanel",
+   "active": [
+    "controls_din"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "controls_subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 477,
+   "meets_targets": true
+  },
+  {
+   "step": 3,
+   "kind": "fit",
+   "title": "Snap on the top row: four safety contactors",
+   "active": [
+    "contactors"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "controls_subpanel",
+    "controls_din"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 104,
+   "meets_targets": true
+  },
+  {
+   "step": 4,
+   "kind": "fit",
+   "title": "Snap on the middle row",
+   "active": [
+    "breakers",
+    "psu_24v"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.943,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "contactors"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "controls_subpanel",
+    "controls_din"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 200,
+   "meets_targets": true
+  },
+  {
+   "step": 5,
+   "kind": "fit",
+   "title": "Snap on the bottom row",
+   "active": [
+    "terminal_blocks"
+   ],
+   "part": 0.931,
+   "mate": 1.0,
+   "part_before_ghosts": 0.853,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "contactors"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "controls_subpanel",
+    "controls_din",
+    "contactors",
+    "breakers",
+    "psu_24v"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 212,
+   "meets_targets": true
+  },
+  {
+   "step": 6,
+   "kind": "fit",
+   "title": "Hold the enclosure against the hanger rails",
+   "active": [
+    "box_body",
+    "box_feet"
+   ],
+   "part": 0.991,
+   "mate": 1.0,
+   "part_before_ghosts": 0.991,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "controls_hangers"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 62,
+   "meets_targets": true
+  },
+  {
+   "step": 7,
+   "kind": "fit",
+   "title": "Fix the four feet to the rails",
+   "active": [
+    "foot_screw0",
+    "foot_screw1",
+    "foot_screw2",
+    "foot_screw3"
+   ],
+   "part": 0.996,
+   "mate": 0.998,
+   "part_before_ghosts": 0.692,
+   "mate_before_ghosts": 0.918,
+   "ghosts": [
+    "box_feet",
+    "controls_hangers"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "box_feet",
+    "controls_hangers"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 701,
+   "meets_targets": true
+  },
+  {
+   "step": 8,
+   "kind": "fit",
+   "title": "Bolt the subpanel onto the enclosure's studs",
+   "active": [
+    "controls_subpanel",
+    "controls_din",
+    "contactors",
+    "breakers",
+    "psu_24v",
+    "terminal_blocks"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 9,
+   "kind": "fit",
+   "title": "Close the door",
+   "active": [
+    "box_door"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "controls_hangers"
+   ],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": 10,
+   "kind": "fit",
+   "title": "Push the two limit controllers into the cutouts",
+   "active": [
+    "limit_controllers"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.595,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "box_door"
+   ],
+   "edge_ghosts": [
+    "box_feet",
+    "controls_hangers"
+   ],
+   "mates": [
+    "box_door"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 51,
+   "meets_targets": true
+  },
+  {
+   "step": 11,
+   "kind": "fit",
+   "title": "Slide each mounting adapter on from behind",
+   "active": [
+    "limit_controller_adapters"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.537,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "limit_controllers"
+   ],
+   "edge_ghosts": [
+    "box_body",
+    "box_door"
+   ],
+   "mates": [
+    "box_door",
+    "limit_controllers"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 589,
+   "meets_targets": true
+  },
+  {
+   "step": 12,
+   "kind": "stock",
+   "title": "Drill and tap the safety panel's subpanel",
+   "active": [
+    "panel subpanel"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 13,
+   "kind": "fit",
+   "title": "Cut the DIN rails to length and lay them on",
+   "active": [
+    "R1 rail",
+    "R2 rail",
+    "R3 rail"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 104,
+   "meets_targets": true
+  },
+  {
+   "step": 14,
+   "kind": "fasten",
+   "title": "Screw the rails down",
+   "active": [
+    "R1 rail screw x-243",
+    "R1 rail screw x157",
+    "R1 rail screw x182",
+    "R2 rail screw x-243",
+    "R2 rail screw x182",
+    "R3 rail screw x-243",
+    "R3 rail screw x32"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.789,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "R1 rail",
+    "R2 rail",
+    "R3 rail"
+   ],
+   "edge_ghosts": [
+    "panel subpanel"
+   ],
+   "mates": [
+    "R1 rail",
+    "R2 rail",
+    "R3 rail",
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 339,
+   "meets_targets": true,
+   "count": 7
+  },
+  {
+   "step": 15,
+   "kind": "fit",
+   "title": "Cut the wire ducts to length",
+   "active": [
+    "D1 duct",
+    "D2 duct",
+    "D3 duct",
+    "D4 duct",
+    "D5 (vertical) duct"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 35,
+   "meets_targets": true
+  },
+  {
+   "step": 16,
+   "kind": "fasten",
+   "title": "Screw the ducts down through their base slots",
+   "active": [
+    "D1 screw (-204, 312)",
+    "D1 screw (-4, 312)",
+    "D1 screw (196, 312)",
+    "D2 screw (-204, 81)",
+    "D2 screw (-4, 81)",
+    "D2 screw (196, 81)",
+    "D3 screw (-204, -123)",
+    "D3 screw (-4, -123)",
+    "D3 screw (196, -123)",
+    "D4 screw (-204, -303)",
+    "D4 screw (-104, -303)",
+    "D4 screw (46, -303)",
+    "D5 (vertical) screw (236, -281)",
+    "D5 (vertical) screw (236, -81)",
+    "D5 (vertical) screw (236, 119)",
+    "D5 (vertical) screw (236, 269)"
+   ],
+   "part": 0.95,
+   "mate": 1.0,
+   "part_before_ghosts": 0.67,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "D1 duct",
+    "D2 duct",
+    "D4 duct",
+    "D5 (vertical) duct"
+   ],
+   "edge_ghosts": [],
+   "mates": [
+    "D1 duct",
+    "D2 duct",
+    "D3 duct",
+    "D4 duct",
+    "D5 (vertical) duct",
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 406,
+   "meets_targets": true,
+   "count": 16
+  },
+  {
+   "step": 17,
+   "kind": "stock",
+   "title": "Cut and bend the battery tray",
+   "active": [
+    "battery tray"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "ghosts": [],
+   "mates": [],
+   "meets_targets": true
+  },
+  {
+   "step": 18,
+   "kind": "fit",
+   "title": "Set the tray on the subpanel",
+   "active": [
+    "battery tray"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "R3 rail",
+    "D4 duct",
+    "D5 (vertical) duct",
+    "panel subpanel"
+   ],
+   "mates": [
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 45,
+   "meets_targets": true
+  },
+  {
+   "step": 19,
+   "kind": "fasten",
+   "title": "Screw the tray down",
+   "active": [
+    "tray screw (105)",
+    "tray screw (175)"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 0.0,
+   "mate_before_ghosts": null,
+   "ghosts": [
+    "battery tray"
+   ],
+   "edge_ghosts": [
+    "R3 rail",
+    "D4 duct",
+    "D5 (vertical) duct",
+    "panel subpanel"
+   ],
+   "mates": [
+    "battery tray"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 202,
+   "meets_targets": true,
+   "count": 2
+  },
+  {
+   "step": 20,
+   "kind": "fit",
+   "title": "Set the two batteries in the tray",
+   "active": [
+    "BT1",
+    "BT2"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 0.946,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [
+    "battery tray"
+   ],
+   "edge_ghosts": [
+    "D5 (vertical) duct",
+    "panel subpanel"
+   ],
+   "mates": [
+    "battery tray",
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 379,
+   "meets_targets": true
+  },
+  {
+   "step": 21,
+   "kind": "fit",
+   "title": "Snap the devices onto rail R1",
+   "active": [
+    "EB1",
+    "QF0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "PS1",
+    "PS2",
+    "PS3",
+    "PS4",
+    "EB2"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [
+    "R1 rail"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 204,
+   "meets_targets": true
+  },
+  {
+   "step": 22,
+   "kind": "fit",
+   "title": "Snap the devices onto rail R2",
+   "active": [
+    "EB3",
+    "CPU",
+    "DI",
+    "DO",
+    "TC",
+    "AI",
+    "SW",
+    "SC",
+    "SI",
+    "SO",
+    "KM1",
+    "KM2",
+    "EB4"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [
+    "D2 duct"
+   ],
+   "mates": [
+    "R2 rail"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 199,
+   "meets_targets": true
+  },
+  {
+   "step": 23,
+   "kind": "fit",
+   "title": "Snap the devices onto rail R3",
+   "active": [
+    "EB5",
+    "PE1",
+    "PE2",
+    "PE3",
+    "PE4",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15",
+    "X16",
+    "X17",
+    "X18",
+    "X19",
+    "X20",
+    "X21",
+    "X22",
+    "X23",
+    "X24",
+    "X25",
+    "X26",
+    "X27",
+    "X28",
+    "EB6",
+    "PC"
+   ],
+   "part": 1.0,
+   "mate": 1.0,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": 1.0,
+   "ghosts": [],
+   "edge_ghosts": [
+    "battery tray",
+    "BT1",
+    "panel subpanel"
+   ],
+   "mates": [
+    "R3 rail",
+    "panel subpanel"
+   ],
+   "in_frame": 1.0,
+   "joint_points": 402,
+   "meets_targets": true
+  },
+  {
+   "step": 24,
+   "kind": "fit",
+   "title": "Hang the subpanel in the enclosure",
+   "active": [
+    "panel subpanel",
+    "R1 rail",
+    "R2 rail",
+    "R3 rail",
+    "D1 duct",
+    "D2 duct",
+    "D3 duct",
+    "D4 duct",
+    "D5 (vertical) duct",
+    "R1 rail screw x-243",
+    "R1 rail screw x157",
+    "R1 rail screw x182",
+    "R2 rail screw x-243",
+    "R2 rail screw x182",
+    "R3 rail screw x-243",
+    "R3 rail screw x32",
+    "D1 screw (-204, 312)",
+    "D1 screw (-4, 312)",
+    "D1 screw (196, 312)",
+    "D2 screw (-204, 81)",
+    "D2 screw (-4, 81)",
+    "D2 screw (196, 81)",
+    "D3 screw (-204, -123)",
+    "D3 screw (-4, -123)",
+    "D3 screw (196, -123)",
+    "D4 screw (-204, -303)",
+    "D4 screw (-104, -303)",
+    "D4 screw (46, -303)",
+    "D5 (vertical) screw (236, -281)",
+    "D5 (vertical) screw (236, -81)",
+    "D5 (vertical) screw (236, 119)",
+    "D5 (vertical) screw (236, 269)",
+    "tray screw (105)",
+    "tray screw (175)",
+    "battery tray",
+    "BT1",
+    "BT2",
+    "EB1",
+    "QF0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "PS1",
+    "PS2",
+    "PS3",
+    "PS4",
+    "EB2",
+    "EB3",
+    "CPU",
+    "DI",
+    "DO",
+    "TC",
+    "AI",
+    "SW",
+    "SC",
+    "SI",
+    "SO",
+    "KM1",
+    "KM2",
+    "EB4",
+    "EB5",
+    "PE1",
+    "PE2",
+    "PE3",
+    "PE4",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15",
+    "X16",
+    "X17",
+    "X18",
+    "X19",
+    "X20",
+    "X21",
+    "X22",
+    "X23",
+    "X24",
+    "X25",
+    "X26",
+    "X27",
+    "X28",
+    "EB6",
+    "PC"
+   ],
+   "part": 1.0,
+   "mate": null,
+   "part_before_ghosts": 1.0,
+   "mate_before_ghosts": null,
+   "ghosts": [],
+   "edge_ghosts": [],
+   "mates": [],
+   "in_frame": 1.0,
+   "joint_points": 0,
+   "meets_targets": true
+  },
+  {
+   "step": "end",
+   "kind": "orbit",
+   "title": "The safety panel, ready to wire"
+  }
+ ],
+ "source": "design/growth/cad/groups/controls.py; design/safety/cad/panel.py",
+ "instructions": "design/growth/build/ASSEMBLY.md step 3; safety panel: builder's order",
+ "steps_meeting_targets": "24 of 24"
+}

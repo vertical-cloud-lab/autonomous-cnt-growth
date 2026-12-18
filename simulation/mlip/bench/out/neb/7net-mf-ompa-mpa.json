@@ -1,0 +1,14 @@
+{
+ "model": "7net-mf-ompa-mpa",
+ "desc": "SevenNet-MF-ompa, mpa head",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -2.0591888427734375,
+   "seconds": 156.1
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -0.5076618194580078,
+   "seconds": 102.3
+  }
+ }
+}

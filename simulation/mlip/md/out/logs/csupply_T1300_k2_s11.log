@@ -1,0 +1,17 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986688.246058    6751 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986690.323763    6751 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+DeePMD-kit: Successfully load libcudart.so.12
+You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+/home/runner/work/wt-mlip/simulation/mlip/md/csupply.py:96: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
+/home/runner/mlenv/deepmd/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+csupply_deepcnt-22_T1300_k2_s11 t=4.0 ps {'nC': 8, 'dissolved': 6, 'surface_mono': 2, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.064 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=8.0 ps {'nC': 16, 'dissolved': 15, 'surface_mono': 1, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.0} 0.069 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=12.0 ps {'nC': 24, 'dissolved': 19, 'surface_mono': 1, 'in_CC_bonds': 4, 'networked_ge5': 0, 'largest_C_cluster': 2, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.073 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=16.0 ps {'nC': 32, 'dissolved': 17, 'surface_mono': 2, 'in_CC_bonds': 13, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.078 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=20.0 ps {'nC': 40, 'dissolved': 17, 'surface_mono': 2, 'in_CC_bonds': 21, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 44, 'fe_surface_coverage_by_network': 0.0} 0.082 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=24.0 ps {'nC': 48, 'dissolved': 16, 'surface_mono': 0, 'in_CC_bonds': 32, 'networked_ge5': 0, 'largest_C_cluster': 4, 'fe_surface_atoms': 47, 'fe_surface_coverage_by_network': 0.0} 0.086 s/step
+csupply_deepcnt-22_T1300_k2_s11 t=28.0 ps {'nC': 56, 'dissolved': 14, 'surface_mono': 2, 'in_CC_bonds': 40, 'networked_ge5': 5, 'largest_C_cluster': 5, 'fe_surface_atoms': 49, 'fe_surface_coverage_by_network': 0.061224489795918366} 0.094 s/step

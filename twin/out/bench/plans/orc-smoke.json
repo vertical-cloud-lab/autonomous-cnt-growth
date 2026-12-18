@@ -1,0 +1,33 @@
+{
+ "name": "orc-smoke",
+ "experiments": [
+  "tiny",
+  "smoke_orc"
+ ],
+ "n_runs": 8,
+ "est_core_h": 0.12,
+ "workers": 4,
+ "hours": 0.667,
+ "code_tree": "622b4eb1e1499b99",
+ "commit": "c7ad70aeb0cf4b5cfa84779d3b72acb104af9122",
+ "made_utc": "2026-12-14T17:41:22Z",
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 0.12,
+   "est_wall_h": 0.03,
+   "max_row_h": 0.098,
+   "runs": [
+    "twin_proposed+qnipv-w24_s1_120d",
+    "twin_proposed+sparse_qnipv-w24_s1_120d",
+    "c70_qnipv_s0_60r",
+    "c70_qnipv_s1_60r",
+    "c70_sobol_s0_60r",
+    "c70_sobol_s1_60r",
+    "twin_proposed+sobol_s1_120d",
+    "twin_conventional+conventional_s1_120d"
+   ]
+  }
+ ]
+}

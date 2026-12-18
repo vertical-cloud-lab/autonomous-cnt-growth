@@ -1,0 +1,61 @@
+{
+ "title": "A 150 °C outlet and a 10 °C trap move the tar off the sled's path into one part",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, wall condensation",
+ "size": "full",
+ "name": "geomc_outlet_options",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/downstream.json",
+   "what": "CRECK's lumped tar with pyrene's (heavy) and naphthalene's (light) vapor pressure, 1,300 sccm"
+  }
+ ],
+ "numbers": {
+  "case": "2 in. preheat, 200 mm, 700 C (the window's edge)",
+  "as drawn, heavy tar": {
+   "sled's path": 8.08,
+   "exhaust parts": 1.66,
+   "trap": 0,
+   "leaves as vapor": 0.0
+  },
+  "as drawn, light tar": {
+   "sled's path": 1.31,
+   "exhaust parts": 0.73,
+   "trap": 0,
+   "leaves as vapor": 7.7
+  },
+  "outlet at 150 °C, heavy tar": {
+   "sled's path": 0.0,
+   "exhaust parts": 9.74,
+   "trap": 0,
+   "leaves as vapor": 0.0
+  },
+  "outlet at 150 °C, light tar": {
+   "sled's path": 0.0,
+   "exhaust parts": 2.04,
+   "trap": 0,
+   "leaves as vapor": 7.7
+  },
+  "and a 10 °C trap, heavy tar": {
+   "sled's path": 0.0,
+   "exhaust parts": 0.14,
+   "trap": 9.61,
+   "leaves as vapor": 0.0
+  },
+  "and a 10 °C trap, light tar": {
+   "sled's path": 0.0,
+   "exhaust parts": 0.0,
+   "trap": 8.04,
+   "leaves as vapor": 1.7
+  }
+ },
+ "notes": "Sled's path: the tube's outlet end and the KF50 tee. Exhaust parts: the KF40 cross, the KF25 bellows and 2 m of line (assumed), all at 25 C. Trap: a 10 C water-cooled coil after the tee.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

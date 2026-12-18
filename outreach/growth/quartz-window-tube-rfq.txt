@@ -1,0 +1,56 @@
+# DRAFT, NOT SENT: request for a budgetary quote, fused-quartz tube with two polished flat windows
+
+| | |
+|---|---|
+| Status | Draft for Sterling to review and send. The agent has not contacted anyone. |
+| To | A quartz glassblowing shop's sales or engineering desk, through its web form. Candidates from design/growth/options/tube-section/sourcing/README.md: Technical Glass Products (Ohio), Precision Glassblowing (Colorado), GM Quartz (California). Personal names and addresses go in `private/`, not here. |
+| BOM lines | GC03 (the custom tube) and GC03W (the window blanks, if the shop wants them supplied) |
+| Drafted | 2026-12-16, issue 84 tube-section study (PR 92) |
+| Reply needed by | 2027-01-08 (the NSF MRI window is January 4 to 29, 2027, and BYU's internal routing comes earlier) |
+
+---
+
+**Subject:** Budgetary quote: 50 mm fused-quartz tube with two polished flat windows fused in (BYU, NSF instrumentation proposal)
+
+Hello,
+
+We are preparing a National Science Foundation Major Research Instrumentation proposal at Brigham
+Young University for an automated furnace that grows carbon nanotubes on small silicon coupons and
+photographs them from the side while they grow. The growth tube sits in a split tube furnace, and a
+telecentric camera looks through it from the side. The round tube's wall acts as a weak cylindrical lens,
+so we would like two flat, polished windows built into the tube where the camera looks through it.
+
+Could you quote the following, or suggest a better way to make it:
+
+1. **Tube:** clear fused quartz (GE 214 or equivalent), 50 mm OD x 44 mm ID (3 mm wall), 1,010 mm long.
+   Both ends square-cut and fire-polished for O-ring compression (KF50) couplings, with the OD held to
+   the usual tolerance over the last 60 mm of each end.
+2. **Two windows, opposite each other,** centered 710 mm from one end (300 mm from the other). Each is
+   a flat plate 3.0 mm thick and 40 mm long along the tube's axis, set into the wall so that its outer face is
+   22.5 mm from the tube's axis (2.5 mm inside the OD) and its inner face 19.5 mm from the axis. The plate
+   then meets the round wall along its two long edges, about 21 mm apart, and the tube stays within its
+   50 mm OD everywhere. The two windows' faces should be parallel to each other and to the tube's axis
+   within 0.5 degree.
+3. **Optical quality** over the central 16 x 12 mm of each window: both faces polished, and a thickness
+   variation of 2 micrometers or less across that area apart from a uniform wedge (a wedge up to 10 arcmin
+   is fine, since we align the light through it; a bow is not, since the camera resolves about 7
+   micrometers and a bowed wall acts as a lens). Outside that area, fire-polished is fine. If you fuse in pre-polished
+   plates, we can supply polished fused-quartz windows (for example 50.8 mm square, 3.18 mm thick), or
+   you can source them.
+4. **Service:** 700 to 800 C in hydrogen and ethylene at 1 atm, with air bakes at 850 C between runs. The
+   inside may be pumped down to about 10 Torr while hot, so each window carries one atmosphere from
+   outside. Please anneal after fusing, and tell us whether you see a problem with these conditions at
+   the window joints.
+5. **Quantity and price:** a budgetary quote for 1 and for 2 pieces, valid through at least 2027-06-30.
+   NSF asks for representative quotes with the proposal. This is not a purchase order and makes no
+   commitment to buy.
+6. **Lead time** after order, and whether a drawing from us (STEP or PDF) would help.
+7. **Alternatives you would recommend instead,** if any: for example a flame-flattened wall that you
+   then grind and polish on the outside only, a window fused onto the outside over a cut-out, or
+   rectangular or rounded-rectangle fused-quartz tubing near 50 x 50 mm with flat walls, joined to round
+   50 mm ends outside the heated zone. Tell us how flat each would be as made.
+
+We are happy to send the 3D model. Thank you for your help.
+
+Best regards,
+[Sterling's signature block, added when sending]

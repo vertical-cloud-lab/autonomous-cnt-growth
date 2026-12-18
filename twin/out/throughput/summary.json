@@ -1,0 +1,1084 @@
+{
+ "attended/random/5y": {
+  "case": "attended",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 1065.875,
+   "p5": 970.5,
+   "p50": 1066.0,
+   "p95": 1168.25
+  },
+  "grown_1y": {
+   "mean": 1065.875
+  },
+  "tested_2y": {
+   "mean": 2455.8125,
+   "p5": 2276.75,
+   "p50": 2486.5,
+   "p95": 2591.25
+  },
+  "grown_2y": {
+   "mean": 2455.8125
+  },
+  "tested_5y": {
+   "mean": 6629.8125,
+   "p5": 6412.75,
+   "p50": 6635.5,
+   "p95": 6927.25
+  },
+  "grown_5y": {
+   "mean": 6629.8125
+  },
+  "tested_per_operating_year": {
+   "mean": 1389.4725009896326,
+   "p5": 1345.0080218170453,
+   "p95": 1440.9924929302026
+  },
+  "grown_per_operating_year": 1389.4725009896326,
+  "utilization": {
+   "growth": 0.20553125,
+   "indenter": 0.03961875,
+   "metrology": 0.0042375,
+   "robot": 0.020275
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 51.110416666609524,
+   "automatic recovery": 4.245833333328124,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 14.4375,
+   "growth run": 1520.0629272536576,
+   "growth run (aborted by a fault)": 11.555965966749454,
+   "not allowed to run (policy)": 6087.529693624716,
+   "planned maintenance": 217.73624999995437,
+   "pump-down, bake and leak test after work": 2.3,
+   "repair by a person": 61.78223293417312,
+   "unload": 50.00765887197557,
+   "waiting for a part": 307.0568740097377,
+   "waiting for a person (fault)": 37.02353527798864,
+   "waiting for the robot": 0.025808691857653797
+  },
+  "person_h_per_week": 12.568539400289806,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 49.30041666666542,
+   "maintain": 248.39125000000007,
+   "prep": 72.1875,
+   "repair": 32.050982934172325,
+   "review": 159.48333333333125,
+   "stock": 46.56994791666697
+  },
+  "cylinders_per_year": {
+   "argon": 9.475,
+   "ethylene": 0.8,
+   "helium": 0.3875,
+   "hydrogen": 3.8
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "not allowed to run (policy)",
+  "ready_day": {
+   "mean": 83.56937500000001,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 7.54125
+ },
+ "conventional/random_mixed/5y": {
+  "case": "conventional",
+  "policy": "random_mixed",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 282.0625,
+   "p5": 264.25,
+   "p50": 276.5,
+   "p95": 307.25
+  },
+  "grown_1y": {
+   "mean": 566.9375
+  },
+  "tested_2y": {
+   "mean": 654.8125,
+   "p5": 626.25,
+   "p50": 655.0,
+   "p95": 681.25
+  },
+  "grown_2y": {
+   "mean": 1308.3125
+  },
+  "tested_5y": {
+   "mean": 1754.5625,
+   "p5": 1713.25,
+   "p50": 1759.5,
+   "p95": 1784.5
+  },
+  "grown_5y": {
+   "mean": 3530.75
+  },
+  "tested_per_operating_year": {
+   "mean": 367.7561450578156,
+   "p5": 358.2198162271602,
+   "p95": 375.62672887175313
+  },
+  "grown_per_operating_year": 740.0117042138388,
+  "utilization": {
+   "furnace": 0.19275625000000002,
+   "indenter": 0.03145625
+  },
+  "cell_state_h_per_year": {
+   "closed (people's hours)": 6751.709363402469,
+   "growth run": 1612.3579848697339,
+   "no coupons": 0.15842594563359286,
+   "no request from the policy": 0.6375
+  },
+  "person_h_per_week": 27.091181838922093,
+  "person_h_per_year": {
+   "decide": 78.82083333333235,
+   "handson": 1295.6958333332811,
+   "prep": 39.0625
+  },
+  "cylinders_per_year": {},
+  "busiest_station": "furnace",
+  "cell_lost_most_to": "closed (people's hours)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 3.096875
+ },
+ "conventional/random_mixed/10y": {
+  "case": "conventional",
+  "policy": "random_mixed",
+  "years": 10,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 282.0625,
+   "p5": 264.25,
+   "p50": 276.5,
+   "p95": 307.25
+  },
+  "grown_1y": {
+   "mean": 566.9375
+  },
+  "tested_2y": {
+   "mean": 654.8125,
+   "p5": 626.25,
+   "p50": 655.0,
+   "p95": 681.25
+  },
+  "grown_2y": {
+   "mean": 1308.3125
+  },
+  "tested_5y": {
+   "mean": 1754.5625,
+   "p5": 1713.25,
+   "p50": 1759.5,
+   "p95": 1784.5
+  },
+  "grown_5y": {
+   "mean": 3530.75
+  },
+  "tested_10y": {
+   "mean": 3623.625,
+   "p5": 3565.75,
+   "p50": 3630.0,
+   "p95": 3671.5
+  },
+  "grown_10y": {
+   "mean": 7250.8125
+  },
+  "tested_per_operating_year": {
+   "mean": 370.8508722929825,
+   "p5": 364.6978318188418,
+   "p95": 375.8672330940125
+  },
+  "grown_per_operating_year": 742.0595308560107,
+  "utilization": {
+   "furnace": 0.19291250000000001,
+   "indenter": 0.03173125
+  },
+  "cell_state_h_per_year": {
+   "closed (people's hours)": 6912.650166842676,
+   "growth run": 1652.383507293424,
+   "no coupons": 0.07921297281679643,
+   "no request from the policy": 0.31875
+  },
+  "person_h_per_week": 27.797530230438024,
+  "person_h_per_year": {
+   "decide": 80.74375000000218,
+   "handson": 1330.754166666782,
+   "prep": 38.9375
+  },
+  "cylinders_per_year": {},
+  "busiest_station": "furnace",
+  "cell_lost_most_to": "closed (people's hours)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 6.4437500000000005
+ },
+ "envelope/random/5y": {
+  "case": "envelope",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 811.6875,
+   "p5": 744.25,
+   "p50": 815.0,
+   "p95": 878.25
+  },
+  "grown_1y": {
+   "mean": 811.6875
+  },
+  "tested_2y": {
+   "mean": 1852.5,
+   "p5": 1697.5,
+   "p50": 1880.5,
+   "p95": 1963.25
+  },
+  "grown_2y": {
+   "mean": 1852.5
+  },
+  "tested_5y": {
+   "mean": 4979.6875,
+   "p5": 4731.75,
+   "p50": 4984.0,
+   "p95": 5199.75
+  },
+  "grown_5y": {
+   "mean": 4979.6875
+  },
+  "tested_per_operating_year": {
+   "mean": 1043.6864893485908,
+   "p5": 992.4367119384335,
+   "p95": 1081.8034192196683
+  },
+  "grown_per_operating_year": 1043.6864893485908,
+  "utilization": {
+   "growth": 0.16906875,
+   "indenter": 0.029756249999999998,
+   "metrology": 0.00319375,
+   "robot": 0.015218750000000001
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 117.848958333252,
+   "automatic recovery": 4.319166666661917,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 9.80625,
+   "growth run": 1142.7724518455016,
+   "growth run (aborted by a fault)": 8.886716112598288,
+   "planned maintenance": 205.80666666662046,
+   "pump-down, bake and leak test after work": 2.05,
+   "repair by a person": 57.53530115922614,
+   "unload": 37.56062894536274,
+   "waiting for a decision window (sign-off)": 6112.073770876054,
+   "waiting for a part": 275.5909276028926,
+   "waiting for a person (fault)": 390.0681642471908,
+   "waiting for the robot": 0.43137392751179676
+  },
+  "person_h_per_week": 11.82799898216716,
+  "person_h_per_year": {
+   "decide": 62.8645833333351,
+   "load": 36.88416666666611,
+   "maintain": 239.09708333333373,
+   "prep": 54.75,
+   "repair": 31.19793349808009,
+   "review": 159.48333333333125,
+   "stock": 32.890989583333095
+  },
+  "cylinders_per_year": {
+   "argon": 7.15,
+   "ethylene": 0.6,
+   "helium": 0.2,
+   "hydrogen": 2.875
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a decision window (sign-off)",
+  "ready_day": {
+   "mean": 83.56937500000001,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 6.319999999999999
+ },
+ "evaporator/random/5y": {
+  "case": "evaporator",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 4309.75,
+   "p5": 3847.0,
+   "p50": 4276.0,
+   "p95": 4887.25
+  },
+  "grown_1y": {
+   "mean": 4309.75
+  },
+  "tested_2y": {
+   "mean": 9857.875,
+   "p5": 8882.75,
+   "p50": 9830.5,
+   "p95": 10685.25
+  },
+  "grown_2y": {
+   "mean": 9857.875
+  },
+  "tested_5y": {
+   "mean": 26462.0,
+   "p5": 24769.0,
+   "p50": 26493.5,
+   "p95": 27918.25
+  },
+  "grown_5y": {
+   "mean": 26462.0
+  },
+  "tested_per_operating_year": {
+   "mean": 5545.80877733277,
+   "p5": 5195.073368327228,
+   "p95": 5825.108361379064
+  },
+  "grown_per_operating_year": 5545.80877733277,
+  "utilization": {
+   "evaporator": 0.10935,
+   "growth": 0.75064375,
+   "indenter": 0.15816875,
+   "metrology": 0.0116,
+   "robot": 0.13371249999999998
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 136.46562499992223,
+   "automatic recovery": 5.615833333327248,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 58.003125,
+   "growth run": 5932.508692293863,
+   "growth run (aborted by a fault)": 43.75192323980398,
+   "hotel empty, coupons in stock": 30.151040364395687,
+   "planned maintenance": 348.734999999955,
+   "pump-down, bake and leak test after work": 6.215625,
+   "repair by a person": 85.22511806327779,
+   "unload": 204.99550783851737,
+   "waiting for a part": 421.04569485053116,
+   "waiting for a person (fault)": 1073.7313182982791,
+   "waiting for a person (gas cylinder empty)": 1.255866773849141,
+   "waiting for coated coupons": 15.59384572321935,
+   "waiting for the robot": 7.10824647876151
+  },
+  "person_h_per_week": 19.358271873733813,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 198.1541666666664,
+   "maintain": 353.3381249999974,
+   "prep": 123.6197916666662,
+   "repair": 45.991659197331025,
+   "review": 159.48333333333125,
+   "stock": 81.6748958333329
+  },
+  "cylinders_per_year": {
+   "argon": 38.125,
+   "ethylene": 3.4125,
+   "helium": 1.5625,
+   "hydrogen": 13.85
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a person (fault)",
+  "ready_day": {
+   "mean": 83.56937500000001,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 26.324375
+ },
+ "evaporator_sem/random_sem/5y": {
+  "case": "evaporator_sem",
+  "policy": "random_sem",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 4326.0625,
+   "p5": 3973.25,
+   "p50": 4261.0,
+   "p95": 4886.75
+  },
+  "grown_1y": {
+   "mean": 4326.0625
+  },
+  "tested_2y": {
+   "mean": 9895.625,
+   "p5": 9029.5,
+   "p50": 9874.5,
+   "p95": 10876.5
+  },
+  "grown_2y": {
+   "mean": 9895.625
+  },
+  "tested_5y": {
+   "mean": 26219.5625,
+   "p5": 24954.25,
+   "p50": 26365.5,
+   "p95": 27194.25
+  },
+  "grown_5y": {
+   "mean": 26219.5625
+  },
+  "tested_per_operating_year": {
+   "mean": 5495.040976261813,
+   "p5": 5233.731636304538,
+   "p95": 5707.149578230282
+  },
+  "grown_per_operating_year": 5495.040976261813,
+  "utilization": {
+   "evaporator": 0.10839375,
+   "growth": 0.7446375000000001,
+   "indenter": 0.21940625,
+   "metrology": 0.0115,
+   "robot": 0.1545375,
+   "sem": 0.10447500000000001
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 135.81145833325763,
+   "automatic recovery": 5.599374999993787,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 57.075,
+   "growth run": 5880.690273560907,
+   "growth run (aborted by a fault)": 43.648361735430775,
+   "hotel empty, coupons in stock": 35.806011569636254,
+   "planned maintenance": 349.5758333332885,
+   "pump-down, bake and leak test after work": 6.21875,
+   "repair by a person": 84.49118966299936,
+   "unload": 216.46885391064257,
+   "waiting for a part": 444.28607715802934,
+   "waiting for a person (fault)": 1088.1240341784053,
+   "waiting for a person (gas cylinder empty)": 1.137272542416838,
+   "waiting for coated coupons": 13.8763067649185,
+   "waiting for the robot": 20.752077444458635
+  },
+  "person_h_per_week": 19.273713139780675,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 196.79624999999993,
+   "maintain": 352.0395833333307,
+   "prep": 122.58874999999952,
+   "repair": 45.75794275784754,
+   "review": 159.48333333333125,
+   "stock": 81.18395833333288
+  },
+  "cylinders_per_year": {
+   "argon": 37.7875,
+   "ethylene": 3.3875,
+   "helium": 1.55,
+   "hydrogen": 13.7
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a person (fault)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 25.244374999999998
+ },
+ "hotel24/random/5y": {
+  "case": "hotel24",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 3457.3125,
+   "p5": 3266.75,
+   "p50": 3389.0,
+   "p95": 3810.75
+  },
+  "grown_1y": {
+   "mean": 3457.3125
+  },
+  "tested_2y": {
+   "mean": 7838.8125,
+   "p5": 7136.5,
+   "p50": 7865.5,
+   "p95": 8404.5
+  },
+  "grown_2y": {
+   "mean": 7838.8125
+  },
+  "tested_5y": {
+   "mean": 21053.25,
+   "p5": 19838.5,
+   "p50": 21095.0,
+   "p95": 22111.25
+  },
+  "grown_5y": {
+   "mean": 21053.25
+  },
+  "tested_per_operating_year": {
+   "mean": 4412.411967305327,
+   "p5": 4167.426665186278,
+   "p95": 4629.818540320694
+  },
+  "grown_per_operating_year": 4412.411967305327,
+  "utilization": {
+   "growth": 0.60590625,
+   "indenter": 0.1258375,
+   "metrology": 0.0134875,
+   "robot": 0.064525
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 133.50729166658707,
+   "automatic recovery": 5.313749999994331,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 43.4375,
+   "growth run": 4831.052433460063,
+   "growth run (aborted by a fault)": 36.09795297150598,
+   "hotel empty, coupons in stock": 1466.5449652293505,
+   "planned maintenance": 325.426874999955,
+   "pump-down, bake and leak test after work": 5.3625,
+   "repair by a person": 82.12017553409626,
+   "unload": 158.73459049698457,
+   "waiting for a part": 408.18963859153484,
+   "waiting for a person (fault)": 868.4266787107936,
+   "waiting for a person (gas cylinder empty)": 0.15493848547051242,
+   "waiting for the robot": 0.11399551963696411
+  },
+  "person_h_per_week": 19.680156039590635,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 149.7674999999993,
+   "maintain": 331.08395833333117,
+   "prep": 223.71875,
+   "repair": 42.34013597055035,
+   "review": 159.48333333333125,
+   "stock": 72.6637499999993
+  },
+  "cylinders_per_year": {
+   "argon": 30.3375,
+   "ethylene": 2.725,
+   "helium": 1.2,
+   "hydrogen": 11.2125
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "hotel empty, coupons in stock",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 22.50875
+ },
+ "ops_check/ops_recipe/1y": {
+  "case": "ops_check",
+  "policy": "ops_recipe",
+  "years": 1,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 5772.6875,
+   "p5": 5442.0,
+   "p50": 5795.0,
+   "p95": 6074.25
+  },
+  "grown_1y": {
+   "mean": 5772.6875
+  },
+  "tested_per_operating_year": {
+   "mean": 5772.6875,
+   "p5": 5442.0,
+   "p95": 6074.25
+  },
+  "grown_per_operating_year": 5772.6875,
+  "utilization": {
+   "growth": 0.76305,
+   "indenter": 0.16462500000000002,
+   "metrology": 0.017612500000000003,
+   "robot": 0.0845125
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 147.50000000002365,
+   "automatic recovery": 6.018750000003668,
+   "gas cylinder change": 49.203125,
+   "growth run": 6479.353827719626,
+   "growth run (aborted by a fault)": 47.85140624800067,
+   "hotel empty, coupons in stock": 57.13764725676578,
+   "planned maintenance": 367.18125000000896,
+   "pump-down, bake and leak test after work": 7.234375,
+   "repair by a person": 73.38063828514288,
+   "unload": 217.75756114977935,
+   "waiting for a part": 245.00025045483707,
+   "waiting for a person (fault)": 1066.0513133119825,
+   "waiting for the robot": 0.3723508911323625
+  },
+  "person_h_per_week": 23.67084941614236,
+  "person_h_per_year": {
+   "decide": 51.0,
+   "load": 204.00833333333293,
+   "maintain": 367.91249999999997,
+   "prep": 311.09375,
+   "repair": 46.474388285143085,
+   "review": 165.9999999999998,
+   "stock": 88.62213541666685
+  },
+  "cylinders_per_year": {
+   "argon": 41.75,
+   "ethylene": 2.0,
+   "hydrogen": 11.5625
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a person (fault)",
+  "ready_day": {
+   "mean": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "wall_s_mean": 5.71125
+ },
+ "proposed/random/5y": {
+  "case": "proposed",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 4262.375,
+   "p5": 3777.0,
+   "p50": 4211.5,
+   "p95": 4802.5
+  },
+  "grown_1y": {
+   "mean": 4262.375
+  },
+  "tested_2y": {
+   "mean": 9657.125,
+   "p5": 8620.5,
+   "p50": 9652.5,
+   "p95": 10517.5
+  },
+  "grown_2y": {
+   "mean": 9657.125
+  },
+  "tested_5y": {
+   "mean": 25972.5,
+   "p5": 23841.75,
+   "p50": 25905.5,
+   "p95": 27453.0
+  },
+  "grown_5y": {
+   "mean": 25972.5
+  },
+  "tested_per_operating_year": {
+   "mean": 5443.264397113699,
+   "p5": 5001.1898893058715,
+   "p95": 5712.901552867262
+  },
+  "grown_per_operating_year": 5443.264397113699,
+  "utilization": {
+   "growth": 0.7377750000000001,
+   "indenter": 0.15523125,
+   "metrology": 0.01660625,
+   "robot": 0.07981250000000001
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 136.023958333256,
+   "automatic recovery": 5.607083333326594,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 55.625,
+   "growth run": 5960.309685072776,
+   "growth run (aborted by a fault)": 45.12947618164689,
+   "hotel empty, coupons in stock": 32.18648101769742,
+   "planned maintenance": 348.0885416666217,
+   "pump-down, bake and leak test after work": 6.071875,
+   "repair by a person": 81.07994839007071,
+   "unload": 195.75399695960525,
+   "waiting for a part": 441.0624439607721,
+   "waiting for a person (fault)": 1055.7638760988607,
+   "waiting for a person (gas cylinder empty)": 1.9162637206816044,
+   "waiting for the robot": 0.2085723861159181
+  },
+  "person_h_per_week": 21.944060107927523,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 184.27833333333285,
+   "maintain": 351.39479166666405,
+   "prep": 275.71875,
+   "repair": 45.518614024367174,
+   "review": 159.48333333333125,
+   "stock": 80.79088541666603
+  },
+  "cylinders_per_year": {
+   "argon": 37.425,
+   "ethylene": 3.3375,
+   "helium": 1.5625,
+   "hydrogen": 13.6125
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a person (fault)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 29.611874999999998
+ },
+ "proposed/random/10y": {
+  "case": "proposed",
+  "policy": "random",
+  "years": 10,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 4262.375,
+   "p5": 3777.0,
+   "p50": 4211.5,
+   "p95": 4802.5
+  },
+  "grown_1y": {
+   "mean": 4262.375
+  },
+  "tested_2y": {
+   "mean": 9657.125,
+   "p5": 8620.5,
+   "p50": 9652.5,
+   "p95": 10517.5
+  },
+  "grown_2y": {
+   "mean": 9657.125
+  },
+  "tested_5y": {
+   "mean": 25972.5,
+   "p5": 23841.75,
+   "p50": 25905.5,
+   "p95": 27453.0
+  },
+  "grown_5y": {
+   "mean": 25972.5
+  },
+  "tested_10y": {
+   "mean": 53336.4375,
+   "p5": 51016.75,
+   "p50": 53980.5,
+   "p95": 54929.75
+  },
+  "grown_10y": {
+   "mean": 53336.4375
+  },
+  "tested_per_operating_year": {
+   "mean": 5458.531293162647,
+   "p5": 5232.721762015044,
+   "p95": 5613.6425202181745
+  },
+  "grown_per_operating_year": 5458.531293162647,
+  "utilization": {
+   "growth": 0.7393624999999999,
+   "indenter": 0.15566875000000002,
+   "metrology": 0.016649999999999998,
+   "robot": 0.079975
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 139.6838541668169,
+   "automatic recovery": 5.746354166701669,
+   "before the facility is ready": 200.56836289108242,
+   "gas cylinder change": 55.95,
+   "growth run": 6120.446398285805,
+   "growth run (aborted by a fault)": 45.967083615702315,
+   "hotel empty, coupons in stock": 35.14460056515423,
+   "planned maintenance": 353.1741666667032,
+   "pump-down, bake and leak test after work": 6.3859375,
+   "repair by a person": 81.51300068023912,
+   "unload": 201.0612804902828,
+   "waiting for a part": 424.4690976574392,
+   "waiting for a person (fault)": 1094.035153389851,
+   "waiting for a person (gas cylinder empty)": 1.7755663384786318,
+   "waiting for the robot": 0.19813794373100677
+  },
+  "person_h_per_week": 22.462553407218607,
+  "person_h_per_year": {
+   "decide": 48.9125,
+   "load": 188.87041666667307,
+   "maintain": 359.74979166666526,
+   "prep": 282.578125,
+   "repair": 46.494546384979756,
+   "review": 162.4083333333378,
+   "stock": 83.0502343750009
+  },
+  "cylinders_per_year": {
+   "argon": 38.5375,
+   "ethylene": 3.48125,
+   "helium": 1.60625,
+   "hydrogen": 14.01875
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "waiting for a person (fault)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 58.925625
+ },
+ "two_cells/random/5y": {
+  "case": "two_cells",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 7819.5625,
+   "p5": 7280.5,
+   "p50": 7850.5,
+   "p95": 8510.5
+  },
+  "grown_1y": {
+   "mean": 7819.5625
+  },
+  "tested_2y": {
+   "mean": 17774.5625,
+   "p5": 16486.25,
+   "p50": 17671.5,
+   "p95": 18869.25
+  },
+  "grown_2y": {
+   "mean": 17774.5625
+  },
+  "tested_5y": {
+   "mean": 48124.25,
+   "p5": 46689.0,
+   "p50": 48291.5,
+   "p95": 49500.0
+  },
+  "grown_5y": {
+   "mean": 48124.25
+  },
+  "tested_per_operating_year": {
+   "mean": 10085.98697303905,
+   "p5": 9831.907885683031,
+   "p95": 10280.870138731965
+  },
+  "grown_per_operating_year": 10085.98697303905,
+  "utilization": {
+   "evaporator": 0.20003125,
+   "growth": 0.66356875,
+   "indenter": 0.28764375,
+   "metrology": 0.0209375,
+   "robot": 0.25263125
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 263.8854166665156,
+   "automatic recovery": 5.439166666660483,
+   "before the facility is ready": 802.2734515643297,
+   "gas cylinder change": 109.934375,
+   "growth run": 10787.463940470068,
+   "growth run (aborted by a fault)": 44.391935566054634,
+   "held by a shared fault or task": 1238.5448447634717,
+   "hotel empty, coupons in stock": 1348.5457564317926,
+   "hotel empty, no coupons": 0.4608218558540102,
+   "planned maintenance": 335.1114583332883,
+   "pump-down, bake and leak test after work": 11.428124999999994,
+   "repair by a person": 93.3071857898719,
+   "unload": 440.0482986949066,
+   "waiting for a part": 703.6387025708702,
+   "waiting for a person (fault)": 1203.5722148469354,
+   "waiting for a person (gas cylinder empty)": 33.07165463032805,
+   "waiting for coated coupons": 74.91220256314621,
+   "waiting for the robot": 119.22970369882098
+  },
+  "person_h_per_week": 26.170618854163507,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 364.64833333333485,
+   "maintain": 396.3031249999966,
+   "prep": 223.10479166666428,
+   "repair": 54.42925521189555,
+   "review": 159.48333333333125,
+   "stock": 119.75166666666635
+  },
+  "cylinders_per_year": {
+   "argon": 71.1625,
+   "ethylene": 6.625,
+   "helium": 2.9375,
+   "hydrogen": 29.8
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "hotel empty, coupons in stock",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 43.91125
+ },
+ "two_cells_hotel144/random/5y": {
+  "case": "two_cells_hotel144",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 8615.25,
+   "p5": 7586.75,
+   "p50": 8672.0,
+   "p95": 9548.5
+  },
+  "grown_1y": {
+   "mean": 8615.25
+  },
+  "tested_2y": {
+   "mean": 19578.9375,
+   "p5": 18043.0,
+   "p50": 19625.0,
+   "p95": 21277.0
+  },
+  "grown_2y": {
+   "mean": 19578.9375
+  },
+  "tested_5y": {
+   "mean": 52671.9375,
+   "p5": 50647.5,
+   "p50": 52590.0,
+   "p95": 54541.0
+  },
+  "grown_5y": {
+   "mean": 52671.9375
+  },
+  "tested_per_operating_year": {
+   "mean": 11038.877251422873,
+   "p5": 10677.519064679249,
+   "p95": 11333.747200565207
+  },
+  "grown_per_operating_year": 11038.877251422873,
+  "utilization": {
+   "evaporator": 0.2177,
+   "growth": 0.72478125,
+   "indenter": 0.3148125,
+   "metrology": 0.02295,
+   "robot": 0.2766375
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 266.0708333331838,
+   "automatic recovery": 5.53229166666024,
+   "before the facility is ready": 802.2734515643297,
+   "gas cylinder change": 121.39375,
+   "growth run": 11824.885239736075,
+   "growth run (aborted by a fault)": 47.78236977338219,
+   "held by a shared fault or task": 1258.8806723445255,
+   "hotel empty, coupons in stock": 42.325217608108005,
+   "hotel empty, no coupons": 2.394436557205381,
+   "planned maintenance": 347.89249999995536,
+   "pump-down, bake and leak test after work": 12.378125,
+   "repair by a person": 100.24871792491403,
+   "unload": 482.4616023238294,
+   "waiting for a part": 834.882622013509,
+   "waiting for a person (fault)": 1239.4286727414758,
+   "waiting for a person (gas cylinder empty)": 40.576498644009106,
+   "waiting for coated coupons": 64.55468614709248,
+   "waiting for the robot": 130.54159954005695
+  },
+  "person_h_per_week": 27.648085531333408,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 398.5591666666672,
+   "maintain": 408.8833333333299,
+   "prep": 244.0412499999984,
+   "repair": 56.58208492660615,
+   "review": 159.48333333333125,
+   "stock": 127.26343749999975
+  },
+  "cylinders_per_year": {
+   "argon": 78.325,
+   "ethylene": 7.2125,
+   "helium": 3.25,
+   "hydrogen": 32.65
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "held by a shared fault or task",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 49.074375
+ },
+ "weeknights/random/5y": {
+  "case": "weeknights",
+  "policy": "random",
+  "years": 5,
+  "n_seeds": 16,
+  "tested_1y": {
+   "mean": 2761.625,
+   "p5": 2572.75,
+   "p50": 2765.5,
+   "p95": 3040.75
+  },
+  "grown_1y": {
+   "mean": 2761.625
+  },
+  "tested_2y": {
+   "mean": 6262.5625,
+   "p5": 5790.25,
+   "p50": 6330.5,
+   "p95": 6612.5
+  },
+  "grown_2y": {
+   "mean": 6262.5625
+  },
+  "tested_5y": {
+   "mean": 16760.8125,
+   "p5": 16000.0,
+   "p50": 16833.5,
+   "p95": 17434.0
+  },
+  "grown_5y": {
+   "mean": 16760.8125
+  },
+  "tested_per_operating_year": {
+   "mean": 3512.7531305184507,
+   "p5": 3356.0949583532115,
+   "p95": 3638.5627346520937
+  },
+  "grown_per_operating_year": 3512.7531305184507,
+  "utilization": {
+   "growth": 0.48655624999999997,
+   "indenter": 0.10019375,
+   "metrology": 0.0107375,
+   "robot": 0.051331249999999995
+  },
+  "cell_state_h_per_year": {
+   "automated self-test and leak test": 104.71145833327213,
+   "automatic recovery": 4.9464583333295336,
+   "before the facility is ready": 401.13672578216483,
+   "gas cylinder change": 36.621875,
+   "growth run": 3845.8167809572783,
+   "growth run (aborted by a fault)": 29.930946323498848,
+   "not allowed to run (policy)": 3230.4468510230713,
+   "planned maintenance": 294.9018749999546,
+   "pump-down, bake and leak test after work": 4.375,
+   "repair by a person": 69.52762193457575,
+   "unload": 126.38714889981352,
+   "waiting for a part": 357.2260310020327,
+   "waiting for a person (fault)": 259.8789089290256,
+   "waiting for a person (gas cylinder empty)": 0.04645861852158646,
+   "waiting for the robot": 0.09117021972145097
+  },
+  "person_h_per_week": 17.588825340768807,
+  "person_h_per_year": {
+   "decide": 47.825,
+   "load": 119.81041666666654,
+   "maintain": 306.8374999999983,
+   "prep": 179.09375,
+   "repair": 39.03071688797682,
+   "review": 159.48333333333125,
+   "stock": 65.67906249999942
+  },
+  "cylinders_per_year": {
+   "argon": 24.15,
+   "ethylene": 2.175,
+   "helium": 0.9875,
+   "hydrogen": 9.0875
+  },
+  "busiest_station": "growth",
+  "cell_lost_most_to": "not allowed to run (policy)",
+  "ready_day": {
+   "mean": 83.569375,
+   "min": 63.35,
+   "max": 97.04
+  },
+  "wall_s_mean": 18.480625
+ }
+}

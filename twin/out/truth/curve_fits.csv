@@ -1,0 +1,64 @@
+dataset,curve,T_C,gas,time_unit,height_unit,v0,tau,k,t_c,r2,rmse_rel,n,t_max,H_max
+einarsson2008_fig3 (growth-kinetics/data),"750 C, 420 Pa",750,ethanol (low pressure),min,um,2.812,0.36356,0.44331,14.65,0.99962,0.0046896,40,9.7665,2.3602
+einarsson2008_fig3 (growth-kinetics/data),"750 C, 520 Pa",750,ethanol (low pressure),min,um,2.5376,0.66343,0.4664,15,0.99994,0.001976,41,10,3.2544
+einarsson2008_fig3 (growth-kinetics/data),"750 C, 610 Pa",750,ethanol (low pressure),min,um,3.4825,2.4653,0.65396,9.7429,0.99998,0.0011952,40,9.7665,9.5007
+einarsson2008_fig3 (growth-kinetics/data),"750 C, 720 Pa",750,ethanol (low pressure),min,um,4.9815,0.23225,0.45077,14.65,0.99896,0.0072278,40,9.7665,2.7484
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 340 Pa",775,ethanol (low pressure),min,um,1.6246,0.40003,0.55309,48.832,0.99834,0.0090531,40,9.7665,1.091
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 450 Pa",775,ethanol (low pressure),min,um,1.8503,0.80865,0.55875,10.587,0.99977,0.0037435,40,9.7665,2.312
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 540 Pa",775,ethanol (low pressure),min,um,1.6975,1.3324,0.70788,14.65,0.99979,0.0037027,40,9.7665,2.7409
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 650 Pa",775,ethanol (low pressure),min,um,2.5419,1.8265,0.6867,9.9068,0.99995,0.0018473,40,9.7665,5.454
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 770 Pa",775,ethanol (low pressure),min,um,4.6411,2.1571,0.63528,9.7205,0.99993,0.0022617,40,9.7665,11.621
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 850 Pa",775,ethanol (low pressure),min,um,4.5908,2.2123,0.62406,9.7186,0.99994,0.0021461,40,9.7665,11.771
+einarsson2008_fig3 (growth-kinetics/data),"775 C, 930 Pa",775,ethanol (low pressure),min,um,7.6097,0.36298,0.59181,14.65,0.99913,0.0061736,40,9.7665,4.26
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 370 Pa",800,ethanol (low pressure),min,um,1.2026,1.3245,0.92301,48.832,0.99907,0.0073583,40,9.7665,1.673
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 620 Pa",800,ethanol (low pressure),min,um,2.1537,1.7667,0.94843,9.9002,0.99975,0.0040757,40,9.7665,3.8878
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 1000 Pa",800,ethanol (low pressure),min,um,5.962,1.0296,0.68707,10.792,0.99997,0.0013989,41,10,7.7601
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 1400 Pa",800,ethanol (low pressure),min,um,6.8627,0.96121,0.72433,47.582,0.99966,0.004477,39,9.5163,8.0322
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 1800 Pa",800,ethanol (low pressure),min,um,9.6176,1.3492,0.73501,14.65,0.99972,0.0042384,40,9.7665,15.32
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 2500 Pa",800,ethanol (low pressure),min,um,10.25,0.86893,0.70196,15,0.9999,0.0023309,41,10,11.199
+einarsson2008_fig3 (growth-kinetics/data),"800 C, 2900 Pa",800,ethanol (low pressure),min,um,9.2368,0.26636,0.51604,10.526,0.99671,0.012069,41,10,4.7087
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 340 Pa",825,ethanol (low pressure),min,um,0.48879,1.1552,0.6735,11.105,0.99391,0.019711,40,9.7665,0.7269
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 570 Pa",825,ethanol (low pressure),min,um,1.2517,1.1168,0.80396,14.65,0.99575,0.015647,40,9.7665,1.6023
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 860 Pa",825,ethanol (low pressure),min,um,2.1033,1.596,0.97036,14.65,0.99927,0.0067815,40,9.7665,3.424
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 1300 Pa",825,ethanol (low pressure),min,um,5.136,0.7351,0.64822,14.65,0.99885,0.0079386,40,9.7665,5.1657
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 1700 Pa",825,ethanol (low pressure),min,um,7.0821,0.89717,0.81301,14.65,0.9975,0.011323,40,9.7665,7.2651
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 2100 Pa",825,ethanol (low pressure),min,um,9.0378,1.4732,0.7476,14.65,0.99979,0.0037005,40,9.7665,15.479
+einarsson2008_fig3 (growth-kinetics/data),"825 C, 2300 Pa",825,ethanol (low pressure),min,um,9.6751,0.36895,0.56316,48.832,0.99516,0.014877,40,9.7665,5.9669
+hart2006_insitu_kinetics,Fig. 7-10 bx101 (stopped),810,C2H4/H2,min,um,35.257,42.763,0.60617,40.125,0.99912,0.0075455,98,26.75,606.5
+hart2006_insitu_kinetics,Fig. 7-10 bx111 (signal lost),810,C2H4/H2,min,um,101.76,39.598,0.93728,20.45,0.99967,0.0052574,64,21.75,1608.7
+hart2006_insitu_kinetics,Fig. 7-10 bx122 (signal lost),810,C2H4/H2,min,um,165.3,30.944,0.3,25.233,0.99887,0.0090888,97,24.75,2029.1
+hart2006_insitu_kinetics,Fig. 7-10 bx124 (stopped),810,C2H4/H2,min,um,27.998,5.5696,1.8039,4.75,0.98278,0.035917,36,9,115.7
+hart2006_insitu_kinetics,Fig. 7-10 bx125 (stopped),810,C2H4/H2,min,um,16.034,1.3371e+06,2.3902,18.375,0.92797,0.090032,47,12.25,211.4
+hart2006_insitu_kinetics,Fig. 7-10 bx126 (stopped),810,C2H4/H2,min,um,101.35,13.217,2.5,10.487,0.99953,0.0068654,59,14.75,929.3
+hart2006_insitu_kinetics,Fig. 7-11 bx106 (stopped),810,C2H4/H2,min,um,228.93,2.3002,2.1372,14.625,0.99607,0.016087,40,9.75,478.8
+hart2006_insitu_kinetics,Fig. 7-11 bx107 (signal lost),810,C2H4/H2,min,um,228.4,1.5505,0.3,21.383,0.99807,0.011253,75,19,952.7
+hart2006_insitu_kinetics,Fig. 7-11 bx108 (signal lost),810,C2H4/H2,min,um,21.114,3.1504e+06,2.4979,12.201,0.6968,0.1823,43,11,339.1
+hart2006_insitu_kinetics,Fig. 7-11 bx109 (stopped),810,C2H4/H2,min,um,33.342,14.317,2.2031,17.426,0.99773,0.01465,74,18.75,398.1
+hart2006_insitu_kinetics,Fig. 7-11 bx114 (signal lost),810,C2H4/H2,min,um,121.92,21.835,0.71657,25.125,0.99821,0.01123,64,16.75,1313.2
+hart2006_insitu_kinetics,Fig. 7-11 bx116 (signal lost),775,C2H4/H2,min,um,101.56,25.586,0.88729,17.636,0.99966,0.0050285,64,17.75,1249.3
+hart2006_insitu_kinetics,Fig. 7-12 bx097 (signal lost),765,C2H4/H2,min,um,90.252,37.883,0.47326,13.933,0.99899,0.0089292,57,14.5,838.5
+hart2006_insitu_kinetics,Fig. 7-12 bx100 (stopped),695,C2H4/H2,min,um,52.882,25.664,0.3,15.303,0.99686,0.015115,60,15.5,424.2
+hart2006_insitu_kinetics,Fig. 7-12 bx111 (signal lost),810,C2H4/H2,min,um,111.2,41.604,0.6725,20.199,0.99977,0.0044553,86,21.5,1599.5
+hart2006_insitu_kinetics,Fig. 7-13 bx102 (signal lost),810,C2H4/H2,min,um,107.37,14.852,1.8814,21,0.99967,0.0050666,53,14,1145.2
+hart2006_insitu_kinetics,Fig. 7-13 bx110 (signal lost),810,C2H4/H2,min,um,123.4,33,0.49092,91.25,0.99964,0.0049132,64,18.25,1388
+hart2006_insitu_kinetics,Fig. 7-13 bx111 (signal lost),810,C2H4/H2,min,um,109.8,39.833,0.72631,20.305,0.99975,0.0044339,84,21.5,1604.6
+hart2006_insitu_kinetics,Fig. 7-13 bx112 (signal lost),810,C2H4/H2,min,um,77.299,21.358,2.4716,34.5,0.99953,0.0063731,92,23,1333
+hart2006_insitu_kinetics,Fig. 7-13 bx115 (signal lost),810,C2H4/H2,min,um,80.659,35.863,0.85017,18.425,0.99964,0.0056624,81,20.25,1114.8
+meshot2008_fig2_insitu_height,"Ts 825 C, Tp 1010 C",825,C2H4/H2/He,min,um,315.59,9.7096,1.7842,5.4275,0.99956,0.0063577,198,7.4667,1527.8
+meshot2008_fig2_insitu_height,"Ts 825 C, Tp 1040 C",825,C2H4/H2/He,min,um,404.28,4.349,2.5,3.3641,0.99757,0.01382,105,6.7333,1187.8
+meshot2008_fig2_insitu_height,"Ts 825 C, Tp 1070 C",825,C2H4/H2/He,min,um,484.44,2.4052,2.5,1.7287,0.99699,0.011459,34,2.8333,747.9
+meshot2008_fig2_insitu_height,"Ts 825 C, Tp 1120 C",825,C2H4/H2/He,min,um,563.57,47755,2.4403,0.9758,0.99209,0.030869,26,1.5667,553.6
+bedewy2009_fig2b_insitu_height,self-termination,825,C2H4/H2/He,min,um,357.32,7.9908,1.182,5.3976,0.99897,0.010168,127,6.95,1475.6
+li2016_fig3a,main,775,C2H4/H2/He,min,um,96.375,32.335,2.5,22.321,0.99282,0.030386,6,30.02,1933.5
+li2016_fig8,15 ppm water,775,C2H4/H2/He,min,um,49.169,64705,2.4031,18.406,0.98076,0.049149,6,24.96,940
+li2016_fig8,40 ppm water,775,C2H4/H2/He,min,um,80.445,25.349,1.7644,19.96,0.96622,0.062797,6,40.02,1313
+li2016_fig8,120 ppm water,775,C2H4/H2/He,min,um,86.486,4.9376e+05,2.4949,15.505,0.9923,0.030716,6,40.02,1355
+li2016_fig8,450 ppm water,775,C2H4/H2/He,min,um,87.368,55537,2.3987,16.448,0.99422,0.025703,6,40.02,1469
+plata2009_preheat_kinetics,Tp 860 C,,C2H4/H2,min,um,106.5,4.4164e+05,2.492,8.2668,0.97335,0.052866,96,10,946.4
+plata2009_preheat_kinetics,Tp 920 C,,C2H4/H2,min,um,165.77,1.6223e+06,2.4847,17.4,0.98515,0.036752,112,11.6,1981.6
+plata2009_preheat_kinetics,Tp 970 C,,C2H4/H2,min,um,298.53,22.823,2.5,5.0524,0.9904,0.033425,75,7.6,1511.9
+plata2009_preheat_kinetics,Tp 1040 C,,C2H4/H2,min,um,332.79,99223,2.4059,1.6371,0.87814,0.14017,17,1.7,544.8
+plata2009_preheat_kinetics,Tp 1200 C,,C2H4/H2,min,um,571.49,2.1977,2.5,0.93294,0.98632,0.038492,13,1.3,523.3
+meshot2020_fig6b,Fe,800,C2H2/H2/Ar (80 mbar),min,um,11.481,1703.9,0.3,219.97,0.9961,0.018641,49,245,1674
+meshot2020_fig6b,Fe/Mo,800,C2H2/H2/Ar (80 mbar),min,um,3.247,3.1922e+06,2.4987,1225,0.97511,0.050725,49,245,768
+Nessim2009thesis_height_vs_time,"Tp 750 C, zone 475 C (to 45 min)",515,C2H4/H2/Ar,min,um,0.044032,1.4174e+06,2.4985,56.344,0.98525,0.043436,5,45,2.1

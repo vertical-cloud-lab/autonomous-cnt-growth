@@ -1,0 +1,41 @@
+{
+ "title": "Holding the gas at its steady state would overstate the coupon's early heating by up to 72 K",
+ "tag": "SIMULATED  |  preCICE: OpenFOAM v2412 gas, CalculiX 2.20 solids",
+ "size": "full",
+ "name": "tc_coupling",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center.csv",
+   "what": "two-way load at the center"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center_ow_frozen.csv",
+   "what": "one-way, gas frozen at steady"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/coupled/tc_load_center_ow_radiation.csv",
+   "what": "one-way, radiation only"
+  }
+ ],
+ "numbers": {
+  "frozen_minus_twoway_peak_K": 72.1,
+  "frozen_minus_twoway_peak_at_s": 60.0,
+  "frozen_window_min_C": 561.6,
+  "radiation_minus_twoway_peak_K": -39.1,
+  "radiation_minus_twoway_peak_at_s": 68.0,
+  "radiation_window_min_C": 548.3,
+  "twoway_window_min_C": 544.3
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64f23f9",
+ "checks": "pass"
+}

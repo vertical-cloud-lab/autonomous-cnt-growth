@@ -1,0 +1,72 @@
+{
+ "job_id": "16381908",
+ "array_task": "3",
+ "restart": null,
+ "partition": "m12",
+ "qos": "normal",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": "4",
+  "constraint": "zen3"
+ },
+ "start_utc": "2026-12-14T20:27:56Z",
+ "end_utc": "2026-12-14T21:40:09Z",
+ "commit": "27da30b127b941af319d7879d64989d59bb1d8f0",
+ "command": "python -m twin.bench ids <job 3 of c70-decade> --slice c70-decade-3 --workers 4 --hours 1.55",
+ "pin": "portable",
+ "env_lock": {
+  "path": "twin/out/bench/slices/c70-decade/job-3/env-lock.txt",
+  "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+ },
+ "seeds": "every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
+ "inputs": [
+  {
+   "path": "twin/requirements.txt",
+   "bytes": 742,
+   "sha256": "032a8f9ba9219ff0627f0f50daec6bdf14954bbaa5b1e8f85a7ce23ba776f7aa"
+  },
+  {
+   "path": "simulation/campaign/out/truth_max.json",
+   "bytes": 629,
+   "sha256": "66ef4daa372772bd90bf8954181038392efef8342db423a2e9906e80aecafd6b"
+  },
+  {
+   "path": "twin/out/checks/gpcheck.json",
+   "bytes": 1796,
+   "sha256": "c854bc7b0f48e26eeb10187b68f145ddd47c1e564294bf92dd0009e8f88a5cdb"
+  },
+  {
+   "path": "twin/orc/twin_slices.sbatch",
+   "bytes": 5024,
+   "sha256": "16b6a60f5da9e91554ab08b5f0d52ba42b94bdc7f0058c7f362a5052ed0c91b6"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-3/env-lock.txt",
+   "bytes": 2886,
+   "sha256": "a55daec11b1f95fae8421bf3b54a4d85f098e83b2adfafd4bb60d79ea576dcf2"
+  },
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-3/gpcheck.json",
+   "bytes": 3201,
+   "sha256": "19523b3ebe47723739fa2b5de5c9b1df3972abe453946995526d5b1939f31616"
+  },
+  {
+   "path": "twin/out/bench/slices/c70-decade/job-3/ids.log",
+   "bytes": 1467,
+   "sha256": "b757bfb9726bad824950bfd52f4b8ab94b9f703439aab3609bc9284ea9cebd92"
+  },
+  {
+   "path": "twin/out/bench/runs/full.slice-c70-decade-3.errors.jsonl",
+   "bytes": 4048,
+   "sha256": "bd81898754129ded212bbaa8b52767d30c95ed958a6024765b279f12c9780921"
+  },
+  {
+   "path": "twin/out/bench/runs/full.slice-c70-decade-3.jsonl",
+   "bytes": 434980,
+   "sha256": "ec2676172d74abac9ca9a0bfa83b7075094b263b20fbc1a907b08831902148c5"
+  }
+ ],
+ "dropped": "nothing: rows are complete records (no checkpoints, no intermediate files)"
+}

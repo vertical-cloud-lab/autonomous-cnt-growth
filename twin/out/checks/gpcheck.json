@@ -1,0 +1,48 @@
+{
+ "probe": {
+  "numpy_math": "c12cfd92b28a33fd88c7535b0e817bc96d991ce2c2da7c2bcfcab27ed572a029",
+  "numpy_blas": "50a4dadbb41950650d700f01d8a4d79ff544e663d226d376c4ad6357fb27d2dd",
+  "scipy": "8d80a375ef8c8f73d292d5bd15def4a8031a7ec391a6489b4eb9a7384bf2c619",
+  "torch_math": "aa1315523800c60463355c4b5bb0532ed0c4bbb3c7c9e26ad6d443c21d30ec76",
+  "torch_blas": "c0f21e68aa83acc96d29466a6b76f8b7ab6e5f3f4aa70316db1807d339832533",
+  "gp_fit": "2e683246da6a2bacddafc2a8f70b4ed13093a06381bb4ab1ac932225ef76adc5",
+  "virtual_lab": "f7c5fd469dd9d6b97f47fff5bcc6abadbc4f4955126d173a1b41862921d0769d"
+ },
+ "env": {
+  "python": "3.14.4",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cpu_vendor": "GenuineIntel",
+  "glibc": "glibc-2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "torch_cpu": "AVX2"
+ },
+ "runs": {
+  "c70_ei_s0_400r": {
+   "row_sha256": "e5e11d27a7f8aa15f8c4dc043f96d6090949aa5f140bcfe096cf93d5fa4322de",
+   "gp_fits_sha256": "af4246a930ffb1a1e18955225c6cefe79b1ff86469622fbbdc33e1b535aaa62b",
+   "cpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "c70_qnipv_s0_400r": {
+   "row_sha256": "749c534a0d9815a03addd38cf849725559f1e49a986cdc70b9ce1f66ac86bd1a",
+   "gp_fits_sha256": "53b03e65c557e0e62fa30372705b7052889878b9bd3889afd6718f67f83fd0ad",
+   "cpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "c70_ucb_s0_400r": {
+   "row_sha256": "c7ea407c70efaa19a00cb843bb82accccacd81c9032f47dc5a3a062edde84b92",
+   "gp_fits_sha256": "e22d7d914c98db8344063f8260c7409d2ec0352d28a5900fec284589a170e113",
+   "cpu": "Intel(R) Xeon(R) 6975P-C"
+  }
+ },
+ "pin": "portable",
+ "made_utc": "2026-12-13T05:42:15Z",
+ "code": {
+  "commit": "67c99fa14e5c1fdb833552a9c49450306c7cfadb",
+  "code_tree": "5f23cbccd5c43080",
+  "dirty": false,
+  "dirty_files": []
+ }
+}

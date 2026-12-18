@@ -1,0 +1,106 @@
+{
+ "note": "CPU seconds of one decision by arm and data size (twin/decision_cost.py); one thread, the portable pin; each arm in its own process.",
+ "history": {
+  "arm": "proposed+sobol",
+  "seed": 0,
+  "years": 10.0,
+  "n_results": 55139,
+  "n_decisions": 51579,
+  "ready_day": 90.83
+ },
+ "env": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "pin": "portable"
+ },
+ "code": {
+  "commit": "a9a0c147502a53ec94a65636ab9d1a2d8fb15a42",
+  "code_tree": "5f23cbccd5c43080",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "windows": {
+  "Noneh/16": {
+   "decisions": 51579,
+   "asks": 51579,
+   "why": {}
+  },
+  "24h/16": {
+   "decisions": 6314,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 401,
+    "context changed": 4290,
+    "plan used up": 1622
+   }
+  },
+  "24h/32": {
+   "decisions": 5635,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 1511,
+    "context changed": 4123
+   }
+  },
+  "12h/16": {
+   "decisions": 7843,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 3978,
+    "context changed": 3864
+   }
+  }
+ },
+ "arms": {
+  "qnipv": {
+   "arm": "qnipv",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 23.619,
+     "steady_cpu_s": 6.119,
+     "maxrss_mb": 2152.3
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 26.984,
+     "steady_cpu_s": 12.791,
+     "maxrss_mb": 3162.9
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 27.231,
+     "steady_cpu_s": 12.766,
+     "maxrss_mb": 4009.1
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 27.637,
+     "steady_cpu_s": 12.695,
+     "maxrss_mb": 4009.1
+    }
+   ],
+   "window_h": null,
+   "plan_runs": null,
+   "decisions_a_year": {
+    "decisions": 51579,
+    "asks": 51579,
+    "why": {}
+   },
+   "wall_s": 157.0,
+   "code": {
+    "commit": "a9a0c147502a53ec94a65636ab9d1a2d8fb15a42",
+    "code_tree": "5f23cbccd5c43080",
+    "dirty": false,
+    "dirty_files": []
+   }
+  }
+ }
+}

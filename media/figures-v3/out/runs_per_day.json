@@ -1,0 +1,52 @@
+{
+ "title": "A run takes 52 to 71 min: 20 to 28 runs a day, not 41",
+ "tag": "SIMULATED, sizing S8 and PR 42's cross-check T1, not validated",
+ "size": "full",
+ "name": "runs_per_day",
+ "replaces": "PR 65 charts.py `runs_per_day`",
+ "scene": "10, 20",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "design/growth/analysis/out/sizing.md",
+   "what": "S8 table: steps 2+3+5+5+10+8+2 = 35 min; 'About 41 runs a day'"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/integration/xcheck-thermal-flow-power/out/crosscheck.json",
+   "what": "hand_calculations.req310_cycle_corrected"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/integration/README.md",
+   "what": "row T1"
+  },
+  {
+   "commit": "299882d",
+   "path": "requirements/requirements.yaml",
+   "what": "REQ-310: 45 min or less, 'so 25 or more runs a day'"
+  }
+ ],
+ "numbers": {
+  "minutes_per_run": {
+   "design estimate (S8)": 35.0,
+   "utilities model (run 5)": 41.92,
+   "thermal model, pick at 100 °C": 51.84,
+   "thermal model, pick at 50 °C": 71.35
+  },
+  "runs_per_day_24h": {
+   "design estimate (S8)": 41.1,
+   "utilities model (run 5)": 34.4,
+   "thermal model, pick at 100 °C": 27.8,
+   "thermal model, pick at 50 °C": 20.2
+  },
+  "REQ-310_min": 45
+ },
+ "notes": "Runs a day = 1440 min / minutes per run, as S8 counts its 41. REQ-310's own text says 45 min makes '25 or more runs a day' possible (1440/45 would be 32), so its line is drawn in minutes only. The thermal-model rows replace run 5's 14.1 min cool step with run 1's cool-down; run 1 leaves out natural convection in Ar. Data: data/runs_per_day.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

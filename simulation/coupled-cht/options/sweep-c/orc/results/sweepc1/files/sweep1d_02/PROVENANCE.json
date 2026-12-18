@@ -1,0 +1,138 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "sweepc1",
+ "job": "sweepc1d",
+ "run": "sweep1d_02",
+ "state": "finished",
+ "written_utc": "2026-12-18T04:15:49Z",
+ "commit": "357af4a6193476b40d90da72217776e742ec1408",
+ "env_lock_sha256": [
+  "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16501717_2",
+   "start_utc": "2026-12-18T04:03:51Z",
+   "job": "sweepc1d",
+   "campaign": "sweepc1",
+   "slurm": {
+    "job_id": "16501717",
+    "array_job_id": "16501699",
+    "array_task_id": "2",
+    "job_name": "sweepC-1d",
+    "partition": "m9",
+    "qos": "normal",
+    "cluster": "fsl",
+    "nodelist": "m9-57-2"
+   },
+   "node": {
+    "node": "m9-57-2",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+    "cores": 28,
+    "mem_gb": 125.7,
+    "gpus": [
+     "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+    ],
+    "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+    "gres": "(null)"
+   },
+   "commit": "357af4a6193476b40d90da72217776e742ec1408",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-18T04:03:53Z",
+     "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/sweep-c/run1d.py ~/cnt_hpc/runs/84-49981721876/C-sweep/repo/simulation/coupled-cht/options/sweep-c/orc/specs/grid_1d_02.csv --workers 8"
+    }
+   ],
+   "submit_command": null,
+   "settings": {
+    "OMP_NUM_THREADS": "1",
+    "CAMPAIGN": "sweepc1",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "8192"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-123c55d2284e.txt",
+    "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16501717_2.sh",
+    "bytes": 1305,
+    "sha256": "07d1aa7c195040d849c63907be2a915250519b2e37ce76a2d4a971478c76a0b7"
+   },
+   "end_utc": "2026-12-18T04:15:48Z",
+   "elapsed_s": 717.4,
+   "exit_code": 0,
+   "state": "finished"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/coupled-cht/chem/mech-cache/creck.yaml",
+   "bytes": 347208,
+   "sha256": "6c90efce65d99291f6b284addcdf67c62e53bdb1ee0d1b5254a7508940259a62"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/c_gas1d.py",
+   "bytes": 14130,
+   "sha256": "602f5ea3d73cb7a87ff2f026544d2c43e5bf01a687756fd3f01cb1c5237cd26f"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/common.py",
+   "bytes": 3792,
+   "sha256": "10b5965391b1c53f60a329b006335a6f5b7f8d2221726e27e78a717361170eb2"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/orc/specs/grid_1d_02.csv",
+   "bytes": 90765,
+   "sha256": "c21e70a949a757d958855ecc8aff6b06b863d6c90bfc909659c1147c2799e2a1"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/sweep-c/run1d.py",
+   "bytes": 10406,
+   "sha256": "32494ea9177359329bbbc13a354fcab89da4125f7db6f8727b9971cc19bbf950"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/props.py",
+   "bytes": 6693,
+   "sha256": "e72df8ec41a0c7cfb7563009d55103e9ddff2cc0cbf64d6f6d78a60b61ed4bdb"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "grid_1d_02.csv",
+   "bytes": 1383835,
+   "sha256": "539ffdcb5059cf6342f001a2e819302a7d81d889527e2a962903915e07bae828"
+  },
+  {
+   "path": "run1d.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "run1d.out",
+   "bytes": 2106,
+   "sha256": "709aea2e0f148ede5284a71ede1b5da2ebab72c3a7d47e811e8fb6c65bd3dd0f"
+  },
+  {
+   "path": "slurm_script-16501717_2.sh",
+   "bytes": 1305,
+   "sha256": "07d1aa7c195040d849c63907be2a915250519b2e37ce76a2d4a971478c76a0b7"
+  }
+ ],
+ "dropped": [],
+ "bytes_total": 1388804
+}

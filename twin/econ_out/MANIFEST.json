@@ -1,0 +1,82 @@
+{
+  "generated_utc": "2026-12-13T00:53:01Z",
+  "git_commit": "0731e8129af9505f7f006824153538a1de330218",
+  "git_dirty": false,
+  "sources": [
+    "twin/supply.py",
+    "twin/econ.py",
+    "twin/econ_campaign.py",
+    "twin/econ_figures.py",
+    "twin/prices.csv",
+    "twin/tests/fixtures",
+    "operations/model",
+    "operations/data",
+    "operations/out/results.json",
+    "bom/bom.csv",
+    "bom/budget.yaml",
+    "tools/bom-consumables.csv",
+    "sourcing/used-candidates.csv"
+  ],
+  "command": "python -m twin.econ_campaign --engine <checkout of claude/twin-facility at 6b2c45d> --seeds 16 --years 10 --cases proposed,evaporator,conventional; python -m twin.econ all (prices changed since: python -m twin.econ_campaign --cost-only re-prices the saved runs)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3",
+    "simpy": "4.1.2"
+  },
+  "files": [
+    {
+      "path": "cost_by_category.png",
+      "bytes": 203332,
+      "sha256": "bd63a99d3dc6c0966dd896b8f58d18a46a1bc47243e4b43551570ef5bfbe3697"
+    },
+    {
+      "path": "costs.md",
+      "bytes": 54209,
+      "sha256": "2e74e785e5389344e10c6e94dfd124d95e118cea4bf2482ede2105cf41fae9e6"
+    },
+    {
+      "path": "facility_cost_by_year.csv",
+      "bytes": 12530,
+      "sha256": "53e1ae24768f5b2bd8007b866da18aa4751f5cc1c5644a2b81bcca371c29f606"
+    },
+    {
+      "path": "facility_cost_by_year.md",
+      "bytes": 3567,
+      "sha256": "310768dc6b3e9db10453c3ecba4a8b8e3cd832f068b81085cd34e7dab9d723db"
+    },
+    {
+      "path": "facility_cost_by_year.png",
+      "bytes": 207022,
+      "sha256": "8f3e49390c127a904abe7a91866e71fa1d95ef1fa8ad5101438bd57d9abd9931"
+    },
+    {
+      "path": "facility_runs.json.gz",
+      "bytes": 64509,
+      "sha256": "cea7014add1ca1f45e06e8a970d546b955273d602e76369c345329d5df2447af"
+    },
+    {
+      "path": "lines.csv",
+      "bytes": 50199,
+      "sha256": "30c227c07b5d8c766a14a9adc7c03f6831e8ebe98fe3464b28241702362b1c52"
+    },
+    {
+      "path": "reorder_points.csv",
+      "bytes": 2111,
+      "sha256": "c4ccd62d75f640e7424b10812b30d10cccbc565c4342c8b61c8566df6dda56e8"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 191948,
+      "sha256": "592e43c24c4f2af021c6c13d9f066ddeef4d78c27e1ec5e9293773ec86e53a04"
+    },
+    {
+      "path": "used_trade.csv",
+      "bytes": 7514,
+      "sha256": "7dd12733491e7e56b146a14e4f78ddef95c5f1a757c28cbef88722f687ee8453"
+    }
+  ]
+}

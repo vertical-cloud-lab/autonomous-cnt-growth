@@ -1,0 +1,154 @@
+{
+  "generated_utc": "2026-12-18T09:42:28Z",
+  "git_commit": "0e4868253e0098e10b7c7f30c9dd5afbef81bb29",
+  "git_dirty": false,
+  "sources": [
+    "operations/figures/make_figures.py",
+    "operations/figures/cards_and_clips.py",
+    "operations/out",
+    "media/figures-v3/style.py",
+    "design/robotics/cad/model.py",
+    "design/robotics/cad/parts/hotel_rack/build.py",
+    "operations/model/hotel.py"
+  ],
+  "command": "python operations/figures/make_figures.py && python operations/figures/cards_and_clips.py",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "cards/forests_per_year_1.png",
+      "bytes": 81281,
+      "sha256": "60327e4ec582444f307c41981c07296ceeb7f12406079e44ccb25f835c90680c"
+    },
+    {
+      "path": "cards/forests_per_year_2.png",
+      "bytes": 94512,
+      "sha256": "1de091672297682fe4abfc5f04adc8885f437fe87c0ce0eafc3d9ccb7061909b"
+    },
+    {
+      "path": "cards/forests_per_year_3.png",
+      "bytes": 105407,
+      "sha256": "59b738f9dc13ad095eedf9349e5590bdf05d9d6c6309c0cdd4596c371fe2c2e7"
+    },
+    {
+      "path": "cards/forests_per_year_4.png",
+      "bytes": 114374,
+      "sha256": "f6df670880b079886b90e7f76a13e4393a60dd7da7e860f778944f7c4ca17452"
+    },
+    {
+      "path": "cards/forests_per_year_5.png",
+      "bytes": 123698,
+      "sha256": "64711cc771af22b32de60541b8e20fa5b703a5109c1d4c3887ec81dadd38b270"
+    },
+    {
+      "path": "cards/forests_per_year_6.png",
+      "bytes": 131918,
+      "sha256": "7984ab733eff91d7b50a587eb87a097f8777f3ea9ea175039fd4b2c6e782f531"
+    },
+    {
+      "path": "cards/forests_per_year_7.png",
+      "bytes": 141101,
+      "sha256": "e813add1cad60c428452ad7dc37b58063c3f7bf3d9d13ffe700685d8023431da"
+    },
+    {
+      "path": "cards/forests_per_year_8.png",
+      "bytes": 154485,
+      "sha256": "61ff44966bdcb59f88a4d47781e9363beebd4d97578292096bd4f1b1cba5a5d2"
+    },
+    {
+      "path": "cards/forests_per_year_9.png",
+      "bytes": 170548,
+      "sha256": "be5d651687de45f8e7c7493e73865fd13bc37b8b371c5c1034edafb695d6e43a"
+    },
+    {
+      "path": "cost_breakdown.json",
+      "bytes": 841,
+      "sha256": "b3640aa3d4db116a12147b4692ac44e594afaf1ca19e7708a8c78a425b67ef39"
+    },
+    {
+      "path": "cost_breakdown.png",
+      "bytes": 149425,
+      "sha256": "5713e7c346a6707ece0ed7c330c1a9258b754e2d3dcb5f22b34acf16235ec7fa"
+    },
+    {
+      "path": "forests_per_year.json",
+      "bytes": 1460,
+      "sha256": "bc6f86cf68ecef48050a2a696490b5aa6d418db8b181ff0532d44fb2ca2df4fc"
+    },
+    {
+      "path": "forests_per_year.png",
+      "bytes": 170548,
+      "sha256": "be5d651687de45f8e7c7493e73865fd13bc37b8b371c5c1034edafb695d6e43a"
+    },
+    {
+      "path": "fpy_card.mp4",
+      "bytes": 606441,
+      "sha256": "7782cde0a4588ded9762c68b0c367fd3f041c8b49b6cdfd9abd7c1376c80fa36"
+    },
+    {
+      "path": "hotel_footprint.json",
+      "bytes": 941,
+      "sha256": "016da05ed86c0cee4658ef8a995c3c0e559955a0d4954d5eae767740b03f78ad"
+    },
+    {
+      "path": "hotel_footprint.png",
+      "bytes": 99589,
+      "sha256": "1933674b1d39bc0c20f36a776d80210bd7f9d8576b3074c0c77efbbb8989a38a"
+    },
+    {
+      "path": "hotel_sweep.json",
+      "bytes": 1274,
+      "sha256": "2ad6816e20335049f3246eb562a10658e79add400c4d42369c9053f43a673fb4"
+    },
+    {
+      "path": "hotel_sweep.png",
+      "bytes": 151073,
+      "sha256": "24e683a3b796d6b7f646983d773fb2357db6aa1872773100fd2c60e63553212b"
+    },
+    {
+      "path": "losses_by_cause.json",
+      "bytes": 940,
+      "sha256": "5483ceea87d2d9ea4da2100096a68447f5f1ba44c1f0ebe1e3ca2af928c46a04"
+    },
+    {
+      "path": "losses_by_cause.png",
+      "bytes": 111544,
+      "sha256": "5c535bdef954a855ae749d7b0a8e9c89bd8533be9803e2e770fee412d791ccde"
+    },
+    {
+      "path": "typical_week.json",
+      "bytes": 762,
+      "sha256": "5b33c87b456f4f99ef796417473c78f1542d2bd7ab284507bc9bc0d747890611"
+    },
+    {
+      "path": "typical_week.mp4",
+      "bytes": 702995,
+      "sha256": "e01233308206b2074bf3bfe64209223eeb989f2fdfed0ac262755f13009598b7"
+    },
+    {
+      "path": "typical_week.png",
+      "bytes": 134430,
+      "sha256": "19488a2a07ed15fcc133740005b6e033856c324ef2271a7a0f07aef7f281d657"
+    },
+    {
+      "path": "typical_week_clip_end.png",
+      "bytes": 141081,
+      "sha256": "ff2dcaadc6b4ca2f698b65d6dc657482c84a12ab5425ae281a90b39452948153"
+    },
+    {
+      "path": "typical_week_clip_thu.png",
+      "bytes": 110496,
+      "sha256": "0872c4c17083cedda6c868e89c0145f5be4166c48b4a0d071367b3f64364eeef"
+    },
+    {
+      "path": "typical_week_clip_tue.png",
+      "bytes": 110302,
+      "sha256": "49636f548f33a8c9ee1d26aae9e22d531838baf57a7d846cd5e4fefaf71ad0bf"
+    }
+  ]
+}

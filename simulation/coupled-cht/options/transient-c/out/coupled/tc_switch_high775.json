@@ -1,0 +1,76 @@
+{
+ "name": "tc_switch_high775",
+ "mode": "switch",
+ "point": "high775",
+ "gas": {
+  "C2H4": 991.6666666666667,
+  "H2": 708.3333333333333
+ },
+ "windows": 60,
+ "final": {
+  "t_s": 240.0,
+  "coupon_center_C": 750.489,
+  "coupon_top_mean_C": 750.1577073170731,
+  "coupon_top_min_C": 749.11,
+  "coupon_top_max_C": 751.11,
+  "coupon_spread_K": 2.0,
+  "carrier_mean_C": 748.9481318681318,
+  "carrier_min_C": 731.6,
+  "sled_mean_C": 753.536113243762,
+  "sled_min_C": 730.41,
+  "window_out_min_C": 627.278,
+  "window_out_max_C": 726.2330000000001,
+  "window_in_min_C": 658.0120000000001,
+  "window_in_mean_C": 692.3893296703297,
+  "window_dT_through_K": 23.032968910836075,
+  "tube_bottom_x0_min_C": 756.1899999999999,
+  "tube_flat_mean_C": 756.3341350203947
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 752.5360000000001,
+  "coupon_top_mean_C": 752.229707317073,
+  "coupon_top_min_C": 751.2500000000001,
+  "coupon_top_max_C": 752.9900000000001,
+  "coupon_spread_K": 1.740000000000009,
+  "carrier_mean_C": 751.3829395604397,
+  "carrier_min_C": 736.33,
+  "sled_mean_C": 756.1520825335892,
+  "sled_min_C": 739.64,
+  "window_out_min_C": 625.6700000000001,
+  "window_out_max_C": 726.825,
+  "window_in_min_C": 655.0640000000001,
+  "window_in_mean_C": 691.2417362637364,
+  "window_dT_through_K": 22.346464111837577,
+  "tube_bottom_x0_min_C": 756.93,
+  "tube_flat_mean_C": 758.1227663364688
+ },
+ "time_within_2K_of_run_end_s": 20.0,
+ "time_within_5K_of_run_end_s": 4.0,
+ "time_within_1K_of_run_end_s": 76.0,
+ "coupon_change_last_60s_K": -0.15200000000004366,
+ "ref": {
+  "name": "tc_load_high775",
+  "coupon_center_C": 752.486
+ },
+ "time_within_2K_of_ref_s": 4.0,
+ "time_within_5K_of_ref_s": 4.0,
+ "steady_openfoam": {
+  "src": "options/transient-c/out/steady3d/tc_high775_ss.json",
+  "coupon_center_C": 761.3,
+  "coupon_range_K": 2.4
+ },
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0650523246,
+  "gas_to_carrier": 0.809429993,
+  "gas_to_tube": 11.6528506,
+  "gas_to_sled": 0.605934522
+ },
+ "launch": {
+  "returncode": 0,
+  "seconds": 333.0,
+  "tail": [
+   "fluid=0 solid=0"
+  ]
+ }
+}

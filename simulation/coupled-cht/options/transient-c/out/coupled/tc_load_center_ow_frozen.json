@@ -1,0 +1,59 @@
+{
+ "name": "tc_load_center_ow_frozen",
+ "mode": "load",
+ "point": "center",
+ "gas": {
+  "AR": 875.0,
+  "H2": 625.0
+ },
+ "windows": 120,
+ "final": {
+  "t_s": 480.0,
+  "coupon_center_C": 728.9079999999999,
+  "coupon_top_mean_C": 728.6488780487805,
+  "coupon_top_min_C": 727.84,
+  "coupon_top_max_C": 729.32,
+  "coupon_spread_K": 1.4800000000000182,
+  "carrier_mean_C": 727.9387346938777,
+  "carrier_min_C": 714.39,
+  "sled_mean_C": 732.2162903071018,
+  "sled_min_C": 717.527,
+  "window_out_min_C": 605.371,
+  "window_out_max_C": 703.4390000000001,
+  "window_in_min_C": 632.39,
+  "window_in_mean_C": 668.0380934065934,
+  "window_dT_through_K": 20.657561761023658,
+  "tube_bottom_x0_min_C": 732.44,
+  "tube_flat_mean_C": 733.9864364438525
+ },
+ "first": {
+  "t_s": 4.0,
+  "coupon_center_C": 76.78210000000003,
+  "coupon_top_mean_C": 77.03151707317076,
+  "coupon_top_min_C": 76.77000000000004,
+  "coupon_top_max_C": 78.03700000000003,
+  "coupon_spread_K": 1.266999999999996,
+  "carrier_mean_C": 94.61411616954477,
+  "carrier_min_C": 54.099000000000046,
+  "sled_mean_C": 96.70172528790789,
+  "sled_min_C": 46.74100000000004,
+  "window_out_min_C": 602.149,
+  "window_out_max_C": 699.0840000000001,
+  "window_in_min_C": 622.4920000000001,
+  "window_in_mean_C": 656.5128186813188,
+  "window_dT_through_K": 13.36359716233153,
+  "tube_bottom_x0_min_C": 705.318,
+  "tube_flat_mean_C": 726.5615855323399
+ },
+ "time_within_2K_of_run_end_s": 288.0,
+ "time_within_5K_of_run_end_s": 244.0,
+ "time_within_1K_of_run_end_s": 320.0,
+ "coupon_change_last_60s_K": 0.09199999999987085,
+ "ref": {
+  "name": "tc_s_pre_center",
+  "coupon_center_C": 728.2629999999999
+ },
+ "time_within_2K_of_ref_s": 276.0,
+ "time_within_5K_of_ref_s": 240.0,
+ "launch": null
+}

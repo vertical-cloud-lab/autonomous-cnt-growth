@@ -1,0 +1,56 @@
+{
+  "generated_utc": "2026-12-16T09:57:10Z",
+  "git_commit": "304e4d4ceb9b57227d930b3e78e24f38363d3386",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/transient-c/kinetics/catalyst.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/chem_inputs.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/examples.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/figures.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/fit.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/links.py",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/chem_inputs.json",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/examples.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/examples_curves.json",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/fit.json",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/fit_points.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/fit_table.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/hart_measured.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/li2016_check.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/links.json",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/links_hart.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/links_points.csv",
+    "simulation/coupled-cht/options/transient-c/kinetics/out/water.csv"
+  ],
+  "command": "cd simulation/coupled-cht/options/transient-c/kinetics && TWIN_ROOT=<twin-truth checkout> python figures.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    {
+      "path": "kinetics_center_run.json",
+      "bytes": 1568,
+      "sha256": "5b5133ab53dcf0cdc3b0c097fa77850386e73b05b49505e8b22cf33a6f6f50a1"
+    },
+    {
+      "path": "kinetics_center_run.png",
+      "bytes": 151314,
+      "sha256": "b29500297f5a6b4f453f06c7742731267429388f0b85d741d176268d92d415f2"
+    },
+    {
+      "path": "kinetics_link_test.json",
+      "bytes": 3050,
+      "sha256": "1b133713d59cf00469d09f962e22a4770396040b90567e4d8edf5397bb09448d"
+    },
+    {
+      "path": "kinetics_link_test.png",
+      "bytes": 205030,
+      "sha256": "7090495a48c45b19569ce2960e975dc405ddf6d5cc31cfc6b157e3898759d813"
+    }
+  ]
+}

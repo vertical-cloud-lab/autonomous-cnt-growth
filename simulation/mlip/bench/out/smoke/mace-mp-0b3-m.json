@@ -1,0 +1,11 @@
+{
+ "model": "mace-mp-0b3-m",
+ "desc": "MACE-MP-0b3 medium (MPtrj), MIT",
+ "load_s": 0.7,
+ "fe54_s": 1.369,
+ "fe54_step_s": 1.696,
+ "e_fe_bcc_per_atom": -8.306868920218907,
+ "fmax_fe_bcc": 5.700735022928782e-16,
+ "e_c2h4": -31.227866204337683,
+ "ok": true
+}

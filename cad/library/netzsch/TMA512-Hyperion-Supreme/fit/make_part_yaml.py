@@ -581,6 +581,9 @@ doc = {
     "fidelity": {"dimension_checks": yaml.safe_load((HERE / "fit/dimension_checks.yaml").read_text())["dimension_checks"]},
 }
 
+# makers' markings drawn only with build_parts(markings=True), hand-written (measured on NETZSCH's product render)
+doc["reconstruction"] = [{'feature': 'Bezel lettering under the screen (build_parts(markings=True)): TMA 512 (bold), Hyperion (italic), NETZSCH (heavy wordmark), white print', 'value_mm': 'on the bezel face (y = -4.3), x across it, z up: TMA 512 x -129.0 to -77.3, baseline z 147.0, cap 8.8; Hyperion x -71.5 to -26.2, baseline 146.8, cap 8.7; NETZSCH x 77.3 to 133.4, baseline 145.5, cap 12.3; printed 0.02 thick', 'source': "NETZSCH product render https://analyzing-testing.netzsch.com/_Resources/Persistent/7/9/3/6/7936d0e6526bfbd85586ad010340b92f4043f66d/TMA_512_Hyperion_Select_Supreme_03-2000x1125-1600x900.webp (1600 x 900): the bezel's edges as the scale (407 px for 292.2 mm across, 50.5 px from the screen recess's bottom edge, z 171.8, to the bezel's, z 135.4), the edges' slope taken out", 'confidence': 'medium (+- 1.5 mm); low (typefaces: Liberation Sans Bold and Italic, DejaVu Sans Bold for the wordmark, each fitted to the measured width)'}]
+
 hdr = ("# NETZSCH TMA 512 Hyperion Supreme (BOM M92): reconstruction rev A. Generated from fit/*.json and build.py by the\n"
        "# reconstruction run; prose fields are hand-written, the dimension checks are copied from fit/dimension_checks.yaml.\n"
        "# Third-party images are never committed: cite by URL and time.\n")

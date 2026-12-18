@@ -1,0 +1,367 @@
+{
+ "ccx_version": "2.21",
+ "ccx_axisym_force_factor": 180.0000259887845,
+ "V1_V2_flat_punch": [
+  {
+   "case": "isotropic E=10 MPa nu=0.3",
+   "M3_over_Ez": 1.098901098901099,
+   "Q4_extrapolated_over_analytic": 1.0006831777307637,
+   "CAX8_extrapolated_over_analytic": 0.9998091363545583,
+   "Q4_finest_over_analytic": 1.0171725139935412,
+   "CAX8_finest_over_analytic": 1.0153644056004605
+  },
+  {
+   "case": "Et/Ez=0.1 G/Ez=0.05 nu=0",
+   "M3_over_Ez": 0.38980685644250995,
+   "Q4_extrapolated_over_analytic": 0.9992612229896682,
+   "CAX8_extrapolated_over_analytic": 0.9985995365880094,
+   "Q4_finest_over_analytic": 1.0324846870239075,
+   "CAX8_finest_over_analytic": 1.0306558783317314
+  },
+  {
+   "case": "Et/Ez=0.01 G/Ez=0.05 nu=0",
+   "M3_over_Ez": 0.3162277660168379,
+   "Q4_extrapolated_over_analytic": 0.999191907146264,
+   "CAX8_extrapolated_over_analytic": 0.9981158186937962,
+   "Q4_finest_over_analytic": 1.0381274965711045,
+   "CAX8_finest_over_analytic": 1.035604847127274
+  },
+  {
+   "case": "Et/Ez=0.01 G/Ez=0.01 nu=0",
+   "M3_over_Ez": 0.18257418583505536,
+   "Q4_extrapolated_over_analytic": 0.9942766183270049,
+   "CAX8_extrapolated_over_analytic": 0.9935749972614745,
+   "Q4_finest_over_analytic": 1.066134203665193,
+   "CAX8_finest_over_analytic": 1.0641605611610163
+  }
+ ],
+ "V3_hertz": [
+  {
+   "L_over_R": 20,
+   "R_over_h": 100,
+   "delta_over_R": 0.005,
+   "F_over_hertz": 1.0051493325535772,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.1414213562373095
+  },
+  {
+   "L_over_R": 20,
+   "R_over_h": 100,
+   "delta_over_R": 0.01,
+   "F_over_hertz": 1.004227415885664,
+   "contact_radius_over_hertz": 1.0,
+   "node_spacing_over_contact_radius": 0.1
+  },
+  {
+   "L_over_R": 20,
+   "R_over_h": 100,
+   "delta_over_R": 0.02,
+   "F_over_hertz": 1.0049797294441474,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.07071067811865475
+  },
+  {
+   "L_over_R": 20,
+   "R_over_h": 200,
+   "delta_over_R": 0.005,
+   "F_over_hertz": 1.0033660171690244,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.07071067811865475
+  },
+  {
+   "L_over_R": 20,
+   "R_over_h": 200,
+   "delta_over_R": 0.01,
+   "F_over_hertz": 1.003559753055954,
+   "contact_radius_over_hertz": 1.0,
+   "node_spacing_over_contact_radius": 0.05
+  },
+  {
+   "L_over_R": 20,
+   "R_over_h": 200,
+   "delta_over_R": 0.02,
+   "F_over_hertz": 1.00436649088462,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.035355339059327376
+  },
+  {
+   "L_over_R": 40,
+   "R_over_h": 200,
+   "delta_over_R": 0.005,
+   "F_over_hertz": 1.0019412173997648,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.07071067811865475
+  },
+  {
+   "L_over_R": 40,
+   "R_over_h": 200,
+   "delta_over_R": 0.01,
+   "F_over_hertz": 1.0015329675259823,
+   "contact_radius_over_hertz": 1.0,
+   "node_spacing_over_contact_radius": 0.05
+  },
+  {
+   "L_over_R": 40,
+   "R_over_h": 200,
+   "delta_over_R": 0.02,
+   "F_over_hertz": 1.0015338344705773,
+   "contact_radius_over_hertz": 0.9899494936611666,
+   "node_spacing_over_contact_radius": 0.035355339059327376
+  }
+ ],
+ "V4_explicit": {
+  "small_strain_punch": {
+   "explicit_over_implicit": 1.0007357312827723,
+   "base_over_punch": 1.0000011758907572,
+   "steps": 21343,
+   "seconds": 5.4
+  },
+  "large_strain_column": {
+   "strain": [
+    0.1250263347648363,
+    0.25002633476484853,
+    0.5
+   ],
+   "F_over_exact": [
+    1.0060286233670814,
+    1.00279855316756,
+    1.0003253069750564
+   ]
+  }
+ },
+ "V5_layer_punch": [
+  {
+   "G_over_Ez": 0.01,
+   "Et_over_Ez": 0.01,
+   "a_over_H": 0.05,
+   "k_FE_N_per_m": 233.63445373263664,
+   "k_FE_coarse": 236.04645408088635,
+   "k_FE_fine": 234.8404539067615,
+   "k_pasternak": 641.4731672057627,
+   "k_column": 78.53981633974483,
+   "k_halfspace": 182.57418583505537,
+   "FE_over_pasternak": 0.3642154741255057,
+   "FE_over_column": 2.974726255049907,
+   "mesh_change": 0.0051354021594749175
+  },
+  {
+   "G_over_Ez": 0.01,
+   "Et_over_Ez": 0.01,
+   "a_over_H": 0.125,
+   "k_FE_N_per_m": 832.5408002040019,
+   "k_FE_coarse": 843.1158017308428,
+   "k_FE_fine": 837.8283009674224,
+   "k_pasternak": 1552.1112024895488,
+   "k_column": 490.87385212340513,
+   "k_halfspace": 456.4354645876384,
+   "FE_over_pasternak": 0.5363924948603082,
+   "FE_over_column": 1.6960381910803066,
+   "mesh_change": 0.006310959843818925
+  },
+  {
+   "G_over_Ez": 0.01,
+   "Et_over_Ez": 0.01,
+   "a_over_H": 0.25,
+   "k_FE_N_per_m": 2594.6787746252107,
+   "k_FE_coarse": 2629.296379623373,
+   "k_FE_fine": 2611.987577124292,
+   "k_pasternak": 3825.1149419805524,
+   "k_column": 1963.4954084936205,
+   "k_halfspace": 912.8709291752768,
+   "FE_over_pasternak": 0.6783270082027256,
+   "FE_over_column": 1.3214590486951174,
+   "mesh_change": 0.006626678721855765
+  },
+  {
+   "G_over_Ez": 0.01,
+   "Et_over_Ez": 0.01,
+   "a_over_H": 0.5,
+   "k_FE_N_per_m": 9057.383507724191,
+   "k_FE_coarse": 9176.665924946437,
+   "k_FE_fine": 9117.024716335314,
+   "k_pasternak": 11296.460467348306,
+   "k_column": 7853.981633974482,
+   "k_halfspace": 1825.7418583505537,
+   "FE_over_pasternak": 0.8017895104315176,
+   "FE_over_column": 1.153221885386652,
+   "mesh_change": 0.0065417403667077665
+  },
+  {
+   "G_over_Ez": 0.01,
+   "Et_over_Ez": 0.01,
+   "a_over_H": 1.0,
+   "k_FE_N_per_m": 33740.15887147551,
+   "k_FE_coarse": 34233.64694272636,
+   "k_FE_fine": 33986.902907100935,
+   "k_pasternak": 38006.10025286235,
+   "k_column": 31415.92653589793,
+   "k_halfspace": 3651.4837167011074,
+   "FE_over_pasternak": 0.8877564034982632,
+   "FE_over_column": 1.0739826130202388,
+   "mesh_change": 0.0072599741229692994
+  },
+  {
+   "G_over_Ez": 0.05,
+   "Et_over_Ez": 0.05,
+   "a_over_H": 0.05,
+   "k_FE_N_per_m": 416.381460118036,
+   "k_FE_coarse": 421.6345808764927,
+   "k_FE_fine": 419.00802049726434,
+   "k_pasternak": 1884.795619352927,
+   "k_column": 78.53981633974483,
+   "k_halfspace": 371.7480344601845,
+   "FE_over_pasternak": 0.22091597404125163,
+   "FE_over_column": 5.301533407168504,
+   "mesh_change": 0.00626852053120902
+  },
+  {
+   "G_over_Ez": 0.05,
+   "Et_over_Ez": 0.05,
+   "a_over_H": 0.125,
+   "k_FE_N_per_m": 1245.5078398290566,
+   "k_FE_coarse": 1263.830762474559,
+   "k_FE_fine": 1254.6693011518078,
+   "k_pasternak": 3509.2248852905786,
+   "k_column": 490.87385212340513,
+   "k_halfspace": 929.3700861504612,
+   "FE_over_pasternak": 0.3549239164038139,
+   "FE_over_column": 2.5373277359168385,
+   "mesh_change": 0.0073018932672862785
+  },
+  {
+   "G_over_Ez": 0.05,
+   "Et_over_Ez": 0.05,
+   "a_over_H": 0.25,
+   "k_FE_N_per_m": 3314.1532785044606,
+   "k_FE_coarse": 3361.7848853816126,
+   "k_FE_fine": 3337.9690819430366,
+   "k_pasternak": 6840.667614914372,
+   "k_column": 1963.4954084936205,
+   "k_halfspace": 1858.7401723009225,
+   "FE_over_pasternak": 0.48447804586774174,
+   "FE_over_column": 1.6878844046022268,
+   "mesh_change": 0.007134818464140125
+  },
+  {
+   "G_over_Ez": 0.05,
+   "Et_over_Ez": 0.05,
+   "a_over_H": 0.5,
+   "k_FE_N_per_m": 10335.36029224118,
+   "k_FE_coarse": 10459.607110180199,
+   "k_FE_fine": 10397.48370121069,
+   "k_pasternak": 16322.583382598463,
+   "k_column": 7853.981633974482,
+   "k_halfspace": 3717.480344601845,
+   "FE_over_pasternak": 0.6331939038069014,
+   "FE_over_column": 1.315938943316704,
+   "mesh_change": 0.00597485033443969
+  },
+  {
+   "G_over_Ez": 0.05,
+   "Et_over_Ez": 0.05,
+   "a_over_H": 1.0,
+   "k_FE_N_per_m": 36099.34721210011,
+   "k_FE_coarse": 36603.27528485832,
+   "k_FE_fine": 36351.311248479215,
+   "k_pasternak": 46963.389203686784,
+   "k_column": 31415.92653589793,
+   "k_halfspace": 7434.96068920369,
+   "FE_over_pasternak": 0.7686699751487738,
+   "FE_over_column": 1.149077910239273,
+   "mesh_change": 0.00693136032031431
+  },
+  {
+   "G_over_Ez": 0.2,
+   "Et_over_Ez": 0.2,
+   "a_over_H": 0.05,
+   "k_FE_N_per_m": 690.8967997531413,
+   "k_FE_coarse": 703.4554015663789,
+   "k_FE_fine": 697.1761006597601,
+   "k_pasternak": 5406.093037864649,
+   "k_column": 78.53981633974483,
+   "k_halfspace": 649.8393924658127,
+   "FE_over_pasternak": 0.1277996503045827,
+   "FE_over_column": 8.796771267766704,
+   "mesh_change": 0.009006764432510663
+  },
+  {
+   "G_over_Ez": 0.2,
+   "Et_over_Ez": 0.2,
+   "a_over_H": 0.125,
+   "k_FE_N_per_m": 1902.7874747284804,
+   "k_FE_coarse": 1940.7926802157526,
+   "k_FE_fine": 1921.7900774721165,
+   "k_pasternak": 8577.550567449245,
+   "k_column": 490.87385212340513,
+   "k_halfspace": 1624.5984811645317,
+   "FE_over_pasternak": 0.2218334313235443,
+   "FE_over_column": 3.8763268128816972,
+   "mesh_change": 0.009887970057911697
+  },
+  {
+   "G_over_Ez": 0.2,
+   "Et_over_Ez": 0.2,
+   "a_over_H": 0.25,
+   "k_FE_N_per_m": 4507.526450806205,
+   "k_FE_coarse": 4588.321262471531,
+   "k_FE_fine": 4547.923856638868,
+   "k_pasternak": 14036.899541162315,
+   "k_column": 1963.4954084936205,
+   "k_halfspace": 3249.1969623290634,
+   "FE_over_pasternak": 0.321119805523162,
+   "FE_over_column": 2.2956643704424784,
+   "mesh_change": 0.008882603822333699
+  },
+  {
+   "G_over_Ez": 0.2,
+   "Et_over_Ez": 0.2,
+   "a_over_H": 0.5,
+   "k_FE_N_per_m": 12389.10658876542,
+   "k_FE_coarse": 12528.837008939989,
+   "k_FE_fine": 12458.971798852705,
+   "k_pasternak": 27362.67045965749,
+   "k_column": 7853.981633974482,
+   "k_halfspace": 6498.393924658127,
+   "FE_over_pasternak": 0.452774030481837,
+   "FE_over_column": 1.577430043275509,
+   "mesh_change": 0.0056076224599623655
+  },
+  {
+   "G_over_Ez": 0.2,
+   "Et_over_Ez": 0.2,
+   "a_over_H": 1.0,
+   "k_FE_N_per_m": 39679.727729043014,
+   "k_FE_coarse": 40216.1998065,
+   "k_FE_fine": 39947.96376777151,
+   "k_pasternak": 65290.33353039385,
+   "k_column": 31415.92653589793,
+   "k_halfspace": 12996.787849316253,
+   "FE_over_pasternak": 0.6077427634914956,
+   "FE_over_column": 1.2630449617235486,
+   "mesh_change": 0.0067146360772685
+  }
+ ],
+ "V6_bending": {
+  "plane_stress_section_m": 1e-06,
+  "bare_foil_4pt": {
+   "k_FE_coarse": 24.144994999999998,
+   "k_FE_fine": 24.136809999999997,
+   "k_beam_load_point": 24.12500000000001,
+   "FE_over_beam": 1.0004895336787558
+  },
+  "bonded_bilayer_4pt": {
+   "k_FE_fine": 233.95944999999998,
+   "k_beam": 234.01936619718322,
+   "FE_over_beam": 0.9997439690647963,
+   "mesh_change": 4.274244959991037e-06
+  },
+  "thermal_curl": {
+   "midspan_rise_FE_m": 0.0004997362,
+   "kappa_FE_per_m": 17.768398222222224,
+   "kappa_timoshenko_per_m": 17.772093618109732,
+   "FE_over_timoshenko": 0.999792067498241,
+   "note": "plane stress, nu = 0 in the steel for a like-for-like check with the beam formula"
+  }
+ },
+ "seconds": 98.5
+}

@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-16T05:59:27Z",
+  "git_commit": "e5d78179bee60fe25b499d112db6142d3fc8842e",
+  "git_dirty": false,
+  "sources": [
+    "simulation/coupled-cht/options/sweep-c/clip.py",
+    "simulation/coupled-cht/options/sweep-c/out/figures"
+  ],
+  "command": "cd simulation/coupled-cht && python options/sweep-c/clip.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 572,
+      "sha256": "3d648412182e657f8f410d24fcc51b10d666ba01d44aacbe993c66f645bcb19b"
+    },
+    {
+      "path": "sweepc_results.json",
+      "bytes": 439,
+      "sha256": "c88b7627c3a50b406ffbe9a893ef2bf917b21c639069e21fb0de7ac74ba3ae97"
+    },
+    {
+      "path": "sweepc_results.mp4",
+      "bytes": 1791729,
+      "sha256": "7141a68a37372304af359391985d778736ae5281f6969e070c3f8d000870e7ab"
+    },
+    {
+      "path": "sweepc_results_sheet.png",
+      "bytes": 652906,
+      "sha256": "1d434bd9279df52b808d21e980b121a11d4136e52a84682580dc39972ce7bee9"
+    }
+  ]
+}

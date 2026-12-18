@@ -1,0 +1,11 @@
+{
+ "model": "mace-matpes-pbe-0",
+ "desc": "MACE-MATPES-PBE-0 (MatPES PBE)",
+ "load_s": 0.6,
+ "fe54_s": 1.473,
+ "fe54_step_s": 1.694,
+ "e_fe_bcc_per_atom": -8.264360921102174,
+ "fmax_fe_bcc": 1.021860547567588e-15,
+ "e_c2h4": -31.50316705951812,
+ "ok": true
+}

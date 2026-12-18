@@ -1,0 +1,12 @@
+gas_props.py --check --json out/gas_props_check.json : 1 s
+validate.py : 1 s
+validate_published.py : 25 s
+calibrate_byu.py --gamma 0.001 : 736 s
+run_cases.py : 143 s
+uncertainty.py --n 1000 --seed 7 : 181 s
+diffusivity_check.py : 132 s
+kinetics_check.py : 0 s
+balance_inference.py : 13 s
+precursor_chem.py : 48 s
+map_tortuosity.py : 106 s
+fig_validation.py : 1 s

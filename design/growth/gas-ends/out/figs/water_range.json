@@ -1,0 +1,36 @@
+{
+ "title": "A 50 sccm argon line through a 10 °C saturator covers 10 to 200 ppm across the window",
+ "tag": "SIMULATED  |  control/cntctl/water.py  |  18a4558",
+ "size": "full",
+ "name": "water_range",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "control/cntctl/water.py",
+   "what": "delivered_ppm"
+  },
+  {
+   "commit": "file",
+   "path": "design/growth/gas-ends/out/water_options.json",
+   "what": "p_sat, T"
+  }
+ ],
+ "numbers": {
+  "saturator C": 10.0,
+  "saturator kPa abs": 87.1,
+  "x_sat ppm": 14097,
+  "max at 1,700": 408,
+  "max at 1,000": 680,
+  "max at 1,800": 386,
+  "1 % FS at 1,800": 3.97
+ },
+ "notes": "The band is what MFC-W can set between 1 % and 100 % of its 50 sccm; the box is issue 84's range.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "18a4558",
+ "checks": "pass"
+}

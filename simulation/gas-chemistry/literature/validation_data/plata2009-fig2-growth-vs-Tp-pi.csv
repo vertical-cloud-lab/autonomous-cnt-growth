@@ -1,0 +1,20 @@
+# Plata, Hart, Reddy, Gschwend 2009, Environ. Sci. Technol. 43, 8367-8373, doi:10.1021/es901626p. Figure 2b
+# (growth rate, mm/min) and 2c (terminal thickness, mm) versus preheater temperature. Read through BYU's network
+# (2026-12-11) from the inline figure at 200% browser zoom; marker centers from a color mask, axes from the tick
+# marks (2b: 0.1 mm/min per 98.9 px; 2c: 0.5 mm per 73.6 px; x: 100 C per 168-171 px).
+# Conditions as in plata2009-fig1a-voc-vs-Tp-pi.csv: C2H4/H2 = 70/330 sccm, cold-wall reactor, catalyst
+# Fe (1.2 nm)/Al2O3 (10 nm) on Si (600 um) on a resistively heated Si platform; the substrate temperature is not
+# stated in this paper. Height measured in situ with a laser displacement sensor. Growth rate is how the figure
+# reports it (not defined further in the paper).
+# Text: terminal height "maximized at the 920 C preheater temperature and decreased sharply at 1040 C (3.6 and
+# 0.52 mm)"; growth rate correlates with methane, benzene and 1-buten-3-yne (r = 0.99, n = 3) and terminal height
+# with ethane (r = 0.97, n = 3).
+# Cross-check: Plata et al. 2010 (ACS Nano) Figure 2 plots the same four growth rates (1.65, 2.85, 4.98, 9.11 um/s
+# at 860-1040 C, see plata2010-fig2-growth-vs-species-pi.csv).
+# reading uncertainty: +/- 0.005 mm/min and +/- 0.03 mm (half a marker width is about 0.014 mm/min and 0.1 mm).
+Tp_C,growth_rate_mm_per_min,growth_rate_um_per_s,terminal_thickness_mm,notes
+860,0.101,1.68,0.81,
+920,0.172,2.87,3.60,
+970,0.300,5.00,1.50,no VOC data at this Tp
+1040,0.548,9.13,0.52,
+1200,0.521,8.68,0.52,no VOC data at this Tp

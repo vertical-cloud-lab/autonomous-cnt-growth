@@ -1,0 +1,23 @@
+{
+ "figures": [
+  "geomc_frontier.png",
+  "geomc_map.png",
+  "geomc_height.png",
+  "geomc_window.png",
+  "geomc_gap_history.png",
+  "geomc_gap_height.png",
+  "geomc_outlet.png",
+  "geomc_outlet_options.png"
+ ],
+ "hold_s": 5.0,
+ "fade_s": 0.5,
+ "fps": 24,
+ "duration_s": 36.5,
+ "size": [
+  1920,
+  1080
+ ],
+ "frame_checks": "see check() and check_flicker.py; run by clip.py before upload",
+ "source": "options/geometry-c/figures.py",
+ "note": "each figure's own JSON lists its sources and numbers"
+}

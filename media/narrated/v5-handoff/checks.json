@@ -1,0 +1,562 @@
+{
+ "preheater.mp4": {
+  "clip": "media/narrated/v5-handoff/out/preheater.mp4",
+  "fps": 25.0,
+  "frames": 260,
+  "seconds": 10.4,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "preheater.mp4: 260 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 15}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 10.4,
+    "rc": 0,
+    "summary": "260 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 15}"
+   }
+  ],
+  "passed": true
+ },
+ "robotics-robot.mp4": {
+  "clip": "media/parts-kit/out/v5/robotics-robot/robotics-robot.mp4",
+  "fps": 25.0,
+  "frames": 445,
+  "seconds": 17.8,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "robotics-robot.mp4: 445 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 46, 2: 1, 5: 1, 9: 1, 11: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 7.0,
+    "rc": 0,
+    "summary": "175 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 27}"
+   },
+   {
+    "t0": 10.6,
+    "t1": 17.8,
+    "rc": 0,
+    "summary": "180 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {2: 1, 5: 1, 11: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "S1_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S1_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 643,
+  "seconds": 42.87,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S1_cad_zoom.mp4: 643 frames at 15 fps; 80 A-B-A pictures in 11 events, 6 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 498}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 13.7,
+    "t1": 21.4,
+    "rc": 0,
+    "summary": "115 frames at 15 fps; 10 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 104}"
+   },
+   {
+    "t0": 31.7,
+    "t1": 38.8,
+    "rc": 0,
+    "summary": "106 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 93}"
+   }
+  ],
+  "passed": true
+ },
+ "S2_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S2_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 1004,
+  "seconds": 66.93,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S2_cad_zoom.mp4: 1004 frames at 15 fps; 114 A-B-A pictures in 17 events, 8 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 729}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 2.0,
+    "t1": 15.0,
+    "rc": 0,
+    "summary": "195 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 106}"
+   },
+   {
+    "t0": 50.8,
+    "t1": 61.8,
+    "rc": 0,
+    "summary": "165 frames at 15 fps; 31 A-B-A pictures in 3 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 132}"
+   },
+   {
+    "t0": 62.7,
+    "t1": 66.9,
+    "rc": 0,
+    "summary": "62 frames at 15 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 7}"
+   }
+  ],
+  "passed": true
+ },
+ "S3_cad_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S3_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 952,
+  "seconds": 63.47,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S3_cad_zoom.mp4: 952 frames at 15 fps; 124 A-B-A pictures in 16 events, 8 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 746}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 51.4,
+    "t1": 60.2,
+    "rc": 0,
+    "summary": "132 frames at 15 fps; 18 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 119}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-07.mp4": {
+  "clip": "(scratch) FP-07.mp4",
+  "fps": 25.0,
+  "frames": 908,
+  "seconds": 36.32,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "FP-07.mp4: 908 frames at 25 fps; 3 A-B-A pictures in 3 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 304, 3: 3, 4: 1, 17: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 11.72,
+    "rc": 0,
+    "summary": "293 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 165}"
+   },
+   {
+    "t0": 11.72,
+    "t1": 18.72,
+    "rc": 0,
+    "summary": "175 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 127, 4: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "growth-furnace.mp4": {
+  "clip": "media/parts-kit/out/v5/growth-furnace/growth-furnace.mp4",
+  "fps": 25.0,
+  "frames": 105,
+  "seconds": 4.2,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "growth-furnace.mp4: 105 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 28}"
+   ]
+  },
+  "passed": true
+ },
+ "control-safety-cabinets.mp4": {
+  "clip": "media/parts-kit/out/v5/control-safety-cabinets/control-safety-cabinets.mp4",
+  "fps": 25.0,
+  "frames": 210,
+  "seconds": 8.4,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "control-safety-cabinets.mp4: 210 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 9, 15: 1}"
+   ]
+  },
+  "passed": true
+ },
+ "kit-inserts.mp4": {
+  "clip": "media/parts-kit/out/v5/kit-inserts.mp4",
+  "fps": 25.0,
+  "frames": 315,
+  "seconds": 12.6,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "kit-inserts.mp4: 315 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 37, 12: 1, 15: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 4.2,
+    "rc": 0,
+    "summary": "105 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 28}"
+   }
+  ],
+  "passed": true
+ },
+ "preheater_hotwall.mp4": {
+  "clip": "media/narrated/v5-handoff/out/preheater_hotwall.mp4",
+  "fps": 25.0,
+  "frames": 538,
+  "seconds": 21.52,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "preheater_hotwall.mp4: 538 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 36}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 21.52,
+    "rc": 0,
+    "summary": "538 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 36}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-01.mp4": {
+  "clip": "(scratch) FP-01.mp4",
+  "fps": 25.0,
+  "frames": 815,
+  "seconds": 32.6,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "FP-01.mp4: 815 frames at 25 fps; 4 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55, 2: 1, 4: 1, 14: 1, 61: 2, 65: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 2.48,
+    "rc": 0,
+    "summary": "62 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 8}"
+   },
+   {
+    "t0": 25.04,
+    "t1": 28.5,
+    "rc": 0,
+    "summary": "87 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 2, 2: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "S1_mujoco_zoom.mp4": {
+  "clip": "design/lab-layout/out/cell/clips/S1_mujoco_zoom.mp4",
+  "fps": 15.0,
+  "frames": 643,
+  "seconds": 42.87,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "S1_mujoco_zoom.mp4: 643 frames at 15 fps; 69 A-B-A pictures in 13 events, 5 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 500}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 13.7,
+    "t1": 21.4,
+    "rc": 0,
+    "summary": "115 frames at 15 fps; 12 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 105}"
+   },
+   {
+    "t0": 31.7,
+    "t1": 38.0,
+    "rc": 0,
+    "summary": "94 frames at 15 fps; 9 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 83}"
+   }
+  ],
+  "passed": true
+ },
+ "pingA_S1_cad_zoom.mp4": {
+  "clip": "(scratch) pingA_S1_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 686,
+  "seconds": 45.73,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "pingA_S1_cad_zoom.mp4: 686 frames at 15 fps; 93 A-B-A pictures in 15 events, 5 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 526, 2: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 16.4,
+    "t1": 21.7,
+    "rc": 0,
+    "summary": "80 frames at 15 fps; 24 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 68}"
+   },
+   {
+    "t0": 35.5,
+    "t1": 40.9,
+    "rc": 0,
+    "summary": "80 frames at 15 fps; 18 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 56, 2: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-26.mp4": {
+  "clip": "(scratch) FP-26.mp4",
+  "fps": 25.0,
+  "frames": 2196,
+  "seconds": 87.84,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "FP-26.mp4: 2196 frames at 25 fps; 49 A-B-A pictures in 32 events, 1 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 371, 3: 5, 14: 1, 18: 2, 65: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 4.96,
+    "rc": 0,
+    "summary": "124 frames at 25 fps; 1 A-B-A pictures in 1 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 4}"
+   },
+   {
+    "t0": 30.0,
+    "t1": 37.0,
+    "rc": 0,
+    "summary": "175 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 174}"
+   }
+  ],
+  "passed": true
+ },
+ "pingA_S3_cad_zoom.mp4": {
+  "clip": "(scratch) pingA_S3_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 992,
+  "seconds": 66.13,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "pingA_S3_cad_zoom.mp4: 992 frames at 15 fps; 105 A-B-A pictures in 17 events, 7 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 769, 2: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 20.3,
+    "t1": 25.6,
+    "rc": 0,
+    "summary": "79 frames at 15 fps; 14 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 54}"
+   },
+   {
+    "t0": 45.4,
+    "t1": 50.7,
+    "rc": 0,
+    "summary": "80 frames at 15 fps; 23 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55}"
+   }
+  ],
+  "passed": true
+ },
+ "pingA_S2_cad_zoom.mp4": {
+  "clip": "(scratch) pingA_S2_cad_zoom.mp4",
+  "fps": 15.0,
+  "frames": 1030,
+  "seconds": 68.67,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "pingA_S2_cad_zoom.mp4: 1030 frames at 15 fps; 101 A-B-A pictures in 15 events, 7 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 753}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 5.7,
+    "t1": 11.1,
+    "rc": 0,
+    "summary": "80 frames at 15 fps; 18 A-B-A pictures in 4 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 55}"
+   },
+   {
+    "t0": 41.9,
+    "t1": 47.2,
+    "rc": 0,
+    "summary": "79 frames at 15 fps; 14 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 54}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-03.mp4": {
+  "clip": "(scratch) FP-03.mp4",
+  "fps": 25.0,
+  "frames": 1051,
+  "seconds": 42.04,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 1,
+   "summary": [
+    "FP-03.mp4: 1051 frames at 25 fps; 36 A-B-A pictures in 12 events, 3 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 374, 2: 1, 3: 3, 4: 1, 16: 1, 18: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 4.2,
+    "rc": 0,
+    "summary": "105 frames at 25 fps; 2 A-B-A pictures in 2 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 45}"
+   },
+   {
+    "t0": 11.8,
+    "t1": 42.04,
+    "rc": 0,
+    "summary": "756 frames at 25 fps; 11 A-B-A pictures in 5 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 151, 2: 1, 3: 3, 4: 1, 16: 1, 18: 1}"
+   }
+  ],
+  "passed": true
+ },
+ "FP-02.mp4": {
+  "clip": "(scratch) FP-02.mp4",
+  "fps": 25.0,
+  "frames": 920,
+  "seconds": 36.8,
+  "check_frames": {
+   "rc": 0,
+   "fails": [],
+   "black": 0,
+   "blank": 0,
+   "frozen": []
+  },
+  "check_flicker": {
+   "rc": 0,
+   "summary": [
+    "FP-02.mp4: 920 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 34, 3: 1}"
+   ]
+  },
+  "segments": [
+   {
+    "t0": 0.0,
+    "t1": 36.8,
+    "rc": 0,
+    "summary": "920 frames at 25 fps; 0 A-B-A pictures in 0 events, 0 of them 5 blocks or more (fail); moving pictures held for n frames: {1: 34, 3: 1}"
+   }
+  ],
+  "passed": true
+ }
+}

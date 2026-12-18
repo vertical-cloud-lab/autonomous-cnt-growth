@@ -1,0 +1,300 @@
+{
+ "doc": "Value of in-situ Raman against Raman after growth (at-line), for option C (issue 84). Agent-proposed.",
+ "T_C": 750.0,
+ "insitu_1in": {
+  "low": {
+   "t_gd5_s": 44790.10253126909,
+   "t_gd10_s": 11197.525632817273,
+   "t_pos1_s": 22930.402032267022,
+   "P_mW": 10.643664997030418
+  },
+  "mid": {
+   "t_gd5_s": 106.56160811016608,
+   "t_gd10_s": 26.68656121919206,
+   "t_pos1_s": 55.10695348736849,
+   "P_mW": 26.94858479506949
+  },
+  "high": {
+   "t_gd5_s": 0.8727795819369594,
+   "t_gd10_s": 0.25841543956516644,
+   "t_pos1_s": 0.4780010607720006,
+   "P_mW": 36.974475
+  }
+ },
+ "insitu_2in": {
+  "low": {
+   "t_gd5_s": 21852.840252422182,
+   "t_gd10_s": 5463.226959583823,
+   "t_pos1_s": 11275.585630762394,
+   "P_mW": 10.643664997030418
+  },
+  "mid": {
+   "t_gd5_s": 52.904929958828355,
+   "t_gd10_s": 13.238823337374415,
+   "t_pos1_s": 27.5065791672798,
+   "P_mW": 26.94858479506949
+  },
+  "high": {
+   "t_gd5_s": 0.44598489149845766,
+   "t_gd10_s": 0.13228437615061756,
+   "t_pos1_s": 0.24464104781106183,
+   "P_mW": 36.974475
+  }
+ },
+ "atline": {
+  "low": {
+   "t_gd5_s": 3.501,
+   "t_pos_s": 20.248,
+   "side_scan_min": 3.33,
+   "P_mW": 10.0,
+   "G_signal_e_s": 1592
+  },
+  "mid": {
+   "t_gd5_s": 0.272,
+   "t_pos_s": 1.158,
+   "side_scan_min": 1.25,
+   "P_mW": 10.0,
+   "G_signal_e_s": 10611
+  },
+  "high": {
+   "t_gd5_s": 0.035,
+   "t_pos_s": 0.122,
+   "side_scan_min": 1.25,
+   "P_mW": 10.0,
+   "G_signal_e_s": 79579
+  }
+ },
+ "gate": {
+  "rule": "buy the in-situ optics if a heated-forest POC reads G/D to +-10% in 60 s or less at 735 C",
+  "model_t_s": {
+   "low": 10875.619494211622,
+   "mid": 25.823976439555015,
+   "high": 0.25359870007170926
+  },
+  "passes": {
+   "low": false,
+   "mid": true,
+   "high": true
+  }
+ },
+ "points_per_growth": {
+  "low": {
+   "5": 0,
+   "10": 0,
+   "20": 0
+  },
+  "mid": {
+   "5": 11,
+   "10": 22,
+   "20": 44
+  },
+  "high": {
+   "5": 1160,
+   "10": 2321,
+   "20": 4643
+  }
+ },
+ "early_abort_cell_fraction": {
+  "low": {
+   "5": 0.0,
+   "10": 0.0,
+   "20": 0.0
+  },
+  "mid": {
+   "5": 0.068,
+   "10": 0.14,
+   "20": 0.254
+  },
+  "high": {
+   "5": 0.083,
+   "10": 0.153,
+   "20": 0.265
+  }
+ },
+ "cost": {
+  "shared": {
+   "low": 30670.43,
+   "high": 60970.43,
+   "lines": [
+    "C22",
+    "C22a",
+    "C60",
+    "C61",
+    "C62",
+    "C63",
+    "C64",
+    "C64a",
+    "C65",
+    "C67"
+   ]
+  },
+  "insitu": {
+   "low": 10269.66,
+   "high": 11904.660000000002,
+   "lines": [
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C51a",
+    "C51b",
+    "C51c",
+    "C52",
+    "C53",
+    "C53a",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C59",
+    "C66",
+    "C70"
+   ]
+  },
+  "atline": {
+   "low": 6704.799999999999,
+   "high": 12004.800000000001,
+   "lines": [
+    "C22b",
+    "C68",
+    "C69",
+    "C69a",
+    "C71"
+   ]
+  }
+ },
+ "options": {
+  "conventional": {
+   "cost": [
+    0,
+    0
+   ],
+   "cell_min": 0.0,
+   "station_min": 0.0,
+   "person_min": [
+    15,
+    30
+   ],
+   "when": "days later (1 to 7 d), a few spots",
+   "what": "D/G at a few spots on the forest, by hand"
+  },
+  "atline": {
+   "cost": [
+    37375,
+    72975
+   ],
+   "cell_min": 0.0,
+   "station_min": [
+    2.25,
+    4.33
+   ],
+   "person_min": [
+    0,
+    0
+   ],
+   "when": "minutes after unloading, at room temperature",
+   "what": "D/G profile up the forest's side (50 points), every forest"
+  },
+  "insitu": {
+   "cost": [
+    40940,
+    72875
+   ],
+   "cell_min": 0.0,
+   "station_min": 0.0,
+   "person_min": [
+    0,
+    0
+   ],
+   "when": "during growth, at 725 to 775 C",
+   "what": "D/G of the newest material at the base, a reading every t_gd10; gas lines (C2H4, H2) at the forest"
+  },
+  "both": {
+   "cost": [
+    47645,
+    84880
+   ],
+   "cell_min": 0.0,
+   "station_min": [
+    2.25,
+    4.33
+   ],
+   "person_min": [
+    0,
+    0
+   ],
+   "when": "both of the above",
+   "what": "both; the in-situ base reading against the at-line profile at the same height separates as-grown defects from carbon added after growth"
+  }
+ },
+ "science": [
+  {
+   "id": "SQ-01",
+   "topic": "what stops a forest",
+   "atline": "D/G against height = against growth time (with the camera's height record), after the fact",
+   "insitu_adds": "whether the growth front's D/G changes before growth stops, timed in the run, before any carbon is added after growth or during cooling"
+  },
+  {
+   "id": "SQ-03",
+   "topic": "path dependence; change gases in response to the measured growth",
+   "atline": "only the result",
+   "insitu_adds": "a quality signal to respond to during the run, beside the height rate"
+  },
+  {
+   "id": "SQ-32",
+   "topic": "delay termination by mid-run gas changes",
+   "atline": "only the result",
+   "insitu_adds": "the trigger and the check of each change"
+  },
+  {
+   "id": "SQ-08",
+   "topic": "run-to-run spread",
+   "atline": "every forest's D/G for the variance budget",
+   "insitu_adds": "forest temperature (G shift, about +-30 K a minute) and the C2H4/H2 lines at the forest"
+  },
+  {
+   "id": "SQ-02",
+   "topic": "gas and catalyst set density and profile",
+   "atline": "D/G profile beside density and modulus",
+   "insitu_adds": "little more"
+  },
+  {
+   "id": "REQ-311",
+   "topic": "D/G within 20 % of BYU's furnace forest",
+   "atline": "yes, every forest",
+   "insitu_adds": "not needed"
+  }
+ ],
+ "twin": {
+  "atline": {
+   "field": "ID_IG_profile",
+   "shape": "(3, n_z)",
+   "fidelity": "indent and up (or a new 'raman' step)",
+   "station_min": 2.25,
+   "sigma_rel": 0.05,
+   "note": "needs a D/G generator in the truth model (child 2): defects against growth time"
+  },
+  "insitu": {
+   "field": "ID_IG_base",
+   "shape": "(3, 4) at t_read_min",
+   "fidelity": "insitu",
+   "station_min": 0.0,
+   "sigma_rel": {
+    "low": 1.366,
+    "mid": 0.067,
+    "high": 0.007
+   },
+   "note": "1-sigma for a 60 s reading, from t_gd10; a policy may use it to stop or change a run"
+  }
+ },
+ "recommendation": "both, staged: at-line first; the in-situ head designed into option C now and bought after the POC gate"
+}

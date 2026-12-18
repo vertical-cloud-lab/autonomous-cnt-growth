@@ -1,0 +1,302 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "prod1",
+ "job": "j1a",
+ "run": "T1200_k10_s101",
+ "state": "finished",
+ "written_utc": "2026-12-12T04:24:58Z",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+ "env_lock_sha256": [
+  "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+ ],
+ "seeds": [
+  "101"
+ ],
+ "segments": [
+  {
+   "segment": "16307245_2",
+   "start_utc": "2026-12-12T03:21:17Z",
+   "job": "j1a",
+   "campaign": "prod1",
+   "slurm": {
+    "job_id": "16307245",
+    "array_job_id": "16307095",
+    "array_task_id": "2",
+    "job_name": "mlip-j1a",
+    "partition": "m13l",
+    "qos": "gpu",
+    "cluster": "fsl",
+    "nodelist": "m13l-1-1"
+   },
+   "node": {
+    "node": "m13l-1-1",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8562Y+",
+    "cores": 64,
+    "mem_gb": 503.3,
+    "gpus": [
+     "NVIDIA L40S, 46068 MiB, 580.196.11"
+    ],
+    "features": "rhel7,intel,m13,sse4.1,sse4.2,avx,avx2,avx512,fma,lovelace",
+    "gres": "gpu:l40s:4"
+   },
+   "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-12T03:21:18Z",
+     "argv": "python ~/autonomous-cnt-growth/simulation/mlip/orc/make_data.py --nc 0 --box 40 --out data.fe55"
+    },
+    {
+     "utc": "2026-12-12T03:21:23Z",
+     "argv": "lmp -in in.csupply.lmp -var MODEL deepcnt-22.pb -var DATA data.fe55 -var T 1200 -var EVERY 50000 -var NADD 80 -var SEED 101 -var CX 20 -var CY 20 -var CZ 20 -var TRAJEVERY 500 -var RESTARTEVERY 200000 -var TIMEOUT 05:44:46 -var TIMEOUTEVERY 1000 -log log.lammps.20261212T032123"
+    },
+    {
+     "utc": "2026-12-12T04:24:49Z",
+     "argv": "python ~/autonomous-cnt-growth/simulation/mlip/orc/analyze_csupply.py traj.lammpstrj --T 1200 --k 10 --out summary.json"
+    }
+   ],
+   "submit_command": "orc_mlip.sh submit production | sbatch --parsable --job-name=mlip-j1a --time=06:00:00 --output=~/cnt_hpc/mlip/campaigns/prod1/logs/%x_%A_%a.out --array=0-7 --gpus=l40s:1 csupply.sbatch | SET=j1a PACK=1",
+   "settings": {
+    "NVIDIA_TF32_OVERRIDE": "0",
+    "OMP_NUM_THREADS": "1",
+    "TF_FORCE_GPU_ALLOW_GROWTH": "true",
+    "TF_CPP_MIN_LOG_LEVEL": "2",
+    "DP_INTRA_OP_PARALLELISM_THREADS": "1",
+    "DP_INTER_OP_PARALLELISM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SET": "j1a",
+    "PACK": "1",
+    "CAMPAIGN": "prod1",
+    "TRAJEVERY": "500",
+    "RESTARTEVERY": "200000",
+    "MARGIN_S": "900",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "32768",
+    "SLURM_GPUS": "l40s:1",
+    "SLURM_GPUS_ON_NODE": "1"
+   },
+   "time_limit": "05:59:46",
+   "env_lock": {
+    "path": "run:env_lock-f820df2f7cb7.txt",
+    "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16307245_2.sh",
+    "bytes": 6154,
+    "sha256": "0ae41fb5b4690e94cb860d4c1e36b099914b11e8a324352e614dd6208011c2bb"
+   },
+   "seed": "101",
+   "end_utc": "2026-12-12T04:24:58Z",
+   "elapsed_s": 3820.8,
+   "exit_code": 0,
+   "state": "finished"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/mlip/md/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/analyze_csupply.py",
+   "bytes": 1681,
+   "sha256": "0559edbf674fc5b9fd99440052780779d9db9b9c5320ba1f41ce1000fdc4e0d9"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/csupply.sbatch",
+   "bytes": 6154,
+   "sha256": "0ae41fb5b4690e94cb860d4c1e36b099914b11e8a324352e614dd6208011c2bb"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/in.csupply.lmp",
+   "bytes": 4591,
+   "sha256": "118a97b1694401b7a2f19437dbcfd4e13db64456089dff55ca2021edfe841148"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/j1_runs.csv",
+   "bytes": 403,
+   "sha256": "0e061c4911be8159409f98053ada8f7492f6d2199ea025430e1a342aba231a05"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/lib.sh",
+   "bytes": 5196,
+   "sha256": "be6b50704f781e273e522395a1f9ea53a09353392cedca40bca3a0aec8c301ad"
+  },
+  {
+   "path": "repo:simulation/mlip/orc/make_data.py",
+   "bytes": 936,
+   "sha256": "faf113aaa48e372c744da2d2c246c2e61b73807cd167ac68a4315d7a45ec7a9e"
+  },
+  {
+   "path": "work:models/deepcnt-22.pb",
+   "bytes": 1206873,
+   "sha256": "20b47763648d273d212ba833dc25df39615a5fc0ede41cd3438cf4ba176ba0d8"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "analyze.out",
+   "bytes": 240,
+   "sha256": "d0f188015ce05be5e4a3f6003b4bca0423628998939acbbe94be4c79fc8549fc"
+  },
+  {
+   "path": "data.fe55",
+   "bytes": 4804,
+   "sha256": "7ec1f102d1e0b81b8f4bcabe06f0153bd5bd9e216b2d4e94bce33a97992ef6c5"
+  },
+  {
+   "path": "env_lock-f820df2f7cb7.txt",
+   "bytes": 4349,
+   "sha256": "f820df2f7cb7df3f4355c97cbc3f95cb84067015831a50ac5d72e75cc7caee71"
+  },
+  {
+   "path": "final.data",
+   "bytes": 17429,
+   "sha256": "08de1c09c8a1508fe2c09965d6cdeda0fe0a8a77fafc950f13a6a0ce3e13da94"
+  },
+  {
+   "path": "in.csupply.lmp",
+   "bytes": 4591,
+   "sha256": "118a97b1694401b7a2f19437dbcfd4e13db64456089dff55ca2021edfe841148"
+  },
+  {
+   "path": "lmp.out",
+   "bytes": 86817,
+   "sha256": "b59c242adf2931b19504e47f28f2f2bf6b7edc2edd283d44b94f9652a88f5995"
+  },
+  {
+   "path": "log.lammps.20261212T032123",
+   "bytes": 94541,
+   "sha256": "bf9d35aca62fd6e44aad97bc91c6cf4c89022dbc1d9e51997bea4fa6cfeabd2d"
+  },
+  {
+   "path": "make_data.out",
+   "bytes": 74,
+   "sha256": "699ab020e4e2b9f4714a31ead7686af32666f0eb28963f0c29e416fb9844103f"
+  },
+  {
+   "path": "restart.1000000",
+   "bytes": 7664,
+   "sha256": "939d499baaede481566b2b4f2d59d0c112af5c65a20584ead2282414e2ccc118"
+  },
+  {
+   "path": "restart.1200000",
+   "bytes": 8016,
+   "sha256": "e2a4ec86f460e1729f9b33a109514e6f9bbce1f755453ef210ff3db9cda11aba"
+  },
+  {
+   "path": "restart.1400000",
+   "bytes": 8368,
+   "sha256": "b87c0eb2dd229a4a9d0a9a6a1a5307dc5a1416cdda20446dc8cb5266c336fab1"
+  },
+  {
+   "path": "restart.1600000",
+   "bytes": 8720,
+   "sha256": "2f161be1857344db92a8d84cd2db22821b8ad829163dd773d9a450cfddf57b44"
+  },
+  {
+   "path": "restart.1800000",
+   "bytes": 9072,
+   "sha256": "aa80ed7da1491ec7f211d3f5337cc5c12386997c9c1ae4aab490f1ea713e1159"
+  },
+  {
+   "path": "restart.200000",
+   "bytes": 6256,
+   "sha256": "488d6973b151750789de5f92a802aaf1ced5094478de4ede29ea0022c2f08331"
+  },
+  {
+   "path": "restart.2000000",
+   "bytes": 9424,
+   "sha256": "f0e5171231aa453adbb1b9fb92f3bb93251e090028e7b6ef214645d3d4e42971"
+  },
+  {
+   "path": "restart.2200000",
+   "bytes": 9776,
+   "sha256": "f9f08c2f68e54d6a4efb3bcdbbe0d58d8391f488f5e6be682533bdf87d376ad2"
+  },
+  {
+   "path": "restart.2400000",
+   "bytes": 10128,
+   "sha256": "6b69bdb94d4cc708d138eafbbf02ecdba2cc0707c0283e1cce770dbcb74aa867"
+  },
+  {
+   "path": "restart.2600000",
+   "bytes": 10480,
+   "sha256": "1303077b7f5e0758b440130f482d58690aaf37e68507c527998366f77d7f9201"
+  },
+  {
+   "path": "restart.2800000",
+   "bytes": 10832,
+   "sha256": "0a9a041a0c9a990d7c9fa047adfa855cad663d8ede64e4f4d1f6958ead138d7f"
+  },
+  {
+   "path": "restart.3000000",
+   "bytes": 11184,
+   "sha256": "b8042c642833ca401e70eef0bfc05a30402ef42020421aa54a8bbc1cd3bfa6ec"
+  },
+  {
+   "path": "restart.3200000",
+   "bytes": 11536,
+   "sha256": "26fd098f99bc6429af9471e87e4c966efadb15dcf5aefc260d77b20dba44dbc7"
+  },
+  {
+   "path": "restart.3400000",
+   "bytes": 11888,
+   "sha256": "494c04d074e19b4bd01a1052440cf1ec3ed484b9320e416e95388310cb905b39"
+  },
+  {
+   "path": "restart.3600000",
+   "bytes": 12240,
+   "sha256": "5ad9f25480ea241153a5b30275d6c0a4a24b6bca4a783cebeb67fe4b36bd9dcc"
+  },
+  {
+   "path": "restart.3800000",
+   "bytes": 12592,
+   "sha256": "8f9e19b29d2f2662bb491f29b71475bfb9fed056b1c8cc36f68e1a5d648f3df0"
+  },
+  {
+   "path": "restart.400000",
+   "bytes": 6608,
+   "sha256": "b2ba4c7d66bc53bf407114b229208d0e5d8e3dede3952a43eb3ba6c6ab7fdc47"
+  },
+  {
+   "path": "restart.4000000",
+   "bytes": 12944,
+   "sha256": "9f2d418c8f7fdcba0874e658b4d925d5b8e8fb49aba4b1604133af639652a967"
+  },
+  {
+   "path": "restart.600000",
+   "bytes": 6960,
+   "sha256": "4875cbcbd46fb6b824ab02fd6eef4cfdce72c5fbeb990d4522fb70c69d3f401a"
+  },
+  {
+   "path": "restart.800000",
+   "bytes": 7312,
+   "sha256": "0bac4b005893bf8bd9c4ed8c24d2e1c6651df5c92c9a975a1618f5836c978d68"
+  },
+  {
+   "path": "slurm_script-16307245_2.sh",
+   "bytes": 6154,
+   "sha256": "0ae41fb5b4690e94cb860d4c1e36b099914b11e8a324352e614dd6208011c2bb"
+  },
+  {
+   "path": "summary.json",
+   "bytes": 34569,
+   "sha256": "0b165c717f46f1b7ffd8bc58d4c389178cccd87786853c196386bb2fdff10b36"
+  },
+  {
+   "path": "traj.lammpstrj",
+   "bytes": 477266,
+   "sha256": "3457a23a0829c7f72fc075c6fb4e15723862c47adc571bf17122ecfbb319b589"
+  },
+  {
+   "path": "traj_fine.lammpstrj",
+   "bytes": 24057800,
+   "sha256": "99abf617740d0eb43aaf966ac1eaa44f8b9daad75b921a2d10113eb38915b1bc"
+  }
+ ],
+ "dropped": [],
+ "bytes_total": 24980634
+}

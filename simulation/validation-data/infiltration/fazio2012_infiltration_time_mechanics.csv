@@ -1,0 +1,21 @@
+# dataset: fazio2012_infiltration_time_mechanics
+# title: Bending strength, modulus and failure strain of carbon-infiltrated CNT cantilevers against catalyst Fe thickness and infiltration time (900 C, Ar + C2H4), BYU
+# serves: Run 7 (carbon infiltration with an Ar + C2H4 recipe close to REQ-312: 30 vs 120 min); Run 6 (forest mechanics)
+# source: W. C. Fazio, "Mechanical Properties and MEMS Applications of Carbon-Infiltrated Carbon Nanotube Forests", MS thesis, Brigham Young University (2012), BYU ScholarsArchive etd/3224 (chapter 2 also in Fazio et al., Proc. ASME IMECE 2011, paper IMECE2011-64168, doi 10.1115/IMECE2011-64168)
+# doi: https://scholarsarchive.byu.edu/etd/3224
+# location: Tables 2.1 (ultimate strength), 2.2 (elastic modulus) and 2.3 (maximum strain), thesis pp. 15-16 (PDF pp. 28-29); process p. 10; n values p. 15; infiltration check p. 16
+# access: oa (BYU ScholarsArchive etd/3224; PDF fetched from the Internet Archive snapshot of 2024-07-12 of the ScholarsArchive PDF URL, because ScholarsArchive's Cloudflare check returns 403 to the runner)
+# extraction: table-transcribed (text layer of Tables 2.1-2.3)
+# uncertainty: values +/- one standard deviation as printed, over n = 26 cantilevers per treatment (25 for 4 nm/30 min and 7 nm/120 min) (p. 15); modulus and strength corrected for large deflection with a nonlinear ANSYS model (pp. 12-13)
+# verified: Run 10 (infiltration helper), 2026-12-11: chapter 2 read in full text; values read from the PDF text layer
+# conditions: Si wafer, Al2O3 + Fe (4, 7 or 10 nm) catalyst; 1 in. quartz tube furnace; heat to 750 C in about 12 min under H2 214 sccm; growth with C2H4 146 sccm added, 6 min; H2 and C2H4 off, Ar 230 sccm while ramping to 900 C; infiltration with C2H4 214 sccm added to the Ar, for 30 or 120 min; cool under Ar (p. 10); about 1 atm (not stated)
+# notes: The source checked fracture surfaces by SEM and found the structures "not completely filled" but with a fairly uniform void distribution through the cross-section (p. 16); no density or coating thickness is reported. The source suggests thicker Fe gives a less dense forest that needs longer infiltration (p. 18).
+# use: Run 7: qualitative check only (uniform fill after 30 and 120 min at 900 C in Ar + C2H4, no reported capping in these cantilevers); Run 6: modulus and strength of infiltrated beams.
+# units: fe_thickness=nm; time=min; strength=MPa; strength_sd=MPa; modulus=GPa; modulus_sd=GPa; max_strain=%; max_strain_sd=%
+fe_thickness,time,strength,strength_sd,modulus,modulus_sd,max_strain,max_strain_sd
+4,30,140.37,21.01,8.66,1.12,1.62,0.30
+4,120,123.38,24.61,7.43,1.43,1.66,0.54
+7,30,108.31,23.28,5.37,1.28,2.02,0.99
+7,120,152.06,41.03,9.40,0.98,1.62,0.50
+10,30,101.77,51.60,4.10,1.56,2.48,0.51
+10,120,231.80,29.03,15.7,2.26,1.48,0.28

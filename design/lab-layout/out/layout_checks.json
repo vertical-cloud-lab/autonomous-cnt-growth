@@ -1,0 +1,323 @@
+{
+ "L_mm": 6000.0,
+ "W_mm": 4650.0,
+ "area_m2": 27.9,
+ "yc": 2400.0,
+ "params": {
+  "x_h": 857.0,
+  "x_a": 3300.0,
+  "s2_west": 820.0,
+  "x_g": 3250.0,
+  "yc": 2400.0,
+  "W": 4650.0,
+  "L": 6000.0,
+  "door_x": 4350.0,
+  "hood_x": 0.0,
+  "gas_dx": 45.0,
+  "panel_y": 600.0,
+  "y_ch": 2000.0,
+  "hood": true
+ },
+ "n_checks": 31,
+ "n_fail": 0,
+ "fails": [],
+ "checks": [
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "charger->hotel turn at (4208, 2000)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "charger->hotel turn at (3150, 2400)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->growth turn at (1647, 2400)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "growth->mechanical turn at (4903, 2400)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (1900, 2400)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (3200, 2400)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR pivot circle 1,800 mm",
+   "ok": true,
+   "detail": "hotel->charger turn at (4208, 2000)",
+   "value": null,
+   "limit": 1800.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "charger->hotel leg (4208,2000)->(3150,2400)",
+   "value": 1852,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "charger->hotel leg (3150,2400)->(2460,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->growth leg (2460,2400)->(1647,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "growth->mechanical leg (1647,2400)->(4903,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "mechanical->hotel leg (4903,2400)->(2460,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->charger leg (2460,2400)->(1900,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->charger leg (1900,2400)->(3200,2400)",
+   "value": 1459,
+   "limit": 1450.0
+  },
+  {
+   "rule": "MiR corridor 1,450 mm",
+   "ok": true,
+   "detail": "hotel->charger leg (3200,2400)->(4208,2000)",
+   "value": 1915,
+   "limit": 1450.0
+  },
+  {
+   "rule": "lane clearance 50 mm",
+   "ok": true,
+   "detail": "every lane pose checked",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "hotel",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "hotel: docking axis 500 mm from the station face",
+   "value": 500,
+   "limit": 500.0
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "mechanical",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "mechanical: docking axis 640 mm from the station face",
+   "value": 640,
+   "limit": 500.0
+  },
+  {
+   "rule": "VL-marker zone (2,400 mm front, 150 mm sides)",
+   "ok": true,
+   "detail": "growth",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "VL-marker wall spacing 500 mm (left)",
+   "ok": true,
+   "detail": "growth: docking axis 590 mm from the station face",
+   "value": 590,
+   "limit": 500.0
+  },
+  {
+   "rule": "MiR Charge 48V front 2,800 mm",
+   "ok": true,
+   "detail": "free; closest panel 121 mm",
+   "value": 121,
+   "limit": null
+  },
+  {
+   "rule": "MiR Charge 48V sides 550 mm",
+   "ok": true,
+   "detail": "free; closest panel 121 mm",
+   "value": 121,
+   "limit": null
+  },
+  {
+   "rule": "MiR Charge 48V marker to the walls (700 mm right, 350 mm left)",
+   "ok": true,
+   "detail": "2317 mm to the south wall (its right), 2333 mm to the north wall (its left)",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "REQ-704 gas cabinet keep-out 500 mm (plan view)",
+   "ok": true,
+   "detail": "closest base pose 583 mm",
+   "value": 583,
+   "limit": 500.0
+  },
+  {
+   "rule": "hood face zone 1,000 mm free of robot motion",
+   "ok": true,
+   "detail": "robot's swept area stays out of the zone in front of the sash (closest 23 mm)",
+   "value": 23,
+   "limit": null
+  },
+  {
+   "rule": "hood 10 ft from the door",
+   "ok": true,
+   "detail": "4840 mm",
+   "value": 4840,
+   "limit": 3048.0
+  },
+  {
+   "rule": "NEC 110.26 panel working space",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "gas cabinet front 914 mm clear",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  },
+  {
+   "rule": "door landing clear (915 x 1,000 mm)",
+   "ok": true,
+   "detail": "clear",
+   "value": null,
+   "limit": null
+  }
+ ],
+ "docks": {
+  "hotel": [
+   610.0,
+   1262.0,
+   180.0
+  ],
+  "mechanical": [
+   3053.0,
+   1540.0,
+   180.0
+  ],
+  "growth": [
+   3497.0,
+   3310.0,
+   0.0
+  ],
+  "charger": [
+   5408.4,
+   2000.0,
+   0.0
+  ]
+ },
+ "entries": {
+  "hotel": [
+   2460.0,
+   2400.0,
+   180.0
+  ],
+  "mechanical": [
+   4903.0,
+   2400.0,
+   180.0
+  ],
+  "growth": [
+   1647.0,
+   2400.0,
+   0.0
+  ],
+  "charger": [
+   4208.4,
+   2000.0,
+   0.0
+  ]
+ },
+ "hubs": {
+  "charger->hotel": [
+   [
+    3150.0,
+    2400.0
+   ]
+  ],
+  "hotel->growth": [
+   [
+    1647.0,
+    2400.0
+   ]
+  ],
+  "growth->mechanical": [
+   [
+    4903.0,
+    2400.0
+   ]
+  ],
+  "mechanical->hotel": [
+   [
+    2460.0,
+    2400.0
+   ]
+  ],
+  "hotel->charger": [
+   [
+    1900.0,
+    2400.0
+   ],
+   [
+    3200.0,
+    2400.0
+   ]
+  ]
+ }
+}

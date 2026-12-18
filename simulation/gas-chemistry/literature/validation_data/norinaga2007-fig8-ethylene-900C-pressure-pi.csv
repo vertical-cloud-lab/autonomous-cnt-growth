@@ -1,0 +1,113 @@
+# Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res. 46, 3547-3557, doi:10.1021/ie061207p. Figure 8, "Comparison
+# of model predictions (lines) with experimental mole fraction profiles (symbols) of major species during ethylene
+# pyrolysis in a flow reactor at 900 C and varying pressures" (2, 4, 8 and 15 kPa of pure ethylene). Only the
+# experimental SYMBOLS were digitized. Read through BYU's network (2026-12-11) from the inline figure at 200% browser
+# zoom ("View Large" hit a captcha for Figure 1, so it was not tried again); screenshots kept on the runner only.
+# Same reactor and conditions as norinaga2007-fig1-ethylene-900C-8kPa-pi.csv (no diluent: pressure = ethylene
+# partial pressure; 4 cm isothermal zone; effective residence time; measurement uncertainty +/-9% gases, +/-28%
+# major condensing products). The Figure 7-8 text: pressure raises ethylene consumption and product formation,
+# except acetylene, which "is maximal at 8 kPa at longer residence times".
+# Axes: six log panels; frames found from the panel borders (top row y 329 to 624.5 px, bottom row 644.5 to 940.5;
+# x 0 to 1.0 s over each panel's width). Decades: H2 1e0-1e-2, CH4 and C2H2 1e-1-1e-3, C2H4 1e0-1e-1,
+# 1,3-C4H6 and C6H6 1e-1-1e-4. Marker centers read by eye on 4-10x enlargements with a 5 px grid, helped by color
+# masks. Times: each pressure's markers sit at slightly different times; time_s is the mean over the six panels for
+# that pressure (spread about +/-0.01 s).
+# Check: the 8 kPa values agree with Figure 1 (norinaga2007-fig1 CSV) within 4% for all 24 points.
+# reading_rel_uncertainty = reading only (from the stated pixel uncertainty), not the measurement uncertainty.
+P_kPa,time_s,species,mole_fraction,reading_rel_uncertainty,marker,notes
+2,0.248,H2,0.0752,0.08,filled black square,behind the 4 kPa diamond
+2,0.487,H2,0.126,0.05,filled black square,partly behind the 4 kPa diamond
+2,0.715,H2,0.168,0.03,filled black square,
+2,0.918,H2,0.202,0.03,filled black square,
+4,0.244,H2,0.0795,0.03,open pink diamond,
+4,0.487,H2,0.134,0.03,open pink diamond,
+4,0.702,H2,0.177,0.03,open pink diamond,
+4,0.904,H2,0.215,0.03,open pink diamond,
+8,0.235,H2,0.112,0.03,filled green circle,
+8,0.475,H2,0.176,0.03,filled green circle,
+8,0.713,H2,0.229,0.03,filled green circle,
+8,0.952,H2,0.276,0.03,filled green circle,
+15,0.239,H2,0.135,0.03,open red triangle,
+15,0.468,H2,0.198,0.03,open red triangle,
+15,0.688,H2,0.248,0.03,open red triangle,
+15,0.929,H2,0.287,0.05,open red triangle,touches the 8 kPa circle
+2,0.248,CH4,0.009,0.03,filled black square,
+2,0.487,CH4,0.0157,0.03,filled black square,
+2,0.715,CH4,0.0209,0.03,filled black square,
+2,0.918,CH4,0.0258,0.03,filled black square,
+4,0.244,CH4,0.00826,0.03,open pink diamond,
+4,0.487,CH4,0.0177,0.03,open pink diamond,
+4,0.702,CH4,0.0237,0.03,open pink diamond,
+4,0.904,CH4,0.0311,0.03,open pink diamond,
+8,0.235,CH4,0.0167,0.03,filled green circle,
+8,0.475,CH4,0.0328,0.03,filled green circle,
+8,0.713,CH4,0.0466,0.03,filled green circle,
+8,0.952,CH4,0.0593,0.03,filled green circle,
+15,0.239,CH4,0.0264,0.03,open red triangle,
+15,0.468,CH4,0.0512,0.03,open red triangle,
+15,0.688,CH4,0.0693,0.03,open red triangle,
+15,0.929,CH4,0.0833,0.03,open red triangle,
+2,0.248,C2H2,0.014,0.03,filled black square,
+2,0.487,C2H2,0.0276,0.03,filled black square,
+2,0.715,C2H2,0.0369,0.05,filled black square,partly behind the 4 kPa diamond
+2,0.918,C2H2,0.0431,0.03,filled black square,
+4,0.244,C2H2,0.0172,0.03,open pink diamond,
+4,0.487,C2H2,0.0336,0.03,open pink diamond,
+4,0.702,C2H2,0.0386,0.05,open pink diamond,overlaps three other markers
+4,0.904,C2H2,0.0473,0.03,open pink diamond,
+8,0.235,C2H2,0.0233,0.03,filled green circle,
+8,0.475,C2H2,0.0428,0.03,filled green circle,
+8,0.713,C2H2,0.0455,0.03,filled green circle,
+8,0.952,C2H2,0.0516,0.03,filled green circle,
+15,0.239,C2H2,0.027,0.03,open red triangle,
+15,0.468,C2H2,0.0375,0.05,open red triangle,overlaps the 8 kPa circle
+15,0.688,C2H2,0.0431,0.06,open red triangle,mostly hidden behind the 8 kPa circle
+15,0.929,C2H2,0.0411,0.05,open red triangle,partly behind the 2 kPa square
+2,0.248,C2H4,0.883,0.02,filled black square,overlaps the 4 kPa diamond
+2,0.487,C2H4,0.811,0.02,filled black square,overlaps the 4 kPa diamond
+2,0.715,C2H4,0.759,0.02,filled black square,
+2,0.918,C2H4,0.696,0.02,filled black square,
+4,0.244,C2H4,0.869,0.02,open pink diamond,overlaps the 2 kPa square
+4,0.487,C2H4,0.777,0.02,open pink diamond,overlaps the 2 kPa square
+4,0.702,C2H4,0.707,0.02,open pink diamond,
+4,0.904,C2H4,0.657,0.02,open pink diamond,
+8,0.235,C2H4,0.82,0.02,filled green circle,
+8,0.475,C2H4,0.71,0.02,filled green circle,
+8,0.713,C2H4,0.634,0.02,filled green circle,
+8,0.952,C2H4,0.562,0.02,filled green circle,
+15,0.239,C2H4,0.753,0.02,open red triangle,
+15,0.468,C2H4,0.649,0.02,open red triangle,
+15,0.688,C2H4,0.576,0.02,open red triangle,
+15,0.929,C2H4,0.518,0.02,open red triangle,
+2,0.248,"1,3-C4H6",0.0156,0.05,filled black square,
+2,0.487,"1,3-C4H6",0.0158,0.05,filled black square,
+2,0.715,"1,3-C4H6",0.016,0.05,filled black square,
+2,0.918,"1,3-C4H6",0.0146,0.07,filled black square,partly behind the 15 kPa triangle
+4,0.244,"1,3-C4H6",0.0244,0.10,open pink diamond,mostly hidden behind the 8 kPa circle
+4,0.487,"1,3-C4H6",0.0214,0.07,open pink diamond,partly hidden
+4,0.702,"1,3-C4H6",0.0227,0.10,open pink diamond,partly hidden
+4,0.904,"1,3-C4H6",0.0191,0.05,open pink diamond,
+8,0.235,"1,3-C4H6",0.0227,0.05,filled green circle,
+8,0.475,"1,3-C4H6",0.0247,0.07,filled green circle,overlaps the 15 kPa triangle
+8,0.713,"1,3-C4H6",0.0207,0.07,filled green circle,overlaps the 15 kPa triangle
+8,0.952,"1,3-C4H6",0.0178,0.05,filled green circle,
+15,0.239,"1,3-C4H6",0.0294,0.07,open red triangle,touches the 2 kPa model line
+15,0.468,"1,3-C4H6",0.0235,0.07,open red triangle,overlaps the 8 kPa circle
+15,0.688,"1,3-C4H6",0.02,0.07,open red triangle,overlaps the 8 kPa circle
+15,0.929,"1,3-C4H6",0.0166,0.07,open red triangle,overlaps two markers
+2,0.248,C6H6,0.00141,0.05,filled black square,
+2,0.487,C6H6,0.00368,0.05,filled black square,
+2,0.715,C6H6,0.00608,0.05,filled black square,
+2,0.918,C6H6,0.0075,0.05,filled black square,
+4,0.244,C6H6,0.00228,0.07,open pink diamond,partly behind the 8 kPa circle
+4,0.487,C6H6,0.00504,0.05,open pink diamond,
+4,0.702,C6H6,0.00915,0.05,open pink diamond,
+4,0.904,C6H6,0.00958,0.05,open pink diamond,
+8,0.235,C6H6,0.00278,0.05,filled green circle,
+8,0.475,C6H6,0.0063,0.05,filled green circle,
+8,0.713,C6H6,0.0127,0.05,filled green circle,
+8,0.952,C6H6,0.0214,0.05,filled green circle,
+15,0.239,C6H6,0.00777,0.05,open red triangle,
+15,0.468,C6H6,0.016,0.05,open red triangle,
+15,0.688,C6H6,0.0244,0.05,open red triangle,
+15,0.929,C6H6,0.042,0.05,open red triangle,

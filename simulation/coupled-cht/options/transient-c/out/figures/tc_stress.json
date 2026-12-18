@@ -1,0 +1,77 @@
+{
+ "title": "The quartz stays under its 3.5 MPa limit when a cold carrier is loaded and when it is unloaded",
+ "tag": "SIMULATED  |  preCICE and CalculiX 2.20 temperatures; CalculiX 2.20 static stress",
+ "size": "full",
+ "name": "tc_stress",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/tc_load_center.json",
+   "what": "CalculiX static stress at chosen times, cold load"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/unload_tc_s_pre_center_HE_stroke379.json",
+   "what": "CalculiX static stress, load-lock cool-down"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/unload_tc_s_pre_center_AR_stroke379.json",
+   "what": "CalculiX static stress, load-lock cool-down"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/unload_tc_s_pre_center_HE.json",
+   "what": "CalculiX static stress, load-lock cool-down"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/transient-c/out/stress/unload_tc_s_pre_center_AR.json",
+   "what": "CalculiX static stress, load-lock cool-down"
+  }
+ ],
+ "numbers": {
+  "window_peak_MPa": 3.08,
+  "window_peak_at_s": 100.0,
+  "window_start_MPa": 2.96,
+  "sled_peak_MPa": 2.74,
+  "sled_peak_at_s": 32.0,
+  "carrier_peak_MPa": 2.15,
+  "carrier_peak_at_s": 32.0,
+  "coupon_peak_MPa": 0.45,
+  "coupon_peak_at_s": 72.0,
+  "unload_HE_stroke379_sled_peak_MPa": 1.37,
+  "unload_HE_stroke379_sled_peak_at_s": 32.0,
+  "unload_HE_stroke379_carrier_peak_MPa": 1.37,
+  "unload_HE_stroke379_carrier_peak_at_s": 16.0,
+  "unload_HE_stroke379_coupon_peak_MPa": 0.24,
+  "unload_HE_stroke379_coupon_peak_at_s": 32.0,
+  "unload_AR_stroke379_sled_peak_MPa": 1.0,
+  "unload_AR_stroke379_sled_peak_at_s": 32.0,
+  "unload_AR_stroke379_carrier_peak_MPa": 0.99,
+  "unload_AR_stroke379_carrier_peak_at_s": 32.0,
+  "unload_AR_stroke379_coupon_peak_MPa": 0.2,
+  "unload_AR_stroke379_coupon_peak_at_s": 32.0,
+  "unload_HE_sled_peak_MPa": 2.96,
+  "unload_HE_sled_peak_at_s": 16.0,
+  "unload_HE_carrier_peak_MPa": 3.16,
+  "unload_HE_carrier_peak_at_s": 16.0,
+  "unload_HE_coupon_peak_MPa": 1.06,
+  "unload_HE_coupon_peak_at_s": 16.0,
+  "unload_AR_sled_peak_MPa": 2.48,
+  "unload_AR_sled_peak_at_s": 16.0,
+  "unload_AR_carrier_peak_MPa": 2.66,
+  "unload_AR_carrier_peak_at_s": 16.0,
+  "unload_AR_coupon_peak_MPa": 1.06,
+  "unload_AR_coupon_peak_at_s": 32.0
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "64f23f9",
+ "checks": "pass"
+}

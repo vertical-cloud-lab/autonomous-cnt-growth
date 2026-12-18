@@ -1,0 +1,73 @@
+{
+ "pid": "FP-41",
+ "name": "Specimen carrier disc",
+ "process": "lathe",
+ "mat": "304",
+ "frame": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   -0.0,
+   -0.0,
+   -1.0
+  ]
+ ],
+ "bbox": [
+  -12.7,
+  12.7,
+  -12.696,
+  12.696,
+  0.0,
+  5.0
+ ],
+ "volume": 2476.99,
+ "setups": [],
+ "holes": [
+  {
+   "d": 4.0,
+   "axis": "Z",
+   "line": [
+    0.0,
+    0.0
+   ],
+   "depth": 4.5,
+   "thread": "M4"
+  }
+ ],
+ "notes": [],
+ "silhouette_vs_disc": [
+  506.7,
+  506.7
+ ],
+ "stock_part": [
+  -12.7,
+  12.7,
+  -12.696,
+  12.696,
+  0.0,
+  5.0
+ ],
+ "plate": false,
+ "stock": "304 round bar 1-1/8 in. (M29)",
+ "lathe_holes": [
+  {
+   "d": 4.0,
+   "depth": 4.5,
+   "z": [
+    0.5,
+    5.0
+   ],
+   "thread": "M4"
+  }
+ ],
+ "freecad": "1.0.2 (39319 (Git))",
+ "tools": {}
+}

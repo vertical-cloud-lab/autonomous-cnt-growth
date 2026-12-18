@@ -1,0 +1,871 @@
+{
+ "doc": "Signal-to-noise of in-situ Raman on a growing CNT forest in option C (issue 84). Agent-built; nothing measured.",
+ "cases": [
+  "low",
+  "mid",
+  "high"
+ ],
+ "placements": {
+  "backlight_side_1in": {
+   "label": "backlight-side flat, 1 in. optics behind a dichroic, line 75 um above the coupon (proposed)",
+   "low": {
+    "P_mW": 10.6,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 10.6,
+    "omega_sr": 0.0079,
+    "frame_s": 2.0,
+    "G_signal_e_s": 33,
+    "D_signal_e_s": 35,
+    "glow_to_G": 747.04,
+    "background_share": {
+     "forest_glow": 0.9385,
+     "film_glow": 0.0,
+     "window_silica": 0.03555,
+     "dark": 0.02596
+    },
+    "gas_nu2_frac_of_G": 0.6947,
+    "gas_nu3_frac_of_D": 0.8281,
+    "t_gd5_s": 44790.1,
+    "t_pos_s": 366885.1,
+    "t_pos_0p1_s": Infinity
+   },
+   "mid": {
+    "P_mW": 26.9,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 26.9,
+    "omega_sr": 0.0079,
+    "frame_s": 2.0,
+    "G_signal_e_s": 782,
+    "D_signal_e_s": 816,
+    "glow_to_G": 44.26,
+    "background_share": {
+     "forest_glow": 0.9754,
+     "film_glow": 0.0,
+     "window_silica": 0.00535,
+     "dark": 0.01927
+    },
+    "gas_nu2_frac_of_G": 0.1042,
+    "gas_nu3_frac_of_D": 0.1242,
+    "t_gd5_s": 106.56,
+    "t_pos_s": 881.2,
+    "t_pos_0p1_s": 5507.1
+   },
+   "high": {
+    "P_mW": 37.0,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 81.9,
+    "omega_sr": 0.0079,
+    "frame_s": 2.0,
+    "G_signal_e_s": 10352,
+    "D_signal_e_s": 10797,
+    "glow_to_G": 4.3,
+    "background_share": {
+     "forest_glow": 0.9838,
+     "film_glow": 0.0,
+     "window_silica": 0.00111,
+     "dark": 0.01512
+    },
+    "gas_nu2_frac_of_G": 0.0139,
+    "gas_nu3_frac_of_D": 0.0166,
+    "t_gd5_s": 0.87,
+    "t_pos_s": 7.0,
+    "t_pos_0p1_s": 43.7
+   }
+  },
+  "backlight_side_2in": {
+   "label": "backlight-side flat, 2 in. optics",
+   "low": {
+    "P_mW": 10.6,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 10.6,
+    "omega_sr": 0.01535,
+    "frame_s": 2.0,
+    "G_signal_e_s": 64,
+    "D_signal_e_s": 67,
+    "glow_to_G": 747.04,
+    "background_share": {
+     "forest_glow": 0.9563,
+     "film_glow": 0.0,
+     "window_silica": 0.03006,
+     "dark": 0.01361
+    },
+    "gas_nu2_frac_of_G": 0.6085,
+    "gas_nu3_frac_of_D": 0.7254,
+    "t_gd5_s": 21852.84,
+    "t_pos_s": 180409.2,
+    "t_pos_0p1_s": Infinity
+   },
+   "mid": {
+    "P_mW": 26.9,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 26.9,
+    "omega_sr": 0.01535,
+    "frame_s": 2.0,
+    "G_signal_e_s": 1521,
+    "D_signal_e_s": 1586,
+    "glow_to_G": 44.26,
+    "background_share": {
+     "forest_glow": 0.9855,
+     "film_glow": 0.0,
+     "window_silica": 0.00448,
+     "dark": 0.01002
+    },
+    "gas_nu2_frac_of_G": 0.0913,
+    "gas_nu3_frac_of_D": 0.1088,
+    "t_gd5_s": 52.9,
+    "t_pos_s": 439.9,
+    "t_pos_0p1_s": 2749.6
+   },
+   "high": {
+    "P_mW": 37.0,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 81.9,
+    "omega_sr": 0.01535,
+    "frame_s": 2.0,
+    "G_signal_e_s": 20118,
+    "D_signal_e_s": 20982,
+    "glow_to_G": 4.3,
+    "background_share": {
+     "forest_glow": 0.9912,
+     "film_glow": 0.0,
+     "window_silica": 0.00093,
+     "dark": 0.00784
+    },
+    "gas_nu2_frac_of_G": 0.0122,
+    "gas_nu3_frac_of_D": 0.0145,
+    "t_gd5_s": 0.45,
+    "t_pos_s": 3.5,
+    "t_pos_0p1_s": 22.0
+   }
+  },
+  "side_round_probe": {
+   "label": "side flat, round spot (C22b's probe with a long barrel)",
+   "low": {
+    "P_mW": 3.7,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 3.7,
+    "omega_sr": 0.0079,
+    "frame_s": 0.77,
+    "G_signal_e_s": 13,
+    "D_signal_e_s": 13,
+    "glow_to_G": 19255.8,
+    "background_share": {
+     "forest_glow": 0.9818,
+     "film_glow": 0.0,
+     "window_silica": 0.01545,
+     "dark": 0.00272
+    },
+    "gas_nu2_frac_of_G": 1.9623,
+    "gas_nu3_frac_of_D": 2.3393,
+    "t_gd5_s": Infinity,
+    "t_pos_s": Infinity,
+    "t_pos_0p1_s": Infinity
+   },
+   "mid": {
+    "P_mW": 8.2,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 8.2,
+    "omega_sr": 0.0079,
+    "frame_s": 0.55,
+    "G_signal_e_s": 268,
+    "D_signal_e_s": 279,
+    "glow_to_G": 1290.46,
+    "background_share": {
+     "forest_glow": 0.996,
+     "film_glow": 0.0,
+     "window_silica": 0.002,
+     "dark": 0.00197
+    },
+    "gas_nu2_frac_of_G": 0.2943,
+    "gas_nu3_frac_of_D": 0.3509,
+    "t_gd5_s": 8507.01,
+    "t_pos_s": 70932.4,
+    "t_pos_0p1_s": 443327.4
+   },
+   "high": {
+    "P_mW": 23.6,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 23.6,
+    "omega_sr": 0.0079,
+    "frame_s": 0.43,
+    "G_signal_e_s": 7398,
+    "D_signal_e_s": 7716,
+    "glow_to_G": 60.0,
+    "background_share": {
+     "forest_glow": 0.9976,
+     "film_glow": 0.0,
+     "window_silica": 0.00086,
+     "dark": 0.00154
+    },
+    "gas_nu2_frac_of_G": 0.0392,
+    "gas_nu3_frac_of_D": 0.0468,
+    "t_gd5_s": 14.38,
+    "t_pos_s": 120.0,
+    "t_pos_0p1_s": 750.1
+   }
+  },
+  "top_third_window": {
+   "label": "third window and slot on top, round spot on the forest's top",
+   "low": {
+    "P_mW": 13.7,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 13.7,
+    "omega_sr": 0.00785,
+    "frame_s": 2.0,
+    "G_signal_e_s": 42,
+    "D_signal_e_s": 44,
+    "glow_to_G": 1069.37,
+    "background_share": {
+     "forest_glow": 0.8563,
+     "film_glow": 0.0,
+     "window_silica": 0.13082,
+     "dark": 0.0129
+    },
+    "gas_nu2_frac_of_G": 1.9194,
+    "gas_nu3_frac_of_D": 2.2881,
+    "t_gd5_s": 53787.32,
+    "t_pos_s": 436211.3,
+    "t_pos_0p1_s": Infinity
+   },
+   "mid": {
+    "P_mW": 34.1,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 34.1,
+    "omega_sr": 0.00785,
+    "frame_s": 2.0,
+    "G_signal_e_s": 986,
+    "D_signal_e_s": 1028,
+    "glow_to_G": 64.49,
+    "background_share": {
+     "forest_glow": 0.9685,
+     "film_glow": 0.0,
+     "window_silica": 0.02103,
+     "dark": 0.01042
+    },
+    "gas_nu2_frac_of_G": 0.2879,
+    "gas_nu3_frac_of_D": 0.3432,
+    "t_gd5_s": 121.06,
+    "t_pos_s": 1003.4,
+    "t_pos_0p1_s": 6271.2
+   },
+   "high": {
+    "P_mW": 37.0,
+    "P_cap_mW": 37.0,
+    "P_heat_mW": 104.5,
+    "omega_sr": 0.00785,
+    "frame_s": 2.0,
+    "G_signal_e_s": 10295,
+    "D_signal_e_s": 10737,
+    "glow_to_G": 7.94,
+    "background_share": {
+     "forest_glow": 0.9882,
+     "film_glow": 0.0,
+     "window_silica": 0.00349,
+     "dark": 0.00827
+    },
+    "gas_nu2_frac_of_G": 0.0384,
+    "gas_nu3_frac_of_D": 0.0458,
+    "t_gd5_s": 1.46,
+    "t_pos_s": 12.2,
+    "t_pos_0p1_s": 76.0
+   }
+  },
+  "end_on": {
+   "label": "end-on from an inlet viewport, line on the forest's upstream face",
+   "low": {
+    "P_mW": 10.6,
+    "P_cap_mW": 42.7,
+    "P_heat_mW": 10.6,
+    "omega_sr": 0.00204,
+    "frame_s": 2.0,
+    "G_signal_e_s": 10,
+    "D_signal_e_s": 10,
+    "glow_to_G": 747.04,
+    "background_share": {
+     "forest_glow": 0.9152,
+     "film_glow": 0.0,
+     "window_silica": 0.0,
+     "dark": 0.08483
+    },
+    "gas_nu2_frac_of_G": 2.6197,
+    "gas_nu3_frac_of_D": 3.123,
+    "t_gd5_s": 177066.93,
+    "t_pos_s": Infinity,
+    "t_pos_0p1_s": Infinity
+   },
+   "mid": {
+    "P_mW": 26.9,
+    "P_cap_mW": 42.7,
+    "P_heat_mW": 26.9,
+    "omega_sr": 0.00204,
+    "frame_s": 2.0,
+    "G_signal_e_s": 233,
+    "D_signal_e_s": 244,
+    "glow_to_G": 44.26,
+    "background_share": {
+     "forest_glow": 0.9379,
+     "film_glow": 0.0,
+     "window_silica": 0.0,
+     "dark": 0.06209
+    },
+    "gas_nu2_frac_of_G": 0.393,
+    "gas_nu3_frac_of_D": 0.4684,
+    "t_gd5_s": 413.59,
+    "t_pos_s": 3350.2,
+    "t_pos_0p1_s": 20937.2
+   },
+   "high": {
+    "P_mW": 42.7,
+    "P_cap_mW": 42.7,
+    "P_heat_mW": 81.9,
+    "omega_sr": 0.00204,
+    "frame_s": 2.0,
+    "G_signal_e_s": 3572,
+    "D_signal_e_s": 3725,
+    "glow_to_G": 3.72,
+    "background_share": {
+     "forest_glow": 0.951,
+     "film_glow": 0.0,
+     "window_silica": 0.0,
+     "dark": 0.04897
+    },
+    "gas_nu2_frac_of_G": 0.0524,
+    "gas_nu3_frac_of_D": 0.0625,
+    "t_gd5_s": 2.52,
+    "t_pos_s": 19.6,
+    "t_pos_0p1_s": 122.3
+   }
+  }
+ },
+ "wavelengths": {
+  "457": {
+   "low": {
+    "G_nm": 492.2,
+    "glow_to_G": 8.11,
+    "t_gd5_s": 8905.63,
+    "t_pos_s": 25140.5,
+    "frame_s": 2.0,
+    "D_to_G_area": 0.545
+   },
+   "mid": {
+    "G_nm": 492.2,
+    "glow_to_G": 0.48,
+    "t_gd5_s": 15.29,
+    "t_pos_s": 46.9,
+    "frame_s": 2.0,
+    "D_to_G_area": 0.545
+   },
+   "high": {
+    "G_nm": 492.2,
+    "glow_to_G": 0.05,
+    "t_gd5_s": 0.36,
+    "t_pos_s": 0.9,
+    "frame_s": 2.0,
+    "D_to_G_area": 0.545
+   }
+  },
+  "532": {
+   "low": {
+    "G_nm": 580.3,
+    "glow_to_G": 747.04,
+    "t_gd5_s": 44790.1,
+    "t_pos_s": 366885.1,
+    "frame_s": 2.0,
+    "D_to_G_area": 1.0
+   },
+   "mid": {
+    "G_nm": 580.3,
+    "glow_to_G": 44.26,
+    "t_gd5_s": 106.56,
+    "t_pos_s": 881.2,
+    "frame_s": 2.0,
+    "D_to_G_area": 1.0
+   },
+   "high": {
+    "G_nm": 580.3,
+    "glow_to_G": 4.3,
+    "t_gd5_s": 0.87,
+    "t_pos_s": 7.0,
+    "frame_s": 2.0,
+    "D_to_G_area": 1.0
+   }
+  },
+  "633": {
+   "low": {
+    "G_nm": 702.6,
+    "glow_to_G": 61669.39,
+    "t_gd5_s": Infinity,
+    "t_pos_s": Infinity,
+    "frame_s": 2.0,
+    "D_to_G_area": 2.004
+   },
+   "mid": {
+    "G_nm": 702.6,
+    "glow_to_G": 3653.56,
+    "t_gd5_s": 8777.27,
+    "t_pos_s": 124211.1,
+    "frame_s": 2.0,
+    "D_to_G_area": 2.004
+   },
+   "high": {
+    "G_nm": 702.6,
+    "glow_to_G": 355.05,
+    "t_gd5_s": 64.54,
+    "t_pos_s": 913.1,
+    "frame_s": 2.0,
+    "D_to_G_area": 2.004
+   }
+  },
+  "785": {
+   "low": {
+    "G_nm": 894.9,
+    "glow_to_G": 5670375.71,
+    "t_gd5_s": Infinity,
+    "t_pos_s": Infinity,
+    "frame_s": 2.0,
+    "D_to_G_area": 4.741
+   },
+   "mid": {
+    "G_nm": 894.9,
+    "glow_to_G": 335937.38,
+    "t_gd5_s": Infinity,
+    "t_pos_s": Infinity,
+    "frame_s": 2.0,
+    "D_to_G_area": 4.741
+   },
+   "high": {
+    "G_nm": 894.9,
+    "glow_to_G": 32646.08,
+    "t_gd5_s": 27556.1,
+    "t_pos_s": 477679.3,
+    "frame_s": 2.0,
+    "D_to_G_area": 4.741
+   }
+  }
+ },
+ "temperatures": {
+  "725.0": {
+   "low": {
+    "t_gd5_s": 26934.3,
+    "t_pos_s": 216889.7,
+    "glow_to_G": 402.09,
+    "coupon_C": 711.4
+   },
+   "mid": {
+    "t_gd5_s": 61.7,
+    "t_pos_s": 505.0,
+    "glow_to_G": 23.82,
+    "coupon_C": 711.4
+   },
+   "high": {
+    "t_gd5_s": 0.58,
+    "t_pos_s": 4.3,
+    "glow_to_G": 2.31,
+    "coupon_C": 711.4
+   }
+  },
+  "750.0": {
+   "low": {
+    "t_gd5_s": 44790.1,
+    "t_pos_s": 366885.1,
+    "glow_to_G": 747.04,
+    "coupon_C": 736.4
+   },
+   "mid": {
+    "t_gd5_s": 106.56,
+    "t_pos_s": 881.2,
+    "glow_to_G": 44.26,
+    "coupon_C": 736.4
+   },
+   "high": {
+    "t_gd5_s": 0.87,
+    "t_pos_s": 7.0,
+    "glow_to_G": 4.3,
+    "coupon_C": 736.4
+   }
+  },
+  "775.0": {
+   "low": {
+    "t_gd5_s": 75803.94,
+    "t_pos_s": 627644.9,
+    "glow_to_G": 1346.62,
+    "coupon_C": 761.4
+   },
+   "mid": {
+    "t_gd5_s": 184.35,
+    "t_pos_s": 1535.1,
+    "glow_to_G": 79.78,
+    "coupon_C": 761.4
+   },
+   "high": {
+    "t_gd5_s": 1.42,
+    "t_pos_s": 11.8,
+    "glow_to_G": 7.75,
+    "coupon_C": 761.4
+   }
+  }
+ },
+ "fouling": {
+  "soot-like|low": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 0.64,
+    "backlight": 0.957,
+    "raman_round_trip": 0.964,
+    "t_gd5_s": 108.83,
+    "film_glow_share": 0.0026
+   },
+   {
+    "runs": 2,
+    "film_nm": 1.28,
+    "backlight": 0.917,
+    "raman_round_trip": 0.93,
+    "t_gd5_s": 111.13,
+    "film_glow_share": 0.0052
+   },
+   {
+    "runs": 3,
+    "film_nm": 1.92,
+    "backlight": 0.878,
+    "raman_round_trip": 0.898,
+    "t_gd5_s": 113.46,
+    "film_glow_share": 0.0076
+   },
+   {
+    "runs": 4,
+    "film_nm": 2.56,
+    "backlight": 0.842,
+    "raman_round_trip": 0.867,
+    "t_gd5_s": 115.81,
+    "film_glow_share": 0.01
+   },
+   {
+    "runs": 5,
+    "film_nm": 3.2,
+    "backlight": 0.807,
+    "raman_round_trip": 0.837,
+    "t_gd5_s": 118.29,
+    "film_glow_share": 0.0124
+   },
+   {
+    "runs": 6,
+    "film_nm": 3.84,
+    "backlight": 0.774,
+    "raman_round_trip": 0.808,
+    "t_gd5_s": 120.7,
+    "film_glow_share": 0.0146
+   },
+   {
+    "runs": 7,
+    "film_nm": 4.48,
+    "backlight": 0.743,
+    "raman_round_trip": 0.781,
+    "t_gd5_s": 123.13,
+    "film_glow_share": 0.0168
+   },
+   {
+    "runs": 8,
+    "film_nm": 5.12,
+    "backlight": 0.713,
+    "raman_round_trip": 0.754,
+    "t_gd5_s": 125.59,
+    "film_glow_share": 0.019
+   },
+   {
+    "runs": 9,
+    "film_nm": 5.76,
+    "backlight": 0.685,
+    "raman_round_trip": 0.729,
+    "t_gd5_s": 128.18,
+    "film_glow_share": 0.021
+   },
+   {
+    "runs": 10,
+    "film_nm": 6.4,
+    "backlight": 0.658,
+    "raman_round_trip": 0.705,
+    "t_gd5_s": 130.7,
+    "film_glow_share": 0.023
+   },
+   {
+    "runs": 11,
+    "film_nm": 7.04,
+    "backlight": 0.632,
+    "raman_round_trip": 0.682,
+    "t_gd5_s": 133.24,
+    "film_glow_share": 0.025
+   },
+   {
+    "runs": 12,
+    "film_nm": 7.68,
+    "backlight": 0.608,
+    "raman_round_trip": 0.659,
+    "t_gd5_s": 135.8,
+    "film_glow_share": 0.0269
+   },
+   {
+    "runs": 13,
+    "film_nm": 8.32,
+    "backlight": 0.585,
+    "raman_round_trip": 0.638,
+    "t_gd5_s": 138.49,
+    "film_glow_share": 0.0287
+   },
+   {
+    "runs": 14,
+    "film_nm": 8.96,
+    "backlight": 0.563,
+    "raman_round_trip": 0.618,
+    "t_gd5_s": 141.11,
+    "film_glow_share": 0.0305
+   },
+   {
+    "runs": 15,
+    "film_nm": 9.6,
+    "backlight": 0.542,
+    "raman_round_trip": 0.598,
+    "t_gd5_s": 143.74,
+    "film_glow_share": 0.0323
+   },
+   {
+    "runs": 16,
+    "film_nm": 10.24,
+    "backlight": 0.522,
+    "raman_round_trip": 0.579,
+    "t_gd5_s": 146.52,
+    "film_glow_share": 0.0339
+   },
+   {
+    "runs": 17,
+    "film_nm": 10.88,
+    "backlight": 0.503,
+    "raman_round_trip": 0.561,
+    "t_gd5_s": 149.2,
+    "film_glow_share": 0.0356
+   }
+  ],
+  "soot-like|mid": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 2.02,
+    "backlight": 0.873,
+    "raman_round_trip": 0.893,
+    "t_gd5_s": 113.81,
+    "film_glow_share": 0.008
+   },
+   {
+    "runs": 2,
+    "film_nm": 4.04,
+    "backlight": 0.764,
+    "raman_round_trip": 0.799,
+    "t_gd5_s": 121.43,
+    "film_glow_share": 0.0153
+   },
+   {
+    "runs": 3,
+    "film_nm": 6.06,
+    "backlight": 0.672,
+    "raman_round_trip": 0.718,
+    "t_gd5_s": 129.31,
+    "film_glow_share": 0.022
+   },
+   {
+    "runs": 4,
+    "film_nm": 8.08,
+    "backlight": 0.593,
+    "raman_round_trip": 0.646,
+    "t_gd5_s": 137.45,
+    "film_glow_share": 0.028
+   },
+   {
+    "runs": 5,
+    "film_nm": 10.1,
+    "backlight": 0.526,
+    "raman_round_trip": 0.583,
+    "t_gd5_s": 145.84,
+    "film_glow_share": 0.0336
+   }
+  ],
+  "soot-like|high": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 6.39,
+    "backlight": 0.658,
+    "raman_round_trip": 0.705,
+    "t_gd5_s": 130.66,
+    "film_glow_share": 0.023
+   }
+  ],
+  "graphite-like|low": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 0.64,
+    "backlight": 0.907,
+    "raman_round_trip": 0.922,
+    "t_gd5_s": 111.68,
+    "film_glow_share": 0.0058
+   },
+   {
+    "runs": 2,
+    "film_nm": 1.28,
+    "backlight": 0.824,
+    "raman_round_trip": 0.852,
+    "t_gd5_s": 117.03,
+    "film_glow_share": 0.0112
+   },
+   {
+    "runs": 3,
+    "film_nm": 1.92,
+    "backlight": 0.751,
+    "raman_round_trip": 0.788,
+    "t_gd5_s": 122.53,
+    "film_glow_share": 0.0163
+   },
+   {
+    "runs": 4,
+    "film_nm": 2.56,
+    "backlight": 0.685,
+    "raman_round_trip": 0.729,
+    "t_gd5_s": 128.18,
+    "film_glow_share": 0.021
+   },
+   {
+    "runs": 5,
+    "film_nm": 3.2,
+    "backlight": 0.626,
+    "raman_round_trip": 0.676,
+    "t_gd5_s": 133.86,
+    "film_glow_share": 0.0255
+   },
+   {
+    "runs": 6,
+    "film_nm": 3.84,
+    "backlight": 0.573,
+    "raman_round_trip": 0.627,
+    "t_gd5_s": 139.78,
+    "film_glow_share": 0.0297
+   },
+   {
+    "runs": 7,
+    "film_nm": 4.48,
+    "backlight": 0.525,
+    "raman_round_trip": 0.583,
+    "t_gd5_s": 145.85,
+    "film_glow_share": 0.0336
+   }
+  ],
+  "graphite-like|mid": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   },
+   {
+    "runs": 1,
+    "film_nm": 2.02,
+    "backlight": 0.74,
+    "raman_round_trip": 0.778,
+    "t_gd5_s": 123.36,
+    "film_glow_share": 0.017
+   },
+   {
+    "runs": 2,
+    "film_nm": 4.04,
+    "backlight": 0.557,
+    "raman_round_trip": 0.613,
+    "t_gd5_s": 141.67,
+    "film_glow_share": 0.0309
+   }
+  ],
+  "graphite-like|high": [
+   {
+    "runs": 0,
+    "film_nm": 0.0,
+    "backlight": 1.0,
+    "raman_round_trip": 1.0,
+    "t_gd5_s": 106.56,
+    "film_glow_share": 0.0
+   }
+  ]
+ },
+ "atline": {
+  "low": {
+   "t_gd5_s": 3.501,
+   "t_pos_s": 20.248,
+   "side_scan_min": 3.33,
+   "P_mW": 10.0,
+   "G_signal_e_s": 1592
+  },
+  "mid": {
+   "t_gd5_s": 0.272,
+   "t_pos_s": 1.158,
+   "side_scan_min": 1.25,
+   "P_mW": 10.0,
+   "G_signal_e_s": 10611
+  },
+  "high": {
+   "t_gd5_s": 0.035,
+   "t_pos_s": 0.122,
+   "side_scan_min": 1.25,
+   "P_mW": 10.0,
+   "G_signal_e_s": 79579
+  }
+ },
+ "heating": {
+  "low": {
+   "P_forest_mW": 10.6,
+   "mean_rise_K": 20.0,
+   "peak_rise_K": 24.1
+  },
+  "mid": {
+   "P_forest_mW": 26.9,
+   "mean_rise_K": 20.0,
+   "peak_rise_K": 24.2
+  },
+  "high": {
+   "P_forest_mW": 37.0,
+   "mean_rise_K": 9.0,
+   "peak_rise_K": 11.0
+  }
+ },
+ "notes": [
+  "glow_to_G: the forest's glow inside the G band's matched width over the G signal",
+  "t_gd5_s: time for G/D to +-5 % (1 sigma); t_pos_s: G center to +-0.25 cm-1; t_pos_0p1_s: to +-0.1 cm-1",
+  "cases: low = low Raman yield, low forest conductivity, low fiber coupling, high window background; high = the opposite"
+ ]
+}

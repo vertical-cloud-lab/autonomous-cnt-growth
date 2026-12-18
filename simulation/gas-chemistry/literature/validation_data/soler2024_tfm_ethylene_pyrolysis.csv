@@ -1,0 +1,40 @@
+# soler2024_tfm_ethylene_pyrolysis.csv: outlet gas composition from pyrolysis of 3% (30,000 ppm) ethylene in Ar at 1 atm in
+#   the Zaragoza quartz flow reactor, no NH3 (the 0% NH3 panel of the thesis figure).
+# Source: M. Soler Vallés, "Formación de hollín e hidrocarburos aromáticos policíclicos (PAH) durante la pirólisis de etileno en
+#   mezclas con amoniaco", master's thesis (TFM), Universidad de Zaragoza, 2024 (directors F. Viteri Moya, M. U. Alzueta Anía).
+#   Zaguan record 152319, file TAZ-TFM-2024-1500.pdf, license CC BY-NC-SA 3.0 (record metadata). No DOI. Read 2026-12-11.
+#   Same experiments and reactor as Viteri et al. 2025, Proc. Combust. Inst. 41, 105900, doi:10.1016/j.proci.2025.105900
+#   (the student is a co-author); that paper's figure was not digitized, so the published numbers may differ.
+# Conditions: Table 3.1 (printed p. 9): C2H4 30,000 ppm, NH3 0, pyrolysis (no O2), atmospheric pressure; 1,000, 1,100 and
+#   1,200 C with residence times 3.27, 3.03 and 2.83 s. Reactor (from Viteri et al. 2025, p. 2, not restated in the thesis):
+#   quartz tube 45 mm ID x 800 mm with a 160 mm reaction zone, 1,000 mL(STP)/min total, tr(s) = 4168/T(K), balance Ar.
+#   Gases by GC and micro-GC after a soot filter and an XAD-2 resin trap (p. 6). Benzene and PAHs are in other figures, not here.
+# How read: Figure 4.4, panel "0%NH3" (top left), PDF p. 18 (printed p. 14). The chart is vector graphics, so marker positions
+#   were taken from the PDF drawing commands (PyMuPDF get_drawings): marker center = mid-height of each 3-pt square; series
+#   identified by fill color against the legend swatches (black C2H4, red C2H2, blue H2, magenta CH4). y axis calibrated on
+#   the centers of the tick labels "0" (y = 428.75 pt) and "100000" (y = 318.45 pt), 1,103 ppm per pt. Check: the inlet
+#   C2H4 marker reads 29,692 ppm against 30,000 nominal (1% low); inlet H2, C2H2 and CH4 markers read within 400 ppm of 0.
+# Reading uncertainty: +-500 ppm (axis calibration and marker size), plus the authors' analytical uncertainty (not stated
+#   in the thesis; Viteri et al. 2016 give +-5% for their GC calibration).
+# FLAG (H2): the H2 values (81,000-108,000 ppm) exceed the stoichiometric maximum of 60,000 ppm from 30,000 ppm C2H4, and the
+#   H in the measured hydrocarbons at 1,000 C already accounts for about 56,000 ppm of the 120,000 ppm H atoms fed. The H2
+#   numbers are therefore not usable for validation as plotted (calibration or reporting problem; our check, not the author's).
+# Carbon in the measured gases at 1,000 C is about 32% of the carbon fed; the rest went to soot, PAH and benzene (the thesis
+#   and Viteri et al. 2025 report "nearly 100%" C2H4 conversion and substantial soot).
+T_C,residence_time_s,species,ppm,reading_unc_ppm,flag,notes
+inlet,,C2H4,29692,500,,nominal 30000
+inlet,,H2,0,500,,
+inlet,,C2H2,0,500,,marker reads -320 ppm (below the axis zero by a fraction of the marker size)
+inlet,,CH4,0,500,,
+1000,3.27,C2H4,1859,500,,94% conversion
+1000,3.27,C2H2,2267,500,,
+1000,3.27,CH4,11061,500,,
+1000,3.27,H2,81142,500,mass balance fails,see header FLAG
+1100,3.03,C2H4,589,500,,
+1100,3.03,C2H2,2946,500,,
+1100,3.03,CH4,4306,500,,
+1100,3.03,H2,100453,500,mass balance fails,see header FLAG
+1200,2.83,C2H4,408,500,,
+1200,2.83,C2H2,2584,500,,
+1200,2.83,CH4,1949,500,,
+1200,2.83,H2,107888,500,mass balance fails,see header FLAG

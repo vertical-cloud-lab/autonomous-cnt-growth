@@ -1,0 +1,41 @@
+# Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res. 46, 3547-3557, doi:10.1021/ie061207p. Figure 1, "Comparison
+# of model predictions (lines) with experimental mole fraction profiles (symbols) of major species during ethylene
+# pyrolysis in a flow reactor at 900 C and 8 kPa". Only the experimental SYMBOLS were digitized (not the model lines).
+# Read through BYU's network (2026-12-11) from the inline figure on the HTML article page at 100% zoom ("View Large"
+# hit a captcha); screenshots kept on the runner only.
+# Conditions (Section 2.1): vertical flow reactor, 900 C, no inert diluent (8 kPa is the ethylene partial pressure),
+# 4-cm-long isothermal zone at the center of a 44 cm reactor holding a cordierite honeycomb (400 channels per
+# square inch). Time = "effective residence time" in the isothermal zone, defined in the authors' earlier paper
+# (ref. 37 of the article, the experimental database). On-line and off-line GC. Stated measurement uncertainty:
+# +/-9% for gases, +/-28% for major condensing products, +/-32% for minor condensing products (PAHs).
+# Model inputs (Table 1): ethylene >99.4% purity, computed with 0.994 C2H4, 0.002 CH4, 0.004 C2H6 (mole fraction);
+# the text says pure feeds "always led to incorrect predictions" because trace impurities initiate the reactions.
+# Axis calibration: log y, frame 1e0 at px 349.5 to 1e-3 at px 989.5 (213.33 px per decade; the 1e-1 gridline
+# found at 563.5 vs 562.8 predicted); x from tick marks, 0 to 1 s over px 522.5 to 911.5 (389 px per s).
+# Marker centers = bounding-box centers from color masks and class maps; triangles use the bbox center.
+# reading_rel_uncertainty = reading only (1 px = 1.1% in mole fraction); add the paper's measurement uncertainty.
+time_s,species,mole_fraction,reading_rel_uncertainty,marker,notes
+0.235,C2H4,0.819,0.04,open triangle,
+0.476,C2H4,0.704,0.04,open triangle,
+0.712,C2H4,0.636,0.04,open triangle,
+0.952,C2H4,0.558,0.04,open triangle,
+0.235,H2,0.112,0.04,filled navy diamond,
+0.474,H2,0.176,0.04,filled navy diamond,
+0.712,H2,0.229,0.04,filled navy diamond,
+0.952,H2,0.272,0.04,filled navy diamond,
+0.235,C2H2,0.0235,0.1,filled black triangle,"lower half hidden by the 1,3-C4H6 circle; center from the apex plus a 14 px marker height"
+0.476,C2H2,0.0416,0.04,filled black triangle,
+0.712,C2H2,0.0456,0.04,filled black triangle,
+0.952,C2H2,0.0514,0.04,filled black triangle,
+0.234,CH4,0.0168,0.04,filled pink square,
+0.474,CH4,0.0336,0.04,filled pink square,
+0.712,CH4,0.0469,0.08,filled pink square,lower part hidden by the C2H2 triangle; center from the top edge plus half a marker
+0.952,CH4,0.0595,0.05,filled pink square,
+0.234,"1,3-C4H6",0.0226,0.04,filled green circle,
+0.473,"1,3-C4H6",0.0243,0.04,filled green circle,
+0.710,"1,3-C4H6",0.0203,0.04,filled green circle,
+0.949,"1,3-C4H6",0.0177,0.04,filled green circle,
+0.237,C6H6,0.00268,0.05,open brown diamond,
+0.476,C6H6,0.0062,0.05,open brown diamond,
+0.712,C6H6,0.0123,0.05,open brown diamond,
+0.951,C6H6,0.0211,0.05,open brown diamond,

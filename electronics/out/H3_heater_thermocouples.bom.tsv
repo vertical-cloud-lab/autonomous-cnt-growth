@@ -1,0 +1,36 @@
+Id	Description	Qty	Unit	Designators
+1	Connector, CB1 CB37, EL (cb37): LabJack CB37 terminal board on G81's DB37, 4 pins	1		CB1
+2	Connector, G11 102746-01, G11: HeatWave 1 in. button heater, 2 pins	1		G11
+3	Connector, G11a 101689-01, G11a: heater thermocouple, type K, 2 pins	1		G11a
+4	Connector, G12 100800, G12: stage flange, 2 type K pairs + 2 power pins, 6 pins	1		G12
+5	Connector, G12a 100970, G12a: PEEK connector, T-1 (TC) and T-3 (power) contacts, 6 pins	1		G12a
+6	Connector, G12g 100840, G12g: Accu-Glass air-side cable, 2 TC pairs + 2 power, 96 in, 6 pins	1		G12g
+7	Connector, G3.1 TC probe, type K (G3, part not chosen), G3: furnace monitor thermocouple (IO-20), 1 pins	1		G3_1
+8	Connector, G3.2 TC probe, type K (G3, part not chosen), G3: stage limit thermocouple, 2 pins	1		G3_2
+9	Connector, G3.3 TC probe, type K (G3, part not chosen), G3: gas thermocouple (spare channel), 1 pins	1		G3_3
+10	Connector, G81 T7, G81: LabJack T7 (growth DAQ) with CB37, 5 pins	1		G81
+11	Connector, G84 Z20-10-U, G84: stage-heater DC supply 20 V 10 A, 7 pins	1		G84
+12	Connector, K3 CWBS12-33-30C03, G85: heater safety contactor K3, 2 pins	1		K3
+13	Connector, K4 CWBS12-33-30C03, G85: heater safety contactor K4, 2 pins	1		K4
+14	Connector, SF8 KQIN-18U-12, SF8: furnace limit thermocouple, 1 pins	1		SF8
+15	Connector, TC P1-04THM, E808: 4 thermocouple inputs, 8 pins	1		TC
+16	Connector, TJ1 SMPW-K-F, EL (tc_conn_f): mini type K jack, extension to the 100840 TC, 2 pins	1		TJ1
+17	Connector, TJ2 SMPW-K-F, EL (tc_conn_f): mini type K jack, extension to the 100840 TC, 2 pins	1		TJ2
+18	Connector, TJ3 OSTW-K-F, not sourced (standard type K jack): standard-size type K jac, 2 pins	1		TJ3
+19	Connector, TJ4 SMPW-K-F, EL (tc_conn_f): mini type K jack for G3.1, 2 pins	1		TJ4
+20	Connector, TJ5 SMPW-K-F, EL (tc_conn_f): mini type K jack for G3.3, 2 pins	1		TJ5
+21	Connector, TL1 E5CC-QX2ASM-800, G83: stage-heater limit controller, 2 pins	1		TL1
+22	Connector, TL2 E5CC-QX2ASM-800, G83: furnace limit controller, 2 pins	1		TL2
+23	Wire, 12 AWG, GY	1	m	W_B_G84-G12g_12_1
+24	Wire, 12; 32, GY	14.4	m	W_G12g_2
+25	Wire, 16 AWG, GY	0.3	m	W_B_G12a-G11_16_3
+26	Wire, 18 AWG, OG	0.15	m	W_B_K3-K4_18_19
+27	Wire, 20 AWG, BU	0.09	m	W_B_TC-TC_20_11
+28	Wire, 20 AWG, RD	12.5	m	W_H3-TCX1_6, W_H3-TCX2_7, W_H3-TCX3_8, W_H3-TCX4_9, W_H3-TCX5_10
+29	Wire, 20 AWG, YE	12.5	m	W_H3-TCX1_6, W_H3-TCX2_7, W_H3-TCX3_8, W_H3-TCX4_9, W_H3-TCX5_10
+30	Wire, 22 AWG, GN	1	m	W_H3-G84ILC_18
+31	Wire, 22 AWG, RD	1	m	W_H3-G84ILC_18
+32	Wire, 24 AWG, BK	1	m	W_H3-G84MON_17
+33	Wire, 24 AWG, GY	5	m	W_B_G11a-G12a_24_4, W_B_G3_2-G12a_24_5, W_H3-G84MON_17
+34	Wire, 24 AWG, WH	1	m	W_H3-G84MON_17
+35	Wire, factory, GY	0	m	W_B_CB1-G81_factory_20, W_B_G12g-TJ1_factory_15, W_B_G12g-TJ2_factory_16, W_B_G3_1-TJ4_factory_13, W_B_G3_3-TJ5_factory_14, W_B_SF8-TJ3_factory_12

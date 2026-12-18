@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/run8/simulation/md/bench/screen_ffields.py", line 263, in <module>
+    main()
+  File "/home/runner/work/run8/simulation/md/bench/screen_ffields.py", line 178, in main
+    r = E(at, relax="pos", fixed_ids=[len(at)] if site == "tet" else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/run8/simulation/md/bench/screen_ffields.py", line 92, in E
+    return run(at, ff, els, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/run8/simulation/md/bench/lmp_reax.py", line 91, in run
+    lmp.command(f"minimize 0.0 1.0e-6 {steps} {10 * steps}")
+  File "/home/runner/venv-md/lib/python3.12/site-packages/lammps/core.py", line 833, in command
+    with ExceptionCheck(self):
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/venv-md/lib/python3.12/site-packages/lammps/core.py", line 59, in __exit__
+    raise self.lmp._lammps_exception
+Exception: ERROR on proc 0: Not enough space for bonds! total=141951 allocated=131802
+ (src/src/REAXFF/reaxff_reset_tools.cpp:88)

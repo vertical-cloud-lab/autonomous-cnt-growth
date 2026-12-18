@@ -1,0 +1,83 @@
+{
+ "shuttle": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "218 failing pairs; worst gripper against mech:atline arm, 0 mm at t = 239.8 s (Custom at-line indenter, shuttle at the load position: place)",
+  "seconds": 1138,
+  "commit": "18834c1"
+ },
+ "standoff": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "28 failing pairs; worst UR12e forearm against encl front w, -48 mm at t = 210.8 s (Transport pod on the deck: pick)",
+  "seconds": 610,
+  "commit": "a026529"
+ },
+ "hub": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "112 failing pairs; worst UR12e wrist3 against growth enclosure, -54 mm at t = 140.7 s (Transport pod on the deck: place)",
+  "seconds": 426,
+  "commit": "9680a4b"
+ },
+ "pod_lid": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "114 failing pairs; worst camera against self:transport pod, 0 mm at t = 159.3 s (Transport pod on the deck: place)",
+  "seconds": 746,
+  "commit": "bcf0dc7"
+ },
+ "dock": {
+  "result": "FAIL",
+  "fails": [
+   "exact check"
+  ],
+  "found": "83 failing pairs; worst mir250 base against charger, 0 mm at t = 452.6 s (S4: drive to the MiR Charge 48V (docking onto the contacts; MiR: up to 44 s))",
+  "seconds": 542,
+  "commit": "b208ba9"
+ },
+ "grip": {
+  "result": "FAIL",
+  "fails": [
+   "MuJoCo"
+  ],
+  "found": "with 2 N per finger the carrier slipped 1.2 mm in the fingers and came to rest 0 mm from its planned pose (limits 0.5 mm and 1 mm)",
+  "seconds": 864,
+  "commit": "b208ba9"
+ },
+ "keepout": {
+  "result": "FAIL",
+  "fails": [
+   "charging spot"
+  ],
+  "found": "charging lane blocked by planted_cart",
+  "seconds": 135,
+  "commit": "b208ba9"
+ },
+ "pads": {
+  "result": "FAIL",
+  "fails": [
+   "charging spot"
+  ],
+  "found": "a pad hangs 4.6 mm off its contact strip at the docked pose (7.6 mm at MiR's worst docking error)",
+  "seconds": 117,
+  "commit": "a2e9768"
+ },
+ "centered": {
+  "result": "FAIL",
+  "fails": [
+   "charging spot"
+  ],
+  "found": "a pad hangs 182.5 mm off its contact strip at the docked pose (185.5 mm at MiR's worst docking error)",
+  "seconds": 145,
+  "commit": "a2e9768"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "script": "vib_convergence.py",
+ "floor": "A: upper floor, VC-A envelope",
+ "zeta": 0.005,
+ "rows": [
+  {
+   "case": "as designed",
+   "n_modes": 40,
+   "f_top_mode_hz": 122.42599416881012,
+   "grid": 3000,
+   "image_z_um": 20.52274861762097,
+   "image_x_um": 15.209884781616477,
+   "top_port_z_mm_s2": 153.96704346000504,
+   "max_change_vs_120_modes_pct": 0.005796332688334793
+  },
+  {
+   "case": "as designed",
+   "n_modes": 60,
+   "f_top_mode_hz": 185.8632680524731,
+   "grid": 3000,
+   "image_z_um": 20.52272073536292,
+   "image_x_um": 15.209884848620396,
+   "top_port_z_mm_s2": 153.97400975970683,
+   "max_change_vs_120_modes_pct": 0.0012720554434464404
+  },
+  {
+   "case": "as designed",
+   "n_modes": 80,
+   "f_top_mode_hz": 244.61636042213536,
+   "grid": 3000,
+   "image_z_um": 20.522719163653402,
+   "image_x_um": 15.209884825378603,
+   "top_port_z_mm_s2": 153.97593809543812,
+   "max_change_vs_120_modes_pct": 1.9693954134147873e-05
+  },
+  {
+   "case": "as designed",
+   "n_modes": 80,
+   "f_top_mode_hz": 244.61636042213536,
+   "grid": 12000,
+   "image_z_um": 20.52272875244804,
+   "image_x_um": 15.209438828369802,
+   "top_port_z_mm_s2": 153.98277608316795,
+   "max_change_vs_120_modes_pct": 0.004421250824471201
+  },
+  {
+   "case": "as designed",
+   "n_modes": 120,
+   "f_top_mode_hz": 346.44657088855433,
+   "grid": 3000,
+   "image_z_um": 20.5227197836825,
+   "image_x_um": 15.209884853214946,
+   "top_port_z_mm_s2": 153.97596841939472,
+   "max_change_vs_120_modes_pct": 0.0
+  },
+  {
+   "case": "recommended",
+   "n_modes": 40,
+   "f_top_mode_hz": 134.47811121841636,
+   "grid": 3000,
+   "image_z_um": 5.687543674968638,
+   "image_x_um": 3.7395762196848787,
+   "top_port_z_mm_s2": 147.0121573397111,
+   "max_change_vs_120_modes_pct": 0.004276871046471342
+  },
+  {
+   "case": "recommended",
+   "n_modes": 60,
+   "f_top_mode_hz": 199.04388878926778,
+   "grid": 3000,
+   "image_z_um": 5.6875730386592505,
+   "image_x_um": 3.7395523400988084,
+   "top_port_z_mm_s2": 147.01592397970433,
+   "max_change_vs_120_modes_pct": 0.0017148523896226564
+  },
+  {
+   "case": "recommended",
+   "n_modes": 80,
+   "f_top_mode_hz": 255.1681823643087,
+   "grid": 3000,
+   "image_z_um": 5.687576753856563,
+   "image_x_um": 3.7395562271379497,
+   "top_port_z_mm_s2": 147.01824514718177,
+   "max_change_vs_120_modes_pct": 0.00013602500138487628
+  },
+  {
+   "case": "recommended",
+   "n_modes": 80,
+   "f_top_mode_hz": 255.1681823643087,
+   "grid": 12000,
+   "image_z_um": 5.687695141572172,
+   "image_x_um": 3.739704452807002,
+   "top_port_z_mm_s2": 147.7472712778877,
+   "max_change_vs_120_modes_pct": 0.49573789752999087
+  },
+  {
+   "case": "recommended",
+   "n_modes": 120,
+   "f_top_mode_hz": 342.5788296424572,
+   "grid": 3000,
+   "image_z_um": 5.687578211077686,
+   "image_x_um": 3.739551849839408,
+   "top_port_z_mm_s2": 147.0184451290238,
+   "max_change_vs_120_modes_pct": 0.0
+  }
+ ],
+ "run_s": 24.3
+}

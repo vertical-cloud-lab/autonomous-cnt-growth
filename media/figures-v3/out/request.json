@@ -1,0 +1,99 @@
+{
+ "title": "The science-case request is $0.74M to $1.07M, below NSF's $1.4M line",
+ "tag": "REAL, bom/cost.md (2026-12-10), placeholder personnel rates",
+ "size": "full",
+ "name": "request",
+ "replaces": "PR 65 charts.py `request`",
+ "scene": "14, 17",
+ "sources": [
+  {
+   "commit": "604c598",
+   "path": "bom/bom.csv",
+   "what": "baseline lines and the option lines C20, C22, M90"
+  },
+  {
+   "commit": "604c598",
+   "path": "bom/budget.yaml",
+   "what": "scenarios, personnel (placeholder rates), other direct, indirect 51.5 %, nsf_27_500"
+  },
+  {
+   "commit": "604c598",
+   "path": "bom/cost.md",
+   "what": "section 4 table, checked against the recomputation"
+  },
+  {
+   "commit": "604c598",
+   "path": "proposal/solicitation.md",
+   "what": "item 3: over $1.4 million, regional or national impact and external-user plans (NSF 27-500 V.A.b); range $100,000 to $4 million (V.A.c)"
+  }
+ ],
+ "numbers": {
+  "request_usd": {
+   "Baseline": [
+    723097,
+    1029612
+   ],
+   "Science case": [
+    735097,
+    1074612
+   ],
+   "Science case + in-situ Raman": [
+    750097,
+    1109612
+   ],
+   "Commercial indenter route": [
+    935097,
+    1564612
+   ]
+  },
+  "parts_usd": {
+   "Baseline": [
+    246472,
+    367625
+   ],
+   "Science case": [
+    258472,
+    412625
+   ],
+   "Science case + in-situ Raman": [
+    273472,
+    447625
+   ],
+   "Commercial indenter route": [
+    458472,
+    902625
+   ]
+  },
+  "impact_line_usd": 1400000,
+  "nsf_range_usd": [
+   100000,
+   4000000
+  ],
+  "inputs": {
+   "personnel": [
+    330000.0,
+    450000.0
+   ],
+   "tuition": [
+    60000.0,
+    82500.0
+   ],
+   "other_direct": [
+    5000,
+    15000
+   ],
+   "indirect": [
+    141625.0,
+    196987.5
+   ],
+   "rate": 0.515
+  }
+ },
+ "notes": "The $1.4M line is not NSF's limit (NSF 27-500 allows $0.1M to $4M); above it the proposal must also address regional or national impact and external access, and reviewers judge it. All four options are inside the $0.1M to $4M range. Personnel rates are placeholders, not BYU's; parts are taken as exempt from indirect costs. Data: data/request.csv.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "7f201e5",
+ "checks": "pass"
+}

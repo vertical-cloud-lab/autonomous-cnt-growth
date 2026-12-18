@@ -1,0 +1,24 @@
+Bootstrap: docker
+From: opencfd/openfoam-dev:2412
+
+# Apptainer image for ORC (Docker is not available on its nodes). It mirrors docker/Dockerfile: OpenFOAM v2412, preCICE
+# 3.5.0, the OpenFOAM adapter 1.4.0, CalculiX 2.20 with the preCICE adapter, and OpenBLAS.
+#   apptainer build cht.sif cht.def          (on a login or build node; about 10 minutes)
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -qq
+    apt-get install -y -qq wget pkg-config python3 python3-numpy calculix-ccx libopenblas0-pthread > /dev/null
+    cd /tmp
+    wget -q https://github.com/precice/precice/releases/download/v3.5.0/libprecice3_3.5.0_noble.deb
+    wget -q https://github.com/precice/calculix-adapter/releases/download/v2.20.2/calculix-precice3_2.20.2-1_amd64_noble.deb
+    apt-get install -y -qq ./libprecice3_3.5.0_noble.deb ./calculix-precice3_2.20.2-1_amd64_noble.deb > /dev/null
+    rm -f ./*.deb
+    wget -q https://github.com/precice/openfoam-adapter/releases/download/v1.4.0/openfoam-adapter-1.4.0-OpenFOAMv1812-v2606-newer.tar.gz
+    mkdir -p /opt/of-adapter && tar xzf openfoam-adapter-*.tar.gz -C /opt/of-adapter --strip-components=1
+    bash -c 'source /usr/lib/openfoam/openfoam2412/etc/bashrc && cd /opt/of-adapter && export FOAM_USER_LIBBIN=$FOAM_SITE_LIBBIN && mkdir -p $FOAM_USER_LIBBIN && ./Allwmake > /opt/of-adapter/build.log 2>&1'
+    rm -rf /var/lib/apt/lists/*
+    mkdir -p /case /w    # bind points: cht/case.py mounts each case at /case
+
+%test
+    bash -c 'source /usr/lib/openfoam/openfoam2412/etc/bashrc && ls $FOAM_SITE_LIBBIN/libpreciceAdapterFunctionObject.so && which ccx_preCICE'

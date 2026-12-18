@@ -1,0 +1,358 @@
+{
+ "note": "CPU seconds of one decision by arm and data size (twin/decision_cost.py); one thread, the portable pin; each arm in its own process.",
+ "history": {
+  "arm": "proposed+sobol",
+  "seed": 0,
+  "years": 10.0,
+  "n_results": 55139,
+  "n_decisions": 51579,
+  "ready_day": 90.83
+ },
+ "env": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "pin": "portable"
+ },
+ "code": {
+  "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+  "code_tree": "bb6fc0a8bff4a1f2",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "windows": {
+  "Noneh/16": {
+   "decisions": 51579,
+   "asks": 51579,
+   "why": {}
+  },
+  "24h/16": {
+   "decisions": 6314,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 401,
+    "context changed": 4290,
+    "plan used up": 1622
+   }
+  },
+  "24h/32": {
+   "decisions": 5635,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 1511,
+    "context changed": 4123
+   }
+  },
+  "12h/16": {
+   "decisions": 7843,
+   "asks": 51579,
+   "why": {
+    "first": 1,
+    "window closed": 3978,
+    "context changed": 3864
+   }
+  }
+ },
+ "arms": {
+  "sparse_qnipv-w24": {
+   "arm": "sparse_qnipv",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 3.779,
+     "steady_cpu_s": 3.272,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 3.72,
+     "steady_cpu_s": 3.523,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 4.921,
+     "steady_cpu_s": 4.484,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 9.061,
+     "steady_cpu_s": 7.938,
+     "maxrss_mb": 2336.6
+    },
+    {
+     "k": 30000,
+     "stripes": 87123,
+     "refit_cpu_s": 20.815,
+     "steady_cpu_s": 17.436,
+     "maxrss_mb": 2486.4
+    }
+   ],
+   "window_h": 24.0,
+   "plan_runs": 16,
+   "decisions_a_year": {
+    "decisions": 6314,
+    "asks": 51579,
+    "why": {
+     "first": 1,
+     "window closed": 401,
+     "context changed": 4290,
+     "plan used up": 1622
+    }
+   },
+   "wall_s": 89.0,
+   "code": {
+    "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+    "code_tree": "bb6fc0a8bff4a1f2",
+    "dirty": false,
+    "dirty_files": []
+   }
+  },
+  "sparse_ucb-w24": {
+   "arm": "sparse_ucb",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 3.69,
+     "steady_cpu_s": 3.138,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 3.63,
+     "steady_cpu_s": 3.431,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 4.883,
+     "steady_cpu_s": 4.401,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 9.289,
+     "steady_cpu_s": 7.967,
+     "maxrss_mb": 2339.8
+    },
+    {
+     "k": 30000,
+     "stripes": 87123,
+     "refit_cpu_s": 28.12,
+     "steady_cpu_s": 25.151,
+     "maxrss_mb": 2490.1
+    }
+   ],
+   "window_h": 24.0,
+   "plan_runs": 16,
+   "decisions_a_year": {
+    "decisions": 6314,
+    "asks": 51579,
+    "why": {
+     "first": 1,
+     "window closed": 401,
+     "context changed": 4290,
+     "plan used up": 1622
+    }
+   },
+   "wall_s": 106.0,
+   "code": {
+    "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+    "code_tree": "bb6fc0a8bff4a1f2",
+    "dirty": false,
+    "dirty_files": []
+   }
+  },
+  "sparse_hybrid-w24": {
+   "arm": "sparse_hybrid",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 3.853,
+     "steady_cpu_s": 3.251,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 3.781,
+     "steady_cpu_s": 3.537,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 4.949,
+     "steady_cpu_s": 4.467,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 9.171,
+     "steady_cpu_s": 7.88,
+     "maxrss_mb": 2340.6
+    },
+    {
+     "k": 30000,
+     "stripes": 87123,
+     "refit_cpu_s": 25.814,
+     "steady_cpu_s": 28.454,
+     "maxrss_mb": 2491.1
+    }
+   ],
+   "window_h": 24.0,
+   "plan_runs": 16,
+   "decisions_a_year": {
+    "decisions": 6314,
+    "asks": 51579,
+    "why": {
+     "first": 1,
+     "window closed": 401,
+     "context changed": 4290,
+     "plan used up": 1622
+    }
+   },
+   "wall_s": 108.0,
+   "code": {
+    "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+    "code_tree": "bb6fc0a8bff4a1f2",
+    "dirty": false,
+    "dirty_files": []
+   }
+  },
+  "qnipv-w24": {
+   "arm": "qnipv",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 21.626,
+     "steady_cpu_s": 10.358,
+     "maxrss_mb": 2255.5
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 42.908,
+     "steady_cpu_s": 12.753,
+     "maxrss_mb": 3163.0
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 26.48,
+     "steady_cpu_s": 12.653,
+     "maxrss_mb": 4009.2
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 26.946,
+     "steady_cpu_s": 12.83,
+     "maxrss_mb": 4009.2
+    },
+    {
+     "k": 30000,
+     "stripes": 87123,
+     "refit_cpu_s": 29.636,
+     "steady_cpu_s": 13.704,
+     "maxrss_mb": 4009.2
+    }
+   ],
+   "window_h": 24.0,
+   "plan_runs": 16,
+   "decisions_a_year": {
+    "decisions": 6314,
+    "asks": 51579,
+    "why": {
+     "first": 1,
+     "window closed": 401,
+     "context changed": 4290,
+     "plan used up": 1622
+    }
+   },
+   "wall_s": 221.0,
+   "code": {
+    "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+    "code_tree": "bb6fc0a8bff4a1f2",
+    "dirty": false,
+    "dirty_files": []
+   }
+  },
+  "ucb-w24": {
+   "arm": "ucb",
+   "seed": 0,
+   "sizes": [
+    {
+     "k": 300,
+     "stripes": 858,
+     "refit_cpu_s": 23.975,
+     "steady_cpu_s": 8.601,
+     "maxrss_mb": 2260.2
+    },
+    {
+     "k": 1000,
+     "stripes": 2895,
+     "refit_cpu_s": 31.922,
+     "steady_cpu_s": 16.472,
+     "maxrss_mb": 3221.6
+    },
+    {
+     "k": 3000,
+     "stripes": 8676,
+     "refit_cpu_s": 33.658,
+     "steady_cpu_s": 17.911,
+     "maxrss_mb": 4348.1
+    },
+    {
+     "k": 10000,
+     "stripes": 28989,
+     "refit_cpu_s": 36.969,
+     "steady_cpu_s": 23.553,
+     "maxrss_mb": 4348.1
+    },
+    {
+     "k": 30000,
+     "stripes": 87123,
+     "refit_cpu_s": 55.585,
+     "steady_cpu_s": 39.027,
+     "maxrss_mb": 4348.1
+    }
+   ],
+   "window_h": 24.0,
+   "plan_runs": 16,
+   "decisions_a_year": {
+    "decisions": 6314,
+    "asks": 51579,
+    "why": {
+     "first": 1,
+     "window closed": 401,
+     "context changed": 4290,
+     "plan used up": 1622
+    }
+   },
+   "wall_s": 299.0,
+   "code": {
+    "commit": "cd99929e94aa17f654a9da82c2f9b760d5deeeed",
+    "code_tree": "bb6fc0a8bff4a1f2",
+    "dirty": false,
+    "dirty_files": []
+   }
+  }
+ }
+}

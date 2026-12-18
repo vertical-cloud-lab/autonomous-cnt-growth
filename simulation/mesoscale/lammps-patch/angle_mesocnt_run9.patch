@@ -1,0 +1,45 @@
+--- a/src/MESONT/angle_mesocnt.cpp	2026-12-11 05:36:44.073142338 +0000
++++ b/src/MESONT/angle_mesocnt.cpp	2026-12-11 05:36:44.083461994 +0000
+@@ -133,7 +133,16 @@
+     if (!buckling[type] || fabs(dtheta) < thetab[type]) {
+       tk = kh[type] * dtheta;
+       if (eflag) eangle = tk * dtheta;
+-      a = -2.0 * tk * s;
++      // run-9 patch: exact dtheta / sin(theta) near theta = 180 deg; the stock code clamps
++      // 1/sin(theta) at 1/SMALL, which underestimates the force for |dtheta| < SMALL
++      double sth = sqrt(1.0 - c * c);
++      double ratio;
++      if (sth < SMALL) {
++        double x = fabs(dtheta);
++        ratio = (x < 1.0e-8) ? -1.0 : dtheta / sin(x);
++      } else
++        ratio = dtheta / sth;
++      a = -2.0 * kh[type] * ratio;
+ 
+       buckled[i2] = 0;
+     }
+@@ -347,7 +356,7 @@
+   MPI_Bcast(&thetab[1], atom->nangletypes, MPI_DOUBLE, 0, world);
+ 
+   for (int i = 1; i <= atom->nangletypes; i++) {
+-    theta0[i] = 180.0;
++    theta0[i] = DEG2RAD * 180.0;  // run-9 patch: stock sets 180.0 (radians) after read_restart
+     setflag[i] = 1;
+   }
+ }
+@@ -388,13 +397,13 @@
+   double dtheta = acos(c) - theta0[type];
+ 
+   // harmonic bending
+-  if (!buckling[type] || dtheta < thetab[type]) {
++  if (!buckling[type] || fabs(dtheta) < thetab[type]) {  // run-9 patch: fabs, as in compute()
+     double tk = kh[type] * dtheta;
+     return tk * dtheta;
+   }
+   // bending buckling
+   else
+-    return kb[type] * dtheta + thetab[type] * (kh[type] * thetab[type] - kb[type]);
++    return kb[type] * fabs(dtheta) + thetab[type] * (kh[type] * thetab[type] - kb[type]);
+ }
+ 
+ /* ----------------------------------------------------------------------

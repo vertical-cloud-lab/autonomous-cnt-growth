@@ -1,0 +1,74 @@
+{
+ "title": "The hardest step in the atom-scale simulation needs 0.32 eV; forest growth needs 1.0 to 2.8 eV",
+ "tag": "SIMULATED, reactive MD on an Fe65 particle (run 8), trends only",
+ "size": "full",
+ "name": "md_activation",
+ "replaces": "299882d:simulation/md/runner/out/fig_arrhenius.png",
+ "scene": "12",
+ "sources": [
+  {
+   "commit": "299882d",
+   "path": "simulation/md/runner/out/<run>/timeseries.csv and done.json",
+   "what": "the eight base runs (973 K: 3, 1073 K: 2, 1173 K: 3); rates and bootstrap recomputed as in summarize.py"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/md/runner/out/arrhenius.json",
+   "what": "committed activation energies; matched to 1e-6 eV"
+  },
+  {
+   "commit": "299882d",
+   "path": "simulation/md/README.md",
+   "what": "section 3 item 6: thermal-CVD forests 1.0 to 2.8 eV (literature/survey.md, section D)"
+  }
+ ],
+ "numbers": {
+  "uptake_10ps": {
+   "Ea_eV": -0.08,
+   "Ea_p16_eV": -0.132,
+   "Ea_p84_eV": -0.029,
+   "Ea_p2.5_eV": -0.183,
+   "Ea_p97.5_eV": 0.005,
+   "n_per_T": {
+    "973": 3,
+    "1073": 2,
+    "1173": 3
+   }
+  },
+  "ch_scission": {
+   "Ea_eV": 0.127,
+   "Ea_p16_eV": 0.087,
+   "Ea_p84_eV": 0.168,
+   "Ea_p2.5_eV": 0.054,
+   "Ea_p97.5_eV": 0.203,
+   "n_per_T": {
+    "973": 3,
+    "1073": 2,
+    "1173": 3
+   }
+  },
+  "full_dehydrogenation": {
+   "Ea_eV": 0.317,
+   "Ea_p16_eV": 0.228,
+   "Ea_p84_eV": 0.407,
+   "Ea_p2.5_eV": 0.214,
+   "Ea_p97.5_eV": 0.496,
+   "n_per_T": {
+    "973": 3,
+    "1073": 2,
+    "1173": 3
+   }
+  },
+  "forest_growth_eV": [
+   1.0,
+   2.8
+  ]
+ },
+ "notes": "Rates over the common 0 to 60 ps window (uptake: C bound at 9 to 11 ps / 10 ps; C-H scission and bare C: 55 to 60 ps means / 57.5 ps). The gas is about 100 bar of C2H4, so only slopes compare with experiment. Net H2 release (biased) and dissolution (undefined) are left out, as in the old figure.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "2eedc2b",
+ "checks": "pass"
+}

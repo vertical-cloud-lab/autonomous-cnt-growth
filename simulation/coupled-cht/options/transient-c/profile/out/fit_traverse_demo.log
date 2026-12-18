@@ -1,0 +1,2 @@
+{"best": {"a_mm": 55.0, "shape": "linear", "dT": -4.303745019632725, "sse": 59.36349071772745, "rms_K": 0.8723934856571424, "weight": 1.0}, "best_rms_K": 0.8722993898880657, "family_fits": true, "shape_weights": {"cos2": 0.0, "linear": 1.0, "exp": 0.0}, "a_mean_mm": 55.0, "a_sd_mm": 6.19511242127625e-32}
+wrote /home/runner/work/autonomous-cnt-growth/wt/simulation/coupled-cht/options/transient-c/profile/out/fit_traverse_demo.json

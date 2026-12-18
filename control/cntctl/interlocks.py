@@ -16,7 +16,10 @@ Inputs are True when healthy. Latching trips (the safety relay drops and needs a
 estop_ok (E-stop released), exhaust_ok (exhaust flow switch), gas_ok (gas detector relay, no alarm),
 overtemp_ok (independent latching over-temperature relay), supply_ok (low-pressure switches on the
 hydrogen and ethylene delivery, SF17) and purge_supply_ok (low-pressure switch on the inert purge
-supply, SF17). Non-latching permissive, wired in series with the outputs so a cold robot transfer
+supply, SF17), and tube_pressure_ok (pressure switch PS-1 on the exhaust cross at 4.5 kPa gauge, issue 84:
+both tube outlets blocked). PS-1 also closes the purge stop valve V6 while it is tripped (interlocks.md note 7), the one trip
+that stops the inert purge: feeding a tube whose outlets are both blocked would take it toward its
+3 psig rating (design/growth/gas-ends/out/sizing.md S4). Non-latching permissive, wired in series with the outputs so a cold robot transfer
 does not need a person: endcap_closed (tube end-cap clamp switch; on the cold-wall cell, the gate
 valve's closed switch). cooling_ok (cell cooling-water flow switch, growth G51) drops the heater only;
 SF1 latches it in a heat-only latch, which this one-latch model draws as a heat permissive.
@@ -34,7 +37,8 @@ from __future__ import annotations
 import itertools
 from dataclasses import dataclass
 
-TRIP_INPUTS = ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "supply_ok", "purge_supply_ok")
+TRIP_INPUTS = ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "supply_ok", "purge_supply_ok", "tube_pressure_ok")
+PURGE_STOPS = ("tube_pressure_ok",)  # trips that also stop the purge while they last (PS-1 through V6)
 PERMISSIVES = ("endcap_closed",)
 HEAT_TRIPS = ("cooling_ok",)      # heater only (SF1's heat-only latch, drawn as a heat permissive here)
 DOORS = ("doors_closed",)         # permissive; a latching trip while flammable gas is requested
@@ -63,7 +67,9 @@ def chain(i: dict[str, bool]) -> dict[str, bool]:
     flammable_enable = live and permit and i["flam_req"]
     # The inert purge valve is normally open: de-energized (chain open, watchdog lost, power lost)
     # means purging. Software may close it only while the chain is live. (Decide with EHS.)
-    purge_open = not (live and i["purge_close_req"])
+    # PS-1 (tube_pressure_ok) closes the purge stop valve V6 while it is tripped, not latched: when the
+    # pressure falls below its reset the purge opens again, so a still-blocked tube is held near 4.5 kPa.
+    purge_open = all(i[k] for k in PURGE_STOPS) and not (live and i["purge_close_req"])
     return {"latched_next": latched_next, "heater_enable": heater_enable,
             "flammable_enable": flammable_enable, "purge_open": purge_open}
 
@@ -79,11 +85,13 @@ PROPERTIES = {
     "P3 software cannot close the chain: no output without a latch or a reset":
         lambda i, o: implies(not i["latched"] and not i["reset"],
                              not o["latched_next"] and not o["heater_enable"] and not o["flammable_enable"]),
-    "P4 any trip opens the chain and starts the inert purge":
+    "P4 any trip opens the chain and starts the inert purge (unless PS-1 is stopping it)":
         lambda i, o: implies(not all(i[k] for k in TRIP_INPUTS),
-                             not o["latched_next"] and o["purge_open"] and not o["flammable_enable"] and not o["heater_enable"]),
-    "P5 a lost watchdog drops heat and flammable gas and purges":
-        lambda i, o: implies(not i["watchdog_ok"], not o["heater_enable"] and not o["flammable_enable"] and o["purge_open"]),
+                             not o["latched_next"] and not o["flammable_enable"] and not o["heater_enable"])
+        and implies(not all(i[k] for k in TRIP_INPUTS) and all(i[k] for k in PURGE_STOPS), o["purge_open"]),
+    "P5 a lost watchdog drops heat and flammable gas and purges (unless PS-1 is stopping it)":
+        lambda i, o: implies(not i["watchdog_ok"], not o["heater_enable"] and not o["flammable_enable"])
+        and implies(not i["watchdog_ok"] and all(i[k] for k in PURGE_STOPS), o["purge_open"]),
     "P6 flammable gas only while the safety relay is latched":
         lambda i, o: implies(o["flammable_enable"], o["latched_next"]),
     "P7 an open end-cap drops heat and flammable gas without unlatching the relay":
@@ -96,7 +104,11 @@ PROPERTIES = {
                     and (i["latched"] or i["reset"]), o["latched_next"]),
     "P9 an open door drops heat and gas, and opens the chain if flammable gas is requested":
         lambda i, o: implies(not i["doors_closed"], not o["heater_enable"] and not o["flammable_enable"])
-        and implies(door_trip(i), not o["latched_next"] and o["purge_open"]),
+        and implies(door_trip(i), not o["latched_next"])
+        and implies(door_trip(i) and all(i[k] for k in PURGE_STOPS), o["purge_open"]),
+    "P10 a tube pressure trip (PS-1) opens the chain, drops heat and gas, and stops the purge":
+        lambda i, o: implies(not i["tube_pressure_ok"], not o["latched_next"] and not o["heater_enable"]
+                             and not o["flammable_enable"] and not o["purge_open"]),
 }
 
 
@@ -112,7 +124,7 @@ class CheckResult:
 
 
 def check_exhaustive(logic=chain) -> CheckResult:
-    """Enumerate every combination of the inputs (2^15 = 32768) and count property violations.
+    """Enumerate every combination of the inputs (2^16 = 65536) and count property violations.
     Also require that every output is True in some case and False in another, so no property
     passes because an output never acts."""
     violations = {k: 0 for k in PROPERTIES}

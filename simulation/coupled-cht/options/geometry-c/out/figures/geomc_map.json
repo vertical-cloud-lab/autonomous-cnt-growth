@@ -1,0 +1,85 @@
+{
+ "title": "Each 50 K hotter costs the same height in a third of the time",
+ "tag": "SIMULATED  |  1D tube model, Cantera CRECK, PR 89's growth links",
+ "size": "full",
+ "name": "geomc_map",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/map_ttau_growth.csv",
+   "what": "ideal preheat, then today's tube from x = -260 mm"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/geometry-c/out/preheat_growth.csv",
+   "what": "the real preheats' equivalent times"
+  }
+ ],
+ "numbers": {
+  "off_um": 352.0,
+  "2 in., 200 mm": {
+   "tau_eq_s": [
+    2.677,
+    2.618
+   ],
+   "Tp_C": [
+    700.0,
+    750.0
+   ],
+   "height_ratio": [
+    0.9,
+    0.63
+   ]
+  },
+  "10 mm, 100 mm": {
+   "tau_eq_s": [
+    0.024,
+    0.025
+   ],
+   "Tp_C": [
+    850.0,
+    900.0
+   ],
+   "height_ratio": [
+    0.94,
+    0.84
+   ]
+  },
+  "hottest_within_95pct_by_time_s": {
+   "0.01": 900.0,
+   "0.01334": 875.0,
+   "0.01778": 850.0,
+   "0.02371": 850.0,
+   "0.03162": 825.0,
+   "0.04217": 825.0,
+   "0.05623": 800.0,
+   "0.07499": 775.0,
+   "0.1": 800.0,
+   "0.1334": 775.0,
+   "0.1778": 750.0,
+   "0.2371": 750.0,
+   "0.3162": 750.0,
+   "0.4217": 750.0,
+   "0.5623": 725.0,
+   "0.7499": 700.0,
+   "1": 700.0,
+   "1.334": 675.0,
+   "1.778": 650.0,
+   "2.371": 675.0,
+   "3.162": 675.0,
+   "4.217": 650.0,
+   "5.623": 650.0,
+   "7.499": null,
+   "10": null
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "5be0be6",
+ "checks": "pass"
+}

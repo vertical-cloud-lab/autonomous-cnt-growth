@@ -1,0 +1,658 @@
+{
+ "bundle": "prod1_j2_01.tar.zst",
+ "campaign": "prod1",
+ "job": "j2",
+ "created_utc": "2026-12-14T17:38:52Z",
+ "files": [
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/PROVENANCE.json",
+   "bytes": 7479,
+   "sha256": "08a50c5af23ef7648a5dc8ab561c7ed0e8c5993f046dee9ef464e737a6f97488",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/slurm_script-16314375_2.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/.prov/segment-16314375_2.json",
+   "bytes": 3085,
+   "sha256": "29f6ca4a42d769fc50e65892e19721da7d88a97fb44416c3baa708d6cb3122fc",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/out/gas_grace-2l-omat_T1073_s0.extxyz",
+   "bytes": 239871744,
+   "sha256": "925b2baeb4edbf934a920322dbc366f19c8b89d94ab5df230c40620eb597bf4d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s0/md_src/out/gas_grace-2l-omat_T1073_s0.json",
+   "bytes": 858604,
+   "sha256": "eabafe7b079f3c1fe3724234c72eda1c5581f34ec3775da0bde8202d9a662947",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/PROVENANCE.json",
+   "bytes": 7479,
+   "sha256": "65d70ed0923193cfbab3853bf940caaf6dc8793e941fc72da3683f65e3274115",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/slurm_script-16314897_3.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/.prov/segment-16314897_3.json",
+   "bytes": 3084,
+   "sha256": "61b0aefc820f71116174b96b3e6ac45c5a7127ec75a8d07747745e39119ef448",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/out/gas_grace-2l-omat_T1073_s1.extxyz",
+   "bytes": 239870935,
+   "sha256": "08a12ac80a0a815e56b653c2edc50c6d3c0f5cbd9fcab444242a4e6e36346dc1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1073_s1/md_src/out/gas_grace-2l-omat_T1073_s1.json",
+   "bytes": 858865,
+   "sha256": "e06efc88af1fdbb414fba36b70e76a2376318bde131e4eef80393a39427db11d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/PROVENANCE.json",
+   "bytes": 7479,
+   "sha256": "f9cacc6f42a5e3d80f2a318381a690941dadf4ab1d8bdfe2eba7cb21e1c46d22",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/slurm_script-16317929_4.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/.prov/segment-16317929_4.json",
+   "bytes": 3085,
+   "sha256": "d3d9c50c48bd8cecbb8b9e5ae7bc1d3055084f0737a24332c322c97c2b7db1fb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/out/gas_grace-2l-omat_T1173_s0.extxyz",
+   "bytes": 239870764,
+   "sha256": "26438bdac8d1233206ddb2000abddea153c31c570cb9a7f66813bfec46929eeb",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s0/md_src/out/gas_grace-2l-omat_T1173_s0.json",
+   "bytes": 861049,
+   "sha256": "3c245f47fbbc7f00bf7281ebbdf91805e2361868ae00b112c020bad692cc072e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/PROVENANCE.json",
+   "bytes": 7484,
+   "sha256": "e8e8998fb3c73b75a22950abeb76ac009ac138c7bb557894af0b52cedb12463b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/slurm_script-16307112_5.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/.prov/segment-16307112_5.json",
+   "bytes": 3090,
+   "sha256": "deba6f1ba86b38344ffd5d521e9e180ca8a8ff1be8ee2305908b99467079486c",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/out/gas_grace-2l-omat_T1173_s1.extxyz",
+   "bytes": 239870075,
+   "sha256": "0d72c00ea5727449519aeaf66ea174954c5c395fd2d62e5c85498d48ba5bfd92",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T1173_s1/md_src/out/gas_grace-2l-omat_T1173_s1.json",
+   "bytes": 859825,
+   "sha256": "48b59c1fde893c0e766187a6ab3c5655ad2dd620276ecebaa5d02c7b92bf8f6e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/PROVENANCE.json",
+   "bytes": 7475,
+   "sha256": "d4cd7de3a3830b7383f687597a179d320b9681b8f6714853d7b490262581a073",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/slurm_script-16311363_0.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/.prov/segment-16311363_0.json",
+   "bytes": 3083,
+   "sha256": "7c24d26aa555049e662fa04cf2d89dac4552eb023e0fd4e7643de0270c407f48",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/out/gas_grace-2l-omat_T973_s0.extxyz",
+   "bytes": 239872133,
+   "sha256": "783d7bcd3da701a6868720e43999a166c224da7a1ec71bd9a1d7c1f7263b500b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s0/md_src/out/gas_grace-2l-omat_T973_s0.json",
+   "bytes": 859003,
+   "sha256": "58986069bfbf7345a0f2368863792923901c181182e28535fb8886c6d8561ea6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/PROVENANCE.json",
+   "bytes": 7475,
+   "sha256": "fe5eac4e422e1e5f465e7c040837cb58f87aaa099cf5ab8aa4b3d929c5312bfe",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/env_lock-0406e4e73bb9.txt",
+   "bytes": 4305,
+   "sha256": "0406e4e73bb98a081200a1105dacaa88c5e94e6d127b7649e1c77368691dd4ec",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/slurm_script-16311774_1.sh",
+   "bytes": 2597,
+   "sha256": "6c3457c36c15b9572852f7400355e8e814d7f1cddbcf6d85f7c8ea1913f4a53f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/.prov/done",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/.prov/segment-16311774_1.json",
+   "bytes": 3084,
+   "sha256": "df1cb5961cf58162560ba3f2f6cbc2a9542679633f0d9455eb086512535a7f71",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/bench_dataset.py",
+   "bytes": 5643,
+   "sha256": "24ce36107b72470b4cec0f70620d5405ed91009c4685536a1ed6a99e09cc5d96",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/bench_neb.py",
+   "bytes": 15418,
+   "sha256": "4be37cdebb2b2b23463e9b956ed59ab6b25d1e5664a69c1de37b867ff559b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/bench_static.py",
+   "bytes": 14956,
+   "sha256": "f613870a935ed8dcf693fe374c6236e21dede84d1ae328abd8f7509f6e9d3288",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/calculators.py",
+   "bytes": 4497,
+   "sha256": "5fe81fc000b13983ee5ea5c56638801d633bda8f231d2b58c6151a02a4e49a48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/compare.py",
+   "bytes": 19634,
+   "sha256": "467155d3777a851ebcfdf9079df8698c08b6b6280542a06b94569ac8370abb90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/convergence.py",
+   "bytes": 2952,
+   "sha256": "8d732ea9cb0138f4ccdcad4fe88f985999b36351cd7797ddf6dfe8d463225295",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/bench/smoke_load.py",
+   "bytes": 1591,
+   "sha256": "70c0dbebc8757759ea716572e8b61ec5b39dff407d30720858c68d81b7bc768e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/csupply.py",
+   "bytes": 6904,
+   "sha256": "544c2b60c734457082fa30e605661548de47c18addfb18aa2089b17874131e4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/gas.py",
+   "bytes": 6289,
+   "sha256": "bfbb5f0ae8034aa1ec05312d745d099d0312d2ae53a89d5b5f9362a5e6f39b5f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/md_tools.py",
+   "bytes": 5536,
+   "sha256": "09b0dcfdf19ab7ca4d8a5e92cf36e4e1105bb352c6fa78171e25d1403cfd3752",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/melt.py",
+   "bytes": 4567,
+   "sha256": "02f0efe94298270508bc63c2a9bbdb54172b08350e364a56010ecf4c9a399b0d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/out/gas_grace-2l-omat_T973_s1.extxyz",
+   "bytes": 239872214,
+   "sha256": "9845bad63328270f1aeff58ea6ab316b0d245045c6a5da7da1253fac95b8f26d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "j2/grace-2l-omat_T973_s1/md_src/out/gas_grace-2l-omat_T973_s1.json",
+   "bytes": 858021,
+   "sha256": "9ce2f754a3b2f355dbbc925507d35dd7f6a78ac97792d6ee247f34ebb6a5b917",
+   "scrubbed": "no"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": "7820f963e970b1ad9de973c8391ea1bdaf6e203a"
+}

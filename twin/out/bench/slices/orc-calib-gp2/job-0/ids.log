@@ -1,0 +1,6 @@
+1 of 1 runs to make (slice orc-calib-gp2-0)
+~/cnt_hpc/runs/72-49308360949/twin/twin/orc-calib-gp2/jobs/job-0/twin/policies.py:717: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  noise = torch.full((C * S.N_STRIPES + npend,), float(model.likelihood.noise.reshape(-1)[0]))
+twin_proposed+qnipv-w24_s0_200d: row in 13456 s (1/1, 13475 s)
+{"done": 1, "failed": 0, "not_started": []}

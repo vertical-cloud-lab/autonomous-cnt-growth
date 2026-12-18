@@ -1,0 +1,341 @@
+{
+ "name": "smoke_base_byua",
+ "time": "50",
+ "spec": {
+  "name": "smoke_base_byua",
+  "mesh": "coarse_bare",
+  "gas": {
+   "H2": 500,
+   "C2H4": 700
+  },
+  "sccm": 1200.0,
+  "T_inlet": 315.0,
+  "T_set_C": 950.0,
+  "carrier": "quartz",
+  "coil": "bare",
+  "nPhi": 2,
+  "nTheta": 3,
+  "solverFreq": 10,
+  "iters": 50,
+  "P": 101325.0,
+  "T_room": 295.15,
+  "T_water": 293.15,
+  "h_air": 6.0,
+  "glass": "kodial",
+  "window_band": null,
+  "steady": true,
+  "q_react": null,
+  "writeInterval": 50
+ },
+ "heater_W": 269.68,
+ "outside_W": {
+  "alu:alu_out": 2.84,
+  "glass:glass_out": 0.46,
+  "kovar:kovar_out": 0.03,
+  "steel:steel_out": 13.32,
+  "steel:coil": 20.63
+ },
+ "outside_total_W": 37.28,
+ "gas_wall_W": {
+  "gas_to_steel": -36.95,
+  "gas_to_alumina": 106.53,
+  "gas_to_quartz": -1.66,
+  "gas_to_coupon": 21.29,
+  "gas_to_peek": -0.09,
+  "gas_to_carrier": 29.71,
+  "gas_to_kovar": -0.04,
+  "gas_to_alu": -1.21,
+  "gas_to_moly": 0.82,
+  "gas_to_glass": -1.05
+ },
+ "mdot_kg_s": 1.5351884278327258e-05,
+ "coupon_top": {
+  "center_C": 503.0,
+  "min_C": 485.1,
+  "max_C": 520.1,
+  "mean_C": 509.7,
+  "range_K": 35.0,
+  "faces": 686,
+  "area_mm2": 400.0
+ },
+ "uniform_zone_coupon": {
+  "square_pm5K_mm": 10.0,
+  "circle_pm5K_mm": 14.0,
+  "square_pm10K_mm": 17.0,
+  "circle_pm10K_mm": 19.0,
+  "square_pm20K_mm": 18.0,
+  "circle_pm20K_mm": 19.0
+ },
+ "uniform_zone_carrier": {
+  "square_pm5K_mm": 10.0,
+  "circle_pm5K_mm": 13.0,
+  "square_pm10K_mm": 17.0,
+  "circle_pm10K_mm": 18.0,
+  "square_pm20K_mm": 18.0,
+  "circle_pm20K_mm": 19.0
+ },
+ "convergence": {},
+ "parts_change": {},
+ "gas_speed": {
+  "max_m_s": 0.681,
+  "p99_9_m_s": 0.184
+ },
+ "parts": {
+  "EX_KFRING": {
+   "region": "alu",
+   "min_C": 27.3,
+   "max_C": 27.4,
+   "mean_C": 27.3,
+   "cells": 173
+  },
+  "GV_BODY": {
+   "region": "alu",
+   "min_C": 26.8,
+   "max_C": 26.9,
+   "mean_C": 26.8,
+   "cells": 10215
+  },
+  "GV_GATE": {
+   "region": "alu",
+   "min_C": 26.9,
+   "max_C": 26.9,
+   "mean_C": 26.9,
+   "cells": 521
+  },
+  "GV_ISORING": {
+   "region": "alu",
+   "min_C": 26.9,
+   "max_C": 26.9,
+   "mean_C": 26.9,
+   "cells": 740
+  },
+  "IN_KFRING": {
+   "region": "alu",
+   "min_C": 27.4,
+   "max_C": 27.5,
+   "mean_C": 27.5,
+   "cells": 406
+  },
+  "region:alu": {
+   "surface_max_C": 27.5
+  },
+  "BUTTON": {
+   "region": "alumina",
+   "min_C": 634.5,
+   "max_C": 946.9,
+   "mean_C": 783.3,
+   "cells": 10848
+  },
+  "STEM": {
+   "region": "alumina",
+   "min_C": 153.3,
+   "max_C": 657.4,
+   "mean_C": 260.7,
+   "cells": 2427
+  },
+  "region:alumina": {
+   "surface_max_C": 949.1
+  },
+  "CARRIER": {
+   "region": "carrier",
+   "min_C": 110.6,
+   "max_C": 651.2,
+   "mean_C": 355.7,
+   "cells": 7680
+  },
+  "region:carrier": {
+   "surface_max_C": 697.5
+  },
+  "SI": {
+   "region": "coupon",
+   "min_C": 483.7,
+   "max_C": 522.7,
+   "mean_C": 510.8,
+   "cells": 2305
+  },
+  "region:coupon": {
+   "surface_max_C": 522.5
+  },
+  "ELEMENT": {
+   "region": "element",
+   "min_C": 950.0,
+   "max_C": 950.0,
+   "mean_C": 950.0,
+   "cells": 1536
+  },
+  "region:element": {
+   "surface_max_C": 949.1
+  },
+  "GAP": {
+   "region": "gap",
+   "min_C": 636.0,
+   "max_C": 869.2,
+   "mean_C": 770.4,
+   "cells": 1542
+  },
+  "region:gap": {
+   "surface_max_C": 936.5
+  },
+  "GAS": {
+   "region": "gas",
+   "min_C": 27.2,
+   "max_C": 693.2,
+   "mean_C": 64.8,
+   "cells": 184432
+  },
+  "region:gas": {
+   "surface_max_C": 781.4
+  },
+  "VP_GLASS": {
+   "region": "glass",
+   "min_C": 28.8,
+   "max_C": 36.8,
+   "mean_C": 32.9,
+   "cells": 1810
+  },
+  "region:glass": {
+   "surface_max_C": 37.0
+  },
+  "VP_KOVAR": {
+   "region": "kovar",
+   "min_C": 27.6,
+   "max_C": 28.3,
+   "mean_C": 27.8,
+   "cells": 424
+  },
+  "region:kovar": {
+   "surface_max_C": 28.4
+  },
+  "SHIELD_UP": {
+   "region": "moly",
+   "min_C": 117.9,
+   "max_C": 175.0,
+   "mean_C": 133.4,
+   "cells": 1268
+  },
+  "region:moly": {
+   "surface_max_C": 185.4
+  },
+  "CONNECTOR": {
+   "region": "peek",
+   "min_C": 28.1,
+   "max_C": 36.7,
+   "mean_C": 32.3,
+   "cells": 320
+  },
+  "region:peek": {
+   "surface_max_C": 37.1
+  },
+  "QUARTZ_TUBE": {
+   "region": "quartz",
+   "min_C": 27.7,
+   "max_C": 49.8,
+   "mean_C": 36.2,
+   "cells": 17118
+  },
+  "region:quartz": {
+   "surface_max_C": 50.4
+  },
+  "CLAMP": {
+   "region": "steel",
+   "min_C": 116.1,
+   "max_C": 170.0,
+   "mean_C": 144.6,
+   "cells": 1256
+  },
+  "CROSS": {
+   "region": "steel",
+   "min_C": 24.3,
+   "max_C": 30.8,
+   "mean_C": 27.4,
+   "cells": 33206
+  },
+  "EX_ADAPTER": {
+   "region": "steel",
+   "min_C": 27.2,
+   "max_C": 27.8,
+   "mean_C": 27.4,
+   "cells": 2681
+  },
+  "EX_TEE": {
+   "region": "steel",
+   "min_C": 27.3,
+   "max_C": 30.4,
+   "mean_C": 28.8,
+   "cells": 2066
+  },
+  "GV_NIPPLE": {
+   "region": "steel",
+   "min_C": 26.9,
+   "max_C": 29.2,
+   "mean_C": 27.9,
+   "cells": 4258
+  },
+  "IN_ADAPTER": {
+   "region": "steel",
+   "min_C": 27.3,
+   "max_C": 28.4,
+   "mean_C": 27.8,
+   "cells": 5645
+  },
+  "IN_COUPLING": {
+   "region": "steel",
+   "min_C": 27.5,
+   "max_C": 27.9,
+   "mean_C": 27.6,
+   "cells": 6823
+  },
+  "PLATE": {
+   "region": "steel",
+   "min_C": 53.4,
+   "max_C": 136.8,
+   "mean_C": 77.5,
+   "cells": 2248
+  },
+  "POSTS": {
+   "region": "steel",
+   "min_C": 28.1,
+   "max_C": 57.7,
+   "mean_C": 36.8,
+   "cells": 859
+  },
+  "STAGE_FLANGE": {
+   "region": "steel",
+   "min_C": 27.2,
+   "max_C": 27.9,
+   "mean_C": 27.4,
+   "cells": 2358
+  },
+  "TOP_BLANK": {
+   "region": "steel",
+   "min_C": 27.0,
+   "max_C": 27.1,
+   "mean_C": 27.0,
+   "cells": 546
+  },
+  "TOP_NIPPLE": {
+   "region": "steel",
+   "min_C": 27.0,
+   "max_C": 28.8,
+   "mean_C": 27.9,
+   "cells": 2344
+  },
+  "TOP_REDUCER": {
+   "region": "steel",
+   "min_C": 27.2,
+   "max_C": 27.8,
+   "mean_C": 27.4,
+   "cells": 3569
+  },
+  "VP_FLANGE": {
+   "region": "steel",
+   "min_C": 27.2,
+   "max_C": 27.6,
+   "mean_C": 27.4,
+   "cells": 2011
+  },
+  "region:steel": {
+   "surface_max_C": 173.2
+  }
+ }
+}
