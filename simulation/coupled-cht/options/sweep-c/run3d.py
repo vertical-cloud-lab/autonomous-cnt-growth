@@ -46,6 +46,21 @@ from post import latest_time  # noqa: E402
 
 OUT3 = C.OUT / "3d"
 T_ROOM = 295.15
+# What the ORC job scripts (orc/c3d.sbatch, transient-c/orc/tc.sbatch's prep) write into the case folder before this
+# script starts: the spec, the environment lock, the provenance record and the open stdout and stderr. A fresh start
+# clears everything else (found in the ORC smoke test, 2026-12-18: clearing the whole folder lost all of these).
+KEEP_FRESH = {".prov", "PROVENANCE.json", "orc_spec.json", "env_lock.txt", "run3d.out", "run3d.err", "steady3d.out",
+              "steady3d.err"}
+
+
+def clear_case(case: Path) -> None:
+    for p in case.iterdir():
+        if p.name in KEEP_FRESH or p.name.startswith("env_lock-"):
+            continue
+        if p.is_dir() and not p.is_symlink():
+            shutil.rmtree(p)
+        else:
+            p.unlink()
 
 
 def row_case(row: dict) -> dict:
@@ -145,7 +160,7 @@ def run_case(c: dict, fresh: bool = True) -> dict:
     name = c["name"]
     case = CC.RUNS / name
     if fresh and case.exists():
-        shutil.rmtree(case)
+        clear_case(case)
     case.mkdir(parents=True, exist_ok=True)
     g1 = OUT3 / "gas1d" / f"{name}.csv"
     X = write_gas1d(c, g1)
