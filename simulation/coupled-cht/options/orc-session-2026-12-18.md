@@ -149,15 +149,29 @@ D's case folders sit beside their `.meta` provenance folders, and `pack.py` coun
 `PROVENANCE.json` as runs. A pack before the last list ends would therefore snapshot running case folders into the
 campaign bundle, so D is left whole for a later fetch session.
 
+**At 06:55 UTC:** 8 of the 20 transients had finished, the warm-load (600 s) and switch (300 s) cases at all 4 points,
+in 12 to 31 min each; the heat-up, load and cool-down cases were running. Check 4 (`orc_tc_switch_center_byu`) had
+finished in 18 min, and checks 0 to 2 and 5 were running. No `post.json` so far had a window that hit 8 iterations
+without converging. The medium steady case had reached window 2 (6 iterations in window 1).
+
 Expected ends:
 
-- transients: a 300-window load case at 12 gas iterations a window should take 2 to 4 h, so about 08:15 to 10:15 UTC.
+- transients: the heat-up, load and cool-down cases, 2 to 4 h each from 06:13, so about 08:15 to 10:15 UTC.
 - checks 0 to 2, 4 and 5: running since 06:36. The longest (1 s windows) could take most of its 16 h limit, so
   expect the end between 10:00 and 22:40 UTC on 2026-12-18.
 - the medium case: a later session decides whether it is worth about 16 h on 8 cores (about 130 core-hours, more
   than half of D's 240 allocated). If so, it moves the timed-out folder (and its `.meta`) aside, reruns steady row 4
   with `--time=20:00:00`, and resubmits check 3 (`--array=3`) with `--dependency=afterok:` on the rerun. Otherwise it
   needs a cheaper solid model for the medium mesh, or the medium check is dropped.
+
+## ORC files
+
+Home held 1,829,069 files at the start and 1,863,576 at the end (of 2,000,000). This session's share is about 34,000:
+`~/cnt_hpc/shared/venv-optc` (12,681) and the run folder (21,403, nearly all worktrees: C's 8,380 with its outputs,
+D's 4,634, the test worktree `D-transient/test-e5b5680` 4,512, `C-sweep/twin-truth` 3,640). The case folders are in
+the group's autodelete scratch (220,125 files at the end). The user autodelete scratch was still over its limit
+(2,000,649 of 2,000,000). Nothing was deleted. The shared clone `~/autonomous-cnt-growth` was `7820f96` at the start
+and the end.
 
 ## What a later fetch session needs
 
