@@ -1,0 +1,76 @@
+{
+ "segment": "16381551_39",
+ "start_utc": "2026-12-14T20:17:25Z",
+ "start_epoch": 1797279445.404615,
+ "job": "continue",
+ "campaign": "cht1",
+ "slurm": {
+  "job_id": "16381551",
+  "array_job_id": "16381511",
+  "array_task_id": "39",
+  "job_name": "cht-continue",
+  "partition": "m12",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m12-2-33"
+ },
+ "node": {
+  "node": "m12-2-33",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 128,
+  "mem_gb": 503.2,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m12,amd,zen3,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "a6659784d3a437b74bbcb2fd523173ad7452e5de",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-14T20:17:26Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python -c 'import sys\nfrom pathlib import Path\nsys.path[:0] = [\"chem\", \"cht\"]\nfrom loop import continue_case\nsys.exit(continue_case(Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])))' ~/cnt_hpc/runs/72-49308360949/cht/work/campaigns/cht1/orc032 3000 8"
+  },
+  {
+   "utc": "2026-12-14T20:29:38Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python cht/post.py orc032"
+  },
+  {
+   "utc": "2026-12-14T20:29:44Z",
+   "argv": "~/cnt_hpc/shared/venv-cht/bin/python chem/loop.py orc032"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "cht1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-bc1b8f739d9f.txt",
+  "sha256": "bc1b8f739d9f53150598418d5e5a4977b75cb8423fbcf29961dfa9cebe9bd767"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16381551_39.sh",
+  "bytes": 3161,
+  "sha256": "e595152ba203ee40144a1a86e500385b2a0a5f031774234680f3c3c6ae938c51"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/chem/loop.py",
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/cht/case.py",
+  "~/cnt_hpc/runs/72-49308360949/cht/repo/simulation/coupled-cht/cht/post.py",
+  "~/cnt_hpc/runs/72-49308360949/cht/work/continue_cases.txt",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-14T20:33:45Z",
+ "elapsed_s": 979.7,
+ "exit_code": 0,
+ "state": "continued",
+ "dropped": [
+  "processor* folders: decomposed copies of the reconstructed fields"
+ ]
+}

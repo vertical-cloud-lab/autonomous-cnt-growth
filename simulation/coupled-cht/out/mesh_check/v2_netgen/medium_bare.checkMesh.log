@@ -1,0 +1,145 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _45e7c4a0-20241224 OPENFOAM=2412 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -region gas -allGeometry -allTopology
+Date   : Dec 14 2026
+Time   : 11:24:25
+Host   : m12-1-16
+PID    : 4095699
+I/O    : uncollated
+Case   : /case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = 0
+
+Mesh stats gas
+    points:           84564
+    faces:            852024
+    internal faces:   791312
+    cells:            410834
+    faces per cell:   4
+    boundary patches: 12
+    point zones:      0
+    face zones:       0
+    cell zones:       13
+
+Overall number of cells of each type:
+    hexahedra:     0
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    410834
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    outlet              80       51       ok (non-closed singly connected)   (0.287432 -0.019 -0.019) (0.287432 0.019 0.019)
+    inlet               327      185      ok (non-closed singly connected)   (-0.202432 -0.01024247836 -0.01021992446) (-0.202432 0.01024247836 0.01025)
+    gas_to_steel        24730    12547    ok (non-closed singly connected)   (-0.157432 -0.214376 -0.10607) (0.287432 0.109576 0.247244)
+    gas_to_alumina      4688     2416     ok (non-closed singly connected)   (-0.0127 -0.0127 -0.04502) (0.0127 0.0126999978 -0.012)
+    gas_to_quartz       18257    9174     ok (non-closed singly connected)   (-0.202432 -0.01249999961 -0.0125) (-0.032 0.0124999943 0.0125)
+    gas_to_coupon       1686     892      ok (non-closed singly connected)   (-0.01 -0.01 -0.0104) (0.01 0.01 -0.0099)
+    gas_to_peek         320      174      ok (non-closed singly connected)   (-0.016 -0.0061 -0.10607) (0.016 0.0061 -0.09407)
+    gas_to_carrier      7062     3626     ok (non-closed singly connected)   (-0.022 -0.016 -0.012) (0.022 0.016 -0.0104)
+    gas_to_kovar        185      163      ok (non-closed singly connected)   (-0.0350319066 0.109576 -0.0350635) (0.0350319066 0.109576 0.0350635)
+    gas_to_alu          1112     634      ok (non-closed singly connected)   (-0.157432 -0.24379 -0.03272) (0.157432 0.019 0.03272)
+    gas_to_moly         1418     738      ok (non-closed singly connected)   (-0.02 -0.01999999693 -0.030222) (0.02 0.02 -0.029222)
+    gas_to_glass        847      458      ok (non-closed singly connected)   (-0.03172977779 0.109576 -0.03170361594) (0.03172977779 0.109576 0.0317385)
+    ".*"                60712    30354    ok (closed singly connected)       (-0.202432 -0.24379 -0.10607) (0.287432 0.109576 0.247244)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    steel               0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    glass               0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    kovar               0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    alu                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    quartz              0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    peek                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    alumina             0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    moly                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    element             0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    carrier             0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    coupon              0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    gas                 410834       84564        0.002249772315 (-0.202432 -0.24379 -0.10607) (0.287432 0.109576 0.247244)
+    gap                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-0.202432 -0.24379 -0.10607) (0.287432 0.109576 0.247244)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (2.404495337e-17 1.154317926e-16 3.022618348e-17) OK.
+    Max cell openness = 3.325024029e-16 OK.
+    Max aspect ratio = 44.15053145 OK.
+    Minimum face area = 4.676148379e-09. Maximum face area = 5.975375988e-05.  Face area magnitudes OK.
+    Min volume = 2.036953038e-12. Max volume = 1.491557287e-07.  Total volume = 0.002249772315.  Cell volumes OK.
+    Mesh non-orthogonality Max: 86.02161205 average: 16.04423515
+   *Number of severely non-orthogonal (> 70 degrees) faces: 6.
+    Non-orthogonality check OK.
+  <<Writing 6 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+    Max skewness = 1.025631924 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0002401387973 0.01362378348 OK.
+    All angles in faces OK.
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 5.912780508e-11 average: 0.1867294985
+ ***Cells with small determinant (< 0.001) found, number of cells: 9
+  <<Writing 9 under-determined cells to set underdeterminedCells
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.001317897627 average: 0.4484161906
+ ***Faces with small interpolation weight (< 0.05) found, number of faces: 8
+  <<Writing 8 faces with low interpolation weights to set lowWeightFaces
+    Face volume ratio : minimum: 0.001319636774 average: 0.8238652869
+ ***Faces with small volume ratio (< 0.01) found, number of faces: 4
+  <<Writing 4 faces with low volume ratio cells to set lowVolRatioFaces
+
+
+--> FOAM FATAL ERROR: (openfoam-2412)
+
+    failed lookup of steel (objectRegistry case)
+    available objects of type polyMesh:
+1(gas)
+
+
+    From const Type& Foam::objectRegistry::lookupObject(const Foam::word&, bool) const [with Type = Foam::polyMesh]
+    in file ./src/OpenFOAM/lnInclude/objectRegistryTemplates.C at line 628.
+
+FOAM exiting
+
