@@ -48,6 +48,94 @@ release notes).
   from `design/v4-mechanical-fixes/V5-HANDOFF.md`.
 - **Time:** agent about 5.5 h (first attempt 2.5 h, retry 3 h); person 0 h.
 
+## 2026-12-13: twin child 6 of 6, the autonomous lab against the conventional lab, issue 72 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49035378968))
+
+- **Asked for:** vcl-bot's hand-off on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72), approved by Sterling: compare the autonomous lab
+  with the conventional lab (forests grown and tested a year, dataset quality over time, time to the optimum, cost by
+  category from child 3's API), with Doumont figures, a short README, a side-by-side campaign animation uploaded
+  unlisted, sentences for the proposal and a `twin/PORTING.md` section. Branch `claude/twin-compare`, draft
+  [PR 73](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/73) into `claude/video-v3`.
+- **Changed:** `twin/report/` (`stats.py`, `standin.py`, `compare.py`, `cost_standin.py`, `figures.py`,
+  `animate.py`, `furnace_ceiling.py`, `child5_initial.py`, `manifest.py`, `README.md`, `MANIFEST.csv`, `out/` with
+  80 rows, 7 figures and the video; `out/twin/` with 60 twin-engine rows, their summary, 4 figures and the
+  sparse-GP diagnostic; `out/twin_truth/`), `diag_sparse.py`, `whatif_remote_reset.py` (with `out/twin/whatif/`), `diag_sweeps.py` (with `out/twin/diag_sweeps/`), `tests/test_report.py`, the child 6 section of
+  `twin/PORTING.md`, and DEC-681 to DEC-689. Commits from dc0acde to fc584af and the work-log commit after it.
+- **Found** (16 seeds per arm, stand-in labs on PR 70's virtual lab, `twin/report/out/summary.json`):
+  - the cell tests 3,603 forests in year 2, the furnace 254; a tested forest costs $40 against $255 with capital
+    (child 3's `econ.annual` at b96507d), but the cell costs more a year ($145k against $65k at midpoints);
+  - after a year the cell's model misses held-out furnace recipes by 51 %, the furnaces' by 155 to 179 %;
+  - on this truth the tallest forest needs water control but neither He nor a separate preheat
+    (`furnace_ceiling.py`). A furnace with a bubbler and sweeps gets within 5 % of the maximum in 14 of 16 seeds
+    (median day 588), the cell's optimizer in 6 of 16 (it levels off at 86 to 88 %). Child 5's initial grid on the
+    same engine shows the plateau is the policy's: log EI reaches 96 % in a year, with a 157 % model error;
+  - a stand-in bug: the sweeps took the schedule's four repeats after 11,708 runs and stopped growing forests
+    (fixed in fe67d06, arm rerun);
+  - the first video's counters showed forests of 50 µm or more beside coupons tested from 20 µm, so tested ran above
+    grown in year one. Re-cut and re-uploaded unlisted (youtu.be/GZnuMW4sE18); the first upload can't be deleted with
+    the upload token and is no longer linked;
+  - by hand, child 1's own summary (08cf708, a stub that indents half and picks each recipe at once) grows 742 times
+    and tests 371 a year; the stand-in grows about 506 times and tests 254, because the furnace waits while a person
+    plans each sweep, and child 4's policy on child 1's engine gives about the same (one format-test row: about 490
+    and 245 per operating year);
+  - on child 2's truth the stand-in's furnace finding doesn't hold: the furnace compared here (no He line) gets within
+    5 % of the tallest forest on none of 16 truth seeds (`furnace_ceiling_twin.py`, child 2's own oracle search, which it reproduces). With a
+    bubbler a furnace reaches a median 85 %, with an He line 86 %; the rest is the separate preheat, which child
+    2's optimum sets 15 to 163 °C below the substrate;
+  - the integrated twin's first year (child 5's engine at db56787 with its pin, run here because its rows hadn't
+    landed; 12 seeds an arm, DEC-686): the cell tests 3,448 forests, the hand-run lab 188; model error over all inputs
+    64 % against 528 %; best recipe tested 65 % against 30 % of the maximum; $40 against $267 per tested forest,
+    with the furnace's calendar-driven costs counted from its own ready day like the cell's (DEC-687; $274 before);
+  - like with like on the twin (DEC-688): run by the cell's sparse-GP policy, the hand-run lab tests all its forests
+    (386 a year) and its model misses by 70 % (coverage 89 %), against 528 % with child 4's sweeps and 64 % in the
+    cell; its best recipe reaches 25 % of the maximum. Child 1's hand-run facility accepts the whole recipe box, and
+    at 386 runs a year the policy never switches from qNIPV to EI, so both favor its map. Seeds 4, 6 and 13 failed
+    at a fit like the cell's seed 1;
+  - where the hours go in that year (child 1's facility states, `hours.png`): the cell grows forests 56 % of the
+    year, the hand-run furnace 10 %, and the furnace stands closed outside people's hours 62 %. The cell's largest
+    loss after its ready day is waiting for a person after a fault (887 h); child 1's furnace logs no faults;
+  - a what-if on that wait (`whatif_remote_reset.py`: child 1's `remote_reset` switched on as a case at run time,
+    the Sobol cell through child 5's bench, 12 seeds, paired with the comparison's Sobol rows; seed 0's baseline
+    rerun by the same path matches the CLI row exactly): an on-call person who resets faults remotely cuts the
+    wait from 906 to 583 h and adds 5.5 % to the tested forests (2 to 8 % by seed) for 25 more person hours a
+    year; the rest of the wait is faults a person must clear in the lab, and being on call isn't priced;
+  - child 4's own 140-run grid on child 2's truth (d42b1c6, 8 policies, 12 seeds) agrees with the twin's
+    like-with-like arm: its sweeps leave the worst map (ln H error 1.95, coverage 65 %), qNIPV alone among the
+    best (0.68, 84 %) with a lower recommended recipe than the sweeps;
+  - two bugs for the siblings: seed 1 of `proposed+sparse_hybrid` fails at its first fit (the Cholesky of the
+    inducing points in `simulation/campaign/engine.py`, deterministic under the pin), and child 4's hand-run policy
+    never adopts a sweep's result in the cell, because the cell's runs carry the measured film and
+    `Conventional._close_sweep` matches runs to its baseline exactly (81 sweeps, none adopted; the arm is left out).
+  - child 4's sweeps with that bug fixed (`diag_sweeps.py`: each planned run tagged with its sweep and level and
+    found by the tag, both sweep arms, 12 seeds; DEC-689): the cell with sweeps tests 1,743 forests, misses
+    held-out recipes by 1,381 % (coverage 22 %) and reaches 38 % of the maximum. The bug also hits the furnace:
+    fixed, its sweeps reach 37 % rather than 30 %, with about the same model error (530 %). The table keeps
+    child 4's code; the README gives the fixed figure beside each 30 %;
+  - why seed 1 fails (`twin/report/diag_sparse.py`, under child 5's pin): the first fit, on 7 recipes, sets
+    lengthscales below 1e-4 for T_s, x_C2H4 and f_He and 141 for Fe, so each run's three Fe stripes act as one
+    inducing point. Child 5's jitter retry (in `twin/bench.py`, for campaign-engine rows only) gets the row through
+    the year, but refits start from the last fit, nine inputs keep those lengthscales through all 11 fits, and the
+    best recipe stays the one from day 70 (34 % of the maximum, against a median 65 %). Seeds 0 and 2 don't fail
+    and their lengthscales move, but in seed 0 water's stays at 100 to 200 from the third fit on;
+- **Decided (working):** the like-with-like title is computed from the data; the video counts growths; the ready day
+  is uniform on 60 to 100 (child 1 uses a triangle with mode 80); an arm with fewer than 12 seeds is left out of every
+  table and figure in code (`compare.seed_floor`). Bigger choices are DEC-681 to DEC-689 (DEC-685: in child 5's
+  decade grid the sparse-GP qNIPV-then-EI arm takes the autonomous lab's column, since the exact-GP arm runs on ORC
+  for one year only).
+- **Unsure / blocked:** whether Rob's furnace sets water (DEC-681), and which truth holds for the preheat; child 3's 510 tested a year by hand comes from
+  child 1's random stub policy, which indents every forest up to the weekly session's 10 (traced; child 4's policy gives
+  about 245, close to the 254 here); child 5's own twin-engine rows haven't landed and the ORC grid hasn't run, so every number is preliminary, and
+  the twin covers one year only; the sweep
+  class breaks ties toward the lowest level. `check_all.py` (03:30 UTC): 49 pass and 3 fail, stale manifests in
+  `design/integrated/out`, `operations/out` and `proposal/strategy/out`, the same 3 as on `claude/video-v3` at
+  64f055d; none is in this branch's files.
+- **Next:** when child 5's `initial_twin` and `full_twin` rows land, run the commands in the README's Rerun section
+  and drop this run's twin rows; child 4 to match a sweep's runs by what it asked for (as `diag_sweeps.py` does with a
+  tag), child 5 or PR 70 to add jitter to the sparse GP's inducing points; operations to weigh a person on call for
+  remote resets (about 5 % more tested forests in the what-if, against an on-call cost the twin doesn't price); ask
+  Rob whether the group's furnace sets water; drop the stand-ins once children 1, 2 and 4 run inside child 5's engine.
+- **Time:** agent about 5 h, 22:38 to about 03:40 UTC. Runner CPU: about 5 CPU-hours of stand-in campaigns, 2.5 of
+  twin-engine rows, 1 of furnace ceilings and 1 of diagnostics and what-ifs. Person hands-on 0 h.
+
 ## 2026-12-12: main merged into issue 59's branch, G46 at the scripted gates, PR 62 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48921622410))
 
 - **Asked for:** [PR 62](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/62) (Sterling approved

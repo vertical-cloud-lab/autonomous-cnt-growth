@@ -1,0 +1,69 @@
+{
+ "truth": "simulation/campaign/virtual_lab.py (PR 70)",
+ "true_max_um": 2531.5,
+ "method": "The tallest forest a hot-wall furnace can grow on this truth (multi-start L-BFGS-B, as the campaign's\n    true_max, over the furnace's settable inputs).",
+ "cases": {
+  "water not set (10 ppm), no He": {
+   "H_max_um": 418.8,
+   "x_star": {
+    "T_s": 818.8437,
+    "Fe": 2.9119,
+    "AlOx": 40.0,
+    "x_C2H4": 0.0287,
+    "s_H2": 0.4777,
+    "f_He": 0.0,
+    "water": 10.0,
+    "Q": 200.0,
+    "T_p": 818.8437,
+    "t_g": 39.069
+   },
+   "fixed": {
+    "f_He": 0.0,
+    "water": 10.0
+   },
+   "tied": {
+    "T_p": "T_s"
+   }
+  },
+  "water set by a bubbler, no He": {
+   "H_max_um": 2531.5,
+   "x_star": {
+    "T_s": 828.8296,
+    "Fe": 2.8949,
+    "AlOx": 40.0,
+    "x_C2H4": 0.7,
+    "s_H2": 0.9517,
+    "f_He": 0.0,
+    "water": 563.4256,
+    "Q": 719.9628,
+    "T_p": 828.8296,
+    "t_g": 45.0
+   },
+   "fixed": {
+    "f_He": 0.0
+   },
+   "tied": {
+    "T_p": "T_s"
+   }
+  },
+  "water and He both set": {
+   "H_max_um": 2531.5,
+   "x_star": {
+    "T_s": 828.9199,
+    "Fe": 2.8949,
+    "AlOx": 40.0,
+    "x_C2H4": 0.7,
+    "s_H2": 0.9518,
+    "f_He": 0.6998,
+    "water": 563.4088,
+    "Q": 721.7571,
+    "T_p": 828.9199,
+    "t_g": 45.0
+   },
+   "fixed": {},
+   "tied": {
+    "T_p": "T_s"
+   }
+  }
+ }
+}
