@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Subsystem | growth |
-| Status | planned |
+| Status | planned; extended 2026-12-15 for DEC-340 (stage C, preheat sweep, coupon thermocouples) |
 | Owner | a person in Rob Davis's group (to be named); plan drafted by Claude (agent), 2026-12-09 |
-| Traces to | SQ-31, REQ-301, REQ-302, REQ-311, RISK-301, RISK-310, DEC-301, DEC-322 |
+| Traces to | SQ-31, REQ-301, REQ-302, REQ-311, RISK-301, RISK-310, RISK-342, DEC-301, DEC-322, DEC-340 |
 
 ## Decision this de-risks
 
@@ -81,6 +81,87 @@ the flow or the requirement:
 - Run 1200 sccm only in a spare tube (G2 has one) that is inspected for cracks after each run, because of
   MTI's flow limit.
 
+### Extension for DEC-340: cell layout, preheat sweep, coupon temperature (added 2026-12-15, issue 84)
+
+Rob's comment on the v4 video ("Cold wall reactors are pretty tricky compared to hot wall furnaces") and the
+cold-wall study ([`research/edison/2026-12-15-cold-vs-hot-wall/README.md`](../../../../research/edison/2026-12-15-cold-vs-hot-wall/README.md),
+section 5) found that stage B's Joule-heated strip resembles Hart's platform, which worked, more than it resembles
+our cell. The closest documented failure is de Villoria 2009, where a coupon heated from below only grew "sparse
+and unaligned" forests at every preheat and heater setting, and a second heater above the coupon fixed it.
+DEC-340 (agent-proposed) therefore proposes option C, a hot-wall tube, as the baseline and option B, today's cell
+heated from both sides, as the challenger. This extension decides between them before anything for the cell is
+ordered. All limits are agent-proposed until Rob sets them.
+
+**Decision rule (set before running):**
+
+| Result | Then |
+|---|---|
+| Stage C1 (bottom heater only) meets the reference limits | today's cell (A) survives; Rob's concern is answered with data; DEC-301 stands |
+| C1 fails and C2 (heated both sides) meets them | option B stays as the challenger: compare its cost and imaging (`design/growth/options/`) with option C |
+| C1 and C2 both fail, and stage A (two hot zones) meets them | build option C; drop the cell's long-lead parts (G10 to G23, G35) |
+| Stage A fails too | the preheater is not the problem: re-tune the recipe in the hot-wall furnace before any reactor choice |
+
+**Stage C, the cell's own heating layout.** This replaces stage B's strip with what the cell actually has: a
+15 x 15 x 0.5 mm coupon on a 1.6 mm quartz carrier over a 1 in. radiant button heater, in a small cross whose
+walls stay near room temperature. The tube outlet sits 10 mm upstream of the carrier, as in the cell.
+- **C1, bottom only:** the button heater alone, as in today's cell.
+- **C2, both sides:** a second button 8 mm above the coupon's top face, as in de Villoria 2009 and option B
+  (`design/growth/options/cad/model_b.py`). A cheaper first pass, C2a, uses a passive radiation shield in its
+  place: polished molybdenum foil (G12o's stock) on two alumina posts.
+- **Heaters:** borrow a 1 in. UHV button heater if BYU has one. If not, the cheapest substitute that reaches
+  950 C in hydrogen is a molybdenum wire wound on a 25 mm alumina disc with an alumina cover (about $150 of parts,
+  agent estimate). A HeatWave 102746-01 (G11) is bought only if POC-301 passes.
+
+**Preheat sweep:** preheat off, 750, 850 and 950 C, with the coupon at 750 C, in stage A (the second zone holds
+the coupon) and in C1 and C2. Three growths per condition at the cheapest stage first. That is 12 growths in
+stage A, then C1 and C2 at the two best preheats first. The 950 C point needs the furnace's tube rating
+checked and is run in a spare tube.
+
+**Coupon temperature against the heater thermocouple.** The coupled heat-flow model puts the coupon's top 171 K
+below the button heater's thermocouple in today's cell, with a 12.1 K spread across the coupon (ping J,
+`simulation/coupled-cht/`). Nobody has measured either. Before growth in each stage:
+- On a dummy Si coupon, cement two 0.25 mm Type K thermocouples (bare beads, alumina cement) to the top face, one
+  at the center and one 1 mm in from a corner. Read them together with the heater's own thermocouple (or, in
+  stage A, the furnace's control thermocouple).
+- Do this at heater set points of 650, 750, 850 and 950 C, each with the preheat off and at 850 C, in argon at the
+  growth flow.
+- A borrowed pyrometer through the cross's viewport, set to the emissivity of bare Si, gives a third reading in
+  stage C.
+
+| Criterion | Limit | Source of the limit |
+|---|---|---|
+| Height and Raman G/D in C1, C2 and stage A against the hot-wall reference | as above: height within +-25 % (mean of 3), G/D within +-20 %, at least 80 % of the catalyst square covered with aligned forest | REQ-311, agent-proposed |
+| Coupon-center temperature against the heater thermocouple, 3 repeats at each point | the offset repeats within +-10 K, so a calibration can stand in for a coupon thermocouple (REQ-301's "after calibration") | agent-proposed |
+| Corner against center on the dummy coupon | within 5 K | REQ-301 (5 C at the substrate) |
+| Preheat effect on 10 min height, coupon at 750 C | recorded at each preheat; no limit (SQ-31's evidence) | SQ-31 |
+
+**What the coupled model predicts, to check against** ([`simulation/coupled-cht/options/`](../../../../simulation/coupled-cht/options/README.md);
+simulated for the instrument's own parts, recipe A at 1200 sccm, 15 mm coupon, unmeasured):
+
+| Stage | Hardware the model stands for | Coupon center (spread across 15 mm) | Acetylene at the catalyst |
+|---|---|---|---|
+| C1 | option A: one button at 950 C | 780.5 C (12.1 K) | 29 ppm, preheat off; 576 ppm at 750 C |
+| C2 | option B: both buttons at 950 C, 8 mm gap | 865.0 C (33.6 K) | 852 ppm, preheat off; 1,389 ppm at 750 C |
+| A, in a 2 in. tube | option C: furnace at 750 C | 737.7 C (1.9 K) | 456 ppm, preheat off; 952 ppm at 750 C; the feed over-cracked at 850 and 950 C |
+
+- C1 and C2 test the model too, when the stage matches its geometry (a 1 in. button under the 1.6 mm quartz
+  carrier). If the dummy coupon's center reads within 20 K of the table and its corner-to-center difference
+  within 5 K of the model's (agent-proposed limits), the model can stand in for coupon thermocouples in the
+  design work that follows. A borrowed heater of another shape is compared with its own run of the model.
+- C2's viewport: the model scales its glass to 14.1 to 15.4 MPa, against 4 to 6 MPa allowed, because the second
+  heater sits in the viewport's view (RISK-348). Shield the viewport or use a sapphire window in C2, and log its
+  rim temperature.
+- The preheat sweep's top points: in a 2 in. tube (3.5 to 4.2 s in the preheater) the model has 850 and 950 C
+  leave 23 % and 5 % ethylene and 3.6 % and 11 % benzene (RISK-349). In stage A, log the tube's ID and heated
+  length, so the residence at each point is known, and look for tar at the outlet and on the tube after the 850
+  and 950 C runs.
+
+**Extra parts** (BOM columns, notes = poc): a 2.75 in. CF or KF50 cross with a power and thermocouple
+feedthrough, a second feedthrough for C2, 0.25 mm Type K wire and alumina cement, molybdenum wire and alumina
+discs if no button heater can be borrowed, and a second low-voltage DC supply (borrow). About $700 to $1,500 on
+top of stage B's list (agent estimate). **Time:** 3 days to build stage C, 2 days for the thermocouple maps,
+then one growth day per 6 runs.
+
 ## Method
 
 1. Reference: three 10 min growths at 750 C in the hot-wall furnace with BYU's recipe (H2 ramp, then
@@ -108,6 +189,9 @@ the flow or the requirement:
    molecules leave the tube with 0.3 to 2.8 times the mean treatment's methane (run 2's parcel spread), while
    the mixed gas is within 13 % of it. With 25 to 1000 ppm O2 dosed, also read CO and water (run 3: most of
    the O2 leaves as CO with ethylene present; RISK-925).
+7. DEC-340 extension: thermocouple maps first (dummy coupon, stage A, then C1 and C2), then the preheat sweep
+   at off, 750, 850 and 950 C with the coupon at 750 C: stage A first, then C1, then C2 (C2a's shield before a
+   second heater). Stop C2 early if C1 already meets the reference limits.
 
 Repeats: 3 per condition. Held constant: catalyst batch, gas flows, growth time, substrate temperature,
 tube-to-sample gap.
@@ -123,7 +207,9 @@ tube-to-sample gap.
 | Exposure: CNT handling | moderate injury | B | I | NIOSH REL 1 ug/m3 (CIB 65): handle forests in a hood, wet wipe, nitrile gloves |
 
 A person approves the lab SOP for stage B before any test with flammable gas: name, date and place to be
-recorded here.
+recorded here. Stage C has stage B's hazards plus a second hot heater inside the cross: low-voltage DC on both
+feedthroughs, the cross's outside checked below 60 C with a contact thermometer before anyone touches it, and the
+same SOP approval before its first heat.
 
 ## Data and analysis
 

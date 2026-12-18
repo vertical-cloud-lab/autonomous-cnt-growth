@@ -44,6 +44,8 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-22 | Thermocouple plug and jack inside the KF50 tee | **open** (not scripted): mated length 47.65 mm, 180 C limit | mechanical (in-situ probe) |
 | IF-23 | Mass flow controller cable (Alicat DB9M) | **open** (not scripted): pinout recorded, about 60 mm for the hood and bend | growth with control |
 | IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line; the structural FEA proposes carrying it from the cell stands (PR 42) | in-situ with growth |
+| IF-24 | Process exhaust to the growth enclosure's exhaust collar | **open** (not scripted): two open ends with an air gap, never sealed to the duct | growth with lab layout and safety |
+| IF-25 | Water line into the process gas, and its check at the exhaust cross | **open** (not scripted): mixing tee 150 mm before the inlet cap; hygrometer on the cross | growth with control |
 
 ## 2. Fixed at integration
 
@@ -131,6 +133,18 @@ inside the enclosure face, which REQ-704 forbids (no robot part past the face pl
 tray the growth system presents outside it).
 Option (a) is the likely one; it adds a BOM line and a check to the growth model.
 
+**Options B and C (issue 84, DEC-340, agent-proposed; the checks above still read today's cell):** option C
+([`design/growth/options/`](../design/growth/options/README.md)) is a transfer mechanism by design. Two magnetically coupled arms move a quartz
+sled: a 36 in. arm along the tube and an 18 in. arm out through a 4 in. door valve, onto a fixed PEEK shelf at
+ping A's hand-off pose. That pose is 75 mm out of the face, with the carrier bottom 1059 mm above the floor, which
+sets the tube axis at 1066.6 mm and the deck top at 766.6 mm. Ping A's planner, re-run on that hardware
+([`robot_check_c.py`](../design/growth/options/robot_check_c.py), [report](../design/growth/options/cad/out/robot_check_c.md)), reaches the hand-off with the carrier
+turned to yaw 0 (long side along the tube) at all four docking corners. It keeps every robot part 29 mm from the
+face plane, with 2.0 mm from the carrier to the sled's post and 2.8 mm from the fingers to the sled. Ping A's
+growth station has the carrier at yaw 90, so its S1 and S2 poses change, and its carrier part is still
+60 x 30 x 3 mm (IF-01). The arms are BOM lines GC12, GC13, GC22 and GC23 at qty 0, so IF-02 stays open until
+DEC-340 is settled. Option B keeps today's fork path and its open IF-02 and IF-03.
+
 ### IF-04 and IF-05 Side-view height optics on the growth cell
 
 The in-situ channel that ranks first (OPT-1) is a camera and a collimated backlight on opposite sides
@@ -148,6 +162,14 @@ should re-run its model on the growth cell's geometry once the chamber is chosen
 **Since then:** IF-05 is fixed (section 2): the Edmund 62-932, with 173 mm of working distance, puts the lens
 front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off the viewport flange (at least
 15 mm needed). IF-04, the missing backlight window, is still open.
+
+**Options B and C (issue 84):** option C closes IF-04. The growth furnace has a 24 x 16 mm slot on each side, and
+the coupon sits in a flat-walled square quartz section, so the backlight shines through the front slot and the
+camera looks through the rear one. `model_c.py` checks both lines of sight, and the lens front sits 48 mm outside
+the furnace. Option B leaves IF-04 open, and its top heater's glow sits at the top of the camera's field
+(`design/growth/options/imaging-and-fouling.md`). In the coupled heat-flow model, C's window flat peaks at 2.9 MPa
+against fused quartz's 7, while B's second heater, in the viewport's view, raises the glass from A's 7.9 MPa to
+14.1 to 15.4 MPa against 4 to 6 MPa allowed (RISK-348), so B needs a shield or a sapphire window first.
 
 ### IF-07 The single top port
 
@@ -175,6 +197,11 @@ to 155 mg (1 mm forest) on 1 cm2, so the balance needs its +/-500 mg range (DEC-
 carrier, hook and chip must stay under the head's 5 g capacity less the infiltrated mass: the 44 x 32 x 1.6 mm
 quartz growth carrier alone is about 5 g, so the balance needs a lighter hanging carrier. The head's movement is
 rated to 80 C, so the hang-down needs a standoff from a 900 C chip.
+
+**Options B and C (issue 84):** neither keeps a top port over the growing forest. Option B's second heater takes
+the cross's +z port, and option C's growth zone is inside a closed furnace. The probe, the hang-down balance and a
+top-down Raman would work at-line or in a separate station. SQ-05 (growth under load) would need option D, a
+vertical tube with a cold top window. REQ-308's note records this.
 
 ### IF-08 The room
 
@@ -274,6 +301,13 @@ The cell is water-cooled and the safety matrix trips the heater on `cooling_ok`.
   or POC-302 measures the stage's convective loss before one is bought. A thermoelectric
   unit adds 0.3 to 0.6 kW to the room and a compressor unit 0.5 to 0.95 kW (run 5, `data/options.csv`). How the two
   models compare is in [`simulation/integration/`](../simulation/integration/README.md).
+
+**Options B and C (issue 84):** option C has no water-cooled cell. Its only O-rings sit 105 and 115 mm from the
+furnace bodies (`model_c.py` checks 100 mm or more), and the coupled model puts the quartz there at 22 to 44 °C
+(inlet, by preheat) and 32 °C (outlet) ([`simulation/coupled-cht/options/`](../simulation/coupled-cht/options/README.md)),
+so IF-13 closes for C. Option B keeps the cooled cross and IF-13 as it is, and adds heat: its top flange settles
+at 104 °C and the second heater's PEEK connector reads 160 to 181 °C, above PEEK's 143 °C glass transition
+(RISK-348).
 
 ### IF-14 Gas set and probe mount (not scripted)
 
@@ -406,6 +440,26 @@ Each Alicat MC (G24 to G28) takes a DB9M cable: pin 1 analog current, 2 analog o
 pin 7 (manual DOC-MANUAL-MPL p. 60; reconstruction run 18, PR 40). The hood and the cable's bend need about
 60 mm behind each controller, which the gas panel has. Control's IO-25 carries the same pinout. **Owner:**
 growth, with control.
+
+### IF-24 Process exhaust to the growth enclosure's exhaust collar (not scripted)
+
+Issue 84's gas ends (design/growth/gas-ends/README.md). Three lines leave the instrument: the bubbler's 1/2 in.
+outlet (GE09), the reliefs' 3/8 in. line (GE16) and the pump's exhaust. Each ends **open, with an air gap,
+inside the growth enclosure's exhaust collar**: never clamped or sealed to the duct, so duct suction cannot pull
+the tube below the room (F23) and a stopped fan cannot block the outlet (REQ-373). The collar's branch must
+draw at least 150 cfm (REQ-931; PR 86's site requirements). At the window's top that holds the exhaust at 1.6 %
+of the LFL counted in standard liters at 85.6 kPa (out/sizing.md S6). **Owner:** growth (the lines), with the
+lab layout (the collar's place) and safety (the flow switch, REQ-909). **Open:** the collar's position in PR 86's
+layout, and the line lengths (2.5 m assumed).
+
+### IF-25 Water line into the process gas, and its check at the exhaust cross (not scripted)
+
+MFC-W (GW01) takes argon from the line ahead of the Ar MFC G26; the saturator's outlet joins the process line
+at a 1/4 in. union tee (GW13) 150 mm upstream of the inlet cap's 1/4 in. stub (GC05). The saturator sits lower
+than the tee so liquid cannot drain toward the tube (REQ-378). The hygrometer G44 sits on the exhaust cross's
+-X port and reads the water that left the tube (F25, REQ-377). Control reads MFC-W (IO-46), the TC-720 (IO-47),
+the water valves (IO-48) and the hygrometer (IO-49); water is a recipe step's `water_ppm`. **Owner:** growth
+(plumbing) with control (cntctl/water.py, envelope `water`).
 
 ### Placement used by the animation (agent-proposed)
 

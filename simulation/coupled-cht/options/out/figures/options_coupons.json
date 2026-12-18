@@ -1,0 +1,52 @@
+{
+ "title": "Across the 15 mm coupon, B spans 33.6 K and C 1.9 K, against 12.1 K in today's cell",
+ "tag": "SIMULATED, OpenFOAM v2412 chtMultiRegionSimpleFoam, gmsh",
+ "size": "full",
+ "name": "options_coupons",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/cht/byua_950_sub15.json",
+   "what": "option A, 15 mm coupon"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/b/optB2_top950_pre0.json",
+   "what": "option B"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/c_pre750.json",
+   "what": "option C"
+  }
+ ],
+ "numbers": {
+  "A, today's cell": {
+   "center_C": 780.5,
+   "range_K": 12.1,
+   "min_C": 771.1,
+   "max_C": 783.2
+  },
+  "B, heated both sides": {
+   "center_C": 865.0,
+   "range_K": 33.6,
+   "min_C": 831.8,
+   "max_C": 865.4
+  },
+  "C, hot-wall tube": {
+   "center_C": 737.7,
+   "range_K": 1.9,
+   "min_C": 735.8,
+   "max_C": 737.8
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "fc03c7f",
+ "checks": "pass"
+}

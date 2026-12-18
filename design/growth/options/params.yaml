@@ -1,0 +1,78 @@
+# Shared numbers for the two reactor layouts developed on issue 84 (child 1), read by the CAD
+# (design/growth/options/cad/), the heat-flow cases (simulation/coupled-cht/options/), the loading
+# check and the cycle-time model. Letters follow the cold- versus hot-wall study
+# (research/edison/2026-12-15-cold-vs-hot-wall/README.md, section 4):
+#   A = the cell as drawn today (DEC-301), B = the cell heated from both sides,
+#   C = a hot-wall tube with in-situ imaging and automated transfer.
+# Every number here is agent-proposed unless a source is given. Lengths in mm, temperatures in C.
+# Frame: x along the gas flow (+x downstream), z up, y toward the back of the bench; for option C,
+# x = 0 is the growth furnace's center, which is also the coupon's center during growth.
+
+carrier:            # DEC-201 (agent-proposed, ping I): the one carrier everywhere
+  wx: 44.0          # along the gas flow
+  wy: 32.0
+  t: 1.6
+  material: fused quartz
+coupon:
+  side: 15.0
+  t: 0.5
+  catalyst_square: 13.0
+
+option_c:
+  name: hot-wall tube, in-situ imaging, automated transfer
+  tube:                     # one fused-quartz tube through both furnaces
+    od: 50.0                # MTI 2 in. tube family (50 OD x 44 ID); custom length from a glass shop
+    id: 44.0
+    length: 1240.0
+    x_inlet: -800.0         # inlet end (KF50 O-ring coupling), 100 mm upstream of the preheater body
+    x_outlet: 440.0         # outlet end (KF50 O-ring coupling), 220 mm past the growth furnace body
+  square_section:           # flat-walled window section fused into the tube at the growth zone (In 2011)
+    outer: 50.0             # 50 x 50 mm outside, 3.0 mm wall; its 44 mm square bore's corners lie outside the round
+                            # tube's bore, so each end needs a closing wall (simulation/coupled-cht/options/README.md)
+    wall: 3.0
+    length: 70.0            # centered on x = 0
+    material: fused quartz, optically polished flats (GE 214 class)
+  growth_furnace:           # zone 2: split tube furnace for the 2 in. tube, with a pair of viewing slots
+    heated_length: 200.0    # same family as the preheater (MTI OTF-1200X-S, 200 mm heated zone)
+    body_length: 440.0
+    bore: 60.0              # round channel the heat-flow model uses for the flats' radiation and gap (agent-proposed);
+                            # the CAD uses MTI's heating cavity, 85 wide x 70 mm tall (cad/library/mti/OTF-1200X-S),
+                            # which takes the 50 x 50 mm square section (corners at +-25 mm); confirm with MTI's quote
+    x_center: 0.0
+    setpoint: 750.0         # BYU recipe A, hot-wall (research/edison/2026-12-15-cold-vs-hot-wall, section 1)
+    slot_width_x: 24.0      # each slot, along the tube, through the shell and the insulation
+    slot_height_z: 16.0
+    slot_window: fused silica 1 mm cover on the shell, outside the insulation
+  preheat_furnace:          # zone 1: today's MTI furnace (G1), on the 2 in. tube
+    heated_length: 200.0
+    body_length: 440.0
+    x_center: -480.0        # heated zone from -580 to -380; 280 mm between heated-zone ends
+    setpoints: [off, 750.0, 850.0, 950.0]   # POC-301's extended sweep
+  sled:                     # fused quartz sled at the tip of the transfer rod; slides on the tube floor
+    length: 110.0
+    width: 30.0
+    runner_y: 6.0           # runners at y = +-6 mm (step into the square section's flat floor <= 1 mm)
+    carrier_top_z: -6.0     # top face of the carrier during growth (coupon top at -5.8 in its 0.3 mm pocket)
+  transfer_rod:             # magnetically coupled linear transfer arm, motorized, along the tube axis
+    stroke: 900.0
+    rod_od: 12.7
+  load_lock:                # 4.5 in. CF six-way cross downstream of the tube; robot door faces -y
+    x_center: 865.0         # today's 4.5 in. CF cross (G10) reused as the load lock
+    inner_gate: 2.5 in. pneumatic gate valve (a second G16) between the exhaust tee and the load lock
+    door: 2.5 in. pneumatic gate valve on the -y port (today's G16), the robot reaches through it
+  gas:
+    recipe: BYU A
+    total_sccm: 1200
+  camera:                   # today's in-situ camera and backlight (design/in-situ/), looking along y
+    axis_z: -4.0            # through the slot centers; the coupon's top is at z = -5.8, a 3 mm forest reaches -2.8
+
+option_b:
+  name: cell heated from both sides (de Villoria et al. 2009's fix)
+  base: today's cell (design/growth/cad/model.py), unchanged except the top port
+  top_heater:               # a second HeatWave 102746-01 button, face down, on a 2.75 in. CF flange
+    part: HeatWave 102746-01 (same as G11)
+    face_gap_to_coupon: 8.0 # heater face to the coupon's top surface
+    setpoints: [off, 850.0, 950.0]
+    flange: 2.75 in. CF power and thermocouple feedthrough, from the top reducer (G18)
+  bottom_heater_setpoint: 950.0
+  preheat_setpoints: [off, 750.0]

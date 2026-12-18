@@ -1,0 +1,277 @@
+[
+ {
+  "scenario": "1. Mains power lost during growth",
+  "event": "the building's power fails; the UPS (SF12) keeps SF1, the detectors and the horn alive for 30 min; instrument air holds",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 1.4161443552063644,
+  "sequence": "heaters and flammable valves drop at once; V7 opens and V6 stays held by SF1, so the argon purge flows through the bubbler at 1.42 kPa and replaces the tube's 2.0 L about 19 times in the UPS's 30 min. When the UPS runs out V6 closes and the tube, by then argon, cools sealed below the room",
+  "barriers": "NC flammable valves; NO purge on the UPS; CV-E1 and the bubbler's float hold air out while it cools",
+  "detected_by": "chain outputs drop with the watchdog; the record ends",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "after a long outage the tube sits up to 19 kPa below the room: the next start purges first (flammable_requires: purge_done)"
+ },
+ {
+  "scenario": "2. Power lost with the building's exhaust fan",
+  "event": "as row 1, and the fan stops, so the collar draws nothing",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 1.4161443552063644,
+  "sequence": "the purge pushes the tube's 2.0 L of process gas out of the open end in about 2 min. At recipe A's ratio the mixture's LFL is 3.1 %, so it is under 25 % of the LFL once mixed into 0.25 m3 of air, a small part of the enclosure",
+  "barriers": "air-gap discharge, so the still duct cannot seal or suck on the outlet (REQ-373); NC flammable valves",
+  "detected_by": "exhaust flow switch (REQ-909) if the fan stops alone; gas detectors on the UPS at 25 % LFL",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "the plume at the hose's end is above the LFL for a minute or two: nothing that can ignite it belongs inside the collar (IF-24)"
+ },
+ {
+  "scenario": "3. Instrument air lost during growth",
+  "event": "the building's compressed air fails; power holds",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": true,
+   "flammable_enable": true,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": false
+  },
+  "p_peak_kPa": 1.2915562772293114,
+  "sequence": "every pneumatic valve springs to its unpowered state: flammable valves close and V7 opens, but V6 (normally closed, held open by SF1 with air) closes too, so the purge stops. The tube keeps its last process gas and cools sealed; the flows fall to zero against their set points and the pressure falls below -1.0 kPa",
+  "barriers": "CV-E1 and the bubbler's float keep air out while it cools; the tube holds no oxygen to burn",
+  "detected_by": "F09 MFC_DEVIATION after 10 s; F23 as it cools",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "**finding**: the purge-on-loss-of-everything rule (interlocks.md note 1) fails on air loss alone. A check valve and a small air reservoir on V6's actuator would hold it open through an outage (a held diaphragm actuator uses almost no air). For the safety task; until then the restart purges first"
+ },
+ {
+  "scenario": "4. Purge supply runs out while the tube is hot",
+  "event": "the argon cylinder empties during growth",
+  "chain": {
+   "latched_next": false,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": false
+  },
+  "p_peak_kPa": -18.706433703753472,
+  "sequence": "purge_supply_ok trips the chain (flammable gas and heat off). With no inflow the tube cools sealed toward -18.7 kPa; the oil needs only 0.24 kPa to climb its dip tube, so the float check and CV-E1 hold it",
+  "barriers": "CV-E1 and the bubbler's float (two passive barriers)",
+  "detected_by": "purge_supply_ok (SF17); F23 at -1.0 kPa",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "air or oil enters only if both barriers leak"
+ },
+ {
+  "scenario": "5. Cracked tube during growth",
+  "event": "the quartz cracks in a hot zone (thermal shock, RISK-376)",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 0.0,
+  "sequence": "gas leaves through the crack into the furnace, where air meets it hot and it burns at the crack. A crack open more than 1.6 mm2 at 1,000 sccm (2.7 mm2 at 1,700) takes the whole flow below 0.5 kPa, since the outlet passes nothing under its 0.94 kPa threshold: F23 stops flammable gas and heat within 10 s and the purge keeps flushing the tube through the crack",
+  "barriers": "F23's lost-back-pressure check; gas detectors at 25 % LFL; the arrestor keeps a flame in the tube from the oil",
+  "detected_by": "F23 (10 s) for cracks above that size; gas_ok",
+  "checks": {
+   "P": true,
+   "A": false,
+   "L": true,
+   "D": true
+  },
+  "residual": "the one row where air meets hot flammable gas after a single failure: the tube's 2.0 L and 10 s of flow burn at the crack, not in a closed volume. A smaller crack leaves the pressure above 0.5 kPa and is found by the rate-of-rise leak check through G39 before the next run (REQ-306). EHS to accept"
+ },
+ {
+  "scenario": "6. Main outlet blocked",
+  "event": "the trap clogs, the oil gels or the line is crushed",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 3.498560533367814,
+  "sequence": "the pressure climbs from 1.29 kPa past F10 (2.5) to the reliefs' 3.45 kPa; F10 stops flammable gas and heat. The reliefs hold 3.50 kPa with the window's flow and the purge, then 3.46 kPa with the purge alone, under PS-1's 4.5",
+  "barriers": "two passive reliefs on their own line (REQ-372)",
+  "detected_by": "F10 OVERPRESSURE",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "the start-up check (cross pressure 0.3 kPa above clean) catches a loading trap before it blocks"
+ },
+ {
+  "scenario": "7. Both outlets blocked",
+  "event": "row 6 and both reliefs stuck shut (two more failures)",
+  "chain": {
+   "latched_next": false,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": false
+  },
+  "valves": {
+   "flammable": false,
+   "purge": false
+  },
+  "p_peak_kPa": 6.05160594283609,
+  "sequence": "at 1,700 sccm the pressure rises 1.55 kPa/s: F10 at 0.8 s, PS-1 at 2.1 s. PS-1 opens the chain and closes V6, so nothing feeds the tube; it peaks about 1 s of flow above 4.5 kPa and falls as the tube cools. PS-1 lets the purge back in below its reset, so a still-blocked tube is held near 4.5 kPa",
+  "barriers": "PS-1 in the safety chain with V6 (P10 in the interlock model)",
+  "detected_by": "F24 TUBE_PRESSURE_TRIP (hardware)",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "without PS-1 closing V6 the purge alone would reach 3 psig 21 s after the flammable valves close"
+ },
+ {
+  "scenario": "8. Normal cool-down",
+  "event": "growth ends; heaters off; argon purge on",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 1.4161443552063644,
+  "sequence": "the hot zones' gas shrinks by about 1.7 mL/min at first; the purge's 1000 sccm is 587 times that, so the tube stays at the bubbler's pressure and nothing is drawn back",
+  "barriers": "purge sized far above the contraction (REQ-374)",
+  "detected_by": "the cross pressure is logged; F23 if it falls",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "rows 3 and 4 cover the purge being lost"
+ },
+ {
+  "scenario": "9. Pump valve G39 opened on a full tube",
+  "event": "a software error or a manual override opens the leak-check valve during growth",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": -85.6,
+  "sequence": "the pump pulls the tube down: F23 at -1.0 kPa stops flammable gas and heat within a scan; the float and CV-E1 close, so the pump draws the tube's gas and the purge into its own exhaust line until G39 closes",
+  "barriers": "F23; the pump's exhaust ends at the collar too (IF-24)",
+  "detected_by": "F23; G39's position switch (IO-43)",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "open item: the supervisor should refuse to open G39 while the tube holds flammable gas or is hot"
+ },
+ {
+  "scenario": "10. A regulator and its MFC fail open",
+  "event": "the cylinder orifices limit the release to 48.8 slpm of hydrogen or 25.9 slpm of ethylene (design/safety)",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 4.317415883727013,
+  "sequence": "the arrestor chokes the main outlet and the reliefs carry the rest, so the tube holds 4.02 kPa (hydrogen) or 4.32 kPa (ethylene), under PS-1. The cross passes F10's 2.5 kPa within about a second and F10 closes the flammable valves (F09 after 10 s and the detectors back it up). Until then the collar's 150 cfm carries 36 % (hydrogen) or 29 % (ethylene) of the LFL",
+  "barriers": "cylinder orifices; F10; F09; gas detectors",
+  "detected_by": "F10 within a second; F09 at 10 s",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": false,
+   "D": true
+  },
+  "residual": "about 2 s above 25 % of the LFL in the exhaust (well mixed; 19 % if it went to the hood's flow): excess-flow valves do not suit flows this small (design/safety), so the orifices, F10 and the detectors are the controls (RISK-372)"
+ },
+ {
+  "scenario": "11. Water line fails",
+  "event": "the saturator's cooler stops, MFC-W sticks open, the saturator runs dry, or it is overfilled",
+  "chain": {
+   "latched_next": true,
+   "heater_enable": false,
+   "flammable_enable": false,
+   "purge_open": true
+  },
+  "valves": {
+   "flammable": false,
+   "purge": true
+  },
+  "p_peak_kPa": 1.2915562772293114,
+  "sequence": "a warm saturator gives up to 1.9 times the water; MFC-W stuck open gives up to about 680 ppm; a dry one gives none. F25 closes VW1 and VW2 and ends growth when the saturator is 1 C off or the hygrometer disagrees by a factor of two",
+  "barriers": "F25; 2 um filter, check valve CV-W, saturator below the mixing tee, fill limit (REQ-378)",
+  "detected_by": "F25 (the saturator's temperature at once; the hygrometer after the walls settle)",
+  "checks": {
+   "P": true,
+   "A": true,
+   "L": true,
+   "D": true
+  },
+  "residual": "a run with wrong water is lost, not dangerous; liquid on hot quartz is the hazard the layout prevents"
+ }
+]

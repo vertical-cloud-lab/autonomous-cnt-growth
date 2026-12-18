@@ -1,0 +1,54 @@
+{
+ "title": "The 2 in. tube holds the gas 4.2 s in the 750 °C preheater, against 0.88 s today",
+ "tag": "SIMULATED, 1D tube model with radiation, Cantera CRECK",
+ "size": "full",
+ "name": "options_gas_history",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/c_gas1d.json",
+   "what": "1D model summary"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/options/out/c_chem1d.json",
+   "what": "chemistry"
+  },
+  {
+   "commit": "file",
+   "path": "simulation/coupled-cht/out/chem/byua_950_pre_it1.json",
+   "what": "option A preheater (chem/loop.py)"
+  }
+ ],
+ "numbers": {
+  "off": {
+   "preheat_residence_s": 14.029,
+   "time_above_700C_s": 1.349,
+   "C2H2_ppm": 455.56
+  },
+  "750": {
+   "preheat_residence_s": 4.167,
+   "time_above_700C_s": 5.365,
+   "C2H2_ppm": 951.66
+  },
+  "850": {
+   "preheat_residence_s": 3.789,
+   "time_above_700C_s": 6.218,
+   "C2H2_ppm": 3275.54
+  },
+  "950": {
+   "preheat_residence_s": 3.473,
+   "time_above_700C_s": 6.434,
+   "C2H2_ppm": 4065.75
+  }
+ },
+ "notes": "",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "fc03c7f",
+ "checks": "pass"
+}

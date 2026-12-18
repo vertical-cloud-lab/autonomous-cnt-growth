@@ -39,7 +39,8 @@ EPS_OUT = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.30, "quartz
 # OpenFOAM region -> material (run 1's PART_MAT, grouped)
 REGION_MAT = {"steel": "ss304", "alu": "al6061", "glass": "kodial", "kovar": "kovar", "quartz": "quartz",
               "carrier": "quartz", "alumina": "alumina", "element": "alumina", "moly": "moly_foil", "peek": "peek",
-              "coupon": "silicon", "forest": "forest", "gap": "gap"}
+              "coupon": "silicon", "forest": "forest", "gap": "gap",
+              "element_top": "alumina"}   # options-B: the top heater's layer (its own region and set point)
 
 T3 = np.array([300.0, 800.0, 1200.0])
 

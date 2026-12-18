@@ -1,0 +1,159 @@
+# Inputs for the gas ends of option C (design/growth/gas-ends/). Every number has a source or says agent-proposed.
+# Units: kPa gauge for pressures unless named, sccm and slpm at 0 C and 1 atm (the repo's convention), mm, degC.
+
+site:
+  p_atm_kPa: 85.6                      # BYU campus, about 1,400 m: US standard atmosphere at 1,400 m (Provo's mean is close).
+                                       #   Gauge pressures don't change; standard-air dilution and valve flows do.
+  room_C: 20.0
+
+flows:
+  window_sccm: [1000, 1700]            # DEC-341 (PR 89, agent-proposed): 1,000 to 1,700 sccm at recipe A's ratio
+  recipe_ratio_c2h4_h2: 1.4            # BYU recipe A, 700:500 (design/growth/analysis/sizing.py S1)
+  mfc_full_scale_sccm: {h2: 1000, c2h4: 1000, ar: 2000, he: 1000, o2mix: 100}   # growth BOM G24 to G28
+  water_carrier_full_scale_sccm: 50    # the water line's MFC, chosen in water_options.py
+  purge_sccm: 1000                     # REQ-921's flow-limited purge through G89; safety_calcs.py purges at 1 slpm
+  rfo_release_slpm: {h2: 48.8, c2h4: 25.9}   # design/safety/README.md: 0.004 in. (H2) and 0.006 in. (C2H4) orifices
+                                             # in the cylinder valves, full-cylinder release (safety_calcs.py)
+
+gas:                                   # 20 C, 1 atm
+  lfl_vol_pct: {h2: 4.0, c2h4: 2.7}    # typical SDS values (design-for-x skill section 1); check the supplier's SDS
+  viscosity_uPa_s: {h2: 8.8, c2h4: 10.2, ar: 22.4, he: 19.6, air: 18.2, n2: 17.6}   # CRC Handbook, 20 C, rounded
+  molar_mass: {h2: 2.016, c2h4: 28.05, ar: 39.95, he: 4.003, air: 28.96, h2o: 18.015, n2: 28.01}
+
+tube:                                  # option C (design/growth/options/cad/model_c.py)
+  od_mm: 50.0
+  id_mm: 44.0
+  length_mm: 1010.0                    # x_in = -710 to x_out = +300
+  hot_length_mm: 400.0                 # two 200 mm heated zones (MTI OTF-1200X-S, GC01)
+  hot_C: 750.0                         # growth furnace set point at the window's center (DEC-341)
+  gas_volume_L: 1.99                    # inlet to the cross: sizing.py S4
+  tee_cross_volume_L: 0.45             # KF50 tee (QF50-200-T) and KF40 6-way (QF40-150-6X) with the reducer, estimate
+
+pressure:
+  # The pressure ladder, kPa gauge at the exhaust cross. Agent-proposed; the quartz limit is the maker's.
+  quartz_tube_limit: 20.7              # MTI OTF-1200X-S page, "Pressure < 3 psig"; MTI's quartz-tube warning, "<0.2 bars / 3 psi
+                                       #   / 0.02 MPa" (sources.md); 3 psi = 20.7 kPa
+  ps1_trip: 4.5                        # hardware switch PS-1 (Dwyer 1950-20-2F, set range 1.0 to 5.0 kPa) in the safety chain:
+                                       #   stops flammable gas, heat and the purge (agent-proposed set point)
+  relief_crack: 3.45                   # relief valve RV-1, Generant VRVI-250SS set at 0.5 psig (+-10 %); reseats at 50 % of set
+  relief_count: 2                      # RV-1a and RV-1b in parallel on the cross's relief port (one is marginal at full scale)
+  relief_rated_slpm_n2: 3.44           # Generant data sheet SA.SL.VRV001.G.4514, VRVI-250 with the 0.5 to 2.5 psig spring:
+                                       #   "7.7 SCFH N2" at 110 % accumulation, zero back pressure (= 3.44 slpm at 0 C). No Cv
+                                       #   is published; sizing.py fits one to this point and scales it with the square root
+                                       #   of the pressure above the set (agent model; Generant offers flow curves on request)
+  envelope_max: 2.5                    # software OVERPRESSURE (F10), control/envelope.yaml
+  envelope_min: -1.0                   # software UNDERPRESSURE (new F23), control/envelope.yaml
+  check_valve_crack: 0.70              # CV-E1, Kurt J. Lesker CV0150SVQF (growth G112): "7 mbar cracking pressure"
+  check_valve_cv_assumed: 5.0          # CV-E1 open, agent-assumed and low for a 1.5 in. bore; its flow term is under 0.05 kPa
+  arrestor_dp_kPa_per_slpm_air: 0.376  # WITT 85-10 ES without NV (143-149), data sheet chart, air: about 0.8 Nm3/h at 50 mbar,
+                                       #   1.7 at 0.1 bar, 15 at 1.0 bar, so linear (viscous) in flow; extrapolated below
+                                       #   13 slpm and scaled by viscosity for other gases (agent model)
+  trap_dp_kPa_at_100slpm: 0.1          # Lesker PFI843KF40B, clean 5 um element rated 55 cfm; agent-assumed, linear
+  bubbler_dynamic_kPa_at_20slpm: 0.2   # oil blown up the dip tube at high flow; agent-assumed, quadratic
+  trap_change_rise_kPa: 0.3            # change the trap element when the cross reads this much above its clean value
+
+bubbler:
+  oil: silicone oil, 50 cSt           # Xiameter PMX-200 50 cSt class (low vapor pressure); mineral oil also works
+  oil_density_kg_m3: 960
+  oil_surface_tension_N_m: 0.0208
+  model: Chemglass CG-4522-A-01        # oil bubbler with a ball-float check valve, two 1/2 in. compression fittings, 150 mm tall
+  immersion_mm: 25.0                   # dip-tube outlet below the oil surface: not stated by Chemglass; agent-assumed (lab
+                                       #   bubblers run 10 to 30 mm); measure on the delivered bubbler
+  dip_tube_id_mm: 7.0                  # agent-assumed
+  oil_charge_mL: 40.0                  # agent-assumed (Ace and Aldrich bubblers of this size hold about 40 mL)
+  bubbles_per_s_note: 1 to 5 bubbles per second is the usual visual target in tube-furnace SOPs (sources.md)
+
+lines:                                 # equivalent lengths, agent-proposed from the CAD routing
+  kf25_id_mm: 22.1                     # KF25 tube (1 in. OD x 0.065 wall equivalent bore, Lesker QF25 nipples)
+  kf25_len_m: 0.6
+  hose_id_mm: 10.2                     # 1/2 in. x 0.049 in. wall stainless tube (Swagelok rates 0.035 wall not for gas)
+  hose_len_m: 2.5                      # bubbler to the enclosure's exhaust collar
+  relief_line_len_m: 2.5
+  relief_line_id_mm: 7.75              # 3/8 in. x 0.035 in. wall: the 1/4 in. line would add 1.7 kPa at 12 slpm
+
+dilution:
+  enclosure_branch_cfm: 150            # REQ-931; design/lab-layout/site-requirements.md (PR 86): the reactor vent joins it
+  fume_hood_cfm: [286, 476]            # PR 86's site requirements: 4 ft hood at 60 to 100 fpm, 18 in. sash
+  target_pct_lfl: 25.0                 # NFPA 45 and the repo's REQ-908
+
+trap:                                  # tar and soot trap ahead of the flashback arrestor
+  window_tar_carbon_share: [0.0, 0.0171]   # PR 89's 1D sweep (inputs/option_c_sweep_1d.csv), trailing edge, in the window
+  condensable_share_of_tar: 0.3        # agent-proposed: benzene (most of the model's tar) stays vapor at 20 C; heavier
+                                       #   aromatics and soot condense; the CRECK C1-C3 mechanism stops at naphthalene
+  capacity_g: 50.0                     # stainless-wool foreline trap element, agent-proposed
+  flammable_hours_per_year: 2000       # agent-proposed: about 8 h a day of growth gas on 250 days
+
+cooldown:
+  furnace_rate_C_per_min: 10.0         # initial natural cooling of an MTI OTF-1200X-S from 750 C, agent-proposed
+
+water:                                 # water addition (water_options.py); agent-proposed unless a source is named
+  required_ppm: [10, 200]              # issue 84: "a controlled 0 to 200 ppm"; 0 is the saturator closed
+  window_ppm_max: 300                  # DEC-341 (PR 89): water 0 to 300 ppm in the operating window
+  saturator_C: 10.0                    # held by a thermoelectric cold plate; at least 5 C below the room, so no line condenses
+  saturator_gauge_kPa: 1.5             # the tube's 1.15 to 1.29 kPa plus the side stream's fittings
+  cost_usd: [4800, 6000]               # sum of BOM lines GW01 to GW16 (design/growth/bom.csv, 2026-12-16)
+  accuracy:
+    mfc_rdg_pct: 0.5                   # Alicat MC series: +-0.5 % of reading
+    mfc_fs_pct: 0.1                    #   plus +-0.1 % of full scale (growth BOM G24 to G28 spec, "within about 1 %")
+    process_mfc_pct: 0.8               # the H2 and C2H4 MFCs together, from the same spec
+    saturator_T_K: 0.2                 # uncalibrated thermistor; the controller holds tighter than this
+    saturator_p_kPa: 0.3               # from PT-1 plus the side stream's drop
+    saturation_pct: 1.0                # Kamphorst et al. 2026 (JVST A 44, 043411): near-complete saturation in a stainless
+                                       #   water bubbler across flows and fill levels
+  response:
+    wall_settle_min: [5, 15]           # 90 % at the coupon after a step: agent-proposed, to be measured at commissioning
+  options:
+    saturator:
+      name: "(a) Saturator on a split argon line at 10 C, metered by a 50 sccm MFC"
+      how: "argon bubbles through water at a set temperature and leaves saturated; the MFC sets how much joins the process gas"
+      range: "yes: 0.7 to 24 sccm of argon (1.4 to 48 % of full scale), and up to 408 ppm at 1,700 sccm"
+      accuracy: "about 2 % above 50 ppm, 8 % at 10 ppm (W4)"
+      response: "seconds to the mixing tee; 5 to 15 min with the walls (W5)"
+      cost: "4,800 to 6,000"
+      upkeep: "top up the water once a year or so; sweep the saturator with argon after a refill (dissolved O2)"
+      verdict: "chosen"
+    permeation:
+      name: "(b) Permeation tubes in an oven"
+      how: "water diffuses out through a polymer wall at a rate set by the oven's temperature"
+      range: "no: about 30,000 ng/min per device against the 273,000 needed, so 9 or 10 devices"
+      accuracy: "about 2 % per device once settled"
+      response: "1 to 2 h after an oven temperature change"
+      cost: "3,000 to 6,000 for the oven plus 500 to 1,000 a device (estimates; no public prices)"
+      upkeep: "devices run down; weigh them"
+      verdict: "rejected"
+    vapor_delivery:
+      name: "(c) Commercial vapor delivery (Bronkhorst liquid MFC and evaporator, LI-COR LI-610)"
+      how: "meter liquid water and evaporate it, or a dew-point generator"
+      range: "no: the smallest liquid MFC starts at 5 mg/h (61 ppm at 1,700 sccm); the LI-610 bottoms out near 6,000 ppm"
+      accuracy: "about 1 % of reading, in range"
+      response: "about a minute"
+      cost: "10,000 to 20,000 (estimate; quote only)"
+      upkeep: "degassed water supply"
+      verdict: "rejected"
+    cylinders:
+      name: "(d) Pre-blended moisture cylinders"
+      how: "a certified ppm of water in argon or helium, diluted by an MFC"
+      range: "no: blends found only to 100 ppm; about 170 ppm condenses at full cylinder pressure"
+      accuracy: "+-10 % certified, and it drifts as the cylinder empties"
+      response: "fast to the tee; the same walls"
+      cost: "300 to 800 a cylinder plus a moisture-service regulator (estimates)"
+      upkeep: "cylinder changes"
+      verdict: "rejected"
+    o2_hot_zone:
+      name: "(e) DEC-303: 1 % O2 in argon, burned with the hydrogen in the hot zone"
+      how: "O2 + 2 H2 -> 2 H2O in the preheat and growth zones"
+      range: "the flow, yes; the water, no: only 7 to 50 % of the oxygen reaches the coupon as water"
+      accuracy: "depends on the recipe and the temperatures (o2_water.md)"
+      response: "fast"
+      cost: "0 (G28 and G62 are in the BOM)"
+      upkeep: "a cylinder"
+      verdict: "rejected for option C"
+    o2_deoxo:
+      name: "(f) The same O2 into the hydrogen line, through a room-temperature deoxo catalyst (Matheson 64-1008)"
+      how: "a palladium catalyst turns O2 + 2 H2 into water before the gas meets the ethylene"
+      range: "on paper: 0.5 to 17 sccm of the 1 % mix on G28"
+      accuracy: "unknown: no published conversion at ppm levels"
+      response: "unknown; slow if the alumina support holds water"
+      cost: "about 900 (plus G28 and G62)"
+      upkeep: "catalyst life"
+      verdict: "bench test only"

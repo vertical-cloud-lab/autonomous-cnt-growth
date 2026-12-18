@@ -4,6 +4,135 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-16: agent run, issue 84, the gas train's ends for option C ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49749257980))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling's
+  request of 2026-12-16 08:03 UTC ("Btw, did you already account for bubblers or similar at the end? Use a separate
+  ping"). The ask:
+  - design the exhaust end (bubbler and check valve, relief, flashback arrestor, trap, dilution below the LFL,
+    routing);
+  - design controlled water addition (0 to 200 ppm), comparing a bubbler, a permeation tube, vapor delivery and
+    cylinders;
+  - records, interlocks, a failure-modes check, BOM, CAD and an unlisted clip.
+
+  Branch `claude/gas-ends`, [PR 91](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/91) against
+  `claude/hot-vs-cold-wall` (PR 87).
+- **Changed:** all in `design/growth/gas-ends/` unless named.
+  - The Cantera check of DEC-303's O2 line (f02cbdb).
+  - Exhaust sizing (eea9b50, then 985860b with the relief and arrestor fitted to data sheets).
+  - Water options and design (3f78f8e), and the controls: F10, F23, F24, F25, the envelope, the interlock
+    model's P10, the simulator and tests.
+  - BOM GE01 to GE18 and GW01 to GW16; REQ-371 to 378, RISK-371 to 376, DEC-370 to 372 and IF-24/25 (f1c0f5b).
+  - The failure-modes check (37ec486) and the outreach drafts (41ca1f0).
+  - The dry-carrier fix in `control/cntctl/water.py` (18a4558).
+  - Figures (f8fab3d), and the README and sources (e8634af).
+  - CAD of both ends by a forked agent (98c7a25): 56 parts, 17 checks pass, three stills, a 21 s clip uploaded
+    unlisted (https://www.youtube.com/watch?v=1rGPJ8oXWwk); GE19 (bubbler clamp, to source) from its BOM gaps.
+- **Found:**
+  - At 1,000 to 1,700 sccm the tube sits at 1.15 to 1.29 kPa gauge. The arrestor and the check valve's 0.70 kPa
+    crack set most of it (sizing S2).
+  - One relief at 0.5 psig is marginal at full scale (6.2 slpm at 4.5 kPa against 6.1 in), so the design has two.
+  - Dilution gives 1.6 % of the LFL at the window's top. A failed-open regulator gives 29 to 36 % for about 2 s.
+  - DEC-303's dilute O2 makes only 7 to 50 % water in option C.
+  - The Dwyer 1950 is not listed for hydrogen (Group B).
+  - Instrument-air loss stops the purge (V6 is normally closed).
+  - MTI cautions against more than 200 sccm through its quartz tubes.
+  - The first water model treated the MFC's flow as wet; fixed (+1.4 %).
+  - The cross's bottom face is 49 mm above the deck, so the main outlet takes the rear port and the pump valve
+    the bottom one, through a cutout in option C's deck plate (CAD).
+- **Decided (working):**
+  - Dilution, not burn-off.
+  - Open ends with an air gap at the collar.
+  - The saturator at 10 °C on argon, with a 50 sccm MFC.
+  - Water as a slow variable for the twin, set at the start of the reduce step.
+  - The failure-check criteria (P, A, L, D) are agent-proposed.
+- **Unsure / blocked:**
+  - How Hata 2004 delivered its water: the full text was blocked.
+  - The arrestor's low-flow pressure drop, read from a chart.
+  - The reliefs' flow near set, from one rated point.
+  - A Group B pressure switch.
+  - The DMT153 in hydrogen and ethylene.
+  - REQ-305's 2,000 ppm.
+  - The envelope's gas limits, below the window (PR 87 and PR 89).
+  - The collar's place in PR 86's layout.
+- **Next:**
+  - Sterling sends the drafts in `outreach/gas-ends/`.
+  - Rob answers the README's questions 1 to 3.
+  - EHS rules on dilution and the two residuals.
+  - The safety task adds an air reservoir to V6.
+  - Commissioning measures the wall settling time for water.
+- **Checks:** a full `check_all.py` run (09:49 to 10:42 UTC, while the CAD commits landed): 55 of 59 checks pass.
+  The four failures also fail on `claude/hot-vs-cold-wall`, and none comes from this work: growth assembly step 3
+  (the DAQ screws hit the DAQ) and three stale manifests (`design/integrated/out`, `operations/out`,
+  `proposal/strategy/out`; this work's BOM lines keep the first one stale). A rerun without CAD on the final tree:
+  49 pass and the same three manifests fail. The gas ends have no assembly steps yet (README open item 10).
+- **Time:** agent about 5.5 h (research, sizing, controls, records, CAD and media); person hands-on 0 h.
+
+## 2026-12-15: agent run, issue 84 child 1, hot wall versus cold wall (two attempts; [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629553315))
+
+- **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), child 1 of 3
+  (a super-Claude plan approved by Sterling). Rob's v4 comment at 2:14: "Cold wall reactors are pretty tricky compared
+  to hot wall furnaces." The ask:
+  - develop option C (hot-wall tube, the Edison synthesis's proposed baseline) and option B (today's cell heated from
+    both sides) to the depth of today's cell, including the coupled heat-flow model;
+  - write the extended POC-301 and POC-IS-01;
+  - record C as the agent-proposed baseline;
+  - draft a reply to Rob;
+  - hand clips over for v5.
+  Branch `claude/hot-vs-cold-wall`, [PR 87](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/87)
+  against `claude/video-v3`.
+- **Changed:** the first attempt (19:39 to 22:10 UTC) stopped when its allowance ran out. It committed:
+  - the shared parameters (a928571);
+  - option C's model, STEP and overview still, with DEC-340 (a1bfdd2);
+  - option B's model and still (99e664a, fc03c7f);
+  - BOM lines GC01-GC29 and GB01-GB21 at qty 0, the BOM delta, the robot hand-off in ping A's planner, cycle time,
+    the imaging and fouling plan, POC-301's extension, POC-IS-01's stage T, REQ-341-344, RISK-341-347 and the
+    interface notes (c99de20, fbe14eb);
+  - the draft reply to Rob (bc4606b);
+  - the clip scripts (2498460).
+
+  The retry (22:11 UTC on) committed what the first attempt left uncommitted: the heat-flow runs (6faf342) and the
+  loading clip (b8fa6cb). It then:
+  - put the results into DEC-340, the new RISK-348 and RISK-349, REQ-302, IF-04, IF-13, POC-301 and the twin
+    inputs (9743339);
+  - closed option C's tube at the square section's ends and re-ran its 17 checks (9743339, 88bd290);
+  - rendered, checked and uploaded (unlisted) the clips, and wrote `design/growth/options/V5-HANDOFF.md`
+    (855082b, 88bd290, febfa04, cd3d5d5). The C clips were re-rendered on the closed tube; all four pass v4's
+    `check_frames.py` and `check_flicker.py` on every span v5 uses (`clips-checks.json`);
+  - added a twelfth question card for Rob (bf10cd0) and a summary in `docs/overview.md` (9fc0c37);
+  - restored the CRLF line endings that edits from both runs had stripped from this file and from two rows of
+    `decisions/decisions.csv` (23e5afb).
+  - made the growth BOM check pass again (fe9b805). The first attempt had put the option lines' part names in
+    `cad_part`, which `bom_check.py` matches against the growth cell's own model. They are now in each line's
+    notes.
+- **Checked:** `check_all.py` on fe9b805: 54 checks pass. Four fail, and each fails the same way on `claude/video-v3`:
+  - the growth assembly's step 3, where the DAQ screws hit the DAQ (re-run on the base, same three failures);
+  - three stale provenance manifests (`design/integrated/out`, `operations/out`, `proposal/strategy/out`).
+  The control tests were skipped, because the CAD venv has no pytest.
+- **Found:** all simulated on the coarse mesh, unmeasured
+  ([`simulation/coupled-cht/options/`](simulation/coupled-cht/options/README.md)):
+  - Spread across a 15 mm coupon: 1.9 K in C (737.7 C at a 750 C furnace), 12.1 K in today's cell and 33.6 K in B
+    (865.0 C with both heaters at 950 C).
+  - Windows: B's viewport glass scales to 14.1-15.4 MPa against 4-6 allowed, and its top PEEK connector reads
+    160-181 C. C's window flat peaks at 2.9 MPa against fused quartz's 7.
+  - C's 2 in. preheat tube holds the gas 3.5-4.2 s, so 850 and 950 C over-crack the feed (benzene 3.6 and 11 %).
+    C's useful preheat is off to 750 C.
+  - The heat-flow mesher found that C's square section, as drawn, left its corners open where it met the round
+    tube. The CAD now closes each end with a wall. params.yaml's 60 mm furnace "bore" was a stand-in that the
+    square section would not fit; the CAD's MTI cavity (85 x 70 mm) takes it.
+- **Decided (working):** C's tube gets flat end walls at the square section (a glassblower's transition replaces
+  them). The renders keep `c_loading` framed close on the transfer path, with the whole-module still played
+  before it in v5. Clips are committed beside the scripts (each under 1 MB) as well as uploaded unlisted.
+- **Unsure / blocked:**
+  - DEC-301 against DEC-340 is Rob's and Sterling's (POC-301's decision rule).
+  - The 2 in. module's heating cavity needs MTI's confirmation.
+  - The B and C mesh checks are packaged for ORC and not run.
+  - The draft to Rob is not sent (Sterling sends it).
+- **Next:** Sterling reviews PR 87 and the draft reply. v5 cuts the clips in where `V5-HANDOFF.md` says. An ORC
+  session runs `simulation/coupled-cht/options/orc/`. POC-301's stage C and POC-IS-01's stage T run in Rob's lab.
+- **Time:** agent about 2.5 h (first attempt) plus about 3 h (retry) on CAD, the heat-flow model, records, clips
+  and the hand-off; person hands-on 0 h.
+
 ## 2026-12-15: v4 mechanical fixes, issue 84 child 2 (agent runs: first attempt and retry, [Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49629556688))
 
 - **Asked for:** the super-Claude hand-off on [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84)

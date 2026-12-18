@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Subsystem | in-situ characterization |
-| Status | planned (plan written 2026-12-09, before any data); dry run on simulated frames done |
+| Status | planned (plan written 2026-12-09, before any data); dry run on simulated frames done; stage T (Rob's tube furnace) added 2026-12-15 |
 | Owner | to be named (Rob's group or Sterling); plan drafted by the agent run for issue 20, 2026-12-09 |
-| Traces to | IS-Q1, IS-Q2 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-401, REQ-402, REQ-403; RISK-401, RISK-402; DEC-401, DEC-403 |
+| Traces to | IS-Q1, IS-Q2 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-401, REQ-402, REQ-403; RISK-401, RISK-402, RISK-341; DEC-401, DEC-403, DEC-340 |
 
 ## Decision this de-risks
 
@@ -54,6 +54,45 @@ the reactor, so the choice is expensive to reverse once the reactor is ordered.
   supply, filters, KG3, filter adapters, rail and mounts). All are reused in the instrument.
 - **Estimated cost and time:** $3.7k to $4.1k for lines C1 to C9 (list prices plus estimates; the viewports, C10, come only if the test enclosure needs them); 2 days of setup,
   1 day for stage A, 3 growth runs for stage B, 1 day of analysis.
+
+### Stage T: in Rob's tube furnace, now (added 2026-12-15, issue 84)
+
+The cold-wall study ([`research/edison/2026-12-15-cold-vs-hot-wall/README.md`](../../../../research/edison/2026-12-15-cold-vs-hot-wall/README.md),
+section 5, point 4) and DEC-340 (agent-proposed: a hot-wall tube as the baseline) make the hot-wall case the one
+to test first. Stage T runs in the furnace BYU already grows forests in, so it gives the hot-wall height
+precision, glow and fouling numbers without buying a reactor. It replaces stage B's "a reactor with side access"
+for the first growth runs. Option C's design (`design/growth/options/imaging-and-fouling.md`) uses these numbers
+for its slot, flat window and burn-out interval.
+
+- **T1, axial view, no change to the furnace (first):** put a fused-silica window on the tube's downstream end,
+  on the run of a tee, so the exhaust leaves through the branch. The camera looks along the tube axis at the
+  coupon's downstream edge, and the backlight shines through a second window on the upstream end, with the gas
+  inlet moved to a side port. The forest's side face then shows as a shadow, as in Robofurnace (2 Hz, 635 mm
+  working distance, 20 um resolution). C1's 173 mm working distance does not reach the middle of a 1 ft heated
+  zone from the tube end, so T1 needs a borrowed long-distance lens. Its first bar is Robofurnace's 20 um, not
+  REQ-401's 2 um.
+- **T2, side view at the end of the zone (if Rob agrees):** cut a 16 mm notch in the furnace's removable end plug
+  (a ceramic-fiber consumable, not the furnace body) and set the coupon just inside the heated zone, where C1 can
+  see it through the tube wall. A thermocouple beside the coupon records how much cooler it is there. This tests
+  REQ-401's 2 um through a curved quartz wall at a lower temperature.
+- **T3, a slot (only with Rob's and the maker's approval):** the In 2011 arrangement. If the furnace is a split
+  type, a gap at the split plane would be reversible. Exposed insulation and higher shell temperatures need a
+  safety review first. Not planned until T1 and T2 report.
+
+| No. | Criterion (stage T) | Limit | Source of the limit |
+|---|---|---|---|
+| T-a | Height noise on a static target in the hot tube, 60 s at 1 Hz | T1: 20 um rms or better; T2: 2 um rms or better | Robofurnace (T1); REQ-401 (T2) |
+| T-b | Glow, backlight off, filters in, zone at 750 C | under 1 % of the backlight-on signal | criterion 3 |
+| T-c | Hot-wall fouling: backlight transmission through the tube (or end window) after one standard growth | 80 % or more of its starting value | criterion 4, RISK-341 |
+| T-d | Burn-out recovery: transmission after 10 min of dry air at 800 C, empty tube, purged before and after | 95 % or more of the clean value | agent-proposed (`imaging-and-fouling.md`) |
+| T-e | Number of growths before T-c's 80 % is reached, with no burn-out | recorded; sets option C's burn-out interval | RISK-341 |
+
+**Extra parts for T1:** two KF25 or KF40 fused-silica viewports and a tee to match Rob's tube fittings (Lesker,
+about $300 to $600, agent estimate), and a borrowed long-distance lens. T2 needs only a spare end plug. **Time:**
+1 day to fit T1, then the same three growths as stage B. **Safety:** Rob's existing furnace SOP. The end window
+sits on the tee's run, 150 mm or more from the heated zone. The exhaust leaves through the branch. The fittings
+are leak-checked after mounting. A burn-out (T-d) needs an air valve interlocked against hydrogen and ethylene,
+with an argon purge before and after, approved in the SOP before it is run.
 
 ## Method
 

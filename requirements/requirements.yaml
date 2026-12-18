@@ -263,6 +263,12 @@
     simulation/integration/xcheck-forest-growth-md/README.md, item 4). Runs 2 and 3 also assume 1
     atm; at 88 kPa their times shrink 13 % (0.66 s within 25 K becomes 0.58 s;
     simulation/integration/xcheck-thermal-flow-power/README.md, item 6).
+    Options (issue 84, DEC-340 proposed): option C's 2 in. preheat furnace and 50/44 mm tube heat
+    304 cm3, which gives 4.1 s at 750 C and 3.3 s at 1000 C at 1200 sccm, meeting the 1 s. The
+    coupled 1D model (simulation/coupled-cht/options/) gives 4.2 s at 750 C and 3.5 to 3.8 s at 850
+    and 950 C, but over that time the gas-phase chemistry over-cracks the feed at 850 and 950 C
+    (RISK-349), so option C meets the residence and not the upper range: its useful preheat is off
+    to 750 C unless the preheat section is narrowed.
   evidence: >-
     cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration);
     cad/library/mti/TQ25D1000/part.yaml; simulation/cfd/tube/out/summary.md;
@@ -400,6 +406,9 @@
     tube gas; a purged sleeve of 10 mm bore, 15 to 30 mm long, at 100 to 200 sccm keeps the window
     below 1e-6, with a field of about +/-62 mm at the coupon (15 mm long) and a numerical aperture
     of about 0.05. Options: docs/overview.md section 7a, item 9 (DEC-332, DEC-333).
+    Options (issue 84, DEC-340 proposed): option C has no top port at the growth zone, and option
+    B's top heater takes today's top port. Either way the top approach is lost: top-down
+    measurements move at-line, and SQ-05's probe would need option D.
   evidence: >-
     simulation/thermal-fea/README.md (sections 6 and 7);
     simulation/cfd/cell3d/out/summary_sleeve10-purge200-m4.json
@@ -416,7 +425,7 @@
   verification: analysis
   verified_by: "cad/model.py load-path checks; robotics task's motion replay"
   result: null
-  result_note: null
+  result_note: "Options (issue 84, DEC-340 proposed): option C's sled rides on runners inside the 44 mm quartz tube with 1.56 mm clearance, below this requirement's 60 mm bore and 3 mm. If DEC-340 is accepted, the 60 mm bore applies to the load lock's 4 in. valves (102 mm), and the tube needs a stated exception (1.5 mm, the sled on its runners)."
   evidence: null
 
 - id: REQ-310
@@ -459,6 +468,8 @@
     jet, a lighter carrier, cooled posts); RISK-315. With the cell vented at Provo's 88 kPa and the
     pressure valve G46 built, the purge-out adds 2.1 min
     (simulation/integration/xcheck-thermal-flow-power/README.md, items 1 and 6).
+    Options (issue 84, cycle_time.py, agent estimate): today's cell 65.3 min at the 60 C pick,
+    option B 69 to 77 min, option C 32 to 53 min (furnace kept hot, sample cooled in the load lock).
   evidence: >-
     simulation/power-utilities/out/run_model.json
 
@@ -553,6 +564,75 @@
   result: null
   result_note: null
   evidence: "simulation/gas-chemistry/out/poc301/predictions.csv"
+
+# ----- issue 84, child 1 (DEC-340, agent-proposed): what options B and C need; none is accepted -----
+
+- id: REQ-341
+  statement: >-
+    Keep the side view's optical path through any hot window at 80 % or more of its clean backlight
+    transmission between cleanings, and restore it to 95 % or more with an automated cleaning step (for a
+    hot-wall tube, an air burn-out with no sample inside) that needs no manual step.
+  pass_fail: true
+  traces_to: [SQ-01, SQ-02, SQ-03, SQ-31]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84, DEC-340): 80 % from POC-IS-01's criterion 4; 95 % agent-proposed"
+  standard: null
+  verification: test
+  verified_by: "POC-IS-01 stage T (T-c, T-d, T-e)"
+  result: null
+  result_note: "Applies to option C's square quartz section (design/growth/options/imaging-and-fouling.md)."
+  evidence: null
+
+- id: REQ-342
+  statement: >-
+    Present the carrier to the robot on a fixed seat outside the growth enclosure's face, at the robot's
+    hand-off pose (carrier bottom 1059 mm above the floor, center 75 mm out of the face), with no part of
+    the transfer mechanism touching the carrier or within 2 mm of it while the robot places or picks.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): ping A's hand-off pose (design/robotics/cad/model.py); 2 mm is ping A's 1.5 mm pocket clearance plus its 0.5 mm placement error (REQ-702)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/options/robot_check_c.py (ping A's planner, growth station)"
+  result: null
+  result_note: "Option C passes at 2.0 mm (carrier to the sled's post) after two fixes: the y arm's key backs off 8 mm at the hand-off, and the seat gap grew from 0.3 to 2.0 mm."
+  evidence: "design/growth/options/cad/out/robot_check_c.md"
+
+- id: REQ-343
+  statement: >-
+    Cool the carrier from growth temperature to REQ-705's 60 C pick limit in 20 min or less, out of the
+    hot zone, so that REQ-310's run time holds.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed (issue 84): design/growth/options/cycle_time.py gives 7.4 min (helium fill) to 17.2 min (argon) for option C's sled in the load lock, lumped estimate"
+  standard: null
+  verification: test
+  verified_by: "commissioning test (to be planned); cycle_time.py (analysis)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-344
+  statement: >-
+    Calibrate the substrate's top-surface temperature against the controlling thermocouple on a dummy
+    coupon (center and one corner) from 550 to 950 C, with the offset repeatable within 10 K over three
+    runs, before REQ-301 is claimed.
+  pass_fail: true
+  traces_to: [SQ-31, SQ-32]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed (issue 84): makes REQ-301's 'after calibration' concrete; the coupled heat-flow model puts the coupon 171 K below the button heater's thermocouple in today's cell (ping J); Rob's question on how his group measured substrate temperature"
+  standard: null
+  verification: test
+  verified_by: "POC-301 extension (coupon thermocouples)"
+  result: null
+  result_note: null
+  evidence: null
 
 # ===== in-situ characterization (issue 20, PR 35); from design/in-situ/options.md section 8 =====
 
@@ -1851,3 +1931,123 @@
   result_note: null
   evidence: null
   pass_fail: true
+
+- id: REQ-371
+  statement: >-
+    Keep the growth tube between -1.0 and 2.5 kPa gauge at the exhaust cross in operation, read by a pressure transmitter (PT-1) that the supervisor checks: F10 above 2.5, F23 below -1.0 or under 0.5 kPa for 10 s while gas flows (a crack or an open joint). A pressure switch (PS-1) in the safety chain at 4.5 kPa closes flammable gas, heat and the purge stop. Every level sits below the quartz tube's 3 psig (20.7 kPa).
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S1 to S4: the window runs at 1.15 to 1.29 kPa, the purge at 1.42"
+  standard: "MTI OTF-1200X-S page, 'Pressure < 3 psig'"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; control/tests/test_faults.py (F10, F23, F24)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-372
+  statement: >-
+    Relieve the tube through a passive relief that needs no power or air, with no valve in its path, on its own line to an open end at the exhaust collar, sized to pass every MFC at full scale plus the purge (6.1 slpm) below the pressure switch's set, and each orifice-limited cylinder release below half the tube's rating.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S3: two Generant VRVI-250SS-V-.5 (0.5 psig) fitted to the data sheet's 3.44 slpm N2 at 110 % of set"
+  standard: "NFPA 45 (2024) 10.2.4.1, A.10.2.4.1 and A.10.2.4.2"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; flow test of the installed pair at commissioning"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-373
+  statement: >-
+    Discharge the process outlet, the relief line and the pump exhaust as open ends with an air gap inside the growth enclosure's exhaust collar, never sealed to the duct, so that duct suction cannot pull on the tube and a stopped fan cannot block it; count the dilution in standard liters at the site's 85.6 kPa.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S6: 1.6 % of the LFL at the window's top in 150 cfm; REQ-908 counted sea-level liters"
+  standard: "NFPA 45 (2024) 7.4.1 (no recirculation); A.9.5.3(2) (25 % of the LFL)"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-374
+  statement: >-
+    Keep air and bubbler oil out of the hot tube with two passive one-way barriers on the outlet (a spring check valve and the bubbler's float check) and an inert purge during every cool-down of at least 100 times the tube's thermal contraction; catch soot and tars ahead of them in a trap without copper, changed when the cross reads 0.3 kPa above its clean value.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/sizing.md S5 and S7 (purge 587 times the contraction at 10 K/min)"
+  standard: "NFPA 55 (2023) via NFPA 1 (2024), backflow prevention"
+  verification: analysis
+  verified_by: "design/growth/gas-ends/sizing.py; start-up self-test of the cross pressure"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/sizing.md
+
+- id: REQ-375
+  statement: >-
+    Put a hydrogen-rated flashback arrestor (stainless, without a built-in check valve) on the main outlet between the tube and the oil bubbler.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed (issue 84); NASA NSS 1740.16: use only hydrogen-rated flame arrestors; design/growth/gas-ends/README.md"
+  standard: "NASA NSS 1740.16; ISO 5175-1"
+  verification: inspection
+  verified_by: "assembly check against the BOM (GE05)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/README.md
+
+- id: REQ-376
+  statement: >-
+    Add water at the tube inlet, set per recipe step from 0 (line closed) and from 10 to 300 ppm by volume at 1,000 to 1,700 sccm, from a saturator on a split inert-gas line (no flammable gas in the liquid vessel), and reach at least 400 ppm at 1,700 sccm without new hardware.
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03, SQ-02, SQ-08]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84; DEC-341's window, water 0 to 300 ppm); design/growth/gas-ends/out/water_options.md W3. REQ-305 asks for up to 2,000 ppm: a 200 sccm MFC in parallel would add it (open question for Rob)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_water.py"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-377
+  statement: >-
+    Know the delivered water within 3 % of the set point above 50 ppm (8 % at 10 ppm) from the saturator's temperature, held within 0.2 C, its pressure and the carrier flow; check it at the exhaust cross with the hygrometer, and stop growth if the two disagree by more than a factor of two (plus 20 ppm) after the walls settle, or the saturator is more than 1 C off (F25).
+  pass_fail: true
+  traces_to: [SQ-32, SQ-35, SQ-03]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed (issue 84); design/growth/gas-ends/out/water_options.md W4 (root sum of squares)"
+  standard: null
+  verification: analysis
+  verified_by: "design/growth/gas-ends/water_options.py; control/tests/test_faults.py (F25)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/water_options.md
+
+- id: REQ-378
+  statement: >-
+    Close the water line (two normally closed valves) whenever water_ppm is 0, on F25 and on any safe stop, and keep liquid water out of the tube: the saturator below the mixing tee, filled to 60 % at most, a 2 um droplet filter and a check valve after it, and the saturator at least 5 C below the room.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: gas handling
+  source: "agent-proposed (issue 84): liquid water on hot quartz cracks it; design/growth/gas-ends/out/failure_modes.md"
+  standard: null
+  verification: inspection
+  verified_by: "assembly check; control/tests (safe stop closes the water line)"
+  result: null
+  result_note: null
+  evidence: design/growth/gas-ends/out/failure_modes.md

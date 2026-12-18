@@ -1,0 +1,30 @@
+{
+ "title": "Growth exhaust is 1.6 % of the LFL; only failed regulators pass 25 %",
+ "tag": "SIMULATED  |  sizing.py S6, mixed into 150 cfm  |  18a4558",
+ "size": "full",
+ "name": "exhaust_lfl",
+ "replaces": "",
+ "scene": "",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "design/growth/gas-ends/out/sizing.json",
+   "what": "dilution"
+  }
+ ],
+ "numbers": {
+  "growing, 1,000 sccm": 0.96,
+  "growing, 1,700 sccm": 1.63,
+  "every MFC at full scale": 1.86,
+  "ethylene regulator fails open": 28.69,
+  "hydrogen regulator fails open": 36.49,
+  "both fail open at once": 65.18
+ },
+ "notes": "Failed-open rows last about 2 s before F10 closes the valves (failure_modes.md row 10).",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "18a4558",
+ "checks": "pass"
+}

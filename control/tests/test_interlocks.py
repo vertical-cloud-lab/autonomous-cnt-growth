@@ -32,7 +32,7 @@ def test_software_cannot_close_the_chain():
     for heat in (False, True):
         for flam in (False, True):
             o = I.chain(dict(estop_ok=True, exhaust_ok=True, gas_ok=True, overtemp_ok=True, supply_ok=True,
-                             purge_supply_ok=True, endcap_closed=True, cooling_ok=True, doors_closed=True,
+                             purge_supply_ok=True, tube_pressure_ok=True, endcap_closed=True, cooling_ok=True, doors_closed=True,
                              watchdog_ok=True, reset=False, latched=False, heat_req=heat, flam_req=flam,
                              purge_close_req=True))
             assert not o["latched_next"] and not o["heater_enable"] and not o["flammable_enable"]
