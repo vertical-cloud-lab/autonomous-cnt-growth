@@ -4,6 +4,71 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-18: agent run, integration of the open PRs into one PR to main ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/50246075952))
+
+- **Asked for:** Sterling, on PR 70: one integration branch from `main`, `claude/integrate-2026-12-18`, and one
+  PR into `main` listing every source PR, merged in this order with merges only: PR 42 (with the MLIP fetch, PR 82);
+  PR 70 (with PRs 78, 85, 86 and 88); the twin stack (PRs 73 to 77, 80, 81, 99); the coupled model on ORC (PRs 83,
+  100); the option C stack (PRs 87, with PR 91's gas ends, then 89, 90, 92, 93, 94, 101); then PR 46 and PR 65 if
+  still useful. PR 79 left out (another session's).
+- **Merged:** all 21 source PRs; every head is an ancestor of the branch. PR 65 is kept as the record of the v2
+  video (`media/narrated/2026-12-12/`, with a superseded note); PR 46's visibility-planned animation is kept
+  (`design/integrated/visibility.py` is cited by `design/build-animations/`). PR 79 was already on `main`
+  (2026-12-17). PR 98 (the claude-orc seat retry) was not in the request and stays separate.
+- **Conflicts, by hand:**
+  - Records (`decisions.csv`, `risks.csv`, `requirements.yaml`, `questions.yaml`, work logs, `twin/PORTING.md`):
+    every row, requirement and entry from both sides kept; this log's CRLF endings kept.
+  - Colliding ids renumbered, the holder on `main` or PR 70 keeping the number, with every reference updated:
+    the simulation wave's DEC-524 (load-cell ranges) to DEC-526, its DEC-987 (branch circuits) to DEC-998 and its
+    RISK-312 (substrate temperature) to RISK-316; PR 46's DEC-986 (filming rules) to DEC-999; the Raman's
+    IO-44 to IO-50 to IO-50 to IO-56 (the gas ends keep IO-44 to IO-49).
+  - Control code: both features kept. F22 `COOLING_LOST` (PR 86) and F23 to F25 (the gas ends); the supervisor
+    checks `cooling_ok` and `tube_pressure_ok`; `faults.csv` regenerated.
+  - Twin policies (PR 77 and PR 70 both added them): PR 78's final version kept, since PR 77 carries only its
+    earlier commits.
+  - Documents: both sides' text kept in `docs/interfaces.md` (IF-07, IF-08, IF-12 to IF-14, IF-20, IF-24, IF-25),
+    `docs/overview.md`, the POC-301 README (exit-gas sampling step 6, the DEC-340 extension step 7) and the
+    cad-and-visualization skill.
+  - Generated files rebuilt with their scripts, never merged by hand: `bom/bom.csv`, `bom/cost.md`,
+    `bom/summary.md`, the growth and mechanical BOM summaries, `requirements/trace.md`, `control/faults.csv`,
+    `operations/out` (identical but for its run time).
+- **Coherence:** the overview's intro, section 3 and section 4, the README's "Where it stands" and CLAUDE.md now
+  tell one story: option C as the proposed baseline (DEC-340, with DEC-390's fused flat windows and DEC-341's
+  starting window), DEC-301's cold-wall cell still open and still what the BOM draws, the mobile base (DEC-711),
+  the custom indenter (DEC-524) and at-line Raman (DEC-420). A new last section of the overview summarizes issue
+  84's later runs. One slip fixed: IO-44 and IO-45 named PS-1 and PT-1 as GE15 and GE14 (they are GE18 and GE17).
+- **Checked:** `check_all.py` with the CAD environment (07:37 to 09:40 UTC, alongside the render): 95 pass, 7 fail,
+  1 skipped. Every CAD model check passes. Interfaces: 14 checks, 6 pass, 8 open as documented, 0 unexpected.
+  The roll-up is current, trace has 0 errors, and the memo quotes pass. The failures are the growth assembly's
+  step 3 (left on `main` on purpose by issue 48) and six stale manifests. Two of those were fixed afterwards by
+  regenerating (`design/integrated/out`, `operations/figures/out`); the other four are listed below. A re-run
+  of the non-CAD checks on the final tree gives 92 pass and those 4 fail.
+  - Control tests: 104 passed; `python -m cntctl interlocks` OK.
+  - `check_datasets.py`: 92 of 92.
+  - MLIP tests: the uploader 0 failed (27 checks) and the fetch copies 0 failed (51 checks, with age 1.2.1).
+  - Coupled model: `tube1d.py check` returns PR 87's model to 1e-13 K, and the `cht1` and `sweepc1` result
+    manifests pass.
+  - Twin tests: 135 of 136. `qnipv_botorch` misses its 60 s limit under load: 70.5 s here, and 75.5 s on
+    PR 70's own tree back to back.
+  - The animation re-render (7,497 frames): insertion sweeps clear; the robot still stops at frame 970 (IF-17).
+  - No file over 50 MB, nothing from `vendor-cache/`, no ORC bundles.
+- **Unsure / for Sterling:**
+  - Option C's transients (part D) were still running on ORC; the fetch lands in
+    `simulation/coupled-cht/options/transient-c/orc/results/transc1/`, following
+    `simulation/coupled-cht/options/orc-session-2026-12-18.md` and that folder's brief, steps 4 to 8.
+  - Stale manifests left for follow-ups:
+    - `simulation/power-utilities/out`: the power budget predates the hardware PRs 70 and 86 to 94 added; its
+      inventory scan lists 81 powered-looking BOM lines and 54 options with no row. The budget needs those
+      device rows before it can be regenerated.
+    - `proposal/strategy/out`: stale on `main`. Regenerating it moves the custom indenter's cost from $16,810
+      to $19,808 to $14,810 to $15,808, which four documents quote.
+    - `simulation/coupled-cht/options/sweep-c/out/figures`: C's analysis of the ORC grid (the brief's step 6).
+    - `twin/econ_out`: stale on PR 99's head.
+  - `bom/budget.yaml` adds C22 in two scenarios although PR 94 put it in the baseline, so those scenarios
+    count it twice ($15,000 to $35,000): for Rob.
+  - The committed animation is the re-render, not yet uploaded; growth step 3's H80 is the one move below
+    the visibility target and has no reason in JUSTIFY.
+
 ## 2026-12-16: agent run, issue 84, option C over time ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/49747820753))
 
 - **Asked for:** [issue 84](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/84), Sterling: option
