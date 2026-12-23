@@ -4,6 +4,41 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-23: agent run, issue 84's ORC session: `transc1` fetched, the twin's qNIPV one-year rows rerun ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51214969545))
+
+- **Asked for:** Sterling, on issue 84:
+  - fetch option C's transients (`transc1`) before the scratch purge;
+  - then rerun the twin's 24 exact-GP one-year rows with enough memory and time. Not the decade plan or tier 2,
+    and post the estimate and wait if past 5,000 core-hours.
+- **Changed:**
+  - `simulation/coupled-cht/options/transient-c/orc/results/transc1/`: the fetch records, the brief's step-5 files
+    (`out/`, `cases/`), `compare/`, `partial-post/` and the session's ORC scripts;
+  - `transient-c/orc/compare_transc1.py`;
+  - `options/orc-session-2026-12-23.md`;
+  - `twin/orc/session-2026-12-23.md`, with `pace_1y.py`;
+  - `outreach/twin/orc-long-qos-request-2026-12-23.md`, a draft, not sent.
+- **Found:**
+  - Nothing was purged. 9 bundles (38,031 files, 6.2 GB) were checked and copied to Box, OneDrive and two-key
+    artifacts 01 and 02; the new post step's 3 bundles went to artifact 03.
+  - No window failed to converge. 7 runs hung in their last window until Slurm's limit, about 720 core-hours.
+  - `tc.sbatch` never post-processed the one-way runs, and its `.meta` copies lack the stress summaries (a `cp` name
+    clash).
+  - Implicit coupling moves no answer by 2 K or 0.3 MPa. ORC's explicit 4 s run matches the runner's within 0.24 K.
+  - The medium-mesh case isn't worth its 130 core-hours.
+  - The old 24 twin rows all hit the time limit, none the memory limit. A UCB one-year row needs at least 167 h.
+- **Decided (working):**
+  - qNIPV rows at 3 days and 320 GB on m12 zen3 (array 16646278); the UCB rows held.
+  - The missing post steps ran in a shadow campaign of links, so nothing was written into the old campaign.
+  - The group scratch root was scrubbed from 32 repo copies; it is still in commit `3ca7faf`.
+- **Unsure / blocked:**
+  - Whether 72 h is enough for qNIPV: the old rows' memory at 24 h hints at a sharp slowdown past day 200.
+  - UCB needs the `long` QOS, checkpoints or a shorter horizon (Sterling).
+- **Next:**
+  - Fetch 16646278 within days of its end.
+  - A Zenodo record for `transc1` (artifacts 01 to 03; redact the group path in `transc1partial`'s provenance files).
+  - A watchdog and `max-time-windows` in `coupled.py` before the next coupled campaign.
+- **Time:** agent about 1.2 h (03:36 to 04:50 UTC); person hands-on none.
+
 ## 2026-12-18: agent run, integration of the open PRs into one PR to main ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/50246075952))
 
 - **Asked for:** Sterling, on PR 70: one integration branch from `main`, `claude/integrate-2026-12-18`, and one
