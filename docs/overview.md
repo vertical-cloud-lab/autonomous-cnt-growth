@@ -718,7 +718,7 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   durations, owners and pass criteria.
 - **Question 26 (commercial price):** in 11 public purchases since 2016, a commercial nanoindenter cost
   $114,800 to $600,678 (median $295,000). A nanoindenter plus a DMA cost $235,520 to $733,978. The
-  custom at-line station's parts and shop time come to $16,810 to $19,808
+  custom at-line station's parts and shop time come to $17,056 to $26,192
   ([`proposal/strategy/commercial-indenters.md`](../proposal/strategy/commercial-indenters.md)).
 
 ### Added by the operations run (ping H, 2026-12-12)

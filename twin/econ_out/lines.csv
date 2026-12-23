@@ -143,8 +143,8 @@ autonomous,capital,instrument,"consumables module parts (bom/bom.csv, 'Baseline'
 autonomous,capital,instrument,"control module parts (bom/bom.csv, 'Baseline'), 5 years",1,module,488.45,496.45,504.45,,,,0.0
 autonomous,capital,instrument,"electronics module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,883.39,918.85,954.32,,,,0.0
 autonomous,capital,instrument,"fab module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,469.14,1224.57,1980.0,,,,0.0
-autonomous,capital,instrument,"growth module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,7566.01,8669.11,9772.22,,,,0.0
-autonomous,capital,instrument,"in-situ module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,1158.29,1231.22,1304.15,,,,0.0
+autonomous,capital,instrument,"growth module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,9168.4,10510.4,11852.4,,,,0.0
+autonomous,capital,instrument,"in-situ module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,7964.7,10697.27,13429.84,,,,0.0
 autonomous,capital,instrument,"lab-layout module parts (bom/bom.csv, 'Baseline'), 10 years",1,module,204.0,206.0,208.0,,,,0.0
 autonomous,capital,instrument,"mechanical module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,3229.89,3868.32,4506.75,,,,0.0
 autonomous,capital,instrument,"metrology module parts (bom/bom.csv, 'Baseline'), 7 years",1,module,5163.11,8047.75,10932.39,,,,0.0
@@ -300,8 +300,8 @@ autonomous_evaporator,capital,instrument,"consumables module parts (bom/bom.csv,
 autonomous_evaporator,capital,instrument,"control module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 5 years",1,module,488.45,496.45,504.45,,,,0.0
 autonomous_evaporator,capital,instrument,"electronics module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,883.39,918.85,954.32,,,,0.0
 autonomous_evaporator,capital,instrument,"fab module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,469.14,1224.57,1980.0,,,,0.0
-autonomous_evaporator,capital,instrument,"growth module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,7566.01,8669.11,9772.22,,,,0.0
-autonomous_evaporator,capital,instrument,"in-situ module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,2872.57,5302.65,7732.72,,,,0.0
+autonomous_evaporator,capital,instrument,"growth module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,9168.4,10510.4,11852.4,,,,0.0
+autonomous_evaporator,capital,instrument,"in-situ module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,9678.99,14768.7,19858.42,,,,0.0
 autonomous_evaporator,capital,instrument,"lab-layout module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 10 years",1,module,204.0,206.0,208.0,,,,0.0
 autonomous_evaporator,capital,instrument,"mechanical module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,3229.89,3868.32,4506.75,,,,0.0
 autonomous_evaporator,capital,instrument,"metrology module parts (bom/bom.csv, 'Science case + catalyst evaporator'), 7 years",1,module,5163.11,8047.75,10932.39,,,,0.0

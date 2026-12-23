@@ -7,7 +7,7 @@ This folder answers three of Sterling's comments on the narrated status video v3
 |---|---|---|
 | 11:06 "figure out the best division (top three) including PMs." | Select **Materials Research** first and **CMMI** second; **CBET** is third. The MRI program managers on recent awards are Krystle Wilson and Beth Masimore (Materials Research), Lesley Sneed (CMMI) and Fangyu Cao (CBET). Agent-proposed, DEC-184. | [`divisions.md`](divisions.md) |
 | 10:31 "assume we're going to do all of these, and shoot for setting each up in parallel." | Flat punch, cyclic loading and bending on foil, set up together: validated by week 12 or 13, and run from one recipe file by week 15. The critical path is the KDC101 controller's lead time. Recorded as Sterling's decision, DEC-525. | [`setup-plan.md`](setup-plan.md) |
-| 9:52 "assume we'll build our own indenter, but it's good to know what the equivalent commercial price is" | A commercial nanoindenter cost $114,800 to $600,678 in 11 public purchases from 2016 to 2026, and a nanoindenter plus a DMA $235,520 to $733,978. The custom at-line station is $16,810 to $19,808 in parts and shop time. | [`commercial-indenters.md`](commercial-indenters.md) |
+| 9:52 "assume we'll build our own indenter, but it's good to know what the equivalent commercial price is" | A commercial nanoindenter cost $114,800 to $600,678 in 11 public purchases from 2016 to 2026, and a nanoindenter plus a DMA $235,520 to $733,978. The custom at-line station is $17,056 to $26,192 in parts and shop time. | [`commercial-indenters.md`](commercial-indenters.md) |
 
 A draft introductory e-mail to the top-ranked program manager is in
 [`outreach/nsf/`](../../outreach/nsf/README.md), for Sterling to send or not. Nothing was sent, and no
