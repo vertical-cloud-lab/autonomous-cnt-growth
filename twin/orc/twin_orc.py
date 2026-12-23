@@ -20,10 +20,11 @@ login node's own python3), so the plan, status, provenance and pack steps need n
 
     Chained plans (rows that checkpoint and carry on in the next job; twin/checkpoint.py, orc.sh's CHAIN):
     python3 twin_orc.py ckpt-progress DIR JOB  # JSON: each of the job's runs -> checkpoint calls, day, done
+    python3 twin_orc.py chain-gate DIR JOB     # at a job's start: "go", or "end: <why>" (its chain ended, rows done)
     python3 twin_orc.py chain DIR JOB START_EPOCH RC BEFORE_JSON
-                                               # at a job's end: keep each row's newest checkpoint (CHECKPOINTS.csv,
+                                               # at a job's end: list every checkpoint its rows kept (CHECKPOINTS.csv,
                                                # sha256), add the job to the chain's ledger (chain/job-<k>.csv, its
-                                               # core-hours) and print "continue", "done" or "stop: <why>"
+                                               # core-hours) and print "continue", "done" or "stop"
     python3 twin_orc.py chain-status DIR       # per job: jobs so far, core-hours across the chain, each row's day
 
 DIR is a plan's directory, ``$RUN_DIR/twin/<plan>`` (``RUN_DIR`` is the session's folder, ``~/cnt_hpc/runs/<thread>-<run
@@ -197,6 +198,29 @@ def cmd_provenance(out: Path, start: str, cmd: list):
             outputs.append(dict(path=str(p.relative_to(wt)), bytes=p.stat().st_size, sha256=sha256(p)))
     for p in sorted((wt / "twin" / "out" / "bench" / "runs").glob(f"*.slice-{os.environ.get('SLICE', '')}*.jsonl")):
         outputs.append(dict(path=str(p.relative_to(wt)), bytes=p.stat().st_size, sha256=sha256(p)))
+    dropped = "nothing: rows are complete records (no checkpoints, no intermediate files)"
+    ck = os.environ.get("TWIN_CKPT_DIR")
+    if ck and Path(ck).is_dir():
+        # a chained job: the checkpoint each row resumed from is an input, every checkpoint it wrote an output (paths
+        # relative to the plan's folder, where the rows' checkpoints live: ckpt/<run id>/keep/call<N>.bin)
+        pd = Path(ck).resolve().parent
+        before = {}
+        if os.environ.get("CKPT_BEFORE") and Path(os.environ["CKPT_BEFORE"]).is_file():
+            before = load(os.environ["CKPT_BEFORE"])
+        job = os.environ.get("SLURM_JOB_ID")
+        for r, pr in sorted(before.items()):
+            f = Path(ck) / r / "keep" / f"call{int(pr.get('n_calls') or 0):07d}.bin"
+            if not pr.get("done") and int(pr.get("n_calls") or 0) > 0 and f.is_file():
+                inputs.append(dict(path="<plan>/" + str(f.resolve().relative_to(pd)), bytes=f.stat().st_size,
+                                   sha256=sha256(f), role="the checkpoint this job resumed"))
+        for f in sorted(Path(ck).glob("*/keep/call*.bin")) + sorted(Path(ck).glob("*/DONE.json")):
+            h = ckpt_header(f) if f.suffix == ".bin" else None
+            if (h is not None and str(h.get("job")) == str(job)) or (f.name == "DONE.json" and str(
+                    load(f).get("job") or job) == str(job) and f.stat().st_mtime >= int(start)):
+                outputs.append(dict(path="<plan>/" + str(f.resolve().relative_to(pd)), bytes=f.stat().st_size,
+                                    sha256=sha256(f)))
+        dropped = ("nothing: every checkpoint the rows wrote is kept (<plan>/ckpt/<run id>/keep/, listed with its "
+                   "sha256 in <plan>/CHECKPOINTS.csv, bundled by orc.sh pack-ckpt)")
     commit = _run("git", "rev-parse", "HEAD").strip()
     prov = dict(
         job_id=os.environ.get("SLURM_ARRAY_JOB_ID") or os.environ.get("SLURM_JOB_ID"),
@@ -210,7 +234,7 @@ def cmd_provenance(out: Path, start: str, cmd: list):
         env_lock=dict(path=str(lock.relative_to(wt)), sha256=sha256(lock)),
         seeds="every row records its seeds (row['seeds'], row['cfg']['seed']); see twin/seeding.py",
         inputs=inputs, outputs=outputs,
-        dropped="nothing: rows are complete records (no checkpoints, no intermediate files)",
+        dropped=dropped,
     )
     out.write_text(json.dumps(prov, indent=1) + "\n")
     print(f"PROVENANCE.json: {len(inputs)} inputs, {len(outputs)} outputs")
@@ -288,8 +312,11 @@ def cmd_scrub(d: Path) -> int:
 
 
 def slurm_seconds(t: str) -> int:
-    """A Slurm time ([days-]hours:minutes:seconds, minutes, minutes:seconds, or squeue's %L) in seconds."""
+    """A Slurm time ([days-]hours:minutes:seconds, minutes, minutes:seconds, or squeue's %L) in seconds. ValueError
+    for UNLIMITED, NOT_SET, INVALID or an empty string."""
     t = t.strip()
+    if not t or not t[0].isdigit():
+        raise ValueError(f"not a Slurm time: {t!r}")
     if "-" in t:
         dd, rest = t.split("-", 1)
         p = [int(x) for x in rest.split(":")] + [0, 0]
@@ -398,34 +425,61 @@ def chain_verdict(before: dict, after: dict, elapsed_s: float, rc: int, ledger: 
     return f"continue (short job without progress, {short} of {short_max})"
 
 
+CKPT_LIST = ["run_id", "job", "slurm_job", "n_calls", "day", "why", "written_utc", "file", "bytes", "sha256",
+             "copies"]
+
+
 def keep_checkpoints(d: Path, job, after: dict, slurm_job: str) -> list:
-    """Keep each row's newest checkpoint of this job under ckpt-keep/<run id>/ and list it in CHECKPOINTS.csv."""
+    """List every checkpoint the job's rows wrote and kept (ckpt/<run id>/keep/call<N>.bin, twin/checkpoint.py) that
+    CHECKPOINTS.csv does not list yet, with its size and sha256 (CLAUDE.md's ORC provenance rules: restart and
+    checkpoint files are kept). A row whose code keeps only the rolling files gets its newest one hard-linked into
+    keep/ here, so each job leaves at least one."""
+    p = d / "CHECKPOINTS.csv"
+    listed = set()
+    if p.exists():
+        with open(p, newline="") as fh:
+            listed = {r["file"] for r in csv.DictReader(fh)}
     kept = []
     for r, pr in after.items():
-        src = d / "ckpt" / r / (pr.get("file") or "")
-        if not pr.get("file") or pr.get("file") == "DONE.json" or not src.is_file():
-            continue
-        dst = d / "ckpt-keep" / r / f"{slurm_job}-call{pr['n_calls']}.bin"
-        if dst.exists():
-            continue
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            os.link(src, dst)
-        except OSError:
-            dst.write_bytes(src.read_bytes())
-        kept.append(dict(run_id=r, job=job, slurm_job=slurm_job, n_calls=pr["n_calls"], day=pr.get("day"),
-                         file=str(dst.relative_to(d)), bytes=dst.stat().st_size, sha256=sha256(dst),
-                         copies="ORC $RUN_DIR/twin/<plan>/ckpt-keep (working space); the lab's archive after "
-                                "orc.sh pack-ckpt"))
+        rd = d / "ckpt" / r
+        src = rd / (pr.get("file") or "")
+        if pr.get("file") and pr.get("file") != "DONE.json" and src.is_file():
+            dst = rd / "keep" / f"call{int(pr['n_calls']):07d}.bin"
+            if not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    os.link(src, dst)
+                except OSError:
+                    dst.write_bytes(src.read_bytes())
+        for f in sorted((rd / "keep").glob("call*.bin")):
+            rel = str(f.relative_to(d))
+            if rel in listed:
+                continue
+            h = ckpt_header(f) or {}
+            kept.append(dict(run_id=r, job=job, slurm_job=h.get("job") or slurm_job, n_calls=h.get("n_calls"),
+                             day=h.get("day"), why=h.get("why"), written_utc=h.get("written_utc"), file=rel,
+                             bytes=f.stat().st_size, sha256=sha256(f),
+                             copies="ORC working space; the lab's archive after orc.sh pack-ckpt"))
     if kept:
-        p = d / "CHECKPOINTS.csv"
         new = not p.exists()
         with open(p, "a", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(kept[0]))
+            w = csv.DictWriter(fh, fieldnames=CKPT_LIST)
             if new:
                 w.writeheader()
             w.writerows(kept)
     return kept
+
+
+def cmd_chain_gate(d: Path, job) -> str:
+    """At the start of a chained job: go, or end: <why> (the plan job's chain has ended, or its rows are done)."""
+    led = chain_ledger(d, job)
+    last = str(led[-1]["verdict"]) if led else ""
+    if last.startswith("done") or last.startswith("stop"):
+        return f"end: the chain ended ({last})"
+    pr = ckpt_progress(d, job)
+    if pr and all(p.get("done") for p in pr.values()):
+        return "end: every row of this job is done"
+    return "go"
 
 
 def cmd_chain(d: Path, job, start: str, rc: str, before_json: str):
@@ -516,6 +570,8 @@ def main(argv) -> int:
         cmd_chain(Path(argv[1]), argv[2], argv[3], argv[4], argv[5] if len(argv) > 5 else "")
     elif c == "chain-status":
         cmd_chain_status(Path(argv[1]))
+    elif c == "chain-gate":
+        print(cmd_chain_gate(Path(argv[1]), argv[2]))
     else:
         raise SystemExit(__doc__)
     return 0

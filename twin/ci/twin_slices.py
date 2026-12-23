@@ -153,12 +153,17 @@ def cmd_manifest(path, job, log, stage, before=None):
     text = Path(log).read_text() if log and Path(log).exists() else ""
     not_started = {l.split(":", 1)[0].strip() for l in text.splitlines() if l.rstrip().endswith("not started "
                                                                                                   "(the slice's hours are up)")}
+    # a row that saved its checkpoint and stopped (twin/checkpoint.py; chained plans, twin/orc/orc.sh)
+    suspended = {l.split(":", 1)[0].strip() for l in text.splitlines()
+                 if l.rstrip().endswith("its checkpoint resumes it")}
     status = {}
     for r in j["runs"]:
         if r in prior:
             status[r] = "row (an earlier wave)"
         elif r in rows:
             status[r] = "row"
+        elif r in suspended:
+            status[r] = "suspended (its checkpoint resumes it)"
         elif r in not_started:
             status[r] = "not started"
         else:

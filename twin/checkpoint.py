@@ -33,7 +33,9 @@ each one file written to a temporary name, flushed and renamed (atomic); a heade
 the plan, the CPU, the call count, the simulated day, the payload's sha256) and the zlib-compressed pickle. A
 checkpoint is never resumed on another code tree (the code files' contents), plan (``TWIN_PLAN_ID``), CPU model,
 pin or library version: rows replay on the CPU model that made them (twin/orc/BRIEF.md), and a resumed row is only
-the uninterrupted row if every call in it ran on that CPU.
+the uninterrupted row if every call in it ran on that CPU. Every checkpoint written is also kept, as
+``keep/call<N>.bin``, a hard link to the same file (``TWIN_CKPT_KEEP=last`` keeps only the two rolling files):
+CLAUDE.md's ORC provenance rules keep restart and checkpoint files, and any of them resumes the same row.
 
 When it saves: after a live call once ``TWIN_CKPT_EVERY_S`` seconds (default 1800) have passed since the last save;
 and before a live call when the row must stop: Slurm's warning (SIGUSR1, or SIGTERM), the file ``TWIN_STOP_FILE``
@@ -87,8 +89,11 @@ class Mismatch(RuntimeError):
 # ------------------------------------------------------------------------------------------------- settings
 class Settings:
     def __init__(self, root=None, every_s=1800.0, deadline=None, margin_s=120.0, stop_file=None, plan=None,
-                 stop_after_calls=None, every_calls=None):
+                 stop_after_calls=None, every_calls=None, keep="all"):
         self.root = Path(root) if root else None
+        # "all": every checkpoint written is also kept, as keep/call<N>.bin (a hard link: no second copy on disk),
+        # which CLAUDE.md's ORC provenance rules ask for; "last": only ckpt.bin and ckpt.prev.bin
+        self.keep = keep if keep in ("all", "last") else "all"
         self.every_s = float(every_s)
         self.deadline = float(deadline) if deadline else None
         self.margin_s = float(margin_s)
@@ -104,7 +109,8 @@ class Settings:
         return cls(root=e.get("TWIN_CKPT_DIR"), every_s=e.get("TWIN_CKPT_EVERY_S", 1800.0),
                    deadline=e.get("TWIN_DEADLINE"), margin_s=e.get("TWIN_CKPT_MARGIN_S", 120.0),
                    stop_file=e.get("TWIN_STOP_FILE"), plan=e.get("TWIN_PLAN_ID"),
-                   stop_after_calls=e.get("TWIN_CKPT_STOP_AFTER_CALLS"), every_calls=e.get("TWIN_CKPT_EVERY_CALLS"))
+                   stop_after_calls=e.get("TWIN_CKPT_STOP_AFTER_CALLS"), every_calls=e.get("TWIN_CKPT_EVERY_CALLS"),
+                   keep=e.get("TWIN_CKPT_KEEP", "all"))
 
 
 # --------------------------------------------------------------------------------------------- identity
@@ -541,6 +547,14 @@ class Journal:
                     written_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     job=os.environ.get("SLURM_JOB_ID"), segments=len(self.segments) + 1)
         p = _write_atomic(self.dir, head, body)
+        if self.s.keep == "all":
+            k = self.dir / "keep" / f"call{self.i:07d}.bin"
+            k.parent.mkdir(exist_ok=True)
+            if not k.exists():
+                try:
+                    os.link(p, k)          # the rolling files are replaced, never rewritten: the link stays as is
+                except OSError:
+                    k.write_bytes(p.read_bytes())
         dt = time.time() - t0
         self.save_s.append(dt)
         self.n_saves += 1

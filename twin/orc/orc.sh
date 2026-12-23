@@ -238,15 +238,23 @@ chain_status() {  # PLAN
     python3 "$HERE/twin_orc.py" chain-status "$(plan_dir "$1")" | scrub
 }
 
-pack_ckpt() {  # PLAN -> a zstd tarball of the kept checkpoints, the list and the ledgers; prints its path and sha256
-    local d name stamp out
+pack_ckpt() {  # PLAN -> a zstd tarball of every kept checkpoint, the list and the ledgers; prints its path and sha256
+    local d name stamp out list
     need_run_dir
     d="$(plan_dir "$1")"
     name="$(basename "$d")"
     stamp="$(date -u +%Y%m%dT%H%M%SZ)"
     mkdir -p "$RUN_DIR/fetch"
     out="$RUN_DIR/fetch/twin-ckpt-$name-$stamp.tar.zst"
-    tar --zstd -cf "$out" -C "$d" $(cd "$d" && ls -d ckpt-keep CHECKPOINTS.csv chain settings.env 2>/dev/null)
+    list="$(mktemp)"
+    (
+        cd "$d"
+        [ -d ckpt ] && find ckpt \( -path "*/keep/call*.bin" -o -name DONE.json \) -type f | sort
+        ls -d CHECKPOINTS.csv chain/job-*.csv settings.env 2>/dev/null || true
+    ) >"$list"
+    [ -s "$list" ] || die "no checkpoints kept under ${d/#"$HOME"/\~}"
+    tar --zstd -cf "$out" -C "$d" -T "$list"
+    rm -f "$list"
     echo "${out#"$HOME"/} $(sha256sum "$out" | cut -c1-64) $(stat -c %s "$out")"
 }
 
