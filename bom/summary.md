@@ -1,8 +1,8 @@
 # BOM summary: bom/bom.csv
 
-Checked 2026-12-18. 706 lines, 52 vendors.
+Checked 2026-12-23. 706 lines, 52 vendors.
 
-**Total (qty > 0, priced lines): $363,065 to $577,489.** Unpriced lines: M92, R12, MTR18, MTR19.
+**Total (qty > 0, priced lines): $363,067 to $577,492.** Unpriced lines: M92, R12, MTR18, MTR19.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
@@ -19,7 +19,7 @@ Checked 2026-12-18. 706 lines, 52 vendors.
 | electronics: terminals | 814 | 935 |
 | electronics: wiring | 2,368 | 2,607 |
 | fab | 3,284 | 13,860 |
-| growth: controls | 4,354 | 4,354 |
+| growth: controls | 4,357 | 4,357 |
 | growth: exhaust and vacuum | 13,895 | 16,534 |
 | growth: frame | 2,858 | 3,018 |
 | growth: gas handling | 22,127 | 30,326 |
