@@ -1,0 +1,149 @@
+{
+ "name": "twin-window-1y-ucb-chain",
+ "experiments": [
+  "initial_twin_window"
+ ],
+ "n_runs": 12,
+ "chain": true,
+ "workers": 1,
+ "job_time": "3-00:00:00",
+ "mem": "24G",
+ "code_tree": "e1d7a3753ee081d1",
+ "commit": "f79a2c650944ec90809da471fe41be06c6e4747b",
+ "made_utc": "2026-12-23T07:12:42Z",
+ "est": {
+  "basis": "twin/out/checks/pace/pace_1y.json (sha256 e9038fdc21150fa6): the pace model's m12 hours a row, at ORC's factor 1.73; not a measurement of these rows",
+  "m12_hours_a_row": 20878.4,
+  "jobs_a_row": 295,
+  "jobs": 3540,
+  "core_h": 250540.8,
+  "usable_hours_a_job": 71.0,
+  "peak_gb_at_day": {
+   "120": 8.8,
+   "200": 129.0,
+   "365": 837.4
+  },
+  "stalls_at_day": 257.6,
+  "m12_hours_to_stall_a_row": 4321.0,
+  "jobs_to_stall_a_row": 61,
+  "chain_max_jobs": 40,
+  "if_inflight_cleared_m12_hours_a_row": 6.5,
+  "verdict": "do not submit: past the stall day one decision takes longer than a job, so the chain stops there (and CHAIN_MAX stops it after 40 jobs); see twin/orc/CHAINS.md"
+ },
+ "source": {
+  "plan": "twin-window-1y-ucb.json",
+  "code_tree": "622b4eb1e1499b99",
+  "commit": "27da30b127b941af319d7879d64989d59bb1d8f0"
+ },
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s0_1y"
+   ]
+  },
+  {
+   "job": 1,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 2,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s11_1y"
+   ]
+  },
+  {
+   "job": 3,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s1_1y"
+   ]
+  },
+  {
+   "job": 4,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s2_1y"
+   ]
+  },
+  {
+   "job": 5,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s3_1y"
+   ]
+  },
+  {
+   "job": 6,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s4_1y"
+   ]
+  },
+  {
+   "job": 7,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s5_1y"
+   ]
+  },
+  {
+   "job": 8,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s6_1y"
+   ]
+  },
+  {
+   "job": 9,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s7_1y"
+   ]
+  },
+  {
+   "job": 10,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 11,
+   "est_core_h": 20878.4,
+   "est_wall_h": 20878.4,
+   "est_jobs": 295,
+   "runs": [
+    "twin_proposed+ucb-w24_s9_1y"
+   ]
+  }
+ ]
+}

@@ -54,7 +54,17 @@ def main(argv=None) -> int:
                        "the pace model's m12 hours a row, at ORC's factor 1.73; not a measurement of these rows",
                  m12_hours_a_row=row_h, jobs_a_row=jobs_per_row, jobs=jobs_per_row * len(runs),
                  core_h=round(row_h * len(runs), 1), usable_hours_a_job=usable_h,
-                 if_inflight_cleared_m12_hours_a_row=one.get("if_inflight_cleared_m12_hours")),
+                 peak_gb_at_day=one.get("peak_gb_at_day"),
+                 stalls_at_day=one.get("stalls_on_m12_at_day"),
+                 m12_hours_to_stall_a_row=one.get("m12_hours_to_stall"),
+                 jobs_to_stall_a_row=(math.ceil(one["m12_hours_to_stall"] / usable_h)
+                                      if one.get("m12_hours_to_stall") else None),
+                 chain_max_jobs=40,
+                 if_inflight_cleared_m12_hours_a_row=one.get("if_inflight_cleared_m12_hours"),
+                 verdict=("do not submit: past the stall day one decision takes longer than a job, so the chain "
+                          "stops there (and CHAIN_MAX stops it after 40 jobs); see twin/orc/CHAINS.md"
+                          if one.get("stalls_on_m12_at_day") else
+                          "fits the chain: about {} job(s) a row".format(jobs_per_row))),
         source=dict(plan=Path(a.source).name, code_tree=src.get("code_tree"), commit=src.get("commit")),
         too_long=[],
         jobs=[dict(job=i, est_core_h=row_h, est_wall_h=row_h, est_jobs=jobs_per_row, runs=[r])
