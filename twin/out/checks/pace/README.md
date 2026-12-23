@@ -54,8 +54,10 @@ options below.
   ([`pace_probe.py`](pace_probe.py) logs every decision with its parts).
 - UCB's first decisions are on the direct path (fewer than 512 tested stripes) and cost 250 to 1,250 s even with 21
   to 168 stripes of data, because of the pending points (below). The first two were slower on the new code while
-  the other cores ran tests; the third, on quieter cores, 1.48 times faster. The memory work already showed UCB rows
-  bit for bit the same before and after ([`../memory/README.md`](../memory/README.md), all seven exact-GP arms).
+  the other cores ran tests; the third, on quieter cores, 1.48 times faster. The new row's fourth decision (day
+  102.53, 771 readings, 231 stripes) took 1,693 s; both rows were stopped there, short of day 102.6, to free the
+  cores. The memory work already showed UCB rows bit for bit the same before and after
+  ([`../memory/README.md`](../memory/README.md), all seven exact-GP arms).
 
 ## Where the time goes
 
