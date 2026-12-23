@@ -1,0 +1,491 @@
+{
+ "name": "orc_tc_cool_high725",
+ "mode": "cool",
+ "point": "high725",
+ "limit_MPa": {
+  "design": 7.0,
+  "pr89": 3.5
+ },
+ "rows": [
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 2.807,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 4.4,
+   "p99_MPa": 2.001,
+   "p999_MPa": 2.615,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 2.807,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 0.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.199,
+   "at_mm": [
+    2.9,
+    -15.0,
+    -10.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.17,
+   "p999_MPa": 0.19,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 0.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.241,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.223,
+   "p999_MPa": 0.237,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 0.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 2.4,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 1.71,
+   "p999_MPa": 2.234,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 2.4,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 300.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.25,
+   "at_mm": [
+    -0.0,
+    -15.0,
+    -10.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.229,
+   "p999_MPa": 0.248,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 300.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.288,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.256,
+   "p999_MPa": 0.285,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 300.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 2.028,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 4.4,
+   "p99_MPa": 1.449,
+   "p999_MPa": 1.89,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 2.028,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 600.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.224,
+   "at_mm": [
+    5.8,
+    -15.0,
+    -10.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.206,
+   "p999_MPa": 0.222,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 600.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.254,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.226,
+   "p999_MPa": 0.251,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 600.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 1.475,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 1.064,
+   "p999_MPa": 1.375,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 1.475,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 1200.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.177,
+   "at_mm": [
+    -5.8,
+    -15.0,
+    -10.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.164,
+   "p999_MPa": 0.175,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 1200.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.196,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.174,
+   "p999_MPa": 0.194,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 1200.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 1.085,
+   "at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 0.793,
+   "p999_MPa": 1.011,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 1.085,
+   "window_flat_at_mm": [
+    -2.8,
+    25.0,
+    -1.5
+   ],
+   "t_s": 1800.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.145,
+   "at_mm": [
+    -6.8,
+    15.0,
+    -7.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.134,
+   "p999_MPa": 0.142,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 1800.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.156,
+   "at_mm": [
+    0.0,
+    -16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.139,
+   "p999_MPa": 0.155,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 1800.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 0.699,
+   "at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 0.519,
+   "p999_MPa": 0.653,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 0.699,
+   "window_flat_at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "t_s": 2700.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.117,
+   "at_mm": [
+    -6.8,
+    15.0,
+    -7.6
+   ],
+   "ccx_s": 1.4,
+   "p99_MPa": 0.106,
+   "p999_MPa": 0.114,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 2700.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.117,
+   "at_mm": [
+    -1.7,
+    16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.104,
+   "p999_MPa": 0.116,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 2700.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 0.461,
+   "at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 0.346,
+   "p999_MPa": 0.432,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 0.461,
+   "window_flat_at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "t_s": 3600.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.098,
+   "at_mm": [
+    -6.8,
+    15.0,
+    -7.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.088,
+   "p999_MPa": 0.096,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 3600.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.091,
+   "at_mm": [
+    -1.7,
+    16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.081,
+   "p999_MPa": 0.09,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 3600.0
+  },
+  {
+   "part": "TUBE",
+   "max_principal_MPa": 0.211,
+   "at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "ccx_s": 4.3,
+   "p99_MPa": 0.16,
+   "p999_MPa": 0.198,
+   "supports": [
+    3116,
+    130,
+    3386
+   ],
+   "window_flat_max_principal_MPa": 0.211,
+   "window_flat_at_mm": [
+    -2.8,
+    -25.0,
+    -1.5
+   ],
+   "t_s": 5400.0
+  },
+  {
+   "part": "SLED",
+   "max_principal_MPa": 0.067,
+   "at_mm": [
+    -6.8,
+    15.0,
+    -7.6
+   ],
+   "ccx_s": 1.1,
+   "p99_MPa": 0.057,
+   "p999_MPa": 0.066,
+   "supports": [
+    5837,
+    1050,
+    359
+   ],
+   "t_s": 5400.0
+  },
+  {
+   "part": "CARRIER",
+   "max_principal_MPa": 0.057,
+   "at_mm": [
+    -3.4,
+    16.0,
+    -7.6
+   ],
+   "ccx_s": 0.9,
+   "p99_MPa": 0.051,
+   "p999_MPa": 0.057,
+   "supports": [
+    24087,
+    702,
+    4541
+   ],
+   "t_s": 5400.0
+  }
+ ]
+}

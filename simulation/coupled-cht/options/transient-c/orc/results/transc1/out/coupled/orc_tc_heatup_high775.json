@@ -1,0 +1,72 @@
+{
+ "name": "orc_tc_heatup_high775",
+ "mode": "heatup",
+ "point": "high775",
+ "gas": {
+  "AR": 991.6666666666667,
+  "H2": 708.3333333333333
+ },
+ "windows": 330,
+ "frd_blocks": 330,
+ "coupling": {
+  "windows": 329,
+  "iterations": 565,
+  "max_per_window": 4,
+  "not_converged": 0,
+  "not_converged_first": []
+ },
+ "final": {
+  "t_s": 3300.0,
+  "coupon_center_C": 752.7480000000002,
+  "coupon_top_mean_C": 752.4239024390245,
+  "coupon_top_min_C": 751.4599999999999,
+  "coupon_top_max_C": 753.1999999999999,
+  "coupon_spread_K": 1.740000000000009,
+  "carrier_mean_C": 751.3390934065934,
+  "carrier_min_C": 734.78,
+  "sled_mean_C": 756.3193642034548,
+  "sled_min_C": 738.84,
+  "window_out_min_C": 626.581,
+  "window_out_max_C": 727.0,
+  "window_in_min_C": 656.817,
+  "window_in_mean_C": 692.234489010989,
+  "window_dT_through_K": 22.904919390735813,
+  "tube_bottom_x0_min_C": 756.9399999999999,
+  "tube_flat_mean_C": 758.1508241904603
+ },
+ "first": {
+  "t_s": 10.0,
+  "coupon_center_C": 22.001000000000033,
+  "coupon_top_mean_C": 22.001000000000037,
+  "coupon_top_min_C": 22.001000000000033,
+  "coupon_top_max_C": 22.001000000000033,
+  "coupon_spread_K": 0.0,
+  "carrier_mean_C": 22.00174568288857,
+  "carrier_min_C": 22.001000000000033,
+  "sled_mean_C": 22.002917706333996,
+  "sled_min_C": 22.001000000000033,
+  "window_out_min_C": 22.084000000000003,
+  "window_out_max_C": 22.093000000000018,
+  "window_in_min_C": 22.05200000000002,
+  "window_in_mean_C": 22.054972527472547,
+  "window_dT_through_K": -0.03462873835027125,
+  "tube_bottom_x0_min_C": 22.040999999999997,
+  "tube_flat_mean_C": 22.07008465828688
+ },
+ "time_within_2K_of_run_end_s": 2460.0,
+ "time_within_5K_of_run_end_s": 2400.0,
+ "time_within_1K_of_run_end_s": 2500.0,
+ "coupon_change_last_60s_K": 0.0,
+ "steady_openfoam": {
+  "src": "options/transient-c/out/steady3d/tc_center_ss.json",
+  "coupon_center_C": 737.3,
+  "coupon_range_K": 1.9
+ },
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0140303766,
+  "gas_to_carrier": 0.384326376,
+  "gas_to_tube": 5.9729644,
+  "gas_to_sled": -0.462536718
+ },
+ "launch": null
+}

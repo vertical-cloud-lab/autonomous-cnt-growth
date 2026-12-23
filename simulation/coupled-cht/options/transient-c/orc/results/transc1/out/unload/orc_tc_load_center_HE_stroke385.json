@@ -1,0 +1,17 @@
+{
+ "src": "orc_tc_load_center",
+ "gas": "HE",
+ "stroke_C": 385.0,
+ "h_start_W_m2K": 23.63,
+ "T_start_mean_C": 385.0,
+ "time_carrier_below_60C_min": 4.8,
+ "time_carrier_below_50C_min": 5.6,
+ "time_sled_below_60C_min": 4.8,
+ "h_end_ratio": 0.009,
+ "ccx": {
+  "seconds": 191.1,
+  "log": "~/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/unload_orc_tc_load_center_HE_stroke385/job.log",
+  "warnings": 0
+ },
+ "note": "film coefficient follows the mean temperature of a first pass (h ~ dT^1/4)"
+}
