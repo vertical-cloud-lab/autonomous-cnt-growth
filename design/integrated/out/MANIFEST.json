@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-18T09:46:04Z",
-  "git_commit": "7f26f6fc628e9870b09e87e16f1b496e0e33cd6b",
+  "generated_utc": "2026-12-23T05:37:25Z",
+  "git_commit": "463c7e7f03917a5e528d54486f9f554ac457092d",
   "git_dirty": false,
   "sources": [
     "design/integrated/animate_assembly.py",
@@ -30,7 +30,7 @@
     "bom/cost.md",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py (assembly.mp4, still_*.png, motion_check.md, visibility.md, visibility_frames.csv, camera_plan.json; started at caa6bcd, 5335 s, 7497 frames; reconstructions only, no vendor CAD rendered); the render (98 MB) re-encoded: ffmpeg -i /tmp/assembly_render.mp4 -c:v libx264 -preset slow -crf 25 -tune animation -pix_fmt yuv420p -movflags +faststart design/integrated/out/assembly.mp4; GIF: ffmpeg -i /tmp/assembly_render.mp4 -vf \"fps=2,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=300 --colors 48 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif; design/integrated/check_interfaces.py (interfaces.json, run by check_all.py at caa6bcd, unchanged)",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --out /tmp/integ/out (assembly.mp4, still_*.png, visibility.md, visibility_frames.csv, camera_plan.json copied here; motion_check.md written here; started at 463c7e7 on claude/issue-72-20261223-0107, issue 72 after PR 102, 3760 s, 7465 frames; reconstructions only, no vendor CAD rendered; Part A plays each growth part along its insert direction, so the LabJack T7 comes straight down onto its seat: its 7.6 mm keyhole slide is checked by check_assembly.py's path, not drawn); the render (98 MB) re-encoded: ffmpeg -i /tmp/integ/out/assembly.mp4 -c:v libx264 -preset slow -crf 25 -tune animation -pix_fmt yuv420p -movflags +faststart design/integrated/out/assembly.mp4; GIF: ffmpeg -i /tmp/integ/out/assembly.mp4 -vf \"fps=2,scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 /tmp/assembly_raw.gif && gifsicle -O3 --lossy=300 --colors 48 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif; design/integrated/check_interfaces.py (interfaces.json, run by check_all.py at 2585ec7, unchanged)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -40,26 +40,26 @@
     "vtk": "9.6.2",
     "numpy": "2.5.5",
     "pillow": "13.0.0",
-    "imageio": "2.38.2",
-    "trimesh": "5.2.5",
+    "imageio": "2.39.0",
+    "trimesh": "5.2.6",
     "python-fcl": "0.7.0.11",
     "scipy": "1.18.1"
   },
   "files": [
     {
       "path": "assembly.gif",
-      "bytes": 4946483,
-      "sha256": "5483b7c3b3f8758c4ff80ff18e41eb0d01530c754bd2a34f5215e7b2a27d4229"
+      "bytes": 4753096,
+      "sha256": "92d749ec6563061525b96fd848a1423b1b38bb25aec5a9a92924677833731453"
     },
     {
       "path": "assembly.mp4",
-      "bytes": 23732106,
-      "sha256": "1d83a423aff79091a8d133b32d7345640a5bab078919363ce7585d60014b593e"
+      "bytes": 23623062,
+      "sha256": "ad054ea0b68bc7cebcf2359fbd3012ca0ea1c64227273f5cb899bc71ad942e6d"
     },
     {
       "path": "camera_plan.json",
-      "bytes": 77475,
-      "sha256": "244a50aa611b11e247abd25556cf5bf6db9a1d9714695ca1645e4229944c324d"
+      "bytes": 77113,
+      "sha256": "c847f0aec3af9fa4bf64fc84d10a7c9f3ab9a859d23bfb1bd2c83f51a311d438"
     },
     {
       "path": "interfaces.json",
@@ -69,50 +69,42 @@
     {
       "path": "motion_check.md",
       "bytes": 7803,
-      "sha256": "84216b00ffb7b472a4fde54698e5f004322c7b73614c9ccb3957475169bbdea8"
+      "sha256": "c0106b0aa08f1f03b7d94b9fa01ec3ac3f5c1e34f6d3a7048822bf67a2266b1a"
     },
     {
       "path": "still_cell.png",
-      "bytes": 275607,
-      "sha256": "d625798b52ae0489c6b4a71dea341c81cd8a99e1d659d41b0497611f80b42453"
+      "bytes": 275532,
+      "sha256": "293a2231eb1e86291ce7bbd800eb936b666a1cc08bd8e59620e70ff4114ab5f3"
     },
     {
       "path": "still_exploded.png",
-      "bytes": 297014,
-      "sha256": "92c1eeda65a7e512ccaee79adffbb5159d694c5db93b7c8017b6c9fdd63fbdec"
+      "bytes": 296903,
+      "sha256": "2ee7d51ed2a2c6bfaf007af31eb9306f7514f48dd9c367ae4e60db924884f1a0"
     },
     {
       "path": "still_ghost.png",
-      "bytes": 388967,
-      "sha256": "7553d7cc7d97c7f46fa95b8a290ae014fcf939ffac658250f8a5d08aa246bca5"
+      "bytes": 388608,
+      "sha256": "3cfb249603851c84464297f68d31817141834516f6325de9ccc033988d405307"
     },
     {
       "path": "still_growth.png",
-      "bytes": 176493,
-      "sha256": "17c29935c3750cc30151b2ed3ae1a3b48f156fe01130eb26902e93258213456a"
+      "bytes": 176288,
+      "sha256": "709c7ccf98a09c9dae18d30ae72747c6901a210a5f57007766f4b2453d48dfed"
     },
     {
       "path": "still_section.png",
-      "bytes": 252359,
-      "sha256": "ed5007f9b60b433f90c97a9dba68989cc851b4e1975100a98e8e72970ec9c4c2"
+      "bytes": 252995,
+      "sha256": "538acb521ae3f377a965851f8eac1a01a62c68c24f49a5cc443e28802fca67fd"
     },
     {
       "path": "visibility.md",
-      "bytes": 12862,
-      "sha256": "783b6b491134def3f77a58f125d97ac5d0668b39a04ae562b47191e88672de84"
+      "bytes": 12855,
+      "sha256": "8ed12968944416a7239e1c141aefa2d32e8fe13b9f728b1f7f5836f659b1332d"
     },
     {
       "path": "visibility_frames.csv",
-      "bytes": 574252,
-      "sha256": "98b45f4bf318ba61d11f285432e4b3a6f5888c9348fd3dff40faba25055e8c56"
+      "bytes": 571843,
+      "sha256": "f0154b6ba7b5047c2fc0a2bc9b43c528f9776af360c070e9a60e4fd00f8a5839"
     }
-  ],
-  "video": {
-    "assembly.mp4": "re-rendered from the merged tree at the 2026-12-18 integration (started at caa6bcd); not uploaded. The latest upload, https://www.youtube.com/watch?v=UNrAEQ3AlH4 (unlisted), is issue 41's render at 7cad4e3",
-    "superseded": [
-      "https://www.youtube.com/watch?v=dRmWr3xqKoI (unlisted; a888e7f, PR 40 integration pass, reconstructed parts)",
-      "https://www.youtube.com/watch?v=8zQ6chgDsF0 (unlisted; ccf5479, before PR 40)"
-    ]
-  },
-  "rewritten": "manifest written at 7f26f6f; the frames were rendered and measured from caa6bcd. Between the two only README.md, CLAUDE.md, docs/overview.md, operations/out, operations/figures/out and this folder's outputs changed; none is a source of this folder"
+  ]
 }

@@ -46,10 +46,10 @@ the G200X option outside the room. Paths are checked before rendering
 from our reconstructions of the makers' drawings, files, photos and video; no vendor file is rendered.
 Since issue 41 each step is filmed from the view that shows the part and its joint best, planned from a
 depth-buffer visibility score, with parts in front see-through and enclosing parts cut open; every frame is
-measured, and 133 of 134 moves keep at least 70 % of the part and 90 % of its mating features in view while
-the joint is made. The one below, growth step 3's H80 (62 % of the part in view at its lowest), has no reason
-recorded yet ([`visibility.md`](../design/integrated/out/visibility.md)). The committed MP4 was re-rendered
-from the merged tree on 2026-12-18; the YouTube cut is issue 41's render. The PR 40 version is
+measured, and all 134 moves keep at least 70 % of the part and 90 % of its mating features in view while
+the joint is made ([`visibility.md`](../design/integrated/out/visibility.md)); growth step 3's H80, once at 62 %,
+is now in full view, since the LabJack T7's keyhole screws go into the open shelf before the T7. The committed MP4
+was re-rendered on 2026-12-23 for that change (issue 72); the YouTube cut is issue 41's render. The PR 40 version is
 [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI), the PR 38 version is
 [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0), and the kickoff
 integration's version, with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
