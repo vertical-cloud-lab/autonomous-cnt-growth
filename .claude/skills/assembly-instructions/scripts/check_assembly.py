@@ -12,7 +12,10 @@ CAD replay, in step order, with only the parts fitted so far:
              anything already fitted (a part that cannot be put where the step says fails here). A step
              entry may set its own "sweep" (mm), and "as_unit": true moves all its cad_parts together
              (a sub-assembly built on the bench and offered up as one); an entry's own "cad_parts", even
-             an empty list, replaces the callout's
+             an empty list, replaces the callout's. An entry's "path" replaces `insert` for a part that
+             takes more than one straight move to seat (a keyhole: lowered, then slid): a list of
+             {"dir": [x, y, z], "mm": length} in the order the part travels, the last ending at the seat;
+             each segment is checked at --n positions. Other readers of steps.json keep using `insert`
   tools      each tool envelope (a cylinder along the fastener axis) must not hit fitted parts
 Exit 1 on any failure. Pairs listed in steps.json "allowed_contact" may touch or overlap.
 """
@@ -47,6 +50,9 @@ def structure(doc: dict) -> list[str]:
         for p in s.get("parts", []):
             if p.get("callout") not in callouts:
                 errs.append(f"step {n}: unknown callout {p.get('callout')}")
+            for g in p.get("path") or []:
+                if len(g.get("dir") or []) != 3 or not any(g["dir"]) or not float(g.get("mm", 0)) > 0:
+                    errs.append(f"step {n}: {p.get('callout')} path segment {g} needs a nonzero 'dir' and 'mm' > 0")
         if not s.get("render"):
             errs.append(f"step {n}: no render (every step gets a picture from the CAD replay)")
     gas_steps = [s["n"] for s in doc.get("steps", [])
@@ -138,10 +144,32 @@ def replay(doc: dict, model_path: Path, sweep: float, n: int) -> list[str]:
                 return t, h
         return None
 
+    def unit(v):
+        L = math.sqrt(sum(c * c for c in v))
+        return tuple(c / L for c in v)
+
+    def follow(names, shape, path):
+        """slide() along a path of straight segments [{"dir", "mm"}], in travel order: (mm of path left, hits) of
+        the first blocked position, or None when the whole path is clear."""
+        segs = [(unit(g["dir"]), float(g["mm"])) for g in path]
+        left = sum(L for _, L in segs)
+        start = [-sum(L * u[k] for u, L in segs) for k in range(3)]       # offset from the seat at the path's start
+        for u, L in segs:
+            for i in range(n + 1):
+                t = L * i / n
+                off = tuple(start[k] + t * u[k] for k in range(3))
+                h = [x for x in hits(shape.translate(off)) if not any(frozenset((nm, x[0])) in allowed for nm in names)]
+                if h:
+                    return left - t, h
+            start = [start[k] + L * u[k] for k in range(3)]
+            left -= L
+        return None
+
     for s in doc.get("steps", []):
         for p in s.get("parts", []):
             names = p["cad_parts"] if "cad_parts" in p else doc["callouts"][p["callout"]].get("cad_parts", [])
             d = p.get("insert") or doc["callouts"][p["callout"]].get("insert")
+            path = p.get("path")
             sw = float(p.get("sweep", sweep))
             ok = []
             for name in names:
@@ -154,15 +182,23 @@ def replay(doc: dict, model_path: Path, sweep: float, n: int) -> list[str]:
             groups = [ok] if (p.get("as_unit") and ok) else [[nm] for nm in ok]
             for grp in groups:
                 label = grp[0] if len(grp) == 1 else f"sub-assembly ({len(grp)} parts: {', '.join(grp)})"
-                if d:
+                if d or path:
                     shape = (parts[grp[0]]["shape"] if len(grp) == 1 else
                              cq.Workplane().add(cq.Compound.makeCompound(
                                  [v for nm in grp for v in parts[nm]["shape"].vals() if isinstance(v, cq.Shape)])))
-                    blocked = slide(grp, shape, d, sw)
+                    if path:
+                        how = " then ".join(f"{float(g['mm']):.1f} mm along {list(g['dir'])}" for g in path)
+                        blocked = follow(grp, shape, path)
+                    else:
+                        how = f"along {d}"
+                        blocked = slide(grp, shape, d, sw)
                     if blocked:
                         t, h = blocked
-                        errs.append(f"step {s['n']}: {label} inserted along {d} hits "
-                                    f"{', '.join(f'{f} ({v:.1f} mm^3)' for f, v in h)} {t:.0f} mm before seating")
+                        errs.append(f"step {s['n']}: {label} inserted {how} hits "
+                                    f"{', '.join(f'{f} ({v:.1f} mm^3)' for f, v in h)} {t:.{0 if t >= 10 else 1}f} mm "
+                                    f"before seating")
+                    elif path:
+                        lines.append(f"step {s['n']}: {label} moves {how} clear")
                     else:
                         lines.append(f"step {s['n']}: {label} slides in along {d} over {sw:.0f} mm clear")
                 fitted.extend(grp)
