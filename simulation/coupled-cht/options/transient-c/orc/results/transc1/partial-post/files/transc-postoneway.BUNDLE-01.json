@@ -1,0 +1,442 @@
+{
+ "bundle": "transc1partial_transc-postoneway_01.tar.zst",
+ "campaign": "transc1partial",
+ "job": "transc-postoneway",
+ "created_utc": "2026-12-23T04:18:20Z",
+ "files": [
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/PROVENANCE.json",
+   "bytes": 4825,
+   "sha256": "20a8ee38e57cbaaa79e7531273a1e5d51c8a1a347584cf364058536bcaacca0c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/orc_tc_load_center_ow_frozen.csv",
+   "bytes": 40492,
+   "sha256": "b681ba83d0b45740d8b7da8a49bdb7c067a02b1e7147028cfa668b8e0308bdd1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/orc_tc_load_center_ow_frozen.json",
+   "bytes": 1816,
+   "sha256": "c7509d84ed4d218b61ac76e93f31516ff753429d53aa9f841077a33796a21b1f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/post.json",
+   "bytes": 1100,
+   "sha256": "47deff49a91c0fe042059501826523f92cbd9cb536f795a0d57e5406a77b2a2e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/slurm_script-16646569_0.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_frozen.post/.prov/segment-16646569_0.json",
+   "bytes": 2582,
+   "sha256": "e07de9038af34950c2dbf5bac2fd48d5a8df1071c9779d4b027ccfc53a7b4b5c",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/PROVENANCE.json",
+   "bytes": 4840,
+   "sha256": "73f489aa2e166480e790a9533d9801e8ac8a2fcebd4db02504d0a42de49ea203",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/orc_tc_load_center_ow_radiation.csv",
+   "bytes": 40734,
+   "sha256": "3ca50a86fadf1848f5c78176458542ce43320da28b44039888c6d0eae18a3bc8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/orc_tc_load_center_ow_radiation.json",
+   "bytes": 1825,
+   "sha256": "9215862e1ab1b197b280308f7acc432dbd201f11acddddf7bc7fd16732d9ddb6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/post.json",
+   "bytes": 1103,
+   "sha256": "0994d156afb893f45091ffbe73d4a9546208e7379b9d38211957ebee38882300",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/slurm_script-16646570_1.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_ow_radiation.post/.prov/segment-16646570_1.json",
+   "bytes": 2588,
+   "sha256": "24319596498edfafba5609de94d0baf5f72a8f86a49adc5fe721f0c45c68e822",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/PROVENANCE.json",
+   "bytes": 4828,
+   "sha256": "afa5eb6a37b9e81ca5cb90d43d628e011b1fb47a03ae5834c64cbc4b337c0c2c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/orc_tc_load_high725_ow_frozen.csv",
+   "bytes": 41382,
+   "sha256": "f828b0105076bf6bfce4c445800619ef405a7e6b29358e72449f6b77be9bf88f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/orc_tc_load_high725_ow_frozen.json",
+   "bytes": 1842,
+   "sha256": "d46cfdbbcb9f04eb51c146d2f51a752d304013ee25c329fbe48abdaf3972a388",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/post.json",
+   "bytes": 1119,
+   "sha256": "321189d9e5d90cc47b70bcb2395605910e696e4074fb48a33df67b21b84c4228",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/slurm_script-16646573_4.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_frozen.post/.prov/segment-16646573_4.json",
+   "bytes": 2581,
+   "sha256": "680134c5f4bc32ac98cd2497c52c047a414afde43125dd6ea7498a70a2cf04d9",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/PROVENANCE.json",
+   "bytes": 4849,
+   "sha256": "5fda3c54ca2e9a92d2d6882f36f65edb652a38187b754020b41b26fdba5e4277",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/orc_tc_load_high725_ow_radiation.csv",
+   "bytes": 41357,
+   "sha256": "360fb825aba52db2db2c26003c7e30002e544ea24e7de4373256be44e4df6c3f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/orc_tc_load_high725_ow_radiation.json",
+   "bytes": 1865,
+   "sha256": "4beef9de47ce2e2b22d39d4b3b5588367143b3277af13282f592199008dd3c71",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/post.json",
+   "bytes": 1142,
+   "sha256": "c9593c7ec6c3a26b15675b0c9478cf4a40db3006ee3b172fbdc6a8c8b857de81",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/slurm_script-16646574_5.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725_ow_radiation.post/.prov/segment-16646574_5.json",
+   "bytes": 2594,
+   "sha256": "fcdd188610f75f812b56586664f4d8647742509d4d61013aaa24abba0c40c604",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/PROVENANCE.json",
+   "bytes": 4828,
+   "sha256": "62d34737f02165ef96877ee256a37d79a055127702c759b7af3258160a95edd7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/orc_tc_load_high775_ow_frozen.csv",
+   "bytes": 39756,
+   "sha256": "64c4f6d9d09fb6f193b2e984a0db9a042d959ea2407c998b88cc184b04840681",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/orc_tc_load_high775_ow_frozen.json",
+   "bytes": 1879,
+   "sha256": "5a66f21bd957349fa632ba53509f1067b4d26b71f47145098004745548fd40cb",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/post.json",
+   "bytes": 1138,
+   "sha256": "ff5a7c48b85087977cb388d0d405d714eaf78c77d20be26cb80f0b48a372a66a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/slurm_script-16646575_6.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_frozen.post/.prov/segment-16646575_6.json",
+   "bytes": 2581,
+   "sha256": "ba8d5fd56045ad08eb5634ac6d5552c35273b124212fdef218b0cee5eb454535",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/PROVENANCE.json",
+   "bytes": 4849,
+   "sha256": "26a4c5ac1060d6a6df96684c8d5ad757d2a05afcb60fecc11cd667fb7d8d9868",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/orc_tc_load_high775_ow_radiation.csv",
+   "bytes": 39923,
+   "sha256": "faceaa2cd8696c8cb16afb8633d56f539541c4fe26b1953030cf2b1c235fb7de",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/orc_tc_load_high775_ow_radiation.json",
+   "bytes": 1864,
+   "sha256": "9557e67bc906a23575c60fcfc86bd67356e60dcaad754005cbb4d198ab1e9c45",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/post.json",
+   "bytes": 1140,
+   "sha256": "ce26e907e4fe5f4f2ddb0af9dbf1c140ce7f5d254e825d5ec22a502d57ea1701",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/slurm_script-16646567_7.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775_ow_radiation.post/.prov/segment-16646567_7.json",
+   "bytes": 2594,
+   "sha256": "896a46085831d1784357c9705d575c08f2150013bfbc5f9f5e72f4db6d6c0c39",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/PROVENANCE.json",
+   "bytes": 4798,
+   "sha256": "3aa4f7134ca606032353d2f28258ee023605961c37639a91d79ae3b1c1236302",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/orc_tc_load_low_ow_frozen.csv",
+   "bytes": 40560,
+   "sha256": "199e33c5bca66590ee585feea9f94fccd099691a1aa21d3d402bf8bf4c033149",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/orc_tc_load_low_ow_frozen.json",
+   "bytes": 1840,
+   "sha256": "c3a10c43af9689cd7ef4dd0d8744cddc92e7d57ba922ecceaafffce9d6cc4793",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/post.json",
+   "bytes": 1120,
+   "sha256": "174ed2ca99de5037fc6aee59213f5c665957f231fed5c4288e81e9e41531765a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/slurm_script-16646571_2.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_frozen.post/.prov/segment-16646571_2.json",
+   "bytes": 2563,
+   "sha256": "2441b6f36f9b48ed43ed648837b731cce3a1cdb45d2ad828b6d2846ef70e8cd5",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/PROVENANCE.json",
+   "bytes": 4821,
+   "sha256": "82b260c0db878c141be0d7ccc73d3bee1ad5e9987ad3fc29f0195b72f6b36fd1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/orc_tc_load_low_ow_radiation.csv",
+   "bytes": 40744,
+   "sha256": "868e2976424cf2088981ae12191e6c655972200632bb9256a375a6e41449a4ed",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/orc_tc_load_low_ow_radiation.json",
+   "bytes": 1835,
+   "sha256": "93f3130def2e5855cfd90967d39b2dd8adcf13ae13882a0852229897703008fc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/post.json",
+   "bytes": 1122,
+   "sha256": "873caf0f12c8b131f24abe33a0a5ae1eef903f5d232d45dc2b5aa346183103de",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/slurm_script-16646572_3.sh",
+   "bytes": 2659,
+   "sha256": "64fbb156edd5372c04d924aef1ea3f6cdb7f6c04df2239f160001e11d9226b78",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low_ow_radiation.post/.prov/segment-16646572_3.json",
+   "bytes": 2578,
+   "sha256": "38529e094ccf64c9151c32fb6fc32a23b24f53be30e16b172ae2eb3a851db3d7",
+   "scrubbed": "yes"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": ""
+}

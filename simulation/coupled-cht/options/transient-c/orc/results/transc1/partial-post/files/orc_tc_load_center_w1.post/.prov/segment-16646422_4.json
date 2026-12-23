@@ -1,0 +1,68 @@
+{
+ "segment": "16646422_4",
+ "start_utc": "2026-12-23T04:10:51Z",
+ "start_epoch": 1797999051.910367,
+ "job": "transc-postpartial",
+ "campaign": "transc1partial",
+ "slurm": {
+  "job_id": "16646422",
+  "array_job_id": "16646417",
+  "array_task_id": "4",
+  "job_name": "transC-postpartial",
+  "partition": "m9",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m9-3-1"
+ },
+ "node": {
+  "node": "m9-3-1",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+  "cores": 28,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "1014b724fbe4f6202d4382463d45e790742d235a",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-23T04:10:54Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/post_c.py orc_tc_load_center_w1 --steady-json options/transient-c/out/steady3d/tc_center_ss.json"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "transc1partial",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "32768"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16646422_4.sh",
+  "bytes": 2889,
+  "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-51214969545/repo/simulation/coupled-cht/options/transient-c/out/steady3d/tc_center_ss.json",
+  "~/cnt_hpc/runs/84-51214969545/repo/simulation/coupled-cht/options/transient-c/post_c.py",
+  "~/cnt_hpc/runs/84-51214969545/repo/simulation/coupled-cht/options/transient-c/stress_c.py",
+  "~/cnt_hpc/shared/cht.sif",
+  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_w1/run.json",
+  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_w1/solid/nodes.npz",
+  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_w1/solid/precice-Solid-iterations.log",
+  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_w1/solid/solid.frd"
+ ],
+ "end_utc": "2026-12-23T04:11:28Z",
+ "elapsed_s": 36.8,
+ "exit_code": 0,
+ "state": "finished"
+}

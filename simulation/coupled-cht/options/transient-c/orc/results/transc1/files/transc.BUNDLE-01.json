@@ -1,0 +1,2608 @@
+{
+ "bundle": "transc1_transc_01.tar.zst",
+ "campaign": "transc1",
+ "job": "transc",
+ "created_utc": "2026-12-23T04:03:04Z",
+ "files": [
+  {
+   "path": "orc_tc_cool_center.meta/PROVENANCE.json",
+   "bytes": 5899,
+   "sha256": "65df558622d1718c6ffc331edf204465cb9abd012515d4b82ea62f82d8c7532c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/coupled.out",
+   "bytes": 477,
+   "sha256": "8ffa9e88a0b2d6f15d2bf931d15fefac70900a32a1ecfc1e414f9d4dbc2bcdf5",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/orc_spec.json",
+   "bytes": 323,
+   "sha256": "36e445fd892a192591814dcfa485c874858e79b75ed70a51f7a6c84c288f63c7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/orc_tc_cool_center.csv",
+   "bytes": 37282,
+   "sha256": "a46499a91e6131248ac83524ea8a7d9d5f9d96253bf8d643cbd19bf527186e90",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/orc_tc_cool_center.json",
+   "bytes": 2078,
+   "sha256": "5565c5d4049c3006241b6a7b0c51352457ccad7c07bad7a031f7b52787bb1581",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/orc_tc_cool_center_gasq.csv",
+   "bytes": 139945,
+   "sha256": "abc7f55e3feaa647a4ca16d7e090d5f117a6961fb0d50df1f035f0fd40cf77f3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/post.json",
+   "bytes": 1368,
+   "sha256": "9aac8baf56493c500d1998369c0a5a54e578f9e7ee2865fbedbf1aed12fcb37d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/post_steps.log",
+   "bytes": 4763,
+   "sha256": "d245b3a4d25ca429ef6d48d6099d9b7f778645e1089f3ea2541ffaaaaa5bbdef",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/slurm_script-16505885_4.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_center.meta/.prov/segment-16505885_4.json",
+   "bytes": 2955,
+   "sha256": "40769edfe00af57005840a7f979e3e6d27cd473f2244c9a61096f35e871d4dc3",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/PROVENANCE.json",
+   "bytes": 5908,
+   "sha256": "91f7b6989567bbc5ebb587d4aae941bd98103d3e4a4bdb3a99013a0a0bb86ab4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/coupled.out",
+   "bytes": 479,
+   "sha256": "0b71db61cd9a7e6e262e207fde134e587cffe607cddd7c2ded2a5080fd5c2f66",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/orc_spec.json",
+   "bytes": 326,
+   "sha256": "42c65f768556c3cf4cc5e99f6b195368396b2664e93e4c6ef530982146e963bc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/orc_tc_cool_high725.csv",
+   "bytes": 37287,
+   "sha256": "b3ce9b84ba79a4cbf7d9b208b01cb52d5dbc85418eb24cca7c7d379621700408",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/orc_tc_cool_high725.json",
+   "bytes": 2074,
+   "sha256": "18ff653ded5effa7c371ab0ce1ca21f99df992024a02101b97d350e42bf767c9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/orc_tc_cool_high725_gasq.csv",
+   "bytes": 139818,
+   "sha256": "2b0132f5a24d259e23b32d42c4be3471806a9e758f6fa03ce1eaa0a4bb9e7064",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/post.json",
+   "bytes": 1371,
+   "sha256": "e0062cca9114df0da6e53e60c558591a7f20cdc43a5dbab26fddffea1bb481ab",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/post_steps.log",
+   "bytes": 4770,
+   "sha256": "8aa01c0cfd5f7886be01504a439fe86948a28b2175907ad7407addc2eb06156f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/slurm_script-16505895_14.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high725.meta/.prov/segment-16505895_14.json",
+   "bytes": 2958,
+   "sha256": "4c716f4baab8ad0227b2c56d2060c0c6291c2854821635eafc5d4fbbd03a7956",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/PROVENANCE.json",
+   "bytes": 5906,
+   "sha256": "45c8e2944a93806c61acdfc18f9961d86cc6bb378527ec4077d9abe1d0985776",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/coupled.out",
+   "bytes": 478,
+   "sha256": "9b4d0c9235edc1f12ebf063030bcbf2c68699ff7117c28aa4ca2f1b9b2fab1ea",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/orc_spec.json",
+   "bytes": 326,
+   "sha256": "1fc41e170e6cdeaa96d5989f830f9575efbae0ee8ad99eee2b6ab49f0aa4fdbe",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/orc_tc_cool_high775.csv",
+   "bytes": 37227,
+   "sha256": "a2e2d499355d72be42872cc8239badf9588032d3a9ec6798adad08b1e9df7f13",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/orc_tc_cool_high775.json",
+   "bytes": 2101,
+   "sha256": "db3c613617d022fe633ccde147b21a86f2ac21b14c1593062a55aa493e4181b1",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/orc_tc_cool_high775_gasq.csv",
+   "bytes": 139959,
+   "sha256": "401e6dd0db870671dff1bb1ca3a18ed7e15c675b5bf1017d07b80e4a310e3d3e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/post.json",
+   "bytes": 1383,
+   "sha256": "406aa5255c6779a20500d956525d197f9d22cbb2c6ab595adf87d2ca5af41ce5",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/post_steps.log",
+   "bytes": 4777,
+   "sha256": "57e72a0ed6e95f83bf936f383d0b02af456b393b844ae85de2c02ff58ca78dc9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/slurm_script-16502534_19.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_high775.meta/.prov/segment-16502534_19.json",
+   "bytes": 2956,
+   "sha256": "b6941ab93f32e208d16ac55ac58eb73937364b92c00d527b77adb17e3f48c6f4",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/PROVENANCE.json",
+   "bytes": 5878,
+   "sha256": "2968b6927af4d90060f505abb9fcb59514f165c76c20411a5af0cb9c29f2aef8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/coupled.out",
+   "bytes": 472,
+   "sha256": "eb97caa575606910559b667fafcb61b2b5909d1ce47a5b6eca60d647afe53870",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/orc_spec.json",
+   "bytes": 314,
+   "sha256": "8f17db217e5b010e0098173c7b84cecc1f3768077e9d094c776acf3fec694e0c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/orc_tc_cool_low.csv",
+   "bytes": 37267,
+   "sha256": "b3bd248f20fcea62ea57c26363f52eebb5876d6ddfd30318461f766d29dcfc72",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/orc_tc_cool_low.json",
+   "bytes": 2117,
+   "sha256": "b284027a07d1588eac7a7fa6c6e7c93a6c2141a73cd20cef28f1f59c7880188e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/orc_tc_cool_low_gasq.csv",
+   "bytes": 141152,
+   "sha256": "a6f3b8bdf5f0c0f5088bda2732150b704056aaaf58f3eef640e57f0543eeb0fd",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/post.json",
+   "bytes": 1395,
+   "sha256": "de47ab25d92d4dc5c40f61effd4ed7ff550bf25ceaa36d7c01a08e878c82e333",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/post_steps.log",
+   "bytes": 4766,
+   "sha256": "eb2406852d8218d42f12aed854ea9d83c1057208da287dd186ad6658b111b61b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/slurm_script-16505890_9.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_cool_low.meta/.prov/segment-16505890_9.json",
+   "bytes": 2946,
+   "sha256": "b2c3df49a30027136b0655276ac57087b8a3edfca38cef06a377cec529610988",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/PROVENANCE.json",
+   "bytes": 5618,
+   "sha256": "49bba40a0adbac1b7fc1d705109b573a68c0ab6f4242164b8df35b76634c3fc4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/coupled.out",
+   "bytes": 481,
+   "sha256": "b1f1e7937c3c3ad2ea05bd23beda37952c2b184e6725700cba21d7ce2b0a64c0",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/orc_spec.json",
+   "bytes": 291,
+   "sha256": "f4a4d34133c750328058995062d9e12774c7071941c5eca37860ebdb66745959",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/slurm_script-16505881_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.meta/.prov/segment-16505881_0.json",
+   "bytes": 3573,
+   "sha256": "f4d96d89a988ab7968405b3e504f233721cdd1c14531f4e2c347bdbfc3e89c6b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/PROVENANCE.json",
+   "bytes": 5771,
+   "sha256": "b64c595161f9020f4d474955fe7ed877b21664937289fbebe74c2e875353ebf3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/coupled.out",
+   "bytes": 547,
+   "sha256": "45312a91873896057c4185a882b73e03ece8a59578ab602df7941fa472abcaa7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/orc_spec.json",
+   "bytes": 299,
+   "sha256": "bf59d8ebf431980d41b047315eb022be16445649d989f8289989a5f412c96137",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/orc_tc_heatup_center_r10.csv",
+   "bytes": 75320,
+   "sha256": "ecdad2144c20fe879817a879ebc06fd8a555a7050b53cbc38fbbee567e04af1b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/orc_tc_heatup_center_r10.json",
+   "bytes": 2067,
+   "sha256": "8b54c98751162c2f8337e7ad84a5526c590837866c03ce05893a251abc28d4de",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/orc_tc_heatup_center_r10_gasq.csv",
+   "bytes": 363960,
+   "sha256": "4b677a9796999d6b2c80af39e2b4060aeeb80395f5ff3c2398d2300493600b5e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/post.json",
+   "bytes": 1310,
+   "sha256": "90d3539486b98671d1002fc1ea17d12a5854a7fd19b8b5bb4b5f8510313d9b54",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/slurm_script-16506369_5.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center_r10.meta/.prov/segment-16506369_5.json",
+   "bytes": 2939,
+   "sha256": "c1b09b54abc623e8b180cfbfaf2efd75d4159ef94eec5e642a934398fd4d678c",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/PROVENANCE.json",
+   "bytes": 5629,
+   "sha256": "ba659c63b729697e0ba8459dd297dfe006de9d45c5914f6039f0a04cc95a9813",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/coupled.out",
+   "bytes": 504,
+   "sha256": "ee41340741f3c731c8ce173759042ccd39655b5eee4b62fae0ec78640e7cb86a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/orc_spec.json",
+   "bytes": 293,
+   "sha256": "9b1af87cfc6948755d87fa4d6ce0f93be1c1efb98b62258ccd9e46fcbaf9ae7c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/slurm_script-16505891_10.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.meta/.prov/segment-16505891_10.json",
+   "bytes": 3582,
+   "sha256": "a3e45a1d3c4dc09611d1098e04350df5d432b607d91309dcc34b847de4e54457",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/PROVENANCE.json",
+   "bytes": 5627,
+   "sha256": "4386337664c371ba006664dfa8796e66bf5b2cfdbda3f62e68f529733a28af83",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/coupled.out",
+   "bytes": 500,
+   "sha256": "8123f8e0c5e9aec73bd68320997b53b4e5c9406b0be2cfe9a723da29821557bc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/orc_spec.json",
+   "bytes": 293,
+   "sha256": "d378d5f85684de6e89e0e75e22fb3329028416ad76a29ddf95805d07a937e509",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/slurm_script-16505896_15.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.meta/.prov/segment-16505896_15.json",
+   "bytes": 3580,
+   "sha256": "c7407b463e13eff0f5f9449747f71dc7e1af5b3c837d9b6c999032bfc68137a2",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/PROVENANCE.json",
+   "bytes": 5611,
+   "sha256": "1d81759a22a790ee90cf0fdc3a3a170fdb15d6880195fdc98609cbc9d61a743a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/coupled.out",
+   "bytes": 506,
+   "sha256": "37c3995496cb45e04f8b83849d63aaae0575d6fcd8824e36a4c0c5cb5c78026e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/orc_spec.json",
+   "bytes": 285,
+   "sha256": "c76e21bf8c07403b8ccdc1fddf965f0c8575e88ff4e522108a4848fb779160ab",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/slurm_script-16505886_5.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.meta/.prov/segment-16505886_5.json",
+   "bytes": 3569,
+   "sha256": "a74f46aa40aab955331741a616b1270e55d4b9c79b8e9dcb25e18e5c6f7f1765",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/PROVENANCE.json",
+   "bytes": 7173,
+   "sha256": "e688b8dfa030b1a9d7e3efec00a13fb933f20841262441c5d2ad0a9e45c323b9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/coupled.out",
+   "bytes": 493,
+   "sha256": "09ef7bb0bc7e5583622d0b217c73054c3119749439a3d65029945b31f712c50e",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_spec.json",
+   "bytes": 393,
+   "sha256": "fa252a528a56f6df67718313de40721560630bf455d2760fe1873024bfecebe0",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center.csv",
+   "bytes": 40799,
+   "sha256": "d4f865c2273803c5e68470d4a63df9bd885462378d404de4b7c0a68e04e5d3af",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center.json",
+   "bytes": 2121,
+   "sha256": "1535db61af2c11ab5ddcf6d43c976aeedc74bb43a54168e11fcef2ffdc49611c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_AR.csv",
+   "bytes": 16145,
+   "sha256": "09b5b7fac39f2918ac335ca4ab76228b7986e2fe80b9cfe3d3609e5d1b45861c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_AR.json",
+   "bytes": 496,
+   "sha256": "dbf3afe69ceaab94d526f025476a16280b3f447aa06fd3a831dc801b376d7972",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_AR_stroke385.csv",
+   "bytes": 16046,
+   "sha256": "37876a57a630146901e166f5361bc68ee58301693e579c95ef1164e1b0524ae8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_AR_stroke385.json",
+   "bytes": 534,
+   "sha256": "6d32c01cef425ce7d4d5856b9aad9b10677d062e3300f4046ddd171109a6a2b2",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_HE.csv",
+   "bytes": 15981,
+   "sha256": "bcfb7aaf01e6158ee29aa234249b786bdf9cf6d51eeb232a5c64f598c5af5480",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_HE.json",
+   "bytes": 496,
+   "sha256": "5ff973eee94cec89ef551d7dd726286e6ce885f62dba7e7b281fed3d87e704e3",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_HE_stroke385.csv",
+   "bytes": 15917,
+   "sha256": "d151429083e74a463d283cda791ee603c9fcbfdcda9ee2e1acb80324aa5e1905",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_HE_stroke385.json",
+   "bytes": 507,
+   "sha256": "4b23acf65d3a777707a7aa4b61f72018a18fccb318b69689f3b000c7ca51b6b4",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/orc_tc_load_center_gasq.csv",
+   "bytes": 148765,
+   "sha256": "127bc670c50f606c246f73ab50b5df96ef0ffbf1d011b953d64f7e4a874a30b9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/post.json",
+   "bytes": 1365,
+   "sha256": "de347b76581b405d3bf017139b452bfed8341ac964005122d97b97cefcecfd4b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/post_steps.log",
+   "bytes": 8441,
+   "sha256": "6c7c838c921d0922562ec0049419a80ac3efb0dccc88571f226a2d541f69220f",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center.meta/slurm_script-16505882_1.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center.meta/.prov/segment-16505882_1.json",
+   "bytes": 3008,
+   "sha256": "1317818ec21a470fa7b1122a12a81240b589d9ffaaa8ff95810931ce6befdef0",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/PROVENANCE.json",
+   "bytes": 5717,
+   "sha256": "8d9561f7d0cb78202a24abf9ce69fbf6e7777473759a3b317f7f4a04ead5a900",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/coupled.out",
+   "bytes": 426,
+   "sha256": "33f96540aba871431c87b94ed5fee5fb5f1083848be2478fee52b6fdcb9423e3",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/orc_spec.json",
+   "bytes": 361,
+   "sha256": "b437d24243f549e89eb33bc9b84740868c2799b4a5f153642f8962744fd40bf2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/slurm_script-16506367_2.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.meta/.prov/segment-16506367_2.json",
+   "bytes": 3665,
+   "sha256": "d7393e433e791c3d64f4d55e5b146e908c0f34df44da3ddcd8f9c5da1dfd4685",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/PROVENANCE.json",
+   "bytes": 5709,
+   "sha256": "9227db4a938aa116f56a32c1ef7799199f8bda7aec21494db5ceee2e47a1cc74",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/coupled.out",
+   "bytes": 412,
+   "sha256": "71bba2e105afeb3db64744573de48189d66c45b0b2e2ae9b1c50fd632a9747e1",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/orc_spec.json",
+   "bytes": 355,
+   "sha256": "0726696c3071d998c3b50604fe07184978edbce309d12dd5492e6d6c563e6ef9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/slurm_script-16506365_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.meta/.prov/segment-16506365_0.json",
+   "bytes": 3663,
+   "sha256": "273acb3430b0669b67a5fb007f998eadbcf00b64654ac8ab4cd12e2f0a605ff0",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/PROVENANCE.json",
+   "bytes": 5706,
+   "sha256": "012ccd1cb8c9e5e68640e60973092b693dab1cf35041145810d6f59cd99d8377",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/coupled.out",
+   "bytes": 412,
+   "sha256": "80868951a26fd759bf330b67f2fdca4a6923c84f413625b1f8b00e225f65a837",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/orc_spec.json",
+   "bytes": 356,
+   "sha256": "685e5d9944f1498bcf526b3f00f35c3da04ac371788b11ec2d4b5e14cd57809b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/slurm_script-16506366_1.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.meta/.prov/segment-16506366_1.json",
+   "bytes": 3660,
+   "sha256": "d240314f112189589a300041bed9675168a9f86223580b4446587bb3bd58fbab",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/PROVENANCE.json",
+   "bytes": 7192,
+   "sha256": "f44eca60b52d1b17d608e21ad275b6008b7f607c74e2ce243624181a6667be9b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/coupled.out",
+   "bytes": 516,
+   "sha256": "f9244226f7ee8c9f0f6dba34e1a6817980b93f7b0975a7e8c609c37332465cf1",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_spec.json",
+   "bytes": 396,
+   "sha256": "24b8e0286825b5ab97cc6ee960df01827a0854dfbc54a70311cbfeabeb442ab4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725.csv",
+   "bytes": 41362,
+   "sha256": "89709443b40a5890a2c7dd81be7dd9a006805a31195dc195fcc7933d5bc2ac56",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725.json",
+   "bytes": 2107,
+   "sha256": "6a337440769422065446250c93eac54a0cdcc28cdd2a84c62fec53e10cb0700e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_AR.csv",
+   "bytes": 16144,
+   "sha256": "119af5ba331e67e78577c0208a66449af6877be7c1ba76b4edbf0afde8f68333",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_AR.json",
+   "bytes": 526,
+   "sha256": "bbb74cececa820c1c3bbac41763cc8f0dc19f2e9f867fa7a4bf61b22324e72f0",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_AR_stroke385.csv",
+   "bytes": 16024,
+   "sha256": "7910dbc6237e54af1168b2ea2f20ae978b7ae8c88ec17c5b58c9cfa85ab140ff",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_AR_stroke385.json",
+   "bytes": 536,
+   "sha256": "1358d2c5e2325f7299a84447fb1c37a1b69c26e7a04eac9403a157094631850c",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_HE.csv",
+   "bytes": 15977,
+   "sha256": "e8edc6973c21567c87be91cf2589ffd4df61f8d81b1f7adfe306d63f869b2aa2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_HE.json",
+   "bytes": 526,
+   "sha256": "ac6641eca6d2c4903ce7dbf0a77ae6ca9d818f1b338f152cbd82753a6f700a2b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_HE_stroke385.csv",
+   "bytes": 15904,
+   "sha256": "81a0fa04af933896039b2bf49eef41e29b6027331c5add0064296fe8a2bc5eab",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_HE_stroke385.json",
+   "bytes": 509,
+   "sha256": "0275016b49b6ee979036caf5d2c8f6340aa1c71e1ca15f9b018c6eff4a0290d4",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/orc_tc_load_high725_gasq.csv",
+   "bytes": 149066,
+   "sha256": "597e94b1cc700a77183d56ab89dc1c4127b196a76678b6c6463c91e26e9cc353",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/post.json",
+   "bytes": 1372,
+   "sha256": "fad6445e8d8e8b8ccf269ef54e42b715ab7316d6a3401d4fb1251552e21a5c98",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/post_steps.log",
+   "bytes": 8513,
+   "sha256": "955f268ceb08bb6c268c2a3427bb3a9d67fe2a023d6249441fd951de8cf07abf",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/slurm_script-16505892_11.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high725.meta/.prov/segment-16505892_11.json",
+   "bytes": 3014,
+   "sha256": "d07bcf795d5e7425a8a6a6cc2de9eb5164f1a1632af1e0952a238173c0ea54d7",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/PROVENANCE.json",
+   "bytes": 7192,
+   "sha256": "4b23aa24478bd8d5e61ea6ea887316e10326d9066c757824b43f1e25b4003465",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/coupled.out",
+   "bytes": 514,
+   "sha256": "ce4bf37231de31aa59aa15fc17044d44e413c3ca57f44778c363af5432e30b4d",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_spec.json",
+   "bytes": 396,
+   "sha256": "d3e3f35d41517ae90702f30b42c7580c9a6b21574117e684fa7e86a938f99606",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775.csv",
+   "bytes": 39889,
+   "sha256": "9b7b64138d7a857209ccec26476ad9b832765245bfff674fe069262d7bbe0b5d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775.json",
+   "bytes": 2090,
+   "sha256": "e7d6288f7152bafd1ed8dd1007dc44e21193af8a799bd4e6f6eecdbc76030a3d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_AR.csv",
+   "bytes": 16098,
+   "sha256": "fb6967c47c9f96cd42ab024fa75a91a7985e7f8aa94c21e152b7f2b5e43183be",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_AR.json",
+   "bytes": 512,
+   "sha256": "3aa79567127d65d395daebe227a9c15be7dd9e13491c8621bb7c2f4eafe999dc",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_AR_stroke385.csv",
+   "bytes": 16049,
+   "sha256": "fc58bd6897d07afa40e1ab1e82980142d6b5d6174557f552ea86837eee67524c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_AR_stroke385.json",
+   "bytes": 536,
+   "sha256": "43be483a4143bb1ee0f5ba95446d916aa9f2878babfdea0467450ef13b18ec85",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_HE.csv",
+   "bytes": 16008,
+   "sha256": "5c39da1c469e84beea138313f41a89f1b3db84f8d7dcdd8197d31b1df5cdd705",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_HE.json",
+   "bytes": 512,
+   "sha256": "d75164e4cd6707ba49876e811231cac3d3fc7aae813acd79b0b6c1ffee85ac40",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_HE_stroke385.csv",
+   "bytes": 15913,
+   "sha256": "f221b332f077650b8426c8e080c8c7adb82d74cc63512608aa177f742815181a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_HE_stroke385.json",
+   "bytes": 509,
+   "sha256": "7b6bc39790584bea4b7080601fe2bcdbe3fa9c1934e7e1a716a7184c1c99eca9",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/orc_tc_load_high775_gasq.csv",
+   "bytes": 148564,
+   "sha256": "4eb059ef7ffc9f63ece5dbcf2033413a400ae49d6b263aaf9d3c5e6b62b5458e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/post.json",
+   "bytes": 1366,
+   "sha256": "e107c1eada50b07470faa465d5ad0d0c9ecc6f2dac3c35ba0dbb1840260cab64",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/post_steps.log",
+   "bytes": 8486,
+   "sha256": "c1e2662bef4d92b829200870df3ec1aa6ed24490cc513442ea61e3588acbd4e4",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/slurm_script-16505897_16.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_high775.meta/.prov/segment-16505897_16.json",
+   "bytes": 3015,
+   "sha256": "a0b1f71f2aea0fee61f71461015765cd4ec5068b6fe8a37860d384b1b1c0a8fb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/PROVENANCE.json",
+   "bytes": 7128,
+   "sha256": "54e6db064a24cdc633d1c038a41c48cab497200f4a092dfff53c1f3adff4e1ad",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/coupled.out",
+   "bytes": 514,
+   "sha256": "8b465b35dded3671a10d5e3b316dc2e8923c352114207597079d98cf0b02ff92",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_spec.json",
+   "bytes": 384,
+   "sha256": "1551ad40c0f052aeea762dbf7792f60a3e2e9b7b0609d7c83f6f3b0c7dda11c2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low.csv",
+   "bytes": 40783,
+   "sha256": "6048c2d69a064983a82673365bcf37246664b8b1484a5e8f4d8e3edbd0877a92",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low.json",
+   "bytes": 2131,
+   "sha256": "d38f8d183986e8f87cf661429df9071a312bec2ef143f5e64b1c3ad9ab43551f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_AR.csv",
+   "bytes": 16170,
+   "sha256": "24fd803539ab7a70e0a92b14249debd1e2b77a97bb03bf7ee0aecaa4adf15fd3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_AR.json",
+   "bytes": 490,
+   "sha256": "2e9f01c801f92ff0dd5e151f5c482ca7a4462c106a8ddac4a74314cc99f95a6c",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_AR_stroke385.csv",
+   "bytes": 16051,
+   "sha256": "5c3908f4722fb3326dd48627085d86c20cee1b06f6a8ae4fce794fe39e4b3963",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_AR_stroke385.json",
+   "bytes": 528,
+   "sha256": "faa04a283258a30f8917001bcf9cf155c3c6706510a372b501f03d1492002add",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_HE.csv",
+   "bytes": 15968,
+   "sha256": "62dd2dd0feb7bca751dd278b32cee3d844529c93ef3311c74ef07e5edc2b4f7d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_HE.json",
+   "bytes": 490,
+   "sha256": "1f44cb90b16b7e0b8500a5daece9bde1b93bed9a6e547465081eee4fd5f69b6f",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_HE_stroke385.csv",
+   "bytes": 15894,
+   "sha256": "66ba4c6fb37b3356a84bcf47657a0709123795e79acaa697f76e8b74fabfbe2f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_HE_stroke385.json",
+   "bytes": 501,
+   "sha256": "673e096b078afa8f061eb7c45d4e9fcd5c7205cc25da85e39012634bd212d5d2",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/orc_tc_load_low_gasq.csv",
+   "bytes": 150483,
+   "sha256": "f611d53cef15bfe855b22b146f642733da257847245e1dd089f20dba3a87351e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/post.json",
+   "bytes": 1375,
+   "sha256": "87b64a858544785083ef430371f68a3fbb938fe1abf4ccfb0d868734d887b89b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/post_steps.log",
+   "bytes": 8408,
+   "sha256": "695b5ac2c88cc56630a206d741de25906cd2525970a3c89b613d015c226fd7bb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_low.meta/slurm_script-16505887_6.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_low.meta/.prov/segment-16505887_6.json",
+   "bytes": 3000,
+   "sha256": "5edebc8ba1bb49bb7da5f4d3f652ea21d951d4f8775e9e7d767064279c0e6c65",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/PROVENANCE.json",
+   "bytes": 5973,
+   "sha256": "a621f6085cf22c4d6c1b1f83b712a1273594f31e60703e6862e97e742f230933",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/coupled.out",
+   "bytes": 493,
+   "sha256": "2d9879e3782e350752cf03daffeb35a7473fe8478301dfa3fd1c08b0f5036b79",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/orc_spec.json",
+   "bytes": 377,
+   "sha256": "2c26e05a1772f4eb488c6b690084d2e1e1f9d0da0b143d28a5da1cb37ad9e3be",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/orc_tc_loadwarm_center.csv",
+   "bytes": 40724,
+   "sha256": "d4b0c988af4c87fa0439a3831826d50235520f10bb27498ce41f98be680558ae",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/orc_tc_loadwarm_center.json",
+   "bytes": 2049,
+   "sha256": "4c697aeca53fa83a50cc2afb22738a7ace10542855e3f0780a77480481ae5084",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/orc_tc_loadwarm_center_gasq.csv",
+   "bytes": 149066,
+   "sha256": "e1b2e0f204280565668bd7033e73c5c9b5b267e0f79e0fe7017ff85fdde0e635",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/post.json",
+   "bytes": 1315,
+   "sha256": "c84713b982645c2e9e7c346cd5ec0c0d2aa65faa17736ea539e19b30b4273c34",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/post_steps.log",
+   "bytes": 5895,
+   "sha256": "7755f17c9406c7c3469f042758671216e7053a9a06eab80cf775dffda12b59f2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/slurm_script-16505883_2.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_center.meta/.prov/segment-16505883_2.json",
+   "bytes": 3013,
+   "sha256": "cae1808d54090aee2dcb32a774334fbb22b376965c7180adef73e9eac708acca",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/PROVENANCE.json",
+   "bytes": 6017,
+   "sha256": "35b9365172072903fde7cc78ad8559f2d4c6bbfadc54b99b826d173e654b542f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/coupled.out",
+   "bytes": 516,
+   "sha256": "343e9bd34d4f1a74aa87f2b71a66f5c33895cd306d01506f6a5bf7066b30c171",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/orc_spec.json",
+   "bytes": 413,
+   "sha256": "0e6449fdf1ae809faa0f96d5fb6e30a3dec9d54bcce89c818d7620ea8cc288e7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/orc_tc_loadwarm_high725.csv",
+   "bytes": 41310,
+   "sha256": "f595c759a656f440bc85c07fdbc166b3fef502eb2d69b406e76d3a53e29c8354",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/orc_tc_loadwarm_high725.json",
+   "bytes": 2092,
+   "sha256": "5f060f28bb416a3352fb0ba97a4d56aa76b45d4b943d107128b664ba9d738259",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/orc_tc_loadwarm_high725_gasq.csv",
+   "bytes": 149305,
+   "sha256": "5c5355fb630b379858ef7a1224a62d34e08ebd8b9810bb0971d4c3cd984b4e23",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/post.json",
+   "bytes": 1353,
+   "sha256": "8c48a8113f8f67d089fe3a975592f7dfb87caa950ff5178c7c3a81064e77c20e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/post_steps.log",
+   "bytes": 5892,
+   "sha256": "c227be0c5c4f2b8449d303808f94ea9b736fff34c0a05a61c4b4a6b362326c52",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/slurm_script-16505893_12.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high725.meta/.prov/segment-16505893_12.json",
+   "bytes": 3051,
+   "sha256": "4ac710df55eac2a460c9d2cdfaf6a9f90b9df8375ac6ae3dc06d779e4773e902",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/PROVENANCE.json",
+   "bytes": 6019,
+   "sha256": "cb421bdd61233930741cc7cfd197c243e79086c7f0aeddceef4a2fad6a365dbe",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/coupled.out",
+   "bytes": 514,
+   "sha256": "6227bb65362afb29a76ea13675da515069f6f10e63830f367966a1a91812d477",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/orc_spec.json",
+   "bytes": 413,
+   "sha256": "36ecb09570ea5771333e8f6cd1a0f034efd9cd3fe3b2ef73393c85ff79559cfb",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/orc_tc_loadwarm_high775.csv",
+   "bytes": 39744,
+   "sha256": "583bcf8b732136b477ccdef164df561313070e191559774249edc3c204aed644",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/orc_tc_loadwarm_high775.json",
+   "bytes": 2099,
+   "sha256": "3a2b8f3efd2b355915e1e27a5be701e3881209db012763d5d0a4bfa312821243",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/orc_tc_loadwarm_high775_gasq.csv",
+   "bytes": 148861,
+   "sha256": "3eb1d27b5c6318750bb330a99bd3eb258948859d8f3e3706ce8e7ef63fdea779",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/post.json",
+   "bytes": 1381,
+   "sha256": "e8fee4410d48b059dc26f1cd7ab84147df84bbb6d412648fbe8ab5166aed79be",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/post_steps.log",
+   "bytes": 5894,
+   "sha256": "8ef957875cf2fece96b55c482e3358625b3474a98a87cdab7400dc49011c0e5d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/slurm_script-16505898_17.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_high775.meta/.prov/segment-16505898_17.json",
+   "bytes": 3054,
+   "sha256": "76dc4e5da1031708134a8d48241c2290c433e7733c3902ed142388193feaf62f",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/PROVENANCE.json",
+   "bytes": 5952,
+   "sha256": "45448c48cf3b1ab682d96b3d9dc0c23dcd48425c41e31eab9930e5e799f57425",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/coupled.out",
+   "bytes": 514,
+   "sha256": "1b7aa9f801ac042604003efea75b23f6a12f1264637096d1144eaec6a295cacd",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/orc_spec.json",
+   "bytes": 368,
+   "sha256": "7cc30b384154151c78d5315c047f8dbcbc21a584a7105a2614934ab1ec936d7f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/orc_tc_loadwarm_low.csv",
+   "bytes": 40707,
+   "sha256": "9bc58224588187ff4f5734bbcc1e79235263231c4ec9c535172ee655e3aafd55",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/orc_tc_loadwarm_low.json",
+   "bytes": 2116,
+   "sha256": "2324e1d43cf683fd814b3e03296b5670543fdea55a19810119c72d100d678549",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/orc_tc_loadwarm_low_gasq.csv",
+   "bytes": 151086,
+   "sha256": "75eb59790cee8a08ac15bbedab31035568b4182de7a85ba4e958836040f446f6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/post.json",
+   "bytes": 1380,
+   "sha256": "7a9a6ee5f551f7f2368011583259d8b7e1ca8e8197f084bdad3ba9bbb5e833bf",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/post_steps.log",
+   "bytes": 5896,
+   "sha256": "806cb0c1f514ac53cc5a17953fbf801d8314c6644e236bd383afb059f1016699",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/slurm_script-16505888_7.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_loadwarm_low.meta/.prov/segment-16505888_7.json",
+   "bytes": 3004,
+   "sha256": "365112a10e5386a072e4e7bbcca36013bb18b3e851286d51b7b9e836680600f1",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/PROVENANCE.json",
+   "bytes": 5702,
+   "sha256": "40bbab62793571f95ca23041bb85df3e285484ae9f9950a5aae3fe1f708f77c3",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/coupled.out",
+   "bytes": 457,
+   "sha256": "b848d07b7da4d2040aa4a29b2a05a18813bb7789b94cb0102d56d1c1328d3a67",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/orc_spec.json",
+   "bytes": 253,
+   "sha256": "e96af53861ffb21db6cdf0e80bff01df95f06f2fb9b17049d8bed08f96fff3d8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/orc_tc_s_byu_center.csv",
+   "bytes": 5569,
+   "sha256": "7caeb1da22ca099712c71fd4da9c24e824701e4ee3f683147f004f2929e75810",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/orc_tc_s_byu_center.json",
+   "bytes": 1865,
+   "sha256": "95a598b1c1d73602133b6b44f2a508f8fe2e2c0d96a56cedeee693b0b67dc481",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/orc_tc_s_byu_center_gasq.csv",
+   "bytes": 60745,
+   "sha256": "ad74215912cfae626e35b2718c1ae8d9b35bdb6ed5360ae713906f72e805510a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/post.json",
+   "bytes": 1157,
+   "sha256": "6bad2d8f49aa576e052795ba3ed6f5034968b2ff7c6f62193fbd4c9fb8e39011",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/slurm_script-16502533_5.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_byu_center.meta/.prov/segment-16502533_5.json",
+   "bytes": 2893,
+   "sha256": "d20c772da7c9ea285d913ab33bd38a616b7e7ab3049f992fd01098105ae9a0bb",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/PROVENANCE.json",
+   "bytes": 5698,
+   "sha256": "29838f800a034adf31d29333fc240d301e8c73a9ea34f4d5442bcb0c0c4facaf",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/coupled.out",
+   "bytes": 471,
+   "sha256": "6c989c57d4a20bad1aa180ab7c01df5aa763ad535a04ea938c67590345c0ce0b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/orc_spec.json",
+   "bytes": 249,
+   "sha256": "debb4f5617899ef7c5e449135bc504fab95918751c048c8ee2bd2b213e28d294",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/orc_tc_s_pre_center.csv",
+   "bytes": 5516,
+   "sha256": "91054769d4c0f62b5e2ba53b1256afb3d36cfbbfd1d131f476ed37799ca3f611",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/orc_tc_s_pre_center.json",
+   "bytes": 1897,
+   "sha256": "bde4cab42c5fa0cfe279206abbf5a7d417bbee127f1a2f2fc74f6817cff7c165",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/orc_tc_s_pre_center_gasq.csv",
+   "bytes": 62272,
+   "sha256": "9f1538ef1b308570a64c8a587292c1ba74c460657cfaf3f41eeeb59a169b00af",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/post.json",
+   "bytes": 1188,
+   "sha256": "ef97c89db315b107285725dbb211ce647b02807110846cbc32cee79f50ba78b2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/slurm_script-16503237_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center.meta/.prov/segment-16503237_0.json",
+   "bytes": 2889,
+   "sha256": "84a79a87fd37a94ba1fc93c449f93dd2553c2abcbb910f2e169e32a6fb5193c1",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/PROVENANCE.json",
+   "bytes": 5621,
+   "sha256": "8bf09cef3cc3c792869383e6debf2210341cf66f5adf06ada9a80f47047493f5",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/coupled.out",
+   "bytes": 414,
+   "sha256": "b751d0be826f0aa0976929748e34af22d38f468c9900f991ead3286bd9670e23",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/orc_spec.json",
+   "bytes": 310,
+   "sha256": "3e21a5c39562162c7c32dbf10a4bb9bfb3a70b19dd464d8deb097bcb43db27df",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/slurm_script-16503241_4.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.meta/.prov/segment-16503241_4.json",
+   "bytes": 3570,
+   "sha256": "ebb28f635bd8c8e3227a769d408a9e8c6c309b34e85780421bad7f065e514df8",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/PROVENANCE.json",
+   "bytes": 5704,
+   "sha256": "316e70fe40164a2e6bf24986981229122ba967c467a4e76764e1fae9ab31d625",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/coupled.out",
+   "bytes": 493,
+   "sha256": "3786e8875c62823be5ee56fda1d47d012d355537cf3d7c3cbbfc7023c6242067",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/orc_spec.json",
+   "bytes": 251,
+   "sha256": "c94a043ad0c2253ae04b251c1290a167e47a43610119d09fad2e1c92e2d24250",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/orc_tc_s_pre_high725.csv",
+   "bytes": 5716,
+   "sha256": "d9b69f90b4a4b11c3b339c463f6906d85172c012ba2e3dd8616b46bd4aea3100",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/orc_tc_s_pre_high725.json",
+   "bytes": 1876,
+   "sha256": "7faafa11b81719814b79b296102ede01aa0b130fbae1e9970fbb80240f78f0bf",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/orc_tc_s_pre_high725_gasq.csv",
+   "bytes": 62348,
+   "sha256": "0d65ca217550c8b5621bc14deaad02981e1daa44e5151c0a2d8b7af3fe1f276b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/post.json",
+   "bytes": 1179,
+   "sha256": "b89b65e1b8b1222a45aaa66e9d469cd5e3d0f5652e2b01c9f1e3f11b08554423",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/slurm_script-16503239_2.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high725.meta/.prov/segment-16503239_2.json",
+   "bytes": 2891,
+   "sha256": "fd62667965443e5ef095e8e1226ad37eb3f0089c6f897ed89897bced74814868",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/PROVENANCE.json",
+   "bytes": 5702,
+   "sha256": "96e1317cb581384660417db72908e8d5594914e80260e95aabf6af6396126f97",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/coupled.out",
+   "bytes": 491,
+   "sha256": "8e09b6454959f161063bd6e62237ab32e66f649832319c1d6da23dc1e58de1dd",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/orc_spec.json",
+   "bytes": 251,
+   "sha256": "44d6bddb8dab3108809bbcc9e3f4e0f77824bd6212691ae10509464f08ba99ef",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/orc_tc_s_pre_high775.csv",
+   "bytes": 5393,
+   "sha256": "d7bf56f6b10c69b2f378e90042a49b4e24019cf2aa25317bc3f6bafba2e9971d",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/orc_tc_s_pre_high775.json",
+   "bytes": 1930,
+   "sha256": "b6535bc7296d1f6f101b973b4292b678b965d77e51c77147078f8f48fe625b25",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/orc_tc_s_pre_high775_gasq.csv",
+   "bytes": 62290,
+   "sha256": "a9b44274cf64dc1ca8f1f1b58e2fa16b7fc50396f8a259189814e1117e549140",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/post.json",
+   "bytes": 1202,
+   "sha256": "064e7593e7a0f81514ed67555475932133e242c2dd1724336fbd30eb1db0e7aa",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/slurm_script-16503240_3.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_high775.meta/.prov/segment-16503240_3.json",
+   "bytes": 2889,
+   "sha256": "9224145f3b9fcca828a45a53eec70b5422a2ac7e1b5b967c2efd48edf65d059b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/PROVENANCE.json",
+   "bytes": 5680,
+   "sha256": "22c0aea737f27881f60f93db9fa45584875b80243b223dc561d2ab8fff86554b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/coupled.out",
+   "bytes": 495,
+   "sha256": "5b5ea6b632477c1cb1817289ce4a758af57f055f85e4835ef664038442ac680d",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/orc_spec.json",
+   "bytes": 243,
+   "sha256": "8f18cb58276462542734abba43ff5f508dcb7da24ad6af050fa2cf9c7d9660e8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/orc_tc_s_pre_low.csv",
+   "bytes": 5515,
+   "sha256": "e1abf697195c413674d53bd20471cde1d604188fca8f83101eba0309c0de8d0a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/orc_tc_s_pre_low.json",
+   "bytes": 1911,
+   "sha256": "e4fff667f896b1a56cf53c9b574da3842fae12fe8b80df2e2b9fd65d651b8811",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/orc_tc_s_pre_low_gasq.csv",
+   "bytes": 63514,
+   "sha256": "ac0d78fd8e1fc7fd6adca8d7492316af3f634d59f3eaf6c19881dcb39ec64198",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/post.json",
+   "bytes": 1205,
+   "sha256": "e1234cd2c021b86cfe6411225c3980488cbee7edb401e1aca166d2beeb60e24a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/slurm_script-16503238_1.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_low.meta/.prov/segment-16503238_1.json",
+   "bytes": 2882,
+   "sha256": "bb13de5cf99d04b1da8e0230013dbe71daf9df315186d0867b556728eece05be",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/PROVENANCE.json",
+   "bytes": 5746,
+   "sha256": "83effd91129dfc754f30ccd1a176612031bfc8905e338ae59d760095027c1605",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/coupled.out",
+   "bytes": 491,
+   "sha256": "784351f51a28f631e7995e175c8d744b32abb9d8444d06203c62372673da41fe",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/orc_spec.json",
+   "bytes": 284,
+   "sha256": "c01cc882a4829f47223573629752ff448b8a9c9ad2e14d85d3f6b683c36916a0",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/orc_tc_switch_center.csv",
+   "bytes": 20440,
+   "sha256": "1d0d46e20fc28e77aead26d4f3bae1d980cbe6a05842f7c1910abecfcc9f9472",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/orc_tc_switch_center.json",
+   "bytes": 2048,
+   "sha256": "c031518fd650c1c7f264d739cd0d09e1883cd03549065fc75ef4de70749cdeef",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/orc_tc_switch_center_gasq.csv",
+   "bytes": 72259,
+   "sha256": "7519dc77a2aaa6890f40ca21fbdbe7ab93efb52c1c0a6be2e6d0ed20211d9c37",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/post.json",
+   "bytes": 1346,
+   "sha256": "5f9ebc901f82067fae9560b89f59e7286f4b8cabb283463e803660071ee501b9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/slurm_script-16505884_3.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center.meta/.prov/segment-16505884_3.json",
+   "bytes": 2931,
+   "sha256": "cf34ea84eb5db0d11d03dfe7b7a7509d645d3c8444e33ac0f984f665379b05d5",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/PROVENANCE.json",
+   "bytes": 5759,
+   "sha256": "1bf800d5aae6c8d4190323e898ee56246fa4891b64a8ddbe4a938f1280a8e14a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/coupled.out",
+   "bytes": 491,
+   "sha256": "ec92734ac38d168f7718cfe280c0a7462e48cc385ddf394b70c2ffec0b0408b9",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/orc_spec.json",
+   "bytes": 288,
+   "sha256": "a050424f1d04841aaa6ec511f5e92229ce9a5e97c9beb02bf03c8270787b1d82",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/orc_tc_switch_center_byu.csv",
+   "bytes": 20445,
+   "sha256": "4d84f220a51eb66c8dc1918e07b4c3a1a48a8ee14dddd4c543b48bdd5f2e4e94",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/orc_tc_switch_center_byu.json",
+   "bytes": 2048,
+   "sha256": "2daa2006c47f090d9db13d8aff51a316eab39e97d6ce8714919939c91e82cce7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/orc_tc_switch_center_byu_gasq.csv",
+   "bytes": 72407,
+   "sha256": "03fe2c6724d68e397bdb7f8b588242a0fffccf9b181a2d48c2966af6261dacc8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/post.json",
+   "bytes": 1345,
+   "sha256": "485a6715e8b2b747240ce05127bc97d724d3fa4a56b27be380ddf0650a7609d7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/slurm_script-16506368_4.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_center_byu.meta/.prov/segment-16506368_4.json",
+   "bytes": 2928,
+   "sha256": "246bb0d806cff21de34b3b655e3d6b2140412902c5380b682386df2dbd729a28",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/PROVENANCE.json",
+   "bytes": 5757,
+   "sha256": "f8ff51f35a49243c8a8ac9580a348dc1772aa55d9f51d8f6bd769e3c65f66919",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/coupled.out",
+   "bytes": 518,
+   "sha256": "186ba5ce8229605ea292383efe565acc1faeccc0c6f53ec9e740bfb65ebefe18",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/orc_spec.json",
+   "bytes": 287,
+   "sha256": "2ef60b0bdbfa5895f3f8c8c38d40dcd8136cd6975d5032bf864573d6c4e022f9",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/orc_tc_switch_high725.csv",
+   "bytes": 20810,
+   "sha256": "a8dd757e032831c9fd2625fce4d731c3b23a463f5b6b65ac57e638f5aa893f66",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/orc_tc_switch_high725.json",
+   "bytes": 2074,
+   "sha256": "ab74ed88e2c172c103ccfa0100a0ecdb43807ad744dd5182751c4e6ddc32e3cb",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/orc_tc_switch_high725_gasq.csv",
+   "bytes": 72262,
+   "sha256": "c7b3b9085f25b6e322863fbd3db8a95de2631aea3bdd5902a245978d4915eb0a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/post.json",
+   "bytes": 1371,
+   "sha256": "f8f1aa5ec0f3df64eadacefcae0e3b75805abd329f6b2313755b198a12403649",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/slurm_script-16505894_13.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high725.meta/.prov/segment-16505894_13.json",
+   "bytes": 2937,
+   "sha256": "d23e00e5f2fbd0f5bc2ab2293c7837362bdcefe8e3eee631a570c7c56da7aa22",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/PROVENANCE.json",
+   "bytes": 5754,
+   "sha256": "47184ca0ac039eb877474f4f35a06209c9cd236a3878f97e75755967501627b6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/coupled.out",
+   "bytes": 518,
+   "sha256": "d1c3768108bd3f9aef1120defaada2b9c111a5e90787a4653442b7de452e147a",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/orc_spec.json",
+   "bytes": 287,
+   "sha256": "2f0ae34839659cb3030c515ff638cdbeed41c6aa522cd27fa5dffffdc5d7e552",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/orc_tc_switch_high775.csv",
+   "bytes": 19735,
+   "sha256": "2699897fd0d15f2406eba7102ffe0ee782fd89b5ac5de61615e96f9476276a66",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/orc_tc_switch_high775.json",
+   "bytes": 2055,
+   "sha256": "898e6053022c133453d08d4d35f4e6981df7de512bf6190db5ace83ba27330e4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/orc_tc_switch_high775_gasq.csv",
+   "bytes": 72333,
+   "sha256": "c3df659a2e1d77bb49638022a72a18f9f3a1f5d50c2a096a1fd18a82040513e6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/post.json",
+   "bytes": 1346,
+   "sha256": "852cfe4a68c08a3dec870125db8c36bfe0c03be9af9b53d34e2e7c87ab68c751",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/slurm_script-16505899_18.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_high775.meta/.prov/segment-16505899_18.json",
+   "bytes": 2934,
+   "sha256": "30b51cb1111bcf9a33e245f2657d418216c6fde55bf912f117fd294820c5dd65",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/PROVENANCE.json",
+   "bytes": 5727,
+   "sha256": "8e805a7d5724e0a1ec63cc307905cabf0614602f05be978ae6d082ec73277224",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/coupled.out",
+   "bytes": 510,
+   "sha256": "a8f39ae112dda89a67192510f8781652b14c08de7fdb4fda090d864c9d6d9710",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/orc_spec.json",
+   "bytes": 275,
+   "sha256": "f6528c91393086e5fb5bc23029512a5adf2950c986158179c503a2e41948ad8f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/orc_tc_switch_low.csv",
+   "bytes": 20259,
+   "sha256": "6b35923df51080edf17fd6711f2053c75b52f208748e78b2f403d6166e63bf20",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/orc_tc_switch_low.json",
+   "bytes": 2077,
+   "sha256": "2e87fa559bbb1e6d0ddc6f3f367297a3949c11a707ddac23769164b6508239f4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/orc_tc_switch_low_gasq.csv",
+   "bytes": 76848,
+   "sha256": "9e019caf5aca06fd7a5b55c08fa6d1e0b8d28d7ae063e01afb67bce97ada8b48",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/post.json",
+   "bytes": 1342,
+   "sha256": "58bc5689b76eeffc5896b402dc152ea3ed0ddb7219dd18dcc8f3bfa3676ae7b7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/slurm_script-16505889_8.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_switch_low.meta/.prov/segment-16505889_8.json",
+   "bytes": 2923,
+   "sha256": "336ec38d29a40b128fab2eab8af7ce90c316bf5ffb5018640d953b7679fa099b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/PROVENANCE.json",
+   "bytes": 5794,
+   "sha256": "5dd747cc5851b4093cacf43efe1b0c09fb8da678966dca90d0653989a342c781",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/coupled.out",
+   "bytes": 498,
+   "sha256": "bf3d13f4442106ed8a7919e89297e613a8a2b3e34127ebed16030df80becc247",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/orc_spec.json",
+   "bytes": 411,
+   "sha256": "984db9f85428e8cb47750ab6a43c25249049daf5aa159e07888687e3375c949e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/post.json",
+   "bytes": 1341,
+   "sha256": "5584899786904935461faa895535c4a3afabb7865704216b53b823e55b67e24f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/slurm_script-16501816_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/smoke2_orc_tc_load_center.csv",
+   "bytes": 646,
+   "sha256": "de5906001dc921c1d24008a6c53ebfc90db3b93d55988a6dc30ae93a3a8fb8e4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/smoke2_orc_tc_load_center.json",
+   "bytes": 2090,
+   "sha256": "d5af5a9a59d10c959ea03b33cd9571a5cd402279ab8297f39a6b47478b967b64",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/smoke2_orc_tc_load_center_gasq.csv",
+   "bytes": 1485,
+   "sha256": "a23a1bfabe69ab5745435bb9d1b1fcc7569c419b22272dec937b34629682ce28",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_load_center.meta/.prov/segment-16501816_0.json",
+   "bytes": 2924,
+   "sha256": "1aeddf2b16405ee43db04bdcce277cf1aaad28664b469fbc2d0f8ad22eef7fb3",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/PROVENANCE.json",
+   "bytes": 5726,
+   "sha256": "f7951ee34a3ff1deaac14ddae59afeb8db643e56b560447d065363713355fe6e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/coupled.out",
+   "bytes": 477,
+   "sha256": "295b47648952c03970f5a88c2394806f46cfb01e303444c42c32c9a827f29c30",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/orc_spec.json",
+   "bytes": 289,
+   "sha256": "a6bacc603ba93b615dc19a0df36f3815c0d113cafc5331eac71308777931dd82",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/post.json",
+   "bytes": 1031,
+   "sha256": "ad3291841e8d2d9d2913785089a63db18fa81f6237d8d2960febdb1ca22de776",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/slurm_script-16501362_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/smoke2_orc_tc_s_pre_center.csv",
+   "bytes": 1572,
+   "sha256": "59612b7ad1d0a63c031987275723f7314adcc5422c6cade514524960ecaa6a1f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/smoke2_orc_tc_s_pre_center.json",
+   "bytes": 1715,
+   "sha256": "21fb7640c704f51510e54405914e62c7dc3a79b748366b96249f5cb05e1c4e17",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/smoke2_orc_tc_s_pre_center_gasq.csv",
+   "bytes": 4758,
+   "sha256": "920609406c8b1d030b58cbdcc751a0129c825b7e9a311bc75840105583f4dfb8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "smoke2_orc_tc_s_pre_center.meta/.prov/segment-16501362_0.json",
+   "bytes": 2848,
+   "sha256": "5d75f7f17dc96c2d7426adcd3cc8d823e8700e895afbaf8d8c2f1ce2281b0d48",
+   "scrubbed": "yes"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": ""
+}

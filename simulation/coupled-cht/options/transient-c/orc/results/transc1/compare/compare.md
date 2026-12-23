@@ -35,8 +35,10 @@ Written by `orc/compare_transc1.py` from the runner's `out/` and ORC's `orc/resu
 |---|---|---|---|---|---|---|
 | `orc_tc_load_center_w1` | implicit, 1 s | 600 | 5.93 | 1.99 at 3 | 1.84 at 71 | -0.78 |
 | `orc_tc_load_center_w4` | implicit, 4 s | 600 | 6.06 | -3.42 at 80 | -3.42 at 80 | 1.46 |
-| `orc_tc_load_center_explicit` | explicit, 2 s | 600 | 6.07 | -11.42 at 4 | -3.75 at 56 | 2.54 |
+| `orc_tc_load_center_explicit` | explicit, 4 s (the runner's scheme) | 600 | 6.07 | -11.42 at 4 | -3.75 at 56 | 2.54 |
 | runner `tc_load_center` (ORC minus runner) | explicit, 4 s | 480 | – | 11.45 at 4 | 4.10 at 54 | -2.43 |
+
+ORC's explicit 4 s run against the runner's (the same scheme, ORC's 4,000 rays): the coupon's largest difference is 0.24 K, at 72 s. So the first seconds' difference between the runner and ORC's base run is the coupling scheme, not the rest of the setup.
 
 ## One-way against two-way (ORC's cold loads)
 

@@ -1,0 +1,158 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "transc1partial",
+ "job": "transc-postpartial",
+ "run": "orc_tc_s_pre_center_medium.post",
+ "state": "finished",
+ "written_utc": "2026-12-23T04:10:56Z",
+ "commit": "1014b724fbe4f6202d4382463d45e790742d235a",
+ "env_lock_sha256": [
+  "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16646417_7",
+   "start_utc": "2026-12-23T04:10:47Z",
+   "job": "transc-postpartial",
+   "campaign": "transc1partial",
+   "slurm": {
+    "job_id": "16646417",
+    "array_job_id": "16646417",
+    "array_task_id": "7",
+    "job_name": "transC-postpartial",
+    "partition": "m9",
+    "qos": "normal",
+    "cluster": "fsl",
+    "nodelist": "m9-3-2"
+   },
+   "node": {
+    "node": "m9-3-2",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+    "cores": 28,
+    "mem_gb": 125.7,
+    "gpus": [
+     "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+    ],
+    "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+    "gres": "(null)"
+   },
+   "commit": "1014b724fbe4f6202d4382463d45e790742d235a",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-23T04:10:48Z",
+     "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/post_c.py orc_tc_s_pre_center_medium --steady-json options/transient-c/out/steady3d/tc_center_ss.json"
+    }
+   ],
+   "submit_command": null,
+   "settings": {
+    "OMP_NUM_THREADS": "1",
+    "CAMPAIGN": "transc1partial",
+    "SLURM_CPUS_PER_TASK": "2",
+    "SLURM_MEM_PER_NODE": "32768"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-123c55d2284e.txt",
+    "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16646417_7.sh",
+    "bytes": 2889,
+    "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69"
+   },
+   "end_utc": "2026-12-23T04:10:53Z",
+   "elapsed_s": 6.3,
+   "exit_code": 0,
+   "state": "finished"
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/out/steady3d/tc_center_ss.json",
+   "bytes": 7649,
+   "sha256": "cdad80af720663f187c4f1dd34867beae2abd8f6e2fa9c5e873c3e225581c003"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/post_c.py",
+   "bytes": 9178,
+   "sha256": "1adee920dac9cc7cde227d89bd3532ab5b1048746790c88e674f85fe248852cc"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/stress_c.py",
+   "bytes": 7665,
+   "sha256": "e029fb6886eb0b4cd70730e7c8b4b1867435f7cbc7d7652eaebd37c126d425b9"
+  },
+  {
+   "path": "~/cnt_hpc/shared/cht.sif",
+   "bytes": 787275776,
+   "sha256": "ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445"
+  },
+  {
+   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/run.json",
+   "bytes": 6123,
+   "sha256": "0d71ac519b7c4589586c4a03c65f452b05d9e922be89eb10962a524d17ca0d67"
+  },
+  {
+   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/nodes.npz",
+   "bytes": 3084476,
+   "sha256": "671cc8d41f78019b35e87b3860d9285fc804adef47a2c516653809e36cbdfd53"
+  },
+  {
+   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/precice-Solid-iterations.log",
+   "bytes": 178,
+   "sha256": "9c7b9e9fc0bc281b75a2c28460bc0922a273d0c88879c035a4990d91b1ee0811"
+  },
+  {
+   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/solid.frd",
+   "bytes": 34895795,
+   "sha256": "537ff0948eb90fd437a1e0cb058c82769c8de7305ff018e19134fb5ec9a9d49f"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.csv",
+   "bytes": 792,
+   "sha256": "54e4d1170c9a994d819d204583ce73ecdb30fd60c82a90fc4e686d9617ea594e"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.json",
+   "bytes": 1815,
+   "sha256": "ac69fe0e4dbc0de736418792bc7a6f786112a2cba44a8ae6dc5e8440b17e3e42"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium_gasq.csv",
+   "bytes": 7844,
+   "sha256": "43b956602f51f9bd8bde927896fc1f3aa681fc2c9e9fa63d6b61c0f721f4604b"
+  },
+  {
+   "path": "post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "post.json",
+   "bytes": 1112,
+   "sha256": "02724da4d3e4a1d454702f0a9be0630252ddead801ccadd25b535dd991919157"
+  },
+  {
+   "path": "slurm_script-16646417_7.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69"
+  }
+ ],
+ "dropped": [],
+ "bytes_total": 16010
+}

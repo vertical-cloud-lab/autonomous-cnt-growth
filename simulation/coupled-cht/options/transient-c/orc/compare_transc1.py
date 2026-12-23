@@ -300,7 +300,7 @@ def markdown(res: dict) -> str:
     L += ["", "## Checks at the center's cold load (against ORC's implicit 2 s run)", "",
           "| Run | Window | Ran to (s) | Within 2 K (min) | Coupon, largest difference (K, at s) | after 40 s | Window "
           "flat's lowest, largest difference (K) |", "|---|---|---|---|---|---|---|"]
-    for k, lab in (("w1", "implicit, 1 s"), ("w4", "implicit, 4 s"), ("explicit", "explicit, 2 s")):
+    for k, lab in (("w1", "implicit, 1 s"), ("w4", "implicit, 4 s"), ("explicit", "explicit, 4 s (the runner's scheme)")):
         x = c.get(k)
         if not x:
             continue
@@ -313,6 +313,11 @@ def markdown(res: dict) -> str:
              f"{f(x['coupon'].get('signed_K'), n=2)} at {f(x['coupon'].get('at_s'), n=0)} | "
              f"{f(x['coupon_after_40s'].get('signed_K'), n=2)} at {f(x['coupon_after_40s'].get('at_s'), n=0)} | "
              f"{f(x['window_min'].get('signed_K'), n=2)} |")
+    e = (c.get("explicit") or {}).get("coupon_vs_runner") or {}
+    if e:
+        L += ["", f"ORC's explicit 4 s run against the runner's (the same scheme, ORC's 4,000 rays): the coupon's largest "
+                  f"difference is {f(e.get('signed_K'), ' K', 2)}, at {f(e.get('at_s'), ' s', 0)}. So the first seconds' "
+                  "difference between the runner and ORC's base run is the coupling scheme, not the rest of the setup."]
     if c.get("oneway"):
         L += ["", "## One-way against two-way (ORC's cold loads)", "",
               "| Run | Within 2 K (min) | Coupon, largest difference from two-way (K, at s) | Window flat's lowest, "
