@@ -1,0 +1,79 @@
+{
+ "segment": "16503241_4",
+ "start_utc": "2026-12-18T04:53:45Z",
+ "start_epoch": 1797569625.0880954,
+ "job": "transc",
+ "campaign": "transc1",
+ "slurm": {
+  "job_id": "16503241",
+  "array_job_id": "16502533",
+  "array_task_id": "4",
+  "job_name": "transC-steady",
+  "partition": "m8",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m8-18-6"
+ },
+ "node": {
+  "node": "m8-18-6",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+  "cores": 24,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+  "gres": "(null)"
+ },
+ "commit": "e5b5680eb2d1877475ef3d6b1e2a30eb6c60279d",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-18T04:53:45Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/coupled.py orc_tc_s_pre_center_medium --spec '{\"explicit\": false, \"max_it\": 8, \"tol_T\": 0.001, \"tol_q\": 0.02, \"nproc\": 6, \"ccx_threads\": 2, \"rays\": 4000, \"point\": \"center\", \"mode\": \"steady\", \"gas\": \"pregrowth\", \"window\": 1.0, \"t_end\": 40.0, \"n_sub\": 40, \"level\": \"medium\"}'"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "transc1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_DEPENDENCY": "afterok:16502532"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16503241_4.sh",
+  "bytes": 5097,
+  "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/orc/specs/steady.jsonl",
+  "~/cnt_hpc/shared/cht.sif",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/coupled.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/csolid.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/cases.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/precice/fluid.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/precice/viewfactors.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/c_mesh.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/props.py"
+ ],
+ "end_utc": "2026-12-18T08:53:46Z",
+ "elapsed_s": 14400.9,
+ "exit_code": 124,
+ "state": "failed",
+ "note": "Closed by issue 84's ORC session 51214969545 on 2026-12-23: Slurm ended the task at its time limit (04:00:00, state TIMEOUT, end 2026-12-18T08:53:46Z) before the job script's post step and `prov end`. 4 of 40 coupling windows finished (solid's preCICE iteration log), 0 of them not converged; the newest file in the case folder is from 2026-12-18T08:44:00Z, so it was still running when the limit came. Outputs are partial: no post.json, and the fluid's processor* folders were not removed. Inputs were hashed when the record was closed.",
+ "timeout": {
+  "slurm_state": "TIMEOUT",
+  "time_limit": "04:00:00",
+  "windows_done": 4,
+  "windows_planned": 40,
+  "windows_not_converged": 0,
+  "last_file_utc": "2026-12-18T08:44:00Z"
+ }
+}
