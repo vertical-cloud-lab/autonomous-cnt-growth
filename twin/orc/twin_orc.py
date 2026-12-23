@@ -16,6 +16,15 @@ login node's own python3), so the plan, status, provenance and pack steps need n
                                                # BYU host names out of every text file under DIR; rows are only
                                                # checked, and any mention stops the pack
     python3 twin_orc.py hours SLURM_TIME       # a Slurm --time -> twin.bench --hours (the limit less 45 minutes)
+    python3 twin_orc.py seconds SLURM_TIME     # a Slurm --time (or squeue's %L) in seconds
+
+    Chained plans (rows that checkpoint and carry on in the next job; twin/checkpoint.py, orc.sh's CHAIN):
+    python3 twin_orc.py ckpt-progress DIR JOB  # JSON: each of the job's runs -> checkpoint calls, day, done
+    python3 twin_orc.py chain DIR JOB START_EPOCH RC BEFORE_JSON
+                                               # at a job's end: keep each row's newest checkpoint (CHECKPOINTS.csv,
+                                               # sha256), add the job to the chain's ledger (chain/job-<k>.csv, its
+                                               # core-hours) and print "continue", "done" or "stop: <why>"
+    python3 twin_orc.py chain-status DIR       # per job: jobs so far, core-hours across the chain, each row's day
 
 DIR is a plan's directory, ``$RUN_DIR/twin/<plan>`` (``RUN_DIR`` is the session's folder, ``~/cnt_hpc/runs/<thread>-<run
 id>``): the plan's file, ``commit``, ``jobs/job-<k>/`` (one git worktree a job, at ``commit``) and
@@ -278,15 +287,202 @@ def cmd_scrub(d: Path) -> int:
     return 0
 
 
-def cmd_hours(t: str):
+def slurm_seconds(t: str) -> int:
+    """A Slurm time ([days-]hours:minutes:seconds, minutes, minutes:seconds, or squeue's %L) in seconds."""
+    t = t.strip()
     if "-" in t:
         dd, rest = t.split("-", 1)
         p = [int(x) for x in rest.split(":")] + [0, 0]
-        secs = int(dd) * 86400 + p[0] * 3600 + p[1] * 60 + p[2]
-    else:
-        p = [int(x) for x in t.split(":")]
-        secs = p[0] * 60 if len(p) == 1 else p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
-    print(f"{max(0.25, secs / 3600 - 0.75):.2f}")
+        return int(dd) * 86400 + p[0] * 3600 + p[1] * 60 + p[2]
+    p = [int(x) for x in t.split(":")]
+    return p[0] * 60 if len(p) == 1 else p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
+
+
+def cmd_hours(t: str):
+    print(f"{max(0.25, slurm_seconds(t) / 3600 - 0.75):.2f}")
+
+
+# ------------------------------------------------------------------------------------------------ chained plans
+# A chained plan's rows checkpoint into DIR/ckpt/<run id>/ (twin/checkpoint.py: ckpt.bin, ckpt.prev.bin, DONE.json).
+# Each job of a chain resumes them; at its end, ``chain`` keeps every row's newest checkpoint under DIR/ckpt-keep/
+# (a hard link, or a copy where links fail: the rolling file is replaced, the kept one is not), lists it with its
+# sha256 in DIR/CHECKPOINTS.csv (CLAUDE.md's ORC provenance rules: restart and checkpoint files are kept), adds the
+# job to DIR/chain/job-<k>.csv and decides whether the plan job goes on.
+CKPT_MAGIC = b"TWINCKPT1\n"
+LEDGER = ["slurm_job", "array_task", "restart", "start_utc", "end_utc", "elapsed_s", "cpus", "core_h", "rc",
+          "rows", "rows_done", "calls_before", "calls_after", "max_day", "verdict"]
+
+
+def ckpt_header(p: Path):
+    try:
+        with open(p, "rb") as fh:
+            if fh.read(len(CKPT_MAGIC)) != CKPT_MAGIC:
+                return None
+            return json.loads(fh.readline())
+    except (OSError, ValueError):
+        return None
+
+
+def row_progress(d: Path) -> dict:
+    """One row folder: the newest readable checkpoint's call count and day, or done."""
+    if (d / "DONE.json").exists():
+        try:
+            out = load(d / "DONE.json")
+        except Exception:
+            out = {}
+        return dict(n_calls=out.get("n_calls"), day=None, done=True, file="DONE.json")
+    best = None
+    for f in [d / "ckpt.bin", d / "ckpt.prev.bin"] + sorted(d.glob(".ckpt.*.tmp")):
+        h = ckpt_header(f) if f.exists() else None
+        if h and (best is None or int(h.get("n_calls", -1)) > best[0]):
+            best = (int(h.get("n_calls", -1)), f, h)
+    if best is None:
+        return dict(n_calls=0, day=None, done=False, file=None)
+    return dict(n_calls=best[0], day=best[2].get("day"), done=False, file=best[1].name,
+                cum_cpu_s=best[2].get("cum_cpu_s"))
+
+
+def job_runs(d: Path, job) -> list:
+    plan = load(plan_in(d))
+    for j in plan["jobs"]:
+        if int(j["job"]) == int(job):
+            return list(j["runs"])
+    raise SystemExit(f"no job {job} in the plan")
+
+
+def ckpt_progress(d: Path, job) -> dict:
+    done = done_ids(runs_dir(d, job))
+    out = {}
+    for r in job_runs(d, job):
+        pr = row_progress(d / "ckpt" / r)
+        if r in done:
+            pr = dict(pr, done=True)
+        out[r] = pr
+    return out
+
+
+def chain_ledger(d: Path, job) -> list:
+    p = d / "chain" / f"job-{job}.csv"
+    if not p.exists():
+        return []
+    with open(p, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def chain_verdict(before: dict, after: dict, elapsed_s: float, rc: int, ledger: list, min_s: float,
+                  short_max: int = 3, max_jobs: int = 40) -> str:
+    """continue, done, or stop: <why>. Progress is any unfinished row with more calls in its newest checkpoint than
+    at the job's start, or a row finished. A job without progress that ran at least ``min_s`` stops the chain (the
+    rows stall: a refusal, a crash or a decision too long for a job); a shorter one (preempted, a failed GP check, a
+    node problem) may repeat up to ``short_max`` times in a row."""
+    left = [r for r, p in after.items() if not p.get("done")]
+    if not left:
+        return "done"
+    if len(ledger) + 1 >= max_jobs:
+        return f"stop: {len(ledger) + 1} jobs in this chain (CHAIN_MAX {max_jobs})"
+    advanced = [r for r in after if (after[r].get("done") and not before.get(r, {}).get("done"))
+                or int(after[r].get("n_calls") or 0) > int(before.get(r, {}).get("n_calls") or 0)]
+    if advanced:
+        return "continue"
+    if elapsed_s >= min_s:
+        return (f"stop: no row advanced in {elapsed_s / 3600:.1f} h (exit {rc}); see the job's log and "
+                "runs/*.errors.jsonl")
+    short = 1
+    for row in reversed(ledger):
+        if str(row.get("verdict", "")).startswith("continue (short") or str(row.get("verdict", "")) == "short":
+            short += 1
+        else:
+            break
+    if short > short_max:
+        return f"stop: {short} short jobs in a row without progress (exit {rc})"
+    return f"continue (short job without progress, {short} of {short_max})"
+
+
+def keep_checkpoints(d: Path, job, after: dict, slurm_job: str) -> list:
+    """Keep each row's newest checkpoint of this job under ckpt-keep/<run id>/ and list it in CHECKPOINTS.csv."""
+    kept = []
+    for r, pr in after.items():
+        src = d / "ckpt" / r / (pr.get("file") or "")
+        if not pr.get("file") or pr.get("file") == "DONE.json" or not src.is_file():
+            continue
+        dst = d / "ckpt-keep" / r / f"{slurm_job}-call{pr['n_calls']}.bin"
+        if dst.exists():
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(src, dst)
+        except OSError:
+            dst.write_bytes(src.read_bytes())
+        kept.append(dict(run_id=r, job=job, slurm_job=slurm_job, n_calls=pr["n_calls"], day=pr.get("day"),
+                         file=str(dst.relative_to(d)), bytes=dst.stat().st_size, sha256=sha256(dst),
+                         copies="ORC $RUN_DIR/twin/<plan>/ckpt-keep (working space); the lab's archive after "
+                                "orc.sh pack-ckpt"))
+    if kept:
+        p = d / "CHECKPOINTS.csv"
+        new = not p.exists()
+        with open(p, "a", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(kept[0]))
+            if new:
+                w.writeheader()
+            w.writerows(kept)
+    return kept
+
+
+def cmd_chain(d: Path, job, start: str, rc: str, before_json: str):
+    before = load(before_json) if before_json and Path(before_json).exists() else {}
+    after = ckpt_progress(d, job)
+    slurm_job = os.environ.get("SLURM_JOB_ID") or "nojob"
+    kept = keep_checkpoints(d, job, after, slurm_job)
+    t0 = int(start)
+    now = datetime.now(timezone.utc)
+    elapsed = max(0.0, now.timestamp() - t0)
+    cpus = int(os.environ.get("SLURM_CPUS_PER_TASK") or os.environ.get("CPUS") or 1)
+    ledger = chain_ledger(d, job)
+    every = float(os.environ.get("TWIN_CKPT_EVERY_S") or 1800)
+    min_s = float(os.environ.get("CHAIN_MIN_S") or (2 * every + 1800))
+    verdict = chain_verdict(before, after, elapsed, int(rc or 0), ledger, min_s,
+                            int(os.environ.get("CHAIN_SHORT_MAX") or 3), int(os.environ.get("CHAIN_MAX") or 40))
+    days = [p.get("day") for p in after.values() if p.get("day") is not None]
+    line = dict(slurm_job=slurm_job, array_task=os.environ.get("SLURM_ARRAY_TASK_ID"),
+                restart=os.environ.get("SLURM_RESTART_COUNT"),
+                start_utc=datetime.fromtimestamp(t0, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                end_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), elapsed_s=round(elapsed), cpus=cpus,
+                core_h=round(elapsed * cpus / 3600.0, 3), rc=rc, rows=len(after),
+                rows_done=sum(1 for p in after.values() if p.get("done")),
+                calls_before=sum(int(p.get("n_calls") or 0) for p in before.values()),
+                calls_after=sum(int(p.get("n_calls") or 0) for p in after.values()),
+                max_day=max(days) if days else "", verdict=verdict)
+    p = d / "chain" / f"job-{job}.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    new = not p.exists()
+    with open(p, "a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=LEDGER)
+        if new:
+            w.writeheader()
+        w.writerow(line)
+    total = sum(float(r["core_h"]) for r in ledger) + line["core_h"]
+    print(f"chain job {job}: {len(ledger) + 1} job(s), {total:.1f} core-hours so far; kept {len(kept)} "
+          f"checkpoint(s); {verdict}", file=sys.stderr)
+    print(verdict.split(":")[0].split(" (")[0])
+
+
+def cmd_chain_status(d: Path):
+    plan = load(plan_in(d))
+    print("| Job | Jobs in chain | Core-hours | Rows done | Row: day (calls) | Last verdict |")
+    print("|---|---|---|---|---|---|")
+    tot = 0.0
+    for j in plan["jobs"]:
+        k = int(j["job"])
+        led = chain_ledger(d, k)
+        ch = sum(float(r["core_h"]) for r in led)
+        tot += ch
+        pr = ckpt_progress(d, k)
+        rows = "; ".join(f"{r.split('_s')[-1]}: {'done' if p.get('done') else p.get('day')} ({p.get('n_calls')})"
+                         for r, p in pr.items())
+        print(f"| {k} | {len(led)} | {ch:.1f} | {sum(1 for p in pr.values() if p.get('done'))}/{len(pr)} | {rows} | "
+              f"{led[-1]['verdict'] if led else '-'} |")
+    print(f"\n{tot:.1f} core-hours across every chain so far (elapsed times CPUs of each job, from the ledgers; "
+          "sacct -j <ids> -o JobID,Elapsed,AllocCPUS,CPUTimeRAW checks them)")
 
 
 def main(argv) -> int:
@@ -312,6 +508,14 @@ def main(argv) -> int:
         return cmd_scrub(Path(argv[1]))
     elif c == "hours":
         cmd_hours(argv[1])
+    elif c == "seconds":
+        print(slurm_seconds(argv[1]))
+    elif c == "ckpt-progress":
+        print(json.dumps(ckpt_progress(Path(argv[1]), argv[2]), indent=1))
+    elif c == "chain":
+        cmd_chain(Path(argv[1]), argv[2], argv[3], argv[4], argv[5] if len(argv) > 5 else "")
+    elif c == "chain-status":
+        cmd_chain_status(Path(argv[1]))
     else:
         raise SystemExit(__doc__)
     return 0
