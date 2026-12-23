@@ -125,19 +125,14 @@ def best_so_far(history, truth, objective="H"):
 
 
 def run_one(case="proposed", policy="random", seed=0, years=1.0, truth=None, record_events=False, cfg=None,
-            score=False, hook=None):
-    """One campaign. ``hook(facility)``, if given, sees the facility before it runs (twin/checkpoint.py binds its
-    journal to the lab's clock and streams this way); it must not change it."""
+            score=False):
     cfg = cfg or CASES[case]
     if record_events:
         cfg = replace(cfg, record_events=True)
     pol = POLICIES[policy]() if isinstance(policy, str) else policy
     truth = truth or StubTruth()
     t0 = time.time()
-    f = Facility(cfg, seed, truth, pol, years * 365.25)
-    if hook is not None:
-        hook(f)
-    f = f.run()
+    f = Facility(cfg, seed, truth, pol, years * 365.25).run()
     wall = time.time() - t0
     ys = [y for y in (1, 2, 5, 10) if y <= years + 1e-9]
     s = f.summary(years=ys)

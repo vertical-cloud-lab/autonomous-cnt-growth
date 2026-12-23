@@ -523,8 +523,8 @@ def _sim_twin(c: dict) -> dict:
         pol = _timed(pol, tlog)
     expected = R.torch_rng_state()
     t0, c0 = time.time(), time.process_time()
-    s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True,
-                      hook=None if J is None else J.bind_lab)
+    with CK.bound(J):
+        s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True)
     t_sim, c_sim = time.time() - t0, time.process_time() - c0
     moved = R.torch_rng_used(expected)
     chain = None

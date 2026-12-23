@@ -47,6 +47,7 @@ Pickles execute code when loaded: load only checkpoints this code wrote (they st
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import io
 import json
@@ -231,6 +232,28 @@ def _write_atomic(d: Path, head: dict, body: bytes) -> Path:
     return cur
 
 
+@contextlib.contextmanager
+def bound(journal):
+    """While a row runs, bind ``journal`` (or nothing, if None) to the facility it runs: ``Facility.run`` is wrapped for
+    the duration, so the journal reads the lab's clock and random streams into each call's digest. A hook argument
+    in twin.campaign.run_one would do the same, but campaign.py is an input of three committed outputs (twin/out's
+    battery, records and throughput manifests), and this leaves it as it was."""
+    if journal is None:
+        yield
+        return
+    from twin import facility as F
+    orig = F.Facility.run
+
+    def run(self, *a, **k):
+        journal.bind_lab(self)
+        return orig(self, *a, **k)
+    F.Facility.run = run
+    try:
+        yield
+    finally:
+        F.Facility.run = orig
+
+
 # --------------------------------------------------------------------------------------- pickling the policy
 class _NoCachePickler(pickle.Pickler):
     """Pickles a policy's state without the GPyTorch models' prediction caches (the n-by-n training covariance, its
@@ -408,7 +431,7 @@ class Journal:
         return call
 
     def bind_lab(self, facility):
-        """twin.campaign.run_one's hook: the facility, so each call's digest covers its random streams and clock."""
+        """The facility (bound(), as the row starts), so each call's digest covers its random streams and clock."""
         self.lab = facility
 
     # ---- digests

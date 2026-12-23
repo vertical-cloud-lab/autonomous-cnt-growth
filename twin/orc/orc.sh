@@ -18,22 +18,27 @@
 #   bash orc.sh rerun PLAN RUN_ID ...    on a compute node (the plan's CONSTRAINT), rerun rows the plan made and
 #                                        compare them bit for bit with what was staged (twin_rerun.sbatch): the check
 #                                        of BRIEF.md step 6 when ORC's CPU is not the runner's
-#   bash orc.sh chain PLAN               a chained plan: each job's chain so far, core-hours across it, each row's day
-#   bash orc.sh pack-ckpt PLAN           the kept checkpoints (ckpt-keep/, CHECKPOINTS.csv, the chain ledgers) as one
-#                                        zstd tarball for the lab's archive (CLAUDE.md, ORC data retention); prints
-#                                        its path and sha256
-#   bash orc.sh chain-next PLAN_DIR JOB  (a chained job calls it at its end) the plan job's next job, after this one
+#   bash orc.sh chain PLAN               a chained plan: each plan job's chain so far, its core-hours, each row's day
+#   bash orc.sh pack-ckpt PLAN           every kept checkpoint (ckpt/<run id>/keep/, DONE.json), CHECKPOINTS.csv, the
+#                                        chain ledgers and settings.env as one zstd tarball for the lab's archive
+#                                        (CLAUDE.md, ORC data retention); prints its path, sha256 and size
+#   bash orc.sh chain-next PLAN_DIR JOB  (a chained job calls it as it starts) queue the plan job's next job, to start
+#                                        once this one has ended (--dependency=afterany)
 #
-# Chained plans (rows that checkpoint, twin/checkpoint.py): a plan cut with ``twin.bench plan ... --chain``, or any plan
-# submitted with CHAIN=1. Every row saves its state into PLAN_DIR/ckpt/<run id>/ every TWIN_CKPT_EVERY_S seconds (1800)
-# and stops cleanly before the job's limit (Slurm's warning, --signal=B:USR1@CHAIN_WARN_S, default 1800 s, and the
-# deadline the job works out from its own time left, less STAGE_MARGIN_S, 600 s); at the end of each job,
-# twin_orc.py chain keeps each row's newest checkpoint, adds the job to PLAN_DIR/chain/job-<k>.csv (its core-hours)
-# and, if a row advanced, submits the plan job's next job (afterany this one) with the settings of the first submit
-# (PLAN_DIR/settings.env). A job in which no row advanced ends the chain (a shorter one, cut by preemption or a node
-# problem, may repeat CHAIN_SHORT_MAX=3 times); so does CHAIN_MAX (40) jobs. Chained plans need CONSTRAINT: a row resumes
-# only on the CPU model that started it. They run with --no-requeue (the chain, not Slurm, starts the next job) and
-# one job at a time per plan job (a lock in PLAN_DIR/chain).
+# Chained plans (issue 72, 2026-12-23; rows that checkpoint, twin/checkpoint.py): a plan cut with twin/orc/chain_plan.py
+# ("chain": true), or any plan submitted with CHAIN=1. Each row saves its state into PLAN_DIR/ckpt/<run id>/ every
+# TWIN_CKPT_EVERY_S seconds (1800) and keeps every checkpoint it writes (keep/call<N>.bin, hard links); it stops
+# cleanly before the job's limit, on Slurm's warning (--signal=B:USR1@CHAIN_WARN_S, default 1800 s) or the deadline
+# the job works out from its own time left less STAGE_MARGIN_S (600 s). Each job holds a lock (one job a plan job at a
+# time), asks twin_orc.py chain-gate whether its chain goes on, and queues its successor at once with the first
+# submit's settings (PLAN_DIR/settings.env), so a job killed before its end still has one. At its end twin_orc.py
+# chain lists every new checkpoint with its sha256 (PLAN_DIR/CHECKPOINTS.csv; PROVENANCE.json lists them too), adds
+# the job and its core-hours (elapsed times CPUs) to PLAN_DIR/chain/job-<k>.csv and writes the verdict the
+# successor's gate reads: continue (a row advanced), done, or stop (no row advanced in a job of at least CHAIN_MIN_S,
+# 2 x TWIN_CKPT_EVERY_S + 1800 s; shorter jobs without progress, cut by preemption or a node problem, may repeat
+# CHAIN_SHORT_MAX=3 times; at most CHAIN_MAX=40 jobs). A successor whose gate says stop or done leaves at once.
+# Chained plans need CONSTRAINT (a row resumes only on the CPU model that started it) and run with --no-requeue.
+# twin/orc/CHAINS.md has the commands, the costs and what standby needs.
 #
 # Where things live (CLAUDE.md, BYU supercomputer): the shared partial clone ~/autonomous-cnt-growth (never check a
 # branch out in it); this session's folder RUN_DIR = ~/cnt_hpc/runs/<thread>-<run id> with its own worktree at

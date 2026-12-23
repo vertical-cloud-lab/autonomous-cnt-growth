@@ -4,6 +4,55 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-23: agent run, issue 72, checkpoints for the exact-GP twin rows ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51260036218))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): one PR
+  into `main` adding checkpoints to the exact-GP twin rows, so a row can stop at a Slurm limit and carry on in the
+  next job (the 12 UCB one-year rows were held at 167 to 834 h each). (1) Time UCB and qNIPV rows before and after
+  the memory fix on one CPU, say where the time goes, update the hours a one-year row takes, take speed-ups that keep
+  rows bit for bit and list the others. (2) Checkpoint and resume, atomic, refused on another code tree, plan or CPU,
+  on an interval and on Slurm's warning. (3) Prove it bit for bit, with tests, sizes and costs. (4) `orc.sh` chains
+  jobs, stops on no progress, counts core-hours, keeps every checkpoint; is `standby` usable? (5) Re-cut the 12-row UCB
+  plan but don't submit it; are the running qNIPV rows (array 16646278) comparable? A background sub-agent watched
+  the issue for follow-ups every 2 minutes; none came. No ORC access in this run; array 16646278 was not touched.
+- **Changed:**
+  - `twin/checkpoint.py` (new): a journal of every lab-to-policy call with a by-value digest and the policy's pickled
+    answer, the policy's state without GPyTorch's prediction caches, the global random states and the timings;
+    atomic writes keeping the previous file, every checkpoint kept as a hard link; refused on another code tree,
+    plan, CPU model, pin or library version; saves every 30 min, on SIGUSR1 or SIGTERM, a stop file or a deadline.
+    `twin/bench.py` opens a row's journal when `TWIN_CKPT_DIR` is set (binding it to the facility through
+    `checkpoint.bound`, which leaves `twin/campaign.py` and the manifests that read it alone), records suspended rows
+    and exits 3. Tests: `twin/tests/test_checkpoint.py` (6 quick, 3 slow).
+  - ORC: `twin_slices.sbatch` runs chained plans (a lock per plan job, a gate, the successor queued at the start,
+    the deadline from the job's time left, Slurm's USR1 to a stop file, the bench in the background);
+    `twin_orc.py` gained `chain`, `chain-gate`, `chain-status`, `ckpt-progress`, `seconds`, and lists checkpoints in
+    `CHECKPOINTS.csv` and `PROVENANCE.json`; `orc.sh` gained chained submits, `chain-next`, `chain` and `pack-ckpt`;
+    `twin/ci/twin_slices.py`'s manifest knows suspended rows. `twin/orc/chain_plan.py` re-cuts a plan as chained;
+    `twin/orc/CHAINS.md` says how to run one. Tests: `twin/tests/test_orc_chain.py`.
+  - Evidence: `twin/out/checks/pace/` (README, probes, data, `pace_model.py`, `pace_1y.json`, `pace.png`).
+  - The UCB plan re-cut as `twin/out/bench/plans/twin-window-1y-ucb-chain.json` (not submitted).
+- **Found:**
+  - Rows stopped and resumed at several calls, killed with SIGKILL between checkpoints, or stopped by SIGUSR1 come
+    out bit for bit as the uninterrupted row; so does a three-job dry run of the batch script with stand-ins for
+    `sbatch` and `squeue`. A checkpoint is 0.07 to 0.15 MB near day 103 and about 4 MB for a year's state, written in
+    0.01 to 0.5 s; resuming re-simulates the lab in 0.6 CPU-s at day 101.
+  - The memory fix: qNIPV to day 128 on one CPU, identical hash, 807 to 690 CPU-s, 11.3 to 1.6 GB, the last
+    decision 58.8 to 28.0 s. No further speed-up keeps rows bit for bit.
+  - **`Policy.inflight()` never clears a landed run:** it compares the proposal with the history's measured
+    catalyst film, off by about 0.01 in 96 % of runs. About 425 runs count as in flight at day 120 and 4,230 at day
+    365, and every exact-GP decision conditions on them. That, not the data, sets the pace: a one-year qNIPV row
+    about 70 m12 hours, a UCB row about 21,000, with one UCB decision longer than a 72 h job past about day 258. With
+    landed runs cleared, both would take about 5 to 7 hours, but every exact-GP row would change.
+  - `standby` works with checkpoints for rows whose decisions are short (qNIPV), not for UCB on this code.
+- **Decided (working):** DEC-691 (the journal), DEC-692 (the chain), DEC-693 (hold the UCB plan), all
+  agent-proposed.
+- **Unsure / blocked:** the pace model extrapolates past the measured pending counts (UCB's largest is day 104's);
+  ORC's standby preemption mode was not checked; the runner-to-m12 factor (1.73) was measured on another runner CPU.
+  `check_all.py`: `simulation/power-utilities/out`'s manifest is stale on `main` (`bom/bom.csv` changed in PR 104).
+- **Next:** Sterling decides on the in-flight finding (fix and rerun the exact-GP rows, or keep the rows as they
+  are); then the UCB plan is re-cut on that code and submitted from an ORC session.
+- **Time:** agent about 2 h (05:52 to about 07:50 UTC), with one background watcher sub-agent; person hands-on 0 h.
+
 ## 2026-12-23: agent run, issue 72, three clean-ups after PR 102 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51214970147))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): one PR

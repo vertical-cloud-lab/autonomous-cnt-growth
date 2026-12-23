@@ -1,0 +1,171 @@
+{
+ "inflight": {
+  "per_day": 15.51,
+  "at_day_120": 425,
+  "at_day_200": 1666,
+  "at_day_365": 4226
+ },
+ "real_rows": {
+  "decisions_a_day": 1.17,
+  "refit_share": 0.14,
+  "qnipv_old_cpu_s_to_day_128": 796.9,
+  "qnipv_new_cpu_s_to_day_128": 680.3
+ },
+ "scan": {
+  "ucb": {
+   "points": [
+    {
+     "m": 0,
+     "pending_stripes": 0,
+     "cpu_s": 73.42,
+     "steady_cpu_s": 36.2,
+     "parts": {
+      "fit": 37.22,
+      "candidates": 5.17,
+      "tabulate": 29.57,
+      "greedy_runs": 1.31
+     },
+     "maxrss_mb": 1192.0
+    },
+    {
+     "m": 100,
+     "pending_stripes": 300,
+     "cpu_s": 220.46,
+     "steady_cpu_s": 185.25,
+     "parts": {
+      "fit": 35.21,
+      "candidates": 4.94,
+      "tabulate": 32.2,
+      "greedy_runs": 147.98
+     },
+     "maxrss_mb": 1450.7
+    },
+    {
+     "m": 200,
+     "pending_stripes": 600,
+     "cpu_s": 721.58,
+     "steady_cpu_s": 686.16,
+     "parts": {
+      "fit": 35.42,
+      "candidates": 4.95,
+      "tabulate": 36.01,
+      "greedy_runs": 645.05
+     },
+     "maxrss_mb": 2679.3
+    }
+   ],
+   "steady_fit": {
+    "c0": 36.2,
+    "a": 0.0008138656627339101,
+    "power": 2.125
+   },
+   "fit_cpu_s": 36.0
+  },
+  "qnipv": {
+   "points": [
+    {
+     "m": 0,
+     "pending_stripes": 0,
+     "cpu_s": 68.01,
+     "steady_cpu_s": 29.85,
+     "parts": {
+      "fit": 38.16,
+      "candidates": 0.0,
+      "ipv_cost": 29.74
+     },
+     "maxrss_mb": 1120.8
+    },
+    {
+     "m": 500,
+     "pending_stripes": 1500,
+     "cpu_s": 88.16,
+     "steady_cpu_s": 54.92,
+     "parts": {
+      "fit": 33.24,
+      "candidates": 0.0,
+      "ipv_cost": 54.75
+     },
+     "maxrss_mb": 1492.6
+    },
+    {
+     "m": 1000,
+     "pending_stripes": 3000,
+     "cpu_s": 139.78,
+     "steady_cpu_s": 107.22,
+     "parts": {
+      "fit": 32.56,
+      "candidates": 0.0,
+      "ipv_cost": 107.03
+     },
+     "maxrss_mb": 1989.2
+    },
+    {
+     "m": 2000,
+     "pending_stripes": 6000,
+     "cpu_s": 380.65,
+     "steady_cpu_s": 348.18,
+     "parts": {
+      "fit": 32.47,
+      "candidates": 0.0,
+      "ipv_cost": 347.9
+     },
+     "maxrss_mb": 3583.8
+    }
+   ],
+   "steady_fit": {
+    "c0": 29.85,
+    "a": 3.595735137257808e-05,
+    "power": 1.833
+   },
+   "fit_cpu_s": 34.1
+  }
+ },
+ "one_year": {
+  "qnipv": {
+   "decisions": 308,
+   "runner_cpu_h": 40.2,
+   "stalls_on_m12_at_day": null,
+   "m12_hours_to_stall": null,
+   "m12_hours": 69.5,
+   "m12_hours_by_day": {
+    "120": 0.5,
+    "150": 1.7,
+    "200": 6.5,
+    "250": 16.6,
+    "300": 33.5,
+    "365": 69.5
+   },
+   "last_decision_m12_s": 2119,
+   "peak_gb_at_day": {
+    "120": 1.4,
+    "200": 2.9,
+    "365": 9.4
+   },
+   "jobs_of_72h": 1,
+   "if_inflight_cleared_m12_hours": 5.1
+  },
+  "ucb": {
+   "decisions": 305,
+   "runner_cpu_h": 12068.4,
+   "stalls_on_m12_at_day": 257.6,
+   "m12_hours_to_stall": 4321.0,
+   "m12_hours": 20878.4,
+   "m12_hours_by_day": {
+    "120": 19.8,
+    "150": 165.4,
+    "200": 1134.4,
+    "250": 3783.7,
+    "300": 8898.2,
+    "365": 20878.4
+   },
+   "last_decision_m12_s": 735767,
+   "peak_gb_at_day": {
+    "120": 8.8,
+    "200": 129.0,
+    "365": 837.4
+   },
+   "jobs_of_72h": 299,
+   "if_inflight_cleared_m12_hours": 6.5
+  }
+ }
+}
