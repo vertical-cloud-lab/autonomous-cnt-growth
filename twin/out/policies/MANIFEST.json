@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-13T02:52:35Z",
-  "git_commit": "cf998d518efc5ac34a51651eef68d73740f55324",
+  "generated_utc": "2026-12-23T02:50:10Z",
+  "git_commit": "4f5cad9f6ef94b35986652c9c25f36e2f0b15935",
   "git_dirty": false,
   "sources": [
     "twin/policies.py",
@@ -9,23 +9,23 @@
     "twin/figures/policies_regret.py",
     "simulation/campaign"
   ],
-  "command": "python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>; python twin/figures/policies_regret.py <rows folder of: PYTHONPATH=<claude/twin-truth at 787867a> python twin/policy_loop.py --arms random,sobol,conventional,qnipv,qlognei,ucb,pigp_qlognei,nipv_then_lognei --seeds 0-11 --runs 140 --batch 7 --lab truth2 --workers 4 (rows at d4d8875)>",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "command": "for lab in virtual truth2: python -I twin/out/checks/memory/policies_rows.py . $lab /tmp/rows_$lab && python twin/figures/policies_regret.py /tmp/rows_$lab  (rerun at 4f5cad9 after the memory fix, issue 72, on the committed rows; every file came out byte for byte the same; replays of every exact-GP arm in twin/out/checks/memory/policies_replay.json). The rows themselves: python twin/figures/policies_regret.py <rows folder of: python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4 (rows at b8e8374)>; python twin/figures/policies_regret.py <rows folder of: PYTHONPATH=<claude/twin-truth at 787867a> python twin/policy_loop.py --arms random,sobol,conventional,qnipv,qlognei,ucb,pigp_qlognei,nipv_then_lognei --seeds 0-11 --runs 140 --batch 7 --lab truth2 --workers 4 (rows at d4d8875)>",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "torch": "2.15.0+cpu",
     "botorch": "0.18.1",
     "gpytorch": "1.15.2",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
-    "scikit-learn": "1.10.0",
+    "scikit-learn": "1.9.1",
     "matplotlib": "3.11.2"
   },
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 5149,
-      "sha256": "25b33b3c6fd3f74020fd343233e7baa78cd938f1ceafdff8b8f1d9d61cf63f4b"
+      "bytes": 6455,
+      "sha256": "795fa18483917b0fea03819680833258a9991eef0228762e738da502a98e8072"
     },
     {
       "path": "env-freeze.txt",
