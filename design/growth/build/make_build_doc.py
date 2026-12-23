@@ -43,11 +43,19 @@ def render(doc, out: Path):
             for n in fitted:
                 pl.add_mesh(meshes[n], color="#c8ccd0", opacity=0.35, smooth_shading=True)
             pts, txt = [], []
+            # "label_with": a part another part of the step covers (the DAQ's keyhole screws, under the DAQ) is
+            # named on that part's label ("B3, H80"); its own label would land on the covering part.
+            joined = {}
+            for p in s["parts"]:
+                if p.get("label_with"):
+                    joined.setdefault(p["label_with"], []).append(p["callout"])
             for c, n in new:
                 R.add(pl, meshes[n], parts[n], opacity=1.0)
+                if any(c in v for v in joined.values()):
+                    continue
                 b = meshes[n].bounds
                 pts.append(((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, b[5] + 15))
-                txt.append(c)
+                txt.append(", ".join([c] + joined.get(c, [])))
             if pts:
                 pl.add_point_labels(np.array(pts), txt, font_size=16, point_size=6, shape_opacity=0.85,
                                     always_visible=True, text_color="black", shape_color="#ffe08a")

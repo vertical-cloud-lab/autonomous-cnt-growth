@@ -15,7 +15,9 @@ CAD replay, in step order, with only the parts fitted so far:
              an empty list, replaces the callout's. An entry's "path" replaces `insert` for a part that
              takes more than one straight move to seat (a keyhole: lowered, then slid): a list of
              {"dir": [x, y, z], "mm": length} in the order the part travels, the last ending at the seat;
-             each segment is checked at --n positions. Other readers of steps.json keep using `insert`
+             each segment is checked at --n positions. Other readers of steps.json keep using `insert`.
+             An entry's "label_with": "<callout>" is for the step pictures only (a part that part covers
+             is named on its label; growth's make_build_doc.py); this check ignores it
   tools      each tool envelope (a cylinder along the fastener axis) must not hit fitted parts
 Exit 1 on any failure. Pairs listed in steps.json "allowed_contact" may touch or overlap.
 """
