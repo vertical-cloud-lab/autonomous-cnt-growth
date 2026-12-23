@@ -150,17 +150,22 @@ mesh, not the load check.
 
 ## ORC files
 
-- At the end of the session:
-  - home: [filled in at the end];
-  - group autodelete: [filled in at the end];
-  - the shared clone `~/autonomous-cnt-growth`: `7820f96` at the start and at the end.
-- What the session added:
-  - its run folder, about 11,000 files in home (the worktree);
-  - the twin's 12 job worktrees, about 40,000 files in the group scratch;
-  - the shadow post campaigns, about 1,700 files.
-- What stays in scratch:
+| | Start (03:46 UTC) | End (04:31 UTC) | Limit |
+|---|---|---|---|
+| Home | 1,865,295 | 1,879,116 | 2,000,000 |
+| Group autodelete | 207,704 | 257,363 | 2,000,000 |
+| User autodelete (not used) | 2,000,649 | 2,000,649 | 2,000,000 |
+
+- The session's folder in home holds 13,815 entries: its partial clone and worktree at `1014b72`, the scripts and
+  logs, and the run-11 tools.
+- In the group scratch it added:
+  - the twin's 12 job worktrees, about 40,000 files;
+  - the shadow post campaigns, about 1,700 files;
+  - `fetch/transc1partial/`.
+- Left in scratch for the purge:
   - `transc1post`, the first post try's byte-identical copy;
-  - the `fetch/` bundles, kept until the scratch purge.
+  - both campaigns' `fetch/` bundles.
+- The shared clone `~/autonomous-cnt-growth` was `7820f96` at the start and at the end.
 
 ## Data
 
