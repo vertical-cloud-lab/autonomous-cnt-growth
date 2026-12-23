@@ -95,22 +95,22 @@
    "sha256": "ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/run.json",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/run.json",
    "bytes": 6312,
    "sha256": "094ef09ff6318623e425096fdce0b33c7d92ce9e48101fe9bf9fe74eee262378"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/nodes.npz",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/nodes.npz",
    "bytes": 1005516,
    "sha256": "2235cceb13fa0aec63f152a6f2031effa49f047ce985709d8ec624f10c9d92e7"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/precice-Solid-iterations.log",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/precice-Solid-iterations.log",
    "bytes": 10253,
    "sha256": "06b078a5fdd62698b4f50c9a8362ebac530e1ab3e39b3a13293f81675b913d85"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/solid.frd",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_heatup_high775/solid/solid.frd",
    "bytes": 216556718,
    "sha256": "9bf813c2127d9e7b03087cd0a4a885a149837b54bf543eae6ceb31e935f764b1"
   }

@@ -40,6 +40,10 @@ same reason. This folder's own record of what made each file is the session note
   `scrubbed` column).
 - Two gas heat-flow CSVs contain a number whose digits match a pattern the runner-side scan looks for. They are data,
   not identifiers, and were kept.
+- The partial post's 32 provenance files (`partial-post/files/*.post/`) recorded the old campaign's inputs by their
+  path in the group's scratch, which names the ORC group. The repo copies have that root replaced with
+  `<group scratch>` (111 places), so their sha256 differ from `partial-post/MANIFEST.csv`. The bundles hold the
+  originals. Commit `3ca7faf` on this branch still has the unscrubbed copies.
 
 ### The 2026-12-18 smoke tests
 
@@ -53,7 +57,9 @@ Its `post.json` came from `e5b5680`'s `post_c.py`, because the worktree moved to
 
 - A Zenodo dataset record (the brief's step 7) for artifacts `orc-data-01` to `-03` of run 51214969545, within their
   90 days:
-  - review the data against byu-vcl's `transcripts-archive/REVIEW.md`;
+  - review the data against byu-vcl's `transcripts-archive/REVIEW.md`. `transc1partial`'s two post bundles hold
+    32 provenance files with the group's scratch path, which needs redacting; the `transc1` files checked
+    (`run.json`, `precice-config.xml`, the `.meta` folders, the gas logs) hold none;
   - add `REVIEW.json`;
   - dispatch `orc-data.yml` with `mode: publish`;
   - put the DOI here and in `MANIFEST.csv`.

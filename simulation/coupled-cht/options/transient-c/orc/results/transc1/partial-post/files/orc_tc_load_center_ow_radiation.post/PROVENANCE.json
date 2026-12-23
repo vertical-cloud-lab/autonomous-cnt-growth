@@ -91,17 +91,17 @@
    "sha256": "ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/run.json",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/run.json",
    "bytes": 6684,
    "sha256": "6781f4ee89081965ecfe6c3e97895f2346b639c6200e3a2af28242b620cb7805"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/solid/nodes.npz",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/solid/nodes.npz",
    "bytes": 1005516,
    "sha256": "2235cceb13fa0aec63f152a6f2031effa49f047ce985709d8ec624f10c9d92e7"
   },
   {
-   "path": "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/solid/solid.frd",
+   "path": "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_load_center_ow_radiation/solid/solid.frd",
    "bytes": 197138594,
    "sha256": "81f40c708b4e1c6b0db3ed3685b093ba97878bf5c2576e328b7f6caf91559642"
   }

@@ -56,10 +56,10 @@
   "~/cnt_hpc/runs/84-51214969545/repo/simulation/coupled-cht/options/transient-c/post_c.py",
   "~/cnt_hpc/runs/84-51214969545/repo/simulation/coupled-cht/options/transient-c/stress_c.py",
   "~/cnt_hpc/shared/cht.sif",
-  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/run.json",
-  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/nodes.npz",
-  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/precice-Solid-iterations.log",
-  "/nobackup/autodelete/grp/grp_vertical_cloud_lab/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/solid.frd"
+  "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/run.json",
+  "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/nodes.npz",
+  "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/precice-Solid-iterations.log",
+  "<group scratch>/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/orc_tc_s_pre_center_medium/solid/solid.frd"
  ],
  "end_utc": "2026-12-23T04:10:53Z",
  "elapsed_s": 6.3,
