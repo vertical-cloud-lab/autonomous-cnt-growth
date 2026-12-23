@@ -56,6 +56,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
 from pathlib import Path  # noqa: E402
 
+from twin import checkpoint as CK  # noqa: E402  (stdlib only at import: numpy and torch load inside)
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CAMPAIGN = ROOT / "simulation" / "campaign"
@@ -513,12 +515,23 @@ def _sim_twin(c: dict) -> dict:
         hmax = float(orc["H_max_um"])
     sr = SeedRecord(seed, arm=c["arm"])
     tlog = []
-    pol = _timed(P.make(pol_name, seed=c["seed"], seed_record=sr, **window), tlog)
+    pol = P.make(pol_name, seed=c["seed"], seed_record=sr, **window)
+    # checkpoints (twin/checkpoint.py) when TWIN_CKPT_DIR is set: the journal wraps the policy, resumes the row from
+    # its newest checkpoint and keeps the timing log across the chain of jobs; otherwise the row runs as before
+    J = CK.open_row(pol, run_id(c), c, log=_log)
+    if J is None:
+        pol = _timed(pol, tlog)
     expected = R.torch_rng_state()
     t0, c0 = time.time(), time.process_time()
-    s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True)
+    with CK.bound(J):
+        s, f = TC.run_one(case=case, policy=pol, seed=seed, years=c["years"], truth=truth, score=True)
     t_sim, c_sim = time.time() - t0, time.process_time() - c0
     moved = R.torch_rng_used(expected)
+    chain = None
+    if J is not None:                                      # the chain's record, and the restored seed record
+        chain = J.finish()
+        tlog = J.tlog
+        sr = pol.sr
     fit_seeds = []
     quality = _score_twin(f.history, truth, c["years"], seed, hmax, fit_seeds)
     t_score = time.time() - t0 - t_sim
@@ -545,14 +558,24 @@ def _sim_twin(c: dict) -> dict:
         seeds=sr.to_dict(extra=dict(facility=_facility_seeds(s.get("seed_record"), pol_name, TC),
                                     scorer_fit_seeds=fit_seeds, policy_seed_log=_seed_log(pol))),
         torch_rng_used=moved,
-        timing=dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2),
-                    sim_s=round(t_sim, 2), sim_cpu_s=round(c_sim, 2), score_s=round(t_score, 2), n_fits=sr.n_fits,
-                    facility_wall_s=facility_wall,
-                    n_decisions=len(tlog), decisions=_decimate(tlog)),
+        timing=_timing(t0, c0, t_sim, c_sim, t_score, sr.n_fits, facility_wall, tlog, chain),
         engine_module="twin.campaign + twin.facility (child 1), twin.policies (child 4), " + truth_src,
         versions=dict(numpy=np.__version__, interfaces=s.get("interfaces"),
                       policies_interfaces=getattr(P, "INTERFACES", None)),
     )
+
+
+def _timing(t0, c0, t_sim, c_sim, t_score, n_fits, facility_wall, tlog, chain) -> dict:
+    """A row's timing (volatile: not in its hash). A row made in a chain of jobs (twin/checkpoint.py) costs what the
+    whole chain spent on it, the re-simulations included: total_s and cpu_s are the chain's, segment_* this job's."""
+    out = dict(total_s=round(time.time() - t0, 2), cpu_s=round(time.process_time() - c0, 2), sim_s=round(t_sim, 2),
+               sim_cpu_s=round(c_sim, 2), score_s=round(t_score, 2), n_fits=n_fits, facility_wall_s=facility_wall,
+               n_decisions=len(tlog), decisions=_decimate(tlog))
+    if chain is not None:
+        out.update(total_s=round(chain["cum_wall_s"] + time.time() - t0 - t_sim, 2),
+                   cpu_s=round(chain["cum_cpu_s"] + time.process_time() - c0 - c_sim, 2),
+                   segment_s=out["total_s"], segment_cpu_s=out["cpu_s"], checkpoints=chain)
+    return out
 
 
 def _seed_log(pol):
@@ -658,6 +681,8 @@ def _append(path: Path, row: dict) -> None:
 def _safe(c):
     try:
         return simulate(c)
+    except CK.Stop as e:                    # stopped at a call boundary with a checkpoint: the next job resumes it
+        return dict(cfg=c, run_id=run_id(c), suspended=e.info)
     except Exception:
         import traceback
         return dict(cfg=c, run_id=run_id(c), error=traceback.format_exc()[-4000:])
@@ -671,7 +696,7 @@ def _run(todo: list, workers: int, dest, stop_at=None, log=_log) -> dict:
     """Run configs in a process pool, longest first; append each row as it lands. ``dest(cfg) -> Path``."""
     tm = timings()
     todo = sorted(todo, key=lambda c: -(est_seconds(c, tm) or 0.0))
-    done, failed, left = 0, 0, []
+    done, failed, left, suspended = 0, 0, [], []
     started = time.time()
     # one fresh (spawned) process a row: a row's maxrss_mb is its own peak, not the high-water mark of the rows a
     # worker made before it (twin/sizing.py _inherited), and no row inherits another's caches or allocations
@@ -694,7 +719,12 @@ def _run(todo: list, workers: int, dest, stop_at=None, log=_log) -> dict:
                 c = futs.pop(f)
                 r = f.result()
                 p = dest(c)
-                if "error" in r:
+                if "suspended" in r:
+                    suspended.append(r["run_id"])
+                    sp = r["suspended"]
+                    log(f"{r['run_id']}: suspended at day {sp.get('day')} after {sp.get('n_calls')} calls "
+                        f"({sp.get('why')}); its checkpoint resumes it")
+                elif "error" in r:
                     failed += 1
                     _append(p.with_name(p.name.replace(".jsonl", ".errors.jsonl")), r)
                     log(f"{r['run_id']}: FAILED {r['error'].strip().splitlines()[-1][:200]}")
@@ -705,7 +735,7 @@ def _run(todo: list, workers: int, dest, stop_at=None, log=_log) -> dict:
                         f"({done + failed}/{len(todo)}, {time.time() - started:.0f} s)")
                 break
             submit()
-    return dict(done=done, failed=failed, not_started=[run_id(c) for c in left])
+    return dict(done=done, failed=failed, suspended=suspended, not_started=[run_id(c) for c in left])
 
 
 def run(name: str, workers: int = 4, seeds=None) -> dict:
@@ -870,7 +900,7 @@ def main(argv) -> int:
             ids += Path(x).read_text().split() if Path(x).exists() else [x]
         r = run_ids(ids, a.workers, a.slice, a.hours)
         print(json.dumps(r))
-        return 1 if r["failed"] else 0
+        return 1 if r["failed"] else 3 if r.get("suspended") else 0      # 3: checkpointed rows to resume
     if a.cmd == "plan":
         p = plan(a.experiments, a.name, a.jobs, a.workers, a.hours, a.max_row_h)
         print(json.dumps({k: v for k, v in p.items() if k != "jobs"} | dict(n_jobs=len(p["jobs"]))))
@@ -890,7 +920,11 @@ def main(argv) -> int:
         print(sizing.write())
         return 0
     if a.cmd == "one":
-        r = simulate(cfg(a.engine, a.arm, a.seed, a.years))
+        try:
+            r = simulate(cfg(a.engine, a.arm, a.seed, a.years))
+        except CK.Stop as e:
+            print(json.dumps(dict(suspended=e.info)))
+            return 3
         print(json.dumps({k: r[k] for k in ("run_id", "reports", "within_years", "timing", "torch_rng_used")}))
         return 0
     ap.print_help()

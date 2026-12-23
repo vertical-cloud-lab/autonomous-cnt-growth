@@ -1,0 +1,59 @@
+[
+ {
+  "arm": "ucb",
+  "k": 400,
+  "m": 0,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_stripes": 12,
+  "path": "table",
+  "cpu_s": 73.42,
+  "wall_s": 74.41,
+  "parts": {
+   "fit": 37.22,
+   "candidates": 5.17,
+   "tabulate": 29.57,
+   "greedy_runs": 1.31
+  },
+  "maxrss_mb": 1192.0
+ },
+ {
+  "arm": "ucb",
+  "k": 400,
+  "m": 100,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_stripes": 312,
+  "path": "table",
+  "cpu_s": 220.46,
+  "wall_s": 225.31,
+  "parts": {
+   "fit": 35.21,
+   "candidates": 4.94,
+   "tabulate": 32.2,
+   "greedy_runs": 147.98
+  },
+  "maxrss_mb": 1450.7
+ },
+ {
+  "arm": "ucb",
+  "k": 400,
+  "m": 200,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_stripes": 612,
+  "path": "table",
+  "cpu_s": 721.58,
+  "wall_s": 735.93,
+  "parts": {
+   "fit": 35.42,
+   "candidates": 4.95,
+   "tabulate": 36.01,
+   "greedy_runs": 645.05
+  },
+  "maxrss_mb": 2679.3
+ }
+]
