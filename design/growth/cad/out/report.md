@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `d873f3f` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `2585ec7` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -101,8 +101,8 @@ Built by `design/growth/cad/model.py` at commit `d873f3f` (the commit before the
 | limit_controllers | envelope | 249.5 | not modeled | G83 | 3 |
 | limit_controller_adapters | envelope | 22.3 | not modeled | G83 | 3 |
 | heater_supply | envelope | 2045.9 | not modeled | G84 | 3 |
-| daq | envelope | 447.3 | not modeled | G81 | 3 |
-| daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 3 |
+| daq | envelope | 446.1 | not modeled | G81 | 3 |
+| daq_screws | stainless 18-8 | 0.6 | not modeled | G81a | 3 |
 | gas_manual_valves | 316 SS, blue handle | 331.7 | not modeled | G87 | 16 |
 | gas_filters | 316L SS | 67.8 | not modeled | G56 | 17 |
 | mfc_c2h4 | stainless flow body | 198.0 | 544 | G24 | 16 |
@@ -176,6 +176,7 @@ Built by `design/growth/cad/model.py` at commit `d873f3f` (the commit before the
 | limit controllers with their E53-COV17 terminal covers (72.1 mm behind the door's face) clear | pass | clear |
 | heater supply Z20-10-U rear keep-out clear (55 mm x 70 wide x 89.5 tall) | pass | clear |
 | heater supply Z20-10-U knob room clear (11.3 mm x 70 wide x 89.5 tall) | pass | clear |
+| LabJack T7 keyhole screws M4 x 14: head 7.6 mm through the 8.64 mm relief, shank in the 4.32 mm lobe, head 0.4 mm over the bosses, at least 5.0 mm of thread (1.25 d, agent-proposed) and no tip below the 6.35 mm shelf | pass | 5.47 mm of thread (an M4 x 10 would leave 1.47 mm); slide 7.62 mm |
 | planted fault found: -x bolts on a 17.272 grip through the 19.05 rotatable ring | pass | 1298 mm3 bolt/cross overlap |
 | planted fault found: studs drawn at a 5.41 tap drill in the 5.367 holes | pass | 9.9 mm3 with the fault, 0.000 mm3 as built |
 | planted fault found: inlet KF40 ring and clamp 0.3 mm into the adapter's face | pass | 181.60 mm3 with the fault, 0.000 mm3 as built |

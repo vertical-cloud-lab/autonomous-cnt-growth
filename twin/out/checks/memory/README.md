@@ -18,7 +18,7 @@ BoTorch 0.18.1, GPyTorch 1.15.2, one thread).
   the full model). The model it replaces still holds its `prediction_strategy`: the n-by-n training covariance, its
   Cholesky factor and the other products its first prediction built.
 - Under Python 3.14 the collector did not reach those cycles during a row. In the seed-0 row below, the live
-  `SingleTaskGP` models went 1, 7, 13, 19, 25, 31 at fits 1, 5, 10, 15, 20 and 25, holding 3.7 GB of tensors by
+  `SingleTaskGP` models went 1, 7, 13, 19, 25, 31 at fits 1, 5, 10, 15, 20 and 25, holding 3,716 MB of tensors by
   day 117.6. One `gc.collect()` freed all but the current model. Why 3.14's collector never got to them during a row
   was not worked out; the fix does not depend on it.
 

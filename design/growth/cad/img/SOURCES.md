@@ -13,5 +13,7 @@ without a drawing yet are envelopes from vendor-listed dimensions.
 
 Re-rendered 2026-12-16 at ab5b7db on `claude/v4-mechanical-fixes` (issue 84, child 2), the same command: the V-groove stands, locator, hold-down, one-tube coil, flow switch and hoses now show. The hoses run out of the frame to the chiller, which stands on the floor beside the enclosure (step 11 of `build/ASSEMBLY.md` shows it). The unlisted upload of `load-grow.mp4` is from the earlier render.
 
+Re-rendered 2026-12-23 at 2585ec7 on `claude/issue-72-20261223-0107` (issue 72, after PR 102), the same command: the LabJack T7 in the controls enclosure now hangs on two M4 x 14 screws through its floor keyholes (DEC-391).
+
 Regenerate: `cd design/growth/cad && CNT_VENDOR_CAD=off xvfb-run -a python render.py --out img --only all` (environment in
 `cad/requirements.txt`); hashes in `MANIFEST.json`.
