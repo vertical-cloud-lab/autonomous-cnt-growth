@@ -6,12 +6,12 @@ Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/run
 
 | Order | Tier | Plan | Rows | Runner core-h | ORC core-h | Longest row on ORC (h) | Wall with 25 jobs (h) | TIME | MEM | Peak a row (MB) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| smoke |  | orc-smoke | 1 | 0.1 | 0.2 | 0.17 | 0.2 | 02:00:00 | 368G | 73,740 |
-| 1 | 1 | twin-window-1y | 24 | 1,618.3 | 2,799.6 | 224.06 | 224.1 | 20-19:00:00 | 904G | 184,753 |
+| smoke |  | orc-smoke | 1 | 0.1 | 0.2 | 0.17 | 0.2 | 02:00:00 | 24G | 4,009 |
+| 1 | 1 | twin-window-1y | 24 | 1,618.3 | 2,799.6 | 224.06 | 224.1 | 20-19:00:00 | 24G | 4,348 |
 | 2 | 1 | twin-decade | 0 | 0.0 | 0.0 | 0.00 | 0.0 | 02:00:00 | 16G | 0 |
 | 3 | 1 | c70-decade | 3 | 0.2 | 0.3 | 0.10 | 0.1 | 02:00:00 | 16G | 1,644 |
-| 4 | 2 | twin-gp-decade | 32 | 58,095.4 | 100,505.0 | 6,159.09 | 6,159.1 | 569-19:00:00 | 11688G | 2,393,104 |
-| 5 | 2 | twin-gp-asis-1y | 12 | 34.8 | 60.2 | 5.02 | 5.0 | 13:00:00 | 584G | 118,234 |
+| 4 | 2 | twin-gp-decade | 32 | 58,095.4 | 100,505.0 | 6,159.09 | 6,159.1 | 569-19:00:00 | 24G | 4,348 |
+| 5 | 2 | twin-gp-asis-1y | 12 | 34.8 | 60.2 | 5.02 | 5.0 | 13:00:00 | 24G | 4,009 |
 | tier 1 | | twin-window-1y, twin-decade, c70-decade | 27 | 1,618.5 | 2,799.9 | 224.06 | 224.1 | | | |
 | tier 2 | | twin-gp-decade, twin-gp-asis-1y | 44 | 58,130.2 | 100,565.2 | 6,159.09 | 6,159.1 | | | |
 
@@ -41,7 +41,7 @@ Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/run
 | twin:proposed+heuristic | 0.011 | 0.022 | 0.051 | 0.133 | 10.0 | 16 |  | rows |  |  | 2,427 |
 | twin:proposed+tiered | 0.011 | 0.021 | 0.037 | 0.062 | 10.0 | 16 |  | rows |  |  | 2,508 |
 | twin:proposed+conventional | 0.011 | 0.024 | 0.059 | 0.171 | 10.0 | 16 |  | rows |  |  | 2,556 |
-| twin:proposed+qnipv | 2.900* | 7.056* | 19.468* | 40.151* | 0.287 | 1 | 0.221 | rows to 105 d, then decision_cost x 0.22 | 12.7 | 158,596 | 1,529,756 |
+| twin:proposed+qnipv | 2.900* | 7.056* | 19.468* | 40.151* | 0.287 | 1 | 0.221 | rows to 105 d, then decision_cost x 0.22 | 12.7 | 158,596 | 4,009 |
 | twin:proposed+qlognei | n/a | n/a | n/a | n/a | None |  |  |  |  |  |  |
 | twin:proposed+ucb | n/a | n/a | n/a | n/a | None |  |  |  |  |  |  |
 | twin:proposed+nipv_then_lognei | n/a | n/a | n/a | n/a | None |  |  |  |  |  |  |
@@ -57,8 +57,8 @@ Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/run
 | twin:proposed+sparse_qnipv-w24 | 0.032 | 0.066 | 0.166 | 0.385 | 10.0 | 16 |  | rows |  |  | 13,137 |
 | twin:proposed+sparse_ucb-w24 | 0.030 | 0.060 | 0.147 | 0.340 | 10.0 | 16 |  | rows |  |  | 19,818 |
 | twin:proposed+sparse_hybrid-w24 | 0.033 | 0.064 | 0.162 | 0.365 | 10.0 | 16 |  | rows |  |  | 19,134 |
-| twin:proposed+qnipv-w24 | 5.339* | 12.266* | 33.514* | 70.790* | 0.548 | 1 | 2.964 | rows to 200 d, then decision_cost x 2.96 | 14.21 | 158,899 | 2,393,104 |
-| twin:proposed+ucb-w24 | 129.517* | 347.827* | 1270.510* | 3560.170* | 0.329 | 1 | 57.026 | rows to 120 d, then decision_cost x 57.03 (calibrated from day 108, past the switch to one tabulated posterior) | 51.42 | 158,899 | 1,736,156 |
+| twin:proposed+qnipv-w24 | 5.339* | 12.266* | 33.514* | 70.790* | 0.548 | 1 | 2.964 | rows to 200 d, then decision_cost x 2.96 | 14.21 | 158,899 | 4,009 |
+| twin:proposed+ucb-w24 | 129.517* | 347.827* | 1270.510* | 3560.170* | 0.329 | 1 | 57.026 | rows to 120 d, then decision_cost x 57.03 (calibrated from day 108, past the switch to one tabulated posterior) | 51.42 | 158,899 | 4,348 |
 | c70:sobol | 0.020 | 0.025 | 0.038 | 0.062 | 10.0 |  |  |  |  |  |  |
 | c70:grid | 0.041 | 0.026 | 0.038 | 0.059 | 10.0 |  |  |  |  |  |  |
 | c70:qnipv | 0.076 | 0.064 | 0.087 | 0.128 | 10.0 |  |  |  |  |  |  |

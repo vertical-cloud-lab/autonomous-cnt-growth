@@ -307,16 +307,31 @@ def cmd_render() -> int:
         "over more nodes; a row whose horizon is more than three times the longest its arm was measured to (or "
         "whose arm has no row) gets twice its estimate instead, since a row is atomic and one cut off at `TIME` is "
         "lost whole. Jobs are still packed to the fifth-more budget, so the wider limit is slack, not room for more "
-        "rows. `MEM` covers four rows at their peak taken to the row's horizon (below) with a "
+        "rows. `MEM` covers four rows at their peak (below) with a "
         "quarter to spare. If a later session measures a factor above 2, cut the decade plans again before "
         "submitting them (`python twin/orc/brief.py plans` after updating `twin/out/bench/orc_factor.json`).",
-        "- **Memory:** an exact-GP daily-plan row keeps what each of its fits leaves behind: 6.3 GB at day 120 "
-        "after 50 fits on the runner, and ORC's first calibration copy of the 200-day row passed 27 GB and was killed "
-        "at its 32 GB, while one plan alone stays near 4 GB at any data size. So `MEM` takes each row's peak to its "
-        f"horizon: about {_n(t['plans']['twin-window-1y']['peak_row_mb'] / 1024, 0)} GB "
-        f"a row at a year, and {_n(t['plans']['twin-gp-decade']['peak_row_mb'] / 1024, 0)} GB at ten years. Tier 2's "
-        "exact-GP decade therefore needs more than an m12 node's 512 GB a row, and can't run until child 4's exact-GP "
-        "code frees what a fit leaves; the sparse arms grow far less.",
+        "- **Memory:** until issue 72's fix (after PR 102), an exact-GP row kept every model it had fitted, with the "
+        "n-by-n caches its predictions had built: 6.3 GB at day 120 after 50 fits on the runner, and ORC's first "
+        "calibration copy of the 200-day row passed 27 GB and was killed at its 32 GB (the finished copy peaked at "
+        "74 GB). GPyTorch makes every model a reference cycle, and under Python 3.14 the cycle collector never reached "
+        "them during a row. Each fit now frees the model it replaces (`twin/surrogates.py`, `release`) and the rows "
+        "come out the same bit for bit: on the runner, qNIPV with the daily plan stayed under 1.7 GB to day 95 and "
+        "day 120 (seeds 1 and 0), where it had reached 12.1 and 6.5 GB (`twin/out/checks/memory/`). So a row's memory "
+        "no longer grows with its horizon: `MEM` takes one plan's measured peak, "
+        f"{_n(_plan_gb(t, 'proposed+qnipv-w24'), 1)} GB for exact-GP qNIPV and "
+        f"{_n(_plan_gb(t, 'proposed+ucb-w24'), 1)} GB for UCB at any data size (`decision_cost.json`), so about "
+        f"{_n(t['plans']['twin-window-1y']['peak_row_mb'] / 1024, 1)} GB a row at a year and "
+        f"{_n(t['plans']['twin-gp-decade']['peak_row_mb'] / 1024, 1)} GB at ten years (it was 180 and 2,300 GB). "
+        "Memory no longer keeps tier 2's exact-GP decade off ORC; CPU time does. A qNIPV decade row is "
+        f"{_n(_row_h(t, 'proposed+qnipv-w24', '10y') * t['orc_factor'], 0)} ORC core-hours "
+        f"({_n(_row_h(t, 'proposed+qnipv-w24', '10y') * t['orc_factor'] / 24, 1)} days on one core), or about "
+        f"{_n(_row_h(t, 'proposed+qnipv-w24', '10y') * t['orc_factor'] * 2.6 / 24, 0)} days if the estimate is 2.6 "
+        "times low past day 200, as issue 84's session found; a UCB decade row is "
+        f"{_n(_row_h(t, 'proposed+ucb-w24', '10y') * t['orc_factor'], 0)} "
+        f"({_n(_row_h(t, 'proposed+ucb-w24', '10y') * t['orc_factor'] / 24, 0)} days), far past any job's time limit. "
+        "Rows made before the fix (every committed exact-GP row, and any made from a plan cut before it) still "
+        "replay bit for bit; only their recorded peaks read high. The sparse arms were not changed: their decade "
+        "rows peak at 12 to 20 GB.",
         "- **What is least certain:** decade rows past the largest measured size (they end near "
         f"{_n(max((v.get('stripes_end') or 0) for v in t['arms'].values()))} stripes), and calibrations made on rows "
         f"of {_horizon(min(tw_h)) if tw_h else '?'} to {_horizon(max(tw_h)) if tw_h else '?'}. Rows record their CPU "
@@ -400,6 +415,11 @@ def _orc_vals(S) -> dict:
 def _row_h(t: dict, arm: str, horizon: str) -> float:
     v = (t["arms"].get(f"twin:{arm}") or {}).get(horizon) or {}
     return v.get("cpu_h") or 0.0
+
+
+def _plan_gb(t: dict, arm: str) -> float:
+    """The arm's estimated peak a row (MB in sizing.json) in GB: one plan's measured peak since issue 72's fix."""
+    return ((t["arms"].get(f"twin:{arm}") or {}).get("maxrss_mb") or 0.0) / 1024
 
 
 def main(argv) -> int:

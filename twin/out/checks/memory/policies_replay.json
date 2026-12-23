@@ -1,0 +1,244 @@
+{
+ "fields_compared": [
+  "curve",
+  "decisions",
+  "seeds",
+  "H_max_um",
+  "n_runs",
+  "batch",
+  "lab"
+ ],
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "python": "3.14.4",
+ "all_match": false,
+ "campaigns": [
+  {
+   "policy": "hybrid_ucb",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 149.9,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 83.3,
+   "same_as_code_before_fix": null
+  },
+  {
+   "policy": "mf_qnipv",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 118.3,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 74.8,
+   "same_as_code_before_fix": null
+  },
+  {
+   "policy": "nipv_then_lognei",
+   "seed": 0,
+   "lab": "virtual",
+   "match": false,
+   "differ": [
+    "seeds"
+   ],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 364.5,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 203.1,
+   "same_as_code_before_fix": true
+  },
+  {
+   "policy": "pigp_qlognei",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 499.6,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 266.9,
+   "same_as_code_before_fix": null
+  },
+  {
+   "policy": "qlognei",
+   "seed": 0,
+   "lab": "truth2",
+   "match": false,
+   "differ": [
+    "curve"
+   ],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 526.6,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 236.6,
+   "same_as_code_before_fix": true
+  },
+  {
+   "policy": "qlognei",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 374.8,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 300.9,
+   "same_as_code_before_fix": null
+  },
+  {
+   "policy": "qnipv",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 154.1,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 83.1,
+   "same_as_code_before_fix": null
+  },
+  {
+   "policy": "ucb",
+   "seed": 0,
+   "lab": "virtual",
+   "match": true,
+   "differ": [],
+   "replay_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "replay_code": {
+    "commit": "af100b71357a",
+    "dirty": true
+   },
+   "replay_policy_s": 362.5,
+   "committed_versions": {
+    "botorch": "0.18.1",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+   },
+   "committed_policy_s": 183.8,
+   "same_as_code_before_fix": null
+  }
+ ]
+}

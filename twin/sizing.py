@@ -180,12 +180,32 @@ def _rss(rows) -> float:
 BASE_RSS_MB = 400.0     # a twin row with a model-free policy (proposed+sobol: 320 to 400 MB)
 
 
+def _releases(r) -> bool:
+    """A twin row whose model is twin/surrogates.py's ExactGP or TwoOutput (every twin arm but the sparse ones). Since
+    issue 72 (after PR 102) each of their fits frees the model it replaces (surrogates.release), so such a row's
+    memory no longer grows with its fits (twin/out/checks/memory/)."""
+    return r["cfg"]["engine"] == "twin" and "+sparse_" not in r["cfg"]["arm"]
+
+
+def _plan_peak(r) -> float:
+    """One plan's measured peak for the row's arm (decision_cost.json, the largest over its data sizes), or 0.0."""
+    key = _dc_key(r["cfg"]["arm"])
+    arm = ((_dc() or {}).get("arms") or {}).get(key) if key else None
+    return max([s.get("maxrss_mb") or 0.0 for s in (arm or {}).get("sizes", [])] + [0.0])
+
+
 def _rss_at(rows, years: float) -> float:
-    """The largest own peak of the rows taken to ``years``. A model-based row keeps memory from every fit (measured
-    on ORC, 2026-12-14: exact-GP qNIPV with the daily plan held 6.3 GB at day 120 after 50 fits and passed 25 GB by
-    about day 180, while one plan alone peaks at 4 GB at any data size, decision_cost.json), so past a row's horizon
-    its peak grows by the memory a fit left behind (its peak above a model-free row's, over its fits) times the fits
-    still to come at the row's rate of fits a day. Rows without fits keep their peak."""
+    """The largest own peak of the rows taken to ``years``.
+
+    Exact-GP twin rows (``_releases``): a row made before issue 72's fix kept every model it had fitted, with the
+    caches its predictions built (6.3 GB at day 120 after 50 fits on the runner, 74 GB at day 200 on ORC), so its
+    peak overstates what the row needs now. Since the fix a row holds one model at a time and peaks where one plan
+    does: the reruns stayed under 1.7 GB to day 95 and 120 (twin/out/checks/memory/), and one plan alone peaks at
+    4,009 MB (qNIPV) and 4,348 MB (UCB) at any data size (decision_cost.json). So such a row's peak is capped at its
+    arm's plan peak and does not grow with its fits. Other model-based rows (the sparse GP's own fits, the campaign
+    run's engine) still grow past their horizon by the memory a fit left behind (their peak above a model-free row's,
+    over their fits) times the fits still to come at the row's rate of fits a day. Rows without fits keep their
+    peak."""
     best = 0.0
     for r in rows:
         if r["run_id"] in _inherited():
@@ -194,7 +214,9 @@ def _rss_at(rows, years: float) -> float:
         m, fits = t.get("maxrss_mb") or 0.0, t.get("n_fits") or 0
         if not m:
             continue
-        if fits and t.get("decisions"):
+        if fits and _releases(r):
+            m = min(m, _plan_peak(r) or m)
+        elif fits and t.get("decisions"):
             _, ready, end = _row_curve(r)
             D = years * YEAR_D
             if D > end + 1e-6 and end > ready:

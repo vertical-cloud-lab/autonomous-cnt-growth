@@ -1,0 +1,95 @@
+{"kind": "decision", "t": 0.34, "cpu": 1.56, "day": 93.019, "fits": 0, "decisions": 5, "rss_mb": 393.7, "n_results": 0}
+{"kind": "decision", "t": 0.36, "cpu": 1.58, "day": 93.688, "fits": 0, "decisions": 10, "rss_mb": 393.8, "n_results": 0}
+{"kind": "decision", "t": 0.39, "cpu": 1.61, "day": 94.239, "fits": 0, "decisions": 15, "rss_mb": 393.9, "n_results": 0}
+{"kind": "decision", "t": 0.41, "cpu": 1.63, "day": 94.934, "fits": 0, "decisions": 20, "rss_mb": 393.9, "n_results": 0}
+{"kind": "decision", "t": 0.44, "cpu": 1.66, "day": 95.354, "fits": 0, "decisions": 25, "rss_mb": 394.0, "n_results": 0}
+{"kind": "decision", "t": 0.46, "cpu": 1.68, "day": 95.832, "fits": 0, "decisions": 30, "rss_mb": 394.0, "n_results": 0}
+{"kind": "decision", "t": 0.48, "cpu": 1.7, "day": 96.322, "fits": 0, "decisions": 35, "rss_mb": 394.1, "n_results": 0}
+{"kind": "decision", "t": 0.51, "cpu": 1.73, "day": 98.885, "fits": 0, "decisions": 40, "rss_mb": 394.2, "n_results": 1}
+{"kind": "decision", "t": 0.54, "cpu": 1.76, "day": 99.354, "fits": 0, "decisions": 45, "rss_mb": 394.3, "n_results": 2}
+{"kind": "decision", "t": 0.57, "cpu": 1.79, "day": 99.824, "fits": 0, "decisions": 50, "rss_mb": 394.3, "n_results": 2}
+{"kind": "decision", "t": 0.59, "cpu": 1.81, "day": 100.305, "fits": 0, "decisions": 55, "rss_mb": 394.4, "n_results": 2}
+{"kind": "decision", "t": 0.61, "cpu": 1.83, "day": 100.841, "fits": 0, "decisions": 60, "rss_mb": 394.4, "n_results": 2}
+{"kind": "decision", "t": 0.64, "cpu": 1.86, "day": 101.327, "fits": 0, "decisions": 65, "rss_mb": 394.5, "n_results": 2}
+{"kind": "fit", "t": 1.75, "cpu": 2.73, "day": 101.468, "fits": 1, "decisions": 67, "rss_mb": 452.2, "n": 72, "refit": true, "live_gp": 1, "live_tensors": 33, "tensor_mb": 0.0}
+{"kind": "decision", "t": 3.38, "cpu": 4.35, "day": 101.619, "fits": 1, "decisions": 70, "rss_mb": 480.5, "n_results": 16}
+{"kind": "decision", "t": 3.39, "cpu": 4.36, "day": 101.867, "fits": 1, "decisions": 75, "rss_mb": 480.5, "n_results": 33}
+{"kind": "decision", "t": 3.4, "cpu": 4.37, "day": 102.159, "fits": 1, "decisions": 80, "rss_mb": 480.5, "n_results": 53}
+{"kind": "fit", "t": 19.17, "cpu": 20.12, "day": 102.159, "fits": 2, "decisions": 80, "rss_mb": 465.4, "n": 537, "refit": true, "live_gp": 1, "live_tensors": 33, "tensor_mb": 0.1}
+{"kind": "fit", "t": 39.17, "cpu": 40.11, "day": 102.291, "fits": 3, "decisions": 83, "rss_mb": 507.1, "n": 645, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.1}
+{"kind": "fit", "t": 41.63, "cpu": 42.57, "day": 102.347, "fits": 4, "decisions": 84, "rss_mb": 469.2, "n": 690, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.1}
+{"kind": "decision", "t": 44.1, "cpu": 45.03, "day": 102.404, "fits": 4, "decisions": 85, "rss_mb": 518.5, "n_results": 70}
+{"kind": "decision", "t": 44.11, "cpu": 45.04, "day": 102.648, "fits": 4, "decisions": 90, "rss_mb": 518.5, "n_results": 87}
+{"kind": "decision", "t": 44.12, "cpu": 45.05, "day": 102.925, "fits": 4, "decisions": 95, "rss_mb": 518.5, "n_results": 107}
+{"kind": "decision", "t": 44.13, "cpu": 45.06, "day": 103.153, "fits": 4, "decisions": 100, "rss_mb": 518.5, "n_results": 123}
+{"kind": "fit", "t": 64.46, "cpu": 65.29, "day": 103.153, "fits": 5, "decisions": 100, "rss_mb": 483.0, "n": 1230, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.1}
+{"kind": "fit", "t": 68.92, "cpu": 69.73, "day": 103.195, "fits": 6, "decisions": 101, "rss_mb": 483.1, "n": 1269, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.1}
+{"kind": "decision", "t": 73.24, "cpu": 74.03, "day": 103.409, "fits": 6, "decisions": 105, "rss_mb": 595.0, "n_results": 141}
+{"kind": "decision", "t": 73.25, "cpu": 74.04, "day": 103.696, "fits": 6, "decisions": 110, "rss_mb": 595.0, "n_results": 161}
+{"kind": "decision", "t": 73.26, "cpu": 74.05, "day": 103.957, "fits": 6, "decisions": 115, "rss_mb": 595.0, "n_results": 169}
+{"kind": "fit", "t": 93.61, "cpu": 94.35, "day": 104.01, "fits": 7, "decisions": 116, "rss_mb": 595.0, "n": 1716, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.1}
+{"kind": "decision", "t": 100.58, "cpu": 101.33, "day": 104.213, "fits": 7, "decisions": 120, "rss_mb": 668.0, "n_results": 174}
+{"kind": "fit", "t": 100.75, "cpu": 101.49, "day": 104.213, "fits": 8, "decisions": 120, "rss_mb": 600.7, "n": 1758, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "fit", "t": 107.91, "cpu": 108.61, "day": 104.317, "fits": 9, "decisions": 122, "rss_mb": 686.2, "n": 1782, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "fit", "t": 115.41, "cpu": 116.1, "day": 104.415, "fits": 10, "decisions": 124, "rss_mb": 631.8, "n": 1800, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 122.55, "cpu": 123.21, "day": 104.465, "fits": 10, "decisions": 125, "rss_mb": 720.3, "n_results": 179}
+{"kind": "decision", "t": 122.56, "cpu": 123.22, "day": 104.814, "fits": 10, "decisions": 130, "rss_mb": 720.3, "n_results": 185}
+{"kind": "fit", "t": 122.73, "cpu": 123.39, "day": 105.038, "fits": 11, "decisions": 134, "rss_mb": 720.3, "n": 1917, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 129.73, "cpu": 130.39, "day": 105.088, "fits": 11, "decisions": 135, "rss_mb": 754.8, "n_results": 190}
+{"kind": "decision", "t": 129.74, "cpu": 130.4, "day": 105.338, "fits": 11, "decisions": 140, "rss_mb": 754.8, "n_results": 195}
+{"kind": "fit", "t": 129.91, "cpu": 130.56, "day": 105.338, "fits": 12, "decisions": 140, "rss_mb": 720.3, "n": 1995, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 137.35, "cpu": 137.99, "day": 105.747, "fits": 12, "decisions": 145, "rss_mb": 760.6, "n_results": 201}
+{"kind": "decision", "t": 137.36, "cpu": 138.0, "day": 105.984, "fits": 12, "decisions": 150, "rss_mb": 760.6, "n_results": 206}
+{"kind": "fit", "t": 158.35, "cpu": 158.36, "day": 105.984, "fits": 13, "decisions": 150, "rss_mb": 724.5, "n": 2091, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 166.55, "cpu": 166.53, "day": 106.293, "fits": 13, "decisions": 155, "rss_mb": 863.0, "n_results": 212}
+{"kind": "fit", "t": 168.38, "cpu": 168.35, "day": 106.337, "fits": 14, "decisions": 156, "rss_mb": 724.5, "n": 2160, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 178.21, "cpu": 177.7, "day": 106.58, "fits": 14, "decisions": 160, "rss_mb": 871.3, "n_results": 217}
+{"kind": "decision", "t": 178.21, "cpu": 177.71, "day": 106.855, "fits": 14, "decisions": 165, "rss_mb": 871.3, "n_results": 222}
+{"kind": "decision", "t": 178.22, "cpu": 177.72, "day": 107.112, "fits": 14, "decisions": 170, "rss_mb": 871.3, "n_results": 227}
+{"kind": "fit", "t": 178.39, "cpu": 177.89, "day": 107.197, "fits": 15, "decisions": 172, "rss_mb": 724.6, "n": 2331, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 188.54, "cpu": 187.83, "day": 107.334, "fits": 15, "decisions": 175, "rss_mb": 893.0, "n_results": 232}
+{"kind": "decision", "t": 188.55, "cpu": 187.84, "day": 107.598, "fits": 15, "decisions": 180, "rss_mb": 893.0, "n_results": 238}
+{"kind": "decision", "t": 188.56, "cpu": 187.85, "day": 107.912, "fits": 15, "decisions": 185, "rss_mb": 893.0, "n_results": 244}
+{"kind": "fit", "t": 188.76, "cpu": 188.02, "day": 107.956, "fits": 16, "decisions": 186, "rss_mb": 724.6, "n": 2505, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 199.35, "cpu": 198.58, "day": 108.173, "fits": 16, "decisions": 190, "rss_mb": 916.4, "n_results": 249}
+{"kind": "decision", "t": 199.36, "cpu": 198.59, "day": 108.564, "fits": 16, "decisions": 195, "rss_mb": 916.4, "n_results": 255}
+{"kind": "decision", "t": 199.37, "cpu": 198.6, "day": 108.835, "fits": 16, "decisions": 200, "rss_mb": 916.5, "n_results": 261}
+{"kind": "fit", "t": 217.41, "cpu": 216.64, "day": 108.835, "fits": 17, "decisions": 200, "rss_mb": 724.8, "n": 2646, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 229.47, "cpu": 228.69, "day": 109.069, "fits": 17, "decisions": 205, "rss_mb": 936.8, "n_results": 266}
+{"kind": "decision", "t": 229.48, "cpu": 228.69, "day": 109.354, "fits": 17, "decisions": 210, "rss_mb": 936.8, "n_results": 270}
+{"kind": "decision", "t": 229.49, "cpu": 228.7, "day": 109.687, "fits": 17, "decisions": 215, "rss_mb": 936.8, "n_results": 277}
+{"kind": "fit", "t": 229.64, "cpu": 228.85, "day": 109.687, "fits": 18, "decisions": 215, "rss_mb": 724.8, "n": 2802, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.2}
+{"kind": "decision", "t": 243.53, "cpu": 242.64, "day": 112.843, "fits": 18, "decisions": 220, "rss_mb": 960.2, "n_results": 283}
+{"kind": "decision", "t": 243.54, "cpu": 242.65, "day": 113.135, "fits": 18, "decisions": 225, "rss_mb": 960.2, "n_results": 289}
+{"kind": "fit", "t": 245.06, "cpu": 244.17, "day": 113.323, "fits": 19, "decisions": 229, "rss_mb": 724.9, "n": 2943, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 260.38, "cpu": 259.45, "day": 113.354, "fits": 19, "decisions": 230, "rss_mb": 982.6, "n_results": 293}
+{"kind": "decision", "t": 260.39, "cpu": 259.46, "day": 113.615, "fits": 19, "decisions": 235, "rss_mb": 982.6, "n_results": 299}
+{"kind": "decision", "t": 260.4, "cpu": 259.47, "day": 113.866, "fits": 19, "decisions": 240, "rss_mb": 982.6, "n_results": 304}
+{"kind": "decision", "t": 260.41, "cpu": 259.47, "day": 114.105, "fits": 19, "decisions": 245, "rss_mb": 982.6, "n_results": 309}
+{"kind": "fit", "t": 260.55, "cpu": 259.62, "day": 114.105, "fits": 20, "decisions": 245, "rss_mb": 725.0, "n": 3132, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "fit", "t": 297.58, "cpu": 296.42, "day": 114.316, "fits": 21, "decisions": 249, "rss_mb": 725.1, "n": 3189, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 328.38, "cpu": 325.17, "day": 114.479, "fits": 21, "decisions": 250, "rss_mb": 1023.7, "n_results": 315}
+{"kind": "decision", "t": 328.39, "cpu": 325.18, "day": 114.725, "fits": 21, "decisions": 255, "rss_mb": 1023.7, "n_results": 320}
+{"kind": "decision", "t": 328.41, "cpu": 325.2, "day": 114.978, "fits": 21, "decisions": 260, "rss_mb": 1023.7, "n_results": 325}
+{"kind": "fit", "t": 328.63, "cpu": 325.42, "day": 115.171, "fits": 22, "decisions": 264, "rss_mb": 725.1, "n": 3354, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 360.83, "cpu": 355.79, "day": 115.221, "fits": 22, "decisions": 265, "rss_mb": 1053.1, "n_results": 330}
+{"kind": "decision", "t": 363.81, "cpu": 358.47, "day": 115.461, "fits": 22, "decisions": 270, "rss_mb": 982.7, "n_results": 335}
+{"kind": "decision", "t": 363.82, "cpu": 358.49, "day": 115.836, "fits": 22, "decisions": 275, "rss_mb": 982.7, "n_results": 341}
+{"kind": "fit", "t": 364.13, "cpu": 358.72, "day": 115.882, "fits": 23, "decisions": 276, "rss_mb": 725.2, "n": 3480, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 403.52, "cpu": 391.29, "day": 116.055, "fits": 23, "decisions": 280, "rss_mb": 1076.4, "n_results": 346}
+{"kind": "decision", "t": 403.53, "cpu": 391.3, "day": 116.313, "fits": 23, "decisions": 285, "rss_mb": 1076.4, "n_results": 351}
+{"kind": "decision", "t": 403.55, "cpu": 391.32, "day": 116.818, "fits": 23, "decisions": 290, "rss_mb": 1076.4, "n_results": 358}
+{"kind": "fit", "t": 403.83, "cpu": 391.56, "day": 116.818, "fits": 24, "decisions": 290, "rss_mb": 725.3, "n": 3636, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 453.22, "cpu": 427.07, "day": 117.089, "fits": 24, "decisions": 295, "rss_mb": 1106.5, "n_results": 363}
+{"kind": "decision", "t": 453.23, "cpu": 427.08, "day": 117.352, "fits": 24, "decisions": 300, "rss_mb": 1106.5, "n_results": 368}
+{"kind": "decision", "t": 453.24, "cpu": 427.1, "day": 117.589, "fits": 24, "decisions": 305, "rss_mb": 1106.5, "n_results": 373}
+{"kind": "fit", "t": 453.46, "cpu": 427.32, "day": 117.632, "fits": 25, "decisions": 306, "rss_mb": 725.4, "n": 3798, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 514.98, "cpu": 463.64, "day": 117.858, "fits": 25, "decisions": 310, "rss_mb": 1139.0, "n_results": 378}
+{"kind": "decision", "t": 515.01, "cpu": 463.66, "day": 118.095, "fits": 25, "decisions": 315, "rss_mb": 1139.0, "n_results": 383}
+{"kind": "fit", "t": 558.6, "cpu": 488.56, "day": 118.238, "fits": 26, "decisions": 318, "rss_mb": 725.5, "n": 3930, "refit": true, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 628.41, "cpu": 528.51, "day": 118.344, "fits": 26, "decisions": 320, "rss_mb": 1166.5, "n_results": 388}
+{"kind": "fit", "t": 628.86, "cpu": 528.74, "day": 118.391, "fits": 27, "decisions": 321, "rss_mb": 725.6, "n": 3966, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 706.32, "cpu": 570.38, "day": 119.65, "fits": 27, "decisions": 325, "rss_mb": 1174.0, "n_results": 394}
+{"kind": "fit", "t": 706.81, "cpu": 570.61, "day": 119.65, "fits": 28, "decisions": 325, "rss_mb": 725.6, "n": 4014, "refit": false, "live_gp": 1, "live_tensors": 30, "tensor_mb": 0.3}
+{"kind": "decision", "t": 782.85, "cpu": 612.93, "day": 119.94, "fits": 28, "decisions": 330, "rss_mb": 1181.5, "n_results": 400}
+{"kind": "end", "t": 784.37, "cpu": 613.91, "day": 119.992, "fits": 28, "decisions": 331, "rss_mb": 1181.6}

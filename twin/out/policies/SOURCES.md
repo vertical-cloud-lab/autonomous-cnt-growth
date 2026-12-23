@@ -42,6 +42,19 @@ above 512 tested stripes; every row here stays at or below 420. qLogNEI seed 0 r
 rows on both labs: the same curves, decisions, seeds and true maxima. The only uncommitted file then was this
 `SOURCES.md`.
 
+**Replays after the memory fix (issue 72, 2026-12-23).** Commit `79aed59` makes every exact-GP fit free the model it
+replaces ([`twin/out/checks/memory/`](../checks/memory/README.md)): it changes when memory is freed, not what is
+computed. With it, on a GitHub-hosted runner (AMD EPYC 9V74, Python 3.14.4, the rows' numpy, torch and BoTorch),
+seed 0 of every exact-GP arm on the virtual lab matched its row here: qNIPV, qLogNEI, UCB, qLogNEI on the
+physics-mean GP, UCB on the kinetic and MLP model and multi-fidelity qNIPV in curves, decisions, seeds and true
+maxima; qNIPV then qLogNEI in its curve, with fewer fit seeds logged (since `2d4786c` a policy keeps its fitted model
+when nothing new has landed; the code before the fix logs the same). qLogNEI seed 0 on child 2's truth no longer
+matches here, with or without the fix: the truth's outcomes differ from the first batch on this runner's Python and
+CPU. Run on the rows here, `python twin/figures/policies_regret.py` at the fixed commit writes every other file in
+this folder byte for byte the same, so only this paragraph and `MANIFEST.json` changed. `env-freeze.txt` is still the first figure
+run's environment; the rerun's is in `MANIFEST.json`. Details:
+[`twin/out/checks/memory/policies_replay.json`](../checks/memory/policies_replay.json).
+
 **What it is not.** Neither truth is this instrument. The campaign run's virtual lab and child 2's truth are
 models built from the literature. There is no clock: child 1's facility gives the time axis in child 5's bench.
 140 runs is about 9 days of the autonomous lab at child 3's 5,736 runs a year, and about 11 weeks of the
