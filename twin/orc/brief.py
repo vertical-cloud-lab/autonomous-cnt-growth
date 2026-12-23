@@ -330,8 +330,11 @@ def cmd_render() -> int:
         f"{_n(_row_h(t, 'proposed+ucb-w24', '10y') * t['orc_factor'], 0)} "
         f"({_n(_row_h(t, 'proposed+ucb-w24', '10y') * t['orc_factor'] / 24, 0)} days), far past any job's time limit. "
         "Rows made before the fix (every committed exact-GP row, and any made from a plan cut before it) still "
-        "replay bit for bit; only their recorded peaks read high. The sparse arms were not changed: their decade "
-        "rows peak at 12 to 20 GB.",
+        "replay bit for bit; only their recorded peaks read high. These sizes hold only for plans cut on the fixed "
+        "code: a plan cut before it (every plan now in `twin/out/bench/plans/`, code tree 622b4eb1e1499b99, and "
+        "issue 84's one-year reruns) runs the old code, whose exact-GP rows still grow (about 180 GB a row at a "
+        "year), so cut such a plan again first (`orc.sh submit` refuses a plan from another code tree) or keep the "
+        "memory it was given. The sparse arms were not changed: their decade rows peak at 12 to 20 GB.",
         "- **What is least certain:** decade rows past the largest measured size (they end near "
         f"{_n(max((v.get('stripes_end') or 0) for v in t['arms'].values()))} stripes), and calibrations made on rows "
         f"of {_horizon(min(tw_h)) if tw_h else '?'} to {_horizon(max(tw_h)) if tw_h else '?'}. Rows record their CPU "

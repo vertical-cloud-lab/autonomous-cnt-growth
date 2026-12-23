@@ -112,7 +112,7 @@ runner (four other jobs on its four cores), so their CPU seconds overstate the c
   (`twin/orc/BRIEF.md`, Memory).
 - **Issue 84's one-year reruns** make the rows the fixed code would make on the same CPU model: the fix changes when
   memory is freed, not what is computed (shown above on the runner's CPU). Their plans were cut on code tree 622b4eb1e1499b99, so they run from their own
-  commit as before; after this merges, `python -m twin.repro row <run id>` reruns any of their rows on the fixed code
+  commit, with the old code and its memory growth, and keep the memory they were given; after this merges, `python -m twin.repro row <run id>` reruns any of their rows on the fixed code
   and compares the same fields (`code`, `versions` and `timing` are not hashed). Only their recorded `maxrss_mb` reads
   high. The fix does change the code tree (db889c47e0eb58c2 to 2295e70dd0231bfd), so a plan cut on `main` before this
   merge must be cut again before `orc.sh submit` takes it, as with any code change.
