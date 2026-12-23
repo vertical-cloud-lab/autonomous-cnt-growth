@@ -1,12 +1,12 @@
 # BOM summary: design/growth/bom.csv
 
-Checked 2026-12-18. 248 lines, 20 vendors.
+Checked 2026-12-23. 248 lines, 20 vendors.
 
-**Total (qty > 0, priced lines): $62,876 to $80,624.** Unpriced lines: none.
+**Total (qty > 0, priced lines): $62,879 to $80,627.** Unpriced lines: none.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
-| growth: controls | 4,354 | 4,354 |
+| growth: controls | 4,357 | 4,357 |
 | growth: exhaust and vacuum | 13,895 | 16,534 |
 | growth: frame | 2,858 | 3,018 |
 | growth: gas handling | 22,127 | 30,326 |
