@@ -137,7 +137,7 @@ Time: not estimated until a build has been timed.
 | B85 | Ground terminal, DN-G10-10, pack of 10 (2 used) | 1 | G80f |
 | B86 | End bracket, DN-EB35MN, pack of 20 (6 used) | 1 | G80g |
 | B87 | End cover, DN-EC1210MN, pack of 25 (1 used) | 1 | G80h |
-| H80 | M4 x 10 button head, 18-8 (92095A190) | 1 | G81a |
+| H80 | M4 x 14 button head, 18-8 (92095A193) | 1 | G81a |
 | H81 | Oversized washer M6, 18 mm OD, 18-8, pack of 50 (91116A150) | 1 | G80i |
 | A41 | Valve spacer, 6061 (V1 to V3, V6, V7) | 5 | G93 |
 | A42 | Metering-valve bracket, 5052 channel | 1 | G94 |
@@ -229,13 +229,14 @@ Lower the two shelf plates over the legs (notches at the legs, seam over the cro
 
 ![Step 3](img/step03.png)
 
-**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B106 x0, B1 x1, B6 x1, B3 x1, H80 x1
+**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B106 x0, B1 x1, B6 x1, H80 x1, B3 x1
 
 **Tools:** 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 2.5 mm hex key (M4 button head), 2.5 mm hex key (M4 button head)
 
-Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.
+Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline) and the heater supply onto the right shelf plate (the deck is not on yet). For the DAQ, turn two M4 x 14 button heads into the shelf's tapped holes until each head's top stands 10.7 mm above the plate (5.5 mm of thread in it). Lower the DAQ over them, 7.6 mm back and right of its place, so both heads pass up through its floor keyholes, then slide it 7.6 mm toward the front left until both shanks sit in the keyholes' narrow lobes.
 
 - [ ] **Check:** Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ
+- [ ] **Check:** DAQ: both screw shanks in the keyholes' narrow lobes; lift each end of the DAQ and it stays down
 - [ ] **Check:** Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg
 - [ ] **Check:** Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel
 - [ ] **Check:** Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)
