@@ -1,0 +1,184 @@
+{
+ "schema": "cnt-orc-provenance/1",
+ "campaign": "transc1",
+ "job": "transc",
+ "run": "orc_tc_s_pre_center.meta",
+ "state": "finished",
+ "written_utc": "2026-12-18T05:37:41Z",
+ "commit": "e5b5680eb2d1877475ef3d6b1e2a30eb6c60279d",
+ "env_lock_sha256": [
+  "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ ],
+ "seeds": [],
+ "segments": [
+  {
+   "segment": "16503237_0",
+   "start_utc": "2026-12-18T04:53:38Z",
+   "job": "transc",
+   "campaign": "transc1",
+   "slurm": {
+    "job_id": "16503237",
+    "array_job_id": "16502533",
+    "array_task_id": "0",
+    "job_name": "transC-steady",
+    "partition": "m8",
+    "qos": "normal",
+    "cluster": "fsl",
+    "nodelist": "m8-17-13"
+   },
+   "node": {
+    "node": "m8-17-13",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "cores": 24,
+    "mem_gb": 125.7,
+    "gpus": [
+     "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+    ],
+    "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+    "gres": "(null)"
+   },
+   "commit": "e5b5680eb2d1877475ef3d6b1e2a30eb6c60279d",
+   "dirty_simulation_mlip": false,
+   "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+   "commands": [
+    {
+     "utc": "2026-12-18T04:53:39Z",
+     "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/coupled.py orc_tc_s_pre_center --spec '{\"explicit\": false, \"max_it\": 8, \"tol_T\": 0.001, \"tol_q\": 0.02, \"nproc\": 6, \"ccx_threads\": 2, \"rays\": 4000, \"point\": \"center\", \"mode\": \"steady\", \"gas\": \"pregrowth\", \"window\": 1.0, \"t_end\": 40.0, \"n_sub\": 40}'"
+    }
+   ],
+   "submit_command": null,
+   "settings": {
+    "OMP_NUM_THREADS": "1",
+    "CAMPAIGN": "transc1",
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURM_MEM_PER_NODE": "24576",
+    "SLURM_JOB_DEPENDENCY": "afterok:16502532"
+   },
+   "time_limit": null,
+   "env_lock": {
+    "path": "run:env_lock-123c55d2284e.txt",
+    "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+   },
+   "slurm_script": {
+    "path": "run:slurm_script-16503237_0.sh",
+    "bytes": 5097,
+    "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b"
+   },
+   "end_utc": "2026-12-18T05:37:38Z",
+   "elapsed_s": 2640.3,
+   "exit_code": 0,
+   "state": "finished",
+   "dropped": [
+    "fluid/processor*: decomposed copies of the reconstructed gas fields"
+   ]
+  }
+ ],
+ "inputs": [
+  {
+   "path": "repo:simulation/coupled-cht/options/c_mesh.py",
+   "bytes": 15557,
+   "sha256": "15b9373b31cdebf05483e1ba896c3fe3de686fa0be060e16af9e6c22086117b7"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/cases.py",
+   "bytes": 3298,
+   "sha256": "30032a14d45dddfabc33568cb25cba6309018b7b9ebdb761f1a7f06cc6003492"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/coupled.py",
+   "bytes": 12446,
+   "sha256": "df4daaa48db1e991cefcf768e794045508e383f7afb5335de81c846eba4c0fa0"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/csolid.py",
+   "bytes": 17303,
+   "sha256": "3c676d54c830d7663c94b16fda8d822efee396f5211e203ef8412c3957809f8f"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/options/transient-c/orc/specs/steady.jsonl",
+   "bytes": 1557,
+   "sha256": "2000088ed8d8f7b6c37b7df9cf53c2772f94378c9acee261541bf8c8cddbf7f9"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/precice/fluid.py",
+   "bytes": 13339,
+   "sha256": "c2a3eb80c3b50e2f0eb46e03b4fc351dd2528b3fd0bcc998191cd7dee6a8eb2a"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/precice/viewfactors.py",
+   "bytes": 12413,
+   "sha256": "af7a94b98743bcd62980cdf8c4e082f3d18ca53d3f582a08c2aa75a94bac4c8e"
+  },
+  {
+   "path": "repo:simulation/coupled-cht/props.py",
+   "bytes": 6693,
+   "sha256": "e72df8ec41a0c7cfb7563009d55103e9ddff2cc0cbf64d6f6d78a60b61ed4bdb"
+  },
+  {
+   "path": "~/cnt_hpc/shared/cht.sif",
+   "bytes": 787275776,
+   "sha256": "ab17ad4e3123309df20f05a2994ea870d6c4afc0d02877802b0c44bdc99db445"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "coupled.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "coupled.out",
+   "bytes": 483,
+   "sha256": "885faa1ca9de02ee1b2604bd4d3d7e355e5feaadc7e83bc671d92bb8fa55e6c9"
+  },
+  {
+   "path": "env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+  },
+  {
+   "path": "orc_spec.json",
+   "bytes": 249,
+   "sha256": "debb4f5617899ef7c5e449135bc504fab95918751c048c8ee2bd2b213e28d294"
+  },
+  {
+   "path": "orc_tc_s_pre_center.csv",
+   "bytes": 5516,
+   "sha256": "91054769d4c0f62b5e2ba53b1256afb3d36cfbbfd1d131f476ed37799ca3f611"
+  },
+  {
+   "path": "orc_tc_s_pre_center.json",
+   "bytes": 1897,
+   "sha256": "bde4cab42c5fa0cfe279206abbf5a7d417bbee127f1a2f2fc74f6817cff7c165"
+  },
+  {
+   "path": "orc_tc_s_pre_center_gasq.csv",
+   "bytes": 62272,
+   "sha256": "9f1538ef1b308570a64c8a587292c1ba74c460657cfaf3f41eeeb59a169b00af"
+  },
+  {
+   "path": "post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "post.json",
+   "bytes": 1188,
+   "sha256": "ef97c89db315b107285725dbb211ce647b02807110846cbc32cee79f50ba78b2"
+  },
+  {
+   "path": "slurm_script-16503237_0.sh",
+   "bytes": 5097,
+   "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b"
+  }
+ ],
+ "dropped": [
+  "fluid/processor*: decomposed copies of the reconstructed gas fields"
+ ],
+ "bytes_total": 78260
+}

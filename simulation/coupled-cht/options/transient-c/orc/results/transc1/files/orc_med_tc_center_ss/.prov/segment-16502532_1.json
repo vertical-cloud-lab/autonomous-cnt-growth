@@ -1,0 +1,67 @@
+{
+ "segment": "16502532_1",
+ "start_utc": "2026-12-18T04:33:37Z",
+ "start_epoch": 1797568417.346806,
+ "job": "transc-prep",
+ "campaign": "transc1",
+ "slurm": {
+  "job_id": "16502532",
+  "array_job_id": "16502532",
+  "array_task_id": "1",
+  "job_name": "transC-prep",
+  "partition": "m9",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m9-10-3"
+ },
+ "node": {
+  "node": "m9-10-3",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+  "cores": 28,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m9,intel,broadwell,sse4.1,sse4.2,avx,avx2,fma,ib",
+  "gres": "(null)"
+ },
+ "commit": "e5b5680eb2d1877475ef3d6b1e2a30eb6c60279d",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-18T04:33:38Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/steady3d.py doe/steady3d_orc.csv --row 1"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "transc1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "32768"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16502532_1.sh",
+  "bytes": 5097,
+  "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/c_case.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/sweep-c/run3d.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/doe/steady3d_orc.csv",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-18T04:53:16Z",
+ "elapsed_s": 1178.9,
+ "exit_code": 0,
+ "state": "finished",
+ "dropped": [
+  "processor* folders: decomposed copies of the reconstructed fields"
+ ]
+}

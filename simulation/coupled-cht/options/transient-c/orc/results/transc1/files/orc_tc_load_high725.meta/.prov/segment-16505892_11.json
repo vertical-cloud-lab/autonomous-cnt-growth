@@ -1,0 +1,73 @@
+{
+ "segment": "16505892_11",
+ "start_utc": "2026-12-18T06:13:59Z",
+ "start_epoch": 1797574439.822721,
+ "job": "transc",
+ "campaign": "transc1",
+ "slurm": {
+  "job_id": "16505892",
+  "array_job_id": "16502534",
+  "array_task_id": "11",
+  "job_name": "transC-transient",
+  "partition": "m8",
+  "qos": "normal",
+  "cluster": "fsl",
+  "nodelist": "m8-18-1"
+ },
+ "node": {
+  "node": "m8-18-1",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+  "cores": 24,
+  "mem_gb": 125.7,
+  "gpus": [
+   "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+  ],
+  "features": "rhel7,public,m8,intel,haswell,sse4.1,sse4.2,avx,avx2,fma,m8_128",
+  "gres": "(null)"
+ },
+ "commit": "e5b5680eb2d1877475ef3d6b1e2a30eb6c60279d",
+ "dirty_simulation_mlip": false,
+ "remote": "https://github.com/vertical-cloud-lab/autonomous-cnt-growth",
+ "commands": [
+  {
+   "utc": "2026-12-18T06:14:00Z",
+   "argv": "~/cnt_hpc/shared/venv-optc/bin/python options/transient-c/coupled.py orc_tc_load_high725 --spec '{\"explicit\": false, \"max_it\": 8, \"tol_T\": 0.001, \"tol_q\": 0.02, \"nproc\": 6, \"ccx_threads\": 2, \"rays\": 4000, \"point\": \"high725\", \"mode\": \"load\", \"gas\": \"pregrowth\", \"window\": 2.0, \"t_end\": 600.0, \"n_sub\": 12, \"init_from\": \"orc_tc_s_pre_high725\", \"reset_parts\": {\"SLED\": 295.15, \"CARRIER\": 295.15, \"COUPON\": 295.15}}'"
+  }
+ ],
+ "submit_command": null,
+ "settings": {
+  "OMP_NUM_THREADS": "1",
+  "CAMPAIGN": "transc1",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_DEPENDENCY": "afterok:16502533"
+ },
+ "time_limit": null,
+ "env_lock": {
+  "path": "run:env_lock-123c55d2284e.txt",
+  "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6"
+ },
+ "slurm_script": {
+  "path": "run:slurm_script-16505892_11.sh",
+  "bytes": 5097,
+  "sha256": "838ae11526c21d8968df92af39879412edf46f49300e41a8988b0cba7c73c73b"
+ },
+ "inputs_declared": [
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/c_mesh.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/cases.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/coupled.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/csolid.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/options/transient-c/orc/specs/transient.jsonl",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/precice/fluid.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/precice/viewfactors.py",
+  "~/cnt_hpc/runs/84-49981721876/D-transient/repo/simulation/coupled-cht/props.py",
+  "~/cnt_hpc/shared/cht.sif"
+ ],
+ "end_utc": "2026-12-18T07:45:48Z",
+ "elapsed_s": 5508.3,
+ "exit_code": 0,
+ "state": "finished",
+ "dropped": [
+  "fluid/processor*: decomposed copies of the reconstructed gas fields"
+ ]
+}

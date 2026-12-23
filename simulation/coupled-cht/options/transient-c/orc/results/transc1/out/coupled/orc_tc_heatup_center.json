@@ -1,0 +1,72 @@
+{
+ "name": "orc_tc_heatup_center",
+ "mode": "heatup",
+ "point": "center",
+ "gas": {
+  "AR": 875.0,
+  "H2": 625.0
+ },
+ "windows": 330,
+ "frd_blocks": 330,
+ "coupling": {
+  "windows": 329,
+  "iterations": 558,
+  "max_per_window": 4,
+  "not_converged": 0,
+  "not_converged_first": []
+ },
+ "final": {
+  "t_s": 3300.0,
+  "coupon_center_C": 728.403,
+  "coupon_top_mean_C": 728.1075609756097,
+  "coupon_top_min_C": 727.22,
+  "coupon_top_max_C": 728.84,
+  "coupon_spread_K": 1.6200000000000045,
+  "carrier_mean_C": 727.1172335164836,
+  "carrier_min_C": 711.431,
+  "sled_mean_C": 731.9611041266795,
+  "sled_min_C": 715.2420000000001,
+  "window_out_min_C": 608.347,
+  "window_out_max_C": 703.586,
+  "window_in_min_C": 636.354,
+  "window_in_mean_C": 670.2298571428572,
+  "window_dT_through_K": 21.197838155515342,
+  "tube_bottom_x0_min_C": 732.02,
+  "tube_flat_mean_C": 733.6991676517106
+ },
+ "first": {
+  "t_s": 10.0,
+  "coupon_center_C": 22.001000000000033,
+  "coupon_top_mean_C": 22.001000000000037,
+  "coupon_top_min_C": 22.001000000000033,
+  "coupon_top_max_C": 22.001000000000033,
+  "coupon_spread_K": 0.0,
+  "carrier_mean_C": 22.00162166405027,
+  "carrier_min_C": 22.001000000000033,
+  "sled_mean_C": 22.00276223608448,
+  "sled_min_C": 22.001000000000033,
+  "window_out_min_C": 22.084000000000003,
+  "window_out_max_C": 22.093000000000018,
+  "window_in_min_C": 22.05200000000002,
+  "window_in_mean_C": 22.05491208791211,
+  "window_dT_through_K": -0.034657532341082486,
+  "tube_bottom_x0_min_C": 22.040999999999997,
+  "tube_flat_mean_C": 22.069880046616188
+ },
+ "time_within_2K_of_run_end_s": 2400.0,
+ "time_within_5K_of_run_end_s": 2330.0,
+ "time_within_1K_of_run_end_s": 2440.0,
+ "coupon_change_last_60s_K": 0.0,
+ "steady_openfoam": {
+  "src": "options/transient-c/out/steady3d/tc_center_ss.json",
+  "coupon_center_C": 737.3,
+  "coupon_range_K": 1.9
+ },
+ "gas_heat_flow_W_last": {
+  "gas_to_coupon": 0.0131643863,
+  "gas_to_carrier": 0.362342611,
+  "gas_to_tube": 5.6158127,
+  "gas_to_sled": -0.490933789
+ },
+ "launch": null
+}

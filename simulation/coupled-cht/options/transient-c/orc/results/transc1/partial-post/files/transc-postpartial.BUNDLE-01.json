@@ -1,0 +1,514 @@
+{
+ "bundle": "transc1partial_transc-postpartial_01.tar.zst",
+ "campaign": "transc1partial",
+ "job": "transc-postpartial",
+ "created_utc": "2026-12-23T04:14:20Z",
+ "files": [
+  {
+   "path": "orc_tc_heatup_center.post/PROVENANCE.json",
+   "bytes": 5542,
+   "sha256": "ce3124548b90f800d04adafe8ddd438914e4e8caebeef224202cdd0f3eae3d72",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/orc_tc_heatup_center.csv",
+   "bytes": 44328,
+   "sha256": "8d1eaa00af82c1e95408dfecfc4d46da01b8a74ceca41e6a42419e6fa9cce4ad",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/orc_tc_heatup_center.json",
+   "bytes": 2024,
+   "sha256": "452c64cafb9c3c20b9b93f64ca3a1613426c6c33d3a77c49ed66bbfbc1117c24",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/orc_tc_heatup_center_gasq.csv",
+   "bytes": 167356,
+   "sha256": "533d4a5b30aabebc68e61771fa677e7dcc43d202fd5bb9cd07e406e22171a65f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/post.json",
+   "bytes": 1255,
+   "sha256": "b62c9c452941212e942c62304c284dc8c19d20e61d854fc0c333aace67c91a47",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/post_steps.log",
+   "bytes": 4180,
+   "sha256": "7a21cdf7fd5afed436e55aae11ce635e7373902ad8cf8df924f077df909be02e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/slurm_script-16646418_0.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_center.post/.prov/segment-16646418_0.json",
+   "bytes": 2905,
+   "sha256": "e474e25fc1fb1bc02d15c360c0fffce54fbd0730b86b75b467a4157f70668c05",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/PROVENANCE.json",
+   "bytes": 5552,
+   "sha256": "63b5fc80b082c8969764e2449968089867cd1580c85d51fc55a049dc81161801",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/orc_tc_heatup_high725.csv",
+   "bytes": 44724,
+   "sha256": "93541d099527fb316dc25e390c9090c9cee7ce1cf086ae64e2808afae8b1d08b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/orc_tc_heatup_high725.json",
+   "bytes": 2090,
+   "sha256": "988a05edb7cb20df4090f1c47518107d29eaabdfbcf3c8c3b249bff8ca6fa8de",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/orc_tc_heatup_high725_gasq.csv",
+   "bytes": 167328,
+   "sha256": "227a1bb04032120056d4197e9419a0ed68625ea54a5411767b188344a91fa370",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/post.json",
+   "bytes": 1321,
+   "sha256": "e2da51cc0bf8b49a6afd8dfc98f8a4cb5316cd89c42283b6ec598b1ee432ca87",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/post_steps.log",
+   "bytes": 4176,
+   "sha256": "548389f93ceb51c60275632292092619bd60e18e1a0a4e599b84c73b86d41f18",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/slurm_script-16646420_2.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high725.post/.prov/segment-16646420_2.json",
+   "bytes": 2913,
+   "sha256": "998c2df99ba69d14325aece5bed3d2fec1859f4e7b550dbeed6068e5d9db7f06",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/PROVENANCE.json",
+   "bytes": 5552,
+   "sha256": "f9256d6ed872a525fe85c7c9145ec20146da50f8ab760b2778a09a08019301f2",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/orc_tc_heatup_high775.csv",
+   "bytes": 43847,
+   "sha256": "d6feac21896bbf8904f06c01a1ebab65148f5a929c20a7d4a7eb72d79da6172b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/orc_tc_heatup_high775.json",
+   "bytes": 2077,
+   "sha256": "76a07fed42dbfcf109b10590490fc7814143db422fd6b4a5235dd122f4515689",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/orc_tc_heatup_high775_gasq.csv",
+   "bytes": 167240,
+   "sha256": "5352f2710cea150b1d66214b98012bcef97bba3ed337d65141ea1c95a936022a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/post.json",
+   "bytes": 1308,
+   "sha256": "d2c88ecca67becf63fecc4aa7fc3c7ee71bba38c1d633abe4ad52d2fd66a195e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/post_steps.log",
+   "bytes": 4180,
+   "sha256": "79e398b12f233dbf2a8edb17ac1aa12017da008944facf2f6c9ce8100ef31965",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/slurm_script-16646421_3.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_high775.post/.prov/segment-16646421_3.json",
+   "bytes": 2912,
+   "sha256": "12f7e0f0e9b9c89f2eb8fff47b883a73a75870207f3097e5c47cae940bf0edc2",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/PROVENANCE.json",
+   "bytes": 5512,
+   "sha256": "c89ec2a53317b51939ee0982d1aa091274819bb2a33101be16fef89259a53709",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/orc_tc_heatup_low.csv",
+   "bytes": 44312,
+   "sha256": "8c0c65441b463a9583840c8526c67dbea658a4ebbcf94447e60831f3904450dc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/orc_tc_heatup_low.json",
+   "bytes": 2076,
+   "sha256": "588ced98a44d525beb506f1ac1e145af82f78efe21b246c14bb84e401e9abe50",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/orc_tc_heatup_low_gasq.csv",
+   "bytes": 169179,
+   "sha256": "120e428551c7691e9e7bfcca0c443dc4bfebcd72c15673ef4817f2b4e202b711",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/post.json",
+   "bytes": 1305,
+   "sha256": "9cd01e6fcde1d198bccee75eb7d36c155876b1d0bfac897f725c01c8eeaa9f0a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/post_steps.log",
+   "bytes": 4176,
+   "sha256": "80e6c1ba182d18437a56dc35ceb800fcb82320cc3f5eef4d9f538566254ace47",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/slurm_script-16646419_1.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_heatup_low.post/.prov/segment-16646419_1.json",
+   "bytes": 2889,
+   "sha256": "8820aef6817f55bec85a4865ea05fb699beaf56303e0a57e6dcffbbac1e889e8",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/PROVENANCE.json",
+   "bytes": 4975,
+   "sha256": "8bfdc812c5142113ae7927e71cf204c43fcff7e216e115ff088a83eda141963b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/orc_tc_load_center_explicit.csv",
+   "bytes": 20549,
+   "sha256": "a6469aff1184c36d2f8211983b9bc05e71ec6b9fb1a011e0bb186ac207f5fe61",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/orc_tc_load_center_explicit.json",
+   "bytes": 1893,
+   "sha256": "7cbc5acaf615b4cb62fdeddc4568c4cbbadb7c5da1a31e3ac74257b4ee72f3a8",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/orc_tc_load_center_explicit_gasq.csv",
+   "bytes": 73838,
+   "sha256": "78d93d836d1e1324cb1aaf0faba528cece61aed57f29a49cab0a45ef76477f97",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/post.json",
+   "bytes": 1185,
+   "sha256": "439f155dfd1af3bb287e0d62cb336e1349ef251344570dc9cefed9e52926806c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/slurm_script-16646424_6.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_explicit.post/.prov/segment-16646424_6.json",
+   "bytes": 2752,
+   "sha256": "dffb388dfdf42331c777c685f2ceb06d0ab1580d6fc13c8e3c148d86003e48e7",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/PROVENANCE.json",
+   "bytes": 5218,
+   "sha256": "93408defb0909a165f9b8eba6390c83fbaae71fed0997636aecc0224e0fc31f7",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/orc_tc_load_center_w1.csv",
+   "bytes": 81317,
+   "sha256": "fcaa1900914ded3e98d0ddbea8141f28174953cf847816328f13918db3e3cf3c",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/orc_tc_load_center_w1.json",
+   "bytes": 2037,
+   "sha256": "6d90fa958817b2df7e31c6cd8fc4c107b824bc34775cd416ba018c444b173dba",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/orc_tc_load_center_w1_gasq.csv",
+   "bytes": 190511,
+   "sha256": "5662e54e04548f9967178e178d1cd962f08ee737988def37cf9c35571965fd8a",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/post.json",
+   "bytes": 1308,
+   "sha256": "2efb660ab4fc23e95f2855b9afca2eaa74337871bdda3e9990b7950a29cc433e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/slurm_script-16646422_4.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w1.post/.prov/segment-16646422_4.json",
+   "bytes": 2722,
+   "sha256": "e0b62d89ca2e43a030ae52174384ea6fbe6fb7fd89b3ebf3559675ae6c8f3aa4",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/PROVENANCE.json",
+   "bytes": 5216,
+   "sha256": "ee115bf71c055c62347f43f106a88afabb4c46d457bcdd5eb6abbac2b83727af",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/orc_tc_load_center_w4.csv",
+   "bytes": 20537,
+   "sha256": "1c5e946086afa1c053f623f281fcf5924a0ce20acbb6646e7bc37deb02a3d56f",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/orc_tc_load_center_w4.json",
+   "bytes": 2017,
+   "sha256": "7ef10cb75c9ca1355c7b2a27272e19a4da4361dfb5b0d4ee1b8f5d2d8434d298",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/orc_tc_load_center_w4_gasq.csv",
+   "bytes": 92976,
+   "sha256": "dd42867b614f2ed9846659612eafe258ba4973452fb79afc4dc59f2a6071be9e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/post.json",
+   "bytes": 1287,
+   "sha256": "1db3f28cc31b89e531012d2023f275cbec1086017fff7a9e9ca98a496cf8abfc",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/slurm_script-16646423_5.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_load_center_w4.post/.prov/segment-16646423_5.json",
+   "bytes": 2722,
+   "sha256": "1c115d8c000462ff0b995ab11ef7728e9e839cb2246215e4a3feeae07538a90b",
+   "scrubbed": "yes"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/PROVENANCE.json",
+   "bytes": 5254,
+   "sha256": "c0780814419018433a66931717971fa4e4c6c6ca80d40b2042e8016dfedb05a4",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/env_lock-123c55d2284e.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/env_lock.txt",
+   "bytes": 779,
+   "sha256": "123c55d2284e973cea681826a7e5a0a328f8cf400562e67e1816459a16bb5dd6",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/orc_tc_s_pre_center_medium.csv",
+   "bytes": 792,
+   "sha256": "54e4d1170c9a994d819d204583ce73ecdb30fd60c82a90fc4e686d9617ea594e",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/orc_tc_s_pre_center_medium.json",
+   "bytes": 1815,
+   "sha256": "ac69fe0e4dbc0de736418792bc7a6f786112a2cba44a8ae6dc5e8440b17e3e42",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/orc_tc_s_pre_center_medium_gasq.csv",
+   "bytes": 7844,
+   "sha256": "43b956602f51f9bd8bde927896fc1f3aa681fc2c9e9fa63d6b61c0f721f4604b",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/post.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/post.json",
+   "bytes": 1112,
+   "sha256": "02724da4d3e4a1d454702f0a9be0630252ddead801ccadd25b535dd991919157",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/slurm_script-16646417_7.sh",
+   "bytes": 2889,
+   "sha256": "96a59cac521a26db50b415989d06d8dfc30a1ea98293e395233f4c1f871a6b69",
+   "scrubbed": "no"
+  },
+  {
+   "path": "orc_tc_s_pre_center_medium.post/.prov/segment-16646417_7.json",
+   "bytes": 2747,
+   "sha256": "2b74826b9aaf812bcbbbad43e130e75994891a3b816ca6173f6d06f2b4b819d2",
+   "scrubbed": "yes"
+  }
+ ],
+ "packed_by": "simulation/mlip/orc/pack.py",
+ "commit": ""
+}

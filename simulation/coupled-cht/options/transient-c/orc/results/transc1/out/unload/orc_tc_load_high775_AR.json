@@ -1,0 +1,17 @@
+{
+ "src": "orc_tc_load_high775",
+ "gas": "AR",
+ "stroke_C": null,
+ "h_start_W_m2K": 8.75,
+ "T_start_mean_C": 754.4,
+ "time_carrier_below_60C_min": 9.2,
+ "time_carrier_below_50C_min": 10.666666666666666,
+ "time_sled_below_60C_min": 9.2,
+ "h_end_ratio": 0.183,
+ "ccx": {
+  "seconds": 193.0,
+  "log": "~/cnt_hpc/runs/84-49981721876/D-transient/work/campaigns/transc1/unload_orc_tc_load_high775_AR/job.log",
+  "warnings": 0
+ },
+ "note": "film coefficient follows the mean temperature of a first pass (h ~ dT^1/4)"
+}
