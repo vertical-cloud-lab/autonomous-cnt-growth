@@ -51,11 +51,11 @@
    124.7
   ],
   "score": {
-   "score": 3.349,
-   "vp": 0.974,
+   "score": 3.35,
+   "vp": 0.975,
    "vm": 1.0,
    "size": 0.029,
-   "exposure": 0.377,
+   "exposure": 0.38,
    "motion": 0.829,
    "turn": 0.0,
    "az": 248.816,
@@ -78,7 +78,7 @@
   "cut": [],
   "shot": "step",
   "hidden_by": {
-   "g:frame": 0.033
+   "g:frame": 0.036
   }
  },
  {
@@ -106,23 +106,23 @@
   "label": "A3",
   "az": 248.8,
   "el": 34.0,
-  "dist_mm": 3957,
+  "dist_mm": 3956,
   "center_mm": [
    2009.7,
    4579.7,
-   379.9
+   380.6
   ],
   "score": {
-   "score": 2.942,
-   "vp": 0.883,
+   "score": 2.948,
+   "vp": 0.884,
    "vm": 0.965,
    "size": 0.012,
-   "exposure": 0.314,
+   "exposure": 0.318,
    "motion": 0.634,
    "turn": 0.0,
    "az": 248.816,
    "el": 34.0,
-   "r": 744.561
+   "r": 744.297
   },
   "ghosted": [],
   "cut": []
@@ -142,7 +142,7 @@
   ],
   "shot": "step",
   "hidden_by": {
-   "g:frame": 0.116
+   "g:frame": 0.114
   }
  },
  {
@@ -160,7 +160,7 @@
   "cut": [],
   "shot": "step",
   "hidden_by": {
-   "g:frame": 0.077
+   "g:frame": 0.076
   }
  },
  {
@@ -529,11 +529,11 @@
    233.8
   ],
   "score": {
-   "score": 3.445,
+   "score": 3.455,
    "vp": 1.0,
-   "vm": 1.0,
+   "vm": 0.996,
    "size": 0.044,
-   "exposure": 0.304,
+   "exposure": 0.317,
    "motion": 0.819,
    "turn": 7.331,
    "az": 240.0,
@@ -559,9 +559,9 @@
  },
  {
   "kind": "move",
-  "label": "A3 B3",
+  "label": "A3 H80",
   "parts": [
-   "daq"
+   "daq_screws"
   ],
   "mates": [
    "g:shelf"
@@ -569,57 +569,24 @@
   "ghosted": [],
   "cut": [],
   "shot": "close",
-  "hidden_by": {}
- },
- {
-  "kind": "close-up",
-  "label": "A3 H80 m4 x 10 button head, 18-8",
-  "az": 240.0,
-  "el": 35.0,
-  "dist_mm": 557,
-  "center_mm": [
-   2493.7,
-   4339.1,
-   188.1
-  ],
-  "score": {
-   "score": 1.333,
-   "vp": 0.333,
-   "vm": 0.333,
-   "size": 0.001,
-   "exposure": 0.101,
-   "motion": 0.819,
-   "turn": 0.0,
-   "az": 240.0,
-   "el": 35.0,
-   "r": 104.828
-  },
-  "ghosted": [],
-  "cut": [
-   "g:daq",
-   "g:shelf"
-  ]
+  "hidden_by": {
+   "g:shelf": 0.056
+  }
  },
  {
   "kind": "move",
-  "label": "A3 H80",
+  "label": "A3 B3",
   "parts": [
-   "daq_screws"
+   "daq"
   ],
   "mates": [
-   "g:daq",
+   "g:daq_screws",
    "g:shelf"
   ],
   "ghosted": [],
-  "cut": [
-   "g:daq",
-   "g:shelf"
-  ],
+  "cut": [],
   "shot": "close",
-  "hidden_by": {
-   "g:daq": 0.547,
-   "g:shelf": 0.103
-  }
+  "hidden_by": {}
  },
  {
   "kind": "step",
@@ -2927,7 +2894,7 @@
   "cut": [],
   "shot": "close",
   "hidden_by": {
-   "g:vent_reducer_2": 0.142
+   "g:vent_reducer_2": 0.132
   }
  },
  {
@@ -3141,16 +3108,17 @@
    "g:pump_valve"
   ],
   "cut": [
-   "g:exhaust_cross"
+   "g:exhaust_cross",
+   "g:vent_reducer_2"
   ],
   "shot": "close",
   "hidden_by": {
-   "g:exhaust_cross": 0.239,
+   "g:exhaust_cross": 0.23,
    "g:pump_valve": 0.165,
-   "g:vent_reducer_2": 0.075,
-   "g:vent_reducer": 0.067,
-   "g:vent_valve": 0.065,
-   "g:vent_check_valve": 0.016
+   "g:vent_reducer_2": 0.086,
+   "g:vent_reducer": 0.069,
+   "g:vent_valve": 0.064,
+   "g:vent_check_valve": 0.017
   }
  },
  {
@@ -3356,11 +3324,11 @@
    1149.3
   ],
   "score": {
-   "score": 3.262,
+   "score": 3.254,
    "vp": 1.0,
    "vm": 1.0,
    "size": 0.04,
-   "exposure": 0.292,
+   "exposure": 0.285,
    "motion": 0.966,
    "turn": 57.758,
    "az": 330.0,
@@ -3467,7 +3435,7 @@
   "cut": [],
   "shot": "close",
   "hidden_by": {
-   "g:mfc_h2": 0.164
+   "g:mfc_h2": 0.157
   }
  },
  {
@@ -3486,8 +3454,8 @@
   "cut": [],
   "shot": "close",
   "hidden_by": {
-   "g:mfc_h2": 0.486,
-   "g:mfc_c2h4": 0.076
+   "g:mfc_h2": 0.488,
+   "g:mfc_c2h4": 0.075
   }
  },
  {
@@ -3498,25 +3466,27 @@
   "dist_mm": 907,
   "center_mm": [
    1562.9,
-   4925.2,
+   4925.3,
    1041.4
   ],
   "score": {
-   "score": 2.62,
+   "score": 2.621,
    "vp": 0.721,
    "vm": 1.0,
    "size": 0.003,
-   "exposure": 0.273,
+   "exposure": 0.274,
    "motion": 0.912,
    "turn": 57.039,
    "az": 150.0,
    "el": 35.0,
-   "r": 170.741
+   "r": 170.694
   },
   "ghosted": [
    "g:gas_panel_posts",
    "g:mfc_c2h4",
-   "g:mfc_h2"
+   "g:mfc_h2",
+   "g:mfc_he",
+   "g:mfc_o2mix"
   ],
   "cut": [
    "g:gas_panel",
@@ -3547,10 +3517,12 @@
   ],
   "shot": "close",
   "hidden_by": {
-   "g:gas_panel": 0.302,
-   "g:gas_spacers_mfc": 0.084,
+   "g:gas_panel": 0.305,
+   "g:gas_spacers_mfc": 0.095,
    "g:mfc_c2h4": 0.013,
    "g:gas_panel_posts": 0.01,
+   "g:mfc_o2mix": 0.006,
+   "g:mfc_he": 0.006,
    "g:mfc_h2": 0.006
   }
  },
@@ -4127,21 +4099,21 @@
   "el": -10.0,
   "dist_mm": 881,
   "center_mm": [
-   1563.3,
+   1562.5,
    4849.5,
    1056.6
   ],
   "score": {
-   "score": 2.637,
-   "vp": 0.813,
+   "score": 2.639,
+   "vp": 0.808,
    "vm": 1.0,
    "size": 0.011,
-   "exposure": 0.229,
+   "exposure": 0.236,
    "motion": 1.0,
    "turn": 53.2,
    "az": 240.0,
    "el": -10.0,
-   "r": 165.813
+   "r": 165.801
   },
   "ghosted": [
    "g:mfc_ar",
@@ -4174,11 +4146,11 @@
   ],
   "shot": "close",
   "hidden_by": {
-   "g:mfc_he": 0.119,
-   "g:mfc_h2": 0.088,
+   "g:mfc_he": 0.117,
+   "g:mfc_h2": 0.089,
    "g:mfc_o2mix": 0.083,
    "g:mfc_c2h4": 0.071,
-   "g:mfc_ar": 0.059
+   "g:mfc_ar": 0.054
   }
  },
  {

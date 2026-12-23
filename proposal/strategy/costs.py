@@ -1,6 +1,7 @@
 """The custom at-line indenter's cost from the mechanical BOM, beside published prices of commercial instruments.
 
-Reads design/mechanical/bom.csv at run time (so a BOM change shows up here), writes
+Reads design/mechanical/bom.csv and the shop-hours line FB2 of fab/bom-fab.csv at run time (so a BOM change
+shows up here; FB2 replaced the mechanical BOM's 40 h guess, XM1, on 2026-12-12), writes
 data/commercial_prices.csv (every published price with its source) and out/indenter_costs.json (the
 custom cost by group and the commercial ranges the figure and commercial-indenters.md quote).
 
@@ -20,6 +21,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BOM = ROOT / "design" / "mechanical" / "bom.csv"
+FAB = ROOT / "fab" / "bom-fab.csv"
+SHOP = "FB2"            # BYU machine shop hours for every machined mechanical piece (fab/out/hours.csv)
 
 NSF = "https://www.nsf.gov/awardsearch/show-award/?AWD_ID={}"
 USA = "https://www.usaspending.gov/award/CONT_AWD_{}"
@@ -170,19 +173,30 @@ def commercial_options() -> dict:
             for r in csv.DictReader(BOM.open()) if r["subsystem"].endswith("commercial-option")}
 
 
+def shop_hours() -> dict:
+    """The mechanical pieces' machine-shop line (FB2): all 20 machined pieces, the in-situ probe's included, as the
+    40 h line XM1 it replaced covered them too."""
+    r = next(r for r in csv.DictReader(FAB.open()) if r["id"] == SHOP)
+    q = float(r["qty"] or 1)
+    return dict(line=SHOP, low=round(float(r["unit_low_usd"]) * q), high=round(float(r["unit_high_usd"]) * q),
+                what=r["item"], spec=r["spec"])
+
+
 def main() -> None:
     g = bom_groups()
-    custom_low = g["at-line"]["low"] + g["shared"]["low"] + g["specimens"]["low"]
-    custom_high = g["at-line"]["high"] + g["shared"]["high"] + g["specimens"]["high"]
+    shop = shop_hours()
+    custom_low = g["at-line"]["low"] + g["shared"]["low"] + g["specimens"]["low"] + shop["low"]
+    custom_high = g["at-line"]["high"] + g["shared"]["high"] + g["specimens"]["high"] + shop["high"]
     usd = [r for r in RECORDS if r["cur"] == "USD"]
     recent = [r for r in usd if r["year"] >= 2016]
     nano = sorted(r["price"] for r in recent if r["kind"] == NANO and "share" not in r["note"]
                   and "unconfirmed" not in r["basis"])
     dma = sorted(r["price"] for r in recent if r["kind"] == DMA)
     out = dict(
-        bom=str(BOM.relative_to(ROOT)), bom_groups=g,
+        bom=str(BOM.relative_to(ROOT)), bom_groups=g, shop=shop,
         custom_at_line=dict(low=custom_low, high=custom_high,
-                            what="at-line station + shared parts and 40 h of BYU shop time + foil specimens"),
+                            what="at-line station + shared parts + foil specimens + BYU shop hours for the "
+                                 "machined mechanical pieces (fab/bom-fab.csv FB2)"),
         in_situ_probe=g.get("in-situ"),
         commercial_in_bom=commercial_options(),
         nanoindenter_paid_2016_on=dict(n=len(nano), low=nano[0], high=nano[-1], median=statistics.median(nano),

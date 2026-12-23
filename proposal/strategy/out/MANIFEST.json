@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T21:22:42Z",
-  "git_commit": "1d01e8fb37f68996ecbe8bdbbce58bfbf63408b0",
+  "generated_utc": "2026-12-23T02:02:39Z",
+  "git_commit": "82f92398a682cdd4e62eff585a0611c8158c6be2",
   "git_dirty": false,
   "sources": [
     "proposal/strategy/fetch_nsf_awards.py",
@@ -9,14 +9,16 @@
     "proposal/strategy/figures.py",
     "proposal/strategy/data",
     "design/mechanical/bom.csv",
+    "fab/bom-fab.csv",
     "media/figures-v3/style.py",
     "media/narrated/2026-12-12-v3/cards.py"
   ],
   "command": "python proposal/strategy/fetch_nsf_awards.py --offline && python proposal/strategy/costs.py && python proposal/strategy/schedule.py && python proposal/strategy/figures.py",
   "python": "3.14.4",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
     "pillow": "13.0.0"
   },
   "files": [
@@ -32,18 +34,18 @@
     },
     {
       "path": "indenter_cost.json",
-      "bytes": 1339,
-      "sha256": "77e58bc32a28572d007e1efd77bd20ea93c184c3c99e7c82b21d47e59ef267ed"
+      "bytes": 1411,
+      "sha256": "e8ef2bbc2243bc4b7621e1a858b41244852fb841894af20bdd2a7af830561664"
     },
     {
       "path": "indenter_cost.png",
-      "bytes": 178418,
-      "sha256": "4a760ffaf707d60a9e0dbeb22dfee48b9380e003f8c2941db22ae08e865a26b2"
+      "bytes": 178890,
+      "sha256": "2b857e16d4dd6fe46795f0f3241b4cc07ec69c945f71eb7f4107a439771db653"
     },
     {
       "path": "indenter_costs.json",
-      "bytes": 2554,
-      "sha256": "d62e6118dbab24d4f54395a2dfab4489d6e356062708cebce1bdd2b9ad951f8b"
+      "bytes": 2863,
+      "sha256": "c50cc5cfd9ec341e33dde314295cca76e9df2e15b27b52823c1cde993869547e"
     },
     {
       "path": "schedule.json",
@@ -53,7 +55,7 @@
     {
       "path": "setup_gantt.json",
       "bytes": 914,
-      "sha256": "3b9a4576e47658f9406b209b4f2dea804a92463113d60f953c1a04398b02a0c2"
+      "sha256": "3e51cb45eed47e2f54030f7b2955a35a8c1f85701e3a961488c2df277a51e567"
     },
     {
       "path": "setup_gantt.png",

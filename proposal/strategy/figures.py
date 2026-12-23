@@ -167,7 +167,7 @@ def cost_figure() -> None:
            sources=[dict(commit="file", path="proposal/strategy/data/commercial_prices.csv",
                          what="published prices with sources"),
                     dict(commit="file", path="proposal/strategy/out/indenter_costs.json",
-                         what="custom cost from design/mechanical/bom.csv")],
+                         what="custom cost from design/mechanical/bom.csv and fab/bom-fab.csv FB2")],
            numbers=dict(custom=cu, nanoindenter=nano, dma=dma, tester=tester, pair=pair,
                         ratio_nanoindenter_to_custom=cost["ratio_nanoindenter_to_custom"]),
            notes="USD purchases from 2016 on, excluding NSF awards made with cost sharing and the unconfirmed "

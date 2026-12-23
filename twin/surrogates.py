@@ -31,6 +31,8 @@ Added here:
   greedy_ipv  exact greedy integrated-posterior-variance reduction over a joint posterior covariance, per unit
               cost, for any of the GPs above; used by the cost-aware and multi-fidelity qNIPV arms and checked
               against BoTorch's qNegIntegratedPosteriorVariance in the tests
+  release     drop a replaced model's prediction caches; ExactGP.fit and TwoOutput.fit also collect the garbage a
+              fit leaves (see ``release`` for why: without it a row kept every model it had fitted)
 
 Outputs are modeled as the campaign run models them: ln(H + 1 um) of a stripe at a growth time (the tenth input is
 the time of the reading, so in-situ readings at 25, 50 and 75 % of the growth time are extra points of the same
@@ -38,6 +40,7 @@ function), ln E (MPa) and logit R of indented stripes.
 """
 from __future__ import annotations
 
+import gc
 import importlib.util
 import math
 import sys
@@ -246,6 +249,24 @@ def derive_seed(*keys):
     return int(np.random.SeedSequence([int(k) & 0xFFFFFFFF for k in keys]).generate_state(1)[0] & 0x7FFFFFFF)
 
 
+# ------------------------------------------------------------------ freeing what a fit replaces
+def release(model):
+    """Drop a GPyTorch model's prediction caches now: the training covariance, its Cholesky factor and the other
+    n-by-n products its first prediction built (``prediction_strategy``; up to about 0.4 GB at 4,000 conditioned
+    points). The model rebuilds them, with the same numbers, if it predicts again.
+
+    Why the fits call it (issue 72, after PR 102): every GPyTorch module registers one of its own bound methods as a
+    ``load_state_dict`` hook (gpytorch/module.py, ``_load_state_hook_ignore_shapes``), so each model, likelihood and
+    kernel is a reference cycle that only Python's cyclic garbage collector frees. Under Python 3.14 the collector
+    never reached them during a row: a daily-plan row kept every model it had fitted, with those caches (31 models
+    and 3.7 GB of tensors by day 118 of the exact-GP qNIPV row), so its memory grew with the fits, to 74 GB at
+    day 200. ExactGP.fit and TwoOutput.fit now release the model they replace and collect the garbage a fit leaves
+    (the replaced model, the hyperparameter-subset model, the marginal likelihood). Neither touches a number the
+    policy uses, and the rows are bit for bit what they were (twin/out/checks/memory/)."""
+    if model is not None and getattr(model, "prediction_strategy", None) is not None:
+        model.prediction_strategy = None
+
+
 # ------------------------------------------------------------------ exact BoTorch GP
 class ExactGP:
     """A BoTorch SingleTaskGP on standardized outcomes, refitted with a recorded seed.
@@ -253,7 +274,8 @@ class ExactGP:
     fit(X, y, seed, refit=True): hyperparameters by marginal likelihood (L-BFGS-B, BoTorch's
     fit_gpytorch_mll) inside torch.random.fork_rng(seed); when refit is False the last hyperparameters are kept and
     only the data change. The fitted model is ``self.model`` (standardized scale, what the acquisitions see);
-    ``predict`` returns mean and sd in the original units."""
+    ``predict`` returns mean and sd in the original units. Each fit releases the model it replaces and collects the
+    garbage the fit left (``release``), so a row holds one model and its caches, not every model it fitted."""
 
     def __init__(self, n_fit_max=600, n_cond_max=4000):
         self.n_fit_max = n_fit_max
@@ -273,6 +295,7 @@ class ExactGP:
     def fit(self, X, y, seed, refit=True):
         from botorch.fit import fit_gpytorch_mll
         from gpytorch.mlls import ExactMarginalLogLikelihood
+        release(self.model)                          # the outgoing model's caches go before this fit allocates
         X = np.asarray(X, float)
         y = np.asarray(y, float)
         rng = np.random.default_rng(seed)
@@ -304,11 +327,13 @@ class ExactGP:
                 else:
                     self.model = self._build(X, ys)
                     self.model.load_state_dict(self.hyp, strict=False)
+                del m, mll                           # cycles: freed by the collection below, not one fit later
             else:
                 self.model = self._build(X, ys)
                 self.model.load_state_dict(self.hyp, strict=False)
         self.model.eval()
         self.X, self.ys = X, ys
+        gc.collect()                                 # the replaced model, the subset model and the likelihood
         return self
 
     def predict(self, U, noise=False, mean_only=False, chunk=4096):
@@ -528,6 +553,7 @@ class TwoOutput:
         from botorch.fit import fit_gpytorch_mll
         from botorch.models import MultiTaskGP
         from gpytorch.mlls import ExactMarginalLogLikelihood
+        release(self.model)                          # as ExactGP.fit: one model and its caches at a time
         rng = np.random.default_rng(seed)
         parts = []
         for t, (U, y) in enumerate(((UH, yH), (UE, yE))):
@@ -555,6 +581,8 @@ class TwoOutput:
                     pass
         m.eval()
         self.model = m
+        del m, mll                                   # as ExactGP.fit: freed now, not one fit later
+        gc.collect()
         return self
 
     def joint_cov(self, Xt):

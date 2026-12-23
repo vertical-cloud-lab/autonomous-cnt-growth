@@ -1,0 +1,65 @@
+{
+ "title": "Freeing each replaced model keeps an exact-GP qNIPV row near 1 GB instead of growing with every fit",
+ "tag": "SIMULATED  |  bench rows on the runner; same row hash before and after",
+ "size": "full",
+ "name": "memory_vs_day",
+ "sources": [
+  {
+   "commit": "file",
+   "path": "twin/out/checks/memory/before_qnipv_s0_120d.trace.jsonl",
+   "what": "probe.py: resident memory at every fit and every fifth decision"
+  },
+  {
+   "commit": "file",
+   "path": "twin/out/checks/memory/before_qnipv_s1_95d.trace.jsonl",
+   "what": "probe.py: resident memory at every fit and every fifth decision"
+  },
+  {
+   "commit": "file",
+   "path": "twin/out/checks/memory/after_qnipv_s0_120d.trace.jsonl",
+   "what": "probe.py: resident memory at every fit and every fifth decision"
+  },
+  {
+   "commit": "file",
+   "path": "twin/out/checks/memory/after_qnipv_s1_95d.trace.jsonl",
+   "what": "probe.py: resident memory at every fit and every fifth decision"
+  }
+ ],
+ "numbers": {
+  "before_qnipv_s0_120d": {
+   "last_day": 119.9,
+   "last_rss_gb": 6.07,
+   "row_peak_gb": 6.5,
+   "n_fits": 56,
+   "row_sha256": "23073f84cb7259dcd0ad24892f43e0d54a56c566c67e4988ff64d2339da34e3d"
+  },
+  "before_qnipv_s1_95d": {
+   "last_day": 94.8,
+   "last_rss_gb": 11.35,
+   "row_peak_gb": 12.12,
+   "n_fits": 103,
+   "row_sha256": "3fbd55cc9f3277a1632bef51ebaf9ac420cf25a488689ca1955d307f20da63b0"
+  },
+  "after_qnipv_s0_120d": {
+   "last_day": 119.9,
+   "last_rss_gb": 1.15,
+   "row_peak_gb": 1.59,
+   "n_fits": 56,
+   "row_sha256": "23073f84cb7259dcd0ad24892f43e0d54a56c566c67e4988ff64d2339da34e3d"
+  },
+  "after_qnipv_s1_95d": {
+   "last_day": 94.8,
+   "last_rss_gb": 1.01,
+   "row_peak_gb": 1.57,
+   "n_fits": 103,
+   "row_sha256": "3fbd55cc9f3277a1632bef51ebaf9ac420cf25a488689ca1955d307f20da63b0"
+  }
+ },
+ "notes": "Memory as sampled at every fit and every fifth decision; each row's own peak (timing.maxrss_mb, in the table) also counts the scoring at the end of the row.",
+ "size_px": [
+  1920,
+  1080
+ ],
+ "built_at_commit": "af100b7",
+ "checks": "pass"
+}

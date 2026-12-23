@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-16T05:59:27Z",
-  "git_commit": "e5d78179bee60fe25b499d112db6142d3fc8842e",
+  "generated_utc": "2026-12-23T04:25:38Z",
+  "git_commit": "a54931139c728a688b36d8d3268b2805f64f2c2a",
   "git_dirty": false,
   "sources": [
     "simulation/coupled-cht/options/sweep-c/clip.py",
     "simulation/coupled-cht/options/sweep-c/out/figures"
   ],
-  "command": "cd simulation/coupled-cht && python options/sweep-c/clip.py",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "command": "cd simulation/coupled-cht && python options/sweep-c/clip.py  (rerun at a549311 after the figures it montages were regenerated; mp4, sheet and JSON came out byte-identical)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "pillow": "13.0.0",
     "numpy": "2.5.5"

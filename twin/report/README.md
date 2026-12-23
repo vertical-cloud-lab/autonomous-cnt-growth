@@ -73,8 +73,8 @@ with a bubbler is priced like the one without (the bubbler isn't in child 3's pr
 [`out/tables.md`](out/tables.md); every number: [`out/summary.json`](out/summary.json).
 
 Child 3's own runs (`twin/econ_out/` on `claude/twin-econ`) agree on scale. On child 1's facility engine with a random
-policy (16 seeds), the cell tests 5,395 forests in year 2 and the hand-run lab 510, at $31 and $201 per tested forest
-with capital. A 1,000-forest dataset costs about $37k and 152 days in the cell, against $250k and 1,160 days by hand.
+policy (16 seeds), the cell tests 5,395 forests in year 2 and the hand-run lab 510, at $33 and $201 per tested forest
+with capital. A 1,000-forest dataset costs about $40k and 152 days in the cell, against $250k and 1,160 days by hand.
 Matching the cell's output by hand would take 16 furnaces and 8.2 GRA FTEs, about $1.07M a year (midpoints, capital
 included). The 510 tested by hand comes from the stub policy child 3 ran on child 1's engine, which asks for every
 forest to be indented; the weekly 8-hour session on the shared indenter, at 0.75 h a forest, caps that at 10 a week

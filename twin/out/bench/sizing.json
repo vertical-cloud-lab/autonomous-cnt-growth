@@ -163,7 +163,7 @@
    },
    "measured_to_years": 0.287,
    "exponent": 0.0,
-   "maxrss_mb": 1529756.465419901,
+   "maxrss_mb": 4009.1,
    "n_rows": 1,
    "calib": 0.221,
    "source": "rows to 105 d, then decision_cost x 0.22",
@@ -491,7 +491,7 @@
    },
    "measured_to_years": 0.548,
    "exponent": 0.06,
-   "maxrss_mb": 2393103.6102592293,
+   "maxrss_mb": 4009.2,
    "n_rows": 1,
    "calib": 2.964,
    "source": "rows to 200 d, then decision_cost x 2.96",
@@ -519,7 +519,7 @@
    },
    "measured_to_years": 0.329,
    "exponent": 0.46,
-   "maxrss_mb": 1736155.51546109,
+   "maxrss_mb": 4348.1,
    "n_rows": 1,
    "calib": 57.026,
    "source": "rows to 120 d, then decision_cost x 57.03 (calibrated from day 108, past the switch to one tabulated posterior)",
@@ -1129,7 +1129,7 @@
    "orc_core_h": 0.2,
    "longest_row_runner_h": 0.1,
    "longest_row_orc_h": 0.17,
-   "peak_row_mb": 73740,
+   "peak_row_mb": 4009,
    "wall_h_25": 0.2,
    "by_arm": {
     "proposed+qnipv-w24": {
@@ -1141,7 +1141,7 @@
    "time_h": 2,
    "time": "02:00:00",
    "pack_h": 1,
-   "mem_gb": 368,
+   "mem_gb": 24,
    "hours_runner": 0.58
   },
   "twin-window-1y": {
@@ -1157,7 +1157,7 @@
    "orc_core_h": 2799.6,
    "longest_row_runner_h": 129.52,
    "longest_row_orc_h": 224.06,
-   "peak_row_mb": 184753,
+   "peak_row_mb": 4348,
    "wall_h_25": 224.1,
    "by_arm": {
     "proposed+qnipv-w24": {
@@ -1174,7 +1174,7 @@
    "time_h": 499,
    "time": "20-19:00:00",
    "pack_h": 270,
-   "mem_gb": 904,
+   "mem_gb": 24,
    "hours_runner": 156.07
   },
   "twin-decade": {
@@ -1240,7 +1240,7 @@
    "orc_core_h": 100505.0,
    "longest_row_runner_h": 3560.17,
    "longest_row_orc_h": 6159.09,
-   "peak_row_mb": 2393104,
+   "peak_row_mb": 4348,
    "wall_h_25": 6159.1,
    "by_arm": {
     "proposed+qnipv-w24": {
@@ -1257,7 +1257,7 @@
    "time_h": 13675,
    "time": "569-19:00:00",
    "pack_h": 7392,
-   "mem_gb": 11688,
+   "mem_gb": 24,
    "hours_runner": 4272.83
   },
   "twin-gp-asis-1y": {
@@ -1273,7 +1273,7 @@
    "orc_core_h": 60.2,
    "longest_row_runner_h": 2.9,
    "longest_row_orc_h": 5.02,
-   "peak_row_mb": 118234,
+   "peak_row_mb": 4009,
    "wall_h_25": 5.0,
    "by_arm": {
     "proposed+qnipv": {
@@ -1285,7 +1285,7 @@
    "time_h": 13,
    "time": "13:00:00",
    "pack_h": 7,
-   "mem_gb": 584,
+   "mem_gb": 24,
    "hours_runner": 4.05
   }
  },

@@ -60,8 +60,8 @@
    ]
   },
   "shared": {
-   "low": 2381,
-   "high": 4962,
+   "low": 381,
+   "high": 962,
    "lines": [
     "M29",
     "M33",
@@ -76,8 +76,7 @@
     "M57",
     "M58",
     "M60",
-    "M61",
-    "XM1"
+    "M61"
    ]
   },
   "specimens": {
@@ -94,10 +93,17 @@
    "lines": []
   }
  },
+ "shop": {
+  "line": "FB2",
+  "low": 2246,
+  "high": 10384,
+  "what": "BYU machine shop hours, mechanical pieces",
+  "spec": "20 machined pieces (21 parts): 118.6 h expected (44.9 to 207.7 h) at $50/h; CAM, setups, machine time and deburr per piece in fab/out/hours.csv"
+ },
  "custom_at_line": {
-  "low": 16810,
-  "high": 19808,
-  "what": "at-line station + shared parts and 40 h of BYU shop time + foil specimens"
+  "low": 17056,
+  "high": 26192,
+  "what": "at-line station + shared parts + foil specimens + BYU shop hours for the machined mechanical pieces (fab/bom-fab.csv FB2)"
  },
  "in_situ_probe": {
   "low": 5780,
@@ -167,12 +173,12 @@
   "high": 733978
  },
  "ratio_nanoindenter_to_custom": {
-  "low": 5.8,
-  "high": 35.7
+  "low": 4.4,
+  "high": 35.2
  },
  "ratio_pair_to_custom": {
-  "low": 11.9,
-  "high": 43.7
+  "low": 9.0,
+  "high": 43.0
  },
  "n_records": 32
 }

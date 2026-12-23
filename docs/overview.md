@@ -46,10 +46,10 @@ the G200X option outside the room. Paths are checked before rendering
 from our reconstructions of the makers' drawings, files, photos and video; no vendor file is rendered.
 Since issue 41 each step is filmed from the view that shows the part and its joint best, planned from a
 depth-buffer visibility score, with parts in front see-through and enclosing parts cut open; every frame is
-measured, and 133 of 134 moves keep at least 70 % of the part and 90 % of its mating features in view while
-the joint is made. The one below, growth step 3's H80 (62 % of the part in view at its lowest), has no reason
-recorded yet ([`visibility.md`](../design/integrated/out/visibility.md)). The committed MP4 was re-rendered
-from the merged tree on 2026-12-18; the YouTube cut is issue 41's render. The PR 40 version is
+measured, and all 134 moves keep at least 70 % of the part and 90 % of its mating features in view while
+the joint is made ([`visibility.md`](../design/integrated/out/visibility.md)); growth step 3's H80, once at 62 %,
+is now in full view, since the LabJack T7's keyhole screws go into the open shelf before the T7. The committed MP4
+was re-rendered on 2026-12-23 for that change (issue 72); the YouTube cut is issue 41's render. The PR 40 version is
 [dRmWr3xqKoI](https://www.youtube.com/watch?v=dRmWr3xqKoI), the PR 38 version is
 [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0), and the kickoff
 integration's version, with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
@@ -91,7 +91,7 @@ merges or drops each one ([`requirements/questions.yaml`](../requirements/questi
 
 | Subsystem | Concept | Render | Parts, low to high |
 |---|---|---|---|
-| **Growth** ([`design/growth/`](../design/growth/README.md)) | **Proposed baseline: option C** (DEC-340, DEC-390): a hot-wall 50 mm quartz tube through two MTI furnaces, flat windows fused into its sides, a load lock and magnetic transfer arms ([`design/growth/options/`](../design/growth/options/README.md)). **Modeled and priced here: today's cell** (DEC-301, open), a hybrid reactor: a tube furnace preheats the gas in a 1 in. quartz tube that ends 10 mm upstream of the substrate, which sits on its own heater in a water-cooled 4.5 in. CF six-way cross (the cold-wall cell). Five mass flow controllers (C2H4, H2, Ar, He, 1 % O2 in Ar, the last burned with H2 to make water), a run/vent valve, a dry pump for purges and leak checks, a side viewport, a top port, and a gate valve for robot loading | ![growth](../design/growth/cad/img/overview.png) | $62,876 to $80,624 |
+| **Growth** ([`design/growth/`](../design/growth/README.md)) | **Proposed baseline: option C** (DEC-340, DEC-390): a hot-wall 50 mm quartz tube through two MTI furnaces, flat windows fused into its sides, a load lock and magnetic transfer arms ([`design/growth/options/`](../design/growth/options/README.md)). **Modeled and priced here: today's cell** (DEC-301, open), a hybrid reactor: a tube furnace preheats the gas in a 1 in. quartz tube that ends 10 mm upstream of the substrate, which sits on its own heater in a water-cooled 4.5 in. CF six-way cross (the cold-wall cell). Five mass flow controllers (C2H4, H2, Ar, He, 1 % O2 in Ar, the last burned with H2 to make water), a run/vent valve, a dry pump for purges and leak checks, a side viewport, a top port, and a gate valve for robot loading | ![growth](../design/growth/cad/img/overview.png) | $62,879 to $80,627 |
 | **In-situ characterization** ([`design/in-situ/`](../design/in-situ/options.md)) | Side-view telecentric shadow imaging (forest height in a 14 x 11 mm field at up to 53 frames per second); in-situ mass (C20) is the distinctive option, decided by POC-IS-02; Raman after growth at a station beside option C's load lock (C22, C22a, C22b; DEC-420, agent-proposed), with an in-situ head designed in | ![in-situ](../design/in-situ/cad/out/coldwall_closeup.png) | $55,753 to $94,009 |
 | **Mechanical testing** ([`design/mechanical/`](../design/mechanical/README.md)) | An in-situ probe through a port, loading the forest in the growth gas, and a custom at-line indentation station (1 N load cell, piezo, laser displacement sensor, camera) with a four-point bend fixture for forests on foil | ![mechanical](../design/mechanical/cad/out/atline_station.png) | $20,589 to $27,492 |
 | **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $135,735 to $217,347 |
@@ -718,7 +718,7 @@ Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has b
   durations, owners and pass criteria.
 - **Question 26 (commercial price):** in 11 public purchases since 2016, a commercial nanoindenter cost
   $114,800 to $600,678 (median $295,000). A nanoindenter plus a DMA cost $235,520 to $733,978. The
-  custom at-line station's parts and shop time come to $16,810 to $19,808
+  custom at-line station's parts and shop time come to $17,056 to $26,192
   ([`proposal/strategy/commercial-indenters.md`](../proposal/strategy/commercial-indenters.md)).
 
 ### Added by the operations run (ping H, 2026-12-12)

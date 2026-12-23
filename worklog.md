@@ -4,6 +4,106 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-23: agent run, issue 72, three clean-ups after PR 102 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51214970147))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): one PR
+  into `main` with three clean-ups after PR 102. (1) Find and fix the exact-GP arms' memory growth (the brief's 6.3 GB
+  at day 120, about 180 GB at a year and 2,300 GB at ten), show rows bit for bit the same before and after on the same
+  CPU, memory against simulated days before and after, update the brief's memory and size estimates (is the exact-GP
+  decade feasible?), and keep issue 84's one-year reruns compatible. (2) BOM line G81a to M4 x 14 for the LabJack T7's
+  floor keyholes, with the CAD and the build steps, so the growth assembly's step 3 passes. (3) Regenerate the four
+  stale manifests PR 102's report lists with their scripts. Run `check_all.py` in full. A background sub-agent
+  watched the issue for follow-ups every 2 minutes; none came.
+- **Changed:**
+  - **Memory** ([79aed59](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/79aed59)): every
+    GPyTorch module registers one of its own bound methods as a `load_state_dict` hook on itself, so each model,
+    likelihood, kernel and marginal likelihood is a reference cycle. Under Python 3.14 the cycle collector never
+    reached them during a row, so each replaced `SingleTaskGP` stayed alive with its prediction caches (the n-by-n
+    covariance and its Cholesky factor): 31 models and 3,716 MB of tensors by day 118 in qNIPV seed 0.
+    `twin/surrogates.py` now releases the replaced model's caches and collects at the end of every `ExactGP` and
+    `TwoOutput` fit (`release`). `twin/tests/test_memory.py` (6 tests) passes on the fix and fails 5 of 6 on the old
+    code. Evidence: [`twin/out/checks/memory/`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/tree/4f5cad9/twin/out/checks/memory)
+    (README, probe, traces, rows, figure, policy-grid replays).
+  - **Sizing and brief** ([4f5cad9](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/4f5cad9)):
+    `twin/sizing.py` caps an exact-GP twin row's peak at its arm's one-plan peak (`decision_cost.json`: 3.9 GB
+    qNIPV, 4.2 GB UCB); `python -m twin.bench size` regenerated `twin/out/bench/sizing.*`; `twin/orc/brief.py`
+    rewrites the memory bullet and `BRIEF.md` is re-rendered. `MEM` for the one-year exact-GP plan goes from 904G
+    to 24G, the exact-GP decade from 11,688G to 24G, the as-is year from 584G to 24G and the smoke plan from 368G
+    to 24G (step 2 keeps its 32G floor). CPU estimates are unchanged.
+  - **`twin/out/policies`** ([2585ec7](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/2585ec7)):
+    its manifest was stale (it lists `twin/surrogates.py`). Seed 0 of all seven exact-GP arms replayed with the fix;
+    `policies_regret.py` rewrites every file byte for byte from the committed rows; SOURCES.md says so; new manifest.
+  - **T7 screws** ([f5ec365](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/f5ec365)): G81a is
+    McMaster-Carr 92095A193 (M4 x 0.7 x 14 mm button head, 18-8, $11.77 for 50, read 2026-12-23 through the lab
+    Pi). `design/growth/cad/groups/controls.py` stands the two screws in the shelf at the keyhole lobes with 5.5 mm
+    of thread and cuts head room in the T7's floor; step 3 turns the screws in first, lowers the T7 over the heads
+    and slides it 7.6 mm into the lobes; `check_assembly.py` learned a multi-segment `path` for that move. The
+    library T7 (`cad/library/labjack/T7/build.py`) was left alone so its other users' manifests stay current.
+    Rebuilt with their scripts and new manifests: `design/growth/cad/out` and `cad/img`
+    ([eed7897](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/eed7897); gas tables and parts
+    list byte-identical), `design/growth/build/img` and `ASSEMBLY.md`
+    ([35578d7](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/35578d7)). The screws sit under
+    the T7, so their label hid the T7's: a step entry's new `label_with` names them on the T7's label ("B3, H80";
+    [dfb809a](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/dfb809a)). `bom/summary.md`,
+    `requirements/trace.md` and `design/growth/bom-summary.md` regenerated (the BOM total moves $2 to $3); the
+    overview's growth total follows.
+  - **Manifests:** `twin/econ_out` ([82f9239](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/82f9239):
+    capital $56,608 to $67,923 a year, year-2 cost per tested forest $31 to $33, a 1,000-forest dataset $37k to $40k),
+    `proposal/strategy/out` ([510a26b](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/510a26b):
+    the custom indenter $17,056 to $26,192 with FB2's shop hours, DEC-185; four documents updated) and the option C
+    sweep figures ([68a2ca5](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/68a2ca5): PNGs
+    byte-identical; the clip made from them too, its manifest refreshed at
+    [463c7e7](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/463c7e7)).
+  - **Integrated animation** ([0ce0e56](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/0ce0e56)):
+    stale after the BOM and step 3 changes, re-rendered with its script (7,465 frames, 3,760 s): 134 of 134 moves
+    now meet the visibility targets (growth step 3's H80 was at 62 %; the screws now go into the open shelf). The
+    overview says so.
+- **Found:**
+  - Same row hash before and after on the runner's CPU (AMD EPYC 9V74), exact-GP qNIPV with the daily plan: seed 0 to
+    day 120 (`23073f84…`; peak 6.50 GB before, 1.59 GB after) and seed 1 to day 95 (`3fbd55cc…`; 12.12 GB before,
+    1.57 GB after). Seven exact-GP arms on the stub lab: identical proposals and fitted hyperparameters for 30
+    decisions. Side by side, the fix cost about 5 % more CPU (one `gc.collect()` a fit).
+  - The exact-GP decade is no longer kept off ORC by memory (about 4.2 GB a row), but by CPU: a qNIPV decade row is
+    about 120 ORC core-hours (5 days on one core, about 13 if 2.6 times low), a UCB decade row about 6,200 (260 days).
+  - Issue 84's one-year reruns: the fix changes no row, only the peak a row records, and `python -m twin.repro row`
+    replays their rows on the fixed code. Their plans run from their own code tree; a plan cut on `main` before this
+    merges must be cut again (`orc.sh submit` enforces it).
+  - Policy grid: six exact-GP arms on the virtual lab replay their committed rows exactly under Python 3.14.4 (made
+    under 3.12.16). qNIPV then qLogNEI matches in its curve but logs fewer fit seeds, since 2d4786c (before the fix).
+    qLogNEI on child 2's truth differs from its row from the first batch, with or without the fix: child 2's truth
+    computes differently on this runner's Python or CPU. Not explained here.
+  - Pre-existing: under Python 3.14 (forkserver workers), `python twin/policy_loop.py --arms hybrid_ucb` fails in
+    its workers because `twin/calendar.py` shadows the standard library's `calendar`; `python -m twin.policy_loop`
+    works.
+- **Checked:** `check_all.py` in full with the CAD environment (02:57 to 04:17 UTC, from 2585ec7 as later commits
+  landed): 103 checks, 99 pass, 3 fail, 1 skipped. Every BOM, CAD model (growth, in-situ, mechanical, robotics,
+  safety, substrate), assembly replay (growth, step 3 included, and in-situ), interface, vendor, safety, bibliography
+  and memo check passes; trace has 0 errors (2 old warnings, SQ-72 and SQ-73). The three fails are manifests:
+  `design/integrated/out` (re-rendered afterwards, above), `simulation/power-utilities/out` (below) and
+  `simulation/coupled-cht/options/sweep-c/out/clip`, stale once its figures were regenerated (rebuilt
+  byte-identical, manifest refreshed). After those, 73 of 74 manifests pass; the one left is the power budget's.
+  The skipped control tests ran in the CAD venv with pytest, jsonschema and event-model added: 104 passed. Twin tests: 141 of 142; the failure is `test_every_arm_runs_20_decisions_under_a_minute[qnipv_botorch]`,
+  116.5 s under load (it failed the same way in PR 102); run again side by side it took 60.0 s on the fixed code
+  and 65.1 s on the code before the fix.
+- **Decided (working):** DEC-391 (the T7 keyhole mount: M4 x 14, 0.4 mm head gap, slid toward the front left),
+  DEC-690 (release and collect in every exact-GP fit; the sizing cap), DEC-185 (FB2 whole in the custom indenter's
+  cost). All agent-proposed.
+- **Unsure / for Sterling:**
+  - `simulation/power-utilities/out` stays stale: its inventory scan stops, by design, while 81 powered-looking BOM
+    lines and 54 options have no device row. Regenerating it needs those rows written first.
+  - The integrated animation plays each growth part along its one `insert` direction, so the T7 comes straight
+    down onto its seat; its 7.6 mm keyhole slide is checked (`check_assembly.py`'s `path`) but not drawn. Teaching
+    `animate_assembly.py` the `path` would show it.
+  - Measure the 0.4 mm head gap and the 3 mm head room on a real T7 before the build.
+  - `cad/library/labjack/T7/build.py`'s comment says `TAB_T` is used by `controls.py`; it no longer is.
+  - `media/parts-kit/out/kit.json` and its growth steps still list 92095A190 (no manifest; the kit's own script
+    rebuilds it with its clips).
+  - Option C sweep figures: the ORC brief's step 6 analysis (coupon refit and growth on the grid) was not run.
+  - The sparse-GP arms were not changed; their decade rows still peak at 12 to 20 GB.
+  - The `calendar` shadowing above: one line in `policy_loop.py` (drop its own folder from `sys.path`) would fix it.
+- **Next:** the power budget's device rows; `path` in the integrated animation; issue 84's ORC rows.
+- **Time:** agent about 5.5 h (memory probes and replays about half, CAD rebuilds and checks the rest).
+
 ## 2026-12-23: agent run, issue 84's ORC session: `transc1` fetched, the twin's qNIPV one-year rows rerun ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51214969545))
 
 - **Asked for:** Sterling, on issue 84:

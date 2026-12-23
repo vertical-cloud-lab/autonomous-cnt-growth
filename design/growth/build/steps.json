@@ -800,7 +800,7 @@
     },
     "H80": {
       "bom_id": "G81a",
-      "label": "M4 x 10 button head, 18-8 (92095A190)",
+      "label": "M4 x 14 button head, 18-8 (92095A193)",
       "cad_parts": [
         "daq_screws"
       ]
@@ -1278,7 +1278,7 @@
     {
       "n": 3,
       "title": "Hang the controls enclosure; set the pump, heater supply and DAQ",
-      "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
+      "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline) and the heater supply onto the right shelf plate (the deck is not on yet). For the DAQ, turn two M4 x 14 button heads into the shelf's tapped holes until each head's top stands 10.7 mm above the plate (5.5 mm of thread in it). Lower the DAQ over them, 7.6 mm back and right of its place, so both heads pass up through its floor keyholes, then slide it 7.6 mm toward the front left until both shanks sit in the keyholes' narrow lobes.",
       "parts": [
         {
           "callout": "B72",
@@ -1399,27 +1399,47 @@
           ]
         },
         {
-          "callout": "B3",
-          "qty": 1,
-          "insert": [
-            0,
-            0,
-            -1
-          ]
-        },
-        {
           "callout": "H80",
           "qty": 1,
           "insert": [
             0,
             0,
             -1
+          ],
+          "label_with": "B3"
+        },
+        {
+          "callout": "B3",
+          "qty": 1,
+          "insert": [
+            0,
+            0,
+            -1
+          ],
+          "path": [
+            {
+              "dir": [
+                0,
+                0,
+                -1
+              ],
+              "mm": 400.0
+            },
+            {
+              "dir": [
+                -0.7068,
+                -0.7074,
+                0.0
+              ],
+              "mm": 7.62
+            }
           ]
         }
       ],
       "render": "img/step03.png",
       "checks": [
         "Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ",
+        "DAQ: both screw shanks in the keyholes' narrow lobes; lift each end of the DAQ and it stays down",
         "Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg",
         "Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel",
         "Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)"
@@ -1488,9 +1508,9 @@
         {
           "tool": "2.5 mm hex key (M4 button head)",
           "at": [
-            8.02,
-            -231.0,
-            -888.45
+            26.36,
+            -225.61,
+            -882.92
           ],
           "axis": [
             0,
@@ -1498,14 +1518,18 @@
             -1
           ],
           "d": 8.0,
-          "length": 100.0
+          "length": 100.0,
+          "ignore": [
+            "daq"
+          ],
+          "note": "the screws are set before the DAQ goes on; the DAQ hangs on their heads"
         },
         {
           "tool": "2.5 mm hex key (M4 button head)",
           "at": [
-            179.98,
-            -231.0,
-            -888.45
+            172.41,
+            -225.61,
+            -882.92
           ],
           "axis": [
             0,
@@ -1513,7 +1537,11 @@
             -1
           ],
           "d": 8.0,
-          "length": 100.0
+          "length": 100.0,
+          "ignore": [
+            "daq"
+          ],
+          "note": "the screws are set before the DAQ goes on; the DAQ hangs on their heads"
         }
       ]
     },

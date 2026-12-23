@@ -22,7 +22,7 @@ figure's JSON next to it lists its sources and every number on it.
 | Setup time for all three tests | 15 weeks from the go-ahead (12 if the controller ships in 14 days) | [`out/schedule.json`](out/schedule.json) |
 | Validated by | flat punch and bending week 12, cyclic loading week 13 | [`out/schedule.json`](out/schedule.json) |
 | Effort | 22.9 person-weeks, 18.5 of them students' | [`out/schedule.json`](out/schedule.json) |
-| Custom at-line station | $16,810 to $19,808 in parts and shop time | [`out/indenter_costs.json`](out/indenter_costs.json), from `design/mechanical/bom.csv` |
+| Custom at-line station | $17,056 to $26,192 in parts and shop time | [`out/indenter_costs.json`](out/indenter_costs.json), from `design/mechanical/bom.csv` and `fab/bom-fab.csv` FB2 |
 | Commercial nanoindenter, paid 2016 to 2026 | $114,800 to $600,678 in 11 purchases, median $295,000 | [`data/commercial_prices.csv`](data/commercial_prices.csv) |
 | Nanoindenter plus a DMA (all three tests) | $235,520 to $733,978 | [`out/indenter_costs.json`](out/indenter_costs.json) |
 

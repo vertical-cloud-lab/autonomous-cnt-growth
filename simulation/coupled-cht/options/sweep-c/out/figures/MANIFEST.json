@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-16T05:59:09Z",
-  "git_commit": "9f43ffa1193ec859fa9b238a51852881522c9ba7",
+  "generated_utc": "2026-12-23T02:05:10Z",
+  "git_commit": "68a2ca5b3364df219d0ff1e3eb2b50591ba56788",
   "git_dirty": false,
   "sources": [
     "simulation/coupled-cht/options/sweep-c/figures.py",
@@ -16,27 +16,27 @@
     "simulation/coupled-cht/options/sweep-c/out/viz",
     "simulation/coupled-cht/options/sweep-c/out/1d"
   ],
-  "command": "cd simulation/coupled-cht && TWIN_ROOT=<claude/twin-truth checkout> python options/sweep-c/figures.py",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "command": "cd simulation/coupled-cht && TWIN_ROOT=<repo root: the twin truth is on main since PR 102> python options/sweep-c/figures.py  # issue 72: rerun at the commit above, the PNGs came out byte-identical; they show the runner's 886 cases, not yet the ORC grid (orc/BRIEF.md step 6 is not run); python was the runner's 3.14 with pandas 3.1.1 and matplotlib 3.11.2",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "matplotlib": "3.11.2",
     "numpy": "2.5.5",
-    "pandas": "3.1.2",
+    "pandas": "3.1.1",
     "scipy": "1.18.1",
-    "cantera": "3.2.0",
+    "cantera": "not installed",
     "pillow": "13.0.0"
   },
   "files": [
     {
       "path": "SOURCES.md",
       "bytes": 2189,
-      "sha256": "bd0e69634bbe1871460e22a70b393813850f8f6e22c0cb4f1463f8e86781f932"
+      "sha256": "21e9a12235871e7c7c069b8f1fdbb7408df3984e7301e535decd3778a6fda74f"
     },
     {
       "path": "sweepc_closeup.json",
       "bytes": 1208,
-      "sha256": "f9d1394ef33755b6f072e20e27ed447f0ba23bb903efdfdde38e7eee3825581a"
+      "sha256": "4085d50b6ab7ced8cde829740db1943ad4adb0d161612becdf991dadfb2104aa"
     },
     {
       "path": "sweepc_closeup.png",
@@ -46,7 +46,7 @@
     {
       "path": "sweepc_coupon.json",
       "bytes": 2060,
-      "sha256": "977ff0c5ab7046ad3a7527337c46c4373de64c43d6f52fb64979b128c5386575"
+      "sha256": "33e107b41e1f337184e92f62bea0ee1c9ed1c0dee9f04368aa43f179caee9545"
     },
     {
       "path": "sweepc_coupon.png",
@@ -56,7 +56,7 @@
     {
       "path": "sweepc_height_map.json",
       "bytes": 1575,
-      "sha256": "4489ae43474f4a788bbccb9cffa56bc46a5e4850cb861f96eea46eee5594c7ac"
+      "sha256": "06917096591abcdc37dd4e204172d62de37f379095baa3fe39c0ffb85730a90a"
     },
     {
       "path": "sweepc_height_map.png",
@@ -66,7 +66,7 @@
     {
       "path": "sweepc_literature.json",
       "bytes": 2602,
-      "sha256": "90afe4cddb417b2c2782f422ac31420b1b9e8029550275c1abdded212c166bbd"
+      "sha256": "89bf97eb2f67adc6b9eb2c5168c07efb5c5aac0253baa8f16479ed181aaeb708"
     },
     {
       "path": "sweepc_literature.png",
@@ -76,7 +76,7 @@
     {
       "path": "sweepc_operating_window.json",
       "bytes": 1638,
-      "sha256": "ebeaf77ad9baa9fc9c16ba39358a09def2f2a46001da48b67bd794320e7231fc"
+      "sha256": "53b7b4c973ef37d3ebe7ac5d0c454dc5420ac3a90b31072b0ba19a5d1d1c1918"
     },
     {
       "path": "sweepc_operating_window.png",
@@ -86,7 +86,7 @@
     {
       "path": "sweepc_preheat.json",
       "bytes": 2019,
-      "sha256": "09c906d48df35b23c3bc9e8dadd3452763ea9053689387dd68f08fcec67f6e89"
+      "sha256": "7dd8ed913b1ecc1e1df21f1804f988fe9c9dbd403d2ba92a3d875c8efa9c1f2e"
     },
     {
       "path": "sweepc_preheat.png",
@@ -96,7 +96,7 @@
     {
       "path": "sweepc_rate_tar.json",
       "bytes": 1291,
-      "sha256": "12e44d08a98e32f5be896019783dcaf582d5f440e6b1f0964a85a2f2926bc8c6"
+      "sha256": "e3c27b6e50129cf4388ea0ff825e075ebfa68a34a140f52a348587acef8d76f2"
     },
     {
       "path": "sweepc_rate_tar.png",
@@ -106,7 +106,7 @@
     {
       "path": "sweepc_species.json",
       "bytes": 1947,
-      "sha256": "82e8a58fd1ff6f0beaf3f407992d6a7bbb6278cfde8b2459ed2f3a9ad94951ca"
+      "sha256": "13e260c54ccbeb0503c6ce4ddbb24b45bd37113a74f5e0c4a5077e40f567acf8"
     },
     {
       "path": "sweepc_species.png",
@@ -116,7 +116,7 @@
     {
       "path": "sweepc_window.json",
       "bytes": 1037,
-      "sha256": "001ad05ca1b98331f35a1a1b5636f89d19488533c87b7c0be0e9321e09fa873a"
+      "sha256": "8274ae5cbf516c0ce52b319d79920fd2971a5b2cf946103241f345e493803e95"
     },
     {
       "path": "sweepc_window.png",

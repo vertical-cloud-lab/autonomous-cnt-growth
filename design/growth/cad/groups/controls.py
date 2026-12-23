@@ -20,13 +20,16 @@ Layout (agent-proposed; every part from cad/library, numbers in each part.yaml):
   part the assembly replay pushes through the cutout; check() keeps its depth clear. Row A's contactors, 132.9 mm
   deep with their front contact block, leave 64 mm there.
   TDK-Lambda Z20-10-U (stage heater supply) and the LabJack T7 sit on the right shelf plate, clear of the
-  pump and of the shelf screws; the T7 is screwed down through its end slots (M4, tapped shelf). The Z+ stands
+  pump and of the shelf screws. The T7 hangs on two M4 x 14 button heads standing in the tapped shelf: it is
+  lowered over them, heads up through its floor keyholes, and slid 7.6 mm until the shanks sit in the keyholes'
+  narrow lobes (daq_keyhole(); the heads ride 0.4 mm over the keyhole bosses inside the case). The Z+ stands
   89.5 mm tall on its rubber legs, 388 mm deep overall (12 mm knobs, 350 mm case, 26 mm busbars), and keeps the
   maker's 55 mm clear behind its rear panel (check() below).
 """
 from __future__ import annotations
 
 import importlib.util
+import math
 import sys
 from pathlib import Path
 
@@ -49,9 +52,14 @@ N_TB, N_GND = 16, 2          # terminals: 24 V and 0 V distribution, heater and 
 E5CC_X = (-45.0, 45.0)       # limit controllers across the door, x from the enclosure center
 E5CC_Z = -115.0              # in front of row C
 SUPPLY = (-95.0, -270.0)     # Z20-10-U: center x, front-panel y on the right shelf plate
-DAQ = (94.0, -231.0)         # LabJack T7: center x, center y on the right shelf plate
-DAQ_SCREW = 10.0             # M4 x 10 button head through the T7's slot into the tapped shelf (agent-proposed)
-M4_HEAD = (7.6, 2.2)         # ISO 7380 M4 head (McMaster 92095A190 page, 2026-12-10: 7.6 x 2.2 mm, 2.5 mm hex)
+DAQ = (94.0, -231.0)         # LabJack T7: center x, center y on the right shelf plate, seated (after its slide)
+DAQ_SCREW = 14.0             # M4 x 14 button head standing in the tapped shelf; the T7's keyholes hang on its head
+M4_HEAD = (7.6, 2.2)         # ISO 7380 M4 head (McMaster 92095A193 page, 2026-12-23: 7.6 x 2.2 mm, 2.5 mm hex)
+DAQ_HEAD_GAP = 0.4           # head underside above the T7's keyhole bosses, so the T7 slides under the heads
+                             #   (agent-proposed; with 14 mm screws it leaves 5.5 mm of thread in the 6.35 mm shelf)
+DAQ_HEAD_ROOM = 3.0          # room for the head inside the case above the bosses: 0.4 + 2.2 + 0.4 mm (agent-proposed;
+                             #   the T7 reconstruction is an envelope, solid there; measure a real T7 before the build)
+DAQ_LOBE = 1                 # the lobe the screws end in: +1 is the T7's (+X, -Z) lobe, so the T7 slides -X and -Y
 
 _CACHE: dict = {}
 
@@ -119,11 +127,41 @@ def keepout(p):
     return (xc - 152.4, xc + 152.4, y_door, y_back)
 
 
+def daq_keyhole(p=None) -> dict:
+    """The T7's keyhole mount in world terms. The screws stand in the shelf with their heads' undersides ``head_z``
+    above its top. The T7 is lowered with its keyhole reliefs (8.6 mm) over the heads (7.6 mm), then slides
+    ``slide_mm`` along ``slide`` until the screws sit in the keyholes' narrow lobes (4.3 mm), under the bosses.
+    ``lobe`` is where a screw ends up from its keyhole's center (x, y)."""
+    t7 = _lib("labjack/T7")
+    lx, lz = DAQ_LOBE * t7.LOBE[0], -DAQ_LOBE * t7.LOBE[1]     # the lobe from the keyhole center, T7 frame (x, z)
+    lobe = (lx, -lz)                                           # world (x, y): the T7's z is world -y
+    mm = math.hypot(*lobe)
+    return dict(lobe=lobe, slide=(-lobe[0] / mm, -lobe[1] / mm, 0.0), slide_mm=mm,
+                head_z=(t7.Y_FLOOR - t7.Y0) + DAQ_HEAD_GAP, thread_mm=DAQ_SCREW - (t7.Y_FLOOR - t7.Y0) - DAQ_HEAD_GAP)
+
+
 def shelf_holes(p):
-    """(x, y, d): two M4 holes tapped through the shelf for the T7's end slots (drawn at the 4.0 major diameter)."""
+    """(x, y, d): two M4 holes tapped through the shelf under the seated T7's keyhole lobes, where its screws stand
+    (drawn at the 4.0 major diameter)."""
     dx, dy = DAQ
     s = _lib("labjack/T7").DATUMS["mount_slots"]["points"]
-    return [(dx + pt[0], dy, 4.0) for pt in s]
+    lo = daq_keyhole(p)["lobe"]
+    return [(dx + pt[0] + lo[0], dy - pt[2] + lo[1], 4.0) for pt in s]
+
+
+def _daq_head_room(t7):
+    """What the T7 reconstruction (an envelope, solid above the keyhole bosses) leaves out: the room inside the case
+    that each screw head passes into through the keyhole relief and slides along to either lobe, as wide as the
+    relief, from the bosses' top up DAQ_HEAD_ROOM. T7 frame."""
+    y0, r = t7.Y_FLOOR - 0.05, t7.SLOT_R
+    room = None
+    for xc in (-t7.SLOT_X, t7.SLOT_X):
+        for s in (-1, 1):
+            lx, lz = s * t7.LOBE[0], -s * t7.LOBE[1]
+            w = (cq.Workplane("XZ", origin=(0, y0, 0)).center(xc + lx / 2, lz / 2)
+                 .slot2D(math.hypot(lx, lz) + 2 * r, 2 * r, math.degrees(math.atan2(lz, lx))).extrude(-(DAQ_HEAD_ROOM + 0.05)))
+            room = w if room is None else room.union(w)
+    return room
 
 
 def build(p, P: dict, part) -> dict:
@@ -259,12 +297,13 @@ def _build(p, P: dict) -> dict:
     t7 = _lib("labjack/T7")
     dx, dy = DAQ
     # T7 frame: X along, Y up from the base (base y = -17.34), Z across -> world: x, z, -y... keep its axes: X->X, Y->Z, Z->-Y
-    daq = _moved(t7.drawing().val(), (1, 0, 0), (0, 0, 1), (0, -1, 0), (dx, dy, zs - t7.Y0))
+    daq = _moved(t7.drawing().cut(_daq_head_room(t7)).val(), (1, 0, 0), (0, 0, 1), (0, -1, 0), (dx, dy, zs - t7.Y0))
     out["daq"] = daq
     sc = []
+    hz = zs + daq_keyhole(p)["head_z"]
     for x, y, _ in shelf_holes(p):
-        head = cq.Solid.makeCylinder(M4_HEAD[0] / 2, M4_HEAD[1], cq.Vector(x, y, zs + t7.TAB_T))
-        shank = cq.Solid.makeCylinder(2.0, DAQ_SCREW, cq.Vector(x, y, zs + t7.TAB_T - DAQ_SCREW))
+        head = cq.Solid.makeCylinder(M4_HEAD[0] / 2, M4_HEAD[1], cq.Vector(x, y, hz))
+        shank = cq.Solid.makeCylinder(2.0, DAQ_SCREW, cq.Vector(x, y, hz - DAQ_SCREW))
         sc.append(head.fuse(shank).clean())
     out["daq_screws"] = cq.Compound.makeCompound(sc)
     return out
@@ -313,4 +352,13 @@ def check(p, parts: dict) -> list[tuple[str, bool, str]]:
                 hit.append(f"{n} ({v:.0f} mm3)")
         rows.append((f"heater supply Z20-10-U {what} clear ({z.REAR_KEEPOUT if what == 'rear keep-out' else z.KNOB_PROUD:g} mm"
                      f" x {z.W:g} wide x {z.H_TOTAL:g} tall)", not hit, "clear" if not hit else "; ".join(hit)))
+    # the T7's keyhole screws: the head passes the relief, the shank the lobe, and the thread stays in the shelf
+    t7, kh, shelf_t = _lib("labjack/T7"), daq_keyhole(p), _frame().FP.plate_t_shelf
+    thread, boss = kh["thread_mm"], t7.Y_FLOOR - t7.Y0
+    fits = M4_HEAD[0] < 2 * t7.SLOT_R and 4.0 < t7.SLOT_D and kh["head_z"] + M4_HEAD[1] <= boss + DAQ_HEAD_ROOM
+    rows.append((f"LabJack T7 keyhole screws M4 x {DAQ_SCREW:g}: head {M4_HEAD[0]:g} mm through the {2 * t7.SLOT_R:.2f} mm "
+                 f"relief, shank in the {t7.SLOT_D:.2f} mm lobe, head {DAQ_HEAD_GAP:g} mm over the bosses, at least 5.0 mm "
+                 f"of thread (1.25 d, agent-proposed) and no tip below the {shelf_t:g} mm shelf",
+                 fits and 5.0 <= thread <= shelf_t,
+                 f"{thread:.2f} mm of thread (an M4 x 10 would leave {thread - 4.0:.2f} mm); slide {kh['slide_mm']:.2f} mm"))
     return rows

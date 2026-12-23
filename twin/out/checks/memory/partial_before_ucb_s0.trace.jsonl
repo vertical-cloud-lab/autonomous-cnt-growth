@@ -1,0 +1,17 @@
+{"kind": "decision", "t": 0.24, "cpu": 2.01, "day": 93.019, "fits": 0, "decisions": 5, "rss_mb": 393.8, "n_results": 0}
+{"kind": "decision", "t": 0.28, "cpu": 2.04, "day": 93.688, "fits": 0, "decisions": 10, "rss_mb": 393.9, "n_results": 0}
+{"kind": "decision", "t": 0.32, "cpu": 2.06, "day": 94.239, "fits": 0, "decisions": 15, "rss_mb": 393.9, "n_results": 0}
+{"kind": "decision", "t": 0.34, "cpu": 2.08, "day": 94.934, "fits": 0, "decisions": 20, "rss_mb": 394.0, "n_results": 0}
+{"kind": "decision", "t": 0.36, "cpu": 2.1, "day": 95.354, "fits": 0, "decisions": 25, "rss_mb": 394.1, "n_results": 0}
+{"kind": "decision", "t": 0.38, "cpu": 2.12, "day": 95.832, "fits": 0, "decisions": 30, "rss_mb": 394.1, "n_results": 0}
+{"kind": "decision", "t": 0.4, "cpu": 2.14, "day": 96.322, "fits": 0, "decisions": 35, "rss_mb": 394.2, "n_results": 0}
+{"kind": "decision", "t": 0.43, "cpu": 2.17, "day": 98.885, "fits": 0, "decisions": 40, "rss_mb": 394.2, "n_results": 1}
+{"kind": "decision", "t": 0.45, "cpu": 2.2, "day": 99.354, "fits": 0, "decisions": 45, "rss_mb": 394.3, "n_results": 2}
+{"kind": "decision", "t": 0.48, "cpu": 2.22, "day": 99.824, "fits": 0, "decisions": 50, "rss_mb": 394.4, "n_results": 2}
+{"kind": "decision", "t": 0.5, "cpu": 2.24, "day": 100.305, "fits": 0, "decisions": 55, "rss_mb": 394.4, "n_results": 2}
+{"kind": "decision", "t": 0.52, "cpu": 2.26, "day": 100.841, "fits": 0, "decisions": 60, "rss_mb": 394.5, "n_results": 2}
+{"kind": "decision", "t": 0.54, "cpu": 2.29, "day": 101.327, "fits": 0, "decisions": 65, "rss_mb": 394.5, "n_results": 2}
+{"kind": "fit", "t": 1.32, "cpu": 3.06, "day": 101.468, "fits": 1, "decisions": 67, "rss_mb": 452.3, "n": 72, "refit": true}
+{"kind": "decision", "t": 546.74, "cpu": 354.18, "day": 101.619, "fits": 1, "decisions": 70, "rss_mb": 666.6, "n_results": 16}
+{"kind": "fit", "t": 552.58, "cpu": 358.02, "day": 101.762, "fits": 2, "decisions": 72, "rss_mb": 666.8, "n": 279, "refit": true}
+{"kind": "fit", "t": 1445.66, "cpu": 1004.22, "day": 101.819, "fits": 3, "decisions": 73, "rss_mb": 804.3, "n": 318, "refit": false}
