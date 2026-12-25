@@ -21,7 +21,8 @@ instrument. The command and the commit of each are in [`MANIFEST.json`](MANIFEST
 | [`prelim_truth2_140_dots.png`](prelim_truth2_140_dots.png) | Simulation | figure: every arm at 140 runs on child 2's truth |
 | [`prelim_truth2_140_curves.png`](prelim_truth2_140_curves.png) | Simulation | figure: the arms against runs on child 2's truth |
 | [`prelim_truth2_140_tradeoff.png`](prelim_truth2_140_tradeoff.png) | Simulation | figure: true height of the recommendation against held-out model error on child 2's truth |
-| [`env-freeze.txt`](env-freeze.txt) | Simulation | the Python environment of the figure run (pip freeze) |
+| [`env-freeze.txt`](env-freeze.txt) | Simulation | the Python environment of the figure run (pip freeze); the virtual-lab rows |
+| [`env-freeze-truth2.txt`](env-freeze-truth2.txt) | Simulation | the Python environment of the child 2 truth rows redone on 2026-12-25 (pip freeze) |
 
 **How the rows were made.** The grid ran at commit `b8e8374` (the `COMMIT` of the run) with
 `python twin/policy_loop.py --arms random,sobol,grid,heuristic,tiered,tiered_mis,conventional,cost_aware,qnipv,qlognei,ucb,pigp_qlognei,hybrid_ucb,nipv_then_lognei,mf_qnipv,sparse_ei,sparse_qnipv --seeds 0-11 --runs 140 --batch 7 --lab virtual --workers 4`,
@@ -33,7 +34,8 @@ in `MANIFEST.json`.
 **How the child 2 rows were made (redone 2026-12-25, issue 72).** With both BO fixes (pending runs cleared by request
 id; every acquisition optimized over the continuous recipe space, `twin/acqopt.py`), by
 `OMP_NUM_THREADS=1 PYTHONHASHSEED=0 python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 twin/out/checks/acqopt/grid_truth2 qnipv,qnipv~old,random,sobol,conventional,qlognei,qlognei~old ucb,ucb~old,nipv_then_lognei,nipv_then_lognei~old`
-on a GitHub-hosted runner (AMD EPYC 7763, 4 vCPUs, Python 3.14.4, the versions in `env-freeze.txt` and each row),
+on a GitHub-hosted runner (AMD EPYC 7763, 4 vCPUs, Python 3.14.4; the versions in `env-freeze-truth2.txt` and each
+row; `env-freeze.txt` is the virtual-lab rows' environment),
 between 08:53 and 12:15 UTC. The workers loaded the code of commit `cdc6116` (code tree unchanged through this
 commit) and kept it; each row records the commit current when it finished, and `dirty: true` because other rows'
 files were not yet committed. The untagged campaigns (random, Sobol, conventional, qNIPV, qLogNEI, UCB,
