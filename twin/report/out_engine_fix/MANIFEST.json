@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T18:15:31Z",
-  "git_commit": "5f910b17330c0f368a79d7f0075d34b641e2ebb0",
+  "generated_utc": "2026-12-25T19:12:29Z",
+  "git_commit": "c8660ed6a10515023bbb6d6c3b6989100d2f768c",
   "git_dirty": false,
   "sources": [
     "twin/report/search_fix.py",
@@ -10,9 +10,14 @@
     "twin/acqopt.py",
     "twin/econ.py",
     "simulation/campaign/engine.py",
-    "simulation/campaign/virtual_lab.py"
+    "simulation/campaign/virtual_lab.py",
+    "twin/bench.py",
+    "twin/out/bench/runs/initial.jsonl",
+    "twin/out/bench/runs/engine_opt_1y.slice-runner-ei-s0.jsonl",
+    "twin/out/bench/runs/engine_opt_1y.slice-runner-ei-s1.jsonl",
+    "twin/out/bench/runs/engine_opt_1y.slice-runner-ei-s3.jsonl"
   ],
-  "command": "export CAMPAIGN_DECISION_LOG=/tmp/declogs OMP_NUM_THREADS=1; for s in 0..15: python twin/report/standin.py --arms auto --seeds $s --years 1 --workers 1 --out twin/report/out_engine_fix/rows --anim-seeds 1; the same with --arms auto~list --years 2, --arms conv_bo --years 2, --arms conv_bo~list --years 5 and --arms auto_random --years 10 (each --anim-seeds ''); then python twin/report/search_fix.py (rows made on a 4-vCPU AMD EPYC 7763 GitHub runner, Python 3.14.4, with the code of 5f2899c: simulation/campaign, twin/acqopt.py and twin/report/standin.py are unchanged since; costs use child 3's econ with capital from bom/bom.csv at this commit; videos.md and README.md written by hand from summary.json)",
+  "command": "export CAMPAIGN_DECISION_LOG=/tmp/declogs OMP_NUM_THREADS=1; for s in 0..15: python twin/report/standin.py --arms auto --seeds $s --years 1 --workers 1 --out twin/report/out_engine_fix/rows --anim-seeds 1; the same with --arms auto~list --years 2, --arms conv_bo --years 2, --arms conv_bo~list --years 5 and --arms auto_random --years 10 (each --anim-seeds ''); then python twin/report/search_fix.py (rows made on a 4-vCPU AMD EPYC 7763 GitHub runner, Python 3.14.4, with the code of 5f2899c: simulation/campaign, twin/acqopt.py and twin/report/standin.py are unchanged since; costs use child 3's econ with capital from bom/bom.csv at this commit; videos.md and README.md written by hand from summary.json; the c70 log-EI rows search_fix.py reads, made on the same runner two at a time: export CAMPAIGN_DECISION_LOG=/tmp/declogs (seeds past 1: /tmp/declogs_extra) OMP_NUM_THREADS=1; for s in 0, 1, 3: python -m twin.bench ids c70_ei~opt_s${s}_1y --workers 1 --slice runner-ei-s$s, against child 5's old rows in twin/out/bench/runs/initial.jsonl)",
   "python": "3.14.4",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -445,18 +450,18 @@
     },
     {
       "path": "summary.json",
-      "bytes": 51132,
-      "sha256": "66adc96423e88d804616ddf80ed1978ce41afe3963b507002f6860f6a68d1352"
+      "bytes": 51397,
+      "sha256": "e21f903f34819a43f397f26bd6ff9784f90d916acaef6519ab58f0b15d8594db"
     },
     {
       "path": "tables.md",
-      "bytes": 15638,
-      "sha256": "2ec7df1d9eafb2d98a4ba11245fe31ede01ff9730d69d49700acbe5f2fae53e1"
+      "bytes": 15871,
+      "sha256": "c1ac24d1a2b4719b3ad4b05ab21d7e8a3e43be84d1f93be92daac20c091a646e"
     },
     {
       "path": "videos.md",
-      "bytes": 5365,
-      "sha256": "dace8b290376520583d063ceccee76b8d42ee4e99e548fb7c7de9c79c3c59186"
+      "bytes": 5440,
+      "sha256": "9b3b5510d0e719d9b833248107afd953ba88157079e741f9d9ba9fdfbe915ffb"
     }
   ]
 }
