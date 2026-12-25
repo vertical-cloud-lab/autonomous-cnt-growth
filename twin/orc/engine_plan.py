@@ -49,6 +49,11 @@ SWITCH_RUNS_CELL = 1950           # the cell's runs at the qNIPV -> EI switch (d
 LARGE_LIST = 1.1                  # a qNIPV pick from 1,024 candidates against the measured 512 (the list's scores)
 
 
+
+def _and(xs):
+    """'a', 'a and b', 'a, b and c'."""
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
 def schedule_picks(n_runs: float, switch_runs: float | None = None) -> dict:
     """Picks a row makes by its runs (simulation/campaign/engine.py ``schedule``), split at ``switch_runs`` (qNIPV
     before, EI after; None: one kind), by batch size."""
@@ -262,8 +267,8 @@ def markdown(name: str, sp: dict, cp: dict) -> str:
     cal = cp["est"].get("calibration") or {}
     if cal.get("rows"):
         L += ["", "Those rows also calibrate the c70 estimates: they took " +
-                  " and ".join(f"{x['measured_s']:,.0f} s" for x in cal["rows"]) + " on the runner against " +
-                  " and ".join(f"{x['estimated_s']:,.0f} s" for x in cal["rows"]) + " estimated from the stand-ins' "
+                  _and([f"{x['measured_s']:,.0f} s" for x in cal["rows"]]) + " on the runner against " +
+                  _and([f"{x['estimated_s']:,.0f} s" for x in cal["rows"]]) + " estimated from the stand-ins' "
                   f"picks (log EI from day 0 makes dearer picks, and every decision is logged), so every c70 row is "
                   f"costed at {cal['scale']:.2f} times its pick-based estimate. That scale was measured on log EI "
                   "only; the other arms may differ."]
