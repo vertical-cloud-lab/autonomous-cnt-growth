@@ -14,7 +14,8 @@ height of its recommendation). Every call the facility makes to the policy is lo
 results, decided or served from the plan, CPU seconds, the pending set the policy conditioned on, the facility's
 open requests). With TWIN_DECISION_LOG_BASE set, each mode's searched decisions are logged under BASE/<mode>
 (twin/acqopt.py ``DecisionLog``). Writes OUTDIR/<run id>.row.json, .calls.jsonl and one line in OUTDIR/summary.jsonl; skips a job whose
-row is already there. One process runs its jobs in order, so a later analysis can pair rows by seed.
+row is already there, or that another process has claimed (``<run id>.claim``, removed when the row is
+written). Each process runs its jobs in order; the analysis pairs rows by seed.
 """
 import json
 import os
@@ -119,6 +120,13 @@ for arm, seed in JOBS:
     if out.exists():
         print(f"{time.strftime('%H:%M:%S')} skip {rid}", flush=True)
         continue
+    try:                                               # one process a job when several share a job list
+        fd = os.open(OUTDIR / f"{rid}.claim", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, f"{os.getpid()}\n".encode())
+        os.close(fd)
+    except FileExistsError:
+        print(f"{time.strftime('%H:%M:%S')} claimed elsewhere {rid}", flush=True)
+        continue
     mode = arm.split("~", 1)[1].split("-w")[0] if "~" in arm else "both"
     if os.environ.get("TWIN_DECISION_LOG_BASE"):      # one log folder per mode: the policy's log tag has no mode tag
         os.environ["TWIN_DECISION_LOG"] = str(Path(os.environ["TWIN_DECISION_LOG_BASE"]) / mode)
@@ -148,5 +156,6 @@ for arm, seed in JOBS:
     tmp.replace(out)
     with open(OUTDIR / "summary.jsonl", "a") as fh:
         fh.write(json.dumps(line) + "\n")
+    (OUTDIR / f"{rid}.claim").unlink(missing_ok=True)
     print(f"{time.strftime('%H:%M:%S')} done {rid} cpu {cpu:.0f}s pending_mean {line['pending_mean']} "
           f"rmse {q.get('rmse_logH')} rec {q.get('rec_frac')}", flush=True)
