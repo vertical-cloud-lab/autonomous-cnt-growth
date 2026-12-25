@@ -53,7 +53,28 @@ scipy's L-BFGS-B driven the way BoTorch's `gen_candidates_scipy` drives it, the 
 (qLogNEI, qUCB) or this repo's (qNIPV, the sparse scores), and the genetic algorithm is scipy's
 `differential_evolution`. A run's three stripes come from one design and the film is pinned per lot. That maps onto
 `optimize_acqf_mixed` with one `fixed_features` entry per lot and an input transform for the stripes. Switching to
-it, and checking that it reaches the same values on the same models, is listed as follow-up work in the report.
+it is follow-up work; whether it would find better picks was checked first.
+
+**Against BoTorch's `optimize_acqf`** ([`botorch_check.py`](botorch_check.py),
+[`data/botorch_check_truth2.jsonl`](data/botorch_check_truth2.jsonl), summary in
+[`botorch_check_summary.json`](botorch_check_summary.json)): child 2's truth, seed 0, 140 runs, every third decision
+(6 decisions, 42 picks an arm). Each pick's acquisition, with the same earlier picks and pending runs, was handed to
+`optimize_acqf` (q = 1, 8 restarts from 768 raw samples, its default L-BFGS-B, the same bounds), and the campaign
+went on with the twin's pick. Neither optimizer is better. Counting a pick as the same when the two values are within
+1 % of BoTorch's gain over the best raw start:
+
+| Arm | Same | The twin's search higher | BoTorch's higher | Worst shortfall, share of BoTorch's gain | CPU a pick, twin → BoTorch (median) |
+|---|---|---|---|---|---|
+| qNIPV | 19 of 42 | 10 | 13 | 32 % | 0.51 s → 0.86 s |
+| UCB | 17 of 42 | 14 | 11 | 90 % | 0.83 s → 2.23 s |
+| qLogNEI | 30 of 42 | 6 | 6 | 40 % | 1.21 s → 2.40 s |
+
+Both are multi-start local searches. In 29 to 60 % of the picks they stop at different local optima, each the higher
+one equally often (30 picks each over the three arms); the median difference is zero. UCB's shortfall of 90 % is of
+a small gain: UCB's acquisition moves by about 1 % from the raw starts (the grid's median gain is ×1.014). BoTorch's restarts
+cost 1.7 to 2.7 times the CPU.
+Taking the better of the two would buy a little more acquisition value for about three times the search cost; it
+was not done.
 
 **On the same fitted model** ([`search_check.py`](search_check.py): child 2's truth, decision 10, 207 stripes,
 seeds 0 and 1; [`summary.md`](summary.md)): the search beat the old list's best in every check, for every arm.
@@ -75,7 +96,18 @@ seeds 0 and 1; [`summary.md`](summary.md)): the search beat the old list's best 
 **Over every logged decision of the grid** ([`declog_summary.py`](declog_summary.py),
 [`declog_summary_truth2.json`](declog_summary_truth2.json)): every pick of every decision the 12-seed truth2 grid
 made with the new search scored above the old list's best on the same model, with the same earlier picks and
-pending runs. The counts and median gains are in that file and in the report on issue 72.
+pending runs: 1,596 of 1,596 picks in each arm (228 decisions, 12 campaigns), none tied or below.
+
+| Arm | Gain over the list's best (median; quartiles) | Picks the polish improved | Starts ending at the best value (median) | Picks with a nonzero optimizer status | CPU a pick (median) |
+|---|---|---|---|---|---|
+| qNIPV | ×1.44 (1.30 to 1.61) | 6.5 % | 1 of 8 | 0 | 0.37 s |
+| UCB | ×1.014 (1.009 to 1.024) | 92 % | 1 of 8 | 16 | 0.97 s |
+| qLogNEI | +1.18 in log EI (0.77 to 1.79) | 99.7 % | 2 of 8 | 4 | 1.49 s |
+| qNIPV, then qLogNEI | +1.36 in log EI (1.11 to 1.90) | 74 % | 2 of 8 | 0 | 1.29 s |
+
+The gain is a ratio of acquisition values for qNIPV and UCB and a difference of log EI for the qLogNEI arms (EI
+three times higher is +1.1). A nonzero status means L-BFGS-B stopped before its convergence test (an iteration
+limit or a failed line search) in 16 and 4 of 1,596 picks; those picks are still the best point found. The decision logs these come from are described under step 6.
 
 **Converged.** With the first pick at 1, 2, 4, 8, 16 and 32 starts (80 iterations), 16 of the 17 checks reach within
 1 % of the best value found by 8 starts, the default. The exception is qLogNEI seed 1, where 16 starts found a
@@ -94,6 +126,11 @@ In the grid, typically 2 of the 8 starts end at the best value, so the starts ma
 | 400 | 69 | 242 | 1.14 GB |
 | 800 | | 251 | 1.15 GB |
 
+UCB with both fixes, measured in this run on an AMD EPYC 7763 runner ([`data/cost_ucb_both.json`](data/cost_ucb_both.json)):
+100 results, 99.7 CPU-s (fit 36.7, search 62.9), 0.78 GB; 200 results, 176.8 CPU-s (fit 36.3, search 139.6), 0.86 GB.
+UCB's search costs more than qNIPV's because its 16 picks each run a polished search (92 % of picks improved by the
+polish, against 6.5 % for qNIPV).
+
 About 37 CPU-s of each is the GP fit, which a decision does only when the hyperparameters are refitted (27 % of
 decisions in the facility probe). The search grows with the GP's conditioning set until it reaches its cap of
 4,000 readings at about 414 results, then stays level. UCB's costs are in [`pace_both.json`](pace_both.json) and the
@@ -105,12 +142,58 @@ report on issue 72.
 next decision, so there is never a pending run to clear. On the stub lab, 42 runs, seed 0
 ([`variants.py`](variants.py), [`data/variants_stub.json`](data/variants_stub.json)), `~old` and `~list` give
 identical rows, and so do `~recipe` and both fixes, for all 11 BO arms. In the loop, "each fix alone" therefore
-reduces to the old list against the new search; the pending fix acts only in the facility, whose rows are in the
-ORC plan (`fix_modes_1y`, `fix_modes_120d`).
+reduces to the old list against the new search; the pending fix acts only in the facility.
 
-**The paired 12-seed comparison** on child 2's truth is in [`effect_truth2.md`](effect_truth2.md)
-([`effect.py`](effect.py)): old against new on the same seeds for qNIPV, qLogNEI, UCB and qNIPV-then-qLogNEI, with
-bootstrap intervals and how often the ranking and the recommended arm change.
+**The search fix, in the loop: no ranking or recommended arm changes.** The paired 12-seed comparison on child 2's
+truth (140 runs; [`effect_truth2.md`](effect_truth2.md), [`effect.py`](effect.py), the rows in
+[`grid_truth2/`](grid_truth2/)) reran the old code on the same seeds on this runner, so the pairs differ only by the
+fix:
+
+![effect of the search fix](effect_truth2.png)
+
+| Arm | Height, % of the tallest: old → new (median) | Mean change [95 % interval] | Seeds better | Model error: old → new | Mean change [95 % interval] | Seeds better |
+|---|---|---|---|---|---|---|
+| qNIPV, then qLogNEI | 71 → 77 | +6.0 [−2.3, 15.1] | 8 of 12 | 0.90 → 0.94 | +0.04 [−0.04, 0.12] | 5 of 12 |
+| qLogNEI | 75 → 80 | +3.1 [−4.6, 10.7] | 8 of 12 | 1.37 → 1.43 | +0.09 [−0.09, 0.26] | 6 of 12 |
+| UCB | 68 → 72 | +3.6 [−3.1, 9.2] | 9 of 12 | 0.95 → 1.03 | +0.10 [0.04, 0.17] | 2 of 12 |
+| qNIPV | 18 → 15 | −4.1 [−9.3, 1.3] | 4 of 12 | 0.68 → 0.68 | −0.02 [−0.05, 0.01] | 7 of 12 |
+
+Random search (15 %, model error 0.68), the Sobol design (16 %, 0.69) and the conventional lab (29 %, 1.88) are the
+same rows in both. In 4,000 resamples of the seeds, qLogNEI leads on height in 72 % (66 % with the old code) and
+qNIPV-then-qLogNEI comes closest to both goals in 76 % (71 %). Kendall's tau between the old and new orders is 0.81
+by height and 1.00 by model error; the only move is qNIPV dropping below the Sobol design and random search on
+height, which it was never optimizing. UCB's model error is the one change whose interval excludes zero. A likely
+reason, not tested here, is that optimized UCB picks sit nearer the model's maximum and teach it less elsewhere.
+
+**The pending fix, in the facility** ([`facility_modes.py`](facility_modes.py), [`facility_effect.py`](facility_effect.py),
+[`facility_effect.md`](facility_effect.md), the rows and every decision's pending count in
+[`facility_modes/`](facility_modes/)). Child 1's facility through the bench's `twin` engine, exact-GP qNIPV with the
+daily plan (16 runs, 24 h window), from day 0 to each seed's ready day plus 20 operating days (about 280 forests
+tested). Each mode reruns the same seed, so the pairs differ only by the code path. Rows: the pending fix alone (`~list`) and both faults (`~old`) on 11 paired seeds (0 to 11 but 4); both fixes on 4 seeds (0, 1, 2, 11), as many as fit in this run (a both-fixes row took 1,200 to 2,500 CPU-s here, against 400 to 1,000 with the old list); random search on the same seeds as the reference. Seed 4 is left out in every mode: the facility's argon ran out and no stripe was measured in the window. `~recipe` (the search fix with the old pending matching) did not fit: its pending set grows past 100 runs and the new search conditions on every one; it is in the ORC plan's tier 3.
+
+![pending set by decision](facility_pending.png)
+
+| What the pair isolates | Seeds | Recommendation, % of the max | Model error (RMSE of ln H) | Best recipe tested, % of the max | Forests tested | Runs pending at a decision (mean) |
+|---|---|---|---|---|---|---|
+| The pending fix alone (old list): `~list` − `~old` | 11 | +6.7 [0.5, 13.2]; 7 of 11 | −0.003 [−0.023, 0.021]; 6 of 11 | +3.9 [−1.0, 8.6]; 8 of 11 | 0 [−2, 2] | −127 [−141, −112] |
+| The search fix, with the pending fix: both − `~list` | 4 | −6.5 [−21.7, 5.3]; 2 of 4 | +0.035 [0.000, 0.071]; 1 of 4 | −4.6 [−14.8, 1.8]; 1 of 4 | +7 [2, 16] | +1 [0, 1] |
+| Both fixes: both − `~old` | 4 | +0.5 [−10.4, 11.4]; 2 of 4 | +0.016 [−0.015, 0.047]; 1 of 4 | −1.5 [−8.8, 5.9]; 2 of 4 | +6 [1, 12] | −129 [−158, −95] |
+
+Each cell: the mean change over the paired seeds [bootstrap 95 % interval]; seeds better. Per-mode medians, with
+random search on the same seeds as the reference, are in [`facility_effect.md`](facility_effect.md).
+
+- **The pending fix works as designed.** The pending set each decision conditions on now equals what the facility
+  holds: a median of 2 runs a decision (3 with both fixes), against 131 with the old matching, which never cleared a
+  run that landed with its measured film.
+- **Alone, it helps qNIPV a little over the first 20 operating days.** The model's recommendation rises by 6.7
+  points of the maximum [0.5, 13.2], better in 7 of 11 seeds, and the best recipe tested by 3.9 [−1.0, 8.6]; the
+  model's error does not change. With the old code, qNIPV's recommendation was no better than random search's on
+  the same seeds (medians 23.7 % and 23.8 %); with the pending fix it is 31.5 %.
+- **The search fix shows no clear effect here on 4 seeds**, as in the loop for qNIPV, whose acquisition is the
+  model's variance, not height: recommendation −6.5 [−21.7, 5.3], model error +0.035 [0.000, 0.071]. It tested a
+  few more forests in all 4 seeds (+7 [2, 16] of about 280). Four seeds cannot resolve effects of this size.
+- A year with each fix alone, and the old pending matching with the new search, are ORC rows (tier 3 of
+  [`twin/orc/FIX_PLAN.md`](../../../orc/FIX_PLAN.md)).
 
 ## Full logs (step 6)
 
@@ -124,30 +207,73 @@ file names, sizes and sha256.
 ## ORC re-timing (step 7)
 
 [`pace_both.py`](pace_both.py) re-times a one-year row with both fixes from the facility probe (decisions a day,
-results a day, refit share) and the measured decision costs. qNIPV, daily plan: about 48 m12 hours a row (25 to 71
-over 1.2 to 2.6 decisions a day and ORC's factor of 1.33 to 1.73). That fits in one 72 h job, at a measured peak of
-1.15 GB. The old code needed 69.5 m12 hours and 9.4 GB at day 365. The plan is
-`twin/out/bench/plans/twin-fix-chain.json`, and the brief is [`twin/orc/BRIEF.md`](../../../orc/BRIEF.md).
+results a day, refit share) and the measured decision costs ([`pace_both.json`](pace_both.json)):
+
+- **qNIPV, daily plan:** about 48 m12 hours a row (25 to 71 over 1.2 to 2.6 decisions a day and ORC's factor of
+  1.33 to 1.73), one 72 h job, measured peak 1.15 GB. The old code: 69.5 m12 hours and 9.4 GB at day 365.
+- **UCB, daily plan:** about 279 m12 hours a row (149 to 415), four chained 72 h jobs, measured peak 1.25 GB. Its
+  decisions cost far more than qNIPV's: 1,564 CPU-s at the facility's opening backlog (9 results, 115 open
+  requests; [`data/cost_ucb_both_9_115.json`](data/cost_ucb_both_9_115.json)) and 1,200 CPU-s at 400 results with
+  16 pending, almost all of it the search (16 picks, 92 % of them improved by the polish). The old code: about
+  20,900 m12 hours and 837 GB by day 365, because no landed run ever left its pending set.
+
+The plan, re-cut after merging `main` ([`twin/orc/FIX_PLAN.md`](../../../orc/FIX_PLAN.md),
+`twin/out/bench/plans/twin-fix-chain.json`; not submitted): 133 jobs, 476 rows, about 5,467 m12 core-hours. Tier 1,
+the 24 exact-GP one-year rows (12 qNIPV, 12 UCB): 3,919. Tier 2, what this runner could not redo (child 4's
+virtual-lab grid, the physics-mean GP arm on child 2's truth, child 6's twin year): 126. Tier 3, each fix alone in
+the facility (a year, and the old pending matching with and without the new search to day 120): 1,423. `MEM=8G`
+covers tiers 1 and 2, `MEM=16G` tier 3. Rows checkpoint and resume bit for bit with the new search
+(`twin/tests/test_checkpoint.py`'s slow tests, 3 of 3 passed on 2026-12-25).
 
 ## Reproduce
 
 ```bash
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-python twin/out/checks/acqopt/search_check.py truth2 10 0-1 qnipv,ucb,qlognei,pigp_qlognei,cost_aware,hybrid_ucb,mf_qnipv data/search_check_truth2_k10.jsonl
-python twin/out/checks/acqopt/search_check.py truth2 10 0-1 sparse_qnipv,sparse_ucb,sparse_ei data/search_check_truth2_k10_sparse.jsonl
-TWIN_PIN=portable PYTHONHASHSEED=0 python twin/out/checks/acqopt/decision_cost.py qnipv data/cost_qnipv_both.json 100:0 200:0 400:0 400:16
-python twin/out/checks/acqopt/variants.py stub 42 0 data/variants_stub.json qnipv qlognei ucb nipv_then_lognei pigp_qlognei cost_aware hybrid_ucb mf_qnipv sparse_qnipv sparse_ucb sparse_ei
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TWIN_PIN=portable PYTHONHASHSEED=0
+cd twin/out/checks/acqopt
+# step 3: the search against the list, its convergence and cost (Intel runner, 5450171)
+python search_check.py truth2 10 0-1 qnipv,ucb,qlognei,pigp_qlognei,cost_aware,hybrid_ucb,mf_qnipv data/search_check_truth2_k10.jsonl
+python search_check.py truth2 10 0-1 sparse_qnipv,sparse_ucb,sparse_ei data/search_check_truth2_k10_sparse.jsonl
+python decision_cost.py qnipv data/cost_qnipv_both.json 100:0 200:0 400:0 400:16
+python variants.py stub 42 0 data/variants_stub.json qnipv qlognei ucb nipv_then_lognei pigp_qlognei cost_aware hybrid_ucb mf_qnipv sparse_qnipv sparse_ucb sparse_ei
+# this run (AMD EPYC 7763): UCB's costs and the BoTorch cross-check
+python decision_cost.py ucb data/cost_ucb_both.json 100:0 200:0 400:16
+python decision_cost.py ucb data/cost_ucb_both_9_115.json 9:115
+python botorch_check.py truth2 140 0 qnipv,ucb,qlognei data/botorch_check_truth2.jsonl 3
+python botorch_summary.py data/botorch_check_truth2.jsonl botorch_check_summary.json
+cd -
+# step 4, the loop: 132 campaigns, about 3.4 h on 4 vCPUs
 TWIN_DECISION_LOG=/tmp/declog/grid_truth2 TWIN_DECISION_LOG_MODEL_EVERY=10 \
-  python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 /tmp/grid/truth2 \
+  python twin/out/checks/acqopt/grid.py truth2 140 0-11 4 twin/out/checks/acqopt/grid_truth2 \
   qnipv,qnipv~old,random,sobol,conventional,qlognei,qlognei~old ucb,ucb~old,nipv_then_lognei,nipv_then_lognei~old
-python twin/out/checks/acqopt/effect.py /tmp/grid/truth2 twin/out/checks/acqopt
-python twin/out/checks/acqopt/summarize.py && python twin/out/checks/acqopt/pace_both.py
+git show ade0b72:twin/out/policies/rows_truth2_140.jsonl > /tmp/committed_rows_truth2_140.jsonl
+python twin/out/checks/acqopt/effect.py twin/out/checks/acqopt/grid_truth2 twin/out/checks/acqopt --boot 4000 \
+  --committed /tmp/committed_rows_truth2_140.jsonl \
+  --title "Optimizing the acquisition changes no ranking: the optimizers gain 3 to 6 points, within the seeds' spread"
+python twin/out/checks/acqopt/timing_ratio.py twin/out/checks/acqopt/grid_truth2 twin/out/checks/acqopt/data/loop_timing_ratio.json
+python twin/out/checks/acqopt/declog_summary.py /tmp/declog/grid_truth2 --out twin/out/checks/acqopt/declog_summary_truth2.json
+# step 4, the facility: one process per list of ARM:SEED jobs (each row about 7 to 40 CPU-min); claims stop doubles
+TWIN_DECISION_LOG_BASE=/tmp/declog/facility_modes TWIN_DECISION_LOG_MODEL_EVERY=10 \
+  python twin/out/checks/acqopt/facility_modes.py twin/out/checks/acqopt/facility_modes 20 \
+  proposed+qnipv~list-w24:0 proposed+qnipv~old-w24:0 proposed+qnipv-w24:0 proposed+random:0  # ... seeds 0 to 11
+python twin/out/checks/acqopt/facility_effect.py twin/out/checks/acqopt/facility_modes twin/out/checks/acqopt --boot 4000
+# step 5: child 2's truth table and figures, from the untagged campaigns
+mkdir -p /tmp/truth2_new && for f in twin/out/checks/acqopt/grid_truth2/*.json; do
+  case "$(basename "$f")" in *~*) ;; *) ln -sf "$PWD/$f" /tmp/truth2_new/;; esac; done
+python twin/figures/policies_regret.py /tmp/truth2_new twin/out/policies
+# step 6: the decision logs, packed for a release asset
+python twin/out/checks/acqopt/pack_logs.py /tmp/declog /tmp/logs_out --rows twin/out/checks/acqopt/grid_truth2
+# step 7: re-time and re-cut (nothing is submitted)
+python twin/out/checks/acqopt/pace_both.py && python twin/orc/fix_plan.py
 ```
 
-**Provenance.** This runner: INTEL(R) XEON(R) PLATINUM 8573C (4 vCPUs), Python 3.14.4, torch 2.15.0+cpu, BoTorch
-0.18.1, GPyTorch 1.15.2, SciPy 1.18.1, NumPy 2.5.5. The grid's workers loaded the code of `5450171` (the search and
-the pending fix; the later commits change only checks, tests and the bench) at 07:26 UTC and kept it. Rows record
-the commit current when they finished and `dirty: true` while files under `twin/` were uncommitted; no file the rows
-import changed between `5450171` and this branch's head. Rows reproduce only on the same CPU model
-(`twin/out/checks/cross_cpu/`), so every old-against-new pair here was made on this runner, not taken from the
-committed rows made on AMD.
+**Provenance.** Steps 2 and 3's checks (`search_check`, qNIPV's `decision_cost`, `variants`) ran on 2026-12-25
+before 08:45 UTC on a runner with an INTEL(R) XEON(R) PLATINUM 8573C, with the search of `5450171`. Everything
+from step 4 on ran later that day on a runner with an AMD EPYC 7763 (4 vCPUs), Python 3.14.4, torch 2.15.0+cpu,
+BoTorch 0.18.1, GPyTorch 1.15.2, SciPy 1.18.1, NumPy 2.5.5. The grid's workers loaded the code of `cdc6116` at
+08:53 UTC and kept it until 12:15. The facility rows ran between 08:55 and 13:50; each records the commit current
+when it started and `dirty: true` while files under `twin/` were uncommitted. Up to the merge of `main` at 13:01
+every commit had `cdc6116`'s code tree; the merge added only a comment to `simulation/campaign/engine.py`, so a row
+started after it records a code tree that differs from the code it ran by that comment. Every old-against-new
+pair here was made on this one runner. The committed rows made with Python 3.12.16 differ seed by seed from this
+runner's reruns of the same old code (8 to 14 points of height; [`effect_truth2.md`](effect_truth2.md), platform
+check), so no pair mixes the two.

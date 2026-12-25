@@ -1,6 +1,6 @@
 # Sizing the CNT twin's grids
 
-> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind these sizes had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../PROVISIONAL.md).
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind these sizes had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../PROVISIONAL.md). The rows with both fixes are re-timed in [`twin/orc/FIX_PLAN.md`](../../orc/FIX_PLAN.md).
 
 Made by `python -m twin.bench size` from the committed rows (`twin/out/bench/runs/`) and the decision costs (`twin/out/bench/decision_cost*.json`); the model is in `twin/sizing.py` (`twin_estimate`). Everything is simulated. Hours are CPU core-hours (one thread a row); ORC hours are the runner's times 1.73, ORC's factor measured on AMD EPYC 7763 64-Core Processor nodes (`twin/out/bench/orc_factor.json`); rows made on ORC count at the seconds they took there. No grid needs a GPU.
 

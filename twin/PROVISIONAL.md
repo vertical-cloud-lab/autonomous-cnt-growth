@@ -26,13 +26,14 @@ but tables that rank them against BO arms are not.
 |---|---|---|
 | [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | **child 2's truth: redone** with both fixes (7 of 8 arms, 12 seeds, 2026-12-25; the physics-mean GP arm is in the ORC plan); the virtual lab's table and figures: provisional |
 | [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional |
-| [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional |
-| [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional |
+| [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional; the rows with both fixes are re-timed in [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) (2026-12-25), this page is not rewritten |
+| [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional; the plan for the fixed code is [`twin/orc/FIX_PLAN.md`](orc/FIX_PLAN.md) |
 | [`twin/out/checks/pace/README.md`](out/checks/pace/README.md) | measures the old code by design | stays as the "before" record |
 | [`design/growth/options/twin-ops-cost.md`](../design/growth/options/twin-ops-cost.md) | quotes child 6's twin year (56 % of hours growing) and "qNIPV then EI" | provisional |
-| [`outreach/twin/orc-long-qos-request-2026-12-23.md`](../outreach/twin/orc-long-qos-request-2026-12-23.md) (a draft, never sent) | UCB rows of 167 to 834 h, which come from fault 1 | hold; premise changed |
+| [`outreach/twin/orc-long-qos-request-2026-12-23.md`](../outreach/twin/orc-long-qos-request-2026-12-23.md) (a draft, never sent) | UCB rows of 167 to 834 h, which come from fault 1 | hold; premise changed: with both fixes a UCB year is about 279 m12 hours in 4 chained 72 h jobs (`FIX_PLAN.md`), so the plan needs no long QOS |
 | `twin/orc/session-2026-12-14.md`, `-18.md`, `-23.md` | BO rows run or sized on the old code | a note at the top (PR 106); otherwise not edited |
 | the work log, the slice status pages | records of what ran | historical; not edited |
+| `twin/policies.py`, `simulation/campaign/engine.py` (warning comments from PR 106) | the code itself | `policies.py`'s removed: this branch's fix replaces that code; `engine.py`'s kept: its arms are not fixed here |
 
 ## Figures
 
