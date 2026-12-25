@@ -115,7 +115,13 @@ def prop_model_error(ds, which, Ut, tt_key, tt, forest, seed):
     return float(np.sqrt(np.mean(err ** 2)))
 
 
-def run(policy, seed, n_total, out, checkpoints=CHECKPOINTS, verbose=False, save_data=False):
+def run(policy, seed, n_total, out, checkpoints=CHECKPOINTS, verbose=False, save_data=False, search=None):
+    """``search``: "optimize" (each pick optimized over the continuous recipe space, the default since issue 72's
+    fix of 2026-12-25) or "list" (the old fixed candidate list, as every row before then was made)."""
+    search = E.SEARCH if search is None else search
+    if search not in E.SEARCHES:
+        raise ValueError(f"unknown search {search!r}")
+    dlog = E.DecisionLog(f"c70_{policy}{'' if search == E.SEARCH else '~' + search}_s{seed}")
     t_start = time.time()
     rng = np.random.default_rng(seed)
     np.random.seed(seed)
@@ -162,8 +168,9 @@ def run(policy, seed, n_total, out, checkpoints=CHECKPOINTS, verbose=False, save
             cost = None
             if kind == "qnipv_cost":
                 cost = V.cycle_min(V.from_unit(Ucand)[:, V.I_TG])
-            idx = E.greedy_batch(model.gp, Ucand, Bd, kind, Uref=Uref, cost=cost, best=best)
-            Ub = Ucand[idx]
+            Ub, _ = E.pick_batch(model.gp, Ucand, Bd, kind, search=search, Uref=Uref, cost=cost, best=best,
+                                 log=dlog, meta=dict(policy=policy, seed=seed, n_runs=ds.n_runs,
+                                                     n_obs=int(len(ds.get("yH")))))
         Ub = np.repeat(Ub, rep, axis=0)[:B]
         acq_s += time.time() - t0
         recs = lab.run(V.from_unit(Ub))
@@ -201,7 +208,9 @@ def run(policy, seed, n_total, out, checkpoints=CHECKPOINTS, verbose=False, save
                       HYBRID_SWITCH_RUNS=E.HYBRID_SWITCH_RUNS,
                       schedule="7 runs a decision to 560, 16 to 2,000, 112 to 11,708 (2 years), then 224 (56 designs x 4)",
                       candidates="512 Sobol when a decision has under 50 runs, else 1,024; plus 256 local (ucb, ei, hybrid)",
-                      wedge=V.WEDGE, stripes=V.N_STRIPES),
+                      wedge=V.WEDGE, stripes=V.N_STRIPES,
+                      # rows of the old list search keep the settings they always had (the row hash replays)
+                      **({} if search == "list" else dict(search=search, search_cfg=E.acqopt().SEARCH_DEFAULTS))),
         checkpoints=records, rec_curve=rec_curve,
         timing=dict(total_s=time.time() - t_start, acquisition_s=acq_s, hyperfit_s=model.fit_s),
         versions=dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
@@ -225,7 +234,9 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--runs", type=int, default=10 * YEAR_RUNS)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--search", default=E.SEARCH, choices=E.SEARCHES,
+                    help="optimize each pick (default) or the old fixed candidate list")
     ap.add_argument("--save-data", action="store_true")
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
-    run(a.policy, a.seed, a.runs, a.out, verbose=a.verbose, save_data=a.save_data)
+    run(a.policy, a.seed, a.runs, a.out, verbose=a.verbose, save_data=a.save_data, search=a.search)

@@ -70,6 +70,7 @@ REPORT_YEARS = (1, 2, 5, 10)
 WITHIN = (1, 2, 5)                   # percent of the true maximum
 
 C70_ARMS = ("sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid")
+C70_OPT_ARMS = ("qnipv~opt", "qnipv_cost~opt", "ucb~opt", "ei~opt", "hybrid~opt")   # the BO arms, new search
 
 
 def twin_arms() -> tuple:
@@ -145,6 +146,12 @@ EXPERIMENTS = {
     "fix_modes_120d": dict(engine="twin", arms=("proposed+qnipv~recipe-w24", "proposed+qnipv~old-w24",
                                                 "proposed+ucb~recipe-w24", "proposed+ucb~old-w24"),
                            seeds=list(range(12)), years=120 / 365.25),
+    # issue 72, 2026-12-25 (second run): the campaign engine's acquisition search fixed (each pick optimized over the
+    # continuous recipe space, simulation/campaign/engine.py ``search_batch``; the old list is the untagged arm).
+    # The engine's BO arms with the new search, as "initial" (12 seeds, a year: the log-EI year the narrated videos
+    # quote) and "full" (16 seeds, ten years). Too slow for the runner; twin/orc/ENGINE_PLAN.md plans them on ORC
+    "engine_opt_1y": dict(engine="campaign70", arms="C70_OPT_ARMS", seeds=list(range(12)), years=1.0),
+    "engine_opt_10y": dict(engine="campaign70", arms="C70_OPT_ARMS", seeds=list(range(16)), years=10.0),
 }
 
 
@@ -203,6 +210,21 @@ def _within(curve_years, fracs, levels=WITHIN):
         t = next((y for y, f in zip(curve_years, fracs) if f >= 1.0 - p / 100.0), None)
         out[f"{p}pct"] = None if t is None else round(float(t), 5)
     return out
+
+
+# The campaign engine's acquisition search (issue 72, 2026-12-25): a c70 arm without a tag is the old fixed candidate
+# list, as every c70 row before the fix was made (their run ids, the gpcheck rows and the ORC decade all replay);
+# "<arm>~opt" optimizes each pick over the continuous recipe space (simulation/campaign/engine.py search_batch, the
+# engine's default since the fix). The tag keeps the new rows' run ids apart from the committed ones.
+C70_SEARCH_TAGS = {"": "list", "opt": "optimize"}
+
+
+def c70_arm(arm: str) -> tuple:
+    """"qnipv~opt" -> ("qnipv", "optimize"); "qnipv" -> ("qnipv", "list")."""
+    base, _, tag = str(arm).partition("~")
+    if tag not in C70_SEARCH_TAGS:
+        raise KeyError(f"unknown c70 tag {tag!r} in {arm!r}; one of {sorted(t for t in C70_SEARCH_TAGS if t)}")
+    return base, C70_SEARCH_TAGS[tag]
 
 
 def _sim_campaign70(c: dict) -> dict:
@@ -272,7 +294,8 @@ def _sim_campaign70(c: dict) -> dict:
     expected = torch.Generator().manual_seed(c["seed"]).get_state()    # torch's state right after C.run seeds it
     tmp = OUT / "tmp" / f"{run_id(c)}.{os.getpid()}.json"
     try:
-        res = C.run(c["arm"], c["seed"], n_total, tmp)
+        policy, search = c70_arm(c["arm"])
+        res = C.run(policy, c["seed"], n_total, tmp, search=search)
     finally:
         E.fit_hypers, C.evaluate, E.SparseGP.__init__ = orig_fit, orig_eval, orig_init
         tmp.unlink(missing_ok=True)

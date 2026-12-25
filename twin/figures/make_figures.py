@@ -233,6 +233,8 @@ def write_sources():
              "the twin's discrete-event engine with the stub truth and the random policy, not a measurement.", "",
              "| File | Tag | What it shows | Made at | Data |", "|---|---|---|---|---|"]
     for j in sorted(OUT.glob("*.json")):
+        if j.name == "MANIFEST.json":                # the provenance manifest, not a figure's record
+            continue
         m = json.loads(j.read_text())
         data = "; ".join(f"`{x['path']}`" for x in m.get("sources", []))
         lines.append(f"| `{j.stem}.png` | Simulation | {m['title']} | `{m.get('built_at_commit', '?')}`, "
