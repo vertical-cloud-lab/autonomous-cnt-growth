@@ -198,7 +198,8 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
         o = out.setdefault(arm, dict(decisions=0, picks=0, above=0, equal=0, below=0, raw=0, status_nonzero=0,
                                      cpu=[], ratio_qnipv=[], diff_ei=[], cpu_decision=[],
                                      bound=dict(qnipv=[0, 0, 0], ei=[0, 0, 0]),
-                                     near=dict(qnipv=[np.zeros(10), np.zeros(10), 0], ei=[np.zeros(10), np.zeros(10), 0])))
+                                     near=dict(qnipv=[np.zeros(10), np.zeros(10), 0, np.zeros(10)],
+                                               ei=[np.zeros(10), np.zeros(10), 0, np.zeros(10)])))
         for line in f.read_text().splitlines():
             r = json.loads(line)
             # where the picks sit: inputs on a bound of the recipe box (0 or 1 in unit terms), optimized picks
@@ -218,6 +219,7 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
                 c[0] += nr(Up).sum(0)
                 c[1] += nr(Ur).sum(0)
                 c[2] += len(Up)
+                c[3] += (Up < 0.02).sum(0)          # of those, on the low face
             o["decisions"] += 1
             o["cpu_decision"].append(sum(p["cpu_s"] for p in r["picks"]))
             for p in r["picks"]:
@@ -242,12 +244,13 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
         sys.path.insert(0, str(HERE.parents[1] / "simulation" / "campaign"))
         from virtual_lab import NAMES
         nb = {}
-        for k, (a, b, n) in o.pop("near").items():
+        for k, (a, b, n, lo) in o.pop("near").items():
             if not n:
                 continue
             top = sorted(range(len(NAMES)), key=lambda j: -a[j])[:3]
             nb[k] = dict(optimized=float(a.sum() / (n * len(NAMES))), list_best=float(b.sum() / (n * len(NAMES))),
                          picks=int(n), by_input={NAMES[j]: [float(a[j] / n), float(b[j] / n)] for j in range(len(NAMES))},
+                         low_face={NAMES[j]: float(lo[j] / n) for j in range(len(NAMES))},
                          top=[NAMES[j] for j in top])
         o["inputs_near_bound"] = nb
     return out
@@ -600,10 +603,13 @@ def tables(s) -> str:
                      f"{o['raw']} | {q(o['qnipv_ratio_q'])} | {q(o['ei_logdiff_q'])} | {q(o['cpu_pick_q'])} s |")
         L += ["", "Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of the recipe box "
                   "(unit terms; a uniform list puts about 4 % there), the optimized pick against the list's best run "
-                  "at the same pick, with the three inputs most often there; then the share exactly on a bound.", ""]
+                  "at the same pick, with the three inputs most often there (and the optimized picks' share within "
+                  "0.02 of the low face); then the share exactly on a bound.", ""]
         for arm, o in sl.items():
             for kind, b in (o.get("inputs_near_bound") or {}).items():
-                tops = ", ".join(f"{nm} {100 * b['by_input'][nm][0]:.0f} % ({100 * b['by_input'][nm][1]:.0f} %)"
+                lf = b.get("low_face") or {}
+                tops = ", ".join(f"{nm} {100 * b['by_input'][nm][0]:.0f} % ({100 * b['by_input'][nm][1]:.0f} %"
+                                 + (f"; low face {100 * lf[nm]:.0f} %" if nm in lf else "") + ")"
                                  for nm in b["top"])
                 ex = (o.get("inputs_on_bound") or {}).get(kind)
                 L.append(f"- {arm}, {kind}: optimized {100 * b['optimized']:.0f} %, the list's best "
