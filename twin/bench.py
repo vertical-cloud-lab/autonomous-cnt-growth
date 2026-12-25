@@ -70,6 +70,7 @@ REPORT_YEARS = (1, 2, 5, 10)
 WITHIN = (1, 2, 5)                   # percent of the true maximum
 
 C70_ARMS = ("sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid")
+C70_OPT_ARMS = ("qnipv~opt", "qnipv_cost~opt", "ucb~opt", "ei~opt", "hybrid~opt")   # the BO arms, new search
 
 
 def twin_arms() -> tuple:
@@ -145,6 +146,12 @@ EXPERIMENTS = {
     "fix_modes_120d": dict(engine="twin", arms=("proposed+qnipv~recipe-w24", "proposed+qnipv~old-w24",
                                                 "proposed+ucb~recipe-w24", "proposed+ucb~old-w24"),
                            seeds=list(range(12)), years=120 / 365.25),
+    # issue 72, 2026-12-25 (second run): the campaign engine's acquisition search fixed (each pick optimized over the
+    # continuous recipe space, simulation/campaign/engine.py ``search_batch``; the old list is the untagged arm).
+    # The engine's BO arms with the new search, as "initial" (12 seeds, a year: the log-EI year the narrated videos
+    # quote) and "full" (16 seeds, ten years). Too slow for the runner; twin/orc/ENGINE_PLAN.md plans them on ORC
+    "engine_opt_1y": dict(engine="campaign70", arms="C70_OPT_ARMS", seeds=list(range(12)), years=1.0),
+    "engine_opt_10y": dict(engine="campaign70", arms="C70_OPT_ARMS", seeds=list(range(16)), years=10.0),
 }
 
 

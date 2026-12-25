@@ -142,9 +142,12 @@ def leader_share(A, keys, f, higher_better=True):
 
 
 def kendall_tau(order_a, order_b):
+    """Kendall's tau between two orders, over the arms both contain (None with fewer than two)."""
     pos = {k: i for i, k in enumerate(order_b)}
-    x = [pos[k] for k in order_a]
+    x = [pos[k] for k in order_a if k in pos]
     n, s = len(x), 0
+    if n < 2:
+        return None
     for i in range(n):
         for j in range(i + 1, n):
             s += 1 if x[j] > x[i] else -1
@@ -242,6 +245,53 @@ def same_model(path=Path(__file__).resolve().parents[1] / "out" / "checks" / "en
 
 
 # ------------------------------------------------------------------ the summary
+def animation_year1(seed=1) -> dict:
+    """The campaign animation's title number (twin/report/animate.py: each lab's median slice error over year one,
+    seed 1) for the cell's old rows and its new ones, with the hand-run furnace's for reference. Recomputed here as
+    animate.py does it, without rendering; the old value must come out as the published 85 %."""
+    sys.path.insert(0, str(HERE.parents[1] / "simulation" / "campaign"))
+    from virtual_lab import Truth, from_unit
+
+    def err_curve(z, days_keep):
+        Us = z["slice_U"].astype(float)
+        lnH_true = np.log(Truth().targets(from_unit(Us))["H"] + 1.0)
+        days = np.array(z["snap_days"], float)
+        out = {}
+        for k, d in enumerate(days.tolist()):
+            if d not in days_keep:
+                continue
+            mu = z["snaps"][k, 0].astype(float)
+            if np.isfinite(mu).any():
+                out[d] = 100.0 * (math.exp(float(np.sqrt(np.mean((mu - lnH_true) ** 2)))) - 1.0)
+        return out
+
+    def npz(d, arm):
+        rows = C.load_rows(d).get(arm, {})
+        r = rows.get(seed)
+        if not r or not r.get("anim_file") or not (d / r["anim_file"]).exists():
+            return None
+        z = np.load(d / r["anim_file"])
+        return {k: z[k] for k in z.files}
+
+    zc = npz(OLD, "conv")
+    out = {}
+    if zc is None:
+        return out
+    dc = set(np.array(zc["snap_days"], float).tolist())
+    for key, d, arm in (("cell_old", OLD, "auto"), ("cell_new", NEW, "auto")):
+        za = npz(d, arm)
+        if za is None:
+            continue
+        common = sorted(dc & set(np.array(za["snap_days"], float).tolist()))
+        keep = {x for x in common if 0 < x <= YEAR}
+        ea, ec = err_curve(za, keep), err_curve(zc, keep)
+        va = [ea[x] for x in sorted(keep) if x in ea]
+        vc = [ec[x] for x in sorted(keep) if x in ec]
+        out[key] = dict(cell_median_err_year1=float(np.median(va)) if va else None,
+                        furnace_median_err_year1=float(np.median(vc)) if vc else None, snaps=len(va))
+    return out
+
+
 def summarize() -> dict:
     A, old, new = load()
     days = {1: 365, 2: 730, 5: 1826, 10: 3652}
@@ -326,6 +376,7 @@ def summarize() -> dict:
     s["claims"] = cl
     s["H_max_um"] = next(iter(next(iter(A.values())).values()))["H_max_um"]
     s["econ"] = C.costs({})["_econ"]
+    s["animation"] = animation_year1()
     return s
 
 
