@@ -25,16 +25,20 @@ release notes).
     under `twin/report/out/` moved there, so `twin/report/out/`'s manifest still covers only child 6's old-code
     outputs.
   - `twin/out/checks/engine_search/` (new): the same-model probes, `pick_cost.py` and its JSON, README.
-  - `twin/orc/engine_plan.py`, `standin_engine.sbatch`, `ENGINE_PLAN.md` and two plan files (not submitted).
+  - `twin/orc/engine_plan.py`, `standin_engine.sbatch`, `ENGINE_PLAN.md` and two plan files (not submitted; the `c70`
+    estimates calibrated on the rows the runner made).
+  - `twin/figures/make_figures.py` (skips the folder's `MANIFEST.json` when writing `SOURCES.md`; it crashed) and
+    `twin/figures/out/` regenerated after the throughput rerun (the PNGs byte-identical), with its manifest.
   - `twin/report/README.md` (new section, note, three sentences), `twin/PROVISIONAL.md`, the notes in
     `design/growth/options/twin-ops-cost.md` and both narrated videos' READMEs.
   - `twin/out/throughput/`: rerun (16 seeds, the grid and the decade): every row matches the committed one apart from
     its timing and code identity (counts exactly, floating-point sums to 5e-14 relative, from Python 3.12 to 3.14),
-    and `summary.md` is byte-identical, so its numbers stand; its manifest is rewritten
+    and `summary.md` is byte-identical, so its numbers stand; its manifest is rewritten.
   - `twin/out/policies/MANIFEST.json`: re-stamped without regenerating (DEC-620; spot check:
     twin/out/checks/acqopt/grid.py truth2 qnipv, seed 0, 140 runs, rerun at d890d14 matches the committed row in every
     field but timing, code identity and versions).
-  - Decision logs (out of git): pre-release `engine-search-decision-logs-2026-12-25` (?, sha256 `?...`).
+  - Decision logs (out of git): pre-release `engine-search-decision-logs-2026-12-25` (1,324.6 MB, sha256
+    `c4063012...`).
 - **Found:**
   - No conclusion flips. After a year the cell's best recipe is 83 % of the maximum with each pick optimized against
     86 % on the old list (-3.5 points [-6.2 to -0.9], 16 seeds); it trails the bubbler furnace by 10.1 points seed by
@@ -51,13 +55,18 @@ release notes).
   - The engine's log-EI year with the new search (`c70_ei~opt`), 2 of 12 seeds, about 80 min a row on the runner: seed
     0 best recipe 89 % against 85 % on the old list, model error 182 % against 133 %; seed 1 82 % against 88 %, 303 %
     against 148 %. Too few to compare; the other 10 seeds are in the ORC plan.
-  - Tests: ?. `check_all.py`: ?.
+  - Tests: none failed: the new `twin/tests/test_engine_search.py` 4 passed; `test_acqopt` and `test_slices` 10;
+    `test_smoke` and `test_pending` 19; every quick `test_policies` test (56, over three runs, the 6 sparse-arm ones
+    included); `test_repro`'s 12 quick tests and its slow `c70` row bit-for-bit test; the report's tests 14.
+    `check_all.py`: 97 pass, 8 skipped (no CadQuery environment for the CAD and interface checks; the control tests'
+    dependencies missing), 1 fails: `simulation/power-utilities/out`'s manifest, stale since PR 104 changed
+    `bom/bom.csv` on main (this branch doesn't touch `bom/`).
 - **Decided (working):** DEC-614 to DEC-621 (the search, the objective scaling, the mode tags, the horizons and the
   ORC plan, random search, what the report says about the cell's picking, where outputs and manifests go, where the
   logs are kept); all agent-proposed.
 - **Unsure / blocked:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts, the year-5
-  best recipe and the animation past year one), the engine's log-EI year with the new search, the rest of the `c70`
-  grid and child 6's twin year are not redone; every page keeps its provisional note.
+  best recipe and the animation past year one), the engine's log-EI year with the new search past its first 2 seeds,
+  the rest of the `c70` grid and child 6's twin year are not redone; every page keeps its provisional note.
 - **Next:** Sterling reviews the PR and decides whether to submit `twin/orc/ENGINE_PLAN.md`; a later run re-renders
   the videos once the decade is redone.
 - **Time:** agent about 6 h (13:50 to about 19:40 UTC), one background watcher sub-agent; person hands-on 0 h.

@@ -304,7 +304,8 @@ optimizer and 155 % with sweeps. Those are the old list's; with each pick optimi
 69 % and the furnace's by 48 %. The furnace run by the optimizer has the best model on its own recipes, but misses by
 1,029 % over all ten inputs, because it never varies He or a separate preheat. The best height follows water control:
 at year 1, 376 µm (sweeps) and 371 µm (optimizer) in the furnace without it, 2,368 µm with a bubbler, and 2,182 and
-2,179 µm in the cell.
+2,179 µm in the cell. With each pick optimized the optimizers' best recipes at year 1 come to about 2,090 µm in the
+cell and 320 µm in the furnace without water control, so the order holds.
 
 Animation (preliminary, unlisted): [youtu.be/GZnuMW4sE18](https://youtu.be/GZnuMW4sE18). It shows the response surface
 filling in on one slice, the autonomous lab against the furnace without water control. On this seed's slice the
