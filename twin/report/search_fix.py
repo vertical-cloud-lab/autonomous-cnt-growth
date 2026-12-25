@@ -315,13 +315,20 @@ def animation_year1(seed=1) -> dict:
                 out[d] = 100.0 * (math.exp(float(np.sqrt(np.mean((mu - lnH_true) ** 2)))) - 1.0)
         return out
 
+    def row_of(d, arm):
+        return C.load_rows(d).get(arm, {}).get(seed)
+
     def npz(d, arm):
-        rows = C.load_rows(d).get(arm, {})
-        r = rows.get(seed)
+        r = row_of(d, arm)
         if not r or not r.get("anim_file") or not (d / r["anim_file"]).exists():
             return None
         z = np.load(d / r["anim_file"])
         return {k: z[k] for k in z.files}
+
+    def cum(r, key, day):                       # animate.py's count on screen
+        cw = r["cum_week"]
+        j = int(np.searchsorted(np.asarray(cw["day"], float), day, side="right")) - 1
+        return int(cw[key][j]) if j >= 0 else 0
 
     zc = npz(OLD, "conv")
     out = {}
@@ -337,8 +344,13 @@ def animation_year1(seed=1) -> dict:
         ea, ec = err_curve(za, keep), err_curve(zc, keep)
         va = [ea[x] for x in sorted(keep) if x in ea]
         vc = [ec[x] for x in sorted(keep) if x in ec]
+        r = row_of(d, arm)
+        first = next((x for x in sorted(keep) if x in ea and ea[x] < 50.0), None)
+        frames = {str(int(x)): dict(err=round(ea[x], 1) if x in ea else None, growths=cum(r, "runs", x),
+                                    tested=cum(r, "tested", x)) for x in (91.0, 182.0, 273.0, 364.0) if x in keep}
         out[key] = dict(cell_median_err_year1=float(np.median(va)) if va else None,
-                        furnace_median_err_year1=float(np.median(vc)) if vc else None, snaps=len(va))
+                        furnace_median_err_year1=float(np.median(vc)) if vc else None, snaps=len(va),
+                        first_under_50pct_day=first, frames=frames)
     return out
 
 
@@ -374,6 +386,11 @@ def summarize() -> dict:
         o["km_median_5pct_days"] = S.km_median([a for a, _ in tt], [b for _, b in tt])
         per[k] = o
     s["per_arm"] = per
+    # what a row cost on this runner (rows run 4 at once on 4 vCPUs; the twin's timing fields)
+    s["row_timing"] = {k: dict(seeds=len(rows), years=round(min(r["horizon_days"] for r in rows.values()) / YEAR, 2),
+                               total_s=float(np.median([r["timing"]["total_s"] for r in rows.values()])),
+                               acquisition_s=float(np.median([r["timing"]["acquisition_s"] for r in rows.values()])))
+                       for k, rows in A.items() if all("timing" in r for r in rows.values())}
     # the fix's paired effects (new - old) on the same seeds
     eff = {}
     for pre, (a, b) in (("cell", ("cell_new", "cell_old")), ("furn_bo", ("furn_bo_new", "furn_bo_old"))):
@@ -426,6 +443,8 @@ def summarize() -> dict:
     s["claims"] = cl
     s["H_max_um"] = next(iter(next(iter(A.values())).values()))["H_max_um"]
     s["econ"] = C.costs({})["_econ"]
+    ref = "cell_old" if "cell_old" in A else next(iter(A))
+    s["capital_per_year"] = C.costs({ref: A[ref]})[ref]["y1"]["totals"]["capital"]
     s["animation"] = animation_year1()
     s["c70_log_ei"] = c70_log_ei()
     return s
@@ -485,6 +504,13 @@ def tables(s) -> str:
                      f"{_mi(o['cover_furnace'], 0, True, scale=100)} | {_mi(o['tested'])} | "
                      f"{_mi(c, 0, money=True)} | {'–' if not c0 else '$' + format(c0['median'], ',.0f')} |")
         L.append("")
+    cap = s.get("capital_per_year")
+    if cap:
+        L += [f"Costs are child 3's `econ` (`twin/econ.py`, {s['econ'].get('root', '')} at {s['econ'].get('commit', '')}) "
+              "on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM "
+              f"(`bom/bom.csv`), ${cap[1] / 1000:.1f}k a year amortized (${cap[0] / 1000:.1f}k to "
+              f"${cap[2] / 1000:.1f}k); the report's comparison table used $56.6k, from the BOM when it was made, so "
+              "compare the costs with capital within this page only.", ""]
     L += ["## Effect of the fix (new search minus old list, same seeds)", "",
           "| Arm, horizon | Best recipe (points of the maximum) | Seeds within 5 % (share) | Model error, furnace "
           "recipes (points) | Model error, all inputs (points) | Coverage (share) | Tested forests | Cost per tested "

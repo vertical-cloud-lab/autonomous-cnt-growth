@@ -147,7 +147,7 @@ def main(argv=None) -> int:
         for s in range(16):
             tasks.append(dict(task=len(tasks), arm=arm, seed=s, years=years, est_m12_h=round(h, 2), basis=basis))
     sp = dict(name=f"{a.name}-standin", made_utc=made, code_tree=tree, commit=commit,
-              script="twin/orc/standin_engine.sbatch", rows_out="twin/report/out/standin_orc/rows",
+              script="twin/orc/standin_engine.sbatch", rows_out="twin/report/out_engine_fix/rows_orc",
               est=dict(m12_hours=round(sum(t["est_m12_h"] for t in tasks), 1), orc_factor=ORC_FACTOR,
                        longest_row_m12_h=max(t["est_m12_h"] for t in tasks)),
               tasks=tasks)
@@ -156,8 +156,17 @@ def main(argv=None) -> int:
     base = c70_base()
     est = []
     notes = {}
+    done = set()                      # rows the runner already made with the new search (same code, same seeds)
+    for f in sorted(B.RUNS.glob("engine_opt_*.slice-runner-*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                done.add(json.loads(line).get("run_id"))
+    skipped = []
     for name in ("engine_opt_1y", "engine_opt_10y"):
         for c in B.cfgs_of(name):
+            if B.run_id(c) in done:
+                skipped.append(B.run_id(c))
+                continue
             pol, _ = B.c70_arm(c["arm"])
             y = round(c["years"], 6)
             b0 = base.get((pol, y)) or base.get((pol, 10.0)) or base.get((pol, 1.0))
@@ -178,7 +187,7 @@ def main(argv=None) -> int:
     d = dict(est)
     cp = dict(name=f"{a.name}-c70", experiments=["engine_opt_1y", "engine_opt_10y"], n_runs=len(est),
               est_core_h=round(total / 3600.0, 2), workers=WORKERS, hours=JOB_WALL_H, code_tree=tree, commit=commit,
-              made_utc=made, too_long=[],
+              made_utc=made, too_long=[], done_on_runner=skipped,
               est=dict(basis="m12 hours at ORC's factor 1.73 on the runner's loaded seconds (pick_cost.json); see "
                              "notes", orc_factor=ORC_FACTOR,
                        notes={f"{p} {y:g}y": v for (p, y), v in sorted(notes.items())}),
@@ -219,7 +228,7 @@ def markdown(name: str, sp: dict, cp: dict) -> str:
          "Both parts use the new search: each pick of the greedy batch optimized over the continuous recipe space "
          "(simulation/campaign/engine.py `search_batch`). The runner redid the stand-ins' BO arms on 16 seeds to one "
          "year (the cell) and two (the furnace with the optimizer); see "
-         "[`twin/report/out/search_fix/`](../report/out/search_fix/tables.md). What follows is what did not fit.", "",
+         "[`twin/report/out_engine_fix/`](../report/out_engine_fix/tables.md). What follows is what did not fit.", "",
          "| Part | What | Rows | Estimated m12 core-hours | Longest row (m12 h) |", "|---|---|---|---|---|"]
     for (arm, years), v in sorted(by.items()):
         what = {"auto": "the cell, new search", "auto~list": "the cell, old list (control, same machine)",
@@ -232,6 +241,11 @@ def markdown(name: str, sp: dict, cp: dict) -> str:
              f"{n1} | | |")
     L.append(f"| c70 | `engine_opt_10y`: the same five arms, seeds 0 to 15, ten years | {n10} | "
              f"{cp['est_core_h']:,.1f} (both c70 rows) | {max(j['max_row_h'] for j in cp['jobs']):.2f} |")
+    if cp.get("done_on_runner"):
+        L += ["", f"Left out of the c70 plan: {len(cp['done_on_runner'])} rows the runner already made with the new "
+                  "search and the same code (`" + "`, `".join(cp["done_on_runner"][:3]) +
+                  ("`, ..." if len(cp["done_on_runner"]) > 3 else "`") + "; `twin/out/bench/runs/engine_opt_1y."
+                  "slice-runner-*.jsonl`)."]
     L += ["", f"Total: {sp['est']['m12_hours'] + cp['est_core_h']:,.0f} m12 core-hours "
               f"({sp['est']['m12_hours']:,.0f} stand-in, {cp['est_core_h']:,.0f} c70). The c70 rows are packed into "
               f"{len(cp['jobs'])} jobs of {cp['workers']} rows at a time, about {JOB_WALL_H:g} h of wall each by "
@@ -259,7 +273,7 @@ def markdown(name: str, sp: dict, cp: dict) -> str:
           f"    bash twin/orc/orc.sh submit twin/out/bench/plans/{cp['name']}.json", "```", "",
           "Each stand-in task writes its row, its decision logs (`CAMPAIGN_DECISION_LOG`) and a `PROVENANCE.json` "
           "(job, node, start and end, commit, command, environment lock hash, every output's sha256) under "
-          "`OUT_DIR`. Bring the rows back into `twin/report/out/standin_orc/rows/`, run "
+          "`OUT_DIR`. Bring the rows back into `twin/report/out_engine_fix/rows_orc/`, run "
           "`python twin/report/search_fix.py` with those rows, and keep the decision logs as CLAUDE.md's ORC data "
           "rules say (bundles with sha256 in a manifest, a public archive or the lab's Box folder). Rows made on "
           "ORC are compared with ORC rows only: the `~list` control runs on the same machine, so old and new are "
