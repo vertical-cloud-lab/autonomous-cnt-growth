@@ -42,6 +42,13 @@ METRICS = (("rec", lambda r: (r["quality"] or {}).get("rec_frac"), 100.0, "model
            ("cpu", lambda r: r.get("cpu_s"), 1.0, "row CPU s", "info"))
 
 
+REFS = ("random", "sobol")       # non-BO arms run on the same seeds and window: reference rows, no pairs
+
+
+def is_ref(base: str) -> bool:
+    return base.split("+")[-1] in REFS
+
+
 def load(d: Path) -> dict:
     rows = {}
     for line in (d / "summary.jsonl").read_text().splitlines():
@@ -75,8 +82,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rows = load(Path(a.rows))
     rng = np.random.default_rng(72)
-    out = dict(arms={}, boot=a.boot)
+    out = dict(arms={}, refs={}, boot=a.boot)
     for base, by_mode in rows.items():
+        if is_ref(base):
+            g = by_mode.get("both", {})
+            out["refs"][base] = dict(seeds=sorted(g), by_metric={
+                k[0]: dict(median=float(np.nanmedian([val(r, k) for r in g.values()])) if g else None, n=len(g),
+                           values=[val(g[s_], k) for s_ in sorted(g)]) for k in METRICS})
+            continue
         o = dict(seeds={m: sorted(by_mode.get(m, {})) for m in MODES}, pairs={}, by_mode={})
         for m in MODES:
             g = by_mode.get(m, {})
@@ -120,6 +133,7 @@ def _f(v, nd=1):
 
 def markdown(o, rows):
     L = []
+    nd = {"rec": 1, "rmse": 3, "cover": 3, "best": 1, "tested": 0, "pending": 0, "decisions": 0, "cpu": 0}
     for base, a in o["arms"].items():
         win = next(iter(next(iter(rows[base].values())).values()))["window_days"]
         L += [f"### Each fix alone in the facility: `{base}`, daily plan, the seed's ready day + {win:g} operating days",
@@ -130,8 +144,11 @@ def markdown(o, rows):
             bm = a["by_mode"][m]
             if not bm[METRICS[0][0]]["n"]:
                 continue
-            nd = {"rec": 1, "rmse": 3, "cover": 3, "best": 1, "tested": 0, "pending": 0, "decisions": 0, "cpu": 0}
             L.append(f"| {NAME[m]} | " + " | ".join(_f(bm[k[0]]["median"], nd[k[0]]) for k in METRICS) + " |")
+        for rb, ref in o.get("refs", {}).items():
+            if ref["seeds"]:
+                L.append(f"| reference: {rb.split('+')[-1]} search ({len(ref['seeds'])} seeds) | " +
+                         " | ".join(_f(ref["by_metric"][k[0]]["median"], nd[k[0]]) for k in METRICS) + " |")
         L += ["", "Medians over each mode's seeds. Paired changes (new minus old, on the seeds both have; the interval "
               "is a bootstrap 95 % interval of the mean change):", "",
               "| What the pair isolates | Seeds | Recommendation, % of max | Model error (RMSE ln H) | Coverage | "
@@ -164,6 +181,8 @@ def figure(rows_dir: Path, rows: dict, path: Path):
     ymax, xmax = 0, 0
     ends = {}
     for base, by_mode in rows.items():
+        if is_ref(base):
+            continue
         for m in MODES:
             for s, r in sorted(by_mode.get(m, {}).items()):
                 f = rows_dir / f"{r['run_id']}.calls.jsonl"
