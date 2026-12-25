@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# WARNING (issue 72, 2026-12-25): results from the Bayesian optimization arms in this file are provisional.
+# They score a fixed candidate list instead of optimizing the acquisition function, and Policy.inflight() keeps
+# finished runs pending. The fixes are in progress on issue 72; see twin/PROVISIONAL.md.
 """Policies for the CNT twin: what to grow, and whether to indent it, next (twin child 4, issue 72).
 
 The CNT counterpart of byu-vcl's ``vertical-lab/twin/policies.py`` (branch claude/twin-round6) and of its round-2

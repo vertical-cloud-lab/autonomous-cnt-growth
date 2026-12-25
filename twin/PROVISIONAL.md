@@ -1,0 +1,81 @@
+# What rests on the twin's Bayesian-optimization arms, and whether it has been redone
+
+Issue 72, 2026-12-25. Two faults sat in every Bayesian-optimization (BO) arm of the twin on `main` up to `ade0b72`:
+
+1. **Landed runs stayed pending.** `Policy.inflight()` (`twin/policies.py`) matched each proposed run with the
+   history by recipe, but the history carries the catalyst film the lab *measured*, about 0.01 off the proposal in
+   unit terms in 96 % of runs (`twin/out/checks/pace/README.md`). In child 1's facility almost no run ever left the
+   pending set: about 425 runs counted as in flight at day 120 and 4,230 at day 365, and every exact-GP decision
+   conditioned on them. This fault only acts where results land after the next decision: the facility's rows (the
+   bench's `twin` engine, ORC's twin rows, child 6's twin year). In `twin/policy_loop.py` every batch lands before
+   the next decision, and the sparse-GP arms (`sparse_*`) and the campaign engine never pass pending runs, so it
+   does not touch them.
+2. **The acquisition function was never optimized.** The GP arms scored 512 Sobol plus up to 256 local candidates,
+   `mf_qnipv` 192, the sparse arms 512 or 1,024; there was no `optimize_acqf` anywhere in `twin/`. This touches
+   every BO arm in every loop: the exact-GP and PI-GP arms, `nipv_then_lognei`, `cost_aware`, `hybrid_ucb`,
+   `mf_qnipv`, the sparse arms, the campaign engine's arms (`simulation/campaign/engine.py`, which the stand-ins
+   and the `c70` rows use), and the film choice in `GPArm.catalyst_lots`.
+
+Each page below carries a "Provisional" note at its top until its results are redone with both fixes, which are in progress on issue 72; the note
+comes off only then. Non-BO arms (random, Sobol, grid, heuristic, tiered, the conventional sweeps) are unaffected,
+but tables that rank them against BO arms are not.
+
+## Pages and docs
+
+| Page | Rests on | Status |
+|---|---|---|
+| [`twin/POLICIES.md`](POLICIES.md) (results tables) and its figures in `twin/out/policies/` | child 4's 140-run grid in `policy_loop.py`: fault 2 | provisional |
+| [`twin/report/README.md`](report/README.md) and `twin/report/out/` (tables, headline, `child5_initial.md`, the sweep diagnostic) | child 6's twin year (sparse-GP qNIPV then EI in the facility) and the stand-ins (campaign engine's sparse arms): fault 2; the twin year's GP arms also fault 1 | provisional |
+| [`twin/out/bench/sizing.md`](out/bench/sizing.md), `sizing.json` | exact-GP row costs measured with fault 1 | provisional |
+| [`twin/orc/BRIEF.md`](orc/BRIEF.md) and its template | the same sizes | provisional |
+| [`twin/out/checks/pace/README.md`](out/checks/pace/README.md) | measures the old code by design | stays as the "before" record |
+| [`design/growth/options/twin-ops-cost.md`](../design/growth/options/twin-ops-cost.md) | quotes child 6's twin year (56 % of hours growing) and "qNIPV then EI" | provisional |
+| [`outreach/twin/orc-long-qos-request-2026-12-23.md`](../outreach/twin/orc-long-qos-request-2026-12-23.md) (a draft, never sent) | UCB rows of 167 to 834 h, which come from fault 1 | hold; premise changed |
+| `twin/orc/session-2026-12-14.md`, `-18.md`, `-23.md` | BO rows run or sized on the old code | noted at the top; otherwise not edited |
+| the work log, the slice status pages | records of what ran | historical; not edited |
+
+## Figures
+
+- `twin/out/policies/prelim_truth2_140_{curves,dots,tradeoff}.png` and `prelim_virtual_140_*.png` (with their
+  `.csv`, `.json` and `_summary.json`): child 4's grid.
+- `twin/report/out/twin/fig/year1_arms.png`, `hours.png`, `labor.png`, `cost_by_category.png`, and
+  `twin/report/out/twin/diag_sweeps/fig/year1_arms.png`: child 6's twin year (the cell runs a sparse BO arm).
+- `twin/report/out/fig/throughput.png`, `quality.png`, `quality_all_inputs.png`, `time_to_optimum.png`,
+  `like_with_like.png`, `labor.png`, `cost_by_category.png`, and the animation frames in `twin/report/out/anim/`:
+  the stand-ins (campaign engine's sparse arms).
+- `twin/out/checks/pace/pace.png`: the old code's pace, kept as the "before".
+
+## Videos (none re-rendered or uploaded here)
+
+- Child 6's campaign animation, unlisted: [youtu.be/GZnuMW4sE18](https://youtu.be/GZnuMW4sE18) (and the earlier
+  cut [Y5r_zh-ujbE](https://youtu.be/Y5r_zh-ujbE)): the autonomous lab is the campaign engine's sparse
+  qNIPV-then-EI arm.
+- Narrated status v4, final [Z0ajEvhfwhA](https://www.youtube.com/watch?v=Z0ajEvhfwhA) (first complete cut
+  [MpSZt2qkWVc](https://www.youtube.com/watch?v=MpSZt2qkWVc)): its twin cards (`media/narrated/2026-12-13-v4/twin_numbers.json`)
+  quote child 6's twin year (3,448 tested forests, 56 % growing, $40 a tested forest) and the stand-ins (best recipe
+  88 % by year 5; 6 of 16 seeds within 5 %; log EI 96 %).
+- Narrated status v5, final [b2hv5sJhPR4](https://www.youtube.com/watch?v=b2hv5sJhPR4) (first complete cut
+  [ji1BwoavwBE](https://www.youtube.com/watch?v=ji1BwoavwBE)): the same twin cards
+  (`media/narrated/2026-12-16-v5/twin_numbers.json`).
+
+The cost-only cards (child 3's ten-year costs, `twin/econ_out/`) use the random policy on child 1's facility and
+are not affected.
+
+## Proposal numbers
+
+None. `proposal/` (the national-priorities mapping, the shared-use plan, the strategy pages, the timeline) quotes
+no twin result, and `proposal/canonical.yaml` does not exist yet. A future proposal sentence that cites the twin
+should cite only redone results.
+
+## ORC rows made on the old code
+
+Array 16646278 (the twin's exact-GP qNIPV one-year rows, plan `d3341fc`), the 2026-12-14 tier-1 rows
+(`twin-decade` sparse rows, `twin-window-1y*`, `c70-decade`) and the calibration rows all ran with both faults.
+They stay as "before" comparisons and are not mixed with new rows.
+
+## Not affected
+
+`twin/econ_out/`, `twin/out/throughput/`, `twin/out/battery/`, `twin/out/records/`, `twin/figures/out/` (child 1's
+facility with the random policy), `twin/out/truth/` (child 2's truth and oracle), and the determinism checks in
+`twin/out/checks/cross_cpu/`, `integration/`, `memory/` and `orc/` (they show the old code reproduces itself, which
+still holds).

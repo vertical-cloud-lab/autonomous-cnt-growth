@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# WARNING (issue 72, 2026-12-25): results from the Bayesian optimization policies in this file are provisional.
+# They score a fixed candidate list instead of optimizing the acquisition function. See twin/PROVISIONAL.md.
 """Campaign engine: a sparse Gaussian process that scales to years of runs, batch acquisition, policies.
 
 Why a sparse GP: five years at the operations model's 5,854 runs a year is about 29,000 runs, each giving

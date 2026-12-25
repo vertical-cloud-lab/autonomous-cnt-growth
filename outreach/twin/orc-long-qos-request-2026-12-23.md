@@ -1,5 +1,7 @@
 # DRAFT, NOT SENT: request for ORC's `long` QOS (the twin's one-year UCB rows)
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this draft's premise (UCB rows of 167 to 834 h) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. The fixes are in progress on issue 72; hold this draft until they're in. Status and the full list: [`twin/PROVISIONAL.md`](../../twin/PROVISIONAL.md).
+
 | | |
 |---|---|
 | Status | Draft for Sterling to review and send. The agent has not contacted anyone. |
