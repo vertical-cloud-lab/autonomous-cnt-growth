@@ -31,7 +31,8 @@ but tables that rank them against BO arms are not.
 | [`twin/out/checks/pace/README.md`](out/checks/pace/README.md) | measures the old code by design | stays as the "before" record |
 | [`design/growth/options/twin-ops-cost.md`](../design/growth/options/twin-ops-cost.md) | quotes child 6's twin year (56 % of hours growing) and "qNIPV then EI" | provisional |
 | [`outreach/twin/orc-long-qos-request-2026-12-23.md`](../outreach/twin/orc-long-qos-request-2026-12-23.md) (a draft, never sent) | UCB rows of 167 to 834 h, which come from fault 1 | hold; premise changed |
-| `twin/orc/session-2026-12-14.md`, `-18.md`, `-23.md`, the work log, the slice status pages | records of what ran | historical; not edited |
+| `twin/orc/session-2026-12-14.md`, `-18.md`, `-23.md` | BO rows run or sized on the old code | a note at the top (PR 106); otherwise not edited |
+| the work log, the slice status pages | records of what ran | historical; not edited |
 
 ## Figures
 
