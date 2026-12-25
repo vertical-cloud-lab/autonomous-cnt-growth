@@ -166,9 +166,62 @@ def main(argv=None) -> int:
     out = B.PLANS / f"{a.name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(plan, indent=1) + "\n")
+    (HERE / "FIX_PLAN.md").write_text(markdown(plan, out.relative_to(ROOT), pace))
     print(json.dumps({k_: v for k_, v in plan.items() if k_ != "jobs"}, indent=1))
-    print(f"{len(jobs)} jobs -> {out.relative_to(ROOT)}")
+    print(f"{len(jobs)} jobs -> {out.relative_to(ROOT)}; twin/orc/FIX_PLAN.md")
     return 0
+
+
+TIER_TEXT = {"1": "the 24 exact-GP one-year rows with both fixes (12 qNIPV, 12 UCB; daily plan), one row a job",
+             "2": "what the runner could not redo: child 4's virtual-lab grid (17 arms with both fixes, the 10 BO arms' "
+                  "old code) and the physics-mean GP arm on child 2's truth (new and old), packed; child 6's twin "
+                  "year (sparse-GP qNIPV-then-EI, 2 arms x 16 seeds), one row a job",
+             "3": "the facility half of step 4: the pending fix alone for a year (qNIPV, UCB), and the old pending "
+                  "matching with and without the new search to day 120, one row a job"}
+
+
+def markdown(plan, rel, pace):
+    q, u = pace["arms"].get("qnipv", {}), pace["arms"].get("ucb", {})
+    L = ["<!-- Written by twin/orc/fix_plan.py with the plan file; rerun it rather than editing. -->",
+         "# The ORC plan for the twin's BO fixes (issue 72, 2026-12-25; not submitted)", "",
+         f"Plan file: [`{rel.name}`](../out/bench/plans/{rel.name}), cut at commit `{plan['commit'][:7]}` (code tree "
+         f"`{plan['code_tree']}`). It is a chained plan (twin/orc/CHAINS.md): rows checkpoint and resume across 72 h "
+         "jobs, one core each. Nothing here was submitted.", "",
+         "| Tier | What | Jobs | Rows | Estimated m12 core-hours |", "|---|---|---|---|---|"]
+    for t, v in plan["tiers"].items():
+        L.append(f"| {t} | {TIER_TEXT.get(t, '')} | {v['jobs']} | {v['rows']} | {v['m12_hours']:,.0f} |")
+    L += [f"| all | | {len(plan['jobs'])} | {plan['n_runs']} | {plan['est']['core_h']:,.0f} |", "",
+          "**One-year exact-GP rows with both fixes** ([`pace_both.json`](../out/checks/acqopt/pace_both.json)):", ""]
+    if q.get("m12_hours"):
+        L.append(f"- qNIPV: {q['m12_hours']} m12 hours a row (range {q['range_m12_hours'][0]} to "
+                 f"{q['range_m12_hours'][1]}), {q['jobs_of_72h']} job of 72 h, about {q['decisions']} decisions; a "
+                 f"decision costs {q['steady_decision_cpu_s']} runner CPU-s once the GP's 4,000-reading cap is "
+                 f"reached; measured peak {q['peak_mb_measured'] / 1024:.2f} GB.")
+    if u.get("m12_hours"):
+        L.append(f"- UCB: {u['m12_hours']} m12 hours a row (range {u['range_m12_hours'][0]} to "
+                 f"{u['range_m12_hours'][1]}), {u['jobs_of_72h']} jobs of 72 h, about {u['decisions']} decisions; a "
+                 f"decision costs {u['steady_decision_cpu_s']} runner CPU-s at the cap; measured peak "
+                 f"{u['peak_mb_measured'] / 1024:.2f} GB.")
+    elif u:
+        L.append(f"- UCB: not yet estimated ({u.get('missing', 'no data')}); the plan holds a placeholder.")
+    b = pace.get("before", {})
+    if b:
+        L.append(f"- Before (the old code, twin/out/checks/pace): qNIPV {b['qnipv']['m12_hours']} m12 hours and "
+                 f"{b['qnipv']['peak_gb_at_day']['365']} GB; UCB {b['ucb']['m12_hours']:,.0f} m12 hours, which no "
+                 "chain of jobs could finish.")
+    L += ["", "**Submitting (from an approval-gated ORC session; twin/orc/BRIEF.md's setup first):**", "", "```bash",
+          f"# tiers 1 and 2 (the required rows and the redo), 8 GB is ample",
+          f"TIERS=1,2 TIME={plan['job_time']} CPUS=1 MEM=8G CONSTRAINT=zen3 TWIN_CROSS_CPU=1 \\",
+          f"    bash twin/orc/orc.sh submit {rel}",
+          "# tier 3 (each fix alone in the facility): its UCB rows on the old pending matching need about 9 GB by day 120;",
+          "# submit it after tiers 1 and 2: every chain's next jobs take the last submit's settings (settings.env)",
+          f"TIERS=3 TIME={plan['job_time']} CPUS=1 MEM=16G CONSTRAINT=zen3 TWIN_CROSS_CPU=1 \\",
+          f"    bash twin/orc/orc.sh submit {rel}",
+          f"bash twin/orc/orc.sh chain {rel}      # each plan job's chain, core-hours, each row's day", "```", "",
+          "Rows checkpoint every 30 min and resume bit for bit on the same CPU model (twin/tests/test_checkpoint.py, "
+          "rerun with the new search), so CONSTRAINT must stay the same for a plan's life. Array 16646278 ran the old "
+          "code; its rows are a \"before\" comparison only and are not mixed with these.", ""]
+    return "\n".join(L)
 
 
 if __name__ == "__main__":

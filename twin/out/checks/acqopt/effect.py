@@ -95,8 +95,30 @@ def main(argv=None):
     ap.add_argument("out")
     ap.add_argument("--boot", type=int, default=4000)
     ap.add_argument("--title", default=None, help="the figure's claim, a full sentence (Doumont)")
+    ap.add_argument("--committed", default=None,
+                    help="the committed rows (twin/out/policies/rows_<lab>_140.jsonl, the old code made elsewhere): "
+                         "stands in as the old code for a BO arm with no ~old rerun here (flagged), and measures how "
+                         "far the committed rows sit from this runner's ~old reruns of the same code and seeds")
     a = ap.parse_args(argv)
     rows = load(a.rows)
+    committed, stand_in, platform = {}, [], {}
+    if a.committed:
+        for line in Path(a.committed).read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                committed.setdefault(r["policy"], {})[int(r["seed"])] = r
+        for x in [x for x in rows if "~" not in x and x in committed]:
+            if f"{x}~old" in rows:                   # the same code and seeds on another platform
+                S_ = sorted(set(rows[f"{x}~old"]) & set(committed[x]))
+                platform[x] = {name: dict(
+                    rerun_median=float(np.nanmedian([final(rows[f"{x}~old"][s], key) * sc for s in S_])),
+                    committed_median=float(np.nanmedian([final(committed[x][s], key) * sc for s in S_])),
+                    mean_abs_diff=float(np.nanmean([abs(final(rows[f"{x}~old"][s], key) - final(committed[x][s], key))
+                                                    * sc for s in S_])), n=len(S_))
+                    for key, sc, name, _ in METRICS[:2]}
+            elif x not in ("random", "sobol", "conventional", "grid", "heuristic", "tiered", "tiered_mis"):
+                rows[f"{x}~old"] = committed[x]         # stand-in, flagged in the outputs
+                stand_in.append(x)
     labs = {r["lab"] for g in rows.values() for r in g.values()}
     assert len(labs) == 1, labs
     lab = labs.pop()
@@ -105,7 +127,8 @@ def main(argv=None):
     base = sorted(x for x in rows if "~" not in x and x not in bo)
     seeds_all = sorted(set.intersection(*[set(rows[x]) for x in rows]))
     rng = np.random.default_rng(72)
-    out = dict(lab=lab, n_runs=n_runs, seeds=seeds_all, bo_arms=bo, other_arms=base, paired={}, rankings={})
+    out = dict(lab=lab, n_runs=n_runs, seeds=seeds_all, bo_arms=bo, other_arms=base, paired={}, rankings={},
+               old_from_committed_rows=stand_in, platform_check=platform)
     # ---- paired change per BO arm
     for x in bo:
         S_ = sorted(set(rows[x]) & set(rows[f"{x}~old"]))
@@ -176,39 +199,46 @@ def main(argv=None):
     (Path(a.out) / f"effect_{lab}.md").write_text(markdown(out))
     print(markdown(out))
     if a.title:
-        figure(out, Path(a.out) / f"effect_{lab}.png", a.title)
+        ref = None
+        if "random" in rows:
+            Sr = sorted(rows["random"])
+            ref = dict(height=float(np.nanmedian([final(rows["random"][s], "rec_frac") * 100 for s in Sr])),
+                       error=float(np.nanmedian([final(rows["random"][s], "rmse") for s in Sr])))
+        figure(out, Path(a.out) / f"effect_{lab}.png", a.title, ref)
     return out
 
 
-def figure(o, path, title):
-    """Each BO arm's change, new minus old on the same seed: gray dots are seeds, the black bar the mean with its
-    bootstrap 95 % interval; height on the left, model error on the right (lower is better)."""
+def figure(o, path, title, ref=None):
+    """Each BO arm's median at the last checkpoint with the old code (open circle) and the new (filled), with the
+    quartiles over seeds; random search's median as the labeled reference line (``ref``: {"height", "error"})."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
     arms = list(o["paired"])
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 1.1 + 0.75 * len(arms)), sharey=True)
-    for ax, key, unit in ((axes[0], "height", "recommended recipe, points of the tallest"),
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 1.5 + 0.8 * len(arms)), sharey=True)
+    for ax, key, unit in ((axes[0], "height", "recommended recipe, % of the tallest forest"),
                           (axes[1], "error", "held-out RMSE of ln H")):
         for i, x in enumerate(arms):
             r = o["paired"][x][key]
-            d = np.array(r["new"]) - np.array(r["old"])
             y = len(arms) - 1 - i
-            ax.plot(d, y + np.linspace(-0.18, 0.18, len(d)), "o", color="#9a9a9a", ms=4)
-            lo, hi = r["delta_mean_ci95"]
-            ax.plot([lo, hi], [y, y], color="#111111", lw=2.4)
-            ax.plot([r["delta_mean"]], [y], "|", color="#111111", ms=14, mew=2.4)
-        ax.axvline(0, color="#555555", lw=0.8)
-        ax.set_xlabel(f"new minus old: {unit}")
+            ax.plot(r["old_q"], [y + 0.14] * 2, color="#9a9a9a", lw=1.4)
+            ax.plot(r["new_q"], [y - 0.14] * 2, color="#111111", lw=1.4)
+            ax.plot([r["old_median"]], [y + 0.14], "o", mfc="white", mec="#777777", ms=8, mew=1.5)
+            ax.plot([r["new_median"]], [y - 0.14], "o", color="#111111", ms=8)
+        if ref and ref.get(key) is not None:
+            ax.axvline(ref[key], color="#2166ac", lw=1.2, ls="--")
+            ax.text(ref[key], len(arms) - 0.45, " random search", color="#2166ac", fontsize=10, va="bottom")
+        ax.set_xlabel(unit)
         ax.tick_params(left=False)
+        ax.set_ylim(-0.6, len(arms) - 0.1)
     axes[0].set_yticks(range(len(arms)))
     axes[0].set_yticklabels([LABEL.get(x, x) for x in reversed(arms)])
-    axes[1].text(0.98, 0.02, "lower is better", transform=axes[1].transAxes, ha="right", color="#555555", fontsize=9)
-    axes[0].text(0.98, 0.02, "higher is better", transform=axes[0].transAxes, ha="right", color="#555555", fontsize=9)
+    fig.text(0.5, 0.012, "open circle: old code    filled: both fixes    bars: quartiles over seeds",
+             ha="center", color="#555555", fontsize=10)
     fig.suptitle(title, fontsize=13)
     fig.text(0.005, 0.005, "SIMULATED", color="#888888", fontsize=9)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.07, 1, 0.93))
     fig.savefig(path, dpi=130)
     plt.close(fig)
 
@@ -241,6 +271,18 @@ def markdown(o):
                  f"{_f(e['old_median'], 2)} → {_f(e['new_median'], 2)} | {e['delta_mean']:+.2f} "
                  f"[{_f(e['delta_mean_ci95'][0], 2)}, {_f(e['delta_mean_ci95'][1], 2)}] | {e['seeds_better']} of "
                  f"{e['n']} | {_f(e['wilcoxon_p'], 3)} | {r['policy_s']['old']:.0f} → {r['policy_s']['new']:.0f} |")
+    if o.get("old_from_committed_rows"):
+        L += ["", "Old code for " + ", ".join(LABEL.get(x, x) for x in o["old_from_committed_rows"]) +
+              ": the committed rows (made on another CPU and Python), not a rerun here; see the platform check."]
+    if o.get("platform_check"):
+        L += ["", "**Platform check** (the same old code and seeds: committed rows against this runner's reruns):", "",
+              "| Arm | Height: committed → rerun (median) | Mean seed-by-seed difference | Error: committed → rerun | "
+              "Mean difference |", "|---|---|---|---|---|"]
+        for x, pc in o["platform_check"].items():
+            h, e = pc["height"], pc["error"]
+            L.append(f"| {LABEL.get(x, x)} | {h['committed_median']:.0f} → {h['rerun_median']:.0f} | "
+                     f"{h['mean_abs_diff']:.1f} points | {e['committed_median']:.2f} → {e['rerun_median']:.2f} | "
+                     f"{e['mean_abs_diff']:.2f} |")
     R, Bt = o["rankings"], o["bootstrap"]
     L += ["", "**Rankings** (median over seeds; non-BO arms use the same rows in both):", "",
           "| | Old code | New code |", "|---|---|---|",

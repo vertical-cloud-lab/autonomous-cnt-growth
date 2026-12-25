@@ -42,8 +42,18 @@ batched finite differences. The best 2 end points are polished for up to 200 mor
 best of the optimized starts and the list, so it never scores below the old pick on the same model. Differential
 evolution is used in one place only: the film choice in `catalyst_lots`, which must stay at least 0.05 (unit range)
 from every lot in stock and from every film already chosen, a non-convex constraint. There are no random restarts,
-so a checkpointed row resumes bit for bit. byu-vcl issue 591 (the same work for the alloy twin) could not be read
-from this runner, so nothing was reused from it.
+so a checkpointed row resumes bit for bit.
+
+**byu-vcl issue 591** (the same work for the alloy twin, in progress on 2026-12-25) takes the same approach:
+gradients where the inputs allow, a genetic algorithm only for nonlinear constraints (its n-choose-k element limits),
+no slot encoding. Its code is for alloy compositions, so nothing was copied. Its thread adds two things. Sterling
+found the same never-cleared pending designs there, and he asked for library optimizers rather than hand-written
+ones: Ax where the problem fits, otherwise BoTorch's `optimize_acqf` and its mixed variants. Here the optimizer is
+scipy's L-BFGS-B driven the way BoTorch's `gen_candidates_scipy` drives it, the acquisition functions are BoTorch's
+(qLogNEI, qUCB) or this repo's (qNIPV, the sparse scores), and the genetic algorithm is scipy's
+`differential_evolution`. A run's three stripes come from one design and the film is pinned per lot. That maps onto
+`optimize_acqf_mixed` with one `fixed_features` entry per lot and an input transform for the stripes. Switching to
+it, and checking that it reaches the same values on the same models, is listed as follow-up work in the report.
 
 **On the same fitted model** ([`search_check.py`](search_check.py): child 2's truth, decision 10, 207 stripes,
 seeds 0 and 1; [`summary.md`](summary.md)): the search beat the old list's best in every check, for every arm.
