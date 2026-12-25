@@ -1,5 +1,7 @@
 # What options B and C change in the digital twin, in operations and in cost
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind the twin numbers quoted here (56 % of the year's hours growing; the optimizer) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../../twin/PROVISIONAL.md).
+
 Issue 84, child 1. Agent-proposed. The twin (issue 72; `twin/` on its children's branches, numbers in
 [`media/narrated/2026-12-13-v4/twin_numbers.json`](../../../media/narrated/2026-12-13-v4/twin_numbers.json)) and the
 operations model ([`operations/`](../../../operations/README.md)) were built for today's cell (option A). Neither

@@ -1,5 +1,7 @@
 # The autonomous lab against the conventional lab (twin child 6, issue 72)
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this report (the sparse-GP arms and the campaign engine's stand-ins included) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until its results are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
+
 > **PRELIMINARY.** Most of this report rests on stand-in campaigns run on the GitHub runner: 16 seeds per arm on the
 > campaign run's virtual lab (PR 70), with stand-ins for the twin's facility, truth and policies. A first year on the
 > integrated twin (child 5's engine with children 1, 2 and 4's modules, four arms, 12 seeds) ran here too and has its

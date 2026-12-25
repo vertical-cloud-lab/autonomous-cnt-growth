@@ -1,6 +1,8 @@
 <!-- Rendered by `python twin/orc/brief.py render` from BRIEF.template.md, twin/out/bench/sizing.json and the plan files; edit the template, not this file. -->
 # Brief for an approval-gated ORC session: the CNT twin's grid (ready to post)
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this brief's hours and memory had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../PROVISIONAL.md).
+
 Sterling: to start the session, post the text between the two rules below as a comment on PR 77, once the stacked
 PR from issue 72's resumed child 5 is merged into `claude/twin-repro`, so the session's commits land there. If
 another run is still pushing to PR 77, post it on issue 72 instead (CLAUDE.md, "BYU supercomputer"). Begin the

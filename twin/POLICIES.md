@@ -1,5 +1,7 @@
 # Twin policies and surrogates (child 4, issue 72)
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind the results on this page had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](PROVISIONAL.md).
+
 What decides the next growth runs in the CNT twin, and the models those decisions learn from. The CNT counterpart
 of byu-vcl's `vertical-lab/twin/policies.py` and its round-2 and round-3 policies (`twin/opt/policies2.py`,
 `policies3.py`). What was ported and what was left out is in [`PORTING.md`](PORTING.md).

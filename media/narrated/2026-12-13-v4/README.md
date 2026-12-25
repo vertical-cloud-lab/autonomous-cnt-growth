@@ -1,5 +1,7 @@
 # Narrated status v4, 2026-12-13
 
+> **Provisional (issue 72, 2026-12-25).** The Bayesian-optimization arms behind this video's twin cards (`twin_numbers.json`) had two faults: runs that had landed stayed pending in the twin's facility (`Policy.inflight()` matched by recipe, not by request), and the acquisition function was scored on a fixed candidate list instead of being optimized. Both are fixed; until they are redone, treat them as provisional. Status and the full list: [`twin/PROVISIONAL.md`](../../../twin/PROVISIONAL.md).
+
 For Rob Davis and Brian Jensen: where the autonomous CNT forest instrument stands, built from Sterling's 18
 timestamped YouTube comments on v3 ([9ttOTTqbNMw](https://www.youtube.com/watch?v=9ttOTTqbNMw), script in
 [`../2026-12-12-v3/`](../2026-12-12-v3/)) and from everything the runs on PR 70 produced since.
