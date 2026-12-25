@@ -1,0 +1,25 @@
+[
+ {
+  "arm": "qnipv",
+  "k": 800,
+  "m": 16,
+  "stripes": 2301,
+  "readings": 7788,
+  "n_cond": 4000,
+  "pending_runs": 20,
+  "acq_search": "optimize",
+  "pending_match": "id",
+  "picks": 16,
+  "search_nit_median": 40.5,
+  "search_converged": 1.0,
+  "cpu_s": 251.16,
+  "wall_s": 560.8,
+  "parts": {
+   "fit": 39.49,
+   "candidates": 0.0,
+   "search": 211.41
+  },
+  "maxrss_mb": 1154.4,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+ }
+]

@@ -1,0 +1,94 @@
+[
+ {
+  "arm": "qnipv~list",
+  "k": 100,
+  "m": 0,
+  "stripes": 282,
+  "readings": 954,
+  "n_cond": 954,
+  "pending_runs": 4,
+  "acq_search": "list",
+  "pending_match": "id",
+  "picks": 0,
+  "search_nit_median": null,
+  "search_converged": null,
+  "cpu_s": 40.65,
+  "wall_s": 123.61,
+  "parts": {
+   "fit": 37.91,
+   "candidates": 0.0,
+   "list_qnipv": 2.69
+  },
+  "maxrss_mb": 742.9,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ {
+  "arm": "qnipv~list",
+  "k": 200,
+  "m": 0,
+  "stripes": 576,
+  "readings": 1953,
+  "n_cond": 1953,
+  "pending_runs": 4,
+  "acq_search": "list",
+  "pending_match": "id",
+  "picks": 0,
+  "search_nit_median": null,
+  "search_converged": null,
+  "cpu_s": 42.85,
+  "wall_s": 129.55,
+  "parts": {
+   "fit": 35.1,
+   "candidates": 0.0,
+   "list_qnipv": 7.68
+  },
+  "maxrss_mb": 822.5,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ {
+  "arm": "qnipv~list",
+  "k": 400,
+  "m": 0,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_runs": 4,
+  "acq_search": "list",
+  "pending_match": "id",
+  "picks": 0,
+  "search_nit_median": null,
+  "search_converged": null,
+  "cpu_s": 68.83,
+  "wall_s": 196.21,
+  "parts": {
+   "fit": 36.67,
+   "candidates": 0.0,
+   "list_qnipv": 32.01
+  },
+  "maxrss_mb": 1254.0,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ {
+  "arm": "qnipv~list",
+  "k": 400,
+  "m": 16,
+  "stripes": 1140,
+  "readings": 3867,
+  "n_cond": 3867,
+  "pending_runs": 20,
+  "acq_search": "list",
+  "pending_match": "id",
+  "picks": 0,
+  "search_nit_median": null,
+  "search_converged": null,
+  "cpu_s": 68.38,
+  "wall_s": 166.85,
+  "parts": {
+   "fit": 35.99,
+   "candidates": 0.0,
+   "list_qnipv": 32.25
+  },
+  "maxrss_mb": 1260.7,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+ }
+]

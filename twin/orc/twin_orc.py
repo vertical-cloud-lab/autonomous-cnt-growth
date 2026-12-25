@@ -104,6 +104,11 @@ def left_by_job(d: Path) -> dict:
 
 def cmd_todo(d: Path, exclude: str):
     skip = {int(x) for x in re.split(r"[ ,]+", exclude or "") if x.strip()}
+    # TIERS (e.g. "1,2"): only the plan jobs of those tiers, for a plan whose jobs carry one (issue 72, 2026-12-25)
+    tiers = {x.strip() for x in re.split(r"[ ,]+", os.environ.get("TIERS", "")) if x.strip()}
+    if tiers:
+        tier_of = {int(j["job"]): str(j.get("tier", "")) for j in load(plan_in(d))["jobs"]}
+        skip |= {k for k, t in tier_of.items() if t not in tiers}
     todo = [k for k, rs in left_by_job(d).items() if rs and k not in skip]
     if todo:
         print(array_spec(todo))
