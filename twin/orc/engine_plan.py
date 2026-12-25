@@ -156,17 +156,15 @@ def main(argv=None) -> int:
     base = c70_base()
     est = []
     notes = {}
-    done = set()                      # rows the runner already made with the new search (same code, same seeds)
+    done = {}                         # rows the runner already made with the new search (same code, same seeds)
     for f in sorted(B.RUNS.glob("engine_opt_*.slice-runner-*.jsonl")):
         for line in f.read_text().splitlines():
             if line.strip():
-                done.add(json.loads(line).get("run_id"))
-    skipped = []
+                r = json.loads(line)
+                done[r.get("run_id")] = r
+    skipped, calib = [], []
     for name in ("engine_opt_1y", "engine_opt_10y"):
         for c in B.cfgs_of(name):
-            if B.run_id(c) in done:
-                skipped.append(B.run_id(c))
-                continue
             pol, _ = B.c70_arm(c["arm"])
             y = round(c["years"], 6)
             b0 = base.get((pol, y)) or base.get((pol, 10.0)) or base.get((pol, 1.0))
@@ -179,8 +177,20 @@ def main(argv=None) -> int:
                 w, how = per_pick(cell, k2, b)
                 sec += n * w
                 parts.append(f"{n:,.0f} {kind if pol != 'ucb' else 'UCB (as EI)'} picks of B{b} ({how})")
+            if B.run_id(c) in done:       # made on the runner: left out, and its measured time calibrates the rest
+                skipped.append(B.run_id(c))
+                meas = (done[B.run_id(c)].get("timing") or {}).get("total_s")
+                if meas:
+                    calib.append(dict(run_id=B.run_id(c), measured_s=round(float(meas), 1), estimated_s=round(sec, 1)))
+                continue
             est.append((B.run_id(c), sec * ORC_FACTOR))
             notes[(pol, y)] = f"old rows without acquisition {bsec:.0f} s + " + "; ".join(parts)
+    # The stand-ins' per-pick seconds undercount the engine's own rows (log EI from day 0 makes dearer picks, and
+    # every decision is logged): scale the c70 estimates by the measured over the estimated seconds of the rows the
+    # runner made, when that is above 1. Measured on log EI only, so the other arms' scale is an assumption.
+    ratio = st.median(x["measured_s"] / x["estimated_s"] for x in calib) if calib else 1.0
+    scale = max(1.0, ratio)
+    est = [(r, s * scale) for r, s in est]
     total = sum(s for _, s in est)
     jobs_n = max(1, math.ceil(total / (WORKERS * JOB_WALL_H * 3600.0 * 0.85)))
     bins = B._lpt(est, jobs_n)
@@ -188,8 +198,11 @@ def main(argv=None) -> int:
     cp = dict(name=f"{a.name}-c70", experiments=["engine_opt_1y", "engine_opt_10y"], n_runs=len(est),
               est_core_h=round(total / 3600.0, 2), workers=WORKERS, hours=JOB_WALL_H, code_tree=tree, commit=commit,
               made_utc=made, too_long=[], done_on_runner=skipped,
-              est=dict(basis="m12 hours at ORC's factor 1.73 on the runner's loaded seconds (pick_cost.json); see "
-                             "notes", orc_factor=ORC_FACTOR,
+              est=dict(basis="m12 hours at ORC's factor 1.73 on the runner's loaded seconds (pick_cost.json), times "
+                             "the calibration; see notes", orc_factor=ORC_FACTOR,
+                       calibration=dict(scale=round(scale, 3), rows=calib,
+                                        note="median of measured over estimated runner seconds of the c70 rows made "
+                                             "on the runner (log EI only); applied to every c70 row when above 1"),
                        notes={f"{p} {y:g}y": v for (p, y), v in sorted(notes.items())}),
               jobs=[dict(job=i, est_core_h=round(b_[0] / 3600.0, 2), est_wall_h=round(b_[0] / 3600.0 / WORKERS, 2),
                          max_row_h=round(max([d[r] for r in b_[1]] + [0.0]) / 3600.0, 3), runs=b_[1])
@@ -246,6 +259,19 @@ def markdown(name: str, sp: dict, cp: dict) -> str:
                   "search and the same code (`" + "`, `".join(cp["done_on_runner"][:3]) +
                   ("`, ..." if len(cp["done_on_runner"]) > 3 else "`") + "; `twin/out/bench/runs/engine_opt_1y."
                   "slice-runner-*.jsonl`)."]
+    cal = cp["est"].get("calibration") or {}
+    if cal.get("rows"):
+        L += ["", "Those rows also calibrate the c70 estimates: they took " +
+                  " and ".join(f"{x['measured_s']:,.0f} s" for x in cal["rows"]) + " on the runner against " +
+                  " and ".join(f"{x['estimated_s']:,.0f} s" for x in cal["rows"]) + " estimated from the stand-ins' "
+                  f"picks (log EI from day 0 makes dearer picks, and every decision is logged), so every c70 row is "
+                  f"costed at {cal['scale']:.2f} times its pick-based estimate. That scale was measured on log EI "
+                  "only; the other arms may differ."]
+    longest = max(j["max_row_h"] for j in cp["jobs"])
+    if longest > 18.0:
+        L += ["", f"**Before submitting:** the longest c70 rows (ten years) are estimated at {longest:.0f} m12 hours "
+                  "each, close to the `TIME=24:00:00` in the command below. Give those jobs more time, or run the "
+                  "ten-year rows as their own jobs with a longer limit, so none is cut off."]
     L += ["", f"Total: {sp['est']['m12_hours'] + cp['est_core_h']:,.0f} m12 core-hours "
               f"({sp['est']['m12_hours']:,.0f} stand-in, {cp['est_core_h']:,.0f} c70). The c70 rows are packed into "
               f"{len(cp['jobs'])} jobs of {cp['workers']} rows at a time, about {JOB_WALL_H:g} h of wall each by "
