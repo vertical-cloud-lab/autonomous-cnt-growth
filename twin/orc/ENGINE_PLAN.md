@@ -1,7 +1,7 @@
 <!-- Written by twin/orc/engine_plan.py with its two plan files; rerun it rather than editing. -->
 # The ORC plan for the campaign engine's search fix (issue 72, 2026-12-25; not submitted)
 
-Plan files: [`engine-search-standin.json`](../out/bench/plans/engine-search-standin.json) (child 6's stand-in rows, a Slurm array) and [`engine-search-c70.json`](../out/bench/plans/engine-search-c70.json) (the engine's own BO arms, a bench plan for `orc.sh`), cut at commit `171acd0` (code tree `a7fe04c3083fc79d`). Nothing here was submitted. It is separate from [`FIX_PLAN.md`](FIX_PLAN.md), which is pinned to its own commit and is not changed by this plan.
+Plan files: [`engine-search-standin.json`](../out/bench/plans/engine-search-standin.json) (child 6's stand-in rows, a Slurm array) and [`engine-search-c70.json`](../out/bench/plans/engine-search-c70.json) (the engine's own BO arms, a bench plan for `orc.sh`), cut at commit `3a02ccd` (code tree `a7fe04c3083fc79d`). Nothing here was submitted. It is separate from [`FIX_PLAN.md`](FIX_PLAN.md), which is pinned to its own commit and is not changed by this plan.
 
 Both parts use the new search: each pick of the greedy batch optimized over the continuous recipe space (simulation/campaign/engine.py `search_batch`). The runner redid the stand-ins' BO arms on 16 seeds to one year (the cell) and two (the furnace with the optimizer); see [`twin/report/out_engine_fix/`](../report/out_engine_fix/tables.md). What follows is what did not fit.
 
@@ -11,16 +11,16 @@ Both parts use the new search: each pick of the greedy batch optimized over the 
 | stand-in | the cell, old list (control, same machine), 10 years, seeds 0 to 15 | 16 | 2.6 | 0.16 |
 | stand-in | the furnace with the optimizer, new search, 5 years, seeds 0 to 15 | 16 | 3.5 | 0.22 |
 | stand-in | the furnace with the optimizer, old list (control), 5 years, seeds 0 to 15 | 16 | 0.3 | 0.02 |
-| c70 | `engine_opt_1y`: qNIPV, qNIPV per cell minute, UCB, log EI, hybrid; seeds 0 to 11, a year | 58 | | |
-| c70 | `engine_opt_10y`: the same five arms, seeds 0 to 15, ten years | 80 | 1,392.1 (both c70 rows) | 21.78 |
+| c70 | `engine_opt_1y`: qNIPV, qNIPV per cell minute, UCB, log EI, hybrid; seeds 0 to 11, a year | 57 | | |
+| c70 | `engine_opt_10y`: the same five arms, seeds 0 to 15, ten years | 80 | 1,373.0 (both c70 rows) | 21.52 |
 
-Left out of the c70 plan: 2 rows the runner already made with the new search and the same code (`c70_ei~opt_s0_1y`, `c70_ei~opt_s1_1y`; `twin/out/bench/runs/engine_opt_1y.slice-runner-*.jsonl`).
+Left out of the c70 plan: 3 rows the runner already made with the new search and the same code (`c70_ei~opt_s0_1y`, `c70_ei~opt_s1_1y`, `c70_ei~opt_s3_1y`; `twin/out/bench/runs/engine_opt_1y.slice-runner-*.jsonl`).
 
-Those rows also calibrate the c70 estimates: they took 4,914 s and 4,797 s on the runner against 2,073 s and 2,073 s estimated from the stand-ins' picks (log EI from day 0 makes dearer picks, and every decision is logged), so every c70 row is costed at 2.34 times its pick-based estimate. That scale was measured on log EI only; the other arms may differ.
+Those rows also calibrate the c70 estimates: they took 4,914 s, 4,797 s and 2,482 s on the runner against 2,073 s, 2,073 s and 2,073 s estimated from the stand-ins' picks (log EI from day 0 makes dearer picks, and every decision is logged), so every c70 row is costed at 2.31 times its pick-based estimate. That scale was measured on log EI only; the other arms may differ.
 
 **Before submitting:** the longest c70 rows (ten years) are estimated at 22 m12 hours each, close to the `TIME=24:00:00` in the command below. Give those jobs more time, or run the ten-year rows as their own jobs with a longer limit, so none is cut off.
 
-Total: 1,453 m12 core-hours (61 stand-in, 1,392 c70). The c70 rows are packed into 41 jobs of 4 rows at a time, about 10 h of wall each by estimate.
+Total: 1,434 m12 core-hours (61 stand-in, 1,373 c70). The c70 rows are packed into 41 jobs of 4 rows at a time, about 10 h of wall each by estimate.
 
 **How the estimates were made** (m12 hours, ORC's factor 1.73 on this runner's seconds): an old row's measured seconds without its acquisition, plus the picks a row makes (the engine's schedule: 7 a decision to 560 runs, 16 to 2,000, 112 to 11,708, then 56 designs grown 4 times) times the new search's seconds a pick, measured by acquisition kind on the runner's stand-in rows ([`pick_cost.json`](../out/checks/engine_search/pick_cost.json)). Those were measured with four rows at once on the runner's four vCPUs, so they are on the high side. UCB was not measured; it is costed as log EI. qNIPV picks from 1,024 candidates are costed at 1.1 times the measured 512-candidate picks.
 
