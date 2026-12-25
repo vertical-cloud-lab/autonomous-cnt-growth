@@ -195,7 +195,8 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
         arm = d.name.split("_y")[0].replace("standin_", "")
         o = out.setdefault(arm, dict(decisions=0, picks=0, above=0, equal=0, below=0, raw=0, status_nonzero=0,
                                      cpu=[], ratio_qnipv=[], diff_ei=[], cpu_decision=[],
-                                     bound=dict(qnipv=[0, 0, 0], ei=[0, 0, 0])))
+                                     bound=dict(qnipv=[0, 0, 0], ei=[0, 0, 0]),
+                                     near=dict(qnipv=[np.zeros(10), np.zeros(10), 0], ei=[np.zeros(10), np.zeros(10), 0])))
         for line in f.read_text().splitlines():
             r = json.loads(line)
             # where the picks sit: inputs on a bound of the recipe box (0 or 1 in unit terms), optimized picks
@@ -209,6 +210,12 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
                 b[0] += int(on(Up).sum())
                 b[1] += int(on(Ur).sum())
                 b[2] += int(Up.size)
+                # within 0.02 of a bound, per input: a like-for-like measure (a uniform list has about 4 % there)
+                nr = lambda U: (U < 0.02) | (U > 0.98)
+                c = o["near"]["qnipv" if r["kind"].startswith("qnipv") else "ei"]
+                c[0] += nr(Up).sum(0)
+                c[1] += nr(Ur).sum(0)
+                c[2] += len(Up)
             o["decisions"] += 1
             o["cpu_decision"].append(sum(p["cpu_s"] for p in r["picks"]))
             for p in r["picks"]:
@@ -230,6 +237,17 @@ def search_log_stats(root=Path("/tmp/declogs")) -> dict | None:
         o["qnipv_ratio_q"], o["ei_logdiff_q"] = q(o.pop("ratio_qnipv")), q(o.pop("diff_ei"))
         o["inputs_on_bound"] = {k: dict(optimized=v[0] / v[2], list_best=v[1] / v[2], inputs=v[2])
                                 for k, v in o.pop("bound").items() if v[2]}
+        sys.path.insert(0, str(HERE.parents[1] / "simulation" / "campaign"))
+        from virtual_lab import NAMES
+        nb = {}
+        for k, (a, b, n) in o.pop("near").items():
+            if not n:
+                continue
+            top = sorted(range(len(NAMES)), key=lambda j: -a[j])[:3]
+            nb[k] = dict(optimized=float(a.sum() / (n * len(NAMES))), list_best=float(b.sum() / (n * len(NAMES))),
+                         picks=int(n), by_input={NAMES[j]: [float(a[j] / n), float(b[j] / n)] for j in range(len(NAMES))},
+                         top=[NAMES[j] for j in top])
+        o["inputs_near_bound"] = nb
     return out
 
 
@@ -414,6 +432,15 @@ def summarize() -> dict:
                 AA = {a: {sd: ca[sd] for sd in ca}, b: {sd: cb[sd] for sd in cb}}
                 eff[f"{pre}_y{y}"]["cost_per_tested"] = paired(AA, a, b, lambda v: v, higher_better=False)
     s["effects"] = eff
+    # the cell's best recipe along year one (the new search falls behind after the switch to EI, then catches up)
+    if "cell_new" in A and "cell_old" in A:
+        pct = lambda r, d: None if best(r, d) is None else 100 * best(r, d)
+        med = lambda v: float(np.median([x for x in v if x is not None]))
+        s["cell_best_along_year1"] = {
+            str(d): dict(new=med([pct(r, d) for r in A["cell_new"].values()]),
+                         old=med([pct(A["cell_old"][sd], d) for sd in A["cell_new"] if sd in A["cell_old"]]),
+                         paired=paired(A, "cell_new", "cell_old", lambda r, d=d: pct(r, d)))
+            for d in (150, 200, 250, 300, 365)}
     # rankings at year 1: which arm recommends the tallest forest, and which has the best model, old and new
     rank = {}
     for name, (ck, fk) in (("old", ("cell_old", "furn_bo_old")), ("new", ("cell_new", "furn_bo_new"))):
@@ -511,6 +538,13 @@ def tables(s) -> str:
               f"(`bom/bom.csv`), ${cap[1] / 1000:.1f}k a year amortized (${cap[0] / 1000:.1f}k to "
               f"${cap[2] / 1000:.1f}k); the report's comparison table used $56.6k, from the BOM when it was made, so "
               "compare the costs with capital within this page only.", ""]
+    ba = s.get("cell_best_along_year1")
+    if ba:
+        L += ["## The cell's best recipe along year one (same seeds)", "",
+              "| Day | Each pick optimized | Old candidate list | Paired difference (points) |", "|---|---|---|---|"]
+        for d, o in ba.items():
+            L.append(f"| {d} | {o['new']:.0f} % | {o['old']:.0f} % | {_eff(o['paired'])} |")
+        L.append("")
     L += ["## Effect of the fix (new search minus old list, same seeds)", "",
           "| Arm, horizon | Best recipe (points of the maximum) | Seeds within 5 % (share) | Model error, furnace "
           "recipes (points) | Model error, all inputs (points) | Coverage (share) | Tested forests | Cost per tested "
@@ -547,12 +581,18 @@ def tables(s) -> str:
             q = lambda v, nd=2: "–" if not v else " / ".join(f"{x:.{nd}f}" for x in v)
             L.append(f"| {arm} | {o['decisions']} | {o['picks']} | {o['above']} | {o['equal']} | {o['below']} | "
                      f"{o['raw']} | {q(o['qnipv_ratio_q'])} | {q(o['ei_logdiff_q'])} | {q(o['cpu_pick_q'])} s |")
-        L += ["", "Where the picks sit: the share of a pick's ten inputs on a bound of the recipe box (unit 0 or 1), "
-                  "the optimized pick against the list's best run at the same pick.", ""]
+        L += ["", "Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of the recipe box "
+                  "(unit terms; a uniform list puts about 4 % there), the optimized pick against the list's best run "
+                  "at the same pick, with the three inputs most often there; then the share exactly on a bound.", ""]
         for arm, o in sl.items():
-            for kind, b in (o.get("inputs_on_bound") or {}).items():
+            for kind, b in (o.get("inputs_near_bound") or {}).items():
+                tops = ", ".join(f"{nm} {100 * b['by_input'][nm][0]:.0f} % ({100 * b['by_input'][nm][1]:.0f} %)"
+                                 for nm in b["top"])
+                ex = (o.get("inputs_on_bound") or {}).get(kind)
                 L.append(f"- {arm}, {kind}: optimized {100 * b['optimized']:.0f} %, the list's best "
-                         f"{100 * b['list_best']:.0f} % ({b['inputs']:,} inputs)")
+                         f"{100 * b['list_best']:.0f} % ({b['picks']:,} picks); most often {tops}"
+                         + (f"; exactly on a bound {100 * ex['optimized']:.0f} % against {100 * ex['list_best']:.0f} %"
+                            if ex else ""))
         L.append("")
     sm = s.get("same_model")
     if sm:
@@ -600,18 +640,24 @@ def tables(s) -> str:
 # ------------------------------------------------------------------ figures
 def _spread(ys, lo, hi, gap):
     """Direct-label positions (axis fractions) for line ends at ``ys``: in order, at least ``gap`` apart, inside
-    [lo, hi]."""
+    [lo, hi], each crowded group centered on its lines' ends (so no label drifts far from its line)."""
     order = sorted(range(len(ys)), key=lambda k: ys[k])
-    pos = [0.0] * len(ys)
-    last = None
-    for k in order:
-        y = max(ys[k], lo) if last is None else max(ys[k], last + gap)
-        pos[k] = last = y
-    over = (last or 0.0) - hi
-    if over > 0:                                   # push the stack down from the top, keeping the gaps
-        for n, k in enumerate(reversed(order)):
-            pos[k] = min(pos[k], hi - n * gap)
-    return pos
+    clusters = [[k] for k in order]
+
+    def place(cl):
+        c = sum(ys[k] for k in cl) / len(cl)
+        start = min(max(c - gap * (len(cl) - 1) / 2, lo), hi - gap * (len(cl) - 1))
+        return {k: start + i * gap for i, k in enumerate(cl)}
+    while True:
+        pos = {}
+        for cl in clusters:
+            pos.update(place(cl))
+        for i in range(len(clusters) - 1):
+            if pos[clusters[i + 1][0]] - pos[clusters[i][-1]] < gap - 1e-12:
+                clusters[i] = clusters[i] + clusters.pop(i + 1)
+                break
+        else:
+            return [pos[k] for k in range(len(ys))]
 
 
 def figures(s):
@@ -645,7 +691,7 @@ def figures(s):
         keys = list(ends)
         y0, y1 = ax.get_ylim()
         fr = [(ends[k][0] - y0) / (y1 - y0) for k in keys]
-        pos = _spread(fr, 0.02, 0.98, 0.09)
+        pos = _spread(fr, 0.02, 0.98, 0.06)
         for k, yf in zip(keys, pos):
             ax.annotate(end[k], (1.0, (ends[k][0] - y0) / (y1 - y0)), xycoords="axes fraction",
                         xytext=(1.02, yf), textcoords="axes fraction", color=ends[k][1], fontsize=F.SMALL_PT,
