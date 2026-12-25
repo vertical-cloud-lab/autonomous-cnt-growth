@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-12-12T23:55:54Z",
-  "git_commit": "233874ae1d83f881c87edf73f28ee25c27f35eff",
+  "generated_utc": "2026-12-25T18:17:02Z",
+  "git_commit": "605d1e76e095944e38e53d3eb57b3340ba5f1b2c",
   "git_dirty": false,
   "sources": [
     "twin/figures/make_figures.py",
     "twin/out/throughput",
     "media/figures-v3/style.py"
   ],
-  "command": "python twin/figures/make_figures.py",
-  "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "command": "python twin/figures/make_figures.py (regenerated 2026-12-25 for issue 72 after the twin/out/throughput rerun; the four PNGs came out byte-identical)",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "matplotlib": "3.11.2",
     "numpy": "2.5.5"
@@ -18,12 +18,12 @@
     {
       "path": "SOURCES.md",
       "bytes": 1194,
-      "sha256": "a02e67a32fd5cb5ce6a446830eaa7f5dcfc70322ea674d62994455a49228c40d"
+      "sha256": "bccd72042233862f90100c6285fe5e015f261228442fc5762b180a83463c6105"
     },
     {
       "path": "cell_hours.json",
       "bytes": 1149,
-      "sha256": "ba845baef5d1f2c7a355176f70a366b2ac039345fb45b3167d8477e38d1745e5"
+      "sha256": "c4667c6211dfe1e0932bfe3ddf362e4d8bd5fdb4267cefcc96a03af86e66ba17"
     },
     {
       "path": "cell_hours.png",
@@ -33,7 +33,7 @@
     {
       "path": "cumulative.json",
       "bytes": 1289,
-      "sha256": "31d3a6345db833a059eb602460c565365a61966e1a4b2a62efdf2f2fca8f70e6"
+      "sha256": "54c8af7b46879a43689c63630013b7a1dd42a9d54a90df1f7b5e88df797fb050"
     },
     {
       "path": "cumulative.png",
@@ -43,7 +43,7 @@
     {
       "path": "throughput_cases.json",
       "bytes": 2265,
-      "sha256": "73283b6c5556304f718129c27c3d71eec8b1b9b07418b4bc433fa8633c41f1a2"
+      "sha256": "ad497e3a7c156f1ac5fb6ea40a951768df47d6a006f88ec4ca789bf7fcf09846"
     },
     {
       "path": "throughput_cases.png",
@@ -53,7 +53,7 @@
     {
       "path": "utilization.json",
       "bytes": 1441,
-      "sha256": "1fa143c765d5a21f44b7c5bd958c0809f5006ce0afed34c17fab925cfa92f957"
+      "sha256": "09fdb82523f58f48420c2d625222e99e92337a326bad8f826138dd811fb12610"
     },
     {
       "path": "utilization.png",
