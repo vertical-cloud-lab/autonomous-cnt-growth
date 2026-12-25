@@ -56,8 +56,8 @@ release notes).
   - The engine's log-EI year with the new search (`c70_ei~opt`), 3 of 12 seeds, 41 to 82 min a row on the runner (two
     at a time): seed 0 best recipe 89 % against 85 % on the old list, model error 182 % against 133 %; seed 1 82 %
     against 88 %, 303 % against 148 %; seed 3 84 % against 95 %, 14,714 % against 145 %. Seed 2 was stopped at its
-    183rd of 204 decisions when the run ran out of time; its partial log is in the later log bundle, and the seed
-    stays in the ORC plan. Too few to compare; the other 9 seeds are in the ORC plan.
+    183rd of 204 decisions when the run ran out of time (its partial log is in the later log bundle). Too few to
+    compare; the other 9 seeds are in the ORC plan.
   - Tests: none failed. The new `twin/tests/test_engine_search.py` 4 passed; `test_acqopt` and `test_slices` 10;
     `test_smoke` and `test_pending` 19; every quick `test_policies` test (56, over three runs, the 6 sparse-arm ones
     included); `test_repro`'s 12 quick tests and its slow `c70` row bit-for-bit test; the report's tests 14.
