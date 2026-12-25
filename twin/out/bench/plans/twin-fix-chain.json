@@ -1,0 +1,1857 @@
+{
+ "name": "twin-fix-chain",
+ "experiments": [
+  "fix_gp_1y",
+  "fix_loop_virtual",
+  "fix_loop_truth2",
+  "fix_child6",
+  "fix_modes_1y",
+  "fix_modes_120d"
+ ],
+ "n_runs": 476,
+ "chain": true,
+ "workers": 1,
+ "job_time": "3-00:00:00",
+ "mem": "16G",
+ "code_tree": "f935f5ee7f6d5d0e",
+ "commit": "d4413c3eec1b81882626b80ba289b19792339e44",
+ "made_utc": "2026-12-25T13:11:33Z",
+ "tiers": {
+  "1": {
+   "jobs": 24,
+   "rows": 24,
+   "m12_hours": 3919.2
+  },
+  "2": {
+   "jobs": 37,
+   "rows": 380,
+   "m12_hours": 126.2
+  },
+  "3": {
+   "jobs": 72,
+   "rows": 72,
+   "m12_hours": 1422.7
+  }
+ },
+ "est": {
+  "basis": "m12 hours at ORC's factor 1.73 (twin/orc/BRIEF.md); one core a row (CPUS=1); see each job's basis. Estimates, not measurements: the chain ledger (orc.sh chain) gives the real core-hours",
+  "orc_factor": 1.73,
+  "core_h": 5466.7,
+  "core_h_by_tier": {
+   "1": 3919.2,
+   "2": 126.2,
+   "3": 1422.7
+  },
+  "usable_hours_a_job": 71.0,
+  "mem_note": "tier 1 peaks near 1.2 GB a decision (pace_both.json); tier 3's UCB rows on the old pending matching reach about 8.8 GB by day 120 (pace_1y.json), so MEM=16G covers all three tiers and MEM=8G tiers 1 and 2"
+ },
+ "too_long": [],
+ "jobs": [
+  {
+   "job": 0,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s0_1y"
+   ]
+  },
+  {
+   "job": 1,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s0_1y"
+   ]
+  },
+  {
+   "job": 2,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s1_1y"
+   ]
+  },
+  {
+   "job": 3,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s1_1y"
+   ]
+  },
+  {
+   "job": 4,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s2_1y"
+   ]
+  },
+  {
+   "job": 5,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s2_1y"
+   ]
+  },
+  {
+   "job": 6,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s3_1y"
+   ]
+  },
+  {
+   "job": 7,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s3_1y"
+   ]
+  },
+  {
+   "job": 8,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s4_1y"
+   ]
+  },
+  {
+   "job": 9,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s4_1y"
+   ]
+  },
+  {
+   "job": 10,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s5_1y"
+   ]
+  },
+  {
+   "job": 11,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s5_1y"
+   ]
+  },
+  {
+   "job": 12,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s6_1y"
+   ]
+  },
+  {
+   "job": 13,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s6_1y"
+   ]
+  },
+  {
+   "job": 14,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s7_1y"
+   ]
+  },
+  {
+   "job": 15,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s7_1y"
+   ]
+  },
+  {
+   "job": 16,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 17,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 18,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s9_1y"
+   ]
+  },
+  {
+   "job": 19,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s9_1y"
+   ]
+  },
+  {
+   "job": 20,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 21,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 22,
+   "tier": 1,
+   "est_core_h": 47.5,
+   "est_wall_h": 47.5,
+   "est_jobs": 1,
+   "basis": "pace_both.json qnipv: 47.5 m12 h (range [25.2, 70.7])",
+   "runs": [
+    "twin_proposed+qnipv-w24_s11_1y"
+   ]
+  },
+  {
+   "job": 23,
+   "tier": 1,
+   "est_core_h": 279.1,
+   "est_wall_h": 279.1,
+   "est_jobs": 4,
+   "basis": "pace_both.json ucb: 279.1 m12 h (range [148.5, 414.7])",
+   "runs": [
+    "twin_proposed+ucb-w24_s11_1y"
+   ]
+  },
+  {
+   "job": 24,
+   "tier": 2,
+   "est_core_h": 8.0,
+   "est_wall_h": 8.0,
+   "est_jobs": 1,
+   "basis": "committed loop rows' wall time x new/old ratio (loop_timing_ratio.json; 2.5 if unmeasured) x 1.73",
+   "runs": [
+    "loop_virtual.pigp_qlognei_s0_140r",
+    "loop_virtual.pigp_qlognei_s1_140r",
+    "loop_virtual.pigp_qlognei_s2_140r",
+    "loop_virtual.pigp_qlognei_s3_140r",
+    "loop_virtual.pigp_qlognei_s4_140r",
+    "loop_virtual.pigp_qlognei_s5_140r",
+    "loop_virtual.pigp_qlognei_s6_140r",
+    "loop_virtual.pigp_qlognei_s7_140r",
+    "loop_virtual.pigp_qlognei_s8_140r",
+    "loop_virtual.pigp_qlognei_s9_140r",
+    "loop_virtual.pigp_qlognei_s10_140r",
+    "loop_virtual.pigp_qlognei_s11_140r",
+    "loop_truth2.pigp_qlognei_s0_140r",
+    "loop_truth2.pigp_qlognei_s1_140r",
+    "loop_truth2.pigp_qlognei_s2_140r",
+    "loop_truth2.pigp_qlognei_s3_140r",
+    "loop_truth2.pigp_qlognei_s4_140r",
+    "loop_truth2.pigp_qlognei_s5_140r",
+    "loop_truth2.pigp_qlognei_s6_140r",
+    "loop_truth2.pigp_qlognei_s7_140r",
+    "loop_virtual.qlognei_s0_140r",
+    "loop_virtual.sparse_ei_s0_140r"
+   ]
+  },
+  {
+   "job": 25,
+   "tier": 2,
+   "est_core_h": 8.0,
+   "est_wall_h": 8.0,
+   "est_jobs": 1,
+   "basis": "committed loop rows' wall time x new/old ratio (loop_timing_ratio.json; 2.5 if unmeasured) x 1.73",
+   "runs": [
+    "loop_truth2.pigp_qlognei_s8_140r",
+    "loop_truth2.pigp_qlognei_s9_140r",
+    "loop_truth2.pigp_qlognei_s10_140r",
+    "loop_truth2.pigp_qlognei_s11_140r",
+    "loop_virtual.qlognei_s1_140r",
+    "loop_virtual.qlognei_s2_140r",
+    "loop_virtual.qlognei_s3_140r",
+    "loop_virtual.qlognei_s4_140r",
+    "loop_virtual.qlognei_s5_140r",
+    "loop_virtual.qlognei_s6_140r",
+    "loop_virtual.qlognei_s7_140r",
+    "loop_virtual.qlognei_s8_140r",
+    "loop_virtual.qlognei_s9_140r",
+    "loop_virtual.qlognei_s10_140r",
+    "loop_virtual.qlognei_s11_140r",
+    "loop_virtual.cost_aware_s0_140r",
+    "loop_virtual.cost_aware_s1_140r",
+    "loop_virtual.cost_aware_s2_140r",
+    "loop_virtual.cost_aware_s3_140r",
+    "loop_virtual.cost_aware_s4_140r",
+    "loop_virtual.cost_aware_s5_140r",
+    "loop_virtual.cost_aware_s6_140r",
+    "loop_virtual.cost_aware_s7_140r",
+    "loop_virtual.cost_aware_s8_140r",
+    "loop_virtual.cost_aware_s9_140r",
+    "loop_virtual.cost_aware_s10_140r",
+    "loop_virtual.cost_aware_s11_140r",
+    "loop_virtual.qlognei~old_s0_140r",
+    "loop_virtual.qlognei~old_s1_140r",
+    "loop_virtual.qlognei~old_s2_140r",
+    "loop_virtual.qlognei~old_s3_140r",
+    "loop_virtual.qlognei~old_s4_140r",
+    "loop_virtual.qlognei~old_s5_140r",
+    "loop_virtual.qlognei~old_s6_140r",
+    "loop_virtual.qlognei~old_s7_140r",
+    "loop_virtual.qlognei~old_s8_140r",
+    "loop_virtual.qlognei~old_s9_140r",
+    "loop_virtual.qlognei~old_s10_140r",
+    "loop_virtual.qlognei~old_s11_140r",
+    "loop_virtual.nipv_then_lognei_s0_140r"
+   ]
+  },
+  {
+   "job": 26,
+   "tier": 2,
+   "est_core_h": 8.0,
+   "est_wall_h": 8.0,
+   "est_jobs": 1,
+   "basis": "committed loop rows' wall time x new/old ratio (loop_timing_ratio.json; 2.5 if unmeasured) x 1.73",
+   "runs": [
+    "loop_virtual.nipv_then_lognei_s1_140r",
+    "loop_virtual.nipv_then_lognei_s2_140r",
+    "loop_virtual.nipv_then_lognei_s3_140r",
+    "loop_virtual.nipv_then_lognei_s4_140r",
+    "loop_virtual.nipv_then_lognei_s5_140r",
+    "loop_virtual.nipv_then_lognei_s6_140r",
+    "loop_virtual.nipv_then_lognei_s7_140r",
+    "loop_virtual.nipv_then_lognei_s8_140r",
+    "loop_virtual.nipv_then_lognei_s9_140r",
+    "loop_virtual.nipv_then_lognei_s10_140r",
+    "loop_virtual.nipv_then_lognei_s11_140r",
+    "loop_virtual.hybrid_ucb_s0_140r",
+    "loop_virtual.hybrid_ucb_s1_140r",
+    "loop_virtual.hybrid_ucb_s2_140r",
+    "loop_virtual.hybrid_ucb_s3_140r",
+    "loop_virtual.hybrid_ucb_s4_140r",
+    "loop_virtual.hybrid_ucb_s5_140r",
+    "loop_virtual.hybrid_ucb_s6_140r",
+    "loop_virtual.hybrid_ucb_s7_140r",
+    "loop_virtual.hybrid_ucb_s8_140r",
+    "loop_virtual.hybrid_ucb_s9_140r",
+    "loop_virtual.hybrid_ucb_s10_140r",
+    "loop_virtual.hybrid_ucb_s11_140r",
+    "loop_virtual.nipv_then_lognei~old_s0_140r",
+    "loop_virtual.nipv_then_lognei~old_s1_140r",
+    "loop_virtual.nipv_then_lognei~old_s2_140r",
+    "loop_virtual.nipv_then_lognei~old_s3_140r",
+    "loop_virtual.nipv_then_lognei~old_s4_140r",
+    "loop_virtual.nipv_then_lognei~old_s5_140r",
+    "loop_virtual.nipv_then_lognei~old_s6_140r",
+    "loop_virtual.nipv_then_lognei~old_s7_140r",
+    "loop_virtual.nipv_then_lognei~old_s8_140r",
+    "loop_virtual.nipv_then_lognei~old_s9_140r",
+    "loop_virtual.nipv_then_lognei~old_s10_140r",
+    "loop_virtual.nipv_then_lognei~old_s11_140r",
+    "loop_virtual.pigp_qlognei~old_s0_140r",
+    "loop_virtual.pigp_qlognei~old_s1_140r",
+    "loop_virtual.pigp_qlognei~old_s2_140r",
+    "loop_virtual.pigp_qlognei~old_s3_140r",
+    "loop_virtual.pigp_qlognei~old_s4_140r",
+    "loop_virtual.pigp_qlognei~old_s5_140r",
+    "loop_virtual.pigp_qlognei~old_s6_140r",
+    "loop_virtual.pigp_qlognei~old_s7_140r",
+    "loop_virtual.pigp_qlognei~old_s8_140r",
+    "loop_virtual.pigp_qlognei~old_s9_140r",
+    "loop_virtual.pigp_qlognei~old_s10_140r",
+    "loop_virtual.pigp_qlognei~old_s11_140r",
+    "loop_truth2.pigp_qlognei~old_s0_140r",
+    "loop_truth2.pigp_qlognei~old_s1_140r",
+    "loop_truth2.pigp_qlognei~old_s2_140r",
+    "loop_virtual.qnipv_s0_140r",
+    "loop_virtual.conventional_s0_140r"
+   ]
+  },
+  {
+   "job": 27,
+   "tier": 2,
+   "est_core_h": 8.0,
+   "est_wall_h": 8.0,
+   "est_jobs": 1,
+   "basis": "committed loop rows' wall time x new/old ratio (loop_timing_ratio.json; 2.5 if unmeasured) x 1.73",
+   "runs": [
+    "loop_truth2.pigp_qlognei~old_s3_140r",
+    "loop_truth2.pigp_qlognei~old_s4_140r",
+    "loop_truth2.pigp_qlognei~old_s5_140r",
+    "loop_truth2.pigp_qlognei~old_s6_140r",
+    "loop_truth2.pigp_qlognei~old_s7_140r",
+    "loop_truth2.pigp_qlognei~old_s8_140r",
+    "loop_truth2.pigp_qlognei~old_s9_140r",
+    "loop_truth2.pigp_qlognei~old_s10_140r",
+    "loop_truth2.pigp_qlognei~old_s11_140r",
+    "loop_virtual.mf_qnipv_s0_140r",
+    "loop_virtual.mf_qnipv_s1_140r",
+    "loop_virtual.mf_qnipv_s2_140r",
+    "loop_virtual.mf_qnipv_s3_140r",
+    "loop_virtual.mf_qnipv_s4_140r",
+    "loop_virtual.mf_qnipv_s5_140r",
+    "loop_virtual.mf_qnipv_s6_140r",
+    "loop_virtual.mf_qnipv_s7_140r",
+    "loop_virtual.mf_qnipv_s8_140r",
+    "loop_virtual.mf_qnipv_s9_140r",
+    "loop_virtual.mf_qnipv_s10_140r",
+    "loop_virtual.mf_qnipv_s11_140r",
+    "loop_virtual.ucb_s0_140r",
+    "loop_virtual.ucb_s1_140r",
+    "loop_virtual.ucb_s2_140r",
+    "loop_virtual.ucb_s3_140r",
+    "loop_virtual.ucb_s4_140r",
+    "loop_virtual.ucb_s5_140r",
+    "loop_virtual.ucb_s6_140r",
+    "loop_virtual.ucb_s7_140r",
+    "loop_virtual.ucb_s8_140r",
+    "loop_virtual.ucb_s9_140r",
+    "loop_virtual.ucb_s10_140r",
+    "loop_virtual.ucb_s11_140r",
+    "loop_virtual.ucb~old_s0_140r",
+    "loop_virtual.ucb~old_s1_140r",
+    "loop_virtual.ucb~old_s2_140r",
+    "loop_virtual.ucb~old_s3_140r",
+    "loop_virtual.ucb~old_s4_140r",
+    "loop_virtual.ucb~old_s5_140r",
+    "loop_virtual.ucb~old_s6_140r",
+    "loop_virtual.ucb~old_s7_140r",
+    "loop_virtual.ucb~old_s8_140r",
+    "loop_virtual.ucb~old_s9_140r",
+    "loop_virtual.ucb~old_s10_140r",
+    "loop_virtual.ucb~old_s11_140r",
+    "loop_virtual.qnipv_s1_140r",
+    "loop_virtual.qnipv_s2_140r",
+    "loop_virtual.qnipv_s3_140r",
+    "loop_virtual.qnipv_s4_140r",
+    "loop_virtual.qnipv_s5_140r",
+    "loop_virtual.qnipv_s6_140r",
+    "loop_virtual.qnipv_s7_140r",
+    "loop_virtual.qnipv_s8_140r",
+    "loop_virtual.qnipv_s9_140r",
+    "loop_virtual.qnipv_s10_140r",
+    "loop_virtual.qnipv_s11_140r",
+    "loop_virtual.sparse_ei_s1_140r",
+    "loop_virtual.sparse_ei_s2_140r",
+    "loop_virtual.sparse_ei_s3_140r",
+    "loop_virtual.sparse_ei_s4_140r",
+    "loop_virtual.sparse_ei_s5_140r",
+    "loop_virtual.sparse_ei_s6_140r",
+    "loop_virtual.sparse_ei_s7_140r",
+    "loop_virtual.sparse_ei_s8_140r",
+    "loop_virtual.sparse_ei_s9_140r",
+    "loop_virtual.sparse_ei_s10_140r",
+    "loop_virtual.sparse_ei_s11_140r",
+    "loop_virtual.conventional_s1_140r"
+   ]
+  },
+  {
+   "job": 28,
+   "tier": 2,
+   "est_core_h": 6.17,
+   "est_wall_h": 6.17,
+   "est_jobs": 1,
+   "basis": "committed loop rows' wall time x new/old ratio (loop_timing_ratio.json; 2.5 if unmeasured) x 1.73",
+   "runs": [
+    "loop_virtual.cost_aware~old_s0_140r",
+    "loop_virtual.cost_aware~old_s1_140r",
+    "loop_virtual.cost_aware~old_s2_140r",
+    "loop_virtual.cost_aware~old_s3_140r",
+    "loop_virtual.cost_aware~old_s4_140r",
+    "loop_virtual.cost_aware~old_s5_140r",
+    "loop_virtual.cost_aware~old_s6_140r",
+    "loop_virtual.cost_aware~old_s7_140r",
+    "loop_virtual.cost_aware~old_s8_140r",
+    "loop_virtual.cost_aware~old_s9_140r",
+    "loop_virtual.cost_aware~old_s10_140r",
+    "loop_virtual.cost_aware~old_s11_140r",
+    "loop_virtual.sparse_qnipv_s0_140r",
+    "loop_virtual.sparse_qnipv_s1_140r",
+    "loop_virtual.sparse_qnipv_s2_140r",
+    "loop_virtual.sparse_qnipv_s3_140r",
+    "loop_virtual.sparse_qnipv_s4_140r",
+    "loop_virtual.sparse_qnipv_s5_140r",
+    "loop_virtual.sparse_qnipv_s6_140r",
+    "loop_virtual.sparse_qnipv_s7_140r",
+    "loop_virtual.sparse_qnipv_s8_140r",
+    "loop_virtual.sparse_qnipv_s9_140r",
+    "loop_virtual.sparse_qnipv_s10_140r",
+    "loop_virtual.sparse_qnipv_s11_140r",
+    "loop_virtual.hybrid_ucb~old_s0_140r",
+    "loop_virtual.hybrid_ucb~old_s1_140r",
+    "loop_virtual.hybrid_ucb~old_s2_140r",
+    "loop_virtual.hybrid_ucb~old_s3_140r",
+    "loop_virtual.hybrid_ucb~old_s4_140r",
+    "loop_virtual.hybrid_ucb~old_s5_140r",
+    "loop_virtual.hybrid_ucb~old_s6_140r",
+    "loop_virtual.hybrid_ucb~old_s7_140r",
+    "loop_virtual.hybrid_ucb~old_s8_140r",
+    "loop_virtual.hybrid_ucb~old_s9_140r",
+    "loop_virtual.hybrid_ucb~old_s10_140r",
+    "loop_virtual.hybrid_ucb~old_s11_140r",
+    "loop_virtual.qnipv~old_s0_140r",
+    "loop_virtual.qnipv~old_s1_140r",
+    "loop_virtual.qnipv~old_s2_140r",
+    "loop_virtual.qnipv~old_s3_140r",
+    "loop_virtual.qnipv~old_s4_140r",
+    "loop_virtual.qnipv~old_s5_140r",
+    "loop_virtual.qnipv~old_s6_140r",
+    "loop_virtual.qnipv~old_s7_140r",
+    "loop_virtual.qnipv~old_s8_140r",
+    "loop_virtual.qnipv~old_s9_140r",
+    "loop_virtual.qnipv~old_s10_140r",
+    "loop_virtual.qnipv~old_s11_140r",
+    "loop_virtual.mf_qnipv~old_s0_140r",
+    "loop_virtual.mf_qnipv~old_s1_140r",
+    "loop_virtual.mf_qnipv~old_s2_140r",
+    "loop_virtual.mf_qnipv~old_s3_140r",
+    "loop_virtual.mf_qnipv~old_s4_140r",
+    "loop_virtual.mf_qnipv~old_s5_140r",
+    "loop_virtual.mf_qnipv~old_s6_140r",
+    "loop_virtual.mf_qnipv~old_s7_140r",
+    "loop_virtual.mf_qnipv~old_s8_140r",
+    "loop_virtual.mf_qnipv~old_s9_140r",
+    "loop_virtual.mf_qnipv~old_s10_140r",
+    "loop_virtual.mf_qnipv~old_s11_140r",
+    "loop_virtual.sparse_ei~old_s0_140r",
+    "loop_virtual.sparse_ei~old_s1_140r",
+    "loop_virtual.sparse_ei~old_s2_140r",
+    "loop_virtual.sparse_ei~old_s3_140r",
+    "loop_virtual.sparse_ei~old_s4_140r",
+    "loop_virtual.sparse_ei~old_s5_140r",
+    "loop_virtual.sparse_ei~old_s6_140r",
+    "loop_virtual.sparse_ei~old_s7_140r",
+    "loop_virtual.sparse_ei~old_s8_140r",
+    "loop_virtual.sparse_ei~old_s9_140r",
+    "loop_virtual.sparse_ei~old_s10_140r",
+    "loop_virtual.sparse_ei~old_s11_140r",
+    "loop_virtual.sparse_qnipv~old_s0_140r",
+    "loop_virtual.sparse_qnipv~old_s1_140r",
+    "loop_virtual.sparse_qnipv~old_s2_140r",
+    "loop_virtual.sparse_qnipv~old_s3_140r",
+    "loop_virtual.sparse_qnipv~old_s4_140r",
+    "loop_virtual.sparse_qnipv~old_s5_140r",
+    "loop_virtual.sparse_qnipv~old_s6_140r",
+    "loop_virtual.sparse_qnipv~old_s7_140r",
+    "loop_virtual.sparse_qnipv~old_s8_140r",
+    "loop_virtual.sparse_qnipv~old_s9_140r",
+    "loop_virtual.sparse_qnipv~old_s10_140r",
+    "loop_virtual.sparse_qnipv~old_s11_140r",
+    "loop_virtual.random_s0_140r",
+    "loop_virtual.random_s1_140r",
+    "loop_virtual.random_s2_140r",
+    "loop_virtual.random_s3_140r",
+    "loop_virtual.random_s4_140r",
+    "loop_virtual.random_s5_140r",
+    "loop_virtual.random_s6_140r",
+    "loop_virtual.random_s7_140r",
+    "loop_virtual.random_s8_140r",
+    "loop_virtual.random_s9_140r",
+    "loop_virtual.random_s10_140r",
+    "loop_virtual.random_s11_140r",
+    "loop_virtual.grid_s0_140r",
+    "loop_virtual.grid_s1_140r",
+    "loop_virtual.grid_s2_140r",
+    "loop_virtual.grid_s3_140r",
+    "loop_virtual.grid_s4_140r",
+    "loop_virtual.grid_s5_140r",
+    "loop_virtual.grid_s6_140r",
+    "loop_virtual.grid_s7_140r",
+    "loop_virtual.grid_s8_140r",
+    "loop_virtual.grid_s9_140r",
+    "loop_virtual.grid_s10_140r",
+    "loop_virtual.grid_s11_140r",
+    "loop_virtual.sobol_s0_140r",
+    "loop_virtual.sobol_s1_140r",
+    "loop_virtual.sobol_s2_140r",
+    "loop_virtual.sobol_s3_140r",
+    "loop_virtual.sobol_s4_140r",
+    "loop_virtual.sobol_s5_140r",
+    "loop_virtual.sobol_s6_140r",
+    "loop_virtual.sobol_s7_140r",
+    "loop_virtual.sobol_s8_140r",
+    "loop_virtual.sobol_s9_140r",
+    "loop_virtual.sobol_s10_140r",
+    "loop_virtual.sobol_s11_140r",
+    "loop_virtual.tiered_mis_s0_140r",
+    "loop_virtual.tiered_mis_s1_140r",
+    "loop_virtual.tiered_mis_s2_140r",
+    "loop_virtual.tiered_mis_s3_140r",
+    "loop_virtual.tiered_mis_s4_140r",
+    "loop_virtual.tiered_mis_s5_140r",
+    "loop_virtual.tiered_mis_s6_140r",
+    "loop_virtual.tiered_mis_s7_140r",
+    "loop_virtual.tiered_mis_s8_140r",
+    "loop_virtual.tiered_mis_s9_140r",
+    "loop_virtual.tiered_mis_s10_140r",
+    "loop_virtual.tiered_mis_s11_140r",
+    "loop_virtual.tiered_s0_140r",
+    "loop_virtual.tiered_s1_140r",
+    "loop_virtual.tiered_s2_140r",
+    "loop_virtual.tiered_s3_140r",
+    "loop_virtual.tiered_s4_140r",
+    "loop_virtual.tiered_s5_140r",
+    "loop_virtual.tiered_s6_140r",
+    "loop_virtual.tiered_s7_140r",
+    "loop_virtual.tiered_s8_140r",
+    "loop_virtual.tiered_s9_140r",
+    "loop_virtual.tiered_s10_140r",
+    "loop_virtual.tiered_s11_140r",
+    "loop_virtual.heuristic_s0_140r",
+    "loop_virtual.heuristic_s1_140r",
+    "loop_virtual.heuristic_s2_140r",
+    "loop_virtual.heuristic_s3_140r",
+    "loop_virtual.heuristic_s4_140r",
+    "loop_virtual.heuristic_s5_140r",
+    "loop_virtual.heuristic_s6_140r",
+    "loop_virtual.heuristic_s7_140r",
+    "loop_virtual.heuristic_s8_140r",
+    "loop_virtual.heuristic_s9_140r",
+    "loop_virtual.heuristic_s10_140r",
+    "loop_virtual.heuristic_s11_140r",
+    "loop_virtual.conventional_s2_140r",
+    "loop_virtual.conventional_s3_140r",
+    "loop_virtual.conventional_s4_140r",
+    "loop_virtual.conventional_s5_140r",
+    "loop_virtual.conventional_s6_140r",
+    "loop_virtual.conventional_s7_140r",
+    "loop_virtual.conventional_s8_140r",
+    "loop_virtual.conventional_s9_140r",
+    "loop_virtual.conventional_s10_140r",
+    "loop_virtual.conventional_s11_140r"
+   ]
+  },
+  {
+   "job": 29,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s0_1y"
+   ]
+  },
+  {
+   "job": 30,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s0_1y"
+   ]
+  },
+  {
+   "job": 31,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s1_1y"
+   ]
+  },
+  {
+   "job": 32,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s1_1y"
+   ]
+  },
+  {
+   "job": 33,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s2_1y"
+   ]
+  },
+  {
+   "job": 34,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s2_1y"
+   ]
+  },
+  {
+   "job": 35,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s3_1y"
+   ]
+  },
+  {
+   "job": 36,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s3_1y"
+   ]
+  },
+  {
+   "job": 37,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s4_1y"
+   ]
+  },
+  {
+   "job": 38,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s4_1y"
+   ]
+  },
+  {
+   "job": 39,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s5_1y"
+   ]
+  },
+  {
+   "job": 40,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s5_1y"
+   ]
+  },
+  {
+   "job": 41,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s6_1y"
+   ]
+  },
+  {
+   "job": 42,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s6_1y"
+   ]
+  },
+  {
+   "job": 43,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s7_1y"
+   ]
+  },
+  {
+   "job": 44,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s7_1y"
+   ]
+  },
+  {
+   "job": 45,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s8_1y"
+   ]
+  },
+  {
+   "job": 46,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s8_1y"
+   ]
+  },
+  {
+   "job": 47,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s9_1y"
+   ]
+  },
+  {
+   "job": 48,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s9_1y"
+   ]
+  },
+  {
+   "job": 49,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s10_1y"
+   ]
+  },
+  {
+   "job": 50,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s10_1y"
+   ]
+  },
+  {
+   "job": 51,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s11_1y"
+   ]
+  },
+  {
+   "job": 52,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s11_1y"
+   ]
+  },
+  {
+   "job": 53,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s12_1y"
+   ]
+  },
+  {
+   "job": 54,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s12_1y"
+   ]
+  },
+  {
+   "job": 55,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s13_1y"
+   ]
+  },
+  {
+   "job": 56,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s13_1y"
+   ]
+  },
+  {
+   "job": 57,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s14_1y"
+   ]
+  },
+  {
+   "job": 58,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s14_1y"
+   ]
+  },
+  {
+   "job": 59,
+   "tier": 2,
+   "est_core_h": 5.15,
+   "est_wall_h": 5.15,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 645 CPU-s and 3357 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_proposed+sparse_hybrid_s15_1y"
+   ]
+  },
+  {
+   "job": 60,
+   "tier": 2,
+   "est_core_h": 0.31,
+   "est_wall_h": 0.31,
+   "est_jobs": 1,
+   "basis": "child 6's rows: 72 CPU-s and 191 decisions a row (AMD), plus 3.0 s of search a decision, x 1.73",
+   "runs": [
+    "twin_conventional+sparse_hybrid_s15_1y"
+   ]
+  },
+  {
+   "job": 61,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s0_1y"
+   ]
+  },
+  {
+   "job": 62,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s0_1y"
+   ]
+  },
+  {
+   "job": 63,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s1_1y"
+   ]
+  },
+  {
+   "job": 64,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s1_1y"
+   ]
+  },
+  {
+   "job": 65,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s2_1y"
+   ]
+  },
+  {
+   "job": 66,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s2_1y"
+   ]
+  },
+  {
+   "job": 67,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s3_1y"
+   ]
+  },
+  {
+   "job": 68,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s3_1y"
+   ]
+  },
+  {
+   "job": 69,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s4_1y"
+   ]
+  },
+  {
+   "job": 70,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s4_1y"
+   ]
+  },
+  {
+   "job": 71,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s5_1y"
+   ]
+  },
+  {
+   "job": 72,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s5_1y"
+   ]
+  },
+  {
+   "job": 73,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s6_1y"
+   ]
+  },
+  {
+   "job": 74,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s6_1y"
+   ]
+  },
+  {
+   "job": 75,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s7_1y"
+   ]
+  },
+  {
+   "job": 76,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s7_1y"
+   ]
+  },
+  {
+   "job": 77,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 78,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s8_1y"
+   ]
+  },
+  {
+   "job": 79,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s9_1y"
+   ]
+  },
+  {
+   "job": 80,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s9_1y"
+   ]
+  },
+  {
+   "job": 81,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 82,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s10_1y"
+   ]
+  },
+  {
+   "job": 83,
+   "tier": 3,
+   "est_core_h": 7.58,
+   "est_wall_h": 7.58,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (5.1 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+qnipv~list-w24_s11_1y"
+   ]
+  },
+  {
+   "job": 84,
+   "tier": 3,
+   "est_core_h": 9.67,
+   "est_wall_h": 9.67,
+   "est_jobs": 1,
+   "basis": "old pace model's 'if in flight cleared' (6.5 m12 h) x 1.49 (decisions a day, both fixes over old)",
+   "runs": [
+    "twin_proposed+ucb~list-w24_s11_1y"
+   ]
+  },
+  {
+   "job": 85,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s0_120d"
+   ]
+  },
+  {
+   "job": 86,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s0_120d"
+   ]
+  },
+  {
+   "job": 87,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s0_120d"
+   ]
+  },
+  {
+   "job": 88,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s0_120d"
+   ]
+  },
+  {
+   "job": 89,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s1_120d"
+   ]
+  },
+  {
+   "job": 90,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s1_120d"
+   ]
+  },
+  {
+   "job": 91,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s1_120d"
+   ]
+  },
+  {
+   "job": 92,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s1_120d"
+   ]
+  },
+  {
+   "job": 93,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s2_120d"
+   ]
+  },
+  {
+   "job": 94,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s2_120d"
+   ]
+  },
+  {
+   "job": 95,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s2_120d"
+   ]
+  },
+  {
+   "job": 96,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s2_120d"
+   ]
+  },
+  {
+   "job": 97,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s3_120d"
+   ]
+  },
+  {
+   "job": 98,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s3_120d"
+   ]
+  },
+  {
+   "job": 99,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s3_120d"
+   ]
+  },
+  {
+   "job": 100,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s3_120d"
+   ]
+  },
+  {
+   "job": 101,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s4_120d"
+   ]
+  },
+  {
+   "job": 102,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s4_120d"
+   ]
+  },
+  {
+   "job": 103,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s4_120d"
+   ]
+  },
+  {
+   "job": 104,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s4_120d"
+   ]
+  },
+  {
+   "job": 105,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s5_120d"
+   ]
+  },
+  {
+   "job": 106,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s5_120d"
+   ]
+  },
+  {
+   "job": 107,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s5_120d"
+   ]
+  },
+  {
+   "job": 108,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s5_120d"
+   ]
+  },
+  {
+   "job": 109,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s6_120d"
+   ]
+  },
+  {
+   "job": 110,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s6_120d"
+   ]
+  },
+  {
+   "job": 111,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s6_120d"
+   ]
+  },
+  {
+   "job": 112,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s6_120d"
+   ]
+  },
+  {
+   "job": 113,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s7_120d"
+   ]
+  },
+  {
+   "job": 114,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s7_120d"
+   ]
+  },
+  {
+   "job": 115,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s7_120d"
+   ]
+  },
+  {
+   "job": 116,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s7_120d"
+   ]
+  },
+  {
+   "job": 117,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s8_120d"
+   ]
+  },
+  {
+   "job": 118,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s8_120d"
+   ]
+  },
+  {
+   "job": 119,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s8_120d"
+   ]
+  },
+  {
+   "job": 120,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s8_120d"
+   ]
+  },
+  {
+   "job": 121,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s9_120d"
+   ]
+  },
+  {
+   "job": 122,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s9_120d"
+   ]
+  },
+  {
+   "job": 123,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s9_120d"
+   ]
+  },
+  {
+   "job": 124,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s9_120d"
+   ]
+  },
+  {
+   "job": 125,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s10_120d"
+   ]
+  },
+  {
+   "job": 126,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s10_120d"
+   ]
+  },
+  {
+   "job": 127,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s10_120d"
+   ]
+  },
+  {
+   "job": 128,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s10_120d"
+   ]
+  },
+  {
+   "job": 129,
+   "tier": 3,
+   "est_core_h": 1.75,
+   "est_wall_h": 1.75,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120 (0.5 m12 h) x 3.5, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+qnipv~recipe-w24_s11_120d"
+   ]
+  },
+  {
+   "job": 130,
+   "tier": 3,
+   "est_core_h": 0.5,
+   "est_wall_h": 0.5,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 0.5 m12 h",
+   "runs": [
+    "twin_proposed+qnipv~old-w24_s11_120d"
+   ]
+  },
+  {
+   "job": 131,
+   "tier": 3,
+   "est_core_h": 79.2,
+   "est_wall_h": 79.2,
+   "est_jobs": 2,
+   "basis": "old pace model to day 120 (19.8 m12 h) x 4.0, the new search over the old list at 400 results (an estimate: the new search with hundreds of pending runs was not measured)",
+   "runs": [
+    "twin_proposed+ucb~recipe-w24_s11_120d"
+   ]
+  },
+  {
+   "job": 132,
+   "tier": 3,
+   "est_core_h": 19.8,
+   "est_wall_h": 19.8,
+   "est_jobs": 1,
+   "basis": "old pace model to day 120: 19.8 m12 h",
+   "runs": [
+    "twin_proposed+ucb~old-w24_s11_120d"
+   ]
+  }
+ ]
+}

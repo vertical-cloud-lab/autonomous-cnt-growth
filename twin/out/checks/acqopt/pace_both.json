@@ -47,7 +47,30 @@
   },
   "ucb": {
    "arm": "ucb",
-   "missing": "no decision-cost points"
+   "decisions_a_day": 1.74,
+   "decisions": 463,
+   "results_a_day": 19.2,
+   "results_at_year_end": 5176,
+   "refit_share": 0.27,
+   "fit_cpu_s": 37.8,
+   "steady_decision_cpu_s": 1298.2,
+   "early_cpu_s": 7524.8,
+   "runner_cpu_h": 161.4,
+   "m12_hours": 279.1,
+   "m12_hours_by_day": {
+    "120": 12.1,
+    "150": 45.2,
+    "200": 99.5,
+    "250": 153.8,
+    "300": 208.0,
+    "365": 279.1
+   },
+   "peak_mb_measured": 1251.0,
+   "jobs_of_72h": 4,
+   "range_m12_hours": [
+    148.5,
+    414.7
+   ]
   }
  },
  "before": {
