@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# WARNING (issue 72, 2026-12-25): results from the Bayesian optimization policies in this file are provisional.
-# They score a fixed candidate list instead of optimizing the acquisition function. See twin/PROVISIONAL.md.
 """Campaign engine: a sparse Gaussian process that scales to years of runs, batch acquisition, policies.
 
 Why a sparse GP: five years at the operations model's 5,854 runs a year is about 29,000 runs, each giving
@@ -26,6 +24,16 @@ the next pick sees the information already planned. Criteria:
                the greedy-sequential form of qLogNEI's batch EI; incumbent = best posterior mean tested
   hybrid       qnipv for the first HYBRID_SWITCH_RUNS runs, then ei
   sobol, grid  scrambled Sobol designs; a 3-level full factorial over all ten inputs in random order
+
+Acquisition search (issue 72, 2026-12-25). Until then every pick was the best of a fixed list (512 or 1,024 Sobol
+runs, plus 256 local ones for ucb, ei and hybrid): ``greedy_batch``, kept unchanged as ``search="list"``. Now each
+pick of the greedy batch is optimized over the continuous recipe space (``search_batch``, the default
+``SEARCH = "optimize"``): the same list is scored with the same criterion, its best runs start multi-start L-BFGS-B
+with autograd gradients through the inducing-point features (twin/acqopt.py: ``SparseRun``, the differentiable form
+of these scores, and ``optimize_pick``), and the pick is the best optimized start or list run, whichever scores
+higher, so it never scores below the old pick on the same model. A lab whose inputs are fixed or tied (the stand-in
+hot-wall furnace in twin/report/standin.py: no He line, water not set, the gas preheated to the furnace temperature)
+passes ``tie``, a differentiable map applied inside the score, and ``post``, the same map applied to the pick.
 """
 from __future__ import annotations
 
@@ -47,6 +55,8 @@ N_LOCAL = 256        # ... plus local candidates around the best recipes (ucb, e
 BETA_SQRT = 2.0
 HYBRID_SWITCH_RUNS = 2000
 POLICIES = ["sobol", "grid", "qnipv", "qnipv_cost", "ucb", "ei", "hybrid"]
+SEARCHES = ("optimize", "list")   # acquisition search: each pick optimized (default), or the old fixed list
+SEARCH = "optimize"
 
 
 # ------------------------------------------------------------------ kernel and features
@@ -339,6 +349,129 @@ def greedy_batch(gp, Ucand, B, kind, Uref=None, cost=None, best=None, beta_sqrt=
             if kind.startswith("qnipv"):
                 W_[s] = W_[s] - FU @ Kinv @ (U_.T @ SR)
     return np.array(picked)
+
+
+# ------------------------------------------------------------------ acquisition search (issue 72, 2026-12-25)
+_ACQOPT = None
+
+
+def acqopt():
+    """twin/acqopt.py, imported on first use (twin/surrogates.py imports this module, so not at import time)."""
+    global _ACQOPT
+    if _ACQOPT is None:
+        import sys
+        from pathlib import Path
+        root = str(Path(__file__).resolve().parents[2])
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from twin import acqopt as A
+        _ACQOPT = A
+    return _ACQOPT
+
+
+def stripes_t(U):
+    """(..., 10) unit run designs -> (..., N_STRIPES, 10) unit stripe inputs, differentiable: the torch form of
+    ``to_unit(stripes(from_unit(U)))`` for the lab's current number of stripes (3 on the cell's wedge coupons; 1 for
+    the stand-in furnace's uniform film, twin/report/standin.py ``OneStripe``)."""
+    U = torch.as_tensor(U, dtype=torch.float64)
+    q = V.N_STRIPES
+    lo, hi = V.lows_highs()
+    dfe = math.log(V.WEDGE) / (math.log(hi[V.I_FE]) - math.log(lo[V.I_FE]))
+    off = dfe * torch.arange(-(q // 2), q // 2 + 1, dtype=U.dtype)
+    Xs = U.unsqueeze(-2).expand(*U.shape[:-1], q, V.D).clone()
+    Xs[..., V.I_FE] = (U[..., V.I_FE].unsqueeze(-1) + off).clamp(0.0, 1.0)
+    return Xs
+
+
+def search_batch(gp, Ucand, B, kind, Uref=None, best=None, beta_sqrt=BETA_SQRT, box=None, tie=None, post=None,
+                 cfg=None):
+    """Pick B runs greedily as ``greedy_batch`` does (the variance update after each pick, the mean fixed: kriging
+    believer), but optimize each pick over the continuous recipe space: the list ``Ucand`` is scored with the same
+    criterion (twin/acqopt.py ``SparseRun``, float64), its best runs start L-BFGS-B (``optimize_pick``: 8 starts, the
+    best two polished alone), and the pick is the best optimized start or list run. ``box``: (lo, hi) unit bounds
+    (equal bounds pin an input); ``tie``: a differentiable map (b, 10) -> (b, 10) applied inside the score (the
+    lab's fixed and tied inputs), ``post``: the same map in numpy for the pick. qnipv_cost divides by the run's cell
+    minutes inside the score, as ``greedy_batch`` does with ``cost``. Returns (U (B, 10), one record per pick, the
+    list's values at each pick)."""
+    A = acqopt()
+    sc = A.SparseRun(gp, kind, Uref=Uref, best=best, beta_sqrt=beta_sqrt, stripes=stripes_t)
+    fun = sc.score if tie is None else (lambda U: sc.score(tie(U)))
+    Uc = np.asarray(Ucand, float)
+    Uc_t = torch.as_tensor(Uc)
+    picks, recs, v_raws, taken = [], [], [], set()
+    for _ in range(min(B, len(Uc))):
+        with torch.no_grad():
+            v_raw = fun(Uc_t).numpy()
+        u, val, rec = A.optimize_pick(fun, Uc, v_raw, box=box, lot_units=None, cfg=cfg, grad="autograd", taken=taken)
+        if rec["src"] == "raw":
+            taken.add(rec["raw_best_row"])
+        if post is not None:
+            u = np.asarray(post(np.asarray(u, float)[None]), float)[0]
+        sc.add(u)
+        picks.append(np.asarray(u, float))
+        recs.append(rec)
+        v_raws.append(v_raw)
+    return np.array(picks), recs, v_raws
+
+
+def pick_batch(gp, Ucand, B, kind, search=SEARCH, Uref=None, cost=None, best=None, beta_sqrt=BETA_SQRT, box=None,
+               tie=None, post=None, cfg=None, log=None, meta=None):
+    """The next decision's B runs. ``search="list"``: the old greedy batch over the fixed list (``greedy_batch``, bit
+    for bit as before the fix); ``"optimize"``: every pick optimized (``search_batch``). ``log``: a ``DecisionLog``
+    (written when it is on). Returns (U (B, 10), per-pick records or None)."""
+    if search == "list":
+        idx = greedy_batch(gp, Ucand, B, kind, Uref=Uref, cost=cost, best=best, beta_sqrt=beta_sqrt)
+        return np.asarray(Ucand)[idx], None
+    if search != "optimize":
+        raise ValueError(f"unknown search {search!r}; one of {SEARCHES}")
+    U, recs, v_raws = search_batch(gp, Ucand, B, kind, Uref=Uref, best=best, beta_sqrt=beta_sqrt, box=box, tie=tie,
+                                   post=post, cfg=cfg)
+    if log is not None and log.on():
+        log.write(gp, kind, Ucand, v_raws, recs, U, meta or {})
+    return U, recs
+
+
+class DecisionLog:
+    """The raw record of every optimized decision, written when the environment variable ``CAMPAIGN_DECISION_LOG``
+    names a folder (else off): per decision an ``.npz`` (the list and its values at every pick, every start and
+    where it ended, the optimizer's evaluations, the picks) and a line of ``decisions.jsonl`` (values, convergence,
+    timings, the caller's ``meta``: seeds, data size); every ``CAMPAIGN_DECISION_LOG_MODEL_EVERY`` decisions (default
+    10) the sparse GP's state (``gp_dNNNNNN.npz``: hyperparameters, inducing points, the posterior's A and b).
+    Large: keep it out of git (twin/PROVISIONAL.md says where the logs are kept)."""
+
+    def __init__(self, tag):
+        import os
+        from pathlib import Path
+        root = os.environ.get("CAMPAIGN_DECISION_LOG")
+        self.dir = None if not root else Path(root) / tag
+        self.every = int(os.environ.get("CAMPAIGN_DECISION_LOG_MODEL_EVERY", "10"))
+        self.k = 0
+        if self.dir is not None:
+            self.dir.mkdir(parents=True, exist_ok=True)
+
+    def on(self):
+        return self.dir is not None
+
+    def write(self, gp, kind, Ucand, v_raws, recs, U, meta):
+        import json
+        k = self.k
+        self.k += 1
+        if self.dir is None:
+            return
+        ends = [np.asarray(r["U_end"]) for r in recs]
+        arrays = dict(U_raw=np.asarray(Ucand, np.float64), v_raw=np.array(v_raws, np.float64),
+                      U_picks=np.asarray(U, np.float64), U_end=np.array(ends, np.float64),
+                      end_values=np.array([r["end_values"] for r in recs], np.float64),
+                      starts=np.array([r["starts"] for r in recs], np.int64),
+                      traces=np.array([np.array(r["trace"], np.float64).reshape(-1, 3) for r in recs], dtype=object))
+        np.savez_compressed(self.dir / f"d{k:06d}.npz", **arrays)
+        line = dict(k=k, kind=kind, **meta,
+                    picks=[{a: b for a, b in r.items() if a not in ("trace", "U_end")} for r in recs])
+        with open(self.dir / "decisions.jsonl", "a") as fh:
+            fh.write(json.dumps(line, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)) + "\n")
+        if self.every > 0 and k % self.every == 0:
+            np.savez_compressed(self.dir / f"gp_d{k:06d}.npz", ls=gp.ls.numpy(), os=gp.os, noise=gp.noise,
+                                mean=gp.mean, Z=gp.Z.numpy(), A=gp.A.numpy(), b=gp.b.numpy(), n=gp.n)
 
 
 # ------------------------------------------------------------------ designs

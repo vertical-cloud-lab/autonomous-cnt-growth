@@ -24,7 +24,11 @@ sibling module lands, ``compare.py`` reads its rows instead and this file stays 
 
 **Policies.** ``qnipv_ei``: qNIPV (integrated posterior variance) until the switch, then log EI with local candidates
 (the campaign engine's acquisition), switching after ``SWITCH_DAYS`` days of operation in either lab (2,000
-autonomous runs is about 129 days at the operations rate). ``ofat``: one factor at a time around BYU's baseline
+autonomous runs is about 129 days at the operations rate). Since issue 72's fix (2026-12-25) each pick is optimized
+over the continuous recipe space (``engine.search_batch``; in the furnace, its fixed inputs stay fixed and the
+preheat follows the substrate temperature inside the score); an arm tagged ``~list`` (``auto~list``,
+``conv_bo~list``) runs the old fixed candidate list on the same seeds. ``random``: random recipes, uniform over the
+cell's unit cube, on the BO arms' schedule and throughput (``auto_random``, the baseline every results table shows). ``ofat``: one factor at a time around BYU's baseline
 recipe (Song 2011, Moulton 2010), five levels with two replicates a sweep, the tallest level kept, the span narrowed
 after each pass over the factors: a stand-in for how forests are grown by hand today.
 
@@ -100,8 +104,49 @@ ARMS = {
     "auto_ofat": dict(lab="autonomous", policy="ofat"),        # like with like: the lab's effect alone
     "conv_bo": dict(lab="conventional", policy="qnipv_ei"),    # like with like: the policy's effect alone
     "conv_w": dict(lab="conventional", policy="ofat", water="bubbler"),   # the furnace with water set
+    "auto_random": dict(lab="autonomous", policy="random"),     # random search in the cell (issue 72, 2026-12-25)
 }
-ARM_SEED_OFFSET = {"auto": 0, "conv": 0, "auto_ofat": 0, "conv_bo": 0, "conv_w": 0}   # same seed -> same noise stream
+ARM_SEED_OFFSET = {"auto": 0, "conv": 0, "auto_ofat": 0, "conv_bo": 0, "conv_w": 0, "auto_random": 0}
+#                  same seed -> same noise stream, calendar draws and candidate stream in every arm
+SEARCH_TAGS = {"": "optimize", "list": "list"}   # "<arm>~list": the BO arms' old fixed candidate list
+
+
+def split_arm(arm: str) -> tuple:
+    """"auto~list" -> ("auto", "list"); "auto" -> ("auto", "optimize") (the search a BO arm uses)."""
+    base, _, tag = str(arm).partition("~")
+    if base not in ARMS or tag not in SEARCH_TAGS:
+        raise KeyError(f"unknown stand-in arm {arm!r}")
+    return base, SEARCH_TAGS[tag]
+
+
+def furnace_tie_t(fixed):
+    """The furnace map of ``furnace_u`` in torch, differentiable, for the acquisition search: the fixed inputs set,
+    the tied ones (the preheat) computed from their source in physical units. (b, 10) unit -> (b, 10) unit."""
+    fixed_u = {}
+    x = V.from_unit(np.full((1, V.D), 0.5))
+    for name, val in fixed.items():
+        x[0, V.NAMES.index(name)] = val
+    u = V.to_unit(x)[0]
+    for name in fixed:
+        fixed_u[V.NAMES.index(name)] = float(u[V.NAMES.index(name)])
+    ties = [(V.NAMES.index(dst), V.NAMES.index(src)) for dst, src in CONV_TIED.items()]
+
+    def phys(uj, j):
+        _, _, _, lo, hi, sc = V.DIMS[j]
+        return torch.exp(math.log(lo) + uj * (math.log(hi) - math.log(lo))) if sc == "log" else lo + uj * (hi - lo)
+
+    def unit(xj, j):
+        _, _, _, lo, hi, sc = V.DIMS[j]
+        return (torch.log(xj) - math.log(lo)) / (math.log(hi) - math.log(lo)) if sc == "log" else (xj - lo) / (hi - lo)
+
+    def tie(U):
+        cols = [U[..., j] for j in range(V.D)]
+        for j, v in fixed_u.items():
+            cols[j] = torch.full_like(U[..., j], v)
+        for dst, src in ties:
+            cols[dst] = unit(phys(cols[src], src), dst)
+        return torch.stack(cols, -1)
+    return tie
 
 
 def standin_params() -> dict:
@@ -288,11 +333,12 @@ def _quality(day, model, ds, Ut, tt, forest_t, Uf, tf, forest_f, frac):
     return r
 
 
-def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False) -> dict:
-    spec = ARMS[arm]
+def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=False, anim_seeds=None) -> dict:
+    base, search = split_arm(arm)
+    spec = ARMS[base]
     lab, pol = spec["lab"], spec["policy"]
     t_start = time.time()
-    s = seed + ARM_SEED_OFFSET[arm]
+    s = seed + ARM_SEED_OFFSET[base]
     rng = np.random.default_rng(s)
     np.random.seed(s)
     torch.manual_seed(s)
@@ -337,7 +383,10 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     acq_s = 0.0
     windows = []
     frac_prev = 0.0
-    anim = seed in ANIM_SEEDS
+    anim = seed in (ANIM_SEEDS if anim_seeds is None else anim_seeds)
+    tie_t = furnace_tie_t(fixed) if conv else None
+    dlog = E.DecisionLog(f"standin_{arm}_y{years:g}_s{seed}")
+    n_picks_opt, n_picks_raw = 0, 0
     if anim:
         Us, _ = slice_grid()
         Us_t = torch.as_tensor(Us)
@@ -367,6 +416,8 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                 B, rep = len(Ub), 1          # the sweep carries its own replicates; the schedule's 56 x 4 is not
                 #                              for sweeps (before this fix the autonomous sweeps arm ran only the two
                 #                              lowest levels after 11,708 runs and walked into dead recipes)
+            elif pol == "random":            # random search: uniform recipes on the BO arms' schedule
+                Ub = fix(rng.random((Bd, V.D)))
             elif ds.n_runs == 0:
                 U0 = init[:Bd] if len(init) >= Bd else qmc.Sobol(V.D, scramble=True, seed=99_000 + s).random(Bd)
                 Ub = fix(U0)
@@ -382,8 +433,13 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
                     runs_of_best = np.repeat(ds.get("runs"), per, axis=0)[order]
                     Ucand = np.vstack([Ucand, E.local_candidates(runs_of_best, E.N_LOCAL, rng)])
                 Ucand = fix(Ucand)
-                idx = E.greedy_batch(model.gp, Ucand, Bd, kind, Uref=Uref, best=best)
-                Ub = Ucand[idx]
+                Ub, recs_ = E.pick_batch(model.gp, Ucand, Bd, kind, search=search, Uref=Uref, best=best,
+                                         tie=tie_t, post=(fix if conv else None), log=dlog,
+                                         meta=dict(arm=arm, seed=seed, day=round(op_days, 3), n_runs=ds.n_runs,
+                                                   n_obs=int(len(ds.get("yH")))))
+                if recs_ is not None:
+                    n_picks_opt += sum(r["src"] == "optimized" for r in recs_)
+                    n_picks_raw += sum(r["src"] == "raw" for r in recs_)
             Ub = np.repeat(Ub, rep, axis=0)[:B]
             acq_s += time.time() - t0
             n_dec += 1
@@ -477,6 +533,9 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
     import botorch
     row = dict(
         arm=arm, lab=lab, policy=pol, seed=seed, years=years, horizon_days=horizon, ready_day=round(ready, 3),
+        search=(search if pol == "qnipv_ei" else None),
+        search_picks=(dict(optimized=n_picks_opt, raw=n_picks_raw) if pol == "qnipv_ei" and search != "list"
+                      else None),
         water=("set by a bubbler" if bubbler else "not set") if conv else "set", conv_fixed=fixed if conv else None,
         auto_rate_forests_per_year=round(rate, 1) if not conv else None,
         n_runs=ds.n_runs, n_fault=ds.n_fault, n_indent=ds.n_indent, n_decisions=n_dec, H_max_um=Hmax,
@@ -490,7 +549,9 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
         standin=standin_params(),
         furnace_max_um=furnace_max()["H_max_um"],
         source=dict(truth="simulation/campaign/virtual_lab.py (PR 70 campaign run), stand-in for child 2",
-                    policy="simulation/campaign/engine.py acquisition; OFAT here; stand-in for child 4",
+                    policy=("simulation/campaign/engine.py acquisition (" + ("the old fixed candidate list"
+                            if search == "list" else "each pick optimized, engine.search_batch") +
+                            "); OFAT and random here; stand-in for child 4"),
                     facility="operations model rate and BYU calendar (PR 70 ping H), stand-in for child 1",
                     oracle="simulation/campaign/out/truth_max.json"),
         timing=dict(total_s=round(time.time() - t_start, 2), acquisition_s=round(acq_s, 2),
@@ -514,13 +575,15 @@ def run_arm(arm: str, seed: int, years: float, out_dir: Path = OUT, verbose=Fals
 
 
 def _one(task):
-    arm, seed, years, out_dir = task
+    arm, seed, years, out_dir = task[:4]
+    anim_seeds = task[4] if len(task) > 4 else None
     p = Path(out_dir) / f"{arm}_y{years:g}_s{seed}.json"
     if p.exists():
         return str(p), "skip"
     t = time.time()
-    run_arm(arm, seed, years, Path(out_dir))
-    return str(p), round(time.time() - t, 1)
+    c = time.process_time()
+    run_arm(arm, seed, years, Path(out_dir), anim_seeds=anim_seeds)
+    return str(p), round(time.time() - t, 1), round(time.process_time() - c, 1)
 
 
 def parse_seeds(s: str):
@@ -542,10 +605,12 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default=str(OUT / "rows"))
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--anim-seeds", default=None, help="seeds whose animation snapshots are kept (default 0-3)")
     a = ap.parse_args()
-    tasks = [(arm, sd, a.years, a.out) for arm in a.arms.split(",") for sd in parse_seeds(a.seeds)]
+    an = None if a.anim_seeds is None else set(parse_seeds(a.anim_seeds)) if a.anim_seeds else set()
+    tasks = [(arm, sd, a.years, a.out, an) for arm in a.arms.split(",") for sd in parse_seeds(a.seeds)]
     # longest first: autonomous arms before conventional ones
-    tasks.sort(key=lambda t: (ARMS[t[0]]["lab"] != "autonomous", t[1]))
+    tasks.sort(key=lambda t: (ARMS[split_arm(t[0])[0]]["lab"] != "autonomous", t[1]))
     if a.workers <= 1:
         for t in tasks:
             print(_one(t), flush=True)

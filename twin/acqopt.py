@@ -461,8 +461,11 @@ class SparseRun:
     the model's before this decision's picks (kriging believer), the variance shrinks with each pick, as in
     ``engine.greedy_batch``."""
 
-    def __init__(self, gp, kind, Uref=None, best=None, beta_sqrt=2.0):
+    def __init__(self, gp, kind, Uref=None, best=None, beta_sqrt=2.0, stripes=None):
         self.gp, self.kind, self.best, self.beta = gp, kind, best, float(beta_sqrt)
+        # ``stripes``: (b, D) runs -> (b, q, D) stripe inputs, differentiable; default the twin's three-stripe wedge
+        # (``stripes_t``). The campaign engine passes its own so a one-stripe lab (the stand-in furnace) is scored too.
+        self.stripes = stripes_t if stripes is None else stripes
         self.ls = gp.ls.to(torch.float64)
         self.os = float(gp.os)
         self.noise = float(gp.noise)
@@ -489,12 +492,14 @@ class SparseRun:
     def score(self, U):
         U = torch.as_tensor(U, dtype=torch.float64)
         b = U.shape[0]
-        F = self.feat(stripes_t(U).reshape(-1, D)).reshape(b, S.N_STRIPES, -1)           # (b, 3, M)
+        Xs = self.stripes(U)
+        q = Xs.shape[-2]
+        F = self.feat(Xs.reshape(-1, D)).reshape(b, q, -1)                                # (b, 3, M)
         V = F @ self.P                                                                   # (b, 3, M)
         if self.kind.startswith("qnipv"):
             G = V @ F.transpose(1, 2)
             H = (V @ self.SR) @ V.transpose(1, 2)
-            Kn = G + self.noise * torch.eye(S.N_STRIPES, dtype=G.dtype)
+            Kn = G + self.noise * torch.eye(q, dtype=G.dtype)
             sc = torch.diagonal(torch.linalg.solve(Kn, H), dim1=1, dim2=2).sum(1)
             if self.kind == "qnipv_cost":
                 sc = sc / cycle_min_t(U)
@@ -511,9 +516,9 @@ class SparseRun:
     def add(self, U_pick):
         """Condition the variance on a picked run's three stripes (the engine's rank-3 update)."""
         with torch.no_grad():
-            Fj = self.feat(stripes_t(torch.as_tensor(U_pick, dtype=torch.float64)[None]).reshape(-1, D))   # (3, M)
+            Fj = self.feat(self.stripes(torch.as_tensor(U_pick, dtype=torch.float64)[None]).reshape(-1, D))  # (3, M)
             U_ = self.P @ Fj.T
-            K = Fj @ U_ + self.noise * torch.eye(S.N_STRIPES, dtype=Fj.dtype)
+            K = Fj @ U_ + self.noise * torch.eye(len(Fj), dtype=Fj.dtype)
             self.P = self.P - U_ @ torch.linalg.solve(K, U_.T)
 
 
