@@ -56,7 +56,7 @@ DFE = math.log(S.VL.WEDGE) / (math.log(_HI[I_FE]) - math.log(_LO[I_FE]))   # uni
 _TG_LN = (math.log(_LO[I_TG]), math.log(_HI[I_TG]))
 _CYC0 = float(S.VL.OPS["cycle_min_ref"] - S.VL.OPS["tg_ref"])
 
-SEARCH_DEFAULTS = dict(n_starts=8, maxiter=80, fd_h=1e-4, ga_popsize=12, ga_maxiter=25)
+SEARCH_DEFAULTS = dict(n_starts=8, maxiter=80, n_polish=2, polish_iter=200, fd_h=1e-4, ga_popsize=12, ga_maxiter=25)
 
 
 # ------------------------------------------------------------------ the run's stripes and cost, in torch
@@ -194,8 +194,23 @@ def optimize_pick(fun, U_raw, v_raw, box=None, lot_units=None, cfg=None, grad="a
     t0 = time.process_time()
     trace = []
     X, v, info = lbfgsb(fun, U0, lo, hi, maxiter=cfg["maxiter"], grad=grad, fd_h=cfg["fd_h"], trace=trace)
-    v = v.numpy()
+    v = v.numpy().copy()
+    X = X.clone()
+    # Polish: one L-BFGS-B over all starts stops on their summed value, so with many starts the best one can stop
+    # short of its own optimum (issue 72 check: UCB fell as starts were added at 80 iterations). The best
+    # ``n_polish`` end points are each optimized alone until L-BFGS-B converges or ``polish_iter`` runs out.
+    polish = []
+    for i in np.argsort(-v, kind="stable")[:int(cfg.get("n_polish", 0))]:
+        Xi, vi, inf_i = lbfgsb(fun, X[i:i + 1], lo[i], hi[i], maxiter=cfg.get("polish_iter", 200), grad=grad,
+                               fd_h=cfg["fd_h"], trace=trace)
+        polish.append(dict(start=int(i), before=float(v[i]), after=float(vi[0]), nit=inf_i["nit"],
+                           nfev=inf_i["nfev"], status=inf_i["status"]))
+        if float(vi[0]) > v[i]:
+            X[i], v[i] = Xi[0], float(vi[0])
     j = int(np.argmax(v))
+    pj = [p for p in polish if p["start"] == j]
+    nit = info["nit"] + (pj[0]["nit"] if pj else 0)
+    status = pj[0]["status"] if pj else info["status"]
     vr = np.asarray(v_raw, float).copy()
     if taken:
         vr[list(taken)] = -np.inf
@@ -206,7 +221,8 @@ def optimize_pick(fun, U_raw, v_raw, box=None, lot_units=None, cfg=None, grad="a
         u, val, src = np.asarray(U_raw, float)[jr], float(vr[jr]), "raw"
     rec = dict(src=src, value=val, raw_best=float(vr[jr]), raw_best_row=jr, starts=st,
                start_values=[float(vr[i]) if i < len(vr) else None for i in st], end_values=[float(x) for x in v],
-               nit=info["nit"], nfev=info["nfev"], status=info["status"], message=info["message"],
+               nit=nit, nfev=info["nfev"] + sum(p["nfev"] for p in polish), status=status, message=info["message"],
+               joint=dict(nit=info["nit"], status=info["status"]), polish=polish,
                cpu_s=round(time.process_time() - t0, 4), trace=trace, U_end=X.numpy())
     return u, val, rec
 
