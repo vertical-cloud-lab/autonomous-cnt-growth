@@ -312,10 +312,13 @@ def c70_log_ei(bench_runs=Path(__file__).resolve().parents[1] / "out" / "bench" 
     best = lambda r: 100 * r["reports"]["1y"]["rec_frac"]
     err = lambda r: C5._rel(r["reports"]["1y"]["rmse_logH"])
     return dict(old=one(old), old_same_seeds=one(A["old"]), new=one(new), paired_seeds=len(both),
+                old_max_err=round(max(err(r) for r in old.values()), 1),
                 best_points=paired(A, "new", "old", best) if len(both) >= 2 else None,
                 err_points=paired(A, "new", "old", err, higher_better=False) if len(both) >= 2 else None,
                 per_seed=[dict(seed=sd, best_new=round(best(new[sd]), 1), best_old=round(best(old[sd]), 1),
-                               err_new=round(err(new[sd]), 1), err_old=round(err(old[sd]), 1)) for sd in both],
+                               err_new=round(err(new[sd]), 1), err_old=round(err(old[sd]), 1),
+                               cover_new=round(100 * new[sd]["reports"]["1y"]["cover90"]),
+                               cover_old=round(100 * old[sd]["reports"]["1y"]["cover90"])) for sd in both],
                 new_timing_s=[float((r.get("timing") or {}).get("total_s", r.get("wall_s", 0.0)) or 0.0)
                               for r in new.values()])
 
@@ -641,10 +644,10 @@ def tables(s) -> str:
         rows_.append(("each pick optimized (`ei~opt`, this run)", n))
         for lab, a in rows_:
             e, c, b = a["err_pct"], a["cover90"], a["best_frac"]
-            L.append(f"| {lab} | {a['seeds']} | {e[1]:.0f} % ({e[0]:.0f} to {e[2]:.0f}) | {100 * c[1]:.0f} % | "
+            L.append(f"| {lab} | {a['seeds']} | {e[1]:,.0f} % ({e[0]:,.0f} to {e[2]:,.0f}) | {100 * c[1]:.0f} % | "
                      f"{100 * b[1]:.0f} % ({100 * b[0]:.0f} to {100 * b[2]:.0f}) | {a['within5']} of {a['seeds']} |")
         if ce.get("best_points"):
-            if ce["paired_seeds"] >= 4:
+            if ce["paired_seeds"] >= 6:
                 L += ["", f"Paired over {ce['paired_seeds']} seeds (new minus old): best recipe "
                           f"{_eff(ce['best_points'])} points of the maximum; model error {_eff(ce['err_points'])} points.",
                       ""]
@@ -652,7 +655,8 @@ def tables(s) -> str:
                 L += ["", f"Only {ce['paired_seeds']} seed{'s' if ce['paired_seeds'] > 1 else ''} with both searches, "
                           "too few for an interval; seed by seed (new against old): "
                           + "; ".join(f"seed {d['seed']}: best recipe {d['best_new']:.0f} % against {d['best_old']:.0f} %, "
-                                      f"model error {d['err_new']:.0f} % against {d['err_old']:.0f} %"
+                                      f"model error {d['err_new']:,.0f} % against {d['err_old']:,.0f} % (truths "
+                                      f"inside the 90 % interval {d['cover_new']} % against {d['cover_old']} %)"
                                       for d in ce.get("per_seed") or []) + ".", ""]
     cl = s["claims"]
     if cl:

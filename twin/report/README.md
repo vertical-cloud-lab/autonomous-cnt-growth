@@ -80,9 +80,10 @@ every table is in [`out_engine_fix/tables.md`](out_engine_fix/tables.md).
   its best recipe stays at the ceiling of a furnace without water control (13 % against 15 %).
 - **Not redone here:** the cell's years 2 to 10 with the new search (so the decade's "within 5 %" counts and the
   year-5 best recipe), the twin year (tier 2 of [`twin/orc/FIX_PLAN.md`](../orc/FIX_PLAN.md)) and the engine's own
-  `c70` rows (only 2 of the log-EI year's 12 seeds finished here. On both the model's error rose with the new search,
-  to 182 % and 303 % from 133 % and 148 %, and the best recipe moved both ways; too few to compare,
-  [`out_engine_fix/tables.md`](out_engine_fix/tables.md)). They are planned for ORC in
+  `c70` rows (only 3 of the log-EI year's 12 seeds finished here. On all 3 the model's error rose with the new search,
+  to 182 %, 303 % and 14,714 % from 133 %, 148 % and 145 %, and the best recipe rose on 1 and fell on 2; seed 3's
+  model breaks down, with only 18 % of held-out truths inside its 90 % intervals against 73 % on the old list; too few
+  to compare, [`out_engine_fix/tables.md`](out_engine_fix/tables.md)). They are planned for ORC in
   [`twin/orc/ENGINE_PLAN.md`](../orc/ENGINE_PLAN.md), not submitted. The rest of this report still uses the old list.
 
 ![The cell's best recipe in year one, each pick optimized against the old list, with random search and the two

@@ -52,7 +52,7 @@ Made by `twin/report/search_fix.py` from `out_engine_fix/rows/` (this run) and `
 | Furnace, water set (bubbler), one factor at a time | 16 | 96 % (94 % to 97 %) | 14 of 16 | 390 % (311 % to 476 %) | 1,039 % (575 % to 1,247 %) | 53 % (36 % to 75 %) | 242 (238 to 252) | – | – |
 | Cell, optimizer (old list, child 6's ten-year rows) | 16 | 88 % (88 % to 89 %) | 6 of 16 | 72 % (68 % to 82 %) | 63 % (59 % to 73 %) | 46 % (39 % to 51 %) | 3,612 (3,484 to 3,792) | – | – |
 
-Costs are child 3's `econ` (`twin/econ.py`, this tree at 7f47da2) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
+Costs are child 3's `econ` (`twin/econ.py`, this tree at 5a4b566) on each seed's own counts at mid prices, then the median over seeds. Capital is this tree's BOM (`bom/bom.csv`), $67.9k a year amortized ($52.3k to $83.4k); the report's comparison table used $56.6k, from the BOM when it was made, so compare the costs with capital within this page only.
 
 ## The cell's best recipe along year one (same seeds)
 
@@ -116,10 +116,10 @@ Where the picks sit: the share of a pick's ten inputs within 0.02 of a bound of 
 | Search | Seeds | Model error, all inputs | Truths inside 90 % interval | Best recipe, share of the maximum | Seeds within 5 % |
 |---|---|---|---|---|---|
 | old candidate list (`ei`, child 5's rows) | 12 | 157 % (143 to 180) | 43 % | 96 % (88 to 97) | 7 of 12 |
-| the same, on the 2 seeds the new search finished | 2 | 140 % (136 to 144) | 42 % | 87 % (86 to 87) | 0 of 2 |
-| each pick optimized (`ei~opt`, this run) | 2 | 237 % (208 to 268) | 45 % | 86 % (84 to 87) | 0 of 2 |
+| the same, on the 3 seeds the new search finished | 3 | 145 % (139 to 146) | 42 % | 88 % (87 to 92) | 1 of 3 |
+| each pick optimized (`ei~opt`, this run) | 3 | 303 % (237 to 2,342) | 42 % | 84 % (83 to 87) | 0 of 3 |
 
-Only 2 seeds with both searches, too few for an interval; seed by seed (new against old): seed 0: best recipe 89 % against 85 %, model error 182 % against 133 %; seed 1: best recipe 82 % against 88 %, model error 303 % against 148 %.
+Only 3 seeds with both searches, too few for an interval; seed by seed (new against old): seed 0: best recipe 89 % against 85 %, model error 182 % against 133 % (truths inside the 90 % interval 47 % against 42 %); seed 1: best recipe 82 % against 88 %, model error 303 % against 148 % (truths inside the 90 % interval 42 % against 42 %); seed 3: best recipe 84 % against 95 %, model error 14,714 % against 145 % (truths inside the 90 % interval 18 % against 73 %).
 
 ## Head to head (same seeds)
 
