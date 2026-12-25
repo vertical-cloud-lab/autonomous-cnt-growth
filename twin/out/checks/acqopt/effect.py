@@ -94,6 +94,7 @@ def main(argv=None):
     ap.add_argument("rows")
     ap.add_argument("out")
     ap.add_argument("--boot", type=int, default=4000)
+    ap.add_argument("--title", default=None, help="the figure's claim, a full sentence (Doumont)")
     a = ap.parse_args(argv)
     rows = load(a.rows)
     labs = {r["lab"] for g in rows.values() for r in g.values()}
@@ -174,7 +175,42 @@ def main(argv=None):
     (Path(a.out) / f"effect_{lab}.json").write_text(json.dumps(out, indent=1))
     (Path(a.out) / f"effect_{lab}.md").write_text(markdown(out))
     print(markdown(out))
+    if a.title:
+        figure(out, Path(a.out) / f"effect_{lab}.png", a.title)
     return out
+
+
+def figure(o, path, title):
+    """Each BO arm's change, new minus old on the same seed: gray dots are seeds, the black bar the mean with its
+    bootstrap 95 % interval; height on the left, model error on the right (lower is better)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
+    arms = list(o["paired"])
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 1.1 + 0.75 * len(arms)), sharey=True)
+    for ax, key, unit in ((axes[0], "height", "recommended recipe, points of the tallest"),
+                          (axes[1], "error", "held-out RMSE of ln H")):
+        for i, x in enumerate(arms):
+            r = o["paired"][x][key]
+            d = np.array(r["new"]) - np.array(r["old"])
+            y = len(arms) - 1 - i
+            ax.plot(d, y + np.linspace(-0.18, 0.18, len(d)), "o", color="#9a9a9a", ms=4)
+            lo, hi = r["delta_mean_ci95"]
+            ax.plot([lo, hi], [y, y], color="#111111", lw=2.4)
+            ax.plot([r["delta_mean"]], [y], "|", color="#111111", ms=14, mew=2.4)
+        ax.axvline(0, color="#555555", lw=0.8)
+        ax.set_xlabel(f"new minus old: {unit}")
+        ax.tick_params(left=False)
+    axes[0].set_yticks(range(len(arms)))
+    axes[0].set_yticklabels([LABEL.get(x, x) for x in reversed(arms)])
+    axes[1].text(0.98, 0.02, "lower is better", transform=axes[1].transAxes, ha="right", color="#555555", fontsize=9)
+    axes[0].text(0.98, 0.02, "higher is better", transform=axes[0].transAxes, ha="right", color="#555555", fontsize=9)
+    fig.suptitle(title, fontsize=13)
+    fig.text(0.005, 0.005, "SIMULATED", color="#888888", fontsize=9)
+    fig.tight_layout(rect=(0, 0.03, 1, 0.93))
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
 
 
 LABEL = {"qnipv": "qNIPV", "qlognei": "qLogNEI", "ucb": "UCB", "nipv_then_lognei": "qNIPV, then qLogNEI",
@@ -190,10 +226,10 @@ def _f(v, nd=1):
 
 
 def markdown(o):
-    L = [f"### What the acquisition search changed: {o['lab']}, {o['n_runs']} runs, "
-         f"{len(o['seeds'])} seeds, paired by seed", "",
-         "New minus old at the last checkpoint. The interval is a bootstrap 95 % interval of the mean change over "
-         "seeds; p is the Wilcoxon signed-rank test.", "",
+    L = [f"### What the acquisition search changed: {o['lab']}, {o['n_runs']} runs, paired by seed", "",
+         "New minus old at the last checkpoint, on each arm's seeds (\"Seeds better\" counts them). The interval is a "
+         "bootstrap 95 % interval of the mean change over seeds; p is the Wilcoxon signed-rank test. The rankings "
+         f"below use the {len(o['seeds'])} seeds every arm has.", "",
          "| Arm | Height, % of the tallest: old → new (median) | Mean change [95 % interval] | Seeds better | p "
          "| Model error: old → new | Mean change [95 % interval] | Seeds better | p | Policy CPU s, old → new |",
          "|---|---|---|---|---|---|---|---|---|---|"]
