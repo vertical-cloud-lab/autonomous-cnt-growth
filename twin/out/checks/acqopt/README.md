@@ -169,29 +169,32 @@ reason, not tested here, is that optimized UCB picks sit nearer the model's maxi
 [`facility_effect.md`](facility_effect.md), the rows and every decision's pending count in
 [`facility_modes/`](facility_modes/)). Child 1's facility through the bench's `twin` engine, exact-GP qNIPV with the
 daily plan (16 runs, 24 h window), from day 0 to each seed's ready day plus 20 operating days (about 280 forests
-tested). Each mode reruns the same seed, so the pairs differ only by the code path. Rows: the pending fix alone (`~list`) and both faults (`~old`) on 11 paired seeds (0 to 11 but 4); both fixes on 4 seeds (0, 1, 2, 11), as many as fit in this run (a both-fixes row took 1,200 to 2,500 CPU-s here, against 400 to 1,000 with the old list); random search on the same seeds as the reference. Seed 4 is left out in every mode: the facility's argon ran out and no stripe was measured in the window. `~recipe` (the search fix with the old pending matching) did not fit: its pending set grows past 100 runs and the new search conditions on every one; it is in the ORC plan's tier 3.
+tested). Each mode reruns the same seed, so the pairs differ only by the code path. Rows: the pending fix alone (`~list`) and both faults (`~old`) on 11 paired seeds (0 to 11 but 4); both fixes on 5 seeds (0, 1, 2, 3, 11), as many as fit in this run (a both-fixes row took 1,200 to 2,500 CPU-s here, against 400 to 1,000 with the old list); random search on the same seeds as the reference. Seed 4 is left out in every mode: the facility's argon ran out and no stripe was measured in the window. `~recipe` (the search fix with the old pending matching) did not fit: its pending set grows past 100 runs and the new search conditions on every one; it is in the ORC plan's tier 3.
 
 ![pending set by decision](facility_pending.png)
 
 | What the pair isolates | Seeds | Recommendation, % of the max | Model error (RMSE of ln H) | Best recipe tested, % of the max | Forests tested | Runs pending at a decision (mean) |
 |---|---|---|---|---|---|---|
 | The pending fix alone (old list): `~list` − `~old` | 11 | +6.7 [0.5, 13.2]; 7 of 11 | −0.003 [−0.023, 0.021]; 6 of 11 | +3.9 [−1.0, 8.6]; 8 of 11 | 0 [−2, 2] | −127 [−141, −112] |
-| The search fix, with the pending fix: both − `~list` | 4 | −6.5 [−21.7, 5.3]; 2 of 4 | +0.035 [0.000, 0.071]; 1 of 4 | −4.6 [−14.8, 1.8]; 1 of 4 | +7 [2, 16] | +1 [0, 1] |
-| Both fixes: both − `~old` | 4 | +0.5 [−10.4, 11.4]; 2 of 4 | +0.016 [−0.015, 0.047]; 1 of 4 | −1.5 [−8.8, 5.9]; 2 of 4 | +6 [1, 12] | −129 [−158, −95] |
+| The search fix, with the pending fix: both − `~list` | 5 | −8.0 [−20.2, 2.8]; 2 of 5 | +0.033 [0.005, 0.062]; 1 of 5 | −6.8 [−14.9, 0.9]; 1 of 5 | +6 [2, 13] | 0 [−2, 1] |
+| Both fixes: both − `~old` | 5 | +0.4 [−8.3, 10.0]; 3 of 5 | +0.020 [−0.009, 0.045]; 1 of 5 | −1.3 [−6.9, 4.5]; 2 of 5 | +6 [2, 11] | −127 [−150, −99] |
 
 Each cell: the mean change over the paired seeds [bootstrap 95 % interval]; seeds better. Per-mode medians, with
 random search on the same seeds as the reference, are in [`facility_effect.md`](facility_effect.md).
 
 - **The pending fix works as designed.** The pending set each decision conditions on now equals what the facility
-  holds: a median of 2 runs a decision (3 with both fixes), against 131 with the old matching, which never cleared a
+  holds: a median of 2 runs a decision (4 with both fixes), against 131 with the old matching, which never cleared a
   run that landed with its measured film.
 - **Alone, it helps qNIPV a little over the first 20 operating days.** The model's recommendation rises by 6.7
   points of the maximum [0.5, 13.2], better in 7 of 11 seeds, and the best recipe tested by 3.9 [−1.0, 8.6]; the
   model's error does not change. With the old code, qNIPV's recommendation was no better than random search's on
   the same seeds (medians 23.7 % and 23.8 %); with the pending fix it is 31.5 %.
-- **The search fix shows no clear effect here on 4 seeds**, as in the loop for qNIPV, whose acquisition is the
-  model's variance, not height: recommendation −6.5 [−21.7, 5.3], model error +0.035 [0.000, 0.071]. It tested a
-  few more forests in all 4 seeds (+7 [2, 16] of about 280). Four seeds cannot resolve effects of this size.
+- **The search fix does not help qNIPV here (5 seeds)**, as in the loop, where qNIPV's acquisition is the model's
+  variance, not height: recommendation −8.0 [−20.2, 2.8], better in 2 of 5 seeds; best recipe tested −6.8
+  [−14.9, 0.9]. Its model error is slightly worse, +0.033 [0.005, 0.062] in ln H, better in 1 of 5; with 5 seeds
+  that is tentative. One possible reason, not tested: optimized variance-reduction picks sit at the edges of the
+  box, away from where the held-out recipes are. It tested a few more forests in all 5 seeds (+6 [2, 13] of about
+  280).
 - A year with each fix alone, and the old pending matching with the new search, are ORC rows (tier 3 of
   [`twin/orc/FIX_PLAN.md`](../../../orc/FIX_PLAN.md)).
 
@@ -201,8 +204,12 @@ Every new-search decision of the grids and probes was logged with `TWIN_DECISION
 `DecisionLog`): per decision an `.npz` with the candidates and their acquisition values, the starts, every optimizer
 evaluation (the trace), the picks and the pending runs; a `decisions.jsonl` line with the seeds (fit, acquisition,
 sampler), values, iterations, statuses and CPU seconds; and the fitted model's state every 10 decisions
-(`model_d*.pt`). They are kept out of git, in a GitHub pre-release asset; see the report on issue 72 for the tag,
-file names, sizes and sha256.
+(`model_d*.pt`). They are kept out of git, in this repo's pre-release [`twin-fix-decision-logs-2026-12-25`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/releases/tag/twin-fix-decision-logs-2026-12-25):
+`twin-fix-decision-logs-2026-12-25.tar.zst` (96.4 MB, sha256
+`28dff12ccc5d4228f0e54695fb67fdc26ed340d4126dec895458fb5135bcfd7e`; 1,415 files, 111.2 MB plain) and
+`LOGS_MANIFEST.csv` (every file's size and sha256). It holds the truth2 grid's 48 new-search campaigns, the facility
+rows by mode (with partial logs of three jobs stopped before their rows: both fixes seeds 5 and 10, `~recipe`
+seed 0), and the row files. Made with [`pack_logs.py`](pack_logs.py).
 
 ## ORC re-timing (step 7)
 

@@ -4,6 +4,54 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-25: agent run, issue 72, the BO fixes measured, child 2's results redone, ORC plan re-cut ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51758137883))
+
+- **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): finish
+  the BO fix from the stopped retry run (start from `cdc6116`, check steps 1 to 3 rather than redo them), rerun the
+  lost truth2 grid (12 seeds an arm, old against new, plus random, Sobol and conventional), commit rows and refresh
+  the comment every 30 min, show each fix alone (the pending fix with facility rows: `~recipe`, `~list`, `~old`,
+  both), then steps 5 to 7 (redo what fits with random search in every table and plot, narrow the provisional
+  notes, save the decision logs, re-cut the ORC plan without submitting it, run the slow checkpoint tests, the twin
+  tests and `check_all.py`, report the BoTorch cross-check). One follow-up (09:14): merge `main` (PR 106's notes),
+  keep this branch's wording, drop the warning in `twin/policies.py`, keep `engine.py`'s, and list which warned posts
+  and files now have redone results. A background sub-agent watched the issue every 2 minutes.
+- **Changed:**
+  - `twin/out/checks/acqopt/`: the 132-campaign truth2 grid (`grid_truth2/`), its paired effect
+    (`effect_truth2.{md,json,png}`), the decision-log summary, the timing ratios, the facility rows for each fix
+    alone (`facility_modes.py`, `facility_modes/`, `facility_effect.py`, `facility_effect.{md,json}`,
+    `facility_pending.png`), the BoTorch cross-check data and summary (`botorch_summary.py`), UCB's decision costs,
+    `pace_both.json` with UCB, and the README for steps 2 to 7.
+  - `twin/POLICIES.md` and `twin/out/policies/`: child 2's truth table and figures redone with both fixes (7 arms;
+    the physics-mean GP arm moved to ORC), `SOURCES.md`, `env-freeze-truth2.txt`, `MANIFEST.json`.
+  - `twin/PROVISIONAL.md`: statuses narrowed. Merged `main` (PR 106) as asked.
+  - `twin/orc/FIX_PLAN.md` and `twin/out/bench/plans/twin-fix-chain.json`: the plan, re-cut after the merge.
+  - `twin/tests/test_policies.py`: the per-arm speed test times CPU seconds, 180 CPU-s (DEC-699).
+  - `twin/out/battery` and `twin/out/records` manifests rewritten after regenerating (battery byte for byte;
+    records differ only in last-digit floating point).
+  - Decision logs (out of git): pre-release `twin-fix-decision-logs-2026-12-25` (96.4 MB, sha256 `28dff12c...`).
+- **Found:**
+  - No ranking or recommended arm changes. The optimizers gain 3 to 6 points of height on child 2's truth, each
+    interval including zero; UCB's model error rises by 0.10 [0.04, 0.17]. qLogNEI still leads on height and
+    qNIPV-then-qLogNEI is still closest to both goals.
+  - In the facility the pending fix cuts the pending set from about 131 runs to 2 a decision; alone, it raises
+    qNIPV's recommendation by 6.7 points [0.5, 13.2] over 20 operating days (11 seeds). The search fix shows no
+    clear effect there on 5 seeds (qNIPV's model error slightly worse, +0.033 [0.005, 0.062]).
+  - BoTorch's `optimize_acqf` finds the same picks as the twin's search about half the time, and is higher as often
+    as it is lower, at 1.7 to 2.7 times the CPU.
+  - UCB decisions with both fixes are expensive: 1,564 CPU-s at the facility's opening backlog, 1,200 at 400 results.
+    A one-year UCB row: about 279 m12 hours (was about 20,900); qNIPV about 48 (was 69.5).
+  - Tests: slow checkpoint tests 3 of 3 passed with the new search; twin tests 159 of 172, the 13 failures all the
+    one-minute wall-time speed test (fixed, DEC-699; all 26 arms pass the new budget). `check_all.py`: 96 pass, 7 skipped (CAD, no
+    CadQuery), 2 stale manifests (`simulation/power-utilities/out`, stale on `main` too; `twin/out/throughput`).
+- **Decided (working):** DEC-697 (how each fix's effect is measured), DEC-698 (keep the twin's search for now),
+  DEC-699 (the speed test's budget); all agent-proposed.
+- **Unsure / blocked:** the virtual-lab table, child 6's report, the stand-ins and the narrated videos rest on the
+  old code until ORC or a later run redoes them; `twin/out/throughput`'s manifest is stale (its 16-seed decade rerun
+  did not fit); `simulation/power-utilities/out`'s manifest is stale on `main` too (`bom/bom.csv` changed).
+- **Next:** Sterling reviews the PR and decides on submitting the plan's tiers; a later run redoes child 6's twin
+  year and the stand-ins once `simulation/campaign/engine.py` gets the same search, and re-renders the videos.
+- **Time:** agent about 5.3 h (08:51 to about 14:15 UTC), one background watcher sub-agent; person hands-on 0 h.
+
 ## 2026-12-23: agent run, issue 72, checkpoints for the exact-GP twin rows ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/51260036218))
 
 - **Asked for:** Sterling, on [issue 72](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/72): one PR
